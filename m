@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845607;
-	b=uqc0n9ZHG7hN3N2LJhAx+EAhboIy4OkNcI6liwNxwfz7eRj3dNN3szvWLH7fjFnuZq62
-	 CiJFm5IhoZzG0Bb0Dyij/3rOE9zvePsM4ive7KHmAW0CDdthoa8bFzsXPbEMKjHc5HDsA
-	 ZZTbfrLG3CtZQlEyNp9/C/nrbWYBf+0btWgsV6RfDwS1VUSPm98xCOlNb+bk+EhmjDDsZ
-	 raTQE3OcadHDrFgYjZeNzONjSMp2P3rGCtAAyx6cy6/8ZcTFtmmxtj+yGXNLQjHw9A/Nm
-	 LZfjldHJ2D3d6uhw6F9k4D0j6Vkv1wqQE4ld6SErGzxqvvzDa/tosAw7c4PalJrZqOw==
+	t=1796845654;
+	b=FaT6c0CmSRPcUW3gUQMN3F3c2LkqDzFAe63ucNIc+kp1i36udyzmJtzFt9B5U1vee5eA
+	 qEz+oZcT20yZ3MBhWzbqtLB1GURDYdVYfLo94o6+C/t1mG2p4HSy1NNAccKDqA85rQacs
+	 agiEUxFxWoupUbP2t385Wv0bTPb7IY2pI7Zy8fWpzX4hrbiRTUR4tdPJsSSzIdBSwEb1j
+	 I+MZlD7gWwGmd9f2MkyCY93Ml1HnZYWnpH6p77yQUd464U9Cscs/gcr5WSjZGZbkAZjMj
+	 SNr5xsbxqMEIeZ9N7c6Sv4MWDkR0nWopveYIU8bmCP7oezNryf8tjJP+rCFQrOp+apA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845607;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cKR5imV69Cg1klhj91lWQgaUByV3nmYNS6/Qu7mMlNY=;
-	b=mONg4LDgnaOAl+cpaR+tLr2uJQENQbYdA1Og5YAH4CLfnmi4xLAtP40Gzwuwa/pQIANT
-	 huFCIdXSRscPu486iVgH1mqaISOZI9n+jVFYk5IDASWyFPpG5oF/6IqqgfSJ+kYgiKwGo
-	 LMu57dC0RUe5/851W3V/Lc6/cKogsYC2HtBb2xT3yWK+oZpOWjL1KnGy9Gfckjz2214Il
-	 1/Nf7YC1WqZeGQYkcyCBtGKyoFvZWSWqfzDEAHwbdE3KAnOpayGQEj4lQBVDs6z45Qnis
-	 cETH+U/E309PNSYWv2frrMCZ3fXue8dDiMHTjMg7+QhPCNMmExARHLsZMLrBwlvMi+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845654;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8AcUq9kjmbezyOTYL5QovTiixUqS7gMK4Ihr2iEmle0=;
+	b=C2v6nyruxx4S61BK/4bJLUH8dnzG6Lhpfm+hwOFq4d29n1mD5tIje8Afi4IM/yf7dZWr
+	 M/TIwVIcCXlJHaEZAPapMOFS9uOAcP4bAw9LPzjF4DcLBCPo2R6GZ2aw5mXcFSRHj5FVp
+	 xGL7LHQ79NEg6BSi5tMZxibcd5ZyTDMKeT11aY5ufZd1KmmYHdJm/nqD0ynOLKgCUoRmi
+	 oX6wsn0U+3YmI/BUb9YhsYN8EFeb7ff+PthPnBqz42wKni8G0rXF2OzaPrQktnCKkhl06
+	 8qeqIUsf3Qy2hjqpT/MA9JQfDXwC1uQeop8pSUrnRawISfsN3Zyfhx//7F8zFaCajQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe;
-	arc=none smtp.remote-ip=95.215.58.89
-Received: from mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgtgZBrl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98401606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:46:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98401606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB5A606A31A;
+	Wed,  9 Dec 2026 19:47:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=5VtXS6I5Pnd/eAxPXa3snsEX+EUcTzK7HZP9twJP36g=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796845603; v=1; x=1797450403;
- b=FZkmZgAeW9AOvBFy0KZoxXzauyzduBiknsGNE0Zfv6ZvzGWzTgEU+kbxKrbPCcaRoSNH7yUb
- 3GWdEjw1nV2AqBIZ6OcaMdf3mU6FarsgUNjgIWoYlVFWAJxJGzhODDtJUReyfXQMbog0o11swLS
- QyTi+GTUD2Rzua99BZ66SIPo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1de6d014ffe7a236;
-	Wed, 09 Dec 2026 19:46:43 +0000
-X-Mizu-Trace-ID: 1de6d014ffe7a236
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 11:46:42 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
-	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
- test_kmem_memcg_deletion
-Message-ID: <axmwDW83KU1bYhbz@linux.dev>
-References: <cover.1796765403.git.chris@chrisdown.name>
- <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgtgZBrl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345C11F0092B;
+	Wed,  9 Dec 2026 19:47:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796845653;
+	bh=8AcUq9kjmbezyOTYL5QovTiixUqS7gMK4Ihr2iEmle0=;
+	h=From:To:Cc:Subject:Date;
+	b=hgtgZBrlAOlbE60JgoyLC2Gg7OF3+hHdGjTEqrUw43ZOFR9oMVY5PuTFqKHpN8OAi
+	 e3kvUO/XjnPYrW2pyXGDvy0V0hK/+N46+7BjYzKRuwW0F+9hPXpeSVBdKeYIrHH8lo
+	 /IKQO70kop886B/yyXlixpc6c5Pg4RhZ3xqPOePLXAeKi4Ui430nWB06L4ATWmoPjM
+	 DE9ploamJAWs5ns2FOxfGQ+BqIBws4s7Z1PwsFMVVBvryeVBIjU9BIokV1yMgUksam
+	 hsf1KhF+au/y+1kM2PrpCy6I5LaLZGnq2vaHX6b3BMITVt4574kEFFVivE3jGrfnSu
+	 NN7zApSoVs++Q==
+From: Yosry Ahmed <yosry@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Yosry Ahmed <yosry@kernel.org>,
+	stable@vger.kernel.org,
+	Chris Mason <mason@kernel.org>
+Subject: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+Date: Wed,  9 Dec 2026 19:47:16 +0000
+Message-ID: <20261209194716.661271-1-yosry@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,27 +62,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
-> test_kmem_memcg_deletion removes 100 child cgroups and then expects
-> memory.current of their parent to be within 64 pages per CPU of what
-> memory.stat adds up to. That allows for the charge that each CPU caches
-> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
-> which is when the charge cached for it is given back, and the last
-> children go offline after the test has looked. In a guest with 2 CPUs I
-> saw this leave more than 128 pages in multiple runs:
-> 
->     not ok 2 test_kmem_memcg_deletion
-> 
-> With the rest of this series kmem pages no longer use up the charge that
-> the charge stock holds for a cgroup, so even more of it is still there
-> when the cgroup is removed. Then it failed quite regularly.
-> 
-> To fix this let's look again for up to 3 seconds before failing.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+Zswap writeback allocates a folio in the swap cache, decompresses the
+previously stored page into it, and then writes it out to the backing
+swap device. The allocated folio is charged to the memory cgroup that
+the page was originally swapped out from.
 
-Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+As the folio allocation uses GFP_KERNEL, the allocation can trigger the
+OOM killer if reclaim fails. This could lead to an idle cgroup getting
+an OOM kill somewhat randomly due to a task in a different cgroup
+invoking zswap writeback. This is possible in the limit-based writeback
+worker as well as non-reclaim shrinker paths like drop_caches, which
+unlike normal reclaim do not run with PF_MEMALLOC and therefore do not
+force the cgroup charge.
+
+Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
+writeback path, similar to readahead_gfp_mask(), to avoid invoking the
+OOM killer. To avoid the LRU walk hammering on memory cgroups that hit
+their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk on
+-ENOMEM.
+
+zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zswap
+entry was already invalidated, which would unnecessarily halt the LRU
+walk. Return -ENOENT instead.
+
+Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Suggested-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+---
+ mm/zswap.c | 23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 811e240d71c8e..75635319314a9 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 		return -ENOENT;
+ 
+ 	mpol = get_task_policy(current);
+-	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+-					 NO_INTERLEAVE_INDEX);
++
++	/*
++	 * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
++	 * swap if possible. Otherwise, an idle cgroup at its limit can be
++	 * randomly OOM killed from writeback.
++	 */
++	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
++					 BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
+ 	put_swap_device(si);
+ 
+ 	/*
+@@ -1121,7 +1127,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
+ 	 */
+ 	tree = swap_zswap_tree(swpentry);
+ 	if (entry != xa_load(tree, offset)) {
+-		ret = -ENOMEM;
++		ret = -ENOENT;
+ 		goto err;
+ 	}
+ 
+@@ -1233,9 +1239,9 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
+ 	 *
+ 	 *    Temporary failures, where the same entry should be tried
+ 	 *    again immediately, almost never happen for this shrinker.
+-	 *    We don't do any trylocking; -ENOMEM comes closest,
+-	 *    but that's extremely rare and doesn't happen spuriously
+-	 *    either. Don't bother distinguishing this case.
++	 *    We don't do any trylocking; -ENOMEM comes closest (e.g. when a
++	 *    memcg is at its limit), in which case retrying immediately is
++	 *    unlikely to help and the walk is stopped.
+ 	 */
+ 	list_move_tail(item, &l->list);
+ 
+@@ -1262,10 +1268,15 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
+ 		 * Encountering a page already in swap cache is a sign that we are shrinking
+ 		 * into the warmer region. We should terminate shrinking (if we're in the dynamic
+ 		 * shrinker context).
++		 *
++		 * Also stop hammering if the allocation is failing (e.g. hit
++		 * memcg limit).
+ 		 */
+ 		if (writeback_result == -EEXIST && ctl->encountered_page_in_swapcache) {
+ 			ret = LRU_STOP;
+ 			*ctl->encountered_page_in_swapcache = true;
++		} else if (writeback_result == -ENOMEM) {
++			ret = LRU_STOP;
+ 		}
+ 	} else {
+ 		zswap_written_back_pages++;
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
