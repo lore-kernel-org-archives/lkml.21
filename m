@@ -1,61 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817088;
-	b=VQk2s9h5llVqK1TtGNEYK5g8WsNJjkELdjto3aZbiGdl2+CrpoMqtrIzNWy5oQtJFvcU
-	 0ueWAfQXAnELn+7vHgpx3t1BrJoR0VArNluKxWYZetoDeL1Lozea83DAgTnC0e7M4LnlK
-	 KcH5VTpZVYZYgw2qgTU8ZeScUzr4mi06bpvq1RUMiUQVf73qQgrCOyzJbcfCr0MhOPeKV
-	 uwe4rN9nEmddWYzdVqxQ+hUQHecrzXIw+PxP22LWs1VQRcmCY1ISXwJk4RwSnGeiDCWxI
-	 vC3Z2VbHrLpMkemKYPXzlUwe3rYu8ZpQsl/za10RDDNROeex1A1D5hE6FqxnqIN3hCA==
+	t=1796817096;
+	b=adLVwNeYcgjuC/v/ynHSXM4QFoCCQ0G750GQc/NEhpfFVEj4exUNbYxj2iNxxynNKPhv
+	 7EQXQat3hghB3LazJm6fzWy3GJA1OYQoZlTRmnfQ2cYLYvWXjr5xj9HUBCACDqcGWere0
+	 e8g/5CDE6P69ORHhPsPadmXJN2StCKXZwD/LFbRqSa42Z5lOvWoJVw2XbKEgpW1Z56rTS
+	 3PE03vjJfVklIsh94jepBZ65bcObLoC54Fqbi6c++8Op0BjDZHk7HOVr0euf9MK/myRw4
+	 ldRp8DEkpTOZzlyIrOYB1ecFkNxIuUDTQ8+1w2dMdkbxFTZo+uD3zgRO7/h6xLVXJoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817088;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lwUZJ4WMpa84W8HILPRMhUomhT5wr6vCeDBNUrNrIHc=;
-	b=v6C7nbBq7U+JL+jM83uoSG34kXqqrO4j+yYJu31LKznInPubhdGadIn4zyvAqgeCknHU
-	 RtlJVuwuFyqacVaxw9yult8OmtcbXrB/zmyAu0uZblVgvsmIF0M/CWRKn5PrDo0A3SDOl
-	 bemFTJKBaC6bN4SaocBX3CX9aYY5exGc+L2K8lxgBhFdbkw0Bay06DVKhgxLVCtTo9Yx6
-	 a3QYCAI/pngF4NfQiVsLmIeIJMyzncwvdmQF/2pXMS8Smm57ctcBBxOVjzKxPAejmk16B
-	 LWx+jysF9O7VgvkWCMx8DCkuY/qMt44q5hj0kxflsefqIH2+xIdUgYovV+Te6wv2sOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817096;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0FtkPmwHFb5AvT2mXoAxwxP7ZCLY3e7/Ii9gzRt6NS4=;
+	b=F+EjTOC/f0EjVL/RBjFhp6Gw1vfQf3kqt8uTg1fVnC5LC1eTFtjrBcQtqvja34YepEaE
+	 GScehMcNKHiWJf7cX9JrI0lVAenfJGQxS7KQOdhcNoTXTbW8ufmnWrs5mePYsqgzMtnec
+	 tPTKMoflo4qQvU9b5lI9mhzIf7cE8FI8O9xV0qEWZ6UXYpazAulerWxX/eWMoh+0LW/as
+	 0FogRbQVMCjk9vO8lQhmFUBoXsL+SEP+hol30L/wO9dyd+XCOhgxbm6Iabx7URfmSwqpt
+	 GbKj7oOPSZSh0DZnUToUj1tlEsG9bAca5dl1ROlAI0xVnYuT9sICYvr/P2tBVbm5xwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jcuy0QrV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=RGrJdNeQ;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=cvJXLBQg;
+	arc=none smtp.remote-ip=104.30.16.76
+Received: from bg-hg.cloudflare-smtp.net (bg-hg.cloudflare-smtp.net [104.30.16.76])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8895606A330;
-	Wed,  9 Dec 2026 11:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9949606A33B
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:51:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9949606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jcuy0QrV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0761F0092B;
-	Wed,  9 Dec 2026 11:51:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817087;
-	bh=lwUZJ4WMpa84W8HILPRMhUomhT5wr6vCeDBNUrNrIHc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Jcuy0QrVwL3jChNqunnPoB1XN+BsY69JOdXzpzWIxb1V6pqd6RV0F811A4dWjHmm1
-	 ZZt/ge2yujlGLt2cedO7bhKi2zgaqOHzWMC3JLqXWuRGCI4XA/JBZJwP20I63yP3FU
-	 ux4GM67pGrj8N6juYOAEZD5FYpTcR9okkOULFQt1JApY9YhgplCqCbBU7MbvzBT67g
-	 CHhEGkVEKJJBE6FKICELfNrul2y8lsLZS2U7I+V1V09VSJS9ayVeLpbgWbqy7M4kUg
-	 /TytKYn/CEWHyGHTOy7Zb3KD7GEboFCuP4GKoLO5pL3w2k/kPWAfQVIMrouCI1eHCO
-	 QK4PmEjzsqEmg==
-From: Mark Brown <broonie@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Raffaele Tranfaglia <raffaele.tranfaglia@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>, 
- Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org, 
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev, 
- linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
-In-Reply-To: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
-References: <20261206-regmap-kunit-val-bits-v4-0-b8b9bac69d9a@gmail.com>
-Subject: Re: [PATCH v4 0/3] regmap: handle values wider than val_bits
- consistently
-Message-Id: <179674831526.6344.3931549239968640612.b4-ty@b4>
-Date: Tue, 08 Dec 2026 16:45:15 +0000
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=RGrJdNeQ;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=cvJXLBQg
+DKIM2-Signature: i=1; m=1; t=1796817094; d=talkjune.com; mf=PGIxYXVqNGJz
+	dGVzdHZuamR6Mm9nenFsaWVmbWk3ZDJxZmsycWppZXd6M3gzdnY1cGxwamFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:WkZNJdy9+RURqsxdNfl0V8AmOqybbsgGBF3AyA+vYEjJwpc+F0Oe
+	BRYZ2S63dY33qemyUqjkxSS8N+LqUvCvFIHgReb9nmNmxtUwoSoNH5uNv14ZGMWq4I77eV0R
+	W79yCS+WIXG3JebaJt67s0+fEVkDOS7LKBX62T3Dq0R+nve2ZLjjoAXRsVATHEHCoVL+27KN
+	tAy5dbw4Xli+hAaJltB003CoHek2Omib6ziJnqqTd8Nv+AA/f8yp53tjw/nmADD8LBitwtZo
+	R5yoqKC9r9S5ZFG2AkXtpXI3Zi7FExnAywFFeKPfGPrpww8keI+BzXO5RkpIlIXeXMLXuxCK
+	QQ==;
+Message-Instance: m=1; h=sha256:Rl+beYHv9d//RoSSsneXnXMdXEVzTwARsd4V+ZC/
+	nk8=:AaoJccWSpJ9xFsMkzCLVqhwyVWyTQ+bYVSGumhTKTTY=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796817094; x=1797421894; bh=
+	0FtkPmwHFb5AvT2mXoAxwxP7ZCLY3e7/Ii9gzRt6NS4=; b=RGrJdNeQ6KJHZ0GXXhuI9F6c6lq
+	jJoxun3jfOYCFG2E9TVEUMuE6uoMPyGKQ00VefFR2yVRwo1KxAgU/JRoxku5YU5b0pXGwIGjwGt
+	JpwW0l6c2D8gBDL0DgFZKT2dWU0C2CU66EebOlwLSRud1D4eOgavsRehorAouuwSGf+z0x9+K43
+	0CVZSH4n6OC8XGI+OsvNbOjRuHB1OMv7unXf3A/ZnHGUbCg18+uVV3m638Z8rw5QNrM2eZ+1MAK
+	NevvAB7uim8gkhT4E+YmXgelLcSxpy5RHkLPXKT9j9fr+L10Ck9IrYWJDZhS9HtzKMsFb4IbJUQ
+	/qgF0u8K/3TpIJg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=References:In-Reply-To:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796817094; x=1797421894; bh=
+	0FtkPmwHFb5AvT2mXoAxwxP7ZCLY3e7/Ii9gzRt6NS4=; b=cvJXLBQgYqbj5ZpjlkXEt2TyL/0
+	7gAT4F9IAZSl4PT4m+v88k2zG20KeSLfKTcPdj3viL9iA9J02k6Nre6iUB1Cy+AcZHmjprBL9Se
+	e5s2f1c6wWfX6LdtkYA2NOpd125Tt0AYXjBrtKYrLwZJ6uxHhmHFruQIPV2HyN6S1NC8rEqp07U
+	dmOtzkEnQAWbE7gIpZFVdXuCmqHLWHDck0aQs9qek5GXRBSQNODuH820BhqBZ2MPIo/enwhoDjD
+	0dzOa2ffBnucYqcJ81jy6g6ox2g1IrWR+aPv7n+ahyrvNVtb3soJNFqy4Wots0k902wmuS3y5U0
+	xIVA9N/kan1t4RQ==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <V2yVUVemvtahptwAkEJnIKSuRF39AkGjdwfl@talkjune.com>
+Date: Wed, 09 Dec 2026 11:51:31 +0000
+Subject: [PATCH v2 2/2] dlm: check the length of a status request before
+ reading its flags
+To: "Alexander Aring" <aahringo@redhat.com>, "David Teigland" <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com>
+References: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,61 +87,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1844; i=broonie@kernel.org;
- h=from:subject:message-id; bh=RCcEZt1WIew3o3xG25Je+SxTRH0S2MKlMWqT4nU6EJk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlHXZXxnNPbDp8i5dna5/evO2PyhbONvJM/aK+9uEF4
- +23BQ2Pd5SyMIhxMciKKbLEZXG/rC95vYbv4MI2mDmsTCBDGLg4BWAimjsZ/ldxl7RcZdiaufZP
- 4yrBNddi4sTcryjknrdUeWo4QfFA/AtGht/com+l3Std2xVvRL2MrfqnPq+tQSe3cMP889UH8/P
- m8wMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 06 Dec 2026 12:28:06 +0000, Raffaele Tranfaglia wrote:
-> regmap: handle values wider than val_bits consistently
-> 
-> regmap_write() takes an unsigned int, and what happens to the bits above
-> val_bits currently depends on the bus and on the cache type. As agreed
-> on the RFC, mask them in the core, before the cache is updated.
-> 
-> Patch 1 prepares nau8360, which sets val_bits = 16 but writes 32-bit
-> values to its DSP registers, so it would break with the masking.
-> Patch 2 adds the masking.
-> Patch 3 adds the KUnit tests from the RFC, which now pass.
-> 
-> [...]
+receive_rcom_status() reads rs_flags from the struct rcom_status that
+follows the struct dlm_rcom of a DLM_RCOM_STATUS request from a node
+with slot support, without checking that the request carries it.  The
+midcomms receive path only checks that a message holds a struct
+dlm_header, so a 48-byte request makes it read four bytes past the
+message.  They come from whatever follows the message in the receive
+buffer, or from past the buffer when the message ends it, and decide
+whether the reply carries slots.
 
-Applied to
+dlm_rcom_status() always sends a struct rcom_status, so drop shorter
+requests from nodes with slot support.  Requests from nodes without it
+carry none and are answered as before.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regmap.git for-7.5
+Found and written with an LLM coding assistant.  Tested with KUnit
+tests on UML with KASAN that pass crafted status requests to
+dlm_receive_rcom(): on the unpatched tree a 48-byte request from a node
+with slot support, in a buffer of exactly 48 bytes, triggers a
+slab-out-of-bounds read of size 4 in dlm_receive_rcom() (where
+receive_rcom_status() is inlined), 0 bytes to the right of the 48-byte
+region; with this patch it is dropped, while a full request and a
+48-byte request from a node without slot support still go on to build a
+reply.  Not tested on a running cluster.
 
-Thanks!
+Fixes: 757a42719635 ("dlm: add node slots and generation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+Changes in v2:
+- None.
 
-[1/3] ASoC: codecs: nau8360: set val_bits to the widest register size
-      https://git.kernel.org/broonie/regmap/c/15008e68e2f6
-[2/3] regmap: mask values to val_bits on write
-      https://git.kernel.org/broonie/regmap/c/4d4d3b36c5fd
-[3/3] regmap: kunit: add tests for values wider than val_bits
-      https://git.kernel.org/broonie/regmap/c/a7eaa518c1d8
+Link to v1: https://lore.kernel.org/gfs2/4TcqVBIFvtkoT7pbh7mFx0Gi2D0mprxH23=
+Ek@talkjune.com
+ fs/dlm/rcom.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+diff --git a/fs/dlm/rcom.c b/fs/dlm/rcom.c
+index be1a71a63..f9e63dd58 100644
+--- a/fs/dlm/rcom.c
++++ b/fs/dlm/rcom.c
+@@ -238,6 +238,12 @@ static void receive_rcom_status(struct dlm_ls *ls,
+ 		goto do_create;
+ 	}
+=20
++	if (le16_to_cpu(rc_in->rc_header.h_length) <
++	    sizeof(struct dlm_rcom) + sizeof(struct rcom_status)) {
++		log_error(ls, "%s short message from %d", __func__, nodeid);
++		return;
++	}
++
+ 	rs =3D (struct rcom_status *)rc_in->rc_buf;
+=20
+ 	if (!(le32_to_cpu(rs->rs_flags) & DLM_RSF_NEED_SLOTS)) {
+--=20
+2.53.0
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
 
