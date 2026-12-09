@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.71
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796821007;
-	b=sFywcqJ4+lNtCfedCl275XbELYHj0Szinv8Pw8QlDC3Lo/eTuV+lINyxP8kStEx1Wfn3
-	 bpsgO1t+leS4lOxwztnE5KBI0a/ExDVvRbfoZW8i5MLPeB7QjSB3oLxxf22P72aTnq1Pt
-	 RJsPNWa5iMvT19XtLEawuLo4vvXblgSoFmW8EqxHtDz7mDTyRKeAXa4Rc1vvMvbHz31o7
-	 2wtxElbcZYtuyTl9KJ9O6XH6JpOReC5IM24hA1g7aMBNzd1cpKMybnW+zArsp7aS5mVr2
-	 HIcUF/HBGFB+mf5LK5GO2SHZv+j/e72emp4NOdjrkDbmQUi9XmUaeBSHrNXT/BX5HYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821007;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WaK8J1qw0j+OHwwCYKIG7dsdn9k3UDvelVHMwD50wok=;
-	b=y4OTEhMY2/1LtbZ5eGtAPppUFOes77b8fCq+tAKJ6wiDvUxxvtHzxbB80cP+XXv6Itx3
-	 O0gvVngkthnGJ8kHWLi7yCyAq6bj0VE+8LcWyCcSd4aXUSQRdiTufnNlI/OiQ6k5iK9qM
-	 nF0sAyowxiOOM8n1oOMgJYkjJZ2ZTgRfaYA5Br6t3LuQKs440WH5agwmTRTTUXkwRVwsA
-	 5+y3jVMOcTHJKcm5psqcvj0sqHWDNsMegD9dmmg4Bys2eCRQlAIN+U+W1tX8jwtedJDhA
-	 2sF3mNoBJ4Ed2Cigu+poCgB33JxIYV75kbmSFJGjPAU9dY0vqQ62wthPM7QttsRtlSg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=J5NjkxuK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.71
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010071.outbound.protection.outlook.com [52.101.46.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796821076;
+	b=U/59geaoHhDlgkpYxZ+Jt3Sie9RA1BwJpiZGA0MoeVS9vI1RrMCypztDOfg/21Lgt1Sg
+	 DRHmBY/NB/6Mt0EG8B2SnkuoE/TzG6VELJGO2Vk6M9hogQhxDMnx9ucxwpgPIlKyE1yY0
+	 kOD4mVMA7eD0VbBPi558XyxVQ3dQlhQBlNZCY8ilgSPCEVTlw72l9brDysKqNwtDMAMF6
+	 F6XyAcXS2VjCLZ9sBfRFRUDHGmFX1ay+dNe9yAqYMogJs+TTBj4Y7yudDyAgvtR1jUm7I
+	 smEXWOQBfnrserk+bC3C4FdDxaIXbrrqfOtLRUIYV621OeXj7eNzO2hSUdrNmXKPb8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821076;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c+Ei+nA8nCt7X1HegYP/FBkwHZjj7YUaUie/GAKspXI=;
+	b=sAaOZEJj3ZMBKl10eNddwoBKxij6Fu9sRsb7/+WRkbby6buV6lfjC0CyNs+ZOluyhYQz
+	 7QNmra6TnanBdxqtgkhLJigdN7zBq+wWutGW9+mWfOOC91ux9hWSohTT4Ohu5zJF6EWpM
+	 xstQ2eukspnO84s2lRxpKjRnEvdWjh7dcjxi3Gjwa5g6brkWNBFyWC9Xu3OVhMs/VFHpU
+	 j4Q69B5o1Uu7GabppPeHIzT8IEPAQJ6i3hKD4zQRHk9yDNROwaUfhV+JO58M9riZOGVnV
+	 e0bnTXZk6sQxGF3CnoszRsvcYU5MvpYJEuSFgeup6I981yxeTW1t/3FbmIdCGiamGWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLodXSQS;
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293A1606A32D;
-	Wed,  9 Dec 2026 12:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 293A1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3B6606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E3B6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=J5NjkxuK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M0ZEYsgwBMSmV/yACIcT4CN5DxJtkVp8HcTQazAVxMsN8wlm/O+NnY/0cfUg1ELDxomHKZUpNtcYuybdsppt5Pey/x8002nKqHma9hFveJINfnz+FQdRfO3bo3i74xa3lMupwjgLcxdqFhYEo8mjBposy2nxRnc26mg62akDIe/+RJiN1xW437NQWXi4hUK1wPmNEGoFIW+hqNmgDfHohBbi7KCM2K7zcwAgRJSdpcIfgXTNDHd6YKvchGbqkIy6Rskk1V78WUu3ESwZ6SDoKloTSAzi5uFcCoDStrHccvv54BKYDxx/qUnxQ/W7hnXcKm+sZTgmoOdcCrDzocEekg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WaK8J1qw0j+OHwwCYKIG7dsdn9k3UDvelVHMwD50wok=;
- b=NnjOZaCs2Ym0IiWqEPX2wzMR3yfv4qQmZffloMeTFrpz9u3WegM4DtEY6ylFXyyYgF6IGyaN4c7USRA/0DBJ/NsXD4LbjLET//paQJF3nnFdf+M0SVVGhNXtnhnW1WjbLeIMu2tPwQR1u+gRITpNhuvUwl3qCJuXI87ln34lttoZXlDAnpHeg1NwocItIP0KMnI+ynRI6LRlK7pJof+l9X9xNQNT30O07yyiLTGkD/WRQODacgCOTISvZi0aLqDqTvaJEz7DxYxhMkpWbaPxSSD05xqSR+IIGp7BtpqwoXJ5SK1DF7Fz6i4jmiM1QoTba4Jt2Pbn2An7LXndzlyEMQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WaK8J1qw0j+OHwwCYKIG7dsdn9k3UDvelVHMwD50wok=;
- b=J5NjkxuKlyB6M9RUbxTdfxJh3x5CJM6ZKD3ZvDnbBqHz7ZToQeMdUvLCibCNch4cPsYCby095blmSE9QoaW+pA+lprpinigTHrH2/QoIg1kfn74vw5c7qp6kLhbyWqoN2I4r6lNBUYMrzV52XYIAnD5/S6yVc75BJRmTUiazLnzkpK35r5roplVgAtrLCBLvkcSolERVK7g9OgDwfQggcEf7/Mk7LepSnsHWsfl8FeAvag8c0mw0buB86fvVK9JliEzlyrVOzFaz+aPiTI3FFFFXnOemgj5cTutpxUHa1CqscUKlwDDO+Qdkm29nKT8v5k+b0MZ1GGCVlj7ZR/WUtw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by IA3PR12MB861212.namprd12.prod.outlook.com
- (2603:10b6:208:628::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 12:56:44 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 12:56:44 +0000
-Date: Wed, 9 Dec 2026 08:56:43 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Guanghui Feng <guanghuifeng@linux.alibaba.com>,
-	"alex@shazbot.org" <alex@shazbot.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"joro@8bytes.org" <joro@8bytes.org>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"robin.murphy@arm.com" <robin.murphy@arm.com>,
-	"will@kernel.org" <will@kernel.org>
-Subject: Re: [PATCH v7 0/3] iommufd: Recommended reservations query and
- opt-in IOAS reservation
-Message-ID: <20261209125643.GJ139675@nvidia.com>
-References: <179502940167.3851267.4719665473088413793.b4-review@b4>
- <20261119070905.1336240-1-guanghuifeng@linux.alibaba.com>
- <CO1PR11MB483588AF817EADB42F514D398C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB483588AF817EADB42F514D398C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-X-ClientProxiedBy: YT4PR01CA0338.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:fc::9) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jLodXSQS
+Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f1ae9cd0a2so5966355ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:57:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796821075; x=1797425875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c+Ei+nA8nCt7X1HegYP/FBkwHZjj7YUaUie/GAKspXI=;
+        b=jLodXSQSK/8eL+oz/9bC7ipgR4e6kjRiMy7zqmlcMfIb0hVk4ADcJt5Kbc/LhMTClg
+         u6xBBHEtl8cfVgdp4dshimEMq4VqahGcguu7dN6s0eW/d5TpsaVpb9AcsNIftDdku8nU
+         1oGuMf+/D5DHLIX+a5FpIqTBJ6nidGFYYKSAlQQrLC+NWZ4J4yhrpW8+Q5FLzKFVz9MD
+         lAhmeN0PhVUVxEVbolMaCz2pqAjD/ZqGYxOGUd0334/0tlcPRm1c3Dfvf4pMpHUoT4kg
+         Bhk5Vol6I9NqD0+pBVIHwJegpzq5z+GalIWF57fA48jp7sTVvrc2NUQ48MbXcMyGWWis
+         Jz/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796821075; x=1797425875;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c+Ei+nA8nCt7X1HegYP/FBkwHZjj7YUaUie/GAKspXI=;
+        b=B2lr+Rtpot/TiI7iiE3FXab++DdlB9EnXHffWjhBuoi7AXCsK/8TcLX/vP/iGUsIdw
+         ZDG/e3G1a0LRmpxOKr78m+tRP1KFyrrNueNfIKnM17zpqJWpLsEiHEorfB+qM98/lzuS
+         zL3+Gg6DhiKgX4nBXrC3PL+G337en6jca+wF/+Gf52Gn1naqZ1bRKjm805owmIfa26Uv
+         agAzpNcD4JFOlr0hMnSp/71OYDhZ51fEpWuOSRsw6igbvCTOVa0A0gy9ksxWDmVMKbOj
+         8FKTQZ0AdbjbLu8FwHWJsvEf2vOfurfn9FmhsvjSJHfRSkU7OEUVPlUHIDZOu3jNkrOS
+         xlug==
+X-Forwarded-Encrypted: i=1; AL+hErHwo2njDz+FhZYCOJkDJ+Inwc2VnAl6M0fCAupicIGvpmVZV0LA3MSCrY5HvLYbSE4uLMhlu6rpt+cNTlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1BaK3GaB15ZeumOs7HFjJ2j9k0ZEWjrwIO5imTRgYjk3rjdek
+	1cHs51kya5emymliKzI3W31GJHitq2yo8BLS5W79gCMSCCjs64t+N1l8
+X-Gm-Gg: AZFdTZf43SlvqaZcBQeZPryMJu+aVOOW59u57tIVKPuEvByR5lxU5d81waoAZjTueWQ
+	AkhfkmT8q12A3eBKQcR66MBAY8ZKVvPOKgWeuG+U8hcRjHuRxpX+38w79/Z06YKyz/u7bqbHX7I
+	eLv4RX5+huus6E+sn6r0bNRp46uDBuIxRFhSeddKH2VKcyyMcthd6K5NfjkuYW8CZn0XyKTCxoy
+	KndJoWAh+5RzU69XmOt/GLnuQn4kVQ4NLzx68344WFu03Gy2b+Ee7lKrUflbxrGbKvQayaLfeMp
+	Hzn4xosO4Io1LqxIgMhTugF850AgdYJnE9YyRwS+kNMMrB2kHT95Af8nPbJx8/gmfW6a2YNcB8O
+	66hOlqk14cczs/Q1oLXLGgS0zdeNBqKlgxDn7KWJp1AkyIGRoV/m+gMkP/bfLt+8KnKl3nZ1wsZ
+	1Jhc6+VnYoLvxv84+NYbLo3gzKTfUlhADE9DTymodo+ZH/+HB+Yxzhs7ITr+JYop0sdGVcN/fdT
+	/vNXh7/zW5tuAmuBcz63hZtDf9kjCKywkYTaVwrpKUmouzFcvkw4XF7Yg2GU9giMUANarpajhvu
+	mhAdRoJpuUx05Uq85qoSOdcSq2OsXpeYHlKKAh0=
+X-Received: by 2002:a17:903:388b:b0:2ed:379:159f with SMTP id d9443c01a7336-2f42c3ebd8fmr28379195ad.20.1796821074753;
+        Wed, 09 Dec 2026 04:57:54 -0800 (PST)
+Received: from shan-YTG-XXX.. ([64.118.131.36])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c58fdsm16291435ad.27.2026.12.09.04.57.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 04:57:53 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Paul Cercueil <paul@crapouillou.net>,
+	linux-kernel@vger.kernel.org
+Cc: Radu Rendec <radu@rendec.net>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Paul Burton <paulburton@kernel.org>,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH v2] irqchip: ingenic-tcu: use direct MMIO access in IRQ path
+Date: Wed,  9 Dec 2026 20:57:43 +0800
+Message-ID: <20261209125743.328465-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ec5c23f864f975feb85b65a7f074c14ec9d17fd9.camel@crapouillou.net>
+References: <ec5c23f864f975feb85b65a7f074c14ec9d17fd9.camel@crapouillou.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,74 +105,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA3PR12MB861212:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c77aaaf-7b58-41f5-a8fb-08df55f3e09a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|22082099003|18002099003|10067099003|56012099006|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	Lj3BhVEuLxmkEQMlVQUwnHOQmReYO2WeTE2s8SQF8iY68lmRMSyx04agzb0ujfcsDGlPmR5tdUq0PrIZpSegFsYtF1Bws4ANxGzzDZAxkUOlU0bKEGVRsuR2xhqe27D5pg4yl8WHnAw9/QkRsc8x6OmchSFDsz/ld/vcxCipV66nlLRKYuyMMPdINz4fvViVSmURxjOuwZ1nAsHFFbCw3qkGANzPG8zSAxF1pGSsmaeKRkeXIyOCWAG/K40Yoveh/r0yxgLEVHmX1xG32yDjvj+oVXeZ51a0OLu0hZP+QYSfVqHywnJPPF38Ee4nhhaaiw8GzfI4fwWLV7nlzqETgJcLvRqrIDbSHyvTTkj9UTOYQXPnvfcfVyANNFIRwG/M06qYW3H+5okeuWQKefCxSOMmmGaBqVP3rmgVGrnYFmIdJtkY6aMf+Y5+IBmUjPy6aJXbMj6dOESvDRPEvoo7RxEVY8cHuweRJT4Z5SrgTiBLuEe9IqqfqAl/MmwASM3ON7W+iFj1UbSrO7uQ6KK5I3kXb9VbbVmgxVgjD8tW5u7fFDJHh40sboDw9ItiPKC4TGhjc6p0K2JTF9iUlrqqI0L34yMHqhaw1qE4XLuJZezvlsKHubtTFwaWqJn5IKRJ6O3Yj//J83Zv5XtlR1KM0NAojx7vNuv2f/3VLARw7mA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(56012099006)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5o4Oq++ibOVCHmLlP/B9AP8TPBZL0musUNi09zn3xiy6fT0+sNKV58C7byTS?=
- =?us-ascii?Q?fZMRm+qWMpd1vemZ4cP1kiTwnLHrsRI+HNo/PaghAsExVTjbdgRhavqvn/IW?=
- =?us-ascii?Q?BjMAL9bVSNH8ZWuAi4QXCWsUH1M9TJB2/X7T5w3bagM4OHrxkt24FzEqk612?=
- =?us-ascii?Q?LYGIR8rNZZ/cbSGLVgwgopmkLs5hOU20y6vgJvLjNEV1Ane5NpRyaFuqvZ3q?=
- =?us-ascii?Q?f+Um/OZbGU2WJ1yQ04KhHDXV/NBY9X+aoC+rwdS2vJ4IxCGTj7LBuSckPcHu?=
- =?us-ascii?Q?Sbi7Bp9t/kOaioIYRpM7jWqjBAIZhYHQqzGCVkhb8HuJZzFWaONDR48+arSQ?=
- =?us-ascii?Q?UEyYAnLw+QFsb7iSyogMLd16BuDyV7B+ulUmSOQ/qboTDaJoCdMJCttSD7OK?=
- =?us-ascii?Q?VjZt4UTvPAjsLgyx6565UdcWVK1j0dQG2Cg7vNVp3EoOSwwUp8iSzehDQP+X?=
- =?us-ascii?Q?K1nW+Mi04dx+E5TTiL+sP1oixEVNbxK6GB2y6Unm3AmmYIIGhnjDS5Oh7xSV?=
- =?us-ascii?Q?L7/N8Sr5vKE/u5fM5RJKVGHK9nnl7TtH8ZlKi0OW8zeWh83zUgvhOtTmfqfD?=
- =?us-ascii?Q?FwttbGXQeH5pmND/DQppL8+80WPD2PJ1hbOl7dz6AIlGj/30avH+o6Tye9it?=
- =?us-ascii?Q?qkD+8T2Nrflj68gRbNl7qnE8+cUs3GVKeedHzFstXDIvQYXQamA0GnwpggU/?=
- =?us-ascii?Q?+4vAsuI5X6ZdN2IRggdYm7yYk8JdHWN2ggeZX7TrTOYAVLaMU+R+QPIgXGme?=
- =?us-ascii?Q?TfiWtGUMgwvi9LFQ8cSQa6scw4ELeFZwltR+30fdA3zqVWqkzthHXAghooir?=
- =?us-ascii?Q?o/TUVyQi3aIeOaNGr9siJCffU3FIu7iUZZKxldBGPTwGbCay9KNnr6DNkyJ5?=
- =?us-ascii?Q?jyjTHKhkQqWfpmuEuZJLlg61L6dAjpuL45cUtarKwEqFnOe7kEQiDDHUdh5Q?=
- =?us-ascii?Q?w+JBEHv7qxBWjjOSyP7PD7Z0gMOplKjIACgX+9pvRK3zpqJ8/aTHhBxlny5O?=
- =?us-ascii?Q?ncdxT4ptY77C94WQKl9tpbsxQH9mhNAfkOfwuCcvp8CSq9t4RHl9vnWZElJ3?=
- =?us-ascii?Q?c1OnU3l4MuK7CJArxYH/f8aviH/ox5Lv0FS6O6J/sji5LznHnTWsQKvHYvv7?=
- =?us-ascii?Q?erkS5hXK9CyrkB/1GLoP5Ul3VxDL5VT0PIb3bhNM2L6YAiC2QUG29YVdepFB?=
- =?us-ascii?Q?1P8mEykBRUYFdgtJ4IDhMZsCviNeMB0LLydV7o7VL6Rrmqug558vXKpfbnw2?=
- =?us-ascii?Q?LwhSnQl4i3JZiAXwLmRkhFx0k3+BN+FSDmZ04QuEJj09ClBAaU73ujsQQzih?=
- =?us-ascii?Q?8bxobr/un9ZtfHGuuadv/g9nzuGAIBL2i/Dy0qSy6QnxhkIrYT41zb3HWoQy?=
- =?us-ascii?Q?q4q0CACAd6UhofhvjfyWumZslJ6NGIIg0obYwwAJuhr4bq3q0e8d11WdAkFC?=
- =?us-ascii?Q?Zdfr8+kyZsC9h9LE4epKpk7SXZc68ARUiE9E+Giten6NCxGnfuGKL8RjCr/S?=
- =?us-ascii?Q?kFX9FCnJTRwl6oTYYPC5hAd8vKIDeCTItBwSG52QFkvX2h3rrojxx6Z3A7zT?=
- =?us-ascii?Q?0NBhToYTIFT+kMwZYPDZt+9hEFxm3oIepIRLmxbRmr4jABeXRXK41caeGvhh?=
- =?us-ascii?Q?T+wayDDQhaJVuLENvQjBcisRqyzC8/Jy45aEtw0oQLSw75lXhLySpm3muJwU?=
- =?us-ascii?Q?iapD7tVLPzszPFUIq+409061qUssHZgR9d0pV74MoVhG9Kqo?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c77aaaf-7b58-41f5-a8fb-08df55f3e09a
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 12:56:44.4428
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: C4bF5pXqFShoC+dJZQ3CSJliziG1VaWKRTSvyWhqrKauGEMFt/er43x9SBHJGaH+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB861212
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 08:01:08AM +0000, Tian, Kevin wrote:
+The TCU IRQ cascade handler runs under the parent IRQ descriptor lock,
+and the generic irq_chip callbacks run under the generic chip raw
+spinlock. They currently access the TCU registers through a regmap
+returned by device_node_to_regmap().
 
-> not sure why patch3 is necessary. If userspace learns this info, it could
-> manage to avoid recommended reserved ranges on its own and always
-> set IOMMU_IOAS_MAP_FIXED_IOVA.
-> 
-> It's required only when the userspace wants the kernel to allocate
-> IOVA while in the meantime expecting it to honor those extra ranges.
-> but I'm not sure this is so important to justify the change.
+The TCU device node is shared with other drivers, so this regmap may
+already have been created as a generic syscon regmap backed by
+spinlock_t, which sleeps under PREEMPT_RT. Map the TCU registers
+directly and use the generic chip MMIO accessors instead. This avoids
+the sleeping lock access and does not create or register a second
+regmap for the shared node.
 
-I generally hope people use the kernel allocator, and given we already
-have the reservation mechanism in selftests it seems OK to me.
+Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+Changes in v2:
+- Do not create or publish a second regmap for the shared TCU node.
+- Use direct generic-chip MMIO accessors in the IRQ path.
 
-Telling people to write their own allocators makes it much harder to
-use..
+Link: https://lore.kernel.org/all/20261209120316.301331-1-shanshanzhang711@gmail.com/
+---
+ drivers/irqchip/irq-ingenic-tcu.c | 43 ++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 24 deletions(-)
 
-Jason
+diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-ingenic-tcu.c
+index eebfdf107bd9..e9ab234486de 100644
+--- a/drivers/irqchip/irq-ingenic-tcu.c
++++ b/drivers/irqchip/irq-ingenic-tcu.c
+@@ -9,12 +9,10 @@
+ #include <linux/irqchip.h>
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/mfd/ingenic-tcu.h>
+-#include <linux/mfd/syscon.h>
++#include <linux/of_address.h>
+ #include <linux/of_irq.h>
+-#include <linux/regmap.h>
+ 
+ struct ingenic_tcu {
+-	struct regmap *map;
+ 	struct clk *clk;
+ 	struct irq_domain *domain;
+ 	unsigned int nb_parent_irqs;
+@@ -26,13 +24,12 @@ static void ingenic_tcu_intc_cascade(struct irq_desc *desc)
+ 	struct irq_chip *irq_chip = irq_data_get_irq_chip(&desc->irq_data);
+ 	struct irq_domain *domain = irq_desc_get_handler_data(desc);
+ 	struct irq_chip_generic *gc = irq_get_domain_generic_chip(domain, 0);
+-	struct regmap *map = gc->private;
+-	uint32_t irq_reg, irq_mask;
++	u32 irq_reg, irq_mask;
+ 	unsigned long bits;
+ 	unsigned int i;
+ 
+-	regmap_read(map, TCU_REG_TFR, &irq_reg);
+-	regmap_read(map, TCU_REG_TMR, &irq_mask);
++	irq_reg = irq_reg_readl(gc, TCU_REG_TFR);
++	irq_mask = irq_reg_readl(gc, TCU_REG_TMR);
+ 
+ 	chained_irq_enter(irq_chip, desc);
+ 
+@@ -49,12 +46,11 @@ static void ingenic_tcu_gc_unmask_enable_reg(struct irq_data *d)
+ {
+ 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+ 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+-	struct regmap *map = gc->private;
+ 	u32 mask = d->mask;
+ 
+ 	guard(raw_spinlock)(&gc->lock);
+-	regmap_write(map, ct->regs.ack, mask);
+-	regmap_write(map, ct->regs.enable, mask);
++	irq_reg_writel(gc, mask, ct->regs.ack);
++	irq_reg_writel(gc, mask, ct->regs.enable);
+ 	*ct->mask_cache |= mask;
+ }
+ 
+@@ -62,11 +58,10 @@ static void ingenic_tcu_gc_mask_disable_reg(struct irq_data *d)
+ {
+ 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+ 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+-	struct regmap *map = gc->private;
+ 	u32 mask = d->mask;
+ 
+ 	guard(raw_spinlock)(&gc->lock);
+-	regmap_write(map, ct->regs.disable, mask);
++	irq_reg_writel(gc, mask, ct->regs.disable);
+ 	*ct->mask_cache &= ~mask;
+ }
+ 
+@@ -74,12 +69,11 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(struct irq_data *d)
+ {
+ 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
+ 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
+-	struct regmap *map = gc->private;
+ 	u32 mask = d->mask;
+ 
+ 	guard(raw_spinlock)(&gc->lock);
+-	regmap_write(map, ct->regs.ack, mask);
+-	regmap_write(map, ct->regs.disable, mask);
++	irq_reg_writel(gc, mask, ct->regs.ack);
++	irq_reg_writel(gc, mask, ct->regs.disable);
+ }
+ 
+ static int __init ingenic_tcu_irq_init(struct device_node *np,
+@@ -88,19 +82,19 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 	struct irq_chip_generic *gc;
+ 	struct irq_chip_type *ct;
+ 	struct ingenic_tcu *tcu;
+-	struct regmap *map;
++	void __iomem *base;
+ 	unsigned int i;
+ 	int ret, irqs;
+ 
+-	map = device_node_to_regmap(np);
+-	if (IS_ERR(map))
+-		return PTR_ERR(map);
++	base = of_iomap(np, 0);
++	if (!base)
++		return -ENOMEM;
+ 
+ 	tcu = kzalloc_obj(*tcu);
+-	if (!tcu)
++	if (!tcu) {
++		iounmap(base);
+ 		return -ENOMEM;
+-
+-	tcu->map = map;
++	}
+ 
+ 	irqs = of_property_count_elems_of_size(np, "interrupts", sizeof(u32));
+ 	if (irqs < 0 || irqs > ARRAY_SIZE(tcu->parent_irqs)) {
+@@ -129,8 +123,8 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 	gc = irq_get_domain_generic_chip(tcu->domain, 0);
+ 	ct = gc->chip_types;
+ 
++	gc->reg_base = base;
+ 	gc->wake_enabled = IRQ_MSK(32);
+-	gc->private = tcu->map;
+ 
+ 	ct->regs.disable = TCU_REG_TMSR;
+ 	ct->regs.enable = TCU_REG_TMCR;
+@@ -141,7 +135,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 	ct->chip.flags = IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_SKIP_SET_WAKE;
+ 
+ 	/* Mask all IRQs by default */
+-	regmap_write(tcu->map, TCU_REG_TMSR, IRQ_MSK(32));
++	irq_reg_writel(gc, IRQ_MSK(32), TCU_REG_TMSR);
+ 
+ 	/*
+ 	 * On JZ4740, timer 0 and timer 1 have their own interrupt line;
+@@ -174,6 +168,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
+ 	irq_domain_remove(tcu->domain);
+ err_free_tcu:
+ 	kfree(tcu);
++	iounmap(base);
+ 	return ret;
+ }
+ IRQCHIP_DECLARE(jz4740_tcu_irq, "ingenic,jz4740-tcu", ingenic_tcu_irq_init);
+-- 
+2.43.0
+
