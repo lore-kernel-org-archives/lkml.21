@@ -1,61 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796842489;
-	b=EicXeOHks3SENP0W/DV9M0MJOAlubKHjkqJ/Gk00YKKesaB8TlG++fIUOZH9wrEmWcHo
-	 itV7qmsBp3fsAyfuMZrCxlhlOYfDlXZ7xJvE5kTaUC201yiG6sdYjROx25fUq/A8gWtaZ
-	 Y7cKfoVQQUApTESqRj7/V5tRtK9tCmf/HEohyt825eAe2976msY9rc6ZBNCmcbdzdERQ/
-	 QF1gU7BxLgCH+ufPGdhfL3HV2f51XtYTLdVw5ztTBUHqUM5ZMnNQusiRUFYG0UHUhtDM5
-	 QCtC9dqSzYBF3E+B0vIhs5mgJuNsUxjNMYykoAZ7NDUpzJIAqZTsYyD+XGZb2e0zVBQ==
+	t=1796842521;
+	b=x53PqkpB3OvyX+uG1EVz1SICA5oSiRwlsAcc6/y/VL517kxSxGzSGAvmRqbixXNzqr9O
+	 sT/1sdyFxPgW4ZW8Chu6GEFDfGzTVS9MDtA7Fu+9knoIJ/0e3QyH2SkZXDm12ra3d9nQV
+	 36UAakeOfNLZxKGqfncWaboc8zntoyjR82lI5lyOTjry18MaZgBkNGCbDbxLgIwxBDceF
+	 wXyH+d2Mlz79EYIy3x7YvdRWRffSZyqW60/+V6okF0qPgvVEKYk1BzWtym6YLUcSjmvit
+	 fGAVGGw+OgaSreKpvAJbNC39rgc63cLvm1gwiDhLdBPeBjHDzcXJZdJ/3vsDQkoGLiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842489;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=0c5fkOLSdHYI/2Bi1Uuu3UVEGel0163oJFCLY9yGQ1I=;
-	b=HAO5hxbWAkUzwiwoPBkkhNPKZ2OpSLOkgvTP7IOA8RCeRaRlpF4n5JG3AjMNmGN7a60C
-	 ClJI0CY1ACaZEd5cyZDQ7HWe8PfMAU+17E8DpELc5Epc595cT00twSVMcEai7nMZvRxf7
-	 vZy1F0u/tgtzS5CzMii37v5ZcJzWkHaxwIykp8zCV6W5Qt+v/DjwZRVo6m/Nhze5mLqoK
-	 aTtmTjpnwbanCURHZ/BZt4Am1BGOtwNi2yMvkqhxpSXjfwSVHWVlTj0AR6ROBOzh06nAz
-	 jH4jTv6/YfbaK/MpqyUtwgfGZbpRa2QJ3E3BfMeliK54I0DRHQR8GSg2+N0iR285pkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842521;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:Message-ID:To:Cc;
+	bh=Ztp/L7TIKKZlkQFbiJVgzSoac0wqBi/CNyolmyEYEJw=;
+	b=rktu6ISydV3Fi9gNpN7wvrL7VFfurlBG+L65W5NpBr1yXKWFycQYa/PMSsKHv/xVXDcR
+	 nerHutRLM49tuSeI8i9E7UMOX62scS9+6f9VpblbK6/+MQKG+KwJNgKLKKVT0WenrgKsg
+	 hrN04vNZKczT/oJF/kk2S5oZK4dKtcfNeQsTPYfKCDSMkmKVsPLt8UqCy7DCyKHlmAaPg
+	 1VSEvOCo4eL4CSSiFpycTeQ8C7m4T5QXSaTmR8QWMDeExRQcbxjb7W2hI5flC+8WdP/4G
+	 TmOrX2+ieGNeY3MAzChnF6FK5YdI22K3dbBw9MUNu8a8HwRQmTzMWmnOr8ufsPbC9aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mct2BBbq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Njzux3bf;
+	arc=none smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B9A0606A687;
-	Wed,  9 Dec 2026 18:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44377606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:55:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44377606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mct2BBbq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480231F00A13;
-	Wed,  9 Dec 2026 18:54:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842489;
-	bh=0c5fkOLSdHYI/2Bi1Uuu3UVEGel0163oJFCLY9yGQ1I=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Mct2BBbqbREU+n55KFn/DuliAro2Aewj0yfwFYxptjlSwrXubblmlhfGEwCOwNXR3
-	 HhVNp8GkGFABUPXEzqABBa7Xmu/XwALoNJX6kj9PFjTrf7fSmTVvC4rJGFoVvv1YJD
-	 jhin9aaYsTjVv95bjbRJ8EdRya7OuDUbI3DbRbA5YYTfR/y/l+Zh583/nasotIUpfj
-	 eFayeQLc1cx7bO61yimYf0K+1ZHG3U4MUguJ5qeQ5oXSPYXg0zOk5HyIT/0aiTcy0S
-	 WHkXC/zaaM3uk8z8VTtAiLAk2CKi56V1NkDwc+4wXJ5xVGzaoN7WRWsKTuGFMlLnbV
-	 z1jGSjfHJMFYA==
-Subject: Re: [PATCH net v5] octeontx2-af: Fix BPID leaks in NIX backpressure
- enable/disable
-From: netdev-bot+sashiko@kernel.org
-To: nshettyj@marvell.com
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- rkudurumalla@marvell.com, sgoutham@marvell.com, rkannoth@marvell.com,
- gakula@marvell.com, sbhatta@marvell.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org
-Date: Wed, 09 Dec 2026 18:54:47 +0000
-Message-ID: <179684248784.3148.9738214999043774611@kernel.org>
-In-Reply-To: <20261207035221.1170815-1-nshettyj@marvell.com>
-References: <20261207035221.1170815-1-nshettyj@marvell.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Njzux3bf
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso10762411fa.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:55:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796842519; x=1797447319; darn=vger.kernel.org;
+        h=cc:to:message-id:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ztp/L7TIKKZlkQFbiJVgzSoac0wqBi/CNyolmyEYEJw=;
+        b=Njzux3bfSg8Ei4nv12JI2s4ELi5LFanBwn8n9nTcRmK35gJF4bN3KcsMv+hHg/umpc
+         /aRryHwsy1i0EgJdeMxLhBY0yKvF8+P+Mg6eS6CV/11LmKRe0sqNzOEYUKfIZ2E0/52A
+         uSLMxHkuZzTMl9GhvUTAsXi+KHpu/2Wd2I5q9idJlFXb/9JTbS1f8rlZyAFousvKwqkP
+         2QctFm/i6oMcNN9atBhHk1jihjeLHNLbuxualBT8910N7GRm7IebERRE6l6pTszkE4iU
+         1Lkgk3eGIsEZOnHdW3qvhZKh4whG4/jXp8wpCa+/wGlXdnWdfT/GPIzXgfapfzDR5EoJ
+         BTTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842519; x=1797447319;
+        h=cc:to:message-id:subject:date:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ztp/L7TIKKZlkQFbiJVgzSoac0wqBi/CNyolmyEYEJw=;
+        b=mWVEPPUw3AO1wmP7sj1XwQBi4qTUL7NISLdj0as2uLUvwd6rdgiet9YuCqmUolPwtf
+         gJTcww7zH0JTf6YeTsyHeATjD3FYwvz7zwQ1Qnw2XgU0r/6hOsUmgSZYyLGvIupm5F/3
+         Vdyqc1qHvrQ2nEdukhCx6epXJlJI9ql5KcHzKcVYT07/KQ2MdThb322IQ2jXA5/+XrCT
+         yETpriV3+gP7Xcujf0NVTTESz8oKmTWXe3lN61qBznY62vSmNK/eg1V/e/bLk/3+fmnm
+         Ye2qR2QDqTO4rv2q37gHCuNY4LLQ1TZLPRsA5pE7HBmBFMNginMfWmRC9uEoqrWN5Z0O
+         r4Cg==
+X-Forwarded-Encrypted: i=1; AL+hErGI83Bj/woj1KxbIDIqJy9faWENDtfkUKt8LSeEzD9j6q+yvm+T7xxhYLx/RJyNQCAWOcU8WMz80RUyQB4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXigO4ngcKhIozNGpLOravTdJCWM6f1cO1ITAyXVhCgSOm3Kq9
+	UK57wqcofpK7Ch2MtaKU7R7zGOiwwqGh/gfWquQvwQ43jkPz+/4kxIw9
+X-Gm-Gg: AZFdTZcEgZEeCLY1kXoUR/qVPezIoYZFH2lnAwkZh/hqm0D7wK+P+rSCX8cfEMxb6Yl
+	GZ9PB+o1r/e4H0errFj5wFuVnPP8g37+UjHQ9PTuyJDBz7Bjowipa2TWzCOzgbCn5nSJZZY7KhR
+	sqbAj/cAFMNSOvSXKk1W67LDkkTVCsdgHAabskLpqJOABghSPOZ3r6NXtWrAels5kZ5utOuMIB5
+	EJKWy5aIlmqcTWKz7Z7nhsq+LsFVVN1JLv9vpFBJPgbIB5xBJ9eGl3EESPBruzBTEzhNO7dT/I7
+	gM4FtA+fcAv+n05TrV+9BzIOxAgy0LGf6GSYRJ7I2k1qozsi4UZf4CCaHaxZPTuQtKd+ZpBfoMp
+	WG3lV2YiYjvBFIfHyulyIlC07Hhq7gUeBEh7Fw3UMGMoM4Kmq/olkHD12ziYbRNy1Admn1JZCLq
+	chEjRVigVGb8kfOdKg3OvwOmPeyNzZbZtQ5SNK5byKLn7uiyim9uV2iv3KOtrUzasoItSBwZU/j
+	0aFGeZg+3cyxodMvHPrYpy+amxmp1zusLWKvq8p/dTWQYsQOtOR9lmZuZDdUBI80Vo6Sx/SUF/e
+	6BUpeXJfolUfd+Wr3B617kv0eh2pwy4XG3f6uly4movP8X0QZu1Bpx8=
+X-Received: by 2002:a05:6512:3a8a:b0:5c3:b437:2925 with SMTP id 2adb3069b0e04-5c3b4c09384mr900161e87.24.1796842519246;
+        Wed, 09 Dec 2026 10:55:19 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b459632esm722411e87.13.2026.12.09.10.55.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:55:18 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+Date: Wed, 09 Dec 2026 21:53:56 +0300
+Subject: [PATCH] i2c: cs75xx: reject unsupported transfer flags before
+ starting
+Message-ID: <20261209-cs75xx-i2c-transfer-flags-7ddf9318deae-v1@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,269 +90,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+The adapter implements seven-bit addressing and fixed-length messages.
+The I2C core checks adapter length quirks but does not check all message
+flags against the advertised capabilities. For example, a variable-length
+SMBus block read is processed as a fixed-length read and is reported as a
+successful transfer without receiving the advertised data.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 1
+Validate the complete message array before driving the bus so a bad
+message cannot cause a truncated combined transfer. Continue to accept
+the DMA-safe buffer hint for programmed I/O.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+---
+This applies independently of the earlier IRQ teardown patch. Tested
+against i2c/i2c at 8ba659b8abe6. With the driver callback and a mock
+bus, invalid flags in the second message cause no bus activity; a
+write followed by a DMA-safe read still transfers both messages.
+Codex assisted with the review and callback tests.
 
-- [High] An LBK VF can still leak LBK BPIDs by sending repeated
-  NIX_BP_ENABLE / NIX_CPT_BP_ENABLE requests on a channel that is…
-- [Medium] nix_bp_chan_disable() decides which LBK BPID to release by
-  reading NIX_AF_RX_CHANX_CFG[8:0] without checking whether BP_ENA (bit…
-- [Medium] FLR reclaim is the fallback this patch relies on for LBK
-  BPIDs.
-- [Low] The subject 'octeontx2-af: Fix BPID leaks in NIX backpressure
-  enable/disable' undersells what the patch does, and the patch combines…
+ drivers/i2c/busses/i2c-cs75xx.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---
-
-octeontx2-af: Fix BPID leaks in NIX backpressure enable/disable
-
-This patch reworks nix_bp_enable() and nix_bp_disable() so that LBK
-BPIDs are allocated once per programmed channel, allocated up front with
-rollback on failure, and released on disable only when owned by the
-requesting pcifunc. It also adds channel range validation, snapshots the
-mailbox request fields with READ_ONCE(), and replaces the u16 channel
-loop that could wrap.
-
-> octeontx2-af: Fix BPID leaks in NIX backpressure enable/disable
-
-[Severity: Low]
-This isn't a bug, but the subject only talks about BPID leaks. Besides
-the leak, the patch also:
-
-  - fixes an out-of-bounds __clear_bit() in nix_bp_disable() for a
-    register BPID below free_pool_base, such as the reset value 0
-  - fixes a mailbox handler infinite loop when the u16 chan wrapped
-    past 0xFFFF
-  - adds channel range validation that rejects requests which used to
-    succeed
-  - adds error checking for the NIX block lookup in nix_bp_enable()
-
-Could these be split into separate patches, each with its own subject
-and Fixes tag, so they can be reviewed and backported independently?
-
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> index 199723d5ec947..0b5f4c1d03155 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-
-[ ... ]
-
-> @@ -599,18 +600,61 @@ static u16 nix_get_channel(u16 chan, bool cpt_link)
->  	return cpt_link ? chan | BIT(11) : chan;
->  }
->  
-> +static void nix_bp_free_lbk_bpid(struct rvu *rvu, struct nix_bp *bp,
-> +				 u16 bpid, u16 pcifunc)
-> +{
-> +	int idx;
-> +
-> +	/* Skip channels never enabled (reset value 0) or not using an LBK bpid */
-> +	if (bpid < bp->free_pool_base ||
-> +	    bpid >= bp->free_pool_base + bp->bpids.max)
-> +		return;
-> +
-> +	idx = bpid - bp->free_pool_base;
-> +
-> +	/* Only release the bpid if it is owned by this function. */
-> +	mutex_lock(&rvu->rsrc_lock);
-> +	if (bp->fn_map[idx] == pcifunc) {
-> +		rvu_free_rsrc(&bp->bpids, idx);
-> +		bp->fn_map[idx] = 0;
-> +		bp->ref_cnt[idx] = 0;
-> +	}
-> +	mutex_unlock(&rvu->rsrc_lock);
-> +}
-> +
-> +static void nix_bp_chan_disable(struct rvu *rvu, struct nix_bp *bp,
-> +				int blkaddr, u16 chan, bool cpt_link,
-> +				int type, u16 pcifunc)
-> +{
-> +	u16 chan_v = nix_get_channel(chan, cpt_link);
-> +	u64 cfg;
-> +
-> +	cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
-> +	rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
-> +		    cfg & ~BIT_ULL(16));
-> +
-> +	if (type != NIX_INTF_TYPE_LBK)
-> +		return;
-> +
-> +	nix_bp_free_lbk_bpid(rvu, bp, cfg & GENMASK_ULL(8, 0), pcifunc);
-
-[Severity: Medium]
-Can this free a BPID that the channel no longer holds? The write above
-clears only BIT(16) and leaves the old BPID in cfg[8:0]. The release
-here then runs without checking whether BIT(16) was set in cfg.
-
-nix_bp_free_lbk_bpid() checks only the pool range and fn_map[idx] ==
-pcifunc. It has no way to tell whether this channel still owns the
-BPID.
-
-Take an LBK VF A that has a link channel and a CPT channel
-(chan | BIT(11)):
-
-  NIX_BP_ENABLE        link reg = P | ENA, pool index 0 allocated
-  NIX_BP_DISABLE       link reg = P (ENA clear), P freed
-  NIX_CPT_BP_ENABLE    rvu_alloc_rsrc() returns index 0 again,
-                       CPT reg = P | ENA, fn_map[0] = A
-  NIX_BP_DISABLE       link reg still reads P, ownership check
-                       passes, P is freed
-  LBK VF B enables BP  B is given P
-
-After this sequence, A's CPT channel and B's channel are both armed with
-P. The allocator records P as held only by B.
-
-Redundant disables happen in normal use: otx2_init_hw_resources() calls
-otx2_nix_cpt_config_bp(pf, false) unconditionally.
-
-Would it make sense to release the BPID only when cfg & BIT_ULL(16) is
-set, or to clear cfg[8:0] on disable, or both?
-
-> +}
-> +
->  static int nix_bp_disable(struct rvu *rvu,
->  			  struct nix_bp_cfg_req *req,
->  			  struct msg_rsp *rsp, bool cpt_link)
-
-[ ... ]
-
-> @@ -629,26 +673,19 @@ static int nix_bp_disable(struct rvu *rvu,
->  		return err;
->  
->  	bp = &nix_hw->bp;
-> -	chan_base = pfvf->rx_chan_base + req->chan_base;
-> -	for (chan = chan_base; chan < (chan_base + req->chan_cnt); chan++) {
-> -		chan_v = nix_get_channel(chan, cpt_link);
-> -		cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
-> -		rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
-> -			    cfg & ~BIT_ULL(16));
->  
-> -		if (type == NIX_INTF_TYPE_LBK) {
-> -			bpid = cfg & GENMASK(8, 0);
-> -			mutex_lock(&rvu->rsrc_lock);
-> -			rvu_free_rsrc(&bp->bpids, bpid - bp->free_pool_base);
-> -			for (bpid = 0; bpid < bp->bpids.max; bpid++) {
-> -				if (bp->fn_map[bpid] == pcifunc) {
-> -					bp->fn_map[bpid] = 0;
-> -					bp->ref_cnt[bpid] = 0;
-> -				}
-> -			}
-> -			mutex_unlock(&rvu->rsrc_lock);
-> -		}
-
-[Severity: Medium]
-The commit message counts on FLR to reclaim any LBK BPIDs that are not
-released here ("so FLR could no longer reclaim the rest"). Does that
-reclaim still run if the VF detaches its NIX LF before the FLR?
-
-rvu_nix_flr_free_bpids() returns early when nix_get_struct_ptrs()
-fails:
-
-rvu_nix.c:rvu_nix_flr_free_bpids() {
-	...
-	err = nix_get_struct_ptrs(rvu, pcifunc, &nix_hw, &blkaddr);
-	if (err)
-		return;
-	...
-}
-
-nix_get_struct_ptrs() returns NIX_AF_ERR_AF_LF_INVALID when
-!pfvf->nixlf. rvu_update_rsrc_map() clears that flag on detach:
-
-	pfvf->nixlf = attach ? true : false;
-
-nix_bp_disable() fails the same way once nixlf is false.
-
-So if an LBK VF enables BP and then sends detach_resources before FLR,
-its BPIDs stay allocated, with fn_map pointing at that VF, until the AF
-driver is reloaded.
-
-There is a second gap. Neither FLR nor NIX LF teardown clears BIT(16) in
-NIX_AF_RX_CHANX_CFG. A BPID freed by rvu_nix_flr_free_bpids() can
-therefore stay armed on the old channel and later be given to another
-function. Is that intended?
-
-> +	/* CGX may use up to NIX_BPIDS_PER_LMAC channels (PFC) */
-> +	if (type == NIX_INTF_TYPE_CGX) {
-
-[ ... ]
-
-> @@ -771,37 +821,57 @@ static int nix_bp_enable(struct rvu *rvu,
-
-[ ... ]
-
-> +	chan_base = pfvf->rx_chan_base + req_base;
-> +
-> +	/* Get all bpids first so a failure leaves the channels untouched */
-> +	for (i = 0; i < req_cnt; i++) {
-> +		bpid = rvu_nix_get_bpid(rvu, pcifunc, type, req_base, req_cnt,
-> +					bpid_per_chan, i);
->  		if (bpid < 0) {
-
-[ ... ]
-
-> +	for (i = 0; i < req_cnt; i++) {
-> +		chan = chan_base + i;
-> +		bpid = bpids[i];
->  		chan_v = nix_get_channel(chan, cpt_link);
->  
->  		cfg = rvu_read64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v));
->  		cfg &= ~GENMASK_ULL(8, 0);
->  		rvu_write64(rvu, blkaddr, NIX_AF_RX_CHANX_CFG(chan_v),
->  			    cfg | (bpid & GENMASK_ULL(8, 0)) | BIT_ULL(16));
-
-[Severity: High]
-Does this still leak an LBK BPID when NIX_BP_ENABLE or
-NIX_CPT_BP_ENABLE is sent again for a channel that is already enabled?
-
-For NIX_INTF_TYPE_LBK, rvu_nix_get_bpid() always takes a fresh bit from
-the pool:
-
-	bpid = rvu_alloc_rsrc(&bp->bpids);
-	...
-	bp->fn_map[bpid] = pcifunc;
-	bp->ref_cnt[bpid]++;
-
-The write here then masks off the BPID already programmed in cfg[8:0]
-and never releases it.
-
-nix_bp_chan_disable() now frees only the BPID it reads back from the
-register. The overwritten BPID therefore stays allocated and owned by
-the VF, and only rvu_nix_flr_free_bpids() can reclaim it.
-
-A VF that keeps sending enable with chan_base = 0 and chan_cnt = 1 can
-drain the LBK free pool (bpids.max = max_bpids - free_pool_base) until
-rvu_alloc_rsrc() returns -ENOSPC. Every LBK function on the NIX block
-shares that pool, so the other LBK VFs would then fail BP enable with
-NIX_AF_ERR_INVALID_BPID.
-
-Backpressure on the re-enabled channel also stops working. Auras and
-CQs set up with the BPID from the earlier response still assert the old
-BPID, but the channel now listens on the new one.
-
-The commit message says "every NIX_BP_ENABLE request leaked one BPID".
-Isn't the same leak still reachable through repeated enables?
-
-Could nix_bp_enable() check BIT(16) and cfg[8:0] first? If they hold an
-LBK pool BPID owned by pcifunc, it could reuse or release that BPID, or
-reject the request.
-
->  	}
-> -	rsp->chan_cnt = req->chan_cnt;
-> +	rsp->chan_cnt = req_cnt;
->  
->  	return 0;
->  }
-
+diff --git a/drivers/i2c/busses/i2c-cs75xx.c b/drivers/i2c/busses/i2c-cs75xx.c
+index c5365448c..18badc0ec 100644
+--- a/drivers/i2c/busses/i2c-cs75xx.c
++++ b/drivers/i2c/busses/i2c-cs75xx.c
+@@ -253,6 +253,14 @@ static int cs75xx_i2c_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
+ 	u32 val;
+ 	int i, ret;
+ 
++	/* Validate every message before starting a combined transfer. */
++	for (i = 0; i < num; i++) {
++		if (msgs[i].flags & ~(I2C_M_RD | I2C_M_DMA_SAFE))
++			return -EOPNOTSUPP;
++		if (msgs[i].addr > 0x7f)
++			return -EINVAL;
++	}
++
+ 	/* Another master may hold the bus for a whole transfer */
+ 	if (readl_poll_timeout(i2c->base + CS75XX_I2C_ACK, val,
+ 			       !(val & CS75XX_I2C_ACK_BUSY), 100,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207035221.1170815-1-nshettyj%40marvell.com
+2.53.0
+
