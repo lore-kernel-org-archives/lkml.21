@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814214;
-	b=mQEkgsBUNICo4Gs500ZJDOjBukeOus0FG/LtlRKJFPW7Sy2O0M5blSoKKlJ6+kX2WpNO
-	 URvL+o2j8nP/Ut9ZWWplD4fUdObNgxZB/tSiI+ssi48plQFZ3/au8SGfNRMl3hrJV/uTG
-	 If6R9jUj8p1Vwp1fZYYX+XFdft03wrdbvEF1igPmrqSfKOveCCTf0fbsiOOeg3OHfiJ0v
-	 M/Yua9kShw/xd9lreVKngBIynm1FfXNuwNTAlVNdM4GwttHBAGe+bGZRn18SdNs/nCGVx
-	 pRhYZPd2SuFYyGkSW6egbeiuuFgNTa3u0qhRa5LQyFW7AQPJLvFKSM+gfzy38zTx4rw==
+	t=1796814218;
+	b=rDDXP4n8p2miAA1EgtuQyVZ5QGr1n0yV4bh6paI4n+900CkW60Rpm1jep0iXh6WgWpZh
+	 HhE6mwvRWKgQfwRZ7lZCweAbmTOmT45yqvFB1l9PYe2GXdtowo9rDk5ZpgXEfMN8cxfUv
+	 UCt6vwu3t4iBOcmgPBbSZpuSvnK2N/zrTyoqrQ12mWwKtosJHMVJ8X0U/6ZJIiYI7SKrl
+	 yVlndI2QXrKSMIo0m7jMKj9VjmykMDyMuCOXKAX4L4AG9zO5JZ6z2BsXAVnEVAoBhyNxt
+	 Qs/64SPo90Rf/mKHas6K22yqDAZ66n6Pn9zz0dlGOoZlerTMxpI0uoJ9PpG2TO+MeDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=TX10bxNM8F+7gLZ27VVmimpVo4hX5w+rZc9AVC6qc9E=;
-	b=lXbad0jOjnVve/7uNyyJeMR7+DqNeK8svRODwds4mptrTf+A0VbUPBJzwmTZ3lTBc1NV
-	 TsPzOfy/K1snw1Mr12V0YvxusulSw3MmQspg7DOe9XcsxG5Cpde425JhLQxGvSJ+OwkqA
-	 8xtFocEFtUQpkFyP0+sDQpGKsu4nx2RoH6v5FK8TFpz/TyYDMYzS04QCaSh9mHluVEBjG
-	 gGy5cX/lgZsMj/ZA/zMMhfuJzDKkvXWaZng/Of6gm3NUpc11cP7BGtGqXbBYKodRoUTkZ
-	 y/WtY/nG8fnl5eUy/2zVp0Z1H9Oi2qudi6bVxZd/JWf4wJm3/LMPeGmu3gqloKvsHQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814218;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=xCcqLrOWU1VHYXwI4EUGpe/6J0idrBoePxpkj89Fw9E=;
+	b=PzbdODvqO39ftKTiGWHGx+KNzcLori1T/vl+rF9LUDtEO+//kcb23fINn3ZqZ7SCI0xw
+	 7gxgEx3TzCsXh6FBHnorFuwQudXVsc0c1zVy0lFcUMnEPcNKF+Zjn6HMFmwOq7Z3jdQ7S
+	 SXC141Ew0S8Sp2KvUHGq0PA7deUenquQb/oUL1OyqqhkjJagWKZ76z4Uew0InHKTUZwsA
+	 axLzWUhE5Y+Tytd14tCBGPTkgSG+CqiBeYxywkMgJBkQGXM1wwyZGqdLiJ44TJYOeXaTz
+	 pqCALLDp3gN9o/QJdPYY8ydfvuVdCqg2Svv5eYBKe8FBQ8yainhNfarRMgpggoOyFWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fRbC5Jaw;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HpLuZTtz;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E38C606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E38C606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3551F606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3551F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fRbC5Jaw
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-49d05d51553so5460865e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:03:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796814212; x=1797419012; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=TX10bxNM8F+7gLZ27VVmimpVo4hX5w+rZc9AVC6qc9E=;
-        b=fRbC5JawNmQE3Nc8S4nLqv5ceOsgU+dbevyNdJqAXWE0AX8E7X5i4W8pmIo5UzQ2wL
-         N/rc5GkavhDgUCnGKR6VPgkNgele9MVCjfZGHYU0oPNBtUYp8raBAzRJAWfST4XpX3JV
-         dfPr1gJoFRgXqEt70QoIkCHYmQy01BeNAA75QPMXNMN0PeN9pW6BtB3lP03a0IS0AyZH
-         KXxvqIUc1oyyBGJ2m+Mc0RyziKuU53zqbkGapc/xMI7ZmfYrkoG7NyE0oWPM+Of9Y9JN
-         PLCujOhyP602s5a/ldUcxu4y3eHpU3A7PjCN8QaOMEBfcd370joSX37MTpK/rMaXOtT1
-         1XKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814212; x=1797419012;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TX10bxNM8F+7gLZ27VVmimpVo4hX5w+rZc9AVC6qc9E=;
-        b=wMHedFwPYcYNCBG3rZtnRjc5hYK0ZOmEoN+wkHZ/8/vhDLfw2FerKxEuRFsyw9E1iF
-         WuJbpFFdamMOtjcXlYjy0rNDtqfjtfpiAGmq+aQ1Ivp7I01q0rIX/Ae7dgEGj7aEaopz
-         Qa9hEDRA4dUIHLwcSU5kdphUMlqf0QH/Or5maPqXibDBreYPM0kdkw8E35k4rIeWAM57
-         JSfXl6W8eM5nn4sq/PUqGFgbSRdC/MUuZ/fv3R3NU1o07S//FTi2K10SZUTFD8Q5rx58
-         +I5lqeSEmzqen47cHn2QQ7h2RvYUejR7KZ7eu3vu4uh+yxv5vyABWiXnTn97sd3wRzUk
-         Sczg==
-X-Forwarded-Encrypted: i=1; AL+hErF6+NKjIUBdJqZJ+yNzQiFC9wk6dLHX6yTjhLxD9TuroIgfm+r8Je/3W9g195SeVqnn8n1volzcTZ3WqjI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z95chF7zSpKItvfUWWtL16YwmJQZ8GplFeb3oe4a8W/KSDmaJkB
-	5My62rUBvCIf0ziyIJcr5oTRToGfKvLicDfHe9PdjJ/e/53fISLg4Mf2
-X-Gm-Gg: AZFdTZdvr7PlrGhHEIMg5Wr9l6A+nWDnQB9tCt1p3UW4IJQMFA/Vra1go6TRZ0o6zCs
-	Jmn62SKg0tTyTfaTluFDr92WAJzuKHoxtcJfSBmX11IgOOpM+Zy6iVfD70Up3eueDnH6ec3QxRu
-	W/cbJdHjEfa/YnF/cvLhw17BAKksCjalLzcWpxvQJfav2plupBM/xABZROdwi43TeOpgq+nj40D
-	g+SLeeGJLWOtm+lIHGkLS8vroG7C5VB3/QYG+07GYBDlhnw8JocQUYf0bOP8hXzpDeWiW1iSCh0
-	hUKa+/ljMLidSFE5gSfZkPHWUimXWCDYHZaIKSZOtj3quNsNhK5s8yZrgOIQXW/qj06fA7S5BXK
-	HBegQ8E3Y10BYfr5C58v03gXbnPAt0HIeGOyVSJ/F1mZcrT0nEyGYgQAfg7tXOddNkjIl+Eq05R
-	fGTij146XWl3XYn3rQh8lbpjY7/RmWYoG7/yasaWVll0bXdBREQbEy2drjNA9Jg6TezRSs3O3ec
-	0Lfxx0O+KEgioynW/2n45vJiyu9GftSzsDXgn+o1LGBfqBZ1rvO3SS4PeQk2w4J9yeyESekEJKN
-	t0coTMdkRCpz/c2eoYlMh4Y5/OW3ZHpcS1Fl5vtuq2M114Ulw+bNo2FNanuZeLmaL7h/AfLNAEj
-	/Ep+m
-X-Received: by 2002:a05:600c:4e8b:b0:4bb:a602:6c8b with SMTP id 5b1f17b1804b1-4bc0ed24c6emr50762985e9.14.1796814211622;
-        Wed, 09 Dec 2026 03:03:31 -0800 (PST)
-Received: from [192.168.1.42] (115.red-2-136-224.staticip.rima-tde.net. [2.136.224.115])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11da44e0sm28183435e9.10.2026.12.09.03.03.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:03:31 -0800 (PST)
-Message-ID: <22362c7f8f4f62cd927765756d1c7ddb70867648.camel@gmail.com>
-Subject: Re: [PATCH v3 1/4] drm/amd/pm: move
- smu8_populate_umdpstate_clocks() up
-From: Timur =?ISO-8859-1?Q?Krist=F3f?= <timur.kristof@gmail.com>
-To: hornejd@etsu.edu, Alex Deucher <alexander.deucher@amd.com>, Kenneth Feng
-	 <kenneth.feng@amd.com>
-Cc: Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>, David
- Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Lijo Lazar
- <lijo.lazar@amd.com>, 	amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, 	linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 12:03:29 +0100
-In-Reply-To: <20261205-smu8-overdrive-v3-1-46890aa116e7@etsu.edu>
-References: <20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu>
-	 <20261205-smu8-overdrive-v3-1-46890aa116e7@etsu.edu>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HpLuZTtz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796814218;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xCcqLrOWU1VHYXwI4EUGpe/6J0idrBoePxpkj89Fw9E=;
+	b=HpLuZTtzEgJ/lAfHA1NAh8/nOCIDWyR1hyjO7XhclkXFyzi1uGjZTlRtpQfGjgrjTaVWE3
+	w2vSfr7krul9CMAhP/ymKs0/rzHqauB8fWczeRxXYZEYSQzywMzwb1ESzD3S5gB3retm1+
+	bDlH85e2qEHlbM0VFwJrsnV24wiWNQE=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-368-_BcLBrloMeuY3aO5Lk8scQ-1; Wed,
+ 9 Dec 2026 11:03:30 +0000
+X-MC-Unique: _BcLBrloMeuY3aO5Lk8scQ-1
+X-Mimecast-MFC-AGG-ID: _BcLBrloMeuY3aO5Lk8scQ_1796814207
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4E9C31967C41;
+	Wed,  9 Dec 2026 11:03:27 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 7C08819560AB;
+	Wed,  9 Dec 2026 11:03:20 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	aleksander.lobakin@intel.com,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	henry.w.tieman@intel.com,
+	anirudh.venkataramanan@intel.com,
+	michal.swiatkowski@linux.intel.com,
+	jbrandeb@kernel.org,
+	preethi.banala@intel.com,
+	kiran.patil@intel.com,
+	dan.nowlin@intel.com,
+	stephen@networkplumber.org,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	alexander.nowlin@intel.com,
+	aleksandr.loktionov@intel.com,
+	ivecera@redhat.com
+Subject: Re: [PATCH net v2 09/10] ice: program multicast magic wake before tearing down the main VSI
+Date: Wed,  9 Dec 2026 12:02:43 +0100
+Message-ID: <20261209110246.1130521-5-poros@redhat.com>
+In-Reply-To: <179676856564.3148.17705932843715031405@kernel.org>
+References: <20261207102028.1027184-10-poros@redhat.com> <179676856564.3148.17705932843715031405@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,75 +104,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Sat, 2026-12-05 at 23:52 -0500, Joshua Horne via B4 Relay wrote:
-> From: Joshua Horne <hornejd@etsu.edu>
->=20
-> The overdrive support added next updates the UMD pstate clocks from a
-> new helper placed before smu8_set_power_state_tasks(). Move the
-> function
-> above it, so that no forward declaration is needed.
->=20
-> No functional change.
+On Tue, 08 Dec 2026 22:22:45 +0000, netdev-bot+sashiko@kernel.org wrote:
+> [Severity: Medium]
+> In its new position, ice_setup_mc_magic_wake() runs while the netdev is
+> still registered and before ice_deinit() sets ICE_DOWN. Can a later
+> ndo_set_mac_address call undo the WoL setup that was just sent?
 
-I would prefer to just add a forward declaration in the patch that will
-use this function, in order to avoid the extra churn.
+[...]
 
->=20
-> Signed-off-by: Joshua Horne <hornejd@etsu.edu>
-> ---
-> =C2=A0.../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c=C2=A0=C2=A0=C2=A0 |=
- 24 +++++++++++-
-> ----------
-> =C2=A01 file changed, 12 insertions(+), 12 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-> b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-> index 5a3f697a37a2..a19f7a258c67 100644
-> --- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-> +++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c
-> @@ -846,6 +846,18 @@ static int smu8_update_low_mem_pstate(struct
-> pp_hwmgr *hwmgr, const void *input)
-> =C2=A0	return 0;
-> =C2=A0}
-> =C2=A0
-> +static void smu8_populate_umdpstate_clocks(struct pp_hwmgr *hwmgr)
-> +{
-> +	struct phm_clock_voltage_dependency_table *table =3D
-> +				hwmgr-
-> >dyn_state.vddc_dependency_on_sclk;
-> +
-> +	hwmgr->pstate_sclk =3D table->entries[0].clk / 100;
-> +	hwmgr->pstate_mclk =3D 0;
-> +
-> +	hwmgr->pstate_sclk_peak =3D table->entries[table->count -
-> 1].clk / 100;
-> +	hwmgr->pstate_mclk_peak =3D 0;
-> +}
-> +
-> =C2=A0static int smu8_set_power_state_tasks(struct pp_hwmgr *hwmgr, const
-> void *input)
-> =C2=A0{
-> =C2=A0	int ret =3D 0;
-> @@ -986,18 +998,6 @@ static void smu8_reset_acp_boot_level(struct
-> pp_hwmgr *hwmgr)
-> =C2=A0	data->acp_boot_level =3D 0xff;
-> =C2=A0}
-> =C2=A0
-> -static void smu8_populate_umdpstate_clocks(struct pp_hwmgr *hwmgr)
-> -{
-> -	struct phm_clock_voltage_dependency_table *table =3D
-> -				hwmgr-
-> >dyn_state.vddc_dependency_on_sclk;
-> -
-> -	hwmgr->pstate_sclk =3D table->entries[0].clk / 100;
-> -	hwmgr->pstate_mclk =3D 0;
-> -
-> -	hwmgr->pstate_sclk_peak =3D table->entries[table->count -
-> 1].clk / 100;
-> -	hwmgr->pstate_mclk_peak =3D 0;
-> -}
-> -
-> =C2=A0static int smu8_enable_dpm_tasks(struct pp_hwmgr *hwmgr)
-> =C2=A0{
-> =C2=A0	smu8_program_voting_clients(hwmgr);
+> The commit message says the call is placed "as it was done before that
+> commit". Since ICE_DOWN is no longer set at this point, does something
+> else need to block MAC and WoL changes between here and ice_deinit()?
+
+Correct, the old code had ICE_DOWN set by then and the patch does not
+bring that back. I see the sequence on E810 with WoL forced on, for a
+bonding slave the write from ice_setup_mc_magic_wake() is followed by
+the one from the address restore. Without the patch nothing is
+programmed at all, so a bonding slave that gets its address restored on
+unregistration ends up no worse than today, and every other port gets
+the wake setup back. Blocking address changes for the rest of
+ice_remove() is a separate change, I will send it as a follow-up.
+
