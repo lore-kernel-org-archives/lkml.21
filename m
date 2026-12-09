@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797840;
-	b=PLwqSbz3I7Q647kuHAmMud3gh+9hbH/lUH79db5yEaAAmgu6iKUpEwH0U+oiD0Mm4Cln
-	 6WViPIX0V6MMQIlFRROVqmwUiIVMImnpG2qAkBIwpKXhGrHqJ/IJMS1FrzPyJouo/JJ25
-	 ktnNY3ZqL0pGkLZBA5zZQ6hOklam0uJvIwtsfu8TrJjTGlh5/6rxCwqIPi8W0K1wI21W1
-	 JE+0o7Czks+p/ZEEccfMsbtaYK8Vqc7deYq5RH84siXwrmKOvqdXbSSNEiGlCR0nMop23
-	 0kDU9s4KRe91ntKPcTajLRdBXo87hWcjQd6MZsmsv2vvm0N0BA9GfrHln9Zhlosxvyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797840;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=34aHd0sMWp2nauiLDcSPW6EwCflhN38ZSNu0wW9XF2w=;
-	b=aEdYCFLWvALR+K+s3cLSU3+OWXyTLQdLERMb/Q8AMXHwMM2NhKmZX50hweLjpgQAle/2
-	 HjcBJl3csm3w2T5k3BkNDDw5iTAydttcdsRY269p2eD6hO8sT8FDpdVbrGbKiaWAIJis1
-	 1tX2VkI42iSxCl/iRQ5HweujeBPl9Ci1Hx5E2QAF5DE9ve78GC8ow15uEaToLenk8pzyl
-	 sYK4Ru9vF5nb+wi/5DfKHESTcOgva6+8/+EcNqgMoTZgUQVeSDVKGgu2+hoykZPxvw9AB
-	 BzIRP+6bbW4kTmpW8vys5R3Iw1QXN8zhKXi30PqpQ/pGwMt6pGpBb8wHT3+s2l3MQXQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H4gHOgZ7;
-	arc=none smtp.remote-ip=91.218.175.2
-Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796797876;
+	b=h3facXKG7+Bw71IoxgrAV8+mSPT5mk6xtxWQYQkDAT3+YFQZUfciUMHINGpt2bwpST/R
+	 sG1k6RTfd/21O7SyA7Yecz4Zjc6OCQeVXzsV9YQHcQZ4Qd7Pp75fjclRAM7Lkpgm7MOfS
+	 Hmdq+mtcq1yiMYGLLOTT8v+oxIYEj+qD6Dgnyr+yPGUe3OLXtVCczOwRlBbMWY7WWTkpB
+	 lYUKzDOJHQ1ASEUnJYcCZx8xJkLnKTwTk4h1KQ4qVRs+S14t6pHHUlKDrYAXl0tJW6v1l
+	 kzb/wW0676Ygt+E25QqcSXAzkGjFki9tvWDYjqI7ivf6qcp7nsBb4dA9bNGjUkJmD3Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797876;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=x5YwNgddURCa60u6WnKh6DaFgzcBMtDCkMTo9y7dYns=;
+	b=faDNrQx0BNookQGLfDuWqliLMhpIhvjb/RcduEqPOeHqfrMmNrhp/+BOZfWR1yowepdP
+	 BhBLCRslI0oL28T+rhR7pynJKZXJxrwtn7+b/jCcj8wJQxe6W8MDDQnvxYjSeDpTEt+/x
+	 5e68cGoTufcHno9BkVKGzex6RinyI7CbW4NBQyycSTMEcYMYhzZ8MWlUv82EqH8zBjQAt
+	 MBzCHaYN5X5QdUsyQQbNcyfKK9JocIkO77u0nb2JTU4g6VQJkoWaxI8WylNutcJmqe91P
+	 DaHtZ+pRLC2Dx+m7TzTYgnbpgg8OFLnVhqsgH2I3dvzf9MoAonX+zpbQt3Qgfm6u82A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuVPq0Us;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4876606A339;
+	Wed,  9 Dec 2026 06:31:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WuVPq0Us
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796797876;
+	b=FtyjzZy/GEIZ1TwIErPYsQJ8jzP3bwmVLx4wX47XYOeV5TiSHaKYeYLTvUMH5fBvZcGv
+	 DRWDYRX5LQNntvD3i1BokoDzJKrqjWVZ4XDnQ7TNc8TkSOgtg23HCVpK6/Z97/v/VCtEN
+	 kLuXD90R/JT0AafXbqvgQ8lpJ1tkOZS3bW688opUMRnqf+YndqKAs/8w7YyoUYi+15iBn
+	 0U0/vQ6BUPrTqAbdJ4MwpsJYx/YJrW0fCSeDOdagn/brYzz79GZdstHa52SHt+44KJ4B5
+	 97KmsyL+nU9MtsgEEiUFyMdgt7KVH128IeN+sQX/H7a7l/5d1qN3Gdwkfxj+Ilif0MA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796797876;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=x5YwNgddURCa60u6WnKh6DaFgzcBMtDCkMTo9y7dYns=;
+	b=3G8IOsdpiUczq0zRlc/ucJ8QmpQn1FrfQEscc8H5Dd9Sn1N6GSUKy1yj6rEgLszTiqtj
+	 qTmp4RpPrKXNb5F5lOSd5EUq6YCY3NpEYR3p9GqTtkQTvz6rDXji0OMQC/0ijXj3PgV33
+	 msqZzeQP4YeGducgcbf1vlNU7YNHlGFbKQtesafXoZlwDNU3gOOvWTfNdWrDNFy64ptf9
+	 9vVWWX760leg+u9+FtWF52ArlTcd+0JXBiKzaJltXJg9pTR/G43LMq2POPziU4lR9pOOE
+	 bHf9xSJYE0n68OldXEEOEyLMXcurXn97SNGwczYm4a8Qe3QbjOyWdgQpWn+3BrL2OWg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC14606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:30:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC14606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=H4gHOgZ7
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=CvQ9pV2pIS/Jsy5njPqQPdaR/6MZFJEHlX7agTp6C7I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796797838; v=1; x=1797402638;
- b=H4gHOgZ7OangHxmr6bvPUHYu2A1I1WsqPKCqIkSHfe4V3cDNyYZsxbMOYUuw8NBbNJWWbEDQ
- WwI56+Z+Ks6teSY1wnpQb3MtadwF6U2TT7UutUplHT3zEGaM/0+nNPVT/sQYbZ237JbxFRYXWTk
- kUo1yq10/CJCDQBvLH6ntX2I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 6a3d3add9eba9aea;
-	Wed, 09 Dec 2026 06:30:37 +0000
-X-Mizu-Trace-ID: 6a3d3add9eba9aea
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 08:30:33 +0200
-From: Matti Vaittinen <matti.vaittinen@linux.dev>
-To: Matti Vaittinen <mazziesaccount@gmail.com>,
-	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	Rodrigo Alencar <rodrigo.alencar@analog.com>,
-	Joshua Crofts <joshua.crofts1@gmail.com>,
-	Kim Seer Paller <kimseer.paller@analog.com>,
-	Ariana Lazar <ariana.lazar@microchip.com>,
-	Janani Sunil <janani.sunil@analog.com>,
-	Angelo Dureghello <adureghello@baylibre.com>,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 5/5] iio: dac: bd79703: Support ROHM BD7971x DACs
-Message-ID: <67adcdf861c0d722663b40fa8d16410f5e13fe3d.1796797097.git.mazziesaccount@gmail.com>
-Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
-References: <cover.1796797097.git.mazziesaccount@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E08A41F00A11;
+	Wed,  9 Dec 2026 06:31:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796797876;
+	bh=x5YwNgddURCa60u6WnKh6DaFgzcBMtDCkMTo9y7dYns=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WuVPq0UskElVHr2bBil9QgO3HSDhx9A0a04dbHqsHWfgeCfJ4WGQscRqeUuAT/wdP
+	 skQJTdt1TRqCcmnrqg+FL90nyJx2uR3AsjfesR5oMujN9bLVNbneQY9uoOqK170fzY
+	 KTVnmO6jN61GuguCR1i0cGpozNALtjZ+nVXPOft3gnUxLacNxx5pxupEpi+NTDmBV/
+	 dAwyzCa7S1iQD1tqm3CY8l2F0nfREAPWcL1a+Os5j2fvZ8HzQLTNiuCCUmpLgSd18f
+	 IOKupB23Y5c5i+92alWUf2yUEeVV8OOiT5rD1e6uO/65VOXFpynAetBsnedeOdZiHZ
+	 2wodZpQCn/qNQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6E2235175F;
+	Wed,  9 Dec 2026 06:31:15 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Date: Wed, 09 Dec 2026 06:30:52 +0000
+Subject: [PATCH v3 1/3] dt-bindings: thermal: amlogic: Add compatible
+ string for C3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,308 +83,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="TPCrKv7Y2ls8wivm"
-Content-Disposition: inline
-In-Reply-To: <cover.1796797097.git.mazziesaccount@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-c3-thermal-v3-1-cbf64958257c@amlogic.com>
+References: <20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com>
+In-Reply-To: <20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com>
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Liming Xue <liming.xue@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796797873; l=913;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=J/w87uliXI0xyAfTUiq1B1N9YGVHIvcgLGXxO9PbVK0=;
+ b=J+Izl9XSV8nNyrQDjvDekj4nqbJ4K4ik4NwErtJg/1NnwFfUIk5pJGdrgoTyZCuPtt0TWv3FV
+ dBFLDXM+fIzAzlhl99019pxfbMcTBTgO6viGlpoXHfJ3qfMGzQ/j2c6
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Reply-To: xianwei.zhao@amlogic.com
+Content-Transfer-Encoding: 7bit
 
---TPCrKv7Y2ls8wivm
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-=46rom: Matti Vaittinen <mazziesaccount@gmail.com>
+Add the compatible properties for Amlogic C3 SoC family.
+C3 family supports only one thermal node - CPU thermal
+sensor.
 
-The BD7971x are logically similar to BD7970x. Main difference is the
-amount of bits in DAC-word. The BD7970x had 8-bit DAC whereas the
-BD7971x use 10-bit DAC word.
-
-The SPI data format differs. The BD7971x requires two least significant
-bits to be zeroes, and carries the DAC word in following 10 bits. The
-channel number is in highest 4 bits.
-
-Add support for the BD7971x family of DACs.
-
-Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
-
+Signed-off-by: Liming Xue <liming.xue@amlogic.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
-Revision history:
- v2 =3D> v3:
- - Reworded config title to contain same part name as driver
- v1 =3D> v2: (As suggested by Andy and Jonathan)
- - Fix the subject line (add missing iio: dac: -prefixes)
- - Improve comments
----
- drivers/iio/dac/Kconfig        |  12 +++-
- drivers/iio/dac/rohm-bd79703.c | 103 +++++++++++++++++++++++++++++++--
- 2 files changed, 106 insertions(+), 9 deletions(-)
+ Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/iio/dac/Kconfig b/drivers/iio/dac/Kconfig
-index e373885e7c7a..675aa599e0a0 100644
---- a/drivers/iio/dac/Kconfig
-+++ b/drivers/iio/dac/Kconfig
-@@ -429,12 +429,18 @@ config AD8801
- 	  ad8801.
-=20
- config BD79703
--	tristate "ROHM Semiconductor BD79703 DAC driver"
-+	tristate "Driver for ROHM Semiconductor BD79703 and similar DACs"
- 	depends on SPI
- 	select REGMAP_SPI
- 	help
--	  Say yes here to build support for ROHM Semiconductor BD79703 Digital
--	  to Analog Converter (DAC).
-+	  Say yes here to build support for a few ROHM Semiconductor Digital to
-+	  Analog Converters (DAC).
-+
-+	  | 8-bit   |  10-bit | channels | voltage ranges |
-+	  | BD79700 | BD79710 |    2     |  1 (VCC)       |
-+	  | BD79701 | BD79711 |    3     |  1 (VCC)       |
-+	  | BD79702 | BD79712 |    4     |  2 (VFS, VCC)  |
-+	  | BD79703 | BD79713 |    6     |  2 (VFS, VCC)  |
-=20
- config CIO_DAC
- 	tristate "Measurement Computing CIO-DAC IIO driver"
-diff --git a/drivers/iio/dac/rohm-bd79703.c b/drivers/iio/dac/rohm-bd79703.c
-index b6508e1e1c4f..35c80a46ea2d 100644
---- a/drivers/iio/dac/rohm-bd79703.c
-+++ b/drivers/iio/dac/rohm-bd79703.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0-only
- /*
-- * BD79703 ROHM Digital to Analog converter
-+ * Driver for the ROHM BD79703 and similar Digital to Analog converters.
-  *
-  * Copyright (c) 2024, ROHM Semiconductor.
-  */
-@@ -17,6 +17,8 @@
- #define BD79703_DAC_BITS 8
- #define BD79703_REG_OUT_ALL GENMASK(2, 0)
-=20
-+#define BD7971X_DAC_BITS 10
-+
- /*
-  * The BD79703 uses 12-bit SPI commands. First four bits (high bits) define
-  * channel(s) which are operated on, and also the mode. The mode can be to=
- set
-@@ -38,11 +40,28 @@ static const struct regmap_config bd79703_regmap_config=
- =3D {
- 	.cache_type =3D REGCACHE_MAPLE,
- };
-=20
-+/*
-+ * The BD7971X uses 16-bit data transfers. Four high bits define the chann=
-el
-+ * and following 10 bits define the DAC word. Two last bits must be zero.
-+ *
-+ * Let's try having the 4 channel-bits as an address and following bits as=
- data
-+ */
-+static const struct regmap_config bd7971x_regmap_config =3D {
-+	.reg_bits =3D 4,
-+	.val_bits =3D 12,
-+	.max_register =3D BD79703_MAX_REGISTER,
-+	.cache_type =3D REGCACHE_MAPLE,
-+};
-+
- /* Static, IC type specific data for different variants */
- struct bd7970x_chip_data {
- 	const char *name;
-+	const struct regmap_config *regmap_conf;
- 	const struct iio_chan_spec *channels;
- 	int num_channels;
-+	unsigned int num_bits;
-+	unsigned int l_shift; /* BD7971x have DAC word shifted by 2 */
-+
- 	/*
- 	 * Some ICs use VFS-pin for full-scale voltage for first N channels.
- 	 * We need to know these channels to get correct scale
-@@ -72,7 +91,7 @@ static int bd79703_read_raw(struct iio_dev *idev,
- 	else
- 		*val =3D data->vcc_mv;
-=20
--	*val2 =3D BD79703_DAC_BITS;
-+	*val2 =3D data->cd->num_bits;
-=20
- 	return IIO_VAL_FRACTIONAL_LOG2;
- }
-@@ -82,14 +101,24 @@ static int bd79703_write_raw(struct iio_dev *idev,
- 			     int val2, long mask)
- {
- 	struct bd79703_data *data =3D iio_priv(idev);
-+	/*
-+	 * The DAC word is unsigned, so we can do this assignment w/o worrying
-+	 * about the negative values. On BD7971x we shift this left. Even
-+	 * though we know the DAC word on BD7971x is only 10-bits, let's still
-+	 * avoid shifting signed values as it might cause problems if we
-+	 * one day support greater DAC words.
-+	 */
-+	unsigned int tmp =3D val;
-=20
- 	if (mask !=3D IIO_CHAN_INFO_RAW)
- 		return -EINVAL;
-=20
--	if (val < 0 || val >=3D 1 << BD79703_DAC_BITS)
-+	if (tmp >=3D 1 << data->cd->num_bits)
- 		return -EINVAL;
-=20
--	return regmap_write(data->regmap, chan->address, val);
-+	tmp <<=3D data->cd->l_shift;
-+
-+	return regmap_write(data->regmap, chan->address, tmp);
- };
-=20
- static const struct iio_info bd79703_info =3D {
-@@ -156,30 +185,84 @@ static const struct iio_chan_spec bd79703_channels[] =
-=3D {
-=20
- static const struct bd7970x_chip_data bd79700_chip_data =3D {
- 	.name =3D "bd79700",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79700_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79700_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79701_chip_data =3D {
- 	.name =3D "bd79701",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79701_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79701_channels),
- 	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79702_chip_data =3D {
- 	.name =3D "bd79702",
-+	.regmap_conf =3D &bd79703_regmap_config,
- 	.channels =3D bd79702_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79702_channels),
- 	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD79703_DAC_BITS,
- };
-=20
- static const struct bd7970x_chip_data bd79703_chip_data =3D {
- 	.name =3D "bd79703",
-+	.regmap_conf =3D &bd79703_regmap_config,
-+	.channels =3D bd79703_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79703_channels),
-+	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD79703_DAC_BITS,
-+};
-+
-+/*
-+ * The BD7971[0,3] have same number of channels as BD7970[0,3]. Also the S=
-PI
-+ * command number for 'set DAC and output fir channel N' is same, although
-+ * bits where the value is placed differ. We can still use the same channel
-+ * config and only provide a different regmap config.
-+ */
-+static const struct bd7970x_chip_data bd79710_chip_data =3D {
-+	.name =3D "bd79710",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79700_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79700_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79711_chip_data =3D {
-+	.name =3D "bd79711",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79701_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79701_channels),
-+	.num_vfs_chan =3D 0,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79712_chip_data =3D {
-+	.name =3D "bd79712",
-+	.regmap_conf =3D &bd7971x_regmap_config,
-+	.channels =3D bd79702_channels,
-+	.num_channels =3D ARRAY_SIZE(bd79702_channels),
-+	.num_vfs_chan =3D 2,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
-+};
-+
-+static const struct bd7970x_chip_data bd79713_chip_data =3D {
-+	.name =3D "bd79713",
-+	.regmap_conf =3D &bd7971x_regmap_config,
- 	.channels =3D bd79703_channels,
- 	.num_channels =3D ARRAY_SIZE(bd79703_channels),
- 	.num_vfs_chan =3D 3,
-+	.num_bits =3D BD7971X_DAC_BITS,
-+	.l_shift =3D 2,
- };
-=20
- static int bd79703_probe(struct spi_device *spi)
-@@ -200,7 +283,7 @@ static int bd79703_probe(struct spi_device *spi)
-=20
- 	data =3D iio_priv(idev);
-=20
--	data->regmap =3D devm_regmap_init_spi(spi, &bd79703_regmap_config);
-+	data->regmap =3D devm_regmap_init_spi(spi, cd->regmap_conf);
- 	if (IS_ERR(data->regmap))
- 		return dev_err_probe(dev, PTR_ERR(data->regmap),
- 				     "Failed to initialize Regmap\n");
-@@ -247,6 +330,10 @@ static const struct spi_device_id bd79703_id[] =3D {
- 	{ .name =3D "bd79701", .driver_data =3D (kernel_ulong_t)&bd79701_chip_dat=
-a },
- 	{ .name =3D "bd79702", .driver_data =3D (kernel_ulong_t)&bd79702_chip_dat=
-a },
- 	{ .name =3D "bd79703", .driver_data =3D (kernel_ulong_t)&bd79703_chip_dat=
-a },
-+	{ .name =3D "bd79710", .driver_data =3D (kernel_ulong_t)&bd79710_chip_dat=
-a },
-+	{ .name =3D "bd79711", .driver_data =3D (kernel_ulong_t)&bd79711_chip_dat=
-a },
-+	{ .name =3D "bd79712", .driver_data =3D (kernel_ulong_t)&bd79712_chip_dat=
-a },
-+	{ .name =3D "bd79713", .driver_data =3D (kernel_ulong_t)&bd79713_chip_dat=
-a },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, bd79703_id);
-@@ -256,6 +343,10 @@ static const struct of_device_id bd79703_of_match[] =
-=3D {
- 	{ .compatible =3D "rohm,bd79701", .data =3D &bd79701_chip_data },
- 	{ .compatible =3D "rohm,bd79702", .data =3D &bd79702_chip_data },
- 	{ .compatible =3D "rohm,bd79703", .data =3D &bd79703_chip_data },
-+	{ .compatible =3D "rohm,bd79710", .data =3D &bd79710_chip_data },
-+	{ .compatible =3D "rohm,bd79711", .data =3D &bd79711_chip_data },
-+	{ .compatible =3D "rohm,bd79712", .data =3D &bd79712_chip_data },
-+	{ .compatible =3D "rohm,bd79713", .data =3D &bd79713_chip_data },
- 	{ }
- };
- MODULE_DEVICE_TABLE(of, bd79703_of_match);
-@@ -271,5 +362,5 @@ static struct spi_driver bd79703_driver =3D {
- module_spi_driver(bd79703_driver);
-=20
- MODULE_AUTHOR("Matti Vaittinen <mazziesaccount@gmail.com>");
--MODULE_DESCRIPTION("ROHM BD79703 DAC driver");
-+MODULE_DESCRIPTION("Driver for ROHM BD79703 DAC et al.");
- MODULE_LICENSE("GPL");
---=20
-2.56.1
+diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+index e72cb39ac635..ec9fc0399d4c 100644
+--- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
++++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+@@ -24,6 +24,7 @@ properties:
+       - enum:
+           - amlogic,a1-cpu-thermal
+           - amlogic,t7-thermal
++          - amlogic,c3-cpu-thermal
+ 
+   reg:
+     maxItems: 1
+
+-- 
+2.52.0
 
 
---TPCrKv7Y2ls8wivm
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsY9YkACgkQeFA3/03a
-ocUAPQgAsS6f20Mcy9hXZ5oHuv/CuelL9EdHEInNrLKbq2qfR1EXxbaanVTxCzxU
-AGeYo7mhPcjcRAn+SUnZLET2QrFz2szrd8zr60nM8U48YrSKrzqqBk8eJpW8Ctg3
-g/sY3/rX6W8+9X8c80ORYhrGqeUqh4KaqQ//oO1s5WV7Nrt4bK+KMdgFL+yvnGdQ
-dI4AxockP1ZXjtMSNGfeD7i6zCENBe/CaB88qa5Chpu3lWa/vh3VBRHYBdsBbj2H
-7b4tTRwgUU3GxUOmMz6xku83q3UZN0vGhk1sqMmNu9Kd6wMa3tktVsEvj9qrYNIQ
-FlDz8V9dw1nHoTpj13EaYlNxiPRXSA==
-=NVKh
------END PGP SIGNATURE-----
-
---TPCrKv7Y2ls8wivm--
