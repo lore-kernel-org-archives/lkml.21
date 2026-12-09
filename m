@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808588;
-	b=CAgowM0j8/AbtvdbtmrRVIe1KTgkQIszRtcq3VQxIBtTxDS39cFEeQJgSZy8SoLa5sbT
-	 qHBH5Vg4bye3GGRFJdh4Rxg3IxD7RCIIWzq0Wib7obn8niMG7cXB1phPl1X1byLiUOIFJ
-	 xlAIgrpRci6SREL4k7NYVCjYJNnbFLWGZN0m3oATG1CLQ3PPhUMwE5usJ3bIMzDFQsiPH
-	 w95xuxR8NpCxQ+AnPyueZ6J2nWrS2JUBKDU5IJIBwwHaK0kgkCdFzXRPuSv/XcR5F8+Em
-	 btdEgfFwEIX2FEmN6cjZjlJeUh9YqhIhcBPOqDmd3qqmeajJW+B6dTvvY8fHhQvYBXw==
+	t=1796808594;
+	b=qV1G7SKElaPdHJu1mHXgY3RDKJhFjttlfPKgwAqzfamQfwItXARZGXj09c/L4UXCj2Hq
+	 kKBFgoMYo+hKJRAMpILVpojiOuNLHhxo1LarviIwhdeEmTLO6wH3RYHoN7i1rm6KaquVj
+	 oTm1jJgdLo0T9c1N96h9TaFOzglUPL0IXbiRJWJBN9oqyWpvSpv8xtPt4BxN5PHID3sZZ
+	 kKbbtXnxHAbYVyzDAWPLMXDF1mN2HnCV6w/EhygL7LNvwT/AfX2G28SbwMnwRnHwaB/tf
+	 HVES/eAOQupFhQbn08KoPV4KXCPUHpP5mFiSOfjvlEbLqKkT0Zid61yJBPyKDte6eYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808594;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=uTPvSNeC35rQM7Xd1bQ0iR3fqfyFnqKXbpFptBUTi88=;
-	b=ucHfjzqYldDWKvp6USLtMFWJHkwyQQ/wkOJDa2mK0E4+P0NgOUB57/7Jd1LsejwhHi4w
-	 Z6/qMFylu8ogMbnP3OnzTwrF1KtFhLl1P2ppdtSVF6DuOg2EwkltqK3q7Iwe8wxaTbhWS
-	 TpOWP3Ub87Nr62hkNGUTxf+qYnia6FKcnXp5LLoUv89HOTVH4TChqE3HrGeJR3wsok5Dx
-	 rrn5QFoofIvm0OGeTBn/ARW87RSXys43ICDuXHkKBBt4/VL+cSL35XC6pyQLKUoPRPtVR
-	 OP1I/EMLCPMC8Tcffk+Wix1IFmQht6aLKQjcDrC/zqPRe9BRHmfq7FXgLBlukhHylkw==
+	bh=Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=;
+	b=Q2JHyAB37wapQC3gVoJJwZnuTJYsqESHhpznTLdwK49NduJ2YYF3fMYJ6dKJZgCiVSt9
+	 XQAJrfaEKnGKQrL9aGdo2VPjcY9OicqMmuKDi5gOmKYETgcz3/I8HtZ7S+8U2l7aLYdDj
+	 A+MODcrpeyTmfPLD4KlN9+22Twacs3Z/GmbqoDcD10JuWY7dQ/26DsR/dor/7zEBGIOln
+	 ww2kOS+9rD8YQeeopLcZLqdpjGdqAt4ITmN5DvAFxv963PzEiZv5rU9WkY2qnXWEO1RCT
+	 ntvAitz63WTLf77JI4sXVAYiRWguHvycHZw/cVgcMyWUd/i/SDTeM/8+I9SFra13iPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CicYVQ85;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V2bEBtEN;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="V7XG/mmO";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jRM7JLCM;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7AD606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:29:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A7AD606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A9D606A33B
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A9D606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CicYVQ85;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V2bEBtEN
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aIPL1467472
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:29:46 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V7XG/mmO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jRM7JLCM
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97arW12697858
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:29:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uTPvSNeC35rQM7Xd1bQ0iR3fqfyFnqKXbpFptBUTi88=; b=CicYVQ85/i3Disd3
-	1cVhF/Azmiyup3h+/vzo1yf2P/CsbbdD3q6jPQqddUZgBCxD0GBqAgT9UgUe79Lt
-	u3GGaWIyB/O++u89RE+QfHiyndpC+tjJ2aQ20GnsSBVLrqy0c7rvFPeWmtruSKEI
-	KjYYAsoCI65891glqHa6UDVN+kZTxV28/Cdc87yVDCwJOlbEnTEsuOCMl7kTUsKT
-	7YJGX13XnDwMv/L7ZD4XY0TcPUxiW8yKDi1JgdgHWiXujkoXWrhkQ8TYGNDmklvx
-	564e8Cve9DAj5ZLlm4xLRT4r5yLTaavnCj+mLuf+0UVLN8lDKe3w7/AxtY9iPH8s
-	z29apg==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jererapcc-1
+	Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=; b=V7XG/mmOnG3+RIw+
+	pMuaJV6tH575BEHNrerPu7GD27uwSzPJY41lIKOCC9XU2iFETHBKKTKGyO61ubpv
+	vcMfPKAe3qW03P7LizEYfKO7NjVrHwE4uli2K2rFOcGUXZ3IfukeuoewRRQp3wDB
+	OVoNeyiQnSAlqLPaZG0fwDD6WSEaNJfZnC6mQ9FkxpVlT78W6XgokAP/EASBsMaQ
+	PsMiBXna53yrVH1kVqYAqJ+O3Im81M5djhOhvGOo6VTL97MkPhqyQ7fDv//3QARS
+	Q0hkAD4kXF9zlW+ZY3q1I0t3ZVWq6q5DnlK/mojjf2umPT6xm+E0iaUKjTcWXQTp
+	TtXAkQ==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173rs3b-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:29:46 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f04053e460so5937935ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:29:46 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:29:53 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f19a986336so5507335ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:29:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796808586; x=1797413386; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796808592; x=1797413392; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uTPvSNeC35rQM7Xd1bQ0iR3fqfyFnqKXbpFptBUTi88=;
-        b=V2bEBtENfA06VTOwKrZmaeA6jFwJAZjShuj5aMMta/v4nMcBzJlkgb4SOv93eYY3AO
-         qwOPbHxWRRGFZzytJ65yHHtk/26XSB6ks8R01Ccs4dfCPekIRa8Rm+B9MUNU0PNkiynO
-         cCr6v6Wgv9DHZg+DQwPM4YW63FPWnMUy36+k8M3jWifC4HcK5/B/06dljYyRKEw468FD
-         UloslgcPLSTJgaV6VEruEV7E5ApyPYbITKPQ4XRlOaYxdncoUJU2gt7O/ktjpQ14+V+B
-         rWQSh5YTxQ/lVzeitFkBwa1MeZGT2Kj/bgHgXdmmNb7LgyyVpl+UzVTDpxkcORetvRtW
-         euLQ==
+        bh=Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=;
+        b=jRM7JLCMrqP7bg+wfwKZx3wAjqWIUrDCIHghjB+kSzWy+ekaxG3A/7xL6sqWteGFQ4
+         A6SeWsdBXh0EXItvvVOOa7NiGuNRVHF2Q71REV30FnbPT7cwdtnltPObms8WWp+iROYc
+         0Blmc7D9+j+AscDndPQUJNzl9WEXzGXoVUKw92riAVM8ROD5erRvPDxnYUkiLxJkM6HQ
+         kNcUp3SBCHknWL0mjYpl0Uq/0JJtNST+Fp/RY1N6XwP/ICHg3Pvz7Ad9fExy2Hfz5025
+         7zVXxd4DTyMRC2wLWbqQHswOez0LefBcIn7Ms8T1fjUKDOJe8uUnUafXnhXltMlbaDrM
+         WIIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808586; x=1797413386;
+        d=1e100.net; s=20260707; t=1796808592; x=1797413392;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=uTPvSNeC35rQM7Xd1bQ0iR3fqfyFnqKXbpFptBUTi88=;
-        b=nzprBMlmtuScj2J7k3A7YV+clRhJBY0bnPcL2qkbhYifh5Z641j0R3cltpyskVyfnp
-         uVpJmDSwEAatpJpwyVnSoV1OWeIJDYbpxxvQG4SOOAP9pTLvZt6uME2ErBRfZ8q+UAkg
-         jh3YfL9iQEz7w2WlJPhq0oXEcARqgSbAbaFx4AsEu5EXK9+pv2NlTMrX8vht9oeOJjmM
-         07OyieWfjQgX6Spg6JI0eYwvXGNfB11xtd6zRRKr58dnTakgSTlS/GThZQflv5JgDwb3
-         j7lzGuh3aOKh67NLe6vQhBNMl0zgwWTzSRG6asha44rdUpDlif7GbO/KgTdX3ExMgzgy
-         rRug==
-X-Forwarded-Encrypted: i=1; AL+hErG7Rheczyy/xcc3gBhtXUiULkyXjKkYH4T1HER17eAp98h4Cf0RUwM7n5tazMR6y1C9BNHFGqPg8Ax8ipE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpRHCmmRmSLCikJTMizqsc/6E+/V04ZUQYl1vz6i+wzn2kJScv
-	9Ab6Fnr8/IYw/4niHXbtfwJnNc2hUiXoSk2D+3zWoI/zg5APr3EjdRiZKZy6ZLCSTzk5/ogbT05
-	E945eflp4CjHaN8VxoXz1phU9tk1C5jWPj5HQonDYjtq0YfUhs0uSxtcESMQ5HNjUi/Q=
-X-Gm-Gg: AZFdTZfTkvZnvW4ikLIu/NYny+Tcxz7ba8b8CeDAzfTCxjGcxu8SckfWa0HqBX1w5JN
-	wumt+zV7WuO4JYC9T0L93xAv6WaAWKfq2r9JRr3r9DlBJBRL/3p4I0WV8/qMP06jy1zolBs66fv
-	7FLP2KqA2hp+Dz4Phg+WodRC2JiBnfr5d2gboOxq+hmQuE8nLSFf10JGwDgdI17/uKEGhiaeG4W
-	4ulWq29PcJU5d2hHuqbmLT9sPXRuTwENOh+3l4JBJRjUoeX0T96+OnjmYc6SMDZUkCayt5Uu0ac
-	uhe+gLUN5AtMuVZGUE3Ky7VSrphnjVo/Jdr7lVdTfu+/dewgIO15+wnyeU1TTG/MtKJT2JeR7Ie
-	4XGVN+0850rWiOXAOBZoOML5iJJsPmRPFiHKZn6CmjDBZinm4CUi48ihXNA8Rc2SEFmaLU6wr0y
-	PIwUc=
-X-Received: by 2002:a17:903:2a8e:b0:2e9:3f5a:de9b with SMTP id d9443c01a7336-2f42c55eb4dmr21898165ad.9.1796808585671;
-        Wed, 09 Dec 2026 01:29:45 -0800 (PST)
-X-Received: by 2002:a17:903:2a8e:b0:2e9:3f5a:de9b with SMTP id d9443c01a7336-2f42c55eb4dmr21897885ad.9.1796808585181;
-        Wed, 09 Dec 2026 01:29:45 -0800 (PST)
+        bh=Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=;
+        b=IOqFxQwpd5T6jfv4MtzL1H0TdmS0Pn+BzRgG10G1MsO8dohaGYCpa3Jv+tl7C26fhv
+         Ya7z8llmk4ehsIKcJY59308Wj38pY5BfJRBcFotgZGEjILpUCTbUxi0EkHqD6FF97wPX
+         B22dy/uDIljiod6b1EwOJCuy0uMdR/CXuFLkhg4CnHPOr7j+d6nEDwTU5jI8BZDL/Rat
+         VKy3Z4hTId8tKCgt5FZcA+Re4gLYcm1NyZhreAZrvKY4Z+tpVoVmHrbKiVaRTypMOU/t
+         MtFHSXxpQIxGkeud1A8JuJTjEAzcQrnd4dIPvOJEpiVfrgPqLgP+KtRS5mtBLxD8cNEc
+         aoXQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSADnJhDIPQ7SbGczYmM2HRKfsivmOazL03bGmqczw+ojGPtvfv6PWuPc1f21MRFclS466ehJinSlBq5c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWu1+sz51hac6kQmTZnpj84D/gJw7N7XW+wq8zZc5IiYIktNR9
+	7d1LByAPppyTX8lQ0qLH+qDHSk04/8pWTdrmFX0io2csxnXcRKQ1NPkD45uqpSsVGqKjARno8jd
+	xyJ9FIeVWqT67zGRcYunyNv5wJ4eqxL4MgQ6mTXfUkVo+OljqoDW8pnILxQDucc43EFQ=
+X-Gm-Gg: AZFdTZc5PfoPQGKGLZWKpzjAJ77TXkST+N/YEIMeEsacOuMjSQGW/xfwd37kBucDfkH
+	WRijKG3/Fg9SlHfsuOY9Bjo/CdYBsB5muK2JEvf8MHIA+NO7t0u1Ktly4vHQNV2bISkdfwpKma1
+	P64kLOcZ2qFl9Q4Mxppk8NIJyzeSsIylt6ssf91peD1/iQ0U8Eq2n6kLbWJK8rWStP2qVcuoaYZ
+	iiD6mivLYCWc6E4zn0i4JEsyGcH26u91ip9bgsk/KInBWspCfiQxIa2pVOpAyhikq09+iw/w7xk
+	xuP9IKeX+LzMKu6DQaKWMOzi/doAJ3ZrT5Dc4YGK2geF9XcYDEmyNCpn7s+CSz+rNWWtHSQ0ZSP
+	exCCwfxT8cC7/BzJMg4fn0M7IjnSYP2W1jKOHL2FJ9f5kCTAhrKiiVapJNw4hc/ljOAbRaRTCPc
+	XAdhc=
+X-Received: by 2002:a17:902:d2cc:b0:2ef:d157:e128 with SMTP id d9443c01a7336-2f42c55daaamr24102945ad.52.1796808591976;
+        Wed, 09 Dec 2026 01:29:51 -0800 (PST)
+X-Received: by 2002:a17:902:d2cc:b0:2ef:d157:e128 with SMTP id d9443c01a7336-2f42c55daaamr24102645ad.52.1796808591464;
+        Wed, 09 Dec 2026 01:29:51 -0800 (PST)
 Received: from hu-gkohli-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f6d84sm12161715ad.58.2026.12.09.01.29.39
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f6d84sm12161715ad.58.2026.12.09.01.29.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:29:44 -0800 (PST)
+        Wed, 09 Dec 2026 01:29:51 -0800 (PST)
 From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 14:57:33 +0530
-Subject: [PATCH v4 4/6] thermal: qcom: tsens: add hardware-bin trip-point
- filtering
+Date: Wed, 09 Dec 2026 14:57:34 +0530
+Subject: [PATCH v4 5/6] arm64: dts: qcom: kodiak: use thermal hw-bin trips
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-thermal_bin-v4-4-5edbbcddbca1@oss.qualcomm.com>
+Message-Id: <20261209-thermal_bin-v4-5-5edbbcddbca1@oss.qualcomm.com>
 References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
 In-Reply-To: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>,
@@ -140,422 +139,242 @@ Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
         Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>,
         Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796808552; l=13086;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796808553; l=6291;
  i=gaurav.kohli@oss.qualcomm.com; s=20260302; h=from:subject:message-id;
- bh=fEvHDpQ0fzifVwUBwygEDUm6wmX1EOhtWEHn7sPzNyc=;
- b=SLyhEkRNX3oSwNFNnUSASgjojZVdv8j5AkB2/paZf4JAvn8YX2c8tmhtGTdvsK4ydVYJjXv5o
- T/vR3PA9KR6B1SK3S0ig2kdyaspjxUxHtrh85NgMPj99fYwKYk9l1E8
+ bh=1dSnEtdRofzNFXIqGlli2ENr0P9RFwyz3tptqwEk5rQ=;
+ b=pGHzkWgUrTkw2BT8uV1PrpOzljqqYDO+4/SxU650IyH9BIanve5qaN99MHJPn7XZi5UPiLbp7
+ t+XHuSd+dGWACQyEN9IU8cfSu1t3yKLS+kq5Wtsxqzp1Xg/F8CbJwXv
 X-Developer-Key: i=gaurav.kohli@oss.qualcomm.com; a=ed25519;
  pk=IdNsqe8rWsF6dbpGHfwPEH9zM0nbOdRH72HxUT9qPak=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX7RnvWjkCJZCo
- xRIdaHPchW46VNotLNpf8tWmA7C0/qo2/0oXFeymGp9acDAerLjoZ4ebRyrwwsThbhfkLrwSV6N
- dtPiQCi3/RydCgOb/iXNDno00eOGmTI/Si9BfMCXbG8PFV1iPthP2Tv8kO8P6gI3jDVVOluWcTS
- nUY1mOJk9Z6MvOiWjdS+Nhz/PkNd9AK7rbpfbetW3JQh+iPyw1tEbM+LwUkGdXj9T7meoNWfWLV
- 7DEVzKAXFDRSvNUbrgWwVywnjXZRVlYM5wQaLWrE1eE+GRYafnznPLozXlvRdapqaJp03ly/Tnx
- qk42G5s0HhE+dAUoFO2YRFY24DYFsbQn78Av9Nqp1gvszAsjX8YtcetvZa/55C6bBlSKgRUmwau
- WHDTnKwOiAQYIOZH76vaY+74mOO7fc8fk5BXdp7EJ2oUd/dvhi3r6xixygaSs79/d5MiudU7oQ6
- TL4DGWMv/ozoHxQh90g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX7VUGG5PPYFUR
- SDwP5NE0IiP7xNKdz1AR0U526AUzAmBHwvx2fcvAdJmeFHV+1Q7xDQuwP54RLVIS8bvJKScUw10
- ye5aw/amGHyHwqwBCjG+W4rq2tfMFBI=
-X-Proofpoint-ORIG-GUID: XLiTsMzmnnHQ0_vYIFo7kwSsPNwwViNi
-X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b191f8a cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: sNkreRUSbFRLXmUZo9PZqUcNlIb2OXnb
+X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b191f91 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=EHpzqkDVQ6hHbY9poFgA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-GUID: XLiTsMzmnnHQ0_vYIFo7kwSsPNwwViNi
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=qTZB-rSUoNwGSBBruFQA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXyOdXaSPnsJ6e
+ 3c+9pwTdsMVwp6tj+LEISWptc0e14RJJNB82GCAW8cBqmvZixoHI8zjW1bSrKsN8w0GcTswT8pY
+ l9jSX2lVtcB7mODskX6HF/GWbshV66k=
+X-Proofpoint-ORIG-GUID: sNkreRUSbFRLXmUZo9PZqUcNlIb2OXnb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXycKUlGxCP0Dt
+ bVWTde1eb7RNu6hfdy7knyaCT2LfCFG64mPR/3cEKizaXwx9v0tO1IFa6l66PNiyf4rAvdZigG2
+ sK0RoU0pPzpFL1LwJ7Se0C9vg64RjQHmpzJAUg5B3hajBshwfDwF6/IjlIJIzP2iCl1pwzoNGzO
+ GwDbviOikGvgdSDE6qSrT7b3fMEWNkVPavSObmnIxvDDUJJReK1IldoI4RxtbnBzU8ALohsOPN0
+ Yo9fG02p24fUZn4aFw/CvtfKXvbQKjw7roUH8hXu9WRtaKZhhnbaB2GT3zhQwOmpAs7huGYtaBk
+ 3g6V9OH6hPWOwnjJfSFOJtEe0zeouPAFqEYkzfce63zhMGfbXxqCT27/mqp2u+v4bm+WW2CSVOJ
+ bIGh2D7lmRZBCDdfT2bM7AGlgtGPPmUwpfOKptP6gkwfzmMbJu17ZwtzJCsk3TfeDPqvRAmWC33
+ HgD+8OQ/ePJVSJhMUCA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
- spamscore=0 clxscore=1015 bulkscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090034
+ clxscore=1015 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
+ malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090034
 
 From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 
-Some Qualcomm SoCs are binned at manufacturing time and expose the bin
-in qfprom fuses. The thermal OF parser can filter trip points by
-hardware version; wire tsens up to feed it.
+kodiak-based SoCs are binned at manufacturing time, with the bin
+computed from the jtag-id and feat-id qfprom fuses.  The tsens driver
+now reads these and feeds the resulting bin to the thermal core, which
+selects per-bin trip temperatures.
 
-Add the per-SoC plumbing:
-
- - struct tsens_hw_bin_desc names the nvmem cells to read and supplies a
-   compute_hw_version() callback that turns the raw fuse values into the
-   hw-version bitfields consumed by the thermal OF parser. A SoC opts in
-   by pointing tsens_plat_data.hw_bin_desc at one of these descriptors;
-   leaving it NULL disables the feature for that SoC.
-
- - tsens_populate_hw_bin_info() reads the named cells at probe time,
-   invokes the callback, and stashes the result in priv->hw_bin_info.
-   When hw_bin_desc is NULL it is a no-op, so SoCs that do not bin are
-   unaffected.
-
- - tsens_register() now uses devm_thermal_of_zone_register_with_bin(),
-   passing &priv->hw_bin_info only when a bin was actually read.
-
-Two descriptors and their SoC wiring are provided:
-
- - tsens_hw_bin_desc_i_temp reads a single i-temp bit and maps it to
-   standard (0x1) or elevated (0x2) hw-bin values; used by
-   data_x1e80100.
-
- - tsens_hw_bin_desc_qcm6490 reads the jtag-id and feat-id fuses and maps
-   the known qcm6490/sc7280 ID pairs to a synthesized hw-bin value (0x1
-   for the standard profile, 0x2 for the elevated profile); used by
-   data_sc7280, which serves both the sc7280 and qcm6490 compatibles.
-
-Register the qcm6490, sc7280 and x1e80100 compatibles in tsens_table.
+Add the jtag-id and feat-id nvmem cells to the tsens nodes and convert
+the passive mitigation trip points from a fixed 95C to per-bin values
+(95C for bin 0x1, 105C for bin 0x2) using the new
+temperature-bin-millicelsius/thermal-hw-bin properties.
 
 Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
 Co-developed-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
 Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
 ---
- drivers/thermal/qcom/tsens-v2.c |  16 ++++
- drivers/thermal/qcom/tsens.c    | 193 +++++++++++++++++++++++++++++++++++++++-
- drivers/thermal/qcom/tsens.h    |  29 ++++++
- 3 files changed, 235 insertions(+), 3 deletions(-)
+ arch/arm64/boot/dts/qcom/kodiak.dtsi | 58 +++++++++++++++++++++++++++---------
+ 1 file changed, 44 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/thermal/qcom/tsens-v2.c b/drivers/thermal/qcom/tsens-v2.c
-index 843dd29fad2e..3a56c1496b84 100644
---- a/drivers/thermal/qcom/tsens-v2.c
-+++ b/drivers/thermal/qcom/tsens-v2.c
-@@ -271,6 +271,22 @@ struct tsens_plat_data data_tsens_v2 = {
- 	.fields	= tsens_v2_regfields,
- };
+diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+index 7a2ca5698140..678906df2b84 100644
+--- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
++++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
+@@ -1024,6 +1024,18 @@ qfprom: efuse@784000 {
+ 			#address-cells = <1>;
+ 			#size-cells = <1>;
  
-+/* x1e80100: tsens-v2 with i-temp hardware-bin trip filtering */
-+const struct tsens_plat_data data_x1e80100 = {
-+	.ops		= &ops_generic_v2,
-+	.feat		= &tsens_v2_feat,
-+	.fields		= tsens_v2_regfields,
-+	.hw_bin_desc	= &tsens_hw_bin_desc_i_temp,
-+};
++			jtag_id: jtag-id@180 {
++				reg = <0x180 0x3>;
++				/* bits = <offset width>: 20 bits at offset 0 */
++				bits = <0 20>;
++			};
 +
-+/* sc7280/qcm6490: tsens-v2 with jtag-id/feat-id hardware-bin trip filtering */
-+const struct tsens_plat_data data_sc7280 = {
-+	.ops		= &ops_generic_v2,
-+	.feat		= &tsens_v2_feat,
-+	.fields		= tsens_v2_regfields,
-+	.hw_bin_desc	= &tsens_hw_bin_desc_qcm6490,
-+};
++			feat_id: feat-id@182 {
++				reg = <0x182 0x2>;
++				/* bits = <offset width>: 8 bits at offset 4 */
++				bits = <4 8>;
++			};
 +
- struct tsens_plat_data data_ipq8074 = {
- 	.ops		= &ops_generic_v2,
- 	.feat		= &ipq8074_feat,
-diff --git a/drivers/thermal/qcom/tsens.c b/drivers/thermal/qcom/tsens.c
-index bca3fb1d2bf9..827bd828c70a 100644
---- a/drivers/thermal/qcom/tsens.c
-+++ b/drivers/thermal/qcom/tsens.c
-@@ -71,6 +71,170 @@ char *qfprom_read(struct device *dev, const char *cname)
- 	return ret;
- }
+ 			gpu_speed_bin: gpu-speed-bin@1e9 {
+ 				reg = <0x1e9 0x2>;
+ 				bits = <5 8>;
+@@ -5810,6 +5822,8 @@ tsens0: thermal-sensor@c263000 {
+ 			compatible = "qcom,sc7280-tsens","qcom,tsens-v2";
+ 			reg = <0 0x0c263000 0 0x1ff>, /* TM */
+ 				<0 0x0c222000 0 0x1ff>; /* SROT */
++			nvmem-cells = <&jtag_id>, <&feat_id>;
++			nvmem-cell-names = "jtag-id", "feat-id";
+ 			#qcom,sensors = <15>;
+ 			interrupts = <GIC_SPI 506 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 508 IRQ_TYPE_LEVEL_HIGH>;
+@@ -5821,6 +5835,8 @@ tsens1: thermal-sensor@c265000 {
+ 			compatible = "qcom,sc7280-tsens","qcom,tsens-v2";
+ 			reg = <0 0x0c265000 0 0x1ff>, /* TM */
+ 				<0 0x0c223000 0 0x1ff>; /* SROT */
++			nvmem-cells = <&jtag_id>, <&feat_id>;
++			nvmem-cell-names = "jtag-id", "feat-id";
+ 			#qcom,sensors = <12>;
+ 			interrupts = <GIC_SPI 507 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 509 IRQ_TYPE_LEVEL_HIGH>;
+@@ -7169,7 +7185,8 @@ cpu0_alert0: trip-point0 {
+ 				};
  
-+/*
-+ * Hardware-bin fuse support
-+ *
-+ * Each SoC that needs trip-point filtering based on fuse values provides a
-+ * struct tsens_hw_bin_desc in its tsens_plat_data.  The descriptor names the
-+ * nvmem cells to read and supplies a compute_hw_version() callback that
-+ * converts the raw fuse values into the hw-version bitfields consumed by the
-+ * thermal OF parser.
-+ */
-+
-+static int tsens_compute_hw_version_qcm6490(struct device *dev,
-+					    const u32 *fuse, unsigned int nfuse,
-+					    u32 *hw, unsigned int *count)
-+{
-+	u32 tsens_jtag;
-+	u8 tsens_feat_id;
-+	bool elevate_trip;
-+
-+	/* Hardware-bin values for thermal-hw-bin matching in DT. */
-+	const u32 hw_bin_std = 0x1;
-+	const u32 hw_bin_elevated = 0x2;
-+
-+	/* Higher thermal profile identification for qcm6490/sc7280 bins. */
-+	const u32 tsens_chip_id0 = 0x197;
-+	const u32 tsens_chip_id1 = 0x198;
-+	const u32 tsens_chip_id2 = 0x20e;
-+	const u32 tsens_chip_id3 = 0x20f;
-+	const u8 tsens_feat_id2 = 0x2;
-+	const u8 tsens_feat_id3 = 0x3;
-+	const u8 tsens_feat_id4 = 0x4;
-+
-+	if (nfuse < 2)
-+		return -EINVAL;
-+
-+	tsens_jtag = fuse[0] & GENMASK(19, 0);
-+	tsens_feat_id = fuse[1] & GENMASK(7, 0);
-+
-+	elevate_trip =
-+		(tsens_jtag == tsens_chip_id0 && tsens_feat_id == tsens_feat_id3) ||
-+		(tsens_jtag == tsens_chip_id1 && tsens_feat_id == tsens_feat_id4) ||
-+		(tsens_jtag == tsens_chip_id2 && tsens_feat_id == tsens_feat_id3) ||
-+		(tsens_jtag == tsens_chip_id3 && tsens_feat_id == tsens_feat_id2);
-+
-+	hw[0] = elevate_trip ? hw_bin_elevated : hw_bin_std;
-+	*count = 1;
-+
-+	dev_dbg(dev,
-+		"qcm6490 hw-bin from jtag-id=0x%x feat-id=0x%x => 0x%x\n",
-+		tsens_jtag, tsens_feat_id, hw[0]);
-+
-+	return 0;
-+}
-+
-+static int tsens_compute_hw_version_i_temp(struct device *dev,
-+					   const u32 *fuse, unsigned int nfuse,
-+					   u32 *hw, unsigned int *count)
-+{
-+	if (nfuse < 1)
-+		return -EINVAL;
-+
-+	/* Single bit: set bit 1 for high-temp bin, bit 0 for standard bin */
-+	hw[0]  = (fuse[0] & BIT(0)) ? 0x2u : 0x1u;
-+	*count = 1;
-+
-+	dev_dbg(dev, "i-temp hw-bin from i-temp=0x%x => 0x%x\n",
-+		fuse[0], hw[0]);
-+
-+	return 0;
-+}
-+
-+static const char * const tsens_cells_qcm6490[] = { "jtag-id", "feat-id" };
-+static const char * const tsens_cells_i_temp[]  = { "i-temp" };
-+
-+const struct tsens_hw_bin_desc tsens_hw_bin_desc_qcm6490 = {
-+	.cell_names         = tsens_cells_qcm6490,
-+	.ncells             = ARRAY_SIZE(tsens_cells_qcm6490),
-+	.compute_hw_version = tsens_compute_hw_version_qcm6490,
-+};
-+
-+const struct tsens_hw_bin_desc tsens_hw_bin_desc_i_temp = {
-+	.cell_names         = tsens_cells_i_temp,
-+	.ncells             = ARRAY_SIZE(tsens_cells_i_temp),
-+	.compute_hw_version = tsens_compute_hw_version_i_temp,
-+};
-+
-+/**
-+ * tsens_populate_hw_bin_info - read fuse cells and populate priv->hw_bin_info
-+ * @priv: tsens private data
-+ * @data: platform data containing the optional hw_bin_desc pointer
-+ *
-+ * If data->hw_bin_desc is NULL, this is a no-op and returns 0.  Otherwise,
-+ * reads the nvmem cells named in hw_bin_desc->cell_names, calls the
-+ * compute_hw_version() callback, and stores the result in priv->hw_bin_info
-+ * for later use by tsens_register().
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int tsens_populate_hw_bin_info(struct tsens_priv *priv,
-+				      const struct tsens_plat_data *data)
-+{
-+	const struct tsens_hw_bin_desc *desc;
-+	u32 fuse_vals[TSENS_HW_BIN_MAX_CELLS];
-+	u32 hw_versions[THERMAL_HW_BIN_MAX_LEVELS] = { 0 };
-+	unsigned int hw_count = 0;
-+	int i, ret;
-+
-+	if (!data->hw_bin_desc)
-+		return 0;
-+
-+	desc = data->hw_bin_desc;
-+
-+	if (!desc->ncells || desc->ncells > TSENS_HW_BIN_MAX_CELLS) {
-+		dev_err(priv->dev, "hw_bin_desc ncells %u out of range\n",
-+			desc->ncells);
-+		return -EINVAL;
-+	}
-+
-+	for (i = 0; i < (int)desc->ncells; i++) {
-+		ret = nvmem_cell_read_variable_le_u32(priv->dev,
-+						      desc->cell_names[i],
-+						      &fuse_vals[i]);
-+		if (ret < 0) {
-+			if (ret == -ENOENT)
-+				return 0;
-+			if (ret != -EPROBE_DEFER)
-+				dev_warn(priv->dev,
-+					 "failed to read nvmem cell '%s': %d\n",
-+					 desc->cell_names[i], ret);
-+			return ret;
-+		}
-+	}
-+
-+	ret = desc->compute_hw_version(priv->dev, fuse_vals, desc->ncells,
-+				       hw_versions, &hw_count);
-+	if (ret) {
-+		dev_err(priv->dev, "compute_hw_version failed: %d\n", ret);
-+		return ret;
-+	}
-+
-+	if (!hw_count || hw_count > THERMAL_HW_BIN_MAX_LEVELS) {
-+		dev_err(priv->dev,
-+			"compute_hw_version returned invalid hw_count %u\n",
-+			hw_count);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * Store a copy of the hw-version array in priv->hw_bin_info so
-+	 * tsens_register() can pass it to the thermal OF parser while trips are
-+	 * parsed.
-+	 *
-+	 * Use devm_kmemdup so the copy is freed when the device is unbound.
-+	 */
-+	priv->hw_bin_info.supported_hw_bin = devm_kmemdup(priv->dev, hw_versions,
-+							  hw_count * sizeof(u32),
-+							  GFP_KERNEL);
-+	if (!priv->hw_bin_info.supported_hw_bin)
-+		return -ENOMEM;
-+
-+	priv->hw_bin_info.supported_hw_bin_count = hw_count;
-+
-+	return 0;
-+}
-+
- int tsens_read_calibration(struct tsens_priv *priv, int shift, u32 *p1, u32 *p2, bool backup)
- {
- 	u32 mode;
-@@ -1209,6 +1373,12 @@ static const struct of_device_id tsens_table[] = {
- 	}, {
- 		.compatible = "qcom,msm8996-tsens",
- 		.data = &data_8996,
-+	}, {
-+		.compatible = "qcom,qcm6490-tsens",
-+		.data = &data_sc7280,
-+	}, {
-+		.compatible = "qcom,sc7280-tsens",
-+		.data = &data_sc7280,
- 	}, {
- 		.compatible = "qcom,tsens-v1",
- 		.data = &data_tsens_v1,
-@@ -1221,6 +1391,9 @@ static const struct of_device_id tsens_table[] = {
- 	}, {
- 		.compatible = "qcom,sa8255p-tsens",
- 		.data = &data_automotive_v2,
-+	}, {
-+		.compatible = "qcom,x1e80100-tsens",
-+		.data = &data_x1e80100,
- 	},
- 	{}
- };
-@@ -1330,12 +1503,18 @@ static int tsens_register(struct tsens_priv *priv)
- {
- 	int i, ret;
- 	struct thermal_zone_device *tzd;
-+	const struct thermal_hw_bin_info *bin_info;
-+
-+	bin_info = priv->hw_bin_info.supported_hw_bin_count ?
-+		   &priv->hw_bin_info : NULL;
+ 				cpu0_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7212,7 +7229,8 @@ cpu1_alert0: trip-point0 {
+ 				};
  
- 	for (i = 0;  i < priv->num_sensors; i++) {
- 		priv->sensor[i].priv = priv;
--		tzd = devm_thermal_of_zone_register(priv->dev, priv->sensor[i].hw_id,
--						    &priv->sensor[i],
--						    &tsens_of_ops);
-+		tzd = devm_thermal_of_zone_register_with_bin(priv->dev,
-+							     priv->sensor[i].hw_id,
-+							     &priv->sensor[i],
-+							     &tsens_of_ops,
-+							     bin_info);
- 		if (IS_ERR(tzd))
- 			continue;
- 		priv->sensor[i].tzd = tzd;
-@@ -1443,6 +1622,14 @@ static int tsens_probe_common(struct platform_device *pdev)
- 	priv->feat = data->feat;
- 	priv->fields = data->fields;
+ 				cpu1_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7255,7 +7273,8 @@ cpu2_alert0: trip-point0 {
+ 				};
  
-+	ret = tsens_populate_hw_bin_info(priv, data);
-+	if (ret == -EPROBE_DEFER || ret == -ENOMEM)
-+		return ret;
-+	if (ret)
-+		dev_warn(dev,
-+			 "thermal-bin failed to read FUSE data (%d): trips with temperature-bin-millicelsius will use first entry\n",
-+			 ret);
-+
- 	platform_set_drvdata(pdev, priv);
+ 				cpu2_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7298,7 +7317,8 @@ cpu3_alert0: trip-point0 {
+ 				};
  
- 	device_init_wakeup(dev, !data->no_irq_wake);
-diff --git a/drivers/thermal/qcom/tsens.h b/drivers/thermal/qcom/tsens.h
-index a35b15312961..85608bbe01b3 100644
---- a/drivers/thermal/qcom/tsens.h
-+++ b/drivers/thermal/qcom/tsens.h
-@@ -40,6 +40,29 @@ enum tsens_ver {
- 	VER_2_X_NO_RPM,
- };
+ 				cpu3_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7341,7 +7361,8 @@ cpu4_alert0: trip-point0 {
+ 				};
  
-+/**
-+ * struct tsens_hw_bin_desc - per-SoC descriptor for hardware-bin fuse reading
-+ * @cell_names: array of nvmem cell names to read
-+ * @ncells:     number of entries in @cell_names
-+ * @compute_hw_version: callback that converts raw fuse values to hw-version
-+ *                      bitfields for thermal OF trip filtering
-+ *
-+ * Embed a pointer to this struct in tsens_plat_data.hw_bin_desc to enable
-+ * hardware-bin trip filtering for a given SoC.  Set to NULL to disable.
-+ */
-+struct tsens_hw_bin_desc {
-+	const char * const	*cell_names;
-+	unsigned int		 ncells;
-+	int (*compute_hw_version)(struct device *dev,
-+				  const u32 *fuse, unsigned int nfuse,
-+				  u32 *hw, unsigned int *count);
-+};
-+
-+#define TSENS_HW_BIN_MAX_CELLS	8
-+
-+extern const struct tsens_hw_bin_desc tsens_hw_bin_desc_qcm6490;
-+extern const struct tsens_hw_bin_desc tsens_hw_bin_desc_i_temp;
-+
- enum tsens_irq_type {
- 	LOWER,
- 	UPPER,
-@@ -533,6 +556,7 @@ struct tsens_features {
-  * @feat: features of the IP
-  * @fields: bitfield locations
-  * @no_irq_wake: if set, TSENS interrupts will not be configured as wakeup sources
-+ * @hw_bin_desc: optional hardware-bin fuse descriptor for trip filtering
-  */
- struct tsens_plat_data {
- 	const u32		num_sensors;
-@@ -541,6 +565,7 @@ struct tsens_plat_data {
- 	struct tsens_features	*feat;
- 	const struct reg_field		*fields;
- 	bool		no_irq_wake;
-+	const struct tsens_hw_bin_desc	*hw_bin_desc;
- };
+ 				cpu4_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7384,7 +7405,8 @@ cpu5_alert0: trip-point0 {
+ 				};
  
- /**
-@@ -568,6 +593,7 @@ struct tsens_context {
-  * @feat: features of the IP
-  * @fields: bitfield locations
-  * @ops: pointer to list of callbacks supported by this device
-+ * @hw_bin_info: hardware binning info read from SoC fuse (populated at probe)
-  * @debug_root: pointer to debugfs dentry for all tsens
-  * @debug: pointer to debugfs dentry for tsens controller
-  * @uplow_irq: IRQ number for uplow (upper/lower) threshold interrupts
-@@ -591,6 +617,8 @@ struct tsens_priv {
- 	const struct reg_field		*fields;
- 	const struct tsens_ops		*ops;
+ 				cpu5_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7427,7 +7449,8 @@ cpu6_alert0: trip-point0 {
+ 				};
  
-+	struct thermal_hw_bin_info		 hw_bin_info;
-+
- 	struct dentry			*debug_root;
- 	struct dentry			*debug;
+ 				cpu6_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7470,7 +7493,8 @@ cpu7_alert0: trip-point0 {
+ 				};
  
-@@ -677,6 +705,7 @@ extern const struct tsens_plat_data data_ipq5018;
- /* TSENS v2 targets */
- extern struct tsens_plat_data data_8996, data_ipq8074, data_tsens_v2;
- extern const struct tsens_plat_data data_ipq5332, data_ipq5424;
-+extern const struct tsens_plat_data data_x1e80100, data_sc7280;
+ 				cpu7_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7513,7 +7537,8 @@ cpu8_alert0: trip-point0 {
+ 				};
  
- /* TSENS automotive targets */
- extern struct tsens_plat_data data_automotive_v2;
+ 				cpu8_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7556,7 +7581,8 @@ cpu9_alert0: trip-point0 {
+ 				};
+ 
+ 				cpu9_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7599,7 +7625,8 @@ cpu10_alert0: trip-point0 {
+ 				};
+ 
+ 				cpu10_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7642,7 +7669,8 @@ cpu11_alert0: trip-point0 {
+ 				};
+ 
+ 				cpu11_alert1: trip-point1 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7757,7 +7785,8 @@ gpuss0-thermal {
+ 
+ 			trips {
+ 				gpuss0_alert0: trip-point0 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
+@@ -7784,7 +7813,8 @@ gpuss1-thermal {
+ 
+ 			trips {
+ 				gpuss1_alert0: trip-point0 {
+-					temperature = <95000>;
++					temperature-bin-millicelsius = <95000>, <105000>;
++					thermal-hw-bin = <0x1>, <0x2>;
+ 					hysteresis = <2000>;
+ 					type = "passive";
+ 				};
 
 -- 
 2.34.1
