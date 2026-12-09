@@ -1,47 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818064;
-	b=Em1nnKJG84Hh+HbHXbgS99gxqS5MceH1CtXO0KxAIU2DImis+IAeTeOc94kSMK9xyTs3
-	 n1S+Qse3Z2CmFv36pAOkMxYJFNVfyJhXT0Ul/BI1nfAiY5usYqsKfZYIuJfmm0fh1IyJi
-	 lyyb5SlFo1XDPymfPBvRSY9EQM9ekH96lA4AzIZHVL27+LNYprn6rPdM4WaYaxAsmkxIk
-	 C1zKv5Pa8Rfb+4ebZzcb+InFN1ua2LN1B6XcgOUHtpNnCJ3lOU3kyDub4MVhRRtXM32fV
-	 t2FzQspUZr3SzBOq1PX/j0e/6a89LbiEJiy2rHXcGYyLKlbwnZ2qgQ+CvMsq9bGBGqg==
+	t=1796818177;
+	b=mT1QzEVBRVZCLzewmp7GeO8ZTkYEL5P4yaHUdEIoablOfljmKYH4C1OOGKikXRwmoykj
+	 6Ynz3D99U/xHfRRfH94m1Oohi6PCNGlj+H4QS5h4dTqppXyG885nbzCsaWCu0PRj55Atp
+	 jxcX0wJ8BlU2aGKOTt4RjVQOmmaYpyrsW8eh+ZQBfvuBVBtxLsYNFbYZdN5/taSDZKxYG
+	 ZRgt52RSOFCMmLosapukdx2Ph3CrzwppqiQl3Phv9aNw3ksYrlBNRkCp5ItCb9nwYlekD
+	 L5oSz8R892rD5WqYND56ZVujRJt2d6Bl0zYgqMHXhWeNMUIPH6brz/KOUz/Q63wY2EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818064;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=EANg3EO7Q44KRMW8PUHS6UfgtuZUlxJYiVJ+1kVYsiE=;
-	b=FTIY0I9Gqe0zDWkQmLIUzePvLJrLbLlXyDkc59IlSTcgpFuoxAYAXMTdXFXaiZGCKEOK
-	 hmtzs1mbelsptvHQx69/UlU3fjnvb+Ixg/A9rHXyFubwFXGXYCwacYzJdU6aVHS97kUtP
-	 VpcFw5Gm6hcp0BIfOPG9PKIfOdq1nJ0AAeCE6Emzmom5ZdA4Ufn1/uzGXuHt2D9MJzjm3
-	 LmPj154Bbqjtq0Jk+PBMaiq9rPmsiC0tZ3R7IVc3bO76sYsczURhf916PrFN7mj+waw7P
-	 QbOqMEU+ydO9bDFPgEeDt16yI/4ffkveGMsyxKebQ2LiBWc+2iW1lFE/JTCfNZBsTCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818177;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=/GIR/Ydb3btO5AhAhmlg8Ks8y03ykQ4OYXKuVpH7ym8=;
+	b=PxTWCbmP9fHd7ubt1RnA1vcRRR7PgwlHr2RXVttJagSi1bEnw03pyQe/7IK14ZWGVj2G
+	 AC0rhYYK3K5iRe2FiYT6Ij9C31QJQ/b6qz6eD1yBr9v56bDH8GxdMaMEEo4j1qadn70Vt
+	 2WxOpGMjEWdaeZa2AfSnS5xLXduN1YIRJi3ul9g0mLm4sktJFkAs8ezIwcjhQ78L5G2Ga
+	 SYkK/QMoml4wMEiGYiyey7SHSTeq/9A3HR2bLkO+epYXXtffmuyXSia+Ko/YLT8Rn9lPs
+	 b+umh0uobrZOntTbkvI5WXrnFzHD+gvv2AzK480G8dxN2gB83sU2jgWDMs1BI+Z1aTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHEecjY1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hb0d7sH9;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=arzrmgmQ;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B214D606A31D;
-	Wed,  9 Dec 2026 12:07:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA3B606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:09:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA3B606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AHEecjY1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8BA1F0092B;
-	Wed,  9 Dec 2026 12:07:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818064;
-	bh=EANg3EO7Q44KRMW8PUHS6UfgtuZUlxJYiVJ+1kVYsiE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AHEecjY1n21cALW84VuYpLydgDPF8F1g4+8dEyFcTOr0BIuA6nohdmofoZbLCEub0
-	 j0jlhd15V4RP5+Q7HLH3YwWdx6JJ2HoOPgqoPvEcVfQVkkIBsPiSjsETdZ9eZpYDcK
-	 3Jg6qJhQf0nrXYih0vsqlJQ4tYrm3MYRee6nPk2fd9VRWpuVexCHugGxleJ0HYfv/H
-	 xAKR+k+HhaXRjyDHLkDLmXnKPDQKfaoXD2Q3e0BI2SYvSc9v2f7CV4qqBUeRFgzhNf
-	 ltzOJvFyLCTDS3w2i70xW3PVpxh1oty8hyx1KWIkcR+0y/RERyp74CSKFamY2tvBpU
-	 kXeJgfclfxNOw==
-Message-ID: <6f2f21dc-375c-49c8-be44-686c7c787d49@kernel.org>
-Date: Wed, 9 Dec 2026 13:07:40 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Hb0d7sH9;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=arzrmgmQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796818176;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=/GIR/Ydb3btO5AhAhmlg8Ks8y03ykQ4OYXKuVpH7ym8=;
+	b=Hb0d7sH9x3tqNN9oXv7kTP73o+us1MCgUhNAAvB47wAueRSKLoJAgu3olfRIF7ob7J/Kl7
+	mzzup8v7IqItlczlRzuYZV/iHTecpcYDfoaUEz4Sk4tASfuGQ9ogDk4/9R+Fttf4QiUL0G
+	76BCg7tf/cdpvz4QdQXIbOzJ931YMmk=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-310-A_MkwvtIMsSJSI5c0_QUcA-1; Wed, 9 Dec 2026 12:09:34 +0000
+X-MC-Unique: A_MkwvtIMsSJSI5c0_QUcA-1
+X-Mimecast-MFC-AGG-ID: A_MkwvtIMsSJSI5c0_QUcA_1796818173
+Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4c6ed3aad4cso390230f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:09:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796818173; x=1797422973; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/GIR/Ydb3btO5AhAhmlg8Ks8y03ykQ4OYXKuVpH7ym8=;
+        b=arzrmgmQPfCJuyO8cM+sjPdMa3UAFpDdEdOsG+2BKVZPu94Kxl8mzygIdAluRKC/YI
+         f696t0aRps/NnW0Haryu//S8iU/dHl35qNQ6pWHy9LPK3smADI1m77kUXyHnExuWHLHr
+         nc1J/ISNmriUXcjKXA/2X0O892MIYScgjA/KP3EyvtCYQbA8KjHpaFjllZXhXCGHcbOu
+         6RHrkJSdNSyvBszicTGEpAdyv+TUeFD7N0RLKdz/sIqVKD/eUbZIhIbvyP58i9aL+fHI
+         Du9ttzwFfRPjR5T/c2Ta9G3CZMzqbqAbxYZD0qhwRRsMh/pDegD+rXEOx+o6eqXYzFUD
+         fsjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796818173; x=1797422973;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/GIR/Ydb3btO5AhAhmlg8Ks8y03ykQ4OYXKuVpH7ym8=;
+        b=JM9aRZRgAI3Fb0Xlq+IlIboKiQr28QV+S2/Y5QbivRDDDkOmu0gfO2WbFHIOvqElXG
+         ZqmENtVxTgcoQlrMEWn48V8eAh8Zr0csteDHIQcwJTcXc/k8+NluXWvxJqwiiIIwnuUH
+         s0FucuOF/OG7xl2fBbHgPNQhgTY8dsbZFI1kYrs9qFJVtdjvlolwN7kZAQxt84hZuLbc
+         l/HCHNdepksiOerCST5bcHz10LC9GdXdOUlr7oD1dQwXpOsKGaVhoQUINM12lT+ECoQS
+         V1Kh3oL8GruSYbSynxXOKgjJnMvR7J2XUfYhSWhEi519ujNJrVM7TQr/XlzS3olPCt5K
+         2VpQ==
+X-Forwarded-Encrypted: i=1; AL+hErF1DXmsi83UzKeAJkvsKlQzBiXQ1EM9o8R6VwVxqRoxGI1eJseG+tYMVo7FRgSDfdgsKDg3FFt8EON0k3c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLtYInHzoUcg1eJ2nnJGR7X9ku8ChKq4PJPQC0SH+hufzXp+dm
+	JbaDDqUwIuZbYIEk9kVS8O4etP7XjUH/KBYyVbgakXGl8JicUD14Rc2k6SpeuXsn6j6r+EaG9By
+	r6bDZl+9ogfCUiZq+KCaDTlp2gITGjOr7MuEoe0BWPuDFwMvEc0cATQbC6qNXKFDvng==
+X-Gm-Gg: AZFdTZfi60L8TaO92HNWinZzH4pRWRY4L+vTA8mI0iRp9CQihZlTzkT34/knUJTwqFJ
+	MzUo92NWclX9HZP2mrYOTpyvyPfppHwtd+fhDO7zjdU5iHA7zRXs0HIWEsVkHNi6eLw+UlX72SS
+	+d8XOYyWYl2XgDsCStghNi5GymD8Vt9S/JCXES8ZvKo8Kirt4wGp951DPXAWvWuEX3IQGiA87FZ
+	oX7R/D07A9zxvxj87TB87CunBWSNNu3Tja8beCj0PyB5MCXq0SitaUFgA52PAMZZWBYRkjLLqAB
+	hnzY/EIgFm+W1NmBPlh4OBELG/2sLCdUS0ExLp5XapB7quAwS5F9W498mRz+9vPbyB8yFOoOD9Y
+	eMqYhwXp7zlHpRpCI2QR+RU0iX8SbgTfqL08QEEV3nwc9s9+5pAb4Hu5HoK5D9jyLA2TFhWs+pc
+	YdcN2+Jjom6AgG8Pw=
+X-Received: by 2002:a5d:5f51:0:b0:4b7:66fb:b15d with SMTP id ffacd0b85a97d-4e048b6f2eemr4844709f8f.11.1796818173235;
+        Wed, 09 Dec 2026 04:09:33 -0800 (PST)
+X-Received: by 2002:a5d:5f51:0:b0:4b7:66fb:b15d with SMTP id ffacd0b85a97d-4e048b6f2eemr4844661f8f.11.1796818172807;
+        Wed, 09 Dec 2026 04:09:32 -0800 (PST)
+Received: from vkuznets-thinkpadx1carbongen12.rmtcz.csb (g3.ign.cz. [91.219.240.17])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5d60sm6288792f8f.16.2026.12.09.04.09.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 04:09:32 -0800 (PST)
+From: Vitaly Kuznetsov <vkuznets@redhat.com>
+To: Yuhan Ren <kh05ifr4nd98@gmail.com>
+Cc: "H. Peter Anvin" <hpa@zytor.com>, Sean Christopherson
+ <seanjc@google.com>, kvm@vger.kernel.org, linux-coco@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Paolo Bonzini <pbonzini@redhat.com>, Thomas
+ Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav
+ Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org
+Subject: Re: [PATCH v2] x86/kvmclock: Leak pages on set_memory_decrypted()
+ failure
+In-Reply-To: <20261208162436.76514-1-kh05ifr4nd98@gmail.com>
+References: <20261208162436.76514-1-kh05ifr4nd98@gmail.com>
+Date: Wed, 09 Dec 2026 13:09:29 +0100
+Message-ID: <kup8q1y1wqu.fsf@vkuznets-thinkpadx1carbongen12.rmtcz.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,94 +120,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] ASoC: Intel: bytcr_rt5651: Disable jack detection on
- exit
-To: Wong Steve <shyckless@gmail.com>, broonie@kernel.org, lgirdwood@gmail.com
-Cc: cezary.rojewski@intel.com, liam.r.girdwood@linux.intel.com,
- peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com,
- kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev,
- perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208111717.1433-1-shyckless@gmail.com>
- <20261208111717.1433-5-shyckless@gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261208111717.1433-5-shyckless@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-Hi,
+Yuhan Ren <kh05ifr4nd98@gmail.com> writes:
 
-On 8-Dec-26 12:17, Wong Steve wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> byt_rt5651_init() enables jack detection on the codec with
-> snd_soc_component_set_jack() when a jack-detect source is configured or
-> an hp-detect GPIO is present. The driver clears the jack again on
-> suspend in the jack-detect source case, but the dai_link has no exit
-> callback. The ASoC core used to call set_jack(NULL) when removing a
-> component, until commit 7db53c21b1c3 ("ASoC: core: Remove invalid
-> snd_soc_component_set_jack call"). Since then the machine driver has to
-> do it.
-> 
-> Without it, the rt5651 keeps its jack interrupt and work running and
-> reports to priv->jack after the card is unbound, when the snd_jack
-> behind it has been freed, and after the machine driver is unbound, when
-> priv->jack and the hp-detect GPIO, which is devm-managed on the machine
-> device, have been freed.
-> 
-> Add an exit callback that clears the jack, under the same condition as
-> in byt_rt5651_init(). rt5651_set_jack(NULL) disables the codec IRQ
-> unconditionally, so it must not be called if jack detection was never
-> enabled.
-> 
-> Fixes: 7db53c21b1c3 ("ASoC: core: Remove invalid snd_soc_component_set_jack call")
+> In kvmclock_init_mem() (reached when num_possible_cpus() > 64), if
+> set_memory_decrypted() fails on the allocated hvclock_mem pages in a
+> confidential guest, the error path calls __free_pages(p, order).
+>
+> When set_memory_decrypted() fails partway through or after modifying
+> page attributes (for example, when TDX MapGPA fails in
+> enc_status_change_finish() after the direct map has already been
+> marked shared, or when SEV-SNP page state conversion fails), the
+> pages may be left in an indeterminate, unvalidated, or shared state.
+> Returning them to the buddy allocator risks exposing subsequent private
+> allocations to the host or causing page-validation faults.
+>
+> Leak the pages instead of calling __free_pages(), matching other
+> set_memory_decrypted() callers such as alloc_quote_buf() in tdx-guest.
+>
+> Fixes: 6a1cac56f41f ("x86/kvm: Use __bss_decrypted attribute in shared variables")
 > Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-
-Thanks, patch looks good to me:
-
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-
-Regards,
-
-Hans
-
-
-
+> Signed-off-by: Yuhan Ren <kh05ifr4nd98@gmail.com>
 > ---
->  sound/soc/intel/boards/bytcr_rt5651.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/sound/soc/intel/boards/bytcr_rt5651.c b/sound/soc/intel/boards/bytcr_rt5651.c
-> index a307053fcfac..91534febd332 100644
-> --- a/sound/soc/intel/boards/bytcr_rt5651.c
-> +++ b/sound/soc/intel/boards/bytcr_rt5651.c
-> @@ -709,6 +709,15 @@ static int byt_rt5651_init(struct snd_soc_pcm_runtime *runtime)
->  	return 0;
->  }
->  
-> +static void byt_rt5651_exit(struct snd_soc_pcm_runtime *runtime)
-> +{
-> +	struct snd_soc_component *codec = snd_soc_rtd_to_codec(runtime, 0)->component;
-> +	struct byt_rt5651_private *priv = snd_soc_card_get_drvdata(runtime->card);
-> +
-> +	if (BYT_RT5651_JDSRC(byt_rt5651_quirk) || priv->hp_detect)
-> +		snd_soc_component_set_jack(codec, NULL, NULL);
-> +}
-> +
->  static int byt_rt5651_codec_fixup(struct snd_soc_pcm_runtime *rtd,
->  			    struct snd_pcm_hw_params *params)
->  {
-> @@ -827,6 +836,7 @@ static struct snd_soc_dai_link byt_rt5651_dais[] = {
->  						| SND_SOC_DAIFMT_CBC_CFC,
->  		.be_hw_params_fixup = byt_rt5651_codec_fixup,
->  		.init = byt_rt5651_init,
-> +		.exit = byt_rt5651_exit,
->  		.ops = &byt_rt5651_be_ssp2_ops,
->  		SND_SOC_DAILINK_REG(ssp2_port, ssp2_codec, platform),
->  	},
+> Changes in v2:
+> - Resend via git send-email so the Fixes: tag is not line-wrapped.
+>
+> Verified against mainline commit 36727e33dc6a ("myri10ge: fix arm64 build
+> error"). Verified by code inspection; not live-reproduced on a >64 vCPU
+> confidential guest.
+>
+> Found during AI-assisted code review; root cause and fix were manually
+> verified.
+>
+>  arch/x86/kernel/kvmclock.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/kernel/kvmclock.c b/arch/x86/kernel/kvmclock.c
+> index cb3d0ca1fa22..8e68128076a8 100644
+> --- a/arch/x86/kernel/kvmclock.c
+> +++ b/arch/x86/kernel/kvmclock.c
+> @@ -251,7 +251,11 @@ static void __init kvmclock_init_mem(void)
+>  		r = set_memory_decrypted((unsigned long) hvclock_mem,
+>  					 1UL << order);
+>  		if (r) {
+> -			__free_pages(p, order);
+> +			/*
+> +			 * A failed decryption transition can leave the pages
+> +			 * in an indeterminate or shared state. Leak them
+> +			 * instead of returning them to the buddy allocator.
+> +			 */
+>  			hvclock_mem = NULL;
+>  			pr_warn("kvmclock: set_memory_decrypted() failed. Disabling\n");
+>  			return;
 
+In principle
+
+Reviewed-by: Vitaly Kuznetsov <vkuznets@redhat.com>
+
+This, however, seems to be a common pattern, see e.g.
+
+commit 27834971f616c5e154423c578fa95e0444444ce1
+Author: Li RongQing <lirongqing@baidu.com>
+Date:   Wed Jun 19 19:18:01 2024 +0800
+
+    virt: tdx-guest: Just leak decrypted memory on unrecoverable errors
+ 
+I'm wondering if we could use coccinelle or something to find them all
+and prevent new ones.
+
+Another idea here is to do the same thing alloc_dma_pages() does: try
+encrypting pages back and then only leak them if encryption
+fails. (Maybe we can have an API which does this combo?)
+
+-- 
+Vitaly
