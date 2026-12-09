@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841867;
-	b=eGaadU4sWV6omGh7nUsQDspHchUawwEMCiRbV8sMHt+xKbbPV+AKQQ1bHmZ7yqKH0MIt
-	 FWLNdQEK99oDIDoNRO6/pxlBoBS/C+8TSkYf2NKiqQN7FzdqGgfgmLWiPU4xvEBpH2ueo
-	 FZqEutuFgh4I+rKMo3/GQq1F860ONVCFRbCMtdNGBb2uhmQ6XbIZxlnGqyPYGyeeSH6Zj
-	 FG7RWowG83bhjDoZHb6Hmzg1ASNGNVJdPjMELwI62E5NLdocLyuRynhO8XBr2eET/mf/V
-	 6qnoZ091X3ncwk7Zbirb1OWkhmehBwPvHcdnkuvI4XS4VlD4LJZR0Kljs5y6UWxo0bw==
+	t=1796841869;
+	b=vgiu7zbO7rgI2mzqj5PeaRNEnmA6ln3PGxfqZCKtTBdT3VNVIbpQNvmoGJ/LZWi4qrBF
+	 we8ufPa4kZuDqXmFVkBoczKYhfnvar9ia/FjKUKeG9aADlHE2j6mKGmq44/c/4In/DhBG
+	 hnClQhIFP8gau8gZpAnIYoz+OB2WJSOonHsn/Xorb88IXB4/V9CEWlyoJr99grfgA/26Y
+	 k8czg+XC9CX2d2xquMqExBjrEBnhhhPjuSIRL18ZIsUZquR4RUszQLYZbJqVIWig4je6G
+	 SAu+Gp8Zy/A9v76/oXRH83rHtJfJfWJAZO9VzNUYZtrrjDq13a7ovRHeZoEHIWK4GBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841869;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=J+9msiryF86LLLHbaSJGDgvWig9q05/H/ItShivPCkw=;
-	b=WWBNa4pm9QD5zK7nH1JfTXH19ozRXB3v/PXWkn1yIemvXCP1KHFcSW/wRVPTXlqhaIUC
-	 DQC7e9weUtoSZrP2OvHC9D5KcZ90WsnoapSIn6BGIDec4376QOskvRI45UDQjs2aMFioU
-	 XcqsT0PoVmxyieKUPg9gSOpRm/CzPyki5v5ertDUXNs1/GR9IHLZEr/dagrUxB9bVgrZc
-	 ltLzew5cD+v/E2VGt/e10HExrBhpv5anq34p+Ohbw5FDgcak1+ZSTIokYVlESh7AWOt51
-	 kHlpTs366rvU3EZ26vPRxR5J0vDa9ZWrFEIMg0A6IOp56q6wH7Sbmsc4nXkF0m4WPtw==
+	bh=S9xN1L7xwEJnfyBoc6uOQwNiDUIumjzUWQOxDKR3zWE=;
+	b=jorsJbtS+MzvYielrnY80pet8pwbazRx4gFjRVkRP2dOh2dKg3uG4SlCwNDmXDx44FNg
+	 qUbbmDPiXkfiB3pe4Rzgg+OqsrQdmTBP//qgQ16miOVgyqKDMXsmKfRJsK1UCAlKXYRfs
+	 FLADZEya7Ga05QMivY9gJmajxr4DvxxG9f1//mSwkfxv5SbM7Mlodt/eZFyhimgA8RzBg
+	 LLyxQYLrLeqemzj70oeF5VpcZgZ1L3YrK/O65FBVS6bgdCemts3rJLTkCquiOUJdb/o2Q
+	 +cv9o3NIRPNFT4I8pp+ahBdNapIyHYmC6AyWc+qGJmFQnF0FwaAiteaojxqKGO61OFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EE2w8NbI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LatHelMn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE69606A68C;
-	Wed,  9 Dec 2026 18:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E7D606A6AE;
+	Wed,  9 Dec 2026 18:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EE2w8NbI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09AA51F00A11;
-	Wed,  9 Dec 2026 18:44:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LatHelMn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACE631F00A04;
+	Wed,  9 Dec 2026 18:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841867;
-	bh=J+9msiryF86LLLHbaSJGDgvWig9q05/H/ItShivPCkw=;
+	s=k20260515; t=1796841868;
+	bh=S9xN1L7xwEJnfyBoc6uOQwNiDUIumjzUWQOxDKR3zWE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EE2w8NbI3stQQHBEetUh5vrPrKGbAUUPJ7NCmcM0aHzXEcTbJc0Akbkw1XByT9WRb
-	 z5suBfxq7I005vXzuikucvsZudbH7BWnBO853NCmbTNrrLJToJVHcDdjAIxK6Pj9yT
-	 aaNSRIrcuqqHY35uIPlkt/6VQdIcWhlRLBYXYL4KOcVptCzVqSGGQlkEdiLcMQajPv
-	 5nR9ubWrX8LysINNquJp4iNkVEerOjuZolGa7Z1adbsQMOZTo3iwVPKcXaydwuKH4S
-	 qpZ1imjt8QDpWl6VVINICrA8RVBadiLUb4fscJVmF3tPBxk7lJ80DresEYVUyRQvGP
-	 /uanc7hiD1kYQ==
-Subject:
- Re: [PATCH net-next 11/13] net: ethernet: mtk_eth_soc: add RT2880 support
+	b=LatHelMnpMnl7mQ09wddRtt1Oys7Ca/sQ+Ab/DSbZ9putq8OU044YDix1gkbgtjUj
+	 Vc4Z3cmstDKvvky0/Opbo5ImY+F1A0DR+U+Pv5q7TqpMeKgq4lQW25szgKS1lqcYJT
+	 lpN6l2S3jhoueWGCSYLntidU+1ymWhozikAFZRvp+vDA1b3oQ0nve12PSCwCH778+E
+	 lZc7DBchQT2Rl0Eeg3dy2Kg9MAqBgmFBhfBPxOKsYzznSjELY/VOAYdRa8IqSIp/DZ
+	 oZR2xWTXcHkPtpjp9FwhOfc2px4JBbzNOBc+iYVI11PGPJ22xDlfxkvbeA2t99Ns1S
+	 aQXP0MDYsOhLQ==
+Subject: Re: [PATCH net-next 12/13] dt-bindings: net: mediatek,net: add
+ ralink,rt3050-eth
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:25 +0000
-Message-ID: <179684186559.3148.1866419497044735335@kernel.org>
-In-Reply-To: <20261205172152.3142989-12-hjf3108@gmail.com>
-References: <20261205172152.3142989-12-hjf3108@gmail.com>
+Date: Wed, 09 Dec 2026 18:44:27 +0000
+Message-ID: <179684186722.3148.6943207178851248924@kernel.org>
+In-Reply-To: <20261205172152.3142989-13-hjf3108@gmail.com>
+References: <20261205172152.3142989-13-hjf3108@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,74 +74,40 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] On RT2880, rt2880_hw_init() in
-  drivers/net/ethernet/mediatek/mtk_eth_soc.c only writes…
+- [Low] dt-bindings: net: mediatek,net: ralink block allows sram,
+  infracfg, wed-pcie
 
 --
 
-net: ethernet: mtk_eth_soc: add RT2880 support
-
-This adds RT2880 support to mtk_eth_soc. It reuses the RT3883 frame
-engine setup with a single RGMII GMAC. Checksum offload is left off on
-RT2880, so the GDMA RX checksum checks and the CDMA TX checksum
-generator setup now depend on the advertised hw_features.
-
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index 33750f6b5456b..d442c33ee8d14 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-
-[ ... ]
-
-> @@ -4292,8 +4295,9 @@ static void rt2880_hw_init(struct mtk_eth *eth)
->  
->  	mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
->  
-> -	mtk_m32(eth, 0, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
-> -		RT_CSG_TCS_GEN_EN, RT_CDMA_CSG_CFG);
-> +	if (eth->soc->hw_features & NETIF_F_IP_CSUM)
-> +		mtk_m32(eth, 0, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
-> +			RT_CSG_TCS_GEN_EN, RT_CDMA_CSG_CFG);
+> diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> --- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> +++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+> @@ -448,6 +449,7 @@ allOf:
+>            contains:
+>              enum:
+>                - ralink,rt2880-eth
+> +              - ralink,rt3050-eth
+>                - ralink,rt3883-eth
+>      then:
+>        properties:
 
 [Severity: Low]
-Should there be an else branch here that clears these bits?
+With ralink,rt3050-eth added to this block, the then: branch only
+forbids mediatek,ethsys and mediatek,wed. Nothing here, and none of
+the else: branches elsewhere in mediatek,net.yaml, rejects sram,
+mediatek,infracfg or mediatek,wed-pcie. A ralink,rt3050-eth node
+that wrongly carries any of them will therefore pass dtbs_check.
 
-MTK_HW_FEATURES_RT2880 is only NETIF_F_SG, so rt2880_hw_init() never
-writes RT_CDMA_CSG_CFG on RT2880. That leaves RT_CSG_ICS_GEN_EN,
-RT_CSG_UCS_GEN_EN and RT_CSG_TCS_GEN_EN at whatever value the FE reset
-sets.
+The MediaTek blocks for SoCs without that hardware (mt2701, mt7623,
+mt7621, mt7622 and so on) set these properties to false explicitly.
+Your commit message says RT305x has no WED. The rt3050_data added
+later in the series uses RT305X_CAPS, which has no MTK_SRAM and no
+MTK_INFRA, and offload_version is 0.
 
-This patch handles the RX side in mtk_gdm_config() differently. There
-the bits are cleared on purpose because they are on by default:
-
-	if (eth->soc->hw_features & NETIF_F_RXCSUM)
-		val |= MTK_GDMA_ICS_EN | MTK_GDMA_TCS_EN | MTK_GDMA_UCS_EN;
-	else
-		val &= ~(MTK_GDMA_ICS_EN | MTK_GDMA_TCS_EN | MTK_GDMA_UCS_EN);
-
-The OpenWrt ralink driver is where the "checksum offload doesn't work"
-result comes from. Its fe_csum_config() also writes CSG_CFG both ways.
-It sets the bits when IP_CSUM is enabled and clears them otherwise.
-
-If these enables reset to 1, the checksum generator that the commit
-message says does not work stays enabled for the whole engine.
-
-The per-descriptor TX_DMA_CHKSUM bits in txd4 probably still keep it
-idle in practice. Those bits are only set when txd_info.csum is true,
-and that can't happen without NETIF_F_IP_CSUM.
-
-Would something like this make the register match the advertised
-features?
-
-	else
-		mtk_m32(eth, RT_CSG_ICS_GEN_EN | RT_CSG_UCS_GEN_EN |
-			RT_CSG_TCS_GEN_EN, 0, RT_CDMA_CSG_CFG);
-
->  
->  	mtk_w32(eth, RT_PSE_RESET, RT_FE_RST_GL);
->  	mtk_w32(eth, 0, RT_FE_RST_GL);
-
-[ ... ]
+Should this block also have sram: false, mediatek,infracfg: false
+and mediatek,wed-pcie: false, to match the rest of the binding?
+That would also tighten rt2880, rt3883 and rt5350. Would it fit
+better in the earlier rt5350 constraints fix than in this patch?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
