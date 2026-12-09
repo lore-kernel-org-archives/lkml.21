@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776757;
-	b=lYvDf7MCiNbPbZSjQZ1GfP420rB7WdAtjls2U2dzusnoCJ75MwFOkaIpiH1iSVsyauKm
-	 1c2W4YKnyuMlrEEo2zc4VJfc5uBZU85K5ultOUGOiZ6by4KBLNQ9uLLEXZ782FDMk1ADK
-	 2bWEA/tKjZB6Ig7CQ4y9ICWuCSPVnI0Qov+p09XoS67Nxdmos/dWeBWPWT5o9gfGHqk8n
-	 34yK93MATFsXWgThm2Am8Go5Hpwj16Gxt17y+S5pbTysug2GjZHJlDewDjZh7jgpSEfum
-	 8J/e7lptriLf364Zj+DlwEndphvbfAMcTkK0Hzm9V+Toe04QAyLuU62CSrAJY3n5R/g==
+	t=1796776849;
+	b=0rDuiVp/F8QRpbq/0WV3cBWM0S4s8Wwvjn9erk+SduU9n+uKpH5h8q4SZGmVnGbo64I9
+	 FpOu7buUovngzxZiBfEj48HCnAGuYz4imYx0zz8gvJu+78Xkwir66igdm7QTodgjbRwyc
+	 5FHbdGE84YVjxCXR4js391f7udVXA6e7iDQqZ/9imsKNLC3llkzxETpLZ12qJD0H0irIa
+	 qbbdXs9INs5elg0VKrlFp9DGgIMmRAsXfjpipZpXu/J10YXCoG7exBwBA8JlkMvET3V1p
+	 aJPosjl9pWk+JU6PBP7puKHbX2/8bJkxtro6UCWwMqL0Rle4+U3oNDTCtjlBEnZMY4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776757;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
-	b=RK/4j6V9FqR12sCNxjHafLAstgbvB74DrFUoxBAar5m+JaQPwdLvO0bb3T6l8qrDgxgv
-	 uQ2IEO3pEyKkQ8GoeRegPRbPOY3VUzQ6aqcSqp9fVBiEbmiN3dwUusbRZ71PtTLm3oxG3
-	 MUSwDuJ8slxgf+eBPvdU7eD9CWgIn0zK94z1lGILKGKXo7EojKie/pI7H9fohFFGmB3y1
-	 +0qWGbgMDKbCwqbyFLXQVKdWRPsdcmBxI77PveVn6T7UD2WYXvZ+W6+M9TVxqsI4LZxJR
-	 XHWL7YgB9IcsPpHcoVboSr9CTzD0Hfpu8NM+kZK2aW+en8YM6LM3H89Nvinwf+uRfvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796776849;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lOfWOAkfID+oIm6Gxs9NHXALD7sp0kHMl+hIbRob8Us=;
+	b=g7YjN3ilHBc6EVchq+7nxnWsLen5ABO7gATjAM25jwqXGLciCz30aO/MY+hxOkJtpTTI
+	 oBlfoE9DfIoTa5PSOOBio4jRYyXPqfYE6A/GO+CDVKR7KOVZEECODpJGRMTsJs3m81dxf
+	 5m4kgOmaw6dehZJcmMqS4H0djG3GJJJSsOWi+NGHZ0v5GFKEYgIfRWj0MA1Ev3fQB+ZAC
+	 0yVMjSQsU6T7PY6I6rZhaCpQmBK/Gig6NYgtb7gIP51GkZqIwDE3y0WfXtExOUr5LY92c
+	 nIcCmaewPOUrV0jwC8YwjtZI5tFCWGieiD9LqZyIkQo0TPcZQzlb7nxjV6H47rQ9lzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unhiQd9T;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT6sb3JP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43A2606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:39:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C43A2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DBA606A31D;
+	Wed,  9 Dec 2026 00:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=unhiQd9T
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso854207b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 16:39:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796776756; x=1797381556; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
-        b=unhiQd9TapeApjyp9NC2X9UPi1/KTwPTyRumMT29HD3/iZgkFSzyox4LE6o776JaVZ
-         k+RSt6ulW1IYnvvc/NeEFjJwxpL0TJkoZmInHbyMv5CTK+85QYZdE6ZUOUwHwae5kAdV
-         JVACYBLYQkehF/w27LP6SrhTKLaznJyoHe5a06eFPeC4N7IZCddRK83+u6nJZeJmFTaZ
-         brFfzUExrMoN8ZXp9L+ChJ4LJkN+1sXApjlzpVSShRIQfIaPFlmU7OC1r3gVChqr11/N
-         D2bl/Dv1xbbqFeSU8eCgARppInam5IEmSf51CzQC/ww4DvZwEauoVOoGwomMARtRQMFw
-         LvVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796776756; x=1797381556;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5FJqaBYcChUFIO9VCljJQAmnDeNoUSWcCeFqTrggAJY=;
-        b=MA7SN2tbTdcmMMJVKqgHrj4PZY6tHake5JcT/IRblzTOQWStNzr4pqBe0pBvuXNLa8
-         Fx4OLm5mr+Vnr4mP9xzJ1ZXceU+uFQNyphSbtA3Axw3o4aHXbrycfLyPwMXaOM262l0Z
-         A/seM6DtGfo7Td0nHo8rWcg+dixS50vNb16pxo/FmRjAzT2no26GDW3Xh097iTjAO8IW
-         Vg4IiueJ4Asc+CfOgvd7X8MzKu0ET6S9Tm8L6TI4ep1xR2HIciz+rP7UrO4WlxggMXJG
-         cIzdwBgyI+z2oHGC0migDTMCXAAb5e8LW6zwswjRjsEWsH774ptQ6OWMR3bX2G4VQR3x
-         wZvw==
-X-Forwarded-Encrypted: i=1; AL+hErEDMK8Ab2ulY8mlJ+dHMfWgfCRxhTOPdgyDx0iE+dnW1jAWJ4hHTHyNjeTaL814/WsGJnyDqae9GnClfvI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeLWesmAGMK5m1wB7KGRjtpZjEHTrBnkv8veJsmRK7je+zTPkn
-	GXcQIARoN7VEdV5Sn7c8EKnro99Kmi79zm8hJeigNT3Sn4JAYLbkj2P6
-X-Gm-Gg: AZFdTZfBG1FZOTePVwknUpjaNQMDOBlOxY99tY1eALCfh7+uihTzS3/z7uawbFyBM5b
-	pNsf+W0ZrBGdF2m0ENuXY+RUrZaee6zLPR4mS6ykXXxOTyP5/ZX9dIvY8Ua4ugqKkhpFc6Kvf82
-	C1u4d6Br+OzjDilnPT9N8zx5GTZPyTBlmo/ZFP/i9MhDH1r5JjzaV5VNJJutY41YYzQoPEythQr
-	5JqXs+rSkyYk7VE8q5pHv94TLQTxv9ReXHy0bxyfkLfhSe3YqYKan/KpSRCo6I9hMmGlZBC34GA
-	0s7H1z6YijPQQkdQw9nXuQCsOb9VEpZTru02fnHNX5qBmx99ZxRu3rEsY6glfh3XEA0EJxVdBeu
-	9TLDiHmxqawhyZArFPU/qrhF0vL4zfyD/zzfUTJQFkHJ4QEmnfyfJ1Blze/MftRu01kxIdikgo5
-	bSXbNtWJywhPtrKLfW6tb+X2qQOcbtqHFXFs9vi/lV1gJZv94ItcjK2x3BXFOAZYwv3qU1BXUqK
-	YBg1hGb4bbaJinRMyli8ECe5x4XIG84c660ZRssvWEWTDNgKCfloclSbr1bk+yRjakDZ2CqL110
-	JXCdl+0oPHlIlD09icPNUslwSFFAFgETIU/w3UKc6MFjs043qEBfHjw0ENMlncuBxxVay04=
-X-Received: by 2002:a17:90b:39a3:b0:3a4:b509:88bd with SMTP id 98e67ed59e1d1-3b86f1173fdmr1024579a91.2.1796776755918;
-        Tue, 08 Dec 2026 16:39:15 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b870add77asm1173448a91.11.2026.12.08.16.39.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 16:39:15 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>
-Cc: Wolfram Sang <wsa@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] mctp i2c: initialise read bytes when no netdev is selected
-Date: Wed,  9 Dec 2026 08:38:36 +0800
-Message-ID: <20261209003836.1284176-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
-References: <20261204024210.3013397-1-ericyunlinchiang@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OT6sb3JP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AC8A1F0092B;
+	Wed,  9 Dec 2026 00:40:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796776849;
+	bh=lOfWOAkfID+oIm6Gxs9NHXALD7sp0kHMl+hIbRob8Us=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=OT6sb3JPcRQqpnax8DPNcgZGiWZSn8de0lEhzW14WEz9t6eDduPJ7vBZK41UPsIei
+	 bM+GJLQgQaOzj3t7Vlx/RLwd05vYlCdUJ1dTWmfyhOa+6E9d9vrfvfOf8DWhlhJp86
+	 a45BxlXpgBCHb+q+2ZhxpGZZgE7KGNhjL3bIo3lERcHE34WuZbX0FgjLyj6XxlbLvx
+	 PQblsqfr77/KA8xS2z3RLhYpbXkjxvep8lyphaROuU6aIrQfKAKipGOtvRj2jowQBB
+	 mUQAtO6E8Zz1aeLf9bPlmveDq4Xrv94INVeujUV1sLhVm5r7WeuflCnCG3TMsLQb+D
+	 RlQ5CXA2CuyrA==
+Subject: Re: [PATCH net-next v7 1/2] net: pse-pd: add devm_pse_poll_helper()
+From: netdev-bot+sashiko@kernel.org
+To: github@szelinsky.de
+Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ lee@kernel.org, pavel@kernel.org, jelonek.jonas@gmail.com, ross@r-sc.ca,
+ netdev@vger.kernel.org, linux-leds@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 00:40:47 +0000
+Message-ID: <179677684786.3148.11114577762734083179@kernel.org>
+In-Reply-To: <20261205133742.905114-2-github@szelinsky.de>
+References: <20261205133742.905114-2-github@szelinsky.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,17 +64,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Adding Wolfram, whom I missed on Cc for the commit in Fixes: (the
-netdev cc_maintainers check flagged it).
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Wolfram, this is a backend fix of the kind you asked for in [1]:
-mctp_i2c_slave_cb() returns before its switch when no netdev is
-selected, so I2C_SLAVE_READ_REQUESTED and I2C_SLAVE_READ_PROCESSED
-leave *val unset on that path. The patch sets 0xff there, as the
-callback already does when a netdev is selected.
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
-[1] https://lore.kernel.org/r/axhZiQKpYJ-tlo3q@shikoro
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Eric Yun Lin Chiang
+- [Medium] The patch adds and exports devm_pse_poll_helper(), but nothing
+  calls it, either at this commit or at the end of the series (the only…
+- [Medium] pse_poll_worker() throws away every event map_event() has
+  already decoded into poll->notifs/notifs_mask whenever map_event()…
+- [Low] Under the "disabled" budget strategy, the commit message says the
+  core takes over power control only for IRQ controllers, "which it…
+- [Low] PSE_POLL_INTERVAL_MS is fixed at 500 ms, and drivers cannot
+  change it.
+
+--
+
+net: pse-pd: add devm_pse_poll_helper()
+
+This adds devm_pse_poll_helper(), which lets PSE controllers without a
+usable IRQ report PD events by polling. A delayed work in the core calls
+the driver's map_event() every 500 ms. It handles the results through a
+new pse_handle_events() that pse_isr() also uses.
+
+> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+> index 0477cf6787bd3..07cbc585a8984 100644
+> --- a/drivers/net/pse-pd/pse_core.c
+> +++ b/drivers/net/pse-pd/pse_core.c
+> @@ -14,10 +14,33 @@
+>  #include <linux/regulator/driver.h>
+>  #include <linux/regulator/machine.h>
+>  #include <linux/rtnetlink.h>
+> +#include <linux/workqueue.h>
+>  #include <net/net_trackers.h>
+>  
+>  #define PSE_PW_D_LIMIT INT_MAX
+>  
+> +/* Fast enough for PD events, low load on the I2C bus */
+> +#define PSE_POLL_INTERVAL_MS 500
+
+[Severity: Low]
+Is 500 ms short enough when software does the power-on?
+
+Under PSE_BUDGET_EVAL_STRAT_STATIC, pse_pw_d_is_sw_pw_control() returns
+true without looking at pcdev->irq. For a polled controller, the port is
+therefore only powered once pse_poll_worker() sees the CLASSIFICATION
+event:
+
+pse_poll_worker()
+  pse_handle_events()
+    pse_set_config_isr()
+      _pse_pi_delivery_power_sw_pw_ctrl()
+        ops->pi_enable()
+
+A PD that finishes classification just after a poll waits about 500 ms.
+The map_event() I2C transfers and any wait on pcdev->lock add to that.
+IEEE 802.3 Clause 33 allows 400 ms (Tpon) from valid detection to power
+applied.
+
+Some controllers in semi-auto mode may handle a late power-on with an
+extra detection cycle, not just a slower power-up. Was this timing
+considered? The comment only says "Fast enough for PD events".
+
+[ ... ]
+
+> @@ -392,8 +415,8 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
+>   * @pw_d: a pointer to the PSE power domain
+>   *
+>   * This function determines whether the power control for a specific power
+> - * domain is managed by software in the interrupt handler rather than directly
+> - * by hardware.
+> + * domain is managed by software in the event handler (IRQ or poll) rather
+> + * than directly by hardware.
+>   *
+>   * Software power control is active in the following cases:
+>   * - When the budget evaluation strategy is set to static
+
+[Severity: Low]
+Just after this hunk, the kernel-doc still says:
+
+ * - When the budget evaluation strategy is disabled but the PSE controller
+ *   has an interrupt handler that can report if a Powered Device is connected
+
+The code only checks pcdev->irq:
+
+	if (pw_d->budget_eval_strategy == PSE_BUDGET_EVAL_STRAT_DISABLED &&
+	    pcdev->ops->pi_enable && pcdev->irq)
+		return true;
+
+The commit message gives this reason:
+
+  With the "disabled" budget strategy, a polled controller keeps the
+  power control in hardware, like a controller without events does today.
+  The core only takes it over for an IRQ controller, which it expects to
+  report a PD while the port is off.
+
+The same message says polling makes the static strategy work. Static
+already relies on the event handler seeing a CLASSIFICATION event while
+the port is off. Both paths call the same map_event() and
+pse_handle_events().
+
+Is the stated reason accurate? Under "disabled", the same chip and
+driver get software-gated power-on when the board wires the IRQ, and
+hardware auto-power when polled.
+
+Should the kernel-doc line above mention polling? Or could the commit
+message explain why a polled controller can't report a PD while the
+port is off?
+
+[ ... ]
+
+> +static void pse_poll_worker(struct work_struct *work)
+> +{
+> +	struct pse_poll *poll = container_of(work, struct pse_poll,
+> +					     work.work);
+> +	struct pse_controller_dev *pcdev = poll->pcdev;
+> +	int ret;
+> +
+> +	memset(poll->notifs, 0, pcdev->nr_lines * sizeof(*poll->notifs));
+> +	bitmap_zero(poll->notifs_mask, pcdev->nr_lines);
+> +	mutex_lock(&pcdev->lock);
+> +	ret = poll->desc.map_event(0, pcdev, poll->notifs, poll->notifs_mask);
+> +	/* Log only changes, not an error at every poll */
+> +	if (!ret != !poll->err) {
+> +		if (ret)
+> +			dev_err(pcdev->dev, "Failed to poll events: %pe\n",
+> +				ERR_PTR(ret));
+> +		else
+> +			dev_info(pcdev->dev, "Event polling works again\n");
+> +		poll->err = ret;
+> +	}
+> +	if (!ret && !bitmap_empty(poll->notifs_mask, pcdev->nr_lines))
+> +		pse_handle_events(pcdev, poll->notifs, poll->notifs_mask);
+
+[Severity: Medium]
+Can events be lost here when map_event() fails partway through?
+
+The only map_event() in the tree is tps23881_irq_handler(). It reads the
+clear-on-read event registers, such as TPS23881_REG_DET_EVENT, in a loop
+and adds to notifs on each pass. It can return an error after the
+hardware latches are already cleared:
+
+- a later i2c_smbus_read_word_data() of TPS23881_REG_IT fails
+- the TPS23881_REG_DISC read in tps23881_irq_event_detection() or
+  tps23881_irq_event_classification() fails after DET_EVENT was read
+- the retry loop ends with -ETIMEDOUT
+
+Then pse_set_config_isr() never runs for those PIs:
+
+- A lost CLASSIFICATION event leaves a static-budget port unpowered,
+  with isr_pd_detected still false.
+- A lost DISCONNECTION event leaves isr_pd_detected true and
+  pw_allocated_mW still allocated.
+
+The next poll only sees new latches. The "Event polling works again"
+path does not resync this state.
+
+pse_isr() already drops events the same way, so this copies the IRQ
+path. Could the events already in notifs_mask be handled even when ret
+is non-zero? Alternatively, the map_event() contract in pse.h could
+require the callback to either succeed fully or leave the events
+latched.
+
+[ ... ]
+
+> +int devm_pse_poll_helper(struct pse_controller_dev *pcdev,
+> +			 const struct pse_irq_desc *d)
+> +{
+> +	struct pse_poll *poll;
+> +
+> +	if (!d || !d->map_event)
+> +		return -EINVAL;
+> +
+> +	/* Call this once, and before registering, which sets pcdev->pi */
+> +	if (WARN_ON(pcdev->pi || pcdev->poll || pcdev->irq))
+> +		return -EBUSY;
+
+[Severity: Medium]
+Is there a user for this new export? A grep finds only this definition
+and the prototype in include/linux/pse-pd/pse.h. The other patch in the
+series ("net: pse-pd: add LED triggers for each PI") does not add a
+caller.
+
+The commit message says a controller with no IRQ line never reports
+events, so the static budget strategy doesn't work. That is still true
+for every in-tree controller.
+
+The only driver with a map_event() is tps23881. It uses
+PSE_BUDGET_EVAL_STRAT_STATIC, and it still fails probe when there is no
+IRQ:
+
+drivers/net/pse-pd/tps23881.c:tps23881_setup_irq() {
+    ...
+	if (!irq) {
+		dev_err(&client->dev, "interrupt is missing");
+		return -EINVAL;
+	}
+    ...
+}
+
+Converting it also looks like more than a one-line change:
+
+- tps23881_i2c_probe() calls devm_pse_controller_register() before
+  tps23881_setup_irq(). The WARN_ON(pcdev->pi) above rejects that order.
+- tps23881_irq_handler() relies on TPS23881_REG_IT_MASK, which only
+  tps23881_setup_irq() programs.
+
+So no driver exercises pse_poll_worker() or the new map_event() contract
+(irq == 0, report only events since the last call). Could a driver
+conversion be part of this series? netdev usually does not take new
+exported core APIs without a user.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205133742.905114-1-github%40szelinsky.de
