@@ -1,91 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824990;
-	b=G0iV2EmLzSSsqoRDHxQhYPixjRiPVdIAjPHGl0aGY6tklSt5F51unyOtjOB6QyDykPYc
-	 IclTyy0PGE/79bqUUIuobMHpfJaKEyB6r2pqnbWEmL7TSnn4NlHE9QNW63WQgS7IDIXqV
-	 XQOaTsaIyc2q3Ud7uDHxnMN9QV9/6XLAI79RAyekM3aLemMrOMvYqSfw2VMLErSpBAGtS
-	 0GiJvW57xqfmlCqP9hsceEgZbCMHz6uH1+fKGgZub1hLfa1KuGFj9nbktvGLWkRsXeOSq
-	 eqfvXeg3n4AOyetf9SPxePv6Ef1DA5rbY1atDEEvvtbjEqWFOUeTfEdy9tcbB1WWGsg==
+	t=1796824992;
+	b=jqn4v45zcX+XHuazVOJFxSscK0KpEfzT9zaFzieWqGSQ9V9e3ITv4AUEc/cP5A082gQP
+	 J49zSqvdygZHACE2Y3jxjCnUVZpSKJ/NZ76+TCMO2zWw9U/Vl+Fv+pWjdOqxzlapZfHWn
+	 caK7wevqan/Kn7AX5bKCCDSX6IspwgmDfMcmEXrsgsBJPMSPCXmVPkp8EOa5SnlvYb4AH
+	 s7AUgF2wHmZ/yBHPJlPiRRC4yGDdsmB7m+ci5nYjJJUH4QW6UTCHmmANecCfpDhYP8A93
+	 SBCR5dSPWqSZqzbmvdrXbKXaZix2U1d9cQTa3R8bJhwCKDtek/QymAnmDYxpnC3kxmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824992;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=2AarsYVFICkUbXajHrrufWQrnLcO8BtGc5fsl0PM+FE=;
-	b=ieOpf/OSnkyASYfs4bqcX2Posjn/zr7Ly2NJWT7Tiy/BodPWb9QQjsevPv0sFjixrYGB
-	 nEPIBUhkHH/IF/v2iQYERnN30yljlfQ08BvwK1BWG6fQRsfVK1cThIY6UAvWDIxw2HqXZ
-	 dmbx2Y69NWsd36+WfwAtwVZ6jQ1H/cBeekduc7ijOCf9qoHrbZIhK3cfPJs+IKJaFscRn
-	 7Kxx478P9PWaVy6l4TTDy6BYxKBT7cFZJYmWNgdOMY0o/OuvEXHkzNuleltfzi9RuJAZk
-	 vhfynpG6dUFEBcLYdhanmLTqNfclD+MpUDLrhrB3tL38CXM94rZc7vFU+CDRthJ7b+A==
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
+	b=eEHZdpH8nuTr995VnR+A43srLJk8TDGtPs2dOQVnLAOLAkGGYMyxZAGiBLUTMOHpKc3V
+	 ZpLT8sp/YuYymzshX9TpBz7h52ryHW7wDGbNOrNe288C9Dpo1hVX4eEPWSF2afIgc5Knj
+	 UEHg8yKn9LNKjDMeeflBOWo164zzzG3F5Ol25uSnIvEPk1vR7HK/qHyGYIpFp0KSfkFUy
+	 hclpRZwb2oOWeflY6FWdZygVWo2eLUykAYpqqUaJINTlVFIZLxFpZ4MFcvjsg7AVO8K6D
+	 A2kD8uZottgG3V8LwmmWNhsOhFMZpIZRtmJWglvOcxvnVpbQrR/GAPsq9FZo5FJcN6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2j60Emg;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JVRMFNno;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D369606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D369606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF8CE606A680
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF8CE606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c2j60Emg
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so533661a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:03:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=JVRMFNno
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38431138772so1389473eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:03:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796824990; x=1797429790; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+        d=kernel.dk; s=google; t=1796824991; x=1797429791; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2AarsYVFICkUbXajHrrufWQrnLcO8BtGc5fsl0PM+FE=;
-        b=c2j60EmgFuIoKgSKWDkPwqLr1I39o5EMvcBXYWq90HFqWQQ0NaGRzjsQ8vWBgk7N9T
-         4NLlW6SpJWR4+xzboOO3sD1AJfKOWS95ZqPvHdAt5yJa20vODmaxAvM1K+EhHfJTE8PZ
-         vsmMrl7Lizv5JchX9CcmqaJd9KVXdRAz5KyxVnaRlu88OoMf/3nK40xufGEzW7ngUc6Z
-         lGTPfEFvl7cu67WyKPdB4PY9+cnrJM9tZa3cYPZ4e15deRXBk4dMJIkAMUS7qfJCYIId
-         adbHGdAwlpD9e35tbI4edjVIlMoTFGbICnQNNbHUIU30uW7eHPrFl6Sqs9HEPQjhXcjm
-         NlZQ==
+        bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
+        b=JVRMFNnotIlCfFzJar+qr6e7C23mHTE0bDwbAAUTF5wFGUUPjac9QWmPzH/ZGSWrN4
+         KyXu+/f59J7WjFayVil0Q74a/cBEQPukLdepPXQy2tyRtK3IUUL3Z/MIUN8oL4/oFGjG
+         UiuCks8+V4d/TMNAYhSz1ck5PPEkboduSP5ZP7jAlK+KNePQi2c+P+D4aMIJMo348Znf
+         Cgd+q2+EFOYcYqCSdjtB0Tv4DoWKgCij4YPxBBiso5+4FDvSemk9lej21C9veUSzYRb8
+         fDz2rLuWRcIQGSG//AZfXq/UW2qNzJ3G9MOdnxJ9XCaDtzQl+9l61I/GTAV5FPffBlHR
+         lfvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824990; x=1797429790;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2AarsYVFICkUbXajHrrufWQrnLcO8BtGc5fsl0PM+FE=;
-        b=KgFze45dw83V0dpAito5AqWkoJOjoWaJn2CAD+xfBy7mzokIu+m7Zv8bPPw8gy3guY
-         F1FeR9YDdhioa1OBtJUSqqIRnwKJ6pNvmacmuPwwO/qb1pQbo+KAydr3pmlAfsUNCLeX
-         7oYbwNCEvzzCXm6J02yQ8svKdP8ktUPY2Zd9J5XF6KIwxu61RnF8PmTmgR1psx4B1wC5
-         JvI2VgUzQ9dNRIKkS10E8BvxMQs+wRRaubqcrWf/5JRjaanL8DKodcLk5bRnB5d7RmAZ
-         w37WDPEj8cNcPe/tdEdkJ/wi3m8Cp2ACVenfzf7AljbRQqxe4eRiVRV08qD/hVHFi8Ok
-         f6wA==
-X-Forwarded-Encrypted: i=1; AL+hErGj7WSFhANLlw0JZ9jEZkUdJ7uA9oK+FPFckfu9us9i0Uwx9msxICo4UtSJLZNYEUNZoU2Pm4MNxA3o9Xw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyRLRO8u6X5huP3oR+suk3eRtekC6U/ceBUfBZ7OY9xKp48HKY
-	2qpz+6C20vAVSfYiYGBNJDOQbld8e1IjEhT19iF3Ov6ThZqQKsdGvNKq
-X-Gm-Gg: AZFdTZehMPvWMfcENEHyhTNNhHefxyL83pxLtjksDEp20TQMKWQj+nEA6IbTFSRVgrJ
-	2pXFUgGWq8ljpppzi50+foTNR0djJYu4pjn6vkmHlXS4cFlJQbtZmjA55Uu3vlNhJZ+ts8IMvha
-	jOaEpGOQ7Vq4dgubS6vd1tcPN1qfqe6E4JYcceHoI9xivNPSZNgO/k+WIi5KmEedf5+SBcjkkG1
-	XFR/8Z5W2JIorCzKG1h26XY+p7rf4m0qYe0LZ7drH2uR+wauiBTreiA5Hj0HmhXcBfJ9USzbJ6Y
-	9kPiIo/KnbHQO5MsxekpqGZPQd6h2skWX3lX7otFekWeNdpSiKsGNMQ+gXPCjHuGX+vMixqYzOE
-	8fTbAqTeWFiP77TO3OzhHQxdvYM8QUJT1YnP7F8mcrFZClanLt66rHTzw55MmhPS/rTwWNcNSpv
-	n/OTGVz6tKRW35ZXC7AU7pjggVvBH0D9IlxCC7O4ZRBCyORi//lQUSZgxlN6YpYEcYC/KvvxVGN
-	5FTvbkmTRxOyz5Y887K4lHZX6wetXtsu0vqP2h9n91VChzCe3dX0QZzZ5ltnsT02BRHvkt3xr1W
-	xYGhS8f5618c2rSevhNlYJnlahZ6Pi6qb2J3/NIMkA==
-X-Received: by 2002:a17:90b:3891:b0:3b3:b632:7f2b with SMTP id 98e67ed59e1d1-3b86f526485mr2798433a91.51.1796824989726;
-        Wed, 09 Dec 2026 06:03:09 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884ccde03sm2267741a91.15.2026.12.09.06.03.07
+        d=1e100.net; s=20260707; t=1796824991; x=1797429791;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6Uoz3ZDc0ERkXFAFqDK4hsyI+F1ZSYYzBJviIA5F2tM=;
+        b=gl9LPKr75jb4Y9LJIbppmtt/CVgUQzonJq2rGdhQZee48g/P9ES/e+YZWoJwlcOw8d
+         +CDyjSo+Wa6unzh+6c6LsJjfB/PuxFhwLcPyvBZ+pkM/1jZ+nhJG1qyRkEX9dD0/69VF
+         60JOifyOAxxLjBoLxcvIVSqrwsaf8yqvz5Bsp36G1iAqocH2Wmrfg8PRUXJAXsms++EA
+         KRvCM0cYSciCy86a7UJRVVs7rLZCuDj8/V+/G930fBTRm2WQAGEdXr3jErP7TrfiY2DA
+         j8wG87DckVfvTc3BZe35VX2lsJwQkHx59Q1YF75FbJjHGCR9fe3HSeDGipTbebdqtqVL
+         t2Qg==
+X-Forwarded-Encrypted: i=1; AL+hErERxXEv61+IxgA/H2FCNmeLmKcMZb6Q0VnERBzw9tMeyY3IrUoHwEkfo2Eqzx9izEsv0PqQ6O7nSzy/YqY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjKKAVrKs6rbp3r06a812KyxQKTBi7EDWnyelqJUwbTdJ/lGr6
+	JRmsCyzUHiSr8/CKLJVgYBQ6pY/1b/knD6A+4Sv15Ur/ksoSPUwtKFknnUh+HSOFP5Y=
+X-Gm-Gg: AZFdTZd+RoTIvw3tw03+Ji/FH0q8o1s5DJJSZhmKq6lvsQ2z7oT/etBvjBH6k/LW/mj
+	0NYMpGUjilXbG2b59wgCio/olqniHSk0zAH68ghZ8iwkLLdFxa637cCvQS/j5QH6tsuQCDW9KWu
+	7+rKOzrG36a0GVbTzGN2f4js1iUh5pTZ+aKbQif65OHSUxCJ7af0CPW9sWhcOPUjyzaEODngHCO
+	sUd3RlA/4hhHHaDZJ/O2hdX956YnCmBTL2dhe7M+PGhTOz8Icrp5e0Ss3ma9HKdvKCFRRDnAigP
+	ezORaU3gj8i5a604X/k1+aE9cUFJjIQiUXQlLvqqw/OTcgOpJX5/AIblrEZtW6Rw2oBfSuexAdW
+	MdWj+l2W9bG/rfEbgMbcsUkn8Kb+8fTuIIJbu3UagEZY9Cn4E0gVMiHoSkCaEQbMQSzc6cGcsKN
+	0H4eVwgk65LGXwBXr0hn9zmqUDP28DcEIv297FhH0YcHQvG6e3lu9sIeOlrPQBlZQVJ7g15cyRV
+	Vgj9if8QZgo1MFxjCRkcdLItoh0SHO3g5diei3eb9ifc212aE5vajyff7D5cEZnfToGmnTRsnuC
+	mVw0hjh5/qLc1c3VPBL8ZLxF0Rk9oNrXEyjTbSWADMh2sa/9JCktDShRx0E0SYF8L6d5f2gluVz
+	KDh5npyAjlmB0d7xjuLEZHOr7gf5TVNLX8dk+fBDHi/gaMigT
+X-Received: by 2002:a05:693c:23ca:b0:385:5b47:8aad with SMTP id 5a478bee46e88-389bc5d3195mr2384832eec.19.1796824990563;
+        Wed, 09 Dec 2026 06:03:10 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef23cdbsm8385031eec.4.2026.12.09.06.03.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 09 Dec 2026 06:03:09 -0800 (PST)
-Subject: [PATCH iwl-net] ice: fix 200G ethtool speed to AQ link speed mapping
-From: Alex Guo <alexguo1023@gmail.com>
-To: Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:03:02 +0000
-Message-ID: <179682498295.1750510.6111917676203606469@gmail.com>
+From: Jens Axboe <axboe@kernel.dk>
+To: =?utf-8?q?Christoph_B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Cc: drbd-dev@lists.linux.dev, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Philipp Reisner <philipp.reisner@linbit.com>, 
+ Lars Ellenberg <lars.ellenberg@linbit.com>
+In-Reply-To: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
+References: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
+Subject: Re: [PATCH 0/4] drbd: fixes for the DRBD 9 series in for-next
+Message-Id: <179682498886.6093.13132555855225772917.b4-ty@b4>
+Date: Wed, 09 Dec 2026 07:03:08 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,60 +98,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.15.2
 
-ice_ksettings_find_adv_link_speed() walks ice_adv_lnk_speed_maps[],
-which contains a 200000 entry since 200G support was added, and
-translates each advertised speed with ice_speed_to_aq_link(). That
-function has no case for SPEED_200000, so 200G is translated to
-ICE_AQ_LINK_SPEED_UNKNOWN instead of ICE_AQ_LINK_SPEED_200GB.
 
-When a user advertises a 200000base* link mode with "ethtool -s",
-ice_set_link_ksettings() then finds no matching 200G PHY type and
-fails with "The selected speed is not supported by the current media",
-and the bogus UNKNOWN bit is stored in req_speeds.
+On Wed, 09 Dec 2026 12:33:27 +0100, Christoph Böhmwalder wrote:
+> four fixes on top of the DRBD 9 series in your for-next branch, for
+> problems found since it was applied.
+> 
+> Christoph Böhmwalder (4):
+>   drbd: remove the unused page chain helpers
+>   drbd: allocate the connection's digests after its net_conf is set
+>   drbd: don't truncate the divisor in the c-fill-target 0 controller
+>   drbd: pack the trailing union of struct p_twopc_request
+> 
+> [...]
 
-Add the missing SPEED_200000 case. This completes the 200G mapping in
-the same way as commit 2a6d8f2de222 ("ice: fix 200G PHY types to link
-speed mapping") did for the PHY type to link speed direction.
+Applied, thanks!
 
-Fixes: 24407a01e57c ("ice: Add 200G speed/phy type use")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+[1/4] drbd: remove the unused page chain helpers
+      commit: ecb3e0ac033728e1749f1e4222b7ba43fb387e90
+[2/4] drbd: allocate the connection's digests after its net_conf is set
+      commit: 7198b760ae4f2ad7e5740cbb60e318624788c9a2
+[3/4] drbd: don't truncate the divisor in the c-fill-target 0 controller
+      commit: 92fef3e21305cfbc588c76ca1184f00eb150b024
+[4/4] drbd: pack the trailing union of struct p_twopc_request
+      commit: 22719ed5794a43d18b66356e3b3002574660fca6
 
-Evidence that the bug can trigger:
-- ethtool SLINKSETTINGS -> ice_set_link_ksettings()
-  (drivers/net/ethernet/intel/ice/ice_ethtool.c:2600)
-  -> ice_ksettings_find_adv_link_speed() (ice_ethtool.c:2487-2498)
-  -> ice_speed_to_aq_link() (ice_ethtool.c:2436-2479), no SPEED_200000 case.
-- ice_adv_lnk_speed_maps[] has ETHTOOL_FORCED_SPEED_MAP(ice_adv_lnk_speed,
-  200000) (ice_ethtool.c:421), so advertising any 200000base* mode hits the
-  default branch and ORs ICE_AQ_LINK_SPEED_UNKNOWN (BIT(15)) into
-  adv_link_speed; ice_set_phy_type_from_speed() then finds no 200G PHY type
-  and the request fails with -EOPNOTSUPP (ice_ethtool.c:2741-2745).
-- ICE_AQ_LINK_SPEED_200GB exists (ice_adminq_cmd.h:1269) and is handled by
-  the reverse translations (ice_ethtool.c, ice_main.c, ice_common.c).
-
-Similar fixes:
-- 2a6d8f2de222 ("ice: fix 200G PHY types to link speed mapping"): same
-  omission from 24407a01e57c in the other translation direction.
-
- drivers/net/ethernet/intel/ice/ice_ethtool.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice_ethtool.c b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-index dffa213734f1..869477d27b31 100644
---- a/drivers/net/ethernet/intel/ice/ice_ethtool.c
-+++ b/drivers/net/ethernet/intel/ice/ice_ethtool.c
-@@ -2471,6 +2471,9 @@ static u16 ice_speed_to_aq_link(int speed)
- 	case SPEED_100000:
- 		aq_speed = ICE_AQ_LINK_SPEED_100GB;
- 		break;
-+	case SPEED_200000:
-+		aq_speed = ICE_AQ_LINK_SPEED_200GB;
-+		break;
- 	default:
- 		aq_speed = ICE_AQ_LINK_SPEED_UNKNOWN;
- 		break;
+Best regards,
 -- 
-2.43.0
+Jens Axboe
+
+
 
