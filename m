@@ -1,80 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820988;
-	b=VHynI+ZRb172M3Tv1UMIQKgjaANJcXP3xABkwMBq51htLOXtRgR984fGk4igHaoQgyhJ
-	 fnPgvaHPpfFrJ1WmrlLANl+MNTTq+ic5GmwDM61tdyGmngiUXZXM3PLKGxUiIArdEf2rv
-	 yBtkmpjYhRrz+e5gzNij/SW0Y2JpnRSHHIfDEbqyRYIUVV42oj6Lsf2An+ZtT2+huUjeD
-	 3SNW+HCTGLVVhqOQfdWpU02oeXjUDPp8qEhbk3+rg/a2uPosIMUztb9tmaEqI8i05gWa2
-	 Ni91SREY+EuyW/flKUk8MRmTIQr4XvWbsa1GWqZ/0+TRX/dHRUmDJmWB3Ak3owmwDRg==
+	t=1796821007;
+	b=MQ+us2kUdWbeC7A5uAq5e2kApFrkUMbvizn2iqyurEd1eUI52k1IrMx4lRt5QDgPnw+i
+	 S6M5KPEKMKTlH4EI+MoflYzl4YnRnxQyRBBxMkHQkQbDXgl5i396tXV2qZRx8GICAEDaV
+	 sM2hKpfVoz+YNCIxGfpdxOmp7WkxraH+j6lq5SJbbCHT9WaWvYmj6e0VZsQkTiMetRGv6
+	 tlyqoP2ZPKA3zUUEfbd3snvKu8etSunLTXIuECEeKyLnGCEVXfsStoZ/IVnz0dukEKGsF
+	 20F3qaWB3Y+1wpnzXwI0m4L5K0Y5ZdpKqo8uQeusYibnnzpL9s/1uIVWkqNMuNlkk2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821007;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vKPPEC0gJI3NHUVsjpxYqFGs0GwbQppcm1yfFQVZEAA=;
-	b=Ge+6AExi31cbxWrhiHDk6lQqyaGaVgT4QYnC0/6s7bLC8mFJVbTQ+rHenwXMi2UhhDhk
-	 obPLovLlUh2wPnml3x44Y0fhT415uzKX31/zQgUB8wPBo6RwcT0BtB3kzpOTkJMgQ0E5t
-	 JD5MR3pYkUncPH6PzLxvkweLdQwsZvWWWziibYqz6k/qtcZjFUtiLJnyh3fpfZ8FDumnX
-	 T+0dXMyBw0ygggSKzSPd3/HUOXelYkrqUpGfYojRq6vy2ym5y43Tno2V6NrtXYxTLU6nu
-	 P/BHSzWDUq9Doh22E7EalaJCDwYNyfsPtK+0CgoGwJjpr6xPwj0YO56E2C4dcGjoUBA==
+	bh=EA+0tz2xjD8ij9ygTKXCbW22sOGFcTcntCBl67yHHQs=;
+	b=GM+Dv+zTEEOEJ0TOeLV+GwrSlZDl/H5r5GuqRhAJ804EUluFfM+RUl+o/0toL7Fzxxjp
+	 g6ccrQqjdC7UvEHoFsQ3d3wt7pbp9EebityX1FFp5rlNqs73bkt/no0+A4KD3IClt7zmd
+	 IfklNKfj7lzK9dFPXxHlCo2Q+HwNZ5Qdf11K4aDQxSA4WtZobQqVwYJmk5bQMxViJat1/
+	 R5jQWvfk0+hPyd7RdSN3K9K2Mm9ZeuTho+W5gmWxsm2kJKN5Rx1LBRdY9nGZBHn51Ej/p
+	 jJBqCGUdZmLBk3QKI0aPMRhv7QKJSXEzW8r8umIxhQC9UqVJ7zbEc8+khJy74H4DkKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=coovtoPU;
-	arc=none smtp.remote-ip=203.205.221.221
-Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pn9CozUA;
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B65606A31D;
-	Wed,  9 Dec 2026 12:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B65606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE9DC606A31D;
+	Wed,  9 Dec 2026 12:56:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE9DC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=coovtoPU
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pn9CozUA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796820978; bh=vKPPEC0gJI3NHUVsjpxYqFGs0GwbQppcm1yfFQVZEAA=;
+	t=1796820998; bh=EA+0tz2xjD8ij9ygTKXCbW22sOGFcTcntCBl67yHHQs=;
 	h=From:To:Cc:Subject:Date;
-	b=coovtoPUTul+7TPYWAtLkyF68FlcngY791ntAu/oVH0BusnccbRAheATVLY84oaCL
-	 /zNsnbafbgshgy19MU7YL2a9PhcsOFnKFf2aN4B+UGtTY7MndHo+SVqRQrtO65soNI
-	 B2hO2D2+1Q6at0x6529hsiVElpR70fK1wEGP8R0I=
+	b=pn9CozUApvWziBhfa1q4kRyXYr8FGag3zV8qZ+gAdTt9tbEXqGnYpmLP4g6vm07HT
+	 AktValobVLcfSvEPITjNGJtvQa6LT4ctJkxSaayCVyczvbC63XcLAUmTJsXU0+aB+f
+	 Qh8N3/Y+GOPKlLXWxm6Mf5Z/gFFvZRoPnyd8FIxk=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id E0B262BF; Wed, 09 Dec 2026 20:56:11 +0800
-X-QQ-mid: xmsmtpt1796820971tn9yydb3b
-Message-ID: <tencent_637E0D4DA9C5EC14D1BD4097AD6242A81005@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GevpqaKte0feHf5OHPXwaQpQTMJn0zxggldSt/NJOtbE4joDsi5
-	 VEk1G48ran3W7qpEsd13YrgBdZ78WiJDIYY+Yi9/tx70WnZewdnm9NXVlm3Cxu01XVDIXv6FuPeH
-	 UZSQRn4fUIEGbtFyAnoB8+t8UQDetxQ/uafd5Qub/ZLbZXDImzwTutnXDV4339djqvrjTfLcxgS5
-	 6vcFVBz5zjNbkQIDI4WaR/0Fl7TPegsoF2G2cgazcGLpnjpSBTAhdUrtJAZW+PZ6xjvV4OGrLQzM
-	 4KMe51nE/bINYbKlVZiEezqL69OYaW2ol549fqE+0/7GlyD9s4I53l9WF/IKDNjZ3HIJiMqunnUU
-	 hZSt0X9uuBQNpt4PMvdChrTNxuUDWu+UqMJuwOkTgp0o2PKY22SyBFzedfspI90kC91GHxPdIWQn
-	 eFX4dtlAMUuva+B69iPUFF1tL2mAteMeTbFetxiZOHTafbitugB3wGmaAQrmPrPVJVjEsIwSVL1i
-	 ib5GQQhM/++92/CTDGHmU2YYXQOWdGTB4I2LHmaBP/s2r6mQ/2Y9pfoLbKl4N/yCN/13o3sT7kxG
-	 XGavIOqPcgPLqFK/sR44mGYV1VKPJbIPSHt9G2Lii5q4qU0H+uYnfs1pvCA0uZ1sMnqPC4r9M1TE
-	 R3jQA5HmWDWyXTZixyZzPeBmAgv82hbhoOMhWNPlXC/XK2VFgU0l1OTRDbjk17ia/rEWZ4fh6cFU
-	 S4IlsyeJ21VpxOpnC3mEcOKp5mx6DW5hh4+lF/xju9XoAU/xSW2EyB/VKuxtPgNEHyA4qP15ApL8
-	 jN6XHyRBcrozj6Z0GaxAVjVmUF/GJ85in2z2fthNFuIngXQcInYjeioqUJCEguwcJxHcWkswp6kF
-	 0ZshrMuHpNLVmkaqTU81+iImiSLyrGUW04WKTtjmvn0LaUDTrNtRqkX4Dt32qN/gi0TB6QZ6FmUk
-	 kiiYcsAGLJUBxj9EHFstJaa3iZnTm5v0ZI1YX+KX/ZKWtTbeE1HdQZrFMAC9MXY3z13JZldHL70z
-	 gqPSbw7MRfJr/PhPcTmF7PtUz49LeJskoZkWppQhpHns1/vIwzNvP/N8/mT8hTgyNMa+Y+g52bGU
-	 hrcIFg
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id E1DB1CF3; Wed, 09 Dec 2026 20:56:29 +0800
+X-QQ-mid: xmsmtpt1796820989tl3lq8iki
+Message-ID: <tencent_40A131780634A296AB532F77305DD80A5B07@qq.com>
+X-QQ-XMAILINFO: NWF3QYsHuOGNQ3b8fRQTT2kOlf950e6maNWgRBV72ldYl8z90Kr3XNMAHlR/zs
+	 A0d3JBIxNbc+F5spp0B7P0lwEH9Z0FuPz1qESwxgMijAwvEMTkvBCZ93NY0MN5dgqNjP7NE62/GV
+	 2mBmZ6H+5esW4xfinN71ULUT10NuET2akvjs/JP4JG5OHG4qLn0gE7VZg3re8pkYHK9gd1UJ/UID
+	 DwwvjzcdejcH6wpxeAR301uQLE33Ah8oADoiuCeSJpP9cYtLuRHW503GqAxuTxHi2wppTtTAoFjU
+	 IguLCw3ZbAEFMoc5BqTOGvM54eey2eWCD/O/3r40UPw9/3u7zHeg0yHCc/ps+dc5H+hJIRY/Gdmt
+	 pMOdORYEqvNxPE3Q3yO39AQM/3une53Np0Pw0jijcoX0kCUZw7MLXC2oPWIru5rlRpmhov/FLh6i
+	 FCS3Qou7LhkGdC3MTVKeqT9Wmj/2zrNX8/4TIXNhJ88rrWomtskjRC+o96TuWt6jnJKYW9UkB5r1
+	 FrUZOG+MpOwA6e2k8zIqsRJa+XZdqMnWT4eKZ1DRpC0CnMxozS9Efb/vP2vlOAhD//fyiZZfil7C
+	 JvCliyc0MyHOelteJN6Imcah/DLVB/2oLqiXnjLsroeltXai5B6Sovs0sIyMqmaNb/1LvxpX0oqD
+	 GHtdISNVJ6xy3Wu1gZI53XUEVGHBRBKSb+5M6ddCslSd+EIpcS6TTTgqnZPHQQs0iz6eJinvjku4
+	 nEeqo5eRl2na29GcYX+JD3TueFfOdgCdMZvRU8sOw8mPHCnNyTs8fr9v9C+vFR3cbPwGilMH5n9T
+	 npWczr6bpd4/LTMopQMDzQM8e8Y73Q5371uzLYjdwxoNTIA6GsESYJGnXE37n8PLX7WrbX04ub+Q
+	 wfyOg8JW1qmymwzLF9tD8/It6Ic2i9D+kCGvRgKaVo1cuBcy54r3G72SNpgX8KnlHbXaSf8PFifW
+	 8bQ5FwMLDX13M8uhOAFLLVgB4UdIAXsC2DpjJ3WXq/Krt5YQxC79qYjYis1suMUkBpPjZwSO/WQ5
+	 kbZp3ihfqXwEW2HpeAF1dzk1cyOlcDC0IOiBxu5FFDXgTS+4CwsijNQs/FFujHWtA5blk1Oa9RMT
+	 5aLGgXsuC+96LtdA7j7kdO/gT2yM7bTN/saknV6j143Ij5UW0=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 From: Jingyi Sun <1045704958@qq.com>
-To: Theodore Ts'o <tytso@mit.edu>
-Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	linux-ext4@vger.kernel.org,
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] ext4: avoid 32-bit truncation of writeback_index in ext4_do_writepages()
-Date: Wed,  9 Dec 2026 20:56:07 +0800
-X-OQ-MSGID: <20261209125607.445-1-1045704958@qq.com>
+Subject: [PATCH] perf/core: avoid 32-bit truncation of pgoff_start in perf_mmap_aux()
+Date: Wed,  9 Dec 2026 20:56:28 +0800
+X-OQ-MSGID: <20261209125628.459-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -87,61 +90,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In ext4_do_writepages(), `writeback_index` has type pgoff_t (32-bit
-unsigned long on 32-bit architectures), while mpd->start_pos and
-mpd->end_pos are 64-bit loff_t byte offsets:
+In perf_mmap_aux(), `pgoff_start` is a pgoff_t (32-bit unsigned long on
+32-bit architectures), while `aux_offset` is a 64-bit u64 read from
+rb->user_page->aux_offset:
 
-    mpd->start_pos = writeback_index << PAGE_SHIFT;
-    ...
-    mpd->end_pos = (writeback_index << PAGE_SHIFT) - 1;
+    if (aux_offset != pgoff_start << PAGE_SHIFT)
+        return -EINVAL;
 
-On 32-bit kernels with 4 KiB pages, ext4 supports files up to 16 TiB
-(MAX_LFS_FILESIZE), so mapping->writeback_index can exceed 0xfffff
-(4 GiB). Shifting `writeback_index` left by PAGE_SHIFT without first
-casting to loff_t truncates the byte offset modulo 4 GiB, causing
-range_cyclic writeback to start at the wrong offset and wrap mpd->end_pos
-on the cycled pass (potentially skipping dirty ranges above 4 GiB).
+On 32-bit kernels, mmap2() accepts a 32-bit page offset (up to 16 TiB
+with 4 KiB pages), so `pgoff_start << PAGE_SHIFT` truncates the upper
+PAGE_SHIFT bits before promoting to u64. As a result:
 
-Note that ext4_iomap_wb_submit_zeroed_eof() in the same file already
-uses `(loff_t)mapping->writeback_index << PAGE_SHIFT`.
+1. A valid AUX mapping with aux_offset >= 4 GiB matching vma->vm_pgoff
+   is falsely rejected with -EINVAL.
+2. A mismatched mapping whose vma->vm_pgoff has non-zero upper bits
+   (e.g., pgoff_start = 0x100002 with aux_offset = 0x2000) wraps to
+   0x2000 and bypasses the offset check.
 
-Observed on QEMU ARM32 (multi_v7) with a mounted ext4 filesystem and a
->4 GiB sparse file (writeback_index = 0x100010): range_cyclic
-ext4_do_writepages() computed mpd->start_pos = 0x10000 and
-mpd->end_pos = 0xffff instead of 0x100010000 and 0x10000ffff. With
-the loff_t cast, ARM32 produces exact 64-bit offsets matching ARM64.
+Observed on QEMU ARM32 (multi_v7) with vma->vm_pgoff = 0x100002:
+perf_mmap_aux() returned -EINVAL for aux_offset = 0x100002000 and
+returned 0 for mismatched aux_offset = 0x2000. With the u64 cast,
+ARM32 returns 0 and -EINVAL respectively, matching ARM64.
 
-Cast `writeback_index` to loff_t before shifting by PAGE_SHIFT.
+Cast `pgoff_start` to u64 before shifting by PAGE_SHIFT.
 
-Fixes: 1bfe6354e097 ("ext4: process folios writeback in bytes")
+Fixes: 45bfb2e50471 ("perf: Add AUX area to ring buffer for raw data streams")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- fs/ext4/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/events/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3..7b9516d9d015 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -3067,7 +3067,7 @@ static int ext4_do_writepages(struct mpage_da_data *mpd)
- 		writeback_index = mapping->writeback_index;
- 		if (writeback_index)
- 			cycled = 0;
--		mpd->start_pos = writeback_index << PAGE_SHIFT;
-+		mpd->start_pos = (loff_t)writeback_index << PAGE_SHIFT;
- 		mpd->end_pos = LLONG_MAX;
- 	} else {
- 		mpd->start_pos = wbc->range_start;
-@@ -3208,7 +3208,7 @@ static int ext4_do_writepages(struct mpage_da_data *mpd)
- 	blk_finish_plug(&plug);
- 	if (!ret && !cycled && wbc->nr_to_write > 0) {
- 		cycled = 1;
--		mpd->end_pos = (writeback_index << PAGE_SHIFT) - 1;
-+		mpd->end_pos = ((loff_t)writeback_index << PAGE_SHIFT) - 1;
- 		mpd->start_pos = 0;
- 		goto retry;
- 	}
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index e870f12c3ad8..39a79d1ce919 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -7410,7 +7410,7 @@ static int perf_mmap_aux(struct vm_area_struct *vma, struct perf_event *event,
+ 	if (aux_offset < perf_data_size(rb) + PAGE_SIZE)
+ 		return -EINVAL;
+ 
+-	if (aux_offset != pgoff_start << PAGE_SHIFT)
++	if (aux_offset != (u64)pgoff_start << PAGE_SHIFT)
+ 		return -EINVAL;
+ 
+ 	/* already mapped with a different offset */
 -- 
 2.43.0
 
