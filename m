@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824496;
-	b=hrG8QGYZ0h5pVPaEsXJJTMPpY0h9t3L2qNstGFZW3d4nlvJwx08ZDTFreRzbgE43Gm6l
-	 vl2l8xOiNrojrkiLGx62a2a7ZA6kqbPZQZZw/0WtEvYzQHQ2f5eYUfQ0Zk/sVxO0e4PuA
-	 008eSz7+GRPL+LF/AixeN62aSAPE23T1v/SxDZaAJGNZlccRTy3ol0YZPUtpzoKuoK0mm
-	 VNz93ijvYPioGebF69G8LK1V3OsmDGdf30Zy0/7awpu9pN6PHO6l59vD/Y5bDirm5vmtO
-	 wwtsFzpLE2Lw5oI6uDEZBxi8sZXTC7yyk+1mLma5kLFfLZsUJbM95aiS2/6HRpS1sZQ==
+	t=1796824499;
+	b=uZ2hijMp4UhzqbYTupC835smTNMVFkHCF/qaE85++e0PKAlZ/GwXEVrQIEg14lKk5vfM
+	 r3PF9wa3uljFPEKDz0WhsMgqk3jIU05YJd1d0SCm5uG4I59PEfqJub3+kHhJ1xu3dgj/o
+	 kYzTvHfIpYcfQwFkMT29V8uocFplK/P2ZLqycfDRMSwPTzkg/kznilOXno77p5hl09xRL
+	 ULArPbfXGWhMnksHBgjKo0a95+Q2cUppi0ImQdhHkLeXDC13u6Ou235g3vPi9YDWraOhX
+	 upYAVHAjg3HhMpM4O3lcfg7CjbPi4zNmvUfsUzaLjO0s9QC7/lRT/+MhcCzz8XbGrpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=S28rbURYTzxene+rGC1R85broV3xjfYGH0uHu89DR00=;
-	b=aWm3a0H7rxjCRJC+exY/+Yp/9xbjKUNOsePinq39zYxTOXhpm8ycj28MYnprF3CsvBR5
-	 VGU40mp6xgM/R//hzHBEJ7JY+e3T3ZMTYe/rLguR6s6v0horqlI0+wVfEH1405pDMgodv
-	 5QCWekfu5WByD/h2W/NT9ypaIekpzyDRpqquT7GCx9YIGpKfy4Livmt3Q/QZkIcPZP9c4
-	 +rqVjsYaIu6jyL5uaUqf39GFt4VYSoDjRsGMatYvL7/JTSGZiOYauFpGAf663yU/HNZ/g
-	 Mm3dt64pOSoGr18FX8nP+a8nek6D0Chv43n2j9JvL5X0EBUjsXcjvUNt81ZAJ0+l6lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824499;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
+	b=J655IfbgMmwlw5TlGwGxvYkzSucNou/Mj4KkEQ6oycgWUcjfGOmfCzWT//qjMmZvt6s7
+	 7ziPw8Nm5F+VmlQSIUUUsnCFjCGsoQUXPN5SMcFrXcJBKm/JQfW8dLW1Fr5dnUZWL5Bd/
+	 XMpJDTRCm3t1LkYC4KfH9F0Rf3AVJOQYrgAgbHUEiSG9gnJn32b5oYCsFMc7+rj+D5I/D
+	 2qPdOPtMf3ZLDeJLPPG0d8XD5IGe3tbk1pAKF0CymKIi3UM8XpE4jYshYMmH/QikNQBOc
+	 7RRxnMT9P2KFtgC69IL8p4eg9TKaov7o6Qeh7EY519nT4ldZ/n392AHx+mKzyohrIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pMuNvJy8;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08074606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:54:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08074606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3EA606A31D;
+	Wed,  9 Dec 2026 13:54:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pMuNvJy8
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso127961f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:54:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796824494; x=1797429294; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S28rbURYTzxene+rGC1R85broV3xjfYGH0uHu89DR00=;
-        b=pMuNvJy85oVGDDChDfhGlaOSKO/7PSOF9vIWAghif2TPrZmdpg8ZJLMrR4+NT4R9zV
-         /LwmFCGOkGgr2O2Kr9UiE7BVKTMjh9TN3Q2uid103z3+IYdMQxB/zimbjHGnkDlMVFyD
-         RlPIBRIXttjISWEgR+WbxsAyqHzdb85sD1wtVGre+5oDBfxP7kawhhrExVJCR9CaetfD
-         8zWzud/F/tUbxwtBUt1HhaINnTqOzsvUPfimc9Gnkx5ANBLLLKDS02Zz+MhWl137Wru1
-         2NbevKQ7UdIb0JIIg88Gk4WDrVO7wtsRmYuQVSUpqiL+RiI/jeXKZZNQxB8w8wRd1AxN
-         lGbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824494; x=1797429294;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S28rbURYTzxene+rGC1R85broV3xjfYGH0uHu89DR00=;
-        b=hsIeavVpgxcvyasOnnXtlIHfD1VWxyqAFAW00H8yIkE3sjXctHz/c35Jvq43YHB2ri
-         xcR4qPTBB0uZ/iN4E1dYni/bxvQPGJWmzAAmwjWhpaDOT/eiDzEIcAmM+/pcxHuFpZn0
-         A1v5edPxl483jm+rrES+dVPM77zS9sLVkChPvaFm/fig/scAOYom6UeYKBzFcDS+Gtnu
-         qBIXKF2GVec0B+dwyWUMc5YEOP7OZyD56nM0RQVvz/6ePVx+kXh6wBuX+39cdlUZqMiY
-         lgxItIIG33VSP874fBVWnz/nvTfv0uz9lkeiRcHJM9Wyf4lEoqGpDN/GxZFue/84lC1r
-         JPBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGnMjZ+5xKd19+RPLysO2m15tSrT2HorHgJm9j345cWxuuLpEntnSfzyjSXBC78LRytTsIUYrkjhVP/c4o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJYV+8/IbUYcj/NTmY35jGIpXB0F/PWQcFsAmFNlusMQAYLLf5
-	fHeDyPwQMLKC4zj/vaVmZ6FmkmBo88jzd1gM3Hl2uqGj6CjnFCaGXXf1
-X-Gm-Gg: AZFdTZf4WNvsuRICRsqMtgQu5vYrnk++kINdSPnqKs2KW1ICIoFilFDAZDHIA+Q9cum
-	JcSAK+bwPCtsgPQhCN8gqewVvhrTkGZm1SlbwbI06CXBWM/Mv91T51SI2z4hkQFueZzVv7dmYtD
-	zuCRnmW1MDQFPsiHHSH62izsQEsi5K9rxmuRN138I9N9qxjD+OkeVdxXEc/qrYkjHATFUgExzRx
-	bE6s6xgYSNuzX2KAfHCobmLdxS1WkIfZQymPuK81tGF5yht5VZi0uNLqwv7h/S99WYas56bPIvb
-	PmCjjtoG6kHfvW+MFsy4rs9bItz4vjGR0dsoK4mcvS1mY0cemo4WaQRyT0fkEe1uhwH1PG5Hn1o
-	SF0Hs/puyV+KWxaCaAzUZFtU9fxXeBAmhyxUUpC+ROkT4mYd8Ju6Ew+ot8iM+Wu0LnjHARXYvLd
-	3fslbpT5z2zKudy7UmpPW8+xGQ6aFsTknUW8PQ4smmPZFsnktjFAwXecd9pWZvgtJGCR0BtC/dJ
-	pGyBm0ng7ifUGB8fAIXFcNIeFpXlfB7qCrgCwgNl8XTD4KV4MxXmD+C2LVPrPcfC4j2AMxI50mK
-	IvREeCLYd5Rqm+uoymFFQeaEOMBAvXiuPiP8fgHaqxnMM66X3+CxLTBZIrZhqAnDEY0p56jFeen
-	2yHLh3VhXIm3IPNEYCH+hFge9hrALANIKEEeSEc6N
-X-Received: by 2002:a05:6000:200c:b0:48f:bb47:3d68 with SMTP id ffacd0b85a97d-4e18ab2b79emr178795f8f.1.1796824494199;
-        Wed, 09 Dec 2026 05:54:54 -0800 (PST)
-Received: from thomas-precision3591.paris.inria.fr (wifi-pro-83-006.paris.inria.fr. [128.93.83.6])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029c81370sm6975000f8f.51.2026.12.09.05.54.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:54:53 -0800 (PST)
-From: Thomas Fourier <fourier.thomas@gmail.com>
-To: 
-Cc: Thomas Fourier <fourier.thomas@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Waiman Long <longman@redhat.com>,
-	John Stultz <jstultz@google.com>,
-	linux-kernel@vger.kernel.org (open list:LOCKING PRIMITIVES)
-Subject: [PATCH] test-ww_mutex: clean up sysfs and workqueue when init fails
-Date: Wed,  9 Dec 2026 14:52:03 +0100
-Message-ID: <20261209135211.80110-2-fourier.thomas@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jF8uiOmF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 015431F00936;
+	Wed,  9 Dec 2026 13:54:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796824499;
+	bh=Zc2Yng0nHxsMZThhrhDkuB5m6mf7Az2I6aqZduYd4KM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jF8uiOmFnW5ftWTgcod7h+yUYdw0R/pq2TJWnP7CcoCb87W34uRKe1UrcOTRxRZHd
+	 TlWngxV6vCJ93PYiaX4e/BT8SBFGqPZc+D/tYhxW/jBSS2tCXXBBT/DsVrJdvtxTqm
+	 ucsBDv938IImNT+Efec4G03/o78bBJ7doNpZgNi/yxPM6Ih3d63OXq8B9CRwyNWv1K
+	 F5Auz2RIJHVtP/mjDiEWGsCXDB7urbf3WQVruzu3KzXgSOrnENm9G1VHuihmFY048e
+	 LOif25ZEcQQuSlKP/r+wlqJvQ559yia9+jp7a5NxXYy5k/dwvD1OPL5/pvBfNFdwo2
+	 m44+wgxCqrbzA==
+Message-ID: <a82e322f-9bdf-416d-ae33-c3a3f770b499@kernel.org>
+Date: Wed, 9 Dec 2026 14:54:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,37 +51,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
+ "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
+References: <20261208060048.53286-1-minda.chen@starfivetech.com>
+ <20261208060048.53286-2-minda.chen@starfivetech.com>
+ <20261209-sceptical-nano-mink-25ade0@quoll>
+ <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-test_ww_mutex_init() creates test_ww_mutex_kobj and the workqueue, then
-runs the selftests. If a test fails init returns an error without
-removing test_ww_mutex_kobj or destroying the workqueue, unlike the
-other non-zero return paths of test_ww_mutex_init().
+On 09/12/2026 11:57, Minda Chen wrote:
+> 
+> 
+>>> diff --git
+>>> a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> index fbabe99e9d5c..d9c492271271 100644
+>>> --- a/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> +++ b/Documentation/devicetree/bindings/usb/starfive,jhb100-dwc3.yaml
+>>> @@ -10,17 +10,40 @@ maintainers:
+>>>    - Minda Chen <minda.chen@starfivetech.com>
+>>>
+>>>  description:
+>>> -  The USB DRD controller on JHB100 BMC SoC.
+>>> +  The USB DRD controllers and the USB device-only controllers on the
+>>> +  JHB100 BMC SoC. The device-only controllers are not connected to a
+>>> + USB  PHY. Each one is connected through a PHY adapter to an xHCI
+>>> + port that  is exported to the server host.
+>>>
+>>>  allOf:
+>>>    - $ref: snps,dwc3-common.yaml#
+>>> +  - if:
+>>> +      required:
+>>> +        - reg-names
+>>> +      properties:
+>>> +        reg-names:
+>>> +          contains:
+>>> +            const: adapter
+>>> +    then:
+>>> +      properties:
+>>> +        dr_mode:
+>>> +          const: peripheral
+>>
+>> Entire allOf should be placed at the bottom, before unevaluated/additionalProps.
+>>
+>> OTOH, why does this device have different IO space depending what is plugged
+>> on the board?
+>>
+>> Best regards,
+>> Krzysztof
+>>
+> This device treated as and virtual USB device and plugged to server(x86 chip) over with PCIe interface,
 
-Release test_ww_mutex_kobj and the workqueue when the tests fail.
+No I am confused. This means you described x86 DT.
 
-Fixes: de2c5a1523fd ("test-ww_mutex: Allow test to be run (and re-run) from userland")
-Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
----
- kernel/locking/test-ww_mutex.c | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/kernel/locking/test-ww_mutex.c b/kernel/locking/test-ww_mutex.c
-index 838d631544ed..9f1bea2d02da 100644
---- a/kernel/locking/test-ww_mutex.c
-+++ b/kernel/locking/test-ww_mutex.c
-@@ -760,6 +760,11 @@ static int __init test_ww_mutex_init(void)
- 	ret = run_test_classes();
- 	mutex_unlock(&run_lock);
- 
-+	if (ret) {
-+		kobject_put(test_ww_mutex_kobj);
-+		destroy_workqueue(wq);
-+	}
-+
- 	return ret;
- }
- 
--- 
-2.53.0
+> different with origin USB with physical port. 
+> The adapter io region is Starfive self developed digital module.
+> 
 
+
+Best regards,
+Krzysztof
