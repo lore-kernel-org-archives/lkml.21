@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=79.135.107.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796852378;
-	b=3bFQ2UEoyijVQe/HpkjGKEYpxq3Gv/4MmOgt4PQeHk9sWlVy+16/gIZqQElQSOGCUoLs
-	 J0H5sFqgMlqOthGapJaQoBXijZP6UgSUKLli/oG8hYFJLjaQDZQNr6B+X8OW+C/gL5l2l
-	 WQJDYScOhyGqveOhxuKHwDCsL319svEV+5LEXI8ZktJNQbxHu4PQNzn9y5QVlqWUCIuJC
-	 CoNypZcslk3owvyTq8P/3CVWAzVvSghAY82/B2kwSpzX7uDV03pMh/tqXtW4tRPTmAkr+
-	 xlMYYtysS5phNBmJQUgH6n7rBf/7fcjqOxzQeUWk340cf2Ko4FqDRRGMvyuPQmMQ0qA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852378;
-	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
-	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
-	 X-SimpleLogin-Want-Signing;
-	bh=DXrA8SrJJttKGxkNQuielQPNbGqXVo7P9WtHnEkTPOQ=;
-	b=vOedi2sXlRVSoyUjsLb3iPaKvqNMM1u8NL821M/Fh8UP6U6yI6uaNdSwkyLLJucoBZUt
-	 AOIqts7m0EdiTZdnAw6r4GFWU+1nF8hFTfJs139SzDVyG8rTvWOLjEED5lmUhssGfYRkR
-	 1HAB1yFxQMJ+Y3nNAOZVZQrDHg6RKcwCSF0GU6K2UkW1lwhdPqhSyFrdXhk9+uJk/aYMF
-	 UBqfAY33ZaMZHBeCJbIoigzqZrlISPPq58LnfI+vEOAX2dk8fwFQFfpW0h5Y2SXSzXtzb
-	 LLGAo8f1qBtMEFFqCtcNHNfnHCret8XQG14mNgJ7plfAAzbB8KNfRN/j7+9Vg4sQvpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=8alias.com;
-	spf=pass smtp.mailfrom=8alias.com;
-	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=jqdf4Ucz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=79.135.107.171
-Received: from mail-107171.simplelogin.co (mail-107171.simplelogin.co [79.135.107.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.59
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796852431;
+	b=HYUc5cEctCm1asQnFmHuoP1j67bduATgUchkcWnf+tinnzxkF6rtWTOrcJxWku/KqcdS
+	 14V8SvRxApm1P2JkECnuCc036Dyv/iWyW0Scvo+vegieo2l2tA2QVkUe1H2UBZU8HXqrg
+	 bGcdUSVqH+/YIfl1S2y25TAg8P5aBObYl5qxxnB4KHiKNGNONoiKNXWd4imDtXZdBn2m4
+	 EQ0w4Xl9eTenC406EJKxCqbTfjXQP95qV0u+xH4Ud5dhIfCp9Iz7U4dmJK55YXBET5WHV
+	 djGxNW/SL9UfmX6nne/m9Sc6Z3YdoePRmWQMkITXICHi5dwYi9Avm70efxC72z8bU/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852431;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jbCVA105WcY0lHQIWaZ577P728x4aim9Acz8/eN3Sjc=;
+	b=tU2ZNQRwSqmHsLmGOsVNbpj/f46I3wO67KprbN1G72EjZ2aF9ob0rbPmx9Zxwpui0G1Y
+	 F87mOI6F2ieV4oPVqXYCnUmu78zXcWjc5ErSXbR9766uUbpP12tBHdQPzYtIaRQX7whRK
+	 9j4UtnaDprBeEck3dQ89dvmtTDZF8cMqlaGt4/I7EZVRBJlYMEQX+UbkPYyQoZPnPPV63
+	 5ghCoX6yfKho4ue5+Pg3yZJ0UA6LgfEvX1DGZxlgpsLMKrWyDy0qeM+p82mGTkHiLR7yT
+	 IHqOM2K0xBOuMpcbJ1eVp8a9JFQVaob+QYUnWNy49TWPiMgQpmwhW3Hb+0p4yFQNrUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bzKKwzEH;
+	arc=none smtp.remote-ip=95.215.58.59
+Received: from mta1.migadu.com (out-59.mta1.migadu.com [95.215.58.59])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE4F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDE4F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0F9E606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F9E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=jqdf4Ucz
-ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796852376;
-	cv=none; b=DFYvbQ6+1wx7TwASYa0reBYTrXayUK4xpveLu08blEGXg6+N7g7W92rY7zZ45Gh8/YRh3EuixpLexGJ316Wq0xPKOxDbwd/lmR2XT6X+nohocnv5gVy+zCx/sgYrofoySyOaUZQ9uTZb9XbBNMGSrapaFuxbsfEXXYvIhwjOH6BzgiHASQcaGVEXCqiVz6kwbLcwIX3UqWUBoGXvZ+G0HLqorUop0qfYqWOUgRtKxR3faw0N8KY76Vs/8lBBm9QZ5CzVP49dZvpLSUrXXq39aJS3OvhDH13pSbgd+2V5MKZpG/7JwXSybI+A4rOZg71RGBph9QzRmJsum25y/rcLaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
-	t=1796852376; c=relaxed/simple;
-	bh=DXrA8SrJJttKGxkNQuielQPNbGqXVo7P9WtHnEkTPOQ=;
-	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=AGdoQ2C1MSNxR5URBR2tp4h3W7goPuhikdQO3Zmx+yuM98s7uu3aL3kQGA/1WdFd4UNzn8Qs5exO6BNzy6VWTnl6BujLLV7vZ9aCFRNT3tWCNHmc7bRBFQoJnfqKYsSUJjP3e8YlaAkgivX/9yLK0qtD2MqGDVkb/Th5wVvl/wLyUel/yVmyKNrajMvLuR0BnVd3gwi6ql73L3LslAhB4d7T151xB0MMeEqrkQHLS0nHzrdoZOs96eFBFGbWyVneZyPB4RXHKPZvW+K04Bgmn+gLPtS1ieX9cQW7PIoY39dc88qQdoKZluBXlP61k126DUa9gwamLHz5yo0JxWX34Q==
-ARC-Authentication-Results: i=1; mail.protonmail.ch
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
-	t=1796852376;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=DXrA8SrJJttKGxkNQuielQPNbGqXVo7P9WtHnEkTPOQ=;
-	b=jqdf4Ucz0LbcjlTfQMF4/FH0Li0pts9wMSMaZ8Vl7vs/IeL5qlSIXY9GtlBvKg5c5RrCBk
-	YQzOerDephbDBS20bRHmyXVrCIeZKFnQPYDniy/3b+EeoOs3DWuZe4VEPEjv0qtcMR7DrG
-	yOAYJPFaYM/1WYIQx6TLLIWhwADA7JU=
-Date: Wed, 09 Dec 2026 21:39:25 +0000
-Subject: [PATCH RESEND 6.12.y 2/2] mm/early_ioremap: Sign-extend PAGE_MASK
- when aligning the physical address
-In-Reply-To: <179685226611.7.829265824136840032.1847888462@8alias.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bzKKwzEH
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=yWj7G276clce/CGQqf173UEFVGyzA0qGmrd1ZoeIHKE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796852428; v=1; x=1797457228;
+ b=bzKKwzEHNIQyKMGo+krGSlSH4gCjzxx6eCqcLPlFRvHVm8ypBwRuVRDgly/X+yjBnbkdYlmZ
+ OpjJlbiD88qA2dLlZC7wvVRj2wmQHna6+KhMOBnu78XMS6thdddITNY86U6ePSvcR2kWM9nHio5
+ c2X3MbU2pbX/ZZYzbhwjGCSw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b78676df26992601;
+	Wed, 09 Dec 2026 21:40:25 +0000
+X-Mizu-Trace-ID: b78676df26992601
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 13:40:21 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 4/4] memcg: charge kmem pages through the objcg stock
+Message-ID: <axnKrYbwepLo-cVT@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <615d0ab8e0c059511a173a73d7dccfd66dd7eb89.1796765404.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,64 +70,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
-To: stable@vger.kernel.org
-Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
- Petkov <bp@alien8.de>,Dave Hansen
- <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
- <akpm@linux-foundation.org>,David Hildenbrand
- <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
- Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
-Message-ID: <179685237532.6.643451226334241850.1847891663@8alias.com>
-References: <179685226611.7.829265824136840032.1847888462@8alias.com>
-X-SimpleLogin-Type: Reply
-X-SimpleLogin-EmailLog-ID: 1847891684
-X-SimpleLogin-Want-Signing: yes
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <615d0ab8e0c059511a173a73d7dccfd66dd7eb89.1796765404.git.chris@chrisdown.name>
 
-From: Radek Marci=C5=88a <github.unusual340@8alias.com>
+On Tue, Dec 08, 2026 at 08:10:08PM -0500, Chris Down wrote:
+> On every call __memcg_kmem_charge_page() and
+> __memcg_kmem_uncharge_page() need to inspect the objcg's memcg, take a
+> reference on it, go through the charge stock, and update MEMCG_KMEM and
+> the rstat bookkeeping that goes with it.
+> 
+> Now that the objcg stock can hold whole pages, let's charge and uncharge
+> a kmem page as an object of PAGE_SIZE << order bytes instead. That way a
+> freed page leaves its charge in the stock for the next page to pick up
+> without having to do any memcg lookups or twiddling.
+> 
+> When more pages are allocated or freed in a row than the stock holds,
+> the rest go to the memcg as before, except that the uncharges are now
+> batched.
+> 
+> A slot that goes over its limit is trimmed to OBJ_STOCK_PAGES_LOW pages,
+> so an allocation of more pages than that would usually miss the stock
+> and go to the memcg anyway. Let's keep charging and uncharging those
+> directly.
+> 
+> In the same setup as in the previous two patches, in ns per page:
+> 
+>                                        before  after  unaccounted
+>     alloc_pages() and __free_pages()      117     78           60
+>     16 pages allocated, then freed        110     72
+>     256 pages allocated, then freed       109     97           58
+> 
+> The 64K pipe test with one task also goes from 9686 to 10583 MiB/s with
+> this patch.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-[ Stable-only fix: mainline is not affected since v6.13, see below. ]
-
-On 32-bit kernels with a 64-bit phys_addr_t and an unsigned long
-PAGE_MASK, which in this tree is x86-32 with PAE, __early_ioremap()
-
-=09phys_addr &=3D PAGE_MASK;
-
-clears bits 32-63, so early_ioremap() and early_memremap() of anything
-above 4 GiB map the alias at the low 32 bits instead. Cast PAGE_MASK
-to signed long so it sign-extends.
-
-Mainline lost the bug when commit efe8419ae78d ("vdso: Introduce
-vdso/page.h") and commit d4a65302dd84 ("vdso: Change PAGE_MASK to
-signed on all 32-bit architectures") made PAGE_MASK signed on 32-bit.
-Those rework PAGE_MASK for every architecture, so they are not
-backported.
-
-Fixes: 9e5c33d7aeee ("mm: create generic early_ioremap() support")
-Assisted-by: LLM
-Signed-off-by: Radek Marci=C5=88a <github.unusual340@8alias.com>
----
- mm/early_ioremap.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/mm/early_ioremap.c b/mm/early_ioremap.c
-index ce06b2884789..ba0acdb72396 100644
---- a/mm/early_ioremap.c
-+++ b/mm/early_ioremap.c
-@@ -129,7 +129,7 @@ __early_ioremap(resource_size_t phys_addr, unsigned lon=
-g size, pgprot_t prot)
- =09 * Mappings have to be page-aligned
- =09 */
- =09offset =3D offset_in_page(phys_addr);
--=09phys_addr &=3D PAGE_MASK;
-+=09phys_addr &=3D (signed long)PAGE_MASK;
- =09size =3D PAGE_ALIGN(last_addr + 1) - phys_addr;
-=20
- =09/*
---=20
-2.56.1
-
-
-
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
