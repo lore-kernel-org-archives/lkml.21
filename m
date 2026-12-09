@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816020;
-	b=gsDm0h8VtFzAKK55G0WcbI5MwmZZFGjk7j3x2FdOUNmQew9RiUnCZuRhX8WAFW+AQCY1
-	 YOX8xDk0KAuI/LpS9TF5acpKB8AuaHwb9vJkPP9XfLA4g7swDnPRcwRT5tHX/Uvv/+JbF
-	 wCI3gSAHEK7O3LUGQNk7GnVj41u6AzUdhm57dvb9xbHB0hKfagfwbrIa7SQ0PHx1/iNvj
-	 fbgTrwKOpH1k7JQ8XDtV32qG2op9SK/IyY6eRZCf+6iY3lxtn0bTB/IFSqxXwLDHZidnH
-	 Ipj7qziqJxkfNsj3GIS2xHeZg11lFqgZTJ17mWSSr5H3+1mgqoUbOpExwY6R2vFu1eg==
+	t=1796816017;
+	b=EhIs6rTs2Nepa/laXxhUwnaCvarfFj4QZ1jqw9BWcyd1qgAYcxTMJCFZwFRHSpW+AejL
+	 l55rASY0cD3Wx7OqRNZbHA9cRCQ9F7b/TJ3IzYJMWIaEwn0QhRSUmHmRvwtae4LRW1Y/6
+	 fnmZ4feF8/2GGYYBGz6gn0Yjpo7Kmls4H5g/MDUvT3LLjcu9AZUeqlhiY0Xs8yMmQkTqV
+	 tRTr+hbeBHbpqCmcwbTgVpRVMDk4W1tV2plfHMw/hfZj7ZSZEhdQE4fUB6rrW9Nim1eJG
+	 fQJ20V+wdmZ0+oH2rg0M+hL4gd1rH7R5Z+NlrAmYLj+Ks4wbECH6I+RA+T6czySJIxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-	b=vSpVagRRUC8hG3h+0sOD0OI4pif4mDiRcRYGFlN2oL9rYLU06pjhb5FVGP/kyX7cg6wV
-	 DytZQ49ZYCuP+a7NG9WY6EaDSqm8eJMLoj0q7I69euT01ON+OBXycJOJMoisMWSQxs3E8
-	 ibZqmLNdOcTcg4kQdhTY0Iq0lFO17nrdJbiBJZ1C/tw1TSuhyv3hvajp3mnjPQcJ2mPaq
-	 iBEv2P7wkueeYivAj1FrVyqPKI9ZsnJ925GwuehZ3zbPR2OzoaAzUeIFBKZ/5wp88ljJ8
-	 Ed9oyt6pOX7SkpCpWYgXRpiSybFzh24s61FrdIF6v/jaWjDMIezl8vFWGw7/TkWDLQg==
+	bh=aJQqYCHpKZYeGLCUaLwPwJtxJgVZthuQVD8X4uTLOMo=;
+	b=4QFg9mRcui7P/fjQNNggF4+Ohc2RRDC00Kt7pPS+RTrjmY+GxADECTWm7XVC8xhGozOl
+	 +4re6qXvPyofTl6Axx6/6WDGMWBq1BA/CseM/f77/h0FjquyXJ1lo7MvKQVZ+mpQL/TzP
+	 PZWkqnGRY/8GBZSguMsVqGnpilvRF3bkRl2xr37gEOPYEMhscR+teQUMWSjTejtV1WA7D
+	 T4dEj94DLnngEMdwLEQL33uta4aCP2xBMsQjDxQ1ZgwAexAmClNnQERDXBmBMkJ9Cjve9
+	 8G++UomC86bJLB76OaqsPaHhMH2xtNorMzQGQozGeEClEnzebvXCsz3mxF6iiAeW1kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linbit.com;
 	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=pezr6sFk;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=QrC4VdQA;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ADE360A2603
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ADE360A2603
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E17E606A686
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E17E606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=pezr6sFk
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4aa5833c263so741509f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:33:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=QrC4VdQA
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo635536f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:33:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796816018; x=1797420818; darn=vger.kernel.org;
+        d=linbit.com; s=google; t=1796816016; x=1797420816; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-        b=pezr6sFkCfTCqx5ctH6TRx6IQ11FTaT23mSBUoUszYVMrMJ97XCsE9scJVFjnCXYAK
-         6qkd7R+QCTr11Mtu7JIU6Hp6TSvBaMos60l4096tEkHuM6neoUENAntyFUEEH4ZXxLqU
-         IBhFX9646XTneZfY5PkFubiT+Mmqk6c3PX2zghnYRf5fTyOJSmTYHnxb96VgL6hKYkdp
-         GkZPy3tOb66g83IfaY1l5SXmBH/DfJgcdoXFpkDH5RBQ4jX050SxKMqw0yt4BGaukwrn
-         wIAubKnGpwfDMToiGlBzcfCEJ4Y+m52K6NCmYRK5VTeDQ+IO2cWHQySkRhDxD0z8H2Cu
-         6nxw==
+        bh=aJQqYCHpKZYeGLCUaLwPwJtxJgVZthuQVD8X4uTLOMo=;
+        b=QrC4VdQASVcoUqCgFLpHy1m7yLdriS3kN1RYKg0oT3QeVLwJMQMTYObjw9APvwysLl
+         Srzi4qXvn6CRq3NcDeDbVEuXBiEdKcIMGXVWepJ31wI6lXOfXy05XMiWOnHYJLYTu/74
+         8aF1GvXWKHfLdgkERiCmWwiGiSo01c8gurRU8psy4Ak552jX0ZKKQISakQhBtlZ0l5An
+         tvx0Pa3LIDygESyXJVdSDiEO/5sPpbym6sa8qKI8SpPuIiVcBHRZhZbAYyGQKDnOtDtw
+         ogzjMzjxvD6yxNmM86zR4L09fdbP6WLkPKHdt9/p+pf9mCsJujp+jm/7ZUXO4/BOr/W5
+         r5hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816018; x=1797420818;
+        d=1e100.net; s=20260707; t=1796816016; x=1797420816;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WLM/VTFsrB/eSPZKrT9db+W8Z34f/q8mctyFI9a0hA8=;
-        b=mnuSS7aP++j746l114B0EMAp6Xmdiw03gLkxfK9PRW7Loe5xRTDDsc6BRVZNt0pAtR
-         X0lg57YMyXb1uMvs5LKg6OUOtP+pvkl2/hDe7DxaaE/fIRfoyNw99LqNVUfdFUTARCU0
-         oOcjFkNyYq/crUpbCyyaDBWPga5guQxuLKgeq7gfr2JmN6dmvm3LlprFFEO2mZlTtQC3
-         x4q+EOIapRDZWlOlcKSIT8vmyZHubi+JINVmFDw99lnaP48WTMLYc9R+acwZIJOqJqhm
-         1Ktp0AEnkjzoX2KpOMKmTZFxztcTvMibLdDXRGtpeNoiVUF3N7xE1tOX4S0Yl69x6gbL
-         Il5g==
-X-Forwarded-Encrypted: i=1; AL+hErG18C6GN/4e+foEuuPp5bmjQAgixRfNialVXJh/5xAuCv4R2KJJh9SjPQoXsasOOPwW2PKCoc4f4b09pOY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWSbJLSEhae9j8whao+8ad6QHmTmqLw/K8Bqi/1q0xAgbTo1IV
-	ohRfXp2UwXJhozzjAUqr8SzfEuqWsK2Eki6DdbR2KuMM4qtqHzPjZ+ytoOgoreRyc2s=
-X-Gm-Gg: AZFdTZfgwSAGZ7R89Nzt5kpT/Nx5X7v4vLpEbjP/gHyEfIE74zHX+D0/fbUyo/NwOGV
-	yWCsay5PlGXnHeUwu+rXidUMew0PuHs77RwHBPYb7JqnKPfcOYJRhv9ZHaE9njD/+KWDMaYSXhB
-	bVVCfz+UFW6AyKuBvx3Zu+5mKdvD1i/luIGiSPvkjAqYQCkbIS3wZ1jRtIDZhXfVWgHmm3jlWEd
-	peasHYIRsZEvuzKqIUnqVuelSdk8t/aMqNfCKvILlApFtuc0BS9b66CpTEmNaczb/ybdO/SA3PN
-	mrptWsmd5+JMFpa4F9RVbSGUhBrquQvEPdYoejuiTe17Q9MHyfe80dzTK3Gl995q3br4T1sSFr0
-	3Eb9Oa+WKnfC66Xod/yS/XiUTaTo7fBJMiG2AGDolPRBmN+z4qTT7+pAHMrDSSv3ATa1WhJTGC4
-	5h000KxyGAsUhpGWSmw3FaeBssXtINK3RHzEEYDKkpl0BobOuM/pTiqBKcBJR4XzXb3zKW2+i5A
-	ynlDMMAXhJnby4UcSB++2GpDaKb3gB7fuKl12DbY3XsRWRbox0TSuJilE9rNnbHVNBpZ9nQ7ECR
-	1wNuNG7NWttzpLVHhWffH+ORNoULP3v7v0XU8B84OKu8ssoWUwp/aAmeAtbOtCM3vluADr50zg=
+        bh=aJQqYCHpKZYeGLCUaLwPwJtxJgVZthuQVD8X4uTLOMo=;
+        b=Z+sNfujYT/5xs7bBHoOMR1qXtJuOVv3ObPU4ZV0sL1i8OYKi8qaRed/IqSSLxgWnvp
+         GB57juYT67fi2yxoGpDuDauwwwgI2ndjD+sOjpY3pJ8bh0XJWF9a+bnpWq4Hd+uVM970
+         MJbgqhAaOmqzAAjRSapP3s87o4KKmu4F9dtnWf+Lpthw2gZ0j/cKOCUZYA5UilOJ8U7M
+         k5+kZ751IbcX3khjxqs2/nz59OMpEEO9qq03WNgeYHUeYMmkaGPSVgpDvIdjX/MR6vHV
+         dmAJxJ7Lx2MgWslxTrH8eh27Qv3SyD7LQrkdHe/qwc5S+pQs2BA5czDDTHc9sbRtABt5
+         z2GQ==
+X-Forwarded-Encrypted: i=1; AL+hErGh9Tc91qPJnPGCsH1r8QvzTNIeTWL4ZfcIWTEJdsJonPWxRNW1+lXACrvtwAJH+SNSd3/vCPwjcW1ZD/8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYBAFowshKh0eTG0RoQFk1Fj1w/4Nh5r+S5aPMdGrfZKZ+gX4/
+	KRG0Avrh+kNEFpSjta7oxoNpHbTeIyMTNHf/SZqELQWoc8hfggju4sshP8EXdzvHzxM=
+X-Gm-Gg: AZFdTZczBAC1JJ++jTb73bg3COR2xZdFFLYRKlYi0LBifyGmOqj2WmuNiJT/aJN6uh1
+	DKskKXNOCzuk4/LqbZzFKaCDl3cNUTtdYSKFXmLki1F2z//EtnHfoO4JsnOg8Y6bOAvq5z5YR2V
+	hABZvOFbsXK04C/LhkUlaz8ZSSG7awuUqgiljEnBRap1hbDWDPrl2mP/Pkq2nvKhOwwWHAcHhIy
+	aHNHFzsq6SU9zhz7wZmyys1edjbyYwjsyGo/OwTdlpXHY5OuE+vvQIVr7wYclfMbsZ401ez810H
+	RfZzTqoc/8z4tLOohJ/OW2vFT07tWmsjNIUGQjtBTm7majipdTXH884dUkb1nNqjKSTVt2fpC/X
+	ifsC0ASYSVTJvXfuSug6l0zYZ8x0sLZrFyvoq83L4unRj2A24FSzArHGbyiXm7meUmEctc3n9de
+	sxwQw6fYFK/xxxuoBLP3qozCcNBPOhE3WIku3zMXXT6IR83tFUKo+rdCRgozZSXBHBCtCKkCvhb
+	+DSRP+AJT2iKU0tx7xwIpCZ61gegvWLnGLp7dWehPPrWuoccf3C9HYBzzTi2uy2uDNSWB3lXygB
+	tYzUpV0yAjt2sBu4ZAhg3B0b7UjMZWB5r+8BOSPKr+VLYzkAPvinVfK3xttOQ50qLwoEJn/1wQ=
 	=
-X-Received: by 2002:a05:6000:3101:b0:4d1:45e4:6e12 with SMTP id ffacd0b85a97d-4e03fc973e1mr5391038f8f.3.1796816017858;
-        Wed, 09 Dec 2026 03:33:37 -0800 (PST)
+X-Received: by 2002:a05:6000:200c:b0:4a6:4ac6:d94f with SMTP id ffacd0b85a97d-4e0484b817bmr4750339f8f.19.1796816015932;
+        Wed, 09 Dec 2026 03:33:35 -0800 (PST)
 Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:33:37 -0800 (PST)
+        Wed, 09 Dec 2026 03:33:35 -0800 (PST)
 From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
 To: Jens Axboe <axboe@kernel.dk>
 Cc: drbd-dev@lists.linux.dev,
@@ -87,11 +87,10 @@ Cc: drbd-dev@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Philipp Reisner <philipp.reisner@linbit.com>,
 	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH 4/4] drbd: pack the trailing union of struct p_twopc_request
-Date: Wed,  9 Dec 2026 12:33:31 +0100
-Message-ID: <20261209113331.1837009-5-christoph.boehmwalder@linbit.com>
+	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
+Subject: [PATCH 2/4] drbd: allocate the connection's digests after its net_conf is set
+Date: Wed,  9 Dec 2026 12:33:29 +0100
+Message-ID: <20261209113331.1837009-3-christoph.boehmwalder@linbit.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
 References: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
@@ -107,36 +106,86 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The union after nodes_to_reach sits at offset 20, but holds 64-bit
-members and so keeps an 8-byte alignment: the outer __packed does not
-reach into it. Compilers then access primary_nodes, user_size and the
-other members as if they were 8-byte aligned. On strict-alignment
-architectures that traps; clang warns with -Wunaligned-access.
+drbd_alloc_digest() warns on the connection about a digest algorithm
+outside the supported list. When "new-peer" configures such an
+algorithm, for example "verify-alg sha224", adm_new_connection() calls
+it before the new connection has a net_conf. The connection log prefix
+then takes the peer name from a NULL net_conf, and the message comes
+out as
 
-Fix this by marking the union __packed. The layout does not change:
-sizeof is still 36, and all offsets stay.
+  drbd r0 (efault): verify-alg 'sha224' is deprecated ...
 
-Fixes: 4b8615812663 ("drbd: extend wire protocol definitions for DRBD 9")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261209033830.p8L0Frod-lkp@intel.com/
+instead of naming the peer.
+
+Allocate the digests only after net_conf is assigned. The connection is
+not visible to anyone yet at either point, so nothing else changes; on
+failure, the connection teardown frees the net_conf as it already does
+for every later failure.
+
+Fixes: 5861e91284b4 ("drbd: rework the netlink core for DRBD 9")
 Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
 ---
- drivers/block/drbd/drbd_protocol.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/block/drbd/drbd_nl.c | 26 ++++++++++++++++++--------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/block/drbd/drbd_protocol.h b/drivers/block/drbd/drbd_protocol.h
-index 390470e130e6..a97012ba3f22 100644
---- a/drivers/block/drbd/drbd_protocol.h
-+++ b/drivers/block/drbd/drbd_protocol.h
-@@ -673,7 +673,7 @@ struct p_twopc_request {
- 				__be64 exposed_size;
- 			};
- 		};
--	};
-+	} __packed;
- } __packed;
+diff --git a/drivers/block/drbd/drbd_nl.c b/drivers/block/drbd/drbd_nl.c
+index 44c29bfb082d..1e879a3f72e1 100644
+--- a/drivers/block/drbd/drbd_nl.c
++++ b/drivers/block/drbd/drbd_nl.c
+@@ -5015,7 +5015,7 @@ static int adm_new_connection(struct drbd_adm_ctx *adm_ctx)
+ 	unsigned int peer_devices = 0;
+ 	struct drbd_device *device;
+ 	struct drbd_peer_device *peer_device;
+-	struct drbd_net_conf *new_net_conf = NULL;
++	struct drbd_net_conf *new_net_conf = NULL, *net_conf;
+ 	struct crypto crypto = { NULL, };
+ 	struct drbd_connection *connection;
+ 	enum drbd_ret_code retcode = NO_ERROR;
+@@ -5069,10 +5069,6 @@ static int adm_new_connection(struct drbd_adm_ctx *adm_ctx)
+ 	if (retcode != NO_ERROR)
+ 		goto unlock_fail_free_connection;
  
- #define TWOPC_HAS_FLAGS     0x80000000 /* For packet dissectors */
+-	retcode = alloc_crypto(connection, &crypto, new_net_conf, adm_ctx);
+-	if (retcode != NO_ERROR)
+-		goto unlock_fail_free_connection;
+-
+ 	((char *)new_net_conf->shared_secret)[SHARED_SECRET_MAX-1] = 0;
+ 
+ 	/*
+@@ -5092,16 +5088,30 @@ static int adm_new_connection(struct drbd_adm_ctx *adm_ctx)
+ 	rcu_assign_pointer(transport->net_conf, new_net_conf);
+ 	connection->fencing_policy = new_net_conf->fencing_policy;
+ 
++	/*
++	 * Transferred ownership: on failure from here on,
++	 * drbd_destroy_connection() frees the net_conf.
++	 */
++	net_conf = new_net_conf;
++	new_net_conf = NULL;
++
++	/*
++	 * Only now: drbd_alloc_digest() logs on the connection, and the
++	 * connection's log prefix needs its net_conf.
++	 */
++	retcode = alloc_crypto(connection, &crypto, net_conf, adm_ctx);
++	if (retcode != NO_ERROR)
++		goto unlock_fail_free_connection;
++
+ 	connection->cram_hmac_tfm = crypto.cram_hmac_tfm;
+ 	connection->integrity_tfm = crypto.integrity_tfm;
+ 	connection->csums_tfm = crypto.csums_tfm;
+ 	connection->verify_tfm = crypto.verify_tfm;
+ 
+ 	/*
+-	 * Transferred ownership: on failure from here on, drbd_unregister_connection()
+-	 * frees the crypto and drbd_destroy_connection() the net_conf.
++	 * Transferred ownership: on failure from here on,
++	 * drbd_unregister_connection() frees the crypto.
+ 	 */
+-	new_net_conf = NULL;
+ 	memset(&crypto, 0, sizeof(crypto));
+ 
+ 	idr_for_each_entry(&adm_ctx->resource->devices, device, i) {
 -- 
 2.56.0
 
