@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833844;
-	b=SofMKEarlr+i2HU1FDn2TQ+2Imxe+i7MG+o2Zt+raqZxgMm9sXsDGrWzjsLQGzHPRHug
-	 ntHLvEawtEporT63MWXuOhzaWR4OLZwQg9+7NHHdS8prArU7yIbphRp9EJ4s8DL9zr6vR
-	 +IJepFJt8XR3E/QC7vqaSQyUw0aYgFVySNKbuCAsoXaUhO8TMBHw1I13QQbQDXXV8bs7s
-	 BMWJf1iufXJ5cC3GQw1pB7oWIpO9zeAyNveaehxJ9o763fiPLgVOzo/lFT0hOsmT9hj5O
-	 c587qc6Tv3n/JkxYjY/ttrh4xrRKjfmAzBlC7nsMroOjOP/AJE1oIqH0BXMb5w4dXrQ==
+	t=1796833866;
+	b=fbMvY7WbNbb3mxw2tI3K+lGIQRFojgqSva3Og9aTNWrdZ05Z5Nf3WSLBxdtm3TASw11u
+	 8XR3TcIF7TEQwOI06o/s/szvLYtAT3LvsdLexhbdOe7Cyx04CiCyKZFGldX4yQLNRLTpp
+	 48CeRoOfQnSaP+h/CNHvJUqEl9Y9C35MSL77c6BjlHxvhav3nRJUQm4/lQBSVcsVh13Jl
+	 2HQyd4G1En3WwDFFpnwU+FwMMS0j8QSNJwzLEY9q6P9XbtN55RH5Xufa02GOcXTjUmAEt
+	 lxZ6cJf7cmCqDNRbkMbRa6Cs+T9f/koSRP46Q2184gUHsc0KbbAOckHFfGz4YJ11Zug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833844;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=5KzTiY3tEYTdBfNsmfar+DXWIMZ+8huZhySvRmBZYT0=;
-	b=lT82UFipTFBiMu6JdZyhgRB2qp7K7iEOQLSEWF0lcfn6RZwOv6+LKBzov9wB2mRNQTDz
-	 NnNqK8uKC4c4UTWp7kbzBE+cYX5AYoUkSlDrR2j3xvKu70wLdeC62PglAJxPzNqMyWAqg
-	 qwFSJDv3xTHnybYeuNKstklb9yguAA+U4teBoy46PNNxGQtPRj/wGamUwUccxoOsi68YI
-	 7ZewbfQqgpUtrlJ8KYoDTm3LYsPCEJMx1pTmb3kYmRkgzMIelzRxxEK83wmUutz1MhoUw
-	 u6+cH6lrr58cYNHEZpn4832pYlXsTqV7jgA8w/oBBAqE15AT9kqnqyc49dzRYG0b0Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833866;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cdP2YTXXEmyp1QuNvIe0G+XaEsMMVd82Gjdybbe4cGQ=;
+	b=VIqFHyMTdvbwCJ/7JDQvRkjmkOf0I1JJ5blJwoSfFNzhdfhhTPVox5etdS8mIfBkWDQR
+	 rzEOszgD4/0e80C8qRy+jzg0GrREni9VJiUbMDAiVLuOTlIm4lJwcYQsSfXiCm+SZRBAP
+	 Fo72OD8LKlZYRjxO9ghlpfXXjt2ETULrSn/0VOWl3cTnoxI8KljiWuMJkpM580gfziRGm
+	 kKRymTm+8vcUA/eNWZJ19cZ9e0UdWthPKplPqh5ClvFIQoACevy2Ojm5XxNv1n6cIBFEq
+	 HzxHXGfHDrnbhQqobT+h2532orpkSOGYKJa32MAzPR6zUi/m9u+YkKmaHIFamUYqJ+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Az++N73w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef1Mbibb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AEB606A687;
-	Wed,  9 Dec 2026 16:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 54009606A31D;
+	Wed,  9 Dec 2026 16:31:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Az++N73w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1EE81F00A07;
-	Wed,  9 Dec 2026 16:30:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef1Mbibb
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 16A7E1F00936;
+	Wed,  9 Dec 2026 16:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833844;
-	bh=5KzTiY3tEYTdBfNsmfar+DXWIMZ+8huZhySvRmBZYT0=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Az++N73wagtebFqw1nUFPezjfP1duYBb0yEW9BCsNZn06AM+s8xfXdoRr3LUHhPzZ
-	 J+TMuD4NerJ47KjLxUHwYhyAJGUn6kd1SDRBfglbDVN7aTU5XwDowgv7nKOC3uA18R
-	 gSw4G/qEjyR4+9UezQ3ke8MX2Rc3DzSZTkbuFaXamutxu9/rgq6QUeJt8ZwLXzf/iD
-	 +42glKkCCZWmxYKmiO26k5rdP2Q4N/zvRJnS5qO3CojU5Nbg+ntI19vqtT/zA/0yMt
-	 bUF1XBx5hggx1/r0zJRGcDWseJEah0ZSokLhLtFRtAz0asWCJVig3Pn5ApiNpofgqf
-	 Grw08GablLWqg==
-From: Lee Jones <lee@kernel.org>
-To: linux-leds@vger.kernel.org, Alexander Kurz <akurz@blala.de>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Bjorn Helgaas <bhelgaas@google.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261127201626.26970-1-akurz@blala.de>
-References: <20261127201626.26970-1-akurz@blala.de>
-Subject: Re: [PATCH v4 0/2] Modernize and fix mc13xxx-led driver
-Message-Id: <179683384103.92542.17045605828107286888.b4-ty@b4>
-Date: Wed, 09 Dec 2026 16:30:41 +0000
+	s=k20260515; t=1796833866;
+	bh=cdP2YTXXEmyp1QuNvIe0G+XaEsMMVd82Gjdybbe4cGQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ef1MbibbaZLNWaGvbL1BwyR7LWjiy/91eYrJW8GuyvuGZlBOdrb06/V0l60miefY2
+	 nfukZktVm3hZI7xhuRI77e4B++ZRh94SrdGc1c+0vOADavoPRJA3cOjmI3Bwz0d1HB
+	 iqS4RVsIsg3U7bdFSTC5DRHBIGiPRetKIMPO7b2mmUCJCydum12dvSkI54KevUDEk5
+	 Cbfjqji+G7IFGndQghzhVIlRCRvWpEWXtWTXjOve7cgUizTET1uHf9ltyFrInas3ys
+	 ltOoc063oQ/p9EKv7DJeDpY7GoV05m5BVn2/nF/WpobVmoz7ufOLwcNbvTWXGnJU6e
+	 H23h8ZO/L4aaw==
+Date: Wed, 9 Dec 2026 17:31:02 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Wei Deng <wei.deng@oss.qualcomm.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, quic_chezhou@quicinc.com, 
+	cheng.jiang@oss.qualcomm.com, shuai.zhang@oss.qualcomm.com, jinwang.li@oss.qualcomm.com, 
+	xiuzhuo.shang@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com, 
+	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, Rahul Samana <rahul.samana@oss.qualcomm.com>, 
+	Yepuri Siddu <yepuri.siddu@oss.qualcomm.com>, Vivek Sahu <vivek.sahu@oss.qualcomm.com>
+Subject: Re: [PATCH 0/3] Bluetooth: qca: Add QCC2072 support over the M.2
+ auxiliary driver
+Message-ID: <trkehvcb3j6cjtkevr3b5ofscft5473i5m4mjavdot2kgln5pv@levjlu3ywxwy>
+References: <20261202-b4-qcc2072-aux-v1-0-9e43386e5417@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,27 +63,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-b4-qcc2072-aux-v1-0-9e43386e5417@oss.qualcomm.com>
 
-On Fri, 27 Nov 2026 20:16:24 +0000, Alexander Kurz wrote:
-> Main goal of this series is a fix enabling deferred probing of the
-> mc13xxx-led driver. The previous implementation has been dependent
-> on the MFD instance being present first and which has been changed
-> by commit 78efa53e715e ("leds: Init leds class earlier"), breaking
-> functionality. While working on it, replace the OF-specific API
-> with the newerunified device property API.
+On Wed, Dec 02, 2026 at 11:44:02AM +0530, Wei Deng wrote:
+> The QCC2072 combo module is attached over PCIe and exposes Bluetooth over
+> UART. Like the other M.2 modules handled by the power sequencing driver, it
+> is not described in firmware and is discovered at runtime over PCIe.
 > 
-> [...]
+> This series adds QCC2072 on top of Manivannan's rework that instantiates
+> the M.2 Bluetooth interface as an auxiliary device, instead of creating a
+> devicetree node at runtime [1]. Since no devicetree node is involved any
+> more, there is no qcom,qcc2072-bt binding or compatible. Patch 2 uses a
+> plain auxiliary device name as the PCI ID driver data, and patch 3 matches
+> it in the hci_qca auxiliary driver.
+> 
 
-Applied, thanks!
+Sashiko failed to apply this. Does the series have any dependencies?
 
-[1/2] leds: mc13783: Use unified device property API
-      https://git.kernel.org/lee/leds/c/9b6518346850
-[2/2] leds: leds-mc13783: Enable driver for deferred probe
-      https://git.kernel.org/lee/leds/c/6a6eec447f0c
-
---
-Lee Jones [李琼斯]
-
+Bart
