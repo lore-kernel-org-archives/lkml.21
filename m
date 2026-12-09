@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843737;
-	b=KuXcKQsw55qv92w8DceafjJQKxIoyGx8dlGQj3Mro4dzj4gc8UH+SvVfB8MQddx5fVvS
-	 um+NqTbDiq75v3MKuBU86tA6b7j27Fj8N6wOkMRvJw6Uf1oVoRn3z+PNu8EjDOhbSATMZ
-	 epRx3FNb7g1MJZWDMfM0u8rCrcb9x0b7SbqSPNOgXLekf1TJWjVvv3iYGXeBfqq0GY+1M
-	 4igRggFmg73ZSXx88QfwDWXXcMo0vu59qH5reQs7fIVF7DTlcYTtudxX7G6C/fXMLpcXM
-	 vUebwgVS48TFqbrh7w30Wy1BxRXrDBViKoRD5AN5NowznzsrArXw0cBmFrGZiBjb4SA==
+	t=1796843844;
+	b=iid3kHhg349mTag2sQcKmNVaAO+8Rzdke6pIpdFhoQ6H/i9Ldmx56FqIf0DkiQpXr8Uj
+	 H7COAFzwVchHnUoIyfQ2aY0mFMSUSVqfcWQ7ccgeqocPmyvuWbj8fHSaAnZEUADCzyQu7
+	 lckxV2vXRjcDP25FhuquieEp49Cjd7zCZdI6D9+c+qWJ1YfIUsK5t8ePh1AzwqgLYZsDm
+	 zzqJABmYLzEA3aV6IOOPRyZbLsHtclEWr+E8hmyWyxnuGfs2CPLAkIyhF/U+aX2i2l8yM
+	 AeJ0coTBAJjWnswa/dvdzygBo06QGMtpkcILvaIvtTqfi5Z2ihYARv/rUWovqc1PLyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843737;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=d1+mf1fd/AJO5/f8nzZOu0mYtMNvROqvMSE6j3vfSD4=;
-	b=nfr9m2ERTekcEqTtigrsXIMx8TzvjB0B5hdLGKX8CRCbZSw8ixAW5lt66YL+U9N9/oCa
-	 qUslMGDrHfGNyN9E0F5bEIe6h17neGcJPgm+vlmesWGtghPsRaxEpv6D3x1WyrlmDQhPv
-	 0+69WWNd7Im6RdzgMUulBVphtkx31CqIOeGQ/BxN+XHy1XFM76T5ojcGwS+v1dLMI6GH3
-	 l+Ialm4Kcg40P1GDjvdVV0sRD+vgdJr1SQNcKjf6RRswh29gnmElYhSvfTooH6iuwX2pF
-	 GYznpgPgCou2q2mtQJFI6UiGWGEVpgne+2ujMDhGQXunKKUAhGDVYbrzsqUqMpC+LBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843844;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=SiFsLHml3KMyJlbCQsrLqVs8FvBQeFnXMay9zvzEk2g=;
+	b=I88lAeDABpPtkooWdxMw86r+XWVIAuv3kdV8FNSK+zxeCSJoNsY85rDtH0I9x4HhRU1m
+	 KimjPB/OYzUZu/JhWdiurcTyTSl4Kr301gSrFbYCDtblmSX56wKfv92SkDKIkS4vdlTrT
+	 f/S0c0gYqPEej1RlRgAShP5GfjxBJna+/nyLpLcz2mLYczNivkHdt0rYvDKb721VIW7Rj
+	 bJ485RMjwPVLrT6Z1YUvLZ1lGHH0XcDKmVjyhgbkLciNF8As0BtZxHJfP8mKlLjcg6SjK
+	 eo69vBMrz5UjRFUXzaBDRd2UFL3ghhejR5LJjhFo98gabtg6EaZr3DsWVgHfNFiA7ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV6BU4sx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHEAmwCs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8BC44606A31D;
-	Wed,  9 Dec 2026 19:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DAF606A31A;
+	Wed,  9 Dec 2026 19:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV6BU4sx
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D6C541F0092B;
-	Wed,  9 Dec 2026 19:15:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHEAmwCs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90661F0092B;
+	Wed,  9 Dec 2026 19:17:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843737;
-	bh=d1+mf1fd/AJO5/f8nzZOu0mYtMNvROqvMSE6j3vfSD4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AV6BU4sxSuxcZYpxR6aZg/TrtL/3f7NSHa93Uzr+A5Dz116rO8gd/wwby9LlnCJ9Q
-	 BCG3N7hwAASj8w5ua2yDs3JeccAZYVU90r1Tn6MWgFB0I5iI6UwrvLteYXx7XlFLGw
-	 DKyZOnyCpkGEF1VaGVWrECTXDNF1OCPW0ox/uGg5jtwJqLgX/SH2YMODGlwLX8yJ92
-	 xQkcS+lxh1Z9FWKos1kVU0bzyoHNbO9kbA9HXrv5goswIIiwOFiVQ1Wg5ivruBqC+z
-	 zJU5jTg5QUzGtoXwVoihRn72NhfWOnbdM8WaV7oDT0RIrWauuMvM88TyvGgQGnF2ue
-	 x3rkjzWi5n/Ag==
-Date: Wed, 9 Dec 2026 21:15:33 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Andrew Halaney <andrew@amutable.com>,
-	Jeremy Bingham <jbingham@gmail.com>,
-	Tahera Fahimi <taherafahimi@linux.microsoft.com>,
-	Serge Hallyn <sergeh@kernel.org>, linux-fsdevel@vger.kernel.org,
+	s=k20260515; t=1796843844;
+	bh=SiFsLHml3KMyJlbCQsrLqVs8FvBQeFnXMay9zvzEk2g=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=CHEAmwCsm7phsS1PXennsZzQ3jDS8dGhDE48hBHHYgOR0PKjol4xwmQ8wOapOmPZ1
+	 KkJBRjXxKga0n1eJvKyeQzn2f19XtYQ/sPl0cePWutbD/ywed8mvTJF7ewzTbENp2f
+	 MPJNLyAPp1OzUDe6IPquQ08Ba1NH6on7Wg8qtNyLQFOlZfokkcyA1Gmx07Er3RgadS
+	 peVnfpHTl9uCOuHFxm4ZevNzL7ttfhsDHJzDI2sgWh7J8uT9hD55tVD4QJYyKFK9YT
+	 F7supmF9lLjggjTn3Sgyisv+xkdn+3WDulDE9klEmEaM9E0ITcCjZFMVEcujiy8Dub
+	 RX2LNuzpCkfDA==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id A15CCCE054B; Wed,  9 Dec 2026 11:17:23 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:17:23 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Zqiang <qiang.zhang@linux.dev>
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+	urezki@gmail.com, boqun@kernel.org, rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 00/90] cells: a container as one kernel object
-Message-ID: <axmo1WHQQGT802Wj@kernel.org>
-References: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
- <axmlaLoAthLdmoP9@kernel.org>
+Subject: Re: [PATCH] rcutorture: Add stop_machine flavor testing to rcutorture
+Message-ID: <b45ffe12-a60f-4412-a071-30fa6cf79195@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261209085331.28472-1-qiang.zhang@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,19 +63,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axmlaLoAthLdmoP9@kernel.org>
+In-Reply-To: <20261209085331.28472-1-qiang.zhang@linux.dev>
 
-On Wed, Dec 09, 2026 at 09:01:00PM +0200, Jarkko Sakkinen wrote:
-> 1. Read the LWN article.
-> 2. Read the source code.
-> 3. Wrote UCell uAPI emulator (runfd() + BPF LSM).
-> 4. Described how bad idea Cells is.
-> 5. Described how good idea actually can be.
-> 6. Played with the idea of Cells-over-runfd().
+On Wed, Dec 09, 2026 at 04:53:31PM +0800, Zqiang wrote:
+> This commita add a "stop_machine" flavor that mirrors the existing
+> "tasks-rude" flavor, same preempt_disable()/preempt_enable() read-side
+> critical sections, difference is the grace-period, where the tasks-rude's
+> synchronize_rcu_tasks_rude() schedules a no-op work item on each online
+> CPU's workqueue, this flavor use stop_machine to queue a empty function
+> executes on each online CPU's stopper kthread, the memory ordering is
+> provided by scheduler's context-switch, and per-CPU stopper's raw_spinlock.
+> 
+> Select with "torture_type=stop_machine", currently only limited to testing
+> purposes.
+> 
+> Signed-off-by: Zqiang <qiang.zhang@linux.dev>
 
-I still find the relation with runfd() intriguing, or how little there
-there can be contact with any of Cells. They are different types of
-screwdrivers instead of being of the same type, but from different
-brand; and the former is probably what we prefer in Linux.
+Tested-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-Br, Jarkko
+Over to Joel and Boqun.
+
+> ---
+>  kernel/rcu/rcu.h        |  1 +
+>  kernel/rcu/rcutorture.c | 33 ++++++++++++++++++++++++++++++++-
+>  2 files changed, 33 insertions(+), 1 deletion(-)
+> 
+> diff --git a/kernel/rcu/rcu.h b/kernel/rcu/rcu.h
+> index 7766c827dad5..a39e07effba3 100644
+> --- a/kernel/rcu/rcu.h
+> +++ b/kernel/rcu/rcu.h
+> @@ -587,6 +587,7 @@ enum rcutorture_type {
+>  	RCU_TASKS_TRACING_FLAVOR,
+>  	RCU_TRIVIAL_FLAVOR,
+>  	SRCU_FLAVOR,
+> +	STOP_MACHINE_FLAVOR,
+>  	INVALID_RCU_FLAVOR
+>  };
+>  
+> diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> index 68565d2ba6a0..d56f168e7faa 100644
+> --- a/kernel/rcu/rcutorture.c
+> +++ b/kernel/rcu/rcutorture.c
+> @@ -48,6 +48,7 @@
+>  #include <linux/rcupdate_trace.h>
+>  #include <linux/nmi.h>
+>  #include <linux/perf_event.h>
+> +#include <linux/stop_machine.h>
+>  
+>  #include "rcu.h"
+>  
+> @@ -1240,6 +1241,36 @@ static struct rcu_torture_ops trivial_ops = {
+>  	.name		= "trivial"
+>  };
+>  
+> +
+> +/*
+> + * Definitions for stop_machine rcu flavor torture testing.
+> + */
+> +
+> +static int rcu_stop_machine(void *unused)
+> +{
+> +	return 0;
+> +}
+> +
+> +static void synchronize_rcu_stopmachine(void)
+> +{
+> +	stop_machine(rcu_stop_machine, NULL, cpu_online_mask);
+> +}
+> +
+> +static struct rcu_torture_ops stop_machine_ops = {
+> +	.ttype		= STOP_MACHINE_FLAVOR,
+> +	.init		= rcu_sync_torture_init,
+> +	.readlock	= rcu_torture_read_lock_trivial,
+> +	.read_delay	= rcu_read_delay,
+> +	.readunlock	= rcu_torture_read_unlock_trivial,
+> +	.readlock_held	= torture_readlock_not_held,
+> +	.get_gp_seq	= rcu_no_completed,
+> +	.sync		= synchronize_rcu_stopmachine,
+> +	.exp_sync	= synchronize_rcu_stopmachine,
+> +	.irq_capable	= 1,
+> +	.name		= "stop_machine"
+> +};
+> +
+> +
+>  #ifdef CONFIG_TRIVIAL_PREEMPT_RCU
+>  
+>  /*
+> @@ -5153,7 +5184,7 @@ rcu_torture_init(void)
+>  	static struct rcu_torture_ops *torture_ops[] = {
+>  		&rcu_ops, &rcu_busted_ops, &srcu_ops, &srcud_ops, &busted_srcud_ops,
+>  		TASKS_OPS TASKS_RUDE_OPS TASKS_TRACING_OPS
+> -		&trivial_ops, TRIVIAL_PREEMPT_OPS
+> +		&trivial_ops, &stop_machine_ops, TRIVIAL_PREEMPT_OPS
+>  	};
+>  
+>  	if (!torture_init_begin(torture_type, verbose))
+> -- 
+> 2.17.1
+> 
