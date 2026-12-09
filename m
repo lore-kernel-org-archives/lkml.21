@@ -1,94 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784304;
-	b=jAZBoMPcxoxc3Kxe8ghytHWyvmtblfyuXQsN8osSQZs4IqSJSTRZnuGen+QfBdjEhzgN
-	 QULDfyOMQV/ljTdXTYEDgJcKd9z4zDpBytyNHBUkjaG8ex+5zii5mY//cfd9Pb1Tsm40/
-	 AIOi6ZTkwdlTm2zQO3PXLIbWoYrh0PjPEsMnbRMeQtcpZti7YH3T9RDvc2pFQt2Zb5JOr
-	 FzTtu1oTJiwqVKGiVuTgRzAeQVVYWyXuwbSNt1ikf4cegLQwKeEj/Y0bAD3mtp2uBW9KS
-	 nR2N8PbiiyD41uDwBNjF9ZDWpmFM4T2yv7W+0MA5HWSwLEpCme+327wahLnQVHJLBrQ==
+	t=1796784334;
+	b=0HBe8mLAgPSZVys1lz5WjTNVeVpvZdSKnsTu8qVB2MuN5Afe6bFBmvmPsEnKlaDKx833
+	 t1EqPbA9pg4MMF8hUveawpHSDtFYIqMkH47BolJJZyhfcTV2JPDR/tRcUQ6vizl0+Gfn/
+	 me/SvKxvZJvaXYGa62dVlupQ6HU4MB5PEzfXpTbuIclggVDyLsHStQwN4RXzxwxOwc8Xo
+	 y4QYvkW4UohD1Cuhb8h06co9uDvLFTe61PI8eFwU02aohH0IXjrIqQT4KqGAXpWraHnPJ
+	 qS4CV20wvjVqumekSbHcZk2k9P6Oh3nN/u7+40SP+d2Dfymoby8Imm2bIEqZwPiu34w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784304;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=wVyDDWRz1+2mfPKOwOTrzJhYC81b1O6KdcRv9RklqEo=;
-	b=ISX6/OYCfOwtMtztkgeUwQGMfeAq8xR5x9YblUxIcjYiQL2+MeVXxGz+5Gi6z7qRlidG
-	 d+JVovwdjdj2iZtLOSR/fl9UnrOELmrDvWozv4Z/HiVdwdMC7LERiLYX4otpPAgcPNZ9y
-	 UT8YMgDBKGGTRPrIwJCPiYcje44mZs7KPDDzVq2k8NNMSBw9CLUWnSDLDEDjNr9s5L5EM
-	 JG+ZsymLFszivFLrKuWG2j57adMwF9lnucif2Uqr07iuVWyyantczLaLTiXQ886f3KIm7
-	 5L3AzK7XxCp8w39MlvZVht+Ne959bHQfqysoJXe6/UIWTrfy2mNXpobfq0TDU/a3yeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784334;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
+	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dNMse0QYf59lhzyqw8YaCV8HEI9E9PkMDA8WPlmnh1k=;
+	b=YJPc9/GCy+EIHCCgPqEB+MuzEKtSH6JqyfCTtj+Twq0TGTotxg5zNDU/1yQKk8+1xwqg
+	 IzkxAE2w1MtDsPXnnr5o5W5Kyu3uptaIshg0Xzt2xzbqJc5vATObMSOQ8Zmnov/oKfKhg
+	 HVWDmVs90LylxPFjlnvwBb23ie0ICJcuVxkGLUlmr1HU41sh1atTuhjONix+Wrm4vIxyl
+	 zZ+B1fq6iaKKhQ7Sq46uw6riYYFL1nxvATfP7+k+cY3BcvT/b78iRAuclSMFGPocGoHaK
+	 4Km5tHUGR2xZmTszzitrjD+TWQtNOJDccFWiZaO+8oxwslEHTfQKXwfaakJRVgnejYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s5m1goYM;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.195
+Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D59A606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D59A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s5m1goYM
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so974704eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:45:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796784303; x=1797389103; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wVyDDWRz1+2mfPKOwOTrzJhYC81b1O6KdcRv9RklqEo=;
-        b=s5m1goYMXGjD6k2LCCgNGFwSwGrPExd9PcacO3eDJbs1SxQNzICqOqCPa6jHhoNsQY
-         GhGYqDvRGrUzB1enkulZ7Z43oiHOM3Mkgw+mB/lpbh8ROtUs4ZF8AR9DSgOVjaatJD5X
-         Ul1j63PtMMEf78tZnDBxYi1JTy8Cnah81hcZb+uoeeCtWschW9HIRWuGusxoe16jh4SY
-         AQbD+QdARacNmyl8SqugFdIkCwbJZaF/5q0Yxk3gY2RBkN9ARGf+o9jfl8ZlWoqXgnDw
-         b4cYD6DI470t3kAD3NZk5NcsYnuWemuNPy0RuM1fcJJBIelxkaa1WEqzZSwcN5/zXfNk
-         4JXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796784303; x=1797389103;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wVyDDWRz1+2mfPKOwOTrzJhYC81b1O6KdcRv9RklqEo=;
-        b=Y96SDRsoBjKQa0nekz+Zxl7wiMDhVW+vH2wIXnQ0UMy7E5XkqN+C95JQ/qVgj+Hdug
-         yFeEUVzPvObKFSzGmT+T0MpRRolcuB8uUFRi7swmiq+a9xWdFRpD2+Kshr+uTpm7yahs
-         Ir+KRBHB7RNQiZBh9FFNNuuqdh17EOLVkYlbGQThsP8OwoNXbqhvnTpDYRYwkxKN0DPY
-         DwQMDkCzEpsIaXot+FsZ8Zcpu3Z6+OIRMpOL5M9XJFK0uX9psznSfqDtIMNAFg/8B/r+
-         yWcwfK4nRKCgAs5AMLThW+CiHYnimcv0+gbICWx/fs+GYfc4t6wHh8vR1GgcFrxyW8QD
-         BaxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGRvRdK8ZBWcAtTskcviAqX6T296M0G4zpJqlkbAVN1uykCVbq2H80NdSSuJW51A8qrfnN9uWoe3eJGARw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+FPwqdcBGlBlbHjqH2LEcnKUjIiSHto+9gMif5cuNyYpsiJrP
-	dJ+P8uzobWSc4HNR9eYTH0o4/cOU+8mMkQAKp5qa5Y+E+8jz2fbYgfYHQO907+t3
-X-Gm-Gg: AZFdTZf4aRwzeIskD7dMoMEtVsiC8/+pyKGQZtGeTvJIFKNme6fabbgVozR12Qwg2dY
-	giUYXQ6zJK/x8oQlgeArC2Q6LHPmbebxoQmZQh+W83D6zGxVz2kcnvhm7NsVeC0wc8xivj15d8N
-	lF8T+YuGQBG9+OlLuwIFAsM5Oe4S46HV39OBnwLDls0xhJPhknRlLAhDbdFWvxEQFKFyIZ/T3ge
-	b6lS2Le4IRedy6wABKfUiJbuI1ZTZj9jXUHkf/P4ksPasn/gBDt8J9HonYYJHMptnYCZN6p4Mgi
-	Gb2G5xFE0ILrPLNmC19ejqcBFuiKyPW2WrmlI7rMFmqQiQqXddWvW4kTaH27ZaPpOjJOrfDz19A
-	44cN7s6FZwvbo2jTMgcmCKeBFxgymSBn62ms1uveD4HTM3+6zcIVSNmsgL0ZnkTlk+RPN3NlM1Q
-	uF8pnFq4dr+em9+jXc2P6rjoJRFc7K+L20MQXrdpUaaJ3d4ZH9xmbELZhQtw0SdpllNtPmZwpnm
-	HTOnXg2pm9jBLuxGEaBtuIHsB3vCmlHu65X4KyrckYvuurS6BfPEJNDdDBY41uTIukpqpWeKztR
-X-Received: by 2002:a05:693c:87c5:10b0:386:ebc5:4747 with SMTP id 5a478bee46e88-389bc3195a2mr1305164eec.11.1796784303142;
-        Tue, 08 Dec 2026 18:45:03 -0800 (PST)
-Received: from localhost ([2a13:edc0:18:16f::a])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef97905sm2400294eec.16.2026.12.08.18.45.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:45:02 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:45:00 +0800
-From: Mingyou Chen <qby140326@gmail.com>
-To: Bozhen Peng <bozhenpeng93@gmail.com>
-Cc: Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>, 
-	Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 2/4] platform/x86: bitland-mifs-wmi: Describe optional
- controls with feature flags
-Message-ID: <axi_MRwAnuspxi8H@qby-laptop>
-References: <179667650883.19611.10414382341627136950.wujie-hpt-v6-0@gmail.com>
- <179667650886.19611.4088135354660396764.wujie-hpt-v6-2@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F86606A31D;
+	Wed,  9 Dec 2026 02:45:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F86606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.227919-0.0997549-0.672326;FP=17196164071744933099|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kJZj4ss_1796784319;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJZj4ss_1796784319 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 10:45:20 +0800
+Subject: Re: [PATCH v4 02/31] x86: Make the CPU state helpers used by resume
+ and kexec __always_inline
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+ peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
+ kernel-team@meta.com, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ x86@kernel.org, Juergen Gross <jgross@suse.com>
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-3-song@kernel.org>
+From: Li kunyu <likunyu@open-hieco.net>
+Message-ID: <93e27d3b-3056-ad7f-0ef5-8414719e4f18@open-hieco.net>
+Date: Wed, 9 Dec 2026 10:45:26 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.14.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,119 +61,244 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179667650886.19611.4088135354660396764.wujie-hpt-v6-2@gmail.com>
+In-Reply-To: <20261208212023.2149318-3-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-On 26/12/07 08:00PM, Bozhen Peng wrote:
-> I need to hide the GPU mode, RGB keyboard mode and fan-boost controls
-> on HPT. Use a separate feature bit for each control so models can
-> expose the controls they support. I enabled all three bits for the
-> existing models to keep their attributes and permissions unchanged.
+
+
+On 2026/12/9 5:19, Song Liu wrote:
+> __restore_processor_state() is notrace because it starts running before
+> %gs and the IDT are restored, when the function tracer cannot run yet.
+> Before it restores MSR_GS_BASE, it calls wrmsrq(), __write_cr4(),
+> write_cr3(), write_cr0(), load_idt() and loadsegment(), and after that
+> it calls load_gs_index(). With CONFIG_PARAVIRT_XXL, wrmsrq() calls
+> paravirt_write_msr(). machine_kexec() calls virt_to_phys() after
+> load_segments() has reset %gs, and on 32-bit it calls
+> native_idt_invalidate() and native_gdt_invalidate() after that. All of
+> these are, or expand to, plain inline functions. If the compiler emits
+> one of them out of line, that copy is untraced only because inline
+> implies notrace.
 > 
-> Signed-off-by: Bozhen Peng <bozhenpeng93@gmail.com>
+> Make them __always_inline, together with the other paravirt MSR
+> accessors, so that they are always inlined into their callers, like
+> the read_cr2() and write_cr2() helpers next to them.
+
+I gained some very important knowledge.
+
+Reviewed-by: Li kunyu <likunyu@open-hieco.net>
+
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Borislav Petkov <bp@alien8.de>
+> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+> Cc: "H. Peter Anvin" <hpa@zytor.com>
+> Cc: x86@kernel.org
+> Cc: Juergen Gross <jgross@suse.com>
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
 > ---
->  drivers/platform/x86/bitland-mifs-wmi.c | 41 ++++++++++++++++++++++++-
->  1 file changed, 40 insertions(+), 1 deletion(-)
+>  arch/x86/include/asm/desc.h          |  4 ++--
+>  arch/x86/include/asm/gsseg.h         |  2 +-
+>  arch/x86/include/asm/io.h            |  2 +-
+>  arch/x86/include/asm/msr.h           |  2 +-
+>  arch/x86/include/asm/paravirt.h      | 20 ++++++++++----------
+>  arch/x86/include/asm/segment.h       |  4 ++--
+>  arch/x86/include/asm/special_insns.h |  6 +++---
+>  7 files changed, 20 insertions(+), 20 deletions(-)
 > 
-> diff --git a/drivers/platform/x86/bitland-mifs-wmi.c b/drivers/platform/x86/bitland-mifs-wmi.c
-> index 2194eaa1268219e56c47d9fb1ffb7cc475b3ce39..50369251a8c3039b2f41fece34647b8b20d646a5 100644
-> --- a/drivers/platform/x86/bitland-mifs-wmi.c
-> +++ b/drivers/platform/x86/bitland-mifs-wmi.c
-> @@ -102,9 +102,18 @@ struct bitland_hwmon_config {
+> diff --git a/arch/x86/include/asm/desc.h b/arch/x86/include/asm/desc.h
+> index f2510475b0d3..8613eb53e681 100644
+> --- a/arch/x86/include/asm/desc.h
+> +++ b/arch/x86/include/asm/desc.h
+> @@ -226,7 +226,7 @@ static inline void store_idt(struct desc_ptr *dtr)
+>  	asm volatile("sidt %0":"=m" (*dtr));
+>  }
 >  
->  static const struct bitland_hwmon_config default_hwmon_config;
+> -static inline void native_gdt_invalidate(void)
+> +static __always_inline void native_gdt_invalidate(void)
+>  {
+>  	const struct desc_ptr invalid_gdt = {
+>  		.address = 0,
+> @@ -236,7 +236,7 @@ static inline void native_gdt_invalidate(void)
+>  	native_load_gdt(&invalid_gdt);
+>  }
 >  
-> +#define BITLAND_FEATURE_GPU_MODE BIT(0)
-> +#define BITLAND_FEATURE_RGB_MODE BIT(1)
-> +#define BITLAND_FEATURE_FAN_BOOST BIT(2)
-> +
-> +#define BITLAND_DEFAULT_FEATURES (BITLAND_FEATURE_GPU_MODE | \
-> +				  BITLAND_FEATURE_RGB_MODE | \
-> +				  BITLAND_FEATURE_FAN_BOOST)
-> +
->  struct bitland_mifs_quirks {
->  	const struct bitland_profile_entry *profile_entries;
->  	size_t num_profile_entries;
-> +	u32 supported_features;
->  	const struct bitland_hwmon_config *hwmon;
+> -static inline void native_idt_invalidate(void)
+> +static __always_inline void native_idt_invalidate(void)
+>  {
+>  	const struct desc_ptr invalid_idt = {
+>  		.address = 0,
+> diff --git a/arch/x86/include/asm/gsseg.h b/arch/x86/include/asm/gsseg.h
+> index bf645b7759da..22032a56a4b6 100644
+> --- a/arch/x86/include/asm/gsseg.h
+> +++ b/arch/x86/include/asm/gsseg.h
+> @@ -52,7 +52,7 @@ static inline void __init lkgs_init(void)
 >  
->  	bool return_code_at_end;
-> @@ -121,6 +130,7 @@ static const struct bitland_profile_entry default_profile_entries[] = {
->  static const struct bitland_mifs_quirks default_quirks = {
->  	.profile_entries = default_profile_entries,
->  	.num_profile_entries = ARRAY_SIZE(default_profile_entries),
-> +	.supported_features = BITLAND_DEFAULT_FEATURES,
->  };
+>  #ifndef CONFIG_PARAVIRT_XXL
 >  
->  static const struct bitland_profile_entry tm2107_profile_entries[] = {
-> @@ -132,6 +142,7 @@ static const struct bitland_profile_entry tm2107_profile_entries[] = {
->  static const struct bitland_mifs_quirks tm2107_quirks = {
->  	.profile_entries = tm2107_profile_entries,
->  	.num_profile_entries = ARRAY_SIZE(tm2107_profile_entries),
-> +	.supported_features = BITLAND_DEFAULT_FEATURES,
->  	.return_code_at_end = true,
->  	.skip_ac_type_check = true,
->  };
-> @@ -145,6 +156,7 @@ static const struct bitland_profile_entry tm2135_profile_entries[] = {
->  static const struct bitland_mifs_quirks tm2135_quirks = {
->  	.profile_entries = tm2135_profile_entries,
->  	.num_profile_entries = ARRAY_SIZE(tm2135_profile_entries),
-> +	.supported_features = BITLAND_DEFAULT_FEATURES,
->  	.skip_ac_type_check = true,
->  };
+> -static inline void load_gs_index(unsigned int selector)
+> +static __always_inline void load_gs_index(unsigned int selector)
+>  {
+>  #ifdef CONFIG_X86_64
+>  	native_load_gs_index(selector);
+> diff --git a/arch/x86/include/asm/io.h b/arch/x86/include/asm/io.h
+> index 7f4847b2b904..8fe9e7a665c2 100644
+> --- a/arch/x86/include/asm/io.h
+> +++ b/arch/x86/include/asm/io.h
+> @@ -126,7 +126,7 @@ extern int valid_mmap_phys_addr_range(unsigned long pfn, size_t size);
+>   *	this function
+>   */
 >  
-> @@ -161,6 +173,7 @@ static const struct bitland_profile_entry tm2309_profile_entries[] = {
->  static const struct bitland_mifs_quirks tm2309_quirks = {
->  	.profile_entries = tm2309_profile_entries,
->  	.num_profile_entries = ARRAY_SIZE(tm2309_profile_entries),
-> +	.supported_features = BITLAND_DEFAULT_FEATURES,
->  	.skip_ac_type_check = true,
->  };
+> -static inline phys_addr_t virt_to_phys(volatile void *address)
+> +static __always_inline phys_addr_t virt_to_phys(volatile void *address)
+>  {
+>  	return __pa(address);
+>  }
+> diff --git a/arch/x86/include/asm/msr.h b/arch/x86/include/asm/msr.h
+> index ce4dfde39014..cda2dd25c563 100644
+> --- a/arch/x86/include/asm/msr.h
+> +++ b/arch/x86/include/asm/msr.h
+> @@ -194,7 +194,7 @@ static inline void wrmsr(u32 msr, u32 low, u32 high)
+>  #define rdmsrq(msr, val)			\
+>  	((val) = native_read_msr((msr)))
 >  
-> @@ -175,6 +188,7 @@ static const struct bitland_profile_entry tm2424_profile_entries[] = {
->  static const struct bitland_mifs_quirks tm2424_quirks = {
->  	.profile_entries = tm2424_profile_entries,
->  	.num_profile_entries = ARRAY_SIZE(tm2424_profile_entries),
-> +	.supported_features = BITLAND_DEFAULT_FEATURES,
->  	.skip_ac_type_check = true,
->  };
+> -static inline void wrmsrq(u32 msr, u64 val)
+> +static __always_inline void wrmsrq(u32 msr, u64 val)
+>  {
+>  	native_write_msr(msr, val);
+>  }
+> diff --git a/arch/x86/include/asm/paravirt.h b/arch/x86/include/asm/paravirt.h
+> index 0591aa38fd85..dc635b65c24d 100644
+> --- a/arch/x86/include/asm/paravirt.h
+> +++ b/arch/x86/include/asm/paravirt.h
+> @@ -98,7 +98,7 @@ static inline unsigned long read_cr0(void)
+>  	return PVOP_CALL0(unsigned long, pv_ops, cpu.read_cr0);
+>  }
 >  
-> @@ -876,7 +890,32 @@ static const struct attribute *const laptop_attrs[] = {
->  	&dev_attr_fan_boost.attr,
->  	NULL,
->  };
-> -ATTRIBUTE_GROUPS(laptop);
-> +
-> +static umode_t laptop_attr_is_visible(struct kobject *kobj,
-> +				      const struct attribute *attr, int n)
-> +{
-> +	struct bitland_mifs_wmi_data *data = dev_get_drvdata(kobj_to_dev(kobj));
-> +	u32 features = data->quirks->supported_features;
-> +
-> +	if (attr == &dev_attr_gpu_mode.attr && !(features & BITLAND_FEATURE_GPU_MODE))
-> +		return 0;
-> +	if (attr == &dev_attr_kb_mode.attr && !(features & BITLAND_FEATURE_RGB_MODE))
-> +		return 0;
-> +	if (attr == &dev_attr_fan_boost.attr && !(features & BITLAND_FEATURE_FAN_BOOST))
-> +		return 0;
-> +
-> +	return attr->mode;
-> +}
-> +
-> +static const struct attribute_group laptop_group = {
-> +	.attrs_const = laptop_attrs,
-> +	.is_visible_const = laptop_attr_is_visible,
-> +};
-> +
-> +static const struct attribute_group *laptop_groups[] = {
-> +	&laptop_group,
-> +	NULL
-> +};
+> -static inline void write_cr0(unsigned long x)
+> +static __always_inline void write_cr0(unsigned long x)
+>  {
+>  	PVOP_VCALL1(pv_ops, cpu.write_cr0, x);
+>  }
+> @@ -120,32 +120,32 @@ static inline unsigned long __read_cr3(void)
+>  			      "mov %%cr3, %%rax", ALT_NOT_XEN);
+>  }
 >  
->  static const struct key_entry bitland_mifs_wmi_keymap[] = {
->  	{ KE_KEY, BI_HOTKEY_CODE(WMI_EVENT_OPEN_APP, 1, 0), { KEY_PROG1 } },
+> -static inline void write_cr3(unsigned long x)
+> +static __always_inline void write_cr3(unsigned long x)
+>  {
+>  	PVOP_ALT_VCALL1(pv_ops, mmu.write_cr3, x, "mov %%rdi, %%cr3", ALT_NOT_XEN);
+>  }
+>  
+> -static inline void __write_cr4(unsigned long x)
+> +static __always_inline void __write_cr4(unsigned long x)
+>  {
+>  	PVOP_VCALL1(pv_ops, cpu.write_cr4, x);
+>  }
+>  
+> -static inline u64 paravirt_read_msr(u32 msr)
+> +static __always_inline u64 paravirt_read_msr(u32 msr)
+>  {
+>  	return PVOP_CALL1(u64, pv_ops, cpu.read_msr, msr);
+>  }
+>  
+> -static inline void paravirt_write_msr(u32 msr, u64 val)
+> +static __always_inline void paravirt_write_msr(u32 msr, u64 val)
+>  {
+>  	PVOP_VCALL2(pv_ops, cpu.write_msr, msr, val);
+>  }
+>  
+> -static inline int paravirt_read_msr_safe(u32 msr, u64 *val)
+> +static __always_inline int paravirt_read_msr_safe(u32 msr, u64 *val)
+>  {
+>  	return PVOP_CALL2(int, pv_ops, cpu.read_msr_safe, msr, val);
+>  }
+>  
+> -static inline int paravirt_write_msr_safe(u32 msr, u64 val)
+> +static __always_inline int paravirt_write_msr_safe(u32 msr, u64 val)
+>  {
+>  	return PVOP_CALL2(int, pv_ops, cpu.write_msr_safe, msr, val);
+>  }
+> @@ -167,7 +167,7 @@ do {						\
+>  	val = paravirt_read_msr(msr);		\
+>  } while (0)
+>  
+> -static inline void wrmsrq(u32 msr, u64 val)
+> +static __always_inline void wrmsrq(u32 msr, u64 val)
+>  {
+>  	paravirt_write_msr(msr, val);
+>  }
+> @@ -215,7 +215,7 @@ static inline void load_gdt(const struct desc_ptr *dtr)
+>  {
+>  	PVOP_VCALL1(pv_ops, cpu.load_gdt, dtr);
+>  }
+> -static inline void load_idt(const struct desc_ptr *dtr)
+> +static __always_inline void load_idt(const struct desc_ptr *dtr)
+>  {
+>  	PVOP_VCALL1(pv_ops, cpu.load_idt, dtr);
+>  }
+> @@ -234,7 +234,7 @@ static inline void load_TLS(struct thread_struct *t, unsigned cpu)
+>  	PVOP_VCALL2(pv_ops, cpu.load_tls, t, cpu);
+>  }
+>  
+> -static inline void load_gs_index(unsigned int gs)
+> +static __always_inline void load_gs_index(unsigned int gs)
+>  {
+>  	PVOP_VCALL1(pv_ops, cpu.load_gs_index, gs);
+>  }
+> diff --git a/arch/x86/include/asm/segment.h b/arch/x86/include/asm/segment.h
+> index dbd90fede5e7..00d218e7670c 100644
+> --- a/arch/x86/include/asm/segment.h
+> +++ b/arch/x86/include/asm/segment.h
+> @@ -303,7 +303,7 @@ extern const char xen_early_idt_handler_array[NUM_EXCEPTION_VECTORS][XEN_EARLY_I
+>   * FS and GS.
+>   */
+>  #define LOAD_SEGMENT(seg)						\
+> -static inline void __loadsegment_##seg(u16 value)			\
+> +static __always_inline void __loadsegment_##seg(u16 value)		\
+>  {									\
+>  	asm volatile("1:	movl %k0,%%" #seg "\n"			\
+>  		     _ASM_EXTABLE_TYPE_REG(1b, 1b, EX_TYPE_ZERO_REG, %k0)\
+> @@ -325,7 +325,7 @@ LOAD_SEGMENT(gs)
+>  
+>  #else
+>  
+> -static inline void __loadsegment_fs(u16 value)
+> +static __always_inline void __loadsegment_fs(u16 value)
+>  {
+>  	asm volatile("1:	movw %0, %%fs\n"
+>  		     "2:\n"
+> diff --git a/arch/x86/include/asm/special_insns.h b/arch/x86/include/asm/special_insns.h
+> index 6d341707dc14..3c8d9d25bcf7 100644
+> --- a/arch/x86/include/asm/special_insns.h
+> +++ b/arch/x86/include/asm/special_insns.h
+> @@ -134,7 +134,7 @@ static inline unsigned long read_cr0(void)
+>  	return native_read_cr0();
+>  }
+>  
+> -static inline void write_cr0(unsigned long x)
+> +static __always_inline void write_cr0(unsigned long x)
+>  {
+>  	native_write_cr0(x);
+>  }
+> @@ -158,12 +158,12 @@ static inline unsigned long __read_cr3(void)
+>  	return __native_read_cr3();
+>  }
+>  
+> -static inline void write_cr3(unsigned long x)
+> +static __always_inline void write_cr3(unsigned long x)
+>  {
+>  	native_write_cr3(x);
+>  }
+>  
+> -static inline void __write_cr4(unsigned long x)
+> +static __always_inline void __write_cr4(unsigned long x)
+>  {
+>  	native_write_cr4(x);
+>  }
+> 
 
-Looks great to me.
-
-Reviewed-by: Mingyou Chen <qby140326@gmail.com>
+-- 
+thanks,
+kunyu
