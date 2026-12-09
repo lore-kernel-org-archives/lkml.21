@@ -1,76 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844935;
-	b=NtN3WxxkPTlp6dsi+WbE7QcFnVTltrzCEGrP8g48ERGUMs+XgTylf4ZZxlxemcsXqCZ/
-	 LS6MeBwjlgrfXDaF8FNtpndzl85/eEt25bkY2Qn3Z1iBUc2oFxBWevYpB9wk6vqldN9jp
-	 hWl3End0Qbdsy826O8T4DUe5jK9IIvHS/tH1wLKCLetiKPu4t6YP3rkwKtZ9rNnXXqfnK
-	 3tRSFPbunTAbTapUbdrhS5oIhZWKaiFRCUPfb8twJemKVw57diEXGxe95e7AAXdvcwuRo
-	 RaJckl4g7oLU27SQrPlu65HMrj5LB4nZCvZOAUssp2jTKgeIovDzawXCdFHnCMYPdmg==
+	t=1796844949;
+	b=pt9hj2ziFDoak9Fa3muUJK+uuUjzvwRP15CWy2ELG8t7vN0Er1Tqv8KlZCOGPypoHwBQ
+	 DiYDiyp4OnyVoHC0gkUpYrH3lmZBtoAYv3CyLhy+r2zBDGUYxCIXOhoC2/Lh10Ifx/af0
+	 /upk422uck27svgdXHZA9eG/03jVYphxGRpOeWsw/WSsQ9Ei1YX5G2AxICTdmkEQ8k8t8
+	 L2P5VokE5rwA5ibPoblTGfXx9yHDRNZ30tJz3wOH8VAqAOwvHyANr9x4BX2tHMMsMvz9b
+	 UOCBckNTb/AyxF44XHcckF501VXw4xgqxiBmOlWAcxD7w9sz2d8px2OfX2A8dIbt9PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844935;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cP7hzRvhN8P4XTqyA0HzxSCj8JZFY4iBUinhV1VzVhA=;
-	b=19X7vGlDW1GRAz/iahGWQpfMXAjGgc1oQ16EMivfrFZbg2jJwhGEu10uecyLvE8c1g+e
-	 smoZIsq/fDnagdOdJEwi88Zi+hxqstujCejc6SscLbmwur75pc6L1lMouhxTFp1wNj4zE
-	 hKtW5V8LpHl1jM9CmAv8bJhevSXyQnA9NaDD5lLFEpgmuGQWCP0kd6s3xM5AyjenZpEdS
-	 Ni2+6oaWHnaZIpl6QFdijMDkwNceNyQGiqB6fKsgA0ff+xlTIYg35c7KslnE4gfqCY0ZD
-	 42Gjyskxzwp7Z4PZn+yWcqYPqiDSU8N9IACU8CsO1e4baV1d0wNubF4FZII7Q/78WBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844949;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=IT0cM6qmQ/l4rvJ56pyF2MGNOHf8loMf81MDDye2HME=;
+	b=IdrS//BUYjT97Xv/ULWqZBvnxhJ7dcNjRbjtrp7fN0HahG4NRb5MLRnuc5qh1wHM6pFU
+	 uWxqU+kdNf30tZYbRdAmrowc3L3lXYP8q8NIwGWRkLIkAbkjKIec2Z8jyWY8PC2TGq+jq
+	 s4APZiVifSJRO2b0twbFwoICulGs6m1YfioMSgK+7t0uZShqadVKSMpnWOBwkBLuTZd6s
+	 kgkbOkimSYW4qsbto54pzwy4/J3mXV8WJueX/vJY4QNObyKNzbpycaO5PLblDaFw/24c1
+	 smXE1OVJSP7JcbDVopJZvrZVaVStrQHbHk18/mMbj4qxTma1tou1Y/ahIFV/1y/u5FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="fw/xxtz2";
-	arc=none smtp.remote-ip=95.215.58.218
-Received: from mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WIWSaixn;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38307606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38307606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7413606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7413606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fw/xxtz2
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Tep7WQOWyu6sndrOWzghsjrG/uDn72Y17cLxBxWe1qk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796844932; v=1; x=1797449732;
- b=fw/xxtz2ewWf0uvlJF2rWj3QK/A18kRLZuyF6RKI4vXc+KuO7cBt63NsNBgVVSmHRMpDN0bR
- Wg556MN8i1grM0QxVXZrnnBjK/A78ZVvoftclUjGclwAq7n9PuVPaAlntZXw/lDY1fLdAdsUxGb
- OnBRi13f5SKRT4oppe5DTkP0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d6a6e82c1c391a6e;
-	Wed, 09 Dec 2026 19:35:27 +0000
-X-Mizu-Trace-ID: d6a6e82c1c391a6e
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Hugh Dickins <hughd@google.com>,
-	Meta kernel team <kernel-team@meta.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/4] mm/vmscan: don't give swap to an anon folio that nothing maps
-Date: Wed,  9 Dec 2026 11:35:04 -0800
-Message-ID: <20261209193504.737094-5-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261209193504.737094-1-shakeel.butt@linux.dev>
-References: <20261209193504.737094-1-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WIWSaixn
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-71b7b706946so582934eaf.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:35:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796844948; x=1797449748; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IT0cM6qmQ/l4rvJ56pyF2MGNOHf8loMf81MDDye2HME=;
+        b=WIWSaixn561WUC9ndcKl+NIUgi6q9FyOFxGAgNhUjoUYt92SHVwMpP5GplD/3a8OPJ
+         Yg/MQ/S3kCaNE1A8cNZcYdrNvZAto7B3BR5hHPBY9OZcVWfZppYYAOMVpmkLYGLCVJQr
+         MQgimbvPt/sG9cv7VQv9WMpD48uwDJj2bsEAYMnvgslDqYs9fjxFEmqXqPsIqYPZNDQz
+         g8KiP/8dj0TIwBA8Qu9hapyCjyui3zcRUGCpzcd9bcAhx3ylnyHUXZEs362otKZI5DVI
+         MvaWQieizeZNj7pRAlebj+YW/gz97h05GUt5UUYuxmeR6CW19qx6aRQeB77Z4ciHrt6V
+         QrsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796844948; x=1797449748;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IT0cM6qmQ/l4rvJ56pyF2MGNOHf8loMf81MDDye2HME=;
+        b=WjCyj4DXbhfoodTnU+xMDaZ8OZmQv8pdz3Iw/W/yPmSUZjjoPFdCEl1OUNowjkGCpz
+         PZ4EBPY3fUPbB/BJEFp5K/WgLZSqrypt12NowCtRqxZRHkadXF4fSoq9A/o7xL3Mc9i7
+         I1Ia/dxjmXeZh8Jlezrt0uoB+ECsxmPs4kWiWJq4Lt/Xy1FNmzgYdhLug0LJwO+gJ2Zq
+         F4rXMijINNfnoyD1qZmBh9vrgZ3qm1lyFQtjp+fFVKadLuV8u3zusL3IHKF3dPfVt2DS
+         LE5LLQEesGmrWUB3uJMMs9HqqB8f717tCX1FfjWLRdDrGxlaJj/z4jKTsJPX2XNXv/4t
+         l82A==
+X-Forwarded-Encrypted: i=1; AL+hErH1RnEcwokOPnf3RfMByFvigkd0gIccpy9uuwARMSah89kCWu4dbuzU9DchZKWyMXht5eMSbW78gzF8bs4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TMzFZPkjnvbmutD2g5rQypWjE1bPFfh5luoUciv91CJw5GZEe
+	DZqgGu33Sl44HEdBueYQDNrnouFVvuyyMdVHuMjJUfrELd3CMCJdGKJo
+X-Gm-Gg: AZFdTZf0Fblxi+p3hcSv6zuKVd9mICIHhTlHxZ71HZ8V60LMjUMOOpMXLX6SMaQEu1e
+	1CFvQWOfTp8Sb9SUh6JHgQ6Ypnw7Rt688pJFbenhje/HjgLax3Tk4pKtFG8OTG6ZlnofSQqPwPb
+	1tISkZNXGSuM8yw3vF0jFhVEtUmRkqgDSW5G49pEHkrLRRO8bHr31ZqIpQDfwzBuOueyxZQluWt
+	ukGogPvspZw6cdpY2QItnQpv8rk6LWxtwDryl+dOJN8tPtR34RmFcfdPXAHEy4YMBHjSY8n9ctI
+	56QcH+9JEXegEfPwUxv/dhCatoq9y8sX3Jygc1T4bA1buFGJg0lwKWPK1/c7xG12GwT/WWS+B6E
+	PPbi74uBj/hXKJ0CEeBWioTFRLbPKO2TATj4rYcd84aGHAuP2VuSFRWasHfg5zV2w+PapnTa1pZ
+	zy1QvlPs4hjDDCil5TuUEo8dZB7x7bbediIsjT4lnI8wJtTifKcoL4Zblf9mbfFLrahIYRm1DoA
+	toGbJmP5fCwjRdL35vuaIohn/xkXUL39FRkcE4wqzxqmAstvWhUSMoRut0FNzlY82LKufMOslGP
+	jnMCzneHDtQRZUVk3EXUTFoC0olk0XkKARgO0jX29pbtqXXQEpsAHiJ3zU+BeHSTFhnsM4VJALR
+	2o6/gcKpXXthjC3hcTFG0HGRodxFULl1ojWAa/D5pWnkY8U8ybBTVLRR8gzwYl7c0NpyYtlsAHK
+	0AWu2tFihVxDWjSYkmFPu+1LwnZxbg6AGKzf7+vrx2rxvGfYwgtlIfwg==
+X-Received: by 2002:a05:6820:c751:b0:717:da:ba24 with SMTP id 006d021491bc7-71c29b95a63mr2173350eaf.76.1796844947701;
+        Wed, 09 Dec 2026 11:35:47 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d936f4csm3178192a34.6.2026.12.09.11.35.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:35:47 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 09 Dec 2026 12:35:37 -0700
+Subject: [PATCH v6 1/5] mtd: concat: pass each member only the spare bytes
+ of its own pages
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,115 +94,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v6-1-1889f63bba04@gmail.com>
+References: <20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com>
+In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v6-0-1889f63bba04@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
+ David Woodhouse <dwmw2@infradead.org>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-When a process exits while reclaim has some of its folios isolated, the
-folios lose their mappings, but reclaim's reference keeps them alive.
-shrink_folio_list() still gives such a folio swap. If something else
-also holds a reference, such as the exiting task's TLB gather, pageout()
-returns PAGE_KEEP. The folio then goes back to the LRU in the swap
-cache, unmapped and with no slot references. No swap count ever dropped,
-so nothing queues it. It is an orphan from the start, and keeps its
-slots and memcg ID until reclaim comes back, which may not happen below
-a cgroup protected by memory.low.
+A read or write whose spare bytes continue into the next member of a
+concatenated device fails with -EINVAL, even though the request fits
+the concatenated device. concat_read_oob() and concat_write_oob() pass
+all remaining spare bytes to the member holding the start of the
+request, and mtd_check_oob_ops() rejects them because they do not fit
+in that member's own spare areas. For example, with two NAND partitions
+joined by part-concat-next, an OOB-only MEMREAD of 64 spare areas that
+starts 32 pages before the end of the first partition fails.
 
-In a VM that runs short-lived cgroups under global memory pressure, 53
-of the 64 orphans left after three runs got their swap this way, 51 of
-them from kswapd.
+Limit each member to the spare areas of its pages from the current
+offset, so that the remaining bytes continue on the next member. Once
+they reach a third member, concat_read_oob() would advance its buffer
+by the running total rather than by the previous member's count, and
+write that member's spare bytes past the end of the caller's buffer.
+Advance it by that count, as concat_write_oob() already does.
 
-An unmapped anon folio that is not in the swap cache has no page table
-or shmem entry pointing to it, so don't give it swap. If reclaim holds
-the last reference, free the folio right away, like a lazyfree folio:
-it counts as reclaimed and does not go back to the LRU. A KSM stable
-node holds no reference, so this covers KSM folios too. If something
-else still holds the folio, it is kept or activated as before, and is
-freed when that reference goes away; under MGLRU, the retry of clean
-folios in evict_folios() can then free it. The check runs right before
-the swap allocation, after the split of a partially mapped folio, so it
-also catches an unmapped first page of such a folio. Its tail pages are
-counted when they come around, as on the other paths after a split.
-
-The last mapping can also go away after that check, while reclaim holds
-the folio lock, so the exiting task's free_swap_cache() can't free the
-folio. So check again after the unmap step: if the folio got swap in
-this pass and is now an orphan, free its slots with
-folio_free_orphan_swap() and keep it.
-
-shrink_list() in Linux 2.6.12-rc2 already allocated swap before checking
-page_mapped(), so there is no Fixes tag.
-
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Fixes: 8593fbc68b0d ("[MTD] Rework the out of band handling completely")
+Fixes: 7014568bad55 ("[MTD] [NAND] remove len/ooblen confusion.")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- mm/vmscan.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ drivers/mtd/mtdconcat.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 5f95176f7969..7982d5e67aa0 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -1386,6 +1386,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 		struct folio *folio;
- 		enum folio_references references = FOLIOREF_RECLAIM;
- 		bool dirty, writeback;
-+		bool new_swap = false;
- 		unsigned int nr_pages;
+diff --git a/drivers/mtd/mtdconcat.c b/drivers/mtd/mtdconcat.c
+index 354cc71cd722..5f53bebe3629 100644
+--- a/drivers/mtd/mtdconcat.c
++++ b/drivers/mtd/mtdconcat.c
+@@ -244,6 +244,20 @@ concat_writev(struct mtd_info *mtd, const struct kvec *vecs,
+ 	return err;
+ }
  
- 		cond_resched();
-@@ -1589,6 +1590,28 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 				    split_folio_to_list(folio, folio_list))
- 					goto activate_locked;
- 			}
-+			/*
-+			 * If nothing maps the folio, its last mapping went
-+			 * away, usually because its process exited, and no page
-+			 * table or shmem entry refers to it, so it needs no
-+			 * swap. If reclaim holds the last reference, free it
-+			 * now, like a lazyfree folio. Otherwise keep it: it is
-+			 * freed when the other reference goes away, or KSM maps
-+			 * it again and a later pass swaps it out. This runs
-+			 * after the split above, so it also catches an unmapped
-+			 * first page of a partially mapped folio; its tail
-+			 * pages are counted when they come around.
-+			 */
-+			if (!folio_mapped(folio)) {
-+				if (nr_pages > 1 && !folio_test_large(folio)) {
-+					sc->nr_scanned -= (nr_pages - 1);
-+					nr_pages = 1;
-+				}
-+				if (!folio_ref_freeze(folio, 1))
-+					goto keep_locked;
-+				folio_unlock(folio);
-+				goto free_it;
-+			}
- 			ret = folio_alloc_swap(folio);
- 			if (ret) {
- 				int __maybe_unused order = folio_order(folio);
-@@ -1624,6 +1647,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 			 * flag for the folio solves the problem.
- 			 */
- 			folio_mark_dirty(folio);
-+			new_swap = true;
- 		}
- 
- 		/*
-@@ -1677,6 +1701,17 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 			}
- 		}
- 
-+		/*
-+		 * If the folio got swap above but is an orphan now, its last
-+		 * mapping went away in the meantime, before try_to_unmap() or
-+		 * while it ran. No swap count will drop for it, and the
-+		 * unmapping task's free_swap_cache() found it either not yet
-+		 * in the swap cache or locked by us; it may have queued it.
-+		 * Free the slots and keep the folio, as above.
-+		 */
-+		if (new_swap && folio_free_orphan_swap(folio))
-+			goto keep_locked;
++/*
++ * Pass a member only the spare bytes of its own pages from @from. The
++ * rest of the spare bytes continue on the following member.
++ */
++static void concat_limit_oob(struct mtd_info *subdev, loff_t from,
++			     struct mtd_oob_ops *devops)
++{
++	u32 pages = mtd_div_by_ws(subdev->size, subdev) -
++		    mtd_div_by_ws(from, subdev);
 +
- 		/*
- 		 * Folio is unmapped now so it cannot be newly pinned anymore.
- 		 * No point in trying to reclaim folio if it is pinned.
++	devops->ooblen = min_t(size_t, devops->ooblen,
++			       (size_t)pages * mtd_oobavail(subdev, devops));
++}
++
+ static int
+ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
+ {
+@@ -265,6 +279,9 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
+ 		if (from + devops.len > subdev->size)
+ 			devops.len = subdev->size - from;
+ 
++		if (devops.ooblen)
++			concat_limit_oob(subdev, from, &devops);
++
+ 		err = mtd_read_oob(subdev, from, &devops);
+ 		ops->retlen += devops.retlen;
+ 		ops->oobretlen += devops.oobretlen;
+@@ -293,7 +310,7 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
+ 			devops.ooblen = ops->ooblen - ops->oobretlen;
+ 			if (!devops.ooblen)
+ 				return ret;
+-			devops.oobbuf += ops->oobretlen;
++			devops.oobbuf += devops.oobretlen;
+ 		}
+ 
+ 		from = 0;
+@@ -325,6 +342,9 @@ concat_write_oob(struct mtd_info *mtd, loff_t to, struct mtd_oob_ops *ops)
+ 		if (to + devops.len > subdev->size)
+ 			devops.len = subdev->size - to;
+ 
++		if (devops.ooblen)
++			concat_limit_oob(subdev, to, &devops);
++
+ 		err = mtd_write_oob(subdev, to, &devops);
+ 		ops->retlen += devops.retlen;
+ 		ops->oobretlen += devops.oobretlen;
+
 -- 
-2.53.1-Meta
+2.53.0
 
