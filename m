@@ -1,67 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858295;
-	b=jX6XX4393uAeh7aydjhUit2QwE+rsWmkXHQHWZ7GOTDPdnKgQk66DFglnduglkM8FV1A
-	 pWIgXWUxjLjpBoit2+V7JsfQPb1woAO8uX2Cjjy7zs5SGdebb8klfK4y8xbM3JqAYf6CV
-	 Z6FPOUnljqEiwG6yCphzVu19D8RnbVh71ic4utPVefeWhlzm88t9pAB3mZT+w4cu4wxA5
-	 JR0pWglzAgBKuwHpd6+IWvKu7KWDhIG9YKSd7NnmyiGkL4OOpp9UnJGvUtGHac3Zxf3uQ
-	 T1jaNTqBgxDsPWdoTVJLT7cLuV89cY8H1KRYkLJn2vuxxdUfV6jJikXvRhahRHQF31g==
+	t=1796858325;
+	b=nYH+JkdE3YjiwgGZTDpcQt9kc8tVcWV97kQWqIRkMd0BZGa4a+TNgL9SeMMRyfpFTNZa
+	 n9y1uFciax1sBHx5psxFEc2VVJZOJrpd7r6zcm3FQBFrmsrdcVOSw1iUIIU2L+E6rZIKw
+	 O+I54TFs498KeMBnlK3W0Ez3NlkXlov5WOs7uAQoITQ+C0U3ztECE/Me4hDJPIrGMDFb4
+	 VSkI6SWGk4ymdr+wdblVTN4ovYoVqGlolmxFF0wN2bGi06oq9w0Pz28ZBwNIUcdPdIAdq
+	 TLknsaRzdR6N7BUkkzLPNEV/5LP2XCr1UErMWVK5+BBHVYLLEy2KUq45crsCgQidtKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858295;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=XQKAoXXrCVoRPYHn0my/YQpC1E0CfwusxdraTMSCSMw=;
-	b=ZqQbSnmlUYza7LaJHOZSF2EbWk/v3pRac3FFJyT6TXPDC2DrykVoLvDZVbcJ8alQJa8L
-	 Qv2bYWcUJWr39hT5K6XyM7RDAIzZlsaO5h/a7c4ugTQy2d593If3ufi1xqhFhGFoO7LCE
-	 n5bKctD0fhJ3bejW4ZMwZEfzylGzX1NasXPc8yfGwEqvBEBuwGEsgfQn3IBwJ0DTzJoJp
-	 Y2h2jHrZAP/d3bhexVbpuy/Bq7YFU3QfuSslmbLMdaNJ8ikd6PCJNBrUvcflQCSPJHcv2
-	 l+I3rMG5kqeOVQXzbRZTUPEWE6e2CxH77N4pR0HihZ/4bWPcRV1BiQwBDmXj+V7Iz+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858325;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=r80MQB0pwzA+xI7amE+Ifc5uHVQDwu+JPSvg8Fk/QDU=;
+	b=eXAlP6vq9x6RzPRjb294Vtl/n/beaUrmgKl/use4jUL304kfTU7ntHocRjUTqFrIzbfN
+	 CHc2gxoAN+Lhg77j+XydsbVMudCbvDBDSapRd9dvRAYTPuskxJATH6ArJJ7qoztPJSx3l
+	 dslK7gd0Toa3dT3SwbphQeiNDyDN7cec7D09ExSaY2eXdUfSwxQC+AdnU82U5UsDDwp2O
+	 hh2yB/AFdo5XYevuJuJePyZDH9XeFX6Sfe5HcMz5qN7eHL+9jRtPOI+G5A+WgCkfTpM7q
+	 8z1TkXiDY8c8gzcjAtTGVT5/0iKj6VNFR8YoEFD90PkIg0GQoaJ0rSh1xyuaEHxgKtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=QAFU5g8R;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKwwWmRq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88805606A323;
-	Wed,  9 Dec 2026 23:18:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88805606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B849606A31D;
+	Wed,  9 Dec 2026 23:18:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=QAFU5g8R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796858292;
-	bh=XQKAoXXrCVoRPYHn0my/YQpC1E0CfwusxdraTMSCSMw=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKwwWmRq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899971F0092B;
+	Wed,  9 Dec 2026 23:18:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796858324;
+	bh=r80MQB0pwzA+xI7amE+Ifc5uHVQDwu+JPSvg8Fk/QDU=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=QAFU5g8RavjzxjN0VmV1uyUJtV5LsSAddDY7fsG854bhYP9hCz2JKPVFtmY1n2pD9
-	 BBP0kkTN/5LukSVIxJkpW7UyXR9NYg6rD/rs0BBiD0lTAop7Jbuyl+gWQK8JtuVYtm
-	 PPFyv1+4F1Yzzgv5IsMlCBggpHVsD7gLGsWMLAXNUMrw2pIVn4RExmcj5fjPhMWaBy
-	 hM5i4eVlj/8n+Zeor8IPkB/sZ7eBDSJDyNeAHht+X/xIXlegqj916/rT/XdHDNpmwN
-	 7O1LGPpBZAwZczdHLFFodbdwY20wtWVEqHF4OkybuVCe+PAXrnRUc+UV49LVYrfrxX
-	 c4iGsYMq9tbSg==
-Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 42DB56017F;
-	Thu, 10 Dec 2026 07:18:11 +0800 (AWST)
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Cooper Huang <cooper_huang@aspeedtech.com>
-Cc: Tan Siewert <tan.siewert@9elements.com>, 
- Vince Chang <vince_chang@aspeedtech.com>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
- linux-kernel@vger.kernel.org, Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>
-In-Reply-To: <20261209-ast2700-evb-kernel-part-v2-1-b141c4948ff5@aspeedtech.com>
-References: <20261209-ast2700-evb-kernel-part-v2-1-b141c4948ff5@aspeedtech.com>
-Subject: Re: [PATCH v2] arm64: dts: aspeed: Enlarge AST2700 EVB kernel
- partition to 12 MiB
-Message-Id: <179685829121.1793243.2807748391020741892.b4-ty@b4>
-Date: Thu, 10 Dec 2026 09:48:11 +1030
+	b=QKwwWmRq0IZYHOoSDayKjG7HOZE4pDCRiQfHuG3sOQqz5WC14nfIaW6UGwE0n4HN2
+	 OsfOp+ryvIckKnjrjR9JLdnZhY9YVgfyW7YPoRdjqXAznkFfQy5NoqHaSjOIC6Qaou
+	 RBx+vZ+Gz7sRGycrrxLBODdzSMElgfNuxpTuds8QZjpuUzuMdnprw5MI24o2kp9T93
+	 6fI7QGQrccZR92l3wy1+36Tfo75m0uSW5DrX1HWOcagdKR4V7DDxbhtgBe3oa4Cv/g
+	 LjzVPLdGwSWVjBmc2z6wbzvQfj+XSRzyvcu5bMngTX2ZcGUas/m+LTnBBNRCmc70KG
+	 NC1l4Ou2rClvQ==
+From: Mark Brown <broonie@kernel.org>
+To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Liam Girdwood <lgirdwood@gmail.com>, 
+ Daniel Almeida <daniel.almeida@kernel.org>
+Cc: Jaemyung Lee <jaemyung.lee@samsung.com>, rust-for-linux@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261209-regulator-remove-devm-v1-1-2d9187c4ec2b@kernel.org>
+References: <20261209-regulator-remove-devm-v1-1-2d9187c4ec2b@kernel.org>
+Subject: Re: [PATCH] rust: regulator: remove devm_enable() and
+ devm_enable_optional()
+Message-Id: <179685598107.65207.16467935184292290210.b4-ty@b4>
+Date: Wed, 09 Dec 2026 22:39:41 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,21 +72,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1156; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=2c1Vl66/+9ow5Y2xCpvKEysjlV+NqMhdsmn8vWK+c4A=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlH54/eNbi2jyts8fs3h06o1lbu7hZUKBtwSXl9RlPO
+ N13ch2c21HKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJXAxi+M2u6GXydAJ366sU
+ W4eDc/yytd+8v3x4373thTbXuIz2/J3F8D/jZ33+LVdFVsFdsvUHD3Fqx1g9X3NCSOrgTE313tJ
+ 78jwA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 13:50:07 +0800, Cooper Huang wrote:
-> The 128 MiB flash layout of the AST2700 EVB reserves 9 MiB for the
-> kernel FIT image, which is no longer enough. With the LZMA-compressed
-> kernel and ast2700-evb.dtb built from mainline at
-> v7.4-rc1-132-g05441d697f7f using aspeed_g7_defconfig from ASPEED's
-> SDK [1], and the phosphor initramfs from ASPEED's OpenBMC SDK, the
-> FIT ranges from 10.8 KiB under 9 MiB to 69.1 KiB over it across
-> GCC 13.2, 14.2, 15.3 and 16.2.
-> 
-> [...]
+On Wed, 09 Dec 2026 18:12:01 -0300, Daniel Almeida wrote:
+> rust: regulator: remove devm_enable() and devm_enable_optional()
 
-Thanks, I've applied this to the BMC tree.
+Applied to
 
--- 
-Andrew Jeffery <andrew@codeconstruct.com.au>
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+
+Thanks!
+
+[1/1] rust: regulator: remove devm_enable() and devm_enable_optional()
+      https://git.kernel.org/broonie/regulator/c/3d3591fe322f
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
