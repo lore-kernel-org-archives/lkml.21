@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802727;
-	b=CKoRkfSHVPmgUN3F6AKsbgNBU4LmS8I093fmY5S60SLjAn9Oa0WoEnAhM0u8CysDudjf
-	 uvSR/wd5xCseVoi8RPFX5fdzj/bNlvTS0sxIM38biW1UUTi2xfUoeGdeTiSMVtSoXjLPQ
-	 OxlaIQcM82FsMMU6+pefokKRvGd1OTW93FtRaUr1JfuJRjPRVVh5ki4sa/xBuRQPFV+vv
-	 QagnxRiQ3Pm6VXlYIp2HoUkn444dk7YbYgj73zltMbrEPb/G41ZeuyPRWgHgT4sfYrKUW
-	 edc76ygEn07jRKePi8Gy0CCKMf9tbLya0W7hmq8j7teJPk7bC5cqS1PkxbrCxb8ZmRg==
+	t=1796802729;
+	b=UHH/qJX8tWDG1XMQ5+64ROWghoKwrD45Mt7jFNifT6tqtP0vwqd7YOb8Q9JnAW/+tKvd
+	 xEm6enzlG04Q5lxl+tL5hDAwrATKXKCfZJ27tAaVet4ZMHLF4P0r8/XlsUn1j+NtxtSgH
+	 vgl65wA36DmbHUAjM9R1qMB4iYam98mulKgkG9RVMZYDzcLlqxl/HDGWsXXdwrnf3YllT
+	 xHMS74R3aT4gcW+gdFdjyiTbz+2nHh5jXdnTzmIUWzFACCEcWUiVnDJ/kJ0mEUwEZid/A
+	 beaurdOcfcQTHq8fjlowmfXaoJdGHrdWWa7t/Ktp1bArnBVwGd+0m+ayg5l9QAIozow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802729;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7ekqxHX+7VOjlWP01RJo4FG6P//YTQ/NgoJnLz6Xp9M=;
-	b=eUoClMB4w7f0k3TnlzWmsQjfFrl9GSsni79aU5ijc0GyWNwz1cXPQm4rERk9iDXVUB0h
-	 SIpQKOyAhSCLzi0xQpegGwiMXsAL4tnUjDnFR/27XdZf0r7Kx4GB2e4QyWK9/LV9b4BWR
-	 BShTDO9OQspvQQEMpGP4bCvRccBdPZLlojY4ASeJrteQR8kalIEFh7WXTb4ZC7uzo6Exp
-	 p0b7chKzZ/8u3RHX8fYjz4ODODK6gGDtmarOrcqZWi80PIw0Q5PNidQUIdwR7avl8EiZn
-	 27jsm3r3FKCVgMpkDfeQn/q3ySUMMpt4gUiePJBDs3mSY9pbGmU+VZSrMlQ+JMrUOVA==
+	bh=geZG1+b5lMUFSHtrH/viw6u4a9HGIeXKL8Ez2+vb+p8=;
+	b=YedI7XGQ6amq3HspXOj5YNf/ymY3bMvOL7ZYWUouKjRTq+dBnh2IJpmTewS47gX3VYnt
+	 THJF2s8edOtiPjWRH1N43B+O5KSL7NL3zV2cslMsEEIOh5SnEfDv5U7DknV/TR0WamUES
+	 A1BYxAwR6y5qId5w9vqG6zn1LtoTe5EB36RgzmHO3visAliLtJXkOID1zGelCpFAl3cOP
+	 B6HsofWVEN5uN/+fZWE3IZW5NfRNefq2e+89x0bPrtGRYfIvzW9PcMZR3k2b7njlcJWSt
+	 SQSjk4o0aa4DED6thN94MVx0jUO5+4azNMPl5KPFErt+sDlmK55hbas9Tx9l6QQ2v0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4JeoK86;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afmn2XuH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64ECF606A31D;
-	Wed,  9 Dec 2026 07:52:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADCF606A336;
+	Wed,  9 Dec 2026 07:52:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I4JeoK86
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8FF1F0092B;
-	Wed,  9 Dec 2026 07:52:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afmn2XuH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E367F1F00A07;
+	Wed,  9 Dec 2026 07:52:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796802727;
-	bh=7ekqxHX+7VOjlWP01RJo4FG6P//YTQ/NgoJnLz6Xp9M=;
+	s=k20260515; t=1796802728;
+	bh=geZG1+b5lMUFSHtrH/viw6u4a9HGIeXKL8Ez2+vb+p8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=I4JeoK866zOiz9fkTXemxk+x3msiKGoOTOHdaWyL5WTKD88YOurHlCojMrYxTPZNO
-	 uJpaYjhPr/WX47MqcwvJNM4bB0wr/FtpIoJyPlKrTwvem2gjjOuqnOky8tE0cQ0yjP
-	 RCOlHCsPHkaepUb8qw6ufcgJCVV+XAwSVmIiqKgXozrbMzP3uO09k07ZhhQ0HOzjjo
-	 TpsUPs3+T4MGZ8dYJ8HrNIzyvdWSeNxqouoFdYaIpy2FvaHPMBAC8nztsfIzVzd2oO
-	 O/1kKcnWFNPNUf8sL5vo1g+R5qPU5JrWPN8RmgZaizVbOhlVNvuWNwsx3kLKkABTI8
-	 /hLnCG1KYZjjg==
-Subject: Re: [PATCH net v5 1/2] net/sched: cbs: use signed 64-bit math for
- BYTES_PER_KBIT conversions
+	b=afmn2XuHjn7EK2Hz6gAmmG1S3ylDVaS8vRKNwZf/+dyN9HkfClPdtjmYmWXdCDsLE
+	 fNYgVtBVIZajDCqF5iPOjgz0QRWAJoimhShiF939cw3K6DJJHCeKG9y/RK1guEnag0
+	 zangi5B7jRkaChQJVBmFnKiRM7u1tZfvOCxBygtYDQqrpViL4j/kawEyJGACrHWcxz
+	 vR6w9piXlfFGz//eF9gCyyvRMiF/khfvzOsv9Bc70edx677cfaAEev1LolbIVsg9kI
+	 cZw46BzPMgIevQhIWpL2Awcqsxia5dIQlhMOjB62TmE7BtqNvXJ6KQBKUuTi2z454l
+	 Ra9tW4dFvJzGQ==
+Subject: Re: [PATCH net v5 2/2] net/sched: cbs: use atomic64_t for idleslope
+ and sendslope
 From: netdev-bot+sashiko@kernel.org
 To: 163wangjack@gmail.com
 Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
@@ -49,11 +49,11 @@ Cc: vinicius.gomes@intel.com, jhs@mojatatu.com, xiyou.wangcong@gmail.com,
  pabeni@redhat.com, horms@kernel.org, victor@mojatatu.com, mhm.dawod@gmail.com,
  esalomatkina@ispras.ru, andriy.shevchenko@linux.intel.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 07:52:05 +0000
-Message-ID: <179680272574.3148.16924093930202484349@kernel.org>
-In-Reply-To: <20261205073304.86227-2-163wangjack@gmail.com>
-References: <20261205073304.86227-2-163wangjack@gmail.com>
-X-sashiko-severity: High
+Date: Wed, 09 Dec 2026 07:52:07 +0000
+Message-ID: <179680272744.3148.2154441905839498837@kernel.org>
+In-Reply-To: <20261205073304.86227-3-163wangjack@gmail.com>
+References: <20261205073304.86227-3-163wangjack@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,77 +77,73 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] This patch does not finish the ILP32 32-bit-arithmetic fix for
-  software CBS.
+- [Medium] The Fixes tag and the commit message blame the wrong commit
+  and describe a race that does not exist.
 
 --
 
-net/sched: cbs: use signed 64-bit math for BYTES_PER_KBIT conversions
+net/sched: cbs: use atomic64_t for idleslope and sendslope
 
-This commit casts BYTES_PER_KBIT, and speed in cbs_set_port_rate(), to s64.
-The idleslope, sendslope and port_rate conversions in sch_cbs.c then use
-signed 64-bit arithmetic on ILP32 kernels. The goal is to fix software CBS
-and cbs_dump() on 32-bit kernels, which broke when BYTES_PER_KBIT became an
-unsigned long.
+This patch changes q->idleslope and q->sendslope in sch_cbs from s64 to
+atomic64_t, the same type as q->port_rate. The goal is to stop 32-bit
+kernels from reading half-updated values while cbs_change() is writing
+these fields.
 
-> diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
-> index 1c93469c56e3d..cb14500a1f7cd 100644
-> --- a/net/sched/sch_cbs.c
-> +++ b/net/sched/sch_cbs.c
-> @@ -335,7 +335,7 @@ static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
->  		speed = ecmd.base.speed;
->  
->  skip:
-> -	port_rate = speed * 1000 * BYTES_PER_KBIT;
-> +	port_rate = (s64)speed * 1000 * (s64)BYTES_PER_KBIT;
+> q->idleslope and q->sendslope are s64 written locklessly in
+> cbs_change() and read concurrently in cbs_dequeue_soft() and cbs_dump().
 
-[Severity: High]
-The commit message says the casts "ensure signed 64-bit arithmetic on all
-architectures". Is one 32-bit expression still left in the software path?
-cbs_dequeue_soft() divides by port_rate, and this patch does not change it:
+[Severity: Medium]
+Is cbs_dump() really a concurrent reader here?
 
-net/sched/sch_cbs.c:cbs_dequeue_soft() {
-    ...
-	int len;
-    ...
-	len = qdisc_pkt_len(skb);
-    ...
-	else
-		q->last = now + div64_s64(len * NSEC_PER_SEC,
-					  atomic64_read(&q->port_rate));
-    ...
-}
+In net/sched/sch_api.c, psched_rtnl_msg_handlers registers RTM_GETQDISC
+without RTNL_FLAG_DUMP_UNLOCKED:
 
-NSEC_PER_SEC is defined as 1000000000L in include/vdso/time64.h. On ILP32,
-len * NSEC_PER_SEC is therefore computed in a 32-bit long. The product
-wraps for any len >= 3, and it is only widened to s64 when it is passed to
-div64_s64().
+	{.msgtype = RTM_GETQDISC, .doit = tc_get_qdisc,
+	 .dumpit = tc_dump_qdisc},
 
-For example, with len = 1500 the product becomes 1056413696 instead of
-1.5e12. At 1 Gbit/s (port_rate = 125000000) the division gives about 8 ns
-instead of about 12000 ns. So q->last ends up roughly equal to now.
+So rtnl_dumpit() takes rtnl_lock() around the dump, and every
+tc_fill_qdisc()->q->ops->dump() call runs under RTNL.
 
-With q->last close to now, this check in cbs_dequeue_soft() almost never
-fires:
+cbs_change() also runs under RTNL:
 
-	/* The previous packet is still being sent */
-	if (now < q->last) {
-		qdisc_watchdog_schedule_ns(&q->watchdog, q->last);
-		return NULL;
-	}
+tc_modify_qdisc()->qdisc_change()->sch->ops->change()
 
-timediff_to_credits(now - q->last, q->idleslope) also counts idle credit
-during the frame's own transmission time. With a backlog, the effective rate
-becomes about port_rate * idleslope / (port_rate - idleslope). An idleslope
-of 50% of line rate would let close to 100% of line rate through. An
-idleslope of 20% would let about 25% through.
+That means the dump and the change are serialized.
 
-This is the same pattern as the BYTES_PER_KBIT case: a long constant forces
-32-bit math on ILP32. The follow-up commit "net/sched: cbs: use atomic64_t
-for idleslope and sendslope" does not change this expression either.
+The reader that does race with cbs_change() is cbs_dequeue_soft(). It runs
+under the qdisc root lock, and cbs_change() is called without
+sch_tree_lock().
 
-Does this need a matching cast, such as (s64)len * NSEC_PER_SEC, for
-software CBS to work on 32-bit kernels?
+Could the message name cbs_dequeue_soft() as the concurrent reader? It
+could then either drop the cbs_dump() claim or describe that part as
+future-proofing for lockless dumps.
+
+> Fixes: 8eb54a421a62 ("net_sched: sch_cbs: implement lockless cbs_dump()")
+
+Is this the right commit for the Fixes tag?
+
+8eb54a421a62 only changed plain stores and loads of q->idleslope and
+q->sendslope to WRITE_ONCE() and READ_ONCE(). Those accesses were already
+lockless before that commit, so it did not introduce the tearing.
+
+The race between cbs_change() and cbs_dequeue_soft() goes back to the
+commit that added the qdisc. In 585d763af09c, cbs_change() did plain s64
+stores with no lock:
+
+	q->idleslope = qopt->idleslope * BYTES_PER_KBIT;
+	q->sendslope = qopt->sendslope * BYTES_PER_KBIT;
+
+cbs_dequeue_soft() read q->idleslope and q->sendslope holding only the
+root lock.
+
+With the current tag, stable tooling would only backport this to kernels
+that contain 8eb54a421a62 (v6.10 and later). The 6.6, 6.1 and 5.15 LTS
+kernels have the same 32-bit tearing in cbs_dequeue_soft() but would not
+get the fix.
+
+Should the tag be the following instead?
+
+Fixes: 585d763af09c ("net/sched: Introduce Credit Based Shaper (CBS) qdisc")
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205073304.86227-1-163wangjack%40gmail.com
