@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818956;
-	b=bcfnBuzJj3i+MOa8NTz7jQp3RQmhCb96yWDKub4SFSj8u/jpEtxoXWYuuhOQF0JdjZb6
-	 IhwJqLnFSqxJhONMlCGCI9uoFCXbdD2A0cAWMlF+4b8Knyf1NkWWkbaNunKU9JMGhka64
-	 7Y2sxJeWY2F7wamirzo8vjKUspwyV+n4/Gm1ZCBlZhBaDjTf9Ds61DhPoGNxeD34hbh1G
-	 BkD4qidFNJwhM6CToGvIAVQaeTqfyRo4wsw07ivi+yvm7xvA8faPrY8Qdr/Vq+NW8y0r5
-	 3rgPKOQSIuG2cBOOoNUzX43dPO2iUwMPiN4B+gU3dz0FV9omyp98bTbSSFDs2xNwzGg==
+	t=1796818973;
+	b=K6ozmoh/xwkW8AWPs4/UZ6GqIsDrqslpYgVakE5DXRDmi6SbQnXVE6jpdk1rmXw+ZQai
+	 q0JRPrAOY8sflFHVK0IT4S1uJARK0g2EL87IdF9c1I73ZuXm8DOqQpWgC3IzTj0u51xV/
+	 c13e14G0fQxwPgggLBi0nNDH0yR5e7QcPS7YrLGgPJbZy41VlVVs4L9OQs+ooJI+Itg4L
+	 FVEeo4+KA+Yj1xFnllFwY1pTf4UHaJNJT58RW5wfrHdCl4+LiqkXodaIqSlcTcjfWHww2
+	 kv6a5BM9kT1g+J6IeK7y9IoZGIDh8uY2WoSix7762CfaEARxNcIyCE+LetB8YJtPI7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818956;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=l4yITPTBD+SLvCfbdYB2Gbx8tkBFBRM2vzjJXNVYJyM=;
-	b=vCK50aSIjE1Px8D6sL63OercOOJV04uOajFBjpkMjiXVBBmS09BvR4HiPYmPX+wo7RNJ
-	 wG4+C+YNJTtLOLoo1liDDsK7NaYfHMYplSh/fHSIb4s1rNg/B5rvJ/wSr96CXwvIh706X
-	 8XGDkgTwZ9MWrPn0aOTTkvxNJFW0Zrbdgwf2uAw4FIUa6OF2p0AmLlsMnJ5MKHFBu3ojg
-	 Co9NC8yQ33yBvwv7ItEU4yu2LtWnBY0ZXh00Z5+LvEFW9PUNnsRU/gY6QQCG0VqSf7Xgp
-	 FQNmdSlTcE3Q+m+kevUOn9uztQGLqsURLEkeHxpwhcaHOcStBFvIJ2a3tVf8FbLXqUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818973;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xbYmujUUSc5Aol4TuNZbdaa1PssCnWyBjAFp0k6Eo6g=;
+	b=GLOu6tE9FDCsJr8/PkdKuiKP4b2G78/k+vuQL95xhTGjGLNO8qnZAYOwcOOlXl5M7Ftv
+	 w+Rn3q3pxuEKEYRJu+pejdTKR9TG/PVjB5wNsHwXzsnNAH+r0qWMj+XDg2j9NaOXrITYw
+	 H8IQMbu4NkjnVil6v26yQJ9UPrr/E2JGqZhzhlQYMBlr1W/KMrSb2efoMw3Du8RWBcXgH
+	 tegLg61ILvRsGiqKoa01pCUYxaRkziowEg5mY2Se4t/SUbN4ZHL7q3v1+f4bj+UrD8/tu
+	 jLLulq8wnS/dvsE3i4iqaI81b+nPSYrHCpJqaFkSAfNdUik1zBoj0dFySPvTV7hF3iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2PWAdMw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4291B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:22:35 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FNrGeg06;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7CD2A606A33A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CD2A606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2PWAdMw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040871F00936;
-	Wed,  9 Dec 2026 12:22:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796818955;
-	bh=l4yITPTBD+SLvCfbdYB2Gbx8tkBFBRM2vzjJXNVYJyM=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=W2PWAdMwgryEzCjY16J4472XiQAht2Vd7twWpadf2YYYVWSprowxrE0ir83hhJJiL
-	 /8OeZnmxkaXm49e2ipY3IphQe52TrYRomSUQ72DkMS3qF3sP/MtSDIZnQe8VsvQwXE
-	 X0JEROzUsefbPesif+O99FRrwbjblPyMpz6CBi2aWbuib2/xBnI+B9uUANZY4mRjZn
-	 xVrqf1J1HzJULJ1QkIJEyaX9paHs2zbvPKrcO/X1fbxR7baTOwG5kP8wCg06JJiyyT
-	 KVg/58cwlO7JDBHMuYDT8g+DXydjYzKk6rD0IU3/FYDnc0hkZ4EVGR6uxLfoQfDQSE
-	 0tnrel+S5KDYQ==
-Message-ID: <286a9ab2-a2ce-448e-986a-2bc9058320d3@kernel.org>
-Date: Wed, 9 Dec 2026 20:22:33 +0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FNrGeg06
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 277C51476;
+	Wed,  9 Dec 2026 04:22:50 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.80.61])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C4F043F7B4;
+	Wed,  9 Dec 2026 04:22:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796818972; bh=3YFnG5RyACXOevfwv5ULiXJs6BvXBeaCCpktjxoZYhs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=FNrGeg06TYgFRRbREzJiKj9J5yLqqoPRmTdmYsJPc3P0Mp87ShlchI0ufqG2gKHnV
+	 hGR48OxehxC5s+VSfW60glHeNAMCvGVTG0vRZF6UNkk5yVvAJVlYnlBQ/x14DqBFpA
+	 l/36gZ3PO3yju8ssOWbO5cBFmDVWagMVv8r5TqyI=
+Message-ID: <a49da777-2fa1-4b3b-b7fb-1526022d143f@arm.com>
+Date: Wed, 9 Dec 2026 12:22:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,37 +53,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] f2fs: reject immutable and append-only files in move
- range
-To: Hungyu Lin <dennylin0707@gmail.com>, jaegeuk@kernel.org
-References: <20261117173757.15066-1-dennylin0707@gmail.com>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] arm_mpam: make the mon_sel_lock guard return -EIO
+To: Ping Li <leeonion.muyu@gmail.com>
+Cc: James Morse <james.morse@arm.com>,
+ Reinette Chatre <reinette.chatre@intel.com>, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <20261209114211.2449142-1-leeonion.muyu@gmail.com>
 Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261117173757.15066-1-dennylin0707@gmail.com>
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261209114211.2449142-1-leeonion.muyu@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/18/26 01:37, Hungyu Lin wrote:
-> F2FS_IOC_MOVE_RANGE only checks that both files are open for writing. It
-> does not look at the inode flags, so it replaces blocks of the
-> destination file and punches blocks out of the source file even if the
-> file is append-only or immutable.
+Hi Ping,
+
+On 09/12/2026 11:42, Ping Li wrote:
+> Hi Ben, Hi Reinette,
 > 
-> An append-only file can be opened for writing with O_APPEND, so a user
-> with write permission on such a file can overwrite or remove the data
-> that is already there, which ftruncate() and fallocate() do not allow.
-> For an immutable file the same works through a file descriptor that was
-> opened for writing before the flag was set, although f2fs_write_checks()
-> refuses writes through it.
+> Thanks for sorting this out. Reinette, thanks for the detailed look -
+> and good point on IS_ERR_OR_NULL().
 > 
-> Return -EPERM if either file is immutable or append-only.
-> 
-> Fixes: 4dd6f977fc77 ("f2fs: support an ioctl to move a range of data blocks")
-> Cc: stable@kernel.org
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
+> I'm happy to prepare a v2: switch the guard's cleanup condition to
+> !IS_ERR_OR_NULL(), drop the Fixes tag, and update the commit message
+> back to the internal-consistency description (without the resctrl
+> justification). Would you like a v2 from me, or would you rather pick
+> it up again from your side with these changes? Either works for me.
+
+A v2 would be good if you don't mind.
 
 Thanks,
+
+Ben
+
+> 
+> Thanks,
+> Ping
+
