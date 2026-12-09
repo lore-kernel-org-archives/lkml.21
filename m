@@ -1,68 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831138;
-	b=0wQVfcLrN8ROTMCBI48itijtD/Fi1bH+brqAjcAFbuJamJpSjxvQO+1Sj4eDOY0DQuC3
-	 yGF6fXd5J4Ak/zQlB/8SYTLOBAVIP9bS5M+0TlQ4JI6BlwraSQXWuw26qWxjORugxMa31
-	 0mM4lWEV/90FKROTdczsg4+VT8MTtgYVS81aE8q/RS1rfZ2HU/FfZV6iHh7hK1UC+cRiK
-	 TD74SzPcQiwc5x6dBz9nfg4JOdlr+Gy7uh6xJRNEVKTNTy6i5jr9WOr0yKnvzDQwhdqwR
-	 NBVyB7UtOHuFBFkUg0neX8NQot4rWouiv1dEO/76lHlT00Nof6p8bypovHdnscULWFw==
+	t=1796831145;
+	b=YSm8iE6h9BbyojVJKW1kUxZJ9fNGqwIgbIwJYNG1A9yaY5NR3yiyYn4aeK077xo6yNML
+	 oyMDtFXksY+3IFW9HTDIhggLiBp3tbHbWCKWycqh1WTY3R1EN6ne0RRKs9mDCU/ewuZOP
+	 bUceXGVA0RVD53GqongX/jl2MN2mENJDCQKzgJGO4x6av/Gmw8ABA1QtPY7y6EwcK5Cnw
+	 QktuN8iEra52tJyeuQxtGnb1u1qFDdKZbz6UnMuBfddWy5KqwPST48s4I7HfhK9lNeL0A
+	 KNaurahCIGlC40Om818GTNGCaV2mTE67sNTNTvHDbI/fCQJDQZEBW1d2SYdLNZ96keg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831138;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=a5doCmVaQJOIvYa4D2IuAk6ijO7loMTXpL4KFtzuZk8=;
-	b=lNq8uvqihixuNjUvsdNj3EcegiUV8NnXjwnRMBubXSwTf1IM+XRKobPakVkpxMunArsS
-	 2hwWhivAooxhyRj6UQvNTIPhxTu8LvW1qrKhxGJv7tm0GG5WJ+StH+gu1UkIfX/0kliwM
-	 fxLc5TlHrJu91P2xHCaREANsxZmXlhdE645cKs5Yxqq5tJDii99q7p43aWIZ5bh6kX2Q+
-	 5enE9Yu1Q+STZtLNsK8ChMInV8ZjaEgWGKoF+SY04pcASbQn/9OX+JiiFDvRQhM9Yvyrj
-	 qE1XHAQvVlO4uT16h3QPU/7cB8Cq3R28JplunmxuRRyiJZVFbwq8Wzx/Wi1eKGoZr/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831145;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+	b=J3f3Thg/nPWsVaGLTxJSGGHz7W6+e3L3NR+KeKUNiJjZA9sbPBW3WUn/SOvkxSwTkWez
+	 9jTpkqdMlwNC4X6rQ5ZuE/8Y0dIWa6eyxkYZrqPXD1d2nwBktL+p+Aq6yF9184XkV7+4i
+	 R52/8biftX2MlELnbsciOhKF+i2C9gRZgDH3ErjsySfK//CLqbKgZq4mMPlmRXbg6X7hg
+	 3mNThfe1oZJ3qy0K2lTcrFvkfceaMzekGKKY+KQXvhTdX3VPe5qww/33MTO5F2z3uvHfd
+	 kPehTKVVQIUvIPZjtYQkdaul6xQihf3UtFlhvGRXS1E7aXrGWPJcaZ1nNqXB5sdMbKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=I+KJe7bx;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6094E606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6094E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEB6606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:45:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AEB6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=I+KJe7bx
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=a5doCmVaQJOIvYa4D2IuAk6ijO7loMTXpL4KFtzuZk8=;
-	t=1796831137; x=2112191137; b=I+KJe7bxeYAVqP1E5pBikM6wPAI8ERcY2Z+Z1s+1NLRaNby
-	SLWda/QcxMTB0/MzmfX2FkslJn+AwEcbvIn8XA1z2Nt7Hb5rac0+ehITcgl2A7bSuMWPsqTxOgrCu
-	FcL1lLmNPIKW94qw+yJE6a+jani9LODLUTg1B0hBsdrtMGREuvHcmQT+6Ec+4XjU1u9ZNi3FtHurF
-	6mKWfI59mw5NMNpLid/6Wn3iilCiVYVy3aFQp23wwS2qJHkgG5Ic24VSW80hhyTuP4u7J9oSXmjD1
-	bHa0J9v1oL14x8Ee/CsBv2N8dhLcfLcs7LnTg4dkwE/w0nhJ8rxsdoY7ynzoVqUA==;
-Received: from [58.29.145.179] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xbJrJ-00000003zPr-06Zp;
-	Wed, 09 Dec 2026 16:45:33 +0100
-From: Changwoo Min <changwoo@igalia.com>
-To: tj@kernel.org,
-	void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com
-Cc: david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>,
-	kernel-dev@igalia.com,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 6/7] selftests/sched_ext: Test p->scx.bpf_priv across class changes
-Date: Thu, 10 Dec 2026 00:44:49 +0900
-Message-ID: <20261209154450.1281432-7-changwoo@igalia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209154450.1281432-1-changwoo@igalia.com>
-References: <20261209154450.1281432-1-changwoo@igalia.com>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FbWEF3665903
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 15:45:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=sxTGXALZJ7JENmVnMdzvft1K
+	sGl7ybtEKAf6b74A10o=; b=XymdgO54A2+aPhbf6f90dxTk4IREm5Rs+uEjKdBV
+	uUDgyzx+FBjcQ/ReTCIu1JutkB6onyiYTvJgUf0rfQyMZ82t3q9MUfSz8C/2fcOF
+	8b52XlamnutyPWFuPDFLUDjlIoj+jduKz9hE44RqflW2pFOUdJTEsoYupoPdfcpY
+	hlQqft0S68MsXO/NB/lt3fj4dJ1Km97Umb0H20oOfOHPbOujbWL8pPMhipO756s+
+	LaoO326TgrDGuk1KSGYw4WEpmR4KvA7698tzLW4AQvYWlfBtpHYITUujYAkdUnPN
+	Ymv80L6Qh5KPRg+z6hUowHVoyQmsEDfQlbefPlhDbua8Eg==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9abg4n-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 15:45:43 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5363b06bcb2so21893991cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:45:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796831143; x=1797435943; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+        b=MT38cNjdvT6hSISAwCcRv6knB3zfd3zh6OzQ8e2dbZSGPMhFwMuxPE6Q9s7xiiBDyT
+         2yclPeoPArM/6V4HdgbdocHfSuKwvfDhcw2tVU5HO8gXr3N2w+Gl0JfRTstYoVJZqvg0
+         qr4P5LnPGst570oSm/lcrMKI7YKoLhC0jXVLYy7AWHH8jnDU9jbVV8pxweybIyOXZ1jS
+         lSQud1xCM1yHayw7HSr5wT4DY85atMfx2Tpsqqskp/tMGwquuuQVhzxgxThDJQcaDBr2
+         qaZ+A65LbG1gBOjoYbqOvTqkJSBhsw+LPIePWREix6KX52eukdzMMG/jdSFEZeDnGLc3
+         mfpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796831143; x=1797435943;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
+        b=IWTdJLmNArZNGmBcKdKSQw3QQQVDV0Y02fmn0ds5Vug9ArF+X9RfHEHnNcJm37jjY4
+         ovHhqAwRWp/AC1hHzpZd76pdW69ozjRILL5cjynT966iZPXLf/RTx3c5dYHwJfq/hucv
+         Y6zKlXfMJ2UdQ8G+tKFxBZuGBqQQGBf48jvH1dt1BzZhkb0pJWM5pVw/Kc62xitdEE6g
+         W9yoN/PNBFzQafBN1wwIH8mZyQIO/Pfa41pMhMLoONJ84ImaxyN8JP1y4HEI4KTGuWEL
+         hCVra+ps9mUiZyk2/MxOPL2XYpnVj15oi48IHrUxa6OL53Z8Q+mLUwNtI7XiglkvS00m
+         Z3Ew==
+X-Forwarded-Encrypted: i=1; AL+hErEIvNeH1mYreCKO/sOvfN/aN5aJ7+hBLPWIZHr4Ek4611zIInR0eUdaD51KjDQDnDVNfbHBKbCU6k4NwQo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEy4/LLVP+icXNoBjYlPGL8jcO7nqtmJ+vSulVdHmKFDFhhPgW
+	QX5t73a/RWuGhm6suyyDQTsB8RtCzBqzJ8h11Ku6/sW9QFyQUoMvAs1Z6PWWHUFlDRbz0sQBj//
+	QELXhfPbuZjTKCgdgYTN1VWfDhugEQAipWxte8OqRkHYeqPO4sDXWv9gTbEfZReMLlD0=
+X-Gm-Gg: AZFdTZd7EyTGPncvGRunIrq6QVTfwougRD1FzmcAbzMHS7KEiS5prfozNkLFenTKniI
+	Q1YvTAc0fBRngYGqJvgJPnj+t9LzF9K622JJCCbTMMKd5xWK1jp1ui7ZRejL59IDS6MoqS4RPwV
+	pKq6BtLaBddsLrOoyEWXq16ObXbIDVugqHPa3+5c2VrJvepSEH6/3Dz7KmQCVWhdrllrSQw8Lw/
+	7tnJ+O9L5SV6dLy/jmdsoaKnBvu+iYFK5rXQV7rb2D947XipiohGzMLF5rYxguEXEa1H5VQqPmd
+	Yp/oaO8osTYSZq4C1LmQpOr3QII6ubG8+HiRQpqiHq1DKXrqtE0Z7DzLdqR8iM5cJfQNUAbJ+Ui
+	BWKY6Bj0/ev0UX6kJknMCx5gwn+KZJ4MmbBVHzndaubx/nAlwFmKOUge0gLa7KFAoqZV1
+X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41900221cf.46.1796831142483;
+        Wed, 09 Dec 2026 07:45:42 -0800 (PST)
+X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41899291cf.46.1796831141874;
+        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
+Received: from mai.linaro.org ([2a05:6e02:1041:c10:2e9d:5648:516b:2d75])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed0bfd8sm51769655e9.0.2026.12.09.07.45.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
+Date: Wed, 9 Dec 2026 16:45:38 +0100
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
+        Guru Das Srinagesh <linux@gurudas.dev>,
+        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
+        Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
+        Stanley Jhu <stanleyjhu@google.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        "David S. Miller" <davem@davemloft.net>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Georgi Djakov <djakov@kernel.org>,
+        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+        Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
+        linux-scsi@vger.kernel.org, linux-crypto@vger.kernel.org,
+        linux-pm@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 07/12] dt-bindings: thermal: qcom-tsens: Document the
+ Halliday Temperature Sensor
+Message-ID: <axl3oiFRf6zPAylk@mai.linaro.org>
+References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
+ <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,422 +152,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
+X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b1977a7 cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=pGLkceISAAAA:8 a=FpJZ3zaJYtZe58H0xY4A:9 a=CjuIK1q_8ugA:10
+ a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: udl0wvAGxFByPQE_mEAhsvHf03Vain94
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX57K7uJQ5YWtg
+ l+IvVPqsgUUlo7Gz92Ljd1n4w+dfBhdoXfeyL3ePY9S2tlkGgWW6Y94VDiRFOH4fu8Zd0MX+thF
+ K6iuElhBXcvq131JazjDBBDe5yLdBSi0ELDIv4F/PJDGoSoWekY4enRLfzgr3kGnS+uLSq392pr
+ sTY+rYti1AqgmXTaCzo7SqCYo2e9An0gz9mdrA4JJT/r9WcPFe7dR31WtiEQw9m5TllothsXtLk
+ pE4+0Uy4gy7RPhxRv74vNfRiAWwJrUWmAPwvKxfwtLvG99QsnbZEAJDGKvXRIT/Lp1Z+dhA4xAv
+ X2fbb+hy6xP+aMRFn8QC5BIoLntw+ClOf6T3PBtqWimaWJX9GAfqm5ygawzy/MJcoO/ETbmIF1G
+ kJGVn8GUOtehdeufpPMAAzcI1GiH+BXeGJ+w1CIRgjSEDONCzoCnqeQZEqk17nkOnYdw0/sqzro
+ IH0BSWPwWQIrO+nCX6A==
+X-Proofpoint-GUID: udl0wvAGxFByPQE_mEAhsvHf03Vain94
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX3QbtRKegJ0Mk
+ CvttJI13Exg464ilqsquAT1C7a6i65zI+88rNW5pPvFmtMO/6QyvgkJ8S5usizT6KIFLdFbrmrS
+ /RXbAKgSPfRU0A3eJilmv5Hc4nsyYNw=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090058
 
-Under a partial-switch scheduler that stages p->scx.bpf_priv from
-ops.init_task() and sets it from ops.enable(), ops.disable() and
-ops.exit_task(), move the test task through SCHED_EXT, SCHED_OTHER and
-SCHED_EXT again, then unload the scheduler. After each step, a syscall
-program reads the value and sets its own with no lock held. Before the
-first switch, the value staged when the scheduler loaded must already be
-there, as the scheduler owns the task even off SCHED_EXT. The value must
-survive the class changes, and after the unload it must be cleared.
+On Mon, Nov 30, 2026 at 01:46:21PM +0000, Stanislav Aleksandrov wrote:
+> Document the Temperature Sensor (TSENS) on the Qualcomm Halliday SoC.
+> 
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+> ---
 
-The task also forks while on SCHED_EXT. The child must start with the
-value its own ops.init_task() staged.
-
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Changwoo Min <changwoo@igalia.com>
----
- tools/testing/selftests/sched_ext/Makefile    |   1 +
- .../selftests/sched_ext/task_bpf_priv.bpf.c   | 163 ++++++++++++++
- .../selftests/sched_ext/task_bpf_priv.c       | 205 ++++++++++++++++++
- 3 files changed, 369 insertions(+)
- create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
- create mode 100644 tools/testing/selftests/sched_ext/task_bpf_priv.c
-
-diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
-index ef59c463cd33..1ab274250403 100644
---- a/tools/testing/selftests/sched_ext/Makefile
-+++ b/tools/testing/selftests/sched_ext/Makefile
-@@ -201,6 +201,7 @@ auto-test-targets :=			\
- 	sched_id			\
- 	sub_caps_kfunc			\
- 	sub_core_caps			\
-+	task_bpf_priv			\
- 	test_example			\
- 	total_bw			\
- 	unlocked_kfunc			\
-diff --git a/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c b/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
-new file mode 100644
-index 000000000000..e03b0a2b3b7b
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/task_bpf_priv.bpf.c
-@@ -0,0 +1,163 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * A BPF program for testing p->scx.bpf_priv.
-+ *
-+ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+ * Author: Changwoo Min <changwoo@igalia.com>
-+ */
-+#include <scx/common.bpf.h>
-+
-+char _license[] SEC("license") = "GPL";
-+
-+UEI_DEFINE(uei); /* Error handling */
-+
-+/*
-+ * The value every op stores. It doesn't carry the task's pid, which user space
-+ * sees in its own PID namespace while p->pid is in the initial one.
-+ */
-+#define PRIV_MAGIC	0x5c7da7a05c7da7a0ULL
-+/* The value ops.init_task() stages */
-+#define INIT_MAGIC	0x5c7d1a175c7d1a17ULL
-+
-+/*
-+ * Results of ops.init_task(): calls, those that found a value, those that
-+ * failed to stage one
-+ */
-+u64 nr_init, nr_init_nonzero, nr_init_set_fail;
-+
-+/*
-+ * Results of ops.enable(): calls, those that found no value, those that found
-+ * the value ops.init_task() staged, those that failed to set one
-+ */
-+u64 nr_enable, nr_enable_zero, nr_enable_init, nr_enable_set_fail;
-+
-+/* The test task's tgid, set by set_target() */
-+s32 target_tgid;
-+
-+/* The test task's child's tgid, set on its fork and cleared once it exits */
-+s32 child_tgid;
-+
-+/*
-+ * Whether @p is the test task or its child. p->real_parent may be freed by the
-+ * time ops.exit_task() runs for a reaped task.
-+ */
-+static bool is_target(struct task_struct *p)
-+{
-+	return p->tgid == target_tgid || (child_tgid && p->tgid == child_tgid);
-+}
-+
-+/* Results of ops.disable() and ops.exit_task() */
-+u64 nr_disable, nr_disable_set_fail, nr_exit, nr_exit_zero, nr_exit_set_fail;
-+
-+/* The value probe() stores, set by user space */
-+u64 probe_val;
-+
-+/* Results of the last probe() run, overwritten by every run */
-+u64 probe_priv;
-+bool probe_set_ret;
-+
-+/*
-+ * @p isn't on this scheduler yet, and the value set here is staged until it
-+ * switches over: when the scheduler loads for the test task, and on its fork
-+ * for the child.
-+ */
-+s32 BPF_STRUCT_OPS(task_bpf_priv_init_task, struct task_struct *p,
-+		   struct scx_init_task_args *args)
-+{
-+	struct task_struct *cur = bpf_get_current_task_btf();
-+
-+	/* The target's fork, with @p the child */
-+	if (cur != p && cur->tgid == target_tgid)
-+		child_tgid = p->tgid;
-+
-+	if (!is_target(p))
-+		return 0;
-+
-+	__sync_fetch_and_add(&nr_init, 1);
-+	if (p->scx.bpf_priv)
-+		__sync_fetch_and_add(&nr_init_nonzero, 1);
-+	if (!scx_bpf_task_set_priv(p, INIT_MAGIC))
-+		__sync_fetch_and_add(&nr_init_set_fail, 1);
-+	return 0;
-+}
-+
-+void BPF_STRUCT_OPS(task_bpf_priv_enable, struct task_struct *p)
-+{
-+	if (!is_target(p))
-+		return;
-+
-+	__sync_fetch_and_add(&nr_enable, 1);
-+	if (!p->scx.bpf_priv)
-+		__sync_fetch_and_add(&nr_enable_zero, 1);
-+	if (p->scx.bpf_priv == INIT_MAGIC)
-+		__sync_fetch_and_add(&nr_enable_init, 1);
-+	if (!scx_bpf_task_set_priv(p, PRIV_MAGIC))
-+		__sync_fetch_and_add(&nr_enable_set_fail, 1);
-+}
-+
-+void BPF_STRUCT_OPS(task_bpf_priv_disable, struct task_struct *p)
-+{
-+	if (!is_target(p))
-+		return;
-+
-+	__sync_fetch_and_add(&nr_disable, 1);
-+	if (!scx_bpf_task_set_priv(p, PRIV_MAGIC))
-+		__sync_fetch_and_add(&nr_disable_set_fail, 1);
-+}
-+
-+void BPF_STRUCT_OPS(task_bpf_priv_exit_task, struct task_struct *p,
-+		    struct scx_exit_task_args *args)
-+{
-+	if (!is_target(p))
-+		return;
-+
-+	/* @p is still on this scheduler, so the value is still there */
-+	__sync_fetch_and_add(&nr_exit, 1);
-+	if (!p->scx.bpf_priv)
-+		__sync_fetch_and_add(&nr_exit_zero, 1);
-+	if (!scx_bpf_task_set_priv(p, PRIV_MAGIC))
-+		__sync_fetch_and_add(&nr_exit_set_fail, 1);
-+
-+	/* The child is gone, and its PID may be reused */
-+	if (p->tgid == child_tgid)
-+		child_tgid = 0;
-+}
-+
-+void BPF_STRUCT_OPS(task_bpf_priv_exit, struct scx_exit_info *ei)
-+{
-+	UEI_RECORD(uei, ei);
-+}
-+
-+/* Record the calling task, the test task, as the target */
-+SEC("syscall")
-+int set_target(void *ctx)
-+{
-+	target_tgid = bpf_get_current_task_btf()->tgid;
-+	return 0;
-+}
-+
-+/*
-+ * Read the calling task's value, then set it to probe_val with no lock held.
-+ * Only BPF_PROG_TEST_RUN from the test runs this program, synchronously in the
-+ * test task, so the current task is the task under test.
-+ */
-+SEC("syscall")
-+int probe(void *ctx)
-+{
-+	struct task_struct *p = bpf_get_current_task_btf();
-+
-+	probe_priv = p->scx.bpf_priv;
-+	probe_set_ret = scx_bpf_task_set_priv(p, probe_val);
-+	return 0;
-+}
-+
-+SEC(".struct_ops.link")
-+struct sched_ext_ops task_bpf_priv_ops = {
-+	.init_task		= (void *)task_bpf_priv_init_task,
-+	.enable			= (void *)task_bpf_priv_enable,
-+	.disable		= (void *)task_bpf_priv_disable,
-+	.exit_task		= (void *)task_bpf_priv_exit_task,
-+	.exit			= (void *)task_bpf_priv_exit,
-+	.flags			= SCX_OPS_SWITCH_PARTIAL,
-+	.name			= "task_bpf_priv",
-+};
-diff --git a/tools/testing/selftests/sched_ext/task_bpf_priv.c b/tools/testing/selftests/sched_ext/task_bpf_priv.c
-new file mode 100644
-index 000000000000..8c89edd7873d
---- /dev/null
-+++ b/tools/testing/selftests/sched_ext/task_bpf_priv.c
-@@ -0,0 +1,205 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Test for p->scx.bpf_priv across class changes, fork and unload.
-+ *
-+ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
-+ * Author: Changwoo Min <changwoo@igalia.com>
-+ */
-+#include <bpf/bpf.h>
-+#include <sched.h>
-+#include <scx/common.h>
-+#include <sys/wait.h>
-+#include <unistd.h>
-+#include "task_bpf_priv.bpf.skel.h"
-+#include "scx_test.h"
-+#include "util.h"
-+
-+#define SCHED_EXT	7
-+/* Must match task_bpf_priv.bpf.c */
-+#define PRIV_MAGIC	0x5c7da7a05c7da7a0ULL
-+#define INIT_MAGIC	0x5c7d1a175c7d1a17ULL
-+#define PROBE_VAL	0x9a0be9a0be9a0be0ULL
-+
-+/* Read this task's value, then set it to PROBE_VAL with no lock held */
-+static int probe(struct task_bpf_priv *skel)
-+{
-+	skel->bss->probe_val = PROBE_VAL;
-+	return scx_test_run_prog(skel->progs.probe);
-+}
-+
-+static enum scx_test_status steps(struct task_bpf_priv *skel,
-+				  struct bpf_link **link)
-+{
-+	int status;
-+	pid_t pid;
-+
-+	/*
-+	 * ops.enable(), ops.disable() and ops.exit_task() store PRIV_MAGIC in
-+	 * this task's value. Each probe() reads the value and then replaces it
-+	 * with PROBE_VAL. So a read of PRIV_MAGIC shows one of those ops stored
-+	 * it since the last probe(), and a read of PROBE_VAL shows none did.
-+	 */
-+
-+	/*
-+	 * Step 0: The scheduler owns this task since it loaded, although the
-+	 * task isn't on SCHED_EXT yet. The value ops.init_task() staged then
-+	 * must be there, and probe() must be able to replace it.
-+	 */
-+	SCX_FAIL_IF(probe(skel), "Failed to run probe()");
-+	SCX_EQ(skel->bss->probe_priv, INIT_MAGIC);
-+	SCX_EQ(skel->bss->probe_set_ret, true);
-+
-+	/* Step 1: Switch this task to SCHED_EXT */
-+	SCX_FAIL_IF(scx_test_set_policy(SCHED_EXT),
-+		    "Failed to switch to SCHED_EXT");
-+
-+	/*
-+	 * %SCX_OPS_SWITCH_PARTIAL takes only SCHED_EXT tasks. Switching makes
-+	 * ops.enable() set the value. probe() must read it back and replace it.
-+	 */
-+	SCX_FAIL_IF(probe(skel), "Failed to run probe()");
-+	SCX_EQ(skel->bss->probe_priv, PRIV_MAGIC);
-+	SCX_EQ(skel->bss->probe_set_ret, true);
-+
-+	/* Step 2: Fork a child on SCHED_EXT */
-+	pid = fork();
-+	SCX_FAIL_IF(pid < 0, "Failed to fork");
-+	if (pid == 0)
-+		_exit(0);
-+	SCX_FAIL_IF(waitpid(pid, &status, 0) != pid,
-+		    "Failed to wait for the child");
-+	SCX_FAIL_IF(!WIFEXITED(status) || WEXITSTATUS(status),
-+		    "The child failed");
-+
-+	/*
-+	 * The child must start with the value its own ops.init_task() staged,
-+	 * not this task's, which ops.enable() checks. This task's value must be
-+	 * unchanged, so probe() must read its own earlier store.
-+	 */
-+	SCX_FAIL_IF(probe(skel), "Failed to run probe()");
-+	SCX_EQ(skel->bss->probe_priv, PROBE_VAL);
-+	SCX_EQ(skel->bss->probe_set_ret, true);
-+
-+	/* Step 3: Switch this task to SCHED_OTHER */
-+	SCX_FAIL_IF(scx_test_set_policy(SCHED_OTHER),
-+		    "Failed to switch to SCHED_OTHER");
-+
-+	/*
-+	 * %SCX_OPS_SWITCH_PARTIAL leaves SCHED_OTHER tasks on the fair class.
-+	 * The task stays on the scheduler, so the value ops.disable() set
-+	 * survives, and probe() can still set it.
-+	 */
-+	SCX_FAIL_IF(probe(skel), "Failed to run probe()");
-+	SCX_EQ(skel->bss->probe_priv, PRIV_MAGIC);
-+	SCX_EQ(skel->bss->probe_set_ret, true);
-+
-+	/*
-+	 * Step 4: Switch this task back to SCHED_EXT. ops.enable() finds the
-+	 * value probe() set and sets its own.
-+	 */
-+	SCX_FAIL_IF(scx_test_set_policy(SCHED_EXT),
-+		    "Failed to switch to SCHED_EXT");
-+	SCX_FAIL_IF(probe(skel), "Failed to run probe()");
-+	SCX_EQ(skel->bss->probe_priv, PRIV_MAGIC);
-+	SCX_EQ(skel->bss->probe_set_ret, true);
-+
-+	/* Step 5: Unload the scheduler */
-+	SCX_ASSERT_ALIVE(skel, uei);
-+	bpf_link__destroy(*link);
-+	*link = NULL;
-+
-+	/*
-+	 * The scheduler must exit by unregistration, not by an error. The task
-+	 * left the scheduler, so the kernel cleared the value after
-+	 * ops.exit_task(), and probe() must read 0 and fail to set it.
-+	 */
-+	SCX_EQ(skel->data->uei.kind, EXIT_KIND(SCX_EXIT_UNREG));
-+	SCX_FAIL_IF(probe(skel), "Failed to run probe()");
-+	SCX_EQ(skel->bss->probe_priv, 0);
-+	SCX_EQ(skel->bss->probe_set_ret, false);
-+
-+	/*
-+	 * ops.init_task() ran for this task when the scheduler loaded and for
-+	 * the child on its fork. Neither had a value yet, and both staged one.
-+	 */
-+	SCX_EQ(skel->bss->nr_init, 2);
-+	SCX_EQ(skel->bss->nr_init_nonzero, 0);
-+	SCX_EQ(skel->bss->nr_init_set_fail, 0);
-+
-+	/*
-+	 * ops.enable() ran twice for this task and once for the child. Each
-+	 * found a value: the child its staged one, this task the ones probe()
-+	 * left in steps 0 and 3.
-+	 */
-+	SCX_EQ(skel->bss->nr_enable, 3);
-+	SCX_EQ(skel->bss->nr_enable_zero, 0);
-+	SCX_EQ(skel->bss->nr_enable_init, 1);
-+	SCX_EQ(skel->bss->nr_enable_set_fail, 0);
-+
-+	/*
-+	 * ops.disable() ran for this task in steps 3 and 5 and once for the
-+	 * child, and ops.exit_task() ran for this task in step 5 and for the
-+	 * child. The task was on the scheduler in all of them, so each found
-+	 * the value and could set it.
-+	 */
-+	SCX_EQ(skel->bss->nr_disable, 3);
-+	SCX_EQ(skel->bss->nr_disable_set_fail, 0);
-+	SCX_EQ(skel->bss->nr_exit, 2);
-+	SCX_EQ(skel->bss->nr_exit_zero, 0);
-+	SCX_EQ(skel->bss->nr_exit_set_fail, 0);
-+
-+	return SCX_TEST_PASS;
-+}
-+
-+static enum scx_test_status run(void *ctx)
-+{
-+	enum scx_test_status status = SCX_TEST_FAIL;
-+	struct task_bpf_priv *skel;
-+	struct bpf_link *link = NULL;
-+
-+	skel = task_bpf_priv__open();
-+	SCX_FAIL_IF(!skel, "Failed to open skel");
-+	SCX_ENUM_INIT(skel);
-+	if (task_bpf_priv__load(skel)) {
-+		SCX_ERR("Failed to load skel");
-+		goto out;
-+	}
-+	if (bpf_program__assoc_struct_ops(skel->progs.probe,
-+					  skel->maps.task_bpf_priv_ops, NULL)) {
-+		SCX_ERR("Failed to associate probe with task_bpf_priv_ops");
-+		goto out;
-+	}
-+
-+	/* Before the attach, so that no op sees target_tgid unset */
-+	if (scx_test_run_prog(skel->progs.set_target)) {
-+		SCX_ERR("Failed to set the target");
-+		goto out;
-+	}
-+
-+	link = bpf_map__attach_struct_ops(skel->maps.task_bpf_priv_ops);
-+	if (!link) {
-+		SCX_ERR("Failed to attach struct_ops");
-+		goto out;
-+	}
-+
-+	status = steps(skel, &link);
-+	if (status != SCX_TEST_PASS && UEI_EXITED(skel, uei))
-+		SCX_ERR("Scheduler exited (kind=%llu): %s",
-+			(unsigned long long)skel->data->uei.kind,
-+			skel->data->uei.msg);
-+
-+out:
-+	/* Restore the policy even if a step failed */
-+	scx_test_set_policy(SCHED_OTHER);
-+	bpf_link__destroy(link);
-+	task_bpf_priv__destroy(skel);
-+
-+	return status;
-+}
-+
-+struct scx_test task_bpf_priv = {
-+	.name = "task_bpf_priv",
-+	.description = "Verify p->scx.bpf_priv across class changes",
-+	.run = run,
-+};
-+REGISTER_SCX_TEST(&task_bpf_priv)
--- 
-2.56.1
-
+Applied, thanks
