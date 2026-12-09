@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796783106;
-	b=pokzYHJgVwVF66LlEXrL7aVo5X7380IJw7JF9ruCqQF08utekMIxiwALiIBBtT8i6yV7
-	 6l94f3k2Pt/RilSqLHD26nErIxO0KsUsMWTDn8/LiRDRMjysp8B0mPdBQarYBSTZoOvf/
-	 qHk94EvMa3hiA3of9Wul25PFsZbarhODE9P7qQ0x4fTqGI74t8V9yPfKzEGcHBBVxBay6
-	 d1pzbvt/ubReD9TebLBPBglTJKP8ER0JbPKkLl93GQMWl0rykh5BsTZ52oeaZY9U64wIy
-	 WfU++gEkJRxfXu2UArtZ48/uI576IdbfcV3TBRc18h6t2bL8MMmijXKjhssK6EfZI3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796783106;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-	b=4OzgxToPlQ3DVxIvIrQ1yXSmwnSK93HB1kJc6jS+Ob/GPCLcVvpwVwIOJHrjdxHjLpAt
-	 HUW/4DJV/TAtI++4GT7MO9sGeN4tD/sq3p5hLCqq5Y60Y1sXgBbbdCCq6CqbsrAxpywt3
-	 3ZMJDl8ist60WsaBputjwdtNbIjiIa1HAq+Z3zOC+KPhgKeS/yEphDy2xGATfgaHmaJ97
-	 G1aPDiCULY3T6R+xPFXF3cqotASsfG7BSE0xrHlE0TwYbYGIpiz9CY4jorChEAAXEjZrF
-	 14yZB8mKdF4Hi2CYK5m1MlqUyGwh1rYZojiudMG5u5M3PC5QzkWnzPZMl+o4B8f8kWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DshjhumI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796783119;
+	b=3d6wIHEVN4Uo6UwV00/yruUbidJQ9lHhqrU5wDbuxxReRPGW8/GYznpP3+69zXoXm29B
+	 lANSks8cuzhV3hrMXTJDjjZG4lWuNAwldpQsFl7qIrpC0UDnyDRJHTB+n5qvnKnaZBMCw
+	 QBClaeYsnk1VEQhB3AzyEfadfhagS75FW6ptQ1yMCkPiIX6ocxONBNVY0/l8fcirq9dX2
+	 vMnjOeXu6d2xvs5Q4O93PIJ8ZSYuFUEqTRkRBZcUeFm8rtJ+HPKrqP+rwdjvH3lFVB+Jj
+	 ZlyWiTnv/iP+OSE0fsxHgRsZduPC7KEJbnqaAHoD8QTEw/Iq3V9X35KcSJmDxrR7qYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783119;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=9O+QeWvr8x3E4uKYNVkRLuKp35yvITAWldzcFnxa/a8=;
+	b=l9qFCBvBEzNly4NPQaI7SpHEhRuihGXK7H8Irq/jbAZni84X+dq/8znnSDVFwTI5GszY
+	 CLmp1ILUFarPayQWlH3qraqjcc5hPcPI7hu2iB+K7ccVw19k0rWKNaahKXr8ixUP2dq7+
+	 KJ33jXaP57Ivk9flBmRZS0tNide3/hSgobbuC+k8SgK0yCRrK+rilC1Az6Ud8CnJXAEZM
+	 jALSHESP4X5CAm2X2F831oQl+0gykv2Zu4TUoE+2+n+GEbtYjSf2OhE2KiPQ+JPt1YHoY
+	 PnKOI6CaMDJcWOna7Yossf5PB4Wf9f/TTi3aRA14uVnK1e3W1rG/QPJYvyjZm8Ih4CQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UvrCcYFk;
+	arc=none smtp.remote-ip=91.218.175.235
+Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C7E606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2C7E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DF6606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49DF6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DshjhumI
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c527383d51eso75224966b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:25:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796783104; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YpQDj6GMSgHSkkKJU+TL6HLepxpn1Rq9SQJtgNGMx9JguZweAsuWjuj1dqbABmxxUE
-         aaM54I/Ym4f2SicsOm6R/M4O7lYSTM7LdF6WOVOa8c+eyQj4cdBOw6uOLisHPBFxDJhr
-         /g9ovv5fiIEr2btYcRzALJYhlYWUGF4BQWPDA0AImKvcLuPVZrdy5QJzUWJWWvY3afTu
-         Q8MDE4KzSteMA8jTurwaaTqfVfNPNLahpMaBCJSStB8D8Fm+K03576/kD5gwfv+MnIZq
-         v2x8gxIMdF0TVkxVNfO8RS8KQBp62I5xsfMwWg9L3qxAGYixsef7K/cj19ShOaIfiIe+
-         Gk5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-        fh=8/2KkpRhIZPjrCVvIcJbHVFUznbI+4zSPs/pyx/Yt/E=;
-        b=ogYyi+kpRMD3LKIm6mBwd9J/nZrOZHNoBErC+8/T0X0FEAJgwgxgEhMal3igvxUu1J
-         BKKXFtLMFRTSwSd7bPArAlsOBwiPCpEpuMlSkmycR1PZM9oAIjLm9DgNzcOCTKxx6IYE
-         /IHQgJ1vwZYJHCx1OdrmwBfkJwJuiaUwaTfF4JxUMv1uuZFOrraMixiL+ihCS3apuyto
-         BVRvPOrS6rJwHxCY/M82PGDREcMDxUPX6pLbHn/SZosATsfnz4qynWBFVmwSfEvuvoY9
-         CTCxHY3NTJokepRyrCOcUMnNLEnznpO/d9uzgVMbvZGNT8O9IYWL7OLbJYrdJZn8wqOs
-         CR1Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796783104; x=1797387904; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-        b=DshjhumIP+fIy7gomKsIgLgwB3Cwj3PNnxN3/doyRwBnDw7Cu6dXuCqc5v2YGdXUAX
-         aU7CfTOUe0L/l3YUuM3/PIp20ZBG2ZKJzfZwSEjnkSPahubC37j/MeRQBH4Q48Ch17vM
-         j4QuMq0fHh7q9dy1YH7FXfWTx1GUyl/46ouOXtiu1zbrLIuBFjomW1D4FdCfvgfZo/l/
-         kRbnWBbtdjMa9pxyXEHXJQYitBAJwq/BWG24IqHce7v0S+OwhFQ6QpVpEBjpFFd0cnoz
-         EebNQHEE+YYzkNXp7v3x6M/0K3OfGxVmCDa3+nc9GZtbtuk2HBhihlWgJj7llL2u7LW9
-         I11g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796783104; x=1797387904;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NJEc/yxoklrXO5rMLEeKpSgeBHEU7HormvICYGA25zE=;
-        b=hqKzNHCGFPo1/eEgPTmfzT8a8/Hb95YhWtXocYZiQaYkCxOS6CALNvleZFKdI4b3He
-         oK/wQbBfsZ9h4pNP4DyY7jQY1CRB1mEsF1A1NId4qjbPxNf/zWKXQKFT8LLbrfWzQMdU
-         Y98/YO8/uQ6Zse4RQucgX8WPW7N+C9k7gdoIvlEbWmc9u/bI1gTFc9VTXBZHtA4qgWWN
-         VlqwyZLBWpycsR42b3KFvDdEHUWY0KUuzHkOIR6bOeLWC1a3lp56RgMfdqyIs7vzZSoB
-         arjptr481gfUSYr96mSE+bk1i/n7EYTE1JcPyW6+XTqB5oMOZOtWs0UZYv4o8XNDdERw
-         MsPA==
-X-Forwarded-Encrypted: i=1; AL+hErFZK5U4cczlx/wQ03q2sgFv5GCCjBNaFfGudlALf91CwBtb/5A1l58wZ45KBm537Rm2MStulgXoyL5smxs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Vnq9cpGiLA9bZ7O3f+bQUlnUfLLicla8DbhdiGs7rVPwRhsH1
-	ogJRVebHEGLvy8zn5yLr7zBcUsKVWjNsrIfU4Lest8lLW3BffsyLK8cw4mY8dP7vxbHwSeFduWd
-	87mvV9j4r5S2d9e1W3iDhvAE0dkMspw==
-X-Gm-Gg: AZFdTZeg0v5S7WzcvUzCcILU3GoNtuK9A9iINqqIl+YgyIRGZIyE4A5F5UfhIzJBaLD
-	yKWlx3cFhjO1/0T4q2jQUCgkYrXHpNEXThnXgDjOiD5iXkSd+6tOkftH4ZqeC7XPlCsZRYL5zgZ
-	X4YzCZb2FVI2GbOgRiE/Cdsfx623MWAl2Ayzmoyv7Vp6lSuc2wLOh9IxFVKSA1mJ7Qko3UzTSAd
-	sgZmfhJY8NWibwfh/4R4VYd1/+mq2uLykXvTYeXTsR5U+EoEX5L2S+/GBHTd3dE0Sz/TB4Yk95D
-	z5/chQ7xim5REqjt8F2pJy9yDUr+jRpS7YE0wPsxlm+x/JT0oVTfmdM2au3Hn2WSgpz8Ihybz9p
-	YgMX55VsOmS0Saf/HkUuvr/u9aAELoYs5oUDOVA2+u5q6vI/mSL3+hQ5wZbOooZh9xQ==
-X-Received: by 2002:a17:906:52cc:b0:c50:8612:d441 with SMTP id
- a640c23a62f3a-c55961372fcmr74522066b.21.1796783103865; Tue, 08 Dec 2026
- 18:25:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UvrCcYFk
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sTBSu4ezkJtjMyaDcQeLo7rQRd0QA3WSWiZg/jqkPNE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796783117; v=1; x=1797387917;
+ b=UvrCcYFkVqR3SavJ0/FXTx+iE3JuEg6HIDAwINW6TL58moHPWlMMryKYaRoyoEQsPKOM9FcO
+ NCpRBIiuStb3KhzkpRJVSeyYYeNpj4xA2KtWOsR2t+85d0ST47NIN/kbfvIWtZGclDpBpPj0lOl
+ 4wbERJjMnRIafKmPw1KGOEnE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 249bbf468ab6977d;
+	Wed, 09 Dec 2026 02:25:13 +0000
+X-Mizu-Trace-ID: 249bbf468ab6977d
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,52 +57,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261125194951.19072-1-matthew.laux@gmail.com>
- <20261125194951.19072-2-matthew.laux@gmail.com> <axgbqPIT46OmZJ6u@mdjait-mobl>
-In-Reply-To: <axgbqPIT46OmZJ6u@mdjait-mobl>
-From: Matthew Laux <matthew.laux@gmail.com>
-Date: Tue, 8 Dec 2026 20:24:52 -0600
-X-Gm-Features: Aa3M54qAfTV4htXxGtBj9JioQMvYOM0Ls4ox4lVYaGebA8-1yFIwq76X2NG85Lk
-Message-ID: <CANkyri_iifGdwPVex-xt9eBBugCe-3OeGz3wM1n7zE2aPHfMbw@mail.gmail.com>
-Subject: Re: [PATCH v8 01/12] media: tw9900: Disable regulator on runtime
- resume failure
-To: Mehdi Djait <mehdi.djait@linux.intel.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Mehdi Djait <mehdi.djait@bootlin.com>, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, 
-	Paul Kocialkowski <paul.kocialkowski@bootlin.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v2 2/4] memcg: uncharge kmem folios with
+ __memcg_kmem_uncharge_page()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <db531879c2454759ae52016d6fc2476c279fc2e4.1796765403.git.chris@chrisdown.name>
+Date: Wed, 9 Dec 2026 10:24:46 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Tejun Heo <tj@kernel.org>,
+ =?utf-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+ Harry Yoo <harry@kernel.org>,
+ Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ cgroups@vger.kernel.org,
+ linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ kernel-team@meta.com,
+ Sashiko <sashiko-bot@kernel.org>
+Content-Transfer-Encoding: 7bit
+Message-Id: <5E222167-E363-4846-9AB2-A5AE08A98987@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <db531879c2454759ae52016d6fc2476c279fc2e4.1796765403.git.chris@chrisdown.name>
+To: Chris Down <chris@chrisdown.name>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi Mehdi,
 
-On Tue, Dec 8, 2026 at 9:06=E2=80=AFAM Mehdi Djait <mehdi.djait@linux.intel=
-.com> wrote:
-> Hello Matthew,
-> <snip>
-> Could you please add a patch to convert this function and others to use
-> the guard(mutex)() from <linux/cleanup.h> (this driver has some rather
-> ugly locking patterns)
 
-Yes, will do.
+> On Dec 9, 2026, at 09:10, Chris Down <chris@chrisdown.name> wrote:
+> 
+> A kmem page that is freed with put_page(), such as a pipe buffer, is
+> uncharged by mem_cgroup_uncharge() in __folio_put().
+> 
+> uncharge_folio() has a branch of its own for such pages, and
+> uncharge_batch() then uncharges the page counters directly from the
+> current point to the root of the hierarchy, whereas other kmem pages are
+> uncharged through the (much more efficient) per-CPU charge stock. By
+> comparison in our case put_page() uncharges one folio at a time (so
+> there's nothing to batch), and tasks in the same cgroup unhelpfully
+> contend counters on each page being freed.
+> 
+> Let's improve this by handing kmem folios to
+> __memcg_kmem_uncharge_page() instead, as free_pages_prepare() does.
+> 
+> A couple of things worth noting:
+> 
+> 1. These pages no longer count as cgroup v1 page events or call
+>   memcg1_oom_recover() when they are uncharged. But that said, no other
+>   kmem or slab uncharge does that anyway, so...
+> 2. The root's counters are also no longer uncharged for a page whose
+>   objcg was reparented to the root, which is how every other kmem
+>   uncharge behaved previously anyway.
+> 
+> Here are numbers with gcc 16.2.1 on an i9-14900HX. In my tests I fill a
+> pipe with write() and emptying it with read() in a four level deep
+> cgroup (numbers in MiB/s):
+> 
+>                              before  after  root cgroup
+>    64K pipe, 1 task            8800   9526        11011
+>    1M pipe, 1 task             7052   7758         8527
+>    64K pipe, 4 tasks           5999   9597
+>    1M pipe, 4 tasks            4822   7426
+> 
+> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-> Could you please verify if this sleep is really needed.
->
-> I clearly remember needing this when upstreaming this driver but it
-> would be really nice if you confirm it (it may be specific to the hw I
-> was using at that time)
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
-In my initial testing while bringing up my bridge driver, I determined that
-some delay is needed, but it might not be the full 300 ms. I'll experiment =
-and
-see if we can reliably set it lower.
+Thanks.
 
-I appreciate the review!
-
-> --
-> Kind Regards
-> Mehdi Djait
-
-Thanks,
-Matthew
