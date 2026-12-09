@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830294;
-	b=doSw+hNNJabAsdrCh+uyoxIxXeMNcCuXzmEbNZNC1EDH4hQHROR7vFGkymb9Sc/fB4r6
-	 Gql6sCS9wTkoHL+r7dzR8DvhznDLomyddL+KX6PZ6c0iv6c+Dc2ZkS9UROfVbbHqqlpTD
-	 ssLE9F+occoM0OTELdV8H6DwYnLle82e1GaX9BpIQXtdUDTTCnoK215iPnIDIJmK/1s9c
-	 e/lXj2yIH+q5YynWgA1qo6mOyN3mqjV92C8elBoR89k/ZMc9AkUGflirgbtNuqyBX0UdI
-	 auz8+Z6rfKW3eoSkZ+AD6kNCdFhB+Ud3Jw7sfQlwra5dlRKcTRZ/umRKe4FXO49QKfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830294;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iUB0LYduhuxGds91TNtRcHR7e1D5h/bU+idLKGxp3pg=;
-	b=g9hjak8BFGDNNJk9p52s36Y2/0p+4tGRZ5niY/BMgGE/1Bc5xUzXXQOwdkCK41Niiokf
-	 2GFDQtZbb9vPpE8WmrG5ujUOV8t1KtbhLxzXpHTXlCH2ZSPnMqIgkTtpxQojsU9RjEf+X
-	 XNkT5JlYbKT6UCPzPgGyQ0YXd8eGQq7AATZBT00UzndiLU4mbRGDKmjqQJBPP9+ZvFvBJ
-	 Ypm2di4eQ8/XS9d4gbYJuJJva67MNa6fs/FjIsgxrn/SmAJt1Rm1rjR3yT8mFQqi9Cy4Y
-	 9Ibq+/COxEJLyOAMHiZFVRJ3ToU33LqvdoEMSPWiLwp9P40lCbtcHJjpGT1cLHcDwow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnpJqdWW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C733606A698;
-	Wed,  9 Dec 2026 15:31:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SnpJqdWW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796830294;
-	b=pfvS5qqYiUtP2PogFWGYwustb0gwAUMu50t6xS7DvlAtOBArONkX7ooUqkjp9ZamVC4E
-	 Ki+gDMR6mYm0dEzdKCp0/sm3xxcQM8aSozEqtwD43ZOk/oODolQy5CfJSQG64lW9tPEWo
-	 iKyyBI2DrEF35cBELwH1cdWtYq5bCa9KKI42LP/2U9rR9zPxomzjLpoEXPfbHCr+Ln9TD
-	 WK93ONPLTZSw7SrsEhpmY421Q8ZC3cvRsF68+JgU+SkIx+RRHDPLtVQNNaKIuwhAfesly
-	 C1NSjwVXgtk1tHIK7Kd8zCAu83+PTS40LkbmeP24AENIXtZtFmuGYEIk5CoiNTOYXrg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796830294;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796830298;
+	b=nzV0LcZ2v8X1wcFjcAkDWC6CD5M143D8jPkrikUUF4qWEKHiQUomYlnuLCnXdvBSmlz5
+	 uoqj7C22851ahT3+gI3zqog/wNnOI0Ij1NpQyru2mua2tIp1BcViHDPgktajVRiBI/141
+	 lNFDtzKIrNgFP0scsQoz6LXnlmcCrRV89ym+tTgEj3uaN9eKHc10mnT2Z2tmdkzSn0CkG
+	 tCJu8mhmFSFytSKeYlF/QqXFoPCUsMdJAqV6mYaMgbO8Breo8272yEVYKC55JS9ZkIx1J
+	 UH+67GcxaAOecHznkAVbiTKRkdBFaFjnyRxMiUVWkl18B83S49+ZB04gbtRwb9wR9fg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830298;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iUB0LYduhuxGds91TNtRcHR7e1D5h/bU+idLKGxp3pg=;
-	b=XZikt1f3YV7S/IcVGDR9ak5gPpmAFsvW/9T+S6dCTtuhX0OqsQ5/90IWtChsIk9U2jNs
-	 iwJSExFtSNa97eJ4+6hES7nsaCaZmqAq+snwSih8VhbkH4xGoJZ3NIOcun0aUtSPEAKQN
-	 lL7LyORhBIC9iIm8GQJXQJqkCnWLCrZPaOy4pIuuMu7kFrrAGzJigLxQ4bwgjZHV8hBPH
-	 UaRW1Ry04Cu1gV/6cODTMJ2UeV8KPFiO+aVdn4bvotHioJ3xoYNEFkp4J+E8cQYXuXbeQ
-	 /SyFy71XNFBP4TS/vZyoEOdsFMUJ35WvJNO6birJLX1hfWXHwAIeWmCJ2lUeWFl77yA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	 X-Last-TLS-Session-Version;
+	bh=hXrbNymzlHk1FtEarcnGKzpkNza9FZU7+GWfrCqULa4=;
+	b=3Fa91v6fjXgc631S7Bcj/Nr2D1LAGqz8O77EImY/tW4/LDEOf0qtvh+QgSU5SXePQqps
+	 Sqdt8QpIZGEAez0PZN4K3XzJn8of/bvoOR62vd8llz5CDKwgBVnD7y+kY7pV992w4Lefy
+	 KfDdvC9fxZ5h0JpBn7N5TrOCwU2th9hklRKn9woIH4nbLwsR0w49NreFTr9op2SQ6msim
+	 I5JDwEiBp+byW88mgEO5UhjFNjg9Pu4QHQNw/9UKL8OOpa1UwTtIaF6dJuGUUGJQPJHoD
+	 UESRnVRQRdnpp62fJTkTHLh1G9ylD5UY7jrslA2DRncsXadbxtq7mm3WhZyiQLNx0DA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VgfkXZ3l;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 784581F0092B;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830294;
-	bh=iUB0LYduhuxGds91TNtRcHR7e1D5h/bU+idLKGxp3pg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SnpJqdWWmz4JRpL2+CR7oYQeYezw8losHMFDof79QOQbkwhh3w/x45QIBiJzxgokL
-	 4nsebg4UsOVerf1Ny5rsLFqYb4DrvMFEtJWACEXp1AaitfY3gBT+snDxauArcdsIC7
-	 GVAqbxHmjg5S7OikfYBeXyLdid1N2xchr/BaULmVQGucd+nOzI3uDoJ0SrgGXJrP8h
-	 mJPLJ11gSF5AqheW/h/eoOFwoF2CHBkdnNEKHDZE9U5ZVC5hx9MZGG4wf6yK7hF3Ce
-	 b+jc46qpz4r3IH9wdjHjQwTnzml8rSRnj4Yu4qQZLMbuDd3bJI3kYqn/jLQ3lLVlZj
-	 V+Jprie/fXTkQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06906519FD;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:31:30 +0000
-Subject: [PATCH net v2 1/3] net: ethernet: mtk_eth_soc: fix PDMA TX buffer
- ownership
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A87606A6AD
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8A87606A6AD
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=VgfkXZ3l
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id A8A5C1A19F3;
+	Wed,  9 Dec 2026 15:31:36 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 768BE601DE;
+	Wed,  9 Dec 2026 15:31:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6453E11ED1BB9;
+	Wed, 09 Dec 2026 16:31:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796830295; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=hXrbNymzlHk1FtEarcnGKzpkNza9FZU7+GWfrCqULa4=;
+	b=VgfkXZ3lXpPiKobMTH43o2AJGjdDc3MpNnR1NJiEw8eAQQzLyMfKidpb8CZ1GmfcV3Ph0t
+	S5vmDAA4Oy9ZN0IDoYwVCp8wsSWmMdUIqZcXRLl8L5Tor/AWswfJfbgeiPvJHLKoSA7UHF
+	iSf6A0fbLpVLS8l4YCeQorQa3TgNOgMXBJZyhDeif0guHHlhPqK6KsysRFC7YrwItT5Luc
+	4I1NfZzx6awSfNjEL+7/Hr+nDbXaOa7bmFKcc36StuIVwfnGt7rkox55lE1kftRqc6RekV
+	MR4mD7Mp1qSl6QClheeYFdncDbx94izHyxJprXhvl9s3Z0+VwTt6x0WabBxWMw==
+From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+Date: Wed, 09 Dec 2026 16:28:51 +0100
+Subject: [PATCH 2/2] reset: simple: add Metanoia MT2824 support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,159 +64,73 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mt7620-pdma-net-20261208-v2-1-be0ed4f7627d@gmail.com>
-References: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
-In-Reply-To: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Ho Jie Feng <hjf3108@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261209-mt2824-reset-v1-2-7cf101ce9e1b@bootlin.com>
+References: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
+In-Reply-To: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796830291; l=4604;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=igv2oTBXnmNZvhiPo6tgKUvJ1Gsungp33V31TVuUVx8=;
- b=hKID3mXkLQz+gX0eGQRmPs/qETe7AKPGbKDP6XLfOtJoq7uXvCVgGSjLmsOotMkjDutMsqikj
- sFCocJw1NvIBW/DkDjAikV19aMga0iFKtTUVOPSGpUrJRLlsagK5vB/
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+The Metanoia MT2824 reset controller includes a 32-bit register driving
+the individual reset lines of the internal controllers.
 
-PDMA packs two DMA buffers into each descriptor and completes
-descriptors one at a time. mtk_tx_map() stores the skb in the tx_buf of
-the first descriptor, so mtk_poll_tx_pdma() frees a multi-descriptor skb
-as soon as its first descriptor completes, while later descriptors still
-point at its fragments.
+Add the compatible string and register offset, and build reset-simple
+for ARCH_METANOIA by default.
 
-Keep the skb on the last descriptor of the frame instead. QDMA keeps
-its current placement.
-
-The same function has three related problems on the PDMA path:
-
-- The descriptor slot is chosen from the fragment index, so a fragment
-  that is split because it exceeds the maximum buffer length reuses a
-  slot that is already populated. Alternate on the number of mapped
-  segments instead.
-
-- The error unwind stops at the descriptor that was about to be used.
-  When that descriptor is the ring tail it has not been mapped, and
-  when the failing segment shares the previous descriptor, that
-  descriptor is skipped. Track the last descriptor that was actually
-  mapped and unwind through it.
-
-- The linear head is mapped with dma_map_single() but unmapped with
-  dma_unmap_page(). Use the matching call; fragments keep the page API.
-
-These were found by code inspection while preparing MT7620 support,
-which uses the same PDMA path with scatter-gather. They have not been
-reproduced on MT7628/MT7688 hardware.
-
-Fixes: 296c9120752b ("net: ethernet: mediatek: Add MT7628/88 SoC support")
-Reviewed-by: Ho Jie Feng <hjf3108@gmail.com>
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 32 +++++++++++++++++++++--------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ drivers/reset/Kconfig        | 2 +-
+ drivers/reset/reset-simple.c | 7 +++++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 6c8b039fad41..b857bc437a06 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -1421,11 +1421,17 @@ static void mtk_tx_unmap(struct mtk_eth *eth, struct mtk_tx_buf *tx_buf,
- 				       DMA_TO_DEVICE);
- 		}
- 	} else {
--		if (dma_unmap_len(tx_buf, dma_len0)) {
--			dma_unmap_page(eth->dma_dev,
--				       dma_unmap_addr(tx_buf, dma_addr0),
--				       dma_unmap_len(tx_buf, dma_len0),
--				       DMA_TO_DEVICE);
-+		unsigned int len = dma_unmap_len(tx_buf, dma_len0);
+diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
+index eda9c698a95f..b42768d7b88a 100644
+--- a/drivers/reset/Kconfig
++++ b/drivers/reset/Kconfig
+@@ -297,7 +297,7 @@ config RESET_SCMI
+ 
+ config RESET_SIMPLE
+ 	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
+-	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
++	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_METANOIA || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
+ 	depends on HAS_IOMEM
+ 	help
+ 	  This enables a simple reset controller driver for reset lines that
+diff --git a/drivers/reset/reset-simple.c b/drivers/reset/reset-simple.c
+index 79e94ecfe4f5..fd851ec7fc26 100644
+--- a/drivers/reset/reset-simple.c
++++ b/drivers/reset/reset-simple.c
+@@ -128,6 +128,11 @@ static const struct reset_simple_devdata reset_simple_socfpga = {
+ 	.status_active_low = true,
+ };
+ 
++static const struct reset_simple_devdata reset_simple_mt2824 = {
++	.reg_offset = 0x0c,
++	.nr_resets = 32,
++};
 +
-+		if (len) {
-+			dma_addr_t addr = dma_unmap_addr(tx_buf, dma_addr0);
-+
-+			if (tx_buf->flags & MTK_TX_FLAGS_SINGLE0)
-+				dma_unmap_single(eth->dma_dev, addr, len,
-+						 DMA_TO_DEVICE);
-+			else
-+				dma_unmap_page(eth->dma_dev, addr, len,
-+					       DMA_TO_DEVICE);
- 		}
- 
- 		if (dma_unmap_len(tx_buf, dma_len1)) {
-@@ -1597,7 +1603,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	const struct mtk_soc_data *soc = eth->soc;
--	struct mtk_tx_dma *itxd, *txd;
-+	struct mtk_tx_dma *itxd, *txd, *last_mapped;
- 	struct mtk_tx_dma *itxd_pdma, *txd_pdma;
- 	struct mtk_tx_buf *itx_buf, *tx_buf;
- 	int i, n_desc = 1;
-@@ -1626,6 +1632,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		     k++);
- 
- 	/* TX SG offload */
-+	last_mapped = itxd;
- 	txd = itxd;
- 	txd_pdma = qdma_to_pdma(ring, txd);
- 
-@@ -1638,7 +1645,7 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 			bool new_desc = true;
- 
- 			if (MTK_HAS_CAPS(soc->caps, MTK_QDMA) ||
--			    (i & 0x1)) {
-+			    !(k & 0x1)) {
- 				txd = mtk_qdma_phys_to_virt(ring, txd->txd2);
- 				txd_pdma = qdma_to_pdma(ring, txd);
- 				if (txd == ring->last_free)
-@@ -1673,12 +1680,19 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 
- 			setup_tx_buf(eth, tx_buf, txd_pdma, txd_info.addr,
- 				     txd_info.size, k++);
-+			last_mapped = txd;
- 
- 			frag_size -= txd_info.size;
- 			offset += txd_info.size;
- 		}
- 	}
- 
-+	/* PDMA completes descriptors individually. Keep the skb until all
-+	 * of its mapped fragments have been consumed.
-+	 */
-+	if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
-+		itx_buf = mtk_desc_to_tx_buf(ring, txd, soc->tx.desc_size);
-+
- 	/* store skb to cleanup */
- 	itx_buf->type = MTK_TYPE_SKB;
- 	itx_buf->data = skb;
-@@ -1725,9 +1739,11 @@ static int mtk_tx_map(struct sk_buff *skb, struct net_device *dev,
- 		if (!MTK_HAS_CAPS(soc->caps, MTK_QDMA))
- 			itxd_pdma->txd2 = TX_DMA_DESP2_DEF;
- 
-+		if (itxd == last_mapped)
-+			break;
- 		itxd = mtk_qdma_phys_to_virt(ring, itxd->txd2);
- 		itxd_pdma = qdma_to_pdma(ring, itxd);
--	} while (itxd != txd);
-+	} while (true);
- 
- 	return -ENOMEM;
- }
+ static const struct reset_simple_devdata reset_simple_active_low = {
+ 	.active_low = true,
+ 	.status_active_low = true,
+@@ -148,6 +153,8 @@ static const struct of_device_id reset_simple_dt_ids[] = {
+ 		.data = &reset_simple_active_low },
+ 	{ .compatible = "brcm,bcm4908-misc-pcie-reset",
+ 		.data = &reset_simple_active_low },
++	{ .compatible = "metanoia,mt2824-reset",
++		.data = &reset_simple_mt2824 },
+ 	{ .compatible = "snps,dw-high-reset" },
+ 	{ .compatible = "snps,dw-low-reset",
+ 		.data = &reset_simple_active_low },
 
 -- 
-2.53.0
-
+2.56.1
 
