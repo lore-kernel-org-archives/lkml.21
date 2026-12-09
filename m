@@ -1,45 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803133;
-	b=35elsFT03yUe0GRWORdi5XFyPa82c+1LgRX+qBBvd/DYdc9ruMPCn8bT77KON0xM/XVc
-	 az2JSmElCd230P6NkQoyC6b2pjVlrBqi9mfz7v5GJ3i7UBSLLCpNAmlBMzTubL2FC2tQ5
-	 aygFHz0Ggd8LQQOK7/PbM/4qG/FJUjcylA5aQEjTZny2CZrouR5025FBgJkt2wZktFdOq
-	 wEOPc1/MMrVjdXocFkILnC95dq/XznPaLnkxFJs5Xc/KZWVc20DoftqpW4Q9HahVFc5Et
-	 19uaB7rSDtRR0Zn1R7+3pIGjZGHzHTXILSeSPGCuMiqJKGtZYACijPPtDWXsvLWaiQA==
+	t=1796803146;
+	b=oQyS9H4AAdvJEM4oCv8GdRGfsIys6ydfsI5g5t0uxf37EhQKeS+MwiieD+RAoNu9eoXE
+	 7UyiCCqnlbAC/IIMqe9sTShUMKEY1/VSzNVl1POJwpKHlCRwzO7ocfIiKKaTdaFeLGsO8
+	 goiysj9eXpjZMDKWpw503POVsI2aAP9H17qj2Vsu1ytdtog9kNGWC2gwFSCquyhrfEx/C
+	 /fowHCenR5RcrKhDChNesYXhPKjeJyC8fX6BkR+935Yj3iaEPlaL6exELPZznYGX9tNpq
+	 b9fc2+r00iHRMjhE/IlCaVmPXxl2mlZZ/ZtRxlQ32xDiXpPYrgEEyP8D27LL5/UM7hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803133;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=AakPu4gW9NI5e9lbtmUrg7pQrJ0hcloLNDQfrSza3AM=;
-	b=dQV/8qfxDAjybWUUVvLPaS0eGLrQnq/1Z0+bV+ByCQ/1cUJnqqrJ7/o+3dS9XTLNY7qZ
-	 tgQ1e8nyMIkSQMfVIE3V9Wt8ytmcIvPl3+SpNPUkZAmE624fk1e34sXFapsU2PxakTq30
-	 SdSFFzEIgncvdDTXwAkESFtxB2QZdTKjTHz7NxNjaS6UddYRJIHSf2eJEoe2irc7d/UN6
-	 lxCxn5cb/SWNZ2/Kgzke2yhjLaHYiQnpCADpczVKrtUKr0lBzKL3XpxtT2lMkQAN2saOl
-	 wsPfNmtaVyOQXTMpCNJ4fNngzSHLCHQeDntcBOmK5HevMsVyvbqDyUxqAEgI7oMUkbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803146;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=I+WitbiQhLnipCkgAX1/Ur7+NNRGIJMfCuzu33RMkI8=;
+	b=c2lFqOWg2Z+ScTRBNn2Zao6LBdctaHM4HYYistn6gzEVTl6aZhBjDhKoQqIKFtTB7CXQ
+	 Pl5y2S8v4jXQ6RD7ZNaJq/ecNGI7nM4oNwgODP6tGfSfa+p8iTaDXHuO99a7Mpiu9bUSb
+	 uG7NaanGlheSPKNqQrHOlr1n3GzWtrVUaYimdPw2TcStANcbwDP0YZeiPLJFqEK0fOmwt
+	 yD85S6GRmYce9k2U54vOaPWIkq5w0cVuk41X6gJTPrqp4cZHNmsO+Sv2PUJaZDxUDvKc/
+	 4JBVnMy/gPKp4G/DAuwFkOERDUnBw1WvXZXY55giKV4Qs2M2XwvTMs6AUkTMPhFXb+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJpgqnAU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D039F606A31D;
-	Wed,  9 Dec 2026 07:58:53 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=r++D3dqv;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 460DD606A31D;
+	Wed,  9 Dec 2026 07:59:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 460DD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJpgqnAU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86A561F0092B;
-	Wed,  9 Dec 2026 07:58:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796803133;
-	bh=AakPu4gW9NI5e9lbtmUrg7pQrJ0hcloLNDQfrSza3AM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=FJpgqnAUOtxupEXfw8JGfJT8KT63Sdyebh7qt2Qv7Vwxu1rNOdRytG3JyB4DO4sK2
-	 3etVBVgwu/ly2OLVLLDM28XnJr426Vit0IGwVm7ji8Tc9UODFhZKZFG6uOIj4f4xiv
-	 XshcdXaOsl0/GRuAEwUhHa2UdxvYKnSraHvaysd2OdQJDQHD2oP4SbukzGrbj9Bvpf
-	 RwtyWFmO/JXr5zES4FOFXIoKKAagNee9OTSNzMh/d261IGxxN+GJoOdepdcbA0ZjBC
-	 wV2cFIs+rnX1w8ffLZcY5g3S+HjwsdWmZzeWjHGflSja0zyfW/BFUJV6l49JhSWlnt
-	 d6K7DBnxL3bkA==
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=r++D3dqv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=r++D3dqvtETfPG4WtvEbZsMPjcoSgS+Ia49mSqBQ0UDmNKEXRatxyIlCxwVVtJ5Bk/15u7zcetDUT
+	 0Fh9hXUGOrpeRQdZmgjMJVm92F1Dm38nSHpWg9w5q7hiK3XdeSl077Z/T87WUr8/kISev3cHCE0cl2
+	 5bJO14NJKRENSQb8=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b190a3f66f-6fa5e;
+	Wed, 09 Dec 2026 15:58:55 +0800 (CST)
+X-RM-TRANSID:2ee86b190a3f66f-6fa5e
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b190a2fe0a-4df5d;
+	Wed, 09 Dec 2026 15:58:55 +0800 (CST)
+X-RM-TRANSID:2ee96b190a2fe0a-4df5d
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>
+Cc: Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Yunjian Wang <wangyunjian@huawei.com>,
+	Zhao Gongyi <zhaogongyi@bytedance.com>,
+	kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
+Date: Tue,  8 Dec 2026 23:58:38 -0800
+Message-ID: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,79 +80,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] w1: therm: restore kstrtoint() parsing in alarms_store
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Andrey Misiurov <amisiurov@cloudlinux.com>
-Cc: krzk@kernel.org, thorsten.blum@linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261208034905.894692-1-andrey.misyrov@gmail.com>
-References: <20261208034905.894692-1-andrey.misyrov@gmail.com>
-Date: Wed, 09 Dec 2026 08:58:47 +0100
-Message-Id: <179680312794.44902.17804080284175643619.b4-review@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-> Commit 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in
-> alarms_store") fixed the overflow by dropping the strcpy() copy, but
-> it also replaced kstrtoint() with simple_strtoll() on the sysfs
-> buffer. That changed which input is accepted:
-> 
-> - a leading '+' is rejected: "+25 30" and "25 +30" no longer work;
-> - a bare '-' is taken as 0: "25 -" sets the alarms to "0 25";
-> - junk after the second value is ignored: "25 30abc" sets "25 30";
-> - a huge value wraps: "18446744073709551615 30" sets "-1 30".
-> 
-> alarms_store() returns the full count on a parse error, so the write
-> reports success and only the kernel log shows that nothing changed:
-> 
->   # cd /sys/bus/w1/devices/28-665544332211
->   # echo "10 20" > alarms
->   # echo "+25 30" > alarms
->   # cat alarms
->   10 20
->   w1_slave_driver 28-665544332211: alarms_store: error parsing args -22
-> 
-> Copy the buffer with kmemdup_nul(), which leaves room for the NUL
-> terminator, and parse it with strsep() and kstrtoint() as before.
-> 
-> Fixes: 761fcf46a1bd ("w1: therm: Fix off-by-one buffer overflow in alarms_store")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
-> ---
-> Found while reviewing a backport of 761fcf46a1bd.
-> 
-> Tested on 6.12 with a small 1-Wire bus master module that emulates
-> a DS18B20. Before the patch "+25 30" fails with -EINVAL and
-> "25 30abc" is accepted as "25 30". After it "+25 30" sets "25 30",
-> "25 30abc" fails with -EINVAL, and "25 30" and "-55 125" work as
-> before.
-> 
->  drivers/w1/slaves/w1_therm.c | 25 +++++++++----------------
->  1 file changed, 9 insertions(+), 16 deletions(-)
->
-> diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-> index 02acf84ffec5..75a02c138603 100644
-> --- a/drivers/w1/slaves/w1_therm.c
-> +++ b/drivers/w1/slaves/w1_therm.c
-> @@ -1835,17 +1835,15 @@ static ssize_t alarms_store(struct device *device,
->  	struct w1_slave *sl = dev_to_w1_slave(device);
->  	struct therm_info info;
->  	u8 new_config_register[3];	/* array of data to be written */
-> -	long long temp;
-> -	int ret = 0;
-> +	int temp, ret;
->  	s8 tl, th;	/* 1 byte per value + temp ring order */
-> -	const char *p = buf;
-> -	char *endp;
-> +	char *args __free(kfree) = kmemdup_nul(buf, size, GFP_KERNEL);
-> +	char *p = args;
+With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
+A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
+e.g. one with a bad virtio-net header, is then retried forever and the
+TX queue stalls, while on the sendmsg() path tun rejects the same packet
+and vhost drops it.
 
-Don't store cleanup memory under other variables. This does not make
-code easier to read.
+Drop it in the batch path too. -ENOMEM still falls back to the single
+packet path.
 
-Best regards,
-Krzysztof
+Found by code review. Tested with a bad packet followed by a good one on
+/dev/vhost-net: the queue stalled before, both packets complete after.
 
+Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
+Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+---
+v2:
+- Drop patch 1, the oversized frame is now rejected in tun [1].
+- Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
+  vhost_tx_batch() call before the drop (Sashiko).
+
+v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
+[1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
+
+The issue was found with the help of an AI coding assistant.
+
+ drivers/vhost/net.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
+index 4b325e771645..438a0ef11a75 100644
+--- a/drivers/vhost/net.c
++++ b/drivers/vhost/net.c
+@@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
+ 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
+ 			if (!err) {
+ 				goto done;
+-			} else if (unlikely(err != -ENOSPC)) {
+-				vhost_tx_batch(net, nvq, sock, &msg);
+-				vhost_discard_vq_desc(vq, 1, ndesc);
+-				vhost_net_enable_vq(net, vq);
+-				break;
++			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
++				/* Bad packet: drop it, as sendmsg() would. */
++				pr_debug("Fail to build XDP buff: err %d\n", err);
++				goto done;
+ 			}
+ 
+ 			if (nvq->batched_xdp) {
+
+base-commit: d7125270506fc835861b11c289d2202fea9fc777
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+2.43.0
+
+
+
