@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809385;
-	b=ze+WWgJIHlQrEAvikVOQRkwo3YHDTzCgQGDlikTuZvMN08Y4Ny1TXzryjO85xpJFteq3
-	 O5CKb9uLd/HDDxRYNNPygCot+jPkVDYuwNms1fuuXO5eDW+9khMd1ToPFItledUSTT0hX
-	 Nu5QsgjF57VZlkbQ241IdaSAqwVQfCV13aWRhHZeyefE01EX4RHa6+QB92wDhrfcrtSbs
-	 b2ACrzoSxqVmNIgP2zbCa+j/M3hhi7Mdpf6Bcjy9JwLg17/eB1wxmSj75TeylwuKHNdYo
-	 xfesUz49S8t1bp9vkjoXPAuext9tE/0GbgRgweN9g24vW1iQKqwGm+ZXo/QvkU7qTBA==
+	t=1796809397;
+	b=ydVN+Na61i2aKDJvJl96pNqLS3h4bo6HZMwvBVM192R+kVWdYdnq2rKD0BqrcxDh/K6y
+	 MrXJCIjUFoD5FKUbigKhyotmaQGHCFP9VY4AXEHkRtdaqVKaQsObnCk6clELhh1rppAAJ
+	 U7CmyIyNxJj34cv1UlBwOvgh+ncYYRMu/0RB02MntQOEzBLnPZYnYFDM+xNAt71FbqNG8
+	 sjraHaqTwRluulchUj1z7N/qlo1M2K6yz6pEl7JfKOPxXAEMcwxVIH6NtVXzMv32VIETT
+	 urLS86T8VrLqSOspe5kXfIMPwt80SudNYAgKAFauiiv0juebmTaDFUt6g4qXSw6QM6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809385;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
-	b=SwBtMA0BY63q/F4jthGBtfgUZHuK7qxgbO81I2Xm9wcL6m/PICAFgEnAIy2bQ9NoLqBY
-	 O+3t+pSis/BIOlzNFHWKkEsHnCNaV6jxzBh24I1eeVmzzqUGYBphUQ69pwCXORfyDGZZQ
-	 TXnXhV/HRSpO1JzeRk4NUrnadS9VYksJ8EOzcOrNenWAnCTO6PNCtlQVEFT1DlMbDVgtZ
-	 q9RJ4L3RiRKsrhKDfkSSQOYC0gw5Ja8BGO6u2Cq3L7x/wmbp/p02GHXY6trZiP0bERNib
-	 wQOD7bdUAq8M7L8a/vGdtsl7g2pcmKGe2OkOagnoAk30P0xKNud25tc7O3pPyRPtyRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809397;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=oSsYXEoevlgvX9Z24zkiI7WL4Pg/y2Q2Uev86skZ1/0=;
+	b=j9xePFFQ2lC/M4yfuexaD0DvQKA9LBNfqZypANqsPmUrhmVZwRF6lDHvPJu3fF0P7pDK
+	 nk4QMfeamBa2iheJdd0eRglnfS/lXxjYOi1aMWSk+PFmcVLDJuxgd4MzXkgjTMwzWif4y
+	 bzIe0ueNYnQqB9wncZRJLwfGBsOiaM4ZXt3aRGWX6HCBEIFFY3NamBMYW9NCIkloRKaP0
+	 vxe1BZe80TYtmDgMjhO1x8SBLcf33KKsYcmPdghNs5trV3oGA1njiY1xsrqVfePBrydo/
+	 JSIJnHVkwcVCcothKmUhw+Cf2YxSifLecTXawXgaH04IwC0gZ2UYnainXY+SPbQYyUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vNTThSLI;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4DkF3hY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774DA606A32F;
-	Wed,  9 Dec 2026 09:43:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774DA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3BA6606A32D;
+	Wed,  9 Dec 2026 09:43:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vNTThSLI
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796809380; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
-	b=vNTThSLIUJaj64YP+rKTW1YsY+h7PYh73zroGaKJlkhAlQS502uLJjsSHeYD/3/u47K+5QNvozIbborMx1xI3YdHifyydOPYT0YnBs3ophc7jZJidPZk0zWqHzeqC8jhuWQUYEUxemixM2qSE91tUMJarbRP+EJwenLcrrpqIrA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGtMf9G_1796809376;
-Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGtMf9G_1796809376 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 17:42:59 +0800
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-To: david@kernel.org,
-	hughd@google.com,
-	ziy@nvidia.com
-Cc: liam@infradead.org,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	ljs@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	linux-mm@kvack.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the kernel command line
-Date: Wed,  9 Dec 2026 17:42:41 +0800
-Message-ID: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4DkF3hY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDCED1F0092B;
+	Wed,  9 Dec 2026 09:43:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796809397;
+	bh=oSsYXEoevlgvX9Z24zkiI7WL4Pg/y2Q2Uev86skZ1/0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j4DkF3hYCACApJpq9wsMBHwmYlh7hpTasTQf3PRUuHAslULqlGALblEOb8a9oXRa+
+	 uzNED9BxROnLSSVhJ37afLdSLnSBA+sv78X9t7TcVJZAWwGn59IT595aWcDLdagaTz
+	 RAsBvLw+vVspsxcGRaURAioM9k7PPwLpOX2l2Q+DX9omf7VDUWYMd3oR6Y4ovDuKoj
+	 Fs2Y3jwZoem3CqYejuqJnbdbmt4atG/XZlaS3HkzPY+RJsUTS3pYX13Nb0K5/aSD9R
+	 FZIodFuR3p4OyJMZ/9o2hbr34u46DXtoJ4aAglO2IrKyh3H7+aM5AvvZCarwzereI7
+	 waxcTTViHEouQ==
+Date: Wed, 9 Dec 2026 10:43:10 +0100
+From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+Subject: Re: [PATCH RFC v2 0/9] ACPI: ARM64: Implement IRQ mapping probe
+ deferral for static table devices
+Message-ID: <axkirgQ_938Y48Kv@red-moon>
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <axMETGgCJy3ivXda@ashevche-desk.local>
+ <CAJZ5v0ich6wdKr1+JjSLCXO9a5=tofSMbJwDyut+j4BiKBsosg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,96 +72,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0ich6wdKr1+JjSLCXO9a5=tofSMbJwDyut+j4BiKBsosg@mail.gmail.com>
 
-Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
-options are testing-only configurations and shouldn't be exposed via the
-shmem kernel command line. Instead, they can only be configured through
-the top-level 'shmem_enabled' interface now.
+On Fri, Dec 04, 2026 at 07:33:52PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Fri, Dec 4, 2026 at 7:20 PM Andy Shevchenko
+> <andriy.shevchenko@linux.intel.com> wrote:
+> >
+> > On Mon, Nov 30, 2026 at 09:54:32AM +0100, Lorenzo Pieralisi wrote:
+> > > On ACPI ARM64 some platform devices (ie SMMUs, MPAM, MMIO MEM timer) are
+> > > created when the respective static ACPI table (GTDT, IORT, MPAM) entries
+> > > are parsed and the platform device resources, inclusive of their
+> > > IRQ number are stashed in the platform device resources to be used by
+> > > device drivers at probe time to retrieve the resource values.
+> > >
+> > > For IRQs, this works well as long as interrupt controller drivers
+> > > managing IRQs for those devices are probed before the code creating
+> > > the  IRQ mapping out of static table GSI numbers is run, in that the
+> > > interrupt controller drivers create the IRQ domain that allow the actual
+> > > IRQ mappings.
+> > >
+> > > So far, that's always been the case on ACPI ARM64 systems given that
+> > > IRQs were routed to the GICv<5 interrupt controllers (wired and MSI)
+> > > and those controllers drivers probe earlier than any code creating
+> > > GSI mappings out of static ACPI table entries.
+> > >
+> > > With the advent of GICv5 - wired IRQs (former GICv3 SPIs) can be routed
+> > > to a GICv5 IWB; the IWB is modelled as a device and its IRQ domain
+> > > is created when the IWB driver probes - that might be later than
+> > > the device drivers for platform devices created out of static ACPI tables
+> > > probe, resulting in failures to map the IRQs because the IRQ domain is not
+> > > registered yet so the IRQ mapping cannot be resolved.
+> > >
+> > > This RFC series aims at solving this issue and should be used as
+> > > a starting point to build a solution and hopefully get some feedback.
+> > >
+> > > PATCH 4 is a fixlet, I included with the series since I noticed
+> > > while updating the arch MEM MMIO timer driver.
+> > >
+> > > Herein below, some technical details behind the patchset decisions
+> > > and questions to be addressed.
+> > >
+> > > ================
+> > > Misc design info
+> > > ================
+> > >
+> > > The main idea behind the patchset relies in augmenting the ACPI
+> > > static fwnode with a structure backing to stash GSI number,
+> > > trigger and polarity (and possibly its "name") so that the device drivers
+> > > can retrieve their values in a uniform manner when the device drivers
+> > > probe, the same way it is done on OF.
+> > >
+> > > I converted IORT table platform devices to provide an example of
+> > > what it looks like and check whether that's the right direction of travel.
+> > >
+> > > A question I have about this approach is that resources for a given
+> > > device are stored in separate data, struct resource for MMIO address
+> > > space and ACPI static fwnode for GSI data.
+> > >
+> > > I decided to handle the arch MMIO timer conversion differently as
+> > > a point solution. Converting the arch MMIO timer to ACPI static fwnodes
+> > > would require creating an ACPI static fwnode per-frame and would
+> > > complicate things for not much. Instead, I just stash the GSI
+> > > number and properties in static data per frame (that exists already,
+> > > struct arch_timer_mem_frame) at GTDT parse time that can be
+> > > used by the driver later to map the GSI when the MMIO timer driver
+> > > probes.
+> > >
+> > > acpi_register_gsi() was augmented to return -EPROBE_DEFER to handle
+> > > a missing IRQ domain and therefore enabling probe deferral.
+> > >
+> > > The fwnode API was augmented as well so that device drivers can actually
+> > > retrieve IRQ numbers using standard platform device APIs:
+> > >
+> > > platform_get_irq*()
+> > >
+> > > when the fwnode itself is an ACPI static fwnode value.
+> > >
+> > > I tested this on a GICv5 FVP model by re-routing MMIO timer and SMMUv3
+> > > IRQs to an IWB and checking that IRQ mappings and probe deferral work.
+> > >
+> > > Feedback more than welcome.
+> >
+> > It doesn't look awful in my opinion. But claiming them ACPI static nodes seems
+> > too premature. These are for IRQ so far, perhaps name them accordingly?
+> 
+> I agree.
+> 
+> Making it clear that this is IRQ-specific would help and there are
+> some details to iron out, but overall it doesn't look horrible to me.
 
-So drop these debug options from the shmem kernel command line and update
-the documentation to make this clear.
+ACPI static fwnodes are already in the kernel representing static ACPI table
+firmware objects, though they don't have a structure backing them yet but just
+ops differentiating them; this set is introducing IRQ ops to add storage
+for GSIs. It is IRQ specific in that it is adding IRQ specific infrastructure
+for static fwnodes, not sure what I can do differently to make it more
+IRQ-specific, rename static fwnodes to IRQ fwnodes ? It would not be
+necessarily correct either IMO.
 
-[1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
-Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
----
-Note that this patch was split from a previous patchset [1], and renames
-the parameter per Barry's suggestion.
+Further thoughts ?
 
-[1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
----
- Documentation/admin-guide/mm/transhuge.rst |  4 ++--
- mm/shmem.c                                 | 12 ++++++------
- 2 files changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
-index b187d618452f..0a8265d1cb55 100644
---- a/Documentation/admin-guide/mm/transhuge.rst
-+++ b/Documentation/admin-guide/mm/transhuge.rst
-@@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
- Similarly to ``transparent_hugepage``, you can control the hugepage
- allocation policy for the internal shmem mount by using the kernel parameter
- ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
--seven valid policies for shmem (``always``, ``within_size``, ``advise``,
--``never``, ``deny``, and ``force``).
-+four valid policies for shmem (``always``, ``within_size``, ``advise``,
-+``never``).
- 
- Similarly to ``transparent_hugepage_shmem``, you can control the default
- hugepage allocation policy for the tmpfs mount by using the kernel parameter
-diff --git a/mm/shmem.c b/mm/shmem.c
-index b40ab9dd3671..a233b18ab38d 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
- 	}
- }
- 
--static int shmem_parse_huge(const char *str)
-+static int shmem_parse_huge(const char *str, bool allow_deny_force)
- {
- 	int huge;
- 
-@@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
- 		huge = SHMEM_HUGE_WITHIN_SIZE;
- 	else if (!strcmp(str, "advise"))
- 		huge = SHMEM_HUGE_ADVISE;
--	else if (!strcmp(str, "deny"))
-+	else if (!strcmp(str, "deny") && allow_deny_force)
- 		huge = SHMEM_HUGE_DENY;
--	else if (!strcmp(str, "force"))
-+	else if (!strcmp(str, "force") && allow_deny_force)
- 		huge = SHMEM_HUGE_FORCE;
- 	else
- 		return -EINVAL;
-@@ -5920,7 +5920,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
- 	if (count && tmp[count - 1] == '\n')
- 		tmp[count - 1] = '\0';
- 
--	huge = shmem_parse_huge(tmp);
-+	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
- 	if (huge == -EINVAL)
- 		return huge;
- 
-@@ -6047,7 +6047,7 @@ static int __init setup_transparent_hugepage_shmem(char *str)
- {
- 	int huge;
- 
--	huge = shmem_parse_huge(str);
-+	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
- 	if (huge == -EINVAL) {
- 		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
- 		return huge;
-@@ -6062,7 +6062,7 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
- {
- 	int huge;
- 
--	huge = shmem_parse_huge(str);
-+	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
- 	if (huge < 0) {
- 		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
- 		return huge;
--- 
-2.47.3
-
+Thanks,
+Lorenzo
