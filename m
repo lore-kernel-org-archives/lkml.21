@@ -1,110 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791400;
-	b=pdtqOWVqlKoFbENY51LAQjbUHzebV7xOzmZvv92VUPILP5yuMApF976K8Cy/aRMxYXk2
-	 s+ZxoI2f+U9syJRKKA6sui4JtEy3ONX1/nubALU9/TqN2N8RDtRBMNNlNJHnj/ruouM0t
-	 7m8kUkDv1cuby37NvQmsgO1V/3oXBDymzksKidKFoy1i/CH2oAF1F1Ebk3JNg6BSUa04c
-	 oW2njy2fVaCiYZcsGjPBoa9/IsFGdR0wwd/6nTFnW3lzMRQx1o1xIfXhU2vyKsdqIDtHt
-	 zoNjJm9PI8wuZAdrfqmY/rGgR533Z1lc+gvgFwnp8B8EKOG3HeQg9KtO4NnCuFMoA/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791400;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KFGMPRzaXcpp13gdtqtHRDVxE0L32aHaGJFETEltVxo=;
-	b=40zpBa8NDNUkV7wA7Pm+8vYAzu4/TZav7nE4iIG82SMqkQug7na+i21kXTV8IMWIq9n3
-	 lUWbZr0fuPlKszkEHZGgeFASKKTt0atc2wLCluGpjBs1QNiupSwFn+TYHQNj+9902dgHr
-	 qP/NAHTaZiRqTvy+Hd7vzdxNN6RdBDM0ISDyb/3IQFsHSW8/AzIxLz7QVmC275PGrFOXO
-	 tTEWEDa/4qAv1U0VtzH5uTZIZjLNsdIW7mEfIiYJBomZibGWWMOHNduUwqDLfmaJKr20M
-	 /XhoHcvnHL9hHo4+NIuFKFN1pG2oYph9cg1DyXnI4jdbOuIrzQuDkp6w29R0/ly1Qfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XbXoYQtq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=frKBzl1m;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796791445;
+	b=H2AcqBkeOF1xyJ9CSb2fC4+Z72hpWWqp7xhqkctp4QfQ4rl/FprDoVcH+Y6DvoWy0nwI
+	 VSbtQbRZ5FeK5g2FWCdMvHwzYwvI39iK7Xw7IOcSxwqGnQ5IXctX1X6wg0aHeh7bsGDYJ
+	 GIdlBBTm+TC8IbZXBvxOjijeoiamS4zmgHMPi/EowUBH3jeCwW9f10aJh26s7VpsItg76
+	 SXSBLD+rAx6e87+NOL+rf1BvLO7rXUkRl92L0ijc4ir3V2Qz36lCjq6T2t6MNn3+qDESV
+	 D8BTyNznHkpNgPfAq8Y8bwJj2MI1VcErxZKHxBPjO2gvZ79vQEd2BhGn89SyhyJuXZg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791445;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Egr6gvMVg2TMFb+PDLoJEGFDIsJVN08RBHCRqeJJ8Ho=;
+	b=suQIpiBEDWILOluYjNWtXuRTHnz+jMeFf1ibJ8oppN0zSfSJTjQwzY0fbFQ6xRDijnFu
+	 mx7mJ+UpiMj0d11GClhXWOnOHM3IKLNItEny8NyHTNqrcSxt9xBCNrPqi6GBZ4vTWbYEU
+	 YvnVdXaSStKfXdDPMl5NgF1lQrFR+n/UnJxuc/ZZxhfqyVXvzAoQ4G72qFgN6U/01SejK
+	 BdcI91VeH4kZJCsoeOLEZFJx2NEiC22IAqLh6sGcN9GdM9bVBhowAH/PQmRWwx9qVJtFB
+	 woC0Mb2CD73yfm+0k8Ue0+VMdPgo+jRWMHKOpfVKLPDuIcOMUHbXLegNuXnDKixdW8A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yu2k56JG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4376606A333
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4376606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0AF606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:44:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED0AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XbXoYQtq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=frKBzl1m
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B91xN0h1092349
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 04:43:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KFGMPRzaXcpp13gdtqtHRDVxE0L32aHaGJFETEltVxo=; b=XbXoYQtq4n/ZnIY/
-	VngfaaZ3gqXGcLwR00l4ln7/d0kXWuarIirGtuYzQTli4xZb2DGQ7mkPahDdFjSq
-	Q5rz1FgSiUTxnrK54FyFIDoCTf1yKY4syWoVHmX5EiG6TUqJObZj2QMVYQyKC3Lq
-	sWJIUFaeYYoEy2FLexzAboeSQnzT8h0IZIvd+vqA7HKXmT+W6uSWp2NXz5dr6k6C
-	MlBxTyMEpVNT2qiRNREgaKadIOw5Bl+LyFFWnN5Ie+qilR5ImhNROe7VDnBgxN+s
-	UzbwoEsZRRJ9uEzwr+AcNNou9T/xAbLeRbRAod7JwZ+QZoG96QFFl8pmlfnz2aX/
-	bEp05g==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtcgght-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:43:18 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8bb1a7b0e52so347195b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:43:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yu2k56JG
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso5154545e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:44:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796791443; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VigY2gF40xqvrlHUkQuuG+lePc94jTQ/kozTBYiUmjKds6ID7wWHxwuDW500czlVms
+         PED/ebd45WN7QkpkGajSx28LeTMGthRaSM6OcvNNQXljow4LDsDKE+f4P21Sxd29dqe2
+         j1tbbqcUpvxJXbyUdKTedpY+OzZRkLXNZpTJ/fdfLJDXwirGk3P4L7np67tKtp/fV7fE
+         +TlhtJnn5odj9gzBGlblAhFuc9N6hF0/KdYX/zVcdYYjUrG9j9w7QZXXUD79XyYxoKlt
+         2PRPvvQo3fvBaCX8IhHmgTR49JA8rLKVJlutxiw9uNanJ3459/TAAaQG7yOYHhZAlRY7
+         7lQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Egr6gvMVg2TMFb+PDLoJEGFDIsJVN08RBHCRqeJJ8Ho=;
+        fh=UPqXYs4dKxvwW+3Ow2kdO3nD0uQo5ngmIaK6nsdQFa8=;
+        b=nW5zqm2xsmqXu7rAEZ2bzqDiA2T1v5BBpJynq8R3d3TCxS7HqUkokqBgSRFVRCSnnv
+         g5J3MXbXxYrtbiBRzzulkrk20SEBZ5lJCJpkQZsFkPG/cNO+B8vUTielHhVZNz99yT1X
+         XIOJn+IOLfQV2gJD66nbAdE3ZLVrTtzLeT4BRszZpdHDmJSbsB2xXV/GkcD6XySsp8AO
+         Q7GA4dWS/DgkeLDMdICQ5qPO9NVcC5I9+jindJJplI/H9PPLfrP+HIf+uiZcEZZLuIVO
+         x6vLAS4igf470sQS6sX3ZfyzS4rAgaEVP2KefSHmcXrz1COTQ1tTg5ikC3wW2O2o5oiu
+         h3CA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796791398; x=1797396198; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KFGMPRzaXcpp13gdtqtHRDVxE0L32aHaGJFETEltVxo=;
-        b=frKBzl1mr8+P8N96eBKtfQOLCCrBa3td9xV5Pk2IpFQgb6WSTYtiZF7LiJ0WBl1qk2
-         vh9+eZ3CySo9aphxyRPoY9TTmlezcKMDSHyVz6l2AOxeWHBzD5iiuBMdlCfxjSMopbtd
-         U+0xItWuzjpqVucjeHgHfItAaOL2BfhGy+Z9MF084WIYrSpzF6eiwODYBU3nIze/5OVh
-         dfKN7e8PvoSFUrW67nM92WQeEcloE2M7FOB5/M4wRFR0rhpEhJfp2t5kTyrJMjlJsL0K
-         WKnrCLp9+otYmAutFxS+R7ui2csl5UzSU5w8wC6EPBL9jOMYmJFQVg/XUHgDyT62uaNa
-         afNA==
+        d=gmail.com; s=20260707; t=1796791443; x=1797396243; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Egr6gvMVg2TMFb+PDLoJEGFDIsJVN08RBHCRqeJJ8Ho=;
+        b=yu2k56JGhf14ILfYY8fnZpucNFBIpAJOV98W3rKUcMDxjyHHuygtiyfuuIzBvmlL9e
+         hQiWtt/ZnW8Wv/vY02u4NRLcwsR+zHusfIvJOEvUIs5vsnYb+Bi1vc70OzYmgYzX86IB
+         AHFqO94jKM5MoQ44YLuDj+gz36Mo7hGMuxLf0l4NQrC7AYBfiOOk4bcGI/qB3PFHl7aj
+         U7a9Fq96kNKd7Iu9DMd6viHGSIz8h9kGW8alRCQMFSrwP9Vz9IOJVKSJxa+WoRbjgfxn
+         mZPvX1yyvduayBPihezhVrgyvhd+0O9tqnBRxme7miRNqGwqvNjHzo0n4JfgDImcXklt
+         cCHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791398; x=1797396198;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KFGMPRzaXcpp13gdtqtHRDVxE0L32aHaGJFETEltVxo=;
-        b=loH0A7XpumttvN5zpAPbvISPl7bbjmPLOPCpvTNAMYbNECNn8XK1Xgi34XVvO3621G
-         9EUu19/RPr+F6k0sWd5XifdkfnuX3OFrQGwbOtbebdgfDsmwMvkJ/8EE+1A6ncG6+XEU
-         wUIpbMfKcG/93x9FWxRqn3jkNovJ3AMyaVtjyh+HEofmnueddScwPCz0jH1r4IRVxigQ
-         GBO4W5CsIrpNnpZJhSFWA7j7/u96c2Xdj+h83daOoUd+psvU2NOZ2cEKc8WiOxtbgqN4
-         OLvnTGR2svYqnbok6zQgqN/nMylmhGlg8U26oZOo21K7q5W+wGRs/Qx1a2ltXlpNeOu2
-         RfTA==
-X-Gm-Message-State: AB4q+uGiS1AJF1Vgmx4lDBWxeaPp48fOmjwJPnf7xCGVo5l4SvQJOhuH
-	g1CIfJ3hcZjP8e3OG08EK1jt4XjWSJBYlEoh88gT7Jck+1FU5QKzuMTrbNitKEvmyLTIHhFPOR3
-	mUciDta+qW7UY90fsVa0b+OZbPX9tdlwcYVJck5CfK899g2iyuWeXY1HZGj+JDxBhIhc=
-X-Gm-Gg: AZFdTZfuSMteknkvX5Z2NYjCF5HQLpRYnr5uuHOrOx82N90zCAnfC7Li0dbPwtLr0/W
-	4ACzVfR/+xun4U0tSwjgYjz9g9Q1MRbmXMdfLBKBCoy+yRVa7QPNR7Oq1Jc8/TcgbhEl5MaAybj
-	PdL+UQG/eXqEQf+mZEyBwa2I+yV7OEw6+dkQUAFAJvTrZ54ZcESQ9rXjlQ5D5JIVz1pxC/IK1Yb
-	y5OS0thkW0k9N6sQs0tL/lFDkSGRkzXdA6kw/GcJf7wIYiWRr+g+m/x+82P7T8DBj22M7ZsCBjN
-	/yGqe2/0jWdR1bhqPThtqHYeb8A87t6/CTiH0Txpj9G45bJqlsDX6opZnU7/tK8iqehdGpG5VYP
-	nbEQ+qCi7CEZcggpYiP5fGY8h5Xd5Uddm063RyC4HshJXYGBs0SjYyjJ6QN6gOp4ZHiL7x86st5
-	mgDyA=
-X-Received: by 2002:a17:90b:4c4b:b0:3b4:a797:4dbc with SMTP id 98e67ed59e1d1-3b86f6db0e1mr1984694a91.32.1796791397536;
-        Tue, 08 Dec 2026 20:43:17 -0800 (PST)
-X-Received: by 2002:a17:90b:4c4b:b0:3b4:a797:4dbc with SMTP id 98e67ed59e1d1-3b86f6db0e1mr1984677a91.32.1796791397055;
-        Tue, 08 Dec 2026 20:43:17 -0800 (PST)
-Received: from [10.218.9.97] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0c9fesm222542a91.4.2026.12.08.20.43.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 20:43:16 -0800 (PST)
-Message-ID: <10557d9a-d36f-4b65-a41a-3a8485fcd9d9@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 10:13:08 +0530
+        d=1e100.net; s=20260707; t=1796791443; x=1797396243;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Egr6gvMVg2TMFb+PDLoJEGFDIsJVN08RBHCRqeJJ8Ho=;
+        b=sGZqng3VRaRxxz4omCIq6GQzK1DtvVAYtwJF6JA3yLCBrt2pI/H8RK8V6x5SaHcYWP
+         roAo6RegHhC5aelbnDt67gCoyGe6LYSEtEVt+QR6mfmeRxZDRmPstBCgfg3gFIKwIoRR
+         tpvEs7p7NxlDiqqzxZJ9FdjPDgiEdPNVHjVHEml6EfC0E4WezSiiWQPIDM+uY31OAs4+
+         5Q22VaDaCz+cMlOm15L7+RdJI1tHYSkCCHPvFWSG2PGZXYfdgmPLpS4hZYVjRAuVKM6p
+         bs1zIv1q/7wGaHcH9+zlq4oWavhW2EM9DZ4GyFnIfeuNYJMngtBh+tibzPnWDcS0HNXO
+         Sbfg==
+X-Forwarded-Encrypted: i=1; AL+hErFXMmyp2I8HnvodjhTNLecgzNHV+hlEQOfkOr8WVq/34DTZqhGE5LyJhCl9ixKjtaMgmvceCfvkk0kFUzc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9xCIsXUyYQTL9FGmOvyLKi09tj+gMn5atgvTGeQQ1Ad/UWlNBh
+	czxlQHG90huY2PGF4w1SNdPdjjgjc6FoZ7G6KSoayKLdC9AYTTOUw8DziW+4EO632akM68BrAs9
+	khDwcsCKDqy0GOUzTbMI6LVCjIsNiQ8Y=
+X-Gm-Gg: AZFdTZecm40w8ZveEID1oaxKgUJZGgZDWlfrwOzz0otIHFMm1wjJqSBDu5sJAPo3GFo
+	URqO8hgxTqJqzFebgPB9zR2HRMTUlnpUmnGxlelsG3O+boKuUxS+ZbJzPJEp480mvSVe6JRVoEI
+	ClPpmnqsPBJljPy6X2JBKhSAExWUi1pdczgxGLyykJzizV1u0s79jMdD6sB8Eunj1sEpx6rRGC5
+	fNvklvX9QUT93c8LKIQDLCaBpDDu8VFSQjK58VznrWpQxNSQuBRKty7UCzqC+2LPs5RJ7zXNzf7
+	YU8nS4Vtf5A7XBFmND2EPKKkQqjsX+t18O6Px3uMHPdZ6q4+Ar6KiOuWV94xJd+HEUqRVSVaJTc
+	V1qssZfkWaEm3K2HuogPkzYYBgHDgl36XV9XDsn59/r8SIGqSPODJ/w0XvsfRsYqpT4pGQh7+Fs
+	1pjgiiqb6yWJYR98Y=
+X-Received: by 2002:a05:600c:6744:b0:4bb:6118:4c9a with SMTP id
+ 5b1f17b1804b1-4bc0ed519eemr30445855e9.30.1796791443173; Tue, 08 Dec 2026
+ 20:44:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,73 +105,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/10] i2c: qcom-geni: Clear dma_buf pointer after
- releasing DMA buffer
-To: Lee Jones <lee@kernel.org>,
-        Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
-        Andi Shyti <andi.shyti@kernel.org>,
-        Sumit Semwal <sumit.semwal@linaro.org>,
-        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
-        Philipp Stanner <phasta@kernel.org>,
-        Roja Rani Yarubandi <rojay@codeaurora.org>,
-        Akash Asthana <akashast@codeaurora.org>,
-        Wolfram Sang <wsa+renesas@sang-engineering.com>,
-        linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linaro-mm-sig@lists.linaro.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261203183214.1939736-1-lee@kernel.org>
- <20261203183214.1939736-3-lee@kernel.org>
-Content-Language: en-US
-From: Mukesh Savaliya <mukesh.savaliya@oss.qualcomm.com>
-In-Reply-To: <20261203183214.1939736-3-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: KTLTAabDRDc9jDwsw2IWXWc2r9S6U-O-
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxNSBTYWx0ZWRfX0U+/zTTBbjYo
- 0Y1L+VQOQr5kTcB6o7/iuuwIKNg46nkXKkyq9b+rAFboiiOlwuRjiU1fgwlz/UJBFmiMAOr+lB8
- BJnGV8Cia4GbVzaFvVWN4lZ2C9TSKNM=
-X-Proofpoint-GUID: KTLTAabDRDc9jDwsw2IWXWc2r9S6U-O-
-X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b18dc66 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=VCuK1kI2h2WpsOX7V50A:9
- a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10 a=zc0IvFSfCIW2DFIPzwfm:22
- a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxNSBTYWx0ZWRfXyxbOYfgTPh8Q
- ZaHd5HpfQgH1TMMoAA1ixM8W6V1QePFvrQQDqrDGnXs/wUJifX4YnOOQ8HcR5ETv6vEaksuWGaH
- dvNl3pFLscAwUWFNh4l99f9C8Aps5BxajTTvMRmKQis2nibg27aErSqPNnN8tK+lI3667kdc0Lk
- mAOdT5IsF5Xu7wMBz0/dD11EzsMMjURlHvNetCCUVo7mGpbtyn/kcz+36pmEBr1Bi+1abYXh/5t
- IsxyObHpLCRqKVmz7XL+5ZE3fx92jhH/zGXJll2yZnFIFYHk6bRoMDYyLwM2p0veaR3Arm7Ei4z
- wPyTcOdBtYUMk793ENngmTNg/b6eN96xLSMSLVpNICq6kfBPX6B6Bq8Rx3d4jDKdKzrM4yCaiBj
- GkNNwxI/tgnLf5hXZJWR6mteKv5eFNySeGmz/aKRoNKBJHkkFLE6FUMw4VW755CgSisXHNbajqH
- QcY55a726zKIQUG9quw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
- malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090015
+References: <20261207-smc-mr-v2-1-84586876eece@gmail.com> <axdfpWyD42Yokxxp@linux.alibaba.com>
+In-Reply-To: <axdfpWyD42Yokxxp@linux.alibaba.com>
+From: Wong Steve <shyckless@gmail.com>
+Date: Wed, 9 Dec 2026 12:43:50 +0800
+X-Gm-Features: Aa3M54rJ0HG_CG6zAYwr_lSPPLe76CF2_u3LpZSAl3rFWPDynfU-2znJaB_XUk4
+Message-ID: <CA+X8SdhL3kjYtv0DBva8rhdp7qS5D-f4mVxg8n8BHHfgqoG==w@mail.gmail.com>
+Subject: Re: [PATCH net v2] net/smc: deregister the MR when SG mapping fails
+To: dust.li@linux.alibaba.com
+Cc: alibuda@linux.alibaba.com, sidraya@linux.ibm.com, mjambigi@linux.ibm.com, 
+	pabeni@redhat.com, linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, 
+	kuba@kernel.org, vulab@iscas.ac.cn, willemb@google.com, horms@kernel.org, 
+	edumazet@kernel.org, netdev@vger.kernel.org, guwen@linux.alibaba.com, 
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Tue, Dec 08, 2026, Dust Li wrote:
+  > I took another look at this. Since SMC requires full mapping rather
+  > than partial mapping, I think smc_ib_map_mr_sg() should clean up /
+  > unmap on partial success, similar to smc_ib_buf_map_sg() [1].
 
+  Thanks for looking again. ib_map_mr_sg() has no unmap counterpart, so
+  a partial MR mapping leaves nothing behind by itself. The resource that
+  leaks is the MR from ib_alloc_mr() in smc_ib_get_memory_region().
 
-On 12/4/2026 12:01 AM, Lee Jones wrote:
-> geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
-> gi2c->dma_buf without setting it back to NULL.  If a subsequent
-> transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
-> gi2c->dma_buf retains the stale pointer from the previous transfer,
-> causing the cleanup helper to unprepare and free the buffer a second
-> time.
-> 
-> Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
-> 
-> Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
-> Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
-Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+  How about this for v3: smc_ib_map_mr_sg() checks for a full mapping
+  itself and returns 0 or -EINVAL, like smc_ib_buf_map_sg() after
+  Mahanta's patch, and smc_ib_get_memory_region() deregisters the MR it
+  allocated when that fails. Would that work for you?
+
+  Thanks,
+  Suyuan
+
+Dust Li <dust.li@linux.alibaba.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=888=E6=
+=97=A5=E5=91=A8=E4=BA=8C 09:38=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On 2026-12-07 15:35:27, Suyuan Wang via B4 Relay wrote:
+> >From: Wentao Liang <vulab@iscas.ac.cn>
+> >
+> >When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
+> >smc_ib_get_memory_region() returns -EINVAL with the memory region
+> >still allocated and its pointer left in buf_slot->mr[link_idx].
+> >The caller only undoes the DMA mapping and frees the SG table, and
+> >because buf_desc->is_map_ib[] is set only after this function
+> >succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
+> >MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
+> >
+> >The stale pointer is also harmful: a retry takes the "already done"
+> >shortcut and treats a memory region that was never mapped as valid.
+> >
+> >Deregister the memory region and clear the slot before returning.
+> >
+> >Found by code inspection. It has not been seen triggered.
+> >
+> >Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
+> >Cc: stable@vger.kernel.org
+> >Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+> >Reviewed-by: Dust Li <dust.li@linux.alibaba.com>
+> >Reviewed-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+> >Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> >---
+> >v2 is Wentao's patch from November, resent with the review comments
+> >addressed, since no new version came:
+> >- Add the "net" tree to the subject prefix (Mahanta).
+> >- Drop the malformed Assisted-by line (Dust, Mahanta).
+> >- Say how the issue was found (netdev bot).
+> >- Add the Reviewed-by tags given on v1.
+> >
+> >I found the same leak independently and checked the fix. Compile
+> >tested on x86_64 (W=3D1, no new warnings).
+> >
+> >v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.=
+ac.cn/
+> >---
+> > net/smc/smc_ib.c | 5 ++++-
+> > 1 file changed, 4 insertions(+), 1 deletion(-)
+> >
+> >diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
+> >index daaa8a72da90..fa21d269196e 100644
+> >--- a/net/smc/smc_ib.c
+> >+++ b/net/smc/smc_ib.c
+> >@@ -735,8 +735,11 @@ int smc_ib_get_memory_region(struct ib_pd *pd, int =
+access_flags,
+> >       }
+> >
+> >       if (smc_ib_map_mr_sg(buf_slot, link_idx) !=3D
+> >-                           buf_slot->sgt[link_idx].orig_nents)
+> >+                           buf_slot->sgt[link_idx].orig_nents) {
+> >+              smc_ib_put_memory_region(buf_slot->mr[link_idx]);
+> >+              buf_slot->mr[link_idx] =3D NULL;
+>
+> I took another look at this. Since SMC requires full mapping rather
+> than partial mapping, I think smc_ib_map_mr_sg() should clean up /
+> unmap on partial success, similar to smc_ib_buf_map_sg() [1].
+>
+> [1] https://lore.kernel.org/netdev/20261204055639.228261-1-mjambigi@linux=
+.ibm.com
+>
+> Best regards,
+> Dust
+>
