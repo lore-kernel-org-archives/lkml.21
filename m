@@ -1,71 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804784;
-	b=IZjw7rcVKEhTnuOdTDoA6N92P/Xb98VVoK2Jgzo4o1jphheZ3h8ebCKl2H39Mou35QLY
-	 AA9PtemvLfPaZG3UvjUSUdHb5TPur1pcdhS8YIeJPy6YXG3auogPaE0q8C7+pSaJa3lBV
-	 KkcUNiwV5WeZkhpTbdfezId4ycyD0nx6yk72BSgkFaMdAk04FJyQfb5tUqqK0iWsdgys8
-	 W6YuAPlxYnwNMTOCAg4KgxmH7w+FzlP2U2kDUrmfzLqMrnvn8iP4eUIgubKu+38w9t2w2
-	 9hzJ9IFyNWXtjrolWO23jG2BlPcA2mxDOLkBxPDGdaMPoBnY4Z57D4ZK7O2nqJSsjSg==
+	t=1796804820;
+	b=bX6bfwQLWBXIImVDZXzaynJ/COoI1lzFb4P+nbetDEgQbeh5rZPkFIwyD/vBsnp6uwsZ
+	 j3coT+OTjt3h5NGh8q274aHNMAGwrsFi+J6BtFoGnPnqDK9oMzuYlshCNGjwyUYTWJPOa
+	 M+AHrF3CdOvB7Hv2f32wsS9HJrp226AvjctjLm8XcLV+8EqHbX20BwEgyuRFk7ts6wDuk
+	 4IWuY8r3wDb8imzeS4oczQ2PJGPySTeQ7zoJsgd7BpQN2zyGul/N9vGtAmbuL6xAsSDNS
+	 +0cRquBT8BvBiguNQUFXs7FGuLrpVskB980vqqFk8Tiw0cm9JwPJrg+knvApLZz02sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804784;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=WYTt0z4zkjyhw6DfatBdBXRAAIUmQB50P0fFIDReaZQ=;
-	b=YD0xYvQARBlapBc9S6U4GdE0kv8K4ogXyDpqJJsOMFJmrFggCX8FkQPzjswgH93i8PEP
-	 Y//ngTrnTRQ0KvfyQDkRZIAG/5qylCk0PNjTvPedkEO6M4FkPg4vkWhOMxUUqTpMW58q+
-	 Lw+BQHxTatcLFU3MyFwGpXEBrbRFe5uQor96mU610v1mAlt9Hka4YsVq2HATEc8PKC6nu
-	 RDikCpu/gg9F5BFPwqyzjzfEO+jIviCNSlA3bwmBNXSNMXA6ulVfFrfh2nWmpzu6ctCsX
-	 MG77lxCNmG370q02l6qf7nTEPB5AM+fehAe3L6y1a8Kf6paiWrmI9Qa3zaYNdRDQP+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804820;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=P+SKKvwgfhA80y+3ChZSBAhSSJyLia7ERf+ojNqPFbE=;
+	b=U/4QfKoduQHEXtDL8U2ywiDFjUNvycisPRZEVNKeHIz1ldNZZGzd4GmZ2Gc3QwaMDGvG
+	 lxnny2zsCoJkahDkKDZL62F3ytpuZ30Yans5B59qbGrxAyJTQ8RrCNBZQpT0gbkb2ta+w
+	 SNOrrWM/blsP+C0zTH+7EqWiW5aAUYwpHQdnWCMqX+TrIjelma9fTg98vUeoVdcNo187d
+	 rGA8J5MkFSi884EZ+p87KWR1D1/zok9JCpDAO8GIOj7zfZ5fGDA4GJ55KltNfY7EzTtxb
+	 /PsI0JamFSoNQtnf/RLsQ2vxKy5MfiTn5xc9r+6qvw6YA5vCLQZMQFKrxTEfLxGgQIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SVmqwMic;
-	arc=none smtp.remote-ip=91.218.175.60
-Received: from mta0.migadu.com (out-60.mta0.migadu.com [91.218.175.60])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bFZE41T7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mWNoJ96l;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Vt8cBzWJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=T38gxEku;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C28606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:26:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C28606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8928F606A336;
+	Wed,  9 Dec 2026 08:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8928F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SVmqwMic
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qFLAjaolg4VL5wx/KN8SBkOa0tJmvzlfuMmylJtdZSE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796804780; v=1; x=1797409580;
- b=SVmqwMicpuOQgUA35EXe5yxocd+i+E1bTVo17XQWtJVnpuO5s4SINNn3WEMpaX9t64P8rwKa
- 1Q7IXxA7zVPOPaNGtx+zWtRHkT+JpDsWTH2Bsg04hG99H21o9PnW7gzzN9y28eNG1GgJcZV0b6N
- M/Pt6ggsJCS4oZdUl4jfpGrE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 61a39626df70cb40;
-	Wed, 09 Dec 2026 08:26:20 +0000
-X-Mizu-Trace-ID: 61a39626df70cb40
-X-Migadu-Flow: FLOW_OUT
-From: Fuad Tabba <fuad.tabba@linux.dev>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Fuad Tabba <tabba@google.com>
-Subject: [PATCH] KVM: arm64: Retry a long-term pin of a protected guest page on -ENOMEM
-Date: Wed,  9 Dec 2026 08:26:12 +0000
-Message-ID: <20261209082612.248647-1-fuad.tabba@linux.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bFZE41T7;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=mWNoJ96l;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Vt8cBzWJ;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=T38gxEku
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 78A922283D;
+	Wed,  9 Dec 2026 08:26:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796804817; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P+SKKvwgfhA80y+3ChZSBAhSSJyLia7ERf+ojNqPFbE=;
+	b=bFZE41T7axxWwarqH9GUjESqXflM9C12w7D1F2D16CwAfQV0T/ykHtBf6pOfRbsRB/37r6
+	RqKcqqUeR6GHZtuhHgiKWOeKUiWuvPS1gDBezA9MmPj9FaWw1h35XTNjvGTAtT2/ZxOEyI
+	tPn+fUSGIdsmIqmZ6QDR3Gp+h+jxS1c=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796804817;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P+SKKvwgfhA80y+3ChZSBAhSSJyLia7ERf+ojNqPFbE=;
+	b=mWNoJ96lxbAuZVr/xGLnMN2kzXkEA1jkIV1gwntk23O/lfr+BQEiRqnTWu8qhRqHvGy8t/
+	CivgEWZg5tDni9Dw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Vt8cBzWJ;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=T38gxEku
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796804816; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P+SKKvwgfhA80y+3ChZSBAhSSJyLia7ERf+ojNqPFbE=;
+	b=Vt8cBzWJlk21o4Aoe9NEZrVTaDKYnYYQMu56IHbZmaph6L7w4MUmc+dEciqYU4uiTL/v1c
+	r3CT9G+Y/itgIDBGxIw7l/70QrPaAdanlDxUbBXDyHMRjHWmx8TGVNvPwFVFpAO7xrlJSt
+	GoBqQDVQ63I+hbRrile7LEkZVdoZeI4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796804816;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=P+SKKvwgfhA80y+3ChZSBAhSSJyLia7ERf+ojNqPFbE=;
+	b=T38gxEkuNWNI5uzKPuHZyq7tLEg6ZO4ATsqyh4AKEhL7jzlloFDgrCV0rHfjXPkKFnaN4A
+	zrY9uisCg2b5AoCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 184EB134AB;
+	Wed,  9 Dec 2026 08:26:56 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id KH7uN88QGWvDDwAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 08:26:56 +0000
+Date: Wed, 09 Dec 2026 09:26:55 +0100
+Message-ID: <87o6auc10w.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Takashi Iwai <tiwai@suse.com>,	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	=?ISO-8859-1?Q?C=E1ssio?= Gabriel <cassiogabrielcontato@gmail.com>,
+	=?ISO-8859-1?Q?=22Uwe_Kleine-K=F6nig_=28The_Capable_Hub=29=22?=
+ <u.kleine-koenig@baylibre.com>,	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: pcxhr: allocate the common RMH before requesting the IRQ
+In-Reply-To: <70D0E990-42F5-4B5D-A35E-A5BFF5FDAA7A@stu.pku.edu.cn>
+References: <70D0E990-42F5-4B5D-A35E-A5BFF5FDAA7A@stu.pku.edu.cn>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,69 +114,95 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: 78A922283D
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.com,perex.cz,vger.kernel.org,seu.edu.cn,gmail.com,baylibre.com];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,pku.edu.cn:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Score: -12.51
 
-KVM resolves a protected VM's stage-2 fault by taking a long-term pin
-on the page and donating it to the guest. For a page in CMA or
-ZONE_MOVABLE, GUP pins it, finds that it has to migrate the folio, and
-drops the pin to do so. However, if another vCPU's pin_user_pages()
-holds its pin on the same folio, the migration fails and
-pin_user_pages() returns -ENOMEM to the vCPU that was migrating it.
-That vCPU's KVM_RUN then fails.
+On Tue, 08 Dec 2026 13:17:42 +0100,
+Yuanfu Xie wrote:
+> 
+> pcxhr_probe() requests the interrupt handlers before it allocates the
+> common RMH buffer the threaded handler works on:
+> request_threaded_irq(pci->irq, pcxhr_interrupt, pcxhr_threaded_irq,
+> IRQF_SHARED, ...) is at sound/pci/pcxhr/pcxhr.c:1545 and mgr->prmh =
+> kmalloc(..., GFP_KERNEL) at :1558 (master 292ac9b693fa). mgr comes from
+> kzalloc() (:1494), so the handlers run with mgr->prmh == NULL until the
+> allocation at :1558 completes.
+> 
+> On a shared interrupt line the handlers can run as soon as
+> request_threaded_irq() has registered them: pcxhr_interrupt()
+> (sound/pci/pcxhr/pcxhr_core.c:1211) wakes the threaded half on an event,
+> pcxhr_threaded_irq() (:1260) calls pcxhr_msg_thread() (:1324), which
+> takes prmh = mgr->prmh (:1030) and, when the event bits include
+> FREQ_CHANGE or TIME_CODE, calls pcxhr_init_rmh(prmh, CMD_TEST_IT)
+> (:1045).  pcxhr_init_rmh() writes rmh->cmd[0] at :721, a write at NULL +
+> 8.
+> 
+> Trace from a v7.3 KASAN test kernel with an unmodified snd_pcxhr module,
+> bound to the guest's e1000 PCI device with driver_override. A test
+> module held the probe thread for 3 s right after request_threaded_irq()
+> with a kretprobe and called the two handlers from a kernel thread in
+> that window, as a device on the shared interrupt line would:
+> 
+>  BUG: KASAN: null-ptr-deref in pcxhr_threaded_irq+0x546/0x650 [snd_pcxhr]
+>  Write of size 4 at addr 0000000000000008 by task pcxhr_trig/85
+>  CPU: 1 UID: 0 PID: 85 Comm: pcxhr_trig Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>  Call Trace:
+>   <TASK>
+>   pcxhr_threaded_irq+0x546/0x650 [snd_pcxhr]
+>   worker_fn+0x18d/0x1f0 [pcxhr_trig]
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000008
+>  Oops: Oops: 0002 [#1] SMP KASAN NOPTI
+> 
+> 0x8 is the offset of cmd[0] in struct pcxhr_rmh.  On a kernel without
+> KASAN the same write faults and the IRQ thread is killed by the Oops.
+> 
+> Allocate the common RMH before request_threaded_irq(), so that the
+> handlers always find mgr->prmh set.  The failure path stays correct: a
+> failed kmalloc() runs pcxhr_free(), whose free_irq() is skipped because
+> mgr->irq still holds the -1 stored at sound/pci/pcxhr/pcxhr.c:1536 and
+> whose kfree() is safe on NULL.
+> 
+> Fixes: e12229b4d2b7 ("[ALSA] Add PCXHR driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Rather than return to the guest to take the fault again, which would
-repeat for as long as something else holds a reference to the page,
-retry the call once under the mmap write lock. Other vCPUs make the call
-under the mmap read lock, so they are kept out of pin_user_pages()
-during the retry. A second -ENOMEM fails KVM_RUN as before.
+Applied to for-next branch.  Thanks.
 
-Fixes: ea03466e806fe ("KVM: arm64: Handle aborts from protected VMs")
-Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
----
 
-Notes:
-    Reproduced on v7.4-rc3 with QEMU, by having two vCPUs of a protected
-    VM touch the same CMA page. With a 10ms sleep at the start of
-    migrate_longterm_unpinnable_folios() it fails in every run, and
-    with this patch it passes. Lockdep is quiet when every pin is made
-    under the mmap write lock.
-    
-    GUP returns -ENOMEM whenever a migration fails, even when a retry
-    would succeed, which Will pointed out [1].
-    
-    The retry could instead take a new per-VM rw_semaphore for write,
-    which the first call takes for read. That wouldn't block the other
-    users of the mm.
-    
-    [1] https://lore.kernel.org/all/aMAR1A1CidQrIFEW@willie-the-truck/
-
- arch/arm64/kvm/mmu.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db73..7d59cb2f42a11 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1871,6 +1871,16 @@ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
- 	ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
- 	mmap_read_unlock(mm);
- 
-+	if (ret == -ENOMEM) {
-+		/*
-+		 * GUP can't migrate a folio for a long-term pin while another
-+		 * vCPU is in pin_user_pages() on it, so keep the others out.
-+		 */
-+		mmap_write_lock(mm);
-+		ret = pin_user_pages(s2fd->hva, 1, flags, &s2vi.page);
-+		mmap_write_unlock(mm);
-+	}
-+
- 	if (ret == -EHWPOISON) {
- 		kvm_send_hwpoison_signal(s2fd->hva, PAGE_SHIFT);
- 		ret = 0;
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.47.3
-
+Takashi
