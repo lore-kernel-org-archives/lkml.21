@@ -1,76 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858927;
-	b=WdG3Jm/SlhX7xyaHWGGE8XCgHtiGThHAI0+yfyQ81Sjo5t9EqsYn2sJPo58QO64SDACg
-	 CAQOzS4gu6WuLPlJkUH9Q1139VnHh3XDeqo/JKhRxwobC6GwDzxauKYj8H+XWGdeFVqQD
-	 f7b9H6R1Kz5/AhKCfB/Lrl2ad9oxoqNx6ZCkSm9RJyPfwbAPFyo3HHINbbGlJMGwXDhYP
-	 cu3bEQQK3yyROjyiucHy+F/iNu2BpQIzIwLAoQxd82HPIHKaGukeYT1M86y/cMLcIlbJb
-	 2ZnuWhGl8fhkWwtBGKP7+NdrOVmgDZ+CJEBSozHU5d90OpOjKZlfSkbgCgrkHC+7rDw==
+	t=1796859163;
+	b=JPfuARSW+GSkw68f6lV0xg/7ASvEdGDRDGgDkQXBuRntWL5lCed7Ihvcp561gNarKqc5
+	 o03s1uZNoBlBfbzlZs4Rqa63Yq7wMy4nOUO2fub8/O1GC4i1gvkWmLDU4W1F5voymnvSS
+	 FyszmJfmBbPG2sDr31AuDFx728Iyu4rqcI+Ak23QDk9/KkyGRPtvCYgjIZOAdtpXwzr3K
+	 IJ1cnRmThvfpCGeUEQpY+7YhG7sTFu62bSzDp4whvQuKvkGprueP0aeH1DQ+JuU/dcyjw
+	 qJHzT9kx64RaezW9wXTa3Ba9IRJLmwyhgPIG7M8CcMQ8JxjVOXq9Tiol5dYjXldx0qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859163;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MuZn343Ofxtaf1cL5gFD+fAt9AZl7QVRu63AXv0Lkmk=;
-	b=wYwpxaUndjqhDEc2st3S9dKyoceZ+Fc/kObPDFSj/x7/ire2soNnEMcqHaIsU0nmf1t5
-	 DeZlUlGFCdXFf+DOzMLe2csg0rMMTbkZzWaw06smCX+MnbNVULFQfvB8kOs0N54P58lOH
-	 KWvrdNmumPMrdPW/djmC04V1+r3pxUYFFgIg3nJcMT85Vtks6XFGxNqD0HH00FYWPSbX7
-	 TPvwKkbGZJSZgZQDSi7jyfuwihUKBCCYd3uyycovuRcHGwyt/fgOOBTGw56cOVrfCf3LR
-	 h5mQzFRHV8BvaY/Gd8jHTx7BwaMC/k8wgL4mGPZWOV5FucjbouaAduf+C1nG96Hx0Yw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9MK9ZCM+4nEI1fQTt1T8x95L7kfgCrjJInaMGob7cKc=;
+	b=NcE7cJt0qrqyEf5tgd2jQxyJwvefLM8RqnghvjElOnR9WJ1Uxnm7Zf4slbHYD1MSMeQm
+	 e1UKTJ1aje0sOy78OWrHyQWL3yFcalZBSoI+W+ROSeIA8Bo9TIeG1TubbxzgJHWcubTYU
+	 r2gFs63YIzKlXTeMxHQFkmd+Ud8dS0daq9C53P+bx8ABUFIZloT87ZhbMxAHcSpFeEZVZ
+	 peuXh3ySfiYdPIFXX2eECFNABa3WBUI02xanfbalSFkYAdgl2y4TF8vwqdf2d9a1r0M6u
+	 PXg8g5X7TRnMt5LS9aKJExWUTiAOyWQVF9qDBOtzjZosU1+hnqC1SiAk6dnVICURhvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5wljixm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUmS2Iq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEA3606A31A;
-	Wed,  9 Dec 2026 23:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6707606A31A;
+	Wed,  9 Dec 2026 23:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5wljixm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D4C1F0092B;
-	Wed,  9 Dec 2026 23:28:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUmS2Iq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB0BD1F0092B;
+	Wed,  9 Dec 2026 23:32:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796858927;
-	bh=MuZn343Ofxtaf1cL5gFD+fAt9AZl7QVRu63AXv0Lkmk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=S5wljixmG7sruGC7Ux/QRvXWw29NwwbcQifp1MHb45Ig52MJ2ayhwBhSbSpFdp6jW
-	 1qIlAfxMF+rFrmKDmPJQecHQYaLSlxOkyIm39OxW2YColL4RT5dwc2KsjVN4vR+S/V
-	 t/cLlNLqgjfJkLku7RkHdAB1Dud5T9zW6pqsW/tnK/a7W4PKpRWPEuTXLaVRdrapSI
-	 YPlicF6YhpzCzkFovfbPpFH4nOCKrCFMz08eESV0uMkjXZxTo3F7gDInZfMYhXnhPj
-	 2Fze5W5Iq/FX/WPPBnfBhxGaZ12QKTKHrUiz44paYjgdqBxsBDa0i3PykJAkzavtkU
-	 hppSZS4sX2grA==
-Date: Wed, 9 Dec 2026 23:28:32 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Ahmed Tiba <ahmed.tiba@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
- <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
- <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
- Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
- <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
- <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
- Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
- Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
- Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
- <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
- linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
- linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
- linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
- pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
- David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
- Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
- sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 01/22] ACPI: APEI: GHES: wait for RCU readers before
- unmapping
-Message-ID: <20261209232832.2b13afe6@jic23-hlaptop>
-In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-1-157aac88560b@arm.com>
-References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
-	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-1-157aac88560b@arm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1796859163;
+	bh=9MK9ZCM+4nEI1fQTt1T8x95L7kfgCrjJInaMGob7cKc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GUmS2Iq5ZEr0T2dsAwDugsOPOQZt088Vy1BiNDj4pTlHP2sEQny6Tk3fALXflskta
+	 Z/5KKU220ioptY5504Mc4Fght7/H0gaQlWKguuFoFSDQafWAcb+gVVPDSlenP3GSJa
+	 NcFqQtxCrasdB9mo5xdEuCUhK418L9+weg7u8B+gtV/BU03j5wYJmhO93BPcGS1fIK
+	 6D454AGbX53VlMwmMfIFs+h6JVyRGvnb9E+uTaiZlWc7NlnlPxrlZzrDV1MNgAA1fG
+	 xptkYyjQHbSZycf8Yrp5x/kY12vEFC/zZaqFbIzTC/6qacDytrM8cIYaHOI55LyjNI
+	 Tqi8CoI4Pb77A==
+Date: Thu, 10 Dec 2026 00:32:40 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+Cc: Lee Jones <lee@kernel.org>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	Markus Haberlander <markus.haberlander@rosenberger.com>
+Subject: Re: [PATCH v9 00/11] Congatec Board Controller: Add storage devices
+ support
+Message-ID: <axnkqKsmb_ktFwGj@zenone.zhora.eu>
+References: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,64 +60,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-cgbc-i2c-storage-devices-support-v9-0-4fa27a0815d3@bootlin.com>
 
-On Thu, 03 Dec 2026 13:40:06 +0000
-Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+Hi Thomas,
 
-> ghes_has_active_errors() walks the SEA and NMI source lists under RCU
-> and reads the mapped error status register for each source. The
-> corresponding removal paths delete the source from the list, but unmap
-> the register before waiting for existing RCU readers.
+> Lee Jones (1):
+>       i2c: cgbc: Propagate hardware errors when polling read status
 > 
-> A reader that obtained the source before list_del_rcu() can therefore
-> dereference the mapping after it has been released. Keep the mapping
-> valid until synchronize_rcu() has drained those readers.
+> Markus Haberlander (1):
+>       i2c: cgbc: Fetch the status of a write transfer
 > 
-> Reported-by: sashiko-bot@kernel.org
-> Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
-> Fixes: f2edc1fb9c81 ("ACPI: APEI: GHES: Improve ghes_notify_nmi() status check")
-> Fixes: b73cf7eaa6ee ("ACPI: APEI: GHES: Improve ghes_notify_sea() status check")
-> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
-Looks like a correct fix to me.
+> Thomas Richard (congatec GmbH) (9):
+>       mfd: cgbc: Fix use of negative error code as valid session handle
+>       i2c: cgbc: Use real I2C bus names
+>       mfd: cgbc: Add I2C platform data
+>       i2c: cgbc: Use platform data to get bus ID and adapter name
+>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+>       i2c: cgbc: Add support for fixed frequency buses
+>       mfd: cgbc: Add virtual I2C bus support
+>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+>       i2c: cgbc: Register known I2C devices on the bus
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+as I didn't receive any decision, I took patch 2 and 11 in
+i2c-fixes. They will be sent for rc7.
 
-> ---
->  drivers/acpi/apei/ghes.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index 5d888c82efea..18dc77491277 100644
-> --- a/drivers/acpi/apei/ghes.c
-> +++ b/drivers/acpi/apei/ghes.c
-> @@ -1598,8 +1598,10 @@ static void ghes_sea_remove(struct ghes *ghes)
->  	mutex_lock(&ghes_list_mutex);
->  	list_del_rcu(&ghes->list);
->  	mutex_unlock(&ghes_list_mutex);
-> -	ghes_unmap_error_status(ghes);
-> +
-> +	/* Wait for RCU readers before unmapping the error status. */
->  	synchronize_rcu();
-> +	ghes_unmap_error_status(ghes);
->  }
->  #else /* CONFIG_ACPI_APEI_SEA */
->  static inline int ghes_sea_add(struct ghes *ghes) { return -EINVAL; }
-> @@ -1660,13 +1662,12 @@ static void ghes_nmi_remove(struct ghes *ghes)
->  		unregister_nmi_handler(NMI_LOCAL, "ghes");
->  	mutex_unlock(&ghes_list_mutex);
->  
-> -	ghes_unmap_error_status(ghes);
-> -
->  	/*
->  	 * To synchronize with NMI handler, ghes can only be
->  	 * freed after NMI handler finishes.
->  	 */
->  	synchronize_rcu();
-> +	ghes_unmap_error_status(ghes);
->  }
->  #else /* CONFIG_HAVE_ACPI_APEI_NMI */
->  static inline int ghes_nmi_add(struct ghes *ghes) { return -EINVAL; }
-> 
-
+Thanks,
+Andi
