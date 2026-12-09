@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818890;
-	b=wwf6nfRhH/5MK/AkeVWZyboWKCNfWa/W8GWTpEg58eBB46BcQNcbiRH1m5/3I6fV/iR9
-	 LOghmyvqsdg4fknFMSGId2smasN0WJ33b+NhK2SkFjKi4kxT04Bfh3Xbkk/B7WJphybCT
-	 4uPZdoJwYTVtPSuew/9iyeLZHgiSP2MVIOYYuIYac9+YcTPGH6g77WO8eAUD0pNptU3II
-	 qwYkIEbFJkvXMjOYu6lT4o8h80c6vERL3jnLGgD5dzmiA3VSI0AkqDk9fc5fwpQKyPPBm
-	 tgfuD5HpU92CaIZik89x0wO4H3I1rZKOnZXyNAyvUsFvrKXLQ5iOgb7STxVnxMCOoSw==
+	t=1796818948;
+	b=Juw/UaYNWhBBRaXRYxiSWLnmwkY0mQhHhQz0StW91FHPae7lebSKEVVS9yZM7cBtkLrR
+	 tIeGDcm89UR8Tj5jnISi5NbWwcxNclNgbVZHdgH1PHZVbd6RfgfWNHlFVkPh+tHAHZprU
+	 7EtVD2GwbX1pk61iaKXLiovHhnTASCXPorZXZXUA416QPkrftrt2SjDgMraUnx56PM6t4
+	 ao6McSH14WnNgimSp4Gr0sul+IxvBM5FcDBfUg6sEk7LywCgx8hwTq1wa0szpI1+3OwSG
+	 Ckqa3KrNzA+CGuGdimV0v+Nw+dD+CtoI8zYj2+IV9uC/ycxiOVQQuE8GQ+mfC3X8aRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818890;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=raMbUeLfTKaadzrc9wpbL/IDMydDCBKMT69TFKpKXbg=;
-	b=fuDNixnYKaOGqVGxzJ3CyLaZn4Ad3C0e5FViUDcIwkWb5qSsJjf+vQHi6Zeu6V50Qfbl
-	 2AnSO76AhTbAIa1d619KbGDrH92xFvhq0G1sq3GXAHGhSY8U6/zllJ86iYunQatX0yHVG
-	 /4LTjNOC/ws+vrDmGE/s4i63Pu1s/R+DvXta+3vP/k80zGyDhkhht/edSAt5/Ple84hKP
-	 K73PB9ETzOWSdwFdqB0biI+1BYR8y9ZUkQ3UnJlkB39nExhTf7fR5C9tkarzrOrGXF+vp
-	 8qLi0jZpPButGUW0wNjgHZWfstW4Zgrgq8IP85+UAuzgRVwGX66M14DdXmfuZ+haXQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818948;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Bd9Z9XynVjbT4NQMX2sdL1H57yqD4tfTrlLx5SPPfIU=;
+	b=KcgV4wHNp+pMIZM/51oRRh2kDuqtyB3UVfgpMTb+YXmtBzWa79DAcgbcBx4Cw2SKuEkw
+	 32r6InPj1zMnMPvLyRjeZEiEKWIKbzl5hIaswGCvsnaSksJ8zNs8rdousWXji9SrYkXyF
+	 ZUutz6j4MNqmhfbSq1dM2daQwukkjsgB+aMSyeBsYTgvxEk5xER7v7JTl/CjT/5dAA6RX
+	 K2SQVtpFeAWh9iBp7qFPpJjJOJyKzYbbsP1i8cgNGKR+VL2Vbo0JFMBC6u7ibMJ4IX4pV
+	 iBWew+zgs4My2jNRTay+YRZ7GjI9Dr0Tg5aQ5njab/U10I/vHLF80xsWMufRQZb0oVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DATX7ena;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6F4A3606A32D;
-	Wed,  9 Dec 2026 12:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4A3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVJacx65;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA304606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA304606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=DATX7ena
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 0F3BE1477;
-	Wed,  9 Dec 2026 04:21:27 -0800 (PST)
-Received: from [10.57.33.5] (unknown [10.57.33.5])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6A0C63F7B4;
-	Wed,  9 Dec 2026 04:21:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796818889; bh=wBic0qBP23tGKqRYbm11MjAAUUHKxo89JHbJnqwGWMs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=DATX7enazOgvFU4Hd2hDJ2jIlfUUK4AlotoEDUABt8QJuvXFHetv86EhyoVRjmHmI
-	 lqnukbHmwEgBO1C70pIrjZmScNasOzJUuidQ5eTjfk4SupvYQxEd+w5kr7C23D8oIy
-	 xWxBRKFlkOqSGT14m6LgUTrA6JrFMMARruXqx2GY=
-Message-ID: <18b7e6a5-00c3-4ebc-a336-4005ca8a227f@arm.com>
-Date: Wed, 9 Dec 2026 12:21:23 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gVJacx65
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94a7badcc59so89904985a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:22:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796818947; x=1797423747; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Bd9Z9XynVjbT4NQMX2sdL1H57yqD4tfTrlLx5SPPfIU=;
+        b=gVJacx659H0TxG3prY5ymCkzT628xn2QKMJILz8CkAKcdfl2vaYOVvcc3Yb3zRHa7I
+         XAr+uCh32onr67uIBNBzvIPHzivmCxWhZh9Ow+z8ec5DHONqce1+YHhwB4z2OTrKhPz9
+         n3MDR0DoZohls+WFgqPy5ue/uKmI9wGXJrZWwkU8ThBkG+gGbMe+xivbXg/dHRzEnRmQ
+         ZtpAbBXsuLdPunOF4Ur0euhtncxCbjutkF7MQX8VJ30vFqNAuIamQ08AV6OeeSYPVkrN
+         sv9lVPNQaS+F8ynjuWupJaQap20fxuMf1MMvll/IK/R1YjYoBccgJCoJtp1OSfjmdp3W
+         HLlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796818947; x=1797423747;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bd9Z9XynVjbT4NQMX2sdL1H57yqD4tfTrlLx5SPPfIU=;
+        b=qpbC+fIV9/7dkJ1e6DktvwGz5+RkfjGfY6l+yQUnpbkvhgtEytybiXQ+7gQEcfj1DY
+         i3Lr1t/Atew9+LpWOdYXtu/o2SNeaYRAfUVV/7g0jXS8UllCSabF9LUV1tuaKelgff7G
+         XIescXOOSae37hMwIJGboIanigKnUFDroVv7OqxFHJTr40n1ADNdKCl/W72cmKYxEUjI
+         Ws2jDWY21frVdgNn7bU1ZS7F9tMXzp/2z6OzKjxhg6AjXfKVUyMwsUQ6BT7ZEmsHRH2U
+         M8i9Lw1Gj8e64LRb0xPzuVt45v0EQegVBjOKZpEy4T+XaWL/dPOlgpcKaSZoSP2ulWRN
+         /YuQ==
+X-Forwarded-Encrypted: i=1; AL+hErG0+v7Hq4dwVf8stWUsvB3cl9bRC160HAXBsOF0dOgIHlBDhABDRXWvzNdTNnL2E9fUsumRjNYYvFISj/g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+oUrZ/2N88++N5UFakOufncNVH8ODEwsq04LWy000R1c/aQ1kg
+	m7B0Ur++J62ODijcieZygEW/F1+vJqQzl7O3CwT3xOK25yko9A6L/+UJ
+X-Gm-Gg: AZFdTZchMAmLl7x9HQjiCwlWOPKFdjUK4WaP/EsMVLr4ocjVi4KUPt0QafEy+QBPRqf
+	X0wS52d3Y8JIkfs950PCAVjNgryI9OUZqHfbqaEYiLGNpjsb8EJ0/bhQp19mpowb///jVHnVo5u
+	smDaFM4IE/dTgzR0h3kKiZwmmeZbWYURDRCAoU4irOk32nu2njuMq+5BAAk6K+E/RHXwSEC92sI
+	I3wUb5NHDNOL7ufjN2PUdBqq/HalFC7XJfruYhjzGxClxcTxDSDYc0eYrZA+uRLIVHEjNgI+oP1
+	gcMDOv26T8YxcKIApwbI1ZbOkkLKc1+fmYsqr71i/ow2XiUPm709bOAZf975zsCycYeLttW38cF
+	TCP8zfPr/YjFjfXwd8HrsTJ1NZX42p8DLKYXtRMO6SMSdczsg4Pi3yxTaLIATVpxdr8p7wv34WY
+	UNxScJo4hO9B6+f5xjU0QMExALY/uwP++zCx8eXm3GgQ5DRG7e/sinQ+mYwWGGtlxXn20W64OIi
+	CGSJZ/q8xvcGrgh0OaYj4whz6zFeACIFkyMg5Fw4eRnSFdWxhb97ffVz680h7PNqie+Ppd0C1be
+	OeyQkuLbVoMtcYOUZppf+nUpxK+6Fh3EI3HTRYDrgcrTuXlflRjYmC7emsfFuf8A8KUYG9PLqA5
+	bAz+ZHq5N9jp2b3FjANAgRyjstqRUzwGapps+P2TnK0sd3rzui1vw36KxPuNK4i+yCqba8/sWy7
+	CMjHLrLSeD37OMea7zTTQFAnuK+e28xQzqlVhwD8cTTHA0fC6mAPgKjGGIQacHxthjfQyW188u0
+	cPXDuYoyaAyhuD2mm6M6qzIAdarsm3E9wcs+vIIux+KCQ==
+X-Received: by 2002:a05:620a:3710:b0:93f:22f4:f0cb with SMTP id af79cd13be357-94ac2e846c9mr489287785a.43.1796818946530;
+        Wed, 09 Dec 2026 04:22:26 -0800 (PST)
+Received: from LRMS.tailf8556c.ts.net ([2600:4041:5046:1a00:75fe:a534:bbc2:8c07])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac4331d07sm166046285a.6.2026.12.09.04.22.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 04:22:26 -0800 (PST)
+From: Jesse Casco <jesse.casco@gmail.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com,
+	lumag@kernel.org
+Cc: abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/msm/dp: don't fall back to a link that can't carry the eDP mode
+Date: Wed,  9 Dec 2026 07:22:25 -0500
+Message-ID: <20261209122225.85723-1-jesse.casco@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <1fac09a5-6f30-480a-a988-930202ad5d17@oss.qualcomm.com>
+References: <20261115000021.78869-1-jesse.casco@gmail.com> <1fac09a5-6f30-480a-a988-930202ad5d17@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,283 +110,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 04/11] KVM: arm64: CCA: Add basic infrastructure for
- creating a realm
-To: Kohei Enju <enju.kohei@fujitsu.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-5-steven.price@arm.com>
- <axd1ixjHudReH9Pm@FCCLS0092175.localdomain>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <axd1ixjHudReH9Pm@FCCLS0092175.localdomain>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 08/12/2026 03:22, Kohei Enju wrote:
-> On 12/04 11:57, Steven Price wrote:
->> Introduce the skeleton functions for creating and destroying a realm.
->> The requested IPA size is checked against both the KVM and RMM limits.
->>
->> The actual work of constructing the realm will be added in future
->> patches.
->>
->> Signed-off-by: Steven Price <steven.price@arm.com>
->> Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
->>
->> ---
->> Changes since v4:
->> - Simplify RD teardown now that a created Realm always has an RD.
->>
->> Changes since v3:
->> - Use the preceding destruction dispatch instead of a temporary
->>   Realm-specific check in kvm_stage2_destroy().
->>
->> Changes since v2:
->> - Move ARM_RMM_RMI selection and rmi.o build registration here.
->>   Store the RD physical address from the outset and free SRO state
->>   on Realm teardown errors.
->>
->> Changes since v1:
->> - Cap the Realm IPA size at the smaller KVM and RMM limit, and record
->>   the selected IPA size when initializing Realm state.
->> ---
->>  arch/arm64/include/asm/kvm_rmi.h | 23 +++++++++++++
->>  arch/arm64/kvm/Kconfig           |  1 +
->>  arch/arm64/kvm/Makefile          |  2 +-
->>  arch/arm64/kvm/arm.c             |  9 +++++
->>  arch/arm64/kvm/mmu.c             |  7 +++-
->>  arch/arm64/kvm/rmi.c             | 58 ++++++++++++++++++++++++++++++++
->>  6 files changed, 98 insertions(+), 2 deletions(-)
->>  create mode 100644 arch/arm64/kvm/rmi.c
->>
->> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
->> index 67f16793b4d0..4ac1af622872 100644
->> --- a/arch/arm64/include/asm/kvm_rmi.h
->> +++ b/arch/arm64/include/asm/kvm_rmi.h
->> @@ -6,6 +6,9 @@
->>  #ifndef __ASM_KVM_RMI_H
->>  #define __ASM_KVM_RMI_H
->>  
->> +#include <linux/arm-smccc-rmi.h>
->> +#include <linux/kvm.h>
->> +
->>  /**
->>   * enum realm_state - State of a Realm
->>   *
->> @@ -50,10 +53,30 @@ enum realm_state {
->>  /**
->>   * struct realm - Additional per VM data for a Realm
->>   *
->> + * @rd_phys: Physical address of the RMM-managed Realm Descriptor (RD) granule
->> + * @sro: Preallocated SRO state context for Realm MMU operations
->>   * @state: The lifetime state machine for the realm
->> + * @ia_bits: Number of valid Input Address bits in the IPA
->> + * @start_level: Starting level of the Realm Translation Table
->>   */
->>  struct realm {
->> +	phys_addr_t rd_phys;
->> +	/*
->> +	 * Reused by RTT map/unmap SRO commands. Those commands are only
->> +	 * issued from Realm stage-2 map/unmap paths while kvm->mmu_lock is
->> +	 * held for write, including Realm fault handling where
->> +	 * kvm_fault_lock() takes the write side, so concurrent use is
->> +	 * serialized.
->> +	 */
->> +	struct rmi_sro_state *sro;
->>  	enum realm_state state;
->> +	unsigned int ia_bits;
->> +	int start_level;
->>  };
->>  
->> +u32 kvm_rmm_ipa_limit(void);
->> +
->> +int kvm_init_realm(struct kvm *kvm);
->> +void kvm_destroy_realm(struct kvm *kvm);
->> +
->>  #endif /* __ASM_KVM_RMI_H */
->> diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
->> index cecea0820e52..d067063a3686 100644
->> --- a/arch/arm64/kvm/Kconfig
->> +++ b/arch/arm64/kvm/Kconfig
->> @@ -34,6 +34,7 @@ menuconfig KVM
->>  	select GUEST_PERF_EVENTS if PERF_EVENTS
->>  	select KVM_GUEST_MEMFD
->>  	select KVM_GENERIC_PRE_FAULT_MEMORY
->> +	select ARM_RMM_RMI
->>  	help
->>  	  Support hosting virtualized guest machines.
->>  
->> diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
->> index 7aaeeb84e788..66a719ab5b6b 100644
->> --- a/arch/arm64/kvm/Makefile
->> +++ b/arch/arm64/kvm/Makefile
->> @@ -16,7 +16,7 @@ CFLAGS_handle_exit.o += -Wno-override-init
->>  kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
->>  	 inject_fault.o va_layout.o handle_exit.o config.o \
->>  	 guest.o debug.o reset.o sys_regs.o stacktrace.o \
->> -	 vgic-sys-reg-v3.o fpsimd.o pkvm.o \
->> +	 vgic-sys-reg-v3.o fpsimd.o pkvm.o rmi.o \
->>  	 arch_timer.o trng.o vmid.o emulate-nested.o nested.o at.o \
->>  	 vgic/vgic.o vgic/vgic-init.o \
->>  	 vgic/vgic-irqfd.o vgic/vgic-v2.o \
->> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
->> index d79e5451923d..7c22d9474a38 100644
->> --- a/arch/arm64/kvm/arm.c
->> +++ b/arch/arm64/kvm/arm.c
->> @@ -300,6 +300,13 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
->>  
->>  	bitmap_zero(kvm->arch.vcpu_features, KVM_VCPU_MAX_FEATURES);
->>  
->> +	/* Initialise the realm bits after the generic bits are enabled */
->> +	if (kvm_vm_is_realm(kvm)) {
->> +		ret = kvm_init_realm(kvm);
->> +		if (ret)
->> +			goto err_uninit_mmu;
->> +	}
->> +
->>  	return 0;
->>  
->>  err_uninit_mmu:
->> @@ -364,6 +371,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
->>  
->>  	kvm_destroy_nested(kvm);
->>  	kvm_arm_teardown_hypercalls(kvm);
->> +	if (kvm_vm_is_realm(kvm))
->> +		kvm_destroy_realm(kvm);
->>  }
->>  
->>  static bool kvm_has_full_ptr_auth(void)
->> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
->> index df79d7dfb720..5e34555d4fa6 100644
->> --- a/arch/arm64/kvm/mmu.c
->> +++ b/arch/arm64/kvm/mmu.c
->> @@ -981,10 +981,14 @@ static struct kvm_pgtable_mm_ops kvm_s2_mm_ops = {
->>  
->>  static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
->>  {
->> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
->>  	u32 kvm_ipa_limit = get_kvm_ipa_limit();
->>  	u64 mmfr0, mmfr1;
->>  	u32 phys_shift;
->>  
->> +	if (kvm_vm_is_realm(kvm))
->> +		kvm_ipa_limit = min(kvm_ipa_limit, kvm_rmm_ipa_limit());
->> +
->>  	phys_shift = KVM_VM_TYPE_ARM_IPA_SIZE(type);
->>  	if (is_protected_kvm_enabled()) {
->>  		phys_shift = kvm_ipa_limit;
->> @@ -1097,6 +1101,8 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
->>  		return -EINVAL;
->>  	}
->>  
->> +	mmu->arch = &kvm->arch;
->> +
->>  	err = kvm_init_ipa_range(mmu, type);
->>  	if (err)
->>  		return err;
->> @@ -1105,7 +1111,6 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
->>  	if (!pgt)
->>  		return -ENOMEM;
->>  
->> -	mmu->arch = &kvm->arch;
->>  	err = KVM_PGT_FN(kvm_pgtable_stage2_init)(pgt, mmu, &kvm_s2_mm_ops);
->>  	if (err)
->>  		goto out_free_pgtable;
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> new file mode 100644
->> index 000000000000..6a8bff1d8d46
->> --- /dev/null
->> +++ b/arch/arm64/kvm/rmi.c
->> @@ -0,0 +1,58 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/*
->> + * Copyright (C) 2023-2026 ARM Ltd.
->> + */
->> +
->> +#include <linux/arm-rmi-cmds.h>
->> +#include <linux/kvm_host.h>
->> +
->> +#include <asm/kvm_emulate.h>
->> +#include <asm/kvm_mmu.h>
->> +#include <asm/kvm_pgtable.h>
->> +#include <asm/virt.h>
->> +
->> +u32 kvm_rmm_ipa_limit(void)
->> +{
->> +	return u64_get_bits(rmi_feat_reg(0), RMI_FEATURE_REGISTER_0_S2SZ);
->> +}
->> +
->> +void kvm_destroy_realm(struct kvm *kvm)
->> +{
->> +	struct realm *realm = &kvm->arch.realm;
->> +	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
->> +
->> +	if (!kvm_realm_is_created(kvm))
->> +		goto out_free_sro;
->> +
->> +	kvm_set_realm_state(kvm, REALM_STATE_DYING);
->> +
->> +	if (WARN_ON(rmi_realm_terminate(realm->rd_phys, realm->sro)))
->> +		goto out_free_sro;
->> +
->> +	if (WARN_ON(rmi_realm_destroy(realm->rd_phys, realm->sro)))
->> +		goto out_free_sro;
->> +	rmi_free_delegated_page(realm->rd_phys);
->> +
->> +	if (WARN_ON(rmi_undelegate_range(kvm->arch.mmu.pgd_phys,
->> +					 pgd_size)))
->> +		goto out_free_sro;
->> +
->> +	kvm_set_realm_state(kvm, REALM_STATE_DEAD);
->> +
->> +out_free_sro:
->> +	kfree(realm->sro);
->> +	realm->sro = NULL;
->> +}
-> 
-> Hi Steve,
-> 
-> Maybe it's not an issue, but I don't understand the meaning of
-> REALM_STATE_DEAD here.
-> 
-> What does it mean here?
->  1. rmi_realm_destroy() succeeded
->  2. Both the RD and root RTT pages were undelegated (and the RD was
->     also freed)
+On 12/3/26 8:33 AM, Konrad Dybcio wrote:
+> On 11/15/26 1:00 AM, Jesse Casco wrote:
+>> +	return (u64)pixel_rate * panel->msm_dp_mode.bpp <=
+>> +	       (u64)params->num_lanes * params->rate * 8;
+>
+> I take it the 8 here is a BITS_PER_BYTE?
 
-So it's intended to mean that the Realm (RD) will not be used by KVM.
-The comment in the enum is misleading because it implies that the data
-has been freed which isn't necessarily the case. I'll update that.
+Yes. After 8b/10b, rate * num_lanes is the payload rate in kB/s, so the
+8 turns it into kbps to compare against pixel clock (kHz) * bpp. v2
+spells it BITS_PER_BYTE.
 
-> From the previous patch, I understand it means "Realm has been
-> destroyed", but I'm not sure what exactly "Realm" refers to here.
-> 
-> An RD undelegation failure still allows the transition to DEAD, while a
-> root RTT undelegation failure leaves the state in DYING. Is that
-> distinction intentional?
+>> +		 * An eDP panel has one fixed mode.
+>
+> I'm not sure this is precisely right.. Dmitry?
 
-Not specifically, although undelegation failure means that the teardown
-hasn't completed. There isn't much functional difference between the two
-states DEAD and DYING - mostly it provides an indication of incomplete
-teardown which can be handy for debugging, but has no functional effect.
+You're right, it isn't: this very panel has 120 Hz and 60 Hz modes. The
+check only depends on the mode being set, so v2 drops the claim.
 
-Thanks,
-Steve
+Thanks for taking a look!
 
+Jesse
