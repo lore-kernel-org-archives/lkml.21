@@ -1,43 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805802;
-	b=DUT43XIr1rPiIUNoH275F9x8Vaq745RymjSAZsj//tAj/4Ao2LwmJdywfedheXpTOlfU
-	 oXm9NxHBExr5xJKUByRrt5vrfK1Q2IOOPgohAkdamqjUQQLQGttU6Of3o7n91YKNvTnSx
-	 znHRf55NY4QiJCFXAcq0QDK0AoTk9VpJTt9pGVhpU8xjlhLXfDkrkJTw1VhCpwdFhpAh1
-	 /Ob/DMAFtuQ671l3gJEye/zhp0J32MjRlMG/YMoBQF8cGqNjwM0f6HrVyewhUWYggXHOl
-	 gzdnls8zivEv6RDt9Ey88vKoCIPl5tqH9P/trObE1eovcE8X0GeLfhdxLihVv4XCnbA==
+	t=1796805813;
+	b=y1WcPB72u0KFtR0Wg5V4EmVwhBeNdht9WdfxsWOCWdwAKLz7srkR1vpihQ3PRU3GfOuc
+	 aToBzbZqnkyvDq4Vx0Tc9pbVtw+SSjtNyc4zLp7X49vHY1NPufrVZjSXx9SBt/IDaP/vy
+	 gKe9vga9JPByHXvEaCrkOL2J3Lr6gt/BQzXYaOX5g+Pf0m7fHuXr726EwCeQehRlr8Td3
+	 lFLXwkvq9O9DSPmj4S2LNvBHN1L64doYSeTsQYj12X/k0RBRNa3U4/KJgbMQv9/Zma4PS
+	 UGdpwWMPCSWPpkhT/i1oAY/dZWxpFfmTHIa/IYcFaWTZqbIeGaXG+UViNHMJYG0Fa9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805802;
-	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=x5iRZVUOnbCK22DMr4vEEV/pFBmiFOHWo3k+PNCZn9Y=;
-	b=UzEWzWF2PWnb/OkOsKn8cbbYxN88YxJjGziYQ1KKbezWsPqcK6Df8SpHn/qMtoU1eGYI
-	 ZYWibNCqwVq7vLhaFN0FnTU6CIdjn2MG2y7fMKUvOx0JokmxGGjYqYsW+RY4cz8vbhql/
-	 mawUqt/QN0dsXkylP6GfWHM0whypyF1AumjIjmEwW6EI70F29bP3ku/ZGm40EMe/zNtco
-	 CgoEQStDxSb9nEbtsXUXutvqzrTORTJ4Z7m0jDqRLqUc7QEFYtYPpO9zo9LSYQpq3L8Pp
-	 6/2+hYrIut6WSp797RngY6sx2PNfBhFey0IuiDQKPaRnVL1/oyinbzGZVicZVJUXmwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805813;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1cSYwYDRZ4nNdLdnucoy55bw6LzojpX9agNyT8QX39o=;
+	b=pv9jA3O3jF6b3wuCkFVJOPOl0X+U6Dt8riPjKkqF34v03ZOTxABO8jvI3iquHlT8LWVF
+	 xWCpeZEOz7uAuF1PJKrmAyoOoKXrM+bXj7Rf71pQ+GaMvWio3SoK3++IsqiAPJA70O2rg
+	 Qrzgj2uZInXb+y8Nse5TX0gw0BQd9/z8SSen3FGWlJ1U5ztFUY9d+w5RhtK1txFijxLda
+	 45nrS+Ns0+6xuwN1SjWLv+L4uEq1ZUKqNgZFKA3+D4A2MZ5GlaXU5n+SvdQlHmst5xZo5
+	 j2Wmf8Ftj1dG10ApwkWs4fRJa+ZJg/CZnts0lJjpX5oBh9qMO8N1F9N+dS5Sa9rMPMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=N4v1YwHq;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dun5M8cs;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF50606A335;
-	Wed,  9 Dec 2026 08:43:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF50606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5856606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5856606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=N4v1YwHq
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 704925457;
-	Wed, 9 Dec 2026 16:43:15 +0800 (GMT+08:00)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dun5M8cs
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4027255e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 00:43:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796805811; x=1797410611; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1cSYwYDRZ4nNdLdnucoy55bw6LzojpX9agNyT8QX39o=;
+        b=dun5M8csJofwV5k/72ql5bLWfilGvaDkKpUWcATzH89RZd1J8F1pwLQrPEHOyXGsax
+         H3PPjIXkBAFfkL5cB57iSH56W7T86BL4KmS+UPdU3xJnjE/B1HNFD9Q251+i6Pom3Rqz
+         6UvALBIUuobc6evsxEAY2q/mi6EgqODiXZdB5SJLh5XB8uTYcDSbE4DnBqSAPG4yMn0A
+         geXWQEKPwVLXAGZeoMBcovR5x2rTrYctO9PE79yw2YOaQUhOE0GPZKaymY6dDw53MEjF
+         Th1G3Mb8BrsuaLrbQrUQe/WZXxKsA1fhx8w4sKFies2Ab6fKNlKiVBS8komiq1iRzT+T
+         wzfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796805811; x=1797410611;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1cSYwYDRZ4nNdLdnucoy55bw6LzojpX9agNyT8QX39o=;
+        b=kq9IF/Ot13n5CR5p2MM+3jX0aJmHQn0Mf5enUAEblJXnK+kV99Q17vxjYX1/k1nGZD
+         Qd6augB7F/zk2+az7XGmUpvRP6WVhdySOY3eqL87k5UV7XuKwV63R2ho4F+KbM6Fn3zo
+         OcL4n4boR5knzi8JkoWZd0uz9cd2hyH0VEyG37EEvY/z7AmxijjXtF5B+YWDpK4AXG2p
+         FkhXmKb9MQQJeaT6minCiME6FQS4olA7S8+XG02CosCTnCb/1NPF/ABjVBimAq7A5411
+         BhXF8PklcQxrqPX8CRTa2a6esH1fIV7MYwIvwSsSXrAge2tZcHsj9Z8K7ZP3fOYJtnAe
+         KFAw==
+X-Forwarded-Encrypted: i=1; AL+hErFvY4bZHsjj1Fgsf3yEM5AJCLNiMFJR5c5J6ZT8RjNSOojYa05mi7/IXlbe1tSN0g4rSs7c+ws3glYeOy0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Md5nKaCbJBsp82YEoHTV8Nus8/4VezZ4CH2t78GUTmjzp8zOD
+	EhTCicwbkJ4qSdplEMD85hz/TvP5FKz7po1fUtl+EN+AFQhq2RN4BYUV
+X-Gm-Gg: AZFdTZfyoznNh6kRAa6iAiMv2b/Cj6C1V6OeSXunm6xwuPFVLcZ7PTJ5Lll/zjp/Kcm
+	cg1M0osXYvrd3s9APbSTk2bir9ZiqDy3m76dGztm2ov2pyZBAPH8oGQMlUxMN+NJ1bf+1BGyTvR
+	g3OiHCAczoYmHu0vU7EHsKcPcXZCr8lQ907v8i07MECm0HYwcwpfTM8eLWtfCibmt31gcbq60hg
+	eeWH6Zztrzu10Gvu81riDnh4tK5alL23TyymBKyglbbtzIA1LGc0V1bXmr3LS7hoUF9fnyFp2Uh
+	ERe8DrYZ/JYZTdGvFs+CNdB1mBxPutaaz2Zaw80VGYr88C7fa+ZiX2XOheOl4EGtuGHuerO4tD4
+	EGT0DcvQMF44BvEq3ncoM/TKAzXoyMWVHFuBftF47en9BIQuTJPqRVDPfkFo5tcZ+h+S0wBnFFp
+	GSJLt2BQZjx7qEZH9QceDdCU3A42rvAaYLOJ44ZzZBJmv0CNBTSNmcm7mJc3iS9+uEUMTyBSnbW
+	tedwREiImrgdZrxqnjNt3fvH0BHBLXFrmMSYc9r9ZtP3his0veWLvM+jopBbEcZURl4r/g4N50M
+	nCH/G19Doo9+iCc9oYmrlb6OpAjtjqyokZeKsykRvpk2Xb7AiHzXC5g=
+X-Received: by 2002:a05:600c:8b10:b0:4bb:e7b4:31f0 with SMTP id 5b1f17b1804b1-4bc0ec702d6mr41917345e9.0.1796805810830;
+        Wed, 09 Dec 2026 00:43:30 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11c83dacsm16417365e9.2.2026.12.09.00.43.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 00:43:30 -0800 (PST)
+Message-ID: <342cfad1-c573-4af9-ac9c-79c8238d845a@gmail.com>
+Date: Wed, 9 Dec 2026 09:43:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,141 +91,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH v2] PCI: keystone: Fix NULL deref in error IRQ handler during
- probe
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <20261207193457.GA1350506@bhelgaas>
-Date: Wed, 9 Dec 2026 16:43:04 +0800
-Cc: linux-kernel@vger.kernel.org,
- Frank Li <Frank.Li@nxp.com>,
- Shawn Lin <shawn.lin@rock-chips.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Yuho Choi <dbgh9129@gmail.com>,
- Koichiro Den <den@valinux.co.jp>,
- Niklas Cassel <cassel@kernel.org>,
- Kees Cook <kees+treewide@kernel.org>,
- Hans Zhang <18255117159@163.com>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <6508F583-C160-4EC7-996A-F6CB0A36138B@stu.pku.edu.cn>
-References: <20261207193457.GA1350506@bhelgaas>
-To: linux-pci@vger.kernel.org,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- kwilczynski@kernel.org,
- Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>,
- Rob Herring <robh@kernel.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa259f89d0103a1kunm61de30873a4cb
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTExPVk9PHh9PS0seTUlJGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=N4v1YwHqhbHxpYD58NKBzSWgEPNVundbmCDhlKMmbDAr/TCLQ7QK4MYivBMeb1E1EwDYBw6Z/w9bNWIUU2QHgoVxYxwcZGx5QqKsJZADZm4FE0juirqAUr9AHkjg0D6FDaEHIuVJUQYQnGP5E4Z2/a0IFIf4DQZmlf/3OA3eBmg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=x5iRZVUOnbCK22DMr4vEEV/pFBmiFOHWo3k+PNCZn9Y=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/4] mm: shmem: poison the full folio range on swapin
+ error
+To: Baolin Wang <baolin.wang@linux.alibaba.com>, akpm@linux-foundation.org,
+ david@kernel.org, hughd@google.com
+Cc: chrisl@kernel.org, kasong@tencent.com, nphamcs@gmail.com,
+ baoquan.he@linux.dev, baohua@kernel.org, youngjun.park@lge.com,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <cover.1796799525.git.baolin.wang@linux.alibaba.com>
+ <79f1f08b14883e5645f76c07cacacdc1eb0355db.1796799525.git.baolin.wang@linux.alibaba.com>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <79f1f08b14883e5645f76c07cacacdc1eb0355db.1796799525.git.baolin.wang@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-ks_pcie_probe() registers ks_pcie_err_irq_handler() with IRQF_SHARED
-before it stores the dw_pcie object in ks_pcie->pci.  Once
-devm_request_irq() has returned, any interrupt on that line runs the
-handler, and the first thing the handler does is to read
-ks_pcie->pci->dev.  If that happens before the assignment further down
-in ks_pcie_probe(), the kernel dereferences NULL in hard interrupt
-context and panics:
+On 12/9/26 8:10 AM, Baolin Wang wrote:
+> shmem_set_folio_swapin_error() can poison a large swap entry, but drops
+> swap references and accounting for the entire cached folio. If the large
+> swap entry has been split, the remaining entries refer to freed swap slots.
+> 
+> A possible race is, initially, S is an order-2 large swap entry and the
+> swap cache is empty. On synchronous swap devices, three swapins of the
+> same index can race:
+> 
+>   CPU0 (stale order)      CPU1 (allocation)      CPU2 (split)
+>   read order=2; pause
+>                          locked order-0 folio
+>                                                 find order-0 folio
+>                                                 split S -> S..S+3
+>                                                 wait on order-0 folio lock
+>                          memcg charge fails
+>                          delete/unlock order-0 folio
+>   resume with order=2
+>   allocate order-2 folio
+>   swap read fails
+>   head S still matches
+>   poison only S
+>   drop refs for S..S+3
+> 
+> The large swap entry retains [poison, S+1, S+2, S+3]. Later accesses can
+> use stale swap references, and freeing them can decrement info->swapped
+> again.
+> 
+> To fix this issue, validate and poison the full folio range under the
+> xarray lock before releasing its swap references and updating accounting,
+> as shmem_add_to_page_cache() does.
+> 
+> Additionally, propagate the -EEXIST caused by a concurrent large swap
+> entry split and hole punch from shmem_set_folio_swapin_error() to evict
+> the mismatched folio and retry, so that a !uptodate large folio does not
+> remain stuck in the swap cache, causing later accesses to the remaining
+> pages to keep failing with -EIO and swapoff to spin forever in shmem_unuse_inode().
+> 
+> This issue is hard to hit in practice, so it's not urgent.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-d56c15f0-6bb7-4cb0-8a5c-716115caab8d
+> Fixes: 5c241ed8d031 ("mm/shmem, swap: improve cached mTHP handling and fix potential hang")
+> Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
-  BUG: KASAN: null-ptr-deref in ks_pcie_err_irq_handler+0x2d/0x120 =
-[kscombo]
-  Read of size 8 at addr 0000000000000000 by task sh/76
-  Call Trace:
-   <IRQ>
-   ks_pcie_err_irq_handler+0x2d/0x120 [kscombo]
-   __handle_irq_event_percpu+0x115/0x430
-   handle_irq_event+0x59/0xc0
-   handle_edge_irq+0x1a1/0x360
-   __common_interrupt+0x58/0x120
-   </IRQ>
-  RIP: 0010:ks_pcie_err_irq_handler+0x30/0x120 [kscombo]
-  CR2: 0000000000000000 CR3: 000000000b08c006 CR4: 0000000000770ef0
-  Kernel panic - not syncing: Fatal exception in interrupt
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Move the assignment ahead of devm_request_irq(), so that the first
-thing the handler reads is already set when the handler can run.
-Nothing else between the old and the new location reads ks_pcie->pci.
-
-Fixes: 0790eb175ee0 ("PCI: keystone: Cleanup error_irq configuration")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested on Linux 7.3 in an x86_64 QEMU guest (KASAN, lockdep).  The
-unmodified pci-keystone.c and DWC core sources of that tree were built
-as an out-of-tree module (kscombo above) and bound to a synthetic
-ti,keystone-pcie platform device whose error IRQ line is shared with
-the 16550 UART; a second CPU kept writing to that UART while the driver
-probed.
-
-  without this patch: NULL deref in ks_pcie_err_irq_handler() in 8 of 8
-    boots with the probe window stretched to 2 s by a kretprobe module,
-    and in 5 of 12 boots with unmodified timing
-  with this patch: no splat in 7 boots with the window stretched and in
-    6 boots with unmodified timing, under the same conditions; in a
-    separate run with a kretprobe counter on the handler, IRQ 4 fired
-    57,678 times during the probe and the handler ran 57,201 times
-  a boot with no UART traffic prints the same kernel messages from the
-    module load onward with and without the patch
-  both module builds are warning-free
-
-  Rechecked on master (Linux v7.4-rc6, commit 292ac9b693fa) with the
-  unmodified driver, built the same way as an out-of-tree kscombo
-  module from that tree, bound to the same synthetic platform device
-  with the shared 16550 UART IRQ and the kretprobe window stretched to
-  2000 ms: 3 of 3 boots reproduced with the same signature,
-  BUG: KASAN: null-ptr-deref in
-  ks_pcie_err_irq_handler+0x2d/0x120 [kscombo].
-
-On master the patch was only applied with git am and run through
-checkpatch --strict; it was not built or run there.  A reproducer is
-available privately on request.
----
-Changes in v2:
-- Reword the subject to say what the patch fixes, and drop the extra
-  space in it
-- Indent the log excerpt
-- Drop the comment that the diff added; no functional change
-
-Link: =
-https://lore.kernel.org/r/2294420F-67F0-421E-A24D-37076F25E66B@stu.pku.edu=
-.cn
-
- drivers/pci/controller/dwc/pci-keystone.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/pci/controller/dwc/pci-keystone.c =
-b/drivers/pci/controller/dwc/pci-keystone.c
-index ebf341b..f05632c 100644
---- a/drivers/pci/controller/dwc/pci-keystone.c
-+++ b/drivers/pci/controller/dwc/pci-keystone.c
-@@ -1185,6 +1185,8 @@ static int ks_pcie_probe(struct platform_device =
-*pdev)
- 	if (irq < 0)
- 		return irq;
-=20
-+	ks_pcie->pci =3D pci;
-+
- 	ret =3D devm_request_irq(dev, irq, ks_pcie_err_irq_handler, =
-IRQF_SHARED,
- 			       "ks-pcie-error-irq", ks_pcie);
- 	if (ret < 0) {
-@@ -1211,7 +1213,6 @@ static int ks_pcie_probe(struct platform_device =
-*pdev)
- 	}
-=20
- 	ks_pcie->np =3D np;
--	ks_pcie->pci =3D pci;
- 	ks_pcie->num_lanes =3D num_lanes;
- 	ks_pcie->phy =3D phy;
-=20
---=20
-2.43.0
-
+-- 
+cheers,
+jose a. p-a
