@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.81.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860318;
-	b=mCJvFFkDcAm/TMTUrPB/KXL82Sk0GBacbmwKJCcJFML/z0wxsfLRZnyg1G/IfK21Uoey
-	 /qkhkb8VL/a1n1uwTNbhWSRYMnVaafvHkNlN5GXpx+msw281gFYQ7WBXiujVEFo7Ev/re
-	 g39iaFTHdigzsdpVClEvAGoiCGP3B7UPswvDkpr/lzNBra4KNxz/NMxLEbbHJb/RerlRO
-	 Vs5dxT80qe67HdsP0numpTChsdu1dF9SUBY3lLot++E/FdpU6NxiQyi0JBY2W+Jw68XlE
-	 E4dB6ne3s94BUUPfW/nA/PMKH3iniMEAVB/VmZ/vah/YgJMFC2kezg0GURWeIXNJPCQ==
+	t=1796860322;
+	b=UH+qySBr49XK8I2EYAHsfGkrZSN5ZPUpS8qaHf88D04V8ZzFYO9UcdOM6DZkAy85q1XE
+	 gmQIMjrL0u9Yxb6VbVbqMLLBDqohcC3AzoBItqVcJtlGJU9ztsUU2uzl5axAFP7Qu5UHe
+	 1cK7Ar4KVIaEaywovmJViSXm4OvH5XZQVu+hQd29o1tVON7Xg5pbXOpwZHGSaTtkXhuYZ
+	 kzM8jzFu8USZDFIzNKyrWRaenofkxW6TbTqfz/aSCaJ0N90TZf3QoIVCLR1zEywFx3s4/
+	 BmFJ4ijVg8lYGv+GIXd56UXClNUG0hsw63S2LoLNJESAs4mSflYD3A6inMFS0LAOiMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860322;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
 	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=AvC88P/0i3W2KQpPF4qTK13dzFU7mYCbLUYAA9qPKOk=;
-	b=weTMbVJAXV7VayEYKBaVcgKzp7SoQiqKt2QstooSQyzYNTq1FbAmM4nzXJpeYc2pb6Xw
-	 13BuOCEQHg9uOXLfLPDyLGCx3BFhaiN3rZxWN3iETcIsDnm8ab0vxHnE12jPTnl06AdH2
-	 Ebv9DhCdoNC5Kl+GC9b8bQjKFc+ctEncJhdhxAYO+MztGChB3PTsmq0kNc0HEfLRRe3At
-	 zpq/J7JqmK3RIZO7FZTn4Tou3hVGN1YvXsV/gdXzQ6zsi0m6/ADmgaauO2xGF2kiG49h+
-	 WyU2oyVnnObbNHFvLTgP/v0XE6KGbAQiM7nMlYwhrtqK/SWIZnhjf1n5ZvqrzDJifwQ==
+	bh=SC6e2KkM98fmZROH5l/2Oh69pTzdNX9q4MzK25mXbag=;
+	b=aveaEWzQppAiN48XOWfqLrjBvYtX8RhX/1Wt5+rcSAsDWuyMXVCoLyrBbjFGHz1IdCll
+	 ew770XhIH89hdz9cLAxDTZx3xUI4we76STbjAKz4r0NjihqsVgeTLci+zYbf8vqF/jO0p
+	 fvNMfvltbv9LuOgQKlh6Uuh+KMHZBn8AmE7TKin+tpWz8FU47MbsfOGgK4MKDapIKCle2
+	 y5aqKKC4YeFRPdN/d13I1mx/2WRIgH8FLjBWcHSLRdyYhNLWgZxN1IygGlGZFDJGl7H16
+	 +7wfIrfLBXmKmCvy+H9w7kXsW1Xhldn54hPwJbdDDDU6wO0crLherJQarnQ0ZaR6Fkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squashfs.org.uk;
 	spf=pass smtp.mailfrom=squashfs.org.uk;
-	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=YiLNnjZG;
-	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=LMjeunQ4;
-	arc=none smtp.remote-ip=188.121.53.87
-Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.87])
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=KSy1ITYg;
+	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=PJiMj3WN;
+	arc=none smtp.remote-ip=92.204.81.215
+Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [92.204.81.215])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC6E606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC6E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDE1606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDE1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=YiLNnjZG;
-	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=LMjeunQ4
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=KSy1ITYg;
+	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=PJiMj3WN
 Received: from avalon.fritz.box ([82.69.79.175])
 	by :SMTPAUTH: with ESMTPA
-	id bRQyxPP7vdr08bRRmxFYQH; Wed, 09 Dec 2026 23:51:43 +0000
+	id bRQyxPP7vdr08bRRqxFYQc; Wed, 09 Dec 2026 23:51:47 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
-	s=secureserver2; t=1796860304;
-	bh=AvC88P/0i3W2KQpPF4qTK13dzFU7mYCbLUYAA9qPKOk=;
+	s=secureserver2; t=1796860308;
+	bh=SC6e2KkM98fmZROH5l/2Oh69pTzdNX9q4MzK25mXbag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YiLNnjZGQeCX5vx1wC9QZGr0ruab0KvER4pknPHC6XkfU7orF4TKzGLm9mGxLIwJZ
-	 G5JKWbeAkKXXbuzeD0nn4hEfaBTOcoEltJa3nkD1PQ27bttAHCVQGyQI539VD5St9Y
-	 q13G9A1otgmGs5YyyI9GDrPDzqu6h4XlpbtYC4pCh93OhTyjvF1j142TRcostmZR02
-	 hK/EVOQ+nmS3mvH5ZKkDx4O1SpXkBEdhGyR3RCD3Y/OEQ0/GFKPPI5HRFemCmJBdHB
-	 ar42fLBBfZJfPSNZwB8T2jZu+ofy17e7+LJjhyJ17NOKYHdi+isaQjYcafWpJ1Ns0B
-	 WL80i3hOPnuIQ==
+	b=KSy1ITYg6ElKIwzEuGbxZJPZNrm+cfG2VsLOkAWFRcCidPIu/oUc6IvI+C0D+aIwt
+	 ahI34kC7dh+IHvm4bWXpXEfXbdZndWw1Nz0FuoJ63gKjr1S3KHG/bjBLkc9EuRLjUx
+	 uPTyB+6hVDjtFFB7WRLNShL7rVt/K+9hzGbRSu3ucPTQI/SXfdaRCY32rEwsLOFPCl
+	 nsLk045XDcQAbPVqKPOACCXw2FwzHbWqP1jC/ZxIFqXomKYftKeilEgEq1wTqoKFAW
+	 yO3QuThr773Md7fwZ71wuNHv5ymXp1dNXNhrUZ2pctXZ40BlvfU6PTAOKRPNsTcv2i
+	 E1E85AEfxEfHg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squashfs.org.uk;
-	s=secureserver1; t=1796860304;
-	bh=AvC88P/0i3W2KQpPF4qTK13dzFU7mYCbLUYAA9qPKOk=;
+	s=secureserver1; t=1796860308;
+	bh=SC6e2KkM98fmZROH5l/2Oh69pTzdNX9q4MzK25mXbag=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LMjeunQ4qZV7EGhViQuetwLpBCK+KwjnGC5/cGRS3qoLZpIw4S4HNGCaoJK/dTHdY
-	 Eb3o2RZfrjb8LgGcMf0ZDuTYfxd/e7uL2M+uUG002/KHzy92lstZuaxzqkgabwQFN9
-	 XoPbWO7MVIDdwDOroOE2DuN5ofUa3FpFsawDcp8mT8IvJQhRHoVZChDOVkn/hGprSh
-	 8QPOy9UuLId9cNguFe9Ir+nyL81i5w6sgtewtvrTRn9aWtjGIUNNsaX+XcmKhNxRUC
-	 3XUf1adst9V0V9hxhezLeQIV9durETNowMaymW1ml0fuXIs6q6rBB0re7+HvvMDzmE
-	 eVexcvOwr2JdQ==
-X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e990
+	b=PJiMj3WNoYHk+PxkfFQTS70yQIbt3L7rW2IUvDYyjR3fFvFt5NELqUniDlODm+6/y
+	 6+0FJg13c/H29oRn30HEZhqfHJVvqMpU8etJWJ/SjNb5NyO1YfHyedQVFXn1K43Q0z
+	 G8bM0xtaIvXNTY/ybBeCmPIUCBLQQSsG59lNmAyuG0WJo01e+rgOhgd8/zOASF1Wz0
+	 Q8gILDr3VmtCBoFddcubTJw/0Dx5Ii2OAeaPdJ6UZ1tZ2MEMvlNxNlemkAUQx6/7S6
+	 neYkqmITVzp5wviPyjBj2Mf29LuFEMDJwhLtf6sqygHPnGXpf3rhe5tkalxsyity4o
+	 yonnshPewDnbg==
+X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e994
  a=84ok6UeoqCVsigPHarzEiQ==:117 a=84ok6UeoqCVsigPHarzEiQ==:17 a=FXvPX3liAAAA:8
- a=rd5JJppTrQjUdSkQN6YA:9 a=UObqyxdv-6Yh2QiB9mM_:22
-Feedback-ID: 8b7d1b180a510bc21a3c32f4098c31c3:squashfs.org.uk:ssnet
+ a=T2VrowB_akgkcgLsTUAA:9 a=UObqyxdv-6Yh2QiB9mM_:22
+Feedback-ID: 073a96ce7df7bb0036c291cd9a892a25:squashfs.org.uk:ssnet
 X-SECURESERVER-ACCT: phillip@squashfs.org.uk
 From: Phillip Lougher <phillip@squashfs.org.uk>
 To: linux-kernel@vger.kernel.org,
 	akpm@linux-foundation.org
 Cc: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: [PATCH v5 20/23] Squashfs: don't store large fragment table indexes in memory
-Date: Wed,  9 Dec 2026 23:50:46 +0000
-Message-ID: <20261209235049.821595-21-phillip@squashfs.org.uk>
+Subject: [PATCH v5 22/23] Squashfs: fix variables in directory code and add more sanity checks
+Date: Wed,  9 Dec 2026 23:50:48 +0000
+Message-ID: <20261209235049.821595-23-phillip@squashfs.org.uk>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209235049.821595-1-phillip@squashfs.org.uk>
 References: <20261209235049.821595-1-phillip@squashfs.org.uk>
@@ -84,44 +84,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfDkxc0NvwG0vxDSx8MpVG+f/YNXXPLtCCT4IAAWbwCHnNE8b+b7SPYry+IJeSHeWJgt04UehnyHphHj53EdenZAjcaBYgUSQhya5La2Ll4S9fS1hzov/
- jPppovq6RRf92rdAJpp8XJ+yIYxilvOio3kb5sbtbV15UK/JyekOLYDDoAyyISZMSqL7iBTGr1tnbDxY79C0hKjvtLcPbrIRaXTu9yIbiZhvvT+nuUAYwNPS
- bDbDqOlupm/cM7w6dpP1jIwNyAfKTbP3KGspKzeB7Dqd01p9/Cr4i1Y8fqM+oB5j
+X-CMAE-Envelope: MS4xfCM2hzvEDM5ITZYbUH8ckYYiPYHeydr5VruGN0oXXS700/df9A+wtcRdV0TZqFjOddPmE3dvDrLRnF40Di4eSp1/GQvcSMuhtmy9IAw2hJsXrrIUTOvU
+ 3HXQZVTLwrEJ2yfmzwXTcwhhBHAcRX3DN+V6JvsXKH1cRm9P+xmDq3Qb2RIWMw2Y1mAX1QysF+X6reEgBp6sqNiauyrzP6CqUTMnMx836JmuY/46fp2SyDeD
+ skDbJcCFIOlJb5S3d1IBEDd2MwLvJBrjWOSzDiJqVoWc1J4TR0f77DTVYyTm+mFC
 
-When mounting a Squashfs filesystem, the code reads the entire fragment
-table indexes into memory.  Their size is determined by the number of
-fragments in the filesystem, where the maximum number of fragments is
-2^32, and this will allocate and read 64 MiB.
+A directory larger than a metadata block (8192 bytes) will have a
+directory index to allow faster reading and lookup of names.  This
+index allows the code to jump to the desired compressed metadata block,
+without requiring the directory to be scanned from the beginning.
 
-This is an execessive and unnecessary amount of memory because the
-indexes do not need to be read into memory in their entirety.  In
-addition kmalloc() is used to allocate memory, and this can fail when
-large amounts of memory are requested.  Kmalloc() on modern kernels is
-usually limited to 4096 KiB. If panic-on-warn is set, then failure to
-allocate memory willl result in a kernel panic.
+But the index handling code has a defect in that multiple variables
+including those used to read and track directory indexes from disk are
+signed ints.  This means any index which is 2^31 or larger will be
+treated as a negative value.  The knock on efect of this is that the
+offset into the desired metadata block is incorrectly computed, with the
+result the directory fails to be read, and an I/O error is returned.
 
-This commit uses a 4 page cache if the size of the fragment table
-indexes are 4 pages or larger.  A simple and fast lookup array is
-retained where the total index size is less than 4 pages in size, which
-is the vast majority of Squashfs filesystems.
+This commit corrects the variables (and function return value) to be
+unsigned int, and it also adds more sanity checking of the values read
+off disk (including directory size to avoid underflow in subtraction).
+Now if a directory index is found to be incorrect, the index is
+discarded and the previous index read from disk is used.  This allows
+the directory to be read correctly without throwing an I/O error.
 
-When a 4 page cache is used, the index table is not fully scanned for
-correctness. This is because there are now sanity checks within the
-code which do the same thing, and the fact that memory is limited to a
-maximum of four pages make it unnecessary.  Previously, the scan of the
-index table was part of the mount time checks to ensure malicious
-alteration of the fragment count within the super-block couldn't on its
-own force the code to make a large memory allocation, because the entire
-index on disk also had to match, which is much more difficult to
-achieve.
+It also ensures that the name size doesn't overflow an unsigned int by
+sanity checking the value before adding 1.
 
 Reproducer
 ==========
 
-The following reproducer will create a Squashfs filesystem with
-280 million fragments, which will cause the fragment table indexes to
-exceed 4096 KiB, and the kmalloc() should fail when the filesystem is
-mounted.
+The following reproducer creates a Squashfs filesystem with a root
+directory which has a directory index.  The reproducer then corrupts
+root directory index 0 with an index value of -1.  The filesystem is
+then mounted, and stat run on file /mnt/filename-490.
+
+If the exploit succeeds stat will report an I/O error and dmesg will
+contain Squashfs error reports.
 
 =====================================================================
 #!/bin/bash
@@ -132,384 +130,455 @@ finish() {
 	exit 1
 }
 
-IMG=$PWD/reproducer.sqsh
 DIR=$(mktemp -d)
-
-if [ -e $IMG ]; then
-	rm $IMG
-fi
 
 pushd $DIR 2>&1 > /dev/null
 
-# create 20 million pseudo file links to file 2049 bytes in size
-truncate -s 2049 a
-a=0
-while [ $a -le 19 ]; do
-	b=0
-	while [ $b -le 999 ]; do
-		c=0
-		while [ $c -le 999 ]; do
-			echo "x/$a/$b/$c l a" >> file
-			(( c ++ ))
-		done
-		(( b ++ ))
-	done
-	(( a ++ ))
+for i in $(seq 1 1000); do
+	echo "filename-$i f 0700 0 0 echo hello" >> pseudo
 done
 
-for i in $(seq 1 14); do
-	sed "s/x/$i/g" file > pseudo
-	echo
-	echo Iteration $i - appending 20 million files to Squashfs filesystem
-	echo
-	if ! mksquashfs - $IMG -pf pseudo -mem 100m -no-hardlinks -no-sparse -no-duplicates -no-exports -pd "d 0777 0 0" -no-recovery -b 4096; then
-		echo Appending to Squashfs filesystem failed
-		finish
-	fi
-done
+echo "Create a Squashfs filesystem"
+if ! mksquashfs - img.sqsh -pf pseudo -pd "d 0777 0 0" -noI -no-progress -quiet; then
+	echo Creating the Squashfs filesystem failed
+	finish
+fi
 
+# Write -1 in little-endian format to file
+/usr/bin/echo -en "\xff\xff\xff\xff" > file
+
+echo "Over-write the root directory index 0, with an index value of -1."
+echo "This because the metadata is uncompressed can be over-written directly,"
+echo "but, normally the metadata will be compressed."
+echo "The location of the 4 byte index is 32150"
+
+dd bs=1 seek=32150 if=file of=img.sqsh count=4 conv=notrunc status=none
+
+echo
+echo "Mount the filesystem on /mnt"
+
+if ! mount -t squashfs img.sqsh /mnt; then
+	echo Mount of Squashfs filesystem failed
+	finish
+fi
+
+echo
+echo "Run stat /mnt/filename-490 on the mounted filesystem"
+echo
+echo "If the exploit works stat will report I/O error, and dmesg will"
+echo "contain Squashfs error reports"
+echo
+
+stat /mnt/filename-490
+umount /mnt
 popd 2>&1 > /dev/null
-rm -rf $DIR
 
-echo Generated Squashfs filesystem $IMG
+rm -rf $DIR
+exit 0
 =====================================================================
 
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 ---
-v5:
-  - Add commit message comment describing why the index table scan has
-    been dropped when a cache is used.
-  - Don't use variable name fragment_table_start for two different
-    values, and rename function squashfs_frag_lookup_start().
+v4:
+  - Ensure name size doesn't overflow by checking for sanity before
+    adding 1.
 v3:
-  - Widen return value of squashfs_fragment_blocks_offset() to s32. 
-v2:
-  - Widen offset in squashfs_frag_lookup_start() to s32, to prevent
-    overflow when PAGE_SIZE is 64 KiB or larger.
+  - Definition of start changed from u64 to s64 in squashfs_lookup(),
+    changed in patch 13.
+  - squashfs_dir_space() jumps to data_error, rather than read_failure,
+    setting err to -EIO.
 ---
- fs/squashfs/fragment.c         | 99 ++++++++++++++++++++++++++--------
- fs/squashfs/squashfs.h         |  3 +-
- fs/squashfs/squashfs_fs_sb.h   |  8 ++-
- fs/squashfs/squashfs_helpers.h | 28 +++++++++-
- fs/squashfs/super.c            | 32 +++++++----
- 5 files changed, 136 insertions(+), 34 deletions(-)
+ fs/squashfs/dir.c              |  80 +++++++++++++++++++------
+ fs/squashfs/namei.c            | 103 ++++++++++++++++++++++++---------
+ fs/squashfs/squashfs_fs.h      |   3 +
+ fs/squashfs/squashfs_helpers.h |   7 +++
+ 4 files changed, 148 insertions(+), 45 deletions(-)
 
-diff --git a/fs/squashfs/fragment.c b/fs/squashfs/fragment.c
-index f3827abd98d9..58c33bf92f99 100644
---- a/fs/squashfs/fragment.c
-+++ b/fs/squashfs/fragment.c
-@@ -29,26 +29,67 @@
- #include "squashfs_helpers.h"
- #include "squashfs.h"
- 
-+s64 squashfs_get_fragment_block(struct super_block *sb, u32 fragment)
-+{
-+	struct squashfs_sb_info *msblk = sb->s_fs_info;
-+	s64 start;
-+
-+	if (msblk->fragment_index_is_cache) {
-+		s32 length = squashfs_fragment_indexes_bytes(msblk->fragments);
-+		s32 base = squashfs_fragment_indexes_base(fragment);
-+		s32 offset = squashfs_fragment_indexes_offset(fragment);
-+		s32 avail = min_t(int, length - base, PAGE_SIZE);
-+		struct squashfs_cache_entry *entry;
-+
-+		start = squashfs_fragment_indexes_start(fragment, msblk);
-+		if (start < 0)
-+			return start;
-+
-+		entry = squashfs_cache_get(sb, msblk->fragment_index_cache,
-+				start, avail | SQUASHFS_COMPRESSED_BIT_BLOCK);
-+		if (entry->error < 0) {
-+			int err = entry->error;
-+
-+			squashfs_cache_put(entry);
-+			return err;
-+		}
-+
-+		start = le64_to_cpu(((__le64 *)entry->data[0])[offset >> 3]);
-+		squashfs_cache_put(entry);
-+	} else {
-+		s32 block = squashfs_fragment_index(fragment);
-+
-+		start = le64_to_cpu(msblk->fragment_index_array[block]);
-+	}
-+
-+	if (start < msblk->fragment_blocks_start || start >= msblk->fragment_table)
-+		return -EIO;
-+
-+	return start;
-+}
-+
- /*
-  * Look-up fragment using the fragment index table.  Return the on disk
-  * location of the fragment and its compressed size
+diff --git a/fs/squashfs/dir.c b/fs/squashfs/dir.c
+index c3fa69b758a5..54d228e06283 100644
+--- a/fs/squashfs/dir.c
++++ b/fs/squashfs/dir.c
+@@ -37,17 +37,17 @@ static const unsigned char squashfs_filetype_table[] = {
+  * (if any) we have managed to read - the index isn't essential, just
+  * quicker.
   */
-+
- int squashfs_frag_lookup(struct super_block *sb, unsigned int fragment,
- 				u64 *fragment_block, int *fragment_size)
+-static int get_dir_index_using_offset(struct super_block *sb,
++static unsigned int get_dir_index_using_offset(struct super_block *sb,
+ 	u64 *next_block, int *next_offset, u64 index_start, int index_offset,
+-	int i_count, u64 f_pos)
++	unsigned int i_count, loff_t max_index, u64 f_pos)
  {
  	struct squashfs_sb_info *msblk = sb->s_fs_info;
--	int block, offset, size;
-+	s32 offset, size;
- 	struct squashfs_fragment_entry fragment_entry;
--	u64 start_block;
-+	s64 start;
+ 	s64 res;
+-	int err, i, index, length = 0;
+-	unsigned int size;
++	int err;
++	unsigned int i, index, length = 0, size, start_block, block;
+ 	struct squashfs_dir_index dir_index;
  
- 	if (fragment >= msblk->fragments)
- 		return -EIO;
--	block = squashfs_fragment_index(fragment);
--	offset = squashfs_fragment_index_offset(fragment);
- 
--	start_block = le64_to_cpu(msblk->fragment_index[block]);
-+	start = squashfs_get_fragment_block(sb, fragment);
-+	if (start < 0)
-+		return start;
- 
--	size = squashfs_read_metadata(sb, &fragment_entry, &start_block,
-+	offset = squashfs_fragment_index_offset(fragment);
-+	size = squashfs_read_metadata(sb, &fragment_entry, &start,
- 					&offset, sizeof(fragment_entry));
- 	if (size < 0)
- 		return size;
-@@ -57,16 +98,14 @@ int squashfs_frag_lookup(struct super_block *sb, unsigned int fragment,
- 	*fragment_size = le32_to_cpu(fragment_entry.size);
- 	return 0;
- }
--
--
- /*
-  * Read the uncompressed fragment lookup table indexes off disk into memory
-  */
--__le64 *squashfs_read_fragment_index_table(struct super_block *sb,
-+int squashfs_read_fragment_index_table(struct super_block *sb,
- 	u64 fragment_table_start, u64 next_table, unsigned int fragments)
- {
--	unsigned int length = squashfs_fragment_index_bytes(fragments);
--	__le64 *table;
-+	struct squashfs_sb_info *msblk = sb->s_fs_info;
-+	s32 length = squashfs_fragment_indexes_bytes(fragments);
+-	TRACE("Entered get_dir_index_using_offset, i_count %d, f_pos %lld\n",
++	TRACE("Entered get_dir_index_using_offset, i_count %u, f_pos %lld\n",
+ 					i_count, f_pos);
  
  	/*
- 	 * Sanity check, length bytes should not extend into the next table -
-@@ -75,18 +114,36 @@ __le64 *squashfs_read_fragment_index_table(struct super_block *sb,
- 	 */
- 	if (fragment_table_start >= next_table ||
- 				length > (next_table - fragment_table_start))
--		return ERR_PTR(-EINVAL);
-+		return -EINVAL;
- 
--	table = squashfs_read_table(sb, fragment_table_start, length);
-+	if (length <= (PAGE_SIZE * 4)) {
-+		/* Read fragment index into memory */
-+		__le64 *array = squashfs_read_table(sb, fragment_table_start, length);
- 
--	/*
--	 * table[0] points to the first fragment table metadata block, this
--	 * should be less than fragment_table_start
--	 */
--	if (!IS_ERR(table) && le64_to_cpu(table[0]) >= fragment_table_start) {
--		kfree(table);
--		return ERR_PTR(-EINVAL);
-+		if (IS_ERR(array))
-+			return PTR_ERR(array);
+@@ -58,6 +58,18 @@ static int get_dir_index_using_offset(struct super_block *sb,
+ 	if (f_pos <= 3)
+ 		return f_pos;
+ 	f_pos -= 3;
++	max_index -= 3;
 +
-+		/*
-+		 * table[0] points to the first fragment table metadata block, this
-+		 * should be less than fragment_table_start
-+		 */
-+		if (le64_to_cpu(array[0]) >= fragment_table_start) {
-+			kfree(array);
-+			return -EINVAL;
++	/*
++	 * A valid index starts at a directory header, and there must be enough
++	 * room for a directory header and one directory entry.
++	 */
++	if (max_index < sizeof(struct squashfs_dir_header) +
++					sizeof(struct squashfs_dir_entry) + 1)
++		return 3;
++
++	max_index -= sizeof(struct squashfs_dir_header) +
++					sizeof(struct squashfs_dir_entry) + 1;
+ 
+ 	for (i = 0; i < i_count; i++) {
+ 		err = squashfs_read_metadata(sb, &dir_index, &index_start,
+@@ -65,33 +77,52 @@ static int get_dir_index_using_offset(struct super_block *sb,
+ 		if (err < 0)
+ 			break;
+ 
++		/* Sanity check the directory index contents */
++
++		/* size should never be larger than SQUASHFS_DISK_NAME_LEN */
++		size = le32_to_cpu(dir_index.size);
++		if (size > SQUASHFS_DISK_NAME_LEN)
++			break;
++		++size;
++
++		/* The stored index should not be larger than max_index */
+ 		index = le32_to_cpu(dir_index.index);
++		if (index > max_index)
++			break;
++
++		block = le32_to_cpu(dir_index.start_block);
++
++		if (i > 0) {
++			/* The stored index should be larger than the previous index */
++			if (index <= length)
++				break;
++
++			/* The start_block should not be less than the previous start_block */
++			if (block < start_block)
++				break;
 +		}
 +
-+		msblk->fragment_index_array = array;
-+		msblk->fragment_index_is_cache = false;
-+	} else {
-+		/* Use a cache to store the last 16Kbytes of indexes read */
-+		struct squashfs_cache *cache = squashfs_cache_init("fragment index", 4, PAGE_SIZE);
-+
-+		if (IS_ERR(cache))
-+			return PTR_ERR(cache);
-+
-+		msblk->fragment_index_cache = cache;
-+		msblk->fragment_index_is_cache = true;
+ 		if (index > f_pos)
+ 			/*
+ 			 * Found the index we're looking for.
+ 			 */
+ 			break;
+ 
+-		size = le32_to_cpu(dir_index.size) + 1;
+-
+-		/* size should never be larger than SQUASHFS_NAME_LEN */
+-		if (size > SQUASHFS_NAME_LEN)
+-			break;
+-
+ 		err = squashfs_read_metadata(sb, NULL, &index_start,
+ 				&index_offset, size);
+ 		if (err < 0)
+ 			break;
+ 
+-		res = squashfs_dir_start(le32_to_cpu(dir_index.start_block), msblk);
++		res = squashfs_dir_start(block, msblk);
+ 		if (res < 0)
+ 			break;
+ 
++		start_block = block;
+ 		length = index;
+ 		*next_block = res;
  	}
  
--	return table;
-+	return 0;
- }
-diff --git a/fs/squashfs/squashfs.h b/fs/squashfs/squashfs.h
-index 3b687bf8c12d..f22490f0bea3 100644
---- a/fs/squashfs/squashfs.h
-+++ b/fs/squashfs/squashfs.h
-@@ -71,8 +71,9 @@ extern s64 squashfs_get_lookup_block(struct super_block *sb, u32 ino_num);
- /* fragment.c */
- extern int squashfs_frag_lookup(struct super_block *sb, unsigned int fragment,
- 				u64 *fragment_block, int *fragment_size);
--extern __le64 *squashfs_read_fragment_index_table(struct super_block *,
-+extern int squashfs_read_fragment_index_table(struct super_block *,
- 				u64, u64, unsigned int);
-+extern s64 squashfs_get_fragment_block(struct super_block *sb, u32 fragment);
+-	*next_offset = (length + *next_offset) % SQUASHFS_METADATA_SIZE;
++	*next_offset = ((u64)length + *next_offset) % SQUASHFS_METADATA_SIZE;
  
- /* file.c */
- void squashfs_copy_cache(struct folio *, struct squashfs_cache_entry *,
-diff --git a/fs/squashfs/squashfs_fs_sb.h b/fs/squashfs/squashfs_fs_sb.h
-index a8b7ba44be04..9445a5a4d4a4 100644
---- a/fs/squashfs/squashfs_fs_sb.h
-+++ b/fs/squashfs/squashfs_fs_sb.h
-@@ -59,7 +59,10 @@ struct squashfs_sb_info {
- 	struct address_space			*cache_mapping;
- 	int					next_meta_index;
- 	__le64					*id_table;
--	__le64					*fragment_index;
-+	union {
-+		__le64				*fragment_index_array;
-+		struct squashfs_cache		*fragment_index_cache;
-+	};
- 	__le64					*xattr_id_table;
- 	struct mutex				meta_index_mutex;
- 	struct meta_index			*meta_index;
-@@ -71,6 +74,8 @@ struct squashfs_sb_info {
- 	u64					inode_table;
- 	u64					directory_table;
- 	u64					directory_table_end;
-+	u64					fragment_table;
-+	u64					fragment_blocks_start;
- 	u64					xattr_table;
- 	u64					lookup_table;
- 	u64					lookup_blocks_start;
-@@ -85,5 +90,6 @@ struct squashfs_sb_info {
- 	const struct squashfs_decompressor_thread_ops *thread_ops;
- 	int					max_thread_num;
- 	bool					lookup_table_is_cache;
-+	bool					fragment_index_is_cache;
- };
- #endif
+ 	/*
+ 	 * Translate back from internal f_pos to external f_pos.
+@@ -105,7 +136,8 @@ static int squashfs_readdir(struct file *file, struct dir_context *ctx)
+ 	struct inode *inode = file_inode(file);
+ 	struct squashfs_sb_info *msblk = inode->i_sb->s_fs_info;
+ 	s64 block;
+-	int offset, length, err;
++	int offset, err;
++	loff_t length;
+ 	unsigned int inode_number, dir_count, size, type;
+ 	struct squashfs_dir_header dirh;
+ 	struct squashfs_dir_entry *dire = NULL;
+@@ -161,12 +193,15 @@ static int squashfs_readdir(struct file *file, struct dir_context *ctx)
+ 				squashfs_i(inode)->dir_idx_start,
+ 				squashfs_i(inode)->dir_idx_offset,
+ 				squashfs_i(inode)->dir_idx_cnt,
+-				ctx->pos);
++				i_size_read(inode), ctx->pos);
+ 
+ 	while (length < i_size_read(inode)) {
+ 		/*
+ 		 * Read directory header
+ 		 */
++		if (!squashfs_dir_space(inode, length, sizeof(dirh)))
++			goto failed_read;
++
+ 		err = squashfs_read_metadata(inode->i_sb, &dirh, &block,
+ 					&offset, sizeof(dirh));
+ 		if (err < 0)
+@@ -183,15 +218,22 @@ static int squashfs_readdir(struct file *file, struct dir_context *ctx)
+ 			/*
+ 			 * Read directory entry.
+ 			 */
++			if (!squashfs_dir_space(inode, length, sizeof(*dire)))
++				goto failed_read;
++
+ 			err = squashfs_read_metadata(inode->i_sb, dire, &block,
+ 					&offset, sizeof(*dire));
+ 			if (err < 0)
+ 				goto failed_read;
+ 
+-			size = le16_to_cpu(dire->size) + 1;
++			length += sizeof(*dire);
++			size = le16_to_cpu(dire->size);
++
++			/* size should never be larger than SQUASHFS_DISK_NAME_LEN */
++			if (size > SQUASHFS_DISK_NAME_LEN)
++				goto failed_read;
+ 
+-			/* size should never be larger than SQUASHFS_NAME_LEN */
+-			if (size > SQUASHFS_NAME_LEN)
++			if (!squashfs_dir_space(inode, length, ++size))
+ 				goto failed_read;
+ 
+ 			err = squashfs_read_metadata(inode->i_sb, dire->name,
+@@ -199,7 +241,7 @@ static int squashfs_readdir(struct file *file, struct dir_context *ctx)
+ 			if (err < 0)
+ 				goto failed_read;
+ 
+-			length += sizeof(*dire) + size;
++			length += size;
+ 
+ 			if (ctx->pos >= length)
+ 				continue;
+diff --git a/fs/squashfs/namei.c b/fs/squashfs/namei.c
+index ac32fef1b3c6..e53cb3c21f07 100644
+--- a/fs/squashfs/namei.c
++++ b/fs/squashfs/namei.c
+@@ -61,59 +61,98 @@
+  * (if any) we have managed to read - the index isn't essential, just
+  * quicker.
+  */
+-static int get_dir_index_using_name(struct super_block *sb,
++static unsigned int get_dir_index_using_name(struct super_block *sb,
+ 			u64 *next_block, int *next_offset, u64 index_start,
+-			int index_offset, int i_count, const char *name)
++			int index_offset, unsigned int i_count,
++			loff_t max_index, const char *name)
+ {
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+ 	s64 res;
+-	int i, length = 0, err;
+-	unsigned int size;
+-	struct squashfs_dir_index *index;
++	int err;
++	unsigned int i, index, length = 0, size, start_block, block;
++	struct squashfs_dir_index *dir_index;
+ 
+-	TRACE("Entered get_dir_index_using_name, i_count %d\n", i_count);
++	TRACE("Entered get_dir_index_using_name, i_count %u\n", i_count);
+ 
+ 	if (i_count == 0)
+ 		goto out;
+ 
+-	index = kmalloc(sizeof(*index) + SQUASHFS_NAME_LEN + 1, GFP_KERNEL);
+-	if (index == NULL) {
++	/*
++	 * Translate from external index to internal index.  This is offset by
++	 * 3 because we invent "." and ".." entries.
++	 */
++	max_index -= 3;
++
++	/*
++	 * A valid index starts at a directory header, and there must be enough
++	 * room for a directory header and one directory entry.
++	 */
++	if (max_index < sizeof(struct squashfs_dir_header) +
++				sizeof(struct squashfs_dir_entry) + 1)
++		goto out;
++
++	max_index -= sizeof(struct squashfs_dir_header) +
++				sizeof(struct squashfs_dir_entry) + 1;
++
++	dir_index = kmalloc(sizeof(*dir_index) + SQUASHFS_NAME_LEN + 1, GFP_KERNEL);
++	if (dir_index == NULL) {
+ 		ERROR("Failed to allocate squashfs_dir_index\n");
+ 		goto out;
+ 	}
+ 
+ 	for (i = 0; i < i_count; i++) {
+-		err = squashfs_read_metadata(sb, index, &index_start,
+-					&index_offset, sizeof(*index));
++		err = squashfs_read_metadata(sb, dir_index, &index_start,
++					&index_offset, sizeof(*dir_index));
+ 		if (err < 0)
+ 			break;
+ 
++		/* Sanity check the directory index contents */
+ 
+-		size = le32_to_cpu(index->size) + 1;
+-		if (size > SQUASHFS_NAME_LEN)
++		/* size should never be larger than SQUASHFS_DISK_NAME_LEN */
++		size = le32_to_cpu(dir_index->size);
++		if (size > SQUASHFS_DISK_NAME_LEN)
+ 			break;
++		++size;
++
++		/* The stored index should not be larger than max_index */
++		index = le32_to_cpu(dir_index->index);
++		if (index > max_index)
++			break;
++
++		block = le32_to_cpu(dir_index->start_block);
+ 
+-		err = squashfs_read_metadata(sb, index->name, &index_start,
++		if (i > 0) {
++			/* The stored index should be larger than the previous index */
++			if (index <= length)
++				break;
++
++			/* The start_block should not be less than the previous start_block */
++			if (block < start_block)
++				break;
++		}
++
++		err = squashfs_read_metadata(sb, dir_index->name, &index_start,
+ 					&index_offset, size);
+ 		if (err < 0)
+ 			break;
+ 
+-		index->name[size] = '\0';
++		dir_index->name[size] = '\0';
+ 
+-		if (strcmp(index->name, name) > 0)
++		if (strcmp(dir_index->name, name) > 0)
++			/* Found the index we're looking for. */
+ 			break;
+ 
+-		res = squashfs_dir_start(le32_to_cpu(index->start_block), msblk);
++		res = squashfs_dir_start(block, msblk);
+ 		if (res < 0)
+ 			break;
+ 
+-		length = le32_to_cpu(index->index);
++		start_block = block;
++		length = index;
+ 		*next_block = res;
+ 	}
+ 
+-	*next_offset = (length + *next_offset) % SQUASHFS_METADATA_SIZE;
+-	kfree(index);
+-
++	*next_offset = ((u64)length + *next_offset) % SQUASHFS_METADATA_SIZE;
++	kfree(dir_index);
+ out:
+ 	/*
+ 	 * Return index (f_pos) of the looked up metadata block.  Translate
+@@ -135,7 +174,8 @@ static struct dentry *squashfs_lookup(struct inode *dir, struct dentry *dentry,
+ 	struct squashfs_dir_header dirh;
+ 	struct squashfs_dir_entry *dire = NULL;
+ 	s64 block;
+-	int offset, err, length;
++	int offset, err;
++	loff_t length;
+ 	unsigned int dir_count, size;
+ 
+ 	TRACE("Entered squashfs_lookup [%llx:%x]\n", squashfs_i(dir)->start,
+@@ -162,12 +202,16 @@ static struct dentry *squashfs_lookup(struct inode *dir, struct dentry *dentry,
+ 	length = get_dir_index_using_name(dir->i_sb, &block, &offset,
+ 				squashfs_i(dir)->dir_idx_start,
+ 				squashfs_i(dir)->dir_idx_offset,
+-				squashfs_i(dir)->dir_idx_cnt, name);
++				squashfs_i(dir)->dir_idx_cnt,
++				i_size_read(dir), name);
+ 
+ 	while (length < i_size_read(dir)) {
+ 		/*
+ 		 * Read directory header.
+ 		 */
++		if (!squashfs_dir_space(dir, length, sizeof(dirh)))
++			goto data_error;
++
+ 		err = squashfs_read_metadata(dir->i_sb, &dirh, &block,
+ 				&offset, sizeof(dirh));
+ 		if (err < 0)
+@@ -184,15 +228,22 @@ static struct dentry *squashfs_lookup(struct inode *dir, struct dentry *dentry,
+ 			/*
+ 			 * Read directory entry.
+ 			 */
++			if (!squashfs_dir_space(dir, length, sizeof(*dire)))
++				goto data_error;
++
+ 			err = squashfs_read_metadata(dir->i_sb, dire, &block,
+ 					&offset, sizeof(*dire));
+ 			if (err < 0)
+ 				goto read_failure;
+ 
+-			size = le16_to_cpu(dire->size) + 1;
++			length += sizeof(*dire);
++			size = le16_to_cpu(dire->size);
++
++			/* size should never be larger than SQUASHFS_DISK_NAME_LEN */
++			if (size > SQUASHFS_DISK_NAME_LEN)
++				goto data_error;
+ 
+-			/* size should never be larger than SQUASHFS_NAME_LEN */
+-			if (size > SQUASHFS_NAME_LEN)
++			if (!squashfs_dir_space(dir, length, ++size))
+ 				goto data_error;
+ 
+ 			err = squashfs_read_metadata(dir->i_sb, dire->name,
+@@ -200,7 +251,7 @@ static struct dentry *squashfs_lookup(struct inode *dir, struct dentry *dentry,
+ 			if (err < 0)
+ 				goto read_failure;
+ 
+-			length += sizeof(*dire) + size;
++			length += size;
+ 
+ 			if (name[0] < dire->name[0])
+ 				goto exit_lookup;
+diff --git a/fs/squashfs/squashfs_fs.h b/fs/squashfs/squashfs_fs.h
+index 6ca8d7227a0e..d126db0533dd 100644
+--- a/fs/squashfs/squashfs_fs.h
++++ b/fs/squashfs/squashfs_fs.h
+@@ -32,6 +32,9 @@
+ /* Max length of filename (not 255) */
+ #define SQUASHFS_NAME_LEN		256
+ 
++/* Max on-disk length of filename */
++#define SQUASHFS_DISK_NAME_LEN		255
++
+ /* Max value for directory header count*/
+ #define SQUASHFS_DIR_COUNT		256
+ 
 diff --git a/fs/squashfs/squashfs_helpers.h b/fs/squashfs/squashfs_helpers.h
-index 63ec2ff05074..34f39ba7e9d5 100644
+index ae48564420fa..0d73f2d68824 100644
 --- a/fs/squashfs/squashfs_helpers.h
 +++ b/fs/squashfs/squashfs_helpers.h
-@@ -108,11 +108,37 @@ static inline s32 squashfs_fragment_indexes(u32 fragments)
- 		SQUASHFS_METADATA_SIZE;
+@@ -348,4 +348,11 @@ static inline s64 squashfs_add_indexes(u64 block, s64 blks, struct squashfs_sb_i
+ 
+ 	return block + blks;
  }
- 
--static inline s32 squashfs_fragment_index_bytes(u32 fragments)
-+static inline s32 squashfs_fragment_indexes_bytes(u32 fragments)
- {
- 	return squashfs_fragment_indexes(fragments) * sizeof(long long);
- }
- 
-+static inline s32 squashfs_fragment_indexes_base(u32 fragments)
++
++static inline bool squashfs_dir_space(struct inode *inode, loff_t length, int size)
 +{
-+	return (squashfs_fragment_index(fragments) * sizeof(long long)) & ~(PAGE_SIZE - 1);
++	loff_t space = i_size_read(inode) - length;
++
++	return space >= size;
 +}
-+
-+static inline s64 squashfs_fragment_indexes_start(u32 fragments, struct squashfs_sb_info *msblk)
-+{
-+	s32 base = squashfs_fragment_indexes_base(fragments);
-+	s64 start;
-+
-+	if (S64_MAX - msblk->fragment_table < base)
-+		return -EINVAL;
-+
-+	start = msblk->fragment_table + base;
-+
-+	if (start > msblk->bytes_used)
-+		return -EINVAL;
-+
-+	return start;
-+}
-+
-+static inline s32 squashfs_fragment_indexes_offset(u32 fragments)
-+{
-+	return (squashfs_fragment_index(fragments) * sizeof(long long)) & (PAGE_SIZE - 1);
-+}
-+
- /* inode lookup table defines */
- static inline s64 squashfs_lookup_bytes(u32 inodes)
- {
-diff --git a/fs/squashfs/super.c b/fs/squashfs/super.c
-index 79e26d6d4808..5f695174bf7e 100644
---- a/fs/squashfs/super.c
-+++ b/fs/squashfs/super.c
-@@ -185,6 +185,14 @@ static void squashfs_free_inode_table(struct squashfs_sb_info *msblk)
- 		kfree(msblk->inode_lookup_array);
- }
- 
-+static void squashfs_free_fragment_indexes(struct squashfs_sb_info *msblk)
-+{
-+	if (msblk->fragment_index_is_cache)
-+		squashfs_cache_delete(msblk->fragment_index_cache);
-+	else
-+		kfree(msblk->fragment_index_array);
-+}
-+
- static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
- {
- 	struct squashfs_mount_opts *opts = fc->fs_private;
-@@ -300,6 +308,7 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 
- 	msblk->inode_table = le64_to_cpu(sblk->inode_table_start);
- 	msblk->directory_table = le64_to_cpu(sblk->directory_table_start);
-+	msblk->fragment_table = le64_to_cpu(sblk->fragment_table_start);
- 	msblk->inodes = le32_to_cpu(sblk->inodes);
- 	msblk->fragments = le32_to_cpu(sblk->fragments);
- 	msblk->ids = le16_to_cpu(sblk->no_ids);
-@@ -317,8 +326,7 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	TRACE("Number of ids %d\n", msblk->ids);
- 	TRACE("sblk->inode_table_start %llx\n", msblk->inode_table);
- 	TRACE("sblk->directory_table_start %llx\n", msblk->directory_table);
--	TRACE("sblk->fragment_table_start %llx\n",
--		(u64) le64_to_cpu(sblk->fragment_table_start));
-+	TRACE("sblk->fragment_table_start %llx\n", msblk->fragment_table);
- 	TRACE("sblk->id_table_start %llx\n",
- 		(u64) le64_to_cpu(sblk->id_table_start));
- 
-@@ -433,15 +441,19 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	}
- 
- 	/* Allocate and read fragment index table */
--	msblk->fragment_index = squashfs_read_fragment_index_table(sb,
--		le64_to_cpu(sblk->fragment_table_start), next_table, fragments);
--	if (IS_ERR(msblk->fragment_index)) {
-+	err = squashfs_read_fragment_index_table(sb, msblk->fragment_table,
-+			next_table, fragments);
-+	if (err < 0) {
-+		errorf(fc, "unable to read fragment index table");
-+		goto failed_mount;
-+	}
-+
-+	err = squashfs_get_fragment_block(sb, 0);
-+	if (err < 0) {
- 		errorf(fc, "unable to read fragment index table");
--		err = PTR_ERR(msblk->fragment_index);
--		msblk->fragment_index = NULL;
- 		goto failed_mount;
- 	}
--	next_table = le64_to_cpu(msblk->fragment_index[0]);
-+	next_table = msblk->fragment_blocks_start = err;
- 
- check_directory_table:
- 	/* Sanity check directory_table */
-@@ -493,7 +505,7 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 		iput(msblk->cache_mapping->host);
- 	msblk->thread_ops->destroy(msblk);
- 	squashfs_free_inode_table(msblk);
--	kfree(msblk->fragment_index);
-+	squashfs_free_fragment_indexes(msblk);
- 	kfree(msblk->id_table);
- 	kfree(msblk->xattr_id_table);
- 	kfree(sb->s_fs_info);
-@@ -613,7 +625,7 @@ static void squashfs_put_super(struct super_block *sb)
- 			iput(sbi->cache_mapping->host);
- 		sbi->thread_ops->destroy(sbi);
- 		kfree(sbi->id_table);
--		kfree(sbi->fragment_index);
-+		squashfs_free_fragment_indexes(sbi);
- 		kfree(sbi->meta_index);
- 		squashfs_free_inode_table(sbi);
- 		kfree(sbi->xattr_id_table);
+ #endif
 -- 
 2.47.3
 
