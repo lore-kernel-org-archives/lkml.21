@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797771;
-	b=rFvSI/JUPn3nGhEZwskgh3J+ivvVd9owM6HX0xu7B9KMSF0CBXKRxuhib/Vk9q/WZflz
-	 aYhj+WFCZtNAbtrxGjPN+DYp5Riqc6u5IP8KaoAyzlT2ZcsX4SKEkHjQgM75a/2GBGdcR
-	 sNsVYBNB1wcgbJLakw7dMJbTrpS/RG+dw/nkXsf2s5ujCA2rdYt+eNycXdr00cJmkPsn+
-	 cr5EH9e518DJYUXbpmDf8CWEqPSBDhw9bWIXyeGKmonXTjnHnHUZZ5JCrmtJpCLRHYqTX
-	 ycGaqsBwBEW4YQXcnpWLTC+8OC8hWemC7pK4Gk+eXJLR/NMoj/xevmjzyj8lcCUhMdg==
+	t=1796797788;
+	b=3mhAywiDERvvLbMNV4yINZG/4amr5t+66APUPTN5yKR0JE9Ooz9QHnBJVdGU27lJdJuP
+	 zGd/f9eZVjuWt5PVuNuSdPdbIX5ClpVGlXqdrBX0RkPViUVVY5LL1IxjceqepEAK6gezO
+	 cL1JetDVAyLYcWAJSwg06ic+/iOojPd1Ibf9kUfcpfFRlCIt0wyN8MH8QXoJPDQJMH+dR
+	 x6GbLKgmeMnK43tvT3dZGll6Ce1CbCqKShMI5ZsfzAlfLtQJ1eErFphuRuXMk9OxiKuEv
+	 3OcMrF2Xd9nNh8SgYc8QbmwJTesXZRhXe+r6IB67oD2NOLS5HQWb0VDX/Ir7hZiXeAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797788;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=jlELMz5YArjW1Bgz2E7xsr0dbmHQRpbLpe17rX6Dw44=;
-	b=Opdm/fLepz/qrZNimX2ltebBYQXmfvVi8fpk7W55ZPOKH1P8kHfGaoiUWQ1B3EpwG3Mg
-	 E8Fr0lt5LSiInid6l0o1KK4ZBSd85bDL9Fe4OO+i+HBsxmztQNMEl2fXz4qzJqB2LkH5j
-	 YZEaawSMPXXpyCiLYU21gdIkPExa/gAJonygcBb0CpMShDG33Mmq5ULkpcKWuh8gDsXGb
-	 pJgbff4KmCYzgywqNG4DtaGtovoW0+t1J/LS+JKVrXPAc+krZeImk+qbimv3uuN3ki21E
-	 qOYL31abh6QH21SUTCKKWfZtShJnIWzjvkaGwRL6j4bBnc+wV67jYDg4fuVNHOtKjUA==
+	bh=SG3izr7FikCsiGmGsAe2T0bcQG8yTVR4DHVN+d92oFQ=;
+	b=N5G3HiSzNOe4Qko5dIBCyNMBiMw4zIORoaQbQRuPoyHMv/bcTht5bROndaTrfCAnQLxd
+	 SnNBJFMxNW39KlFrkpccweVebnFy1ZEt8Bz+DIg6mTFhVmuE3HlfyCngz1edBrpQE0HJA
+	 qedp6vPThEjyCuzmKZTitxdsyWhcKeOuyZkK2M6QfdaLB4tPejN8B6ShkG2fi8g1pxrM2
+	 ZdqABqXn8e0U2rXWlNMDR9faajdEBOntMrJHyZ2NktMCSg74Adrxqy65mpWSizevhVAuS
+	 S8wAc8mngbzzxX4mmut9kS5W42L6xqg9Mhfaf1yVIFZ/ud6C/mNNxLZkZMVZD0kmmYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XrjnqqGk;
-	arc=none smtp.remote-ip=91.218.175.218
-Received: from mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NGGt0R3I;
+	arc=none smtp.remote-ip=95.215.58.27
+Received: from mta1.migadu.com (out-27.mta1.migadu.com [95.215.58.27])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B57606A33A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:29:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B57606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B003606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:29:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B003606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XrjnqqGk
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=NGGt0R3I
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=rh6Bj/+7XXMYgghyC+3bbF52f47/ZYNLrs46K0CNaLU=;
+DKIM-Signature: a=rsa-sha256; bh=DPWN1UVLlyIEFMkGaYMjcVklfVHAXM0dz27mSlopyRg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796797769; v=1; x=1797402569;
- b=XrjnqqGkJ/mP+TEqrLdmwM2SUiJXZzH6FLPXYys4zKr4kvLtUGN1mXCbQIICFzBrmmxs1xXj
- UclXDDbDkCzVYbMtMoPFDtWHAirnpyU5VlpkdZtBp8fD70186PEkHl2v0kN9QOTRU244PdvoS7o
- ax34NlIOqbpz4tSOItpzm6YM=
+ t=1796797785; v=1; x=1797402585;
+ b=NGGt0R3I7xn/eXu0HARezxRPHQE9K/iKq/3x1ZRCAPo4+1weIgFXldd1Lk4EVip9zGgwfaVO
+ QyaE1jdS0pVDHDdQcOBztzVzk+ZFc9iHZfHN7aNQDrQE1Nm/djqlXn7eARIWd25qUXu4KYZ1Fns
+ dP9Jp7vuxsc9VTTN6zQtnY5M=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 2996b0020b96a200;
-	Wed, 09 Dec 2026 06:29:28 +0000
-X-Mizu-Trace-ID: 2996b0020b96a200
+Received: by mta10.migadu.com with ESMTPS id 1b11462b8d8768e0;
+	Wed, 09 Dec 2026 06:29:44 +0000
+X-Mizu-Trace-ID: 1b11462b8d8768e0
 X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 08:29:24 +0200
+Date: Wed, 9 Dec 2026 08:29:40 +0200
 From: Matti Vaittinen <matti.vaittinen@linux.dev>
 To: Matti Vaittinen <mazziesaccount@gmail.com>,
 	Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
@@ -67,8 +67,8 @@ Cc: Jonathan Cameron <jic23@kernel.org>,
 	Angelo Dureghello <adureghello@baylibre.com>,
 	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 1/5] dt-bindings: iio: bd79703: Fix VFS explanation
-Message-ID: <81a2be187ea2d3023b962620abd2dfe0827c75d5.1796797097.git.mazziesaccount@gmail.com>
+Subject: [PATCH v3 2/5] dt-bindings: iio: rohm-bd79703: Validate vfs-supply
+Message-ID: <463f8c85d52bd6e39f725a35325886672490be58.1796797097.git.mazziesaccount@gmail.com>
 Reply-To: Matti Vaittinen <mazziesaccount@gmail.com>
 References: <cover.1796797097.git.mazziesaccount@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -81,78 +81,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="sHVEeB1//yL145T3"
+	protocol="application/pgp-signature"; boundary="1E7Zy9GLBhco0j+a"
 Content-Disposition: inline
 In-Reply-To: <cover.1796797097.git.mazziesaccount@gmail.com>
 
---sHVEeB1//yL145T3
+--1E7Zy9GLBhco0j+a
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 =46rom: Matti Vaittinen <mazziesaccount@gmail.com>
 
-The BD79702 and BD79703 have a VFS-pin, which is used as a full-scale
-voltage for part of the outputs. The binding document claims that this
-voltage is used as full-scale voltage for all of the outputs.
+The BD79702 and BD79703 have a separate VFS pin. The voltage supplied to
+this pin is used as a full-scale voltage for some of the analog outputs.
+The BD79700 and BD79701 variants do not have this pin.
 
-Fix the binding document by listing the exact outputs and what is used
-for full-scale voltage.
+The binding incorrectly allows specifying vfs-supply also for those
+variants which don't have the pin.
 
-Fixes: f6ed0ca1d9c3 ("dt-bindings: Add ROHM BD79703")
+Fix this by disallowing the vfs-supply (setting it to false) for other
+ICs but the ones with the VFS-pin.
+
+Fixes: 04f0bc81d601 ("dt-bindings: Add ROHM BD7970x variants")
 Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
 ---
 Revision history:
- v1 =3D> :
- - No changes
+v2 =3D> v3:
+ - New patch
 ---
- .../devicetree/bindings/iio/dac/rohm,bd79703.yaml         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/=
 Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-index c00fa50e42e8..1ec44e62f50b 100644
+index 1ec44e62f50b..33203d517657 100644
 --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
 +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
-@@ -34,13 +34,15 @@ properties:
+@@ -60,6 +60,9 @@ if:
+ then:
+   required:
+     - vfs-supply
++else:
++  properties:
++    vfs-supply: false
 =20
-   vfs-supply:
-     description:
--      The regulator to use as a full scale voltage. The voltage should be
--      between 2.7V .. VCC. Not present on BD79700 and BD79701.
-+      The regulator to use as a full scale voltage for outputs AO1 and AO2
-+      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The voltage
-+      should be between 2.7V .. VCC. Not present on BD79700 and BD79701.
-=20
-   vcc-supply:
-     description:
-       The regulator supplying the operating voltage. Should be between
--      2.7V ... 5.5V. Is used also as a Vfs on BD79700 and BD79701.
-+      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD79700 and
-+      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on BD7970=
-3.
-=20
- required:
-   - compatible
+ allOf:
+   - $ref: /schemas/spi/spi-peripheral-props.yaml#
 --=20
 2.56.1
 
 
---sHVEeB1//yL145T3
+--1E7Zy9GLBhco0j+a
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsY9UQACgkQeFA3/03a
-ocXKzAf/SXlVFO+kFwshGnUtNuwfhGceNhwZWr8c8KX3aAvhrA3aQWBhBzsH5BAw
-rn0l+BkM7R6NXonYOq2bRvR441SEDxejW19WN6mto96yERJEsbaTs9rC40e91T28
-ocVFye1/+8H7Ic56DL6qNDdagpbR8JGYWU6Qgnf1B9QE+Xan58X0r7eI+Gvo1VaY
-1N+8cQ5qndAkuuE84LfhTcYgwhCkrha6xZf0eZcP7yMeTQFRI1Bif0U+f8pNlY4j
-eLnnCw6vqIMRilgl4ZTRdf5DruMjakvZgIiO0EVtpO0QvfAClErZVIf2Y1G3jhnG
-UcvuoEFXgqhs1qV+szJNvVaZUJNz4g==
-=nnEL
+iQEzBAEBCgAdFiEEIx+f8wZb28fLKEhTeFA3/03aocUFAmsY9VQACgkQeFA3/03a
+ocUuaQf+KshWcKj4LqNXOp7Ke+TvWUiXNC+mBR7Tp/bJeuO9bpxjQZhOSAhD0zbR
+nH7JOfZDP9TnUWA0mXrjyKXKrkgC/2ytYciQY7PMn5f3SpZ2JayK9a0fHJGjhpYW
+/vZjyGbUUzzIUTXqdbur6iCmdtN7DwajjbjjeLTl/YUJ5rLuwh0pjoGw+bAoXMmA
+/+jIZTSe8pwpcOrKbqNO/sj5z4lvNsQp2nTwPEhSBsSSDrvadq1H1eNiUTRWQLBb
+g3wGgJrB2m+qG+oITZfb3LiDb/w5bXuMrAV65wc2crAVAyQAw2qJR59DdHDrcxnl
++iYbv4qZzUcegSPmWON1cuibUMYIvw==
+=lk72
 -----END PGP SIGNATURE-----
 
---sHVEeB1//yL145T3--
+--1E7Zy9GLBhco0j+a--
