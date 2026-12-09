@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796788708;
-	b=Vi+IERUBpmlybnuEFQCeDCdWxQxL8/An8wTg/5eoDkm0QR1LwfUe+Hn3koBxpgM6J27Y
-	 LE+0I4fW7wmjA6u11Rb3b3aIW/SFGKc+3oyjdkJtcEFhcOGGVc2DksD6QKo362nVR5p65
-	 epzMx+/7TfMBvZ+gwQRZ7BHfLoc7zM2fSK3WGXhv7/euXOIrNLYxPBpDaOrGv3K20IvXR
-	 n9ca0GHd7uKqegSbd4x3hLOw0phzojqNEdSS+iop3qLyk9cJ02SEFPAAHrx4ZKXwtqSMi
-	 uWVE+gBlyMkJHgBXk6GUSiIz7LTdRddgJZE5G/O7dn+L3egmAHNFNcH8hnflH1VAzXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788708;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796788787;
+	b=akDV79ffiRpeRQTJtnMWQRnSoIvPCjo2rEfWbnv3ysBFh9lJ1yc5tkT0ljbnz2AVFVzd
+	 a49Aw8rDHAYhswzmr3SL3MrWCWAOL1Wxsv9AUpOCh+TlKE9/THzvsgQ9aHCsaoxX325uh
+	 V/B3MPKhSHNW4LeA+IEy1ZTQ456vW/T8dJ0VTCMaGiqlEVcSk9ZeB4nPMfA5fBmc/qPsP
+	 k+HoO1MK+DBn9picEiyhslv0gY/ZWUMqvgVrkMRT1ZnqJMf1TpYw0er9Yq1T/kRXRiA8G
+	 +TPuEsVxaA9G8dWrAzIduNyS7eZb/Tc3XXPYfb+dxsTEgozPbzJSxIVkfIoHA8e4PTQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=;
-	b=ysFtRUlosO7GjF118agsjA/mtEvjIcjSh9yxS6k1Xc+aV2dCC4GarRgML6YpGvXKWH86
-	 o21CORiKeIkPsgYqwOTEyBCXGZsjXMCLaZoS6IDHZMd9/HwMjPxzDBLSyi6BMpJJAWstK
-	 NsAh6PzWu55eCBdkqtERV/DqVzzA44lViZo/eYWw1eFWTM82XL7fxwD+6RNf0V88BhAHH
-	 rOBUjz4A3fxAfNKspAdqlIjPLGrVtcpMhVXolCLPiVntH5clhsTFz0zfRct14wmf6n58D
-	 nfj9By3na/y5/r6lEUBZ4Du/bX8513hSc48pNLFqMBT1HTn98mqcZlownoKdB97jHDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Bh2g7s4V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=EilngKESfLpe9PHaXHVxWeSW08EjLTMXSsUSybnu/mQ=;
+	b=LfCSi1l3XjyqB47aBUo33yoZKRyVem6k2dcsKyCPlvFhA2CbXSPtVwr2SanMTYgmQmK1
+	 9QCm5ZXcNDtOPz3UcHjGzZm1Mk10OufHf91E/6rDr59UO198rP9iIxtGp6dQCkq74x0Ar
+	 MKkxhx9uCwNoEbA/8OdDdCKKtbosFRhhf74Uuv9ErHPfcUriSzGFQ1LECMJx9p3O7Q4OT
+	 b1880U1Qrpob3eHOH6n3Z/Pvyla5eYoQmT4QDhdxUklh2YceLk0pce6lxBUxkpdgpZf6X
+	 sInKvHo2ZgNnLQqx0nh4tdtbXJu2s7VJNqEjyg24bzD7Ccz9XWa88T+W/wmhUBe2Z/w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cNPC9xqr;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297EB606A682
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:58:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 297EB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D024606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:59:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D024606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Bh2g7s4V
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71ae5389c00so286144eaf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:58:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796788706; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ebjn6OcZkr1HGgiVVuuRLB9kTMHCyNPewBiREzpxBuV2DolVX57My3FtBLNJUlo9Vf
-         z751Yk4Yb0yHlT2GZHcGF8d8LPqT9WBTk8lnGyEEiwVTSLUWyTwGdqexjogWzEkwW8r7
-         y5cKdZFjGvIn8gAKEqmLjhS0W8zGjeOROLWiJqDqry23uo2l3e9Q4mECDw5bEarNju2R
-         BtZmGcNR5XxYW/Rl9UlbAWdx2exEO1xqPl5o/PZLB/tBW38nhQNTrIbmn/Amq6fkkbvF
-         qnQxOIQXUhuMPkmYvzh2PjTyXOUA47ygLd3CEakk9Xhi2FNgo5DtOj1NursOvCyTWk4V
-         1Efg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=;
-        fh=oxJHAbXFudfUosLOs5qP4SKdA05fZyluJv3PirEI2EI=;
-        b=XJUG9eUVy1HTwIjCCROdfXs7r6KaqpBI1v8TcEBOStc6rdM0F/k1b/vkkjjL32IGXl
-         7WcNu9xkAV9HVg5SQOfZTBhQBdHeUX+A26D2IVuxCDmzIy5gDNta3/5zuwCrzHYyESSO
-         7bagK4mHlwpkrIcBS5f7oUl263Gxbz3161pLW70gOwRfD1jmf+Y/G9jM3mEJKFVyPun9
-         Es/hey21/Anfg+xILo+zGlt0vdKFdi7PC/dGXnMDYtB+vp2I5H8HiV52mZQR2RDyaxIM
-         i3Ue/qnbg7hqRkbp/ZU6ucIqOZ3YaZeXlZdw0m3xBezbZTncb69hwjoBf3bN+wURTOCP
-         BnOQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cNPC9xqr
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-384c78aa0dbso718212eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:59:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796788706; x=1797393506; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=;
-        b=Bh2g7s4V9xK5fyClPyxghhHuttwghS7BtyN/o6UbIFk6PhHVUnFAb67zWrTugmfUl7
-         nhhisVNxo8m1qY9GebNCh6oOmHFZprbhfXjwLoDsOJA27+Gec6Ijh7WvixfjFaMhr3Za
-         9cGPczDZkWkcKPhs3bRLf3IEIn22Tu4rfn2QP17xKu0jDRWpZx8yBQgtVwtzU1RvnuV/
-         oPy7Tc8S/TLhmb9O3k6ziIbuJeAUErmBXThln123eZ3ACVw+2qA/F2fevIKBaCo1HzAZ
-         YVxmVippxHwUYiyIy82Svahr3qL+zntOSrQF3lxYlkIQ7DSFOyWBKmYPos/ytjBPkVT2
-         HQuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788706; x=1797393506;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796788785; x=1797393585; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=S7rlwbcAHgEcQ7iy+WcSfvo5dskJLjwOEbPgQcT+Jq8=;
-        b=t4qAiyL0x6L6cCftK7ByQuLH0ggwLgno1lMCD51IE0G6RU8HH7ZnkJKg6C5zmSg0SM
-         tQLTmuDk51YJIfkwsC3HD/37gJdXTdjRJ5MQ7vj36ABIrnkZaIdg9T3mXJ3VQ1CA+Z8n
-         5MX41VKiWMlm3KLU+fxZJgsSgi3tbKjUnIJDex8dtzCjn66BcUwLMtcmB62elnzPNBuy
-         VA/tQbXFjQ1uVQJ9IZjFD74W4afWjS9uBAErYGakd0PNqK5+aaaxytJaZB5/HL5Nl7TX
-         Atrs7yAxl24EQfnSS8dMtnQbZ+VWG8o6k0LtNrjWalFl2boW5Ou120rJIR9D3CF20tJr
-         SOZA==
-X-Forwarded-Encrypted: i=1; AL+hErEvqXd+RYhSmO0dSqXnUgnMD8xWFZGdAjs3U9KxdzaGHdgSCZjtf6Pmk0UC/ibFhccZaXUr7tYgjfhzl+g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IeR6Y9VFBO1bHUjaioE5kKX5/kfinX8c/5ECAh3rNGxhOr1Pc
-	RZeaGWNbLoUsiCGTbpDkj/NsainEZZv4UBK8WIaSEfei1oISWzDM6u44f860qdTLzmNWwfZox3R
-	QYfH6E4XK6noKKPe5+AYBl/DATU9AGaCX/XWwGE9ZnA==
-X-Gm-Gg: AZFdTZcd7MVrUiPdYGjhItLcc190TxSw+jXICL925sbU17E8LArDtESONh0ye7moscR
-	usyEQRXxj+gX22pkndH85HT5Bkj1BUdbNYNQF7+aNVOepxLlxZBdWcBMFdqZw8FtleDJ8HR0S9M
-	mlg+LIQ4RkcQbxwNMJnGo2n54ES/Luty41HzqQrIM+NBc/xKZ37zhtU1h3ISSrty67HNfqQ5bHH
-	R4LNXACOeS8lOeHiWstDMzs9eNEVCLCltmYUEbBBrLHgyG17Tktbt6S5yn/j+M0o6aM2DAGyLJ5
-	uMWHDOZoloFj1npmfvxjhONExqGB3uOMIiIhEu2ckyMsWcQbGfDODyJQQPG/cQpTqBxb5fw4Tjc
-	QZFRiilbDZQeR0oHr0c6/RXC6jcMPW1jLrnftjGA=
-X-Received: by 2002:a05:6820:1355:b0:6da:453d:7cdf with SMTP id
- 006d021491bc7-71c29a495bcmr1254287eaf.57.1796788705748; Tue, 08 Dec 2026
- 19:58:25 -0800 (PST)
+        bh=EilngKESfLpe9PHaXHVxWeSW08EjLTMXSsUSybnu/mQ=;
+        b=cNPC9xqrRm0GNfyi5zW/dFY4/EANkj6dFWqUhN4vD6LXzuX9Yfa2qUJ1y47wJMud+E
+         /rlF2QTnAS6wg2VGN+Bv8cWaPho27Xp22e4YZXNljZpkxgLUGrFWyWT7ysyCrFV/ubNq
+         silHaGzwil3eicsVm+YOfWXL4PvDkCdPUEpfoMJFfXdZpx87lYLzAu+8mCzt6JYmAG4D
+         ZXmJRJi3X83yjPejcprXHxEmnpczC0U6Ekg64AWBowmUFDl5TU+RKaxfEc7pfEHNOufa
+         Vk00AYpHX6zKVPab+cgHL7O3Sz7gGFp7cO5dvEUOfwgbzJE57PNTNqoDjYVLVYWoKZIi
+         gRzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796788785; x=1797393585;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EilngKESfLpe9PHaXHVxWeSW08EjLTMXSsUSybnu/mQ=;
+        b=P6R9oMjZKu0pdGrpnlYnwgAkbUNOMdkiAyUjak32G7Z/QM7hcYej8WLXhOMWmI64gF
+         27pxJtNFsU5l3PjvIfGDdQQos3M8BT3wYt/dfzp3n9ztxC0IV11eaO5oDIcpb0qkq/4o
+         FfhTksH3hJ7fYwlsnA7Nl5M2PCZs8SYpMROt1uVYsGe3/O+e0AfbIlVPHP9pIjBW6JN/
+         eX6zMU3lHRdufNsa4fSY5Q0YbTRJvVLEIycJ13rkUthjnjfBuP8XjgMXABHhoC3iWviK
+         bhvf8s2+YHxUDR69MFqzj8YiJKbZz54ThAEmJQhMTw2YIgiHQPUFIQIrTP6fZb2BsqDr
+         XcyQ==
+X-Forwarded-Encrypted: i=1; AL+hErHdc64Wt8n76hslyZAQYYN713N9wW8rVDnwkEaeB7w3valYx7u3CO2XTUMGPL2Tq20ikyXNoNFfV7zzTbo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HTc86ckrPCAzbnGXS+M54mdy9+uOHE8rCGncmgqa1UtUdgl25
+	Iqm2gA9dgzrn6m++FM38NEVIzr0SMSPu5nL4vgXRUaUh7CLw3O/leO04Ds+mDg+L6fr+w17IdSs
+	4a4PfeWhl4g==
+X-Received: from dycqe20.prod.google.com ([2002:a05:7301:fe94:b0:380:bbc3:41bc])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:d817:b0:386:b006:c8
+ with SMTP id 5a478bee46e88-389bc5ca085mr1266683eec.35.1796788785015; Tue, 08
+ Dec 2026 19:59:45 -0800 (PST)
+Date: Tue,  8 Dec 2026 19:59:26 -0800
+In-Reply-To: <20261208215047.2349040-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,602 +78,281 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261130022929.71748-1-cuiyunhui@bytedance.com>
- <0c2c448b-0726-4ea5-b772-70646d8b51c9@huawei.com> <668e9486-6671-42c9-a2f4-ff1149e40b4e@arm.com>
- <CAEEQ3w=LN-Wo98Gqn6mTTbCRCtiwiTDfRZe7VN46BDCqgRFPxA@mail.gmail.com>
- <86781f35-9427-4584-ac39-8d05881e4b9c@arm.com> <CAEEQ3wkp387dd2wzaYcKCF5i5LgVGBUHBCUs9uV8u1jmiVNeUA@mail.gmail.com>
- <e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com>
-In-Reply-To: <e07e9a89-318a-4d16-9d73-6f2e29c37e54@arm.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Wed, 9 Dec 2026 11:58:13 +0800
-X-Gm-Features: Aa3M54opX_ldnnQH1HlA0TzqBE6QMJKiqqLxJZL9WLkzsWRe09apiv5RRQmwFHQ
-Message-ID: <CAEEQ3wm_j2L99TT4R2OX7eWmAdjjnoebCXys8gHjixzNN4c8aA@mail.gmail.com>
-Subject: Re: [External] Re: [RFC PATCH 00/13] resctrl: Introduce a framework
- for logical control IDs
-To: Ben Horgan <ben.horgan@arm.com>
-Cc: Jinjie Ruan <ruanjinjie@huawei.com>, tony.luck@intel.com, reinette.chatre@intel.com, 
-	Dave.Martin@arm.com, james.morse@arm.com, babu.moger@amd.com, 
-	fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
-	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
-	shuah@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org, 
-	rdunlap@infradead.org, x86@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, 
-	linux-doc@vger.kernel.org
+Mime-Version: 1.0
+References: <20261208215047.2349040-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209035943.18788-1-irogers@google.com>
+Subject: [PATCH v2 00/16] perf: Per-env PMUs, cross-arch CPUID matching, and
+ perf_pmu_event cleanup
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>
+Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Ben,
+This series collects the shared foundational prerequisites for upcoming
+perf work -- including per-env PMU reconstruction for recorded perf.data
+metrics / 'perf sysinfo' and layered PMU event/metric support -- into a
+self-contained series that can be reviewed and applied independently.
 
-On Tue, Dec 1, 2026 at 6:18=E2=80=AFPM Ben Horgan <ben.horgan@arm.com> wrot=
-e:
->
-> Hi Yunhui,
->
-> On 01/12/2026 06:28, yunhui cui wrote:
-> > Hi Ben,
-> >
-> > On Mon, Nov 30, 2026 at 11:23=E2=80=AFPM Ben Horgan <ben.horgan@arm.com=
-> wrote:
-> >>
-> >> Hi Yunhui,
-> >>
-> >> On 30/11/2026 14:09, yunhui cui wrote:
-> >>> Hi Ben,
-> >>>
-> >>> On Mon, Nov 30, 2026 at 7:22=E2=80=AFPM Ben Horgan <ben.horgan@arm.co=
-m> wrote:
-> >>>>
-> >>>> Hi Jinjie, Yunhui,
-> >>>>
-> >>>> On 30/11/2026 06:15, Jinjie Ruan wrote:
-> >>>>>
-> >>>>>
-> >>>>> =E5=9C=A8 2026/11/30 10:29, Yunhui Cui =E5=86=99=E9=81=93:
-> >>>>>> Some resource controllers can accept a wider request-ID namespace =
-than
-> >>>>>> the number of configuration entries they provide. Arm MPAM PARTID
-> >>>>>> narrowing is one example: requests carry a PARTID, while an MSC ma=
-ps it
-> >>>>>> to a smaller internal PARTID table. A future RISC-V CBQRI backend =
-is
-> >>>>>
-> >>>>> We have been working on narrow partid  for a long time. Could you p=
-lease
-> >>>>> drop the patches related to MPAM narrow partid?
-> >>>>>> Link:
-> >>>>> https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@hua=
-wei.com/
-> >>>>
-> >>>> As I see it, there are 3 different options for the use of PARTID nar=
-rowing:
-> >>>>
-> >>>> Static mapping.
-> >>>>
-> >>>> A static MPAM PARTID narrowing mapping. Jinjie's existing PARTID nar=
-rowing series [1], is the latest
-> >>>> posting on this. This is an internal mechanism to the MPAM driver to=
- provide more RMIDs to resctrl.
-> >>>> The MPAM driver uses (reqPARTID, PMG) for RMID and intPARTID for CLO=
-SID. This works, without
-> >>>> altering the user interface, resctrl itself or the interface between=
- resctrl and the MPAM driver.
-> >>>> James also has a prototype branch [2] which has some known problems =
-but demonstrates that only the
-> >>>> MPAM driver needs to change.
-> >>>>
-> >>>> At components without PARTID narrowing non-aliasing controls have to=
- be hidden, e.g. any MIN or MAX
-> >>>> controls. The number of controls needs to be sanitized to the smalle=
-st number of intPARTID in any MSC.
-> >>>>
-> >>>> The static mapping is useful for existing systems without many PMG i=
-n hardware and that don't have
-> >>>> important non-aliasing controls on the MSC without PARTID narrowing.=
- If monitors just match on PMG
-> >>>> rather than (PARTID, PMG) as will mostly be the case in MPAMv2 then =
-the static mapping doesn't give
-> >>>> us anything over the default MPAM driver policy of a 1-1 static mapp=
-ing.
-> >>>>
-> >>>> Dynamic mapping.
-> >>>>
-> >>>> A dynamic MPAM PARTID narrowing mapping. Again the MPAM driver uses =
-(reqPARTID, PMG) for RMID and
-> >>>> intPARTID for CLOSID but it changes the mapping at monitor group cre=
-ation to allow more flexible
-> >>>> placement of monitor groups.
-> >>>>
-> >>>> This was prototyped here [3]. Similar to the static mapping in that =
-it provides PMG constrained
-> >>>> MPAMv1 systems a way of having more monitor groups. resctrl would ne=
-ed to have an arch hook to call
-> >>>> into the architecture on monitor group creating so that the MPAM dri=
-ver can create the mapping.
-> >>>> Similar to the static mapping, the non-aliasing controls at MSC with=
-out narrowing must be hidden,
-> >>>> the same intPARTID sanitization is needed and is only relevant for M=
-PAMv1.
-> >>>>
-> >>>> User-controlled mapping.
-> >>>>
-> >>>> The MPAM driver uses reqPARTID for CLOSID and lets resctrl control t=
-he mapping.
-> >>>>
-> >>>> To make full use of MPAM PARTID narrowing the mapping of the request=
- control ID (reqPARTID) to the
-> >>>> internal control configuration (intPARTID) would need to be made vis=
-ible to the user. For each
-> >>>> resctrl resource (L2, L3, MB, MB_NODE)* there could be a set of inte=
-rnal configuration, e.g. for L2:
-> >>>> red, green, yellow and for L3: owl, robin, nightingale and for MB_NO=
-DE: wolf, dog, fox... The
-> >>>> internal configuration would determine the actual hardware values, e=
-.g. red could be the cache
-> >>>> bitmap L2=3D0xff00. And in the schemata file you would specify the i=
-nternal configurations, e.g.
-> >>>> L2:0=3Dred;1=3Dblue
-> >>>> L3:0=3Dowl;1=3Dnightingale
-> >>>> MB_NODE:32=3Dwolf;64=3Dfox
-> >>>>
-> >>>> *L3 and MB will need the same mapping if they are backed by the same=
- MPAM class.
-> >>>>
-> >>>> With a user-controlled mapping there is no need to sanitize to the s=
-mallest number of intPARTID as
-> >>>> each resource/mpam component can have a separate mapping. This allow=
-s having a heteregeneous number
-> >>>> of controls at different points int the system. Non-aliasing control=
-s, on MSC without PARTID
-> >>>> narrowing, don't need to be hidden.
-> >>>>
-> >>>> The user-controlled mapping still makes sense when RMID is not scope=
-d to CLOSID and so the only one
-> >>>> of these proposals than is potentially useful across architectures. =
-It is however a big change to
-> >>>> the resctrl interface and would need some good justification.
-> >>>>
-> >>>> From an MPAM driver point of view the static mapping makes sense to =
-concentrate on first. Any
-> >>>> changes here can be fully within the MPAM driver. After this we can =
-consider whether a dynamic
-> >>>> mapping would be useful or if a user-controlled option supersedes th=
-is. The MPAM policy for when we
-> >>>> make use of the static mapping and if we need any flags will need to=
- be carefully considered so that
-> >>>> we don't make future options harder.
-> >>>>
-> >>>> Yunhui, does your series fall into one of these categories? I haven'=
-t looked in any detail but it
-> >>>> looks to me to be a constrained version of the user controlled mappi=
-ng. What's are the motivating
-> >>>> usecases for this series?
-> >>>
-> >>> Thank you for laying out the three options in detail.
-> >>>
-> >>> As I understand it, the existing Narrow-PARTID work primarily uses
-> >>> additional request PARTIDs to expand the monitoring-group namespace.
-> >>> Please correct me if I have misunderstood or missed anything.
-> >>>
-> >>> The use case I am trying to address is the control-group limit impose=
-d
-> >>> by the smallest internal PARTID table. Consider a simple example wher=
-e
-> >>> the request PARTID range is 0..31, and both A and B support
-> >>> controller-local mapping but have different internal table sizes:
-> >>>
-> >>> Controller A: 32 internal entries
-> >>> Controller B:  8 internal entries
-> >>>
-> >>> The control-group ID is currently tied to the hardware entry number,
-> >>> so the whole system is limited by the smaller table:
-> >>>
-> >>> num_closids =3D min(32, 8) =3D 8
-> >>>
-> >>> This allows only the root group and g1..g7 to be created.
-> >>>
-> >>> Under the current model, g8, which uses ID 8, would need to select
-> >>> entry 8 in both A and B. A has that entry, but B does not, so simply
-> >>> increasing num_closids to
-> >>> 32 would not be sufficient.
-> >>>
-> >>> Similarly, if only B is configured for g1, the desired result would b=
-e:
-> >>>
-> >>> A: g1 -> root entry 0
-> >>> B: g1 -> private entry 1
-> >>>
-> >>> The current ID 1 instead selects entry 1 in both A and B. Although A'=
-s
-> >>> entry 1 can be initialized with the same value as the root entry, it
-> >>> remains a separate
-> >>> entry and consumes capacity.
-> >>>
-> >>> The approach in this RFC is to treat the resctrl control ID as a
-> >>> logical ID. On controllers that support mapping, all logical IDs
-> >>> initially map to root entry 0.
-> >>> Creating a control group allocates only a logical ID, and a private
-> >>> entry is allocated on a controller only when that controller is first
-> >>> explicitly configured through schemata.
-> >>>
-> >>> This would allow g1..g7 to configure only B and g8..g31 to configure =
-only A:
-> >>>
-> >>> Controller A:
-> >>> g1..g7   -> root entry 0
-> >>> g8..g31  -> private entries 1..24
-> >>>
-> >>> Controller B:
-> >>> g1..g7   -> private entries 1..7
-> >>> g8..g31  -> root entry 0
-> >>>
-> >>> In this case:
-> >>>
-> >>> A uses the root entry plus 24 private entries: 25 entries in total
-> >>> B uses the root entry plus 7 private entries:   8 entries in total
-> >>>
-> >>> Neither controller exceeds its local capacity, so all 32 logical
-> >>> control IDs could be provided:
-> >>>
-> >>> Current:  num_closids =3D 8
-> >>> This RFC: num_closids =3D 32
-> >>>
-> >>> My intention is not to expose internal configurations to users. The
-> >>> existing control-group and schemata interfaces remain unchanged, and
-> >>> the kernel establishes the mappings in response to policy writes.
-> >>>
-> >>> Controllers without mapping support would retain their existing
-> >>> limits. The intended change is only that the internal-table size of a
-> >>> mapped controller would no longer impose a global limit on the whole
-> >>> system.
-> >>
-> >> Thanks for the explanation. If I've understood correctly, please corre=
-ct me if not, you're always
-> >> creating 1-1 mappings between reqPARTID and intPARTID except for when =
-you are mapping to the default
-> >> intPARTID. At control group creation the mapping is reqPARTID to 'defa=
-ult intPARTID' and the mapping
-> >> for a resource is changed to reqPARTID->'private intPARTID' when the s=
-chemata is written. Once
-> >> you've exhausted the intPARTID for one control then that control can't=
- be configured away from the
-> >> intPARTID. Assuming that is the case, this breaks the user expectation=
-s of resctrl of always being
-> >> able to write to and configure the schemata file when its there. I wou=
-ld consider this an ABI break.
-> >>
-> >> I do see value in supporting different number of controls for differen=
-t MPAM components or resctrl
-> >> resources but I think we need to be very careful not to break the ABI =
-here and to create a good
-> >> interface.
-> >
-> > Yes, that is how the current RFC behaves. At control group creation,
-> > the request PARTID maps to the default internal PARTID. When a policy
-> > is first written for a controller, a private internal PARTID is
-> > allocated for that group. Once the controller's internal entries are
-> > exhausted, the first private-policy write from another group returns
-> > -ENOSPC.
-> >
-> > I think your ABI concern is fair. Although this behavior is introduced
-> > only when exposing additional logical groups beyond the previous
-> > global limit, changing the default meaning of num_closids and schemata
-> > could still be surprising to existing users.
-> >
-> > One possibility would be to preserve the existing behavior by default.
-> > num_closids would continue to reflect the number of control groups
-> > that all relevant controllers can guarantee, without introducing a new
-> > failure caused by controller-local entry exhaustion.
-> >
-> > The allocation of controller-local entries only when a policy is first
-> > written could then be enabled explicitly through a mount option. In
-> > that mode:
-> >
-> > - num_closids would describe the logical/request-ID namespace;
-> > - a new group would initially select the root entry on mapped controlle=
-rs;
-> > - the first private-policy write for a controller would allocate an
-> > internal entry;
-> > - if the controller's entry pool were full, the write would return
-> > -ENOSPC, and last_cmd_status would identify the affected
-> > resource/domain.
-> >
-> > The default mount would therefore retain the existing behavior, while
-> > users who explicitly select the new mode would also accept
-> > controller-local capacity limits and the corresponding -ENOSPC
-> > behavior.
->
-> I'm still not a fan of this. I think the abi issue still stands and you o=
-nly support one-to-one mappings rather than
-> many-to-one.it is not a full solution for supporting PARTID Narrowing or =
-mapping schemes in other architectures. Having
-> an incomplete solution makes it harder to add a more complete solution la=
-ter.
->
-> >
-> > Would this seem like a reasonable way to address the ABI concern? Do
-> > you have any suggestions for a better interface?
->
-> To make full use of PARTID Narrowing on a system with varying number of i=
-ntPARTID at different resources I think the
-> mapping would have to under user control. You need some way of configurin=
-g the internal controls (perhaps a new set of
-> schemata files) and some way of making the mapping to them from the exist=
-ing schemata files. There is lots more to think
-> about but that's where I'd start.
+Prior version:
+  v1: https://lore.kernel.org/all/20261208215047.2349040-1-irogers@google.com/
 
-Thanks for the feedback. Building on your suggestion of configuring
-internal controls separately and making their mappings user-controlled,
-the following is a proposed extension to RFC v1.
+Earlier history (Patches 1-15 were previously part of v1-v4 of
+"perf: Per-env PMUs, metric event sharing, and recorded event metrics"):
+  v4: https://lore.kernel.org/all/20261207043316.1158103-1-irogers@google.com/
+  v3: https://lore.kernel.org/all/20261120221332.2245191-1-irogers@google.com/
+  v2: https://lore.kernel.org/all/20261113195335.2865725-1-irogers@google.com/
+  v1: https://lore.kernel.org/all/20261103234502.1008382-1-irogers@google.com/
 
-1. What RFC v1 solves and what remains unresolved
+Patch 16 is the mechanical perf_pmu_alias -> perf_pmu_event rename split
+out from the upcoming layered PMU events/metrics series so both
+follow-up series can rebase onto this common base without conflicting on
+pmu.[ch], pmus.[ch], jevents.py, and header.c.
 
-RFC v1 decouples a Group's logical control ID (CLOSID) from the physical
-entry selected at each controller. Each controller can map a request ID
-(the logical ID in this example) to its own private entry or default
-entry. Groups can therefore use a wider ID range than the smallest
-physical table.
+The series is structured into four parts:
 
-The same separation is relevant to MPAM PARTID narrowing and RISC-V
-CBQRI mapping. Sharing a non-default entry requires hardware that allows
-several request IDs to select that entry and a driver that programs
-those mappings.
+1. Core PMU deduplication fix (Patch 1)
+=======================================
 
-Consider A and B both accepting 32 request IDs, with 32 physical entries
-at A and eight at B, including their default entries. The workloads need
-independent cache allocations at A but one shared bandwidth control at B.
+  - Patch 1 stops perf_pmus__scan_skip_duplicates() from skipping core
+    PMUs whose names share a prefix and differ by a numeric suffix (such
+    as armv8_pmuv3_0 and armv8_pmuv3_1), which previously hid all but
+    the first core PMU in 'perf list'.
 
-RFC v1 can give 31 non-root Groups independent A entries while they use
-B's default entry. For a non-default B setting, the posted code instead
-allocates a private B entry for every configured Group:
+2. Per-perf_env PMU state (Patches 2-8)
+=======================================
 
-G1's B =3D 20% -> private EB1
-G2's B =3D 20% -> private EB2
-...
-G7's B =3D 20% -> private EB7
-G8's B =3D 20% -> -ENOSPC
+Previously, core_pmus, other_pmus, and sysfs scanning state were global
+variables in tools/perf/util/pmus.c, preventing perf from maintaining
+both the live host's PMUs and a recorded perf.data session's PMUs at the
+same time.
 
-The hardware could serve all those Groups through one shared 20% entry.
-The remaining limitation is the per-Group allocation rule. Equal-value
-reuse could be added to v1 to reduce these duplicate allocations, but
-the shared configuration would also need clear update semantics.
+  - Patch 2 makes lazy perf_env initialization thread-safe with
+    env->lock and acquire/release fast paths for cached fields.
+  - Patch 3 introduces the host_env() singleton to represent the live
+    host environment explicitly, replacing the global perf_env variable
+    and session->header.env fallbacks.
+  - Patch 4 adds a from_env parameter to perf_pmu__init() to distinguish
+    PMUs reconstructed from perf_env headers from live host PMUs so they
+    never query host sysfs or get cast via container_of() to
+    struct hwmon_pmu or struct drm_pmu.
+  - Patches 5-8 embed struct perf_pmus inside struct perf_env (accessed
+    via perf_env__pmus()) and pass struct perf_pmus explicitly to PMU
+    find helpers, PMU scan helpers, and metricgroup__for_each_metric() /
+    pmu_metrics_table__find().
 
-For example, if G1 and G2 share one 20% entry, a write of 30% through
-G1/schemata still means changing G1 alone. G2 must remain at 20%, which
-can require another entry. An application that wants both Groups to
-change together needs a way to request a shared update instead of two
-independent Group updates.
+3. Architecture-independent e_machine & CPUID matching (Patches 9-15)
+=====================================================================
 
-There is also the creation/configuration guarantee raised in your
-feedback. In v1, mkdir can succeed while B's table is full because the
-new Group uses B's default entry. The first private B schemata write
-then fails with -ENOSPC. The application has created a Group, and may
-have moved tasks into it, before discovering that its intended control
-cannot be configured.
+Now that JEVENTS_ARCH defaults to all, pmu_events_map[] contains tables
+for every architecture. Previously, map_for_cpu() compared the host
+CPUID against every architecture's mapfile.csv entries, find_core_*()
+matched by architecture directory name strings, and strcmp_cpuid_str()
+relied on host-architecture-only __weak overrides in
+arch/{arm64,x86}/util/header.c.
 
-Allocating private entries before mkdir succeeds would move that error
-to Group creation. However, reserving one private B entry for every
-Group would limit this example to seven non-root Groups, bringing back
-the smallest-table limit.
+  - Patch 9 adds e_machine__64bit() and e_machine__same_arch() in
+    dwarf-regs.h (normalizing 32/64-bit pairs such as EM_386/EM_X86_64,
+    EM_PPC/EM_PPC64, and EM_SPARC*/EM_SPARCV9 while keeping EM_ARM and
+    EM_AARCH64 distinct, plus EM_NDS32/EM_RISCV fallbacks for older
+    <elf.h>), and uses e_machine__same_arch() in is_pmu_core_len().
+  - Patch 10 records the ELF machine (e_machine) in struct
+    pmu_events_map (EM_NONE for test and common tables), limits normal
+    host map_for_cpu() lookups to non-EM_NONE tables matching EM_HOST
+    via e_machine__same_arch(), and falls back to the remaining
+    non-common tables when PERF_CPUID is set in the environment (with
+    cache invalidation when PERF_CPUID changes) so PERF_CPUID=testcpu
+    and cross-architecture overrides continue to work without rescanning
+    host-architecture entries.
+  - Patch 11 passes e_machine to find_core_events_table() and
+    find_core_metrics_table() instead of an architecture string.
+  - Patch 12 passes e_machine to strcmp_cpuid_str().
+  - Patch 13 consolidates architecture-specific CPUID matching from
+    arch/{arm64,x86}/util/header.c into common util/header.c dispatched
+    by e_machine: exact comparison for EM_NONE, strict hex MIDR parsing
+    and variant/revision comparison for EM_AARCH64, stepping-aware
+    matching for EM_386/EM_X86_64 (limiting the incomplete-CPUID
+    pr_info() diagnostic to matching vendor prefixes), regex matching
+    for other architectures, and HEADER_CPUID conversion for x86 and
+    PowerPC.
+  - Patches 14-15 move the arm64 CPUID matching test from
+    arch/arm64/tests/ to tests/cpuid-match.c so it runs on every
+    architecture, and add test cases for EM_NONE, x86, PowerPC, RISC-V,
+    s390, and non-hex/malformed arm64 and x86 CPUIDs.
 
-These requirements call for a mechanism that lets users configure a
-shared control, explicitly choose which Groups use it, and distinguish
-updating that shared control from changing one Group's configuration.
-It also needs to make physical allocation explicit, so that requesting
-a new control can fail for lack of capacity while selecting a configured
-shared control requires no additional entry.
+4. PMU event naming cleanup (Patch 16)
+======================================
 
-2. Proposed model
+  - Patch 16 renames struct perf_pmu_alias to struct perf_pmu_event and
+    associated fields/helpers (aliases, sysfs_aliases, cpu_json_aliases,
+    pmu_aliases_parse(), etc.) to their *_events* equivalents, keeping
+    PMU alias_name and external *_pmu__check_alias() intact. No
+    functional change.
 
-G =3D a resctrl Group with tasks, CPU assignments and its own CLOSID
-P =3D a named QoS Policy containing controller configuration
-E =3D a physical control Entry allocated for that Policy
+Changes since v1
+================
+Addressed all 5 findings from Sashiko review:
+- Patch 5: Have perf_env__pmus() return &host_env()->pmus when @env is
+  NULL, host_env(), or has no populated PMUs of its own
+  (read_pmu_types == 0, paired with an acquire/release store in
+  pmu_read_sysfs()), avoiding redundant sysfs scans and split
+  evsel->pmu identity on live sessions (such as 'perf top' or recording
+  sessions).
+- Patch 8: Propagate evlist__session() onto the temporary evlists
+  created in script_find_metrics() (with a NULL check) and parse_ids()
+  so metric group parsing, event parsing, and metric event setup stay on
+  the session's environment instead of falling back to host_env().
+- Patch 10: Add pmu_events_map__is_host_arch() checking
+  map->e_machine != EM_NONE && pmu_events_map__e_machine_matches(map, EM_HOST)
+  in both jevents.py and empty-pmu-events.c, so hosts where EM_HOST
+  defaults to EM_NONE do not match the common table in the first pass
+  and the PERF_CPUID fallback pass skips host-architecture entries
+  already checked in the first pass.
 
-G / CLOSID -- binds to --> P -- owns --> E
+Testing
+=======
+Built cleanly (0 warnings) with both GCC and Clang (DEBUG=1, including
+thread-safety analysis, mypy, pylint, and empty-pmu-events.log checks).
+Verified with 'perf test' ("Sysfs PMU tests", "PMU JSON event tests",
+"CPUID matching", "Simple expression parser", "Parse and process
+metrics", "Synthesize MMAP2 events with PROCMAP_QUERY", "perf script
+tests") and manual PERF_CPUID=testcpu, PERF_CPUID=GenuineIntel-6-55,
+PERF_CPUID=common, and cross-architecture PERF_CPUID=0x00000000410fd0c0
+checks on x86_64.
 
-Controls using the same hardware mapping table belong in one Policy.
+This patch series was prepared with the assistance of Gemini (code
+refactoring, review-feedback fixes, and cover letter drafting).
 
-A Policy has its own schemata. Its first successful configuration
-allocates and programs its physical entries; for example, configuring
-PB1 at B with 20% allocates EB1. PB1 then owns EB1 until the Policy is
-explicitly deleted. This configuration operation returns -ENOSPC if
-the required entries are unavailable. Policies consume no CLOSIDs.
+Ian Rogers (16):
+  perf pmus: Don't skip core PMUs as duplicates
+  perf env: Make lazy perf_env initialization thread-safe
+  perf env: Add host_env() singleton
+  perf pmu: Add from_env parameter to perf_pmu__init()
+  perf pmus: Introduce struct perf_pmus and perf_env__pmus()
+  perf pmus: Pass struct perf_pmus to find helpers
+  perf pmus: Pass struct perf_pmus to scan helpers
+  perf metricgroup: Pass struct perf_pmus to
+    metricgroup__for_each_metric()
+  perf dwarf-regs: Add e_machine__same_arch()
+  perf pmu-events: Add e_machine to struct pmu_events_map
+  perf pmu-events: Pass e_machine to find_core_*_table()
+  perf header: Pass e_machine to strcmp_cpuid_str()
+  perf header: Support CPUID matching across all architectures
+  perf test: Make the CPUID matching test architecture independent
+  perf test: Add CPUID matching tests for other architectures
+  perf pmu: Rename perf_pmu_alias to perf_pmu_event
 
-Creating a Group allocates a CLOSID and automatically binds it to the
-default Policy at each controller. Resctrl establishes those default
-mappings before mkdir returns success, so the Group can immediately
-receive tasks and CPUs under the default controls.
+ tools/perf/arch/arm/util/auxtrace.c           |   9 +-
+ tools/perf/arch/arm/util/cs-etm.c             |   3 +-
+ tools/perf/arch/arm64/include/arch-tests.h    |   1 -
+ tools/perf/arch/arm64/tests/Build             |   1 -
+ tools/perf/arch/arm64/tests/arch-tests.c      |   4 -
+ tools/perf/arch/arm64/tests/cpuid-match.c     |  37 --
+ tools/perf/arch/arm64/util/header.c           |  48 --
+ tools/perf/arch/arm64/util/pmu.c              |   3 +-
+ tools/perf/arch/x86/tests/amd-ibs-period.c    |   5 +-
+ .../arch/x86/tests/amd-ibs-via-core-pmu.c     |   3 +-
+ tools/perf/arch/x86/tests/hybrid.c            |   6 +-
+ tools/perf/arch/x86/tests/topdown.c           |   6 +-
+ tools/perf/arch/x86/util/auxtrace.c           |   9 +-
+ tools/perf/arch/x86/util/evsel.c              |   6 +-
+ tools/perf/arch/x86/util/header.c             |  64 ---
+ tools/perf/arch/x86/util/intel-bts.c          |   4 +-
+ tools/perf/arch/x86/util/intel-pt.c           |   4 +-
+ tools/perf/arch/x86/util/pmu.c                |  10 +-
+ tools/perf/arch/x86/util/topdown.c            |   3 +-
+ tools/perf/bench/maps.c                       |  11 +-
+ tools/perf/bench/pmu-scan.c                   |  16 +-
+ tools/perf/bench/synthesize.c                 |  29 +-
+ tools/perf/builtin-buildid-list.c             |   5 +-
+ tools/perf/builtin-inject.c                   |   3 +-
+ tools/perf/builtin-kallsyms.c                 |  12 +-
+ tools/perf/builtin-kvm.c                      |   8 +-
+ tools/perf/builtin-list.c                     |  19 +-
+ tools/perf/builtin-lock.c                     |   6 +-
+ tools/perf/builtin-record.c                   |   2 +-
+ tools/perf/builtin-script.c                   |  12 +-
+ tools/perf/builtin-stat.c                     |  10 +-
+ tools/perf/builtin-top.c                      |  17 +-
+ tools/perf/builtin-trace.c                    |  18 +-
+ tools/perf/perf.c                             |   9 +-
+ tools/perf/pmu-events/empty-pmu-events.c      |  59 +-
+ tools/perf/pmu-events/jevents.py              |  70 ++-
+ tools/perf/pmu-events/pmu-events.h            |   9 +-
+ tools/perf/tests/Build                        |   1 +
+ tools/perf/tests/builtin-test.c               |   1 +
+ tools/perf/tests/code-reading.c               |   5 +-
+ tools/perf/tests/cpuid-match.c                | 144 +++++
+ tools/perf/tests/dlfilter-test.c              |   5 +-
+ tools/perf/tests/dwarf-unwind.c               |   5 +-
+ tools/perf/tests/event_groups.c               |   4 +-
+ tools/perf/tests/expand-cgroup.c              |   3 +-
+ tools/perf/tests/hwmon_pmu.c                  |   4 +-
+ tools/perf/tests/maps.c                       |  21 +-
+ tools/perf/tests/mmap-basic.c                 |   6 +-
+ tools/perf/tests/mmap-thread-lookup.c         |   5 +-
+ tools/perf/tests/namespaces.c                 |   6 +-
+ tools/perf/tests/parse-events.c               |  38 +-
+ tools/perf/tests/parse-metric.c               |   3 +-
+ tools/perf/tests/pmu-events.c                 |  33 +-
+ tools/perf/tests/pmu.c                        |   3 +-
+ tools/perf/tests/symbol-lazy.c                |   6 +-
+ tools/perf/tests/symbols.c                    |   7 +-
+ tools/perf/tests/tests.h                      |   1 +
+ tools/perf/tests/uncore-event-sorting.c       |   6 +-
+ tools/perf/trace/beauty/perf_event_open.c     |   4 +-
+ tools/perf/util/aslr.c                        |   7 +-
+ tools/perf/util/cputopo.c                     |   5 +-
+ tools/perf/util/debug.c                       |   6 +-
+ tools/perf/util/drm_pmu.c                     |  16 +-
+ tools/perf/util/env.c                         | 341 +++++++----
+ tools/perf/util/env.h                         |  21 +
+ tools/perf/util/evlist.c                      |  16 +-
+ tools/perf/util/evlist.h                      |   2 +
+ tools/perf/util/evsel.c                       |  20 +-
+ tools/perf/util/evsel_fprintf.c               |   6 +-
+ tools/perf/util/evsel_fprintf.h               |   4 +-
+ tools/perf/util/expr.c                        |   3 +-
+ tools/perf/util/header.c                      | 206 ++++++-
+ tools/perf/util/header.h                      |   6 +-
+ tools/perf/util/hwmon_pmu.c                   |  20 +-
+ tools/perf/util/include/dwarf-regs.h          |  45 ++
+ .../util/kvm-stat-arch/kvm-stat-powerpc.c     |   3 +-
+ tools/perf/util/machine.c                     |  16 +-
+ tools/perf/util/machine.h                     |  28 +-
+ tools/perf/util/mem-events.c                  |   5 +-
+ tools/perf/util/metricgroup.c                 |  79 ++-
+ tools/perf/util/metricgroup.h                 |  18 +-
+ tools/perf/util/parse-events.c                |  99 ++--
+ tools/perf/util/parse-events.h                |   3 +
+ .../perf/util/perf-regs-arch/perf_regs_x86.c  |  11 +-
+ tools/perf/util/perf_api_probe.c              |   3 +-
+ tools/perf/util/perf_event_attr_fprintf.c     |   7 +-
+ tools/perf/util/pfm.c                         |   6 +-
+ tools/perf/util/pmu.c                         | 529 +++++++++---------
+ tools/perf/util/pmu.h                         |  48 +-
+ tools/perf/util/pmus.c                        | 359 +++++++-----
+ tools/perf/util/pmus.h                        | 261 ++++++++-
+ tools/perf/util/print-events.c                |  10 +-
+ tools/perf/util/probe-event.c                 |   5 +-
+ tools/perf/util/python.c                      |   4 +-
+ tools/perf/util/rwsem.h                       |   6 +
+ tools/perf/util/s390-sample-raw.c             |  16 +-
+ tools/perf/util/session.c                     |  37 +-
+ tools/perf/util/session.h                     |  22 +-
+ tools/perf/util/stat-display.c                |   4 +-
+ tools/perf/util/stat-shadow.c                 |   3 +-
+ tools/perf/util/tool_pmu.c                    |   5 +-
+ 101 files changed, 2075 insertions(+), 1088 deletions(-)
+ delete mode 100644 tools/perf/arch/arm64/tests/cpuid-match.c
+ create mode 100644 tools/perf/tests/cpuid-match.c
 
-Users can then bind G1 to a configured Policy such as PB1 at B. This
-records G1's binding to PB1 and programs its hardware request ID to EB1.
-Binding G2 to PB1 programs its different request ID to the same EB1,
-without another B allocation:
 
-G1 / ID1 --+
-            +--> PB1 --> EB1 =3D 20%
-G2 / ID2 --+
+base-commit: a8f12b3d8ab070014eb2908791e52381ddeff077
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-Applications requiring a particular non-default control before a
-workload starts can configure and bind the Policy before assigning tasks.
-
-With independent tables at A and B, the 32/8 example becomes:
-
-Group / CLOSID | A Policy / Entry  | B Policy / Entry
-G1  /  1       | PA1  -> EA1       | PB1 -> EB1
-G2  /  2       | PA2  -> EA2       | PB1 -> EB1
-...            | ...               | ...
-G31 / 31       | PA31 -> EA31      | PB1 -> EB1
-
-This uses 31 non-root entries at A and one at B, preserving RFC v1's
-larger Group space while supporting a user-selected non-default B
-control. B's physical capacity limits the number of resident B Policies;
-the Group ID range is bounded by the request IDs all controllers accept.
-
-Editing PB1 updates EB1 for every Group bound to it. To change G1 alone,
-users bind it to another configured Policy or configure a new one first.
-A new independent configuration can fail to acquire an entry, leaving
-G1's current binding intact. Separately named Policies remain
-independently editable even if their values match; Groups deliberately
-share a control by binding to the same Policy.
-
-Policy lifetime is independent of Group lifetime. Removing G1 leaves
-PB1 available to G2. PB1 also remains configured after its last Group
-is removed, until users delete it. Policy deletion returns -EBUSY while
-a Group or unfinished hardware operation still uses it.
-
-For compatibility, the existing numeric Group interface would remain
-the default, with the new Policy interface enabled explicitly through
-a mount option such as -o policy.
-
-The specific file layout and binding syntax can be discussed once
-the overall direction is agreed.
-
-Would this be a reasonable direction to take for RFC v2?
-
-Thanks,
-Yunhui
-
->
-> Thanks,
->
-> Ben
->
-> >
-> > Thanks,
-> > Yunhui
-> >
-> >>
-> >> Thanks,
-> >>
-> >> Ben
-> >>
-> >>>
-> >>> I hope this clarifies the use case I am trying to address. I would
-> >>> appreciate your thoughts on whether this distinction makes sense.
-> >>>
-> >>> Thanks,
-> >>> Yunhui
-> >>>
-> >>>>
-> >>>> [1] https://lore.kernel.org/all/20261020134239.3921377-1-ruanjinjie@=
-huawei.com/
-> >>>> (Same link as in Jinjie's message)
-> >>>> [2] https://git.kernel.org/pub/scm/linux/kernel/git/morse/linux.git/=
-log/?h=3Dmpam/narrowing/v0
-> >>>> [3] https://lore.kernel.org/all/20260413085405.1166412-1-zengheng4@h=
-uawei.com/
-> >>>>
-> >>>> Thanks,
-> >>>>
-> >>>> Ben
-> >>>>
-> >>>>>
-> >>>>>
-> >>>>>> expected to need a similar mapping from request RCIDs to controlle=
-r-local
-> >>>>>> entries. Resctrl currently uses one ID both to identify a control =
-group
-> >>>>>> and to select its hardware entry, so the smallest table limits the=
- number
-> >>>>>> of groups exposed to user space.
-> >>>>>>
-> >>>>>> The framework uses a logical control ID in generic resctrl while e=
-ach
-> >>>>>> architecture selects a hardware entry according to its own model:
-> >>>>>>
-> >>>>>>                          generic resctrl
-> >>>>>>                         logical control ID
-> >>>>>>                                 |
-> >>>>>>              +------------------+------------------+
-> >>>>>>              |                  |                  |
-> >>>>>>             x86             arm64 MPAM       RISC-V CBQRI
-> >>>>>>         direct index        MSC mapping     mapping (proposed)
-> >>>>>>              |                  |                  |
-> >>>>>>        hardware entry     internal PARTID    controller entry
-> >>>>>>
-> >>>>>> Without controller-local request-ID mapping, the same request ID d=
-irectly
-> >>>>>> indexes every controller. If g1 configures only A and g2 only B, g=
-1
-> >>>>>> cannot select its private entry in A and B's root entry while g2 m=
-akes
-> >>>>>> the opposite selection. Each group therefore consumes an entry in =
-both
-> >>>>>> controllers. Controller-local mapping makes these selections indep=
-endent,
-> >>>>>> so A needs entries only for the root group and g1 while B needs on=
-ly the
-> >>>>>> root group and g2.
-> >>>>>>
-> >>>>>> This series gives control groups logical IDs. A new group initiall=
-y
-> >>>>>> selects the root policy and consumes no private entry on a narrowi=
-ng
-> >>>>>> controller. Its first explicit policy write allocates and programs=
- an
-> >>>>>> entry only on the affected controllers, then publishes the
-> >>>>>> request-to-internal ID mapping. Controllers that have not been con=
-figured
-> >>>>>> continue to follow the root policy. A same-value write still creat=
-es a
-> >>>>>> private policy, so a later root update does not change it.
-> >>>>>>
-> >>>>>> Entry reservation is completed before a multi-controller policy up=
-date
-> >>>>>> and mapping changes are published only after the entries are progr=
-ammed.
-> >>>>>> Group removal maps requests back to the root entry before an inter=
-nal
-> >>>>>> entry or logical ID can be reused. CDP keeps separate data and cod=
-e root
-> >>>>>> entries so the default policies remain distinct.
-> >>>>>>
-> >>>>>> Identity-mapped architectures retain their current behavior, and I=
-/O
-> >>>>>> allocation continues to address a hardware entry directly. The gen=
-eric
-> >>>>>> framework supports both direct-index and mapped controllers. The R=
-ISC-V
-> >>>>>> backend itself is outside this series.
-> >>>>>>
-> >>>>>> Base: next-20261127
-> >>>>>>
-> >>>>>> Yunhui Cui (13):
-> >>>>>>   resctrl: Introduce interfaces for logical control IDs
-> >>>>>>   resctrl: Add prepare, commit and abort hooks for control updates
-> >>>>>>   resctrl: Add a release hook before logical control ID reuse
-> >>>>>>   arm_mpam: Record PARTID narrowing capacity per MSC
-> >>>>>>   arm_mpam: Select PARTID narrowing per component
-> >>>>>>   arm_mpam: Add an internal PARTID allocator
-> >>>>>>   arm_mpam: Add request-to-internal PARTID mapping
-> >>>>>>   arm_mpam: Apply PARTID narrowing to resctrl control groups
-> >>>>>>   arm_mpam: Separate request and internal PARTID limits
-> >>>>>>   arm_mpam: Map CDP data and code defaults separately
-> >>>>>>   arm_mpam: Add kunit tests for PARTID narrowing
-> >>>>>>   selftests/resctrl: Add a test for control ID allocation and reus=
-e
-> >>>>>>   docs/resctrl: Document logical control IDs and hardware entries
-> >>>>>>
-> >>>>>>  Documentation/filesystems/resctrl.rst         |  88 ++
-> >>>>>>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +-
-> >>>>>>  drivers/resctrl/mpam_devices.c                | 857 +++++++++++++=
-++++-
-> >>>>>>  drivers/resctrl/mpam_internal.h               |  25 +-
-> >>>>>>  drivers/resctrl/mpam_resctrl.c                | 288 +++++-
-> >>>>>>  drivers/resctrl/test_mpam_devices.c           | 619 ++++++++++++-
-> >>>>>>  drivers/resctrl/test_mpam_resctrl.c           | 172 ++++
-> >>>>>>  fs/resctrl/ctrlmondata.c                      |  28 +-
-> >>>>>>  fs/resctrl/rdtgroup.c                         |  18 +-
-> >>>>>>  include/linux/resctrl.h                       |  17 +-
-> >>>>>>  .../testing/selftests/resctrl/ctrl_id_test.c  | 380 ++++++++
-> >>>>>>  tools/testing/selftests/resctrl/resctrl.h     |   1 +
-> >>>>>>  .../testing/selftests/resctrl/resctrl_tests.c |   1 +
-> >>>>>>  13 files changed, 2470 insertions(+), 62 deletions(-)
-> >>>>>>  create mode 100644 tools/testing/selftests/resctrl/ctrl_id_test.c
-> >>>>>>
-> >>>>>
-> >>>>
-> >>>>
-> >>
->
