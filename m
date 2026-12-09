@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817331;
-	b=P4NEiLP2XCReihv51LLURg9+K7EDC+AIRJ6fuHtaBOTjGQ5gAwyX1jD9Z23gTMJxr+Hu
-	 PPZhdMM0jsPllbv9vGojhlDzzpdZmJN9h2Tsd5BdWgthzR3awU/6JwxPiE902DvQsXJGB
-	 1k5igrc3koaCPUS7mdAk1YkugpdVB7ECxTcIwhbe0kV0JOYDSxVXDlzFX/Rg6f2jOWvpw
-	 DHTzTbkn7I/LXjVRIboK5HGNxsAhjw175SLeCeYavae89TJZDuMW2MG1A/piUMhnQdbJi
-	 BSeQTgi70nZwDNgI/ebTZJRWBJfpfdBQoepn76iwSlZsbeV49HbaUuvGPlgaXTTCZOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817331;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=FpLK+AuqP9Vx89okMph3EMHPeSCRoU9q31cwlJ1J4NM=;
-	b=wvGCX6WlgHrK9OA1F2IZT/uxZ8fWX1HfRhea5/EXwCGfAdHu3LUZ83cryZk5kA7htB5z
-	 C9FIWA36hWsKlYg9ZhNBU7GjDBQy8Hh6kMHHvSfnD/IF93vKTJOS0YfFWjxoSrEvubQwc
-	 H2jAcTxViZmjf7BpzzCOF0BqkSwdsauLezsX8DoamZjMmzInAUJyQk3ZDmp1c5h/6le3F
-	 OmlauCQy81eyqJTkAwmfIZofDOBhwC8EHbINpx27jotbwu+AJH26IkvIcZcsSrFMmLyry
-	 AfCitCBgW0R1uXbfzf6IpgCrO1ZS5ISYlWap9AgwXUBooBcg4QEJXVIheqaHyU0eudg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z2IKD6EN;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796817441;
+	b=E7LHSs/3NC8IDaN8IZ2wPLiG+9WQrksH4hCRQ7ySf6FIQgGZpQNz/rPPQylMcMO8lddW
+	 JzCt1Vj5Vr+YbmgYK6Pwi9BkF0qmhp+ykER26Nuzin2k6DO4bm6MRHY6PHp+B6SHx2o8x
+	 TnrB6EQ4dVJtqZiwLx2A5lFVvr4cEZDRQymGWmze2e/FOsVfGWJR1c0UyWwAKWGG1HzYx
+	 oGgAfiX0eQrBIyEdHOPWG366pR1E2rR5Pv79X3S6R6O761enXQNct2PkKdLGxg3u7lZLm
+	 8uzJXt4vMe+qpXFClNzh8HxPTL+cdN1Q9JQVrxR9TjXjzXLQp4RfV8fSKG6RNlDPx8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
+	b=i5Y+TUiH5wW/deBeckwLFQFEg9zI52Cw5/MW1ajgFzggz1BobBtOD1z+W7YN69VCHkHG
+	 bATw3M6/ZZeqipl/f0hsFNTEiOL14CVWb9lFuGPtjEj7H1HB8D+t3dDDd1vlEnJIQWLYY
+	 GKqxT5vuRSvscyNschBFlDCTPr3LymYInw5iKG7AMvxQmhLE3DjBl7xlPMX4cqDf0uD5p
+	 86Z7Ec0tec/hZGduWUtgA+wDZH3HeJjAnXO+9I9Le31Bj3jZJWuMGQWfM0VHfyCLjIKKq
+	 IGI7hKRxxxJ7xeBxOMriUTFP0bKqjdRhdxGM2Mz2M3OtjRoW8CvAIjL8yR6NKonb5SQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=H3aEZwaW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DC7606A32D;
-	Wed,  9 Dec 2026 11:55:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DC7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C119606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:57:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C119606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z2IKD6EN
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=H3aEZwaW
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71ad5f20016so481820eaf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:57:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796817439; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dO4PPyYcxmnbBCqcvTiBamBjdmPTTAv9Pguf+bV2U+XeV8rNEvYiyCQnnyycJ+pcNQ
+         iuGMYD4wmGpU3BHVE5PQM4LJXKgdbGpCtHVJxyDZ/+AMTjHi7EZtZ5KyQQiPwiLrJMxt
+         kZEncGL+cut+pfZSvKht3VAocg+hDMZHm6V3/x87ePRvzKIczLttGQboRtKrmIZpt9oF
+         rnwURAH0uWLP9CmasOJ4Pd8Khli82rxszHTeGe8XtGqB0igAiQEpuyYwhBYDXLedPk/O
+         0HNM0zVIcJYpby/nhaxEXGPHacfYZBBLIW9DKD5AjcyhK72KEM3pMm1Uq4rpQrQm+/p1
+         n2WQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
+        fh=z8L8gLqQZAktaMijSNw46ZZHA5qJE6eQM3bCzMLCciY=;
+        b=m6eUp4Dznnkq8AxbLUYX+igWyWEeq5v4sUT3weiCquDqtCaIoHJXuezQpqr5Zp7f4S
+         tWKr0giGz27QEHFVIblKm1AYcbWnAgwfeg74VYvUvBY4x8gwL0mo73pzaLdKeZcwBTZC
+         ZwzPf9fyaC0JdRTmNdAhAXCbqAKf4IPb7SP5meKqbfXQ+Ezc16QnVzprVVsFFsvgkJ57
+         vNn3Ls1NS3vES3KBigrzBrLv8wG28LkPkNuJrni57dM8n0CJK0UCZyTKf6VJA6xr0tNO
+         Ydp4aK878MGA5AhjMBBbJ9U9yF0zfoHs7zs1SKsAEzBoIO+mxb8DGmHL6CGU+fsRud/5
+         8Yqw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796817331; x=1828353331;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=FpLK+AuqP9Vx89okMph3EMHPeSCRoU9q31cwlJ1J4NM=;
-  b=Z2IKD6ENbPWzYBysl2Th61434f6vXFQjIP0PeOaDSUPUuc6qpae59hqc
-   evPBoUZKS1e4BtdLy/bWjdaTjhnrRo/EXfyUbUwFuc2/QR+D5xUQph0BG
-   /bm0Fzv2piQn0Dn/MHMhjJCnjVukHC7cSnD5kSTDPlCFdBV0E48r6E57c
-   7W276/FPuK6ojqbaLEGvMqrO31JS4Li3AXoL7temPKKzOFKAekrp0HNcc
-   tfTScUcDTn908BXjPFx2DKQt7kO5nTCVCygsXFBJPKn+u95NSNHDms6Hd
-   sJZKZpT516C6XaUX2IwKYQMzh3CiGAMlndKzdsBey9qtOWVxCcUADNOLZ
-   A==;
-X-CSE-ConnectionGUID: n5s8VynzQMymHS6xZTjBbw==
-X-CSE-MsgGUID: rnT728evREmoqaizkzF/GA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5722578"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5722578"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:55:30 -0800
-X-CSE-ConnectionGUID: dO8+3WGYT1GpqTarESd6Ig==
-X-CSE-MsgGUID: hUCIGdtTSwKcGfL4zVVwDA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15155496"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:55:27 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 9 Dec 2026 13:55:23 +0200 (EET)
-To: Yang Siyuan <hsyysy@163.com>
-cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
-    x86@kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-    Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-    Dave Hansen <dave.hansen@linux.intel.com>, 
-    "H . Peter Anvin" <hpa@zytor.com>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v4 01/13] PCI: Avoid underflow when clipping a resource
- to a region
-In-Reply-To: <20261208153307.3326815-2-hsyysy@163.com>
-Message-ID: <4af01395-3afd-a4b0-6b45-6c6575d2ec0a@linux.intel.com>
-References: <20261208153307.3326815-1-hsyysy@163.com> <20261208153307.3326815-2-hsyysy@163.com>
+        d=bytedance.com; s=google; t=1796817439; x=1797422239; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
+        b=H3aEZwaWUKbJa7yJmqGCYG/4oZFyJWnTjzZG7lHZkMd+esAA5g8LmsohBshOpgzkZE
+         M/I8Pl7WP3OoBZ+z5+9pdOlP3gvoikTe7YpWBE+c+rM0fh6OgqRAYvCDgvJkNviIxDj2
+         uWTrHAODAhCpHj08zsDrc7JTrfdXeoBDvgn6NKViVEww1AoSWaJDKD3ypWwRuABV0/gD
+         x6bGhuLHNMnW/Pi4MOf8fn8LgJMpR85R4iWCsJWSYeHIYJsamH/LhZqAh/+EGHAd5d14
+         BiB2PYG3EmeVwMrbUkF3i2aryp5p6tFlsT+v3buRWDIQRkcF8sfdyrqaAyY6n4Td+qpQ
+         b8nQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796817439; x=1797422239;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
+        b=JChTetrFlt/w5Lf6IwdYSjLyYydMOpQoel3I1dsIdVsDk0YveQ4Z79zfn/tBcTsCv/
+         YtVkMyJgY27v/FUq7GfV4anGOK8onhux843SsZWN9n7/+BXgWgmSG4sbVBMdYJftlCU/
+         pumcMN3uliNi6G9DdUI42mnUrUFx/drUIYYWS386Ct7nDZtT3eDBuwMq4W+qaKdgyC8d
+         uJMhGo1gf8zafDBAnXWnu0lMvCSVGUUZok1sy9I0Uc3gCSvb1pWKjMEQY67vhgvQNzDQ
+         P/4rFoklMkBmv0ZyvF4jMRJ2RbsSHcwuTgA4IVSpQOX/emO61EGGB+NxxTaY5uluOU1N
+         8KWw==
+X-Forwarded-Encrypted: i=1; AL+hErGwZ9LZzmXrfvAjCiApxWgOMF77gHl2AGsGfTIx6iB9CQGTKaJrDS+N+Qx/BZRSRCmhc8rPFiSjv51k7WI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lFRG2bKfZ1He/NL5GEcr/fr0IU9BMR311/yfKE/a+4npzZXuP
+	j0+FBxXcQzYA/KWxcBC+acYcR+VIFXa4i6qu3T3gbIApQ6Je0BEkIed5yn+MTjPA91ZUhEdz5ld
+	W5IHFYGkNukNC50qP8rvaVVZ9pyDJWvE56MQh1PE+7A==
+X-Gm-Gg: AZFdTZc0CWvoKutHKuoScRXW0jkpHt7stHmyBrx8/Oe+d4pZAEsBDU3wZg46M1eoh7A
+	tJAYk9BztRMr4VuzKW2AN/lQN3sK7IAQvCP/vMIZyw6PP9rjPWpjwH0U27OBAdCni6Mxe0623e9
+	kenLWSF/6bfVW8mpwWKJiHYMk2MSVBEz6vDnj++UOY0Frb0xv5aSgao57bvs+9gt1lDoziRalLy
+	G4q7znAify935L79H8K3fFhlZAVA7NpOhkjq+XUkbtUyPgS059txThnvZEV49G5IyMu/olaHGA6
+	Qo0NsrBzIf8QpZ6epDaFwQGIPFoXwbnkpUZg5uvT16E/zaprFq8lq8kYjIBSjmm4Xy7kCaTnrlD
+	0D37s0vP2N1fRgLXhrSp348QOwy3IzJgQlG2wVsdmZXU5SqIgdnv9EP1U9IjT
+X-Received: by 2002:a05:6820:61e:b0:71a:f900:5348 with SMTP id
+ 006d021491bc7-71c299e08c8mr1724891eaf.32.1796817439250; Wed, 09 Dec 2026
+ 03:57:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,91 +104,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <20260807-counter_delegation-v9-14-58658104e487@meta.com> <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
+In-Reply-To: <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Wed, 9 Dec 2026 19:57:07 +0800
+X-Gm-Features: Aa3M54ql2QF5YK8pEuQSQgGpE-MHkRCmDJbsMaX-RCltfi2gVtSn3wbr5PFkGMs
+Message-ID: <CAEEQ3wm7LxfJMXkeGfuLc5u1Ni5a__2wOUV4kJZxCAJ2JGCxHA@mail.gmail.com>
+Subject: Re: [External] Re: [PATCH v9 14/20] RISC-V: perf: Implement
+ supervisor counter delegation support
+To: Paul Walmsley <pjw@kernel.org>
+Cc: Atish Patra <atish.patra@linux.dev>, Will Deacon <will@kernel.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
+	Rob Herring <robh@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, James Clark <james.clark@linaro.org>, 
+	Namhyung Kim <namhyung@kernel.org>, linux-riscv@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor@kernel.org>, 
+	linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 8 Dec 2026, Yang Siyuan wrote:
+Hi Paul,
 
-> pci_clip_resource_to_region() represented a resource that does not
-> intersect the requested region as [start, start - 1].  If start is zero,
-> start - 1 wraps to the maximum resource_size_t, so the resulting range is
-> [0, U64_MAX] rather than empty; the caller then uses that value as max.
+On Wed, Dec 9, 2026 at 4:19=E2=80=AFPM Paul Walmsley <pjw@kernel.org> wrote=
+:
+>
+> On Fri, 7 Aug 2026, Atish Patra wrote:
+>
+> > From: Atish Patra <atishp@rivosinc.com>
+> >
+> > There are few new RISC-V ISA exensions (ssccfg, sscsrind, smcntrpmf) wh=
+ich
+> > allows the hpmcounter/hpmevents to be programmed directly from S-mode. =
+The
+> > implementation detects the ISA extension at runtime and uses them if
+> > available instead of SBI PMU extension. SBI PMU extension will still be
+> > used for firmware counters if the user requests it.
+> >
+> > The current linux driver relies on event encoding defined by SBI PMU
+> > specification for standard perf events. However, there are no standard
+> > event encoding available in the ISA. In the future, we may want to
+> > decouple the counter delegation and SBI PMU completely. In that case,
+> > counter delegation supported platforms must rely on the event encoding
+> > defined in the perf json file or in the pmu driver.
+> >
+> > For firmware events, it will continue to use the SBI PMU encoding as
+> > one can not support firmware event without SBI PMU.
+> >
+> > Signed-off-by: Atish Patra <atishp@rivosinc.com>
+> > Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> > Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+>
+> Thanks, queued for v7.5.  As with some of the previous patches, I had to
+> make some changes in order to apply it, so I'd appreciate it if you could
+> take a look at what was applied.
 
-No, this explanation is plain wrong on how struct resource works. A
-resource with start=0 and end = start-1 means a zero-sized resource even 
-if end underflows. See how resource_size() and resource_set_size() work.
-Related to this, a common error is to initialize resource by hand using 
-default initializer, which results in wrong resource that has size 1 
-instead of expected 0.
+In the applied d03059d268, cinfo is a local union that is never
+initialized, yet cinfo.type is read directly:
 
-However, the resource should then have also carry IORESOURCE_UNSET flag 
-because it's outside of normal realm of valid resources (zero-sized 
-resource should never be added into the resource tree). But everything is 
-not yet consistent when it comes to properly setting UNSET.
+union sbi_pmu_ctr_info cinfo;
+...
+if (ret.error)
+        continue;
 
-Only the root anchor resource is an exception to the above rule and truly 
-has a [0, U64_MAX] range, but that also means its size is not among 
-representable numbers of resource_size_t type. There should be no real 
-need reason to calculate size of the root anchor resource so this small 
-shortcoming is harmless.
+if (cinfo.type =3D=3D SBI_PMU_CTR_TYPE_FW) {
 
-So effectively what the removed end assignmed does, is this:
+The v9 patch had "cinfo.value =3D ret.value;" before the type check; it
+was dropped when the masks were switched to DECLARE_BITMAP. The
+surrounding code still reads cinfo, so the applied version uses an
+uninitialized local.
 
-resource_set_size(0)
+Thanks,
+Yunhui
 
-
-It seems fine, however, to change pci_clip_resource_to_region() to return 
-false AFAICT so the code change itself is fine. But the explanation should 
-be fixed.
-
-> Make the helper return false when there is no intersection and skip the
-> resource in the caller.  This matches resource_intersection() and avoids
-> constructing an invalid range.
-> 
-> Fixes: f75b99d5a77d ("PCI: Enforce bus address limits in resource allocation")
-> Signed-off-by: Yang Siyuan <hsyysy@163.com>
-> ---
->  drivers/pci/bus.c | 12 +++++++-----
->  1 file changed, 7 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
-> index 655ed5343..0031a8de7 100644
-> --- a/drivers/pci/bus.c
-> +++ b/drivers/pci/bus.c
-> @@ -169,7 +169,7 @@ static struct pci_bus_region pci_high = {(pci_bus_addr_t) 0x100000000ULL,
->   * addresses of resources we allocate, e.g., we may need a resource that
->   * can be mapped by a 32-bit BAR.
->   */
-> -static void pci_clip_resource_to_region(struct pci_bus *bus,
-> +static bool pci_clip_resource_to_region(struct pci_bus *bus,
->  					struct resource *res,
->  					struct pci_bus_region *region)
->  {
-> @@ -182,9 +182,10 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
->  		r.end = region->end;
->  
->  	if (r.end < r.start)
-> -		res->end = res->start - 1;
-> -	else
-> -		pcibios_bus_to_resource(bus, res, &r);
-> +		return false;
-> +
-> +	pcibios_bus_to_resource(bus, res, &r);
-> +	return true;
->  }
->  
->  static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
-> @@ -220,7 +221,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
->  			continue;
->  
->  		avail = *r;
-> -		pci_clip_resource_to_region(bus, &avail, region);
-> +		if (!pci_clip_resource_to_region(bus, &avail, region))
-> +			continue;
->  
->  		/*
->  		 * "min" is typically PCIBIOS_MIN_IO or PCIBIOS_MIN_MEM to
-> 
-
--- 
- i.
-
+>
+>
+> - Paul
+>
