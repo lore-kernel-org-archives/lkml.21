@@ -1,90 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796812935;
-	b=Ozb4fqA+OtSJYmoy67eYEYmLKbEVCEo4jhi6IgvWx2LqNKmR1h5WWJGQuGYomTgG0PKz
-	 t5z8QINdO/osnin2Pe0fHmm93RS8nLilfeIYF5rz1G4/WOC5Je4nTONGh+PcEXHlKGBI9
-	 gUyuEysjkSc00mcLKvSrWvDCsra6KJh8a4BTcgBfk1DUJ7wj0dJ4J4Fc9cuEngSbF6EpD
-	 h6GagaQvef9G9wbJry3fSDUXDBNxTEI4s3y9cQE9/bTKm9CvNzbiB+MJP3bPVBKV3Kdzh
-	 +0/mOJCDss7Zmnb58c3pPxZoz6l+sYeD0DTN4/1YJ9SjEW1k+XjWgJa3/haNuTEasbw==
+	t=1796813117;
+	b=kdrpaORUVQ+KAp/K9I62hoVQMftGD85Imp+f2yHTAFReiAwoqG3SKsp8Mq+WrZg6EdZZ
+	 5vy0GRkm8vJbgHjUJPBrWDMuZ59kIatuWVPW+xiAhPmPf2Gk9ZvmRQ7UlABC1cHIDoMjv
+	 Ksoc1Kn1b43JpmiZk7s49DLon39/EAmAVonCwfSnlgt/Vm14fiOLZqXKLQA6u47OkukVA
+	 dsnA0rB33tOeizBDpbDkM3I6obFZrqgPrlHqlfo6XnFKu9Bzh4v4vv/N4trQ7cjOY+Nmb
+	 QenbOhWlhmqpObpUM/ALKjuvVRJj+UzUmlep+mBo8qMqdE78tw7pX5K8gCpIZRljjvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812935;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=h751Ld5aGBmJ/RqIDQaziLu8yUCzvomJvX0d2GxksJuyTLBnauijdW3WHv/JXy7t/0Jh
-	 Emd5JTlgOHQHXcCWOLsb0vdQkAVS56OhhM9oUNU2qVFZ/BZWBlGjUKUOkN/aCLhV/scbO
-	 vDMLU+9hFpPbXVv4GtHiiOj1c08ZOAddSXiVvk63n4IM6I8x4KntJqlFtTzWfgtX6NNYj
-	 FgzULYrfN83QWysznDRLl/hLUVuC+yJxRbi7xmISfiW1CpeBeaFX75HZ5vq1mNDPTp6Yt
-	 6ta3u0Z0ETiZT/JhpHnxjs+IHKrONu3qLpC2sHvclZLLWcSuiEHw3HxqZYjG8Xfqu+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813117;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=4wgiHdcYiNg5C0zWp7hkdzdHghB0aPHQS37JngtRbiU=;
+	b=4mO6SXg2mEcS4uBPYKfvZ9c4CEdeOu2HhUqOOLXa1/Ay2xCNyTtvUL0O3IYy4g1d19kw
+	 15mUC8Lsi62JSr6mI0WUPobsVfDvduoznmyb4OJ6AAXKax+x1TVu5E7k9LuojDZKP0SDr
+	 0qnpkk1lgTUXTmvdpEKuK+lmkUMDzau49mEIKd2seJL+2hTo4ek4fTAFeb8JbKWwgMsJv
+	 jSlBGvmaowYGJycKBE1MpmtDjxZXfYditT2T7gMSbpfFQXs4UW1w3GMB5Tn5z9xInnkkV
+	 TiKw2rzNK2kWHQ2B5ozaQJaek8teYMdjwHM08ogtEeB8Q9yMjaNIkp6uHdNtZrID1AQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e+Ryx08J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dmarc=pass header.from=linux.beauty;
+	spf=pass smtp.mailfrom=linux.beauty;
+	dkim=pass header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=aKaYOnNO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622EB606A31D;
-	Wed,  9 Dec 2026 10:42:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622EB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4348C606A336;
+	Wed,  9 Dec 2026 10:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4348C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.beauty
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.beauty
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e+Ryx08J
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9962520003B;
-	Wed, 09 Dec 2026 11:42:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=e+Ryx08JDViLRHlejshKMs5x6uxpjV6bvfIPEfc+R1njo5TGsno6jYg1SGbfsIo2rNq7zO
-	jOE4kN5eK6rCc2zNjpapcN8ugbyuuKRpqTcKVQvg1/EZ2siVPQRQIxGQp5jiVCnQA5/KG1
-	M7Sl7y0rX4h7hFJIq6qmUSjwuvDX/VE08sAxs8KS/SNfKc9OeJirzxwIzwnnYJOQuwMigt
-	uPyeIV2kr09SMycmgBIAjuH2LfM4LDPlpchPUrmrO9bSfwWxpG2uvctG9QgvuGmqQn4060
-	h4Pd1m3r0YVyD0yB47J3Osv7S7ymIi/+YqQv2N7BoxUetbLKNv2UAw/u/MeIEQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796812931;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TOSjt/uY3NT7iBCYDCq00DsEtSGSn0NvGs0TKTaQzJI=;
-	b=N6hbQy+2qUe9YM+kQ1LH3GhVc8rTolf4W51PEEMJ1e6YoXkMAx7uRP/wmiKlPwl+7a59M0
-	KYET4XyQA8zynD3wJqKf9LpNdUCwurr9cliUTYX8JKUa61Nhy4g2xO4d8FaU3Qkd7eX25u
-	7vuQEiVf80T3UghJIQ1MX5Z+M8ZnIf6/t1uuM+Ji9B1f5nCp8hPgH5mqUGIngQeg9lW/ap
-	1pz9OolDtWQQScLy/2nTSmUvZaeMyxqsBFo7psp9yqWXmQBoRP3mKUcT8SJyaEjnKiVRcD
-	ggNX/DXhwCEWMlI2Z7Ist9xeMOAE0SP1tBTdkl2kVNyBq71rzWhXmCAYsZcCOA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796812931; a=rsa-sha256;
-	cv=none;
-	b=OAy/7MFggdMSWIXyEm7y/goZEY+JR4PPYOU6jqaxeMw0DxriCJuUq/mUUhKHtjCqlp7ugd
-	Hlnf5GDqMgUSf1AAQa6Z3or8tH6DsB4UCazubxrZB2a9QRG+I6R6G8/r5CQQRVmItvFfG7
-	LY6LZwHsVIdJulriZDEtikG/fThtymFkmaKOMqF6s1Srz0ogrJUifk3OS9TJ3PylW3Iilz
-	Tgg9Crgzp9lB8VsLea9BgGB/Pna5OxiqjhRLn3dOAgJABbI19lH1y9kH/s6SXIyiAPws/e
-	NQSqt9HJs0Zro1iVJTH2ZlPF24YgYp7upVDnZrJx1ns2GasjU3plVAP4iSkLNA==
-Date: Wed, 9 Dec 2026 11:42:11 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.beauty header.i=@linux.beauty header.a=rsa-sha256 header.s=zmail header.b=aKaYOnNO
+ARC-Seal: i=1; a=rsa-sha256; t=1796813113; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=B5bViVESJYVzXnHAcAj/IPEWPpCtAEnJDQSlO3CbaDNhOMHR8PsyoYxM5ChM/66vdvOSV457SWqzmC6TAMCMLca50l/8smmajh5rHhLcZzoz1NQ5B2BJzX05bAOEt0MzxqrXR9GrR2NIHjk6pE41FOmIcYc9uPOQ1vVmAZ+kOso=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796813113; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=4wgiHdcYiNg5C0zWp7hkdzdHghB0aPHQS37JngtRbiU=; 
+	b=EwJ8+ECvm/Bfxky00DFGlPfMhq/MyFM1FNty95zwAcNbY3UXbWcbUB/Ft5d1HgIIUD3tiMXeEZQxvgpTER04kMIE82b99zxFGJSOepB0mZSmSjOFXtuTpLebjqSg/rehR9dzmZbw371b/XD4jfofj7CRWKTSAdMLCOtB7/5FaPM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=linux.beauty;
+	spf=pass  smtp.mailfrom=me@linux.beauty;
+	dmarc=pass header.from=<me@linux.beauty>
+DKIM-Signature: a=rsa-sha256; b=aKaYOnNOcbnFZ88kmwlhrJ2JB/Z5xX7Ip0Borg4f2ko6i+F8PuBZ2Ao/2zE5PfrJtdSS3zfgR/sgoYUt8XEoPBi+HYaYwt/ltFlIWmPzsuZr6CCZv7UMDDsQxfzNN1IX7FCiEkApEasWpj+GiPaFcq0alFN/Z42xv6bZIX3YlEQ=; c=relaxed/relaxed; s=zmail; d=linux.beauty; v=1; bh=4wgiHdcYiNg5C0zWp7hkdzdHghB0aPHQS37JngtRbiU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796813110558345.6927900247639;
+	Wed, 9 Dec 2026 02:45:10 -0800 (PST)
+From: Li Chen <me@linux.beauty>
+To: Christian Brauner <brauner@kernel.org>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Emanuele Rocca <emanuele.rocca@arm.com>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] selftests/pidfd: match pidfd_info padding to the UAPI
+Date: Wed,  9 Dec 2026 18:44:51 +0800
+Message-ID: <20261209104456.3286155-1-me@linux.beauty>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,81 +66,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5h22eunerpt5ukcp"
-Content-Disposition: inline
-In-Reply-To: <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
+On i386, the selftest copy of struct pidfd_info places supported_mask
+at offset 76 and is 84 bytes long. PIDFD_GET_INFO encodes that size in
+the ioctl command. The kernel needs 88 bytes to return supported_mask,
+so it clears PIDFD_INFO_SUPPORTED_MASK and both supported_mask tests
+fail.
 
---5h22eunerpt5ukcp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
+Add coredump_pad after coredump_code as in the UAPI definition. This
+puts supported_mask at offset 80 even when __u64 has 4-byte alignment.
 
-On 09.12.2026 10:37:24, Zelong Dong wrote:
-> >> +static void flexcan_top_level_init(struct flexcan_priv *priv)
-> >> +{
-> >> +	u32 reg;
-> >> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
-> >> +
-> >> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
-> >> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
-> >> +	priv->write(reg, &top_regs->ts);
-> >> +
-> >> +	reg =3D priv->read(&top_regs->ctrl);
-> >> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
-> >> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
-> >> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
-> >                                                                ^
-> > Please define a constant for the "2"
->
-> sorry, this is a bit misleading, it should mean a count for glitch,
-> which is a pulse width which will be filtered.
+Fixes: 7aaa4915cb69 ("selftests: check pidfd_info->coredump_code correctness")
+Signed-off-by: Li Chen <me@linux.beauty>
+---
+Codex helped draft the commit message and run the two supported_mask
+tests with -m32 and -m64 on x86-64. Both tests passed in each build.
 
-> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
+ tools/testing/selftests/pidfd/pidfd.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-That makes sense. How did you come up with the value 2 here?
+diff --git a/tools/testing/selftests/pidfd/pidfd.h b/tools/testing/selftests/pidfd/pidfd.h
+index cf146d3273348..0352439b71f07 100644
+--- a/tools/testing/selftests/pidfd/pidfd.h
++++ b/tools/testing/selftests/pidfd/pidfd.h
+@@ -215,6 +215,7 @@ struct pidfd_info {
+ 		__u32 coredump_mask;
+ 		__u32 coredump_signal;
+ 		__u32 coredump_code;
++		__u32 coredump_pad;
+ 	};
+ 	__u64 supported_mask;
+ };
 
-[...]
-
-> >>   		clk_ipg =3D devm_clk_get(&pdev->dev, "ipg");
-> >>   		if (IS_ERR(clk_ipg)) {
-> >>   			dev_err(&pdev->dev, "no ipg clock defined\n");
-> >> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device=
- *pdev)
-> >>   	regs =3D devm_platform_ioremap_resource(pdev, 0);
-> >>   	if (IS_ERR(regs))
-> >>   		return PTR_ERR(regs);
-> >> +	top_regs =3D devm_platform_ioremap_resource(pdev, 1);
-> > Add a quirk to indicate that you need the top registers. Use
-> > devm_platform_ioremap_resource_byname(), adjust the bindings dts, too.
-> ok.
-> > Is there a more descriptive name than top available from the data sheet?
-> "top-level" is form <FlexCAN Controller Integration Guide>.
-
-Thanks, is this document openly available? If so, please add a link to
-the commit message.
-
-regards,
-Marc
-
---
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---5h22eunerpt5ukcp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxkwfwAKCRDMOmT6rpmt
-0h1qAQCovwqTCXtzJpIDpsHQYK99sCvbAC3Rto58G70MRcbULwD9EJ0AEH+neo99
-SSSUWsYS2Bvr76PMd+7AR/oOkfosdwU=
-=N9E/
------END PGP SIGNATURE-----
-
---5h22eunerpt5ukcp--
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
