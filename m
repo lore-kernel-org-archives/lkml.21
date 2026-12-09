@@ -1,76 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858456;
-	b=KbeeQ6vO7qI+/mHElSCw6fdvdCZOqvDWMjpnRGyfOtiWz0hkepns3jR7qJTkXdTaOjzL
-	 +zyEqS/gpXeChXFPSA817Xw+I+sNiDgdS94SnGKnguXASRDQXJ4p8Khx3N1S3VaNZejht
-	 LyRe97dlaVUwXM40PejcL4wOIdn/S+oLDQRzRA41n0pKOgkLOl2Zv0xb+nMjiYOwycx4j
-	 w/2JJJ9JyT1De3F+0EeZCzZbF2Ecl6lfJaRrm14UqXkxzVvUxcCcsPNdZhtavhi0xSxN0
-	 XQBTseFv8zPnFjOXEbfDnWtl7FF41d1O7l/YVLqWX4Xmjnl/b3V8lwacD6uRwpDq5gA==
+	t=1796858477;
+	b=BS1iUubn4hR3I5UHta23z2yFz8KkNCPPKXVZGVfFHi/PI2fL3JMCwj4BeH7S/Bcyt4YD
+	 9BPYvmPw5ZKp5i9sRQeC1W3yebZX77+lyM2hUYyDq8FNe1LOCEhlLiF+/D5kTwgEmbpfB
+	 vUOkWtffWVYTllbb2GICK6r7h1liZnYCY5lImESxlo9yoowm7kSQwKi4f8g8KaCZXGfZQ
+	 AV6A9HW8TxiE9N0CxGQ0+fTmHze7ZFqbPAqrXyY5sAQGaEXFQ+hdRTuM2ZG61XjMRMjCM
+	 8RsmiV5dJyR0FavME2Cnuoi12ahgZTxB/yhYXh6R28IFCY9IGIZlLUOQq5q03fpuHkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858456;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
-	b=tMN+fVmeVKbIwNHJxAVQi5kLnFTWcBJHompwXdUzNMuHbwQK13/Sl9fuJ6N+4dFPHIJb
-	 7H1ZI1Mv556NfWX1KUgRjty3NxeFK7oBa5Nbku0tw5XiJfcrXd2QT1ej8RFwlJaNGjBoB
-	 i2FIQR3vE6ti+nDvUvHNbaMuAs/t6MxShlJoUQs2YFv1KsSJdogXIaFOA0oIV2sJwOHNZ
-	 Gu5UjJYtVlvmxwFi1r2/HtfCloS82fyDU/NV1sasZ0IzaK7HSsSChr7IdfFmtJIJs9IOP
-	 cZ7k1uUfRQDOjIZRirAUskmzk/5DkS7iYlDFyxAj5rzptBktBgl1WX1TUULghDkjqzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858477;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7Ryx1NcT/g9DnvECcBMG3n/IWM0Ddji7RosAvX0wJiI=;
+	b=TAIEBcQT9fPk8mYXmrnmnRtxvpMNoBmtFF8nxz+gDfSy+xoh+gqiWcWOALrti3VBXusX
+	 sFMpWQ/nV3tem4gFv/eFbm2i/45de0BAzOItPMSL+DKEMJh3qDsr/7JSYeuRJ4PNZjT/i
+	 4OYbycHjML1E549557Ln4E05Pnsa3Ugl4sPcI62HtSc3mt5QXiTLKTxmM/D2ol3rdUwH2
+	 Ns7iXHRa4sAIqK/svNOXfuP6TGLsnU3nftX4PdVn6aO7+asX7NoWTMUjQikeY8KV1/aN3
+	 zhThJkYs4nx+Ugg8mtV+eyVWdPrYgvL+xGoZ75eIJkZQ0fI0dRPnEZ3c2QDCPgYTvXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWXCn512;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31B8606A31A;
-	Wed,  9 Dec 2026 23:20:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378CD606A31D;
+	Wed,  9 Dec 2026 23:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oygBm6Ja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262431F0092B;
-	Wed,  9 Dec 2026 23:20:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWXCn512
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC8471F00A10;
+	Wed,  9 Dec 2026 23:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796858456;
-	bh=Yuxz7jv/Jb7K+RqAZpI03TApoxdU61nsvuLajJnoP5U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oygBm6JaviqTcwLGfkXGOItARpV086/VvbRF1jeQvRrWxjItzy32ou4Rj/Q4YydVf
-	 ZWAxZ+FzV5cEe3cWhnVfFf5VczGKA+6K4+KQ8ZF5KZioP7ErU1Q9T0MaMkOzo7inIX
-	 Pjgw16eLfM6+5Se966RdMiIlezCWd+m9uCtn8AHR73hUCSyTSc971CJZFk6vA9tOPn
-	 UrGVh6nqbJlGf6p1WynQtEPzxPyXuoadnWsV3fJW5peWJcpYWQzLir+oZrgLtkykwq
-	 6Dj760ps0afLmUiB85V4y9T5E2zU/zNBPRUZPelyehpvdFMu4e+4Nz6m2Si1H99CJw
-	 fYdWOKIThkAsg==
-Date: Thu, 10 Dec 2026 00:20:52 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org, 
-	=?utf-8?Q?Cl=C3=A9ment?= Le Goffic <clement.legoffic@foss.st.com>, 
-	Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>, Akash Asthana <akashast@codeaurora.org>, 
-	Alain Volmat <alain.volmat@foss.st.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Antti Laakso <antti.laakso@linux.intel.com>, Asmaa Mnebhi <asmaa@nvidia.com>, 
-	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>, Carlos Munoz <carlos@kenati.com>, 
-	Carlos Song <carlos.song@nxp.com>, Cedric Madianga <cedric.madianga@gmail.com>, 
-	Dong Aisheng <aisheng.dong@nxp.com>, Elie Morisse <syniurge@gmail.com>, 
-	Enrico Zanda <e.zanda1@gmail.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Gao Pan <pandy.gao@nxp.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans de Goede <hansg@kernel.org>, imx@lists.linux.dev, 
-	Israel Cepeda <israel.a.cepeda.lopez@intel.com>, Johan Hovold <johan@kernel.org>, 
-	Khalil Blaiech <kblaiech@nvidia.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
-	Piyush Malgujar <pmalgujar@marvell.com>, Robert Richter <rric@kernel.org>, 
-	Roja Rani Yarubandi <rojay@codeaurora.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shyam Sundar S K <shyam-sundar.s-k@amd.com>, 
-	Siemens Networks <michael.lawnick.ext@nsn.com>, Suneel Garapati <sgarapati@marvell.com>, 
-	Vadim Pasternak <vadimp@mellanox.com>, Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v2 0/9] i2c: Fix 9 critical and high bugs across I2C bus
- drivers
-Message-ID: <axniCDnkOnPp2RCj@zenone.zhora.eu>
-References: <20261208163248.1658285-1-lee@kernel.org>
+	s=k20260515; t=1796858476;
+	bh=7Ryx1NcT/g9DnvECcBMG3n/IWM0Ddji7RosAvX0wJiI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=mWXCn512y0jhUY6jvEFMw9lT38pdyt+plzc1G5+8bogH0RJT0L47A/DiRPHaQ0gie
+	 6LC1IxVLlmBxrCInx2gpK1I0db/qe2WuJdFF8PUc49e1dcXfivedQzj3dbtEJQDAgb
+	 xZ917jVYBcy7WIAgAvVJmT5wNEVDemXs/kQqygpumC/X1xdiABHOq5AoFjlRbJ5Swx
+	 fS365Nd0AB2AJAJWznwXl76k291XH/N45xtl9W1GgoHmgeR1pPhWf98p8rFs3ZIUom
+	 utw6MBJ7usVv4+y17LSHuYZr+pbj4qmF+Kl+de7EIZJLxDwF2nCAfZgi80qMQQhpA3
+	 TYTn/pw2l+DxQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,32 +49,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208163248.1658285-1-lee@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 14/24] ASoC: qcom: audioreach: send cached R0/T0 to
+ the VI module in normal mode
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ alsa-devel@alsa-project.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
+In-Reply-To: <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+ <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
+Date: Wed, 09 Dec 2026 23:21:10 +0000
+Message-Id: <179685847050.65207.10583613060984720896.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1427; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Ec9JftZYdENkyq/JubrO/fbGoV/fXqKoBpXpEAn0S5M=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlH6XfZJtVIpvFb2irq8i2+MKz7P7TVRP4VdqOqji/U
+ tm09RpLRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYSJMzwz9TZav6lo4Zu/0/Y
+ aef+n7jWeE7hq/O1rjynrAIt3zoHXmdkmG3X9UA99+RBo9et3RM80vcIxV7rOJ0z4Y8ep0qw9d1
+ 0BgA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Lee,
+> In normal mode the VI module needs each speaker's calibrated resistance
+> and temperature, otherwise thermal protection has no reference.
+> 
+> Send the stored values with PARAM_ID_SP_TH_VI_R0T0_CFG in normal mode
+> and store the result of each successful calibration. Values written
+> from userspace are range checked, and a graph whose speaker count does
+> not match the stored set is refused instead of being partly configured.
 
-meanwhile...
+> +
+>  static void *__audioreach_alloc_pkt(int payload_size, uint32_t opcode, uint32_t token,
+>  				    uint32_t src_port, uint32_t dest_port, bool has_cmd_hdr)
+>  {
+> @@ -1475,37 +1493,20 @@ u32 audioreach_get_sp_operation_mode(void)
+>  static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
+>  static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_fn);
+>  
+> -static void audioreach_sp_disarm_vi(void)
+> -{
+> -	guard(mutex)(&sp_vi_r0_lock);
+> -	sp_vi_r0.armed = false;
+> -}
 
-> Lee Jones (9):
->   i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
->     lpi2c_imx_dma_xfer()
->   i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Here we delete a function...
 
-... I pushed these first two patches to i2c/i2c-fixes while we
-sort out the reviews elsewhere.
+>  		rc = audioreach_register_events(graph, module);
+> -		if (rc)
+> +		if (rc) {
+> +			audioreach_sp_finish_calibration();
+> +			audioreach_sp_disarm_vi();
 
-Thanks,
-Andi
+...we add a call for which will break the build (it gets fixed later).
+There are extensive Sashiko findings for this series, many of which look
+valid but I'm a bit overwhelmed trying to triage them all, please take
+a look.
 
->   i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
->     sh_mobile_xfer()
->   i2c: stm32f7: Prevent duplicate execution of
->     stm32f7_i2c_dma_callback()
->   i2c: stm32f7: Allocate smbus_buf separately for DMA safety
->   i2c: usbio: Validate full reply length in split-read loop
->   i2c: amd-mp2: Synchronise IRQ completion with command timeout
->   i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
->   i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
->     octeon_i2c_set_clock()
+-- 
+Mark Brown <broonie@kernel.org>
