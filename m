@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839636;
-	b=fx7zbmX92F60uqNh0Kjshe3eyD4LYKxePPVdrZpVf4xe2O0HzgAIcIlVpUK/0QDq0R7P
-	 YyYhEbkhOM1GlX3T/2MgXy5xyT4OJjfiK0yv/rY2YouxtAYxPvKN03xBjsTcg4jto5gaT
-	 qZGNii42zieXVskdm2mLKZEaU18qlMjOICiydamDQKMu5axYVdX8gbPMSUupuc0scrP29
-	 pjborPR8vAT9PitXGVcDC6NIUWnhxyUUTEjq8ExheFxNEzcnET1XaCv+cgPJwKxuT2Hg6
-	 rUiIy15qooUQoYgH75ySpWD8C/JDH8m4l8csrf4qpElDvIyJE/uTKAxNzqIzWksOrPg==
+	t=1796839639;
+	b=nmH+mz6WZCZx3ThAXZVBxo25YddYg/uzmL0ywtTx02yc/fCycwpag3zgFfEHpYPdG+b3
+	 cD2cI9yMQlbafyHMjac/J3Js94qJgkwLOJvgxnRPa+fHee/Hx2gIgNfumxzTuCgPdP1uv
+	 uLi1QkRMnxmOMK8xAjcLH82Lj56VlwQMFklDHLxeZLwzyGmE5RgJfjcgLxovrL6r/j4TI
+	 BU0GQZWBg8IDB3uNC2XfYokgGvkbxMQ9EA0cuHt2SGBHS2DMrOGtKkcecW6zd23OAuA2m
+	 leMzUDBPlZsS4p+pZ2FvUg80o+WGtAGgixmrRiY0ydgl+VqFL4qPac/gFNx6IHVaovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839639;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2SVeiOM8mZpCwfLel8/Kx/pQMgH+KYyptDB/Bw2wymU=;
-	b=rWBT2nlQXotSZDKt5FuwMftBfxjlz9eHLLoJpqsw6u//EdgnbjPRnrhE9L0QLwWO141j
-	 NIlum+Y00JzDtiNl34IxcQoqJ8k6u6adI87oQdZjB6e1aLY8nOY6QR/qR1yIQXXtU2iim
-	 T5zFRr/bAWPb5j1iy7FuG2o3DUPXAzDM+zf7KQymWN2ZHgpar+gTL6GMtpwXH5m9AHDVo
-	 eq0Zw31KnVrEWvWCOoV0IdX96C0q+T6fCs7VFEOF1dTKdIXUdmp0caSkB6aimp205DLma
-	 WY/UHy0rBb3BahEz/PvQXhFX0kzBm4jr4kCB6iDpev1top4kSq79/ijqwLYT5/5aOog==
+	bh=U7vVsaZnzQ9Q6x08IvDd7vErkuAVzkMhClMPZDL1YaE=;
+	b=X2Rx4Z22Ma2CfVxdYO+OA93hZ0Xx6Y3n4D/LvF59y+8QtHTF9R7ZqtXOjndlaZZ1bBjC
+	 rhbWAhrMzNADcMuxA9WYa/76z43qWor/+Pv548MNYqepPwhSEkjv+PSPY31bCVSZvtndv
+	 A9X+15m+EOyL1cyN+Nj6IpOR2cR/pK7edfaaHIXH3fdKd+Q0FVu1LRbAYgn1pm4LvDEKF
+	 RUfKateUF9nf2+E9lBeaJL0r/MzMLCHm4slnkcEHDXlqhJ4ux8/s7wfm3+cObrgsjwZFq
+	 8DsglstipBtkzXvGAst6wOuDYBpB6abRdW6CI2RkhHkjKP1svwiL/ChSbpwZ2bdX3bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOlGP4SY;
-	arc=none smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XmwK5qKA;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85968606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85968606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48BE606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48BE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TOlGP4SY
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so1440742a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:07:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XmwK5qKA
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so1863264a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:07:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796839635; x=1797444435; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796839637; x=1797444437; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2SVeiOM8mZpCwfLel8/Kx/pQMgH+KYyptDB/Bw2wymU=;
-        b=TOlGP4SYbbjsYWSoNv/DjmfSRamr8hAWhE+9qhDnfCCvPgYMP3O2N/M/Fib64HBdrk
-         /yn7QW/hVXQfGMFInmers3Z9670x1E+9nvTX3rZ7D9n19f/nxMqvGJ3CDG8/I0/aBnSS
-         /U1XRhSwPtav650RupwMnd2iVoVEvXHrjHXbKcliWVNtrkzI4G5hcdGcut6smpD072oE
-         76aqys7FtIxc/0+DITz2rbcrozdB02NXSrONuGh+JGZwawGONXUazjVamXKS7M8+PTsV
-         /V4T9kCIO6ccuovhEXnXzoHSbntZnESB32+L/WvFU1vh1yhGQVqzFhvpTG4DMdgR65AL
-         WX6Q==
+        bh=U7vVsaZnzQ9Q6x08IvDd7vErkuAVzkMhClMPZDL1YaE=;
+        b=XmwK5qKA3sIawzLHKU5xhb9/leb6TmIJyJ4onSp2vOmEn+G6/1+Fo+zoqZSSbj2eZx
+         E8+rrAsU5Iqv/kNzASNAmNIcyIptj3cSLoBpu+ceH+JjU/T+fexEUFcBT8qhGDpG+Mbx
+         xWdwfrv6cZwNHbAlyCn9SijyzEFhVJNf2fbHW3JyBKGv4uauD6hpFRuYQ/90rPGnL0bo
+         szkQC+t4haSd54bKeMPwg2wUp66k/vb/SgZwvigMCVHwEnKaBvDgaof/gZ5dVLmIcYO0
+         v+dGSNy2qlhcK1CaFO0tOaYGIuK0NBNq9/bSH/60dYFZ7qlPbbbeG6LJytU9X69YHXSM
+         SLcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839635; x=1797444435;
+        d=1e100.net; s=20260707; t=1796839637; x=1797444437;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2SVeiOM8mZpCwfLel8/Kx/pQMgH+KYyptDB/Bw2wymU=;
-        b=VJ2RQ9uVOmgdP82JKacLUijPG0giCzvbgrXBa3MtWV68w22u6HgFZFtxj8B7Q+21/+
-         eN64k9YHhjktqHAYf9rNSiCbPQvCZHYEA/aH0FuPwOVE9F14kQChKRHnZzE31BgrtbLN
-         QbN4IAf5LKMEKniycBNPYJ2OVi+I2sMuCM50HkfKfKgAVOoxf5Ezxk/9MqxO/vc1y77l
-         SCg82lkEivB4WKxI/qKPZCN03BcLpDsVKOTNz8TdJsUFzohGIqX7q/0HqAoEMLYT6ZbB
-         U9Bb5egyWMZc94MVngqcwdjxjYQKlQHqzxthCTpnPUJnRHBts0pbR8oon5Z1bqboJXXH
-         SVlA==
-X-Gm-Message-State: AB4q+uGwJskHZ5fyl/SjCTC/wKYhB3jrkc97bYdby+ponbmNOwSvwlmZ
-	ej65NeNF/GpdPwFdVrnOq/rYA7+M8yvmyoMFOGNpWBaohDhSRSKNPQiY
-X-Gm-Gg: AZFdTZdkUJNlAIs5/Qh0XCy7By8n/2ir7Gb4CqctznGXkd9PDVfDgk8CPaoHFMzL0YM
-	amvGhb1zEuH2hQ+aeBE/IbNbQh33ULmDMahnXeKzyKcZWaqRvZqbQmPChDaV5t3yH+dm9TiZPI4
-	DjfyUhaI0qfY9GeeRku6FW1CjsdOgv5RlDlRkf7PFMDsUQGLVBxPKUi4qju3KTk8Jbenuh7/KGs
-	iJjH5c5RUix2P9NxFmOrkx00kQ7NPibn5kwWo0N3w6AX7H4k6erpgPYRUUkJcbGib1uj6K8q7rq
-	Ux11Bgy57kEtPtq+sABd7I97VMpxlA8DR8kNpVuckpYAWR45oBr4foXaoqSCYYBxJGVxPoPKuIF
-	EsftC1D7mk19TbksQnx539XdEnM8Tm5ZW8byuSKAKY9iVI/nbxAuD6WnXxc4jIRBFoflhW6a3uJ
-	Awc6bh+r1GCCjejjSH2ym1CaBOjwkNlilqWOb1DQPwEXpkletuXWrqD9oHvcMRqltme8NOPIgeL
-	fw2wlVznK6qYlznipOpKlziRRoQfiPKtuVaMbOEEyOYHissNjcbLh2OLN3m8XDiv/Vbr7FFsEel
-	SdpJrrj1aWFrg+8UI3zHVv/IKbn/oQ9kGAb2kjjKRLGmSpbtdOkqZTHSgQqFaUku4nK9uaYGCfT
-	1WdxcC3E7xQ==
-X-Received: by 2002:a05:6402:c501:20b0:6bc:4fa6:1eec with SMTP id 4fb4d7f45d1cf-6be65f6b7d8mr1605051a12.9.1796839634802;
-        Wed, 09 Dec 2026 10:07:14 -0800 (PST)
+        bh=U7vVsaZnzQ9Q6x08IvDd7vErkuAVzkMhClMPZDL1YaE=;
+        b=SnmnbwOhlopeEtBQecN+lXkpNGc8F9yXr4CP0I6R3PkElaXOfVRe4Q+ylUzRN9XQEK
+         ik3SDdGwrPqz9/eac3ToZ02Cogq3SUuMN95qllvy2LTg2tQnN8qEbG4utOp+yT7muO6f
+         mJ+ZidRI0+W0dtrq8LVH5LGK2UJDZDsiVRwzT/xlumIq2r0jYsaSB+vNWJhNyHiS+Z+D
+         WVNB7PZl6OPDB+VAi6FA801xQUE4qohy/PRLvIEwMj1qwtK4OFO7Evv4L13drLo6jdcH
+         tAS4vaPGwGSjfoqLSTbAH0uPFWBBhFECCroaQSHjsCdMKkK9Tvh65B/g04FNwi3QRez4
+         AYVg==
+X-Gm-Message-State: AB4q+uG1rc4cK3DsH28nmkbew8RK1R9YTnqUkirKeI3Nj7OFAg3ny+jM
+	0sVnHYJSioQjp3gj4Vgkw+paCZAQP1GaCghBiSgvCfD+p7Xv/DPBwnie
+X-Gm-Gg: AZFdTZeUEKdJlOXgdkbEW2X6MR5yJXgbqIRPYQKRIvCQsb0blNbRBrl/swSWVy2zYRl
+	w5SmcFwpespBAN8nlQGjZIOd8db/Xb3Ri4zJBx04FUgGMYzuJ3kSyRzzJTYdF6MAZc3sTRWkHTZ
+	o7sJA8GhWqyvH9l8rP+jrQC8GDrhRXdttGXN22vLuuJxm5QGup3m1uiuKiS4fcUiIQT/wgEj8ga
+	nMiuQBLc4nw1pliJbiT86LzxqY3qaTbskcL5fX0QBbzAYxEsReFzmeGC39K+W8FKjwOsjL466bI
+	LLnHSRgLSFXnOu2YUeosZn3LVV+SHiIpcL0l5Z0t8tlFXyieugk0Erp+eiZU4U32HKUNf18QGrj
+	nvrxiP9B9XjNZA+GnemA6+cheNC/WVPl6UWaJWgOrxcbFNdTjnId8y64r/iIb5ZFDDItI6rj6o0
+	dY3OrVYcevim3QKndDwVTiWRFX7RRATulniwmYWDs/yeAN42NpJF0kqnuUFSggyIixf0klg1Bcj
+	rqIFsTTPw29GNBJVuTsi/Rb/uWLFMHRzIMGkM7tyj6BwMeg1q7UncZ//PUaovThvTwVvH9bLkXg
+	Ge8ySrtav11Yii2KY6fMPuf8gWbPWKXVagVGTUW9+E5CuYzt2TBLu2pSLSZexdOBWJBlg26pTSI
+	7UINDsawSQA==
+X-Received: by 2002:a05:6402:4506:b0:6b4:2960:d38e with SMTP id 4fb4d7f45d1cf-6be65e0e61amr2280869a12.26.1796839637079;
+        Wed, 09 Dec 2026 10:07:17 -0800 (PST)
 Received: from xeon ([188.163.112.66])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6665f7a8sm885245a12.24.2026.12.09.10.07.12
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6665f7a8sm885245a12.24.2026.12.09.10.07.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:07:13 -0800 (PST)
+        Wed, 09 Dec 2026 10:07:16 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -85,9 +85,9 @@ To: Lee Jones <lee@kernel.org>,
 	Svyatoslav Ryhel <clamor95@gmail.com>
 Cc: linux-kernel@vger.kernel.org,
 	mfd@lists.linux.dev
-Subject: [PATCH v2 3/6] mfd: max8907: Convert to use device managed poweroff handler
-Date: Wed,  9 Dec 2026 20:06:42 +0200
-Message-ID: <20261209180645.22996-4-clamor95@gmail.com>
+Subject: [PATCH v2 4/6] mfd: max8907: Add restart handler
+Date: Wed,  9 Dec 2026 20:06:43 +0200
+Message-ID: <20261209180645.22996-5-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209180645.22996-1-clamor95@gmail.com>
 References: <20261209180645.22996-1-clamor95@gmail.com>
@@ -102,47 +102,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace devm_register_sys_off_handler() function with the dedicated
-devm_register_power_off_handler() helper.
-
-There are no in-kernel users of maxim,system-power-controller property and
-all new users will use generic system-power-controller so check for the
-legacy property can be removed.
+Add restart handler to reset hardware properly on system reboot.
 
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/mfd/max8907.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ drivers/mfd/max8907.c       | 14 ++++++++++++++
+ include/linux/mfd/max8907.h |  1 +
+ 2 files changed, 15 insertions(+)
 
 diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
-index 81664f21ab1f5..5ba28ab2f49c9 100644
+index 5ba28ab2f49c9..12f60b968cc63 100644
 --- a/drivers/mfd/max8907.c
 +++ b/drivers/mfd/max8907.c
-@@ -190,8 +190,6 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
+@@ -185,6 +185,16 @@ static int max8907_power_off(struct sys_off_data *data)
+ 	return NOTIFY_DONE;
+ }
+ 
++static int max8907_restart(struct sys_off_data *data)
++{
++	struct max8907 *max8907 = data->cb_data;
++
++	regmap_update_bits(max8907->regmap_gen, MAX8907_REG_RESET_CNFG,
++			   MAX8907_MASK_SOFT_RESET, MAX8907_MASK_SOFT_RESET);
++
++	return NOTIFY_DONE;
++}
++
+ static int max8907_i2c_probe(struct i2c_client *i2c)
+ {
  	struct device *dev = &i2c->dev;
- 	struct max8907 *max8907;
- 	int ret;
--	bool pm_off = of_property_read_bool(dev->of_node,
--					"maxim,system-power-controller");
- 
- 	max8907 = devm_kzalloc_obj(dev, struct max8907);
- 	if (!max8907)
-@@ -242,12 +240,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to add MFD devices\n");
- 
--	if (pm_off) {
--		ret = devm_register_sys_off_handler(dev, SYS_OFF_MODE_POWER_OFF,
--						    SYS_OFF_PRIO_DEFAULT,
--						    max8907_power_off, max8907);
-+	if (of_device_is_system_power_controller(dev->of_node)) {
-+		ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
+@@ -244,6 +254,10 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
+ 		ret = devm_register_power_off_handler(dev, max8907_power_off, max8907);
  		if (ret)
--			return dev_err_probe(dev, ret, "failed to register sys-off handler\n");
-+			return dev_err_probe(dev, ret, "failed to register power-off handler\n");
+ 			return dev_err_probe(dev, ret, "failed to register power-off handler\n");
++
++		ret = devm_register_restart_handler(dev, max8907_restart, max8907);
++		if (ret)
++			return dev_err_probe(dev, ret, "failed to register restart handler\n");
  	}
  
  	return 0;
+diff --git a/include/linux/mfd/max8907.h b/include/linux/mfd/max8907.h
+index 35b2ede54f856..9865ae52877fd 100644
+--- a/include/linux/mfd/max8907.h
++++ b/include/linux/mfd/max8907.h
+@@ -164,6 +164,7 @@
+ #define MAX8907_MASK_OUT5V_VINEN	0x10
+ #define MAX8907_MASK_OUT5V_ENSRC	0x0E
+ #define MAX8907_MASK_OUT5V_EN		0x01
++#define MAX8907_MASK_SOFT_RESET		0x20
+ #define MAX8907_MASK_POWER_OFF		0x40
+ 
+ /* Regulator IDs */
 -- 
 2.53.0
 
