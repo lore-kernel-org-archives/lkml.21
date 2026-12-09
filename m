@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849421;
-	b=gRUQESPe1FH8cMhuOkySRN4bItAeFaUfkklcpJ+i2yLMgJhNzUA5CS+wX98S76S/ot7q
-	 1d7hmg95ly0y3D6Hz42p5fzOuWPYLUFVHMorbB3P0oL2lYwD2SulISeIZpzFPca5o+NrV
-	 Pd25PQZLKxnuFwTPYc31K3UPGKB+EeVMM6m00xtLFLp/K5UIXhCDsBSIS5FKK07WqB//t
-	 f7nMy3hV2p5go6M4s+AKXb3w+dZ/qGRHjTmLZEpnt+TaBInCj8RIEowNPCLpXg2LRvOAa
-	 JjUjpSWmk0lBPfiHHCcoq/mZhFd21EGKEtljp+DwTagtxkJVgv3kXhDzE6XvCEkC6Dw==
+	t=1796849436;
+	b=ShNONSbMpLhpbZhoUnWCLqCRD0CZF3FU4cDNZWmMMqwzETnRaRa2I+5GNM9wVqUPKDHH
+	 +fRKbApoVc2jk7mrURp9k+YkwqAoDn3znqyTyADDe+ySz5OcOQKQjHLHp+6K0fVH6TcJg
+	 BaXOOlFI3pS6Y4nPHkHb0G5sl9tQuTJYMb/nN3LBSgIuDG74la9/IyjVtf8YRhC5v88LG
+	 PrZpHAXiYWkMKu1yZxHU3QPquSLBOX0cLqHK1lcn1qvw8UkIJx719HEQZeuKrVuIQV2UV
+	 RkJKgLzC7QXsIAa63kCHuCI4pyIrioG3kOUFwvf/Tyorhi3innlvwOZxTBe/E2/UQfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849421;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f5vBMcpFb9XU7ulsRtvzL0VrNFeHXV1Gwj9W0hCxmxA=;
-	b=s9oQYu2pyfX59V0O8o7TQhWKFJmu/mwPV1VtgfvXPNL4HQObJHo9cnui88c/tIlnG+8q
-	 zI6BqelQ8GynE3d34RDa6qs2oj0v8k96NF+gAPdAxVzNPVHpUXa/09lx322vCAxYzAijG
-	 S9kxQaXGovrOp1gqBh8kBrj/zt5UIOrT2AiAjnHvNgU3/90rGRGrIW0DaQQHrQRaysRPD
-	 wahzl8lej74ShK7yEzSA2Gg339EkjaLVhF9sFkoMUdcyeafyLTzYBU4VpEoQ1sw7LhNga
-	 Xtz2hlLPxc1L2bZL6rsHhle3IZ3GShsyw5xbMB452a3G8J6c6NwVnXHTWQpSXCzzK+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849436;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=9HJQkGKemef8OH5A2CN5NRkn+4Na4KeSxYfYZTHaqDY=;
+	b=TZxk1UmLCLCqnrxVVr4fCIVD/aQZkPJ6i7mwhuCmeOtSqdghWguD0RDHvECdRmB4sm8g
+	 fwGwD++PxgvIa42KZQx28RiwdvsY7I0HFYnmsN5xEiF/ZTH91AN0czbLoCMsXoSdBla+I
+	 tPlveRafzLKzWwkSJw58CgsktC+EmvVC/kPVKA/6OeuymVM9z1FOVdTkTM9stKgxC9vxK
+	 IT292o4qFfxy5M/xDBZN1Z6bWOqLhppLgy3k9eZNnzcSTNVAVa692ShCc1EmO7GXTmf6p
+	 c0zBLwFpd552KtIfIdjQGZfry/f8oXzHvxKegkMg/9DB9Hz0B1L+Dtdn7JR44Wymu0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLiJT+Kn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4A375606A338;
-	Wed,  9 Dec 2026 20:50:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bLiJT+Kn
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6114E1F00A06;
-	Wed,  9 Dec 2026 20:50:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849420;
-	bh=f5vBMcpFb9XU7ulsRtvzL0VrNFeHXV1Gwj9W0hCxmxA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bLiJT+KnBfoJkONetLw5Cobpc9T8CVM/ZoWFTE0RCcIt/T5ZmRdQqjIccXdWrKOIg
-	 YUtY3i9sccTG6VK5tkBKvSLFUVwXfh3Gbj32kdFNfnzhMF4CKlAZSZQNEuLxEOdsvC
-	 yDB0akOCTtEojFoXoA1upei6lqFmra84Up2ycvUKMZut34T3tLklAfeCozdywBH7bF
-	 sr2k96f8sSp8zmijf8r6KyiRXFxoW93mG2smjSd3MPs91OYZd4hfG4QnpVyQQs8ryJ
-	 IVwNzlsD5yFGEj+rmV3v9yvPsH5lvCtqyT6u8LGnkSYyUIrCHrmrsEnz55bwvqPkx1
-	 7LquOfEr/vXuw==
-Date: Wed, 9 Dec 2026 22:50:17 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Josef Bacik <josef@toxicpanda.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	Andrew Halaney <andrew@amutable.com>,
-	Jeremy Bingham <jbingham@gmail.com>,
-	Tahera Fahimi <taherafahimi@linux.microsoft.com>,
-	Serge Hallyn <sergeh@kernel.org>, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 00/90] cells: a container as one kernel object
-Message-ID: <axm_CYprR_TQTAoC@kernel.org>
-References: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
- <axmlaLoAthLdmoP9@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB88606A33B
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:50:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB88606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e4dso1810141b6e.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:50:35 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796849435; x=1797454235;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9HJQkGKemef8OH5A2CN5NRkn+4Na4KeSxYfYZTHaqDY=;
+        b=mQNotcfq8cJwhbAspX1kfzNmc/uDagJTQ0gIh9alxUnGkyqngBEYMWTHhNndVkz6Mc
+         FQajxfDQcJfBiEYdaSV9VK0meH9Ot4p0AQZpl5bl43YHt+hxvr2FuM40C8PY4eOyFv6K
+         xtdOr4u+dOVaL9drRoNAtgeiT1ePx7gLIwnTI+atbkqoPfALRBpSc1CRz3m7xB81meIp
+         l5E1W5AaOHIXNpXDybx24cVxQZq8IpU0OzMr8Craqph4yBK17Ygo6m+Upakyq4FbEpvC
+         mMAnmjGGmHHg3HSIDLCgGyp1yW43Ao89xKTthvoLMb/CGgOMM2LwuFmUUaZoYtjNfhl3
+         0a6Q==
+X-Forwarded-Encrypted: i=1; AL+hErERo4tXAyCXX3MQ5nI+AD6ezWGhyu+MouSmJMlEojxqu7FQ4c7lAMKleQoikxChX3Kfk71mcm4KHulLW54=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GJFbEfWdNNhjqjV6Xh4BYQkzyfo8hR//9iLBgf0yTDDjHJFsh
+	FNjq0hl1zBfD2HOUiRJgzNzqfKmsGLIavoUyRZluVh0ZT7bvC4nGS5/WxvRTsk08R1BllqZrRqN
+	urOE0fj67pm+T2OwNu/gERQ+2t1DIWXERomU9NFmTOT1YzF2vAkDsWqJu1kg=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,22 +58,217 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axmlaLoAthLdmoP9@kernel.org>
+X-Received: by 2002:a05:6808:120c:b0:4d6:92b3:c1b7 with SMTP id
+ 5614622812f47-57f93f45e04mr3303109b6e.58.1796849435220; Wed, 09 Dec 2026
+ 12:50:35 -0800 (PST)
+Date: Wed, 09 Dec 2026 12:50:35 -0800
+In-Reply-To: <20261209205031.1057158-1-linuxsatellite@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b19bf1b.032c4f57.1554a0.0006.GAE@google.com>
+Subject: Re: WARNING in get_probe_ref
+From: syzbot <syzbot+8672dcb9d10011c0a160@syzkaller.appspotmail.com>
+To: linuxsatellite@gmail.com
+Cc: linuxsatellite@gmail.com, syzkaller-bugs@googlegroups.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 09:01:00PM +0200, Jarkko Sakkinen wrote:
-> PIDFD_EMPTY is a force majeure choice over clone3() as Cells is a
-> namespace group with parametrized constraints. For runfd() using
-> clone3() is the only possible given that it is a launchpad for
-> task_struct. Just addressing this on surface disperancy. Both are right
-> on what they do.
+> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git for-7.5/block
 
-I think I should have emphasized this. I think that orthogonality is
-useful architectural property to maintain, if possible, because it
-lets to scissor from two orthogonal directions. I.e., I think it is
-better to improve and streamline the current PIDFD_EMPTY path by
-its own means. I've studied the implementation and this my neutral
-opinion on topic, or best understanding ATM.
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
 
-Br, Jarkko
+>
+> diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
+> index c779263d2937..277b56097933 100644
+> --- a/kernel/trace/blktrace.c
+> +++ b/kernel/trace/blktrace.c
+> @@ -62,7 +62,7 @@ static struct tracer_flags blk_tracer_flags = {
+>  static DEFINE_MUTEX(blk_probe_mutex);
+>  static int blk_probes_ref;
+>  
+> -static void blk_register_tracepoints(void);
+> +static int blk_register_tracepoints(void);
+>  static void blk_unregister_tracepoints(void);
+>  
+>  static void record_blktrace_event(struct blk_io_trace *t, pid_t pid, int cpu,
+> @@ -502,12 +502,18 @@ static void blk_trace_free(struct request_queue *q, struct blk_trace *bt)
+>  	kfree(bt);
+>  }
+>  
+> -static void get_probe_ref(void)
+> +static int get_probe_ref(void)
+>  {
+> +	int ret = 0;
+> +
+>  	mutex_lock(&blk_probe_mutex);
+> -	if (++blk_probes_ref == 1)
+> -		blk_register_tracepoints();
+> +	if (++blk_probes_ref == 1) {
+> +		ret = blk_register_tracepoints();
+> +		if (ret)
+> +			blk_probes_ref--;
+> +	}
+>  	mutex_unlock(&blk_probe_mutex);
+> +	return ret;
+>  }
+>  
+>  static void put_probe_ref(void)
+> @@ -736,6 +742,10 @@ static struct blk_trace *blk_trace_setup_prepare(struct request_queue *q,
+>  
+>  	blk_trace_setup_lba(bt, bdev);
+>  
+> +	ret = get_probe_ref();
+> +	if (ret)
+> +		goto err;
+> +
+>  	return bt;
+>  
+>  err:
+> @@ -774,7 +784,6 @@ static void blk_trace_setup_finalize(struct request_queue *q,
+>  	bt->flags = buts->flags;
+>  
+>  	rcu_assign_pointer(q->blk_trace, bt);
+> -	get_probe_ref();
+>  }
+>  
+>  int blk_trace_setup(struct request_queue *q, char *name, dev_t dev,
+> @@ -1348,49 +1357,106 @@ void blk_add_driver_data(struct request *rq, void *data, size_t len)
+>  }
+>  EXPORT_SYMBOL_GPL(blk_add_driver_data);
+>  
+> -static void blk_register_tracepoints(void)
+> +static int blk_register_tracepoints(void)
+>  {
+>  	int ret;
+>  
+>  	ret = register_trace_block_rq_insert(blk_add_trace_rq_insert, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		return ret;
+>  	ret = register_trace_block_rq_issue(blk_add_trace_rq_issue, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_rq_insert;
+>  	ret = register_trace_block_rq_merge(blk_add_trace_rq_merge, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_rq_issue;
+>  	ret = register_trace_block_rq_requeue(blk_add_trace_rq_requeue, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_rq_merge;
+>  	ret = register_trace_block_rq_complete(blk_add_trace_rq_complete, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_rq_requeue;
+>  	ret = register_trace_block_bio_complete(blk_add_trace_bio_complete, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_rq_complete;
+>  	ret = register_trace_block_bio_backmerge(blk_add_trace_bio_backmerge, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_bio_complete;
+>  	ret = register_trace_block_bio_frontmerge(blk_add_trace_bio_frontmerge, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_bio_backmerge;
+>  	ret = register_trace_block_bio_queue(blk_add_trace_bio_queue, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_bio_frontmerge;
+>  	ret = register_trace_block_getrq(blk_add_trace_getrq, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_bio_queue;
+>  	ret = register_trace_blk_zone_append_update_request_bio(
+>  		blk_add_trace_zone_update_request, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_getrq;
+>  	ret = register_trace_disk_zone_wplug_add_bio(blk_add_trace_zone_plug,
+>  						     NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_blk_zone_append_update_request_bio;
+>  	ret = register_trace_blk_zone_wplug_bio(blk_add_trace_zone_unplug,
+>  						NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_disk_zone_wplug_add_bio;
+>  	ret = register_trace_block_plug(blk_add_trace_plug, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_blk_zone_wplug_bio;
+>  	ret = register_trace_block_unplug(blk_add_trace_unplug, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_plug;
+>  	ret = register_trace_block_split(blk_add_trace_split, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_unplug;
+>  	ret = register_trace_block_bio_remap(blk_add_trace_bio_remap, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_split;
+>  	ret = register_trace_block_rq_remap(blk_add_trace_rq_remap, NULL);
+> -	WARN_ON(ret);
+> +	if (ret)
+> +		goto unreg_block_bio_remap;
+> +	return 0;
+> +
+> +unreg_block_bio_remap:
+> +	unregister_trace_block_bio_remap(blk_add_trace_bio_remap, NULL);
+> +unreg_block_split:
+> +	unregister_trace_block_split(blk_add_trace_split, NULL);
+> +unreg_block_unplug:
+> +	unregister_trace_block_unplug(blk_add_trace_unplug, NULL);
+> +unreg_block_plug:
+> +	unregister_trace_block_plug(blk_add_trace_plug, NULL);
+> +unreg_blk_zone_wplug_bio:
+> +	unregister_trace_blk_zone_wplug_bio(blk_add_trace_zone_unplug, NULL);
+> +unreg_disk_zone_wplug_add_bio:
+> +	unregister_trace_disk_zone_wplug_add_bio(blk_add_trace_zone_plug, NULL);
+> +unreg_blk_zone_append_update_request_bio:
+> +	unregister_trace_blk_zone_append_update_request_bio(
+> +		blk_add_trace_zone_update_request, NULL);
+> +unreg_block_getrq:
+> +	unregister_trace_block_getrq(blk_add_trace_getrq, NULL);
+> +unreg_block_bio_queue:
+> +	unregister_trace_block_bio_queue(blk_add_trace_bio_queue, NULL);
+> +unreg_block_bio_frontmerge:
+> +	unregister_trace_block_bio_frontmerge(blk_add_trace_bio_frontmerge, NULL);
+> +unreg_block_bio_backmerge:
+> +	unregister_trace_block_bio_backmerge(blk_add_trace_bio_backmerge, NULL);
+> +unreg_block_bio_complete:
+> +	unregister_trace_block_bio_complete(blk_add_trace_bio_complete, NULL);
+> +unreg_block_rq_complete:
+> +	unregister_trace_block_rq_complete(blk_add_trace_rq_complete, NULL);
+> +unreg_block_rq_requeue:
+> +	unregister_trace_block_rq_requeue(blk_add_trace_rq_requeue, NULL);
+> +unreg_block_rq_merge:
+> +	unregister_trace_block_rq_merge(blk_add_trace_rq_merge, NULL);
+> +unreg_block_rq_issue:
+> +	unregister_trace_block_rq_issue(blk_add_trace_rq_issue, NULL);
+> +unreg_block_rq_insert:
+> +	unregister_trace_block_rq_insert(blk_add_trace_rq_insert, NULL);
+> +	tracepoint_synchronize_unregister();
+> +	return ret;
+>  }
+>  
+>  static void blk_unregister_tracepoints(void)
+> @@ -1981,8 +2047,11 @@ static int blk_trace_setup_queue(struct request_queue *q,
+>  
+>  	blk_trace_setup_lba(bt, bdev);
+>  
+> +	ret = get_probe_ref();
+> +	if (ret)
+> +		goto free_bt;
+> +
+>  	rcu_assign_pointer(q->blk_trace, bt);
+> -	get_probe_ref();
+>  	return 0;
+>  
+>  free_bt:
