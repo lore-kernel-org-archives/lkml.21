@@ -1,97 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796794387;
-	b=BHePoID9ZyHeBKLNIS9iOLSlarOumUMEZEbra95tG719iXQ3VEoew65FvX5BQ9F1l9iM
-	 6jue5FItlbEwbwFJsyupd4NnbMxof1swerG/fvxCrkMxGAoC81LfAgdI+MTyK5GIU+XI4
-	 bVJTMbkz09I2gq8bMSjtArSQP0aeskUQbaMG66trF2jNqnJYwZtg5s1dBFubc0mEA7KVA
-	 CCvccLdhAQp/haG/EwwoK0hz0uJEQ78bx2TBQBbWPgrxslsdvA5cRBywEnpL9IaHUNVta
-	 iD+YvfZStOzT8sjhJ37JlPuWv/hjj2louIeonI1Dn6gOnLE11NaXCuEoCB9MwbhMbtg==
+	t=1796794480;
+	b=5eUu6mbKgcgwO1m6rt7tvnwiqBupk4Yhv5uXqOfcCM30PDGqb3Lwq692RCO7qvX5TWZ2
+	 vwrChQdGuW0daz2OCTrhsivk3GzdO7Djow8FC21+LgZEmte/SCzW/xrpuD0GVboMUzDUu
+	 BBgRDHYwM+Nbv7hcO4VRRZqo9qOyKySuRawLgnfFUciavvB05gkM3AU22R5hB6onVpkyd
+	 L4+DAGShC7N2TIrY3JMSAbTQPJ/48T87c5IaXPNVCDnobPn9yreKwwgDOTbYPmg9AAMwQ
+	 0JESMf3TrUJfLOUbU5+c79/DqD/kC1K8Gd7e07hCUWUECNN9/cKKS4GhGJa450uGyfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794387;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794480;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VsDXTL2soZ5zNpiGHuUKmuFlRnvDkC3om0LlnVvJhqI=;
-	b=pEqxhK0TTA1UB+K0pggXrrdc/3B4cFtcFHFhhIOmCaZCcAjCiQexAsixwHbw609QLtuI
-	 rtHfUu0vTZ3+cwvn0HuDw/o1t7fr4KUXYx1GEA/o4Er5l7GhpOwvLNDMNiG0OpicZtYEd
-	 Jt3zVU0ajxnRLya4r+Sl+4GSzT2ceiG5mdyaOZX5mEXOzcOrhwusU7QlCIhw6WJrSZMDk
-	 7IeMW2ehGLsgUmudX5TWIqqrK89Uodw6jZYkts0dCxtAxUETOTgaQtqM7ltBMRQXT9y3t
-	 YC7k+PXoxm6mVs9h1y9Nn6isCf/hj512ICZ+ltOEWN4HxkDy3QOuWcuA7CQPWKEDW8g==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=+USOt5rG0YwvurcTP6fxZfqHqVcjtgk1zlHsSGHdEPQ=;
+	b=3ZagalameJsT75vptJ/pO9eMkJMGJCq+qvbWAknVxu6aOTMOheE4h0AJ5P6zPF8ebDji
+	 0E4HnI2eZcdIrT7gzgfpOhRIEbeu9oE+cmyjtzuHESPvhxyM1OwBeUV42UrObq22pGp+W
+	 Kf5rzCBq0rUnJwqLK9r6eFKHHkYMP6IohQJYbx0Uy/+ozQ7FN/OlUYxLUeQ+GdV6k265l
+	 +KVkE6b2smAL4AGuBvQbhWtF2cdKG/bB7ZUNt04Ilo10Vo2Q2Tclzjh9K2uMcgYrMHaLK
+	 1oh0s26Nuqgby5JyuIToBIDLORTdk0Zjw4JJ26ElBsUrBlDH62cC5UeR044VUSolX8A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="Hn/VtVMr";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.46
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013046.outbound.protection.outlook.com [40.93.201.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iv0sH3qh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53438606A31D;
-	Wed,  9 Dec 2026 05:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53438606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B6D606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Hn/VtVMr
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iv0sH3qh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796794481; x=1828330481;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=+USOt5rG0YwvurcTP6fxZfqHqVcjtgk1zlHsSGHdEPQ=;
+  b=iv0sH3qhkfA+8SNBKAqrsJUrYepMrt5CX684U5nPp6XRVCUeD/zAj/tt
+   M9PANoV10NOLgFkvwPGQMo3EaH7q80fd5yJ2u+N9EFio85UaqzHeMbdXK
+   gguOvnCPq2VizAC4sfgr3ojKeDV9c+jmdLxV4HRP50KGf4HHtDMhm15/B
+   oyBltfoeaWxJXcbcn/eBcnF8cYWizRa4D2BBnsCYo84qOs+NUXuf1Dr4Q
+   /Md03PDVZI+EEvgQZE1bi7Y1yErBBGE2drAYM2Meu0/aUCcLiXlBjGLpX
+   j7hemEJX7elD4SgqrTihuR1e0Sw4zuQ1YABSYO+JF/4UzlEqqR7BjIh4Y
+   g==;
+X-CSE-ConnectionGUID: +y+DlbUCRXKWERP8Y5ndkA==
+X-CSE-MsgGUID: Ty9v8+YAQluD30AOdBvyPQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5642925"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5642925"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:34:40 -0800
+X-CSE-ConnectionGUID: Lr1LQsDBSjmDfY1OZNSYDQ==
+X-CSE-MsgGUID: 3U/77zVnRCm7bsVHN7yULw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15069558"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa003.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:34:39 -0800
+Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 21:34:38 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 21:34:38 -0800
+Received: from DM1PR04CU001.outbound.protection.outlook.com (52.101.61.43) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 21:34:39 -0800
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iN/jI9noGGtrCKKl3EMRBgEh3nQYkGP8t1M7E1Nvm8h40nrCxC/XZk1nfdbU1K/6itkYpot2BJ17ha9kkGuMvGYEj41u1yDhaK2OoYLHcv7yvid5GeKtaHCGjCHOOR5VNvuLAQ938FG16AAyCeQUycaErCKoQVmaKyegrTqmMGMR6naKGJI8Ph4BAEU+SHpdzPu9Rav35+l308q5WrlrQV+KePZ+NSZV9jhwOzwCnKXCHEaA7J1QsOR8lsZVVCM4kKnzU6HoSsfyuMPDovN/jZkjsXs/wQFVGJbVcmvoAWxHawVsjzqT5Z7QVUpeycBSOE/7+CG3efDv8mKsM8Up2g==
+ b=DgJwALjQ/FIrb4j89XtvxdIIdDGnSR2Geh9QKZbJVlsYj5yeaAXkb5QRS4P6wrG2FFksKMH++M7Q63l1eVKh8Wiy7G7Ow0rtOvlQXWPQZwyWB4LeL4pUvRuPaLioM9HT252pZDtmffZa0RJ/Wzq8fsPZdSfeq8l3aAm9/iCn3EKqHNPqhQZnmMt0j4f06zxrdwvQwgqu+K1IoGcWIv6xKB6gjwIOFOsqEbua4Q3pepHhKKsSrUpkngCgNe4g352LSbMDGPIJaxi5MEnmku4eS2xG+vrJcockw1PscP25P3ax1VnYNtR+V0WF40Ia8OPRXVTkFpAyOS/KKWRof8vWxQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VsDXTL2soZ5zNpiGHuUKmuFlRnvDkC3om0LlnVvJhqI=;
- b=M4HHMHIiVgy494HKEFuKgbx2AVpmicdCqdW4BYla2+jwR7hIIqpUU4p5A8wccoyzm0Dr6+yHdbuIFsAO79FH8FVIpsIelFZo2oFR/PqnP4bZoFNs9q1+oVTTWk6dVhBTQIl6aZ++3f3a8ScucMBopzAFiTWw0y7G0fmrIhjFYhReFwy/CxK9kEZ56ivjnvUSbnaHb9r8YEKCseI7OBErRtpAcnA7QcW8to8VKO4+vhkgGn1TqVfk/tzcfcgYelmnxBP+juyIeisLYoVJJUDsMFYLSTa0Uh2b4inOy8MAVIAvObjdzM3fmysIUY8Lo7LKNHFxQFvutiBmz3juITsg6g==
+ bh=+USOt5rG0YwvurcTP6fxZfqHqVcjtgk1zlHsSGHdEPQ=;
+ b=QeQ04Wem56FGVsrDgutX3GfkluXZSDvUDmTO08+UMySm3geILVd9VlMkUgu6Z4UxDTB0sDJ34XlnoC5L4IXcgaF940UUm3qZQp2ZOKyLOEgQSiF0OBtI/VmdZeMTxkUyQ85KGHI49iWoT8++B896AWHFI+uKlqP0JJuZoz53Bd69+HLsf2NppB+4NOO7zecEzdpjheCUgU3nO4BDDL2CMKjBnyLPvscUeojtyoBBz7uudxnvTNHsTKIpzjSpRW3UlQn2ujVh+LR93K+s1LQkdc1Ryoc7HGWgBuOgnO3sMWLpdLKIcDKteho66eMu0RtYRPCBy4qKbPdHTTdH6ExHlA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VsDXTL2soZ5zNpiGHuUKmuFlRnvDkC3om0LlnVvJhqI=;
- b=Hn/VtVMrye9zetr6YcAEo4w4ImF6NnYKAJjDybG+OXGKq75fsNMEW0YtyEVcYDzE9wf1MzMrk3JfMynq3y3dTKA14KQZBOFldfse8sqFuOkuxFcXB6B4poSk9OwiFzHQD6qGgpNblDuiF606uCgufqAcuILXFJGqZtIJzFbRSUY=
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS7PR12MB6240.namprd12.prod.outlook.com (2603:10b6:8:94::13) by
- SA5PPFCB4F033D6.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8e2) with
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com (2603:10b6:8:61::19) by
+ CH0PR11MB8192.namprd11.prod.outlook.com (2603:10b6:610:191::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Wed, 9 Dec
- 2026 05:33:01 +0000
-Received: from DS7PR12MB6240.namprd12.prod.outlook.com
- ([fe80::aedc:972b:153:1c92]) by DS7PR12MB6240.namprd12.prod.outlook.com
- ([fe80::aedc:972b:153:1c92%6]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
- 05:33:01 +0000
-Message-ID: <80b1ad3c-7179-4f97-83d2-f07aa18a085c@amd.com>
-Date: Wed, 9 Dec 2026 11:01:18 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 00/24] soundwire: amd: SoundWire manager driver bug
- fixes
-From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-To: vkoul@kernel.org, Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: yung-chuan.liao@linux.intel.com, Basavaraj.Hiregoudar@amd.com,
- Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
- Syed.SabaKareem@amd.com, Mario.Limonciello@amd.com, Richard.Gong@amd.com,
- Poojitha.N@amd.com, lee@kernel.org, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261124085033.682755-1-Vijendar.Mukunda@amd.com>
- <04eb6085-8934-4950-a1bf-632f2b5c6b3f@amd.com>
-Content-Language: en-US
-In-Reply-To: <04eb6085-8934-4950-a1bf-632f2b5c6b3f@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MA5PR01CA0094.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:1a8::17) To IA1PR12MB6236.namprd12.prod.outlook.com
- (2603:10b6:208:3e4::19)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 05:34:31 +0000
+Received: from DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765]) by DM4PR11MB6020.namprd11.prod.outlook.com
+ ([fe80::3058:1480:e4ac:5765%6]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 05:34:30 +0000
+Date: Wed, 9 Dec 2026 13:23:32 +0800
+From: Chen Yu <yu.c.chen@intel.com>
+To: Reinette Chatre <reinette.chatre@intel.com>
+CC: Chen Yu <chen.yu@linux.dev>, <tony.luck@intel.com>, <tglx@kernel.org>,
+	<bp@alien8.de>, <mingo@redhat.com>, <dave.hansen@linux.intel.com>,
+	<hpa@zytor.com>, <fenghuay@nvidia.com>, <babu.moger@amd.com>,
+	<hongyu.ning@intel.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v10 11/12] x86/resctrl: Add the ERDT CMT scale
+Message-ID: <axjl1H4oHcaL3GkR@chenyu-dev>
+References: <cover.1793864720.git.yu.c.chen@intel.com>
+ <051539a40e662d6cf0a9f0fd35204f23571137da.1793864720.git.yu.c.chen@intel.com>
+ <b880dfaf-90d8-4a68-abef-5c96e8da9115@intel.com>
+ <awwSwTJbyedefLow@three-body>
+ <691041de-3936-46cd-ab1b-7754e8a80328@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <691041de-3936-46cd-ab1b-7754e8a80328@intel.com>
+X-ClientProxiedBy: SI2PR06CA0012.apcprd06.prod.outlook.com
+ (2603:1096:4:186::13) To DM4PR11MB6020.namprd11.prod.outlook.com
+ (2603:10b6:8:61::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,332 +138,131 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR12MB6240:EE_|SA5PPFCB4F033D6:EE_
-X-MS-Office365-Filtering-Correlation-Id: d60daba8-61ef-40f2-8d12-08df55b5e345
+X-MS-TrafficTypeDiagnostic: DM4PR11MB6020:EE_|CH0PR11MB8192:EE_
+X-MS-Office365-Filtering-Correlation-Id: b4e21442-f482-472e-6caf-08df55b61956
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|4143699003|11063799006|6133799003|18002099003|22082099003|10067099003|261022075727099003|56012099006|261022113327099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	1ENrFU/728Q2CPTbgVviYTFxR+kv7sNDNf+itAcGaYS0cKzS4HLQJAHFJiikBG8Bg9Ug9+WAprCVGSaGSNL3SsviEamcPpwqy1tN3IcTYBTSivrV8pJAXUVh81NFSPeorOIFcoa0uNIw0tYNvXa5CrjALIpU+LhRBwe7J5UYVG33XT8VXfl2CyOpatvYALbXw9/fRqPh0xDOvqGUCtxMO0gEMPz91lNu5SewMBVEQ6oZW+j0/wE+gh+oxA65QjhFO7XmU3bxowXoaOmLX7FQe3lTN0jybCjFzX21eCneafmlsj10zRD/n9YEXhSr4/XdGqSy1xtG8XRVW7jgwBld9BRfONZ5fhptuDmiJcycu4eS3XEfFJkH8ycioMvRalrvOdQuObBo/fZWjQE4/Rs+YchU3SyZ7agwPlZouuUdHiJUOl98+U54Zi8TXNQ+OykY/NBVd6P11TCyYYNt9f/zcVWxdVZChc0eXesezAMF6J/XoSGmevH/wfPOi83R0ABuz4e6sGhbPs2M23qoY4AZybKtUQjRjvwx7hOWqNX+OAkoV/c4ldy8YyYF7uuQGFSLmpXIpdVAMdLuYaqC0shR88Qc88EF73/Ww0YqQG1wJR5EUFjlCpekSeos5hDKXYgl
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB6240.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(261022075727099003)(56012099006)(261022113327099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|23010399003|366016|7416014|1800799024|4143699003|11063799006|6133799003|261021121427099003|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: l2PXCMrZ9MlIZoS7hPVk0PHocuSp8xYCGVnzKw+iPgqLoEumR5b0OH/gWWsppR5UZte339wu97pLJDsOJM3i17MJ7zhYUI+LYMSg1Kjh2bRg3aDHRlQixPFTdunrq5K+VFFf8cEicqJwqs6RdNhlg4Gz8r9pEvubInCpHTdxDAAnRVQwKyV/TJtXQD5jXpucGRhrWdLR0KoHN4Jg8eBPCJGzuxSzI+kM//cC4Ngwo/X29mwKsdH0GIGBFoabRbGoHZ9uTZeQWgaI40g7d3meNIybyyCT/CZgoUtTu+egR5DQLYBC3GzAwj8g5v6NlEdsEVZ7evlQz+IAqyzpu8XaHcEYilmIxzOGVHWTFvFXoIc+rfXA4VFlDTg15m6NVVzyE+dEQZNnYwouXi40mSvCzP5vr9VtkfaUNmWUaVDDuYGGP5hK5FYyXlbN77szvwzV/61ZuCzrV9u1sTFSmuxjV9XXePZsBPNYjrk5iKhaxXZg2f+H3BsUbsp2hR2LpenX5cqwjld+PLWkNs5cbCsBK5QCLsJB2YKuPE7XkWVZ/ojY91Gi3dgeZzsB7XWhft0ypa033+6Ndc0z354CZpWlfje8VNsztDG+FjJScqgQKxVfvni2p1NAdpzeQfuws9/DBfBbG2lLd4LjwbgbIcHUqd8PaiocYbZBvc+uvUhLCOM=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR11MB6020.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(7416014)(1800799024)(4143699003)(11063799006)(6133799003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ejN5V1RhNlNMRVVLeXNvMHZKUFlQUWVid3NvQWNSeVNoNzkxT204cTVyVTJU?=
- =?utf-8?B?U0h2QW1MelIwcnRXTW1qTlNwOFg2RU9WUmU3RW1KNndjS1lFUXpaMnBYNWRy?=
- =?utf-8?B?T1FhL216N3hFVUxXUytYYlpibHhqOEptVkQrcHoxdE1iRFZjQTRUQnlKNjZB?=
- =?utf-8?B?S2p5clFPeHYyOWJUOHNTeE5uenp5OUVCOE9uMFliWmJVZDBQQ01odkplRlNj?=
- =?utf-8?B?L3ViVU4wTXNoYnZoOHluNkZ1Ym5SNlZoNElIclcxd2N4bnpyZUJFSW8yOG5j?=
- =?utf-8?B?SzFSbTdmVHpRd2Q0TzRjSHFNVm5WbW5vbk5MTitaWHJhZndrTTdzWkFNdmtX?=
- =?utf-8?B?dkNXZmtoaTNJQy90ZmpobnpvVXBpR2JLREpCR3M3U1dWNnhUUmQzVDR1SWR3?=
- =?utf-8?B?UHgyZENvUWowOXgrSXBNUGJyeGplWTlSL1d3KytNUFhncHJzcWdFNUJ1Ymx0?=
- =?utf-8?B?azB4R01LSUpnRmN0aHVRV1YxcG50dWMrY3VuM1hiTFdlMDZMbG14S1dWQzVi?=
- =?utf-8?B?Sjc1dGdVUkdiZnZIZFhwaWl4NnJTSllLN1FBWEcrd2wyRlB4T0ZMbnd3ZElG?=
- =?utf-8?B?WVNBMnppaVFYRmhFOUNDV1dubDdQTUhyeW42RG5qdktnSDFraXJ2VkdhSUpN?=
- =?utf-8?B?T1JvcEc2VlZ5MElZaitsL0ZkVEJ3YmFRTXAzbzNhakdoUmo1WmZSUEp3VHdk?=
- =?utf-8?B?eURqaElqVEZSNWJRUkExaXQ5K2hDbzZJOGJUai91TkVYZW1RT2FROTVHN0dU?=
- =?utf-8?B?eC9qdXJONEpFM0hPTEREaGlNY0pLdzA1aTR6bEZzMGExY01Ta08vS2xqK0VW?=
- =?utf-8?B?UENOeHJlZUw5RkUxSURjUnJXM0pYN0hHZTRNK1RhMXQ1dkxqZSttVlExVFZY?=
- =?utf-8?B?N1ZzUEcxNU9MYjZoOTZpaUJPcTI2cENUakE2V09sYnkwSjJQeGh1TUdOOFN3?=
- =?utf-8?B?d0haTUtzaStrbEVWRkNVOEVwNG80Z0J0UllzN0Q3RXlPYlVwU1k5WHhLanhE?=
- =?utf-8?B?VGNxUDFJZ1JpditFWkdBSjkwRENnMjFOTGg2b20vaXV4UVpXQmxDQWFpdUVx?=
- =?utf-8?B?ejBiNTY0Tys2MDJHOTRTSEtLR1lya2tNd2tyTWp0TkYwQWJyRXE2a1NMZ1Zv?=
- =?utf-8?B?ck1NaytwL1VQK0xxQUpTd1hDV0d0SDlIbUNlNyt1WlNPaXRwTzhRUWREbEN3?=
- =?utf-8?B?ZmZyT0JSMlYzUzJuaDk0RkpMYmZydDVwcDVXaVBWam40WDhWaThUUXBiSTJn?=
- =?utf-8?B?aDE4WVpoR0xlTXJCclB1dzRPUWVsVzJ3WDJBQW80aWkwSmVXZ3Vab0RHRWFi?=
- =?utf-8?B?Wlo2RERmTFRNM2p0YUVyNFZWcDVvQnVKUjJmTzVvazdEZU9JVlQybzEvMHZl?=
- =?utf-8?B?SzRERmtXRXJxc3V0ZlBMZDR0aWhYZ1dZOVZxTzQ2V1FVZHJoRXREdUdDTlR4?=
- =?utf-8?B?S3BBZjI4ajBCMzU2M0RzNUFYVnptdVB4TVZiK1VLOTVUQmVOaW5CSm5GYlM3?=
- =?utf-8?B?VXFsNkdtSE55a0x0MGszaUNVaUgycGNNWVpHZDFLWmM5TzNrNFpkUHlsV3A2?=
- =?utf-8?B?bGlUVjJmaTFvVjRuS3pwY3RTVUsrZTVaOUxZM2o2WkRvS3dLd3NaTDVwbnhy?=
- =?utf-8?B?amtvb1pIWkwvakN5RUt5QzlNSDRVdDRMZGhWa3RDTHBHN2RSVWVQQTFTdzFP?=
- =?utf-8?B?RGdEM1lhaTEyaWQ1SFhEQUFkdTgvZndVWk9SMW11RDBScFNzYmRUdkx1L29V?=
- =?utf-8?B?U3p3Q2hQa2JBdlVkMGJ3VVBrb1pUVzB4bjc4V2lUeWZkVms0NWtuQ085aTNJ?=
- =?utf-8?B?S240d0JtSkdZSkVFWFlLaDRrcWJOOUhzQjl0cytFVjU0ZStBZGlqOUcxaXFk?=
- =?utf-8?B?UzU2ZHVmQ3hxdktSbDI4UFkyQllIZjhkNkZUc2U0bUZLU1pkVFVSVmM5cnNL?=
- =?utf-8?B?Ri9YUGM5YmtvaWVjc29tRXJiVlcrekc4Y05CdFFzVVJkRlB3cGxHN2MxbXFX?=
- =?utf-8?B?R2E1eXQwTGY1czNYUFN1czc3dnR4YjlwNkYzOWVkcGNXc3BkRVJRQkJzb0Mx?=
- =?utf-8?B?bCt5T2g4TmZMT0VmbEpsM1NYRThFRmtHVXhBYndjaGRQSWZscnRjQ01VWlNo?=
- =?utf-8?B?QS8vZTd5eFBkVDJsTXhWMDc5bjYyVEljaThqNSsrZExZV1l6aHNXS28yNGNN?=
- =?utf-8?B?SGNrTXNwN0lXaVlZSjl1TCtVdXlEVE1BcFIzS3ltbS9HV2o5MWd1NHRGS3Ar?=
- =?utf-8?B?TWROSDQyQk1hWXp2RjA2bENidmdTWlVFWmd1cFJPZSs0VDJLR2N1QkU5eDVG?=
- =?utf-8?B?bFRzUDRuVU9ZSGV4dkg5UDQ5TzJUTVMrUVo3RFcvUWFTNldpdjRqUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d60daba8-61ef-40f2-8d12-08df55b5e345
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR12MB6236.namprd12.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?N+YzIktgWKql6tPjWcpCwtFU44I3jKxCXqBonnGsCHcfffQzadAYj3t/GVG/?=
+ =?us-ascii?Q?ZHsTmh/DJTA3pf4K/8v3OEhwxcLCl7uVi0qBdgaKKqVUURJw5XuOEqGk3I1E?=
+ =?us-ascii?Q?WhBmJnenNfoDnM4D+t8zjskQJ2UatXmjN/Qq7L/F3EByxGr9FBNAzpMRBRYA?=
+ =?us-ascii?Q?aX359+3ulejwtBg/A+1g7qWml7JfgySZW7lEwuqB2ZWRZ7rcUTJl8BEiM0hx?=
+ =?us-ascii?Q?zUTyGDk9RznjkHRwkrSdG8RdveDZm+f3Lejf1eZuouJuXqoJfjMEibfGg8P7?=
+ =?us-ascii?Q?gHyvFblJHfiHSoH41ynkc/ZR19tMctCzsJHLrbPLSL9MnW5vSkQzhGgDpjl8?=
+ =?us-ascii?Q?tgItqs1i1J9i172Dv2UYSZL/RmLcNVlW5zgbFpEehXdr/ewwzBgg+8DMfi75?=
+ =?us-ascii?Q?lZqlwemv6Q60N4dq3587RIty94xRx8T18hnLonS28I1bwJEsadNnNRZfAn2t?=
+ =?us-ascii?Q?5+vlYT7sPT95H6pLjhGDcHAIlerGjD4uiDMw6UtQLmo+Vy05wyT3cdKQmbOk?=
+ =?us-ascii?Q?39U9P8A1IFUeFrCIQXMAnLIOITJ0QF+jAUTPCZe2mbVy9kMtkYW2TssOqXzF?=
+ =?us-ascii?Q?sinKb2X6EImjRblUb6eOcTe7rcupuF5mg+UqD7u1tluTS54//ppeUpOu3c0n?=
+ =?us-ascii?Q?8wAi3NK3tUE8D8vwX1u47FX+VqFC8zIrQTyupJhW4eXLHlMJ6Qay3sBb0rs2?=
+ =?us-ascii?Q?U8YbJphpLBxr+Z0PZmensZYH0U/kWlnbe1mYcx6M2Gm1mGljSUU7m6IpPkrt?=
+ =?us-ascii?Q?aOwyRaIUIU1NYZqgaMdoYlDiBbMYAqf5g48ZaO6YQ4mxyRvtHPf6aJJ4oFJ/?=
+ =?us-ascii?Q?zXD10fy7gXml2RBJRgI//51hb7s6oLOC4uPDh3B97LSJAtwJF+IfWV5oZWFR?=
+ =?us-ascii?Q?YoCrYvABFba5jw7S/RvLUpI5exjGSB3Tdi+LHDJjCcabUlX+xGkT9rz+C3bw?=
+ =?us-ascii?Q?MiSNRAAPCyDFceGfQHMXO+086FmI9H0LUgLZo9wRAlBr2PGognR65xD4O9+R?=
+ =?us-ascii?Q?ggKHMRh16o+e8SJwlxFcYXqCn55YQDtq+ViHH+1/XVfVGpVHog12jOBc/MDa?=
+ =?us-ascii?Q?jyuigvNDanYMe4OByQsR6lF2nqWQkcUtSQ8WPMLvLrcftyuzwfTP05c/66kp?=
+ =?us-ascii?Q?//xqmhAdNrKPtKfKhhscM1WVFoA+imPZV7CE5BNEyAs7pVfaIgFF6ZOk1YNU?=
+ =?us-ascii?Q?JNWDhO/RSfGQwRC1wG3CdJ2PZUoAlJTICSpUVrcKoSzDrhsWxt0O1fscCjj4?=
+ =?us-ascii?Q?U9aWIo4g+7d6iwDeCT4S4nfgyEj+sGOVQM48wejRHkZbBHcCBBpKk31Hytaj?=
+ =?us-ascii?Q?08hB4Bet539QGv+DgfBB5NBoY+rBwS6CQ7EL9weK/u53Byq8owNVio3RQlOF?=
+ =?us-ascii?Q?ACI8/Ohur70gubU1t8EwOCIL/AWNuCmFCkPNc6LmYCiym1TPMAfJL5anS2Zn?=
+ =?us-ascii?Q?ZSnmyGDJNjZxCMOLsBkdKUOqGeL+6NyqGzcW0yrYaCJcNAxU6/KvRrdIMPo8?=
+ =?us-ascii?Q?aQEnbyBSFMhx6fi+AtHScvsQsPVHzI4i9aF1MTq3K/tm21GwVA/n1MqV/Z7w?=
+ =?us-ascii?Q?qs1IARiNqJR68T5Lq4XVOn8pNJ8xu4x8NKCZ1Ekpa8LGts9f/C6+m6yscooj?=
+ =?us-ascii?Q?PKeq1ZaAKWPLm2v3FzdIgLGEr4oU1EkxNhq8FzK24WR7NkWgOtAtuCtfHUkw?=
+ =?us-ascii?Q?UCxbbY8yU9W9DDk9UUCOMuuBm9EgVFjc3LsRHfu3X3JDDKIzN1rQ5fhuTWBF?=
+ =?us-ascii?Q?tgXedtw7Vw=3D=3D?=
+X-Exchange-RoutingPolicyChecked: fHEX0pDtf7xg78nvb7A+XY5iASM/oD1ILYhX5Sf/YlL3XMzzcVYjXxshK/9M+3/n1f4WwbpqlFdU+7yyoKjyfeaL/hf49WALczAPc9gBouonbMSQBKfVCSjblgDIMguOyg2SZrjFkgA3K1RCoaY8Le2bj6v4315+sWV+2L1A5enDGon8al84StcqoUODQIyXzIi4GWOiRSicJ8GT0Yb7cVfJ/Ll/E94bk1piDazgDaumHEm24j0E1sOez5Uoe/2BIzUZFTzWahVAQGBTb8WhJNm/KRJZZwGs4iKuxOQ7oMffNK2bb9G63cI+VnxJJyE8nvbUARYlts7eplq2oobFjA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4e21442-f482-472e-6caf-08df55b61956
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR11MB6020.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:33:01.3537
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:34:30.9127
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FlXBFgOxqiigoV02xLcfU4QuDjGevjHYwpZ9XNylMgSKF/Q0onvpGSBS5eVPhZ5EAudMM3B5hvl8KZAJE/EYpA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFCB4F033D6
+X-MS-Exchange-CrossTenant-UserPrincipalName: daY2zyPv10dwNdKZ4pZ5kT4Ihr0jUvwqv6z+X8je75Ri0sqGVUepLAEUobKzyN2H5N0luHXhXjTqIkexE/2mrg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR11MB8192
+X-OriginatorOrg: intel.com
 
+Hi Reinette,
 
-
-On 12/2/26 14:35, Mukunda,Vijendar wrote:
->
->
-> On 11/24/26 14:18, Vijendar Mukunda wrote:
->> This series collects bug fixes for the AMD SoundWire manager driver
->> (ACP6.3/7.0/7.1/7.2). The patches address correctness issues across
->> six areas. Patches 9, 12, 13, 15, 20, and 21 fix issues reported by
->> Lee Jones <lee@kernel.org>.
->>
->> Wake interrupt handling (patches 1-8): fixes reported on OEM platforms
->> running ACP6.3/7.0/7.1/7.2. Consolidate pad register macros into
->> amd_init.h, add correct SCHMEN/OE programming for ACP 7.0/7.1/7.2,
->> introduce D0/D3 PM pad helpers, track full pad teardown across
->> suspend/resume, fix missing wake interrupt and group wake-arming calls
->> in runtime suspend, fix the IRQ thread dropping STATUS_0TO7 on
->> simultaneous wake and state-change events, remove the spurious
->> STATUS_8TO11 clear in amd_sdw_process_wake_event(), and fix a missing
->> wake interrupt for ACP6.3 in POWER_OFF suspend.
->>
->> Command response handling (patches 9-11): fix silent widening of
->> -ETIMEDOUT to u64 (reported by Lee Jones), cache the last successful
->> PING result to avoid spurious disconnect warnings on transient timeouts,
->> and add lockdep_assert_held() to enforce the msg_lock contract.
->>
->> Work-queue and driver lifecycle (patches 12-16): fix drain ordering in
->> the remove path and defer dev_set_drvdata() until after INIT_WORK() to
->> close a concurrent-remove window (both reported by Lee Jones), guard
->> pm_runtime_disable() against unpaired calls, guard IRQ work execution
->> with the interrupt_enabled flag using WRITE_ONCE/READ_ONCE, clear stale
->> ACP_SW_STATE_CHANGE_STATUS registers before re-enabling interrupt
->> delivery, and add explanatory comments in amd_disable_sdw_interrupts()
->> and amd_sdw_irq_thread() (reported by Lee Jones), and fix *sdw_ctx leak
->> when sdw_amd_startup() fails. Companion NULL-check patches are already
->> merged in Mark Brown's ASoC tree:
->>    34ea81a7f284 ("ASoC: SOF: amd: guard adata->sdw dereferences with
->>                   NULL check in IRQ handler")
->>    41e06aaef9c0 ("ASoC: amd: ps: guard adata->sdw dereferences with
->>                   NULL check in IRQ handler")
->>
->> Power management (patches 17-20): propagate amd_init_sdw_manager()
->> errors on POWER_OFF resume, drop amd_deinit_sdw_manager() in POWER_OFF
->> suspend, replace the open-coded >= ACP70 comparison with an explicit
->> switch/case, and fix interrupt-gate and work-drain ordering in PM ops
->> (reported by Lee Jones).
->>
->> Drvdata and register safety (patches 21-23): add a NULL drvdata guard
->> in sdw_amd_startup() (reported by Lee Jones), and fix shared-register
->> read-modify-write races in amd_sdw_set_device_state() and
->> amd_sdw_host_wake_enable() by holding acp_sdw_lock.
->>
->> Generic bus fix (patch 24): fix deadlock in sdw_handle_slave_alerts()
->> when the parent manager is in RPM_SUSPENDING. The manager's
->> runtime_suspend callback blocks in cancel_work_sync() waiting for the
->> alert work to complete, while the alert work blocks waiting for the
->> manager to complete its suspend. The fix checks the manager PM state
->> directly via slave->bus->dev->parent using pm_runtime_get_if_active();
->> if the manager is not RPM_ACTIVE, return early to defer the alert,
->> avoiding dropped alerts when the slave is RPM_SUSPENDED but the manager
->> is still active. If the manager is active, use 
->> pm_runtime_resume_and_get()
->> for the slave for correct error-path PM reference accounting.
->>
->> Changes since v8:
->> - Patch 24: correct Fixes tag to commit aa79293517b3 ("soundwire: bus:
->>    fix io error when processing alert event"), which introduced
->>    pm_runtime_get_sync() into sdw_handle_slave_alerts(); rework deadlock
->>    condition to check manager PM state via
->>    pm_runtime_get_if_active(slave->bus->dev->parent) instead of slave
->>    state: if manager is not RPM_ACTIVE return early to defer the alert,
->>    avoiding dropped alerts when slave is RPM_SUSPENDED but manager is
->>    active; replace pm_runtime_get_sync() with 
->> pm_runtime_resume_and_get()
->>    for correct error-path PM reference accounting; add have_mgr_ref
->>    boolean and mgr_put: label to track and release the manager 
->> reference.
->> - Link to v8:
->> https://lore.kernel.org/linux-sound/20261123170520.1380924-1-Vijendar.Mukunda@amd.com 
->>
->>
->> Changes since v7:
->> - Patch 15: expand beyond the interrupt_enabled guard to also clear
->>    stale ACP_SW_STATE_CHANGE_STATUS_0TO7 and _8TO11 registers in
->>    amd_enable_sdw_interrupts() before re-enabling interrupt delivery,
->>    add STATUS clears in the ACP6.3 POWER_OFF_MODE wake-re-enable block
->>    in amd_suspend_runtime(), and add explanatory comments in
->>    amd_disable_sdw_interrupts() and amd_sdw_irq_thread(). Rename to
->>    "guard IRQ work with interrupt_enabled and clear STATUS".
->> - Add patch 24: fix deadlock in sdw_handle_slave_alerts() caused by
->>    pm_runtime_get_sync() blocking when the parent manager is in
->>    RPM_SUSPENDING; replace with pm_runtime_get_if_active() conditioned
->>    on pm_runtime_status_suspended().
->> - Link to v7:
->> https://lore.kernel.org/linux-sound/20261118104353.331556-1-Vijendar.Mukunda@amd.com 
->>
->>
->> Changes since v6:
->> - Patch 7: drop Fixes tag; the STATUS_8TO11 double-clear is an
->>    irq-thread logic bug not attributable to a single introducing commit.
->> - Patch 16: change approach to publish *sdw_ctx = ctx before
->>    sdw_amd_startup() and reset *sdw_ctx = NULL on startup failure before
->>    calling sdw_amd_exit(); update commit description to match. With this
->>    ordering *sdw_ctx is visible before amd_enable_sdw_interrupts() so 
->> the
->>    IRQ handler window between interrupt enable and ctx publication is
->>    closed.
->> - Link to v6:
->> https://lore.kernel.org/linux-sound/20261117070906.803139-1-Vijendar.Mukunda@amd.com 
->>
->>
->> Changes since v5:
->> - Drop patch 10 (return response on IMM status cleanup timeout) and
->>    patch 11 (clarify bad-state guard poll omission in IMM_RES_VALID
->>    path): dropped after review feedback.
->> - Patch 2: rename disable_oe to needs_schmen_oe for clarity; update
->>    Fixes tags to cite ACP 7.x introduction commits instead of the
->>    ACP 6.3-only refactor commit:
->>    commit 2c0ae8ef1e5e ("soundwire: amd: add support for ACP7.0 & 
->> ACP7.1 platforms")
->>    commit 34b1cb4ec286 ("soundwire: amd: Add support for acp7.2 
->> platform")
->> - Patch 4: use "POWER_OFF_MODE runtime suspend" instead of
->>    "wake-armed runtime suspend" for precision.
->> - Patch 5: add commit description explaining why the early return
->>    before wake-arming is correct when amd_deinit_sdw_manager() fails;
->>    update Fixes tag to commit dcc48a73eae7 ("soundwire: amd: change the
->>    soundwire wake enable/disable sequence").
->> - Patch 8: update Fixes tag to correct commit SHA.
->> - Patch 9: drop dev_err_ratelimited() calls for ping status timeout;
->>    the error is already tracked via the cache introduced in patch 10.
->> - Patch 14: update Fixes tag to commit ed5e8741b8db ("soundwire: amd:
->>    refactor amd soundwire manager device node creation"), which 
->> introduced
->>    the partial-init startup sequence that makes the unconditional
->>    pm_runtime_disable() incorrect.
->> - Patch 15: add WRITE_ONCE() for all stores to interrupt_enabled and
->>    READ_ONCE() for the load in amd_sdw_irq_thread(); restore
->>    interrupt_enabled in the ACP6.3-specific wake-re-enable block in
->>    amd_suspend_runtime() POWER_OFF_MODE; guard IRQ work execution
->>    instead of scheduling.
->> - Patch 16: simplify to single-problem description (ctx leak on
->>    startup failure); remove the concurrent IRQ handler race rationale.
->>    Two ASoC companion patches addressing the IRQ handler NULL 
->> dereference
->>    window (adata->sdw dereferenced without NULL check between
->>    amd_enable_sdw_interrupts() and *sdw_ctx assignment) have been posted
->>    and merged in Mark Brown's ASoC tree:
->>      34ea81a7f284 ("ASoC: SOF: amd: guard adata->sdw dereferences with
->>                     NULL check in IRQ handler")
->>      41e06aaef9c0 ("ASoC: amd: ps: guard adata->sdw dereferences with
->>                     NULL check in IRQ handler")
->> - Patch 19: add WRITE_ONCE(interrupt_enabled, true) in the ACP6.3
->>    wake-re-enable block in amd_suspend_runtime() POWER_OFF_MODE.
->> - Patch 20: expand description to explain the redundant
->>    amd_sdw_wake_enable(false) calls and clarify CLK_STOP_MODE
->>    interrupt handling through D3.
->> - Link to v5:
->> https://lore.kernel.org/linux-sound/20261107154659.3358223-1-Vijendar.Mukunda@amd.com/ 
->>
->>
->> Changes since v4:
->> - Add patches 1-8 (OEM-reported wake interrupt fixes for
->>    ACP6.3/7.0/7.1/7.2): pad register macro consolidation, SCHMEN/OE
->>    programming for ACP 7.0/7.1/7.2, D0/D3 PM helpers, pad teardown
->>    tracking, missing wake interrupt in runtime suspend, STATUS_0TO7
->>    race fix (promoted from patch 12/13 in v4), STATUS_8TO11 fix
->>    reworked to a targeted removal of the clear in
->>    amd_sdw_process_wake_event(), and ACP6.3 POWER_OFF wake fix.
->> - Add patch 11: clarify bad-state guard poll omission in
->>    IMM_RES_VALID path.
->> - Add patch 15: defer dev_set_drvdata() until after INIT_WORK().
->> - Add patches 17-18: guard IRQ work with interrupt_enabled flag;
->>    delay *sdw_ctx publication until after startup succeeds
->>    (supersedes v4 patch 7 ctx-leak fix with a more robust approach).
->> - Add patches 23-25: NULL drvdata guard in sdw_amd_startup(), and
->>    shared-register RMW races in amd_sdw_set_device_state() and
->>    amd_sdw_host_wake_enable().
->> - Drop v4 patch 7 (fix ctx leak when sdw_amd_startup() fails):
->>    superseded by patch 18.
->> - Link to v4:
->> https://lore.kernel.org/all/20261026044507.2310694-1-Vijendar.Mukunda@amd.com/
->>
->> Changes since v3:
->> - Add patch 12/13 to fix IRQ thread dropping STATUS_0TO7 when a
->>    wake event and a device-state change arrive simultaneously.
->> - Add patch 13/13 to fix STATUS_8TO11 double-clear race in the
->>    wake handler introduced by the simultaneous-wake fix.
->> - Add lockdep_assert_held() to amd_sdw_read_ping_status() (patch 4/13)
->>    to enforce the msg_lock contract machine-checkably.
->> - Add return response on IMM status cleanup timeout (patch 2/13).
->> - Update patch 11/13 (fix interrupt gate and work drain ordering in PM
->>    ops) to also fix amd_sdw_wake_enable() ordering in both CLK_STOP_MODE
->>    paths: move the call to after amd_enable_sdw_interrupts() so the
->>    unconditional interrupt mask write does not clobber the wake bit.
->>
->> Changes since v2:
->> - Update comment for ping_slave_stat variable description in patch 3/13.
->> - Split the remove path work drain and pm ops guard patch into separate
->>    patches (patches 5/13 and 6/13) to improve clarity and 
->> maintainability.
->>
->> Changes since v1:
->> - Rework patch 1 to fix the u64 return type properly via out-parameter.
-> @Vinod, @Pierre-Louis,
->
-> Could you please review patches 01-23 from this series?
->
-> Patch 24 (soundwire: bus: use pm_runtime_get_if_active() in
-> sdw_handle_slave_alerts()) has been posted as a standalone commit
-> for upstream review and is being discussed separately here:
->
-> https://lore.kernel.org/linux-sound/d6cff6e3-d8d4-4612-a08e-365bc36ce3aa@amd.com 
->
->
-> Please exclude patch 24 from your review of this AMD series.
-
-@Vinod:  Would you recommend resending the patch series?
->>
->> Vijendar Mukunda (24):
->>    soundwire: amd: consolidate pad register macros into amd_init.h
->>    soundwire: amd: program pad SCHMEN and OE control for ACP 7.0/7.1/7.2
->>    soundwire: amd: add pad ctrl helpers for D0/D3 PM transitions
->>    soundwire: amd: track full pad teardown across suspend/resume
->>    soundwire: amd: fix missing wake interrupt and group wake-arming 
->> calls
->>      in runtime suspend
->>    soundwire: amd: fix IRQ thread dropping STATUS_0TO7 on simultaneous
->>      wake
->>    soundwire: amd: remove STATUS_8TO11 clear from
->>      amd_sdw_process_wake_event()
->>    soundwire: amd: fix missing wake interrupt for ACP6.3 in POWER_OFF
->>      suspend
->>    soundwire: amd: fix SDW command timeout return value handling
->>    soundwire: amd: cache ping slave status to avoid spurious disconnect
->>      on timeout
->>    soundwire: amd: assert msg_lock is held in amd_sdw_read_ping_status()
->>    soundwire: amd: fix work drain ordering in remove path
->>    soundwire: amd: defer dev_set_drvdata() until after INIT_WORK()
->>    soundwire: amd: pm_runtime guard in remove path
->>    soundwire: amd: guard IRQ work with interrupt_enabled and clear 
->> STATUS
->>    soundwire: amd: fix *sdw_ctx leak when sdw_amd_startup() fails
->>    soundwire: amd: propagate amd_init_sdw_manager() error on resume
->>    soundwire: amd: drop amd_deinit_sdw_manager() in POWER_OFF suspend
->>    soundwire: amd: replace >= ACP70 with explicit switch/case in PM 
->> paths
->>    soundwire: amd: fix interrupt gate and work drain ordering in PM ops
->>    soundwire: amd: check for NULL manager drvdata in sdw_amd_startup()
->>    soundwire: amd: fix shared-register RMW race in
->>      amd_sdw_set_device_state()
->>    soundwire: amd: fix shared-register RMW race in
->>      amd_sdw_host_wake_enable()
->>    soundwire: bus: use pm_runtime_get_if_active() in
->>      sdw_handle_slave_alerts()
->>
->>   drivers/soundwire/amd_init.c      |  76 ++++--
->>   drivers/soundwire/amd_init.h      |  18 ++
->>   drivers/soundwire/amd_manager.c   | 372 ++++++++++++++++++++++++------
->>   drivers/soundwire/amd_manager.h   |  10 -
->>   drivers/soundwire/bus.c           |  52 ++++-
->>   include/linux/soundwire/sdw_amd.h |  15 ++
->>   6 files changed, 434 insertions(+), 109 deletions(-)
->>
+On Wed, Dec 02, 2026 at 11:13:25AM -0800, Reinette Chatre wrote:
+> Hi Chenyu,
+> 
+> On 11/29/26 3:56 AM, Chen Yu wrote:
+> > On Wed, Nov 25, 2026 at 11:12:42AM -0800, Reinette Chatre wrote:
+> >> On 11/5/26 2:09 AM, Chen Yu wrote:
+> >>> The limbo handler polls the LLC occupancy of limbo RMIDs and makes an RMID
+> >>> available for reuse once its occupancy drops below
+> >>> resctrl_rmid_realloc_threshold. User space sets this threshold in bytes by
+> >>> writing to the "max_threshold_occupancy" file. The occupancy counter only has
+> >>> the granularity of its scale, the number of bytes one counter unit represents,
+> >>> so resctrl_arch_round_mon_val() rounds the written byte value down to a multiple
+> >>> of that scale before it is stored in resctrl_rmid_realloc_threshold.
+> >>>
+> >>> resctrl_arch_round_mon_val() uses the CPUID-provided scale. LLC occupancy read
+> >>> via ERDT is instead scaled by the CMRC up_scale of each ERDT domain.
+> >>> resctrl_rmid_realloc_threshold is a single global value, so one scale has to be
+> >>> derived from the per-domain values.
+> >>>
+> >>> Add erdt_cmt_scale to hold the largest CMRC up_scale among all ERDT domains. Use
+> >>> the largest because rounding is a floor: a larger scale yields a slightly lower
+> >>> threshold, i.e. an RMID has to drop to a slightly lower occupancy before it is
+> >>
+> >> Regarding "a larger scale yields a slightly lower threshold". I do not think this
+> >> is universally true.
+> >>
+> >> resctrl_arch_round_mon_val() computes threshold using
+> >> 	threshold = (val / scale) * scale
+> >>
+> >> With an input of val=100 and a sample of scale values the threshold could vary:
+> >> scale = 30 -> threshold = 90
+> >> scale = 40 -> threshold = 80
+> >> scale = 60 ->  threshold = 60
+> >> scale = 100 ->  threshold = 100
+> >>
+> >> Above shows that it is not guaranteed that a larger scale automatically yields a
+> >> lower threshold so perhaps there are some built-in assumptions in this implementation?
+> >>
+> > 
+> > You are right, previously I thought the larger the scale(denominator) is, the smaller
+> > the final value would be - and that is not be the case according to your example.
+> >  
+> >> If all domains actually have the same up_scale, then that could just be enforced
+> >> directly instead of routed through a max that is not actually a maximum?
+> >>
+> >> If, instead, the maximum scale is a multiple of all the possible scale values,
+> >> which is the only scenario under which the changelog statement is accurate, 
+> >> then that should be stated clearly?
+> >>
+> >> If, instead, as the changelog implies, scale values can be arbitrary,
+> >> then using the max does not seem justified. 
+> >>
+> > 
+> > There is no description in the spec saying whether each CMRC could have a
+> > different up_scale value. Let me check with the silicon team whether each
+> > domain should have the same up_scale in the CMRC table. If yes, let me change
+> > the max() into a sanity check. If there is no answer on whether each domain
+> > must have the same up_scale, can we use the first up_scale detected, just as
+> > the current code does in the legacy MSR-based path, using the boot CPU's
+> > boot_cpu_data.x86_cache_occ_scale and print a warning?
+> 
+> Let's start with what you learn from the team on what software can expect the
+> relationship between the different up_scale values to be.
 >
 
+I got feedback from the team:
+Q: Is the CMRC CMT Counter Upscaling Factor architecturally guaranteed to be
+identical in every  CPU L3 RMDD?
+A: Yes, it is guaranteed that upscaling factor will be identical in every CMRC.
+
+So I'll add the consistent check for each up_scale in the CMRC, rather than
+taking the max one.
+
+thanks,
+Chenyu
