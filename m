@@ -1,79 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796823665;
-	b=uMbyl84XL3n9tVnPz2sYDFxK/jEIgz5f8c7IY2JqzSK4ARUWpouaUvas2jcmk+yPKDYb
-	 Xwtf+8voX4ppVL4i4g6cLu0gzxda6DRFx8mYZ4rw8ZIjKYT1CUpj0YW+/9bMAhbNVI7rH
-	 5ikY/okJZuMkQB0gAUlmvZb/YQJ9TEdiqY9KfYs4S3ufwtfZV5LmLkoYQfTg21F68ID3J
-	 2exM9lD9cPnqNEXPJzs3DxaiRSmlPu6+w+RmWL1N3TCxGjapGEie620erPUdj7hvuh68D
-	 UVTaeJjgyf1i5jekt5zGv8/3gqUocIpwV+AKf6OUDw7HJQVI48ub+N6M2Tf9oRLq/Wg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823665;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UmbsfKCZPcUA0JeTfXkoreN4DCvcazFN2KIhce6+c/c=;
-	b=gNfnHz/jTIjAyBtwGG7Jtmg161U8d3JR0Tit2xqeV+ChNuAjlYPiiajxjMgMzj9T0ezX
-	 AYsLekk4kK652WxpUeCNms/93gedHYo5H9ZwhMBPokCebU/faO2bX9hbVH3QQGywdxWuo
-	 NNHSUvO4G4sYxntTz/q0s3tE/ytKPLjvdow7uk+OKP40oAK4mweNRIZek7+qlY8Fow9jr
-	 YziEeNPOACHFykYgXNe6xALL/lKs5Yv/ugPaaJu+7rW1gf5vcpua3vsJFDsiXkaM7gkDU
-	 iYEu93vYN7PTxbHkHxZZTT7Biq1QRY0TzUdGYyhS6HF1S173yzhXorlDG7if41TqDEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="In/3IW5K";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F3160A2624;
-	Wed,  9 Dec 2026 13:41:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=In/3IW5K
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796823665;
-	b=gLjPC19MrkQbE+kh0WJwp1qwGdmLszTTsEuP/4FQnuWuiBxs6MVAa0TbUQyvJLZzXj3X
-	 y7ndnudhhdH5exjEC0hxvQBQRnsuG4YypdH7xtLhl5wOul3G1CWf6uvEBeIwX3ChKq/6I
-	 fQ9ckUS6/iTMRsXtv0PJ+g7RFsSwjDbkDjTLM3YjeqxYZ5TKd7oIwZnUOvVhuZ2hDIrZ1
-	 oaWXTWKVYJ8Pu9p1MLFuL2G/7i+c4QxTGGl9SMs/GTHqczYo8VwAvb/jT4FpV2HwE6qFo
-	 4L4VKefrqX/i0/7nihjENA0ICx1GkYrwt4XaeWNoQxeBBFwgucIEajvg3kPQKP7RLBQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796823665;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UmbsfKCZPcUA0JeTfXkoreN4DCvcazFN2KIhce6+c/c=;
-	b=BnJB6RMyTfjawR8KMrhULnwiAbhwbZku5/UZaXgWR56guL+Ixz0vcOPwemUoYdkhUlqL
-	 tFjBtIs1OwWFrTrI6oM0WfQgUSkz8MqqGNr8IJcUw6M/OsxVuTEVj7OvKjlKsgjV1RJLU
-	 0h0d0VqdZ68D2RprP9MlrjQnm4rsz/+ujStYyck2lRv5LT4/47rwI7D52HROgYvxzsi3R
-	 1UDDc9iUTexHmOixFjchBtWXtYFOxqnyHL8kRV/sg8Zj3nDT5B78BTK3UMbE5y2mnSg1f
-	 17l+B4BmQ8vI+n+Fouf8/9RXr6ZqQxqq7xX/wX0RyLDOsdegf5VZmlgSf9Rbf7+9EBw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796823678;
+	b=UYqvWpmBwFbcd4z2NTi+k71p9xiMFGNFVdldhoyexyjLDNDGIYmRq5gOrI/OJzTd94qy
+	 yPXzGwUCS1iTsMQyEKt+giYjjrT468KOkKTcY5R3iZ71wXthASqd+FZw6KMZ7DuNCYNLF
+	 yJW+cbAKjVN0x8Z6Cmre23wLbLoa2pw/U6spKi5C+I1IF2QhbBhkxYm+KLkuhFGUHLxgB
+	 2T1Feb+7Rxu963L5dKKtGA8KBHaszZmp4B0OIrNDggOBWQf8R/pFTSOHLTUARpeSa1Hoa
+	 hhQqB5ZB/YcXFWjCx6dC83vPmQYICeYUj15R2iFgJgLEQYk51CeOfvKBimf7kaldhVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823678;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CIJLnR8mvA0IOAF4uENU41r5hp+SJkza9aFDBte4TmI=;
+	b=DRaLUQzkyV+A9QyF755F9kG4js2cM8j0N8417JD7rBq2TRx1rBbxeTdIgu5EJ151ndx1
+	 yHYAaYIJPnu8WeWSq760jiiA1DrNyyN4i+mDX3VZpCth5vgs9mLXhmEg85l0cMA5V+YUw
+	 whxqxEyHKMlhH/dge1CCx4Wt4o3TfxjULz8ViWI7OnLILjaxQYyb497u2WnGfk/KAGTJq
+	 mSOmJRV4o26VihQnrH6WlEDVYHBspIvscCHbIXyedRczoaC2wtkYihVAYZUFhbxd2wI0V
+	 lvT0B3l1QF6oydFROejFhPWbimagrlkxYoR41qL741qUVcvbUWBqgRN9AcWBTBCAD6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fx+9CEbl;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE1851F00A06;
-	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823665;
-	bh=UmbsfKCZPcUA0JeTfXkoreN4DCvcazFN2KIhce6+c/c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=In/3IW5Kj1rScNd+Q395WQVsjQIlgv+1zpGm091ukrJxiiajdWdBcr2yTlhsWoGp9
-	 gWQPrD6XlwVITqyPfreJLabjGX6MV986BQLYc9k1gFzGjcO21izyQhtEOk+JRUW1G6
-	 FVTIiybLvv8qpr563fpQPNP6aOI41FeB7ljNyzQiKVgjiyId4PoNxUJNtJMicB2Axa
-	 PauTpzn4A7UBfwWJdn5W2f8v897E7eDojZTESOxpzPUGUtEer5zNodUkUZOcqiSNfk
-	 FH/8hemJJtj3AGPrY/CxCMDxcrZS4iirAIQhTdupHb4f9TmUzJsutdG2gCBLYBK5+9
-	 V0K3dpgVxZszg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CF6B51990;
-	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
-From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:40:54 +0000
-Subject: [PATCH 11/25] libceph: decode the migration watermark of a
- redirect reply
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93D23606B3AB
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93D23606B3AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fx+9CEbl
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so970852c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:41:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796823678; x=1797428478; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CIJLnR8mvA0IOAF4uENU41r5hp+SJkza9aFDBte4TmI=;
+        b=fx+9CEblP0iUIR6sn23fjysi8OZaY1bcvHkdpJxWMsmdSRzaIDHISASG4BcGJu2FO+
+         IomNtJj5Rw0dDt0SOoDzOitnkJZHYi3EKQ9ywvVfBa7lRt+hitf1Tl+GGFmLyxCNg59W
+         BcyOEuhS5qzHHSBAas7+hD1mRBXXsyUUAZmo0ZhVUB0l5CzEu2DdBSl264KoSgkj+fd3
+         lei1F3ADL3LIRXT1TA9tjUZJyo54CsAgg0n+etfbJu2CKqGYehSQC389rqAiSNxTb+XJ
+         1FcPELlDMNzpPr5WUVIO6aTb/3qaGEBEzg3dcrjWvfBMZvacLuU/FL2Yw5hVFFcvd4FS
+         ajMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796823678; x=1797428478;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CIJLnR8mvA0IOAF4uENU41r5hp+SJkza9aFDBte4TmI=;
+        b=rHX56sS5uUwmT+6tFSs6/XzF6jzjpGq+zLURx6FcpGPRCsUMYBm8kXxv6JUe7gNDj6
+         F66sOwyiZyqPQUcZq6BMcDVYaGxN2C3c+YR7YkNzkSfqmDvc5Ie7WwCUfW/PbyF/eIH+
+         HDwvU3uCDz0kTBhNW/GV4AHZVnGg2vcbavHhIWQlh57+Eey3VcgOeNXzcpYtqMQTYdYI
+         mS/MP/ux3u1unoAVvD3HQ4HCp3qvZ0gG/piwRUm/vP7iyI943oBsa7w3YyIiovo3QUe7
+         1MUxFIdDrIXc27gUzCIcNUyGr/veLIGp910D0eE+ZkQg48o1E29v2lpwb5G/CkOw2Pan
+         EmUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFjLQPzu5VO9O0VUksiXK6o3TmBasaD/3Q1xRId6emI9PWkcbFYqRJuGzCBQX2itNgl64qBiJMWAZIawJc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sBBZ6zNemEHqjFN8S5HBjtA6yx40oiooMnO9koVEDCbHB8sgU
+	kT5HGRdi9oO2V34noPikeuUncMXBCKOjYjgaEQYj5awAa3odah90xbvw
+X-Gm-Gg: AZFdTZcFcyoFfv7oLYzAlB3VvGRC5JgtmMeEe7xP2iudFQuTVX+L739hs7HfoDsBgBF
+	5EkI9Ds6/dsSn8cmECUxeSJr3UIlaBrYXShHPBhpGXuQpFVeXB0r6Dd1uEMw22qb67UmlQBSNzR
+	Qar5eSGU70r5PhzmmzGeoHhSB6CoBKGWcCAL+T/zpRdCB/RJgOxYojFhHr83ofM5zk95Sl3d6K7
+	g+vRaoE1FfM6LXtIvaxQKvqH5R8Gx/ww+OQQk9jSIaXfwDEnb8kSi9hn9TLAWm/yISq6liCH3i0
+	MxzZxYMDc1YjHZ2yNsxZhqTFmS5v9CDk0ha36fSh2nTEaE3ifbPPKJecj1O0+lvMYawH+ziw8j5
+	8ATxp23jpHI+3JwJ40hbaIxGNDovkx4x4jStWfMV5Q68zlA3VcIhlsImRhdZDh95OhOLHrfhOgh
+	SW96s/tdQKmY3wBZ67z0OWEsSn3C4UoInX0ErlarseKpanegcwvRTBm0jIjRCk35KoiksX4wjhp
+	fkwe0q8c7KLYYqrgcBSt/a7z9w1c+NzzEUlzMr2Qhq4/e9CJwsdOinDa07G2iGtioT/tsHh+aWA
+	3NSoOgK8cwsc1tEtnPxg20Dz/+cqeTIUiRoXUXSVxeuEF49hB/onvkk/1yhxII4qbyuy4/PlIK+
+	4hKzdRStQVr+QpTnDSo096lisEKoCJrvfckda79UxXW9kt8PEOkKiDs0ooFCsS4XxQ1okxvd+jv
+	/tuQ==
+X-Received: by 2002:a05:701b:2403:b0:1b2:42db:8a54 with SMTP id a92af1059eb24-1b5fe8a0e68mr2108296c88.23.1796823677709;
+        Wed, 09 Dec 2026 05:41:17 -0800 (PST)
+Received: from localhost.localdomain ([2001:ee0:8204:a678:ac50:3303:1047:e03c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm8341897eec.25.2026.12.09.05.41.09
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 05:41:17 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Oder Chiou <oder_chiou@realtek.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Cezary Rojewski <cezary.rojewski@intel.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	u.kleine-koenig@baylibre.com,
+	Arnd Bergmann <arnd@arndb.de>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
+	amade@asmblr.net,
+	Hemanth Selam <hemanth.selam@gmail.com>,
+	Chancel Liu <chancel.liu@nxp.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Tristan Madani <tristan@talencesecurity.com>,
+	patches@opensource.cirrus.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v3 3/4] ASoC: codecs: da7213: Use devm_pm_runtime_enable()
+Date: Wed,  9 Dec 2026 20:40:24 +0700
+Message-Id: <20261209134025.1269-4-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
+In-Reply-To: <20261209134025.1269-1-phucduc.bui@gmail.com>
+References: <20261209134025.1269-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,125 +124,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-11-855629aab191@uk.ibm.com>
-References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
-In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, ceph-devel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- Alex Ainscow <aainscow@uk.ibm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=2753;
- i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=xL+pDllHCnllTOT/68pP5258fno0kemVqVimzdY+Zl8=;
- b=s6aP5fjGuLHjQybKRyQ2WyWjv6jntC5P3tawBM7fT/tIKxv4a4rixpy8shcKbclhcTLZq1G6z
- NA+ji2DaDWXAXvyprfgqZPvyp7+TxYkm2i/VTK0Wi5n23sl44c+7/uF
-X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
- pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
-X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
- auth_id=1568
-X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
-Reply-To: aainscow@uk.ibm.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Alex Ainscow <aainscow@uk.ibm.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-The source of a pool migration redirects an op on an object that has
-already migrated to the target pool, and passes along the PG's
-migration watermark in request_redirect_t v2: the current one, or with
-ceph PR 72783 the one without any advance whose delete has not committed
-yet.  Decode it for the next patch.
+Replace pm_runtime_enable() with devm_pm_runtime_enable() to handle
+runtime PM cleanup automatically and remove the redundant remove
+callback.
 
-Written with the help of Claude Code, an AI coding assistant.
+Set the runtime PM status to active before registering the power-off
+action, disable regulators if pm_runtime_set_active() fails, and skip
+disabling them again if runtime PM has already suspended the device.
 
-Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- include/linux/ceph/osd_client.h |  2 ++
- net/ceph/osd_client.c           | 25 +++++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
 
-diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index 7b8d3df2081f..6942ea68d169 100644
---- a/include/linux/ceph/osd_client.h
-+++ b/include/linux/ceph/osd_client.h
-@@ -19,6 +19,7 @@
+Changes since v2:
+ - Check the return value of pm_runtime_set_active() and 
+   disable the regulators if it fails.
+Changes since v1:
+ - Updated the da7213_power_off() handling based on Sashiko's review.
+
+ sound/soc/codecs/da7213.c | 36 +++++++++++++++++-------------------
+ 1 file changed, 17 insertions(+), 19 deletions(-)
+
+diff --git a/sound/soc/codecs/da7213.c b/sound/soc/codecs/da7213.c
+index 53ed58ca9ab2..33484fb21255 100644
+--- a/sound/soc/codecs/da7213.c
++++ b/sound/soc/codecs/da7213.c
+@@ -2165,8 +2165,11 @@ static const struct regmap_config da7213_regmap_config = {
  
- struct ceph_msg;
- struct ceph_snap_context;
-+struct ceph_hobject_id;
- struct ceph_osd_request;
- struct ceph_osd_client;
- 
-@@ -287,6 +288,7 @@ struct ceph_osd_request {
- 
- struct ceph_request_redirect {
- 	struct ceph_object_locator oloc;
-+	struct ceph_hobject_id *migration_wm;
- };
- 
- /*
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 102a04f920f0..35417eec4bce 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -3722,6 +3722,28 @@ static int ceph_redirect_decode(void **p, void *end,
- 		goto e_inval;
- 	}
- 
-+	if (struct_v >= 2) {
-+		u8 present;
+ static void da7213_power_off(void *data)
+ {
+-	struct da7213_priv *da7213 = data;
+-	regulator_bulk_disable(DA7213_NUM_SUPPLIES, da7213->supplies);
++	struct device *dev = data;
++	struct da7213_priv *da7213 = dev_get_drvdata(dev);
 +
-+		/* legacy osd_instructions */
-+		ceph_decode_32_safe(p, struct_end, len, e_inval);
-+		ceph_decode_skip_n(p, struct_end, len, e_inval);
-+
-+		ceph_decode_8_safe(p, struct_end, present, e_inval);
-+		if (present) {
-+			redir->migration_wm =
-+			    kzalloc_obj(*redir->migration_wm, GFP_NOIO);
-+			if (!redir->migration_wm) {
-+				ret = -ENOMEM;
-+				goto out;
-+			}
-+
-+			ret = decode_hoid(p, struct_end, redir->migration_wm);
-+			if (ret)
-+				goto out;
-+		}
-+	}
-+
- 	/* skip the rest */
- 	*p = struct_end;
- out:
-@@ -3838,6 +3860,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 
- 	dout("%s msg %p tid %llu\n", __func__, msg, tid);
- 
-+	m.redirect.migration_wm = NULL;
- 	down_read(&osdc->lock);
- 	if (!osd_registered(osd)) {
- 		dout("%s osd%d unknown\n", __func__, osd->o_osd);
-@@ -3948,6 +3971,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 	up_read(&osdc->lock);
- 
- 	__complete_request(req);
-+	free_hoid(m.redirect.migration_wm);
- 	return;
- 
- fail_request:
-@@ -3956,6 +3980,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
- 	mutex_unlock(&osd->lock);
- out_unlock_osdc:
- 	up_read(&osdc->lock);
-+	free_hoid(m.redirect.migration_wm);
++	if (!pm_runtime_status_suspended(dev))
++		regulator_bulk_disable(DA7213_NUM_SUPPLIES, da7213->supplies);
  }
  
- static void set_pool_was_full(struct ceph_osd_client *osdc)
-
+ static const char *da7213_supply_names[DA7213_NUM_SUPPLIES] = {
+@@ -2206,7 +2209,13 @@ static int da7213_i2c_probe(struct i2c_client *i2c)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	ret = devm_add_action_or_reset(&i2c->dev, da7213_power_off, da7213);
++	ret = pm_runtime_set_active(&i2c->dev);
++	if (ret) {
++		regulator_bulk_disable(DA7213_NUM_SUPPLIES, da7213->supplies);
++		return ret;
++	}
++
++	ret = devm_add_action_or_reset(&i2c->dev, da7213_power_off, &i2c->dev);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -2234,22 +2243,12 @@ static int da7213_i2c_probe(struct i2c_client *i2c)
+ 
+ 	pm_runtime_set_autosuspend_delay(&i2c->dev, 100);
+ 	pm_runtime_use_autosuspend(&i2c->dev);
+-	pm_runtime_set_active(&i2c->dev);
+-	pm_runtime_enable(&i2c->dev);
++	ret = devm_pm_runtime_enable(&i2c->dev);
++	if (ret)
++		return ret;
+ 
+-	ret = devm_snd_soc_register_component(&i2c->dev,
+-			&soc_component_dev_da7213, &da7213_dai, 1);
+-	if (ret < 0) {
+-		dev_err(&i2c->dev, "Failed to register da7213 component: %d\n",
+-			ret);
+-		pm_runtime_disable(&i2c->dev);
+-	}
+-	return ret;
+-}
+-
+-static void da7213_i2c_remove(struct i2c_client *i2c)
+-{
+-	pm_runtime_disable(&i2c->dev);
++	return devm_snd_soc_register_component(&i2c->dev, &soc_component_dev_da7213,
++					       &da7213_dai, 1);
+ }
+ 
+ static const struct dev_pm_ops da7213_pm = {
+@@ -2271,7 +2270,6 @@ static struct i2c_driver da7213_i2c_driver = {
+ 		.pm = pm_ptr(&da7213_pm),
+ 	},
+ 	.probe		= da7213_i2c_probe,
+-	.remove		= da7213_i2c_remove,
+ 	.id_table	= da7213_i2c_id,
+ };
+ 
 -- 
-Git-155)
-
+2.43.0
 
