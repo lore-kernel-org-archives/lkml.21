@@ -1,84 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839431;
-	b=qiobGzbe/6wm1jpA+tvQvnWHHYSz0K4pZy4oGZmDOti5QjnP93WVPuYVl170jxtxNeDN
-	 ppIIPY/JerKN28gZwbfZ1E9ZM8TDL46xTs2U11KGjX7rpvvXnznHSdSJZ1e2uInAcj01L
-	 VnyNepX5G89XdU0i33N2zPxTfpcaQ6jahADm2dYNJEh6bv2q/RMXic+zV5SEKvF5ri9LR
-	 2Gy4u0MlCq9lm6yR0yqmAObmg8fVEALOI9ceGFlui1VWMSphCEteG4vBULVXamnZVF0+H
-	 31nE8ArvllpuarTD533Adllqi68zsIsrbpkg/f8dv+KalgC3T3LNNpCpExONqZ8wM1g==
+	t=1796839463;
+	b=KrIfCeWGf07wM7fAwwjWL8ygTl+5U2JBF+eedCeDcpCNbn4y+vXa0J0tJdpEIWOfS0uh
+	 xnv6qzmLLxVR0hjI/UpKuTwdYkHtwo8LntBV8i737u7hr6KoglrOYA0SWu+zVx1398D3V
+	 2GQnsj8J5SAUH8scK5TNFVFwmSooFx1PiLu1mnOdvraO9KhVDzKr1UfmSavwYo59v/fII
+	 0fYxgzk5udiGz4lL4ruu+oWK700fbDj/Q6hHK3DJYKCNM5WiIYhG2CRIeAlVm716FCVEH
+	 PCVWOOn8URvvoN8/bPi+wbjaji0mkDrZc0wIWRHZ5mEmWd7KReTGyhZvSztmRMZQaVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-	b=RZOjr7s7cwhfbKNxHhwdw8UoRmvkKOI0NK2AxiI9fXMx/Jg1hlAq2fVmNnWlDjuZ/Wcg
-	 vCByALbcvK/J/hMfdiVuA1KLr5PmloYn0vN+MtqjptE5FaCppcOLyfPhlR8QJqs6gMTI2
-	 dNlhr58yMgd/wlk0TMGoBLG3XB5zxUpA7ZxovuMIhij3wgulkDw/mYkShD7e9GcTFLcJg
-	 evZDs8S65UvPoEYP9FQPpYm9OBRG3HU+PV+oWUlJVevSh7IoCJ0yZRT9B3aQKkmGGEF61
-	 nNvV+JLai/BYRXiu3IK/0UhLCz87WgZQ0beR1pD73+EEj3dsDJsOpVHJnAbL3eAvFIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839463;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=CrACa5Akgb623/vsjJqe/5p03ZsrpjTwtXAk8t3oWLs=;
+	b=tzV7TFw1Y9BB2jwmcUh0pUT+Oo/MTPqwhYU1mO/ZDh+6FkjsCue8L/pNcFWnJsALs+Ao
+	 ZDO+5eVEvLJzisQI4bQU03SDxCPJ7Ref49lzbsdT4426n/eyIZMJiSl0FxEYJRvHg33dU
+	 BZY3C4sUojt+svnzOuJb3095wXxie1kc+EPtZtqcTtzzVXxFl+X4fY9lWiBxSurTVJz8K
+	 hBB5aNqIUmEZRrpua9Y99mngQ9uNmfsofonBv4yddcIt76l9P+s4ekQoy32Y51uW6eX36
+	 dipAJ3JZYFVwpMFxJdpSWorYoCITJJ8MvIp+WylGInIsDXUlQIvLzMjbouZY4I/qnnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8lBesX;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niEtxPqK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF2E606A32E
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF2E606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C712606A31A;
+	Wed,  9 Dec 2026 18:04:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bg8lBesX
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so866706f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:03:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796839429; x=1797444229; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-        b=bg8lBesX/UzyUKIfTZ4CHfT9tigvGUfpMs25doF5/6Kz0oUSQcaRwviXp+8U4STtHI
-         vWg/f+eHxm8naNp71bb/wJUS8bZyi7nbhRGj2iHYvtxih6RG7mhV1UP7c1Af9/l33kQZ
-         3M1dpO5qkJu0u5kn0y9RgjgAsHM5bMJghIPxKqTND04jCZO5Ad6ju8sF9BVTSNkNeVVa
-         Bp4E4MzKGiUWn7yUQGhOxORSBS3ikYi64TBpBtlZKdnMVvtKR46uoMsxBdeKFByAY4IB
-         UwA/O8krokPc8vtJ2m/HaAvjs/a5MydNwQgzojbBsWcOK0nTmweMpH9VrFZitnsZjp/m
-         QZbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796839429; x=1797444229;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X5/Db0zAbIIg0ghqh4VK6BRq4us/tSQuvxQbrDuhigg=;
-        b=JysaPtQ/xHf6ZL3tsZH4PIQ/1NNHiSDP/ht2Rv/z9TPpZxALvbxPkJdI+KuraZZpBb
-         L9VDRKeq4xGOawVXsh+Doqfs1t9IhdEPXG3l0hCv8PsbuDDjSDtyUC8UVhwvVy3sPA1Q
-         gmBsDsNh9DkBCUpRVDe0Pfb49WIL6J43s2bezBFvwdOetiwh3OUIyrVBXhENJEKTG4fL
-         eSXwc3f54dX2KNITxFx5Zz9s8UL68URm9P83/JVV/dNWvJz71/H9A3pyluOgS7UOvcPb
-         POq7Fo4pehntG4rQrmQedFb9RsYxtWwK3oIex+TTQW+EedcJMfkMTTEDg2mGPCoMtSQJ
-         HY5w==
-X-Forwarded-Encrypted: i=1; AL+hErH/DqflOWeYG58L3JdKC1HSL5g18kh6/Q/bQ3gNKYcwJj4aJ54lFdVwIbFoJiu/+hnrtCRFRKCOek1dIxI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIGyxjY91Cwc3r5Cml44C6D28oS22aTzbvLzS90h8Wf36rK1YK
-	YYHp3Ru7Q8nWgpJHW1FMuzxOWigG3rZSdo/U+yu5CzAEIwviBv4BjbBg
-X-Gm-Gg: AZFdTZcRysEaznSlmi1BRIWERAof6ekjmbcmYCf9KV1NMV6pI/xevJ/oA4mDIHpjk5i
-	DxaArRb3fEwDPbJveF/hEBNCFmz4VUAw29J8ECPUr7GF/E+xqSPDXRl5ILoiW3YO9GjCDZTjBaQ
-	klYDQmQLSs1/wXgSQuWFE+gr8UXEgDcqCh8BJ8SG+yzBRsv8937opZRHsn6Bvv+001MRXgyXZ7q
-	7EZnZaEll9ix9aJDFl+HGhLYX40ipVP0M7z44Hyg7QTPqyVTfBb+LldObJKQQHSIHQ9HZMRpWkk
-	akne3rB9QFHAerB87G9Ia6YduhBiiSlsuo/SuKvE4ZUcR8ZJjLGwLgB0Qf0hFMXGdVLoToiXqnp
-	5Wj0WGXQChdMv6dwjC8iEZH/3uwFjvhimwGDrDqR6rtCXlm2TJF7cJdHdL5R/Bwg0BiPccoWrn8
-	1/LdPN5jHxYV11Cyq2ktp1+7wfluZyED0xZzXSlhD7AvwSomWX6U6yHddDzJRgK9n2lcRuPyKk0
-	2+vz3fIfhwL9x5ZARx6Lpoju4KNEGiChJV3c2Dr9uURQM4A7gRK8tHTrHKUF2uPgiJ/QIo3EfVC
-	8TrKTUHOJrYnaB+j2xaN1PucM/b7g65Nx4yl/E5tIkGGmISpG41Tktiy
-X-Received: by 2002:a05:6000:4718:b0:48e:6264:c373 with SMTP id ffacd0b85a97d-4e048b6ec66mr6863310f8f.14.1796839428860;
-        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
-Received: from localhost ([188.66.38.63])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca733asm7783885f8f.4.2026.12.09.10.03.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:03:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niEtxPqK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227061F0092B;
+	Wed,  9 Dec 2026 18:04:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796839463;
+	bh=CrACa5Akgb623/vsjJqe/5p03ZsrpjTwtXAk8t3oWLs=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=niEtxPqKp22w9UbVb/uBSN1UYYEv7MRFtT92VuApkx1c4iGM5dpIeSIVWj2s4f/QS
+	 GFDvlB2uF4udQHv2Dop8TzWtD0eDY/ftwpAtgVnQUPvrjYjiCt1gzTvHCOCZiTsOf0
+	 jIk4xosx+mZXmK8eQsEpnmZyDypvxAfJgsP0V/NFmdrULoz6AINybxJlY4RwNo+coR
+	 RW04qX4AMRSxuRXU58D5ETSy0hgZQV8EodoiHIfrv6dEVREYR7iEavfk9namZdmzBE
+	 pD2wTXMdxN8BOsLUGxJuYvxR5ow2TQX8GF88RfFdViqvZA68eKZ6mPhMZWVDP0A+LG
+	 UW8Nk0yKng3bw==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id D5D79CE054B; Wed,  9 Dec 2026 10:04:22 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:04:22 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: Zqiang <qiang.zhang@linux.dev>
+Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+	urezki@gmail.com, boqun@kernel.org, rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rcutorture: Fix null-ptr oops in rcu_gpwrap_lag_cleanup()
+Message-ID: <2c239192-c40d-4967-a397-211a26f76f92@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261207094703.8383-1-qiang.zhang@linux.dev>
+ <21e0a6f4-ea12-4430-b798-0d6225bce6c3@paulmck-laptop>
+ <a3449e0da873dda0dc911cf369d4720ca9dd8ad1@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,52 +62,117 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 21:03:43 +0300
-Message-Id: <DNGEEZNYTZ5P.3C3PUCBS9BGZW@gmail.com>
-Cc: "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Stephen Boyd" <sboyd@kernel.org>, "Brian Masney" <bmasney+clk@redhat.com>,
- "Jerome Brunet" <jbrunet+clk@baylibre.com>, "Matthias Brugger"
- <matthias.bgg@gmail.com>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>,
- <linux-clk@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>
-Subject: Re: [PATCH 06/19] clk: mediatek: Add MT6895 topckgen clock support
-From: "Alexander Letuchiy" <asalde.le1@gmail.com>
-To: "Roman Vivchar" <rva333@protonmail.com>, "Alexander Letuchiy"
- <asalde.le1@gmail.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261207-clk-mt6895-v1-0-50b3bea13c96@gmail.com>
- <20261207-clk-mt6895-v1-6-50b3bea13c96@gmail.com>
- <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
-In-Reply-To: <TcXydNskgLTHSg_s1LIe78tB_3JPNeyYOABzwlMuredpg7vsKnZoqctairBglM8L6JJ-dDgHoFO78GlIAILPjqBG3DjTEN2Ps4fdCGY7ras=@protonmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a3449e0da873dda0dc911cf369d4720ca9dd8ad1@linux.dev>
 
-Hi Roman,
+On Wed, Dec 09, 2026 at 12:05:35PM +0000, Zqiang wrote:
+> > 
+> > On Mon, Dec 07, 2026 at 05:47:03PM +0800, Zqiang wrote:
+> > 
+> > > 
+> > > For RCU testing, the gpwrap_lag module parameter is enabled by default,
+> > >  and provides ->set_gpwrap_lag(), so the rcu_torture_cleanup() always
+> > >  invokes rcu_gpwrap_lag_cleanup() without checking whether the gpwrap_lag
+> > >  hrtimer was setup. if any of the many initialization steps fails before
+> > >  rcu_gpwrap_lag_init() has run, the statically allocated gpwrap_lag_timer
+> > >  is still in uninitialized state, the hrtimer_cancel() on such a
+> > >  never-initialized timer, will trigger the following oops:
+> > >  
+> > >  Oops: general protection fault, probably for non-canonical address
+> > >  0xdffffc0000000002: 0000 [#1] SMP KASAN PTI
+> > >  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+> > >  RIP: 0010:hrtimer_active+0x54/0x280
+> > >  Call Trace:
+> > >  <TASK>
+> > >  hrtimer_try_to_cancel+0x6b/0x530
+> > >  hrtimer_cancel+0x10/0x20
+> > >  rcu_torture_cleanup+0x9e4/0xe40 [rcutorture]
+> > >  rcu_torture_init+0x16c7/0x3ff0 [rcutorture]
+> > >  do_one_initcall+0x64/0x430
+> > >  do_init_module+0x292/0x6e0
+> > >  load_module+0x5ac6/0x6f10
+> > >  idempotent_init_module+0x357/0x6e0
+> > >  __x64_sys_finit_module+0x10c/0x160
+> > >  
+> > >  This was reproduced: insmod rcutorture.ko stall_cpu=360 stall_cpu_block=1
+> > >  
+> > >  This commit Add a gpwrap_start flag that rcu_gpwrap_lag_init() sets only
+> > >  after the timer has been successfully set up and started, and guard all of
+> > >  rcu_gpwrap_lag_cleanup() on it.
+> > >  
+> > >  Fixes: aafe12f98064 ("rcutorture: Perform more frequent testing of ->gpwrap")
+> > >  Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+> > > 
+> > Tests passed, but given that rcu_gpwrap_lag_init() is invoked after
+> > torture_shutdown_init(), isn't it possible for rcu_gpwrap_lag_init()
+> > and rcu_gpwrap_lag_cleanup() to run concurrently?
+> 
+> This should not be concurrent due to fullstop_mutex lock (torture_init_begin/torture_init_end).
+> and (torture_cleanup_begin)
 
-On Wed Dec 9, 2026, Roman wrote:
-> Is tck_26m_mx9_ck a true clock or downstream leftover which can be
-> replaced with clk26m?
+Very good!
 
-It's a leftover, the vendor driver just defines it as clk26m with a 1:1
-factor. I removed the other aliases like that but missed this one. Will
-switch to clk26m in v2 and drop the ID.
+Tested-by: Paul E. McKenney <paulmck@kernel.org>
+Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
 
-> Where is ulposc provided?
+Over to Joel and Boqun.
 
-Only in the SoC dtsi as a fixed-clock, and that isn't part of this
-series. It's an internal oscillator, so I'll register it in topckgen
-like MT8192 does and remove it from the dts.
+							Thanx, Paul
 
-> These look identical. Rename array to something like seninf_parents and
-> simply use it for seninf1 and seninf2 (and other clocks too, where
-> applicable).
-
-Sure, will merge these and the other duplicates (camtg*, apll_i2s* and
-so on).
-
-Best regards,
-Alexander
+> Thanks
+> Zqiang
+> 
+> 
+> > 
+> > Yes, this is pre-existing, and yes, this would be a corner case.
+> > And maybe I am confused. But if I am not confused, it would be good to
+> > fix this as well, most likely in a separate patch.
+> > 
+> >  Thanx, Paul
+> > 
+> > > 
+> > > ---
+> > >  kernel/rcu/rcutorture.c | 11 ++++++++---
+> > >  1 file changed, 8 insertions(+), 3 deletions(-)
+> > >  
+> > >  diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
+> > >  index 49a259e55834..8e3a16993b5c 100644
+> > >  --- a/kernel/rcu/rcutorture.c
+> > >  +++ b/kernel/rcu/rcutorture.c
+> > >  @@ -4627,6 +4627,7 @@ static enum cpuhp_state rcutor_hp;
+> > >  
+> > >  static struct hrtimer gpwrap_lag_timer;
+> > >  static bool gpwrap_lag_active;
+> > >  +static bool gpwrap_start;
+> > >  
+> > >  /* Timer handler for toggling RCU grace-period sequence overflow test lag value */
+> > >  static enum hrtimer_restart rcu_gpwrap_lag_timer(struct hrtimer *timer)
+> > >  @@ -4666,15 +4667,19 @@ static int rcu_gpwrap_lag_init(void)
+> > >  gpwrap_lag_active = false;
+> > >  hrtimer_start(&gpwrap_lag_timer,
+> > >  ktime_set((gpwrap_lag_cycle_mins - gpwrap_lag_active_mins) * 60, 0), HRTIMER_MODE_REL);
+> > >  + gpwrap_start = true;
+> > >  
+> > >  return 0;
+> > >  }
+> > >  
+> > >  static void rcu_gpwrap_lag_cleanup(void)
+> > >  {
+> > >  - hrtimer_cancel(&gpwrap_lag_timer);
+> > >  - cur_ops->set_gpwrap_lag(0);
+> > >  - gpwrap_lag_active = false;
+> > >  + if (gpwrap_start) {
+> > >  + hrtimer_cancel(&gpwrap_lag_timer);
+> > >  + cur_ops->set_gpwrap_lag(0);
+> > >  + gpwrap_lag_active = false;
+> > >  + gpwrap_start = false;
+> > >  + }
+> > >  }
+> > >  static void
+> > >  rcu_torture_cleanup(void)
+> > >  -- 
+> > >  2.17.1
+> > >
+> >
