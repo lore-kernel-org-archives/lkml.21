@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800147;
-	b=PH+DOf8JF3KLA3rcLTZv9TMn4tkQRG1Xhy8pM1a4rH9t4akBsdenWL2lfSUNn8v/+QAP
-	 x7PESCLR7t0V9mhtljDWWP8NV1R2vWTIjlIjtlS0h4sR5kgGpa7sKGE59lrMKqv/hf/Qy
-	 opQ8C73Hc3Wk0gMnuybUZcg1P6sH7r6PKqvaKwh/itQsjXKLzb9RKjmXmkMxqo5IQ0y6U
-	 6GSvxE+SiFtMkHw/nZuqBMuFlIgd7M1xywpEX5spiv3cTjShjd5xE3mnX3uxkiCCICqet
-	 DStfcxt0VmlvUcQxA846IewKvIwIuIsle/HqaZy/YKSp/1jXVAnnxhy5wpyuIe5sWUA==
+	t=1796800167;
+	b=alqYRaYpFas+G2hdfz6i8E0tlHN0XUgrStpyBbytP7BsK5eXin4vSYc2Cihrmz9UhE8c
+	 gq5i8Cxfk1nq57lLzNc3LqlGuw5l01t0kHT5UeNWR4oIWkxv5oZyz4aFlbvWJc1z4bUc0
+	 PAoEBi7Gg4WMDjL0R/02YThZNmRiVXSByTD6WZ71jFHMjWHkVPiQs1xajSrZxwp6OEQ/w
+	 ZZwbzsfI/EHNGrw8lqK7Udq5DexYRupLncU9T1ZgO38pEagrO3Lu2D8GNis8p4rBWuuPp
+	 Q+X9qDkJL8Max1VZEfnbvBJbwlaldm5Y5pKhfT3xKVpAOjPxXQji245Gb86d4WOTrow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800147;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=D9/qGGnV2yBr+tq1bJvtIqCDC2gu8YMNTQNiFt+USGw=;
-	b=EzYkJb1wb1PWfCLhy+9z4oo4IdawcDHDHQ0MMTLvGZn7noPfLB64ruu6+talB6awMJts
-	 TK9mBZdJRZDJaLmkJs3QYcPRVes/ELYqhSkLEdtjdKB1AdxTkNg+ejTZm2bCcLA8PRA1y
-	 5Ngj4G8G9DXPw8Xul6w/NTpM87dW+6ZtvT9LBOcNzt7jxyYfI+QsOXWh3pfuteycJqMv7
-	 /O8sOm0QdwTjZmyNTCaCEkup4PdsKI/SJfngpy1FSaDoNffCWFHBTk45PBb3+UtdHLycR
-	 XKk06MA/ujPAGTIK6mWR1yTabP1lltPuuZnynFiEcNSHxkAIuDsTXnPB0xSkDZltNlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800167;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=kZEbd+I7hb3idR6iCgcx4b1NyDAB+RX04ypiXG66WoI=;
+	b=Upeva6dQakHH9v2WPMp1ELIr1kwtwbqHk9Ric8dV3LR/4ECUbghMn4YXiErph2r88Hy/
+	 A1Dk1tUn6xwHiyHpC3rXbg4iIPRomszsbBjwFfXpAucna4Ro9YJ5gDeM22TE/I6vLTqkS
+	 Bq1rDxb8HR644Kj24qQNH2iPzxev9ZcnK5xHdgdksiAG5wKgqNytZJR+5HDIJHhxL+S67
+	 A4ifsqCLQsj+AEyE93Zi2YfOGlhgB8Eox19ptLOg7bvkODfD2X7/x3xeWKrPVWTR0mrYx
+	 ETCDu3qzT0z3Ndo56xNkpWcMXoV7s5wwnzEqm1YOm7gJlNn9EzeJHLFwPodHETer0rQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PRHpLjyo;
-	arc=none smtp.remote-ip=91.218.175.38
-Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMpYUDhU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651C7606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:09:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 651C7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CA8606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:09:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PRHpLjyo
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=am2ZZ5p+vwkJSQFjoVaTOLenQ8fwfA3G8T+t3Dmiiec=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796800144; v=1; x=1797404944;
- b=PRHpLjyo4c4tJpey0+kTr9U5UqMi1E4sjRdopk7E88ZFU5EpFdzo0smq/5aMabvtpmpBor0z
- jKqsAtFc38XKLiWD0Zhhqr+fUyWHz8HONGL+U0smOmPioG6z6poTBvNZ1OJkmRS704m8BKe9UnV
- sWRX3nxDhCRAM+fr9xi+40bw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8d08d6e5547097fc;
-	Wed, 09 Dec 2026 07:09:04 +0000
-X-Mizu-Trace-ID: 8d08d6e5547097fc
-X-Migadu-Flow: FLOW_OUT
-From: Lingxing Guo <lingxing.guo@linux.dev>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com,
-	harshadshirwadkar@gmail.com,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	Lingxing Guo <lingxing.guo@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH v4] ext4: reject fast commits for non-extent inodes
-Date: Wed,  9 Dec 2026 07:08:14 +0000
-Message-Id: <20261209070814.4177524-1-lingxing.guo@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208153129.2989381-1-lingxing.guo@linux.dev>
-References: <20261208153129.2989381-1-lingxing.guo@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RMpYUDhU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9CD1F00A06;
+	Wed,  9 Dec 2026 07:09:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796800167;
+	bh=kZEbd+I7hb3idR6iCgcx4b1NyDAB+RX04ypiXG66WoI=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=RMpYUDhU9PCse+/1jsenXRoFgDEByV1QwhgsZwqP4BWlRAc/1sd8s864mk6ZMDqRK
+	 Z+HkWI43XJ/my3uAwsl6tRLccO6uzhdLThq1hMw7eNcbcJO06oaxYSJuunHwt2g8nY
+	 MyL1xdtMaoPesVb/5luNlcX52GjG9MusrFHTsNXY/bOoNi+hzagO56CLwaFpJGYRwP
+	 2nxeZ2FkWb8jddiVSmFTahD1KcdaitMQHUrEoBHiZiqfauqg7zYwCG+dtTaRB38Yhr
+	 TdkzksHiFSXIidrximqMkXtEyfXz4VsXT0Kw+Pe8M/mdKzZMcXrJ+P9nhDVarW6GR2
+	 r8KUR0eTG6S2g==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 3B96A198003A;
+	Wed,  9 Dec 2026 02:09:24 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 02:09:24 -0500
+X-ME-Sender: <xms:n_4Ya-ZpvZ4dMpBhAGox3ABfJPTtLYyr-KuBNBLVr6ViKMgmGXaBjw>
+    <xme:n_4Ya8OOYbOeNmrQUWtmfcHS1kTSwQit0BYigwIh15ntXnoPHy2u8BJ_xAUIHUJms
+    oTF77kokrs5RFkmpNcHGZ_7r3Rb-oVGSH6J3hizuhXk59iWAamEa6wtFQ>
+X-ME-Proxy-Cause: dmFkZTGewGSIjiq4moJ8uVi3szqniEjUDEEkVJdXKmgMWKO4MENhL/pu+ATEeWnUxw1fct
+    xJIHhN0dOvXNx+V1pbIRhvCjywAwNefwVGOh/++7g6fvL8teyvlyKN0efERZU3nEeMmBTc
+    t4wU6/9MHKtNonbnbIyBgJx4Uc2NafFmahuTyvxfbhaytOLvDSHbnxMboccNcaYMEYMKI7
+    X5RHUXwcrfLRLmfzcXC7/vTMr4lziRfywzL5GzBWckxMMj3DOhX1M4VwbZrHYZmmLVqnqw
+    F3IdxPe3l/eJNy150MAJONSusnOWvELmTUGsSSl3P0e3bK6gwzcEh8pBXts/rsrW0oByT1
+    72j/aEGKsPa8XhyIKW/woPkzYXS8RYmqLhjyfiknrGXSnShNXbcup2F36WkJM5HfUrlmyQ
+    JEE4j94IejuuFSft4U2PktkgKfDB3d/26k3Hvtt9r5fuFRNtgFDk+fht1uEsKUp+rsz3lq
+    S3YFD+kahbK9mLZCJ21KttzzboJzTfJDntuIPK0eI/JjMgaaXpdHjoCC8MjVW1MJwclWf9
+    AgMZquKMMHiTOTO/mulAdw8cixWsrbrE0cgOojCviOAuXlvQ2p1InEjCUcI6aMMZ9CN3dF
+    Ry6o9zzi2BZRL1FkwNrvPOrE8oUsRdWXA49/+9HroexMafih0yNFxL9HcpQA
+X-ME-Proxy: <xmx:pP4Ya721Pa79kUehYODODWmsy5y9yrWQSfRO-GNsK2C5-H1vMEhJnw>
+    <xmx:pP4YazQ5e2G8N69Tgdp58v_YyBquyXq0nKEW4WlvXRFMJjBdszRpPg>
+    <xmx:pP4Ya2D0eQiq2UysfjzwzZmZ2DWx8V5dTnc4WnocNga64s_dm9XM9Q>
+    <xmx:pP4YaxugHvMm9QZ9bnWOTMRKDxPEjQpH6ob1WFuwU2Vetn9EI5Tthg>
+    <xmx:pP4Ya6BXge-Hex3G8yYYgxUVrfXzNp84OnV4Y_OZbQWln_M5b0Wimcqd>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C4D2BF8009A; Wed,  9 Dec 2026 02:09:19 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,378 +77,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 08:08:59 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Mukesh Pilaniya" <mpilaniy@redhat.com>,
+ "Jason Gunthorpe" <jgg@nvidia.com>
+Cc: "Philipp Rudo" <prudo@redhat.com>, "Pingfan Liu" <atlarge80@qq.com>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "John Fastabend" <john.fastabend@gmail.com>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Martin KaFai Lau" <martin.lau@linux.dev>,
+ "Eduard Zingerman" <eddyz87@gmail.com>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>,
+ "Jeremy Linton" <jeremy.linton@arm.com>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Simon Horman" <horms@kernel.org>, "Gerd Hoffmann" <kraxel@redhat.com>,
+ "Vitaly Kuznetsov" <vkuznets@redhat.com>, "Viktor Malik" <vmalik@redhat.com>,
+ "Jan Hendrik Farr" <kernel@jfarr.cc>, "Baoquan He" <baoquan.he@linux.dev>,
+ "Andrew Morton" <akpm@linux-foundation.org>, kexec@lists.infradead.org,
+ bpf@vger.kernel.org, systemd-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, "Dave Young" <ruirui.yang@linux.dev>
+Message-Id: <9f76adf1-1454-4851-9f71-7477acdfa2e7@app.fastmail.com>
+In-Reply-To: <f536ad39-74e3-4666-a3df-1c8d576e50be@redhat.com>
+References: <20260322014402.8815-1-piliu@redhat.com>
+ <20261011201325.GA918242@nvidia.com>
+ <722bd9d8-5620-498a-a6c2-d9a1f498e0b7@app.fastmail.com>
+ <20261020194719.4fbd4e4a@rotkaeppchen> <20261020183609.GI3008132@nvidia.com>
+ <C1A88CB3-C096-4E01-8EE4-1403C26EAC04@redhat.com>
+ <f6b0a24c-d12b-4e3f-acf1-d49a6093cbeb@redhat.com>
+ <2ff8cd2b-96a3-4dd9-97ac-ecfe958b6346@app.fastmail.com>
+ <f536ad39-74e3-4666-a3df-1c8d576e50be@redhat.com>
+Subject: Re: [PATCHv7 00/13] kexec: Use BPF lskel to enable kexec to load PE format
+ boot image
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Fast commit replay assumes that block mappings use extents. On a
-filesystem created with -O ^extent,^64bit,fast_commit, replay can
-misinterpret indirect block pointers in i_block and fail journal
-recovery after a successful fsync().
 
-Require a full JBD2 commit for unsupported non-extent inodes in the
-inode, range and create tracking paths. Check the format before testing
-global eligibility so that a newer non-extent update can advance
-s_fc_ineligible_tid even when an older transaction is ineligible.
 
-Check directories before skipping inode and range tracking. On a
-filesystem without extents, a directory that outgrows its inline
-storage switches to indirect blocks. Preserve the existing handling
-of inodes that still use inline data.
+On Tue, 8 Dec 2026, at 08:18, Mukesh Pilaniya wrote:
+> On 07/12/26 6:56 pm, Ard Biesheuvel wrote:
+>>=20
+>>=20
+>> On Fri, 4 Dec 2026, at 13:35, Mukesh Pilaniya wrote:
+>>> On 04/12/26 4:27 pm, MUKESH KUMAR PILANIYA wrote:
+>>>> Hi Ard,
+>>>> Hi Jason,
+>>>>
+>>>> I've been testing and extending your efiloader-kexec branch
+>>>> (https://git.kernel.org/pub/scm/linux/kernel/git/ardb/linux.git/log=
+/?h=3Defiloader-kexec)
+>>>> and I'm preparing crash/kdump support on top of it. Here's where th=
+ings stand
+>>>> in case it=E2=80=99s useful.
+>>>>
+>>>> Your branch's base had drifted behind mainline, so I rebased my loc=
+al
+>>>> copy of your commits onto current origin/master (3f963696da44). The=
+ three
+>>>> efi:/efi-libstub prep commits that have since merged dropped out on=
+ their
+>>>> own; the remaining six applied with zero conflicts.
+>>>>
+>>>> With that in place, I built the branch unmodified (rustc 1.99) and
+>>>> confirmed all four PE formats load via kexec_file_load(): bare Imag=
+e,
+>>>> zboot, UKI, and UKI-with-zboot-inside. Each one ran its real EFI st=
+ub and
+>>>> suspended at ExitBootServices(), as expected.
+>>>>
+>>=20
+>> Thanks for testing! These are very useful data points, much appreciat=
+ed.
+>>=20
+>> My local branch has already progressed quite a bit: it removes the pa=
+ge size
+>> restriction and some other limitations. It also permits the EFI loade=
+r to be
+>> built as a module, so that it can be removed after the kexec-load (th=
+e exec
+>> step does not rely on any of it). It also accepts CPIO archives servi=
+ng as
+>> the ESP (with the bootable image at EFI/BOOT/BOOTAA64.EFI as usual) s=
+o that
+>> UKIs can find sidecars and other associated files
+>>=20
+>> Another thing I intend to implement is kpkeys support, so that the me=
+mory
+>> that the EFI runtime can write to is limited to the allocation set as=
+ide
+>> for it. That should address some of the robustness/hardening concerns,
+>> although the [signed] payload does still run at the kernel's privileg=
+e level.
+>>=20
+>> In any case, this needs discussion with and buy-in from a wider audie=
+nce:
+>> distro folks, systemd folks, DRTM folks, etc etc. I personally think =
+this
+>> is the way to go for various reasons, but I don't know whether the ar=
+m64
+>> maintainers share my enthousiasm.
+>
+> Thanks Ard, that's great to hear and good to know the local branch has
+> moved on. I'd love to rebase the kdump work onto your latest rather th=
+an
+> let it drift; is it pushed anywhere I can pull, or should I wait until
+> you're ready to publish it?
+>
 
-Validate the inode passed to __ext4_fc_track_create() directly. During
-RENAME_WHITEOUT, ext4_rename() passes the whiteout inode along with
-the old dentry, which still refers to the file being renamed.
+I've updated by git branch, so you can grab it from there.
 
-Add the NON_EXTENT reason and report the missing counters in the fast
-commit statistics tracepoint. Extend KUnit coverage for directory
-formats, create-only updates, whiteouts and ineligible TID tracking.
+> The module-as-removable-after-load design actually lines up nicely with
+> kdump: the crash path doesn't need the loader at exec time either. The
+> staged image, its page tables and the resume trampoline all live in
+> crashk_res, and the jump at panic goes through the same cpu_soft_resta=
+rt
+> path as a normal kexec so the loader module can be unloaded after the
+> crash kernel is staged and kdump still fires. I'll confirm that holds
+> once I rebase onto your module-capable tree.
+>
 
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lingxing Guo <lingxing.guo@linux.dev>
----
- fs/ext4/fast_commit-test.c  | 114 +++++++++++++++++++++++++++++++++++-
- fs/ext4/fast_commit.c       |  51 +++++++++++++---
- fs/ext4/fast_commit.h       |   1 +
- include/trace/events/ext4.h |  10 +++-
- 4 files changed, 165 insertions(+), 11 deletions(-)
+Excellent.
 
-Changes since v3:
-- Check the explicit inode in __ext4_fc_track_create() to cover
-  RENAME_WHITEOUT, which passes a whiteout inode separately from
-  the old dentry.
-- Add KUnit coverage for the whiteout create tracking path.
+> The CPIO-as-ESP/sidecar support is interesting for the capture side too
+> I'll re-run my kdump matrix (bare Image, zboot, UKI, UKI+zboot) on the
+> new branch and report back, including a UKI-with-sidecar case.
+>
 
-Testing:
-- KUnit: ext4_fast_commit_test, 14/14 passed on the final v4.
+OK. Note that the images in the cpio are called /kernel and /initrd.
 
-diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
-index 07cb9c043cd2..f943d75c2858 100644
---- a/fs/ext4/fast_commit-test.c
-+++ b/fs/ext4/fast_commit-test.c
-@@ -44,6 +44,7 @@
- #define TEST_FILE1_INO		13
- #define TEST_FILE2_INO		14
- #define TEST_SUBDIR_INO		15
-+#define TEST_WHITEOUT_INO	16
- #define TEST_CSUM_SEED		0x12345678U
- 
- struct fc_mock_block {
-@@ -302,7 +303,7 @@ static void init_mock_inode_slot(struct fc_test_ctx *ctx,
- 	raw_inode->i_mode = cpu_to_le16(mode);
- 	raw_inode->i_links_count = cpu_to_le16(inode->i_nlink);
- 	raw_inode->i_extra_isize = cpu_to_le16(TEST_EXTRA_ISIZE);
--	if (S_ISREG(mode)) {
-+	if (S_ISREG(mode) || S_ISDIR(mode)) {
- 		ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
- 		ext4_ext_tree_init(NULL, inode);
- 		raw_inode->i_flags = cpu_to_le32(EXT4_EXTENTS_FL);
-@@ -1096,6 +1097,8 @@ static int fast_commit_test_init(struct kunit *test)
- 			     S_IFREG | 0644);
- 	init_mock_inode_slot(ctx, &ctx->inodes[4], TEST_SUBDIR_INO,
- 			     S_IFDIR | 0755);
-+	init_mock_inode_slot(ctx, &ctx->inodes[5], TEST_WHITEOUT_INO,
-+			     S_IFCHR | WHITEOUT_MODE);
- 
- 	return 0;
- }
-@@ -1288,6 +1291,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
- 	sbi->s_fc_ineligible_tid = 0;
- 
- 	/* 3) Inline data inode marks fs ineligible on track_range */
-+	ext4_clear_inode_flag(file1, EXT4_INODE_EXTENTS);
- 	ext4_set_inode_flag(file1, EXT4_INODE_INLINE_DATA);
- 	ext4_set_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
- 	ei1->i_inline_off = 164;
-@@ -1300,6 +1304,7 @@ static void test_fc_track_inode_and_range(struct kunit *test)
- 	ext4_clear_inode_flag(file1, EXT4_INODE_INLINE_DATA);
- 	ext4_clear_inode_state(file1, EXT4_STATE_MAY_INLINE_DATA);
- 	ei1->i_inline_off = 0;
-+	ext4_set_inode_flag(file1, EXT4_INODE_EXTENTS);
- 	ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
- 	sbi->s_fc_ineligible_tid = 0;
- 
-@@ -1377,6 +1382,110 @@ static void test_fc_track_inode_and_range(struct kunit *test)
- 	ctx->journal.j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
- }
- 
-+static void test_fc_non_extent_directory(struct kunit *test)
-+{
-+	struct fc_test_ctx *ctx = test->priv;
-+	struct super_block *sb = ctx->sb;
-+	struct ext4_sb_info *sbi = ctx->sbi;
-+	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
-+	struct ext4_inode_info *ei = EXT4_I(dir);
-+
-+	/* Extent directories remain eligible even in journal-data mode. */
-+	ctx->running_txn.t_tid = 10;
-+	ctx->journal_mode = EXT4_INODE_JOURNAL_DATA_MODE;
-+	ext4_fc_track_inode(&ctx->handle, dir);
-+	KUNIT_EXPECT_FALSE(test,
-+			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+
-+	/* Inline directories retain their existing tracking behavior. */
-+	ext4_clear_inode_flag(dir, EXT4_INODE_EXTENTS);
-+	ext4_set_inode_flag(dir, EXT4_INODE_INLINE_DATA);
-+	ext4_set_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
-+	ei->i_inline_off = 164;
-+	ext4_fc_track_inode(&ctx->handle, dir);
-+	ext4_fc_track_range(&ctx->handle, dir, 0, 1);
-+	KUNIT_EXPECT_FALSE(test,
-+			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+
-+	/* After inline data is removed, an indirect directory is ineligible. */
-+	ext4_clear_inode_flag(dir, EXT4_INODE_INLINE_DATA);
-+	ext4_clear_inode_state(dir, EXT4_STATE_MAY_INLINE_DATA);
-+	ei->i_inline_off = 0;
-+	ext4_fc_track_inode(&ctx->handle, dir);
-+	KUNIT_EXPECT_TRUE(test,
-+			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_EQ(test,
-+			sbi->s_fc_stats.fc_ineligible_reason_count
-+				[EXT4_FC_REASON_NON_EXTENT],
-+				1U);
-+	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 10U);
-+
-+	/* A later range update must advance the recorded ineligible TID. */
-+	ctx->running_txn.t_tid = 11;
-+	ext4_fc_track_range(&ctx->handle, dir, 2, 3);
-+	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
-+
-+	/* Cleanup of the older TID must preserve the newer ineligible state. */
-+	ext4_fc_cleanup_test(&ctx->journal, 1, 10);
-+	KUNIT_EXPECT_TRUE(test,
-+			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 11U);
-+
-+	ext4_fc_cleanup_test(&ctx->journal, 1, 11);
-+	KUNIT_EXPECT_FALSE(test,
-+			   ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, 0U);
-+
-+	ext4_set_inode_flag(dir, EXT4_INODE_EXTENTS);
-+}
-+
-+static void test_fc_non_extent_create(struct kunit *test)
-+{
-+	struct fc_test_ctx *ctx = test->priv;
-+	struct super_block *sb = ctx->sb;
-+	struct ext4_sb_info *sbi = ctx->sbi;
-+	struct inode *file = get_mock_inode(ctx, TEST_FILE2_INO);
-+	struct dentry dentry;
-+
-+	ext4_clear_inode_flag(file, EXT4_INODE_EXTENTS);
-+	init_mock_dentry(&dentry, NULL, "create-only", file, sb);
-+
-+	ext4_fc_track_create(&ctx->handle, &dentry);
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_EQ(test,
-+			sbi->s_fc_stats.fc_ineligible_reason_count
-+				[EXT4_FC_REASON_NON_EXTENT],
-+				1U);
-+	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
-+	KUNIT_EXPECT_TRUE(test,
-+			  list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
-+}
-+
-+static void test_fc_whiteout_create(struct kunit *test)
-+{
-+	struct fc_test_ctx *ctx = test->priv;
-+	struct ext4_sb_info *sbi = ctx->sbi;
-+	struct inode *dir = get_mock_inode(ctx, TEST_DIR_INO);
-+	struct inode *file = get_mock_inode(ctx, TEST_FILE1_INO);
-+	struct inode *whiteout = get_mock_inode(ctx, TEST_WHITEOUT_INO);
-+	struct dentry parent, old;
-+
-+	/* The old dentry still names the regular file during a whiteout rename. */
-+	init_mock_dentry(&parent, NULL, "dir", dir, ctx->sb);
-+	init_mock_dentry(&old, &parent, "old", file, ctx->sb);
-+	__ext4_fc_track_create(&ctx->handle, whiteout, &old);
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  ext4_test_mount_flag(ctx->sb, EXT4_MF_FC_INELIGIBLE));
-+	KUNIT_EXPECT_EQ(test, sbi->s_fc_ineligible_tid, ctx->running_txn.t_tid);
-+	KUNIT_EXPECT_EQ(test, sbi->s_fc_stats.fc_ineligible_reason_count
-+			[EXT4_FC_REASON_NON_EXTENT], 1U);
-+	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_MAIN]));
-+	KUNIT_EXPECT_TRUE(test, list_empty(&sbi->s_fc_dentry_q[FC_Q_STAGING]));
-+}
-+
- /* =========================================================================
-  * 4. Dentry Update Tracking and Inode Deletion (ext4_fc_del)
-  * =========================================================================
-@@ -2692,6 +2801,9 @@ static struct kunit_case fast_commit_test_cases[] = {
- 	KUNIT_CASE(test_fc_init_and_eligibility),
- 	KUNIT_CASE(test_fc_mark_ineligible),
- 	KUNIT_CASE(test_fc_track_inode_and_range),
-+	KUNIT_CASE(test_fc_non_extent_directory),
-+	KUNIT_CASE(test_fc_non_extent_create),
-+	KUNIT_CASE(test_fc_whiteout_create),
- 	KUNIT_CASE(test_fc_track_dentry_and_del),
- 	KUNIT_CASE(test_fc_reserve_space_and_tlv_writing),
- 	KUNIT_CASE(test_fc_snapshot_inode_and_ranges),
-diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index 9beb423b208f..1f1a2f0a365f 100644
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -235,6 +235,16 @@ static bool ext4_fc_eligible(struct super_block *sb)
- 		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
- }
- 
-+/*
-+ * Fast commit replay requires extent-based block mappings, except for
-+ * inline-data inodes, which have dedicated replay handling.
-+ */
-+static bool ext4_fc_is_non_extent_inode(struct inode *inode)
-+{
-+	return !ext4_has_inline_data(inode) &&
-+		!ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS);
-+}
-+
- /*
-  * Wait for an inode fast-commit state bit to clear while dropping the
-  * fast-commit lock around schedule().
-@@ -544,6 +554,15 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
- 	struct __track_dentry_update_args args;
- 	int ret;
- 
-+	if (ext4_fc_is_non_extent_inode(inode)) {
-+		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-+					handle);
-+		return;
-+	}
-+
-+	if (!ext4_fc_eligible(inode->i_sb))
-+		return;
-+
- 	args.dentry = dentry;
- 	args.op = EXT4_FC_TAG_CREAT;
- 
-@@ -554,10 +573,7 @@ void __ext4_fc_track_create(handle_t *handle, struct inode *inode,
- 
- void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
- {
--	struct inode *inode = d_inode(dentry);
--
--	if (ext4_fc_eligible(inode->i_sb))
--		__ext4_fc_track_create(handle, inode, dentry);
-+	__ext4_fc_track_create(handle, d_inode(dentry), dentry);
- }
- 
- /* __track_fn for inode tracking */
-@@ -576,12 +592,24 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
- {
- 	int ret;
- 
--	if (S_ISDIR(inode->i_mode))
-+	if (S_ISDIR(inode->i_mode)) {
-+		if (ext4_fc_is_non_extent_inode(inode))
-+			ext4_fc_mark_ineligible(inode->i_sb,
-+						EXT4_FC_REASON_NON_EXTENT,
-+						handle);
- 		return;
-+	}
- 
- 	if (ext4_should_journal_data(inode)) {
- 		ext4_fc_mark_ineligible(inode->i_sb,
--					EXT4_FC_REASON_INODE_JOURNAL_DATA, handle);
-+					EXT4_FC_REASON_INODE_JOURNAL_DATA,
-+					handle);
-+		return;
-+	}
-+
-+	if (ext4_fc_is_non_extent_inode(inode)) {
-+		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-+					handle);
- 		return;
- 	}
- 
-@@ -642,10 +670,13 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
- 	struct __track_range_args args;
- 	int ret;
- 
--	if (S_ISDIR(inode->i_mode))
-+	if (ext4_fc_is_non_extent_inode(inode)) {
-+		ext4_fc_mark_ineligible(inode->i_sb, EXT4_FC_REASON_NON_EXTENT,
-+					handle);
- 		return;
-+	}
- 
--	if (!ext4_fc_eligible(inode->i_sb))
-+	if (S_ISDIR(inode->i_mode))
- 		return;
- 
- 	if (ext4_has_inline_data(inode)) {
-@@ -654,6 +685,9 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
- 		return;
- 	}
- 
-+	if (!ext4_fc_eligible(inode->i_sb))
-+		return;
-+
- 	args.start = start;
- 	args.end = end;
- 
-@@ -2726,6 +2760,7 @@ static const char * const fc_ineligible_reasons[] = {
- 	[EXT4_FC_REASON_MIGRATE] = "Inode format migration",
- 	[EXT4_FC_REASON_VERITY] = "fs-verity enable",
- 	[EXT4_FC_REASON_MOVE_EXT] = "Move extents",
-+	[EXT4_FC_REASON_NON_EXTENT] = "Unsupported non-extent inode format",
- };
- 
- int ext4_fc_info_show(struct seq_file *seq, void *v)
-diff --git a/fs/ext4/fast_commit.h b/fs/ext4/fast_commit.h
-index 2f77a37fb101..2e13c17a4a59 100644
---- a/fs/ext4/fast_commit.h
-+++ b/fs/ext4/fast_commit.h
-@@ -100,6 +100,7 @@ enum {
- 	EXT4_FC_REASON_MIGRATE,
- 	EXT4_FC_REASON_VERITY,
- 	EXT4_FC_REASON_MOVE_EXT,
-+	EXT4_FC_REASON_NON_EXTENT,
- 	EXT4_FC_REASON_MAX
- };
- 
-diff --git a/include/trace/events/ext4.h b/include/trace/events/ext4.h
-index 92048da9dae4..0afa482580b7 100644
---- a/include/trace/events/ext4.h
-+++ b/include/trace/events/ext4.h
-@@ -105,6 +105,7 @@ TRACE_DEFINE_ENUM(EXT4_FC_REASON_ENCRYPTED_FILENAME);
- TRACE_DEFINE_ENUM(EXT4_FC_REASON_MIGRATE);
- TRACE_DEFINE_ENUM(EXT4_FC_REASON_VERITY);
- TRACE_DEFINE_ENUM(EXT4_FC_REASON_MOVE_EXT);
-+TRACE_DEFINE_ENUM(EXT4_FC_REASON_NON_EXTENT);
- TRACE_DEFINE_ENUM(EXT4_FC_REASON_MAX);
- 
- #undef EM
-@@ -141,7 +142,8 @@ TRACE_SNAP_ERR
- 		{ EXT4_FC_REASON_ENCRYPTED_FILENAME,	"ENCRYPTED_FILENAME"}, \
- 		{ EXT4_FC_REASON_MIGRATE,		"MIGRATE"},	\
- 		{ EXT4_FC_REASON_VERITY,		"VERITY"},	\
--		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"})
-+		{ EXT4_FC_REASON_MOVE_EXT,		"MOVE_EXT"},		\
-+		{ EXT4_FC_REASON_NON_EXTENT,		"NON_EXTENT"})
- 
- TRACE_DEFINE_ENUM(CR_POWER2_ALIGNED);
- TRACE_DEFINE_ENUM(CR_GOAL_LEN_FAST);
-@@ -2911,7 +2913,7 @@ TRACE_EVENT(ext4_fc_stats,
- 	),
- 
- 	TP_printk("dev %d,%d fc ineligible reasons:\n"
--		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u"
-+		  "%s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, %s:%u, "
- 		  "num_commits:%lu, ineligible: %lu, numblks: %lu",
- 		  MAJOR(__entry->dev), MINOR(__entry->dev),
- 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_XATTR),
-@@ -2924,6 +2926,10 @@ TRACE_EVENT(ext4_fc_stats,
- 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_FALLOC_RANGE),
- 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_INODE_JOURNAL_DATA),
- 		  FC_REASON_NAME_STAT(EXT4_FC_REASON_ENCRYPTED_FILENAME),
-+		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MIGRATE),
-+		  FC_REASON_NAME_STAT(EXT4_FC_REASON_VERITY),
-+		  FC_REASON_NAME_STAT(EXT4_FC_REASON_MOVE_EXT),
-+		  FC_REASON_NAME_STAT(EXT4_FC_REASON_NON_EXTENT),
- 		  __entry->fc_commits, __entry->fc_ineligible_commits,
- 		  __entry->fc_numblks)
- );
+> kpkeys sounds like the right direction for the hardening concerns; I'll
+> keep the kdump path compatible with it as it lands.
+>
+
+Yes I need to prototype that next, but there is no support in QEMU yet so
+I need to test it with FVP, which is a bit more involved.
+
