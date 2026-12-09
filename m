@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829145;
-	b=VpWP2yCwXZRb+8+fYtQjFJpOFPYeLLQpMRqJSXACvIvlFEDmMQqVI1AMwvtkUWtjL5T5
-	 pHu3W4ZmTaT/2Ia/0Si59EYeBCjQItrSgsuouO2Gzn6HltOs7mqBpyA4Urbh6DZJdgC4q
-	 BoJC1Rk+HHp/aBZgzPaicSGfsMJTW6cdAh4CV+EVdf4KZMuxjNXnhxSXo8kk3j3snUYVj
-	 xTfZKA65MpYZVI2gN4f+LbNeYvXTBcRYC1lBbQorTW+UEUwosgRz0AHSc/JHQZctR4OPs
-	 Oh4KMyLeLHt2nvD83r+RC8LeBvHGbvQPFj7ZpCFsczJXCRlg0POLP5YJmLpDwYoHVog==
+	t=1796829201;
+	b=zXM8LJRWdnT0r49M8DP6S/T3OGRGGyo38H5r3ITdOE0VJg2Ve7e48FIHTeTmt0Thufxy
+	 HkbMrGNcAAIG5CCC/tccTkxYfSPns/H6PX4/ZUJ0XjE+5bsQHIwiPYPUJKHEIE1jEF87r
+	 1szcibTq+fq0v6e3TkTpo+Bs7mUiJoXMCdaZAcGkJPmtm4185M8/9A+JU8UuxRVOxHe5o
+	 /siZ+3SNm6Ix8BgVfBw1gtt/5vdhpzA/yBuwQrDJWeUOd2dTp5BUDcKgPhjPjPRz2E0R3
+	 3u9YGe6Gx16BW1l+N20klqJJpnq5aVmvS1lUjAVIl+aH8Zgb61kPi+df+O9dvBZChpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829145;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DTjR1TywXgAnV46BZBwfrOhJyucZ/psQ379ZoTjnkKE=;
-	b=ghVFiytahBvnv/NpGEhpqAtmnEScyIUf95/tDIpryrxpitzHGMRx2MVovO09PhwePtf5
-	 NOWyX0KrCQsmYOFl2WbstdjTfdpj+9zo33SiakIQuUCTr9uql54jXKPKZYxY6GPi1RK6i
-	 wGmOQ3Vg6NrwmT2w8ZVYeNe3D1llxLt8w/t7DAn6A8Oz9fgeDgrtxqS2PXXAkmdiGt5Yh
-	 XznpCDZ1K4yoA9dV5rzuSSyBmYRjfGbWOA1Jh1kbaYkIeflrhcmVsxhOtacr8BzVekKjE
-	 /vFfNDHZhEQyX4+c151V46FiB4hT7U+RjHOpJlZn7LHpJe94c6/wISS2FE37+KMVmTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829201;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=vh5CzQPcKaWnTrIswYkxQRAjYS9QCE2Ohh8SGHCYWwM=;
+	b=33tUkc2CSvMSaLYOvH/ZKXy8RlINcFmz43BVaZ5u9mguavI3YLvEitD/AQyMuNwYnt4O
+	 XP5mm6CyujzVyaKZHqD5Dlqcyz7vhwYS6ZD9LD9eirjPtlhM7cURqjmNKnjwpQSm/E0b1
+	 9YxIVPPJTKOJvQTPigxEU6zt35MG8NBQghcqfdZGNkbkOs9OoNLR6eKQD1QuNC5+kq1L1
+	 /P7EQDmSLxI9b3C8m5t7AfimUuwz5Hryoxvu1u+N/QLJ5gutPpDokLIIH4pcQVaPwNsgx
+	 /GvvXjG/wlMlaxoQeCVW4FTATmD6ECjB1UxxzSTYYiwH5iG6FM/MqtyV5Jp8BnQP1jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2NPrMXz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5X0d+wB;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CAD606A685
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4F46606A31D;
+	Wed,  9 Dec 2026 15:13:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W2NPrMXz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E16E1F00A11
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:12:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829145;
-	bh=DTjR1TywXgAnV46BZBwfrOhJyucZ/psQ379ZoTjnkKE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=W2NPrMXz6rFSh0Hd1JvP1IrzJuoNnY1tjLoKJUbqeq008C0V+fcUASlG4rTOCyst7
-	 yhXzWT1EnftTAn26TXvtDJveGEAy9/tIqKZAesIhTAomkL/TSrUUWY+lKMPGH2tvrU
-	 JI4DK/0I13iwc3Z/1lvkZX9fTiN7CZBFFeCmrHXQAKwtYySFZLT/4rbvjJErIFzChP
-	 4WGNGL7g8tiG8Aqp0K9hCDt4uttUihDpmugPa5GwZOX5zSYF2SIyrDCoJnjRW1DzTl
-	 1j1wvm2vozbddoZOeNwsEuBDQRSlsckl9fkcU4UJf4FCXmPnSu1uBkA0QlJDeytcjH
-	 e6Ft+5Kgb+UiQ==
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so1688969a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:12:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH7GwLu2LiXk6Lf9bKUs2f4KSBgKm/ruZ2gq6qctYoMRR2yKfSqpi60fkEPvR85C1lUz4Mr5jEtcNHwKkE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQyxAy+J+HNLnvyuoRKUsMVXMUp7cCpi+g0E9kgeFLi1NK0KLS
-	YGOPlQLpS9mbtN1an4VK2nQkxaQ5z+5e3bc6+m66OMjAYegSZGq3LyI55N+IUzOntblpcE8tnS7
-	zIM/U9Xoz8z2XEC7yfBlC1z2TvPkk5ow=
-X-Received: by 2002:a17:907:3f96:b0:c55:7047:b951 with SMTP id
- a640c23a62f3a-c55960f9ee3mr236492066b.27.1796829144050; Wed, 09 Dec 2026
- 07:12:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=F5X0d+wB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796829201; x=1828365201;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=vh5CzQPcKaWnTrIswYkxQRAjYS9QCE2Ohh8SGHCYWwM=;
+  b=F5X0d+wBsURe/QkOdFx5M49RAW3yCjRy6gYoFPzuavsrHksn5LMOD7it
+   pt/d0sCP3KWyRU1FYvm1CdYyzooflZhuch6DMMU/+byPaYJNsHomh8ye5
+   PVZ+YMRqgoZbNusNK8nk+eBH3twP+uccxo0bSCjB/wY7b8Ypd+wdKv/n6
+   7VLFWIAsxXNtsotwwgDqdChJh6taQJlQjlNx40CpfbH7bvSwt/5DNqXOm
+   y3uECGbSdrl4GhnC5OD6VqVSWXWNkZyDK3HC3mCBoIjw8jtEC8rdEpA2g
+   kE5lalpxhHHpHZRur6aKZGZWyoL+r7NyyktrYWBIIHpvxZGo4fMoi4+oj
+   g==;
+X-CSE-ConnectionGUID: wBAiholzRe+veFTqbD8QNg==
+X-CSE-MsgGUID: NRrkXYu8Tm+9Zc7+0EFpIQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5721231"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5721231"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:13:20 -0800
+X-CSE-ConnectionGUID: iWuXSAL0TNmmXQ4w0ZHHng==
+X-CSE-MsgGUID: ON9+n1tdQv6A5cb8A3WAaw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15254013"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:13:17 -0800
+Date: Wed, 9 Dec 2026 17:13:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Potin Lai <potin.lai.pt@gmail.com>,
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
+	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] gpio: pca953x: Don't wait for the IRQ thread
+ under i2c_lock
+Message-ID: <axlwCzshsLmEfqYA@ashevche-desk.local>
+References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
+ <20261209-pca953x-level-reenable-v2-1-cc0431b9484c@flipper.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,57 +84,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208222554.1468689-1-yosry@kernel.org> <20261208222554.1468689-2-yosry@kernel.org>
- <CAKEwX=N1dwxF9aF+DKHB1f33j_2HJ41L4oLve9fO=dOHMzCb0g@mail.gmail.com>
-In-Reply-To: <CAKEwX=N1dwxF9aF+DKHB1f33j_2HJ41L4oLve9fO=dOHMzCb0g@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 9 Dec 2026 07:12:09 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPQUwnhDoyy00nqMG_SN=zinYY2uy9i9fNXROS_GK7tYg@mail.gmail.com>
-X-Gm-Features: Aa3M54o0G7QrtRKWH1sG_GTtQ8VVW8YLRY8mRRPupE01c9a5-WndTMqa3-NY1UU
-Message-ID: <CAO9r8zPQUwnhDoyy00nqMG_SN=zinYY2uy9i9fNXROS_GK7tYg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] mm: zswap: Add folio_memcg_zswap_writeback_enabled()
-To: Nhat Pham <nphamcs@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Harry Yoo <harry@kernel.org>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-pca953x-level-reenable-v2-1-cc0431b9484c@flipper.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 9, 2026 at 6:23=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote:
->
-> On Wed, Dec 9, 2026 at 5:26=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wro=
-te:
-> >
-> > A couple of callers of memcg_zswap_writeback_enabled() hold the RCU rea=
-d
-> > lock only across the call just to pass in folio_memcg() safely, which
-> > leads to annoying to read error paths.
->
-> nit: annoying read error paths? :)
+On Wed, Dec 09, 2026 at 03:37:08PM +0400, Alexey Charkov wrote:
+> pca953x_save_context(), and pca953x_restore_context() when the register
+> sync fails, call disable_irq() with i2c_lock held. disable_irq() waits for
+> the interrupt thread, which takes i2c_lock to read the inputs, so an
+> interrupt that comes in between the two deadlocks suspend, or a resume
+> that fails to sync the registers.
+> 
+> Disable the interrupt outside i2c_lock instead. It still stays off for as
+> long as the regmap is cache-only, and should the thread run on the
+> restore error path before it is disabled, it only finds the inputs
+> unreadable.
 
-Oh no I meant that error paths are annoying to read :P
+Can you use disable_irq_nosync()?
 
->
-> >
-> > Add a folio_*() helper that takes in a folio and takes care of holding
-> > the RCU read lock.
-> >
-> > No functional change intended.
-> >
-> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
->
-> Reviewed-by: Nhat Pham <nphamcs@gmail.com>
->
-> [...]
->
-> >
-> > -       rcu_read_lock();
-> > -       if (!memcg_zswap_writeback_enabled(folio_memcg(folio))) {
-> > -               rcu_read_unlock();
->
-> Yikes did I write this? :P
+-- 
+With Best Regards,
+Andy Shevchenko
 
-I think the RCU read lock requirement came in recently as part of the
-LRU reparenting changes.
+
