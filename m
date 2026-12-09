@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.134.67.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825752;
-	b=vXPkJKtDJ7Ey93ifvyq5vNZuN1iea89UGs1R4A0Q0RYLiRBS0rxr2FSDPnVdbeP2M6DK
-	 o7sbPND/XvhXuzxypADjdeBSK64+TTttx2CBarO9s4M0XD0JYeUoamuuxNpKYl18K4hAO
-	 aWZKMK9PxisTkOfALipo1y3vT16m1VD2ua37dCEkrk8pKcttCulm9MIt/wQTfctCFIyFZ
-	 zeEwSJQEDhm2dnA4GbW98GDjhCAGn7wVUTEYQ5WLaIJtCk8YEbHYxsKFFqKWmSW8hd5sq
-	 WHQZjRmFAgVRO6yqmkd9jQXTFFEQ262TX+GCFgASu6j1F7/5GZFZIH6JVrS/XuxWpuw==
+	t=1796825759;
+	b=tpnw8kIPZ+d9j2ghD88RZ/oIf2SAHJ5nFv8M6MAH+3Io510eluZVdcGr+fYaUD6f/vjH
+	 +NKKAZa8V7eyIi+b6WYgwv3ROQHSZJBfbj9DkKXY6HnUWeoXt2TSFc0Ws3q+RZLXbGbmv
+	 EhX5u7fsCJunKXTghUgS+JnRAlpp1alVXvRYVQsEoq9gX7lXL2LDPcT2le8JUx/JRnpQj
+	 g/7AwaJOFJ7A0KQgA4IQ5XjV9nK6szGuFSmFdc5IAedOC4NBVmVbye24/e3fy8G3ofmCu
+	 Rq9QpWvVaWpDPT0jn9K1s3m071/0/wAJTOuJmGa8c7idDGUbM2Xl00WLOk/Rei3seng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825752;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wb12n7l6qbZYAPzqMatynFEpyM2fq24GfinECZG0FSE=;
-	b=hewbQKhLUksBGpl9KCAFxnNBafZIF8VDAgLhXs9aCufGCxiawwyGVZlT3vekuB4FusY6
-	 rMR6KORwTSkahThxcAUTVy090Z4SCS+b6SDrQ01cEx0giBfe0tzECB18vyYZtTIxcgBER
-	 0i2Vt/q2n7uIdWbZpxv4TVIzq4W1RaL1axS7UiBoWIxjTFj+jl12oHQYUQ/QUBJOicOoC
-	 Ud72OQT6c3iVCAa3R2aHDNIpKrK1r2nRyDfom5KvrTM3cMi0Ub6XXjBgKlaiqnu9o6XZ9
-	 802Ewh6hiH3r5iGSxltJLkKxo8wlDbky8W/pK18xVLy+0jeTbiKqdy2frqihZR3GXHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825759;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=/mPxtQjQ0gooHoypZkpu9FeyEww5cCx61gIOFAbwhps=;
+	b=NSPNo08VZsQNoLxZlG/FbwBHBG3U+tCMVszzwBfUr6lmMXBqJWh84OkPrOYo4k2E46Iq
+	 C1EHm642onVFNic8pXsKZ9Vmyn2/Uj41pyE1EZGFMMrdN+J0dfGERCE5+xYMOxkzj57JE
+	 9HNm0DfbwU6O5uoXF+PIxGryRtwBIIf8cE4FwetzOJ/l8fFebbZgP2IMtOcnB27h2uvwa
+	 jsLeDE5PwJTSMpjltS1vphLRSQ52yUacOjIT86Sd2Aufv7qBBPmz+U3Q8ouTxHLX0Y+W6
+	 6o+eR5yZszmLrXEIjww1qrpViIx/P97iVFDXO8FJ6gP5GHoMd70tbTHvA+aiN3zxBlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWjZB7gy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ntdv.me;
+	spf=pass smtp.mailfrom=ntdv.me;
+	dkim=pass header.d=ntdv.me header.i=@ntdv.me header.a=rsa-sha256 header.s=dkim header.b="AMG1A/By";
+	arc=none smtp.remote-ip=188.134.67.152
+Received: from mail.ntdv.me (mail.ntdv.me [188.134.67.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2565A606A31D;
-	Wed,  9 Dec 2026 14:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CFE606A33F;
+	Wed,  9 Dec 2026 14:15:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CFE606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ntdv.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ntdv.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWjZB7gy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DE8A61F0092B;
-	Wed,  9 Dec 2026 14:15:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825751;
-	bh=wb12n7l6qbZYAPzqMatynFEpyM2fq24GfinECZG0FSE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iWjZB7gyHi2Ax+F0f7ZHZxKpA7c6mtIWaYfoaryCtsEVuIJ6cUtsrAwT/YtkXS3z/
-	 kfKNXRWu4s71JGHVNPEl+xH7hF/CyeVVEffIKBrusTjPP4oBlU3tdAuyOQ/DyPwNda
-	 biTe2WIaNWJ3gQr/Zgbt1/xaAZ/l3oVoxfUe8Z4uWXHxhPrKGYJUP8Ojm2AFle9yat
-	 0IkDLZ6Thxg7OKrwOW7iVsZM6KHoY2nP9Ci1My/F/XXSvc0MYZZWlgBRuJR/cq7o2V
-	 IS36PexMw3bPGCktS+FTRyNiuKkDdFldL2eeVgjQeI+dfOs4NY93K5QpuX6Ji5s0Ev
-	 hD7pQGx+P87iA==
-Date: Wed, 9 Dec 2026 15:15:48 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Arnd Bergmann <arnd@arndb.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, James Clark <jjc@jclark.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Matthias Kaehlcke <mka@chromium.org>, Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
- platforms"
-Message-ID: <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
-References: <20261202103853.3885406-1-jjc@jclark.com>
- <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
- <axFXhmo9SIPVT_F0@arm.com>
- <20261209080241.628879-1-jjc@jclark.com>
- <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
+	dkim=pass (2048-bit key, unprotected) header.d=ntdv.me header.i=@ntdv.me header.a=rsa-sha256 header.s=dkim header.b=AMG1A/By
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A926F122710;
+	Wed, 09 Dec 2026 17:15:46 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ntdv.me; s=dkim;
+	t=1796825749; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=/mPxtQjQ0gooHoypZkpu9FeyEww5cCx61gIOFAbwhps=;
+	b=AMG1A/BykvewtpSE3HmZmYdmY3/+K/s3OOYEQ7ZUR0i9XAcTR/eaqJJVn21LNzU7t2y/4d
+	P9ESrVlsWaOwmy1bfricxJ3s8UyWYDBA9qHXTrRqLVAnS1idtkL2rT3lQp5o7djUVdVHM5
+	lDMBULxgLRLiahe7+xYPmOEdR5RgVsYB99JTLuJfqGxOI4JOZXkTxuE58s2wAV2+5UYh0U
+	gM7x3KsiRznx1nPCj2V0txPwnK8ocv8CvCEWX6KPXlIXicX97qsDaMgWxay7DfGLLwYfmD
+	iPvKPLQdEuOJnlL69iMh4/SfpRpHnTWG4jaSeRcbhn21aKAPShzXa17UaJCuqA==
+From: Roman Popov <ptrnt@ntdv.me>
+To: linux-sound@vger.kernel.org
+Cc: Roman Popov <ptrnt@ntdv.me>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH] ALSA: hda/realtek: Add quirk for HP ProBook 455 G8 mute LED
+Date: Wed,  9 Dec 2026 17:14:00 +0300
+Message-ID: <20261209141402.46797-1-ptrnt@ntdv.me>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,66 +62,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Dec 09, 2026 at 10:10:35AM +0100, Thorsten Leemhuis wrote:
-> On 12/9/26 09:02, James Clark wrote:
-> > On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
-> >> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
-> >> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
-> >> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
-> >> same problem with a 7.3 defconfig kernel.
-> > 
-> > That is true of defconfig, but not of kernels built without ARCH_QCOM
-> > and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
-> > BeagleY-AI, and a 7.4 one does not. For those kernels this is a
-> > regression in 7.4.
-> > 
-> > Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
-> > with the basic approach; 2/2 does what Johan suggested, dropping
-> > generic_subclass so that the driver's probe can defer before the
-> > device is configured; Sashiko found no issues; I have been running it
-> > for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
-> > not been reviewed by a USB developer, and USB is not my area of
-> > expertise.
-> > 
-> > Bartosz and Catalin would rather not revert, Arnd has not commented,
-> > and Greg offered, as a fallback, to take the onboard_usb_dev fix for
-> > -final. But nothing is queued yet, neither the revert nor the fix.
-> > Thorsten, could you help get a decision?
-> 
-> Please go with the revert at the start of the thread. This afaics is the
-> safest option at this point of the cycle. And I might be mistaken, but
-> I'm pretty sure that it is what Linus would prefer (among other from
-> what is quoted in [1]). And he will be unhappy with all of us if we do
-> not fix this for -rc7 given that we are way past the target time-frame
-> to fix regressions he mentioned on [1].
-> 
-> [1]
-> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-how-quickly-regressions-should-be-fixed
-> 
-> Direct links:
-> https://lore.kernel.org/all/CAHk-=wheQNiW_WtHGO7bKkT7Uib-p+ai2JP9M+z+FYcZ6CAxYA@mail.gmail.com/
-> https://lore.kernel.org/all/CAHk-%3Dwi86AosXs66-yi54%2BmpQjPu0upxB8ZAfG%2BLsMyJmcuMSA@mail.gmail.com/
-> 
-> And sure, the real problem is in another subsystem. But the developers
-> there didn't get around yet to review and merge the fix -- an applying
-> it now is likely more dangerous then this revert (or is there a bigger
-> risk?), which just brings us to the established base (which Linus
-> usually prefers afaics[2]).
-> 
-> [2]
-> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-back-and-forth
-> 
-> Ciao, Thorsten
-> 
-> > [1] https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/
+The F5/F8 mute-LED keycap indicators do not light up on this model
+(SSID 103c:8a91) because it is missing from the
+ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF quirk table, even though sibling
+ProBook/EliteBook models (G6 through G11) already use it.
 
-If a revert is what happens: can I ask whomever will take care of
-getting the actual fix upstream to Cc me on any discussions and
-preferably include a patch re-reverting the defconfig change in their
-series?
+Signed-off-by: Roman Popov <ptrnt@ntdv.me>
+---
+ sound/hda/codecs/realtek/alc269.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Bart
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 2c541c68f..db6c064f5 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7896,6 +7896,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8a76, "HP ProBook 440 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a77, "HP ProBook 450 G8 Notebook PC", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8a78, "HP Dev One", ALC285_FIXUP_HP_LIMIT_INT_MIC_BOOST),
++	SND_PCI_QUIRK(0x103c, 0x8a91, "HP ProBook 455 G8", ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF),
+ 	SND_PCI_QUIRK(0x103c, 0x8aa0, "HP ProBook 440 G9 (MB 8A9E)", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8aa3, "HP ProBook 450 G9 (MB 8AA1)", ALC236_FIXUP_HP_GPIO_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8aa8, "HP EliteBook 640 G9 (MB 8AA6)", ALC236_FIXUP_HP_GPIO_LED),
+-- 
+2.54.0
+
