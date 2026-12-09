@@ -1,107 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827973;
-	b=46cucfBdTjW2/GBALDubhW4m/+/GYG0SY37/heJxoxQwcJaKu5nZpMUfNm3TLbJKP+5F
-	 XCOOsZY/rP2IKztXIrV5UCfdf9wsV3LLJfJNABfINGNYLyxX+f5BvoIBYXQNecU+u/Bqg
-	 9qMHZCg3z6kPqleOi3dLP+r/J3FfFYuy+SNwpZAF3ZNcw4n2wZxUfpF3QYAo9mLY3WYmb
-	 HNIH4gmXPyzZenYknuO4s5FUVU0PNKmV3Y93aCts1V9iOrxd1x7OtvAMUguzIl7PBWXXi
-	 IKtrJOMq2WuXJiBI07MQPTrCuaHBE5ANs/gO2T9Ya626QAZjd5Z3DJM1FrE1NgNTlOw==
+	t=1796827977;
+	b=eztomeUo0aEYzEpPhk4hH71VV89VfFSKhpbHXuuSdOcMntKjpDMbOhYmJn6hBTAu3Os6
+	 Q5lNoyHIG4fOEKUzAk/8yj32Dtdn0r+DdyoY3HSO6a9nMEPvCkAngj7LvSBJkZZ3Z7hsb
+	 8AT0h1muIYelE21lgYVMymZJSe1fLmn5oga549IioDoeCisIIAaLDamzcscdrxQXpH7AU
+	 j6h42+VPaEatYaTcrxFxdPiYnQ8gCvYJXLEx5Gni1SwAsfj6pf/PMQzJi9U3GqQ3T6JPe
+	 a3E3S8uEx/awzuq5svruN7QCaMqLkf9FPGZL7xBSF3QOye2YqRI14Uz6wjiUHGRueFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827973;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=cjUoBpE6e23gZn1TqQtvuj9xdDgrn8lcMzfkxlFvb2o=;
-	b=cZD94yQEECHJEmgjOamze+n1Hml65mUnW44FJlICZqTkn3flvRoL6iaqq2LL2Z7lDy3E
-	 9yWsh6iB4WeGU6G7HiQJV9Ev2gj5yhCxJNhH3IEqtrHHvkTwwzgkwqhngzx35l58XWx7U
-	 A6WWS9RTazjReAeD2C05LJkBRGT68In/YOmYGfAe/rYtD/UOqdAmTtSjQiDRb9JK8nBNL
-	 F4J7uD+nT6qjH4yWSnH2cuqdWAcSK7FmRDQUUbf6x4sorBmdVQXRYwHSvW4IgUGsl40+6
-	 VydTCS6qXCVqVNaOFm1TgdLu/PYmMxA5024yzYUOb0pUZoPqXqor2/CI0gSEmHt9Qvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827977;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+	b=ASK3BqhsjRcnOCtQub7MpOOPcKRGp6uVydOe6DfVCRr9g1/xFgdBUYM7LYPfdL740A25
+	 TZgUVtKtyF9H7rNxQ0IuhUfpqxCfKCmXs8R+Fsjq66HeCecdZkHOmM0jDxyVRfuDWO8wU
+	 IaahoNJAWYWWrY0EJYSnVTOZExkHKE2kJyQ3eW8cTKjDRo+M4lLEn0WDbFZMswxEQvhxV
+	 tWzlIvs+5uk1EQ13uCE/bdarz0r1dyshuFYK3ejMxHRQdwaY6fmzrMq2xLD/TcaDIH+n7
+	 5mFOXeCYTZR9M5mqKd7Y38PzWBdYajxaKUMJylT70tAgZzlnw1arJhZ29cCwojjoDzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YldyfjLB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VAnEZIuO;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=WDirho09;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=B8K2cLEp;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="T0M6/rjB";
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDBC606A680;
-	Wed,  9 Dec 2026 14:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDBC606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBBE5606A680
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBBE5606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=YldyfjLB;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=VAnEZIuO;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=WDirho09;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=B8K2cLEp
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id DAECA1F8AE;
-	Wed,  9 Dec 2026 14:52:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796827971; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cjUoBpE6e23gZn1TqQtvuj9xdDgrn8lcMzfkxlFvb2o=;
-	b=YldyfjLBk31kxw5B4fCcv4qONLLCiRjpwXVUmzyYBSg+rNBl0pM4iQfVLLpsyf0uIAPnWm
-	HjKDd1u0+mp+5hAaOjof7JqPsnknYqZ9JyzZT1A8BWOgqva7hgW3oesspRogttR5Sj46iB
-	QJ5opYDIEvSo3niTILfcqsJ57ks/yr8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796827971;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cjUoBpE6e23gZn1TqQtvuj9xdDgrn8lcMzfkxlFvb2o=;
-	b=VAnEZIuOKmHyngtrp9lMhxQXt/TT1bYsRVlkiIvUjTaTvYFBD6MJ3ya5IBIDSOkAS76eIm
-	ZLDkMVeoiFS56UDg==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796827970; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cjUoBpE6e23gZn1TqQtvuj9xdDgrn8lcMzfkxlFvb2o=;
-	b=WDirho09acQ5qjNVF0t7DlU5dhg/3k6MGWh6vlBaCyhq6deq5t6jx8zOxMhkv5A83Wv4C4
-	s/9AbNzVykkcDciDzX4u+oJ8DG0a9F7m7rzvRyaxmHLO51Y+ts++z6LxperrMbiddAVtK7
-	hyE4syfiKIs/uPCDFv5c3xFii3ANkNY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796827970;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cjUoBpE6e23gZn1TqQtvuj9xdDgrn8lcMzfkxlFvb2o=;
-	b=B8K2cLEpdSe5dkl8fHJRcieQ5eqU6w00tb9SyVMWUcYmo0D+XeW7x5KGoViSELtjsGEjbJ
-	ZVbyJCrsZIzjvzAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 8D47D134AB;
-	Wed,  9 Dec 2026 14:52:50 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id eNdAGUJrGWs1WgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 14:52:50 +0000
-Date: Wed, 09 Dec 2026 15:52:50 +0100
-Message-ID: <87mrqea4l9.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Manuel Ebner <manuelebnerli@mailbox.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usb-audio: remove needless comparison
-In-Reply-To: <20261208173416.2310023-2-manuelebnerli@mailbox.org>
-References: <20261208173416.2310023-2-manuelebnerli@mailbox.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T0M6/rjB
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04e3bf46dso9041185ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:52:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796827976; x=1797432776; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+        b=T0M6/rjBkNe2+eYq/x7HE4uoYp1phRk6JoyrOUzoRytNiwmYeGDA3M30YvYwt4V4kb
+         CKXxiHcAZsrO/+Xd7XrQl/yUbtO50Zkjh58BkcLnCfh2MWVSr5n2e7P3mdG8JT28Oq/o
+         5AWJLSeE86K1P71XgurIOrzRQnbSsu9FrtLyJ1jQDlilAfqZKOLjWmEqlfdtBtf4gDHt
+         8daUjmw1Zryw9+56d0t9xu6eIA2lD5shrj+coFLacP/ki2YkL46qCrhV+IjeftII/AKZ
+         M0E8EFzZ9BxRbodHOyss5jMpqG/0NuF1tJwxsq65TMK+oR2ZpSx5tg+jmcEmVDFp3Tni
+         QadQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827976; x=1797432776;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1/8IcCK+HHGHvUgjlsiDBDPfh7EzeIpQE32wpP7c884=;
+        b=f22rQDUef/fKEVfSZlKPLsaqQDsXkh1naWARxPVD9SSoj31AmBZa5RyJXMWXUZIAj1
+         Tm8US149dI8JI/stM/wjjn+1y3Bf0jnvWgYlYGwGaCrkSAwt6ueuA5RGqrA90CMG6zgG
+         oY30BM3j1KeJKi4sSN0+03Mtgn7e3hkSo+kRr2fP1wrdLA8xSfea2t/2/3VP4c66nOz7
+         PTVdp86EECYGAuHfsI3JgWLI27yqxiDn3k/ALVFfycDecVoZd1cB3jlKG7kKLYxNYE5a
+         slDr5lSD2MkDz5ZnlRe9ibPu8Go1rcvVABd8NzCUBkCOhKShzaBEeYi5FSWTXj3P4GKb
+         8UBg==
+X-Forwarded-Encrypted: i=1; AL+hErEGZp/ME4mmXPm2St3x/yuPyHY6tioxEcw5LfOQ36ek7gi0+NUNTLYN8mda4jiW8cspTump7nPduMLNUpE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYENj4UwiCnYbqCxTJDjsPuX/7m0I/coG95dxvf4wasEY1m6DG
+	YDdeh06xgpY+wMQKXLx7c1woNeJ/HiBcriEPf3RiCmceTJY7xXQcxjmB
+X-Gm-Gg: AZFdTZcErkvkwxlgLhY0KwcAp0ZH7Nj3XOZUtOXLjkRuSkVb3feInZrjRn+ICHBhdyr
+	NQJbcHHu/8zBhnX5QmD0eXij26VXXnnh908p7JGHHcyU080fyLStYKiG3ZsrbtHh2ov6r6GouxR
+	JneECnSYVMdvVrqx8XhoEk29ypkp8ePsjQ8SfiUmyfOy53QGqYyNhKqTzgLVRJQDo1LLfw6S9B5
+	vm2A+xeiPlYqTddcH/DHxfOGLEWnqOzSW/pr5fO0TZHX1WsKIXGv49n6A5KH/yyHpyLk4Lxkh+b
+	CQDxQLIN1jmJD90oovPVkc6V6159TdDjUq13lL+dBdIhpymSP1uSp39cmU/z5tKoTYap0ORdgoz
+	cltZX5hS9pCY1CA6CkEHhKG1nloVlKs+d82nKBo8t4WSlwNm5gaQ63Ori0NclXanVvb0xzZQWnj
+	da6QNkJ70xWTTxgJ9r4xrcqzMIgKZhrGBN19AJCHJRXYUQgIrsXvwwSfsUXOdnO/+tR+GZliTmE
+	rykWAvoqwLtKjgTZ1+zVdNxCpNfzwF+pVspAmiOIo010s9iTi6IkvWfGsMhjyGz92NXZV2dvUUK
+	D8DE4BBqPh04tLSQXipirgh1fTU3
+X-Received: by 2002:a17:902:d511:b0:2f0:2361:6da6 with SMTP id d9443c01a7336-2f42c41b49amr33366615ad.26.1796827975559;
+        Wed, 09 Dec 2026 06:52:55 -0800 (PST)
+Received: from dbg-srv ([111.194.74.218])
+        by smtp.googlemail.com with ESMTPSA id d9443c01a7336-2f42c3f6b08sm18220715ad.64.2026.12.09.06.52.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:52:55 -0800 (PST)
+From: Jia Jia <physicalmtea@gmail.com>
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	virtualization@lists.linux.dev
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Bobby Eshleman <bobbyeshleman@gmail.com>,
+	kvm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jia Jia <physicalmtea@gmail.com>
+Subject: [PATCH net-next v8 0/3] vsock/virtio: reduce RX per-packet socket overhead
+Date: Wed,  9 Dec 2026 14:52:46 +0000
+Message-ID: <20261209145249.143330-1-physicalmtea@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,65 +107,138 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 18:34:16 +0100,
-Manuel Ebner wrote:
-> 
-> Reported by coccicheck.
+This series reduces per-packet socket overhead in the virtio-vsock RX
+worker.
 
-This alone isn't a good reason to change the code.
+Patch 1 separates socket lookup from processing under the socket lock.
 
-Such a cleanup can be done, but in general, only if it really gives
-*significant* benefit.  In this case, I don't see much.
+Patch 2 factors out connected socket matching for reuse by the batching
+path.
+
+Patch 3 retains one socket lookup reference and socket lock across a
+bounded run of established STREAM/RW packets for the same socket.
+
+Performance:
+
+The measurements below cover both patches in v7. Throughput uses vsock_perf
+as the host sender and a custom single-threaded blocking receiver in the
+Guest, with the receiver on CPU0 and the virtio-vsock IRQ/RX worker on
+CPU1. Each row has 16 accepted, balanced AB/BA pairs and a fresh Guest per
+state. The fixed-syscall campaign was collected separately; each table
+compares paired baseline and series runs from its own campaign. The host
+uses vhost-vsock.
+
+Accepted runs also passed byte-integrity, CPU-affinity/migration,
+IRQ-activity, host/Guest steal, I/O-wait and swap, sentinel,
+kernel-diagnostic, and applicable perf-validity checks.
+
+End-to-end RX throughput
+(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
+
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
+  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
+  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
+  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
+  4K           3.9497      7.5715  +91.70% [+86.36%, +97.19%]
+  8K           4.8355      8.0738  +66.97% [+62.71%, +71.33%]
+  16K          5.4708      8.0804  +47.70% [+44.61%, +50.86%]
+  64K          5.8880      8.2147  +39.52% [+35.87%, +43.26%]
+
+Fixed-syscall stress test
+(receiver recv() size = sender write size; Gbit/s):
+
+  payload  baseline RX  series RX  throughput change (95% CI)
+           (Gbit/s)     (Gbit/s)
+  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
+       recv() calls (baseline/series): 1048577/1048577
+  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
+       recv() calls (baseline/series): 1048577/1048577
+  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
+       recv() calls (baseline/series): 1048577/1048577
+  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
+       recv() calls (baseline/series): 1048577/1048577
+  4K           3.0190      6.3147  +109.16% [+99.17%, +119.66%]
+       recv() calls (baseline/series): 537756/525298
+  8K           4.0434      7.3899  +82.76% [+75.28%, +90.56%]
+       recv() calls (baseline/series): 276505/263947
+  16K          4.9556      8.2543  +66.56% [+61.89%, +71.38%]
+       recv() calls (baseline/series): 147233/132504
+  64K          5.8581      8.2548  +40.91% [+36.91%, +45.03%]
+       recv() calls (baseline/series): 50990/33103
+
+Request-response latency
+(ping-pong RTT, 10,000 requests per state):
+
+  payload  baseline mean RTT  series mean RTT  change (95% CI)
+           (us)               (us)
+  64B               121.067           120.977  -0.07% [-2.45%, +2.36%]
+  256B              120.733           120.809  +0.06% [-1.69%, +1.85%]
+  4K                123.161           121.525  -1.33% [-2.87%, +0.24%]
+
+---
+Compared with v5, the performance suite was rerun with stricter validity
+gates, including host/Guest scheduling, steal, I/O-wait and swap
+monitoring, plus QEMU affinity and migration checks. Runs affected by these
+sources of noise were rejected, so the current results better isolate the
+RX batching improvement.
+
+v8:
+  - keep patch 1 unchanged, including Stefano's Reviewed-by
+  - extract vsock_connected_match() in a separate preparation patch, as
+    suggested by Bobby
+  - use plain socket and packet-count variables and inline the batch
+    helpers, following Bobby's draft; move STREAM/RW selection and the
+    64-packet limit into the guest RX worker
+  - retain the post-processing state check and validation result handling;
+    keep packet counting in the guest RX worker
+  - rerun I/O throughput and vsock_test on v8; no functional or throughput
+    regression observed
+v7:
+  - remove the redundant buf_used + len batch eligibility check and the
+    now-unused len arguments
+  - drop the 64K byte cap and virtio_transport_rx_batch_can_add();
+    the packet count advances by one per packet, so the post-processing
+    check ends the batch at 64
+  - remove the sk_prot and psock eligibility checks left over from the
+    notification-deferral patches, along with the associated single-packet
+    fallback branch
+  - restore the original trace_virtio_transport_recv_pkt() signature now
+    that the batching path adds only one call site
+  - rerun 4K, 8K, 16K and 64K throughput tests after dropping the byte cap;
+    end-to-end RX exceeded the v6 byte-capped results at every size, while
+    fixed-syscall RX exceeded them at 8K-64K and was 0.34% lower at 4K
+v6: https://lore.kernel.org/netdev/20261127062700.29387-1-physicalmtea@gmail.com/
+  - keep patch 1 unchanged apart from Stefano's blank-line nit, and add his
+    Reviewed-by tag
+  - drop the metadata-budget helper and the rx_buf_full() batch boundary
+  - apply Bobby's receive tracepoint refactor in the batching patch
+  - remove the locked helper's batch-specific parameters; return packet
+    validation status and keep the continuation check in the batch caller
+  - keep sockmap eligibility checks at packet boundaries without taking
+    sk_callback_lock
+  - move notification coalescing and deferral to a separate follow-up
+    series
+  - update the performance measurements and add fixed-syscall stress results
+v5: https://lore.kernel.org/netdev/20261103041134.33310-1-physicalmtea@gmail.com/
+
+Jia Jia (3):
+  vsock/virtio: split socket lookup from locked RX processing
+  vsock: factor out connected socket matching
+  vsock/virtio: amortize RX socket locking for stream packets
+
+ include/linux/virtio_vsock.h            |   8 +
+ include/net/af_vsock.h                  |  10 ++
+ net/vmw_vsock/af_vsock.c                |   9 +-
+ net/vmw_vsock/virtio_transport.c        |  40 +++++-
+ net/vmw_vsock/virtio_transport_common.c | 207 ++++++++++++++++++------
+ 5 files changed, 213 insertions(+), 61 deletions(-)
 
 
-thanks,
-
-Takashi
-
-> 
-> Signed-off-by: Manuel Ebner <manuelebnerli@mailbox.org>
-> ---
->  sound/usb/pcm.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-> index 4d35c3e421..a01ea5575f 100644
-> --- a/sound/usb/pcm.c
-> +++ b/sound/usb/pcm.c
-> @@ -883,7 +883,7 @@ static int hw_rule_rate(struct snd_pcm_hw_params *params,
->  		}
->  
->  		r = snd_usb_endpoint_get_clock_rate(chip, fp->clock);
-> -		if (r > 0) {
-> +		if (r) {
->  			if (!snd_interval_test(it, r))
->  				continue;
->  			rmin = min(rmin, r);
-> -- 
-> 2.56.0
-> 
+base-commit: 8df0638138d3e0344fd1fb36cf2d1ca1cf5028f0
+-- 
+2.53.0
