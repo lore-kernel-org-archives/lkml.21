@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841185;
-	b=B9CxFcT6vBgkT1vOv4sOZ3RKBJoFBdaCVOZsFKQZidUAnTl34K1lgppHV7dj/NhKUtll
-	 Yl6LAGquDOku20Vzz+2rROw1CTfV3lQjKH1E97/U4kzktzYBCm0mEdoq84ITnywd34xLn
-	 5Iu0WaktTOlWWiryLhFEEIUUuukJJJzXYk9SQYkXdlZiatT9peRDWaiKcL/wflANX5lTJ
-	 0PrpU2Jlnusz/i4FMLFLXF3Vb15s6RNp04fQrGG1hml47VjesKraGIglUYeFx4SULu3YX
-	 a00pHRsRSZAh4ClTqaYIF0F0/AwNENd8LQIqMWD37VVYM8O985sh0iT9EBSL5xEu0pQ==
+	t=1796841190;
+	b=N29DX3tVi0b0P/Z/lVhx/bmRj6HTtD5Lcqjytu/40em9qui2DZ9+aXyT+9fsXtEjFIf6
+	 6NlNcemPrpvdBrDJ5gPRonmhx9eO3hrdAksXDaKN3r8YgSNMcKyTFhy/pMavxZIJUcOeQ
+	 qe/wLq7zihd5YeNXb4Go+X31AlUV942F4NtzW1z9yj0pnEjuKWW7tK3RY9ewyvAJbucPH
+	 9PIKmN42sv9eHhE4SdXpT+orFiRxWyvlM0lPnD/wjUr/8UlPg5AiGDqGyYcPIiRuqLAgN
+	 tAROhUvWaOgvSW+U7gNsAIiNszRzva+brQPJY7WsIVwtQt69rC0FG05q06sMj2X1hMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
-	b=c5h/x5rJmd3ESuW+6q+m4jmpE/0Dkpf/0EjTudKCCyI/ef/mOH/Jt10RNg7sgDs2c03F
-	 g65xeQrl9BMVQH4Pbp6Rwikh/wlksX6FQtkNer58Jo0qbWC3DdDnlAn5VbtSnM/q4of5Z
-	 YtyAvPnuZ7aWmKqUJknplJan8LDCFx9nK0xbXzyM+vPbVrQdzIwx5fVCgTevbsJrDlwNT
-	 ypI0+ev+5xIWPed0F2ozAnsAxH00AyL5hFHvG93ZflW3ffyRv9eqv49qarZ78DqGVY0EA
-	 GMnJsJnsxfvReV4ytyaRQ+PA9zoV55+jePMca1gI0mEGaK4hsRhNKzybpGZajeffB2Q==
+	bh=9xglPSrSjYacw+gFEF6Aeh7/kAQvii8B/1cgQUAS/0U=;
+	b=M8Vck580yT4Cfb4jk1gXvMi0MYtDSYhTdtXIv0aIp980glYmVK2XFZ/YH4MELneQ4VzR
+	 RjFz2geFY3YhMJoiSQJO35yog4lBlRwoGv23Zc2AdM+x/ZRUBWRxid15wOMEWv9+5CHMl
+	 juc2wU+BS0Fqlepg8rdAKmveBhhO1zGRRLE81d2JQhhaQrLoKmcYqHMVCaa9j+hWusNys
+	 v3zcl2nex7J4DEVxf9q8ZaK3X+VLJE6e6StfkmRWsbmwdAAcMPkhpf9Ke9QBD4Qdu3bW4
+	 o5gdZaPMTRDohM9dK2aUD67sU03N3aGEvJxcDRxMRSXw/cSrQGvTCsSMDXKQNzFasKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=loVKrNq3;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kmvWtbZI;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6C0606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D6C0606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5418D60A380E
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:33:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5418D60A380E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=loVKrNq3
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4cc89e86e4dso1615781b6e.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:33:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kmvWtbZI
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4cf8e45c10fso1380664fac.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:33:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841183; x=1797445983; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796841189; x=1797445989; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
-        b=loVKrNq3NJQJYgSJ7RPHGHdQqaXKk/E7UHV1RU7iFVaSKn1gP058HysYSSPrSTPN0C
-         fI7fOseWoXCYHgBQhsbak1iOFX2rzj2HpGdll/xQIjkRufhnu63BchEeraPZDn7JRlLd
-         4EPMqnXOdZg3HeYAQQapcBrK7EBeZ9FF9z0WhzWrqlbK8YoJx+6g56EvC3wJa1J0Mpl4
-         4xazleYsuk/enCjfPrDb+C8OJXS76wMn/HIYyRS5j2rosVG6KaNpjC9RvOS8Cy3ytQRc
-         XCwlxCbLcK8SEdbhAE4lAwOzR/KRd5Li9/JriOmJIuRiqPp3efvFL4tkUQsI/9ANsinf
-         pjbA==
+        bh=9xglPSrSjYacw+gFEF6Aeh7/kAQvii8B/1cgQUAS/0U=;
+        b=kmvWtbZIr7dJD0FpHtQbzcoeK0UKIZOxVUxmUgE+9FsFVP5FzdQQmqP6vK2OTvi/Dw
+         YiJj0qDdYQu117BANTLeIMW9a0CMTjEleldE6mFPlY9sjDk36xiHyFSCNoTb1YmgAFAy
+         JqllSHTS2eEDVvSvtkjpMH7WtdHuOMrSj6zuOM++PqM1tKSdbOykGSTFRhiJEPnqE3IS
+         TJgSmuzTUR4R2xQhyhbog5D7Xf9Cg+SdaIbSMX71CAwiAgZ8rHFouEJohhqZVPDHROGz
+         f8Rv8KaqzPCKhNskMfGfBE8PHWV+LCKW7C/lyPQ+bGPIWxNlbF0h2+bS8RW92bVpGuwG
+         FHpg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841183; x=1797445983;
+        d=1e100.net; s=20260707; t=1796841189; x=1797445989;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QaVQAm/GrgXlBQPdAT0/W2++t67PJ1VA1aPGpmWeKhA=;
-        b=qqXdSB1nW1Ofm76Jpf8grIbePfp8dAykgcAseAXuheYfBNny4VGhXIAnUVZGi98Xw2
-         pNlsWlvxUupdNiZjd1+ok2e3EDul4uLbKfBG5PM3OmrtoLxHh2/kE/eQoXI7WNLC+NGb
-         gtQoKe33N1MDlGcIGigOaYUsl6YpdaIxCFczXiZbMs1mwjxVUIVn7vKsibaSZPCmFPsR
-         vX790RFrPpeEYFqpP4fd9mCm5kGgGg2W5eHNFuV5aUO64xIOkOaigVQqsdoR80dtXZoo
-         yLEEiMYZGREgm/Buoja+FFN2bpMzcfCx2fX2KQQ0VWlSFQg/hTYQk+HM3jdwQjEgy3s+
-         KCKQ==
-X-Forwarded-Encrypted: i=1; AL+hErGORZcEThubd+vPDO4LGwBQU5W6VyUTJhD0YdzFyH+Dmxs5+pmO0z3k9ogzzhOWCtPSbW73/ds8ATZzwxk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs7YkstwtFI7hmUSnkx9W0t3+nv7NFtM5Tg5OaxuB9xl6XfoKx
-	hk35aaNEDahkhVivQivGwYBUp2C3Aih8oB9DxdHtaJIWm13nn9jn4ZdYwQ63xJyVbqpszKkVhed
-	Zmg9taAmJeQ==
-X-Received: from ilbdx13-n2.prod.google.com ([2002:a05:6e02:420d:20b0:522:f1fe:e456])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:191e:b0:572:82c4:55b5
- with SMTP id 5614622812f47-57f93e8ce86mr3021889b6e.33.1796841182875; Wed, 09
- Dec 2026 10:33:02 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:22 -0800
+        bh=9xglPSrSjYacw+gFEF6Aeh7/kAQvii8B/1cgQUAS/0U=;
+        b=lE5n8o82Ld8zReQVeNednBZ7CUg2t9zIDOWIyrPnH9o8l6Wb9/CYrx+uYokV/sa4ka
+         xOYnRmH9vJgMBIv1XhFAFs2PHgzUzkRKS5HBjIgqHGVlrj46UDcV3+0v6isufG3raegG
+         mWAcXbyY537gvxqr6Nv/g3qoc/kBOYv3Y4xtrX+573FBtlVJTLurGHyjOMH3zJ/+IcbQ
+         brWMA7Vd7mMeUfgTUL5kFNXBopHk0Rpo8cCFxu7twEsH1C+RjkJ3TPctumKW2iW8gkNL
+         2yASP04Bn0YQ6JEymmDjYwqkEVPrBRZM1aRuU3vgQ2kO/Oo6UvfUlzil2kitO1xaxio/
+         qQmg==
+X-Forwarded-Encrypted: i=1; AL+hErGBRrzgEVKfXc2io28vuWRgFe+2btDRpnV08YgW/uyJSB9yDxd0AS6ilKlVnlkhqtMBVQ4jWnTnk2RPmIo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8edkzl1JAUDal0x2EjPiarTXNLW7H9KgH6XLYSkfL+k9b4Hmwp
+	2b4nTD2B/LjMo76p51uJqMUX1b6VgHhvnsFkxANm6wuKR5+W1IkdMR1eB81ZVtBgWDGTbIpUUiy
+	FaAqUz6jvOQ==
+X-Received: from jabjz12.prod.google.com ([2002:a05:6638:a38c:b0:624:50b2:7d52])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f48:b0:564:4d77:7051
+ with SMTP id 5614622812f47-57f93e72b18mr2996452b6e.26.1796841189155; Wed, 09
+ Dec 2026 10:33:09 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:27 -0800
 In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-4-bgardon@google.com>
-Subject: [PATCH bpf-next v5 03/13] bpf: add is_kfunc_allowed() hook to struct bpf_verifier_ops
+Message-ID: <20261209183232.2129429-9-bgardon@google.com>
+Subject: [PATCH bpf-next v5 08/13] bpf, cgroup: add kernel-internal cgroup
+ struct_ops attach helper
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -100,81 +101,245 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add an optional is_kfunc_allowed() callback to struct bpf_verifier_ops
-and invoke it from bpf_fetch_kfunc_arg_meta() after standard BTF kfunc
-checks pass.
+Extract __cgroup_bpf_struct_ops_attach() from
+cgroup_bpf_struct_ops_attach() and expose a kernel-internal helper
+cgroup_bpf_struct_ops_attach_cgroup() (in the BPF_INTERNAL symbol
+namespace) that attaches a cgroup struct_ops map directly to a struct
+cgroup * without requiring a userspace cgroupfs file descriptor.
 
-For sleepable programs, mark dual-mode sleepable kfuncs
-(bpf_dynptr_from_file, bpf_arena_alloc_pages, bpf_arena_free_pages)
-with KF_SLEEPABLE in the flags passed to the callback so verifier ops
-implementations restricting sleepable kfuncs cannot be bypassed by
-dual-mode kfuncs.
-
-This lets struct_ops program types with restrictive locking contexts
-(such as bpf_oom_ops running under oom_lock with page faults disabled)
-enforce an explicit sleepable kfunc allowlist.
+This allows built-in / preloaded BPF struct_ops policies (such as a
+built-in BPF OOM policy) to attach to the root cgroup before userspace
+mounts cgroupfs, without overloading target_fd == 0 in UAPI.
 
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
- include/linux/bpf.h   |  3 +++
- kernel/bpf/verifier.c | 23 +++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
+v4 -> v5:
+- New patch extracting cgroup_bpf_struct_ops_attach_cgroup() for
+  built-in/preloaded cgroup struct_ops attachment without overloading
+  target_fd == 0 in UAPI.
+---
+ include/linux/bpf-cgroup.h |   9 +++
+ kernel/bpf/cgroup.c        | 147 +++++++++++++++++++++++++------------
+ 2 files changed, 109 insertions(+), 47 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index b0efd2d4b3ea..496cdf356c53 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -1255,6 +1255,9 @@ struct bpf_verifier_ops {
- 	int (*btf_struct_access)(struct bpf_verifier_log *log,
- 				 const struct bpf_reg_state *reg,
- 				 int off, int size);
-+	bool (*is_kfunc_allowed)(const struct bpf_prog *prog,
-+				 const struct btf *btf, u32 kfunc_id,
-+				 u32 kfunc_flags);
+diff --git a/include/linux/bpf-cgroup.h b/include/linux/bpf-cgroup.h
+index 13a74791be46..71aeaf27b07f 100644
+--- a/include/linux/bpf-cgroup.h
++++ b/include/linux/bpf-cgroup.h
+@@ -135,6 +135,9 @@ static inline bool cgroup_bpf_is_struct_ops_atype(enum cgroup_bpf_attach_type at
+ }
+ void cgroup_bpf_struct_ops_register(int atype, u32 type_id, void *cfi_stubs, bool mult_trace);
+ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr);
++struct bpf_link *cgroup_bpf_struct_ops_attach_cgroup(struct bpf_map *map,
++						     struct cgroup *cgrp,
++						     u32 flags);
+ 
+ void __init cgroup_bpf_lifetime_notifier_init(void);
+ 
+@@ -515,6 +518,12 @@ static inline int cgroup_bpf_struct_ops_attach(struct bpf_map *map,
+ {
+ 	return -EOPNOTSUPP;
+ }
++static inline struct bpf_link *
++cgroup_bpf_struct_ops_attach_cgroup(struct bpf_map *map, struct cgroup *cgrp,
++				    u32 flags)
++{
++	return ERR_PTR(-EOPNOTSUPP);
++}
+ 
+ #define cgroup_bpf_enabled(atype) (0)
+ #define BPF_CGROUP_RUN_SA_PROG_LOCK(sk, uaddr, uaddrlen, atype, t_ctx) ({ 0; })
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index dba22e99197d..48e21e2cabe0 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -3230,48 +3230,18 @@ static const struct bpf_link_ops cgroup_struct_ops_link_ops = {
+ 	.poll = cgroup_struct_ops_link_poll,
  };
  
- struct bpf_prog_offload_ops {
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 6e7c5a7b2018..7632f017573f 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -15929,6 +15929,16 @@ static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
- 	}
- }
+-int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr)
++static int __cgroup_bpf_struct_ops_attach(struct bpf_map *map,
++					  struct cgroup *cgrp, u32 flags,
++					  u32 relative_fd,
++					  u64 expected_revision,
++					  struct bpf_cgroup_link *link)
+ {
+-	u32 flags = attr->link_create.flags;
+ 	u32 pl_flags = (flags & BPF_F_PREORDER) | BPF_F_ALLOW_MULTI;
+ 	enum cgroup_bpf_attach_type atype;
+-	struct bpf_link_primer link_primer;
+-	struct bpf_cgroup_link *link;
+ 	struct bpf_prog_list *pl = NULL;
+ 	struct hlist_head *progs;
+-	struct cgroup *cgrp;
+ 	int err;
  
-+static bool is_kfunc_dual_mode_sleepable(const struct btf *btf, u32 kfunc_id)
-+{
-+	if (btf_is_module(btf))
-+		return false;
-+
-+	return kfunc_id == special_kfunc_list[KF_bpf_dynptr_from_file] ||
-+	       kfunc_id == special_kfunc_list[KF_bpf_arena_alloc_pages] ||
-+	       kfunc_id == special_kfunc_list[KF_bpf_arena_free_pages];
+-	if (flags & ~BPF_F_LINK_ATTACH_MASK)
+-		return -EINVAL;
+-
+-	/*
+-	 * Attaching struct_ops to cgroup is through link only. All relative
+-	 * position must be corresponding to a link id or fd.
+-	 */
+-	if (attr->link_create.cgroup.relative_fd && !(flags & BPF_F_LINK))
+-		return -EINVAL;
+-
+-	link = kzalloc_obj(*link, GFP_USER);
+-	if (!link)
+-		return -ENOMEM;
+-
+-	bpf_link_init(&link->link, BPF_LINK_TYPE_STRUCT_OPS,
+-		      &cgroup_struct_ops_link_ops, NULL,
+-		      attr->link_create.attach_type);
+-
+-	err = bpf_link_prime(&link->link, &link_primer);
+-	if (err) {
+-		kfree(link);
+-		return err;
+-	}
+-
+-	cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
+-	if (IS_ERR(cgrp)) {
+-		err = PTR_ERR(cgrp);
+-		goto cleanup;
+-	}
+-
+ 	bpf_map_inc(map);
+ 	link->map = map;
+ 	link->cgroup = cgrp;
+@@ -3288,8 +3258,7 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr
+ 		goto unlock;
+ 	}
+ 
+-	if (attr->link_create.cgroup.expected_revision &&
+-	    attr->link_create.cgroup.expected_revision != cgrp->bpf.revisions[atype]) {
++	if (expected_revision && expected_revision != cgrp->bpf.revisions[atype]) {
+ 		err = -ESTALE;
+ 		goto unlock;
+ 	}
+@@ -3311,7 +3280,7 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr
+ 
+ 	err = insert_pl_to_hlist(pl, progs, NULL, link,
+ 				 flags | BPF_F_ALLOW_MULTI,
+-				 attr->link_create.cgroup.relative_fd, NULL);
++				 relative_fd, NULL);
+ 	if (err)
+ 		goto unlock;
+ 
+@@ -3325,20 +3294,104 @@ int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr
+ 	static_branch_inc(&cgroup_bpf_enabled_key[atype]);
+ 
+ 	cgroup_bpf_unlock_hierarchy();
+-
+-	return bpf_link_settle(&link_primer);
++	return 0;
+ 
+ unlock:
+ 	cgroup_bpf_unlock_hierarchy();
+-
+-cleanup:
+ 	kfree(pl);
+-	if (link->cgroup) {
+-		cgroup_put(link->cgroup);
+-		link->cgroup = NULL;
+-		bpf_map_put(link->map);
+-		link->map = NULL;
++	cgroup_put(link->cgroup);
++	link->cgroup = NULL;
++	bpf_map_put(link->map);
++	link->map = NULL;
++	return err;
 +}
 +
- int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
- 			     s32 func_id,
- 			     s16 offset,
-@@ -15951,6 +15961,19 @@ int bpf_fetch_kfunc_arg_meta(struct bpf_verifier_env *env,
- 	if (!kfunc.flags || !btf_kfunc_is_allowed(kfunc.btf, kfunc.id, env->prog))
- 		return -EACCES;
- 
-+	if (env->ops->is_kfunc_allowed) {
-+		u32 flags = *kfunc.flags;
++struct bpf_link *cgroup_bpf_struct_ops_attach_cgroup(struct bpf_map *map,
++						     struct cgroup *cgrp,
++						     u32 flags)
++{
++	struct bpf_cgroup_link *link;
++	int err;
 +
-+		if ((env->prog->sleepable ||
-+		     (env->cur_state && in_sleepable(env))) &&
-+		    is_kfunc_dual_mode_sleepable(kfunc.btf, kfunc.id))
-+			flags |= KF_SLEEPABLE;
++	/* Relative-order flags require a relative_fd, which this helper omits. */
++	if (flags & ~BPF_F_PREORDER)
++		return ERR_PTR(-EINVAL);
 +
-+		if (!env->ops->is_kfunc_allowed(env->prog, kfunc.btf, kfunc.id,
-+						flags))
-+			return -EACCES;
++	/*
++	 * Unlike cgroup_bpf_struct_ops_attach() (which is only reached after
++	 * bpf_struct_ops_link_create() validates the map), kernel callers
++	 * invoke this helper directly.
++	 */
++	if (map->map_type != BPF_MAP_TYPE_STRUCT_OPS ||
++	    !bpf_struct_ops_map_cgroup_atype(map))
++		return ERR_PTR(-EINVAL);
++
++	link = kzalloc_obj(*link, GFP_KERNEL);
++	if (!link)
++		return ERR_PTR(-ENOMEM);
++
++	bpf_link_init(&link->link, BPF_LINK_TYPE_STRUCT_OPS,
++		      &cgroup_struct_ops_link_ops, NULL, BPF_STRUCT_OPS);
++
++	cgroup_get(cgrp);
++	err = __cgroup_bpf_struct_ops_attach(map, cgrp, flags, 0, 0, link);
++	if (err) {
++		kfree(link);
++		return ERR_PTR(err);
+ 	}
++
++	return &link->link;
++}
++EXPORT_SYMBOL_NS_GPL(cgroup_bpf_struct_ops_attach_cgroup, "BPF_INTERNAL");
++
++int cgroup_bpf_struct_ops_attach(struct bpf_map *map, const union bpf_attr *attr)
++{
++	u32 flags = attr->link_create.flags;
++	struct bpf_link_primer link_primer;
++	struct bpf_cgroup_link *link;
++	struct cgroup *cgrp;
++	int err;
++
++	if (flags & ~BPF_F_LINK_ATTACH_MASK)
++		return -EINVAL;
++
++	/*
++	 * Attaching struct_ops to cgroup is through link only. All relative
++	 * position must be corresponding to a link id or fd.
++	 */
++	if (attr->link_create.cgroup.relative_fd && !(flags & BPF_F_LINK))
++		return -EINVAL;
++
++	link = kzalloc_obj(*link, GFP_USER);
++	if (!link)
++		return -ENOMEM;
++
++	bpf_link_init(&link->link, BPF_LINK_TYPE_STRUCT_OPS,
++		      &cgroup_struct_ops_link_ops, NULL,
++		      attr->link_create.attach_type);
++
++	err = bpf_link_prime(&link->link, &link_primer);
++	if (err) {
++		kfree(link);
++		return err;
 +	}
 +
- 	meta->kfunc_flags = *kfunc.flags;
- 
- 	/* Only support release referenced argument passed by register */
++	cgrp = cgroup_get_from_fd(attr->link_create.target_fd);
++	if (IS_ERR(cgrp)) {
++		err = PTR_ERR(cgrp);
++		goto cleanup;
++	}
++
++	err = __cgroup_bpf_struct_ops_attach(map, cgrp, flags,
++					     attr->link_create.cgroup.relative_fd,
++					     attr->link_create.cgroup.expected_revision,
++					     link);
++	if (err)
++		goto cleanup;
++
++	return bpf_link_settle(&link_primer);
++
++cleanup:
+ 	bpf_link_cleanup(&link_primer);
+ 	return err;
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
