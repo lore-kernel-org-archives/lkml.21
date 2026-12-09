@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860282;
-	b=VY2jsG26G81MwYriJ7OklCewfCO61A5m7ZXGEoClZpwa7NuhzpZqT3SIIE4JFLNMf4uL
-	 59Ge0+175w3anG1I+lfsObMt4sgwdXiKvupmcEZo8i7VIHL8CZZx4wrLWPlrhOPqjzz0h
-	 j+HXJJ17DdLqJtgr1lRzkCSyVKMj4ff/7ZoVSa1PBzQxusLgyShbnL+mEo25nAdp3ue/F
-	 J9JTTEU0y4Myv7DH2Bjje075XIjEiNa8Ea1mgbjVrmQ+VKhf7o5Ypf7Zg69SWgaV24gxG
-	 ElmCHiv8Fgr2g6VG5e2cNdMdmdkWxR2lTeKLR/+epfllAT16aSO8GUp3mgOTIDUYzTg==
+	t=1796860284;
+	b=2pzhwTUgjzhsFp5NasPwfApHHXQe5BXdXI4PhJkbPzQmXUmCJfXLcbQzyOSRPXLyqH94
+	 VYSekre0aFUhpPnc7gPdDVuIhyWAfEzzKSd//pJ75ieqQzMea3qVGfx8uIA4rrvKUphtn
+	 /8rZbvVi6WI1T/FhYbSg0cBABe70bM4nultS0kXzQ1fJ0LI9zRn2jog7jPRZq30NqPDQH
+	 jxJ8TTYVy/1NITDFidyagTrsvRh+sexNIkrCr59ikPREKqZZts4aArqqGKSHfnDmdJP0X
+	 RNMQ3TSG8Mf73thPioWUGYgK9AUiQaITn9u8+qrqoamzDj18NIaeTYwNYBYvbDPhpLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860284;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
 	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=/qvKq75/yWQQamYF+NVbhppYg1cfj81JmeV/5SQ9bSg=;
-	b=lagURwwnPh+7jFWFMZZXO3i7HRgujqnSd2iIXxJwnJInsg+bg3NNaN5bGcpqxtCoIVxj
-	 kXfIVTBKpAOjlKHxGvrqqDmOYt3Mb/Z7mvpCwOLbu9pxLBfgs/grFtv0y8SdHnBrAhyAd
-	 jufbnh3HaEX37Mc+oTRoBXl+t7rznYjU2PsP85jeALfleZLuCaCIey3Lz2/5TctTgt2oU
-	 78RkkhWFcFBH1woUHPyzhUyNyND78YQ13DiypPubyvQKy7i2yoKxA5jmOMWjWC9CdmPCm
-	 qry70td5EZAsYN311M4Ocz0Jxt4/H1MivvZrWBemePXNNaEQzwXU8USvadNlqbnyUmA==
+	bh=G1IbwqDTeq3hKJ+CZm8yxQinCv/5A5Bk1KuwF5ZCg4E=;
+	b=UTZB0Y1b4P4EnnE6HBio5hzD2+3BcZi+uh7N5vhHDunmHd41UVEXKZqzFXCzK691c6Mv
+	 /O9lm+XN7o9B8mihPrmh3Iybna7DpelhV8SOKSKKm9mCE+WpCFua9Q4yWXKWsgdVGCeHp
+	 Ege62Hota0KeZ1rIvH3VV1dYkzJbtRJ0dFPLyypPdN7EgwfCjiZpC/BzAW7l5c81ndyWa
+	 LO7QSpx1mpelgcHKpO4wGDCTEHS+up5YRedDxhN4oMTHN2cbkPHWFFmuzUs8XBwltTi9H
+	 BNW8FMX3RN5dO5CCuAQl9w23Ztfflusgzp1+Bc6ge+m3AFi4ZE9rARPOTTWfDQ+HGZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squashfs.org.uk;
 	spf=pass smtp.mailfrom=squashfs.org.uk;
-	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=nwpJuI6R;
-	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=Oc1YMqHM;
-	arc=none smtp.remote-ip=188.121.53.80
-Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.80])
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=vQFm6qk7;
+	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=mpVBwQdO;
+	arc=none smtp.remote-ip=188.121.53.78
+Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E08A1606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E08A1606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D47C606A684
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D47C606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=nwpJuI6R;
-	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=Oc1YMqHM
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=vQFm6qk7;
+	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=mpVBwQdO
 Received: from avalon.fritz.box ([82.69.79.175])
 	by :SMTPAUTH: with ESMTPA
-	id bRQyxPP7vdr08bRRCxFYNy; Wed, 09 Dec 2026 23:51:07 +0000
+	id bRQyxPP7vdr08bRRExFYO6; Wed, 09 Dec 2026 23:51:09 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
-	s=secureserver2; t=1796860268;
-	bh=/qvKq75/yWQQamYF+NVbhppYg1cfj81JmeV/5SQ9bSg=;
+	s=secureserver2; t=1796860270;
+	bh=G1IbwqDTeq3hKJ+CZm8yxQinCv/5A5Bk1KuwF5ZCg4E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nwpJuI6RSKoSW8v2436XbcGARoJinwVTjbg+W7xoUwIC8ElbX2h5SQJUhDhqlBrmA
-	 xUrjorwMichib8nM2J6KVrt41U+jf20XtuyTOEbGIkLl3RQCv7QxtGiUFCA0JjdB7g
-	 OMUedJN3JX79ITuoH7KeYvlGNVGlR1gx/PzHoStmaXWa53iVm9xv9Qdh6/8+CxC57a
-	 pIAFe2OLQw7ieq52USfQ2eTd7X/SIcQ8YBMnnLGgzmgmEz62uI1o80POMu7moc8Hei
-	 9Mq/czYU5AnWBmkliC+N3rmZ8B8wheWvkrSFbEcUdptERRw0pWzs2/AqA6mCwpHmcG
-	 3tlQTIk9n8WrA==
+	b=vQFm6qk7gX5prvdbL2uIgDKItKPyTsM0lURABjre/u0bhTD9r0sA8efEUEmMbC9qs
+	 LiF/z44AjwCspcFA0xOaFd0J6ISj4FX2pWGb0IkCxgMRJYlTsVJk1wixEJYAwPlier
+	 MTksZ/ny17X0ECjfbK1b1ZsC3v/NYnuMZKa9BIHQVWtUDclc0g+xkqhakHaOqeTo37
+	 ggfDfUMlHm4qNdAnJCOKPsrfgKW7E6dtWfwc/52I6RqxqWjMycAEPAIwoNDTYKbxPO
+	 85aAbmIo1jqxIjEa1Gnn2u+Z9Giy828+dYtwTmeKDLvDdnbhAmh+p6y/rrrIANzcIw
+	 5UVtzSGFTNprw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squashfs.org.uk;
-	s=secureserver1; t=1796860268;
-	bh=/qvKq75/yWQQamYF+NVbhppYg1cfj81JmeV/5SQ9bSg=;
+	s=secureserver1; t=1796860270;
+	bh=G1IbwqDTeq3hKJ+CZm8yxQinCv/5A5Bk1KuwF5ZCg4E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oc1YMqHMMCqMrHNEKcolE36+HYNaQhmBznR+YlcyLJ+5XurJ+6uI6quJFytfHm+HB
-	 MtIXR0UBjPwUBLtr72UxdV/wxbH2uwF2uvXzD2Y4VNsMluSBDUx0TQBU1Hsg/9ohOG
-	 CK7YPyvN+4NEZNs/XezIgw5t8bGGElsc7OlXZKVkpDnAA1QN8r87CG9H0yJ+Wpp4xQ
-	 OJeQZXSdzE1IlRUOA1wMPcr00MDenrPEjkaCfOq4r6iK/PzlEpkeXJtSP2JBzFkdvv
-	 EGiRCCfL8Mn0QilCC3T5PZ0ArKbOi3FROZndggvBWBOKzI/iRrLggZu0mBhLdqdsS5
-	 3h/22QyOjS6pg==
-X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e96b
+	b=mpVBwQdOdqmGL8FcL+ACtTrdVzPX0SI/dty6LAcmpJ9dN4IqyyKf4jO8TTxh5Hm9I
+	 7JDtZDqU0ApwkCuRNBlNRPyIy4T42L8gimPq4ZdbfO/V71S7F7udem8n7jw5/tRmel
+	 thy7pFCvQ9Z359zoF/4wlyVY5Knx5DuFTpV4V3PRLDlWbM41Iy010WHKwqm8CigM0G
+	 J7/ld8lmL8UvtJFBfE8sybTsgb+rYNVxIRoNfaxsFDKQn8DG5N5dSJfytsK+7jAot4
+	 jdtz17U4epZzN/KHCezwBikEjLXC4lY/KJYuX0pgZ+heCEnCe7bg3M5DfOVcUfGZQQ
+	 qK8BXesG9Qn8w==
+X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e96d
  a=84ok6UeoqCVsigPHarzEiQ==:117 a=84ok6UeoqCVsigPHarzEiQ==:17 a=FXvPX3liAAAA:8
- a=sSupuuxbErciYv1SbbcA:9 a=UObqyxdv-6Yh2QiB9mM_:22
-Feedback-ID: b5fbfb85c8033712f336947b935d989b:squashfs.org.uk:ssnet
+ a=blB7sX4d8Brpto9GhyAA:9 a=UObqyxdv-6Yh2QiB9mM_:22
+Feedback-ID: a8003cfcf10180bf401f560d59256de4:squashfs.org.uk:ssnet
 X-SECURESERVER-ACCT: phillip@squashfs.org.uk
 From: Phillip Lougher <phillip@squashfs.org.uk>
 To: linux-kernel@vger.kernel.org,
 	akpm@linux-foundation.org
 Cc: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: [PATCH v5 02/23] Squashfs: convert SQUASHFS_COMPRESSED_* to inline functions
-Date: Wed,  9 Dec 2026 23:50:28 +0000
-Message-ID: <20261209235049.821595-3-phillip@squashfs.org.uk>
+Subject: [PATCH v5 03/23] Squashfs: convert SQUASHFS_INODE_* and SQUASHFS_MKINODE to inline functions
+Date: Wed,  9 Dec 2026 23:50:29 +0000
+Message-ID: <20261209235049.821595-4-phillip@squashfs.org.uk>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209235049.821595-1-phillip@squashfs.org.uk>
 References: <20261209235049.821595-1-phillip@squashfs.org.uk>
@@ -84,9 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfFnOLh1g18FOfGVXisrLe2VJE99N7t7bEAZO0CAEdEhP+zBRstw0an7gmYhPA7XpRdkaj3le3RoMRfRdp80a6SY8fUZshYOuA3yELC9o45k1xg2v9NL/
- WEY1+Fhc+vXTy9/pu6KtSq4P3UML15EEAkWz3QMDijTMb1gTxE6gFKEvGBmGZARPGBfGIltQ5dtQdg3WLJgJ2+tuXQl2PHjNGbtuufE52lpZsjSAsOyQdoMU
- +Pr8EzxVos3e9r3Zt+vaqg6zeNmjM9Q/7z9VSSJgCcLkQoSrKerTeYHGn7r1eKfM
+X-CMAE-Envelope: MS4xfJZ3OcBDrFMXsPHxRWqJobYTUvEf5ywEnqRnI9z5Vc4xmuOBnT3U29Snz7i8O9cOjGIyluH5oaTF/rOKHaQ61XqgR3l8QdmZ7NFTFFMHosxuMY0aZEne
+ 5ToUGH9GVZH7rgaEmrSZxFKC1R/aTh9fdh+++tP8Jlk4oI9XiURxNMgo0jcJW8EJu1JTsLRARhSX+42H6Ywl3Cz0wUYU32DWsvmtKfv7JvIgvdeRHb5qyVJ2
+ 5WM9dJ3sWkwdmOfg4M8iVpAS7tWcysA/IbxdYBqLQWaCFTPvauPt2cwxIsgSpSWv
 
 Convert old fashioned #define macros into inline functions.  This has
 the following improvements:
@@ -100,172 +100,209 @@ the following improvements:
 3. Inline functions are easier to read than #define macros, which
    improves code comprehension.
 
-The conversion of the SQUASHFS_COMPRESSED_SIZE macro also removes some
-obsolete code which was used only by Squashfs v1.x filesystems.
-
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 ---
-v5:
-  Update commit message to mention removal of obsolete code.
+v2:
+  - Remove squashfs_inode_offset() additions to TRACE statements.
+    This is now a separate patch.
 ---
- fs/squashfs/block.c            | 11 ++++++-----
- fs/squashfs/cache.c            |  1 +
- fs/squashfs/file.c             |  3 ++-
- fs/squashfs/squashfs_fs.h      | 17 -----------------
- fs/squashfs/squashfs_helpers.h | 35 ++++++++++++++++++++++++++++++++++
- 5 files changed, 44 insertions(+), 23 deletions(-)
- create mode 100644 fs/squashfs/squashfs_helpers.h
+ fs/squashfs/inode.c            | 24 +++++++++++++-----------
+ fs/squashfs/namei.c            |  3 ++-
+ fs/squashfs/squashfs_fs.h      | 11 -----------
+ fs/squashfs/squashfs_helpers.h | 19 +++++++++++++++++++
+ fs/squashfs/super.c            |  3 ++-
+ 5 files changed, 36 insertions(+), 24 deletions(-)
 
-diff --git a/fs/squashfs/block.c b/fs/squashfs/block.c
-index 2d5850168026..20c3030b4f96 100644
---- a/fs/squashfs/block.c
-+++ b/fs/squashfs/block.c
-@@ -23,6 +23,7 @@
- 
- #include "squashfs_fs.h"
- #include "squashfs_fs_sb.h"
-+#include "squashfs_helpers.h"
- #include "squashfs.h"
- #include "decompressor.h"
- #include "page_actor.h"
-@@ -292,7 +293,7 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
- {
- 	struct squashfs_sb_info *msblk = sb->s_fs_info;
- 	struct bio *bio = NULL;
--	int compressed;
-+	bool compressed;
- 	int res;
- 	int offset;
- 
-@@ -300,8 +301,8 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
- 		/*
- 		 * Datablock.
- 		 */
--		compressed = SQUASHFS_COMPRESSED_BLOCK(length);
--		length = SQUASHFS_COMPRESSED_SIZE_BLOCK(length);
-+		compressed = squashfs_compressed_block(length);
-+		length = squashfs_compressed_size_block(length);
- 		TRACE("Block @ 0x%llx, %scompressed size %d, src size %d\n",
- 			index, compressed ? "" : "un", length, output->length);
- 	} else {
-@@ -341,8 +342,8 @@ int squashfs_read_data(struct super_block *sb, u64 index, int length,
- 		bio_uninit(bio);
- 		kfree(bio);
- 
--		compressed = SQUASHFS_COMPRESSED(length);
--		length = SQUASHFS_COMPRESSED_SIZE(length);
-+		compressed = squashfs_compressed(length);
-+		length = squashfs_compressed_size(length);
- 		index += 2;
- 
- 		TRACE("Block @ 0x%llx, %scompressed size %d\n", index - 2,
-diff --git a/fs/squashfs/cache.c b/fs/squashfs/cache.c
-index c1a83bb0e519..7cb16414cd23 100644
---- a/fs/squashfs/cache.c
-+++ b/fs/squashfs/cache.c
-@@ -42,6 +42,7 @@
- 
- #include "squashfs_fs.h"
- #include "squashfs_fs_sb.h"
-+#include "squashfs_helpers.h"
- #include "squashfs.h"
- #include "page_actor.h"
- 
-diff --git a/fs/squashfs/file.c b/fs/squashfs/file.c
-index b68e6c2a0611..d98630cfe303 100644
---- a/fs/squashfs/file.c
-+++ b/fs/squashfs/file.c
-@@ -39,6 +39,7 @@
+diff --git a/fs/squashfs/inode.c b/fs/squashfs/inode.c
+index 82b687414e65..bc7c81d442f2 100644
+--- a/fs/squashfs/inode.c
++++ b/fs/squashfs/inode.c
+@@ -33,6 +33,7 @@
  #include "squashfs_fs.h"
  #include "squashfs_fs_sb.h"
  #include "squashfs_fs_i.h"
 +#include "squashfs_helpers.h"
  #include "squashfs.h"
- #include "page_actor.h"
+ #include "xattr.h"
  
-@@ -188,7 +189,7 @@ static long long read_indexes(struct super_block *sb, int n,
- 				err = size;
- 				goto failure;
- 			}
--			block += SQUASHFS_COMPRESSED_SIZE_BLOCK(size);
-+			block += squashfs_compressed_size_block(size);
- 		}
- 		n -= blocks;
+@@ -108,8 +109,9 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ {
+ 	struct super_block *sb = inode->i_sb;
+ 	struct squashfs_sb_info *msblk = sb->s_fs_info;
+-	u64 block = SQUASHFS_INODE_BLK(ino) + msblk->inode_table;
+-	int err, type, offset = SQUASHFS_INODE_OFFSET(ino);
++	u64 block = squashfs_inode_blk(ino) + msblk->inode_table;
++	int offset = squashfs_inode_offset(ino);
++	int err, type;
+ 	union squashfs_inode squashfs_ino;
+ 	struct squashfs_base_inode *sqshb_ino = &squashfs_ino.base;
+ 	int xattr_id = SQUASHFS_INVALID_XATTR;
+@@ -128,8 +130,8 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 	if (err)
+ 		goto failed_read;
+ 
+-	block = SQUASHFS_INODE_BLK(ino) + msblk->inode_table;
+-	offset = SQUASHFS_INODE_OFFSET(ino);
++	block = squashfs_inode_blk(ino) + msblk->inode_table;
++	offset = squashfs_inode_offset(ino);
+ 
+ 	type = le16_to_cpu(sqshb_ino->inode_type);
+ 	switch (type) {
+@@ -181,7 +183,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		inode->i_data.a_ops = &squashfs_aops;
+ 
+ 		TRACE("File inode %x:%x, start_block %llx, block_list_start "
+-			"%llx, offset %x\n", SQUASHFS_INODE_BLK(ino),
++			"%llx, offset %x\n", squashfs_inode_blk(ino),
+ 			offset, squashfs_i(inode)->start, block, offset);
+ 		break;
  	}
+@@ -241,7 +243,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		inode->i_data.a_ops = &squashfs_aops;
+ 
+ 		TRACE("File inode %x:%x, start_block %llx, block_list_start "
+-			"%llx, offset %x\n", SQUASHFS_INODE_BLK(ino),
++			"%llx, offset %x\n", squashfs_inode_blk(ino),
+ 			offset, squashfs_i(inode)->start, block, offset);
+ 		break;
+ 	}
+@@ -264,7 +266,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		squashfs_i(inode)->parent = le32_to_cpu(sqsh_ino->parent_inode);
+ 
+ 		TRACE("Directory inode %x:%x, start_block %llx, offset %x\n",
+-				SQUASHFS_INODE_BLK(ino), offset,
++				squashfs_inode_blk(ino), offset,
+ 				squashfs_i(inode)->start,
+ 				le16_to_cpu(sqsh_ino->offset));
+ 		break;
+@@ -291,7 +293,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		squashfs_i(inode)->parent = le32_to_cpu(sqsh_ino->parent_inode);
+ 
+ 		TRACE("Long directory inode %x:%x, start_block %llx, offset "
+-				"%x\n", SQUASHFS_INODE_BLK(ino), offset,
++				"%x\n", squashfs_inode_blk(ino), offset,
+ 				squashfs_i(inode)->start,
+ 				le16_to_cpu(sqsh_ino->offset));
+ 		break;
+@@ -335,7 +337,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		}
+ 
+ 		TRACE("Symbolic link inode %x:%x, start_block %llx, offset "
+-				"%x\n", SQUASHFS_INODE_BLK(ino), offset,
++				"%x\n", squashfs_inode_blk(ino), offset,
+ 				block, offset);
+ 		break;
+ 	}
+@@ -359,7 +361,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		squashfs_i(inode)->parent = 0;
+ 
+ 		TRACE("Device inode %x:%x, rdev %x\n",
+-				SQUASHFS_INODE_BLK(ino), offset, rdev);
++				squashfs_inode_blk(ino), offset, rdev);
+ 		break;
+ 	}
+ 	case SQUASHFS_LBLKDEV_TYPE:
+@@ -384,7 +386,7 @@ int squashfs_read_inode(struct inode *inode, long long ino)
+ 		squashfs_i(inode)->parent = 0;
+ 
+ 		TRACE("Device inode %x:%x, rdev %x\n",
+-				SQUASHFS_INODE_BLK(ino), offset, rdev);
++				squashfs_inode_blk(ino), offset, rdev);
+ 		break;
+ 	}
+ 	case SQUASHFS_FIFO_TYPE:
+diff --git a/fs/squashfs/namei.c b/fs/squashfs/namei.c
+index 65aae7e2a859..2260a3f05fde 100644
+--- a/fs/squashfs/namei.c
++++ b/fs/squashfs/namei.c
+@@ -49,6 +49,7 @@
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
+ #include "squashfs_fs_i.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "xattr.h"
+ 
+@@ -197,7 +198,7 @@ static struct dentry *squashfs_lookup(struct inode *dir, struct dentry *dentry,
+ 				off = le16_to_cpu(dire->offset);
+ 				ino_num = le32_to_cpu(dirh.inode_number) +
+ 					(short) le16_to_cpu(dire->inode_number);
+-				ino = SQUASHFS_MKINODE(blk, off);
++				ino = squashfs_mkinode(blk, off);
+ 
+ 				TRACE("calling squashfs_iget for directory "
+ 					"entry %s, inode  %x:%x, %d\n", name,
 diff --git a/fs/squashfs/squashfs_fs.h b/fs/squashfs/squashfs_fs.h
-index a955d9369749..b406e52a83c2 100644
+index b406e52a83c2..6d993531a5df 100644
 --- a/fs/squashfs/squashfs_fs.h
 +++ b/fs/squashfs/squashfs_fs.h
-@@ -101,22 +101,6 @@
- #define SQUASHFS_XATTR_VALUE_OOL        256
- #define SQUASHFS_XATTR_PREFIX_MASK      0xff
+@@ -107,17 +107,6 @@ static inline int squashfs_block_size(__le32 raw)
+ 	return (size >> 25) ? -EIO : size;
+ }
  
--/* Flag whether block is compressed or uncompressed, bit is set if block is
-- * uncompressed */
--#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
+-/*
+- * Inode number ops.  Inodes consist of a compressed block number, and an
+- * uncompressed offset within that block
+- */
+-#define SQUASHFS_INODE_BLK(A)		((unsigned int) ((A) >> 16))
 -
--#define SQUASHFS_COMPRESSED_SIZE(B)	(((B) & ~SQUASHFS_COMPRESSED_BIT) ? \
--		(B) & ~SQUASHFS_COMPRESSED_BIT :  SQUASHFS_COMPRESSED_BIT)
+-#define SQUASHFS_INODE_OFFSET(A)	((unsigned int) ((A) & 0xffff))
 -
--#define SQUASHFS_COMPRESSED(B)		(!((B) & SQUASHFS_COMPRESSED_BIT))
+-#define SQUASHFS_MKINODE(A, B)		((long long)(((long long) (A)\
+-					<< 16) + (B)))
 -
--#define SQUASHFS_COMPRESSED_BIT_BLOCK	(1 << 24)
--
--#define SQUASHFS_COMPRESSED_SIZE_BLOCK(B)	((B) & \
--						~SQUASHFS_COMPRESSED_BIT_BLOCK)
--
--#define SQUASHFS_COMPRESSED_BLOCK(B)	(!((B) & SQUASHFS_COMPRESSED_BIT_BLOCK))
--
- static inline int squashfs_block_size(__le32 raw)
- {
- 	u32 size = le32_to_cpu(raw);
-@@ -449,5 +433,4 @@ struct squashfs_xattr_id_table {
- 	__le32			xattr_ids;
- 	__le32			unused;
- };
--
- #endif
+ /* fragment and fragment table defines */
+ #define SQUASHFS_FRAGMENT_BYTES(A)	\
+ 				((A) * sizeof(struct squashfs_fragment_entry))
 diff --git a/fs/squashfs/squashfs_helpers.h b/fs/squashfs/squashfs_helpers.h
-new file mode 100644
-index 000000000000..94edc7f46ae4
---- /dev/null
+index 94edc7f46ae4..afef13cd6dc0 100644
+--- a/fs/squashfs/squashfs_helpers.h
 +++ b/fs/squashfs/squashfs_helpers.h
-@@ -0,0 +1,35 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef SQUASHFS_HELPERS_H
-+#define SQUASHFS_HELPERS_H
+@@ -32,4 +32,23 @@ static inline bool squashfs_compressed_block(s32 size)
+ {
+ 	return (size & SQUASHFS_COMPRESSED_BIT_BLOCK) == 0;
+ }
++
 +/*
-+ * Copyright (c) 2026
-+ * Phillip Lougher <phillip@squashfs.org.uk>
++ * Inode number ops.  Inodes consist of a compressed block number, and an
++ * uncompressed  offset within that block
 + */
-+
-+/* Flag whether block is compressed or uncompressed, bit is set if block is
-+ * uncompressed
-+ */
-+#define SQUASHFS_COMPRESSED_BIT		(1 << 15)
-+
-+static inline s16 squashfs_compressed_size(s16 size)
++static inline u32 squashfs_inode_blk(s64 inode)
 +{
-+	return size & ~SQUASHFS_COMPRESSED_BIT;
++	return inode >> 16;
 +}
 +
-+static inline bool squashfs_compressed(s16 size)
++static inline u16 squashfs_inode_offset(s64 inode)
 +{
-+	return (size & SQUASHFS_COMPRESSED_BIT) == 0;
++	return inode & 0xffff;
 +}
 +
-+#define SQUASHFS_COMPRESSED_BIT_BLOCK		(1 << 24)
-+
-+static inline s32 squashfs_compressed_size_block(s32 size)
++static inline s64 squashfs_mkinode(u32 start, u16 offset)
 +{
-+	return size & ~SQUASHFS_COMPRESSED_BIT_BLOCK;
++	return ((s64)start << 16) | offset;
 +}
-+
-+static inline bool squashfs_compressed_block(s32 size)
-+{
-+	return (size & SQUASHFS_COMPRESSED_BIT_BLOCK) == 0;
-+}
-+#endif
+ #endif
+diff --git a/fs/squashfs/super.c b/fs/squashfs/super.c
+index 5dabc5770f1b..0e511dd29d58 100644
+--- a/fs/squashfs/super.c
++++ b/fs/squashfs/super.c
+@@ -33,6 +33,7 @@
+ #include "squashfs_fs.h"
+ #include "squashfs_fs_sb.h"
+ #include "squashfs_fs_i.h"
++#include "squashfs_helpers.h"
+ #include "squashfs.h"
+ #include "decompressor.h"
+ #include "xattr.h"
+@@ -286,7 +287,7 @@ static int squashfs_fill_super(struct super_block *sb, struct fs_context *fc)
+ 
+ 	/* Check the root inode for sanity */
+ 	root_inode = le64_to_cpu(sblk->root_inode);
+-	if (SQUASHFS_INODE_OFFSET(root_inode) > SQUASHFS_METADATA_SIZE)
++	if (squashfs_inode_offset(root_inode) > SQUASHFS_METADATA_SIZE)
+ 		goto insanity;
+ 
+ 	msblk->inode_table = le64_to_cpu(sblk->inode_table_start);
 -- 
 2.47.3
 
