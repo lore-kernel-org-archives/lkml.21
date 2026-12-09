@@ -1,61 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817327;
-	b=pb/8NXtoG9ZTxHdD9cSrtrU9fY5bY9DsHpWqAgxeHPBMUVP+Rc6jrNZhYLZC6Eu4lNNx
-	 PXo3mZvOAeFoggz/zx97/DlqJtLqyiqGyrbS4i3j2OCV3/s29RJ48zxgvAgqiC91u3O7I
-	 fPXRgzWpjFbt+G4FAjFn3JSRKN7tzg6lJihEG2jKKUTNiG3r3o/OPjLvmQFUmx8qeZhuB
-	 qrXAzyURoj7Uu9sft8DOXDfL38s5J92wf4F2GFBgth8ii3WauSxmUtWjLnX8o/KN+7muL
-	 1yMkcyRaD3aWykSl3nDgeLCtFpyuKVEeMgTrOPKYiQ5wyl5UwtLnf9/XcMTcOXJyyWQ==
+	t=1796817331;
+	b=P4NEiLP2XCReihv51LLURg9+K7EDC+AIRJ6fuHtaBOTjGQ5gAwyX1jD9Z23gTMJxr+Hu
+	 PPZhdMM0jsPllbv9vGojhlDzzpdZmJN9h2Tsd5BdWgthzR3awU/6JwxPiE902DvQsXJGB
+	 1k5igrc3koaCPUS7mdAk1YkugpdVB7ECxTcIwhbe0kV0JOYDSxVXDlzFX/Rg6f2jOWvpw
+	 DHTzTbkn7I/LXjVRIboK5HGNxsAhjw175SLeCeYavae89TJZDuMW2MG1A/piUMhnQdbJi
+	 BSeQTgi70nZwDNgI/ebTZJRWBJfpfdBQoepn76iwSlZsbeV49HbaUuvGPlgaXTTCZOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817327;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=A/upa4Q3w91gANyoLpAcd0dVTCA4zWwSh1nvmbuUlcs=;
-	b=mVHCGM/2pE/yjfmPCuDEbjuJgqJscbyrtWOszTyj31fE8f58AZ9jAmtPzakV7zYlbW3j
-	 XFV6Lwyjo1o5gi08onEiTbt9sF3gPaax0qkpvBlrIm/5CzUy4BlGzZFdFsltd274Oq0L+
-	 xazts+uMW9/jl5W6l/U4HovxHXedQ/g6+iYcm8d6mWTiJFEh1CzDLrfm2Xa04BXFu0Qfc
-	 86ZyMk4UBKOS6n3gAv+Cjz7xH+AbC2i2DpqiCAHd7rmxXH2sAy6T814zcx9lB7iRmtB/E
-	 f3013k2ZBEuOMAkYfBI9RiRvWWlDCw6ngJBIxi6xz66qh37efLBwT5TGHYha5wicEvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817331;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=FpLK+AuqP9Vx89okMph3EMHPeSCRoU9q31cwlJ1J4NM=;
+	b=wvGCX6WlgHrK9OA1F2IZT/uxZ8fWX1HfRhea5/EXwCGfAdHu3LUZ83cryZk5kA7htB5z
+	 C9FIWA36hWsKlYg9ZhNBU7GjDBQy8Hh6kMHHvSfnD/IF93vKTJOS0YfFWjxoSrEvubQwc
+	 H2jAcTxViZmjf7BpzzCOF0BqkSwdsauLezsX8DoamZjMmzInAUJyQk3ZDmp1c5h/6le3F
+	 OmlauCQy81eyqJTkAwmfIZofDOBhwC8EHbINpx27jotbwu+AJH26IkvIcZcsSrFMmLyry
+	 AfCitCBgW0R1uXbfzf6IpgCrO1ZS5ISYlWap9AgwXUBooBcg4QEJXVIheqaHyU0eudg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOpaH6uZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z2IKD6EN;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FDA6606A31D;
-	Wed,  9 Dec 2026 11:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DC7606A32D;
+	Wed,  9 Dec 2026 11:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DC7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOpaH6uZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7677F1F0092B;
-	Wed,  9 Dec 2026 11:55:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796817327;
-	bh=A/upa4Q3w91gANyoLpAcd0dVTCA4zWwSh1nvmbuUlcs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bOpaH6uZJPYk52pwmUO/ZKRq917cNb2HxucKsGi0rJZrBGbEH5mwYWCso6LDD18rL
-	 2QBlYlDkhVsO8I3Wwthww2QjBnS24a08HscstxrUTpDZwXmo6MrlLSp8F3M/SbCZ4U
-	 pPPlFB/h0ux5wMWF9kPVmGWywVanx2hBdRzLFuKTQiOxudDZr3ioZzDXLWixTfNtfy
-	 tJjDN/1GpQP/VElsYZKUBOigxsd9+61+KSXocRg9ENLpGZ3yjGvf9mYC6YnN3zC1Eu
-	 /jdcCKBKOAsW7VQTciJJD486gEYSqsiaLFMjzF04abzcyd4Qedihmawx7hFeryIMSy
-	 39ycfKS20rt4Q==
-Date: Wed, 9 Dec 2026 11:55:22 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Lee Mann <leepaulmann@gmail.com>
-Cc: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Matthew Schwartz <matthew.schwartz@linux.dev>,
-	Niranjan H Y <niranjan.hy@ti.com>, Baojun Xu <baojun.xu@ti.com>,
-	Shenghao Ding <shenghao-ding@ti.com>, Sen Wang <sen@ti.com>,
-	Kevin Lu <kevin-lu@ti.com>, Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrey Golovko <andrey.golovko@gmail.com>,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] ASoC: tas2783-sdw: keep the volume settings across
- resets
-Message-ID: <d66262cc-15ac-4c1f-87e7-c9c895c1a704@sirena.org.uk>
-References: <c04f287c-f4d9-4633-925c-1010e0b91b17@linux.dev>
- <20261209104014.24485-1-leepaulmann@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z2IKD6EN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796817331; x=1828353331;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=FpLK+AuqP9Vx89okMph3EMHPeSCRoU9q31cwlJ1J4NM=;
+  b=Z2IKD6ENbPWzYBysl2Th61434f6vXFQjIP0PeOaDSUPUuc6qpae59hqc
+   evPBoUZKS1e4BtdLy/bWjdaTjhnrRo/EXfyUbUwFuc2/QR+D5xUQph0BG
+   /bm0Fzv2piQn0Dn/MHMhjJCnjVukHC7cSnD5kSTDPlCFdBV0E48r6E57c
+   7W276/FPuK6ojqbaLEGvMqrO31JS4Li3AXoL7temPKKzOFKAekrp0HNcc
+   tfTScUcDTn908BXjPFx2DKQt7kO5nTCVCygsXFBJPKn+u95NSNHDms6Hd
+   sJZKZpT516C6XaUX2IwKYQMzh3CiGAMlndKzdsBey9qtOWVxCcUADNOLZ
+   A==;
+X-CSE-ConnectionGUID: n5s8VynzQMymHS6xZTjBbw==
+X-CSE-MsgGUID: rnT728evREmoqaizkzF/GA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5722578"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5722578"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:55:30 -0800
+X-CSE-ConnectionGUID: dO8+3WGYT1GpqTarESd6Ig==
+X-CSE-MsgGUID: hUCIGdtTSwKcGfL4zVVwDA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15155496"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:55:27 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 9 Dec 2026 13:55:23 +0200 (EET)
+To: Yang Siyuan <hsyysy@163.com>
+cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
+    x86@kernel.org, Thomas Gleixner <tglx@kernel.org>, 
+    Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+    Dave Hansen <dave.hansen@linux.intel.com>, 
+    "H . Peter Anvin" <hpa@zytor.com>, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4 01/13] PCI: Avoid underflow when clipping a resource
+ to a region
+In-Reply-To: <20261208153307.3326815-2-hsyysy@163.com>
+Message-ID: <4af01395-3afd-a4b0-6b45-6c6575d2ec0a@linux.intel.com>
+References: <20261208153307.3326815-1-hsyysy@163.com> <20261208153307.3326815-2-hsyysy@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,64 +82,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5ef8No2EQffhGG0g"
-Content-Disposition: inline
-In-Reply-To: <20261209104014.24485-1-leepaulmann@gmail.com>
-X-Cookie: glibido:
+Content-Type: text/plain; charset=US-ASCII
+
+On Tue, 8 Dec 2026, Yang Siyuan wrote:
+
+> pci_clip_resource_to_region() represented a resource that does not
+> intersect the requested region as [start, start - 1].  If start is zero,
+> start - 1 wraps to the maximum resource_size_t, so the resulting range is
+> [0, U64_MAX] rather than empty; the caller then uses that value as max.
+
+No, this explanation is plain wrong on how struct resource works. A
+resource with start=0 and end = start-1 means a zero-sized resource even 
+if end underflows. See how resource_size() and resource_set_size() work.
+Related to this, a common error is to initialize resource by hand using 
+default initializer, which results in wrong resource that has size 1 
+instead of expected 0.
+
+However, the resource should then have also carry IORESOURCE_UNSET flag 
+because it's outside of normal realm of valid resources (zero-sized 
+resource should never be added into the resource tree). But everything is 
+not yet consistent when it comes to properly setting UNSET.
+
+Only the root anchor resource is an exception to the above rule and truly 
+has a [0, U64_MAX] range, but that also means its size is not among 
+representable numbers of resource_size_t type. There should be no real 
+need reason to calculate size of the root anchor resource so this small 
+shortcoming is harmless.
+
+So effectively what the removed end assignmed does, is this:
+
+resource_set_size(0)
 
 
---5ef8No2EQffhGG0g
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+It seems fine, however, to change pci_clip_resource_to_region() to return 
+false AFAICT so the code change itself is fine. But the explanation should 
+be fixed.
 
-On Wed, Dec 09, 2026 at 10:40:14AM +0000, Lee Mann wrote:
-> On Sun, 25 Oct 2026 at 21:54, Pierre-Louis Bossart wrote:
-> > let's move all the TI folks in the To: list to ask for feedback...
-> >
-> > My guess is that this inconsistency comes from the commit a3b0cd6 "ASoC:
-> > tas2783A: use custom firmware", which suggests the use of the same
-> > firmware as Windows - but guess what there's no regmap in Windows, is
-> > there? By allowing firmware to set volume levels by bypassing regmap,
-> > there's now an inconsistent state with what regmap and userspace think
-> > is the valid volume.
-> >
-> > Possible fixes:
-> > - make all registers touched by firmware volatile.
-> > - use regmap_write instead of sdw_nwrite_no_pm for configuration
-> > registers managed by regmap.
-> > - add checks to make sure sdw_write_no_pm is only used for e.g. memories
-> > supposed to contain DSP firmware.
->=20
-> Gentle ping on this one. The volume loss is unchanged in broonie/sound
+> Make the helper return false when there is no intersection and skip the
+> resource in the caller.  This matches resource_intersection() and avoids
+> constructing an invalid range.
+> 
+> Fixes: f75b99d5a77d ("PCI: Enforce bus address limits in resource allocation")
+> Signed-off-by: Yang Siyuan <hsyysy@163.com>
+> ---
+>  drivers/pci/bus.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/pci/bus.c b/drivers/pci/bus.c
+> index 655ed5343..0031a8de7 100644
+> --- a/drivers/pci/bus.c
+> +++ b/drivers/pci/bus.c
+> @@ -169,7 +169,7 @@ static struct pci_bus_region pci_high = {(pci_bus_addr_t) 0x100000000ULL,
+>   * addresses of resources we allocate, e.g., we may need a resource that
+>   * can be mapped by a 32-bit BAR.
+>   */
+> -static void pci_clip_resource_to_region(struct pci_bus *bus,
+> +static bool pci_clip_resource_to_region(struct pci_bus *bus,
+>  					struct resource *res,
+>  					struct pci_bus_region *region)
+>  {
+> @@ -182,9 +182,10 @@ static void pci_clip_resource_to_region(struct pci_bus *bus,
+>  		r.end = region->end;
+>  
+>  	if (r.end < r.start)
+> -		res->end = res->start - 1;
+> -	else
+> -		pcibios_bus_to_resource(bus, res, &r);
+> +		return false;
+> +
+> +	pcibios_bus_to_resource(bus, res, &r);
+> +	return true;
+>  }
+>  
+>  static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+> @@ -220,7 +221,8 @@ static int pci_bus_alloc_from_region(struct pci_bus *bus, struct resource *res,
+>  			continue;
+>  
+>  		avail = *r;
+> -		pci_clip_resource_to_region(bus, &avail, region);
+> +		if (!pci_clip_resource_to_region(bus, &avail, region))
+> +			continue;
+>  
+>  		/*
+>  		 * "min" is typically PCIBIOS_MIN_IO or PCIBIOS_MIN_MEM to
+> 
 
-Please don't send content free pings and please allow a reasonable time
-for review.  People get busy, go on holiday, attend conferences and so=20
-on so unless there is some reason for urgency (like critical bug fixes)
-please allow at least a couple of weeks for review.  If there have been
-review comments then people may be waiting for those to be addressed.
+-- 
+ i.
 
-Sending content free pings adds to the mail volume (if they are seen at
-all) which is often the problem and since they can't be reviewed
-directly if something has gone wrong you'll have to resend the patches
-anyway, so sending again is generally a better approach though there are
-some other maintainers who like them - if in doubt look at how patches
-for the subsystem are normally handled.
-
---5ef8No2EQffhGG0g
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZQakACgkQJNaLcl1U
-h9CGcAf+OOEGfxVlbooFAquI0qsmZSgr8t4gRcsx0ntF40UV2dJaQgszPqwktF4V
-Vo74MwZoM+Pk8GkW8wBtGqJnvFg5WRPaYsuqrpU93OX9ZeOuDoYPUmU9gwYEWIzO
-Y8FYNs7DpwhCJsJAfrS9UJW1iWN3CyzMPqwNRUnChU88wlG90stVlVoj2KkrkDGM
-9CGSiKokVvWsRH0evFJPewWjzwRJRGjVTB6ImcEoXe6mPuFptB/aDLpvUNoQWm/v
-8Q2IUnt+1q4sADXj57cA0VZT50mp2vowLMcf8kHVCLlFWQOcYPMVbOFDBs8NXMTM
-UrtpHrqhQCKh0+jAl58FOA3jveLMoA==
-=pF3g
------END PGP SIGNATURE-----
-
---5ef8No2EQffhGG0g--
