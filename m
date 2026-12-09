@@ -1,119 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826199;
-	b=avN1Obn088Qmw7XZYix1TfOe2ybhgaQOyF/txvap1GpBnoecSH/XVCOvBpPT9VbqXbbR
-	 1ALehS+JgRDpjR2LHKM5KIaktivJZt+LCbK3lyBAaEBch74svg+0Gaiozv3nLfwq2nLRn
-	 y0J4nTtfW0FRFdydmvpy5j00ClqRAS4hj2GTVFaJ7VwWJbHaG1cbT+fBmBNFdvKHrvrN/
-	 T61AT59EmkNumApOE+aDpWNvqSsuBR9NJ52+aAHu+++BFiSvIYnjmsYAzgyg1xWMYFFig
-	 D+4Vi9cwm05CqN0k0B1F3qGI6Gnp0EskwXfb7ItIK6a/ac24LJCTJr9xA+fupEJKdag==
+	t=1796826208;
+	b=ydNyk3bfyB0ukkHm0gZ8D1A1J7LTb/Ag962YA/eP6OWkq72FDDKeIkRJ9DkILT97Phux
+	 lMlHMMhp1B82VxBmFftGZXtf1W7St8IiRY2VCtfj5CHa2+yEwx9/2e4lVkDlZ4KrhHCbj
+	 Dpddo5NXDStMkS2OqJEZxrlYFFKKWio1AJk7y3cR4ICws4AU1qYDU5uTgbA56dUXjv31D
+	 OecpdTEj6DZ+DQjMFX7nob4mclObL8f5Hu1Lcz6aDBmlQtJrA/AawrEzhCYrcK6advD33
+	 9Nf64usqWB+g3KWMLLhpFEIWTBEdrSPG4buNv01qX2A++VueoplY6TbB4F1SAg7mXqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826199;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=rVEEwELi+7HDqG8CG+jebuAbgCyL+bxYAzGWgbjLvOs=;
-	b=nMkAtS0yL3skLFgRS4X2gzdfHryogiBoxLPQIkb64MTLoFCqHZIFbnbxLoWhGRWe8Ng0
-	 jKnPG28SAm1mwR9M3o6V2mCh/bV63cRk2CQrO0aCEhTFKITlaFnOa42xNFeOWyGPr6x6M
-	 mkDHmT5mpWVio/Gmd0xPNO2ARDdq7lz9LP8PBCO5M+Ch/vA7gsRwtNsKbacQJIVC6FPFH
-	 DYZ1GDvOV0T62CZ2gQCKq3UPxhT/M/uJYyJxkjY1g66z7BvyKE1lci85HlIHfTEQchQF1
-	 Wv93bHtOdqk2Cdme1zDw/dS+q0k46Bsziz7dVUTYKAXBznIFcKGRY0Xi4tFkOCNzTbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826208;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
+	b=t1CAqEeI1h1BqHcRgSwpBMFs5UKzB8VVKeBQgBCVWh89wNFBeu9EEW1++xRbMf0QT7Ml
+	 eyEsIxKxjqwL6ENu/ofWkTYT5UQ+5MYmmcfrZmuHMCNRhmwZP94mcHpTZoYUVGmNK+B00
+	 wfNiOVAUfXUs/u5hWkYYjYiJAA3OjvgbkivihKW14Yl2uAuWaa/MCdHPjZ319gVPurOX/
+	 H+7YzvD35FUSDwizuYc55t0H+bXla3Q0RJgcisF7ebVkDu3FkeaH7j2YUYtX+O5rmbyod
+	 bAcT7Ife067LGOz20HXez5pzdtumwHgBlIhoJJSiwsIIQePnNzUedydIVsQHmy5N9tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EaciUk4w;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cfaGxCrZ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F41606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F41606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F59F606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EaciUk4w;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cfaGxCrZ
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9EMGWQ2019508
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 14:23:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	rVEEwELi+7HDqG8CG+jebuAbgCyL+bxYAzGWgbjLvOs=; b=EaciUk4w/cirRjL8
-	pjAftcQmCd0RQINRlO1+LOoR4IJZJEQi0SXwwi0kKrrQ9DQATK8nJM1Njdbv5n2a
-	0ja8vFzMCe6MDlXNEYWVHFYLXjPJXmdfaqo1LAKU9iVhYX9rHRr6qPXtTGyuWmpU
-	siYuc+WrsRTcMlLiSelZ7UTdmpnFakfkkHO5rQshXk+MSVy3h3S17LA3Q3cVmT0M
-	xUonvaCvvrIb/RwG1aH5Us7lmFJl2/K6OvLY+eacgby/mUuG1w/YW65lBGcR3VXX
-	zaoeH9OUIgmvirNuaPMqzqv634RXx4qn+hl5RnJE95UU3CRKYIAYERSwr/l3J48w
-	2yTIfg==
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pn807v-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:23:17 +0000 (GMT)
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-5363b06bcb2so20025181cf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796826197; x=1797430997; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rVEEwELi+7HDqG8CG+jebuAbgCyL+bxYAzGWgbjLvOs=;
-        b=cfaGxCrZy0xIfpJ+j/atQ3TwfWgtw5r92B4+XnNgJrhQOuor9BRAlBt6Wlnwq3+4s6
-         OZ/iH9s9rs0kpu49EvXPnOQTjy9aqRH16B5p7wIFCsSvTUh9jgo1leguwIWYvJ/andTI
-         yaqgxdirDhNxdA3TAU1SXhQ6I5TyR7rMgNfCB1+rOJzaB22C81oIVLZawveu3JTu5ESo
-         BbOS5nfZPyNdBgErj5V0fjDdWEsZ+p46+XQIcrmjCpWeQlakgsMybh5JIxrohawN3YZw
-         HITkXdkBfXTFNApW/Y9i5aYZIE+3PW9aQnV6/wiy3qvsakllTarReQnSxN6g/JeppGMt
-         TT1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826197; x=1797430997;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rVEEwELi+7HDqG8CG+jebuAbgCyL+bxYAzGWgbjLvOs=;
-        b=FhLM3QeqNlssegE+jtxVBTewSonTfCdXw0OoeNlp+f/6DHOL7QmlsJfDFvRd4Lo2IZ
-         IZYbGwdYUm7aOVPxZ/Ot/zr62bLt0oNDIgv+s9soWJtTckAnmi+NvgnWXcEmMy11kHv3
-         fjY8ab+7HlQuy78dRnrmPg5eerr3QRcej7HfEPT2TdoLjBxadUB2/ml0jYct/kfDmBkS
-         dAclzaQR6zq1mfqCZJC8kt+mzMtM2MVESMwzEWFLExABFBGmehWpROmcOhoQgK5q6ZsA
-         e5/nSmONbkxfOlxzXco3xbxhVzO9K6t9tvQGtjwBJxYdktfy8DtCazKqREFUd8odkp7g
-         mVyA==
-X-Forwarded-Encrypted: i=1; AL+hErHAe7p9VoI57bVz0snY1Nvx8ycbHoyM8/NE1hLHtEo9ZlOBwKD+lAzN+k2H90ZiHflL1doSIeN/xTOS9dY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPLwgl7LDERwktHfbhuNp/MSB6AHmEVw8bL+LfkglDAfiPu7lU
-	hK1wrkUlHpS1snb8O14GIsuejZr0K1J8FwRm36rgZ1W9IMDent+Mz5FEAh9ox7vaWdBqsg5sVGi
-	9FHtqXCdKVLpJyrEdIlNnP11Z3/mm8zkzw3LHvtHCcV8pMN+brNXHuGI+rGIWpn7YdAo=
-X-Gm-Gg: AZFdTZeEdO7lg9KL+8wWmjDIdT9dfyPHMPmcOmiEI5Blgmj/BjxiHBqzGTvYpEe58iY
-	9ZY49MPGYxEsdG9w7cNuPep4KMDNph+Bc0w3LsneHmPnHWV8XdZGEvHKRwBWTTognAbUJz2CKAd
-	3R0bUjEHiZMnKsJtTF4WVnMKSI2bYGsejW7ki3v3X2SEbTrZ54c5HS6TpE6oIZnAg+o1LATpijG
-	BVsE4duUBJ6wwWzb2HwJNaPPKflgKH6gmVnYK2Oc9oYkOG3wrq1eaSFprwzsmPRTcP/I4kf4sQo
-	Y1e2Gdja8qh7BRTN79UJmo6/qQ0QQGVxQa2rHA/w0T5PFDKJAHbpyjZMgm4oKjmV4k98P6w0BkX
-	az5z6TMD0NiG6s1ZgisEKJQkOrLewHJ9y1ta0dKDToMQbWhsvq22laOp5PyiiA9eMueT1OUEaja
-	4PjcmPI1CKFUehN4CwPpEl8W1/cgF7f19tZxdS7yK1eL7AHHAwA5lxZ+viPkwmkQ==
-X-Received: by 2002:a05:622a:e4db:10b0:545:de78:a6f0 with SMTP id d75a77b69052e-55e7da31b14mr28350291cf.41.1796826196612;
-        Wed, 09 Dec 2026 06:23:16 -0800 (PST)
-X-Received: by 2002:a05:622a:e4db:10b0:545:de78:a6f0 with SMTP id d75a77b69052e-55e7da31b14mr28349861cf.41.1796826196052;
-        Wed, 09 Dec 2026 06:23:16 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d10704sm38011635e9.15.2026.12.09.06.23.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:23:15 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Hiroki Nakajima <3na7nanana@gmail.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] gpio: cadence: Restore irqsave locking for the generic chip lock
-Date: Wed,  9 Dec 2026 15:23:13 +0100
-Message-ID: <179682619041.61952.5588772937108892219.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206032608.4004905-1-3na7nanana@gmail.com>
-References: <20261206032608.4004905-1-3na7nanana@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AFC61F00A04
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796826208;
+	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=HovEwJGiY6Y1wzMxYTRfhy5EIG5NSLU8k4lsk1BeUOgbABjaQkgq2ZEHbkjCs7JbE
+	 YyTUKpG2MKn2bBr1U+BGkM8ReJGjEuseuSmRHZyg3RtROoEQmNLJVKBaEERSKi84C6
+	 JZJPKDkp8s3wEFn4mC/aMlCCydgwUaPN7TYhnMl3g7jVHwYdf/SFiZHierjtV3Ml7h
+	 yqZgNY2lqWERmGOYXBj+8uql1ECx6tzcL4sJBzsQSTHc9v0GgogyODdEpTBh7YYQNi
+	 pB1Lzs5V6uhJzCHYjiV0x5Kr2kLFMEcZYJkMzQxJLpRUMm0XC+NaghuorwIiYhoDaU
+	 C2WFsABan+dHA==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3ae85add4dcso8856381fa.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:23:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHyfYYJ2siRjlfkX3nfF31aaWQUnTOc5e5Nok9xUkAEhAmXqv9dmDnCHQ06kBKUeMCM0vNtGwqQchMbVis=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl8xgxOQjOSCTY1BWz6TUzkVBT3/GzfmWFhQV2yL0S4fm/egYM
+	RiuQ0X1eMCaj+BhBd6cfoQI9Bq+FhgeuYi/cByqpp5BT86ziL83sNFlWYFbT33myjG4j9z6zT4y
+	BCAp1NmjCiiooreJcqFj27ZRiAXZowvI=
+X-Received: by 2002:a2e:a99f:0:b0:3a3:3170:5420 with SMTP id
+ 38308e7fff4ca-3b044595cf2mr7099541fa.3.1796826206534; Wed, 09 Dec 2026
+ 06:23:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,52 +59,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: uu6ZiE0YMCgNbkexfQvj4RHM847476O_
-X-Proofpoint-ORIG-GUID: uu6ZiE0YMCgNbkexfQvj4RHM847476O_
-X-Authority-Analysis: v=2.4 cv=W+etxhWk c=1 sm=1 tr=0 ts=6b196455 cx=c_pps
- a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=S4TM6jS7IteZwYuezM0A:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
- a=uxP6HrT_eTzRwkO_Te1X:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX/qlQNEBXSUHB
- /y4HyQa0CztEdl2knq42ZHKfB/Yahia5gPSiiOiAwm1LN+VBONCq/fEIi4bu3t6wpgFbv7NQ7vC
- MdF2zPITYNtlSGp3Zd1g3Q0KAgTQ3k4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXzW4kmH9mAfeH
- CB9XD/18E7F5oCvZQ1apSLpXAu+AfkEbED4/P6wLkLdvBAhKe4C0dj+B0NY8pE+bo7wsopCVo7k
- HhKCSagyMVLwmYVKWtn/0wqp8o24E3iMJaHEzMgq/epmv4LTWBZ2PMQDjXJfXbX5YTDN93WScpz
- 6KE5Tmh3vUm+SKE8PoEvnzKwom44j1jOESmyoWFa8+LMbmdJgZ31zaWOE8qk0ViV00mgKRknUkE
- dMhTotStqR8uzVrUlDb3hY6KE6XOu5JLvpaketRgu/O52b4WEmCNY4lFKfqHvHE3OfcfQPoPC5g
- FCdVbt/hr3rMtiYizdASf2poN8wVcX2jnemRZU8HCOi2yZhYTQFDaIopn22UQZwjFvvDuRNYLrp
- 9asocD9jtYV5PxrfiVDj1Suwa7SjVoV8YEbUsS0HyJQqIdG2pfApAnXI/0bNncqYLEEOkBzWAjG
- jTZI9eI0OleJfAUl2bA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 adultscore=0 malwarescore=0 lowpriorityscore=0
- phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
+References: <20261130052956.216825-1-alastair@d-silva.org> <20261130052956.216825-3-alastair@d-silva.org>
+In-Reply-To: <20261130052956.216825-3-alastair@d-silva.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Wed, 9 Dec 2026 22:23:12 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
+X-Gm-Features: Aa3M54osC6erGYVgE1Mdo8-Xgbiz3HiPjn6OipQg-pSyh3tsGwXZ7tCc19jtAVI
+Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+	Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+On Mon, Nov 30, 2026 at 1:30=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
+org> wrote:
+>
+> Add the initial devicetree for the Xunlong OrangePi 4 Pro board.
+>
+> Enable UART0 console, SD card (MMC0), and the AXP318W PMIC on R-I2C0.
+> Omit audio, WiFi, USB, and Ethernet for follow-on series.
+>
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  arch/arm64/boot/dts/allwinner/Makefile        |  1 +
+>  .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 72 +++++++++++++++++++
+>  2 files changed, 73 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-=
+pro.dts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index cdeb966031ee..199ce022d94d 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -72,3 +72,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.d=
+tb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7a.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-orangepi-4-pro.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts=
+ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+> new file mode 100644
+> index 000000000000..68ad09bb5d3b
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+> @@ -0,0 +1,72 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (C) 2026 Alastair D'Silva <alastair@d-silva.org>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "sun60i-a733.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +       model =3D "Xunlong OrangePi 4 Pro";
+> +       compatible =3D "xunlong,orangepi-4-pro", "allwinner,sun60i-a733";
+> +
+> +       aliases {
+> +               serial0 =3D &uart0;
+> +       };
+> +
+> +       chosen {
+> +               stdout-path =3D "serial0:115200n8";
+> +       };
+> +};
+> +
+> +&hosc {
+> +       clock-frequency =3D <26000000>;
+> +};
+> +
+> +&mmc0 {
+> +       bus-width =3D <4>;
+> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* PF6=
+ */
+> +       disable-wp;
+> +       vmmc-supply =3D <&reg_swout2>;
+> +       status =3D "okay";
+> +};
+
+Add &pio and add all the pin group power supplies.
+
+> +&r_i2c0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&r_i2c0_pl_pins>;
+> +       clock-frequency =3D <400000>;
+> +       status =3D "okay";
+> +
+> +       axp318w: pmic@36 {
+> +               compatible =3D "x-powers,axp318w";
+> +               reg =3D <0x36>;
+
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+
+Use interrupts-extended.
+
+> +               interrupt-controller;
+> +               #interrupt-cells =3D <1>;
+
+All supplies should be listed.
+
+> +
+> +               regulators {
+> +                       reg_dcdc2: dcdc2 {
+> +                               regulator-name =3D "vdd-cpu";
+> +                               regulator-min-microvolt =3D <500000>;
+> +                               regulator-max-microvolt =3D <1400000>;
+
+The schematic I have (from Orange Pi website) shows this at 0.8V,
+powering VDD-SYS among other things. 0.5V is definitely too low, while
+1.4V is likely too high.
+
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       reg_swout2: swout2 {
+> +                               regulator-name =3D "vcc-io-card";
+
+And this could be named vcc-3v3. Since it just provides 3.3V to a lot of
+things. And if you have this, then you also need to describe dcdc1, which
+supplies swout2.
+
+> +                               regulator-always-on;
+> +                       };
+
+Please describe all the regulators. Either they are used, for which you
+need to add constraints, or unused, which you add an empty node for.
+
+The schematics should show what output connects to what consumer. For
+the SoC, the datasheet gives recommended voltages ranges for each power
+input.
+
+> +               };
+> +       };
+> +};
+
+Missing 32.768kHz crystal for the RTC. Add it now so the clock tree is
+correct.
+
+And you can consider adding the LEDs and external RTC. Any other additions
+that don't require extra bindings or driver changes that haven't been
+merged, you can fold in directly.
 
 
-On Sun, 06 Dec 2026 12:26:08 +0900, Hiroki Nakajima wrote:
-> Commit 76045e90400b ("gpio: cadence: use lock guards") replaced
-> raw_spin_lock_irqsave() with guard(raw_spinlock), and commit
-> 47ecff3839ca ("gpio: cadence: use new generic GPIO chip API") carried
-> this over as guard(gpio_generic_lock). The plain guard leaves local
-> interrupts unchanged while cdns_gpio_request() and cdns_gpio_free()
-> hold the generic GPIO chip lock.
-> 
-> [...]
+ChenYu
 
-Applied, thanks!
-
-[1/1] gpio: cadence: Restore irqsave locking for the generic chip lock
-      https://git.kernel.org/brgl/c/e78236a3cada1e34587aa9bc6e31130b91827ef5
-
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> +&uart0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&uart0_pb_pins>;
+> +       status =3D "okay";
+> +};
+> --
+> 2.53.0
+>
+>
