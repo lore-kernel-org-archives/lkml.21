@@ -1,86 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855017;
-	b=Fb5SmmKEwpnIYGY9du3AwCEd55LRxd/CqhdUmHvCniK78uk2lZgtAntVJMddQFMiW++K
-	 uwu8ySwioeRkSPmSwjncTDOg69hcpRWJ9ewVvyo5UKcK13wFHeJjcbnI6xg8Ke5WxKrXk
-	 U4U2WOjh7R3l+heQBSLGHMyc0SJAbmWzjoPLZOLYpG61Q2TwIZUWTdyskocxvGajVrgXw
-	 0TdalAuSAO30DFPk7falygefwUlf9nqE6Xcw2K75vPvQ0YxVrqdgaRYdEy5UAt/yB2hmU
-	 v3utLI7y/cWvCkBumT5c5DPFALwDg/iJZA+/Mbc44q6ihDzBzs2M+MamUyi2JI26+hA==
+	t=1796855121;
+	b=QIjpkGQ2raGS2zMw/McczYASEjobVDCqTVbajeSAWQjVOya0WW2+IL70jYKKMI8QOxQb
+	 mLjFKzOR9zRwJt3F1LbpxIX9LHGkPJdYs3NVPTi0wLvPW/qg3GC6H2IImrDY8bp9O3WcB
+	 TPflGwJTxxZJ7sGj+BhQ/05rfZkk4CHMZkvIiNGwZMN0y3AT2XGDZtNTCK2q+kr5CiVDk
+	 MTiiCaafQN30Yf/RBFHLrBqP84AlLTHLo7h89YXcnO2sJuyJJFgReJut9G5JRaxG6siCe
+	 p7cV2MVmO2kuKQPWHQd4jeIu/fOQbh4ulLiMTwi0R3iVEbw1dRcQRNqaTXyW8i3k+uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855121;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
-	b=LJ2TCcCRnnkGOzeTer0iZlkIkAfmRRwgnSxwsT7qu4+BEUUeH/5haRImV+9DspjbDemb
-	 53zogeCs17SmVryH3kS0DkQUU/6yJUgDNTd4+Z8uONbUOHFoRQiNc48HMrOhuc6GMqoY6
-	 gSYILHfYQtUuC0W715U7KOrArnsWe4tHJPqxuoL6LsdpH5xVN92W95vIl6U7Bi9ZdUeDM
-	 8jGGmzLBaWE84RavyKLQOTfsvQFmBOmzll1+MO7iOWKKw6ticKd7MxTt2isZ69mfOw/Dr
-	 beYzQcAZCGljAtZ+wiL0yA3AmeU3XfGBJRNmaR96xf/ljjfZ8oHdYGg1CLZs673UaYA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O/H8BzLCy+SiBTu1LmIUsUIqSeOXeRYAPRUFY9s2S34=;
+	b=yhS5ANqoA5iWm0P6I0uD8oGgz3fYthi1XbPXcsKX4oa0u5IWOC2E3jLfY6I4qXwkcyW1
+	 NsW8Mibiep7v0oRRaErhjbJVyQrNjqsdQTFv1Y0v6Nf1cs7nRTSgPCWDy/oKczRgVEHKN
+	 +dykv33/+fCSFAFsRFMtdgI5B3RsIGHMzj7GYHCpsqbh/IHRd6BbxSobLlAO1ubw3k4i6
+	 VF/6CVL0GnlvSt1DHDtR0klXuQcTnOeis3OGNZy0Y63KGER1Esm97/iFK6ynSDd1+TCCh
+	 fLyxjmCVg89PEH2hNjqd5z2kcjSlyfud4AQuPs7EuWmRpEWJQjbEVw36q4IzTXHUn3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNV+ChAt;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfrPJZnl;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAFE4606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAFE4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00477606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:25:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00477606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNV+ChAt
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so13942855e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:23:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AfrPJZnl
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-387486ad5abso2915304eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796855015; x=1797459815; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
-        b=wNV+ChAt/NZGvbyAoQZJiGPll0lZrljUp0k76Bh1KgE/mLzbyIwSfJWnzPlkuhgpzl
-         ZTVZisPXFPbeB+TBGWvZFm0DaogyYeYFigTExDjfcc0Oiz4q0ESimxySM06r8TQFr8HS
-         iGnJLDzIj/OujAv8Sm4t3a2N+kdpabRV41MVF34xfQlmEyseSFvvhefHmbVtY1FOL49+
-         Oz0yZqOqw70YCoe5IOkp7740A/gQibiJ1A8LX8A8rIITZ33eKrSjHAxkr7ROISSnzdlv
-         MnvIeNH8I5B4A9d0WDmovNpU2H0pXXylSD52WLgymeD71W7mPny7jV2k0m37IrPk5NYF
-         8jIw==
+        d=gmail.com; s=20260707; t=1796855120; x=1797459920; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O/H8BzLCy+SiBTu1LmIUsUIqSeOXeRYAPRUFY9s2S34=;
+        b=AfrPJZnlpQe4rVkKY4uT1ZSENdfImma907I4mNXmPC9RI9r9kl2718GXxBnAi6g+Bg
+         cdoJSPvrkAKMwsWSL877Ixcp1tvF3X7H4+lZCbSd5BDbgPbpjW9HQV87hUr/gsq9DDqm
+         7r3ECs4lq0rb1CWHbJq1faAxoUw+dwLg92rcb3Jsc5F6foGWHCjlpokU8Wy4Y2pHVGF7
+         jSn87FPx46hL0fGEXsaM3041d+sasJ13E4tJyBd6cXZXHGpBlPpZNqCNWYLdpnDg6yvs
+         Tqj+qdQbC9LjOoA0c86y+leOIdG03Q7QOHr38dA/THuAJ+4ZFWT90jANeGZygr6LPmkp
+         l+Kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855015; x=1797459815;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796855120; x=1797459920;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
-        b=2pJm5ClOe6+7ASauy6iUJ2rUpBCVnEqjSOJMv5w6Rt2cPVy0fGN42NxsO5CFZjI7az
-         D4BIS4qZ48ra+5ZLB2SmgcAUJddS46YA8NiS43NkDJqC6ZJPTHZL3OcA4ERdUy4QF8eK
-         hKDJL5r0fDsyKM/soYvoLF7OydUebSFDosmjqQrFP4H0ZFftO7ygexCcQa4Maf2f5zTk
-         7/4Qiq8mP0XBKOQyiBuMf6v+TM4Z6zVjyaEf4WDayRuYP0aHJzy9Wuw2poxteDysruQr
-         yYpNRj/IG6cJpsfukUjyc4VF28xAAgu8RPror5ceqWQXTqmDgA7IiaUPCzyATMRYRUfB
-         kDbA==
-X-Forwarded-Encrypted: i=1; AL+hErEKcwOvHU7IKjLb77NrXbKxp417j5m288CkiCwnDQHIlOy+M5PmbY1wU8mvtXdAXTE9bRAnm9TEcZBbIaw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/nGf/+31vDbsr1gw3mBwTi9M2HpUUwMxmb83yy05cTa0VS6Lkh
-	9yQPJrUuh7GsyhcHuUxHMBiwuMrmlJe088EnAJAc1Ll5INvj8ILT11sdKBU2i+IxfRE=
-X-Gm-Gg: AZFdTZdn9BatVhfyZB1GQ/oqkn1dr4SZ1gguggqCBccgJhiW78yieD6LvUT+t4ZaAig
-	X/KgYXtZCSieP0ebzWsGTEXDSLTxu5bXzEbSD9qJxBZUe90NC78C/Qx650BSlCALd41IbvXGUcT
-	qWAu1C5JVXxwTOwDMv0ChmlTXcdMgw4kO9j+HP8LHbiOKzBv6dyVjvnzhRCCUV0RaA5q9oBIMS8
-	n3pXLAjJhzmossYoAXOX+wUju8bixhbOSu4fgi8/1e2p8yQg1msjqE/0rkkFP+eTLFwoCzmkyZe
-	P4VWSDha7lGCIXvfSt/Xyc9BE8naH1Rg3JR91Pcwa25cLtPmnl2I0ecb+kAKkwDrIWh/N7aI1Jd
-	SMczWmBQbG81iGy/iuc+MjBF5A+FTSfJG4mfJ8imX6tH54fwqpSPi1lvkpVnOyjggBfMj1I8M+0
-	MlF6CI4oEAeAog1boQcyyoBNEkQ/+JoqTz7igWq0gMjAhcfKQRulj5GdzZzuNc+ExOnGJyjQXXk
-	+z+5G1AsHD4j+BXI+GFqTYr2ikR5aV3uYcOhdIv0h2UHzojdXhBZdzC7KBPOirrRNQ53quI+Aqa
-	8luXsZbokJXRv5T35Y4gB23xK0t32aldPh0/yL6njw==
-X-Received: by 2002:a05:600c:1e22:b0:4bb:e7b4:31e5 with SMTP id 5b1f17b1804b1-4bc0ed3bbfdmr73783975e9.9.1796855014806;
-        Wed, 09 Dec 2026 14:23:34 -0800 (PST)
-Received: from [192.168.0.167] ([109.77.105.118])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1aadaca9sm5716735e9.2.2026.12.09.14.23.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 14:23:34 -0800 (PST)
-Message-ID: <cd7d1ec2-79bb-4f1b-bfa7-3490b4f3756d@linaro.org>
-Date: Wed, 9 Dec 2026 22:23:32 +0000
+        bh=O/H8BzLCy+SiBTu1LmIUsUIqSeOXeRYAPRUFY9s2S34=;
+        b=hA1j9Z5jJM8FIzeEq3uW0GZ2RmPMb1HlGSNxPXWeNCzhZsjkAdAZx0THyt96Q4JCHG
+         +puu7gPVnNhgIXtwgCpLjBbQ60zpbOo0nMBHidWYJVIf8fWYJ+LTJgpaBBg6kiIpiEEC
+         R1pgjDg6bkXgIKhhOrAVvV/SBXZ+DRX4YMJjZ4860R1aPMWuKjaXlbM8TzToGVx5D9Qj
+         ClCkB0lU2SekWhOSRApHqlWRWOsNthX6XnN0kZUrCVCoibaUMrhV8yR+Vx5ARiJgantx
+         Qlu5zhmOfS7aE7ltId9f68Tk9y0i0PkcUe/0CqUg2ZGHS3FnB28WZvuh+jYVCsFOaKv8
+         9jFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFa0ANajR/apAsdB7eKl35VO1ymOqcD6vN4oFYVZylYxevRFs1TgyhE1/Swmc6hhUta2WH8h5Tm0UZmTqw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoKgQKm9GAp9q1w/wnKQNEiPvAFqrO8YXH778nrkjCaBy/hzF+
+	bY2FaTGtL/E8Ac4hbkqKZK59IdmatCFCyB4nvZPb7RrnyKGEx5W5wEvD
+X-Gm-Gg: AZFdTZf6PDqlbO1EnHxWc7NQ5Kzeoq5eMHDtQZR09Bb1GonJow+1JH9Z+L/9K6wjFNB
+	Bw5Z8kat6YoyY9BYokHpXq4+JarzWXcSYO5MgisT+i32DdyKbXdBLPnJF/ySbV9fgUaZwqLirfH
+	nPBgqGS1wmVbAUtp+OKs+bVnATSDuEFzmS4AzqPbNdqyLe0hoy3LuzxWIHH5xw5tv8H/MksmX0k
+	+q3z9E/1u2GAN/QjEiDe4utICxulqXWCLu+ySU/l01T7uDebDJlOrOalrxmM3cBKw1LRL1zMr7p
+	G8WhKzYS0gQjGcwuEFS93NsXwJSSPFZ0TjDGDF6nE5NdBX7GVYM1hznhTEKFwpZgRIwG0Cm7tR1
+	81K5yNvp+5P8BINFHIXc8tzIczB2Mwo/Oca4o5ZDiA4i+2tGtBbpNGf4ErucK27sXeAKDRveGxM
+	NP761T4wPWhYFiKTVNpzilZjGxSDEsj52mL2UangRL/RQBKZPx/4r7+8447BXH2NYJaOE24oDd7
+	CxbsfSipekTHQhB2sKwRwcXSBExvx3W0xE8OlYckzEOHxyGCbDhZ++WUBFsCsXrzWetqSsnLGIc
+	/dZfEu3zgp+KUZ7TL6plrBl8f/5n6Hiut8nzZq8oGLDxySFGwkvpGNz4ow4Qx7jHxqowCNu7Kmb
+	kCElQaXNKZe3kpi10+tWVskOiIGtdarNK6NLa2pK2pYsZgPHA1/OSSrDAplgwE5Ui5tpoLq/We4
+	xaRg==
+X-Received: by 2002:a05:7300:f585:b0:386:e571:4bb4 with SMTP id 5a478bee46e88-389bc565bafmr3679938eec.13.1796855119778;
+        Wed, 09 Dec 2026 14:25:19 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef98e94sm10702460eec.20.2026.12.09.14.25.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:25:19 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: linux-serial@vger.kernel.org
+Cc: Vineet Gupta <vgupta@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-snps-arc@lists.infradead.org (open list:SYNOPSYS ARC ARCHITECTURE),
+	linux-kernel@vger.kernel.org (open list:TTY LAYER AND SERIAL DRIVERS)
+Subject: [PATCH v2] serial: arc_uart: Use platform IRQ helper
+Date: Wed,  9 Dec 2026 14:25:17 -0800
+Message-ID: <20261209222517.14081-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,42 +99,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] media: iris: give the gen1 encoder the visible frame
- size
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
- <-_DfkPJ5NFejYj3Qot4m1VZI8zhsas87Z9dTRc6kkHojOZZZ9cQBsVNeviTnZ5D31cBaxN-zWmGDnS9lx6vDzA==@protonmail.internalid>
- <20261206-b4-iris-gen1-10bit-v1-1-a01a8b901ce1@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261206-b4-iris-gen1-10bit-v1-1-a01a8b901ce1@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 05/12/2026 23:09, Dmitry Baryshkov wrote:
-> On HFI gen1 the encoder input and output resolutions are set to the
-> aligned format sizes, so a 1280x720 stream comes out as 1280x736 even
-> after userspace crops it to 720 lines with S_SELECTION: the firmware
-> encodes the whole aligned buffer, padding included. Formats whose
-> aligned height differs from the output alignment break completely: the
-> firmware does not scale up, and with a 720-line QC10C input against a
-> 736-line output it returns empty bitstream buffers.
-> 
-> Pass the cropped frame size, limited to the raw size, as the input
-> resolution, and the same size as the output resolution unless scaling
-> was requested, as the venus driver does for the same firmware
-> interface. The padded layout is already described to the firmware by
-> the plane stride and scanlines.
-> 
-> Fixes: 92e007ca5ab6 ("media: iris: Add V4L2 streaming support for encoder video device")
-> Signed-off-by: Dmitry Baryshkov<dmitry.baryshkov@oss.qualcomm.com>
-> ---
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Avoid calling irq_dispose_mapping() by letting the platform_device
+machinery handle it. Also enable possibility of handling -EPROBE_DEFER
+and other errors. Handle as early as possible to avoid doing unnecessary
+work.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+ v2: rebase
+ drivers/tty/serial/arc_uart.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/tty/serial/arc_uart.c b/drivers/tty/serial/arc_uart.c
+index 55526de22e4a..b25039c0267c 100644
+--- a/drivers/tty/serial/arc_uart.c
++++ b/drivers/tty/serial/arc_uart.c
+@@ -30,7 +30,6 @@
+ #include <linux/tty_flip.h>
+ #include <linux/serial_core.h>
+ #include <linux/io.h>
+-#include <linux/of_irq.h>
+ #include <linux/of_address.h>
+ 
+ /*************************************
+@@ -571,13 +570,17 @@ static int arc_serial_probe(struct platform_device *pdev)
+ 	struct arc_uart_port *uart;
+ 	struct uart_port *port;
+ 	void __iomem *membase;
+-	int dev_id, ret;
++	int dev_id, irq, ret;
+ 	u32 val;
+ 
+ 	/* no device tree device */
+ 	if (!np)
+ 		return -ENODEV;
+ 
++	irq = platform_get_irq(pdev, 0);
++	if (irq < 0)
++		return irq;
++
+ 	dev_id = of_alias_get_id(np, "serial");
+ 	if (dev_id < 0)
+ 		dev_id = 0;
+@@ -609,7 +612,7 @@ static int arc_serial_probe(struct platform_device *pdev)
+ 	}
+ 	port->membase = membase;
+ 
+-	port->irq = irq_of_parse_and_map(np, 0);
++	port->irq = irq;
+ 
+ 	port->dev = &pdev->dev;
+ 	port->iotype = UPIO_MEM;
+-- 
+2.56.1
+
