@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829680;
-	b=VPyamdk5/qRxcHu1zjY4jhvOG8FdMNsFGEVo8ElyG4XN1yvaj7Vbg2rToOebGeZuUzk4
-	 1QU0PvCwl0Qg3IFZUfENnuUtS5DxbDN+VbzHh/1WDrA1Oie4tpy3zjmpuLiPW+90fwWht
-	 1CmMXU0gEedA1XrzGfnvKLbHVEVTIhwqxFIoYMa6BSbJmTpVF/m/bxJVsJbAjpWNB1BIn
-	 hgXwrMeUHWR6N8QsL7ZdLLMsXt2JzTgPsNfn10xf40Kz5KAQXID07GJEpJWAPCTHTmqYd
-	 2cGwwcLpqBI4aNicje+zRtvTlOdcio1RrfGn6nS93qYihjEPVtUtvS+Hode/rFDJ2+A==
+	t=1796829684;
+	b=Qn4+D/VRPnu880i2xcmJ/XJH4XPuAQGiq+RbH4EfQa6ke8p/T+kPOHTew0P2Ctn9mROs
+	 7bbOM2roSfPkbIVvvcTugvlVAVJZgsDPQ/MbVLFzZgC6g5pZTvQQnVL3smiA3dXsF7Yf1
+	 Mxks6Nxmo3Deh64F1BmYZjHb1+fzHCwYi+vUDV0PSgrPN4dUKKfJ3nPOjx6ahzAPP/WII
+	 kAjd8pkBkOEERusDxpII0YvKo8wSSlPrxLmC+q1IT2AR0FqtP+Rc2kwxSDwoM7mFI3tcG
+	 q2VEeT1QcXOD5LFlgw/De7B5N0DWssPuKyDF/ffDzFR9Yy+EKr7jk4CHo9N+txueuLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829680;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=;
-	b=AXDNcU7AkmrOOFJ/w0XARwxXWks/llQ5jsumXukpQBuXeafHnF51U1hZc95FZFm6E4lU
-	 Yo++8fMmzIdS/49OGgJdvwm5xMLGtL7gyblZ46pj/qKFl2PMgRekcVEvGX9Pn6kXa3PMR
-	 PzFsgtq28VLE/kDPxVeoJKuqTUuzl3Jq1IEDst/TXnDsNltidsbaRFrvA2cxgyohrsj67
-	 vuFgoLmhGnZt9+bRTE94SxVkfott5AnSJlNPRc+D0Rwl7YeJi0Yy8T8/vVQ/uTOkcx7Fm
-	 CKrGl5l7Z+MEa96Sj9tbsJZTJ/zOTMgmr0hZzLq0fUYkBp5XcWcgdI+7xctwnhZ8c5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829684;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=cIla6+jMBgkC/NiS3cm+6cn/HmvK8B90By1ZADM03Qg=;
+	b=0FI6BZqMtZkapKbzSsMEQ4m9wsDN1bf2alo8gH8Rcav5wOSvExy3xSlv9GN7+QTGlMgK
+	 oCVp6O+N+sfKdbwo2yqfIuEJWClExQerZMmeHQB9Jh/rVOlIbsiNZqv07aNI+/6hKlkaC
+	 lxx3C/Z7KR/ylkW/by9FuOg7M/EMxnm6rQgeri/48T4mwr7xSDpXh18wlTnEjETfRuumh
+	 +i5s8BHzswmCOruH4r1HeXE+x7B5Ed3nRpleY9E28oYawdE010uvXs+Dkf1Db0utDuUSL
+	 HX8SBYGDwiQP+6d5sc8HqDcbMmtrj6uit8dX7LPckexCMr9dCTohgGCI050utTyMsbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCiaMz7B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=d6nipS9R;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0903606A32D;
-	Wed,  9 Dec 2026 15:21:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0956606A338;
+	Wed,  9 Dec 2026 15:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0956606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WCiaMz7B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48AEE1F0092B;
-	Wed,  9 Dec 2026 15:21:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829680;
-	bh=36YZDjCuPK0xKu2zNacq3psdAX13aHbWbSn3DZ5nlwM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=WCiaMz7BfYJ/Lxos9hq2nKR6Xz5z5h2YLUzl33PlfRBc6sIXRLx1nckGZHIcK6eoV
-	 hDfjic8+DiVLgozI4KGiQbEMb4ZTTIpXgFfkajFbId+rDncMDEFBIhu7uP+oXj3Yix
-	 3HMFtwbLcrBPmJcO3bNIn49OGRWpnz5+1OQtQ1fQ5XkmpfDH2GJ82vpYTnN97ykYeh
-	 Z6R5or/tmgKkXOzNTnLMXiPv2xTaNVgbZ9yHQK91atwpYM9fvcZASXiM3CPuLH4fik
-	 RWBE4JBXEw8RKiwXQN6yzw51me/gPlVM7sWmBdVp7DeWrQyQZyN1r9YLrcBSFfEDpj
-	 zLsUP3aXeuC6w==
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Richard Zhu <hongxing.zhu@nxp.com>, 
- Lucas Stach <l.stach@pengutronix.de>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Rob Herring <robh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, linux-pci@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261123124110.563397-1-stefan.ghetu@nxp.com>
-References: <20261123124110.563397-1-stefan.ghetu@nxp.com>
-Subject: Re: [PATCH] PCI: imx6: Use dev_err_probe() when parsing Root Port
- nodes
-Message-Id: <179682967483.651011.10934402957737964715.b4-ty@b4>
-Date: Wed, 09 Dec 2026 20:51:14 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=d6nipS9R
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=cIla6+jMBgkC/NiS3cm+6cn/HmvK8B90By1ZADM03Qg=; b=d6nipS9R+a3/LE0Wp3HuTSqNqS
+	MTj1GvfPStUP/r4ygclY7EMU3RR4yPii7HmAQxmDMDkNLoJWR1a2yv3Fh/ev2hcWvxF1/Ian9u+jH
+	ULBEHTWot0LfCROWG4IdjiVkTVVWSTLdRCBRdn5XmKBs2qPTEawKsNbWgIHKQ8VF9pih4nbtlHEHp
+	GPyn4UAFvOJkM4c9cxCs4MslJbtFaGHSzARQTNK6nk3jn7Mdro4FLCzLfPY/72pomRWd2orJGEnJc
+	hrhsMNkNk5HkLF4kwRly/V7AgrP4cBsA05G64iVVXzV5S4VISKohNNTukUvMkRNRsmk5IBGyjzAxR
+	4KMIymxg==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbJTp-00793r-0q;
+	Wed, 09 Dec 2026 15:21:17 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: daniel@thingy.jp
+Cc: arnd@arndb.de,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	robh@kernel.org,
+	romain.perier@gmail.com
+Subject: Re: [PATCH 0/4] arm64: mstar: add the M7642 SoC and the FFALCON 65S535D Pro
+Date: Wed,  9 Dec 2026 23:21:05 +0800
+Message-ID: <20261209152105.8-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <CAFr9PXng9w7uwU7ZA6Aff+2mGsfU=WmSn_sZOVLrRpWzctvfgw@mail.gmail.com>
+References: <CAFr9PXng9w7uwU7ZA6Aff+2mGsfU=WmSn_sZOVLrRpWzctvfgw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,28 +74,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.16.0
+X-Debian-User: emfox
 
+Hi Daniel,
 
-On Mon, 23 Nov 2026 14:41:10 +0200, Stefan Ghetu wrote:
-> pci_host_common_parse_ports() returns -EPROBE_DEFER when the PERST#
-> GPIO of a Root Port node is provided by a GPIO controller that has not
-> probed yet, e.g. an I2C GPIO expander. imx_pcie_host_init() logs this
-> at error level on every probe attempt:
-> 
->   imx6q-pcie 4c300000.pcie: Failed to parse Root Port nodes: -517
-> 
-> [...]
+On the IP question: they are not the same block nor a variant of it -- I do
+not think a driver could be made to match with small changes -- but they are
+clearly the same series, and a lot of the behaviour carries over, so your
+drivers are a very useful reference for the M7642 side.  I would be glad to
+help with the cleanup and maintenance of that pile of commits, but I have no
+hardware to actually verify anything on, so for now I am of limited use
+there.
 
-Applied, thanks!
-
-[1/1] PCI: imx6: Use dev_err_probe() when parsing Root Port nodes
-      (no commit info)
+On ethernet: I had a first look and did not find anything flushing the DMA
+path, so that may well be exactly what is missing.  I will dig into it
+slowly.  Thanks for the pointer.
 
 Best regards,
--- 
-மணிவண்ணன் சதாசிவம்
-
-
+Emfox
