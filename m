@@ -1,32 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835632;
-	b=UB5P6iu6NUhoL+BRTiJJEAGKIlFSbK9OdP4Dgga++FHLAKY2dm8I/NNYjsOzqmqVWrzv
-	 BBWqrwM2I7sMskX1cDhvpze4yjIJjZwT8DlUEeNmwbO7eoz63btcLbbBrcgSvLKNNVsMx
-	 KAk1xrl9aq/hvsc2bVidlMAzGtacTM74rFJ8ozQoIuBi0+L+5Q5fsizm6xnFwheCuMSNW
-	 ngCL4SrIa44ntMVPIQu9FzCpkWpcZ++ZHxswwy4RFOfJzteQnZgCK+RZINhFBsNqayeGR
-	 f7rSh/UXAcXg18KsZguBdz76hwJZYOckb/AJzam12EfbCR1oInkx72KzyoHMYMHsw4Q==
+	t=1796835643;
+	b=BgrfhcNGaXBvvpVsJFHQm/Y4j652Lgt1Do5m77bufp1BBUFzXlHPVRG7bhMG96Xwi/4V
+	 2V8OqJQFZwb2+VoF8ujIGQgXlstjynC7Wc1ggVBQYxRGtrQDS+2pNsFTatVa+FKpEZ7sz
+	 MUK9dbdVcUGGL+JLSRlE9Ii/9P438LEkitDqJZZSVHhtM4SiKhOjZvf7Bd7ptVTyRMED+
+	 jOKxLJF7ieBvGmqfSC+U598L2gbOw4tSyoPJxwnpaOinqepJ+Xq3x7wA93CmceKdRP/iw
+	 S5I0wC2LOGpnDfeu1hLHM50qgvHKrqRftH4TsZw29PvN+gEVXWN7ZWcd7YIMLc/wTOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835632;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=5C6r/06+FEbaMwimoAsMFU6Cj8gos9JP12cpu3qBsws=;
-	b=Y/GR2laQqbFW7EEyKz7ZvME+cfNzvZVyCxOnOtK8mICmwQDwjbQ708CFjDXEr4S/5B2n
-	 vxeUdbBMVlrh56vRZf0uZAEyyCcNz7a+MwxqRhK6aEpy8e1klRuhnhx03ocKPRCq8bj1M
-	 6MgscjAgdr6qn5hOBBPHZJnjqqVzNFAA9oD2MxylF+WVSpzPgZOYSLX3ZbXCT32JPntCY
-	 p4rJ0o+ijO+b+zC/fmNYd0KQqMP28XcrOT35tauAN5h+ITglNnNRVtdHpVihBRzGtV1xo
-	 nCAffwnu34SrzBnRmHr5TCMxcnL7HcAMmB5+3kYi4WeG/FaIJUscYmMZf69VWVGVr2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=yLQ1FhZVEIpZDeZSjOc428385OKhCAjpGltl6IjdXro=;
+	b=SD1gO50H8WOLZjaWGesqG56sy6oa0fNZgqD3DC8gjS7/YwN+ZzgL3zYF7zngPwpUewmU
+	 Bn8Z6BiYq2JmA8JApfjpk3TzQejMNrZK8OCDuhaMwx3Fso6hf1j5sHhI15ZgpE/jb9h4V
+	 FMwWmDB98D/cU4uioIleioQQ35HMkx/DW8Hx+f8UKpjkO0cjVC9XbI4DvUl+5rK/NbV65
+	 aMx4xFNSHofCiPvzIexwHKtub3Nbix6vdemibYy5ZieH6MvygEe6FWGR4HWP/aTbyFRbs
+	 o/q4kophLnKjJq/ptTglRSmw/UhO4RIZ/oWsKA+LYQsUY5Ur3JjZvSa8aS1r9gJCPDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ke63ELTA;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB359606A31D;
-	Wed,  9 Dec 2026 17:00:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 014981F00A04;
-	Wed,  9 Dec 2026 17:00:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EF5606A686
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3EF5606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ke63ELTA
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869accaac2so30473eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:00:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796835641; x=1797440441; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yLQ1FhZVEIpZDeZSjOc428385OKhCAjpGltl6IjdXro=;
+        b=ke63ELTAXdaEu69a5UMWX3SV9EXvc7SicCFaNdINFfcxxzMBYZ/upIYrecyiqdxtIY
+         qy6cpOpkin9xANDvwX7jo4QimcixcJ9UKqCq7WOk3CMmXXNpDl3gGJ0ThJEo/Ug96O/f
+         xj6TQvmOgP2zf0Bgcvz6uzruJXoAn0AmujfrVQs+IAcQ1WNoNlMwae+tF4fojb4OxrOw
+         XJK10sMqiGmZa/3ZkZFOsPxO/MuvrGsl22U1w8OFE+AKWs9hhmwngbhiiYkHS/36cYOL
+         eDTN8VTNt9rkq3NFHpVWhe2c+yagSZ67wFhXtJ8uEfRMHWAPw+HfhaB51QV7G8bGz4Ad
+         7dZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796835641; x=1797440441;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yLQ1FhZVEIpZDeZSjOc428385OKhCAjpGltl6IjdXro=;
+        b=1E4BOvtdJ1evt/6a2GTx8Mu0BNmk4cOWG/CH+1xFyrfJZLsgpMGUHKnmrp1UbR5fLQ
+         Iy2aZiqSFumXB7lwQXFkM3QZ0PbYdH5HfKETNbvlfKgNXKDUX3t1eqi4HdPMJlpeDiDM
+         ufDrHW5m/RVEmGDGkUonICwduNijNbtgEtHZ9yaBjGuaXQqOQzqu96Y4C7DBqT/9HfK4
+         HQ7kC6BTumBFO1KjeiHWBtKbRew497juKEMHNIegiPF9jzo2mTbTo4OYYZz3jdwAvI8T
+         MG4ly5mxlneedULCgYyA14UitebfU2d5OrPlXM2Fyq/zA1R53hFiVQ+JD2hYlRdm6HqB
+         39CQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5jY9MMcQQ2R/lA173bFwbLB3DABejGVEXfK3JiGli1hJI4PDV66MQNSEp4mk0eIKu5mMFpR8AxVkDfDI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmil2pAa9yBcC89e+bDSTV83oQzEXpELoTCzZtMXUdgalYVicq
+	Kdbgbi5lTEyNinelgdi/lqrbc71/sYbiDCPabMPKrap+/6eWZ9o5TcX1QlZP+bLyTtON54jyvw4
+	WqCg81mP1IrNhe2U1l7OU+Q==
+X-Received: from dyclv25-n2.prod.google.com ([2002:a05:7301:6199:20b0:389:abb2:79e9])
+ (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:2156:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-389ccaae262mr116833eec.1.1796835640441;
+ Wed, 09 Dec 2026 09:00:40 -0800 (PST)
+Date: Wed,  9 Dec 2026 08:59:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -35,57 +75,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/2] PCI: j721e: Put the syscon nodes after parsing
- their arguments
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Vignesh Raghavendra <vigneshr@ti.com>, 
- Siddharth Vadapalli <s-vadapalli@ti.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>, 
- Aksh Garg <a-garg7@ti.com>, linux-pci@vger.kernel.org, 
- linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261201113427.342670-2-a.s.protopopov@gmail.com>
-References: <20261201113427.342670-1-a.s.protopopov@gmail.com>
- <20261201113427.342670-2-a.s.protopopov@gmail.com>
-Date: Wed, 09 Dec 2026 22:30:24 +0530
-Message-Id: <179683562435.82809.18271074707301703282.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=904;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=DFiaOFAAf3Pp7vV+agzFyz4ZTibG8kgK0142Qy5wkLE=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGYkrpddURA5VnqsGofB+zRwRl9FjP6BgIrY4n
- oM2FGyuxGeJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxmJKwAKCRBVnxHm/pHO
- 9bx+B/oCXmWG6DpQ17XDHzoiligBinSW9UOkExBSsEZRB5c6kGQ0g3SOiFohdF/1uxTM2BUAtVz
- GaFLzl37hDvAGXOJl/gEDHh6696jxfBufzy2vd49Cz2vY9HEJ39MG+ix2Lu3PLhlvm8OH9Keswm
- O3szBxMbbh2PUyCjvLpJjAEVBMKVxOi2KtBtGZ3PegM1UeBDKVwfM4QBE+Y9NILjJ8pB+euGJWP
- WeDKo/TEbHcRFlgb5hCT0ocXBNS1GwN9n7khTkPc5qhseHWQp4vWR4jMZavhP//Y9uGudC/5XE6
- O47kE4RU6hOpk+T8ZTLihqXmS9aFloLBgaqRCwoDHxgnGnRB
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209165908.2656293-1-nilayvaish@google.com>
+Subject: [PATCH v3 0/2] null_blk: stop using page->private
+From: Nilay Vaish <nilayvaish@google.com>
+To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@infradead.org>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Nilay Vaish <nilayvaish@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-01 11:34 +0000, Anton Protopopov wrote:
-> The of_parse_phandle_with_fixed_args() function returns the node in
-> args.np with a reference. The j721e_pcie_ctrl_init() and
-> j721e_enable_acspcie_refclk() functions use only the argument and
-> never put the node. The j721e_pcie_ctrl_init() function runs on each
-> attempt to probe and on each resume, so every system resume leaks
-> one or two node references. Put the nodes after reading the
-> arguments.
-> 
-> Fixes: 7aa256234c4c ("PCI: j721e: Get offset within "syscon" from "ti,syscon-pcie-ctrl" phandle arg")
-> Fixes: 82c4be4168e2 ("PCI: j721e: Enable ACSPCIE Refclk if "ti,syscon-acspcie-proxy-ctrl" exists")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
+null_blk records the index of each backing page in page->private. The
+index is only there to work around radix_tree_gang_lookup(), which
+returns entries without their indices.
 
-Duplicate of:
-https://git.kernel.org/pub/scm/linux/kernel/git/pci/pci.git/commit/?h=controller/cadence&id=52aea5b45089feb62135665fb6c09e5db45013ac
+Patch 1 converts the two page stores from radix trees to XArrays. Patch 2
+takes the index from the XArray iteration and stops storing it in the
+page. After the series null_blk does not touch page->private.
 
-- Mani
+Not done here, as possible follow-ups from the v2 review: keeping data
+and cache in one XArray with a mark instead of selecting an array with a
+bool, and replacing nullb->lock with the XArray lock.
 
+Testing: a memory-backed device created through configfs, without and
+with a 16 MiB cache, on next-20261208 with lockdep and atomic-sleep
+debugging enabled. Write and read back 300 MiB, four parallel rewriters
+followed by a flush, discard of a range (zeros there, neighbours intact),
+an ext4 file copy with remount and fsck, then device removal. Same
+results before the series, after patch 1 and after patch 2, with no
+kernel warnings. Allocation failures and zoned devices were not
+exercised.
+
+Changes since v2 (all from Christoph's review):
+- Reserve the slot with xa_reserve() before taking nullb->lock instead
+  of retrying the store with xas_nomem().
+- A reserved slot makes xa_empty() false, and it is set up without
+  nullb->lock, so the WARN_ON(!empty) after a flush is removed rather
+  than replaced with an xa_find() check.
+- Gather the cache batch with xas_for_each().
+- Call xa_destroy() without a comment, and stop erasing the entries one
+  by one before it.
+- Wrap two long lines.
+
+Changes since v1:
+- Replace the accessor conversion with the XArray conversion and the
+  removal of the stored index.
+
+v2: https://lore.kernel.org/r/20261126212341.916839-1-nilayvaish@google.com/
+v1: https://lore.kernel.org/r/20261124033630.832566-1-nilayvaish@google.com/
+
+Nilay Vaish (2):
+  null_blk: convert the page stores to XArray
+  null_blk: stop storing the page index in page->private
+
+ drivers/block/null_blk/main.c     | 130 +++++++++++++-----------------
+ drivers/block/null_blk/null_blk.h |   4 +-
+ 2 files changed, 60 insertions(+), 74 deletions(-)
+
+
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
