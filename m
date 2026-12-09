@@ -1,79 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834584;
-	b=qz7VMbKFWMglXDv9qkUxYy7evm8fEZ72by7f8SfSWx88gzod1G0cwl6cryicct8tswxv
-	 HRsotOu51HbX2s1is+1k173Bvwm+LITc2SqOu7fUF2FN2vTCfC98e91ZQuv9dpcD/tg4d
-	 wOFyz7AQOclhREwmpnYtz256LOFULLGUqgwvDII26mYbEJabJGdioC1w1IF+mznj9nOWd
-	 8eXZdqzXHdJRU+bhYXp+T/LWFD+NNAeJPbx2xZ/0cuzAucJ5w5DMdk3GeXMSqmH/rVlv3
-	 2NPfiGi7a//8JZPKIMTimYs8PKbGS11yfBmJ9fHJzkuBaS+2ClKDV+K3PFAdng6+ntQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834584;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h9apY09B9SoxsfLU/4CBlaw03SBNWDmKl8sxMzmB+LI=;
-	b=gMNunkqMkdubVwCZ8kfIuON/nwE1VVVHe1vfi9gaL88Bi54z2QHAVag/LGzb4/wrri1D
-	 k6Jgk0BIZ+kysHjLAW9VtJT2h5sGukPq/doyIkGnxmgJZdE//i3dQ6Rf2VVLOZsPybkRy
-	 CBCkNQWH89/z5N6r5ZWlpOp7O+Kg1D3F2WiU+SXPbpKHQp8VpF5xnDepBkth3ezw+dXn3
-	 H4iVt9lCvja39M4oNB7rLTt7mLOfdQfTULXrqJwA022JhCQlsrFhR6DuGLR+zK1yAhGE4
-	 czhQKqcAI9j6KLBhlDeXX4tLD1fIF+ppaq2zVufE/kWPtVtti6Tb9LhAoYQDOPcx7VQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COIu+AHw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F4FA60A2630;
-	Wed,  9 Dec 2026 16:43:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=COIu+AHw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796834584;
-	b=EOhsiPXXZD7MwBALbJ3VtloyRM/j5hxrfZJVteBfkHiqBFLCIPlyz95RZzw6fSAKkpzF
-	 4g3hYK+H4ZGVyZ37EooqSDs+Bk/l0wPraTRik826cwaJxpPblgGSTT1hr2vzg3DCovLyJ
-	 YCBKJ+2VRja9wawKoz5cToO5RauN3H9gmzm7sLhMlntaBb5AkEEAKCmHp2t9YyQ485PCd
-	 XombZA8ByZgRFGVVKgAweago1+zeJWkSNe+ocriqSvW6xH2E36iDSpVmdnVYb2yg94uS8
-	 G0aXUDX60Eg6AjJodlAq7E4+1ERaWnMxyLE1B56SzA6Kg4U34zrjV6xxlG81Zq3zueA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834584;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h9apY09B9SoxsfLU/4CBlaw03SBNWDmKl8sxMzmB+LI=;
-	b=tN6vZjzQ9jU2G7aNBkRgulbWp3Q/Mr3JbB3bJLNx4CfgQ3o9DENQoSYrTd0JNDY5M968
-	 VgypPhtx1ac17aTKaGUpI6GAx559KVwdoc0PwBwtTnZjthYzldcAerTWPta79k1s7FJKt
-	 4a8sA+9w83Bh2uXeUypmmuR7Ppbxtck/Q9xnKZwGhE4H4PBfHltTNoJefj7Gvacmbtfak
-	 Ti0TDe1wKVPShspg6mHzUb4RN88/XU3SS4uCihqCaRKETUQ2yoR3bbjOnYH6ToauZg5oo
-	 XV/5+RYKBZo+6mjQ00uJTfWcAxNUnS6sIBtvbKuPMp1HWadwbv6p6GjLHYbTVMIgz5w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796834611;
+	b=hg1bT32lmUB0XT/lxY0JNt5F4eT4UPHgnkE2s9Dys3W2LqwSQKToQfY7LfuC675FQ4fi
+	 lomz/DhqvOPm3u0NCBSRY7sdJ2tQRn6BptwPFrO1C+DkdWfyvHJRYJTQyDc8qdR9urvaR
+	 zgYg44ReJKHwnJX0xbl+6hE6Dwd+rGAqA2zmCzTW3uYSE1gy4bo7nt/mU00xYkmB551na
+	 R2rHmMdlBP29ZYpy2hSUFSzXO5CiaWkoqckOex+mdm0Tp61C06fKREymAgcStjSn/44gI
+	 8BNkDTuPQjZX921tX6hd/G9rmN2G8Ldmlm1dJPKsGcAbuj9pyPur2EJ0b1/csEqWa0w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834611;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LM2eVmU8likeioR/5GlD2kAE8eHYvR+OvftVlZFIENY=;
+	b=eF9oOM1K015VzcQ8hW4MaRMZGjY3rFMUGHfzAKM92uO9f+ONeG9s8oF6/nHCe2rglukT
+	 yohJFZHNLiWE9GYa91MxN2/V0sNrOVbvO8ypmHA5BIcSGSA5NSe15KM1Tt4POMP2RIJ6U
+	 5pAn/0iVP8lXEdEZhyHxrCU1u6jk1qMPlu77vzrGtOXnmPu6O2TSmHStDM+bE0f+qV9+b
+	 Syne5NOqd0w/YT9GZi0JuNYnZEnE/C3/uQms/MD2/KxHjGUbI7U8HzTd66KXB+BeaV4B7
+	 NA4RrSTVHBjGDcCQytvMSZahhLCqWCY9YU4LeqQm/C2BzyDEg0ZH7/FPOcEXUxRRmfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UkeRYqTr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N2ZU6hw7;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9CE141F00A11;
-	Wed,  9 Dec 2026 16:43:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834584;
-	bh=h9apY09B9SoxsfLU/4CBlaw03SBNWDmKl8sxMzmB+LI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=COIu+AHwPvQnKI59VClST/rzlYBgS88YkqBoO/1VeGM8qLaSXwu+5o1kzoXc9kHc+
-	 f3PN2b1QPmpVGeftLYcBsa0RGYqCilrFfn088P26hBZg5a1VP3XNpnJ+2tu0fwL8M0
-	 UoeKNNOQDtNV3m7ZjwhVL/ph3zKLL2DdnnXoLIKOydiUTWm2KYWZxgwX/tF2zEKu9x
-	 vGgFGMwFdVW3B7KpDDmqLWw/N9tFiBhuMWWDGKAal9icCsSMstgsGPqi0OR/whK/1G
-	 Yc3Yn/q3KTI2i1QGBuaRwcvrk0FiYaMve04pVntXr6cIcYxtJBD/OMEDSPCkeu0QNn
-	 YTsWs/f/y88Cw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5A58A51A7D;
-	Wed,  9 Dec 2026 16:43:00 +0000 (UTC)
-From: Ackerley Tng via B4 Relay <devnull+ackerleytng.google.com@kernel.org>
-Date: Wed, 09 Dec 2026 08:38:49 -0800
-Subject: [PATCH v2 9/9] selftests: nfsd: Run fixture teardown on fatal
- helper exit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C9960A2627
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:43:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1C9960A2627
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UkeRYqTr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N2ZU6hw7
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9GVsno2324233
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 16:43:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=LM2eVmU8likeioR/5GlD2kAE
+	8eHYvR+OvftVlZFIENY=; b=UkeRYqTrOCoN3RK0du8RWe2v5cxZz//1nYXm1kwW
+	VvaWQzuCheh9shRMqkHyQVxS5IHqsg30F682eeQAHVjWvvnL+mfSi/6av5yvf5kv
+	rUTuc/z/v7Zgekv2MCUm0hu/HzPeZNOoJNzZqkK4IJixhgi2nJgKatjUF68WZ6I7
+	5vDqjOWihGQv4oHygUzVwGHZ58a1DDYULa5z8jNeN2gPnL00Q6zaDcYJa3lm7uHV
+	xiWxz69g6slApAaOXTysZOuT3jzJd2+lEq28U8xGsn3F5dClddyVuExBBJNQ1mXh
+	reMT9F+3OI48XoWapnPsb/+woW5Dl9i4Y1Jlly8bhmiImg==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amjb9q-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:43:29 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55c950b47ffso19036571cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:43:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796834609; x=1797439409; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LM2eVmU8likeioR/5GlD2kAE8eHYvR+OvftVlZFIENY=;
+        b=N2ZU6hw71Va6vEd2fE0L9fF08fRhoM51yO2SWyt6epHtw3C/LvyPxhfGBa+GDI689G
+         U7/BcbW6WuCrBJcF6q6ZTDTkj0ZC+EzFRgNf1gienyFR1Y3U4rvE9yWNzHGqZcB6WVkO
+         YN5EgbZ0n+cz+lCgKp4BhZdXQRFLNg4yKYELSc+al5YXh5HQmCcNtAQclfFeh6vLM5Nm
+         maMJjI8cvUIEWjEHlLLwqvagnqaFDqa5cL6NifxxTNrbFuZntDfRyneTSjhLvTcUfUD6
+         M6SruQx+EcOgoHWXdzfdV0t/ig1T6VdjgsRPBaJE8IUthKJvkg6u1+JvxfvRnrzMVqNJ
+         zAag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834609; x=1797439409;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LM2eVmU8likeioR/5GlD2kAE8eHYvR+OvftVlZFIENY=;
+        b=vHuP7KsgXhHzc3yQXxOgN8YeFmnqZ2CZz65HdBbuJitKVt0S9/MCIDPGbj3tO5cPoT
+         L7SzfUNzJY/QwRS30PEoN9DAksw6nekXIgYAaB9fY7KpKaxjIrszyRP88fVxWjPraKQr
+         XUXj0n5BEnJwFB3xUc5EYtex8h3DCibfrb5EJXDtcra0KBRRhYirwTiAeTKEosHuuaWL
+         hobNgMmhjP3FkJ/jLuvp424iQHW2ToYCZRLCEkVMkbWodEfqTW404XzMDvEx0IQwAPlZ
+         E6a89j7Y6wTu/HUUyUsgTyZRDKxh5dNyDRJJzlYh2o/aYxzpd71NnRzk32srxxnKOBlb
+         jRWA==
+X-Forwarded-Encrypted: i=1; AL+hErF2gedlRn1GwosNdmGeEql14tn3ZNuwrk1PlS9cn4C4lJBJefZJl00Wu2puXLX30h05kMF96klrfU4md98=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VC/XLK4rVfBnzHvfQXvyj3B63/D+q86ojCfs+y4adX43kmLeC
+	44+IXV5ITdCgzofXTwQiQyWvNfxErL2zKxROyVBSZnFLRHgsMfdCzgwmmDxcx6sd5C8kapKcJzd
+	dbBti+OrK6Sscy2BkgAsk3mWAt5VThsLGiercIZALJogZ+jML6L+tYKItr6tQ2d2p4/w=
+X-Gm-Gg: AZFdTZd7wqUgXoGOuHtzbRJx6Am+oc1bPbI5lj9KP0Tk+qBVwRWLQgAGrvGtwCDtqRG
+	lwVl8OM2Htz/E36Ipa/iUd5QxOzIMFjYZ00uv27kAYEzERZYPPjUDWrRfeS1LPTj0aRJMnxKxxz
+	or+IsuK7Z+nm7I6OvK+0Cq2glKUeLNRbmkeFn/XkC17sqgFkWHiygdFxOUQUdku1oDjX9G6KNSU
+	ZNJOAiCA3kYjc7aFBD3idTEvfVSddmyfYLgZgiEEqCRYjINvJxgYOZxOj7oX0aq/YYd54eM/YaZ
+	6hSo+w3WE/Zy+9qdxTaXw46UUYBm5n/H+/ppxXneEKpgwpXAakfcO3rVT0ZFT4lsYpFj6MATXFR
+	M6MmgGE9fHSTsaB5jXO1Ef/7frzpewr/o9Gq9MCTBHvXRY6WAWKPl6ZgEKP2nwIIdsaNu
+X-Received: by 2002:a05:622a:2506:b0:54d:ac62:b7f5 with SMTP id d75a77b69052e-55e7d8ca179mr45974741cf.3.1796834608783;
+        Wed, 09 Dec 2026 08:43:28 -0800 (PST)
+X-Received: by 2002:a05:622a:2506:b0:54d:ac62:b7f5 with SMTP id d75a77b69052e-55e7d8ca179mr45974271cf.3.1796834608271;
+        Wed, 09 Dec 2026 08:43:28 -0800 (PST)
+Received: from mai.linaro.org ([2a05:6e02:1041:c10:7d20:e20f:a77f:4ef7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f1e9e8bsm43349415e9.4.2026.12.09.08.43.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:43:27 -0800 (PST)
+Date: Wed, 9 Dec 2026 17:43:25 +0100
+From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+        Stephen Boyd <swboyd@chromium.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] thermal/drivers/qcom/tsens: Do not arm a threshold
+ outside the trip range
+Message-ID: <axmFLZJuh9fJ64nZ@mai.linaro.org>
+References: <20261206230508.629715-1-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,76 +126,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-selftest-teardown-from-anywhere-v2-9-fa01689bdf1a@google.com>
-References: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
-In-Reply-To: <20261209-selftest-teardown-from-anywhere-v2-0-fa01689bdf1a@google.com>
-To: Shuah Khan <shuah@kernel.org>, Kees Cook <kees@kernel.org>, 
- Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
- Davidlohr Bueso <dave@stgolabs.net>, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, 
- Sean Christopherson <seanjc@google.com>, 
- David Matlack <dmatlack@google.com>, Alex Williamson <alex@shazbot.org>, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>
-Cc: linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
- kvm@vger.kernel.org, netdev@vger.kernel.org, linux-nfs@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
- Ackerley Tng <ackerleytng@google.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834577; l=1133;
- i=ackerleytng@google.com; s=20260225; h=from:subject:message-id;
- bh=oysUpHYK/6wovpz/gWBFS0SU3XPT67hy1weM4BjeMaE=;
- b=HGgTAXFJtAYBx3MutY19EkuLeG5jYKIYqP+mcIRTAn77R7UA0O5MtuMG5uujeZQJVSn66WkSM
- zzY3ruiKE0wDr/P/me1Dfa8i4UxXzMi8/TPFtwMvGm1dAi2gUA7f111
-X-Developer-Key: i=ackerleytng@google.com; a=ed25519;
- pk=sAZDYXdm6Iz8FHitpHeFlCMXwabodTm7p8/3/8xUxuU=
-X-Endpoint-Received: by B4 Relay for ackerleytng@google.com/20260225 with
- auth_id=649
-X-Original-From: Ackerley Tng <ackerleytng@google.com>
-Reply-To: ackerleytng@google.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206230508.629715-1-julius@bairaktaris.de>
+X-Proofpoint-ORIG-GUID: yBmoYFCcfEmcLrWE8PoFIb8zAfJdipho
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2MiBTYWx0ZWRfX7fl4Q8jwMbiN
+ O0diEoBc2YnZ5Pyo5w8tbXqSCJhvMUGhxbC4iMui1parmwn70fwBirwXCsZyV+lAU/XwkzMn9AY
+ PeD+4zC9yLGq46an5YCIc2VG4PaQqAnmIzUvgW1BoJGlHb8JdXU7TTpNOavwaaE0seRL+hnXoJl
+ WYGD6EOzxyn7GV+vsAg6TjiW5jH71nBvzdoxN9lhfQX02ZwB9roUrQst6d+5tvGumDlW4zuKMa8
+ Y/WEqdWC5iJhjacIGVV7WIlQTAWvwgRu9NdjY4GdwORaKur8LQ4euQ2FYvd2UKCPoJSzMxYa162
+ EpFETiuFHisuOvCc1UTMASJtRpAPPRF+aXcxVC9Bs7DV/T0TNBc67Hcrb5LIsN509WcbIdm822k
+ ijZjV6RHVqCZN2WF+llcIwIvVj7bXDVKsaMWLWkcADYnzreMht55dwG5JG8qp6PVmiNKywahU0v
+ cqGFh/5FC6/kKy+JH6A==
+X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b198531 cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=lUH9N0Gdr67yKwTaVhUA:9
+ a=CjuIK1q_8ugA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-GUID: yBmoYFCcfEmcLrWE8PoFIb8zAfJdipho
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2MiBTYWx0ZWRfX6LJq4WD1apt4
+ wCBzb8lm8AUcwVxBMEUvR3HiXm6eKQL/Ag4Sjm0uTTL3+yy/uaC/8E9Q6JXACVAbwYl0kFA1S7Z
+ B4F3IgsO/nVpHHRTyTIFi2eWMX5ExtQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090062
 
-From: Ackerley Tng <ackerleytng@google.com>
+On Mon, Dec 07, 2026 at 12:05:08AM +0100, Julius Bairaktaris wrote:
+> tsens_set_trips() clamps both bounds of the window to trip_min_temp and
+> trip_max_temp and always enables the upper and lower interrupts. With
+> no trip below the temperature the thermal core passes -INT_MAX, which
+> becomes trip_min_temp: 0 C on IPQ8074 and IPQ5332, -40 C on the IPs
+> with ADC-coded thresholds (v0, v0.1 and v1). Once the temperature is
+> below that value, the lower interrupt is asserted. The threaded handler
+> calls thermal_zone_device_update(), the core computes the same window,
+> thermal_zone_set_trips() returns early because nothing changed, and the
+> level interrupt fires again. The same happens on the upper side, from
+> trip_max_temp up to a trip above it.
+> 
+> On an IPQ8074 with the lower threshold of one sensor written above its
+> temperature, the uplow interrupt fired 42555 times in 5 seconds, and
+> the handler neither moved the threshold nor masked the interrupt.
+> 
+> Arm a bound only when it lies inside trip_min_temp..trip_max_temp, and
+> disable the interrupt of that side otherwise. -INT_MAX and INT_MAX ask
+> for no event. A trip outside the range is no longer signalled by an
+> interrupt and is seen only when the zone is polled; until now it was
+> reached only through the interrupt storm.
+> 
+> Fixes: 634e11d5b450 ("drivers: thermal: tsens: Add interrupt support")
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> ---
 
-Calling exit() directly from a fatal error helper inside a fixture test
-bypasses in-child fixture teardown. As an example, in
-nfsd_netlink_listener.c, hitting the fatal helper skips fixture teardown,
-leaving active listeners and threads pinning the test network namespace
-and leaving the userspace rpcbind daemon running.
-
-Use the harness exit helper so the active fixture is torn down before
-exiting.
-
-Signed-off-by: Ackerley Tng <ackerleytng@google.com>
----
- tools/testing/selftests/nfsd/nfsd_netlink_listener.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/tools/testing/selftests/nfsd/nfsd_netlink_listener.c b/tools/testing/selftests/nfsd/nfsd_netlink_listener.c
-index bef7e8b1ee71c..c708987db2942 100644
---- a/tools/testing/selftests/nfsd/nfsd_netlink_listener.c
-+++ b/tools/testing/selftests/nfsd/nfsd_netlink_listener.c
-@@ -63,7 +63,7 @@ static char last_extack[128];
- static void die(const char *msg)
- {
- 	perror(msg);
--	exit(1);
-+	test_harness_exit(1);
- }
- 
- /* ------------------- minimal generic-netlink plumbing ------------------- */
-
--- 
-2.56.1.987.g2ec0ab4260-goog
-
-
+Applied, thanks
