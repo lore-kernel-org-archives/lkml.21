@@ -1,58 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846887;
-	b=MxQCUBCDZrn9lwHZiQGoceTJrPNhhHq6WQh1XpnNmMz3Dzujctjhmlyc2Qu2P87Z5Hj8
-	 3u5A65TJB0EIhqf89t3+QCR2nVy4DMx7vNKp07UQsDM5DKmeN+Kw6cdFKGBrJqUOST7zQ
-	 9FI+lFIWIIjUZmlQWN8bKqeo+a9PrUDfgyp6TQIGaxmZU6/Ioz2XiF7ZfuY4uNYPdAbeW
-	 5+j8Xr/+OzljxeGPWqP+MiJqHeQbgFN4V6seHAuiKzNRia8Ipp8aIwyutO6djjfURFFgp
-	 3o43mMc+OXlp6/MycaNLIQ3W//XPj/LEm5CcxDQ5f9+5L6f8+3Cy/VZEDdEMkOBCL6w==
+	t=1796846888;
+	b=TAjYoWNfSOgO0uqAP9RIl3e63sEA8ZVfw+Syf9YlLaT51Qyja5tcU8vi1ccP69tuYn6s
+	 hU6lvM3lZSlIN93zYunMxEVyrBW9f095ordTBljDuULep/DUQ6U2oSwR9zM0ZDPCdfmNI
+	 cyJltfX6fHfnkLeQ0VqWjsWQn8XJLTBbNn+l3frlmX8qemm/VDVDtnMVm/mhDzYLDeMGY
+	 h44ZVQU3TDU7ZeRS6dBkeY78O+Lq/EFOXGjSE/3uApSe0evB4kpAnWu4bk1KUVDRXF+ja
+	 GJptsD1yLnOE9FhIDEz1bZBgSNFvkh80BC7a5EYhYU1P1FYSvH4ypn2tk3DXewh8Oug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846887;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=oGsHLZRmP13gibLXeRXRyzInhjJNYqXAHRxms3iPJhk=;
-	b=nZd5RsJX/lubLDdrSNZ8y/4Y2pY09k7rmuxrla+xx6y+vlhqno9dztrLJ/sZdJrWg5M/
-	 A+ScqEwqqg5UqV8Ma8KS+qJHkbMMlhaLpGqYFsy2kFIxWi5C0hyDKhn+9IqVbGZBd3F18
-	 iinKMQTaqxAOIgTTmgYJsoedUeYAM3a0hy+VfiGQY6+v9GwLkTmIqrG7NIBHdhm1eovxY
-	 dcreGI5gS1fzPGXC7Afq/YA/AF9fLyDHfHfFUF2Bv5tZdOIHMo+fAsgdZaVGJhGocFnbV
-	 pG8JBOmf3kN60VV1K4tvbukKOoTksB1PfcSsZiPos7I8g+Yh8JYxFEaXFvog15H2wUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846888;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=UuOi2fMAWtRnmFf93VZVS3V/AgiagIdci1SA8oliDW8=;
+	b=ad6x/qd0qS22aln+UcYu8MQ+dCh04UIZFjg96GTCW4jlbazKfBtYGEMGCA/rwy4nmmLG
+	 mLDSootAQQMdxhSzT3AQgt40Xrc7+Gs9h2lE0MPURaQuZlA2BroT7yMj2/1Ho9w1904dp
+	 qfwnQVJzHBIIZO9pbC0OntMIgzZa9mY9N5w9d2SuJLkc80d55hc8kDPBuux7TglWSmGzi
+	 W7+yD3ukKjNftD8Jmwv24sjM3OAVN4WswDZayAuN01LKGneyZg3ZpQBQWL93nZILoF7VN
+	 oLjsolpDvReMpogsauj1YIUUbMU+uM7qxK1hnOgAmONypiD6RFVhDOlNIoTSzT/RD/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UbMMb6nX;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iqKBX7ix;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8C8606A31A;
-	Wed,  9 Dec 2026 20:08:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8C8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F62D606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F62D606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UbMMb6nX
-Received: from omf13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7572D1A03F8;
-	Wed,  9 Dec 2026 20:08:04 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf13.hostedemail.com (Postfix) with ESMTPA id 60E1820013;
-	Wed,  9 Dec 2026 20:08:02 +0000 (UTC)
-Date: Wed, 9 Dec 2026 15:08:01 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
-Subject: Re: [PATCH v5] ftrace: Finish removing subops after a hash update
- failure
-Message-ID: <20261209150801.7f35bedf@gandalf.local.home>
-In-Reply-To: <20261206113738.2307040-5-bestswngs@gmail.com>
-References: <20261206113738.2307040-5-bestswngs@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iqKBX7ix
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796846887; x=1828382887;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UuOi2fMAWtRnmFf93VZVS3V/AgiagIdci1SA8oliDW8=;
+  b=iqKBX7ixsY9VgaB3PBP64cx08Rl5DbOdNscqjsjZpYfG+mXxhpTQ2aA3
+   jkWLyYmoRzPUB5Q8M/m/eJUNS0WdqxYmeYYq0b4XCJH8JMSAWqUnfmUtk
+   keG05Lt5duEduiqoOQgfQ7vxVW0tqjPeW/LuG+YO2V2GhI6FHv1dzxj5P
+   r9ahO6IlceAsq9tBKtEoC94tmSxAJ4IbBFOMowsZNLTmfS1Lj4mR/wcnQ
+   DLASqNnkar6jk0e48cVTZHs7eFM1IZ8cRWaqI+nGlC2p949fe4IgUMAG5
+   wGgm5IXNlCBeUBps5c+gSHrOSNeYnxP31l0ToJ5e8tSilDNkyeUe9Wh3F
+   g==;
+X-CSE-ConnectionGUID: NwvAJAy/RMe8Ka4L5uIKlQ==
+X-CSE-MsgGUID: Wa0VdjJPRQOX7Mydl+iTDg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5856801"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5856801"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 12:08:06 -0800
+X-CSE-ConnectionGUID: 7l79clx6RK6jhbM0zRj3yA==
+X-CSE-MsgGUID: 0AjmrO15RaW2Z480saauzg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15382744"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa007.jf.intel.com with ESMTP; 09 Dec 2026 12:08:04 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbNxI-000000003rN-3b8p;
+	Wed, 09 Dec 2026 20:08:00 +0000
+Date: Thu, 10 Dec 2026 04:07:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Chunsheng Luo <luochunsheng@ustc.edu>, Hugh Dickins <hughd@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	linux-kernel@vger.kernel.org, Chunsheng Luo <luffyluo@tencent.com>
+Subject: Re: [PATCH] shmem: avoid materializing holes in private shmem
+ mappings
+Message-ID: <20261210040158.TqIS5TgT-lkp@intel.com>
+References: <20261209081555.763924-1-luochunsheng@ustc.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,415 +86,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: ftnsdafr9osojwtabhu9tbwwdiytzewr
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 60E1820013
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19FHYiUEoAhnDHHiA4dnPtAse7ocxofgQY=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=oGsHLZRmP13gibLXeRXRyzInhjJNYqXAHRxms3iPJhk=; b=UbMMb6nXAJkdxTwhhzM8Um0xgteg4ZvQi5y2B5BGZ24JTOWFyurUNS1FWcaxwjqAZ8rwDTcL3+zaAinuu54u8YOcSM/7cLTjsiZNRFb0SqUkydkOeALdQNgAFEhvmN1mgLLKbtt7/8/UUBkWYS+3Dea4akdGRto7Tf3t33TRSQw=
-X-HE-Tag: 1796846882-200854
-X-HE-Meta: U2FsdGVkX1/zIE2QpuCRpxaDZJcVxkAIJhO7hA07VA7aw5UK3cjfgD+teryplW51wdvi3K6mN2cYkLvZ96/GkQyTbfKuRwGjQUrnLkIY6HED9hNN7G018qM0QMK46/5/M8wnc1Dzf0pXjsGC1erMEXBc7PXJiQDuRWVMjm24fyRVXsmoNpal98ldICUPFxiifi6TwfL/CF4eJHG1liq/7iRd3/5Lhbk49L+1PW7A9hwRpjAZwhn+7NsxmgY7l7ukwSLbr9eYyUqJAxzOwbbWpPMnFmb+UIGHPHeHoHCmSYhR1UBvVuze3K4bO3X+C/EzEW3HGnh07r3N2fyjs9AVPe9fr0lZ7Ah+LbQ02mgoN2A+7UaXyujfRw==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209081555.763924-1-luochunsheng@ustc.edu>
+
+Hi Chunsheng,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on mm-core/for-next]
+[also build test ERROR on akpm-mm/mm-everything linus/master v7.4-rc6 next-20261209]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Chunsheng-Luo/shmem-avoid-materializing-holes-in-private-shmem-mappings/20261209-161555
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/mm/core.git for-next
+patch link:    https://lore.kernel.org/r/20261209081555.763924-1-luochunsheng%40ustc.edu
+patch subject: [PATCH] shmem: avoid materializing holes in private shmem mappings
+config: nios2-allnoconfig (https://download.01.org/0day-ci/archive/20261210/20261210040158.TqIS5TgT-lkp@intel.com/config)
+compiler: nios2-linux-gcc (GCC) 11.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210040158.TqIS5TgT-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261210040158.TqIS5TgT-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from arch/nios2/include/asm/processor.h:22,
+                    from include/linux/processor.h:6,
+                    from include/linux/interrupt_rc.h:17,
+                    from include/linux/spinlock.h:60,
+                    from include/linux/swait.h:7,
+                    from include/linux/completion.h:12,
+                    from include/linux/shrinker.h:8,
+                    from include/linux/list_lru.h:13,
+                    from include/linux/fs/super_types.h:7,
+                    from include/linux/fs/super.h:5,
+                    from include/linux/fs.h:5,
+                    from mm/shmem.c:23:
+   mm/shmem.c: In function 'shmem_fault_zeropage':
+>> mm/shmem.c:3082:39: error: implicit declaration of function 'my_zero_pfn'; did you mean 'is_zero_pfn'? [-Werror=implicit-function-declaration]
+    3082 |         entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
+         |                                       ^~~~~~~~~~~
+   arch/nios2/include/asm/page.h:65:37: note: in definition of macro '__pte'
+      65 | #define __pte(x)        ((pte_t) { (x) })
+         |                                     ^
+   mm/shmem.c:3082:31: note: in expansion of macro 'pfn_pte'
+    3082 |         entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
+         |                               ^~~~~~~
+   In file included from include/asm-generic/div64.h:27,
+                    from ./arch/nios2/include/generated/asm/div64.h:1,
+                    from include/linux/math.h:6,
+                    from include/linux/math64.h:6,
+                    from include/linux/time.h:6,
+                    from include/linux/stat.h:19,
+                    from include/linux/fs_dirent.h:5,
+                    from include/linux/fs/super_types.h:5,
+                    from include/linux/fs/super.h:5,
+                    from include/linux/fs.h:5,
+                    from mm/shmem.c:23:
+>> mm/shmem.c:3095:45: error: passing argument 2 of 'const_test_bit' from incompatible pointer type [-Werror=incompatible-pointer-types]
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                                             ^~~~~~~~~~
+         |                                             |
+         |                                             mm_flags_t *
+   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
+      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+         |                                             ^
+   include/linux/bitops.h:60:41: note: in expansion of macro 'bitop'
+      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
+         |                                         ^~~~~
+   mm/shmem.c:3095:22: note: in expansion of macro 'test_bit'
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                      ^~~~~~~~
+   In file included from include/linux/bitops.h:28,
+                    from include/linux/log2.h:12,
+                    from include/asm-generic/div64.h:55,
+                    from ./arch/nios2/include/generated/asm/div64.h:1,
+                    from include/linux/math.h:6,
+                    from include/linux/math64.h:6,
+                    from include/linux/time.h:6,
+                    from include/linux/stat.h:19,
+                    from include/linux/fs_dirent.h:5,
+                    from include/linux/fs/super_types.h:5,
+                    from include/linux/fs/super.h:5,
+                    from include/linux/fs.h:5,
+                    from mm/shmem.c:23:
+   include/asm-generic/bitops/generic-non-atomic.h:166:64: note: expected 'const volatile long unsigned int *' but argument is of type 'mm_flags_t *'
+     166 | const_test_bit(unsigned long nr, const volatile unsigned long *addr)
+         |                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+   In file included from include/asm-generic/div64.h:27,
+                    from ./arch/nios2/include/generated/asm/div64.h:1,
+                    from include/linux/math.h:6,
+                    from include/linux/math64.h:6,
+                    from include/linux/time.h:6,
+                    from include/linux/stat.h:19,
+                    from include/linux/fs_dirent.h:5,
+                    from include/linux/fs/super_types.h:5,
+                    from include/linux/fs/super.h:5,
+                    from include/linux/fs.h:5,
+                    from mm/shmem.c:23:
+>> mm/shmem.c:3095:45: error: passing argument 2 of 'generic_test_bit' from incompatible pointer type [-Werror=incompatible-pointer-types]
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                                             ^~~~~~~~~~
+         |                                             |
+         |                                             mm_flags_t *
+   include/linux/compiler.h:77:45: note: in definition of macro 'unlikely'
+      77 | # define unlikely(x)    __builtin_expect(!!(x), 0)
+         |                                             ^
+   include/linux/bitops.h:60:41: note: in expansion of macro 'bitop'
+      60 | #define test_bit(nr, addr)              bitop(_test_bit, nr, addr)
+         |                                         ^~~~~
+   mm/shmem.c:3095:22: note: in expansion of macro 'test_bit'
+    3095 |         if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+         |                      ^~~~~~~~
+   In file included from include/linux/bitops.h:28,
+                    from include/linux/log2.h:12,
+                    from include/asm-generic/div64.h:55,
+                    from ./arch/nios2/include/generated/asm/div64.h:1,
+                    from include/linux/math.h:6,
+                    from include/linux/math64.h:6,
+                    from include/linux/time.h:6,
+                    from include/linux/stat.h:19,
+                    from include/linux/fs_dirent.h:5,
+                    from include/linux/fs/super_types.h:5,
+                    from include/linux/fs/super.h:5,
+                    from include/linux/fs.h:5,
+                    from mm/shmem.c:23:
+   include/asm-generic/bitops/generic-non-atomic.h:121:66: note: expected 'const volatile long unsigned int *' but argument is of type 'mm_flags_t *'
+     121 | generic_test_bit(unsigned long nr, const volatile unsigned long *addr)
+         |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~
+>> mm/shmem.c:3107:13: error: implicit declaration of function 'pte_marker_uffd_wp' [-Werror=implicit-function-declaration]
+    3107 |             pte_marker_uffd_wp(vmf->orig_pte))
+         |             ^~~~~~~~~~~~~~~~~~
+>> mm/shmem.c:3108:25: error: implicit declaration of function 'pte_mkuffd_wp'; did you mean 'pte_mkuffd'? [-Werror=implicit-function-declaration]
+    3108 |                 entry = pte_mkuffd_wp(entry);
+         |                         ^~~~~~~~~~~~~
+         |                         pte_mkuffd
+>> mm/shmem.c:3108:25: error: incompatible types when assigning to type 'pte_t' from type 'int'
+   cc1: some warnings being treated as errors
 
 
-[ Masami, you may want to look at this too. ]
+vim +3082 mm/shmem.c
 
-On Sun,  6 Dec 2026 03:37:42 -0800
-Weiming Shi <bestswngs@gmail.com> wrote:
+  3064	
+  3065	/*
+  3066	 * Map the shared zero page read-only for a private read fault on a hole.
+  3067	 * This mirrors the zero-page path in do_anonymous_page(): a hole in a
+  3068	 * private mapping is logically all-zeroes and must not be materialized
+  3069	 * into the page cache.
+  3070	 */
+  3071	static vm_fault_t shmem_fault_zeropage(struct vm_fault *vmf)
+  3072	{
+  3073		struct vm_area_struct *vma = vmf->vma;
+  3074		struct mm_struct *mm = vma->vm_mm;
+  3075		unsigned long addr = vmf->address;
+  3076		pte_t entry;
+  3077		vm_fault_t ret = 0;
+  3078	
+  3079		if (pte_alloc(mm, vmf->pmd))
+  3080			return VM_FAULT_OOM;
+  3081	
+> 3082		entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
+  3083	
+  3084		vmf->pte = pte_offset_map_lock(mm, vmf->pmd, addr, &vmf->ptl);
+  3085		if (!vmf->pte)
+  3086			return VM_FAULT_NOPAGE;
+  3087	
+  3088		if ((vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) ?
+  3089		    !pte_same(ptep_get(vmf->pte), vmf->orig_pte) :
+  3090		    !pte_none(ptep_get(vmf->pte))) {
+  3091			update_mmu_tlb(vma, addr, vmf->pte);
+  3092			goto unlock;
+  3093		}
+  3094	
+> 3095		if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
+  3096			ret = VM_FAULT_SIGBUS;
+  3097		if (ret)
+  3098			goto unlock;
+  3099	
+  3100		if (userfaultfd_missing(vma)) {
+  3101			pte_unmap_unlock(vmf->pte, vmf->ptl);
+  3102			return handle_userfault(vmf, VM_UFFD_MISSING);
+  3103		}
+  3104	
+  3105		if (userfaultfd_wp(vma) &&
+  3106		    (vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) &&
+> 3107		    pte_marker_uffd_wp(vmf->orig_pte))
+> 3108			entry = pte_mkuffd_wp(entry);
+  3109	
+  3110		set_ptes(mm, addr, vmf->pte, entry, 1);
+  3111		update_mmu_cache_range(vmf, vma, addr, vmf->pte, 1);
+  3112		ret = VM_FAULT_NOPAGE;
+  3113	unlock:
+  3114		pte_unmap_unlock(vmf->pte, vmf->ptl);
+  3115		return ret;
+  3116	}
+  3117	
 
-
-> An allocation failure during graph unregistration can leave a removed
-> subop marked FTRACE_OPS_FL_ENABLED. For fprobe, this blocks filter
-> cleanup and can crash a later registration.
-> 
-> When another graph user remains, unregister_ftrace_graph() removes the
-> subop from fgraph_array[] and calls ftrace_shutdown_subops() to rebuild
-> the manager hashes. If rebuild_hashes() fails, the subop stays off the
-> manager list. If ftrace_update_ops() fails, it is added back. Either way,
-> FTRACE_OPS_FL_ENABLED, FTRACE_OPS_FL_SUBOP, and the managed pointer stay
-> set.
-> 
-> ftrace_free_filter() then warns and keeps the filter allocated. After the
-> last graph user is removed, enabling the fprobe again follows the stale
-> FTRACE_OPS_FL_SUBOP state and rebuilds the manager hashes for an empty
-> list. rebuild_hashes() leaves both output pointers uninitialized for an
-> empty list, so ops_equal() dereferences one of them and crashes.
-> 
-> Using failslab to fail an allocation in ftrace_shutdown_subops():
-> 
->   cd /sys/kernel/tracing
->   echo tcp_v4_connect > set_ftrace_filter
->   echo function_graph > current_tracer
->   echo 'f:poc udp_sendmsg%return' >> dynamic_events
->   echo 1 > events/fprobes/poc/enable
-> 
->   echo 0 > events/fprobes/poc/enable   # failslab injects -ENOMEM
-> 
->   echo udp_sendmsg > set_ftrace_filter
->   echo 1 > events/fprobes/poc/enable   # fails with -EBUSY
->   echo nop > current_tracer
->   echo 1 > events/fprobes/poc/enable   # crashes in ops_equal()
-> 
-> Oops: general protection fault, probably for non-canonical address 0xdffffc0000000802: 0000 [#1] SMP KASAN NOPTI
-> KASAN: probably user-memory-access in range [0x0000000000004010-0x0000000000004017]
-> RIP: 0010:ops_equal (kernel/trace/trace.h:1011 kernel/trace/ftrace.c:3416)
-> Call Trace:
->  ftrace_update_ops (kernel/trace/ftrace.c:3464)
->  ftrace_hash_move_and_update_subops.isra.0 (kernel/trace/ftrace.c:3795)
->  ftrace_hash_move_and_update_ops (kernel/trace/ftrace.c:5096)
->  ftrace_set_hash (kernel/trace/ftrace.c:6007)
->  ftrace_set_filter_ips (kernel/trace/ftrace.c:6021 kernel/trace/ftrace.c:6770)
->  register_fprobe_ips (kernel/trace/fprobe.c:290 kernel/trace/fprobe.c:1020)
->  register_fprobe (kernel/trace/fprobe.c:979)
->  ...
-> Kernel panic - not syncing: Fatal exception
-> 
-> ftrace_shutdown_subops() now detaches the subop on both failures and
-> clears FTRACE_OPS_FL_ENABLED, FTRACE_OPS_FL_SUBOP, and the managed
-> pointer. rebuild_hashes() initializes both output pointers to EMPTY_HASH,
-> so an empty list is safe. A failed manager update may leave old or
-> partially updated hashes, but they still cover the remaining subops.
-> Direct graph calls stay disabled until a removal succeeds and leaves one
-> user or a new first user registers.
-> 
-> Clearing FTRACE_OPS_FL_ENABLED lets callers free the filter. Graph
-> callbacks access the operation and filter with preemption disabled, so
-> callers must wait with synchronize_rcu() before clearing saved_func or
-> freeing the filter.
-> 
-> unregister_ftrace_graph() is split into start and finish helpers and
-> still calls both synchronously. unregister_fprobe_async() cannot wait for
-> the grace period, so fprobe detaches under fprobe_mutex and queues the
-> finish step and filter cleanup on system_dfl_wq. Graph-backed
-> registration flushes that work outside fprobe_mutex before reusing the
-> shared operation.
-> 
-> Fixes: 0ae6b8ce200d ("ftrace: Fix accounting of subop hashes")
-> Reported-by: <co+bba0c6b49150bef3@bugs.sh>
-> Assisted-by: LLM
-> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-> ---
-> Changes in v5:
-> - Flush fprobe_graph_cleanup_work outside fprobe_mutex in
->   register_fprobe_ips() and queue it on system_dfl_wq instead of
->   system_percpu_wq.
-> - v4: https://lore.kernel.org/r/20261203103722.3018885-3-bestswngs@gmail.com
-> 
-> Changes in v4:
-> - Rewrite the commit message for clarity and show the reproducer
->   commands directly.
-> - Rebase onto 0df89587a56e.
-> - v3: https://lore.kernel.org/r/20261201042523.444837-2-bestswngs@gmail.com
-> 
-> Changes in v3:
-> - Replace the Tasks RCU waits and "RCU not watching" comment in
->   unregister_ftrace_graph_finish() with synchronize_rcu().
-> - Drop the fprobe_graph_registered check in fprobe_return() and the
->   WRITE_ONCE()/READ_ONCE() wrappers on fprobe_graph_registered.
-> - State in the changelog that the hash update failure only occurs on
->   -ENOMEM (triggered with failslab) and drop Cc: stable.
-> - Rebase onto 4dce97c6c265 and refresh the decoded trace.
-> - v2: https://lore.kernel.org/r/20261122155620.319722-1-bestswngs@gmail.com
-> - v2 reproducer: https://lore.kernel.org/r/20261122155620.319722-2-bestswngs@gmail.com
-> 
-> Changes in v2:
-> - Merge the dependent teardown and graph-reader fixes.
-> - Defer the fprobe callback wait and filter release to a worker.
-> - v1: https://lore.kernel.org/r/20261103175832.3374540-2-bestswngs@gmail.com
-> 
->  kernel/trace/fgraph.c          | 51 +++++++++++++++++++++++++++++-----
->  kernel/trace/fprobe.c          | 42 +++++++++++++++++++++++-----
->  kernel/trace/ftrace.c          | 22 +++++++++------
->  kernel/trace/ftrace_internal.h |  2 ++
->  4 files changed, 95 insertions(+), 22 deletions(-)
-> 
-> diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
-> index d1f79a85ed2e..8dea86a62ff4 100644
-> --- a/kernel/trace/fgraph.c
-> +++ b/kernel/trace/fgraph.c
-> @@ -1407,8 +1407,11 @@ int register_ftrace_graph(struct fgraph_ops *gops)
->  	gops->ops.flags |= FTRACE_OPS_FL_GRAPH;
->  
->  	ret = ftrace_startup_subops(&graph_ops, &gops->ops, command);
-> -	if (!ret)
-> +	if (!ret) {
->  		fgraph_array[i] = gops;
-> +		if (ftrace_graph_active == 1)
-> +			ftrace_graph_enable_direct(true, gops);
-> +	}
->  
->  error:
->  	if (ret) {
-> @@ -1421,13 +1424,27 @@ int register_ftrace_graph(struct fgraph_ops *gops)
->  	return ret;
->  }
->  
-> -void unregister_ftrace_graph(struct fgraph_ops *gops)
-> +/**
-> + * unregister_ftrace_graph_start - remove a function graph operation
-> + * @gops: graph operation to remove
-> + *
-> + * Remove @gops from graph dispatch, release its array slot, and update the
-> + * graph and subop state. Existing graph callbacks may still be using @gops
-> + * after this returns.
-> + *
-> + * Return: true if @gops was removed. The caller must then invoke
-> + * unregister_ftrace_graph_finish() exactly once before releasing @gops or its
-> + * filter, even if the subop hash update failed.
-> + */
-> +bool unregister_ftrace_graph_start(struct fgraph_ops *gops)
->  {
->  	int command = 0;
-> +	int ret = -EINVAL;
-> +	bool removed = false;
->  
->  	if (WARN_ONCE(!(gops->ops.flags & FTRACE_OPS_FL_GRAPH),
->  		      "function graph ops unregistered without registering"))
-> -		return;
-> +		return false;
->  
->  	guard(mutex)(&ftrace_lock);
->  
-> @@ -1441,16 +1458,17 @@ void unregister_ftrace_graph(struct fgraph_ops *gops)
->  	if (fgraph_lru_release_index(gops->idx) < 0)
->  		goto out;
->  
-> -	fgraph_array[gops->idx] = &fgraph_stub;
-> +	WRITE_ONCE(fgraph_array[gops->idx], &fgraph_stub);
-> +	removed = true;
->  
->  	ftrace_graph_active--;
->  
->  	if (!ftrace_graph_active)
->  		command = FTRACE_STOP_FUNC_RET;
->  
-> -	ftrace_shutdown_subops(&graph_ops, &gops->ops, command);
-> +	ret = ftrace_shutdown_subops(&graph_ops, &gops->ops, command);
->  
-> -	if (ftrace_graph_active == 1)
-> +	if (ftrace_graph_active == 1 && !ret)
->  		ftrace_graph_enable_direct(true, NULL);
->  	else if (!ftrace_graph_active)
->  		ftrace_graph_disable_direct(false);
-> @@ -1461,7 +1479,26 @@ void unregister_ftrace_graph(struct fgraph_ops *gops)
->  		unregister_pm_notifier(&ftrace_suspend_notifier);
->  		unregister_trace_sched_switch(ftrace_graph_probe_sched_switch, NULL);
->  	}
-> -	gops->saved_func = NULL;
->   out:
->  	gops->ops.flags &= ~FTRACE_OPS_FL_GRAPH;
-> +	return removed;
-> +}
-> +
-> +/**
-> + * unregister_ftrace_graph_finish - wait for callbacks using a removed operation
-> + * @gops: graph operation previously removed by unregister_ftrace_graph_start()
-> + *
-> + * Wait for existing graph readers, then clear the saved callback. This may
-> + * sleep. The caller may release @gops and its filter after this returns.
-> + */
-> +void unregister_ftrace_graph_finish(struct fgraph_ops *gops)
-> +{
-> +	synchronize_rcu();
-> +	gops->saved_func = NULL;
-> +}
-> +
-> +void unregister_ftrace_graph(struct fgraph_ops *gops)
-> +{
-> +	if (unregister_ftrace_graph_start(gops))
-> +		unregister_ftrace_graph_finish(gops);
->  }
-> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-> index 47d565a1e2c5..9437dcd61b98 100644
-> --- a/kernel/trace/fprobe.c
-> +++ b/kernel/trace/fprobe.c
-> @@ -14,9 +14,11 @@
->  #include <linux/rhashtable.h>
->  #include <linux/slab.h>
->  #include <linux/sort.h>
-> +#include <linux/workqueue.h>
->  
->  #include <asm/fprobe.h>
->  
-> +#include "ftrace_internal.h"
->  #include "trace.h"
->  
->  #define FPROBE_IP_HASH_BITS 8
-> @@ -279,6 +281,25 @@ static struct fgraph_ops fprobe_graph_ops = {
->  static int nr_fgraph_fprobes;
->  /* Is fprobe_graph_ops registered? */
->  static bool fprobe_graph_registered;
-> +static void fprobe_graph_cleanup_workfn(struct work_struct *work);
-> +static DECLARE_WORK(fprobe_graph_cleanup_work, fprobe_graph_cleanup_workfn);
-> +
-> +static void fprobe_graph_cleanup_workfn(struct work_struct *work)
-> +{
-> +	unregister_ftrace_graph_finish(&fprobe_graph_ops);
-> +	ftrace_free_filter(&fprobe_graph_ops.ops);
-> +}
-> +
-
-Should be a comment that this releases the mutex.
-
-> +static void fprobe_graph_wait_cleanup(void)
-> +{
-> +	lockdep_assert_held(&fprobe_mutex);
-> +
-> +	while (work_busy(&fprobe_graph_cleanup_work)) {
-> +		mutex_unlock(&fprobe_mutex);
-> +		flush_work(&fprobe_graph_cleanup_work);
-> +		mutex_lock(&fprobe_mutex);
-> +	}
-> +}
->  
->  /* Add @addrs to the ftrace filter and register fgraph if needed. */
->  static int fprobe_graph_add_ips(unsigned long *addrs, int num)
-> @@ -305,8 +326,8 @@ static int fprobe_graph_add_ips(unsigned long *addrs, int num)
->  static void __fprobe_graph_unregister(void)
->  {
->  	if (fprobe_graph_registered) {
-> -		unregister_ftrace_graph(&fprobe_graph_ops);
-> -		ftrace_free_filter(&fprobe_graph_ops.ops);
-> +		if (unregister_ftrace_graph_start(&fprobe_graph_ops))
-> +			queue_work(system_dfl_wq, &fprobe_graph_cleanup_work);
->  		fprobe_graph_registered = false;
->  	}
->  }
-> @@ -1006,13 +1027,18 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
->  	struct fprobe_hlist *hlist_array;
->  	int ret, i;
->  
-> -	guard(mutex)(&fprobe_mutex);
-> -	if (fprobe_registered(fp))
-> -		return -EEXIST;
-> +	mutex_lock(&fprobe_mutex);
-
-Why did you remove the guard() and add back the mutex_lock()? The guard is
-perfectly fine to keep, even if the mutex gets released and taken again.
-
-Should add a comment here that the mutex does get released.
-
-> +	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
-> +		fprobe_graph_wait_cleanup();
-> +
-> +	if (fprobe_registered(fp)) {
-> +		ret = -EEXIST;
-> +		goto out_unlock;
-
-And replace all the return ret; with goto unlock!
-
-> +	}
->  
->  	ret = fprobe_init(fp, addrs, num);
->  	if (ret)
-> -		return ret;
-> +		goto out_unlock;
->  
->  	if (fprobe_is_ftrace(fp))
->  		ret = fprobe_ftrace_add_ips(addrs, num);
-> @@ -1020,7 +1046,7 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
->  		ret = fprobe_graph_add_ips(addrs, num);
->  	if (ret) {
->  		fprobe_fail_cleanup(fp);
-> -		return ret;
-> +		goto out_unlock;
->  	}
->  
->  	hlist_array = fp->hlist_array;
-> @@ -1034,6 +1060,8 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
->  		synchronize_rcu();
->  	}
->  
-> +out_unlock:
-> +	mutex_unlock(&fprobe_mutex);
-
-Ug, no, we removed this for a reason!
-
->  	return ret;
->  }
->  EXPORT_SYMBOL_GPL(register_fprobe_ips);
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 5b161959e701..0fda24844d01 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-> @@ -3672,6 +3672,8 @@ static int rebuild_hashes(struct ftrace_hash **filter_hash, struct ftrace_hash *
->  	bool first = true;
->  	int ret;
->  
-> +	*filter_hash = EMPTY_HASH;
-> +	*notrace_hash = EMPTY_HASH;
->  	temp_hash.filter_hash = EMPTY_HASH;
->  	temp_hash.notrace_hash = EMPTY_HASH;
->  
-> @@ -3713,7 +3715,13 @@ static int rebuild_hashes(struct ftrace_hash **filter_hash, struct ftrace_hash *
->   * will not affect functions that are being traced by other subops that
->   * still exist in @ops.
->   *
-> - * If the last subops is removed from @ops, then @ops is shutdown normally.
-> + * If @subops is the last subop, @ops is shut down normally. Otherwise,
-> + * @subops is detached even if the manager hash update fails. The manager
-> + * hashes may be partially updated, but still cover all functions required by
-> + * the remaining subops.
-
-The above is a useless comment because if the hash fails, what does that
-mean to the caller?
-
-> + *
-> + * Return: 0 on success, or a negative error code on shutdown or hash update
-> + * failure.
->   */
->  int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_ops *subops, int command)
->  {
-> @@ -3753,15 +3761,13 @@ int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_ops *subops, in
->  	/* Rebuild the hashes without subops */
->  	ret = rebuild_hashes(&filter_hash, &notrace_hash, ops);
->  	if (ret < 0)
-> -		return ret;
-> +		goto out;
->  
->  	ret = ftrace_update_ops(ops, filter_hash, notrace_hash);
-> -	if (ret < 0) {
-> -		list_add(&subops->list, &ops->subop_list);
-> -	} else {
-> -		subops->flags &= ~(FTRACE_OPS_FL_ENABLED | FTRACE_OPS_FL_SUBOP);
-> -		subops->managed = NULL;
-> -	}
-> +
-> +out:
-
-Really? You think that's better than:
-
-
-	/* Rebuild the hashes without subops */
-	ret = rebuild_hashes(&filter_hash, &notrace_hash, ops);
-	if (!ret)
-		ret = ftrace_update_ops(ops, filter_hash, notrace_hash);
-
-?
-
-> +	subops->flags &= ~(FTRACE_OPS_FL_ENABLED | FTRACE_OPS_FL_SUBOP);
-> +	subops->managed = NULL;
-
-AI is horrible at creating maintainable code :-(
-
--- Stevwe
-
-
->  	free_ftrace_hash(filter_hash);
->  	free_ftrace_hash(notrace_hash);
->  	return ret;
-> diff --git a/kernel/trace/ftrace_internal.h b/kernel/trace/ftrace_internal.h
-> index 3235470e61b3..abb7776a247f 100644
-> --- a/kernel/trace/ftrace_internal.h
-> +++ b/kernel/trace/ftrace_internal.h
-> @@ -52,6 +52,8 @@ static inline int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_o
->  
->  #ifdef CONFIG_FUNCTION_GRAPH_TRACER
->  extern int ftrace_graph_active;
-> +bool unregister_ftrace_graph_start(struct fgraph_ops *gops);
-> +void unregister_ftrace_graph_finish(struct fgraph_ops *gops);
->  # ifdef CONFIG_DYNAMIC_FTRACE
->  extern void fgraph_update_pid_func(void);
->  # else
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
