@@ -1,110 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810294;
-	b=eM2SuufJ1tdA0TJ4cZkHYmZTKQ3pfC74dFyqcV7Smfy+ZZlJpaZ2pUWGmSTvMm8C88V0
-	 VfszgD0Mejdz6HekjsBawK2drlsNzH5ySGVuf6qj9I6eTcyITEPw5hE/HXCXohGWf0sQV
-	 90UiCDUA0X/bcFAfVmB6TtIiWBSwM2J5vsVSaw5QM3ToKqte/bL/eoRRXx869+jat/n3A
-	 aOwAu0DOdPe7TDDh/cIId9ZSDq5t8W5OSQpr/7ll+mc961elf570N2pTgA1swJDEPrFY8
-	 SNV1mqabFeodm84u4PZimI+9xMK1cdW8gUTr0ObYrUSrAl7F1kdiYcpA1wy6xS6rubw==
+	t=1796810386;
+	b=tJlLhLBNHvIZg+huyfzD2s7KL42HDEnWvq5Kpc50drZRgKC++3/1zTYqWGi5s6okp4ko
+	 uRRYovLwh+Saet6uz+TEYswotHyxxLUtF0bQUqxQnTr778yaIMbhQUi842y2wkATW2ntT
+	 GmYPQ8Q0jW1e54B0xZk9tXRs/qTb643YQN0v5pWkL/x/qvVEq0NGhdFQEA1yusblnCOWe
+	 sj1EXV1esp9Izql49lSmsEW4C28qg1t6NnWwlUxe+WCCiiKW+W4Ts7USxMnH1szVo39ou
+	 fcnb9ob7mqi8AAn1YNJxU17Wzx3vorxDrmtv+D4+b6Iki2ENjj4SEGcopCCjPYArYcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810294;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
-	b=dGluLHGjqaQHBm9zygwrOt09MMK0PmhiFrUNrgmSiCTJVBBABzuJaw6tGaMBQItfqY9F
-	 FTe1OJdKoSwcLMBuIcYrNfVTSpHyGYYNP3t4mzyzWXyHacGGUTZRBHHhUYHdbkV1KWy3O
-	 VwEN93Kr0iQeZeYFhpW5Zl846vYi0P2Dke2CAM4BzgZpVEu5E4f5YxXi4ZIvnwxHv/vMv
-	 1rSMZirenzJM2IOcL1ME1D1XoXIEreBtur6kKsHfqECRdvvVxBCH3uwJHT3YvF5nOq5rd
-	 8ZHCHB/ukFJuWn3+sA4oR/x3zVDDs6Mo1q7LAG8ZEipcitB+p1jWd8vp5VzZlvSx/dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810386;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5khDPjGubfOO2jQEuSdU6gvb7ZebE0fP03Fy4kbhEAY=;
+	b=vDkLzVOYra/NZ+HeAmFDkHbcGAcKnvP6kY2AxpPxlPPAjmqKNDRVH+bijfX/lgRUhBtw
+	 31lEwE2cDAsk1YhA9prhvMtRiZzgPiehryN/42TDiu4ux1H1/B6DZc3M81ep1PnOx+R6a
+	 GUYwiq2q4ijfygsmWUA+Vej7pHV9u08vj9FmB/hxCMGemA10ElISYIhTjxZ3DoJolD5tw
+	 jhfSjz5ZkoWywdAPm8i14+GykWBZQmIGsE34aZw/c70PjXRUpmm6aRIz5sTLggDsBng1s
+	 DuI9OQNFmiVpxGrSXwUrVXFakCJGAUulOwV5DK0C8UB3cgZ2XxIvmar2YaO6ct+1fJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYRL5CD6;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Xbt/OsJP";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=t860Ob+1;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E6DA606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E6DA606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62304606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62304606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FYRL5CD6
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa5103so329625f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:58:13 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Xbt/OsJP;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=t860Ob+1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796810385;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5khDPjGubfOO2jQEuSdU6gvb7ZebE0fP03Fy4kbhEAY=;
+	b=Xbt/OsJPWgC6VDqg9l9GoGF24k3RTnsvzcbEyKwFj3mNJ6xIwA8wKopT1VfKsOfNtNgZ87
+	uJ+yJJzWYvfSD0zYv2uForOjH7vwdGRfNlbrkOX0OpSMVAZxfcgGgzZECOPCwGIWU6m4mr
+	aNWxnZr2dzvNQlHqLITYhK2fhNH+iAQ=
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
+ [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-115-a1UgCBLHOimCZbzn5Fe24Q-1; Wed, 9 Dec 2026 09:59:43 +0000
+X-MC-Unique: a1UgCBLHOimCZbzn5Fe24Q-1
+X-Mimecast-MFC-AGG-ID: a1UgCBLHOimCZbzn5Fe24Q_1796810382
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c540ed8974cso53072266b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:59:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796810292; x=1797415092; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
-        b=FYRL5CD6z0YC+3I0zvUT7vvgDMOLnB1/1VGay1Y9bYftYhzplm8rUca0HpQrF9I4CY
-         7rJxUvtjm7pXZ9JWd0y6nFm+jXzh+qKytKXGrjRvqbSlOznAn8SXXWAiGo8ddX/1wj30
-         aS6eTFr9u99lVbhs12ygLy8JMEvnHdg+ZPQvChZ3zWhSlnYjzMazpr7DE8YHpM3qOaYM
-         RLOWXpe4cpPl5Ku+o8Dqi13WraHXZpRUomRXaBeKE39ZVhRSYlB1pzVCuuB8wrtIk4l3
-         oCzSOzcG8M9HRQr+XcpfKFKh4awJhZumLxGsKxlKBZIlPV2s1M/WeZiYuj1wN+Y0QoXV
-         Cnwg==
+        d=redhat.com; s=google; t=1796810382; x=1797415182; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5khDPjGubfOO2jQEuSdU6gvb7ZebE0fP03Fy4kbhEAY=;
+        b=t860Ob+1NWzQVy67LV9PqLVrr8ImlKQRKma5gSAVZwIrBcJb/dRFew3HaGv/J9Q+zP
+         /UGFc+120VPmHsibDVqKN6mqwPJ4vOp2Bvy50CBD9j1dM+Ke/WzMAhdmcbCtGmUI5uM5
+         3rWlRDf2L5SWPaglrIF4HuyHtNR5vXA0oY0Epi6mqfXtSZDJJfSJkek/EST4LGQ0mbkC
+         fkXpFVZumm8b/CZosbCPkVhhlAFTz9VePKkOFAEpUJAqyjxsi5yo01QNe0hFrJ+PNoiZ
+         jPxvzXFM9aGPOU8/hUH33IYqTMwhcQwfcPjto1CwTclVT/hT98XzEO2587rXf/IlzBmX
+         z09Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810292; x=1797415092;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CjAezUtJhg7KkDtTtH0Ofg6Ys9uIP/7lrEmsmc2C6Wo=;
-        b=NNCAlBAMsX5cDbUPFfMBrM9MUcnO2RqlIKUG3v/t1QPL5FXpiLNz8ittyOFVqSk3+I
-         NwqeSLp80KjxjVmvEqqpfKW6NwFUPADfirCsRxz0rKNiUh2QU4+t2926Bg566oJgGBWA
-         7uniMylyRzA/WEhWEVKxL/jL0sm1tkKDYePf+qfr7xFH0B5joAU1tvXoMzj7jcYyHkH4
-         KUwAeacalAjDLjUVDLV45ZzN+tdnxctNx99EGCrjX+thdQY3O5p8r7jqTcSiJ2NKXQ8H
-         L9WOSTrWtlw00oHeAsgu7sIf8BWvNWwn6Zi5SunuIn5VAMpGZju3SMt94EZ1/vvAQ8GX
-         6Vzw==
-X-Forwarded-Encrypted: i=1; AL+hErHxJCncpZo3TmsueF+Bi23Cto6DLKp7h+PICE3N+beP+RCTvhLiv66LEgvhLXLpPvAIi9R4PhZZY3uMONo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEoAs4HL23V6Ez8+krcc6iV05e/glTP9yHyIH/Uml3GyRueZ5CV
-	ljAVKLcfgx9NFwnmydXwIGeK/PJhSZGTRAVIIPFifnPrx9hvHkwRjTXK
-X-Gm-Gg: AZFdTZe1HhTX0cAFf6Wnw/Zn2Lg9BKKH1KIfxaw7ydBcvzLFd3/8xyoHwDX94fb0spX
-	UAfWB+sBHZuRU/iXj5xi67q2je3dH+hyHODKr8emo2enc0oazA9bem1HYef/HqD+A9bLfVu+igd
-	SOfQNrc9ScUBZMlFL+MhphNNspN/UKA+IZPuWFyzpqXefNsWPIH5iwxytpNBxejSKcqqJON9/6m
-	aw+hQkFXofezRZi5Jj2UMzkY9oR+at9M5SsFEvjLCI6u4v8OVs997dDoU6k2QP3tMnkcENMY2Pk
-	nWsuX4M/VtgAZ8tpkGE9gyDR9W5I43zR9TERMxDugU4lP6emrit01UgdGJMk3X5nHxrTi5C9uID
-	dzYGGpoOkI5SML9ybwGm2/qqxDDgswoPKXPT5WCe6QgmDghKvGpd/lJ63Fxp477x3T24DPwDEAK
-	T2PhYgV85qCSKBqvvKbEb0f3JD2UFspcaJk1sEUcKQyBnKLHZq136f7o/UiEy6Q1ruq2e3qATzo
-	gnCv7copkTTfWdCaDowkdB8eveLcyUxbVkXEZmcgGZl5Xrh2QEqe1zC7KzSZkWbNXQEVQVddFjB
-	pLPXLHC52AWQR8tg4uD8pKjr0I5twOgubIa578JDhQocCqjUSx3O
-X-Received: by 2002:a05:6000:2997:10b0:4a6:4f91:284c with SMTP id ffacd0b85a97d-4e049abfbc8mr3141521f8f.51.1796810292102;
-        Wed, 09 Dec 2026 01:58:12 -0800 (PST)
-Received: from localhost (ip87-106-108-193.pbiaas.com. [87.106.108.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0290061b6sm5003014f8f.34.2026.12.09.01.58.11
+        d=1e100.net; s=20260707; t=1796810382; x=1797415182;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5khDPjGubfOO2jQEuSdU6gvb7ZebE0fP03Fy4kbhEAY=;
+        b=sDu9SKtGRlue8jGCAOjHCzGPViUo91eUJvZZUjVgTGRB5ocWsfxEp18fT8aH7clYpa
+         jIx3wQm5nbIOGJJCQjdB1izHD+62alfryevkTcsr6zq5yIvMckNY4LrbKkabSU5IIxdl
+         mPsOhYyt42pIPd7RQ/u+xYChxN1bfY5n/MoFWWTFbvf5QUOc87G7LLSBMp2Y2v7Xnp6S
+         0mhFX3cOAGHK/5MfyvhoQC3l6Cxor/jlOPg30MuP4iVKDaEnKg5pZXuTlvfM8odAakbn
+         H35/fb1qPJa1ZCs920c9vXW962CuiI8jMp9kpNFjKv7VWNduCfl+UvleqycLJMR3m4lS
+         +hMA==
+X-Forwarded-Encrypted: i=1; AL+hErGOpCrl6QweEMdde7MbswdqUdeimo+b0SiXf4fEuqxBb2tUkLl1xJkZwlKEGQh4WDYOU5Ok/ox9sEjGQ2s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1BBQXEXi6049vl/MlYvLgYrHXD0u6xNwYKXSoh++YnJEK4ar7
+	zrttF7Rn4VNe9ojSY1ASaoxLo5dbLPyBw+HjnVWzgnZ/Z/sm3UageO+a1yP4Rn5fHBarOP6BcQJ
+	FcwGBEpZVCtlmFykj1lAbuBTgSXx7epuNuGpKYkThMYQSSkE4e5lEmqm++mCbPbwYWA==
+X-Gm-Gg: AZFdTZcKTIgPrlY5ivwFgpWOYuOr7IsMkejdgIDwdFbNDIBLDfPRtwdBbbY1vXRX/6w
+	ohrs0AGByKImBZZM3lu5Caj/Fzr6rJEHIG/3LOYo9SM5gveZuG3xrotCDdmgwW85ABN9Z0WsOsO
+	H1mvkeaSld1ivw9OXNhc9IoAYZOzHXEBct67br06QOQuIqFVMgPGsvMnjlMPC6DgiE6xfrzFKcR
+	38qGeaUYMHX0hyqLyhQu220rXde0NMIpgG1COZbRIkZ6NiuVwtRHuBOSYXXY+Bw6KwWSkYYVPRY
+	F0//PfuH3TwHlzQIWywQdDS4hmkNuaDaPwav4cUiftMWuQVkyEbBDgi618E3fvooKEuFEm72nKG
+	OeqhLOu1SiWUUXJJPYsm/w1hrSMHMQIEb3QnDMbFqEiJ9USUrO+KWu6a04bDf0JkdQg+PkUe6Xd
+	mg0Ek2V7SYq7bSXGIkCTOboUu/l6ulI2K9bO3AYofk87HGGuGrt/CvULE8HF3sxi10RpD9cBd5v
+	y4LCFwbbPX4bk/hWYYwmheTDEvxoDjeeP0vfyT7WVX8vRfQ5JjT
+X-Received: by 2002:a17:907:3f9a:b0:c55:44b5:8cac with SMTP id a640c23a62f3a-c55965d4862mr187417866b.15.1796810381921;
+        Wed, 09 Dec 2026 01:59:41 -0800 (PST)
+X-Received: by 2002:a17:907:3f9a:b0:c55:44b5:8cac with SMTP id a640c23a62f3a-c55965d4862mr187416966b.15.1796810381529;
+        Wed, 09 Dec 2026 01:59:41 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c98597sm63063066b.80.2026.12.09.01.59.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:58:11 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:58:06 +0100
-From: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack3000@gmail.com>
-To: =?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: =?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Bryam Vargas <hexlabsecurity@proton.me>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jann Horn <jannh@google.com>, Jonathan Corbet <corbet@lwn.net>,
-	Justin Suess <utilityemal77@gmail.com>, Kees Cook <kees@kernel.org>,
-	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Matthieu Buffet <matthieu@buffet.re>,
-	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
-	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
-	Paul Moore <paul@paul-moore.com>,
-	Shuah Khan <skhan@linuxfoundation.org>, Tingmao Wang <m@maowtm.org>,
-	Ubisectech Sirius <bugreport@ubisectech.com>,
-	Willy Tarreau <w@1wt.eu>, landlock@lists.linux.dev,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] landlock: Document the risks of sharing io_uring
- rings
-Message-ID: <20261209.e363682beece@gnoack.org>
-References: <20261207202349.2805999-1-mic@digikod.net>
- <20261207202349.2805999-2-mic@digikod.net>
+        Wed, 09 Dec 2026 01:59:41 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Yiming Zhu <zhuyiming@kuaishou.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ceph: unlink req->r_wait on unregister, unsafe reply, and forward
+Date: Wed,  9 Dec 2026 09:59:39 +0000
+Message-Id: <20261209095939.2587951-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204082317.3384176-1-zhuyiming@kuaishou.com>
+References: <20261204082317.3384176-1-zhuyiming@kuaishou.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,151 +122,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207202349.2805999-2-mic@digikod.net>
 
-(Adding Jens to the To: line -- could you please have a brief look at
-my reasoning about io_uring below and confirm whether that is
-correct?)
+Hi Yiming,
 
-On Mon, Dec 07, 2026 at 09:23:47PM +0100, Mickaël Salaün wrote:
-> Sharing an io_uring can expose saved credentials to other submitters
-> without changing their Landlock domains.  Warn sandbox authors about
-> sharing submission access and explain when to enforce policy so it is
-> reflected in credentials saved by personality registration or SQPOLL
-> setup.
-> 
-> Document the warning next to file descriptor rights to distinguish
-> sharing submission access from passing an already-open file.  Use a
-> file-open example to show how a selected personality can deliberately
-> delegate authority under its saved Landlock domain.
-> 
-> This follows up on the standalone documentation patch by Noack [1] and
-> the discussion of delegation [2].
-> 
-> Link: https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com [1]
-> Link: https://patch.msgid.link/20260617.aeNg7Aeseez4@digikod.net [2]
-> Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> ---
-> 
-> Changes since v2:
-> https://patch.msgid.link/20261207171850.2666336-2-mic@digikod.net
-> - Warn that sharing submission access can delegate authority through
->   registered personalities or SQPOLL setup credentials.
-> - Explain when to enforce the policy for both credential sources.
-> 
-> Changes since the standalone io_uring patch:
-> - Narrow the credential discussion to explicit personality selection for
->   a delegated file open and explain why registration order matters.
-> - Place the subsection after "Rights associated with file descriptors"
->   rather than under "Current limitations".
-> ---
->  Documentation/userspace-api/landlock.rst | 26 +++++++++++++++++++++++-
->  1 file changed, 25 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/userspace-api/landlock.rst b/Documentation/userspace-api/landlock.rst
-> index 7cc5fde48262..0fa4bfb4817e 100644
-> --- a/Documentation/userspace-api/landlock.rst
-> +++ b/Documentation/userspace-api/landlock.rst
-> @@ -8,7 +8,7 @@ Landlock: unprivileged access control
->  =====================================
->  
->  :Author: Mickaël Salaün
-> -:Date: November 2026
-> +:Date: December 2026
->  
->  The goal of Landlock is to enable restriction of ambient rights (e.g. global
->  filesystem or network access) for a set of processes.  Because Landlock
-> @@ -688,6 +688,30 @@ both before and after the enforcement.  It is also possible to pass such file
->  descriptors between processes, keeping their Landlock properties, even when some
->  of the involved processes do not have an enforced Landlock ruleset.
->  
-> +Sharing io_uring rings
-> +----------------------
-> +
-> +Sharing submission access to an :manpage:`io_uring(7)` ring can let
-> +another thread submit new requests that would be denied under its own
-> +Landlock policy.  This does not change that thread's Landlock domain.
+Please split the r_wait cleanup from the new GOT_UNSAFE guard so the
+wait-list fix can be reviewed for stable on its own.
 
-Phrasing nit: Replace "...can let another thread submit new requests
-that would be denied under its own Landlock policy" with "...can let
-another thread submit new requests on behalf of the thread that
-created the io_uring"?  (I assume that this is what would happen here,
-and it might be a bit more specific to say it like that.)
+The guard in handle_forward() ignores every forward after an unsafe
+reply without checking which attempt it refers to. On reconnect the
+client can still replay that request while waiting for a safe reply.
+Please put the guard in a separate patch and document the MDS ordering
+guarantee that makes it safe to ignore forwards during replay.
 
-> +Share submission access only if you intend to delegate that authority.
-
-I was under the impression that "sharing submission access" is not an
-explicit step for io_uring, nor is it an enforcable security boundary,
-because write access to the ring's memory region is all that's needed
-to insert new submission queue entries?  Am I overlooking something?
-
-Yes, the *idea* is that most rings are used by a single thread, using
-IORING_SETUP_SINGLE_ISSUER (see io_uring_setup(2)), but that is only a
-performance optimization, not a security guarantee.  In my
-understanding, the kernel-side io_uring rejects io_uring_enter(2) for
-such rings, when the call comes from the wrong thread.  But that
-system call is only a nudge to the kernel to initiate processing and
-such -- the placement of submission queue entries happens entirely in
-memory beforehand, I believe?
-
-
-> +``IORING_REGISTER_PERSONALITY`` saves the registering thread's
-> +credentials as a personality on the ring.  Threads submitting to the
-> +ring can select a registered personality in the submission queue entry.
-> +With ``IORING_SETUP_SQPOLL``, the polling thread uses the credentials
-> +saved at ring creation when submitting requests, even if no personality
-> +is selected.
-
-Since IORING_REGISTER_PERSONALITY is a separate topic to the previous
-paragraph, maybe set these apart with a suitable paragraph lead-in here?
-
-Or just rewrite it in terms of bullet points, e.g.,
-
-  Operations submitted through io_uring might execute under different
-  credentials (and thus, under a different Landlock policy) than those
-  of the submitting thread.  Known cases include:
-  
-  * Cross-thread SQE submissions to an io_uring.  These will be
-    executed with the credentials of the io_uring creator (SQPOLL
-    case), or the credentials of the io_uring_enter(2) caller.
-  * Explicit credential management on io_uring using the io_uring
-    *personalities* feature.
-
-Maybe that would be enough?
-
-> +
-> +If saved credentials should reflect a Landlock policy, enforce it on
-> +the thread creating the SQPOLL ring or registering the personality
-> +before it does so.  Later restrictions do not update the saved
-> +credentials.
-
-Is it a guarantee that a SQPOLL uring won't execute SQE's on behalf of
-a thread calling io_uring_enter()?
-
-This paragraph feels like it is "advice for users", and as such, we
-could maybe word it more strongly:
-
-  If operations issued through an io_uring should reflect a Landlock
-  policy, it is suggested to enforce the policy across all existing
-  threads *before* setting up the io_uring.
-
-(This is a bit stricter than what is actually required.  Technically,
-the user could also do the enforcement single-threaded only, but that
-is in itself already something that we shouldn't encourage.)
-
-
-> +For example, a sandboxed thread can register a personality to let
-> +another thread open a file on its behalf.  For that delegated open,
-> +any applicable Landlock checks use the domain saved at registration.
-> +
->  Compatibility
->  =============
->  
-> -- 
-> 2.56.1
-> 
-
-–Günther
+Thanks,
+Alex
