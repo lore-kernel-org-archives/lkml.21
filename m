@@ -1,93 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796859926;
-	b=VRWaBtwd/+S88qXj2tNo9CEi3UmyasGLBueKcmPrWKVl+McZ6iu1ppTQeBlgWGEOvAac
-	 8vtAE8FkKBEqsMcjRjuHUN3CrXKbHihTcmfNWjVHKi9B1LUMOnt1K4nH5l9m92NZ0zmEv
-	 6Xvn8ytSq11OwzjuQw0NkMGi+fR+4bi0KPRbCDzghIjR3LwTW9E+myrhBuagJe0kIjoBR
-	 hpfn7gRkHXNz8v5iYPALm27G29fDF4c64v0rONbdONzcJXhAuahJiBmWEbwsjpKsnZyVJ
-	 r5rzLl2vakkGsiiaXeckooIIn9TD5OEx4eGn1buf1F0kPCrKLGf8W6dfHyywRQoLesg==
+	t=1796859979;
+	b=uC61T1QgzJjPc2zScOGKTLiYU9+GvdDAu2n/qZcVNRZlT7g321mhp1312PhsUak/+hHe
+	 H6ziuwB5NJYrjp1k6eq6onBt8JiFNcgqq432ayNv0K/HdhkBBSYruY4EHI9GNgsKgRx8N
+	 l84k3+g7FFe6F0Zs1n9tXIw6fP3iIyp/dPX0BtvC37+0uPtl5XI0Rq3xp59F4hpEWJ98G
+	 OcmG0WAPt+Woc9Ce7pqkim7UzjsvvW3lMvXO3sw7UBpSusoPenXZwg9i7FF0KABTZ24bk
+	 /nSrrk+yHl6ei/AHaE8kZTUI/sbaXJsmXHqt2Cd5iyGnicszsDeu87h5ykXZ5+9m4mA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859926;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Content-Type:Date:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fgMPZxSXMJCoi1AdlE/HZN8cnz5C9tqIGcmqD2HfPmA=;
-	b=Hm+o2HhSYohYTJ9B/K1z7p13bt5VYDrs6fbLQ5uosNpdMc089GgHafAq5KjvAAyK5Tlc
-	 rz1IVIdILY61iUjj3GAK4sdir9ie2kyPNAeE99OoAZbl0FibiunHKm4GhO0Epg92oiX/L
-	 0tkS1sslW2GEFDF1g03S6IFvRZH9Tefv7ps57QI6Y1ggTHd321RTOdS5XVozTrtNF4rS0
-	 xZXs32G5kgB736ycu3WrbD2PDeHalxTt09UpXzYWr5ShxTIlsQE2g3MFY0rEDrdZ7L1/R
-	 llp6tGCRXpUYoSWc5x6NPAaf3UW+WRsg6lPiTBP1Q7WhBf6wFcuxThoKA1JGbNOXKvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859979;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=L1K4nEY6LF/74cizSYsurDaco4iyIlTvZtD8jVDLtP8=;
+	b=NTu0kTgsBjYk8aZZOGd+aNtjKSL3IvfZASnPDa+irwht7OTCQQZXLHcV9YngK4D2aM38
+	 Jn1m7ISoj9DSZuF5aPJS1gPH928StElldff2912l3sYIxzLg3px9Fz20Y4W+JkV7WSSNP
+	 2wOSvcJGhoJDoZWCCac7+KhcagYd/9RZpdgYT8D9WaWVv5bSgfsk29lwKQMRq1NI0zJxR
+	 6/vbckxr6ogtQyzhT2QDHDcAlC3oeWKV5nLxWXFL0R3NxWsTSRpO8dyETmCHRvESNAcsc
+	 VmILwsMvgpS5/CNykbLtg6Epca6N28G2jKTrWQ+bJNULWeIxlv+d8uXLuGbJppc5xBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=igYMxt9v;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.39
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011039.outbound.protection.outlook.com [40.107.74.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGMWoAS8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63F7606A31D;
-	Wed,  9 Dec 2026 23:45:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B155606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B155606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=igYMxt9v
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Myjz5LvZQf8SFCAAraCiZvz2tXW/mAOQ7Z1FBRGpQvmsuiq+dUxC84XDrViM0e4gvVOe2xdng99zZApffGG7SIJgefjjjQDGToplZvwT5Qkk1tlZRTWTUlmlfCs80RXDPuz8Pv2zmflNkhQI2HPdGgEMJjiDuzBfC6l2lM1OWIdmyOtQ/rUAHyNbAknvHQP8hNA5cfsr1OeLFpwNbxtyhOgkjlnlfr253sTvhP1jaklikpOCQzi6WeDMI00xfj7kCRgZQF3jgwfadL3VovxVNeOA0Jyphqv2KZBsXVNDGo7/wl1X7P4vgWT9qA2ijQu70B8GQ4YEgpdhbgxs6SniLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fgMPZxSXMJCoi1AdlE/HZN8cnz5C9tqIGcmqD2HfPmA=;
- b=zJuZ5QUd6vdubC+4ef29jja/QwTrAauDcANdSkVyJQqagvnHajA7wQ2rcqdjNtGrF/ER+SkSIeRotSHeZ3/uzmcradMudlt6zJI4DkVH0wIwORthY4Rj8+DcxpfGGncfnEnygL9VJKBk4mcsAUyCZvg8RTphyEyEw/EEucfRKAf8kCIA6zKbDg4SS96pmyrV1rY9CPW7kWagN7YekY75VHi7sVYFaOV+s44vXZUeZHeWEo+PpgDuadxFw0yYqKeXo1pyE0JYmxrD7Up+Mslxe7AB2ewv6V8mPvqh5Hh8stIReVpIShDSoDO+YY6PMOfLSWBzgCPPXc+VWUlQY8S4ZA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=renesas.com; dmarc=pass action=none header.from=renesas.com;
- dkim=pass header.d=renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fgMPZxSXMJCoi1AdlE/HZN8cnz5C9tqIGcmqD2HfPmA=;
- b=igYMxt9vSbPF9/eqSQC2VtwSv+Aa+T/zRt089HFL4qSH+n6YzhfkG1aNVv6+4dZ6Y40SJWG0oSkamudu9XnQ68Mcd1qdCQYKda59yu7Q0rlessnfkD/ZHSmURQlcQiRzliAdAsO92jlOCmL2sJAzSsakTIJufU8WqR0dvcGQMtk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=renesas.com;
-Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
- (2603:1096:604:4ba::14) by OS3PR01MB9721.jpnprd01.prod.outlook.com
- (2603:1096:604:1e8::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 23:45:23 +0000
-Received: from OSOPR01MB749128.jpnprd01.prod.outlook.com
- ([fe80::6a3b:d29c:c743:5180]) by OSOPR01MB749128.jpnprd01.prod.outlook.com
- ([fe80::6a3b:d29c:c743:5180%4]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 23:45:16 +0000
-Message-ID: <874icm588l.wl-kuninori.morimoto.gx@renesas.com>
-From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-To: Richard Fitzgerald <rf@opensource.cirrus.com>
-Cc: broonie@kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	patches@opensource.cirrus.com
-Subject: Re: [PATCH] ASoC: simple-card-utils: Fix use-after-free of c2c_params on re-bind
-In-Reply-To: <20261209130548.1398705-1-rf@opensource.cirrus.com>
-References: <20261209130548.1398705-1-rf@opensource.cirrus.com>
-User-Agent: Wanderlust/2.15.9 Emacs/30.2 Mule/6.0
-Content-Type: text/plain; charset=US-ASCII
-Date: Wed, 9 Dec 2026 23:45:15 +0000
-X-ClientProxiedBy: TYCP286CA0134.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:2b6::16) To OSOPR01MB749128.jpnprd01.prod.outlook.com
- (2603:1096:604:4ba::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IGMWoAS8
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ae85add4dcso14118851fa.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 15:46:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796859976; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gKTZq5ZCEBm5K3Ux6CsMAKlRM+h2UjVk6n+kET5/l+gzOF2pCjqPsdUA16c2G1NWkw
+         /Ay9202ZJjM6PUVS2IYKnvnBfEuBkwvyGXUqMysJ/rAFLRMh9uixhbvORYABhCWxey4U
+         DRg5SYnuczy25ywSeOlgukdIzbGpJtESf7evauM4hQggIpa5eU3PcESyRI0kBWuqDrOr
+         3RUGjZ+LbieXJ9clcgU8899yr0DMcwYXHGG3CEgIfFvlXWEkMKPXVec/zJgVcZQw5JTp
+         iQRfXy1+D4tmp3ym26zuYb++wCSj4cPS6EwjGtubUNBE3UvKgnk2/HDuSpBcLs1ILDnY
+         ETQA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=L1K4nEY6LF/74cizSYsurDaco4iyIlTvZtD8jVDLtP8=;
+        fh=XoMExHkiCMwyXVVwqxSzMK2AHPcyLBX43JSfJ3nTtOA=;
+        b=eUP9ph7yzpyE1sIeL0hp4lkE5qSBwnS7c7R6NXgX/UQBu22YOHFyj5ig0vGHxicL1Z
+         xheYx7li4EL9/o5o6LKfGr+2jt1DBPUFt9RhD3A830AZrsYUqkj6urj4EFlDcQ2vAipL
+         nFhZbY/L6C1NtjL5oXpYLfVEl9n9/X3zAgaieK4SSioigmf4VQbo6Xc4lLOrx/Aonpuz
+         ahNda7iUeoL9X4oi3IfRwpTq/sjjd2L2ahqBJ4DWclBXbl8RidwVQZgyfEOOSkz3kWCN
+         aDXmCRZShOsupLihnzjiiNa3dKjjNAcQkM5hwDVjkJB9MXMHOAG9ZK7ySiUGzY16B66b
+         acYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796859976; x=1797464776; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=L1K4nEY6LF/74cizSYsurDaco4iyIlTvZtD8jVDLtP8=;
+        b=IGMWoAS8fYnmo+IO2anTG5zoZ3Bwser/4zNtpzhShiAHTHAFgcMVQ0gyxFtEoWUT6A
+         S+SiHBBS+IkRs+kcIrXUImFRQajoS8F/ehI6cb6WHynjbh146Ko5DVbCZd+aFuP/9DD8
+         C6SElBwUzpNsaU3n4ahMzyBz/vyPqPujC4jJV1WYsmfCXLQcbFNtGlfyVuyscXbuxyRM
+         iSrlfbB8NXBo4IgNnENXm4qZpepK0vxqGz1Uf8KO0LzpYo5oPxkcjElp6M3pwJ+O6mOs
+         SKJ7aY5tMbC+Xb516lg2R/vJf7SrKO5mMvpHvsyPqCHHbozQMiA1UQEI5DDg1zkKD40N
+         tvMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796859976; x=1797464776;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L1K4nEY6LF/74cizSYsurDaco4iyIlTvZtD8jVDLtP8=;
+        b=HAbMwztShUxpVOd1SL4gq0LG62kjlOlggHiklFkJQFvieaIFoya/fjfDbSlVdsCYGv
+         zmwJloefnM/Ufi05RgxfMSoKZ5UKZHdCegxBgCBZCbfangu/Ywj4n/IsNvQiCBpD2oPO
+         CX1z7/w3yVV970Kl8o9+1rWBZ9gLCyFa6cUR0nIbix7P1FbdeTtMSxe5ZpETvUUzYwju
+         J4iLYvDX1pJe2LKKUYp6F2CeAuUZukaWsVQq5jBqrLe8WuUGs0F3jCrGbZjUVPgvGCHY
+         iGaOWbu8GFfqqYWwzdtfYGnHsjms4Bdx/yFbHAZAFa1yg9NqgQ52JZHglrAv1qnEMEqK
+         UQzA==
+X-Forwarded-Encrypted: i=1; AL+hErH0HQuWglu2TRga+4fKlrL/LgbbA09vxBUmzMekpL0ghor9FuutsZUfXe8zozrpABMKia4XNxSD4lxYm68=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGpj36keqSiVsbGbh4F8Va1y5y8HJpxVybp/Avf81xRW5PwWeOM
+	piceNE6ZFlJ9RYuD1Y1rcFQeDb8K4og82C2yY33iwOz0HjjkvdCj7AZHMN0Fgf6K6Zj506TWv1o
+	VoxwxFWgvY2ePtooNAwH98dZzi+RNLrdqHQ==
+X-Gm-Gg: AZFdTZeYzdW2eyKx6HCaOVPnrW4GG5ICMSs+KXj0yxqDbryPIdjXDurqjfa+eRy5kvh
+	Esj46nJ6ZXALRhOG3oeebjk6NHdtTHkIqhjZLo8JtXcFQWaFhs9AKPW7rFhLj0vlR47oLjEN+IB
+	FsL8AQxHhhhyAJbRmkzFeg5k1Ut7D+m7r01rLy7JPNu+bILAZn0bU2mLAtQBP0WlqDnUUx1KYea
+	JFUjaOV0zA56pXNKsbkVl+AyzWqdTGfQH38I9PfM9splcTeMzg5MEbbChnRwG6cMo9z9pJER41K
+	Vct4B89tGpPYm92rtqtgzyHDNIH8Une5o76uLBJ1cSMF7bWuyo2VpLBZ/sKUxMS+6oMDv83K3ot
+	MCJy7u/l/2D9XwJlUlLDXuHG6T5Et3PR+w4sR55ZbbKcEaPO28uuCyJnCvShZetaZN9+1oOcODt
+	hQDqfnuHftAZfj0E1+HpPdq8S+5kFFPg+hUUS3waHQWjk=
+X-Received: by 2002:a2e:b8c1:0:b0:3b0:205e:f438 with SMTP id
+ 38308e7fff4ca-3b0446a6a1cmr10351031fa.8.1796859976236; Wed, 09 Dec 2026
+ 15:46:16 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,80 +105,366 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OSOPR01MB749128:EE_|OS3PR01MB9721:EE_
-X-MS-Office365-Filtering-Correlation-Id: c9d48e6c-dbc5-4eeb-363c-08df564e79b5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|52116014|376014|1800799024|11063799006|22082099003|18002099003|56012099006|261022105027099003|261028144727099003|261026140227099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	36ffO/LxF+sUfKX07/R766oHnxAm7eCwJUEUDwPeuX0jD9+rKTmAhXl3wTbMpYsN6mkMHsiGDP7yNLSYHZKQ/p9JxFqo+kbiojP9vY7ZWNddtpi38qfQlaPAhoWfydJxYn2/KFPD7mISJIKcnux0YSf4vmagdlNdqUE9qiq+X2Z7AkJgVuqgscqgiyS46EJQS9tt+uVVV0KneRJ8MMuozfa1nZkvVmC0qUcqXxmtyz8JNOFAWm0g33A2hdgKryPi6GfPT8qOY+AAeW9xDx/AuMD5MDau6Cd3gVNMiy5qyrtLC+UtcuZ0KLxptdxI31sABKVe+MIkvF6VrMJqkS/Lhm5fjYRE95bkSiMj1xw5Mct1E7hldojts7nVXhLzfr4dpN0RDe+WuezvRupMaSnbEpaGPpC0cHpvRdlGvrP8ftuMyF7sy/HVgU46HbjRsFZb8fXiqB6Y4/8Ow7varVE4pv4hutBuhzKkRjKK11MafFkhV4/E6B5u8cObeXhqKtzIT7Nmb43KGtLZ3h18yRqZYdp6nPGnGZmu/kMGeyDGIkhaQ3PA9uqpvW7UBRgVxGRVW5tkB+NfQJzmRhBxt9LCohe94MWFOl5BT/GQCbcTq+VbEUTQ6o/6IQ+aYtkpmWKp1/lpD9R0fsKyb/XxPiWNFhJSGEeUx3MEFNg4+N7JLaYe59OMNljCEwt+A2yg2SzCpr+FpnYkT8Wr0bDTChyHjYE4afK1lb9uRD9fZBMHeTk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:OSOPR01MB749128.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(52116014)(376014)(1800799024)(11063799006)(22082099003)(18002099003)(56012099006)(261022105027099003)(261028144727099003)(261026140227099003)(38350700014)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?RV+hs30qsH22SAL7OClzSSxyeQ6rnW4aL7WtCmCR5QtZTWAanvu4r8zWqeWi?=
- =?us-ascii?Q?EzkST/uQGSckZgDrhQMJVAol3Zu0cu3xfBQUy3/iHUAlkNin0cABZvEeFgBg?=
- =?us-ascii?Q?HHE+rz9WF0TrU454O0nNi2C7SWMDyyF+xJvxDX1qw5aR6drIgulEV14aNR1L?=
- =?us-ascii?Q?jnlMRAuuyxiUCp/iWVCZ3vXnYmc0u+hZw8rVXpTx9wVVgx1hlInd+8l9oZKF?=
- =?us-ascii?Q?WSt8BlH3sypZffIiTGNVZXN1cpmwLWseN2VgK9pF9I47slrtN63VTxtuNCJ/?=
- =?us-ascii?Q?OQkMowYuLxFsLWKcUZFqZYFfsisUjYO4G0qzoo4klik7z2tpvQ6Em7jUfUMa?=
- =?us-ascii?Q?9NdmcS4+IqbQMGkm9//SAnzO9BG8gW6VvUvdbhgJ3CoWVwwS08Gjgs949W2C?=
- =?us-ascii?Q?584smTTv9b51fx3DNgUnYLT33h/yWwU6850pPJaZLviqf+UU1NNkiS8tYRhS?=
- =?us-ascii?Q?bH83RUMdVcZfYncPjWYmJVymL6B0D80zGJ6ln3dGRCZ1YYL1FW0E/mc2m2mP?=
- =?us-ascii?Q?1J6TKbwPgTyOtLxKj3T7fxpruRECfnQ4X4sag/yU9kYW2R666x9y0MtqO27r?=
- =?us-ascii?Q?/jxi2sJhVX4vzyPe8ubWCZKVn1gNHyfFkS3wsYn699lvpFC8zzF/KbD3yBZm?=
- =?us-ascii?Q?0zaUm0zEfQrTLllizBDI/0Pp8hx/N7MhVtgzt0WW4Og0kQ8wZD8h4fuxaD8X?=
- =?us-ascii?Q?7mebXhAiYCVwPydui3LbdMBPEfY34vhx4hfQGJphAaJQBW+XtY+yx01f0Gml?=
- =?us-ascii?Q?WjgjAosqwz/jirfUn4yUjKDoHN/9gI3sgyJQR+5AZAXqI70xq4G31SHQVagp?=
- =?us-ascii?Q?ir2uNsmdNlKxHPXl43kvAtqngbINWsc4RjB+py5EcpF4BwzU/xzPK3bgStxw?=
- =?us-ascii?Q?O5tUabbzIEVNPZjd2UujdU4+/PYrQmyU07zkohe/Uijns+LpjSTm7b0GEvzw?=
- =?us-ascii?Q?qOr47VXpP71+a1JOidNopSrfq231rsTeR7Fn3E9nrVJU32BWJfmzAK2LNHVy?=
- =?us-ascii?Q?rTiXbIdl/F0qyrIJSmI2qNoxlD1pUM0N5L5Bo0bZTu9Xf6e/fOBgX/56g6q9?=
- =?us-ascii?Q?S5e5zlGhyH9VGTKTLjIgCV+lC1izTSt+TzWe5dbg9oQgUsb9Rv7KM69p/p5m?=
- =?us-ascii?Q?OJg5NBikalNGpBF5Lz7O3GHqfKyE2iQNb30tsRfTCwkN9jHEeS9SHNu/1m3z?=
- =?us-ascii?Q?bqpSV6X0YXskROEZYWvSmd0zPrkfQtnfGjp/od9mVAhlS7WMyILwIKqwgEtD?=
- =?us-ascii?Q?uTKU5YT2UWuhgaVMR6Mp+vkEbZ5kgwb8y2e92SwxoS4Cyc1rreySWOCZjEv1?=
- =?us-ascii?Q?ruFV19jGYForGrMHq1nee8PaxNBpDllrkgz9b4VeYQo0cW1ntXvErW13yjBg?=
- =?us-ascii?Q?LPKNORKHWxT7hYmJ9m+uN0LiObHmaGAFYjiM9dmIvuOG2rzEKtLhuiv4WEKB?=
- =?us-ascii?Q?VLf8nWdSVWjKFaHBkSQAlei94bUq2gvO7pClfhGIrSCcd1910TQIZsv5nxc2?=
- =?us-ascii?Q?cZTIRJCXTpZRctqktXES2kSqRcKGj3YBNJ6q6PLmFz5DyEckvDJqdn6DH2II?=
- =?us-ascii?Q?+sv5Mp8cIMHc7bOVIvThWSUvpzFKUITv82pmQ/Ub7LCYI6MvYODuqr5Dnn3o?=
- =?us-ascii?Q?3Ig1rrpoqeLRdCKtKBjIlfhefLoltyOhKM00rnPmwoaQh9Gn4ER+O5/ufdFJ?=
- =?us-ascii?Q?g8uGCZZJOf287DJhC+ZRkvS81DzOvXQibcC2KgcAEjTxGWkn2QuU4qCE6QRX?=
- =?us-ascii?Q?iIJACE9idifREkHHtd3uGq1MBXeLvP4=3D?=
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c9d48e6c-dbc5-4eeb-363c-08df564e79b5
-X-MS-Exchange-CrossTenant-AuthSource: OSOPR01MB749128.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 23:45:16.0707
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7sD0qqEc7r/v/hzgT738NAR0FIsBO55gE1iYEz944YStCbNA7p4UOjEtlqq/Ob4uvhbo4x1FQzght7Grp7m2LBGTYS4k5B84iAjcfrAr5EtZHK1TQZTD3moedzaDwjnX
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS3PR01MB9721
+References: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
+In-Reply-To: <20261209-sm8750-ddr-bw-scaling-v2-1-809197124146@gmail.com>
+From: Aaron Kling <webgeek1234@gmail.com>
+Date: Wed, 9 Dec 2026 17:46:04 -0600
+X-Gm-Features: Aa3M54rkXdAgkSGgEmJXDQ5aqWoxNoyj0bCWjBR6FIOaPMh99zmtlzmdWEWMScE
+Message-ID: <CALHNRZ8wvUQ+4_q4gSYSHfRQezfzVg7=dL3PWY=uM4QBYA4OTg@mail.gmail.com>
+Subject: Re: [PATCH v2] arm64: dts: qcom: sm8750: add cpu OPP table with DDR
+ and LLCC bandwidths
+To: webgeek1234@gmail.com
+Cc: Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 9, 2026 at 5:43=E2=80=AFPM Aaron Kling via B4 Relay
+<devnull+webgeek1234.gmail.com@kernel.org> wrote:
+>
+> From: Aaron Kling <webgeek1234@gmail.com>
+>
+> Add the OPP tables for each CPU cluster (cpu0-1-2-3-4-5 & cpu6-7) to
+> permit scaling the Last Level Cache Controller (LLCC) and DDR frequency
+> by aggregating bandwidth requests of all CPU core with reference to the
+> current OPP they are configured in by the hardware.
+>
+> The effect is proper caches & DDR frequency scaling when CPU cores
+> change frequency.
+>
+> The OPP tables were built using the downstream memlat ddr & llcc tables
+> for each cluster types with the actual cpufreq LUT tables from running a
+> CQ8725S device.
+>
+> Also add the interconnect entry for each cpu, with 2 different paths:
+> - CPU to Last Level Cache Controller (LLCC)
+> - Last Level Cache Controller (LLCC) to DDR
+>
+> Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
+> ---
+> Changes in v2:
+> - Rebase on current linux-next
+> - Link to v1: https://lore.kernel.org/r/20260605-sm8750-ddr-bw-scaling-v1=
+-1-f39f918c95a7@gmail.com
+> ---
+>  arch/arm64/boot/dts/qcom/sm8750.dtsi | 200 +++++++++++++++++++++++++++++=
+++++++
+>  1 file changed, 200 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/qcom/sm8750.dtsi b/arch/arm64/boot/dts/q=
+com/sm8750.dtsi
+> index ee2f4659be2f4..4da52b055594c 100644
+> --- a/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sm8750.dtsi
+> @@ -45,6 +45,11 @@ cpu0: cpu@0 {
+>                         next-level-cache =3D <&l2_0>;
+>                         power-domains =3D <&cpu_pd0>, <&scmi_dvfs 0>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu0_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>
+>                         l2_0: l2-cache {
+> @@ -62,6 +67,11 @@ cpu1: cpu@100 {
+>                         next-level-cache =3D <&l2_0>;
+>                         power-domains =3D <&cpu_pd1>, <&scmi_dvfs 0>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu0_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>                 };
+>
+> @@ -73,6 +83,11 @@ cpu2: cpu@200 {
+>                         next-level-cache =3D <&l2_0>;
+>                         power-domains =3D <&cpu_pd2>, <&scmi_dvfs 0>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu0_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>                 };
+>
+> @@ -84,6 +99,11 @@ cpu3: cpu@300 {
+>                         next-level-cache =3D <&l2_0>;
+>                         power-domains =3D <&cpu_pd3>, <&scmi_dvfs 0>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu0_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>                 };
+>
+> @@ -95,6 +115,11 @@ cpu4: cpu@400 {
+>                         next-level-cache =3D <&l2_0>;
+>                         power-domains =3D <&cpu_pd4>, <&scmi_dvfs 0>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu0_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>                 };
+>
+> @@ -106,6 +131,11 @@ cpu5: cpu@500 {
+>                         next-level-cache =3D <&l2_0>;
+>                         power-domains =3D <&cpu_pd5>, <&scmi_dvfs 0>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu0_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>                 };
+>
+> @@ -117,6 +147,11 @@ cpu6: cpu@10000 {
+>                         next-level-cache =3D <&l2_1>;
+>                         power-domains =3D <&cpu_pd6>, <&scmi_dvfs 1>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu6_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>
+>                         l2_1: l2-cache {
+> @@ -134,6 +169,11 @@ cpu7: cpu@10100 {
+>                         next-level-cache =3D <&l2_1>;
+>                         power-domains =3D <&cpu_pd7>, <&scmi_dvfs 1>;
+>                         power-domain-names =3D "psci", "perf";
+> +                       operating-points-v2 =3D <&cpu6_opp_table>;
+> +                       interconnects =3D <&gem_noc MASTER_APPSS_PROC QCO=
+M_ICC_TAG_ACTIVE_ONLY
+> +                                        &gem_noc SLAVE_LLCC QCOM_ICC_TAG=
+_ACTIVE_ONLY>,
+> +                                       <&mc_virt MASTER_LLCC QCOM_ICC_TA=
+G_ACTIVE_ONLY
+> +                                        &mc_virt SLAVE_EBI1 QCOM_ICC_TAG=
+_ACTIVE_ONLY>;
+>                         #cooling-cells =3D <2>;
+>                 };
+>
+> @@ -257,6 +297,166 @@ memory@a0000000 {
+>                 reg =3D <0x0 0xa0000000 0x0 0x0>;
+>         };
+>
+> +       cpu0_opp_table: opp-table-cpu0 {
+> +               compatible =3D "operating-points-v2";
+> +               opp-shared;
+> +
+> +               opp-384000000 {
+> +                       opp-hz =3D /bits/ 64 <384000000>;
+> +                       opp-peak-kBps =3D <(547000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-556800000 {
+> +                       opp-hz =3D /bits/ 64 <556800000>;
+> +                       opp-peak-kBps =3D <(547000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-748800000 {
+> +                       opp-hz =3D /bits/ 64 <748800000>;
+> +                       opp-peak-kBps =3D <(547000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-960000000 {
+> +                       opp-hz =3D /bits/ 64 <960000000>;
+> +                       opp-peak-kBps =3D <(1353000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-1152000000 {
+> +                       opp-hz =3D /bits/ 64 <1152000000>;
+> +                       opp-peak-kBps =3D <(1353000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-1363200000 {
+> +                       opp-hz =3D /bits/ 64 <1363200000>;
+> +                       opp-peak-kBps =3D <(1555000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-1555200000 {
+> +                       opp-hz =3D /bits/ 64 <1555200000>;
+> +                       opp-peak-kBps =3D <(1555000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-1785600000 {
+> +                       opp-hz =3D /bits/ 64 <1785600000>;
+> +                       opp-peak-kBps =3D <(2092000 * 16) (533000 * 4)>;
+> +               };
+> +
+> +               opp-1996800000 {
+> +                       opp-hz =3D /bits/ 64 <1996800000>;
+> +                       opp-peak-kBps =3D <(2092000 * 16) (533000 * 4)>;
+> +               };
+> +
+> +               opp-2227200000 {
+> +                       opp-hz =3D /bits/ 64 <2227200000>;
+> +                       opp-peak-kBps =3D <(2092000 * 16) (533000 * 4)>;
+> +               };
+> +
+> +               opp-2400000000 {
+> +                       opp-hz =3D /bits/ 64 <2400000000>;
+> +                       opp-peak-kBps =3D <(2092000 * 16) (533000 * 4)>;
+> +               };
+> +
+> +               opp-2745600000 {
+> +                       opp-hz =3D /bits/ 64 <2745600000>;
+> +                       opp-peak-kBps =3D <(3187000 * 16) (806000 * 4)>;
+> +               };
+> +
+> +               opp-2918400000 {
+> +                       opp-hz =3D /bits/ 64 <2918400000>;
+> +                       opp-peak-kBps =3D <(3187000 * 16) (806000 * 4)>;
+> +               };
+> +
+> +               opp-3072000000 {
+> +                       opp-hz =3D /bits/ 64 <3072000000>;
+> +                       opp-peak-kBps =3D <(3686000 * 16) (933000 * 4)>;
+> +               };
+> +
+> +               opp-3321600000 {
+> +                       opp-hz =3D /bits/ 64 <3321600000>;
+> +                       opp-peak-kBps =3D <(3686000 * 16) (933000 * 4)>;
+> +               };
+> +
+> +               opp-3532800000 {
+> +                       opp-hz =3D /bits/ 64 <3532800000>;
+> +                       opp-peak-kBps =3D <(3686000 * 16) (933000 * 4)>;
+> +               };
+> +       };
+> +
+> +       cpu6_opp_table: opp-table-cpu6 {
+> +               compatible =3D "operating-points-v2";
+> +               opp-shared;
+> +
+> +               opp-1017600000 {
+> +                       opp-hz =3D /bits/ 64 <1017600000>;
+> +                       opp-peak-kBps =3D <(1353000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-1209600000 {
+> +                       opp-hz =3D /bits/ 64 <1209600000>;
+> +                       opp-peak-kBps =3D <(1353000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-1401600000 {
+> +                       opp-hz =3D /bits/ 64 <1401600000>;
+> +                       opp-peak-kBps =3D <(1353000 * 16) (350000 * 4)>;
+> +               };
+> +
+> +               opp-1689600000 {
+> +                       opp-hz =3D /bits/ 64 <1689600000>;
+> +                       opp-peak-kBps =3D <(2092000 * 16) (533000 * 4)>;
+> +               };
+> +
+> +               opp-1958400000 {
+> +                       opp-hz =3D /bits/ 64 <1958400000>;
+> +                       opp-peak-kBps =3D <(2092000 * 16) (533000 * 4)>;
+> +               };
+> +
+> +               opp-2246400000 {
+> +                       opp-hz =3D /bits/ 64 <2246400000>;
+> +                       opp-peak-kBps =3D <(3187000 * 16) (806000 * 4)>;
+> +               };
+> +
+> +               opp-2438400000 {
+> +                       opp-hz =3D /bits/ 64 <2438400000>;
+> +                       opp-peak-kBps =3D <(3187000 * 16) (806000 * 4)>;
+> +               };
+> +
+> +               opp-2649600000 {
+> +                       opp-hz =3D /bits/ 64 <2649600000>;
+> +                       opp-peak-kBps =3D <(3187000 * 16) (806000 * 4)>;
+> +               };
+> +
+> +               opp-2841600000 {
+> +                       opp-hz =3D /bits/ 64 <2841600000>;
+> +                       opp-peak-kBps =3D <(3686000 * 16) (933000 * 4)>;
+> +               };
+> +
+> +               opp-3072000000 {
+> +                       opp-hz =3D /bits/ 64 <3072000000>;
+> +                       opp-peak-kBps =3D <(3686000 * 16) (933000 * 4)>;
+> +               };
+> +
+> +               opp-3283200000 {
+> +                       opp-hz =3D /bits/ 64 <3283200000>;
+> +                       opp-peak-kBps =3D <(3686000 * 16) (933000 * 4)>;
+> +               };
+> +
+> +               opp-3513600000 {
+> +                       opp-hz =3D /bits/ 64 <3513600000>;
+> +                       opp-peak-kBps =3D <(4224000 * 16) (1066000 * 4)>;
+> +               };
+> +
+> +               opp-3801600000 {
+> +                       opp-hz =3D /bits/ 64 <3801600000>;
+> +                       opp-peak-kBps =3D <(4224000 * 16) (1066000 * 4)>;
+> +               };
+> +
+> +               opp-4089600000 {
+> +                       opp-hz =3D /bits/ 64 <4089600000>;
+> +                       opp-peak-kBps =3D <(4224000 * 16) (1066000 * 4)>;
+> +               };
+> +       };
+> +
+>         pmu {
+>                 compatible =3D "arm,armv8-pmuv3";
+>                 interrupts =3D <GIC_PPI 7 IRQ_TYPE_LEVEL_LOW>;
+>
+> ---
+> base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+> change-id: 20260605-sm8750-ddr-bw-scaling-9c32b8360ab8
+>
+> Best regards,
+> --
+> Aaron Kling <webgeek1234@gmail.com>
 
-Hi Richard
+The previous revision of this change has sat for almost 6 months with
+no responses to multiple pings. Sending this new revision with no
+changes except the rebase in hopes that it will get reviews or picked
+up.
 
-Thank you for the patch
-
-> The params are part of the dai link, so they should have the lifetime of
-> the dai link. The dai_link is allocated on the card device, so allocating
-> the c2c params on the card device gives them the same lifetime.
-(snip)
-> -	c2c_params = devm_kzalloc_obj(rtd->dev, *c2c_params);
-> +	c2c_params = devm_kzalloc_obj(simple_priv_to_dev(priv), *c2c_params);
-
-Indeed. So it seems correct.
-But, could you please add comment here that why it need to use priv dev
-instead of rtd->dev (= lifetime). Code is correct, but is confusable "why".
-Especially, same function is using dev_err(rtd->dev, ...)
-
-Thank you for your help !!
-
-Best regards
----
-Kuninori Morimoto
+Aaron
