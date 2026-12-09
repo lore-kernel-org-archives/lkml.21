@@ -1,102 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796825581;
-	b=sWChTtXaFzPsZsZMJrfhEWO8enHD9uydDccjae1IbyoMFaT1+8PwUEojhy5ZxWv+IVA1
-	 PPosRSzFyB9yFX6IBDarfW5XGNgOl35lWbbmbkJywnylRM17H+UXjjYQpjtJrLQ59MvII
-	 JuKdIPm6CmtmrMWCNl8PS1KyisRcbodoxz2EuafYdf0plJf7YJ07QFUHx1UBkSwdcd+mR
-	 FX1hRn1OIUDuew6Gbaw/1R5I3E8/JY5qC4FdJKxBhOUYYeRZx7lloAJRsNl6RqYt2QFcy
-	 FFpBvdlYgvwk8RaorW9MchTQrXBNWgl6oUuGEGpkN/Zoum2VXFFeg7BzYr6t+yO10wg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=Q+zekTQ16jFQXtyuWDEcL1a55ZfEfnDeu7MM9C5AfRM=;
-	b=u8+cLJcNMIUIVVo6rh56FlENrBGMxMP6TsUxjR5q2vQQsNAfQuGdiBVIzJ4mk7LiWgxs
-	 zTv01vvNHNFNfgKZ2/bfq7oNXfJkaq4ahmnP4hY1/E1ACqkYJjxVl9/0+UQ73rOCDEg+4
-	 PVsnKCRQHL6vLaErXB02wjiEiIpeWkv3qquj1DbrAgFmjpc/o160Ws4ziB3vArwgGnI6I
-	 NcG6HIF//WMF8aOXeEvTi+scS6/KpyGw8Nr9g1K2P5M5JIUAjSVciAKn6zn74I2I6L8di
-	 2qULklkbpOjhfPY0a/MVszziispJv6GiFqMBHb/rd5Uxkd348FS+KRCoisW6JIc1NlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7IxAl8J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796825587;
+	b=TOx5HZ6yiZg6Jjhv/IVRhQkjQ/SY/iZ3NbOsCmbHaRipIEcOEYXEJQrc8+UWpjcc1k5N
+	 H5IAbvUW8sZ5uXwh//D3JZMEQ4cLEXJlXx55vU3NoakOFaxh03sE3RZZh6nrd6eo+pYS5
+	 IZAhs++oZO+rPZcIA5hNLT+2gblVSdQF3EsLYIgjlCLL2uJReTrqAbJVB41dzUQiSDE5Q
+	 pUynLn0vMEOMZG8lHcQ5luVWoy9ucZ7PVTIJI9vsR5smzBob8PCNYbGLnZTPpgsCqddzi
+	 SUgtWbtCncDBTdTZhueKdnZCBjM8jO7dIBm9D8Y2Pb1dyTsCfz/qW92CibXjSlweAHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825587;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=;
+	b=Cl1pJQBV63HIxWyHzTuFhsiNaVvoxPHH1YT+txiMlGjXWvoj2vOR5gAQbyNP7l5DTxCN
+	 AsisjBaXtiqvpFfkUwRu/V6I1os8EUPc6YHYh2XPjHzC92e718rqkaV819pT5mnUXtjRO
+	 q69hFFQ0l+20C5otCLLVyOihOjjLSum6Vrz3j6yC+eRk9/3fLhPtxdvpMoVeTaMLvV8Tv
+	 Pm+Or1FzwBGpYnYoQ1Aqe/fXdKGhAOR4Cc8tNVdh6lDy7eaXkDlqd/fl1L+1tQXrEGBZM
+	 BgwUSxKula25SXAQDLKyr0HtOF6n9ZCKbfXWJw9YfVMLRDjI6eCzubteG9jKgrElpnQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lRoboP7U;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5aV2uYF;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AFCD606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AFCD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C24B7606A33A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:13:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C24B7606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7IxAl8J
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so8501281fa.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:13:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796825580; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NrYsnR1cLFn01eSNHb3MFLX/6JxCPbazsl6bR/4FZo9ysuGPOAS3CNjZXZfTe+O5aA
-         h4VBD6T8F3wfkSmjuUszafJJUXHSArJOtE4yzv+4x/6wBEqHOMI7OIBjAbCC4VaCCBec
-         ZQNKhgTJHVz9hrtmCWPhecKC4ygc52KdBCdi2ndAdDmzgwZ1ePnmfGvN5/7MKmvgMHZU
-         9Oa7FKir8/gEp4gUtrR77HFkdBiraDNLQaoIX2yL0gwkd0C118+mnCYiunKAIIIi1ElX
-         T319krGEnapbb33YJgnWiIXGMl4FPK+II7mMFacRsQQJgdPDsKVoEDf62eJf1UzlJ4D5
-         K1Aw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=Q+zekTQ16jFQXtyuWDEcL1a55ZfEfnDeu7MM9C5AfRM=;
-        fh=O8ApA6I0+WwFQwHdkB9y8pVPjQIeMzgNeQkJOFf0g7o=;
-        b=lVs5nxsS6ksTx4v85z5yAYEkahYIs3pexRluGxImj4c2ovQXP+Ya8av3UfzkfqB6b0
-         DtzkCjckdj4GOFTqDbQmpa8+AXo9rZKOkDZkqnzqvQr9Heh8X3mDw8oY9gZ0Kiw36bZI
-         U1Opq0q/RjakWVIFRZFskjV604atC7rFHmllaziKoy4eBzWtWP/wfPdjtTM+vrD1Qklr
-         4LLga+TU5rNBwieKIoeGdJ1YDSaEImTOQ+Qh21VbkRnte0ZeDLNzUw/0BWNg2TsdpyE5
-         Tg44WT4IkLYzT5+ctpOj4VQeUuPOREPS+VxwRysV4KGhjHSnVonmbTi7xZaUQ3Scwqvs
-         +QNw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lRoboP7U;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N5aV2uYF
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASVJG3721480
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 14:13:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=; b=lRoboP7U13uqSHBQ
+	mac/heOIVXq/asOiH50qpnysYRs+LLO9ME5O/mTv0R0c+mx2N9iFzwjONG/n6d31
+	bEKS66i/LhmoNIp6EbzT6rdZldQgJNFqwjwYE74ExQD2nvRITictNsl0mLecaxwo
+	ZW/qBQ8xcBuX7wozSdUk+k+Njxydp8nYm9ga3hgtRjifc2tN27utz2vQ/Y1R6AWU
+	xNNcRYw395EgtKYP4ETm+oOpY2y8tnMGQmWYC/3FzSn1u2VKIvz67JD1YKcBWyWe
+	1qr7vhADyfqSH4GT8n851QSiBq524cujQvkzAu0nVi6wmDIGzw6OOuQRP1SfXoKq
+	fa1Jqw==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerf23s4v-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:13:05 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d2ca26a454so21784137.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:13:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796825580; x=1797430380; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q+zekTQ16jFQXtyuWDEcL1a55ZfEfnDeu7MM9C5AfRM=;
-        b=v7IxAl8JT+S4slxfzJz2DJgpkqOuhT0SxTf4axR9AJJP0WzpKnFMhOxAVmiLMt1lF/
-         33gLCiX9gnpvkDscTdqe6svkeFzdYXdsMQfhneTSr6+Eg3Vs/yqg0RX+jtIfe4ynJGxY
-         z4Qzc85Y+R8uvHYAmN49Y/VX0kPCv8H9PZd2y9Ch+qWRIjCE8CA5MYqG6BbizQrmz+S+
-         /htY9FAEYHwGLf+KkU/cxrJ7y0fGGKETiUpmWGUPSIXtxWke4KNu7WNb9ffuNej3WoI/
-         06sLqeIvJ4G6QEzwXH1L0AcPiKjzndwtnbs33rFv4yjtCr7GPpdawVVRk37SkV0jsPzR
-         2b3w==
+        d=oss.qualcomm.com; s=google; t=1796825585; x=1797430385; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=;
+        b=N5aV2uYFgarnQeQdLSdhLaXcULZUu6i2CqGUxT3IG8ReXic5E/Tgr2pvc9u/Q3xVIC
+         EEIycRJw6Zkn40DNru3S3ISUtVfjCNRnubNs4xXrsSRvmJnuSq46owELis4Oo37Jz635
+         Pp5+GT1dmJ9XA+3BpnWJ3c/EF0gGZAsK5a2lptLY3lwLHhkmjRZ+LNjYlLWx66eyrYIL
+         EXIZHaIbLDiUC2fg9MnKmHu9JGEVvaHS56mMlIDMu8FTU6ugIBoey1LWjjvlTNpG9ChE
+         zemLLsf70yAQNA7mf3PHUdJNoHfHUvo8Hn603jnRhsM5FZAqG5JMD5y/UT66YaSO/VVm
+         fvvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825580; x=1797430380;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Q+zekTQ16jFQXtyuWDEcL1a55ZfEfnDeu7MM9C5AfRM=;
-        b=bBtTgFhtLeQqRBZ7vnrCQN0+6Eq7m5023DWJiWtcq9PHakusCx88BvSJAEE/LwIBMu
-         X56ZRAJjQJVu9Kfu58WU+YMqUdmd/1kRBk54+jA/QXyitU43OqIhf+mRo2wkIXP3hA21
-         NdFJ9Kf78orOkypRjDoN7WTgns82NcsZzUQYkFNlTE8i2YUxQ72yZ4DszrM5PlnpMWVL
-         66AggxSVX+qX0WbEhGKclhw2k8K5EaHOp4eSy2Su5udyNNvAnExUFBgtySzZ1er1w6rx
-         D5SCnYaOjZRl/G8KkeW7t2XlWk0Iu3iGTzYEIXWPH9I5s9Xk77HBjVFqRA1ycNbzz0BQ
-         8NLw==
-X-Forwarded-Encrypted: i=1; AL+hErF35wjMFLThQ63tfhIZGUzGEqM7PQCcNfubduFq9GE7NoRAHjvVFhXM3KFGw+1mgDp7NwFFGR5g9ncUg44=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHlv6mx9gaTytau941PJGJWML1lDGQoSNJ9fDDg6QnoldlktWu
-	WX3aqd8UUpnf8uoHy52bLrSLweUOyyzFCGOmQt/mY897lADSgeb4Lw52TeLvNiwLHFISCaVB+M6
-	C2of9MYuEac7ZjqCmFQKZzQOykhvCGWE16mSKcBlbZnua
-X-Gm-Gg: AZFdTZcdpW+p/iNKtVHn+SGbheyRHzWbK5tpAiYW5bq9oNmnPvlrADtmwkipsyPtJVZ
-	URFdkC8CvIlBNRPIZUHKsgPYv8tYEdRejoGXyogJwKr1jDoapWy8IGK5jpupUXh5y2m80+aZFF/
-	taSiI+f8OQwWQhK7xzH9VL8dxhVCQRER39XjZtrh8TcOWnAfFKnbVxo7LyEIPPVAkazjV9OVPPz
-	PY8D83bzZErc0khosnh8PibiD1Sn0J4lXnricNb3WouO8gFjFyKooyYLlylviwaGkWebLfrCVLp
-	az6bBd+ccwQTzK8g/Q08QiTP5yndfP0Xk13Myw/57Iaih6IcdmqJDMdQwVBAxoYUiiVvM68Vlm4
-	qem8wxXC5rryTJJEqU5tk32b+J8w4ujaCnFwHlzfyB8Xe4Fb9fOfG
-X-Received: by 2002:a05:6512:6ca:b0:5bf:f5a3:9a1d with SMTP id
- 2adb3069b0e04-5c3b4a208b3mr728743e87.7.1796825579297; Wed, 09 Dec 2026
- 06:12:59 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 9 Dec 2026 06:12:58 -0800
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 9 Dec 2026 06:08:17 -0800
-From: nishikinor@gmail.com
+        d=1e100.net; s=20260707; t=1796825585; x=1797430385;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GEc7H4gqBJUGhmExQXRdqFpdRdUobBA8FifMp2GDGKU=;
+        b=uWa4VmtjfbhTmJ6LzPkqUWxINX3ztbVUYFR7AZc+/xvUZRDDeZEvC4CTAAtIFQ3ecF
+         4cZlMV+h0Ci9Ohppecxtu8fLSnj8e3+DIXtDFCsH5YUehVcwEMAIvTsJLcxZpje9umlw
+         1oWZNbRTCBT7uyScXAjJ8GPIfhSCytiybzoEyrQ4n6qd3DXM9XLyAt7Nd+g8Cm/Bg00D
+         E1ZfLnvfSj3l5cYrFetAfo9joRKaAm8C8U0+OnvjHSEzCFFDNCT7mYFcCm4Qq3fEj95v
+         MXOGq42Fm9xuWDDyTuXsZr612EMqDp8VYNSef83JAIz7VEZVMgPoavNFlbiqn0yq5Zt3
+         HUrw==
+X-Forwarded-Encrypted: i=1; AL+hErEQbFIl77jnGLbbwGDMWMX+oM9qiU/AXABovEFFsivo0X3H4nWrFgM+tkxHGar8aA+uS7vGc1dBxk1W2G8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8JqjUxOucpZsDZkPGKf1qz3WBPYIg6R7oUoRJ+q3QNUgwYKEw
+	0qeRcBokUNAENbQawU9LGRcGfP64eGvGxFR1HLBAm6K8LrX295kYwrZFDteHjbO5QF67sKY/pA3
+	Gpe8hQpTNdRiaWfs2uZ8P/iN4PbQHXMEMvl7xLNio76niNj3A14uUtmoCmGsx+kqMmJk=
+X-Gm-Gg: AZFdTZcvIxxsxoI66oxO8fXlp71EGnvdSs3NHZHl/b/R8M2CsLh59PX9c1XAV/ltBxi
+	2NacPGLLVMGLU31CzyefF+HP0YBEYkY743vVFFn7utnuaI6M6zygwbsusejg1yisyB7ca4RM/uZ
+	5pRFgWREUsV1crV7duZpifmhioiCo0oEA/PEG2MW8QVuVa3ZM8+v5pAfb6WKfgia0mlIqoAF1v1
+	N6kvbKY7EQHFsaayza1dQCyJ7nv4Nu8PZu+Dbzrm1q39kTVwr+z8HjHcpBGCB6XClJK6Hsl6Nu8
+	A8uAFh5mDkd0CZPyRZYOgsk3NL5jXyHxddWVff8m0N00qSvJsquRvkIRsNjYOB0H96fI3c95mBR
+	yJIlsp3OER6f+7LfJXlzygWDaJPKwoTvAkOxkn/Yz4kXQ5hd1w6jjixtFahuYZA/fcDT2xw==
+X-Received: by 2002:a67:f0d5:0:b0:7db:228f:226b with SMTP id ada2fe7eead31-7db4ff2cf25mr493902137.1.1796825584858;
+        Wed, 09 Dec 2026 06:13:04 -0800 (PST)
+X-Received: by 2002:a67:f0d5:0:b0:7db:228f:226b with SMTP id ada2fe7eead31-7db4ff2cf25mr493865137.1.1796825584276;
+        Wed, 09 Dec 2026 06:13:04 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6665ea77sm727770a12.23.2026.12.09.06.13.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:13:03 -0800 (PST)
+Message-ID: <59ee0ea9-64ce-4cd5-8fc6-83557aaeaba2@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 15:13:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,125 +115,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 9 Dec 2026 06:12:58 -0800
-X-Gm-Features: Aa3M54pXDTzOa1OrQwtkfBoxgfTDOCdsyNZHicBuEN4Od5HTWLC9sxlvkHhXTBg
-Message-ID: <CAAX1dv7Rsn0rQCb636rBr3qM5EVvnzbL2k4a8cWEuy74-PJhVw@mail.gmail.com>
-Subject: [PATCH v2] KVM: x86: Skip kvm_mmu_new_pgd() in kvm_set_cr3() under
- nested TDP
-To: seanjc@google.com, pbonzini@redhat.com
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dt-bindings: arm: qcom: Add Xiaomi Mi 8 family
+ compatibles
+To: David Heidelberg <david@ixit.cz>, Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Kees Cook <kees@kernel.org>,
+        Tony Luck <tony.luck@intel.com>,
+        "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org
+References: <20260915-dipper-v2-0-cbade54919ee@ixit.cz>
+ <20260915-dipper-v2-1-cbade54919ee@ixit.cz>
+ <20260917-heavenly-weasel-of-criticism-1add6b@quoll>
+ <b324f0b8-0875-457f-936c-89b858d082fa@ixit.cz>
+ <0fd3e0a5-33f7-4bc6-9146-dcaf035c3ef5@kernel.org>
+ <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <222ff97d-2c06-4c84-8234-8495602abbcf@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: RKNGgNQoYS3SJ26wXyyO2qbWFkr7FgOe
+X-Authority-Analysis: v=2.4 cv=CdOdd7rl c=1 sm=1 tr=0 ts=6b1961f1 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=-VnlOF3B9i587MYnH4UA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-ORIG-GUID: RKNGgNQoYS3SJ26wXyyO2qbWFkr7FgOe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX/hvKNsr4n+0E
+ cSGnkI0z0RwPxzR9cBy9EFj+RhDnrJMzl2BaoKB+DsHBzlk1wJcOhoCM5HfAcT9F570Q/I2Qtm7
+ iSaNmVoIJkU463NAN1WBZ36w4vGTsJQILLgNPJRMXyab09LdqhgGRJKbRSrm5uHd1QuZevDd5X9
+ erBCrMz9xws+qCFbmUXIcqjQQ7FNB49VG7kpE7xB0cOi9oe5ctst/Hj9h9g58+H7aT2tWJgLGCM
+ gMDmBOsXkcAxBiGFl+egSTT0DSasQuaNA3JP/A1RQb3YH/lA839EehSlx8fyCs1rXax9vLVKfub
+ ygQ9OIgFpH8uBCDFOI38BnS7AOf3j3JqX8xrVevEmM+AOUBA1flhtG5pCptFTkvCiCqw+Xfzoyv
+ QLIkeKWIBx43FWG9juCXapOFw2bBnqK0cs/JcudklXkHT7GonO4gz1fbmvS4RNcgMmGJJ+qIgWq
+ Ii/P8CpYpFlU6YjKW2g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX0Po17S4Y+8Ap
+ AVWX98PXx9bHREmKqXIuS0qZ47fvnafidL0YdWigqhhZIikyNIO0hq4ClD3J3UDJ0VHT189iUue
+ EpX7jD0Z5ER3vKJJUMnY2lkMKOP7NE0=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ clxscore=1015 malwarescore=0 phishscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090053
 
-From: Zhuoqian Lyu <nishikinor@gmail.com>
+On 11/25/26 8:38 PM, David Heidelberg wrote:
+> On 18/09/2026 10:40, Krzysztof Kozlowski wrote:
+>> On 17/09/2026 12:25, David Heidelberg wrote:
 
-Skip kvm_mmu_new_pgd() in kvm_set_cr3() when mmu_is_nested(vcpu) is
-true, and instead request KVM_REQ_LOAD_MMU_PGD so svm_load_mmu_pgd() /
-vmx_load_mmu_pgd() still load the updated vcpu->arch.cr3 into hardware
-without touching guest_mmu.root.  Shadow-on-shadow nested paging (when
-L1 does not enable nested TDP) uses root_mmu (mmu_is_nested(vcpu) ==
-false) and continues to invoke kvm_mmu_new_pgd() as before.
+[...]
 
-When an L2 guest runs with nested TDP (Nested NPT or Nested EPT),
-vcpu->arch.mmu points to vcpu->arch.guest_mmu (mmu_is_nested(vcpu) is
-true), whose root.pgd and prev_roots[].pgd cache L1's nested_cr3 or
-EPTP rather than L2's stage-1 CR3.  While nested_svm_load_cr3() and
-nested_vmx_load_cr3() skip kvm_mmu_new_pgd() when nested TDP is
-enabled, kvm_set_cr3() calls kvm_mmu_new_pgd(vcpu, cr3) unconditionally
-whenever CR3 changes.
+> The change would be such as:
+> 
+>        - description: Xiaomi Mi 8 family
+>          items:
+>            - enum:
+>                - xiaomi,dipper
+>                - xiaomi,equuleus
+>                - xiaomi,ursa
+> -          - const: xiaomi,dipper-common
+> +          - const: xiaomi,mi8-family
+>            - const: qcom,sdm845
+> 
+> 
+> The files like (because the dipper doesn't imply shared base):
+> 
+> -#include "sdm845-xiaomi-dipper-common.dtsi"
+> +#include "sdm845-xiaomi-mi8-common.dtsi"
+> 
+> firmwares would be:
+> 
+> -       firmware-name = "qcom/sdm845/Xiaomi/dipper/ipa_fws.mbn";
+> +       firmware-name = "qcom/sdm845/Xiaomi/mi8/ipa_fws.mbn";
+> 
+> but for specific devices inside dipper/equuleus/ursa.
+> 
+> Would be that reasonable from your POV?
 
-If L2 triggers kvm_set_cr3() while nested TDP is active, L2's CR3 value
-is passed to fast_pgd_switch() on vcpu->arch.guest_mmu.  On a cache
-miss this unnecessarily evicts and reloads guest_mmu.root; on a match
-in guest_mmu.prev_roots[], KVM can switch guest_mmu.root.hpa to a
-different cached Shadow NPT/EPT root and subsequently link shadow pages
-against a mismatched root on nested TDP faults.
+Why do you need to show this lineage in the compatible string in
+the first place?
 
-The issue was identified using an AI-assisted static audit (Google
-Antigravity / Gemini) focused on state transitions and invariant
-violations, and manually verified against the kernel source.
-
-Fixes: 50c28f21d045 ("kvm: x86: Use fast CR3 switch for nested VMX")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhuoqian Lyu <nishikinor@gmail.com>
----
-Changes since v1:
-- Request KVM_REQ_LOAD_MMU_PGD when mmu_is_nested(vcpu) is true so
-  svm_load_mmu_pgd() / vmx_load_mmu_pgd() still load the updated
-  vcpu->arch.cr3 into vmcb->save.cr3 / vmcs.GUEST_CR3 for non-PAE L2
-  CR3 updates (caught by Sashiko AI review).
-- Add in-body From: header matching Signed-off-by:.
-- Move tool-assistance disclosure into the commit changelog per
-  Documentation/process/generated-content.rst, lead the changelog with
-  the actual change per Documentation/process/maintainer-kvm-x86.rst,
-  and keep the public description focused on the bug and fix per
-  Documentation/process/security-bugs.rst.
-- v1: https://lore.kernel.org/kvm/CAAX1dv7OV0uKf1QkOveTaa1Ozf-QgEPKZJWPtsvg4T5X+rh1dg@mail.gmail.com/
-
-Notes:
-- Build & style verification: v2 built cleanly with W=1 and
-  CONFIG_KVM_WERROR=y (CONFIG_KVM_AMD=m, CONFIG_KVM_INTEL=m,
-  CONFIG_KVM_SMM=y, CONFIG_KVM_XEN=y, CONFIG_KVM_PROVE_MMU=y) on Linux
-  7.4.0-rc6+ (b83b037f934e), passed checkpatch.pl --strict, and passed
-  git apply --check on both mainline and kvm-x86/next.
-- Runtime verification on Linux 7.4.0-rc6+ (b83b037f934e, AMD SVM under
-  WSL2/Hyper-V with kvm_amd nested=1 npt=1, CONFIG_KVM_PROVE_MMU=y;
-  Intel VMX hardware was not available):
-  * KVM selftests: all 12 tested upstream nested SVM/TDP selftests
-    passed (svm_nested_soft_inject_test, svm_nested_efer_test,
-    svm_nested_shutdown_test, svm_vmcall_test, svm_int_ctl_test,
-    svm_nested_pat_test [L1 nested NPT enabled & disabled],
-    nested_tdp_fault_test, nested_invalid_cr3_test,
-    nested_dirty_log_test [L1 nested TDP enabled & disabled],
-    nested_exceptions_test, nested_vmsave_vmload_test, and
-    nested_emulation_test).
-  * kvm-unit-tests: svm_npt (138 tests, 3 skipped), svm_pause_filter,
-    access, emulator, realmode, eventinj, idt_test, pcid-enabled,
-    sieve, rmap_chain, vmexit_cr0_wp, and vmexit_cr4_pge all passed
-    (access and realmode also passed with kvm_amd npt=0).  Full
-    functional svm (416 tests) and svm_no_npt (403 tests) runs
-    (excluding the 3 latency benchmarks that time out under nested
-    Hyper-V), svm_unsupported_instruction_intercept_test, pcid-disabled,
-    and emulator (with kvm_amd npt=0) produced identical results to
-    unpatched 7.4.0-rc6+ (only pre-existing Hyper-V nested
-    LBR/INVPCID/virq/smsw failures, zero regressions and no kernel or
-    KVM_PROVE_MMU warnings in dmesg).
-  * Targeted single-L2 emulated non-PAE CR3 write check under L1 nested
-    NPT (observed with ftrace):
-    - Unpatched: kvm_set_cr3() triggered kvm_mmu_new_pgd() followed by
-      an unnecessary MMU root eviction and reload.
-    - v1: kvm_mmu_new_pgd() was skipped, but svm_load_mmu_pgd() was not
-      invoked prior to VMRUN and the L2 CR3 update was dropped (FAIL).
-    - v2: kvm_mmu_new_pgd() and the unnecessary MMU root reload were
-      avoided, while KVM_REQ_LOAD_MMU_PGD triggered svm_load_mmu_pgd()
-      and loaded the updated CR3 into hardware (PASS).
-  * The potential Shadow NPT corruption was identified through source
-    inspection but has not been reproduced at runtime.  The targeted
-    test confirms the unnecessary MMU root reload and validates the
-    fix on AMD SVM.
-
- arch/x86/kvm/regs.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-index 3621f1a47..ee46b16fc 100644
---- a/arch/x86/kvm/regs.c
-+++ b/arch/x86/kvm/regs.c
-@@ -336,8 +336,12 @@ int kvm_set_cr3(struct kvm_vcpu *vcpu, unsigned long cr3)
- 	if (is_pae_paging(vcpu) && !load_pdptrs(vcpu, cr3))
- 		return 1;
-
--	if (cr3 != kvm_read_cr3(vcpu))
--		kvm_mmu_new_pgd(vcpu, cr3);
-+	if (cr3 != kvm_read_cr3(vcpu)) {
-+		if (!mmu_is_nested(vcpu))
-+			kvm_mmu_new_pgd(vcpu, cr3);
-+		else
-+			kvm_make_request(KVM_REQ_LOAD_MMU_PGD, vcpu);
-+	}
-
- 	vcpu->arch.cr3 = cr3;
- 	kvm_register_mark_dirty(vcpu, VCPU_REG_CR3);
-
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
--- 
-2.43.0
+Konrad
