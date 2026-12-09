@@ -1,81 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827933;
-	b=Of++uxee32+bs+oYvYypLcE8dEhfMQZuVCL/WOS/yRaaJO5GVXqqYtC7joA/kMZVb/Xy
-	 gQFylUerUlS52VM+wNUxjN0FPogZund3hAZsRY/0ntla5CC4Kjxo1Vpb+R9H4n48YCo+u
-	 ilb1Mwu6TwQRKInB2uHXnJv5BAq7+BIAXmim100mbSHCT6Pdi7bPYksbOmka1E4mMI9O+
-	 aVGcxCRuNHcDhJZ0ggOzm99BnYNYMj+6ZDMeAQT7dbUboNizfYgc9ppmHIMqap5JiEVyK
-	 vsbPOzCkJ75lMNqfgKPnjblGKzxHIAGxAG/xHTBVL6Y+SxPs6nDjH3I4b83JemyDWmw==
+	t=1796827965;
+	b=Li3HoEzzjZPs86JwUkVp6bT8adXdW8tDA0/FG4Zl6xuh/xuD5NYNTwHDfNV5KtkWhdCu
+	 eH0ZcqujXx5V4WyWpKwLOV4B3PjXKPdc7IFsgct7hF+P+qg0WD5EV1ZcgWs6/A7O3qxt4
+	 sbLl5ONZoF3MVcdr3ECNF/e3y1Yis4y3MYy9hYpP7jBRduFTHtWjkNBax9JC0oRuW1GPw
+	 vyaVsSgCzHn2sFtj3BXSUy8/nmpJB1viRoZ6+/63ug5Dfj5SUKiCHtXQ0gu79GjGYzfB4
+	 LWX4Zh+KU0pQ15X23SbLcjS+lvBFflwVvlgAM0ZI/9l8rlauZ199uF+9OJXwDlxsJtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827933;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7+PO6+0xJYQEfNp6tUH8WM8wz6runl3683apa07ZNKg=;
-	b=sXHciqzpoDR+1UQtkSqSjTU9U6ige49ghERYgssb55FXvVmVVNhn5Ukkz9i4lsh/lx2E
-	 0anpXzHQx7WTMk6P4Ez2RRo8mmuEKU33f7I5aoJK7SnpU6xY/6xodck79vt8HUvCI6J3e
-	 cgDdAEzwTfFuMFXUXwWKVs4AUkJLmtnfuvDizoTQN3y9/9u+GoHOuclbctlcVA8Ip9k59
-	 PlwOChmnjAfoOqB5/lGC68+1bt3McM0gHIg6dXYmBbFaR8nQMahk45x0BruoQtLIiVGV2
-	 r6WR78LXH0dY1hGrxR01LO/Drpzaxb3KsWHUdO90fRQC2/9Ct5tlXoQt8QJXzNUOhdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827965;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3rDOxCd2rHAC64HtLWFkJFxLjmZzVon7cIjSYPFD5Wc=;
+	b=Nb9g+driv+uveuB+nUc7R7kGdMVjTkEqasCdEICUW22KHoiRXOyEV6EJSAQwtvNy8zd3
+	 gdzoQW9rrvBIl2dQkcXRwVEUVe8u5n2i4GS2kXVMUM8AdrXlLF6rKhJ+LAcsHzmXxOsMJ
+	 wwsb2X0mqs4drzsUS7xccjbGX88fZisox4C6T0MbD71F1pUNlD6x9SHmXSLIoaOXt9b8x
+	 lgKlP2bz5pc+uk7jRhCzQdTt5SA3ffYppilvA/ZbzZb3aznCe8tmtfuLYSQAqeX/xR8er
+	 Aj6NWVNyEMNaU6LL+aFrE1ARLBeG72pM+ZKXfFF3aFUfIK9zS8dwNsjxcxkbUi5r17w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtIr9hAu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nZ5qnyAx;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C6E606A31D;
-	Wed,  9 Dec 2026 14:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 903BE606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:52:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 903BE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtIr9hAu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DCB71F0092B;
-	Wed,  9 Dec 2026 14:52:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796827933;
-	bh=7+PO6+0xJYQEfNp6tUH8WM8wz6runl3683apa07ZNKg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dtIr9hAu0DD66zcJER+ioZdz6Au/+MBEv1ZMmpyA63OD12U7HoQ17AjfhWUq3eS+s
-	 5wCrHUjVXWiSP0UwAHeyXp5gv0OoIvyY4pi/31A/0alkubuefirdeAezt+iWlICvMK
-	 JG8cVlx8kjSd2QRIdCnrmK/+KrA1vXAj+C20IYH+tfATKE+ueKzRkGgkiKJVvTVyPj
-	 Z4MDAxMdaCgNs/igbLrJ4Hmg2Smir0oYNyMo8fUGCdheDPbUC9IOoYdqtuKEYKs1D8
-	 V1J8Dw7PNrPNqkqu8z3hZuA0ha6WWIYs2Oq7LOZufjB9lOTXkLOCWM7WXdjOzu1HqJ
-	 CU2ZBAA3bh8aA==
-Date: Wed, 9 Dec 2026 15:52:05 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Ajay Neeli <ajay.neeli@amd.com>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Josua Mayer <josua@solid-run.com>, Enrico Zanda <e.zanda1@gmail.com>, 
-	Abdurrahman Hussain <abdurrahman@nexthop.ai>, linux-i2c@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, imx@lists.linux.dev, openbmc@lists.ozlabs.org, 
-	linux-omap@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, Codrin Ciubotariu <codrin.ciubotariu@microchip.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>, Michal Simek <michal.simek@amd.com>, 
-	Thomas Richard <thomas.richard@bootlin.com>, Jochen Friedrich <jochen@scram.de>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Nirujogi Pratap <pratap.nirujogi@amd.com>, Bin Du <bin.du@amd.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Stefan Roese <sr@denx.de>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
-	Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
-	Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
-	Peter Korsgaard <peter@korsgaard.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Janusz Krzysztofik <jmkrzyszt@gmail.com>, 
-	Tony Lindgren <tony@atomide.com>, Andreas Kemnade <andreas@kemnade.info>, 
-	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Vignesh R <vigneshr@ti.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, 
-	Alain Volmat <alain.volmat@foss.st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ard Biesheuvel <ardb@kernel.org>
-Subject: Re: [PATCH v1 1/1] i2c: drivers: Use HZ_PER_MHZ and KHZ_PER_MHZ in
- the drivers
-Message-ID: <axlq8ugoAQO7ti9C@zenone.zhora.eu>
-References: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nZ5qnyAx
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b3fd219d07so995569a91.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:52:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796827964; x=1797432764; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=3rDOxCd2rHAC64HtLWFkJFxLjmZzVon7cIjSYPFD5Wc=;
+        b=nZ5qnyAxpeco7I4KsT9sbWZ4KieS4ErVDnE3MAfJSNnwZ0F2Ku3f1RJQmUao9kav/s
+         s/aKFHndx+HTX+9suOB9XTxsWOO4o4JfZEU6QDfsPUfBsxnV1jd97sH5SHAAu0cHH9fM
+         DcQHPyYn/e/GKbPZeYvjPFh0xX2d65iSwEbW17iWVFScC6yGc8tgFHsYB8L36rxZXthS
+         dBTrU4NvvWsBuvG0BQvkeR8wPYdmr2d0WDdTsppxsTs2f8AfUYOr8K2bUEvtI78InQiz
+         A+PdSQEUwYUWCo87UVwpn5lRgyWht6vqL31t1MebYsWSfNdQlhJ6OYgUHLJqsXxbAqd5
+         n1Mg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827964; x=1797432764;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3rDOxCd2rHAC64HtLWFkJFxLjmZzVon7cIjSYPFD5Wc=;
+        b=AklahCPN645BMHGKe7M1p9bVx4k2+FfsQjE+j0ja/OUkH0sCLduLyJEdXKz+gAZK2v
+         zMiwHYOaV03LokFZd2HfD/0+vID0xP2XY9FQ6k19zYM+YqBC+sNeKFIUx54j3IgBYMv+
+         8xYCg1fLcbqAdGRcuHo4/OiizSLrFhBAZB9jUe7Ep/G4/f1CpmlxIznkM1ks++lg20AM
+         9bzWxpR8ThD4pGqNCUJ63LsaS9SphGjqJTYojyRikUy62aayveKmvmVfC7nWySHy1NKy
+         Jeomh6/Dt+F3kn79wWanhFkJzZM1aOAB+PrnmQ4xSCJMWy2BC1X+aanLRtbY1u7R9eSf
+         rukg==
+X-Forwarded-Encrypted: i=1; AL+hErFtYRd+1RakZE7ELTEX2rrW90NU3g8umpODmpSgv3YW566vOIg++w3ju6RWRARERrRH6r25Kxh7xkpPozk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHStjOt7M+cZxVIpeQPA01kmBy9+2x+e+JSuEuctZlN7wqCCqHu
+	josBNGPBHQ6vfUqbKfsl/T8Nb3+3MsrXqb8lXhqiwZp6Tykt6RSTskWBpcVS1pGCH5905QfmKY3
+	W2d7oXQ==
+X-Received: from pjbgm5.prod.google.com ([2002:a17:90b:1005:b0:3b4:f698:72c4])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:57ed:b0:3aa:6b5d:9fe4
+ with SMTP id 98e67ed59e1d1-3b86f36ff80mr3014041a91.12.1796827963682; Wed, 09
+ Dec 2026 06:52:43 -0800 (PST)
+Date: Wed, 9 Dec 2026 06:52:42 -0800
+In-Reply-To: <pg5doltrdhj45rsp2m4s6dnxjar4cz4i2yw2zsx5zxlkbhbrbo@pcxyzlxpjmru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,23 +79,165 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207174635.4006558-1-andriy.shevchenko@linux.intel.com>
+Mime-Version: 1.0
+References: <20260713180153.2728382-1-yosry@kernel.org> <20260713180153.2728382-2-yosry@kernel.org>
+ <CALMp9eRhWq+MXj8zax8hS48eZVE031kctfa=SC1ngT31iBtC5w@mail.gmail.com>
+ <CAO9r8zPe0ONLFaL+ZLM4qs=8EeUzd+Gn+vzsOxryga3SsK4e7w@mail.gmail.com>
+ <CAO9r8zOrCMqBSnxqxnqj1M1Mmr5wMU0H9uVeNuOYKLwhvQA0Sg@mail.gmail.com>
+ <ampnK2k6oL79wCzV@google.com> <pg5doltrdhj45rsp2m4s6dnxjar4cz4i2yw2zsx5zxlkbhbrbo@pcxyzlxpjmru>
+Message-ID: <axlrOlWc8FdNKXr6@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v3 1/2] KVM: x86: Check EFER validity on KVM_SET_SREGS*
+From: Sean Christopherson <seanjc@google.com>
+To: Michael Roth <michael.roth@amd.com>
+Cc: Yosry Ahmed <yosry@kernel.org>, Jim Mattson <jmattson@google.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, thomas.lendacky@amd.com, kraxel@redhat.com, 
+	joerg.roedel@amd.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Andy,
+On Tue, Dec 08, 2026, Michael Roth wrote:
+> On Wed, Jul 29, 2026 at 01:48:43PM -0700, Sean Christopherson wrote:
+> > On Wed, Jul 29, 2026, Yosry Ahmed wrote:
+> > > On Wed, Jul 29, 2026 at 9:52=E2=80=AFAM Yosry Ahmed <yosry@kernel.org=
+> wrote:
+> > > >
+> > > > On Tue, Jul 28, 2026 at 9:53=E2=80=AFPM Jim Mattson <jmattson@googl=
+e.com> wrote:
+> > > > >
+> > > > > On Mon, Jul 13, 2026 at 11:04=E2=80=AFAM Yosry Ahmed <yosry@kerne=
+l.org> wrote:
+> > > > > >
+> > > > > > When handling userspace SREGS writes, check the validity of EFE=
+R (i.e.
+> > > > > > allowed bits) before writing the new value of EFER through the
+> > > > > > per-vendor set_efer callbacks. This prevents userspace from wri=
+ting
+> > > > > > bogus values (e.g. EFER.SVME=3D1 with nested=3D0).
+> > > > > >
+> > > > > > Note: on KVM_SET_MSRS, KVM only checks EFER validity in terms o=
+f KVM
+> > > > > > caps, not guest caps, so it is possible to set EFER bits that a=
+re
+> > > > > > supported by KVM but not by the guest CPUID. Potentially allowi=
+ng
+> > > > > > userspace to set msrs before CPUID.
+> > > > > >
+> > > > > > However, for KVM_SET_SREGS*, check the validity of the set bits=
+ against
+> > > > > > both KVM and guest caps. This is consistent with other validity=
+ checks
+> > > > > > (e.g. for CR4) that check validity against guest caps, which al=
+ready
+> > > > > > imposes the need to set CPUID before SREGS.
+> > > > >
+> > > > > Where is the requirement to set CPUID before SREGS documented, as=
+ide
+> > > > > from this commit message?
+> >=20
+> > It's not, because it's not a true requirement.  And for me, this isn't =
+about
+> > whether or not KVM has a documented rule, it's about how likely it is t=
+hat this
+> > change will break userspace.  And for that, Yosry's statement is perfec=
+t: the
+> > risk of breaking userspace is tiny, because unless userspace is getting=
+ creative,
+> > it already needs to set CPUID before loading SREGS.
+>=20
+> Unfortunately, this sort of breaks userspace when using IGVM files for SN=
+P
+> guests, because IGVM by design is intended to produce the same measuremen=
+ts
+> as what KVM/firmware will produce, and since all SVM guests require SVME,
 
-On Mon, Dec 07, 2026 at 06:46:35PM +0100, Andy Shevchenko wrote:
-> The drivers may use predefined constants where it is appropriate.
-> Some of them are already using these under slightly different names.
-> We will convert them later to use newly introduced defines.
-> 
-> While at it, replace the kernel.h with units.h.
-> 
-> Signed-off-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+No they don't.  Hardware requires SVME to be set in *hardware*, and KVM tak=
+es
+care of that.  If IGVM is trying to mimic that, then IGVM is broken.
 
-looks all good to me. Pushed in i2c/i2c.
+[We discussed this in PUCK, and generally agreed that the IGVM spec is flaw=
+ed,
+ but that's largely a moot point since we need to avoid breaking userspace.=
+]
 
-Thanks,
-Andi
+> it encodes that into the IGVM file, which will generally result in those
+> bits getting passed on to KVM via KVM_SET_SREGS. For SNP, we don't
+> support nested virt, so the CPUID is purposely not set, and that results
+> QEMU failing on kernels that contain this patch.
+>
+> So on the userspace side our options are to:
+>=20
+> a) Keep the bits unset in the IGVM files, and update expected measurement=
+s to
+>    assume it will be set by the hypervisor instead. This will require
+>    updates to a number of projects.
+> b) Keep the IGVM as-is so the expected measurements can be produced the
+>    same way they are today, but update VMMs to ignore/mask the EFER.SVME
+>    value and let KVM handle it internally
+>=20
+> I'm not sure we can avoid the userspace changes since this is out in the
+> wild,
+
+I thought IGVM wasn't yet fully supported by KVM?  If userspace needs to be
+updated to get a stable, predicatable measurement anyways, why can't it han=
+dle
+EFER.SVME as well?
+
+https://lore.kernel.org/all/20261208140420.2517613-1-joro@8bytes.org
+
+> but since it is tagged for stable would it be worth introducing a
+> follow-up patch on the kernel side to whitelist the SNP case, since it
+> isn't really an invalid usage of EFER.SVME=3D1?
+
+It's 100% an invalid usage of EFER.SVME=3D1, it just happens to be sanction=
+ed by
+the architecture itself.  There's a joke in here about this having a lot of
+similarities to the current state of the US government.
+
+Anyways, if we need to fudge around this in KVM, then I very strongly prefe=
+r to
+strip EFER.SVME on the way in, because I don't want EFER.SVME to be set in
+vcpu->arch.efer as that gates all of the nested code.  I.e. allowing EFER.S=
+VME
+to be set willy nilly is a security issue waiting to happen.
+
+E.g. if this only needs to be done for SNP:
+
+diff --git arch/x86/kvm/regs.c arch/x86/kvm/regs.c
+index 3621f1a47d37..89082350602a 100644
+--- arch/x86/kvm/regs.c
++++ arch/x86/kvm/regs.c
+@@ -580,6 +580,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, st=
+ruct kvm_sregs *sregs,
+        int idx;
+        struct desc_ptr dt;
+
++       if (vcpu->kvm->arch.vm_type =3D=3D KVM_X86_SNP_VM)
++               sregs->efer &=3D ~EFER_SVME;
++
+        if (!kvm_is_valid_sregs(vcpu, sregs))
+                return -EINVAL;
+
+or if we want to smother everything for stable@
+
+
+diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
+index 3621f1a47d37..08bce30371e6 100644
+--- a/arch/x86/kvm/regs.c
++++ b/arch/x86/kvm/regs.c
+@@ -580,6 +580,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, st=
+ruct kvm_sregs *sregs,
+ 	int idx;
+ 	struct desc_ptr dt;
+
++	if (!guest_cpu_cap_has(vcpu, X86_FEATURE_SVM))
++		sregs->efer &=3D ~EFER_SVME;
++
+ 	if (!kvm_is_valid_sregs(vcpu, sregs))
+ 		return -EINVAL;
+
+We could quirk either one of those as well if we want to make it abundantly
+clear this is a hack.
+
+> That would reduce the chances of other VMMs/projects running into similar
+> issues.
