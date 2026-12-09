@@ -1,57 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828031;
-	b=fNUL+eoET5LWGHz5FWGfABpvp/GCP+bVcFpzEu2ae8hEOUGNRv2h2moRCnxKfk0Re5H6
-	 sW+jYel5UTng/uKeXY0PbVsS/A/uaoy8IkysQsXwytnz6gYEBCuZJlemjlNR/8mQku6y4
-	 lE1GIIOb5TJPq6wQSCnsifoUDRahbrrbGfP98uNop65VLV8ru39jfA3xc2v86EdoPmlNE
-	 8CaS/d8qvvAedvuH6HikLsIwHwK3eitFX7vh0OZ/V+lsaOW51qJu5I1TtIQjIiM9/Ba07
-	 2zLhx4GBbUOiYjb4iVSybpSjQMoxyEcLJ0NWPBB8kVfU97Py8JQQUNVGsSwSTDMfrbQ==
+	t=1796828041;
+	b=Ps27+/dbwITsqePt2rXkCqywhr0PMff3z1VHfiwSKaYkqbpiceVO2R5kyM/DHqDTPd3S
+	 clOzydTK9ZX0cKPZAmT5demJouC0c7O6BXbjzOn0jwqb7n++QChGzjPWzDj9eeTIkEG7e
+	 GMtwFepbOB186CZktJsC5/6nDsZEVApIjpElPX076H9YeVK+p7bptAQ6QsCC+83KN0cx0
+	 jgUARexJO21+26qvmbAV0CBBDvnUJVGGF+ovWiQ7YDGoav/vysrgoyj88jKP8cSbiPnhk
+	 DJBqtjLu6TAGepU3VnaMvnkCwBayGFx4gq9pkPrxi87RUQ9G/4Fdvryeaqaq6bYMpdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828031;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=VZBQM7JBTQxtoaUB/GNIAX3KQgHbYe8y7yqHT5H19KA=;
-	b=tYuYLbljrDZ7hSJeQVYJavOTAPG0I0kTapJ4Bn0mzxckzVficL6j5VmvBy5SMkqPxowb
-	 RjPSjf9TcrETzW+6Yz4JqbX2eeGeLjuJwQXc2IJDNxV3Iv/EjpdQIT6+6bx1CHD1kr+Kw
-	 gRNjHqi2GyOyx6Gt7kJyd5WWfc7oYm7W63hVnvrS5/F4EyZOOfXeFF6287KvkruP4XK3Y
-	 aT8uhhOlvVb4lsGL1isWQA5nHRY0XbkGQIrB8ADsgGu4lmtWf1pF801GwFvZ5YcV6BVpZ
-	 Qq8HRPnBWMLC0nenvNeiWakoepmqWqgYA5qAA6KW69XWP6ywsX8nToo2HROkan4SzOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828041;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=F1k/F9dHPjIXym0VnqSSxl77Uo5SS5q7x6C6jwfYZ2E=;
+	b=ueY7wK8rL6bxvPHc2z2kS9ayB3AfJTv0Bf4y68RSpKlkiIyxJQ5+AET4DMa7h/bUpvlZ
+	 15d+TI+sMsY2qGOMuapH6TjDOif7M1TSoPwKTg2ELpuRp23fizQXgDotwXrJUYNSO/XwR
+	 1993dU4+4C00kimoLJ46BaPgqfQ8rXd+q1iO3XmSC40s4XHd7TYBo5A9L/VQLfiu0egTP
+	 /VKJOdCnYGNnLmCEZnaFKtQK8Grf3M5DgIM42Z3LHJBTqtpGaCqZ9wg2Zn1JzeQRL18KI
+	 Ug2yO1i0NhynaLzR+sQmlEjZ16U/BxCM/09zOKw2MDQm54jrc8okYo8wxuoKO95SV8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UISo+2B9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SsBo5TLg;
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7A760A5BE2;
-	Wed,  9 Dec 2026 14:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17BA60A6F55
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B17BA60A6F55
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UISo+2B9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CB991F00A13;
-	Wed,  9 Dec 2026 14:53:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796828031;
-	bh=VZBQM7JBTQxtoaUB/GNIAX3KQgHbYe8y7yqHT5H19KA=;
-	h=Date:From:To:Cc:Subject;
-	b=UISo+2B96PG4hYn+iK0/j43zZfM5FJ+sRzDRnLBafrKjm5ySeki0yhCKbp3a3IFUE
-	 BbUOZ+4jMw1ya58tCPrrJGq/5q8/JjHMWTxDy0nDQ7BtYXvd2Jt11E6JtsQrg3vKm0
-	 GGqW8KJMQyNEnudDq55zYeM0QNq7bM82jT+0MgnNCu8Yzebbx5NgoqjkK2Rodyz4bY
-	 jwQoM05h6KXrkyxC4AuZ3ppqjYazABLBAzRGfI7UtykA/VsFbfwOVzysap0ZLeNZmU
-	 2yMKyv9foVxPf4nY9QaWOqSMWWTvo+uAA+FJ+pNqNrLVSKbnyHAfXgQRbX7Wj0FHo3
-	 sKnOBuS5zQMzQ==
-Date: Wed, 9 Dec 2026 14:53:46 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Anup Patel <anup@brainfault.org>
-Cc: Anup Patel <anup.patel@oss.qualcomm.com>, Can Qi <qican5708@163.com>,
-	Kyle Zeng <kylebot@openai.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	SeungJu Cheon <suunj1331@gmail.com>,
-	Tan Chi <tanchi25@mails.ucas.ac.cn>
-Subject: linux-next: manual merge of the kvm-riscv tree with the origin tree
-Message-ID: <axlretKV73o0OemB@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SsBo5TLg
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso1157105a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:53:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796828038; x=1797432838; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F1k/F9dHPjIXym0VnqSSxl77Uo5SS5q7x6C6jwfYZ2E=;
+        b=SsBo5TLgiFilc8r7TtjGCVcU5TUDPNKXbRClqXdzYJA2UhZTUZTBCuMOHKggRvFmz/
+         HHLzpotqnDm6u50uDUeiV/O9MlBb9RvHb5jD87yiGiYKDVAqhWJD9JGxUTP3PbFuZVFB
+         tAk7BX7t+kcvNrxOgf1n1tjf3R4VgNfiGhQyVzba/D59RMDPC7YC3WCZUrhFdjmtxDjY
+         Qg+2bVHnjGYWhtS+DqSXzl8mt0ibxhkVJ7Fnog9BMCd0v+lW/s/DPB9bM0O6JEccAzQX
+         QhOZQbQE55OOhh4nTgHRT+lYsvU66z5czI7kIvKqLO4KJwCERdNVumucWFlTdsTSIGdJ
+         9oYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796828038; x=1797432838;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F1k/F9dHPjIXym0VnqSSxl77Uo5SS5q7x6C6jwfYZ2E=;
+        b=cXV/EI+8K6TPHKv30ry09KUcsykh7blHvoprwlMASUXXgKcD4r0GRsNU+nN3lX7BUe
+         HAihjtrtCidp8Bdb7klFl7f0HmXl21jnwFYY3u6tq+zXhwqjhO3J/POgOtdrg5GnhXdl
+         7Ab3oYCkL9SRqKdd2x2u0tFrO95Vkpv2qo8NBEOfxK78ljmf67UmrtEfzIOe50V2oQdK
+         kBdbryyvnz15mZiVSTCW+QmO4VgVSE2okeFN1qPSe1roGomsIQSIO3/HFDaSQIGmkH7M
+         9vtI4JO85UHEj8c1G0qp8zI3VFnTLJmyonthQpE3xcabxGHhYkv6GR/qzvxDMlxH/fqj
+         7bxg==
+X-Forwarded-Encrypted: i=1; AL+hErH49/zxx196Eq1VDGpr8SHD5c0NQ0QSkLpSyH7FYBvwCyINdr2l8bxGoXINy8T90pbPxII97aGMfSGLj9M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTeB9GKpsJO9aYpemb9g+xsQ/a6pHlj/wppXpcxmlR7xAqFo8G
+	PP3s56BelzsvP4vLMGxVB2MKY4rxz3p3W6Jnfiu9M7dynmn8dX8iAH3US13+y+XXquMj
+X-Gm-Gg: AZFdTZfVxjRneQ8o2GSb9t7ZeRm6ENgtkanw/HqG2MHyEVUJGz6B252zy1/MT20Yglj
+	bPB9+JnhIDiD3yMUrYu+g738nnZ5MxOM3k63xAwW0PWN7LdmVvK2sy4s7l4uKTTkmx5057lSVuS
+	faL4IpqIrWWsL35mz0rnAhRDOu8+3J3sSrmeJRcrssl2VjBah/TPCA8iWYJOFXYxK+1uxkFXjyr
+	kwE+HX/UEk4kjFVrjzTW/Ca1U4S7TKQVsqbTaTge93IsXzhqwg2EJ8s35UuVxK+zpJ9T/oizC5J
+	O2ljlLW2hIkma8QhM8g8OLti7Ad8cg3z7z8QrOaTI6q1THYXnggcFHbpECz4Up+UAgQbZhLWy4x
+	2vQusY+bnVak/X69Y89grYT7nLtzBoPiCu68WkqEOhEpgJMq1ECZoBvXnWOFxJgVWJqYuyo/61f
+	cqSvxk60M+1lOFUuY3sOIFuzUvB5iRYlpGI/yB12tQxZQEZjIHTxxdcL97hCHoDLbGkV3LHitmL
+	sL61H3gMN8G9Mu+rcN5Vsqj21Az60F/v0b1dUUbfqv43bjUpt8VBzKmoAsmwhP/7nAseAce34ul
+	JcVh4wogWO1s824FJdkZu1ukZJldVrIG3TIJyRUah2J5a1S8MSNzXECKNZLypVYyusoZccEGqaf
+	AB1g=
+X-Received: by 2002:a05:6402:13c2:b0:6bb:a927:6761 with SMTP id 4fb4d7f45d1cf-6be65f6ea56mr1574386a12.26.1796828038024;
+        Wed, 09 Dec 2026 06:53:58 -0800 (PST)
+Received: from alex-t14g7.localdomain (tmo-084-240.customers.d1-online.com. [80.187.84.240])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e25416sm780299a12.1.2026.12.09.06.53.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:53:57 -0800 (PST)
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: brauner@kernel.org
+Cc: josef@toxicpanda.com,
+	stgraber@stgraber.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	Seth Forshee <sforshee@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Shuah Khan <shuah@kernel.org>,
+	Serge Hallyn <serge@hallyn.com>,
+	Natasha Klaus <natalie.klaus@runtimeverification.com>,
+	"Eric W. Biederman" <ebiederm@xmission.com>,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH 3/3] selftests/namespaces: add tests for IDs unmapped in the owning user namespace
+Date: Wed,  9 Dec 2026 15:52:03 +0100
+Message-ID: <20261209145227.114323-4-alex@amutable.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209145227.114323-1-alex@amutable.com>
+References: <20261209145227.114323-1-alex@amutable.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,397 +110,381 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="nMPDJ7/IupESi4Qe"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+Check that tmpfs, POSIX mqueue, SysV IPC and user namespace creation
+refuse IDs the owning user namespace does not map, and that chown() and
+IPC_SET refuse to set such IDs.
 
---nMPDJ7/IupESi4Qe
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Alexander Mikhalitsyn <alex@amutable.com>
+---
+ tools/testing/selftests/namespaces/.gitignore |   1 +
+ tools/testing/selftests/namespaces/Makefile   |   3 +-
+ .../selftests/namespaces/unmapped_ids_test.c  | 332 ++++++++++++++++++
+ 3 files changed, 335 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/namespaces/unmapped_ids_test.c
 
-Hi all,
+diff --git a/tools/testing/selftests/namespaces/.gitignore b/tools/testing/selftests/namespaces/.gitignore
+index 43903588ff13..3a76bbdebac2 100644
+--- a/tools/testing/selftests/namespaces/.gitignore
++++ b/tools/testing/selftests/namespaces/.gitignore
+@@ -12,3 +12,4 @@ listns_pagination_bug
+ regression_pidfd_setns_test
+ uid_map_range_test
+ userns_chroot_test
++unmapped_ids_test
+diff --git a/tools/testing/selftests/namespaces/Makefile b/tools/testing/selftests/namespaces/Makefile
+index b5f74e1d8d60..a57302281b0f 100644
+--- a/tools/testing/selftests/namespaces/Makefile
++++ b/tools/testing/selftests/namespaces/Makefile
+@@ -15,7 +15,8 @@ TEST_GEN_PROGS := nsid_test \
+ 		  listns_pagination_bug \
+ 		  regression_pidfd_setns_test \
+ 		  uid_map_range_test \
+-		  userns_chroot_test
++		  userns_chroot_test \
++		  unmapped_ids_test
+ 
+ include ../lib.mk
+ 
+diff --git a/tools/testing/selftests/namespaces/unmapped_ids_test.c b/tools/testing/selftests/namespaces/unmapped_ids_test.c
+new file mode 100644
+index 000000000000..2837b6563222
+--- /dev/null
++++ b/tools/testing/selftests/namespaces/unmapped_ids_test.c
+@@ -0,0 +1,332 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * An object only gets ids that are mapped in the user namespace that owns
++ * it: sb->s_user_ns for an inode, ipc_ns->user_ns for an ipc object, the
++ * parent for a user namespace. Otherwise root of that user namespace would
++ * see an owner it has no number for.
++ *
++ * A task that has just made a user namespace has no mapping for its own
++ * euid/egid in it until uid_map/gid_map are written. Each test below tries
++ * to make an object then, which must fail, and again once the ids are
++ * mapped, which must work. That needs no privilege.
++ *
++ * Changing the ids of an existing object to unmapped ones can't be tested
++ * that way: a task with no mapping has no valid ids to pass to chown() or
++ * IPC_SET. The "outsider" tests do it as root of the parent user
++ * namespace, which can name ids the owning user namespace does not map.
++ */
++#define _GNU_SOURCE
++#include <errno.h>
++#include <fcntl.h>
++#include <sched.h>
++#include <stdio.h>
++#include <string.h>
++#include <sys/ipc.h>
++#include <sys/mount.h>
++#include <sys/msg.h>
++#include <sys/sem.h>
++#include <sys/shm.h>
++#include <sys/stat.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <unistd.h>
++#include "../kselftest_harness.h"
++
++/* Who owns the user namespace of the outsider tests, as the host sees it. */
++#define OUTSIDER_NS_ROOT 4242
++
++static int write_file(const char *path, const char *buf)
++{
++	ssize_t len = strlen(buf);
++	ssize_t ret;
++	int fd;
++
++	fd = open(path, O_WRONLY | O_CLOEXEC);
++	if (fd < 0)
++		return -errno;
++	ret = write(fd, buf, len);
++	if (ret < 0)
++		ret = -errno;
++	close(fd);
++	if (ret < 0)
++		return ret;
++	return ret == len ? 0 : -EIO;
++}
++
++/* Map uid/gid 0 of the user namespace of @pid to @uid/@gid. */
++static int map_ids(pid_t pid, uid_t uid, gid_t gid)
++{
++	char path[64], map[64];
++	int ret;
++
++	snprintf(path, sizeof(path), "/proc/%d/setgroups", pid);
++	ret = write_file(path, "deny");
++	if (ret)
++		return ret;
++	snprintf(path, sizeof(path), "/proc/%d/uid_map", pid);
++	snprintf(map, sizeof(map), "0 %u 1", uid);
++	ret = write_file(path, map);
++	if (ret)
++		return ret;
++	snprintf(path, sizeof(path), "/proc/%d/gid_map", pid);
++	snprintf(map, sizeof(map), "0 %u 1", gid);
++	return write_file(path, map);
++}
++
++/*
++ * Make a user namespace, and the namespaces of @flags owned by it, in which
++ * our euid/egid are not mapped. map_self() maps them later.
++ */
++static int unmapped(int flags, uid_t *uid, gid_t *gid)
++{
++	*uid = geteuid();
++	*gid = getegid();
++	if (unshare(CLONE_NEWUSER | flags))
++		return -errno;
++	return 0;
++}
++
++static int map_self(uid_t uid, gid_t gid)
++{
++	return map_ids(getpid(), uid, gid);
++}
++
++#define SKIP_UNLESS_UNSHARED(ret, what)					\
++	do {								\
++		if (ret)						\
++			SKIP(return, "cannot unshare %s: %s", what,	\
++			     strerror(-(ret)));				\
++	} while (0)
++
++/* Does @call fail with @err? */
++#define EXPECT_FAILS(err, call)						\
++	do {								\
++		errno = 0;						\
++		EXPECT_EQ(-1, (long)(call));				\
++		EXPECT_EQ(err, errno);					\
++	} while (0)
++
++TEST(user_namespace)
++{
++	uid_t uid;
++	gid_t gid;
++
++	SKIP_UNLESS_UNSHARED(unmapped(0, &uid, &gid), "a user namespace");
++
++	/* The creator of a user namespace needs a mapping in its parent. */
++	EXPECT_FAILS(EPERM, unshare(CLONE_NEWUSER));
++
++	ASSERT_EQ(0, map_self(uid, gid));
++	EXPECT_EQ(0, unshare(CLONE_NEWUSER));
++}
++
++TEST(tmpfs)
++{
++	uid_t uid;
++	gid_t gid;
++	int ret;
++
++	SKIP_UNLESS_UNSHARED(unmapped(CLONE_NEWNS, &uid, &gid),
++			     "user and mount namespaces");
++	ASSERT_EQ(0, mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL));
++	ret = mount("tmpfs", "/tmp", "tmpfs", 0, NULL);
++	if (ret)
++		SKIP(return, "cannot mount tmpfs: %s", strerror(errno));
++
++	EXPECT_FAILS(EOVERFLOW, open("/tmp/file", O_CREAT | O_WRONLY, 0600));
++	EXPECT_FAILS(EOVERFLOW, mkdir("/tmp/dir", 0700));
++
++	ASSERT_EQ(0, map_self(uid, gid));
++	ret = open("/tmp/file", O_CREAT | O_WRONLY, 0600);
++	EXPECT_LE(0, ret);
++	close(ret);
++	EXPECT_EQ(0, mkdir("/tmp/dir", 0700));
++}
++
++TEST(posix_mqueue)
++{
++	struct mq_attr { long flags, maxmsg, msgsize, curmsgs, pad[4]; } attr = {
++		.maxmsg = 1,
++		.msgsize = 8,
++	};
++	uid_t uid;
++	gid_t gid;
++	int fd;
++
++	SKIP_UNLESS_UNSHARED(unmapped(CLONE_NEWIPC, &uid, &gid),
++			     "user and ipc namespaces");
++	errno = 0;
++	fd = syscall(__NR_mq_open, "q", O_CREAT | O_RDWR, 0600, &attr);
++	if (fd < 0 && errno == ENOSYS)
++		SKIP(return, "no POSIX message queues");
++
++	/* A file on the mqueue filesystem of the ipc namespace. */
++	EXPECT_EQ(-1, fd);
++	EXPECT_EQ(EOVERFLOW, errno);
++
++	ASSERT_EQ(0, map_self(uid, gid));
++	fd = syscall(__NR_mq_open, "q", O_CREAT | O_RDWR, 0600, &attr);
++	EXPECT_LE(0, fd);
++	close(fd);
++}
++
++TEST(sysv_ipc)
++{
++	uid_t uid;
++	gid_t gid;
++	int id;
++
++	SKIP_UNLESS_UNSHARED(unmapped(CLONE_NEWIPC, &uid, &gid),
++			     "user and ipc namespaces");
++	errno = 0;
++	id = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
++	if (id < 0 && errno == ENOSYS)
++		SKIP(return, "no System V IPC");
++
++	EXPECT_EQ(-1, id);
++	EXPECT_EQ(EOVERFLOW, errno);
++	EXPECT_FAILS(EOVERFLOW, msgget(1, IPC_CREAT | 0600));
++	EXPECT_FAILS(EOVERFLOW, semget(IPC_PRIVATE, 1, IPC_CREAT | 0600));
++	EXPECT_FAILS(EOVERFLOW, shmget(IPC_PRIVATE, 4096, IPC_CREAT | 0600));
++
++	/* The ipc namespace goes with the test, and these with it. */
++	ASSERT_EQ(0, map_self(uid, gid));
++	EXPECT_LE(0, msgget(IPC_PRIVATE, IPC_CREAT | 0600));
++	EXPECT_LE(0, msgget(1, IPC_CREAT | 0600));
++	EXPECT_LE(0, semget(IPC_PRIVATE, 1, IPC_CREAT | 0600));
++	EXPECT_LE(0, shmget(IPC_PRIVATE, 4096, IPC_CREAT | 0600));
++}
++
++/*
++ * A child in user, ipc and mount namespaces whose uid/gid 0 is
++ * OUTSIDER_NS_ROOT on the host, so that uid/gid 0 of the host, the test, is
++ * not mapped there. The child, as root of it, made a message queue and a
++ * file on a tmpfs, and waits until the test is done.
++ */
++FIXTURE(outsider) {
++	pid_t pid;
++	int done;		/* closed when the test is done */
++	int msqid;
++	char file[64];		/* the child's file, from here */
++};
++
++static void outsider_child(int ready, int maps_done, int done)
++{
++	int msqid, fd;
++	char c;
++
++	if (unshare(CLONE_NEWUSER | CLONE_NEWIPC | CLONE_NEWNS))
++		_exit(1);
++	if (write(ready, &c, 1) != 1 || read(maps_done, &c, 1) != 1)
++		_exit(2);
++	if (setresgid(0, 0, 0) || setresuid(0, 0, 0))
++		_exit(3);
++	if (mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL) ||
++	    mount("tmpfs", "/tmp", "tmpfs", 0, NULL))
++		_exit(4);
++	fd = open("/tmp/file", O_CREAT | O_WRONLY, 0600);
++	if (fd < 0)
++		_exit(5);
++	close(fd);
++	msqid = msgget(IPC_PRIVATE, IPC_CREAT | 0600);
++	if (write(ready, &msqid, sizeof(msqid)) != sizeof(msqid))
++		_exit(6);
++	read(done, &c, 1);
++	_exit(0);
++}
++
++FIXTURE_SETUP(outsider)
++{
++	int ready[2], maps_done[2], done[2];
++	char path[64], c;
++	int fd;
++
++	self->pid = -1;
++	self->done = -1;
++	if (geteuid())
++		SKIP(return, "needs root");
++
++	ASSERT_EQ(0, pipe(ready));
++	ASSERT_EQ(0, pipe(maps_done));
++	ASSERT_EQ(0, pipe(done));
++	self->pid = fork();
++	ASSERT_LE(0, self->pid);
++	if (!self->pid) {
++		close(ready[0]);
++		close(maps_done[1]);
++		close(done[1]);
++		outsider_child(ready[1], maps_done[0], done[0]);
++	}
++	close(ready[1]);
++	close(maps_done[0]);
++	close(done[0]);
++	self->done = done[1];
++
++	ASSERT_EQ(1, read(ready[0], &c, 1));
++	ASSERT_EQ(0, map_ids(self->pid, OUTSIDER_NS_ROOT, OUTSIDER_NS_ROOT));
++	ASSERT_EQ(1, write(maps_done[1], &c, 1));
++	ASSERT_EQ(sizeof(self->msqid),
++		  read(ready[0], &self->msqid, sizeof(self->msqid)));
++	close(ready[0]);
++	close(maps_done[1]);
++
++	snprintf(self->file, sizeof(self->file), "/proc/%d/root/tmp/file",
++		 self->pid);
++	snprintf(path, sizeof(path), "/proc/%d/ns/ipc", self->pid);
++	fd = open(path, O_RDONLY | O_CLOEXEC);
++	ASSERT_LE(0, fd);
++	ASSERT_EQ(0, setns(fd, CLONE_NEWIPC));
++	close(fd);
++}
++
++FIXTURE_TEARDOWN(outsider)
++{
++	if (self->done >= 0)
++		close(self->done);
++	if (self->pid > 0)
++		waitpid(self->pid, NULL, 0);
++}
++
++TEST_F(outsider, sysv_ipc_create)
++{
++	EXPECT_FAILS(EOVERFLOW, msgget(IPC_PRIVATE, IPC_CREAT | 0600));
++	EXPECT_FAILS(EOVERFLOW, semget(IPC_PRIVATE, 1, IPC_CREAT | 0600));
++	EXPECT_FAILS(EOVERFLOW, shmget(IPC_PRIVATE, 4096, IPC_CREAT | 0600));
++}
++
++static int msq_set_ids(int msqid, uid_t uid, gid_t gid)
++{
++	struct msqid_ds ds;
++
++	if (msgctl(msqid, IPC_STAT, &ds))
++		return -1;
++	ds.msg_perm.uid = uid;
++	ds.msg_perm.gid = gid;
++	return msgctl(msqid, IPC_SET, &ds);
++}
++
++TEST_F(outsider, sysv_ipc_set)
++{
++	struct msqid_ds ds;
++
++	ASSERT_LE(0, self->msqid);
++	EXPECT_FAILS(EOVERFLOW, msq_set_ids(self->msqid, 0, 0));
++	EXPECT_FAILS(EOVERFLOW, msq_set_ids(self->msqid, 0, OUTSIDER_NS_ROOT));
++	EXPECT_FAILS(EOVERFLOW, msq_set_ids(self->msqid, OUTSIDER_NS_ROOT, 0));
++	EXPECT_EQ(0, msq_set_ids(self->msqid, OUTSIDER_NS_ROOT,
++				 OUTSIDER_NS_ROOT));
++
++	ASSERT_EQ(0, msgctl(self->msqid, IPC_STAT, &ds));
++	EXPECT_EQ(OUTSIDER_NS_ROOT, ds.msg_perm.uid);
++	EXPECT_EQ(OUTSIDER_NS_ROOT, ds.msg_perm.gid);
++}
++
++TEST_F(outsider, tmpfs_chown)
++{
++	EXPECT_FAILS(EOVERFLOW, chown(self->file, 0, 0));
++	EXPECT_FAILS(EOVERFLOW, chown(self->file, 0, OUTSIDER_NS_ROOT));
++	EXPECT_FAILS(EOVERFLOW, chown(self->file, OUTSIDER_NS_ROOT, 0));
++	EXPECT_EQ(0, chown(self->file, OUTSIDER_NS_ROOT, OUTSIDER_NS_ROOT));
++}
++
++TEST_HARNESS_MAIN
+-- 
+2.47.3
 
-Today's linux-next merge of the kvm-riscv tree got a conflict in:
-
-  arch/riscv/kvm/gstage.c
-
-between commit:
-
-  20bca73f7af4c ("RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. =
-when yielding")
-
-=66rom the origin tree and commits:
-
-  4eb034a84c85d ("RISC-V: KVM: Flush TLBs before dropping mmu_lock when yie=
-lding")
-  8511a85fc7949 ("RISC-V: KVM: Use cond_resched_rwlock_write() in kvm_riscv=
-_gstage_unmap_all()")
-  a92e6041c5e5e ("RISC-V: KVM: Account G-stage page table memory")
-  4f1fbd1d4ab9b ("KVM: riscv: Only fast-path dirty-log write faults on host=
--writable leaves")
-  e1cb56e36edee ("KVM: riscv: Free G-stage page tables after an RCU grace p=
-eriod")
-  cc4eba3275507 ("KVM: riscv: Write-protect G-stage PTEs atomically")
-  d708946fe790a ("KVM: riscv: Read G-stage PTEs once when walking page tabl=
-es")
-  64add6aa20af5 ("KVM: riscv: Age all G-stage PTEs in a GFN range")
-
-=66rom the kvm-riscv tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined arch/riscv/kvm/gstage.c
-index ee9bf5ff3ee8d,8aba426a32908..0000000000000
---- a/arch/riscv/kvm/gstage.c
-+++ b/arch/riscv/kvm/gstage.c
-@@@ -19,8 -19,25 +19,25 @@@ unsigned long kvm_riscv_gstage_max_pgd_
-  unsigned long kvm_riscv_gstage_max_pgd_levels __ro_after_init =3D 2;
-  #endif
- =20
-- #define gstage_pte_leaf(__ptep)	\
-- 	(pte_val(*(__ptep)) & (_PAGE_READ | _PAGE_WRITE | _PAGE_EXEC))
-+ #define gstage_pte_leaf(__pte)	\
-+ 	(pte_val(__pte) & (_PAGE_READ | _PAGE_WRITE | _PAGE_EXEC))
-+=20
-+ static void gstage_free_page_table_rcu(struct rcu_head *head)
-+ {
-+ 	struct page *page =3D container_of(head, struct page, rcu_head);
-+=20
-+ 	kvm_account_pgtable_pages(page_to_virt(page), -1);
-+ 	put_page(page);
-+ }
-+=20
-+ /*
-+  * Defer freeing an unlinked page table until lockless walkers
-+  * that may have observed it have exited.
-+  */
-+ static void gstage_free_page_table(pte_t *table)
-+ {
-+ 	call_rcu(&virt_to_page(table)->rcu_head, gstage_free_page_table_rcu);
-+ }
- =20
-  static inline unsigned long gstage_pte_index(struct kvm_gstage *gstage,
-  					     gpa_t addr, u32 level)
-@@@ -84,14 -101,18 +101,18 @@@ static int gstage_level_to_page_size(st
-  bool kvm_riscv_gstage_get_leaf(struct kvm_gstage *gstage, gpa_t addr,
-  			       pte_t **ptepp, u32 *ptep_level)
-  {
-- 	pte_t *ptep;
-+ 	pte_t *ptep, pte;
-  	u32 current_level =3D gstage->pgd_levels - 1;
- =20
-  	*ptep_level =3D current_level;
-  	ptep =3D (pte_t *)gstage->pgd;
-  	ptep =3D &ptep[gstage_pte_index(gstage, addr, current_level)];
-- 	while (ptep && pte_val(ptep_get(ptep))) {
-- 		if (gstage_pte_leaf(ptep)) {
-+ 	while (ptep) {
-+ 		pte =3D ptep_get(ptep);
-+ 		if (!pte_val(pte))
-+ 			break;
-+=20
-+ 		if (gstage_pte_leaf(pte)) {
-  			*ptep_level =3D current_level;
-  			*ptepp =3D ptep;
-  			return true;
-@@@ -100,7 -121,7 +121,7 @@@
-  		if (current_level) {
-  			current_level--;
-  			*ptep_level =3D current_level;
-- 			ptep =3D (pte_t *)gstage_pte_page_vaddr(ptep_get(ptep));
-+ 			ptep =3D (pte_t *)gstage_pte_page_vaddr(pte);
-  			ptep =3D &ptep[gstage_pte_index(gstage, addr, current_level)];
-  		} else {
-  			ptep =3D NULL;
-@@@ -151,10 -172,12 +172,12 @@@ int kvm_riscv_gstage_set_pte(struct kvm
-  		return -EINVAL;
- =20
-  	while (current_level !=3D map->level) {
-- 		if (gstage_pte_leaf(ptep))
-+ 		pte_t pte =3D ptep_get(ptep);
-+=20
-+ 		if (gstage_pte_leaf(pte))
-  			return -EEXIST;
- =20
-- 		if (!pte_val(ptep_get(ptep))) {
-+ 		if (!pte_val(pte)) {
-  			if (!pcache)
-  				return -ENOMEM;
-  			next_ptep =3D kvm_mmu_memory_cache_alloc(pcache);
-@@@ -162,10 -185,9 +185,9 @@@
-  				return -ENOMEM;
-  			set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
-  					      __pgprot(_PAGE_TABLE)));
-+ 			kvm_account_pgtable_pages(next_ptep, 1);
-  		} else {
-- 			if (gstage_pte_leaf(ptep))
-- 				return -EEXIST;
-- 			next_ptep =3D (pte_t *)gstage_pte_page_vaddr(ptep_get(ptep));
-+ 			next_ptep =3D (pte_t *)gstage_pte_page_vaddr(pte);
-  		}
- =20
-  		current_level--;
-@@@ -175,7 -197,7 +197,7 @@@
-  	if (pte_val(*ptep) !=3D pte_val(map->pte)) {
-  		bool was_invalid =3D !pte_val(*ptep);
-  		set_pte(ptep, map->pte);
-- 		if (gstage_pte_leaf(ptep) &&
-+ 		if (gstage_pte_leaf(map->pte) &&
-  		    !(was_invalid && riscv_has_extension_unlikely(RISCV_ISA_EXT_SVVPTC)=
-))
-  			gstage_tlb_flush(gstage, current_level, map->addr);
-  	}
-@@@ -207,7 -229,7 +229,7 @@@ static void kvm_riscv_gstage_update_pte
-  int kvm_riscv_gstage_map_page(struct kvm_gstage *gstage,
-  			      struct kvm_mmu_memory_cache *pcache,
-  			      gpa_t gpa, phys_addr_t hpa, unsigned long page_size,
-- 			      bool page_rdonly, bool page_exec,
-+ 			      bool page_rdonly, bool page_exec, bool host_writable,
-  			      struct kvm_gstage_mapping *out_map)
-  {
-  	bool found_leaf;
-@@@ -246,6 -268,9 +268,9 @@@
-  			prot =3D PAGE_WRITE;
-  	}
- =20
-+ 	if (host_writable)
-+ 		prot =3D __pgprot(pgprot_val(prot) | KVM_GSTAGE_PTE_HOST_WRITABLE);
-+=20
-  	found_leaf =3D kvm_riscv_gstage_get_leaf(gstage, gpa, &ptep, &ptep_level=
-);
-  	if (found_leaf) {
-  		/*
-@@@ -316,7 -341,7 +341,7 @@@ bool kvm_riscv_gstage_split_huge(struc
-  	unsigned long huge_pte, child_pte;
-  	unsigned long child_page_size;
-  	bool need_flush =3D false;
-- 	pte_t *ptep;
-+ 	pte_t *ptep, pte;
-  	int i, ret;
- =20
-  	if (!pcache)
-@@@ -325,16 -350,17 +350,17 @@@
-  	while(current_level > target_level) {
-  		ptep =3D (pte_t *)&next_ptep[gstage_pte_index(gstage, addr, current_lev=
-el)];
- =20
-- 		if (!pte_val(ptep_get(ptep)))
-+ 		pte =3D ptep_get(ptep);
-+ 		if (!pte_val(pte))
-  			break;
- =20
-- 		if (!gstage_pte_leaf(ptep)) {
-- 			next_ptep =3D (pte_t *)gstage_pte_page_vaddr(ptep_get(ptep));
-+ 		if (!gstage_pte_leaf(pte)) {
-+ 			next_ptep =3D (pte_t *)gstage_pte_page_vaddr(pte);
-  			current_level--;
-  			continue;
-  		}
- =20
-- 		huge_pte =3D pte_val(ptep_get(ptep));
-+ 		huge_pte =3D pte_val(pte);
- =20
-  		ret =3D gstage_level_to_page_size(gstage, current_level - 1, &child_pag=
-e_size);
-  		if (ret)
-@@@ -357,6 -383,7 +383,7 @@@
- =20
-  		set_pte(ptep, pfn_pte(PFN_DOWN(__pa(next_ptep)),
-  				__pgprot(_PAGE_TABLE)));
-+ 		kvm_account_pgtable_pages(next_ptep, 1);
- =20
-  		if (flush)
-  			gstage_tlb_flush(gstage, current_level, addr);
-@@@ -373,7 -400,7 +400,7 @@@ bool kvm_riscv_gstage_op_pte(struct kvm
-  			     pte_t *ptep, u32 ptep_level, enum kvm_riscv_gstage_op op)
-  {
-  	int i, ret;
-- 	pte_t old_pte, *next_ptep;
-+ 	pte_t pte, *next_ptep;
-  	u32 next_ptep_level;
-  	unsigned long next_page_size, page_size;
-  	bool flush =3D false;
-@@@ -384,11 -411,12 +411,12 @@@
- =20
-  	WARN_ON(addr & (page_size - 1));
- =20
-- 	if (!pte_val(ptep_get(ptep)))
-+ 	pte =3D ptep_get(ptep);
-+ 	if (!pte_val(pte))
-  		return false;
- =20
-- 	if (ptep_level && !gstage_pte_leaf(ptep)) {
-- 		next_ptep =3D (pte_t *)gstage_pte_page_vaddr(ptep_get(ptep));
-+ 	if (ptep_level && !gstage_pte_leaf(pte)) {
-+ 		next_ptep =3D (pte_t *)gstage_pte_page_vaddr(pte);
-  		next_ptep_level =3D ptep_level - 1;
-  		ret =3D gstage_level_to_page_size(gstage, next_ptep_level, &next_page_s=
-ize);
-  		if (ret)
-@@@ -400,15 -428,18 +428,18 @@@
-  			flush |=3D kvm_riscv_gstage_op_pte(gstage, addr + i * next_page_size,
-  							 &next_ptep[i], next_ptep_level, op);
-  		if (op =3D=3D GSTAGE_OP_CLEAR)
-- 			put_page(virt_to_page(next_ptep));
-+ 			gstage_free_page_table(next_ptep);
-  	} else {
-- 		old_pte =3D *ptep;
-- 		if (op =3D=3D GSTAGE_OP_CLEAR)
-+ 		if (op =3D=3D GSTAGE_OP_CLEAR) {
-  			set_pte(ptep, __pte(0));
-- 		else if (op =3D=3D GSTAGE_OP_WP)
-- 			set_pte(ptep, __pte(pte_val(ptep_get(ptep)) & ~_PAGE_WRITE));
-- 		if (pte_val(*ptep) !=3D pte_val(old_pte))
-  			flush =3D true;
-+ 		} else if (op =3D=3D GSTAGE_OP_WP) {
-+ 			/*
-+ 			 * Clear W atomically to avoid clobbering a concurrent
-+ 			 * Accessed-bit update by lockless aging.
-+ 			 */
-+ 			flush =3D test_and_clear_bit(__ffs(_PAGE_WRITE), &ptep->pte);
-+ 		}
-  	}
- =20
-  	return flush;
-@@@ -422,7 -453,7 +453,7 @@@ bool kvm_riscv_gstage_unmap_range(struc
-  	u32 ptep_level;
-  	bool found_leaf;
-  	unsigned long page_size;
-- 	gpa_t addr =3D start, end =3D start + size;
-+ 	gpa_t fstart =3D start, addr =3D start, end =3D start + size;
-  	bool flush =3D false;
- =20
-  	while (addr < end) {
-@@@ -449,17 -480,25 +480,25 @@@
-  		 * If the range is too large, release the kvm->mmu_lock
-  		 * to prevent starvation and lockup detector warnings.
-  		 */
-- 		if (!(gstage->flags & KVM_GSTAGE_FLAGS_LOCAL) && may_block && addr < en=
-d &&
-- 		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
-+ 		if (gstage->flush_tlbs_range && gstage->yield && may_block &&
-+ 		    addr < end && (need_resched() || rwlock_needbreak(&gstage->kvm->mmu=
-_lock))) {
-  			if (flush) {
-- 				kvm_flush_remote_tlbs_range(gstage->kvm, start >> PAGE_SHIFT,
-- 							    (addr - start) >> PAGE_SHIFT);
-+ 				gstage->flush_tlbs_range(gstage->kvm, fstart >> PAGE_SHIFT,
-+ 							 (addr - fstart) >> PAGE_SHIFT);
-+ 				fstart =3D addr;
-  				flush =3D false;
-  			}
-- 			cond_resched_rwlock_write(&gstage->kvm->mmu_lock);
-+ 			gstage->yield(gstage->kvm);
-  		}
-  	}
- =20
-+ 	if (flush && gstage->flush_tlbs_range) {
-+ 		gstage->flush_tlbs_range(gstage->kvm, fstart >> PAGE_SHIFT,
-+ 					 (addr - fstart) >> PAGE_SHIFT);
-+ 		fstart =3D addr;
-+ 		flush =3D false;
-+ 	}
-+=20
-  	return flush;
-  }
- =20
-@@@ -468,7 -507,7 +507,7 @@@
-   * kvm_riscv_gstage_unmap_range() only clears leaf PTEs and leaves the
-   * page tables in place, so it cannot be used to tear down a G-stage.
-   */
-- bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage)
-+ bool kvm_riscv_gstage_unmap_all(struct kvm_gstage *gstage, bool may_block)
-  {
-  	u32 level =3D gstage->pgd_levels - 1;
-  	pte_t *pgd =3D (pte_t *)gstage->pgd;
-@@@ -478,9 -517,23 +517,23 @@@
-  	if (gstage_level_to_page_size(gstage, level, &page_size))
-  		return false;
- =20
-- 	for (i =3D 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++)
-+ 	for (i =3D 0; i < kvm_riscv_gstage_pgd_size / sizeof(pte_t); i++) {
-  		flush |=3D kvm_riscv_gstage_op_pte(gstage, i * page_size, &pgd[i],
-  						 level, GSTAGE_OP_CLEAR);
-+ 		if (gstage->flush_tlbs && gstage->yield && may_block &&
-+ 		    (need_resched() || rwlock_needbreak(&gstage->kvm->mmu_lock))) {
-+ 			if (flush) {
-+ 				gstage->flush_tlbs(gstage->kvm);
-+ 				flush =3D false;
-+ 			}
-+ 			gstage->yield(gstage->kvm);
-+ 		}
-+ 	}
-+=20
-+ 	if (flush && gstage->flush_tlbs) {
-+ 		gstage->flush_tlbs(gstage->kvm);
-+ 		flush =3D false;
-+ 	}
- =20
-  	return flush;
-  }
-@@@ -514,6 -567,40 +567,40 @@@ bool kvm_riscv_gstage_wp_range(struct k
-  	return flush;
-  }
- =20
-+ bool kvm_riscv_gstage_age_range(struct kvm_gstage *gstage, gpa_t start,
-+ 				gpa_t end, bool test_only)
-+ {
-+ 	unsigned long page_size;
-+ 	bool young =3D false;
-+ 	gpa_t addr =3D start;
-+ 	pte_t *ptep;
-+ 	u32 level;
-+ 	bool found;
-+=20
-+ 	while (addr < end) {
-+ 		found =3D kvm_riscv_gstage_get_leaf(gstage, addr, &ptep, &level);
-+ 		if (gstage_level_to_page_size(gstage, level, &page_size))
-+ 			break;
-+=20
-+ 		if (found) {
-+ 			if (test_only) {
-+ 				if (pte_young(ptep_get(ptep)))
-+ 					return true;
-+ 			} else {
-+ 				young |=3D ptep_test_and_clear_young(NULL, 0, ptep);
-+ 			}
-+ 		}
-+=20
-+ 		/*
-+ 		 * Advance past this leaf, or past the non-present region at
-+ 		 * the level where the walk stopped.
-+ 		 */
-+ 		addr =3D ALIGN_DOWN(addr, page_size) + page_size;
-+ 	}
-+=20
-+ 	return young;
-+ }
-+=20
-  static inline void clear_huge_mask(unsigned long *mask, unsigned long pag=
-e_size,
-  				   gfn_t base_gfn, gpa_t addr)
-  {
-
---nMPDJ7/IupESi4Qe
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZa3kACgkQJNaLcl1U
-h9AHIgf/fj/G/x0dn+TYvdVTxRFbWqeqnC0jN4vaFj5qpiaEs/+10VsSNNEHIeuZ
-gnQOwQZQhAZn/SdC2KCxpj1ACcPTmmCzyIxEGUB0x6kC2Di/VDv8iFy53utcUKyl
-kkfz3+9W72DIbOOw6ylrasD5hi8DgXlEC2xqtMEGuXXm12xOlotkiCKNR4djZm0f
-6SNq9jPRDNb/HDXi6hUnXVlveSBTjkmNOKm6ZJ5WdnQ9Fo8u+vEDTe0oUu3bQDwJ
-de34iM+fB8U8SfiLGzvFe/jVnd8Ulv/Ntv1JkxE9QFnnAVaObC4CuqLE/VfBg/7A
-tP5IkDJ4VmAPyb4SFH5MdBpzs36jQw==
-=3K96
------END PGP SIGNATURE-----
-
---nMPDJ7/IupESi4Qe--
