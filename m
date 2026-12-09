@@ -1,70 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810977;
-	b=0hBDEzPLibb94lba8RjeFGrHYskwNYdHfLGmboD3rcnO5drDifTCKnVGKQf91/sTSopl
-	 LK5IA3qvusazMZpE3VldTnx4HfEoWWvlrF0VnYOw2FtGbFJy4ge4en8+CXOFRikMEtCNs
-	 hT4HhkLgkjJ/aGK0jIx3c1cr9H480/nZpDUyXt28qYKVrJa29kl9+snoF4TUKrwVgLptx
-	 Cfglo9a+oOV4VMmNtTE+1PvfegvSWNYKtO0qgBh8u/KFR85Ui0Z4LGJeVgUOm6ZENQwYw
-	 A0YRI/loDFCgd08bhDwfKsA9InMHeUo0wb3udsHTK2GaUC+4kYCD/isNcPgQi3Aq1Uw==
+	t=1796810996;
+	b=xlLTVa9CtRCUfZ45f0mTgxFiTf73mQanqH3ZhsykJmwQiAiEUknzoeDnZF8Z4Vr/4Dr2
+	 6ZMFhv+IBLQqhgfgcV3FmCwRGoCbBd3MHIaiE9GcwDpLtClXRI7GF8ReP98XaijGthlhi
+	 RRFY4ZjlJkig1MjTI7+/vd6JbdEjAdLgM4dUSWOQlApsHCshBlltyDhFLnIPPxHhzw7PJ
+	 DLRnefheCipkFVGLcVN3RkGE7ESrcgcetOyAUS052xy6D6JlHbnQOWOHEfdb1w4w0/Qrf
+	 f7W7EMPnmaxU0Lc2IU/HLxp++3Wjp8BGMFLon1FvLvz+Ijt2lf1zHLVh6vhQ7W4i/Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810977;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Z0zCHik5zLaP1dVS2w6e5PsdMs0yRyw1d67u1fYFgCM=;
-	b=gWs6+MWgcIJM6VX/p4IvRRq+hOsE1rX3vk1sqMWeIVKDfwcZE3GPG3IZpLe4TineMC0n
-	 EoPifwbPgSV4uHEGYVHry6y2aXJMDj6aZLYLyUeRHr+nlSC6o0hqzmoKaFhj7vHgY7+Am
-	 1mz3WNIy+E5TOXYdEaQZaY+lPpLFrQUUUj2KYVraCd3Ks03yYHwS0OUGUWDUQQjNLPx7H
-	 jz/i3GA4wMm/PUczVuKf3LrUNthrScLCE6RGIXkWNNcnflEdFEe3vEb26Gkt6BiShgKYw
-	 cUjqFc0J08ABF517Fza+UWd4TDXEltTnL3wDXdHAVqjXjV/qPl0iyGiV9z+Tz3kFjRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810996;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=r2JA/ZHeBtOQRcZXYMyPFr9AM0jtMRofaIEbugAqJD0=;
+	b=EPJt6IERMDBhZCyRd9Xgd7EP6zMrSJr45dWaW8VCOWb5pc1JQ62zAcC++zc2eqIg7sSU
+	 3I9KpRmiSR4MkKOKqqF7XLCXuxrd9mk0QSiKv+lNIxor5FA4Q1bZoTgQxfU8ADU5z1GVI
+	 qK2OiHRR3P+P7H02hGA1FjxZ5UWYx14IaMuG6CJbq3+dXYHQGj7aGENGj64f/w+ereFHv
+	 DHZ+0WhcsCc3E+HXlx5QCd8mVAPXdaYR5fxR4OoGhbA+LJ2SMGTrdIz71VSJYzeNYbz4d
+	 M+0ArwChPV+kLy6eh9J4JHpjK8TwaqH0rCGNt0rHqbOxlcgpNN2T0gTYhjXY+4nr42w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqSgzAwc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NlPdudnq;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QuSdORCm;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB2F606A31D;
-	Wed,  9 Dec 2026 10:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02300606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02300606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqSgzAwc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00E91F00936;
-	Wed,  9 Dec 2026 10:09:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810977;
-	bh=Z0zCHik5zLaP1dVS2w6e5PsdMs0yRyw1d67u1fYFgCM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=WqSgzAwcJtgxFtwVUNL8IsJnjxhzeq5hOKpqQQAU5YtP7LT9jkpAMIUFx+ONEmy1d
-	 8dZAwTQixPJDf99AKqfu/+XYL9Ar6JKakmju/6eXMeUGYmzwxlOI9O43umNDoRCPYV
-	 e5CKpjLtwLMhvtGVR7GMVlhuaBoP1Sfp7Q36UxUJcSG5ppLfT3xa8zyNdV8nj36hlU
-	 GIPJCoGlNFyiwL6s9JDBUgrAifqOukMT3yLUqqn76h8wnadR+DCY9ojBsYyDRZhx1G
-	 gBzzjpNCUPm/5p9dT7+zGAfBCj13wtuVDCCqIcmYFLBHIvVbmSU6tAtP/XXQ3NyVSt
-	 dOr8BY+z+dvzA==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Aneesh V <aneesh@ti.com>, 
- Benoit Cousson <b-cousson@ti.com>, Boris Brezillon <bbrezillon@kernel.org>, 
- Christophe Kerello <christophe.kerello@foss.st.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Grant Likely <grant.likely@secretlab.ca>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jean-Jacques Hiblot <jjhiblot@traphandler.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Joseph Lo <josephl@nvidia.com>, 
- linux-arm-kernel@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-tegra@vger.kernel.org, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>, 
- Santosh Shilimkar <ssantosh@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>
-In-Reply-To: <cover.1796203994.git.lee@kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
-Subject: Re: [PATCH 0/8] memory: Fix Critical and High issues reported by
- Sashiko
-Message-Id: <179681097284.84286.5119020817249720926.b4-ty@b4>
-Date: Wed, 09 Dec 2026 11:09:32 +0100
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NlPdudnq;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QuSdORCm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796810996;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=r2JA/ZHeBtOQRcZXYMyPFr9AM0jtMRofaIEbugAqJD0=;
+	b=NlPdudnqPp5kH+z/gfyF8tG0SFYUODm7VduLlcVpOEfmQXZslnHZCw5OZsYuqK+4D1YqMn
+	EQvFgMRSEWtwFDG24wBVF/t20JN7z863bTvT/eFlG1CYJ2bJ6WY1BPc44p4UcKGNMFGZ+B
+	tZf8F4w1RE8RxC9LbT2Z9Qeprn/5WUw=
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com
+ [209.85.208.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-436-xqRuENZAMxm9H63XbMMl1g-1; Wed, 9 Dec 2026 10:09:53 +0000
+X-MC-Unique: xqRuENZAMxm9H63XbMMl1g-1
+X-Mimecast-MFC-AGG-ID: xqRuENZAMxm9H63XbMMl1g_1796810992
+Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6bb639459e8so679466a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:09:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796810992; x=1797415792; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=r2JA/ZHeBtOQRcZXYMyPFr9AM0jtMRofaIEbugAqJD0=;
+        b=QuSdORCm3x7Nu2Xks49/ZVsQPdGThEBVguXJvosFuKfOMVRn6KZ+EkYPzjFPxkp5k6
+         dQrRwCEo61DV0K6odEGD5KfPTAxgOs2enrmD+ANWMAAyueUfrpYJxGrkGRgoWe5lRvRK
+         hlc3ljP4lQutonCc6llh/B6rcFcnI+Llhp88x44/5rAGm6+g6/gVaXvu4ZmeO5jb6j4w
+         aQP+cYEr9WN1wBJR64H27K/QnMwjPkxlM7VXIz+WzdIC0ozomSG7azY1HoRluKvxCXgY
+         EGdDtUXrz3shwkFA8pQrhA3DWSHS4NtVlApjzrK9AfY7dHG2d5pD7m0Lwvhtp1ctMDGs
+         0SUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796810992; x=1797415792;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r2JA/ZHeBtOQRcZXYMyPFr9AM0jtMRofaIEbugAqJD0=;
+        b=KWs/GLT+pQxOauOavQHgF1I4WatQ3iyhHksjk4W7b7dwfVXCrUv5AtOfNBD3DfyoM1
+         2jw64ThFXge6UhzIdkHUWvoVg4ebrnoVzY9R35wn2IRCd0QWuE/efOZtkjimp7qBwbik
+         FwqCFZZ6vf7RpqsaHKMBXYDceL2bRkcpy0xokrUk+F6Ki2viPYvTBWPe/QWPq2jsSUb4
+         XIGyBUSsD/lH33lHUPTqtcVuD0/oImmih4i6GrlxXT6EevJPIH17bP7EaypQ1Z0PA+/I
+         PHSlNsoDLIk9GH7Bndxq72UUXMTuKMmvVKpWRsQDB73AdWKdLr7Xe/WWi8Qn5/g1S8dE
+         bh9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGjRdFanwRz4SnNNCOdtqVHnoAqVpFRROvx4gwjbifbVp+CvRsvnhHGowlDVtquesdglqZzu5xHu3MdDrg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFR3SGRsST5oBiO+Ibi1Ll8Q/NAIz/XxP+kBiZVmnSslSge80XU
+	t31myDv0mzP72CWQFF/BexAwXu3vG1w9WSHVQu0+La3SWiLLuGWdKRErOxKM1n1fDPQ0PU8oyKN
+	XzAshXywaXLg14STJws5LlJe+YUBP+5KBxzQfvUQTxAp6USB7NJegH1Apm2UcqujDkPGYsl2LGQ
+	==
+X-Gm-Gg: AZFdTZdx8BlH1bDcWl+VVxjXsE0RuyPrcoHcCGFOzY5K88E+LUeBEsh6OWbSF0728mS
+	YgNQbEgmvxlLA8ZWuSpfAANJxSRwVuNLZMwnIgqNF69+6TIK6ws0pqM1YVoNXPq0G3czwD2bEOz
+	Mp4dIPTr5pkaX5qIQG8/L2R5uUDjEioDv9KmIWB5rZvKXO3xpqdnolcwu1OHmTlie04keQj8P6f
+	nD20BzJNPBk9DbMyUsDAmK9Y1QoO7AzKyJ2V1vk6KY7VoOLiX+kuvfShXCoEZ5x5IfiIAxGV5Vr
+	EM7RcOV2wO3gyigUB8nObmHEuQsXNf1lDYO6Z6pM4fPUAao863gcfeaZqkACxZfJUKG4go/vlV/
+	w7ioSavfLLU3Mgl/hseVkrKe/pqoA2AuoPMFWQMOL7VLGWunfH79RKwhlNMS2ST54hl2y1+4QfG
+	5u0IesPgLslG0fZn/XryfCFUbRmSXUAkZnGkeMroxKZVBiJCRlrDTL+bZUtbKbJciNyD1KWNpDt
+	vOsuPNLSrDSfuNWjSCvs90gT3uzFZgbDgfnN4JqO1OYoIi1anLz
+X-Received: by 2002:a05:6402:42d3:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6be65fd74femr1264749a12.43.1796810991887;
+        Wed, 09 Dec 2026 02:09:51 -0800 (PST)
+X-Received: by 2002:a05:6402:42d3:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6be65fd74femr1264740a12.43.1796810991559;
+        Wed, 09 Dec 2026 02:09:51 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66660dc2sm574628a12.27.2026.12.09.02.09.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:09:50 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	=?UTF-8?Q?Niclas_M=C3=BCller?= <n.mueller@mueller-it.de>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] libceph: fix OSD request re-targeting on PG merges
+Date: Wed,  9 Dec 2026 10:09:48 +0000
+Message-Id: <20261209100948.2591457-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
+References: <20261208-libceph-pg-merge-retarget-v2-0-7ea502e5aad4@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,46 +125,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Hi Xiubo,
 
-On Wed, 02 Dec 2026 09:33:47 +0000, Lee Jones wrote:
-> memory: Fix Critical and High issues reported by Sashiko
-> 
-> These issues were reported by Sashiko.
-> 
-> This series addresses all open Critical and High severity reports in
-> the memory controller subsystem, rebased onto mem-ctrl/for-next.  It
-> fixes a devm lifetime use-after-free in of_update_property(), timer
-> teardown and re-arm races during suspend/resume, child depopulation
-> ordering, REQ2ACK bitfield and divide-by-zero bugs, AMCR bitfield
-> shifting/masking, __fls(0) undefined behaviour, and stale invalid
-> custom_configs pointers.
-> 
-> [...]
+Checking the target tier's resend epoch addresses the pending-merge
+case I raised on v1. For both patches:
 
-Applied, thanks!
-
-[1/8] memory: atmel-ebi: Use non-devm allocations for of_update_property()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/4ac6fc45a6295ef639fb4271f13b6b6418c156f4
-[2/8] memory: tegra210-emc: Stop timers on suspend and prevent training re-arm
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/f9b16112e9b1eba14f7572c61a4035c2a67fda77
-[3/8] memory: stm32_omm: Depopulate child devices before disabling clocks
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/830695c2f589b6bd56a32ae32c4dae3145099d7f
-[4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/6ce17de330cb9de9818ef0922c45b1c176f71596
-[5/8] memory: stm32_omm: Avoid division by zero in req2ack calculation
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/36d97e4777f672d9882f6b09141e6f301b23b490
-[6/8] memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/5f0dfd303c9f0c5d6e6efcf9681272f6e063c15c
-[7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/f438dda7268b822caae9f1b2824082d8d663cbb1
-[8/8] memory: emif: Clear invalid custom_configs in get_device_details()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/9e21906a85bdc79ede434a30ed77f5c42613065f
-
-Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
-
+Acked-by: Alex Markuze <amarkuze@redhat.com>
