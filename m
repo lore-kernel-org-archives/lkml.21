@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819827;
-	b=kLwEma8D9M0PxEZFem/hjPnPUKnKDH7sOIfmUwi4Ts9cy+yFRwyioFW7nAsd5hjevLbp
-	 rTeYuFQhjatWY/d8HnEOKOa/Q+cVnWqxF7P/p/Rhx8u92WyjJFKzgI3jhpLSFso7ZW/0r
-	 xLFJwmUgwJtWDKLNrEDOkF7lmopDeghsLdCwhvE+BbUDTYsx1dOVppl6EyRrNbey6YiW4
-	 XKxk0qhBX5WY1KXgr8GOgITulOfQHar5edRzW8noMs2aKfwpyX7+m5lGyxbufsy00k0u6
-	 qfmDJMZieP4evwvFDcZ+zUzLiR5yQy4IPaG5Gxd/iWu0FU0qdHZbnXN/3wv+pUcianQ==
+	t=1796819840;
+	b=kdBRIQHhQKRTsOeK9irTxMeZpZraNmtUhYLXjveKtAQHGFMXe6ASM606I07BmYPloE/8
+	 War8gjfgmMtK8fMhNdYW4hoSo9Uy5u3sHt/fnkRP3P1G6K0y5+hvM/QgoDTUTwS0BvKxr
+	 pwu7KjYovszhxCxWjXqaTJKwf10gbk4x+i52jmJj3DPyBttYFQaRLVIKheFIM93IzMwno
+	 wt/f2l9GQp8Kdsq1j/efoL/9vD6TeKMWZtyobF1DUIm/fabaF6jQlMmQpBAB7pMih7BAl
+	 rZd/h/RPWCNF7mSX5airJTAxR8Ij0V0qt2f6mdNjqg6L69uybvWHkxtmY4RJhVRqdzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819827;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
-	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=s6kmpZ20UzWEsttLuZpMzgb84et9PBpWr1358U2j13Y=;
-	b=FNpR4YFgnlf6JEjlSjfwiQdqFQKcBgt5RMYXPRMNhuaJQx1nRTd7w8WALbayPUhuyTCx
-	 xL7jjjQOqUFyHWQ/gXr61L5GU3onYXM+Us99jP7inCynUYQHeM0ngy37uXv1Yj0UOeX+y
-	 tMo9L6JVjZIPZY7ebbhU8zYe9Ids6jx/O542dp8gCmA6LC+AnncCYgzEWtRUx1E5SbLG2
-	 Y/1NvKl9CJ9FNxMxmhz9cYvuzaXssaxoC6gQ4i0USr4Uek1jwZ0Psdtx8UpUHtpN1W/cw
-	 O/eCADg/dbphKUwWkhIJNyuwxgczk/d86tLjIQb8YXl9TqPc3LZC2ODD1jrzpdRza0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819840;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0y1bC70hC4yMGA5YhOriMQ3dJTFg/eEX+vojaAGSHWc=;
+	b=qTLfFYil02x7nAzri0cqzCBY7SfRN0LBXbQcvJYchaTtT7OIrVngg7Z6irY2NWFk+jxP
+	 Xqq+1X5P2inbQiZ2T2vaGDBZ7cASUVDhgRcJQhrVLuL9llAKbZHqn0uXfmXVD2TBZupjx
+	 7GJ94i1xkTRZMKOoitfjEhaL14tOJbAywzR+cV3D7DHXPzERgUmJB4TxIW0RyupVKsdz/
+	 lYG+9YTEmYPql03cU7GFfNlO54EKdyUrGn4UoThlKb5Ya0PM7V3VIRV9ZcxwWyVOH4wXi
+	 LeYzkVRd78Y9UQ3yVFrfB0W4LaskHzQBcl+h4i0khJSl0UDT097taI+JIPzZXmN4rYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atomlin.com;
-	spf=pass smtp.mailfrom=atomlin.com;
-	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=KeKhp+1H;
-	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=GNLsCdac;
-	arc=none smtp.remote-ip=34.202.193.197
-Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ftFOMU9y;
+	arc=none smtp.remote-ip=95.215.58.131
+Received: from mta1.migadu.com (out-131.mta1.migadu.com [95.215.58.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E5B3606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E5B3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A52606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A52606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=KeKhp+1H;
-	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=GNLsCdac
-DKIM-Signature: a=rsa-sha256; b=KeKhp+1Huvzhpr6UAxBsYLDyvAb2lfrydDpq9T1Ox/JRkiWhY8uQfn6jQiUL/+1jr74ZYbNHVSmx3ga6PuVVM1L2MF+9sfddR594Eb3DWVOZTUYOi9zkTdp4gukgtfNLTuTtIJiHxpjPXJCsz3vxgTgfIgDKRCQvlUM+kyJN5LL88FAJge5ppris+fSfWhNcDkFC4BAhNiE23bZM9FS4YXv95t1+9JBfeSDyDL3yJMAxEhhM1dyGMDgpawv7m9ewfAs7Y+YWept+Tou46BixMVwRzYMZA+Wik0137RPHLHTm8n2BrKyrgCFI6WS3PlzjkY2A2MrLhcupKEaJjdHSZg==; s=purelymail1; d=atomlin.com; v=1; bh=J142eNbn9OQ417sx59RbmaAG85NE2JGmSngtUxW0/rw=; h=Received:Date:From:To:Subject:Message-ID;
-DKIM-Signature: a=rsa-sha256; b=GNLsCdacrpQj3g9qtUhLAZ4RHAtM9v8D8etZ5BrWETfjsNd9aOtlBKvhLyXDnX1sJqtL0ArIGtfq6e3fJacrBS9mqG3M1XMd9ISBI+ORmaFHddu/txBzlMX26EChv7WfTM0PKVJ6Bm0h92/VtrFKobAC4tQHcwGcHpYlCBRLRYz6fViDDOAUW9ACW2O9AR1AwIF48b9G43z+NjJLzdfCjsCRvhPeb5eS86vjS+pU5bRbufusLwa0o/knGo/cLlnNOOv46vcqrXUXfSY8hRSxOXpKbdTu3UgoLuRytn4zwtAdZRA3dPuMDnkP5Tr1lrazdkwcn8weJ+12KP+IRqVbnw==; s=purelymail1; d=purelymail.com; v=1; bh=J142eNbn9OQ417sx59RbmaAG85NE2JGmSngtUxW0/rw=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
-Feedback-ID: 1802931:67223:null:purelymail
-X-Pm-Original-To: linux-kernel@vger.kernel.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1765877235;
-          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-          Wed, 09 Dec 2026 12:36:35 +0000 (UTC)
-Date: Wed, 9 Dec 2026 07:36:34 -0500
-From: Aaron Tomlin <atomlin@atomlin.com>
-To: Jia Zhu <zhujia.zj@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Lance Yang <lance.yang@linux.dev>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Petr Mladek <pmladek@suse.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Muchun Song <muchun.song@linux.dev>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] Partially revert "hung_task: dump blocker task if it is
- not hung"
-Message-ID: <nnrexj3r44mrfthfk2rf5aptmna4oimq6g5pz3fa6t6opk4lw3@xqnkgg4twfv5>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ftFOMU9y
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Zwuh3UaCAgYKpPB4VxsGzGmWtyeH7dCLNSaHjQTnxs4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796819837; v=1; x=1797424637;
+ b=ftFOMU9yqgN6dNA2vPNXnqpjlHl/Pi+lvGAeU8gFSLJjT+MSIYT6Yrl9GtG4exO941S7Tpy/
+ /35ooy5j6S19gEiCa36jJ0iNhpC28qybO0qtvLjrMYNi32XmKrjIHWiQnWfTUEPhh8OXL/9MeVk
+ vElRHpLwoI38eYjN7TC9iNTE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2f28a6044203f92b;
+	Wed, 09 Dec 2026 12:37:17 +0000
+X-Mizu-Trace-ID: 2f28a6044203f92b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <75e0d5b1-180d-4838-8135-008730794126@linux.dev>
+Date: Wed, 9 Dec 2026 20:37:08 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,103 +58,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 02/14] cpuset: introduce partition_disable()
+To: Waiman Long <longman@redhat.com>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?=
+ <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Guopeng Zhang <zhangguopeng@kylinos.cn>, Ridong Chen <chenridong@xiaomi.com>
+References: <20261208112928.753766-1-ridong.chen@linux.dev>
+ <20261208112928.753766-3-ridong.chen@linux.dev>
+ <3d12d89c-48c9-4473-90da-2fad1b065efd@redhat.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <3d12d89c-48c9-4473-90da-2fad1b065efd@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 07:50:56PM +0800, Jia Zhu wrote:
-> This partially reverts commit 1440648c0fee ("hung_task: dump blocker
-> task if it is not hung").
-> 
-> Skipping the blocker dump in debug_show_blocker() when the blocker is
-> also hung assumes the outer scan will report it later. However, if
-> earlier tasks exhaust hung_task_warnings_budget first, the hung
-> blocker's stack trace is never printed (~21%-60% of hung-owner scans in
-> our production logs).
-> 
-> Since hung_task_warnings already bounds total output per stall, always
-> dump the blocker in debug_show_blocker() again, while keeping the
-> task_is_hung() helper now used by check_hung_uninterruptible_tasks().
-> 
-> Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
-> ---
-> Link: https://lore.kernel.org/r/20261207051706.25100-1-zhujia.zj@bytedance.com
-> 
->  kernel/hung_task.c | 15 ++++++---------
->  1 file changed, 6 insertions(+), 9 deletions(-)
-> 
-> diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-> index b8554aedc589b..04376028e7968 100644
-> --- a/kernel/hung_task.c
-> +++ b/kernel/hung_task.c
-> @@ -146,7 +146,7 @@ static bool task_is_hung(struct task_struct *t, unsigned long timeout)
->  }
->  
->  #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
-> -static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-> +static void debug_show_blocker(struct task_struct *task)
->  {
->  	struct task_struct *g, *t;
->  	unsigned long owner, blocker, blocker_type;
-> @@ -223,14 +223,12 @@ static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
->  			       t->pid, rwsem_blocked_by);
->  			break;
->  		}
-> -		/* Avoid duplicated task dump, skip if the task is also hung. */
-> -		if (!task_is_hung(t, timeout))
-> -			sched_show_task(t);
-> +		sched_show_task(t);
->  		return;
->  	}
->  }
->  #else
-> -static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-> +static inline void debug_show_blocker(struct task_struct *task)
->  {
->  }
->  #endif
-> @@ -238,13 +236,12 @@ static inline void debug_show_blocker(struct task_struct *task, unsigned long ti
->  /**
->   * hung_task_info - Print diagnostic details for a hung task
->   * @t: Pointer to the detected hung task.
-> - * @timeout: Timeout threshold for detecting hung tasks
->   * @this_round_count: Count of hung tasks detected in the current iteration
->   *
->   * Print structured information about the specified hung task, if warnings
->   * are enabled or if the panic batch threshold is exceeded.
->   */
-> -static void hung_task_info(struct task_struct *t, unsigned long timeout,
-> +static void hung_task_info(struct task_struct *t,
->  			   unsigned long this_round_count)
->  {
->  	trace_sched_process_hang(t);
-> @@ -274,7 +271,7 @@ static void hung_task_info(struct task_struct *t, unsigned long timeout,
->  		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
->  			" disables this message.\n");
->  		sched_show_task(t);
-> -		debug_show_blocker(t, timeout);
-> +		debug_show_blocker(t);
->  
->  		if (!hung_task_warnings_budget && !hung_task_call_panic)
->  			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
-> @@ -351,7 +348,7 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
->  			 */
->  			atomic_long_inc(&sysctl_hung_task_detect_count);
->  			this_round_count++;
-> -			hung_task_info(t, timeout, this_round_count);
-> +			hung_task_info(t, this_round_count);
->  		}
->  	}
->   unlock:
-> -- 
-> 2.39.5 (Apple Git-154)
 
-Thank you Jia Zhu!
 
-Reviewed-by: Aaron Tomlin <atomlin@atomlin.com>
+On 12/9/2026 12:27 PM, Waiman Long wrote:
+> 
+> On 12/8/26 6:29 AM, Ridong Chen wrote:
+>> From: Ridong Chen <chenridong@xiaomi.com>
+>>
+>> Add partition_disable() to consolidate updates to key cpuset structures
+>> during partition disablement, including:
+>> 1. remote_partition
+>> 2. effective_xcpus
+>> 3. partition_root_state
+>> 4. prs_err
+>>
+>> Key operations performed:
+>> 1. Cleaning up remote_partition
+>> 2. Removing exclusive CPUs via partition_xcpus_del()
+>> 3. Recomputing effective exclusive CPUs mask
+>> 4. Updating partition state and error status
+>> 5. Triggering scheduler domain rebuilds for a valid partition
+>> 6. Sending partition change notifications
+>> 7. Propagating the change of the parent's effective_cpus
+>>
+>> Only the CPUs actually granted by the parent are given back, as the
+>> parent may have shrunk. An invalid partition, or a partition under an
+>> invalid parent, has already given back its exclusive CPUs, so there is
+>> nothing to delete. A remote partition gets its CPUs from top_cpuset,
+>> which owns all the CPUs.
+>>
+>> effective_xcpus is only recomputed when exclusive_cpus is set. With an
+>> empty exclusive_cpus, it is cleared by reset_partition_data() right
+>> after, so the sibling scan in compute_excpus() would be wasted work
+>> under callback_lock.
+>>
+>> The parent is derived from @cs, top_cpuset for a remote partition.
+>> When CPUs are given back, the change of the parent's effective_cpus is
+>> propagated to the tasks of the parent and to its other children. A
+>> member or an invalid partition only has its state updated, so that all
+>> the callers can call partition_disable() directly.
+>>
+>> The walk from top_cpuset may reach a remote partition being disabled
+>> and reset its prs_err, so prs_err is set again after the propagation,
+>> and the change is notified at the end with the final state.
+>>
+>> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+>> ---
+>>   kernel/cgroup/cpuset.c | 65 ++++++++++++++++++++++++++++++++++++++++++
+>>   1 file changed, 65 insertions(+)
+>>
+>> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+>> index 503a8fdb32f5..c217520c0a90 100644
+>> --- a/kernel/cgroup/cpuset.c
+>> +++ b/kernel/cgroup/cpuset.c
+>> @@ -1775,6 +1775,71 @@ static void __maybe_unused partition_enable(struct 
+>> cpuset *cs, struct cpuset *pa
+>>       notify_partition_change(cs, old_prs);
+>>   }
+>> +/**
+>> + * partition_disable - Disable partition root state for a cpuset
+>> + * @cs: The cpuset to disable partition for
+>> + * @new_prs: New partition root state (should be non-positive)
+>> + * @prs_err: Error code to set if disabling due to validation failure
+>> + * @tmp: Temporary masks
+>> + *
+>> + * A valid partition gives its CPUs back to its parent (top_cpuset for a
+>> + * remote partition), and the change is propagated down the hierarchy.
+>> + */
+>> +static void __maybe_unused partition_disable(struct cpuset *cs, int new_prs,
+>> +                         enum prs_errcode prs_err,
+>> +                         struct tmpmasks *tmp)
+>> +{
+>> +    struct cpuset *parent = is_remote_partition(cs) ? NULL : parent_cs(cs);
+>> +    int old_prs = cs->partition_root_state;
+>> +    bool changed = false;
+>> +
+>> +    lockdep_assert_cpuset_lock_held();
+>> +    WARN_ON_ONCE(new_prs > 0);
+>> +    WARN_ON_ONCE(!cpuset_v2());
+>> +    /*
+>> +     * When a CPU is offlined, top_cpuset may end up with no available CPUs,
+>> +     * which should clear subpartitions_cpus. We should not emit a warning 
+>> for this
+>> +     * scenario: the hierarchy is updated from top to bottom, so 
+>> subpartitions_cpus
+>> +     * may already be cleared when disabling a remote partition.
+>> +     */
+>> +    if (!parent)
+>> +        WARN_ON_ONCE(!cpumask_subset(cs->effective_xcpus, subpartitions_cpus) &&
+>> +                 !cpumask_empty(subpartitions_cpus));
+> To properly address this unexpected warning problem, we can set a special flag 
+> when the subpartitions_cpus is cleared in this case. This special flag can be 
+> checked as a condition within the WARN() and the flag will be cleared at the end 
+> of cpuset_handle_hotplug(). That can be done as a follow up patch.
 
-Kind regards,
+Thanks, that sounds good. I will do it in a follow-up patch after this
+series is merged.
+
+>> +
+>> +    spin_lock_irq(&callback_lock);
+>> +    cs->remote_partition = false;
+>> +    /* Only give back the CPUs granted by a valid parent, it may have shrunk */
+>> +    if (is_partition_valid(cs) && (!parent || is_partition_valid(parent))) {
+>> +        if (parent)
+>> +            cpumask_and(cs->effective_xcpus, cs->effective_xcpus,
+>> +                    parent->effective_xcpus);
+>> +        changed = !cpumask_empty(cs->effective_xcpus);
+> 
+> The variable name "changed" is a bit ambiguous about its true purpose. Maybe you 
+> can change it to a more meaningful name like "parent_changed".
+> 
+Will rename it to parent_changed in the next version. partition_update()
+uses "changed" for the same meaning, so I will rename it there as well.
+
 -- 
-Aaron Tomlin
+Best regards
+Ridong
+
