@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800956;
-	b=aDQJzrk7jRHh28rmww5qwATBguq/2u4D5Uo6LFpjPGUHUIlvjD+fdmLuOyexpTa2k4zN
-	 k702e5NCK6bvv0ZSNU8MaEChFOsLKIslVsZCYl0Yn10lmCSypV/uML6Ai3EAngaPiaqwQ
-	 s9zadu/Hka1Acyh68aRy8ALR+7TfMUK5k7LMDGo8l+rx1vnuvA8p80J83oNdgOioHuT6Y
-	 VOy40shePM4uGt3uRTXndUHTDmR8WmU6YYfaq+fITeaZlAky8KYf+dshEtrLnOAQE3j+g
-	 qrq9doVxEYv4XPnJkRJwRU8LrKVl+ab9ZyU9S539HWoP0h8oTyecpQMg9cTxyn37i/A==
+	t=1796800968;
+	b=FrnmaElQJTB2idoNQ2YNVEmRD+vJ57BuWhxsKMaFvUlCr3EeFaoYEKTjVc5qMS395QoQ
+	 1P/YpslnmBMlPCwcK+jJZo87qTVr24qMpkdiC95uJkGUGPVdtY2zk9z6DellCOAQtijEE
+	 UaXCRo3V3ZgIYVJ5VEwI7Sy1HFopB5VKDPJwOtcEO5Z6mxqvfcDqJAZf9kA1Lpnl86nn/
+	 N9DLEGbhRAUn6tctfzX1c7sYlgnR5x/cxIkeO8ByALf02UD9n0dKBl1ZPcLxwrzk74UCa
+	 t7zG4j969R9WfpEhrDxOFAZBNYWD8g8yPhemklNxX6NPkPc7nk6Z/ttY4/ffhGe0M+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800968;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mf16HQiUudMmdNgeZmlr9ty1Uw0rImjVXSlGmPK4n0M=;
-	b=YakT540dvxwY2O4I4uLR0EvYejmelMRJSoTPOdV2WpNkpXS2IC2muPUKvbigHeiypNv+
-	 n0ZzYIGle/sp3sRbevzEtW8+XCLbZ2UvsMku13Wkz6jhVULG0F1rkqD4VWRzmp1RxB52c
-	 sN0zUTywCxjFod7/5y+BtVqU/XaEAU+laeI31SHyyULvri+fVFs1N0SnzE/9akGYMnLUD
-	 IQJwJLRM3NGjr7UkLH/FAcrPwPh8+LNIwm/pBHXK05yp9Lk4PLbJMrfjXyCmTTup49wyJ
-	 LkdMjTdk3FQKaPY61MhQ5CJwpY/WI0mLXNJuhQkZcD6jDHhO580mifgN2MLRy1dTxxg==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=ZTtyoaLkyuHXMWMMxSY62/x7jsmNShwEP1IgjD0hkck=;
+	b=tyd6oBo9UEEslinFN0Q5RCW6lMnqq+agMUvrF2RzIB4X2e7JYrpFYBzQNouc01jUC0AQ
+	 KZ5x5atRzOnZO9SnsTsrkZ2WnZ+zZQPdqz/DlzJU26bj8uVdskbW0NeliPiP32pTB41vE
+	 fGkhPQhJFPmZHdptIvauMfRm2scgj5WuKr5kurOHJV27i5+Dpjs3lNXpoZQiAn1JQIi+g
+	 4iSFNCU8SAr7zbMkj4MLpCcz6mY3jp/PG0/QctIiI9WWsNxENFLByhQqV421ZUSIXxD6Y
+	 qXCa8jckFujI2iULCVKmtxJp59/OUij6OIcVnOzo9Mdr6FyNDTttOY9RRTbViLkZZIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvKZOZ00;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuM1AYTh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E61C606A31D;
-	Wed,  9 Dec 2026 07:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297BA606A31D;
+	Wed,  9 Dec 2026 07:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HvKZOZ00
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9695B1F0092B;
-	Wed,  9 Dec 2026 07:22:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuM1AYTh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2058A1F00A06;
+	Wed,  9 Dec 2026 07:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800956;
-	bh=mf16HQiUudMmdNgeZmlr9ty1Uw0rImjVXSlGmPK4n0M=;
+	s=k20260515; t=1796800967;
+	bh=ZTtyoaLkyuHXMWMMxSY62/x7jsmNShwEP1IgjD0hkck=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HvKZOZ00LQKKhKwWRYMIHlfBdsXhU+c5b/la8m5b1SD1WR52F+urZ2X5IiTWUCxYJ
-	 p8QTzQSf+WA+v0ts5rIHkv6PgoA10plWjQ5+cqiHqjifXX5cA0RqBil3qPjwa4EfvD
-	 +QMyJhAqKD2Iorj8uRJKYSXa6HjioxfWXxO8NeqgwgqqXtm/5+pVBTGMn7q+V63tLk
-	 lly4gWxN5+VxRWV6V1Mr56hXGWhCbL3JrmSe+EiIFSjtSxxiMKL7gQoYOZoCJvq4X1
-	 i4Y1fmv30uq/p+9z5fWZtfYEFbceGPw8RQJCepTi3NH6iiKmYPl7TXSCXoINCaNtyk
-	 rfbVudSqYgnvw==
-Date: Wed, 9 Dec 2026 07:22:33 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Ulf Hansson <ulfh@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Icenowy Zheng <uwu@icenowy.me>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev
-Subject: Re: [PATCH] pmdomain: core: connect consumer with supplier via
- device link
-Message-ID: <20261209072233-GKC92780@kernel.org>
-References: <20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org>
- <CAPx+jO9+5r-1Qes+euXM+vJY8MhT0dMhw-vYj=Z59KONjj0f2Q@mail.gmail.com>
- <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
+	b=HuM1AYThOlfUZPtPE32QUlhwdEx4mgm079AqObINfWVh87+qesY6VmSTybWvmpJ1P
+	 i6AB6AgXWLgXRRPGyDW1wkeM/8ahTbaX1A6jpsTl5ZNgE65oTnYDc7C2fHB1wOpg8d
+	 7ZuJ4+pa5tEIZLTeCbsgQKawIommcVZzD1bGD6s2ZnREBsVueMbCUemRn4d2RtmDAo
+	 Rppcs+w713kdu/Iz/Mmmx2s8Ie8dXyGcrlfDfv6bjzObft7dLLuUS8dqSj0haDMEHi
+	 Xa4cvh0n8K7pZTvvSlFxhFK5co2bZfByG0qqvJwoDcmWEfNfZdV3XW75kHaZtOaURA
+	 TEghQvaHStSUA==
+Date: Tue, 8 Dec 2026 23:22:45 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Tabby <nyanpasu256@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf
+ report/script`?
+Message-ID: <axkBxY4hKwrm6-TQ@google.com>
+References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
+ <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
+ <axPJa1vWTn0MDFPd@google.com>
+ <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,40 +64,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <DNBPPXJ9EX1J.KI844SAGT596@linux.spacemit.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
 
-Hi Troy,
+On Sun, Dec 06, 2026 at 02:41:48PM -0800, Tabby wrote:
+> Not directly related, but `perf record --off-cpu -g` followed by `perf
+> script` outputs indirect samples at time 2^64. These resolve *all*
+> stack frames as [unknown] ([unknown]) (missing both symbol and
+> object), including the same address as `55b121bb0075 _start+0x25
+> (/usr/bin/htop)` which is resolved normally in all `cpu/cycles/P` and
+> direct offcpu-time samples. I wonder if `perf script` won't resolve
+> symbols at a timestamp the object has already been unloaded from
+> memory.
 
-On 05:51 Fri 04 Dec     , Troy Mitchell wrote:
-> Hi Ulf,
+Oh, thanks for the report.  Right, the off-CPU samples are generated at
+the end of session and have timestamp of -1.
+
 > 
-> On Wed, 2 Dec 2026 17:09:44 +0100, Ulf Hansson wrote:
-> > > +       device_link_add(dev, &pd->dev, DL_FLAG_AUTOREMOVE_CONSUMER);
+> On Sat, Dec 5, 2026 at 12:21 AM Namhyung Kim <namhyung@kernel.org> wrote:
+> > IIUC you used frame-pointer based callchains then debug info won't help
+> > the unwinding itself (it's already done in the kernel) but perf may add
+> > inlined functions in the middle using the debug info.
 > >
-> > To properly track the consumer, we need to use base_dev instead of
-> > dev, as dev may be the virtual device that is created when attaching
-> > by genpd_dev_pm_attach_by_id().
+> > I don't know what samply does but I guess it reads samples from the data
+> > file.  Then it's strange it sees different call stacks.
 > 
-> base_dev makes sense, but the consumer is then unbound from
-> device_del(&pd->dev) in of_genpd_del_provider(), under gpd_list_lock.
-> A consumer that is itself a genpd provider takes that lock again in its
-> remove, e.g. imx8m_blk_ctrl_remove() (disp_blk_ctrl consumes
-> pgc_dispmix on imx8mm), so unbinding imx-pgc deadlocks.
+> I could look into Samply and perf report/script's stack resolution
+> using a LLM (don't have the energy to do it by hand). Would you be
+> able to make use of any findings (to justify the resources spent)?
+
+I'm just curious why frame-based callchains which are already in the
+samples are different when you use Samply.  The inlined entries are
+added by perf report/script using binary's DWARF data.  But other
+entries should be identical.
+
+Can you run perf script with --no-inline option?
+
+Thanks,
+Namhyung
+
 > 
-The problem here: imx-pgc creates another device link between its parent.
-But I've not checked further about this deadlock, as I can not test for
-imx-pgc platform. But even it's true, that I believe it should be solved
-in device link core framework..
-
-Speak for K3 platform, we should not encounter this deadlock issue,
-because the pmdomain act as provider only.
-
-> The return value of device_link_add() is also ignored.
+> > >
+> > > Kernel: 7.3.5-arch1-1 (64-bit)
+> >
+> > Can you please share your perf version as well?  Is it the same when you
+> > run the latest version (in perf-tools-next)?
 > 
-I checked comments from drivers/core/base.c, if flag DL_FLAG_AUTOREMOVE_CONSUMER
-is used, the core will handle removal of link automatically, so the
-return value is only checked to indicate if the link is created or not,
- which is not that useful in my opinion.
-
--- 
-Yixun Lan (dlan)
+> I'm currently running `perf version 7.3.7-1` after a system update,
+> but I booted with kernel 7.3.5-1 and don't know what userspace I
+> performed testing on..
+> 
+> I haven't really worked on perf-tools-next before. Looking at
+> https://perfwiki.github.io/main/development/, cloning
+> https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git,
+> it seems the HEAD branch is master which is 6 months old. I'll be
+> checking out perf-tools-next instead.
+> 
+> After installing `perf-tools-next` userspace on commit
+> 0c5b14dd4501568d92fe5b61402f2f4b7089f35c (on top of kernel
+> v7.3.7-arch1) and rebooting, I get somewhat different results:
+> 
+> - _start >__libc_start_main > call_init (inlined) >
+> __libc_start_call_main (well this is one more function resolved than
+> before)
+> 
+> -> CommandLine_run > Platform_done (inlined) > LibSensors_cleanup
+> (inlined): The inlined stack frames do not exist in the source code
+> text.
+> 
+> -> ScreenManager_run > wgetch > [unknown] > __poll > syscall_cancel >
+> internal_syscall_cancel: The same unresolved stack frames.
