@@ -1,73 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845513;
-	b=lTb0dzdtpK/obXirHKNZmdUd2Me8KuvX5RL2yo0uW7KM5D4B5r+AJf0uBuamk4063NAJ
-	 IRcwLMeYy3IATOSZ0cpUyrSrCfqSjDxSvzw5Io9UShEi5t/PCQkrqsmHjbieOtKlf039g
-	 4ZlNBF6Dg9EItmrh8l4ZjAVpr3IhmAcCXX9e+sm6JDPcmFzgIiVBcPkQCTwWNuVnOylUc
-	 vPE+Ke9IeQa6hstGPPCZTfWzircAWhAFZvreHYYCySuy112KhxvgxyMZSaFLbPpqYYFRg
-	 NECg5q2FLnmJ0fr0Eddj8dXTp8320XS1LR6pUbo/NdQhPIF7UkSqDz+DWUiU3EDItMA==
+	t=1796845589;
+	b=genWM58f/RtHNrCFxYhnpOCbQyqPJlBfX2LVIl3XIWGJJklhYmvTpP78gbu0WW7bwEo5
+	 osero05vvf53yvG0Nn6MJHYOPP89+pNVATwx+jjYCPy9OWYjqDQAHmAvQukXs9UYo4anR
+	 FxXldUpY7wxCEpWwG2ZYitJEM5MAFZXFh4mHeNvH9omYRiv78jnxgYjRoY9o3KNwVPKbX
+	 CPRt2rI3JO4+/6e6dMLFCNss/NSmIrgNfK/gzOXDdD7kqx8fnVHgl/COg2WOcwebembSD
+	 4z7hrQVtbFqJxnoPXLqfxloy6HJGYxMFJ2h8pR3SGp6WlXKZhKndRDsZgLlykzQxLYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845513;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845589;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=NJllhW9pbKEQx9gA172/xA3ZDMipwNMh2n5hxvK3YvE=;
-	b=g/qgeyHGa4b5AH8YAP1bDDhsBmD0Lof3zHHQv65wUeBw15/Kj7M21+96hTfMQVokY39Q
-	 nEJwXBgrkQPld80AS/vJhdGuLK87HrK7BogSzKqNOrEjS2IhqNrY7LL488oViieLvgGOz
-	 /Pw0kSpwvKSc9HjkstKwBz1bfB1inypCTsGmBUsY5TnzTk/NkC31qAiY2y0ztnf6Uvh6p
-	 nsa5DsIsR5VTRV8kKwJepNhlZ7Iem/bLbAebTsPSiTGl/PKHmQ3hVlhIGK4N4b3uxsTCt
-	 QGV4wUA27C+3J86IKuy8k3c6VxjnQVsnioLY0YvNBT3JFpNVNNAXWFqxP45Gk8hN9Dw==
+	bh=1RN8bKIrZ3RpNFwkRXwnBuBFV1b6u2uEOrmIY4RzpG4=;
+	b=OBwTNNbE1KMhyB7f5Xt1eXS1O9ToLxweWo6h24jL4bjR0TY3JrfIGbx6e0+3NHmM7+mT
+	 Zfn4NaYNTLtT8+LzDDeVQ3J9bUKN6/k0yZ7edtHS2r6jdDp5wBckj/gfTHTx841SWKLeN
+	 zNVlN9mVotIlKxdlg+q32xWggQlRnjKLtSAr8Py8YwbJCH20JTrh4QOtqRP6oLInIFEJD
+	 F5nvxKKDH5IvaN3cHDFrUu5Iz1c2aSUs6CKKYiYWyd4oOjP2zpsoe4Jtl9a8C8d4dRKLz
+	 jHYoC3loD1XO6QAJJXa0pOO31nscAZYspO1C5Ox69rZ4r8h0YEX2mC/2h7Bvs33Y7Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUZWY9A7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UOI8VDjT;
+	arc=none smtp.remote-ip=109.224.244.26
+Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A35C606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:45:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F556606A31D;
+	Wed,  9 Dec 2026 19:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F556606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AUZWY9A7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3267C1F00A06;
-	Wed,  9 Dec 2026 19:45:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845513;
-	bh=NJllhW9pbKEQx9gA172/xA3ZDMipwNMh2n5hxvK3YvE=;
-	h=Date:From:To:Cc:Subject;
-	b=AUZWY9A7pTA7XUY+jRQnUF7hi3fo1kxdPUYoJ5Al9afcsXcDfa0lNq6EHxs//gcdO
-	 2Ol0DGBG6Ap81iwXm1Gi4/4I0F9VnorAPg0J9+bgRdnsc29WW511O0TdY8cQJddX/1
-	 JzJcsDyTyxmZsqWX8HLSYCVg3+My/qHQh+Jy5B1inhHIi+pyUvoA9kcE6O2xK3SOkH
-	 gbL2sMuUyD6yicRnszZOQEU8AFhMgUbD1JG0hUPX0U6OVBBL2Sln9Po8rUomhZdC8l
-	 u7zFnJTkdQby4TBZby7x1Sw/u5lGYxffrLMxI+T6yCNgHhjCOGCkjihPEht+hnR1qK
-	 WuyLCfIe6dZDA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id BFBFE780043;
-	Wed,  9 Dec 2026 14:45:12 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 14:45:12 -0500
-X-ME-Sender: <xms:yK8ZawUFoPTm1IfOT7DesYyVjFi4TAD8v8pEI6CrttrakWKyCuij2Q>
-    <xme:yK8Za_Z0z75IkTnkEoIFQU3vqDMyvUeDZHyxXgxbimruiNTU2jTvLXaxGDI7CZmUD
-    GJUsZpRLIGZQneWYjAWnMKuge_55l1BbzjU_2IVXLpiRvFzjA6yl1g6>
-X-ME-Proxy-Cause: dmFkZTFH/bTvFIlpLEQNKSEzLmbPqKlioMnJneohfw1vX3h4d63OYkuS5BJYE8vNPC/Eb+
-    hcQTDK/T5m/uQ7776edRJ/507phCtmHEeNxJBLkVsUTCiiAYKoV0VQ/ydxdVLQUks/9zYc
-    y/W5TP73IvhoSW1tVnCSw9qNgNuY9ndfHAYJOW841ggWX/H9GN2OrUrshOjeX9k+RU2To8
-    cIg2kQAx2vdqYYz+DDLgWDzDiA3z4RpbFYw+xIIJytAqBFLxdJzvoEIZuFGsnmnv29w/tG
-    HRkpUh9IJqFUNs3rVyG/akuhKuSOabMqgW0K17Z0N2oCMVzIgTJKF0bnFMlpJ80sLNdKtJ
-    JizZZSZIfmeA9WrAzdGAwog2+kiCWtK2Ki6A2Qk7V15VXFIg5imb0Wqzz/e78uYBtpSQ4Q
-    uf90NsyhfD1A0ND6nXHN+LRI0Fs7X03RowAehL1iEI1q1yvHkjsJM30QHnnPlMaIOPTS4o
-    NN4T/7bK9ZBfti0rGqcqBgjDJKpR0e0RbHwMh0PinsFGIyYhccwotGfhoEtaw37OYn7Ggq
-    5ilzmTB4sdolaNmdlfhiUCJNrG5z6QMFEVPrC9JaSVuJzxE70o1agnAUwQrfPADnReV799
-    oRXLlzqoPTOK+OJgUhV6nJQYeXRlJ7hBcIq3PUrskX8s+/HPSDmp19WYGxQg
-X-ME-Proxy: <xmx:yK8Za701i_CLKly5G4zP-TXtIpI0tdwRshkolbz_UcY9AKruIJa_Hg>
-    <xmx:yK8Za9KwPh5N2j6EpRx_JjO_Bv5MuLhj-4dSuQuyNb3Nowd6b8uwWA>
-    <xmx:yK8Za2jNQ61yOvcwhFjIEWnXIm6desab7teYRKIIeCzAnfbMsjS22Q>
-    <xmx:yK8Za9BcTBXCSwtfS1tiZoEA5F7n3kV3GAQJHe0M5Wxo86XJKyKbNg>
-    <xmx:yK8Za47NZjDvZLgvRBiuAhY0I55JG11emvA18pNZjmz12A8JpGvI8rOj>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 67666F60088; Wed,  9 Dec 2026 14:45:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UOI8VDjT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796845577; x=1797104777;
+	bh=1RN8bKIrZ3RpNFwkRXwnBuBFV1b6u2uEOrmIY4RzpG4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=UOI8VDjTMqFtRZ1FfpUlAo2LX2j6fLTsXDgaXkLJ4J8npuuHrgDSun1vQLQidlfrT
+	 2GaLzEfQ0IUZNFZ3cglSNsbsU54XrzQ2BnXb21mn3lUNgS+dgIgaft/6R1MIbpHUAF
+	 QJR1C4Aa31DIQGcwDVQKY7nWtWCrsnXZZkHbdFufINyHA1THOl5J7X/g3SD7qP7SHz
+	 OFPj5nqKzN6Nu+nQ5mfxqoHCbH1n0E0Wx8sS8ebamtjHMPlitVdaJcXE8SzRMq7F3m
+	 zNAFI+7KkjCU/6b/c1Td69WSNkPkyczsLoG1CIBhr021Vb52zTVa+ACSEds8a2HVS5
+	 kTuj5BjD/edug==
+Date: Wed, 09 Dec 2026 19:46:11 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v7 04/17] ntfs: do not consume delalloc reservations when filling holes
+Message-ID: <179684556256.270457.3022257297714866613.b4-reply@b4>
+In-Reply-To: <d9e5e344-a073-4c1b-b73d-2f2aaecf4066@163.com>
+References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me> <20261208-b4-ntfs-delalloc-fixes-v7-4-10746df5a0fa@proton.me> <d9e5e344-a073-4c1b-b73d-2f2aaecf4066@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: a68c13823b18008ff7ec7fcdc103779974d800cb
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,80 +64,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A4xjOfWCrvER
-Date: Wed, 09 Dec 2026 14:44:52 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Vlastimil Babka" <vbabka@kernel.org>, "Harry Yoo" <harry@kernel.org>
-Cc: hao.li@linux.dev, cl@gentwo.org, rientjes@google.com,
- roman.gushchin@linux.dev, david@kernel.org, akpm@linux-foundation.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Message-Id: <20261209050705.18210-1-mason@kernel.org>
-Subject: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for __GFP_NOFAIL
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
-another task frees memory, instead of using the reserves.
+Hi Baolin,
 
-A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
-short. Then the fallback can use the reserves. But the page allocator
-keeps retrying small allocations even without __GFP_NOFAIL. So the
-refill doesn't fail, and the fallback isn't reached.
+Thanks, you are right. The race was there before this series. With
+8 processes, half writing and half calling fallocate(), on a volume with
+32 free clusters, they got 33 clusters within 25 rounds, and fsync()
+of one file then failed with ENOSPC.
 
-alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
-For an OOM victim, it can even fail, because the page allocator stops
-retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
-NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
-that, and frees VMAs that are still in the maple tree.
+I did not take lcnbmp_lock for the reservation, because fsync() holds
+it while it writes $Bitmap, and buffered writes into holes would wait
+for that. Instead, a new spinlock covers every change of free_clusters
+and dirty_clusters, and ntfs_reserve_clusters() checks and reserves
+under it, before the runlist changes. Allocations outside delayed
+allocation, in ntfs_cluster_alloc() and in the mft bitmap extension,
+reserve their clusters the same way. The delalloc check
+in ntfs_cluster_alloc() now reads free_clusters after taking
+lcnbmp_lock, which every allocation holds.
 
-The fix used here is to let the refill fail early with __GFP_NORETRY,
-and to keep __GFP_NOFAIL where there is no fallback.
+This will be patch 18 of v8, with your Reported-by.
 
-Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
-Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
-Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
-Signed-off-by: Chris Mason <mason@kernel.org>
----
-This is an AI generated fix, on top of slab/for-next.
+Thanks,
+Ernest
 
- mm/slub.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/mm/slub.c b/mm/slub.c
-index c0068a7e47398..e68057b6a9d8a 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -2911,7 +2911,8 @@ static inline struct slab_sheaf *alloc_empty_sheaf(struct kmem_cache *s,
- 	if (alloc_flags & SLAB_ALLOC_NO_RECURSE)
- 		return NULL;
- 
--	gfp &= ~OBJCGS_CLEAR_MASK;
-+	/* Keep __GFP_NOFAIL: kmem_cache_prefill_sheaf() has no fallback */
-+	gfp &= ~OBJCGS_CLEAR_MASK | __GFP_NOFAIL;
- 
- 	return __alloc_empty_sheaf(s, gfp, alloc_flags, s->sheaf_capacity);
- }
-@@ -4849,7 +4850,12 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
- 	/*
- 	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
- 	 * succeed, nor to warn on failure. Leave that to the fallback.
-+	 *
-+	 * Dropping __GFP_NOFAIL isn't enough to get there: without
-+	 * __GFP_NORETRY, the page allocator keeps retrying small allocations.
- 	 */
-+	if (gfp & __GFP_NOFAIL)
-+		gfp |= __GFP_NORETRY;
- 	gfp &= ~__GFP_NOFAIL;
- 	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
- 
-@@ -5247,7 +5253,7 @@ static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
- 	if (gfp_pfmemalloc_allowed(gfp) || gfp & __GFP_NOFAIL) {
- 		memalloc_allowed = true;
- 		gfp_nomemalloc &= ~__GFP_NOFAIL;
--		gfp_nomemalloc |= __GFP_NOWARN;
-+		gfp_nomemalloc |= __GFP_NORETRY | __GFP_NOWARN;
- 	}
- 
- 	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
-
-base-commit: 57b34986b6968a1c8b76361e83f4586dbe586b18
