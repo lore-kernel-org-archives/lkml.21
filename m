@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824533;
-	b=kW9MVu77+jTJwN0XBbf6wax/+wwGhnqB7DZ4xdegIX75Em3ZMM+WpxVvYwyzC1eTaVoc
-	 xOQy7wPFg+cstAY7SvyW8KDJF3+ROfcYjtYsSDsoB1byo3PrVlMDh5lzMhNaNt92z9zE/
-	 eYyI4FXLS0vx8JDbqmaf8fhwkXI0SVsj4IRkKwM6dI2faTl7CaHSmwTz+Vh3sXBx/OOr4
-	 m1BE29QYJ7dTRP3/3GbxPc37Td4An3+4kiel7cBcG56MBaqt9DqC+g1hViEvrmGjGPliT
-	 ZURcWpPGkuQ62j3XWLDBZETw9nqh0wjmXHrGY83zJBUshlmeC54b/aopvgp122zcQfw==
+	t=1796824539;
+	b=sdp8OPdzhhK66MEmetS4Mmy+xACcQtc95ACoAqdpvu23IpzI9/qgYx3Aeud0+in4mQF0
+	 PezJNm/RnbwJ9FgXk51/j7A88myHIbtheaVD5VkOPCmSLCzcD+Ee258O6bl+3QBQkhOxe
+	 7QfOFTx64FXMDA1InN3vzqj2uLBHx2cGzkPEiVZHXxcaAeDtrIN/yXoMV3xjLC14vezjg
+	 FCYnStBrNNt77AC4qKajNIQEUuK2UPd6lNcpDeAFfkqx1UIlWa32F3WvONvu7zMmB+nqJ
+	 nQJg03EDbhTO/Ta17BmFGcgIAJ19VtFJakaX0tTD3IkyiD4nX69phqVgJzCIBm9A6PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824539;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=+g10Q4XiepzZINZpMMu8FAQCeUj+Y0A5fM8VnN+jhGE=;
-	b=Jr9K71RW87FNwlVAcmG07Zcc8aQSBCQmuRw2j57oiCHXKOQupRAnjYYr3/5QBcKk8vNj
-	 v8NUmfaCqSDQW8ZeKg2jxBxrCRzlcwgDuW/GqCg7ZmpI9IYRyqRsB6n/1yIvnSz5WqNDb
-	 ogxDicGlAQLf19o7P/vBpf2PgR59jTIbmV7KXChly4wT/gRJScO2uckhconG2MbPsgwk4
-	 748BmTN2Re3KYjnQj471KvxwSz+cHcYk8cFSbpnJYFk1zPw6sEb8FXdN/CtFMmmkcTXfx
-	 hnzgqFihbxwxobRJgb+yypinh6Mpd0vjpV6CnrELShvn5eJ7BWF9cp1dhr3irwwxf7Q==
+	bh=Jiw4t/ux5tdRqhcUBEnjagvS48uNFt0bFydXQ15mwps=;
+	b=sAzTBbHPwvCCswEdrPv88Y6i/YRlhVEef0ERaamkUnlOJLZMSxfK66+KLLbgzE6v3AXD
+	 NT48znLJhm9I3xxYggSrg/SQQfoi6rxQzAMMeq1XKp3AElmNgYQ1IIUcMVEseYklO5opI
+	 Gmu5pxNWb2HKuvjauPbv8rL3oJUjPWBVw0qAOBpvxBXLj6QnkijbHA5OQsGlvJDVAOHL8
+	 N4Xl0Udfb4rff907X0sUhZqDYn2PHeLf2CNSBuNHfsZ4e93f37GDtU4lFGDHKJGaT0yKy
+	 dCqw07faA/fabBUCc8MZgDTJRb4F8s84IWrfvc8JuTOHB48uknST5iA6ReZH5RJN5zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wVpD3hXO;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TpU3lIXU;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0FB606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:55:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE0FB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EE2606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55EE2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wVpD3hXO
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TpU3lIXU
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 3FEA84E4192C;
-	Wed,  9 Dec 2026 13:55:31 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id ECCDCC08CA2;
+	Wed,  9 Dec 2026 13:55:51 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 13C91601DE;
-	Wed,  9 Dec 2026 13:55:31 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 263EF11ED1832;
-	Wed, 09 Dec 2026 14:55:23 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D53EB601DE;
+	Wed,  9 Dec 2026 13:55:37 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4F0B311ED185E;
+	Wed, 09 Dec 2026 14:55:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796824526; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796824532; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=+g10Q4XiepzZINZpMMu8FAQCeUj+Y0A5fM8VnN+jhGE=;
-	b=wVpD3hXOcjUhOYe0Cvg1bnEJe/CEZzZckSr4IfuRCqOK5nPAe6FD9ckLFs0ZwSaEqDTs1f
-	jUIwXdDMs+O2AwzjkqgznUcr7KU2rsRGna81E2aFmUSniR4AUBun+3DbxpFn3VQPvEnlRa
-	utmgCb3gY+C1i49YnQrvSsgKexnmTG1qv8nMJaQ8QfGamvsMLXs2bW75Zhzb2Mli6PZjk8
-	BhCNT/Qz1G+DkTt6jyCFvOyhteu2GBgJdKaJNFJO1bnI/mP4UaPHANfg1iW+Tx+5pwvMOp
-	mEx3VhDe5IkpIUiBs3sinqrKf0NN4Nig8d0+948ocDCH7ER1bDWIJMmmV6I+Xg==
+	bh=Jiw4t/ux5tdRqhcUBEnjagvS48uNFt0bFydXQ15mwps=;
+	b=TpU3lIXUaSqPWFvMiordLM5svleJ7M38+EBrxXBU1VcmnsUx7mg7Ab1UlmQSq4erzEoO4j
+	IR/Cer0bL8c8K91uIyMMlKCZ6QkxnAbaei5w7810quxEI+GK9TZfViOalqGQcWdvrNSngX
+	eJZYkhYtBV7n82OAu1yq/eOukZg7P23F/TQqLuT4t4r9UxsBAdeJAoJ6LKGWtA60AUjaEK
+	AJCbmWZ0vIX+vOW97fLHJDJYz63WRr1BeA4Jlf2drU5yRI7AvrMgMb0zTrlK9Lx1xdlEGZ
+	5AcanON7EUl7eac/Q9iPberPjguphAuzubq1qq3jIknJyz/MBvJ1HumgUiGB3A==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Wed, 09 Dec 2026 14:55:09 +0100
-Subject: [PATCH v3 1/5] dt-bindings: nuvoton: Add NuMaker compatible
+Date: Wed, 09 Dec 2026 14:55:10 +0100
+Subject: [PATCH v3 2/5] arm64: dts: nuvoton: Add QSPI0 node
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-1-ea3af72cf809@bootlin.com>
+Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-2-ea3af72cf809@bootlin.com>
 References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 In-Reply-To: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
@@ -79,37 +79,40 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
  openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Conor Dooley <conor.dooley@microchip.com>
+ Miquel Raynal <miquel.raynal@bootlin.com>
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-The NuMaker board is a carrier board on which the MA35D1 SoM may be
-connected. It has a lot of available peripherals.
+Describe the quad-SPI controller available on Nuvoton MA35D1. Bindings
+for it have already been contributed.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml b/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
-index fb190db61525..972f71a7449c 100644
---- a/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
-+++ b/Documentation/devicetree/bindings/arm/nuvoton/nuvoton,ma35d1.yaml
-@@ -18,7 +18,11 @@ properties:
-     const: '/'
-   compatible:
-     oneOf:
--
-+      - description: NuMaker carrier board with an MA35D1 SoM
-+        items:
-+          - const: nuvoton,ma35d1-numaker
-+          - const: nuvoton,ma35d1-som
-+          - const: nuvoton,ma35d1
-       - description: MA35D1 based boards
-         items:
-           - enum:
+diff --git a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+index 7228ad4735b5..9eec44128d28 100644
+--- a/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
++++ b/arch/arm64/boot/dts/nuvoton/ma35d1.dtsi
+@@ -431,5 +431,16 @@ mdio1: mdio {
+ 				#size-cells = <0>;
+ 			};
+ 		};
++
++		qspi0: spi@40680000 {
++			compatible = "nuvoton,ma35d1-qspi";
++			reg = <0x0 0x40680000 0x0 0x100>;
++			interrupts = <GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH>;
++			clocks = <&clk QSPI0_GATE>;
++			resets = <&sys MA35D1_RESET_QSPI0>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			status = "disabled";
++		};
+ 	};
+ };
 
 -- 
 2.56.0
