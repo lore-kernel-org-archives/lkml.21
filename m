@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852324;
-	b=M5atlmrlK6MZ/O1HykEr9FW9mxcGAhgtLldSO4DoveGYzPCH87NFBHT2/TMZHisTxwbA
-	 qJ146iFvh7wxX0idFdQoYzPQ9eO2FznLOGIy8qBewQlhxjIa6mSLATuUe9KjNenkulzyb
-	 qGybf3ZQU9hBJSlUZ3Bo6PTuHMkX99Io5G0MEsO9yeySNhOr8QXjhMTXt7WQ3rmNKdvxF
-	 khz8VIePA/XBexHl8ZD4In0OIS42cR2VXzfcvpwBoLn0hc2XQN5zHil4i4NmJZVEJrm32
-	 WwaW1B74YW/wZCj5piFw0jKMNY0EBXAeJ0hONRDBbfW8Vd0Nvg/Pf/SsU/qNlgvwrCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852324;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=U7M8nykuyBYRrHTOMSRKlPYaH4NJEGTF45/NKYEpvZg=;
-	b=U7cYW01IiiadKyHujBPIg9/tAr02mgv56kYJTfCBpRYVF2yqJXnPnsjOCJYBJsloq4Ur
-	 A1eSxl/yoUMTgG7hUd5qq1NOceuDDthhCvZHPC95EjlYboTkIf7OyHQWf6pstxYYwdzQQ
-	 k09Xm8lpHfsnA6J5xquOY09L5AZfcBuxvo1senaP63o/00DbUJ0ecpcwAafg4B3bUZOPH
-	 p0JrnyS3mhNc2lu47BEwZIt1+pSfB/jaw2P9rcsljxaZ36OtARZFEkaSUOetMzZYyllGK
-	 SlZWoFHBa5BXkV5teKjn4jAR8pX47/5Oq+jyAjHyz2at5YBNBdUgpYFSpaBgTpU5v7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9yOKj8H;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.168
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796852369;
+	b=ifd5scNrOjYkYtd90s8n6IGmFlRDA/b4kV3J36GdaTMgJHTGhPkAwQOaJ6aKEjbj2Mal
+	 hJFo8QqOcW20IsQTfBLU1p3Jylk8TCIxC6BsONqwSfZHcZkbuTn4oYW7gtDxTdaR2ZY6J
+	 s8ny1DSwwUQXaAO8qwt6iKjTVxSZ6+goSvsJTv5UeyvHF3RqzlBaf2d69xoAkF5BDuMcm
+	 VXH05BzULKV1Q0CroAV1AQlPu35KIlyf5m6rkt0K40ifJlOew8+uXZvVNxE2cEU7uyqqy
+	 WWo2Qnos4R979rJVADxNVVY0H8myVgRGSI31rn1m6Be8IR1EBiPDuIG59ZuBTyQej8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852369;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:From:To:Cc:Message-ID:
+	 References:X-SimpleLogin-Type:X-SimpleLogin-EmailLog-ID:
+	 X-SimpleLogin-Want-Signing;
+	bh=br8QxVcrpDH3XPMCKcEpYuLYbYMEe7Jv6IN1MsI/IkE=;
+	b=FDJ9s9Bs69wInQK+lMF7iR8ZWE8angy7PB9ZEqTycRbAej0ezwwILMY6HOmlOjyXicAN
+	 HwREIuRAeh31SYFtQ+unpVsD7iIb4+3Kyq3cBMEIGtYNagGq3haCP2MSiSC+IPwheJaq/
+	 PWKe7Xx2PBNvmOXdoBHAGZedauqjxSGSWTUFMsD6LB4nN26ZicKjicQPt0uzgVCIzZamQ
+	 NGM0pYE+ZVeK16REWDHNpKLAgUw+4GABWyhquoHdeinuxaYfynU16ygApKkogrqoqQDlc
+	 SH9IuIgfmT5CmBXq8Qv7GzsozJnis/gjoGJZ9hZ07bmQLmkmrdE1CqXHMYHyqoD1jqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=8alias.com;
+	spf=pass smtp.mailfrom=8alias.com;
+	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b="BHL2n/vA";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.168
+Received: from mail-200168.simplelogin.co (mail-200168.simplelogin.co [176.119.200.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29BD5606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:38:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29BD5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963E2606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:39:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 963E2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9yOKj8H
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a8eed31158so102524f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:38:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796852322; x=1797457122; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U7M8nykuyBYRrHTOMSRKlPYaH4NJEGTF45/NKYEpvZg=;
-        b=u9yOKj8H0lORn+RG7PHTARAMtnQrL+rVykVWmMGbLq3JqULsNJFuB2is0FiONZUslL
-         f56xpxisGkI531Gc7hpKh05yvlBMbk9IcdrdTzFdhlYoBSNJjSsO8lhChlcRrlQEe01c
-         LZ11VHFzrwoEpbA8SPbM8WX1QkS2jM80WE3SZRS+IPrsD9388rkPKi9z2R1rabaFMSti
-         zj7/3ubE1dGDX5Pvy/KonN02Lw8mbifQoYF8jvk5qnzeV/E/w7juyY3ldD4zh6ImOGa7
-         pzsem6WBylfn4A0eCKiwJ/OKjIbJrqR13gj+fb4x+V/QQ1jdvFkJ6blF9dlKRclTAYsD
-         I90w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796852322; x=1797457122;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=U7M8nykuyBYRrHTOMSRKlPYaH4NJEGTF45/NKYEpvZg=;
-        b=uVTK1qFL7nGud0vJViJQP3WIicYk7yI6alhuT1dFUJUuynJA263AhLOQYu9EEZJ14U
-         YmHtGyS/nz6GJmUmZJhVg1BdLDzT5ZDIiMpQHohXqLPuivkv7Y/0yb6+sLtJEHOGT3a3
-         /OR1kvGAh0Ntr1gCdVgYAn/zl3XuXiZOKvof/LP8L589Y60lhSUidGlmjAhYh4fkzRKC
-         hhzPNk4R1JqPL0YIwYpoIcqptxRdCtr2l0MjAoZgBjrCNXz2jA+rIIElcCNMwkJJaoRA
-         TWX8uzVMseLwIofZVe3VWQUAUKJv6KUxK2NGJYcf3vFnRh/UGKoPUbgGY6ek07QeDFhN
-         QLfw==
-X-Forwarded-Encrypted: i=1; AL+hErG6QJS/sxzerwTG/tZ5x0UwNd0eyEDyoGUMSeFUA3CovwOiB0cZUFaUHSy8BJ2KoZYY66V+6fdhGn5BwkU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XWLs8PYAEX1hz/MdgjABTUdadyFCfj/lEh0hv58RSuFQOrNKL
-	WiZPYZzpA3xrOVdslRiMDFSBOhqCiriLUwZYEvw+3RJDcESfy70z6/+k
-X-Gm-Gg: AZFdTZee5YKPmlfLcrf5O07TAvjn1Isr5e8X2kB14Zxm6WfNHarQClxg/VV9xfeNs5+
-	E7kG6SGp/0qxJkR5IqUYHvJjtcVxTTjcdqJIs26Le2DlkGWa/KAhVl8TZoALrU0DIEfzW7g/4L/
-	Re1yt1Q6numY/B8wNqlDQQsfVwUhNFYZ/9Fmpi3dbkyP84q5c3r1drD9AAOamkdxMxYyPyjXj0m
-	ojhk03i7SILWbtZOAYdqQBoiDg/ysoPyW/g4KwyQMfrK75VPsndQE/OUJb8fuzyo5/IanIM+MyH
-	+GDG6npJYrAC3xxFSKfnbndGSH8/mKZmmgicUzskK2bkNiCdQg6dvK6FROOz8pMMVFUxcom3VFK
-	imT/hRFB4WnmG8ZblhC8dRn/ND5T7pJgj3PHEjnYhd8tRQs86Y7Pltj/pON0bp63mQWZnzPgzTp
-	Juxp39HXVM4SKPfild1P8HKVVwNRlv1JGuvaH1hl1zpQSuRv4WO6Jw5qnK/2ObUG470KbZpuEOG
-	FSCXZi8CLKzieKTaB933OOFMrPuhqiL7dLAhPJvUzS4D2s41x/8uZbuswVOp+f0ciZgyiyZVlMj
-	wYHyX/BVH1RvcE+nzTyU+P18qz3Hzf2SBg9ac1db5dPuXGyCgBaKghNasbLIdyXZFRALglp8AX5
-	RHqk=
-X-Received: by 2002:a05:600c:870b:b0:4bb:6c01:de9c with SMTP id 5b1f17b1804b1-4bc11eec37dmr40781685e9.2.1796852322527;
-        Wed, 09 Dec 2026 13:38:42 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:68f2:6f42:948e:cabc])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a036d0asm15383665e9.15.2026.12.09.13.38.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 13:38:42 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: netdev@vger.kernel.org
-Cc: David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev,
-	Jakub Kicinski <kuba@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] nfc: nfcmrvl: test NCI_RUNNING in priv->flags
-Date: Thu, 10 Dec 2026 00:38:40 +0300
-Message-ID: <20261209213840.37140-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=BHL2n/vA
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796852360;
+	cv=none; b=kdLYNNOWux73k3NbrBH1Y6NOavojgxUXMaD1XihHOGwn/vz6OG5SE+JKOEhFt8v781RbuC4WmdiNXB09unmxIePsbOJjv1XThvm1vvWDRg72Rke5D3+CK4aaYLFJQnUODDV6yqL9YDnw1tgRUCp8GteLGUYUXPqhkIr48f+TNkcvc4/F3QukUMc93IAvM4bG2KZ+tycPI+4uNIWyYGtP/mv+smICAXlAXqoU2d5k6N+p/yHGSmMUAAbOjBAOjayFZPY01W4+harXpHN3mQtsMfGDAKwGgJeCotRNVRWNTWpn+s6zz2ZAY/tWNvTZ1fumDqytZOsmDmb/pix3vMxxiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1796852360; c=relaxed/simple;
+	bh=br8QxVcrpDH3XPMCKcEpYuLYbYMEe7Jv6IN1MsI/IkE=;
+	h=Date:Subject:In-Reply-To:From:To:Cc:References; b=tq4chz8zlFaS2l8HcG+ICfAmcyOZDvilCJFUNfO+C/QJRNT12CbFavid+yuup4mdmhQae5XYUq3TITYix+B5UlqDg59Aev08Qw2micsoFjBcXAXtxR7cnqWhiB/ClbTczWvGGQKQuJ0yb15fmlsnpRz+Qcr3Z2P5tp+pMlJ15jq2/jwtriUbFMcbmRFoyCoEpi422DuHTn8K9UoTUDfaVF7XUWFCUTHLw9c/EWXuChZiqBIeI5R8dlfpf8jB0gjErqv1SClfmmTOmw55s72a9lEJIYFmYYGJtJ+Z0B+sxx4n5ZveF3zQlSIzdUOHpwwc8aF8zQKbyjP8X9uG0fjvVw==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1796852360;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=br8QxVcrpDH3XPMCKcEpYuLYbYMEe7Jv6IN1MsI/IkE=;
+	b=BHL2n/vAXaZuwon/6/hRiKgH7+mO9HWiwFvCi8N6wfn8dQQYMYt79hKvrc8lWB6GVhXxg/
+	qM+3mOE0fASfasqJSfSw/TFS5O/if05vT11aTq03lDF9VW0JIn0doH00Pi6K4ExOLyOudQ
+	u+kIboCMPWY88BKw6jwrMqF6bmgZ0LQ=
+Date: Wed, 09 Dec 2026 21:39:14 +0000
+Subject: [PATCH RESEND 6.12.y 1/2] x86/ioremap: Sign-extend PAGE_MASK when
+ aligning the physical address
+In-Reply-To: <179685226611.7.829265824136840032.1847888462@8alias.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,61 +64,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,David Hildenbrand
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179685235968.7.2957432771086903781.1847891231@8alias.com>
+References: <179685226611.7.829265824136840032.1847888462@8alias.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1847891267
+X-SimpleLogin-Want-Signing: yes
 
-nfcmrvl_bulk_complete() and nfcmrvl_resume() test NFCMRVL_NCI_RUNNING
-in drv_data->flags. NFCMRVL_NCI_RUNNING is a priv->flags bit, set and
-cleared by nfcmrvl_nci_open() and nfcmrvl_nci_close(). In
-drv_data->flags, bit 1 is NFCMRVL_USB_BULK_RUNNING, so both checks
-really test whether the bulk URBs are running.
+From: Radek Marci=C5=88a <github.unusual340@8alias.com>
 
-The two bits differ when nfcmrvl_submit_bulk_urb() fails in
-nfcmrvl_resume(): BULK_RUNNING is cleared, but the NCI device stays
-open. On the next resume, the check jumps to done and skips
-nfcmrvl_play_deferred(), so TX URBs deferred during suspend stay on the
-anchor until the device is closed.
+[ Stable-only fix: mainline is not affected since v6.13, see below. ]
 
-Test the bit in drv_data->priv->flags, as btusb does with HCI_RUNNING
-in hdev->flags. nfcmrvl_bulk_complete() already dereferences
-drv_data->priv for received data, and probe sets drv_data->priv before
-usb_set_intfdata(), so nfcmrvl_resume() always sees it set.
+On x86-32 with PAE, resource_size_t is 64-bit but PAGE_MASK is an
+unsigned long, so in __ioremap_caller()
 
-Found by Sashiko while reviewing an earlier nfcmrvl patch. Compile
-tested only, with W=1 and sparse.
+=09phys_addr &=3D PAGE_MASK;
 
-Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+clears bits 32-63 and ioremap() of anything above 4 GiB maps the alias
+at the low 32 bits instead. The RAM check runs earlier on the original
+address, so the alias is mapped even when it is system RAM, and the
+caller's MMIO writes land there.
+
+Commit ffa71f33a820 ("x86, ioremap: Fix incorrect physical address
+handling in PAE mode") fixed this by masking with PHYSICAL_PAGE_MASK,
+which casts PAGE_MASK to signed long. Commit 4dbd6a3e90e0 ("x86/ioremap:
+Fix page aligned size calculation in __ioremap_caller()") reintroduced
+the plain PAGE_MASK to compute the size before the high bits are masked
+off. Cast it the same way here.
+
+Mainline lost the bug when commit efe8419ae78d ("vdso: Introduce
+vdso/page.h") and commit d4a65302dd84 ("vdso: Change PAGE_MASK to
+signed on all 32-bit architectures") made PAGE_MASK signed on 32-bit.
+Those rework PAGE_MASK for every architecture, so they are not
+backported.
+
+Fixes: 4dbd6a3e90e0 ("x86/ioremap: Fix page aligned size calculation in __i=
+oremap_caller()")
+Assisted-by: LLM
+Signed-off-by: Radek Marci=C5=88a <github.unusual340@8alias.com>
 ---
-This is independent of "nfc: nfcmrvl: free skb of deferred TX URBs" v2:
-https://lore.kernel.org/netdev/20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com/
-The two patches apply in either order.
+ arch/x86/mm/ioremap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- drivers/nfc/nfcmrvl/usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+diff --git a/arch/x86/mm/ioremap.c b/arch/x86/mm/ioremap.c
+index 8d29163568a7..14529884671e 100644
+--- a/arch/x86/mm/ioremap.c
++++ b/arch/x86/mm/ioremap.c
+@@ -223,7 +223,7 @@ __ioremap_caller(resource_size_t phys_addr, unsigned lo=
+ng size,
+ =09 * Mappings have to be page-aligned
+ =09 */
+ =09offset =3D phys_addr & ~PAGE_MASK;
+-=09phys_addr &=3D PAGE_MASK;
++=09phys_addr &=3D (signed long)PAGE_MASK;
+ =09size =3D PAGE_ALIGN(last_addr+1) - phys_addr;
+=20
+ =09/*
+--=20
+2.56.1
 
-diff --git a/drivers/nfc/nfcmrvl/usb.c b/drivers/nfc/nfcmrvl/usb.c
-index c9a6b59606cf..f29fa4ba6c3f 100644
---- a/drivers/nfc/nfcmrvl/usb.c
-+++ b/drivers/nfc/nfcmrvl/usb.c
-@@ -61,7 +61,7 @@ static void nfcmrvl_bulk_complete(struct urb *urb)
- 	dev_dbg(&drv_data->udev->dev, "urb %p status %d count %d\n",
- 		urb, urb->status, urb->actual_length);
- 
--	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-+	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
- 		return;
- 
- 	if (!urb->status) {
-@@ -406,7 +406,7 @@ static int nfcmrvl_resume(struct usb_interface *intf)
- 	if (--drv_data->suspend_count)
- 		return 0;
- 
--	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->flags))
-+	if (!test_bit(NFCMRVL_NCI_RUNNING, &drv_data->priv->flags))
- 		goto done;
- 
- 	if (test_bit(NFCMRVL_USB_BULK_RUNNING, &drv_data->flags)) {
--- 
-2.56.0
+
 
