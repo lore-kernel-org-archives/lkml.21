@@ -1,82 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805355;
-	b=idzYsaWT0TNl1iYINgbRcvTdNF+4eudyUZwfUUuleIuJTLdJg+9OmuUDJPCByzclxnTA
-	 jSDg32mnQUqt2X9KDAVgkIXAROEAJd6aBAKM3w560Qz0dOoWxF7+vJHnlKwFQF8V24UkW
-	 TEm6ISzSCfCLkt/rOaKCLM0j7WQK80iGhqXpuHsLSIVkoH9qhFN3aAAe/UauXBNKNtr8d
-	 ukD+Za7CYRIodyC4pBGQqOqdOPRCtwhRXEfna6avedQMBKi4OqoUR7ttVsiyTvAgIpWIO
-	 fz/mnMLV+xhCEc8/mrmtwN4I2cOEzqNF0u9iw+FpAkDJp3oaWaGfVk2h/MPUfLm30Gg==
+	t=1796805364;
+	b=I4/naYHKkXdc4M+SqDjQhelYodL78A4JPm25Lr4K7SBGtabnifrfG3Oh5R6N6z/0GjSg
+	 lWXvYS0V5CPOd6Coac1Jja8Tjy/y5IaPxUBVOgwWZ7DuN0xEJBuj2JAjcrfwPhTNmS/U3
+	 KLZ8f+rdwzv9I9B0S8KbrVad+ic4qwJVsmC+f/FiHDZn9Bqz+8d6eOdLZ5xZZb8euT1Lj
+	 xeY8n5EF3xz7KZWGlmxTpV9N0dvo818Pdh4Qm/IyBJBqjz3AXj4FY/G99Z7uTiwVbI+ss
+	 QlM19UX7n165Ivd+ZpH72/wM+RpxG3VoirHJRsuf9YiNhyxEqlv6s0+BKkHuy0Ilrmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805355;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=mhYR9HfU04DGxC8KuOuvFZ6XxXyjrg1wz+tvCRV8PYM=;
-	b=P3+QL8EXKnnKV6ycoMiaPpaoGPz+twvyw2RkLHZwaRqILBncaFMm3tvuwqyAJlisfk/2
-	 BCWkE6Kdlzh3R2nbRTuJsrrXNmcywKqxm+d86BuOk9WD5qXY2ND67G0zLLhH7MSIadQSv
-	 f8CQ5lyoQLiU5o2RYAgAwWWs4Q6xTA52qzozF6VpaLnurHwPobiIwcpu2I9N9uV8v7R78
-	 GrtRAFzQ4qD/TURlWhDBlEEyhBi4UhPICyHU5BYRikoMRuTqL/KkEe8qfxDqwmo0fzmeq
-	 GE3e3wLUzTlENt37Ls/Y1+oVQIf7pw7jT6doiEuiF5Ok1MLgUOeQI+8QYu2UapvtpxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805364;
+	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=9qzZ9iNkAAoTnljxpUPTx6vizjlZNIUclOVj95/MIgw=;
+	b=kJ8SUWZOppG7pbe/9TC6MJgZoFD+p0hPEH95DEOwSCkjF4KLKaNx0VA/dJa24IZNjX9Y
+	 Z2Kk0b+Uq/UBxs8PJYFscs5rM0NIGIDeFDtzl0lwem5tkvYVO02RoefKJdDcGV7wosJm5
+	 +yvXFbv4qOlMU1cRlYvn0ktDo6TeZITv7T0SrUj4PxhufLJ/zgrOkzu3Vd2EQY61t/AEc
+	 jtCYDMOpORIJwq92VLMzZnv0TKmYL8ffp/rARHXAYG3cW6GBBa+gcKoUxKE9rIVe6Zxwk
+	 Gs8noaSBDAuVSw9ItQrX/Zc8F/FBHDon49xJ5E3f5tsy18lf4DZ+qCXsiLJXT74Sa1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="R/YWgR5s";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Nf6ZMmOP;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39557606A31D;
-	Wed,  9 Dec 2026 08:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39557606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E4B606A32D;
+	Wed,  9 Dec 2026 08:36:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E4B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=R/YWgR5s
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9818Po1906341;
-	Wed, 9 Dec 2026 08:35:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=mhYR9H
-	fU04DGxC8KuOuvFZ6XxXyjrg1wz+tvCRV8PYM=; b=R/YWgR5s76ecoMVMzxMGfp
-	gXfcs8kaxh+8CoTJtEMie0Z5/rfd225PGuHQWN6DEwXWXBmNBX2iyAyfuN8Hvzz3
-	gKhBzfmHbePg0L7fC1z4rIzDcPZFo4j1S3BAXTTgvcRfNOw/WQPTbnNmRyeYZ3nn
-	M7EXt6jSfHUOXLPu4Qk5qxK8RG4a7SD1mxO9/OtzcfYmlQL+6H+NlW0rN3ifvDi6
-	HDUF+zNDiFMBqPxZxX3Asz5U6pAsGICxyTBcMKm9mk+yyb2cHyhduKqOzYs99sOv
-	mApROE3RTwr9rFQnd6kqTdki/q3fH01EenM32rCSLP6MEXNf1LdcjI2tkSQibkig
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7qj83-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:35:36 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97YqAg456093;
-	Wed, 9 Dec 2026 08:35:36 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j68jqg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 08:35:36 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B98ZY3s24838670
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 08:35:34 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 782C758061;
-	Wed,  9 Dec 2026 08:35:34 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 99C7E5805D;
-	Wed,  9 Dec 2026 08:35:27 +0000 (GMT)
-Received: from [9.123.13.84] (unknown [9.123.13.84])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 08:35:27 +0000 (GMT)
-Message-ID: <25bd2498-b37d-476d-8eb3-6dc1db9f0372@linux.ibm.com>
-Date: Wed, 9 Dec 2026 14:05:25 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Nf6ZMmOP
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7048d304d;
+	Wed, 9 Dec 2026 16:35:57 +0800 (GMT+08:00)
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,173 +46,158 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4 5/8] net/smc: order the urgent mark across the
- cursor wrap rollover
-To: hexlabsecurity@proton.me, "D. Wythe" <alibuda@linux.alibaba.com>,
-        Paolo Abeni <pabeni@redhat.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Dust Li <dust.li@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>,
-        Willem de Bruijn <willemb@google.com>,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: Simon Horman <horms@kernel.org>, Ursula Braun <ubraun@linux.ibm.com>,
-        netdev@vger.kernel.org, Stefan Raspl <raspl@linux.ibm.com>,
-        Wen Gu <guwen@linux.alibaba.com>,
-        Guangguan Wang <guangguan.wang@linux.alibaba.com>,
-        Tony Lu <tonylu@linux.alibaba.com>, linux-rdma@vger.kernel.org,
-        Wenjia Zhang <wenjia@linux.ibm.com>,
-        Hidayath Khan <hidayath@linux.ibm.com>, linux-s390@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261206-b4-disp-7aa83bc6-v4-0-90de285008a0@proton.me>
- <20261206-b4-disp-7aa83bc6-v4-5-90de285008a0@proton.me>
-Content-Language: en-US
-From: Sidraya Jayagond <sidraya@linux.ibm.com>
-In-Reply-To: <20261206-b4-disp-7aa83bc6-v4-5-90de285008a0@proton.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX1/dlc/+Q2dsD
- OCnFP6MQb9AbUAwEw8U9D2SBb3tCKzC3UexeNj7fBe0mfiEAdvfc6NtvM7chBoWdvp1HAM3lnTw
- 65yytR7Vu2mQwRd9pU5fFpjs/5K034qpPcSKOfQxN0AlitCdhbwu391MQDVh911DhCT/Ofl5ZKw
- ZzLgA1tf6k1hkbKkNQ8HDG0s0ngUAVXEw6DOkfqkilhZ3DD3EYIAV2guo+KyM4HmLa5ANHkd7WM
- IPe4daj9Bbpv5F2aPzVRhA32IUAiLAOAATEIKrqXuXzTEcgzPEM8c4CFqkk9r9AZZ96gIDDYBCj
- MZ+olM+F8i1Fh2Y9CUWs2uKziRZn4DRLVKBBomLVjz/joBZhNTlmEC9n5NfEjuW9KWays4zXsC+
- uSaW6/AozhgNQGeFHQPXf2MIO2G51qeNMwcYLVjckTU5RRUd86t6Ye1ZD89T5IBSqFJ0irm27o+
- NdK1914K0ZiBY006IwQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzMCBTYWx0ZWRfX3XDfZeO7Le9d
- AN5w1+F6QLGsbAVVG3+wr6DIWCUiNsfrGIM57YeK8LIiD1MdXTcoWhLvgJZ0+AswBdLEbyDxUKV
- ojjUz30EE8p3EvfhHbPMtxXNb9J9Qu8=
-X-Proofpoint-GUID: wdxfb1D2i9lSQOMYu9qUk3SVsTm6OgW1
-X-Proofpoint-ORIG-GUID: 6ACDKLrO4-OLIOUL8S6vl43MNjTTTc_w
-X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1912d9 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=7RXAVy2VdIbM34Nd6LAA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090030
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH v2] media: m2m-deinterlace: set drvdata before
+ video_register_device()
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <6b1805b5.7439f5ce.3cd9b9.2227@mx.google.com>
+Date: Wed, 9 Dec 2026 16:35:47 +0800
+Cc: Frank Li <Frank.Li@nxp.com>,
+ Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <88194559-221A-488E-9D81-5DCA2FA0D9F2@stu.pku.edu.cn>
+References: <4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu.cn>
+ <6b1805b5.7439f5ce.3cd9b9.2227@mx.google.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>,
+ linux-media@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa259f1f09203a1kunmd864acaf39dda
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR1IVhpIGkhPTElMT0pKH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
+DKIM-Signature: a=rsa-sha256;
+	b=Nf6ZMmOPNhFptMPi+QLvoNP9HzjhJGG14jrMnm8VxdsJlu/8kr2HpCXLoK4AnKoBVQaGl0ZyT+D1kTFYzttIFJiolME6Zbdsx6ZquRpuXUfdu72kBvjifMvBiR42F15X0igw9z+gFrTawsi6tsotoeWJLvA+9O72lI4pPTrOks8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=9qzZ9iNkAAoTnljxpUPTx6vizjlZNIUclOVj95/MIgw=;
+	h=date:mime-version:subject:message-id:from;
 
+deinterlace_probe() registers the video device before it stores the
+driver data and before it creates the m2m device:
+video_register_device() is at
+drivers/media/platform/m2m-deinterlace.c:946, video_set_drvdata() at
+:952 and the v4l2_m2m_init() call at :958 (master 292ac9b693fa).
 
+Once video_register_device() has returned, /dev/video0 can be opened and
+deinterlace_open() runs with video_drvdata(file) still NULL.  It stores
+that NULL in ctx->dev (:842) and then evaluates pcdev->m2m_dev for
+v4l2_m2m_ctx_init() (:844), a read through the NULL pointer.
 
-On 06/12/26 12:51 pm, Bryam Vargas via B4 Relay wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
-> 
-> smc_rx_update_consumer() orders the consumer cursor against urg_curs
-> with smc_curs_comp(), which misorders them across the 65535 -> 0
-> rollover of the RMB wrap. Without SO_OOBINLINE, with the reader on wrap
-> 65535 and the urgent byte on wrap 0, the mark reads as already passed:
-> urg_state becomes SMC_URG_READ before the byte is reached and
-> recv(MSG_OOB) fails with -EINVAL. The urgent byte, which bytes_to_rcv
-> leaves out, is then never skipped. The sender waits for its urgent data
-> to be consumed before it sends more, so the connection stalls.
-> smc_rx_recv_urg() compares the same two cursors with smc_curs_diff(). A
-> consumer cursor that is past the mark on the RMB's next wrap reads as
-> far behind it, and urg_rx_skip_pend is set with nothing left to skip.
-> SIOCATMARK uses smc_curs_diff() as well and does not test urg_state:
-> with urg_curs at the start of the RMB, a reader one byte short of the
-> RMB's end is at the mark only on the wrap before the mark's, but is
-> told it is at the mark on every wrap except the mark's own. That
-> includes a connection that never received urgent data, where urg_curs
-> is zero.
-> 
-> In all three places, use smc_curs_sdiff(), which orders the two
-> cursors across the wrap rollover. Let SIOCATMARK report the mark only
-> while it is valid or a skip of its byte is pending. smc_curs_comp() has
-> no other user; remove it.
-> 
-> Fixes: de8474eb9d50 ("net/smc: urgent data support")
-> Cc: stable@vger.kernel.org # depends on "net/smc: do not credit stale CDC completions after a link switch" and "net/smc: fix the failover catch-up across the cursor wrap rollover"
-> Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
-> ---
->  net/smc/af_smc.c  |  6 ++++--
->  net/smc/smc_cdc.h | 13 -------------
->  net/smc/smc_rx.c  | 11 ++++++-----
->  3 files changed, 10 insertions(+), 20 deletions(-)
-> 
-> diff --git a/net/smc/af_smc.c b/net/smc/af_smc.c
-> index bfc0c7e71a12..3877a3a4cbae 100644
-> --- a/net/smc/af_smc.c
-> +++ b/net/smc/af_smc.c
-> @@ -3277,8 +3277,10 @@ int smc_ioctl(struct socket *sock, unsigned int cmd,
->  		} else {
->  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
->  			smc_curs_copy(&urg, &conn->urg_curs, conn);
-> -			answ = smc_curs_diff(conn->rmb_desc->len,
-> -					     &cons, &urg) == 1;
-> +			answ = (conn->urg_state == SMC_URG_VALID ||
-> +				conn->urg_rx_skip_pend) &&
-> +			       smc_curs_sdiff(conn->rmb_desc->len,
-> +					      &cons, &urg) == 1;
->  		}
->  		break;
->  	default:
-> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
-> index 27d24a893e87..ae2cf74a0547 100644
-> --- a/net/smc/smc_cdc.h
-> +++ b/net/smc/smc_cdc.h
-> @@ -169,19 +169,6 @@ static inline int smc_curs_diff(unsigned int size,
->  	return max_t(int, 0, (new->count - old->count));
->  }
->  
-> -/* calculate cursor difference between old and new - returns negative
-> - * value in case old > new
-> - */
-> -static inline int smc_curs_comp(unsigned int size,
-> -				union smc_host_cursor *old,
-> -				union smc_host_cursor *new)
-> -{
-> -	if (old->wrap > new->wrap ||
-> -	    (old->wrap == new->wrap && old->count > new->count))
-> -		return -smc_curs_diff(size, new, old);
-> -	return smc_curs_diff(size, old, new);
-> -}
-> -
->  /* signed distance from old to new; the wrap difference is taken as s16,
->   * so the result is correct across the u16 wrap rollover as long as the
->   * wraps of the two cursors are less than 32768 apart
-> diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-> index 63c178c10bf1..564b976426ca 100644
-> --- a/net/smc/smc_rx.c
-> +++ b/net/smc/smc_rx.c
-> @@ -62,14 +62,15 @@ static int smc_rx_update_consumer(struct smc_sock *smc,
->  	struct smc_connection *conn = &smc->conn;
->  	struct sock *sk = &smc->sk;
->  	bool force = false;
-> -	int diff, rc = 0;
-> +	int rc = 0;
-> +	s64 diff;
->  
->  	smc_curs_add(conn->rmb_desc->len, &cons, len);
->  
->  	/* did we process urgent data? */
->  	if (conn->urg_state == SMC_URG_VALID || conn->urg_rx_skip_pend) {
-> -		diff = smc_curs_comp(conn->rmb_desc->len, &cons,
-> -				     &conn->urg_curs);
-> +		diff = smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +				      &conn->urg_curs);
->  		if (sock_flag(sk, SOCK_URGINLINE)) {
->  			if (diff == 0) {
->  				force = true;
-> @@ -330,8 +331,8 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
->  				rc = memcpy_to_msg(msg, &conn->urg_rx_byte, 1);
->  			len = 1;
->  			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-> -			if (smc_curs_diff(conn->rmb_desc->len, &cons,
-> -					  &conn->urg_curs) > 1)
-> +			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-> +					   &conn->urg_curs) > 1)
->  				conn->urg_rx_skip_pend = true;
->  			/* Urgent Byte was already accounted for, but trigger
->  			 * skipping the urgent byte in non-inline case
-> 
+Trace from a v7.3 KASAN test kernel with an unmodified m2m_deinterlace
+module.  The open() came from a second CPU while the probe thread was
+held for 3 s right after __video_register_device() by a kretprobe test
+module:
 
-Reviewed-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+ BUG: KASAN: null-ptr-deref in deinterlace_open+0x99/0x1c0 =
+[m2m_deinterlace]
+ Read of size 8 at addr 0000000000000828 by task cat/85
+ CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 =
+PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  deinterlace_open+0x99/0x1c0 [m2m_deinterlace]
+  v4l2_open+0x11a/0x250
+  chrdev_open+0x159/0x370
+  do_dentry_open+0x253/0x850
+  vfs_open+0x5a/0x1b0
+  path_openat+0x96d/0xe40
+  do_file_open+0x17c/0x2a0
+  do_sys_openat2+0xbe/0x160
+  __x64_sys_openat+0xd0/0x140
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000828
+ Oops: 0000 [#1] SMP KASAN NOPTI
+
+0x828 is the offset of m2m_dev in struct deinterlace_dev.  On a kernel
+without KASAN the same read faults in deinterlace_open() and the opening
+task is killed by the Oops.
+
+Store the driver data and create the m2m device before the video device
+is registered, so that an open() always finds a set up deinterlace_dev.
+The error paths follow the new order: a failure of
+video_register_device() releases the m2m device as well.
+
+Fixes: 8f0755c06b90 ("[media] media: Add mem2mem deinterlacing driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/platform/m2m-deinterlace.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+m2m_deinterlace module built from an unmodified v7.3 source: an open()
+of /dev/video0 from a second CPU while the probe thread was held for 3 s
+right after __video_register_device() by a kretprobe test module
+produced the report above in 4/4 runs.  With this patch applied the same
+test gave no KASAN report or Oops in 2/2 runs, and the device registered
+normally once the probe continued; the negative-control module was built
+from an earlier copy of this patch whose only difference is one
+explanatory comment.  The module builds without new warnings with this
+patch and checkpatch --strict is clean.  The probe order is the same on
+master 292ac9b693fa, where the patch applies.
+
+A reproducer is available privately on request.
+---
+Changes in v2:
+- Add the Signed-off-by line that was missing in v1.  No functional
+  change.
+
+Link: =
+https://lore.kernel.org/r/4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu=
+.cn
+
+diff --git a/drivers/media/platform/m2m-deinterlace.c =
+b/drivers/media/platform/m2m-deinterlace.c
+index 878733a..5c22300 100644
+--- a/drivers/media/platform/m2m-deinterlace.c
++++ b/drivers/media/platform/m2m-deinterlace.c
+@@ -943,29 +943,29 @@ static int deinterlace_probe(struct =
+platform_device
+ 	vfd->lock =3D &pcdev->dev_mutex;
+ 	vfd->v4l2_dev =3D &pcdev->v4l2_dev;
+=20
+-	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+-	if (ret) {
+-		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
+device\n");
+-		goto unreg_dev;
+-	}
+-
+ 	video_set_drvdata(vfd, pcdev);
+-	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
+-			" Device registered as /dev/video%d\n", =
+vfd->num);
+-
+ 	platform_set_drvdata(pdev, pcdev);
+=20
+ 	pcdev->m2m_dev =3D v4l2_m2m_init(&m2m_ops);
+ 	if (IS_ERR(pcdev->m2m_dev)) {
+ 		v4l2_err(&pcdev->v4l2_dev, "Failed to init mem2mem =
+device\n");
+ 		ret =3D PTR_ERR(pcdev->m2m_dev);
++		goto unreg_dev;
++	}
++
++	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
++	if (ret) {
++		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
+device\n");
+ 		goto err_m2m;
+ 	}
+=20
++	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
++			" Device registered as /dev/video%d\n", =
+vfd->num);
++
+ 	return 0;
+=20
+ err_m2m:
+-	video_unregister_device(&pcdev->vfd);
++	v4l2_m2m_release(pcdev->m2m_dev);
+ unreg_dev:
+ 	v4l2_device_unregister(&pcdev->v4l2_dev);
+ rel_dma:
+
