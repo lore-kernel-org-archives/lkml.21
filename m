@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831497;
-	b=urRqiHgMUX6BNa95wS/qaABq+GGPyMYW5Tpn1ZJNKiZ54UcUyNNT97f32mcpFv7Q9pLr
-	 F94+9YsEfj9m3O6K43nVMs5mlvS3Ek/ltzkCeDe7yc1AfpfDqW0N+pYohtpy0QpPjxcD9
-	 VMVI1pko959CG0OockaZwZmz39taCjDGjNCYnesOqGZ0WFzz+mEJrnAoo21AP0zU7zdIK
-	 8ds9t/JoaF6m9Ar8ZMSdjuFrW1xMw6NS4OwoNUtIZAIS5kgExuRjX2OGZ8SY1y3u2MQWI
-	 EZPHC8Cw0xqmfZNBOFAf/XEqAGMtjRXUYCDDQrk6cdVw6J/U5y8H/d9pJ3I/fJkpWuQ==
+	t=1796831537;
+	b=KoSO8GA26+zt83xY9T0Qw0D7DfJej5SoEAOq3uQcBNCnhBFDN258aRPpqxlxVTWBjpoh
+	 vWtyFK2tSnwhB+yr3dgdKGY/M55RVZDfzT9SD1u8ITXLrQp9Cdqa0d+7GnZ1NccT4AHG8
+	 68EvWHSyl6kHnwM/n0ewk2sAaWbyZD9yp1Px7FZJ6GsHwpnfWZVI/dCSun/wwgfpsD7fD
+	 M5h19GUWyVouqVtpEgbaL0ep3p3yy011XnkyCAsrfIdREiVuM8EfMOQRhV3fWkNDhyfmA
+	 KRw9+EvyI5T32WU25FcNPkR9mK+nxfklFyveF0bUO5uHTjybnefhAHwEL8C+bbLB6Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831497;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6+mcbXIFGmfVKF5UF6ymzc56KApUWGFsEKdrDHi2v04=;
-	b=rb8m68b6ELRdcqjiw8wPzl7lWag1FuU62hJeTPFELHIKgYgW9jVu1QezInzrvmC/oq6o
-	 DgWpcWNUMABSo+4O0k9jaDGltBBDQ9GaN8NUIYVSzSgtqH4F/mxJX40NXBwM70idyVW34
-	 6BzSQ2J5A4+KD2HMEa7LL42+qbLNWzOZC7lN3JXvcYOKZsJA+WXpeBB3OsWbcYkOkfVVb
-	 iLl16NoQUeiuveJ0k+D+NhCQiLTJVNkAaWZpZBKFQ1aL8C9eAufSXc7NDeSMwBuyl2AOu
-	 x1KcE/X45fUB9BMNHuCfUZP9VOUmFjF/aqzp/Oes+RVaO6Zb2Aa+bT1FSH2mQ9BdGSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831537;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:Organization:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-PPP-Message-ID:X-NC-CID;
+	bh=GJHMmONmkUS9WLhL6P9gHRKL/EM2kiZwU0+jlp4jJIg=;
+	b=h6H1tdOKbqf5dbBURX1RaoR9JcUIIchimdMoMZHS2FM/Z72sgG5WcD/RvHHGaYehUjZ8
+	 89FATDmNzhj6iGiFs1eLO9vSbOHpGUvTQEMfnnQV9Z3BtSkL1/7WWOQfS6hPSdeemnkR9
+	 EcyriLDAQ2dU5HarQYGzsvBk9zr3cegmFQOPw/EfKhYqO+SO/5Y/Xjutu3WETBOUzlS9V
+	 0zberYEDFTCzuQ1DWBb/v8vH5FyihyH1KpXEcJF/kzw3B2KmfSVjqHMNs/a0iAbfpJwuw
+	 Ph4X0gtoiXkVHmz5CqaCFk4UdmzEG1JtnUG9g2Yg+uMMsSMSa/4fmz4cQfPMU0FoaHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKfwXtpa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=colorcube.de;
+	spf=pass smtp.mailfrom=colorcube.de;
+	dkim=pass header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=k2G4+azR;
+	arc=none smtp.remote-ip=188.68.61.103
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F69606A33E;
-	Wed,  9 Dec 2026 15:51:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3333606A32D;
+	Wed,  9 Dec 2026 15:52:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3333606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=colorcube.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=colorcube.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKfwXtpa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99C91F00A1E;
-	Wed,  9 Dec 2026 15:51:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796831497;
-	bh=6+mcbXIFGmfVKF5UF6ymzc56KApUWGFsEKdrDHi2v04=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CKfwXtpaSu7SYkpBvWyurWXvuvxdebeYPGsGQUdBVhGeNFJbzkwk3KStlejVJW1y8
-	 rJqBB3G3XyqvhdeXzyCNA52Q7N4dBWh8i1KpUe+hxS6H7vjgbI7YKbGa8gO2bvq70q
-	 +eSAPoH2ni6X1EdkkpTuhfk1ZlRANha1BCcHirsNH6rq2sKLDdECZDRvIXC8vAFCv3
-	 suNQaEpKTfsu+DuedrVY9YvGGPMFNbmiHqB/ItC6wV4iHaFdmuZ96xNDPZHp/d36Rp
-	 vgorMXGi89569udrMB4ouzWEdV1qOGPNcvkkt/CYw9VhPoQQQaqetC8NKYXZGkm2bl
-	 VfGDVvyIvWPGg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Naveen N Rao <naveen@kernel.org>, "David S. Miller" <davem@davemloft.net>, linux-trace-kernel@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, "Steven Rostedt" <rostedt@goodmis.org>
-Subject: [PATCH v2 4/4] kprobes: Track optprobe queue state in struct optimized_kprobe
-Date: Thu, 10 Dec 2026 00:51:34 +0900
-Message-ID: <20261209133028.65491-5-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261209133028.65491-1-mhiramat@kernel.org>
-References: <20261209133028.65491-1-mhiramat@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=colorcube.de header.i=@colorcube.de header.a=rsa-sha256 header.s=key2 header.b=k2G4+azR
+Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jl0hY3r76z8dgn;
+	Wed,  9 Dec 2026 16:52:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=colorcube.de; s=key2;
+	t=1796831533; bh=ye8N25zJXHPHgONExsMGgi2PtaPqjpH156Ej/wABc80=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=k2G4+azRbbHjI+E2C6VaSAJtDMDbnSHdcF7o2JJ7wfcD1blPiys64LdRvW81QSo3W
+	 4Mhrgb8CB/sutvASqlx+Wv/MAKREC+f8/+fkJz/LO0Ip/5/hryiph6WXWs/+bKaXNo
+	 on+3Jae3t787n2cXhTSqrGiy+w4I/OEXjJGji4fsYBRFgDgs58+nmbkbqnfgTxfiNp
+	 I0UHM7MGkOXSdt/HTqRV20UXZqZRiHZYxquSYFh8bje3ajvLaPnsT6zilg82X4QTYQ
+	 VDJQr2QL5IOkSz/GwkU6VZwPTLxEBpoBgMyfGCE5YIALwsxSs8pjWJEqBx70xa4TK3
+	 PGkbL7JWokYQA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jl0hY36h5z8dbH;
+	Wed,  9 Dec 2026 16:52:13 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.898
+X-Spam-Level: 
+Received: from mxe8c3.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jl0hP0Gggz8vLW;
+	Wed,  9 Dec 2026 16:52:05 +0100 (CET)
+Received: from eiron.localnet (unknown [IPv6:2001:9e8:6c68:fb00:496f:4b68:85f8:b96b])
+	by mxe8c3.netcup.net (Postfix) with ESMTPSA id 706931C64E0;
+	Wed,  9 Dec 2026 16:51:14 +0100 (CET)
+Authentication-Results: mxe8c3;
+        spf=pass (sender IP is 2001:9e8:6c68:fb00:496f:4b68:85f8:b96b) smtp.mailfrom=rf@colorcube.de smtp.helo=eiron.localnet
+Received-SPF: pass (mxe8c3: connection is authenticated)
+From: =?UTF-8?B?UmVuw6k=?= Fritz <rf@colorcube.de>
+To: Ilpo =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
+ Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org
+Cc: Fuwei Xie <12313607@mail.sustech.edu.cn>, Armin Wolf <W_Armin@gmx.de>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Eren =?UTF-8?B?w5Z6ZW4=?= <erenozen@protonmail.com>,
+ Zheng Shuyang <yhshzh0@gmail.com>, Fuwei Xie <12313607@mail.sustech.edu.cn>
+Subject: 
+ Re: [PATCH v5 0/3] platform/x86: huawei-wmi: expose native firmware power
+ profiles
+Date: Wed, 09 Dec 2026 16:51:12 +0100
+Message-ID: <EXdzov-6TNKTInoS2KjQ8Q@colorcube.de>
+Organization: Colorcube
+In-Reply-To: 
+ <C155DF63B372E25F+20261201144116.357623-1-12313607@mail.sustech.edu.cn>
+References: 
+ <C155DF63B372E25F+20261201144116.357623-1-12313607@mail.sustech.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,324 +92,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-PPP-Message-ID: <179683147479.1907268.884365685504161351@mxe8c3.netcup.net>
+X-NC-CID: fDt76LBI6/377nteklA4Gho6baf+to/+oHepI0wHag==
 
-optprobe_queued_unopt(), optprobe_queued_freeing(), and
-optprobe_queued_cooling() currently perform linear walks across all
-generations' lists. During batch operations such as
-unoptimize_all_kprobes() or batch reuse under kprobe_mutex and
-cpus_read_lock(), repeated membership checks degrade from O(N) to
-O(N^2) as probes accumulate on cooling_list or unoptimizing_list.
+Hi Fuwei,
 
-Add an enum optprobe_queue_state field to struct optimized_kprobe and
-small queue manipulation helpers (optprobe_queue_add(),
-optprobe_queue_move(), optprobe_queue_del()) in kernel/kprobes.c so
-optprobe_queued_*() checks run in O(1) via !list_empty(&op->list) and
-op->queue_state. Checking !list_empty(&op->list) also keeps the helpers
-accurate after arch_optimize_kprobes() dequeues entries via
-list_del_init(&op->list) without touching architecture code.
+I tested v5 on a HONOR MagicBook Pro 14 2025 (FMB-P, global unit,
+Core Ultra 9 285H, BIOS 1.13), Fedora 45, kernel 7.3.6. The series was
+applied unchanged to v7.3 drivers/platform/x86/huawei-wmi.c and built
+out of tree with W=3D1 (no warnings), together with a small FMB-P hotkey
+keymap addition.
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v2:
- - New patch in v2 to make optprobe_queued_*() O(1) and avoid O(N^2)
-   scans in batch unoptimization and reuse paths.
+=2D platform_profile_choices is "balanced performance"
+=2D writing the profile switches the EC between Smart Mode and High
+  Performance (\GTUB confirms it, PL1 65 -> 75 W)
+=2D Fn+P updates platform_profile, and tuned-ppd / the KDE power applet
+  follow it
+=2D unplugging AC drops back to balanced; Fn+P on battery is refused and
+  the profile stays balanced
+=2D charge_control_thresholds are unaffected
 
- include/linux/kprobes.h |   9 +++
- kernel/kprobes.c        | 122 +++++++++++++++++++++-------------------
- 2 files changed, 74 insertions(+), 57 deletions(-)
+Tested-by: Ren=C3=A9 Fritz <rf@colorcube.de>
 
-diff --git a/include/linux/kprobes.h b/include/linux/kprobes.h
-index e6de7ae55bda..dcce04f9e748 100644
---- a/include/linux/kprobes.h
-+++ b/include/linux/kprobes.h
-@@ -333,12 +333,21 @@ static inline bool is_kprobe_##__name##_slot(unsigned long addr)	\
- DEFINE_INSN_CACHE_OPS(insn);
- 
- #ifdef CONFIG_OPTPROBES
-+enum optprobe_queue_state {
-+	OPTPROBE_QUEUE_NONE = 0,
-+	OPTPROBE_QUEUE_OPT,
-+	OPTPROBE_QUEUE_UNOPT,
-+	OPTPROBE_QUEUE_COOLING,
-+	OPTPROBE_QUEUE_FREEING,
-+};
-+
- /*
-  * Internal structure for direct jump optimized probe
-  */
- struct optimized_kprobe {
- 	struct kprobe kp;
- 	struct list_head list;	/* list for optimizing queue */
-+	enum optprobe_queue_state queue_state;
- 	struct arch_optimized_insn optinsn;
- };
- 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 231ac792264e..650a4908c6c0 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -602,6 +602,28 @@ static bool optprobe_optimizer_busy(void)
- 	return optprobe_has_queued_probes() || (optprobe_active_gens_count() > 0);
- }
- 
-+static inline void optprobe_queue_add(struct optimized_kprobe *op,
-+				      struct list_head *head,
-+				      enum optprobe_queue_state state)
-+{
-+	op->queue_state = state;
-+	list_add(&op->list, head);
-+}
-+
-+static inline void optprobe_queue_move(struct optimized_kprobe *op,
-+				       struct list_head *head,
-+				       enum optprobe_queue_state state)
-+{
-+	op->queue_state = state;
-+	list_move(&op->list, head);
-+}
-+
-+static inline void optprobe_queue_del(struct optimized_kprobe *op)
-+{
-+	op->queue_state = OPTPROBE_QUEUE_NONE;
-+	list_del_init(&op->list);
-+}
-+
- /*
-  * Unoptimize (replace a jump with a breakpoint and remove the breakpoint
-  * if need) kprobes listed on 'unopt_list'.
-@@ -650,14 +672,14 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
- 			 * (reclaiming is done by do_free_cleaned_kprobes().)
- 			 */
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, free_list);
-+			optprobe_queue_move(op, free_list, OPTPROBE_QUEUE_FREEING);
- 		} else {
- 			/*
- 			 * Keep on cooling_list until the quiescence period
- 			 * completes so that kprobe_disarmed() remains false and
- 			 * unregister_kprobes() does not prematurely free it.
- 			 */
--			list_move(&op->list, cooling_list);
-+			optprobe_queue_move(op, cooling_list, OPTPROBE_QUEUE_COOLING);
- 		}
- 	}
- }
-@@ -670,7 +692,7 @@ static void do_free_cleaned_kprobes(struct list_head *free_list)
- 	list_for_each_entry_safe(op, tmp, free_list, list) {
- 		struct kprobe *_p;
- 
--		list_del_init(&op->list);
-+		optprobe_queue_del(op);
- 		if (WARN_ON_ONCE(!kprobe_unused(&op->kp))) {
- 			/*
- 			 * This must not happen, but if there is a kprobe
-@@ -730,13 +752,15 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
- 			 * it will be reclaimed after the next quiescence period.
- 			 */
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, &optprobe_gens[optprobe_cur_gen].freeing_list);
-+			optprobe_queue_move(op,
-+					    &optprobe_gens[optprobe_cur_gen].freeing_list,
-+					    OPTPROBE_QUEUE_FREEING);
- 			kick_kprobe_optimizer();
- 		} else {
- 			struct kprobe *_p;
- 
- 			/* Still in use; now safely disarmed */
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 			if (!kprobe_disabled(&op->kp)) {
- 				optimize_kprobe(&op->kp);
- 			} else {
-@@ -783,7 +807,8 @@ static bool optprobe_dispatch_generation(void)
- 	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
- 		if (kprobe_unused(&op->kp)) {
- 			hlist_del_init_rcu(&op->kp.hlist);
--			list_move(&op->list, &gen->freeing_list);
-+			optprobe_queue_move(op, &gen->freeing_list,
-+					    OPTPROBE_QUEUE_FREEING);
- 		}
- 	}
- 
-@@ -909,47 +934,20 @@ void wait_for_kprobe_optimizer(void)
- 
- bool optprobe_queued_unopt(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].unoptimizing_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_UNOPT;
- }
- 
- static bool optprobe_queued_freeing(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].freeing_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_FREEING;
- }
- 
- static bool optprobe_queued_cooling(struct optimized_kprobe *op)
- {
--	struct optimized_kprobe *_op;
--	int i;
--
--	for (i = 0; i < OPTPROBE_GEN_MAX; i++) {
--		list_for_each_entry(_op, &optprobe_gens[i].cooling_list, list) {
--			if (op == _op)
--				return true;
--		}
--	}
--
--	return false;
-+	return !list_empty(&op->list) &&
-+	       op->queue_state == OPTPROBE_QUEUE_COOLING;
- }
- 
- /* Optimize kprobe if p is ready to be optimized */
-@@ -976,7 +974,7 @@ static void optimize_kprobe(struct kprobe *p)
- 	if (op->kp.flags & KPROBE_FLAG_OPTIMIZED) {
- 		if (optprobe_queued_unopt(op)) {
- 			/* This is under unoptimizing. Just dequeue the probe */
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 		}
- 		return;
- 	}
-@@ -987,7 +985,7 @@ static void optimize_kprobe(struct kprobe *p)
- 	}
- 
- 	if (optprobe_queued_freeing(op))
--		list_del_init(&op->list);
-+		optprobe_queue_del(op);
- 
- 	op->kp.flags |= KPROBE_FLAG_OPTIMIZED;
- 
-@@ -998,7 +996,8 @@ static void optimize_kprobe(struct kprobe *p)
- 	if (WARN_ON_ONCE(!list_empty(&op->list)))
- 		return;
- 
--	list_add(&op->list, &optprobe_gens[optprobe_cur_gen].optimizing_list);
-+	optprobe_queue_add(op, &optprobe_gens[optprobe_cur_gen].optimizing_list,
-+			   OPTPROBE_QUEUE_OPT);
- 	kick_kprobe_optimizer();
- }
- 
-@@ -1047,9 +1046,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 				}
- 				if (kprobe_unused(&op->kp)) {
- 					hlist_del_init_rcu(&op->kp.hlist);
--					list_move(&op->list, &cur->freeing_list);
-+					optprobe_queue_move(op, &cur->freeing_list,
-+							    OPTPROBE_QUEUE_FREEING);
- 				} else {
--					list_move(&op->list, &cur->cooling_list);
-+					optprobe_queue_move(op, &cur->cooling_list,
-+							    OPTPROBE_QUEUE_COOLING);
- 				}
- 				kick_kprobe_optimizer();
- 			}
-@@ -1064,7 +1065,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 					disarmed = true;
- 				}
- 				hlist_del_init_rcu(&op->kp.hlist);
--				list_move(&op->list, &cur->freeing_list);
-+				optprobe_queue_move(op, &cur->freeing_list,
-+						    OPTPROBE_QUEUE_FREEING);
- 				kick_kprobe_optimizer();
- 			}
- 		} else if (!optprobe_queued_freeing(op)) {
-@@ -1077,7 +1079,8 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 			 * grace period completes.
- 			 */
- 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
--			list_move(&op->list, &cur->cooling_list);
-+			optprobe_queue_move(op, &cur->cooling_list,
-+					    OPTPROBE_QUEUE_COOLING);
- 			kick_kprobe_optimizer();
- 		}
- 		return disarmed;
-@@ -1090,9 +1093,11 @@ static bool unoptimize_kprobe(struct kprobe *p, bool force)
- 	if (force) {
- 		/* Forcibly update the code: this is a special case */
- 		force_unoptimize_kprobe(op);
--		list_add(&op->list, &cur->cooling_list);
-+		optprobe_queue_add(op, &cur->cooling_list,
-+				   OPTPROBE_QUEUE_COOLING);
- 	} else {
--		list_add(&op->list, &cur->unoptimizing_list);
-+		optprobe_queue_add(op, &cur->unoptimizing_list,
-+				   OPTPROBE_QUEUE_UNOPT);
- 	}
- 	kick_kprobe_optimizer();
- 	return false;
-@@ -1122,8 +1127,9 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- 		force_unoptimize_kprobe(op);
- 		if (!kprobe_gone(ap))
- 			arch_disarm_kprobe(ap);
--		list_move(&op->list,
--			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		optprobe_queue_move(op,
-+				    &optprobe_gens[optprobe_cur_gen].cooling_list,
-+				    OPTPROBE_QUEUE_COOLING);
- 		kick_kprobe_optimizer();
- 		return 0;
- 	}
-@@ -1152,10 +1158,11 @@ static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- 	 * rejected it), forcibly fall back to an armed normal breakpoint and
- 	 * cool down the detour buffer.
- 	 */
--	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
-+	if (optprobe_queued_unopt(op)) {
- 		force_unoptimize_kprobe(op);
--		list_move(&op->list,
--			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		optprobe_queue_move(op,
-+				    &optprobe_gens[optprobe_cur_gen].cooling_list,
-+				    OPTPROBE_QUEUE_COOLING);
- 		kick_kprobe_optimizer();
- 	}
- 	return 0;
-@@ -1171,14 +1178,15 @@ static void kill_optimized_kprobe(struct kprobe *p)
- 		if (kprobe_unused(p)) {
- 			if (optprobe_queued_unopt(op) || optprobe_queued_cooling(op)) {
- 				hlist_del_init_rcu(&op->kp.hlist);
--				list_move(&op->list,
--					  &optprobe_gens[optprobe_cur_gen].freeing_list);
-+				optprobe_queue_move(op,
-+						    &optprobe_gens[optprobe_cur_gen].freeing_list,
-+						    OPTPROBE_QUEUE_FREEING);
- 				kick_kprobe_optimizer();
- 			} else if (!optprobe_queued_freeing(op)) {
--				list_del_init(&op->list);
-+				optprobe_queue_del(op);
- 			}
- 		} else {
--			list_del_init(&op->list);
-+			optprobe_queue_del(op);
- 		}
- 	}
- 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
--- 
-2.43.0
+One note on patch 2/3: the debugfs "call" output changes from the ACPI
+object dump (two buffers) to the raw reply as one flat buffer. debugfs
+is not ABI, but a userspace helper for this laptop parses it
+(honor-fmbp-perf by Zheng Shuyang, in Cc), so this is just a heads-up.
+It is easy to handle on that side.
+
+Thanks for working on this!
+
+Ren=C3=A9
+
+
+> Hi Ilpo, Hans, Armin, Eren and Zheng,
+>=20
+> I am truly sorry for the v4 series. It was badly split: 1/5 cleaned up
+> code that 3/5 replaced, and 2/5 introduced an intermediate
+> platform-device path that 5/5 removed. I wasted your time reviewing
+> code that did not survive, and Armin was asked about a design that was
+> already gone by the end of the series. I should have caught this before
+> posting; that was my mistake, and I am sorry.
+>=20
+> Armin, the v4 pdev question is moot: the final v4 tree already had no
+> legacy_pdev, and the new three-patch repack has no such intermediate
+> state in any commit. No need to look at it anymore.
+>=20
+> This is v5. It exposes the firmware's balanced and performance modes
+> through platform_profile, binds the WMI method, hotkey and optional
+> key-data devices, and keeps the existing platform sysfs paths.
+>=20
+> 1. What changed since v4
+>=20
+>    I fixed the order in this repack: hotkeys first, the HWMI method and
+>    sized interface second, and platform_profile last. Each commit is a
+>    coherent step.
+>=20
+>    - The old decoder cleanup is not a separate patch. The sized
+>      interface patch replaces that code directly.
+>    - The method patch uses wmidev_invoke_method(), names the result
+>      data size, the battery threshold pair and the Fn Lock wire values,
+>      and keeps each reply for one attempt.
+>    - Profile event handling is added after the hotkey path, in
+>      input_notify, instead of adding a temporary hook to process_key.
+>=20
+> 2. Base and related change
+>=20
+>    This is based on c339f4010dea. Eren's charge-mode series also changes
+>    the battery helpers; I will rebase after that fix lands, as discussed
+>    in the charge-mode thread.
+>=20
+> 3. AI assistance
+>=20
+>    OpenAI Codex helped me with the code and drafting.
+>=20
+> Thanks,
+> Fuwei
+>=20
+> Fuwei Xie (3):
+>   platform/x86: huawei-wmi: bind hotkeys and key data on the WMI bus
+>   platform/x86: huawei-wmi: use the bound HWMI device for laptop
+>     controls
+>   platform/x86: huawei-wmi: expose native firmware power profiles
+>=20
+>  drivers/platform/x86/Kconfig      |   1 +
+>  drivers/platform/x86/huawei-wmi.c | 804 ++++++++++++++++++------------
+>  2 files changed, 488 insertions(+), 317 deletions(-)
+>=20
+>=20
+> base-commit: c339f4010dea8b0d754f84ace70cd1b089878ef8
+>=20
+
+
 
