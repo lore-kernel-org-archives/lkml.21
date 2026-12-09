@@ -1,68 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829959;
-	b=JQxZqusKZM5saw6wvaki7r2+e8JG4NxBPm7WrEbLbkkiZyDblUq7RklmXnP058ME8CFt
-	 PAgUvJZBitbMHGrIa0PMs1wwwxYuZh31um2QMbRtCxpLTwtTn3ZkjE/rEeW2QGbpUL/BP
-	 HVpHTu5apOyHh2oq7gpRxfjN6KtCmWQiKq1lC10Lq1T26YXGHBwl/+TyQjbXhDnCNTsh6
-	 C5gGjXnK6ZCGbi0mbLYzWeF6jZLMA7Ocyap2RhKG5zMSkA3Jf/onVIKMI5tt44FYW68vU
-	 dRfYSZ8dslJyP44n8J1xktV4K25PpMJQqvOxhfqlFNRltrSquP9rS49dDy2mSQYNpiQ==
+	t=1796830043;
+	b=G/FkOEq2ag/gCu4YEqKzvzY/NhXoEH8ymoj+afNdl+PBUryZX2eeE1qyWaxqav6HQOtk
+	 SQ4PNjh1ryoHx4nj3asfQiKBmd1YIlRGkRArvk4z/ucw4ShdYachDL8rDmSq2KTNPDMRZ
+	 WdZ3dT5qePB+Izk4XTEB02YKoaDULBHzzRpupu7hWNBKlWWwv3X5ut82OTx+wT+XjsmDH
+	 DQCwepr00KmYxrl3S6yz17FoD23vVAZug5clacqugYm9nuwXEvJsLE3LWb071DpyrqWss
+	 Ej/oeFpPYI2FJ+6qfLJWySRBjcJrY2p+pc5J1sexrEZAhEjtP/d461Jcg/Fup0UD0bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829959;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=4che91ItMzU/QSMue8CIxswMJy0uGDJiA2KTSRqsSC8=;
-	b=TjZGy5iXtovkE/Qz0pqp/y3HijZzNPUemwKY2a0k+3V+zn8nuvoLrHIApOZJIvaGtUKm
-	 Z32lh8YwwqSAlaj0+z/6Q/nWppshXd1BUllwXciQLLvo9o9gRLry8H3Nemtx7pairn/5g
-	 pLXsZlYIKTx/J16SleWkVd3618s8Prkie3+3vElLNP55897IDRJJF3AOHhASNcdDDfmCG
-	 xHUZpZy/D4ZJt4LEE3+R8yhq5GSjEWXwKDCI3tQfznohF/5EijNE1jEUQHPuHMaFjL+0K
-	 4t3Yh13z1Z4gKj9Rb/+E6a7HIy/h7wmF2mdCkstqgl5HS3f4ERuSR3coPooZVQUerAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=CgKrJsb/ZHlVzH/WlvLvh4rXM/BAQuPKOYf0Txql4AE=;
+	b=x4ov2mWTjbbtw/YGz/MGLsh9fcqpcgfJZBxnJI/ZmwAG74WnYyXPQj3Tjz/yWdGdaygl
+	 H03OyztTmevDVWYJKyLjx1znbsS/RVwnxv/kL9mVtkxVJi4avYag0p1aeN8PaVSVPhX3x
+	 rjjGivfEQntV5wH0E2LjJ5UgIcTxdKiPg3K+ydutBMuUY8IZW2KLxwx+RBESiI/3B56Rg
+	 z8GbLX5Nh2m4xV3viLgtj5LOdATOF5nuYYsx8HjaTb20HXbW6HjurUy4r6mu/azQIXNe+
+	 9WKYi7W2Pig8d4FUGmwL5IidX64HjQVfciHNtWhXO/cl1CHWSmU+EpcwIdI987mMI+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LWOOaiPc;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=PKrO4CT4;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9042606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9042606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBFB606A692
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:27:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBFB606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LWOOaiPc
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=PKrO4CT4
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1128181c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:27:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796829955; x=1828365955;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=4che91ItMzU/QSMue8CIxswMJy0uGDJiA2KTSRqsSC8=;
-  b=LWOOaiPcrblELRiirfoksIf93rqR77LSioirtjlr88PKUyf8pvmQVHCE
-   GChbrzxqpkHsmiB9BWtqIYMy18NaD28MN2Ei4mQXV780xr5jVAWRhh9mx
-   JaxRhp5x7jVeyfd034bS8eJuiALdT99nA+ViP9M5leAv//WPRT4wnxSnw
-   cC4mvALXitYffdC1oi/MfDizolDt5hTZ8XOnaK9wuOxBN+BZXPHeKeZeL
-   2YNohSTCCwDKexugWk4VspMkGoyrrQLgnntxznO6VVQf6kZFqzzN8cCUZ
-   Wf42+swZv2zHM1obruo5/gMF444nth7/Xq3PosXaAWsth7mlmgN/zrsRx
-   g==;
-X-CSE-ConnectionGUID: fFQvxYkjRkCo3dFqpdvG9w==
-X-CSE-MsgGUID: 5rGTZIyER9msYV4iKdx4eQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5727587"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5727587"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:25:54 -0800
-X-CSE-ConnectionGUID: FdU0YfSjRmO/lGJFY32Ahg==
-X-CSE-MsgGUID: ZmiOB3TzS7WXkTuYJSytYg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15102810"
-Received: from ssimmeri-mobl2.amr.corp.intel.com (HELO [10.125.108.244]) ([10.125.108.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:25:53 -0800
-Message-ID: <568ddfeb-b22d-45ae-a9df-85ffd68ac44c@intel.com>
-Date: Wed, 9 Dec 2026 08:25:52 -0700
+        d=kernel.dk; s=google; t=1796830037; x=1797434837; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CgKrJsb/ZHlVzH/WlvLvh4rXM/BAQuPKOYf0Txql4AE=;
+        b=PKrO4CT4D+J+9guhp/et4kOL9JroglNn+dsAAY/MoY7TZGNGlqZD/BlB0qmMtNor5J
+         btn37T1Gu3BYYmht1swiyDxSC8Op0KmnUr1tNSd/3P3DkUsrXsQqAbGmxwMYJxEMdRAN
+         KiMQGk8LYxHtVJEQxEmtj7hXTSlQnLJFvWiVTKQIToYebcbxU4UFxME8wtLZ+bwAV5fg
+         lTQ88wphu5Yb85hP3137qdHg4bQG5jyscN8iAl4GGn/oY8/w90BdKr9AU7/W0X7Ysxoj
+         dIprkM34p0coM1F+BF3lbHENsPsjkFRlyQsP0nHsNuoOnR9BwpNEZCwD7rmUvxSm38jj
+         PSdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796830037; x=1797434837;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CgKrJsb/ZHlVzH/WlvLvh4rXM/BAQuPKOYf0Txql4AE=;
+        b=H3Xcyat0DdPM4/NLGHpZwIil00WlEXBpmucR+SSm6X01Hild5TopKwxuzJtAI6a99s
+         PTZ3dMnjAD8Y2Rmmwe8jwU8UFlgtW0eqCEcWvzCMw2dKruu8t3ZrCSaS0BfV/GqunL55
+         LbBcm3uMhlLX82pROQ9XZTIBm+lGu5vbIGx/4UCH/usWwGDZ0VNORqpImmqR1x2abwCB
+         lMa4Uk3pve4iiG+JxUe7n+vMh7yu2cd8Y0txbpfa3HSsEyCL1eM3xpPiRTeLILMNYZN1
+         C0q2SVFk08/NXZkis0Lyd89T9AnJxoHLj1+L2kVPk0n8rJ1cgDSynwI/4VQ3vU5dTQ8Q
+         +khw==
+X-Forwarded-Encrypted: i=1; AL+hErF39t3pkq2Hm4cBP7D9CjR9ysldw384hv3yiHl4dfGpRQYOhEMVHgtQi92u/aGrWdIyKw5tOtug/K5F1lI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/T/59M3e0XKekf0SVA+zewdaYJeCM7nqDyrFAAJ288M9ZdSG0p
+	/nRysAbHG5FIdAZkXjZXfKePqZEOChwmCXxZ0INYNRMu9MOEg2lsxlHcKklMCsS7oi0=
+X-Gm-Gg: AZFdTZfLjutcHgsBD/uUdC9bgYoyBB73gyFQlGoGrXIq84cftVO3JMn1pxubMXsY4ZO
+	GS6C7sPiQi/jz5ywse6DhWKBxJ9piMiR67x1oG3eU6xu6EtCnvmh8nF3tCeIhXr6we0F0Bl21o1
+	uZMyE4w5swmxLFyQWgRr9JbnsDt1f+oJstebUDfq+HbW+LgPt2U1cDfaKKKsrQ3uF0aggqNnDC4
+	TwNhQUbg6ld3Z/EsI769sNkkTqy4RZz2PhyO6zXdLWvbZdVk/OW9rc7/mc4S+nyBp5p46HgSvmS
+	B6j7Fh2qWgKnWnnJLd6ITRhvo/Gmv1VAsqG2slOxYPI1geuRCVT87u29DJBbJXteBr37c8wC6kj
+	zILv54cKM/LmuSzYUnBcXk9VU1xS+KJmLLSBNW2btIfIgor2lI/GOrD7O3pGVCA94KN35AG3CW8
+	lU0nIV7Q3fi53Z9o84bjIejjMnW9wKziN2SIw70rFnXeynJpYp4kKtU+sQa4tuGmY//ednVQOxa
+	eutr1F/fEJMDOcawLfpozP8Q8qWsJAcLH7OUl/p2KbVyaVwerjW/6+2tQKX8Qu+JVdRpJguYkPX
+	+ao/ps5CMB8Bz/ZsjYRVSmycjoYeXrecWK6XuXx+xbmwdnntTUFhF5+Fx/v9mM6GFhxZTFyem89
+	FzzXyCUFDMHUGHjYV+pgMyGdqmDdtmRZtbpYBXLMZx8x0rW0N
+X-Received: by 2002:a05:701a:ca01:b0:1a3:8d5f:6f93 with SMTP id a92af1059eb24-1b5fe88865cmr2651587c88.17.1796830036631;
+        Wed, 09 Dec 2026 07:27:16 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66c8ffsm8855956c88.6.2026.12.09.07.27.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:27:16 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <tencent_7E0A0621177867B4CA1680D37BF741DDE607@qq.com>
+References: <tencent_7E0A0621177867B4CA1680D37BF741DDE607@qq.com>
+Subject: Re: [PATCH] io_uring/napi: use ktime_get() to avoid 32-bit
+ overflow in busy polling
+Message-Id: <179683003452.12440.11125551482098684014.b4-ty@b4>
+Date: Wed, 09 Dec 2026 08:27:14 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,88 +99,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 0/3] NTB: ntb_transport: Lost link-up after a late
- link cleanup
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>, Jon Mason <jdmason@kudzu.us>,
- Allen Hubbe <allenbh@gmail.com>, Logan Gunthorpe <logang@deltatee.com>,
- Frank Li <Frank.Li@kernel.org>, ntb@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
- <axa_BkalxhmrR1nb@z790sl> <41bfe971-aed9-4147-be1d-22c33b8c9f82@intel.com>
- <aximxIOHIYGYMAWw@z790sl>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <aximxIOHIYGYMAWw@z790sl>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
 
-
-On 12/8/26 8:17 PM, Koichiro Den wrote:
-> On Mon, Dec 07, 2026 at 05:52:34PM -0700, Dave Jiang wrote:
->>
->>
->> On 12/7/26 7:25 AM, Koichiro Den wrote:
->>> On Sun, Dec 06, 2026 at 10:09:56AM +0300, Oguzhan KAYNAK wrote:
->>>> ntb_transport can stay link-down after both sides have loaded it. The
->>>> event at probe time sees the link down and queues link_cleanup; the
->>>> peer's link-up queues link_work; if the cleanup runs after that, it
->>>> either cancels link_work, or tears the new link down, or clears the
->>>> scratchpads while the peer writes them. In each case nothing sets the
->>>> link up again until the next link event.
->>>>
->>>> 1/3 orders the two works: link_work does nothing while a link-down's
->>>> cleanup is pending, and the cleanup queues link_work when it is done.
->>>> 2/3 retries link setup on a zero peer MW size instead of giving up.
->>>> 3/3 keeps the scratchpads (except QP_LINKS) in a cleanup before the
->>>> first link-up, so it does not clear what the peer is already writing
->>>> for this link.
->>>>
->>>> What this does not cover, and why it is an RFC: after the link has been
->>>> up, a cleanup still clears all scratchpads and can do so while the peer
->>>> rewrites them on a real bounce. The peer keeps retrying until it reads
->>>> ours, so with 1/3 and 2/3 it normally writes them again, but a clear
->>>> between its last write and its read would leave us with an incomplete
->>>> set; and a clear between the high and low halves of an MW size gives a
->>>> wrong non-zero size for windows of 4 GiB or more, which 2/3 does not
->>>> catch. I did not see either in testing. Also, 3/3 assumes the
->>>> scratchpads hold nothing from an earlier link at probe time, normally
->>>> true after our ntb_transport_free() or a device reset but not after a
->>>> crash or kexec. A clear at probe while the link is still down would
->>>> cover that, unless the peer can write them then. Closing all of this
->>>> seems to need a change to the handshake (a generation number, or
->>>> clearing on the link-down event itself); I would like to hear which
->>>> direction you prefer.
->>>
->>> FWIW, ideally I'd go with the generation number approach, but I suspect that
->>> would take a fair bit of rework around ntb_transport_link_work(). I wonder
->>> how much of v1 would carry over in that case.
->>> Anyhow I'd be interested to hear from Jon, Dave or Allen on this too.
->>
->> Thanks Oguzhan for digging into this, and for qemu-ntb. It made it
->> easy to try a few alternatives.
+On Wed, 09 Dec 2026 20:55:21 +0800, Jingyi Sun wrote:
+> In io_uring/napi.c, net_to_ktime() converts the unsigned long value
+> returned by busy_loop_current_time() back into a ktime_t via:
 > 
-> I've tried qemu-ntb locally after my last reply, too.
-> It's really nice that we can turn every odd case into regression tests as they
-> turn up. Thank you, Oguzhan!
+>     return ns_to_ktime(t << 10);
 > 
->>
->> I think the root issue is that link-down and link-up go to two separate
->> work items that can run in either order. Rather than ordering them with
->> a flag, how about one link work that handles both?
+> On 32-bit architectures, unsigned long is 32 bits wide, so `t << 10`
+> truncates the top 10 bits of `t` and wraps back to 0 every 2^32 ns
+> (~4.29 seconds). Meanwhile, io_napi_blocking_busy_loop() computes the
+> absolute 64-bit deadline:
 > 
-> I also wonderred about a single worker but never got as far as a patch.
-> https://lore.kernel.org/r/i3b4kyeuwyjssav2kne5uhxmltwl2bmug2weyfaujxtrwlkuox@ms6ozb55tmz5/
-> 
-> 053af2b3c6a1 looks good at first glance. Thanks for sharing the PoC :)
-> https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/commit/?h=ntb-linkup-poc&id=053af2b3c6a1
+> [...]
 
-Thanks Koichiro for looking at this!
+Applied, thanks!
 
-Oguzhan, if you agree with this direction, feel free to take the concept or patches and continue with it to upstream. Thanks!
+[1/1] io_uring/napi: use ktime_get() to avoid 32-bit overflow in busy polling
+      commit: b81ab8976999e0a3f5e6cedf533be42327c733c9
 
-DJ
+Best regards,
+-- 
+Jens Axboe
+
 
 
