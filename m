@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825770;
-	b=0oQiveo6CEccGtE64RZ1hX9vjr+2INrLPo+d9J8ZESW+fmTrxlBWIR/qdzuUl339v4bh
-	 V+xMubhqCKl/kuaSOO/Uc454B6srEyeBiWtyRYLoKWaaLwARx7ezloLu8pdcUE+loX9dA
-	 fJJxJ8WCjd3hs9MJuPlsdqD+/AsUFU4COmkgnBgEMeSq3ezwswJzYyV2XkuNiBV+xsGPe
-	 xcNf48eZ9PtvRvM9i1yD2U9fg6fYEj170uAcp+iAC5xemsipb/yGhhVxeHfw/fEoVmO9p
-	 ORlVFatLt8lZX/FIrcNINXvjbiSmQjBuIu3IzaAKMK35juPmjoofU0vmj/lGclZKQKQ==
+	t=1796825778;
+	b=c9WDaauE7u96dYEep4x2SsMvkAwSy7IwmHiWTDwjIzviOm+w1KywytCllMhcYjDH/yTY
+	 nLrS40olUvpa84Ir3WgDvUTZoV8zVl7QQvBYTkKb2df1MnfdoNbGzlHVlMwT27Kh44uxA
+	 GyYR95hVma9Fc9E1TVhFaP068KymjyxnGfUToyKUpbJNARMPLlE2hucwTLjXyicZFhnP5
+	 INDIkQMfnRRyD3CE4+NLiXIOQML+JMASLbRXdBMRuab++Sw7nPMRFCvvMOy11MopUxJcl
+	 TBHrFe4812VAvikGF8J3thtIzx/sacpuqC8XM4wmYO7ErHrDM2SF7BSVszi18sHOLEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825778;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O4Sw+2BP1AWcvVHyG0/fiK6vfNc1K7LvhbW0qea0EPs=;
-	b=zWF/xsS3DhNn4YQsnA4bZMJbBLupu6ZPADj7nKY4IEg3GNn/SERdhWpugA+PDXBZtuKv
-	 NotYNvc8kE1xqG1pNYNEoGJ+L/sAP7Ew5rw23au7zOWiUsl62uDW5kUNh8CtRwdUAXibJ
-	 s8FVAFZn0srojAKsStM0cNgAR5xGrdBDQYYbLxrQqNX7ZkxeczAm13SfTPZ1yQuxwLsuk
-	 MIYlM+hutYU1WEyaEF2bZfX9rCZTUCFoI4W44Dc5z9y+ZDPKfKR+vVzvOtecfSR9lvQj8
-	 nTyLjCGyfd1Fzpcb4aX3SSwPTRebYaWI8oP8C180+Efxi0IRcR7AC7o3c0KJc3OVzJg==
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
+	b=l21HVRy6eFUseLrnCsRLT/sZ3HUIPnARiLfOQOgzpnoTgkS2OG4+/dLGirDWALmMQ+Ok
+	 IAJvV7c8a9muWV7ijH0AhD3lvGEU3w0SJ/v7aXM0Z9QgeDHo8zjw6tUaTJp9oohEvyhhC
+	 tkwDInuD4mD0nG0Vq8jD3B/sWn3PJ4+v3ckxuZIlNGsPuAb9RF8zM5vOmfvQKgn1Gfl9N
+	 wsza/tnLu9iaEqKh4S+vyLnTDnZF8fpZ4X9JKVvYjFmkHI89M/XoJyR5gl0k9rUqTZgqi
+	 tJ+aS4lwNdgpOBYACZZj13cMxgqJAXDViXBBBkuc8SiMiICZCx6aGx1tSZjsijvFijg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0glaWo2N;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="A8/+blKK";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C9F606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:16:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29C9F606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56131606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:16:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56131606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0glaWo2N
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so730483f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:16:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A8/+blKK
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so7043175e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:16:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796825767; x=1797430567; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O4Sw+2BP1AWcvVHyG0/fiK6vfNc1K7LvhbW0qea0EPs=;
-        b=0glaWo2NgL0Pj8U4IxcIXDX3grwyFJ+j0ad9ugUHN9Xgyakult5aGxvNAOLEyo2VgO
-         Pre2LQajLrI2hJP7ZbyWlfbsSwgsvD6nMZNY8OluYorW+OeDKpw09quXZroNlaT4MHq2
-         +OzI5mc1gZ3yPxz48l4GWhDHJiO4c3nc9w9Yn3tyAw/ePvdvx6Wu5so4GiljHSeMajGb
-         ++hXuiIVq8Qn+Jynefm1GaedFHa5xv0yTU+28svhBcOnuY06LUIQuHjbE/rWhKs9iMcr
-         KUzv/VqQ0ioNFa/sHt7h6XgsEo08vyu5VZ8qMQIv02xKvXJvgb0/YORjyaVz42uYiICb
-         lqtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825767; x=1797430567;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=baylibre.com; s=google; t=1796825776; x=1797430576; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O4Sw+2BP1AWcvVHyG0/fiK6vfNc1K7LvhbW0qea0EPs=;
-        b=KYV2fSslv+FxqtJvhRpiuH5yUcnucewyJ7bWIRo/HWp78VKVfSFmkglqC7ArmT2SzR
-         rFr9rDJ4sHtRfemQXGbEOjlst3ytRHYztZWOqDynFu4DX3rsDdRvZcZoxe9igdwvSqie
-         5uRp5Iy1Qwxbeb68a7uQWgUHGQO+CokVhiwbtTfhQRDIEjjGgOOgBu2xD1jmTXDYfL/B
-         tgOtubUK6HoIogQOQuMqb2YdsdiQyw09qoA3695G2TQyVcpmJ/iS//6kNeMbOKF01bCe
-         UwrGNIp4HpgL946iu7LMLwYkD8owhtmSy0sOfsacYHIKhPnyTHvoLhP0ZpAyk1IoDsr8
-         GNSw==
-X-Forwarded-Encrypted: i=1; AL+hErG5M+lk7tAkmoh5+VaTFKhvApRheEJmcG8gCoYJrLskbfyq1x6Zn01RvdWk0TjKw1tvh4cQrVNyh3okoTA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKDqcO0R4bvawhYHKUmI/rMYKEMBcxWOLMERT+ggHmekkaohwg
-	XhaYKLVWbMg2K0RqxoWWAlFpdAusZGI5PF/GQpa7M+dguHDJeDM1VjeV
-X-Gm-Gg: AZFdTZeTAAOkIHpZ9Iw6+tIrg9rLL4z7NZvkcFI8bKdwRXVvptVjv/+o67PQxE+kfLB
-	pU0e/wkO4YrPDnLE5mjtywWuQVLKNGT5t4iCzOiSFXFL28YVVTtI4RLLT6GbqWLIl4kVZSoPm4v
-	+p6lb04CsVc18FWuo9d/8VBMdGaLVV2AoCKKK2jgBorzsXdVo+5c0dRAVDOdAc7W2Y1A3tfEZ+d
-	B6jaRKu/idvISVNI0Jlwp9HqCui9KCvZ6CIx15FJwmaZocgDsCq7vrdNhkMcE9lK6hcnoJlMz4n
-	bPkp0LK2VsYrKaN/FMMdroj4lieE8CrSWI6La8l9DMn7GyxDXEzTbFMvhMXkLw6TJM7GRhVDKoK
-	M9eoFqm+n6PDfSaONqeWUM+8d0546c6IUfPJzJUwbDMYy78jCibji1HNIbNogdOlobNSoje/Y7F
-	+CfMUbhvqS+L1YDak4eza2sKiSe7MFESXgQvZzE7hX5fZt3JHDZ8yre+GY/IfkSzwf2wd9jQU8Z
-	Bxk8pYTndbl389yIrkhm8HQAIU9O7tCxaprlROtvsF6iSXmITkjAvNUjk1g6PZevTvwrQfPz29a
-	BBkY3lI6SHFY+NdAScTb18KL6gMomyWxltkkgS9Zes/OiKukD42P0iL5mZSJoSANgqVsZSJQS8c
-	Sy5ph7Qm3xYL008RL8AeGUa4eGec2BA==
-X-Received: by 2002:a05:6000:386:b0:4d3:3bd9:9b4c with SMTP id ffacd0b85a97d-4e049d9f295mr5410534f8f.30.1796825767282;
-        Wed, 09 Dec 2026 06:16:07 -0800 (PST)
-Received: from [172.24.138.145] (ipservice-092-208-244-106.092.208.pools.vodafone-ip.de. [92.208.244.106])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006a91sm6163583f8f.35.2026.12.09.06.16.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 06:16:06 -0800 (PST)
-Message-ID: <fd9494e7-40d4-4782-967e-dba59a000f0e@gmail.com>
-Date: Wed, 9 Dec 2026 15:16:06 +0100
+        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
+        b=A8/+blKKSlkyplg9SWS3gY/nRkoSkbtQIOZeEjs3RzWLFANmfxyoO6uGkSiemqlJ9R
+         EgMdjpyNltcm5piZht7QVHQbxyiHsf719xtFaYsfjy9Eopz7B+ZHIcqcnmVmR0BVlFxH
+         hfYSQQkjDn3wrccZu9FhmkITgWDacoAmQwBRnRfPTPya+yi28hMR1eBGB2xG2VhsA3aT
+         b1Se5UyWZAy2wOfnWlZdY/s8gsePpE+79/9Lm1HL2DfdlExbtVDWM6dAkqNLHPjp6+ew
+         j2jTtsCz8CyRegA7516eOuagylAgs32XqFf4ta+lVJwBb4Gi0Xhh3qaIJz10D3k+zoLi
+         1wrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825776; x=1797430576;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
+        b=u3tQw5WWQibTK8Db/VI9gQqFNY9FvnHWWS8dyzv9WV0eHI/CDawDL8s3v0myLjw/Wy
+         8dvYUfAxx07AESQ2ahXl3nW2YFiUDAOADgCob5KAy+TKiZrNmU1Vt4bvl2LofMz0poSq
+         VCdLXz9JaYn1ircQA5AwsFqZt5N7oFj/aUsrskUgxUW6kaaD87ljQpkhjOv+xenjIY55
+         lDSWU+jVNNeadcsWU1PhhznlE4t9mBzeV3i7WQ8gpMj/ryebzcQgFyGfURNhVS1F7jbw
+         DKmuKBRKpNO2jms1TRoZ5JBdco/qijfsq4eod6EOuasCCahCK6uYLnvsnZosXzqQb9ub
+         9Ppw==
+X-Forwarded-Encrypted: i=1; AL+hErGW3MTHex/qWl3nZ5CXI6r+TyM5TjMlsDFFDko9z4vzn6TiLVBlXyIUjX5IXf6kyrC+MLi5TbTGwpAlv7I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/RKugjhqhBRrCkXIQgrEkeKCR1AB0mjyG1SgTRAwxq6nu07ceF
+	fz0CMJD6GU1cIiW2xiICH7EL17JRCDJmqVN4QQPUN5AzCIu7ARIHsmww1EfVs4soWdedTVrERB3
+	ddMKo
+X-Gm-Gg: AZFdTZfn6qSLcgIxMywuHJkFiqf6N+K7PdROtu9ruCsblFuv+AR4TaOuM6x2Y9JeH+T
+	v4bCVTVCSDviINhn1cZOoNC4c5bgTplanOqa4IcYqeb4BOPlSpOvIi4ItyDwaWUmpwWLF5iLtn8
+	Aq0CkOaNT6EoGv1kF2T7lq+Ji1ouFOd50YMF5egD3y++2v1PUIDyPj+nSA/FWUWSzlOWoGOSlM1
+	n++u6LPAIyCx0UA0huH2jrfiD7f/SC5OkYXevonSzYdiYDmFV6+xCq6XYhwLNhlnKJlJ9di2zVx
+	rYIERtJSyDQg36AecBHtqffSD9cOEgjcleazWvOANplqUpknUmR8RrLIBzm+mmFVXV/Xl9nqpXe
+	yAySN+awbFhVdMbAqcU4RXlKcQB8Rt+ZYubFmO2As+6y6vGHZ+XS4mAk3ucdXvsJDrhoqwpCDtL
+	rytzhrX2cQDh14QTbx0XsyXhmghXyMsAaMBMUoWsau7bMsmFwSb5h4cDV7+jFxDRbrYkpsGh81y
+	InEpIt84B1kv6UnwqtykGJDY2sN3ywC4E+Ip6fZ04+YQafSFWK8SvaIxzORD131zyEhlDd3sVUt
+	fWUFSkdJqRqCUBXulcqR+hwBiDP/9mOioSHfoaPrnbfWFKnO
+X-Received: by 2002:a05:600c:3507:b0:4bb:71c1:3ca6 with SMTP id 5b1f17b1804b1-4bc0ed1d19bmr56245275e9.21.1796825775729;
+        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11ceaa10sm37681055e9.6.2026.12.09.06.16.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Lee Jones <lee@kernel.org>, broonie@kernel.org
+Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Hans de Goede
+ <hansg@kernel.org>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+ linux-sunxi@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>, Conor
+ Dooley <conor.dooley@microchip.com>
+Subject: Re: [GIT PULL] Immutable branch between MFD and Regulator due for
+ the v7.5 merge window
+In-Reply-To: <20261209083310.GG12361@kernel.org>
+References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+ <20261209083310.GG12361@kernel.org>
+Date: Wed, 09 Dec 2026 15:16:14 +0100
+Message-ID: <1jy09ybkup.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,45 +106,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/18] dt-bindings: iio: adc: ad4170-4: Restrict channel
- inputs to valid codes
-To: Conor Dooley <conor@kernel.org>, Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Ana-Maria Cusco <ana-maria.cusco@analog.com>,
- Conor Dooley <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-2-18578ab50524@analog.com>
- <20261204-unlucky-semicolon-28968a3f3301@spud>
-Content-Language: en-US
-From: Janani Sunil <jananisunil.dev@gmail.com>
-In-Reply-To: <20261204-unlucky-semicolon-28968a3f3301@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+On mer. 09 d=C3=A9c. 2026 at 08:33, Lee Jones <lee@kernel.org> wrote:
 
-On 12/4/26 18:44, Conor Dooley wrote:
-> On Thu, Dec 03, 2026 at 04:19:42PM +0100, Janani Sunil wrote:
->> single-channel and common-mode-channel select the CHANNEL_MAPn AINP_N
->> and AINM_N inputs just like diff-channels does, but they are not
->> constrained at all, so any number passes validation. Likewise, the
->> adi,excitation-pin properties accept codes 9 to 16, which
->> CURRENT_SOURCEn I_OUT_PIN marks reserved.
->>
->> Apply the diff-channels constraints to single-channel and
->> common-mode-channel: AIN0 to AIN8 and the special inputs 17 to 29, with
->> no DAC output on devices without an integrated DAC. Restrict the
->> excitation pins to AIN0 to AIN8 and GPIO0 to GPIO3.
->>
->> Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
->> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
-> Doesn't this just get mostly undone later in the series?
+> Mark,
+>
+> The set without the Regulator patch which does not apply to v7.4-rc1.
 
-Patch 17 does move most of those constraints. It keeps the same limits for the 4 input parts and allows AIN9 through AIN15 and AINCOM on the new generics.
-Patch 2 has been kept separate so that it can be backported on its own. For example- the existing binding accepts adi,excitation-pin-0 = <9> on the ad4170-4, even though the part does not allow this code.
+It is based on v7.4-rc2 to deal with the devm_kzalloc rework that has
+triggered lots of conflict in next.
 
+Mark please let me know if prefer it rebased on something else.
+
+>
+> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7=
+e4:
+>
+>   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+>
+> are available in the Git repository at:
+>
+>   https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-regu=
+lator-v7.5
+>
+> for you to fetch changes up to d339479e1aa758dd50f1a66f601ee144f6dc1d23:
+>
+>   mfd: axp20x: Add support for AXP318W PMIC (2026-12-08 18:53:26 +0000)
+>
+> ----------------------------------------------------------------
+> Immutable branch between MFD and Regulator due for the v7.5 merge window
+> -----BEGIN PGP SIGNATURE-----
+>
+> iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZEbwACgkQUa+KL4f8
+> d2GfOA/9ES23QTL7BM0Fv5HC1RXYEewj+Tfsc0dE/z1kMz5COXenqB/yc5RSrQ31
+> GO8TQreu1rvu9oSX/isCPxEd7GthnXWaJcA1N/RgvrqOWa8/q9njZ0cIQsqEKXLm
+> TZmx2WVP0J8LL79GhuNkkUp690dmA1mhaogekMTT4fTuMRPuB5+nJ04Fn1p+uQkM
+> J3uw5hENLPNGP3TyWiyjyv/fDbFSsI+cnidfkcGpYfkaCua7NFdpXyjiMM/FQeMi
+> X+gHDRbydBUvL88a/e/FKNeEvOtfMyjQl0ilO7zLBYqXncycfir1UkMrO4ars32r
+> khsAjJZePzEEFP7OAchXbrA+DxKacop6dasjNB1PBomw36uukfZ/Ae/fvWOpf2zK
+> ghGRB6jQl5bakkH7pgLlGaFKIeNPZTIWCuFW/mPx37TAosgvcBT2NsJI6JMPsCVz
+> wn3gHcp0Q4Bdjslsh7y+6MAlgiQlP8XR1kMW1RaeTWPBRueYWEvFhEY+ckdzNIuT
+> uLQppSaaoNFLJdcdtt/PXjLu1zpcgnzZDLrXjhKX5pesGjvXhhuwLxEgeXF/tYay
+> UUy+QRh2SsxIaD8lQz7Lcrm/4/phX7JkzmAxTko7ITK5/YFd37y7lcb8YzJjls9E
+> 057Zfh320MnbYd3j5R9h87g+6F/JRe1DUkVVtbdWtoRamghPw70=3D
+> =3DPRdl
+> -----END PGP SIGNATURE-----
+>
+> ----------------------------------------------------------------
+> Andre Przywara (2):
+>       dt-bindings: mfd: x-powers,axp152: Document AXP318W
+>       mfd: axp20x: Add support for AXP318W PMIC
+>
+> Jerome Brunet (2):
+>       mfd: axp20x: Constify axp313 and axp717 cells
+>       mfd: axp20x-i2c: Fix i2c instantiation
+>
+>  .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +++-
+>  drivers/mfd/axp20x-i2c.c                           |  26 ++--
+>  drivers/mfd/axp20x-rsb.c                           |   1 +
+>  drivers/mfd/axp20x.c                               |  93 ++++++++++++-
+>  include/linux/mfd/axp20x.h                         | 148 +++++++++++++++=
++++++-
+>  5 files changed, 280 insertions(+), 17 deletions(-)
+>
+>
+> --=20
+> Lee Jones
+
+--=20
+Jerome
