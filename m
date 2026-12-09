@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841871;
-	b=0qMtGJHnjB2tgVA4mivoyBn+PrpGZfX4Qt6aq0eqabBUyaqb146RXDLeA1qig2mCdf9D
-	 jbhqo1fRX8VCRApaYOMt/sfd2NtGl7QXnYSE0sKdIOCjKNIVcMeJJIPyOo/lqJJ5VQWjE
-	 yrNFeQMozFggRVLPOSrmKDyMqynaFlwneE7JM1xO3IapHW4pBZ+9fACx1lLe34EmvRCbg
-	 FPXFxuCXb5dTRF2/pqKN/3M564rXr8pd86jJQpavrXBRbzz/WSZBUMZY35QOqsWjgJI/I
-	 mspxF2AYGG03gXD474RQPaF1CYdTdIYX22K6/v7pOOtfthrtygOpGMdm9Dih0kD/ncA==
+	t=1796841862;
+	b=zf7lxS0fZdu4wnyFrLyzGQSFOSVf7T8pqEOMAsOvHdV8hAT4i9YshSAwxOdb9Q2VcNjy
+	 vU0mhQEWOM9J6y9tmByr8CXRqA7V+JebT1p/dfleSRdCZooZXSZrltrmGGfr8Ycxafs7A
+	 kuUvPkfOXCguEZg0vzFyttp/86bZMfu1giR9gHezuhJRtGcKT5m8VEmWfbV0tdmmlAwK4
+	 JSm8Ide9fBOhF8KXyaFzVBH1vUXydDo8nwGcgUlCzwOh21gwhfpkhaz9yPCDI8Kx+YRaO
+	 lbc0NgL3oEAZfgkHniZfQC/EjWoXHgQBYK1mYyuY8VPZe5GraQ4sCzvqrVVCIpe9Kog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841862;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CTdmJSmV3zhRnTp+y8BAupzdkgzA0cZDBrubBbj9E7s=;
-	b=1P/n9nuAUTKgvPUgfu9iHOxrkBFyiBHjXP5SiOXT4+yxQFV5ighcXK+Gwg1ombz3RYHt
-	 GkR2G9Adj2c0iqv+LktGCgVK71cP2108ybBthTpjsMch5pcoZzVyVtRpnMvnD4SftMLRL
-	 395YKZtwMsaCgI9yJEs7sE/yhEZxS5FC1Wv1oP3YAGWr0XTewOf0kuh/wkGllJmn/tGMT
-	 Et+xuXF7UH+yNgacWj05vsSqr9Dmn8XFtPcl8m2c2DlzUr0W7JMkYpF5BxXvOlE5ZoLbJ
-	 aqMuIyLnujZtVMhL7O+mSCfDJpVteUbsw+GoWYMeRxsx49LVtjjArjoG7FVtDW+ixrA==
+	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=;
+	b=S/LRdw2yZvtto3Q96YI2monYF9IC3iZ573M3374EILX8Vz46unRvCaZPq7/qfUUfizla
+	 tACUHyIE2lyqGhPYlaCSY33/JNF4ZafylTTnAc5Vi28TBpBX13tM7K+UNaH+4Rp5l+/eH
+	 Gj93At6rHcc5UKshFC/SmUjP9NL2C5cQTQ7+waU2NR4KubyMAcR2az7tmLdkhhsaDzP45
+	 wZW6ySZFwalsEehL4t7bM5tWsOMrwn163pF5pcJnuL519glUK1TxXxhGmYsduYzSNAKwu
+	 cWWODo69j6XMMVUC/fRjb34AInF0CuVoBroXOv+3R7e7T0tohNIA3VFi7qmsFcamxpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ1aMv8m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3+ggZhP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14498606A32A;
-	Wed,  9 Dec 2026 18:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46385606A6B6;
+	Wed,  9 Dec 2026 18:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cQ1aMv8m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CC8F1F00A04;
-	Wed,  9 Dec 2026 18:44:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3+ggZhP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B591F1F00A1F;
+	Wed,  9 Dec 2026 18:44:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841870;
-	bh=CTdmJSmV3zhRnTp+y8BAupzdkgzA0cZDBrubBbj9E7s=;
+	s=k20260515; t=1796841861;
+	bh=xRT5RjS1OGXs2cIZYtqCjva4Eky9c/fkKHQBi/I60G8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cQ1aMv8mBQrJIJldG0/uLHE6983FANskQiVTtaw+PEolX7ZTf9XC/WqC7i0/CgQGL
-	 T+pW0nrXVzTMQNtg13ZDxUd6UGbt7W4bDgTSg9oq2I3G8zmA21bMD01SC6VXijqWTI
-	 NPSSX7YseTIcXrIQZwm3zVjrnkc2SBa37jgSbowGePggVoGP8doLlOqEi5oSFXp1UW
-	 15BFhCXHipxYZuMZ1aN9sgVgf2VJ+HXd+L6apc+0qx5bpmBnYdl5pfnIqxq5dG6WrC
-	 xvyyetG2/8H1U309/SznlzureY6TO2TT6jf05zU/FqiOP5Llvrn0MEvIM4XfNcWBSB
-	 xqZ0utfbYOk7g==
-Subject:
- Re: [PATCH net-next 13/13] net: ethernet: mtk_eth_soc: add RT305x support
+	b=B3+ggZhPuTERFYh/hbkX2hNLAcnW+gaiRtbPohHRQLwX55xdSlcqSm5fzkEhJEBSx
+	 sFyl5y1oRix70CORsVcL5g+wDnDiRwrGtysIMx8Yrhfzpr2EKrjvrdte0xTqJNbiHs
+	 20B5hMw51L8Rc5q1QGL2pW266KsVFVfWqZ9JJFohcML+RwjBsdgeTXa7z0KQnKiCs8
+	 T+hvz9ROr58J/6V9IRhaNpS2+or4x2lredT4yliwFhnHuqTcZWuO0jJmffBgj2lJmW
+	 si5nRXjyKjJTamTPSLaM6DBTQXfOoqi0DZs1LBfI5YhQoNT+uQOhjqZLkxIOoV0ZPt
+	 otjYUqDNCpAWQ==
+Subject: Re: [PATCH net-next 07/13] net: ethernet: mtk_eth_soc: use BIT_ULL()
+ for the required clocks
 From: netdev-bot+sashiko@kernel.org
 To: hjf3108@gmail.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -51,10 +51,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  netdev@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-mediatek@lists.infradead.org, dormancygrace@gmail.com
-Date: Wed, 09 Dec 2026 18:44:29 +0000
-Message-ID: <179684186902.3148.1520422388255951753@kernel.org>
-In-Reply-To: <20261205172152.3142989-14-hjf3108@gmail.com>
-References: <20261205172152.3142989-14-hjf3108@gmail.com>
+Date: Wed, 09 Dec 2026 18:44:20 +0000
+Message-ID: <179684186027.3148.6636535408463402133@kernel.org>
+In-Reply-To: <20261205172152.3142989-8-hjf3108@gmail.com>
+References: <20261205172152.3142989-8-hjf3108@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 3
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,194 +79,78 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message does not match the code.
-- [Medium] rt3050_data leaves .pse_fq_cfg at 0, and the new 'if
-  (eth->soc->pse_fq_cfg)' check in rt2880_hw_init() means RT_PSE_FQ_CFG…
-- [Low] One compatible string, "ralink,rt3050-eth", and one mtk_soc_data
-  entry (rt3050_data) in of_mtk_match cover RT3050, RT3052, RT3350 and…
-- [Low] The in-tree descriptions of the RT305x register map now disagree.
-- [Low] The kernel-doc for the new struct mtk_soc_data field reads
-  '@rt_jumbo Bool indicating that the RT2880 family GDMA has a jumbo…
+- [Medium] The commit message says this change only prepares for RT3883.
 
 --
 
-net: ethernet: mtk_eth_soc: add RT305x support
+net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
 
-This commit adds a "ralink,rt3050-eth" compatible and rt3050_data for
-RT3050, RT3052, RT3350 and RT3352. RT305x is routed to the no-op
-rt5350_phylink_ops. A new rt_jumbo flag and an optional pse_fq_cfg make
-RT305x skip the GDMA jumbo setup and the PSE free queue write.
+This commit changes the required_clks test in mtk_probe() from BIT(i) to
+BIT_ULL(i) to match the u64 type of required_clks. The commit message
+describes it as preparation for RT3883, which requires the fe clock.
+
+> net: ethernet: mtk_eth_soc: use BIT_ULL() for the required clocks
+>
+> Prepare for RT3883, which requires the fe clock.
+>
+> required_clks is a u64, but mtk_probe() tests it with BIT().
+> With fe (11) required, along with top_netsys_warp_sel (43),
+> the probe fails.
 
 > diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> index d442c33ee8d14..e71607feed920 100644
+> index 4099d7c426eb8..83a829bfa0ac6 100644
 > --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 > +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-> @@ -997,7 +997,7 @@ static void rt5350_mac_link_up(struct phylink_config *config,
->  {
->  }
->  
-> -/* MT76x8 (rt5350-eth) does not expose any MAC control registers */
-> +/* RT305x and MT76x8 (rt5350-eth) do not expose any MAC control registers */
->  static const struct phylink_mac_ops rt5350_phylink_ops = {
-
-[Severity: Low]
-Does this comment conflict with the register block in mtk_eth_soc.h? That
-header still says RT305x shares MDIO_CFG:
-
-/* RT2880 family (RT2880, RT305x, RT3883) specific stuff */
-#define RT_MDIO_CFG(x)		((x) ? 0x18 : 0x04)
-#define RT_MDIO_FRC_EN		BIT(15)
-
-The earlier commit in this series, "net: ethernet: mtk_eth_soc: add RT3883
-support", also says the frame engine is shared with RT2880 and RT305x. It
-says the GMAC link is forced through MDIO_CFG.
-
-With this patch, mtk_add_mac() sends RT305x (MTK_SOC_RT2880 without
-MTK_RGMII) to the no-op rt5350_phylink_ops. RT_MDIO_CFG is never written on
-these chips.
-
-If the header is right, RT305x never gets its link forced, and
-RT_MDIO_LNK_DWN is never toggled.
-
-If the new comment is right, should the header comment be updated too?
-rt2880_hw_init() still programs other registers from that block on RT305x,
-based on the same family claim.
-
-[ ... ]
-
-> @@ -4293,7 +4293,8 @@ static void rt2880_hw_init(struct mtk_eth *eth)
->  		FIELD_PREP(RT_US_CYC_CNT, clk_get_rate(clk) / HZ_PER_MHZ),
->  		RT_FE_GLO_CFG);
->  
-> -	mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
-> +	if (eth->soc->pse_fq_cfg)
-> +		mtk_w32(eth, eth->soc->pse_fq_cfg, RT_PSE_FQ_CFG);
+> @@ -5266,7 +5266,7 @@ static int mtk_probe(struct platform_device *pdev)
+>  				err = -EPROBE_DEFER;
+>  				goto err_wed_exit;
+>  			}
+> -			if (eth->soc->required_clks & BIT(i)) {
+> +			if (eth->soc->required_clks & BIT_ULL(i)) {
 
 [Severity: Medium]
-Is it intended that RT_PSE_FQ_CFG is never written on any RT305x part?
-rt3050_data does not set .pse_fq_cfg, so this check skips the write. The
-PSE free queue size and flow control thresholds then stay at the silicon
-reset value.
+The code change looks right. Does the commit message undersell what it
+fixes, though?
 
-The other members of the family get per-SoC values here:
+The clock loop in mtk_probe() runs i up to MTK_CLK_MAX - 1, which is 43.
+BIT(i) expands to 1UL << i, so on 32-bit kernels any i >= 32 is an
+out-of-range shift.
 
-#define RT3883_PSE_FQ_256Q	0xff908000
-#define RT2880_PSE_FQ_128Q	0x80504000
+This already happens on mainline 32-bit ARM SoCs. MT7623 and MT7629 have a
+non-zero required_clks (MT7623_CLKS_BITMAP and MT7629_CLKS_BITMAP). Their
+device trees provide none of the MTK_CLK_TOP_* clocks at indices 32-43. For
+example, mt7623.dtsi only has:
 
->From memory, and not verified here, the OpenWrt ramips driver writes
-0x80504000 on RT3050, RT3052 and RT3350. It skips the write only on RT3352.
-With one soc_data for all four chips, wouldn't the RT3352 behaviour now
-apply to the other three as well?
+    clock-names = "ethif", "esw", "gp1", "gp2", "trgpll";
 
-If their reset value is not 0x80504000, could the PSE assert back-pressure
-or drop frames under load at different thresholds than the vendor init?
+On every probe of those boards, devm_clk_get() fails for the missing
+optional clocks. The test is then evaluated with BIT(32) through BIT(43).
+With CONFIG_UBSAN_SHIFT this should produce shift-out-of-bounds reports.
 
-Is there a datasheet reference or a test showing that the reset value is
-correct?
+The explanation in the commit message also looks a bit misleading:
 
-[ ... ]
+    With fe (11) required, along with top_netsys_warp_sel (43),
+    the probe fails.
 
-> @@ -5869,6 +5874,30 @@ static const struct mtk_soc_data rt2880_data = {
->  	},
->  };
->  
-> +static const struct mtk_soc_data rt3050_data = {
-> +	.reg_map = &rt2880_reg_map,
-> +	.caps = RT305X_CAPS,
-> +	.hw_features = MTK_HW_FEATURES_RT3883,
-> +	.required_clks = RT3883_CLKS_BITMAP,
-> +	.required_pctl = false,
-> +	.version = 1,
+top_netsys_warp_sel is not required on RT3883. The failure seems to come
+from clock 43 being absent: MIPS32 masks the shift count to 5 bits, so
+BIT(43) aliases to BIT(11), which is MTK_CLK_FE. Could the message say that
+instead?
 
-[Severity: Medium]
-Does the commit message match this entry? It says:
+The oversized shift became reachable when MT7988 support raised
+MTK_CLK_MAX above 32. Before that, commit c75e416ccfd2 ("net: ethernet:
+mtk_eth_soc: convert clock bitmap to u64") had converted required_clks and
+the *_CLKS_BITMAP definitions to u64 and BIT_ULL(), but left this BIT(i)
+test as it was.
 
-  RT3050, RT3052, RT3350 and RT3352 have the RT3883 frame engine with a
-  single GMAC, which is wired to port 6 of the embedded switch. It has no
-  MDIO_CFG to force the link with, so use the MAC operations of MT7628.
+Since existing 32-bit platforms are affected, could this get a Fixes: tag
+and go to net as a standalone fix? Something like:
 
-The only difference it explains is the missing MDIO_CFG. rt3050_data also
-differs from rt3883_data in two other ways.
+    Fixes: 445eb6448ed3 ("net: ethernet: mtk_eth_soc: add basic support for MT7988 SoC")
 
-First, .rt_jumbo is left false. mtk_gdm_config() no longer sets
-RT_GDMA_JMB_EN and RT_GDMA_JMB_LEN, and a new branch in mtk_add_mac() caps
-the MTU:
-
-	else if (MTK_HAS_CAPS(eth->soc->caps, MTK_SOC_RT2880) &&
-		 !eth->soc->rt_jumbo)
-		eth->netdev[id]->max_mtu = ETH_DATA_LEN;
-
-RT2880 and RT3883 get MTK_MAX_RX_LENGTH_2K - MTK_RX_ETH_HLEN instead, so
-users will see a 1500 byte limit on RT305x.
-
-Second, .pse_fq_cfg is left 0. rt2880_hw_init() therefore skips the
-RT_PSE_FQ_CFG write, where RT3883 writes RT3883_PSE_FQ_256Q.
-
-The patch is build tested only. Could the commit message explain where
-these per-SoC choices come from?
-
-[ ... ]
-
-> @@ -5928,6 +5958,7 @@ const struct of_device_id of_mtk_match[] = {
->  	{ .compatible = "mediatek,mt7986-eth", .data = &mt7986_data },
->  	{ .compatible = "mediatek,mt7988-eth", .data = &mt7988_data },
->  	{ .compatible = "ralink,rt2880-eth", .data = &rt2880_data },
-> +	{ .compatible = "ralink,rt3050-eth", .data = &rt3050_data },
-
-[Severity: Low]
-This isn't a bug, but should RT3352 have its own compatible?
-
-This one entry becomes the DT ABI for RT3050, RT3052, RT3350 and RT3352.
-The companion binding patch, "dt-bindings: net: mediatek,net: add
-ralink,rt3050-eth", adds only this one value.
-
-The tree already treats RT3352 as a separate SoC.
-drivers/clk/ralink/clk-mtmips.c matches "ralink,rt3352-sysc" to
-rt3352_clk_data. That data uses rt3352_clks_base, rt3352_fixed_clocks and
-the RT5350 peripheral clock table, not the tables used for
-rt3050/rt3052-sysc.
-
-If the RT3352 frame engine later needs different init, a new compatible
-and fallback handling would have to be added after DTs are already
-deployed. One possible example is the RT_US_CYC_CNT write that
-rt2880_hw_init() always does. From memory of the OpenWrt driver, RT3352
-may need that handled differently, but this was not checked.
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-> index fbcdcbd849c50..716dac1536c8f 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
-
-[ ... ]
-
-> @@ -1257,7 +1259,10 @@ struct mtk_reg_map {
->   * @foe_entry_size		Foe table entry size.
->   * @has_accounting		Bool indicating support for accounting of
->   *				offloaded flows.
-> - * @pse_fq_cfg			PSE free queue config of the RT2880 family.
-> + * @pse_fq_cfg			PSE free queue config of the RT2880 family,
-> + *				0 keeps the reset value.
-> + * @rt_jumbo			Bool indicating that the RT2880 family GDMA
-> + *				has a jumbo frame limit.
-
-[Severity: Low]
-This isn't a bug, but this description reads the opposite way from how the
-flag is used. Setting rt_jumbo to true is what turns on jumbo frames in
-mtk_gdm_config():
-
-	if (eth->soc->rt_jumbo) {
-		val &= ~RT_GDMA_JMB_LEN;
-		val |= RT_GDMA_JMB_EN | FIELD_PREP(RT_GDMA_JMB_LEN, 2);
-	}
-
-The flag also selects max_mtu in mtk_add_mac(). When rt_jumbo is false,
-max_mtu is capped at ETH_DATA_LEN.
-
-"has a jumbo frame limit" can be read as "is limited to non-jumbo frames",
-which is the !rt_jumbo case. Could the doc say that the flag enables 2 KB
-jumbo frames in the GDMA, and mention the max_mtu effect?
+>  				dev_err(&pdev->dev, "clock %s not found\n",
+>  					mtk_clks_source_name[i]);
+>  				err = -EINVAL;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205172152.3142989-1-hjf3108%40gmail.com
