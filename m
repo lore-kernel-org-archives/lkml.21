@@ -1,88 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816372;
-	b=d5IECPqLpl7nqdSXuNWt9MUoE0qtQ59b8B97Eh3z+iJL4UIrR+/TxYygUMapZ4ebC5aE
-	 ICys4S0WPTZcIbvfs3qEMblbSY0lUZRkJhuM0z3oAG7zMyRpOSyW3OdPkh83xc/QcCvty
-	 m2gYxTN/v1nBK+tHxFL3k8kjW7/woWfZWS4lePFbSxbmh3pEx5n4ETnhLaTu67ZLD8ZS9
-	 akRHlPAjBSL3PQ7Skho+VIGVV+GTLGQXSLgmWhd1mJ+Ags1v/Dt8vyh0sREzOFuGo3MTI
-	 A6B/Alo/Fl7PsWJnL6FfZH1Ty5cR1EfOIwwd0GKP09vC3kKtb3H/WPWvw3ZDtRI/kbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816372;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IaoIvE6CL/PCWb/pbPThtYDA6gPJvURKx1aahp1sKkQ=;
-	b=KqnfURsRAs+kViL/g0hk0YsttCHfCi9pC2yWBhYcbXOWrus7EDv5mffk5XMekuqhJBUY
-	 5JCQzjz78aHN870gu49pTIu2Nf3wGN2uqqYRH12KijmwqUVDO17iwtKb6BZ2qohFRksLQ
-	 5qdq5VNMWstGqg+5fmqOzl2XJ8d4qGz1X1MHPDR1UGGa5DdifFS8DGgzso229xOoXSJ0g
-	 G0xFsK8VdYnUHncGgfd33eRF+YUTzQGcFOmMixognLB0UtML32i/bdb6AF0ueggaRLsPd
-	 qhEhvzPiV3pxmaH4bW7qs3tYSeHT2+bOIGzsqvtIUCMxZ5JqgCXMnhzNC9cwk8O++ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FQn13cQf;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796816468;
+	b=w7XBMYaUP2/pVR0aReXgl0Lzefc2uTlolQqkfosP/vsIBzUTJImlV4x+BAVgYjjjH95k
+	 t1LkixLJuiy3CKBNaK98+LU6558P+3xD8kzM4TwpSdAOqc7XgMeF3KR2kNfzSvraIMWbZ
+	 xrOGT2lvQsczYrOYirZK1ikciCTJTWXGF/3Ub/8XjXWhtWrjKtimxLH0VLh0wVdISFeCW
+	 LfZ3QD7WPcArPfQz4caOPbDSeFLzIWmRboiGavNZR6HHkbELH4yojKYNvh0DKO8QxNY6c
+	 F2IvNMfZ4L5jC0emaqTp98bFnPxYEQv5StBtpBDuwAy3ur7x2p9st1FjU95Vva4+UNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816468;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=;
+	b=bPDzGgkiH4aVQLgIyKbI69pj7Yk4CaPpVjL3YdBVEDGgdyMCuWW/sahRL313WR1HQrpU
+	 4nEyZPg1oecvGtW0Hqrmnw9AAILfNU2GSUb4jcfZ8ODlmswiYIPb1Zgqn4F3tiNxuBMAC
+	 Pfee778RjEKUenrBiXyxWUJ1V89rvb0oteqQgtLsc8wrEMfODMQS7eyPoe7wezuEzfUTW
+	 MeqtpGj+Yu7fnHxFehQ8v0eHQqXZO71yjC/Lar6zNmRn+zGIPVzm42ZOHOU9XJSQPGLK2
+	 GgbW9ta6/Gxz4MxhdbfmjxrGAo17LygzgmvaH2Spxqt/Tads7MF9NgHR/Oq4p9oLaeg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga4DD1b4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF58606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:41:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga4DD1b4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796816468;
+	b=GFq4k0LIIL0f8qQF+2fVFthEUg4eLcDyIp8SXNhgkgu/jgCjRcOQ+NnQiyfjDRH31OPJ
+	 /aPrwqUIBp9eDhW5oIsb+Ir+igmw+FDE3aO+vPZ/53tXya7m3RThO/mrcQbKo8OgAsBhE
+	 z9Bz/SFYBOXEWTj2PQ51yg5GqRzwcw3NrWyNweYte23Hk7Ao33SVaAZhT1Ui7Kikp77GE
+	 YolCk3ZhE9WsKl1Aum5REr4UsOEb7LngbTlv8XiYwJybitu5BKdiHLEqFE99B7jDcJRsP
+	 tLSI2jw9/tzy1xLa/E5nnmZaQtZiC/QGKIKcZlpSPMSvqFbfU5WiLPWpxsZor3m6oSQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796816468;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=;
+	b=yU3f+RQngGynvIN5WpNtF1yVLEG9Tq1ZCBYfM1HTz2uOsXaME01999za+VorxoTwKxFF
+	 JYBwbh1tXs8zt/WhnUYbAV7CIdp1Wm/MXxBczj7zU2HFX3g/aGjEOvb7eugJD/3ml+GrP
+	 5wa9w5ahM8UPz1IymFiHYoWuG3ey9IyDGm5Cf+x/zgCkkKqZySkFcJbZsjaNbECICYkhX
+	 kI2CWcrl3gIVpdqKtrBlpKhtg0qLE6/cKpnHz/dKqmNrqfLrdmu0eoqbhgNYTM0fwRoNs
+	 np9AZtNCYFK1hGpXBYOLbBqzpnMxLaqya8k0Mm7AwlrGBevCnobNJY9pOgoHp7YcKJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52F22606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:39:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52F22606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=FQn13cQf
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so4319395e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:39:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796816371; x=1797421171; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IaoIvE6CL/PCWb/pbPThtYDA6gPJvURKx1aahp1sKkQ=;
-        b=FQn13cQfitH1dhpZsP0q0+rS6Th1RDzm1rQ7r++TaDUlKhjWL0VRCoXdcD2s5vQX8G
-         +yrjZa2p4RE3DC3vhgOc7OXYPpZQq9vOBLi+WgNu0qlavEzlTozd1jiz3Iy++CC1JPLe
-         YY4ueqNMo8BWpgcwJqcsmczDKbBy9wtaeeA/IcpJY8PCwWSb78vD334MYVwcUTXS7lGy
-         g3xFi7Q80NsDMrRbCn+LS0ph6jpq0IUCoF4JfTxD2CReUcYNTxP0x8SoM/MDDQ03uc+R
-         /RA7aR0t7tT2WvCPBt9OoZO4Vze0FLxg4AoR4zNYwruTOMT5Y4wE8cJLI3zQUvhsF70a
-         dF0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816371; x=1797421171;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IaoIvE6CL/PCWb/pbPThtYDA6gPJvURKx1aahp1sKkQ=;
-        b=i10mIVyVMKNaoq1H6MLC4r/YL8hxi6xfJdDWi4n+SezQinY1bjoZD08TSZ18N92Jyz
-         hJ5XbO9VMSKoB8B6sxhg1oQXlUbsASnUlnFZKDomXhKVVKfEtvIfr5ZHbyAtcXiCvNRG
-         8HcKG7M7J4h2XKAKLUbPtbCyr9RBX2HU8kwrg9ln3SsnhXgr2A2dl/DzxUkwjgFLfhUZ
-         ghXfF6LLXwc+gAWySnZjC5nEqUHKjoyQ3XYi8Mj2nxNPCRqea9/41XrEwgpTmaRxLuhH
-         N74/SyczCxyLuQi3km4UjnAAQ5Wh0QfcluRhijiBExUizBiEsDKYd8oCPntiMpDmStso
-         fVBg==
-X-Forwarded-Encrypted: i=1; AL+hErHaDl3fzaVh6FT5sR3yP8cXwq17tHN53B1HC4sVGYkjKlnUDd1FgEirsGjeFAA6s53vBANA41U8KNtPAkQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AWkJF/ZgrdIahJ4Q9it5uNHPCfr1ivCr8Quu7qiHPbqORR6C9
-	yJwERee9DKFTpn9HKKLdUnm/pxCSAeTirSwsqm4FB/0bzJWgH2SdLWC/KUhtZrTj1Ik=
-X-Gm-Gg: AZFdTZcCBVAvBFmdE+7VvVurnLSt/epOXsPkinibPu5mNfzITrULvYlvnt2nMGDEO9O
-	0SAi8sTXpIGijntb+wvJYRGO365zDVZMSY5MhgbxRKyDuP3Vc3QKdtVyCxtRC4SwQpr37MNNcuG
-	zGArTCpMpRzmWEuZuZkgU9IfQ3N2+ZkCovLH5nhwvv/w006kYy3+ew5vEq1V3UvYJLtVXJ1tRis
-	RV10OwmG/1iwhNasXtQPN89nIYa/VVQi0TeToAiTxe+UFFABD/xBVOSYl862oBEdGl8A8aYZnOt
-	eDrAbuFvTBk9dOGlHrJC+KrQ5KvAXapr1VjFdHP77xwhdGczMKuk4hhY4fd8UeTdUIy8ssxb7nf
-	YgYBjbFZSqvlw6ffad/3N4Vx5dhWSZzYjjYf1N+UxR/Sk40Tv3EO1oW3gLqbyS8pWLGhsO5F6Of
-	sHdouZ4xKGDGmeWcp1s9QqGvNsKGFuB6pwtzL1zlhZ8RYh91cHQOzXoe2csfI4tg+N2FHFVkyl/
-	eTeFV5ORaSYetKJgpn6xnLmVUGAuDt3WSKRO8Y+SpXBgr8TywsCPbnsUtTerPmLy51Oygt7QPk/
-	r7INakut6rfREHaFXtNxtKnsWQFbC577VWdBCV9yj6Dhv3Qjl2GbhErwTaEDG2xhdycl9no=
-X-Received: by 2002:a05:600c:3489:b0:4bb:680f:9a3 with SMTP id 5b1f17b1804b1-4bc0ecc557dmr39271345e9.2.1796816370731;
-        Wed, 09 Dec 2026 03:39:30 -0800 (PST)
-Received: from ?IPV6:2001:a61:1390:4f01:37b7:f55f:9186:f9dd? ([2001:a61:1390:4f01:37b7:f55f:9186:f9dd])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02e188fb7sm5669273f8f.42.2026.12.09.03.39.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 03:39:30 -0800 (PST)
-Message-ID: <a784585a-c166-4c52-b934-d39315d94ab1@suse.com>
-Date: Wed, 9 Dec 2026 12:39:29 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 41E6F1F0092B;
+	Wed,  9 Dec 2026 11:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796816468;
+	bh=rNh9ZZFhBmOwJR2C4u9daItwMJ6q4Gg0FGvbGcW19h0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ga4DD1b4fLWisWz4YJ5ptpw6iTPX/+7PH386dBFu/c3Wy2irHHij7CSTHTZ9/FH9A
+	 f/ymKj1K3GOP4FPIlPSdq26GKxuI651CFEr7zVsMYC6hQgrmiStRb4n+XjvcdlB+0y
+	 I5NuOKX42cPJJL7TOWixbt5UhhY6SbiPG8fqFgw8JFscdSjKxVocQeuTv8t89DfLNV
+	 c0qnILSRQaH/JCkr7YjD9V9y/Rb2uTJJ043Zy0ebxbmE24Nib98ePhqUanGPq83Pec
+	 mp9BA36L7U4aaPTawP6xAgCltdfPXKUn4ryrnSTpMGv5pqmYUjUYrxeYj7UYgGYJpd
+	 ohBgXUE367Z7A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 97979518AF;
+	Wed,  9 Dec 2026 11:41:07 +0000 (UTC)
+From: Congcong Yao via B4 Relay <devnull+congcong.yao.mediatek.com@kernel.org>
+Date: Wed, 09 Dec 2026 19:41:05 +0800
+Subject: [PATCH] memory: mtk-smi: Use contiguous MT8189 IDs for OSTD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,50 +82,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/5] USB: core: add helpers to kill and poison several
- urbs at once
-To: Mateusz Sikora <ms1qaz@gmail.com>, Oliver Neukum <oneukum@suse.com>
-Cc: sashiko-reviews@lists.linux.dev, linux-usb@vger.kernel.org,
- Alan Stern <stern@rowland.harvard.edu>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Johan Hovold <johan@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261208160626.17200-1-ms1qaz@gmail.com>
- <20261208160626.17200-2-ms1qaz@gmail.com> <sashiko-outbox-257026@kernel.org>
- <6ab68394-1e32-43ed-9121-627525ba0584@suse.com>
- <CAJVRaEX+4MJqAnQfQo3ketdUtaPvSSMXWo5MaEnWMHAPOjD2dQ@mail.gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <CAJVRaEX+4MJqAnQfQo3ketdUtaPvSSMXWo5MaEnWMHAPOjD2dQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-8189-smi-ostd-id-fix-v1-1-e5658ef3eb54@mediatek.com>
+X-B4-Tracking: v=1; b=H4sIAFA+GWsC/yWMSwqEQAwFryJZT6C78TtXGVw43VEjqENHZUC8u
+ 1GX9R5VOwhFJoF3skOkjYXnScG+EvB9M3WEHJTBGZdbZwosbVmhjIyzLEFPbPmPoaG0MK1PTZ6
+ Bqr9IOt/ZT/2wrN+B/HK14DhOSvt+rngAAAA=
+X-Change-ID: 20261207-8189-smi-ostd-id-fix-dae470fc4065
+To: Yong Wu <yong.wu@mediatek.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Congcong Yao <congcong.yao@mediatek.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816466; l=3084;
+ i=congcong.yao@mediatek.com; s=20260722; h=from:subject:message-id;
+ bh=H5/wmrXfvv0aK/N6qBeZZ8xpLR8lodQPeOjG8ni8EPs=;
+ b=rRkykhKlLlpHsMhQ3IkOu8+G+DsJcMPjkZcst2yXVkHsXsjvkECBhK5RdWTREg9TpHiponU4v
+ 3p4Pb9FSn4CCQ/dnImD6bNsvMy+b37Lq0i7DS1ut9Xy/hr8wjFKmCok
+X-Developer-Key: i=congcong.yao@mediatek.com; a=ed25519;
+ pk=tIrmGxKQQxnfyb48iCCd19063tppPj89U3nupGYAIxg=
+X-Endpoint-Received: by B4 Relay for congcong.yao@mediatek.com/20260722
+ with auth_id=889
+X-Original-From: Congcong Yao <congcong.yao@mediatek.com>
+Reply-To: congcong.yao@mediatek.com
 Content-Transfer-Encoding: 7bit
 
+From: Congcong Yao <congcong.yao@mediatek.com>
 
+The MT8189 memory port binding assigns IDs 0 through 12 to its
+13 SMI LARBs, while the OSTD table uses physical LARB numbers.
+Index the OSTD table by the binding IDs so that each LARB gets
+its own settings.
 
-On 09.12.26 12:02, Mateusz Sikora wrote:
-> On Wed, Dec 09, 2026 at 11:33:47AM +0100, Oliver Neukum wrote:
->> On 08.12.26 17:28, sashiko-bot@kernel.org wrote:
->>> Does calling usb_kill_urb() here repeat the blocking, memory barrier, and
->>> usb_hcd_unlink_urb() work already done by the first two loops?
->>
->> Yes, but it also waits for the completion handlers to finish. Hence it
->> cannot be left out.
-> 
-> The wait on use_count covers that as well: __usb_hcd_giveback_urb()
-> decrements use_count only after urb->complete() has returned, which is
-> what usb_kill_urb() relies on too.
+Signed-off-by: Congcong Yao <congcong.yao@mediatek.com>
+---
+The MT8189 OSTD table uses physical LARB numbers as indices, while the
+memory port binding assigns contiguous IDs 0 through 12 to the 13 SMI
+LARBs. Reindex the table so each LARB selects its intended OSTD values.
+The per-port values remain unchanged.
 
-Exactly.
+Based on commit 29beb21c21ad ("Add linux-next specific files for 20261204")
 
-> The helper is in drivers/usb/core/urb.c, next to usb_kill_urb(), which
-> waits in the same way, so no driver would touch use_count. But the
-> second unlink only costs a lock round trip per urb when stopping them,
-> so I'm happy to keep usb_kill_urb() there if you prefer.
-Well, we have a helper for an aggregate operation. That should
-not rely on interna. Now, you could write a helper for that wait as well.
-In fact, probably you should. If we centralize an operation, it should
-be as good as we can make it.
+Changes in v1:
+- Reindex the MT8189 OSTD entries to match the binding's LARB IDs.
+---
+ drivers/memory/mtk-smi.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-	Regards
-		Oliver
+diff --git a/drivers/memory/mtk-smi.c b/drivers/memory/mtk-smi.c
+index 5ec277fea04f..b66292fe2f7f 100644
+--- a/drivers/memory/mtk-smi.c
++++ b/drivers/memory/mtk-smi.c
+@@ -426,24 +426,24 @@ static const u8 mtk_smi_larb_mt8189_ostd[][SMI_LARB_PORT_NR_MAX] = {
+ 	[0] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+ 	[1] = {0x8, 0x20, 0x20, 0x20, 0x20, 0x20, 0x10,},
+ 	[2] = {0x7, 0x7, 0x4, 0x4, 0x1, 0x1, 0x2, 0x2, 0x7, 0x7,},
+-	[4] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x5, 0x1, 0x17,},
+-	[7] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2, 0x3, 0x2,
++	[3] = {0x2f, 0x1e, 0x9, 0x1, 0x1, 0x1, 0x1, 0x2, 0x2, 0x5, 0x1, 0x17,},
++	[4] = {0x20, 0x2, 0x1, 0x1, 0x1, 0x4, 0x2, 0x1, 0x1, 0x2, 0x3, 0x2,
+ 	       0xa, 0xf, 0x4, 0x6, 0x5, 0x1,},
+-	[9] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4, 0x5, 0x2,
++	[5] = {0x6, 0x3, 0xc, 0x6, 0x1, 0x4, 0x3, 0x1, 0x2, 0x4, 0x5, 0x2,
+ 	       0x4, 0x2, 0x3, 0xb, 0x1, 0x4, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+ 	       0x1, 0x1,},
+-	[11] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
++	[6] = {0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1, 0x1,
+ 		0x1, 0x1, 0x1, 0xb, 0x1, 0x4, 0x6, 0x5, 0x6, 0x1, 0x5, 0x2,
+ 		0x9, 0x5,},
+-	[13] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe, 0x4, 0x1,
++	[7] = {0x2, 0x8, 0x8, 0x8, 0x4, 0x4, 0x4, 0x4, 0x4, 0xe, 0x4, 0x1,
+ 		0x6, 0x6, 0x2,},
+-	[14] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6, 0x4,},
+-	[16] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
++	[8] = {0x1, 0x1, 0x1, 0x20, 0xe, 0x4, 0x8, 0x8, 0x6, 0x4,},
++	[9] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+ 		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[17] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
++	[10] = {0x1e, 0xc, 0x2, 0x8, 0xe, 0x2, 0x1e, 0x10, 0x4, 0x2, 0x2, 0x2,
+ 		0x2, 0x2, 0x4, 0x2, 0x4,},
+-	[19] = {0x2, 0x1, 0x3, 0x1,},
+-	[20] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
++	[11] = {0x2, 0x1, 0x3, 0x1,},
++	[12] = {0x7, 0x7, 0x3, 0x3, 0x1, 0x1,},
+ };
+ 
+ static const u8 mtk_smi_larb_mt8192_ostd[][SMI_LARB_PORT_NR_MAX] = {
+
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-8189-smi-ostd-id-fix-dae470fc4065
+
+Best regards,
+--  
+Congcong Yao <congcong.yao@mediatek.com>
+
 
