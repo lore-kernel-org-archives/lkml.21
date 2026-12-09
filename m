@@ -1,89 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826808;
-	b=sR6Xp/J3ISggJpfLrSJaRsMW+azoU6O+IbzbHd+F5NqcRTdV5c28WJ38OVfgr+9xflxw
-	 CCHV6pdsFk+lhIalT8d4OgUK9VKY0F3loc1xWMjFWYTB93IYMxP3KvEH6oPRiQrW2bbfI
-	 beueZS/Uzw3zshswNsAepsnOcmzLpXDqwoSckNJxRpeecfOMh3msRb/fDtqm+TYIkAyrO
-	 +duODpdmLER1IexGE8F/0DskQOwjD8aIVGoQ/WmM/m5tXbNX027p3Fgf7flW1FX/9e5LW
-	 LSA0XaErxUyukWHzICzkNA2p1TVnouRRfwngKYfQCLegzAKKCJbuAQ8glwwFKiOi+HQ==
+	t=1796826810;
+	b=46T5MQBWq1RkO+6e4IpneiW13PRxdGfqcbQWnxufg1DhUs3t2l1IXe7nVE1BnOkxHRwZ
+	 01pCTZLezxUi+sd4m7jsQ+PV2hAn60vLSb+nAi+f5YnKFq9FBYiERO/8kFEVDnnkfAzPu
+	 FfxrJPuk3A7Si2qbOywg4BekH0Bl3dfjHnKCXHWPJsuH08DGGoNwlp572WSqwuYDqzvm7
+	 0go+nh0zy/qXOnHUdBviOBxbpYJV+WRYla5gKPO3o5bkWcaCmzLUIxig/g2FMkbqojSx6
+	 fNaLRWDxdGjenQeO9qp7elVugX4JotzHx2LHZXB04LiH/vSHNMPtoIDGsWaRUKi3zJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826808;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8LBaG4kmLx7zUa/Q+Gn1wlgvJF8htgHrailBv01j32I=;
-	b=AtF9l55iu3ZDHhP3QOhxWW8xhtAfW8uA+pR/g1OufG32iGVUoE3REjx2Vd70hfljdozL
-	 sPA1TwQmEZUxWF92EEuxJvHjjTWZgxt1BjTGwbXHZdaxS9tnIw+Pl8NJDW98jWX6uz9CF
-	 YjP3Xd5wP97/9xilyhHZLS2ga/Ia2S0+uc/LGrLj0roY5aVkywOipPKwKOtkPjJOxBm1N
-	 zdMwoqKR/n4LBOgldigFg2mRbqbbvWI61KezpZhT3nRf/1kYD0mWH9UY/Rrj1cTwN0ai1
-	 A1AIfUEfJFZ/BWGybY2AUIogcRoKo09tdtub3hI6G8E0Ac+xnvVnGvxAlLNBiJlAMrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826810;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+	b=WiDGhemJPzD5i0MaPRS+QGlYFdCEHsJ8odc1NnDlpIpG+ub/UIKeVROIVGu/xXTgl9Nq
+	 gXFyn58FBo0f28rGhzzaUIXInmSMsFqPNLmDn6iwrsMLFQRAjeP6wLIfVXBj4vtXm5o+p
+	 b/C0AEjraCVkxvO5wzFQu/osuxowVK2Hxtv59HBWZ2lN4q+3z0hpM4CFm28JpSIrMzYvG
+	 3IPcmin32KsSl5SaEu3stgEIoSFHn7Zoh9aEkq3KPNjmtY7lF4ghroPUYiHQMK8CU8L4x
+	 BzojHXSUixj88vdiVaTVbteQMzSlahC92fil46oxvS19K7z9wni5glSPhZFtOUTuEWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=JACxnGTL;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="aD/hKIjH";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ItHfgizj;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C87606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C87606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB48E606A33E
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:33:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB48E606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=JACxnGTL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=8LBaG4kmLx7zUa/Q+Gn1wlgvJF8htgHrailBv01j32I=; b=JACxnGTL5cneC3LBGB0ymTAltD
-	lMD41jph76/bmq1sRn7dslyI3W/cJtlW9wtrUXf4QMrFX56q7glLCwtQINx3wzwo8dYf2hDiPbzn7
-	WKRDIAaKQmtyUZLg8101iOAqcezA1bUjkSYfA43RvNScq+tvgiOR8xRb0ZKUc509u7IgxA1NcRODP
-	AzyHZuACicaTHiTwvCb/kITUtAHx3dWjoSAigrpymCZPZqZk4EYbN2/fRvLNlFeoXyEE8MP9/GFae
-	6BXcNQN1q9drkX4HX4hLGDMyk/jqTzJStQdoljN1AZ8kfoOoIExLk4jj1zo0gFiArdszM/TZb52Kj
-	UE8jAM0A==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIjI-00000007K2W-2vBG;
-	Wed, 09 Dec 2026 14:33:12 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id A21A5300607; Wed, 09 Dec 2026 15:33:11 +0100 (CET)
-Date: Wed, 9 Dec 2026 15:33:11 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: John Stultz <jstultz@google.com>, LKML <linux-kernel@vger.kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Suleiman Souhlal <suleiman@google.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Metin Kaya <Metin.Kaya@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Zimuzo Ezeozue <zezeozue@google.com>,
-	Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	Xuewen Yan <xuewen.yan94@gmail.com>,
-	kuyo chang <kuyo.chang@mediatek.com>, hupu <hupu.gm@gmail.com>,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	"zhidao su (Xiaomi)" <soolaugust@gmail.com>,
-	Hui Su <sh_def@163.com>,
-	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>,
-	kernel-team@android.com
-Subject: Re: [PATCH v34 05/14] sched/proxy: Clear blocked_donor when the
- donor stops donating
-Message-ID: <20261209143311.GU2883950@noisy.programming.kicks-ass.net>
-References: <20261202035248.1210026-1-jstultz@google.com>
- <20261202035248.1210026-6-jstultz@google.com>
- <20261209131253.GA2668804@noisy.programming.kicks-ass.net>
- <c738f803-ba97-413c-8e2c-3a80bb8c6ca8@efficios.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=aD/hKIjH;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ItHfgizj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796826810;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+	b=aD/hKIjHXdW3/oQ//mwKoRYUy7sFch1U51b/C6DS89k2gXUeTMG3HyxyIMra6AhiR/ftEP
+	7ZzrUYdfjdpmV+8Y8l6EEiOtyzL1rMm7HrldHxcowg1z7WNt9bUtYOqXre75sB4/EluPGJ
+	wrzUOL/nAFk9NZoc4FoW9j3GsZo/atk=
+Received: from mail-ed1-f69.google.com (mail-ed1-f69.google.com
+ [209.85.208.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-609-WCn0nGO7O0S1NQyC4jU3lg-1; Wed, 9 Dec 2026 14:33:25 +0000
+X-MC-Unique: WCn0nGO7O0S1NQyC4jU3lg-1
+X-Mimecast-MFC-AGG-ID: WCn0nGO7O0S1NQyC4jU3lg_1796826804
+Received: by mail-ed1-f69.google.com with SMTP id 4fb4d7f45d1cf-6bc4889feefso542418a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:33:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796826804; x=1797431604; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+        b=ItHfgizjUgjG1QLsy6GZmFMFvyuNikO1MCpLGJjS+My6L3mWoPIHkkthYfNBSnMIx6
+         fXuCItXlAv4KwUNfe96nhLFH5dy2zTYmtKdb1pqND3K9U2ocj8AIq1wyU2/qdEwfpaFZ
+         r3NCG1t4yspn+o/xVSMfu6eznBWo645B5cFK2qXrwCJ5PLt4bpyArEYoP3qpGor8vQJ3
+         5zdulvKS6JUh6QmebbFxJskOA4ox5HEHxVU0C5x/hVT28mgIxcYRHlGzlJKFhLjw8QXz
+         mgmrXnKQP5xwF8aTvWwwvyYFYIZywXfy4s8cU7vePtJqP4WvLek2KE2hd8UeSQpjDFEu
+         E9fQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796826804; x=1797431604;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+        b=Qbcb/mfsU98SGO1dZd7WTiz3agu2NamFrt5Nb40LOP+/MMjwafZ2LIOjFsUGP9pfSX
+         UzgLYIQk9iLmHEjMVB+v53rvPqpU2ptWr15TeOigy0tJQIbrYmPLhywj8CzoMV4lA9/a
+         2zOfkymOW/lLFGvQIxeY2L25fA12rW1QANLKExyij1CKm0WPxrz4Qp1XhNginI0hJyIS
+         avwgmflDqURurssQmmtJidASOTLFVAdM4cETlF0vFy81/GfM66DSZxFl06QkY+OR7eYI
+         neFJSgnMQXQgAPeIxSp59cwOWBYn3W+ptGEGnn1xGFR/bPFFG/uGGzrXFAvVg5hfYg2a
+         HKuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFSBb4e4GUEQRsVoPVlM0EBZsfMXirXofyvkDohVTKaObf1UI7AZ6ULNK02Tw2xS4/qaKA+5MVE9xoR2RY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGftU1NTb4DWIVnY8EWVEutPkAeyA7uirGagdEhlfJ1fKy671Fb
+	5JgieUKTkfcq+1kvOMMK+belF4aK1QjxSHL67Q8qublP57DN1lK5W0hbaJELirU5r6IGgJnac2r
+	illDhMQKAl1T7GPK1bkwOrBa2dRBN7xecZdVLtSXMLYGnEYl+v2roG2mCDKDBxM3kVj47ek+DzQ
+	==
+X-Gm-Gg: AZFdTZez06jbGtmRO8Ye/8D90oCNZldEbgdXj6xx49XgdE0hCyPSn9GMVGhU7aCfd2Y
+	oNZoMm6VM0wV7WH8olxZMUpO8XBTWps+yTs9Wn9GVM4je7mvgBIbgEb7ax7CJp0TosrXk+dOzT9
+	VQk/eek/+4JwCmm5RVk5gKbRE2HNsQ0YJqO6ESDIdd6DtwwCpI9PnJkrdtHC3Bu4SSVZqG9iCsU
+	pO5gb2oXIZk4oGsXH3TX6zxUeU27v98Y2Fb2hIE9ar5dinkZrTgmTwQ9SExIMUtXGRPpF/RlHg1
+	QVKDQWwQIX1BXzJrmW91WuM4XWX9dS4Wat+UqN9s3MGAz/1uGc6shXEk/wQ0a3dZ2tdE3ufBDXj
+	OiChPJ4Yj7l7x7W4/B/+NKOv5gVj9y5yLZOD6aZuom7wLiRqezD++Tb9imqDVAbaDiZAJidfnfd
+	uDBRMyPxcH0y/PRNz9rq/5yn8EUeTkhkUaaRRAosv2Uy1G0S84d7hxK8irOE/iHEi9lCDa4NWHu
+	qhQawN3OUbJ7xUEiwJkKq/K4JXGfO09MHs+iBAgYgl/m0VpJLB9
+X-Received: by 2002:a05:6402:e86:b0:6ba:eb4c:aa6f with SMTP id 4fb4d7f45d1cf-6be65e1a6c1mr1888223a12.10.1796826804509;
+        Wed, 09 Dec 2026 06:33:24 -0800 (PST)
+X-Received: by 2002:a05:6402:e86:b0:6ba:eb4c:aa6f with SMTP id 4fb4d7f45d1cf-6be65e1a6c1mr1888205a12.10.1796826804166;
+        Wed, 09 Dec 2026 06:33:24 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66660728sm810774a12.25.2026.12.09.06.33.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:33:23 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Yiming Zhu <zhuyiming@kuaishou.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] libceph: fix NULL ac->ops dereference and hunting state on auth failure
+Date: Wed,  9 Dec 2026 14:33:22 +0000
+Message-Id: <20261209143322.2712290-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261204082344.3384434-1-zhuyiming@kuaishou.com>
+References: <20261204082344.3384434-1-zhuyiming@kuaishou.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,66 +123,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <c738f803-ba97-413c-8e2c-3a80bb8c6ca8@efficios.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 09:16:16AM -0500, Mathieu Desnoyers wrote:
-> On 2026-12-09 08:12, Peter Zijlstra wrote:
-> > On Wed, Dec 02, 2026 at 03:52:33AM +0000, John Stultz wrote:
-> >> But the donor can stop donating while the owner keeps running. It is
-> >> woken,
-> >
-> > I are is confused; owner->blocked_donor is per necessity a blocked task.
-> >
-> > Per patch #3, any such task waking will cause a reschedule. And thus we
-> > re-evaluate the whole thing.
-> 
-> You are right for a wake-up on the owner's runqueue, on a preemptible
-> kernel. Patch 3 requests a reschedule there, and __schedule() then sets
-> blocked_donor again. The owner schedules at its next preempt_enable()
-> at the latest. Until then its CPU reports no RCU quiescent state, so
-> the donor cannot be freed. The changelog should not list the wake-up.
-> 
-> >> or a change of its scheduling class
-> >
-> > This one is fun. But I'm not immediately seeing how its a problem. That
-> > is, we should reschedule if the priority of a blocked task changes,
-> > simply to re-evaluate the proxy chain, but without a wakeup, the task
-> > cannot go away.
-> 
-> The case is a switch to SCHED_EXT. scx_prepare_setscheduler() takes
-> the blocked task off the runqueue with sched_proxy_block_task(). That
-> function reschedules only when the task is rq->donor. In a chain of
-> three tasks, owner->blocked_donor is the middle task, not rq->donor.
-
-scx_prepare_setschedule() is broken and will be removed shortly:
-
-  https://patch.msgid.link/20261126111649.208476-2-arighi%40nvidia.com
-
-But this then wants a change around there, not somewhere random.
-
-> >> or of its affinity takes it off the runqueue.
-> >
-> > Changing the affinity of a blocked task like this should not affect
-> > anything as long as it is on the blocked chain. Such changes should only
-> > take effect once it wakes up again.
-> 
-> Agreed that it should not. Today it does. affine_move_task() skips
-> rq->donor, but it moves any other queued task that is not running. The
-> middle task of a chain is such a task.
-> 
-> > I'm not entirely sure I see this working; per #3 any wakeup, which is
-> > required to exit, will cause a reschedule.
-> >
-> >
-> > What am I missing?
-> 
-> In both cases, the blocked task leaves the owner's runqueue before
-> its wake-up, so patch 3 does not reschedule the owner. After the
-> switch to SCHED_EXT, ttwu_runnable() is not called. After the
-> affinity change, it runs on the new runqueue.
-
-I'll dig through the affinity code. Mostly you appear to fight symptoms
-not address root cause.
-
+Acked-by: Alex Markuze <amarkuze@redhat.com>
