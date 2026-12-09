@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784167;
-	b=V/Dj4mjCI8E+/r+xgOtfduO2liMm/bV67MysLKOLNIxAnenR0ke0HD6vqD7WkJ2FLgIe
-	 LpC9rjVzEQ2v+0vlwQXDaVu/2Gpbx+1Uid3O0Bj3sAdWrfRLCLtZXNpTgq3FFL3tGiA2c
-	 duzJy4YdzykdLg1GsN3bM/8RubMcQY6f/w7DYpjA7JGdusPETTI5754BcCnMv/RFiIPa3
-	 iuDQDHTm+JUi4dJJkUsQXSrFI8FnjfDKDiCpG/Hh7Fc6dvjnScwdVpmUMfHl/6GrUDCsY
-	 /D9Sz1yVMZYdyd17jKj7lokCLSeg4XVrt+GkFhRcYGXB+0YpxcBzLvUwNS5domrdimQ==
+	t=1796784192;
+	b=V00jPgDnnjaOqn3CwcWz3KhYWXR40Tq7BCLhDjl7liqz8x1Zm8V5xhETPwQZfQ3QJ3K6
+	 XX7FQOXnQjHANSHIdgRM7K8hChtKtp2zLqvIPC21w5rDNk0YMUJ3WXeJ6P4h+ka7Bwz0D
+	 LhH3gFVrMp8qHYJ1iuW2XN8p/W2DeoeEMyUgB8XKTXHWJvIGBRI4vyiDYNQPz4AQjhjp2
+	 BEutA5fmJ08CqrQMz+0Q0BBTYKDykfbdX3nJlTecY7tIOdXSVyf66TDNQhAF/KFpjXMyj
+	 lH90OPAwoVM/5GxrRJPzO6eNneiKKcTVjg1VZDMoXtJrYaOTyERBfnfk/7g7w53KrBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784167;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Cmsk6FWHlaHISPsz9+6VyMD3OQnyVGhCiualu6PNAvU=;
-	b=cEmoh7XjSwAIM8o0BZPX/lqg1wwgfeH4WnSA150BVA/KvA7WKIzz3HeLuwP4A6gZ/g7/
-	 Hw4esd01Uzy7d9KRetxcYyliyMkbLBwrHplz7wkr34GJKwSUm3bW1YLCoowkysDIII5od
-	 qO+M2tLoGkjmsxZrHPDZ7hLDK6/TmGGZJxqee5A5G9qeSB9I9oy3K+kxd0Fwx+11LCbhb
-	 UWF6pGxBRbjW8s/RDs2z2Zq+fH0JSGUNgmYwv7ym6Na990mj1uYWz8oe/hDt20SPgeQ62
-	 UEs9dTdal+2POKogUpEumPSMqO71PjjPkGl+ahab5PnMTuQb8l74itcYB6UAWsp/LAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784192;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=I96j+YMcHu2JM7hKAnEg/++nu/rYbbbhYGJx12tXYRc=;
+	b=E4eZ0A9UbOrap60btsz9HfVK2O2g0TmNPtgqXLaAqaIuwutS1C/sb7tXsP6S5hjzx5Gu
+	 qT/AbYz37XfJHrjXTluMJuz42OV5frK9eeBlkUMDPbCDxBJj3oguyveiVDb8f5n3Lojnq
+	 qrlzEu47QN57HMxonJ4xQR1Onu++T2PVFFwQamWy/CwvNgB6+2RfSzt1EJdA6Ipb88FrK
+	 S4o/hotVgc0C7pFg7l3Oq8k4bOt1wN7hzfdBqcM98y4o6AS33w8bHyB6oy3lHZ106DtGZ
+	 1ROo5WI7vkhl+fe4eM+hgmkuVusKQH3CyEAJLzPYk0ahc30a3BwG+xRWbOVMRdoOCuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oWm/UPM7";
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMOOWPYq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA0F606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:42:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA0F606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71939606A31D;
+	Wed,  9 Dec 2026 02:43:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oWm/UPM7
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso106734a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:42:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796784167; x=1797388967; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cmsk6FWHlaHISPsz9+6VyMD3OQnyVGhCiualu6PNAvU=;
-        b=oWm/UPM702ZnHBRkPPNrViXduGQPwNlpAVoceDRGQmQ5zbHDijFTUlT1EC/8qZWE8a
-         tZiU9TfBsbBuL6bzis3P/nowEpigLrgA7xMlmKLPfUrqxBpaNm+HHenZoVnZV+Tbhi6w
-         OWhsdMDnPlbf3aADHFyVgQrhkgq3i/ivk22nvfwJbpb4BNgz4Cfdf1N+XZi9vNLnwsav
-         hkb64xPtKd6HLbO8ZEKE/XXk4U9LVGLwkB4Y1QPdR/7WEy6D4EHPIVn8tk8t9kP0AEjG
-         pouXsHDhICxz9P6lDL/2yw70eJxSkNQ5IQJbh74skmmF+W12Eo0B4rERQQ8TtieYhseg
-         dlEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796784167; x=1797388967;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cmsk6FWHlaHISPsz9+6VyMD3OQnyVGhCiualu6PNAvU=;
-        b=CiydOhogMdR3XrvGLHip1s4DURFXBGRzQhCOt2qgw/hyQh8FbIrBcs/QGejjgsvS9f
-         bMvwBFaDUJDhGtFvgRvDE5by22dc/nScvhk9BhqI4+A1xBYkUFG3BCvzvbistnT42Ymq
-         HJlfY89USuUwvOMc830FWrxOa3Bk7i2rexnQocttIgMJkaVwHI1rl+XH2AnLaWVGLzM1
-         B5Ha/W5sEq/9UfG7oXpCfP9PE4MuJ2ILbUUQGUtxMGe7umCpDpxKvUA+7Xt8nROOep7o
-         jt2smdAk8d7JxNw6YVCUHELD4/3RfJXKuIVYw6opY5eXDeWvlCAOTU8V/3bKPACwvVUY
-         l0sw==
-X-Forwarded-Encrypted: i=1; AL+hErG+PbUqeX+qmKqXSEnMAwXaGt6wbC46HU9ptI8cqWJlgGmk5xQ3lh3HabTPN5TrMP96mxbmoiqES09bMRE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKI7mtCBF9r56UvUnQ5MUVJDGD0nRSI+YZ0+Qp7zV2itGEMPRf
-	9vnDD5wZLmzdJHHC/KLaknS8zacDIgEqj7YQ9RfCAJZ0mH978J1GinYb
-X-Gm-Gg: AZFdTZc2ItJ0L2OAdte6Ib5Ef8iFXP5HRQOCftRv+RLv7eV2y/EhrPVUqZ05KYKoNMm
-	Tw/ayNbHBchMZvY/n4QSzLKeztoQ9rrMFzArXNq7cA5U2CnGatw0l2xFizWI94mFQ30K7NkZ+Yb
-	H3XmmlP5DnGFaGCNAvnkNYDPcbKBY8HWEFWtB9Al2ZTyRihlYxmh0N8aXNr/V19T96mVd+NN9hS
-	wFVti5edy1twFG0CT4FkPcDZkQnEQrkn4+dNTcUyfNhEvxLJ4Sl6g6kV9EH4ORhAOwG//aUWj2U
-	v/8j+SaIrBIqsCsd4+V85ZPLTdGFfIjTb1CYUwnLMoop2g1vAKMfqGXmeuvqCLP/WRn5sPNtZFg
-	RVaBZBz1l/Mwda9rWhmY8U3UWclsAgDn9m9oaMnntYUpi77jECKavXQmkTx1tmXM7MyGVhOU8P9
-	x3AzsGyNLEK6a7jjUe8+/JymsHUPZ4Z78UjnBAVkjsNbOxjDwCwGCLa+oATsa9XZ/Z9QUeqc9xu
-	iQeodVP/KJR9xACB4v6ODgc5hzuz7CMaX/nueYbJUp+61AKE8rjxZwor7Wa1nM1uhjHxAD7rENI
-	BMRnE9V9JwpTUunMQcD2PgLcCOySRysAy7zFFunygm4mEcTI0kHbrP5r+nc=
-X-Received: by 2002:a17:90b:4d02:b0:3b7:e593:f98a with SMTP id 98e67ed59e1d1-3b86f7529famr1734550a91.57.1796784166767;
-        Tue, 08 Dec 2026 18:42:46 -0800 (PST)
-Received: from m3pro ([36.110.14.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bd8cc85sm6772125a91.4.2026.12.08.18.42.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 18:42:46 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 7/9] arm64: dts: phytium: add PE2204 SoC and Phytium Pi V2.1 board dts
-Date: Wed,  9 Dec 2026 10:42:39 +0800
-Message-ID: <20261209024239.38122-1-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <179662867069.586375.1845603699771499087.b4-reply@b4>
-References: <20261204005905.29740-1-idleassetsd@gmail.com> <20261204005905.29740-8-idleassetsd@gmail.com> <179662867069.586375.1845603699771499087.b4-reply@b4>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FMOOWPYq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A931F0092B;
+	Wed,  9 Dec 2026 02:43:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796784192;
+	bh=I96j+YMcHu2JM7hKAnEg/++nu/rYbbbhYGJx12tXYRc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FMOOWPYq09PYUc7CyEuIadxzgGR+TCB/N8kbMgfx3YlqMsEQth+/OdLt+GLH2qtit
+	 8ImvEoQ/xt/0cdof6mUEGzfziiix/Qui+uj1dxnm95W70gDu/WhxebhYdkHgEV0YD1
+	 hLWBo36Vccdw7lOheiwpvaGWs4rRRIuwfXVViFV9dBw2RId+NbyuRlHQIQAvdPwStf
+	 qeJ6owPif5djV75sydj44haxWYTrLWQUOMKWJQ2QJ4Kh0v/Zkn6YIxZMmyAFEe2O8d
+	 iJHESsF4cWjIUSemKGD5rXXkFZdseG/Ooy08oFVgNyoNUtSad+RUEZ9ZDCAEl6XY2z
+	 sRbAmCk6ee81w==
+Message-ID: <sashiko-outbox-257902@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 3/3] mm/show_mem: avoid unsafe locking when reporting
+ allocation profiling
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Suren Baghdasaryan" <surenb@google.com>, akpm@linux-foundation.org
+Cc: david@kernel.org, hao.ge@linux.dev, liam@infradead.org, vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev, ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com, usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209020219.509452-4-surenb@google.com>
+References: <20261209020219.509452-1-surenb@google.com>
+ <20261209020219.509452-4-surenb@google.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,33 +61,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 09 Dec 2026 02:43:10 +0000
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/show_mem: atomic_cmpxchg() drops RCU guard protecting
+  module strings
+--
 
-I previously wrote the DTS from bare-metal testing and the vendor SDK
-and Gitee kernel tree, which carry this mistake. After getting access
-to the E2000 programming manual (V0.8, Table 2-2) today and testing on
-hardware, I found that 0x30840000-0x3087ffff is reserved and reads as
-zero. Listing 0x30840000, 0x30850000, and 0x30860000 (GICC/GICH/GICV)
-in the GIC node causes KVM to register vgic-v2@30860000 against a
-reserved region.
+commit 9f7a82c5b0cf4ca92c1acd3974b75c755f0e60e3
+Author: Suren Baghdasaryan <surenb@google.com>
 
-In arch/arm64/boot/dts/phytium/pe2204.dtsi (gic: interrupt-controller@30800000):
+mm/show_mem: avoid unsafe locking when reporting allocation profiling
 
--			reg = <0x0 0x30800000 0x0 0x20000>,
--			      <0x0 0x30880000 0x0 0x80000>,
--			      <0x0 0x30840000 0x0 0x10000>,
--			      <0x0 0x30850000 0x0 0x10000>,
--			      <0x0 0x30860000 0x0 0x10000>;
-+			reg = <0x0 0x30800000 0x0 0x20000>,
-+			      <0x0 0x30880000 0x0 0x80000>;
+This commit replaces mem_alloc_profiling_spinlock in __show_mem() with an
+atomic flag and skips trylocking alloc_tag_cttype->mod_lock in contexts
+where unlocking the rwsem is unsafe.
 
-I plan to send a v4 updating only patch 7/9 with this change. Before I
-send it:
-- Should I drop the Reviewed-by on patch 7/9?
-- Would you prefer v4 to keep all 9 patches together, or split patch
-  6/9 (perf) out separately?
+> diff --git a/mm/show_mem.c b/mm/show_mem.c
+> index b938cbcd774a1..503c94faa0c00 100644
+> --- a/mm/show_mem.c
+> +++ b/mm/show_mem.c
+> @@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemask_=
+t *nodemask,
+>  	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
+>  #endif
+>  #ifdef CONFIG_MEM_ALLOC_PROFILING
+> -	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
+> +	/*
+> +	 * Prevents concurrent reports from interleaving. Use an atomic instead
+> +	 * of a lock to keep it valid in any context, including hardirq, NMI,
+> +	 * and on PREEMPT_RT.
+> +	 */
+> +	static atomic_t mem_alloc_profiling_busy;
+> =20
+> -	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
+> +	if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
+>  		struct codetag_bytes tags[10];
+>  		size_t i, nr;
+> =20
+> @@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask_t=
+ *nodemask,
+>  						  ct->lineno, ct->function);
+>  			}
+>  		}
+> -		spin_unlock(&mem_alloc_profiling_spinlock);
+> +		atomic_set_release(&mem_alloc_profiling_busy, 0);
+>  	}
+>  #endif
+>  }
 
-Best regards,
-Harry
+[Severity: Medium]
+Can replacing spin_trylock() with atomic_cmpxchg() here cause a
+use-after-free of module codetag strings (ct->modname, ct->filename,
+ct->function)?
+
+Previously, spin_trylock() held an RCU read-side critical section across
+alloc_tag_top_users() and the pr_notice() loop (disabling preemption on
+non-RT and calling rcu_read_lock() on PREEMPT_RT), blocking free_module()'s
+synchronize_rcu() until printing finished.
+
+With atomic_cmpxchg(), a preemptible __show_mem() caller such as OOM
+dump_header() has no RCU read-side protection once alloc_tag_top_users()
+drops alloc_tag_cttype->mod_lock:
+
+CPU0 (OOM dump_header)            CPU1 (delete_module)
+__show_mem()
+  atomic_cmpxchg(..., 0, 1)
+  alloc_tag_top_users()
+    codetag_trylock_module_list()
+    ... collect module ct ...
+    codetag_unlock_module_list()
+                                  free_module(mod)
+                                    codetag_unload_module(mod)
+                                    synchronize_rcu()
+                                    free_mod_mem(mod)
+  pr_notice(..., ct->filename,
+            ct->modname,
+            ct->function)         <-- use-after-free
+
+Because those pointers reference string literals in the module's
+MOD_RODATA section, free_mod_mem() unmaps them even if the module had
+leaked allocations, causing a kernel paging fault when pr_notice() reads
+them.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209020219.5094=
+52-1-surenb@google.com?part=3D3
