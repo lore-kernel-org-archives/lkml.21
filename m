@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812878;
-	b=3UP2GapXqJBIyUjCDQKyG/oz9R9Wvgm5VycIhizy2031soi+5Jbxh1UwE7QQ/+rOnxck
-	 ri3XdFOIwY8w21wdPEsDfOop+0sJ0or5gihL7aBSlTJkCNmy0VL/Xt0C8ij/S8UvG5EWF
-	 7KUDrqxrV7/vZ2IBFWqAkmf/HQHtJjHkScGHIRgWrZWCQXfLODmMn+aekL4ZkOSue79Z4
-	 ygZRwSjtUpK8KGgh3Jmd/KKN1UIcA2AsN+HiS9+HQmdwnxcU9go4sLcCU+YhYegPiDCe3
-	 z3zHnpYBE39RaUnbBoBwDcE+DpF9saK0SNbgtyjRyFD6/rBLEEFOd8iBb7QkRalg/RQ==
+	t=1796812885;
+	b=Q+8u6c2DMHP9GTaCYwFvVuDZQPoZumUlE+JIugzFFsCNt1avN1k7n6bfFwTP+hu8oD6M
+	 J8G8MGsYAASk45N5OEyJDoqrqPHfGb7KHyPW75bHqkwELILpFaqZgBEIyxnnxjn+JhbNi
+	 T0uW2yVIp+jrWez1nM93KuIWWERTH4kFfccPRaNpOoWzLudwQSw+de8lvEJd55bY8vVg3
+	 l2nrYCX50VGo6GTBKwaYKsXNEPhyuPMOEPyf3azlLKoONPLf1VtDcrnTwT6L2DNYmASbC
+	 HsgVe4BpJHM2OllETj2/66+3Y4WVb0FrkoQQkuSwoBpGsVxSrC3VKnIikhkCddmvZ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812885;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=;
-	b=0OH2pdALmW4VWPY3+/somFrOyIWJWpR9j5e3E52jHJGdiIxCjFP4LpD0Vho4plCbnOst
-	 01hH3W5A4kxxhV/dzXcBZxN2gC1nhp18xx/KUDdO1UMPfoDOwQVHGq5BwH9HoxZzm2UQw
-	 1LOQvhQxFrZGI6yMy2tFtkSF6us2sEqDaRsTcd2xYD23y/vcABbBOblrANuHS8bxY4VZP
-	 xL1entsG7slb9Lko+3aTZsIuzHJJk0mk3tXm9ykSq4sEjEAlY2jscrczEDhJZmsmq5VFd
-	 WCFK86d3aWy3QIvWVAQTq3VZFQHbi+2cSfqkedQcKGi1mqAUACU/t9W1zloxA19qRbg==
+	bh=FWzlAxzd5D+W111d/wYcCm4i1lSQ3liPdmNc1+qeN7E=;
+	b=UhKbM07pR2rrIAkxnFIcpmxtVoQ1m5Ii9RL3H8Z5e0eoeIBpZGMFxQApxDHX67Bj83Un
+	 iu25yBLL69LZoCkeUljYUC7DKGwac3c1Knf7m1lEva8zNq0y+2y6zjFXrmhWYunYzPR/E
+	 IBxfc2lG2FLzju2eCp0ueGNjZt77V7BmFWy7sD9ew7UcI8HDENgSgDDpyAtdZd79RDlnT
+	 3zs/fzsxiUM/YiwpxnSOYnmGFrIu418sXxnKCpBLOEYmg3pCCIDzzjblUA1qws84A4SQx
+	 /9DID17pUUwMTNNFifmaOvh35U1wk7EiAzUvDWmReVVjtt9otNLmI4dX/kewk/HeXng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rri1w2M4;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxzoqFiO;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5ED606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F5ED606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADEE606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADEE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rri1w2M4
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso1452119eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:41:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RxzoqFiO
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385d8a00598so989384eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:41:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796812878; x=1797417678; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796812883; x=1797417683; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=;
-        b=Rri1w2M4Clmn9qqFxj66SJqji8rNLIt8mOlZTGpfHzr4tSy+K5NsobsmqCnbp8vbPA
-         BMfSiVi4qjipi9XTdF0Dcy7PwILicn4V5nTaC03AOIp9riZ7mz9l/t7ezwSIOWyQI+ao
-         Rghy7iyqO11S8Vyr/2WZ8R9Qqo03cPWXFStPpKNdjcBl80tkUlX8406SftWuWYU9b39y
-         /yVfpa6aHHpzk3kReDgSYVsC8lQCSbC66AhlEuKOXOE/lQvzNFjYMkBMW90mG7FkYOub
-         I28gdaND7qVtdHfwA/lOdm1BZImBP7mEc8oV1Vk5Of/0IiNBCCi0ezYu/1vOaVqOW5LN
-         piCQ==
+        bh=FWzlAxzd5D+W111d/wYcCm4i1lSQ3liPdmNc1+qeN7E=;
+        b=RxzoqFiOKR346c73KhNDVQJlsfloHrHxoPrwUQXXgezYZKXLiD4zHLqQua84BbCXdf
+         WxTZjxDNfzXdOh1qI/MH5uRflyAp6RnrJmnK1BKNmeVi1yqPy3PI3LshhoDfnM+Nk9mH
+         NZKzUFbxXl2rfgx+GihTR4AyCJfSSouZnZM+Gkt/tFirCIsqgfbJBTpQwvH1XcJYCHv4
+         WoSlJwWFqB6mbM3OtB0KNwTEuus7jfx5KrYU9NENj86qcM5jqLEOtxzZciolSmDPWsQ5
+         I3eq9jhTCLoTjYslW11Q+GVEaB4ulOc6FBt59X8dKL3Ky5p52qhFt8CCVE3Jf8vg/Kt3
+         x7hg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796812878; x=1797417678;
+        d=1e100.net; s=20260707; t=1796812883; x=1797417683;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2G5+C6FJ0gvmSkJ6vu6+eQ8KlQsBdrxfFtGbbxGX9n4=;
-        b=GQ6eW9s1xB8BBmsdLHXTJ4a50Pz29VCIV1soGSdF2rnWkogKhJilP99Vg1U+exBNc+
-         ynf7J83Ix82TS2pZPyc33kEy9pwdyuV8FoaEFLzezyhpfhKVeQQKXi/NU8ivZKbycGh7
-         fKi0/jze5tTkkCRLGRhBhwvONpesiRias5uDs4ezCxja3kXPu5mq6Ng2Y7s+oG3mvFQx
-         MJJ/sERwRO1qK3hJIPvhzk3b2JIcW3+vE7fJ7Dx2f1wYfJ+P0ERbNu/7fwkX/qFAt9E9
-         tGtQUyunbDOsu3A8OPxsHLfkntdefMNnySpzy9DgsPA5Icr3qmr15mRdq0wEu8NnnGQC
-         7b1g==
-X-Forwarded-Encrypted: i=1; AL+hErFcPHcIdfupThqtnQ53Gre8XaVfuaxtFK0ZwXouEybSSjqetcKCiHsRBfXXtmxi8LtE22TCnalSVTKPubw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8KkFlTZphzFWavZRDQ90+3btZUNR93UeVO1o6fDSgMAetCevE4
-	2rvGMIrosvXfJauabopXnV/hLl1dhS1x1h7bSj4WPb5tD2QBAQuk30+T
-X-Gm-Gg: AZFdTZf90WNp5UnPeKzsNDPLvW2l+x0VVtbkjZs/VjKkQtgAIfa4e38lNeXLEBLHeZP
-	CkQZHOLbOqPfSDzkFfQzPH6odab3mKN7MaO4VS5NKJolUzOrKu3H6oJ/UxrLcCwAHOGp8hSY2Ua
-	uNtzNhMsfo2fjeaxdnfE1upXArloKWQJ7OWls53nViii6gf505WtoIedylT+haBxNRH+RDAfi33
-	q9Xhz0ny3Ej3ruBzszyIXVch9MH3t4i1+k0isAiOmBa8HojqxB6Jf13WKFrLXfh1qgP22S8PL4Z
-	TnW1lyRfiqIqoYOnry1BHpoJtr/RpinpgWbEW4r0PSDVJBpl/KlTrblx5FODGLuJTQLNUj0MCm1
-	0pTRmst1IVqSxlrtXE5N1Rt3TaZ5hgKtW+7P+ITg3zp4+ld9M2cNCIPT1IXv0emenB58dyggTYE
-	VSN05tbnSEYK4Sg9PR9bKjFABP0WjHPSIjLQtEB/5PgLD6eSvGAVpO+MuwPXTBicKZxhqyMdAZp
-	ntilsqrOfSwMAM+iwdE1+MlOLgQFc+zGL5MOI5VvcPPSJVMz6i2FnzncUl/iKR9JcjR20xpdV5C
-	h9Nr1XRXAs1kHLMplry+xt7Wa+4wsyavDaAHFe4aB6hzzviXqO3OKUTUOTqSHpVZSf8WA1RBlo9
-	lkpRNxuVROm/DiM9I4lmJix9LxfxPbu4j0iHur/vbyk1gsjU=
-X-Received: by 2002:a05:7022:b194:10b0:1b5:4aba:b087 with SMTP id a92af1059eb24-1b5fe6ff4dbmr1801429c88.3.1796812877551;
-        Wed, 09 Dec 2026 02:41:17 -0800 (PST)
+        bh=FWzlAxzd5D+W111d/wYcCm4i1lSQ3liPdmNc1+qeN7E=;
+        b=0hLAig9mJA4UbiMTOPdMqBLuXpum413Y0krskquoQ+DOQSQFGguvLw358C6mpHQ1ah
+         igkgDUwzZ4c+X95uc/Lk//WQpDaaEJqFq3nHqnyNfDbRqC4utY3Vhdd3wrrXAN0H3BW3
+         DMqqRKtmFl5syLQd4ZvFIsA3tRfG17Oh0yAqioyPIWG5vz379VwrHtG3eM4jSfeLcaUp
+         nFNT6P9aA04EbNz6d6jf6Fc7fcCDo68bwcRszwTnwtvDd07ecIu+NjYNlhXnYLZPeLge
+         cHhVfpSccMVT/VHzHeXzS35rQm2O8eRn1nw7l4oQ0CATmKuQoIZNOu3oIf2OwiSKqrYB
+         uzpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGI/C2I42PfqFZBJ27342B923jHLLSB8UgeahafpFk0ksZAzg6hQpyv+yzc69SqIBfxSMNlZpJBQGrxOhA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Dl6aKiwU80lflF2jx6yMPJUF+rQUchLc+Ya+Qj4H7fgYTSjT1
+	HNm3FKcfu/6CkVWTED77brGkIuyjBbt/H/VU1rJDEA0WJwfu8TETRdrq
+X-Gm-Gg: AZFdTZfORQYihx0aRa25wfVLBxd2bfxVsi20LWR1mRiKiOTIw+pTq69xcG1O2XnZ2mq
+	PTdTXn5yRel4jBFAMjDrJ97imtBayaZldq2no3Xk9zICyfxhZD8hgbFSQulW0r1xyLcrhDKu3DS
+	0yBWZnnUz5OMqA1OfrbgprjsxGmstl218/8ce+FQEj5oAF03T3vLwfsj/Af4kBOM2hyMCJd8TBO
+	eDn6G3DhcsuRyn8OUxPx44L2KnJ410s5XKYf6+z7Lut3oxRX0uvYfwWUuryBTZ/wf2HkK3+TG7l
+	FBRAK9AYq5wF79f9RbGiXzI4rT6PYVwZqIrAUa/vhKRqektC4LgPVtxsxI52+7bstUoi6tKbdh9
+	ljvZ3Jg006FtjyBoAqcY9ZDYesL6bN/W9DWum2K2BlWEbT3OvcZYX3iZMoQ15EtIKFfCUTBrANx
+	VlsXLmMYv5HrWmKInLUWqe5IIYWiVJNIG7MAPDLjAhEus18Xh4jEkzg4Te/Inm6cvpojQXZHqLl
+	KNuWxXPV+oOJwLBrfCkJNUbsHhWd0JG3xYh5eP99jFEL82ERoIVNugkl9OR2lSCctXkscBFMxen
+	3Q+yITxsq+rHJHhru2m5I3uznMNhhD/SDqQLef6YT8v5bhalr44uBnxMRhiDfKKMt4gE6h05AAC
+	VG3W0A8nhywRUPxameFbXvRuw5AgDwJ4d0pn9TDThV7OLKEc=
+X-Received: by 2002:a05:7022:e80e:b0:1a0:b8f5:872d with SMTP id a92af1059eb24-1b5fe75fd7emr1866345c88.4.1796812883436;
+        Wed, 09 Dec 2026 02:41:23 -0800 (PST)
 Received: from localhost.localdomain ([2804:1b2:aa43:7765:423a:731:7698:85bf])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6b4e7bsm6933158c88.15.2026.12.09.02.41.12
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6b4e7bsm6933158c88.15.2026.12.09.02.41.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:41:17 -0800 (PST)
+        Wed, 09 Dec 2026 02:41:23 -0800 (PST)
 From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Rob Herring <robh@kernel.org>,
@@ -95,11 +95,10 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-phy@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Subject: [PATCH v3 2/3] phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
-Date: Wed,  9 Dec 2026 07:40:24 -0300
-Message-ID: <20261209104025.84201-3-vinicius.eduardo.pedrosa@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 3/3] phy: sun4i-usb: hold the OTG bus clock for PHY0 on A733
+Date: Wed,  9 Dec 2026 07:40:25 -0300
+Message-ID: <20261209104025.84201-4-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
 References: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
@@ -114,116 +113,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sun4i_usb_phy_init() deasserts the PHY reset first and clears SIDDQ in
-the PMU HCI_PHY_CTL register afterwards. The order comes from the H3
-support and the reason for it isn't documented.
+On the A733 the PHY0 control registers (ISCR, PHYCTL and OTGCTL) sit
+behind the OTG bus gate. On the D1 and the A523 the MUSB controller
+holds that gate, but a host-only USB0 port has no MUSB, so nothing
+would open it.
 
-On a Cubie A7Z (A733), the Wi-Fi module on USB1 sometimes came up
-at full speed on the OHCI companion and failed enumeration with -62.
-This happened in 3 of 40 warm boots with a separate local PHY tuning
-change applied.
-
-With that tuning disabled, the current order failed once in 31 warm
-boots. Clearing SIDDQ before releasing reset had no failures in 60
-warm boots in the same interleaved run, or in 10 cold boots.
-Why the order matters is not understood.
-
-The vendor BSP clears SIDDQ while the PHY is still in reset, in its
-common host path.
-
-Add a config flag for the early clear and set it only for the A733,
-whose config is otherwise the D1 one. The other SoCs keep the current
-order: the manuals don't specify one and they weren't tested.
+Take the required "bus" clock as PHY0's extra clock for the A733. Init
+enables it before the first PHY0 register access, and exit disables it
+once phy_exit() has finished its own register writes. That doesn't
+cover other code that touches PHY0 after phy_exit(), such as the detect
+work, which is a separate issue. PHY1 never uses phy_ctrl and doesn't
+take the clock. The other SoCs are not changed.
 
 Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Tested-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- drivers/phy/allwinner/phy-sun4i-usb.c | 35 +++++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ drivers/phy/allwinner/phy-sun4i-usb.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index e2fbf8ccf99e..c918085a9281 100644
+index c918085a9281..cc3c9732e36d 100644
 --- a/drivers/phy/allwinner/phy-sun4i-usb.c
 +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -105,6 +105,7 @@ struct sun4i_usb_phy_cfg {
- 	bool phy0_dual_route;
+@@ -106,6 +106,7 @@ struct sun4i_usb_phy_cfg {
  	bool needs_phy2_siddq;
  	bool siddq_in_base;
-+	bool siddq_before_reset;
+ 	bool siddq_before_reset;
++	bool needs_otg_bus_clk;
  	bool poll_vbusen;
  	int missing_phys;
  };
-@@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_phy *phy, int enable)
- 	writel(reg_value, phy->pmu);
- }
- 
-+static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
-+{
-+	struct sun4i_usb_phy_data *data = to_sun4i_usb_phy_data(phy);
-+	u32 val;
-+
-+	if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
-+		return;
-+
-+	val = readl(phy->pmu + REG_HCI_PHY_CTL);
-+	val &= ~data->cfg->hci_phy_ctl_clear;
-+	writel(val, phy->pmu + REG_HCI_PHY_CTL);
-+}
-+
- static int sun4i_usb_phy_init(struct phy *_phy)
- {
- 	struct sun4i_usb_phy *phy = phy_get_drvdata(_phy);
-@@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 		return ret;
- 	}
- 
-+	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
-+	if (data->cfg->siddq_before_reset)
-+		sun4i_usb_phy_clear_hci_phy_ctl(phy);
-+
- 	ret = reset_control_deassert(phy->reset);
- 	if (ret) {
- 		clk_disable_unprepare(phy->clk2);
-@@ -321,11 +339,8 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 		clk_disable_unprepare(phy->clk2);
- 	}
- 
--	if (phy->pmu && data->cfg->hci_phy_ctl_clear) {
--		val = readl(phy->pmu + REG_HCI_PHY_CTL);
--		val &= ~data->cfg->hci_phy_ctl_clear;
--		writel(val, phy->pmu + REG_HCI_PHY_CTL);
--	}
-+	if (!data->cfg->siddq_before_reset)
-+		sun4i_usb_phy_clear_hci_phy_ctl(phy);
- 
- 	if (data->cfg->siddq_in_base) {
- 		if (phy->index == 0) {
-@@ -1013,6 +1028,15 @@ static const struct sun4i_usb_phy_cfg sun50i_h616_cfg = {
+@@ -843,6 +844,15 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
+ 				dev_err(dev, "failed to get clock %s\n", name);
+ 				return PTR_ERR(phy->clk2);
+ 			}
++		} else if (i == 0 && data->cfg->needs_otg_bus_clk) {
++			/*
++			 * The PHY0 control registers are behind the OTG bus
++			 * gate: hold it as PHY0's extra clock, from init to exit.
++			 */
++			phy->clk2 = devm_clk_get(dev, "bus");
++			if (IS_ERR(phy->clk2))
++				return dev_err_probe(dev, PTR_ERR(phy->clk2),
++						     "failed to get clock bus\n");
+ 		} else {
+ 			snprintf(name, sizeof(name), "pmu%d_clk", i);
+ 			phy->clk2 = devm_clk_get_optional(dev, name);
+@@ -1035,6 +1045,7 @@ static const struct sun4i_usb_phy_cfg sun60i_a733_cfg = {
+ 	.phy0_dual_route = true,
  	.siddq_in_base = true,
+ 	.siddq_before_reset = true,
++	.needs_otg_bus_clk = true,
  };
  
-+static const struct sun4i_usb_phy_cfg sun60i_a733_cfg = {
-+	.phyctl_offset = REG_PHYCTL_A33,
-+	.dedicated_clocks = true,
-+	.hci_phy_ctl_clear = PHY_CTL_SIDDQ,
-+	.phy0_dual_route = true,
-+	.siddq_in_base = true,
-+	.siddq_before_reset = true,
-+};
-+
  static const struct of_device_id sun4i_usb_phy_of_match[] = {
- 	{ .compatible = "allwinner,sun4i-a10-usb-phy", .data = &sun4i_a10_cfg },
- 	{ .compatible = "allwinner,sun5i-a13-usb-phy", .data = &sun5i_a13_cfg },
-@@ -1029,6 +1053,7 @@ static const struct of_device_id sun4i_usb_phy_of_match[] = {
- 	  .data = &sun50i_a64_cfg},
- 	{ .compatible = "allwinner,sun50i-h6-usb-phy", .data = &sun50i_h6_cfg },
- 	{ .compatible = "allwinner,sun50i-h616-usb-phy", .data = &sun50i_h616_cfg },
-+	{ .compatible = "allwinner,sun60i-a733-usb-phy", .data = &sun60i_a733_cfg },
- 	{ .compatible = "allwinner,suniv-f1c100s-usb-phy",
- 	  .data = &suniv_f1c100s_cfg },
- 	{ },
 -- 
 2.43.0
 
