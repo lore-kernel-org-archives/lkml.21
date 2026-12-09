@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.42
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.69
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796841116;
-	b=DrGisS057tQztMrkERbLJdRHLgELGYa+ZLsxmVJX5a9wnHLsJBIHaUEenw3NhCWS9Art
-	 d1F1wlMXxYBRonQN8tcR0LiQtOIexN9JDX2SRJH0A4GV68VNz6tOkWvEuJLb+gH0wKYXl
-	 Sdf4gcjh/RqtHjsC+gcGNBJ5Hv+yTxxpzEJ2RhAxv4fdHJKWvVPkOx2E4ZIX+bG6115Ru
-	 q185VdVexNpS5G9n+meWWWej1zPRtR8Wp/jgr2Y3uOGUyQtgiCyDtShxbFlBti6eRbkUO
-	 qdqIvJwhe2UC4uMZjYSaT5LmF406SGj9UD/aXWfTm8xBHKzRqA0rfFtJQuvc2Mq2tew==
+	t=1796841154;
+	b=Vp24xVugtFGDrNdtD2nPRqyIv4Vx1Zy8x7RyalcyvUZPuZ7Gqw4xZPQlC+bZnVTObkz4
+	 GcRlwzc1lhsI1G3fQYGymMDoTI6L9Gp5bKjTDDjgNhAzw4bWTQJ9FUWSHlPnmLjViLYsX
+	 xgSpz7jZqFidSdBUKqxN+P/CdYybzeKNfOPMSCXqXYAO0k8iSYsubmZMwcaSlI3YJ0fnL
+	 ibOJ979Qu33/rjpYFoKzwFNgxJRFwNCPtpwofcc4XNsttWPtMUWyjddHD/Vk3ZV5KDACE
+	 lUf7QKrPVqacYuyaZS62iC70lFGIN/1b61uI9dAJ2H7+nplCvFSdgp5BFkfDSKJGoDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841154;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,75 +24,90 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zhKIpiCX+zkcbPhIkweu9bOA6Hqz1v+nR8VTovKJFqI=;
-	b=IgV6NC57VjrvOxDGYMw4P1DywfDSBU9lKg/yPT8aXqfce5/ciuDGVPH7X9v4HPHD4Tcm
-	 IJHS2Du/TPNxCG1VfsBtDiH2k9yarbBD9XyP5JpgLQnGiYCjqR4EyxJnI9GJpAcb4g9Hd
-	 g8TaheFBUnfuGLgd/U/HWkL4xPinsoHnZ7EGWMYvvWZWkMizc1WHhhcDMCHfi5DEhM7EA
-	 9LyK2V08UtOCWmd00xYkf6RxWxFCsDxIrd5ZJhtPqa2vEVySbnWvURY8jeFz2U8C5s5Ve
-	 fM6Sr3IXPtc5SuosorlK7VLnmV/GktSpUuwZrAD2+Sum9kmXZcapuq8hdnaXGgA+F9w==
+	bh=LLnZW8WIMQeeQ7LdHvVnAi5mcy18so2CLR95duorRuI=;
+	b=UKOjOu3yAB8obz4RN1eiOCVucVT2CI0GTEpI+y28DQaYy5+sWHbuDJib7afWwGzUrGui
+	 sa06QZD5yXBWqz95aPspCet5bDBGMuuAtWAHy9hZCdkz4iCURaCxpWBCdhFv8rS8tB6Vc
+	 CCTf9myFXh0q7DGP50fAb8nDSgDs1axFeaLSKoZLIVFo6urw7nPkW6GmZXEUhsUsiwsY1
+	 5gwm7J8EsJPC0x9JKtmdrOH70qe8Vsgybtv0vacVIvapWk5UpUtIHHo82OFK1eI5Grk4v
+	 dlB8GNNj7tBcDZuRLcWnp26ktcNLNfBPDaPEd03PJtZhVs+wEbmAEDYz11bDOYjdHbw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NdA4d9Vw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.42
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013042.outbound.protection.outlook.com [40.107.201.42])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=upFiSC5l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.69
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012069.outbound.protection.outlook.com [52.101.53.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7836606A31A;
-	Wed,  9 Dec 2026 18:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7836606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA43606A31A;
+	Wed,  9 Dec 2026 18:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA43606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NdA4d9Vw
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=upFiSC5l
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Oy5xcaD1epavYtyTHlRn78m0Au4YkgS/tefcc2fBsxeb8zHlpz4pZMQl6/g/2ny63XjScj/yy5uC1ECzcYVvElDa+CAgwk28Y56ZtWSOadnuhXiu4s3W8BZ6NS9NClxmV1VtqRwNbk3j2bs0EYemoEkYJsQai1ebuH+luxzgL2QFiUbpRLlh0lU/YnTi+BWzuJVJ0QhjLZNG6732a7KleGgo3L9+FhkyDS1CTHLpKHBdVZsyG+2fepHKUt2YiIGqm96Dn21Wi/6BlL+z1a08Sh60rD0JSdNQOXA6ognlJ4kvUgxvcCVB8jE7jjIW5O6+4Yv0uRSe10Ii4y+ka6hABA==
+ b=pAbHfgJ8womcvwigUhSXnar4yGOaRY4siF2jYNv5pA3EEE0TcbXcPXk+mQDwaI4SFl6UEe/m2f6iSUOcFD9Wi059j0N2lFZrHcFCkMEfbh0nBBUKmu3YL+YwXqw7Tmht0umiPwXyixhOGvAYtkCO1jKeAvb+7BvOMJxmYg95VC6mJ7VC87eQDBfNsIF1aPK4tS738ZOCEF9625HuhRrMD+Ut9vlNdUShK9Bx5niurJXdp3VwQlK/m3s8qOHaOA/1Uh8M/sez/0LgqGzyzmTjZZUs2SMlv9GJo5xBf0toTGcuxEZM98ZNhn7qMJzYlAJFagdIR8dbW/T4pjfjq9vVbw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zhKIpiCX+zkcbPhIkweu9bOA6Hqz1v+nR8VTovKJFqI=;
- b=Z+23umff+aKG45Su6fywm/80cJ6qQwwz9szSQtqgRRUUQzik1cJFZJAcFT/wO7IUXSeN2CiQFYQlblbS7NIR2kA6Yex9gsA/69GiqYSeN8yrjPd6vvIDYF8wbHn1ko8cy/0Pak1Z9CAGy39YssQJY01Rv7UaFL+eAOIQBf0cCrGSRJ29u2ChdnXmn6oH+2yAIOH5hGVCF4HoJCBT3IEBcMi/k+JYA3KOB3ljv/RkYacjUS2SjfOVkD8o11BFKFwfYKQuKQXvZ/rz/5Yfr8IiWt5gsK9MsCHHb12OmGrDAJ7P9bFUXZF08n8dKHksIm72Uwgkcwb+zsx0QVh5YKXV7A==
+ bh=LLnZW8WIMQeeQ7LdHvVnAi5mcy18so2CLR95duorRuI=;
+ b=ZMh874dkIOw2Qjj9TDCcfHVSCMJMJcOzE3Blw8hM69GcNgzJK7DAFMisHcNghH9OSsa7T7pCyyEQmQ6FecC19HgESB+lHS5bXWqpDJXVPst40qEUSgPhWnwwqVJ0hnHblcjUq0GBrXkFWKBR0ZnTBKsxZPkQj4CfzEKJIO48EaKf7+h5LcG9wWzEGMTfHdsuiB9hr48OKu1nNFeqDMkB/jkBM1O/l5wSpWYc/rtjCw2dmTRjb2e/K6qx8CZeJW0nXXiP2h81BP4qlHsEV2mNrPeu0lYbJ2YPnBYVADiz3r008Es+apnRgeAICBiQOomwsBIyCWpis0fH8yZIkOYy2Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zhKIpiCX+zkcbPhIkweu9bOA6Hqz1v+nR8VTovKJFqI=;
- b=NdA4d9Vw/Z/VDxqd77GI4nxKu7j2CKHPivvlyKN6s14ux9BTZnNkn2bufw1HE/e0gKIu3PFBdo40aPPe3+82pFD4fw0l1ceSoyu3JMUGwGZUoqffKHu772sSAXnR3WP+3QH4eJV5WrAdonqnTb4Btnjw3GFtDXHyFMLDmFepQRIM/Fvf2AY7mNQQM8wtQWk6++u+d4dpJu1/j4BCz/TYR9JsHq3odC/PwFzl3zJC2dm41VX9CkfN4zyH8Gn9bquXS0BpW4gFmdFNxRjSZWuM7aqqlO7o/hYgSGDMzX26+698Xz6uJnbWk7S/P77xnutVDRTYnXaG5G0VqdNZlMnucA==
+ bh=LLnZW8WIMQeeQ7LdHvVnAi5mcy18so2CLR95duorRuI=;
+ b=upFiSC5l+qNHASmNefi4XsOFtc9nvnn8nRZg1Ksnn2b+sGk5sYEHOA9tpNG08tY/pibF0tBAQikwUxNigv0WCGCjOK4mKxzHYGGC2o22HX98xEC0mr3m4twf1Dk6ZxJSxpV/G4v5e9eJWLu/vUNpCdpu6Q731kFCY+5qabedM+oD14QYX7mKnn3mF4esSrBPdjLq1Q29de0P+9/zxR0teCjZWlkiyV1r3K0CdKhN1kxELv5lXB6NSNF5gFxGUnVW18Nxy2Y1nLV+vb/Hu53hBbMXt1lP+nhxC5EKLU7finiIL1q2XzaY1U63SCzcJtkrtp9bwNVkQczxMtv0p/ap8w==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by DS2PR12MB9822.namprd12.prod.outlook.com (2603:10b6:8:2ba::19) with
- Microsoft SMTP Server (version=TLS1_2,
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by PH8PR12MB7279.namprd12.prod.outlook.com
+ (2603:10b6:510:221::10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 18:31:49 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 18:31:49 +0000
-Date: Wed, 9 Dec 2026 19:31:34 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>, workflows@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, w@1wt.eu, sashal@kernel.org,
-	rostedt@goodmis.org, tj@kernel.org, konstantin@linuxfoundation.org,
-	ljs@kernel.org, laurent.pinchart@ideasonboard.com,
-	kernel-team@meta.com
-Subject: Re: [PATCH v3 2/2] docs: coding-assistants: Tell assistants to
- search the lists for an earlier fix
-Message-ID: <axmehjz0WBktnRli@gpd4>
-References: <cover.1796838321.git.chris@chrisdown.name>
- <bdaf63c4b6e0df3f95fab4ec406813a4b9396a00.1796838321.git.chris@chrisdown.name>
+ 2026 18:32:28 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 18:32:27 +0000
+Date: Wed, 9 Dec 2026 14:32:26 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Bernard Metzler <bernard.metzler@linux.dev>,
+	Chandramohan Akula <chandramohan.akula@broadcom.com>,
+	Cheng Xu <chengyou@linux.alibaba.com>,
+	Devesh Sharma <devesh.sharma@broadcom.com>,
+	Doug Ledford <dledford@redhat.com>,
+	Eddie Wai <eddie.wai@broadcom.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Kai Shen <kaishen@linux.alibaba.com>,
+	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
+	Kashyap Desai <kashyap.desai@broadcom.com>,
+	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+	Michal Kalderon <mkalderon@marvell.com>,
+	Mustafa Ismail <mustafa.ismail@intel.com>,
+	Rajesh Borundia <rajesh.borundia@cavium.com>,
+	Ram Amrani <Ram.Amrani@cavium.com>,
+	Selvin Xavier <selvin.xavier@broadcom.com>,
+	Shiraz Saleem <shiraz.saleem@intel.com>,
+	Sindhu Devale <sindhu.devale@intel.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Wei Yongjun <weiyongjun1@huawei.com>,
+	Yang Li <yang.lee@linux.alibaba.com>
+Subject: Re: [PATCH 00/10] RDMA: Fix 10 critical bugs across bnxt_re, erdma,
+ qedr, and irdma
+Message-ID: <20261209183226.GC1817689@nvidia.com>
+References: <20261207115153.2995616-1-lee@kernel.org>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <bdaf63c4b6e0df3f95fab4ec406813a4b9396a00.1796838321.git.chris@chrisdown.name>
-X-ClientProxiedBy: MI0P293CA0001.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:290:44::16) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+In-Reply-To: <20261207115153.2995616-1-lee@kernel.org>
+X-ClientProxiedBy: YT4PR01CA0497.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10c::15) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,136 +118,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS2PR12MB9822:EE_
-X-MS-Office365-Filtering-Correlation-Id: 04a98988-7fec-4ac4-9d74-08df5622afd2
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|PH8PR12MB7279:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0abe3e1-2ed1-4116-b6f1-08df5622c6be
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|366016|7416014|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261028144727099003|261026121527099003|261022113327099003|261022115727099003|261026135527099003|261026140227099003|261026130827099003|261022075727099003|261022105027099003|261021135927099003|261021123027099003|261021130227099003|261021121427099003|261021133027099003|261009223027099003|4143699003|5023799004|11063799006;
+	BCL:0;ARA:13230040|376014|23010399003|7416014|366016|1800799024|10067099003|56012099006|261022105027099003|261026140227099003|261026121527099003|261028144727099003|18002099003|22082099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	ZDtSmA76j7rvPL353wPC3uZ2xs39xetiii3irGXsn4o63QA+E+jz+36jkpL06EdfSGvALcdQy/XeQCL9pC04Bs/hJOF5cNz/pESOLfG/mLHbURYM3pTobSUcOzFTO0MpTCY0V+X6SupgtgjL7W0BUdGED5B8s8h/0KvSEVLNYntW1m6vgxpdbyPJB73X2BLn1e+rldNZf5O0iD0EQtpcocsChH0/fLPfHn/GLhGmQMPirJSS2kOoW7mMTpIS7SgLZV1mvr6elu5+tX0Tu34wNcGYWYHkg4SWIEDm/NjejdTNpjp9e4k4hHfStOa6YhSPTmhOb7+VRYt5eDWe66+iMsPZSrV85N3M+91Xwz0EPu8mLbLzeJCj+aFmiBNoC4sgiwudTfBqlBoB3OyUEoku+AQ50s2lDHP0pLY52/oekmmvofPMDf8/ZrQWw86vHPiH3BKLIx6gTQJ4caq4hgGatbG2zXLO4MJaWvEvQY2FEfXDN9Es4oUm0K24fKYRvWAZu4B76cvPvwopVQ+YCfRacQ1UsUiUfqMB8g5Mgp4ILQzCYzO2BENOWT7inBSG6Z6bGxqxwmgdS5rqBW2kllb0tOQTElqrVVMp4y9cJN0NNVZ2J+Qml+1PUeFI4DQjHWaTAjbx9rsJ9cEBiPIMtyIW7RIG1bzcZPsSCCC6juKcRNA=
+	UgPMs0LyG7qTLNUtVkMQKUkPcZ2NcbF3/kTXouMSTxMiFWv59eRXfcSfeyTQCMg+4smUqEh0QjXpfsD4094H7dWIVwViqxsTTn0Ud721stnJlf6XVqhAVi+0fY8/BYMc+WyNdwRArtsXHZj/uOpE4hosudLwaA/zb0tfmS4q9PddZPZxYNC6pDe1CrWbWdnsHCJx8xCAaXepB6IvHYJefVluup6+CiTolHxsv3cDp3uqDrSVhiQFdB6oN3aM9yw1+E9ElXbsPlHsEcEK9ukoajGRWQeMVVFOvJ75lV7u4O0tpcRkXvpdve4NoENb8b4zQLPIibSQmK2KgXKNeUEoJNjz5XORSdCdrNVUDPIS9odMcmCX4nWE4A7bE1ejj0VaEGTaJ8+tC2zDv+A/AhPAQiygKToQ+BRk9s94zeIkaVO3IhRyUIzILV+bwZIqSLfaWBNWKJvgOlZAvEbFD4GQjfOoW1PvYd5doHp56hpaIL00gmdjZXgvU4ZwtpJi6JsUnXT0ztTH5N5EFnpF10it0/TqjV6vaBKggxvO73U0gkStf8h8W6FeQh2WvLdUsizRudZABWkTi53q2mR5vP1ELfmgVPjbvGBMXiuHcgWWgrriy3XPN52GKeaH/Gz79nOxCs5FBJKfN6aQSLGOPbw8wCdzUW2xqjAuLa9yPR1mMxY=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(366016)(7416014)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261028144727099003)(261026121527099003)(261022113327099003)(261022115727099003)(261026135527099003)(261026140227099003)(261026130827099003)(261022075727099003)(261022105027099003)(261021135927099003)(261021123027099003)(261021130227099003)(261021121427099003)(261021133027099003)(261009223027099003)(4143699003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(7416014)(366016)(1800799024)(10067099003)(56012099006)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?/772HoTzQHUXq2h76NqgEv89/q5bVdTtF+jKjg92VlGAO4CeYzZYSZt0g9X7?=
- =?us-ascii?Q?cPbnkzpe9TYmugLbIMkBarhg2Eeu0DFK3VcY1ls8xFa7yftRiJkKHiB481a2?=
- =?us-ascii?Q?RMGLQizvA+edbsS9j3v464MS4SXc4QGZC0iuYOfxYgsUZbZ34TSZVXYRoUsm?=
- =?us-ascii?Q?15tUs1nPR6/sE08KadIZXFAk55hqMs0krglybZG+3D3QfbRIL5FRfTlnYK6w?=
- =?us-ascii?Q?/YPIm8RGz8Ud4EhHr6/sbXhtcj14qldEJS6xSvA1g/6GnsCn5p5sxl7g3x8h?=
- =?us-ascii?Q?rEeYd9SQ6QtyoJ19C6aJ9C/mNtOzDAgPCUmi6q2W8/0CPjdwvS6OXX0qgfOc?=
- =?us-ascii?Q?JcngXMk2ifUQqmhUTOdMWRLjhxPypqMRh5sLMTR3JVq8btMY1VBUWDV+cAXp?=
- =?us-ascii?Q?JAdJ4zTgtuWLU5C8rV6QBDS44kyP3mY3WhuSKp/JJlSxJeoHftZbb4UeUFlR?=
- =?us-ascii?Q?CYkB0L/VqMbxJIWCvqo9AzbqBW3h5zr8n5iIZMncQRDCww9hMrvdq77S9xX1?=
- =?us-ascii?Q?I/QGEO2T0Ky0iCafCdD672MtdfVKE1Kw23w7UqvZttwAWuqSAOZalHB5SHZQ?=
- =?us-ascii?Q?hd8IRz1ZjhrrRVgA6p4Bqv+FkzT6xnr81K5EVQUsWeDLhWi/S30lE3uv3TM6?=
- =?us-ascii?Q?NBfVuArbHgk0uBn6bGemlVXbvEe35WJXWquiN/tft/2RIS4UKGWkbfipKcXy?=
- =?us-ascii?Q?kOtzvn+T8iyeJ26GtAJUjLv1EjH/M4llJyE1YVe4uAHxjJIu0kb4GFtxnOQF?=
- =?us-ascii?Q?dm3/P4rUf3VtHx+LuOu9rhvDPo9EHGdvktq6h/4uCubTbb+V60kQvYkIfe4B?=
- =?us-ascii?Q?5bRkyCYvEb2HzAP2NG+qvtajBKX9L/QXztqcet/yC6BTSIVKFTl3FvdS0SlD?=
- =?us-ascii?Q?zLr1pJZAtH0+sbEffzqoL1yMhTQF3wHnkeQmyh4TqOk8jnswG2GtrqLc03qH?=
- =?us-ascii?Q?qOWe8tVEFNhYIrkQ5jg5CQYz71c4lMRTyljIT4GEzIonUo3cdOzJEmun+8Ci?=
- =?us-ascii?Q?HFyPSViwF9AuhuqXixzrfeUG3/MvBtddBr1+JtA0ZbV1o5ezkSHczZJT8Znv?=
- =?us-ascii?Q?fsxwbxWRxIcncy2t7KQTvaUyXNs1RG/21AnylI/G5slD0BNh9m+d43c37n12?=
- =?us-ascii?Q?csmvMtUO9CdQDIMW4WOVx81hbGSFsvlm4M/e5dy3gnm/k3wfuuKQSpa+UFTz?=
- =?us-ascii?Q?O+Rb4m/qjI6pVUiXbQgWvxQcUR5jZDtRHGQtnOkrlg3CsDFfX/x7xAxymuSF?=
- =?us-ascii?Q?FDgAGMd5sdXxb2Rp5jO0D4OfOrdlDxG7CJ8VVp6dewcGH5Hw+msI7XRZMizz?=
- =?us-ascii?Q?pdVJfMTppAsOiy7v/HbAjziKAYEGdV2OqFwP9jN8snJKq4hAVp1U7zgHgk9G?=
- =?us-ascii?Q?UCNpQlCS1RDdpMwsUhbQBdzMHRBdU/5qCu52kNflgOIuQRtAfIjd2XFHp2J3?=
- =?us-ascii?Q?oY3tT+ftOIn/+52NgXbgSony9GonUHhTP7zCsonbV3j6qVQcjlEEJmQPUWMO?=
- =?us-ascii?Q?EtLOS4JaviNZIQRCA2VNyEUZPc8qLyF+w6Ths83mg4oy4ikvtz7taVMU0+QQ?=
- =?us-ascii?Q?zVTHpScwjyp97mRrobHI/ogGynDi6AQLZYduSzqzOvxMhLeYCnr+6YpnM77N?=
- =?us-ascii?Q?ojpQrUj0AyqIa5aGHkJjbde0Ljit71H7kteeLaXt3fVx+FnXGtkVSOF2dk5d?=
- =?us-ascii?Q?BdkCCRc6979LRL7aHaAD2y7m+93bx9hzZk/aTT9rtZCV5Qh1zeLqwC8qH9U3?=
- =?us-ascii?Q?gtrlkG348A=3D=3D?=
+	=?us-ascii?Q?tEPOVG4LuDxMs4m67brYwQLtmT313dw7tbEL38uAzaO61KE3x5BRlBytUyms?=
+ =?us-ascii?Q?LSpueTB4cM1KaCNEQaIXq0SrrnvU7JBl/mqkKQSaeLGSkVvaTm3O5mrTYDvP?=
+ =?us-ascii?Q?xv3zbgyommVEKBxFl2M8HOS8Of6YPehMIyZZZXxGczsRyfBda4HsfLGsUgUr?=
+ =?us-ascii?Q?uN+KQHiUn2X7zNIu+OqHYJPzDozkMfz2jkEI//4A3vKWhxd03g4iD6eDvji+?=
+ =?us-ascii?Q?pw+qStsizs96b5h9Vr0hR1TNbBFEz9W/6TvdqrnS/IkM9SyRWBtjsj/4jlSv?=
+ =?us-ascii?Q?0NefAjWihKfBCovNFcZ2ZaN9sA0++e/cEFVYMR0etOkHL0dkh7jUq+02+gLa?=
+ =?us-ascii?Q?v2u5l5VBf4iJudvBayIBjqYdo1ikrIaOVCJkrln2Jgk0VwfA/A0Ckf4QNH/s?=
+ =?us-ascii?Q?9mbeLeITb1FZD+gaysZRo2uC5g0zm3c9sNGOgXChxofZokgS/vBlfgXt4IAo?=
+ =?us-ascii?Q?i3hV3GYEvz2EAnM8OhswOTZpxIAFCeIagJFqcmJK2zh0Kb24HoWiG9/lnRmz?=
+ =?us-ascii?Q?6ojC3UtUlg8o/DZhn36/6itN94qPIc6fe7G6ShiDRg/E4MskViAawVN2azQd?=
+ =?us-ascii?Q?Q9VyjsXatQOhVC9qUHLGKjfqccvq6a0C00KTHadSbb7aTYhff8UaR9ogkhg1?=
+ =?us-ascii?Q?f9KOtLWfZHy+57VeqMDuWDD/OK7o+h3bjRSbEEVv6TEGcOHTvU5Watm6Yrc4?=
+ =?us-ascii?Q?QTkBukN5X6KJA5tJEHTE1W9sKeXD9B9tXtBbRXf7D6OqimVXa5yIAQ7tZ0+Z?=
+ =?us-ascii?Q?WW+fI9PCQ9oyvm0+dpcdB2uW5V9TPHmxjfyh1uESYcKbXZWdPiV4k+dngzJO?=
+ =?us-ascii?Q?U5m1GzFaGv0BU2IOmxm76FHGhUwlScLwgb4eBqDNHRa6JNSiQuhSS2fOyvxb?=
+ =?us-ascii?Q?hzzr4VHmYRLG56IteLROFwsDSAgtJxrBeQn9sQXJe1fgug4RE2VYQYsq+lp9?=
+ =?us-ascii?Q?9qrf83m4kmJ/0FtmW7pZ2cEcgfnsBPYYqP99mj9G37eKBLfJaD+6ljjyRXgv?=
+ =?us-ascii?Q?NIC2xrS/TTeBjHU/+ESgeWB5ete8MCaytv8F8O4Skl7VCBqhOq35odZ5z2Sz?=
+ =?us-ascii?Q?UL4IjUoYBKIl4WORWztR6gtDtjel+xrFmhsi1NUm9AgunZS5NUKDnLB7hbJI?=
+ =?us-ascii?Q?912Muo/2N4RRQEtk5HWWTjzr4bJjeE/lQLo/Aow9XtWWEU2hLiFyTq01gMWJ?=
+ =?us-ascii?Q?nJSl6KWj3Wr5VqhUIqG7tJKuEJa05IKRT0o91cVcirOvEQWTxvSbTAlcoByB?=
+ =?us-ascii?Q?TtAlmpa6iV/yUwD/TWWJI29FdfJm6tXNtjWrW6PANNaBj+28jl3a+ZzsZ5AJ?=
+ =?us-ascii?Q?nTA87n288xxPQ124iIDST0uDxSZNte9OczbauZ9dbxv3RDm4qSeW6Alm0NjN?=
+ =?us-ascii?Q?T61hlAvGUKgCFuxriCHNlVzMW7GXWQIN7gjb/EgNLHcb9yVWxSDiF1rW+EnC?=
+ =?us-ascii?Q?wB0B7R21wlEqha4a62z82oDXQJOWdTK8BH8KAldvEdvDvIIVAAcB030JsJjH?=
+ =?us-ascii?Q?wgp3TmWYZf3FijdNq6Fe/ajwN8EpFpQcZ/SaB28AeCsCb8nAP1/DhPMsnd4K?=
+ =?us-ascii?Q?Umb0fN4FnSALMF32+AaE0PPyGkYHo2rWYCtsxK6tGz8T0tBhXgoxH0txSnrc?=
+ =?us-ascii?Q?reKNKuRWtQhLRRfxk7vxkS+Wm8vM4m4VV6kO6ZdR/zoNgG4ByjGV3Qq5p/GF?=
+ =?us-ascii?Q?yIVu4fKXMKvDUSOmadBsg6a+UtnABxkhGjP5fP4UQ2UCbqMt?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04a98988-7fec-4ac4-9d74-08df5622afd2
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0abe3e1-2ed1-4116-b6f1-08df5622c6be
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:31:48.9880
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:32:27.4492
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ofOdP/TNxBjQbWTVaUKJeRi1SN3CLwbsjcNDvK6FRR5/NsKKfs6BztPi4JKvE242jVCmQbjJfGc0OhN08j6nhQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9822
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7euSNYo6/FfifQgt+VsqkrrjR4LX6Hr0RFSG3thOm5LOQko5mLEtfXzYEfqvpgWG
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7279
 
-On Wed, Dec 09, 2026 at 01:13:23PM -0500, Chris Down wrote:
-> This would have helped recently with a sched_ext fix [0]. In that case,
-> the LLM checked that v7.4-rc5 still had the bug, wrote a reproducer and
-> fix, and the patch was applied shortly minutes after it was posted.
-> Unfortunately it then was backed out shortly afterwards because a fix
-> for the same bug had been on the list since May and was acked in June
-> [1].
+On Mon, Dec 07, 2026 at 11:50:58AM +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
 > 
-> Obviously this isn't really deterministic, but in my tests with a few
-> existing pending patches that aren't in the tree, this does seem to
-> cause Claude Code to notice that it is doing work that's already on the
-> list.
+> This series addresses ten critical issues across bnxt_re, erdma, qedr,
+> and irdma, grouped by driver.  The fixes cover SRQ SGE and resource
+> allocation ordering, device init error cleanup, umem and user CQ
+> validation, QP XArray publication ordering, double DMA frees, QP
+> creation error propagation, and IRQ affinity teardown.
 > 
-> Link: https://lore.kernel.org/r/20261204093507.424049cf@gandalf.local.home [0]
-> Link: https://lore.kernel.org/r/20260624091648.271891-1-quzicheng@huawei.com [1]
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Konstantin Ryabitsev <konstantin@linuxfoundation.org>
+> Lee Jones (10):
+>   RDMA/bnxt_re: Allocate SRQ SWQ before creating HW SRQ
+>   RDMA/erdma: Check ib_umem_find_best_pgsz() return value in
+>     erdma_mem_init()
+>   RDMA/erdma: Validate user CQ buffer length in erdma_init_user_cq()
+>   RDMA/erdma: Reserve QP XArray slot before publishing QP
+>   RDMA/qedr: Fix double dma_free_coherent() in qedr_alloc_pbl_tbl()
+>   RDMA/qedr: Preserve error code in qedr_create_user_qp()
+>   RDMA/irdma: Clear pbl_allocated after freeing PBLE on registration
+>     error
+>   RDMA/irdma: Do not set affinity hint when request_irq() fails
 
-This looks good to me.
+I picked up these ones and dropped the other two, thanks
 
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-
-Thanks,
--Andrea
-
-> ---
->  Documentation/process/coding-assistants.rst | 35 +++++++++++++++++++++
->  1 file changed, 35 insertions(+)
-> 
-> diff --git a/Documentation/process/coding-assistants.rst b/Documentation/process/coding-assistants.rst
-> index 562ebf3114da..cabdd16f6345 100644
-> --- a/Documentation/process/coding-assistants.rst
-> +++ b/Documentation/process/coding-assistants.rst
-> @@ -54,6 +54,41 @@ these steps:
->     attempting to create a reproducer to demonstrate it. Lacking it may cause
->     the report to be ignored, as many unverified bug reports sent to maintainers
->     happen to be invalid. Stop here if it finally looks wrong.
-> +#. Before writing a fix, search the mailing list archives for an earlier
-> +   report or fix of the same bug. This is important, because patches that were
-> +   posted but not merged do not show in the git tree. You can use::
-> +
-> +     curl -sG -A 'coding-assistant/1.0' https://lore.kernel.org/all/ \
-> +          --data-urlencode 'q=QUERY'
-> +
-> +   which returns a short list of matching messages. Keep the ``-A`` option:
-> +   lore.kernel.org may refuse search requests that use curl's default
-> +   User-Agent. Combine these search terms:
-> +
-> +   - ``dfn:path/to/file.c``: patches that touch a file
-> +   - ``dfhh:function_name``: patches that change a function
-> +   - ``abcdef123456*``: the start of the ID of the commit that introduced the
-> +     bug, as used in Fixes: tags (keep the ``*``, because tags may use more
-> +     than 12 characters)
-> +   - ``d:YYYYMMDD..``: skip messages older than this date
-> +
-> +   To read a thread from the results, use
-> +   ``b4 mbox --minimize -o- MESSAGE-ID``. If b4 is not available, fetch the
-> +   whole thread as an mbox directly::
-> +
-> +     curl -s -A 'coding-assistant/1.0' \
-> +          https://lore.kernel.org/all/MESSAGE-ID/t.mbox.gz | zcat
-> +
-> +   or a single message from ``https://lore.kernel.org/all/MESSAGE-ID/raw``.
-> +   MESSAGE-ID is written without the angle brackets.
-> +
-> +   If a fix for the bug is already pending on the list or merged in a
-> +   maintainer's tree, stop here and tell the user about it instead of writing
-> +   another one. If only a report exists, read its thread first. Stop and tell
-> +   the user if someone there is already working on a fix, and otherwise carry
-> +   on with the steps below. Link to any earlier report or fix in the final
-> +   response, so that the user does not miss it. If the archives could not be
-> +   searched, say so explicitly.
->  #. Write a fix for the bug. This part is not optional: except in a few very
->     rare cases, an AI assistant able to find a bug is able to fix it. Note that
->     fixes written in the same session as used to find the bug will generally
-> -- 
-> 2.56.1
-> 
+Jason
