@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784796;
-	b=stKn5MZWlfNqXbiqS7ccuDbJaz2La9WY9Ne5ynZf3OMIG8+v5WiNhM1aJlqSwzekdhxw
-	 2ZdZsbnhR7zux9nTW4QDASeYOeaV/6RRm8mGf4gbQlwVswOaXhL9rx0OU4ItDRNgAbsXN
-	 iMa8ImGiszBQ/G+XwIUU3KOttIAGUFp7ZPrSagkjHTFZ2twAA5OKwXrL6sm9wkZ4etE1s
-	 TfnoPuAEOP1D4BcsH+k0kTsQQimk+mraWxXnfC0HYEpvlnCRsmBg+PwdiaHEo2J1ipIOu
-	 m5gYghsx+zvym+c5OWGDEzv04WYcngiAk3jt35/0y4s8hSNL/EDgFs6gXfasTxJAMAw==
+	t=1796784805;
+	b=ASfhr7R3MLfN3nA+dF3tkt+1BcNu79IlXZsjLcAPHRQW6sADXLE6JEN9QxvutUmPT+vA
+	 M4672nvbwIBD8Rw/gvxP41zu1vA7V52O8VzuJjBib+MWm8Y30Ih8nu+nEyO0fHPqHMTqK
+	 GeiZaTqoeOTMnkjeyFhvRB8UoQnvqABN5VuUcmtbEB8xF+uUFhkgLtUcQAUwhwiK+sZXa
+	 CiGFn4Jybwv2yOM1KqKUDLFixdAPuREMebnKu0bujvKdk5CBhU6V1Gs6Bq/nj5N+L8rgY
+	 duQx5H8R+I1K5lOvNtfadEontl575kxse5G2wWytzG3+Tm7+AxfZ7McpzUTLNRVvKuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784796;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Pri3grQvyaj0G4XIwjCFDqsXx1IztR8OPSY/BgWAf94=;
-	b=xCy2jPGyHH7ufblXklPtsjyqiaHWOrkhG5JGF6uCkdcFXCnMi74TRWTyA+MUVMyaOdrG
-	 pAlcvT3i3MIExCjgKpTTc8unJ2MCbR/cEI24HAD4jzCS83ktytctmLek1sUYDCdvEtVca
-	 j5aqqG5pObqINbili9GchyofizIPjHdWeBNJGt8ouqwcNxbeO66T+KHRnJwG9viz40gJv
-	 JfMvlUZ8uj0VX0KgnSPRtREw+93B3zjokfuCAUmP/MQJFJRy133NCnZIGB6T5UVaoWc06
-	 EHD8fageg0UEEZkkQf3+AeqTUcuI8P39bzczZsKGbNuu4rumXZevkTK6IQ23rVcDHHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784805;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
+	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=UDjBvirW/sHQoNMBEMowT/5wMTJGaH1cCkWcABU/hKI=;
+	b=yZDPz76H0Mtbwp0J0efzzw9w08f3tLcuX/Ypl4mL+qUCF7cOwcXcchN5/Lp/pshOA3G4
+	 RnGjaY0GxKgrs5sO5tzQ4rgMR8tIpt4sMdtHo4093g6YcsIXLi7FNTNpY6UFDTgTXWS7o
+	 E6eiJelp6Cu16/cgWNyZhklkkPvB9XGmlcbPcuZvNsY7jmxm2/t28vY7lfUdVPmJpNyx5
+	 Kq0lnZVpK5JsoxaRESxIK5D4W35XPNo68++UdyWufAvyYoqqE+0/zzXpNdE7VUOqC4OSI
+	 LURzYR+FaqVfd8qPqSrE59hrPbFA7bIll0kRIJGMT481QQgyoYA+ZvzmVXTWdZhK1xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3536606A32D;
-	Wed,  9 Dec 2026 02:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3536606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Pri3grQvya
-	j0G4XIwjCFDqsXx1IztR8OPSY/BgWAf94=; b=eKtG4e4SMFdvjxByf99OSmWA3s
-	apATymB0J7YDs5i2SXi6RbXSX/042s/ZMAl/yGzfjOecZVDWT0Gnla4l/O6f34Uu
-	L2rP2RjnC9EiKTxzajWQbqqi+kgKsBUaTqsAttfRw+bjG4r432YaRepqSiZMUZem
-	MY+A3DyTSXsByEfOM=
-Received: from q.localdomain (unknown [113.200.174.35])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmSpBowhhrIPIQAA--.11799S4;
-	Wed, 09 Dec 2026 10:53:08 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	Steven Toth <stoth@kernellabs.com>
-Subject: [PATCH] media: saa7164: Bound accesses to the card module parameter array
-Date: Wed,  9 Dec 2026 10:52:21 +0800
-Message-Id: <20261209025223.3453-3-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=QboPpMQv;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4F8606A31D;
+	Wed,  9 Dec 2026 02:53:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4F8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=QboPpMQv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796784730;
+	bh=UDjBvirW/sHQoNMBEMowT/5wMTJGaH1cCkWcABU/hKI=;
+	h=Mime-Version:Date:Message-Id:Subject:From:To;
+	b=QboPpMQvgG/xOk7bSw3dECuIVSXrfLQHnb4aUHpT7KWb21PvHZrkTaISf2hfW4+So
+	 RzYWeBFSKK+lhVH6zDC6Vb5zgEN+KSOqiffzXfevK6Yrb0U97qK42fnSIPoUF2y6mL
+	 NLZmwDHJURG6DL91n/dKxFnpx2ToJbdYWE6dC50c=
+X-QQ-mid: zesmtpgz9t1796784728t94cc52ed
+X-QQ-Originating-IP: rjLGfma4UEwrlmn+f8ZvHtlE1X2iUr7RdtQoz48J77M=
+Received: from = ( [183.48.245.196])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 09 Dec 2026 10:52:06 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 10002822700425507066
+EX-QQ-RecipientCnt: 19
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,71 +58,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAmSpBowhhrIPIQAA--.11799S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7WFW3Gr4kGF4DWF18XF4rGrg_yoW8uF4Upa
-	9xtFyFkFyqqr18ua1xXw1I9F1Y9ws7JrWfGrZFqw1fCrn8JFyYyr90qw1YgFn8JFyfAFW5
-	tF1YkrW8C3yY9aUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE
-	c7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62
-	kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2
-	z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I
-	0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I
-	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
-	WUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8I
-	cVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
-	AFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZE
-	Xa7IU0wNVDUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUCCWsYGl9TEgABs6
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9;
+ micalg=pgp-sha512; protocol="application/pgp-signature"
+Date: Wed, 09 Dec 2026 02:52:05 +0000
+Message-Id: <DNFV0ZNRGNSQ.10IINVDW3KUW@linux.spacemit.com>
+Cc: "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Thomas Gleixner"
+ <tglx@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan"
+ <dlan@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Paul
+ Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
+ Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>, "Iker
+ Pedrosa" <ikerpedrosam@gmail.com>, "Anand Moon" <linux.amoon@gmail.com>
+Subject: Re: [PATCH v5 1/5] dt-bindings: timer: Add SpacemiT K1 timer
+From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Troy Mitchell"
+ <troy.mitchell@linux.spacemit.com>
+X-Mailer: aerc 0.21.0-reader-ipc6
+References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com> <20261204-spacemit-soc-timer-v5-1-c863b6ffc645@linux.spacemit.com> <20261207-excellent-lovely-rook-dad16c@quoll>
+In-Reply-To: <20261207-excellent-lovely-rook-dad16c@quoll>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MEYPBih2KuP9yx/E48b44ONKaMtSqN6Kym7ADHGGWHLgJlAcG0Xijxag
+	x/odg8zOh5a+yqYw1aNV0GZ8iVLf56gkjkhpkqmgkEZieGT3K1vJ9aspVNWGMDunVEjHbfd
+	bXS0C6N79JkLHU9mCRIctWSLuReyRalawhDMX8A8E58ZcZLdrqkU5iMq5QoMFmSKXWp+IoX
+	AZkSSAfGy+NYYiZhxe30hpU35qX0Msh9ZSZNG2SYA6EH7h5YnRk+H+EN8vSB8y16dpNUQxi
+	zsshd1hewzLmbE6SwQ7mdM+seH3dKJtqwALebKlbMJtzhv8UNP5qzTDX70f/K6uTFlCHIL/
+	HgEGOXEMuqOlj2c8dzBEOrp7a9wmF1KvskzXvH8bP6OVBOc7goo5oS2Xow/UdLmhZzMufuc
+	q+AlElmAt5CkWIxJ/qqjT0w1NuwUnH9kBCCc5diCoLimkk+YGYJ6zDso1D7ENdudYIO2XLE
+	c9vdacJ78ZKfYgs7EZJK2jD9IdBzpUrMm03NBrkfTxe8fkUDKp3vcVasU337ddOy8V+Cbfl
+	JNyGoXuoU0ONajDASB+Cl2SYxwPf2qvVc6EO4kmHI906WtVH56xGQkA0P2W5LOtY0uA+xl+
+	8uUfwa4cE5XfDgOd4DXZXw0Lwp1rJm7R5/6Epz8BMt6lT1BtvMmS4O+qbCETz1K4z4XUeev
+	MQ3MHgerdtKJe5iBrVrel4mivjZ6CIeeFsmddImgh8qSGlwkqmUrlf8c+0N6cwFCId4jsTC
+	1PfsALUCqcpDp1KvxeFKoZESP8Lfh5aNe9G49G3UWujRsNhFjVgLxr7FJcBAGC4O+liGmLe
+	k10ntcqsyoeucILAZZbJnNC0LYKVKb8RBiCq0H9YMcTKJa00Zg5Z+4YyKKbNhKugCH9Fml1
+	EwdE+wjotTI24n9ECdP0D2CkBPHsZfl05Nmuz9aZ2CJIUTevtmKJiN0flFUorikm7/QjaOw
+	xbOVld1DexG1OhgJ7fvatEezcvo/LlOH3kA4cY1o/oa9tcilfzs0c8SFkP5J2UCsDxslx57
+	xvTVyxPcj3ctfnVcLYNjUdpQ6zIn25a0q4Uz3Q59n7SWSADEdtEFD6z2piO1eJOTjoi9waS
+	1uGoY9cKpyM
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
-The device number comes from an increasing probe counter, while the card
-module parameter only has SAA7164_MAXBOARDS entries. Removing a device
-does not reclaim its number, so repeated removal and probing can make
-dev->nr exceed the array even with a single physical device.
+--404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Check the index before reading the override and before reporting whether
-the board was selected through a module parameter. Devices beyond the
-parameter array continue to use the board detected from their PCI IDs.
+On Mon Dec 7, 2026 at 4:12 AM GMT, Krzysztof Kozlowski wrote:
+> On Fri, Dec 04, 2026 at 06:01:31AM +0000, Troy Mitchell wrote:
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: Functional clock
+>> +      - description: APB bus clock
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: func
+>> +      - const: bus
+>> +
+>> +  interrupts:
+>> +    minItems: 1
+>
+> Either your DTS is incomplete or commit msg misses explanation why this
+> is flexible.
 
-Fixes: 443c1228d505 ("V4L/DVB (12923): SAA7164: Add support for the NXP SAA7164 silicon")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/media/pci/saa7164/saa7164-core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Thanks for you pointing it out. I'll use maxItems here in the next version.
 
-diff --git a/drivers/media/pci/saa7164/saa7164-core.c b/drivers/media/pci/saa7164/saa7164-core.c
-index debcfaaf36dcb555ec4768432718d10e8e716bab..0cb405cb32899c58333123d59ebde0c287a5a65f 100644
---- a/drivers/media/pci/saa7164/saa7164-core.c
-+++ b/drivers/media/pci/saa7164/saa7164-core.c
-@@ -936,7 +936,7 @@ static int saa7164_dev_setup(struct saa7164_dev *dev)
- 
- 	/* board config */
- 	dev->board = UNSET;
--	if (card[dev->nr] < saa7164_bcount)
-+	if (dev->nr < ARRAY_SIZE(card) && card[dev->nr] < saa7164_bcount)
- 		dev->board = card[dev->nr];
- 
- 	for (i = 0; UNSET == dev->board  &&  i < saa7164_idcount; i++)
-@@ -1001,7 +1001,8 @@ static int saa7164_dev_setup(struct saa7164_dev *dev)
- 		"CORE %s: subsystem: %04x:%04x, board: %s [card=%d,%s]\n",
- 	       dev->name, dev->pci->subsystem_vendor,
- 	       dev->pci->subsystem_device, saa7164_boards[dev->board].name,
--	       dev->board, card[dev->nr] == dev->board ?
-+	       dev->board, dev->nr < ARRAY_SIZE(card) &&
-+	       card[dev->nr] == dev->board ?
- 	       "insmod option" : "autodetected");
- 
- 	saa7164_pci_quirks(dev);
--- 
-2.34.1
 
+--=20
+Troy Mitchell
+
+
+--404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxjCVSEcdHJveS5taXRj
+aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+l3wD+Od3FnbFa1eXv
+tp5R7frTGruKTM9Zae0gTiF0rVINap4BAJw67V7TCDXkQSPdLzVQEOg5w2g9Rkhy
+R0bIAtfI3TcE
+=E1Vh
+-----END PGP SIGNATURE-----
+
+--404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9--
