@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796816711;
-	b=C0j8NmZ9c6S84f3gysJpi3Nu+49wROj7U90QyR1oCRB3+fvzmJ8jEmm2ldwSyMoEtw6a
-	 94NVO3eJxcJk5JTTM2DM82QI5LrzgVIGMPqH6k7BBVxVWTwrJ4ljKOyXFY8MbocjjbHo6
-	 Dy8GXx4frK8GK1oUaJjtk+hojMIuunp1gIrb1OYd+PNC2YBySW540Dr6y2yJFDQzgZzfv
-	 wMxv39UzCbEKn1ku5iggD0e0Jv1AbmWaS0/eAaeJ2gVZGgHFWvOiWWGvgRysHLdlV6qTw
-	 TihAbVKzfZXd2ErBQzDm92J1ecv5eDr4iercvGqoIUMo+F46ZvY3jlUvlLT+HQg1xGg==
+	b=TkK/hqTOUHDUJQtlvLxh6hZHI/tIioZdqvMVg8RfL1LgyEyPXgDlx6c+YtLdbNazA4a4
+	 Oj7V5yufJtxBNs9IybR2sE9TMO9uk/8EObUpgexCY0TSbTvFsFBLDtiIeL0dlSfPtX2Aa
+	 0D6+FNjkJJXQuAZWRUWRpZJy/PFkGivgj2HnEHHGCM5L1ANfY8t/Gnch8TKs24G1a9wEn
+	 XRi7Zrh9K9TwkTbH8byNmEO+eP+oo2JIPxQvWek/UonG1y1Gp4QLyqZq7X3700pXzvKe9
+	 Zg44mA2AIbwynAaaorFDh1NWOPxMklr5BbuuGoZb0jh/Ug5Jrs3410Jvtb3O0KiG+Gg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796816711;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3qLHTyeXoOviu7DQ5QJVef5eTgk8J/LQ249Vb+CKFkw=;
-	b=1FOLirzjJAv4PhYpO9qg6uCW9cgB7nmXvO8O5lPyhtnVaJZ1ZVVjhusTlmfMtazPyW90
-	 ZY7ek+htDqqAKZpdFkKYRMeLK/HHO0lhZwy5S1T3l0zPRsWB74zafHo/SPJlPRdjrm1vJ
-	 P+yEDuA53bKl3bKJp5vyPNQsi5VXRcClVSwtdrYIpjvyEXYy5LdPZqk+t0TzbhVzM1nUe
-	 hvGh64djTUK2O5amhvSgUwQvZfjJHVMbkflUXqiwDsKPjAB/mj4XAZqvJtQMuoCEhI/jd
-	 xiQdu0OAkpkDLzLdELf2EH0tMrQMyQdqDZYYHT6pjf2PrUo4cL/v3qrZ4D9IgyyOcpw==
+	bh=69fSzdf9hrfciUffnEGOCVIkpu3ZnihkqwS1UEc3h1c=;
+	b=hjGpYCo98LMBp4DNFH263uuLBS8W+oSTWAWGaN/xFQj10rz0HTJ9t/MbfFyea5Oq8qrC
+	 CTmF5AffLyWADXf+uacsNfECTJ1xr1K3WswPuUtU8UOxlrkg5kNa4z8PNi4jUctpNtYLh
+	 SPmEtH3oz8jyyOzBSV7Kiyk4HdeL5BIasAvmZoSZVxOQmAeV1P96YeOwB5YiRWOT4qNtz
+	 IuQvCHDDYsVGvMFrGv0+09xhiFTMsYA/dyYJeTaWt2RYXbYPIRn3sBMn6xFWcrCFsczyH
+	 sTHA5aQFhUzkxIF0L0o65bOKMRpXgwoa+NiGQq5tvMPyd7g2ZtT9gkLRcqsDziknbvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTPC2S49;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KO3cXNeD;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 400C2606A6AC;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B40C160A2606;
 	Wed,  9 Dec 2026 11:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CTPC2S49
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KO3cXNeD
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796816710;
-	b=ycyJxammEQ85SsRK4ZAFVUcc2nxbhr4c/SgFtFWxGHuEVYtoun9aIJ1yQ+H5BZ2iLDPR
-	 lHthpJ2y3M9G6QCVFsoBeFmpVu2Hc/vByI0eQjtGNHswG+yn0+Eg5KOr1/HMWk1gOM/sW
-	 TDo1XXv1BaE8VxEMWa/6SsWrUtHVwTGtDrWeZZoFmumNlWnxbE/9P6nJ12qTetJArpwgI
-	 YuBqjjwPq6Et+Q94yT2CgRaaZSI/Hv/LJd2AOsKL9s8OT9JJBonUp1LdDoEdk8Q9at2Vg
-	 7qKbE0455TxlJyrgYKL9h0WJaWD6I0+3/m5KXEqhh/qf6QV0S6Fnm7PGk+1vFIm6S8w==
+	t=1796816711;
+	b=DQeKH0jljicpTLrk5YaupWkjiYqqKIgOsEkk+UoltYGnAS7NA5CltsqCjLK1NvE2jkbn
+	 JQHsu7dDL08K4mRCj3mIFnuRreSybBW+Ioby+nYw4PFr+fSjLGTRTvzmxIzlgrl/nRiQx
+	 o1uGv/FT+pV0u5hHmWK8X7deR9ItARfvOagHs1/h2517TEQCs3OrdYURhpA97NVFmgXhQ
+	 ockzV0hs5ClMBCw1i9RwY1khPNK6kYDyJW5Z1G7rGqPXuRw7KBdEYtkUy0HOhGlJzVIOh
+	 SB0V6wwqYpcHur8+Bu8v3kqzWElDWrCCUQA/ZitdtdiivGXpOvz3jnQu7kgvvVTsGcA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796816710;
+	c=relaxed/relaxed; t=1796816711;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3qLHTyeXoOviu7DQ5QJVef5eTgk8J/LQ249Vb+CKFkw=;
-	b=WdzNyMDNMB+T8/mAH/FAHykIBFlv2udogd54FlJdMWk7jLbIqYELuK7yyry0ZMty4hC2
-	 bGqlb6Se+HG6X7YTS6cW6Yw5Hr7KGGJHGEoWeQpUI7PinOKHp+aFRK/i2otR3HQJvr0og
-	 Wnw18idjZS8fs0n9kcN52+qrC2B5QdlH9/TT+0CTIsjo7XcBwH5MCt4T4lGev/jzcIHcL
-	 iM0tRoFqqZ2Z09w9Ze+m1Mnz59WiTaVjGoO92dSz7uCYYKMdbjUWXyzZxnXAL3ES+JjHW
-	 fCqwr/PbtOjcXBJFGJiugklM68Bp/UpNo3mldETgzR4BG9jA5/rJnZayV6tlLvEYwOQ==
+	bh=69fSzdf9hrfciUffnEGOCVIkpu3ZnihkqwS1UEc3h1c=;
+	b=vCLDesacBQENZ4BivwSCuj0OBwclJsXI2irK1pTnwO1F2ydzujtpB/Y0AznlQWWghv6B
+	 HtmUs2RDsvJ/9mcxctToY4+37LOvXBPxO77BqDpwlbfDkUaDPByAccdXwmaT85DgmZVax
+	 Vhopr0WV2obV49cDzoP6TX1ILi1jMKzWIYe7NGrn8KZAdnW1g0m+/kRyCzBqbViDAz6P0
+	 Kdsp6+M4rOA8EinZ56srijgwf4OjUQTibICyTQwD1XJg/3JWgkD1P1L+CFDr86NpJy1Yk
+	 Cpe80YbifEaq/8VYmmjr39QywV+5iYMWwwvok3+sj4rkxVEShK9ij96G6T4rdyJjZ+g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 069FD1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 992891F00936;
 	Wed,  9 Dec 2026 11:45:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816710;
-	bh=3qLHTyeXoOviu7DQ5QJVef5eTgk8J/LQ249Vb+CKFkw=;
+	s=k20260515; t=1796816711;
+	bh=69fSzdf9hrfciUffnEGOCVIkpu3ZnihkqwS1UEc3h1c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CTPC2S49XJ29oJSIHAHGe25MFzacjAnqfhhDCuLw9bA8f144J5Ku7E1YF4774tsyk
-	 FUW47tiEqnXnXxjZkAxixVriTNIRcp9ZbZy5mF6JeUzYGoV8IR4kh13QExZraNolMj
-	 IQm+dVqU9Ev6mEpXsC4XMDGt+eoUn8nfaCsvJkwK/zCgQ1JBQm7yr+NKv606Z4Thqe
-	 fVcT3BmFgKDLRFoTCO3+zXSRmTeXYYyw1KVoJetbe7dwigPVuXwcFyszMXK4UwC4Lp
-	 nncKcyY0HiOuzLS5DBqn7If1w6vdnkMZWdDLFw9cSgWGds5m79LlRAupDMnbzw2kVr
-	 0oyWwJuyH3oIg==
+	b=KO3cXNeDl8sFUNczm+AEHtMhIoOZTrBioaxqnbKO1JsQ3TPp0xoIhSRmRa+IriMqU
+	 FfZyHwIsTE+AFQb7+C7/Bh7lzQ+PQ1vpJ4rkd5c0I0AS5cb6LQd8evkCd9znMaBqDA
+	 JSQDgZpQ8lwO7braSQqEwCBUnNZ62nWEO5ItRzl+KKBCduN+sDkXaUMh6Uim71VP1K
+	 pqV8xZgxQT9DNCLCO1WuDC03co32tdv/7VVC6y0elzrq/NxnSlO+3s8pepmL6AuPIo
+	 A6MwEpVmjWeToqf3QOBoZZK3TT/qz+WBaNdxZv9PmN3u27klXSo/Lh46Eb1nPLm0GX
+	 Io31FYHZQjq2Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 86829518C1;
+	by lkml.kernel.org (Postfix) with ESMTP id B3FE5518C5;
 	Wed,  9 Dec 2026 11:45:08 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 09:32:43 +0000
-Subject: [PATCH v2 4/8] libceph: skip only the rest of a revoked message on
- msgr1
+Date: Wed, 09 Dec 2026 09:32:44 +0000
+Subject: [PATCH v2 5/8] libceph: don't receive a reply that was revoked as
+ it was handed over
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-libceph-revoke-fixes-v2-4-6708829b13db@uk.ibm.com>
+Message-Id: <20261209-b4-libceph-revoke-fixes-v2-5-6708829b13db@uk.ibm.com>
 References: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
 In-Reply-To: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -95,11 +95,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Milind Changire <mchangir@redhat.com>,
  linux-kernel@vger.kernel.org, Yiming Zhu <zhuyiming@kuaishou.com>, 
  stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816706; l=5296;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816706; l=6176;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=YC0kODylD0+4gT+brvW2WZqjpsRxaPkFIkZnJzeAC7E=;
- b=5KzP7EAVBsV4NnCy0yDgwH/2hZbqfF/fSf9u68m6pK8YmEa3hJeTyiAsj+MvNljHI9Lta4NID
- s0Sz9rAWN3PBAgePlTCd1rY6JeySLujTzoCTHfyCCohS10JnmGKxYTn
+ bh=8eCyOrCrmKPVE/s1e7ou390CAyO4inDAe0ZY2Ym4HDA=;
+ b=wBxCjKZxcV1xfB5StZSgkHKG1Wv0O2GVCk1nFm91eIp8XJvcf3LOfB8+GJ7mLiRIMlALJBYFm
+ qWpYjqakxX5BNkIeE+ydsyKYbv35zdM82RPY4z13EhkaWi2JpN82p+q
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -110,139 +110,158 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-ceph_con_v1_revoke_incoming() skips what it takes to be left of the
-message: in_base_pos less the lengths of the header, front, middle,
-data and footer.  But in_base_pos counts the header and the footer only;
-the front and the middle are counted in their kvecs, the data in its
-cursor.  A message revoked after any of its front has come is skipped
-by all of its front, middle and data again: the connection reads its
-next tag from the middle of a later frame and faults, or, if the OSD
-has no more to send, waits for bytes to skip, keepalive acks included,
-until the session is reset.  A revoke during the footer skips the whole
-message once more.
+ceph_con_in_msg_alloc() drops the connection's mutex while the alloc_msg
+op picks the message to receive into: for an OSD reply, get_reply()
+hands over the request's reply message.  A request that finishes in
+between, cancelled by a killed reader's task or completed from the
+osdmap or timeout work, has its reply revoked with
+ceph_msg_revoke_incoming(), which finds that the message isn't the
+connection's in_msg yet and does nothing.  The connection then takes it
+up and receives the reply into the buffers of a request that has
+finished: for an O_DIRECT read, a bio_vec array that has been freed and
+user pages that are no longer pinned; for a sync read, a page vector
+that has been freed.
 
-Count the bytes of a message's data that have been read, as a sparse
-read's pieces have no cursor that would tell, and skip what is left of
-the front, middle, data and footer.  Use sizeof_footer(): a peer without
-MSG_AUTH sends the old footer.
+Let get_reply() hand the reply over with ceph_msg_hand_over(), which
+notes the message in the connection, and have a revoke before the
+connection takes it up mark it withdrawn there.  The connection then
+skips the message, as it skips a reply to a request it doesn't know.
+Both run under the connection's mutex, which get_reply() already takes
+to revoke the reply's previous receive.  Messages that alloc_msg ops
+don't hand over this way are not affected.
+
+The hand-over is kept in the connection and not in the message, because
+a request has one reply message and takes it from one OSD session to
+the next when the osdmap moves the request.  The message can then be
+handed to the second connection while the first one's worker is still
+on its way to take it up, and each connection holds only its own mutex.
+With the state in the connection, the first worker finds its own
+hand-over withdrawn, or its connection closed, drops its reference and
+leaves the second connection's hand-over alone.
 
 Found and fixed with the help of Claude Code, an AI coding assistant.
 
-Fixes: 0d59ab81c3d3 ("ceph: keep reserved replies on the request structure")
+Fixes: 3d14c5d2b6e1 ("ceph: factor out libceph from Ceph file system")
 Cc: stable@vger.kernel.org
+Suggested-by: Yiming Zhu <zhuyiming@kuaishou.com>
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- include/linux/ceph/messenger.h |  1 +
- net/ceph/messenger_v1.c        | 36 +++++++++++++++++++++++++++---------
- 2 files changed, 28 insertions(+), 9 deletions(-)
+ include/linux/ceph/messenger.h |  4 ++++
+ net/ceph/messenger.c           | 33 +++++++++++++++++++++++++++++++++
+ net/ceph/osd_client.c          |  1 +
+ 3 files changed, 38 insertions(+)
 
 diff --git a/include/linux/ceph/messenger.h b/include/linux/ceph/messenger.h
-index 89302b71ece4..47abfe624be6 100644
+index 47abfe624be6..37ac7c21a922 100644
 --- a/include/linux/ceph/messenger.h
 +++ b/include/linux/ceph/messenger.h
-@@ -342,6 +342,7 @@ struct ceph_connection_v1_info {
- 	struct ceph_msg_connect_reply in_reply;
+@@ -511,6 +511,8 @@ struct ceph_connection {
+ 	u64 in_seq, in_seq_acked;  /* last message received, acked */
  
- 	int in_base_pos;     /* bytes read */
-+	int in_data_recvd;   /* bytes of the message's data read */
+ 	struct ceph_msg *in_msg;
++	struct ceph_msg *in_msg_handover;  /* see ceph_msg_hand_over() */
++	bool in_msg_withdrawn;
+ 	struct ceph_msg *out_msg;        /* sending message (== tail of
+ 					    out_sent) */
  
- 	/* sparse reads */
- 	struct kvec in_sr_kvec; /* current location to receive into */
-diff --git a/net/ceph/messenger_v1.c b/net/ceph/messenger_v1.c
-index 056fa3cd63f1..97834245321f 100644
---- a/net/ceph/messenger_v1.c
-+++ b/net/ceph/messenger_v1.c
-@@ -628,6 +628,7 @@ static int prepare_read_message(struct ceph_connection *con)
- 	lockdep_assert_held(&con->mutex);
- 	BUG_ON(con->in_msg != NULL);
- 	con->v1.in_base_pos = 0;
-+	con->v1.in_data_recvd = 0;
- 	/* a revoked message or a fault may have left a sparse read's chunk */
- 	memset(&con->v1.in_sr_kvec, 0, sizeof(con->v1.in_sr_kvec));
- 	con->v1.in_sr_len = 0;
-@@ -1076,6 +1077,7 @@ static int read_partial_sparse_msg_extent(struct ceph_connection *con, u32 *crc)
- 		ret = ceph_tcp_recvpage(con->sock, rpage, (int)off, len);
- 		if (ret <= 0)
- 			return ret;
-+		con->v1.in_data_recvd += ret;
- 		*crc = ceph_crc32c_page(*crc, rpage, off, ret);
- 		ceph_msg_data_advance(cursor, (size_t)ret);
- 		cursor->sr_resid -= ret;
-@@ -1098,13 +1100,18 @@ static int read_partial_sparse_msg_data(struct ceph_connection *con)
- 		crc = con->in_data_crc;
+@@ -617,6 +619,8 @@ extern void ceph_con_send(struct ceph_connection *con, struct ceph_msg *msg);
  
- 	while (cursor->total_resid) {
--		if (con->v1.in_sr_kvec.iov_base)
-+		if (con->v1.in_sr_kvec.iov_base) {
-+			size_t got = con->v1.in_sr_kvec.iov_len;
+ extern void ceph_msg_revoke(struct ceph_msg *msg);
+ extern void ceph_msg_revoke_incoming(struct ceph_msg *msg);
++extern void ceph_msg_hand_over(struct ceph_msg *msg,
++			       struct ceph_connection *con);
+ 
+ extern void ceph_con_keepalive(struct ceph_connection *con);
+ extern bool ceph_con_keepalive_expired(struct ceph_connection *con,
+diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
+index 099cd82339fe..71def09ff362 100644
+--- a/net/ceph/messenger.c
++++ b/net/ceph/messenger.c
+@@ -524,6 +524,8 @@ static void ceph_con_reset_protocol(struct ceph_connection *con)
+ 		ceph_msg_put(con->in_msg);
+ 		con->in_msg = NULL;
+ 	}
++	con->in_msg_handover = NULL;
++	con->in_msg_withdrawn = false;
+ 	if (con->out_msg) {
+ 		WARN_ON(con->out_msg->con != con);
+ 		ceph_msg_put(con->out_msg);
+@@ -1906,6 +1908,9 @@ void ceph_msg_revoke_incoming(struct ceph_msg *msg)
+ 			ceph_con_v1_revoke_incoming(con);
+ 		ceph_msg_put(con->in_msg);
+ 		con->in_msg = NULL;
++	} else if (con->in_msg_handover == msg) {
++		dout("%s con %p msg %p withdrawn\n", __func__, con, msg);
++		con->in_msg_withdrawn = true;
+ 	} else {
+ 		dout("%s con %p msg %p not current, in_msg %p\n", __func__,
+ 		     con, msg, con->in_msg);
+@@ -1913,6 +1918,22 @@ void ceph_msg_revoke_incoming(struct ceph_msg *msg)
+ 	mutex_unlock(&con->mutex);
+ }
+ 
++/*
++ * For an alloc_msg op: @con is to receive into @msg.  The connection takes
++ * @msg up once it has its mutex back; ceph_msg_revoke_incoming() before
++ * that withdraws it, and the connection skips the message instead.  The
++ * hand-over is the connection's state, not the message's: a request's
++ * reply message can be handed to another connection in the meantime.
++ */
++void ceph_msg_hand_over(struct ceph_msg *msg, struct ceph_connection *con)
++{
++	mutex_lock(&con->mutex);
++	msg_con_set(msg, con);
++	con->in_msg_handover = msg;
++	con->in_msg_withdrawn = false;
++	mutex_unlock(&con->mutex);
++}
 +
- 			ret = read_partial_message_chunk(con,
- 							 &con->v1.in_sr_kvec,
- 							 con->v1.in_sr_len,
- 							 &crc);
--		else if (cursor->sr_resid > 0)
-+			con->v1.in_data_recvd += con->v1.in_sr_kvec.iov_len -
-+						 got;
-+		} else if (cursor->sr_resid > 0) {
- 			ret = read_partial_sparse_msg_extent(con, &crc);
-+		}
- 		if (ret <= 0)
- 			break;
- 
-@@ -1153,6 +1160,7 @@ static int read_partial_msg_data(struct ceph_connection *con)
- 			return ret;
- 		}
- 
-+		con->v1.in_data_recvd += ret;
- 		if (do_datacrc)
- 			crc = ceph_crc32c_page(crc, page, page_offset, ret);
- 		ceph_msg_data_advance(cursor, (size_t)ret);
-@@ -1195,6 +1203,7 @@ static int read_partial_msg_data_bounce(struct ceph_connection *con)
- 			return ret;
- 		}
- 
-+		con->v1.in_data_recvd += ret;
- 		crc = crc32c(crc, page_address(con->bounce_page), ret);
- 		memcpy_to_page(page, off, page_address(con->bounce_page), ret);
- 
-@@ -1674,19 +1683,28 @@ void ceph_con_v1_revoke(struct ceph_connection *con, struct ceph_msg *msg)
- 
- void ceph_con_v1_revoke_incoming(struct ceph_connection *con)
+ /*
+  * Queue a keepalive byte to ensure the tcp connection is alive.
+  */
+@@ -2145,6 +2166,7 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
+ 			  struct ceph_msg_header *hdr, int *skip)
  {
-+	struct ceph_msg *m = con->in_msg;
- 	unsigned int front_len = le32_to_cpu(con->v1.in_hdr.front_len);
- 	unsigned int middle_len = le32_to_cpu(con->v1.in_hdr.middle_len);
- 	unsigned int data_len = le32_to_cpu(con->v1.in_hdr.data_len);
-+	int hdr_len = sizeof(struct ceph_msg_header);
-+	int left;
+ 	int middle_len = le32_to_cpu(hdr->middle_len);
++	bool withdrawn = false;
+ 	struct ceph_msg *msg;
+ 	int ret = 0;
  
- 	lockdep_assert_held(&con->mutex);
- 
--	/* skip rest of message */
--	con->v1.in_base_pos = con->v1.in_base_pos -
--			sizeof(struct ceph_msg_header) -
--			front_len -
--			middle_len -
--			data_len -
--			sizeof(struct ceph_msg_footer);
-+	/*
-+	 * Skip the rest of the message.  in_base_pos counts the header and
-+	 * the footer only: the front, the middle and the data are counted
-+	 * where they are read.
-+	 */
-+	if (con->v1.in_base_pos > hdr_len) {
-+		left = sizeof_footer(con) - (con->v1.in_base_pos - hdr_len);
-+	} else {
-+		left = front_len - m->front.iov_len +
-+		       middle_len - (m->middle ? m->middle->vec.iov_len : 0) +
-+		       data_len - con->v1.in_data_recvd + sizeof_footer(con);
+@@ -2154,11 +2176,22 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
+ 	mutex_unlock(&con->mutex);
+ 	msg = con->ops->alloc_msg(con, hdr, skip);
+ 	mutex_lock(&con->mutex);
++	if (msg && con->in_msg_handover == msg)
++		withdrawn = con->in_msg_withdrawn;
++	con->in_msg_handover = NULL;
++	con->in_msg_withdrawn = false;
+ 	if (con->state != CEPH_CON_S_OPEN) {
+ 		if (msg)
+ 			ceph_msg_put(msg);
+ 		return -EAGAIN;
+ 	}
++	if (withdrawn) {
++		dout("%s con %p msg %p withdrawn, skipping\n", __func__, con,
++		     msg);
++		ceph_msg_put(msg);
++		msg = NULL;
++		*skip = 1;
 +	}
-+	con->v1.in_base_pos = -left;
+ 	if (msg) {
+ 		BUG_ON(*skip);
+ 		msg_con_set(msg, con);
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 22a793a4bdc8..1974f5b99cef 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -5542,6 +5542,7 @@ static struct ceph_msg *get_reply(struct ceph_connection *con,
  
- 	con->v1.in_tag = CEPH_MSGR_TAG_READY;
- 	con->in_seq++;
+ 	m = ceph_msg_get(req->r_reply);
+ 	m->sparse_read_total = srlen;
++	ceph_msg_hand_over(m, con);
+ 
+ 	dout("get_reply tid %lld %p\n", tid, m);
+ 
 
 -- 
 Git-155)
