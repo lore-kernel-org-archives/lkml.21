@@ -1,96 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796815756;
-	b=ALXZ31++MF2PbhVIsx4kAZslDrGxOlQ1c+ZIl8qj3mHz36zS6i8zuDmPZ6RKUsxD7S+z
-	 zQuRcwj6mFUrzI+BadP7g7sba/BpsR3NNouMN+BG9mnO1oZabRHkqGgIlpoM3ctQVXJoF
-	 DavE9VoQ6IPnvOqbD1qJXUaYviFA0Qc7aBcrobPqO4Shirebjex/3+mCBoCT05vY+RdPw
-	 M28teT22B01cjw3HBPQGsgvEOJx6eIEyE0kw1eyFecYQ+Pii4FpagJ8Ps6RrTJV5gVUbe
-	 3UKob+BkS4HNgE04SPouhkQASaQt8rSjyYGBXH9aQFwkwWj7WOXYINXXqBXa/VrWEjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815756;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
-	b=t/j939OavEbbAqKGSizN7WTbv9633LwN2VH7RuLv2HWJQV1ZfwD2cYOWmLnQeFrpSI0T
-	 J/tM1rLaheGvihqj4DS+EiPG53yP7GEtJqmrAWr4bqkoeYbkUrHbfxJkC/3zeCApBIl6K
-	 ePv/cV6XaDnoqLahxY8mZ2PVWCTeVYhEnM/bDNSGg17QpxfbZ6wPHyyzBviFM9x/Fe4mY
-	 IRIT5JagFFi7mD3Ow7+Azt348FeNmhsVso4WNHLhXvcDOvpglYxWxiGtP+6l2QjizkpRB
-	 ZXfzGYY93hRvAKjWEpqnERjfFRIDf4lIYtCgod3TFfYegJN0siCyHx1CCyw+wHSVzMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szeredi.hu;
-	spf=pass smtp.mailfrom=szeredi.hu;
-	dkim=pass header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=bqYwgPKk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.152.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796815921;
+	b=eksszA8qtCPgXGnl3mOUUP3lgEJtsCnLSh4idgVPuwAa1B2YqU9vMK/mFPZv+Abz9B/r
+	 zEmu0Ng02/pNTQXCbR969igWMegEaolC5q1kGAmWiPYBTEEBqBgewPMcl2wCIYHMocnpA
+	 Xnr4mXNvkODshizam4+DTRPSrNDNfZn2rL9Se30nQ1zZEjbXHKbudMbrOkJ1L2drJngo5
+	 +tyMdi66Lw3vzGsFwo6iIG0EK7KaG13hX9Fs/l+iNDWZskuzwEWYCLzJ2Nd7GewM9dbo4
+	 pdSGZHY1IuZtLJMy5fNLkD09mfTSEsZS/9oaYgX8r/hwYSkZlgtzMdSj7rHB895Yh1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815921;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=J8CmH/RndsrPx2RS/KXvIOqnuA954FY8Uwi+Q5beYCY=;
+	b=OND7QtdsjdOw0jNzTyoEuyFcGZD0lW3VnhSlS6kl73wCmgxbMHrOYFoYSh++JA6ZqUGa
+	 AAb8mWfQP83Cj/mzRj/D9TJP8UFADCgO7IxHhSUjr2WADW/+qsvt5u2PwzHrLbQSJfOpn
+	 vg0fgmaSqTs9EGN4GW6uKNw1tfJlXINj3ej63+TYq2tb/zi+OltLzo2psoopfhUZI5TSz
+	 MCNnXYcTSQwtMg81quv7BRoxxGz6YFD4b1H32c/GKDF5yKg6A5MUfw/LuQZPrfxDoSfo1
+	 lvUSQsBClWE/qSw27bt6jQJ1ujV3Xi0RXvDKeCf5K5KNfgPQ0oSx3pRIC+SCLtRoGiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=damsy.net;
+	spf=pass smtp.mailfrom=damsy.net;
+	dkim=pass header.d=damsy.net header.i=@damsy.net header.a=ed25519-sha256 header.s=v1-ed25519-20261120 header.b=fJ0GixVa;
+	dkim=pass header.d=damsy.net header.i=@damsy.net header.a=rsa-sha256 header.s=v1-rsa-20261120 header.b=hLqvLSPx;
+	arc=none smtp.remote-ip=51.159.152.102
+Received: from jeth.damsy.net (jeth.damsy.net [51.159.152.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B46606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B46606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szeredi.hu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szeredi.hu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508B9606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 508B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=damsy.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damsy.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=szeredi.hu header.i=@szeredi.hu header.a=rsa-sha256 header.s=google header.b=bqYwgPKk
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55d846e884eso4868731cf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:29:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796815754; cv=none;
-        d=google.com; s=arc-20260327;
-        b=onqay4+nn/+RsO4Esd+ZQgJtLipijyQ8GBdf1tFcpX4MeVr/Lfw8g1BlyiMkvivs7/
-         bdYcHINBYOBWj27nJkfD2lhHiRuC4S5yp3o0i+pqZUo2WbPG3ubb8AW1CEKCMxK4uxXZ
-         ZnO5ifIPsGtgdGB4VLFrR/7+RtPcw4+/P00cZen/j67j+WrgE2DgmDN5mIV3y3bP07KZ
-         IL5g1taJe6YsIIorhg9wHusu3aOR+VFkhHUCfb+lM4/MGrLdasbtKJetWMqYSVUnP/AL
-         g2I951MtqCAFJY1JWj2Nysd/2popgzVE/d7b6/Z58Blfb3c0T0rMHxvCHjyTZO21/0yj
-         ZDGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
-        fh=EMELwKZnZ8EUlg2VNE0UDrneoDw7TZV2ZMciXMp2/xA=;
-        b=g25JlxeoJYNxpgflFCz70e06fXqtv2C/Z6iTS7uk0TMcOGAeqbWHyQd9rlZpix4w9f
-         ZAnc0sB0BN9TNjA8UYbtF9AT1vE4QkAKaB5P7GPnY9I9FKj95W8t2b0rJG/Cq5rORLLt
-         BOXjtoE3IVe9tvMOICc+ZUXpPNa4JhNSkQ/5/3B3q1AtXVri6eztBLh0xTfhd7hbndwq
-         RIdYbHGRUkRXbu5DXQZ/lp6pnd3VU+lK8tAT7wV86HszO4LARBi5O3L3qVPpIn4aGHps
-         70sd92pJNYv7F4/FSX/T4F2q/Tixwleu+InRj25fxDianVSo8XtP22FUW2sdiIK3Ldpw
-         XGhg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=szeredi.hu; s=google; t=1796815754; x=1797420554; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
-        b=bqYwgPKkm6vjAHiWjVcH1W1F8gmzsUNEL0VrmRwfC1KUqPtk7gCE4hLy3imzpWzo2s
-         xICxa1GqCxnZ7Rmq2PdgSBh7yc9czNumN42QwGhRy91MlUK8JY7XnruZG+uoBfAKGWF3
-         5LmS1jlK8ib/EycdTxfPvoU0Ri+0XmFknYo1M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815754; x=1797420554;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kRmuKTanl/ngZLB4OAqWD27A+ehuFhY5r7I3KI3ih6M=;
-        b=oux6zFlMAEVECyogr/p82vPbBUHj6GvdJBGf3i2+lBGD2IiYeSqSoVEwmoVCpNXN7t
-         OKAY36M8gmGlKnkg/IFYuAFnlioIFd2ikfTdZ6xxioGc+baJcjZtm3r7kwnNx34cNI1t
-         DsOMvTV3J3hGltct9OGBzA8oEV18IZEuZmagfm0kvmwko4KjkB8YyOiecSp5gEbXQy2X
-         mon9mYXSnpyHvdCGOCNm0GzbJ3iRFvZNotjMC7uADgEQdyj/+9q7bnX5vW0u/WDW2xqy
-         +hRxhzqEI0QtfMyTvGzMm6uuwVlaxcruN4GJlrKGgWjPfQhL60YnECKMaZ82OokZqgTs
-         51KQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPirqoHSDk1ZcUBSJwzpCGCBS7+6dBvKlk/gLGA6DTJY1OC5r+CF2pZk3/kQAAntUeazHCFGJVCeIx3y4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tGOJU8sAJ8k8IjQaPnyHIRxBFhv/ZlaEaQ7mxxQs/qwKZZj6t
-	3fgE8VHV6AQA9iB9GSP5CCpWWtbfglMzETbIDzxHGzTc1zvKotJ5gj/SdjOhIgDmVPMriJZMz5w
-	Q0gdVbPNAtifIsCveLrPmULJzY56h4JxWa/VX73RvkAiav7o14jcx
-X-Gm-Gg: AZFdTZcy6XOJdlq5AsQvw41qWeXzfxKhoE/exyNazwIZoTvuttKbKixvn6oSxSbqSfo
-	fCsGZvn9ELMRbZ5+WWeSnsBmw7Ti3eabyKIEaw74ycG3fw1EARpfPlAuzrVf0KxXM/cYc/GVCbZ
-	SY6NBrs3v0LWh7FSyGjRXHTnzenMXRJBhvfiiqVOawiWrvlk/YlpA9Bh+UEFnyv5o9OFXL286o3
-	KPNjAjMAvDBK6rwW3TYQSxeQqLF1OQ+DgOrpRxm5+SBkS/32ftLmteULR21P4KJR9oUhdPsFg6W
-	XjChFz7psajC5JpYNrW3uULbT6l/7ZAJE35HmRR03BSQteH6uRau8H2N5+4CCT1mRID0ZHr8QX6
-	QJ6qf7IAeNETScGQPx2F777xHnSZxg8IrNokLlxi+trEyOQWPSXvBfmSwlviivXDWnmPzs98=
-X-Received: by 2002:ac8:6549:0:b0:55b:90c0:69f8 with SMTP id
- d75a77b69052e-55e7da75330mr28862351cf.56.1796815753613; Wed, 09 Dec 2026
- 03:29:13 -0800 (PST)
+	dkim=pass header.d=damsy.net header.i=@damsy.net header.a=ed25519-sha256 header.s=v1-ed25519-20261120 header.b=fJ0GixVa;
+	dkim=pass (2048-bit key, unprotected) header.d=damsy.net header.i=@damsy.net header.a=rsa-sha256 header.s=v1-rsa-20261120 header.b=hLqvLSPx
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261120; d=damsy.net; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1796815912; bh=J8CmH/RndsrPx2RS/KXvIOq
+	nuA954FY8Uwi+Q5beYCY=; b=fJ0GixVaNjhaf1sBbe6edrXJQseGYT4brBqZ4Jvl0Ni7LwSHsK
+	rMuKb67Ph4KHYgvr6zP2TEFtTuWrRqDiXpCQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261120; d=damsy.net; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1796815912; bh=J8CmH/RndsrPx2RS/KXvIOq
+	nuA954FY8Uwi+Q5beYCY=; b=hLqvLSPxLNyrqN2hTKa4u/cJzBkEv9nKsdHSZcQf6EAegpVvQH
+	hDt5lDRtGfnDge3aI2xPHZtvHe20H6/RY7fwBM+IHQJFt3+3kDkg2T/1dqwDII7ueO63EnjLL/7
+	lTYB3FRRwZykEK1nbFqlq//ys8kuCEDJlXh2yFRQORHZp+k1E1Q9T/L9+e0DT4Ywk5ZxHsLNLmG
+	mbVaH8DLTxOKmaJdVizw6VECRLSX1MVpAbZdNKJ+BKwc2/EeSmxnKZej+2++BHDfy8JiMT/9z6W
+	Mjkk+EpX/roc6Qg6+x7mnXMViAQX723zfpQ3rxI1v/juVh8MFxhAXRWO7FQOOzAliFw==;
+Message-Instance: m=1; h=sha256:neukXp3NFdHPJRnoxcACQ6OvkuqCZj4oXcp4VgVB
+	b50=:+5IIh7k/6eWvXl+NYab+Vklak3P1lub7KfW5p0XBHqI=;
+DKIM2-Signature: i=1; m=1; t=1796815912; d=damsy.net; mf=PHBpZXJyZS1lcmlj
+	QGRhbXN5Lm5ldD4=; rt=PGFsZXhhbmRlci5kZXVjaGVyQGFtZC5jb20+,PGNocmlzdGlhbi5r
+	b2VuaWdAYW1kLmNvbT4=,PGxlLm1hQGFtZC5jb20+,PGxpam8ubGF6YXJAYW1kLmNvbT4=,PHBp
+	ZXJyZS1lcmljLnBlbGxvdXgtcHJheWVyQGFtZC5jb20+,PHNpbW9uYUBmZndsbC5jaD4=,PGFp
+	cmxpZWRAZ21haWwuY29tPg==,PG1hdHRzdDg4QGdtYWlsLmNvbT4=,PGFtZC1nZnhAbGlzdHMu
+	ZnJlZWRlc2t0b3Aub3JnPg==,PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+,PGdw
+	ZWFuQG5ldGZsaXguY29tPg==,PGprYXRhcmlhQG5ldGZsaXguY29tPg==,PGxpbnV4LWtlcm5l
+	bEB2Z2VyLmtlcm5lbC5vcmc+; s=v2-mldsa44-20261103:mldsa44:4ifwE+fuHmDwCiFV
+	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|v2-ed25519-20261120:
+	ed25519-sha256:FnIpWZQTKrRZhph57NgxKCgSECK6CIqWtXUM6bNtr3cFNv/lRk4Ne32RrQdU
+	GfIWd86XOQvr3zqhLapgfZNUBQ==|v2-rsa-20261120:rsa-sha256:hLdllna8Et1AZQYP
+	0LLOqjQlXU0gbEcQR24OaougSPAn88v0IWxJSAO0CxeqA8/K6fCP1E8seFunZtaBBRF7m+px
+	z5LXkNnDsEmxu97qs+diQBjyDdL+2xrQKNqBvY2XS4UMVKXMqrsDSCGHYHRyKIQUj82WZZdQ
+	12EQKjkD6mJOtylkDPELWgBLvnhgotJXInkce3aY4M4nvC3M3PVh0piVj8sECobYQ6dFrBvp
+	vA0vGZSVDd4Llqd3ym059ckXzM0ARdcNUigAF0+e8Pxk66wOQdlgq/VuL/naqqAfHYzxhGGq
+	8TzOkdWGDFi92UglVbEIHSNAX+xf2ddsNVBB1w==;
+Message-ID: <ea8cdb14-21f7-4379-9ca1-620e4b946b18@damsy.net>
+Date: Wed, 9 Dec 2026 12:31:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,105 +120,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260914-fuse-cache-no-ioctl-v1-1-70a05053ef0f@gmail.com> <axWRn90ZveqkpYRL@skinsburskii>
-In-Reply-To: <axWRn90ZveqkpYRL@skinsburskii>
-From: Miklos Szeredi <miklos@szeredi.hu>
-Date: Wed, 9 Dec 2026 12:29:01 +0100
-X-Gm-Features: Aa3M54q-S4HTzZlF4GBSR9-ObM8kiuefIrqPehoUfTkAvu5KlAv6He5trpLEhu8
-Message-ID: <CAJfpegu_TjnmjqnMjYyBwRFpTA8tWhmFNRQKFi1VuHBX-pryzg@mail.gmail.com>
-Subject: Re: [PATCH] fuse: Cache unsupported ioctl requests
-To: Stanislav Kinsburskii <skinsburskii@gmail.com>
-Cc: fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Robet Byrnes <byrnes@wildpumpkin.net>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/3] drm/amdgpu: devcoredump and reset fixes
+To: Matt Turner <mattst88@gmail.com>, Alex Deucher
+ <alexander.deucher@amd.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
+ <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
+ Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, Gregoire Pean <gpean@netflix.com>,
+ Jatin Kataria <jkataria@netflix.com>
+References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
+Content-Language: fr
+From: Pierre-Eric Pelloux-Prayer <pierre-eric@damsy.net>
+In-Reply-To: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Sun, 6 Dec 2026 at 17:47, Stanislav Kinsburskii
-<skinsburskii@gmail.com> wrote:
->
-> On Mon, Sep 14, 2026 at 11:36:48AM -0700, Stanislav Kinsburskii wrote:
-> > A server that does not implement FUSE_IOCTL returns -ENOSYS for each
-> > request. Cache this response on the connection and return -ENOTTY for
-> > subsequent ioctl requests without contacting the server.
-> >
-> > Only cache request-level -ENOSYS. Errors in fuse_ioctl_out.result apply
-> > to individual commands and must not disable ioctl support for the
-> > connection.
-> >
-> > Check the cached flag before preparing regular ioctl requests and before
-> > opening a file for file-attribute ioctls, avoiding unnecessary allocations
-> > and open/release requests.
-> >
->
-> A gentle ping on this patch. Can it be merged?
->
-> Thanks,
-> Stanislav
->
-> > Signed-off-by: Robet Byrnes <byrnes@wildpumpkin.net>
-> > Signed-off-by: Stanislav Kinsburskii <skinsburskii@gmail.com>
-> > ---
-> >  fs/fuse/fuse_i.h |  3 +++
-> >  fs/fuse/ioctl.c  | 12 ++++++++++--
-> >  2 files changed, 13 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
-> > index 97d356588d00..e9d8b48069dd 100644
-> > --- a/fs/fuse/fuse_i.h
-> > +++ b/fs/fuse/fuse_i.h
-> > @@ -720,6 +720,9 @@ struct fuse_conn {
-> >       /** @sync_init: Is synchronous FUSE_INIT allowed? */
-> >       unsigned int sync_init:1;
-> >
-> > +     /** @no_ioctl: Is ioctl not implemented by fs? */
-> > +     unsigned no_ioctl:1;
-> > +
-> >       /** @max_stack_depth: Maximum stack depth for passthrough backing files */
-> >       int max_stack_depth;
-> >
-> > diff --git a/fs/fuse/ioctl.c b/fs/fuse/ioctl.c
-> > index dc3a188f5d72..3ae50a25064b 100644
-> > --- a/fs/fuse/ioctl.c
-> > +++ b/fs/fuse/ioctl.c
-> > @@ -23,9 +23,11 @@ static ssize_t fuse_send_ioctl(struct fuse_mount *fm, struct fuse_args *args,
-> >
-> >       ret = fuse_simple_request(fm, args);
-> >
-> > -     /* Translate ENOSYS, which shouldn't be returned from fs */
-> > -     if (ret == -ENOSYS)
-> > +     /* Cache request-level ENOSYS only; outarg->result is per-command. */
-> > +     if (ret == -ENOSYS) {
-> > +             fm->fc->no_ioctl = 1;
-> >               ret = -ENOTTY;
-> > +     }
-> >
-> >       if (ret >= 0 && outarg->result == -ENOSYS)
-> >               outarg->result = -ENOTTY;
-> > @@ -233,6 +235,9 @@ long fuse_do_ioctl(struct file *file, unsigned int cmd, unsigned long arg,
-> >       struct iov_iter ii;
-> >       struct fuse_args_pages ap = {};
-> >
-> > +     if (fm->fc->no_ioctl)
-> > +             return -ENOTTY;
-> > +
-> >  #if BITS_PER_LONG == 32
-> >       inarg.flags |= FUSE_IOCTL_32BIT;
-> >  #else
-> > @@ -492,6 +497,9 @@ static struct fuse_file *fuse_priv_ioctl_prepare(struct inode *inode)
-> >       if (!S_ISREG(inode->i_mode) && !isdir)
-> >               return ERR_PTR(-ENOTTY);
-> >
-> > +     if (fm->fc->no_ioctl)
-> > +             return ERR_PTR(-ENOTTY);
-> > +
-> >       return fuse_file_open(fm, get_node_id(inode), O_RDONLY, isdir);
-> >  }
-> >
-> >
-> > ---
-> > base-commit: 68142f986ff04b2b70b31db00f719bf690f64a9a
-> > change-id: 20260911-fuse-cache-no-ioctl-1bb573a27597
-> >
-> > Best regards,
-> > --
-> > Stanislav Kinsburskii <skinsburskii@gmail.com>
-> >
+Hi,
+
+Le 02/12/2026 à 23:34, Matt Turner a écrit :
+> Three small fixes found while working on the amdgpu devcoredump.
+> 
+> Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+> dereference for PRT mappings and purged BOs, a wrong offset for
+> mappings that don't start at the beginning of their BO, no bounds
+> check of the IB against its mapping, and clobbering abo->kmap.
+> 
+> Patch 2 clears the JPEG and VCN1 IP dump pointers after freeing them,
+> as the other VCN versions already do.
+> 
+> Patch 3 skips the MES legacy queue unmap during a GPU reset, as the
+> KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+> queue to recovery.
+
+The series is 'Acked-by: Pierre-Eric Pelloux-Prayer 
+<pierre-eric.pelloux-prayer@amd.com'.
+
+Thanks!
+
+Pierre-Eric
+
+
+> 
+> Signed-off-by: Matt Turner <mattst88@gmail.com>
+> ---
+> Matt Turner (3):
+>        drm/amdgpu: fix IB content read in the devcoredump
+>        drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
+>        drm/amdgpu: don't unmap legacy queues through MES during reset
+> 
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 ++++++++++++++++--------
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |  8 +++
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c         |  1 +
+>   drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  1 +
+>   4 files changed, 56 insertions(+), 21 deletions(-)
+> ---
+> base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+> change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+> 
+> Best regards,
+> --
+> Matt Turner <mattst88@gmail.com>
+
