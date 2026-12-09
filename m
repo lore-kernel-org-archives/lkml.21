@@ -1,63 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843430;
-	b=QNcZoh/KcI/QgHxtTrysuVo4anBmcuqDveYfF9ok9RYUOAdQciuC4H+8meiJgVi7pEBh
-	 NK2hk89+/7RR05YVGOlb7omzjMaotY+clITHBT1Xn2Oq/FssL62g8/VtZRZwL1QeZQLr6
-	 gmgGOHxrfBo28ByIj84D6Ufw3CibOfiTFujNaaw1FAGvver8dbKuHe7b1tVb14zXz+Iyv
-	 +kBxXMNiA2rQV3wAirIIfuJsSY/qzxPbDsZ8gfS5EIbckF0UJvbo9D2KSN1OqkAhY+ZCq
-	 IhHRTYc4x+LU9P5SPrCrCkT5L8pJzUcesJgpk10+kbfjmaApEYuNXjrCFcB7crlYJgQ==
+	t=1796843433;
+	b=1PHg7+p2zYkZ3z26mIZUfc3xD1nk8/wkrO0H4dPAmp3JFEwTOAnDiTC6mUor3QHb0wOu
+	 3f6+najNg5hTE/aRBoeA57RM3pNvFcKDxZ6XBWJdM9Vo9M39PmZ7aifK/Mik89eDPtxHw
+	 iIpyjCgZ9/ArGXG4wZawCjOXo9rSDds1Lw4TeKo0EhV9lf86gQqAS6/JdnN6+BjVkVT4m
+	 udfxv5JWDREq41TPxKKANzeb6Sl9LXRim3lFtGLrJOZ3nKnwIiEIMlUpzV/xgb+j+DAi+
+	 4lVeLJ2oX33DziU3jvj4A3I/xVyAY9dUzmf49u6Hz8gcvGfV60mnRB5uurj5VixDWGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843430;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=myGEyzIBpud6yzsL22vXVcdwOMXLg5owHP+fBuAwf4k=;
-	b=Y38KtT1JYnbg/0F4jca3+jSLfTF6sA8vRt+79VeVgAqex0fa2w7rhFbYeyc9zEd8tVeU
-	 Q3ZRP6IlTPm0+/i/4i848SoJMhZXx/M7zCM9H55U2u3FKkJ5it/ugtvKjSiqA3iPrD7TC
-	 AocUkU+Jg6b3gzJK1uzrHFM1X3eu2efSE/FRGjDz7t9rl0WQIpYuhUn9reIyGFs9QXZnN
-	 BwUZLHL0BrcSwZcXaUCQe0oCclzfO6uyGwMesiCxpreDP6x5TZdrxdgvOpLrs8LuSi6dn
-	 F5sXgpgxNH1flANLhLPpDdabqEe/WaOUF129Zq+VNMtbkqqS3JeqKrruLuAOOf+DaDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843433;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UC9cHh+ZiW1z+tpk7njYnvfq2PbPazuKFtZ5GX9l6yI=;
+	b=VN2S2ryDEdZjfVTkY1hzrQxlUby9Rg1C2UqXQutt2iZGXhq+sx0MaHYgQyyaCz0ZzqJS
+	 Kskd9ivhmgD+dc9reTw+MkWOJeUsAaYgaenjwqnu1ul6EgTDgEQvx7eNa8LOGaL3DgTbr
+	 BO6TFZdEIWUPEVp5oIsBr3HUKfsMBOFS29CyC68eKV4hosS458MYRDemT9nlnjR97iyHb
+	 jcuuNqOEoO4IECFjyzuOTzHq5omZuUbx5vQ/GL+Bp1NHj94H0z88FRl8bliDG6G2uFems
+	 Hg4X6HeDcWHF592tvGgXF9V4w9riRynJQmUtiaYnnHoxDS0EtMleihsbJdJFUCBtlQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd0JExgN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJqwcpYm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5B7606A31D;
-	Wed,  9 Dec 2026 19:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14BA606A334;
+	Wed,  9 Dec 2026 19:10:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bd0JExgN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A745A1F00936;
-	Wed,  9 Dec 2026 19:10:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OJqwcpYm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96E9F1F00A07;
+	Wed,  9 Dec 2026 19:10:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843429;
-	bh=myGEyzIBpud6yzsL22vXVcdwOMXLg5owHP+fBuAwf4k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bd0JExgNy8P8KOdHMoBBfC3nUyODu1YC6qL4mGmZ0IEj+r8o4nV0K2pGN65Mlo200
-	 KRDzAtyuRK0tD/10tMpdil8YZl3QfShUSjcw7zgFN+v95JDhrUPdiCKtvg1/PsWkfL
-	 HXBpeQfOWaSoD5S9cP5sJIK4Y8YaBT0vo/sLSBEiexmGWn+zOQU+1qJWLNo6GHm22d
-	 xSYmg2ElRilxeu9CklcTPZPFLBUNyU62TIa5A2phsE6+3A41abdBzv8ZLntuP3yiQT
-	 R6+kbVdHyUn9r2CoGN0ihK+xmVWb7uWTavGfvRIskzOuF6Wany03eUI4q9vHEOocuI
-	 EDLNKODjaX6Pw==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	sashiko-bot <sashiko-bot@kernel.org>
-Subject: [PATCH v7 3/5] perf annotate: Pass the annotated map_symbol to the data type resolution
-Date: Wed,  9 Dec 2026 16:10:10 -0300
-Message-ID: <20261209191012.27403-4-acme@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209191012.27403-1-acme@kernel.org>
-References: <20261209191012.27403-1-acme@kernel.org>
+	s=k20260515; t=1796843433;
+	bh=UC9cHh+ZiW1z+tpk7njYnvfq2PbPazuKFtZ5GX9l6yI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OJqwcpYmCSqDKE63Vey5k8UYTDsLCN+1+NTFFKpuWeuuNQTjiYrk0gBQHcSRS9AQy
+	 3BH2wDEyUIo4myjH4AaHAqFESKWQh7IQvxan32jkVukqffbqeabUeKg5BbDyqTqsbZ
+	 QbiDLg94Cv9/KnXBA2uoZRWC2ng4U9mkj+54YDilgi1CZN9Vbgjcrl0q81y+22B+i5
+	 DCqO4+OjGE8kCfXfbqxBDT8DF50LWVdPtd6z2/ME9zCA2yZpGEKfg5KI1E/z2XKREf
+	 EeW0D8mRMnjsNsRniAodCEFFMvJwSwtOtuYAL+iCR3NrFquPNxujw3CMtiriQ3MfqA
+	 52Q+RgEbUfFNQ==
+Message-ID: <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org>
+Date: Wed, 9 Dec 2026 20:10:28 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,212 +51,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] tools/mm: add a drgn script to show HugeTLB
+ reservations
+Content-Language: en-US
+To: Aveline Noir <jm5905938@gmail.com>, Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Usama Arif <usama.arif@linux.dev>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Ackerley Tng <ackerleytng@google.com>, Zhao Li <enderaoelyther@gmail.com>,
+ Jinmeng Zhou <zhoujinmeng@bytedance.com>, linux-mm@kvack.org,
+ "Liam R. Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>, linux-kernel@vger.kernel.org,
+ Omar Sandoval <osandov@osandov.com>, ye.liu@linux.dev,
+ linux-debuggers@vger.kernel.org, sashiko-bot@kernel.org,
+ sashiko-reviews@lists.linux.dev
+References: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+On 12/9/26 18:46, Aveline Noir wrote:
+> Add a drgn script, show_hugetlb_resv.py, to show where HugeTLB
+> reservations are held in a live kernel or vmcore.
+> 
+> HugePages_Rsvd in /proc/meminfo only reports the global reservation
+> count for the default huge page size. It cannot show which files,
+> private mappings or hugetlbfs mounts hold those reservations, or whether
+> a subpool is below its minimum.
 
-__hist_entry__get_data_type() resolves through &he->ms, but the disasm
-line it is handed belongs to the symbol being printed:
-annotate_browser__callq() shows a callee's lines with the caller's
-browser->he, so with --code-with-type the DWARF walk runs at the
-caller's sym->start plus the callee's offset and the type printed is for
-the wrong address.
+The "below its minimum" part was a kernel bug, not a normal state, right?
 
-The 'a' hotkey on an entry without a symbol goes further and
-dereferences a NULL he->ms.sym, as hists.c puts the dummy symbol it
-creates into act->ms.
+> The script walks those objects per huge page size, compares their
+> reservations with resv_huge_pages, and checks subpool minima separately.
+> It reads internal hugetlb and hugetlbfs structures, so keeping it in
+> tools/mm/ lets it be updated alongside them.
+> 
+> Find private mappings through the hugetlbfs inode's i_mmap tree so the
+> scan skips unrelated VMAs. Probe the target kernel layout for dentry
+> aliases, VMA flag bits, reservation maps and subpool pointers so the
+> same script can read older vmcores.
+> 
+> Usage:
+> 
+>   drgn -c vmcore -s vmlinux tools/mm/show_hugetlb_resv.py [--json]
+>   drgn -k tools/mm/show_hugetlb_resv.py [--json]
+> 
+> Output from a vmcore taken before commit e4949a80f3b0 ("mm/hugetlb: fix
+> subpool minimum reservation rollback"). All three reserved pages are
+> attributed, but the mount is one page below its four-page minimum:
+> 
+>   source=dump status=mismatch (counts in huge pages)
+> 
+>   2048 KiB: nr_huge_pages=4 free_huge_pages=4 resv_huge_pages=3
+>     inode_resv=3 private_resv=0 mounted_resv=0
+>     attributed=3 unattributed=+0 resv_floor=4 floor_shortfall=1
+>     sb=0xff11000004000000 path='/huge' min_hpages=4 rsv_hpages=0
+>       min_shortfall=1 used_hpages=3
+>       ino=191 name='a' resv_map_pages=3 instantiated=0 outstanding=3
+> 
+> With the fix applied, the same test leaves rsv_hpages=1 and no
+> min_shortfall.
 
-Pass the printed map_symbol in annotation_print_data and use it for the
-whole resolution: the debuginfo loaded by symbol__annotate_fprintf2(),
-the thread and the cpumode of the data_loc_info have to follow it too,
-else a kernel frame dumped from a user hist entry walks the caller's
-DWARF and searches its zero-based per-CPU addresses in the user maps,
-and a frame from another process looks up globals in the wrong maps.
+Will it be still useful in practice now that the bug has been fixed?
 
-Check for the missing map/symbol once.  Callers that annotate a hist
-entry pass &he->ms, so the report and the stdio annotate output are
-unchanged.
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+> ---
 
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-251559@kernel.org
-Fixes: 7dbe89ca3d5496a3 ("perf annotate: Add --code-with-type support for TUI")
-Cc: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/ui/browsers/annotate.c |  1 +
- tools/perf/util/annotate.c        | 57 ++++++++++++++++++++++---------
- tools/perf/util/annotate.h        |  5 +++
- 3 files changed, 47 insertions(+), 16 deletions(-)
+From v2:
 
-diff --git a/tools/perf/ui/browsers/annotate.c b/tools/perf/ui/browsers/annotate.c
-index 08237258a24af28b..939982cce2859205 100644
---- a/tools/perf/ui/browsers/annotate.c
-+++ b/tools/perf/ui/browsers/annotate.c
-@@ -135,6 +135,7 @@ static void annotate_browser__write(struct ui_browser *browser, void *entry, int
- 	};
- 	struct annotation_print_data apd = {
- 		.he = ab->he,
-+		.ams = browser->priv, /* the map_symbol this browser annotates, not he->ms */
- 		.arch = ab->arch,
- 		.evsel = ab->evsel,
- 		.dbg = ab->dbg,
-diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-index 0ae9b2a41e446a2e..60ce28971484bfc3 100644
---- a/tools/perf/util/annotate.c
-+++ b/tools/perf/util/annotate.c
-@@ -934,9 +934,9 @@ static int disasm_line__print(struct disasm_line *dl, u64 start, int addr_fmt_wi
- }
- 
- static struct annotated_data_type *
--__hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
--			    struct debuginfo *dbg, struct disasm_line *dl,
--			    int *type_offset);
-+__hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
-+			    const struct arch *arch, struct debuginfo *dbg,
-+			    struct disasm_line *dl, int *type_offset);
- 
- static bool needs_type_info(struct annotated_data_type *data_type)
- {
-@@ -1080,8 +1080,9 @@ annotation_line__print(struct annotation_line *al, struct annotation_print_data
- 			struct annotated_data_type *data_type;
- 			int offset = 0;
- 
--			data_type = __hist_entry__get_data_type(apd->he, apd->arch,
--								apd->dbg, dl, &offset);
-+			data_type = __hist_entry__get_data_type(apd->he, apd->ams,
-+								apd->arch, apd->dbg,
-+								dl, &offset);
- 			if (needs_type_info(data_type)) {
- 				char buf[4096];
- 
-@@ -1489,6 +1490,7 @@ int hist_entry__annotate_printf(struct hist_entry *he, struct evsel *evsel)
- 	struct annotation_options *opts = &annotate_opts;
- 	struct annotation_print_data apd = {
- 		.he = he,
-+		.ams = ms,
- 		.evsel = evsel,
- 	};
- 	int printed = 2, queue_len = 0;
-@@ -1636,9 +1638,9 @@ static int symbol__annotate_fprintf2(struct symbol *sym, FILE *fp,
- 	};
- 	struct annotation_line *al;
- 
--	if (annotate_opts.code_with_type && apd->he->ms.map != NULL) {
--		if (map_symbol__get_arch(&apd->he->ms, &apd->arch) == 0)
--			apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
-+	if (annotate_opts.code_with_type && apd->ams->map != NULL) {
-+		if (map_symbol__get_arch(apd->ams, &apd->arch) == 0)
-+			apd->dbg = dso__debuginfo(map__dso(apd->ams->map));
- 	}
- 
- 	list_for_each_entry(al, &notes->src->source, node) {
-@@ -1665,6 +1667,7 @@ int map_symbol__annotation_dump(struct map_symbol *ms, struct evsel *evsel,
- 	FILE *fp;
- 	struct annotation_print_data apd = {
- 		.he = he,
-+		.ams = ms,
- 		.evsel = evsel,
- 	};
- 
-@@ -1936,6 +1939,7 @@ int hist_entry__tty_annotate2(struct hist_entry *he, struct evsel *evsel)
- 	struct hists *hists = evsel__hists(evsel);
- 	struct annotation_print_data apd = {
- 		.he = he,
-+		.ams = ms,
- 		.evsel = evsel,
- 	};
- 	char buf[1024];
-@@ -2246,7 +2250,8 @@ static int disasm_line__snprint_type_info(struct disasm_line *dl,
- 	}
- 
- 	if (data_type == NULL)
--		data_type = __hist_entry__get_data_type(apd->he, apd->arch, apd->dbg, dl, &offset);
-+		data_type = __hist_entry__get_data_type(apd->he, apd->ams, apd->arch,
-+							apd->dbg, dl, &offset);
- 
- 	if (apd->type_hash && entry == NULL) {
- 		entry = malloc(sizeof(*entry));
-@@ -2991,18 +2996,37 @@ void debuginfo_cache__delete(void)
- 	di_cache.dbg = NULL;
- }
- 
-+/*
-+ * The privilege domain of the annotated symbol, not of the hist entry: a
-+ * kernel frame reached from a user entry must look up globals, zero-based
-+ * per-CPU ones in particular, through the kernel maps.
-+ */
-+static u8 map_symbol__cpumode(struct map_symbol *ms, u8 he_cpumode)
-+{
-+	bool guest = he_cpumode == PERF_RECORD_MISC_GUEST_KERNEL ||
-+		     he_cpumode == PERF_RECORD_MISC_GUEST_USER;
-+
-+	if (dso__kernel(map__dso(ms->map)))
-+		return guest ? PERF_RECORD_MISC_GUEST_KERNEL : PERF_RECORD_MISC_KERNEL;
-+	return guest ? PERF_RECORD_MISC_GUEST_USER : PERF_RECORD_MISC_USER;
-+}
-+
- static struct annotated_data_type *
--__hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
--			    struct debuginfo *dbg, struct disasm_line *dl,
--			    int *type_offset)
-+__hist_entry__get_data_type(struct hist_entry *he, struct map_symbol *ms,
-+			    const struct arch *arch, struct debuginfo *dbg,
-+			    struct disasm_line *dl, int *type_offset)
- {
--	struct map_symbol *ms = &he->ms;
- 	struct annotated_insn_loc loc;
- 	struct annotated_op_loc *op_loc;
- 	struct annotated_data_type *mem_type;
- 	struct annotated_item_stat *istat;
- 	int i;
- 
-+	if (ms->map == NULL || ms->sym == NULL) {
-+		ann_data_stat.no_sym++;
-+		return NULL;
-+	}
-+
- 	/*
- 	 * llvm-objdump puts a lock prefix on its own line, operands on the
- 	 * next.  find_disasm_line() skips it for samples; do the same here so
-@@ -3038,10 +3062,11 @@ __hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
- 	for_each_insn_op_loc(&loc, i, op_loc) {
- 		struct data_loc_info dloc = {
- 			.arch = arch,
--			.thread = he->thread,
-+			/* globals are looked up in the annotated frame's maps */
-+			.thread = ms->thread ?: he->thread,
- 			.ms = ms,
- 			.ip = ms->sym->start + dl->al.offset,
--			.cpumode = he->cpumode,
-+			.cpumode = map_symbol__cpumode(ms, he->cpumode),
- 			.op = op_loc,
- 			.di = dbg,
- 		};
-@@ -3160,7 +3185,7 @@ struct annotated_data_type *hist_entry__get_data_type(struct hist_entry *he)
- 	}
- 
- retry:
--	mem_type = __hist_entry__get_data_type(he, arch, di_cache.dbg, dl,
-+	mem_type = __hist_entry__get_data_type(he, ms, arch, di_cache.dbg, dl,
- 					       &he->mem_type_off);
- 	if (mem_type)
- 		return mem_type == NO_TYPE ? NULL : mem_type;
-diff --git a/tools/perf/util/annotate.h b/tools/perf/util/annotate.h
-index 03d0b8a2288592a5..5a0dbd3dbb1534a5 100644
---- a/tools/perf/util/annotate.h
-+++ b/tools/perf/util/annotate.h
-@@ -204,6 +204,11 @@ struct annotation_write_ops {
- 
- struct annotation_print_data {
- 	struct hist_entry *he;
-+	/*
-+	 * The map_symbol whose lines are being printed: it differs from
-+	 * he->ms when the annotate browser navigated into a callee.
-+	 */
-+	struct map_symbol *ams;
- 	struct evsel *evsel;
- 	const struct arch *arch;
- 	struct debuginfo *dbg;
--- 
-2.56.0
+> v2 follows Vlastimil's suggestion and detects the target kernel layout
+> from the available struct fields and constants. On older kernels, it
+> falls back to the legacy VMA flag masks, reads the reservation map from
+> the inode mapping, and reads the subpool pointer from the tail page.
+Which I'd say makes it a better fit for drng contrib directory, as we
+discussed on v1?
 
+> As suggested by Sashiko, v3 finds private reservation owners by walking
+> each hugetlbfs inode's i_mmap tree and reads file names through
+> d_u.d_alias on older kernels.
+> 
+> Tested with drgn 0.3.0 on x86-64 QEMU vmcores from 5.14 through
+> 7.4-rc1+ and live (-k) on a 7.4-rc1+ guest. GPT-6.2 Astra assisted
+> with the testing.
+> 
+> Looking forward to your comments.
+> 
+> Previous version
+> https://lore.kernel.org/r/20261205-hugetlb-resv-drgn-v2-1-a003280b7e1a@gmail.com
+> ---
+>  MAINTAINERS                   |   5 +
+>  tools/mm/show_hugetlb_resv.py | 513 ++++++++++++++++++++++++++++++++++++++++++
+>  2 files changed, 518 insertions(+)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 5c06967640fd..ca997da3210c 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -12353,6 +12353,11 @@ F:	drivers/power/supply/huawei-gaokun-battery.c
+>  F:	drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+>  F:	include/linux/platform_data/huawei-gaokun-ec.h
+>  
+> +HUGETLB RESERVATION DEBUG SCRIPT
+> +M:	Aveline Noir <jm5905938@gmail.com>
+> +S:	Maintained
+> +F:	tools/mm/show_hugetlb_resv.py
+
+Yeah I don't think we add maintainers for single tool/ entries, sorry.
+
+> +
+>  HUGETLB SUBSYSTEM
+>  M:	Muchun Song <muchun.song@linux.dev>
+>  M:	Oscar Salvador <osalvador@suse.de>
