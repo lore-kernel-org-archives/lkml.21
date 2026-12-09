@@ -1,32 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827393;
-	b=B4ZDB1NbHUGSmErLVvzka93GgjXJ4mplCtvU4jzL1L/X7YZAquZbKaKF1rTG5R8w4Xf+
-	 DquocXkGs/pN+G8LkDuYRatbbRaPvKq6DZqhyhMYcZSLj3pePiRq4zq8AuaHvU++1EcWj
-	 XC4oyQy1CV4ibdPGTqPGva/tgL9AxYmtMKiwhYJo/TsG+yZxJCBv5DGfDQWDq3lrlejzJ
-	 bwyIXXGZA5Y+Eav/koBOe8aGTwfADW8U0gJxALRJ5TNEzJZXuTDcdvHRnUB4LAQjiJPMr
-	 C0nigF031YYZAVNg1MeT/sK8mSOvi4YG90u8rk1PghilUNsFlECAVIVcnZzuVZrzEgA==
+	t=1796827404;
+	b=h2LhPc0XiIuKNRyA/jBWy9diXDwac6aDL6Y9bVoUEIifK/5+KtX2qVgNiuRwzv9MCitY
+	 lhArqPDk6G1XggBSwM79XHZPx46pLu/1xA23IcdKBaHAIJhZGenTAA9Gxk3F+/JuoNkal
+	 X4F6pXhcz5oiAf3GQEM2oA2N3PVfTtsL6FsXvwgP0cIvVEhqYurmFvh52IclyCG6cm8VW
+	 XenE64aWIrQHWAuOn3ZvdU67UKkg1vxGGw8pj1zANyUOojJDIU27hP1adRm32O625q+ST
+	 fnwgTDN4e5Hf5Maj0m1Tq7iwvbLL/MVBWFxoTXujsX6Z85gpl6v7LtN2aMrk+L8jVUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827393;
-	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
-	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=r5FRulEf8bnlhUS1xajg7Wkge0BWHTV5oVZCMCSKMEY=;
-	b=VjWxTFd+zCsZoUdlohZ/HSGG56ce698U7X8j1QsgWN58wXz6RoIObDB04foEh6JFakdQ
-	 Krs7JUzQkjDogQgaTw8QgqVv7/8ZgO9tU6CcDJn7IaYMVXQkF72qFV/ulpyVPaLOj587y
-	 IFSaeiKzfi3cl03v48k+6KVBxYlR8PTBKN0hKMi10oi6rtFjLklG/H+4NSKf1gA0duSqy
-	 zooyiE7o3WVkv1DOxS0+UGYwUpdJG6APKbHDNawLJ0EOoX9ZOrmV92BWcOvupJg8a904J
-	 jX69ZvpHPDt6/El62yaw3zVpjSA/J6sJCwOkEcK+Q8paxYZT9MxB9SdRtqksEKwEQmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827404;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=NzCpcPmhgMd51nwaOGc20LrjvwYxb8hI98z5K8+oUJebKcI/hcjqpZB7ZxQIWubekcGk
+	 3jDCRKCFBs1Jh1nmgEtstJUVnPXHG0meVfynfX0MSj6ZpelujPQm4ktPi5/Ze19JFxsAm
+	 2eEAsqAyBELw/WRNyeJMjPm7RLiqOnkyK8KLbcXyT4nRNKYfmG2xPOvx9kP1sm2tlgC2r
+	 hnBTfWrCZzdM8f8LL582pt8tosfNzso2/7hTGrAVENK5Le5l+Lx71GAAvC/l+p3kI9q4n
+	 gr/hkr64LlxmaYL1jBvEmnGyKPe8m9oqtG6b+uctWs+msmjiaEpaacmYOVqIo0paPAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LOfMUQu/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C86C606A31D;
-	Wed,  9 Dec 2026 14:43:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E7C1F0092B;
-	Wed,  9 Dec 2026 14:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BCA606A31D;
+	Wed,  9 Dec 2026 14:43:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOfMUQu/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F491F00936;
+	Wed,  9 Dec 2026 14:43:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796827404;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LOfMUQu/L9tT5v5iz7DnXbD53+RyDWrJ2h007wjWfKMHzGaz06tTpxGoMP/kVXE2Y
+	 S5GsdDVEMBm7kDIMSSXFyjUFbZxuqM+SPSRbKfqxINzBFfJbuu2nd37yVe0Jc02CAG
+	 bdenIGv6AG0w3pH5Dr29wO5qsWmrNuJEajzyCg3ISJf2PqlecgJzemMw5csVjEdCNL
+	 9ca2mmS8wWvMLcfekkpQRZUAJWKxb55zCdrU2kHIBi/UcvewotniE/kjas0s1MlOsy
+	 ndq5CxNxXurHLvMIrwgQVEoo1rRzKwRBc1Z1A7G22YMZMbH+Da9tfsV4XNeHFZ03wM
+	 lPZ7bweS/QV9Q==
+From: netdev-bot+sinfo@kernel.org
+To: Stefan Ghetu <stefan.ghetu@nxp.com>
+Cc: Wei Fang <wei.fang@nxp.com>, Clark Wang <xiaoning.wang@nxp.com>,
+ Richard Cochran <richardcochran@gmail.com>, netdev@vger.kernel.org,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Frank Li <Frank.Li@nxp.com>,
+ LnxRevLi@nxp.com, imx@lists.linux.dev, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the timer
+Date: Wed, 09 Dec 2026 14:43:23 +0000
+Message-ID: <179682740300.3307.3066903831816940270@kernel.org>
+In-Reply-To: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+References: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -36,71 +67,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] PCI: meson: Fix potential use-after-free after PHY
- provider removal
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261118-324f82bd41-pci-meson-0@mail.sdu.edu.cn>
-References: <20261118-324f82bd41-pci-meson-0@mail.sdu.edu.cn>
-Date: Wed, 09 Dec 2026 20:13:04 +0530
-Message-Id: <179682738418.82809.5399257347063075684.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1329;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=2JQa3VqKEaNfenfuLAIADc9pR+2v/i5LrL/+34SygV4=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGWj63QhlyqwdkI8c0duP++60Q6qaeL8PiQMX2
- WAnamDrYriJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlo+gAKCRBVnxHm/pHO
- 9ZQ0CACoXFDWsQshi7r1cAG7f8z4lLTiMzf0D2iWh5xre38YfOOp+g+MRLDtzFQFERPqJWjbZeV
- H/wp2q8Ix58Iyd28skiA27ZMKEplaHr1V1O7pm3pDj+t99uXePKDcbHMPdrrBPvKkFde+gqdVld
- YOfBFC0/CIAM540POIij+8oBh9zXWnNDbzKvOGpYcSHpxYIi0oW3uC3+Zeptzd8Qxh0bg7iZHeP
- qWzAZg8qoIDBHPxpIhMURf3SVdejBEyFrUAMOm53TD0Wiv0P8y1PFEGmDMbvEVk02X7C3vaO8OD
- taRtKJIT8vZeQjt/OBOf6IlLCFsiT0Z+L+pqHjdL2kqP2P13
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-On 2026-11-18 22:28 +0800, Guangshuo Li wrote:
-> The PHY reference keeps the PHY device alive, but not the provider
-> driver resources used by its callbacks. Without a managed dependency,
-> unbinding the provider first can leave meson_pcie_power_off() accessing
-> freed provider data during PCIe removal.
-> 
-> Add a managed link to the PHY provider so the PCIe controller is unbound
-> before the provider releases its resources.
-> 
-> This issue was found by our static analysis tool under development.
-> Fixes: 4b0dc84b2939 ("PCI: meson: Add missing remove callback")
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> ---
->  drivers/pci/controller/dwc/pci-meson.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-> index 8559d132dcde..251673bc5963 100644
-> --- a/drivers/pci/controller/dwc/pci-meson.c
-> +++ b/drivers/pci/controller/dwc/pci-meson.c
-> @@ -401,6 +401,10 @@ static int meson_pcie_probe(struct platform_device *pdev)
->  		return PTR_ERR(mp->phy);
->  	}
->  
-> +	if (!device_link_add(dev, mp->phy->dev.parent,
-> +			     DL_FLAG_AUTOREMOVE_CONSUMER))
-> +		return dev_err_probe(dev, -EINVAL, "failed to link PHY provider\n");
-> +
+Hi!
 
-NACK. This should be handled by fwdevlink.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-- Mani
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
