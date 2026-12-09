@@ -1,80 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796775643;
-	b=YYxRIdH7YJj134OBIjgBFg59J09jGqmo7XJV5REbSNQ2M2e/tPMJztdlVsbLQu/2xIcF
-	 UF+7lqBC2FeV+cjhuEfSiycJma1yhbE627DjR5avO7WQXcxqgckJzx6QhO1sk9VpeHt4M
-	 S9qlRp1BX6sqDtOow4V+Bz5TDdKaEjE3TS4QnD6HOV9uqaUdWLs0e7hvQBS8LNcJHuleH
-	 ty+pLIRGFAekW+czLaSs+TANS94UL0TuK4n/tSi4Z23VQri3wS+fwfvCXGJ9YRBapMUYl
-	 /8Or+set0T6mvHz+GoLswdB7xgiNKVjaMR0C6N8plVuF7B23me3GanuOi0Yt8j5OJlQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796775643;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=oXqTQjw8EEGCdOZ+Pl9bLs9dm1nlZBo9bzX/XjX1GIU=;
-	b=ZnxOqr68MzFl76tV2c3FWPEt50WNnrVUCGZBNy69CjOK4GN6gpN55g67KvLmBWcsmvXt
-	 x00ZsuI0Za1LEOGKt4tTrIpkqjvuOmSvDy4sF1uW5/lUlvSfgvxDIh3ykESZtRF56ZRzV
-	 wRwIoRwHovOB0H0VQS1k74lkzYyIuC0KUnxUr1S+xD9QwKWcUtSNAn1NcbhDXzBdUM8en
-	 sp0G3F9Z/kdgeeoDczWk4AsPpxayxWkh68YhWvYY9bl12pY5a+IMQ519UwIV9kbTnrP6W
-	 8TjPgOPaq2anG65MOm9ewMa7+DqVRkULpQ6u6PcParTUuvWy2VyfO1BeaiSwTqQLemQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrQBwx59;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796775728;
+	b=FmT7YFFOxpUkSDjvEVisU/GcLstTNgo9i5oQ+nRQwTKbH6NTSWdwyr4f+D/p/5Tn5s39
+	 HqgfCGVgIpPpIJSY12C4Diky4ffDju3bHGrOZa0EUPws8XfkfFAkmWTEFx2cebIrfXmth
+	 XAypS5m/SY60cZMXYODEZSYgYg1yC2jOA1g1jhG1TcIjn6edvG9/6EepYKprQcb4reYtK
+	 Ik3xPSjK6jJMgcCQvgRi6l1tVSb7L/rKCHVkJwj39G8fTzFJr64qkO7hZXju9jeR23xC8
+	 U6WbqQJed8ijzTO8QxBOj+cN4bQ4xSkuVbVwu60f612s5H6cBkVazSd+wROltBrZUTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796775728;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tfHolM8O9zjSc25Z0n58rWaeVp+W3cuKQYJ6J2l9xRU=;
+	b=hhUzPnFN0JR/Pt9BzrHqmaeS52j7EHTSPsPCO7nnYGvrQAouSPaOQWhHDsdFzQhPc1EB
+	 7APEx15sNkJZR5A7ICmm93PxivAqhey8utU3DRvMaAePaVZ01BQBwLhN7FGg3GfhuwyEc
+	 GBj2jHaLPprkINXuwluqe9qCQ6GuCOOP8Jx3UXFlzEVT1eBiOrhF5Pr3U11y8cg0GsOJ4
+	 AjNsyrig9GMyMBX702UXngDK1cFW7i0VJZrJdCP0i7U1nxCEPDiHkud2Eds+BSQp+niQk
+	 LmmEBAgcL9nq+28HRgvw6kGjW2EcwTmTZuT0l5hoqrgYTg7Z5USsybJt7ePyY38FCSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cxRLSO1s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.70
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011070.outbound.protection.outlook.com [52.101.57.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7DD606A32F;
-	Wed,  9 Dec 2026 00:20:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7DD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1B5606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A1B5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MrQBwx59
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796775643; x=1828311643;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=oXqTQjw8EEGCdOZ+Pl9bLs9dm1nlZBo9bzX/XjX1GIU=;
-  b=MrQBwx59CBOUB3auCvjhn7q+MzdFnuktW0blRmAldRBIKjyOoAG6DIPC
-   h1YPRvFSUYcxcemcbcDsRZoEPuDUHl3i3EiA2TFXKW3jbtlyv9sPF/UvR
-   tAvXTutaHjY2nJsw9RS4Cu28Ewt84CSjgoMc8s09+2XHrsM5zI6pms+Nq
-   kGB0DoI9VplSkqySxJo09a5a4OSFhtUAtrzUhhBWRgQ3SpyzQaf3blxfj
-   TApa0WcCstRZAsqM7tyXfCgfjK6jIbhiRBHgueDi7UU73VMa0f0My28Zi
-   StMKMzkVSZKWOmJkuY8wqfAxDNtGu9Gdzc0N8NyXZFGQuqwhdVdzuiuHU
-   Q==;
-X-CSE-ConnectionGUID: oV1ABrawRUGERBK1PykKGg==
-X-CSE-MsgGUID: XoWabEcfRCKYuBfb0biR3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5741308"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5741308"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:20:42 -0800
-X-CSE-ConnectionGUID: R04spMeoQIGNBxHHVNReFQ==
-X-CSE-MsgGUID: WfcvvQ8ySGSzveQGweb79w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="17092603"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.204])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 16:20:38 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 9 Dec 2026 02:20:35 +0200 (EET)
-To: "Pinheiro, Endrigo" <endrigo.pinheiro@hp.com>
-cc: "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, 
-    "hansg@kernel.org" <hansg@kernel.org>, 
-    "Rodrigues, Filipe" <filipe.rodrigues@hp.com>, 
-    "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-    "prasanth.ksr@dell.com" <prasanth.ksr@dell.com>, 
-    "mpearson-lenovo@squebb.ca" <mpearson-lenovo@squebb.ca>, 
-    "Dell.Client.Kernel@dell.com" <Dell.Client.Kernel@dell.com>
-Subject: Re: [PATCH 2/3] platform/x86: hp-bioscfg: Add EpSC bootlog evidence
- interface
-In-Reply-To: <LV3PR84MB347704C89E80AE1561C3DEE7F1552@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
-Message-ID: <3288d6bc-0177-8e04-db5a-2541afe87fa3@linux.intel.com>
-References: <LV3PR84MB347704C89E80AE1561C3DEE7F1552@LV3PR84MB3477.NAMPRD84.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cxRLSO1s
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rjinJLiQZgcMLKm2M1aopuekg3XdaRJrXbvlo1LlrI8sSygrVmbWTQiO19GcY3WBKVVQ65nPSZVuTU9ngl7q/1mxNjzf6p6pokeusRX57fOWrqZuLk6IgIJnJZuWCl0dJug8MxRvQ21NyA8YWE8049tAN16H5/DMPNhFicdP6LdJ4GB53ba54dZsZHfT18W5wWbUdQn4knNBJGEUrdsj6cqGoVnO1HeNybY8USBLJUsd3MnDcCx/ooglzhTBU0aMj0bsjoyH8a8RqNNANMKWPLEmxXDxxCoMxd2+ZzvVNSC7Y0l3/XudvPpJV5UvpZzac4MdM5vxOTCGK0GDX0ooVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tfHolM8O9zjSc25Z0n58rWaeVp+W3cuKQYJ6J2l9xRU=;
+ b=o79sAIueFA62rJF+QWPSnGOs0bKumcGgoMjUD3fPpyCHx+hA7L/wQU6mTQzdVQEiunHnhDlz3nagtrtQlsingaDv22ouVkcGXCQYYxRldgTpiCI23D9nwm3smIhQ3mgwDrQKIz9NQ5SqpyeN4y6ou7SlYBH9wE3ZRgj/bEuvzWkSjTzgCMe7LU52HMH6s0SK/QeS/n7BOCD52dcaKjODvRWpG1jbBEbf8H+nCIHt/Y36QwamosmLLyp1VdtzPR+q9yleSyLWAC/eAUHeDLv2iJifo0cQEQpRwACgDmoCOulI3pnC0PdVIZlq5LXAKCNN3tQAiGJypZhD1qi7Zw2sPQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tfHolM8O9zjSc25Z0n58rWaeVp+W3cuKQYJ6J2l9xRU=;
+ b=cxRLSO1sGFWutNwQ7DVRBTkB0GC6gAA9qHwEb9BQRyctSjkm0iVz+eugVJ90yCmd++kTQEaOQQNqaEfZ+VbVXgHqxHfoTNvOYs7wYHghWDmIvqWyLNrVXDWnyRoakKb1xaFa7DTBDwCHmKErATjsoV5Sh53THDpFkYFhiptUQRMjMOMbUmgpjaVKWwRffGDN1KtWrQwVUO87cduGGLbkOciz/TJvvST6SAhZTlVt5NqwywaOFRhobafribLcqJ28l+oB1TCahArSez+YmWxtDLVdj79oAURaTvT7veoo7pahikSouPWih+h4Dgq4tWx07ez26qjLikfWq2cv8SrWBw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com (2603:10b6:8:50c::24)
+ by CH2PR12MB9541.namprd12.prod.outlook.com (2603:10b6:610:27e::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Wed, 9 Dec
+ 2026 00:22:01 +0000
+Received: from DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0]) by DS4PR12MB033229.namprd12.prod.outlook.com
+ ([fe80::d666:2f16:7d21:b7f0%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 00:22:01 +0000
+Message-ID: <81856347-a0f6-4c50-833e-af411027a562@nvidia.com>
+Date: Tue, 8 Dec 2026 16:21:59 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC] mpam,x86,fs/resctrl: Generic schema description Proof of
+ Concept
+To: Reinette Chatre <reinette.chatre@intel.com>,
+ Tony Luck <tony.luck@intel.com>, Ben Horgan <ben.horgan@arm.com>,
+ James Morse <james.morse@arm.com>, Dave Martin <Dave.Martin@arm.com>,
+ Babu Moger <babu.moger@amd.com>, Drew Fustini <fustini@kernel.org>,
+ Chen Yu <yu.c.chen@intel.com>
+Cc: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@linutronix.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Peter Newman <peternewman@google.com>, "x86@kernel.org" <x86@kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <aab804b9-e8b5-40ad-a85b-af7033391243@intel.com>
+ <d0f84cef-58f5-4b84-8171-a0dfe8fa6829@nvidia.com>
+ <5ee87762-1898-4b62-94da-85b3e9917ecc@intel.com>
+ <62701203-c4a3-4ec2-a9af-602e1fc15863@nvidia.com>
+ <cd96bda7-675d-451e-b6d9-9fe4a405edbe@intel.com>
+ <8f9f78dd-e3f5-4b35-bc72-0eb5dafdcedf@nvidia.com>
+ <36163a81-9737-49e3-93ef-6c392f7272f0@intel.com>
+ <9425e9fc-36cf-44cd-b6fd-88b76d106eea@nvidia.com>
+ <917ef5ed-c720-4afe-aee6-3ec201e565e0@intel.com>
+ <e235c970-d3fd-44de-be09-facb9fc465ff@nvidia.com>
+ <e13cf2e7-3956-4069-ac43-c65e874c6109@intel.com>
+Content-Language: en-US
+From: Fenghua Yu <fenghuay@nvidia.com>
+In-Reply-To: <e13cf2e7-3956-4069-ac43-c65e874c6109@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MW4PR03CA0003.namprd03.prod.outlook.com
+ (2603:10b6:303:8f::8) To DS4PR12MB033229.namprd12.prod.outlook.com
+ (2603:10b6:8:50c::24)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,241 +114,280 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB033229:EE_|CH2PR12MB9541:EE_
+X-MS-Office365-Filtering-Correlation-Id: 621b4b5b-3c76-4422-0baf-08df558a71d5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|7416014|22082099003|18002099003|261026121527099003|56012099006|10067099003|261026140227099003|261021121427099003|261022075727099003|261021123027099003|261022105027099003|261102123227099003|261028144727099003|4143699003|11063799006|6133799003|261009223027099003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	jmV7MNGvju7r2WKZSs1zFzd/HKY+CVsBgg2RJUveKc1DXxhdnK2JOYFBNMhBxxqwDRzEsIQxzEBSDifsA2mXyPI53ixL1ufKofWTY9Wo4vyPS5PgwXKZnqDbqApBH81Q8wumQ/j2AiWljyg2bt7x9Uk/lA6SpT+fwDgomo75VVRvWL/WgNbACjD3FA2dpDe7YQDESV0xuzHYQaC+MeOnzY7WAkmBuQkLHbFWVNeykMxXATTR0+CgokvL9lJKeX814cSVbBOCdDFxDCBApEnPiqICZbSv22r/3XmF4HymMwz1HFF+brQcO7v3wgwYrePbQgo/6iQ/Zmkewiq/T/Yh9e04hgtNvKwJ8g/pDBLgTAd7aLy0vPnfRo56biPniNctsWaQKN0fOidJRbLYBmlgCN8wxJsmovVtscBGHtP2q+VBFmy4bHGCwfFVHTz+kNkLARnhfE70QDWxRtxbggVqImgdxZsjQvRMmG0iGZYzDCr+jtMDJnGVne6KAd9AuZEMM0CS58s+x58AhflbBpiru1FSDx1vNBWO53BFNIFGvJf7sG/vy2mV/H5rC3F4WqPoKrCrA0pRQi0Tq+3GixZXvoMidgcujLAvLZzy5hZ3D9VmGHXaUl+lnRCd9me/VwZIWZL2krCACnDz5jDctumVnlbLdn6nFXe97EDv9iexp8g=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB033229.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(7416014)(22082099003)(18002099003)(261026121527099003)(56012099006)(10067099003)(261026140227099003)(261021121427099003)(261022075727099003)(261021123027099003)(261022105027099003)(261102123227099003)(261028144727099003)(4143699003)(11063799006)(6133799003)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Yk51ZEh2ZGluU0RLRjAxdy80Si93RWE5RndYRThJeUlCb05ibDFCUGd1NUlK?=
+ =?utf-8?B?MG9ueEEyamVhajlTY0p5UWxCVG5RK1pvOVpLMytIdG5CV3FlQ2tqL3VDOXZl?=
+ =?utf-8?B?eHpmekoxUThRN09GN0pIWWJTWThwWmY1dkFJZmRLTUhCQzlQMWFXMnBVZHlW?=
+ =?utf-8?B?QlA1RVl3VVVYYUJJUG16VlBlUXRVUHA4a2k0TldDNHp6ZzlZVlpHWi92YXRC?=
+ =?utf-8?B?TlhtWFMybENsU2JxVFZlbloyUStJeGxIQWpGMlNESnJLT0ZCb1dQZTRUMnVU?=
+ =?utf-8?B?L1ZpNGJLb2lFSUZlOHk0dXRzVUxER0hNVHk4d2JXMW9zSk1yU0tvdlc5SkN1?=
+ =?utf-8?B?Y3E4ckxWMXpVaHVqb2ljZzF6RTRkU1dCSGExLzU3Zm0vS0Z3VTczVDYzQ3Ay?=
+ =?utf-8?B?MG8zU0lrcHdMV1BoS2ZHT1pPZ0QxN1QyMXBsZlN6aGJCTTdKT1dyY1VaYllP?=
+ =?utf-8?B?MEV3bzlSc0MycUZqbmp5bUhJcHQ2TmV3bkpQcGxZbVdCWHNpaEFRcnF3TUE5?=
+ =?utf-8?B?bnNkWlBSckRscGRCNk9Cb2hwOE9ucmF1OFpRMitsQTZOR0JjSGxwemVSSGFh?=
+ =?utf-8?B?V05XU1hUcWZHUzhYbWYxeWV3QU9iTUMra29qeGxuWlh4aFJ1Z0trSnU5dzlw?=
+ =?utf-8?B?MEhiRDF5ZHpjR1ZYN2grK2Y5L3dmOGV6Tk1Wa01NSTA5RlhmS2FjL3ZHckxF?=
+ =?utf-8?B?L2hDMHZJQk5FZktoQWcvYUgzeE9HUG9aT0ZUNE1pYTFPT2l5S1o2d2YxVHdS?=
+ =?utf-8?B?UGJjaGs1anFManoxNkcvYlZYWXY1cGlHeDlVdHkrY0tXY3l2czNXQVJ6cGgy?=
+ =?utf-8?B?Vkh5djNkREhVb3lWMXMyN09VM3QrTEFqT2Y0ZERuTE1tNzh6ZUNWbFc4dU1o?=
+ =?utf-8?B?MS9sN1JsNXRMUlhLRUV1WHpweVNQV0l5b3UveWN5c3N3QVR6NGY5bk1uOXpN?=
+ =?utf-8?B?MHhjZ3gxZXkwRDQxVFdHZXJDV1hhUGk3MGtXdmRaUGhXWFJhQzV3RVFGaTZP?=
+ =?utf-8?B?MFdKMWcxWWNEUG54eGJoUlU0dURaQTRRWkhjbStyVE9wZi9aVDl5NTZkS1VB?=
+ =?utf-8?B?ekFjMG90MldQRTNCbGtvNnRYanJIS1V4S2dmS3lTWElUK3NlSk5yVHlJUlZi?=
+ =?utf-8?B?YkM5SVJuN0lQRXg4NDAwdFY0K3FzM1J4Tk50ZkFpZ0w0MmoydENLaHduYWgy?=
+ =?utf-8?B?TUNYMzJKbjJMdnNSVlRzcU0zTndpcGk4djNzejk0TkNrSGVoNE9QaGw4N3VJ?=
+ =?utf-8?B?WC9ZWGR5ZFBBZ0s3TmhSK2JKNFFEQ3ptaDM2QXpiNjU4Z3pUczRETUU5WVJM?=
+ =?utf-8?B?Vmk5WlgwM21Wcyt3dm5FQzZlbDFuVjZ2M3FoM1M3cEVxRzlaTzQwcEl3Z3Bh?=
+ =?utf-8?B?SkFWV1VWM3hyKzduVWlUUzNEbTRnVHRqTnFFTFdGYXByZ2hZb3RMQkZROW1S?=
+ =?utf-8?B?QTZ0dElYb29menRwNVVKelRYNm5sYXMySVo0KzJBb25YOE9ZemRwQTYyVWQx?=
+ =?utf-8?B?eTRaUUVEZGxsaW9LUE9BdkFkZTBVYkh1REhud0xDa2xNQ1pLM1kzVWh4THEx?=
+ =?utf-8?B?bVlrb2hsWU9ZeStIVytRdmhiQ0E1cWllbVU5V1I5Qks2K295UEdOTWtrQ2Jh?=
+ =?utf-8?B?dDgzell1dTNVVDBtSThWbFdnOVNUMnd5N1NVY0dXSHc1NWNrZmpkb21DcWdu?=
+ =?utf-8?B?WUNzMWE3MDdJdXR2akh0QVpqRTZxc0E3QzFSWVhRVVY5OVpIbTJ4M3RWSjFp?=
+ =?utf-8?B?VmJMbjBZK0tDR2JLWVVCSXdzMjM4VzRZbFFqS3A0cWdVeS84T3BEQkFYeDhz?=
+ =?utf-8?B?bkhrZWMrY1dWVjlIZGRFQXZ3bENDZTZ2eUZ5eHNwcld3dUFPSUhpaDNQQWhW?=
+ =?utf-8?B?WVZPczIvYkxsVE9yYmgvOG5SY2dsbzE4Z21iZTladDhjM0VRdE1QS0lGWmxJ?=
+ =?utf-8?B?a2dSQ2NXbHdKNC9NSVdYdkpLUmxuT2p5dzh4QTZpQzhlQ3JoOVB3d3A2djkw?=
+ =?utf-8?B?ejZFU1FLaVMvQ2JuelAwbUhLSXpJcWM5SDV2MHVTNVdQOXJjOXQ0UmE4aG1m?=
+ =?utf-8?B?TkdNakxlaWFla3Y2d0FYU3ZGczBhN0ROdjMxTEVMSnJRTHZoZHFLYy90aWR5?=
+ =?utf-8?B?SFM3ZWwrMk10Y2ZvOHpRWGFhWEhJQTBDd2hzYUE3YWFIaTBtQVM4K080SFBn?=
+ =?utf-8?B?M05MUXlOK0kwODNNTjExdGhaTEdqejRJUzVwM2ZQNExpU0RTUTBWaUQ3ejJx?=
+ =?utf-8?B?UXU4YzBteW16Y2tZT01yeENiRlB5c3ZLWDMvS0JBdzI5Q2hwNWNvWVJLSTE0?=
+ =?utf-8?B?ampMNVZxOGZDaWxRR3BkREpqbzdkUkl5VGUyNGFhTm1VRTFVM2JUUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 621b4b5b-3c76-4422-0baf-08df558a71d5
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB033229.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 00:22:01.4785
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /tqybKj2cIO1avtBBT6dM1AfbQt2qEgHX8sZXlF9bUIIXa5cz+UoI6/V/jyxtIiTHLH6FiTICayxZVLAMJUGFQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB9541
 
-On Wed, 9 Dec 2026, Pinheiro, Endrigo wrote:
+Hi, Reinette,
 
-> From: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
+On 7/23/26 16:31, Reinette Chatre wrote:
+> Hi Fenghua,
 > 
-> HP EpSC bootlog evidence is served through the BIOS WMI method that the
-> driver already uses for its queries (command 0x20018 with a 32-byte
-> nonce), but nothing exposes it to userspace on Linux, while Windows
-> reaches it through WMI.
+> On 7/23/26 3:27 PM, Fenghua Yu wrote:
+>> On 7/23/26 09:18, Reinette Chatre wrote:
+>>> On 7/22/26 5:17 PM, Fenghua Yu wrote:
+>>>> On 7/14/26 15:06, Reinette Chatre wrote:
+>>>>> On 7/10/26 1:59 PM, Fenghua Yu wrote:
+>>>>>> On 6/25/26 08:43, Reinette Chatre wrote:
+>>>>>>> On 6/24/26 6:26 PM, Fenghua Yu wrote:
+>>>>>>>> On 6/24/26 15:22, Reinette Chatre wrote:
+>>>>>>>>> On 6/24/26 12:08 PM, Fenghua Yu wrote:
+>>>>>>>>>> On 5/29/26 11:06, Reinette Chatre wrote:
+>>>
+>>> ...
+>>>
+>>>>>>>>>> 2. /sys/fs/resctrl/info/MB/max_lim
+>>>>>>>>>> It shows number 0-3 for MPAM MBW max limit behaviors: 0 for supporting both softlimit and hardlimit, etc.
+>>>>>>>>>
+>>>>>>>>> Again this adds another *global* property to the MB resource but then above you
+>>>>>>>>> describe the new "MB_HLIM" schemata file entry that implies that it is a new control
+>>>>>>>>> for the MB resource. Having it be a new control for the MB resource matches earlier
+>>>>>>>>> discussions. To support this I thus expect it to be exposed as a new control with
+>>>>>>>>> potentially a new type if any of the existing planned types do not suffice.
+>>>>>>>>>
+>>>>>>>>
+>>>>>>>> How about adding these MB_HLIM dir and files in info?
+>>>>>>>>
+>>>>>>>> /sys/fs/resctrl/info/MB_HLIM/resource_schemata/MB_HLIM/type: boolean
+>>>>>>>> /sys/fs/resctrl/info/MB_HLIM/resource_schemata/MB_HLIM/max_lim: 0
+>>>>>>>
+>>>>>>> This presents "MB_HLIM" as a *resource* to user space. It is not a resource
+>>>>>>> but a *control* of a resource, no? I thus expect it to instead look something like
+>>>>>>> below that makes it clear that MB_HARDMAX is a control of the MB resource.
+>>>>>>>
+>>>>>>> info
+>>>>>>> └── MB
+>>>>>>>         └── resource_schemata
+>>>>>>>             ├── MB
+>>>>>>>             └── MB_HARDMAX
+>>>>>>
+>>>>>> Yes, this makes sense. I have changed to this hierarchy.
+>>>>>
+>>>>> Thank you very much for considering this approach.
+>>>>
+>>>> [ MB_MAXHLIM: I use this name for MBW_MAX hard limit feature as Dave Martin suggested before. He also suggested MB_HARDMAX. Either name is good for me. I use MB_MAXHLIM to explain MBW_MAX hard limit for now.]
+>>>>
+>>>> Some implementation thoughts:
+>>>>
+>>>> MBW_MAX hard limit itself is not a MB control. Rather, it configures
+>>>> MB control, i.e. turn on MB control's hard limit or turn off its
+>>>> hard limit. So MBW_MAX hard limit doesn't have properties like
+>>>> bandwidth_gran, delay_linear, etc. MBW_MAX hard limit's property is
+>>>> only a boolean type.
+>>>
+>>> "MB" is becoming more and more a software concept that represents memory
+>>> bandwidth allocation and in that sense I agree that the "hard limit" is not
+>>> a "MB" control. Even so, since "hard limit" needs to be exposed via
+>>> schemata file it is *a* control. This is because as part of exposing it via
+>>> the schemata file it requires the following:
+>>> - a "scope" that specifies what the "domain ID" associated with this control in schemata file means
+>>> - "domains" to be the list of domains, one per "domain ID" from "scope", to contain the
+>>>     staged values that user space provides when making changes to this control
+>>> - a "name" that is presented in schemata file
+>>> - resctrl needs a way to pass the user provided values to the architecture for
+>>>     programming, the API for this is to pass struct resctrl_ctrl.
+>>>
+>>> You are correct that none of the current control types are a good fit for this
+>>> new boolean type. resctrl would need to support a new boolean control type.
+>>> Ben and I recently exchanged a few ideas around this. Please see the thread
+>>> that starts with the message below (search for HARDLIM in the message):
+>>> https://lore.kernel.org/lkml/34b95afb-8b60-4680-9ad1-90c5b24e8fb7@arm.com/
+>>
+>> Yes, I had some input in the thread.
+>>
+>>>
+>>>
+>>>>
+>>>> So I would think it maybe a configuration inside a control.
+>>>>
+>>>> Similar configurations could be hard limit for cache capacity in MPAM.
+>>>>
+>>>> Maybe can add "configs" inside resctrl_ctrl. Schemata and info/MB/
+>>>> resource_schemata/MB will show/write the configurations per control?
+>>>>
+>>>> For this configuration or future configurations, add "configs" list in:
+>>>> struct resctrl_ctrl {
+>>>>           struct list_head        entry;
+>>>>           enum resctrl_scope      scope;
+>>>>           struct list_head        domains;
+>>>>           enum resctrl_ctrl_type  type;
+>>>>           enum resctrl_ctrl_name  name;
+>>>>           struct resctrl_ctrl     *emulated_by;
+>>>>           struct list_head        configs; <--- Add configs for this control
+>>>>           union {
+>>>>                   struct resctrl_cache    cache;
+>>>>                   struct resctrl_membw    membw;
+>>>>           };
+>>>> };
+>>>
+>>> As I understand the idea is that configs is a list of struct resctrl_ctrl?
+>>
+>> Yes, it's a list. A control may have a few configurations. Currently
+>> there is only MB_MAXHLIM configuration in the list in MB control. A
+>> list may be expanded to future multiple configurations in one
+>> control.
 > 
-> Add a root-only epsc_evidence binary attribute to the firmware-attributes
-> device. Writing a 32-byte nonce and reading the file back returns the
-> evidence the EpSC produced for that nonce. Document the new file in the
-> firmware-attributes ABI.
+> My question was actually what the list members would look like. This is not
+> clear from your proposal. I expect them to, in turn, be another list of
+> struct resctrl_ctrl. This list thus introduces an additional layer of
+> abstraction that I do not currently see the need for.
 > 
-> Tested on an HP ZBook Ultra G1a.
+>>> At first glance it is not clear to me why the additional layer of abstraction is
+>>> needed. What do you think of Ben's suggestion in thread I mentioned earlier to
+>>> instead name the control:
+>>> "<resource_type>_<scope>_<control>_<control_param> where <control_param> is HARDLIM"
+>>> (nit: While I understand HARDLIM matches more closely to MPAM spec I do find
+>>>    "HARDMAX" easier to understand)
+>>
+>> Yes, add the name HARDLIM is fine too.
+>>
+>> But the arguments for adding this configurations in a control are:
+>>
+>> A "configurations" is different from a "control" in that:
+>> 1. The configuration configures the control, e.g. toggle hard limit on
+>> MB control.
 > 
-> Link: https://h20195.www2.hp.com/v2/GetDocument.aspx?docname=4AA8-5831ENW
-> Signed-off-by: Endrigo Pinheiro <endrigo.pinheiro@hp.com>
-> ---
->  .../testing/sysfs-class-firmware-attributes   | 15 +++
->  drivers/platform/x86/hp/hp-bioscfg/Makefile   |  1 +
->  drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  |  4 +
->  drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |  4 +
->  .../x86/hp/hp-bioscfg/epsc-evidence.c         | 97 +++++++++++++++++++
->  5 files changed, 121 insertions(+)
->  create mode 100644 drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c
+> I think it can be argued that "hard limit" is a control since a "control"
+> is something exposed to user via schemata file that is used by user space
+> to control how a resource is allocated.
 > 
-> diff --git a/Documentation/ABI/testing/sysfs-class-firmware-attributes b/Documentation/ABI/testing/sysfs-class-firmware-attributes
-> index 40e35fe97..e5474467a 100644
-> --- a/Documentation/ABI/testing/sysfs-class-firmware-attributes
-> +++ b/Documentation/ABI/testing/sysfs-class-firmware-attributes
-> @@ -495,3 +495,18 @@ Description:
->  		log entry size identifies audit log size for the current BIOS version.
->  		The current size is 16 bytes but it can be up to 128 bytes long in future BIOS
->  		versions.
+>> 2. The configuration doesn't have the control's properties (e.g. gran).
+> 
+> This is because "hard limit" is not a control of scalar type. "hard limit" is
+> a boolean control that still needs to be introduced to resctrl. I am in process of
+> refining the PoC based on feedback so far and adjusted the struct resctrl_ctrl
+> naming that I hope will make this clear.
+> 
+> struct resctrl_ctrl needs to be changed to support "hard limit".
+> 
+> Currently struct resctrl_ctrl looks like:
+> 	struct resctrl_ctrl {
+> 		struct list_head	entry;
+> 		enum resctrl_scope	scope;
+> 		struct list_head	domains;
+> 		enum resctrl_ctrl_type	type;
+> 		enum resctrl_ctrl_name	name;
+> 		union {
+> 			struct resctrl_ctrl_bitmap	bitmap;
+> 			struct resctrl_ctrl_scalar	scalar;
+> 		};
+> 	};
+> 
+> To support "hard limit" resctrl needs changes like:
+> 
+> diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+> index 6ca7474680b7..6eb7ce831830 100644
+> --- a/include/linux/resctrl.h
+> +++ b/include/linux/resctrl.h
+> @@ -323,6 +323,10 @@ struct resctrl_ctrl_scalar {
+>          u32                             reset_val;
+>   };
+>   
+> +struct resctrl_ctrl_boolean {
+> +       /* to be completed */
+> +};
 > +
-> +What:		/sys/class/firmware-attributes/*/epsc_evidence
-> +Date:		December 2026
-> +KernelVersion:	7.5
-> +Contact:	"Endrigo Pinheiro" <endrigo.pinheiro@hp.com>
-> +Description:
-> +		'epsc_evidence' is a root-only binary file that returns the bootlog
-> +		evidence produced by the HP Endpoint Security Controller (EpSC).
-> +
-> +		Write a 32-byte nonce to the file, then seek to offset 0 and read it
-> +		back. The read returns the 645-byte evidence structure that the EpSC
-> +		generated for that nonce. Writes of any other size fail with
-> +		-EINVAL and reading before a nonce was written fails with -ENODATA.
-> +		If the BIOS does not support the query, the read fails with -EOPNOTSUPP;
-> +		other BIOS errors are returned as -EINVAL, -EACCES or -EIO.
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/Makefile b/drivers/platform/x86/hp/hp-bioscfg/Makefile
-> index 7d23649b3..7111a7272 100644
-> --- a/drivers/platform/x86/hp/hp-bioscfg/Makefile
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/Makefile
-> @@ -8,4 +8,5 @@ hp-bioscfg-y := bioscfg.o	\
->  	passwdobj-attributes.o	\
->  	spmobj-attributes.o	\
->  	string-attributes.o	\
-> +	epsc-evidence.o		\
->  	surestart-attributes.o
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-> index 1ef0388b6..c09cf1bb6 100644
-> --- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-> @@ -1123,6 +1123,10 @@ static int __init hp_init(void)
->  	if (ret)
->  		pr_debug("Failed to populate sure start object type attribute\n");
->  
-> +	ret = hp_populate_epsc_evidence();
-> +	if (ret)
-> +		pr_warn("Failed to create EpSC evidence file\n");
-> +
->  	return 0;
->  
->  err_release_attributes_data:
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> index 43bd1fc2e..f4c9a80a8 100644
-> --- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-> @@ -85,6 +85,7 @@ enum hp_wmi_command {
->  	HPWMI_SURESTART		= 0x20006,
->  	HPWMI_GM		= 0x20008,
->  	HPWMI_SECUREPLATFORM	= 0x20010,
-> +	HPWMI_GET_DEVICE_IDENTITY = 0x20018,
->  };
->  
->  struct bios_return {
-> @@ -467,6 +468,9 @@ int hp_wmi_set_bios_setting(u16 *input_buffer, u32 input_size);
->  int hp_wmi_perform_query(int query, enum hp_wmi_command command,
->  			 void *buffer, u32 insize, u32 outsize);
->  
-> +/* EpSC evidence */
-> +int hp_populate_epsc_evidence(void);
-> +
->  /* Sure Start attributes */
->  void hp_exit_sure_start_attributes(void);
->  int hp_populate_sure_start_data(struct kobject *attr_name_kobj);
-> diff --git a/drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c b/drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c
-> new file mode 100644
-> index 000000000..7b64cc9cf
-> --- /dev/null
-> +++ b/drivers/platform/x86/hp/hp-bioscfg/epsc-evidence.c
-> @@ -0,0 +1,97 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * EpSC bootlog evidence interface for use with hp-bioscfg driver.
-> + *
-> + * Writing a 32-byte nonce to epsc_evidence and reading the file back returns
-> + * the evidence the HP Endpoint Security Controller produced for that nonce.
-> + *
-> + * Copyright (c) 2026 HP Development Company, L.P.
-> + */
-> +
-> +#include "bioscfg.h"
-
-Please add proper includes for things used in this file, not a local one 
-that pulls them indirectly.
-
-> +
-> +#define EPSC_NONCE_SIZE		32
-> +#define EPSC_INPUT_PREFIX	0x01
-> +#define EPSC_EVIDENCE_MAX	645
-> +#define EPSC_QUERY_OUT_SIZE	1024
-
-SZ_* + header.
-
-> +
-> +static DEFINE_MUTEX(epsc_mutex);
-
-All locks must document what they protect.
-
-> +static u8 epsc_nonce[EPSC_NONCE_SIZE];
-> +static bool epsc_nonce_set;
-> +static u8 epsc_evidence[EPSC_EVIDENCE_MAX];
-> +static size_t epsc_evidence_len;
-
-All these including the mutex belong to a priv structure?
-
-> +
-> +static ssize_t epsc_evidence_write(struct file *filp, struct kobject *kobj,
-> +				   const struct bin_attribute *attr, char *buf,
-> +				   loff_t off, size_t count)
-> +{
-> +	if (off || count != EPSC_NONCE_SIZE)
-> +		return -EINVAL;
-> +
-> +	mutex_lock(&epsc_mutex);
-> +	memcpy(epsc_nonce, buf, EPSC_NONCE_SIZE);
-> +	epsc_nonce_set = true;
-> +	epsc_evidence_len = 0;
-> +	mutex_unlock(&epsc_mutex);
-> +
-> +	return count;
-> +}
-> +
-> +static ssize_t epsc_evidence_read(struct file *filp, struct kobject *kobj,
-> +				  const struct bin_attribute *attr, char *buf,
-> +				  loff_t off, size_t count)
-> +{
-> +	u8 *query;
-> +	ssize_t ret;
-> +
-> +	mutex_lock(&epsc_mutex);
-> +
-> +	if (!epsc_nonce_set) {
-> +		ret = -ENODATA;
-> +		goto out;
-
-Use guard() to avoid need to do unlock separately. It will cleanup your 
-code flow.
-
-> +	}
-> +
-> +	/* The query runs once per nonce so that paged reads stay consistent. */
-> +	if (!epsc_evidence_len) {
-> +		query = kzalloc(EPSC_QUERY_OUT_SIZE, GFP_KERNEL);
-
-You can use __free() to avoid having to play reverse logic tricks with 
-return value below.
-
-With __free() also declare variable on this line, not up in the local 
-variables block. Remember to also keep call and it's error handling 
-without a blank line in between (there's a temptation to add the blank 
-line in this case).
-
-> +		if (!query) {
-> +			ret = -ENOMEM;
-> +			goto out;
-
-> +		}
-> +
-> +		query[0] = EPSC_INPUT_PREFIX;
-> +		memcpy(query + 1, epsc_nonce, EPSC_NONCE_SIZE);
-> +		ret = hp_wmi_perform_query(0, HPWMI_GET_DEVICE_IDENTITY, query,
-> +					   1 + EPSC_NONCE_SIZE,
-> +					   EPSC_QUERY_OUT_SIZE);
-> +		if (!ret) {
-
-Please handle errors first. Wtih guard() + __free(), you can return right 
-away.
-
-> +			memcpy(epsc_evidence, query, EPSC_EVIDENCE_MAX);
-> +			epsc_evidence_len = EPSC_EVIDENCE_MAX;
-> +		}
-> +		kfree(query);
-> +		if (ret) {
-> +			ret = ret < 0 ? ret : -EIO;
-> +			goto out;
-> +		}
-> +	}
-> +
-> +	if (off >= epsc_evidence_len) {
-> +		ret = 0;
-> +		goto out;
-> +	}
-> +
-> +	ret = min_t(size_t, count, epsc_evidence_len - off);
-> +	memcpy(buf, epsc_evidence + off, ret);
-> +out:
-> +	mutex_unlock(&epsc_mutex);
-> +	return ret;
-> +}
-> +
-> +static const struct bin_attribute epsc_evidence_attr =
-> +	__BIN_ATTR(epsc_evidence, 0600, epsc_evidence_read, epsc_evidence_write,
-> +		   EPSC_EVIDENCE_MAX);
-> +
-> +int hp_populate_epsc_evidence(void)
-> +{
-> +	return device_create_bin_file(bioscfg_drv.class_dev, &epsc_evidence_attr);
-> +}
+>   enum resctrl_scope {
+>          RESCTRL_L2_CACHE = 2,
+>          RESCTRL_L3_CACHE = 3,
+> @@ -334,6 +338,7 @@ enum resctrl_scope {
+>    * enum resctrl_ctrl_type - The control type
+>    * @RESCTRL_CTRL_BITMAP:       The control is a bitmap in hex.
+>    * @RESCTRL_CTRL_SCALAR:       The control is a decimal number.
+> + * @RESCTRL_CTRL_BOOLEAN:      The control is a boolean.
+>    *
+>    * Used in struct resctrl_ctrl to identify the member struct that contains the
+>    * properties of the control.
+> @@ -345,6 +350,7 @@ enum resctrl_scope {
+>   enum resctrl_ctrl_type {
+>          RESCTRL_CTRL_BITMAP,
+>          RESCTRL_CTRL_SCALAR,
+> +       RESCTRL_CTRL_BOOLEAN,
+>   };
+>   
+>   /**
+> @@ -400,6 +406,7 @@ enum resctrl_ctrl_name {
+>    * @bitmap:    Bitmap control properties. Used by cache allocation.
+>    * @scalar:    Scalar control properties. Valid when @type == RESCTRL_CTRL_SCALAR.
+>    *             Used by memory bandwidth allocation.
+> + * @boolean:   Boolean control properties. Valid when @type == RESCTRL_CTRL_BOOLEAN.
+>    */
+>   struct resctrl_ctrl {
+>          struct list_head        entry;
+> @@ -410,6 +417,7 @@ struct resctrl_ctrl {
+>          union {
+>                  struct resctrl_ctrl_bitmap      bitmap;
+>                  struct resctrl_ctrl_scalar      scalar;
+> +               struct resctrl_ctrl_boolean     boolean;
+>          };
+>   };
 > 
 
--- 
- i.
+Adding this boolean type is good for hardlimit to be defined as a 
+resource control. I will add this boolean type in next hardlimit series.
 
+[SNIP]
+
+Thanks.
+
+-Fenghua
