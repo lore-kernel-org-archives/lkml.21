@@ -1,97 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800002;
-	b=u0/du/l82RwfHIJJ2e7jW+xZaRdNRQeBbdAWYj8qNnd+5HqH53DSJvhu2waplVlbqwAQ
-	 iYGb4AjmhNttvglTS022dI5fAnJ+m3cKo22xaQk4bcnQ2nW8C1HkCWmm5ksMWQExhYkh6
-	 CDetHE+qy6mo5jyxhhhfNHZW1dP2TQD6xC8Tzd3S40P1Z7trZZI7Cj9BdaPQ+Xt2A8XWN
-	 Jl8awxw89wcGPSBOY1JRGHXroOPpIJf6AwEBWRK0BZtWFHImljcfJN+UW2V7vnB411EJW
-	 VGO2NoPpIMk4xWWjOpnutMdUY4+ZtDoDzyXiQaOfc7gQKwodzfQDabzjDdDWjFMuOgg==
+	t=1796800032;
+	b=naDhBSSbEWrPNZmltI8Ffnt8V7EIMBb9MEzQzD6J+Nw06CgHbiG9N9t3fpNeBoCNDioY
+	 rN4slnWpQLCqZ12SKOBApix5fYmkUZJZHmuY3zGxeFvcUF4QHR9oRcCvHK3Y8ScOSAFgb
+	 2f2BN1DF/t3L9vbl4wgX29FVXrfMOj8a/jbVbpguqAtol9iX9CRXuw10tun3XiZz9jqMw
+	 iiTRP7A82fLICFDBeK4eCdiyDd3GAyNAevFOrAS3GNnw7pXTZNYDdNjJbuxetL33+fJ66
+	 ZKmYzilsADZvTjl5KmnjvZutqiJx6wEFlbohaKmDkukCbGn9FrP7tVJiDrpunK1vO7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SyBa9CISIQ3zKbmuIZ0HBM9yHKRwx5X1tIngxQTZC/I=;
-	b=N8Ajt6siHwPr74kZD4hhT1cP8RoDVUTnx/8fiGMEsb5MwfVm0m+dtIFhdGyhNg3H9WqA
-	 BmHOF7ycVqbLI4vW++qRZ2HRsHWgygvrbQe509Ph/dzaSwwPMen0Ji8iKzJO/FQtPB0hB
-	 Kji9olKSl+FDTGAgnwEAanVsKxfPzsphbUvkgieesKSYRw3EA+l5w5JFUbSieDSsooXRk
-	 3alYTJx168HPmsEGKturaEDc5aGwV15gmkJtxmXR97xlc0Qvxq2eyp3gYWDapx9OqQVp7
-	 7quSpAW3Rs+BTgDGyQUainqRSSpR9gB+i/MECs2F2KzkxoPA3BBGK0vMJ+2aBMaM7Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800032;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-MTK;
+	bh=zVWJZoL5L+Fnb/X4+SInigagjAdgxmhRUxHOnsj8yp4=;
+	b=W75GANJWz3Nqe7wqKLF+awdxZr6xOOHbcFfc9dnlpvFbBRyRaJJEApbLcGpyVZyvwbY9
+	 eNKRSwuid2PPi1+EIbjAnHD69cp1V5MXGNZNNIWPbzOee6vB9cVlIKTgKW2k2jnb6RuhV
+	 Hn3fe5eLjer03eKpzBXsRf5HKSVpRupSzxG3FIHAuGF8JNCa4JAemml2ViXSCwsiOcIuF
+	 meRXcNt1NwOX213sPmeKKdbd1FYT1ZOkogYbtmhaBkEenfxaPTfYlWZUBgDewiJNw+8MF
+	 lMrQqySesXpcGblT3CxaXtd2QA1rQhb2rOTa8PClHauagzdd7u8PQWWwhaHdF3X8xYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IiGdqrrH;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=pnWchGRJ;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F747606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:06:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F747606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04C3606A31D;
+	Wed,  9 Dec 2026 07:07:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04C3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IiGdqrrH
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-49412eb1474so368216f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:06:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796800000; x=1797404800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SyBa9CISIQ3zKbmuIZ0HBM9yHKRwx5X1tIngxQTZC/I=;
-        b=IiGdqrrHrQ6ybKr/BS6uG1BvOPxlI03OripK2hoVdUSpMgEeNLj90LKupNdzcucNRd
-         xjTWYgYg2Q3N5wBLU+/Pckrtkx8BSwEnh9ZC3wZzTtNPckypzZxeYVR3h6fwn+KMW7Bm
-         lUomKfeU+BPgshwmwtmIxXgI+zdiB+POI/55PAyzlEX6MG8JmENtXuDrGANsxRRFix4F
-         XIyH1WjzBWzgc+SlhCVHSm7WlQnUHEd7i3b+5gH0R640jQ3UEA7mBlJxfdQWIHw/yhXm
-         imq2uBbyRye4kkellPrSBFll2gaz1rOne5SK2c1Yg/0YTbREsXdjuFn51BbFB45cme+0
-         39MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796800000; x=1797404800;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SyBa9CISIQ3zKbmuIZ0HBM9yHKRwx5X1tIngxQTZC/I=;
-        b=hytPFIv3kI2aA7bv725GFSHjKQQ4yl2CBDRfCLw+LkHAt7qMOk9trpzKLOZwp+moKa
-         aisIh7hhjXmPzeoWyqz9+iCCzSYvYlsZLM64BDDCxl7+1BfyR6POG5Xix7Ye8leG4oY+
-         k5GLAK2r4ZXbprVYZ9hx4EMxoJcVX9fd1h2h3L43QDU/iktcr/znXKHAHiXmBgEJMm8I
-         LZwYME1juWrJc8ygB2Orpk+mgbEeIWPRpfacpZxBJFkl8aBo2FvVWqLLgBfrsUQVVEQB
-         p9N6BNRcGuTs5rWd4zjyW1HGIq1PPUTRv+uTb7vDBtXce6UUgEvXXkIk6V97WCFtSUdv
-         yGgQ==
-X-Forwarded-Encrypted: i=1; AL+hErFAe2W8h/hsS2rQRcVIlgZvGZiLwxK3bW0PYAr/cRwjpinC3HhkjmB0fv77keB0FIPR+4HQmb+7+lYTepA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwj7wGmiLMPT2W+Xbw/Sf1pp+3yPl5W5+FJ/uzZArhou/3VPfz
-	GIDz297PLecplD3g3Jme7JGMx9GrzRmiefUvdgx8bq8to7zGPhvL8cCi
-X-Gm-Gg: AZFdTZe5enV1B2sTWMsWzF3cL9NGT68BuDW68iSm0gjL9+vLS6tv7RjrLr+7A1mQqzb
-	DbN5jsTDmW3446dAjjzDKGm4IouB1bl8HP300g63yiXqfvxXUMaS9izLDBBCu7bbur0xcfDWMKX
-	v2ndG5nnyYwXQaSIsL3ngMz3KmW2rCTHszaLvO9ZwR8Ov/pmuMvpeAVILbhNfjRn0TiFk+CfOyy
-	Db4szkvMgovZ43VbyrRwp+JoVgP1Rycug6EGn/tFajlITy0+5LO7sOb/LgTA6ywm//cvshhYeCZ
-	mpg1ut/CNUxJO7msyIq5cICRjTcvUKRIBpi4xqIy/DGdc93dhq/73aFu2VE0KZpSL1gUbJri4A1
-	xGSJ10oZWN3bbi1Wj150SqBICsV1MfHGViLXg2YfuX6oKsGWtUS3OXAeOBgkCoy+daz1BdxDBQO
-	/GWiGWYv7rZ8EKXkAT3833BmKNHBO97ZTFqB9tGhgOztYe6p9i92G8fmrdn4t1pwH1xMm3Qy+QU
-	/g+ZDpEaQ6kojAGJ2UCVnWmky43tIQRtKgouRyLMgeaj/OTYvq0xI7/bBJdtHYbhRWJT8kJ2QY9
-	cyzEXt/1dXG1wZ3O3U8/fIdMZ5eCuac=
-X-Received: by 2002:a05:6000:29c9:b0:4a8:12d3:c0b2 with SMTP id ffacd0b85a97d-4e04c0211b7mr1863118f8f.23.1796800000220;
-        Tue, 08 Dec 2026 23:06:40 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02885a604sm4340179f8f.24.2026.12.08.23.06.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:06:38 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/fixed: use fls64() in drm_fixp_msbset()
-Date: Wed,  9 Dec 2026 08:06:32 +0100
-Message-ID: <20261209070632.454865-1-oaroraetimis@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117-fixp-msbset-v1-1-60526519ae2d@gmail.com>
-References: <20261117-fixp-msbset-v1-1-60526519ae2d@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=pnWchGRJ
+X-UUID: 1ccb6752f39f11f1a7aecdb2598be72c-20261209
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=zVWJZoL5L+Fnb/X4+SInigagjAdgxmhRUxHOnsj8yp4=;
+	b=pnWchGRJwYHNGLouasGvVDrPC7xxIhADvQm48A9dAiY6tYL44H0GIV+Dblrkadt6EJs/WtQi8zz0xnzKkIbvKoB0Cb47Tk5tNYQfnsn9L2oDHUmlhPd8xwpcnmyQucHJeZfSG3I7RTsbMrijfCtQn8RCizoGnyXpyhyJfhbMIQA=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:89e21875-2511-4d67-a0f3-eece809cb7a5,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:e8f72b64-7e64-4e67-a26d-1a92a2376b47,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|836|865|888|898,TC:-5,Content:
+	0|15|50|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 1ccb6752f39f11f1a7aecdb2598be72c-20261209
+Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw02.mediatek.com
+	(envelope-from <peter.wang@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1626462552; Wed, 09 Dec 2026 15:06:53 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 15:06:52 +0800
+Received: from [10.233.130.16] (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Wed, 9 Dec 2026 15:06:52 +0800
+Message-ID: <fe4b40657fe905322302c2990e32434ad898bd73.camel@mediatek.com>
+Subject: Re: [PATCH v3 1/2] scsi: ufs: core: Factor out TX EQTR FOM
+ measurement helper
+From: Peter Wang <peter.wang@mediatek.com>
+To: Po-Wen Kao <powenkao@google.com>, <linux-scsi@vger.kernel.org>
+CC: Konstantin Vyshetsky <vkon@google.com>, Randall Huang
+	<huangrandall@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, "Bart Van
+ Assche" <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Bean Huo
+	<beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>, "James E.J.
+ Bottomley" <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+	<mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, Kees Cook
+	<kees+treewide@kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Wed, 9 Dec 2026 15:06:52 +0800
+In-Reply-To: <20261209062318.3749399-2-powenkao@google.com>
+References: <20261209062318.3749399-1-powenkao@google.com>
+	 <20261209062318.3749399-2-powenkao@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1.1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,10 +91,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MTK: N
 
-A gentle ping on this one, sent three weeks ago. It still applies to
-drm-misc-next. Anything blocking it, or does it just need more time?
+On Wed, 2026-12-09 at 14:22 +0800, Po-Wen Kao wrote:
+> From: Brian Kao <powenkao@google.com>
+>=20
+> Move TX EQTR steps 3-5 (applying settings, triggering UIC TX EQTR,
+> and
+> reading RX_FOM) out of the nested loop in __ufshcd_tx_eqtr() into a
+> dedicated ufshcd_measure_tx_eqtr_fom() helper.
+>=20
+> This keeps __ufshcd_tx_eqtr() concise and prepares for repeating the
+> per-setting measurement sequence in a subsequent patch. No functional
+> change.
+>=20
+> Signed-off-by: Brian Kao <powenkao@google.com>
+> ---
 
-Thanks,
-Oarora Etimis
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
