@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827115;
-	b=2F3h3a2PGwig9LT+tPKNJ5yWyEobQWqAMG3/hADxo10ZezL1Ez77jJmmvLVYzEYPAAmi
-	 Iu6cFLtotShosPTNCLjJzJlVlxhmGEfaG8oJ+8lO79S4fHJu+dH7NiHWcpcciEd/mUZE7
-	 tK9+64OSEPIDura4K+ixX+1nFNbKYy3RD3SeVie02Gg8S8IukV07GO7ZMuAy7Tl2wliDk
-	 qdwVmloYyuikp2fW0etZ3dYi/l/oWd3hc1C9KjytaV7Qp1Ztos5NLYKcN8/6tVM2t0dUm
-	 KXMlMKnyUatwhFbqKvbmv6R+OeVYLf7I/xlW2nNdBmcKubx5ZNAOMXQ7auSNGN4MQUQ==
+	t=1796827122;
+	b=Q05KG9IWVk1hDbCVqJ0ZDoUQgzH5jCrqjrdIqypRCtr33MmSa4TWLoo5Na5uNaFD0AtE
+	 fPfqRXNPHHSBuQvIDNC4ZgcQU3t8touk02lVwykZOKXithpx2GKjzvYihPtR5tUvml9Yu
+	 jXKXrRilUXmkz11n8r5liDEiHFwN0QhIMzLp4Ax60UmkXaZjUuTR9/knzs1kgUMIlUSHp
+	 IqEBttU9NuDtIG61Ntn9w6AQvPHMuHZbBW0bZJ66rs4rUehziAIxM8+wQqkA7bvubIvjY
+	 54hYAtmQBKDlTePw1QS640BnjLOLbbq9Zv2EC/MgsCMAGgrG4BrntEdN0oBmh0wrgmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827115;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type;
-	bh=K5a1lsTbhsBcYUrlutcs91D21zXEqW5ZpmtxTcR+NEg=;
-	b=HfyhkVauunvDQ7rPYQ5/D493EUman/3dRkcEXO6Dm5nhqOFrmZuzaAHe8t5ZTmpA3vlj
-	 hBpHORU2DJWL7u6UbMed/4/9gTKzo16oIwV8znhL759s44AmX5572O2uwiLrrEyIVzIEA
-	 +1HvPkvGa5p8rGMzL7oT9vXK8040bBxEM1m6HzkKpGTsmNxX6idYvsrI23I15PEurjRbw
-	 zrDUJ7oDH1c5turUZsDP1M4ImkeVWT5hrVT1v08iMrDdEhRzyRxZKCMkyeyCF4Xpm7aen
-	 ZwDIyBagAsv4ciFIpYcrHBGjPBRhgzM4H7LZt6cKFbE/FLni9qUl6ta/eso92K5W+6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827122;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
+	b=GSCeZ8e4lqFphgCw5BAOqBWcIv9nL6Mmy+fZZNkgVZCRAzWt8rccP5qtDiuayNSPxeyx
+	 jkqvB0dLX+sL6eIuTgYRvbyeQRc1jSDvDag3ypmCsoOcTeCOwAb50lYYAac9VG56fgWQ3
+	 w0sBVZ66Dwqb5TxqGRkhAbXcuOqoP+nMl1Ks+mn0eko0rg6/oeFLaNFceu2NvGVNlNpD3
+	 MyLp7NdhAyuLh3i/IL/gI0ZRe9hoty8I6ff4FbESMI16UeBai0gcPfO1EWuFnduhrOnjY
+	 3PRY8V5baYDbFFslB5TsztMyW/kUd7KTOHH99hhanAdnJewLwhLVmhSU/PmXsi7ud6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sntech.de;
-	spf=pass smtp.mailfrom=sntech.de;
-	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=iYH7aHkW;
-	arc=none smtp.remote-ip=185.11.138.130
-Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7998A606A31D;
-	Wed,  9 Dec 2026 14:38:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7998A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C0E606A31D;
+	Wed,  9 Dec 2026 14:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=iYH7aHkW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=K5a1lsTbhsBcYUrlutcs91D21zXEqW5ZpmtxTcR+NEg=; b=iYH7aHkWpySgblw99ARmDez1HI
-	y5CZ104jGC6SzTNMEW9qfGmNzkAghYzvD3Po/DVqbwypleJ6W+FoQHQiVCP/nn3G6lhBov4SBvYrx
-	VdpmdXWfOSlL7Sxzsd9F0ttvjgrHKzkAgxl2uQQ8IiTmegjs7vF1j49bIFnQ9QVC35uuwmRa6DAmT
-	SnzHo5kCeRaUd5mKRygcmcaFXe1eGionLZnSTZTo4Ke0q4WpUn5fz+YVcCS8VoenzAJlxpiPXzGhV
-	x7O75e53+e18I+yhuqv35Ex3GDFndApRpVAKFbrHNgV3XMx55NMkpcujyzhSotIANp5Tt2fVXFN2j
-	TfZMq83A==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Jaroslav Kysela <perex@perex.cz>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Sugar Zhang <sugar.zhang@rock-chips.com>, Takashi Iwai <tiwai@suse.com>,
- Markus Elfring <Markus.Elfring@web.de>
-Cc: sashiko-reviews@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
- kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
- Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
- Michal Simek <michal.simek@amd.com>
-Subject:
- Re: [PATCH v3] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
- rockchip_pdm_probe()
-Date: Wed, 09 Dec 2026 15:38:23 +0100
-Message-ID: <ub90ZbzySlSSnoEV56hZsQ@sntech.de>
-In-Reply-To: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
-References: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=WfmnGGVQ
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 458211A19E8;
+	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 16410601DE;
+	Wed,  9 Dec 2026 14:38:40 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A1DE011ED190D;
+	Wed, 09 Dec 2026 15:38:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796827118; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=ScYLFO9D6rib3KH5IT+G9PhO0no98z/Xlw3WOr2V1rs=;
+	b=WfmnGGVQy5VjDH2XTvY39cLFRHp4YpwJeNTrqRhNF6MlxPaJFU8YUv6C+bsURgZU75OG/V
+	9tzuRXfgqAyeG6UpRirJOC6jqLDTD6yppbiGGzEV0Ys/3ze2OWoyIwaeCEHSjbCbuGDuHm
+	HMoq9NHqHh51/H3rKp6ZAlUE/iHTNbp3cMSFhtzu0QdB8HE/j+NRkMqYEaNpYfTIqP7T+U
+	3LFsdKihZK6x77GKVBIpSTWfHaByzWTFFBCa6Enn/jCAPjFbg3sILTplBN7S8c66S0f+0w
+	dVGUGIAme6vWjMl4jeGQ9TsQoppJC3vkBSuoOskD67hkT3bpH+lr1unTuyAuOQ==
+Message-ID: <b8b7363f-31de-459b-9afb-8d0055996709@bootlin.com>
+Date: Wed, 9 Dec 2026 15:38:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,25 +62,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] selftests: drv-net: pause: ensure the link partner
+ sees the link when probed
+To: Andrew Lunn <andrew@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Bobby Eshleman <bobbyeshleman@meta.com>, Stanislav Fomichev
+ <sdf@fomichev.me>, Breno Leitao <leitao@debian.org>, matttbe@kernel.org
+Cc: thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+References: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261128101725.17398-1-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Am Mittwoch, 9. Dezember 2026, 12:23:30 Mitteleurop=C3=A4ische Normalzeit s=
-chrieb Markus Elfring:
-> From: Markus Elfring <elfring@users.sourceforge.net>
-> Date: Wed, 9 Dec 2026 12:10:31 +0100
->=20
-> Use a devm_clk_get_enabled() call once more instead of keeping duplicate
-> source code.
->=20
-> Delete a clk_disable_unprepare() call on an error handling path
-> and in the implementation of the function =E2=80=9Crockchip_pdm_remove=E2=
-=80=9D.
->=20
-> The source code was transformed by using the Coccinelle software.
->=20
-> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
+Hi,
 
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+On 11/28/26 11:17, Maxime Chevallier (Netdev Foundation) wrote:
+> When probing for the kselftest remote in the Pause test, we try to
+> detect if it is directly connected to the DUT, or if it's reached
+> through switches.
+> 
+> For that, we trigger a renegotiation on the DUT, and check if the link
+> flaps on the remote end. The current implementation may hit a race
+> condition if the link flap happens so fast that we don't see it when
+> checking on the remote.
+> 
+> Let's rework the logic by measuring the number of link state changes on
+> the remote, then triggering the renegotiation, then re-checking on the
+> remote if the link change counter has changed, or changes within the
+> timeout window.
+> 
+> While at it, do a small refactor to store the "get the link change
+> counter" command into at dedicated variable that we re-use afterwards.
+> 
+> This has been found while running the stmmac kernel selftest suite
+> between an imx8mp + ksz9131 PHY and a Intel i350-T4 card, the
+> renegotiation happened too fast to reliably see it on the intel card
+> side.
+> 
+> Fixes: 8f897f26ef34 ("selftests: drv-net: pause: Validate the pause autonegotiation with a partner")
+> Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
 
+It seems to me that this V2 doesn't trigger the problem that
+v1 did. Looking at the runner logs, the various runners that fail
+the pause tests do so because the driver doesn't behave according
+to our expectations:
+
+ice, i40e and apparently mlx5 have the same kind of issues I've
+seen with igb and ixgbe, they report the negotiated pause params
+instead of the configured ones, and they don't report supporting
+Asym while they actually do.
+
+I haven't looked more deeply into the other failures though, but
+they pre-date this patch.
+
+To me it seems this V2 is fine, but let me know if there's any
+more improvements I can do. In the meantime, I've setup the
+fiber runner as Andrew suggested, I'll add it in the remote when
+this patch lands,
+
+Thanks,
+
+Maxime
 
