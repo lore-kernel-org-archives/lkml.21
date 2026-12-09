@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789685;
-	b=hwrkBWvNXjRlvXFuOM67bIca5dtf5XPCmuONUd6Ryul/c23kXeH3tqGPZIo/Qtbj81Np
-	 7utkU+2Hl5Bs4ntK40BVflm0R6VuW8UB9boU24TXmhljIoJb17XIUDzXyqUadktiOG4s0
-	 drQdGw5bWUq/JxTF331APDJvQXkhVY9PBq/zRLli2qzJHmyRh5/vtxvi8NmAMu9jrioko
-	 ppPqEYOOl9hbK8T+eaQ6hnLz2bh4z/aAclGyTKYYTmcdE7Dpl8IhY8bn5B+sz4dHBTDjC
-	 PcXRi67BUtABIuM4WONZdQI7IjzhTnqUrB5YQXchpTxbR0krc+oigcOeWCOBCRhIH+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789685;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796789890;
+	b=3VJQBBGrTXktt8YwL9VYUPTXURJ8ZVVA1WFF2X4Vu4ZPb6SYClOslbPqEFqjCLfOROuP
+	 N98Svi77URjzzV+Hs4/d1EIGDOe9di+VXj9wS/krLt8h79mLhCfHc64lKnZJKMYCbz8Ni
+	 3/LeuJSd2HwqBxaxuNp2ECv+Tqlvuoa2U3U7lGBvCl4cjldxsrMDCARvto9kTjPxfB8I4
+	 0XZjUevcFg2pafsftCiToECTbrtFdU8g1jC2HhrvgwDYYxD/snYd0OmoebK6pkJqK+Ltb
+	 OyrVgwedazG0MHaMEJRIowPVkoqLoUzHeWlz7DCti49Zfgg9WjKdNj5Y6BHSiqc2lVQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789890;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
-	b=yh5YAI6KTCpb+vEbmMna+G6g1pp2aLyPT3IiozCA9P5Zv49gdXuidBpDMI3U08so14sL
-	 oZkwaBM7eak/vrquZKFFqp4OwNtIKJ06VPaMkkpNMcD/SrxOlJXGCjpDVO3YN0W8+iAR3
-	 l2qfvZkxXGh/q2DMqL29+yEuFC+mFoX0y6SC4Rn9ymyahdEGztUA3rtz7Mt7Mr8xyd2bK
-	 cIiaX7iqaHBKnrDZ4lW/SV3puwr5XR6wAzQaVQhyFzkxMtDSh64y0rY0k2Ck75xjIaFU/
-	 0gtbCC5v2U+H8PxApQF7YbRngs+RRQoUQLT0sGYVVmvu0WFBkekVjKg7GCVO8Gq8Z1w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=dKVSxp+K;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+	b=YcA92UH+fUakbZP6c24pcLjxDqaCJobufdXsnkeTkyAHCCzWRbqmripyhwwpR1qnFJPV
+	 rNPf681izwcnbPRk4LPDLMj/MoNs5Kz6duRmd3xrYLaTgLc9Ounajo6Qc7ksNZg9SZm0a
+	 Woas0aco2GPTVQYrToqncxgXyBR0eNWSIrbzcOMonmg7zonHDEKG61G+eNWUA9HFXR+PQ
+	 mOsXU1N/SAfweyzaeMe5MDGzu++3+cQMLI1/lRLiccusoZBZ77Z5/28ZCcDhNcKBBtzCk
+	 +LdRIfv9XFjnlUnkNGRJyPhVSS56sdHHXI7A+8+XHcVXFE/fC1MfvBjT41H6ICFQ6xA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNYmaSqC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09912606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:14:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09912606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87895606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:18:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87895606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=dKVSxp+K
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso262103a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:14:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cNYmaSqC
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67be9601f31so410190d50.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:18:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796789888; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sWE0anO3mIiWKuOTmUcJcU5jTfxzjmuHC1/pfBjweaOAeMR2eTGbjiZIx00zWYnXNF
+         yMFn8MIrbmaC+AkZvcC1LC28s2/ckoOeDpD22uI4pEVMczXVSHH6PVEB/nSOfN8F0r2V
+         0qToBrGedoq6qRcl2xZzS98ayuJJzAjWdprKUFTiWVbZNx/SPxNvkXm7iXBxJOb2SVLx
+         Z5xFFCivCoK1xzuSOkVVkUt1BhEy6tEB0k8J3Arcfpfy9Jlw8NDVIzO9YLQ/H/tAFryv
+         JORDEnRSPrLxtawAC5T5R1qDkN4Hsmp6ObrSpIq64qIW+Z01MO7kaEGTEpvnZ2iTb52E
+         cDkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+        fh=42tzdTpyhxqope27dhWFwat3aqacLLFPGP3X1aSumLw=;
+        b=P7B9bgFm73XWg0xYPJJxnoHJUAtLPxtuDdNeafHufRpFkWBudqL+SUXU3hbgpoDjPT
+         gsoWEH+UJgO2E3UB7d2qV8ZRAJ5zrULKsQ3Buji2s2I0nLK2gnonk7hTmLzoTPqUgT5b
+         hIZdb2bR0juMMP1wzErua4iRp12brWF+lSUFgTD+/iCJRnxBpf7Notzq35mB+PphBWky
+         7XLh4gEDvxaUq9DEH0tbD5qC1HoxPwf5TGudMMb5q8zkR90963dZqd5e5LnGzZ3UGBkU
+         vslUwjxzBgd3DpaMUYfUxLfWJIT9EbBsf4kT3Q5Rrhz17EWjBS8GtGfLyl4ZEORhY5qI
+         va+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1796789684; x=1797394484; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796789888; x=1797394688; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
-        b=dKVSxp+KxNQGnHvZL62i7JZySLhBzc8xT0BSeXf+0Y+SSgaPrqs3y3mzc7WzSziAZP
-         UO2dbpEjZSEswHtQFwPtqQ+K26SD7BQssa4tmr303AuWb05aCIeb3MT7m33YUtE/2CW8
-         wfEvHiHrlyKj2JQ9j/OH/OsyEEJBmvVnd5z/G27YrquSEnEMYu1p+sU80BV0k/Y73u47
-         ELDQ3FINRVygF93uFyRWVH/g60X5oIl6soFXyjNlmzx204rlmqVpT/g6zKFA4iqshtO/
-         C4FHr6T9InvNjirIHRXIYUQ+JlPigLAkixBfC8768XlLbxtoniBkmrsBpRXFuggLrFTx
-         pcUw==
+        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+        b=cNYmaSqC+0rzn/ZGTDULSfDZmHzBtvcGYJuswhtvbH/MMKHLV4q9Z1UCSH/S7ur06y
+         kLJtBwP5FC2MGtO+XFQFhnOySkZD8V8yb0LyTm6CqT0UnimfJL+gL/cETqByjb5Qeg+b
+         42JAEkUrnXql7p8w5eJ+dpTRxrbcJVguYiksJ86IYYxoW0VoQLLmphqfQQwq9o/bjyar
+         18l0d1IAwwuGRXffyKDjx+MMvmy0AjxnZuR99LdBGJSuQsdq3nGz+hFtziwpY7PqA5bm
+         gEpl6RWJjwBIe9a6hwR0aZsqEiwSVuFdvmTptWeBHJlp/DmIh6+fff0YU7WnZB8lnfB7
+         hjCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796789684; x=1797394484;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796789888; x=1797394688;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CUHMWalWg+z3LFlRMgMNDFIRFZpuWM0LY0cK4oQmgHQ=;
-        b=tE3yzAT3tq37T3NH0mYJFOXRjy/GLvS7ye2syRtShtVfG5rf/xiMcK6X9hJ61/S/4W
-         HW49dejBWxvFctm2K3ccEyZ6zj1sq9GDzcPh0iJ4WjNW+llb3EcB+vB3L1B03pJx77Xw
-         ZyxI5cWyxfOhg+heJrCxlMaEe3E+34XrZmDu/gny3x2+R4nWc8CUsW5VHh3prFAImFmG
-         XOkfinZkNFqrgKXy3gnwAqu3pc3Tz+ris90ATJ8K95SNF/RVKA3fqd8i647wNw839/Za
-         UGB4LAGaAEba7GmsmjRkdaehT/TwtTyuwwsvZ8M6dn7MHucPgbsI+K4r8pSVhgIIZSyl
-         Vs0g==
-X-Forwarded-Encrypted: i=1; AL+hErH80Cyzv6/KVPiRh+QjUdSQawxhUV/MqzThVpNgjPVAg3aikyphBg5fSUZKXZfUji/hoBkSjqAJcJsY1xQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcOnMI+sxGJSq64tgm6OYEWNXU8arizuTGXwyTXTZM/qBfNNWs
-	pDijdv0h0Oyq4vEgEr01Ymc+H292qKKIaLhrgrfbY9U66XWK7DWceGFcF1+iwQHB0ME=
-X-Gm-Gg: AZFdTZcU2NfKGAWFEvQp3gG2Hqsiosdqqp+AST+vZ1+Z/Gio8V8sLC1xP0LGDLq2LuZ
-	ZCVr6FF+tkSv4H66ZcaH/o9LWFWFKnKgsN9KsYSurvBF3/3BKRbRdkCdngqDhWhsFUBGFtU6F9W
-	Tl3Srpvw6w7A7qexQ67tYXW6vEjeMglorn3cTMzh1LQw+BdkL9V3csf3qCnK0d3OOVHMDRvrXsv
-	JkwOk+eMUFG5NNxaAbeqzWAr7KpPILtO42O6XSt1sezeLAt408aY8F8re9hJD52DrYp54fsKBMX
-	8ho/gcFkY8CV/A7GBL27RCEF3OJUuGZhpEyaykER/RXBUcaSp69Qztr+DIGVO48GEIfOeSq170X
-	lf1tJYdZ7aM7oVwi56khgPH40eH7vRHlBlQfKFuufzYyJDi5osWPFzaB5T2+pfZGu8YJ3a+4bHi
-	pW3PA3BI5wqvCIkLGzjuz75pETkpa4tcgfWudbb3pGhHZmBve9u7L0lBuMWjX++sE72TvXzX90W
-	WNV0uZco4Nw+S/gZ5B7TgVycbkiealfPliXrBEsObdwaoZP574hdcmCGyXym2QvQEV0hqp4OA3s
-	RsudU10FSTzlyLQOYkpa5+NI+V4LslFcgodNoNs+ISCs
-X-Received: by 2002:a17:90b:3848:b0:3b3:a1fc:136e with SMTP id 98e67ed59e1d1-3b86f378f89mr1826906a91.58.1796789684278;
-        Tue, 08 Dec 2026 20:14:44 -0800 (PST)
-Received: from lliang-1876.localdomain ([136.226.240.166])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8848218c8sm147794a91.2.2026.12.08.20.14.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:14:43 -0800 (PST)
-Date: Wed, 9 Dec 2026 12:14:38 +0800
-From: Leo Liang <leo.liang@sifive.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] serial: 8250_dw: preserve BUSY-safe fractional
- divisor programming
-Message-ID: <axjVrjG9_njPxGfJ@lliang-1876.localdomain>
-References: <20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com>
+        bh=CghoPSbJ4YjrSzQy+9lj3x2/HDJDtpoEV1OkdQEnC6M=;
+        b=Xwers9S3c+A7txtR/diHBW8rZSynNW288ACX7JEBztL7IhOYGHAE2atJLJGUJBLO9X
+         932fnguAu557QOOwuVh+BeNkGX/Z7qzpzXDBMca2hv4tzgqxJrzhkkzCEMevW+uXXmXs
+         rhCswzwH9Zy8cOkJd1i+Im+xug7aMDHbBIiMkEYH58aolQYpglD4i9ycdwvMpVAvnvXX
+         TXTBZxBwcYAezDZb/HB47JwQ0qvMDIgCalrDUPuANWpYJv0k8ZAnNl4nKfQj57BW3QYa
+         4ggainqJ3I8bn5gZDUg5f1pY8I3SDXvrb9BHtr2FbgCD9niFqQ+D8rwwk2qiaVWawSFK
+         uO9g==
+X-Forwarded-Encrypted: i=1; AL+hErELi5qej46YBP1+6D+EYI77sDEeVwTaHeIr7Zv4E2eeqzWaoFqgE0GBLKJ4zMzKAGJh9jW/uzOfBnVBKqs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOHR6P8aPNOfKwAsLwHkRx3hdwBB1pUsmDTtjeoua47oJU3gjO
+	Tn8+aSUAE2mLDd5acRJVIFzxC9bsdsxnIitZ2txY0gNeHizYEEVheI/lc/HpmffwQaIt2jcik1B
+	gmUJfhpUEqcGK4HQfJJo5h8y8obY/m2o=
+X-Gm-Gg: AZFdTZfusGJ0zKYEXJ5GH+IbmqPQKIpjUzcYdwoI9o6p5ojK33+5JNc5G0+LPDFIFdy
+	FkRQs5cZoNC+m80AXMTQ7uQzi+hJsu8j/v9mrHm6WiYnpixEj3+jozMCHK1yj3A24odN82It2Fr
+	YFZQMzsgWgf++RiXWRCiDJNQs+gD/gGcdREn8ck54LbR6eIeIzO6dfIleTRKLN+WeGJcraFgVAm
+	YxjOkxV5n5zP7T/J9nbgXKV6/ZiGhAkRJyLcBOlZfJkz3Z/2lJgRDq6q+FV/D9nKiX8+t0VCg5i
+	OUznY8pmIup0+IBBFLtTLpuHAih3Za0o0kYaBBxvooLfofkIA+suW8eTEsDjBKcyRF/RneKnPVE
+	dp8M6hJgHXsCQif3yIkPUsXCBmwGiA1O5Y1QReA==
+X-Received: by 2002:a05:690e:4147:b0:67d:c50e:5686 with SMTP id
+ 956f58d0204a3-6802da5a50fmr416707d50.32.1796789888396; Tue, 08 Dec 2026
+ 20:18:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,66 +104,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com>
+References: <20261208024238.1413089-1-jmaxwell37@gmail.com> <5ea041e3-6dea-4ff2-ac73-224df9857661-hamza@kernel.org>
+In-Reply-To: <5ea041e3-6dea-4ff2-ac73-224df9857661-hamza@kernel.org>
+From: Jonathan Maxwell <jmaxwell37@gmail.com>
+Date: Wed, 9 Dec 2026 15:17:32 +1100
+X-Gm-Features: Aa3M54oK515GtZ9WufAzkfHg19cjoGT6zGetHlQO4baQUBWyQpwiE6gpn_4b67U
+Message-ID: <CAGHK07BwCW-kVkQ6yS=hyGZFwAXKPgudxoVsEXSHxsR+i2iOBA@mail.gmail.com>
+Subject: Re: [PATCH net-next v2] net: mana: Clamp the recorded RX queue in mana_select_queue()
+To: Hamza Mahfooz <hamza@kernel.org>
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com, 
+	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com, 
+	longli@microsoft.com, gargaditya@linux.microsoft.com, 
+	hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stephen@networkplumber.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Oct 27, 2026 at 11:10:57AM -0600, James Hilliard wrote:
-> dw8250_probe() installs a divisor setter that makes the UART idle and
-> checks DLAB before writing DLL and DLH. When dw8250_setup_port() detects
-> fractional-divisor support, it replaces that setter with the library's
-> callback. The replacement writes DLF and uses serial8250_do_set_divisor(),
-> bypassing the divisor setter's idle sequence and DLAB readback.
-> 
-> If the LCR update fails to set DLAB, the subsequent divisor writes can
-> reach TX and IER instead of DLL and DLH.
-> 
-> Expose the library's fractional-divisor calculation and DLF write as
-> shared helpers. Install the BUSY-safe setter after hardware discovery and
-> use the shared DLF helper to program the fractional field only after DLAB
-> has been confirmed, alongside DLL and DLH. Keep fractional-divisor
-> detection and calculator selection in the library, preserving the core
-> calculation for integer-only ports. Let the shared DLF setter check for
-> fractional-divisor support so callers can use it for either kind of port.
-> 
-> Fixes: a7b9ce39fbe4 ("serial: 8250_dw: Ensure BUSY is deasserted")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
-> Changes in v4:
-> - Leave fractional-divisor calculator selection in dwlib, removing the
->   platform driver's DLF capability check and getter assignment.
-> - Preserve dwlib's existing getter callback through a static wrapper
->   around the shared calculator, as requested by Andy.
-> - Link to v3: https://patch.msgid.link/20261026-submit-serial-8250-dw-divisor-v1-v3-1-7dbd194e1f38@gmail.com
-> 
-> Changes in v3:
-> - Move the fractional-divisor support check into the shared DLF setter,
->   allowing the BUSY-safe platform setter to call it directly, as requested
->   by Ilpo.
-> - Rebase onto current tty-next.
-> - Link to v2: https://lore.kernel.org/r/20261024-submit-serial-8250-dw-divisor-v1-v2-1-032ca5338359@gmail.com
-> 
-> Changes in v2:
-> - Share the fractional-divisor calculation and DLF write through exported
->   dwlib helpers, and use them in the platform driver as requested by Andy.
-> - Select the fractional calculator only when DLF is implemented, preserving
->   the existing core calculation for integer-only ports.
-> - Link to v1: https://lore.kernel.org/r/20261023-submit-serial-8250-dw-divisor-v1-v1-1-f452d4bb1b1f@gmail.com
-> 
-> Previously included in the DMA cancellation series v4:
-> https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
-> 
-> Changes in DMA cancellation v4:
-> - Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
->   discovery, writing DLF and DLL/DLH only after confirming DLAB.
-> - Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
-> ---
->  drivers/tty/serial/8250/8250_dw.c    |  5 ++++-
->  drivers/tty/serial/8250/8250_dwlib.c | 24 +++++++++++++++++++++---
->  drivers/tty/serial/8250/8250_dwlib.h |  2 ++
->  3 files changed, 27 insertions(+), 4 deletions(-)
+On Wed, Dec 9, 2026 at 2:12=E2=80=AFAM Hamza Mahfooz <hamza@kernel.org> wro=
+te:
+>
+> On Tue, Dec 08, 2026 at 01:42:38PM +1100, Jon Maxwell wrote:
+> > mana_select_queue() falls back to the RX queue recorded in the skb when
+> > the socket-cached TX queue is unusable:
+> >
+> >       txq =3D sk_tx_queue_get(skb->sk);
+> >
+> >       if (txq < 0 || skb->ooo_okay || txq >=3D ndev->real_num_tx_queues=
+) {
+> >               if (skb_rx_queue_recorded(skb))
+> >                       txq =3D skb_get_rx_queue(skb);
+> >               else
+> >                       txq =3D mana_get_tx_queue(ndev, skb, txq);
+> >       }
+> >
+> >       return txq;
+> >
+> > The bounds check only decides whether the socket-cached value has to be
+> > recomputed; it does not validate the value that is returned.  The
+> > recorded RX queue belongs to whichever device the skb was received on,
+> > so when a packet is forwarded from an interface with more queues than
+> > the MANA port has, an out of range index is returned and
+> > netdev_core_pick_tx() complains:
+> >
+> >   enPX selects TX queue 43, but real number of TX queues is 32
+> >   enPX selects TX queue 42, but real number of TX queues is 32
+> >   enPX selects TX queue 33, but real number of TX queues is 32
+> >
+> > netdev_cap_txqueue() then forces every one of those packets onto TX
+> > queue 0, so besides the log spam all affected flows collapse onto a
+> > single queue.
+> >
+> > This is easy to hit when traffic is forwarded out of a MANA port.
+> > Other devices may size their queues differently and end up with more
+> > TX queues than the MANA port has, so the index recorded on receive is
+> > out of range by the time it reaches the MANA transmit path.
+> >
+> > Wrap the queue into range, the same thing the generic path does in
+> > skb_tx_hash() and that mlx5e_txq_to_ch_ix() does for mlx5e.
+> >
+> > Clamp after the whole block rather than only in the recorded-queue arm,
+> > in case mana_get_tx_queue() returns a txq greater than num_txq.
+> >
+> > Fixes: ca9c54d2d6a5 ("net: mana: Add a driver for Microsoft Azure Netwo=
+rk Adapter (MANA)")
+> > Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
+>
+> This looks good to me, but it really should Cc: stable and target the net=
+ tree,
+> with that addressed:
+>
+> Reviewed-by: Hamza Mahfooz <hamza@kernel.org>
+>
 
-Tested with HiFive Premier P550 board.
+Thanks for the review I'll send v3 to the net tree and cc stable.
 
-Tested-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
+> > ---
+> > v2:
+> > - Make comment accurate for current kernel revision
+> > - Snapshot real_num_tx_queues into a local, so the bounds check
+> >   and the wrap can't see different values if ethtool changes the
+> >   queue count underneath us
+> > - Wrap after the whole block rather than in the recorded-queue
+> >   arm, so the mana_get_tx_queue() path is covered too
+> > ---
+> >  drivers/net/ethernet/microsoft/mana/mana_en.c | 13 +++++++++++--
+> >  1 file changed, 11 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/ne=
+t/ethernet/microsoft/mana/mana_en.c
+> > index 95bf153c3e1a..937a2d356a66 100644
+> > --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+> > @@ -684,20 +684,29 @@ static int mana_get_tx_queue(struct net_device *n=
+dev, struct sk_buff *skb,
+> >  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *=
+skb,
+> >                            struct net_device *sb_dev)
+> >  {
+> > +     int num_txq =3D READ_ONCE(ndev->real_num_tx_queues);
+> >       int txq;
+> >
+> > -     if (ndev->real_num_tx_queues =3D=3D 1)
+> > +     if (num_txq =3D=3D 1)
+> >               return 0;
+> >
+> >       txq =3D sk_tx_queue_get(skb->sk);
+> >
+> > -     if (txq < 0 || skb->ooo_okay || txq >=3D ndev->real_num_tx_queues=
+) {
+> > +     if (txq < 0 || skb->ooo_okay || txq >=3D num_txq) {
+> >               if (skb_rx_queue_recorded(skb))
+> >                       txq =3D skb_get_rx_queue(skb);
+> >               else
+> >                       txq =3D mana_get_tx_queue(ndev, skb, txq);
+> >       }
+> >
+> > +     /* The queue was recorded by another device, which may
+> > +      * have many more queues than this port, so wrap it
+> > +      * into range like skb_tx_hash() does. Also take ethtool
+> > +      * txq changes into account.
+> > +      */
+> > +     if (unlikely(txq >=3D num_txq))
+> > +             txq %=3D num_txq;
+> > +
+> >       return txq;
+> >  }
+> >
+> > --
+> > 2.56.1
