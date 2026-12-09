@@ -1,102 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809285;
-	b=aW0V63EyWP265SRYulQl2igbhhoZNit8AN2wdI5iqe3cAEw9tmnq7kgEhv5yPf9mghre
-	 f5Od015gAqCspWu4u/SfzX3LNmJJgbjSs2XYBZ8CPdZMp8qk290Gin7ZUhEEXI9RRE5Ic
-	 peI07W7ACpkpIF3sKuiCAhh9zyiJgMTcEVosDVjOJTk/TTGFwt6ybTtJP5gxOWbVy/SC0
-	 wCnJ98RNd/wNYSP0zaiahVh1UizVtB6FFuSAz+QNUIC3c9bniuvAkaKSgLCFweVylETKZ
-	 ofkPbQwLhJhs447wHm3fJTsZdFZUiQJJt8qCP7LSjtTgi8NK2AHIC/lhKUADHShmpFA==
+	t=1796809385;
+	b=ze+WWgJIHlQrEAvikVOQRkwo3YHDTzCgQGDlikTuZvMN08Y4Ny1TXzryjO85xpJFteq3
+	 O5CKb9uLd/HDDxRYNNPygCot+jPkVDYuwNms1fuuXO5eDW+9khMd1ToPFItledUSTT0hX
+	 Nu5QsgjF57VZlkbQ241IdaSAqwVQfCV13aWRhHZeyefE01EX4RHa6+QB92wDhrfcrtSbs
+	 b2ACrzoSxqVmNIgP2zbCa+j/M3hhi7Mdpf6Bcjy9JwLg17/eB1wxmSj75TeylwuKHNdYo
+	 xfesUz49S8t1bp9vkjoXPAuext9tE/0GbgRgweN9g24vW1iQKqwGm+ZXo/QvkU7qTBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809285;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=vL46mjS6e1NEK9Yq/3ylgTRLnHu9DrYtT5e/pE7612VzXxicvZIOIkUu1bcg7UW9Pv+z
-	 pRlh7uo4to2NTmFTjcgCZ1SrI93/Sg/IRVzBM9NWkkPmymTFFbr9PzrZWJsVQpn5oB7VM
-	 fpbLmY8PejonC55+xvSiN+SicpNYPdT0nuu+TzGv/IQkQZRg5eGkugA3j6teTO/Q1m3oa
-	 csGd6piscj0KyX43RBAAoPDi4IZj2taTmgHKpF3jXoHq9JlD1vIChtPCqPAhxALoqI0Vh
-	 vD528bu6yWuvS0OmkBPlmVi2pTFJrAl24pE8O7LOE0ZujY/03esumOm7GW4f7v7xeZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809385;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
+	b=SwBtMA0BY63q/F4jthGBtfgUZHuK7qxgbO81I2Xm9wcL6m/PICAFgEnAIy2bQ9NoLqBY
+	 O+3t+pSis/BIOlzNFHWKkEsHnCNaV6jxzBh24I1eeVmzzqUGYBphUQ69pwCXORfyDGZZQ
+	 TXnXhV/HRSpO1JzeRk4NUrnadS9VYksJ8EOzcOrNenWAnCTO6PNCtlQVEFT1DlMbDVgtZ
+	 q9RJ4L3RiRKsrhKDfkSSQOYC0gw5Ja8BGO6u2Cq3L7x/wmbp/p02GHXY6trZiP0bERNib
+	 wQOD7bdUAq8M7L8a/vGdtsl7g2pcmKGe2OkOagnoAk30P0xKNud25tc7O3pPyRPtyRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="GeVUclc/";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="GeVUclc/";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vNTThSLI;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D28C606A33B;
-	Wed,  9 Dec 2026 09:41:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D28C606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774DA606A32F;
+	Wed,  9 Dec 2026 09:43:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774DA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GeVUclc/;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GeVUclc/;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E146A226C9;
-	Wed,  9 Dec 2026 09:41:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796809282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=GeVUclc/evQV3xG38v2XFr/yRwtrpt7Hd7KUamxcoSqVyyb6Dv54IDlm1BcIEXEcLZPD1V
-	e/9GDY9E66RIKv38E2BFglbThiKPm3bnw7LvlbGOI1q9A7VZ6X7z77sANuF09vWHSpUMsM
-	xAuw22FKgiHK2FiAj8r9hjJckhr8drg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796809282;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=9JJmCpGd3fm5pjDdSuVg/1izeEsByz94vYn4aKZzasf5MJio64kjDVWW1GkseeV/YrX9+0
-	VDPtvL4TnFElxKAg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796809282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=GeVUclc/evQV3xG38v2XFr/yRwtrpt7Hd7KUamxcoSqVyyb6Dv54IDlm1BcIEXEcLZPD1V
-	e/9GDY9E66RIKv38E2BFglbThiKPm3bnw7LvlbGOI1q9A7VZ6X7z77sANuF09vWHSpUMsM
-	xAuw22FKgiHK2FiAj8r9hjJckhr8drg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796809282;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
-	b=9JJmCpGd3fm5pjDdSuVg/1izeEsByz94vYn4aKZzasf5MJio64kjDVWW1GkseeV/YrX9+0
-	VDPtvL4TnFElxKAg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6D457134C6;
-	Wed,  9 Dec 2026 09:41:21 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id q34yBkEiGWvmWgAAD6G6ig
-	(envelope-from <tzimmermann@suse.de>); Wed, 09 Dec 2026 09:41:21 +0000
-Message-ID: <09f87f93-ed1d-415b-a18f-6eb74e5db63c@suse.de>
-Date: Wed, 9 Dec 2026 10:41:20 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vNTThSLI
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796809380; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UEakQmvokAQK7D7tfn30ObvvruxFjlCVMk1EEUp2ZXo=;
+	b=vNTThSLIUJaj64YP+rKTW1YsY+h7PYh73zroGaKJlkhAlQS502uLJjsSHeYD/3/u47K+5QNvozIbborMx1xI3YdHifyydOPYT0YnBs3ophc7jZJidPZk0zWqHzeqC8jhuWQUYEUxemixM2qSE91tUMJarbRP+EJwenLcrrpqIrA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XGtMf9G_1796809376;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGtMf9G_1796809376 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 17:42:59 +0800
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+To: david@kernel.org,
+	hughd@google.com,
+	ziy@nvidia.com
+Cc: liam@infradead.org,
+	nico.pache@linux.dev,
+	ryan.roberts@arm.com,
+	dev.jain@arm.com,
+	baohua@kernel.org,
+	lance.yang@linux.dev,
+	usama.arif@linux.dev,
+	kas@kernel.org,
+	ljs@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	linux-mm@kvack.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mm: shmem: don't expose 'deny' and 'force' via the kernel command line
+Date: Wed,  9 Dec 2026 17:42:41 +0800
+Message-ID: <5cbfef77032c2c5e69ee7b4df68d209c8e4f26c3.1796808953.git.baolin.wang@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,102 +72,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] dt-bindings: display: simple-framebuffer: Document
- mono format
-To: Sebastian Raase <basti@sraa.de>
-Cc: Sebastian Raase <linux@sraa.de>, Hans de Goede <hansg@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-fbdev@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Helge Deller <deller@gmx.de>
-References: <cover.1793758480.git.linux@sraa.de>
- <258a1228601ab9b5dbb8f077dacf61121b641f15.1793758480.git.linux@sraa.de>
- <8a697d14-18c3-454c-979b-7042f16c66ba@suse.de>
- <20261116030028.32753ba3@ryzen>
-Content-Language: en-US
-From: Thomas Zimmermann <tzimmermann@suse.de>
-Autocrypt: addr=tzimmermann@suse.de; keydata=
- xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
- XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
- BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
- hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
- 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
- AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
- AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
- AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
- lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
- U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
- vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
- 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
- j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
- T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
- 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
- GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
- hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
- EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
- C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
- yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
- SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
- Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
- 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
-In-Reply-To: <20261116030028.32753ba3@ryzen>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TAGGED_RCPT(0.00)[dt];
-	RCPT_COUNT_TWELVE(0.00)[15];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.de];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[sraa.de,kernel.org,linux.intel.com,gmail.com,ffwll.ch,vger.kernel.org,lists.freedesktop.org,gmx.de];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.79
-X-Spam-Level: 
-X-Spam-Flag: NO
 
-Hi
+Based on the previous discussion with Lorenzo[1], the 'deny' and 'force'
+options are testing-only configurations and shouldn't be exposed via the
+shmem kernel command line. Instead, they can only be configured through
+the top-level 'shmem_enabled' interface now.
 
-Am 15.11.26 um 20:00 schrieb Sebastian Raase:
-[...]
-> If I send a v2 patch, should that be a follow-up of this email thread,
-> or a completely new thread?
+So drop these debug options from the shmem kernel command line and update
+the documentation to make this clear.
 
-What's the status here?  We're getting closer to the merge window. 
-Either we make the change now, or remove v1 from the fbdev tree.
+[1] https://lore.kernel.org/all/6e4aae7b-2c71-4109-945c-6481efde3636@linux.alibaba.com/
+Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+---
+Note that this patch was split from a previous patchset [1], and renames
+the parameter per Barry's suggestion.
 
-Another question is which bit order the new format has. DRM puts the 
-first pixel on the MSB, but fbdev occationally does otherwise.
+[1] https://lore.kernel.org/all/cover.1789701677.git.baolin.wang@linux.alibaba.com/
+---
+ Documentation/admin-guide/mm/transhuge.rst |  4 ++--
+ mm/shmem.c                                 | 12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-Best regards
-Thomas
-
-
+diff --git a/Documentation/admin-guide/mm/transhuge.rst b/Documentation/admin-guide/mm/transhuge.rst
+index b187d618452f..0a8265d1cb55 100644
+--- a/Documentation/admin-guide/mm/transhuge.rst
++++ b/Documentation/admin-guide/mm/transhuge.rst
+@@ -389,8 +389,8 @@ is not defined within a valid ``thp_anon``, its policy will default to
+ Similarly to ``transparent_hugepage``, you can control the hugepage
+ allocation policy for the internal shmem mount by using the kernel parameter
+ ``transparent_hugepage_shmem=<policy>``, where ``<policy>`` is one of the
+-seven valid policies for shmem (``always``, ``within_size``, ``advise``,
+-``never``, ``deny``, and ``force``).
++four valid policies for shmem (``always``, ``within_size``, ``advise``,
++``never``).
+ 
+ Similarly to ``transparent_hugepage_shmem``, you can control the default
+ hugepage allocation policy for the tmpfs mount by using the kernel parameter
+diff --git a/mm/shmem.c b/mm/shmem.c
+index b40ab9dd3671..a233b18ab38d 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -675,7 +675,7 @@ static unsigned int shmem_huge_global_enabled(struct inode *inode, pgoff_t index
+ 	}
+ }
+ 
+-static int shmem_parse_huge(const char *str)
++static int shmem_parse_huge(const char *str, bool allow_deny_force)
+ {
+ 	int huge;
+ 
+@@ -690,9 +690,9 @@ static int shmem_parse_huge(const char *str)
+ 		huge = SHMEM_HUGE_WITHIN_SIZE;
+ 	else if (!strcmp(str, "advise"))
+ 		huge = SHMEM_HUGE_ADVISE;
+-	else if (!strcmp(str, "deny"))
++	else if (!strcmp(str, "deny") && allow_deny_force)
+ 		huge = SHMEM_HUGE_DENY;
+-	else if (!strcmp(str, "force"))
++	else if (!strcmp(str, "force") && allow_deny_force)
+ 		huge = SHMEM_HUGE_FORCE;
+ 	else
+ 		return -EINVAL;
+@@ -5920,7 +5920,7 @@ static ssize_t shmem_enabled_store(struct kobject *kobj,
+ 	if (count && tmp[count - 1] == '\n')
+ 		tmp[count - 1] = '\0';
+ 
+-	huge = shmem_parse_huge(tmp);
++	huge = shmem_parse_huge(tmp, /*allow_deny_force=*/true);
+ 	if (huge == -EINVAL)
+ 		return huge;
+ 
+@@ -6047,7 +6047,7 @@ static int __init setup_transparent_hugepage_shmem(char *str)
+ {
+ 	int huge;
+ 
+-	huge = shmem_parse_huge(str);
++	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+ 	if (huge == -EINVAL) {
+ 		pr_warn("transparent_hugepage_shmem= cannot parse, ignored\n");
+ 		return huge;
+@@ -6062,7 +6062,7 @@ static int __init setup_transparent_hugepage_tmpfs(char *str)
+ {
+ 	int huge;
+ 
+-	huge = shmem_parse_huge(str);
++	huge = shmem_parse_huge(str, /*allow_deny_force=*/false);
+ 	if (huge < 0) {
+ 		pr_warn("transparent_hugepage_tmpfs= cannot parse, ignored\n");
+ 		return huge;
 -- 
---
-Thomas Zimmermann
-Graphics Driver Developer
-SUSE Software Solutions Germany GmbH
-Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
-GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
-
+2.47.3
 
