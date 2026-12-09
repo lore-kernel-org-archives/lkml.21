@@ -1,65 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.203.112.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850799;
-	b=BuurcW5ptF9lKpZib++F/q8Gf5ZzY/6qLDZfhsYvQu2MnnNII74DOUqgvIhoMW4k7SX5
-	 4uWrIkBMtq9Em4CFpVIOGnmSUF7PCrSDy63IqYTXfLpFQS5c18c707GbW3EMLw+03SxU2
-	 Tq0BAtbuvc2vISMEYmI3knaBqk07bOirtBA7ts1ZhMBZV7C13JIbt7IV+Lc2oxIPXCf2M
-	 fb04xaq64SkeY4iT7/YRY4bAGYdg7oAlQ9uBlpRVYhLnDVc/XJ2Q8QW9da3DAq9zYPsKk
-	 3/dCOTiMDrQdRP153LSWHM1UkW1cwuvio31NrHTDE1wt1ks6mbaZw6VEfVC3TL+Akbw==
+	t=1796850971;
+	b=sni+xFDW2WL+mbdjYzzogk5R+3sliLSVGkHzOdeow6roKVORQNHVWy7a7dfzyaT4XNim
+	 cCwKjaN4ca7IT1ln3xxnNrHpvqecddLZUCcoRJYmPrg7+tSvZSJCJeQX244soH2ESi5NY
+	 g0tsWHlnJ1lWKjuYPMPEfhsS8y6JCDTvGDQTUOc+RUh4NTSsC6ulgQDOpfgb8oo3Li2FH
+	 EVw6LjUFM/hkHMFLE0/HNntGypiD9oDafwG89p48DXMV0jBDW7Rezb8ffg5xRDn7vx/a0
+	 LTZsWr31HYZ0hxSeyA6agC1jc39vO0VQZUsX48p8kjAZk2KpWAU1cv8Nt7ObV2YhAVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850799;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=8INIRf6nhrEUuTK0Y/dFUYItmJuU3H6OvwfXSi9XCqY=;
-	b=5rRWs1i2P9/fhnKT6plrVf1OT2+pfExU2nXbn1RZevNkvO5RxcxbDeOMlE0hdN6jOHH0
-	 U+t/PXHqKnAaN5K1zn6ThgYVnLI21P66wCG75OgmcEbo9vxSqedQkf4ZBM5i80XX4Ea4R
-	 g66Uega3OaPA/Myqnjx+WxCruGxUAvS9heHvpHfT7tehTHkNM43AiH60CvXleEPco8mtn
-	 oD4IPNXhNu6bRyGbZDrfb/cixzm8z6GCaeadF7/EWu0qcl3BpS+pBCbsqboI68jC2HxGE
-	 GUj8xc1ZSPQR7EkMfoywPeA+HVsKULChzq/rFqKpVVEIKXMo3gn5UY/1ZaINmTNRmcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850971;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=tXnyWU/Li88RLL0V7Go7+vTBLxDwJfp+3gw538Lfo7M=;
+	b=A7MxcxDovFcMHJ7mFvzKEaq3IDFyFYdLWQonv3Dcl3CCtqIFW7k8AFvvzuo7HMJ6RBGr
+	 qlQUHgtnkKRl+aHdGXB+MzBYjpHeywOJVymG7H8I4KPXMdWoN0wgzc8ER3VcXedigpmqB
+	 y+L1XzwncR7XaJRtnBK13vXeIY6Of2BkO66OyDWHRITjhRUSwuI9T7x+yrUdasCI9x7Rt
+	 L6eZfgEdvZYyq8AqvsBy37QYuM/XlHOI6y7P2pH9AOh2XtNhNSQUB0iZK2pP8SiUlGVeL
+	 pEnKel9DOv5nk7Pb17Yzz9ogxvVCklgBlXQ5MJKijSRWPlJBFvihKBpxjz/BAwvbCNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=naghdbishi.com;
-	spf=pass smtp.mailfrom=naghdbishi.com;
-	dkim=pass header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=PlRVxJqa;
-	arc=none smtp.remote-ip=116.203.112.117
-Received: from box.abkenar.net (box.abkenar.net [116.203.112.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nn4D5Vrj;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE860606A323;
-	Wed,  9 Dec 2026 21:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE860606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=naghdbishi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naghdbishi.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C412606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C412606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=naghdbishi.com header.i=@naghdbishi.com header.a=rsa-sha256 header.s=mail header.b=PlRVxJqa
-Received: from authenticated-user (box.abkenar.net [116.203.112.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
-	(No client certificate requested)
-	by box.abkenar.net (Postfix) with ESMTPSA id 3C4AC3F52F;
-	Wed,  9 Dec 2026 22:13:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=naghdbishi.com;
-	s=mail; t=1796850790;
-	bh=DCt0k11vZsfgptM/clW2vgu3CzWBBhFvUaWn1DgZQNU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=PlRVxJqa6fPQkxvW0/3BCq9NRSeLrClQsXrefEm0GMlNwsKbZjG6vIvvgTQ96l6Zd
-	 OC2vJrt4eCaIeT8frNZtNfxgk55pcSLZnJ0rpFUi4UMDjwgZqlfRlmhC0smhSwK5Hw
-	 yXRuBVJvA1oTCRB6fjwdXYr5zG4ixbwb4g855aT+uJW28zuPWL9vfrAOFA9wpP4zzS
-	 MPydvUGcO5ASPUx+wHCVaJjy8K42ev8jQMO6OC+3R1fBDn0h74YdelQYKz69Yk+Rq6
-	 LwpBai821C3+ePiTH+kWxMwfRmFYj08PR4VO6jW46nSgguLP40F9Cqpd79MvYW7pQg
-	 EZ4N5n/Z44ktA==
-From: Hossein Naghdbishi <hossein@naghdbishi.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Alistair Francis <alistair@alistair23.me>,
-	=?UTF-8?q?Myl=C3=A8ne=20Josserand?= <mylene.josserand@bootlin.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hossein Naghdbishi <hossein@naghdbishi.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Input: cyttsp5 - enable regulators before registering cleanup
-Date: Wed,  9 Dec 2026 22:12:50 +0100
-Message-ID: <20261209211251.22607-1-hossein@naghdbishi.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nn4D5Vrj
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3874781f6easo215264eec.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:16:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796850970; x=1797455770; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tXnyWU/Li88RLL0V7Go7+vTBLxDwJfp+3gw538Lfo7M=;
+        b=Nn4D5VrjUgG3QmB6nkdDtKkTqYjICtVA5n8DSruyXHu3uVA6m2Dvl+b75xB7AM/4Np
+         qv7qpA7t2tdemIFzEw1RYSV03yXrbXfcU+AktOAzMSxUjTdOGXOGpdcbk5wCM+20ULTG
+         EnVdf29ueZGMpOK29waoXFKAvutoR/WY+uIE1BSG/rWA5Z2QcurLYtIarKFlKvEoH/5/
+         8wiIXD/AZ34tfzvOjYw1PYxfbPDXwoJ6tHY2Qo6qECXdw557bZPbjNBKB3sGqG0bCa8e
+         g91jvfWMK+L4pm3Gk6ObHKIwEIOkpS1uVCqqxEj1CxPe+iHj3La+yRpskQ0feFjiih7/
+         qUEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796850970; x=1797455770;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tXnyWU/Li88RLL0V7Go7+vTBLxDwJfp+3gw538Lfo7M=;
+        b=vr0qoBRGsABFvOTaFWol5iqiDBoVbbw741PwheFwo94XJiQ0m3Jae3lddWSx0H8uIm
+         vt8nTofCEhaDNCFJV6SIwO3QbNZL9mwZSjX5zylqYqCOLZaQeFJL9XQv1M7W9TvljndD
+         VXXV4UtOIsHCFSSKhv7Jw3p3sKG3aJzyAcv7QbpvxseRr+U8KTFz0K/duv1TLe0LDWhZ
+         0gzsrWvPuMKx1fQkoHd1NUW+lY5xzvQxl+JXQO0Nq2z4mZXsRbWMpiML+5TjeB+hIq52
+         rSH8qlfAbcdj+rDSf5KRL9817Q/3ekustU/pGtmVsWNmfKksXGWsrWdC21gwMVZ2sJJ3
+         yk1g==
+X-Forwarded-Encrypted: i=1; AL+hErGh5Psuv5vvuZ3OJPJglPLRo3GEH9JRsE44uhGO3r7ZtJgKRoR2lKjjq4rWo5jiqA2bTxN/yTz43mHtaxQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmsc6VkwFbXrHDdJ8tvQLi3hKs3QwMiGYLfFlymTe0RTiTooS3
+	Um4up4npNwIUjH0fcPFvPJ3KptvtKPUSDLEgZlMg1xCAygdaL1Ovad7Q
+X-Gm-Gg: AZFdTZdXeRczLdmwHEg+xnLyXYsOqsRS0INS3uhObWfVc/lZSYzF0Q5x/a4S2u84ElZ
+	JHKE/NXF1y6y0dG0INlYvuZLy3mb7Xz5lW+w4jyehNYmX/OWwd6LP9zb8YHjPxgsgeye/lBrShR
+	jSh7kcNjMjgUTFFac8dH6Xyy0cuhJ4+k6O5Jrsx4KjEcKnd+pRyLR95I+D4kXlyKyNNoQL0h9Ry
+	AWlbmaVOEt3FtAEZPSnf7zb53u7UPYtAO6N0BOtkylggTusJXa28NTgHSSNXslH3REYZvcViSCg
+	pSNwtnkya6sWdVZGgyGPklKEayithoRAck8d+q4eqrkyIrfsSDV2uLCDjZ9QImcBDjHCHGMyTTT
+	DWNP6fTESU/xDhuK8AaJXiH9JUbmqKbRhfqSSRvXpQnkpU/pLo5wo4lLzUYa8m2yW6o6X3HkjtY
+	EiX/UQofNFwUffaXteNhWlEMnoLXNoUH3bSp4j/VeprmShV1EhMlOAHRNsZ2oKAtLecV/SAYc2a
+	4KsMmGbvsXFKP1UdC9u4GAtVfZPgvT6wNZgpA3xwC8wyBxAcYYnr8gVC+otud3CZaoMTgl5/jH2
+	l7iPmCpcfX8XbmWYMtmsmJlhZTOHZnkcLW/CZNHOpg==
+X-Received: by 2002:a05:7301:c00f:b0:36d:5fbc:8c8d with SMTP id 5a478bee46e88-389c3b9d136mr3724977eec.2.1796850969948;
+        Wed, 09 Dec 2026 13:16:09 -0800 (PST)
+Received: from [10.176.29.252] ([2409:40c2:5058:c651:76df:dddf:593f:7c65])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6ada5sm11624282eec.10.2026.12.09.13.15.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:16:09 -0800 (PST)
+From: Bhargav Joshi <j.bhargav.u@gmail.com>
+Subject: [PATCH v2 0/8] ARM: dts: ti: omap: fix dtbs_check warnings for
+ omap binding
+Date: Thu, 10 Dec 2026 02:45:07 +0530
+Message-Id: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,59 +93,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQrCMBBFr1Jm7UgmLcW48h7SRWySdsA2JQlBK
+ bm7sbhz+R7893eINrCNcG12CDZzZL9WkKcGxlmvk0U2lUEK2RMJhYnRL3pDkyI6fqHuW23Imla
+ qC9TVFmzVR/E+VJ45Jh/ex0Gmr/21iP5amVAgKSGlIee6R3ebFs3P8+gXGEopH5aVBDeuAAAA
+X-Change-ID: 20261109-ti-omap-dts-fix-a63ad1ed3298
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Mark Jackson <mpfj@newflow.co.uk>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Bhargav Joshi <j.bhargav.u@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796850955; l=2837;
+ i=j.bhargav.u@gmail.com; h=from:subject:message-id;
+ bh=tlisH8xlVTtaUYFs7UiFRlFeR6/0Tn0tQNLmbdEbQGE=;
+ b=czIqa7dTgz39mP1VadPGbfEW/R4gvCm5AY80V3gviPHn4/KU1QRhOc0VzNu7qhgE4NJyPPkO6
+ YuNXvhdDKcGDC5Ebi1Zwlq4+iH+yRXMvcaZ8nUCHsw2iGoJpH7+GWIC
+X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
+ pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-cyttsp5_probe() registers cyttsp5_cleanup() with devm_add_action_or_reset()
-before calling regulator_bulk_enable(). This causes unbalanced regulator
-disables on two error paths:
+Several existing in-tree boards and SoM variants were never added to
+omap.yaml.
 
-1. If devm_add_action_or_reset() fails (e.g. -ENOMEM), the _or_reset
-   helper invokes cyttsp5_cleanup() immediately even though the supplies
-   were never enabled.
-2. If regulator_bulk_enable() fails, the regulator core unwinds any
-   partially enabled supplies before returning an error, and devres
-   teardown then invokes cyttsp5_cleanup() a second time.
+Patches 3-5 document the missing compatibles to omap.yaml.
+Patches 7-8 remove redundant fallback compatibles from
+omap4-panda-es.dts and OMAP3430 devicetrees.
 
-Enable the regulators before registering the disable action so that
-devm_add_action_or_reset() only runs cleanup when enables are held, and
-failed enables return without triggering an extra disable.
+am335x-nano.dts and am335x-pdu001.dts only specify the SoC compatible
+"ti,am33xx", causing dtbs_check warnings. Add board specific
+"newflow,am335x-nanobone" for the Newflow NanoBone and "eets,pdu001" for
+the EETS PDU001.
+Patch 1 adds vendor prefixes "eets" and "newflow".
+Patch 2 add new compatible "eets,pdu001" and "newflow,am335x-nanobone"
+in omap binding.
+Patches 6 add board-specific compatibles to am335x-nano.dts and am335x-pdu001.dts.
 
-Compile-tested for arm64 (W=1); error paths verified by code inspection.
-This issue was initially spotted and the commit message drafted with AI
-assistance; the fix, kernel call paths, and build were verified manually.
-
-Fixes: 5b0c03e24a06 ("Input: Add driver for Cypress Generation 5 touchscreen")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hossein Naghdbishi <hossein@naghdbishi.com>
 ---
- drivers/input/touchscreen/cyttsp5.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes in v2:
+- Add "eets,pdu001" and "newflow,am335x-nanobone" compatibles in
+  separate patch with corrected commit msg.
+- Link to v1: https://lore.kernel.org/r/20261111-ti-omap-dts-fix-v1-0-19022d1ff4b4@gmail.com
 
-diff --git a/drivers/input/touchscreen/cyttsp5.c b/drivers/input/touchscreen/cyttsp5.c
-index 82209bfdf82..4fd94a3a8d7 100644
---- a/drivers/input/touchscreen/cyttsp5.c
-+++ b/drivers/input/touchscreen/cyttsp5.c
-@@ -847,14 +847,14 @@ static int cyttsp5_probe(struct device *dev, struct regmap *regmap, int irq,
- 	if (error)
- 		return dev_err_probe(ts->dev, error, "Failed to get regulators\n");
- 
--	error = devm_add_action_or_reset(dev, cyttsp5_cleanup, ts);
--	if (error)
--		return error;
--
- 	error = regulator_bulk_enable(ARRAY_SIZE(ts->supplies), ts->supplies);
- 	if (error)
- 		return dev_err_probe(ts->dev, error, "Failed to enable regulators\n");
- 
-+	error = devm_add_action_or_reset(dev, cyttsp5_cleanup, ts);
-+	if (error)
-+		return error;
-+
- 	ts->input = devm_input_allocate_device(dev);
- 	if (!ts->input) {
- 		dev_err(dev, "Error, failed to allocate input device\n");
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>
+To: Andreas Kemnade <andreas@kemnade.info>
+To: Kevin Hilman <khilman@baylibre.com>
+To: Roger Quadros <rogerq@kernel.org>
+To: Tony Lindgren <tony@atomide.com>
+To: Mark Jackson <mpfj@newflow.co.uk>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-omap@vger.kernel.org
 
-base-commit: 0d4a5266e498ac7c25511cb1fa40d5f3c0a600bc
--- 
-2.53.0
+---
+Bhargav Joshi (8):
+      dt-bindings: vendor-prefixes: add eets and newflow
+      dt-bindings: arm: ti: omap: add EETS PDU001 and Newflow NanoBone
+      dt-bindings: arm: omap: document missing AM33xx boards and SoMs
+      dt-bindings: arm: omap: document BeagleBone family board compatibles
+      dt-bindings: arm: omap: document missing OMAP3, AM35, and OMAP5 boards
+      ARM: dts: ti: omap: am335x: add board compatibles for nano and pdu001
+      ARM: dts: ti: omap: omap4-panda-es: drop redundant fallback compatibles
+      ARM: dts: ti: omap: omap3: drop redundant ti,omap34xx compatible
+
+ Documentation/devicetree/bindings/arm/ti/omap.yaml | 107 ++++++++++++++++++++-
+ .../devicetree/bindings/vendor-prefixes.yaml       |   4 +
+ arch/arm/boot/dts/ti/omap/am335x-nano.dts          |   2 +-
+ arch/arm/boot/dts/ti/omap/am335x-pdu001.dts        |   2 +-
+ arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts       |   2 +-
+ arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts         |   3 +-
+ arch/arm/boot/dts/ti/omap/omap3-ha.dts             |   3 +-
+ arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts      |   3 +-
+ arch/arm/boot/dts/ti/omap/omap3-thunder.dts        |   3 +-
+ arch/arm/boot/dts/ti/omap/omap4-panda-es.dts       |   2 +-
+ 10 files changed, 122 insertions(+), 9 deletions(-)
+---
+base-commit: 65f4ccf74634be22d5e57d7159d667845e354c42
+change-id: 20261109-ti-omap-dts-fix-a63ad1ed3298
+
+Best regards,
+--  
+Bhargav
 
