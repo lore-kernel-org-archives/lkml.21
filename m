@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846136;
-	b=rSS0KyPzftfTqeoO5FDFi9GpiqF05qFJ25Ae2iMz0OCvIvM5DKzVFdbWtNwjMXhVx7np
-	 VHvhEnO3UMY+tR/qxCTsGA2JoVSpRtuYJRWCsU1L8mBuUeNW+CGtYg2+f4za2tpr6sdth
-	 Vdz+qy7sH04f/C/YSEEbHsTd2IanD6qICWjZcGlU3LH4EZTbLx0exHuSY7fv8PUmwI3Q6
-	 YKjie8GUJwZ9c07GYYgJjoOccPuQWvWzRCrGbz9Pncg0GGUv8oKdTyu6d/LRnhJU+NhKl
-	 LZnSIdk13C9SLh656VOn4c7YVNyMjY19ckqrMOcn/LDAvyFLkD4gcIChTMJwgJDTadg==
+	t=1796846157;
+	b=pA8+ESbnWCKMN6VbLSwudJPzf4IOUe6mWXAaMKXwMAJG3B9lHjr1l5xK3wPJyhl3EHcc
+	 uVK+6PSezcpX0e/Zh8YBc327f53E9eUR+saeUDJ32CptT6K0VhowutvVGvj/B+ML3vBPp
+	 lDEV8kpbw+IalzsZ5VNtw1StTsHJKlKtqOoWLD7SGM+stwNFjJG0Tecf07EGhROihLjew
+	 r12Do45K9Ah43AGpNgpCGNlys5TaXXUwofjrJdfg0dPCS2E9laAD02YHso5fVAgvZs3OF
+	 Ei/6+D3Eq/LGr8DM+oCOuxQhQxP+MWeIlB2IqF9fjnJxtR+3i1beqLFYPi9TsbQAlMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846157;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OdIcwhzRNdhs1uQU66+W/7SDdJhNJpqhEdq7o0zSpgg=;
-	b=PknOYQCSpaY0pdcicdGBxjpGL26+pmBELRIUWVp3xZhOWUKmF6JlSxbs7XxN4lXCIxpE
-	 oRYRtefH33al/A0lrOjsV3WvaEUtrbbfZcAYD5zfK2JK3RLEdiEW6Qr2IWuKVugtntz8u
-	 MdoXpIMxwGzrYZgBLn9gK1EYSAa8PeY6fqq9RDthVzHMwxXbIQM/Tc6vUR2BUTiq0WgfF
-	 PeBEnvS4peDE5eB9ZaNOPdK2Gc1jnWWFh1Eyg/g/avpVw/X7DdWAJoIKlUK5Z8cbmB5dA
-	 GytRCwFVEesntMA+0V5WBluVw1GkYt/RQlt1q3lsH+nYFuJx6sfExPol3vui9uiGFRQ==
+	bh=Kb1LakyCRBy6YN2aVzzjW1Hc0F9L3Kl5E+ky8X2oIIY=;
+	b=kCybr0IMJs4T0008VrF2bzER7pshGr42uUayeAJ9ml1Msq3zI0zi7iwOaXeJqe/O8hVP
+	 z+GU6GODAnSMvvcjHBqONvVWKgJbvVt6ayezxVOCNqfein4/Oke7yBbS1SRxQ1BM3O/u9
+	 Oc10g3TfC0B6zF56xqSQuv6VyxVxcSFDwDejrkeUlVaqrbODuh75HwQEYyz8xxlmnJ//s
+	 3xu++zkEgEqwuBbKcP1VKhB83dEWTDNq/x8k0GBRIwltRzN+f7rx3h6k2TQLqEl7JorJ3
+	 cVoo5UkAmvfey1iMRbSveirwqZ4v8wX858u9qNinzUsRWhCuiL45Ow5OPv+QFslp6+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4zhzKuS;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G9R8ePO5;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CD67606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:55:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CD67606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A27E606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:55:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A27E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4zhzKuS
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so8905605e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:55:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G9R8ePO5
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1252061f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:55:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796846135; x=1797450935; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796846155; x=1797450955; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OdIcwhzRNdhs1uQU66+W/7SDdJhNJpqhEdq7o0zSpgg=;
-        b=p4zhzKuSi2WpyVL4l0/GH/+Lg6EVg1ZzoNKLpFlWaYAvlIk5Yyg5d0hl13y2vUaP6v
-         4E9+6s9+Gsz0w5KM9iuh5Vjg8dUhC4fmH5EmPyM+MVN477FcTSeDX86kjvjwD6j1SkEb
-         cDlZ2cnLdGY3NbSvqVM4zDsSMm0i6PZJTMn80pSUD7FaTPK/n54k8cm9XwiX4Pcv+59z
-         VQibFbjwNwku3aWKKltUDuWiRAS1dCyJlMBP1cbs9dNzDByVHzcdCQjqK8ApXQKsph8e
-         XPKCOtbxkgUQoMyicoljHXgTyF/i1MW+fZIxC4tEYSPWqy0MdnDfB2QTvTZgkXvLAvL7
-         5/7g==
+        bh=Kb1LakyCRBy6YN2aVzzjW1Hc0F9L3Kl5E+ky8X2oIIY=;
+        b=G9R8ePO5YVZUgGAhpOdAgm8rthmnUJINEKrjA4JvukUMZn76PyXHS0qpGzakfRgqX9
+         Ua4wD5fXZjAnNrfMRAxk1p/kWekt+zf4EJfQ8ll5YhSjmT+kEtBtJe+291RM+jeuFj+L
+         YaTSphYJWAVNAwuiISoifWpXffYKvFa19YH/wpaZpTxg8z9XBTSvcQPhQQBB/ALwb3xK
+         xfxUB9bkkiqL4LMosENBWM8+T697XWstvcAtaQpDnIVdzOmRRGt5ydv7wgR1lu1FP0J8
+         G8Cw9v2T9ZljFRxoSnAZJbfgxopGlI3p0bQMTZeL4uAgGpLbV+pnXcQuSNGaQLolafim
+         rhyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846135; x=1797450935;
+        d=1e100.net; s=20260707; t=1796846155; x=1797450955;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OdIcwhzRNdhs1uQU66+W/7SDdJhNJpqhEdq7o0zSpgg=;
-        b=E0TUp1c45Azzm9dGMHLm7eSsIyytWZyX6BH11JkIS3BU09oLq9zY5s3ENqW74i310c
-         /2r57rp/1nwr3dLhx/EDHWiuuP3eT+tKxiX/GU+rjnHFKaX31vtXUtj0UIRGBi5lt1yZ
-         3o16WQ4cJpcgdprrfWP3bwYpsk632rLVraxfGhqAqZCtFveMUvg64pG5Ta7N8vrPcs6l
-         /DbQcC1jiWi5g1yDavwMpcheDQtl8LcearWIMr4Z55rcLOgyQaqMYQE7oyu27hPtFJqP
-         jJ2esHWEztyJSBzk5LTC9HBNxvKqaWLUpehw29v0IyrmjhZI4WdBgV+820HxQWUN1HLC
-         DBkw==
-X-Forwarded-Encrypted: i=1; AL+hErHt1yNaPranhZqQt4yPyMtOIylIDMDQyiwPlR2Ev+gUfDLOiYTWnO5W7TKE8735v/wRLp8JBPgxGVjwWvc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83C4Pqia+jdNptIpmvSfufDzSAiSLBI/AVg5rHIx/N9T1JEwuo
-	jXupIyjzf7DmlEwQnT0NaJSVuMcx3Cab56yeuq1KITIcvbJfw7ym1+5r
-X-Gm-Gg: AZFdTZeYh1ANmnw4he7n8H74ugXU7xYp8AcKEfTnvydRn3bCovUqpobDk4Oe+Xujw+R
-	peEfFwy9JmWhX6McH5SIakEoc4JtoXaHVoABnl8DaHSDWClt2h3v/fzzVAPY0TYqc4A4wVOdU39
-	zTMLrbqMFz429I+L2Ee1zJXoJaY1HfX6tbC3cMopjozG/MC7tkKGgADV5f9ViZYRmPBxiu+Wsff
-	IVT+v/fs2TlQAF7AMQDjwaaKw9FRhk1CsAK9dpz+3ZUlaaL/z0cuN5K5m04HiACjOOf/bvnj8Cd
-	qAiXCTvNlwLKpMMRG3xfge4rvU+A/k/uB9J9fvYjYtwKtmRR/QExlwV3vdQHUuylZ3qeARIFTlu
-	KYJ1MmaQjdew4T1lzKJccJGRXXBaX8hJsU5oe/iQ6z8ln+OrjTGMp5zrCNqxvF2sgUuNbYKwxAY
-	fF49xSuGwffcGwwhlV7AMnLvTpv0jJ8wBmny/0DTFFIyu7tsqgJ/ZRuGBBEkMsi0XrjKvMb/74A
-	7EtNieL+7yLooypuWd8zun9JoEfHQhZdxtxlWdRMTWdwoa7MH0hhcshPlUZs1DKuORpIwiugilo
-	zrFMGCMTqYkZ09+whruLcrHICPyrqU3qQEOagWdRoGcI
-X-Received: by 2002:a05:600c:4e4e:b0:4b5:d95c:2378 with SMTP id 5b1f17b1804b1-4bc0ed402bdmr71349855e9.34.1796846134530;
-        Wed, 09 Dec 2026 11:55:34 -0800 (PST)
+        bh=Kb1LakyCRBy6YN2aVzzjW1Hc0F9L3Kl5E+ky8X2oIIY=;
+        b=s1WDOaEq7dK5UXAlHHT3ofl7psgrFiy0GirtUhMqoP801TMDMfUs4zHKwwU0yf6f6c
+         ot/iHtlDSi/TnaDGmSUdOwbyi5ZYOM8KT9SwLwpyArkqzNB65+Z+Y++MCk0dPy54Tu1y
+         8wiJRNSfiGVa/IVeNalmGubjhaweUwjh2yOrTXhUZBpVm7ZRD3m6KR3JyIxMnhma5a3s
+         JCUbqrRc4lNVshDCAPu2+NJkuV4AcYCd00IrqABnIbs8EHNumSGSjzY4v7XV3OfGL22i
+         LgmEdvskiPNiZZoByT9cWV+0jPP7uHCCv6SCvZytYYpNRP3HfygciXrs5ztfkUy1DwJJ
+         YDwA==
+X-Forwarded-Encrypted: i=1; AL+hErGfOyQnlMqi4j7YO7mzUV03nXv5ZjBfy5p52lkxvbiRWrNsakZkgpV9rGc5MYnbQp6ct1zsUDM49CEPZpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWcwqpvpxw4hK/zdwmpvDoKyLOh5AHysQoCz1NHr4D8SrNo7s7
+	LRPXuSO6hU8xxAA9hxYich1+hrTU0zi5KtGK+H3JIwgIyKi0V+ThuNq6
+X-Gm-Gg: AZFdTZegBE9qE9lGQo/jQofBdUfsON7/KPOLN6YifpJsFAYV1XokiJHxOwvw/YZ7NhI
+	1u2tw5b6MFrzbcD+TiYD26pbaqk+dZfjOSVHC0UcfFrp108lv031rG0d9LPW+Fnt/IRQjXiOWBk
+	UNnuERj5XruH9IKjKmOe+LYgq9IsGwjd5I4DNaRYidPDb3rfd9IvYq/+NBeIMBXAweMyXuuFeVq
+	sHUXdJXYJm+2wThCr+BWO1MxSXeWny1Qpunbkn5cIB7ZMBiS57AS5UeZ9XfMdz1mo3f7SuJyukp
+	o55CEbuSYuj6I7mHaZWeIuB1rmsmafHxLNwbWxnJrhXRGufW6PhcL6DmgYNlfHHylH8nYOR7kJX
+	OWir2WfHW7ef0KUJNHKYjkVOgrDlIVM3OENaluKMdUMHO+62KYPu/SKcvHO+fx7Jx8C7SCQlsQb
+	yYCZghLhl4NyCszZJUQ6Ias+6/vWlQs6NjT2Msx3TD1ZwvxFTvlXN+etM7k2YlgrbTH9018bLRc
+	CA8LaZhDp/K66Gf41eknXii1bzrK8UxAiBWQYk+mbetPdcbffLEqL1t4KQMWiQtYkKgdtHmKSEe
+	Mm2MXnWd/TlnclBDCC2IpegtVMe50/iU/sMaAPrvJwyS
+X-Received: by 2002:a05:6000:4205:b0:4de:e73b:d356 with SMTP id ffacd0b85a97d-4e04b781e39mr6707913f8f.26.1796846155291;
+        Wed, 09 Dec 2026 11:55:55 -0800 (PST)
 Received: from Kyiv.home.arpa ([2a0e:1d47:4093:b600:7683:1bc:68d0:66e8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02e38bsm8397025e9.12.2026.12.09.11.55.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0290061b6sm7913847f8f.34.2026.12.09.11.55.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:55:34 -0800 (PST)
+        Wed, 09 Dec 2026 11:55:54 -0800 (PST)
 From: Volodymyr Chapman <volodymyrchapman@gmail.com>
 To: andriy.shevchenko@intel.com
-Cc: lee@kernel.org,
-	pavel@kernel.org,
-	griffin@kroah.com,
-	hansg@kernel.org,
+Cc: hansg@kernel.org,
+	mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	dave.stevenson@raspberrypi.com,
 	andy@kernel.org,
-	linux-leds@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] leds: flash: Add driver for the TI LM3554
-Date: Wed,  9 Dec 2026 19:55:16 +0000
-Message-ID: <20261209195516.11494-1-volodymyrchapman@gmail.com>
+Subject: Re: [PATCH 1/2] media: atomisp: Don't enumerate frame sizes the preview pipe can't output
+Date: Wed,  9 Dec 2026 19:55:44 +0000
+Message-ID: <20261209195544.11574-1-volodymyrchapman@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <av1Ugv6BQYC3PS4Q@ashevche-desk.local>
-References: <20261116180809.26946-1-volodymyrchapman@gmail.com> <20261117175745.11897-1-volodymyrchapman@gmail.com> <av1Ugv6BQYC3PS4Q@ashevche-desk.local>
+In-Reply-To: <av11D183z21CosFd@ashevche-desk.local>
+References: <20261116175750.21905-1-volodymyrchapman@gmail.com> <20261116175750.21905-2-volodymyrchapman@gmail.com> <avwtA3b3XMkGXPfZ@ashevche-desk.local> <20261117175635.11790-1-volodymyrchapman@gmail.com> <av11D183z21CosFd@ashevche-desk.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,31 +108,47 @@ Content-Transfer-Encoding: 8bit
 
 Hi Andy,
 
-On Wed, Nov 18, 2026 at 09:32:18AM +0200, Andy Shevchenko wrote:
-> Since lm355x has no fwnode support, I think we have no users for it
-> in kernel (there are no users of platform data either).
+On Wed, Nov 18, 2026 at 11:51:11AM +0200, Andy Shevchenko wrote:
+> On Tue, Nov 17, 2026 at 05:56:35PM +0000, Volodymyr Chapman wrote:
+> > atomisp only uses its crop path for sensors whose driver supports the
+> > NATIVE_SIZE, CROP_DEFAULT and CROP selection targets
+> > (atomisp_init_sensor()). The IMX175 driver does not yet: in his review of
+> > it, Dave Stevenson suggested that binning, and possibly cropping, should
+> > wait for the Common Raw Sensor Model. Once the sensor supports cropping,
+> > atomisp takes the atomisp_enum_framesizes_crop() path and this code
+> > is not used for it.
 >
-> I would move the driver to the flash subfolder (and rename it back to lm3556
-> as all those 'x' variants showed quite a confusion for the users and developers
-> as we noticed in IIO and have now even requirement to not make any driver names
-> with wildcard in it) and develop necessary support.
+> Personally to me the above sounds like "we don't accept more raw sensors until
+> CRSM will be implemented". Because I don't see the point in implementing this
+> hack just because something is pending. Perhaps we need to push people to tell
+> what the estimations are for that to appear?
+
+That's fair. Sakari, I see v14 of the Common Raw Sensor Model series
+went out on 7 December, including cropping and binning for the imx219.
+Is there an estimate for when it will be merged? And would you accept
+selection based cropping and binning in the IMX175 driver before then,
+the way ov2680 does it, or should the IMX175 driver wait for and use the
+new model?
+
+If the ov2680 approach is acceptable, I would rather add NATIVE_SIZE,
+CROP_DEFAULT and CROP selection support to the IMX175 driver in v2 of
+that series and drop this patch: atomisp then uses its crop path for the
+IMX175, and this patch isn't needed.
+
+> > Even with crop support, preview mode would list nothing larger than
+> > 1920x1440: that is the largest entry in the frame_sizes table of
+> > atomisp_enum_framesizes_crop_inner(). This patch applies the same limit
+> > to the non-crop path.
 >
-> Also the documentation Documentation/leds/leds-lm3556.rst needs to be amended.
+> This confuses me. Would this code be still in use after CRSM be implemented?
 
-Thanks, that makes sense to me. If Lee and Pavel agree, v2 would be a
-series along these lines:
-
- 1. move leds-lm355x.c to drivers/leds/flash/ and rename it to
-    leds-lm3556.c (and the Kconfig symbol to LEDS_LM3556)
- 2. drop the platform data, which has no users, and read the
-    configuration from device properties instead
- 3. add the HWEN enable GPIO
- 4. register the flash and torch as a flash LED class device
- 5. add the ACPI ID for the LM3554 on the ThinkPad 10
- 6. update Documentation/leds/leds-lm3556.rst
-
-I only have LM3554 hardware, so the LM3554 parts would be tested on the
-ThinkPad 10, and the LM3556 parts only build-tested.
+Sorry, I put that badly. Not for the IMX175: once the IMX175 supports
+cropping, atomisp uses atomisp_enum_framesizes_crop() for it, and this
+code is not used. Of the other in-tree sensors on the non-crop path, the
+staging ov2722 and gc2235 drivers have no mode wider than 1920 pixels,
+so this patch changes nothing for them. Today it only makes a difference
+for the IMX175, which is another reason to fix it in the sensor driver
+if that is acceptable.
 
 Thanks,
 Volodymyr
