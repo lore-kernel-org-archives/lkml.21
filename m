@@ -1,86 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841924;
-	b=Eu8S0qFJTz7P7glW72MkwODq5Eyg41QzK01+n6Qy2rDbciZ5IHqSH8dy4I9YBHMstcwv
-	 C5zv3ag7UdqGL6oRuEuT19e+2r/3pYySjm7Os3TlkXZgSylkEAlnnplg4tb/hjO+4I+wX
-	 RYkFPGBOWay7h8NMNdxenXnsPXUykES1VtGEL2qsbqCHDLbp4I+qtFy56Ci6rOLvFwqOI
-	 h9rOrN4+r7V/2irAMgjk2aMInfn08RRTH3bQte9m7N5ivqXgBUzEdgHLtrMDf0ycBk0hN
-	 cNwcEkkmZtGRk2Fc1kFuVWEEp2CYsem2xL0nkXdWFwZ783rVmX2YK/6AJ4/qoglyOXQ==
+	t=1796841975;
+	b=QzSSS4orsBwzkqdWhsLnmSgdi43IhH/j4Uk5pCR/kzueDByKHogtP/dRrHavD0DxORa5
+	 uVa90ZQ7YG4DR5oHOwo2qc+/G2lAZP4b2jQg3dzlybmkf2zoMSZEjkg2ObMrYd2ki+uaU
+	 lonhzsiLh00/kH5gK3xWEoDDFWl2BoU7VBrNTAT+q6JWQx/oERuAKDcr5YngMrAjsjvNi
+	 NIONjdN52AcCmyl46U65soVNr/OQIyiAZr6q2FmGQTdyi7TC2cavpZA7cjsi9M1xKDB4n
+	 PmE6yyVQUjrXVauKoj27RCHdicvV49GV3sVuor53AzcVciWLdQX34M3j7D6VW5uXoBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841924;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=jGFbhYbwAg5XNFiy3l/ByQj+S0nHLltBAx04DUaQObQ=;
-	b=jMa0lW6VNR1R2dsP4sMLnM4/lR5fpwjlFggkCZ9VUByb2sJRi57cawGvXL4KojM07e7u
-	 XDmquzsGg/ZhWyYO5tMfT3eOt9QYVKzuE3CzbkD/sQ44hLXLKCnYjgz7+iQHvxhNmhI9b
-	 RaGljD8DNQ4m+wl62TwnCg6GCMcwIfoCd9We8IZypsg3dCCMAnF7ULVkJyX0Zh1Q0A1X6
-	 t8mD+8Rx5yusWwugwFpFoK6xbzG2N1BboW4q1KrTtxPSYq3UeKch+z+XRuqEKZtoz4dKz
-	 Fz66n0mBr5953icuxgq8G/5pZ72ZahWggT0uuavIVRlfW0HLDakKuU7ZU1oefIIzsJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841975;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
+	b=jRH63+pidOjoqZFqdYilSIOFsP2vMo1rFmAzJjawPSSiz06gApYlBlpQWhMkWsBBIeAy
+	 myjaoBNJK4KoNmBSmb5lwo6w5jicqm8C2bv4ZSrir+vm6TiXovJcexBWari98OiQ46fyp
+	 gg03TVvFB3lbeJ7vr8+RNH1BeYwCUY/1SqEGT9uKtlYIIQFzw2dUN7k2QWgISZ/T0tjbB
+	 9GTAP5qXv+jUvGRioXNtXELf8mcbKu7OVeWCoK1491bT6pzHfHAPEpNslPtGWKZqnXlb5
+	 9kQv9EMlxDxiY1R/mi6ZKCQBvBWasbheWZyFVfsZVY+GjxpKcPlmhxYn/MHT3vtTOIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AddUstAj;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y+bcul9n;
+	arc=none smtp.remote-ip=209.85.214.228
+Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AB2606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91AB2606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3787E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3787E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AddUstAj
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y+bcul9n
+Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f037bc348dso10835785ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:46:14 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841974; x=1797446774;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
+        b=nWmfsxTi0Y0G6T1uydqDLVAu6PSkx7O7MASuQOhPz4Tea9h8f0Vl4YjxzdnNs9Fd49
+         wpd/qES5DtX4nYrJBIcfhp1PHN38XsEf+zjXbImJQYhl77ZapcVRvRf+hlZTG1vju5q2
+         L+J+mPHcmStJ3Lz2OTHSrQ3wRyenZO0iLEy1fcsMr7UsQlwNC+Y8RF5n2XhBmjhoqB10
+         D19PTQHQrtw6xV6gTiM4GzgGB/7dSX+9rjLhu7Yy+pfrWT0vLG/tJDsFKyu77AiB+Low
+         9rZhgghieX1dYMH+oM8Ajtq6H3o5dwoFsiXCi7XSE45DGdDbunHQxiYD+eV/8DywmohI
+         IW+Q==
+X-Forwarded-Encrypted: i=1; AL+hErEibRWyp/bp+FyzdlV6eeyoCShjgvCP6GfUVTSV/PS3KI53v3kE16rXVGXEcmzJB75oLlU9JXl6uNmT2hM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFi09n1WSCUZ+SGBT3EiYVXnJX4Urh9vp2AWpVKSun+XzDZGvip
+	h79aD+mjbf8+w7MkITxONeLb5Meb1Mw7vztXzpzwxy+sb/dgVQy2PQupg+gyW/NljUBqQj572P1
+	H3k61RRiVtwICIW88mHA9wVUVjB1f1ZqJE941U3Bf6/4+EUeyMO6k8fwBTHcEqb4x3IeOWtCGVG
+	mBMOBq/1DFSloq7h2Hg1LcSmwAHA8J50cWc2Jt2L5HDmWAIqUoq+5EzI3cbzZ9uf459AbYTuWO0
+	fCm8Yxb6nXBVqdsPCubJbIt
+X-Gm-Gg: AZFdTZcY9+0xBGTKO7FrOOBqBhuRwSTC9ZZalHazFtiWyOgr0WsCBHP0zfifVs/Pl2r
+	05cuRUKQbLwzy+P/q1Rh5DlMI0ZoIUGiE7G9CHknjuDVrZrqEHQA+9k1yXBnGcnv/sEMLIIHvnm
+	JjFdm2gNPywF8S8BTEZa1D/OjcFIGV/L/D2unVFJhPMf0R26SayX3kJbsgDpuW9xNf4We6ljg0X
+	9wpXmg0wzKucPuQJoXJJHn6m6j6AZv8F3t7zxn4lhnRu5rVwJTmOPOopt2pKNSkEo+9lzmIvAxH
+	Ci56JzpHEcmF+Az8ir2IkKu3mYTQG3Px67Kw90TvSQ0fEQ3apDmZA3CC+WhpiVIV8EA5HyqWRim
+	4/qSrUBCLDhlN55CnVlaaAGVZxqHapqIDyDB1fT8VUIpwjw3CXW27ETBlEc1NpXKI
+X-Received: by 2002:a17:90b:5188:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b86f08fbbcmr4172463a91.0.1796841974191;
+        Wed, 09 Dec 2026 10:46:14 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89d239d4asm152778a91.1.2026.12.09.10.46.13
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 09 Dec 2026 10:46:14 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53661e036a2so22440781cf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:46:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796841924; x=1828377924;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=jGFbhYbwAg5XNFiy3l/ByQj+S0nHLltBAx04DUaQObQ=;
-  b=AddUstAjiPh0uWXU/CYtfpY2I2tebEf+MRfoOeGlrQVeETfFO5B2MJUj
-   TW8ZJMRx7lvQIdo2Qd8aMwPMGsd72CxvKyIlKz36ySKXp80+vYTZu9jfc
-   gO/vuiXWNK93+Pp/PDKsdEl4KflyE10ULeIlMdAINwZs2Iy06LDK15Tw+
-   C7/evSCOxrtbeuHDUCLNnmGMBluLXUhJCft40Sr9F0XNwrmqOV8Pky+KH
-   AtAHKRHPdwhGiKNBW2N/CYqQ7B45RVBE2I6oAXlnpSJXwN9Vz6oIrbYWR
-   UQv7CYmIbmMCqcjzzn8nxv+pjgLUkX6xCkZW8S1LxA9wmqtCj4X5FFrwP
-   w==;
-X-CSE-ConnectionGUID: 9XN/ZHabTgi9twsb03FWCg==
-X-CSE-MsgGUID: bylfB7ujRl+c+uGEzwE8+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5754637"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5754637"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 10:45:23 -0800
-X-CSE-ConnectionGUID: tLF11szJQFOmVULjvTHyWQ==
-X-CSE-MsgGUID: c6w+X4jCR2qdNdgG9rDLog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15382120"
-Received: from unknown (HELO [10.241.243.28]) ([10.241.243.28])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 10:45:23 -0800
-Message-ID: <592157a0e79076f7496e699ee9c1545f24647e51.camel@linux.intel.com>
-Subject: Re: [PATCH] sched/cache: Update nr_running_avg before testing it in
- task_cache_work()
-From: Tim Chen <tim.c.chen@linux.intel.com>
-To: Chen Yu <yu.c.chen@intel.com>, Hang Zhengyang
- <hang.zhengyang1010@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
- <vincent.guittot@linaro.org>, Dietmar Eggemann	 <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall	 <bsegall@google.com>, Mel
- Gorman <mgorman@suse.de>, Valentin Schneider	 <vschneid@redhat.com>, K
- Prateek Nayak <kprateek.nayak@amd.com>, Chen Yu	 <chen.yu@linux.dev>, Luo
- Gengkun <luogengkun2@huawei.com>, 	linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 10:45:22 -0800
-In-Reply-To: <axk0rER59QFx9XWm@chenyu-dev>
-References: <20261203073737.2470074-1-hang.zhengyang1010@gmail.com>
-	 <axk0rER59QFx9XWm@chenyu-dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.1 (3.58.1-1.fc43) 
+        d=broadcom.com; s=google; t=1796841973; x=1797446773; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
+        b=Y+bcul9nQbu9YZV1W9PQZMV4oL5xklgKCe2v0NlBDGk3uKTcc9WR9hMYAcqcRr/MA2
+         fU94DDv0qpPGceMDHua1NRiLcWAdphQd3728R2MlZ0embc3tD3aj5vSGsmyVRedE7zsB
+         ONsAb8G5tuWJqpb3s405V7kE0Rto+9u6fggWg=
+X-Forwarded-Encrypted: i=1; AL+hErHG/s+PtmQAvoNSyyHF/JUe/vIkeh4sw74H0ArRkVjs2Lw2RjQJ53iNfa4QrJA+QH7lkm/fUC/ROAEGhNw=@vger.kernel.org
+X-Received: by 2002:a05:622a:4894:b0:55c:fa5a:b233 with SMTP id d75a77b69052e-55e7da31afbmr53459621cf.43.1796841972709;
+        Wed, 09 Dec 2026 10:46:12 -0800 (PST)
+X-Received: by 2002:a05:622a:4894:b0:55c:fa5a:b233 with SMTP id d75a77b69052e-55e7da31afbmr53458961cf.43.1796841972137;
+        Wed, 09 Dec 2026 10:46:12 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c314330asm24143246d6.18.2026.12.09.10.46.09
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 10:46:11 -0800 (PST)
+Message-ID: <816aa34c-68f3-4263-89f6-abc97cdef6cf@broadcom.com>
+Date: Wed, 9 Dec 2026 10:46:08 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,189 +105,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for
+ 2.5G
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: netdev@vger.kernel.org, Jonas Gorski <jonas.gorski@gmail.com>,
+ Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207221352.64396-1-wafgo01@gmail.com>
+ <20261207221352.64396-5-wafgo01@gmail.com>
+ <b92038c4-b688-4734-b26d-ddf20c0ef9f2@broadcom.com>
+ <20261209081420.26328-1-wafgo01@gmail.com>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261209081420.26328-1-wafgo01@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed, 2026-12-09 at 18:59 +0800, Chen Yu wrote:
-> On Thu, Dec 03, 2026 at 03:37:35PM +0800, Hang Zhengyang wrote:
-> > task_cache_work() returns early when invalid_llc_nr() is true, and it
-> > updates grp->nr_running_avg only at its end. invalid_llc_nr() also test=
-s
-> > that average, so once a burst of threads pushes it over the LLC limit,
-> > it is never updated again. The process then loses cache-aware
-> > scheduling until it execs or llc_aggr_tolerance is raised, even after
-> > it goes back to a few threads.
-> >=20
-> > The early return is meant for single-threaded processes. Split
-> > invalid_llc_nr() into llc_single_threaded() and exceed_llc_nr(). Return
-> > early only for a single thread, a zero llc_aggr_tolerance or
-> > exceed_llc_capacity(), and test exceed_llc_nr() after the scan has
-> > updated the average.
-> >=20
-> > Processes over the limit now scan every epoch, and the limit is tested
-> > with the current epoch included.
-> >=20
-> > Fixes: 7b34bb1ca324 ("sched/cache: Skip cache-aware scheduling for sing=
-le-threaded processes")
-> > Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> > ---
->=20
-> I tested this patch on an Intel server with multiple LLCs.
-> It fixes a large run-to-run variance in hackbench threads/pipe with
-> one group and 20 fds (hackbench -g 1 --threads --pipe -s 100 -f 20).
-> Under this setting, the number of threads just equals to the number
-> of CPUs in a LLC, which exposes the run-to-run variance issue.
->=20
-> Without the patch, all the threads usually stay in one LLC. But in
-> some runs nr_running_avg crosses the limit partway through, stops
-> being updated, and grp->cpu stays at -1. The threads then spread
-> across LLCs and the run becomes up to ~10x slower, so the results
-> are unreliable.
->=20
-> With the patch, all runs stay aggregated and the results are=20
-> very stable. Run time is normalized to the mean of the patched
-> runs (lower is better):
->=20
->                before                    after
->   long run     0.96x - 9.35x (CoV 70%)   0.98x - 1.03x (CoV 3%)
->   short run    1.00x - 1.54x (CoV 16%)   0.95x - 1.03x (CoV 3%)
->=20
-> The CoV is significantly improved, so with the change suggested by
-> Tim applied:
->=20
-> Tested-by: Chen Yu <yu.c.chen@intel.com>
-> Reviewed-by: Chen Yu <yu.c.chen@intel.com>
->=20
-> Hi Tim, do you think we can fold this fix together with footprint
-> patches which fix the issues from Jemmy Wong and Jirka, as a series?
+On 12/9/26 00:14, Wadim Mueller wrote:
+> On 12/7/26 14:36, Florian Fainelli wrote:
+>> I think you can use a few more checks here:
+>>
+>> SGMII_STATUS (page 0xe6, offset 0x40) has PLL_LOCK, SPD_2P5G and
+>> LNK_STAT, but the patch never checks them.
+> 
+> Good idea. In v2 I will poll PLL_LOCK after the PLL sequencer start and
+> print a warning if it does not lock, or if SPD_2P5G or LNK_STAT is not
+> set. I don't have the 53134 datasheet, can you tell me the bit positions
+> of these three bits?
 
-Yes, I think that's a good idea.
+Yes certainly:
 
-Tim
+PLL_LOCK is bit 11
+SYM_ALGN is bit 10
+SPD_2P5G is bit 9
+SPD_1G is bit 8
+SPD_100M is bit 7
+SPD_10M is bit 6
+SGMII_MODE is bit 5
+RX_ALGN is bit 4
+RX_SIG_DET is bit 3
+TXP (TX pause is bit 2
+RXP (RX pause) is bit 1
+LNK_STAT is bit 0
 
->=20
-> thanks,
-> Chenyu
->=20
-> >=20
-> > Notes:
-> >     Tested on tip/sched/core 74ce3843347b in KVM guests with debug kern=
-els.
-> >     A process runs 16 busy threads for 1.5 s, then keeps 2 busy. I read
-> >     nr_running_avg and grp->cpu with gdb, two runs each:
-> >    =20
-> >       guest                   before                after
-> >       2 x 8 cores, no SMT     avg 8, cpu -1         avg 2-3, LLC set
-> >       2 x 8 cores, SMT2       avg 7, cpu -1         avg 4-5, LLC set
-> >    =20
-> >     Cost: on a 32-CPU guest, four hackbench -T processes over the limit
-> >     take 0.665 s before and 0.663 s after (15 runs each), and
-> >     task_cache_work() is below 0.01% in perf. I could not test a large
-> >     machine.
-> >    =20
-> >     Not changed here: update_avg_scale() rounds each step toward zero, =
-so
-> >     near the limit the average stays on the side it came from (with SMT=
-2,
-> >     5 threads after a burst stay excluded). Rounding to the nearest val=
-ue
-> >     makes the decision flip often around the limit instead, so that nee=
-ds
-> >     hysteresis and a separate patch.
-> >    =20
-> >     I used Claude Code to find the issue, write the patch and run the
-> >     tests. I reviewed the patch.
-> >=20
-> >  kernel/sched/fair.c | 36 ++++++++++++++++++++++++++++--------
-> >  1 file changed, 28 insertions(+), 8 deletions(-)
-> >=20
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index 2d9d3d686261..24cd99ed54aa 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -1492,13 +1492,14 @@ static inline bool fits_llc_nr(u64 nr_threads, =
-unsigned int nr_cpus)
-> >  	return nr_threads * 5 < (u64)nr_cpus * 4;
-> >  }
-> > =20
-> > -static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_=
-struct *p,
-> > -			   int cpu)
-> > +static inline bool llc_single_threaded(struct task_struct *p)
-> >  {
-> > -	int scale;
-> > +	return get_nr_threads(p) <=3D 1;
-> > +}
-> > =20
-> > -	if (get_nr_threads(p) <=3D 1)
-> > -		return true;
-> > +static bool exceed_llc_nr(struct sched_cache_group *grp, int cpu)
-> > +{
-> > +	int scale;
-> > =20
-> >  	/*
-> >  	 * Scale the number of 'cores' in a LLC by llc_aggr_tolerance
-> > @@ -1512,6 +1513,15 @@ static bool invalid_llc_nr(struct sched_cache_gr=
-oup *grp, struct task_struct *p,
-> >  			    scale * per_cpu(sd_llc_size, cpu));
-> >  }
-> > =20
-> > +static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_=
-struct *p,
-> > +			   int cpu)
-> > +{
-> > +	if (llc_single_threaded(p))
-> > +		return true;
-> > +
-> > +	return exceed_llc_nr(grp, cpu);
-> > +}
-> > +
-> >  /*
-> >   * A task counts in nr_pref_llc_running while it is queued on its pref=
-erred
-> >   * LLC (pref_llc_queued) and runnable (!sched_delayed), keeping the co=
-unter in
-> > @@ -2018,8 +2028,12 @@ static void task_cache_work(struct callback_head=
- *work)
-> >  				     READ_ONCE(llc_epoch_period), 1)))
-> >  		return;
-> > =20
-> > +	/*
-> > +	 * Don't scan for what can't be aggregated anyway. The number of
-> > +	 * active threads is only known after the scan, see below.
-> > +	 */
-> >  	curr_cpu =3D task_cpu(p);
-> > -	if (invalid_llc_nr(grp, p, curr_cpu) ||
-> > +	if (llc_single_threaded(p) || !get_sched_cache_scale(1) ||
-> >  	    exceed_llc_capacity(grp, curr_cpu)) {
-> >  		if (READ_ONCE(grp->cpu) !=3D -1)
-> >  			WRITE_ONCE(grp->cpu, -1);
-> > @@ -2095,6 +2109,14 @@ static void task_cache_work(struct callback_head=
- *work)
-> >  		}
-> >  	}
-> > =20
-> > +	update_avg_scale(&grp->nr_running_avg, nr_running);
-> > +	if (exceed_llc_nr(grp, curr_cpu)) {
-> > +		if (READ_ONCE(grp->cpu) !=3D -1)
-> > +			WRITE_ONCE(grp->cpu, -1);
-> > +
-> > +		return;
-> > +	}
-> > +
-> >  	if (m_a_occ > (2 * curr_m_a_occ)) {
-> >  		/*
-> >  		 * Avoid switching sched_cache_grp->cpu too fast.
-> > @@ -2108,8 +2130,6 @@ static void task_cache_work(struct callback_head =
-*work)
-> >  		 */
-> >  		WRITE_ONCE(grp->cpu, m_a_cpu);
-> >  	}
-> > -
-> > -	update_avg_scale(&grp->nr_running_avg, nr_running);
-> >  }
-> > =20
-> >  void init_sched_mm(struct task_struct *p)
-> >=20
-> > base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
-> > --=20
-> > 2.53.0
-> >=20
+> 
+>> 0x14 would be port 4's MII registers
+> 
+> Yes. The 53134 has internal PHYs only on ports 0-3, and the vendor driver
+> (sf2_platform.h, "sequence provided by 53134 AE") programs the IMP
+> SerDes through this page. The writes do reach the SerDes: without them
+> there is no traffic after a switch reset. In v2 I will use
+> B53_PORT_MII_PAGE(4) with a short comment, and the existing defines from
+> b53_serdes.h (B53_SERDES_BLKADDR, B53_SERDES_MII_REG(),
+> SERDES_DIGITAL_BLK, FIBER_MODE_1000X ...) instead of magic values, as
+> Sashiko suggested.
+
+Do you think you could do something like this:
+
+1. Add a serdes_map_lane for BCM53134, mapping to port 4
+2. Reuse b53_serdes_init(), the PCS ops and link_set.
+3. Add only the chip-specific PLL and 2.5G init as a helper in 
+b53_serdes.c, with a PLL_LOCK check.
+
+> 
+>> The datasheet calls this DETECT2P5_CTRL, a 32-bit register, bits 7:0
+>> DETECT2P5_CTRL_VALUE. There is no "SGMII IMP enable" bit. The patch does
+>> an 8-bit write of 1, so the macro names are misleading.
+> 
+> OK, I will name it DETECT2P5_CTRL and do a 32-bit read-modify-write of
+> bits 7:0. The vendor driver writes 1 there without a comment. Do you
+> know what the value 1 means?
+
+We have the following:
+
+DETECT2P5_CTRL_VALUE are bits 0:7
+DETECT2P5_PD (power down) is bit 8
+
+I don't know why it is a bitmask TBH
+-- 
+Florian
