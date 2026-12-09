@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849965;
-	b=0bn2FrdEYsddHYho/s2ZK15ggL8jtkUytqRbwBezBRElaOGnKaqJxFlE9ozh60zo1neP
-	 06ennTtT8XjorjPZNAFVkqiPglYZ1oKetXY79Ez4AsRDZ7LZKGyy2FPafo7kZE7U/Y1x3
-	 lO100ObV9mTlcQobixHwj4OJzDeKFHQbvkDODCJ+dYY4nJjKEuEe4LIc67AAtGO34suQY
-	 Oz+JAIuEq4VT7YEMw1FgO9FowTr/tDTeK5vUZ7iqo1G8XGV+3JCGwQyXLSBj8HFBNt2Xd
-	 u3y9a0vIvQVDc9f8ZnzIUMm6e2RBQFw3sk1CxzGM8fkOArlZCLD/EM3DOUTuq+vdA8w==
+	t=1796850103;
+	b=jKMkfwpyZYpWnoSqY9VLBvbI6Pz6cbA+BZnoeJgjeKclNHeqaU+OgZHLrN5pYrkZniUp
+	 xpFgPkUmhbKF98ayX221ecvVCs5QRx5AS336gB4Gf4jEqJGLeB7YIQBfBWWnWRdWWsEr5
+	 BpLdmSFpZ9DkkdPzN+7xiG6/rckUCacQRYZlFU4LDiCM7RkaB5WPozda56Wy3yHL9iUlJ
+	 tDlIkPkf3jFPRCqXC2cH+nxQGM31OaT/J3vDjTgYe+uOt+D21y1brejhxIURTaDTHunMs
+	 vlvWZir4ryB1CRjhUtN3N/NJv57E2JEe6PY2g/ikT1TAMrdKqQ+M8KGzecsnmD5Urtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849965;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Qoj9SY/UaX0xVjobQer+84edlY7/1P6p2NAxfDA1RYc=;
-	b=uKO1YJHMAEzLPie/L6nuLefWLnF2qUuM3+vQX1byzC/FGXZmRnqang9WEiTmfNYIqkWO
-	 0+8rTpnFdOgvO4BxSUe8vs1hdhNMgV95mkW8FxpiaZfk527+RMSa5P9rRwuPBi0fUZFW4
-	 Bo/si5KFpLGuMKdfA5xTWrxPslXZmx2UYD7BhWZvhSkv4hPMEcR6qrHYQkeoGc+efJ80P
-	 JR82MWA9cx7d5mTo08BSjKjRLDZwk3fKten9QrBiYQ+SSLXCREi19GFvICOUqWyDg3WTe
-	 1aPy5lEGHEjTm7zZNpgPHqPjfz5N1kTqL0VvbSQj9xJoT4ovNrqtlXVC55WEguPNMOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850103;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EOXCw0Nsx+oriJVPPlEO0oxklY30v82HtHvXmbbjmPY=;
+	b=j22aS+Z+6c6GBPsE7hrWP8fbtwsK+IDKlBTru0RONnus2ayyp5c5oENu9LVNeU1gZmNF
+	 +Y7NETea1Si6euvSYr+JsktaNwPKfz2DhCeziBGx+t5GYvv42+OJhNHbgG+5d8YZ+QV9P
+	 iciHwtj7wp9vqZZ598WbJMcfimt8/KdH71gyKe/rE2NT0KogORxQAnWW3uTp2imXJtrqc
+	 1lbR/Wws598rNyUlFi1QhjzEGGm2tXtiv8UNu2wlU70kgjCIhSTJMfxZC6b+hHH7bGPju
+	 z1wMKrz85FreishFWKPIFgJG7381Tl++ozAQlz4cn69kFEc8ACwKlfTAlsaMTym0mww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWaN4DK9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=illinois.edu;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A9A606A323;
-	Wed,  9 Dec 2026 20:59:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWaN4DK9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E52B1F0092B;
-	Wed,  9 Dec 2026 20:59:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849965;
-	bh=Qoj9SY/UaX0xVjobQer+84edlY7/1P6p2NAxfDA1RYc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ZWaN4DK9XI0RPNV7mKnJoXn0xwa36IRnRcu/366VSxDoweOzGN09I0Kml+ZlxbHiO
-	 NUkmHnBhHAgUtt+41vtse+97ZKd1tYUTx0zipYQ6x9fSBz9EUENfGGUXT2PIgVlEqR
-	 h+aVYn/K79F6UbIgBdo92I7sSM7WxbySsZDaMhFgw2ZaU9biqHxOOglS6Fk4+Css8O
-	 CkPAXkjuPBiGpyqfn/tKS4rNNpQwpjQ7xyJB9Hy2Ola4Wx+rNXGf2aEhfF60KX2wgD
-	 MHNHzURGyQyYPNcoNL5Y15uY5txvbRszznBSsmoy9Tu1cDNlq5r3RVQesyHq2gmeGo
-	 qd7zPMLKruBlQ==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Javier Carrasco <javier.carrasco.cruz@gmail.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
-References: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
-Subject: Re: [PATCH 0/2] Update email address in MAINTAINERS and one DT
- binding
-Message-Id: <179683684008.65207.6550699555319077629.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:20:40 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79759606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:01:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79759606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=illinois.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-8643cc4b31cso551726a34.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:01:43 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796850102; x=1797454902;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EOXCw0Nsx+oriJVPPlEO0oxklY30v82HtHvXmbbjmPY=;
+        b=QOpWvZzT7Fcut5x32tBy7v0VlHitP7HZdu1C+jL+U6vvXKn80rMEU6c5PmwlXSE6OP
+         ifrPDJsYThlvhIl0kihpoj+IJPa7NmunMzXnysVIqoAriOZ2ONsglaB3FfmNJblg1Ukz
+         i7NVN6xhpo+lJh+2gRv1/dB6yjjjFkJG8GvFgqfhFqg7QNBXlJQg7yQpFdsVexC86ciW
+         MZ0jcEBzmI1Mf8kxvlay2h8fwc77HF73hC4me4vSijXr4yxqH8dynTHa8GMTJ4dNy5cn
+         6EbSFzb9ZLIsKWCdWIf1ESLuADWoFdZI+nJW8ivlZThz2dHfQGmLA304AW9R2cvf+Vx6
+         r6mw==
+X-Forwarded-Encrypted: i=1; AL+hErHJ/9djVfqeiljQSmiFi80IKI1lZjYaMaicY4oTFYQdE4SrInvlk1c3LIFs4++yXJtWGRXaDcF57RkMNBA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/cacOs5pkzlITme3H7FqYvo0bECjvy0s5aK4S4h8cY69+iNPE5
+	1zO+/g4THRSGz96pamh6P6H2rB4d9snD97PKQM3a8Nuken7le8Itew5l
+X-Gm-Gg: AZFdTZfwZc9QQW/mAYsI4CuzWVi9Os6UE+B+GU9a/no5RpgNN8NllSLoFXyVABNAI7X
+	J3LZ8n3wBjjE+9TdUEsuHebwzHXXEQg1lEW7fxLACE+k+rFaj0GITE72AMQ91kHA/PWqIjWi2lp
+	voZMr7XJz4tKUiw6ng47DJyWpgxS9nFIB9SQS+bxJ6dAUl98rAd1RbGHkVE589zgGMwH1IwTBsu
+	sYOFViNa0YlHk03REylCZgvW6e5cE+yt0zrVitziO+mkRp0vzk4iZKDlsOx6GXIzfKYM40ns0D+
+	g05tDY6iaobenFgsE+xLK7cVBOt+C985vqGW6DSNDrFJXR37d742sOGj1KA1d/26L6CgkM+O8Gk
+	DIgFsBmju5JM+9fZ+qYMrY0KRe2kMLTf9MPcGbWCwSKMvYBBp2WUlhg9Xws/JXrK8IbQ9Uh8U9m
+	VL3Ej3QRjvqkNAJj5diwS+Kgp2ECM4104v56LyI3CVB2LTNHSnW4JNO94p0isdsz8gLb4Fl1mW5
+	mRwoOIuNdSZcMGFPX+WOHTgKUMo98+wXbzbZf5vVn2oSWhkS2QLqgcNhH/6+bYe17S/rGKMPrN1
+	UkOx9VOa3eaKcdZYRHVwWKOdVw==
+X-Received: by 2002:a05:6808:4fca:b0:57f:56ad:54ba with SMTP id 5614622812f47-57f93d9c0f9mr4226147b6e.25.1796850102349;
+        Wed, 09 Dec 2026 13:01:42 -0800 (PST)
+Received: from ise-boba ([2620:0:e00:550a:86c7:5ac1:64f7:f6e9])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960542c6sm2381957b6e.10.2026.12.09.13.01.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:01:41 -0800 (PST)
+From: Weidong Wang <weidongw@illinois.edu>
+To: netdev-bot+sashiko@kernel.org
+Cc: olteanv@gmail.com,
+	andrew@lunn.ch,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: dsa: sja1105: Limit the bridge ageing time to the MAXAGE range
+Date: Wed,  9 Dec 2026 15:01:40 -0600
+Message-ID: <20261209210140.1618888-1-weidongw@illinois.edu>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179682159107.3148.17789623330508537543@kernel.org>
+References: <179682159107.3148.17789623330508537543@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,51 +89,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1379; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ghDcCrnYAfYIsaZnr7VkdXI/FAOM58aOgmpgO+LJm8I=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlD2qV31o6wz30ybQnutryrtrVysEvJlwxcpTc4/BlZ
- 79d4k2vjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExkgznDP4PSp/ahK+o5Ug7s
- /33e/QCfSbpVyZIV6/Zn3btpJOTG4sLIsFIua861jX5HXb+F7lnD3NoyL0xUb2VF8tWr7yYbiXp
- M4AQA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 18:05:24 +0100, Javier Carrasco wrote:
-> Update email address in MAINTAINERS and one DT binding
-> 
-> The listed address does not exist anymore, but I still maintain
-> touch-overlay and the affected DT binding.
+On Wed, 09 Dec 2026 13:06:31 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [High] The new limit `ds->ageing_time_max = 0x7fff * 10` in
+>   sja1105_setup() can be bypassed.
 
-Applied to
+[...]
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+> The wraparound itself is in net/dsa/port.c and predates this patch. Still,
+> the guarantee this patch claims depends on it. Could the clock_t to ms
+> conversion in dsa_port_ageing_time() be done in u64, returning -ERANGE
+> when the result exceeds UINT_MAX, before the min/max comparison? Or
+> should the commit message be adjusted to describe what the limit
+> actually covers?
 
-Thanks!
+This is right. dsa_port_ageing_time() stores the result of
+jiffies_to_msecs() in an unsigned int, so an ageing time of 2^32 ms
+(about 49.7 days) or more wraps before dsa_switch_ageing_time()
+compares it with ageing_time_max.
 
-[1/2] ASoC: dt-bindings: xmos,xvf3500: update maintainer's email address
-      https://git.kernel.org/broonie/sound/c/0d5690b669d0
-[2/2] MAINTAINERS: update my email address for touch-overlay
-      https://git.kernel.org/broonie/sound/c/f73788074366
+That happens in the DSA core for every driver that sets an ageing time
+limit, not only sja1105, so I think it should be fixed there in a
+separate patch. With this patch, sja1105 rejects the values between
+327.67 s and 2^32 ms, which today are truncated with a WARN.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+I will send a v2 with a commit message that says what the limit covers.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+pw-bot: cr
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Weidong
