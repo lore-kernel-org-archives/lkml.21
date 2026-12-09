@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796777263;
-	b=wt9ZdHmdWhslrfrM0Ep5qYiS+/hAvR6zjwId8TgX9iENE2IuVnEvi4UABG9e+6J0HUc4
-	 o6LjIU/sL+SCGyMGoJ4KBmfoNu4dWDqY4UdZj3gK1ZQf8zlEAu9xC+e3zhrM7bL4VkOc/
-	 FacA7KMP38cghWyGnhoRY8nEyyg5kNawaUpXjVfu4WkKR9GY83PI1yRMdRl+0BWaApT45
-	 vuGw8LoaOmVK+9JOT7OrbAM5/rXpccyUtOqAyoDV1ge7zee8KOzIBgii8NeZnEPHc1k6R
-	 Dohu05LCXPVlNymWZQdcaz+STaVxfagLw5eeA4JNOlH7ImjBN9ms7ukUHUJuyc4Dgzg==
+	b=onDfwtX5XsmDDDR/nggkrY6MmB/ohoXq1YEQ51TwMLomanrGLrtt92tb6TR6HeA6vkkc
+	 SRAB4nAV8SoB1+wYT3UW2qlx65VzBQa+qS9Gt0y+X8CmADe4Bio2hW9nbnbcuKiOMRR8V
+	 5aN8R4AENJyLCKmmUpKbKiD1empdlwp0F92MkpnK4Q33zCIuyOkxKGi9BI+Yurus0zSDy
+	 dyxkiYurnlZRqhJAJKeNt5N9spXf03opKtOFUDhO4XwbxPubU3P89L65YgGi6NejmrHpK
+	 3zDX7V1qtL3h/wKLnpEoB9BpXbCSj5foNa7jnx5DY6n34eDLz1OmTOUOpLq04ZAJYmA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796777263;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NlapR0DbXJVyGV4h1js1M4qSRSBFawRzV+rA9Dd9aEE=;
-	b=FtpswEI65mm8RDwRZXnAaYan8hBQ2zLrdXfQjqTe/JpIBfg7zuLpq6joO6N2tClDk/+y
-	 iDQZIAukVtUomr6rxf0K4nvAF5l+OT2S/i1amW8XWsv38veEUpSPEjTgobHngF7y5VDLX
-	 vrpnrrPewODVWxbvNBE5HeqtABBvb4KzhgJxDMwFBjvUuG7m4FitRyL+M/wSQiiggvYLL
-	 7qVGLI/QUg208Asz36sFeTMe0RpiNkYi4qxoZNQpE+57gCiPRd22IiIlOLufw6dbPiHDC
-	 RtekkxNj4V8Jc0AbYxARnojKVx0S+KTR2oTr6v9UxXK+7yS3v6Ms1fYQm0sxsbbJ8tQ==
+	bh=E7O7+Dw9BUrBa9fH5LEQt7CM2wC/muHRtG6BJJIfC7o=;
+	b=d2cfs8e6h3eoEfFkQhZu/sAGsfrI865xfZbDpVIg3rXrKSlO77PwbxEouiu8wLdwoY3g
+	 zHn0rpm2FOYbBDR0UPSbJvCgIcuPSla6UoPg7nXDch5QU3WUpLu/oBI1jN4xcLCFw1zf+
+	 zkdcfnZPEQO8zSCyUHd4mNn5XiUsrGQvnrUnaHfBZPoFV1AB2ED/jf0b/UHTgsoEUrdsc
+	 obpr2skT/rdWZPCxskIuGOrzionIXPsmWdbvgQubUqqSuq3gVFxp7pXhltVgMLdrkVKU6
+	 rJTbF/xiiEA8JJXiEcOXeAghLClKG7yhj6iuASiBB6skv5vtZbhiBuHYTwqwMpHHH4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RktNpjr1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0OYT6BZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064BA606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:47:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD9B606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RktNpjr1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0OYT6BZ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796777262;
-	b=rogqx8csMksQh0+f51bUBblI3pgCe658PcPAmDmDQ2ENZA/Py6sUY+rLtpM2LMs0Xsha
-	 iM7ft/LsVw/bydsM7ysB+oX0v7wO+sc1GuAJOx+ruyW681tt1tZrU8B6OCZ0gZPZ1uZQz
-	 zh4G8r+r0oa9hF0MmI3bACBBHVfXyTq4QHegqNf0ZnEJqaimoVxVq0foAQwsdYl+GQGhw
-	 vrpvFLyL6YnRZQjBO5p2y4sbDk67P0sylm0xGuHi6soliu0Iq91vqn1SnIAicM62g79De
-	 Gfn7PYCxR5Kun9ZhZTOXJY7jtE5H8FVJpU+fcouXkjTk+ZmEBofvpHKJOZ864Gj2IlQ==
+	b=TZ6cRtGxQpOvklBuyfGYL58pl9Wz7+L1VGaLhY1FD6T8N7vYyq3iSCvfmeUzJNRfY4Dv
+	 z5tHc9gkVmPRfl6RgFHklFpi8p1NsPdBEPhOLL5WxcwkoYBlKWdUkXVP8Clc7hAyWl9Lu
+	 roh09DmZvPl3JDKkM6X/w6vJK3qMpimhehlNnUclSw18TXkkA1JBkt5zRWeechq37KJ6y
+	 xIpwYi6YHZrQ6zdpGJY03S7xME87WDs6120dgUGTAteR6gjvDrxUVEInu4/jFGyK+90n+
+	 YjVk381Vqd3/Bc1AuHo6ejIJL/ZOVobUvfuBjCFHQBqXdeVOqsHV81KiKAM7OY2y3NA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796777262;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NlapR0DbXJVyGV4h1js1M4qSRSBFawRzV+rA9Dd9aEE=;
-	b=FzT1hapWZebg79XCx3GMKHz+hQAH+m2Cller45TM+aXm+p1lBA5XEbDvMFsuoSXET6Lo
-	 0DHOY9TBbsdCNO6vYrR/XSYXgy14M2KqQNbMB52zl/I3cLj7V5bHw3T/eoQomZWZDQohE
-	 sN55sva5oaTPXCOvy/VsLa6WVyVlHIi/crTxlBdqoy/xjzrJwT3sQtTAtqILASoRfpuGi
-	 0JD9bw6o8DNLlirx8BXKkok7OdoqA4fo0I/YdzIrxYRtoeVIUDd95b0+0IMVRRV0mnpmb
-	 Ml6f/ryUbgTxaA2xiXJpKWHhhuM1cjCjuiz2Eyn3jq354h9cWDnuD6zqo7PJfPYTBPQ==
+	bh=E7O7+Dw9BUrBa9fH5LEQt7CM2wC/muHRtG6BJJIfC7o=;
+	b=xcmX5V9he1WrVRl6HsDn7+EU0NrVzXkEbWo+UK2JaAsj7teBHUH2UlnI1t3Dq6s8ccm7
+	 OLVJbZEw1yxkWpm6412poGj8cSOkHy5eqod8bokiC8aq8utjRLGYR03/FtDQV2Jwkl1Da
+	 E/LKJpCe2eHtuL9/rfcbJVDkL+Ur7D79WV6S7gt9REGhvnnVstoZxgOMwEuvnSa3JG3H3
+	 gS1kTkPhPZikkwBCtrKxN3+TqLML5sDAToogmUwQQOmwOlojXN4O5/BVEGTRQ4WnVDzXV
+	 c3r4N8H/G0TVjG5C+HDtQu7UXcJWLBitP5Pqf4sXTcyKvpetXVtenkxeOXg1OpZxvAA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7EE311F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id AC6551F00936;
 	Wed,  9 Dec 2026 00:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796777262;
-	bh=NlapR0DbXJVyGV4h1js1M4qSRSBFawRzV+rA9Dd9aEE=;
+	bh=E7O7+Dw9BUrBa9fH5LEQt7CM2wC/muHRtG6BJJIfC7o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RktNpjr1UgLoCZxesRfwR2ayAvVtJxGd1DONWSFJEIf7OuEH44bVTB0wk86bBP1d5
-	 KFQp/NSZI8gmmOYqVYPtFp+CqFE6VESa7kWeqkCOOmSmzPKE8l6h7rPAc1ILpNv7Yx
-	 odoc2IGUouSBcwLY3b4Tbdw7kaqt3tC0lsI0EoSdUPYijG8A/+f1tvBf+Cz8gxmW+j
-	 vcjqdHMmtX8aovIMolmry4Fa5+YnV02DGyygD/gtljgQIiaaNqdzSYn2dsZsNNT/2k
-	 bszaeUj4mjpJN9xrfG0NGLBBi7neiSRXodUdD8OuAYbSrlvVRuatgOcRqpGAWvxByC
-	 h5eY6aEIXzpxg==
+	b=N0OYT6BZhd8bJKf96aHVTJIECwGIJEW5KNVK31B26Tn3D01/jQlE/CYNYs43a8dGw
+	 15TAn07gWc4MDqK+A3Y/9eWQ1SYGFx7upUhtna9utz/qWwT+XRwCZmdM6SbqFcRvOz
+	 gL/YNsrRov8g2xu73j1nSrzPMiJj+Ly1CRVoDZ15esPnsM0IyyWygpRRaWdflRhW+f
+	 2L6N4xNRa2TXC6jurC9hZhTGFAssohoEIzNiomZoefdr18ov+jQII+GVgv/4v7F4cZ
+	 y293IerpEGy6dh4+U6Jnr02IPzbGeXA11EOrO3SJ5Yyx38jVZHzuSTeJusSLHJ+SrC
+	 MyGi8TdaDGw3g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0818C51620;
+	by lkml.kernel.org (Postfix) with ESMTP id 34E265164A;
 	Wed,  9 Dec 2026 00:47:41 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 17:47:29 -0700
-Subject: [PATCH v4 1/5] x86/alternatives: Keep text-poke batch sorted on
- insert
+Date: Tue, 08 Dec 2026 17:47:30 -0700
+Subject: [PATCH v4 2/5] x86/jump_label: Sync
+ arch_jump_label_transform_queue() with batch limit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-jump-batch-261128-v4-1-8ed8e73f9dd7@gmail.com>
+Message-Id: <20261208-jump-batch-261128-v4-2-8ed8e73f9dd7@gmail.com>
 References: <20261208-jump-batch-261128-v4-0-8ed8e73f9dd7@gmail.com>
 In-Reply-To: <20261208-jump-batch-261128-v4-0-8ed8e73f9dd7@gmail.com>
 To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -96,11 +96,11 @@ To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: linux-kernel@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796777259; l=5323;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796777259; l=5035;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=Nf0sYpNsPaWfifZzmLRs8FWmx/vforiTWzYO7aq4Ze8=;
- b=M/FnG/NzqsJQEuc//mw9IpCCO8YnK+u5jtBD40gWIc3TDmn5FewiC6CjQWC4L2xBmatSShYv0
- WbhZBjfGcTPAoakcoZe+iEH6ZytVjS1JudfGMSYRYS8/uOLIGbmS9dp
+ bh=NkmtfrphN4A2OG58Mbnc19ga2Of8vLIbkdCfLBbiv3M=;
+ b=ukDDusQECj52Y3/3jLx05EDqP+/TLPsuAtGs5jUwUyY50kbeuoXvJO/QYw6S7dm/HEYbJm+vb
+ iAPyyFqwD1LCkSrMVb0y0feJxNfrj8E1uFDHYdYoI4u9xOIg2Laadnv
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -111,145 +111,129 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-x86 has a text_poke_array of 256 (smp_text_poke_loc) poke-items. These
-must be in ascending address order because live patching runs in 3
-steps: set byte 0 to int3 (atomic), patch the remaining bytes, and
-overwrite byte 0 with the new opcode. While int3 is set,
-smp_text_poke_int3_handler() prevents torn reads by emulating the
-instruction from the poke-item, using __inline_bsearch() on the
-instruction pointer to find it efficiently. After each step, IPIs are
-issued so all CPUs see the progress.
+__jump_label_update() expects arch_jump_label_transform_queue() to
+return false when the arch batch cannot accept another poke, so it can
+apply the pending batch and start fresh. On x86,
+arch_jump_label_transform_queue() currently calls
+smp_text_poke_batch_add(), which silently flushes on full or duplicate
+slots and unconditionally returns true.
 
-ftrace adds its poke-items in address order, so it effectively
-amortizes the IPIs across the entire set of sites. So currently
-smp_text_poke_batch_add() is simple; smp_text_poke_batch_finish()
-flushes the batch whenever a new address is lower than the tail entry.
+In the next patch, jump_label adds its own 256-key producer queue
+(jump_label_queue) feeding x86's 256-site consumer queue
+(text_poke_array). When the consumer hits a boundary first (multi-site
+keys or a duplicate address) and flushes silently without returning
+false, jump_label_queue never sees the boundary, hits its own 256-key
+limit out of phase mid-batch (causing extra flushes and IPIs), and
+delays releasing -1 -> 1 on already-patched keys.
 
-This doesn't work well for dyndbg, because it adds poke-items in
-descriptor order. The resulting patch-addr order is compiler & linker
-dependent, but for builtin pr_debugs it flushes every ~1.93 items on
-average. We can do better.
+1. Split smp_text_poke_batch_try_add() out of smp_text_poke_batch_add(),
+   returning false without flushing when text_poke_array is full or addr
+   is already queued, and keep smp_text_poke_batch_add() as the
+   auto-flushing wrapper for callers such as ftrace_replace_code().
 
-Because text_poke_array.vec[] is private under text_mutex until
-smp_text_poke_batch_finish() publishes text_poke_array_refs,
-out-of-order entries can be inserted into sorted position instead of
-flushing early.
-
-Rename text_poke_addr_ordered() to text_poke_find_slot(addr, &pos),
-giving it two jobs: return true with &pos set when addr can be queued,
-and false on a duplicate address to trigger a flush - fixing a latent
-bug where addr == tail passed the old check. It keeps the one
-comparison tail-append fast path when vec[] is empty or addr exceeds
-the last entry, otherwise binary-searches vec[] for &pos, and returns
-true.
-
-In smp_text_poke_batch_add(), if the batch is full or
-text_poke_find_slot() returns false, flush via
-smp_text_poke_batch_finish() and reset pos = 0. Then pass pos to
-__smp_text_poke_batch_add(), which memmove()s trailing entries up when
-pos < nr_entries before inserting at pos.
+2. Switch x86's arch_jump_label_transform_queue() from
+   smp_text_poke_batch_add() to smp_text_poke_batch_try_add() and return
+   its result so __jump_label_update() flushes and starts a fresh batch
+   on boundary hits.
 
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- arch/x86/kernel/alternative.c | 57 +++++++++++++++++++++++++++++++------------
- 1 file changed, 41 insertions(+), 16 deletions(-)
+ arch/x86/include/asm/text-patching.h |  1 +
+ arch/x86/kernel/alternative.c        | 34 ++++++++++++++++++++++++++++------
+ arch/x86/kernel/jump_label.c         |  6 ++++--
+ 3 files changed, 33 insertions(+), 8 deletions(-)
 
+diff --git a/arch/x86/include/asm/text-patching.h b/arch/x86/include/asm/text-patching.h
+index ea09381070e8..de43b5266867 100644
+--- a/arch/x86/include/asm/text-patching.h
++++ b/arch/x86/include/asm/text-patching.h
+@@ -41,6 +41,7 @@ extern void *text_poke_set(void *addr, int c, size_t len);
+ extern int smp_text_poke_int3_handler(struct pt_regs *regs);
+ extern void smp_text_poke_single(void *addr, const void *opcode, size_t len, const void *emulate);
+ 
++bool smp_text_poke_batch_try_add(void *addr, const void *opcode, size_t len, const void *emulate);
+ extern void smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate);
+ extern void smp_text_poke_batch_finish(void);
+ 
 diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
-index efbc11f8c336..c837678f379f 100644
+index c837678f379f..034a9f1d8568 100644
 --- a/arch/x86/kernel/alternative.c
 +++ b/arch/x86/kernel/alternative.c
-@@ -2955,13 +2955,17 @@ void smp_text_poke_batch_finish(void)
- 	text_poke_array.nr_entries = 0;
- }
- 
--static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate)
-+static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate, int pos)
- {
- 	struct smp_text_poke_loc *tpl;
- 	struct insn insn;
- 	int ret, i = 0;
- 
--	tpl = &text_poke_array.vec[text_poke_array.nr_entries++];
-+	tpl = &text_poke_array.vec[pos];
-+	if (pos < text_poke_array.nr_entries)
-+		memmove(tpl + 1, tpl,
-+			(text_poke_array.nr_entries - pos) * sizeof(*tpl));
-+	text_poke_array.nr_entries++;
- 
- 	if (len == 6)
- 		i = 1;
-@@ -3032,26 +3036,42 @@ static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len
- 	}
- }
- 
--/*
-- * We hard rely on the text_poke_array.vec being ordered; ensure this is so by flushing
-- * early if needed.
-+/**
-+ * text_poke_find_slot() -- find sorted insertion index for @addr in vec[]
-+ * @addr:	address to patch
-+ * @pos:	output insertion index in text_poke_array.vec[]
-+ *
-+ * smp_text_poke_int3_handler() binary-searches text_poke_array.vec[], so
-+ * entries must stay strictly sorted with no duplicates. Append at nr_entries
-+ * when @addr exceeds the tail entry; otherwise binary-search vec[].
-+ *
-+ * Return: true with *@pos set if @addr is not yet queued, or false if @addr
-+ * is already in vec[] (caller must finish() the current batch first).
-  */
--static bool text_poke_addr_ordered(void *addr)
-+static bool text_poke_find_slot(void *addr, int *pos)
- {
-+	int nr = text_poke_array.nr_entries;
-+	int lo = 0, hi = nr;
-+
- 	WARN_ON_ONCE(!addr);
- 
--	if (!text_poke_array.nr_entries)
-+	*pos = nr;
-+	if (!nr || addr > text_poke_addr(&text_poke_array.vec[nr - 1]))
- 		return true;
- 
--	/*
--	 * If the last current entry's address is higher than the
--	 * new entry's address we'd like to add, then ordering
--	 * is violated and we must first flush all pending patching
--	 * requests:
--	 */
--	if (text_poke_addr(text_poke_array.vec + text_poke_array.nr_entries-1) > addr)
-+	while (lo < hi) {
-+		int mid = (lo + hi) >> 1;
-+
-+		if (addr > text_poke_addr(&text_poke_array.vec[mid]))
-+			lo = mid + 1;
-+		else
-+			hi = mid;
-+	}
-+
-+	if (addr == text_poke_addr(&text_poke_array.vec[lo]))
- 		return false;
- 
-+	*pos = lo;
+@@ -3075,6 +3075,32 @@ static bool text_poke_find_slot(void *addr, int *pos)
  	return true;
  }
  
-@@ -3070,9 +3090,14 @@ static bool text_poke_addr_ordered(void *addr)
++/**
++ * smp_text_poke_batch_try_add() -- queue a batched live-kernel text poke
++ * @addr:	address to patch
++ * @opcode:	opcode of new instruction
++ * @len:	length to copy
++ * @emulate:	instruction to be emulated
++ *
++ * Queue a patching request in sorted position for execution on the next
++ * smp_text_poke_batch_finish() call without finish()ing an existing batch.
++ *
++ * Return: true if queued, or false if the batch is full or @addr is already
++ * queued.
++ */
++bool __ref smp_text_poke_batch_try_add(void *addr, const void *opcode,
++				       size_t len, const void *emulate)
++{
++	int pos;
++
++	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX ||
++	    !text_poke_find_slot(addr, &pos))
++		return false;
++
++	__smp_text_poke_batch_add(addr, opcode, len, emulate, pos);
++	return true;
++}
++
+ /**
+  * smp_text_poke_batch_add() -- update instruction on live kernel on SMP, batched
+  * @addr:	address to patch
+@@ -3090,14 +3116,10 @@ static bool text_poke_find_slot(void *addr, int *pos)
   */
  void __ref smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate)
  {
--	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX || !text_poke_addr_ordered(addr))
-+	int pos = 0;
-+
-+	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX ||
-+	    !text_poke_find_slot(addr, &pos)) {
+-	int pos = 0;
+-
+-	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX ||
+-	    !text_poke_find_slot(addr, &pos)) {
++	if (!smp_text_poke_batch_try_add(addr, opcode, len, emulate)) {
  		smp_text_poke_batch_finish();
--	__smp_text_poke_batch_add(addr, opcode, len, emulate);
-+		pos = 0;
-+	}
-+	__smp_text_poke_batch_add(addr, opcode, len, emulate, pos);
+-		pos = 0;
++		__smp_text_poke_batch_add(addr, opcode, len, emulate, 0);
+ 	}
+-	__smp_text_poke_batch_add(addr, opcode, len, emulate, pos);
  }
  
  /**
+diff --git a/arch/x86/kernel/jump_label.c b/arch/x86/kernel/jump_label.c
+index a7949a54a0ff..4a7daea5ce6e 100644
+--- a/arch/x86/kernel/jump_label.c
++++ b/arch/x86/kernel/jump_label.c
+@@ -124,6 +124,7 @@ bool arch_jump_label_transform_queue(struct jump_entry *entry,
+ 				     enum jump_label_type type)
+ {
+ 	struct jump_label_patch jlp;
++	bool queued;
+ 
+ 	if (system_state == SYSTEM_BOOTING) {
+ 		/*
+@@ -135,9 +136,10 @@ bool arch_jump_label_transform_queue(struct jump_entry *entry,
+ 
+ 	mutex_lock(&text_mutex);
+ 	jlp = __jump_label_patch(entry, type);
+-	smp_text_poke_batch_add((void *)jump_entry_code(entry), jlp.code, jlp.size, NULL);
++	queued = smp_text_poke_batch_try_add((void *)jump_entry_code(entry),
++					     jlp.code, jlp.size, NULL);
+ 	mutex_unlock(&text_mutex);
+-	return true;
++	return queued;
+ }
+ 
+ void arch_jump_label_transform_apply(void)
 
 -- 
 2.56.1
