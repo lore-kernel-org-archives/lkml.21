@@ -1,100 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826808;
-	b=TS2KnyilANykK2a60TSjbIXKc18t64qhuG5O4kPJalkOT0mNh/MmeO7g6WP5M69E2D6K
-	 gPLih+A1OFlDMbY2m8CwL4PnUeJ5rIhCU2BonSWACuwDxemWanmIu/m7YO8u7rVQoPl/n
-	 MDWWGerkYJA715eDc++hkf0ce1CUDSeZcRTVdIrKwd0Aa6h9rVJOCD85/cDPfSlgNxqX9
-	 QXznKZlmmLOa2ykBFZH0fB1cJSRFw3OFo6fUg/rXEmcW406KvqiHCYLa8q/6WnZoymeUf
-	 5m/XrRLCos2Y+2oIHIcHnv7ay9PyXh10JzjF0YmT2dq14Og0MsMS6wkJgvFVQ+NC9nw==
+	t=1796826880;
+	b=2yjSdgrWIcM6h461Pkav/ZGyYV12bFjj8tDfHUkCQjxYaZOpiKpFQG7V1TqSEy4I2Wdd
+	 svpObQzy1p9cFO+N+1hqje4x3cgfCEjAmH/oGYOL8VBCPcRNzxY09y+BsMrU4YpJsjIcu
+	 ObOpbAY7BP/MtfszeMVGJuCQ6jWcmi9N9NSBW8rjkVnVIwYKkHKvsWKmnvX8kFmc9V0CD
+	 yxu2uBKEPacjz4rVU4vut9MgtRb3BJ0Ktlg5tyvJqgeASpALLK4Z9aIS49HXbJr63Rukk
+	 x1MSnsH+2CigEzuY2Dws63H5/OifPn5WP9zeb87jCFOKEeH3eBBx4i/4e9BjF+p9lMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826808;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=cwxkZURB10l4g6juwZpIz3R1cPq7sjAW86/ScgzD7SY=;
-	b=hpw0Mjvod4Ey6ZWPb9x1kjZVSH16UJe+ZSy/Odc9/C2fEVzfQKOwzBJ6O3u4+aht/+n9
-	 5ooLueTPgDDxacLryjv+CTjA0UPxO5ZN5HnEfmePZ0P7MU+2US8ZUTQh97d3lRzyP02ht
-	 6suOoh6fDl9rdCkiqq0zZYXBqhKS2DLjUvtqhoDIkRSP5yHDAmP3+WebQhcH3qwn7erFT
-	 cWXu5P7dZXL+Lw1Jkmd4aTEdi6w+GLDJ5KAHQ8df+aF84yBAe2914hOUqQROvS72Xcgdo
-	 nDnNykYK4Ba5craaYeoqEojtorW/rawXlY9SOcqD3xcMIxvccwefVAowbEzKJj/wm/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826880;
+	h=DMARC-Filter:DKIM-Signature:From:References:X-Original-From:
+	 Content-Type:Message-Id:Date:Content-Transfer-Encoding:
+	 X-Lms-Return-Path:X-Mailer:To:Cc:Subject:Mime-Version:In-Reply-To;
+	bh=nls59bcTUOl6VjdXvqQ9wUdBdUPNeqcWN3IZiu5tIjs=;
+	b=cfAUsHs7+1J6CvD8RxaODOfydwPt8H84po6qg5EL191s+2ql7i1Tv2XVbmePSG35CLI+
+	 HVpxEF4Gfg0RClsvcmTKQNbozkH3H2imkXEedOHrSjmttp30kNlK8CpI8I+o+MgRbpWMy
+	 Jcow9d9LmbsPEhy/YkUzSMfikxPB0jwql9QJZBBJ4I54gtQ7QKE2AWLVODKirJ8uj2eKZ
+	 0BgCbes86Jl3fWEcejN0WUQ+1xqzpai9l5aXu+Mx0Si4VPnm/dUXIIVDx3tv+I0QTc7PH
+	 fXHKIO37fOf49qlVzVyxBWZH9FbCYwBlXyUd91r6BEGYeId/GItRc6sTAnZiLLtrZzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FdEJf0u7;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=fwhf1jTr;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4550C606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:33:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4550C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30241606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30241606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FdEJf0u7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796826808;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cwxkZURB10l4g6juwZpIz3R1cPq7sjAW86/ScgzD7SY=;
-	b=FdEJf0u7A/V5dbgNkMcty2ndAcg3TGV8VRkT7qYIxOfsPPdwJeGBNZS9xH6Q7DIEbxrsu3
-	HCppKvdVK8j28V3ITfrCEj09MtN85qqLXYeuM9P1RgYsYux2rQBePjDhWov8FMIcAJbEKP
-	WtS2ZxfoWZAaI0FuXqlO3GGKuklQ9Wg=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-278-l0oeY07XPvGN_v4KOwFaxA-1; Wed,
- 9 Dec 2026 14:33:22 +0000
-X-MC-Unique: l0oeY07XPvGN_v4KOwFaxA-1
-X-Mimecast-MFC-AGG-ID: l0oeY07XPvGN_v4KOwFaxA_1796826796
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 4D1B218F655E;
-	Wed,  9 Dec 2026 14:33:16 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id CAE3A1956068;
-	Wed,  9 Dec 2026 14:33:09 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Henry Tieman <henry.w.tieman@intel.com>,
-	Anirudh Venkataramanan <anirudh.venkataramanan@intel.com>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Preethi Banala <preethi.banala@intel.com>,
-	Kiran Patil <kiran.patil@intel.com>,
-	Dan Nowlin <dan.nowlin@intel.com>,
-	Stephen Hemminger <stephen@networkplumber.org>,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Subject: [PATCH net v3 10/10] ice: fix unsigned stat widths
-Date: Wed,  9 Dec 2026 15:31:50 +0100
-Message-ID: <20261209143152.1367868-11-poros@redhat.com>
-In-Reply-To: <20261209143152.1367868-1-poros@redhat.com>
-References: <20261209143152.1367868-1-poros@redhat.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=fwhf1jTr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796826874; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=nls59bcTUOl6VjdXvqQ9wUdBdUPNeqcWN3IZiu5tIjs=;
+ b=fwhf1jTruEDfSEoVS7HID9G8x3RUkcK2Y+xCnLxhBX7p0wBwaUkk+ch1s4ZJuW4nurZlVq
+ KmECDsmGdHmO/qFqrIo4d2jO76KIyKdnV83sYWda57zZE8fiQWvJG2DjOcXZzmHS8qimhO
+ 9P0AUm2YH4jt++U6SrTalvD/WMVAQJfGpaWMtMwOYh0gJp+5gOXfyRzfofvkN6KHONIfpv
+ 4FKMq+WbMIfPvXqvKe7/7FWF1FQTSYIaxu0okRuOFzP9TxPUgyYgvqnTPcnrYNSRFuS5z5
+ nb8Mg/bU/725lBXXn7CVcxqpQOrLl9I6wo84MVM81HiBO8+diprVwIAyeTQPRg==
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+References: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <20261209143356.4174114-1-liuxiang.277@bytedance.com>
+Date: Wed,  9 Dec 2026 22:33:56 +0800
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b1966f8+9d59ed+vger.kernel.org+liuxiang.277@bytedance.com>
+X-Mailer: git-send-email 2.20.1
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH 3/3] mm/mglru: clean up redundant set_initial_priority() and max_zone
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,55 +73,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Mime-Version: 1.0
+In-Reply-To: <20261209143133.4163015-1-liuxiang.277@bytedance.com>
 
-tx_restart, tx_busy, rx_buf_failed and rx_page_failed in struct ice_vsi
-are u32, but ice_update_vsi_ring_stats() fills them with sums of the
-64-bit per ring counters. The values are truncated and the ethtool
-statistics exported from them wrap at 2^32 while the ring counters keep
-counting.
+Now that lru_gen_age_node() checks the summed expired evictable size
+against the priority-independent MIN_LRU_BATCH threshold instead of
+calling lruvec_is_sizable(), two pieces of code are no longer needed:
 
-Make them u64 like tx_linearize next to them.
+1. set_initial_priority(pgdat, sc) in lru_gen_age_node(): commit
+   30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
+   added this call so that lruvec_is_sizable() would see an adjusted
+   sc->priority on the first pass.  In practice it was already a no-op
+   on the first pass because balance_pgdat() calls kswapd_age_node()
+   before kswapd_shrink_node() initializes sc->nr_to_reclaim (leaving
+   sc->nr_to_reclaim < MIN_LRU_BATCH).  With lru_gen_age_node() no
+   longer reading sc->priority, drop the redundant call;
+   lru_gen_shrink_node() still calls set_initial_priority() before
+   shrinking.
 
-i40e fixed the same truncation in commit 3b8428b84539 ("i40e: fix
-unsigned stat widths").
+2. The max_zone parameter of lruvec_is_sizable(): shrink_one() is now
+   its sole caller and always passes sc->reclaim_idx + 1.  Drop the
+   parameter and pass sc->reclaim_idx + 1 directly inside
+   lruvec_is_sizable().
 
-Fixes: fcea6f3da546 ("ice: Add stats and ethtool support")
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Signed-off-by: Petr Oros <poros@redhat.com>
+No functional change intended.
+
+Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
 ---
-v3:
-- no change
+ mm/vmscan.c | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-v2: https://lore.kernel.org/all/20261207102028.1027184-11-poros@redhat.com/
-v1: https://lore.kernel.org/all/20261002130752.2597259-11-poros@redhat.com/
----
- drivers/net/ethernet/intel/ice/ice.h | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice.h b/drivers/net/ethernet/intel/ice/ice.h
-index 432da05c48c08a..a14e290ef27aff 100644
---- a/drivers/net/ethernet/intel/ice/ice.h
-+++ b/drivers/net/ethernet/intel/ice/ice.h
-@@ -345,10 +345,10 @@ struct ice_vsi {
- 	u64 tx_linearize;
- 	DECLARE_BITMAP(state, ICE_VSI_STATE_NBITS);
- 	unsigned int current_netdev_flags;
--	u32 tx_restart;
--	u32 tx_busy;
--	u32 rx_buf_failed;
--	u32 rx_page_failed;
-+	u64 tx_restart;
-+	u64 tx_busy;
-+	u64 rx_buf_failed;
-+	u64 rx_page_failed;
- 	u16 num_q_vectors;
- 	/* tell if only dynamic irq allocation is allowed */
- 	bool irq_dyn_alloc;
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 35fc2d5e0593..c4c7c55aba61 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4511,13 +4511,12 @@ static void lruvec_evictable_size(struct lruvec *lruvec, struct scan_control *sc
+ 	}
+ }
+ 
+-static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc,
+-		int max_zone)
++static bool lruvec_is_sizable(struct lruvec *lruvec, struct scan_control *sc)
+ {
+ 	unsigned long total, sizes[ANON_AND_FILE];
+ 	int swappiness = get_swappiness(lruvec, sc);
+ 
+-	lruvec_evictable_size(lruvec, sc, swappiness, sizes, max_zone);
++	lruvec_evictable_size(lruvec, sc, swappiness, sizes, sc->reclaim_idx + 1);
+ 	total = sizes[LRU_GEN_ANON] + sizes[LRU_GEN_FILE];
+ 
+ 	/* whether the size is big enough to be helpful */
+@@ -4566,8 +4565,6 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+ 	if (!sc->may_writepage || !sc->may_unmap)
+ 		return;
+ 
+-	set_initial_priority(pgdat, sc);
+-
+ 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
+ 	do {
+ 		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
+@@ -5678,7 +5675,7 @@ static int shrink_one(struct lruvec *lruvec, struct scan_control *sc)
+ 	if (need_rotate)
+ 		return MEMCG_LRU_YOUNG;
+ 
+-	if (lruvec_is_sizable(lruvec, sc, sc->reclaim_idx + 1))
++	if (lruvec_is_sizable(lruvec, sc))
+ 		return 0;
+ 
+ 	/* one retry if too small */
 -- 
-2.56.1
-
+2.20.1
