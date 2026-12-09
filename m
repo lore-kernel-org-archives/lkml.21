@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.19.78.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802749;
-	b=WMDshPTqTCsR+Q1qZImH84U8da2esizZhpDz08krKJQ5NMu8KxgVm84QN+puoEs0X7Wt
-	 393uOJtBrGJGVV2lfsUCbS+FC5gIDll0xhXeImM1ZYkMN2TF3PpZ2UaqtSgPcGdzJmP6v
-	 dycu/ympy8O+CcChsIaFEM+9kxGb4XbsclzmQfP2CaWJG3kNiiUMQU8ephU9UOB+wT1mr
-	 kkhRlLmQGaYyydPpBzSuak5aK+U5AoFECe55D/bovynO7eS0k3AiBhhC9sLRosl6YosKd
-	 WsqvVRtggI+ASWBGhkVWsv+F96AuTj9frv1oVBuilrKE7D+h5TjMyEOfgLLnPyLtvIg==
+	t=1796802752;
+	b=Iw3bd3kccMfBSSNFq8m1bfy0RPdICMEFY56EXMFn9dBXjx92HamvYuK5us37kE2w9/N/
+	 0L3ubuT9Fq+UIK5s/VDF9KXK6+7Nh8KjYW+mPPGzCmrHwKUg0ibYj7X+JIan5MweZqmSn
+	 LhIJEcnpCVFdl/etIrYk6vKVfvU6P0kjVRxW1SKfbNUrFFahpqCXMM++7qM9/10c2PLsf
+	 /NnSubkt+2FBvaT5DoqZcalFGpDrlRZyqwN04ejvlZWW0Na25dMuLHX0eop+sD8wKazZs
+	 0jKDzPwy68lbmx9oFlDeFmd9E+8fBDKxinqCO5ob6NspNEsgOcpGAVzQZKiy8TMG3WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802749;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam;
-	bh=+cP6oT0+RfTYX1i0cn9yeKqReZmNEoJxk4gsMJSJSQk=;
-	b=tjxm74SVbuwSEfdSSxsKv4IZ3FKfXk5macD0w3WkG6EjqPHQfTS6f0heVHTEmq8g8j+4
-	 y3lAgUiurbfBpwF0gmwKhZd9uQ6Sa9osLRcaFzzmgqWXk9pjAIgKhVHnZoFadnqr2Psl1
-	 yiLDcT1Z7Em0zz5inU+1MnwdvJ4L+q51D+MjLMy4fWONyZo0Fp0WuHandLFOTz82uxe24
-	 14iTgVwEUaPgTJyfQno/49WU6W5RTKVIY29hKjkvN4sAYf6CrZX4wIKoHGmsz6ypPJsDM
-	 rSZuay7ixVk25bwssAXpMxAqdKqKB8IgWPk1utSoJOtljm+5cX1p7z4x1aLXyVGXWmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802752;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=PpbBUFOx9wGZ84gnEloMjEIwqwjjF9IDzQaNB3VHsQo=;
+	b=MKAUIPNCQr+EIg0s7Fx/PnGZHEjHwd1A9c5COitXGQPrpwm26FvfbZ+j08UVDdXdQ9be
+	 cE3v5QvjfVFXN48sCxkTuL9KhEYsfNOmDFY1W3OTljkOb0qF4M8XwVHmpibi1aMqJeb2G
+	 3vU4HZZRwYUaoBZoXi9IKCTMvoJMOJgJ8CZ1zVdLbNqDodKSOzeLf/Fbkxm1kTUz6GgcY
+	 /Ks6ZnMzwkH0E/b0S5HxIQQez+FKgFKhmTCNWe91Ru8VGBiWgtuPE/p9fY8fzUHkppizP
+	 2qdtbbcKFz3dwG/x8Govbo5EekLFl6XZHu6s+opfNVwzCb6b5MrGEE8JMAp/3nTXd3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rambler.ru;
-	spf=pass smtp.mailfrom=rambler.ru;
-	dkim=pass header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=FkJ19YC5;
-	arc=none smtp.remote-ip=81.19.78.119
-Received: from carlos8.mail.rambler.ru (carlos8.mail.rambler.ru [81.19.78.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/+EcZMU";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04FF606A31D;
-	Wed,  9 Dec 2026 07:52:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04FF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rambler.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rambler.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB5A606A339;
+	Wed,  9 Dec 2026 07:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=FkJ19YC5
-Received: from localhost (localhost [127.0.0.1])
-	(Authenticated sender: minimumlaw@rambler.ru)
-	by carlos8.mail.rambler.ru (Postfix) with ESMTPA id A90C331C9966;
-	Wed,  9 Dec 2026 10:52:20 +0300 (MSK)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
-	t=1796802740; bh=+cP6oT0+RfTYX1i0cn9yeKqReZmNEoJxk4gsMJSJSQk=;
-	h=From:To:Cc:Subject:Date;
-	b=FkJ19YC5wpVEky3WqRPz1nS/8hpOAgbYhp4yZzjErZlA41ePEJ5ltWyU5ExODvBHs
-	 KTDNcJB3Bp7CUT7FYVRoLdYrZswMQneMeKLc5ie7MsIty951pZUKR8YtYJtqS3KCxz
-	 OHj3k3L/1gLJ2NTMpaFAElM47eI1VQv0RQzQVM3Q=
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-To: Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	"Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Subject: [PATCH 0/2] media: rockchip: rkcif: fix MIPI stream stop deadlock and RAW8 16-bit width
-Date: Wed,  9 Dec 2026 10:52:08 +0300
-Message-ID: <20261209075211.77450-1-minimumlaw@rambler.ru>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/+EcZMU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3003F1F00936;
+	Wed,  9 Dec 2026 07:52:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796802752;
+	bh=PpbBUFOx9wGZ84gnEloMjEIwqwjjF9IDzQaNB3VHsQo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=X/+EcZMUtM3Mz028liyfqavspcdhcCW4gcYdeINLnA1+RmvJ0eQhdc/FQ3kKOj4dE
+	 7P9WuiBCOdBlcR9Nza5vNa82430YTbk65JZrMgkU7kkPVvaYPib1eiOt5abK0WM2RW
+	 Ksi6dNkKvdIUFTtNice/osiXI+HHu0qmgzb62qQe+bCWPdaVrSUg0uJ73PrB1QCfqy
+	 HLnlz+8D/2HH5A7CIZoy1VSqI3n0owQ67CjStqR98h5BaOpk6F6q93WS6feOMhduc1
+	 b6LoDIvFtVUCpZ1j0/FjBgDNsJfFTBV7jqyBApFdZq/C9hG9aTAcot6NH5agNxZODD
+	 R9AGl3qZ5YmsQ==
+Date: Wed, 9 Dec 2026 08:52:28 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+Subject: Re: [PATCH v4] dt-bindings: dma: qcom,bam-dma: Allow memory-region
+ property
+Message-ID: <20261209-tacky-ocelot-of-control-cadfca@quoll>
+References: <20261204-qcom-bam-dma-vmid-ext-v4-1-9498ec8cac8d@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,32 +61,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam: yes
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261204-qcom-bam-dma-vmid-ext-v4-1-9498ec8cac8d@oss.qualcomm.com>
 
-This short series fixes two issues found when capturing packed YUV422
-(UYVY) video over MIPI CSI-2 on RK3568 (using dw-mipi-csi2rx and an
-ADV7280-M decoder):
+On Fri, Dec 04, 2026 at 10:23:03AM +0530, Vishnu Santhosh wrote:
+> Some Qualcomm SoCs, such as Shikra, run the modem in a separate security
+> domain, preventing it from accessing BAM descriptor FIFOs allocated from
+> arbitrary host memory.
+> 
+> Add an optional memory-region property to constrain DMA allocations made
+> by the BAM DMA controller to a restricted DMA pool. The pool is allocated
+> dynamically by the kernel, so it is referenced through memory-region
+> rather than described with dma-ranges. Access permissions for the remote
+> execution environment are managed separately.
+> 
+> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+> ---
+> Changes in v4:
+> - Explain in the commit message why memory-region is used instead of
+>   dma-ranges (Rob)
+> - Link to v3: https://lore.kernel.org/r/20261021-qcom-bam-dma-vmid-ext-v3-1-299355e8dd3b@oss.qualcomm.com
 
-1. Remove an unused v4l2_subdev_lock_and_get_active_state() call in
-   rkcif_mipi_stop_streaming(). Since rkcif_mipi_stop_streaming() is
-   invoked directly from the hard IRQ handler rkcif_mipi_isr(), taking
-   a mutex there causes a deadlock on stream stop.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-2. Scale the capture crop width in RKCIF_MIPI_CTRL1 by (depth / 8) for
-   RKCIF_MIPI_TYPE_RAW8 formats. Packed YUV422 formats use RAW8 mode
-   where VICAP counts line width in bytes rather than pixels, which
-   previously truncated the right half of every captured line.
+Best regards,
+Krzysztof
 
-Tested on an RK3568 board at 720x576p50 (UYVY).
-
-Alex A. Mihaylov (2):
-  media: rockchip: rkcif: remove unused subdev state lock in
-    rkcif_mipi_stop_streaming()
-  media: rockchip: rkcif: fix capture width for 16-bit RAW8 MIPI formats
-
- .../media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
---
-2.56.1
