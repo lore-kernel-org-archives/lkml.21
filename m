@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816113;
-	b=VtA9zzAHgnS4zDuVPilD3nLwbtpEQM4PHPcLb9xohz+zVfieDXGex2xVFpVmlDf7jPkL
-	 2ZlUb5gN2XmR6o8d6iR9XJFUoHjGQQq24JWqT2inID4OmHA1CjMK5l4XS4jj8TXoTCXyP
-	 F9Ku4QUTKNwmpWsNdXazF0Ek19nHao913rSGfOqiJGTWMvKGpCYSGBCPZbx7bv2koCiLg
-	 j218zJz0Fb0MpPfHGPOWJBiZUeukkNFlvcdz6gH7spZ6lF5APadMRJdAcccXmNOceH9QQ
-	 jx5yJ9uu7u1+nUejDOyDvKehDgBg27xRA7/k4d6NXWRgHzAv0r9TmH2It0Lj2DHrNMg==
+	t=1796816175;
+	b=cl73utwxb7Pdgj4AvlbOY4sni/N4wVaQGeV5P6wOWg/24D15sjmIAGQUP/OuRxRvp8jf
+	 1DuDbPppGbu8ywlkI/Pbe5Nao0pbMa3VXMw6TEgqgZFa1HLnHXxJivkDmsQz7XVY+45Nm
+	 rOiqqzKWv0RC2lRPB5WSCiIyxth1Kh4fIe6Hd8L3Z/V05brd4rzKcBkQTIqoVki0OleyI
+	 tHTJwwxctr2tsywLg3URslVUt/6ZviEFCtmVZ+KS9nPO3u7TUZc69Mi6tGZ2FImtvxfUQ
+	 3TvJozh/kZ2yy3wXWRhTnSnAL7AWEYYfC5O1Zs0fc7C0y98QuxeivXJSRCS5sRf6hHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816113;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qQEmXVXOGEzpIMbofzje1hQJFMz14WvS6EUTULJ4As8=;
-	b=DQ/i11wU7qveWoM+fZgdOYUBT7tqvTeq9/nMQiLVD2f/XZ8FVczXs7bHM837i7+ntNZB
-	 od/dwvYYMrBne3yiAuG+Sb3YKkVTt2wImSQlN5vFND3Xp8NkD97IXvCAxsGpBFAbt1bEJ
-	 Z8V42ymLSyVeDYM7j66MJiIa/+QtlGJzGNReEMiyF3qWuNOd/SaLQq7JSe8bNS08SU9GT
-	 oiLzUZX5Fd5/HqNtpJJ+slAdRkf0iEwV6M/X5husDg93IVb0TStHzXnv9or7w6yTpuScC
-	 WYYLhtUjfgxIW6yybLPJaw8VuPNnxljAXOMM+UGL6MivkGLBpVVH6/oxMtFUHeELCoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816175;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 X-PGP-Key:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=R2IR7hiXdCofx2uLcq47E5pY5f2HAqFbWl6RDz9Fcbk=;
+	b=mlNINeHppaZicF33fgbgJLlhyW43BhjCVFkIJufIk17o0ckDxatyOB37rS/+Kwu3QBrt
+	 7QbRDD9snw1u9bSsagDymNLzcVsd5KT2k1nc+jKnMVUrlqkFxqmRF/4eCx3uZmLgLKaME
+	 Guqs5b0j+xEdaHwB8+1kXATBEs6PVt5ZwNqeqEFtARAARPp33zRMZkMfNoMgsF5cktWf7
+	 U9nja7GiOobE8bKAnS9ZFFIpoVH6p4rJgSQXaVbqu7H7k4i2w0wZfHRuApgEtUVb3odIS
+	 7HaruV+8rpi/em1gL6NjOXVOEDvDr6Bhy8FhRpqpXPvoImrdHhu0NVrGYxNwoa1k7Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dB9nXyvc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Q+IDzfou;
+	arc=none smtp.remote-ip=95.215.58.114
+Received: from mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE778606A31D;
-	Wed,  9 Dec 2026 11:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A94606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:36:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A94606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dB9nXyvc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E105E1F00936;
-	Wed,  9 Dec 2026 11:35:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816113;
-	bh=qQEmXVXOGEzpIMbofzje1hQJFMz14WvS6EUTULJ4As8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dB9nXyvcIiECFOmNyQGZD8WpoH3uiegbX2uieNIe/cekVsHyPN96JftW5FHNtAVzQ
-	 OP+sBsc8zc4lcVgwWQ0ZG/k+jXr9+fMR1wW32Wcy4TcUqmbDhmrV0HxzQGKjSs1aW0
-	 VzMTCPLPUABd7fldjfEIbBYqRJ5459i2FdRwm5FGx1FTW++q01Scw1ya3g4nh5d6Ea
-	 H05SVBNBD1kSuetiCwpKeeRL3C/JrFPqyboOvzidG+r8vjVOeTdXOO5Goli1/bG8yY
-	 HaPgMVYt552YxqoUXcPtzxTDF9LTA82on01A32NYtqJz4jG9fChcFDxwG91Jex7P6n
-	 5GsJ4kiBtYx4Q==
-Date: Wed, 9 Dec 2026 19:35:08 +0800
-From: Tzung-Bi Shih <tzungbi@kernel.org>
-To: Daniel Balint <dbalint@google.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, Lee Jones <lee@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Gwendal Grignou <gwendal@chromium.org>, mwojtas@google.com,
-	linux-iio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	mfd@lists.linux.dev, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] iio: adc: add cros_ec_pwrmon driver
-Message-ID: <axk87KPkjKPdnHep@tzungbi-laptop>
-References: <20261208115556.3427527-1-dbalint@google.com>
- <20261208115556.3427527-2-dbalint@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Q+IDzfou
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=UGcIM7gIySP8TX9MMuh9gzL90S6BZjCKp3+Gy8aWoKw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796816172; v=1; x=1797420972;
+ b=Q+IDzfouFCdb6coaF9xaNp8EW+4HUH6KIm0egMlvLQ3eRRlHnI63hax8SaZR+3L1VZUYRYjj
+ EVTa8nkm/cyuBEMP28dHo8mSZWwRXYbhx06+JXC9nOYnC+KTn8MXYt1N099QUnxv09StDcxpWTf
+ CUee1UsliQJei3kFyuYBJ20I=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e175027cffd7abd9;
+	Wed, 09 Dec 2026 11:36:12 +0000
+X-Mizu-Trace-ID: e175027cffd7abd9
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 17:06:07 +0530
+From: Jai Luthra <jai.luthra@linux.dev>
+To: Mattijs Korpershoek <mkorpershoek@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, Pratyush Yadav <p.yadav@ti.com>, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Rishikesh Donadkar <r-donadkar@ti.com>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: ti: j721e-csi2rx: Stop DMA on failure in
+ sd_enable_streams()
+Message-ID: <axk8wCmvNs-W7B6o@freya>
+X-PGP-Key: http://jailuthra.in/files/public-key.asc
+References: <20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org>
+ <xhkdbzeuezsgo.fsf@mkorpers-koolstof.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,44 +69,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="sgbqukwahawa7qpo"
 Content-Disposition: inline
-In-Reply-To: <20261208115556.3427527-2-dbalint@google.com>
+In-Reply-To: <xhkdbzeuezsgo.fsf@mkorpers-koolstof.csb>
 
-On Tue, Dec 08, 2026 at 11:55:55AM +0000, Daniel Balint wrote:
-> Add the ChromeOS EC On-Device Power Monitoring (ODPM) driver to read
-> onboard power-monitoring ADCs (such as PAC194x) wired through the EC.
-> 
-> The driver interfaces with the EC via the existing EC_CMD_PWRMON host
-> command API and EC_MKBP_EVENT_PWRMON events to start/stop accumulation,
-> latch ADC accumulators, and expose cumulative per-rail energy through
-> IIO energy channels and a triggered buffer.
-> 
-> The driver is intentionally buffer-only (no single-shot RAW reads), as
-> EC_PWRMON_LATCH snapshots all rails simultaneously into a timestamped
-> frame.
 
-The patch looks good to me, but Sashiko raised [1] a few issues worth
-addressing:
+--sgbqukwahawa7qpo
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] media: ti: j721e-csi2rx: Stop DMA on failure in
+ sd_enable_streams()
+MIME-Version: 1.0
 
-- [Medium] iio: adc: cros_ec_pwrmon: stale MKBP events corrupt subsequent
-  latches
-  - I'm not sure there is a good way to prevent delayed MKBP events from
-    corrupting subsequent latches given the current protocol.
-  - Skipping in cros_ec_pwrmon_notify() when queued_during_suspend is a way
-    to handle the suspend/resume case.
+Hi Mattijs,
 
-- [Medium] iio: adc: cros_ec_pwrmon: PWRMON MKBP events trigger spurious
-  wakeups
-  - Avoid treating EC_MKBP_EVENT_PWRMON as a wakeup source.
+On Wed, Dec 09, 2026 at 10:57:59AM +0100, Mattijs Korpershoek wrote:
+> Hi Jai,
+>=20
+> On Wed, Nov 04, 2026 at 16:24, Mattijs Korpershoek <mkorpershoek@kernel.o=
+rg> wrote:
+>=20
+> > ti_csi2rx_sd_enable_streams() configures some hardware
+> > resources (PIX_RST and shim). It also marks the DMA as active.
+> >
+> > When v4l2_subdev_enable_streams() fails in that function, an early
+> > return is done without cleaning up these resources.
+> > This crashes the kernel when the buffer gets unmapped later:
+> >
+> > Unable to start streaming: Link has been severed (67).
+> > [ 4492.749621] Unable to handle kernel paging request at virtual addres=
+s fffffdffd829c388
+> > [ 4492.762081] Mem abort info:
+> > [ 4492.764862]   ESR =3D 0x0000000096000006
+> > [ 4492.768606]   EC =3D 0x25: DABT (current EL), IL =3D 32 bits
+> > [ 4492.773913]   SET =3D 0, FnV =3D 0
+> > [ 4492.776956]   EA =3D 0, S1PTW =3D 0
+> > [ 4492.780090]   FSC =3D 0x06: level 2 translation fault
+> > [ 4492.784959] Data abort info:
+> > [ 4492.787835]   ISV =3D 0, ISS =3D 0x00000006, ISS2 =3D 0x00000000
+> > [ 4492.793311]   CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
+> > [ 4492.798359]   GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0, Xs =3D 0
+> > [ 4492.803663] swapper pgtable: 4k pages, 48-bit VAs, pgdp=3D0000000c58=
+227000
+> > [ 4492.810358] [fffffdffd829c388] pgd=3D0000000000000000, p4d=3D1000000=
+ffbf4f403, pud=3D1000000ffbf4e403, pmd=3D0000000000000000
+> > [ 4492.820959] Internal error: Oops: 0000000096000006 [#1]  SMP
+> > [ 4492.826602] Modules linked in: imx219 v4l2_cci ds90ub953 mux_gpio j7=
+21e_csi2rx ds90ub960 cdns_csi2rx wave5 videobuf2_dma_contig videobuf2_memop=
+s v4l2_fwnode v4l2_mem2mem videobuf2_v4l2 videobuf2_common v4l2_async at24 =
+m_can_platform videodev k3_j72xx_bandgap ti_k3_dsp_remoteproc mc m_can can_=
+dev mc_evbase i2c_atr
+> > onboard_usb_dev fuse zram zsmalloc rpmsg_ctrl rpmsg_char cdns display_c=
+onnector omap_hwspinlock ti_k3_r5_remoteproc phy_can_transceiver tidss ti_k=
+3_common omap_mailbox drm_client_lib drm_dma_helper cdns_mhdp8546 ti_tfp410=
+ drm_display_helper drm_kms_helper cec sa2ul cdns_dphy_rx drm cdns3_ti rti_=
+wdt drm_panel_orientat
+> > ion_quirks backlight dm_mirror dm_region_hash dm_log dm_mod
+> > [ 4492.887132] CPU: 3 UID: 0 PID: 1457 Comm: yavta Not tainted 7.2.0-rc=
+1-00371-g40ef2669cb4a #86 PREEMPT
+> > [ 4492.896417] Hardware name: ti Texas Instruments AM69 SK/Texas Instru=
+ments AM69 SK, BIOS 2027.01-rc1-00132-gee9fc27f2a2a 01/01/2027
+> > [ 4492.908128] pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS BT=
+YPE=3D--)
+> > [ 4492.915071] pc : __zap_vma_range+0x5c8/0x1500
+> > [ 4492.919427] lr : __zap_vma_range+0x5bc/0x1500
+> > [ 4492.923770] sp : ffff800087c438e0
+> > [ 4492.927070] x29: ffff800087c439e0 x28: ffff800087c43aa8 x27: 0000fff=
+fb720c000
+> > [ 4492.934189] x26: ffff00080dfd2060 x25: fffffdffd829c380 x24: ffff000=
+80dfd2060
+> > [ 4492.941307] x23: 000000068a70efc3 x22: 0000ffffb720c000 x21: 0000000=
+000000000
+> > [ 4492.948427] x20: ffff800087c43a58 x19: 0000ffffb72f9000 x18: 0000000=
+000000000
+> > [ 4492.955545] x17: 0000000000000000 x16: 0000000000000000 x15: 0000fff=
+fb72f9000
+> > [ 4492.962663] x14: 0000000000000000 x13: 0000ffffb7eacfff x12: 0000fff=
+fb70fe000
+> > [ 4492.969781] x11: 0000ffffb7ea1fff x10: 0000ffffb7e9ffff x9 : 0000fff=
+fb7ed9fff
+> > [ 4492.976899] x8 : ffff800087c43b28 x7 : 0000000000000000 x6 : ffff000=
+80a621dc8
+> > [ 4492.984018] x5 : 0000ffffb720c000 x4 : 0000000000ffffff x3 : 0000000=
+0000000ed
+> > [ 4492.991137] x2 : 000000068a70efc3 x1 : ffffc1ffc0000000 x0 : fffffdf=
+fd829c380
+> > [ 4492.998255] Call trace:
+> > [ 4493.000690]  __zap_vma_range+0x5c8/0x1500 (P)
+> > [ 4493.005035]  unmap_vmas+0x54/0x11c
+> > [ 4493.008426]  unmap_region+0x84/0xe0
+> > [ 4493.011903]  vms_complete_munmap_vmas+0xec/0x1e0
+> > [ 4493.016506]  do_vmi_align_munmap+0x164/0x1a0
+> > [ 4493.020761]  do_vmi_munmap+0xa8/0x160
+> > [ 4493.024411]  __vm_munmap+0xa8/0x130
+> > [ 4493.027887]  __arm64_sys_munmap+0x20/0x3c
+> > [ 4493.031883]  invoke_syscall.constprop.0+0x40/0x108
+> > [ 4493.036662]  el0_svc_common.constprop.0+0x38/0xd8
+> > [ 4493.041351]  do_el0_svc+0x1c/0x28
+> > [ 4493.044653]  el0_svc+0x20/0x78
+> > [ 4493.047700]  el0t_64_sync_handler+0xa0/0xe4
+> > [ 4493.051870]  el0t_64_sync+0x198/0x19c
+> > [ 4493.055522] Code: 97fffe63 b94013e3 aa0003f9 b4002d40 (f9400400)
+> > [ 4493.061597] ---[ end trace 0000000000000000 ]---
+> > [ 4493.066226] note: yavta[1457] exited with preempt_count 1
+> > [ 4493.071790] ------------[ cut here ]------------
+> >
+> > Implement proper clean-up on error handling to avoid this crash.
+> > Also fix the error handling for media_entity_remote_source_pad_unique().
+> >
+> > Fixes: 3ed9c0a1fdba ("media: ti: j721e-csi2rx: add multistream support")
+> > Signed-off-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+>=20
+> As you are listed as a maintainer for this driver, do you have any
+> feedback on this patch?
+>=20
+> I understand that times are busy.
+>=20
 
-- [Medium] iio: adc: cros_ec_pwrmon: missing PM ops allows latch during
-  EC suspend
-  - Stop latching during system suspend.
+Sorry, this got lost in my inbox, the fix LGTM.
 
-- [Low] iio: adc: cros_ec_pwrmon: timeout race discards complete latch
-  snapshot
-  - Check received < st->num_channels instead of !ret, in case the last
-    event arrives right at the timeout.
+Reviewed-by: Jai Luthra <jai.luthra@linux.dev>
 
-[1] https://lore.kernel.org/all/sashiko-outbox-256451@kernel.org
+> Thank you for your time.
+>=20
+> Regards
+> Mattijs
+>=20
+
+Thanks,
+    Jai
+
+--sgbqukwahawa7qpo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEETeDYGOXVdejUWq/FQ96R+SSacUUFAmsZPSYACgkQQ96R+SSa
+cUVZIQ//dsNQDRnCljjisCAFh93h2FPc7tOFkxrSMQEvUtlS7h/XWUvlfnsOqCnZ
+Il8dxVFYI/55M3BRwCFA1Q5cxaX9HnuiVgoRbmevXdZCovclboGOo3Se089Yjf2L
+6BvtgSbDikUxBrntslcartyuhWALVUECoJ78eYTqSXaPhmcqS97XQevViS4o9kxa
+j0AgsXUZvDb8XjFj/IAgeP/zENQortd8Tc0dkqauSitRhOyD+g2AqXjDXLigH8Qb
+7FyGyZi+PSERsnI5CywCIRRwp0ziUwhmFh1U6gTdB4R56EPM/+2ycqWex6cP0Ujt
+JgWIsJIAP0pSoYGIJVvvyjUfQ/UVL4TI/7zDRNoHDwzr38JLoo/8qSmNqTp5obhH
+yJMG4/36u7WUZOjgWr4gDnKsQJfVntPcHJGGPTMr2WjCk4F4mPJisJo6rO6rnd6t
+e79z93cMhAKmkLV/SHycpnY00lhUI1AuKFh/betI5qm+I5E1ecdtvx6Dlm1pfTz1
+xRQiYYfjRJ2lCijxIGRhOWO9u6riYsbHMmx0e3iawIYp6aE0sfivB3v35Q+VF2oS
+/BS8PG2tk7QFC1xohgCR0Zrk2K1jWmA83yTqpGwO+32SEWsx22C7iQBrgXVKpwsW
+xuKKiRX0S94vVYjuAgoR8TCsk5wAwOt4KrrbSyC8bN73aVJibJ8=
+=N1Ys
+-----END PGP SIGNATURE-----
+
+--sgbqukwahawa7qpo--
