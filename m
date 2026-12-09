@@ -1,75 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825304;
-	b=CSxRwnnnBbaX8SpfSeka8qMKtfhx/dZ+ox9SZslEhODicSv/07gqhTfNYepjdz/dzBJj
-	 GEroFLfuhEG7w0mnixp3Hc+LSc99F04EQCkbVpEtZ3KoLHCT01P11+ZjMd/VYOx/0e8Ri
-	 BSCGOgovX148EymwoiUJVtTp0bz2dK9Ttz8eFyDJfLji6ZmB/JvOdZLyU/cv8Y3SwOeaC
-	 4nT8kFGUBooG0EVgGwkKriQOwj7HW4CRDRBgK+vYfBxYBLNcqmt3ENgefjNjQuJ9wplfr
-	 ZtmYd69tfKLgSeknKgCFsKSQJMrfIJRflF4n0vGDeFkzQrDmr671xb7luYYPlVKnmvg==
+	t=1796825371;
+	b=hiAUUwA9MbtWZyDpSjhVShj8CiynkPCo/DrFSRU02X279wo2Uhr40y+CrPC40zaZjqz5
+	 pzG+8X3uN7DHWfpfO9H7XmJycgxu8h7duUOTLi/xuwgHnfbz+VaAA65AEz677Jzg7yCBa
+	 zw04tIcdyFL7dQ8DjKiMhDQnhv1KamnpQvv1AQInMJV5PCM4XjMSOIpwSuDR34B9NS5+A
+	 sdpJDJKc+rDOVEktFttG1uBSAe9Fmxov58vSdI0KS+WMboEe7R+TXYkG0U542ANknFPT8
+	 QFvRy4H1bwCtbTdyi4J2Dw9vP10hT+GDtgAzCwadrTAH3Xk8xqym54EcukkfPBz5dGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825304;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=a7u6xScn2Wl4xsXCl7tjjhhR+NbzZdNn/WluUCAtooU=;
-	b=veRWZs5ED19bcdcG20+yRBLS/8FzI4UIV8IrXzKp1fz4XXhUIl0vYfB23It7SbxVg19W
-	 OQjK8XtKRhEW4al/d74TE0Bd6QnYZ2eBrp48ogzeWiJKGnYzGpajetdfdE11+uvk8rzT2
-	 MRwWyrKMs+PnMCY9SKG3Ae7TuArha6B2GtTKzjcQki4uhz9+HHnS3llgOMCEGikmLRQyd
-	 MtCvUZJgyzgjirbzw1V6sXAgTdGQilVt5VLOR4wMoqRuc+C5PyZeblZeAgDCKldTGkLLx
-	 gzBBPScoAz41nchIwbCKwPW1kPoHH8QknpV4lfFBnRZ4w9qCHGq5rlQgJtvl/hoygnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825371;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=oJ8k6Ofy6t0hIJrM6m897fJ1BSF72myJTLoBHTiMCkg=;
+	b=pqNTGAlHCmwHSRHE2KXT6WPUY2BcyJF1rDhwB25FGJaTotg3J6imsef1/ySxInznwOtT
+	 3as6xWlOumVIzPFoniomf+ZKINoLDhyPMn+guUBG6KHy6XElTDVsYQ9g7OjUGiPuZ88kI
+	 +m5GGjGTYAfsxDTVaiFuw106OZsby4xdoiiZS6dP0KXpxDR238A3vVZsxBlOQtGpDVVAA
+	 1tp96WzEtUM8AFfg17Z/6SZ4wPSoqXDgITXaj+1Andeo7DZ9Vc2DaPdOFVErGSvgqllri
+	 BJt7RkIe0gdyg6MocI60MB0enR7LcbDCMZUP9CnI7b0kmVOjdl0dxZB17PaqRbHPpsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TN/RYowS";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tFktdgs4;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4122606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2790E606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:09:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2790E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TN/RYowS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909211F00A10;
-	Wed,  9 Dec 2026 14:08:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796825303;
-	bh=a7u6xScn2Wl4xsXCl7tjjhhR+NbzZdNn/WluUCAtooU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TN/RYowSy3gt/MY1WyB+0ILwkMPfGw1dnlSzOIPoamWu1M9SsZy55cr/I3k7WK25f
-	 CsxVAm2fIOAmzUONBz+4gvGvt2wHszURgI1DgGK+PfnZaEugoafFqlJ9jdNHzSyGwB
-	 8Bp0h/fYiLvs5TAWqvWItsb5UFVBhaRoGo3VpiJFdVEBqZJTnZU8xWxCDQeFf/n+r9
-	 26jsF93taKTJOElwOJiV8X6vrMadQDuHaRZwsZIDYjwhqNfR97BanO4vrtMaVKwZLS
-	 SwPGJNSZrTqDUNPKTj/QPFNBXrN4KEFEgwztmoeEKBiGhEitEz3VAUHmYsnN2c6jUb
-	 friNe0ydaJTxQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 44EAF1980052;
-	Wed,  9 Dec 2026 09:08:21 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 09:08:21 -0500
-X-ME-Sender: <xms:1GAZazboGy-x46ye7W4bXzZ9MPLm5XWJ-Vtjamfjpbd9Z5zucHaCFA>
-    <xme:1GAZa58y3F1e0a_QHZyTEs1OGxGUGDopi9lDlIM9nbdg6a4zNXiDx1YJkZ4-y-mGe
-    LvC_sns74-sQRnUZqJmt4hGIH-DqxNLjWIxI93wxKjxW3Li1mAM5-7c>
-X-ME-Received: <xmr:1GAZa1lye3MHgoR7sjMBy5DMppPUtvML3bLdN24fDqaTo-xf2kNNqDcNog4Fv_CfSIvZkQ>
-X-ME-Proxy-Cause: dmFkZTFORSxzMWMEj9wbamGGbJoSjO03lrkozHvuzhazxJ+qA9dIFMPHvZtES0kWDnc6D3
-    jrfHxbS7Bgde8u2X2VByPXvRDzfQFHycW5h5HHJDa/ZYGufnSlGkj2h4KYYRzNkVKr2QV7
-    7AKZ46KoTHdIo/YnPrI91GTIau6CeuJAuAcXItmpo8adTTqSVjodSW1DPx+Gr/6Dssridd
-    Rtt0EmeuqMUAHT7ZteAbWxYUh9rJs5OMMnf74O7IpAMRJcOlQaCvnwzTHBIqBcopfmQV8d
-    HX+BDvix5Voo1sZOW8CLGho39yttFiT6+7J3bcq2VDJLlfmduu6FPx7gGxx5pU7ImRvOrE
-    WL5GWpapjGrCGFYR79GISKsj9l8qUZvI18u0fY+3zCMUahU8JhgOm37oyK+kP+cMdaEbAW
-    7N+uua5FHV+ucfwXXRKptB0LHgkPqP5SSGyAufk6PRiG53/k0+JV+nN70gfoS1cn60VUoe
-    Uf7IHpqNJaj3Uf56iZcWtyqweXjN/cMko/PC3pA2mTzmE/ahrOTXAEs4W8oT6Tw2nfrZpf
-    hbUgMHFuxa/3hus+MU4yORDv+2vJQMkCKyvD0YX+rIugtm2XcCW7araKLZ5fi+EIcjvacf
-    BmbC/c3uWNiCbebvkSdbMCZBG6HPfOTG0oD02FC0KV3/m01vvogzoTIIlGmg
-X-ME-Proxy: <xmx:1WAZa2YFC2DDjGtubypsXz20NLSPvz50mbrS7dW6H-j3yGmzJ4lzLA>
-    <xmx:1WAZa1N45E2ZiJgslqN0ph-C2BZxkNodgalBn-3IbYagpnLvJXHrNA>
-    <xmx:1WAZa2cLbDS93zpaMH8LzGHlUZTp4IR5kcpMst8zo70jRhscZ1Ni9g>
-    <xmx:1WAZa7GAL6_lggMlsViwbhMjdex8bYum0eADLUixFQEArna2uxixeQ>
-    <xmx:1WAZaxsdazfeCoROQPvSyAe8zlGNeazO9m6B1u2Vjzkmoj_1anhY3BN_>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 09:08:17 -0500 (EST)
-Message-ID: <19c091c0-cd08-4591-93ae-12b1167ea36e@kernel.org>
-Date: Wed, 9 Dec 2026 15:08:17 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tFktdgs4
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 7CEA44E4192C;
+	Wed,  9 Dec 2026 14:09:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 49774601DE;
+	Wed,  9 Dec 2026 14:09:29 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 383E311ED18BE;
+	Wed, 09 Dec 2026 15:09:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796825364; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=oJ8k6Ofy6t0hIJrM6m897fJ1BSF72myJTLoBHTiMCkg=;
+	b=tFktdgs47I+KV2G+jEQzO+pvLagP3DQNWKYSKrlX23/8EbZ7KX23qleRgm20Gb+fIHKL3g
+	2sRRnrN1QmvolrqotBujQdOIAeiLUcM4EQyZjmrYDdyan557ACDfpQXNaFy1zhm+kvvaNk
+	Zn5snikEScdD+qRwT55ghZKUmqGpxx0whofmSG4H+UttcLrgTW010WY+l776bhSrpSkbfw
+	Q8781nct64bToZr7a5Mq1yaE4r9MqSMAtfIKkAuydF4QvK/37VQ2yl1k8TYL0w1xmj8+hb
+	AIkdh7Fh3DhZaIOAqLBU/V4ApDyiZK4zKz5mlfRoEuGvUq2QvpDECd2oKE7L6w==
+Message-ID: <3aa0cf42-6055-4156-ba52-587ce18b326f@bootlin.com>
+Date: Wed, 9 Dec 2026 15:09:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,30 +63,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] rust: const_eval: add `#[const_only]` attribute
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Gary Guo <gary@garyguo.net>, Eliot Courtney <ecourtney@nvidia.com>,
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
- <20261203-cv-v3-2-bf8bfa2593cf@garyguo.net>
- <CANiq72kLjbotSDAnhKvp1a9jLnBoQVbPd49hjwbciHFikj_04Q@mail.gmail.com>
-From: Danilo Krummrich <dakr@kernel.org>
+Subject: Re: [PATCH] drm/vkms: init vblank after modeset
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+Cc: Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter
+ <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Harry Wentland <harry.wentland@amd.com>,
+ =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?= <jose.exposito89@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261209090712.478143-1-oaroraetimis@gmail.com>
+ <179682289807.2752957.14542667601623158033.b4-ty@b4>
+ <axlY3HIZC25cC6ii@Oarora> <46a087ee-aace-49fe-baa6-f53c6a3d7122@bootlin.com>
 Content-Language: en-US
-In-Reply-To: <CANiq72kLjbotSDAnhKvp1a9jLnBoQVbPd49hjwbciHFikj_04Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <46a087ee-aace-49fe-baa6-f53c6a3d7122@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/9/26 2:21 PM, Miguel Ojeda wrote:
-> Greg/Rafael/Danilo/Johan: could you please give a quick Acked-by for
-> the diff chunk above?
-Replied to the series.
 
-Thanks,
-Danilo
+
+Le 09/12/2026 à 14:49, Louis Chauvet a écrit :
+> 
+> 
+> Le 09/12/2026 à 14:37, Oarora Etimis a écrit :
+>> On Wed, Dec 09, 2026 at 02:28:18PM +0100, Louis Chauvet wrote:
+>>>
+>>> On Wed, 09 Dec 2026 10:07:11 +0100, Oarora Etimis wrote:
+>>>> drm_vblank_init() registers its drmm release before vkms_modeset_init()
+>>>> allocates the CRTCs, so the CRTCs are freed before the vblank timer is
+>>>> canceled. An in-flight commit can re-enable a CRTC after
+>>>> drm_atomic_helper_shutdown() and re-arm the timer; the timer callback
+>>>> then runs on freed memory at the final drm_dev_put().
+>>>>
+>>>> Call drm_vblank_init() after vkms_modeset_init().
+>>>>
+>>>> [...]
+>>>
+>>> Applied, thanks!
+>>>
+>>> [1/1] drm/vkms: init vblank after modeset
+>>>        commit: 45fbe4a3df446c5beebba91b5c4cd2c377e8c7ed
+>>>
+>>> Best regards,
+>>> -- 
+>>> Louis Chauvet <louis.chauvet@bootlin.com>
+>>>
+>> Dear Louis
+>>
+>> Sorry,please hold off on applying this one i found problem, and I'm 
+>> working on a v2 ring now
+>>
+>> I will send it soon
+> 
+> Too late :)
+> 
+> The issue don't break compilation, and kms_plane was green, so that ok.
+> 
+> To avoid this next time, if you find a bug on patch that is already on 
+> the mailing list, please inform as soon as possible.
+
+Ho, sorry, it was reported by Sashiko, but it was not in my inbox... I 
+need to remember to check the mailing list and not only my inbox...
+
+Is it possible to configure something in sashiko to get a copy of the 
+sashiko reviews when I am the maintainer?
+
+> Just send a new series with the proper Fixes tag.
+> 
+> Thanks,
+> Louis Chauvet
+
+>> Thank you,
+>> Oarora
+> 
+
