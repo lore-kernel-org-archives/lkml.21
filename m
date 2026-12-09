@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842854;
-	b=kxan3G3k4FE/2IYczbn8Lcoe8P4Bw8wNiQd9NF4SaY67Qa4Y1qziXi2RKpAE6RPFpBZh
-	 v20LG7Vm0EhrosU+1dIwKnVsjD3ErNMroSufV5NzJsuSiakVtLG1QG85KfLpZzgfhCdmh
-	 uGnaJL3MOfCKsAizsblJHgwMscQy5aZgS6x+6sx5U2+spjZwp7zaY+oOSLK7UxuVfq77e
-	 52Dkon8mbQgEHG0xdWJXk4PfL4nw96mnJQK4O6UzTvOuBSlzO1ZAQm2gzSCVhUrltHn+4
-	 liIQI2GNbA3Hb88pRk3caqyNV3pQMo6VCxVYRBbKw/9zHieFtnz65pvm8VBP0XvXikQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842854;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=XtULciNAuBrFTdlbokP7Qe7Ba3mgl6xIV83k86D8AO4=;
-	b=v7cwPSA5vR1+A5nClLTwsMjzczbVvxE4/YW6nzhuzeZn3WKDCv15YHOgKNIS4+bmA57c
-	 e7QP6yW9EOvKF+yNRJ6RPoATUVQPiUnyhjX/jBHTJ/NLj0w7xmVfuDUo72ohpo7/UeWan
-	 B63yII6VE/GlL7Fqvc5EOOqqZl0F0FNsp+uJcj1Chmfsco0SWFHOLLRNDfE/Y4i7dNblo
-	 zNKKzA/DWWBSiuDNseHffkGgegBZ7X1oZdiV8ViCo+ApJrRixqVtjyyiqLTlwz2dduVUe
-	 0Zw2ttc19cmD1STXjwKjZGtWoJvqfh+IJ7skSs6Q+koo3TvpiZRa7NvNIL9IdRxrQkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=SsvRFWCx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796842860;
+	b=uw6myPkV84gFCYReHj+BhnX9KCk7waNsFMqYj3+ItuNuMGK1DuJabrKCmBeApg94LPnw
+	 IXsSQODyP6rydxxGBol65UdKO9+rmCfJTu6znY/PxmVwGoc7SfD5ikPpJ9MzDVjsMplNP
+	 WB3aIzXitDvl/imPVzzFfQNHPcqRg8NBdyp/rc8/iy3Yyl3Yg74LHJ7VvrCHpx4N4wbhe
+	 P4w9wk4cJC3cWyNgGAtW+KPi0F9JlxQpjqaVmsjr4fSKMz9D4uP5u7ersS4DOYGXZX1Ws
+	 Inss9VmdjpzHDx6eqgD/forkvnkh3tkHU2VYxAqPGgdp4EJye2bljht8Q0cPO7Hg50g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842860;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/toKbiKrbJhHOBVAYsmlVoCFylwgtdpAlUn6tbjSZtw=;
+	b=qCA/2UaThy7VQjfoQ7AY2drqDr8qM4dx1OKqT8KZTGl2iAXwUb5qTXMzYYCinPWx2qPp
+	 YSExXnUw4QU93kwOLV0x285fSDB2YcejBFhM3Ixn6bnSRttq3pCpGDPYOyJbMhp9kxbB2
+	 DWqdJk4C9yjmiMhIwlmhAWcadgie5KENNVOVqxmESSu1+kXgJu1PY4n/SewZ+yApcHjj6
+	 FF/grRLiaJSlWloDDMqbzWSzmnndpq+snDjxaZdgO9615pzp/6OyGZQbFuCQ6koigRUdw
+	 HE5NR5WTBK9qsXKOtgC8GRDfrvqwDMgMkVbOlbjlCUKZmDr8zN9hdmXQoNzK9EBeDeg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5AVsuCU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C5AD606A68F;
-	Wed,  9 Dec 2026 19:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C5AD606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BB5A9606A325;
+	Wed,  9 Dec 2026 19:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=SsvRFWCx
-ARC-Seal: i=1; a=rsa-sha256; t=1796842807; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=mzdyHxr2KV6ypLOPIXyoFVbvHrKoBtNLlk1pjnDBIRTL2xGATCVtnKFYZuO9jyzcdECDA8SW2EMf6w+8TX4b2MxNjZVzKioYaIf3dMjC643AHTUuVO19JdBhbqLqYSv/KSa3VQh5GgBKekHHimg+zHxEoftRk1zrCBLJ9t3wQVY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796842807; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XtULciNAuBrFTdlbokP7Qe7Ba3mgl6xIV83k86D8AO4=; 
-	b=KOyYJYVcAiL+aTxs7AV5WLUugdL05nvXpQWzWG/kD6crOVjeXlwy25hxb27lCr26xF+HK61LLHcQq145uOhvYG1EWLhoyBc2spF2JQEqYqUo7Hqti6isGbGUPTNeneNaetLxwJGFAk13wNsW3jHIpJY1XjtjOxFb4w0P2nTYX2k=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=daniel.almeida@collabora.com;
-	dmarc=pass header.from=<daniel.almeida@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=SsvRFWCxT5R/eydc62gdhTWwet+dL6XH3Gve6Uys6QxoBfhD6md+sjPMTEj11c/7B6A1ZDUSFWg9ZZAlTo61mQUqa2Ey04QPpR1IYZ7lw2BUkHdNq7jnvmbC1TVPelTasZFuom/dN7f6pj7eSvfHbPukuoUOJFTyP2Ui85GkQHE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XtULciNAuBrFTdlbokP7Qe7Ba3mgl6xIV83k86D8AO4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796842806072440.51928360883437;
-	Wed, 9 Dec 2026 11:00:06 -0800 (PST)
-From: Daniel Almeida <daniel.almeida@collabora.com>
-Date: Wed, 09 Dec 2026 15:58:49 -0300
-Subject: [PATCH v7 5/5] rust: clk: add `ExclusiveClk`
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5AVsuCU
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 197311F00936;
+	Wed,  9 Dec 2026 19:00:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796842860;
+	bh=/toKbiKrbJhHOBVAYsmlVoCFylwgtdpAlUn6tbjSZtw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=C5AVsuCUQqQwQSQusHCFCkk7CFL9/M2F8p1Qtgy45ZuXiEer7jY5TlWh55bL7GVuO
+	 Xi7qqv2oNppGOJStTHkUgPhAaVfLxbtLE4w1d1Z1iz6qFAuzepFDk9uxwIUJlkC21+
+	 LtaftHYl5Wr65cG3X5yDRTDQEmPv2guY24KTjcp7fp0HZSCNaIcHibMMttEchIEhKJ
+	 uy2KblpWHKtDMH8rdA0A+HxDlX3RUwItHtUdN9DUUdFD6AfLawD6wRc3jf2gpj4c6g
+	 9+9gnDagcmIWVjOPAXM9yrqGrYBsuaUKAip0WHQVyUOz4rujmGCNpD2DmXVxAXIwvq
+	 w31XqE944Rp0g==
+Date: Wed, 9 Dec 2026 21:00:56 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Josef Bacik <josef@toxicpanda.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	Andrew Halaney <andrew@amutable.com>,
+	Jeremy Bingham <jbingham@gmail.com>,
+	Tahera Fahimi <taherafahimi@linux.microsoft.com>,
+	Serge Hallyn <sergeh@kernel.org>, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC v3 00/90] cells: a container as one kernel object
+Message-ID: <axmlaLoAthLdmoP9@kernel.org>
+References: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,176 +61,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-clk-type-state-v7-5-98ad23e9dc4d@collabora.com>
-References: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-In-Reply-To: <20261209-clk-type-state-v7-0-98ad23e9dc4d@collabora.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, Danilo Krummrich <dakr@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
- Fu Wei <wefu@redhat.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org, 
- linux-pwm@vger.kernel.org, linux-clk@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Maurice Hieronymus <mhi@mailbox.org>
-X-Mailer: b4 0.15.2
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261105-b4-cells-v3-0-bc9095937a84@toxicpanda.com>
 
-Some drivers derive their configuration from a clock rate and cannot
-tolerate the rate changing underneath them. In C, they claim rate
-exclusivity with clk_rate_exclusive_get(), after which the clock
-framework refuses rate changes from other consumers until
-clk_rate_exclusive_put() is called.
+On Thu, Nov 05, 2026 at 02:56:51PM +0000, Josef Bacik wrote:
+> v1: https://lore.kernel.org/all/20261019-cells-rfc-6f4c85415f29@toxicpanda.com/
+> v2: https://lore.kernel.org/all/20261026-cells-rfc-v2-b41d7e0c95a3@toxicpanda.com/
+> 
+> v2->v3:
+> - It's the patches this time and not a link to a branch, 90 of them on
+>   top of v2 of the cred series [2]. Sorry. I tried to post it in pieces,
+>   and every cut either left a first series that wasn't a boundary yet or
+>   needed the core rewritten. So it's one series, grouped so that you can
+>   find your part, see below.
+> - What a cell may do to its network is a slot, "net-rights", and not
+>   CAP_NET_ADMIN. This is the big one, see below. A network namespace
+>   that the cell owns, which v2 had as an option, is gone.
+> - No capabilities unless the builder names them in the new "caps" slot,
+>   which is the bounding set as well. uid 0 of a cell comes with nothing.
+> - File capabilities are ignored in a cell, and a cell can drop from its
+>   bounding set without CAP_SETPCAP.
+> - A spawn can name the cgroup it starts in, at or below the budget, so
+>   spawning into a cell that runs systemd works. (James, Christian)
+> - A cell can make cgroups below its budget. It can't touch the limits of
+>   the budget itself.
+> - The host runs no usermode helper for a task of a cell, so no modprobe
+>   and no request-key, and a core dump doesn't go to a pipe or a socket.
+> - cell_info() tells the builder which block of ids the cell got, for
+>   netfilter and routing rules that go by uid.
+> - A uid= or gid= mount option can't name an id of a cell.
+> - The owner and the group of a tun device only count in the cell that
+>   set them. A cell of one id could attach to the tap devices of its
+>   maker.
+> - New document with examples, patch 2.
+> - Rewrote the commit messages, and reordered the series by topic.
+> - Rebased onto v7.4-rc1.
+> 
+> v1->v2:
+> - Spawning is an empty pidfd, pidfd_open(cellfd, PIDFD_EMPTY) and
+>   pidfd_configure(). CLONE_EMBRYO and task_configure() are gone and
+>   clone3() is untouched. (Christian)
+> - cell_kill() is a system call of its own.
+> - A pod is one cell and not several that share a network namespace.
+>   (Andrew, James)
+> - The network is set up from the outside and handed to the cell, like
+>   the mount tree.
+> - No "net" slot means no network, no sockets but AF_UNIX.
+> - A cell changes nothing in cgroupfs outside of its budget and nothing
+>   in resctrl, which took a hook in kernfs.
+> - CLONE_NEW* being EPERM in a cell is written down as a position and not
+>   as something that is missing. (Andrew)
+> - Fixed SO_PEERPIDFD and friends racing with connect(), and files owned
+>   by an id of a cell being left behind outside of the budget.
 
-Add ExclusiveClk<T>, which takes a Clk<T> in any state and holds rate
-exclusivity until it is dropped. ExclusiveClk::new() calls
-clk_rate_exclusive_get(), and dropping the ExclusiveClk or calling
-ExclusiveClk::into_inner() calls clk_rate_exclusive_put().
-ExclusiveClk dereferences to the Clk<T>, so the rate can still be read
-and changed through it. Since a Clk cannot be cloned, the ExclusiveClk
-is the only handle to the consumer that holds the exclusivity.
+PIDFD_EMPTY is a force majeure choice over clone3() as Cells is a
+namespace group with parametrized constraints. For runfd() using
+clone3() is the only possible given that it is a launchpad for
+task_struct. Just addressing this on surface disperancy. Both are right
+on what they do.
 
-There are no users yet. pwm-th1520 will be the first.
+I've done a lot of exercises associated with Cells:
 
-Based on a patch by Maurice Hieronymus.
+1. Read the LWN article.
+2. Read the source code.
+3. Wrote UCell uAPI emulator (runfd() + BPF LSM).
+4. Described how bad idea Cells is.
+5. Described how good idea actually can be.
+6. Played with the idea of Cells-over-runfd().
 
-Reviewed-by: Alice Ryhl <aliceryhl@google.com>
-Acked-by: Danilo Krummrich <dakr@kernel.org>
-Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
----
- rust/kernel/clk.rs | 102 +++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 102 insertions(+)
+To summarize, I've done my homework, but the reality feels still
+distorted.
 
-diff --git a/rust/kernel/clk.rs b/rust/kernel/clk.rs
-index f4f2f8d046af..bf614f3834d6 100644
---- a/rust/kernel/clk.rs
-+++ b/rust/kernel/clk.rs
-@@ -802,6 +802,108 @@ fn drop(&mut self) {
-             unsafe { bindings::clk_disable_unprepare(self.clk.as_raw()) };
-         }
-     }
-+
-+    /// A [`Clk`] with exclusive control over its rate.
-+    ///
-+    /// While an [`ExclusiveClk`] exists, no other consumer of the same clock
-+    /// may change its rate. The rate can still be changed through the
-+    /// [`ExclusiveClk`] itself, which dereferences to the [`Clk`] in its
-+    /// current state.
-+    ///
-+    /// The [`Clk`] is moved into the [`ExclusiveClk`], and a [`Clk`] cannot be
-+    /// cloned, so only the [`ExclusiveClk`] refers to the consumer handle that
-+    /// holds the exclusivity.
-+    ///
-+    /// Since `clk_rate_exclusive_put()` may sleep, an [`ExclusiveClk`] must not
-+    /// be dropped in atomic context.
-+    ///
-+    /// # Invariants
-+    ///
-+    /// `clk_rate_exclusive_get()` has been called on the wrapped [`Clk`], and
-+    /// the matching `clk_rate_exclusive_put()` has not been called yet.
-+    ///
-+    /// # Examples
-+    ///
-+    /// ```
-+    /// use kernel::clk::{
-+    ///     Clk,
-+    ///     Enabled,
-+    ///     ExclusiveClk,
-+    ///     Hertz,
-+    /// };
-+    /// use kernel::device::{
-+    ///     Bound,
-+    ///     Device,
-+    /// };
-+    ///
-+    /// fn lock_rate(dev: &Device<Bound>) -> Result<ExclusiveClk<Enabled>> {
-+    ///     let clk = Clk::<Enabled>::get(dev, None)?;
-+    ///     clk.set_rate(Hertz::from_mhz(24))?;
-+    ///
-+    ///     ExclusiveClk::new(clk)
-+    /// }
-+    /// ```
-+    pub struct ExclusiveClk<T: ClkState>(Clk<T>);
-+
-+    impl<T: ClkState> ExclusiveClk<T> {
-+        /// Takes exclusive control over the rate of `clk`.
-+        ///
-+        /// No other consumer of the clock may change its rate until the
-+        /// returned [`ExclusiveClk`] is dropped or [`ExclusiveClk::into_inner`]
-+        /// is called. This may sleep.
-+        ///
-+        /// Equivalent to the kernel's [`clk_rate_exclusive_get`] API.
-+        ///
-+        /// [`clk_rate_exclusive_get`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_rate_exclusive_get
-+        #[inline]
-+        pub fn new(clk: Clk<T>) -> Result<Self> {
-+            // SAFETY: By the type invariants of `Clk`, `clk.as_raw()` is a valid
-+            // argument for `clk_rate_exclusive_get()`.
-+            to_result(unsafe { bindings::clk_rate_exclusive_get(clk.as_raw()) })?;
-+
-+            // INVARIANT: `clk_rate_exclusive_get()` succeeded, and the matching
-+            // `clk_rate_exclusive_put()` is called when the `ExclusiveClk` is
-+            // dropped or consumed by `into_inner()`.
-+            Ok(Self(clk))
-+        }
-+
-+        /// Releases the exclusive control over the rate and returns the [`Clk`].
-+        /// This may sleep.
-+        ///
-+        /// Equivalent to the kernel's [`clk_rate_exclusive_put`] API.
-+        ///
-+        /// [`clk_rate_exclusive_put`]: https://docs.kernel.org/core-api/kernel-api.html#c.clk_rate_exclusive_put
-+        #[inline]
-+        pub fn into_inner(self) -> Clk<T> {
-+            let this = ManuallyDrop::new(self);
-+
-+            // SAFETY: By the type invariants, `clk_rate_exclusive_get()` was
-+            // called on `this.0` and not yet balanced, so this balances it.
-+            unsafe { bindings::clk_rate_exclusive_put(this.0.as_raw()) };
-+
-+            // SAFETY: `this` is wrapped in `ManuallyDrop`, so the `Clk` is moved
-+            // out exactly once and the `Drop` of `ExclusiveClk` does not run.
-+            unsafe { ptr::read(&this.0) }
-+        }
-+    }
-+
-+    impl<T: ClkState> Deref for ExclusiveClk<T> {
-+        type Target = Clk<T>;
-+
-+        #[inline]
-+        fn deref(&self) -> &Clk<T> {
-+            &self.0
-+        }
-+    }
-+
-+    impl<T: ClkState> Drop for ExclusiveClk<T> {
-+        #[inline]
-+        fn drop(&mut self) {
-+            // SAFETY: By the type invariants, `clk_rate_exclusive_get()` was
-+            // called on `self.0` and not yet balanced, so this balances it.
-+            unsafe { bindings::clk_rate_exclusive_put(self.0.as_raw()) };
-+        }
-+    }
- }
- 
- #[cfg(CONFIG_COMMON_CLK)]
+The lack of real examples are causing this. I have no touch how this
+would work doing its thing. It has a complex topology, which is fine,
+*if* it works.
 
--- 
-2.56.1
+What I would like to see is a more like cloud infrastructure type
+of example. E.g., trying to map Cells to K3s would be something
+worth of considering. Making it work and fixing up Cells while
+doing it and then demonstrate the integration.
 
+The goal ought not to be or look perfect. On the contrary, exposing
+the bad parts makes up a great discussion topic, and we can then
+over here squash those one-by-one.
+
+Br, Jarkko
