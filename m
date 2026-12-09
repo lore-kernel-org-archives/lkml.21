@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796777264;
-	b=hN/6hey+PU20Xz4WfL4BMqevRd//V3XBSmLH+jHIDlsG9OIAR1LsDKHzMx4hWRAv1e4Y
-	 ax7N/P6Poe1Gt7CWVZm4OpjLRrsabjMZtZPrIRlZLQnU8gTclosvQsk9Haco+RhQvhs2U
-	 UNloC4bQ6Gfox39YWREIPxNycvXrH8fudrqzf6AmaamNJjoVkgommvhWbbWLM4TrhqNL4
-	 iDSrmnyWAJPSXOtSmj7tBlZxOczKFlX43LtgNkcRg0WF1i1l1fdNvp66rD+JtWcDdCgH4
-	 b70rO+PnWq6VFri6Ilt5sKRs2aEeYzs19+3ajiJOx9wLkxkZZ/NL3b3XCtuVUhKDV8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777264;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eff8tEMaIEavOqMSrzz90EtmSs50s3bZl8lU03blAxQ=;
-	b=BS9SI+lFUlDgBQsISAABzIuiMZOsVIyzfHEVZONfIUG4soFFCzS0wheBKw5edxfajyof
-	 wV4mWOVSP1vHWamlcAC3P+h3YGhl6TnPIMzydE/wUOoW+MNJZIory4QnswYLc4JW2xNMu
-	 0PX1MVz0zsLP3MQMz8g4BWfD1+3jnbeE6Im6eqBxz8KeirLQncMAX1RbbHe6Ka3H493Yt
-	 2O4lTPhlsJTHn6E35/XNTygylAqNwnZspisAsVF5eTYXgzypOZgi+XqDgGJueQd2cfJd+
-	 zSpSddMFrHFAJu6hAJ1iH2S9UkJmb3GxH726nfF06qs+/TTDvS1LRbPsGm7TLUC2RLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eg/fw9Qh";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD42606A69B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:47:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eg/fw9Qh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796777264;
-	b=z+nK1rjG9hdo327DnMGvWmYbEvJzGIRnwI7ntnGEVqUJgq2oLEKEwpzEgbreszYwkBkO
-	 HfQBSMXkLs0fg4P651kAGuP2Z7Xg2IYSEc21QRtubYfkkJN/UadTGETWaX7J8F0D8/MFo
-	 TP0EPlBao63f0C1XUZwNkzJXjSWYny1pjYeC52tyxDThNobDIMQdqwERFw3E7PIafIQwB
-	 J57uwWok2tNAxJpPmfr6hviVIjEdpaoDGrUPFSmnMNsCxBi3SHlOIXcS5eKnMVseBI5GC
-	 6VrQNTcewDWNndYeZDqcCyIE1EdNBj2xfXY+mC+ZDaCgFYTtIc91bC/7eRAM3+iCqfA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796777264;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eff8tEMaIEavOqMSrzz90EtmSs50s3bZl8lU03blAxQ=;
-	b=zUIZfjTQC/R9CkFMOpYiVT21qz02oAemrXIF9uObeyp7lnhnEI73cxuOyjCmQ2uWFORL
-	 2S8DppNDhDrv6AUSjqu33tSvlap2vIx5Pu00MySKG5HYkO23nMN/swY6YhnnyHBh3Fk9J
-	 5IGFiRHBH8h/TgMdpHisvI/EDe6s4bsJPI6RTjY+ATvuAYsrOgHAlwa6xw5idaEJfFic8
-	 IM/7Ut9gM4hHQZkCJiNDVdnlbKdvjrjwf+FOuXwv3k2YOmSeMbIlyyr8j2+W3v6xxpymG
-	 4BL3wDxDMOHpl4gV9qd0rMOYzlbW/tlX3CpGzqQGVXiw2gQNtFMDN0fyvm6m/slf/7Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796777309;
+	b=yByA9FBox3nDn/eJ8onq0RJkfObbb9aNYmBM69s3httUUfE8NeiwBLvdpZAHndpUJPbm
+	 ZvdgbMZ1xJstd477hM8RwEuKH12cH608omnlw1Ro6FfteuykgRrqL2me9iNOO5PfZ0Czg
+	 ut0NzOt3aDAgAE9W1AnMrPczaQiX58owRr5flIwfSn4dg2zQrvGYkowopBOVhvOYty9YW
+	 2xM5TQlzbixNMwx9nrP7KSqufvDRFbQv0bYD2iA22KZUIfyGSHI2/ZBqM9J8O3UzxF1nl
+	 OhK9e5OC2/lPpNp3DW+ZToe2nMKAdYtqoCnxMtD3IISgDODvipRrC474WFZoUukLPeA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777309;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=8aBAxg+ToZfDpMYcDtuC0JeAC3QwykT0uqFrV8KeRkU=;
+	b=p/wyG9N80d5uNxP6qF+r8RRylEkrXcINANL0a2zAEts/sWltwWa3EkXas+49g47TPno+
+	 YvrjC2IVvj/spcr6M525WuIhn6NaXSKbHOayS3J2LNP8vdMWQcdpRgqBE3Qm/G7+SjYQy
+	 Ov64IX3zJV7Cx5671yg9vFR9d/ds05esrE9LiSDBeBed5WCz+QPxd3oFqPvv64lqZHkGm
+	 UcMtv4JZy+kD/CEH5keukmsn2owFQnvMoit/CEdOASMsSb7QwDIb7tiPIljG658OD/TQu
+	 Lmib763SdVePfjNvbJsPGjIDfTVDuNU5js/PXH2M0ZL29yCOOD7/30xeSa6gcDhnO2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 13CDB1F00A07;
-	Wed,  9 Dec 2026 00:47:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777264;
-	bh=eff8tEMaIEavOqMSrzz90EtmSs50s3bZl8lU03blAxQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=eg/fw9QhLEP0r1CllB1t5bOM4hJ9JpOhoIwWO5PEOt6M85LEjiK4L/2ecXtj9X7No
-	 5t18ayhTUHVRFTgsIV7GThGBLKn1q4Lw1iI30r3qkoqb5asPp8H/EvO3ahmqsgeuJ7
-	 Hzmb6gKzgEv7IjNH23lHRuC5KpAmzWQsolFhj2zcO24kVUKnPMWUN+zOJtIU+B+/jW
-	 vj1iWXVXSk1+f+3MLk3rI+0JmLGdIkyrmHUvFID4g7lTxttFOMZMKe6dkoxKic1uO2
-	 new23yvDHtLH5AGtPcHiScX25cshBwYngslYCg5ncDoYijSLM+XeSRUtELhasthmcj
-	 +bDsNu61MceMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 905E251652;
-	Wed,  9 Dec 2026 00:47:41 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 17:47:32 -0700
-Subject: [PATCH v4 4/5] dyndbg: Batch static branch updates across queries
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BCD606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:48:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36BCD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-862ac6a951dso177666a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 16:48:28 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796777308; x=1797382108;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8aBAxg+ToZfDpMYcDtuC0JeAC3QwykT0uqFrV8KeRkU=;
+        b=aLjddYLXydlYIAuu4ju90pe2URf7b9mk4EBvOJBGERnB0MRdC9XwymYoc51xss44h9
+         MoXM5otymSadfiYKzG6OM1ZFYCNaWLGvMJOWnUFvKKfDbXTLZusJEckXrajw48hu4OKe
+         BHl1ovdJ4RA4/9xpwYNh5J0VKqOY9dZIgRI8POXfn+q0OEnkOAizzMHa0XqE+NS/L/S3
+         Q5uuLinDpUn6/V79zPv97Ze9W/P6uY4Oq1ymYNQ1ZKaSj9DyWA++dHn889d8RPn8Gfkd
+         1OQSciz8xSgaMK2RGQGiq4MpP8NDFqtdm8/ohOP/xxgpRadjdeUCZACfjJw3vlfro1qU
+         JiPQ==
+X-Forwarded-Encrypted: i=1; AL+hErE930a5Y1jd7vGPPDD0QrYDaFg80Y1cQIyMGB70lBlkpEITm3f3uO/l6QmrOd6/k8RIEHD6U6Sm6s7fk84=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGoXfOhJ6qcyY3qiYcTBBe+eSZsYnAJ0sg4v/AI4OWFcfV1aDiQ
+	Jwl5Q19t05ikDt3gRE0kjV81hfiB/SLx6D9LV7TIF2soGY3F2C/sP8YQUX1RiR0hWbDec/D7JI7
+	Bsw9huP5xspPrQ1daVSUkwie8MDK1ldyn5FSwNhqiAPtNch/JUWcTYplvbPg=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,141 +58,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-jump-batch-261128-v4-4-8ed8e73f9dd7@gmail.com>
-References: <20261208-jump-batch-261128-v4-0-8ed8e73f9dd7@gmail.com>
-In-Reply-To: <20261208-jump-batch-261128-v4-0-8ed8e73f9dd7@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
- Peter Zijlstra <peterz@infradead.org>, Josh Poimboeuf <jpoimboe@kernel.org>, 
- Jason Baron <jbaron@akamai.com>, Alice Ryhl <aliceryhl@google.com>, 
- Steven Rostedt <rostedt@goodmis.org>, Ard Biesheuvel <ardb@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796777259; l=3737;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=3nDQ8dGv6DiuAB8FPHMmWpoE3ZayR0ivy0+eNK9CmQ4=;
- b=7iohufbqysOjmpnUBFUUMHY9hzL31Ei4VtqMzwnXrB9UIr9s3XeJr9G2k+Wtp3kVthc6OhX98
- Ttycpg8uFrvAqcNz/k0lySE3XaClhIlPaCOGTkGhQRjII8qgid5nJi3
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:1a25:b0:574:54c:4dfb with SMTP id
+ 5614622812f47-57f93e39010mr892032b6e.15.1796777308171; Tue, 08 Dec 2026
+ 16:48:28 -0800 (PST)
+Date: Tue, 08 Dec 2026 16:48:28 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b18a55c.88da4ad6.39c832.01f4.GAE@google.com>
+Subject: [syzbot] [net?] [afs?] KCSAN: data-race in idr_destroy / radix_tree_delete_item
+From: syzbot <syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com>
+To: davem@davemloft.net, dhowells@redhat.com, edumazet@kernel.org, 
+	horms@kernel.org, kuba@kernel.org, linux-afs@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, marc.dionne@auristor.com, 
+	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
+	willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Jim Cromie <jim.cromie@gmail.com>
+Hello,
 
-Enabling or disabling pr_debug() callsites in ddebug_change() currently
-patches each callsite's static branch synchronously, triggering one
-cross-CPU text-poke IPI sequence per matched site. Because
-ddebug_change() also acquires and releases ddebug_lock on every query,
-semicolon-separated multi-queries cannot coalesce updates across
-sub-queries either.
+syzbot found the following issue on:
 
-Hoist ddebug_lock and wrap the sub-query loop in static_key_batch
-inside ddebug_exec_queries(). Disjoint sub-queries (e.g.
-"class A +p; class B +p") coalesce into one shared text-poke batch,
-while overlapping toggles (e.g. "module foo +p; func bar -p" or
-"+p;-p") automatically flush the pending batch when revisiting a key so
-the first state settles before queuing the reverse transition.
+HEAD commit:    007722b8211f Merge tag 'net-7.4-rc6' of git://git.kernel.o..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+console output: https://syzkaller.appspot.com/x/log.txt?x=1531b5d9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=12de098a40e11adc
+dashboard link: https://syzkaller.appspot.com/bug?extid=6ec884d5767e64c7dfea
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-1. Replace mutex_lock(&ddebug_lock) and mutex_unlock(&ddebug_lock) in
-   ddebug_change() with lockdep_assert_held(&ddebug_lock).
+Unfortunately, I don't have any reproducer for this issue yet.
 
-2. Acquire ddebug_lock once in ddebug_exec_queries() and wrap the
-   sub-query loop in scoped_guard(static_key_batch), flushing all
-   queued static branch updates before releasing ddebug_lock.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/52c1f39fbd9b/disk-007722b8.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/fdf892b8b3f1/vmlinux-007722b8.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/9573335853f3/bzImage-007722b8.xz
 
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+AI-generated root cause summary:
+`struct rxrpc_local::conn_ids` is an unlocked `struct idr` designed to be
+mutated only by `rxrpc_io_thread()`, but `rxrpc_clean_up_connection()`
+unconditionally calls `rxrpc_kill_client_conn()` ->
+`rxrpc_put_client_connection_id()` -> `idr_remove(&local->conn_ids, ...)` from
+arbitrary teardown contexts including `rxrpc_destroy_call()` scheduled on
+`system_wq`. Additionally, `rxrpc_release_sock()` only flushes `rxrpc_workqueue`
+(not `system_wq`) before dropping `local->active_users` and stopping
+`local->io_thread`, allowing `rxrpc_destroy_local()` to call
+`idr_destroy(&local->conn_ids)` concurrently with `idr_remove()` running in
+`rxrpc_destroy_call()`. This produces an unsynchronized data race between
+`idr_destroy()` writing `idr_rt.xa_head` and
+`radix_tree_delete_item()`/`radix_tree_load_root()` reading it, as well as
+potential races against `idr_alloc_cyclic()` and `idr_remove()` on
+`rxrpc_io_thread()`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=6ec884d5767e64c7dfea
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+6ec884d5767e64c7dfea@syzkaller.appspotmail.com
+
+==================================================================
+BUG: KCSAN: data-race in idr_destroy / radix_tree_delete_item
+
+read (marked) to 0xffff88811c274128 of 8 bytes by task 29 on cpu 1:
+ radix_tree_load_root lib/radix-tree.c:391 [inline]
+ __radix_tree_lookup lib/radix-tree.c:758 [inline]
+ radix_tree_delete_item+0x2e/0x290 lib/radix-tree.c:1420
+ idr_remove+0x2f/0x40 lib/idr.c:156
+ rxrpc_put_client_connection_id net/rxrpc/conn_client.c:48 [inline]
+ rxrpc_kill_client_conn+0x73/0x140 net/rxrpc/conn_client.c:736
+ rxrpc_clean_up_connection+0x1f8/0x3c0 net/rxrpc/conn_object.c:335
+ rxrpc_put_connection+0x179/0x250 net/rxrpc/conn_object.c:380
+ rxrpc_destroy_call+0x1f4/0x2a0 net/rxrpc/call_object.c:694
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0x583/0xa90 kernel/workqueue.c:3580
+ worker_thread+0x56c/0x770 kernel/workqueue.c:3661
+ kthread+0x248/0x2a0 kernel/kthread.c:436
+ ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+write to 0xffff88811c274128 of 8 bytes by task 6353 on cpu 0:
+ idr_destroy+0x156/0x190 lib/radix-tree.c:1564
+ rxrpc_destroy_client_conn_ids net/rxrpc/conn_client.c:67 [inline]
+ rxrpc_purge_client_connections+0x68/0x140 net/rxrpc/conn_client.c:145
+ rxrpc_destroy_local+0x15c/0x190 net/rxrpc/local_object.c:451
+ rxrpc_io_thread+0x1f58/0x21a0 net/rxrpc/io_thread.c:579
+ kthread+0x248/0x2a0 kernel/kthread.c:436
+ ret_from_fork+0x146/0x330 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 0 UID: 0 PID: 6353 Comm: krxrpcio/0 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+==================================================================
+
+
 ---
- lib/dynamic_debug.c | 42 +++++++++++++++++++++++-------------------
- 1 file changed, 23 insertions(+), 19 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
-index 18a71a9108d3..1659c0604b18 100644
---- a/lib/dynamic_debug.c
-+++ b/lib/dynamic_debug.c
-@@ -170,7 +170,7 @@ static struct ddebug_class_map *ddebug_find_valid_class(struct ddebug_table cons
-  * Search the tables for _ddebug's which match the given `query' and
-  * apply the `flags' and `mask' to them.  Returns number of matching
-  * callsites, normally the same as number of changes.  If verbose,
-- * logs the changes.  Takes ddebug_lock.
-+ * logs the changes.  Caller must hold ddebug_lock.
-  */
- static int ddebug_change(const struct ddebug_query *query,
- 			 struct flag_settings *modifiers)
-@@ -183,8 +183,9 @@ static int ddebug_change(const struct ddebug_query *query,
- 	struct ddebug_class_map *map = NULL;
- 	int __outvar valid_class;
- 
-+	lockdep_assert_held(&ddebug_lock);
-+
- 	/* search for matching ddebugs */
--	mutex_lock(&ddebug_lock);
- 	list_for_each_entry(dt, &ddebug_tables, link) {
- 
- 		/* match against the module name */
-@@ -263,7 +264,6 @@ static int ddebug_change(const struct ddebug_query *query,
- 			dp->flags = newflags;
- 		}
- 	}
--	mutex_unlock(&ddebug_lock);
- 
- 	if (!nfound && verbose)
- 		pr_info("no matches for query\n");
-@@ -573,26 +573,30 @@ static int ddebug_exec_queries(char *query, const char *modname)
- 	char *split;
- 	int i, errs = 0, exitcode = 0, rc, nfound = 0;
- 
--	for (i = 0; query; query = split) {
--		split = strpbrk(query, ";\n");
--		if (split)
--			*split++ = '\0';
--
--		query = skip_spaces(query);
--		if (!query || !*query || *query == '#')
--			continue;
-+	mutex_lock(&ddebug_lock);
-+	scoped_guard(static_key_batch) {
-+		for (i = 0; query; query = split) {
-+			split = strpbrk(query, ";\n");
-+			if (split)
-+				*split++ = '\0';
-+
-+			query = skip_spaces(query);
-+			if (!query || !*query || *query == '#')
-+				continue;
- 
--		vpr_info("query %d: \"%s\" mod:%s\n", i, query, modname ?: "*");
-+			vpr_info("query %d: \"%s\" mod:%s\n", i, query, modname ?: "*");
- 
--		rc = ddebug_exec_query(query, modname);
--		if (rc < 0) {
--			errs++;
--			exitcode = rc;
--		} else {
--			nfound += rc;
-+			rc = ddebug_exec_query(query, modname);
-+			if (rc < 0) {
-+				errs++;
-+				exitcode = rc;
-+			} else {
-+				nfound += rc;
-+			}
-+			i++;
- 		}
--		i++;
- 	}
-+	mutex_unlock(&ddebug_lock);
- 	if (i)
- 		v2pr_info("processed %d queries, with %d matches, %d errs\n",
- 			 i, nfound, errs);
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
--- 
-2.56.1
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
