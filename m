@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796820627;
-	b=D6nbhcIgW4qU120+zXjv8hW/dai7x3xJs4cId+HqTLVryc+mlSYeuOjFhCO1w4s8DT4K
-	 ANdR5l1qZLiejcZ8mhjFLbvc88DtLYHwjvZuWG7pjCalmBzewqfNt4S1+4PNasSd6OD/j
-	 HUkAZ9FDCZ3P/Ry/2qX29J6PUhSXAaey+TdAnwvsbBihQoFb4TxYqm6NIlrpOOoqqcSPP
-	 xPuzUs+DoNqnAJ9BsoNaMDNCu0XGRx5z56qZZSw2N/v+wkA+LR9InLztaQUwct+Its9R6
-	 iOhBSl5l6ok/dzIn2jYyO3qSFj15IAC6oHipVyt2whr7/aa5ntKo3OhN/lJvVkzJTUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820627;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-	b=DprpuIvpGwbMYClcouD5zdnSUl2TASCk9TCk1vgyDw30Bdn8VMwyJ1K2smpGiOMTNQTW
-	 9cjqp+uFr7PzY9CTOVR6Euq+p+6faz4iQt4Bhf5wBoOHvEgUFQ16gnIxNWZeoL/BMqgC+
-	 SVeDcz08OAzLQrYGIg6vfgPt3VXttTWjIPoSH/yAo9DJM+TFhOJaYp+gf91VCfy1QAeeM
-	 nafC68vIfLvEjAfLH2zwjLtXvv0ZbXZRO/sPLabMRCq4s/x0M+Yp0wdK1FfyFb5Ntf38a
-	 Nak6IicXuIN9C4XXq3xGxEIeMuhAE2081hek+lbUXxfEOSgwNVOQZqAdTOREXoHYj+w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796820641;
+	b=qY0ymAj6NUa35mZaGz6aLGQKe9nAxmOZA5ToDkeGudJfAVHLxYPFN9Uyd/Lrbft/7nJF
+	 2LC6DrDsEj6wzUBUzA4CZO43zuPLe1eq5QcYTvSeJEZ6B+tK3bCFf4LHKveycSUpl5pPE
+	 IU7AOIa0kE72Yzay7mb5VZyfhWlkNUGevGU6tNArvka61sUNjzP16tF2W0M+gGxb3SXfY
+	 G+CCtxHsFBdYLOm+o/y6TF9xALkwlH6j/fzdq4fLZpvI+cy0LoflBlTczpwYVWIh+W9lz
+	 XimcaT+pG7OW4+oXBur2AoQsJXrKi80b6Vdp1RMyK1J2YGFk37BiPfu19F0eKUxx1ig==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820641;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=6LoxHFcE7PdHq0BcsqssctDKXtbmkhCossaj52nLEIw=;
+	b=rGjqBv0m20p9YsCY42/ta9EePsufdOOWY+1ZpdX8ZccUntqUoOJMlcl0SwXmkdRD9zG4
+	 fBGirWF4FSYATta3NyEPe3EUGzRbs5a9Y+Pn3CMIeDysr7WH8HTOLQbaESkyQ/BaN1PJ8
+	 iOWCBzdFG2dn7byIM+cHmdZQ41iKA8MnrcQUeQleWtCYQtkBfdqG4qbcYjMonFKtJZkPi
+	 0cQbu9B+YmYOuguPuxO6Xxt49JI3XkdUFRmGU1wOemX4RDDny3dPuNktBmoT75k7AdaUj
+	 3ptnroFQskP05aPqYJ08KH7kvL0BJoWlXVLsdKbGPnTP1zZv9KTzGPniAQfE79KptRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=viutmFLi;
+	arc=none smtp.remote-ip=202.12.124.137
+Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03BE606A69E
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:50:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A03BE606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFFF3606A687
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFFF3606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b724a664ebso8223737b3.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:50:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796820625; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Y90p+WGiJE8P+HGtl9FSKEoyXcZkU9NDEQv0qn9CY6f2xqwBQiP0lAOydDg1ZLlYMj
-         A1Xa1/TDXO98i1lJEfLyppO4WG1gsH9RqVasDFtvzvhtE3FWI6H0MtZVdWm4E+lAlrfy
-         wHVoB2BkB7Ct+kPusJWDSSHa50NB6xsC+RJ81cFL62TjZjZU8/oE5RDeseoKBVTLS4ev
-         AapaC3CH2mRvTyVGTmeHsNwxIDumt0iSjvWqrLkzgXN88a5/9cMMXMMjzzNxY0BQNy4r
-         4qtBIOp+c3EzWZJapT3UHAkJMMyAxNR3iOsIjcNSD1ikkTUvIfOJS3lzGotLOMHfUt87
-         8F0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        fh=YYIlUUFcqDi9x+XhIo82NSZJhRO/Fi52sGnmEd/68o8=;
-        b=LABIgb4WTO2gLPsntrUHPQjPeFpIfW02dKJ1cECAEOxxdhIF//zZa+F8lLw0K+PEuS
-         sD4RJWSjqni2QHhedI083LLNKri16u63fSlnKNTzPGoa+bQ4x3Jrcv0UM6YiA5ARxA8I
-         4xUkWkCWowugAf8V0rR/XCaFGURvQhI7sXndYA67yu3ESIO9lv5MXivu39z/f4OCoiI9
-         3mL4XdgANoICdIf3QV+IHLiKGPHI8J7bHfiITcmM0gUGvSwFhJDAUbUnhRJbeMfzobpp
-         IjSbs3L+8KcokfA3n4+S6lLDOAvmFmEKgELfRpWRVd9vDdan989+KBCqk599iBiuNhYG
-         DExA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820625; x=1797425425; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        b=T3IqWswBkSrvih/SLAJGcaqcopSkiMWz4xZJaXfxAwiplE5XfV3C4vwwWbbZkQd3Oo
-         z5u1Wzc4du+OAxFud/l9BVn8gwb4U0oX8qNo+3jTQxv4lQtLNM/paXoigXK5yN568Hny
-         Q+3rbuWdl0iLURjvlmA5vTVXYjoIxYMsxGPx2crpjg85GQ37cmVSiSwy7+zH9fXYmuNR
-         e9DoPHc9ssffNXVk/2P/Wm/RBlI/XlZtOVHj8KhtI3aC/GMpgG6e3BgTFXIyT3C2NaIm
-         Q8RRbUQ7oG3BT/1T7LdlJ0agVuWb6js+QQ1o1hlJmZDzgA1gP4t0YYkS8rdPhM2Fe9Eb
-         wnpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820625; x=1797425425;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
-        b=kSPVN4lrh9vwFRJOeJEaLT+5iZoyhvWtNLmDPPhgiD6RVvUji2XRCroRIgd9mKB/CA
-         0n5rJykZCG8VimnkIZEnkv60uGf49oXXrXCgSgnDATRJ/C7hcbv3Dga1TJdh4ZIFMYQI
-         Xnb6ZdX31Z3o4JJVKuWY1u2V0DPsAKDYEue964Ww4VeNB7AL4Y/9kKkKEUxAgIa9hZni
-         5cBWu8TdPjVjcrYvzXoMqDetyNwnCXg8tWJtvE2o8ddUYM72Ikbj69O/HovXtYRsXj12
-         zMgaWfPa5TewJ5cFDF+qG/U2gF2fK+4sUPbq7cKsfj6n0mw0jdFZdsjF6iTJkVWwILb2
-         n8Yw==
-X-Forwarded-Encrypted: i=1; AL+hErHzoSSAF7SP/pt91c9IfDd/xPnjeeifBE1jc9pIq5TB4ResM+JUhyRY99oYle5GE0ithmAss13zjEzwABw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RXr++O81WEKY4t4SxLt6yBzSR3hFxJRLOvgz2gpwbXglCjmL1
-	FdoTJF7OWhVOV7wZW+3SYH7CsQ5Qxi5FguARk4ngztOfwlozQmstEvRFFGelg9XVAOj0YQ18aI6
-	P81/Ow+RcUN8LkDdNuoUH8MwhrwR0deM=
-X-Gm-Gg: AZFdTZdcePKFIv6WNxiUoQxwgt3R3cYYVfm7ccYkcaYPeNp6wbwykub1iT4caCSeuMR
-	ZKx3gxEzU4X5SF/ZePGq2CIVzQzOIofI9GtC4Q7rYA/mrZIqEytJupeln4TWGhJy79bX2S/xWu3
-	BudFQRK9vHaYDBULhBLyZASD8npvl85cgwAYEC2wUe1fZoXZD7EWIbvW9XAdVlnGh88+Hiqz8Dc
-	wsdW3jgF00v8BIu5MP0IYd9BswHBwUln8RM6gT/vvRxS5KbqE/ArDaiI2MxS/IzKxOEuOwXZoZn
-	XxCOSw7rQRJengXRYjurIT5rNQ4yKuxVL59SQbWPWppPvp2AsVxMZl14oOD+9WECs2pbpxuyECv
-	wukegFFwWp7t3KVYvhlEERF3s/5rZH7AGSAqweMJgkWz0hLYfRqYL+COPyYU4GFCZAEeh5n2ZID
-	+hvsV3aVe3mdSP8L+HkAzB+PH76B++X5CT8vqc4+DSRNOXdL2cMhWkHwmQTobs+qOxwBE79leYx
-	QPSJ26SFUg7vRY=
-X-Received: by 2002:a05:690c:c50d:b0:8a9:e801:231c with SMTP id
- 00721157ae682-8b735a55821mr8169117b3.20.1796820625450; Wed, 09 Dec 2026
- 04:50:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=viutmFLi
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id 51E021300DA2;
+	Wed,  9 Dec 2026 07:50:39 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 07:50:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796820638; x=
+	1796824238; bh=6LoxHFcE7PdHq0BcsqssctDKXtbmkhCossaj52nLEIw=; b=v
+	iutmFLioG5jVl90ySago6FDMLab1wIXGvrMPIQ3LC099YVjbGJNiVEeSk6H1LDHI
+	xbL2v07Mg8SqRL/aaCRDP/Y9ZoNhki5saEGXnFNR0kHw/RqDRAlTK5bbF3vN4r28
+	maLV/Xr206vrQnXxIKiWG70V1Rj2M47h8h5Dw+FNUC1omwyzRY9eo4eR79mE8HUN
+	t6hX1WooW8X/Z0ZAN42ok19BAo0BVWoNxRO7EqE8POfZ1sMfIGHBmkV8/WwlnjWe
+	voK05Hq+dxwdkiEraYIyCM5n7Q7hRe6C1yUcRnGd+9WC/pVMHdy5716NnfpEKcaX
+	q2Oqg0dQC2QP2KfjfLP/Q==
+X-ME-Sender: <xms:m04Za3udZofKjmuwskfet0TWPSQUfU63wW-HOTfz2azIydk-nnv5OA>
+    <xme:m04ZazRjIItNRt4iDA8bq510SM1h2_lsvzC_eBqx1wCbs72Tobf3vTx68KYYQxe-v
+    tyUMMZt3ezD3ZbsJcVIdXxfMHZblypq8bXIWjuhbE4RMh6fy7Z8g5I>
+X-ME-Proxy-Cause: dmFkZTGd6bRW6ZsrTmr0NbkkFgvwPEmeROf+lqa2htKsGL3g7RB6M5c80JnOunoUny1umr
+    mmDxtm95THCit4niv+mfUtT8Drmylrh13nJSvFHBwZ7/YDHhqhM34+uwZs/aETFZx6qg6a
+    drp1r1h+Nbl4krwtNzbwf4ZohBGk3D/taar9I/25LFFyTBzG7XU7lE/B/2ELO/dNZoDBNq
+    1xJBpjXLNK9lhFdPttmOoDIN0WB7Eaz5c+Het07r3zvgAx+I65AeCt1doLdp74zIGwya4k
+    VyKjhhNocsodcWYBNldF3GIQNjgbd2+2reZ3ETcaJq7RDjuSTlI/QmABkh4YLpV+9BlAjS
+    SfAgOyUU3ChePrOCHhk7OCpQuTU4uV1hA3QiENznD1feJgmfDALd+BX5G8lG3/oYLfKWZa
+    q+uqBehNmFM/ha3k8WkF13Ua20UdgpZI/Xo4Li/izit0ozQbrwQGHLGCzmjAAZmNe8KZht
+    aykb9iZNejMuVkfwm5lCR0EZHnOknWLwzSNxlpOPwmI/aN8A+VQ3DC8RdlMUw/BDwox3sD
+    LIGuejIKaowakaTr4H+C9U6Ol/VdTVpDKiIZY7dA4kmBvZjpuc19zOGydEtWOGJoaxKi/L
+    L/Y1T8aNzxfaLAlFKGHXM1lQ+3NTwZie0zMzIccQeIZFsX3Ydm/zl7QLXrhw
+X-ME-Proxy: <xmx:nE4Za7N155UB9--ayF4fiiG52vuLSa7Xpoe6hji9O7sJ_JPTtokxBA>
+    <xmx:nE4Zaw4OgBGV3nFhg6vnnziVbgAV7-KkqfA7VFuQYlRbUAf6OEWfLQ>
+    <xmx:nE4Za5QGF6dzVxKDgOKBgHXzKUPSS08gjbTWiBoUmRhLEgTdX-aj6g>
+    <xmx:nE4Za1DJ9DueGcOHKfIvIDtNNLFhpB7Oan0Axn9KGkhNdzin-m8msw>
+    <xmx:nk4Za5NWagcw77t8CuGn2hR2AZdEZ4Xq1QZYh6OwGOooJBk370n5fo_I>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 52630F8009C; Wed,  9 Dec 2026 07:50:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,52 +83,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
- <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
- <20261207-untrimmed-justice-525cc8fe8bed@spud> <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
- <20261208-endorse-bazooka-046a83f79a0b@spud>
-In-Reply-To: <20261208-endorse-bazooka-046a83f79a0b@spud>
-From: Michael Reeves <michael.reeves077@gmail.com>
-Date: Wed, 9 Dec 2026 23:50:14 +1100
-X-Gm-Features: Aa3M54qm0yJiOdqSzbxrd4o7rZZ5MSXn1k442XBuY6On01KjREOYhSP34dLKQ_0
-Message-ID: <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
-Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
-To: Conor Dooley <conor@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
-Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-input@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-ThreadId: ArMyTa5HppoN
+Date: Wed, 09 Dec 2026 13:50:14 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Daniel Palmer" <daniel@0x0f.com>
+Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
+ visitorckw@gmail.com, "Michael Schmitz" <schmitzmic@gmail.com>,
+ "Yiqi Sun" <sunyiqixm@gmail.com>
+Message-Id: <4d41ae91-9ee8-409d-ac22-3387a6a3712b@app.fastmail.com>
+In-Reply-To: <20261209094848.3559699-1-daniel@0x0f.com>
+References: <20261209094848.3559699-1-daniel@0x0f.com>
+Subject: Re: [RFC PATCH][SLOP] m68k: Fetch all six syscall arguments in
+ syscall_get_arguments()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Conor, Krzysztof and Rob,
+Hi Daniel,
 
-On Wed, Dec 9, 2026 at 7:28=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
-e:
-> > Their current lineup pairs less performant SoCs with the "cheap"
-> > (non-STM) trackpad and more performant SoCs with the haptic (STM)
-> > trackpad for business reasons, but this is just a heuristic and not
-> > reliable enough, as a discussed by me with Krzysztof [1] and Yureka
-> > with Rob [2].
+On Wed, Dec 9, 2026, at 10:48, Daniel Palmer wrote:
+> syscall_get_arguments() is meant to return the six arguments of the
+> system call, the first in args[0].  The m68k version puts the syscall
+> number (orig_d0) in args[0] and the first five arguments in args[1..5],
+> so a seccomp filter sees every argument one slot late and never sees the
+> sixth: a filter checking seccomp_data.args[0] gets the syscall number.
 >
-> Yeah, I figured it was going to be something like that.
+> This turned up while testing the m68k BPF JIT: a seccomp filter
+> matching kill()'s pid in seccomp_data.args[0] never matched, and the
+> pid was in args[1].  A filter that requires all six arguments to hold
+> known values fails without this change and passes with it on an
+> MVME147 (68030), an A4000 (68060) and QEMU's virt machine.
 >
-> This patch seems fine, but I would like the country code default moved
-> in here I think.
+> The arguments are in d1-d5 and a0, which follow each other in pt_regs,
+> so copy all six. syscall_set_arguments() has the same layout in
+> reverse; nothing calls it on m68k yet (PTRACE_SET_SYSCALL_INFO needs
+> HAVE_ARCH_TRACEHOOK), but fix it to match.
+>
+> Fixes: 6baaade15594 ("m68k: Add kernel seccomp support")
+> Signed-off-by: Daniel Palmer <daniel@0x0f.com>
 
-In v5 and all previous versions, it used to be in here. It was then
-moved because a "HID country code" could apply to any device, not just
-this.
+Thanks for your patch!
 
-As I noted in my reply on Patch 1 [1], Rob and Krzysztof previously
-indicated to me that the country code may be better suited to a
-generic schema.  Could you please discuss amongst yourselves and let
-me know which is preferred for v7?
+> ** The commit message and patch are 100% LLM generated **
+>
+> My setup was testing Kuan-Wei's m68k BPF JIT on all of the
+> m68k machines it has access to and found this.
+>
+> I sort of understand what its saying but then I'm not sure
+> how it was working up until now?
 
-[1] https://lore.kernel.org/asahi/20261207-b4-apple-mtp-keyboard-v6-0-5981a=
-5a9700d@gmail.com/T/#mb42ee4fc79beaa9aa176248407d4418929212402
+Looks like people sort-of found out, and submitted a partial fix,
+but never followed up with requested changes,
+https://lore.kernel.org/20260529094023.1428008-1-sunyiqixm@gmail.com
 
-Thanks,
-Michael
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
