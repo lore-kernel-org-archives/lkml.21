@@ -1,46 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831194;
-	b=wZ1JcxxmA1d2IgiCIXnrFDCTTg+OxHZsNJV7xJFwjizeV1KTBPLh40zED2xiK/ALfYPO
-	 9BPnszddYmeD8ZdsHw1+h2IJQUC2hZK7BE2TuZBLlibF6ej6okwhSU6XOkosnwrVZv3rB
-	 hJSCCEL7WjqUFtX9lhGeJTqHDjHrFivasESe/Vs/d0uVtCzvJYdVrX9WZwgjdIkXAbZA/
-	 8kMr4HQL38EuPToYgB+UnTaDvaRlBc63bawOFontHk3QlK1Q+ODtj8sCOrOLw35y8E11D
-	 wcM4YXNvTxqRoMEzc34gHzTcLc1h2EPsXRQN4Irf6lKZ9NXPmKbxn/HZCD4uSO8xX3w==
+	t=1796831204;
+	b=JHM+MsuDKn/Pe+C7gHjxw+J4KgtvACNdNqI8FbCj+uDbVIX/oPa7N6EHVuV92+Qj6l+T
+	 CLg5OKTONtzLDh7PZTJL3Cd3HXQa4O3dgNhLAV0L91MsdIPLB+V0SaltE/Q6iWjt0Uzpw
+	 5UHJuX/93ka6j99TLX+ySFzvArYDckys+esBzhkzVfgrZ8QHjOTFg6B+8T/RrfEBYwib6
+	 zb7YwQeW7e01odS6o9R+N9GodkRXdBVfjrt01bfjvafVxpDNL5Jdm9DXXolfh5dqrLOj/
+	 LUElNISZ0DrHsO6mBEa3Ypw4s3+KRPcp/pVtfP8yJWj6T0MhpQ+/+jQXiRVh5zoNjyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831194;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
-	 Reply-To:Subject:To:Cc:References:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=AKF3FlsqMSDU4QE6R7gZbrpuV37kyR7uHLj8GS8bgGY=;
-	b=TIdObQV7Y0s/NMOJG4s0aozeLPbCBy/uf3tbuGMNIT1AG9wT+rqNAxzmyzDJGvSH8jwf
-	 pID/4hg88JJFR/wOP7/FWpD6PPaLFtF9Zlvp/skNlr1cafbx3IW4hS4yEaSU2GH8O9NJW
-	 upvTKdhgxJ8atFacAvuVobnKv1lkq1qzfBc9/yo7mH9KXQJblGD2AESj05s3pjdSOpak/
-	 zmn/HdN4veMwySpldbpg8Vpgbe7Vlq+lIr7OjqogT24N5lPoH3qLjTaG6iBVaa4hIOrR3
-	 dFyxp7kHN7Ly35+M2ye9yNEms9/3lFIcbTdYB5+5TKALWk3telL1Pw9jHWfW3Kjcixw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831204;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WZkFtJGABMQmitg04ewkkuFRbz6FSrfR/0h/Ao5L8a0=;
+	b=DNP94W516McUWVmcJmjKmtSI2AHTp3DeGbtwuivDzhAgEdLEQ3MlOGudA6O9k/DFtjhP
+	 19vmnSmRnsdLcdINIOvS0jVZ4Z8SPiAL3xE0ZADznhBXT7G4TTzBrmUuWRLSZYZixTxif
+	 QzV60WdTpPg2riZqypblfFkTLRGEauWX3dqJJzbOZjgEAevZuzFWJLUfuxEEoYvughuQm
+	 k2Ev+es/JOTKTXFpKwYKto24NTd28ZTQM22vknd1YwUD2f7Po3evVXHTQn/ujNW/8Ib58
+	 28xQlWuymVr5h32B0o79mimn/DBR1D1Ocavq/fiFFTjjnWwkSz60O9ZVlqNAbxRNMpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=EbY90qpR;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A589606A339;
-	Wed,  9 Dec 2026 15:46:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A589606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: esmtpsz20t1796831129tdcd83d94
-X-QQ-Originating-IP: p0gcrDAaY0iGjeA806n2arebft2tITaC3S9rBth44sM=
-Received: from [127.0.0.1] ( [180.159.160.209])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 23:45:26 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4688835900397284230
-Message-ID: <065E07ECC0CCDED5+d5de9df7-e6e3-43fa-9db4-aade09096e22@radxa.com>
-Date: Wed, 9 Dec 2026 23:45:26 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C8A606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C8A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=EbY90qpR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=WZkFtJGABMQmitg04ewkkuFRbz6FSrfR/0h/Ao5L8a0=; t=1796831204; x=2112191204; 
+	b=EbY90qpRYW3XcblDIH76gJHWPS3nVAS46B1gRy6ek2acxXsL3O0tj2mQqroOcD0Y8UE4+gvMUNT
+	sJSxSoiPgnBE/m6c39fPKkNevs676c03JpdNeK/MTVVb4rqwgOUuyrcgNcrXACU27VYM3gykFclJp
+	pffZc1BIyhuIjWXW50usMtSBEEyt9EvoQeSbqGq4tcllIJW9sT6l58f6goTWw4VY68Ew9nrsa36/Z
+	uRvwEFriaIQBbnYpmEtAJRnQAv5Iyvaz1oqdZkMYQmsxsTX6lIwzWhlLGgUUlmGlRTZtRRqm5RCcc
+	VJEs+9ldB3oyijxiE0GlnxgEvAJAEo5+5U3g==;
+Received: from [58.29.145.179] (helo=[192.168.8.152])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xbJsP-00000003zSQ-0Har;
+	Wed, 09 Dec 2026 16:46:41 +0100
+Message-ID: <879d2cb4-42f4-4324-9302-994dbaf1f9f1@igalia.com>
+Date: Thu, 10 Dec 2026 00:46:33 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,71 +60,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Reply-To: sophon@radxa.com
-Subject: Re: [PATCH] PCI: Avoid bridge D3 on Qualcomm SC8280XP
-To: Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
- Alex Robinson <alex@ironrobin.net>, Bjorn Helgaas <bhelgaas@google.com>,
- linux-pci@vger.kernel.org
-Cc: Steev Klimaszewski <threeway@gmail.com>,
- Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261208213516.3216-1-alex@ironrobin.net>
- <20261208213516.3216-2-alex@ironrobin.net>
- <4CC29CA25B115432+4dffed77-f546-45e1-b801-ec44dd1ceb27@radxa.com>
- <2b5f95dc-2a58-416e-9e8f-492f36699cd6@oldschoolsolutions.biz>
-From: Xilin Wu <sophon@radxa.com>
-Organization: Radxa Computer (Shenzhen) Co., Ltd
-In-Reply-To: <2b5f95dc-2a58-416e-9e8f-492f36699cd6@oldschoolsolutions.biz>
+Subject: Re: [PATCH v3 0/6] sched_ext: Add p->scx.bpf_priv for O(1) task
+ context lookup
+To: Andrea Righi <arighi@nvidia.com>
+Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
+ Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
+ sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261206053728.2026272-1-changwoo@igalia.com>
+ <axU_jN4f4Ob8NVOt@gpd4>
+From: Changwoo Min <changwoo@igalia.com>
+Content-Language: en-US, ko-KR, en-US-large, ko
+In-Reply-To: <axU_jN4f4Ob8NVOt@gpd4>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: OHSUP3LVL1ezQ1onIrrxTb//K6oynr2iauhZSghQfZREBJaCPJzO78Wg
-	kRVlb++zWBJf58dc7zXFdII3SCoG4EV4LNXaab10UEMS5Un1WsNuBNP5foyKHoNCTpAS/yk
-	WXklpf5FS1IoTy+DJa4LpbYqIoAIsazP0mOaP7fnNjO7oZ9D0VzHNmOiQMMVWIefBYXyB5h
-	acozzDqsHDF9EOIeJxWxo0Iv/AXiBIJwLz5prh23cZYr1fcdSb+i57lF2Q5VKidaVc1lj9S
-	EztnlUCmG202vAHr/nP6p27/dZ8/MTcHt/k15ZuKefPnZoO86AC9NH3qKSIXcNIR5+JNcKa
-	HsyaIo9hQ7Eq++GmgSfqK9aUqS//xykasTezQuGi19TmGHBs94kpKx5TXb1pbJUArkuAXqg
-	wrg/nvbPm1vCXtPWuqTbg1j9WMgt9UbDY0anAQBBSwMACuiw1+sBYma+zso+gxM6iaaCoyp
-	Bm/Wsd1vfX4i9dJOYS69K1Jv/nuqM8fNFpGJ8AVV6jiRyY/arysTAqZ3/SytZX3S+gKeLsv
-	osf5Gi8nIeXv/tkUZKe5b8L6A6vA2Ez4SqK9wR5BNm75DIPm5okcVr6BuNn60sdT8XOMPXr
-	/UrbF339F0aqMZEQMqEkQfXsYP8iPj2LEinp9z/m88vmDztgaEPA63uwHhpBKDwTiz8REz/
-	chxK9MlAw1uHNipskyzp+uKwg5CWXGj40ae+0yvP7ouH/W37bOU0l4FeZriu6XD6sTSDtyj
-	EzExIfn5xzl6k76Niz5IlKyfhwPLBCINITIOlCYM/BH8TcZcmrM9ee5g6jkKgCi12Ie8ENG
-	pNNmeZLAt62YHca+7DFVHf/drVQzcsZ970LYkLFRFc3DtB/wHn0S5uAaJGtVVgPLiUFtUC0
-	WlNgctRefynvvwAuNyNeu9eHMKrZfOsmvHAsGGf63l34C3GIlkeBnv+rfTeAuJ5OKo26FAo
-	Luoqt7ymyypoLJXi/DJ4HoBNELhl0H/GXuXPcJxWzYSz/TQ75ahGOIyMnseEyvNMfUFs1f7
-	d9n0suwn4cZqwsD8tdJqU74yKHxu8nwRIPRLje4g==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
 
-On 12/9/2026 11:41 PM, Jens Glathe wrote:
-> Hi!
+Hi Andrea,
+
+On 12/6/26 7:57 PM, Andrea Righi wrote:
+> I left a couple of comments, but none of them are blockers (same for the
+> issues reported by sashiko I think), so for the whole series feel free
+> to add my:
 > 
-> On 12/9/26 16:32, Xilin Wu wrote:
->> On 12/9/2026 5:35 AM, Alex Robinson wrote:
->>> Since commit d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable
->>> Root Ports on non-x86 platforms"), suspend entry crashes on Qualcomm
->>> SC8280XP systems when a Root Port enters D3.
->>>
->>> Keep PCI bridges in D0 on SC8280XP until the controller-specific issue
->>> is understood and fixed.
->>>
->>> Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports on non-x86 platforms")
->>
->> Hi. Could you check if this patch fix the issue for you?
->>
->> https://lore.kernel.org/all/20261205-sc8280xp-icc-d3cold-v1-1-931b141891f5@radxa.com/
->>
-> I did, and its not enough. Sending the root ports into D3 crashes the SoC on X13s at least.
-> 
+> Reviewed-by: Andrea Righi<arighi@nvidia.com>
+Thank you! v4 reworks scx_task_sched_id() and scx_bpf_task_set_priv()
+following Tejun's review, so please take another look at patches 1 and
+4 there. I kept your Reviewed-by on the patches you reviewed, but not on
+the new patch 2. Let me know if you'd rather I drop it from the reworked
+ones until you've had a look.
 
-I took a quick look at your tree, and I think some patches are 
-incorrect. Could you try my tree here with minimal addtional patches if 
-possible?
-
-https://github.com/strongtz/linux-radxa-qcom/commits/sleep/cxsd-7.3.6/
-
--- 
-Best regards,
-Xilin Wu <sophon@radxa.com>
+Thanks,
+Changwoo
