@@ -1,88 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796859634;
-	b=FDve5v2agvrLsDpoGRqe3zLXbFCIpJZfFFFPmA7o+Kv/FeCKoDIY+2F+Q9enoSUxWWt8
-	 Z3Hq0PM3hPMFYjtRNbaJ4x25Rg2mzFh7CwUJweViapASXGDg3WAXhiXD0FNWah9MZcevS
-	 inkSVWwJCeDkbSJZUuhLmJnkj7MQ6n4eWw1jy8X9dBS1y3iC6dxbb0AA+VZMJAqM5bM1p
-	 JF2lGl56n80MtgIyeyUb/LHgIcoYuPXw8N1axdZu2uldrMiAKqmCOtoG47vyZ9hQPOLtX
-	 tJXE9BZk+dNWOBk+f68bt4Hvl7O26d6brbNhVVrhnMMnOGdnPtU27IXHE//IfWMaFKg==
+	t=1796859712;
+	b=sSrpOqqQkW3auTmsNdAXL8XbB4vNMHSu2iRtEX2DlM2A46Gk6umP32UWExiEPw4wqwH8
+	 25SHA8KYd15QEJZZX6BBhm0y4PjWvO4LSWK1JJMs4TM6dsR18c/hWncBiX9JYqbqAdUK5
+	 a3VDYCx7UqqJifEi1FZhAnCXTtthu7ITFxdR3G75AOn2crD7UM+1hAi/LYcpDAod4KJ4G
+	 PHemTSHRlGVD5JCiclOdKhJUhSIe0ZXzz9zZC3Zwo9S/vqqr/p7ZRmR6IIUFmpcDKdZXM
+	 1l+NFdvC1DtGnfr5Lzmi6KhFWav8S8bboiZP8Y0VxoUU/B86rxjhjiRZT3SfCwtBROw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796859634;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cdEVU7F7n9fLuClJs+x+t6FVSp0brIQLF/yjl/jW+QY=;
-	b=fL7vM6Iedg2eibfDFBVkUQucp4isAsC3d5rEtk327RmH3L4FelcTrqAQzifzzRTlo+kI
-	 ivDFzlk69h7lEhYa8XVzVCRi3blqfPXXcvKQOpZ/9fL/SqC944Au/PKrmE8yWoV+UXzZr
-	 +CEQSO2P6J4g2kCe9L4ZcusdbpxCFUx34IQgS0kq4gttz0o8w/KzH7nd/26zsJZW8zyJv
-	 K4f4usZqttDz2RFOBmxd/kj8nrSd7b2pHNbgSr0k3d653/gCpFowpk3gpAcnwXeaH/R3L
-	 NrNoPvqGhBZlYDdjW3+BZUDDxS6ooSHSZarM5ETrzgFgARZLXhHp4DhjKzqfVmPKtSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796859712;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3njpXDHkzxULFnZwndeUHJDZrM1l3HR1Wuc4JSZSV0E=;
+	b=WwV1wa2CwHytfWlKZmJD+wMrJRQcbZJWZY59Hp5RZ0dWgrmTHx1IlkJOnuXA9KgbR10V
+	 UVtmM7VjjoVQ+H+aa+dDTZJdPXYMi4VrqltqV8BONOZ7WZMbjArFNlQQJUky90ordctST
+	 4l46sQwuoEJAy9n/LKtj/KMibHgmy7/fRO3GP7DfqOuqO54WEmcWH3NXbtqBpLca7zaty
+	 JZkFWNSCVrMGgmyrFTmOxeszvA41PS4fcVkI4GGi7KzDPd6KCV6uY8h6F3m1dz7QA3z/p
+	 LIF2RvZTX+4zzZOVZFgp3Np05mXH1NJ9rsvG7llPHlCv6lj4WvG6o0j/BALOCZmpqRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=YXqNMi9k;
-	arc=none smtp.remote-ip=68.232.154.123
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftuCdSvp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82218606A32D;
-	Wed,  9 Dec 2026 23:40:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82218606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F468606A31A;
+	Wed,  9 Dec 2026 23:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=YXqNMi9k
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796859642; x=1828395642;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=EXVLNiaWwOhVMjIra8uOn2VS8Mlo4dw4eu9Sq2nN2M4=;
-  b=YXqNMi9krEn027Nh9qhu9pJqXVvJqVwwfGli122g1u/ft/w3NApLC/p6
-   DOq5ZcsUX/SDxoQopuPf1zaKZHEmWYQQax9jG9weOmCro1OvfS93Dwe0l
-   QQKNUoik6oUQIesGLWiW7gLpgmrgy0dFqO454b830ul2SBz5o7Mc+6Ymf
-   5BfDxfBZr/EnOkQ5twp90wqkcbYU+RY3UeN+bP3U/vDFWrZJV/L7QHbTD
-   AvzhR8SD38cvhQ2H1KSUkwugoULd83Fee5SB/TiGxoFaHBDvdly84+JhK
-   l9v1dz3a41s2dPUo6UnBH5RPe9eW0IJjsuZOtLH7heM7FLK8Vdg9GASya
-   g==;
-X-CSE-ConnectionGUID: vIGrSlDGRIyg42OvjGPCxw==
-X-CSE-MsgGUID: FcZFOTBeTGm9PJiOxbbzbQ==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794898800"; 
-   d="scan'208";a="66697142"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa4.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 16:40:35 -0700
-Received: from chn-vm-ex02.mchp-main.com (10.10.87.72) by
- chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 9 Dec 2026 16:40:26 -0700
-Received: from MON-LT-C78453.mchp-main.com (10.10.85.11) by
- chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58 via Frontend Transport; Wed, 9 Dec 2026 16:40:24 -0700
-Date: Wed, 9 Dec 2026 18:40:22 -0500
-From: Charles Perry <charles.perry@microchip.com>
-To: Thomas Gleixner <tglx@kernel.org>
-CC: Charles Perry <charles.perry@microchip.com>, Radu Rendec
-	<radu@rendec.net>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Romain Caritey
-	<romain.caritey@microchip.com>, <linux-kernel@vger.kernel.org>,
-	<devicetree@vger.kernel.org>
-Subject: Re: [PATCH 2/2] irqchip: Add Microchip PIC64-HPSC/HX NVM interrupt
- controller
-Message-ID: <axnm5sIf_EbO_rDv@MON-LT-C78453.mchp-main.com>
-References: <20261201-linux-7-4-rc4-pic64hpsc-nvm-intc-v1-2-e87ed786dc1b@microchip.com>
- <874icwpzlk.ffs@fw13>
- <axCZtXnNOrJlH01G@MON-LT-C78453.mchp-main.com>
- <87ecbyodnb.ffs@fw13>
- <axGxlRgFGqDfiwuq@MON-LT-C78453.mchp-main.com>
- <87wlppmhz7.ffs@fw13>
- <axLiKJ8b-MTFYqd3@MON-LT-C78453.mchp-main.com>
- <87a4mkn5jl.ffs@fw13>
- <axNFnrdRAzS_eOE2@MON-LT-C78453.mchp-main.com>
- <87y0a3lgg8.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftuCdSvp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FAD1F0092B;
+	Wed,  9 Dec 2026 23:41:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796859711;
+	bh=3njpXDHkzxULFnZwndeUHJDZrM1l3HR1Wuc4JSZSV0E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ftuCdSvp4Dj/wizq1PDmuKfr1/kxB3P7o34lOx+BxEe4CnwK2SA8Quopa5bQ1LmC9
+	 LDiQj+skoDCU0n69TILjEeEQKJbDrWgCq45fl1PYeVSKErbwWpchk8h5iar0k2pbJU
+	 kHkJlyTTVcFY97rGL3bmCuTB1UivOZeSmFXDEr3Vw9yvASIBUqWwdFRTv01hV1X07z
+	 YsV5LTSz/Hq71EXH8krXZ9E78cWILP2CvbS+4Mz0QaDRQQZL81KxHwE9oN4MjM+Y7S
+	 Ghiux8rFDwbtljrOXJX3iZ9c5ZfoTOaW+APfvE10BoeXcaNt2I84aNQrVZiLlHpS0q
+	 wKnSw199X0mUA==
+Date: Wed, 9 Dec 2026 23:41:39 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 02/22] EDAC: ghes: avoid traversing the GHES device
+ list
+Message-ID: <20261209234139.32273b8a@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-2-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-2-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,46 +80,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <87y0a3lgg8.ffs@fw13>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, Dec 05, 2026 at 07:39:51PM +0100, Thomas Gleixner wrote:
-> On Fri, Dec 04 2026 at 17:58, Charles Perry wrote:
-> > On Fri, Dec 04, 2026 at 09:40:14PM +0100, Thomas Gleixner wrote:
-> >> Which means the input logic is edge type. The output is level type.
-> >> 
-> >> But you claim the input is level type too. That doesn't make any sense.
-> >
-> > I was under the impression that it's the device (and not the interrupt
-> > controller) that decides if an interrupt is level or edge but maybe I'm
-> > wrong.
+On Thu, 03 Dec 2026 13:40:07 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
+
+> ghes_edac_init() and ghes_edac_exit() walk the global GHES device list
+> without the mutex used by GHES probe and removal. Concurrent device
+> removal can therefore invalidate an entry while EDAC is traversing it.
 > 
-> If you connect a level type device to an edge type interrupt controller
-> or the other way round then you have to keep the pieces.
+> GHES EDAC exposes one logical memory controller and receives reports
+> through the global GHES notifier chain, so it only needs one GHES device
+> as the parent of the controller. Find a device bound to the built-in
+> GHES driver through the driver core and retain the device reference until
+> module exit. This removes the EDAC dependency on the lifetime of struct
+> ghes and the associated list entry.
 > 
-> > If this happens on an input of nvm-intc, then VALUE=1 and STATUS=0.
-> >
-> > The way we would handle this with nvm-intc is to check VALUE after unmask()
-> > and call the interrupt handler again if it is raised. That's not done in
-> > the patch I sent because I never encountered the issue.
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
+> Fixes: 802e7f1dfed7 ("EDAC/ghes: Make ghes_edac a proper module")
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+
+This is using some very rarely required paths.  I'm not really a fan
+of creative solutions. There is a lot of history behind these drivers,
+but my immediate gut reaction is this very odd use of the device model.
+Can we not spin an device up and follow normal driver bindings rather
+than poking around within the driver core?
+
+> ---
+>  drivers/edac/ghes_edac.c | 38 +++++++++++++++++++++-----------------
+>  1 file changed, 21 insertions(+), 17 deletions(-)
 > 
-> That needs core support, but I really recommend to look into edge
-> handling first.
-> 
-> The device driver has to make sure, that all interrupt bits in the
-> device status are cleared before leaving the handler. Then the next
-> interrupt will create an edge and everything just works.
+> diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
+> index d80c88818691..df36b3b9d8dd 100644
+> --- a/drivers/edac/ghes_edac.c
+> +++ b/drivers/edac/ghes_edac.c
+> @@ -15,6 +15,8 @@
+>  #include "edac_module.h"
+>  #include <ras/ras_event.h>
+>  #include <linux/notifier.h>
+> +#include <linux/device/driver.h>
+> +#include <linux/platform_device.h>
+>  #include <linux/string.h>
+>  
+>  #define OTHER_DETAIL_LEN	400
+> @@ -57,7 +59,7 @@ static DEFINE_SPINLOCK(ghes_lock);
+>  
+>  static bool system_scanned;
+>  
+> -static struct list_head *ghes_devs;
+> +static struct device *ghes_dev;
+>  
+>  /* Memory Device - Type 17 of SMBIOS spec */
+>  struct memdev_dmi_entry {
+> @@ -505,7 +507,7 @@ static int ghes_edac_register(struct device *dev)
+>  	return rc;
+>  }
+>  
+> -static void ghes_edac_unregister(struct ghes *ghes)
+> +static void ghes_edac_unregister(void)
+>  {
+>  	struct mem_ctl_info *mci;
+>  	unsigned long flags;
+> @@ -541,32 +543,34 @@ static void ghes_edac_unregister(struct ghes *ghes)
+>  
+>  static int __init ghes_edac_init(void)
+>  {
+> -	struct ghes *g, *g_tmp;
+> +	struct device_driver *drv;
+> +	int ret;
+>  
+> -	ghes_devs = ghes_get_devices();
+> -	if (!ghes_devs)
+> +	if (!ghes_get_devices())
+>  		return -ENODEV;
+
+Why do we still need this check?  I'd have though the
+driver_find_next_device() below would fail anyway in that case.
+
+That would mean throwing of a suitable virtual device (maybe auxbus) in
+ghes_probe(), having init just register a driver, and finally
+add a probe / remove to do what you currently kind of have in init.
+
+
+>  
+> -	if (list_empty(ghes_devs)) {
+> -		pr_info("GHES probing device list is empty\n");
+> +	/* GHES is built in, so the driver cannot be unloaded. */
+> +	drv = driver_find("GHES", &platform_bus_type);
+> +	if (!drv)
+>  		return -ENODEV;
+> -	}
+>  
+> -	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
+> -		ghes_edac_register(g->dev);
+> -	}
+> +	/* All GHES sources share one logical EDAC controller. */
+> +	ghes_dev = driver_find_next_device(drv, NULL);
+> +	if (!ghes_dev)
+> +		return -ENODEV;
+>  
+> -	return 0;
+> +	ret = ghes_edac_register(ghes_dev);
+> +	if (ret)
+> +		put_device(ghes_dev);
+> +
+> +	return ret;
+>  }
+>  module_init(ghes_edac_init);
+>  
+>  static void __exit ghes_edac_exit(void)
+>  {
+> -	struct ghes *g, *g_tmp;
+> -
+> -	list_for_each_entry_safe(g, g_tmp, ghes_devs, elist) {
+> -		ghes_edac_unregister(g);
+> -	}
+> +	ghes_edac_unregister();
+> +	put_device(ghes_dev);
+>  }
+>  module_exit(ghes_edac_exit);
+>  
 > 
 
-By "device driver" here, you mean the device driver of the nvm-intc right?
-
-If that's the case, can I do something similar to:
-https://elixir.bootlin.com/linux/v7.3.4/source/drivers/pinctrl/pinctrl-ocelot.c#L2252
-
-i.e. add something in unmask() that checks if VALUE=1 and STATUS=0 and
-retry generic_handle_domain_irq() on that bit if that's the case.
-
--- 
-Thanks,
-Charles
