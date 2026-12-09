@@ -1,93 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820434;
-	b=IPs4c3IgQhkDl/8mV8VlrsspGnwvLFjJuJ+CbWJHXJwLw4udJ17N5Lz5w7AcBCCeo3WM
-	 KgkeA+e15oquTGTgK8F4pkLZfOUk3EIdxq6XEI9F/7RYYpYb/FjVtat/PMFm/YjiOLGzZ
-	 +SRD6isStF28iTv76k9UcE++/pXP93X9MvuninXhG7Mp11QYyTzzJNHyvgVhMeD4w3dBm
-	 CGMJiIrJ6VWDQa70oKeF7bo1ul43KyVeOzUETx5uQvPDL69XSLpXCkvHZGcGdSoj+8LT1
-	 jGfKjsku4Pxcb+IYZ9PaHtd+BN8XlXKV5xFRO9u9OzRibgRmMFrCAp6SO5dtVL5dEwQ==
+	t=1796820450;
+	b=aePQHoEB8o7LvRkoTryv3BDZ/nodHwhoJ/LXL4XXrg5F5nv5QmcA2RNdtyEHt5O7NU9N
+	 jzokQQhwgddobS0gE7xMAjy86FoCfRSTKA7GY5SR9QHveZai5lqEOvteKAedb1vfSfJ9z
+	 zj4Dz47uW65MyuAy3iKnyIqGbcflysGSUvjIjxGh2O3VdJKK1nWs+XXDXKnzHAYTCpoCn
+	 3Vaywc+BQUwDU3gH7z5VKrm9QMHNzroAsTcfss5/fggsLa20O/N8ACllPNXDfjUh3YJNy
+	 0y8s15hpUuQ9TmppkdXwEcPxbK+yd7as2A58zyBw2lZSQZn9yWutaCCqTxv4krsgXHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iOBtwQ1+lsb3vu8b9DgfmkxFMojTSwQgXLp/Hv8alOQ=;
-	b=4U2EllJzWRaunFueXkCVL2wRqizUM6nNL72blQkbGdskxO8A6wD3ywp34eioA3+uMuPI
-	 1csSTz/6TK+oSkcP4BMJ+2r8ia3bw+6JhRZhu69cUjDOsY9NRWALE8MiKt/DSTeSZzx07
-	 BS+TpesAPlrybpASuC2sX5GmiDiRIQwWOBPkl/ZSLwagj9h+tSYYbaAdPhLao9Dy+Jiqb
-	 uTKxF6J7PTChZLoSU84h8TQExy7HgLez5O6wPPeQ4XbQtucD/sOJ0ckAGqlnEUk23Q57t
-	 1qTlbqGZ3TaPFI21J2gRgQhVcbzOvBgyu6sNcb3PvhtMysluyRxJrdXcXCLJgX4DMBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820450;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
+	b=LaoHkmOqozZl9rh0tlK5badLZAw5uP3/pSmXOoBHbIZXGfxEhjUsbwGJ1HCN+tOs4lWy
+	 BBs0vUvdarlSceYDiXax7Ypk4Q8eahTgS/6Gs6CXpRUzeFTjahQbP2ysom6RywCGrOCe6
+	 /YzjKxUp+lRDFi7K/N6EcX5F38PxIU+0Xvj+NmDRMAJYZpuMEYdSsCi8w3rNuPd39QZeH
+	 6bxTtzUciRGixw1oSFNGrE7/QFgskCUbE9SZxwyGSUEFmITfKsx3cUmh4qZQgXOHKLG9g
+	 H74UrP9B0CF2JMJZc/GLvm6u13s8eshj3LqDbYYJPkgCzPEMSKZwXuuEkdNqWERyNMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LfYl29lC;
-	arc=none smtp.remote-ip=74.125.227.129
-Received: from mail-pj2-f1.google.com (mail-pj2-f1.google.com [74.125.227.129])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RN1YtS95;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F521606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:47:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F521606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BE6606A6AC
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BE6606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LfYl29lC
-Received: by mail-pj2-f1.google.com with SMTP id 98e67ed59e1d1-3b863a0a63cso401641a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:47:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820433; x=1797425233; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iOBtwQ1+lsb3vu8b9DgfmkxFMojTSwQgXLp/Hv8alOQ=;
-        b=LfYl29lCPmFHZMRF2p85bAWE/EeHlLbxgHsAJZIUMD9Obm9n3W/D6OqJtqcCqx6jQR
-         Q+7Sug9NcPkUNH4s6mM1lK7Mtb5dXEKFNHeeKC+PV5U5WVT7i8rsPTlZSgi8Ea7yIjr8
-         DuhIESFkbSbaczp3BTWD9KgBG7w20LVDTLrmB+moUYyPLyl2TKxx0ElDW75yg5VxaH6z
-         RQOmQC5ujuPnZrUP3Yf9WzStAybmz1pTHeZzgb1Lv7sb9XJPIWNdWnaQfkDdlekODe/J
-         qQhEIYe6Y+2Fuya5afqiqPvn/VBCpoq57wGE/7a58sTrl4Nk6Sk56q1cqTY0ma08dFot
-         JbUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820433; x=1797425233;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iOBtwQ1+lsb3vu8b9DgfmkxFMojTSwQgXLp/Hv8alOQ=;
-        b=ykpjem3awWf5eM+rxpTvdoiu2PpUtpmnrYoYtdQOm0rM7lrRTQrpzhqJn8xyJ0tz6s
-         0XqYMU6VrE77vTRnNeCFrtK4gkIhuJxks+/E2/JEikX97GKJE9JxUmnB2a4p0DYgEsBa
-         HwNVxw1KQ6OMWQIROozlx9aOeCM5QRVJnwXi8cxFe31yOSBv9jLILlH+yeeY0yLL9k4a
-         OgVIXkcNbkYOoOZg2kSxRkDDUBIG24+17y0BC5AadPYHZpXpLr/xmDVg2MEujsKNhiCD
-         NvYUyTj5mhNbQjt4azkFMUawiOEBE/1dhnfU6xMreCT/HIB8qlmEAkhxMDMQq8iL1vsl
-         Bq/g==
-X-Forwarded-Encrypted: i=1; AL+hErEAht23oh0GYuZuxKHuNKj3v2IZYoPqEVnXiADAEcVsnGpQQ49ka5K49mTOc8rloOQ5J2PzYgbZk6Ru/4k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFajEmdnXufd4fpCFfcsMS0Xo/KJl9BC/h13uVk3i0QV0itlEoJ
-	H1r9g+WrVIhKXkRIg0xLEqPQxx8X6MjyF/GS5IJstwNaAQi+yhsTRlAZwZwwR44Yakk=
-X-Gm-Gg: AZFdTZdfkaOO88Bq2+/IBzr8DJAYxQEoEGlctTaZAGcRsTtXmJFoWicOHx/parrXuQX
-	IRstwT3mv94/Of2kQRjkunDSMEBSJVW8Sf40ByAnzobmPAmpEfaKC2xbKPP6Kxof9gDOlZR9ZtK
-	mE+Z1u5bPKdpIoYs2fuo0OEdRn/pD4ihDT+u7WUfMLp9pRi5lyBuXfvjxw0rRE8yAfmPwskzmLE
-	QtRhDQpSUS0GUkxhh69a7Y8iixiJaO63Ph2nRBTYAlGNjq9T4gVkaJ0n/1jDFmKWCgRn6UTdy2Q
-	28E8T2iuXWcOsv3nA5UCzyCkQj/Jc0TiFUEl16ROvOI7bFMkSzX3saPlnZaNJMYamRNbigDVJtp
-	01s7nMUHui+JaJwsdGK49oOdUwtdLZUGdL6jO01HLN+Gk2kkIKljTgHyJmE7raqyPgZRAT+E2ZJ
-	idVjxrtWNKSy29V4mQRhhMECgEbCEhJuUbGjt9CX1Rwhz+9AvIgIJIHH+D5yxqNjzUHSM9x2/IS
-	5Oj4prxl0/Sh1v1JLsakTR/7Del4ucXnUDSHHO1BbWYsKifoS4PZBaGQ0IVgZ6Kg/CsH79fylae
-	sx3no74+O4mdZ5H/rcwTj5mauoDhmd5SvqdMdAlhY9HXe6B6yxa15N4GnHlf6acQWyQhGCEnGLL
-	bihobNyxqQSzN9PpEltrsh7OSaa7GYk3oTJDvrZt8FuzzoTGvFJcpr9aFWjUlrQ==
-X-Received: by 2002:a17:90b:2689:b0:3ac:ffb8:183b with SMTP id 98e67ed59e1d1-3b86f4e5982mr2878189a91.51.1796820433291;
-        Wed, 09 Dec 2026 04:47:13 -0800 (PST)
-Received: from localhost.localdomain ([76.33.234.50])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0c9fesm2158583a91.4.2026.12.09.04.47.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:47:12 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Hungyu Lin <dennylin0707@gmail.com>
-Subject: [PATCH] posix-timers: Prevent a negative overrun count
-Date: Wed,  9 Dec 2026 12:47:03 +0000
-Message-ID: <20261209124703.90413-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RN1YtS95
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796820448;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
+	b=RN1YtS9570cD3l3vzTGootMlVCmNw2p6BGWFfbXLzVtxz+kd8ibgDoa/hVk9urDhnZo62/
+	Saug1DTv06tlSqYPDCPr+HUgrAWPa6BN8KgIk8zneKRurcQnYgPWaJdav0R72CAZsSJyTt
+	ZHnVTCa4bsR4n1uuIuDACMjafCd+n0U=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-333-xPggWU9XMcu3b05gn3zDPw-1; Wed,
+ 9 Dec 2026 12:47:21 +0000
+X-MC-Unique: xPggWU9XMcu3b05gn3zDPw-1
+X-Mimecast-MFC-AGG-ID: xPggWU9XMcu3b05gn3zDPw_1796820440
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 928A2184552F;
+	Wed,  9 Dec 2026 12:47:19 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3386C19560B1;
+	Wed,  9 Dec 2026 12:47:15 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Cc: Sean Christopherson <seanjc@google.com>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Kai Huang <kai.huang@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH stable] KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration
+Date: Wed,  9 Dec 2026 13:47:14 +0100
+Message-ID: <20261209124714.200120-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,52 +78,99 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-The overrun counter of an interval timer starts at -1 after the timer is
-armed and after each delivered signal. On delivery, the timer_rearm()
-callback adds the number of periods by which it forwards the timer. That
-is at least 1 for a timer which expired, so si_overrun and the value
-returned by timer_getoverrun() are 0 or more.
+From: Sean Christopherson <seanjc@google.com>
 
-Some rearm paths do not forward the timer:
+[ Upstream commit 355323a4dc945d0176f54c324aa44943820f932f ]
 
- - hrtimer_forward_now() and alarm_forward_now() return 0 when the expiry
-   time is still ahead, e.g. when CLOCK_REALTIME was set backwards between
-   the expiry and the signal delivery.
+Reload the MMU (which is a nop if the MMU doesn't need to be reloaded) on
+every attempt to pre-fault a guest page, i.e. when the page fault path
+signals that the caller should retry.  If the synchronize_srcu_expedited()
+in kvm_invalidate_memslot() completes before kvm_vcpu_pre_fault_memory()
+grabs SRCU, but kvm_mmu_reload() in the pre-fault path completes before
+kvm_invalidate_memslot() triggers x86's "fast zap all", then the pre-fault
+task will reach kvm_tdp_page_prefault() with an invalid root.
 
- - posix_cpu_timer_rearm() returns early when the task or process whose
-   CPU clock the timer samples has been reaped.
+Attempting to fault-in memory with an invalid root ultimately puts
+kvm_tdp_page_prefault() into an infinite (breakable) retry loop, which
+manifests most obviously as a hang in the pre_fault_memory_test selftest,
+but also eventually causes RCU (SRCU?) to complain.
 
-The counter then stays at -1. The signal is delivered with si_overrun set
-to -1, and timer_getoverrun() returns -1, which user space takes as a
-failure with errno EPERM. The second case needs no privilege: a timer on
-the CPU clock of a child process or of a sibling thread runs into it when
-its signal is still pending at the time the child is reaped or the thread
-exits.
+  INFO: rcu_tasks detected stalls on tasks:
+  000000000cda47bd: .. nvcsw: 6/6 holdout: 1 idle_cpu: -1/25
+  task:pre_fault_memor state:R  running task     stack:12696
+  pid:95588 tgid:95588 ppid:95584  task_flags:0x400000 flags:0x00080801
+  Call Trace:
+   <TASK>
+   lock_release+0x4e/0x320
+   __get_user_pages+0x546/0xcd0
+   up_read+0x1b/0x30
+   get_user_pages_unlocked+0xee/0x350
+   hva_to_pfn+0xd3/0x3d0 [kvm]
+   lock_release+0x4e/0x320
+   xa_load+0x5c/0x170
+   xa_load+0x14c/0x170
+   __kvm_faultin_pfn+0xd9/0x130 [kvm]
+   lock_acquire+0x65/0x2b0
+   lock_release+0x4e/0x320
+   kvm_mmu_faultin_pfn+0x1e1/0x690 [kvm]
+   gup_fast_fallback+0x63e/0xdf0
+   kvm_tdp_page_fault+0xeb/0x140 [kvm]
+   kvm_mmu_do_page_fault+0x12e/0x200 [kvm]
+   kvm_arch_vcpu_pre_fault_memory+0x16e/0x200 [kvm]
+   kvm_vcpu_pre_fault_memory+0xc1/0x1f0 [kvm]
+   kvm_vcpu_pre_fault_memory+0x116/0x1f0 [kvm]
+   kvm_vcpu_ioctl+0x3a4/0x6b0 [kvm]
+   clockevents_program_event+0x5d/0x170
+   __se_sys_ioctl+0x6d/0xb0
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   do_syscall_64+0x10a/0x480
+   __irq_exit_rcu+0x8e/0x140
+   entry_SYSCALL_64_after_hwframe+0x4b/0x53
+   </TASK>
 
-The expiry which queued the signal did happen, so there was no overrun.
-Clamp the stored overrun count at 0.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Cc: stable@vger.kernel.org
+Fixes: 6e01b7601dfe ("KVM: x86: Implement kvm_arch_vcpu_pre_fault_memory()")
+Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+Reviewed-by: Kai Huang <kai.huang@intel.com>
+Link: https://patch.msgid.link/20260826164214.756512-2-seanjc@google.com
+Cc: stable@vger.kernel.org # 6.11.x
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 ---
- kernel/time/posix-timers.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/x86/kvm/mmu/mmu.c | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/kernel/time/posix-timers.c b/kernel/time/posix-timers.c
-index 5eabec168c66..0a35b1972b3b 100644
---- a/kernel/time/posix-timers.c
-+++ b/kernel/time/posix-timers.c
-@@ -316,7 +316,7 @@ static bool __posixtimer_deliver_signal(struct kernel_siginfo *info, struct k_it
- 	/* timer_rearm() updates timr::it_overrun */
- 	queued = timr->kclock->timer_rearm(timr);
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 87518f238e5e..786ddbc30dd5 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -5061,6 +5061,10 @@ static int kvm_tdp_page_prefault(struct kvm_vcpu *vcpu, gpa_t gpa,
+ 		if (kvm_check_request(KVM_REQ_VM_DEAD, vcpu))
+ 			return -EIO;
  
--	timr->it_overrun_last = timr->it_overrun;
-+	timr->it_overrun_last = max(timr->it_overrun, 0);
- 	timr->it_overrun = -1LL;
- 	++timr->it_signal_seq;
- 	info->si_overrun = timer_overrun_to_int(timr);
++		r = kvm_mmu_reload(vcpu);
++		if (r)
++			return r;
++
+ 		cond_resched();
+ 		r = kvm_mmu_do_page_fault(vcpu, gpa, error_code, true, NULL, level);
+ 	} while (r == RET_PF_RETRY);
+@@ -5101,14 +5105,6 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
+ 	if (kvm_is_gfn_alias(vcpu->kvm, gpa_to_gfn(range->gpa)))
+ 		return -EINVAL;
+ 
+-	/*
+-	 * reload is efficient when called repeatedly, so we can do it on
+-	 * every iteration.
+-	 */
+-	r = kvm_mmu_reload(vcpu);
+-	if (r)
+-		return r;
+-
+ 	direct_bits = 0;
+ 	if (kvm_arch_has_private_mem(vcpu->kvm) &&
+ 	    kvm_mem_is_private(vcpu->kvm, gpa_to_gfn(range->gpa)))
 -- 
-2.43.0
+2.56.1
 
