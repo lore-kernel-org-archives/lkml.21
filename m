@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796830293;
-	b=fk/sj1tWOA+LVRNeGIFi4WnHNYbmTiXiElmKhP3HQ1S8bOOH3JGNx/g/htA0R1OlQOn5
-	 5ImnlzwkKZvRZ2G2BrAO2LfzTxxLzHndz6wwtVH8Fjvu6PCT5KiaO7HIr+vDHnANkr/6T
-	 Pl+L77XHAPlejLYsHwNeHVlH9yvZg4qchK5FJnZYeASIrsbyM0yh+1Iev0jY6FETqUIAQ
-	 RFochq2OdsITDXuwUSWy63TEU1ujP7IobKsuCbmNeEgDW8rrlWXBwuUw4eTy9fx65VA0D
-	 Sqz0wBPeby3GfaaooSvKTdWThJPlmgyLDFAGinQQKfZB+omVNYH+P65l5R21OPgO7Tg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830293;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=9PWBuH8iPxzfJD9lZkvsBEuvUZ3y+XfR4lI9IVcQ0DM=;
-	b=KUJKZTtayYubJuk2hvihE8MCsy4bVO04bvgShVVB01G3AVxULd/FEOzys1MSo+he4JPE
-	 +GWQGFp/QzHuEZ3JQFkjIjwg110M46/zA9viVp/gSoO/hMtnbf0+3AE3hEwKhb79IvTSd
-	 Fyrkbid2GM/AxY7HDyJc7KfufL8RynRGvJP++p7Tp1HNR7BkLWpWJmaMNZlY6rYQ7o6/L
-	 VC7FjHftVQT5oC5M+uqVgzAWqkZNw6lozSISrUnZrEk5+yk8eUx7dRwZwuMtAOiZyLK41
-	 hlSGl6/48SHyx3ueLJxWmAv8KcAT2FoXo0+l4vJX4Tk+kRsOO5pCUAq8s0s51sRrf1g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIjii8tF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD13A606A330;
-	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIjii8tF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796830293;
-	b=xamcUDhgxlxEur95wH4HNRZ9YWJyDmvdB4sBWYAwCX/BwY+/1HniVEChngTIMe2NhaRO
-	 ExOEEFOfoLZifO0V6tHg8bekLDduO+9bi4efTnbOg4KnXcKn91YRKSpW5VXwutz10jP8u
-	 vpMMEzFhOHshGnC77g9RWW+cUQPha9K+Fxtti9JsYVa/87Ahvd/7OzQPTysCLyW6qiD0z
-	 BV/aZmbOyL4YgBalivHIUZyoh0yflyZZIPuEuXFsCq4irMTMDnjV7ebRqHHgIzED1oE/r
-	 tK0NQRLgFq9cAYBditq8L+Cmog+wBxPJpFGsfR05N3gYd8yxJwFFUnUKMuRbLPP7P3Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796830293;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=9PWBuH8iPxzfJD9lZkvsBEuvUZ3y+XfR4lI9IVcQ0DM=;
-	b=X8obLWFJWGieSv08tau1BDZaCsyF8HVhNVxiyXeGT6evNnxKvbfFQS7/UzME2zf8ogyW
-	 5NQCfzUAFzJ/2bjBoCk1Z2aR/Uy0CDRjcVc2YNvuiJh3/pEy7GgRpSw+I45Z67EcbVjsr
-	 r5GpeE6mutmy122wlCLwt7870nEqsLZu6B8QRLUgvP8jj1r9iyMyP6/aZm+WcHBV0rLSE
-	 oeM9z7LvJQjvm3dGHaAyZu02492/zfhME8sJ5GfwBKhtPwU/SWCVXzjHI6jpAedMku4dB
-	 hBJ06rha7Ww6249uEL2gIagMoCaA41BlXPzINDRqx7FSDURy0eH//2iqiRNNo/vnV0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796830295;
+	b=IQ8OgicjO25TxbkdOmqYQeYCXrkXp5/yd5gq0JEsp3W8mOaf6e+JVKbVQPmrgjac7GXw
+	 JDPn06PPXtctQqkydwLrCywb7Cl+Kf51A7K9WGUGHSMdSLnPXXpAvjtrO+Vf1Wb8ig9rN
+	 cryf5o3v82rI6qkKU+aQjRemwG174cWGcIF9CCcoFXnkj17Kda/8fmWaLpCYzdvDQZIDF
+	 vhRAe1rJ+aPujPE5bK/FibPO2PlcOVmJW2Bp3CO3pb7ITX/O0UQLUm/i34d8g3GJfVKj2
+	 IF/pcKCzYPv1baWBeDUzByzQNYHNSMRrPum8S5JKpoThRWBzS0IQmSDzFim/QUFoEMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830295;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=itZ0pe/m4HeJn+Y/LgMl9DvQ227/a+RHIuChjNrtghE=;
+	b=NYnhP4Jz/I0jLeBdnTD3smjqX7PrFzyKY+1dTk37vnG+YXV5Wn3O1Qc2k71b9Hc2h/Y5
+	 vuaQOwzcuOazT8U/UDIPsLE2U+FJpP5W2AkFD0IBjYUKySwLLaxdcTmA3mxg4vbwBfOv5
+	 lymb8U+2vvBxtDlmT3rO4CGkhcsKLMis0Dit3lwUq85YBE6leSfWgwAx2CZBJur3O7Exc
+	 dOwF7dHlwXqhRL3Fn4MczATWEDubUtM9notg2LRMvWQq/2/yZpzrCm45xfVTDOBxh0R+Z
+	 gg4Guuow5U+VYkL+ikaQLP3lHYPsHHvhAFd+c6mSrwuZpwMilkclpqaD4CRxlIJM8zw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gUZFqkck;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2C00C1F00936;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F3D606A6A2
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:31:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9F3D606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=gUZFqkck
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 6752D4E4192F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 3A450601DE;
 	Wed,  9 Dec 2026 15:31:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830293;
-	bh=9PWBuH8iPxzfJD9lZkvsBEuvUZ3y+XfR4lI9IVcQ0DM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=GIjii8tFJ/+2oMYH8xYU0jqfiYxzV7l5lqM1D5ifxVT4IKwHIlTBBgNvTCSme7wst
-	 0vst6G5ruE0LWfAwAjt16OSilELNjy6LYfm8rDqrnTenGoqydl3B9gpuhQq5K4ujrJ
-	 AbHj5OulKdcTyfRsQAZyyMHJm/rKL5NZK/eKvZbMcgwbUjIbsYywzW7Ay4hxnwsONO
-	 isZLl4JsLYJXAVTDXvjWVRle+EiOgge4Ef/9MPIRQKEW+OXcHHb9PuFgdxNDTgf+Ht
-	 IFCvr775Ff+/XAmhBhAU2xqpFOv8YjP+orqaZknBUF1wWcS2OU2CNrGYDulBm5H3gB
-	 Ex4n+cYJ3nyjg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 80864519FE;
-	Wed,  9 Dec 2026 15:31:32 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Subject: [PATCH net v2 0/3] net: ethernet: mtk_eth_soc: fix PDMA transmit
- DMA bookkeeping
-Date: Wed, 09 Dec 2026 15:31:29 +0000
-Message-Id: <20261209-mt7620-pdma-net-20261208-v2-0-be0ed4f7627d@gmail.com>
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9B01F11ED1BB7;
+	Wed, 09 Dec 2026 16:31:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796830292; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=itZ0pe/m4HeJn+Y/LgMl9DvQ227/a+RHIuChjNrtghE=;
+	b=gUZFqkckLH+ICWMW4MgXoFnYtU8j5xDzGbCR691Cp0xRjV5EO5dU9AycEbPUdK/tKXwSgN
+	Ntzp4ui3JXV4ztj+oTsUIE4iTucLdQaJGrtxmbSe0jXnr3Jc8qbTNXH+8spuJBNIKWRE9S
+	ONEdEEbTA1WTa0aFOx0NcvP+wYE93PKmUU5u3+6p/71nzuDYr95hAzwxcUcW/oJns/MF7k
+	wVXB4HHr4rlO5K80YRJNXzfbW/65zYrQ0eMPN7cPFFh3LvDPAkaQ7O9LyvEYFtdPNGMtOH
+	sP3dZVlQqUPjKHEQ3dQMkrZG6UwXOYyObJsHsOt2FBwcVN2Cf4J4FDJ9ypLpQQ==
+From: =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
+Subject: [PATCH 0/2] reset: add Metanoia MT2824 reset controller support
+Date: Wed, 09 Dec 2026 16:28:49 +0100
+Message-Id: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,75 +63,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOTQ6CMBCFr0Jm7WhbhYIr72FYtGWEGgukRaIh3
- F0o0a3L9/flTRDIWwpwTibwNNpgu3YRYpeAaVRbE9pq0SCYyLhgObpBZoJhXzmFLQ34CyRXXBU
- 6PRZawjLvPd3sK6KvsDSh3Mzw1Hcywwpda1oFQu1Va5rV2vCHiI/Rl792GxuGzr/j2ZFH8P9fI
- 0eGuWQ8F5SeCpFdaqfsY286B+U8zx9GbavxAwEAAA==
-X-Change-ID: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
-To: netdev@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stefan Roese <sr@denx.de>, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Ho Jie Feng <hjf3108@gmail.com>, Gleb Pesin <dormancygrace@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIALFzGWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQ0NL3dwSIwsjE92i1OLUEt0kSyNDU4tEY2NjEwMloJaCotS0zAqwcdG
+ xEH5xaVJWanIJyAyl2loASnRbdnAAAAA=
+X-Change-ID: 20261119-mt2824-reset-b92158a33340
+To: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jun Chang <jun.chang@metanoia-comm.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ =?utf-8?q?Randolph_Sheng-Kai_Lin=28=E6=9E=97=E8=81=96=E5=87=B1=29?= <randolph@andestech.com>, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796830291; l=1841;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=EES7N4wcjITYoBNF+Vj6R9c/P8AkI95NG6ekHpU91ho=;
- b=zx+4E9fkEkjYyxfhPAvEI7wk7N8y1y7PXE8DZtwnXkjUc15mHMxo/LOWOGMCUL/VXWvecpZgF
- eVMW1hSgteMAT1CeWAT99ICd6ll09pKkYkfEIhvZXemgJEOCUWJF7iD
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
+X-Last-TLS-Session-Version: TLSv1.3
 
-PDMA packs two buffers in one TX descriptor and completes descriptors
-one at a time. Keep the skb until its last descriptor completes, match
-each unmap with its original mapping and clear the saved lengths on
-completion. The mapping-error unwind in the first patch is shared with
-QDMA.
+This series adds support for the RST block found in the Metanoia MT2824
+SoC. The block provides two functions: a system reset request, used to
+reboot the SoC, and the individual reset lines of the internal
+controllers.
 
-The third patch resets the software TX completion index when allocating
-a PDMA ring. This lets the poll loop reclaim buffers from slot zero
-after the interface is reopened.
+A previous version of these patches was posted as part of a larger
+series introducing support for the MT2824 as a whole [1]. Following
+review, it is now split per subsystem to keep each series focused and to
+avoid the large CC list. In that previous version the two reset
+functions were described as separate nodes; they are now described as a
+single reset controller covering the whole RST block, matching the
+hardware, and the separate "metanoia,mt2824-reboot" binding is dropped.
 
-These issues were found by code inspection while developing the MT7620
-port. The driver object builds on little-endian MIPS and arm64 with W=1
-and KCFLAGS=-Werror. A host test using the driver's PDMA setup and poll
-code with mocked hardware reproduced the stale cursor and verified the
-reset. Hardware testing of this standalone series is pending.
+This series uses the "metanoia" vendor prefix and references ARCH_METANOIA,
+both added by the upcoming SoC DTS series. A branch with the series is
+available at [2].
 
-OpenAI Codex assisted with analysis, preparation and validation.
+This series is based on v7.4-rc1.
 
+[1]: https://lore.kernel.org/all/20261106-mt2824-v1-0-86087eaf5af4@bootlin.com/
+[2]: https://gitlab.com/metanoia-comm/mosart/public/linux/-/tree/b4/mt2824-reset
+
+Signed-off-by: Benoît Monin <benoit.monin@bootlin.com>
 ---
-Changes in v2:
-- Shorten the slot-zero DMA unmap calls in patch 1 to fit 80 columns.
-- Add Ho Jie Feng's Reviewed-by to patches 1 and 2.
-- Include my original PDMA completion-index reset as patch 3. Ho Jie
-  Feng carried it in RT3883 v1 and offered to drop it from his v2.
-- Link to v1: https://patch.msgid.link/20261208-mt7620-pdma-net-20261208-v1-0-870182e54926@gmail.com
+Benoît Monin (2):
+      dt-bindings: reset: add Metanoia MT2824
+      reset: simple: add Metanoia MT2824 support
 
+ .../bindings/reset/metanoia,mt2824-reset.yaml      | 40 ++++++++++++++++++++++
+ drivers/reset/Kconfig                              |  2 +-
+ drivers/reset/reset-simple.c                       |  7 ++++
+ 3 files changed, 48 insertions(+), 1 deletion(-)
 ---
-Gleb Pesin (3):
-      net: ethernet: mtk_eth_soc: fix PDMA TX buffer ownership
-      net: ethernet: mtk_eth_soc: do not unmap completed PDMA TX buffers twice
-      net: ethernet: mtk_eth_soc: reset PDMA TX completion index on ring setup
-
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 35 ++++++++++++++++++++++-------
- 1 file changed, 27 insertions(+), 8 deletions(-)
----
-base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
-change-id: 20261208-mt7620-pdma-net-20261208-71a1a9b539b7
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261119-mt2824-reset-b92158a33340
 
 Best regards,
 --  
-Gleb Pesin <dormancygrace@gmail.com>
-
+Benoît Monin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
