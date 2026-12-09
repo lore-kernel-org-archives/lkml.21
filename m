@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788824;
-	b=n9GWOkDx4vrtGmGy6NnS++LqLKbVqyy2ge75p4bq75Ch7+a6jaFxy/QHS6yCQM4R7cdE
-	 9mfhxvDce/RGaZQZaCuBN1EfkHW1dgCWOXzvIlaoRsfGjM4Ewec8gwq0m/EqWhqKh4puS
-	 jB2Phi5IGnH1G7NJ1k4xyPwu66f0U4Iv4nMxpmop+XFLCTwnWCCzBk42F0xCXmp9VHyNc
-	 xiexv1Uc61L9xGmpSalGAEf1FOcTPGOx6RBZNPPb2HRAIQM5me++x7mdbHLb6xfBCk+AU
-	 F8FmXE1E51m9D+LpC3jNUUQPd+VT25TaT/aH94Me/s4cVQ8efEcbfQKsJUqC2tKfLuA==
+	t=1796788827;
+	b=B1OVEcb9+tfCpfL29NxIyna7qYmpfPfZp+VhMvAWdCvMB0iWC1Pqy3aVMeGrGMKqYize
+	 SFPM3vHTRIZ407AR/FXl91MaAnCSTQHNygUuaS1wSqDkG40+88IKoySFO2CES8slwfpoZ
+	 F2jQpe1FyQUxB0/NKc67pUAxhq0cdHux+RDEdlPxlJMR2mZFqis8GPAUjoWtwws/XfX/T
+	 FQk5dPpSFdKkcG0VgGEO4C9FRtBEhLGWC7gzAnuZRw38tfOaRV4aLCxVlg713KcpEckxN
+	 x7zI3VxkZPLCnG3PYSPLrTNqtpAqOF28r/KCFhuayxgMMsmwrXVUIeQU4MF57duMFBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=RsUZTFK1WEE9ZT93/Lf5U/MLd09HfnHRpGlb+WyaDRY=;
-	b=R0tmy9DI+pVP0x3viri1T8KrbXQ5VGJTrjUpL+sLB3aPUmf5K8E/Thj5S7Psk4uBwsaQ
-	 mMrSkPqRMed7gU6f+GiNp3FXCA+kWoeL+Vub61NI5Az8qew0fy1JTDXIH1ymUi/O714LX
-	 D0cxm2KWRhbd4zxPBku2uAwRrnHPz/aBRaHMRb/hBn5pGJ92LqzXeUtjf8hARzDu4gB9F
-	 ofj3UqSdTCjhycPZPQm8z2muL0oXLyb++npw7uvf6xPrfWd+q66MGcZPRLYh1E0kmRMCK
-	 eBtjIkgQ6vHYc3yA2dOE+y90BvhHIqHvWu4vjCeol87VsSVCg9BLKZpJsgLnyj1AxEQ==
+	bh=cYiDRxL6NkonjCidtJ1sJ4sWPagbR9wfHC95X3FRZmQ=;
+	b=yOuOyucHtJOMuzvyXAWzgE1YwzwB1AX4tc+6b7oKwxp8KQI3YtHhO7HV78m+VkfVSCFv
+	 6S8kZ9FUktrhLL0R4AcTHSPkZkk/9FxDauWSE6kC+tDMcaJ01c1sVQCZicyN+AA39Pgpc
+	 XlZpGqAbTiwMTGH7naF6U4YNiKH0cSTUTOG0lHpiEl7TSv2iCi2w60nGOpogFR/PBZohI
+	 1SdBQ3oiflcjOzZny8CgajOGhkOSHNt7IvGcrKdNgHkCvtfOi1NmPeHw13rqjJtFzTgtl
+	 tw2Zq/1QrAzhA/d7swRXtaUMg0z63DOErtDLF5Zn4sUDPFXBgeYkDg3NNYN8SlM/eRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SAyyyrz5;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WCWH9jTB;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AE36606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:00:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AE36606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B09B3606A33B
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:00:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B09B3606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SAyyyrz5
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f81059so796594c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:00:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WCWH9jTB
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5d5f5190fso618927c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:00:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796788823; x=1797393623; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796788826; x=1797393626; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RsUZTFK1WEE9ZT93/Lf5U/MLd09HfnHRpGlb+WyaDRY=;
-        b=SAyyyrz5Lcw474K0WyH5axnxuvdEhftvYR9kfxB/nNqMvCA+kGtKHpXqDqAxz6T+xW
-         BAcpe68wYWjqbZkvtuWHA5lqO8lfD0UIcusKWSNoU7NUUvxrOfEzPmythr6FRAc1PPyt
-         QMib3ZlFFW0q4TAlrmv7Eo3cBhQBgJQZHklfrwyPIqlpJgkAQZc1Her1sbLRgGapTvUq
-         kBNZx5KzvvTVt+XWnE/7RZdVLEkSom3IebFNF1rzfy3uwIu3Zd+K8EyctAYDi3Rzhz8c
-         fwHpeowF8hcyn/TKTHf2k3wCAC4cuFgpa7zAUWxZC7Thga/90Vt4KROpiUWZkrAW1SmP
-         8G1w==
+        bh=cYiDRxL6NkonjCidtJ1sJ4sWPagbR9wfHC95X3FRZmQ=;
+        b=WCWH9jTBAVaWAcQ5LZuhTTd7R+8WoApm0Y7rMVVtuk9JUFyfPzVQRsuw9f7K6Ihtdz
+         zOCcJmpRyUn6akxNlgcW8l+f6zf3QY36vHzszz+8Wapay1tv2RNfGr515WfMOwzugfah
+         o3IYx8wdzX5dp9/2oKM4UPQpfyxbm1ODq6FyGdLRy8LZmZkm7QOh3ozXOMk5qor8Dq2E
+         QyOFose6Jky9w9pMdPr5s5TQDPWVGheFdz0rz8hL5/QFfl6feiIPaMGycQj3WeoXhjfO
+         a/zmxPLtpxxBMKo6Ha4zL/q9r0nW1Dntuy7zURORdflU6wFwtw98a91x2socLdG01GqB
+         aEKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788823; x=1797393623;
+        d=1e100.net; s=20260707; t=1796788826; x=1797393626;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RsUZTFK1WEE9ZT93/Lf5U/MLd09HfnHRpGlb+WyaDRY=;
-        b=s11crULfqq2+dF4qKKwLeEvLdOZ8/nSEKdjDV9M6xn8xTbDyvnmef5dYGV0T0icSjv
-         VyRRYjiBi3Y1ZIGzZShnQvv39ZLTzXpGN3sPmrYi+Mb43uoZIg8B6hS/+vYss4wiQdqn
-         o2imzt7YWl7tgBB8ou3plDH+7hgEROozTBK+PCwP76WrmaV1h5NtYg3LhunxcX8nE3Go
-         HVHUz+UrkWd56BjxK05u2qrE0J9TZ0uOrGkJIq4Kb8tF1Sn47nc46guIsdFQm6R6hqAc
-         s8RUxIJPulkKT2A+lBffjfSzy+hYbbAi7hY8sDW1ttTNWciBZ+xCuC1xOeOhO8YxLIdB
-         S8PA==
-X-Forwarded-Encrypted: i=1; AL+hErHMVfJtRZtNfXGDF8mBtuFQ+ns3EvTb8n114IJ7bCyxrCZvqm5zu/4aFF7Z+3yxeBXtEJmHw7rA5latLLQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Ep4ekMV0U8rkZC1PMSqAnNJZKHCyB8gRsuAa3wex2wNiV1Ey8
-	4SYQgI23iN0L0IsbonQwWWh1Dzb9DfZpObAGrXzXpRsNt/+uxmQeQYpIDT483/gqATtTWZdMckU
-	IR6MDaPwSCw==
-X-Received: from dldz8-n2.prod.google.com ([2002:a05:701b:4188:20b0:1b3:b6c4:6fd4])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2219:b0:1ae:b906:7733
- with SMTP id a92af1059eb24-1b5fe84e71cmr1060874c88.23.1796788822479; Tue, 08
- Dec 2026 20:00:22 -0800 (PST)
-Date: Tue,  8 Dec 2026 19:59:40 -0800
+        bh=cYiDRxL6NkonjCidtJ1sJ4sWPagbR9wfHC95X3FRZmQ=;
+        b=H8AEmXyMjccMZu/QnRN7C1r/puH9f6iLrZmzMRGcOFEsMgXXtpmqTAjhOwH26eUpIg
+         PLdPScvkcGgjGu3aMNWrejntXfFVFORtWKwvBOsy9omzG0UDvv25dWvYAa2LRGYqjn7b
+         Kdx9pZXsp8auywIH8nvhP1qK/1TgDaiK7PQ293RakPFdeYe0Os/EU/rbvkPtAF1uD8zW
+         YyTa6faDD6k6V7w2IOKPak5wQMh58rFVKrrj1WHZeLTBYckYVVo16buEMElKcAofOv0b
+         mFkwJXPxslWUSvz400RW9IVtAZypltf3sDf/ePyqDACIsjzpGM3/xcElnHGITmp9fM/+
+         Ul5A==
+X-Forwarded-Encrypted: i=1; AL+hErFVIujr4eQGKkZOkdnLYzyeu5AngiiOTLp5JdCVi8ORBwBaPk/McqJNS8acq929Dio3lhH8Rpv6puhFudE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FA54xFmbS06lX3orziBQTZXlcEhT++cocB9MLBFxyz5CbNV3d
+	8vftbgnoltr8Ry78EiOi+jfoPcGWuG4seFcy3AV7ws1fvK7pr+a20DyhUkQg8wD1nwGun1ghmS0
+	nRgCGRJSh+A==
+X-Received: from dlgj32-n1.prod.google.com ([2002:a05:7023:e60:10b0:1b5:f8d2:d2c2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:ea54:b0:1b5:b04:139
+ with SMTP id a92af1059eb24-1b5fe652244mr1037052c88.0.1796788825133; Tue, 08
+ Dec 2026 20:00:25 -0800 (PST)
+Date: Tue,  8 Dec 2026 19:59:41 -0800
 In-Reply-To: <20261209035943.18788-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261208215047.2349040-1-irogers@google.com> <20261209035943.18788-1-irogers@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209035943.18788-15-irogers@google.com>
-Subject: [PATCH v2 14/16] perf test: Make the CPUID matching test architecture independent
+Message-ID: <20261209035943.18788-16-irogers@google.com>
+Subject: [PATCH v2 15/16] perf test: Add CPUID matching tests for other architectures
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,142 +92,132 @@ Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-The arm64 CPUID matching test called strcmp_cpuid_str(), whose arm64
-MIDR comparison was only built for arm64. Now that strcmp_cpuid_str()
-is given the ELF machine of the CPUIDs and all of its comparisons are
-in util/header.c, the test can run on every architecture.
-
-Move the test from arch/arm64/tests to tests, as a "CPUID matching"
-suite with an "arm64 MIDR" test case. Include "dwarf-regs.h" so
-EM_AARCH64 and EM_RISCV are defined on older <elf.h> headers.
+Test strcmp_cpuid_str() for the ELF machines other than arm64: exact
+matching of the test and common tables, x86 stepping specific and
+stepping optional matching (including incomplete and non-x86 CPUIDs),
+PowerPC PVR matching, conversion of x86 and PowerPC HEADER_CPUID
+strings, and regular expression matching for RISC-V and s390 CPUIDs,
+where RISC-V's hyphens don't imply an x86 stepping. Also test that
+arm64 MIDR matching rejects non-hex and malformed CPUID strings.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/arch/arm64/include/arch-tests.h    |  1 -
- tools/perf/arch/arm64/tests/Build             |  1 -
- tools/perf/arch/arm64/tests/arch-tests.c      |  4 ----
- tools/perf/tests/Build                        |  1 +
- tools/perf/tests/builtin-test.c               |  1 +
- .../perf/{arch/arm64 => }/tests/cpuid-match.c | 20 ++++++++++++++-----
- tools/perf/tests/tests.h                      |  1 +
- 7 files changed, 18 insertions(+), 11 deletions(-)
- rename tools/perf/{arch/arm64 => }/tests/cpuid-match.c (73%)
+ tools/perf/tests/cpuid-match.c | 96 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 96 insertions(+)
 
-diff --git a/tools/perf/arch/arm64/include/arch-tests.h b/tools/perf/arch/arm64/include/arch-tests.h
-index 474d7cf5afbd..2b3834a5ddbb 100644
---- a/tools/perf/arch/arm64/include/arch-tests.h
-+++ b/tools/perf/arch/arm64/include/arch-tests.h
-@@ -4,7 +4,6 @@
- 
- struct test_suite;
- 
--int test__cpuid_match(struct test_suite *test, int subtest);
- extern struct test_suite *arch_tests[];
- 
- #endif
-diff --git a/tools/perf/arch/arm64/tests/Build b/tools/perf/arch/arm64/tests/Build
-index d44c9de92d42..bd15c6bbc1b2 100644
---- a/tools/perf/arch/arm64/tests/Build
-+++ b/tools/perf/arch/arm64/tests/Build
-@@ -2,4 +2,3 @@ perf-test-y += regs_load.o
- perf-test-$(CONFIG_DWARF_UNWIND) += dwarf-unwind.o
- 
- perf-test-y += arch-tests.o
--perf-test-y += cpuid-match.o
-diff --git a/tools/perf/arch/arm64/tests/arch-tests.c b/tools/perf/arch/arm64/tests/arch-tests.c
-index 74932e72c727..ad16b4f8f63e 100644
---- a/tools/perf/arch/arm64/tests/arch-tests.c
-+++ b/tools/perf/arch/arm64/tests/arch-tests.c
-@@ -3,13 +3,9 @@
- #include "tests/tests.h"
- #include "arch-tests.h"
- 
--
--DEFINE_SUITE("arm64 CPUID matching", cpuid_match);
--
- struct test_suite *arch_tests[] = {
- #ifdef HAVE_DWARF_UNWIND_SUPPORT
- 	&suite__dwarf_unwind,
- #endif
--	&suite__cpuid_match,
- 	NULL,
- };
-diff --git a/tools/perf/tests/Build b/tools/perf/tests/Build
-index ce36ee23a5e9..4bf4468084df 100644
---- a/tools/perf/tests/Build
-+++ b/tools/perf/tests/Build
-@@ -46,6 +46,7 @@ perf-test-y += stat.o
- perf-test-y += event_update.o
- perf-test-y += event-times.o
- perf-test-y += expr.o
-+perf-test-y += cpuid-match.o
- perf-test-y += backward-ring-buffer.o
- perf-test-y += sdt.o
- perf-test-y += is_printable_array.o
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index 859b2b70b768..50c384d9f648 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -195,6 +195,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__subcmd_help,
- 	&suite__kallsyms_split,
- 	&suite__namespaces,
-+	&suite__cpuid_match,
- 	NULL,
- };
- 
-diff --git a/tools/perf/arch/arm64/tests/cpuid-match.c b/tools/perf/tests/cpuid-match.c
-similarity index 73%
-rename from tools/perf/arch/arm64/tests/cpuid-match.c
-rename to tools/perf/tests/cpuid-match.c
-index b073ac33ea9b..68c9058e5768 100644
---- a/tools/perf/arch/arm64/tests/cpuid-match.c
+diff --git a/tools/perf/tests/cpuid-match.c b/tools/perf/tests/cpuid-match.c
+index 68c9058e5768..00a9c2bdd0a9 100644
+--- a/tools/perf/tests/cpuid-match.c
 +++ b/tools/perf/tests/cpuid-match.c
-@@ -1,13 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
--#include <elf.h>
-+#include <stddef.h>
- 
--#include "arch-tests.h"
--#include "tests/tests.h"
-+#include "dwarf-regs.h"
-+#include "tests.h"
- #include "util/header.h"
- 
--int test__cpuid_match(struct test_suite *test __maybe_unused,
--			     int subtest __maybe_unused)
-+static int test__cpuid_match_arm64(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
- {
- 	/* midr with no leading zeros matches */
- 	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410fd0c0"))
-@@ -36,3 +36,13 @@ int test__cpuid_match(struct test_suite *test __maybe_unused,
+@@ -33,12 +33,108 @@ static int test__cpuid_match_arm64(struct test_suite *test __maybe_unused,
+ 	/* Different CPU doesn't match */
+ 	if (!strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd4c0", "0x00000000430f0af0"))
+ 		return -1;
++	/* Non-hex and malformed CPUIDs don't match */
++	TEST_ASSERT_VAL("non-hex testcpu",
++			strcmp_cpuid_str(EM_AARCH64, "0x0000000000000000", "testcpu"));
++	TEST_ASSERT_VAL("non-hex x86",
++			strcmp_cpuid_str(EM_AARCH64, "0x0000000000000000", "GenuineIntel-6-55-4"));
++	TEST_ASSERT_VAL("trailing garbage",
++			strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x410fd0c0xyz"));
++	TEST_ASSERT_VAL("empty hex prefix",
++			strcmp_cpuid_str(EM_AARCH64, "0x0000000000000000", "0x"));
  
  	return 0;
  }
-+
-+static struct test_case tests__cpuid_match[] = {
-+	TEST_CASE("arm64 MIDR", cpuid_match_arm64),
-+	{ .name = NULL, }
-+};
-+
-+struct test_suite suite__cpuid_match = {
-+	.desc = "CPUID matching",
-+	.test_cases = tests__cpuid_match,
-+};
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index 7d259c24a917..53a831876cdb 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -206,6 +206,7 @@ DECLARE_SUITE(uncore_event_sorting);
- DECLARE_SUITE(subcmd_help);
- DECLARE_SUITE(kallsyms_split);
- DECLARE_SUITE(namespaces);
-+DECLARE_SUITE(cpuid_match);
  
- /*
-  * PowerPC and S390 do not support creation of instruction breakpoints using the
++static int test__cpuid_match_exact(struct test_suite *test __maybe_unused,
++				   int subtest __maybe_unused)
++{
++	/* The test and common tables are compared exactly. */
++	TEST_ASSERT_VAL("same", !strcmp_cpuid_str(EM_NONE, "testcpu", "testcpu"));
++	TEST_ASSERT_VAL("different", strcmp_cpuid_str(EM_NONE, "common", "testcpu"));
++	TEST_ASSERT_VAL("no regex", strcmp_cpuid_str(EM_NONE, "test.*", "testcpu"));
++	return 0;
++}
++
++static int test__cpuid_match_x86(struct test_suite *test __maybe_unused,
++				 int subtest __maybe_unused)
++{
++	const char *zen3 = "AuthenticAMD-25-([245][[:xdigit:]]|[[:xdigit:]])";
++
++	/* Stepping specific entries. */
++	TEST_ASSERT_VAL("stepping match",
++			!strcmp_cpuid_str(EM_X86_64, "GenuineIntel-6-55-[01234]",
++					  "GenuineIntel-6-55-4"));
++	TEST_ASSERT_VAL("stepping mismatch",
++			strcmp_cpuid_str(EM_X86_64, "GenuineIntel-6-55-[56789ABCDEF]",
++					 "GenuineIntel-6-55-4"));
++	/* The stepping is ignored when the entry isn't stepping specific. */
++	TEST_ASSERT_VAL("ignore stepping",
++			!strcmp_cpuid_str(EM_X86_64, "GenuineIntel-6-(97|9A|B7|BA|BF)",
++					  "GenuineIntel-6-B7-1"));
++	TEST_ASSERT_VAL("model mismatch",
++			strcmp_cpuid_str(EM_X86_64, "GenuineIntel-6-(97|9A|B7|BA|BF)",
++					 "GenuineIntel-6-55-4"));
++	/* HEADER_CPUID is "vendor,family,model,step" in decimal, model 85 is 0x55. */
++	TEST_ASSERT_VAL("header stepping match",
++			!strcmp_cpuid_str(EM_X86_64, "GenuineIntel-6-55-[01234]",
++					  "GenuineIntel,6,85,4"));
++	TEST_ASSERT_VAL("header ignore stepping",
++			!strcmp_cpuid_str(EM_X86_64, zen3, "AuthenticAMD,25,33,2"));
++	/* 32-bit x86 uses the same comparison. */
++	TEST_ASSERT_VAL("i386", !strcmp_cpuid_str(EM_386, "GenuineIntel-6-55-[01234]",
++						  "GenuineIntel-6-55-4"));
++	/* Incomplete or non-x86 CPUIDs don't match stepping-specific entries. */
++	TEST_ASSERT_VAL("incomplete x86",
++			strcmp_cpuid_str(EM_X86_64, "GenuineIntel-6-55-[01234]",
++					 "GenuineIntel-6-55"));
++	TEST_ASSERT_VAL("non-x86",
++			strcmp_cpuid_str(EM_X86_64, "GenuineIntel-6-55-[01234]", "testcpu"));
++	return 0;
++}
++
++static int test__cpuid_match_powerpc(struct test_suite *test __maybe_unused,
++				     int subtest __maybe_unused)
++{
++	TEST_ASSERT_VAL("pvr match",
++			!strcmp_cpuid_str(EM_PPC64, "0x004e[[:xdigit:]]{4}", "0x004e0200"));
++	TEST_ASSERT_VAL("pvr mismatch",
++			strcmp_cpuid_str(EM_PPC64, "0x0080[[:xdigit:]]{4}", "0x004e0200"));
++	/* HEADER_CPUID is "pvr_ver,pvr_rev" in decimal. */
++	TEST_ASSERT_VAL("header pvr match",
++			!strcmp_cpuid_str(EM_PPC64, "0x004e[[:xdigit:]]{4}", "78,512"));
++	TEST_ASSERT_VAL("header pvr mismatch",
++			strcmp_cpuid_str(EM_PPC64, "0x0080[[:xdigit:]]{4}", "78,512"));
++	return 0;
++}
++
++static int test__cpuid_match_regex(struct test_suite *test __maybe_unused,
++				   int subtest __maybe_unused)
++{
++	/* Three hyphens in a RISC-V CPUID regex don't imply an x86 stepping. */
++	TEST_ASSERT_VAL("riscv match",
++			!strcmp_cpuid_str(EM_RISCV,
++					  "0x489-0x8000000000000[1-6]08-0x[9b][[:xdigit:]]+",
++					  "0x489-0x8000000000000108-0x91"));
++	TEST_ASSERT_VAL("riscv mismatch",
++			strcmp_cpuid_str(EM_RISCV,
++					 "0x489-0x8000000000000[1-6]08-0x[9b][[:xdigit:]]+",
++					 "0x489-0x8000000000000708-0x91"));
++	TEST_ASSERT_VAL("s390 match",
++			!strcmp_cpuid_str(EM_S390, "^IBM.209[78].*[13]\\.[1-5].[[:xdigit:]]+$",
++					  "IBM,2097,705,T01,1.3,002f"));
++	/* The whole CPUID must match. */
++	TEST_ASSERT_VAL("partial match",
++			strcmp_cpuid_str(EM_S390, "IBM,2097", "IBM,2097,705,T01,1.3,002f"));
++	return 0;
++}
++
+ static struct test_case tests__cpuid_match[] = {
+ 	TEST_CASE("arm64 MIDR", cpuid_match_arm64),
++	TEST_CASE("Exact test and common tables", cpuid_match_exact),
++	TEST_CASE("x86", cpuid_match_x86),
++	TEST_CASE("PowerPC", cpuid_match_powerpc),
++	TEST_CASE("Regular expression", cpuid_match_regex),
+ 	{ .name = NULL, }
+ };
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
