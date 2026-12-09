@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848759;
-	b=1R2KiPMhpSWVCh6OkLEK4A1XZAKahDJelq4Y6GIZIpWieDouBFYno89iHjomQZW0Hh/e
-	 8dljYKbJ0Th1PnIHb/x0em1NmYfEnCbvr6ohZmBFpaG+z2xKFmT8cgIvbPo3qzFaUSxNO
-	 FrgG1vDD7wOKNLxy+RZlREirJ8kODwIQLcuhqhHsGSWFSfBygBR4yDUZHGOA14IecQxQm
-	 JF8wXC67XHMkazOkwG5bCYEDra3N3JjAbWAxmi0Sx+1g90BB984Ql3w3FprJmBoaXvWeK
-	 Le+IIWexw6pcf16AZZ7YOhpIW3SOrvqOr3GXcU4GdQV3SrjBAj6s/GOOTDBH2VXvvtQ==
+	t=1796848760;
+	b=0DgpCCMHxmaX6B9XL4SKzeg/8ZuXWdtRYxuUVR6q5zhKMkMj+yyXfpQvA5fGvbmPKnwE
+	 MwSAa4AIggk9iNgqJ7OrcCK5dxkW2g+wOplnVs7mxSm4coT2p1EGoMDvBzvDGvbIy2Yt0
+	 iktV/xc9hEsRk2v3eZ1B7gHE6ieAHYZFL5A10dCKwv6sfl0gSuvGX7HY2LfAyfnu3gbHG
+	 KAzP5f4mUfbkZuHWnYooab0QqpWsj7SI9F3ZISzaw01FBPoZF+GmN43dODvSxLJ3K50zs
+	 HNguQZiEzjkzES66/pcQTv4F/9EPyqmQF9DLXKJVwSWrDV6ML/zGnslyiZ0fNp6XT5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848759;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bWgJJCmDAPinlTsIAl1QyuI1+6whJxQr77yEXwvMuuM=;
-	b=OdiIy/0NuR2VN9r3iK6v/yAKYznqcYk89TOgRLdCUQXo6/ild3jzbuMQ59EvoPTqyesl
-	 QQeBLUWSytdSgjpRkEHqSnu3bk5hHQJoE9EogIjB74E+L+llkWZzMPr6MJ83gVgSQg90R
-	 VBfNnMomKEfgqLwtFl4d+P2UzMoEZvAUjuMH5u9BA/AHWb/gsexQBOIQtiG3Uls8gA6ts
-	 mMo2QVeBwUZelV4BjVdG+gpYkqNRvA+XzV+sI3XHQVtFAdUWGpyFS88HLC/Ir97G8Wz/v
-	 hbxc4s8rX1/UXCiJztqxJ2d/3jMBrE72Oac0QSDbl5YFBqZsL1ln9hPXnRp3fhfruqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848760;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
+	b=GHFrObZ/l5VHQE5mUUga6zVlOoOjV49QsxZSw8c70NxJu85WZyyFybeu5bfV7AvkeYP2
+	 WeHwnFN3bl+A83J1GSGRvaDOCjtyssLMxV1mSSHBuGWgvIc40uvhuqT7Y6tjLxIvRzxRl
+	 FLYY9+jktGdWNUanNjZ4UnDcOV3JfAORrTm3sWTswCeLRbqe9WpHwwRAjCbYtNErEC5aP
+	 2BWytml/1wuoEs60q4bDCZDbR80Rlr4bCDp91FYArUCtHtK52+gjRU3dB4h0UQjl7p3ez
+	 CHaaBSmtv1WGqGlXfF82kA699yjQTSv6XfBIfGceK+Tr+Ng0MnVCWJh2XxFsSkFf3TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwLyJjG6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2QEhWNk;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA92C606A33F;
-	Wed,  9 Dec 2026 20:39:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B60F606A68A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B60F606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwLyJjG6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9E21F00936;
-	Wed,  9 Dec 2026 20:39:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796848759;
-	bh=bWgJJCmDAPinlTsIAl1QyuI1+6whJxQr77yEXwvMuuM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TwLyJjG6nodiRfXLW5QGpbW6utIhTNbgBfIPVbP3Ix5rVkKjqrApTPF+XglIuGsBO
-	 YOpPR+QiSKqWKB6xsmXMFp9rExMZd6x5mqecaQ+fQvqpbtFoe3Zsgj2mteu7420HGW
-	 B1576n+d5G4dVgkgC3kxIG+CobY4PvKY9TlV9/XUDKefnxaT051f+lMiE2nk4ogqm9
-	 Ht0me2IChVH+lB97sIM+R+DMnkUT/0lnB2wZeNjFrwKkiuBQy9zXuK0AXob530Baaa
-	 mL8zLt86p+ZBGx1XbSWrYNgJIkWdAkI79DjCTe6U5HPb34dse0esU2K/3GJvVGNuop
-	 8J9S0oLZw55IQ==
-From: Song Liu <song@kernel.org>
-To: live-patching@vger.kernel.org
-Cc: jpoimboe@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	Dylan Hatch <dylanbhatch@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org,
-	Song Liu <song@kernel.org>
-Subject: [PATCH v2 2/3] livepatch: Check split-off parts of functions in the stack check
-Date: Wed,  9 Dec 2026 12:39:05 -0800
-Message-ID: <20261209203906.800579-3-song@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261209203906.800579-1-song@kernel.org>
-References: <20261209203906.800579-1-song@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2QEhWNk
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-845788309b4so644893a34.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:39:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796848759; x=1797453559; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
+        b=K2QEhWNk3ejR37h1Bu0HvFbScc5ygSjXP+Ypv2LCRRFWEvxDMd5IOsX10W6oxD8J2B
+         5pB8lbpDZjr+0FM+KEt19bKowhOVg5O5ynXksWhmd6JGDNYeYRhg9FE6A+JLQMlhDrwh
+         WopyLhVu6cE76LA2uT1M+WlZTXgUsP+NbkyW8Ewm1a7HJS34kysR5cSw9YNjet3sWQyA
+         k6ihRSStQ9qFulC1sC6bml1YmjkSw+h9PUIZ22fRgSVE9+6tfC0LdkZK2MlFg/RENth1
+         KVZfRNlfCDGKsqy481APU3YbmIi1g6lXx7QV3F0rzj8qO8ogrJU43wrqStcvbXV/rNBn
+         Jbtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796848759; x=1797453559;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
+        b=B/dBcRiKp77OMdq5gWZf7w/a8iPxYhdOs3tOaybKEcOuClGj4FdjcnUuFkXtzUJp5T
+         1aJaATb728Ro6+FMqt0FEthfsiY77lT4Sx6lFTRaY8cyo2GbCzuvY6YssB0WVTHpAnEA
+         nWqi95vqEq7SIyG/81Uil+FlneS1T1NVbK/icke5UZIsyjRZjlgC4CxChp78chAqcP3n
+         1oOyvbsN14WGcDAf3TVyhHtjgzyUKlPjtOMEnkwTNlD373NlC/NcxetG8vPQpn77fnIX
+         NQZwoRuDa2l62axe4prbfcDfqdNlMZwUcFjF4CB0WO/tVCsxNgJ5Lwnyn4CHuov0cexV
+         5Jnw==
+X-Forwarded-Encrypted: i=1; AL+hErEbzyCkQHljMTvXbBDqGHhZfSJMroHRpKNUyFqHfxGZWI8OBz9F8ftGRdPcCmBbC1UkY9m3unD7vUbblf8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xOCjLwnMT10dnb9N88kv34eEPvMFrFC8TZm5WFxU/izf3NbWe
+	rG+hW7TQGP0+UScPGYFobg6yPDkvHqq3U00lEa0uScizCsOzCW/k2PHF
+X-Gm-Gg: AZFdTZcykruh3dnf7KcVBbsV3HdPqz50fXihhMeaTc/dA5B8fTjO5ReonzQVoujQalJ
+	wmZWCIdX8eyg7hawI630UWoDYEZbJL8afg+Ipx3ZUWfboihU/y15wDo5fVMaHuuWCIIGzlEVuz1
+	YG8wij0BFo5GsUoFpiKHB3QByG9iDlSpJD+NtziN8JosJYxAttyW/OkXkEQxIDPXN5mOoLTf4aR
+	wftu5NxfqW4+GopTTVY/3xyF3nUKqvtHj3M2CUuEEZE3SZRC8+XPlhTRLldImoI/GviD0THUOn4
+	QxES1KR0n8J6zuESwZHydYybCKCSwQ6+yIAvuPBOp/+GgUnaG3WjmXWdR1Dnir6tfSpGJHNeeVd
+	zzwAzlKAV/XlAHm3HQa+6PGBKk03TI4aPzZ/MSnojIrlB2tTpExaHdtplAvj1PWvcrxFxv7LX6+
+	yeEO69qWLEq0S3WBkerNA0vT5Gq3Dwa8iy5l9lPpdoDPlU8eBKOU0Bq8whb0fqfmSMZ0GPkMqc/
+	/yDRdGv8s4/GQX1UeDP4lidoagfNEdyR9RQTIKeqlE6uOrP3ji5kHxk4xe5Jx4Lm3iFZIfOVyBy
+	B0PLTIFfT31ktym2yDGKfY1nWFFOlBMNQp2Jg56lJIoKms4BIkb+p1QicnhBxFomSI4dA2evRPC
+	9/Kds0b74ClZM8RGBlVJQs7PaHySe+6lVFRb8C/7FLQlGWOtBBIPsTnAqBELCxFiXPhiU24Gs7x
+	OVEENsjsOqzO0bGqkcfcSFsUFqjhdWfTHnY1DC1+4ACiyvJpI0EqDTkQ==
+X-Received: by 2002:a05:6830:264b:b0:82a:bf47:a080 with SMTP id 46e09a7af769-8643c526437mr2987037a34.27.1796848759050;
+        Wed, 09 Dec 2026 12:39:19 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d98851csm3543259a34.23.2026.12.09.12.39.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:39:18 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Wed, 09 Dec 2026 13:39:05 -0700
+Subject: [PATCH] mtd: rawnand: match the full ID of the Toshiba TC58NVG1S3H
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,509 +92,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-submit-toshiba-tc58nvg1s3h-id-v1-v1-1-c783ab628c0d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQrCMBCF4auUWTvQxFRSryIu0nRsRjCVTAxC6
+ d0ddfnB438bCBUmgXO3QaHGwmtWmEMHMYW8EPKsBtvbk7H9iPKaHlyxrpJ4Cljj4HNbjByTLrE
+ ZNHN0zoXRD96CZp6Fbvz+XVyuf2vjTrF+u7DvH80pUImEAAAA
+X-Change-ID: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-Compilers can move some of a function's code into separate symbols:
+Older Toshiba 2 Gbit SLC NAND chips return the same first five ID bytes
+as the TC58NVG1S3H, and are therefore identified as one. The 43 nm chip
+on the Seagate GoFlex Home, which returns 98 da 90 15 76 14 03 00, is
+then set up with a 128-byte OOB and an 8-bit ECC requirement instead of
+the 64-byte OOB and 1-bit requirement the Toshiba extended-ID decoder
+derives for it. Data written with the previous layout can then fail to
+read back.
 
- - With CONFIG_AUTOFDO_CLANG=y, Clang's machine function splitter
-   (-fsplit-machine-functions, or the corresponding linker option with
-   ThinLTO) moves the blocks that the AutoFDO profile says are cold into
-   "<func>.cold".
+These five bytes describe the density and organization of the chip,
+which are the same across generations; the process node is only
+encoded in the sixth byte. Match all eight bytes the TC58NVG1S3H
+returns, as most other Toshiba entries do, so that other chips are
+decoded as before.
 
- - With CONFIG_PROPELLER_CLANG=y, Clang's basic block sections put the
-   clusters of blocks after the first one into "<func>.__part.<N>", and
-   the blocks that the Propeller profile doesn't list into
-   "<func>.cold".  Since commit 2566fa7b2f24 ("kconfig: Remove the
-   architecture specific config for Propeller"), this isn't limited to
-   x86 anymore.
-
- - On x86, GCC moves the blocks it predicts never run, such as ones that
-   call a __cold function, into "<func>.cold", or "<func>.cold.<N>"
-   with GCC 8.  An x86_64 defconfig kernel built with GCC 15 has
-   thousands of them.
-
-The function enters these parts with a jump, not a call.  When a task
-sleeps in a call made from one of them, or is preempted there, no return
-address on its stack points into <func> itself.
-
-klp_check_stack_func() only checks [func, func + size), and the size
-from kallsyms covers the first part only, so the stack check misses such
-a task:
-
- - When patching, a task in a part of the old function is switched even
-   though it is still running the old function.  It finishes the old
-   code after it was marked patched.
-
- - When disabling a livepatch, or replacing it atomically, a task in a
-   part of the new function, in the livepatch module, is switched.  The
-   transition completes, the livepatch module can be removed, and the
-   task later returns into freed memory.
-
-When the object is loaded, record the address and size of every part
-of the old functions.  Do the same for the new functions, by their own
-symbol names, in the object they live in, normally the livepatch module.
-Check those ranges in klp_check_stack_func() as well.
-
-The parts can't be looked up one name at a time, because Propeller skips
-the numbers of clusters that end up empty.  In vmlinux, list the symbols
-that start with "<func>." with kallsyms_on_each_prefix_symbol(), which
-doesn't have to expand every symbol name.  A module's symbols aren't
-sorted by name, so walk them, once for all the functions in the module.
-
-Kallsyms doesn't say which function a part belongs to, so when a static
-function name isn't unique within the object, record the parts of every
-function with that name.  That can make a transition wait longer than
-needed, but it never misses a task.
-
-__klp_sched_try_switch() runs the stack check without klp_mutex, and a
-patched module can be removed during a transition, which frees its
-ranges.  So keep the ranges of each function in a single struct
-klp_parts, published with rcu_assign_pointer().  The stack check runs
-with preemption disabled and reads it with rcu_dereference_sched(), and
-the struct is freed with kfree_rcu().
-
-The ranges are freed together with the rest of what
-klp_init_object_loaded() sets up, in klp_free_object_loaded().  When
-klp_module_coming() fails, call klp_free_object_loaded() for the object
-that failed as well, instead of only clearing obj->mod, so that they
-don't leak.
-
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Song Liu <song@kernel.org>
+Fixes: 0ee27d8e4c99 ("mtd: rawnand: add Toshiba TC58NVG1S3H")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- include/linux/livepatch.h     |  26 ++++
- kernel/livepatch/core.c       | 262 +++++++++++++++++++++++++++++++++-
- kernel/livepatch/transition.c |  23 +++
- 3 files changed, 309 insertions(+), 2 deletions(-)
+ drivers/mtd/nand/raw/nand_ids.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/livepatch.h b/include/linux/livepatch.h
-index 5f74f79c22b4..9f6c244a7fb7 100644
---- a/include/linux/livepatch.h
-+++ b/include/linux/livepatch.h
-@@ -23,6 +23,28 @@
- #define KLP_TRANSITION_UNPATCHED	 0
- #define KLP_TRANSITION_PATCHED		 1
- 
-+/**
-+ * struct klp_part - a part split off a function, such as "<func>.cold"
-+ * @addr:	start address
-+ * @size:	size
-+ */
-+struct klp_part {
-+	unsigned long addr;
-+	unsigned long size;
-+};
-+
-+/**
-+ * struct klp_parts - the parts split off a function
-+ * @rcu:	for freeing after an RCU grace period
-+ * @nr:		number of entries in @part
-+ * @part:	the parts
-+ */
-+struct klp_parts {
-+	struct rcu_head rcu;
-+	unsigned int nr;
-+	struct klp_part part[] __counted_by(nr);
-+};
-+
- /**
-  * struct klp_func - function structure for live patching
-  * @old_name:	name of the function to be patched
-@@ -36,6 +58,8 @@
-  * @obj:	back pointer to the owning object
-  * @old_size:	size of the old function
-  * @new_size:	size of the new function
-+ * @old_parts:	parts split off the old function, or NULL
-+ * @new_parts:	parts split off the new function, or NULL
-  * @nop:        temporary patch to use the original code again; dyn. allocated
-  * @patched:	the func has been added to the klp_ops list
-  * @transition:	the func is currently being applied or reverted
-@@ -75,6 +99,8 @@ struct klp_func {
- 	struct list_head stack_node;
- 	struct klp_object *obj;
- 	unsigned long old_size, new_size;
-+	struct klp_parts __rcu *old_parts;
-+	struct klp_parts __rcu *new_parts;
- 	bool nop;
- 	bool patched;
- 	bool transition;
-diff --git a/kernel/livepatch/core.c b/kernel/livepatch/core.c
-index 517fe427ff92..533abccdbf2a 100644
---- a/kernel/livepatch/core.c
-+++ b/kernel/livepatch/core.c
-@@ -10,6 +10,7 @@
- 
- #include <linux/module.h>
- #include <linux/kernel.h>
-+#include <linux/ctype.h>
- #include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/list.h>
-@@ -193,6 +194,260 @@ static int klp_find_object_symbol(const char *objname, const char *name,
- 	return -EINVAL;
- }
- 
-+/*
-+ * Compilers can move some of a function's code into separate symbols:
-+ *
-+ *   <func>.cold	  On x86, GCC moves the blocks it predicts never run here.
-+ *			  With CONFIG_AUTOFDO_CLANG, Clang's machine function
-+ *			  splitter moves the blocks the profile says are cold.
-+ *			  With CONFIG_PROPELLER_CLANG, Clang moves the blocks
-+ *			  the profile doesn't list.
-+ *   <func>.cold.<N>	  The same, from GCC 8.
-+ *   <func>.__part.<N>	  With CONFIG_PROPELLER_CLANG, the clusters of blocks
-+ *			  after the first one.
-+ *
-+ * The function enters these parts with a jump, not a call, so a task sleeping
-+ * in a call made from one of them has no return address inside the function
-+ * itself.  The stack check has to cover the parts too.
-+ *
-+ * Kallsyms doesn't say which function a part belongs to.  When a static
-+ * function name isn't unique, every part with that name is recorded.  That
-+ * can only make a transition wait longer than needed, never miss a task.
-+ */
-+
-+/* Return the length of the name of the function @name is a part of, or 0. */
-+static size_t klp_part_func_len(const char *name)
-+{
-+	size_t len = strlen(name);
-+	const char *p = name + len;
-+
-+	if (len > 5 && !strcmp(p - 5, ".cold"))
-+		return len - 5;
-+
-+	while (p > name && isdigit(p[-1]))
-+		p--;
-+	if (p == name + len)
-+		return 0;
-+
-+	if (p - name > 6 && !strncmp(p - 6, ".cold.", 6))
-+		return p - name - 6;
-+	if (p - name > 8 && !strncmp(p - 8, ".__part.", 8))
-+		return p - name - 8;
-+
-+	return 0;
-+}
-+
-+/* A function whose parts are looked up, and the parts found so far. */
-+struct klp_parts_target {
-+	const char *objname;		/* NULL for vmlinux */
-+	const char *name;
-+	char *name_buf;			/* name, if allocated here */
-+	size_t len;
-+	bool walked;
-+	struct klp_parts *parts;
-+	struct klp_parts __rcu **slot;
-+};
-+
-+struct klp_parts_walk {
-+	struct klp_parts_target *targets;
-+	unsigned int nr;
-+	const char *objname;		/* the module being walked */
-+	int ret;
-+};
-+
-+static bool klp_same_object(const char *a, const char *b)
-+{
-+	return a == b || (a && b && !strcmp(a, b));
-+}
-+
-+static int klp_add_part(struct klp_parts_target *t, unsigned long addr)
-+{
-+	unsigned int nr = t->parts ? t->parts->nr : 0;
-+	struct klp_parts *parts;
-+
-+	parts = krealloc(t->parts, struct_size(parts, part, nr + 1), GFP_KERNEL);
-+	if (!parts)
-+		return -ENOMEM;
-+	parts->nr = nr + 1;
-+	parts->part[nr].addr = addr;
-+	t->parts = parts;
-+	return 0;
-+}
-+
-+/* Called for each vmlinux symbol whose name starts with "<t->name>.". */
-+static int klp_vmlinux_parts_callback(void *data, const char *name,
-+				      unsigned long addr)
-+{
-+	struct klp_parts_target *t = data;
-+
-+	if (klp_part_func_len(name) != t->len)
-+		return 0;
-+
-+	return klp_add_part(t, addr);
-+}
-+
-+/* Called for each symbol of a module, for all the targets in that module. */
-+static int klp_module_parts_callback(void *data, const char *name,
-+				     unsigned long addr)
-+{
-+	struct klp_parts_walk *walk = data;
-+	size_t len = klp_part_func_len(name);
-+	struct klp_parts_target *t;
-+	unsigned int i;
-+
-+	if (!len)
-+		return 0;
-+
-+	for (i = 0; i < walk->nr; i++) {
-+		t = &walk->targets[i];
-+
-+		if (t->len != len || strncmp(t->name, name, len) ||
-+		    !klp_same_object(t->objname, walk->objname))
-+			continue;
-+
-+		walk->ret = klp_add_part(t, addr);
-+		if (walk->ret)
-+			return 1;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Find the parts of the old and the new function of each func in @obj.  The
-+ * new function is looked up by its own symbol name, which needn't be the old
-+ * name, in the object it lives in, normally the livepatch module.
-+ *
-+ * The names of the parts have to be listed, not guessed, because Propeller
-+ * skips the numbers of clusters that end up empty.  In vmlinux, kallsyms lists
-+ * the names that start with "<func>.".  A module's symbols aren't sorted, so
-+ * they are walked, once for all the functions that live in the module.
-+ */
-+static int klp_find_parts(struct klp_object *obj)
-+{
-+	struct klp_parts_walk walk = {};
-+	struct klp_parts_target *t;
-+	char name[KSYM_NAME_LEN];
-+	struct klp_func *func;
-+	unsigned int i, j;
-+	char *modname;
-+	int ret = 0;
-+
-+	klp_for_each_func(obj, func)
-+		walk.nr += 2;
-+
-+	walk.targets = kcalloc(walk.nr, sizeof(*walk.targets), GFP_KERNEL);
-+	if (!walk.targets)
-+		return -ENOMEM;
-+
-+	t = walk.targets;
-+	klp_for_each_func(obj, func) {
-+		t->objname = obj->name;
-+		t->name = func->old_name;
-+		t->slot = &func->old_parts;
-+		t++;
-+
-+		t->slot = &func->new_parts;
-+		if (func->nop) {
-+			/* A nop's new function is the old one. */
-+			t->objname = obj->name;
-+			t->name = func->old_name;
-+		} else {
-+			if (!kallsyms_lookup((unsigned long)func->new_func, NULL,
-+					     NULL, &modname, name)) {
-+				pr_err("kallsyms lookup failed for '%s' replacement\n",
-+				       func->old_name);
-+				ret = -ENOENT;
-+				goto out;
-+			}
-+			t->name_buf = kstrdup(name, GFP_KERNEL);
-+			if (!t->name_buf) {
-+				ret = -ENOMEM;
-+				goto out;
-+			}
-+			t->objname = modname;
-+			t->name = t->name_buf;
-+		}
-+		t++;
-+	}
-+
-+	for (i = 0; i < walk.nr; i++)
-+		walk.targets[i].len = strlen(walk.targets[i].name);
-+
-+	for (i = 0; i < walk.nr; i++) {
-+		t = &walk.targets[i];
-+
-+		if (!t->objname) {
-+			/* No symbol is that long, so there are no parts. */
-+			if (snprintf(name, sizeof(name), "%s.", t->name) >=
-+			    sizeof(name))
-+				continue;
-+			ret = kallsyms_on_each_prefix_symbol(klp_vmlinux_parts_callback,
-+							     name, t);
-+		} else if (!t->walked) {
-+			walk.objname = t->objname;
-+			module_kallsyms_on_each_symbol(walk.objname,
-+						       klp_module_parts_callback,
-+						       &walk);
-+			ret = walk.ret;
-+
-+			for (j = i; j < walk.nr; j++) {
-+				if (klp_same_object(walk.targets[j].objname,
-+						    walk.objname))
-+					walk.targets[j].walked = true;
-+			}
-+		}
-+		if (ret)
-+			goto out;
-+	}
-+
-+	for (i = 0; i < walk.nr; i++) {
-+		t = &walk.targets[i];
-+
-+		for (j = 0; t->parts && j < t->parts->nr; j++) {
-+			if (!kallsyms_lookup_size_offset(t->parts->part[j].addr,
-+							 &t->parts->part[j].size,
-+							 NULL)) {
-+				pr_err("kallsyms size lookup failed for a part of '%s'\n",
-+				       t->name);
-+				ret = -ENOENT;
-+				goto out;
-+			}
-+		}
-+	}
-+
-+	for (i = 0; i < walk.nr; i++) {
-+		t = &walk.targets[i];
-+
-+		/* Pairs with rcu_dereference_sched() in klp_check_stack_func(). */
-+		rcu_assign_pointer(*t->slot, t->parts);
-+		t->parts = NULL;
-+	}
-+out:
-+	for (i = 0; i < walk.nr; i++) {
-+		kfree(walk.targets[i].parts);
-+		kfree(walk.targets[i].name_buf);
-+	}
-+	kfree(walk.targets);
-+	return ret;
-+}
-+
-+/*
-+ * When a patched module is removed during a transition, a task may still be
-+ * checking its stack against the parts in klp_check_stack_func(), called from
-+ * __klp_sched_try_switch() without klp_mutex.  It does so with preemption
-+ * disabled, so free them after an RCU grace period.
-+ */
-+static void klp_free_parts(struct klp_func *func)
-+{
-+	struct klp_parts *old_parts, *new_parts;
-+
-+	old_parts = rcu_replace_pointer(func->old_parts, NULL, true);
-+	new_parts = rcu_replace_pointer(func->new_parts, NULL, true);
-+	kfree_rcu(old_parts, rcu);
-+	kfree_rcu(new_parts, rcu);
-+}
-+
- static int klp_resolve_symbols(Elf_Shdr *sechdrs, const char *strtab,
- 			       unsigned int symndx, Elf_Shdr *relasec,
- 			       const char *sec_objname)
-@@ -671,6 +926,8 @@ static void klp_kobj_release_func(struct kobject *kobj)
- 	func = container_of(kobj, struct klp_func, kobj);
- 	obj = func->obj;
- 
-+	klp_free_parts(func);
-+
- 	if (func->nop)
- 		klp_free_func_nop(func);
- 	kobject_put(&obj->kobj);
-@@ -703,6 +960,7 @@ static void klp_free_object_loaded(struct klp_object *obj)
- 
- 	klp_for_each_func(obj, func) {
- 		func->old_func = NULL;
-+		klp_free_parts(func);
- 
- 		if (func->nop)
- 			func->new_func = NULL;
-@@ -911,7 +1169,7 @@ static int klp_init_object_loaded(struct klp_patch *patch,
- 		}
- 	}
- 
--	return 0;
-+	return klp_find_parts(obj);
- }
- 
- static int klp_init_object(struct klp_patch *patch, struct klp_object *obj)
-@@ -1350,7 +1608,7 @@ int klp_module_coming(struct module *mod)
- 	pr_warn("patch '%s' failed for module '%s', refusing to load module '%s'\n",
- 		patch->mod->name, obj->mod->name, obj->mod->name);
- 	mod->klp_alive = false;
--	obj->mod = NULL;
-+	klp_free_object_loaded(obj);
- 	klp_cleanup_module_patches_limited(mod, patch);
- 	mutex_unlock(&klp_mutex);
- 
-diff --git a/kernel/livepatch/transition.c b/kernel/livepatch/transition.c
-index 2351a19ac2a9..0c9ae1b13963 100644
---- a/kernel/livepatch/transition.c
-+++ b/kernel/livepatch/transition.c
-@@ -198,6 +198,22 @@ void klp_update_patch_state(struct task_struct *task)
- 	preempt_enable_notrace();
- }
- 
-+static bool klp_addr_in_parts(unsigned long addr, struct klp_parts *parts)
-+{
-+	unsigned int i;
-+
-+	if (!parts)
-+		return false;
-+
-+	for (i = 0; i < parts->nr; i++) {
-+		if (addr >= parts->part[i].addr &&
-+		    addr < parts->part[i].addr + parts->part[i].size)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- /*
-  * Determine whether the given stack trace includes any references to a
-  * to-be-patched or to-be-unpatched function.
-@@ -206,6 +222,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
- 				unsigned int nr_entries)
- {
- 	unsigned long func_addr, func_size, address;
-+	struct klp_parts *parts;
- 	struct klp_ops *ops;
- 	int i;
- 
-@@ -216,6 +233,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
- 		  */
- 		func_addr = (unsigned long)func->new_func;
- 		func_size = func->new_size;
-+		parts = rcu_dereference_sched(func->new_parts);
- 	} else {
- 		/*
- 		 * Check for the to-be-patched function
-@@ -227,6 +245,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
- 			/* original function */
- 			func_addr = (unsigned long)func->old_func;
- 			func_size = func->old_size;
-+			parts = rcu_dereference_sched(func->old_parts);
- 		} else {
- 			/* previously patched function */
- 			struct klp_func *prev;
-@@ -234,6 +253,7 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
- 			prev = list_next_entry(func, stack_node);
- 			func_addr = (unsigned long)prev->new_func;
- 			func_size = prev->new_size;
-+			parts = rcu_dereference_sched(prev->new_parts);
- 		}
- 	}
- 
-@@ -242,6 +262,9 @@ static int klp_check_stack_func(struct klp_func *func, unsigned long *entries,
- 
- 		if (address >= func_addr && address < func_addr + func_size)
- 			return -EAGAIN;
-+
-+		if (klp_addr_in_parts(address, parts))
-+			return -EAGAIN;
- 	}
- 
- 	return 0;
--- 
-2.53.1-Meta
+diff --git a/drivers/mtd/nand/raw/nand_ids.c b/drivers/mtd/nand/raw/nand_ids.c
+index 9b2dd246398f..ca1162ea761b 100644
+--- a/drivers/mtd/nand/raw/nand_ids.c
++++ b/drivers/mtd/nand/raw/nand_ids.c
+@@ -30,8 +30,8 @@ struct nand_flash_dev nand_flash_ids[] = {
+ 		{ .id = {0x98, 0xd1, 0x90, 0x15, 0x76, 0x14, 0x01, 0x00} },
+ 		  SZ_2K, SZ_128, SZ_128K, 0, 8, 64, NAND_ECC_INFO(1, SZ_512), },
+ 	{"TC58NVG1S3H 2G 3.3V 8-bit",
+-		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76} },
+-		  SZ_2K, SZ_256, SZ_128K, 0, 5, 128, NAND_ECC_INFO(8, SZ_512) },
++		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76, 0x16, 0x08, 0x00} },
++		  SZ_2K, SZ_256, SZ_128K, 0, 8, 128, NAND_ECC_INFO(8, SZ_512) },
+ 	{"TC58NVG2S0F 4G 3.3V 8-bit",
+ 		{ .id = {0x98, 0xdc, 0x90, 0x26, 0x76, 0x15, 0x01, 0x08} },
+ 		  SZ_4K, SZ_512, SZ_256K, 0, 8, 224, NAND_ECC_INFO(4, SZ_512) },
+
+---
+base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
+change-id: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
