@@ -1,101 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796858081;
-	b=dKyKhmpuciRXwEWUEua+B2mrgPD0+GfHPAubzGdwlHYP5Z2+wQ5RNbXJYn/hhB1TrGLq
-	 mpgIEQzKkCQLHpIdil79oc8RtDGruIsm81xMMeUinFKhlYagxUTfDW06GyFgVdm9BYy2G
-	 GcIQ++P4qOzCx3WQnOgPfxM0YC1k2fq6Q02emWjiOJUH/KXKZGVUFS80NWWsj0t+8vzv5
-	 of2OTzjehWruTnDzGAydU9krEZHfbJvL7xJ4LjVRUaicB3msMtmr5S2/RhZ0ZD8YrjXL9
-	 O4413siuqljBDnHo/Tio0FBuL/zoJSLXdlkJL+W7f9rJAmwnDXXM1T6LKuZegnYDBWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858081;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796858221;
+	b=aptnrEa39/HYxTeMtGLqeqQmfXTymHxJnIA2OV7fc9uPO88G3CGOLVEA5gbfPX/t3psT
+	 4AymQPwEACmZMgwLS+v62a1EJ2jqTJgu60ZwtFoVqqG34kbK5VxExTKxqii3k02VTOsR0
+	 w32FLZsGoaULtlDHy8STie+wv1ywh3lVd9cjfZ+J1P37xAEbBW8lfGfSx/w12/QQR3gHA
+	 pFQhf43mTg4XLwSXVPC12niVltwLshj0NUQWOOKXaPTvcVH4IrToWc6H3+48hui9bCTTX
+	 r4Lzw1576sbtkAPSAdvcXmBLDfeLeGsxPPHO17H4J5EK7WuJYkk6bvYzZGG7933wcvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=y+tGoWt2y00c9BQYB0ig+YFN0vngqpYvv5yyJxr1tvs=;
-	b=ohfGJaw+brIKqhqhZ/+DbQnxOBvQ0le981Oo8LjCvjAYwdo8bn7CFz4WOGq7AmVDtoe2
-	 d8d0WgOtdbEbnmeXsYdeFsrlZlx4zai07l6HN1obAJktsNvy6LHfkZLpjQ3edlQFsMZs4
-	 HnGHvs405lbA7tsvzJEO90rdIuHRndiPA0uXh2dpuYOnAskqNW2kDR4pNBl1P2Bg8Sf3x
-	 EH1wsrLmVO6qTlGGiMZJcTuXmKtxxrgazDYO3B1113j8QD0fUt/ly8RF1ZGKaSu6Iem2d
-	 mqMKyIxY6AslxBigfIv3mim8HQBNMMYdLxCfgwauIJ0uljUlN+dyO4rAn3UyS2E69oA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IsQnFh4f;
-	arc=fail smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=gxJUHwZ3nNoAlFzSPTbw4Jg3mqyesRfxdkZXsYsVQfc=;
+	b=A7R1lHvq8FTgtC57NXSe7u/dRKV/+vBTOm2FBAgq6nispV79Bo/M7r3UZrEY/7fV6FL4
+	 YvoIOExnWGJnA3FFV6bx5usDxe01Zicm4ejsLxQzj2tNwzgVEVVWmpZPDpe5hzWJmPxna
+	 GdY16Vu3iDkTKi8rucwLtOQKEOYQkSObPFDkeHZV/+aTC5TYZzcaCk4N+vK4oAql2b7dg
+	 l3HAOhGhlXZu9AKOlQlPMqgKiKVlUdb1Mg2Pbi9KgCvTNMRS6EZVwlvDFFrW2XzgvAMxs
+	 7doFRALBs4tUzSZO3pIOgcPN0mDvAvcLURgpjK8+ifYCsIH6iYAP9CXYGbOfIDBQR1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=bCzq5wBi;
+	arc=none smtp.remote-ip=209.85.160.179
+Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BB7606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6BB7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9AA606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C9AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IsQnFh4f
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so27283f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 15:14:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796858079; cv=none;
-        d=google.com; s=arc-20260327;
-        b=obaw7UAvSkW8oleGSKNBj6rBuoC2l+iXj3mUEGvUT8c2BEv89C6N4ThM+yThrhi0Rl
-         GNdOTd0TOtboN+jNYUv3KWip4VP9Y4yk2V9eFYHqkBkXZG6ygsirSfi74iEaZOx+z1x7
-         EQO87gzoaAWHU6AqcLS2buV98q4JbgXSWpiS3HRZlXAtHze0hbG1kUKTI6ae2Wf9SJKR
-         seYvc/imGkWkfYQZTEyB/+g/Nwd7Zn5Wn6X4xPrgnccxAtEAIZvHUFXD54I5FSCgXwYB
-         i4nY4PRafa1SyEsFYKRjZcqSXONfu0Fa5AJz1Nw1e+eaB0xi/PqlKKAr4DYBmGq72Mmo
-         el4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=y+tGoWt2y00c9BQYB0ig+YFN0vngqpYvv5yyJxr1tvs=;
-        fh=Ncgic9rPv3TUNfR21bqEUhanCEtHxV8ARrv74xcxz8s=;
-        b=GMxI68LZQIeQfZPBkUZAwQ/bSf4w9VwAUap6qNnlfP+n+yNo7LPRf4KLR3WrC03gQG
-         HcRKlZ9WQG+VEJk8iXetNDN01DH016XggrAS9nnsRcxDIMmMwloGvNliTSVqcL0fcKDO
-         bkpDYAANuVoY5Uj9jX8uVRff/sin4v4KHJPVa3CVi5oeMS9kfQ6qTtPFOyJK/xGXYg+p
-         DqvrrUB0MdWZrj3dPUY2XN0r+Wg9GaN/BBVcV8fDkiOgcyATqQIhrWHCtzXcNkLjPWT8
-         4j4R54RQQpD/5UrLVdxRW8eiVUA2EhzxmaviRzahtDqd/TrykOAngXEEUJFP+TlyFwHi
-         q3qw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=bCzq5wBi
+Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55e6287f7ccso419851cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 15:17:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796858079; x=1797462879; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y+tGoWt2y00c9BQYB0ig+YFN0vngqpYvv5yyJxr1tvs=;
-        b=IsQnFh4fgYmw4GEqzbBlDtgPuDQnP4gSCh/7PUYeLapjTX1XSESN/dBXBD3cqe7KK3
-         EHjCw0B94IDr0aOCPc2aesNGouoeTgdt9WIs1e2JeS+BHOqpnWnmoogG6EcW3pr3gDxw
-         AO01I2HJ10o2oBTHgbaQNADRUZBehFNuADLYLX8tEkjlPDE2UBx00l65pX4HzWYkIVj+
-         49rPmHHWnC+Jg4ookbu4selYOjzgUMcMPuirUaKHLJ/RRaXyyyEIM/303u7rNh8Q9Czz
-         jS2NQKkUHobY1kvPe+HF9O4ldRxKkyhJzbfoIiTNfXCpNOwlrJJF9IgsyV+C2CPQiL/l
-         tGDg==
+        d=gourry.net; s=google; t=1796858220; x=1797463020; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gxJUHwZ3nNoAlFzSPTbw4Jg3mqyesRfxdkZXsYsVQfc=;
+        b=bCzq5wBiU6dS5VOFfpzqhquoTW2WDhvld5qi5awI9pi/if2xnsCWe9+H1vaFfX0QSh
+         qirNDxqd5m10c5WPWiANa20eYIciYSYimnaNYa38EuytwegUQe5s55qtks+d0WqJhFXo
+         cTi5wN9l8Ta4ngx5NfnJoXiOGQktS3V5fwI2mIVvfr8KfF+L9Ma2HNo+nRS87bMs9vF4
+         2SiVX8zDc5o3SA2dwcZARGSHtyH0BSCCABAkMtVsRm8KvrBHDd2Crq/HvTF4SqXY9U0X
+         zStcG0hNn5Aq33RG1gBQC8qCHQW5M6eFfJFZ1EhX5UwcjOrrxcj4FK86hSC1DOuoTlZy
+         rRUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796858079; x=1797462879;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796858220; x=1797463020;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y+tGoWt2y00c9BQYB0ig+YFN0vngqpYvv5yyJxr1tvs=;
-        b=Hoe6h+bv4l+YA1GiFZNq/HE931j5YlcBk0q3jjT2mFcFFjCmlQt8AhSGdwy92IvPnY
-         ygvyJmc/LnGF6sxq746sLvNBSCR8ArqoKXRM63ER7yG68rrQ21QCwhWXyS0RRDL1pgdL
-         LLC7HRdeWpBqTZpETo12suVL4647Z2XnAYML0/fzdLh98kN9oc41CRcvnK0+lL13lTzT
-         /IAklWLuArZqnB7acvfk/wAc/tfMF56ic+vx1AlLIAeVvqvZARqu+ZYGf25xFKoHP2uQ
-         wMJXAmjeqM4FV6BnNg9PNCbbnOkK/Boa5WeBKZIJDvWIcrv3YWN/1wrBRwK/t9MAGHMK
-         4ywQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkCXwV/n6rM+Tfo+6oN5Gyx21+sYgRSN19Hm6Jt3bQQmuGMUt3SgoH5vMozYSeWAgwf90S9IOMzmUrRVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEj7X93n0du8q/IJ4Lm6dBEPpMvrWrgUCPlJjx9kGVdPsBkhbCM
-	DUIfv5TeHS6VqggcMO3vQcihcljyPpAwtCQbw+pSv/HYos+byNB7Clc3Vrhr+N56GlojNgYiT54
-	iIXa7arpCOo2S2oywatXWQe9b8jQLSdI=
-X-Gm-Gg: AZFdTZdi0R+/0dNsvjwcXHkQ4oHy5/grK0fwRTNiwM538wo9a8le3goe4x+fHR996p0
-	r+u0/d2iOtEwtSJt/pDFWly/sp6EGzD0fZJng+bcaQUx0VYb05ZMAZAuMNjq/kHTHAuZevqGkwp
-	1nW7urIXaFXMo6gdJTM/zPrGyOb3+O7B2PRSLRiAfijqtzCtUCfHmU8R2tCE4it1J+f1dsxcd2O
-	E2mpglL5hod7sa4TaH9gKVJZIaIBGC0y94sZ10omc9xBg9WRtR9ebhgywyalcZGSqTXQuBMiBNu
-	hlcKgENdSPL8/R4wRb+GorRGXJVYnIxnAb5pKnuYMEKndDZ4hUHykON/Gn9EeP4pfgZqpzqUX3Q
-	QRbuWJqeS0qTviCD8Srw+GkZcDJMiyZ6ukix3VTDsrzY71+PsgRcznlCo+hQc0Hez9kO5dg7vPX
-	tHQxY7kYiGUDYszZzcYLy+Z+gQHHVQmIlDLmlxK1o=
-X-Received: by 2002:a05:6000:3106:b0:4a6:a5f0:be41 with SMTP id
- ffacd0b85a97d-4e04a82cc13mr6640890f8f.54.1796858078930; Wed, 09 Dec 2026
- 15:14:38 -0800 (PST)
+        bh=gxJUHwZ3nNoAlFzSPTbw4Jg3mqyesRfxdkZXsYsVQfc=;
+        b=aR7AIb8r5sAkEDL+PJfzDInK2O0bcICByUhq9uq80sxHYTL59SQQaVztY1ZG1iT1VT
+         3R6CIM7zY3cTITRDoOpOTRnA/RMd6FFy7s+xxyVK9MfJN6Hsb/BbwKf5tbNMR19avrA9
+         2vQRTMy/QG6ujsWjOT4MypkyuWQYLuDTuGftXHvs4c1pi6lk1MBxcmIoafe6emO5erlh
+         DSM8WDD+NZ+OcNm1lUf6OlHN1mBnch7FI8P60Ep/eY/b9q6PtHXLN0JNUAVbLOwZzA6s
+         qgZm9H8am+6LCjvZTOIMXiSOdXIn3rIdxuKkAI+8JO/YpIdPXnWrT5ytC9Agdhu/Clth
+         hvtA==
+X-Forwarded-Encrypted: i=1; AL+hErH11UWuxpd3hLXLVgBEcqpVBxqqUYdMb1FRn5+GoLYNCJ+9qNmaT2dB0YFQKjiyjBfEt6yElOPHHbZhiZg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9C5rk/trD3TFqOFqiaD71ihQ631ZMKTWHLvvY7qSF612Dp8MqF
+	wA0Zw33ZKPF6CJyLn9SExoIY1PtxdH5/kdQbcPL1zYrsNKuwVF6bLDqS+/J5aysWYVI=
+X-Gm-Gg: AZFdTZdpH+v27BTDWtGvtmypzkQRYJ6796qh7IxjxB9zHbaFgGnqSMOGly+J4u9TyaY
+	dSMconmLja6gZdosTCsdu1V2fOsKGUaJY7K+X4wt6/F2dh5Go/DvA3i6ITfGEuJgXyCL+jGSlMj
+	l57mb/lsoJmoHBLY9Py8V0EjGKf4AtPSe3XT5YDLfP6DpPAlV2oADeO0cY+Br18HJepxD7D+5u/
+	VYa1k5dRNy57CiBPpJyI0C31Jecbyzpp6Jt9a0I1Reb+aLmSZnlt38cD3UWOJCum6kQBZLhsIDj
+	AN7Nc8XWuNHVavxnXdmjpETS/61eIShEt9XYNPkgpytsnuo/WZ1A4QUU/3UbtzJs8jkCxfsoyme
+	/CYTLx720p62DKTTqk6rY3JLGJqgUCXvWo/0/lMcDu8oIGmBJTuVBbHF4cSkBLr+TSmR/V+/6Q6
+	OmzCKz1NCLNuG/egQNWz2ziK2+U8h4gDshNOTI8I4las5T7R54IlwOP8V23QbakmJK/KOpKznqH
+	QDhrC7hVoROv3g8LJGK1K7rVRB33ZtXgxSFZzWSo0Vzi+9dO8xkhqRWIQLYdI/fZHDwv+x2UYeJ
+	HUccIm/65gVIe5hKAGW7AxiLcpR3txVdpog9boGSjdTtDi5VzNn33n6N+aWkNanDt8pFMGJfSNf
+	zLWdxRi46tlhl+jkzlXFNMVhAPPD4
+X-Received: by 2002:a05:622a:4894:b0:55d:9d68:b25b with SMTP id d75a77b69052e-55e7da30d1amr57968341cf.32.1796858220035;
+        Wed, 09 Dec 2026 15:17:00 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923d4b24d3esm1601456d6.17.2026.12.09.15.16.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 15:16:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,69 +89,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
-In-Reply-To: <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Wed, 9 Dec 2026 15:14:27 -0800
-X-Gm-Features: Aa3M54pYp2FMtLyGNC2mWNdFX6kh5z4cPmZmedsrUlsJKQxy6A8NHh7vt2ds3y8
-Message-ID: <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module BTF
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for
+ __GFP_NOFAIL
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Chris Mason <mason@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ hao.li@linux.dev, cl@gentwo.org, rientjes@google.com, 
+ roman.gushchin@linux.dev, david@kernel.org, akpm@linux-foundation.org, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209050705.18210-1-mason@kernel.org>
+References: <20261209050705.18210-1-mason@kernel.org>
+Date: Wed, 09 Dec 2026 18:16:57 -0500
+Message-Id: <179685821784.3270528.5416667889813399379.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, Dec 7, 2026 at 8:17=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracl=
-e.com> wrote:
-> > Since this extra BTF data is not expected to be frequently used, we nee=
-d
-> > a way to have it enabled without costing much system memory. We use the
-> > same tristate approach as was introduced for BTF inline call site info:
-> > a new "vmlinux.global" sysfs file is created. The data itself can be
-> > built-in, or built as a module which is loaded on demand.
->
-> Let's put the VARs into .BTF.inline instead.
+On 2026-12-09 14:44 -0500, Chris Mason wrote:
+> If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
+> another task frees memory, instead of using the reserves.
+> 
+> A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
+> short. Then the fallback can use the reserves. But the page allocator
+> keeps retrying small allocations even without __GFP_NOFAIL. So the
+> refill doesn't fail, and the fallback isn't reached.
+> 
+> alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
+> For an OOM victim, it can even fail, because the page allocator stops
+> retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
+> NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
+> that, and frees VMAs that are still in the maple tree.
+> 
+> The fix used here is to let the refill fail early with __GFP_NORETRY,
+> and to keep __GFP_NOFAIL where there is no fallback.
+> 
+> Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
+> Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
+> Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 
-two different data sets for two different use cases, is it really a
-good idea to lump them together? I'm trying to understand what's the
-really disadvantage to separate vmlinux.global set of BTFs, and I
-don't see much. why not?
+Reproduced w/ out-of-tree module:
 
-> vmlinux.inline is loaded on demand already.
-> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
-> The kernel code doesn't change, and the next kind of debug info can go
-> there too.
->
-> Also drop DATASECs. kallsyms has the addresses.
-> Without the offsets there is nothing to dedup, nothing overlaps, and
-> kallsyms can stay where it is.
->
+ 1. Create a private, unmergeable, sheaf-enabled slab cache.
+ 2. Hold real order-0 pages until ordinary allocation is under sustained pressure.
+ 3. Leave substantial emergency reserve w/ min_free_kbytes
+ 4. Make the target allocation with GFP_NOIO | __GFP_NOFAIL.
+ 5. Use a watchdog to dump the hung task after 15 seconds
 
-for static globals name is not unique, so having offset/address would
-allow to disambiguate them, no?
+used kretprobes to observe the state at various points to validate the
+changes.
 
-> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
-> The name .inline doesn't fit then. It's new in 7.4, so it can still be
-> renamed. The diff doesn't do that.
->
-> It replaces the whole series:
->
+tl;dr: before the patch things can just hang, and after the sheaf refill
+fails consistently and the allocation hits reserve fallbacks, so:
 
-[...]
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
+-- 
+~Gregory
+
