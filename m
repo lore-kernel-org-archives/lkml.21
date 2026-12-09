@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846239;
-	b=voloE/3TF1qxWTxRw7PPUEC2C3ku19Cug5yBRIDhGIs29MiL6frzNpeOOQdLKzlAf5PD
-	 GDZLg+Z7KXPSm61+GH++B9MEp4PX8JgZZDoEOnT7WtUlUK/hfoOXBfjlIPs9mor6brj4M
-	 M1SSKf9Ep71Q3Z7uTHf0nZKvjkuv9I3nm7D7NcBuXOic7MimLIsffUWo0ziqIvb4TF3mJ
-	 u1nP56EiQzz8+UPoJhdubZd7DvBo5yW0A046IRDcJfeGLX9NSDkYkgSsrUH3DJjcNOrZV
-	 gpJj6Q3/BP8EltlG7r9eDGFyv1RmLnYaLBUoqJxyAGWCgAzsPzArd0x2ulXfSD9OY8w==
+	t=1796846241;
+	b=dsYDTz45DRzYqug8yGMBkzvg9dE9FOfl3Uo8G1sPJB2SH9GyX4fkNkmn1sQt20V8Cp5y
+	 7IlXD25fcc6dYNdTBBk2rXNIyRpR/FudRL3opQF+W0oIYaVRT45GSF9fzEplMbtFL/XLb
+	 SPQKyI+EGL6Qlm9IVrnCBYiPtPWuRgEbogE5GBKnfS3TDk/7i2FZKbaoPZoGa0l98wYQE
+	 FWdY5O+2x22JSiqpDny09SA2XoHUQl/tAIpFkFitx6uPppjqW5TeECNNZjAnZ0140KVTL
+	 iC3Vshjd6n4fEPaIgA0kG7ix8ejewPlhLJdKsq2jt9qOFoHvdwUpNQixFslD0QcgfxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846241;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hNXJbvbMt35BwAA8yh8OmqBij3Wbs+4NzHVzMdj7m8w=;
-	b=Q23uSevkhO5xUhj6NYG1cxAXIFCs4guMaP2vy+miamLNzxfJOENRtvPRVwrCLJd2Lghg
-	 2n9H4Kcpr3xlciH1IHqQJH/H/KzR3Hzy9fuS8gw+MpsXPQK8QEvop146Rza9eY8wKwvfP
-	 r1Xy2cDrtqwe6/Q1gD3sE1ROOGx4mhqdnp33Eg+Np8Cmrg2vmGI0URJobaj52IjqbEzsB
-	 qDeN0gGbz399JCAFV2vcrVUqN1rzIc7hw0iU8Y3GVh7gXmWdeAcrogDYEiNbIUP4g+D5x
-	 RkSfPnqq0mAx8p1J6iJRWN/P74dgzQmUP7Ov3C2tRUbNofIBR2dH83rHQcQe8sz+P2w==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zRJm5SNUhk2ALLZvaD0m1JHIQHp5tQde3twY0hXj8Xs=;
+	b=3r5RQBIJ6Q1NtYp/dOGyCvRKCLXnMj5VA1KzvuK2NoagRKwpM8InamXb0/vftd49MixR
+	 o8JmM9ynTo/lQYsTEB8x1Xb8/vNfaIXj9Yk8HASqtmTIM4bEf9M1zye0SLHqRe9RytSeT
+	 wbWMCPY1FVQH2TCPw+eQLFyM4cqm7RR9Z72sj7DxhM+IqTUrhVVR5U33M4T9+WPyRG7Ed
+	 tEvobNKqh891iuKuaxm4L/DEXIIcWF5UDVYErpXYMcSQnimCr3/wjmZC5gYIdeF0tab4A
+	 3gHlqvRsYRzrR4wS2LHHgdax8Uf79iuQ52bFbFkAkgIhDOA5dH7//t0NJqZSVvHaVnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=docker.com;
-	spf=pass smtp.mailfrom=docker.com;
-	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=pN4hTS7F;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AJa7DusE;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CE6606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79CE6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC745606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:57:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC745606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=pN4hTS7F
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so652936a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:57:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AJa7DusE
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so6842175e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:57:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1796846239; x=1797451039; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hNXJbvbMt35BwAA8yh8OmqBij3Wbs+4NzHVzMdj7m8w=;
-        b=pN4hTS7FYX5cmoRBMsQ/8kar7hxjA3RiWuH81WxgIUeawHr3yVqwP2Vg57C+3dRI0R
-         qFzF7KQn2kcPTyIG9mBPn5nlwIK8Hi6AezzHwCiLrkJwI1QoCT8BQNEiizhZGzJWVZ5f
-         G0tirBNNBokojGyBQg5x2H6HnjMwv7xmKPBaO8GisW5f9PewsZzYnHNLIvf0NtNID1Ie
-         S4hQGWMsN3vPxDbvSvMtdU4M/t2bdkxZJxhSdukmDlFb0w0LxQ7oxW2DQb8wb8GFUiKN
-         7nvfmsDwnICp/NdzEYcZRps3jMLVPaEyTI2KswUyUEZ/y7CnypUaap/YSlPhioJ1qGW7
-         h78Q==
+        d=baylibre.com; s=google; t=1796846239; x=1797451039; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zRJm5SNUhk2ALLZvaD0m1JHIQHp5tQde3twY0hXj8Xs=;
+        b=AJa7DusEajj9i7H9G/wrdMYlkJcbBG99Hw0v+E5A7PNpijIO8gOOi03dMt2GDjMLDo
+         SCbP7bTagAc8fAUa3nxURFeSgLw9bVsN85wmvRq+AcoZGgwnkqjtH+sQFyEnz9FuEM97
+         Ve9Z+6YvkBRRTqvIcTuVE60YQZeaK1aOxXUszOCJHUwhkExsoydToBG/MlXJeuMrF93j
+         8umgOvsVeuiVgB+GMzjUTuFOCkE2ASPZMw41SVD4tZh49EQMd8JLTkoF8VvHhzqiUnIZ
+         EOv7V6tW6QmtcJtHjeXVvXAmnD3TF5opQ51lxsBsOCOcfcglD0AAJKgciHRUZXddzaIu
+         DM5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796846239; x=1797451039;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hNXJbvbMt35BwAA8yh8OmqBij3Wbs+4NzHVzMdj7m8w=;
-        b=cEhqylkWa/pK/MRcDa69Zx7/n/InZ2GM+xePQ7/Bk/+5lij/PODvpuTY4dxaYOQk2G
-         uN2kCtQuG8fcrbeH3Npcv66nBw8N5zzPsV2YmIpHltHq+YjIANdLKD499/icJCcWtc7o
-         QY9oFT4w58ig9QSHecjXUdPxBWSz1shI+BrERa1dBx6yCGDPPEcJ26oY7cMJNXmgI9UD
-         zTVy1f7Iy6nEJgpnTYRLktJQ2NYWMH7f5YPxcHdaOOjb4NqmTQd/U91WXUVAoX3Gr9h0
-         V9HFtp5eKMFceYYn2CEAMUW2cL8dthB0yOarMGanXZMN0z9534R7NE2dVP6uYI93Ri9K
-         vZxw==
-X-Gm-Message-State: AB4q+uEQvAEsLVTpXcs0SOw7RHK+sWEh9NriFHye089izT4DKKME5W8g
-	gOqrN5li03P21AuFNMhEQu9xMcCYW48f+p/c1IuoF1CmXp4ojLrwduJHgQyNE9HDL1U=
-X-Gm-Gg: AZFdTZfPq3NbN3miMqJPTMmqpo4dF6N5+lgs2PoDAe0ZQBzaucL8AiYLHnel8sZ42i9
-	WxU7p4yIhkGd3JBfEBkSiF1KfyX9Yel87WXe1I0xOYAto/1N8io2FLif4ZdKFTohwZrdOOfuwpD
-	9ppQjAc/TTH04jrGUmgwBsJokXpf/jXNsFyUHiCroMrCKqOhuRuhwSInM9GB8cFxRUpOALKAOqQ
-	K+jLX8RdkNtq921+eiGbZEKEGkWm60e434z8Z1kWwqgcMnMs0cZ+XqUOEILgKz8hPM+CWV9VxHO
-	0ny40iFRIrR7FwwufeBg3q+3Ecc66UGhKByf8/uKSpa6vp0K8ETrbaZK0Sjc1UaJ5SDCOjuCDAN
-	W/2+cuWOCoo3leraH3z4KLWqLIIRUMjhIMO/JfgOMvEHmItykp5/RW2tBvZM8rBqBCbYTC7Lz5U
-	X8+qmEtfF/8tpWZqKHRXXvknYD3jV+VZnH1hSbrtUDLoEsTdvdoR1CYcpSFHm5ZGw+b8/8O7dpK
-	484JFyBUEySvkRmQFvyQRfyHPEAqPuCrRfCHxNgsGuqE6vRB6lYRF3xPCtV8PCWOegSgUTeVjDH
-	0UdoPE0tJymAr1b+vi+Mo/6donfJlNIXggq/tn71WGI=
-X-Received: by 2002:a17:90b:37c7:b0:3b5:29e:11b0 with SMTP id 98e67ed59e1d1-3b86f596c8amr3390750a91.17.1796846238745;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zRJm5SNUhk2ALLZvaD0m1JHIQHp5tQde3twY0hXj8Xs=;
+        b=FROriaea1Td2JtXds/xem25cm2UjYrp/H5d9EVsqx1xbDDXhz982iEfadQ3j7J9kDM
+         h2gJQeBghF3hpwKoAjTX4/0gJ/Ry3i978BSdFz0ECylojhgW61tA+hTPzra2/z0RJUS7
+         2+k+xcbOXyVaGc4T3OE/VUB+I5qMNvQQLw70J+mWmaxSpLGEXBXSo0WtaLVNM49nrXxb
+         uVix+wxHEF/pGkiZS1178yG5vAdkHwlhJYP1REyrITGxBRRD/MRE+3vG2BjMYcpnshXH
+         7CCUQCw3NMzbO5frWcq0cBZsArWfMMSJB/9tfDd4nLBXbjE3AHXFrcsaUUrhtrAEXhYH
+         TlXg==
+X-Forwarded-Encrypted: i=1; AL+hErHZdVK2FfNF85IzpaXuwc/pqfRh54a3Ail8bT+S5KZetaVSkSaW1/oX9f46QoByDdAkN3gzeS4Uybgda7c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85/fx6vWs98QZGVfzWqtDQGnVdddtNmOiGcJ9b0nze2iMfy93p
+	ysPd0rRsrBPHWx4nZYYxoM4HsRmAh9Wh5lpSXxicjxIYb7w9SyEFSKQaTTvTRAUwYh8=
+X-Gm-Gg: AZFdTZeO0IGbGQWdPOqYB3DR9RTNf51IUqYgexJ4bEPfoQoms/p4Ain5VF4fJppVcoo
+	ckhWXoVKHVezmBiGBhxigfDe8ld9OOLXDkwbcFzn7UV42XQoYSTnrGehrv9LWemjBQEoxuObMN1
+	3lNpzy3rffd+XBJTBydrF1IzLnjS03Qo6BY1gLQzPdzjODD4ooNBKd13lO74/cmEIiT4oNMe+KI
+	eqIBnWEqDpUdZrnkYIaPvg7rrK7HsIxrKPtgBX+t2ixtZO6QG6djF1tb7LaMhj+haIBWHbDGTbW
+	PSvBSxtz2xEIhHwihkRYAm8fl7caOVIJ76XuVaXVfCz1/ZVgl8U1kygyPepeun2JGqVMtg+Wjzv
+	VI8JVg/dzXIJ9SFmas2GkHSTARd1mRjAoqmkQgHkPGgtQwSMgHLFCz3bZuBiZ3h01p0hrxn0hKw
+	OyBHdEZN04r9enwbATYcO4eD4mWbiq8qI8GixJCgwnEcaR4XtIKWpfYjybUV6ZxZmjj1hJRu26w
+	xXXoSH6ofV8HNPMnYZnu0XKJKWme3zZ4EX1WtWEHqFOPpvkD5DC/9Bp75Loe2YtHZz9lPTGyPai
+	8xwZKx+hutD1Lku2zUx0SQtBKNQmt//q
+X-Received: by 2002:a05:600c:4f4e:b0:4a2:a9:ed5a with SMTP id 5b1f17b1804b1-4bc0ed12526mr80981815e9.8.1796846239357;
+        Wed, 09 Dec 2026 11:57:19 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e02a338d12sm8198839f8f.56.2026.12.09.11.57.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 09 Dec 2026 11:57:18 -0800 (PST)
-Received: from F7R9GP321C ([50.175.102.146])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f94e957sm80482a91.4.2026.12.09.11.57.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 11:57:18 -0800 (PST)
-From: Gao Xiang <xiang.gao@docker.com>
-To: linux-erofs@lists.ozlabs.org
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	Gao Xiang <xiang.gao@docker.com>
-Subject: [PATCH] erofs: remove dead device tag fallback
-Date: Wed,  9 Dec 2026 11:57:15 -0800
-Message-ID: <20261209195715.23969-1-xiang.gao@docker.com>
-X-Mailer: git-send-email 2.54.0
+Date: Wed, 9 Dec 2026 20:57:16 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
+Cc: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Petr =?utf-8?Q?=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Subject: Re: [PATCH 2/2] iio: pressure: add driver for InvenSense ICP-20100
+Message-ID: <axmyIM96pUjpxp6i@monoceros>
+References: <20261209165318.3819642-1-ynezz@true.cz>
+ <20261209165318.3819642-3-ynezz@true.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,43 +100,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3b54tjgun6qdocpx"
+Content-Disposition: inline
+In-Reply-To: <20261209165318.3819642-3-ynezz@true.cz>
 
-Since the fscache backend was removed, mounts without `device=` always
-use flat-device mode.  Mounts with device= already have a path for each
-extra device.  Neither case can reach the on-disk tag fallback.
 
-Remove this misleading logic, which still suggests that EROFS can use
-on-disk tags as device paths.  Device tags should be interpreted
-exclusively in userspace.
+--3b54tjgun6qdocpx
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 2/2] iio: pressure: add driver for InvenSense ICP-20100
+MIME-Version: 1.0
 
-Fixes: c37460cd9b2f ("erofs: remove fscache backend entirely")
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
----
- fs/erofs/super.c | 10 ----------
- 1 file changed, 10 deletions(-)
+On Wed, Dec 09, 2026 at 05:53:18PM +0100, Petr =C5=A0tetiar wrote:
+> +#include <linux/i2c.h>
+> +#include <linux/mod_devicetable.h>
 
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index e550d00bce0b..a55f553b24c5 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -145,16 +145,6 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
- 	if (IS_ERR(dis))
- 		return PTR_ERR(dis);
- 
--	if (!sbi->devs->flatdev && !dif->path) {
--		if (!dis->tag[0]) {
--			erofs_err(sb, "empty device tag @ pos %llu", *pos);
--			return -EINVAL;
--		}
--		dif->path = kmemdup_nul(dis->tag, sizeof(dis->tag), GFP_KERNEL);
--		if (!dif->path)
--			return -ENOMEM;
--	}
--
- 	if (!sbi->devs->flatdev) {
- 		file = erofs_is_fileio_mode(sbi) ?
- 				filp_open(dif->path, O_RDONLY | O_LARGEFILE, 0) :
--- 
-2.54.0 (Apple Git-157)
+<linux/i2c.h> already provides i2c_device_id and of_device_id, so there
+is no need to also include <linux/mod_devicetable.h>. The latter pulls
+in a bunch of (here unneeded) other *_device_id so it actively hurts.
+Further I want to remove <linux/mod_devicetable.h> so by not adding new
+users you also help me.
 
+Best regards
+Uwe
+
+--3b54tjgun6qdocpx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsZspgACgkQj4D7WH0S
+/k4vOwgAlxYfsaPkwPm8n7TxIgdV7dZ9gJO499qcQN+k4Rdiy484c5JaCvu7YPTG
+44ItG1GLxwGn8N+d5a5Tk+B0E1iFQqv5uqDgQ/AK0r5CchPy4p6jg6tSn2RV++82
+vo1+T9R0dYxkSHUG/NAawEdZWJR5MUwm3L4TwqnbRfGd1cICZJkNrji82Yr6DOaO
+JlAVarZ42QoWF5GKIxPNx4ccQW84HyhDPBM+qez3Kfr+/UMeOxrOaVkdNsec52Zu
+fQpB5tomFvIMTXgpvkRWU48DpvQK3Tqw/svpw4i2dJLecyVgdQuYP3SiT6UOz+Ix
+Jm02OfvxyORNg2qjcvfrkMUrbXK66A==
+=PmW1
+-----END PGP SIGNATURE-----
+
+--3b54tjgun6qdocpx--
