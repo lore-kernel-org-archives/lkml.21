@@ -1,78 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796829838;
-	b=SmviSmcSumqMTRWv54RK8V/44IYdqM4DOYfY/bievBoWUD5xn9QB5mMGsoEiDwY5C2Cb
-	 PQOpn7KIS/mbyLWVSVbrI4kurXxBH5KoYMc6ZnOAqVeupy2ngZc2yQjdMbkkz5t1Wgzy6
-	 hVZhgMFZzhrXEedQfx+74uBX2SyN4xu6MCeB9jkEd3F3xKCVAGBZNxTZy3CueCm7rWqHc
-	 7fYbFedBwruh3g9GkhM+q2caAXsdMtQ5dS5LFyr+5BqeCS7K7NFCjEPFhY/Bx42CJsTMz
-	 /HUciGaO/uWHVc02OiaKFDvA/cz1g/3QJSQMk7CjIVoAMiaJ8twl03DAnb8CK35Micw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829838;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	b=cNPZbitUC+e50Aele8lZ2YcdZ+xJpttKCxOwfP+NwMRymZZfXtvi9BEs/vxrUuED0aVX
-	 gML5Rd9W0TgQ+g5GFxT8YLG6+kv91w1VsZ3Uxpl5Hi4mHDLiuUv0dYRMBHanZv24uKNtU
-	 4sht2qJo3Vg28N2fEjSfUnzgMWO/mg7HwqL9a3slO84482hZZIQoeoy7nWsh04ozFNkTk
-	 L7VAfee7cAn+BTIl3SO0xVw+1lzlBQBJXQ44zfDxQdGLnWOKPfygbT6Kxg/qZikM+sDO7
-	 rtOKxoxNx/I7KTNVKcVgaWqI4PLYlACyKOjFzrH0vo/EBbxMMuo0IZ2iI3l4Ho0NuIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1fnmoBK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC95A606A32F;
-	Wed,  9 Dec 2026 15:23:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X1fnmoBK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796829838;
-	b=0CE+eF2nrxIcbDjKTDK8miGJdjBuwxR75KJ2PYcvyFRt1zSjGe/t1qPNtxG7QOuBI+ok
-	 qKlyYoG987tQUGK4dzSRI5VrsAXeromtjHrDiF0sdDMYoDMxj4AgO+8u7WcfbLRUaQnnt
-	 m/VGI4ZA/vOCjk8m6yr90EwENSE3A+LuuqjEBfN1INckd864O8R8/epvKgt7RBCrQiz4O
-	 xj+yd8EAbpjy8+iXLOi/MU95FmF0VvgIWYivprcyfEoQTJFKBrBpnw4vdZLQWpeMrE+BC
-	 Pig4MkqgbaUGb6WaLvmRG0KcK/LCXCkBm/GFM4Pl4+qV5wsouctc+LQTLjgJ437MH9Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796829838;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	b=ofG+RMZy28l3JsLtKn0AmsCn7iBOo1Pnkto94yhn3/GM9qP/XpzvMCtewYVN4IpmzVzU
-	 cgeX7vXnSgHfyi/NanNCobxQ4Hqp+m9KSDk+JE4p1DSe/cMAxZdWZE8XNAfaz45npMGEv
-	 CkAGA53jUp28DG3omlXEK8KFqQkujTVFMTafShmk4+lijQ0UKouQENtJc+w/AqZMYUg34
-	 N5EiHpwsFRFrAhVuUxNeQdzeesAusIT2gXxYV7tHTDAlucAiIZcdzOiyFqrMUUa8bqM3l
-	 GLTzoUzpbLMP/mJD00SEUqKPacaC82VT2H8/KaAanguQt7eiZT8ZXdupseYVgEmb12Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796829851;
+	b=tyq5VEqwIEAiGq05+FEv3SikNf3cqd+dP9qqPNN+qvdeiVz+BL9/b0XdbuaDrDx/4K6o
+	 gOfPvncJErj25TXZ4q2SjJIqS6H7tWlaHZUXEraXtwmLUpJE2JG5ysDc19aMXU2Ej9fAn
+	 P/Qj71CMruD25HNQpJzF1pw2C/rv3a3+dc795TLRVhwCnwxFwYCxJy7fS0+8G36Lq9H2A
+	 gSSKlSAVXJ2ul6o1f+KOqf8cGoI7N5kfOQ3rZ+QGprxx33gIY/AsF6K+kHPV8ZAo+/Ns2
+	 VMaWL5/OqOPsvXpRmbIV94HDmYv7SSictGtrTTmMv8xr+g5kiQCQnRv8og/L645DiEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829851;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+	b=T2HQLW4PWU1/fvOTBBuR+2Z7XWq49cs5UNWZc8KhGS/ly+/txOEKzT8VGSYKJIRutwJ9
+	 mMOPKN+cb7SkFOs6gF5zvwDQiJSdEFfWF4nIiM+N04wO5Cxok4oBKOJ72TGZDfo3lcZNG
+	 cNOb/Ef9bgQ856LVAucjTQvJc0q0OaYlCwkhy4Bt9q8yKLz5LmoztH0y1GjhlDzLDqRyN
+	 weJ/Wx3AulgWpQT5Wzx7DInUjqsKV0iEWcLpXa/Y/is51peinaMHcXFDkZbHvLiGd6WlW
+	 T1OG6AEzzyo6J/ExGArqCHjB02LDCwj2znsRckTNdicNN4vQUZhg5/OmsqZmok3i3gQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gpdK9s8w;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OqxJU31L;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C33451F0092B;
-	Wed,  9 Dec 2026 15:23:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829838;
-	bh=j5Ybb36QR7dKsJ5k+kDRl25WSYpYaPjCZ2sSCSdktrQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=X1fnmoBK/FRpp2JZZo1cSVnB4nI8zUkMEQuWslFaEUelw6Ifyxsq2MvnqkMUcjGtc
-	 RsWlU0gcl5CMK2hDOHZRPq4eXugnNlJmDpHwBqvx17xVGBwd5JieEHxVwhNjIGsYx9
-	 ZNtm400eECRRs7+xBq1e7MlS+uFw7UwCsnhjqs3N54sc+9SbeXGL/d2ZJpDcWdK5lw
-	 grriuESpCepDupl4qv7+ZHh42gsd7G/HfUnlppALr828+Sq8wpC9wo0z5bRV5QqSr9
-	 E8ktWb5DuZFJ6fig188KVvEKuxie4WI+/wlIN/VjYHBSdf2SXgM4CauipOOIShW5LP
-	 Q+vpFaeP6hnWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 428C0519ED;
-	Wed,  9 Dec 2026 15:23:57 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 15:23:56 +0000
-Subject: [PATCH net v3] net/smc: deregister the MR when SG mapping fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A3A606A6A6
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A3A606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gpdK9s8w;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=OqxJU31L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796829849;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+	b=gpdK9s8wu1xxfLve1Y+EdORvdWBWjBd72+T7SiMroHBZn8OVQFECPL+xMK2PE0NSvEtn/z
+	vsTs1YV04S8tQuREg3yNUW2h18vKBaZkNinETOWGB1fL2eHUupbBvHdCtWrWY7lvW4+pTU
+	ckNUF7+AHStgpd6twbwf39dye50u5FE=
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
+ [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-117-M3eRIf4KMOKiHDG2dOfOCQ-1; Wed, 9 Dec 2026 15:24:06 +0000
+X-MC-Unique: M3eRIf4KMOKiHDG2dOfOCQ-1
+X-Mimecast-MFC-AGG-ID: M3eRIf4KMOKiHDG2dOfOCQ_1796829845
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c555b4da16dso76996266b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:24:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796829845; x=1797434645; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+        b=OqxJU31LY4n02ohCxQz498f8Ijr4XWAsdj74+n3YDfBIjmQQKBNvu4ZHwtoeG7/4Bg
+         QSOFFS2Q3oEd0A9XD3ktvWZZBKtaWzTTBS9D7jBpHtVSbpy1BZjyAMJ4HWiLJcwGlc2i
+         NuO3/UKgQohtzj1mSAN4NBmsHsWChpuqL9snkkdxIkt2iUBhE58xaqPbL66Cqn/U7eNe
+         znk9V1JfuAn71uD389W+g4ytyw6pU3TMQFeNhpcuqkUo4aTAztIrFlpWYzW3kIJAjPIw
+         5qngQGbp0WQrWkyR38xpTAer+XBE5CudrurDqwiGOJQtYx0y5zKlDg5VQbJbDPqcFh4q
+         TDqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796829845; x=1797434645;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1muEb9jZpNTo8dFO5JS6oCR4KfzMZPmYULWXwleLTfA=;
+        b=ntPvQdX6m0Trwk7m1ZIIbg0QsIaoo4oq/fyo+omcxK0l1UBPM32rJG2UWLTvRxdMnK
+         wzsLeMBr+ZATqrdn+AfJpx66HTk7GtHyQNCo0/Mt5589zxVv0v6FOfcoKK4tTvY37gKr
+         59ZtToWB94O9+kql3bVwfi8skeu8vy54yVlfsLd9La7RMTiKYnA3hK6dGjx2jVXAc9Zk
+         aKEDQSHVd0+5k6n8iLSNneMUZZb0NeRBECQhzVRIDlD0zKYKeW1EWOK6urfSzrL6/fTu
+         iZJmL9z10LQM3gA0qNgOmIUJXpeuJm4txUaGVoytylfYqH0LGuiBro3yVVBezsIsTFyQ
+         YoqQ==
+X-Forwarded-Encrypted: i=1; AL+hErHt5Yb1vBHyumnAiqHi3wOVn8ugJGD3P+QxJnH/5UkK8dHSghsnEBghTgxXwGYD9RZSUGSGaXPMvPOcQBI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/r2Z6Fyohp/D8WpInJ5/32w848YxRPDBEcj/dqTdYqmc6JeacP
+	2cP7RMmCVYOEf4nlsGHUU+3HVkX7Au5E6o4ZGJbpPYbJLvdjQ5a8a2ZybJFE1gUeaTq8vZXZWuk
+	HjMdjDYLnB+YAICG+NZFdLp7pKUGjiVbE7OXqI50BQvqBNCBSWGviVd0iNaPhw6aJZA==
+X-Gm-Gg: AZFdTZdGoowHxBYVB+eC6VXJqPykNKm0HpO6fXvX1C5JjbjBFABaxcC1F8KUHQqJjxp
+	JJ5uUoZUNcM9OTe07KJOVCydKxgjlUdvkCNV049AiTsGl4vflCiCrNW0pF7AJi/uG3CwMPBXIr7
+	8bPv1b9Cv11idLeVyvB8eT7iAkZ1SQKJMjauu8QJcQl2cbrtbsXp7pDrmea6CmH1HJ9pC8toOhD
+	nGwLVjii+iDuAXZ+uXi9b/3eVLbo1rw3qouHx6lhBuB3WeFzejziepjFeD38157kwnOr200XpyZ
+	Esh2EVpvwmXh8vB0b0KlP8/BsZ0qnm+qECOxyEM7Co8eKevchYp4fBwTYE4NLVUWJ7DuA23Wbod
+	Vp3TPPFnk0MJpI3TK6DD0Xge66yQ9f2Gc8FeSYTUafjsdyEDuGJ0e3pyAdKtFK7mAGQYJAK8vYL
+	Pe2KIALiEoa2YmME1uTwmEmXgnmsJxJTxVcyZmxP4+5gbdC6h+gcYapxzuz0jdv2NeE3nC6rsd+
+	4bepkN8eln7GdaW7LDcrneZaVjSVz1I0Ihl3kGhfwDHiNSzA/ZG
+X-Received: by 2002:a17:906:1695:b0:c55:5de2:9e47 with SMTP id a640c23a62f3a-c55964883a0mr177171766b.22.1796829845314;
+        Wed, 09 Dec 2026 07:24:05 -0800 (PST)
+X-Received: by 2002:a17:906:1695:b0:c55:5de2:9e47 with SMTP id a640c23a62f3a-c55964883a0mr177170066b.22.1796829844937;
+        Wed, 09 Dec 2026 07:24:04 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c6eab0sm88135866b.64.2026.12.09.07.24.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 07:24:04 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Alex Ainscow <aainscow@uk.ibm.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Milind Changire <mchangir@redhat.com>,
+	Chris J Arges <carges@cloudflare.com>,
+	Andrew DeMaria <ademaria@cloudflare.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yiming Zhu <zhuyiming@kuaishou.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/8] libceph: fix receiving a reply that is revoked or finished elsewhere
+Date: Wed,  9 Dec 2026 15:24:02 +0000
+Message-Id: <20261209152402.2751986-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
+References: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,122 +129,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-smc-mr-v3-1-4247938e81eb@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAItyGWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyjHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3eLcZN3cIt0Ug7TklGSLNJMkM1MloOKCotS0zAqwQdFKeaklSrE
- QweLSpKzU5BKQEUq1tQAgZgJrbwAAAA==
-X-Change-ID: 20261209-smc-mr-d0fcdc8f4b65
-To: dust.li@linux.alibaba.com, mjambigi@linux.ibm.com, 
- sidraya@linux.ibm.com, alibuda@linux.alibaba.com
-Cc: linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, pabeni@redhat.com, 
- kuba@kernel.org, guwen@linux.alibaba.com, netdev@vger.kernel.org, 
- linux-rdma@vger.kernel.org, willemb@google.com, vulab@iscas.ac.cn, 
- edumazet@kernel.org, horms@kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796829836; l=3091;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=LyuQ/eQofKvnPTccYmHQ5xf2uA4gr3TYqVeTr42vJF0=;
- b=7wH9CiJI9Z0Lg7XZQ0PCkLbSli/trRomzw3kj41nl9LJu62F5FZPvUIfXKtYnAc5BTY3iM1+/
- 13qMq5UHsjBAtCGgceUrgbnideBWwRBPBcwPhoASDn+v9z72H027y1x
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Wentao Liang <vulab@iscas.ac.cn>
-
-When smc_ib_map_mr_sg() maps fewer entries than the SG table holds,
-smc_ib_get_memory_region() returns -EINVAL with the memory region
-still allocated and its pointer left in buf_slot->mr[link_idx].
-The caller only undoes the DMA mapping and frees the SG table, and
-because buf_desc->is_map_ib[] is set only after this function
-succeeds, smcr_buf_unmap_link() later skips the buffer.  Both the
-MR and the pd->usecnt reference taken by ib_alloc_mr() are lost.
-
-The stale pointer is also harmful: a retry takes the "already done"
-shortcut and treats a memory region that was never mapped as valid.
-
-Have smc_ib_map_mr_sg() check for a full mapping itself and return 0
-or -EINVAL, as smc_ib_buf_map_sg() does for the DMA mapping, and
-deregister the memory region and clear the slot in
-smc_ib_get_memory_region() when it fails.
-
-Found by code inspection. It has not been seen triggered.
-
-[Suyuan: let smc_ib_map_mr_sg() check for a full mapping, as Dust
-suggested]
-
-Fixes: 897e1c245773 ("net/smc: use separate memory regions for RMBs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Changes in v3:
-- smc_ib_map_mr_sg() now checks for a full mapping and returns 0 or
-  -EINVAL, and smc_ib_get_memory_region() deregisters the MR when it
-  fails, as discussed with Dust on v2.
-- Drop the Reviewed-by tags from v1, since the code changed.
-
-v2: https://lore.kernel.org/netdev/20261207-smc-mr-v2-1-84586876eece@gmail.com/
-v1: https://lore.kernel.org/netdev/20261104022812.1484233-1-vulab@iscas.ac.cn/
-
-Compile tested on x86_64 (W=1 and sparse, no new warnings).
----
- net/smc/smc_ib.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
-diff --git a/net/smc/smc_ib.c b/net/smc/smc_ib.c
-index daaa8a72da90..dfea999a564c 100644
---- a/net/smc/smc_ib.c
-+++ b/net/smc/smc_ib.c
-@@ -714,29 +714,36 @@ static int smc_ib_map_mr_sg(struct smc_buf_desc *buf_slot, u8 link_idx)
- 			      buf_slot->sgt[link_idx].orig_nents,
- 			      &offset, PAGE_SIZE);
- 
--	return sg_num;
-+	/* SMC protocol depends on mapping the whole SG list */
-+	if (sg_num != buf_slot->sgt[link_idx].orig_nents)
-+		return -EINVAL;
-+
-+	return 0;
- }
- 
- /* Allocate a memory region and map the dma mapped SG list of buf_slot */
- int smc_ib_get_memory_region(struct ib_pd *pd, int access_flags,
- 			     struct smc_buf_desc *buf_slot, u8 link_idx)
- {
-+	int rc;
-+
- 	if (buf_slot->mr[link_idx])
- 		return 0; /* already done */
- 
- 	buf_slot->mr[link_idx] =
- 		ib_alloc_mr(pd, IB_MR_TYPE_MEM_REG, 1 << buf_slot->order);
- 	if (IS_ERR(buf_slot->mr[link_idx])) {
--		int rc;
--
- 		rc = PTR_ERR(buf_slot->mr[link_idx]);
- 		buf_slot->mr[link_idx] = NULL;
- 		return rc;
- 	}
- 
--	if (smc_ib_map_mr_sg(buf_slot, link_idx) !=
--			     buf_slot->sgt[link_idx].orig_nents)
--		return -EINVAL;
-+	rc = smc_ib_map_mr_sg(buf_slot, link_idx);
-+	if (rc) {
-+		smc_ib_put_memory_region(buf_slot->mr[link_idx]);
-+		buf_slot->mr[link_idx] = NULL;
-+		return rc;
-+	}
- 
- 	return 0;
- }
-
-
-
-
+Acked-by: Alex Markuze <amarkuze@redhat.com>
