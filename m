@@ -1,75 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835653;
-	b=3EcTGgmZByu4lpNk5EuztabTqJst759hbmqb+rOY8H8sMLH5nv3glVtPlylr8vpf0G1N
-	 FaMQyU8o5wquAtjVJx7oVQsyFsrEagdggYeF7v+ZaTdUQcmCkuDW7Sfbt1vjFbjyN5D3A
-	 Ia3EJNEKkogpCHSPJlWJk1+jwkBGBNmWeSt8iduhFa4P7AIZMg+zhECOs4p8D/U3uBnt9
-	 31uaoOIjM1j7k5UeHWqwToIVUWX1csgnaqDead23/yQlTnQT9PJl38A13THWA0mrRDLaY
-	 QJbwVU/clKvTEPrVAdNTNzrQjgiaGVHKR/7dP6pXv+OOyV61imwpmkVKPNrUjACvDxA==
+	t=1796835661;
+	b=2LyghG9KcemR2BbBCU7faAb3InDTlIyLnEVKHamMeOeL2xiMz5Rm7J+VNX0ARFTK7akt
+	 DtX8jWnAj5iI0rOfj6F+lVIde5uSKL44/dojyLv/85+ds9oj59RNMpRvfutooI8evIBLB
+	 jQUD/kj5UFxCRKHLJTJIvpsUn3YmVYyYlKjscJF/E+/YpxCYQ4DNYpWXXsKFwI0lFXId7
+	 /N90qOSznoxOPLXxUhw+IUGaQ2WVDSrD5iHwLgQj5bxcVcbixTZgH7EdPzzcgKd5Jqh/7
+	 xyL6g062Ww8OYd7jfeHRPW//S+OKrSMnWlSMQPSWd2aCum+yRbxiQVv7ryI6qg1e5oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835661;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=liW1MxlFC8yQ7rXFAe6reWejP7MUH7pUuURz806IiVk=;
-	b=zPi/CR5QGhM4OUT9iPsTpPWA2AP2NhwG/ei1OBIgqnQDhRCaC91xbKeSY6kVmbMnNZ1S
-	 v+AsG9N8oAvWNKqGk+GZrwWWXP7ZZ0PZMPS/S+xmdhkIxu7GS1vmC7f/z2MYGWz4qBFn2
-	 fqsMI38VVEr+vg0gX3XNePLb8lFP09IDuV17VC+jY7f7yRkHsaaUHrBV5HeJrflEodOcC
-	 nH+4fGp4mRIJf86hJgK8EErPJnZVPOEbODQrU0SpnGWEtb3AJEG8+8R1EDHNBdVHKikLu
-	 qfOSAuz5HDcKqszdWD1Vs7UbfW7kTUlWQU5j9msOX3KHfA+8aX7TEshV2ni7PV6aFUw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=O/TBApe+wRI4XuEEwI/jM7YkdTAydGoDr9GZZbtOJkA=;
+	b=z4+GnW4qXaZrz9+jIJWDS0kn71ZoRAlvJBAw3z4ZFb1oU4NT947jBYtGUQvV4m9wggi0
+	 1GYTwmZkkxG7d70wNglQSeFHQuBk+9NBWoq9HN3lIoRRD2Q321Noe6MJNE6TMc1rLjT/r
+	 o07oYTJFKM1t75jY4sLRsWnsREyY+nLMO5m+EUF1Lq+PK/gyVL+o0JH9B+d3OqV1I2ous
+	 F0hdAIDgOH0Qe5Y1cKTUl/+LnoOH0zB/5sU4MgYoK9L7yhY5ir0o8voqJhcgYKGr9lOfn
+	 WrLpu+7P7QuLjgiewicrZ00rpL91DFEYUeiSCO77bF7GOqGG3PKSVeMXcGK8XSNeCnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="CKCG8g/x";
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXg4ZmKT;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2781606A6AB
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:00:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2781606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--nilayvaish.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8164B606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:00:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8164B606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CKCG8g/x
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5ebd4f4so2644518c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:00:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PXg4ZmKT
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so491202b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:00:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796835646; x=1797440446; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=liW1MxlFC8yQ7rXFAe6reWejP7MUH7pUuURz806IiVk=;
-        b=CKCG8g/xrnQ4aVtuZujmB1G/WcsHXvyaBbWFe7U4BMABJqMBExsfZ+A0KWE/VmBxqj
-         jRq0Mnrj9K0hz4CYAPFgK/Euc0I0X1VwmMJHdO3Gj9zniROf07ir3zNDvTaesWZcZ9e2
-         rykql7iKGQNysob6LuRj0OV+rgdtdDzMjF7rgqB2XDCWM2DfUQMGT5/TR3b3FVawl8GV
-         +XHIUQSNBUYsqguzUV4K9WmYXr4WcXpjcvwFr72t6bj1oZ1K8v9/eiW1GMXm1mrDEfH/
-         ePe9dauf7lX9BFZ+BLgD7BQrMOS4GaCGOD8Cw0Yi7bJbRX/OObgNI38KRdaIR05G75ZO
-         IkXA==
+        d=gmail.com; s=20260707; t=1796835658; x=1797440458; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O/TBApe+wRI4XuEEwI/jM7YkdTAydGoDr9GZZbtOJkA=;
+        b=PXg4ZmKTt3h096NjE0ApXTn48T+2qMKWYLacTNjT4zU62hoq+oQS8/xAiB3QH6YDHP
+         K6N/qe/T8uv4wZfw28zxTY4KselDHlw5XdsgImcYbfVOuRCb+IYQLOQ8PF1efHioVkV3
+         nbyXlZbp+WBEe98zmj/CyGAjaOmJX2giVKRrR4zAgEEDPS0DOS0OXtXifz7GnkwP2EEU
+         Kpe+fCO7MmOXiY3J/+3R7t706ubPyCQZwDxnibkeUkFYlqFUs2cpfT7qO1qhpPy4v37j
+         9eXE7Ih1celSTch3hhDlDaNpV0kQF2z3ydvCFscqBr3fCztHl8ExLwff3h4tjFheCl/9
+         vOhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835646; x=1797440446;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796835658; x=1797440458;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=liW1MxlFC8yQ7rXFAe6reWejP7MUH7pUuURz806IiVk=;
-        b=buiFCdAcmF/68UnrtVRJPCCW39FusPe5IGG5+8PjNDkqYl7+Xj8340PJSPsOGxHqGS
-         ZYedZGVx4bSuO0veTVV5KJU3J+GBnQwUJHzapVlbIMwvXidw0RVVJenKJDxlzExvKRqm
-         U4k2Rzvi2Ivi4HkTWvWBqbujtBMGG9vQ/7QiZhvqI+5a7yNOMvJ34V0bgxQpMhhlZN5h
-         q/ha5RWNBWX8DIieCdVDxdy8vDFiZCJW1WyEXB5LRpJy7/Dix2zfKkpkqbdeEo/ujJd+
-         9vRSccaFfteI/AjPfZuG32ifOia2u1KeWFXBCgXc6tq5Ui/k8Xos5oGMJ4unkLCWZ7aU
-         xQ9A==
-X-Forwarded-Encrypted: i=1; AL+hErEjbTC9t+aA1rg6iSLSFMkAOpe9XfzIMg6CCQ+PnS/AvxP3J9UPD1susAnXab12W5L64MtYVQcFBK7uqVA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrLxc9ReLCTFgfO9GpfQ2UwTBgmRMCBJq1Hto+3C5vqjjoql6j
-	3v/YpFCq2D5NFdMwY45TKdL0Kfzp14jajte46yi7H+g0jC/U3RXugbMDEFU3tQs0wWJ20D/429y
-	Q5Iqcjoehld3GwYxoa89SXw==
-X-Received: from dyctg10.prod.google.com ([2002:a05:693c:3b0a:b0:381:610e:404b])
- (user=nilayvaish job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:693c:4089:b0:386:a01f:a31e with SMTP id 5a478bee46e88-389bc5ab30bmr3242777eec.29.1796835645288;
- Wed, 09 Dec 2026 09:00:45 -0800 (PST)
-Date: Wed,  9 Dec 2026 08:59:07 -0800
-In-Reply-To: <20261209165908.2656293-1-nilayvaish@google.com>
+        bh=O/TBApe+wRI4XuEEwI/jM7YkdTAydGoDr9GZZbtOJkA=;
+        b=PHStOu3GMLxHk373EfyBwfhyAgRGlX1UbV5/b/xVI2K7L7kGZAyxGqzHftYA8J0twm
+         rnnA3oJsRR4Hm9taIole0MYg6+S3gcaIY1GZsg6f2/jofmFqt3xVBT5xcvMW1ZpAXDLL
+         d2toZlsUuJ9mIycYv8D3p7Qs81RUVY044Cp56k5VUdqIBqDimdY53QG1tz0203tpSsVT
+         ec6wMoSf0niwIZg08eF7g+GiVIbN3HngHe7u6QWdPQRcTM2OqZIGK2qSzNKdMIOvM+9E
+         13c0odjNOWei23fZoAFgVKXFsQDdqoj48ia2q/IocCnPRkpkcOrwNxscKxOhGRM9OWUk
+         sJhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFCzoTDWWM+8C9R0veqtcsNTfoPrxfTamq9kHhAQqPLZFfPQUfFM9TZAZIfklYK1EyK1W7V8ifMAnc+RZU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXoioefd6PO14cddt8ZENgdumagwwh4zveUP7DkTw4ADWVohyk
+	qpY9TI5pw5l/MEcIGyk3V4h35qKHXwFI1gqV7ExOkxwrzuGi3fL9+meB
+X-Gm-Gg: AZFdTZfDbn2vFVhxGK7G3Z0Ib/IdK/MF33euVV2iuvLWcTmrBkJ7Uqxj913nk/RF9Fs
+	YJy0PLujEGGiA1yvb9m3qAPfkWpri9WilJYWNHk/W3Qp/DHjqVY2mODlMByfQUCV5fzEA84FTxw
+	ItoYflGECF+q5Q2pIueJZjWHtsw2aMEs6/uiD83yy4NkGOWkROJ+fW1PDnQmnm8eeEt8XtCArhW
+	ENe3gcs2Nk4hfqpUBFRbaaHd7v00tWRYpyCO9leQ25Fvz3GScmZQu3O8b6wWzdCB4SqZ1vzVRtL
+	ZDBHklJYrLxxR/JH8NrbJ0J6s5V52xDRgRQUryLfnCXhQ+6KtuaWmFUmuibM51oTZku6UhoIPNf
+	jLuUu2CVxGLpXSZx/rfOnw1wjK+9cDDWrfP+sjgDheGFjcckHVyudPG7+vz2aJdyMNGhlScpza9
+	cxpXQPzh9jQ+kZ3XfqRo7SEhi0NkCFXcM2odmO3UWa1KvGWaTowTGTDEwWWRmd3u4Zz3BgBYYGM
+	XENozunM+97HB1kkrsGUUjP6A2XTjDmLjv5kuwFvS8nFP+pnjKTNKkrCsaWjjEMMyf+x7nkk9rH
+	k7MpnS0rHJCNaxa9yux3nFSYqcjudg==
+X-Received: by 2002:a17:90b:57ed:b0:3b4:409:f173 with SMTP id 98e67ed59e1d1-3b86f0efd8cmr3743133a91.5.1796835656858;
+        Wed, 09 Dec 2026 09:00:56 -0800 (PST)
+Received: from mo-topc ([2001:fb1:da:b0b9:4c8b:9e70:e402:9f6b])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d297c9fsm49991a91.15.2026.12.09.09.00.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:00:56 -0800 (PST)
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+To: clabbe.montjoie@gmail.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org
+Cc: linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-kernel-mentees@lists.linux.dev,
+	shuah@kernel.org,
+	skhan@linuxfoundation.org,
+	me@brighamcampbell.com,
+	jkoolstra@xs4all.nl,
+	woradorn.laon@gmail.com
+Subject: [PATCH] crypto: sun8i-ce - fix comments for struct ce_variant
+Date: Wed,  9 Dec 2026 23:59:42 +0700
+Message-ID: <20261209165942.245898-1-woradorn.laon@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,277 +106,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209165908.2656293-1-nilayvaish@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209165908.2656293-2-nilayvaish@google.com>
-Subject: [PATCH v3 1/2] null_blk: convert the page stores to XArray
-From: Nilay Vaish <nilayvaish@google.com>
-To: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@infradead.org>
-Cc: Bart Van Assche <bvanassche@acm.org>, linux-block@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Nilay Vaish <nilayvaish@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-The memory-backed store and its cache keep their pages in two radix
-trees. Convert both to XArray, the interface that replaced the radix
-tree API.
+Update the document block for struct ce_variant to match the current
+struct definition.
 
-A page is inserted under nullb->lock, where the store cannot sleep. The
-radix tree code preloaded nodes before taking the lock. With the XArray,
-reserve the slot with xa_reserve() before taking the lock instead.
-
-A reserved slot makes xa_empty() return false although no page is
-stored. The slot is reserved without nullb->lock held, so a flush can
-see the cache in that state. Remove the WARN_ON(!empty) after flushing:
-the loop before it only ends once curr_cache is zero.
-
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Signed-off-by: Nilay Vaish <nilayvaish@google.com>
+Signed-off-by: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
 ---
+ drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Notes:
-    These patches were written with the help of an AI coding assistant (Gemini).
-
- drivers/block/null_blk/main.c     | 113 ++++++++++++++----------------
- drivers/block/null_blk/null_blk.h |   4 +-
- 2 files changed, 53 insertions(+), 64 deletions(-)
-
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index ec0d7ba4d938..ad7c920cd29f 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -797,8 +797,8 @@ static struct nullb_device *null_alloc_dev(void)
- 	dev->init_hctx_fault_config.attr = null_init_hctx_attr;
- #endif
- 
--	INIT_RADIX_TREE(&dev->data, GFP_ATOMIC);
--	INIT_RADIX_TREE(&dev->cache, GFP_ATOMIC);
-+	xa_init(&dev->data);
-+	xa_init(&dev->cache);
- 	if (badblocks_init(&dev->badblocks, 0)) {
- 		kfree(dev);
- 		return NULL;
-@@ -911,18 +911,18 @@ static void null_free_sector(struct nullb *nullb, sector_t sector,
- 	unsigned int sector_bit;
- 	u64 idx;
- 	struct nullb_page *t_page, *ret;
--	struct radix_tree_root *root;
-+	struct xarray *xa;
- 
--	root = is_cache ? &nullb->dev->cache : &nullb->dev->data;
-+	xa = is_cache ? &nullb->dev->cache : &nullb->dev->data;
- 	idx = sector >> PAGE_SECTORS_SHIFT;
- 	sector_bit = (sector & SECTOR_MASK);
- 
--	t_page = radix_tree_lookup(root, idx);
-+	t_page = xa_load(xa, idx);
- 	if (t_page) {
- 		__clear_bit(sector_bit, t_page->bitmap);
- 
- 		if (null_page_empty(t_page)) {
--			ret = radix_tree_delete_item(root, idx, t_page);
-+			ret = xa_erase(xa, idx);
- 			WARN_ON(ret != t_page);
- 			null_free_page(ret);
- 			if (is_cache)
-@@ -931,47 +931,15 @@ static void null_free_sector(struct nullb *nullb, sector_t sector,
- 	}
- }
- 
--static struct nullb_page *null_radix_tree_insert(struct nullb *nullb, u64 idx,
--	struct nullb_page *t_page, bool is_cache)
--{
--	struct radix_tree_root *root;
--
--	root = is_cache ? &nullb->dev->cache : &nullb->dev->data;
--
--	if (radix_tree_insert(root, idx, t_page)) {
--		null_free_page(t_page);
--		t_page = radix_tree_lookup(root, idx);
--		WARN_ON(!t_page || t_page->page->private != idx);
--	} else if (is_cache)
--		nullb->dev->curr_cache += PAGE_SIZE;
--
--	return t_page;
--}
--
- static void null_free_device_storage(struct nullb_device *dev, bool is_cache)
- {
--	unsigned long pos = 0;
--	int nr_pages;
--	struct nullb_page *ret, *t_pages[FREE_BATCH];
--	struct radix_tree_root *root;
--
--	root = is_cache ? &dev->cache : &dev->data;
--
--	do {
--		int i;
--
--		nr_pages = radix_tree_gang_lookup(root,
--				(void **)t_pages, pos, FREE_BATCH);
--
--		for (i = 0; i < nr_pages; i++) {
--			pos = t_pages[i]->page->private;
--			ret = radix_tree_delete_item(root, pos, t_pages[i]);
--			WARN_ON(ret != t_pages[i]);
--			null_free_page(ret);
--		}
-+	struct xarray *xa = is_cache ? &dev->cache : &dev->data;
-+	struct nullb_page *t_page;
-+	unsigned long idx;
- 
--		pos++;
--	} while (nr_pages == FREE_BATCH);
-+	xa_for_each(xa, idx, t_page)
-+		null_free_page(t_page);
-+	xa_destroy(xa);
- 
- 	if (is_cache)
- 		dev->curr_cache = 0;
-@@ -983,13 +951,13 @@ static struct nullb_page *__null_lookup_page(struct nullb *nullb,
- 	unsigned int sector_bit;
- 	u64 idx;
- 	struct nullb_page *t_page;
--	struct radix_tree_root *root;
-+	struct xarray *xa;
- 
- 	idx = sector >> PAGE_SECTORS_SHIFT;
- 	sector_bit = (sector & SECTOR_MASK);
- 
--	root = is_cache ? &nullb->dev->cache : &nullb->dev->data;
--	t_page = radix_tree_lookup(root, idx);
-+	xa = is_cache ? &nullb->dev->cache : &nullb->dev->data;
-+	t_page = xa_load(xa, idx);
- 	WARN_ON(t_page && t_page->page->private != idx);
- 
- 	if (t_page && (for_write || test_bit(sector_bit, t_page->bitmap)))
-@@ -1015,8 +983,10 @@ static struct nullb_page *null_insert_page(struct nullb *nullb,
- 	__releases(&nullb->lock)
- 	__acquires(&nullb->lock)
- {
--	u64 idx;
--	struct nullb_page *t_page;
-+	struct nullb_device *dev = nullb->dev;
-+	struct xarray *xa = ignore_cache ? &dev->data : &dev->cache;
-+	u64 idx = sector >> PAGE_SECTORS_SHIFT;
-+	struct nullb_page *t_page, *cur;
- 
- 	t_page = null_lookup_page(nullb, sector, true, ignore_cache);
- 	if (t_page)
-@@ -1028,14 +998,25 @@ static struct nullb_page *null_insert_page(struct nullb *nullb,
- 	if (!t_page)
- 		goto out_lock;
- 
--	if (radix_tree_preload(GFP_NOIO))
-+	/* Reserve the slot so that the store below does not have to allocate. */
-+	if (xa_reserve(xa, idx, GFP_NOIO))
- 		goto out_freepage;
- 
- 	spin_lock_irq(&nullb->lock);
--	idx = sector >> PAGE_SECTORS_SHIFT;
- 	t_page->page->private = idx;
--	t_page = null_radix_tree_insert(nullb, idx, t_page, !ignore_cache);
--	radix_tree_preload_end();
-+	cur = xa_load(xa, idx);
-+	if (cur) {
-+		/* Somebody else inserted a page while the lock was dropped. */
-+		null_free_page(t_page);
-+		WARN_ON(cur->page->private != idx);
-+		return cur;
-+	}
-+	if (xa_is_err(xa_store(xa, idx, t_page, GFP_ATOMIC))) {
-+		null_free_page(t_page);
-+		return NULL;
-+	}
-+	if (!ignore_cache)
-+		dev->curr_cache += PAGE_SIZE;
- 
- 	return t_page;
- out_freepage:
-@@ -1050,7 +1031,7 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page)
- 	int i;
- 	unsigned int offset;
- 	u64 idx;
--	struct nullb_page *t_page, *ret;
-+	struct nullb_page *t_page;
- 	void *dst, *src;
- 
- 	idx = c_page->page->private;
-@@ -1061,8 +1042,7 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page)
- 	if (test_bit(NULLB_PAGE_FREE, c_page->bitmap)) {
- 		null_free_page(c_page);
- 		if (t_page && null_page_empty(t_page)) {
--			ret = radix_tree_delete_item(&nullb->dev->data,
--				idx, t_page);
-+			xa_erase(&nullb->dev->data, idx);
- 			null_free_page(t_page);
- 		}
- 		return 0;
-@@ -1087,8 +1067,8 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page)
- 	kunmap_local(dst);
- 	kunmap_local(src);
- 
--	ret = radix_tree_delete_item(&nullb->dev->cache, idx, c_page);
--	null_free_page(ret);
-+	xa_erase(&nullb->dev->cache, idx);
-+	null_free_page(c_page);
- 	nullb->dev->curr_cache -= PAGE_SIZE;
- 
- 	return 0;
-@@ -1096,8 +1076,9 @@ static int null_flush_cache_page(struct nullb *nullb, struct nullb_page *c_page)
- 
- static int null_make_cache_space(struct nullb *nullb, unsigned long n)
- {
-+	XA_STATE(xas, &nullb->dev->cache, 0);
- 	int i, err, nr_pages;
--	struct nullb_page *c_pages[FREE_BATCH];
-+	struct nullb_page *c_pages[FREE_BATCH], *c_page;
- 	unsigned long flushed = 0, one_round;
- 
- again:
-@@ -1105,8 +1086,17 @@ static int null_make_cache_space(struct nullb *nullb, unsigned long n)
- 	     nullb->dev->curr_cache + n || nullb->dev->curr_cache == 0)
- 		return 0;
- 
--	nr_pages = radix_tree_gang_lookup(&nullb->dev->cache,
--			(void **)c_pages, nullb->cache_flush_pos, FREE_BATCH);
-+	nr_pages = 0;
-+	xas_set(&xas, nullb->cache_flush_pos);
-+	rcu_read_lock();
-+	xas_for_each(&xas, c_page, ULONG_MAX) {
-+		if (xas_retry(&xas, c_page))
-+			continue;
-+		c_pages[nr_pages++] = c_page;
-+		if (nr_pages == FREE_BATCH)
-+			break;
-+	}
-+	rcu_read_unlock();
- 	/*
- 	 * nullb_flush_cache_page could unlock before using the c_pages. To
- 	 * avoid race, we don't allow page free
-@@ -1242,7 +1232,6 @@ static blk_status_t null_handle_flush(struct nullb *nullb)
- 			break;
- 	}
- 
--	WARN_ON(!radix_tree_empty(&nullb->dev->cache));
- 	spin_unlock_irq(&nullb->lock);
- 	return errno_to_blk_status(err);
- }
-diff --git a/drivers/block/null_blk/null_blk.h b/drivers/block/null_blk/null_blk.h
-index 6c4c4bbe7dad..8ae2b9128e64 100644
---- a/drivers/block/null_blk/null_blk.h
-+++ b/drivers/block/null_blk/null_blk.h
-@@ -58,8 +58,8 @@ struct nullb_device {
- 	struct fault_config requeue_config;
- 	struct fault_config init_hctx_fault_config;
- #endif
--	struct radix_tree_root data; /* data stored in the disk */
--	struct radix_tree_root cache; /* disk cache data */
-+	struct xarray data; /* data stored in the disk */
-+	struct xarray cache; /* disk cache data */
- 	unsigned long flags; /* device flags */
- 	unsigned int curr_cache;
- 	struct badblocks badblocks;
+diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+index 468d99bf5bf6..2404f5c9b106 100644
+--- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
++++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+@@ -127,10 +127,11 @@ struct ce_clock {
+  * @op_mode:	list of supported block modes
+  * @cipher_t_dlen_in_bytes:	Does the request size for cipher is in
+  *				bytes or words
+- * @hash_t_dlen_in_bytes:	Does the request size for hash is in
++ * @hash_t_dlen_in_bits:	Does the request size for hash is in
+  *				bits or words
+  * @trng_t_dlen_in_bytes:	Does the request size for TRNG is in
+  *				bytes or words
++ * @needs_word_addresses:	Does the hardware use 34-bit addresses
+  * @ce_clks:	list of clocks needed by this variant
+  * @esr:	The type of error register
+  * @trng:	The CE_ALG_XXX value for the TRNG
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.53.0
 
