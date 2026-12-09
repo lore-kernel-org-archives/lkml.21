@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855705;
-	b=tpTm/37MmhzFXjNeKjCUWp+NTkQQNIC+AeAgGDLwfKLBLVvhmtSHTR0wcZq+aVmpmZwu
-	 wfjcW94DGmTLWmTlR5RGcF2Wsd4BXHr3/9tY4OOCRoHhhBrtMV7IYbwWbuLQRUNSVRfVy
-	 fMGgUaYOVEX8aey/4PCnX7iDujlMMmd4wk8v5IC3/Iw6q1WwVUADP2s2n0Mx4pNAra8vh
-	 5ICMw/+JhdyrG0DRrBguWxKA7j9rSeq/BHbbB1ZMpl3Ms5b/dQmzzkdMCi/Ti6M0jnju7
-	 /Huc7KZaKWgOFvaMH30uQuKVSUltAoKgoHFoci+8HN5HITH/m9G/IkJemyP93RhhHEw==
+	t=1796855710;
+	b=r1kTeY6W12/ETQPY5xHP8oIt9C7js8DWYxs1E56fxc9Msa/2P98Ey0Go/DKG014nnRp7
+	 embd+CQf0usFRBetJG/kB157mb9eAy28SZ0DHrpi5P7WLgNTHhU7T43w8NJ6mOCHgE1qQ
+	 j7dBtK3KIoNErQlsDLTsQQwCjig130cMQ6IRH3QudhbQKGOm97UwMBpvJE8e9v92NDcXz
+	 V1s5CHiqwUWE1MjioGsEF8lc1oh04cFi1NF7wkgNkljUZCMoCWaMiDjxf79YBvMiWFPmL
+	 5I0SR/SimDO9LN5Xeolp9Cs8d3qveZOP/ZJCUouOhrQUQeAP48QC6zN5erNH8ov2s0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855705;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=paB51gnhozgkXx2w2fzRgWXYe+3sM4+T9nsBN0Icjl8=;
-	b=QpHGyZ7y/JhEkoQJtzcrMs1DAUDpGUMxzaw8MKbJkaUUKll6vS65OuMaqttpjF0g66Ll
-	 PzZjYZU33LnO9N321hocaUWKuwvwZ8yQ3Zp++dWchfO6iMQ9i//fV/2LurIVIqmXkyFkB
-	 WGpRv5bs68mW5Gwo3jZTZ9i7YHkTGUQB8uCtNIesokco5jw1+D8rEBjZuJHfkUZaAN879
-	 8vV8oxGHZPd7Bv9G4alCum12i2v4PBDkFClpbs6ToFK12vXxHg7Sl8mXNcFgvxUlzVGVP
-	 zdKHUKjN7EVh7lHmtqtBa5Zl/4ZDMsa8jdOhufthNQN3kCbHd7rkJoYhHHvfixYoEIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855710;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tjlNfMSQAvdTh59HQvdRZYZUta1u4XleHTnT2pq/Lsw=;
+	b=0KrxhkE9r0KEYY3VJ9/QuJJe5CXZLzOtTfgKDtilKEihtsB3otk4Xc0Pa9Tku3Y+Lksd
+	 Qs8VynhpCrRuu+xBrHKDxtz0q79bLFsyamuM0yShrN93M9xB3eVdrValalciXmYA+G2fA
+	 klD4Ds7IZ2BmDVt6r9dl+cpXgU4ZsIIzwUTgOgdnR8iRlmRVJ74C32NVv47gVWsvr3B4V
+	 mfchiNUCU0NT+nTV2mj6BfYbwXJGT/2xcghugFEwQI460RXLGIGLx/MO7QOJnjGDYH8RJ
+	 Ezm1KhWQFZaeZZj7XAbVMLy/sJ5WjEmzXd0DPGUKnAdJw0SxTAoUtMoRTjlvHT7qATA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LEb43OUH;
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNo54L7W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4303B606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:35:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4303B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADC4606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:35:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LEb43OUH
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f045e399acso15565015ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:35:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796855704; x=1797460504; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=paB51gnhozgkXx2w2fzRgWXYe+3sM4+T9nsBN0Icjl8=;
-        b=LEb43OUH0IG/0Mx0qNE+tDja8onTpV1NdnQmgAcqq6ayAzor3i0teNU/J6NzhAg/f1
-         j560ESq2nYolpfY0Qum/vPDe2MkOGqi63o6Vfex+Y32hBgTxtL5xzpwuzTxjA02Vl6oV
-         JkyP7ClyScGykRT5V3NrmIAJlXaTG8TmstMeh40j1ocm4geB/0eSZ2EbFLR1KhB22/Cg
-         3OsiZJGzE60whpKzwXKz6frwbJzVWd3IiXYd87jzYEj4bKkoRC6QfB4XMeJdWem79dr5
-         sVcw8edPwfjQugzeHjsCB6o8zwPMy9YP0bBHJD9PoqEuEV1WSGp0IoMw4DN3byiRE4ks
-         aqkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855704; x=1797460504;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=paB51gnhozgkXx2w2fzRgWXYe+3sM4+T9nsBN0Icjl8=;
-        b=UM7Xt6qp3pcVriBLpg5iu4y9LjdsJDjY+wb1yKDqVSFFR/mQ1CLGC3qAykcO7//Asc
-         fph08GhxkV+GR7nL4TY+8nrjzr3TpQmnR/9d7WkaZ7pxjnXJgXM6Y/YlTDIEPI9kX6/H
-         oYFwhlwFE1Z05EbWLLy60rAJO2DdUtKybTn38WRoa+Ncbpr/V46mVuhzeNT6pG9vUegh
-         e0O+pYJpMhZWhgrG2P0L+nWFpn45trr+scHASmq06S8tlJJGXBqmkm0A035IoXAKUm7f
-         Bf11eF+yQHXEsgMbuEt0CcOSFX6tWP/z3iTykLNqHsM13Zll5s34f2HS8r+wojd9cL7D
-         Kv5w==
-X-Forwarded-Encrypted: i=1; AL+hErFsGCeF6gazIv1M5LOmmYXyfdCgykw5XrLjNvp9ebaiPUAfwDIh0JsHqOKWMUWPxUol0L06a4mxBtmbK5o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYcFG8GgbSpqtY6ETp25AMHsTkYURw4q6sQQXZKyS63ryYW5zC
-	GWCrxAUCk9b3jSaJRt05n8b4RMHY4ZjDCLu1u7VrYcOQSPsx4YSgc7lgiPJ3aRTkO830EUGqIkF
-	dDZrQTQ==
-X-Received: from plfp7.prod.google.com ([2002:a17:902:e747:b0:2ef:d803:380a])
- (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1a67:b0:2f1:4cb0:78db
- with SMTP id d9443c01a7336-2f42c5559e9mr42560365ad.35.1796855704450; Wed, 09
- Dec 2026 14:35:04 -0800 (PST)
-Date: Wed,  9 Dec 2026 22:34:59 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNo54L7W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D1C1F00A22
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:35:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796855710;
+	bh=tjlNfMSQAvdTh59HQvdRZYZUta1u4XleHTnT2pq/Lsw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=eNo54L7WOp4qlWoZrKsrp6A7YpEI9l1177R6h8tmKUeV0utBk8jTV8VXzeCtKTTD6
+	 beGTiUC0dTDD6ZRlnXR6CYaUSip2CPSOf/AJsaHK0R1sxIjqAFs1h1X6tMKxKBM140
+	 qLNKCaWKtDSgtc52BTvqmaCfVZm0xFuzN0DB686cgKtBmwmgKOjhQd4saSTjMgDAJO
+	 ZSWWpWmtDOdYz4qSS/c/kT+8L5zSNH/AqNCeQriqhslfqhZMS9eBFcObi1vaTN7zUD
+	 NK14hBYCpaRg/maWNFGL4VNJgrLO0Si0DJDTwAvWUb2CLJzGX7RPECPs9Zw3OK88OG
+	 8bkD5glKYzIBg==
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso1972117a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:35:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH7GClI0M6wEWK7KI0K6OtIFkfI2cc96YKoA7ErFTlr0rTsUCnf1ylZGXrXJhgeYs8Dz+WG2RB8r/TBNko=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMaFdHf3Ej00xWRXngi8TvmQ7TVwfP7FbjCg35raMINOUkRPVI
+	WjdpXXWKln2es+OwLN9oUZj+x7XXnPvxEYVxLDI43eUvAzvSiSrH/sfJ9oNRRjwLtjBk82/kLEa
+	zBMfQ/AMYiI0mVvtipTxQUpgmU5k1XuI=
+X-Received: by 2002:a05:6402:2350:b0:6ba:85c8:9fd3 with SMTP id
+ 4fb4d7f45d1cf-6be65fd7fa8mr2865532a12.31.1796855709163; Wed, 09 Dec 2026
+ 14:35:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,62 +58,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209223459.3959288-1-weihsu@google.com>
-Subject: [PATCH] ARM: ptrace: return -ENOSYS for user-issued syscall(-1) when traced
-From: Wei-chung Hsu <weihsu@google.com>
-To: Russell King <linux@armlinux.org.uk>, Oleg Nesterov <oleg@redhat.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	weihsu@google.com
+MIME-Version: 1.0
+References: <cover.1796819475.git.metze@samba.org> <bc0442a9-b9f5-432f-ad5f-6145ad2280de@samba.org>
+ <7035825505d625368819e8238d6aa678@manguebit.org>
+In-Reply-To: <7035825505d625368819e8238d6aa678@manguebit.org>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 10 Dec 2026 07:34:56 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd_u=rGhKN_=joPHJNXafC+Of_tfh0+FgO66N8QfVpfgQg@mail.gmail.com>
+X-Gm-Features: Aa3M54rgLbPZilH19VjL1zIE6URaSRTM28YBT-U8eKmy1aKgOYCzkarz7s61cy4
+Message-ID: <CAKYAXd_u=rGhKN_=joPHJNXafC+Of_tfh0+FgO66N8QfVpfgQg@mail.gmail.com>
+Subject: Re: [PATCH v4 0/14] smb: client: don't sleep through reconnects and umount
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: Stefan Metzmacher <metze@samba.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
+	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
+	Bharath SM <bharathsm@microsoft.com>, Eduard Zateev <hackerowskiy@gmail.com>, 
+	Aurelien Aptel <aaptel@nvidia.com>, linux-cifs@vger.kernel.org, 
+	samba-technical@lists.samba.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In arch/arm/kernel/entry-common.S, __sys_trace treats scno == -1 as a
-sentinel indicating that ptrace or seccomp skipped the syscall and jumps
-directly to __sys_trace_return_nosave with regs->ARM_r0 preserved.
-
-When syscall tracing work is active (for example, CONFIG_AUDITSYSCALL=y
-or seccomp) and userspace itself invokes syscall(-1), syscall_trace_enter()
-returns -1 without updating regs->ARM_r0. As a result, __sys_trace returns
-the untouched first argument register to userspace instead of -ENOSYS,
-causing LTP's syscall02 test to report that syscall(-1) succeeded.
-
-Pre-seed regs->ARM_r0 with -ENOSYS at entry to syscall_trace_enter() when
-syscall_get_nr(current, regs) == -1, matching arm64's el0_svc_common() and
-ARM's own syscall_set_nr() convention. Tracers and seccomp filters running
-afterwards can still override ARM_r0 if they choose to skip or emulate the
-syscall.
-
-Note: without _TIF_SYSCALL_WORK set, ARM's fast path routes 0xffffffff
-(>= __ARM_NR_BASE) to arm_syscall()/bad_syscall(), which raises SIGILL;
-this patch specifically fixes the traced path where syscall(-1) silently
-returned success.
-
-Signed-off-by: Wei-chung Hsu <weihsu@google.com>
----
- arch/arm/kernel/ptrace.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/arch/arm/kernel/ptrace.c b/arch/arm/kernel/ptrace.c
-index ed7a2a87a..1164394c9 100644
---- a/arch/arm/kernel/ptrace.c
-+++ b/arch/arm/kernel/ptrace.c
-@@ -850,6 +850,16 @@ asmlinkage int syscall_trace_enter(struct pt_regs *regs)
- {
- 	int scno;
- 
-+	/*
-+	 * __sys_trace treats scno == -1 as a request to skip the syscall
-+	 * and return regs->ARM_r0 directly. If userspace itself issued
-+	 * syscall(-1), pre-seed ARM_r0 with -ENOSYS (matching arm64 and
-+	 * syscall_set_nr()) so we do not return an untouched argument
-+	 * register as success when tracing does not override the return value.
-+	 */
-+	if (syscall_get_nr(current, regs) == -1)
-+		syscall_set_return_value(current, regs, -ENOSYS, 0);
-+
- 	if (test_thread_flag(TIF_SYSCALL_TRACE))
- 		report_syscall(regs, PTRACE_SYSCALL_ENTER);
- 
--- 
-2.47.0
+On Thu, Dec 10, 2026 at 5:51=E2=80=AFAM Paulo Alcantara <pc@manguebit.org> =
+wrote:
+>
+> Hi metze,
+>
+> Stefan Metzmacher <metze@samba.org> writes:
+>
+> > This series needs smbdirect_socket_set_status() from ksmbd-for-next
+> > and is based on the client fixes from cifs-fixes-7.4-rc6.
+> >
+> > ksmbd-for-next is still based on v7.4-rc4, so there's currently no
+> > public tree the series applies to completely: on ksmbd-for-next only
+> > patches 1-12 apply, patch 13 conflicts in SMB2_open() with
+> >
+> >    d07b26fe7c1c ("smb: client: fix -EACCES when creating read-only file=
+ without O_EXCL")
+> >
+> > That's also the reason Sashiko is not able to apply the patches,
+> > so there's no Sashiko review of this series yet.
+> >
+> > The following smbdirect series depend on the same combination, so
+> > having ksmbd-for-next on v7.4-rc6 would help for them as well.
+>
+> I don't think you need any of that.  linux-next already has all the
+> commits you need for this series to work.
+>
+> You probably want to use the 'base-commit: ...' tags to tell sashiko
+> where to apply your series on top and then perform the reviews.  AFAICT,
+> it should work.
+>
+> Additionally, this series should go through #cifs-next with reviews from
+> Namjae on the smbdirect patches.
+I=E2=80=99ll review the smbdirect patches once Sashiko=E2=80=99s review is =
+complete.
+Thanks.
