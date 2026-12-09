@@ -1,70 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830994;
-	b=IBuQfJ6S0wQ0Og8dxv/uCNDrMTQtTqIW+uVL7PJDBEU/uD7IlCzfUhpsLfrsCbQOrX5D
-	 tGEmVBaREggSVH2JdOxeZKl5EgIKMj41gKV43zMrUvQXYDmQ3m1fxzaqnBIXoU9dr0F3a
-	 roqxeInYo+pVMik0PCwhCuuRFNhBPX7+Nn9UZA0u5y/6vrXpUtHuMAp7SI+wr4lYYB/sO
-	 fnJwfUdryJg0tQL+wzH5yv6xIJ7ucIdi7GGuD7G6r9p3segitPUhbZlNEjOcNeATcj6p1
-	 c8bZKCZQrSXwKe2hcP6OditsPc58dosJP3ONgpyf0h7ifJHGMN3cSFcSrcJxoXlAPFQ==
+	t=1796831046;
+	b=QnwbU+utuTaOBAT9P0ut/klnzgvYQW4DUVKzXk7Vz8BfepcWyy5LR0lASFf2AuYOrTlG
+	 D404JlBUxrwwGZFzsf9wyGsOhk+0id94gkWXIsOZqdP6OXYRE/828Pw3YJdhdCIHdz7gt
+	 btRlWjmSxmbhooSCHuO7FX28eKiIA3/lnMzBCDUGc1q8s0In1cyBGvIHgpwSoKBpnmfL9
+	 HzuhUbceoAw1YRtYLYPw7QstZ3Q8lDzYt3IdcdqReKJ2VnjGLuMJ7+oW69bDL7Q7gOnbb
+	 XZQ5YjEBjnLZUwOmN3gl6KTMAGLqbADvLuZyoB4NhvmJH8At7PLiZE6Z1uThC5XMbdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830994;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vHsYEwTvhRVIRPt02WuJ/jzgl+zIOUJP90YE8T+yy1Y=;
-	b=ajiEzG64b1atjMtGFu0BB4s8DWMiR0Fa8SHJLmXnCWnu7NbgghFzhU3oeWqNOYcBOpyL
-	 N5IEEWjwlrxnGupssTnfFeG5d7usHFM9jbkZKamQc6/CGjzUx9Qdcqy4fzv7RnX72Rnp3
-	 gu4BgYlCtD3og1e0uBX2Q9amSnp8SNnchunzaxMVY5txqa7hQvQDIXZzmTErUnuBcgVbz
-	 6V1WT6Hu+VqSZ8IeCMHGwFLoT3ysBCRaHnRq6gGLPcxuP8dBYsau60FCA5G4M0M+rKELD
-	 f73mdsygsynPOYGXgtRYMRhiD6Hfpdr59pKvDe+838ySaBLtX1bEzK9PBMoen+IRGFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831046;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=35UOJE4WEorkvy9UrPMiJfDGyNxlaZFSH9Db2Zk4MB8=;
+	b=u8sxTw9r8MHJgBKSdnjQs3AW2lbvphEE+CQK1PF0R5iSlRuevT09J8mKEuNl3J8IA8jL
+	 VQ+G0KgDkhQH/rBl86UdaOLGrbBfOZ28QCUev37Czdda9z9jzfpN3LIc8jLucRm8nN+pU
+	 oMg1kMRHbweRy8HuQL6uwaba3lakA5eG0SNgkKZ1/hyploXOL4xOu9nY/TmmRYypE4LTF
+	 hGobzk9xIfKci53X3VsFJXXZ1WjcOJqcC+KaCJReANMoP0K4G0EgyoZg3dVHVSH7KgRRU
+	 sOaj8nc1fcXkoVJWcp3gBHUStlYYqbTTQ1JqP3Xrckzsf5iSyXiJlPHwK881So5LmDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSg6SDqP;
-	arc=none smtp.remote-ip=95.215.58.106
-Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bojanowski.me;
+	spf=pass smtp.mailfrom=bojanowski.me;
+	dkim=pass header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=GTJvN0q2;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BA3606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:43:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6BA3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D5C606A31D;
+	Wed,  9 Dec 2026 15:44:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D5C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bojanowski.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bojanowski.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSg6SDqP
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BPN7eEC4nu7tk2lhEVtmQOnGk7U7GuiIoZCnZM/vp10=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796830991; v=1; x=1797435791;
- b=ZSg6SDqP+snjmcMMvcp2MM2nd+TQ86/q0S3IfXMI8NAYtndn9qk5pcmTIrxnep9x5LzH5GuI
- I4MzB1yOkvVz/ibdGlMq72SBgc1NClFDLa6o/UB+XaEEg4PSdUgBcYjRwW3oIkYiUh1f8qUhcXB
- 28ghY7MxdI07a3T7mZ8xTe7I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7ac59f1116f23eae;
-	Wed, 09 Dec 2026 15:43:11 +0000
-X-Mizu-Trace-ID: 7ac59f1116f23eae
-X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: "Jia Zhu" <zhujia.zj@bytedance.com>
-Cc: Leon Hwang <leon.hwang@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Petr Mladek <pmladek@suse.com>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] Partially revert "hung_task: dump blocker task if it is not hung"
-Date: Wed,  9 Dec 2026 23:41:57 +0800
-Message-ID: <20261209154232.82285-1-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
-References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bojanowski.me header.i=@bojanowski.me header.a=rsa-sha256 header.s=MBO0001 header.b=GTJvN0q2
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jl0Vz5xNjzKs67;
+	Wed, 09 Dec 2026 16:43:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bojanowski.me;
+	s=MBO0001; t=1796831035;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=35UOJE4WEorkvy9UrPMiJfDGyNxlaZFSH9Db2Zk4MB8=;
+	b=GTJvN0q2YlsknoTe8O2S3m2CzLbQz9I0VMZTLzbN8GpmX+7BSMUL7mWWXl193apJlYkerg
+	WWPuxPPE3M4L/UF8iOg6mpnF/3n4t40G2/XKzw9BtXxm1SPjodpiyuWsZc1TCTYBSRu6Vg
+	esK/h4KRoY6jHQH6yWyh7ukq0czCyqqyPYSLs178HmwDjoCtxFW2WnhVeRhiPlp8ZTcTo/
+	C/zwcnsoVA9LO9Vf0RrwDEQ9eBcyK5veaGMDW8KNL5jrxUru/P9vaMwd3eyPuHs0o+vqSI
+	FX9sBucYVWzUSteZw942tHNHYkrA55BOWdm4Xc3Ew/gqL10wzBL/6JNzt55ueg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of tomasz@bojanowski.me designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=tomasz@bojanowski.me
+From: Tomasz Bojanowski <tomasz@bojanowski.me>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	"Maciej W. Rozycki" <macro@orcam.me.uk>,
+	linux-pci@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andreas Wild <andiwild@gmail.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	linux-kernel@vger.kernel.org
+Subject: Re: PCI: failed link retraining quirk costs 1 s per empty AMD Promontory 21 port
+Date: Wed,  9 Dec 2026 16:43:54 +0100
+Message-ID: <20261209154354.9227-1-tomasz@bojanowski.me>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <1140966133.1231391.1791238897910@app.mailbox.org>
+References: <20260923191357.7410-1-tomasz@bojanowski.me> <22e0563e-afcd-44f5-9d87-f0b2a637038e@leemhuis.info> <1140966133.1231391.1791238897910@app.mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,119 +77,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jl0Vz5xNjzKs67
 
-On Wed,  9 Dec 2026 19:50:56 +0800, "Jia Zhu" <zhujia.zj@bytedance.com> wro=
-te:=0D
-> This partially reverts commit 1440648c0fee ("hung_task: dump blocker=0D
-> task if it is not hung").=0D
-=0D
-Looking back at the discussion in [1], this patch reintroduces the=0D
-duplicate task dumps that commit 1440648c0fee intended to eliminate.=0D
-=0D
-I'm fine with the occasional duplicate dump. The warning budget can run=0D
-out before the blocker gets its own report, so it makes sense to print=0D
-its stack alongside the blocked task.=0D
-=0D
-We can revisit the duplicate dump issue later.=0D
-=0D
-[1] https://lore.kernel.org/all/tfzs3z7yjs6ppobm53hxwjzhhptgq2aqc2obylblz5r=
-k7mdstg@bkas4xcq66xk/=0D
-=0D
-Acked-by: Leon Hwang <leon.hwang@linux.dev>=0D
-=0D
->=0D
-> Skipping the blocker dump in debug_show_blocker() when the blocker is=0D
-> also hung assumes the outer scan will report it later. However, if=0D
-> earlier tasks exhaust hung_task_warnings_budget first, the hung=0D
-> blocker's stack trace is never printed (~21%-60% of hung-owner scans in=0D
-> our production logs).=0D
->=0D
-> Since hung_task_warnings already bounds total output per stall, always=0D
-> dump the blocker in debug_show_blocker() again, while keeping the=0D
-> task_is_hung() helper now used by check_hung_uninterruptible_tasks().=0D
->=0D
-> Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")=0D
-> Cc: stable@vger.kernel.org=0D
-> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>=0D
-> ---=0D
-> Link: https://lore.kernel.org/r/20261207051706.25100-1-zhujia.zj@bytedanc=
-e.com=0D
->=0D
->  kernel/hung_task.c | 15 ++++++---------=0D
->  1 file changed, 6 insertions(+), 9 deletions(-)=0D
->=0D
-> diff --git a/kernel/hung_task.c b/kernel/hung_task.c=0D
-> index b8554aedc589b..04376028e7968 100644=0D
-> --- a/kernel/hung_task.c=0D
-> +++ b/kernel/hung_task.c=0D
-> @@ -146,7 +146,7 @@ static bool task_is_hung(struct task_struct *t, unsig=
-ned long timeout)=0D
->  }=0D
->=0D
->  #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER=0D
-> -static void debug_show_blocker(struct task_struct *task, unsigned long t=
-imeout)=0D
-> +static void debug_show_blocker(struct task_struct *task)=0D
->  {=0D
->  	struct task_struct *g, *t;=0D
->  	unsigned long owner, blocker, blocker_type;=0D
-> @@ -223,14 +223,12 @@ static void debug_show_blocker(struct task_struct *=
-task, unsigned long timeout)=0D
->  			       t->pid, rwsem_blocked_by);=0D
->  			break;=0D
->  		}=0D
-> -		/* Avoid duplicated task dump, skip if the task is also hung. */=0D
-> -		if (!task_is_hung(t, timeout))=0D
-> -			sched_show_task(t);=0D
-> +		sched_show_task(t);=0D
->  		return;=0D
->  	}=0D
->  }=0D
->  #else=0D
-> -static inline void debug_show_blocker(struct task_struct *task, unsigned=
- long timeout)=0D
-> +static inline void debug_show_blocker(struct task_struct *task)=0D
->  {=0D
->  }=0D
->  #endif=0D
-> @@ -238,13 +236,12 @@ static inline void debug_show_blocker(struct task_s=
-truct *task, unsigned long ti=0D
->  /**=0D
->   * hung_task_info - Print diagnostic details for a hung task=0D
->   * @t: Pointer to the detected hung task.=0D
-> - * @timeout: Timeout threshold for detecting hung tasks=0D
->   * @this_round_count: Count of hung tasks detected in the current iterat=
-ion=0D
->   *=0D
->   * Print structured information about the specified hung task, if warnin=
-gs=0D
->   * are enabled or if the panic batch threshold is exceeded.=0D
->   */=0D
-> -static void hung_task_info(struct task_struct *t, unsigned long timeout,=
-=0D
-> +static void hung_task_info(struct task_struct *t,=0D
->  			   unsigned long this_round_count)=0D
->  {=0D
->  	trace_sched_process_hang(t);=0D
-> @@ -274,7 +271,7 @@ static void hung_task_info(struct task_struct *t, uns=
-igned long timeout,=0D
->  		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""=0D
->  			" disables this message.\n");=0D
->  		sched_show_task(t);=0D
-> -		debug_show_blocker(t, timeout);=0D
-> +		debug_show_blocker(t);=0D
->=0D
->  		if (!hung_task_warnings_budget && !hung_task_call_panic)=0D
->  			pr_info("hung_task: further per-task details suppressed until warning=
- budget is reset (see sysctl kernel.hung_task_warnings)\n");=0D
-> @@ -351,7 +348,7 @@ static void check_hung_uninterruptible_tasks(unsigned=
- long timeout)=0D
->  			 */=0D
->  			atomic_long_inc(&sysctl_hung_task_detect_count);=0D
->  			this_round_count++;=0D
-> -			hung_task_info(t, timeout, this_round_count);=0D
-> +			hung_task_info(t, this_round_count);=0D
->  		}=0D
->  	}=0D
->   unlock:=0D
+[-cc regressions list, this is not a regression]
+
+Hi Bjorn, Maciej, Ilpo,
+
+A follow-up with data I did not have in the original report.  In short:
+on the two affected ports LBMS is already set, with DLLLA and LT clear,
+when the kernel first reads them (pci=earlydump), and it has not been
+set again after the kernel cleared it.
+
+For reference: MSI MAG B850M MORTAR WIFI (MS-7E61), AMD Promontory 21
+switch, downstream ports [1022:43f5].  06:00.0 and 06:08.0 are empty
+and each takes the "broken device" branch of
+pcie_failed_link_retrain().
+
+The delay is still there on Fedora's 7.3.8-300.fc45, which includes
+ff8a969f7dc8 ("PCI: Skip Target Speed quirk on clamped ports with no
+link"), and as far as I can tell the function is the same in mainline,
+pci/next and next-20261208.  I have not booted an unmodified 7.4-rc
+yet.  A BIOS update (1.A68 -> 1.A6A) made no difference.  Each of the
+two ports costs about 1 s (0.999-1.000 s) in every boot I checked.
+
+1. pci=earlydump
+
+            LnkCap    LnkSta  LnkCtl2  SltSta
+  06:00.0   007ae844  5011    0004     0000   empty, 16GT/s x4, quirk runs
+  06:04.0   007ae813  1011    0004     0000   empty,  8GT/s x1, no quirk
+  06:08.0   007ae824  5011    0004     0000   empty, 16GT/s x2, quirk runs
+
+5011 is LBMS set, DLLLA and LT clear, 2.5GT/s x1; 1011 is the same with
+LBMS clear.  LnkCtl2 0004 is Target Link Speed 16GT/s.
+
+06:05.0-06:07.0 are the same as 06:04.0 apart from the port number.
+All six empty ports have Slot Implemented set and PDS clear.  The dump
+of 06:08.0 was taken after the quirk had already run on 06:00.0, but
+before any write to 06:08.0 itself.
+
+So in LnkSta, LnkCtl2 and SltSta the only difference between the
+affected and unaffected empty ports is LBMS, and it coincides with the
+ports being 16GT/s capable.  I do not know why.
+
+2. After boot
+
+The failed retrain clears LBMS (pcie_reset_lbms() in
+pcie_retrain_link()), and bwctrl clears it again when it binds.
+Several minutes into the boot LnkSta on 06:00.0 still reads 1011 and
+the bwctrl interrupt counts for both ports are 0.
+
+To me this looks like LBMS being set once before the kernel takes
+over, rather than by a link that keeps retraining.  I cannot tell
+whether firmware leaves it or the port sets it itself when it comes
+out of reset.
+
+Would it be acceptable for the quirk not to rely on LBMS alone when
+DLLLA is clear at enumeration, for example by clearing LBMS with
+pcie_reset_lbms() and going ahead only if it is set again shortly
+afterwards?  I cannot tell whether the ASM2824/PI7C9X2G304 case would
+still be caught that way.  The kernel-doc says the link keeps
+switching speeds there, but not how soon LBMS would be set again after
+being cleared.  Maciej, do you know?  The other option I can see is to
+skip ports that have Slot Implemented set and PDS clear, though I do
+not know how PDS behaves on the original setup.
+
+If either direction seems reasonable, I can write the patch and test
+it on this board.  The full dumps of all eleven ports are available if
+they are useful.
+
+Thanks,
+Tomasz
