@@ -1,123 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841534;
-	b=UdxX/fvt8hPPu/hvxhxlXzkOCFSKT8hn+XRyfuAbDrjyC8X5hZcnau08IQXwE+RNFXg9
-	 U2vizINAYQWllHDziClhE99qOHI6Cu7VFkQYXSzu35lEeQ+fVxr6IudRSNhTt6SsJqtj+
-	 j2naT4StFnbyT/WS9Z6rpZB138o+MrHtWt+LgdoR5sO7NdotT1FREZA+gbuhyBxRATfqZ
-	 SnQbemPEiYN7Sfohx/J5vTDlNyFwoyFNiH46JCWhlXdEhp+vc4SX7gcGvHBqDSdutPezZ
-	 VhbdR/EQMyg1+essVrjxd2oZ3eCy/JVI5E4o1Xy5zIerp87LxxepidZCJ6oyNCkXp1A==
+	t=1796841539;
+	b=Aa79S7dYszs3zO+Efmuu/Lt1tkq4nwhDiml7vFmN6Aqk0sXF/SCRaBrsD4IJNjNydPGQ
+	 LWNFaAvytLwDbPAQjldLN6LWa9GFmJuTjXnUkOSZCuezi2HatL1N0GJMQM5ogHcI59NMi
+	 5qUDvkUzTzUV1ssUQbldZ2gbaXjU/sRmUb1FS7hOnNw0S0aXsCnu4u0Q/cOBDL60Yat39
+	 KEX6CXBM/R+SAtmZ2feLkiVcEPAxBVx8jH7Dz4MmUtNXdTYGU7bTTMOkYxfwOtoDIlpfH
+	 ebUYnQv79UXrgbdUh+CBTH5Qyy95PKVx6QymhtfyviFULXc2BXOhRHFXsLyqvAQotvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841534;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=FW6dK7jISUfkakUW5OwIiGGz8lNMMIpexn+i4cGLJKA=;
-	b=OsRsd+m2tf3TsbQZgWXsBUT5pMQBext3PR+6RluSWkYtqZ5ApiWBiCMttnPhsaJuZM2E
-	 AgbdEM9Qtrt9krFYCA/LCVUjRa7JzqKU1+SwdTVCpKwC8+Bza8Miy/S56XR+Ik0FTWUM+
-	 dkpFADWU4J08+H+iwTEc/1+foqf0Ewyp1iqPQsOZXSgsjQZohEDw/xGh/ISA/okRSddQI
-	 TjZjBlPnMDHtgm4SpiTjeeS8tpYLbYDmvVTqR5VogG05ijmuDvMc9JnPNZDQQPW0pPRJi
-	 iRFqPelK1TVrLVo4IA3L5IcAeVyCFAXkzEWAyAXwytMxbwtO6A5h6Y8YpD+BE/no/RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841539;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=2EzEc23UqAH4qLNZhMbi+vDZ7wtUHPIC66uUaJreSL0=;
+	b=CXPKv8egG7UmFng3LkeQqtb1gGMzWWWxXBswGAVshg01DShYDn54zSZ+dJ4OgXw+ckbB
+	 NH2YPKiwM/Aw7lm45fdkkKqNf4WcHCANdQa9lNRi/ghvkOMzsLZCeyn6Fy025dwwzKoT9
+	 4jXM/bPI1incj89Qz5sCCAZa2YN8ttJw08QmcKBLppEENfbpJ+wWr0Hk0v3BRjlA8r/Y4
+	 GMjlvE2SanmJacQp+2T2DP00TOTvL7XY7VpXObbkkvoVmqMtxxEH3l2Otp6djw1icaB02
+	 t7MFRqVUiphL6f+3e/VZDLx3yYo7pwNtRSCGg0BlTV/S06MD+kcUKTUyyzQgpPJsxTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="WHt0e9/J";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IhI7fjBx;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A447B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A447B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RgDcM45a;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F8C7606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F8C7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WHt0e9/J;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IhI7fjBx
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9Fg16e3018445
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 18:38:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=FW6dK7jISUfkakUW5OwIiGGz
-	8lNMMIpexn+i4cGLJKA=; b=WHt0e9/JGe4WigZfvWmA9l2rtQwvFEnFh0yXlbzm
-	BDd9ISQ4R9lXEdOWQGqrYcO7aFOsiUNj24TylZtNRXRJ1z1YF/6y2qmreZv4lL6i
-	BirlMNKR3FDMv9sJW2BH99Etb1BNZFC7eJ0lcVp/teX+MwCr7xb8mWoGdG0UEShL
-	o2HJuahCmzZsMYXIbXJQx7d/pIURp2VNrDH+xaVJyuaZiRhIvB0UC2t1RBATmLq7
-	XI7VXkSNgVfJIlWunDNrrybDYe0YmbqhmPBbQqucmvF/1bV8lWsaSSzJGjpx6IMH
-	qK1A0DbnE4cQoIc4M9VNFEP+LybB2SrqlA17iVOSrW3CFA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amjyx5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:38:52 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38751f8cc15so1777423eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:38:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796841532; x=1797446332; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FW6dK7jISUfkakUW5OwIiGGz8lNMMIpexn+i4cGLJKA=;
-        b=IhI7fjBxVmW+kJxURUhMjqxihhNLpCqgbXr9dTN3H0ilCJe87y2TsYSZkrfFRcBuU6
-         zwwwZVwrzbCDKVCdFfKvihDPrHZM6TgspQkf5MufayZj8xuzw2s2k3EVQzvYNkT9oWfZ
-         br78nzmxrnq/ttaOllXWgCIfTXP6i9ghhoDweG4I6qv+GFc641U/3V7dUqO9dPGiTGNU
-         cMz4xFW8PRjeyLjprek2A1PZLua1PFybtxdcb3+FJNBWI3ip31sDpDXpri3H0kByDI/s
-         UbEZrA7JFIsCqEmpfk8dk885lieEugD1vItMWFax6QzSptadogleffIP/FgL1q2JCXl0
-         kwjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841532; x=1797446332;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FW6dK7jISUfkakUW5OwIiGGz8lNMMIpexn+i4cGLJKA=;
-        b=bpP7BP30SqoXuK3iutLhz1JAUTZLji+w8jsXPkp53hoUsTLmQ1wYDkmvnam49O+4FG
-         bKgweoGmzmtTHkU1LxO3wP58hhvKuSdYB5xmdKt+lPfttBJlTyhOPwO+HCeDgN0Wg+pe
-         JLXCfWM9MFJ7w9k3VuMqGuK/jt96R23iatBLQQpGTJKC3DlItF7lT85i515gr6o2t357
-         /o4dhB5ZYkXBKWrlDxueSOU0xg1xYMYdOO6hhG88H3m8exIhkcck8j609Py5PykRIxUY
-         R0KeEPKL7Fc7eXepcPA5e6Ejt6w3ehuwDK+4KznjCsMNottysQVe8FIa8HjjDnO9oxHS
-         FbkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtnm75r2PLrUhP4Nmi7pGKoMxMcQYYlLQEuclRFi27lA5TgEyONAwP2As+kX5HhmVmdCiuMS2o92Slqb8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtAEFzmhPB/Vinf/CnF0+cTH9zJnl7nyGYIKo1zgAoC/yywfQo
-	rYZTKjraTYkWyLNQlQAEXwp0c47J6MPxRIq3Ga9NDoDB51+lVrZ2UpM65yw3OaLGEFVpK5BYbzd
-	vpr9IqAGdp2idJwh4lLgP8MjOBd6rxG2P3+9IREL0ExGqgjr/2+J8oJc0xitoV9/vc0c=
-X-Gm-Gg: AZFdTZeJvhZwbDdUy9F/MvGHb/y/+1GpxdDNKSDY4sja9Qw4ONvM6x3UMMSJzs05PLL
-	hmTl22iu0+Lk9p+Fs0VJ+PHkhEje8qQnKT/iCNQ2xSTL3d8t/rwMYexfl4BGkhzDDthnWJt6ulM
-	JpejT+OtYHACSdGhL6PYVwQR9LcFY0K1rZ3zYGh9CoKB54tkKOIbUUATC+q8Dh2Qn1xY+76YNXe
-	5g5XHhBKPeEWoUo8q9dGCpsP78bxKS6sUIvR91cjBq3GGbJps5UOzWazng1HPzhTUusbtcsIiId
-	KP2sOVIH06rDPtFAbNQ1AQOrmhdelP1d3X/r7OZ/Wma/D/qC028ozVn87ZtMHCZYi9d2QgX9OJu
-	iV9rHBpzxki6Us6ejKBoONhf10a30jElq1pgtn152sIqHu/aadpOItzUkEgFk+pfVdBFQ2Gydvp
-	iR
-X-Received: by 2002:a05:693c:41cc:10b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-389bc4fc8cemr3222515eec.10.1796841531988;
-        Wed, 09 Dec 2026 10:38:51 -0800 (PST)
-X-Received: by 2002:a05:693c:41cc:10b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-389bc4fc8cemr3222483eec.10.1796841531296;
-        Wed, 09 Dec 2026 10:38:51 -0800 (PST)
-Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6ada5sm10787695eec.10.2026.12.09.10.38.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:38:50 -0800 (PST)
-Date: Thu, 10 Dec 2026 00:08:44 +0530
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-To: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-remoteproc@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 3/4] remoteproc: qcom: pas: Add coredump support for
- secondary processors
-Message-ID: <20261209183844.wvms2kngmtcaca64@hu-mojha-hyd.qualcomm.com>
-References: <20261126-oob-support-glymur-v4-0-ad4ec5dd4b0a@oss.qualcomm.com>
- <20261126-oob-support-glymur-v4-3-ad4ec5dd4b0a@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RgDcM45a
+Received: by linux.microsoft.com (Postfix, from userid 1127)
+	id 9E85A20B7166; Wed,  9 Dec 2026 10:38:55 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9E85A20B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796841535;
+	bh=2EzEc23UqAH4qLNZhMbi+vDZ7wtUHPIC66uUaJreSL0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=RgDcM45a0+XU+xoEg+dgX/gaHh9EdcxpyAruAIUeWPrpMWe3Kj2XMwhcGqoD0JwCW
+	 6TGBEMGVRuMxExUFnoZFHW/UH5/i2D/I7tiwt5jfKPBB+reQzsAOXjjaJQqTp5Ez7m
+	 qo9whOjciWW0wuzDO8dRHmZ1vqU+DhNKODha/gTw=
+From: Saurabh Sengar <ssengar@linux.microsoft.com>
+To: peterz@infradead.org,
+	jpoimboe@kernel.org,
+	jbaron@akamai.com,
+	aliceryhl@google.com,
+	rostedt@goodmis.org,
+	ardb@kernel.org,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	hpa@zytor.com,
+	linux-kernel@vger.kernel.org
+Cc: ssengar@microsoft.com, srivatsa@csail.mit.edu,
+	"mailto:jloeser"@linux.microsoft.com,
+	Saurabh Sengar <ssengar@linux.microsoft.com>
+Subject: [PATCH] static_call, x86: Batch static_call text_poke updates
+Date: Wed,  9 Dec 2026 10:38:47 -0800
+Message-ID: <20261209183846.1067377-2-ssengar@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,225 +70,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-oob-support-glymur-v4-3-ad4ec5dd4b0a@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: 6QujlJwTawD6OwQW67LJ4KrbP005cc0H
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MCBTYWx0ZWRfX7BnK7G9XdjSn
- KQ/XwBdC5MjfsPG5tUBlGe1H9SQ17lxNoztc29GvX/Y9G3EZHrOdo+Z6vF2kLDZyi4+YZiDJjur
- d2NYEF7Jp59kXSJKvEEUwwcM1WtI0b3o/WEbgfDxPX3MSK5BZzuqUnXp4K6W/+kOmXIDa4n4WX/
- uRBUIwc7Pcw9JddUP7C9vdF4fofZeJmKU5aSX8sCU/rsUK0/pfvzpzTsMlZs13xdHm7nAAfom+/
- VEU1CR5H5FNdbkvkZWYCb0/fCiAqjz+y7eF3YCZoptw72WrKbDD7Qepf1OSFN5wCc5HiWZ7gUTR
- dxaLg+4aUtWExLsXQenmGgsj2RLmQY4svuepgH834Y355Znz/eQw7OBWIEuUacTjeGxSU55C+Tx
- V9UY8kk8aiVL0bc4tMtJrjusOndOhE86AOd5f08v2QS4b+4hEaB9vJqzU4rLQFNjCCuPP7su4mO
- Zny50pVa7WIMX/gieIg==
-X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b19a03c cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=5Ls8hqKRO3h5Cs9CrFYA:9 a=CjuIK1q_8ugA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-GUID: 6QujlJwTawD6OwQW67LJ4KrbP005cc0H
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MCBTYWx0ZWRfXzP7DoTQ5Jtub
- lmgTXa+R9sKcjjOh8ZSD2Twi7uL9oMk+T7bBs5VB4oDmFe/A/ftW89snRvXpIpFSb7w5QsFSmH7
- BF7qEXhqGhpiP+wgzlP5H/ncqzHZDcc=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
- priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090070
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6816; h=from:subject; bh=oTa3bW8JLExhEGdLcCVc47/48/+F9c/vH9uMkCJ8aNk=; b=owGbwMvMwCEWLbPt5a+0zmWMp9WSGLIlF5hPfF5drX2kZ+Gsqbc/hqs4PG9g4jLN2POOtf9rCp9d 2k3JjlIWBjEOBlkxRZa+lVlnOmr/FwedmuUJM4eVCWQIAxenAExkby4jw53bFZ2elmvlHtaqtKlEqR utNlTcdSVkoUMA86aPBkZX6xkZTtZrVpyXfrnwyROFpsonVpL+WoKrKtX2PVM9ud+eecI6bgA=
+X-Developer-Key: i=ssengar@linux.microsoft.com; a=openpgp; fpr=3F2932AC0DF7420672238910E09B0C5566708427
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 12:43:56PM +0530, Anvesh Jain P wrote:
-> Add coredump support for PAS remoteproc instances with a secondary
-> processor by registering dump segments for both PAS firmware images and
-> temporarily mapping their carveouts during collection. This is for debug
-> dump collection and does not provide operational device recovery.
-> 
-> Signed-off-by: Anvesh Jain P <anvesh.p@oss.qualcomm.com>
-> ---
->  drivers/remoteproc/qcom_q6v5_pas.c | 81 +++++++++++++++++++++++++++++++++++---
->  1 file changed, 75 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-> index 1e51371e445f..1e55b00357c8 100644
-> --- a/drivers/remoteproc/qcom_q6v5_pas.c
-> +++ b/drivers/remoteproc/qcom_q6v5_pas.c
-> @@ -138,6 +138,7 @@ struct qcom_pas {
->  	phys_addr_t region_assign_phys[MAX_ASSIGN_COUNT];
->  
->  	void __iomem *mem_region;
-> +	void __iomem *secondary_mem_region;
->  
->  	size_t mem_size;
->  	size_t dtb_mem_size;
-> @@ -185,6 +186,11 @@ static void qcom_pas_segment_dump(struct rproc *rproc,
->  	memcpy_fromio(dest, pas->mem_region + total_offset, size);
->  }
->  
-> +static bool qcom_pas_has_secondary(const struct qcom_pas *pas)
-> +{
-> +	return pas->secondary_pas_id && pas->secondary_dtb_pas_id;
-> +}
-> +
->  static void qcom_pas_minidump(struct rproc *rproc)
->  {
->  	struct qcom_pas *pas = rproc->priv;
-> @@ -611,21 +617,44 @@ static int qcom_pas_stop(struct rproc *rproc)
->  static void *qcom_pas_da_to_va(struct rproc *rproc, u64 da, size_t len, bool *is_iomem)
->  {
->  	struct qcom_pas *pas = rproc->priv;
-> -	int offset;
-> +	phys_addr_t base;
-> +	void __iomem *region;
-> +
-> +	if (da >= pas->mem_reloc && len <= pas->mem_size &&
-> +	    da - pas->mem_reloc <= pas->mem_size - len) {
-> +		base = pas->mem_reloc;
-> +		region = pas->mem_region;
-> +	} else if (da >= pas->mem_phys && len <= pas->mem_size &&
-> +		   da - pas->mem_phys <= pas->mem_size - len) {
-> +		base = pas->mem_phys;
-> +		region = pas->mem_region;
-> +	} else if (da >= pas->secondary_mem_reloc &&
-> +		   len <= pas->secondary_mem_size &&
-> +		   da - pas->secondary_mem_reloc <= pas->secondary_mem_size - len) {
-> +		base = pas->secondary_mem_reloc;
-> +		region = pas->secondary_mem_region;
-> +	} else if (da >= pas->secondary_mem_phys &&
-> +		   len <= pas->secondary_mem_size &&
-> +		   da - pas->secondary_mem_phys <= pas->secondary_mem_size - len) {
-> +		base = pas->secondary_mem_phys;
-> +		region = pas->secondary_mem_region;
-> +	} else {
-> +		return NULL;
-> +	}
->  
-> -	offset = da - pas->mem_reloc;
-> -	if (offset < 0 || offset + len > pas->mem_size)
+__static_call_update() patches each inline call site for a key one at a
+time via arch_static_call_transform(). On x86, once the system is past
+SYSTEM_BOOTING, arch_static_call_transform() uses smp_text_poke_single(),
+which flushes a single-entry text_poke batch and broadcasts multiple
+do_sync_core() IPIs to all online CPUs per call site.
 
+Batch the inline call-site updates in __static_call_update() using
+begin/queue/end hooks modeled after jump_label, and sort call sites
+within the same key by address so they are queued in the ascending order
+expected by smp_text_poke_batch_add().
 
-I would have preferred the older way of checking via offset.
+On a 640-vCPU x86_64 VM, this cuts do_initcalls() time by 115 ms (1653 ms
+to 1538 ms), mostly in sha1_mod_init(), sha256_mod_init(), and
+sha512_mod_init().
 
-You may need a secondary_pas_id check before doing the range check
-for secondary memory range check.
+Signed-off-by: Saurabh Sengar <ssengar@linux.microsoft.com>
+---
+ arch/x86/include/asm/static_call.h |  2 ++
+ arch/x86/kernel/static_call.c      | 38 ++++++++++++++++++++++++++----
+ include/linux/static_call.h        | 15 ++++++++++++
+ kernel/static_call_inline.c        | 16 ++++++++++---
+ 4 files changed, 63 insertions(+), 8 deletions(-)
 
-
-
-> +	if (!region)
->  		return NULL;
->  
->  	if (is_iomem)
->  		*is_iomem = true;
->  
-> -	return (__force void *)pas->mem_region + offset;
-> +	return (__force void *)region + (da - base);
->  }
->  
->  static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *fw)
->  {
->  	struct qcom_pas *pas = rproc->priv;
-> +	const struct firmware *secondary_fw;
->  	struct resource_table *table = NULL;
->  	size_t output_rt_size;
->  	void *output_rt;
-> @@ -635,7 +664,25 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->  	ret = qcom_register_dump_segments(rproc, fw);
->  	if (ret) {
->  		dev_err(pas->dev, "Error in registering dump segments\n");
-> -		return ret;
-> +		goto cleanup_dump_segments;
-> +	}
-> +
-> +	if (pas->secondary_pas_id) {
-> +		ret = request_firmware(&secondary_fw,
-> +				       pas->secondary_firmware_name, pas->dev);
-> +		if (ret) {
-> +			dev_err(pas->dev, "failed to request secondary firmware: %d\n",
-> +				ret);
-> +			goto cleanup_dump_segments;
-> +		}
-> +
-> +		ret = qcom_register_dump_segments(rproc, secondary_fw);
-> +		release_firmware(secondary_fw);
-> +		if (ret) {
-> +			dev_err(pas->dev,
-> +				"failed to register secondary dump segments: %d\n", ret);
-> +			goto cleanup_dump_segments;
-> +		}
->  	}
->  
->  	if (!rproc->has_iommu)
-> @@ -667,7 +714,7 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->  	ret = IS_ERR(output_rt) ? PTR_ERR(output_rt) : 0;
->  	if (ret) {
->  		dev_err(pas->dev, "Error in getting resource table: %d\n", ret);
-> -		return ret;
-> +		goto cleanup_dump_segments;
->  	}
->  
->  	kfree(rproc->cached_table);
-> @@ -676,6 +723,11 @@ static int qcom_pas_parse_firmware(struct rproc *rproc, const struct firmware *f
->  	rproc->table_sz = output_rt_size;
->  
->  	return ret;
-> +
-> +cleanup_dump_segments:
-> +	/* rproc_fw_boot() skips resource cleanup when firmware parsing fails. */
-> +	rproc_coredump_cleanup(rproc);
-> +	return ret;
->  }
->  
->  static unsigned long qcom_pas_panic(struct rproc *rproc)
-> @@ -748,11 +800,27 @@ static void qcom_pas_coredump(struct rproc *rproc)
->  {
->  	struct qcom_pas *pas = rproc->priv;
->  
-> +	if (list_empty(&rproc->dump_segments))
-> +		return;
-> +
->  	pas->mem_region = qcom_pas_ctx_map(pas->pas_ctx);
->  	if (!pas->mem_region)
->  		return;
->  
-> +	if (qcom_pas_has_secondary(pas) && !pas->secondary_mem_region) {
-> +		pas->secondary_mem_region =
-> +			qcom_pas_ctx_map(pas->secondary_pas_ctx);
-
-nit: wrap this in previous line..
-
-> +		if (!pas->secondary_mem_region)
-> +			dev_err(pas->dev, "unable to map secondary memory for coredump\n");
-
-this is redundant.
-
-
-> +	}
-> +
->  	rproc_coredump(rproc);
-> +
-> +	if (pas->secondary_mem_region) {
-> +		iounmap(pas->secondary_mem_region);
-> +		pas->secondary_mem_region = NULL;
-> +	}
-> +
->  	iounmap(pas->mem_region);
->  	pas->mem_region = NULL;
->  }
-> @@ -1276,6 +1344,7 @@ static void qcom_pas_remove(struct platform_device *pdev)
->  		of_platform_device_destroy(&pas->bam_dmux->dev, NULL);
->  
->  	rproc_del(pas->rproc);
-> +	rproc_coredump_cleanup(pas->rproc);
->  
->  	if (pas->tmd_inst)
->  		qmi_tmd_exit(pas->tmd_inst);
-> 
-> -- 
-> 2.34.1
-> 
-
+diff --git a/arch/x86/include/asm/static_call.h b/arch/x86/include/asm/static_call.h
+index 4cd725a8fe91..f59ea315213d 100644
+--- a/arch/x86/include/asm/static_call.h
++++ b/arch/x86/include/asm/static_call.h
+@@ -31,6 +31,8 @@
+  * 3 byte signature identifying static call trampolines. Also see tramp_ud[]
+  * and __static_call_fixup().
+  */
++#define HAVE_STATIC_CALL_BATCH
++
+ #define __ARCH_DEFINE_STATIC_CALL_TRAMP(name, insns)			\
+ 	asm(".pushsection .static_call.text, \"ax\"		\n"	\
+ 	    ".align 4						\n"	\
+diff --git a/arch/x86/kernel/static_call.c b/arch/x86/kernel/static_call.c
+index bab9406e6d6a..3af8931e6f63 100644
+--- a/arch/x86/kernel/static_call.c
++++ b/arch/x86/kernel/static_call.c
+@@ -73,7 +73,7 @@ asm (".global __static_call_return\n\t"
+      ".size __static_call_return, . - __static_call_return \n\t");
+ 
+ static void __ref __static_call_transform(void *insn, enum insn_type type,
+-					  void *func, bool modinit)
++					  void *func, bool modinit, bool queue)
+ {
+ 	const void *emulate = NULL;
+ 	int size = CALL_INSN_SIZE;
+@@ -139,7 +139,10 @@ static void __ref __static_call_transform(void *insn, enum insn_type type,
+ 	if (system_state == SYSTEM_BOOTING || modinit)
+ 		return text_poke_early(insn, code, size);
+ 
+-	smp_text_poke_single(insn, code, size, emulate);
++	if (queue)
++		smp_text_poke_batch_add(insn, code, size, emulate);
++	else
++		smp_text_poke_single(insn, code, size, emulate);
+ }
+ 
+ static void __static_call_validate(u8 *insn, bool tail, bool tramp)
+@@ -196,18 +199,43 @@ void arch_static_call_transform(void *site, void *tramp, void *func, bool tail)
+ 
+ 	if (tramp && !site) {
+ 		__static_call_validate(tramp, true, true);
+-		__static_call_transform(tramp, __sc_insn(!func, true), func, false);
++		__static_call_transform(tramp, __sc_insn(!func, true), func,
++					false, false);
+ 	}
+ 
+ 	if (IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
+ 		__static_call_validate(site, tail, false);
+-		__static_call_transform(site, __sc_insn(!func, tail), func, false);
++		__static_call_transform(site, __sc_insn(!func, tail), func,
++					false, false);
+ 	}
+ 
+ 	mutex_unlock(&text_mutex);
+ }
+ EXPORT_SYMBOL_GPL(arch_static_call_transform);
+ 
++void arch_static_call_transform_begin(void)
++{
++	mutex_lock(&text_mutex);
++}
++
++void arch_static_call_transform_queue(void *site, void *tramp, void *func,
++				      bool tail)
++{
++	lockdep_assert_held(&text_mutex);
++
++	if (IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
++		__static_call_validate(site, tail, false);
++		__static_call_transform(site, __sc_insn(!func, tail), func,
++					false, true);
++	}
++}
++
++void arch_static_call_transform_end(void)
++{
++	smp_text_poke_batch_finish();
++	mutex_unlock(&text_mutex);
++}
++
+ noinstr void __static_call_update_early(void *tramp, void *func)
+ {
+ 	BUG_ON(system_state != SYSTEM_BOOTING);
+@@ -250,7 +278,7 @@ bool __static_call_fixup(void *tramp, u8 op, void *dest)
+ 
+ 	mutex_lock(&text_mutex);
+ 	if (op == RET_INSN_OPCODE || dest == &__x86_return_thunk)
+-		__static_call_transform(tramp, RET, NULL, true);
++		__static_call_transform(tramp, RET, NULL, true, false);
+ 	mutex_unlock(&text_mutex);
+ 
+ 	return true;
+diff --git a/include/linux/static_call.h b/include/linux/static_call.h
+index 78a77a4ae0ea..b7c0a97749cf 100644
+--- a/include/linux/static_call.h
++++ b/include/linux/static_call.h
+@@ -143,6 +143,21 @@
+  */
+ extern void arch_static_call_transform(void *site, void *tramp, void *func, bool tail);
+ 
++#ifdef HAVE_STATIC_CALL_BATCH
++void arch_static_call_transform_begin(void);
++void arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail);
++void arch_static_call_transform_end(void);
++#else
++static inline void arch_static_call_transform_begin(void) { }
++
++static inline void arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail)
++{
++	arch_static_call_transform(site, tramp, func, tail);
++}
++
++static inline void arch_static_call_transform_end(void) { }
++#endif
++
+ #define STATIC_CALL_TRAMP_ADDR(name) &STATIC_CALL_TRAMP(name)
+ 
+ #else
+diff --git a/kernel/static_call_inline.c b/kernel/static_call_inline.c
+index 2b6a0d99cdbe..72ec5f2e63a8 100644
+--- a/kernel/static_call_inline.c
++++ b/kernel/static_call_inline.c
+@@ -41,7 +41,7 @@ static void static_call_unlock(void)
+ 	mutex_unlock(&static_call_mutex);
+ }
+ 
+-static inline void *static_call_addr(struct static_call_site *site)
++static inline void *static_call_addr(const struct static_call_site *site)
+ {
+ 	return (void *)((long)site->addr + (long)&site->addr);
+ }
+@@ -86,6 +86,12 @@ static int static_call_site_cmp(const void *_a, const void *_b)
+ 	if (key_a > key_b)
+ 		return 1;
+ 
++	if (static_call_addr(a) < static_call_addr(b))
++		return -1;
++
++	if (static_call_addr(a) > static_call_addr(b))
++		return 1;
++
+ 	return 0;
+ }
+ 
+@@ -159,6 +165,8 @@ void __static_call_update(struct static_call_key *key, void *tramp, void *func)
+ 		.sites = static_call_key_sites(key),
+ 	};
+ 
++	arch_static_call_transform_begin();
++
+ 	for (site_mod = &first; site_mod; site_mod = site_mod->next) {
+ 		bool init = system_state < SYSTEM_RUNNING;
+ 		struct module *mod = site_mod->mod;
+@@ -206,11 +214,13 @@ void __static_call_update(struct static_call_key *key, void *tramp, void *func)
+ 				continue;
+ 			}
+ 
+-			arch_static_call_transform(site_addr, tramp, func,
+-						   static_call_is_tail(site));
++			arch_static_call_transform_queue(site_addr, tramp, func,
++							 static_call_is_tail(site));
+ 		}
+ 	}
+ 
++	arch_static_call_transform_end();
++
+ done:
+ 	static_call_unlock();
+ 	cpus_read_unlock();
 -- 
--Mukesh Ojha
+2.43.0
+
