@@ -1,100 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816018;
-	b=C+wtuO18zX8/2yqDbNOrzW4SsEhsg5ibPqv71qczTnPk1eCFk/dqkwVROTQi0H5th3Z/
-	 OrS2eNDq4U1yxmFyEw+vOJZV4vNGLPCeyrhHqtgoz36LDDLMT7RlvipAIEVbR2RzXKLff
-	 e5qp9ByPk8cBFyVH6Yh3TDWrK3j7D4kEug6tlyHoB6cDqkiwbTR9OJnL8i1GCXcXLAWf4
-	 GKwj8+aYaKye4haF4nlWBO4HDvHDx0r3deqwJjodiU2hoCNvugbC2rLICHfvx8wI+c6QA
-	 Ph4CMrC8aOuRPxRPqOPpb2SkOqg78Kcd8UZibdklK3VdG4VYT1jHS0PbdyRrl7y+Zjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816018;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hwgU/hc6y+DmhNOSxd2TrMaOwlhKN/sHojKtl1xTLEw=;
-	b=RRzZPPFVI1eIKZ0Hfm/Yo4NexzTDJu4g4Nsg3Ol8H8klHwt/69I+YeY2IT9UH+cVdcf5
-	 ZhxjsTx2+IwxVcykKqvpvwCzhsEVeMTRJOoWdrtfowaeFylpRi9zfQJNwoPW66e8lBl/9
-	 Zk2D9tJpkY8KGviDKtGn6JtYDiuUDIDF0PzbRKuscRwyEWjdPglP5Y7fahQeEMX99APyU
-	 dPvtPalJPgXLiI7VQos9DaCplKAFfjXu8z4sAdx8eemNRXvQ3k06xpAOUgag9dP3rIv0L
-	 MbW6R0ENL1efto6xTKEYgw3XskVVLkAmgca3LPCJivDuE5aJskZZO+AtGiLAJyo3SHg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linbit.com;
-	spf=pass smtp.mailfrom=linbit.com;
-	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=zT38dgVS;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796816058;
+	b=gtFkHGMXDIuDopZu6fdCafkVNJe2CJNvH13bklDFol+avg5Qq/NIlOoOCbKf2OkX3g0/
+	 fNH2cHTHNP0qsy6XK+s1Ec8nkdLQ4BfPOUWacZEvrHHvhnmIC2ceCcbIq/q+5BXItyrdi
+	 oARUfkARnyuAB1WiSczyLwBSraieJrjdPP5dETe2vlXtysndyBjPuHAKdYJQFBdHblCiH
+	 muXHYBdnvVunWguHeY51lCrLOzWEZ2u64ppOYt1a9h1O8ft3iOJe7wYaXuozj0JXPBefQ
+	 hC3lixMsgPXgqX9MNlV3aOywVJp2L+szMyTD9AAn74j1NRs1Jd0DM/N/aX+pXXHqr2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816058;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
+	b=s8aibgqUGvs3e9Ec5CGNch6cB9XjRFttGVEYtxhWNC9jJsJwuRV21XD55v06woTst3CI
+	 zV3OcWWHm+DGTAWaf2ktL1bYiet96T4w5xf72erIWSKXeMr1NHAmNo38QDUzN6P4JyFSS
+	 ++WZ0LYhQZFCkcfg/Mu8XRp4ociPnuWM+F+tvKZR2VrVLDACNEjQ15q4Q8bQBxdzIXh9a
+	 bUa9qnQ/34Swo+uZ2xKTUenVcJJw0mujOESPqrkQlE1kDL9dMzcHZNKiQflC5bgYkUwTu
+	 eYtsWlAx6PX0Z9A46R2yy1KQ2zd65K3VdXEVo4sE2MIZ68KfL97Qcc05l1upbuICMzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FTqdx4SG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8322F606A6A5
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8322F606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25E2606A32D;
+	Wed,  9 Dec 2026 11:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25E2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=zT38dgVS
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so597246f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:33:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linbit.com; s=google; t=1796816017; x=1797420817; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hwgU/hc6y+DmhNOSxd2TrMaOwlhKN/sHojKtl1xTLEw=;
-        b=zT38dgVS7KVj0LlTFIDjg0qJp1CT3CDZH8A3919/CQ+HIqFPuNUj4lfmpLO2yE8d+e
-         78XQxrED9hdbDDL0cxvItlE9KqKJOPRJGN6l3cfZrbOzUrEXM2nD/pzfzlWqx1lBmIJJ
-         3YQVpLCuBzQph/tNF+Mu5kP8ZK67jCiVK+aYsAek4R5JAigX8DspZZX2ByCLgIwOgXc9
-         h+e0XbOTDY7tdaTqSa74rjplCmAQB0P45exnjkn56rbUNch+2QH86MFLDpg4+8cm6KwK
-         aWJUjQGQE3tmSoJtOeZe7wIFpJdTBJrlmb2JT9bEgDotMieP5cTua/uyA8FNNTPwQAJ2
-         aJ+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816017; x=1797420817;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hwgU/hc6y+DmhNOSxd2TrMaOwlhKN/sHojKtl1xTLEw=;
-        b=Th/4mOMz7HXNHEj1LzxqNT+J9IsvtVLPdxGnXM+sh9TcS8aJDLLHafcWKU5ln3eVOc
-         DGzLp5zy+fDfWcjAmxHP+b9gklQGp/d4PHAIwIMOrFLot29EtC8kqx0qCR3ufEw6FjUJ
-         9Xv9qbw0VhHqPeq7aeWcl4y5LXL5jCIscOrQQyvikJ5iJc6FK+htM51UHNw+NRnJHOsY
-         bVBCM4zVdUh32yM2i5TGbcsfW5KPOOI0+4s8CFEd5lkdh1AifnzqMwrdDeKNxrbbpmRE
-         HxOh+Tiw9r8fk25coZr10VsFIvkMf4g0bBp+4qeWO1emhUx4oSxWGoaz6DYB8oCEgqSZ
-         dZaA==
-X-Forwarded-Encrypted: i=1; AL+hErHdPJ+tqWiFe56K4K/W1r0uN8xsAsinRuasAy2PvfY+zSc/ka704JZ9TtNGLac/H7oulOikwVrtKBoRlwo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqnKDJy+y1cFgLm2IkBmo3hHt5l4ucxX9vWBSjITvefe6+VDLi
-	62OoYb2kbTO2/LiOl8/+V1QltoDQKma7bU2Fd1EoKrjrUyzjXosEv/bsxkd3UmJARg4=
-X-Gm-Gg: AZFdTZfL648Zc7f0/JBCDV4VXmboIT7bz5/9CkNj1ZLuVFVxavd1tIjIU9Ii8WBtjkX
-	vFBJzJgkj3ITaoc3CMLYcWuv5TlUBhfhtcZlpj8TWgxfrfYCeRDEOGixm/CKqAnFqhwvwS8bGC1
-	0C3fdKpYTUg8lBHdWdQ/LheXEj+WdD758DQwlHvcE77VAHNHp1rMAWrIIufEP4+0yJn4lVzkzm3
-	cBRjcvV3tK2s7JbkkihfNMeRa/kmUgjpUnSDzGQiCZsuiOPIctLsyCKOnUIRhfk248alNZZBcuZ
-	9ozs2CmdZeb3LtLpLG2KA+KIOBdGx88Qq6aYdFCPPqu7N+1kWNNbNh3GMdo6/gowTWsyiyvj5G1
-	TBBz7B49ASjYI/8qTgK+JohhImVQV2s8iwB5hWyi+CLKRFzd7Z99XXDNsGUZDBfceMvGwEQyj0x
-	BL9L4BJ1XXFhF06+4M7SF/W+WtPwpBnG9NG+iGgkENNrbfBZ002MQxO2AdhqMJ4v7TaFTggWvhm
-	YtTpAQs0RxziAgq5U5GoRsF1CR6f6or/q1+r1gP5skofB4T/5hc/NgOAHBGpuxq230F44lB1e5B
-	CrJob20n10Fc/8zcGz6/e+3Q9FnNMzT+X0RYcwv1gUHb/vHXw29YThVrVVu/Ic3bI59riw4Omw=
-	=
-X-Received: by 2002:a05:6000:45c7:b0:4a4:d03b:ef34 with SMTP id ffacd0b85a97d-4e048798790mr2853289f8f.17.1796816016874;
-        Wed, 09 Dec 2026 03:33:36 -0800 (PST)
-Received: from linbit.com (h082218129081.host.wavenet.at. [82.218.129.81])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm6083450f8f.54.2026.12.09.03.33.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:33:36 -0800 (PST)
-From: =?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: drbd-dev@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
-	kernel test robot <lkp@intel.com>
-Subject: [PATCH 3/4] drbd: don't truncate the divisor in the c-fill-target 0 controller
-Date: Wed,  9 Dec 2026 12:33:30 +0100
-Message-ID: <20261209113331.1837009-4-christoph.boehmwalder@linbit.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
-References: <20261209113331.1837009-1-christoph.boehmwalder@linbit.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FTqdx4SG
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 88FBF201460;
+	Wed, 09 Dec 2026 12:34:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796816054;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
+	b=FTqdx4SGpmNxyEU2D6YnlwiH+4sYz+bQ06/wqmyQSUHsluKDMvkK0WRMr4zaK4UqHe0qZw
+	GaUUEot10pfClBT9BrzT/Kt9o7X8xvZAdPF96ltqRlIpF1SOhsFnoGwPtOTqiKM6+NDgYs
+	0kWXErax0q9JnXNPmaHJwTrQ24j/N8DWKNEvU4jpkvMaS7j01Rmvr4KI0NN12eZ6dWuUJf
+	Hvkbp97oV1+/V3jUYX+4mWelMf3MMHSzwqOdGU5PMGWAaGX7cjEaGk7P4gGpZY1JmV0deh
+	d37Tp39kh3zMq+AeJDW7VJLdtNjw5frOp8xO2VncPVdEsqbriM7tIDsiatrw8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796816054;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
+	b=HZX7zVpjk9JYenTP6XFttpZlRwa3zR1piBaGC84xJd3eDEKvUvFxS4f8eV/ZrvwYOc22T0
+	e+sWTXjKOz+UfI3LNM/jKI/TYVzAPQ6y/6KPldlnGSjImMq36PWlVKldA6HRiy/II/WmVg
+	n4514LpIVYTnZFoREqpo8QVmXVGryR9Z32It/QrUhj7lOezW/pzk1WXY6kgmRlqDm0hPBR
+	DprW3J6MpB7GC66m25SkjWdQIck5boEM1PrRYM7cdWRCFlO/tvTqR4odN878UIi3dCL1SO
+	U6YSS6lXU36xes8Pi7mgAXFwflcBseNkXTQfSQq2WiauBhP1zedb5VSKtDWnww==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796816054; a=rsa-sha256;
+	cv=none;
+	b=X80jtzpw6MKnQSMd5kIbD4tKjp+VcvMYMpIu+xqzuxvqxbEYvaXrtp+Cczk72nKEG9ovJr
+	R+bRzTEOHAD1sw1xbzJnrRxIhpJd/Iyy2CUy2WMcgB+9/NGJgY3kc4eKM05+BI7Z6isFpH
+	ktErWjuj6YYGwxk+Np6z7Dtm/HWDqzWTp7nrxkDn3XD6xsXUFqT+NZC2VYHUkyJHHDabdn
+	bPNr4HtYoNrfTBat4nPtHkB4SISV8FMQE3pyC9wMgnZdbj6mJe7hjOkra0TdbGwshoPHwW
+	OfPqE1/g70a43kCmloLuJgLdGt91RsSzdLBpE7FFxC5rDzYQX99V0QJ4RC7giA==
+Date: Wed, 9 Dec 2026 12:34:14 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Zelong Dong <Zelong.Dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Message-ID: <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-3-zelong.dong@amlogic.com>
+ <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
+ <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+ <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
+ <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,38 +96,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="gkfritk3zjevvtij"
+Content-Disposition: inline
+In-Reply-To: <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
 
-do_div() takes a 32-bit divisor. duration_ns is capped at
-10 * RS_MAKE_REQS_INTV_NS (1s), so duration_ns * 10 reaches 1e10 and
-is truncated once a controller cycle lasts longer than ~430ms. The
-controller then computes a wrong fill target.
 
-Fix this by using div64_u64().
+--gkfritk3zjevvtij
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+MIME-Version: 1.0
 
-Fixes: 7ed52b81a220 ("drbd: rework sender for DRBD 9 multi-peer")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261209114023.KgaWKG5L-lkp@intel.com/
-Signed-off-by: Christoph Böhmwalder <christoph.boehmwalder@linbit.com>
----
- drivers/block/drbd/drbd_sender.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+On 09.12.2026 11:07:45, Zelong Dong wrote:
+> =E5=9C=A8 2026/12/9 18:42, Marc Kleine-Budde =E5=86=99=E9=81=93:
+> > On 09.12.2026 10:37:24, Zelong Dong wrote:
+> >>>> +static void flexcan_top_level_init(struct flexcan_priv *priv)
+> >>>> +{
+> >>>> +	u32 reg;
+> >>>> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
+> >>>> +
+> >>>> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
+> >>>> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
+> >>>> +	priv->write(reg, &top_regs->ts);
+> >>>> +
+> >>>> +	reg =3D priv->read(&top_regs->ctrl);
+> >>>> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
+> >>>> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
+> >>>> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
+> >>>                                                                 ^
+> >>> Please define a constant for the "2"
+> >> sorry, this is a bit misleading, it should mean a count for glitch,
+> >> which is a pulse width which will be filtered.
+> >> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
+> > That makes sense. How did you come up with the value 2 here?
+>  =C2=A0count =3D <3n * filter_clk_period>
+>
+> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, count =
+=3D
+> 2*3*12.5ns =3D 75ns.
+>
+> value 2 is a typical value.
 
-diff --git a/drivers/block/drbd/drbd_sender.c b/drivers/block/drbd/drbd_sender.c
-index 4c1f53e116e7..23d8a9c05040 100644
---- a/drivers/block/drbd/drbd_sender.c
-+++ b/drivers/block/drbd/drbd_sender.c
-@@ -946,7 +946,8 @@ static int drbd_rs_controller(struct drbd_peer_device *peer_device, u64 sect_in,
- 		} else {
- 			u64 tmp = sect_in * pdc->c_delay_target * NSEC_PER_SEC;
- 
--			do_div(tmp, (duration_ns * 10));
-+			/* duration_ns * 10 can exceed 32 bits: no do_div() */
-+			tmp = div64_u64(tmp, duration_ns * 10);
- 			want = tmp;
- 		}
- 	}
--- 
-2.56.0
+So the value depends on the filter clock rate?
 
+At 8mbit/s a 75ns glitch filter would be half the bit time, right?
+Should it on the bit rate, too?
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--gkfritk3zjevvtij
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxk8swAKCRDMOmT6rpmt
+0qdMAP9bYNZ1ngVrUtOAWtwtbHNooLwk8CUa3znTAH2AXUM3zgD/Xc7Xzlo9k9sy
+1LFTAKLbYO6O16CeacRfwUe12WtyjQk=
+=8SIX
+-----END PGP SIGNATURE-----
+
+--gkfritk3zjevvtij--
