@@ -1,114 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780584;
-	b=xV9moC1DNw44TBX5ZS08rJk5vcbPnC8KwXY7WcSpZOpaROOefOrhjeriOA0WV4LVeayG
-	 pKoZUS+b9AWY2ysAZZLwQlFYQK0OJsJKuzxkbYPTFf+Us3AuyKImjm5ebakvFLQIQHKXN
-	 fZzO08wXkhAEPoJyXelHybwZWx5Y0mByjY0zFNIZxlrh2ICftEsrIAUlyHUf6WSnFK7I+
-	 05FLmhz880cy6sQ7qXPRt3X2VJRvoIV0fKQaXAOO+AipLxzQaPy4GIZWPzahq+YfP1uBf
-	 h9LN/K6Abbu0AAug23/LA7Pjxcze0lrQYMmAoYRvM76qpYnRQRE0xgF/Kze52oewgKg==
+	t=1796780748;
+	b=Tk8JDJzIwra4ymhHpK8MnQIJQSDXaxZH1vBXadKZn30ajEII+wU3wXQXkO2km5GnkE81
+	 XLLa6E1OeUcbZDU95tYHqWh+jetRsbKHMZ67dMhOHEV0+Uypg5HXLd3u7ZAIMPpIPCX7h
+	 DF3JhuoG76+sB9UoH2uw5YkI6MzWFPovEYrcyPg6uM1gFvjqMuao/3/1sIyRPxSlmgso/
+	 vfYaOsezQZD5tFX8hWTp+aV2zxDMEV0QCbLawjsQDwx86gvDuGmQq5gWLenTXpJHJTNd+
+	 uE5DrjC3bPnuzjg0++1r6iRIHnHwFJZ70NhGaAzVeetP0Nm7uB4fTe90cjk70+UDPAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780584;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
-	b=ULcL8jedhaOiEUs2yBpy4v2c58+SOpVXXXzpq/Cx6o14SMeEFg++YI810zmnuElavp99
-	 p6H0r6CDz+DDBS6nbkzgd0KXd0sMVCNm1GW9wl1PLJDETKkgwdu5a1NU42180WxXu9U0C
-	 gZzoQ/+JxCkGuSGtPy6KGn/UAaU8Qr2o0E9XlFeHm+U6hlMdjkbCfNUGN+VQI8v4iUk+h
-	 MX+ruLUsQ/ZvPjj2KqPXR2Wj5i0C3rvs8YRxmNC0ydsydVwe5jT7KmvSxDLM+26GfXjj1
-	 h4Mk0kDiTngHZn++07EYWXPg5YOjNkFp7hvXjv+svGmj+N0wPRxI61n5Hqi31QqgZRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=P9WlMbDeMYyqM1VW8EmA+Kqb1OssxwuZ1i5ImcNvzCs=;
+	b=VY/Knbb1qZ3Z0gR4MmreThTrFhAe57oc/wr2XXbSKij/W6paNZiC4Ba40zLBUfl5mW8f
+	 fo0eAkB/ZagH1Vt/R7RDmA/YJ2kqlCaTZ4+fgjrLIV1jBgEaVliAsz4KO7RVWpVpRw1HQ
+	 ncl5IbI6/doBXFPu+PGGX23DbalXVIGDyVvS6NapkjCbSUCMLh/JMZW27/I6y4KruJJ0x
+	 bOfagHIQk/plD6ZKeo972M6mftyR7n1FfSyFm8Cprt6TqLF3VHf4XoaQ+CNU1jaVB8Hmn
+	 D362UcDmorwVL9rjyBrGYvdvgE7jTDlHndKE7fRVvM4Lv9eOtnvPZZs80KxiXyI+o1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=corHY4fZ;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3D164606A31D;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CB3606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 01:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CgFRZ+TN
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0ECBD1F0092B;
-	Wed,  9 Dec 2026 01:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796780583;
-	bh=aQKQfSsHlV90Z7WanqDHlPzqZfm5ZDyP2JrI8Lf6xcQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CgFRZ+TN3hDJC7tiuPPzD7lb3tym/DWgZpe8EKqN03S2eWblpcG+ujOVOD1IUSCgr
-	 FYhWrU8lQOWJs7cbJ9ZA8eUNziC28QOxuf61tpnVDIQSvdDGv1hiTPxNb9FT7uukIX
-	 /qdjUy8uPAviTai76vpNtPL4SmiOo+Rd/6KkKIzkutG5kaVwdFCFlQodxFVgoWQatJ
-	 4TdC5wRdU/fpFQeKuFSs+1vUhUVtPhTMEXRBH57ALu8UrznGOYkorIsrvJcsYtU27F
-	 D+mAEgbK7hx7TXpFuK+cd7mcbh0EK0DUVzZBrKAB3JuLKfqIMuEMSSxH0LC42JPMWW
-	 94Hf7tTVkcz6A==
-Date: Wed, 9 Dec 2026 03:43:00 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: fsdevel@vger.kernel.org
-Cc: bpf@vger.kernel.org, containers@lists.linux.dev,
-	linux-api@vger.kernel.org, linux-arch@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-mm@kvack.org,
-	linux-security-module@vger.kernel.org,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Hildenbrand <david@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	Giuseppe Scrivano <giuseppe@scrivano.org>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Hugh Dickins <hughd@google.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Ingo Molnar <mingo@redhat.com>, James Morris <jmorris@namei.org>,
-	Jan Kara <jack@suse.cz>, Jason Gunthorpe <jgg@nvidia.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
-	John Johansen <john.johansen@canonical.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Juri Lelli <juri.lelli@redhat.com>, Kees Cook <kees@kernel.org>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	KP Singh <kpsingh@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Lennart Poettering <lennart@poettering.net>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Matt Bobrowski <matt@bobrowski.net>, Mel Gorman <mgorman@suse.de>,
-	Michal Hocko <mhocko@suse.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Mike Rapoport <rppt@kernel.org>, Neal Gompa <neal@gompa.dev>,
-	Oleg Nesterov <oleg@redhat.com>, Paul Moore <paul@paul-moore.com>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Serge Hallyn <sergeh@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Zygmunt Krynicki <zygmunt.krynicki@canonical.com>
-Subject: Re: [RFC PATCH v12 00/30] runfd: Staged PID 1 execution
-Message-ID: <axiyJGxQSObSNuj7@kernel.org>
-References: <20261208144501.1176622-1-jarkko@kernel.org>
- <axirN3FwHMSZ1AYN@kernel.org>
- <axit_jH7TaDSkzkE@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=corHY4fZ
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a3c08d6928so625745c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 17:45:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796780747; x=1797385547; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P9WlMbDeMYyqM1VW8EmA+Kqb1OssxwuZ1i5ImcNvzCs=;
+        b=corHY4fZYGItmwkHMbfEberjqQTVId46ZEsaOJv+bq/e7G4H52PSoVHcfuctk9/lJo
+         CoVN34+8j/Mg4OJpE2e/UlIfpomjXN9nYwcj3t1XCNcsTr4HNgjPimT1BdIBaeimmSh7
+         yuBuDscswyggXfOewSnyzNzkvF62kZdijjBr3FmJeZffD4dye3sCtQgXWaIEFyrn8CS1
+         UNZ33GyhgZQzO25lKPYkxPVsHUGv/7tWLjLlI2u5tbONhpHeXLaVhjgZmbji1+IaW6HW
+         O9J1aR2MeBFjUlIUJ4+wDb499kIda872Xe2cmJqMHYXFq42Rh/dd2AEIItPxf4DpoObw
+         oZLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796780747; x=1797385547;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=P9WlMbDeMYyqM1VW8EmA+Kqb1OssxwuZ1i5ImcNvzCs=;
+        b=JXy2UNRXoZktOAQV3bgxul7junzjEQMsrFU4iZWu/m1hgmqruvVwgrEMqUvJVhOZoi
+         cbHPkpyxzOI9W3GT84vUsM+mviBd7gyhNcEq97/LXx4Z//g521vLT+7yPM9K1kuILemz
+         A3FyE9ZNRU0TjQARXWpstjIaGAKdTXZ+7xD99i00Y/2eyjhtDzAHGr9J6iBJHHvbaGD8
+         RAI73sXdcsTu0OycxvDTjL/KXM9y0gzhrZ6CGUihyyLs/ZNcJ96em++Mzw3WTNejd1y2
+         +lxi/LDjzxYbMgYXhlX+HS4WEU3e+tobhzj57fks/FHOVIyKF1td8gjNpLMZjQj2pAUk
+         +mxw==
+X-Forwarded-Encrypted: i=1; AL+hErFdShGYfq5R6VHw6KFgVQ4c6oJeTvZdTAs5ofdZeN47DbxRJgzQf8dG3MHjMnz2uE7ZSz8DbhBU8ck9OMo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8RdKUWotZ+Bema6HJH9YD/yvV+tCywb73V9T2nYP0U0Ne+6Vur
+	OjQku03ogPIXOy9PIO846WyGNXeAiGd+7SiwX3kMIROTnVVYNyIDbgxx
+X-Gm-Gg: AZFdTZd6X9hSkMy+t0W3KP1W9wqeDIEGxj1P66fee3l6VPCZeAtKvg5QbVXl8HtU3E/
+	c1bTValXOHHP7PAjTC1gEsWzMheUS2479rnh42QEyrh8tgUCP7jzdqLgOwVV6FoT7pH/hMdeeoz
+	aW1z3pUBatMTOlmyDFnMRxQospgVV0D5f2/FX0AEXoffACwJ7Ag6nI2ppwQvOoGnQzHdrnpeBri
+	7nNleAoeGVrT9XN5frZlP0Lea0kSkxLNUbdNe1AEYbjmfjptrKm2qi/cXBGI3RrTOX0jbksn0ra
+	UolJRPwkTlG3S+mIG1WdImKo5wDvJlxTcXv952SXzJQeHPC2lSRNdvpmvpDCcdy14+HysgGOSot
+	6NzgbhbiCrL+77qEm30KmOGFMK831l0eiqxIyPTtsZNNQmoylcwT9Iboe3OCVpUeE2vz4q2emzF
+	AUHWlQETHX+IiMqA0tkcMZOhK28dzx5ra1ku009BPhMf8l8hqtAyQ3w20lwo0HvVaaoU313fj1F
+	ccxEyldqG9AXPpepKSisgVMs183zjXCjAjOfbq7CsMHaFyDZ9SrWyNLIvwiJiMO5IAvoQodUKgj
+	ZQuHBT1Oi3DgWRCP/0lu22Q=
+X-Received: by 2002:a05:701a:cc88:10b0:1b5:22fb:848d with SMTP id a92af1059eb24-1b5fe82b7abmr814074c88.16.1796780746786;
+        Tue, 08 Dec 2026 17:45:46 -0800 (PST)
+Received: from unix.. ([181.229.23.179])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe689c7esm3338429c88.10.2026.12.08.17.45.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 17:45:46 -0800 (PST)
+From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
+To: linux-usb@vger.kernel.org
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Huang Wei <huangwei@kylinos.cn>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 0/1] usb: typec: ucsi: acpi: fix use-after-free on remove
+Date: Tue,  8 Dec 2026 22:45:41 -0300
+Message-ID: <20261209014542.1358377-1-ivanrwcm25@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,70 +99,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axit_jH7TaDSkzkE@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 03:25:22AM +0200, Jarkko Sakkinen wrote:
-> On Wed, Dec 09, 2026 at 03:13:31AM +0200, Jarkko Sakkinen wrote:
-> > On Tue, Dec 08, 2026 at 04:44:30PM +0200, Jarkko Sakkinen wrote:
-> > > This is an outcome of my own analysis, which I'm quite happy about after
-> > > all this, as I could understand the role of Cells finaly, and harmonize
-> > > the architecture accordingly. My personal take is that the sum is better
-> > > than its parts.
-> > > 
-> > > This is a pretty good ending for this season. I think, despite the mayhem,
-> > > it was good that I took this to the end up to this point. I would never
-> > > have been able to understand Cells as well as I do now, and get is
-> > > value, if I had not gone through the rabbit hole. I'll just leave it
-> > > there.
-> > > 
-> > > Hope this provides some insight, regardless of standing point on this
-> > > matter. The definition of Cells can be freely corrected as I just wrote
-> > > down my informal understanding of it.
-> > > 
-> > > Thank you.
-> > 
-> > I can promise to provide 8 month window for as critical issues as this.
-> > This was the max wait-window.
-> > 
-> > To have longer windows I would have to stop thinking or reading about
-> > anything. For me this was more like a frustrating itch than anything
-> > else.
-> > 
-> > I would assume that it is very common sense to think kernel having two
-> > tracks for process containment:
-> > 
-> > 1. A faster track to provide tools that are considered but do not
-> >    require anything massive for kernel that it already dos not have.
-> > 2. A slower track focused on making the management of containers better
-> >    and more secure. The faster track should aim not to cause any
-> >    bottelenecks over here.
-> > 
-> > Just with vim, patching Chromium sandbox took me 15 minutes, and last
-> > time I've looked Chromium's source code was 2011. Trace derived
-> > sequence diagrams for anything I put this on hard to not get in
-> > balance. They look boringly same.
-> > 
-> > This tells me that give it to bot and they can mass patch like hell.
-> 
-> Try it with an agent harness. If you do use my tree over patch set for
-> up to date version, which is just bug fixes because uAPI is good.
+ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
+handler is gone, so a late notify uses freed memory. Removing the
+handler first does not work: ucsi_unregister() waits for command
+completions that only the handler signals.
 
-Cells is neither enforced to use this. My Cells example was to
-only so what is imaginable rather than what I think it should
-be.
+quiescing is the gate, and it has to live in the ACPI driver.
+ucsi_unregister() waits in cancel_delayed_work_sync() for ucsi_init(),
+and ucsi_init() assigns ucsi->ntfy before that wait returns. Clearing
+UCSI_ENABLE_NTFY_CONNECTOR_CHANGE does not stick. The core never
+writes quiescing, so a late notify still sees it.
 
-There are two possible futures here:
+remove() sets the flag under notify_lock, drops the lock, then calls
+ucsi_unregister(). The handler stays installed: command completions
+still run, and the connector number is stripped so
+ucsi_connector_change() is not reached. The handler is removed after
+unregister, which flushes kacpi_notify_wq, and the instance is
+destroyed last. The lock only publishes the store to a handler that
+has already entered. It cannot be held across ucsi_unregister(),
+because that wait is completed by the handler.
 
-A. Cells would use runs.
-B. Calls would not use runs.
+Changes in v4:
+  - Gate on quiescing. ucsi_init() restores ucsi->ntfy (v3).
+  - Do not write ucsi->ntfy from the ACPI driver.
 
-In the future B, it would be quite likely that Cells ought to be
-for more data center centric use cases and fbrun() at the other
-end. Nothing wrong in that.
+v3: https://lore.kernel.org/linux-usb/20261208233109.1134380-1-ivanrwcm25@gmail.com/
+v2: https://lore.kernel.org/linux-usb/20260903232121.271776-1-ivanrwcm25@gmail.com/
 
-Cells is not designed for what fbrun() is good at, and that goes
-in the both ways.
+Iván Ezequiel Rodriguez (1):
+  usb: typec: ucsi: acpi: fix use-after-free on remove
 
-Br, Jarkko
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+-- 
+2.43.0
