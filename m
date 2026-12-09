@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796792964;
-	b=djr5CHKsdwc9U0vuXk1Nq0OEEy8fxSurnhZYUf6EpVm0YnMIwSD3/tcqiSWpifoXUJWS
-	 C8JjYjQFVf9WguzVNBNWShJ0YLQCal8GRZ6UiiuuciZGVGylv6xHBF+rGvjA4nkU6h7Ft
-	 NWOPCDSFP5IvnbtHmo2e6zMBCpuUs/TJE/zG2UQPM9weVDM0AA0al0GjP1Phjfi5tIlvH
-	 w6HPVizYQfBpf0eQqYllgUlUZJwH/gdIagJ7IKjsorRmBDCAoQ7tmt9LyImtzsS99WXi3
-	 a8c3TSUdmCYVYt8jWUAOMV7XI8t3KS3d1Nr2NONMoU3NdbFOwanN45fHOMfDJcBykuw==
+	t=1796793006;
+	b=pywb+nW4MZuQq7/NXmKXv/bDmzFY6cXCdNyoVGRXECg9/MDDITdLOKdWnJsy3yC2LCxu
+	 OT2IRfTnWmkC66nF71b1htfmXw/SdXncg2vWA0qZtQps8l/XeUdodf7Byq5xaaRnpW8yJ
+	 ZyESYDuIqXR7P2FqA+AFaNC2ceKf8btzGqqpvTzVSnGtiCTsYN6qsLAWHBLEGQEgZkyna
+	 gMP4k8z48QRy4arHbbS7Udwwcl6i6Zd/DwUjEkD+ycib8rMXzz3eJEKF2pHamRuooxHAu
+	 fxtqMKstX23PROSc9moUBi2f4n9JKp5XJPwb9wOks4gYns9as4vgucy7kEfuf8ll/aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796792964;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ph9L9V3/wACRmk2ZVlPR7/zQreimslsKvKFxgUFejQc=;
-	b=bKm6JT0bgQze21vygipspiwZKgarY87NMae6abGG2rX5BYdb85ScsSv7FmSghhVBVVC0
-	 sZCUCwwj9ygvfUnI7g2EncV5vhIULH9Je/pjP5iN/+5o3E2/MGeusEynDxIXTvHaz63t7
-	 WIYOD133iC6ESnINLwpM/+8fVE+iTfEOpCsYvAg8JBzMGaKSa3EABGJSQH1GQEnAzJxlM
-	 CJ438ZmnY8oU8txTO34ltAl0J6uJhzOxXwmH8ruGWGPTkP8SIWo4A9IfzbB3v0Uca8gNl
-	 fW9MnLsqieJYKIjFrDtaEs35b82acne9ESWOlk6eHzHsQyP3tmwQwysZI/ojWfzvjAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793006;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
+	b=UERzEx1vUNW+DRVi/CAjOQoeJGDxRwqaDt28rIO0aGAnir6TC4RyJKe9N8InyEXObHm/
+	 7mR+/t2fnKXDEhtzZozJ+S0A3dLVHDOq7dlLBHRUKLZ1UVVowsQkDF63lAuO2X2GsQEMF
+	 jYoXAqIQ1omFSAngbUpbc+HuY77G3eVLnTM76cvcDeN3oI3qW3tNlkDD2qNY5jdcnvgk/
+	 XBYBJ8Xu609qbRP/py6WTcldA9yvBk9U1MaY8e9czH9Fw9p9bH903uDj7XkeOGd+kZ8Ik
+	 +g39k3BtshS/qMnBwV1Kqog7cYcWy+MXkspJi+Pspdp3VwRsBbGAlAgYJ+2CaWh9Kww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3e8wfXd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A10F3606A687;
-	Wed,  9 Dec 2026 05:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277EA606A320;
+	Wed,  9 Dec 2026 05:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3e8wfXd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78861F0092B;
-	Wed,  9 Dec 2026 05:09:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E9F1F00936;
+	Wed,  9 Dec 2026 05:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796792964;
-	bh=Ph9L9V3/wACRmk2ZVlPR7/zQreimslsKvKFxgUFejQc=;
-	h=From:To:Cc:Subject:Date;
-	b=O3e8wfXdvxG/VgJ2yqmkw1qTf1zYhsh9mxSgSMVIOnDIKue4JmHd5cv1IchQLAsT8
-	 rDyiZcBvpq/4pr4/EIETwWotPmgNgmo7xOTeSCdES/9Eo9sjgxoOGTtN4sDU/XebYo
-	 kB35ats266MT/y8M4XbPHZYjoziG8doX8c47DYzGsO5VEpFY2bRFvMOs0O6whM7+mu
-	 uU2zPu/gilHRWx3XwZC2FFcbdUWSnpxFvWaNIBRvRs4SuB9v5+kwzFjBibNNuy6aa2
-	 uGwVsFdG577F1+vuhn14siaTRvi10QDSXN/LCWhhsWbMEc0dXGGaxBoRkTfBMwIiNq
-	 C9ufcfz1FIG+Q==
-From: Yixun Lan <dlan@kernel.org>
-To: soc@kernel.org
-Cc: Yixun Lan <dlan@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] RISC-V SpacemiT Devicetrees for v7.5
-Date: Wed,  9 Dec 2026 05:09:16 +0000
-Message-ID: <20261209050003-KYC7716605@kernel.org>
-X-Mailer: git-send-email 2.56.0
+	s=k20260515; t=1796793006;
+	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Rw7iRbifKRpvCDppw4LFDs/FOQoYv/eyEiwdWGNYhwMygQoNsz5LgZ5xHjJOlKloa
+	 obP8fN6mq7MdEZGDXs++aGa84X4yOv36lgnFzYJZdM2SHbQ2s2Yk7grgejaRt8lOVS
+	 SNRqhr4weprkGj1gBijlBytyVMykQ77dGdI/cJBGxoccQSb/R7fWcsxPm/uzZD30Vz
+	 Q1/sjt/8nOxFbhpA2blIJgQiUAC9/XKFuabyxBAE4SD7eV2Ea22qJAutXNfRKZSxYE
+	 grIlUJlP9vNeUGuwINsc2byyCTIVdign3AGqTQGkAAsj4zjPnOZNoAYpcUQgd7MHEg
+	 U7DedUOAsOaIw==
+Date: Tue, 8 Dec 2026 21:10:04 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
+	roberto.sassu@huawei.com, dhowells@redhat.com,
+	bauerman@linux.ibm.com, stable@vger.kernel.org,
+	linux-crypto@vger.kernel.org
+Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
+ pkcs7_get_digest()
+Message-ID: <20261209051004.GF2380@sol>
+References: <20261127025912.1383750-1-bmeneg@redhat.com>
+ <20261127025912.1383750-3-bmeneg@redhat.com>
+ <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,106 +62,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
 
-Hi SoC Maintainers,
+On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
+> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
+> 
+> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
+> > When generating an appended module signature with authenticated attributes,
+> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the file
+> > content digest in sig->m and then check it against the messageDigest
+> > attribute, later on it overwrites sig->m with a copy of the whole
+> > attributes set, setting sig->m_size to its length and returning it to the
+> > caller.
+> > 
+> > As consequence, a caller like IMA always fails on its binary blacklist
+> > check because it's, possibly, comparing a file digest (blacklisted digest)
+> > against the authenticated attributes data (computed and stored at sig->m).
+> > On such case, return the messageDigest attribute instead.
+> > 
+> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestion it wants itself")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+> 
+> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
+> signature covers a structure containing the hash algorithm and the file data
+> hash, and IMA includes that hash in the measurement list.  Here the signature
+> covers the authenticated attributes, and messageDigest, with sig->hash_algo, is
+> the file data hash.  It belongs in the d-modsig template field, not only in the
+> blacklist check.  More on that in 5/8.
+> 
+> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also, sign-
+> file only generates authenticated attributes for ML-DSA with OpenSSL < 4, but
+> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wording
+> change would avoid confusion.
+> 
+> This leaves pure ML-DSA, without authenticated attributes.  The signature is
+> over the file data itself, so the PKCS#7 message contains no file data hash, and
+> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has no
+> digest to return, which IMA needs for both the blacklist check and the d-modsig
+> template field.
+> 
+> > ---
+> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
+> >  1 file changed, 11 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
+> > index 356570b6d6aa..db3f6d080ccf 100644
+> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
+> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
+> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, const u8 **buf, u32 *len,
+> >  	ret = pkcs7_digest(pkcs7, sinfo);
+> >  	if (ret)
+> >  		return ret;
+> > -	if (!sinfo->sig->m_free) {
+> > +
+> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
+> > +	 * the data directly.
+> > +	 */
+> 
+> This comment is confusing.  When there are authenticated attributes, sig->m no
+> longer holds the file data hash, but the signed attributes. The file data hash
+> is the messageDigest attribute, which is why it's returned directly.
+> 
+> Please update the comment.
+> 
+> > +	if (sinfo->authattrs) {
+> > +		*buf = sinfo->msgdigest;
+> > +		*len = sinfo->msgdigest_len;
+> > +	} else if (sinfo->sig->m_free) {
+> > +		*buf = sinfo->sig->m;
+> > +		*len = sinfo->sig->m_size;
+> > +	} else {
+> >  		pr_notice_once("%s: No digest available\n", __func__);
+> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
+> >  				 * intermediate digest. */
+> 
+> Eric, David: could you explain what this TODO is intended to address?
+> 
+> >  	}
+> >  
+> > -	*buf = sinfo->sig->m;
+> > -	*len = sinfo->sig->m_size;
+> > -
+> >  	i = match_string(hash_algo_name, HASH_ALGO__LAST,
+> >  			 sinfo->sig->hash_algo);
+> >  	if (i >= 0)
+> 
 
-   Please pull SpacemiT's DeviceTree changes for v7.5
+I've been telling people not to implement or use PKCS#7, which is an
+unnecessary layer of complexity on top of the actual signature
+verification.  Then it gets done anyway, it causes problems, and the
+questions/issues go to me.  So it's a little frustrating.  Most of the
+problems this patchset is fighting are self-inflicted by PKCS#7.
 
-Yixun Lan
+Anyway, it looks like the (previously undocumented) function
+pkcs7_get_digest() is intended to return a digest of the signed content
+using the digest algorithm the signer used.  Only IMA uses it.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+But that concept is ill-formed for modern algorithms like pure ML-DSA
+whose interface simply takes an arbitrary-length message directly.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+So, that is presumably what that TODO was trying to say and what the
+-EINVAL was for.  I don't know why it was phrased as a TODO.
 
-are available in the Git repository at:
+Can we take a step back and consider why IMA even wants to get these
+digests in the first place?
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/spacemit/linux.git/ spacemit-dt-for-7.5-1
+The first use case seems to be the blacklist check.  That's broken: the
+algorithm used needs to match the one that the blacklist uses (e.g.
+SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
 
-for you to fetch changes up to 88a521f887abdac4c7a1ec447f69b9da41647bf5:
+So for the blacklist, IMA should just hash the stripped data itself
+using the algorithm the blacklist uses, rather than relying on whatever
+algorithm the signer chose (or none at all for pure ML-DSA).
 
-  riscv: dts: spacemit: sort nodes on BPI-F3 (2026-12-07 02:58:14 +0000)
+The only other use case seems to be putting a d-modsig entry in the
+measurement list so a remote verifier can validate modsig without having
+the file.
 
-----------------------------------------------------------------
-RISC-V SpacemiT DT changes for 7.5
+With pure ML-DSA (without authattrs), that fundamentally isn't possible
+from a content hash, since ML-DSA signs the raw message directly via mu
+= SHAKE256(tr || M'), where tr depends on the signer's public key (which
+the kernel might not have at measurement time).
 
-For K3 SoC
-- Limit default memory size
-- Enable more devices for fml13v05
-- Drop SD vmmc-supply
-- Use MAC from EEPROM
-- Add CoM260 TQ & BS01DCMA RV2768
+If remote verification of ML-DSA appended signatures from the
+measurement list is needed, the signature has to cover a small structure
+containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
 
-For K1 SoC
-- Add bootph-pre-ram tags
-- Assign PCIe DMA window
-- Correct EEPROM page size
-- Correct regulator for BPI-F3
+Otherwise, you should just decide which hash algorithm you want in the
+measurement list and compute it directly in IMA (or leave the d-modsig
+entry empty for pure ML-DSA rather than inventing "mldsa65:").
 
-----------------------------------------------------------------
-Chukun Pan (2):
-      riscv: dts: spacemit: correct regulator for BPI-F3
-      riscv: dts: spacemit: sort nodes on BPI-F3
+Also, even for legacy hash-based signers where d-modsig needs to match
+the signer's hash algorithm, IMA should just retrieve the hash algorithm
+(if any) from PKCS#7 and compute the hash itself, instead of assuming a
+hash can be extracted as a side effect of signature verification.
 
-E Shattow (2):
-      riscv: dts: spacemit: k3: use com260 8gb memory configuration
-      riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
+Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
 
-Hung-Chun Tseng (2):
-      riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
-      riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
+- Eric
 
-Sandie Cao (7):
-      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add P1 PMIC regulator tree
-      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add USB controller and USB phy support
-      riscv: dts: spacemit: k3-deepcomputing-fml13v05: Enable SD card support
-      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add 115200n8 to stdout-path
-      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add rfkill node for WLAN
-      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add rfkill node for Bluetooth
-      riscv: dts: spacemit: k3-deepcomputing-fml13v05: add WLAN power regulator
-
-Troy Mitchell (7):
-      riscv: dts: spacemit: k3-com260-ifx: Drop wrong SD card vmmc-supply
-      riscv: dts: spacemit: k3-com260: Move SD card to the module
-      riscv: dts: spacemit: k3-com260: Set Ethernet MAC from EEPROM
-      dt-bindings: riscv: spacemit: Add K3 CoM260 TQ
-      riscv: dts: spacemit: Add K3 CoM260 TQ support
-      dt-bindings: riscv: spacemit: Add K3 BS01DCMA RV2768
-      riscv: dts: spacemit: Add K3 BS01DCMA RV2768 support
-
-Vlad Banea (1):
-      riscv: dts: spacemit: k1: Assign PCIe port its own DMA window
-
-Yixun Lan (4):
-      riscv: dts: spacemit: k3: Rename PMIC node
-      riscv: dts: spacemit: k3: Use Pin Macro
-      riscv: dts: spacemit: k3: Add alias for MicroSD Card
-      riscv: dts: spacemit: k3: Set CD pin bias
-
-Zixian Zeng (4):
-      riscv: dts: spacemit: k1-bananapi-f3: fix EEPROM page size
-      riscv: dts: spacemit: k1-bananapi-cm6: fix core board EEPROM page size
-      riscv: dts: spacemit: k1-orangepi-r2s: fix EEPROM page size
-      riscv: dts: spacemit: k1-orangepi-rv2: fix EEPROM page size
-
- .../devicetree/bindings/riscv/spacemit.yaml        |   6 +
- arch/riscv/boot/dts/spacemit/Makefile              |   2 +
- arch/riscv/boot/dts/spacemit/k1-bananapi-cm6.dtsi  |   7 +-
- arch/riscv/boot/dts/spacemit/k1-bananapi-f3.dts    | 123 +++++-----
- arch/riscv/boot/dts/spacemit/k1-milkv-jupiter.dts  |   6 +
- arch/riscv/boot/dts/spacemit/k1-musepi-pro.dts     |   6 +
- arch/riscv/boot/dts/spacemit/k1-orangepi-r2s.dts   |   7 +-
- arch/riscv/boot/dts/spacemit/k1-orangepi-rv2.dts   |   8 +-
- arch/riscv/boot/dts/spacemit/k1.dtsi               |  41 +++-
- .../riscv/boot/dts/spacemit/k3-bs01dcma-rv2768.dts |  19 ++
- arch/riscv/boot/dts/spacemit/k3-bs01dcma.dtsi      | 264 +++++++++++++++++++++
- arch/riscv/boot/dts/spacemit/k3-com260-ifx.dts     |  19 +-
- arch/riscv/boot/dts/spacemit/k3-com260-tq.dts      |  44 ++++
- arch/riscv/boot/dts/spacemit/k3-com260.dtsi        |  25 +-
- .../dts/spacemit/k3-deepcomputing-fml13v05.dts     | 242 ++++++++++++++++++-
- arch/riscv/boot/dts/spacemit/k3-pico-itx.dts       |  10 +-
- 16 files changed, 733 insertions(+), 96 deletions(-)
- create mode 100644 arch/riscv/boot/dts/spacemit/k3-bs01dcma-rv2768.dts
- create mode 100644 arch/riscv/boot/dts/spacemit/k3-bs01dcma.dtsi
- create mode 100644 arch/riscv/boot/dts/spacemit/k3-com260-tq.dts
