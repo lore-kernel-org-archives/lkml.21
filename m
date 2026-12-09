@@ -1,123 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796843899;
-	b=B/uVT3MV1V+vphYEqWKiQ89xQdqasBTTDPV9CgRb8r/XLWR5W/AuzChlVlWEmtFXf9MS
-	 4bF0IKo3T7DE19oawM2pJ9Aq+JHuTduW3yTyChWcJv2aH6QZB5ud/kzCIb90xNG5F6n+c
-	 K/6rYugOdixnlKV7qV4t7+jzIFq9kOsYh6JqLUjcJI34aFpKkBD+s6iZykACSXPgyEYgz
-	 yhCnKEjESM0kiBJ7xUbvWkKEkKvWB2o7AuSMpL3K1osAX2tXTBV3Nl62G/3BnclwALsxv
-	 UZ9SbIE4Sux4KHbtXz5qn5a18ajxJHpBu8f+5Afb+9Qb8r76lrLgxGJHS+4NnMTIiVA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843899;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=N4MxvOLEboWewsGVOy7p1/8hz+Ks4NH5C1lXo09Uehk=;
-	b=zS6DDvhTlIiYbItSM0ySBkrVBFxC9c+cn48hBB9IC/WAy6pSrDW0gWwYs9ec59/XLFSw
-	 4F4FqhUuQrUoPi9UtVRnsyR/pezt1t0YFJ2EnHciytHqZO0BY5dZFLcDfWSoMkICMMOka
-	 gq9xMM3CA7JmuC5u75bgLvEuV6ZvlrQ5oOd0hzwEVsKkBRD55aArCRsA17UFW/OPpVCNz
-	 C26fnjD9Bh01Lzc1wHxBjEb2j8vwWT4O94BrO0bS4s7kEwws35bVz9warRNbC8if+/BJ1
-	 R2kNMguFB1f7j1Vv56R4hNRyhttVIbdLHYikPJRTzgnEAcgMEm9uAF9MfzeUpevttAg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=O+EAoseV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.4
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010004.outbound.protection.outlook.com [40.93.198.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796843900;
+	b=XbamRLkrfvcVcd93N3a4/gAkQlZIA+n+rgPmIVSXveV5BZ5xhUwI1hDbyQsk4SGiOZLm
+	 FAXnve8iRJRjNBs2YU+umCj37fsKJHpy9RmtS3I5wfCqMwJvHYrXIPD42nIhyZtpGP2KY
+	 SxjVHYkYYLkajJxrCEZzYt/NSSvYnoE17Ag2SphA7WEUd+6tGh02q8JRhEOOAFDdVpqSE
+	 NkFuRnP+EuRTSeuer6f/hfmdAsNqtJGonNPlqRjmGJ3UyYutw0L5x1QJCMxEdzgtJcDJc
+	 MfydwOgJg2gtiT/+DyjC7gsl9XplgSzzXICUMOtUMSEXjfPfajpoySGSJCj+FGzQhGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843900;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BfV7DyeZyermbnUGEPXkjWD+REA8CvvBSlupXH4Lc4o=;
+	b=0feCCkWT29+WJYXfWky0kK38r23vMBm50PEzsEJ4zFC3zcV/IjpLr6v1Ma4Inb8VDCMl
+	 /IqVdG9sj3Xz/XDIxC6WSrn1CiskuZhgLyTnc224z/0U66hR+fTSJin4K7w8jvZ98JgNc
+	 OH6VfAt0Jni7dz/J/0+qN9i0OQDINSErrYTkJaYf8Id8k9bAOVHDgDu+/Rf9E6oo3CxRp
+	 F2dgGuBTRGKhtlS6cqCSJov4KdJPPZyjOTjIMVLZysNTHOpYa4Ni5xZcIoqkmnPE34zlK
+	 C88NaUC0PDgVTurjnjyFn874jdgRVdpnySAqwVFK7JZ0iIG3R9FWnp5q5bygmPLL5dA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cellusys.com;
+	spf=pass smtp.mailfrom=cellusys.com;
+	dkim=pass header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=HiUyvUEZ;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73FC606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:18:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A73FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383D0606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:18:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 383D0606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cellusys.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cellusys.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=O+EAoseV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bzkToHaBiDvJnINDqIoqCFJyXjyuy7/FUvNdMcUIlK+hrOr/4lpP6ylCsDziOYFKujDUdLspcFwUTt0Yy/zCsAnWmkzydFsKMwGe2oxxGOITw5drxkII9+W6ZkBeLI50xZ3rzp8/8RgH044uC21rKuv3/LTe8/m9XRXwnsYiOzX6QXDreBTIXkUAUdGlPZErkFqsZj+IPs7voFCSxgCkT12MtPcRBM0as2Ugc+Biyl+RRqrffxkUzZz7zsduk2T263aV7JIERZjpAxW7lgOSaA25iWdwHm/b9uuLgQGbN3oesiz8HfklXELoOHn4rqXJDEQQf7lOlKvLHIWFB264wA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=N4MxvOLEboWewsGVOy7p1/8hz+Ks4NH5C1lXo09Uehk=;
- b=iw1ec5OxYu+6lmAIbRiBp5pWx4AHHN2bApCv5vTohZR6Bs6FzVXadTxc+j6k4i3bD2z8LbT47Gfe1wTBCxZQRmiGKH6iZSFKOv810446xd0FOQlq0CKpP+b9dfFJ+4IJdatKn2Dcj3+VTl8uqGhWcVa/XMAQfd85W2bAElPl4WySbZ6XKAcOyyUeqEEv/njHTzSAGTLZ6rU+QqLiixypvEp0nXED2O/YQSqAWNTDipCk6apoFwKlsX40DxBM0RA9NivbEmpd0MG7UkkjVRJKE+wowx2qY5jd1VfY00/2Z2Z/6BRm8xJhQ/y8DXC9OegaUpHYvvvrieAWspRJPGfYsA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=lists.linux.dev smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=N4MxvOLEboWewsGVOy7p1/8hz+Ks4NH5C1lXo09Uehk=;
- b=O+EAoseVqgv24zRiUvCx6BJFqk2KyT0SAIDx+WkHiikJZbzjBnYHiKlhB8ltzEd4/rQNFyjnIziUbKmnX5uviutMYTeQ03SXHYIg6iVP97qbsup0K4fIOYtU1Nq9ih285AvWQhxcyZFQb64CR3sEgMIAZ75YZRGKop9zl5zW8M5xPcFzaLPwTlr2aBVoM6qgyFXPwqoygPyIN0CBKSz3R8vZafesN/BVQMuqILDK5kqM0cn9tLzIJd81wQSGByScDFkjYff2585qjJfrxQxz9kz6ITm9awsD66D6IiNOHmjsy3SmfFj590NtCmu7ixmqy3+biVv7L+Ph6eOtSkihmA==
-Received: from SJ0PR03CA0274.namprd03.prod.outlook.com (2603:10b6:a03:39e::9)
- by DS6PR12MB600903.namprd12.prod.outlook.com (2603:10b6:8:4d2::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 19:18:12 +0000
-Received: from SJ1PEPF000026C6.namprd04.prod.outlook.com
- (2603:10b6:a03:39e:cafe::67) by SJ0PR03CA0274.outlook.office365.com
- (2603:10b6:a03:39e::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 19:18:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- SJ1PEPF000026C6.mail.protection.outlook.com (10.167.244.103) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:18:11 +0000
-Received: from rnnvmail205.nvidia.com (10.129.68.10) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 11:17:43 -0800
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by rnnvmail205.nvidia.com
- (10.129.68.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 11:17:42 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 11:17:41 -0800
-Date: Wed, 9 Dec 2026 11:17:38 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-CC: "Tian, Kevin" <kevin.tian@intel.com>, "joro@8bytes.org" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, "Catalin
- Marinas" <catalin.marinas@arm.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, "rafael@kernel.org" <rafael@kernel.org>,
-	"Danilo Krummrich" <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "aneesh.kumar@kernel.org"
-	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
- Shrivastava" <praan@google.com>, Mostafa Saleh <smostafa@google.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
-	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
-	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm
- VSMMU (Part-1)
-Message-ID: <axmpUpcg4rJB+oKJ@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261209140113.GO139675@nvidia.com>
+	dkim=pass (2048-bit key) header.d=cellusys.com header.i=@cellusys.com header.a=rsa-sha256 header.s=google header.b=HiUyvUEZ
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4b467581b98so8889955e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:18:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cellusys.com; s=google; t=1796843898; x=1797448698; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BfV7DyeZyermbnUGEPXkjWD+REA8CvvBSlupXH4Lc4o=;
+        b=HiUyvUEZX74ob6gGv7EeY3vNXdbFKLMeDPxaaGI/gh7obHcXy0T6fs4NeBeGzhQ3UC
+         ZwvSDuwQO4ZLvfaVYl85Zl/+QqkfeGxTR1eyU9nR3fHQvcl4H0gEstg0NT0h7QzmIkKt
+         +UuPQIi+Qgee2pN28AZYLs+2X2lXveu5OMcVJ362UPu1jnkOjK+hrYiBr8IQ4a8j67bH
+         ++9cvn7smPGquBU4AlvG1KriB2fjV20A7WbhFMeuVVriMPXTxTqx/ekaQnbzr8ihTbhC
+         eWrbSDQzrrritDkGpxm1kZ13abqA2aOw5RziuRr19U9P9lcAn9P2vDIySIstg+mzXVu0
+         +hdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843898; x=1797448698;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BfV7DyeZyermbnUGEPXkjWD+REA8CvvBSlupXH4Lc4o=;
+        b=klLzEFZ/P/EX4eD+M48KBVwh0IfpAjazI/o6H6ldLqxXeMIkcu0CgvTRTBEBDBJBKz
+         VEAWTOoBftD6BuLqyKVbzbUys2EVxaMbSF46phgIQMX1jzGGtzHEcjcwfTsrt/PLuDv8
+         2/X3Ogeqm8813G2VPHTZmxZI+xQMoLoXDZoEGHo+HhaWzyfiPHbvENgRdnm9+Nji9rQG
+         KbLLHU2l6xHTx+acbF5OyQU474FrjmfmoI5KuoBQc6R2CYsY9mX8w2Ajdc4OAgU3fvf8
+         qlyhxledPdj6LWcM3hCUWoJOqhpjrBAYszCu1uRINq0dDv6/y1TbG3ax/rHc8Rt30uEs
+         pjjA==
+X-Forwarded-Encrypted: i=1; AL+hErHjsD0JCb+ISzj7XJWr6OPDjRBGn/4IjyD6fWcyonLcuXa3Ci5QKyNoV9+TE2rEofdsc/be5bM6pv5+pJM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8tc8hYEtOk4NOp8P7aaydYiK2V8YDgFyz5jOS2c/EVo53OqI2m
+	zt+R1J7NIDW34FVLZlRrVE4RM/1HCKxpNRVyAva8ufGq5tqGVeq2+9jc+96oX23gtHo=
+X-Gm-Gg: AZFdTZfg8T2mvsBeSCM9wpzlLtR92kAyJ+Wrky1V3RnaQUWgA/Tne8w1I8qbZkMk825
+	5cx4JTLk3kCIx4O+ACdwVl8hX27y+Eg+cmrbsRYELl9DAjNXIejBzXAJ8T1z+GH3kwVJolbOhnx
+	yiMQsD0ZOHPliRrvi1lDrK8siqDe7oLRdYHoGBY1/Zd6IIY3Zk82pPdfFb9jXx1KYVehTIjL8b0
+	BUtck0Ue7IiPGHUEX8Rl6cjFib+5AnMX5/+e4d28uGz9uAHNaUoyEka8E6KhA2KIwFo16ikSQzZ
+	thGhaL7ymSjjJr+QuFV5OGeaRWj0gytEJvGQS0y/25UQMD2FI0bDS+ZztMsp2qIBKs1YiVaDB9K
+	zdOk344m6nmkth7DLmUgLJ/rKeefvpltokFdfbuhjc8tTgGxRlk8Fgxek4O7rezZFe97HbyI59e
+	0xJR6whJviP54jRnDOWes0Xwt8AW+PKIjMg9n8Rcmud2do8doW39wC39238PksTarSyiYsUzBpZ
+	KTPDsmh/PfkahhPIqjuZmFJruE7Dl5ESuRjuHe3dbyV3lG0zr2AQddVt4lJNiIiyCOzbvx6kz9P
+	FVk/knfEvYZH0Q79i++hDHDxnfGNluOstdcXcJWTusIWmJY5frXBcsT96ncDhW4B0AvT2f/vXaa
+	SbIX3Qu8Rr1Tb3jJOvr8=
+X-Received: by 2002:a05:600c:c167:b0:4bb:781f:6067 with SMTP id 5b1f17b1804b1-4bc0ecc5588mr66699855e9.1.1796843897694;
+        Wed, 09 Dec 2026 11:18:17 -0800 (PST)
+Received: from dscRocky-build.localdomain (ip-83-147-170-154.wfd.metro.digiweb.ie. [83.147.170.154])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc19ff5277sm7679415e9.15.2026.12.09.11.18.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:18:17 -0800 (PST)
+From: Warren Briggs <wbriggs@cellusys.com>
+To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: linux-sctp@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Warren Briggs <wbriggs@cellusys.com>
+Subject: [PATCH net v5 2/2] sctp: drop a pending stream reconf request on peer restart
+Date: Wed,  9 Dec 2026 14:17:07 -0500
+Message-ID: <20261209191707.3301-3-wbriggs@cellusys.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261209191707.3301-1-wbriggs@cellusys.com>
+References: <20261209191707.3301-1-wbriggs@cellusys.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,90 +107,264 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261209140113.GO139675@nvidia.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000026C6:EE_|DS6PR12MB600903:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2dcead7b-04c6-455c-397e-08df56292a8e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|376014|7416014|1800799024|36860700016|11063799006|4143699003|6133799003|261021121427099003|261021135927099003|18002099003|20052099010|22082099003|56012099006|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	rN0XEO5svhnK2gqFi7qYRKX0KSfp1chId/mqjRbZkPwUh8PjAtwYwP3iI3Y6gISV6vPPmuL2GmWK023Spj0VSdmY8bFs2oT8R6qbwP4/ffGMkdn4aKUinN3EgociYrIOn5LNhoHNvCxtEnmBeZophEaiQ2obWbfaxaZBr4wLLf9pW3EcPcu+lgS9RlntrLw95zhseZSnpcp2uvA1aXVcit0nPTpSOwh/m7aFOiBeT2597Vdc+/OS3YyaMoDKn8EJgXPnpS3CghCB2UjdEs3NYAHTCUZ4WaWkdiIsr1nLMX5VChNFkmV33LlTJSGcXySEvVv2wEZUCFf/k3zBMIy/bX6ljM6/gCI4NVlqcjhQ/vWipmXYnCd8rnGl+E0nhp0ykzbRI6PA8aituDDxVgysTpSexnZCiV9Gntep/VFHwRJbH1NXFbTYK6cfTCwJ5KT0uXVJ4Pfx3vzjkg3sIzzp4CEFXO5GtYy7VhEGrjM7g8N2h7qnKv9GSZ6HuNJawALOVH1VA53XmlpAa0/9Z+dgmKMl6wSBU9N9drQW6a/MtAnoPd6I1DQawwJLqwqWEGGmXjaVfYMTL1kpM2TMNqMLBQVYFUeUUDhdgzF+JOm9JTqqRgPGSWPZP6v1kDR0Q3E38JfqSkhnWURWOrzEx/46CmI3NmlFXq0DlfSv2c0p2rCZUUVpzQyxRzDVT/PIbwJkRK6Kx60N+rGVeWTHTebJPQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(7416014)(1800799024)(36860700016)(11063799006)(4143699003)(6133799003)(261021121427099003)(261021135927099003)(18002099003)(20052099010)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	ZhG+jNZJE/I6DP5DSfjfQvo2VF5n6hQAJrbNo1vHCXYYUvyMy8se5BnDCdJE9l6UNgAuusA6unqrBFp3LpozyjsuZ8X7aeSHb8MsLgru6wG99RjdCv5qyBNMW+CX9J7BffdWJ1uYOS4wCopLIkiWOBXyTNRcaMgG2OuStipI3Qc0viTLC37Y5yNUVacUHAspXJbqjQ4SRiNhw7uLdaMTUk+4uIq5MH2jghPu6xx5kb9c3e1Lju5NynlmnPVkeLmFKD6WC73yyNEUg5Nna+V6JaVXJZtKwT4ovGIg12tNqCq/ghaX2xoPb5s5U999ugZNsBVISKuVZ2sCNzjeHWnPqZezRyT3HGNZKQE+cA6c7QsYxLKRT2L8YRY4OX15XoBtKpUgcobFwhBsh/DcycqLigEIDrUJI4U4FY6qQa/wdH3AoOS+kQnFEOtzJmmgfoXa
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:18:11.7223
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2dcead7b-04c6-455c-397e-08df56292a8e
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000026C6.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB600903
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 10:01:13AM -0400, Jason Gunthorpe wrote:
-> On Wed, Dec 09, 2026 at 05:47:39AM +0000, Tian, Kevin wrote:
-[...]
-> Provide a way to probe a vIOMMU, understand what its T=x translation
-> is, and then handle cases where the DMA API is not using that same
-> translation space.
+When the peer restarts, sctp_sf_do_dupcook_a() merges the new
+association into the existing one through sctp_sf_do_assoc_update()
+and sctp_assoc_update(). If one of our stream reconfiguration
+requests is still waiting for its answer at that point,
+asoc->strreset_chunk is kept and its reconf timer keeps running, but
+the restarted peer has no record of the request. When the timer
+fires the request is retransmitted with its old request sequence
+number. Unless it was the first request on the association, that is
+not the number the restarted peer expects, so the peer answers it
+with "Error - Bad Sequence Number" and sctp_process_strreset_resp()
+then increments strreset_outseq. With strreset_outseq taken from the
+new association by the previous patch, our sequence number is then
+one ahead of what the peer expects, so every later stream reset,
+association reset or add-streams request on the association fails
+the same way.
 
-I took the entire writing. Thanks!
+The same established branch of sctp_assoc_update() is also reached
+from sctp_sf_do_dupcook_b() on an established association. There
+too the peer's verification tag has changed, so the peer has no
+record of the request either.
 
-> [Nicolin it would be nice to generalize the code along these lines and
-> make it so a VIOMMU that is T=0 works correctly if the DMA API is in
-> T=1. This series only handles the reverse..]
+On a peer restart ASCONF is not affected: sctp_sf_do_dupcook_a()
+queues commands that stop the T4 timer and tear down the ASCONF
+queue (SCTP_CMD_PURGE_ASCONF_QUEUE), and they run right after the
+update.
 
-I somehow recall that we didn't plan to support a non-confidential
-vIOMMU in a realm VM. But it seems that we changed the direction?
+Drop the pending request in the established branch of
+sctp_assoc_update(), where strreset_outseq is taken from the new
+association. Undo what sending it did, as the failure path of
+sctp_process_strreset_resp() does: shrink outcnt back for an
+add-outgoing-streams request, and reopen the outgoing streams for an
+outgoing SSN reset or an association reset. Stop the reconf timer,
+release the chunk, clear strreset_outstanding, and report each
+pending request to the user with the event a failed answer raises:
+SCTP_STREAM_RESET_EVENT, SCTP_ASSOC_RESET_EVENT or
+SCTP_STREAM_CHANGE_EVENT with the FAILED flag set.
 
-Anyway. I think this would be a part-2 work. I'll add to the cover
-letter in the "Future work" session:
+The request may never have been transmitted, for example while
+src_out_of_asoc_ok holds back every control chunk other than ASCONF,
+and then strreset_chunk->transport is still NULL. Since
+commit 2db9bfa3e27b ("sctp: fix NULL deref on untransmitted RECONF
+completion"), sctp_chunk_lookup_strreset_param() refuses such a
+chunk, as its answer paths need, so split the parameter walk out of
+it into __sctp_chunk_lookup_strreset_param() and use that for the
+purge.
 
-Part 2 will also generalize the bypass, so that a T=0 vIOMMU is bypassed
-when the DMA API of a device is in T=1.
+This relies on the previous patch, which takes strreset_outseq from
+the new association in the same branch. Without it the next request
+still goes out with the old sequence number.
 
-> > > While T=0, the device remains outside the Realm trust boundary. Its DMA is
-> > > translated by the host or hypervisor:
-> > 
-> > DMA is always translated by pIOMMU. Just about which page table to use...
-> 
-> Logically there are two pIOMMUs. Like Intel has two scalable context
-> tables, and the secure/host is selected by the T bit. For all intents
-> and purposes that is behaving like two physical IOMMUs
-> 
-> > > 
-> > >     [device: T=0] ===> [hypervisor] ===> [memory]
-> > 
-> > so a DMA doesn't go to hypervisor
-> 
-> It does, it goes to the hypervisor controlled 'scalable context entry'
+Fixes: 7f9d68ac944e ("sctp: implement sender-side procedures for SSN Reset Request Parameter")
+Signed-off-by: Warren Briggs <wbriggs@cellusys.com>
+---
+New in v5, see the cover letter.
 
-I changed it to:
+ include/net/sctp/structs.h |   1 +
+ net/sctp/associola.c       |   1 +
+ net/sctp/stream.c          | 150 +++++++++++++++++++++++++++++++++++--
+ 3 files changed, 145 insertions(+), 7 deletions(-)
 
-      [device: T=0] ===> [host IOMMU: hypervisor tables] ===> [memory]
+diff --git a/include/net/sctp/structs.h b/include/net/sctp/structs.h
+index b21f23b736fd..ab7cf15a1493 100644
+--- a/include/net/sctp/structs.h
++++ b/include/net/sctp/structs.h
+@@ -386,6 +386,7 @@ int sctp_stream_init_ext(struct sctp_stream *stream, __u16 sid);
+ void sctp_stream_free(struct sctp_stream *stream);
+ void sctp_stream_clear(struct sctp_stream *stream);
+ void sctp_stream_update(struct sctp_stream *stream, struct sctp_stream *new);
++void sctp_stream_reconf_purge(struct sctp_association *asoc);
+ 
+ /* What is the current SSN number for this stream? */
+ #define sctp_ssn_peek(stream, type, sid) \
+diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+index 9a78fd8ec80c..49a02567c8ab 100644
+--- a/net/sctp/associola.c
++++ b/net/sctp/associola.c
+@@ -1147,6 +1147,7 @@ int sctp_assoc_update(struct sctp_association *asoc,
+ 		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
+ 		asoc->addip_serial = new->addip_serial;
+ 		asoc->strreset_outseq = new->strreset_outseq;
++		sctp_stream_reconf_purge(asoc);
+ 
+ 		/* Reinitialize SSN for both local streams
+ 		 * and peer's streams.
+diff --git a/net/sctp/stream.c b/net/sctp/stream.c
+index 30037d0ca160..94ee96adc6f9 100644
+--- a/net/sctp/stream.c
++++ b/net/sctp/stream.c
+@@ -495,17 +495,13 @@ int sctp_send_add_streams(struct sctp_association *asoc,
+ 	return retval;
+ }
+ 
+-static struct sctp_paramhdr *sctp_chunk_lookup_strreset_param(
+-			struct sctp_association *asoc, __be32 resp_seq,
+-			__be16 type, bool match_seq)
++static struct sctp_paramhdr *
++__sctp_chunk_lookup_strreset_param(struct sctp_chunk *chunk, __be32 resp_seq,
++				   __be16 type, bool match_seq)
+ {
+-	struct sctp_chunk *chunk = asoc->strreset_chunk;
+ 	struct sctp_reconf_chunk *hdr;
+ 	union sctp_params param;
+ 
+-	if (!chunk || !chunk->transport)
+-		return NULL;
+-
+ 	hdr = (struct sctp_reconf_chunk *)chunk->chunk_hdr;
+ 	sctp_walk_params(param, hdr) {
+ 		/* sctp_strreset_tsnreq is actually the basic structure
+@@ -522,6 +518,146 @@ static struct sctp_paramhdr *sctp_chunk_lookup_strreset_param(
+ 	return NULL;
+ }
+ 
++static struct sctp_paramhdr *
++sctp_chunk_lookup_strreset_param(struct sctp_association *asoc,
++				 __be32 resp_seq, __be16 type, bool match_seq)
++{
++	struct sctp_chunk *chunk = asoc->strreset_chunk;
++
++	if (!chunk || !chunk->transport)
++		return NULL;
++
++	return __sctp_chunk_lookup_strreset_param(chunk, resp_seq, type,
++						  match_seq);
++}
++
++static void sctp_stream_reconf_event(struct sctp_association *asoc,
++				     struct sctp_ulpevent *ev)
++{
++	if (ev)
++		asoc->stream.si->enqueue_event(&asoc->ulpq, ev);
++}
++
++/* The peer's verification tag has changed, so the peer has no record of
++ * a stream reconfiguration request still waiting for its answer. Drop
++ * the request, undo what sending it did and report it to the user as
++ * failed, as a failed answer would. The request may not have been
++ * transmitted yet, so it is looked up without the transport check.
++ */
++void sctp_stream_reconf_purge(struct sctp_association *asoc)
++{
++	struct sctp_chunk *chunk = asoc->strreset_chunk;
++	struct sctp_stream *stream = &asoc->stream;
++	struct sctp_strreset_addstrm *addstrm;
++	struct sctp_strreset_outreq *outreq;
++	struct sctp_strreset_inreq *inreq;
++	struct sctp_ulpevent *ev;
++	struct sctp_transport *t;
++	__u16 i, nums, flags;
++	__be16 *str_p;
++	__be16 type;
++
++	if (!chunk)
++		return;
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST)) {
++		type = SCTP_PARAM_RESET_OUT_REQUEST;
++		outreq = (struct sctp_strreset_outreq *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (outreq) {
++			flags = SCTP_STREAM_RESET_OUTGOING_SSN |
++				SCTP_STREAM_RESET_FAILED;
++			str_p = outreq->list_of_streams;
++			nums = (ntohs(outreq->param_hdr.length) -
++				sizeof(*outreq)) / sizeof(__u16);
++			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
++								   nums, str_p,
++								   GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_IN_REQUEST)) {
++		type = SCTP_PARAM_RESET_IN_REQUEST;
++		inreq = (struct sctp_strreset_inreq *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (inreq) {
++			flags = SCTP_STREAM_RESET_INCOMING_SSN |
++				SCTP_STREAM_RESET_FAILED;
++			str_p = inreq->list_of_streams;
++			nums = (ntohs(inreq->param_hdr.length) -
++				sizeof(*inreq)) / sizeof(__u16);
++			ev = sctp_ulpevent_make_stream_reset_event(asoc, flags,
++								   nums, str_p,
++								   GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST)) {
++		flags = SCTP_ASSOC_RESET_FAILED;
++		ev = sctp_ulpevent_make_assoc_reset_event(asoc, flags, 0, 0,
++							  GFP_ATOMIC);
++		sctp_stream_reconf_event(asoc, ev);
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_OUT_STREAMS)) {
++		type = SCTP_PARAM_RESET_ADD_OUT_STREAMS;
++		addstrm = (struct sctp_strreset_addstrm *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (addstrm) {
++			const struct sctp_sched_ops *sched;
++			__u16 number;
++
++			nums = ntohs(addstrm->number_of_streams);
++			number = stream->outcnt - nums;
++
++			sched = sctp_sched_ops_from_stream(stream);
++			sched->unsched_all(stream);
++			sctp_stream_outq_migrate(stream, NULL, number);
++			sched->sched_all(stream);
++			stream->outcnt = number;
++
++			flags = SCTP_STREAM_CHANGE_FAILED;
++			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
++								    0, nums,
++								    GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_ADD_IN_STREAMS)) {
++		type = SCTP_PARAM_RESET_ADD_IN_STREAMS;
++		addstrm = (struct sctp_strreset_addstrm *)
++			__sctp_chunk_lookup_strreset_param(chunk, 0, type,
++							   false);
++		if (addstrm) {
++			flags = SCTP_STREAM_CHANGE_FAILED;
++			nums = ntohs(addstrm->number_of_streams);
++			ev = sctp_ulpevent_make_stream_change_event(asoc, flags,
++								    nums, 0,
++								    GFP_ATOMIC);
++			sctp_stream_reconf_event(asoc, ev);
++		}
++	}
++
++	if (SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_OUT_REQUEST) ||
++	    SCTP_STRRESET_TEST(asoc, SCTP_PARAM_RESET_TSN_REQUEST))
++		for (i = 0; i < stream->outcnt; i++)
++			SCTP_SO(stream, i)->state = SCTP_STREAM_OPEN;
++
++	t = chunk->transport;
++	if (t && timer_delete(&t->reconf_timer))
++		sctp_transport_put(t);
++
++	sctp_chunk_put(asoc->strreset_chunk);
++	asoc->strreset_chunk = NULL;
++	asoc->strreset_outstanding = 0;
++}
++
+ static void sctp_update_strreset_result(struct sctp_association *asoc,
+ 					__u32 result)
+ {
+-- 
+2.43.7
 
-> > > After reaching T=1, the device is inside the Realm trust boundary. Its DMA
-> > > may use the guest VSMMU after RMM binds the device to its virtual stream:
-> > > 
-> > >     [device] ===> [VSMMU: S1] ===> [RMM/PSMMU: S2 + DPT] ===> [memory]
-> > 
-> > what is DPT?
-> 
-> ARM's word for the mechanism that protects translated memory
-> operations, since there is no IOVA. (securing ATS)
-
-I dropped DPT. It's not that meaningful in this diagram anyway.
-
-Thanks
-Nicolin
