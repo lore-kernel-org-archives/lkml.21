@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796816711;
-	b=aeCOrf/zkqUOeEfZuNHIxsLGQ+GAMrEFuvE8GmiwprBdu+2Eya5/+MGv26gjf2/cO81M
-	 KrMNRAM9359mbNwHzD2L6dbWgC4Eg2bVMVoEaSGdd8kjG3rHSRnTWM4E0+0K9M4kUag4m
-	 eJo9sbfEsvcn5xvtejDRi9Jr6j14Tn7s1SqGP/WMOAX0GINIoEzeINCNoSmM+nekcvjib
-	 yHDBfnlMH3e7VES8gzro3wDNkvJXdHKNwbOr4c+GaI4SMlhN6e0SqLS34/MGLo4BRFGV+
-	 sMvcx4pXQN7FgnOgjBp+COpS2Ornb4KbvMPKSJlBDMAF6HRPg4YezYiercawQANcEGw==
+	b=QjpU5KSAQb1UOWm/yXhBgOYh0HyRSWhSQoD5I01MBlQYdB/H2p0PgDA/O9tRB0eR1nof
+	 kFM/YLC4RIOLfgtSraX6wWXNhMZDVwBxY1kJMd2omDwDGCXRjXdigb17SqauBzN3TM8s/
+	 KpAKADplr2NrZ8k8EcWdzQpNPH1yzDPll5L90TljxVIXCNQd9D8KlfWSbec63cI7eEo46
+	 Un9+ualxYTABn/YVp+BhA1m0HSx5M1KC6oWQ+LYd6JgiakvIf+GJS0W+NRNv9uE59plIK
+	 RM6PCDbmNlk/oOkov932bBRC9ukk51AOwh70JEZOLBtRrFY309IMsz/MK8Tz8JHZiIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796816711;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=r/DcYipNvtx0gkKkPqgI/hdVNbnK/bRSWTMrSIE9NRc=;
-	b=YyWtsBqxTdRhSOOx1huiauBo4WcK5xovtXoM7lzsYSrsYhbkKWnqR2jM0UpJuZwZShqr
-	 yLX7aEF5xB4ounChssgs//E9OZND30/Zblyrl1ewB6ALU5I5esD+MMtEF/MsElHwN4Efy
-	 D7HR0mJ/FoVIUCULIT8UC4hVMktSJDnIWMplhGpTGpN+L1RDFpZGGDtg+VCQEI8aJVkpH
-	 JzGv0T1mzJweaIM5JISTZmBSyujE/djA/C00+t3XJJUeZT4W+TrpsctyzlWtUDypn3pEI
-	 ybB81sRy6m/72u1USimNVb8LxYS0sjE+5pNEB8lkknYRcHzK4jzkccZkZmS1icUmHEQ==
+	bh=RFsb/QadDXFhXVRAwF1X5l8O78Cs/xXgCj4GSFpndtI=;
+	b=j9aquih5wspLKp+Lewf3fDVh5GmpBn7euhRtOsCIvK/DguPcK2g0k7vx3BDri3eYv0/I
+	 jXRRw9x6QoSdEuYTThUx3Bv/gPGnGB5bp6vF1jOmYc6i8rx91g9Sq9VuTum74svZ69v52
+	 BJua74Qt2ZsSmswZexQ871jsjlfgMBuATNGgl2Ctylc2w06at8Nd9G7ur+oTjBFJAhf/m
+	 GjvldUxGsQF7GRUY+evlQ+sflFqpN6V4jRb20AG8Bq/8waqB8FdQobeT+nMBApOkqCyr7
+	 6pLAFpGweZPSfVKZ9ChKoPBKnY1N3Pf2srsIe8X88ng0Gc1P0jpWiPOGKk0zK9fX2ng==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOGkaXhZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icz3h2e5;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFA7606A6AA;
-	Wed,  9 Dec 2026 11:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FFD7606A6AB;
+	Wed,  9 Dec 2026 11:45:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOGkaXhZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=icz3h2e5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796816710;
-	b=yrpy2i9NvhOeoPI1/vGVEPv2G1B2qP9YBLkYtqD+9nKCkqUBmGqxVO7CtJRAxPEK1eyI
-	 yD27IL4ntwzTppEsyBGZcXbS/kLkJ8Vnv1kKR+cTW0F6HVZ9a1Oe4e+jILtNm7z1zxxl6
-	 0ABn7cDV8XeLsZZbAJfdyQt83Lgx64l33GPZd2FOY+fBe8z6PcK4VcutOF5jyDYk9D+SA
-	 3DJ3M6fMom/CyQ08KXsAjne3H7ozo+G1FvptsDsB60LLYn+NNR7amIsCTOVeXnmsymwAA
-	 IOX5AXIXb8u6haPHdVanop6LT19haBIl6Pv9bykFRjjFk8/E4zaEZUD1kxswcNlYx6A==
+	t=1796816711;
+	b=sGPkaJmeFjqlhkGZ4CVAhNTBAGbsVj2UKkAs/QSCjuugTfuTu4RFjdAP9RFn5iyX8bcE
+	 1MjTOvYv5eLN9Cmh5ez4ZQ77VrHSzQfwBEqku9PxMDNY+dZYC96W8qIvZtg9GJncq1ce/
+	 buEwl4LQymCPG1SU5aCST4qCG+R91O99u13RosMMCwBAKk3e4MUYiWXEOdFIh3OgsLSan
+	 JigZgp2aHXdmQP7V2Pvat3WWjliiJwCwPDzGwIrUFus846sRNxGV2w+SqpQ8STnXrNcsB
+	 egghCSt4gpGTxtjwbf2P1K6qPrDyc/O9t/mLBdVy1ptLttu2VHa4ezvjN3pP/EWOM/g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796816710;
+	c=relaxed/relaxed; t=1796816711;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=r/DcYipNvtx0gkKkPqgI/hdVNbnK/bRSWTMrSIE9NRc=;
-	b=FQn+YwWH8lZDmSKZmS6PUp3XEJc61EejJ+v9LfGXXxgeiiEFryTFU5zVxzIi9nz9wriA
-	 aZb+bngUHJbGk5F9aWNXQpm7odLh8H5jFCPPa9qEScgdzEPmddDhUNKpHuCMPZGvK+BnC
-	 1sjJRDEzN4hmvNYJLNs/CPQgS95FNsHqYm/WRfgA+UaNyHXvSPXg0YC0PcXgQdSSctapY
-	 6CYRWZeS45D36OPFyuTzkIkvyV3fLVbPTgTJpPYd/K641ZlLX+b6b60VxLg1817t5j+lX
-	 eOAlj5Qf0+rINQhKRsx4OVIGMH3FENzLu8qgzqnbudpFtV1LQNKYRdNHcCqhSGKjzng==
+	bh=RFsb/QadDXFhXVRAwF1X5l8O78Cs/xXgCj4GSFpndtI=;
+	b=emOsz+IcvIo8pxCSoeC80Upj4mqOxl8IvTvULURAnBY9lbB+VQsf7ELCnNfqKOkYvZ4w
+	 X0L/6ipx/sMHBQWaY5pVQ26jFi/C6pyesscpWe4XCYlj9mXBKS6sS/JLJThPKBTcsvALp
+	 X20y5/qJ84YbS0qqKvKkY5SiI+XUupEo40Vm91GedRsRBNLlha+/wj6ynl08dj0axLLzK
+	 CRoI9EZA7Lc9QL40Fk1JfjWnWZibMsDT/4tRA8rrRVAMwaLo31TkF2tUAelev+FFW7LNe
+	 1BohuO0Gkpab6oWWbmorhWHfM0+8MCO3M19jKLJe/bdfuUQun2gb70ONi+2xi1Q3A5A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9B19D1F00A10;
-	Wed,  9 Dec 2026 11:45:09 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 210FC1F00A06;
+	Wed,  9 Dec 2026 11:45:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796816710;
-	bh=r/DcYipNvtx0gkKkPqgI/hdVNbnK/bRSWTMrSIE9NRc=;
+	bh=RFsb/QadDXFhXVRAwF1X5l8O78Cs/xXgCj4GSFpndtI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=TOGkaXhZuU5roMTdkSqPP+WvCqOna7NKNqfZB0EqIbnaxFRxY1l4QpsTIdNrbW8qf
-	 5+9zsaa9FbLdhoyJGayvayKhYDttj46ZZull/+ZidyQTTgqmngeeJbUDTYjF5AS0oG
-	 Ht98IqtvF4qy9OudZAZemYOdKjmAxmnp8IbTL5WB0fEmUTmG6O1+h3CQNCWSXXwvOB
-	 1VV1hi8ifzgPoUi3jiIxNJJsy72XWV4EfDGIVMejQ0sh9yD84UrmPMXzNvpM2BDwwT
-	 YB478BYsmLegN+CGihZaGGwQtkzhh+GQSQHrsjj/cqHw7xJ/LscCCkaSWrOQdnqJNP
-	 HSRgjArGfCkKA==
+	b=icz3h2e5cT6CH016Z4FKcIfTv4IAi8iT241wpH7YC3sNAavW+tNDQRaONNM0oVsS7
+	 Mp+WQwKJoSvnOcUY2qUE1S5mb5QPTHz/6SiKhD2Y5rHV3dwY/1bkl+gTc3pB6U8NJ8
+	 HiZ9yjefiE+lwY8FoYmR8Z6BwNo+E4WkKWSg4eB34oCHoYQFu/mYjCZxJVfS/QESKo
+	 bSI6e7FYfXCPy9NfcYeK2gtlq4Y78SpaecgrxkFUFjPRyqpVPrPmBrWWfVNHjxwaNx
+	 7wOETu0P17TsbJmcJPSmmTo9ce/9rVH5dvUHsO/olH+u/UzsRXqYFZlev+6bEkCJ/6
+	 dxbi3ufrX3c4Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E08CC518C9;
-	Wed,  9 Dec 2026 11:45:08 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 17D46518CD;
+	Wed,  9 Dec 2026 11:45:09 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 09:32:45 +0000
-Subject: [PATCH v2 6/8] libceph: reset the sparse read state when a reply
- starts
+Date: Wed, 09 Dec 2026 09:32:46 +0000
+Subject: [PATCH v2 7/8] libceph: revoke a request's reply before unlinking
+ it
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-libceph-revoke-fixes-v2-6-6708829b13db@uk.ibm.com>
+Message-Id: <20261209-b4-libceph-revoke-fixes-v2-7-6708829b13db@uk.ibm.com>
 References: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
 In-Reply-To: <20261209-b4-libceph-revoke-fixes-v2-0-6708829b13db@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -95,11 +95,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Milind Changire <mchangir@redhat.com>,
  linux-kernel@vger.kernel.org, Yiming Zhu <zhuyiming@kuaishou.com>, 
  stable@vger.kernel.org, Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816706; l=2834;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816706; l=3079;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=6oOtCGZw5rBdYQKqLiXB5JgnWgJ0HQtUzl8CifSHkio=;
- b=0lAIfUidbR6Qzi6zjr8Xb6SQIZruGXfz9nPRn91Q3LWCgACySo8baA2or7bQnUp6zDsUxqakG
- kfl9WXz/y5FCMUYuTb3ZiXCPK2udslViRSm2aA6D5eRmxS1vcB64AYC
+ bh=p5zAibYCYqA7iNuPVLAZ7ptevPPwD9wwEP9/dAw4RUM=;
+ b=U2+Fsez/LCMcZ8opcqvwdbXTFVSPyCi6D+H9SxLFsaimKD1SBGX4ryQSTOvlZrlw423tP73iu
+ F3Ng8AoEYnMAEuj3ti1BmBcrLp+mJlZFyAoZf5RGVMBwBKx9W3AySlY
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -110,24 +110,23 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-An OSD session's sparse read state (o_sparse_read, o_sparse_op_idx)
-belongs to the reply that the connection's worker is receiving.  It is
-reset from finish_request(), for whichever request finished on that OSD
-and from whatever context: a request that is cancelled, aborted or
-completed from the osdmap or timeout work while the worker is in the
-middle of another request's reply has kfree(sr_extent) run under the
-extent array being read into it, or has the state zeroed so that the
-other request completes with an empty extent map or with its data in
-the wrong place.
+A request leaves its OSD session when it finishes and when it is to be
+sent again elsewhere: an osdmap that starts a new interval or moves its
+PG, a redirect, -EAGAIN.  Its reply may be being received on the
+session's connection at the time.  For a sparse read the connection's
+worker looks the request up at each op of the reply
+(prep_next_sparse_read()); it doesn't find it, fails the connection with
+-EBADR, and the session is reset with every request on it sent again.
+finish_request() revoked the reply only after it had unlinked the
+request, and the other paths didn't revoke it at all.
 
-Reset the state in get_reply() instead, which runs in the worker before
-it receives a reply, and drop the resets in finish_request() and
-osd_fault() (added by commit 11194b416ef9 ("libceph: reset sparse-read
-state in osd_fault()")): whatever became of the reply before, the next
-one starts clean.
-
-Only sparse reads use this state, so it takes a cancel, an abort or a
-timeout on the same OSD while a sparse read's reply is being received.
+Revoke the reply in unlink_request(), while the request can still be
+found.  The callers hold the session's lock or osdc->lock for write,
+which get_reply() needs to hand the reply over again.  A reply that
+get_reply() handed over just before, and that the connection hasn't
+taken up as the message it receives yet, isn't the connection's to
+revoke yet: "libceph: don't receive a reply that was revoked as it was
+handed over" deals with that window.
 
 Found and fixed with the help of Claude Code, an AI coding assistant.
 
@@ -137,52 +136,53 @@ Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 Tested-by: Xiubo Li <xiubo.li@clyso.com>
 Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- net/ceph/osd_client.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ net/ceph/osd_client.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 1974f5b99cef..da063c24bf0c 100644
+index da063c24bf0c..5bf9fc6e8c17 100644
 --- a/net/ceph/osd_client.c
 +++ b/net/ceph/osd_client.c
-@@ -2504,10 +2504,8 @@ static void finish_request(struct ceph_osd_request *req)
+@@ -1475,6 +1475,14 @@ static void unlink_request(struct ceph_osd *osd, struct ceph_osd_request *req)
+ 	dout("%s osd %p osd%d req %p tid %llu\n", __func__, osd, osd->o_osd,
+ 	     req, req->r_tid);
+ 
++	/*
++	 * A reply that is being received for it is of no use now, and the
++	 * connection's worker looks the request up as it goes through a
++	 * sparse reply: revoke it while the request can still be found.
++	 */
++	if (req->r_reply)
++		ceph_msg_revoke_incoming(req->r_reply);
++
+ 	req->r_osd = NULL;
+ 	spin_lock(&osd->o_requests_lock);
+ 	erase_request(&osd->o_requests, req);
+@@ -2504,18 +2512,19 @@ static void finish_request(struct ceph_osd_request *req)
  
  	req->r_end_latency = ktime_get();
  
--	if (req->r_osd) {
--		ceph_init_sparse_read(&req->r_osd->o_sparse_read);
-+	if (req->r_osd)
- 		unlink_request(req->r_osd, req);
--	}
- 	atomic_dec(&osdc->num_requests);
- 
- 	/*
-@@ -4328,9 +4326,6 @@ static void osd_fault(struct ceph_connection *con)
- 		goto out_unlock;
- 	}
- 
--	osd->o_sparse_op_idx = -1;
--	ceph_init_sparse_read(&osd->o_sparse_read);
+-	if (req->r_osd)
+-		unlink_request(req->r_osd, req);
+-	atomic_dec(&osdc->num_requests);
 -
- 	if (!reopen_osd(osd))
- 		kick_osd_requests(osd);
- 	maybe_request_map(osdc);
-@@ -5540,6 +5535,16 @@ static struct ceph_msg *get_reply(struct ceph_connection *con,
- 		goto out_unlock_session;
- 	}
+ 	/*
+ 	 * If an OSD has failed or returned and a request has been sent
+ 	 * twice, it's possible to get a reply and end up here while the
+ 	 * request message is queued for delivery.  We will ignore the
+ 	 * reply, so not a big deal, but better to try and catch it.
++	 * unlink_request() revokes the reply.
+ 	 */
+ 	ceph_msg_revoke(req->r_request);
+-	ceph_msg_revoke_incoming(req->r_reply);
++	if (req->r_osd)
++		unlink_request(req->r_osd, req);
++	else
++		ceph_msg_revoke_incoming(req->r_reply);
++	atomic_dec(&osdc->num_requests);
+ }
  
-+	/*
-+	 * Each reply starts with the sparse read state reset, whatever
-+	 * became of the reply before it.  Only the connection's own
-+	 * worker may do this, and this is it: resetting the state when a
-+	 * request finishes would pull it from under the reply that the
-+	 * worker is receiving for another request of this OSD.
-+	 */
-+	osd->o_sparse_op_idx = -1;
-+	ceph_init_sparse_read(&osd->o_sparse_read);
-+
- 	m = ceph_msg_get(req->r_reply);
- 	m->sparse_read_total = srlen;
- 	ceph_msg_hand_over(m, con);
+ static void __complete_request(struct ceph_osd_request *req)
 
 -- 
 Git-155)
