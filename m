@@ -1,98 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826957;
-	b=Nh5sPjdlldvTgHPXu/hnY+8NI5EvmEKg4hsh3hBPmSY69n72b4t7WrvPpYc2OjhdhpWu
-	 L+TfFqfQJqy/MSxvww7BpJxqaQ3aToeHkhJz/GO6R06BHlTMhU2PbX+BUBcLDaXLQxuhM
-	 6HZ7bthxm69WDXO+vU4VRL/HOnu51IwP4lCPlhxzqqkErHHofFFd6ty16rHy+JMcN5xLI
-	 99BpbWiFdUhZTmbUQCXGdfFitnma38OVIarB9hE5vMAm3vhgnvvQc3+3TZ72VDtPgO6Z0
-	 6Ism07uu6qd4PsXXRTp+IsIqYZ7xVuB+grokQOB9ue6iq3dRDy9AkphCzv+Z/PYz99A==
+	t=1796826961;
+	b=lU+XbHapY/xP0alnvPFTFgNCbHttg+67VZjzKrpvYiKBXaXb1C8V/GKROnxl4OBv7Ow0
+	 1ER6eyhG+cBxuSA/SkXrNtWltPMhZ5GIKXMq2ebb0yoB1uVHsClO/XiK0NV6yfAtJTZSH
+	 b4HUk2m7xV9Ezvyct9MWzhxDb5xgjWuRRxo6x/lZ5+USDDcRHyFS1zVHUhhFZHqSF7s9V
+	 60bGml7tkERg9VUtUgJiziuA/PPVkoYgCPtVyuCUfmrPiyOfBXm0MJxvzNpXZ4XLSDo1P
+	 pAWbPprs84z7dhad2b80YY8WpozCKowuJqeLS3sojmrWZU2S+a8fxHIJpj4QNrOCnoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
-	b=wLRkn62Af167bqjmc8fubMVgYF/HuaZHhH9CvxNw7yM/W1Gih5VGfR+OiuVX4ls4QXRe
-	 SEpTlsVFCICXBnl2N6EbmIaW+B4ih7OBXUlpomZgSHDNd0UoR6cYKJtFzO3G98NgBGlrK
-	 s/nolCYBfekB1TduaOlzL66KYAR8rl+GeDjXSr4beYCHZQcxdfYvA70NkmtXDT1fhSp1+
-	 ROR9XqlkIFPJ/sw37ndkjXdDaCuiNR92YOFeVTHEXtkM917VMGtwhgz5MRkTofDXcobBQ
-	 x5oV/dBowAtJhV4cgAITDMqL/ik3Cs+0gC//lY4If5XiZlraO4URJ3x0hhL7TfOvLaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826961;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=PyCKbAIVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=;
+	b=DLPHncUgDfx/nt/P7xurWzD7rd16BYW5XLEkiwUKKpQlFCq2bQs0ObySQsdB7TCE5iDS
+	 mVb94+sv61Pifi0gFlAY4pCoCx/qUcSRFAxdNkSTtoXODIi8eDlei4zpgCkJsMfSZ8z0X
+	 2odylpsK+oD7qkhqzCT4xgBPVujRExikTq/uUFav+TpUupXjXkyx1wVG1yO+/yoIzcgO1
+	 WoHX3wNSge97W+4hYqvp+InEWuoXAfnSlRY6VF1Tx5CPlqTnEoMTZXjTYzjMFrROBg3Y+
+	 9/hGbgV69Q++jIuGt0Aj7o/BsuWpLGM6r0s0ZtOwCfVqM0j+JTp07r5sjyMW310EVBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5pcKtp;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00252606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:35:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00252606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC82606A31D;
+	Wed,  9 Dec 2026 14:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC82606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5pcKtp
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c559e9bf774so70393966b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:35:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826955; x=1797431755; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
-        b=yr5pcKtpUNp5moD/BfZPuSWxCIJNGsK0xq3Mfx/Ta02HanRtof8pMVnTJcw0u4lbvj
-         F5oRIiGpn9207Q5D3dso7Cy9tVspTBi6NeLtd0erQRZJQ6643aSecNUMh+QHcBulIl0G
-         6CrhHFX/OHLJ8mp+aMbRTrvx8nCTxRv6VKpaqsuYAl+NWNWQC8fgNFIBYrFYHX3/0AfA
-         fTZzBzddv0RZvtVEoZHKf8wdBGMWyxPUpNH3vt+jvWtmt5dRD4hYBMwXw7kji6Konv6D
-         04W8sPl7DF7RKFePTzYfSg8gJadhQUYL+oo99mufe0C/ao6BXfDiTs+1azXxh3QV51fF
-         rmVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826955; x=1797431755;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
-        b=z+L8FWi5ikLlzWxdqETW6TuDndZp67HmWUHmS/MrphZakmxuzLelNxnEs0XREtl3N8
-         v1gQJM6T7Bz2R38CPMGwfG2wDiQSwTcZrBDifB8WFh9eJdjr9h1XZppfQ6yR8uQ+kBhd
-         +bE8xupUYE4LuGxxHTLr38VYl2gDZ/vv0XRzpzhcz1p/gIe52oCrIbIR+b4YWX1oSosz
-         /Gb845/W5Tn+jsKosjBSleGLqS2H+UbKLBzO7PzDx88PGbseZrYVoSfYdqaLtIjCt4q7
-         tDOwEMOCd6ZBRZrKYRpY7blldjJRFiUcxnFxfbR/c7ppbsw7bjHu9hwnFHScf5l2ifs2
-         jmxg==
-X-Forwarded-Encrypted: i=1; AL+hErGJKUKMiOCWknU8vc7ZqSwCOJ9WeLeGYyAG77kWGtPREgjpYc+vzJZ27Eae8MNfKld1Q+bwrIzF0Six6fo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hP7VeRq2rRdbvhA56in7Rf9Gi7x4B/0Nd6uSYle+iuetPYlOv
-	2qvsZK/vHcnFBYhCSQPzGpOuBiWNIzYoKfmiiMdvgtAePW8NNdFj1f/T
-X-Gm-Gg: AZFdTZdE86EXOBU6KDBp2XQIhsgOnvtzwFhqXZ9gcfVEv87hcCoosUkz8wtgdBzmHMg
-	977/4001z0sDMxKZt9p/7pH4i4thlEArqpjb2iZnFR9MBSk+qT4HjNKnontu6x8gFlg8GYqmOct
-	3TLJdNNx8vELy21pb0VGvOLZrHwhK/Spa1dj6eA/l9xp6aVxbsIpejR8On+IeBQBeJ5zo0WAL4/
-	fHYWHIiEZ8fiKkisEtpApsLtNhIqqwZsgathyCzVhRjVb3TdLdWP2lAuXLasaTiwa0lUGKJeb0Z
-	upmsYKul3hAxbvjHZxsDjZdm0bOZ7OmZ8faRh12fbBYf25ysLPk5fgqCAlr2s3t05nfxf24aIrl
-	vgviBmilwRVTK4NdTfWwdOdsLB3b0PjISdTOcrMdrF9MHp85Eohe8+oG7lSrTybjXZJ6UnPjg4p
-	N0g57nQ7d1o5PTBgP/miz5QV9xgfMXVdy0JhtJE27acBC4xyjmNcR5JHMH/5GpQBPqKLo+L2tiK
-	FU6SsOKm1Suhb2SEgx5q3XS31YPpcbnzknJyGbfuGBwTqPVLzL+22l8Jj+C17zi4lc14puCVRy6
-	ieBsHnWnQTuoTDkJ6JtC0AAqhBwn8esfvyWx86Fe+j8=
-X-Received: by 2002:a17:907:94cf:b0:c55:699d:1b19 with SMTP id a640c23a62f3a-c5596137cc2mr265092166b.21.1796826955296;
-        Wed, 09 Dec 2026 06:35:55 -0800 (PST)
-Received: from lin-mg.qblox.lan ([185.177.137.147])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c10698sm84937866b.50.2026.12.09.06.35.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:35:54 -0800 (PST)
-From: Maria Garcia <mariagarcia7293@gmail.com>
-To: linux-gpio@vger.kernel.org
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Guy Morand <guy.morand@bytesatwork.ch>,
-	=?UTF-8?q?Theo=20L=C3=A9brun?= <theo.lebrun@bootlin.com>,
-	Maria Garcia <mariagarcia7293@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] gpio: pca953x: Fix TCA6418 interrupt handling
-Date: Wed,  9 Dec 2026 15:33:21 +0100
-Message-ID: <20261209143321.95348-3-mariagarcia7293@gmail.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261209143321.95348-1-mariagarcia7293@gmail.com>
-References: <20261123113234.197852-1-mariagarcia7293@gmail.com>
- <20261209143321.95348-1-mariagarcia7293@gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUK6F3503036;
+	Wed, 9 Dec 2026 14:35:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=PyCKbA
+	IVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=; b=Ks00FBHNZAe5U0RY5JKY8K
+	oVtqgxeov/YkStQkuWqvXnISgy0zPtzvtxDoHg6LP/R74gCqhVn1FmfxVUJE+zRo
+	at0SiWNQIJFnbdFdweQCCFV20QBdzEt2iHGTxE4oNxVmB3mhJ3tr6oZ5M2/uNeDT
+	bWODkypfJowVJ0oPfZXGZLC61BYPC205xoF7ORbEcYF6WRuinuXgdimXPk/GeXtY
+	/zofDQal3EjbWzr+pV6vd4pZ1RkOnP0RQpYJOZKIjsYxZaKz0pzSf5TwPrNuOlej
+	kRghb9s738F9Y5feA3zAosaO9PYn//32b/u4ygGwgG8+MQy8StPARsopSzTLj6Gg
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab443aa-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:35:29 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEfm2820155;
+	Wed, 9 Dec 2026 14:35:28 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee285p3g-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:35:28 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EZOaf48300382
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 14:35:24 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F2CED20043;
+	Wed,  9 Dec 2026 14:35:20 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1638420040;
+	Wed,  9 Dec 2026 14:35:13 +0000 (GMT)
+Received: from [9.39.27.209] (unknown [9.39.27.209])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 14:35:12 +0000 (GMT)
+Message-ID: <11808146-4c7e-49f9-811f-0d85c4d12a70@linux.ibm.com>
+Date: Wed, 9 Dec 2026 20:05:11 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,152 +86,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/7] virt: steal_governor: warn on unexpected preferred
+ mask states
+To: Yury Norov <ynorov@nvidia.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+        Thomas Gleixner <tglx@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Yury Norov <yury.norov@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Andrea Righi
+ <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Dietmar Eggemann <dietmar.eggemann@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Heiko Carstens <hca@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
+        Jonathan Corbet <corbet@lwn.net>,
+        K Prateek Nayak <kprateek.nayak@amd.com>,
+        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
+        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Steven Rostedt
+ <rostedt@goodmis.org>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Valentin Schneider <vschneid@redhat.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
+        linux-s390@vger.kernel.org
+References: <20261113184257.621707-1-ynorov@nvidia.com>
+ <20261113184257.621707-6-ynorov@nvidia.com>
+ <75748781-c20c-4b1b-acc9-ba8e6e06cf60@linux.ibm.com> <axb0Gst3W_EEqt4J@yury>
+Content-Language: en-US
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+In-Reply-To: <axb0Gst3W_EEqt4J@yury>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXx4+jodnjPSjf
+ o8ufZbfMg3prf1xRLqIhhKL4HzW6+IOTR1zRSR51f6Ti6P1XBvzXk4kCDkmORIzcgp6hi/zVqNE
+ xsdB9oUe6eL8mGl6BUSToY6e9JcbmJ5Yvr0SAZK7aeuFXyK0UsmCAxcIRlI7LQ4vH0aaEby28Ay
+ wGgDV/wRjH2Duo1LhYc7iVFljxNfBEpiGC8SN4Xa4yVTK1Sxadkw2ik7pz6FretKXhBE/P6lLID
+ 7XLlj65GZRy120kjFcnjCYA81T3MWJaPiO/04sMDYFFSPQg6HaZUaAaqMUBj0UuUvqPpHCX+VmK
+ ai7a+e4zh/X7VPEMrkCgVDHVCLlsmUkohtYnBUvQ4/I9Bl6wqLxjUqYeO3R+Dn8T5dYIcCYzL2i
+ InfS7ybqPncK8uKphd9i9f71KBtuGRP/nLUrrw+LuBIP9x3TzAjLehzCB1VPi9CSWgLKm6tpB40
+ 4QyQkTt2QlohB6V2KtQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXywbv/pJZBRF5
+ u9Sx/HYq5HkeF6hUKP28Bx7L36nPgbJh0+qhAT43BE+HQ6e2BxyNW7Xx+kPWZtZ4qaYCacN0VCu
+ s6FRbN4Tjyz8iH3uDcz5U1E055zBPdk=
+X-Proofpoint-GUID: BlxcEAGLE378GcPRQbfxToUOyNn4t_aC
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b196731 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=Ikd4Dj_1AAAA:8
+ a=mwSMZUyiRsed0sQlBS0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: XKMZbE2ifAa3ZL3S8IP2Gh1HdgPFLaNw
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
 
-Unlike standard PCA953x expanders, the TCA6418E has dedicated interrupt
-control and status registers:
-- GPIO_INT_EN (0x1a..0x1c) to enable or mask per-pin interrupts
-- GPIO_INT_LVL (0x26..0x28) to select rising (1) or falling (0) edge
-- GPIO_INT_STAT (0x11..0x13) for clear-on-read per-pin status
-- INT_STAT (0x02), where GPI_INT (BIT(1)) must be cleared via W1C
+Hi Yury.
 
-Update pca953x_irq_bus_sync_unlock(), pca953x_irq_pending(), and
-pca953x_irq_setup() to program and acknowledge these registers. Also
-reject IRQ_TYPE_EDGE_BOTH as the hardware only supports a single edge
-polarity per pin at a time.
+On 12/7/26 11:29 PM, Yury Norov wrote:
+> On Sat, Nov 28, 2026 at 10:12:27AM +0530, Shrikanth Hegde wrote:
+>> Hi Yury.
+>>
+>> On 11/14/26 12:12 AM, Yury Norov wrote:
+>>> Now that preferred cpumask access is properly serialized, and CPU
+>>> hotplug restores all remaining active CPUs as preferred when the
+>>> last preferred CPU gets offlined, the corresponding logic in the
+>>> driver is redundant.
+>>>
+>>> Instead of removing it completely, add WARN_ON()s in the corresponding
+>>> paths to harden the preferred CPUs mask management and highlight that
+>>> this condition is not expected during normal operation.
+>>>
+>>> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+>>> ---
+>>>    drivers/virt/steal_governor.c | 9 ++++++---
+>>>    1 file changed, 6 insertions(+), 3 deletions(-)
+>>>
+>>> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
+>>> index 8cd5c0f3e3ef..c34d91267ec1 100644
+>>> --- a/drivers/virt/steal_governor.c
+>>> +++ b/drivers/virt/steal_governor.c
+>>> @@ -142,6 +142,11 @@ static void decrease_preferred_cpus(void)
+>>>    	lockdep_assert_cpus_held();
+>>>    	lockdep_assert_held(&cpu_preferred_mutex);
+>>> +
+>>> +	/* We can't end up with no preferred CPUs under normal conditions. */
+>>> +	if (WARN_ON(cpumask_empty(cpu_preferred_mask)))
+>>> +		return;
+>>> +
+>>
+>> With this, we will end up with 2 WARN's for the same thing.
+>> Once here and once again in preferred_cpus_valid.
+>>
+>> What we have in preferred_cpus_valid covers this already. Why again here?
+> 
+> Thanks for pointing that. This one is worth to remove.
+>   
+>>>    	cpu = cpumask_first_and(housekeeping_cpumask(HK_TYPE_KERNEL_NOISE),
+>>>    				cpu_preferred_mask);
+>>>    	if (cpu >= nr_cpu_ids)
+>>> @@ -150,8 +155,6 @@ static void decrease_preferred_cpus(void)
+>>>    	/* Always leave first housekeeping core as preferred. */
+>>>    	first_hk_core = topology_sibling_cpumask(cpu);
+>>>    	cpu = cpumask_last(cpu_preferred_mask);
+>>> -	if (cpu >= nr_cpu_ids)
+>>> -		return;
+>>>    	/* Find the last CPU which doesn't belong to that first hk_core. */
+>>>    	if (!cpumask_test_cpu(cpu, first_hk_core)) {
+>>> @@ -246,7 +249,7 @@ static void steal_governor_loop(struct work_struct *work)
+>>>    	 * else: steal ratio is within bounds. Still do design checks so that
+>>>    	 * module restores to active if CPU hotplug breaks those assumptions.
+>>>    	 */
+>>> -	if (!preferred_cpus_valid()) {
+>>> +	if (WARN_ON(!preferred_cpus_valid())) {
+>>>    		reset_preferred_cpumask();
+>>>    		return;
+>>>    	}
+>>
+>> Regarding this series, IMHO we should split the patches into
+>>
+>> 1.ones which are actually about fixing the hotplug race (PATCH 3 and 6)
+>> 2.ones which are needed only when the another write interface comes in (PATCH 1,2,4,5,7).
+> 
+>   #4 handles hotplug during a worker run;
+>   #3 and 6 handle hotplug between worker runs
+>   #1 and 2  also have a case today. If hotplug offlines the last preferred
+>   CPU, the scheduler is left with an empty preferred mask until the governor
+>   repairs it. Patch 2 restores the remaining active CPUs as preferred directly
+>   in sched_cpu_deactivate(), using the helper from patch 1. I’d keep those two
+>   together in the hotplug series.
+> 
+> I can move the mutex part of #4 together with #7 into the sysfs follow
+> up. Would that work for you?
+> 
 
-Fixes: 6c99a046edfa ("gpio: pca953x: Add support for TI TCA6418")
-Reported-by: Guy Morand <guy.morand@bytesatwork.ch>
-Closes: https://lore.kernel.org/linux-gpio/CAFOBSkSHt5nwdqsf=V0esBh23oTkOzy--9-vBQFPBoroGK3-HA@mail.gmail.com/
-Tested-by: Guy Morand <guy.morand@bytesatwork.ch>
-Signed-off-by: Maria Garcia <mariagarcia7293@gmail.com>
----
- drivers/gpio/gpio-pca953x.c | 83 +++++++++++++++++++++++++++++++------
- 1 file changed, 70 insertions(+), 13 deletions(-)
+Yes. Having a series about addressing hotplug alone would be good.
 
-diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-index 45cc5a05297f..4dd5a7ad2d6c 100644
---- a/drivers/gpio/gpio-pca953x.c
-+++ b/drivers/gpio/gpio-pca953x.c
-@@ -910,6 +910,12 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
- 
- 		/* Unmask enabled interrupts */
- 		pca953x_write_regs(chip, PCAL953X_INT_MASK, irq_mask);
-+	} else if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		/* 0 = falling edge, 1 = rising edge */
-+		pca953x_write_regs(chip, TCA6418_GPIO_INT_LVL, chip->irq_trig_raise);
-+
-+		/* Unmask enabled interrupts */
-+		pca953x_write_regs(chip, TCA6418_GPIO_INT_EN, chip->irq_mask);
- 	}
- 
- 	/* Switch direction to input if needed */
-@@ -917,6 +923,10 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
- 	if (ret)
- 		goto out;
- 
-+	/* (in/out logic is inverted on TCA6418) */
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE)
-+		bitmap_complement(reg_direction, reg_direction, gc->ngpio);
-+
- 	bitmap_or(irq_mask, chip->irq_trig_fall, chip->irq_trig_raise, gc->ngpio);
- 	bitmap_or(irq_mask, irq_mask, chip->irq_trig_level_high, gc->ngpio);
- 	bitmap_or(irq_mask, irq_mask, chip->irq_trig_level_low, gc->ngpio);
-@@ -936,7 +946,15 @@ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
- 	struct device *dev = &chip->client->dev;
- 	irq_hw_number_t hwirq = irqd_to_hwirq(d);
- 
--	if (!(type & IRQ_TYPE_SENSE_MASK)) {
-+	/* TCA6418 only supports either rising or falling edge at a time (per pin) */
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		if (type != IRQ_TYPE_EDGE_RISING &&
-+		    type != IRQ_TYPE_EDGE_FALLING) {
-+			dev_err(dev, "irq %d: unsupported type %d\n", d->irq,
-+				type);
-+			return -EINVAL;
-+		}
-+	} else if (!(type & IRQ_TYPE_SENSE_MASK)) {
- 		dev_err(dev, "irq %d: unsupported type %d\n", d->irq, type);
- 		return -EINVAL;
- 	}
-@@ -1002,6 +1020,28 @@ static bool pca953x_irq_pending(struct pca953x_chip *chip, unsigned long *pendin
- 			return false;
- 	}
- 
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		unsigned int stat;
-+
-+		ret = regmap_read(chip->regmap, TCA6418_INT_STAT, &stat);
-+		if (ret || !(stat & TCA6418_INT_STAT_GPI))
-+			return false;
-+
-+		ret = pca953x_read_regs(chip, TCA6418_GPIO_INT_STAT, pending);
-+		if (ret)
-+			return false;
-+
-+		/* Clear GPI_INT in INT_STAT */
-+		ret = regmap_write(chip->regmap, TCA6418_INT_STAT,
-+				   TCA6418_INT_STAT_GPI);
-+
-+		if (ret)
-+			return false;
-+
-+		bitmap_and(pending, pending, chip->irq_mask, gc->ngpio);
-+		return !bitmap_empty(pending, gc->ngpio);
-+	}
-+
- 	ret = pca953x_read_regs(chip, chip->regs->input, cur_stat);
- 	if (ret)
- 		return false;
-@@ -1113,19 +1153,36 @@ static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
- 	if (!(chip->driver_data & PCA_INT))
- 		return 0;
- 
--	ret = pca953x_read_regs(chip, chip->regs->input, irq_stat);
--	if (ret)
--		return ret;
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
-+		/* Ensure all interrupts are masked and stale flags cleared */
-+		bitmap_zero(irq_stat, gc->ngpio);
-+		ret = pca953x_write_regs(chip, TCA6418_GPIO_INT_EN, irq_stat);
-+		if (ret)
-+			return ret;
-+		ret = pca953x_read_regs(chip, TCA6418_GPIO_INT_STAT, irq_stat);
-+		if (ret)
-+			return ret;
- 
--	/*
--	 * There is no way to know which GPIO line generated the
--	 * interrupt.  We have to rely on the previous read for
--	 * this purpose.
--	 */
--	ret = pca953x_read_regs(chip, chip->regs->direction, reg_direction);
--	if (ret)
--		return ret;
--	bitmap_and(chip->irq_stat, irq_stat, reg_direction, gc->ngpio);
-+		/* Clear TCA6418_INT_STAT */
-+		ret = regmap_write(chip->regmap, TCA6418_INT_STAT,
-+				   TCA6418_INT_STAT_GPI);
-+		if (ret)
-+			return ret;
-+	} else {
-+		ret = pca953x_read_regs(chip, chip->regs->input, irq_stat);
-+		if (ret)
-+			return ret;
-+
-+		/*
-+		 * There is no way to know which GPIO line generated the
-+		 * interrupt.  We have to rely on the previous read for
-+		 * this purpose.
-+		 */
-+		ret = pca953x_read_regs(chip, chip->regs->direction, reg_direction);
-+		if (ret)
-+			return ret;
-+		bitmap_and(chip->irq_stat, irq_stat, reg_direction, gc->ngpio);
-+	}
- 	mutex_init(&chip->irq_lock);
- 
- 	girq = &chip->gpio_chip.irq;
--- 
-2.52.0
+I still think #1 and #2 policy should be within the steal governor
+unless we have multiple updaters. But if you feel core should handle it, keep it.
+
+> Thanks,
+> Yury
 
