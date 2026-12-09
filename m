@@ -1,113 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825931;
-	b=GhLBtwnXf/85TIrFrShHqCaWyKr7f57LbBdCN72cgugkcEvtN27DvoSCOzSOa9EpITok
-	 WVQq5zsOeqa/S317fzPHov+AqJ2Go/cF3jxizVU7Ov8yxurMJss4QIiaewXhWG6gOtC2h
-	 oEokyFy1fNfszUroCAq2uqF0EpJRkiUXjlHhHoXRkzB7/zO9FUDl6ES7dwBzEJJqIqt76
-	 6oyGPUlcX/J2J9i9IXtmJn/O6sgEl9mTfnRHkK/xgKob+VOk1e3zloCBbvoUJQdzYS/Tl
-	 4wsfDeC8uPJdr6DyukTf3iLvtlblN/SjZ+O/II44W2dvt/KtxQd7OTyzKLTmip7Db0A==
+	t=1796825986;
+	b=PWLl5WXA41TaBqsqKalw9KV0CXzm6avVeYGdB02hgbThJ5fLtBZTwX8Yjv1o9wZmqms6
+	 BLwvzqctFFLUtYNH5DRt0bmYfXMRWtcSi5fpUx2/r7xlLBO1JHMnEwyDwawDqOTF67CXO
+	 HaOQVj8XQpEXe8610YitRaw7T56nXhVrvUj4wUweQ3grt6MKr3Ux2trmwL/ig8pbEXp/5
+	 FnX/QtjaUsiKsDE1PCitR7YFGTmhw9/i2Vh+vcwUvLKXKvOx39f5EDPwJwJyBRHAML2DR
+	 Mbp2YnHussfSCkyCZurohII1RPEtYJPP56p94iOiVqyUP//Xotdg+x2SWDkD22W02Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XhWhwH2jBcQimJnRxDvl3RzK34u/orGfV8BhznRz1fE=;
-	b=XBH26CK3K6HLIttMW/u7ZoUHPPVHpX9p6S0mZypaVNyTtdQECDFHnuobxed9zgPBrEbB
-	 47kp631ByoWO2ATubGmQi3dKxeiTk/C0PkCBgaeaHw8foGRg0r0RatuldtxXhu5SKLebK
-	 mnWJ0ysHjmsvlMqSFYnPf4Fh4grnCCur+HAcz+ABI2tMuA2axAgtTFYd1oX+XEyJBmQ0H
-	 Iw8Oik5AhDVjAnY0O7yryoQA5w8Ubni//l7JrnLwx74INztubjQWrKG0EINsea5uBcWKP
-	 KTL2tCddQYvPf1GZNpOqRoMLRwsDBD+HRIxaaO7P3d0yaiOoMjQDcZ9+2j0OD+BEe1A==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rGvQdOOIzhybA+y5B4Q5/bvPPojV8Mfnrh/Y40E16/c=;
+	b=2i7JDHDi0vyd8l3AfT1+9YKE9WW95ITGb1cz8QmpOI9PJcDiK8ATz5h/r0URcsNDt/yQ
+	 gETQcWFOrWV8yuY4kXbUmTxDhwfOWhjLywTHqJFg64Wtcu6cP2+F7fXAL0bZtIgssusFX
+	 KvLdtghOsv6rjkhkoAML2OvlhaXHooNthr1cfWdaI9jB854UJbEHjQXD9FgNPBjRu9beg
+	 MxBu2CjpnXB/lzLGIHqHXxPi1qFHSqVsX5go9AYiilNBxdLo4X8Bmq+4km2aW8UPvtE8V
+	 FM33XaYr2C9cTnk9cF0OMpHvxHB3Adtt0PV+Blx7kewXyIiN54XEinKnRpZDWsDAjpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=riscstar.com;
-	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b="18TCW/L3";
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TJgtO/Dj";
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3822606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:18:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3822606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9535A606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:19:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9535A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=18TCW/L3
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-6d290b10a35so408542eaf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:18:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJgtO/Dj
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4b467581b98so5821015e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:19:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796825929; x=1797430729; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XhWhwH2jBcQimJnRxDvl3RzK34u/orGfV8BhznRz1fE=;
-        b=18TCW/L3ViUnJkqXz611Pn/oYitbXB1SkAd6WL2Q0p9vDDdjQw9mU9tzW6XBghIZ83
-         1nvfo95qyT/iWA0QcnOviy+kpBBqHFsJtpRNwj0/F//H+ASZgjbadDfoFTr0ScMeNdnd
-         q0tkmHLR0yxoGQZdJDz5k2x18zt8YzJ+0XhDbtPcHjXGgWJysLtmORJLRT3rMaT9VAYj
-         1jOQ2ZhiGQmWYhm8vVfZwd5aE9nCtzigKNvtD4JIAbd+jDXpB2lR66tenfqI5m1S17pr
-         jaBwai04iBUthgYGM09D70IbtYbGJPMEMgNfJd7lXytSyLsXAlr3xXGM+ndzqHMnzsEI
-         C1qg==
+        d=gmail.com; s=20260707; t=1796825985; x=1797430785; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rGvQdOOIzhybA+y5B4Q5/bvPPojV8Mfnrh/Y40E16/c=;
+        b=TJgtO/DjNAdU42LSXBX+Q6HMefU6S3lMyHKpAT+6+5bFEV/gtAkQkTk1OeFV5SO7Td
+         DkbNxJfZQNWwgFjqNHdprlj76oLIEQKUpIy6fmyk5IdzmsrTIU1YNqwWlYtc2TXymP0L
+         AkMLX7qiAIXmtWQBqyH10uPObI0E1HW2mzP8u0EkE7sApx/DebPn2cimPSCTP3CxKJKw
+         rUogUDlnN3GLX+6MF4TMwfnZ2VZLRg8YloxOgdr68bowB4kQRwyL/TsHZzk2SqFQ2TIK
+         kuOKMcYmiEO8KMjEdOAn0vG2xu1RQNMUgmS7VRFt5QFlMkn2ydlFH2Sp6KhGTuyLhmOU
+         7q2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825929; x=1797430729;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XhWhwH2jBcQimJnRxDvl3RzK34u/orGfV8BhznRz1fE=;
-        b=FFQJe33PjlrZ1egM4oRcGxozkzTgVcxhv4Nfjz/joa5g52llWLTmts52GgO6Onl2aq
-         P9jvql+caY9C28xa+BQvmmxbVJez3wtPO5ZhLGr9m0iRO151XO7dBOEL1qmtjxxw532N
-         nkyymELotqTw0m3ddNGQQhl5hwpLRsGoLoaq18lJUnC6vKvl27mdS3M4exemiqAGVd1N
-         XB7Kq+WdhhoeJSYrmIQbBIyGcuZ/ol2Vtf6B0s0sb7pdCK901ihqPUDp4u0r7HX8PL9J
-         wDhyRNdVLDwlWfOnYmNSaiVozh6p0ET1Ucla2Ol+rxA3rm7ftZn6kvIMp/040aqEG2UK
-         Xicw==
-X-Forwarded-Encrypted: i=1; AL+hErGtFxhxl2xCk6r/agpN1d/VZW/03S+P3suv5+bfxoriTtV7HLECEp1vBu4dchS5Or5nm2z2ptKcylLe5yY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+zFjhGnJeILHz7c0v9bIRTmTci87/Vtwq6kvgLWXjrmjLvY4C2
-	WM1+Er0AYzqop0P2BWauu1MnrpA6SWzxpopTsMkUQRj7kynW3YM38fg9l2nDyZ6svUw=
-X-Gm-Gg: AZFdTZdXhObp8xcm5kd4pc7dvmnRr+m3W9ME+hZFf9nzgMLdFPvQBUU8Jqri0pPKEMA
-	GCrac97lLefbshIxk8PPdhoUzWfx///ocnn+10Mhac0aZH7FYKMDOdVdu6IwvTPpovUQWy298Eq
-	sjMINbKw0TUpjeshhiuzpHzI78GdBtsh/m6qSm7lPn5hBwMtzOA0lGlUMCJlJNWTUvklul7BSWb
-	yri2LsCFJXcVlZiwnIEahI0qwFKsC9wkgoEuLtyVlAjhK5NTkidjx5aatcPdhiiPlZfe3ZLPjsj
-	98OEnij/nR/q9+ccuYl0bosnSmy8Tmx+M9ohFRZkWHfuccWWgtJtA6uqnv2kzM0fUCtgEZHjX6/
-	64qVYsOERZS6BiyMvi97LJITVLe0oq814zi/K7rYVA04wDDuzTDjsHY54krn1yV6tV3E9Zsu2rl
-	Vv0KQ9qbCHr7Sw0nZCyV3ToycsiZJWFhp8EMxxZhIWGcX2Qa/Akkf4EruBmE3i/qeiWvRLsB8uo
-	uZp0ZjEFWkho0gsdPpcoeOWdnmfpZUN9jVb4Xxx5UO0/BcUDhhg+fxX5eATaWh63PB23QDfbmje
-	kPL0NOo2Kt9p11iHWdeHrWrrEG3OIM2f9J+s
-X-Received: by 2002:a05:6820:1343:b0:70d:77b7:686b with SMTP id 006d021491bc7-71c299e59d2mr1982544eaf.40.1796825929585;
-        Wed, 09 Dec 2026 06:18:49 -0800 (PST)
-Received: from zippy.localdomain ([76.156.233.211])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm2039032fac.12.2026.12.09.06.18.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:18:49 -0800 (PST)
-From: Alex Elder <elder@riscstar.com>
-To: sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	p.zabel@pengutronix.de,
-	andersson@kernel.org,
-	konradybcio@kernel.org,
-	abelvesa@kernel.org,
-	arnd@arndb.de,
-	gregkh@linuxfoundation.org
-Cc: daniel@riscstar.com,
-	mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com,
-	fabrice.gasnier@foss.st.com,
-	alexandre.torgue@foss.st.com,
-	marex@nabladev.com,
-	changhuang.liang@starfivetech.com,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 4/4] arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
-Date: Wed,  9 Dec 2026 08:18:37 -0600
-Message-ID: <20261209141839.1235590-5-elder@riscstar.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209141839.1235590-1-elder@riscstar.com>
-References: <20261209141839.1235590-1-elder@riscstar.com>
+        d=1e100.net; s=20260707; t=1796825985; x=1797430785;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rGvQdOOIzhybA+y5B4Q5/bvPPojV8Mfnrh/Y40E16/c=;
+        b=SbfWbJBy+Q945rVfZKFoTpVuv1+bSXmYI/1bRYaO5WNJ7nhSP9rIqnrSaZu3qeoiwF
+         J3HSlyWUDNsqfHzArEEALA+TqCPmaDBZf1Kfgi8V+l35L9bpp8pREr4kJdVCF+yi+2Bc
+         kNaOWKl7ye30pg0AjQO2nE2g4Oqwnh2pDPXe26blLYACDQeIaDoiYw2HfFmqXbWFMuLd
+         eTmctapLaer5OEKu15Gd5QBx4tcJ45Fd9Q2+R26cDxrbv8G72n78tMRZdk5BvWnAicG5
+         fp25k6dDp7jYPxr2tvrZBovVInYfYCF5SKNrUtMbmP/78dEHuBCeE0aEpwiC4G+A04BI
+         Yfng==
+X-Forwarded-Encrypted: i=1; AL+hErF8H3GQwPw59WBV1mLBTbGtOAtnKoD+wC+wnImqN9iCyDO3qJGmV+treTqWroWRbGjnOFABHVvxQJS2PDc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wAJ1yvO5KC+nSCfYn3tjYyFf7EVWpIUszWz6TjXVkfGfbYpLY
+	vUmrci2FKWYQLY6Rho2Q83DPzgZVOpyDDnVtos6AKe5rGxcTDlaj93TrbIgAHzVSbcvleQ==
+X-Gm-Gg: AZFdTZdehmfiBsJ0uEI0D2gent3j040E/zCYZ2eVXdjETqdRErEbCQZB+odLB2DJoUz
+	bq4eOpMBpl1jhbSBgF/xAb2Rj79Qd2Wincsh1z0vqaFfixbvKMJQewZAQ7BIiQZNmzZubsMhi/I
+	i6Conxr/rHZ17WF2JPe9xloB+KVnpIr6gokXarWohxUkG2xG+S2ES7zjkO6lqFnGPFpNUbEwj9h
+	dkpGdDGPrdlfoBlhu7mk1kLQhrbG95+aofxkPL/y2lui/eoogQHrp9PfoVTXkVY5qbBQenSyQFX
+	BKd36jlD7gcxro53ph6VEs4wjFAzxl+vQtqqjzIDhc30eBUaiyWOX4fhBym1kkGPf4E2tUChNXa
+	Z1gTraVvcDWjBMtcf+BB4xfwDlMmbTbEFYrHNDo6NkqCachuQ1c0yBvoSeqMBeqnP0i1UaKv5Dr
+	sfAproL1WDsfrssU+ElwJTlDLjxTrrTN0HmGOpPzQIQoavZFWHRNnDQ7uYbRPGAOT9/taQpuVvW
+	ovJ05unx5mvmJBZYb3O7pdDUKrVLa+kUdSn4f0Nv7JO4gfLYJy8SPL+FA8oPWMfVS5zq7dUXD/p
+	uKf3mpLFwCtDHRsnTlXAmJjqVM6hGASF3hHj
+X-Received: by 2002:a05:600c:4747:b0:4bb:6d61:af7c with SMTP id 5b1f17b1804b1-4bc0ed3e106mr63890095e9.35.1796825984751;
+        Wed, 09 Dec 2026 06:19:44 -0800 (PST)
+Received: from [10.185.59.198] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d10704sm37833945e9.15.2026.12.09.06.19.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:19:44 -0800 (PST)
+Message-ID: <a79a3c54-8a35-422e-82f2-38d41267927e@gmail.com>
+Date: Wed, 9 Dec 2026 15:19:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,53 +92,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
+To: Louis Chauvet <louis.chauvet@bootlin.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, =?UTF-8?Q?Ma=C3=ADra_Canal?=
+ <mairacanal@riseup.net>, =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?=
+ <jose.exposito89@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261207084914.8120-1-oaroraetimis@gmail.com>
+ <20261207090522.12675-1-oaroraetimis@gmail.com>
+ <bbb4ca0b-76a0-4cd4-b154-816699ea4738@bootlin.com>
+Content-Language: en-US
+From: Oarora Etimis <oaroraetimis@gmail.com>
+In-Reply-To: <bbb4ca0b-76a0-4cd4-b154-816699ea4738@bootlin.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a node for the clock and reset controller found within the
-Toshiba TC9564 SoC.  Also add a node representing the fixed
-rate 25 MHz crystal that supplies the chip.
+Hi Louis,
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Co-developed-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-Signed-off-by: Alex Elder <elder@riscstar.com>
----
- arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+> What kind of screen are you trying to emulate? That is a 32k*16k buffer
+> using argb8888 :)
+> 
+Hehe, nothing that big 🙂 32kx16k is exactly where int runs out (one
+more row and it goes negative), and vkms stops at 8192x8192 anyway.
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-index 6cdaf5d235461..dc62fc487645d 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts
-@@ -49,6 +49,13 @@ mcp2518fd_osc: can-clk {
- 			clock-frequency = <40000000>;
- 			#clock-cells = <0>;
- 		};
-+
-+		tc9564_xo_board: clock-25000000 {
-+			compatible = "fixed-clock";
-+			#clock-cells = <0>;
-+			clock-frequency = <25000000>;
-+			clock-output-names = "tc9564_xo_board";
-+		};
- 	};
- 
- 	dp-connector {
-@@ -979,6 +986,14 @@ pci-ep-bus@4 {
- 					#size-cells = <1>;
- 					/* Map 0x0-0x1fffff to BAR 4 */
- 					ranges = <0x0  0x4 0x0 0x0  0x200000>;
-+
-+					clock-controller@1004 {
-+						compatible = "toshiba,tc9564-clock";
-+						reg = <0x1004 0x10>;
-+						clocks = <&tc9564_xo_board>;
-+						#clock-cells = <1>;
-+						#reset-cells = <1>;
-+					};
- 				};
- 			};
- 
--- 
-2.53.0
+It's just type alignment: drm-core keeps pitch and offset as unsigned
+int byte counts, and int is narrower than that -- so size_t.
 
+No giant screen, promise :)
+May
