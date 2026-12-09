@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811460;
-	b=lDCXz9udDpqWn1JWXFqua2CcxaTG/eKXgAgSCCsWzxVjvfOhmEqLFUYKzwAG/Kgh+KGc
-	 6F69YCOStvnN0YBVrzxdedY1Q4Rjdqg2clzC6pET3fjYj8SDQSbcWSoX5D7sLzT7s/LRM
-	 HhMUMpCNtqrDMz3BWjfAaz7RckVpYQ0bJhH87LAnkO91BHuZAmpgj6utXzOyqxqmruONl
-	 n9Uh2OBHxT8TxvOhDWfG1NZtaRM1j6KF7EYP9uA7Yl4ik9pZDa86+gP4JlxhZSImFQzGY
-	 p7DDacVW1Ap659J1r/4bXu0vmzWRRNSFLSC8kcoPZoq4+mIjS4oCv6X3uZyUNBlf9hQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811460;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796811531;
+	b=J4djkUXZVXVkOFtmy9kO/5rsLdU4IbUmO7dbSOGqoIhKyofkW4zcedgvtJO+n4tSlt+h
+	 CiiLwd/+5JGWcgkiP9p5buFJcAX7tw7gRavHr9zExLR0NwhXPAwxn5Vl8GRH08N1ab+zB
+	 0lzwHGQ+kfgprxz+H57JxNcYKaID1q1iy9OSIUFQg64nW2z2coRqr8H67sVFZZnS44mBU
+	 UNePLkZsYr9eHXWKQH1ySKMPVkgS1WA5sZLpcG60LpiCivwwB6GnxExGPsaR57bksp+IL
+	 3wkojzZErU2zt6KEr2qtPuvPvnMjOepWhFuyBRpPyA1JQ8rsA7nBqdA7E7fxxVPK78w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qMZHpsGi/4saFwDjoLztlTSsf2fF3QGe/11DPYcqKJw=;
-	b=OSuKJhJaPMMr4XMK7eqcBv/HL8AsLY/gMPTg0hFHnEXZmPTg+VdTW13gRf9w95GLnPLc
-	 DWSuZNWsUNO0uTz39Wtv5OQFr+I3GQNLvALT0TFV/oTSeTpfdZ3xNVgFe69JgYnxeH7YS
-	 6NV1wVnf0y379vxoVA5t6TgQ4yorLM0TS0y0t+iPvt6UxYNNtQHEKnhGotzLARvZ1tfBv
-	 qmXAYifR1YdtU/+zjv/HJ27FofEXjUsDtUVwTUETmRdtaP6uxs//SM9DWOjgt6gm2WR2q
-	 C/5o0SETjo1zD9XmLCx0jNZlB7uFjIvK3XeJwaYj3wzpnmcNJPNeLeKGGZ7CdGhS2JA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVF2KwNb;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=mqq9hwgcrvGhtSMso48QQW3pjoqRE6pw57oNaeMIRXY=;
+	b=X33vsiaQGpdZCa0IjXCKxCn4Yq0xw4N1/RgiZwTqw3Nf9O13CBEcItyMHLvjdDGndAdb
+	 Rpxv1MxUmaJ/ZG39rk3G6zhiq3UiLevSIDvNNF6m0JtH2DZOS3ynj2yR0dNbuiUJoSrFo
+	 8tLyhPNyeIEm+ks2dpXIMCW9kMLs23HeFrvHdHiiowguSrgVb9Z7ns3nC2YSHGyVHqwb4
+	 0wIaB8dSUdnvT4H0U116RVbNJQuzDqBZ5+zn7FCVnYDgg+gXq9L2K9nZar64fMGKC1fNv
+	 AJuTj0D7Y9VpcgoeFZz6re0Pg54B4y3pmct6oeXH8OBESgVkC2pV7T6Iy0q1hR7in8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=thingy.jp;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=D3k8tzs+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9037A606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9037A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15CD1606A680
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:18:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15CD1606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thingy.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVF2KwNb
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491971ac844so626197f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:17:40 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=thingy.jp header.i=@thingy.jp header.a=rsa-sha256 header.s=google header.b=D3k8tzs+
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso1394976c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:18:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796811530; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BOwQHtSdwxFciykHZYiGt7xQpht6sy/sl0/DwvCwPwEIJbH9AlGIgkxlNerzCBFVQP
+         WHfTwbB7xK5KsI9SzqZgBehVCL0BMeTBnApjcHzdsPCqp7wb/L68IGdfY8O9RDHnyoKP
+         fQRtKMKURFKqjH7Y4mf/xixhWA+x0Q08sgCCPceC3nPDTHP6n+9nPRGXHfO9rZjm4ycN
+         /gkNAx1N76M0KrcWQ/ciWhBTRebM7IhZDYMC6BHcuGc552t4CjlxbK9UpTbuqF55rGib
+         uuGIV7SkjHsG2VzHE8fy+DgE2Tzc4gswoOSVJsr3XXPZjX1yp1bGCXM6kSpvuPXV1t8t
+         Dw2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=mqq9hwgcrvGhtSMso48QQW3pjoqRE6pw57oNaeMIRXY=;
+        fh=hPqoITOUzeMXM9I85VSkLbOylb3fLz9aMsMUT2WfhHs=;
+        b=BBsZvZZTJyFzgcmas8ccjYrIM7m0pRRMvAoW33LK0ZIvo4ZD12VfCb93xFRz9ZBmAi
+         ptRGZQ2FM/zVD+S6O+yIUHtVeR4EBK7cjeck3LsW8CoQAAEbvnQTHG/HzXMHW6V+9ibU
+         fbqBtCyPmXdWbLtvKW9QGz1X39CXsqntLY/wDKj4mdmxMTNqd7uhVWwVmv2OOt6Aib7L
+         eR4Y6DvoKChnMI6jBjiJ8uWbixQg4Gs2gpL9IRd1dHF6RKk5Vh+kWTcahcwmKo9q8LnI
+         VLK+inna5oB7nNFEwsNyY5KsQabmkRpx7KQuCMmJgtIpxP/unp2Mq+GnQfhvQldmQB2H
+         PprA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796811459; x=1797416259; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qMZHpsGi/4saFwDjoLztlTSsf2fF3QGe/11DPYcqKJw=;
-        b=IVF2KwNbLLBeMw3CaOmk7DLfz2csrwbdCssl+qcMfwJbJGvInsgHUo+Xv/J0T+gtqy
-         TvbmJBO7F4XJ/JrsLBd8VhBhnrjN865vkDPkLz4bqfMdssc8z5cIl/83vfgUepnucQKC
-         Dn5XvXjhbsmGeVz4dJ3ZmqLA7DuuAnvZmS+7Tk1NJO7QhJDtUHMnV+qEpkd7DgmxSO94
-         mkpbM2MlhPobqUdHLetLF3O+KC9gZhBOE9HqiZb/19X/Y9EyhfsS3GrPM9Dj1TerZ8QM
-         2vh6xqqZMwZxmxkLNDVu1p/RGVKzcdtU8+6d4JXCLouJjl+eijKcNz25GwMGJdrKDa1B
-         WBLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796811459; x=1797416259;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=thingy.jp; s=google; t=1796811530; x=1797416330; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qMZHpsGi/4saFwDjoLztlTSsf2fF3QGe/11DPYcqKJw=;
-        b=oQrATt6sEq0g7JZBTL1Jof//DMpbUH9OKawx/XUhg7E3/HjNE/lHtAtow7EY/O866f
-         sJ6ZPoOrBQpQJgnAVbFha2k+cqfrFJPk065CRwR6vtk+zN3r8ijg6yCxz2QzylyCqDab
-         I0GPgNbmPoor0Aey+Vaeo/om2yDH0w0a+OvZG52zcRi7MgBGE6o8WQCCJL0RwC4uT5by
-         WlKNckF5GNlDNDC82EAXewj7C1DQrOtVdfvJ70a1RZkqOX0KsxRaenbkP48C0G63flzf
-         tV7BNH97NMRjxwyzUBMiwI346Wsr8o5UKQaV5CCeTgJkb4uprmGHYiQDZTf0TciCZyTz
-         P78g==
-X-Forwarded-Encrypted: i=1; AL+hErHaMKuS7BAzGAl/E1WjRGkZXMWqdCTqGEoNGDDbzm8xlmrA40F8MCNP3Bh2CvB7j4cTGbD0jtLn/xe7low=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqt31ob4oDqHDigU3JnAWXOecxXCKt2Esk+BG9kw6s4oSDVz8a
-	ufp02/iqzNwsoqXFNDMTEKkhnuAT1Y3zNpJCuPi+Q+6eMckpeHQ57zAD+ctRU0w7
-X-Gm-Gg: AZFdTZc2xE7VjROiQFY5koxqwUkkEUu1fI7rQINynak7787Kn5jNZSQsRPu5OLTfeMV
-	apn0YV/s6rXDYsod9EYvJdAcSHmiGAvjgdZ/ZcIaidFOSrryqwmUIg28BeDNVaufQ0tBUnfwg2h
-	N8seMnobfStW5m/Jr5R3KMKgQp3NMvx2BPTLiCFvj77kSC04/SGXXkrS+gj5xqr307vfNxaNdGv
-	ooANiJ3wzW2m0zV1KTBoyI3+VZ7RRlE/ySqtE7tXhJwZIAW/sz3Mk59PcoEcSvFk2CiI67jCGqW
-	/3Ar/NgrYbD7MnD7T9xzfM/4M89oKZbRRos9VqKL9YxUj8OKZwAvHveF7vyG4Q/rY0Q2lXW/AHF
-	vkprl3Z9qrFvnkd9Bo6jH51L2xXCl77G/K5BK7LZ5S5uzA+9IpVagUV00dISA0dRcPB2xOL4oxC
-	Tb+RGxtyoRejWCX4/D/anZGRIkmnMrkgr0xhIYt1vA/+YfSB8itCAMPwHrKNl8MjRExPSfIuUgM
-	Xs9BNcrje8YeOIAP8GaW3gJr2kP4rhlnG7rs/Z9fQqtwKG+idRrIKJiqp+zYbfXhJWhALaCgYCS
-	qczPI0XtFea9IiQ5BHndYY+Jd1+6ilnhRIErVEGstWoHNRy0nveRssWINKbgh0JK
-X-Received: by 2002:a05:6000:3106:b0:4a6:a5f0:be41 with SMTP id ffacd0b85a97d-4e04a82cc13mr3431908f8f.54.1796811458754;
-        Wed, 09 Dec 2026 02:17:38 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6c20sm5767040f8f.6.2026.12.09.02.17.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:17:38 -0800 (PST)
-Date: Wed, 9 Dec 2026 10:17:37 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Daniel Palmer <daniel@0x0f.com>, gerg@linux-m68k.org,
- linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] m68k: Add and use wrapper for FPU inline asm
-Message-ID: <20261209101737.50b3a76a@pumpkin>
-In-Reply-To: <CAMuHMdUA2qqbEbxQ7M7MvL6ZO=D4iocn+QhCpfSBNiAWiRnRWw@mail.gmail.com>
-References: <20261119123558.2108296-1-daniel@0x0f.com>
-	<20261119123558.2108296-2-daniel@0x0f.com>
-	<CAMuHMdUA2qqbEbxQ7M7MvL6ZO=D4iocn+QhCpfSBNiAWiRnRWw@mail.gmail.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        bh=mqq9hwgcrvGhtSMso48QQW3pjoqRE6pw57oNaeMIRXY=;
+        b=D3k8tzs+B74MqVhJH4Pg3nciibTROn570gaGtNJw5MV4gd5dt6kPy8g6HOnu/UwMdd
+         wtERz4R7FhURHV+HkU16v1iqw5prVjWwdwh4sconLnFFTphDERBEyAaN6q9xk9LFvJoP
+         48eAoidHYRUlgSikMFUvQccWm8uzL2QSby/Fs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796811530; x=1797416330;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=mqq9hwgcrvGhtSMso48QQW3pjoqRE6pw57oNaeMIRXY=;
+        b=gc3jr6lQX16+yL+7IExvvzOwXofgMy0itPeOB83WsG3hCh77cvvoouNP4/W9H0po9e
+         sr8T6ZaLgn0cuqZIjFPApW7LXO15Evz6e59i7dTKHWTDBCYVIhxdMnap2sT/FviFdb2M
+         DAme0bVLseQhD4BQvyOtP8LHKsZOI9BuSdT8SUQO0AUhwdz9leB1KfkLt7fGkG2m5lwF
+         Jo+9MT/OLVyfV6w+o9ooeifH2Zj4ioxddywv4oataL32A+dASQl+M8wJ3HgLlpa4NrBl
+         8dh6htwXJ39BiG7hvbEObs+HK+2pY9nKvwRghhxAOkWLKWS2gslQoh7A4AaV7cTlSa1E
+         as8A==
+X-Forwarded-Encrypted: i=1; AL+hErF+4I8oRWwD1D3ZwbZIBubyXrAPE67Ls41+svHFiPgCN3CyHj0kjkyrdwecKXenoY/8UAMoyxeQUMY71Wg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/j9Kb8veeYg2+hJK6KD69IC12XcGM62EI102x5jfwARIEjmCX+
+	Vo3jNCGtqJhu30pOEWkNWkzmn1LotesCDkgtrYFTANEheCTucvtVTPdmjyEZClLBgOZiSlUYomR
+	KrzoaoLNmWqh4NOFDyUIcFcOSUWjnNDb84khpWDIljQ==
+X-Gm-Gg: AZFdTZfyEu1WMU7wqeZgWO2wlIO/vIOAaSzId/exOjQvaUqokb1h37fb5deUyTQhaG6
+	OR/uCcz21BIXwmBWgja6VmQrDBsBphyuGgmpA8dbtknpjK+j4IYqGBuuw1Zjw1ojriV7bM/Whas
+	GmNVFJ6VWE0gi8DFIYe+GFaKA4hZx2M53Bmj2h8BGr1PhjdC0eUAah9aBnLYPO6s7eptBxRgSM0
+	xfEt8ynHerAyt4cTD53f3vyYUDj4tw/HZZMsat6Mm4AkHx50QEzb4qNET9nGMn2urDzS4UN55Tw
+	hTUDqrarCbmMetPTfnhjIgTfNj2banU/CkyPbjW6wdI0pOdTK4Bh+nGgCdIrKtsild4+eHJ0IjR
+	zaWQZVIUKh9MDG+e1mZtLs7Eyu1Ou8klqjqa0EA==
+X-Received: by 2002:a05:701b:4247:10b0:1b3:a22c:7f37 with SMTP id
+ a92af1059eb24-1b5fe8e31f1mr1892462c88.39.1796811530132; Wed, 09 Dec 2026
+ 02:18:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,67 +100,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261208073144.2257688-1-emfox@debian.org>
+In-Reply-To: <20261208073144.2257688-1-emfox@debian.org>
+From: Daniel Palmer <daniel@thingy.jp>
+Date: Wed, 9 Dec 2026 19:18:38 +0900
+X-Gm-Features: Aa3M54og7wvC_i5CfKDcJrkLwyDnZKWL5LA1czDoD26PfC3i0zS_GqBQDjXFJcU
+Message-ID: <CAFr9PXng9w7uwU7ZA6Aff+2mGsfU=WmSn_sZOVLrRpWzctvfgw@mail.gmail.com>
+Subject: Re: [PATCH 0/4] arm64: mstar: add the M7642 SoC and the FFALCON
+ 65S535D Pro
+To: Emfox Zhou <emfox@debian.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, arnd@arndb.de, romain.perier@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 6 Dec 2026 20:57:03 +0100
-Geert Uytterhoeven <geert@linux-m68k.org> wrote:
+Hi Emfox,
 
-> Hi Daniel,
-> 
-> On Thu, 19 Nov 2026 at 13:39, Daniel Palmer <daniel@0x0f.com> wrote:
-> > The assembler will refuse to assemble instructions that aren't
-> > supported on the current "chip". This includes the FPU instructions.
-> >
-> > For inline asm blocks that need to use chip specific instructions
-> > we manually set chip to the one needed to get the assembler to take
-> > the instructions and since chip propagates to all of the following
-> > inline asm blocks in the same source file we set it to generic "68k"
-> > after the instructions.
-> >
-> > The problem with this is that in a kernel built for only the 68040 or
-> > 68060 "68k" doesn't allow for the FPU instructions. Currently if the
-> > above pattern happens earlier in the same file (maybe via an include)
-> > chip will be set to 68k and FPU instructions will fail to assemble.
-> >
-> > FPU instructions are a bit of pain because we also need to consider
-> > coldfire. Coldfire doesn't want the same chip as classic m68k.
-> >
-> > Add FPU_ASM() to wrap FPU instruction inline asm and do the right
-> > chip dance for classic m68k and coldfire, and use it in signal.c
-> > where the fsave/frestore were duplicated for coldfire.
-> >
-> > Signed-off-by: Daniel Palmer <daniel@0x0f.com>  
-> 
-> Thanks for your patch!
-> 
-> > --- a/arch/m68k/include/asm/fpu.h
-> > +++ b/arch/m68k/include/asm/fpu.h
-> > @@ -21,4 +21,10 @@
-> >  #define FPSTATESIZE (0)
-> >  #endif
-> >
-> > +#ifdef CONFIG_COLDFIRE
-> > +#define FPU_ASM(insns) insns
-> > +#else
-> > +#define FPU_ASM(insns) ".chip 68k/68881\n\t" insns "\n\t.chip 68k"
-> > +#endif  
-> 
-> Yeah, an alternative would be to provide static inline functions.
-> Easy for fsave() and frestore(), but much harder for fmovem*...
+On Tue, 8 Dec 2026 at 16:32, Emfox Zhou <emfox@debian.org> wrote:
+> Everything else is deliberately absent. eMMC and USB have drivers that
+> work on this board, but they are bring-up quality and need cleaning up
+> before they can be submitted;
 
-And more of a pain for anyone reading the code.
-You'd still have duplicated asm blocks...
+Are the IPs used the same/a variant of the ones the related MIPS, 32
+bit ARM etc chips used?
+I have ~700 commits with drivers for almost everything on the 32 bit ARM chips.
+It'd be nice to get some of that cleaned up and mainlined.
+From what I remember some people managed to get my drivers running on
+the MIPS chips too. :)
 
-David
+>ethernet receives but does not transmit
 
-> 
-> Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
-> 
-> Greg: are you happy with this?
-> 
-> Gr{oetje,eeting}s,
-> 
->                         Geert
-> 
+mmm I hope the 64bit ARM chips don't happen to have the same issue the
+32 bit ones have where you have to manually flush the memory
+controllers queue for DMA to work properly.
+I have a memory somewhere in the back of my brain that ethernet not
+working properly was how I worked that out on the 32 bit ones.
 
+Cheers,
+
+Daniel
