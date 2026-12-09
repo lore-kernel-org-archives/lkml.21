@@ -1,123 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.62
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796841686;
-	b=hwniVsyzD+0lk2RXhei4SYl0nV0vaIJngoWrl6g709OeuEZoiClUQdDqlvk2p+TCVKCF
-	 YIo/Rv4U0pKzw505JKdj3G5M9zqzsL2eoeX1SyKe9mPmj2Udxb0TS5fU3V3BBNEuX4RdT
-	 7/gkq2ZOwbj5Uw2Qh8zWczzYrR0zBnqFWC7Ah8rKspPfUdj2W/CRya+QibZRc3poZVX89
-	 XICQpMu5BqP2S8hEFiBLiTvdwUGl4GkljlN04CEhTluGi6MokRMcw0bY7Q5klx/KLcQZi
-	 HFs3Wrt+tD2+sdJcB4cBrHS0YjlJK3nKQF/JG2KRHoGad4FDYjpiLRjMtt5Qro5Ei6w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841686;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=b6+sjpp1bkFNQcs5A6qIsMpzOx+1iloSkY7KywcNMB8=;
-	b=Jg9cxmYXcj/A++awC5IxWHUylADe5MxWPgrIFLjE4/KrT6s6edPCvdxSPA3kF96taDXN
-	 ccwK7q+5uS0EcxgingHvKeSvL62HHLGTUaketOqvuZXgdn3jNg4aNsTc+74f1UT3+poG/
-	 Yk87AOfEV5JMoYnA+4cs0a+3y19Of9P+CIjnk9XV/7aPqHeTnlJZmJjwlOdShzZYX2qhY
-	 aFySEIHi4eZNNZ2is8Ojtwdz1fPeZ7PigrfoD2R1PsPZ9VntpL5m5R4VCP6T+nlmXVub8
-	 jFbON3HvJsflrQB/LNN8HrgJu5COfV7bWxfxWTbh1AD79nevVCgG0gZijr0nEgwgKDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gqseamt9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.62
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012062.outbound.protection.outlook.com [52.101.48.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63684606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:41:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63684606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796841700;
+	b=GYC6Hoxyu29h5P4A92jW3dQnmaW3uz7KKR4wGgBq/aGtw0v4EQphzPFbyvT1qWFa4x++
+	 nBLP7T3rfDrbuQUwmuNE7WAT4IwmRpcGqJIqkvUbEFbq7ZtjusfRrhf6ASyQLi5lawysD
+	 Ib9sgdyZbeCTz6BIYvkASiImMlNebMnqh8auTVB4MEfy7hA2Of8fT6cewEjgZbISqEYVs
+	 w8lTM7Wjxj/63QY4jHdX2K9djGqmmG5nnGOzSCQNV6wK+pgjMfhdlDyevpNVQzY+WHu3+
+	 IjecCTH+u631vkj3pgDFl1vcU8iSXRcZj16124mvYpTSNNESrZKgAlcvquP31SKjQhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841700;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=2bzdRrTiEEW1jAdPvkD1FPTGMDzXzF7PxBIC0WCwTpY=;
+	b=21i1n0FEt+WQTeXR9/UTexpj0LYb4boeYUDBGIDSM93+F9b0q1VJmA9H91cwLZO2oRLz
+	 0zLIt06EzaxetrmuYcsyCiApTEQHqMq3TvY10XZtDoxkECd0cGKo4/dVrBlbE0QOq4iG8
+	 mOhpJ7Pdjt9WBF6IDQXfkYVY5SV8nFQQaPUbc3cazKXFUPX9VOjeRp3HeeKCDWBPxrWti
+	 IWjjrzgTDbNlDvwAPf5MhCJnwyiHfSRichH6bddotNb/OTVbq6iDSZePAQ6BeTbMnVNbv
+	 u4IAou4WQZhMC/uXhCGCa62r9UiMeTkE3K0DIa4dZ1XhVY65iF2hEpRiPipSjYTWcoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tl4WFICN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE4F3606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4F3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gqseamt9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ad07hBAZK8jzj2fJaPFy736qdxJKD4YXNu81cWr4dDBCkRaokttQV5679a9TLK3zOVr6/GlQn0uJWFZ2D933UahkBNYRuRgcZHwSP47K5WjFqu6JX31wIR2nLRKxMZBjF5xog9EDPfy530D9aRp+KejSBMMQ2gBWy/stwvsBHj+DOq8SgI7KoLICA8usbom3z5fxtIc07rgzVscs3Xh+6TyMZm8Vpu/HdFb7U+oqhcW5+PfofDjHJOKrvN3MSvDcU3AQ7twgrlb2MiP7IfZ10MHv6bW/eBWbEbhE401XTqdBHYvSyDny0RsraiBPS3k1wywldqEAq4cV3bk1y3T5jw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=b6+sjpp1bkFNQcs5A6qIsMpzOx+1iloSkY7KywcNMB8=;
- b=SgvzmZX7NwciynNT8Lh3UoJzfnyoxLt48Pfaqu7ZWEDyOgE5sMtYjmJ2N5WlsnYExbl0vFqQu26VFHQeOg+/fGADGPMf9NfXrU6lbewkZ8XbilwnZYPwKhTr4aP2qGUuJXzEYG6xEhssmXENsBLhswaotKgfjpWIZNAIRp6h+0EdJa3SPNgvhd9q/ouNRJKNtuKNAnQBXEkTL0d95I9mRzXYvYU4LukpTtfL3mKIqhojxPbdGImK7m1azvnA8V3WDdkgjjG5DGbVH2u3CLWzZkT+2pMEgLPXsg8E/TDM7Txc6OtPOUXlxzDRpnM3pqQln1izYdzyaHiSiebSKKbrYw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=intel.com smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=b6+sjpp1bkFNQcs5A6qIsMpzOx+1iloSkY7KywcNMB8=;
- b=gqseamt9mFwLzTRUew01gwevk8XQu48FPr408fYKIXXSkGKtAHsuFNJXx+kHLqdskrr6b4CoIqGaaV08JX/8TlnqxDZaGeH90ny4PGt1jnvVDyOouI5D9gj+BBjXYnCVfZHrGkfA6goJ/vawXdmBGEKfF1SwJLxIRSUSjl34vcK9hzPyhfNtra/astmlVrcdk+yf6SCoo0XHAfzgdNiMB0yEWG4HgybkWSwzUeB3SgTo8RR30MtoQ/2iNZlkIynaEsnBWhQSTKP6Ui5LjdEF728Cf1Tvp4G/rCMg2CM2g81CmsPeFt6mO5W7YAWTrabbP3EWwQ0/knHc+4dU9+LT7w==
-Received: from CY5PR04CA0029.namprd04.prod.outlook.com (2603:10b6:930:1e::20)
- by DS7PR12MB6213.namprd12.prod.outlook.com (2603:10b6:8:97::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Wed, 9 Dec
- 2026 18:41:14 +0000
-Received: from CY8PEPF00000057.namprd21.prod.outlook.com
- (2603:10b6:930:1e:cafe::aa) by CY5PR04CA0029.outlook.office365.com
- (2603:10b6:930:1e::20) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 18:41:14 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- CY8PEPF00000057.mail.protection.outlook.com (10.167.247.20) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.0 via Frontend Transport; Wed, 9 Dec 2026 18:41:13 +0000
-Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 10:40:43 -0800
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by rnnvmail203.nvidia.com
- (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 10:40:43 -0800
-Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.129.68.8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 10:40:41 -0800
-Date: Wed, 9 Dec 2026 10:40:39 -0800
-From: Nicolin Chen <nicolinc@nvidia.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-CC: Jason Gunthorpe <jgg@nvidia.com>, "joro@8bytes.org" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, "Catalin
- Marinas" <catalin.marinas@arm.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, "rafael@kernel.org" <rafael@kernel.org>,
-	"Danilo Krummrich" <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "aneesh.kumar@kernel.org"
-	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
- Shrivastava" <praan@google.com>, Mostafa Saleh <smostafa@google.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
-	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
-	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 2/6] dma-mapping: Let a device declare that it reaches
- private memory
-Message-ID: <axmgpw2mGQTuc8ER@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <53daeafc85d0476b3add7cbaf897db1e935b658a.1796069375.git.nicolinc@nvidia.com>
- <CO1PR11MB483500FCCBAA5A8C6EA103F48C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tl4WFICN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF2861476;
+	Wed,  9 Dec 2026 10:41:35 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F190C3F871;
+	Wed,  9 Dec 2026 10:41:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796841698; bh=N6H5rLjMW9OoQlGOMGG1KOfI2R0eyxbw+myl/zMy5pQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=tl4WFICNWcq9r4L6oaF/3/C/eaDLXu7mGD7WHjAkKDRr9lEkBIb11GD14ZUCcRSzl
+	 IhYZke4h6dp79dt1ct48KjtcAjz3N1ylA9G5CelQyGPN+SDsahGpgSPynGP6n97+OE
+	 uFT0mF1bKXk6HPmYWAdS2CaRiFvK+xOt8v8iq1KU=
+Date: Wed, 9 Dec 2026 18:41:34 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
+ compat vDSO
+Message-ID: <axmg3oYcGYkp9Z0w@arm.com>
+References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
+ <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,128 +67,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CO1PR11MB483500FCCBAA5A8C6EA103F48C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PEPF00000057:EE_|DS7PR12MB6213:EE_
-X-MS-Office365-Filtering-Correlation-Id: eb6cc6eb-523f-454d-52bb-08df562400a3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|376014|7416014|23010399003|4143699003|11063799006|6133799003|22082099003|18002099003|3023799007|261026140227099003|56012099006|261028144727099003|261021121427099003|261102123227099003|10067099003|261021135927099003|261026121527099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	WU1nLPswtaqBLy3cY1WSd0tdotbNLA5IjRB4p1qvBa6XoZJAuHYeXK1IbZ5tZv0Wd2lhl0MOdkpY+Ne6V7hAGZDaoKPZCNsJcNqv8PvRIo7nGvYSZsFAamMXCJaiZb8JoGGZHOyPDtC5apE2NPn40O2hjUct1J99nPao95aXzIEgIYRoVo4irj0JPakHj5eN1x5VMURYNohQtazb8I8Bu4yUb2UesuvcTeVeXOAlXc5UpZPB3v0eF2ukTbZnwGXOIQv4oczOgyUYaihGy1qXFOdMR+esOZeuL/+0tXsKV+z34rDIWdTO8hdKMsTd9iXW7mobW9WYrFVd7Q0OjBgEHHagVS8ExC5S/xX/MjfSR78VCuD9qpajL4y0xjqqISRxRxAVp5Hy8WNU9TTCrCDIPlTe1HhkhynOuGHXA0OZaUFSI6V5msWUYagf68G4LxVPc9woVMxCfB983n7S1XFHP5k33HxBz/ZJEHvx5jSyMrK6yY1SUzvON+OQkl2t46swWAa89FN337dF3pm/xsxjAsKqn3kbfdB7GQvU4hpV2/JeoEBVPhtw6JySV4gexXyeFfd4JGV61y/Ayr3i7ad8KQ74Q4AGzHLLv6i9dnywJ73WimQlshOrs3d8dcOIG2W8bctXJPKBH7kD6To73MkC6S1VH/aeCP7gKhSOMRHsbwbDsV2olg7QkFjxS/kVLdoCM5mVc+wpH0sEb6QdF9FoUg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(376014)(7416014)(23010399003)(4143699003)(11063799006)(6133799003)(22082099003)(18002099003)(3023799007)(261026140227099003)(56012099006)(261028144727099003)(261021121427099003)(261102123227099003)(10067099003)(261021135927099003)(261026121527099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	tj+AcaEmGju9z4ZiI3jKv1UzIeMr6BJEO+YtpnqEfSERkETM8YlPEJIlAYOxd2w3P3uqDItBLKaxp9S0xXyvz3JHQOXWA+kqjFY58lDYN5UUZXfrW0k8VA64mlYktzm4HZzESA10WP5iOf7y18WlZ3ggiSwLivoK8WFCvjbigbdap4USTezoSDOq4NKDMWjVp0eFYFdBRJUTlBRfXrN68hKmi1H+R80u5T4Ywx+/uTKJIlC7QpLcRKbIyERkqTUzSX36w4fyvX4Csaztd1lTokPpWuXzBzVkWnDgtXwqvQiHZRX2e9YiyoBI4YFdwmw3CBllWkjNkJU+6DEr7PUVsSqZQE38NeBVQjcZHChMoTXfO0t0egt94kATV9iFVlhTJgqpRoLzCv6/YN3jkl4L9eStUJiq3Rzk3Rfm/UmL+d5CGZqTxKP9zpv6VVi+QcZT
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:41:13.8474
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb6cc6eb-523f-454d-52bb-08df562400a3
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY8PEPF00000057.namprd21.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6213
+In-Reply-To: <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
 
-On Wed, Dec 09, 2026 at 06:00:21AM +0000, Tian, Kevin wrote:
-> > From: Nicolin Chen <nicolinc@nvidia.com>
-> > Sent: Tuesday, December 1, 2026 3:34 PM
-> > 
-> > Inside a confidential VM the HW controls how the DMA translation works. It
+On Wed, Dec 09, 2026 at 09:00:04AM -0800, Linus Torvalds wrote:
+> On Wed, 9 Dec 2026 at 01:27, Fuad Tabba <fuad.tabba@linux.dev> wrote:
+> >
+> > Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
+> > __ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
+> > that take operands with the "rZ" constraint. The compat vDSO includes
+> > that header and is built as AArch32 code, for which clang rejects the
+> > constraint:
 > 
-> which HW?
+> Oh, interesting. I just copied the array_index_mask_nospec() case, but
+> obviously with the zero register case.
 
-Hmm, it's just the confidential HW. I think it's quite clear by
-reading through the entire paragraph?
+We got lucky I guess with this function as it didn't reach gas in the
+compat vDSO build.
 
- "The state of this HW control varies ..."
- "It reflects the current HW configuration ..."
- "True, if the HW allows the device to DMA ..."
-
-> > boils down to a single bit, either the vIOMMU is ignored and only a bit of
-> > shared/decrypted address space is reachable or the vIOMMU is used and all
-> > address space is reachable. The state of this HW control varies per device
-> > and is an input to the DMA API just like all the other DMA parameters, and
-> > defines the rules for how the DMA API builds dma_addr_t.
-> > 
-> > Only one bit is needed, so add a DEV_FLAG_DMA_CC_PRIVATE. The bit only
-> > has
-> > meaning inside a confidential VM and is to only be consumed by the DMA
-> > API.
-> > 
-> > It reflects the current HW configuration:
-> >   - True, if the HW allows the device to DMA to the full address space
-> >   - False, to keep the current confidential VM behavior of the DMA API
-> >     unchanged
-[...]
-
-> > Like other DMA API parameters it must not change once the DMA API is used.
-> > Basically it should not change while a driver is bound.
+> So I get the feeling that pretty much *everything* in that header
+> should be protected by that
 > 
-> 'should not' is weaker than 'must not'. Not sure about the point of the
-> last sentence.
-
-OK. I'll drop it.
-
-> > diff --git a/kernel/dma/mapping.c b/kernel/dma/mapping.c
-> > index 82e701648d604..ded585b39fb92 100644
-> > --- a/kernel/dma/mapping.c
-> > +++ b/kernel/dma/mapping.c
-> > @@ -501,6 +501,27 @@ static void dma_setup_need_sync(struct device
-> > *dev)
-> >  static inline void dma_setup_need_sync(struct device *dev) { }
-> >  #endif /* !CONFIG_DMA_NEED_SYNC */
-> > 
-> > +/**
-> > + * dma_set_cc_private - Set whether @dev can DMA to private memory
-> > + * @dev: device whose confidential-computing DMA access is being
-> > updated
+>   #ifdef __aarch64__
 > 
-> not sure what 'confidential-computing DMA access' actually means here.
-
-Maybe:
-@dev: device whose DMA access to private memory is being updated
-
-> > + * @private: whether the device can DMA to private memory
-> > + *
-> > + * Called when a device is known to be able to DMA to private memory.
-> > + * For architected CPU integrated devices their kernel drivers will
+> Or maybe this should all be written as macros? I do note that almost
+> everything else in that file is macros, but the new __ternary_nospec
+> stuff copied the array_index_mask_nospec() case which isn't...
 > 
-> still no idea what 'architected' implies here and why CPU integrated
-> devices are special here.
-> 
-> > + * self-accept using a driver specific validation. Other devices will
-> > + * have a userspace managed process.
-> 
-> 'userspace managed process' is vague.
-> 
-> > + *
-> > + * DMA mapping must not be active when this flag is changed. For CPU
-> > + * integrated devices the driver should self accept early during probe
-> > + * after validation. Other devices have this flag set automatically
-> > + * before probing.
-> 
-> does 'other' include *non-architected* CPU integrated devices?
+> IOW, I'd like this to be a bit more consistent and logical - because
+> the bug happened simply due to copying existing practice.
 
-I reworded to:
+Not a strong preference but I think a guard would be easier, covering
+array_index_mask_nospec(). Even if we turn those into macros, they don't
+make sense for arm32 vDSO.
 
- * Called when a device is known to be able to DMA to the private memory. A CPU
- * integrated device, such as the IOMMU itself, does not go through an IOMMU for
- * its own DMA. Its kernel driver will self-accept with a driver specific check.
- * Every other device, like a TDISP PCIe device, must be accepted into T=1.
- *
- * DMA mapping must not be active when this flag is changed. So the driver of a
- * CPU integrated device should self-accept early during probe, after the check.
- * The driver of any other device never sets it. Once such a device is accepted
- * into T=1, the core sets this flag for it before its driver probes.
+There was a time when we had vdso/compat_barrier.h. It's still around
+but I don't think it has any effect as we ended up including
+asm/barrier.h directly and its macros get expanded before the compat
+one.
 
-Thanks
-Nicolin
+I think we should limit how much we include in the vdso, or at least the
+compat one. Something like below (claude helped crafting it and
+testing). Not a fan of the guard in asm/barrier.h but we could introduce
+a generic vdso/barrier.h and include that instead of asm/barrier.h in
+the vdso code. Anyway, the quick hack, without dedicated vdso/barrier.h:
+
+-------------8<-------------------------
+diff --git a/arch/arm64/include/asm/barrier.h b/arch/arm64/include/asm/barrier.h
+index a81bcdcf12bf..052ee1b35263 100644
+--- a/arch/arm64/include/asm/barrier.h
++++ b/arch/arm64/include/asm/barrier.h
+@@ -9,6 +9,14 @@
+ 
+ #ifndef __ASSEMBLER__
+ 
++#ifndef __aarch64__
++/*
++ * The compat vDSO is built as AArch32 code and includes this header via
++ * vdso/helpers.h. Only give it the AArch32 barriers.
++ */
++#include <asm/vdso/compat_barrier.h>
++#else /* __aarch64__ */
++
+ #include <linux/kasan-checks.h>
+ 
+ #include <asm/alternative-macros.h>
+@@ -255,6 +263,8 @@ do {									\
+ 	(typeof(*ptr))VAL;						\
+ })
+ 
++#endif /* __aarch64__ */
++
+ #include <asm-generic/barrier.h>
+ 
+ #endif	/* __ASSEMBLER__ */
+diff --git a/arch/arm64/include/asm/vdso/compat_barrier.h b/arch/arm64/include/asm/vdso/compat_barrier.h
+index d7ebe7ceefa0..eb8d001f4261 100644
+--- a/arch/arm64/include/asm/vdso/compat_barrier.h
++++ b/arch/arm64/include/asm/vdso/compat_barrier.h
+@@ -7,29 +7,19 @@
+ 
+ #ifndef __ASSEMBLER__
+ /*
+- * Warning: This code is meant to be used from the compat vDSO only.
++ * Warning: This code is meant to be used from the compat vDSO only, via
++ * asm/barrier.h.
+  */
+-#ifdef __arch64__
++#ifdef __aarch64__
+ #error This header is meant to be used with from the compat vDSO only
+ #endif
+ 
+-#ifdef dmb
+-#undef dmb
+-#endif
++#define isb()		asm volatile("isb" : : : "memory")
++#define dmb(opt)	asm volatile("dmb " #opt : : : "memory")
+ 
+-#define dmb(option) __asm__ __volatile__ ("dmb " #option : : : "memory")
+-
+-#define aarch32_smp_mb()	dmb(ish)
+-#define aarch32_smp_rmb()	dmb(ishld)
+-#define aarch32_smp_wmb()	dmb(ishst)
+-
+-#undef smp_mb
+-#undef smp_rmb
+-#undef smp_wmb
+-
+-#define smp_mb()	aarch32_smp_mb()
+-#define smp_rmb()	aarch32_smp_rmb()
+-#define smp_wmb()	aarch32_smp_wmb()
++#define __smp_mb()	dmb(ish)
++#define __smp_rmb()	dmb(ishld)
++#define __smp_wmb()	dmb(ishst)
+ 
+ #endif /* !__ASSEMBLER__ */
+ 
+diff --git a/arch/arm64/include/asm/vdso/compat_gettimeofday.h b/arch/arm64/include/asm/vdso/compat_gettimeofday.h
+index a03e34b572f1..9ff3f4e074ae 100644
+--- a/arch/arm64/include/asm/vdso/compat_gettimeofday.h
++++ b/arch/arm64/include/asm/vdso/compat_gettimeofday.h
+@@ -14,8 +14,6 @@
+ #include <asm/unistd_compat_32.h>
+ #include <asm/errno.h>
+ 
+-#include <asm/vdso/compat_barrier.h>
+-
+ #define VDSO_HAS_CLOCK_GETRES		1
+ 
+ #define BUILD_VDSO32			1
+-------------8<-------------------------
+
+-- 
+Catalin
