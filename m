@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834270;
-	b=cSqlxGzO1sZfdkxatksU2trRpt8IhTgQpwtlU95DhdVotqbVel1Efl3iSydy3tkgN2Kd
-	 olKOB0x+0uQldAcTXGiKELrrsFpxIR2KMDWJzd019kGyZMklWK21X9016pq9pluY8EA9S
-	 fti1eLuu2x3K2/d1N9nv79BUvjMqLXNXEWsPUFiCRAU+XkHG87XoWtOhgjh6v1p0l76sV
-	 M9GHttLY/c9TSpsIm5zH5EmhAvf1QaKye1B637/bx50h3g+60NzTxDns0WvCXDdfil4QI
-	 z15j7SxPw27Oo8Vjng4NOY1QttheBgowpVBuxd48QAzAZ4H6mvvDWmVmFvAlEJV+c5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834270;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=vmme9GRM+6L3nFVvtWnMF1ffl5aN7WaUvPD1ZLcVcng=;
-	b=tDPPyUurFHrZQ6sl7bw0mDWY73bLFcQ221nMmpHxgPbN8DSsKNl8W98dZ6dw5nPR9gtf
-	 SL77QGxUKQaRGxbPudKNxtXn7Km4xQ/GRpw/pSKn7TRF/HbXBK7TcuMgQ1zXcZexrQIH2
-	 B8LQlBxp7rZ2P7q/3e88B3N7pdcVT1ybrqtClQBn1YKRvvbSyWdEb2ThxFeCCuQqWS0xD
-	 ugUpb7s7Kov0iT+sf2pbIX2Bq4FvL2cGcg71zcpqoEDclKlS+IK+rpjsZG95LcCOtvEi3
-	 L9lAPy/m1KllVMqb5HO0octT6C50cuA/vFICvYezrx0ByJFK+HmWlBqD8UsNHe5SJGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObdcMx9s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94BF606A31D;
-	Wed,  9 Dec 2026 16:37:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObdcMx9s
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796834270;
-	b=KxwQVKP322veOHaf0KzkXMYjzItTIqbn/yO9XrZUvTO1SrGdxilwSVGyd/38u6k2n1Ga
-	 aBItnVAjkjVxXsjHTiYLKaSACr9D+DmI7VfMjpgI28rAE+SbQG67YQASL0Isa3fXjrTzr
-	 /ip6bEe7nNOzZHlS7cvYAckjyShhLk/XPJawX2lfqnZ0x0OYM6dO0es7jG2suqlQPhpbt
-	 AsHl2TFOF/Z4pXMYDxctHrMrCb5gqqzOwR6TL0ERzCNoFYkDYskv2h4e7o01h+8Jb4Dbf
-	 d0vVH7dEexq/sS087M2A6axlsLxLiHKqkoBRU/9RifEG56BemEu0K6A2LvdXFFQ/HCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796834270;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vmme9GRM+6L3nFVvtWnMF1ffl5aN7WaUvPD1ZLcVcng=;
-	b=ip7mLJwy359HQSddijfITKDGtDhu3qvB7unvIs8lWf4T/JAPuZ1YycevZVV2wPj72VcD
-	 Cl8JsF2zVaTccaYhrnNDCzws8nxmz2hYGgvvBrCgH8OaFhPUkMaYpa5kTOQPd2lRpMt30
-	 GohDbqCG5yb4T0GwgaHnHCxzar/DC59eamnbV+uA5UvOoV/jfEX45kmL6RZRs33NAKW+A
-	 +y1OLpOAiSydAyecUb/FIe4xha2fcrXF8YCQt1zlrbIJHt7vtfUnP61/huh3Hj/03eOst
-	 92rhEsskmnKcdX2ryhkCbyqhThcAMoSR+Z/TXPyceMGhdAy5jHXnvm3LEgAoQ2+yXhg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796834314;
+	b=igZPk4Tfp0vxZKelngWPtNcllia3xGHMDaNLTu8iKoLFJCyXv1lv/ol3fLbdv6KelJg2
+	 8nLTd37pJi/IZ0+k5v8qPwA/m7fnDeAHV0vKH+E4+rQMCsZ27hASSq7gSCqXUb+Kf9mcB
+	 965WOw+v4jdGKsNMRMw+EtDrpnF6phuk50XMqoRqpOtzS1B1jACYv4P99C5OXTTmVcrnF
+	 3Osk4shtvRMb3LzLUu+5qm/kLT+pqR3L8C1Wv4sls/cBvsoEkE/788wY1h0JMXXuRIW/r
+	 WqD+jzxqTrnf20XMYUdqGIiKnyjCbpfDoQRKzM2Rd6s8VKg3ZqAvqddwBF9uC/xXSMA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834314;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+	b=SWPYZgWpQB5VZcv5FRQ0AhKLhKTyKKKw9EuUBCgaMTzPxuzvbERjUAOyHnvUifgkxAh9
+	 8dqHrjyTV/WZ72CWIJ17PAZtxNJc+ngcpab1egN3pbHzWvds6etd6jntnopzP2GbT0LXB
+	 2xSS5npwxFiwoEHv5xbsgP44/yVykTzy47R/tQw0cDUY8NBlz6wG7Ui71tr9Qx3aV5e4C
+	 9wxc3KS1haWHd93p2tLlWCetsmgSlv3Csk3WYGowYCyciHoYIe7Cjpy8kR4Z99NC2fCVe
+	 0dqWHQOUeuxCK/iKz+ktriA2BB0dLhpx/fgzYzvlAQtp/dJgMbfNA68nPYJGIPyXgRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FDt+xNws;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 134B01F0092B;
-	Wed,  9 Dec 2026 16:37:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834270;
-	bh=vmme9GRM+6L3nFVvtWnMF1ffl5aN7WaUvPD1ZLcVcng=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=ObdcMx9szFPKUv/vz3S0kYWC691f9EWwUq/qWcHCxx6XlEui96qfIKgYAjWxfaYKv
-	 ZTxZqAtl0KDz5bOa6yTLYi0WD38kBXQLFuv+vYGY3H6JuNUxAVLPY9YtK519OeWFhx
-	 iljVcGhHqqTo9NF27gipLb9D1qyyz1hJQKnAEeneEJ1Sc70YEMydXYyyb/NOsmvMaM
-	 sICz+ZWeg+wuLAkMwfwnmeJGuGBlZV3l7ZpwubQZ+McVSmBf+BuSLihLqOa/rK2vap
-	 oJc6b+TOChwhD1uMOt1PF98pPiQcvUKnC+FMMQ6tQK6Ude5occw91molDnpglKWVhA
-	 lSsLeLECYix1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 693DD51A4F;
-	Wed,  9 Dec 2026 16:37:49 +0000 (UTC)
-From: Michiel van Beers via B4 Relay <devnull+michielvanbeers.gmail.com@kernel.org>
-Subject: [PATCH v2 0/3] regulator: Add Maxim MAX17135 E-paper PMIC driver
-Date: Wed, 09 Dec 2026 17:36:31 +0100
-Message-Id: <20261209-max17135-v2-0-83c7d4e04dba@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C81C606A339
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C81C606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FDt+xNws
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e2c860dbd2so4350b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:38:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796834313; x=1797439113; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+        b=FDt+xNwsTQs21/8r0jHM+AVdVeV0dDsfBa5s6/6iOakDUsw8YtgoxZH1VT4w2eoN+f
+         dvwdWchfbaGClCLh7Ih71qI9ZajPfdCg7v2zBvkKI6eu45DUfbm4NRyoiMa1T5zdxJt4
+         uPLMJVMxHFvDlx0qXDIBSf+pa55HNGVpnIZGa+TmMzjlaWskAFeXt4YrXDyOKa0K4pf9
+         NT/7cyUVwFRUYKONGbWqtwhLNQDmTGAaCSqUx4aK8RucabHS5OF1AgWJwmXxGY+aCqBm
+         BsPugQSJjWkq8NDFrqGB5DVgQxRQ+2io7kyGncRZ1FV/gsul84R8zHyBDZdi7GakOWqF
+         XA5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834313; x=1797439113;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YdQXulFWtnsJbfoKg+HZUS6+JYhV5JVs3NWnDbkWoDI=;
+        b=fIJA0oQPyf/h2eHFqT1W2Rp3l0nVfHBPMn70dnUTmO/4Z11llBmwDviM84aI4XxByo
+         8kQ7SadzbJOtJSlgSOqO7wNXY65M45yUgCn9Uf2rQawgyZAdd7nOedAWgdDNLk7LMpnn
+         J6nW8LULHt1tx6CkkPfOQywJMqkEEPMMBNMqRV9XT1xj40gGbG3Gv4Q9Q6kHNIitCZLh
+         WUTT95eBpW+hzfJDBZ3KcFs9OAw+P6EZqKfFxHkYfilWaGewOmK64LnCrRmG1kUKPFfI
+         J+9ZjI9dqeVZgP02J6Lg5p9iQBhzTOQsmdX+gwkrfh6G32PKEb/LGyHmduZqjYA9aQsG
+         +yVg==
+X-Forwarded-Encrypted: i=1; AL+hErG9DnaKOUu0aaw1SV6hxK9A2uQttSbL38xZScxB9uoXJPSAOAHkB4fOIMXf6e3ZdgWCKIzcxO5OnY8Dri4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcSC3abe9ZenMSmcuFvR4eKLRUxFOImYD7pNcShlvL0Oid+nNd
+	N4BDk4pzVISV9i5/ASIxGfAAJIAyyXcgCDWoAvsgaiBVcyzzkU0aCHzTdHRiO7zSkIUjnQXRRQf
+	AMYL7IO9IQO+pFoxtrY1rQg==
+X-Received: from pjeq23.prod.google.com ([2002:a17:90a:657:b0:3b8:4a7b:e778])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3a4f:b0:3a8:786a:cfed with SMTP id 98e67ed59e1d1-3b89d046060mr7854a91.37.1796834312451;
+ Wed, 09 Dec 2026 08:38:32 -0800 (PST)
+Date: Wed,  9 Dec 2026 16:38:20 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,107 +75,282 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJCDGWsC/22NQQ6CMBREr0L+2pq2WqqsvIdh0ZZf+EbAtNhgC
- He34NbNJC95M7NAxEAYoSoWCJgo0jhkkIcCXGeGFhk1mUFyWYocrDez0OKkGMers2etpL94yPo
- roKd5n7rXP45v+0A3bf3N6ChOY/jsX0ls3p/ZJBhnFg2WVvNGaXVre0PPoxt7qNd1/QIGTl29s
- gAAAA==
-X-Change-ID: 20261202-max17135-0e9cb4752f8f
-To: Michiel van Beers <michielvanbeers@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Guenter Roeck <linux@roeck-us.net>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- Andreas Kemnade <andreas@kemnade.info>, Pablo Mazzini <pmazzini@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796834268; l=3495;
- i=michielvanbeers@gmail.com; s=20261107; h=from:subject:message-id;
- bh=aJ0VQTa4b53Ge/CobgdDum7ZtPMSRiV0ZbnSnVfweVE=;
- b=At71ArcjSY9L7381NCMoEFefTJzqYmFFIGJJWtDrkcAq9yFfYtB/OWRX8JCGTc4w8KYGCHv34
- zsP8Y6NZLQnCxwu4Fa7SP5xH1xydYiTnkbAHqy+TtLUD40cbHnRk4hm
-X-Developer-Key: i=michielvanbeers@gmail.com; a=ed25519;
- pk=C+lOje7u3+2x3o2NLMXrwz2veP2++eXfIi9MtYsUo4k=
-X-Endpoint-Received: by B4 Relay for michielvanbeers@gmail.com/20261107
- with auth_id=1444
-X-Original-From: Michiel van Beers <michielvanbeers@gmail.com>
-Reply-To: michielvanbeers@gmail.com
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209163830.476066-1-jthoughton@google.com>
+Subject: [PATCH v3 0/9] uaccess: Refuse and warn on user accesses when
+ current->mm is NULL
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Laight <david.laight.linux@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, 
+	Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>, 
+	David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org, 
+	linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-This series adds support for the Maxim MAX17135, a power management IC
-for E-paper displays. It provides the source and gate driver rails, a
-VCOM amplifier and a temperature sensor. My use case is the Onyx Boox
-Leaf e-reader (SDM636). The board devicetree is not upstream yet.
+Hi everyone,
 
-The layout follows the TPS65185, FP9931 and SY7636A drivers. Patch 1
-adds the binding, patch 2 the regulator driver and patch 3 the hwmon
-driver, which needs the header that patch 2 adds.
+This series comes out of a set of bugs that were found in KVM where the
+kernel can sometimes write to a random process's user memory[1]. Sean's
+KVM fixes for those have since been merged, e.g. commit 2520694e6048
+("KVM: Reject user accesses to guest memory if current->mm != kvm->mm").
+They are still required with this series, as they also handle the case
+where the VM is destroyed from another process, which this series can't
+detect.
 
-The chip keeps VCOM and the sequencing delays in a non-volatile memory
-that survives only a few writes. The driver never writes it; both are
-only set through the volatile registers.
+We hit one of the KVM bugs in production, and it was challenging to
+debug. This series makes such bugs, where the kernel is doing uaccess
+without an mm, much more obvious.
 
-Testing:
-- Onyx Boox Leaf, 7.2.y kernel (sdm660-mainline) with this series and
-  two local patches: devm_kzalloc() instead of devm_kzalloc_obj(), which
-  7.2 lacks, and a board specific supply and preset check. 14 display
-  updates, one of them after a suspend to idle and resume, all drew
-  correctly. The die temperature reads 22.5 to 25.5 degrees C.
-  With the v2 change: two more display updates, one of them after a
-  suspend to idle and resume, drew correctly, and VCOM kept its value.
-- dt_binding_check, arm64 build with W=1 and sparse, x86_64 build with
-  W=1 and CONFIG_OF disabled, htmldocs: no warnings.
+The beginning of this series includes fixes for similar bugs found
+through static analysis with Claude Opus 5.5.
 
-Not tested, as this board does not use them: switching with the EN and
-CEN GPIOs, and setting VCOM and the delays from the devicetree. The
-power good timeout and fault paths did not trigger.
+v3 changes where the check lives back to how v1 had it.
 
-AI disclosure: I prepared this series with Claude Code (Anthropic,
-Claude Fable 5.2). It drafted the binding, the drivers and the commit
-messages from the datasheet and my requirements. The builds and tests
-above were run under my supervision; I checked the display in the
-hardware tests, reviewed every line, and take responsibility for the
-patches.
+ - The check is back in the user copy helpers (copy_{to,from}_user(),
+   the unchecked __copy_*_user*() accessors, the iov_iter copies,
+   strncpy_from_user() and so on), which do a whole copy anyway. That's
+   where the KVM bugs were.
 
----
-Changes in v2:
-- Patch 2: a voltage that the regulator core applies at registration no
-  longer counts as a chosen VCOM. The core does this when the chip's
-  value is outside a devicetree range. Whether the chip is calibrated is
-  now read once, before the regulator is registered. Reported by
-  sashiko-bot.
-- Patch 2: always restore DVR on resume.
-- Patch 1: collected Reviewed-by from Rob Herring.
-- Patch 3: collected Acked-by from Guenter Roeck.
-- Link to v1: https://patch.msgid.link/20261202-max17135-v1-0-beae6b70d575@gmail.com
+ - The user nofault helpers (copy_{from,to}_user_nofault(),
+   strncpy_from_user_nofault() and strnlen_user_nofault()) will fail
+   without an mm, but they won't WARN.
 
----
-Michiel van Beers (3):
-      regulator: dt-bindings: Add Maxim MAX17135
-      regulator: Add Maxim MAX17135 driver
-      hwmon: Add Maxim MAX17135 temperature sensor driver
+The access_ok() and masked user access checks from v2 (originally
+suggested by Arnd[2]) have been dropped: they add overhead to hot paths
+like get_user() and break branchless masked access (Christophe, David
+Laight), and some callers (e.g. drivers/perf/arm_brbe.c) legitimately
+use access_ok() purely as an address-range check without an mm.
 
- .../bindings/regulator/maxim,max17135.yaml         | 155 +++++
- Documentation/hwmon/index.rst                      |   1 +
- Documentation/hwmon/max17135.rst                   |  37 ++
- MAINTAINERS                                        |  10 +
- drivers/hwmon/Kconfig                              |  11 +
- drivers/hwmon/Makefile                             |   1 +
- drivers/hwmon/max17135-hwmon.c                     | 135 +++++
- drivers/regulator/Kconfig                          |  14 +
- drivers/regulator/Makefile                         |   1 +
- drivers/regulator/max17135.c                       | 646 +++++++++++++++++++++
- include/linux/regulator/max17135.h                 |  18 +
- 11 files changed, 1029 insertions(+)
----
-base-commit: b19c571ddc0aa041ffc10e6f655e12c82fe3aff3
-change-id: 20261202-max17135-0e9cb4752f8f
+== Introduction ==
 
-Best regards,
---  
-Michiel van Beers <michielvanbeers@gmail.com>
+Accessing user memory from a task that has no mm is always a bug. This
+can happen from a kernel thread that is not using kthread_use_mm(), or
+from a task that has already gone through exit_mm(), e.g. when the last
+reference to a file is dropped at exit and its release handler runs
+from exit_task_work(). For example, KVM's nVMX code could write to guest
+memory while a vCPU was being freed during VM destruction[1], and other
+drivers may have similar bugs.
 
+Such an access does not reliably fail. The user portion of the address
+space belongs to whatever mm happens to be lazily loaded, if any. If
+the access faults, the fault handler refuses to handle it and the copy
+fails, but if the page is already mapped, the access silently reads or
+writes another task's memory.
+
+== Fixes ==
+
+Patches 1-5 fix or prepare places that would access user memory without
+an mm, or that would otherwise trigger the new warning:
+
+ - Patch 1 makes xtensa and nios2 implement 8-byte __get_user() and
+   __put_user() with raw_copy_{from,to}_user(), so that the generic
+   kernel nofault accessors, which use them on kernel addresses, don't
+   hit the new check.
+
+ - Patch 2 fixes btrfs's io_uring encoded read completion, which copies
+   to the submitter's user memory even when io_uring runs it canceled
+   from a kworker, e.g. after the submitter exited. (The equivalent
+   scsi_bsg fix from v1 has been merged.)
+
+ - Patch 3 makes the sleepable BPF user copy helpers fail when
+   current->mm is NULL, e.g. for bpf_wq callbacks or lsm.s programs
+   running from kernel threads or exiting tasks.
+
+ - Patches 4 and 5 make stack_trace_save_user() (ftrace's
+   userstacktrace option) and get_perf_callchain() (bpf_get_task_stack()
+   on the current task) use is_user_task(), so that they don't unwind
+   the user stack of PID 1 before exec, usermode helpers before exec,
+   or tasks that have gone through exit_mm().
+
+== The New WARN ==
+
+The rest of the series makes user accesses WARN_ON_ONCE() and refuse the
+access when current->mm is NULL, except through the user nofault
+helpers:
+
+ - Patch 6 makes the user nofault helpers fail quietly when current->mm
+   is NULL, before they call into the uaccess helpers. Many of their
+   callers, e.g. BPF's probe_read_user*() and bprintf helpers, probe
+   events, event filters, synthetic events and powerpc's BHRB decoding,
+   can run in any context, where a missing mm isn't a kernel bug. The
+   few callers that always run with an mm (e.g. btrfs's tree search
+   ioctl, or reading the PC after an exception taken from user mode)
+   lose the warning, but can't realistically see a NULL mm.
+
+ - Patch 7 adds the check where the user copy helpers already call
+   should_fail_usercopy(): copy_{to,from}_user() on all architectures,
+   including with masked user access, the unchecked
+   __copy_{to,from}_user() and __copy_to_user_inatomic(), the
+   user-backed iov_iter copies and strncpy_from_user(). It also adds it
+   to __copy_from_user_inatomic(). The unchecked accessors rely on an
+   access_ok() done beforehand, possibly from a different context, which
+   is the path KVM's guest memory accessors took. I'm preparing a
+   separate series that removes these accessors, as Arnd suggested; I've
+   uploaded a draft here[3].
+
+ - Patch 8 adds the check to strnlen_user(), check_zeroed_user() and
+   the iov_iter routines that call into architecture-specific copy
+   helpers.
+
+ - Patch 9 moves the WARN_ON_ONCE() out of line into a single __cold
+   helper, uaccess_warn_without_mm(), while keeping the current->mm
+   check inline. On architectures that inline user copies, this saves
+   44 KB on arm, 19 KB on s390, 16 KB on arm64 and 7 KB on loongarch
+   (and costs +25 B on x86_64). Full numbers are in patch 9; with it,
+   the series grows vmlinux by +919 B (+0.002%) on x86_64 (defconfig +
+   KVM) and +24,601 B (+0.057%) on arm64 (defconfig).
+
+What's not covered: paths implemented entirely by architectures, e.g.
+get_user(), put_user(), clear_user(), and direct users of
+user_access_begin() or masked/scoped user access.
+
+The check also cannot catch a valid mm that isn't the one the caller
+expects, e.g. when a file's release or ioctl handlers run in a
+different process than the one that created it. Code that keeps user
+addresses belonging to a specific mm still has to compare current->mm
+against that mm itself, as KVM now does[1].
+
+== Performance ==
+
+I measured the overhead of the new check with syscall microbenchmarks on
+a two-socket Haswell server (Xeon E5-2696 v3, PTI enabled). I compared
+v7.4-rc5 with and without v2 of this series, which checked in
+access_ok() and the masked paths unconditionally. v3 checks strictly
+less.
+Each benchmark runs in a tight loop pinned to one CPU, 10 times. The
+numbers are the median kernel-mode cycles and instructions per
+operation, from perf stat -e cycles:k,instructions:k:
+
+                                  v7.4-rc5            + v2
+  benchmark                     cycles  insns    cycles    insns
+  getppid() (no user access)      1293    266     -0.9%       +0
+  read(/dev/zero, 1B)             1434    501     -1.0%       +5
+  read(/dev/zero, 64B)            1442    509     -1.4%       +5
+  pipe write + read, 8B           3165   1627     -1.2%       +8
+  fstat()                         1547    705     +1.7%       +3
+  uname()                         1439    484     +0.6%       +3
+  getrusage()                     1928   1283     -0.5%       +3
+  rt_sigaction()                  1348    492     +0.7%       +7
+  poll(), 64 fds                  6816   8000     +1.1%      +11
+  readv(/dev/zero), 16 x 8B       1913   1921     +1.7%     +100
+  signal delivery + sigreturn     7038   4329     -0.2%      +21
+  pipe ping-pong, 2 tasks/CPU    14634  12985     -0.2%      +19
+
+The check adds about 3-5 instructions per user access (loading
+current->mm, testing it and a branch that isn't taken), so the
+readv() case, which makes 16+ small user accesses, adds about 100. I
+couldn't measure any change in cycles: the deltas range from -1.4% to
++1.7%, with no consistent sign, and are within the run-to-run spread
+(0.3-5%). Wall time didn't change measurably either.
+
+For comparison, I also measured making the x86 lazy TLB mode eager,
+i.e. making enter_lazy_tlb() switch to init_mm, so that a task without
+an mm couldn't reach any user mapping at all. I tested it with and
+without an exception for the idle task, and counted system-wide so
+that work done in the idle task and in kernel threads is included:
+
+                                  v7.4-rc5        eager       eager,
+  benchmark                     cycles  insns                idle lazy
+  pipe ping-pong, 2 CPUs         28814  18794    +5.8%/+408   0.0%/+26
+  1us nanosleep() loop           13775   8616   +10.0%/+244   +3.5%/+51
+
+Each time a CPU goes idle and wakes up, the eager switch costs about
+200 instructions and 900-1400 cycles, even though with PTI the CR3
+write on kernel entry is already paid. Keeping the idle task lazy
+recovers almost all of that. Switching to and from a kworker costs a
+similar amount per switch, but that was too small to resolve with a
+schedule_on_each_cpu() benchmark (under 1% of the ~180k cycles per
+operation). Without PTI, the eager switch would cost relatively more.
+
+== Testing ==
+
+Build-tested on x86_64 (defconfig + KVM, defconfig without
+IA32_EMULATION, and allnoconfig), i386 (defconfig), arm64 (defconfig and
+allnoconfig), riscv (defconfig), powerpc (ppc64_defconfig with KVM HV),
+arm (multi_v7_defconfig), s390 (defconfig) and loongarch (defconfig).
+
+As in v1, I have a reproducer only for the bug that patch 3 fixes: a
+bpf_wq callback calling bpf_copy_from_user(), which triggers the new
+warning without the patch, and fails with -EFAULT with it. I ran it on
+v1; the code in patch 3 hasn't changed since. The other fixes are only
+build-tested. Let me know if you'd like to see reproducers for them.
+
+I fuzzed v2 with syzkaller on x86_64 (syzbot's upstream KASAN config,
+nested VMX enabled) for about 11 days in total, before and after
+rebasing onto v7.4-rc5 (over 80 million programs). syzkaller didn't
+trigger the new warning, i.e. it didn't find any other path that
+accesses user memory without an mm, despite the check being in
+access_ok(). v3 checks a subset of the paths v2 checked, with the
+nofault callers' mm checks moved into the nofault helpers themselves.
+
+== Changes in v3 ==
+
+ - Make the user nofault helpers fail quietly without an mm again, as in
+   v1, instead of checking for an mm in their callers that can run in
+   any context (Alexei, Arnd, Steve).
+ - Move the check back to the user copy helpers (as in v1, except
+   __scoped_user_access_begin() is no longer checked), rather than in
+   access_ok() and the masked user access paths. Checking in access_ok()
+   impacts hot paths and breaks branchless masked access (Christophe,
+   David Laight), and some callers (e.g. drivers/perf/arm_brbe.c)
+   legitimately use access_ok() as a pure range check without an mm.
+ - Pick up some Reviewed-bys from Arnd (thank you!).
+ - Add Cc: stable@vger.kernel.org to patches 2 (btrfs) and 3 (BPF).
+ - Bring back the out-of-line warning patch from v1 (patch 9), which
+   saves 7-44 KB on architectures that inline user copies (arm, arm64,
+   s390, loongarch).
+
+v2: https://lore.kernel.org/linux-mm/20261202023920.595207-1-jthoughton@google.com/
+v1: https://lore.kernel.org/linux-mm/20261026215226.3713941-1-jthoughton@google.com/
+
+Please let me know what you think. Thank you!
+
+[1] https://lore.kernel.org/kvm/20261001202234.3794060-1-seanjc@google.com
+[2] https://lore.kernel.org/lkml/32fad21b-5bad-4640-97df-ef0f638cd9e9@app.fastmail.com/
+[3] https://github.com/48ca/linux/tree/no-unchecked-uaccess
+
+James Houghton (9):
+  xtensa, nios2: Don't use __copy_{from,to}_user() in __{get,put}_user()
+  btrfs: Don't copy encoded read data to user memory when canceled
+  bpf: Fail sleepable user copy helpers when current->mm is NULL
+  stacktrace: Don't unwind the user stack without an mm
+  perf/core: Don't unwind the user stack without an mm
+  uaccess: Fail user nofault helpers quietly when current->mm is NULL
+  uaccess: Refuse and warn on user copies when current->mm is NULL
+  uaccess: Refuse and warn on more user accesses without an mm
+  uaccess: Move the NULL mm warning out of line
+
+ arch/nios2/include/asm/uaccess.h  |  2 +-
+ arch/xtensa/include/asm/uaccess.h |  4 +--
+ fs/btrfs/ioctl.c                  | 10 +++++++
+ include/linux/uaccess.h           | 47 +++++++++++++++++++++++++++----
+ kernel/bpf/helpers.c              | 11 ++++++--
+ kernel/events/callchain.c         | 12 +++++---
+ kernel/stacktrace.c               |  8 ++++--
+ kernel/trace/bpf_trace.c          |  4 +++
+ lib/iov_iter.c                    | 12 ++++++--
+ lib/strncpy_from_user.c           |  2 +-
+ lib/strnlen_user.c                |  3 ++
+ lib/usercopy.c                    |  9 ++++++
+ mm/maccess.c                      | 35 +++++++++++++++++++++++
+ 13 files changed, 140 insertions(+), 19 deletions(-)
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
