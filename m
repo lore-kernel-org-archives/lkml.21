@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843844;
-	b=iid3kHhg349mTag2sQcKmNVaAO+8Rzdke6pIpdFhoQ6H/i9Ldmx56FqIf0DkiQpXr8Uj
-	 H7COAFzwVchHnUoIyfQ2aY0mFMSUSVqfcWQ7ccgeqocPmyvuWbj8fHSaAnZEUADCzyQu7
-	 lckxV2vXRjcDP25FhuquieEp49Cjd7zCZdI6D9+c+qWJ1YfIUsK5t8ePh1AzwqgLYZsDm
-	 zzqJABmYLzEA3aV6IOOPRyZbLsHtclEWr+E8hmyWyxnuGfs2CPLAkIyhF/U+aX2i2l8yM
-	 AeJ0coTBAJjWnswa/dvdzygBo06QGMtpkcILvaIvtTqfi5Z2ihYARv/rUWovqc1PLyg==
+	t=1796843860;
+	b=idBIiWOp8AXyfjWmGXA9Tu6fOeRanHOKNO8SpuYJ8EBrZLg23zTSg+Ptq1jdyvE+RJoZ
+	 2j5qPxnjRrESH9bAZJn8QTHLhA9mKmh1b5Om8VWINZPsV27aTZUjmhxaff9DyK4OhmfxW
+	 fGq/A/qUagnLv6p4WvpsosnuW6fcfm1vS6/I2CzEle4LaHSiKg2PTyRiS39uw7imczKPU
+	 s0F2d0mPnXDbekkBRho45oAIdoC/q25xPITO7mqNmGoNGWpY31NajNqyTpPH9foR/dxjo
+	 00iLTzUhj15zSHAI/m2GPnz7zo9CzpgsYD3ouoCb1I5lcADK24R36aFjnhFijNalhKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843844;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=SiFsLHml3KMyJlbCQsrLqVs8FvBQeFnXMay9zvzEk2g=;
-	b=I88lAeDABpPtkooWdxMw86r+XWVIAuv3kdV8FNSK+zxeCSJoNsY85rDtH0I9x4HhRU1m
-	 KimjPB/OYzUZu/JhWdiurcTyTSl4Kr301gSrFbYCDtblmSX56wKfv92SkDKIkS4vdlTrT
-	 f/S0c0gYqPEej1RlRgAShP5GfjxBJna+/nyLpLcz2mLYczNivkHdt0rYvDKb721VIW7Rj
-	 bJ485RMjwPVLrT6Z1YUvLZ1lGHH0XcDKmVjyhgbkLciNF8As0BtZxHJfP8mKlLjcg6SjK
-	 eo69vBMrz5UjRFUXzaBDRd2UFL3ghhejR5LJjhFo98gabtg6EaZr3DsWVgHfNFiA7ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843860;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=iJ2QixP1MrVjo4rKAT0FwJcgPOfkHcQgzpQspJDnwac=;
+	b=G8BFbN4bptN+weSZSb60BjtceMhudLFUiKLzXJ+12Cld3LsaZOvp8pdI4ef3+Sz8cpz7
+	 GyfQXSMz9L3cY2XuQ6VecpeAp8oHhkGu+GbKibJndvz+Q6J1mP+JPQkEdIhNyYZLBglWg
+	 ET8pGYJ91VBhIwiWaKHzMxPaBLTTMudCsx1MVpbT2beqg1XNw6vXJXR7dyJ+ZqodPzbr5
+	 U5WWljLKwVqdwNnKLwelammGoRLHJACPJY2ZJ1W+cr8HA3RZZtuzmljp+GHRW0NjLSa/Y
+	 2TSdVD8BrT45cleqltqUDQpx/ankIg+Qi9ueY0liHxUosQtkqh9Vq9g/3LW5idMFChQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHEAmwCs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wrL+9HsU;
+	arc=none smtp.remote-ip=35.89.44.39
+Received: from omta40.uswest2.a.cloudfilter.net (omta40.uswest2.a.cloudfilter.net [35.89.44.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DAF606A31A;
-	Wed,  9 Dec 2026 19:17:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB898606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:17:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB898606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CHEAmwCs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90661F0092B;
-	Wed,  9 Dec 2026 19:17:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843844;
-	bh=SiFsLHml3KMyJlbCQsrLqVs8FvBQeFnXMay9zvzEk2g=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=CHEAmwCsm7phsS1PXennsZzQ3jDS8dGhDE48hBHHYgOR0PKjol4xwmQ8wOapOmPZ1
-	 KkJBRjXxKga0n1eJvKyeQzn2f19XtYQ/sPl0cePWutbD/ywed8mvTJF7ewzTbENp2f
-	 MPJNLyAPp1OzUDe6IPquQ08Ba1NH6on7Wg8qtNyLQFOlZfokkcyA1Gmx07Er3RgadS
-	 peVnfpHTl9uCOuHFxm4ZevNzL7ttfhsDHJzDI2sgWh7J8uT9hD55tVD4QJYyKFK9YT
-	 F7supmF9lLjggjTn3Sgyisv+xkdn+3WDulDE9klEmEaM9E0ITcCjZFMVEcujiy8Dub
-	 RX2LNuzpCkfDA==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id A15CCCE054B; Wed,  9 Dec 2026 11:17:23 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:17:23 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Zqiang <qiang.zhang@linux.dev>
-Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
-	urezki@gmail.com, boqun@kernel.org, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcutorture: Add stop_machine flavor testing to rcutorture
-Message-ID: <b45ffe12-a60f-4412-a071-30fa6cf79195@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261209085331.28472-1-qiang.zhang@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=wrL+9HsU
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id bKfnxb6jeyb4YbNAZx73oQ; Wed, 09 Dec 2026 19:17:39 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id bNAYxPC4F4QrnbNAYxPLmm; Wed, 09 Dec 2026 19:17:39 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b19a953
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=pGLkceISAAAA:8
+ a=3OfnbWqpRXkE7MXKp-4A:9 a=CjuIK1q_8ugA:10 a=CszV_25IrEwA:10
+ a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=iJ2QixP1MrVjo4rKAT0FwJcgPOfkHcQgzpQspJDnwac=; b=wrL+9HsUtV3AvRRJJjij6giIEO
+	M9N+PayikcXF/oWpcRT/AVVjXBvL1FdnBD1vIQdTHpzjfnYyZ8H2LRKc5iGApqR8R7H6ZpQBiCDVq
+	6a4VF1uI28P70FfRVXPsKZMFBhatcI8yr1MiQYiCX9sGFbmisA8HIu4TrCSInZYMejQ4As1lEW+V+
+	wVlYqq+ZNiiLgiwpZARIGrRapbSCWBr29jMKdzAIh4Zb1/WKIj/l2M0u5tc15jl+5F+1z/8X6Yo7P
+	QGel5U+ohRd2sOKIVEJp5xy5XBGLdqShHVf9pL9FWC9huAbz0gIJ/pC53jBE/DqM0FZMgXcqETyPx
+	+lHVGz8g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:52098 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xbNAY-00000000pyc-0UhT;
+	Thu, 10 Dec 2026 00:47:38 +0530
+Date: Wed, 9 Dec 2026 11:17:37 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Aveline Noir <jm5905938@gmail.com>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] hwmon: (coretemp) Add Panther Lake and Wildcat Lake to
+ the docs
+Message-ID: <4090c8ff-0b0f-4e53-9577-095a6ab6b9d9@roeck-us.net>
+References: <e7026f4928d9f969d2d127bf08adf51f9cad971b.1796839950.git.jm5905938@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,102 +87,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209085331.28472-1-qiang.zhang@linux.dev>
+In-Reply-To: <e7026f4928d9f969d2d127bf08adf51f9cad971b.1796839950.git.jm5905938@gmail.com>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xbNAY-00000000pyc-0UhT
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:52098
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 1
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOUOhjTNDej8KjUIeoKSGKVe+O4kCrxt5ZtnlBs7LQ3sBM95kswfkC7XDpjuoibQsU0Zenp49oDYG8v23WyJL5lP+awFWbkBTt5ap54Rej4I7FRDKe0b
+ UCQumpdpxP2VFS7ulBjB/HtheWc8K+VAWBLoCoiK4/YybWvE+wF73nV90k57zzNcxf6oEl6OiT5dxh2FQPAVpNwJK9qiCNcxVbxdQWvdD/E1g9plKmQQYdi9
 
-On Wed, Dec 09, 2026 at 04:53:31PM +0800, Zqiang wrote:
-> This commita add a "stop_machine" flavor that mirrors the existing
-> "tasks-rude" flavor, same preempt_disable()/preempt_enable() read-side
-> critical sections, difference is the grace-period, where the tasks-rude's
-> synchronize_rcu_tasks_rude() schedules a no-op work item on each online
-> CPU's workqueue, this flavor use stop_machine to queue a empty function
-> executes on each online CPU's stopper kthread, the memory ordering is
-> provided by scheduler's context-switch, and per-CPU stopper's raw_spinlock.
+On Thu, Dec 10, 2026 at 04:54:09AM +1100, Aveline Noir wrote:
+> Add Panther Lake and Wildcat Lake to the existing CPUID examples in the
+> coretemp documentation.
 > 
-> Select with "torture_type=stop_machine", currently only limited to testing
-> purposes.
-> 
-> Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 
-Tested-by: Paul E. McKenney <paulmck@kernel.org>
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+Applied.
 
-Over to Joel and Boqun.
-
-> ---
->  kernel/rcu/rcu.h        |  1 +
->  kernel/rcu/rcutorture.c | 33 ++++++++++++++++++++++++++++++++-
->  2 files changed, 33 insertions(+), 1 deletion(-)
-> 
-> diff --git a/kernel/rcu/rcu.h b/kernel/rcu/rcu.h
-> index 7766c827dad5..a39e07effba3 100644
-> --- a/kernel/rcu/rcu.h
-> +++ b/kernel/rcu/rcu.h
-> @@ -587,6 +587,7 @@ enum rcutorture_type {
->  	RCU_TASKS_TRACING_FLAVOR,
->  	RCU_TRIVIAL_FLAVOR,
->  	SRCU_FLAVOR,
-> +	STOP_MACHINE_FLAVOR,
->  	INVALID_RCU_FLAVOR
->  };
->  
-> diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> index 68565d2ba6a0..d56f168e7faa 100644
-> --- a/kernel/rcu/rcutorture.c
-> +++ b/kernel/rcu/rcutorture.c
-> @@ -48,6 +48,7 @@
->  #include <linux/rcupdate_trace.h>
->  #include <linux/nmi.h>
->  #include <linux/perf_event.h>
-> +#include <linux/stop_machine.h>
->  
->  #include "rcu.h"
->  
-> @@ -1240,6 +1241,36 @@ static struct rcu_torture_ops trivial_ops = {
->  	.name		= "trivial"
->  };
->  
-> +
-> +/*
-> + * Definitions for stop_machine rcu flavor torture testing.
-> + */
-> +
-> +static int rcu_stop_machine(void *unused)
-> +{
-> +	return 0;
-> +}
-> +
-> +static void synchronize_rcu_stopmachine(void)
-> +{
-> +	stop_machine(rcu_stop_machine, NULL, cpu_online_mask);
-> +}
-> +
-> +static struct rcu_torture_ops stop_machine_ops = {
-> +	.ttype		= STOP_MACHINE_FLAVOR,
-> +	.init		= rcu_sync_torture_init,
-> +	.readlock	= rcu_torture_read_lock_trivial,
-> +	.read_delay	= rcu_read_delay,
-> +	.readunlock	= rcu_torture_read_unlock_trivial,
-> +	.readlock_held	= torture_readlock_not_held,
-> +	.get_gp_seq	= rcu_no_completed,
-> +	.sync		= synchronize_rcu_stopmachine,
-> +	.exp_sync	= synchronize_rcu_stopmachine,
-> +	.irq_capable	= 1,
-> +	.name		= "stop_machine"
-> +};
-> +
-> +
->  #ifdef CONFIG_TRIVIAL_PREEMPT_RCU
->  
->  /*
-> @@ -5153,7 +5184,7 @@ rcu_torture_init(void)
->  	static struct rcu_torture_ops *torture_ops[] = {
->  		&rcu_ops, &rcu_busted_ops, &srcu_ops, &srcud_ops, &busted_srcud_ops,
->  		TASKS_OPS TASKS_RUDE_OPS TASKS_TRACING_OPS
-> -		&trivial_ops, TRIVIAL_PREEMPT_OPS
-> +		&trivial_ops, &stop_machine_ops, TRIVIAL_PREEMPT_OPS
->  	};
->  
->  	if (!torture_init_begin(torture_type, verbose))
-> -- 
-> 2.17.1
-> 
+Thanks,
+Guenter
