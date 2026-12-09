@@ -1,99 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.147.23.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796789680;
-	b=Vt2ZFbjjyp5urH0McQLa6nP1ROPrwaOvUIZrsP/Vd4OueMEaYgusV7vlqmgIAD0oPXFP
-	 Z8UOevoijPYitN3voIX9Zu3b57qqHxi1VjrU4rRAYCiAefkGW6XRD/uBcUgcw0kY/7+iG
-	 L30dpQ5Zw9MtP3HDqNQfhO5wvZP20v2ggOXmliFlkGUgdN4uK28qYRPMOWgc5+C5g+wZJ
-	 TDQlHrNfP37xP1ekzjEREgvaTicwyYconK4a+IdW1usNkN9YFPLDJsr2PMWklw8k92avl
-	 Cnx43BXewSN7wPd+elw8UScAMfUNhEQtOS1C0ORpIAvNzeYE7jl6o0YXKptYyrj/qoQ==
+	t=1796789681;
+	b=sd5xW9xEqvmf4of6MECIkglASO3KmV+hal/A8enpoZowos+HdhGMjYtUYJrrqzyjE7hb
+	 0Pb6B4RYqCTtkq0zCfeFKlsJ5wljmMl6niwuOrcHgZKwoC528MBsz1QfDCLL32PipEAMh
+	 GWMY5QHbKKUBK2BrRI0tIVn7XSHdVCYLWfcOOEEXuT86q8Qjl418ogX7k4JysQa5288r8
+	 Q9ia/BSLsqKKFta9RYGkTXZfccesipbxpprmtD3SNfaPAiIpaKknccIDlig5sQImdexTZ
+	 TF2XgMJw/tMGZ7wk+mpXTX5DrC8gI0JIi/yWFSsl5I8GsgBlJUcqoocq8GxfAfUHr5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796789680;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sUYLrElNuE/8i6/NNdq9ZuhoRQoWcIYKFou5C+XztPQ=;
-	b=Aa6330+I/uDYv6Fu2a9T7J1ie3hN84AcvCtPs7w40goX53STKvXR59RCrnwEpUx3HU6c
-	 5C/DzUsOrYfC9ccdt5YxO+kW3SsTaFFgCWGdEcFY854ylZQlcZRN6l4W+HjoZNgPRu0kW
-	 wrR9KIOHgeXDty44WVgVQ7WevED6yWJ7UkhoEETTzCpLceOuSuzS1Vwj7++kRfocDGCyD
-	 oGI99KEeqCBiZpKIQB6nePG7kOHmGNz/HS76YbzRsZfholaoECIxiIgnFitj5XBxWTbAS
-	 +Ibrwh1QJ0Qfee0i/uOJQ55a4Sr4JI12Y++ziQ4011t1l1Udc3U9J7vrzyNPXOeRkrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796789681;
+	h=DMARC-Filter:Received:X-Original-SENDERIP:X-Original-MAILFROM:
+	 Received:X-Original-SENDERIP:X-Original-MAILFROM:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=sQaE2PfP9GbT2rxHE7wYs+iSItqIqAPZhUgFEez858Y=;
+	b=n5IdJxejKLQSq7zduVjFS71lrXT5+SNydkNr1NhvL56w4e803upiCkPFFAT6GdazeG13
+	 IyN7s7ofeM0Bw7BtQPhH9swA91EgX/pNbW/oMkpoB7/gB/m+sEUR+wq3L9D/Ut2JAC0F9
+	 TOXfDvgob0LSz2F07vuy5yuQfO7eB50QcsYcq3CLOCH6tWq/Rf7lK9wET+sHKff5OtHPO
+	 CueiTw/itZpHdwKYPPijO/k5H3yIhvEbCMaqVW9M1qWgraxCEfw9Zb46IrBtUmT88OKUC
+	 BKL+tdplCyA8g/GhsH/tfvzyRpHtEOYtlRpv6+4NuXg1OUTNnCUa3qQxDMjcv0YC/gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdeTVsI8;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lge.com;
+	spf=pass smtp.mailfrom=lge.com;
+	arc=none smtp.remote-ip=156.147.23.53
+Received: from lgeamrelo13.lge.com (lgeamrelo13.lge.com [156.147.23.53])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28FA606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F09D606A32F
 	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28FA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZdeTVsI8
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso413458b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:14:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796789679; x=1797394479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sUYLrElNuE/8i6/NNdq9ZuhoRQoWcIYKFou5C+XztPQ=;
-        b=ZdeTVsI8RY97WdzP/UHQQV0qmYYOQYWp7YOprrsoGaaiIRxc3FxDOznzjHZq0FIMAr
-         ZO7jIyukZ5NriKwRUH/77lSuwbDDtMlIe34N9bXyqNWThiCsy1uC7i58Frac20McFYyu
-         CMKtkQZPCAYsgPHPPmmyOcnHQvn9oOxy2UqFrwkHrJubMgaTmx+VDfZivhEBzgqaVUu+
-         UtwF9FwqrVgQ5ZvBDgA4VJenl41GzfSHuHjXDfr6objQmM1VQqJvem8EMyHldCaVr+nd
-         cda28Ne0rs2uaFJCzbqMZw5ewNJAuU4N+89A19oml383olmHmmlI/6/k3XLIKcFeu1OC
-         jIYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796789679; x=1797394479;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sUYLrElNuE/8i6/NNdq9ZuhoRQoWcIYKFou5C+XztPQ=;
-        b=qgwkwjwebWHjjTH+tabB6ySVh7AJjoDMZ4O9JD2Sw7GZCez/3KrTF6cNTshJklPO09
-         ySsuP2xoHPsIjIoGGPtCyoVwUS6C+zMwJdCtvkggOJztYjbhDXzmj2TPuFEQ869NtDd4
-         cfmnSwoptpUNGayszBh89YiS4Yb4pe5ecFAtFcNOEq4hP/MJ8OdLZTmWXO744hJRYLAD
-         pgx3VFmGy9+v2AI5H4vgrfBEhMeAstAC5qt3q758IvwVZd5hlf9LsLfnbjpa24OBdeP5
-         7er39A/CYD/n/nsf+tt0BfilWUu0DBB4Z/ApDp/w6DsYy3EZg154zLnYhQvWmpMOaYEa
-         N4Rw==
-X-Forwarded-Encrypted: i=1; AL+hErHWIBwjL+uwHJtmcMGld6ev5lRBZgL6etVXYR33yHOaMuNa1HveqPtK5GFUum1h3iM2V73/OGyfalAid1Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwV+7Vuzs9PPDWpNxNcAUKog0SVHsySewNJO2SyL0+ByLg00ro
-	aeycukHm/FiRDBjc03PyYgl4HGlEnG1apYLyQ3q8R3Nb/YnFs/QYeKap
-X-Gm-Gg: AZFdTZeY7MetFxwO2acTp4mhnbQpDS9rfb3YGC/mFrnCm2FFxy88hWtpGdDzC9WHvnk
-	aRsPjrIpYe5Qsw0P2Z99xFYpzlDyBrjA/Wdp+85hvy1zmlJcSqvtjkRXLXv1VSGLQqcDjxw/tpj
-	Bfd3wCodVeeUt7rra6S5LtE/UKsZNcgFYtD36bZpn18gk2Xb5//k4TihfnPmgsixg0v1UFW+Wc0
-	XLhVWGN1wnow1bNm1Fk+QVsu4SBCCI0oyeFcYzPf5Cu27UoJkfNgbm3ffuqEJJl6hJvIl2ocld4
-	ANXQtn/1oNXsxD85Sp+hONj30Fw6KLfGQXylrpG6p+yy6YB6WB+HozixGqoQNn21DTQHapB1mM7
-	xbowGGNc4r33+YhBUkCopgq/TM754Vhz453GY6gXL4dx0PdBZeV9sXuS7BGHwhpWsf3AWH+X/wt
-	aWk0oB16uBg3QeORAfaJgEl3KFUMhM8EsLQLZhWbRbUYxJ+vPgDa1F/hzYClZ/ksaZAXskEZeV9
-	B01maqx4BWHbIpq2PXo15WKMyRpQ63wkQRtRT5sK10uJAROyZX2YaEG/wwpcHVhaWT3l7Nt0qmB
-	G9frbaYs94g+Yjp45Cb5oaC1Rm2bG0MVkyxGb44P3V2BHyLNGtbqAcd3gB5BBIwvRQxCEA==
-X-Received: by 2002:a05:6a00:21cb:b0:89e:b291:89c1 with SMTP id d2e1a72fcca58-8e4fe62a338mr2046858b3a.53.1796789678974;
-        Tue, 08 Dec 2026 20:14:38 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fbf8cf25sm807604b3a.33.2026.12.08.20.14.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 20:14:38 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Eric Hagberg <ehagberg@janestreet.com>
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Jason Chu <jaschu@janestreet.com>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH RESEND 0/3] md/raid10: fix old data left by skipped and interrupted sync
-Date: Wed,  9 Dec 2026 12:14:00 +0800
-Message-ID: <20261209041400.1839664-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261204174621.3475573-1-ehagberg@janestreet.com>
-References: <20261130193139.1401044-1-ehagberg@janestreet.com> <20261204174621.3475573-1-ehagberg@janestreet.com>
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F09D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lge.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lge.com
+Received: from unknown (HELO lgeamrelo04.lge.com) (156.147.1.127)
+	by 156.147.23.53 with ESMTP; 9 Dec 2026 13:14:37 +0900
+X-Original-SENDERIP: 156.147.1.127
+X-Original-MAILFROM: youngjun.park@lge.com
+Received: from unknown (HELO yjaykim-PowerEdge-T330) (10.177.112.156)
+	by 156.147.1.127 with ESMTP; 9 Dec 2026 13:14:37 +0900
+X-Original-SENDERIP: 10.177.112.156
+X-Original-MAILFROM: youngjun.park@lge.com
+Date: Wed, 9 Dec 2026 13:14:36 +0900
+From: Youngjun Park <youngjun.park@lge.com>
+To: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <her0gyugyu@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Johannes Weiner <hannes@cmpxchg.org>, Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yosry Ahmed <yosry.ahmed@linux.dev>, Lian <lianux.mm@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v12 1/3] mm: swap: introduce the swap tier as a swap
+ priority
+Message-ID: <axjVrPF6qkUJU+Yk@yjaykim-PowerEdge-T330>
+References: <20261202084826.2131931-1-youngjun.park@lge.com>
+ <20261202084826.2131931-2-youngjun.park@lge.com>
+ <CAGsJ_4x_2NZd84G2ymDmVunM-w0O4bTWNvFzTYonDGpcU937dg@mail.gmail.com>
+ <axgOwnOPFp1GHCCB@gmail.com>
+ <CAGsJ_4x5R-og8ietbytY2zSi5QMy6sfqqeX-T-Krqpwo8+QZPw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,43 +67,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAGsJ_4x5R-og8ietbytY2zSi5QMy6sfqqeX-T-Krqpwo8+QZPw@mail.gmail.com>
 
-You asked for a check, so here is an independent run, including ARM32.
-I ran your script unchanged on v7.4-rc6 without and with the three
-patches, in QEMU (TCG, 2 CPUs) on x86_64 (q35) and on ARM32
-(ast2600-evb, Cortex-A7), with mdadm 4.2 and a busybox userspace, loop
-devices on tmpfs.
+On Wed, Dec 09, 2026 at 04:04:50AM +0800, Barry Song wrote:
+> On Tue, Dec 8, 2026 at 10:06 PM Youngjun Park <her0gyugyu@gmail.com> wrote:
+> >
+> > On Tue, Dec 08, 2026 at 04:25:48PM +0800, Barry Song wrote:
+> > > On Wed, Dec 2, 2026 at 4:48 PM Youngjun Park <youngjun.park@lge.com> wrote:
+> > [...]
+> > > > +static inline short swap_tier(struct swap_info_struct *si)
+> > > > +{
+> > > > +       return si->prio;
+> > > > +}
+> > >
+> > > I'm having a hard time understanding why a priority is a tier and
+> > > a tier is a priority. Treating the two as interchangeable seems
+> > > rather counterintuitive to me.
+> > >
+> >
+> > Hi Barry! Thanks for the review.
+> >
+> > Up to v10, a tier was defined through a sysfs interface. Here the
+> > helper simply says that a tier is the set of swap devices with the
+> > same priority.
+> >
+> > As I have defined it, a tier is one group of swap devices with the
+> > same service speed. Devices in a tier are used round-robin(possibly changed when we introduce interface)
+> > , and ordering exists only between tiers. A swap priority already works
+> > this way, so each priority is a tier.
+> >
+> > If it still feels counterintuitive, could you point me to which part?
+> 
+> My understanding of tiers is something like tier 1, tier 2, tier 3,
+> etc. Typically, tier 1 is faster, smaller, and more expensive, while
+> tier 2 is slower, larger, and cheaper.
+> 
+> Also, with tiers, we usually have some notion of promotion and
+> demotion. For example, if I wanted to enjoy life a bit more, I
+> might choose to demote myself from a tier 1 city to a tier 2 or
+> tier 3 city. :-)
+> 
+> I find it rather counterintuitive that tier 100 (priority 100) is
+> supposed to be faster than tier 50 (priority 50). And why would we
+> even have such large tier numbers in the first place?
 
-                          x86_64          ARM32
-                          base   +1,2,3   base   +1,2,3
-  far-recovery            PASS   PASS     PASS   PASS
-  recovery-small-chunk    FAIL   PASS     FAIL   PASS
-  recovery-abort-far      FAIL   PASS     FAIL   PASS
-  recovery-abort-offset   FAIL   PASS     FAIL   PASS
-  resync-abort            FAIL   PASS     -      -
+Hi Barry,
 
-The verdicts match your v7.4-rc5 column, and the failure counts on base
-are the same on both architectures (small-chunk 8/8, abort-far 2/2,
-abort-offset 1/6, as the script prints them: stale regions or copies
-found / checked). resync-abort was not run on ARM32 (no dmsetup in
-that initramfs). One run per cell, no KASAN or lockdep.
+Thanks for the detailed explanation :)
 
-On your first question, one data point for raid1: I added a raid1
-version of recovery-abort-far (two members, 256 KiB bitmap chunks,
-64 KiB written at the start and at the end of chunk 0 while one member
-was removed, then the member re-added; recovery paused at sync_max=256
-sectors, mid-chunk, frozen there as in your test, and restarted; the
-kernel logged "md: md127: recover interrupted." and later "recover
-done."). It passes on base and with the series on both architectures,
-one run each. A control run on base (x86_64 and ARM32, once each) that
-is frozen at the pause and not restarted finds the end-of-chunk block
-still old on the re-added member, so the test does see stale copies;
-after the restart it is current. This is one scenario only, and I did
-not test raid5. I can send the test if it is useful.
+Numerically, I think the semantics are the same. For visibility, we
+could expose proper names such as "tier 1" and "tier 2", e.g. in
+/proc/swaps, and in a future memcg interface as "tier 1 (priority N)".
 
-Tested-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com> # x86_64 and ARM32 QEMU; resync-abort not run on ARM32
+> >
+> > > Would it be possible to drop the tier abstraction entirely from
+> > > the code for now? We could simply have something like:
+> > [...]
+> > > This would make the code more intuitive. We can always introduce
+> > > a proper tier abstraction later when there is a concrete need for
+> > > one.
+> >
+> > After working on the swap tier concept through v10, I settled on
+> > defining a tier by the priority itself. I think this also lines up
+> > with the per-priority allocation queue from Kairui and Lian.
+> >
+> > My use case would still work without the tier abstraction. But I have
+> > been proposing it as a use case of swap tiers all along, and I think
+> > the current proposal fits it well.
+> >
+> > What do you think?
+> 
+> Your use case makes perfect sense to me, and I'm perfectly fine
+> with using the tier concept in the cover letter and changelogs.
+> 
+> However, if the current implementation doesn't fit the conventional
+> notion of tiers, I think we'd be better off keeping the code as
+> simple as possible for now. We can introduce a proper tier
+> abstraction later when there is a concrete need for one and when
+> the concept makes sense in both the design and the code.
+> 
+> For now, I find that it just makes the code harder to read and
+> rather confusing.
 
--- 
-This reply was prepared with the help of an AI coding assistant
-(Claude); I reviewed it.
+I think defining the tier concept the community has in mind through
+priority would help alignment later. Using priority as the term does
+not conflict with what tiers are meant to do. For example:
+
+ - fast tier -> slow tier migration is high priority -> low priority
+   migration;
+ - a fast tier is a group with a faster service speed, so the higher
+   priority is preferred when swap entries are allocated.
+
+It also means no new infrastructure is needed for the tier basic infrastructure.
+
+That is my preference, but let me explain how I got here. The
+direction has shifted a bit from RFC to v13. It started from my own
+use case, and following Chris's feedback it was framed as a tier
+concept. Since the community seemed interested in tiers, I tried to
+push my company's use case while also refining the tier concept and
+aligning it with the community. As a result, two things are mixed in
+this series. landing the tier concept, and per-cgroup swap control as
+a use case of it.
+
+If you think they should be separated now, I can do that. Removing
+the tier abstraction from this series is not a big problem for me,
+and I agree with it :)
+
+I respect your opinion. Since I have thought about tiers over that 1 year,
+I would still like the community to review the idea of matching tier
+with priority. So my plan would be one of:
+
+ - Drop the tier abstraction in v13 (Chris, your thoughts?)
+ - Introduce it together with Lian's patch
+ - Introduce it after Lian's patch, when migration and the memcg
+   interface come in
+
+Or, if the idea itself doesn't hold, I'd like to hear that too, and I
+am fine giving up on matching tier with priority.
+
+Thanks,
+Youngjun
