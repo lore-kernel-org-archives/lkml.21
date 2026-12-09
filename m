@@ -1,52 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834478;
-	b=oOvj/i1YbJEztdmAHCY6nRDYBOYGqYm66NVp9X86u0kyyrxMtfElzX80DVnJoB3BGtz+
-	 DAR+icYmQ0U0Yr9CqIjAjPMXq4Ez/FUvjx+uZTGgrsCplb1eO+qKj/0T3gU+5F+DmhZHH
-	 eL7e5lev1uE2m9q1yZhWccnhrmy5hdr1cTGnW9JDX7aWOyej4NtjvbdjdEeljH3Xf3EB+
-	 SNkR7uuefBVG8NH+Nzoqv3xEzFcY7eK81MJxCesZ8iYZfm1MnfyqRhmRqSFxt1ri5HXLS
-	 b7aqsiyt0l2nWJKR8OSzAJ1yb0ibit0qEVV2TxRnMwndaIzz43dI3I88aU6rQbDtoQg==
+	t=1796834479;
+	b=DyzKmuc6MrIu0LrkkJutAjxpUMsfTQy4REr49uKPZzXIDR91GsomP8HL4zmQC4vWjJ/K
+	 KKrmXOUpDR5UjfC5dnTiZDME9aqoHAjizIyBkx3OMoXSnA4w5Bs3sMF6zd9eMCHaTuEyQ
+	 MojdRLSjHoUspm2uISYqNOWC6bbPTC+LzLEdB3tHG8d5Kdu1pXxidJRRqKNrD45QPq95Y
+	 ZBouHXayDx/tR5je81ZWgE5WKBM7bg/fbF3pUKdgejv96anDAtZwvQFTaoEU/TRalVpwK
+	 MADVSuEu9Hx7tN7ZxwCCmcPk7I+x84pnosyegWICnRZaLVI7NvAaQjXVYjM6YeswQDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834478;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=oGX6TBnVRlB+SwHR1/XHPSWGtkj7XhYhmYbNC1DRlqA=;
-	b=Tl8P2EFsCWurPvEreMcq5cMRNd4FYR+jnYK6Sutldd9c9ZTJsOHkl4g6sMsiww7Qv7JL
-	 xomnWnbjz/73S1l4eAU9VEyT9vN4XxbFtFn/RbmfgLIHzz8ZEWOsgX7uN/AYjQJ7pfrFW
-	 1TsnfQp0R85w/SkkCOvkynBPJO0c29qWt6XM7PXmJU6GKvRzDAHaXEUEdBthzUV5FAwjg
-	 berqvWdsWlMi3whadeej+YTw9YcHv9G6JZZ7poffDnW61v/Lix9XzGZEYHupbCYEAt5zK
-	 3HEOKmkbDLb+w7+eFFt48ft5+UqT355S4AZZIbvLQ374AtSUTp7CY/slS9fom9+yUZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834479;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=C5WMlRGxf4Wkfpuld0dF6gm5pOy0ALtdosgbPFh1oqo=;
+	b=q1n+Hz2ZWxBcaqHuJbRfQZVE/omYeF566crnIbFd9wzByDtvO3egq924akGjI5Zsg9ka
+	 AkXF0EbIBtvDPAgVK3yjSqiUmSrYk51I+TdsyHb4g160/gKjVBrRk/n94doUIX6pSKq5a
+	 5ZB7texXb2vBQAocBLcOAS0aOg84Znnp7LgTK4vWphL63M8HIanmIaB//f/eTmHcBc+Dr
+	 GUWOi2l/mV5TFXeNvLx2EOLY3iHgVdFO95FRU+Ni2LNiLEs8mAc+ZrNk3y9h5pYhjFmUA
+	 IPWYp1NazYlfLVOXz1aNH9u6kb6N0X9Osihxl8uEKMmoA5r33iETF09mcB1WI5mE5bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="b/Vf2//r";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37FB9606A682
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37FB9606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="TfsE2/DT";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57F5B606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57F5B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=b/Vf2//r
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7722A1476;
-	Wed,  9 Dec 2026 08:41:14 -0800 (PST)
-Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5F4843F7B4;
-	Wed,  9 Dec 2026 08:41:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796834477; bh=oAi78svLZKSM+lZpq5+RfTpHDQtdROsBZXdQroeBfLM=;
-	h=From:Subject:Date:To:Cc:From;
-	b=b/Vf2//rZdCWfU5pyUAenbsKYVqMARGcVauwHqfvm8jl//8Cm01y/vUu8H6PDMc2m
-	 wGd9ntxAHJhiRnKvt3Aefs6ujs9BVr98GUXqOmvHRQxO0sja9Kg9CzDbd2uL876eR/
-	 vkcclSOb9uKOKe+n+yqStsPmELnRSf4jeX7W0xnc=
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-Subject: [PATCH v5 00/13] irqchip/gic-v5: Fix misc IRS and ITS host driver
- issues
-Date: Wed, 09 Dec 2026 16:40:53 +0000
-Message-Id: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TfsE2/DT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796834478;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=C5WMlRGxf4Wkfpuld0dF6gm5pOy0ALtdosgbPFh1oqo=;
+	b=TfsE2/DTMQ7h3twBeYM7pho3W/kwTpDP7jnaGqsWkbzd3GT65fi1jOXMHca/VREQ6bwqAi
+	pK16Vb30WZt711d1sPM52OHYeBsujj2lY1I3JIAE103L0DukLeJV9DdHvHtlnCAyQEzKXA
+	kpu6pXjZZZkSOMnLE2LZCh4Os2Dp3Dg=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-149-5Qf_JM6iN92leo6vmbVKpg-1; Wed,
+ 9 Dec 2026 16:41:13 +0000
+X-MC-Unique: 5Qf_JM6iN92leo6vmbVKpg-1
+X-Mimecast-MFC-AGG-ID: 5Qf_JM6iN92leo6vmbVKpg_1796834472
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 55667184B80B;
+	Wed,  9 Dec 2026 16:41:12 +0000 (UTC)
+Received: from eperezma-thinkpadp1gen7.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 9568D1803AC6;
+	Wed,  9 Dec 2026 16:41:09 +0000 (UTC)
+From: =?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+To: mst@redhat.com
+Cc: Dragos Tatulea DE <dtatulea@nvidia.com>,
+	linux-kernel@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>,
+	Yongji Xie <xieyongji@bytedance.com>,
+	netdev <netdev@vger.kernel.org>,
+	virtualization@lists.linux.dev,
+	Jason Wang <jasowangio@gmail.com>,
+	Maxime Coquelin <mcoqueli@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Subject: [RFC 1/4] virtio_net: convert to ndo_set_rx_mode_async
+Date: Wed,  9 Dec 2026 17:41:01 +0100
+Message-ID: <20261209164104.205631-2-eperezma@redhat.com>
+In-Reply-To: <20261209164104.205631-1-eperezma@redhat.com>
+References: <20261209164104.205631-1-eperezma@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,159 +85,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJWEGWsC/33PTQrCMBAF4KtI1kYyk5+2rryHiKTpaCNoJalBK
- b27qW4qFJePme8NM7BIwVNk29XAAiUffXfLQa9XzLX2dibum5wZCjQAAnnbxf549i7p48k/KXI
- gIotVg2QVy+we6DPIan/45vioL+T6qWfaaH3su/D63Eww7f2pT8AFL5SsDRg0J6d3Nlw3rruyq
- TzhnKsFjpmTKmyDgqx05S+XMw7lApeZg3RQ6opKa+UvVzOOeoGrzIUyVX7AqaKZXR/H8Q3PQBM
- qfQEAAA==
-X-Change-ID: 20261102-host_gicv5_fixes-1eeea29d2ea4
-To: Marc Zyngier <maz@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
- Timothy Hayes <timothy.hayes@arm.com>, 
- Catalin Marinas <catalin.marinas@arm.com>, 
- Jonathan Cameron <jic23@kernel.org>, 
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Fuad Tabba <fuad.tabba@linux.dev>, 
- Sascha Bischoff <sascha.bischoff@arm.com>, 
- Sashiko AI <sashiko-bot@kernel.org>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-This series fixes issues in the GICv5 host IRS and ITS drivers.
+Ops locked drivers must implement ndo_set_rx_mode_async instead of
+ndo_set_rx_mode, or register_netdevice() fails. Convert virtio_net so
+it can be opted into the netdev instance lock.
 
-The ITS invalidation serialisation fix addresses Sashiko's report of a
-race between event and device invalidation commands [1]. The other
-patches fix IRS allocation and routing, ITS table selection and cache
-maintenance, ACPI coherency handling, and resource cleanup. The IRS
-synchronisation change prepares for upcoming KVM callers.
+Follow the IPoIB conversion in commit cfd08f09723c ("IB/IPoIB:
+ndo_set_rx_mode_async conversion"): virtio_net already defers the rx
+mode update to rx_mode_work, so the callback only schedules it and
+ignores the address list snapshots provided by the core.
 
-Fuad reported missing cache maintenance and L1 invalidation when
-allocating an L2 device table, as well as unsafe ITT cleanup after a
-device invalidation timeout [2]. The series includes his cache-clean
-patch, invalidates the L1 DTE after publishing the L2 table, and
-retains the ITT if device invalidation times out. The L2 IST timeout
-fix is deferred at Lorenzo's request while he reworks the approach.
+That is safe because rx_mode_work reads the address lists itself,
+under the same netif_addr_lock_bh the core takes for the snapshots,
+so it always sends the latest state. The core only writes back the
+changes a driver makes to the snapshots, and an untouched snapshot
+leaves the address lists unchanged. rx_mode_work is not modified, and
+returning 0 keeps the current behaviour of not retrying.
 
-The IRS changes:
-* Reject allocation of an SPI without a backing IRS and warn about
-  broken firmware.
-* Only program IRS_PE_CR0.DPS when 1-of-N routing is supported.
-* Serialise synchronisation requests and their completion polls in
-  preparation for upcoming KVM callers.
-
-The ITS changes:
-* Serialise event and device cache invalidations, which share the
-  DIDR register.
-* Select linear device and interrupt translation tables when one L2
-  table covers the full ID space.
-* Honour the ACPI noncoherent flag.
-* Use firmware-node names in initialisation warnings.
-* Invalidate the device cache before freeing an ITT.
-* Correct cache-maintenance sizing after limiting the DeviceID width.
-* Release the reserved MMIO region if DT-based ITS initialisation
-  fails.
-* Retain the ITT if device invalidation times out during registration
-  or teardown.
-* Clean a new L2 device table before publishing its valid L1 DTE.
-* Invalidate the L1 DTE immediately after publishing the L2 device
-  table, including when device registration subsequently fails.
-
-Patches 1-12 fix existing host driver issues and carry both Fixes: and
-Cc: stable trailers. The last patch serialises IRS synchronisation for
-upcoming KVM callers. The existing host caller is already serialised
-by the LPI irqdomain mutex, so the race only becomes possible once the
-KVM ITS series [3] is merged. Patch 13 therefore has neither a Fixes:
-nor a Cc: stable trailer.
-
-The series is based on v7.4-rc6. Thanks to Lorenzo for the review and
-to Fuad for the additional reports and cache-clean patch.
-
-Sascha
-
-[1] https://sashiko.dev/#/patchset/20261016155741.979985-1-sascha.bischoff@arm.com?part=11
-[2] https://lore.kernel.org/r/20261112145814.853424-1-fuad.tabba@linux.dev
-[3] https://lore.kernel.org/r/20261102194454.4086911-1-sascha.bischoff@arm.com
-
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+Signed-off-by: Eugenio Pérez <eperezma@redhat.com>
 ---
-Changes in v5:
-- Rebased onto v7.4-rc6.
-- Moved the IRS synchronisation patch to the end of the series.
-- Added Cc: stable to all patches with a Fixes: tag.
-- Dropped the whitespace-only change in the linear device table size fix.
-- Collected Fuad's Reviewed-by tags.
-- Link to v4: https://patch.msgid.link/20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com
+ drivers/net/virtio_net.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Changes in v4:
-- Rebased onto v7.4-rc4.
-- Dropped the L2 IST timeout patch at Lorenzo's request while he
-  reworks the approach.
-- Clarified that IRS synchronisation serialisation prepares for
-  upcoming KVM callers; removed its Fixes and Cc: stable tags.
-- Collected Reviewed-by and Acked-by tags.
-- Use FW_BUG for unimplemented SPI warnings.
-- Mark retained ITTs, including L2 pointer arrays, with kmemleak_not_leak().
-- Return early on device teardown invalidation failure.
-- Inline L1 DTE invalidation and explain the effective EVENTID_BITS.
-- Link to v3: https://patch.msgid.link/20261118-host_gicv5_fixes-v3-0-13c1859e8aa3@arm.com
-
-Changes in v3:
-- Rebased onto v7.4-rc3.
-- Added Fuad's patch to clean an L2 device table before publishing it.
-- Retain the L2 IST and its L1 entry on a mapping timeout, and reject
-  subsequent allocation attempts that would overwrite a pending mapping.
-- Retain ITTs when device invalidation times out during registration
-  or teardown.
-- Added L1 DTE invalidation immediately after publishing an L2 device
-  table, keeping single-device invalidations for registration and teardown.
-- Reworded the IRS synchronisation and ITS invalidation commit messages
-  to describe the host issues without relying on future KVM support.
-- Collected Acked-by tags and reordered commit trailers as requested.
-- Link to v2: https://patch.msgid.link/20261104-host_gicv5_fixes-v2-0-e47ad20ea3c8@arm.com
-
-Changes in v2:
-- Explained why IRS synchronisation uses a raw spinlock in the KVM
-  affinity path.
-- Clarified the ITS invalidation race and described the KVM forwarding
-  path.
-- Reworked to calculate the device-table size after capping the
-  DeviceID width.
-- Reordered local declarations in the ITS probe function to be in
-  reverse fir tree order.
-- Added Acked-by tags.
-- Link to v1: https://patch.msgid.link/20261102-host_gicv5_fixes-v1-0-743b61626fc5@arm.com
-
----
-Fuad Tabba (1):
-      irqchip/gic-v5: Clean a level 2 device table before making it valid
-
-Sascha Bischoff (12):
-      irqchip/gic-v5: Reject SPIs not backed by an IRS
-      irqchip/gic-v5: Only set IRS DPS when 1ofN routing is supported
-      irqchip/gic-v5: Serialise ITS invalidation commands
-      irqchip/gic-v5: Use linear DT and ITT when L2 covers all IDs
-      irqchip/gic-v5: Honour ACPI ITS noncoherent flag
-      irqchip/gic-v5: Use firmware node name in ITS warning
-      irqchip/gic-v5: Invalidate ITS device cache before freeing ITT
-      irqchip/gic-v5: Clean the allocated linear device table size
-      irqchip/gic-v5: Release ITS MMIO region on DT probe failure
-      irqchip/gic-v5: Retain the ITT when device invalidation times out
-      irqchip/gic-v5: Invalidate the L1 DTE when allocating an L2 device table
-      irqchip/gic-v5: Serialise IRS synchronisation requests
-
- drivers/irqchip/irq-gic-v5-irs.c   | 22 ++++++----
- drivers/irqchip/irq-gic-v5-its.c   | 85 +++++++++++++++++++++++++++++++-------
- drivers/irqchip/irq-gic-v5.c       |  9 ++++
- include/linux/irqchip/arm-gic-v5.h |  1 +
- 4 files changed, 96 insertions(+), 21 deletions(-)
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261102-host_gicv5_fixes-1eeea29d2ea4
-
-Best regards,
---  
-Sascha Bischoff <sascha.bischoff@arm.com>
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index dd2c41ef6fbe..cbf88284a116 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -3940,11 +3940,14 @@ static void virtnet_rx_mode_work(struct work_struct *work)
+ 	kfree(buf);
+ }
+ 
+-static void virtnet_set_rx_mode(struct net_device *dev)
++static int virtnet_set_rx_mode(struct net_device *dev,
++			       struct netdev_hw_addr_list *uc,
++			       struct netdev_hw_addr_list *mc)
+ {
+ 	struct virtnet_info *vi = netdev_priv(dev);
+ 
+ 	schedule_work(&vi->rx_mode_work);
++	return 0;
+ }
+ 
+ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
+@@ -6290,7 +6293,7 @@ static const struct net_device_ops virtnet_netdev = {
+ 	.ndo_start_xmit      = start_xmit,
+ 	.ndo_validate_addr   = eth_validate_addr,
+ 	.ndo_set_mac_address = virtnet_set_mac_address,
+-	.ndo_set_rx_mode     = virtnet_set_rx_mode,
++	.ndo_set_rx_mode_async = virtnet_set_rx_mode,
+ 	.ndo_get_stats64     = virtnet_stats,
+ 	.ndo_vlan_rx_add_vid = virtnet_vlan_rx_add_vid,
+ 	.ndo_vlan_rx_kill_vid = virtnet_vlan_rx_kill_vid,
+-- 
+2.56.1
 
