@@ -1,99 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804913;
-	b=XFifcSY+T1Hdpe28wFXbD6jzZ3JCayKqzsiwSfFfjaM20ELj20tzUszCpmsfLBUKgPqp
-	 J1vXoSBDGQfC2pmjLLv9pDl5OSD4g4wGWba2qdulodepThWbiY9ZUDb/lpO4zGLdRAHR4
-	 7EsknZuH1823IFnwW5xPSI5ahSoAlN6u4CLm2tBh5gxuzbgF+lyCchnRUudvYbTjl/VkM
-	 qJf5AeLYn40FUN/T2qpCbzkVWk6ObjQskkKUnYY2MRuje64vaReHvPwPkRM8Pyv1bkM1q
-	 EMauS8Zj0uQt2eWB/GnwTeq/aOeHOoFfzeJPNFE6XceNBbiTzVi5YTzY/IRUR9p/5ZA==
+	t=1796804917;
+	b=mkSWhlM+sEpVoMiadN/Y4QSYxM1r4k1us6v1fbORblG+IrAzInt8I71mnaQLFRVqjdgm
+	 4cICHgpaIPdx7FSwuy7RLkDWQGf/tsTXuCSoRghHccaVn5vm1WOq+QihS3UuaU0z279cn
+	 ndZl9LxS3L2JcLid2AdglXP9Mki/IWsehb80Sgx0ZPeEFF6Yo+BPqSlEi1izgtaZtD1/b
+	 SDOH4S4+yjOIRPjeWBp5CVFyK9OZNLHaRkpilmn08jRiWz3YA5840S6jkYCLfOaBKXELL
+	 oJ2YLDt9eRNiTY1PO2q9oxyqmVVV4QkIXqwe3KIznnffdrYVrtWRBnGGLGhYai1SL/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=vCXCe5dLkQYBTUd+NDA05NXKr4iU7IRED80wnsz3ga0=;
-	b=dghqhU53e4oOb6FAcqaOr+GWYL6kfqaoZnn84ZNgjXYapekrYyJOstUXWGQfHmca+0T4
-	 JGWQltFRj/gjV0AVA8gSEFLH+ozQ23+YsqgwtBtbkW/NXR6QIuwYKKFrDwaaaED+qPZN9
-	 KBx3LI0ysz+Qd3P8MucnBLi+6IwjC0MKXv1ahc7m1AH7DDBpjNBmaHZW0iTMK/xASEtjY
-	 55AIKqWr7UBVeKSFVav6ra7H3ConPVNLorFb7pmgvCuzTgrvMhcVC+j/aIXQBij0pYGRI
-	 D82FqoAni7euFqpaNDdOlhmf8mWITqroWoo6kKFy+qvVMZEWsnmc200cKZwhQmgZAPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804917;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=Qdk7jd7JriEpmsl9ZqQPdFXJFww/13r37Bt1KZvsqDY=;
+	b=ngBZdfekmjf9N1WAuo0hsgphsQ9zz0DUeYPiXJSirlvzyFfE6ZFC4KHj+J2NMEGcGRxy
+	 /aVGIWqoALcvSmnXYZxTdD92bVtiLoVdCoUWXnXQZ/p+VffHA7wMGJ74OwxkhJ3ICvcBf
+	 4qXSwSUdZr6YJSiI+Bmi3NAkrKmDbDbFD/SMSpKx2pXVoyz2asFN94aQVp4QbjC63Zvnh
+	 t0vouj5iZnsPgvW9WegzR6wAr2bzuaGI0a6wvzQ9VpGweojey1y1vbP8SdSlqA93+Tv77
+	 Qmqmc8NlG3iaFTM5sm8IQukNm9NFJt4u3YxmTNfWaNHelkmMpHkVNIOucvDodXu0tNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IWVTt3DL;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OAcdZVF3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o0J68LBr;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gNzV04PG;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="4y/Dy/jI";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F67F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F67F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C216606A330;
+	Wed,  9 Dec 2026 08:28:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C216606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=IWVTt3DL
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so2114555e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 00:28:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796804912; x=1797409712; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vCXCe5dLkQYBTUd+NDA05NXKr4iU7IRED80wnsz3ga0=;
-        b=IWVTt3DL8Uhd4F9v9RkPSp0T+JtubF2KxLXSGAO0HnIE/usherDUZiQKOoMvXJJm89
-         kDhKPlWcOiDdv5tXduh6ofyMJMB8Zq9AkuOBn2L5l6dmvXjZXOxxT4Wnn/lD2/4wBVI+
-         iSBLf/V+tCai2jXx5Dnh33LeZZpzLvOc4GwifCYqe5K71OZOpANeqU9B4gK/T9JCE7bJ
-         Q1tydbjvEVq1xy85cO20XlV+xYkfLKtTRrR/XWCDOeygWldJ5Gluaizwdz2TFKwHAXap
-         593eIlDiSVEmON1h0HpH2jOh+UINzdYgzPd2Ddj4XP+GiFvNwYo6I8RztX32OIU7ncUh
-         SnTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796804912; x=1797409712;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vCXCe5dLkQYBTUd+NDA05NXKr4iU7IRED80wnsz3ga0=;
-        b=XbO7bvFwjXPCSqvAxSUPXH4HCoHZjGFNl9h19fr8+ZeBPOpJS82+uc5j06TL5Hz1X/
-         FQLi+LrZRdCv2c8Z7F4hwmuas07gcUufwrR3hSniD3HlnTPaWey49PZgqGVgxjlbcVfg
-         TleZ9iffX7paiq+bKsvw17z6soxd4GkFELaqQ/W+U7M/N2GLDhxPj7dp3d+wNxwW4yKO
-         ctqJ3mC40s1GABn/Y95zEuKVi4UPfMIOumALJzgzqVPhW/jk6n6mXYyMj4WslViOOCPk
-         hu0o4qjq5waGjHluH+e9paVMwTULXD8p+vZ8ty1X8d36YudNGXJiTHy6yfgUr7C/9ZpN
-         tkgg==
-X-Forwarded-Encrypted: i=1; AL+hErGiBXyrfYPql0OSYqcjtR5zKdVxSjRVZ+zMDfvYsRd9Lz86dmuyeSzsaU/Pr02oglgzMBQRKVyJGPwoFfw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8l/vs4HImdkshMUwU8yr4UXypcUq0VZOPdhIYJYL+vfcEUc+hP
-	+MU6TIwsrMpWJuIb/zCO2rptQMZ9DGgFTf4sKm06TUtnezjnp8Z4CwF1jkCooUuX/pLmfWFOqMG
-	azAYS
-X-Gm-Gg: AZFdTZf86Z8xn8FPDhBbf+InUcV+lc75hMcUnPuBdyWdzJR+BRHzn3lItf9KBWRHTWf
-	5xtfNDLCMSM06Z7yaWSTrPq/pSytuARddIWFtXqhfYBFyP/ZzfsBioSZKDXmZA+fMtzA6BS+TT3
-	TRe1O22OPuO6b098wC9AYpT3qwGGIcc9dqeZfZ8IxbGiON1dPmFJIDWd1s/OQZuTB5MvUDVghLj
-	FEsJvQ6ZDQAua5cixmSPz1rxEob2mIA2TIIl/QVJcrxtbfbmI9aT4jbP2wXKXX2IXw+XrsdNfeP
-	cURD5puJDNI0d8CeLmgVUCzdTPs3LB8GlsG2JdmH7tCYvMAnfeDis5scIIGEUpJt8ZejqgTlPPZ
-	jrGdxAqvxThEwocy7vxlLPvee7yoztNLhav1Gywfbvh0z09a0sUQx3c8aS0N0HQ/WC+NBSqBSNN
-	o4szOO9pGwl9qWuefSXSTNlW66AIfHAjNHr2XcS3OvI4LMHqlTMT09TiOE5/1IPf2Yd01GXkLtZ
-	t/XbI+/AqBhf6t51yvgHo7DXeHYGcAYPuLtnw3f2ASQKnalkDonjTuZInVWJghxniKEs/c6gw2y
-	aT0A3ji6TwXywwjhKk7zKXKwoV2LWkn9S0MRvopDx+3NXznJ4fM=
-X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id 5b1f17b1804b1-4bc0ecc4d19mr35575425e9.4.1796804911512;
-        Wed, 09 Dec 2026 00:28:31 -0800 (PST)
-Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:52eb:f6ff:feb3:451a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed6441esm20044785e9.0.2026.12.09.00.28.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 00:28:30 -0800 (PST)
-From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Zinan Zhou <zinan@mieulab.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20260718090710.70534-1-zinan@mieulab.com>
-References: <20260718090710.70534-1-zinan@mieulab.com>
-Subject: Re: [PATCH] drm/meson: constrain the DW-HDMI regmap range
-Message-Id: <179680491056.738493.7254228410067024072.b4-ty@b4>
-Date: Wed, 09 Dec 2026 09:28:30 +0100
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=OAcdZVF3;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=o0J68LBr;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gNzV04PG;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=4y/Dy/jI
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 4B25C22501;
+	Wed,  9 Dec 2026 08:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796804914; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qdk7jd7JriEpmsl9ZqQPdFXJFww/13r37Bt1KZvsqDY=;
+	b=OAcdZVF3YMK9lTXBotNuTZ+ZQTsm7bqW91M1KrvHvPEvcz7ZmyDpFfhUuO8C+kHTVjc41H
+	+QyGhWBNxpxewTQBU5BJOjDf0BWMwfxIMNaGjIsdjQG+ussZy2oG5yMYqKbi8n8voUuDoF
+	OHLVjjulyrPvDNiY2CivpJ/mDYvyHdw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796804914;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qdk7jd7JriEpmsl9ZqQPdFXJFww/13r37Bt1KZvsqDY=;
+	b=o0J68LBrAD4zQM1EnXsxGh4pbmfQ0DcJsM51/Qv/yFAyHzlJCD3hLCmeFSm51PN2wryBcy
+	4Gh4aFWHPvwj7qBA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=gNzV04PG;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="4y/Dy/jI"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796804913; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qdk7jd7JriEpmsl9ZqQPdFXJFww/13r37Bt1KZvsqDY=;
+	b=gNzV04PGDdd/rdpgihTMrjJULzQKVi5uW1TKaUnsdbDajUOxtsckvDmmhVIKEuqhf84kCK
+	Seey+5uUKzw/CKN9bYSjFkmnB8bKMVt3j2LetiKmadBX5XhuuoQ/T/fzQ6fKQLcy2KCDsg
+	kXWlGyY7IzDKoP6M/QhCDTrk55xiYHI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796804913;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Qdk7jd7JriEpmsl9ZqQPdFXJFww/13r37Bt1KZvsqDY=;
+	b=4y/Dy/jI4aMdrm4ZRAd2AQfLVKLk0Ep0v/uUMxPEJu3DvHLdXz6L6prg1KOPxQ6/maVA85
+	S7tE2ziWn2knO2DA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 07BD6134AB;
+	Wed,  9 Dec 2026 08:28:33 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id g/NWNDARGWs2EQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 08:28:33 +0000
+Date: Wed, 09 Dec 2026 09:28:32 +0100
+Message-ID: <87ld5yc0y7.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: shyckless@gmail.com
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH] ALSA: usx2y: Kill submitted URBs when usb_stream_start() fails
+In-Reply-To: <20261207-usx2y-stream-start-v1-1-b1e1d8344ea6@gmail.com>
+References: <20261207-usx2y-stream-start-v1-1-b1e1d8344ea6@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,31 +112,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: 4B25C22501
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_CONTAINS_FROM(1.00)[];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,ntu.edu.sg:email,suse.de:dkim,hust.edu.cn:email];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_NONE(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Score: -12.51
 
-Hi,
-
-On Sat, 18 Jul 2026 18:07:10 +0900, Zinan Zhou wrote:
-> The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
-> register. A regmap traversal can consequently read one byte past the
-> directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
-> from offset 0x8000 as DWC registers. On the older indirect interface, the
-> address is truncated to 16 bits and aliases register zero.
+On Mon, 07 Dec 2026 15:08:24 +0100,
+Suyuan Wang via B4 Relay wrote:
 > 
-> Limit the regmap to 0x7e12, the last register defined by the supported
-> Synopsys HDMI controller. This also keeps register iteration below the
-> Meson TOP register window at offset 0x8000.
+> From: Suyuan Wang <stevewong@hust.edu.cn>
 > 
-> [...]
+> usb_stream_start() can return an error after it has submitted URBs:
+> when a later submission fails, or when the stream does not become
+> ready before the timeout. On these paths the submitted URBs and their
+> startup completion handlers stay active.
+> 
+> us122l_start() cleans up a failed start with us122l_stop(), but
+> snd_us122l_resume() returns the error without stopping the stream, so
+> a failed resume can leave the submitted URBs queued.
+> 
+> Call usb_stream_stop() on both error paths to kill the submitted URBs
+> and go back to the stopped state, as the retry path in the same
+> function already does.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 030a07e44129 ("ALSA: Add USB US122L driver")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 
-Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-fixes)
+Applied to for-next branch.  Thanks.
 
-[1/1] drm/meson: constrain the DW-HDMI regmap range
-      https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/8ae1fdeacbe4c5b690e0bd4eba43003bd18f6079
 
--- 
-Neil
-
+Takashi
