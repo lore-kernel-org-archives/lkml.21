@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843939;
-	b=ZqdhbeIN7kS9N7CMhtOvpK5gyPgDoVjpysi0uRkOko0gzfontUDGQ/hNexvsnEH55cem
-	 SI7BRUEYbhYLxraYep6gvnQQaYPB+YIw9ZXDQvKtlLhVpnRcN617f1nATdYaOOSj/RbLy
-	 4soqrHwHf7UbPCSaetXLETSkeioh/CCQxt2liFL4dC9Y9yM4w1U/aQgxT6rf72lu7PXTs
-	 MJnjF0WvAGrAJR2C0I0bbENv6YbRWX1ya8eVBtaku3G0fUV2sK7OBJ4ikP3j/OQK7spID
-	 Jj2suXXN1wU5tXq8c1po4X1+5XkGKoM47suAcaQUQmrKQLxPdLfL8zfktIa8VYquTIQ==
+	t=1796843941;
+	b=ti1N4cz2KmE+7hEAUXsA6S1W6H6y2PEovPTygtR2BTh40PCCU5Jm76iRDXGQE2jLADJT
+	 0mu+jv2AFwnCbDwhyRlAxkxxqexTHJtZmdv4xYWS6gdVv4YQpiL5taNhT1WBgpwQifg00
+	 n6tXCcRbJvGg1BJLZnYL+qN659NDqSB1XmJ0jMal1mxYvwMTooEfktwCB3a2ba+AuCkvj
+	 b7wjaTLPfqWtSPD3ihmLY06Y+gQVGEigAIgmC0rIk5D4RzSJ9eDW3/1aUCGaUkU4uY98A
+	 RSjnU2FGVp+LraG1ZNCDuekdqzzEbR55dq790R/jDnruEi2GQAbzV4t0Na7Sf/vpzHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843941;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Date:Subject:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7E8e6gCr4OMx9XWopO24lntNl30QQR6Npu4a2I4fPSg=;
-	b=XPP+ZJBgm+PzRbzeITSISf9xvkQo9d698rt/r/L0V+bRf03YXnJcBEuN1/hSSOcdF6/A
-	 jNbJDoWKCjyRPBGRVf6BFKmi/9IG6Vk4xNvTXZwu1S0MYs5LXdsp8vLgSmmWl4Oi5iaMw
-	 Ta7341XBYYSH0JlKQhx0ypujcZquGu4NYOC5SCox6WkC0mV9BhJcRln9+M3PhBJZ7yDyP
-	 1O4flKtBMqqQ8g9XSDCSdt8ey/YUvDqSC0h3EqdJdebDqXOmVSvWiv4PufMEyGY+bTITF
-	 XPq6ITvRZ3y7Q20R+D9Bs25t9Ijp2nLqa8biJaq2h4B8jgenZ9vVyW9M6Z94+rihEGQ==
+	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=fPdXSsZPu2GJyKGW5Oulsi1SFPtWXt7r0XX9ZALhdss=;
+	b=o9q4DohZQw88NaLAjLhY10J4SVBo3dNz/dJ9+RZga0X5btPuuhSN4m6XLPfweLpylXQg
+	 6Bcs49ixmPl5qJg9NyMGWBnckjVbQm+smBMM3R3CdeQli3WZy10iSu/rqHuaAvwuqZ5Kx
+	 6agfbclswmRZGA85J3MrLwquXsgZnvfeCEGribt1sWMqjtTdHj3rvj/ggTDwdq6U1YVMn
+	 F0zBOIcJ3oQY3cnEX0RBGwd73JirfgwEbPFBx9gisk7IMMCAzky5Esa7OWtRE50aHTcS7
+	 bB6gr5n/bARb+RW0pCDZ91r5XOyThGIqpXfB7EqMD1AC6moPLwAHuiADMk1KjDrdlDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTEK01Iy;
-	arc=none smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="HA/NrYcD";
+	arc=none smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45ADE606A6B7
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45ADE606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9F5C606A697
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:19:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9F5C606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTEK01Iy
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b049886bb1so7769611fa.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:18:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HA/NrYcD
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c37939f91fso176924e87.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:19:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843937; x=1797448737; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :subject:date:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7E8e6gCr4OMx9XWopO24lntNl30QQR6Npu4a2I4fPSg=;
-        b=wTEK01IySOtN2D1yd2fqAKzIevJpPgVbGA/oZtmKE9S6F/NNI9NoM3RjiXj/Lr8zMI
-         Uj5mVapAHZSzVBG1/YIWDKW79ACzsOiaB0cJoDpYvr0zDjmhy1Za45y3or/VRkndisc8
-         AnA/mvfOi0BS+iHrhPQsAcl2ZTPEIFe3c8IjOuVPtf3Iw50K3+t3d9n3PhnpZZsw90hR
-         S+MnlZDMViCE9DVXDcVNa6Wwlz6vB6/3joamMjREZjjgLDf6mNtVFRS5JoavHNNOgstV
-         NXBg6Y+T6Y/46EgLnpnDECjrqGNTh4DKu5EkKY8NH/MFlK0pM2JeQ189GesBU/rE4F1V
-         vLEQ==
+        d=gmail.com; s=20260707; t=1796843939; x=1797448739; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fPdXSsZPu2GJyKGW5Oulsi1SFPtWXt7r0XX9ZALhdss=;
+        b=HA/NrYcDHH2JpMF7rF5UeMj4VxIwU9bJWNvnRB6F4Fqq1TQvXblsGv4cUgYMOjpEuS
+         zfL95YwtPl1SZ6XG/WrApBqaDf13pUecDGDLzFO0WwqP8kKxm3xIx4vJJUTBM2zvdb9O
+         87D/3lTIpSRgsuKYA/meBN+ttA+aakGlTtRkZioDTdch+6IYKfCTqCYRhQAvPY8vbTVg
+         D9Rh50JYs22ukPoqNx2WhMgPlDfb9AWCV2lKODCrvk3dJYxA0IaXzdnC33cfO40MKPrI
+         FoPTGbnIVALFCkupE8aHoXYeGxMTBpcpYd7ZjzBLaIv6aiXzM3TLIcEaIm7gnUhuwPWi
+         aodw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843937; x=1797448737;
-        h=mime-version:content-transfer-encoding:content-type:message-id
-         :subject:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7E8e6gCr4OMx9XWopO24lntNl30QQR6Npu4a2I4fPSg=;
-        b=WIjURYmDlhVpyqrb/U8H3iZBz9e600p54XfiRWE5CB1uCZUVRfn3J/yvy90uxFZeM3
-         quhZ+8o3q/PseCxEgnj32GqsidZSzcjOlDF+EiQUo8w7776KU0rbp9s7jWh+vq3UaxZy
-         v6+AwEJLcvSNLqPtldVyl/TUrFdWkOxHh7n2V7U/qSsRraOHZ8tSVD6EfMv7zyCB+HxS
-         GuyaUiIGIPLjEX+VVjpzsiwHzdV6nx/zv7+OlBJDFuRwhuuZmwJpy35CwK3XL4s23E4D
-         kTwC+UGa8vExCyf93vSitXnFrXXm7YXkeYis4wG9Fc8VhPTCM/lqRsTgR4wbqAOz6Hxx
-         jVKg==
-X-Forwarded-Encrypted: i=1; AL+hErF3wxU2gi0XeCozkv16pZXtwbsnfEzoUjGRUjwouMQoSUuwrDFkcEk/FNHUpBrFYU39lInNZe2Yp9w0FsI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2TIjfcjED4N21f1b6iLYE6yvjQQPgveGU2vQDv2wINMSnt/lI
-	dZIiZrHnRiYAhMUtz3iqQ2lFjkqoEkVco0E51mdap1XnSif28Q4i5T+2
-X-Gm-Gg: AZFdTZfeDFBz4r2DXa4mbGq9EBDZKCSf3MA5LNJ7xm00eMGI/Yol+TBgll2egRyEmbG
-	pBnp2FqpioMiXWZeXjaZ9nyh0Tx9ljJFOgtnBF4nnq1rouDIkuZ8DOMrzHWAasGRe8BD31mSgqa
-	7W6m2arnrHgeumnCTnWNi3F7nGS1/4zRrcWL5IKuXt6rc4TNnBckU0GePffx04eio5bDdNK3nG8
-	zsS3sH43fYIC5pv6tXk5RqVBHrvrGWB23qrHCk68COq4ab5+AgDeJDwIbQ83ALmt5bCpm7XNsMM
-	9hHqtTrM3aoiGgP5tbJSy3ZaZ7vw62y3Ahh3WuxjJFoEmV35l9NZNfPzmwM/cmteRDrdqAxrhiW
-	oxu8CAhCcyZ3Mo9SGfdYmTWNdSSCfQKq2tbt2JjUJ1/7zhZg9t97l71wJoxrFUoylqPo0LWMMS/
-	R3fdjQNdKpUcRQ7TmraXoFkub5ZSqEdV4LW7jGzs4utcpNrfqWNmntuT45+b4KybJQcrtNq/Elk
-	ZvnAYoUTgNym0IM7dfxncmPwYDNe9PcGqUc2b6gZgen2+a0Axs567VM8ip1rw9PeL32qU6k1Uc7
-	mMpEtnLRlemy7u1tt2gNZ9J4vtvKHHbdv1WH+uYmhbtbgT1hKAq0ea6G
-X-Received: by 2002:a05:6512:6ca:b0:5bf:f5a3:9a1d with SMTP id 2adb3069b0e04-5c3b4a208b3mr942417e87.7.1796843937401;
-        Wed, 09 Dec 2026 11:18:57 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796843939; x=1797448739;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fPdXSsZPu2GJyKGW5Oulsi1SFPtWXt7r0XX9ZALhdss=;
+        b=Jx3JYJy3rEMtbnHaaLb/Evn//JjZgfYIa6nu4Wzn6G4rBhFQOdrCarnEmCbLchN57h
+         XOsPnNqODDZZRtTvXEs0oIk6nkv11AeK1cZ0rU/SRe49ADH0DvVYo/5VmRTovkO+Xbw9
+         hjFJTo3JIf4nd/c+40T+D3B58Dwe5KS+M2H3xCOuo89ZRKFOqfi/EmXbMj1n6ebBtLRX
+         o/aAZAxFSvziuJaiztxQRWSrFhfBxqaAJ6dGFHmIRcDCAfZ3VPx2CWyXZd7xtVpg5Tz/
+         2SLfIX4pYswwaBLeVmcMZs4Cm3jtISKWwN9CbK6z07nAU/i4U6bqeIv9fIU2Bypb2wsS
+         TkDA==
+X-Forwarded-Encrypted: i=1; AL+hErEiWflFFyYISEcYobXLWN3hOefodRnjENxwENV5nRxEhMk0a27gxH5BEzC4oNkWt38yZaNbFYAtRFw5NT8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfXbLlHGDfqvoUnkbj66uw+Oyuhj8/ezVm82TZDOTFh4AU0Z/w
+	BIHOvA4XDeWsnRpoNAPd21YCZvdAtQnmt2evBJODXXaaviWQPV7aCE/u
+X-Gm-Gg: AZFdTZcQNCc7yD8JMRgHYs4VfZHOwXUOFnwonYs0I9/XBtCDtmW0Xb2m4ACFPZY+esz
+	oo4MAh+d+R3f3GVhOpVbunI/9Qkh4eyRZA2Nw5aFskxGo3GWcU00EMdsBLAH/+2BYic4kd3Vy5Q
+	1DF6pBMKvvPcOzvXT19hMam5sL8oeBcz5luLscC2WgmsTC+ne0LACeiHxWei2XIsEENoGhn+Ml0
+	8OFeAWeYFdhsZ+ZfHJZPKPoU8atmmOsYddMwAuwS4TKxDqYsfp5S6dETGHODfikXMiI0N9V5olA
+	t05rbr7KkoFnxJC1jhhIZ1p5rXrEkiVxLpohOFiYUsi5TALLSPnpQryVg+IQcI1nNk0b2K4uHur
+	qDmYZwnSFKo6Z+IhT/J31cHlxsW4pLMthvU6vHMqMBAmCkICMOn4Dk2kGgN5pDI0boz1cCxalIQ
+	bVrfdq9u6dh/cqaXvoPyUhCX5jQWvQcaQo9qwJQpvK57GPHkqENqslAe1o2uZz9MriacdnI6H4U
+	jHcfuHWaY6PO0Ow5hU5jjQZfJHSVvO2iHOsYZbP3gRjclJFnv7eqMZYZPILYP/0CHkHS8W/DnJW
+	hXAYFLW6iAhIxpDRlafkjYFkYiPZJ17hAzvPWJjoiLOxEaTAMMlWqe4=
+X-Received: by 2002:a05:6512:2526:b0:5c3:a5d9:de6b with SMTP id 2adb3069b0e04-5c4218d25f5mr83671e87.10.1796843939132;
+        Wed, 09 Dec 2026 11:18:59 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04583a0a5sm6765541fa.12.2026.12.09.11.18.56
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b46192f9sm734435e87.65.2026.12.09.11.18.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:57 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:58 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
 To: Olivia Mackall <olivia@selenic.com>,
  Herbert Xu <herbert@gondor.apana.org.au>, Rob Herring <robh@kernel.org>,
@@ -86,8 +87,10 @@ Cc: Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
  linux-crypto@vger.kernel.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 Date: Wed, 09 Dec 2026 22:16:11 +0300
-Subject: [PATCH v3 0/3] hwrng: Add Cortina Systems CS7542 TRNG support
-Message-ID: <20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com>
+Subject: [PATCH v3 1/3] dt-bindings: rng: Add Cortina Systems CS7542 TRNG
+Message-ID: <20261209-cs75xx-trng-v3-1-e53888ee6ed0@gmail.com>
+In-Reply-To: <20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com>
+References: <20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -100,38 +103,62 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-The CS7542 A1 has an Elliptic random number generator that returns four
-words per request. This series describes the block in DT and registers a
-polling driver with the hwrng core.
+Describe the Elliptic TRNG register block and its reference to the
+shared global control syscon.
 
-Since v2 the driver acknowledges DONE only after observing it. If a
-blocking read times out, the next caller can complete the outstanding
-request. A read that already copied a block returns that byte count. The
-binding is unchanged and carries Rob Herring's Reviewed-by.
-
-A register model exercised blocking and nonblocking reads, a completion
-arriving immediately after the final poll, and a partial read. The
-driver compiled for ARM in the Linux and OpenWrt 6.18.66 environments.
-The timing tests used a model of status and write-one-to-clear behavior.
-Codex assisted with the review, fix and tests.
-
-Based on Linux v7.4-rc4. The series applies independently of the CS75xx
-platform and clock patches.
-
-Previous revision: https://lore.kernel.org/all/20261124-b4-cs7542-trng-v2-0-0192937b44be@gmail.com/
-
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
-Fil Dunsky (3):
-      dt-bindings: rng: Add Cortina Systems CS7542 TRNG
-      hwrng: Add Cortina Systems CS7542 TRNG driver
-      MAINTAINERS: Add Cortina Systems CS7542 TRNG support
+ .../bindings/rng/cortina,cs7542-trng.yaml     | 43 +++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml
 
- .../bindings/rng/cortina,cs7542-trng.yaml          |  43 +++++
- MAINTAINERS                                        |   7 +
- drivers/char/hw_random/Kconfig                     |  11 ++
- drivers/char/hw_random/Makefile                    |   1 +
- drivers/char/hw_random/cs75xx-trng.c               | 188 +++++++++++++++++++++
- 5 files changed, 250 insertions(+)
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261123-b4-cs7542-trng-1a1b9f1cd392
+diff --git a/Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml b/Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml
+new file mode 100644
+index 000000000000..2a3890650eab
+--- /dev/null
++++ b/Documentation/devicetree/bindings/rng/cortina,cs7542-trng.yaml
+@@ -0,0 +1,43 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/rng/cortina,cs7542-trng.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Cortina Systems CS7542 true random number generator
++
++description: |
++  The CS7542 A0 revision is affected by reseeding erratum 28891.
++  Hardware entropy reseeding requires the CS7542 A1 revision.
++
++maintainers:
++  - Fil Dunsky <filipp.dunsky@gmail.com>
++
++properties:
++  compatible:
++    const: cortina,cs7542-trng
++
++  reg:
++    maxItems: 1
++
++  cortina,syscon:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description:
++      Global control syscon containing the SoC identification register at
++      offset 0x00 and the scratch register at offset 0xc0.
++      Bit 5 is set before initializing the random number generator.
++
++required:
++  - compatible
++  - reg
++  - cortina,syscon
++
++additionalProperties: false
++
++examples:
++  - |
++    rng@f0600000 {
++        compatible = "cortina,cs7542-trng";
++        reg = <0xf0600000 0x20>;
++        cortina,syscon = <&global_control>;
++    };
