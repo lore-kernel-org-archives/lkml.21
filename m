@@ -1,132 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844437;
-	b=PEboa+cSr3shK7lgQKRVWn3XdMHtvHt3I1u0fGhu7aDnRPJ+PkDFlHyXh9Lq+WAn3Uu7
-	 wu7DGoSiO2T3D4HwgAGD3BynffN1dwaGGMLx+hdAggT+cxp4wlwEYxWLMrZFLQNH9WwSO
-	 0k9z1+hvlLrmj60hbRprrDvbZtYAU4p52N67yxQ7DRARRDrNEPcYHw2k9wXvW5+LzXbli
-	 pJkdpUlDm9rQ0YY8sc6NVmeKMUkFF/huPa5mmF7i+D+m6juekYbgScAJLhP73leIrfN7h
-	 xgiAons7wZPUmY8kZE9I5ks8a9He8dFKf5Fneg2G4bzGbeR9Su1vhMTd+oqPDnNStJg==
+	t=1796844440;
+	b=PYNX7EPUWS+WSCqcIHsNi/E13w4SFmqzxOYqunzT51LDE3wFzkmRCjRvD9sLGRXgxSCA
+	 pLWMv2LZQxUxNuZMzca73T2qvl8nKCf6kbCIPq+2teRUzdNYxiSnP8Yw0PNgjb7wvomVb
+	 kWz9FkbCY6pa0pPL86NRTqhxFJndC/gSIhjsodWY6zeuCoak8QANF1i2Mq9RJd/IlCKPy
+	 HXStd4BtI7l0OOzrMvx46xryoie4X8yXfsKQMjdutDdkoxIhETlQReQ4G3NNUD1u5Kgog
+	 faRze7iVaTfJVdGqC6d/7MM+0tKRbWxXew230Sxk1RdZbu8uCcSwhncf3Ewa5oJxb5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844437;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=MoCXg+VCRmERQxaVbpfG+W4fZzing3AlEORtbGG/Vno=;
-	b=drq7tP1oHe//17c4OiOhEzz4Q8FV3EFVY9BMXhaxg2m5aH7d7+t1R9aVx02iINuDYhsO
-	 71qOPjmdB6wRRSpVsh2ZrHYAoiCKGvRazT+i2OzHHmd0DuI4zqv/h7fjWAVmUzDeMfWkh
-	 7ys32/CixXr5Zpg2K7Hkm8SjWPRFMLT8MH7HZZLXXxIpa0gmoLnznb9HDwrB1gC4lUEar
-	 BVCFlRG5QQCFKZzXUvF9p5g6RX0HteiOs/zWxLqCEXvH/mDer2coWsqKO8+H39utnOr4k
-	 OVHUJhd/sn1mCnxXkAZiHp2pKeBdNy9VUvOQPkYaB96WYEsNKqDTv6K2Aq70p4PwcYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844440;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
+	b=MtufMkjhKDFPiUIpYmvhE4ibITzW6sYXBWrq+I+V+LQqSn+RUVxXgAeqc89uP9WjijjI
+	 uUQbVWrS5IK7oCedGv0VUVAMN5AxyrNLw7JaWF9kstqHVW1chpyduJD0hHmyEy+iWVLB/
+	 /1DPfGpXW72Ds0AkHjqrn/wiIis5QEgXOsTpnLMXLetdODqZOTcFOVRG+w7b5auqbOuTD
+	 VVVy7dQbTM17d0NzT6yz/3EixKmAbN48anruz09G2NpN6f8M7k94QiqowRv2VpppotwRE
+	 7wOtNMXr3l193IQGN9MMMsQFtGcK/La6hC3aVZjRWb1TbPaUgXI+zy37tj1QJpWuEoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WaJLr7WW;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zhWI/3+/";
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC32060A5BD1;
-	Wed,  9 Dec 2026 19:27:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC32060A5BD1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E7D606A69A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:27:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E7D606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=WaJLr7WW
-Received: from pps.filterd (m0528006.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9J1OAn1664261;
-	Wed, 9 Dec 2026 11:27:15 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=MoCXg+VCRmE
-	RQxaVbpfG+W4fZzing3AlEORtbGG/Vno=; b=WaJLr7WWuMAk5yndRLdc9wzacMH
-	b02aam7A5oNFOud3L372UDA4hVdtLhUgnCAWq1kLtrApSYS7mVzHLbTZ1xRSA225
-	Ne4JzHa/phSOL3ZvavkXw2GyuR5dKbDz1ZTBID4KUA2horX7GG11jnB4G/Brjdpg
-	S1vtgHqoSFHk6E73ZcaJDYMVQGZAwNN9mqEnSuMzcUHKM8OWZbqoWp7BGBP6B2X3
-	RDQsKn1wHu2gyls3IzKrKUcIgPKICpsmKFYSfFKRFfO2Me6tszwPhfj66PoAgtnn
-	/SiVYOpGtlcnhWYmDqsItXjsLPeUEy1ouoO5IZxj1Iy/oKVAg/sBXnPULUA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jent1237f-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Wed, 09 Dec 2026 11:27:15 -0800 (PST)
-Received: from localhost (2620:10d:c085:208::f) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 9 Dec
- 2026 19:27:14 +0000
-Date: Wed, 9 Dec 2026 11:27:13 -0800
-From: Todd Freed <toddfreed@meta.com>
-To: Willem de Bruijn <willemb@google.com>
-CC: <netdev@vger.kernel.org>, "David S. Miller" <davem@davemloft.net>,
-        Andrew
- Lunn <andrew+netdev@lunn.ch>,
-        =?utf-8?B?QmrDtnJuIFTDtnBlbA==?=
-	<bjorn@kernel.org>,
-        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu
-	<cratiu@nvidia.com>,
-        Daniel Zahka <daniel.zahka@gmail.com>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Dragos Tatulea <dtatulea@nvidia.com>,
-        Eric Dumazet
-	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Jamal Hadi Salim
-	<jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
-        Leon Romanovsky
-	<leon@kernel.org>, <linux-doc@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <linux-rdma@vger.kernel.org>, Mark Bloch <mbloch@nvidia.com>,
-        Paolo Abeni
-	<pabeni@redhat.com>,
-        Pedro Tammela <pctammela@mojatatu.com>,
-        Saeed Mahameed
-	<saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
-        Tariq Toukan
-	<tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
-        Willem de Bruijn
-	<willemdebruijn.kernel@gmail.com>,
-        Kuniyuki Iwashima <kuniyu@google.com>, <bpf@vger.kernel.org>,
-        =?utf-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?=
-	<ast@fiberby.net>,
-        Qingfang Deng <qingfang.deng@linux.dev>,
-        Toke
- =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan
-	<skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Matthieu
- Baerts <matttbe@kernel.org>,
-        David Ahern <dsahern@kernel.org>,
-        Jonas
- =?utf-8?B?S8O2cHBlbGVy?= <j.koeppeler@tu-berlin.de>,
-        Hangbin Liu
-	<hangbin.liu@linux.dev>,
-        Alexei Starovoitov <ast@kernel.org>,
-        Daniel Borkmann
-	<daniel@iogearbox.net>,
-        Andrii Nakryiko <andrii@kernel.org>,
-        Eduard Zingerman
-	<eddyz87@gmail.com>,
-        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-        Martin KaFai
- Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-        Yonghong Song
-	<yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-        Emil Tsalapatis
-	<emil@etsalapatis.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        John
- Fastabend <john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>,
-        Alexandre Cassen <acassen@corp.free.fr>
-Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
-Message-ID: <axmrkbkP/RFd83Xq@devvm71050.cco0.facebook.com>
-References: <20261207224731.1740952-1-toddfreed@meta.com>
- <willemb.1e312eb5c5e68@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zhWI/3+/
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a357b1c649so848238f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:27:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796844438; x=1797449238; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
+        b=zhWI/3+/QQuFJwLPdI92OPLsSG+JvkKe7lBFp5oW3Hy5DfptdWZ9f789cAwJru4BN7
+         yRMQ6N38RJDUtfi3+flk+nczIyVS3mlMys0rgb9TFUCdP41ZO2ws4oh1PZ6G5XbvUyAz
+         KHvFsP/up+R3vgziVGT4Ybf6c0CWWypph/EEn01MRS4rQuv00InBG3ewPYlTrJyE+Z80
+         vNraLiBmYZvmwqYiwgyPqg30GgOp5w99eiFsED1ex7vehPMfOcL7Xnf/TL0mUJIu8iJ7
+         blLfOxPrFiHH3i9PyXOB/h0MUeZmDYalNuik4R8R6BCwV4H5viWqh+QfsUkbqYsaaec9
+         76oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796844438; x=1797449238;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=ZuODRaJ5G8FoGrxxTCkHxBbk35bvVff0bzp5O328+D0=;
+        b=BQeDxzCCRpSe57fajoNvWv1qTDAyMVXzlXn/UYy0LlR+gNIv3dP8NEKuDNRR6olovc
+         jeit/ra79hIUt9sYh/FkUKNfxxJBqjbseOe4Jp7fDzV4Rhjdpr0L8Z3t9y2YY5tcKC9e
+         m1GFPZm7k798P3PB2zcXsBOlDj8OMxKEPiNKiJ2/FwSoh/PgF1yhx5XiCkzzS7cFOYOL
+         wQcUDopWR54vNasLtEHwZxdq5ezDCPOLVK+Kd/HdBFYlgMH67DODrFnWQmskjuFI0A2J
+         E044ywAtpzbsfVSe3edO0DR1SDiV6Y3hqrjmBgMnVn3E+bTJUnnSeZmAjt3fREU1n/MC
+         hLHw==
+X-Forwarded-Encrypted: i=1; AL+hErFMfBVfBvYZZcTCZ0WEqVrShjZumCfgpWr3qQ9c+UtFgNpwHB9wMohn+G6Lb2eLgyjT0ZSJTQc66zlEb40=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/puXZB8JLDXF1LIaEHs06OhL7ylIjPYWt33A8KzxPxyVmHrtI1
+	I2GTpl8PtfBLA1fmyg2akBiZmlwbH5t+63YiE2GxYn0FAKv2GL7aohyK
+X-Gm-Gg: AZFdTZc34lHT5a6EJFh5kdaDhylNCcXKTsUBin6Mty332UEC/y0XfkBvOxG9HKozbkP
+	+nvgCCsmzhBMIv8Ci8vp2M2c6fIsllx9phlwbuvFnzE17tvwtj3id9mtBqVAC1hhTibV9aQGVha
+	80bdwDh9aIiS9qBdRs5145LTO1KhdyHEco7YxkJo6WOnC5TKTDXnjFoa1fGJv2XfcpGvGxcaoct
+	cXPD8/kWF2LgWRIaQ8qOVRMPcmekIEIv3HlUAo8b7WnKrIca+usiYTY7axoVc38i/ETUd96567S
+	B33hnPpObao726s1bn/20AiBDs/T7kQJ88uLj2R+1iW6mHDgAEyFGOqRnqN8e6jIWUS3Z3Vvv7f
+	00bvyPovfrcJpwG/m/pdqoSN7ZWgmO4y8ebEyK9+pZDv/3+tXsIZevwy35g0jd79/S7mVyQholy
+	x6F1v724k8gbFfsRvzrPm2iqqu4IaIpBKXrStCvlwBROT1vEXnzdZJ6iMqkAHPzDGjKUzUu5s/A
+	HrkFYsFgt9T393KaPLtjaE68eDq6pQgn0UcDBRSYFnE+Utj6Xy1t85uJ/OxoP0qdI1FpnFmoK1v
+	yI1lkOMLPPgO4VW4NkdhnHMmxXPNFhZ38UYqY+f+IkPm7J13pjOBDNe8+JEwnd5oVWEVcQzk0BG
+	E+Frb6uWgRhwkRVPdLwmsNHFbl0fShkFCcg==
+X-Received: by 2002:a05:600c:4e48:b0:4a1:f8cb:7d70 with SMTP id 5b1f17b1804b1-4bc0ed1d38fmr69551115e9.24.1796844438446;
+        Wed, 09 Dec 2026 11:27:18 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029007665sm8658055f8f.38.2026.12.09.11.27.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:27:18 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	llvm@lists.linux.dev
+Subject: [PATCH net-next v25 13/15] dt-bindings: net: pcs: Document support for Airoha Ethernet PCS
+Date: Wed,  9 Dec 2026 20:26:37 +0100
+Message-ID: <20261209192644.816952-14-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261209192644.816952-1-ansuelsmth@gmail.com>
+References: <20261209192644.816952-1-ansuelsmth@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,86 +126,290 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <willemb.1e312eb5c5e68@google.com>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX+o6h8Z7BWX8T
- zjOKSeDBpJYmtu8fD/yLX45Tb3XySt+uycgJrvGKxZQikkd98QpxSyjyg2ytjpLAXQyyaEUWr4m
- DlyXLz748SmFtZmS6qkrlN+7ZEgIfm+2bRxPkd2y0ADr/Kf4H7xLxFyXHpyMZAM5xAFHzXmS6p7
- KuCvv7wF8xcovjPc7/GN80y66O3ZU0wImO0Ihv+hinQoST8XCJgJSlhB3QfqLNynBcbGN+g4lxW
- pmsYeQj4U2geNQ/T9tExJWa3DYYxNreW3rA5Mh9XWL2W/suZPwCqSeGPYCnQkFHBZO/9oRxbeG1
- SAlL0BQ23PNDpVtOU7dITHPo2Q4GvvXzMOj9UFj4v+Hb0e0HKnWd2CnHxfNxKfRwUXfR4JXK8uT
- YcbMBTfB7GIjwrw0JGbvzSspSaRsw7cT0iU9vFgNFWmpEAP/y33WYWfyfbEx35MwQmAe3UsXpGs
- ziMDHDTQdMgpTbTg8VA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX1wk/PaXIuHoD
- AyaXbikhNZ9K9jE3ahf/0m+0hhTiXdu5yuycNVwo9IaFxK7t0NrD4vXejePshwJjxcNHRi+Nec3
- 0FRPXee166oshy4I7FFfwRbJWyxZsHA=
-X-Proofpoint-ORIG-GUID: SFKLEkQEFyHN9vkcTbLTrwRP51qVfe97
-X-Proofpoint-GUID: SFKLEkQEFyHN9vkcTbLTrwRP51qVfe97
-X-Authority-Analysis: v=2.4 cv=Eb9d0/mC c=1 sm=1 tr=0 ts=6b19ab93 cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=kkcUborcUVj0H7zxAXTl:22 a=VPQWRKBjVaYbyqFC_ngA:9
- a=CjuIK1q_8ugA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 19:50, Willem de Bruijn wrote:
-> In general, tc offload mirrors a software path so software and hardware
-> behave the same way (e.g., for exception packets and netdevsim testing).
-> This series adds a fair bit of core stack support to handle egress
-> transport mode in software, yet the planned switchdev modes (ingress
-> encap and tunnel mode) would be offload-only. Is the sw path here
-> expected to be actually exercised, or just for testing / tc rules.
+Document support for Airoha Ethernet PCS for AN7581 SoC.
 
-The deployment I am building for is with switchdev mode, and tunnel mode
-rules in hardware, with skip_sw encap rules on the representors. The
-follow-up adds offload support only for that setup. So, the sw egress
-path here would be for testing only.
+Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
+the various Serdes port supporting different Media Independent Interface
+(10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
 
-> On ingress encap specifically: in switchdev, a VM's transmit arrives on
-> its representor's ingress, so the tx rule is encap on ingress followed
-> by mirred egress redirect to the uplink. Patch 6 notes that software
-> drops encap on ingress because IP routing would overwrite the dst
-> carrying the PSP association, but mirred redirect bypasses IP routing
-> (similar to act_tunnel_key set + mirred redirect). Could software allow
-> ingress encap for that redirected path, and only drop if a packet
-> continues past tc ingress into the local stack, rather than making
-> ingress encap offload-only? (which also breaks the sw/hw parity which
-> questions the reason for implementing sw egress support).
+This follow the new PCS provider with the use of #pcs-cells property.
 
-Yes. I had blocked encap on ingress in sw to avoid packets marked
-skb->decrypted reaching the local stack. With the tunnel device that
-will be substantially easier, since skb->decrypted is not set until the
-tunnel device transmits to the psp device.
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+---
+ .../bindings/net/pcs/airoha,pcs.yaml          | 261 ++++++++++++++++++
+ 1 file changed, 261 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
 
-> On tunnel mode: skipping a virtual netdev makes sense for transport mode
-> only. Once tunnel mode is added, though, there may be outer headers,
-> routing and neighbor lookups, fragmentation, and MTU to handle (unless
-> always fully end-to-end). Other protocols (like vxlan or geneve) pair a
-> tunnel netdev with tc for this rather than doing tunnel encap in an
-> offload-only tc action. How do you see tunnel mode fitting into this tc
-> action, and would it make sense to work that out before settling on the
-> uAPI?
+diff --git a/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+new file mode 100644
+index 000000000000..9c1d116c1b01
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/pcs/airoha,pcs.yaml
+@@ -0,0 +1,261 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/pcs/airoha,pcs.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Airoha Ethernet PCS and Serdes
++
++maintainers:
++  - Christian Marangi <ansuelsmth@gmail.com>
++
++description:
++  Airoha AN7581 SoC expose multiple Physical Coding Sublayer (PCS) for
++  the various Serdes port supporting different Media Independent Interface
++  (10BASE-R, USXGMII, 2500BASE-X, 1000BASE-X, SGMII).
++
++properties:
++  compatible:
++    enum:
++      - airoha,an7581-pcs-eth
++      - airoha,an7581-pcs-pon
++      - airoha,an7581-pcs-pcie
++      - airoha,an7581-pcs-usb
++
++  reg:
++    minItems: 6
++    maxItems: 15
++
++  reg-names:
++    minItems: 6
++    maxItems: 15
++
++  airoha,scu:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: phandle to the SCU node required to configure
++      the serdes line to the correct interface mode.
++
++  phys:
++    maxItems: 1
++
++  "#pcs-cells": true
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - "#pcs-cells"
++
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - airoha,an7581-pcs-eth
++              - airoha,an7581-pcs-pon
++
++    then:
++      properties:
++        reg:
++          items:
++            - description: PCS MAC reg
++            - description: HSGMII AN reg
++            - description: HSGMII PCS reg
++            - description: MULTI SGMII reg
++            - description: USXGMII reg
++            - description: HSGMII rate adaption reg
++            - description: PCS Analog register
++            - description: PCS PMA (Physical Medium Attachment) register
++
++        reg-names:
++          items:
++            - const: pcs_mac
++            - const: hsgmii_an
++            - const: hsgmii_pcs
++            - const: multi_sgmii
++            - const: usxgmii
++            - const: hsgmii_rate_adp
++            - const: pcs_ana
++            - const: pcs_pma
++
++        phys: false
++
++        "#pcs-cells":
++          const: 0
++
++      required:
++        - airoha,scu
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: airoha,an7581-pcs-pcie
++
++    then:
++      properties:
++        reg:
++          items:
++            - description: PCS MAC 0 reg
++            - description: HSGMII AN 0 reg
++            - description: HSGMII PCS 0 reg
++            - description: MULTI SGMII 0 reg
++            - description: USXGMII 0 reg
++            - description: HSGMII rate adaption 0 reg
++            - description: PCS MAC 1 reg
++            - description: HSGMII AN 1 reg
++            - description: HSGMII PCS 1 reg
++            - description: MULTI SGMII 1 reg
++            - description: USXGMII 1 reg
++            - description: HSGMII rate adaption 1 reg
++            - description: PCS Analog register
++            - description: PCS PMA (Physical Medium Attachment) 0 register
++            - description: PCS PMA (Physical Medium Attachment) 1 register
++
++        reg-names:
++          items:
++            - const: pcs_mac0
++            - const: hsgmii_an0
++            - const: hsgmii_pcs0
++            - const: multi_sgmii0
++            - const: usxgmii0
++            - const: hsgmii_rate_adp0
++            - const: pcs_mac1
++            - const: hsgmii_an1
++            - const: hsgmii_pcs1
++            - const: multi_sgmii1
++            - const: usxgmii1
++            - const: hsgmii_rate_adp1
++            - const: pcs_ana
++            - const: pcs_pma0
++            - const: pcs_pma1
++
++        phys: false
++
++        "#pcs-cells":
++          const: 1
++
++      required:
++        - airoha,scu
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: airoha,an7581-pcs-usb
++
++    then:
++      properties:
++        reg:
++          items:
++            - description: PCS MAC reg
++            - description: HSGMII AN reg
++            - description: HSGMII PCS reg
++            - description: MULTI SGMII reg
++            - description: HSGMII rate adaption reg
++            - description: PCS Analog register
++
++        reg-names:
++          items:
++            - const: pcs_mac
++            - const: hsgmii_an
++            - const: hsgmii_pcs
++            - const: multi_sgmii
++            - const: hsgmii_rate_adp
++            - const: pcs_ana
++
++        airoha,scu: false
++
++        "#pcs-cells":
++          const: 0
++
++      required:
++        - phys
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/phy/phy.h>
++
++    pcs@1fa08000 {
++      compatible = "airoha,an7581-pcs-pon";
++      reg = <0x1fa08000 0x1000>,
++            <0x1fa80000 0x60>,
++            <0x1fa80a00 0x164>,
++            <0x1fa84000 0x450>,
++            <0x1fa85900 0x338>,
++            <0x1fa86000 0x300>,
++            <0x1fa8a000 0x1000>,
++            <0x1fa8b000 0x1000>;
++      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
++                  "multi_sgmii", "usxgmii",
++                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
++
++      airoha,scu = <&scuclk>;
++      #pcs-cells = <0>;
++    };
++
++    pcs@1fa09000 {
++      compatible = "airoha,an7581-pcs-eth";
++      reg = <0x1fa09000 0x1000>,
++            <0x1fa70000 0x60>,
++            <0x1fa70a00 0x164>,
++            <0x1fa74000 0x450>,
++            <0x1fa75900 0x338>,
++            <0x1fa76000 0x300>,
++            <0x1fa7a000 0x1000>,
++            <0x1fa7b000 0x1000>;
++      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
++                  "multi_sgmii", "usxgmii",
++                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
++
++      airoha,scu = <&scuclk>;
++      #pcs-cells = <0>;
++    };
++
++    pcs@1fa04000 {
++      compatible = "airoha,an7581-pcs-pcie";
++      reg = <0x1fa04000 0x1000>,
++            <0x1fa50000 0x60>,
++            <0x1fa50a00 0x164>,
++            <0x1fa54000 0x450>,
++            <0x1fa55900 0x338>,
++            <0x1fa56000 0x300>,
++            <0x1fa05000 0x1000>,
++            <0x1fa60000 0x60>,
++            <0x1fa60a00 0x164>,
++            <0x1fa64000 0x450>,
++            <0x1fa65900 0x338>,
++            <0x1fa66000 0x300>,
++            <0x1fa5a000 0x1000>,
++            <0x1fa5b000 0x1000>,
++            <0x1fa5c000 0x1000>;
++      reg-names = "pcs_mac0", "hsgmii_an0", "hsgmii_pcs0",
++                  "multi_sgmii0", "usxgmii0",
++                  "hsgmii_rate_adp0",
++                  "pcs_mac1", "hsgmii_an1", "hsgmii_pcs1",
++                  "multi_sgmii1", "usxgmii1",
++                  "hsgmii_rate_adp1",
++                  "pcs_ana", "pcs_pma0", "pcs_pma1";
++
++      airoha,scu = <&scuclk>;
++      #pcs-cells = <1>;
++    };
++
++    pcs@1fa07000 {
++      compatible = "airoha,an7581-pcs-usb";
++      reg = <0x1fa07000 0x1000>,
++            <0x1fa90000 0x60>,
++            <0x1fa90a00 0x164>,
++            <0x1fa94000 0x450>,
++            <0x1fa96000 0x300>,
++            <0x1fa9a000 0x600>;
++      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
++                  "multi_sgmii", "hsgmii_rate_adp","pcs_ana";
++
++      phys = <&usb0_phy PHY_TYPE_USB3>;
++
++      #pcs-cells = <0>;
++    };
+-- 
+2.55.0
 
-I had tunnel mode as offload only, with the routing and neighbor work done in
-the driver when the rule was installed. I agree that the tunnel netdev
-simplifies these areas.
-
-Ok, given the above, I am thinking about restructuring as follows,
-
- * Drop act_psp transport mode. There will only be tunnel mode.
- * Add a PSP tunnel netdev (ip link add DEV type psp), collect_md like vxlan or
-   geneve in external mode. It builds the outer header, and routes the
-   packet. Decap rules go on its ingress.
- * The psp encap action becomes like tunnel_key set. It attaches the
-   association and outer addresses, and packets are then redirected to
-   the tunnel device.
- * This gives tunnel mode a software path, which the offload mirrors
-
-This series would add socket-less associations, the tc psp action, and
-the software path (including encap on ingress). The following series
-would add mlx5 offload, as before.
-
--Todd
