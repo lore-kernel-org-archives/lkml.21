@@ -1,45 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858477;
-	b=BS1iUubn4hR3I5UHta23z2yFz8KkNCPPKXVZGVfFHi/PI2fL3JMCwj4BeH7S/Bcyt4YD
-	 9BPYvmPw5ZKp5i9sRQeC1W3yebZX77+lyM2hUYyDq8FNe1LOCEhlLiF+/D5kTwgEmbpfB
-	 vUOkWtffWVYTllbb2GICK6r7h1liZnYCY5lImESxlo9yoowm7kSQwKi4f8g8KaCZXGfZQ
-	 AV6A9HW8TxiE9N0CxGQ0+fTmHze7ZFqbPAqrXyY5sAQGaEXFQ+hdRTuM2ZG61XjMRMjCM
-	 8RsmiV5dJyR0FavME2Cnuoi12ahgZTxB/yhYXh6R28IFCY9IGIZlLUOQq5q03fpuHkQ==
+	t=1796858492;
+	b=ete9+68v9PcpSHdvWLpC7YIUnnlNUqpqzCt7qjG+Bi8vifgN72CHNSMmcqjc2XDBAeMF
+	 T2y/JhnQosAQoSFDdix/QlejBphsxUUww2N2ypmdOHJru/EeLB0L4HDfZTk0yQg3TcnAT
+	 wSI2S80Ys5dGt8sQa1K1tMufPz+Cn5XgPrgxrqJa4gHl+EIRTirU2venSpGzAcnW70a4+
+	 CGIzg6xRmSHR/qX8meOkY69IjPi7OCziJJR/JWwmz1M2XY+SNXjfmkSK6+FogD82TfJHi
+	 6GCj/RaI3ABwE9vYuJOV59Sc4K5jMrhoq8USOLQ1bAxx0x3VRkRHcGR99dkBpXxfpTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858477;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7Ryx1NcT/g9DnvECcBMG3n/IWM0Ddji7RosAvX0wJiI=;
-	b=TAIEBcQT9fPk8mYXmrnmnRtxvpMNoBmtFF8nxz+gDfSy+xoh+gqiWcWOALrti3VBXusX
-	 sFMpWQ/nV3tem4gFv/eFbm2i/45de0BAzOItPMSL+DKEMJh3qDsr/7JSYeuRJ4PNZjT/i
-	 4OYbycHjML1E549557Ln4E05Pnsa3Ugl4sPcI62HtSc3mt5QXiTLKTxmM/D2ol3rdUwH2
-	 Ns7iXHRa4sAIqK/svNOXfuP6TGLsnU3nftX4PdVn6aO7+asX7NoWTMUjQikeY8KV1/aN3
-	 zhThJkYs4nx+Ugg8mtV+eyVWdPrYgvL+xGoZ75eIJkZQ0fI0dRPnEZ3c2QDCPgYTvXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858492;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=E0/MpJFVh1crKvYg+5HCjwpeXLlKsiU9k00o45fvz/c=;
+	b=x6WdD/ZpiOBZ7klbtTzVN/RAD++/WHQF5vos6fkKx7djoj6/8h4vi0XZesA+DgwP2Iv9
+	 19ROzonIsLhkZMP+XUiD1SWpSKbO58QlzAfZaMydW/RLtkDMkfocPxkLb15cnNYndQHt2
+	 AEd9c/yWE4z2f+PwP3/07KkwdNs4+GlUISeMlXkPBPBy8mQXlr0vCjY3jy4FqD9FGCg6F
+	 vZwuWHYfOEnv6cc4qV9Eu2tE8iC3VlebM4WRKSnp2a/CCRtyTRRzpcszDVUEH3+oDjlS7
+	 YPHdRDn1cUkgsfGGkxo6VQirVskAHdSg0e1G6/xdi24hhywufTRvX4aguXL+FK35vqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWXCn512;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mgd6WH67;
+	arc=none smtp.remote-ip=209.85.160.198
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 378CD606A31D;
-	Wed,  9 Dec 2026 23:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D946D606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D946D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWXCn512
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC8471F00A10;
-	Wed,  9 Dec 2026 23:21:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796858476;
-	bh=7Ryx1NcT/g9DnvECcBMG3n/IWM0Ddji7RosAvX0wJiI=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=mWXCn512y0jhUY6jvEFMw9lT38pdyt+plzc1G5+8bogH0RJT0L47A/DiRPHaQ0gie
-	 6LC1IxVLlmBxrCInx2gpK1I0db/qe2WuJdFF8PUc49e1dcXfivedQzj3dbtEJQDAgb
-	 xZ917jVYBcy7WIAgAvVJmT5wNEVDemXs/kQqygpumC/X1xdiABHOq5AoFjlRbJ5Swx
-	 fS365Nd0AB2AJAJWznwXl76k291XH/N45xtl9W1GgoHmgeR1pPhWf98p8rFs3ZIUom
-	 utw6MBJ7usVv4+y17LSHuYZr+pbj4qmF+Kl+de7EIZJLxDwF2nCAfZgi80qMQQhpA3
-	 TYTn/pw2l+DxQ==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Mgd6WH67
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55e5b2b411cso1143301cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 15:21:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796858491; x=1797463291; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=E0/MpJFVh1crKvYg+5HCjwpeXLlKsiU9k00o45fvz/c=;
+        b=Mgd6WH67UTOz3s05e7dG34sLrFKZSkItwhVX7Rie9DNiHHCFoKRFp27Njw2bUYN3Ju
+         ufTc2nsw+E9tZnqh+L914E4rWMHwOFbTScR2HssWYbq1Mc59+u1hQBNT/cs5mH0YkTH4
+         YrAJNwqy8AN2BRrvasnwTi9TzwBfXS6GjVd4+YSzRu6/cU/g5XiD8fQc8+0dLVFSYvIh
+         HGkOYgR+UayZWrjMjRXHxXeTvalBe/rnTU/64amYIujzF2Z3cvgsV6E4EAM8GEnDG20i
+         HyzSa6NFu/vplCjGwVfZ3HpBJtrvQ8DSZImkkTiXgBXz7PS2kN/qhAYGBaIblYtUoK6d
+         3ckw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796858491; x=1797463291;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E0/MpJFVh1crKvYg+5HCjwpeXLlKsiU9k00o45fvz/c=;
+        b=HD+DQgW1wzShp8n7gCaKHDXUvt8C6JFtkJEDuJ6rzOvL56p8wDLwsqlqFrR4u5gjtE
+         fnZrul4yWNh5EdNf35xqgtBCwptyvX/7bQ/xvsRc/GP9mi4fKnZQP9zYNQGIF0kjtoKr
+         E7wWd4LR5VB62Vt437wivL4oUyKI6/iL8aku6xoQ7mf9worOWfw2eRvOnxHlS5/E+4jl
+         fvVBeGWr6g0lKHjjaRJqO+BmvSZ0GvRDCksNvBk3eLB1+NjZIwKUC0OHtJjzhak6l6g1
+         Ffpg+JUUXTr3JRYNfvaBJ/sxdxgV4Dui6oRJeHqkAmTiwJAjVT7/GGgUmZM4gIcMPrdL
+         hRXQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiNQgyFU7wIuTqmYv/31nMi7DjCU34AwhPMwJZC9HXAPbqNq6WNOSDIMvJrzaxRsIlNyda9DC923f0gfw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9fgIK1VJDOzqSdQbe/OHZYzdGosUYF2fVPeMjAN8PjO7gF4rw
+	9hXGcVEzbGm/44tYFh2qpbG7AvIOrUZjf2uKRRNO/MBv4xo8GGsdw3ZaGMZXPeJXdCndjt5yDC6
+	T/JJ8Xm7izw==
+X-Received: from qvbdm13.prod.google.com ([2002:ad4:4e2d:0:b0:921:d9d4:b805])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:992:b0:55d:bba2:5117
+ with SMTP id d75a77b69052e-55e7da67efcmr60201981cf.57.1796858490628; Wed, 09
+ Dec 2026 15:21:30 -0800 (PST)
+Date: Wed, 09 Dec 2026 18:21:30 -0500
+In-Reply-To: <CAD++jLkEwRDTjaTQS9OxFE0QTarWZbw9W2krHZVTEdkxc40ZuQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,75 +79,38 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de> <CAD++jLkEwRDTjaTQS9OxFE0QTarWZbw9W2krHZVTEdkxc40ZuQ@mail.gmail.com>
+Message-ID: <willemb.4bbef8fbf0a9@google.com>
+Subject: Re: [PATCH net-next v2 0/2] net: dsa: realtek: rtl8365mb: offload ETS
+ strict priority
+From: Willem de Bruijn <willemb@google.com>
+To: Linus Walleij <linusw@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	"=?UTF-8?B?QWx2aW4gxaBpcHJhZ2E=?=" <alvin.sipraga@analog.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kernel@pengutronix.de
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 14/24] ASoC: qcom: audioreach: send cached R0/T0 to
- the VI module in normal mode
-From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Shuah Khan <skhan@linuxfoundation.org>, linux-sound@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- alsa-devel@alsa-project.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ravi Hothi <ravi.hothi@oss.qualcomm.com>
-In-Reply-To: <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
- <20261204113101.1141644-15-srinivas.kandagatla@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 23:21:10 +0000
-Message-Id: <179685847050.65207.10583613060984720896.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1427; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Ec9JftZYdENkyq/JubrO/fbGoV/fXqKoBpXpEAn0S5M=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlH6XfZJtVIpvFb2irq8i2+MKz7P7TVRP4VdqOqji/U
- tm09RpLRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACYSJMzwz9TZav6lo4Zu/0/Y
- aef+n7jWeE7hq/O1rjynrAIt3zoHXmdkmG3X9UA99+RBo9et3RM80vcIxV7rOJ0z4Y8ep0qw9d1
- 0BgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: quoted-printable
 
-> In normal mode the VI module needs each speaker's calibrated resistance
-> and temperature, otherwise thermal protection has no reference.
-> 
-> Send the stored values with PARAM_ID_SP_TH_VI_R0T0_CFG in normal mode
-> and store the result of each successful calibration. Values written
-> from userspace are range checked, and a graph whose speaker count does
-> not match the stored set is refused instead of being partly configured.
+Linus Walleij wrote:
+> On Mon, Nov 30, 2026 at 2:23=E2=80=AFPM Oleksij Rempel <o.rempel@pengutro=
+nix.de> wrote:
+>=20
+> > This series adds strict priority egress scheduling to the rtl8365mb
+> > switch ports.
+>=20
+> The series:
+> Reviewed-by: Linus Walleij <linusw@kernel.org>
+>=20
+> Yours,
+> Linus Walleij
 
-> +
->  static void *__audioreach_alloc_pkt(int payload_size, uint32_t opcode, uint32_t token,
->  				    uint32_t src_port, uint32_t dest_port, bool has_cmd_hdr)
->  {
-> @@ -1475,37 +1493,20 @@ u32 audioreach_get_sp_operation_mode(void)
->  static void audioreach_sp_cal_watchdog_fn(struct work_struct *work);
->  static DECLARE_DELAYED_WORK(sp_cal_watchdog, audioreach_sp_cal_watchdog_fn);
->  
-> -static void audioreach_sp_disarm_vi(void)
-> -{
-> -	guard(mutex)(&sp_vi_r0_lock);
-> -	sp_vi_r0.armed = false;
-> -}
+Thanks all.
 
-Here we delete a function...
+Unfortunately, it failed to apply to net-next. Oleksij, please respin.
 
->  		rc = audioreach_register_events(graph, module);
-> -		if (rc)
-> +		if (rc) {
-> +			audioreach_sp_finish_calibration();
-> +			audioreach_sp_disarm_vi();
+Error: patch failed: drivers/net/dsa/realtek/realtek.h:45
 
-...we add a call for which will break the build (it gets fixed later).
-There are extensive Sashiko findings for this series, many of which look
-valid but I'm a bit overwhelmed trying to triage them all, please take
-a look.
-
--- 
-Mark Brown <broonie@kernel.org>
+pw-bot: cr
