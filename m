@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833971;
-	b=KckmOeg6qsB2PPGP6o27jOAv2/iD1OkOyfA1Jtoo/kVoRVsy9LWhFFOINkqf18S/WcP5
-	 gBYvu9j2qqpcO5vtiOKZ/X385sK2KSu02msAX10BJU73RUIa2IHA99wnqgY8+KZkrQ7La
-	 h7bnZOcBU2slTqOML+ZTSLtbIUIGV90Ik7XRgtpcjQwuMIRCkTL57HtpK52FRbQr8tqnF
-	 wGuRIKkUevTag9ExXtfcZySi2CZ3KElp4Wtlw3AryxWR9gRGjBgwSWu0UnshbmP62S1oa
-	 ugn4t5HH/MccTf5BR7l8WnEaaAbpJT5Z+scukhu+v1erimrTEVC/5dCdbCJs6IrYQPA==
+	t=1796834057;
+	b=zzqbXifgF9c3XYDiifCv2vABUK7NjXkNOGg0j85v4alwsyNNTgo+n/EB9NZeuI8mtL0g
+	 sS8wXsqqVZZ4W17M6MHJRa84uRRrt4pqge//5P2QukD/zK/1dQ73fjPAg0vnTwrHXBBuP
+	 V2FvXAFFigesoqqAReO3ICosZOAYdMcfvdfB3iz2X1kZxpHo9HT68bK7fxfiSm4bK8Il4
+	 WwVyLltdcserMUYtZkT871OqmU1r2at96yo1av2yZdxN05Klc0VcbyVvIom1xL1qOUPlr
+	 BxHWeg/kossUC/FasjvDet24agoDpsmeLr3uHQlH5sABIpG1RqI9ocFZLb1HwtZS6zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833971;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CqgUnrmC90GNqOsKF/jjcWxdBdPQofUX69LchMAMGI0=;
-	b=B1qaAdhZa6cKVwWmVs4lisLQYup7GYF9xn9L8pRiT5LkpBhkG2xRXJP32/qmKmPOxyJO
-	 7bXR8s+DUwR5NG3MF4S1ES6YBVgDpuO/G1DSyABcU2/5jnplWIz4+gkwPM4aP/UjY6z78
-	 rlvqCxORmZghCfovwZJTnBLxETa2aOx2F3J4PR1v2a/O1KQG3cevMFdNhpZQ7kEYHcc/0
-	 8euQ6QIH9T88G8+6nq/yOSdLzfSLpLXqAlcDejrNACnuYRrYbS46Of5UkeRJdvHfxNQCK
-	 TAI6gFjWlT6cRdO9YlHRkoZn2GeLPJjjN1p0Y9YR+5j891DsqeMPzDZvP0RxTEXxFxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834057;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lv0B0kzWojVShZklQ0ixHTmJqDC8x3jyMFKHbPV10Tw=;
+	b=5dBva4Trv9DJBmvnYmjZdL/tkiTyQ0G1L2svV2DFGk2lZljWVBG4pLBxjuGY3/lK0Q2h
+	 anHwf+ZXotf9eGGyGej/DiUqaJ4YZRTan/R6p37HnJRhSUdPY5yHMYadV7K4EciEYjAPz
+	 Us0yqL04ZIBQyQmeqLg8rgJouvJPj2c0ji5uhfMe/5fnp57Uq2rpLH+LW0Sj0hh6QFacZ
+	 D62tSvDlZiSYKghoEMaBMcetfc/zcdmGheJKUSaej4VJH79nSjQJB4LiQ5GNZnQ7nD0jU
+	 Fz+1hWQkYqPw3ImYWg6bx8YzN9WvrO1dnlNs68apoCMpyJWNcyGXORbinLG+NntwUYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxgz1hbx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CrPCClo5;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C3A9606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:32:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B74606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:34:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B74606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hxgz1hbx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECA041F00A12
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:32:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833971;
-	bh=CqgUnrmC90GNqOsKF/jjcWxdBdPQofUX69LchMAMGI0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=hxgz1hbxim5hR1O2peTcmcspu5YGs+KMisum1UAtQ7wooBb3PDYmfC6IBno1FPG0Y
-	 7fPO2+hLzaT6rmDoad3OxaFrVEhOZTQJyziP+4+uKzvLtJRv7PVR/rOOKJWk37dOuD
-	 TA/eNDJaEfVSqczcqZ2gH4T7iOCiaPgqk67K8QCgoAqXqxzNyURlNldAtC6bLjjo64
-	 mQVjShJzmY+0PYwMsR4jepMe1gxPVovTRlRxt9luEL6Dj7YknT80UQ81malzOy6m30
-	 Nq/X88jgNca3ngw25Avm0QOKUrHyskSIMgsNhZjWENtQwAWSKLiYC0WCB56FbFrOhM
-	 dXmRmZ8Ni7pzQ==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so183474766b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:32:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEwRWIktiOhum2Gpg/t7aKRkhm9vWI3KvhS5UkJLTUch89lvP+99ennN/9fsM0U7wC+mGId0hLUK4OFdxo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTmIQRH8fe5X2TlbAhFInRmGy2V286m9MHB/6xs0IiZFyJcLpT
-	9qe+Wp3409a6DqFpCCu750lrgKc63Jse6mfRFaj2ny2xB5p0JmtyLNePpAU9KsTGGSNqIZF3Fge
-	rc0IdVieS4/holLuRGzk5WJvp3M4NEA==
-X-Received: by 2002:a17:906:38c7:b0:c4d:906:e979 with SMTP id
- a640c23a62f3a-c5595994c4emr191904266b.3.1796833969391; Wed, 09 Dec 2026
- 08:32:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CrPCClo5
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so9953225e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:34:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796834055; x=1797438855; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lv0B0kzWojVShZklQ0ixHTmJqDC8x3jyMFKHbPV10Tw=;
+        b=CrPCClo55ODSVJTw7mdrj8yYpmk6v3HUNUyQZMLp+5Nrun2kxlpDJ15pf8kJaL3kBr
+         jDfl5PBwmFqOQz2VaghII22zyaJq8Cdm5B+93RDPT9QheOm7VDgyNT2zfziltNpE2y6k
+         AP3WTqrK13Ans35AEHQJqgqu5847ndq83Dw+fQWGbFcu8bRrlZ3A0qNKM2GRaltjhb+r
+         QIU8Yeq7WOrWFPGaNOZJcQ2TmebEpHadNhe8sV3zGo6JgJBVfKxS4oWEjMCiId++SOmP
+         JVDvZH/lPJ2XrKgPBx2aoNVkbzNJ4kEA3f5AA1lZf08tJ6Z52rre7UqUc9oiRgjwD3f4
+         /F9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834055; x=1797438855;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lv0B0kzWojVShZklQ0ixHTmJqDC8x3jyMFKHbPV10Tw=;
+        b=prLqqGylv3dLDZ7H+fPLNMJfnVavs1qamU8SF86VIrx8mULJ+TlXGrFukQ1Hc+1PkT
+         bOB/IpShnR6BWcnUv/go8rHLx/omWTD2pPtW1m1Lo6HxANio8xXWPKRtWwxiWsSmcJfV
+         HQ6QFs0/whn6kKV9m7Ptrzn6OwNbhynZOWheetpcs54cfezBxEWzjkEe6NP/u7Yp3lFv
+         8Ch5ZurAzVi/FkOP68VJ6qx2M+MW4vQ6S7hSGlQD1yFAFquvYiiMrR3Uy63+phoqEzID
+         1thMnHWRagErop6PCRxFjdlMjXlmj2tLTpjmhLd4p5j1IjXPljh/M34Z6PxrjYN54G5t
+         QeJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFuBsTrbsw6GSzcQqE67AQSyMcnohaj5HNf0MLdsGzO6etfI7I++gEsfD+iCJy+hI0p2TO1iO3gMK/B1Bs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9e89e2jYQF6nS9LBw6666q1MsTKZNxOIZjndPPTdhGSRB8LvB0
+	FF8ARAtSD9bPa79qwkcW797lExgMlBKRLt7hGeydy2QUUYyfK4CDbasyzJ7GtgggkoY=
+X-Gm-Gg: AZFdTZd+mO8WjgrMadJNLaQRvJdLg0RXJml0I5wt7R2h7YjbAuvn94q+8cpKkgsUSRR
+	w1vEykt7RIxxFxPKoz8UV1Ag5HzfPpN7wxqTBaZRTQ0Bm4Gg9TWdpfwmum2VvHOby6Phr/oU2pG
+	hTzdSfffEitchlbQWUuOpFPq4+nz14903MWJOe+yUogJoTBvzMmzXMLeMQ//cmmFJcBteI20Pzp
+	2OjcvTrKoVo11W08kwHJnZnUGLGHSurF1zORIjaGsNWvFV/cxXr7FXS+RA78WRFjFeyC4GYJqZk
+	5xQ7EZXBVMoOUPHXGrFhvT5QzUfFx71odS9bn7Ux2TTtE3xHxw5PtSYK86RHq8eW9Z6IxYCVfZI
+	fpsW178h/dKaQWgQ5pvHhXfLT9ggScnvYRaAaWmI8N3IzTEWCTAs+ZLQ2nwGq0rxJ8ePepfu58W
+	1gphQc9f6tO5fugyn4VZBZOggvac5Cw3bEx+G64ucXlv01VQm7LNppFOYfEryuhsea+7DUJIWbp
+	+nQnPCekjq9HDlCx8/2T/Musu+UZ23P5g0vXqxsoRzHDQ60OVc//tVN71qjt354/gype9bvzS4U
+	vVYiQUwrTbfzRRL28xsU0227MafI9aXt277v+/cTwqSNr2Y=
+X-Received: by 2002:a05:600c:4e55:b0:4b8:4af2:88b3 with SMTP id 5b1f17b1804b1-4bc0ed3d200mr64819195e9.22.1796834054876;
+        Wed, 09 Dec 2026 08:34:14 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm7866027f8f.46.2026.12.09.08.34.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:34:14 -0800 (PST)
+From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+To: Gonglei <arei.gonglei@huawei.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	lei he <helei.sig11@bytedance.com>,
+	zhenwei pi <pizhenwei@bytedance.com>,
+	virtualization@lists.linux.dev,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: virtio - restore the IV of a request the virtqueue refused
+Date: Wed,  9 Dec 2026 17:34:00 +0100
+Message-ID: <20261209163359.601162-2-jmhautbois@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,188 +105,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261105212412.591931-1-elder@riscstar.com> <20261105212412.591931-2-elder@riscstar.com>
- <179665171109.82809.12982423677725704055.b4-reply@b4> <b41ae534-a4d7-4b49-90ce-19a5f23f697f@riscstar.com>
- <CAL_JsqKXYDCDQpYu-uimOHpXhdprwW80fEQrU4gUjeS+tnMDpA@mail.gmail.com>
- <axeNsj2UpTgSCjji@debian> <CAL_JsqJ8ZgZ3+S__TB1602s-VvEDjSbZfYhyiZCOYs_dSSNAMg@mail.gmail.com>
- <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
-In-Reply-To: <73a5a2e7-d772-4401-a2cf-479d8624c6b8@riscstar.com>
-From: Rob Herring <robh@kernel.org>
-Date: Wed, 9 Dec 2026 10:32:37 -0600
-X-Gmail-Original-Message-ID: <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-X-Gm-Features: Aa3M54oUGPaMLOIATAgKJnxMJ8jwmJaJlCgtQZWu-ylmm_MNxdDR002EZwJnQGo
-Message-ID: <CAL_Jsq+xz6oywHrGe9evnh66ggCSuoGtRGfUZ7QL=3P2Px3CrA@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] PCI: of: introduce of_pci_build_prop_ranges()
-To: Alex Elder <elder@riscstar.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, bhelgaas@google.com, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, 
-	lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Andrea della Porta <andrea.porta@suse.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026 at 10:06=E2=80=AFAM Alex Elder <elder@riscstar.com> wro=
-te:
->
-> On 12/8/26 9:40 AM, Rob Herring wrote:
-> > On Mon, Dec 7, 2026 at 11:04=E2=80=AFPM Manivannan Sadhasivam <mani@ker=
-nel.org> wrote:
-> >>
-> >> On Mon, Dec 07, 2026 at 04:19:04PM -0600, Rob Herring wrote:
-> >>> On Mon, Dec 7, 2026 at 2:57=E2=80=AFPM Alex Elder <elder@riscstar.com=
-> wrote:
-> >>>>
-> >>>> On 12/7/26 7:55 AM, Manivannan Sadhasivam wrote:
-> >>>>> On 2026-11-05 15:24 -0600, Alex Elder wrote:
-> >>>>>> Move the bulk of what happens inside of_pci_prop_ranges() into
-> >>>>>> a helper function that builds up the value to be passed to
-> >>>>>> of_changeset_add_prop_u32_array().
-> >>>>>>
->
-> . . .
->
-> >>>>> The encoding of the 'ranges' property for an Endpoint node is not p=
-roperly
-> >>>>> documented anywhere. Even in the pci-ep-bus.yaml binding, only the =
-constraints
-> >>>>> of the property is documented, but not the actual encoding. So the =
-driver is the
-> >>>>> only place where this property gets a proper definition, which is w=
-rong. This is
-> >>>>> present even before this series, but since this series touches the =
-same code and
-> >>>>> tries to extend it, it is the high time the property gets a proper
-> >>>>> documentation.
-> >>>>
-> >>>> I agree with you.  The 3-cell "BAR addresses" are clearly different
-> >>>> from 3-cell PCI addresses, and I think it might have been helpful
-> >>>> to have had that better documented before I began.
-> >>>>
-> >>>> So I will take a shot at documenting this address type (and
-> >>>> the use of a PCI function's BAR number in its first cell) in
-> >>>> "pci-ep-bus.yaml".
-> >>>>
-> >>>> Is there anywhere else you think it should go?  I haven't really
-> >>>> reviewed this code for a month or so, but if it seems like the
-> >>>> code is lacking a good description of the format I'll try to
-> >>>> improve that as well.
-> >>>>
-> >>>>> Please update the 'ranges' property definition in pci-ep-bus.yaml t=
-o properly
-> >>>>> define the encoding. Especially, how cell 0 should be defined and c=
-ells 1/2
-> >>>>> should be zero.
-> >>>>
-> >>>> I'm not sure the last two of three cells is required to be 0x0.
-> >>>> It makes sense to do that, but it seems to me *someone* might
-> >>>> have a reason to use a different BAR-relative offset.
-> >>>>
-> >>>> (Maybe I'm missing something though--please correct me if that's
-> >>>> wrong.)
-> >>>
-> >>> I suppose we could also have more than 1 region defined within 1 BAR.
-> >>> I would tend to define that it is 0s though and we can relax it if
-> >>> someone needs that.
-> >>>
-> >>> But wait! We do document that the cells are 0 already:
-> >>>
-> >>>    ranges:
-> >>>      minItems: 1
-> >>>      maxItems: 6
-> >>>      items:
-> >>>        maxItems: 8
-> >>>        additionalItems: true
-> >>>        items:
-> >>>          - maximum: 5  # The BAR number
-> >>>          - const: 0
-> >>>          - const: 0
-> >>>
-> >>> The schema defines the encoding constraints which is better than any
-> >>> freeform text. So what is the ask here?
->
-> Quick summary:
-> - I think Mani is right, there is room for improvement in how
->    pci-ep-bus and devicetree "BAR addresses" are described
-> - But for now I'd like to deal with that in a future patch
+__virtio_crypto_skcipher_do_req() replaces req->iv with the output IV of
+a decryption, its last ciphertext block, before queueing the request.
+When the virtqueue is full, crypto_engine retries the request (-ENOSPC),
+and the retry decrypts the first block with that wrong IV.
 
-Agreed.
+Restore the input IV when the request is not queued. Updating req->iv
+only once queued would race with the device on an in-place request.
 
-> What "pci-ep-bus.yaml" documents is properties within
-> a PCI *endpoint* node that are added to support a
-> pci-ep-bus sub-node.  Despite the YAML code describing
-> the constraints (and a comment that says "The BAR number"),
-> a sentence in the description that mentions that the
-> first cell in one of these addresses is a BAR number
-> might help.  Just giving this type of address a proper
-> name would make it easier to talk about them.
->
->
-> There are two ranges properties that matter, and maybe
-> that could be explained better too (somehow--but I'm
-> not sure where).
->
-> The first ranges property is in the PCI function node
-> itself.  That needs to be updated dynamically (which is
-> what this series does).  Once it's dynamically updated,
-> it will contain one ranges value for each of the PCI
-> endpoint's BARs.
->
-> In the TC9564 case:
->
->      #address-cells =3D <3>;
->      #size-cells =3D <2>;
->      ranges =3D <0x0 0x0 0x0  0x83050000 0x0 0x0      0x0 0x4000>,
->               <0x2 0x0 0x0  0x83050000 0x0 0x4000   0x0 0x80000>,
->               <0x4 0x0 0x0  0x83050000 0x0 0x84000  0x0 0x200000>;
->
-> In each ranges value, the first cell of the initial 3-cell
-> group is the BAR number, as defined in "pci-ep-bus.yaml".
-> (I agree the address portion is fine being 0x0.  I see no
-> reason to define multiple ranges for a single BAR.)
->
->
-> The second ranges property is within the pci-ep-bus sub-node.
-> It works together with the PCI function's ranges property to
-> define the pci-ep-bus address space.  It might not be strictly
-> necessary, but an example could demonstrate how the two work
-> together.
->
-> A single pci-ep-bus can represent just one BAR.  But it can
-> also represent more than one, and in that case the BAR spaces
-> should be mapped into distinct local bus ranges.  I *think*
-> the ranges property defined within a pci-ep-bus node that
-> supports all three PCI function BARs on the TC9564 might
-> look something like this:
->
->      #address-cells =3D <1>;
->      #size-cells =3D <1>;
->      ranges =3D <0x0      0x0 0x0 0x0  0x4000>,
->               <0x4000   0x2 0x0 0x0  0x80000>,
->               <0x84000  0x4 0x0 0x0  0x200000>;
->
-> That is, each BAR's space gets mapped to a distinct region
-> within the pci-ep-bus (child) address range.
->
->
-> The easiest thing to do right now is to just ignore Mani's
-> suggestion.  In the interest of getting this series accepted,
-> that's what I'd like to do.
->
-> I can be responsible for updating "pci-ep-bus.yaml", or
-> (possibly better) creating a different document somewhere
-> to help explain how this stuff works.  This would include
-> mentioning the dynamic PCI endpoint ranges property, as
-> well as providing an example of how the pieces fit together.
->
->                                         -Alex
->
-> PS  As an aside, I think the @[0-5] should be dropped
->      in the pci-ep-bus node name for a bus that supports
->      multiple BARs.)
+With a virtio-crypto device throttled by QEMU, 4432 to 6522 of 8192
+concurrent cbc(aes) decryptions came out wrong, none with this patch.
 
-You will find that that gives warnings. If you have 'reg' or non-bool
-'ranges', you must have unit-address. When there are multiple entries,
-it should match the 1st one.
+Fixes: 4e0d352af04c ("virtio-crypto: enable retry for virtio-crypto-dev")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+---
+ drivers/crypto/virtio/virtio_crypto_skcipher_algs.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Rob
+diff --git a/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c b/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c
+index 3ca441ae2759..53995b400834 100644
+--- a/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c
++++ b/drivers/crypto/virtio/virtio_crypto_skcipher_algs.c
+@@ -455,6 +455,8 @@ __virtio_crypto_skcipher_do_req(struct virtio_crypto_sym_request *vc_sym_req,
+ 	return 0;
+ 
+ free_iv:
++	/* Not queued: undo the req->iv update above, the engine may retry */
++	memcpy(req->iv, iv, ivsize);
+ 	kfree_sensitive(iv);
+ free:
+ 	kfree_sensitive(req_data);
+
+base-commit: e1ec0b1e859b0f2261d64b3db95991c2da627af4
+-- 
+2.47.3
+
