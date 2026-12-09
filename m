@@ -1,80 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826515;
-	b=KBj9ghnbRyvrGTyeo5qpPPey/znZJU+8ip4ql6wewU39bLSrV+RweDwzeBBOH2gLlNKi
-	 VRBlSMpleEg8MEt2i0zGU5OIR/bqWnCl7htQBzOik7iVeIveAB9uYBSSSMxCNe9NrIf5M
-	 43Ox0w4UFmhihAyDBur/RgPugPb6Obb0c6UxfS7SbE4V6bgURc+JF/Sb4SUiApNG+yn5o
-	 LLQO0VGZ3Gt+oRbQ3TrQS+QxQ7Asbg/idYnpQs1hRBOQl3xJk0CKwSQsAMzTUe+6yfG8x
-	 fPPit/Qxhe4GjeBUBh5LnBLu+JIDGVSDDqEc5tPoDwiZspUGHP7RQHumU85LY6nTSyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826515;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=oUCMfQbpmBxPnBCuladrv6DkIvP8oTMNn19OmuTC9hU=;
-	b=C6fXVb3Hu+fwXLTEq9xl65gWQay3LEpJ5PTx+Ykppgjd8qIGHRNM9/gmlaAY4UvIsRLI
-	 KhfwiFNf/U9DTYrr4KeZr3IRCT0uBsZnHW2Hh1K5LqrP+WWFiDHdO2gFa+Zv6zmY9G5Qv
-	 lNsnxaVVLM0oD5ygjSIw4UOGvBcxJk0c+1yF2JaEuUWzR07sMFF7Jzv2uRYVRk0TVGP5d
-	 qTYhkvxKtI9XF7yhnxnPsbji4pAHqc3PT4/SW7kdktnhrH/fpB4FrSGieVyIVB16bTVUq
-	 oXVUxSppKFu5B8Xd3hAgIC2JalsN8Hk7cB6MYVoj92IUNTdgqOMpLssifRolyBplLGQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hzfDey3f;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796826519;
+	b=eDyRhPWQiZgN3Unvr8E1gqZmLgZWStbTqFO7u8UwDuVPZCOFIBgrfMfm7167BikZvuVh
+	 CwF8QnTN5RMv0jLeYr1KBwBXG7Qjhacb7YMGilkHsNeE596bTKTfYeqdtgr090S/se+Gv
+	 s6F6b/Z3aDhHymAX4v+79DdCcF8Oqbd3QfbUCliKM5iEkyIBfWqVZioaz5eDq8SsfVfiu
+	 5xardmT7bMlBLJQiUzUPcl6VM/Nk2Akp+HlN6w471Q4gGyx5FgMV8aPdyAsGgnEIUc/Ja
+	 gBlZhusrXWdLoWwMfzONazATo7pR3rM7mJdfNYgxCjbrINOQiVS5ynBcJYxmlNlPcMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826519;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QOBMFENw/U5Ef9tLMk4yDgf1EGFVQ94f9unalP3rU2o=;
+	b=iG+xjyIerd2qZhl2JsORiUg3o7jCABa1TGixHDMlqBuIm92hVutUPFBWZr+p4TvGsO6q
+	 C6DkoAuy3PYNCE+1XzSskMwqNj49toXDUKlnl+/3j0HdfR2VRmt8f2FDo1e7RqOxV8uGT
+	 igLrOGVYAM1WH5J++VmCegTpCrNUyjLwNrYMZDyrPAngRVF2zXeVI1zWDErtmg82eKblE
+	 tReeee0WgcF7rxa+m68uDHNusL1wFnmidIV6LlTK/S1uDXsX1wmKobWL3HtrfwCe1PQcn
+	 vjvGguGrHUW9PXsgmV1zPKZ9qEAhUnzhPfy/hM0v9lPeVtrYnaYofje2F9LL4R8EQrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j99uq9IQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.66
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011066.outbound.protection.outlook.com [40.93.194.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5C8606A31D;
-	Wed,  9 Dec 2026 14:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65074606A31D;
+	Wed,  9 Dec 2026 14:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65074606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hzfDey3f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796826516; x=1828362516;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=oUCMfQbpmBxPnBCuladrv6DkIvP8oTMNn19OmuTC9hU=;
-  b=hzfDey3fvPXNxSN0i2ejD3QFlx8nytyFEaxOZcRAFUnjHLe+Wz0yXDPW
-   qAp+oQsOwfYp+M066oBi6/Fon2exJHId1RvcjHxRxsCclNOa/OjUfzICw
-   gt3C4oe1n6od9CXjgOHezhbkzhstUoqfbfV2BCoZ5p6qVicz42FQCJ5+3
-   /0p37aUbqNu8qsL3rcHvHZ4rGkBdbH8qL782Znr8FWZdO39POeet7T19Q
-   teoghXdiA3yORjGWBlqwpfDi1l8oqhPjvRnJ4nBgTD1a8RVK0kpR70OmY
-   JzRTHJ0jNgLXnDYQABOK8Up80YQdFkFHyX9s2z/3w/vO+hTMhZ78Db/Jm
-   Q==;
-X-CSE-ConnectionGUID: aYaoGKo2R3Chs1YqXGwDjw==
-X-CSE-MsgGUID: f6gV8wRqQYG9cnEVdLlPNQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5666373"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5666373"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:28:34 -0800
-X-CSE-ConnectionGUID: wNHykXQLT/q7WcFqmrI7Mg==
-X-CSE-MsgGUID: nre4bc2XQyuWpfC4DhwCoA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15296207"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:28:30 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 9 Dec 2026 16:28:26 +0200 (EET)
-To: Bjorn Helgaas <helgaas@kernel.org>
-cc: Maciej Grochowski <Maciej.Grochowski@sony.com>, 
-    Geramy Loveless <gloveless@jqluv.com>, Eric Auger <eauger@redhat.com>, 
-    Alexey Fomenko <alexey.fomenko@intel.com>, 
-    Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
-    Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
-    Rob Herring <robh@kernel.org>, 
-    =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
-    Mesih Kilinc <Mesih.Kilinc@sony.com>, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v5 00/14] PCI: Resource placement algorithm fixes
-In-Reply-To: <b36b37f7-7255-bfc8-8fbb-c45e508c3933@linux.intel.com>
-Message-ID: <7c095dfa-a29d-b1ba-2858-e549390e0eca@linux.intel.com>
-References: <20261206224841.GA1280746@bhelgaas> <b36b37f7-7255-bfc8-8fbb-c45e508c3933@linux.intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j99uq9IQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=uDwirbSxcf9Fz0dHpmcVw0u7nN/tJr4uA+wuPJGLpBs6+ncVy0V+S1CcFC3bJcurMZGimwNlWEHKDvvxTy84vFoVjjTyhi/Vuw1wWZxOka+S65OMPaYND/knD2U5spVHQeC+KAL3qy6p41qQ4LxnG5lwy0WJqfbdl+ZtWZPmQD/xJ4LewDqUmcSzrpbDDjnCtvmvhud72ZOZzOWbHJ/Kp37p2n8I7/2qna3jAicDIxuktSc6KRAlhfcGDumelQxdbbIGerfRCA2NWL7N9u2X2PUQKWrJOwcGtH2uM9qfwhghbGgIcCRbZt0x3eL/4b+rqDOcNiZEfajs1pIU/yUs5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QOBMFENw/U5Ef9tLMk4yDgf1EGFVQ94f9unalP3rU2o=;
+ b=LOEFObtrUyvBfQdYe43CoeyB2qCHE8pmFRRIB3ATNCowOFkgcvyrNqd6EE4QAZBUD3pz5Z6fJYfoN8WiRO2Aad2JnM0rWb0ii9F5l7Q2QQSmYFF3Ab/D6eVawZ0M2qjq+XhVcMf0CaEF/e08sUW/XSIpsyt9L9+V0W/g59dA/9Sbqb7WUGOKFhE+0vSjL7W1QYT4JTDLOJqHvEzAjKuhGgOnrEKSBxF/SA3v7YMMgpNAWhh8NVSRzx1SBLCF1/k8bolVHmSwfh3lsJ0QTCDZBTtXJqfOAEogWyre1iddfaTcCLoF8pKbLZrIYcweS257b3+xmK1zBzo9X2mVPHldhA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QOBMFENw/U5Ef9tLMk4yDgf1EGFVQ94f9unalP3rU2o=;
+ b=j99uq9IQ7ClUjFA54U5++4Gf48aCC7OM+E6XGVON51hFnXyq4vUnj2bjP2wxDtzm721lhvy+kG6AK3pgH07TsQ1bhTBYAFEWKFIBGbd3s0+vpeytaRHgvlgPf4+Fp57ds630pyDMolWeBL3ga/BLPOZxX1OFa3ZzgZM5TQlCiWc=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY1PR12MB9697.namprd12.prod.outlook.com (2603:10b6:930:107::6)
+ by CY5PR12MB6177.namprd12.prod.outlook.com (2603:10b6:930:26::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 14:28:31 +0000
+Received: from CY1PR12MB9697.namprd12.prod.outlook.com
+ ([fe80::3a41:55a0:8203:596d]) by CY1PR12MB9697.namprd12.prod.outlook.com
+ ([fe80::3a41:55a0:8203:596d%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 14:28:30 +0000
+Message-ID: <8332d837-fa11-4a8a-8487-8ab2fc1d291d@amd.com>
+Date: Wed, 9 Dec 2026 19:58:23 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/7] EDAC/versalnet: Make get_ddr_config() return
+ errors
+To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+ linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
+Cc: git@amd.com, shubhrajyoti.datta@gmail.com,
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
+ haydenrinn@microsoft.com
+References: <20261208124624.460000-1-shubhrajyoti.datta@amd.com>
+ <20261208124624.460000-4-shubhrajyoti.datta@amd.com>
+Content-Language: en-US
+From: "Pandey, Radhey Shyam" <radheys@amd.com>
+In-Reply-To: <20261208124624.460000-4-shubhrajyoti.datta@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PN0PR01CA0013.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:4f::18) To CY1PR12MB9697.namprd12.prod.outlook.com
+ (2603:10b6:930:107::6)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,244 +102,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1887253448-1796826506=:1170"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY1PR12MB9697:EE_|CY5PR12MB6177:EE_
+X-MS-Office365-Filtering-Correlation-Id: adba6d2c-8faa-4a8c-a2c3-08df5600b271
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|261022105027099003|261021133027099003|10067099003|261021123027099003|261028144727099003|56012099006|261102123227099003|261021135927099003|261009223027099003|261026130827099003|261021130227099003|261026140227099003|261026135527099003|261022113327099003|261026121527099003|261022075727099003|261022115727099003|261021121427099003|18002099003|22082099003|4143699003|11063799006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	KeZM/FHM+zRiuP9cegxEATF0JNpXaoQzt/vnoZjqA0wDK1hkucS7gJEur1kJrdZI2CSSnoGYP/f0dXxzzzySl59dxExs2Hf0z2XyqEdYRPwqjcpRqQ674/Z7hxjeZauJaoFVeI/TdlRAHG7B9Nhi8t5yh+uZxEbF7fK2uA44aALVleZIoEeYLfARcrAh2LHM4zG/x8UuRgdUsQifD//vp9fVQHVgjvjnNtKgwr7cgzTThkhhCN1jZszoX/z+eXdEb4j1AjSs9xVsvPG2VAtR/2nQ0oXHYB3rV8yxmTL7jAd+Gl3fzOKQZa/7JgHloV2EoLfRkGmT+47EjxJ2Ojz+P1c/A2lrwu4omkhra0VOwt7wW417UwVk3wofKLbazRl75Fhy81kJ4u/aKJ9eLkKmVAU+69RsA8RK5in/byEP0TB5KKOhxc4eJ4PuUkV9MQq7jgcYLtsojx1Vpi9Qj5NLMK82Y2ROtDcTruUqLaXswTRRbTyiaIO5/jMGiPlzEPRSp5tJo+kHJuBb9MdyHGaI+zH9L7sljqp861fSDcQk7lid58TFUD3IMUSCnbl4wcobnzMROFBDBagMdPhYq5piuLPFKQmySrDl0OYQyj5j/bojyxuuuqptdM2Li+QUmXyC0yeLpxuAE6pufIHcbXZjfJkRAQQH6/CRS/kKX7uuom0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY1PR12MB9697.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(261022105027099003)(261021133027099003)(10067099003)(261021123027099003)(261028144727099003)(56012099006)(261102123227099003)(261021135927099003)(261009223027099003)(261026130827099003)(261021130227099003)(261026140227099003)(261026135527099003)(261022113327099003)(261026121527099003)(261022075727099003)(261022115727099003)(261021121427099003)(18002099003)(22082099003)(4143699003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aEcvSEZuVUEyNGFTdHM2V1NmRkowb3lQak1CdGhhUGlkS3FnYURzSFJEOTdo?=
+ =?utf-8?B?ZzIrUndBaVJMYUJsYnFvRktFbC83a1pNTGp5WUVkYjhmdy92MGtxTXUvc3RT?=
+ =?utf-8?B?aFlmdGdGWWMxYWN6a05tREE4WjZFdmEyaXpucWRvV1oyRFR3U2VSdlJFYllL?=
+ =?utf-8?B?c3JidGZpNDllMkphdC85VkdXaGlFelNoUE1nZml5SHpub0Y3WVA2bVEwYW0r?=
+ =?utf-8?B?OC85S2IycFlYdWJxcERvdEh2OTNMMWtVcGY2S1hDVFFCdzd5MitBMTJ4SkVJ?=
+ =?utf-8?B?aElkWWZBaTEvNEZ1eHptTUFYTlNEK0tobFk4cm00eHU0NllyN0lqenBxc3Rl?=
+ =?utf-8?B?R1FwNWlSZlVYZG80TVVDUnhsSnFacklnOTNXdkcrSVlFb0F6L1UvMTI5aGdT?=
+ =?utf-8?B?Ky9IdW01ZTUwRW5qQTl5a09vazdDQ25QTVZUdkRmVEkwNElEVTRhK3czUVJP?=
+ =?utf-8?B?SW50bVZjcWVvYng0cGJtUVNRWUwrRVpySW1aVFBhZWNuSG0vN0hvQXBLbFdt?=
+ =?utf-8?B?d1VwMEQzZldiaWUvbjVOOTIrcCtmUC9MVXRNS25Ua3JrVzB2dDQrU0g2L1RD?=
+ =?utf-8?B?NHRUVTQrSi9UbjJnYk1UL0R2VVdHWkgyWTdramVYWnBlNW42dzkyOHBVVS9z?=
+ =?utf-8?B?VjZBZ005NDNzckczQUdPOEZ0bW1yWEZpVVZISU1NME16NFRVcEpETnU1Ri9P?=
+ =?utf-8?B?RlZSWE1PYnhLWFhsRWUzQzhYLzd0bVV3dC8rRHdmOWRSV3hhTDRZMHZ1b0NB?=
+ =?utf-8?B?SCtMem1UTlgya1VFSTBBQ2JrVDNPRjdtaXp4aktiMjRmSDhHYm9SU1VzWXgr?=
+ =?utf-8?B?VTV1TGtHNUVkbUtWVUVoWjFSL0c2WkU4bDN4dGRYVysxZnhQbUpMdjVXMkwx?=
+ =?utf-8?B?Kyt2dE0zMjN4dU13aGhxQzN4WDkzN0c2RkFhMWJYcVJNMGxXY1VWK3kxUFBU?=
+ =?utf-8?B?dXl1RWl1VHdDQ3dzWHlQYjYvTDcwd1Y0RS8zdEdJZWlBdHNveWMxM2s2cG50?=
+ =?utf-8?B?Y2x4SitGUHBra0lCU0VYTEJ4bVJxcVVockh5ajFnOUtKNVdVeitWR0RmNmVB?=
+ =?utf-8?B?U2RIRWF2OTdoeXc4SzhTc2l0TG9RV2VLbysrMWV6RWJVQVZwU0J1WllQMUpU?=
+ =?utf-8?B?R000bWtWaDVpOUIxTTRtdjVod2RMZVdXVjBiZzZldUkrc2JSRmIxN1I3OXp4?=
+ =?utf-8?B?bjdrRVVPZTVSUGk2dDI2dkhreHM0dVFVTjNzaWhaeUNZZ2p2Nm9PT2ZEU0xJ?=
+ =?utf-8?B?dXBMYTZhUmJXeHhURnNQalFpSWdBK3RGbG4reGd1THBrZyt6YW56NHNicFZq?=
+ =?utf-8?B?TFg2TW1jbEthQUZuWGdqTUtLblZVQlRNNVluNXVabmpPQk10Y296SjEybS8v?=
+ =?utf-8?B?aHE4TWNvSk5mdm9JdmU4cktNcjhTSHZPTHdYbjFST2RYbUIwOVVnNDdMeDZB?=
+ =?utf-8?B?YmdYdzR2NVpuNWc2SEEvT3hXZFNqVTNUdkUyYWNkWWtudDlTYTBPRkgwTkJ2?=
+ =?utf-8?B?OW95cnpRaE8rMGdmUG80NlVqWVN4cW1NT2J2eCtyaDFmWmhCR3ZMV3JJY2pD?=
+ =?utf-8?B?Z3BVYm1WTE9QWm1wWCtncURaUmRvenlpTDFHa05pUkVLa09NVkRrd01zV1hH?=
+ =?utf-8?B?UWRpTTZnMkd1Sk4zUHh2aytnY1JtM0RVVFBJUVBjdUtzdkF5YkFCNjJ1OC9V?=
+ =?utf-8?B?ckJUZkpwaUVVUWlaU0pPelowY2Yrdy9Ya3hNaWNGWUFjTjQwazJKMVNSYzli?=
+ =?utf-8?B?UFR4WS9jM2w1ZzF3ZExpam9aUTJrVnVtUit5RmQ2UzFLME1oQlNHZGlEcmQ3?=
+ =?utf-8?B?N2kzcDh3STUzV2Q0MjRxSERRNXFicHFydzYrWWd2dEtoZmJnWG9LL2s0cnpQ?=
+ =?utf-8?B?bUdHQmQ4U29HYzN4OXIrNUJ5STRtcG90Q1VuUkxtSzlGYlhlMTRINFVSKzJ3?=
+ =?utf-8?B?MmhSNDIxSkdXdHJlNlAzMHBhUlJVR2VPRTFCbXQ2eStHY1pNUlFOaWRrejRu?=
+ =?utf-8?B?NU9nZDQ1M0xxWDREUkZmUlVWb29KTkJyNXZFRWhibzZWcGRsWjYwOG1TQ05R?=
+ =?utf-8?B?KzVPS2lsYU10N1F2UHVmUmpCMG56RE9OczBYMUJsMkx6WTUyNjdmbmVJYWNG?=
+ =?utf-8?B?WVdMenJZcW1vL3pldE1mMkc5TFA4OVhTSHNiNUpIL25Sc3JaWFhuTlJpNHZZ?=
+ =?utf-8?B?dkl4cVhpNTZmKyswcHZxelkwM1ZOb2djOWs2a0ZqWnplcWhrcForaTFVd2NH?=
+ =?utf-8?B?UWtGQlBoLzI3VjNpK1hSU2JXUXBlUFBUdTY2MmtHS2VSM25aMHkrSHNYYU1p?=
+ =?utf-8?Q?XBVm8ubitLrN1mKqO2?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: adba6d2c-8faa-4a8c-a2c3-08df5600b271
+X-MS-Exchange-CrossTenant-AuthSource: CY1PR12MB9697.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:28:30.8238
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5gG1XXmUxijfDp4ARtR8mjCxJ3uP9u3wMGc/vIokpohNqMrMihhowyY7/UfXNTwW
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6177
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323328-1887253448-1796826506=:1170
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Mon, 7 Dec 2026, Ilpo J=C3=A4rvinen wrote:
-
-> On Sun, 6 Dec 2026, Bjorn Helgaas wrote:
->=20
-> > On Fri, Nov 06, 2026 at 03:43:21PM +0200, Ilpo J=C3=A4rvinen wrote:
-> > > V4 got quite many comments from sashiko, some of them were a bit
-> > > sketchy (bogus scenarios such as IOV BARs on a bridge) but there was
-> > > still good feedback hidden under the clearly flawed facade.
-> > >=20
-> > > There have been major changes so any retesting is appreciated (the
-> > > 4 candidates patch is largely the same so I kept the Tested-by tags b=
-ut
-> > > everything around has been changing so even that is on the borderline
-> > > when it comes to the validity of the existing tags).
-> > >=20
-> > > I ended up dropping the nested window fix which I had anyway realized
-> > > would not be necessary with the current resource code. I had earlier
-> > > planned to change the resource side code to only try start addresses
-> > > that qualify to size+align requirements and had thus kept the nested
-> > > win fix. But it just makes PCI side more complicated requiring extra
-> > > tweaks and checks. With that patch dropped, pci_align_resource() can
-> > > alone decide the placement making the code much simpler.
-> > >=20
-> > > Second major change is rewriting the gap calculation, which required
-> > > including pbus_size_mem() refactoring that I was planning on doing
-> > > anyway.
-> > >=20
-> > > As with v4, the quirk is not included and one approach should still
-> > > be selected to solve the Genoa/Zen4 iomem blackhole but that's not
-> > > likely the one I proposed within my series so I left it out.
-> > >=20
-> > > This series also does not attempt to address cases where user alignme=
-nt
-> > > override does not propagate to window size calculations and thus not
-> > > into the align given to resource placement code (reported by sashiko)=
-=2E
-> > > These are pre-existing issues and while they should be fixed
-> > > eventually, I've no plans on increasing the scope and complexity of
-> > > this series that is focused on solving real regressions caused by the
-> > > commit 9036bd0efcb6 ("PCI: Align head space better").
-> > >=20
-> > > For those who haven't read the previous version intros (no changes
-> > > from v4 in this):
-> > >=20
-> > > This series generalizes the resource placement algorithm. The commit
-> > > 9036bd0efcb6 ("PCI: Align head space better") special cased one
-> > > composite resource remainder case to fix a regression (in a long chai=
-n
-> > > of regression fixes). Unfortunately, it introduced another regression
-> > > (or a few, to be more accurate).
-> > >=20
-> > > Instead of building more special tricks, generalize the PCI resource
-> > > placement algorithm so it returns placement that gives better chances
-> > > for the greedy assignment algorithm to find suitable space for
-> > > subsequent assignments.
-> > >=20
-> > > In short words, the new approach tries to find a placement for the
-> > > current resource that blocks as little of the free space range as
-> > > possible, considering both alignment and continuous free span of the
-> > > remaining free space.
-> > >=20
-> > > In addition, the series corrects composite resource sizing to account
-> > > for gaps that have to be added due to alignment constraints and
-> > > remainder space not fully connecting (filling space all the way to
-> > > the bridge window align).
-> > >=20
-> > > More detailed explanations in the patches themselves.
-> > >=20
-> > > Unfortunately, this also causes yet another regression due to shuffli=
-ng
-> > > resources around. I've left my quirk out of this version as it seems
-> > > the least likely approach to be used to resolve the issue. Some appro=
-ach
-> > > should still be applied but that decision seems largely independent o=
-f
-> > > this series. The main part of the quirk discussion is here:
-> > >=20
-> > >   https://lore.kernel.org/linux-pci/20261013130948.6231-9-ilpo.jarvin=
-en@linux.intel.com/
-> > >=20
-> > > I find it likely that after this series the resources are packed tigh=
-t
-> > > enough to solve also
-> > >   https://bugzilla.kernel.org/show_bug.cgi?id=3D220016
-> > > from more than a year back but that remains to be seen (if we can sti=
-ll
-> > > get the reporter to test it).
-> > >=20
-> > >=20
-> > > I planning on making another series to properly honor
-> > > pci=3Dresource_alignment and improve locking as I realized the curren=
-t
-> > > approach allows parameter change to race with the fitting and
-> > > assignment algorithm.
-> > >=20
-> > > v5:
-> > > - Reordered series, "simple" patches first
-> > > - Added patch to skip resource with IORESOURCE_DISABLED
-> > > - Added patches to fix __ffs*() (__ffs64 & zero handling)
-> > > - Fix 2 more 1UL -> 1ULL, renamed roundup/down funcs to _u64
-> > > - Rework considering user/arch min align, always take it into
-> > >   account during placement if present (sashiko)
-> > > - Rename pci_init_pci_resreq_data() -> pci_init_resreq_data() and mak=
-e
-> > >   it non-inline func
-> > > - Drop nested window fix (unnecessary and w/o complexity is less)
-> > > - Rename .user_align -> .min_align
-> > > - Use struct to store candidate selection parameters
-> > > - Rework candidate selection precedence
-> > > - Calculate odd-multiple starting "2 blocks resource" using both bloc=
-ks
-> > > - Add a tie breaker to candidate selection using alignment of the lef=
-t
-> > >   edge
-> > > - Do not use candidate logic if there's no full block or
-> > >   rr->min_align > align (the latter is due to pre-existing problems
-> > >   elsewhere).
-> > > - If no candidate is possible, return right edge of the empty res
-> > >   (not strictly necessary because one of the candidates is at res->st=
-art
-> > >    and the caller should use large enough align if user align is pres=
-ent
-> > >    but it doesn't hurt either)
-> > > - Refactor pbus_size_mem() to support the new gap calculation
-> > > - Reworked gap calculation entirely
-> > > - Added debug print to sizing function
-> > > - Fix many grammar errors / typos / consistency improvements
-> > >=20
-> > > v4:
-> > > - Drop my own quirk patch (one approach should still be picked!)
-> > > - Use 1ULL to not lose bits in 32-bit case (sashiko)
-> > > - Copy avail flags from full_avail.flags (sashiko)
-> > > - Always return "resize" from pci_specified_resource_alignment() (sas=
-hiko)
-> > >=20
-> > > v3:
-> > > - Add roundup/down_pow_of_two64() (new patch) to avoid problems if
-> > >   resource_size_t is 64-bit and unsigned long is 32-bit + use __ffs64=
-()
-> > >   (multiple potential issues mentioned by sashiko)
-> > > - Do not print res->parent in parisc debug code as the resource is ne=
-ver
-> > >   in the resource tree (found by sashiko).
-> > > - Do not override user-alignment with the remainder moves (sashiko)
-> > > - Consider optional sizes properly when sizing bridge window gaps (sa=
-shiko)
-> > > - Move genoa quirk under arch/x86/
-> > > - Rename quirk's static resource variable
-> > >=20
-> > > v2:
-> > > - Add patch to cleanup parisc debug print (do dyndbg conversion)
-> > > - Add patch to prevent remainder tricks when alignment override is us=
-ed
-> > >   (found by sashiko)
-> > > - Do not use PCIBIOS_MIN_IO/MEM but 1U as min align. The former seem
-> > >   address space lower bounds even if parisc arch code misleadingly
-> > >   uses them for ALIGN() call.
-> > > - Fix res->end + 1 overflow case (found by sashiko)
-> > > - Tweak debug print formatting
-> > > - Reworked the iomem black hole quirk (now based on the bridge)
-> > >=20
-> > >=20
-> > > Ilpo J=C3=A4rvinen (14):
-> > >   resource: Mark free space assigned
-> > >   parisc/PCI: Clean up resource debug print & use dynamic debug
-> > >   PCI: Don't size or assign disabled BARs
-> > >   PCI: Use __ffs64() for resource_size_t typed align
-> > >   PCI: Prevent zero align from reaching __ffs64()
-> > >   linux/log2.h: Add 64-bit roundup/down_pow_of_two_u64() variants
-> > >   PCI: Derive aligns[] array size in a define
-> > >   PCI: Honor alignment overrides
-> >=20
-> > I applied everything above to pci/resource for v7.5.
->=20
-> Thanks.
->=20
-> > >   PCI: Place resources to either edge of the window
-> > >   PCI: Separate align/raw size calculation from pbus_size_mem()
-> > >   PCI: Calculate bridge window with optional sizes from scratch
-> > >   PCI: Move size/align calculation fully into __pbus_size_mem()
-> > >   PCI: Fix composite resource sizing
-> > >   PCI: Add debug printing to window sizing
-> >=20
-> > It looks like the following are basically restructuring and low-risk,
-> > so if you want, we could probably apply those too?  (They don't apply
-> > cleanly as is without the others, but probably fixable.)
-> >=20
-> >   PCI: Separate align/raw size calculation from pbus_size_mem()
-> >   PCI: Move size/align calculation fully into __pbus_size_mem()
->=20
-> I think you'd need to take also (in order):
->=20
-> PCI: Calculate bridge window with optional sizes from scratch
->=20
-> While it changes the calculation, to me it feels low risk compared to=20
-> the main fixes in this series (the placement generalization and gap=20
-> calculation). There is an intentioanl functional change but it's not=20
-> intended to cause significant change in the calculation results which are=
-=20
-> the most important thing, not how we ended up with the numbers. There may=
-=20
-> be some rare corner cases where optional alignment is more accurately=20
-> calculated.
-
-Hi again,
-
-I looked into reversing the order of those two patches but size=20
-calculations just become too ugly for me to bear (effectively duplicating=
-=20
-the calculation in __pbus_size_mem()). So it ain't gonna happen in that=20
-order with my Sign-off on the last line, sorry.
-
---=20
- i.
+On 12/8/2026 6:15 PM, Shubhrajyoti Datta wrote:
+> get_ddr_config() invokes cdx_mcdi_rpc() but ignores its return value,
+> and proceeds even if the cdx_mcdi_rpc() returned errors. Also it
+> copies the data out of the response buffer without checking that
+> the firmware actually returned that much data.
+> 
+> Make get_ddr_config() return an int: propagate cdx_mcdi_rpc()'s
 
 
-> These three do cause me some headache as I've some follow up series (so=
-=20
-> many that I've lost count by now) stacked above as they conflict with=20
-> these three somewhere (or one of their deps conflict).
->=20
-> Trying to prioritize the pending work to get the more important ones sent=
-=20
-> first from those which relate to some only half-real corner cases (mostly=
-)=20
-> sashiko comes up that are nice to fix but not that urgent.
->=20
-> Thanks again. I was almost there to send you a ping but got the first=20
-> applied mail right at the moment I was already writing the ping.
->=20
->=20
---8323328-1887253448-1796826506=:1170--
+int: ? Nit - avoid too much implementation specific description
+and describe it in plain english.
+
+> return code on failure, and return -EIO if the response is shorter
+> than expected. Update mc_probe() to check the return value and bail
+> out through the existing error path on failure.
+> 
+> Now if the mcdi rpc fails the failure is propagated to the probe.
+> 
+> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
+> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+> ---
+> 
+> Changes in v4:
+> Reordered from 5/7 to 3/7
+> 
+> Changes in v3:
+> use sizeof outbuf
+> 
+> Changes in v2:
+> New patch added to bailout if the cdx_mcdi_rpc fails.
+> 
+>   drivers/edac/versalnet_edac.c | 24 ++++++++++++++++++------
+>   1 file changed, 18 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+> index 6ead249025b3..1b95b3448f48 100644
+> --- a/drivers/edac/versalnet_edac.c
+> +++ b/drivers/edac/versalnet_edac.c
+> @@ -541,7 +541,7 @@ static const struct cdx_mcdi_ops mcdi_ops = {
+>   	.mcdi_request = mcdi_request,
+>   };
+>   
+> -static void get_ddr_config(u32 index, u32 *buffer, struct cdx_mcdi *amd_mcdi)
+> +static int get_ddr_config(u32 index, u32 *buffer, struct cdx_mcdi *amd_mcdi)
+>   {
+>   	size_t outlen;
+>   	int ret;
+> @@ -553,9 +553,15 @@ static void get_ddr_config(u32 index, u32 *buffer, struct cdx_mcdi *amd_mcdi)
+>   
+>   	ret = cdx_mcdi_rpc(amd_mcdi, MC_CMD_EDAC_GET_DDR_CONFIG, inbuf, sizeof(inbuf),
+>   			   outbuf, sizeof(outbuf), &outlen);
+> -	if (!ret)
+> -		memcpy(buffer, MCDI_PTR(outbuf, GET_DDR_CONFIG),
+> -		       (ADEC_NUM * 4));
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (outlen < sizeof(outbuf))
+> +		return -EIO;
+> +
+> +	memcpy(buffer, MCDI_PTR(outbuf, GET_DDR_CONFIG), (ADEC_NUM * 4));
+> +
+> +	return 0;
+>   }
+>   
+>   static int setup_mcdi(struct mc_priv *mc_priv)
+> @@ -577,8 +583,14 @@ static int setup_mcdi(struct mc_priv *mc_priv)
+>   	amd_mcdi->ept = mc_priv->ept;
+>   	mc_priv->mcdi = amd_mcdi;
+>   
+> -	for (i = 0; i < NUM_CONTROLLERS; i++)
+> -		get_ddr_config(i, &mc_priv->adec[ADEC_NUM * i], amd_mcdi);
+> +	for (i = 0; i < NUM_CONTROLLERS; i++) {
+> +		ret = get_ddr_config(i, &mc_priv->adec[ADEC_NUM * i], mc_priv->mcdi);
+> +		if (ret) {
+> +			kfree(amd_mcdi);
+> +			mc_priv->mcdi = NULL;
+> +			return ret;
+> +		}
+> +	}
+
+1. resource leak on the new error path. setup_mcdi() does 
+kfree(amd_mcdi) without cdx_mcdi_finish() when get_ddr_config() fails.
+
+2. Series ordering- The num_ctrl count assumes an absent controller 
+reads back as DEV_UNKNOWN. If the MCDI RPC fails, get_ddr_config() 
+leaves adec zeroed, and zero decodes as XDDR5_BUS_WIDTH_64, so every 
+controller is counted as present with zeroed geometry. Propagating the 
+error first makes num_ctrl trustworthy.
+
+>   
+>   	return 0;
+>   }
+
