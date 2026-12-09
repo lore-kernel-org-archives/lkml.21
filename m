@@ -1,95 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.22
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796828167;
-	b=n0UToaZezkTx+kV40X4kJRYlxi6dr2NFY8njeJlvmuvzI8sypwSv6ikB7MzMeKzvWCio
-	 xUb1bS0v/GoDTmgiF9bnC0w9IUx9I2NCV/D2z5z4CTlxlFbI4rXnypxu1NS/euWaZjdse
-	 R08rFdziRi3ORzcVLeBhymt3EwwuBo1yFB8ICWY2aVbMcbrpxk9W7P7PyRiSwILQs5F28
-	 4WMgmV2qRTVxuHcQ7ixlHR0V95Njxr5GNGcgHaMNn/akcBBlmWKs99x0jhJqYPcK6zSkZ
-	 CsqLpapOUp4bjgwWH4foKAfnZg/FtKfznJ+Qhr4nC/1LKSlOYdpizrVR5vkjRG7SS6w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828167;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cmPgvmDs8Qhk5mZUl8FLkT0iGymhm/36pdYzG7WXomw=;
-	b=otERRNBxcIJ6MNw3p5Sn8T0fetovtc3v7yivIN7vjtOEnzeteGmdKXWWy1p2TKmK+jMf
-	 NXyx5S1HJye0S25UCgK2tLlTbFq2I8hvHiaypHCG/oKHNeovHgKxdH+ftUBnI3EY6R0G3
-	 SkyT+/nRT/F0vh3RqT86qtAqB+nWfCioWIl3gJk3+4ccI2OjfD/tfJTQ+KCu4w+WcUDqc
-	 HmPNhdVS7UzQj1jGeB/sHNr4kmzr67dxgv6js+LABf2FTIlCNVoaWgb4x1LaQkWRwHAHI
-	 4rEMcPPw3BBa15FdUVNxq/Jh4e9z+r2kXIrh+ctLLItFQJLh/dTEMzBKBJD+a5He9Jg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LurWj1Wc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.200.22
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazon11012022.outbound.protection.outlook.com [40.107.200.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796828195;
+	b=skGpIVevNdmKqlXREeoxF/OWob1F99dytTS3bbdGH0C0QOMToQZs8hk/U+LcX/zMUJwb
+	 X8dyZrUu08Bz9GMd3cZ83DrHVkS1szqRK7TDHplIA0PSqTs9nrpJ9mUWaY+6SA/0WkiRI
+	 DG4Jp5LUboHLZGAuv4hlkbq+NuHT8FxDGZkxcrrU7J/Ni/COj9l0En0nVO3DQG6Lry8me
+	 ylpZgd/Kvpcqra+O6tYsTsZTC+N4f9STVnKkOC4LwcKqNq5PcFglOp5lB9NYIdL8b4yMw
+	 fz1w837BNfRhV5ywAR6afFKsS/+AwS3Bdz91N6M4r0sjP4VosVj8WOVsPPF3Vh1TmoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828195;
+	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:
+	 Content-Transfer-Encoding:Content-Type:X-Lms-Return-Path:To:Cc:
+	 Message-Id:Mime-Version:X-Mailer:X-Original-From;
+	bh=mfB2Q+gAMJJ6KjVVBz1F/Zl869WlgwIu0AtHBTClHS4=;
+	b=FCeC+mvr6/ymKgF3quMJXsVUyzhLGuYUj0DhSVWsbvXo4dGmR32rIEOgQ08nbBMK6zeB
+	 SSnYqjPXXnJUZ0v/tTHOcXf6sB6BiYzV8iFRGHq4C8IYBVxy6smb4QV/Td1orIhFTQtpO
+	 wIt3+QVIyyddSKoKJdUgVyONji1hcnLainVTiRz1rOOj9/Lfr9NiYXjNRKWl81N/tFjB/
+	 dVmJ+V8b5+V4l76+w6Wh5awJ0nnmf2Tqac8wEsN9N5qXLxM/9AJyPHcp8ug7rEgQ5yCNo
+	 P3EUteikZaKcJSvcBdvxbd45JA/7UHp/L7QSEAPFN8brQcE3JBIoaC9Qe7lGc41RZbA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="MD0rq8C/";
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AAF606A31D;
-	Wed,  9 Dec 2026 14:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3AAF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E526606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E526606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LurWj1Wc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rua48WqbNHx6oSTdGXc8Pm4ErHVzpySPt6NIfBhsqyAevdmJTnw5B6s5SQ/bN5ZYBFe9G0+sjL3Rmso65XJSKsHQA6zjJGrneWDsxOVX0hTyb8Gh5QEMt3pYkTBS4Att8Z/tIReFmQfCzzwjqInazbCnU5lE2ejTWZoSXoT7kUy6Y9YtgN4/aHeyD0p3YuBTktLlKWcaXX7Tov8CPUNBbipQ+5R7/l+0bCg/ClxpGJqhJQRRbVFtssNARI4Z32g7xlEEi6aUynMJfUm2Eo9VQw52nu1GYCNdZ+cax0NAalqt9e5+0gBP+l6B3Tr763nomirDw/96h+gv1p+8ULnGPw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cmPgvmDs8Qhk5mZUl8FLkT0iGymhm/36pdYzG7WXomw=;
- b=vxEr3hkf9ZdTqlguO36LCmgnEEh0ZNo3ExWaurkf0NDrpf5RBq4SN+f4Ai2gAM/n71/qKT9jpgLTknX5xePE4iw/YF/d0ESkQDxMVF4tTB8ryItEHaIqHwehm5MIf1B42E5K0vEQ6EZnV+rKJA54KSCupqDrAoW+4I10FnpRq3YUnK4PwmBFHiq+voeXQO2ViDm/vRyfGSBknU+LHrbfbFKYfgygUKjoVp4ZVUHUUaPYhHH7NsanTIwiZiUWvWYJ6YTZG1mh3wPoc7dKRnybs11GnjeMjORJ59V4DeCS2NtPsfwcEVoVz2FU+QR7n+UZaSNGEM2XTzWsjq/WaObjaQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cmPgvmDs8Qhk5mZUl8FLkT0iGymhm/36pdYzG7WXomw=;
- b=LurWj1WcNiUrPRG69IzPu/DH8oiuMqHnYZL2Xbx8F78erxIywAmxQzwUgMUZR6Q5oUitKWX1LyNBFu30MLia3Leq7TvO8dLSYVWtehIylk5rUmcUw6ld8jsR8KeY0yDCUANP3ky+HqTFmLHb8aePuo5DLdhR4iztADxlmIEp7uxTeKygrjapuG3C0MHo05vCBiBRQcDq0++x42/1jSpX6/QyBkM9Cx3Xq/2oXWS5zhRNUi9RvaxIUYpN5Fi57kekGzjYIZS6bRb0AiU94DmFtdFB+nf6Zi+EmsBqbXrBTp6e2de0RR5w//PMge1xUW6vnDHa84R2f6Xfrdqxb4mR6g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CY8PR12MB7657.namprd12.prod.outlook.com
- (2603:10b6:930:9d::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 14:56:03 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 14:56:03 +0000
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, 
- Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: alex@shazbot.org, iommu@lists.linux.dev, jgg@ziepe.ca, joro@8bytes.org, 
- kevin.tian@intel.com, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- robin.murphy@arm.com, will@kernel.org
-In-Reply-To: <20261119070905.1336240-1-guanghuifeng@linux.alibaba.com>
-References: <20261119070905.1336240-1-guanghuifeng@linux.alibaba.com>
-Subject: Re: [PATCH v7 0/3] iommufd: Recommended reservations query and
- opt-in IOAS reservation
-Message-Id: <179674375901.913386.15723077669305230591.b4-ty@b4>
-Date: Tue, 08 Dec 2026 11:29:19 -0400
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MD0rq8C/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796828188; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=mfB2Q+gAMJJ6KjVVBz1F/Zl869WlgwIu0AtHBTClHS4=;
+ b=MD0rq8C/hvp3CeJ668iHgUE2g8hK2ZsZwnAM7e917OXFnHVna/zIprOL1P+qzSRGVBM6aC
+ EdZYaFSoUXq4DdNYl21w3zzaoReWvyRb1C+bES2MIP0GiH4HxkDpxb654O6rBs55MD4+pe
+ KKkudsWFq48J25cLn5cnywZzE6gHc6BTKKXWIPgK5MZTRNDXepdeDTHsrcVj26Mo9M+Mzh
+ ZzqkXmyjfTHogbPE9y5sV+BRtwOwLcRu4sJsGxKBnv6ILhuVdVAYn20tf/4eCBvDRPdcGS
+ f0c69jAq9W6cK5K0Edb37r8/mviWtd4+UwIEqv+SajhdXuBSk2DxlSRyai9eBQ==
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Subject: [PATCH] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
+Date: Wed,  9 Dec 2026 22:56:03 +0800
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-ClientProxiedBy: YT1PR01CA0040.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2e::9) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b196c1a+2c7c35+vger.kernel.org+zhaogongyi@bytedance.com>
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
+	"Peter Zijlstra" <peterz@infradead.org>
+Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Borislav Petkov" <bp@alien8.de>, 
+	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	"H. Peter Anvin" <hpa@zytor.com>, 
+	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
+	"Petr Pavlu" <petr.pavlu@suse.com>, <linux-kernel@vger.kernel.org>
+Message-Id: <20261209145603.61178-1-zhaogongyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,100 +66,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CY8PR12MB7657:EE_
-X-MS-Office365-Filtering-Correlation-Id: 87b37a3a-e0ea-48b1-2ee6-08df56048b85
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|18002099003|22082099003|261026140227099003|261022105027099003|261028144727099003|10067099003|56012099006|261009223027099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	xIB6Tt0C9d6R5EbSWZJBXRUeucaccXyDGJLehapYFsCisG1ciaHvrDmCX8+6feFOQhef77IMfDMGBXViUMZ2b5YZZDN6Qqf9LqnRjK7fACNRTh2E01vfnbKhGsWDjSRPxDerMbp2YzhXiDwQZyrBWU0T+05M51NvlU18xJGClwhdgreGaGfcka5vMKw7l3qioFXfTysfgknGnf7G10BBuJUh7efnJlKdrxXase8CFcR5wVxDBNanAgGxTGJPO4oni3ZU+9a0ArlaWlzrGPmrsBXbKB0tR/wKDl66SCmQFgrWvBW/SBG3r1gL/lQXZsg4UojRdN9DkAvh8/psoosaB2EI50P60CRXsJc8phkwthLd6ygJR+Z6ejocLrefCIMrKEIDyONoLVhYGH53QkBW8xzYbEP1ZYvwGO638KQgr99eOOKPmnQpU4qNt5v7eqEupzuwoUANqypuNxH6h3G9FdgpPfjGBL1xK70Ld5ZyjVJjDdhRIBRChGGMVedRG14GNcyJFojkDAWLMLZH3wsL5qgXs7uKFCWEM2g4ptdS/FzXTnK1UEWmvraxaTVxD0YlfGyjfjcZgqUo+pMng+5j2OwVuWYC80w7GHswSPTpbJ6Ze+SJbRjGcRudU8tmoOX00rucJc2uIGizfG+ou/isR0dlxir1Whn1OFhFPxud1Us=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(18002099003)(22082099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(56012099006)(261009223027099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dk9qV3ZtNVQ0VVNheWhtQi9IbVJtRkVjQ3YvSlpVNnlFclpOeXd3ZFIyR2dl?=
- =?utf-8?B?QjEzc1pSU3ZES3BnZFZJd1kwUjVDOEZKclRIS0ZYUVkxT1JnRlFBaUNvbS9k?=
- =?utf-8?B?M1BTTVVXVWhZbFRzRHpHZmoyc25WbkJqdkZOOFhNS3JuUmZRb0Y0WnVtdk9i?=
- =?utf-8?B?QXJjVDVadTdKdHAxTERBSVViY0hqMzByVzA3aC9HS1BKajE5VFBkbGw4T2NE?=
- =?utf-8?B?T2lVRVVmQ2hLSGZubFdtVGRlTFpsT0kwSkx2SllkWkN1bjBjWVJLbGV1NHJF?=
- =?utf-8?B?cm8yYksyRDAzUjUzbmhuS1UwU0ZSU243aDFucUd1NnVMMGxSN01LNnBpN1RJ?=
- =?utf-8?B?ZmovM3Nwa3NFOG1zOW0yNEJKNUlVUmNjTVV4bEFMQTdUcFlkd3dCV1VlOFI3?=
- =?utf-8?B?YVlybXFaZHNxTVpIaTJIazU5NFdqQlkrdWJYV2tkN2pZYU9SbTd5VStVSkdY?=
- =?utf-8?B?UCsxMTR1dTNFSy9mZnRqM281b2JxM1JjOHBoYk1aS3Y3VGdxMGxWMUduV1Fk?=
- =?utf-8?B?UXFmRTVSeGwyVjRqVElWVkZSQUZwZ2pZYWorQXg2akxkcjd4UWk0YmtUTWtY?=
- =?utf-8?B?L2MyS0grcGMxWDBXVVVRU1hnQkJiTFpFSCsyWW5XUzFzaUZFNzFCKzI1Z0Nx?=
- =?utf-8?B?V0JES0JSWDBkSnBpWUlaa1oyZFJJaXkzbERRcis4VnNXWFRTN0hlWi9TTWh4?=
- =?utf-8?B?dHdsUElWY215UHVMZ0dnNzZpeE5laWMrcEUzNEliV1ZDekdmcVR1V1hIUDgy?=
- =?utf-8?B?N240Z0JyRzhXUVFjalk3V3F0cHFhc2JSemdCNGlTV1NGN0ZEV3Q1SVVwaTZB?=
- =?utf-8?B?K2FLbmZKVWZLTkpCQzBsd2pINFBPSUUyOU51TWV4NWR3OUtXeW82eDNhbUZE?=
- =?utf-8?B?RUQ5eGhQcWVuK1h1VUhYUk1SamY0WkJIOXNEbUErZk9KRnNRdFI3cmo4WCtw?=
- =?utf-8?B?M2NwWG5vL0lUY0lGblZndENLc1JTSkhnYW93cEo5VENjQ3l1YWVGTUJPcFh6?=
- =?utf-8?B?cDJZQnhPVXhBRk16NjJlMmxWTCt2dVNFY1orR3V5OVlxclI2MnUvY3NBYmMy?=
- =?utf-8?B?eUt1QlJFVFlHWWM5eTRyUzZHU3FQWXRBRjd0MlRPQXNxQW5MUmpHcTlrRThT?=
- =?utf-8?B?dVF2bGhVc3l4UUk1OU5CSjgzZjFOUWxNSWE0ZWg4UVZuVU1xOVFqbGFPS1Fz?=
- =?utf-8?B?dGpqblMyU0pqa1FtcFJlZ1hhTU5mU0VxQ1p4dWJXaHExQ3NCZUVmQksxNS9V?=
- =?utf-8?B?SGFDRkc3K04zdHhQR2pYZmhFN0RRM3pjaTJCQ3dlYVI1b2xaRlN3bk1xQ3lC?=
- =?utf-8?B?UzBaaTM3c05WaG9Zc2ppYnJUSDFtODZLb1ZQeFg1UkRDUDlvbHhSK2ltWlpE?=
- =?utf-8?B?YkUxY3lzbDZHUzA5WmVKL2czQ0RVRnJodEJXZklWQ3k4OEUrT0FyT2VOd0U2?=
- =?utf-8?B?b1ZVc1R0SkpFZ1hMUktVeEcwV1JpaWloR0YydTZ6ekxlcHhxdW43WlBZSGI4?=
- =?utf-8?B?Wm5CNTBkYTExVTRkNUlRS2pnKzZWUWdTMldyM0g1bnRENUduK1FFZEx1LzE5?=
- =?utf-8?B?ZVFhbjBnZ094eGJJdldDS3hxR09laFVUV3ErVncvL0RyNVZESnhWSzIwZmx4?=
- =?utf-8?B?MFFOL1pwaS9JSm8vcGRkc1MrNVhHMVhSZE96Si9XZEliaW90Nml1WkFJd3ox?=
- =?utf-8?B?WE50TW95WVRaTVdtcVF6dGd4YjdVbUd2anRybEZraUNVeUJpN1IxZm1UNTdB?=
- =?utf-8?B?bjM4L3ZESHZqbHRtaG12ZUEvUXhRRnp2dXJ3MzVsUVhWNTNmYkRjNjJjUzha?=
- =?utf-8?B?NzdZN1BUeFRkdldkNUdyRFp0RUZnbFkrVTRuS056aGhhbnY0MFpiSTY2YklS?=
- =?utf-8?B?cUNyTDI0YWI5ek5oWVdGbnV3Tmkyay9HNlZia0pZOFI2SmR3WnZIdVB4T05i?=
- =?utf-8?B?OGhBWkxBL0pHeU5SUkFxUGtlOWpMZlFzTXc3UUVmbkkvazNLSkgxZjRIaXE5?=
- =?utf-8?B?bXo1N1JOMzNIUG9sb1Y1MllkdHozOFQ2Y1ptekJGU1ZjSHNBNlNxZmdnR2Nm?=
- =?utf-8?B?cWJXTUtjZDBBWVYwNEtGdjRSODBqWHJ6SVhKVzVlb3hxZkdWUEF2YWdWN2Vs?=
- =?utf-8?B?M2hQSVBZMlQ0c3JLMXo5N1RRZkl0RGUvUjR4cWpSSy9tdm11VFVCVmpnZks4?=
- =?utf-8?B?dGVPWjJiQnN2clFKMVV4d2lZVWRoTXA3bzQ2Q3kydmlONiswMVlRMW1JL1kr?=
- =?utf-8?B?YVF4RVAwdklQcjBOOU9vN1l2SWZPbGZnK0pMSTJXQjE2MnZEOEVtUnp6Sllp?=
- =?utf-8?Q?34lqSOXEUWT6U+VDRG?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87b37a3a-e0ea-48b1-2ee6-08df56048b85
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:56:03.1373
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lj3hGzcuq6bOmsTwUX2ZFq/fViqs58IaVEPZ+HZbk7NVaW09ld21cQOe2NSAIwT+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7657
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
 
+ORC holds an RCU read lock while looking up and using a frame's unwind
+data. With lockdep enabled, that lock can emit a lock:lock_acquire
+event. Perf can re-enter ORC while collecting a callchain for the
+event.
 
-On Thu, 19 Nov 2026 15:09:02 +0800, Guanghui Feng wrote:
-> iommufd: Recommended reservations query and opt-in IOAS reservation
-> 
-> This series lets userspace learn which IOVA ranges the kernel
-> recommends avoiding for a device, and optionally feed them back so
-> the IOAS allocator enforces them.
-> 
-> The motivating case is a PCI device behind a PCIe switch: DMA using
-> IOVAs that fall inside the host bridge MMIO windows may be misrouted
-> as peer-to-peer traffic instead of reaching the root complex for IOMMU
-> translation.  The DMA IOVA layer already avoids these windows
-> internally, but passthrough userspace had no way to learn about them.
-> Per commit cd2c9fcf5c66 ("iommu/dma: Move PCI window region reservation back into dma specific path.")
-> this information must not be forced through the IOMMU reserved-region
-> API, so the series is fully opt-in:
-> 
-> [...]
+In a lockdep-enabled QEMU run on 7.4-rc5, an NMI dump taken during an
+RCU stall showed two ORC walks on the stalled CPU's IRQ stack:
 
-Applied, thanks!
+  <IRQ>
+  perf_trace_lock_acquire
+  lock_acquire
+  unwind_next_frame
+  perf_callchain_kernel
+  ...
+  perf_trace_lock_acquire
+  lock_acquire
+  unwind_next_frame
+  arch_stack_walk
 
-[1/3] iommu: Add iommu_for_each_pci_mmio_window() iterator
-      https://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd.git/commit/?id=0c7abe896523595c5ccf7ec4fdaf1b7e382ce27d
-[2/3] iommufd: Add IOMMU_GET_RECOMMENDED_RESERVATIONS ioctl
-      https://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd.git/commit/?id=7a8d749553d367c75803b44a25bd6215e001610a
-[3/3] iommufd: Add IOMMU_IOAS_RESERVE_IOVAS ioctl
-      https://git.kernel.org/pub/scm/linux/kernel/git/jgg/iommufd.git/commit/?id=95158479b814bbed154b0af092daf52030327bca
+Use the underlying RCU read-side primitives to keep the module's ORC
+data alive without emitting lock_acquire or lock_release events for
+this read lock. Keep the rcu_is_watching() checks at both ends of the
+critical section. The module latch tree uses rcu_dereference_raw().
+The BPF fallback uses its own lockdep-instrumented reader.
 
-Best regards,
+Fixes: 14daa3bca217 ("x86: Use RCU in all users of __module_address().")
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
+---
+Lockdep-enabled QEMU on the base below:
+
+- Target RCU stalls: 11/50 baseline runs, 0/50 patched runs.
+- For preemptirq:irq_disable samples attributed to irqentry_enter by
+  caller_offs, short callchains (at most 5 entries) were 0/600, 0/620
+  and 0/580 on the baseline, and 0/627, 0/596 and 0/608 with the patch.
+
+ arch/x86/kernel/unwind_orc.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
+index 6407bc9256bfb78448e1cfa3e9a1755168670e7c..602423add415155e20b4d7f5ef2b3dac898750c0 100644
+--- a/arch/x86/kernel/unwind_orc.c
++++ b/arch/x86/kernel/unwind_orc.c
+@@ -491,8 +491,16 @@ bool unwind_next_frame(struct unwind_state *state)
+ 	if (unwind_done(state))
+ 		return false;
+ 
+-	/* Don't let modules unload while we're reading their ORC data. */
+-	guard(rcu)();
++	/*
++	 * Don't let modules unload while we're reading their ORC data.
++	 * Use __rcu_read_lock() instead of rcu_read_lock(): the lockdep
++	 * lock:lock_acquire/lock_release tracepoint can collect a perf
++	 * callchain and re-enter the unwinder in the same context. Keep
++	 * rcu_read_lock()'s rcu_is_watching() diagnostic.
++	 */
++	__rcu_read_lock();
++	RCU_LOCKDEP_WARN(!rcu_is_watching(),
++			 "rcu_read_lock() used illegally while idle");
+ 
+ 	/* End-of-stack check for user tasks: */
+ 	if (state->regs && user_mode(state->regs))
+@@ -698,6 +706,10 @@ bool unwind_next_frame(struct unwind_state *state)
+ 		goto err;
+ 	}
+ 
++	RCU_LOCKDEP_WARN(!rcu_is_watching(),
++			 "rcu_read_unlock() used illegally while idle");
++	__rcu_read_unlock();
++
+ 	return true;
+ 
+ err:
+@@ -705,6 +717,9 @@ err:
+ 
+ the_end:
+ 	state->stack_info.type = STACK_TYPE_UNKNOWN;
++	RCU_LOCKDEP_WARN(!rcu_is_watching(),
++			 "rcu_read_unlock() used illegally while idle");
++	__rcu_read_unlock();
+ 	return false;
+ }
+ EXPORT_SYMBOL_GPL(unwind_next_frame);
+
+base-commit: 41d1119e2f8577b4bd01d31321c6761af9140ce7
 -- 
-Jason
-
+2.39.5 (Apple Git-154)
