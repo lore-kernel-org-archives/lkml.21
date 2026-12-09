@@ -1,135 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796779180;
-	b=giNPO0OqssLd0e+kFlZCeJIxpGlcg23CRIrk61bG8M43Wt2K31mzJqq86OcKYXcmbktQ
-	 LHppd9ou2WS8AtRVrqGtMBVZcJpcZo9QxpfAtd0wEqA8+Ou8iNcvuT2ayDHAAJuE9XcL6
-	 DJ3swWk3JYG3eV4Kd1IM+y2yWPuFzE9SR6HVucSYbe3L3L5mjeIjT282vXrbmC+RVuLB/
-	 bEM46j6u7DM6sNJqgN4TZAHO4sXLDOGxkp5AQfh6fU8QNRyN4dxHsY0iCmrRftr2SuxXU
-	 +FT9Wbh4DUOQRNJbXgF+BZlwhpER2nSBgYbR5+gqnBl9YLSRPn3oB7DuVu9z/35g0jQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796779180;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=8PdDLFWVQXWfck0Wwaa39mJcbu4q9/V9kzbT1U1soDo=;
-	b=OXtdnS8IFc0n0xW5hbossIVvvp3VbAWvKlVuFx47CAqGy0GBj8FbV6CEQfpjukqvXVwE
-	 5vekdp9svvv9xIDJ42t1IaLIQeZ8SbY5M2BoIMcVlgF5cTPYsKw1UfeVBI3+ebnwlFqxY
-	 OA4kpSYhNakbIRESGyvhWJD7hDMPvHqOG4KPRCC5fJOOd9YWP+oDXI4iN0o6ueuLl2TGj
-	 cxRPrUHtf0FFuqhIwXCbhiBCtSw4V+8sLJPhr36/Q6Es9uGTlDvNVYpSuPLK3gDYU/FUC
-	 L1Pw8+hakSdjLOhNmvmSmmeRafPLwx+dOtSNJU5hDkz7pSmg/EJzOIxMvpl8KFAroIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Db1l0w1V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796779289;
+	b=PV4eTTnNK/WpAjzlW/7SAhc51HdWFgv370aPnqQZqML5QAavQaRIlWk0SZswKH3qXK/T
+	 NcbhAlWxIlNp/KpWiNAWx3Utp48hUw1CQNpLpQcOI2sIxVOakSKIAj5aUKRKnB5AVZQbR
+	 XwnwdPMHt5veTfZ5tt0/iS2yiP4I2GVeNyKFuqENW9Kq65Ey9nHahqEfcNn5DrZXblupn
+	 EmsnmIjW6+4DvHqcqpuG3p576enycdxDPLlxdvf+HGQcQZ8ipYOzKWtaZ7d8nvxOTWh8v
+	 lhjhigkVh5zztbjSahpco/X1Tpt0LeCPqsHw58FYG4epOnGxgyfZQWcbJMsf+qPre7w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796779289;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:User-Agent:MIME-Version:
+	 X-SRS-Rewrite;
+	bh=isgj4XlNNw8h/b/QPfyT8U97VMkDvFYkocmxfo+lkQw=;
+	b=KocaRyM0htBzwiMdcSeBdS6yz0LgqwM05bQNNNK3XlvKotypdf6YP3txVmlNyEujsTGl
+	 7Mak8qC3XwOQ6DyDsXLQbByKvD9DQgf9jD6B+LDSLtWGnWVHa6MUN6UFVgLgmwZO8mltA
+	 NsGEQVIgjF/57nuYBDfExehNs8w7j8swniuX5LsnAviFglO07vsYmTs1nmjGM6uWmFWq4
+	 8HECzFrR8/NYSEvwA6i0i83w9u25gAfulpv0WAw6H6b0cP061e1Cbcb2rB2HN76Le9OAU
+	 bdQWB4AuoLj1kvpoT1N9harAXyVV7/MDPj64PPLjfiHgZNegaJvPmdgUKhhYeb+jt0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=casper.srs.infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b="lVMR4y/d";
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEAB606A31D;
-	Wed,  9 Dec 2026 01:19:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FEAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C83606A31D;
+	Wed,  9 Dec 2026 01:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C83606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=casper.srs.infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Db1l0w1V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796779183; x=1828315183;
-  h=message-id:date:subject:to:references:from:in-reply-to:
-   content-transfer-encoding:mime-version;
-  bh=8PdDLFWVQXWfck0Wwaa39mJcbu4q9/V9kzbT1U1soDo=;
-  b=Db1l0w1V1j7TMYm8qVFfGyKA+AFm4QVw83ZGRLhjCzZn83PEwEtZhAiF
-   7qelJwSeACZgab4LT/nn9j+mV4FZ4oKeOZe/MbYvbOz0k5SVc9eSNsJgx
-   tOH8tclPUiOMtNYlthA85EvV6ld7zKVAn363mL/4txcavaSCfOdYijiZr
-   HFVLYFmwyefN3eXMRfD/stULINWzVAk6pKGBZlt7PLATEXNDuAnjUfJrH
-   x0AqulTghgh6a16b4icUdPL6cR+kd4RHXV2nl77KH62lZaRSjSAdQZfFs
-   GTJx9wJ68Dz0HyrUd/UWQjQCs3YfIe4pfX+QBot0OwsKv08HQvkas2Btv
-   Q==;
-X-CSE-ConnectionGUID: OCRFnvCGTiKnQ9n61v/Xrw==
-X-CSE-MsgGUID: 67l6ELlTSlaJB0jL9R/R0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5656723"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5656723"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 17:19:42 -0800
-X-CSE-ConnectionGUID: eeQM89hFRy+XGGEkXoO6/g==
-X-CSE-MsgGUID: Snt+d1LOQMOvr9tI62beQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="14951738"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa004.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 17:19:39 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 17:19:38 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 17:19:38 -0800
-Received: from CY3PR05CU001.outbound.protection.outlook.com (40.93.201.21) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 8 Dec 2026 17:19:40 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vnNqKgCIBIMdfMEfhjkuZItztth8GFuhgrDsNJg5ALxMASzWk5XDSlH93Y4I22j7CgLTlglrJ2Rt7oHDMnLg9GkUlwHipd7uRQhp29nWldsiZiP4sCinu1AYsGSMMJL4g2A7WN6dNng46Mjp1Qp/4vDCPvpJt2gJouezts2te2848JIj9jX2dCY7KoQIKFCC9d5jV2nUR9u9Crb+rUr+b/y2QvGWeGOdnDGFN72c/Ku8bv6WGcnQ8o9easF48p0fW5Zk9SL40x29MYgw1ZgmXiMQiUQvyOgwiuzQFAOeBFe7Wi56IFVSxcW+4T1bYbvdGdYRZonEMeVEruEzwG0NCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8PdDLFWVQXWfck0Wwaa39mJcbu4q9/V9kzbT1U1soDo=;
- b=BfLeIWP+URnAM3UTJ3md+3o1dcAZLyt7NtskqoRafxRo60e8eJFNH61EZD1EMN36Xze0yVw+/r0I3Vizh1Y9LoivF85eiAeLMFXB5E+hMq1sUGb3Dw2TcfBJnzc9ihsEjmVwUKIlBR/LPLwBBfTZqbnKKuigtLk4ObqiUGAypXPptD2elEMBw13VOjBzo4m6pj8iNZWP+uJB3uFA6mKJLJoPXOakV1LAmmweXbiYlA3hhhArwqIVRLPXf348eijNbntmpiU0UIxzN8NsRt2H7pZNGL0Y6CbCP32sC/YlkauNqFfT8wKZhca3nfLkFCZTP1b8cAdeHK9+rx6H8UDAnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by PH6PR11MB242266.namprd11.prod.outlook.com (2603:10b6:510:3dc::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 01:19:36 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 01:19:36 +0000
-Message-ID: <2561b791-4f54-4b99-8bf4-c9252fe78b01@intel.com>
-Date: Tue, 8 Dec 2026 17:19:33 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 8/8] fs/resctrl: Recreate the dirty RMIDs when the CDP
- state changes
-To: Jinjie Ruan <ruanjinjie@huawei.com>, <tony.luck@intel.com>,
-	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
-	<babu.moger@amd.com>, <fustini@kernel.org>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>, <bp@alien8.de>,
-	<tan.shaopeng@fujitsu.com>, <gshan@redhat.com>, <jic23@kernel.org>,
-	<fenghuay@nvidia.com>, <will@kernel.org>, <zengheng4@huawei.com>,
-	<x86@kernel.org>, <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
- <20261208120853.4042454-9-ruanjinjie@huawei.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <20261208120853.4042454-9-ruanjinjie@huawei.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4P222CA0014.NAMP222.PROD.OUTLOOK.COM
- (2603:10b6:303:114::19) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lVMR4y/d
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=MIME-Version:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=isgj4XlNNw8h/b/QPfyT8U97VMkDvFYkocmxfo+lkQw=; b=lVMR4y/dU0PLK6CAhzQxrDAbqk
+	Toj/QMA0Zzp1yDU/1hxual2dd2mbaCCjIUWnCJr7XLNN+nC8X+YP4ASs7db5xrNo5b01Vq5aZgWm0
+	DP1Ekt4bgHIgf3JT8ohQOyoZQ6PC0f1vdnky7pv6pVOSG1yL/OKZroCnA7QsBRS3jG8YwCAJhqZJU
+	mdIaKAcIN6PxUWnDhbvRtaj313PaziN4vEOTtStDbEiP30+S2E26pI7trxQAJDMrt1mC3Jh9l9J5t
+	kWUcLjbRvtJ+Mgqws5/j1wOV5JMp1BqbNel1uE0yW7tU+2O7mTFbweQvDUZ4L9rE6HXIraQXv/tQw
+	WzpT0G4w==;
+Received: from [2001:8b0:10b:5:8b3b:6046:1ad2:4eb5] (helo=u09cd745991455d.ant.amazon.com)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb6My-00000002OaS-3Rtk;
+	Wed, 09 Dec 2026 01:21:20 +0000
+Message-ID: <aa76878301c5feb8ea0cdd2c6d0a6c3d7bb9db56.camel@infradead.org>
+Subject: Re: [PATCH 00/17] srcu: Try idle expedited GPs in the caller
+From: David Woodhouse <dwmw2@infradead.org>
+To: Kunwu Chan <kunwu.chan@gmail.com>, paulmck@kernel.org,
+ rcu@vger.kernel.org,  Sean Christopherson	 <seanjc@google.com>
+Cc: jiangshanlai@gmail.com, josh@joshtriplett.org, work@onurozkan.dev, 
+	rostedt@goodmis.org, mathieu.desnoyers@efficios.com, dave@stgolabs.net, 
+	jfern@kernel.org, frederic@kernel.org, neeraj.upadhyay@kernel.org, 
+	boqun@kernel.org, urezki@gmail.com, qiang.zhang@linux.dev,
+ puranjay@kernel.org, 	shuah@kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+Date: Wed, 09 Dec 2026 01:21:19 +0000
+In-Reply-To: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+Content-Type: multipart/signed; micalg="sha-256"; protocol="application/pkcs7-signature";
+	boundary="=-AXLTXgOkj0tgex6QgeD9"
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~24.04 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,202 +73,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|PH6PR11MB242266:EE_
-X-MS-Office365-Filtering-Correlation-Id: a6804b89-ae8a-4237-4e13-08df55927cbe
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|7416014|22082099003|18002099003|921020|261028144727099003|10067099003|261102123227099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261009223027099003|5023799004|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: 6MtZ7X2cMOMeZE1O+vllK0mQzDL09QkOK3yIvlO9schXkfE8eUkxWJncOvyIOyrdqFqAp2+DXUEALXjFpRi09Vwyua3JGnYSrWAC1Qn8q+k7kvtmtlKkCiBqIbUA/tYb/vEzh+5DvF4bsEf4GOAKPLMK1GjabspP7aUFeLdQyQPCMgu0gJQs2U9RlD9WbjdKRxPPw1s4oXPYbqmBj8taPrY5mB67s3lGZwQTyvBFYqHRZXiUPhx4GmUK387fu2Vct7gskCz5Ck//2rir3zMhnBUyMltQxNEtjnllAn4zL/t84cXo1qzolVasXOoo+Ym/P6J7LY9D3XNCaL+9SYuxK3ictSQbO/NWVGOQry33eoh5hVl6PMtpICaXaNxEVWF/Vj9SkmizPyA+xZ/QAK7aaRNqGe9R2RgafIXgn5WRygS5S7xih9QU5l6KQrSoXsI4pGXAt6h+fM98+xd3X7h+LlReDavd2/Is1hnS873XW/7Ehw/Rh503Xb1PDJdPeRr4nkS9wLLfdTLBeQqdROfrCrvm7E3Gert7h4gJjTTm71nJXPWUSVo3uxOVz12d9I23cvgqiaLhVjzapmye/kizhNjHxlq6Ao7Xx13GyyGavwv2b3b0dRqMtmuHhj3d+4g3HhUDM8tEq+SoegVV28+xfw==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(7416014)(22082099003)(18002099003)(921020)(261028144727099003)(10067099003)(261102123227099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261009223027099003)(5023799004)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SE44YWpWRExBM1dSOW1zWFhYdVg3YXFZVWtsY0FrcGxYYit3OEhuVUdGK0g0?=
- =?utf-8?B?aVlOQXZBL1ZFdTZiSTgwb1pQLzdqSy9vZXRpSmRIWVdhS0JDOWFoVlFUYUJ0?=
- =?utf-8?B?a2VrejEvQ0lsZ21uOFdhQW10UFl6SkRqSDFUTlIxQ1dSdS96NzhZajNCcFZw?=
- =?utf-8?B?ZU9waVFSb2xxN0V2d0JwZ2pScVRQWmc3cG9icmVsNk01cmplZSsrMWpFY2RN?=
- =?utf-8?B?SXYyVDNoWHpZNDRYeTVkU0E4b1NoV2dyaU1PMjRqeTlGRmk5VkJwQS8zWnFH?=
- =?utf-8?B?VXpKeG5zb011ZU9nQjB0TE9KQTZmMjB6VG1jOU5Yb1RVanRCMmdCK1VEQytB?=
- =?utf-8?B?M1Vzd0dZT3E1UlpKMnE3V2VTNHJQbFpKcnEzYThMWHRrNnVKWEpZNkp5QXF6?=
- =?utf-8?B?VHg0QkNWTHdSTHNrTUJVcHZubVF4OUk0c0Iyd0I4cHczNlRQazZ2WURLMmxD?=
- =?utf-8?B?VjlwUER3ZGt2OFc0UlREelpNV0xOaVg5cmdvVFJ1dXV0eTRWUUxuSUdUMTZy?=
- =?utf-8?B?VE5wZHMwc29lWUxWczU1SFlVR0REaTYvZ2tlSTRVWllZRkl5Wm1DMlRYOGFQ?=
- =?utf-8?B?eU9mSU1tNlFIUnRIa2NqVVN5cVZOMEdRcDFKcnVmMFNIUm42bXZwUW1FRDMy?=
- =?utf-8?B?aStza1pRd3ZibXpvUVNmNnBBRlk4L01uSmZTekNrdjFHQ3ludFE0MWpHVmJl?=
- =?utf-8?B?VE5TTTF3RGxGaFRhVU9DM21iN05qZTQ1UmlVc0UveTZxbElqMlI1elJqRk9y?=
- =?utf-8?B?QjI1SmZYQlNLOUFlZkZrOTN5dFdKdDY1MlRETW5IdE1xb1MxR2E3ZFlOK1JP?=
- =?utf-8?B?RkxBdU9XYUNOQTBFckY3Vlg4ck54NHBSVGx4TFJvMlU1bXlJazBoUExVTi9w?=
- =?utf-8?B?YTE1Yms2dzVCNk5YYWYwYzg2b2k5aHFKY0VhWUQvWEhWV0VTWVgxNDdoNFJD?=
- =?utf-8?B?bjFoUWVrSktsQTQ0ZTNtVHNyeG9RbkVpbXFtOW9XWS9kamhuTDdUMWhBclV6?=
- =?utf-8?B?amJSYytWZXRJcFBtbkJTVXh0U2kzbW5WeWhlaGZQTFkxSDZ6Q0ZmcVdid2sz?=
- =?utf-8?B?cEVEaVAycFU4UmNqRms2c2pBbGk3WWFHajJIcTliZEFjeXRjck8wdENOc2gw?=
- =?utf-8?B?bEZDU0FMMGJyNENDdUEyOFBuWk1SUHg0NHFYTkpzYkNDZm9sVjNZQlNyNE1t?=
- =?utf-8?B?SmtyVTJkcUhzZlVyWXFDLzI4cHhXK09SZWJUVEsvWGhEWC9aeEJLMWRHQXJj?=
- =?utf-8?B?M0ovTXM1YlloZEJ5N1k3cnRpcFZBSHFMNFJBNFBla3lpeG81UlJwckMvVHBq?=
- =?utf-8?B?NE4xNkw5WUNNbzdsb3ZwaGlpSjRiRXpuMkE1M3B1eU1SN2toYWNkdmZIMnVK?=
- =?utf-8?B?TjN2U0thS3JmM0JMQ25uajFtd1VlYkYyajZuWWZ1VnloenM3RlArV0VjbElN?=
- =?utf-8?B?dHFjRFVpT3NIMXRJOHRqVGszYTk3eFB4c2tvMzVKTzFhYWpWVTJDMWJ2YmpP?=
- =?utf-8?B?YUNiL0lNZDVqcGd3RVFUeVFiSUhwaEh0bDVWUGVILy8waHVsRFNRRTg5a1U3?=
- =?utf-8?B?SHV6QnYwUWRjTGJXUGgvMmIvZnlWeW5xNTJBVWRJSEtNQWV6T0Ezd3JzaDQ0?=
- =?utf-8?B?YXRJdnVOY1J1VmNxYXBtSHZ1THhvVk9jZUt3RXVUZmVZWCt2SnErRlhOb244?=
- =?utf-8?B?dGJlTGhScTR4ZDExU3Z5VkVkZDRlSmY1NENmM2w5UDYrSUtweWdIYUZldW5z?=
- =?utf-8?B?bG1aQXlpd05tZTlqVDlZNlZjZ3duSVVuSnRiWVhwdXQ2TlN5dXR2LzIyd29p?=
- =?utf-8?B?TklMcHhqQll0SjRrZHQyY3FJZnRWZEdnb0ZwU2NVVVJJRGxkS2pLVVBYSHdv?=
- =?utf-8?B?TDc3Nmh6VnM3Vk5IQlZnQXRvUkhST3B2SzVQU1ZYK0daLzM2c01ldXJOR2dF?=
- =?utf-8?B?VUJRZDZ6SERkOEs3Z28wS3c2aVFTUWVSbFk4NFpTaGFYdWgvUE9sTVRrRGh3?=
- =?utf-8?B?bjlEN3ZCTkk1WGREdjFSY2VJVzJQbEFIL2tyeUNWRUJjSGIyUVVidy9oSVFj?=
- =?utf-8?B?ZzZZRFJVYmprbGVkSXQvcjhvd2tZTzFzMUd1SVZYeWViaDA2ZnkwTXM1T2c5?=
- =?utf-8?B?M2M2OW9ENWlIQmthekx0TWZGY1oreHNTVnNVaC84bEpaZkV5THpCUllNSGEv?=
- =?utf-8?B?dlRBZUhJbFphZUdJSGRBYUxmTm9HUVFJRE53Z3cxanRnbmlIbGdab2EyRzR0?=
- =?utf-8?B?WWhOQjl1elJyd0lnbThTbzJrZDdZajRmRFZWa0dKa3RsK2U1TDM3UFhXZWRY?=
- =?utf-8?B?VFVheTdGdENHVjNtajhFdW9Za0pTTW90ekdHemR3Y3JCekZ2VGJkcHNWaThp?=
- =?utf-8?Q?XrxaOS7B1qkoRQPE=3D?=
-X-Exchange-RoutingPolicyChecked: Wzq/mtE+c9RsWeDV0mL2St0K+DiGV4pfeO4/eLs6ecOrs4qTdUul9m8GIYY5rJY6uGuingg1qNoeyAQAwSvO6og8wQ7g8erNrQNVVrmYgEs5CQV964WbqpJLLJN6OMGReIY+Z8jN1SM9UdSbNkVSK4gceofQw7cVq2a2RAveQjWGNwgfcP1M+977YQ1iqBfepEPickbcpsvufoD7dPAUsUA25mB6dBbUXNuyDwOSS8qdVz+f8KXScpEUcYoOblfzYRQNkiUlARxr9WT0L0FZiTlrv32nEBltx+Zn5Gx++LRHpTcfTXGMdglAl3ZqcS+QHmz4nz+/R82gOGPUlOEggw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: a6804b89-ae8a-4237-4e13-08df55927cbe
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 01:19:35.8967
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FTTv0Jk1nctR0l/8PwsUN51+FYVBWZxXRlbHL7ez36gjygzGVPSuTb9X412QzASoEP7ev6WKdXaufZqZfcuR0mSwfuCkAwGFJZd/r/FWgJk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH6PR11MB242266
-X-OriginatorOrg: intel.com
+X-SRS-Rewrite: SMTP reverse-path rewritten from <dwmw2@infradead.org> by casper.infradead.org. See http://www.infradead.org/rpr.html
 
-Hi Jinjie,
 
-On 12/8/26 4:08 AM, Jinjie Ruan wrote:
-> On MPAM an RMID is read through the PARTIDs of its CLOSID: CLOSID c is
-> PARTID c without CDP, and PARTIDs 2c and 2c+1 with CDP. A mount that
-> changes the CDP state changes how every RMID is read, but the RMIDs keep
-> the dirty state they had under the previous CDP state.
-> 
-> With 5 PARTIDs:
-> 
->   mount                  CDP off, CLOSID c -> PARTID c
->   mkdir g1..g4           CLOSIDs 1..4
->   umount                 RMIDs enter limbo with CLOSIDs 1..4
->   mount -o cdp           CDP on, CLOSID c -> PARTIDs 2c, 2c+1
->   limbo handler          reads CLOSID 2 as PARTID 5 > PARTID_MAX 4
-> 
->   mpam:__mpam_irq_handler: error irq from msc:1 'MSMONCFG_ID_RANGE', partid:5, pmg: 0, ris: 0
->   mpam:mpam_disable: MPAM disabled due to hardware error interrupt
-> 
-> The other direction fails silently, and the free RMIDs are affected too.
-> With CDP the default group's code accesses tag cache lines with PARTID 1.
-> Mounted again without CDP, a new group given CLOSID 1 and RMID 0 starts
-> out counting those lines, although that RMID was never in limbo.
-> 
-> When a mount changes the CDP state, put every RMID that can be allocated
-> in limbo, so that each one is checked as it is now read before it is
-> reused. Until then, creating a group may fail with -EBUSY. The RMIDs of
+--=-AXLTXgOkj0tgex6QgeD9
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Could this highlight the cost? I am considering the sashiko report here:
-	https://sashiko.dev/#/message/20261208120853.4042454-9-ruanjinjie%40huawei.com
+On Wed, 2026-12-02 at 00:17 +0800, Kunwu Chan wrote:
+> David Woodhouse asked for the reader-free fastpath to also be used
+> from synchronize_srcu_expedited(). On eligible idle Tree SRCU domains
+> with full-barrier readers, this series tries to finish an expedited
+> grace period in the caller: when both ordered reader scans pass, the
+> caller avoids queueing its completion callback,
+> sleeping and being woken by the worker.
+>=20
+> The attempt uses the normal grace-period completion path and
+> preserves the guarantee that a cookie obtained before
+> synchronize_srcu_expedited() polls complete after it
+> returns.
+>=20
+> Preemption is disabled before either mutex is taken and held
+> across both. If either scan misses after the grace period starts,
+> irq_work is queued before the mutexes are released so the worker can
+> continue that grace period while the caller falls back to the normal
+> synchronous wait.
+>=20
+> In nested x86 KVM tests with the vCPU stopped and no bus
+> registration, memslot move p50 fell from 8.95 to 5.15 and from 12.58
+> to 4.77 us in two paired groups. Immediately after MMIO eventfd
+> registration, the first wait always entered with a grace period
+> already in flight and used the worker, so p50 stayed near 19.6 ms;
+> the second wait completed in the caller in under a microsecond.
+>=20
+> With one sleep between calls, single-writer expedited API p50 fell
+> from 17.2 to 3.0 us on four-vCPU x86 RT BIG and from 24.1 to 5.8 us on
+> 32-vCPU arm64 RT BIG. With two arm64 writers, p50 stayed near 39 us,
+> and the x86 RT SMALL two-writer p99 rose in two of three pairs and
+> fell in the third.
+>=20
+> In an unbroken FIFO loop, the first sequence-maintenance fallback
+> keeps later calls on the worker: the fallback callback wakes the
+> writer before the worker drops the callback count, so the callback
+> queue never looks empty. A sleep between calls drains the count and
+> restores caller completion.
+>=20
+> Patches 1-4 prepare, implement and tune the caller path.
+> Patches 5-11 add parser selftests, report completed writer waits
+> and add optional expedited wait bursts.
+> Patches 12-17 print one final NMI coverage record after the
+> producers stop and callbacks drain, check it and document the workload.
+>=20
+> A successful run without the requested NMI activity reports SKIP,
+> and a missing or invalid final record reports FAIL.
+>=20
+> Tested on x86-64 and arm64 KVM. The base and every patch built with
+> W=3D1 in ordinary and PREEMPT_RT configurations (36 x86 builds, plus
+> the arm64 base and tip).
+>=20
+> All 43 x86 KVM runs met their expected results:
+> SMALL and BIG exercised NMI readers and callbacks, both
+> PMU-off runs reported SKIP, and 60-second hotplug runs matched
+> NMI callback counts.
+>=20
+> Directed trace runs covered caller completion and both forced scan
+> misses, with the worker finishing the original
+> grace period before the caller queued its fallback in both cases.
+> Two arm64 RT runs converted SMALL to BIG at runtime. Eight LKMM litmus
+> cases gave the expected results, and the writer-progress and NMI
+> shell suites passed 33 and 31 cases under mawk, gawk and BusyBox awk.
+> The documented x86 kvm.sh recipe needs the separate QEMU CPU-selection
+> fix; the guest tests set the CPU option directly.
 
-How long that pass takes depends on the MPAM implementation. Whether it is acceptable
-is for the MPAM folks to judge?
+Thanks for tackling this! If I recall correctly, this was intended to
+help with the problem Sean was dealing with in
+https://lore.kernel.org/all/20260309193059.2244645-1-seanjc@google.com/
+although at this point I can't quite reconnect the dots to explain how.
 
-> a CLOSID that is out of range under the new CDP state can neither be
-> read nor allocated, and stay free. Compare the CDP state of every
-> resource, since CDP on any resource changes how every CLOSID is
-> monitored. Leave the limbo handling unchanged where the RMID does not
-> depend on the CLOSID, as on x86.
-> 
-> Fixes: 6789fb99282c ("arm_mpam: resctrl: Add CDP emulation")
-> Suggested-by: Ben Horgan <ben.horgan@arm.com>
-> Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
-> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> ---
+Or maybe I'm misremembering...
 
-> @@ -1032,6 +1039,13 @@ int setup_rmid_lru_list(void)
->  	if (rmid_ptrs)
->  		return 0;
->  
-> +	if (IS_ENABLED(CONFIG_RESCTRL_RMID_DEPENDS_ON_CLOSID)) {
-> +		struct rdt_resource *res;
-> +
-> +		for_each_rdt_resource(res)
-> +			limbo_cdp_enabled |= resctrl_arch_get_cdp_enabled(res->rid);
-> +	}
+I asked my friend but it said something about poll cookie guarantees
+that I didn't understand so I'll ask it again in the morning when
+there's coffee.
 
-The sashiko report looks real to me with this missing a CDP state that a
-failed mount enabled. Looks like even the first mount may now
-need to rebuild the RMID list?
+--=-AXLTXgOkj0tgex6QgeD9
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Transfer-Encoding: base64
 
-Could the need for a rebuild be decided from the mount request, before
-rdt_enable_ctx() changes anything, and kept until the rebuild has been
-done? For example:
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCCE8Ew
+ggWvMIIEl6ADAgECAhANkOKMSmGXhF5eMl0rsRhvMA0GCSqGSIb3DQEBDAUAMGUxCzAJBgNVBAYT
+AlVTMRUwEwYDVQQKEwxEaWdpQ2VydCBJbmMxGTAXBgNVBAsTEHd3dy5kaWdpY2VydC5jb20xJDAi
+BgNVBAMTG0RpZ2lDZXJ0IEFzc3VyZWQgSUQgUm9vdCBHMjAeFw0yNDAzMTMwMDAwMDBaFw0zNDAz
+MTIyMzU5NTlaMGIxCzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UE
+AxMxRGlnaUNlcnQgQXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTCCAiIw
+DQYJKoZIhvcNAQEBBQADggIPADCCAgoCggIBAOfSIeC0vv1xPQ+dgSxbIIrkaru6skAWJYaGFzmv
+q4Kq+2wU2jxhcWlJg/JeP5jEkq/LM3pn5aaLao79j+XRmS7J1ZpJKUODJVoM4s9MQJhTMvo4qS5Z
+S64g6QR7Obkz3I1Lr3aWeSBmDDEyzue+NKtuWZ1Cxy3RdXo/w5HgRc3l2AercOM3Gt1XonTzEtTb
+Z/Hwc0Sn9Gz8RmGRK6Ka4hVDl8q/2l110KaV233Kh5etP0csXS8MIMdVRfRu3sc5hp13DG7lCKzK
+72a2GEpI8Wpl26G6I1/LMzz/98T+FqjTqxsdquk7Cj7m2vKGLW1BorpQH7WFGPdJQXJe1hfbfiZA
+CcVdCtl4nAacFacmsiArZBfX7AQGL7isvHUwwYFEtcApyGW4p2Lt+t8nvU0CANA6BHOpOz1xOP8W
+mAESbUriIjyuTUf3fJ9oDNCurVqhASMJCDaWI3lYX/QAoiAzt6akqbbZxo2ujW7mGGqc0KxqE2cs
+h2T79v7pC8aUtHBfwNrTR19GnZVxE0eQ7ViIQhR6mpSaUQFA9sG+cmD2G8TnCgYsLa0q8De6F61a
+CBevQGHNzrbZ3JAMneveYg/Jy1XxQHDRcvrMfWKe0jjcWbdKYlaGVPm5V1ILwYz7Yv5ewo3NUrxI
+GJiywe9qPhuJSDZs7VehTuI0FxGIsgKzVjgbAgMBAAGjggFcMIIBWDASBgNVHRMBAf8ECDAGAQH/
+AgEAMB0GA1UdDgQWBBT3m6JO05fF9DQPQw6Bhc6RkzKv+TAfBgNVHSMEGDAWgBTOw0q5mVXyuNtg
+v6l+vVa1lzan1jAOBgNVHQ8BAf8EBAMCAYYwHQYDVR0lBBYwFAYIKwYBBQUHAwQGCCsGAQUFBwMC
+MHkGCCsGAQUFBwEBBG0wazAkBggrBgEFBQcwAYYYaHR0cDovL29jc3AuZGlnaWNlcnQuY29tMEMG
+CCsGAQUFBzAChjdodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkSURS
+b290RzIuY3J0MEUGA1UdHwQ+MDwwOqA4oDaGNGh0dHA6Ly9jcmwzLmRpZ2ljZXJ0LmNvbS9EaWdp
+Q2VydEFzc3VyZWRJRFJvb3RHMi5jcmwwEQYDVR0gBAowCDAGBgRVHSAAMA0GCSqGSIb3DQEBDAUA
+A4IBAQA+b8Uw53sDspdZgukU+qzLyyHkcjlxGGhHlP+zrmDLKm1wEFvCRS2pili3Hy67i8N4N5NU
+vw5Rg6kv3lxb9S9Rktxk43k+tvm68pl7OxQE55ZjVY87P0lUPGwEqOOwLLyH02ZQcsfq5p5LrOH9
+0JvmvZ1yy73HS+VpDAqOlytE0NSvTIRqFFkKQGQwfjvtql9YflujuNNvJztjBaHKYZsnNSg+J38o
+jYq4TP3pSg3UdVH0PncVjPQyqxC9xef5Xae92Kbkzol3x7Nel3A1bwAkalrDMspvTHvey6LfiBks
+FIqviTnoy7fgjaRAJgHS+RXx/cmuRd3rUAclSVVrYu8RMIIHAzCCBOugAwIBAgIQAzUotrsybJHx
+HTjKOIVdIDANBgkqhkiG9w0BAQsFADBiMQswCQYDVQQGEwJVUzEXMBUGA1UEChMORGlnaUNlcnQs
+IEluYy4xOjA4BgNVBAMTMURpZ2lDZXJ0IEFzc3VyZWQgRzIgU01JTUUgUlNBNDA5NiBTSEEzODQg
+MjAyNCBDQTEwHhcNMjYwNzE4MDAwMDAwWhcNMjgwMTA0MjM1OTU5WjAeMRwwGgYDVQQDDBNkd213
+MkBpbmZyYWRlYWQub3JnMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2pYux73kdbYX
+sWF8f1u6DJP91qcqaZetsyfPkZk0B+MmXmAEv0kVes5n15V2mbDThOnpoPFly0UugQO9JYqLfrtD
+tKD5yL58fgrDB9Dw+LQikgrHafl6YSCds5AvUu/8hw2J6noKrcOLJpKlKn9Fl/4IB9Q3JIdLx5aa
+EtTqMalIPqHFOlgrJ7s+aua8xbB8YQ9ahqYBXWRJNv3P/2b1DYtdrz1oqZPE3CcB8Pc6Gf2a1Tcm
+6TAgtEx7Cf1BFcrsrMz7TWHmGQITieNb2r9UYWSc2Gp+GtYFNJCgT0JJXKUBIauPMKBLteYrL8Fo
+ff/uY44dC/mDWjdCP/5x0qelPQjlBvWdHL5zvBTOj06rJ0m3HNI/hnIcDh0Qu2j9reb9rLVcdym6
+bWmBM4uDEB8Zv9Ph0KTBFSy1IosyakuD1j1Os30EzjGfbi0EUXIvnOcYbTBAbM5UAzrxEHMhBvoX
+Pvnx+OyvjJmc9tWxTX6AcSz+m40esbT17URBeZS18afgieiikm5TynlUYP1LciR3hSgGVzvGXnKO
+02VDFR5itGWdRKZ2W5wIShNfWfhSa0D0K5UdIDt5Qc7sjzwK1Yb1sY5Tu0uA5mhIS82q1ov83uxB
+sFkriNnhGv/M1NCDVLBiOMsHu73qUM+yKmgKLwF9Hfn9WI25glbAMI4S5r3hYzcCAwEAAaOCAfcw
+ggHzMB8GA1UdIwQYMBaAFPebok7Tl8X0NA9DDoGFzpGTMq/5MB0GA1UdDgQWBBRcYhqbcGzn1jrT
+JOZaB8O7qllDpzAwBgNVHREEKTAngRNkd213MkBpbmZyYWRlYWQub3JngRBkYXZpZEB3b29kaG91
+LnNlMBQGA1UdIAQNMAswCQYHZ4EMAQUBAjAOBgNVHQ8BAf8EBAMCBeAwHQYDVR0lBBYwFAYIKwYB
+BQUHAwIGCCsGAQUFBwMEMIGpBgNVHR8EgaEwgZ4wTaBLoEmGR2h0dHA6Ly9jcmwzLmRpZ2ljZXJ0
+LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsME2gS6BJ
+hkdodHRwOi8vY3JsNC5kaWdpY2VydC5jb20vRGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZT
+SEEzODQyMDI0Q0ExLmNybDCBjQYIKwYBBQUHAQEEgYAwfjAkBggrBgEFBQcwAYYYaHR0cDovL29j
+c3AuZGlnaWNlcnQuY29tMFYGCCsGAQUFBzAChkpodHRwOi8vY2FjZXJ0cy5kaWdpY2VydC5jb20v
+RGlnaUNlcnRBc3N1cmVkRzJTTUlNRVJTQTQwOTZTSEEzODQyMDI0Q0ExLmNydDANBgkqhkiG9w0B
+AQsFAAOCAgEAocabrh1cPd5s3vY5rnlBVQSTc7zs2ZWs67dAIltR+05WELrYClVzzUhMs/LOJPlr
+EUo45UDDomXq38DxFepaPd9+iNLjXfn33EX/IG44j04lU/oF/Rg9VeQILkYLbCZ/x9wOjNHZc4SN
+ydY7Dhvf/sT5aBz88u7D5+azZJ7Qf1U57wYseCH1Mt0nDrtr5y19IJ8D9xJJ33RFL6vfpHZBBAQ8
++3RqkKNxLoV2aFvQhxdhjNLDqTv3LjUIdicwPraN7JkxEu7CV2Lka7eRqJgkWL7SK0YmBjGpRafs
++icP/ON5RCCKTTb6VlX8eTG2sJJfsFhvJNCCt6xexbWzWtIrfP7NvPBvwBB737AyEGBZkS5aNizT
+McURJGTv9UKvBh1LF/+tNhYtLvPCN7oecGzhCHht9jcwSkygTo3Y6YlK3QgOu+ncmiBbfeuwlLZ1
+LxbYvG6hgNqXv7u6YyADbYajAQJXJ2OQen39pm3Q/AQSyLYG+B8lDglWsM8tYXPlEdrYJcksGK6F
+nqIX6Bumn43rBooLJdiZp4WmfWdL2pxe+LxRDjprmqu1WprixDxULSTOKJZoqTlugs6y3Bc+if+s
+gHnBBtz9WQ6MtPHkh7zONDAFIKcBmv8OqPQCx0F3Wv3OEybwMpXx0OsKgK8wLldaX1pXcMuyDgTL
+Sqs0AV0OHUgwggcDMIIE66ADAgECAhADNSi2uzJskfEdOMo4hV0gMA0GCSqGSIb3DQEBCwUAMGIx
+CzAJBgNVBAYTAlVTMRcwFQYDVQQKEw5EaWdpQ2VydCwgSW5jLjE6MDgGA1UEAxMxRGlnaUNlcnQg
+QXNzdXJlZCBHMiBTTUlNRSBSU0E0MDk2IFNIQTM4NCAyMDI0IENBMTAeFw0yNjA3MTgwMDAwMDBa
+Fw0yODAxMDQyMzU5NTlaMB4xHDAaBgNVBAMME2R3bXcyQGluZnJhZGVhZC5vcmcwggIiMA0GCSqG
+SIb3DQEBAQUAA4ICDwAwggIKAoICAQDali7HveR1thexYXx/W7oMk/3Wpyppl62zJ8+RmTQH4yZe
+YAS/SRV6zmfXlXaZsNOE6emg8WXLRS6BA70liot+u0O0oPnIvnx+CsMH0PD4tCKSCsdp+XphIJ2z
+kC9S7/yHDYnqegqtw4smkqUqf0WX/ggH1Dckh0vHlpoS1OoxqUg+ocU6WCsnuz5q5rzFsHxhD1qG
+pgFdZEk2/c//ZvUNi12vPWipk8TcJwHw9zoZ/ZrVNybpMCC0THsJ/UEVyuyszPtNYeYZAhOJ41va
+v1RhZJzYan4a1gU0kKBPQklcpQEhq48woEu15isvwWh9/+5jjh0L+YNaN0I//nHSp6U9COUG9Z0c
+vnO8FM6PTqsnSbcc0j+GchwOHRC7aP2t5v2stVx3KbptaYEzi4MQHxm/0+HQpMEVLLUiizJqS4PW
+PU6zfQTOMZ9uLQRRci+c5xhtMEBszlQDOvEQcyEG+hc++fH47K+MmZz21bFNfoBxLP6bjR6xtPXt
+REF5lLXxp+CJ6KKSblPKeVRg/UtyJHeFKAZXO8Zeco7TZUMVHmK0ZZ1EpnZbnAhKE19Z+FJrQPQr
+lR0gO3lBzuyPPArVhvWxjlO7S4DmaEhLzarWi/ze7EGwWSuI2eEa/8zU0INUsGI4ywe7vepQz7Iq
+aAovAX0d+f1YjbmCVsAwjhLmveFjNwIDAQABo4IB9zCCAfMwHwYDVR0jBBgwFoAU95uiTtOXxfQ0
+D0MOgYXOkZMyr/kwHQYDVR0OBBYEFFxiGptwbOfWOtMk5loHw7uqWUOnMDAGA1UdEQQpMCeBE2R3
+bXcyQGluZnJhZGVhZC5vcmeBEGRhdmlkQHdvb2Rob3Uuc2UwFAYDVR0gBA0wCzAJBgdngQwBBQEC
+MA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwQwgakGA1UdHwSB
+oTCBnjBNoEugSYZHaHR0cDovL2NybDMuZGlnaWNlcnQuY29tL0RpZ2lDZXJ0QXNzdXJlZEcyU01J
+TUVSU0E0MDk2U0hBMzg0MjAyNENBMS5jcmwwTaBLoEmGR2h0dHA6Ly9jcmw0LmRpZ2ljZXJ0LmNv
+bS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNBNDA5NlNIQTM4NDIwMjRDQTEuY3JsMIGNBggrBgEF
+BQcBAQSBgDB+MCQGCCsGAQUFBzABhhhodHRwOi8vb2NzcC5kaWdpY2VydC5jb20wVgYIKwYBBQUH
+MAKGSmh0dHA6Ly9jYWNlcnRzLmRpZ2ljZXJ0LmNvbS9EaWdpQ2VydEFzc3VyZWRHMlNNSU1FUlNB
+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
+0tupGHPVDB4Shb1n6fm1l3cAAAAAAAA=
 
-- limbo_cdp_enabled is the CDP state the RMIDs were last made valid
-  under. It starts as false and only a rebuild changes it.
 
-- rdt_get_tree() sets a sticky flag before rdt_enable_ctx() when the
-  requested state, ctx->enable_cdpl2 || ctx->enable_cdpl3, differs from
-  limbo_cdp_enabled. Nothing but a rebuild clears it. A mount that
-  fails anywhere before the rebuild leaves it set for the next one.
-
-- setup_rmid_lru_list() rebuilds when the flag is set (on the first
-  mount as well as on later ones). It records the CDP state the
-  architecture reports in limbo_cdp_enabled, and clears the flag.
-
-The flag is set from the request rather than from what the architecture
-did. This may thus rebuild once more than needed.
-
-This drops the need to tell the first mount apart. Although,
-first mount with -o cdp after boot rebuilds while nothing has been
-used yet.
-
-With this, cqm_resume_limbo_handler() only need to restart the handler.
-
-The loop that computes the CDP state should only be needed once?
-
-> +
->  	idx_limit = resctrl_arch_system_num_rmid_idx();
->  	rmid_ptrs = kzalloc_objs(struct rmid_entry, idx_limit);
->  	if (!rmid_ptrs)
-> @@ -1058,11 +1072,45 @@ int setup_rmid_lru_list(void)
->  	return 0;
->  }
->  
-> +/*
-> + * A change of the CDP state changes how every RMID is read, so any RMID, free
-> + * or in limbo, may now count cache lines left by another. Put every RMID that
-> + * can be allocated in limbo. The others can neither be read nor allocated
-> + * until the CDP state changes back. Without a resource that can allocate, only
-> + * the default CLOSID is used.
-> + */
-> +static void limbo_redirty_all(struct rdt_resource *r)
-> +{
-> +	u32 num_closid = resctrl_arch_alloc_capable() ? closids_supported() : 1;
-> +	struct rmid_entry *entry, *tmp;
-> +	struct rdt_l3_mon_domain *d;
-> +
-> +	lockdep_assert_cpus_held();
-> +	lockdep_assert_held(&rdtgroup_mutex);
-> +
-> +	/* Only the default group exists, so this frees every other RMID. */
-> +	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held())
-> +		release_limbo_rmids(d);
-> +
-> +	/* The walk below relies on every RMID being on the free list. */
-> +	WARN_ON_ONCE(rmid_limbo_count);
-> +
-> +	/* Skip the default RMID, which stays allocated. */
-
-Comment left over from v7?
-
-> +	list_for_each_entry_safe(entry, tmp, &rmid_free_lru, list) {
-> +		if (entry->closid >= num_closid)
-> +			continue;
-> +
-> +		list_del(&entry->list);
-
-The issue reported by sashiko looks real to me.
-
-> +		limbo_add_entry(entry);
-> +	}
-> +}
-> +
-Reinette
-
+--=-AXLTXgOkj0tgex6QgeD9--
