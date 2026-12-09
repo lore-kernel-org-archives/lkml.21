@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796792554;
-	b=yiMAPULD1TxUxOV7XsgP0+9FeCIr8/LNGKPaiDilvbKZj4Of3OjqHQ5mi3PaKHs9jLwV
-	 9eyS9mZuS/qX4N67Ctv+sFhRitdvXFTxRH4XVuOcoCUEN9kMgZkB8jiZEtBQSmvHlw6NJ
-	 fa2kCap1t20uxY36qCsVsmXXjesy9ihTYzdC6Y7kokdXQ2/mqo55OzEDq6047qaIcItMj
-	 BMlOQtiDvdg2fwqKUtjtEOIzXcXBVgcsJJJfAIGmJ0+F2KaaqPg/98z0hqA/oRRhBjwRV
-	 kTkiv+XtbWwnnKTEY1oFbP2xSgUFrZwKktklLB6MFzzxJJZ8s6iSGsnXzTZu3c5xNxQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.214.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796792787;
+	b=LT3OYQzF7tFoS0BpsV1NbMjuAV6viz0eFnIMo9PPUr3LcuRdzsAwYvO1TvXlnMvnUzhX
+	 8XUoybWM7+MBtgHkXdpVuC+An9iqrb5rJ/90SX8bhbROzdWIPc4OY/4hTNMJvHW2RrF68
+	 mF7FalOjbh86Pyk5ZCQYZ0ltwUTdrEQAvhm3N0grjJN6Q+E6i5T9250tYV3e+rPSOBiyL
+	 MeECQYIE0GVTQXGUWaausAPxnAcz/G18IqISIxp5+Pg2Np7zYLPc/FMxxngmhcxVxGNQl
+	 8oDbSb0godoZqTVCrz1pbL1NRW3Ddlwy4F/ciEcJly1u6/KvAkTP5AuUvh3W3nZXAZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796792554;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eEJp0ItN7UOwmAU06p4ZzH85Z0ccJJfaQLnmJrC7iVo=;
-	b=OHPPf1vGrDPWTxKn0XNaF/zw6zGjgci1v50nlD95SqYjWa7tpfByBDvdGJb+Z43jBMOL
-	 MXtEOXkPpqan8wMQF4LkakVtAKURqOXkQAdI/tW9COeOgo+lN7dDpdSIo7zUWlJ16vnUn
-	 sk1WUHBqZjcFM+1UwkhfyJBfPW4Ma+8R5cA5bBWCHkegbvFdMdykFUuLKyMS4ukRXbcTj
-	 GGmO67h3zD6ia9BCe9zcfesyeYZsSW9PMT+8DWxJwYj39Bf4NkdvMuKsa89tZ13Jn6TNt
-	 Bcj4X6qHciIc5IQ+Tytyn8HIiQJ6V0KKVmZSyzL6rwA47gSO1fa7wpTMdfEL1Dkg7XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796792787;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=aQwnliTfv9qUkQlITGSSrTmXOzNbJeyeKW8SBumZinw=;
+	b=THCqUM0E4MChlXQtWMQSDn5t5x1VgFyYDgV9+g1DChjFL2ZJ+96zRpsMsOw3ab0S4NS8
+	 BJDFWWcCz/3Uj5B5M0yFQVtNmtbbrQdYNq3dq6WvQm78W2O9vmMs01nNHvTgWeag8p3Gf
+	 TLP6eFerVtwnVp3yKtgKXiTh8AgGkW9reb+wyak29dkMNE0yFNLeJGhQk4Dmfihx/Ie7V
+	 t4812Oi/FZ8bVQjcONkUJB7lg/W0TIdvm9ryCGsvoSf5ejajYmmFfQmMDSLiYpPBShROU
+	 zfnjFOLemXUkWpvb+TYXq0sscYkVPE/d4tiCd91pXw0yoMPlKkjhTRamX01prlbh7aA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7sf9XQb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BBD606A31D;
-	Wed,  9 Dec 2026 05:02:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X7sf9XQb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796792553;
-	b=adyiNhlCjSWg0dVHLuRuiZoZMoqwPnmrME3aQMIPpcrf3S836DoCMmLZtkLkx1YlpTje
-	 CWD6sWcxju/R+F7tyHb9kub6kBc98syaCI/nPycpsxK5MN6HlFlbQHgYlKTiRs2GqJks3
-	 tYg/RE746+VruWauyVkWJkgiLhfUruNB1Q8pAAX5/baIKgMLyfuSZn2Te+LZ7ShFUjYGe
-	 hwyOJVCtU8M/OeaGa6RFLfC6vAF2hR9uuwCTZpKo/xoEP8RTY9GXU89D2fbUv6UJj1tcH
-	 RUnI6IVaelvS2oJ1nZc5muAIh6FseF+T4jRmUBk7Z9fh48h1LRW1qi3CesP00zkR8oA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796792553;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=eEJp0ItN7UOwmAU06p4ZzH85Z0ccJJfaQLnmJrC7iVo=;
-	b=MtgLiaSF5yDzu9iKqAfA6Y3cCgPPyBqRDf70TRSEWuRDzwjOLLXrlZ6T3VZWz0SkQO13
-	 HJQv2gdXPFiB0gxg/Jxw2SEiDGiVaQZQk6gViRtDqEUozjzdPvyT3uV5WXjA946fSqdx3
-	 M0j+6IGOoGXcI6UeaMPkbfr5m+N5hy5g5bWz9h0z0FVmVCUd+UhUymz9z9vaAZwQzLI0V
-	 I7QGyzqSRLr0UOIQe27RqU+AQ3Rl7USRQh2iV8UqZVhD5C+746+OLa2tEPdt1wTIvIHNh
-	 LaUWfPX0Ma4Eu2zB4S3jjbcYNiajbDnrMApIohu2F1hZOW8N9QG6P/xfVbDAzio5pEQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TwxJZXn6;
+	arc=fail smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 441D51F0092B;
-	Wed,  9 Dec 2026 05:02:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796792553;
-	bh=eEJp0ItN7UOwmAU06p4ZzH85Z0ccJJfaQLnmJrC7iVo=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=X7sf9XQbS9/MjjK+umx895O80V2R6HuBhDE7mEmdcB2pAf9oCBv9/Md39gng0q6wu
-	 Rs+JfexPc5PQkc0ZHn2itOkUYR21iyvpgIIgqBk7BC0iOqKc+eWXliHEAQeM7FnSGv
-	 WfoIRIVqNuA/aqRcVqosrovuTQLNSyENordZV+iGOv+lBObjSZErWq40ynejQPRd7d
-	 m1fKITSmc8WXhB0jmLAL4cY8UV4v9/X0fEHMu0ozOvxCiTEpySHrTDaBu6O8x1onb2
-	 VXYvGt3rw/vcd346ltYQIJeOc9EjmdX64FtwV1skjt21lrNTLpVaojyhFZy9RsGRQ7
-	 i309kMuPe70sA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9925E5170A;
-	Wed,  9 Dec 2026 05:02:32 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Benson Leung <bleung@chromium.org>, 
- Abhishek Pandit-Subedi <abhishekpandit@chromium.org>, 
- Jameson Thies <jthies@google.com>, 
- Andrei Kuchynski <akuchynski@chromium.org>, 
- Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: chrome-platform@lists.linux.dev, linux-usb@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2] platform/chrome: cros_typec_altmode: drop lock before
- typec_altmode_vdm()
-Date: Wed, 09 Dec 2026 13:02:31 +0800
-Message-ID: <20261209050231.387-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A63B606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A63B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TwxJZXn6
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f402a5e13bso2203085ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 21:06:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796792787; cv=none;
+        d=google.com; s=arc-20260327;
+        b=V+oo9kpdATtkm4bBD3QrqtW/vd59pSSALZ/kVqs2vrPD6DYGg9gwqTEajz1+fsfF4l
+         B8KvhOkJZbZaITAsRp2czI71Kqw3WVha1yrT6vH0sh+lYg/3HpilbVA4VE9+9n/6852m
+         4gZAPvAR8TF082faT0z9KhbJN85Cc3RO1Hx33RhB0a3QK8Hv55DPd9SAEM4DMdETfv3t
+         8D0HqE1MKc8CF9h1UBLbdyktvg/SmW3ls0YPkULQDzsZNp8B/ZG2iXKaWuXPSkak6tu6
+         o9jbfz4UjOuXrymfVtPhqSJkym+xFbZZAT620dYqJOvE9egK7gLaRT7gOptr4fzohkQV
+         1yXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=aQwnliTfv9qUkQlITGSSrTmXOzNbJeyeKW8SBumZinw=;
+        fh=+DwyIlvRKfgshQIKfAhd7XUgRFVplHb2HdweTkdnwUM=;
+        b=lS84zjTvtsyTkWlUEpKx94SDdtxWV0kGsaEIfO6k5k2IombeAixNa72/HQf3mrqt/3
+         32bNKHCy/5Q2DsiyGFy5rcP7IaSRdEoUCia11EgSfHL/6OJJlVkphpORck9jHXL3WrMn
+         nx4zTyX9ETv5FBL9kpDTVsG/fr6cbR0I6i7YFPFAOxPYTfC6pNpOQ0uvRDivfV1iIqLZ
+         v6ccJ9fH1XQE51ckb2Nf9xiGybD3ZLRWmg3nU4DKqMY3ATob4UTj0kwqxr33RQNj7jBY
+         ftnhNVv7Fe+3n/f082+6kXzN5ZIiQdiTel9TyaJjnaZUp4zsvKDa8Ev9rUbJCVk7wHZR
+         3yGQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796792787; x=1797397587; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aQwnliTfv9qUkQlITGSSrTmXOzNbJeyeKW8SBumZinw=;
+        b=TwxJZXn6Rzx0/YblDMnvmXYVDmxD/i5BKp0VMZKyRnCUZoBv/+KEUYfEvi+8fTNe1V
+         JDIsyowzmE7d4BmYAXC7WR43icMUPic+Y2oLUqj5DHJM6UlckrNf6RJQSg2cAwY8Ycfd
+         B/lzY9/ZP7czCCNFgWM8T13s+J9CJKiSOB9ysN5D5cYDRkDSNa3quzmExYehum3JCig2
+         yZDnnw1FvXWoOuHAsqDhiQSzLRNzU8EDaZsve21Cbq1Wd4NJ1ZDAqIqNZ96XF4L8vPdp
+         BA9aninHoa0fYBriiMWsTv6h0JAwrnezRiGJYr+wddH5BKtBkZ3NLoFcD/Vk+oEeliCM
+         OYuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796792787; x=1797397587;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aQwnliTfv9qUkQlITGSSrTmXOzNbJeyeKW8SBumZinw=;
+        b=XjSZKM2QHdSJQNQCYtYajIUZUABASXkXDf1fFnC40pecOWHYalru4rdX3/3SiKTaNt
+         D6GNy67ROFUaAcv+CeEZuztza7M50KfnMLybRwATHpBJY4pcmDDBRpIU7CZrmrjVgLpt
+         CC+2XdcUtP0SFfu58AhXsdlaYwgccqwFatULE+IlCZZpyiFDye1AN9hx6ftvOH/7YiYo
+         J63GTUm/QrZXwHfcjPmppK7v5KSmldni2jTWz+2mamJmzICDRSmBP/vz9cYJsyEu7QlO
+         yaLm9XKAgSqP54duFQX/rWmRt4d4WI/fcMpymzr04v0zS0qt1jJOlq2adFfUf1EEZ2jV
+         6YVQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbrVl5ey3+TvYCrUCiPvkVX36fhm38GnkFLYWOBSKSUuNvFi30zbZQjg0CXq/QECeAWzfoXy6UxgKxx18=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnOM+TnBvkncF4HMmKfEzOyblz67TehWvLH39/j1n9FByorHYx
+	z5M2A//mgSWf93XCDrp6vFnz/G63L1i8/kh0TH8Hw6LYIgbsSQt+AWxpmswgse1Iie6HJyQB5Rc
+	t9FvKwSoPY/6BFodbUErdoxU3jeGdmLw=
+X-Gm-Gg: AZFdTZfNTyRXHbM4to/waKhUJqUYh4GImhVVbVj+EG03Y4acw89iT5ULjoUwlHin3uy
+	oCf4a7UgURkU9nfE1MN7+2uypnAcr8jMEpcc6c2O6PMoikSoYkGeeUY99u+dKBZFQoX5W1Tyo2j
+	Oof2KdFCWOttXbpD99CPhwOShW8u1skPBvoqBqIK8RIGpM2x1iYI/4TmYJP2RJUCJgPpyCE0oml
+	EWep5k5iZHz/Mju2cGIlaTu5uelx/fbnqy6m5EoknhN7b24a3TqG4JhVeMr2FwOSuEroEucGafy
+	ZnJnAxaBphoCt4S/IHNs3C6XlhJ76Et47vLrC3hdUh+ZFUZD40cQq9061N0513ta36uzs4QDfCz
+	YYA6lAtG/Q07M4KJPXmwYwN8G7YrC//viKQTHp5ziQyCgvLCx8iBTMK1Lzb4NsDtjIrHPtd4FZV
+	qK74mr1g0YD6bImms4w1vo12LOh+C1evmIdu+UPKG3pau2nUBH
+X-Received: by 2002:a17:903:38c4:b0:2ed:cab:e973 with SMTP id
+ d9443c01a7336-2f42c3ebac3mr16427455ad.13.1796792786845; Tue, 08 Dec 2026
+ 21:06:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,111 +104,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796792551; l=3421;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=Jxh3s5UrcZCuMms2bXREydkCJWIX0P18lfr0n0EDeGA=;
- b=1bNyKZk1O7HsJOWaGo3GaYC3CEaCGLYzFQzeU5XgLgGuGviramCo8cfu4pPURXsuAjlKFeDhy
- IxfrG+HjXWHAsFaV1vhSwlHtby65bALje7p0Ky3FfZRRRyt7PB95UPl
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+References: <20261208111315.58981-1-phucduc.bui@gmail.com> <20261208111315.58981-4-phucduc.bui@gmail.com>
+ <179673440060.6344.15255639697635349480.b4-review@b4>
+In-Reply-To: <179673440060.6344.15255639697635349480.b4-review@b4>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Wed, 9 Dec 2026 12:06:15 +0700
+X-Gm-Features: Aa3M54rMx6x3y1-9juRPO72XREggPLHzB0lostDk-ToeQZCzZPR6ixLk0dE3q78
+Message-ID: <CAABR9nFgx8_pAj=wfsuDh7ZuSUn8_6Kzw2wuZ+g3LfHJfCS0=A@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] ASoC: codecs: da7213: Use devm_pm_runtime_enable()
+To: Mark Brown <broonie@kernel.org>
+Cc: Oder Chiou <oder_chiou@realtek.com>, Shengjiu Wang <shengjiu.wang@nxp.com>, 
+	Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Support Opensource <support.opensource@diasemi.com>, Linus Walleij <linusw@kernel.org>, 
+	Cezary Rojewski <cezary.rojewski@intel.com>, Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+	u.kleine-koenig@baylibre.com, Arnd Bergmann <arnd@arndb.de>, 
+	Charles Keepax <ckeepax@opensource.cirrus.com>, 
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, amade@asmblr.net, 
+	Hemanth Selam <hemanth.selam@gmail.com>, Chancel Liu <chancel.liu@nxp.com>, 
+	Kees Cook <kees+treewide@kernel.org>, 
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, Myeonghun Pak <mhun512@gmail.com>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Wentao Liang <vulab@iscas.ac.cn>, Tristan Madani <tristan@talencesecurity.com>, 
+	patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Bin Luo <luob87709@gmail.com>
+Hi Mark,
 
-cros_typec_altmode_work() holds &data->lock across typec_altmode_vdm(),
-which invokes the partner altmode driver's .vdm() callback (e.g.
-dp_altmode_vdm()) and acquires &dp->lock. Meanwhile, dp_altmode_work()
-holds &dp->lock when sending a VDM via dp_altmode_configure_vdm() ->
-typec_altmode_vdm() -> cros_typec_altmode_vdm(), which acquires
-&adata->lock.
+Thank you for your review.
 
-This creates an ABBA lock inversion between &adata->lock and &dp->lock,
-caught by lockdep in QEMU KVM KUnit testing with typec_displayport bound:
+> > -     ret = devm_add_action_or_reset(&i2c->dev, da7213_power_off, da7213);
+> > +     pm_runtime_set_active(&i2c->dev);
+>
+> It looks like this has issues with leaving regulators enabled like the
+> wm8962 did.
+>
 
-  WARNING: possible circular locking dependency detected
-  kworker/3:2/60 is trying to acquire lock:
-  ffff88800a577cf8 (&adata->lock){+.+.}-{4:4}, at: cros_typec_altmode_vdm+0x2cb/0x650
-  but task is already holding lock:
-  ffff88800a5774b8 (&dp->lock){+.+.}-{4:4}, at: dp_altmode_work+0x96/0x7e0
-  -> #1 (&dp->lock):
-         dp_altmode_vdm+0x64/0x5b0
-         cros_typec_altmode_work+0xd4/0x270
-  -> #0 (&adata->lock):
-         cros_typec_altmode_vdm+0x2cb/0x650
-         dp_altmode_configure_vdm+0x144/0x1f0
-         dp_altmode_work+0x60e/0x7e0
+Unlike wm8962, there's no IRQ path here, so checking the return value
+of pm_runtime_set_active() and disabling the supplies on failure looks
+sufficient to avoid leaking the regulators.
 
-Snapshot header, vdo_size, and up to VDO_MAX_OBJECTS VDO words (when
-vdo_data is non-NULL and vdo_size > 1) into a local stack array under
-&data->lock, clear the fields, and unlock &data->lock before calling
-typec_altmode_vdm().
+Does that sound reasonable to you for v3?
 
-Fixes: dbb3fc0ffa95 ("platform/chrome: cros_ec_typec: Displayport support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
-Changes in v2:
-- Drop patches 2/3 and 3/3 as partner altmode work teardown is already
-  addressed by an existing in-review patch.
-- Copy VDO payload into a local u32 vdo_data[VDO_MAX_OBJECTS] array
-  (clamped to ARRAY_SIZE(vdo_data)) instead of a single u32, as suggested
-  by Andrei Kuchynski.
-- Drop the unrelated Fixes tag for commit 3b00be26b16a and keep only
-  the Fixes tag for commit dbb3fc0ffa95.
-
- drivers/platform/chrome/cros_typec_altmode.c | 27 +++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/platform/chrome/cros_typec_altmode.c b/drivers/platform/chrome/cros_typec_altmode.c
-index 0d06fb2a7d0b..f94340b643f8 100644
---- a/drivers/platform/chrome/cros_typec_altmode.c
-+++ b/drivers/platform/chrome/cros_typec_altmode.c
-@@ -41,18 +41,33 @@ static void cros_typec_altmode_work(struct work_struct *work)
- {
- 	struct cros_typec_altmode_data *data =
- 		container_of(work, struct cros_typec_altmode_data, work);
-+	u32 header;
-+	u32 vdo_data[VDO_MAX_OBJECTS] = { 0 };
-+	u8 vdo_size;
-+	bool has_vdo;
- 
- 	mutex_lock(&data->lock);
--
--	if (typec_altmode_vdm(data->alt, data->header, data->vdo_data,
--			      data->vdo_size))
--		dev_err(&data->alt->dev, "VDM 0x%x failed\n", data->header);
--
-+	header = data->header;
-+	vdo_size = data->vdo_size;
-+	has_vdo = data->vdo_data && vdo_size > 1;
-+	if (has_vdo) {
-+		size_t nr_vdos = min_t(size_t, vdo_size - 1,
-+				       ARRAY_SIZE(vdo_data));
-+
-+		memcpy(vdo_data, data->vdo_data, nr_vdos * sizeof(u32));
-+		vdo_size = nr_vdos + 1;
-+	}
- 	data->header = 0;
- 	data->vdo_data = NULL;
- 	data->vdo_size = 0;
--
- 	mutex_unlock(&data->lock);
-+
-+	if (!header)
-+		return;
-+
-+	if (typec_altmode_vdm(data->alt, header, has_vdo ? vdo_data : NULL,
-+			      vdo_size))
-+		dev_err(&data->alt->dev, "VDM 0x%x failed\n", header);
- }
- 
- static int cros_typec_altmode_enter(struct typec_altmode *alt, u32 *vdo)
--- 
-2.43.0
-
-
-
+Best regards,
+Phuc
