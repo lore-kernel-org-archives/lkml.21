@@ -1,57 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784334;
-	b=0HBe8mLAgPSZVys1lz5WjTNVeVpvZdSKnsTu8qVB2MuN5Afe6bFBmvmPsEnKlaDKx833
-	 t1EqPbA9pg4MMF8hUveawpHSDtFYIqMkH47BolJJZyhfcTV2JPDR/tRcUQ6vizl0+Gfn/
-	 me/SvKxvZJvaXYGa62dVlupQ6HU4MB5PEzfXpTbuIclggVDyLsHStQwN4RXzxwxOwc8Xo
-	 y4QYvkW4UohD1Cuhb8h06co9uDvLFTe61PI8eFwU02aohH0IXjrIqQT4KqGAXpWraHnPJ
-	 qS4CV20wvjVqumekSbHcZk2k9P6Oh3nN/u7+40SP+d2Dfymoby8Imm2bIEqZwPiu34w==
+	t=1796784346;
+	b=1gs96Il89oZc/d1tVW3Poe0cpW6kH/GAT1oX42RVQ3MoHJaBAMPev49rlcXq9YloExGk
+	 ra1Zhhmic2fKJ1Pz9Iqn9dZhLBF/8DNPljYRR3NEqdRHBc49x+ndRMNRPP2X27ulrV8BS
+	 1gjIErjUYcOndvPRwtgtAEbFr9lThMMQZ/um1rtcUjoLVXcPhoE/n2BfT9bAMQY5SzHhW
+	 Oxu9q271O9q1Dw2RmDY281SF8SnImkaAKk2EgJhMylwzyeWXMHQFBe0G3XIX4uWDpctC2
+	 MK68KPNd+ReM6fILLlxrtaVmDvQId1B71Cadctqkw7oELj/bI3G5DJNyGRlqa3DC3qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784334;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
-	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784346;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dNMse0QYf59lhzyqw8YaCV8HEI9E9PkMDA8WPlmnh1k=;
-	b=YJPc9/GCy+EIHCCgPqEB+MuzEKtSH6JqyfCTtj+Twq0TGTotxg5zNDU/1yQKk8+1xwqg
-	 IzkxAE2w1MtDsPXnnr5o5W5Kyu3uptaIshg0Xzt2xzbqJc5vATObMSOQ8Zmnov/oKfKhg
-	 HVWDmVs90LylxPFjlnvwBb23ie0ICJcuVxkGLUlmr1HU41sh1atTuhjONix+Wrm4vIxyl
-	 zZ+B1fq6iaKKhQ7Sq46uw6riYYFL1nxvATfP7+k+cY3BcvT/b78iRAuclSMFGPocGoHaK
-	 4Km5tHUGR2xZmTszzitrjD+TWQtNOJDccFWiZaO+8oxwslEHTfQKXwfaakJRVgnejYw==
+	bh=god1iebsjSWzKgtDc2jRDHVF7wq3KuPuNt53M85wF8k=;
+	b=mNtfQ34PUmMgybJKqbuO0jN39w99fozgkKS4bez1xPIygGPzsrUh1Cw9eUJPUSDzk808
+	 0RSMsTAQkKP+cPPq/YYHobQvLpwtztRUQU15Y8z+IeS0uaqquZgNI4ww1aeN3GQHg6i69
+	 EpUOhNyw4xClV/60CMOlN2UEu1F1QqQNxPUkpTCFCNuT+rcsqVC7RubJLH4Qdh/JZ9ZUb
+	 LyDMHrYicKp0j+PK7vMwtau52Mtnbh8094pq+RyKsDjEwkE0MYCVmi0YnvxVWRyJvegcc
+	 aiFzfE+aajBApEXEpf0+bNtmhgJOl6/3GhYKbS4gmW/ybu6/CsH5rV5fE+IAN+6xjbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=open-hieco.net;
-	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.195
-Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MwO2T/j+";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F86606A31D;
-	Wed,  9 Dec 2026 02:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F86606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.227919-0.0997549-0.672326;FP=17196164071744933099|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kJZj4ss_1796784319;
-Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJZj4ss_1796784319 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 09 Dec 2026 10:45:20 +0800
-Subject: Re: [PATCH v4 02/31] x86: Make the CPU state helpers used by resume
- and kexec __always_inline
-To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
- live-patching@vger.kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
- peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
- kernel-team@meta.com, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
- x86@kernel.org, Juergen Gross <jgross@suse.com>
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-3-song@kernel.org>
-From: Li kunyu <likunyu@open-hieco.net>
-Message-ID: <93e27d3b-3056-ad7f-0ef5-8414719e4f18@open-hieco.net>
-Date: Wed, 9 Dec 2026 10:45:26 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
- Thunderbird/78.14.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F245606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:45:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F245606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MwO2T/j+
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f037bc348dso3841435ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:45:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796784346; x=1797389146; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=god1iebsjSWzKgtDc2jRDHVF7wq3KuPuNt53M85wF8k=;
+        b=MwO2T/j+PIlf//uGDyqYdfWFajFx3Akbv/aOFZ6hG1GlqVi/Opw3ROnddq/UP9/7Ny
+         S2dyA8UTzLXZE4g0RPr71GExL96hWGwKQSrn+qtwmOEZX4Agg4zw1LzYrQX5DaKr7960
+         astVLJ4rMkDwX6moNJ1EosM9S3AQjpYuilH0e5WWIKZoDMAdAb2U93eBv1M94CXby4hL
+         zxYYmNJvbBGuLELe1nYpqXFc7wBPGfqxDugek3UqCP5MeLAWE46QumeEPD/83hma2YKx
+         RWyp/ufjj0DFa8LPjXman60tjYVrGcx1icyn2mAwS4xbzkdBG8HO2R6lnl+mOk5AtVD+
+         QYiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796784346; x=1797389146;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=god1iebsjSWzKgtDc2jRDHVF7wq3KuPuNt53M85wF8k=;
+        b=orhR0Nv8vsfEGqv5cZ2aVjvQ/rhMmQmd++DkzOcluWi4jnxSz9K7uj3tErsCQ7l/dD
+         Oig8uvsC6yoIPkNic+vtAypYe2SPDLUmcy3fXkP69Nhzyb54/RC3FADIFcXwcUGJhkUE
+         +E2hvou6U+Lr+8pLgcEIjPMnRb/Ln9K6qK/m0pW59csfei/tF8y2Q5sGr9eHKcKZ8M47
+         r9dWFbXs4SBWKHxSq09GRFoFbMeYYIOPkfvTN35OuAtaHs7QATJqhvvw1PsnBht88Bt1
+         gzI6tlNh/TLAeCZe5wmQwdywHD1gsQFcEyMuKjxSplHc0Vd2ASoV1RK0gnsVUyzavh24
+         +ltw==
+X-Forwarded-Encrypted: i=1; AL+hErHVL10SzL+poTHQ2sWKDyBdQlQ3sHrlZIyoi5p+Ucw0tDj0fNsGyurHQH4bKLYyFpSrYHHDXO4zDs0rniU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETsW3ZQ1rMSacycOo2tCjw/duoyZhc+Dn+p4VeApONt4aHYWRO
+	I7WNisZPRYt6M9GpFyW+aV6s1XXc0oOUFtLKoB7M2dcdznooMxA/Eq6j
+X-Gm-Gg: AZFdTZe79aIITrJswzwebUUdSQrE8eWUdwugfH6MsJQGCoWuMGTAVY4TsovHYb6O9r2
+	BJPY8lk6alMgEUapDqLFPtWy1C41zWIk9YIQQ84M9MgPT7pP9gJLLmSk5eflps+4j6D71xAfJlI
+	PLPGR0jYcblTRc+uRRpxLZO9sY/vvFvSzSk407h8YsAgTehPob3vIE4maVdhoArdCrVamroqS8H
+	GLux+mH9055fMnI05jayvJ2LvxfRRvEtJwW5kjyxSr/v3i+3QIylzS+wIBn1xh4RxzS6TDQjrzm
+	TpTTIswCyxvzAfc/yD3W3qMGLTXS/w5K5WJmfEppJ0nFLNadbyd/vy4Nw6MSlmTyVgeNGhXNk/n
+	B63rO+lpIif+nNW9nOiLkI03jP0UnVTraylSUUUFnN4VuTKQNmjLvNUnTlDq1GYrT87FObUgwGJ
+	ZRZv4IVTEEU9LS2LMV+ViUU9MVV0Rn8Ce6AUl4spWlAxcgoYOwIKq2jxoWLLzF6T6cnDAvuN2QG
+	0LT6Bls5ONRQ3aXJw0tDUUL5aNoMeq1KQL4Xu32v10T3ACzaeLYwarbcp4dnypl7KwRgYBhm+OD
+	NDe+5kbrbLxI2Jm95qDQMBd6HD8IJBDhmIhV5JBk1PBvYOAHffy23H4gwsg=
+X-Received: by 2002:a17:903:4b07:b0:2ef:f37c:723 with SMTP id d9443c01a7336-2f42c42f4ffmr12176625ad.9.1796784345638;
+        Tue, 08 Dec 2026 18:45:45 -0800 (PST)
+Received: from drobotics-thinkpad-t14p-gen-1.. ([183.243.208.134])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c5c64sm5508345ad.29.2026.12.08.18.45.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 18:45:45 -0800 (PST)
+From: Baineng Shou <shoubaineng@gmail.com>
+To: vkoul@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: Eugeniy.Paltsev@synopsys.com,
+	Frank.Li@kernel.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baineng Shou <shoubaineng@gmail.com>
+Subject: [PATCH v2 0/2] dmaengine: dw-axi-dmac: configure memcpy outstanding requests via DT
+Date: Wed,  9 Dec 2026 10:45:33 +0800
+Message-Id: <20261209024535.1817372-1-shoubaineng@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,244 +101,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261208212023.2149318-3-song@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+This series lets the memory-to-memory path of the DW AXI DMAC use a
+configurable outstanding-request limit instead of the reset default of
+one, which measurably improves memcpy throughput:
 
+  X5 DSP DMA (405 MHz, 128-bit), 4,096,000-byte copies on channel 1:
+    outstanding=1: 1175.693 MB/s
+    outstanding=8: 2960.436 MB/s (+151.8%)
 
-On 2026/12/9 5:19, Song Liu wrote:
-> __restore_processor_state() is notrace because it starts running before
-> %gs and the IDT are restored, when the function tracer cannot run yet.
-> Before it restores MSR_GS_BASE, it calls wrmsrq(), __write_cr4(),
-> write_cr3(), write_cr0(), load_idt() and loadsegment(), and after that
-> it calls load_gs_index(). With CONFIG_PARAVIRT_XXL, wrmsrq() calls
-> paravirt_write_msr(). machine_kexec() calls virt_to_phys() after
-> load_segments() has reset %gs, and on 32-bit it calls
-> native_idt_invalidate() and native_gdt_invalidate() after that. All of
-> these are, or expand to, plain inline functions. If the compiler emits
-> one of them out of line, that copy is untraced only because inline
-> implies notrace.
-> 
-> Make them __always_inline, together with the other paravirt MSR
-> accessors, so that they are always inlined into their callers, like
-> the read_cr2() and write_cr2() helpers next to them.
+Changes in v2:
+- Split the binding into its own patch.
+- Extend the binding commit message with the integration rationale
+  below.
 
-I gained some very important knowledge.
+On Frank's question about fixing the value per compatible string: the
+generic "snps,axi-dma-1.01a" compatible is shared by several SoCs whose
+integrations differ (the DMAX_MSTIF(i)_OSR_LMT delivery option, plus the
+interconnect and DRAM controller behind the manager ports), so the safe
+and optimal limit varies between instances of the same compatible and
+cannot be pinned to a compatible string. This matches the existing
+snps,axi-max-burst-len property, which is the same class of integration
+parameter already described by this document.
 
-Reviewed-by: Li kunyu <likunyu@open-hieco.net>
+Baineng Shou (2):
+  dt-bindings: dma: snps,dw-axi-dmac: add
+    snps,axi-max-outstanding-requests
+  dmaengine: dw-axi-dmac: configure memcpy outstanding requests via DT
 
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Ingo Molnar <mingo@redhat.com>
-> Cc: Borislav Petkov <bp@alien8.de>
-> Cc: Dave Hansen <dave.hansen@linux.intel.com>
-> Cc: "H. Peter Anvin" <hpa@zytor.com>
-> Cc: x86@kernel.org
-> Cc: Juergen Gross <jgross@suse.com>
-> Assisted-by: Claude:claude-opus-5
-> Signed-off-by: Song Liu <song@kernel.org>
-> ---
->  arch/x86/include/asm/desc.h          |  4 ++--
->  arch/x86/include/asm/gsseg.h         |  2 +-
->  arch/x86/include/asm/io.h            |  2 +-
->  arch/x86/include/asm/msr.h           |  2 +-
->  arch/x86/include/asm/paravirt.h      | 20 ++++++++++----------
->  arch/x86/include/asm/segment.h       |  4 ++--
->  arch/x86/include/asm/special_insns.h |  6 +++---
->  7 files changed, 20 insertions(+), 20 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/desc.h b/arch/x86/include/asm/desc.h
-> index f2510475b0d3..8613eb53e681 100644
-> --- a/arch/x86/include/asm/desc.h
-> +++ b/arch/x86/include/asm/desc.h
-> @@ -226,7 +226,7 @@ static inline void store_idt(struct desc_ptr *dtr)
->  	asm volatile("sidt %0":"=m" (*dtr));
->  }
->  
-> -static inline void native_gdt_invalidate(void)
-> +static __always_inline void native_gdt_invalidate(void)
->  {
->  	const struct desc_ptr invalid_gdt = {
->  		.address = 0,
-> @@ -236,7 +236,7 @@ static inline void native_gdt_invalidate(void)
->  	native_load_gdt(&invalid_gdt);
->  }
->  
-> -static inline void native_idt_invalidate(void)
-> +static __always_inline void native_idt_invalidate(void)
->  {
->  	const struct desc_ptr invalid_idt = {
->  		.address = 0,
-> diff --git a/arch/x86/include/asm/gsseg.h b/arch/x86/include/asm/gsseg.h
-> index bf645b7759da..22032a56a4b6 100644
-> --- a/arch/x86/include/asm/gsseg.h
-> +++ b/arch/x86/include/asm/gsseg.h
-> @@ -52,7 +52,7 @@ static inline void __init lkgs_init(void)
->  
->  #ifndef CONFIG_PARAVIRT_XXL
->  
-> -static inline void load_gs_index(unsigned int selector)
-> +static __always_inline void load_gs_index(unsigned int selector)
->  {
->  #ifdef CONFIG_X86_64
->  	native_load_gs_index(selector);
-> diff --git a/arch/x86/include/asm/io.h b/arch/x86/include/asm/io.h
-> index 7f4847b2b904..8fe9e7a665c2 100644
-> --- a/arch/x86/include/asm/io.h
-> +++ b/arch/x86/include/asm/io.h
-> @@ -126,7 +126,7 @@ extern int valid_mmap_phys_addr_range(unsigned long pfn, size_t size);
->   *	this function
->   */
->  
-> -static inline phys_addr_t virt_to_phys(volatile void *address)
-> +static __always_inline phys_addr_t virt_to_phys(volatile void *address)
->  {
->  	return __pa(address);
->  }
-> diff --git a/arch/x86/include/asm/msr.h b/arch/x86/include/asm/msr.h
-> index ce4dfde39014..cda2dd25c563 100644
-> --- a/arch/x86/include/asm/msr.h
-> +++ b/arch/x86/include/asm/msr.h
-> @@ -194,7 +194,7 @@ static inline void wrmsr(u32 msr, u32 low, u32 high)
->  #define rdmsrq(msr, val)			\
->  	((val) = native_read_msr((msr)))
->  
-> -static inline void wrmsrq(u32 msr, u64 val)
-> +static __always_inline void wrmsrq(u32 msr, u64 val)
->  {
->  	native_write_msr(msr, val);
->  }
-> diff --git a/arch/x86/include/asm/paravirt.h b/arch/x86/include/asm/paravirt.h
-> index 0591aa38fd85..dc635b65c24d 100644
-> --- a/arch/x86/include/asm/paravirt.h
-> +++ b/arch/x86/include/asm/paravirt.h
-> @@ -98,7 +98,7 @@ static inline unsigned long read_cr0(void)
->  	return PVOP_CALL0(unsigned long, pv_ops, cpu.read_cr0);
->  }
->  
-> -static inline void write_cr0(unsigned long x)
-> +static __always_inline void write_cr0(unsigned long x)
->  {
->  	PVOP_VCALL1(pv_ops, cpu.write_cr0, x);
->  }
-> @@ -120,32 +120,32 @@ static inline unsigned long __read_cr3(void)
->  			      "mov %%cr3, %%rax", ALT_NOT_XEN);
->  }
->  
-> -static inline void write_cr3(unsigned long x)
-> +static __always_inline void write_cr3(unsigned long x)
->  {
->  	PVOP_ALT_VCALL1(pv_ops, mmu.write_cr3, x, "mov %%rdi, %%cr3", ALT_NOT_XEN);
->  }
->  
-> -static inline void __write_cr4(unsigned long x)
-> +static __always_inline void __write_cr4(unsigned long x)
->  {
->  	PVOP_VCALL1(pv_ops, cpu.write_cr4, x);
->  }
->  
-> -static inline u64 paravirt_read_msr(u32 msr)
-> +static __always_inline u64 paravirt_read_msr(u32 msr)
->  {
->  	return PVOP_CALL1(u64, pv_ops, cpu.read_msr, msr);
->  }
->  
-> -static inline void paravirt_write_msr(u32 msr, u64 val)
-> +static __always_inline void paravirt_write_msr(u32 msr, u64 val)
->  {
->  	PVOP_VCALL2(pv_ops, cpu.write_msr, msr, val);
->  }
->  
-> -static inline int paravirt_read_msr_safe(u32 msr, u64 *val)
-> +static __always_inline int paravirt_read_msr_safe(u32 msr, u64 *val)
->  {
->  	return PVOP_CALL2(int, pv_ops, cpu.read_msr_safe, msr, val);
->  }
->  
-> -static inline int paravirt_write_msr_safe(u32 msr, u64 val)
-> +static __always_inline int paravirt_write_msr_safe(u32 msr, u64 val)
->  {
->  	return PVOP_CALL2(int, pv_ops, cpu.write_msr_safe, msr, val);
->  }
-> @@ -167,7 +167,7 @@ do {						\
->  	val = paravirt_read_msr(msr);		\
->  } while (0)
->  
-> -static inline void wrmsrq(u32 msr, u64 val)
-> +static __always_inline void wrmsrq(u32 msr, u64 val)
->  {
->  	paravirt_write_msr(msr, val);
->  }
-> @@ -215,7 +215,7 @@ static inline void load_gdt(const struct desc_ptr *dtr)
->  {
->  	PVOP_VCALL1(pv_ops, cpu.load_gdt, dtr);
->  }
-> -static inline void load_idt(const struct desc_ptr *dtr)
-> +static __always_inline void load_idt(const struct desc_ptr *dtr)
->  {
->  	PVOP_VCALL1(pv_ops, cpu.load_idt, dtr);
->  }
-> @@ -234,7 +234,7 @@ static inline void load_TLS(struct thread_struct *t, unsigned cpu)
->  	PVOP_VCALL2(pv_ops, cpu.load_tls, t, cpu);
->  }
->  
-> -static inline void load_gs_index(unsigned int gs)
-> +static __always_inline void load_gs_index(unsigned int gs)
->  {
->  	PVOP_VCALL1(pv_ops, cpu.load_gs_index, gs);
->  }
-> diff --git a/arch/x86/include/asm/segment.h b/arch/x86/include/asm/segment.h
-> index dbd90fede5e7..00d218e7670c 100644
-> --- a/arch/x86/include/asm/segment.h
-> +++ b/arch/x86/include/asm/segment.h
-> @@ -303,7 +303,7 @@ extern const char xen_early_idt_handler_array[NUM_EXCEPTION_VECTORS][XEN_EARLY_I
->   * FS and GS.
->   */
->  #define LOAD_SEGMENT(seg)						\
-> -static inline void __loadsegment_##seg(u16 value)			\
-> +static __always_inline void __loadsegment_##seg(u16 value)		\
->  {									\
->  	asm volatile("1:	movl %k0,%%" #seg "\n"			\
->  		     _ASM_EXTABLE_TYPE_REG(1b, 1b, EX_TYPE_ZERO_REG, %k0)\
-> @@ -325,7 +325,7 @@ LOAD_SEGMENT(gs)
->  
->  #else
->  
-> -static inline void __loadsegment_fs(u16 value)
-> +static __always_inline void __loadsegment_fs(u16 value)
->  {
->  	asm volatile("1:	movw %0, %%fs\n"
->  		     "2:\n"
-> diff --git a/arch/x86/include/asm/special_insns.h b/arch/x86/include/asm/special_insns.h
-> index 6d341707dc14..3c8d9d25bcf7 100644
-> --- a/arch/x86/include/asm/special_insns.h
-> +++ b/arch/x86/include/asm/special_insns.h
-> @@ -134,7 +134,7 @@ static inline unsigned long read_cr0(void)
->  	return native_read_cr0();
->  }
->  
-> -static inline void write_cr0(unsigned long x)
-> +static __always_inline void write_cr0(unsigned long x)
->  {
->  	native_write_cr0(x);
->  }
-> @@ -158,12 +158,12 @@ static inline unsigned long __read_cr3(void)
->  	return __native_read_cr3();
->  }
->  
-> -static inline void write_cr3(unsigned long x)
-> +static __always_inline void write_cr3(unsigned long x)
->  {
->  	native_write_cr3(x);
->  }
->  
-> -static inline void __write_cr4(unsigned long x)
-> +static __always_inline void __write_cr4(unsigned long x)
->  {
->  	native_write_cr4(x);
->  }
-> 
+ .../bindings/dma/snps,dw-axi-dmac.yaml           | 11 +++++++++++
+ drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c   | 16 ++++++++++++++++
+ drivers/dma/dw-axi-dmac/dw-axi-dmac.h            |  5 +++++
+ 3 files changed, 32 insertions(+)
 
 -- 
-thanks,
-kunyu
+2.34.1
+
