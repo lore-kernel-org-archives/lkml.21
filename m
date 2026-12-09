@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784805;
-	b=ASfhr7R3MLfN3nA+dF3tkt+1BcNu79IlXZsjLcAPHRQW6sADXLE6JEN9QxvutUmPT+vA
-	 M4672nvbwIBD8Rw/gvxP41zu1vA7V52O8VzuJjBib+MWm8Y30Ih8nu+nEyO0fHPqHMTqK
-	 GeiZaTqoeOTMnkjeyFhvRB8UoQnvqABN5VuUcmtbEB8xF+uUFhkgLtUcQAUwhwiK+sZXa
-	 CiGFn4Jybwv2yOM1KqKUDLFixdAPuREMebnKu0bujvKdk5CBhU6V1Gs6Bq/nj5N+L8rgY
-	 duQx5H8R+I1K5lOvNtfadEontl575kxse5G2wWytzG3+Tm7+AxfZ7McpzUTLNRVvKuA==
+	t=1796784809;
+	b=iIJ0O65eCZffEYWd8qQTKsQ66UJ//gK+fEbDvjShBstD8+fksv6L+JZR5pcmh1gYLVQw
+	 ejswY3yoey70vOKMLDLMsqK30xo/CMD7nu+pIrfDlhWrDMj/1rOpMLJvaKXHA8ghE2HmS
+	 r+l7RLQXgISWEHb+QpQiWzO2zRQ5hrrF+c5jqsLw/lbmBgJTOudW1aRiIyL5cgxb+akiC
+	 7WVbFaMNvnMzl3GzJBv/oONWEec3Pd3UQ9Lky/ZG6lkIyMQg64La4o466tKSfUSOHJSzX
+	 DbgNKT/+a7Lsei2tKhG1SsFrn5KdDjx6kok29iHamudyRgfPWgbH2QJtticyEudHIlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784805;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=UDjBvirW/sHQoNMBEMowT/5wMTJGaH1cCkWcABU/hKI=;
-	b=yZDPz76H0Mtbwp0J0efzzw9w08f3tLcuX/Ypl4mL+qUCF7cOwcXcchN5/Lp/pshOA3G4
-	 RnGjaY0GxKgrs5sO5tzQ4rgMR8tIpt4sMdtHo4093g6YcsIXLi7FNTNpY6UFDTgTXWS7o
-	 E6eiJelp6Cu16/cgWNyZhklkkPvB9XGmlcbPcuZvNsY7jmxm2/t28vY7lfUdVPmJpNyx5
-	 Kq0lnZVpK5JsoxaRESxIK5D4W35XPNo68++UdyWufAvyYoqqE+0/zzXpNdE7VUOqC4OSI
-	 LURzYR+FaqVfd8qPqSrE59hrPbFA7bIll0kRIJGMT481QQgyoYA+ZvzmVXTWdZhK1xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784809;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3NWM6FtzL/8Dv29tpyXtX/626st0rDeoKT/jpfHlLiQ=;
+	b=giRcu1tsHwEeJDiKoZnxCAF0CtMM4u/zwuZG5oxChu/JiEoUUfEc0+p9Y2DwIjfXK3hP
+	 F9+d3KA/eazaru6mgKxnt81KacJmDCQzz2Q/djSfX/K1pIRZyDBBvs4lSxyMR2NRvhi/v
+	 3rfpnaBDdezHyDP/tWzwsLgkDuSG4CSOzFE8ddQtxXFb7Qlfqoc8YYOh947fn4N+MToXI
+	 F5lnjHlEqQB6KLDXtD/G4qo6n1QSXPsTrO0xkwu0P5NGk+OSrOEElrsAbtNv4pX3sYu1z
+	 mqEhK/lVAcWY1sS5ostA5Kt4q/aBw7NHCbBgD13xNE/oKSNhMXlqm5EtDo+sUa6rOvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=QboPpMQv;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4F8606A31D;
-	Wed,  9 Dec 2026 02:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF4F8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=QboPpMQv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796784730;
-	bh=UDjBvirW/sHQoNMBEMowT/5wMTJGaH1cCkWcABU/hKI=;
-	h=Mime-Version:Date:Message-Id:Subject:From:To;
-	b=QboPpMQvgG/xOk7bSw3dECuIVSXrfLQHnb4aUHpT7KWb21PvHZrkTaISf2hfW4+So
-	 RzYWeBFSKK+lhVH6zDC6Vb5zgEN+KSOqiffzXfevK6Yrb0U97qK42fnSIPoUF2y6mL
-	 NLZmwDHJURG6DL91n/dKxFnpx2ToJbdYWE6dC50c=
-X-QQ-mid: zesmtpgz9t1796784728t94cc52ed
-X-QQ-Originating-IP: rjLGfma4UEwrlmn+f8ZvHtlE1X2iUr7RdtQoz48J77M=
-Received: from = ( [183.48.245.196])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 09 Dec 2026 10:52:06 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10002822700425507066
-EX-QQ-RecipientCnt: 19
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 57D66606A320;
+	Wed,  9 Dec 2026 02:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57D66606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=3NWM6FtzL/
+	8Dv29tpyXtX/626st0rDeoKT/jpfHlLiQ=; b=uhS6nkhy37bkq6Wr21Q1n1jQBZ
+	wLiiLVzELyJHFPcAyLAhGXQyTZqs/kOjMsll00IqiMH0Fm7PjetksC9NoUpfn81X
+	Yp3VM5O69hjFFLEyVzGA6xWVhX359xbXZnZvLNIgmj2R4lHBVP72J6iytqF5IX+C
+	Iz4qKGwL5MkuQXsKw=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmSpBowhhrIPIQAA--.11799S5;
+	Wed, 09 Dec 2026 10:53:14 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: linux-scsi@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Ching Huang <ching2048@areca.com.tw>
+Subject: [PATCH] scsi: arcmsr: Reject empty scatterlists before mapping messages
+Date: Wed,  9 Dec 2026 10:52:22 +0800
+Message-Id: <20261209025223.3453-4-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,92 +59,69 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Wed, 09 Dec 2026 02:52:05 +0000
-Message-Id: <DNFV0ZNRGNSQ.10IINVDW3KUW@linux.spacemit.com>
-Cc: "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Thomas Gleixner"
- <tglx@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
- <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Yixun Lan"
- <dlan@kernel.org>, "Philipp Zabel" <p.zabel@pengutronix.de>, "Paul
- Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, "Albert
- Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>,
- <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-riscv@lists.infradead.org>, <spacemit@lists.linux.dev>, "Iker
- Pedrosa" <ikerpedrosam@gmail.com>, "Anand Moon" <linux.amoon@gmail.com>
-Subject: Re: [PATCH v5 1/5] dt-bindings: timer: Add SpacemiT K1 timer
-From: "Troy Mitchell" <troy.mitchell@linux.spacemit.com>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, "Troy Mitchell"
- <troy.mitchell@linux.spacemit.com>
-X-Mailer: aerc 0.21.0-reader-ipc6
-References: <20261204-spacemit-soc-timer-v5-0-c863b6ffc645@linux.spacemit.com> <20261204-spacemit-soc-timer-v5-1-c863b6ffc645@linux.spacemit.com> <20261207-excellent-lovely-rook-dad16c@quoll>
-In-Reply-To: <20261207-excellent-lovely-rook-dad16c@quoll>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MEYPBih2KuP9yx/E48b44ONKaMtSqN6Kym7ADHGGWHLgJlAcG0Xijxag
-	x/odg8zOh5a+yqYw1aNV0GZ8iVLf56gkjkhpkqmgkEZieGT3K1vJ9aspVNWGMDunVEjHbfd
-	bXS0C6N79JkLHU9mCRIctWSLuReyRalawhDMX8A8E58ZcZLdrqkU5iMq5QoMFmSKXWp+IoX
-	AZkSSAfGy+NYYiZhxe30hpU35qX0Msh9ZSZNG2SYA6EH7h5YnRk+H+EN8vSB8y16dpNUQxi
-	zsshd1hewzLmbE6SwQ7mdM+seH3dKJtqwALebKlbMJtzhv8UNP5qzTDX70f/K6uTFlCHIL/
-	HgEGOXEMuqOlj2c8dzBEOrp7a9wmF1KvskzXvH8bP6OVBOc7goo5oS2Xow/UdLmhZzMufuc
-	q+AlElmAt5CkWIxJ/qqjT0w1NuwUnH9kBCCc5diCoLimkk+YGYJ6zDso1D7ENdudYIO2XLE
-	c9vdacJ78ZKfYgs7EZJK2jD9IdBzpUrMm03NBrkfTxe8fkUDKp3vcVasU337ddOy8V+Cbfl
-	JNyGoXuoU0ONajDASB+Cl2SYxwPf2qvVc6EO4kmHI906WtVH56xGQkA0P2W5LOtY0uA+xl+
-	8uUfwa4cE5XfDgOd4DXZXw0Lwp1rJm7R5/6Epz8BMt6lT1BtvMmS4O+qbCETz1K4z4XUeev
-	MQ3MHgerdtKJe5iBrVrel4mivjZ6CIeeFsmddImgh8qSGlwkqmUrlf8c+0N6cwFCId4jsTC
-	1PfsALUCqcpDp1KvxeFKoZESP8Lfh5aNe9G49G3UWujRsNhFjVgLxr7FJcBAGC4O+liGmLe
-	k10ntcqsyoeucILAZZbJnNC0LYKVKb8RBiCq0H9YMcTKJa00Zg5Z+4YyKKbNhKugCH9Fml1
-	EwdE+wjotTI24n9ECdP0D2CkBPHsZfl05Nmuz9aZ2CJIUTevtmKJiN0flFUorikm7/QjaOw
-	xbOVld1DexG1OhgJ7fvatEezcvo/LlOH3kA4cY1o/oa9tcilfzs0c8SFkP5J2UCsDxslx57
-	xvTVyxPcj3ctfnVcLYNjUdpQ6zIn25a0q4Uz3Q59n7SWSADEdtEFD6z2piO1eJOTjoi9waS
-	1uGoY9cKpyM
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmSpBowhhrIPIQAA--.11799S5
+X-Coremail-Antispam: 1UD129KBjvJXoW7CryxJr13Cr1rXF1rJF13Arb_yoW8Aw47pF
+	ZIga42yFWqqFWjkr4q9ryxtFy5uasagry7ua4jyw1ruryfXFZ3CryYgF4jqFy5JrZ7A34f
+	tF4DtFy7Ga4UtwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4A2jsIE
+	c7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62
+	kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2
+	z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I
+	0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I
+	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
+	WUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8I
+	cVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
+	AFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZE
+	Xa7IU82Q6JUUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUCCWsYGl9TEgACs5
 
---404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+READ_BUFFER and WRITE_BUFFER requests to the virtual target are handled
+by arcmsr_iop_message_xfer(). A request without a data buffer has no SG
+entries, but the function dereferences scsi_sglist(cmd) to map its first
+page before checking the entry count. This causes a NULL pointer
+dereference for a zero-length request.
 
-On Mon Dec 7, 2026 at 4:12 AM GMT, Krzysztof Kozlowski wrote:
-> On Fri, Dec 04, 2026 at 06:01:31AM +0000, Troy Mitchell wrote:
->> +  reg:
->> +    maxItems: 1
->> +
->> +  clocks:
->> +    items:
->> +      - description: Functional clock
->> +      - description: APB bus clock
->> +
->> +  clock-names:
->> +    items:
->> +      - const: func
->> +      - const: bus
->> +
->> +  interrupts:
->> +    minItems: 1
->
-> Either your DTS is incomplete or commit msg misses explanation why this
-> is flexible.
+Require exactly one SG entry before accessing the scatterlist. This also
+rejects unsupported multi-entry requests before mapping a buffer, while
+keeping the existing message failure result.
 
-Thanks for you pointing it out. I'll use maxItems here in the next version.
+Fixes: deff2627cda9 ("[SCSI] arcmsr: convert to use the data buffer accessors")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/scsi/arcmsr/arcmsr_hba.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/scsi/arcmsr/arcmsr_hba.c b/drivers/scsi/arcmsr/arcmsr_hba.c
+index 8aa948f06cacf124c390866501facea5d5b33d83..ec8aa0749504334fc9065e42bcde38c6ccb706fb 100644
+--- a/drivers/scsi/arcmsr/arcmsr_hba.c
++++ b/drivers/scsi/arcmsr/arcmsr_hba.c
+@@ -3005,12 +3005,11 @@ static int arcmsr_iop_message_xfer(struct AdapterControlBlock *acb,
+ 	struct scatterlist *sg;
+ 
+ 	use_sg = scsi_sg_count(cmd);
++	if (use_sg != 1)
++		return ARCMSR_MESSAGE_FAIL;
++
+ 	sg = scsi_sglist(cmd);
+ 	buffer = kmap_atomic(sg_page(sg)) + sg->offset;
+-	if (use_sg > 1) {
+-		retvalue = ARCMSR_MESSAGE_FAIL;
+-		goto message_out;
+-	}
+ 	transfer_len += sg->length;
+ 	if (transfer_len > sizeof(struct CMD_MESSAGE_FIELD)) {
+ 		retvalue = ARCMSR_MESSAGE_FAIL;
+-- 
+2.34.1
 
---=20
-Troy Mitchell
-
-
---404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iJcEABYKAD8WIQSL4Ay2cExaPXAQcU2YCe+A+TM0LwUCaxjCVSEcdHJveS5taXRj
-aGVsbEBsaW51eC5zcGFjZW1pdC5jb20ACgkQmAnvgPkzNC+l3wD+Od3FnbFa1eXv
-tp5R7frTGruKTM9Zae0gTiF0rVINap4BAJw67V7TCDXkQSPdLzVQEOg5w2g9Rkhy
-R0bIAtfI3TcE
-=E1Vh
------END PGP SIGNATURE-----
-
---404503c7df6fa3100481b2996bd4e958b4307d3cd8aafc2738eccd0b6aa9--
