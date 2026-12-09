@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817068;
-	b=MfMiQS6K+f67QYsX5E+oHinsQPQEfOpESUnfCsFQ5cvcY4C2EPyM0uem+cHwgB8a/LEd
-	 KxAypVvuZ4uQtYQqdbsjZDYKfN/kRKua8FozIRaaA5XEXpz4WvOxq/3wwNe4iSuyAsASF
-	 9Zutiuk9w66njrXyjE2A1qwNUTsTcEQi+dsFmwFbhOn9cCKD/ki0iQbnZmNFsrGXC6kN/
-	 ikmrhgEvbxQo8wkAP+9ezsZhbYyhHDB33OhYc01C8sV9Ihg4yq4x3Nqa5rGrNCdyBWExs
-	 HcPH2B9nNA2NuNiUJ4lVrrVSjHwE7o/08BUrlh5ER+r5yndkzzzVGNLdXOwTUt1JSbA==
+	t=1796817069;
+	b=KtJqE512RjVyrSnQo7hiGfrl2wLDG7Ta155VUvBIYDnEA8VBLWUIJrnQNL+yy80gFmg+
+	 kdXcpSAMAyQbRrCZmys6ksdgo6Mz4Id7o7xdvFZSVNwpz14m9W22AJazjBsz97PhylvUL
+	 YzKN9Fi7WCuwma7LGqZdasB+Wbp+nAPX4hEOA6EFbfRn1iNAkO3KKVzYShK4oLlLlb3S1
+	 2o7BQ4/NVhBf7FEvhefGjdaxAwppizJQ5PLHYxl2bjMYeH1rDy/w1rTvJ0S5B5s8pR/Ug
+	 XArjUO8M6O/HHb4mvtoemF7q4gSADVcvZK3FP72RuChek7WDlP/j5Eu6IKX9qlftizA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817068;
-	h=DMARC-Filter:DKIM-Signature:Subject:Content-Transfer-Encoding:
-	 X-Original-From:X-Mailer:From:Message-Id:Mime-Version:
-	 X-Lms-Return-Path:Cc:Date:Content-Type:To;
-	bh=Coj0ftOuXMhpB/ncFbYoSxaQGWg6INfK9n2eq3NCuYU=;
-	b=VhihacYCZiJ85xR9QeC7I7ePA9DPaxnNX1o2m4gOSW/uM23vvJv8QHbsOMJbFLSpFuVu
-	 8/T8yEP6xIObbkCG4iIe0ywG/X3mYMYX/ZRuA+qKSgFCNEgDw5HP/s02CJBuoUTB1cdk/
-	 stR+Hh4Ta80GibP1iGNmsfTRbTPq+b4fx9dhoaO+cefSyjUVAP7O5b5OT0TARXsBDPZMV
-	 69JZ7lxa2bdzA+alDu8SGYOxvav+c3lQwRQSqRaceZdKC0gBxaBOQGDjvrXLOTCO2t3k6
-	 yyZrEIXih/J1l41gUVIQRBx/Gt7sq18q4LWET89qnd0dWxgYIdlz+sMHDJEn4+vTQkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817069;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=tYOX7MlC5pk/OrreXqNuyL+OGDgFBGEzWaSlpXfU34E=;
+	b=c23xcISSd+wpxQdHS3Xa5JamoV9QH4EQJcV7yfwTd9xTSb/2Q+EIm5FPXJNIoYrS1gMb
+	 yRXriwJKPqgSOEeZY2V7fx9kfpoCnsIhm3mDoMyMyvNgaqrx7DixCfcAG/w3MIxrAkpcT
+	 gWrvqS5pnFDNK1nbNwXYg9qMPGTCHQad3NqwklK4D+VwKRYT0HYyAlk2OWCXY8ecoow0L
+	 RUcRBAMGuR5mtUYgV/hhDFGZ9f7K9UQZACPqgbXP6G88XwCGDYZ0Iet1YVOgMYPRtpvcN
+	 uc1f9ePzZgoXrRwgV+GGk7uC2xKj+Wj7lqq1pmlHl6ksSOFBkrJfZbA52DSe147OG3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=avWEKnr6;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TcEGpS9J;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223CD606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 223CD606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0956606A33E;
+	Wed,  9 Dec 2026 11:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0956606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=avWEKnr6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796817062; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=Coj0ftOuXMhpB/ncFbYoSxaQGWg6INfK9n2eq3NCuYU=;
- b=avWEKnr6pjwTc2Iuf5oWJKDmjxyzv29KP6yR/WzQCnKZb6o1D1qT32kbzvG4f+Y2njG/2W
- nSpM1YV7DHTr92yagVvUSg84ZNZbXPrzFhILsF/s3Qz3c6zRUk9hfF89KTbUy7E4i+dATF
- 8L9pDr7podbaYAa6vu/pYC0bLBmPBmMHfu0TEEC90Q7mTnKlHe4FJ25ynY4hzdkqsKI78x
- D2KkavWqxLBaeSWvtrp3EnI0EL8tmUbZZAokDxqLcfbHd0xazQUP01rcA9OCgqHpOHvV76
- IbrbZ+ucB+HJKsz73kQaNYiUyLu9nf0Qbl9NqRpHDtljyllOZeLejqCB5wu01A==
-Subject: [PATCH] Partially revert "hung_task: dump blocker task if it is not hung"
-Content-Transfer-Encoding: 7bit
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-Message-Id: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TcEGpS9J
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796817069; x=1828353069;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=tYOX7MlC5pk/OrreXqNuyL+OGDgFBGEzWaSlpXfU34E=;
+  b=TcEGpS9Je4NO0ut1UXUeJaFLMtjY26p56xKkseMA+MNlqLplt1qecGU9
+   x2brC+cR0xfedn0jehdT91Rf2Egl7lhnGNFyitbe1NvbiuNAWNscJeHUp
+   ZoQlXkPXI59kSa+9nDvClF+TbRC5sHYxCZDgETJ3s4YTi8SzRr45cGNJp
+   NCJeKVTnvJRqzwyWkvQ6urQW0ML6Hwxi+ZfL4bEPq7x0KyCKueEvLDAN4
+   2JSikQ6oEhppVqPMqeMhapyIBn69g62SsSq2O7kklC2e75pWeVnI/QBys
+   iUzu/gEkVonUKefET4yzOLmc5s3nJT76px5LmIS7Ta4k5eJy4pZh6musg
+   A==;
+X-CSE-ConnectionGUID: 64maV1gHQJGvrISbSKBF5Q==
+X-CSE-MsgGUID: E5sKLmeHSVazRaLzyszYeg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5789257"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5789257"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:51:09 -0800
+X-CSE-ConnectionGUID: TLUg9CaGQcyRr3h2+g5T7g==
+X-CSE-MsgGUID: 2bTOq2CHTry+NU2VwhzJxw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15273142"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.33])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 03:51:07 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 3BED3121849;
+	Wed, 09 Dec 2026 13:51:03 +0200 (EET)
+Date: Wed, 9 Dec 2026 13:51:03 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Jai Luthra <jai.luthra@linux.dev>
+Cc: Mattijs Korpershoek <mkorpershoek@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Yemike Abhilash Chandra <y-abhilashchandra@ti.com>,
+	Pratyush Yadav <p.yadav@ti.com>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
+	Rishikesh Donadkar <r-donadkar@ti.com>, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: ti: j721e-csi2rx: Stop DMA on failure in
+ sd_enable_streams()
+Message-ID: <axlAp5kTxSwir8df@kekkonen.localdomain>
+References: <20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org>
+ <xhkdbzeuezsgo.fsf@mkorpers-koolstof.csb>
+ <axk8wCmvNs-W7B6o@freya>
+ <axk_hvHr7LwgxW9o@freya>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,103 +90,23 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b1940a4+58e14c+vger.kernel.org+zhujia.zj@bytedance.com>
-Cc: "Masami Hiramatsu" <mhiramat@kernel.org>, 
-	"Petr Mladek" <pmladek@suse.com>, 
-	"Sergey Senozhatsky" <senozhatsky@chromium.org>, 
-	"Aaron Tomlin" <atomlin@atomlin.com>, 
-	"Muchun Song" <muchun.song@linux.dev>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
-Date: Wed,  9 Dec 2026 19:50:56 +0800
-Content-Type: text/plain; charset=UTF-8
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Lance Yang" <lance.yang@linux.dev>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axk_hvHr7LwgxW9o@freya>
 
-This partially reverts commit 1440648c0fee ("hung_task: dump blocker
-task if it is not hung").
+Hi Jai,
 
-Skipping the blocker dump in debug_show_blocker() when the blocker is
-also hung assumes the outer scan will report it later. However, if
-earlier tasks exhaust hung_task_warnings_budget first, the hung
-blocker's stack trace is never printed (~21%-60% of hung-owner scans in
-our production logs).
+On Wed, Dec 09, 2026 at 05:17:12PM +0530, Jai Luthra wrote:
+> The logs are a bit too verbose for a commit message, but I guess the bug and
+> fix are easy to understand without the log.
+> 
+> Sakari, could you drop those lines when applying, or should Mattijs repost a
+> trimmed version?
 
-Since hung_task_warnings already bounds total output per stall, always
-dump the blocker in debug_show_blocker() again, while keeping the
-task_is_hung() helper now used by check_hung_uninterruptible_tasks().
+I can trim it (if I remember to do that ;)).
 
-Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
-Link: https://lore.kernel.org/r/20261207051706.25100-1-zhujia.zj@bytedance.com
-
- kernel/hung_task.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
-
-diff --git a/kernel/hung_task.c b/kernel/hung_task.c
-index b8554aedc589b..04376028e7968 100644
---- a/kernel/hung_task.c
-+++ b/kernel/hung_task.c
-@@ -146,7 +146,7 @@ static bool task_is_hung(struct task_struct *t, unsigned long timeout)
- }
- 
- #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER
--static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static void debug_show_blocker(struct task_struct *task)
- {
- 	struct task_struct *g, *t;
- 	unsigned long owner, blocker, blocker_type;
-@@ -223,14 +223,12 @@ static void debug_show_blocker(struct task_struct *task, unsigned long timeout)
- 			       t->pid, rwsem_blocked_by);
- 			break;
- 		}
--		/* Avoid duplicated task dump, skip if the task is also hung. */
--		if (!task_is_hung(t, timeout))
--			sched_show_task(t);
-+		sched_show_task(t);
- 		return;
- 	}
- }
- #else
--static inline void debug_show_blocker(struct task_struct *task, unsigned long timeout)
-+static inline void debug_show_blocker(struct task_struct *task)
- {
- }
- #endif
-@@ -238,13 +236,12 @@ static inline void debug_show_blocker(struct task_struct *task, unsigned long ti
- /**
-  * hung_task_info - Print diagnostic details for a hung task
-  * @t: Pointer to the detected hung task.
-- * @timeout: Timeout threshold for detecting hung tasks
-  * @this_round_count: Count of hung tasks detected in the current iteration
-  *
-  * Print structured information about the specified hung task, if warnings
-  * are enabled or if the panic batch threshold is exceeded.
-  */
--static void hung_task_info(struct task_struct *t, unsigned long timeout,
-+static void hung_task_info(struct task_struct *t,
- 			   unsigned long this_round_count)
- {
- 	trace_sched_process_hang(t);
-@@ -274,7 +271,7 @@ static void hung_task_info(struct task_struct *t, unsigned long timeout,
- 		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""
- 			" disables this message.\n");
- 		sched_show_task(t);
--		debug_show_blocker(t, timeout);
-+		debug_show_blocker(t);
- 
- 		if (!hung_task_warnings_budget && !hung_task_call_panic)
- 			pr_info("hung_task: further per-task details suppressed until warning budget is reset (see sysctl kernel.hung_task_warnings)\n");
-@@ -351,7 +348,7 @@ static void check_hung_uninterruptible_tasks(unsigned long timeout)
- 			 */
- 			atomic_long_inc(&sysctl_hung_task_detect_count);
- 			this_round_count++;
--			hung_task_info(t, timeout, this_round_count);
-+			hung_task_info(t, this_round_count);
- 		}
- 	}
-  unlock:
 -- 
-2.39.5 (Apple Git-154)
+Regards,
+
+Sakari Ailus
