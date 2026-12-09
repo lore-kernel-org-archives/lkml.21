@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810413;
-	b=VxRyXzTOrZDgBi8Clelji6xepDM3XV2hHGYnJChzFWBxHw1ooknShVow2mtPXMeItyFt
-	 UgS9Lsxj7nOt3Oqg8/Eiv99fw6oBM5OH1RHKrRLmrU4/j3Bh2hjNR1Uzgtj4nnbOTrjsV
-	 1d8jz6B7HkHNedJpnfD45evPK3TGettWaRjHtoFqduj8izm+1wofjEmvZIWSc6vV+Gvve
-	 ZJxTUgBzo9NdpO+Gbr9cK637YEv7Aq5Z2A+mP60nf5EcczrJvq/p12nLbGP74pHrtOlD2
-	 JXf4ihkd5eKXXwgpQ02XSDs6fVafy/zv4d7G8NIKnY0z0+5bicBcz42VHZq/MHZM4Zw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810413;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=90s9aFUDzVhNKYioNQ+c4s0nd2bws4teFRKtn+j9Fyk=;
-	b=m9uvR4GMNYM3YeeBiKwSfbcI/6t+B9x4NTDPXQp+KmtoQlmctxfNzsl5IqCF0MUBFH6Q
-	 h+qIqlHNqQnX9Rcb6BlNfGyb42q4EnQYXNWtKlQ0odtukzQddS1I89ASNNkCEtnqNZD75
-	 Qy0xRbdkBw9KBGsNxpTBPQJqbSzJhKPGex90HBucFJvwPpXQA55FxOXyvoTNxRzso497V
-	 k0gylQvNi0M/gIZPLTe7NVCCw3UtSirny5G9eOgNbpcvDeBqVKz+NqpT3+vd2FZGoZgtZ
-	 kY1V1ZKXFU5VaEYE8qSjfA3JKZRWxAESjpVy4obpZE5bdeldGOoCWN7TeqNB8iAz2dg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZShb743u;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5WTshJZ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796810417;
+	b=rj9mb8FRQ8NuvgozMrog/6g+QI7FxLyUoosITPRy/BfbnzeVULyr6T8LAbdTP7CGbieH
+	 QNJgsosRPCs3SWm1vcmq/stJ51c7IlmUXkR83qIH5VXMTac8p9rATYuNJq/Wgeuxg60fb
+	 VKlSy60z5MvddljsW1GboYI4Cb9AR6nmSIEqpQmI2OUB0W8B/9WhGdsWmbHKN3z79sVAV
+	 6STx/4vBk7Io+ZU6k0k78kMhMyxac5BJCwHI+uFQDHrC87CxfnLEKCfKfQJw0FnF9VHm4
+	 jadRVAif+uIfhV292iDqQjV7ZhL2ytwpTr5D3Q8Sr1hBDNIE55XUxXbXsAFZg2eJX1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810417;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xm4uHb4aUAZN3K6PFZCGcnrmyyu6qRal8dDBzDmDW0o=;
+	b=kaqB5CT2GtwXzHXr5LSYqLewgppJ/HInAnwEakogQThL8y1a7A7aJJrrUeyRObcmpXiL
+	 VhSVZgCZ2NICzKL1zOBKZubslcBAK72Fr91l3MTkbwtmmSdy0aMMqglGyG+FOZNpYagrP
+	 N0NwIxQpwbF3iGNqU+PI3AuqGOibgvD32KfoEW1olTcGoNBoHvgjwhK5PdiaVe/B4sHXb
+	 xWqXnDi+hQD7xUzo27lkupf/3HjjNU/+Rve1Xe0qet1F0CMJh6LkAG4YpskFnFlgTTjjc
+	 NqgylmR4xtj4OFptZU2QWd+o3ozz2zqASAcOLhiALqh9pa6NlkvzHlABb70xhsTQvUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F37vlRbM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED57E606A692;
+	Wed,  9 Dec 2026 10:00:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F37vlRbM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796810416;
+	b=Xyj4yHSkXsyghIbz0lHKojCmCNTXvqYzcWO19in+r8Q/9rNfZv00OcsB4E9NQrMbJm0M
+	 IsGu0Tq73DomFjGQzaBOAY/Lelvg+967VeFor3qxf5+dwEFw35PcwlNB/3s8N631GuyHY
+	 O8s3fcx09JjcCK4YDOiOIccDOZ4OYqAsmCKXwlPt3WCwNXtyFp9MieeeSU++6HXTl9gsM
+	 qXpxki+mUDWS/8TD6nxmJfsBAO3+MZdZEuAywIeP4yfwY2UwJhhDq9Ejht0jpoKN/XBoA
+	 8718V7M9fKVRb/no7S7unNXEUdUM8TflGm2pAajfzWx5xwnFflgce6hnQjEfiCeY9Ag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796810416;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xm4uHb4aUAZN3K6PFZCGcnrmyyu6qRal8dDBzDmDW0o=;
+	b=tYsnWYAhkh+OhhmyY/8Gp/YcqD5v4ks500I14UHXzgQEdJbaDB+zUc27MhzZ5yhxP/+u
+	 RnWiGkSkbppOCIldXwNczpoBueNWZuYOKSW8RZNqw5orVSpvUqlEUfyjQFpt1WXpL48Hi
+	 co/jnydwnDhcMOpFa9miDK/mUE2n3o/AwWaaeA1NtPW1AlH+P68ZXWLwoD6dzV9TrjO8y
+	 /DJwvKcFoJSQ4yeq5lOgQrejrMVXQ6CW+9yLQbvjE496SJeRDxf8pJ/W6jpV/+K2whrY5
+	 51HjoMBICt5VtHHuMD/03ovpqwWgeDk/9P9Q22OQNg8H3m4oapn7kXFymchD5A/rwUw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DB0606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:00:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DB0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZShb743u;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g5WTshJZ
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aKvE568919
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 10:00:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	90s9aFUDzVhNKYioNQ+c4s0nd2bws4teFRKtn+j9Fyk=; b=ZShb743u8qlCtUev
-	V4HWMF2NjAF6/H6Ib9E0UKLYoYQSWlk5+zXCERHwJpATPdTzfhVPQrraSXfY4gxA
-	gGPg7UqqFqTxSyOErXqQwZHsars3By9qY1zS7dfGoymm35+85EswvGEW76qiJr5E
-	ePURFnN0ni/LJ6x/FJHYx3hLBrzqgx04ndoYO42nJ6SU6U2TELtONHRCBcdGHivo
-	LgCuFOaUA87P1Qm05VAuk6RHPS5MowWujAcwA9ql4HvgCCao69SLOxQ/ZwqrQ/ki
-	8Ml2qb0Nf6aVZ93+W81DFBRHtmgXckPNdmu93hkgbFLR2PM2GAEo9B1IiZoaVn7f
-	P/lXRg==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh2ssm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:00:12 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-536540909e5so1749641cf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:00:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796810411; x=1797415211; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=90s9aFUDzVhNKYioNQ+c4s0nd2bws4teFRKtn+j9Fyk=;
-        b=g5WTshJZeLsYN23qgw5kwub952TG3xVW5tURsmBwU6Foug8U/+gu9uGTRKUP6b/3z+
-         rK354xnkEkdQhJMsMKvfK7iDjIUbOHi4OXZuLuOQmPgTkGGYDr+iZOYMzKzqjhuSe4vb
-         jhQyDK1SwaRpNV5fSz+YD/jVEzcbm79EEYRnBS2fkfHYHhVkBwUhqB7pBBUytrqpEsq+
-         j/me2cFsug7TbDSpaCOMOLYOwCf3ZQptIyqAoUKkWpKihh2AgDtRAHZQV1xzN3wkVn0z
-         mkDiZYZR6T2EQEq6As8T3H/f1ujWTV6gYw7PaYhOVOUIMfmsQ2O2n64N9xQ2m82TwyDQ
-         C6cQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810411; x=1797415211;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=90s9aFUDzVhNKYioNQ+c4s0nd2bws4teFRKtn+j9Fyk=;
-        b=uKNVd4KYu30VJ1/BxsNds9JFpPrLLdBIKzpD+F6jXIctlpBYlWP76ArleOrYXMEyRy
-         ykbA+HTd9KQ/VsRYyaMq2SWCQY7S7L6YR1MrZdSdC/J/K9QB5CSCPc8LoUsbIMgOEc41
-         g/I6GBaFrqrYPTH4HK+6KgEWLBRTHI1Jcd7I8hDAo3cbwH0Di6Gkgg2V9dfWi7pwh13u
-         QA5blYjkzaF3fgYUlXwr4coFJSEbNXm48geMbKbDA7zmhT0oFsTgOfKmMM3gB/xR4LgT
-         LbNS8rEavRtdR6vySjYHNSq4p5pv5nixlYtbeveFqSt+2uIIth7VYdBUyZ5/bG5rI/ac
-         e6bQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+JrJ9/ewVEjmAKwDnIR2R/xLAP57WeELvPzCwbnSAQQg+kcMav+Mw2m7RtOLzmC5gQ/WIXvuqPuGndcY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEkeGh91TnMSvuM9uRpFUqZeEVCyUT8+duOIgfAasiFdZnV3GQw
-	EPN8A/diOdvu2d6P4EX9qNnT+FV9hnv1tPRYjGp3bhr5C7Z4MfaOcFBWzX5XCwLsn2fXa/adMbi
-	/ybqVdlDaLZO+gXJEtfVFPSY6xekU1cyFP/y6zr9GdKdZW26vsdHxq8EtkQOdh3/V9zw=
-X-Gm-Gg: AZFdTZczFUf4696f/T5zDCW9IEujZg2G4/XGphtdKQGVNohgDpnp0ypHvZmpU+n8HIM
-	VRZu7nAxLWu+1Yr6kZ71REuWY7MN3xJq1A5uBWUQdWUoO6R37SxeOl9e15i4qv/wtCr93nA14ML
-	cTX0tztMGTCnZCOWaUDRNIftrUXZFBklEoq0OEeRrD+G6BAPAGtZhy0bmQ5LLEwVKuXC3FtwVlz
-	1opHjk/z4IKZ1oVN4I1vEpz5qTksOlRCP2+01539VmgCIhb+8f3COojxgnroUI9qNg/yYWKMWXR
-	1uvXyWZKyrbCW15lzE4Qf4zBOgfrwkL83a4RYJQ9kh04y/sRKiHS9z1uG2w9kzUIchD01nt413E
-	kc9xKPqLKFLB3zV3ecei9K+F4MZEsN9EFdG+dVe7Iy1/t7JwRrtEQLiGgM05f3TL3n+ydjA==
-X-Received: by 2002:a05:6214:5011:b0:920:fbaf:9fd7 with SMTP id 6a1803df08f44-923ca205f0cmr13958716d6.2.1796810408933;
-        Wed, 09 Dec 2026 02:00:08 -0800 (PST)
-X-Received: by 2002:a05:6214:5011:b0:920:fbaf:9fd7 with SMTP id 6a1803df08f44-923ca205f0cmr13956136d6.2.1796810407694;
-        Wed, 09 Dec 2026 02:00:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597bc70e0sm63709966b.22.2026.12.09.02.00.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 02:00:06 -0800 (PST)
-Message-ID: <8a8944b0-c651-45dd-a63c-f171970edcf5@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 11:00:03 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id CD0BC1F00A1E;
+	Wed,  9 Dec 2026 10:00:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796810416;
+	bh=xm4uHb4aUAZN3K6PFZCGcnrmyyu6qRal8dDBzDmDW0o=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=F37vlRbMIHe9PWts3wrUtvgGN0oM/wxe92e/xjFDchf3lDK75ZT2BW+PM52w+Yc2Q
+	 PT+fbNlCDWSSKy00Z4twsfKryKG4oBFBNpEWfbNX94V+ItTLEcRSQp4BKukLu+2cRK
+	 YWEfDdS4quCSVlP/zJd9XGAhI8NYSRtb24P+0ieflaP18JO4udLYiZPdak+2s9bVCl
+	 Ds59Q8YEs8LSWi8a++0nu+Gp86ef0HLDuQOHPAQLxzw8b5TFESDJS4M22rB2q64nDv
+	 7Yp5MOD11FhfZ41oQ3yKaA/XUSO9sQRsrLGIe/N5JQC+zb2p3ibAT/Yd0VLf8dP4Hm
+	 0EOAWVGGc9NzQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4FAD051817;
+	Wed,  9 Dec 2026 10:00:15 +0000 (UTC)
+From: Nick Dowsett via B4 Relay <devnull+nick42d.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 17:58:20 +0800
+Subject: [PATCH v2 2/4] platform/x86: clevo-laptop: add EC WMI query
+ interface and BIOS feature check
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,103 +83,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: glymur-crd: Use pcie-m2-e-connector for
- Wi-Fi/BT
-To: Zijun Hu <zijun.hu@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-        Zijun Hu <zijun_hu@icloud.com>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208-gly_cnss_dt-v1-1-c14a52af0a81@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261208-gly_cnss_dt-v1-1-c14a52af0a81@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-clevo-laptop-v2-2-dfb810482782@gmail.com>
+References: <20261209-clevo-laptop-v2-0-dfb810482782@gmail.com>
+In-Reply-To: <20261209-clevo-laptop-v2-0-dfb810482782@gmail.com>
+To: Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Nick Dowsett <nick42d@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Cc: Armin Wolf <W_Armin@gmx.de>, Werner Sembach <wse@tuxedocomputers.com>, 
+ linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ rust-for-linux@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796810413; l=4534;
+ i=nick42d@gmail.com; s=20261127; h=from:subject:message-id;
+ bh=TAOYeC1QCIzSS4wSGMxzRb+cyFPdgFasjbsIyJaEgfU=;
+ b=5SCmhAKbDaRbnrm4FQdW/oVovSkcZ34S0/hIes5TYqhPzq/lXU3+v2wJdeBWH08cwAxmFcrFr
+ Yzi3Bi9fUCuA0vzoDWj8FqeBLIv4oeAj1VqZz4FBpgqwyuRAw3a/VaZ
+X-Developer-Key: i=nick42d@gmail.com; a=ed25519;
+ pk=rewGRrQm8GTjt8ii+wLiI2tUWP5gtTF4pntVEMNXrj8=
+X-Endpoint-Received: by B4 Relay for nick42d@gmail.com/20261127 with
+ auth_id=1660
+X-Original-From: Nick Dowsett <nick42d@gmail.com>
+Reply-To: nick42d@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfX/NzA7oKhSbLA
- UbaePq+B8Qy41UdljBwDdOpNOKwxMpfBRa0DUGCZE/Ob9aweDMqm6mYoIAc9he0G05P00uhDhi6
- R/QSoKGU0GrddGdM1Cn3d7IguJYqKdKYIdIFE8el4plAq17Ggg7G+R1EuLAo+XNiyuExJt/b4An
- 7ZMD2BHU+bI+MS7A29BGyJMFXyLlbfBEJazjSGG3ryOXxYS6KUKzOUUK/1S5W7wXqqBHG3fBUaw
- zZEDfyK70z4UCVIXXzKHN4oXe2aX4EcCdLIzinTfx9HOiuD78k6tT3LvYBQHROVoX0uajmfKAnd
- TW0ZncHc7dG7Fe+vEiiepWu6MZBFHKIMSuwPfLP3DH67Na1NmNY9Izq1K3gahNDhNtJa9Fy1eSW
- bNFUr7F7loS72yoL0VAtNmoKCHkS87LsXDrngNxxl9jV39JLOuMgsScWCWiCO6La8jogTXgVvv4
- GNtDY+se8YMCT1RDX+w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNiBTYWx0ZWRfX5hKPam59Ncf8
- zz69SItEJyQm0S5skc8nV9N1dZXs63wnAk8mjxHNCPHEjUxE9SH21h0x7rMROONyv60Uaa+P3qo
- 3Kh1IaUebbzM/Woqxv9Y0wHZcsH7OlA=
-X-Proofpoint-GUID: ftcs9z58hfS1S2CN-Ef24rWCn8XIGSij
-X-Proofpoint-ORIG-GUID: ftcs9z58hfS1S2CN-Ef24rWCn8XIGSij
-X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b1926ac cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=vQGs5hWm7UeeEqlAeOsA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 spamscore=0 clxscore=1015 impostorscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 priorityscore=1501
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090036
 
-On 12/8/26 11:01 AM, Zijun Hu wrote:
-> Glymur CRD attaches Wi-Fi/BT via an M.2 Key E slot. Change the DT from
-> the fixed "qcom,wcn7850-pmu" to "pcie-m2-e-connector" to match the board
-> topology.
-> 
-> Assisted-by: Claude:claude-sonnet-5-5
-> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/glymur-crd.dts         |  1 +
->  arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi | 75 +++++++++++++++++++++++++
->  2 files changed, 76 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-crd.dts b/arch/arm64/boot/dts/qcom/glymur-crd.dts
-> index 439838e8a27e..cb22a6c3e0a5 100644
-> --- a/arch/arm64/boot/dts/qcom/glymur-crd.dts
-> +++ b/arch/arm64/boot/dts/qcom/glymur-crd.dts
-> @@ -2,13 +2,14 @@
->  /*
->   * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
->   */
->  
->  /dts-v1/;
->  
->  #include "glymur-cob.dtsi"
->  #include "glymur-crd.dtsi"
-> +#include "glymur-m2-wifi-bt.dtsi"
->  
->  / {
->  	model = "Qualcomm Technologies, Inc. Glymur CRD";
->  	compatible = "qcom,glymur-crd", "qcom,glymur";
->  };
-> diff --git a/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi b/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi
-> new file mode 100644
-> index 000000000000..f1a689761993
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/glymur-m2-wifi-bt.dtsi
-> @@ -0,0 +1,75 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/*
-> + * Glymur CRD and most of its derived boards attach Wi-Fi/BT through an M.2
-> + * Key E slot. Switch the DT configuration from the fixed "qcom,wcn*-pmu" to
-> + * the dedicated "pcie-m2-e-connector". Include this file if more types of
-> + * M.2 cards may be attached.
+From: Nick Dowsett <nick42d@gmail.com>
 
-I see why you'd want to do this, but let's just contain this to the
-CRD DTSI, as deleting and rewriting nodes like this is very fragile
-and the savings aren't great
+Adds EcQuery trait and EcInterface - mechanism for invoking methods on
+the Clevo EC and receiving a typed response. As a proof of concept, adds
+GetBiosFeatures1 query, to verify the EC responds during probe.
 
-Konrad
+Signed-off-by: Nick Dowsett <nick42d@gmail.com>
+---
+ drivers/platform/x86/clevo-laptop.rs | 104 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 102 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/clevo-laptop.rs b/drivers/platform/x86/clevo-laptop.rs
+index 57098f42782a..6a1919646817 100644
+--- a/drivers/platform/x86/clevo-laptop.rs
++++ b/drivers/platform/x86/clevo-laptop.rs
+@@ -24,6 +24,8 @@
+ /// DMI board name allowlist, restricted to tested boards since the WMI GUID is not
+ /// unique.
+ const SUPPORTED_BOARDS: &[&CStr] = &[c"NLx0AU"];
++const CLEVO_EC_CMD_GET_BIOS_FEATURES_1: u8 = 0x52;
++const CLEVO_EC_WMI_INSTANCE: u8 = 0;
+ 
+ module! {
+     type: ClevoLaptopModule,
+@@ -33,6 +35,21 @@
+     license: "GPL",
+ }
+ 
++/// Represents a query that can run on the Clevo Embedded Controller (EC).
++///
++/// # Endianness note
++/// Clevo EC sends and receives little endian data.
++/// As this is a `platform/x86` driver, no conversion is required.
++trait EcQuery {
++    type Output;
++    /// EC method code.
++    fn cmd(&self) -> u8;
++    /// EC method args.
++    fn args(&self) -> EcMethodArgs;
++    /// Each command must know how to deserialize itself from the raw EC output.
++    fn deserialize_output(output: &[u8]) -> Result<Self::Output>;
++}
++
+ /// RAII guard for Clevo Laptop Module holding all subsystem drivers e.g WMI.
+ #[pin_data]
+ struct ClevoLaptopModule {
+@@ -65,8 +82,91 @@ impl wmi::Driver for WmiDriver {
+     type Data<'bound> = WmiDriver;
+     const ID_TABLE: wmi::IdTable = &WMI_TABLE;
+     fn probe<'bound>(
+-        _dev: &'bound wmi::Device<device::Core<'_>>,
++        dev: &'bound wmi::Device<device::Core<'_>>,
+     ) -> impl PinInit<Self::Data<'bound>, Error> + 'bound {
+-        try_pin_init!(WmiDriver {})
++        pin_init::pin_init_scope(move || {
++            let backend = EcInterface::Wmi(dev);
++
++            backend.query(GetBiosFeatures1).map_err(|_| ENODEV)?;
++
++            Ok(try_pin_init!(WmiDriver {}))
++        })
++    }
++}
++
++/// Interface to Clevo Embedded Controller.
++enum EcInterface<'a> {
++    Wmi(&'a wmi::Device<device::Bound>),
++}
++impl<'a> EcInterface<'a> {
++    /// Send a query to the EC, receiving a response.
++    fn query<Q>(&self, query: Q) -> Result<Q::Output>
++    where
++        Q: EcQuery + core::fmt::Debug,
++        Q::Output: core::fmt::Debug,
++    {
++        let cmd = query.cmd();
++        let arg = query.args();
++
++        match self {
++            Self::Wmi(wdev) => {
++                dev_dbg!(
++                    wdev.as_ref(),
++                    "ec cmd {query:?} method_id 0x{cmd:02x} arg {arg:x?}\n"
++                );
++                let buf = wdev.invoke_method(
++                    CLEVO_EC_WMI_INSTANCE,
++                    cmd.into(),
++                    arg.as_bytes(),
++                    core::mem::size_of::<Q::Output>(),
++                )?;
++
++                let res = Q::deserialize_output(&buf)?;
++                dev_dbg!(wdev.as_ref(), "ec cmd {query:?} -> {res:?}\n");
++                Ok(res)
++            }
++        }
+     }
+ }
++
++/// Args for a command sent to the EC.
++#[derive(Debug)]
++enum EcMethodArgs {
++    Scalar(u32),
++}
++impl EcMethodArgs {
++    /// Convert to the type expected by the EC.
++    fn as_bytes(&self) -> &[u8] {
++        match self {
++            // Clevo EC expects little-endian integers; x86 is always little-endian.
++            Self::Scalar(val) => val.as_bytes(),
++        }
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct GetBiosFeatures1;
++
++impl EcQuery for GetBiosFeatures1 {
++    type Output = BiosFeatures1;
++    fn cmd(&self) -> u8 {
++        CLEVO_EC_CMD_GET_BIOS_FEATURES_1
++    }
++    fn args(&self) -> EcMethodArgs {
++        EcMethodArgs::Scalar(0)
++    }
++    fn deserialize_output(output: &[u8]) -> Result<Self::Output> {
++        let (feat, _) = BiosFeatures1::read_from_prefix(output).map_err(|_| ENODATA)?;
++        if feat == BiosFeatures1::INVALID {
++            return Err(ENODEV);
++        }
++        Ok(feat)
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, FromBytes)]
++struct BiosFeatures1(u32);
++
++impl BiosFeatures1 {
++    const INVALID: Self = Self(0xFFFF_FFFF);
++}
+
+-- 
+2.56.1
+
+
