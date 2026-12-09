@@ -1,110 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.85
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796825782;
-	b=BeY/g6s39xNBAxc8m37Mm8w+wPs7EIkz3I1CIjHwRmdEd92+NRcaynroCLWkA7t8MSoI
-	 jWpQGdF1b/BxT5SpXaypev5+a/8tNLK/chP2beMZwpa2qEWw65PWB8PcFYHcGvYwioNp6
-	 rtYPzIpWgd1nWKuiH4KwI+ZKoSQ/HDhrD5hNrYa+ZaxSjbCBoWZUWds2zVnxTG2NzbPIF
-	 mD03To/l07R2txhJEk/WNAG/8FTg+btHUcuJYwLDVTn6osiacUGX02AVBpp/q3Z+5kVuM
-	 NMa807RbDJW9JSNCCPZez0BFgKKl3+QPIFZGuFtqVF32u+q6YXxWkVoe3XUInWMDp8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825782;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DWlw8VeaUnwJB3YFiqoEyEbTSHMglZi7fa9PE7dVxdw=;
-	b=maaC+7ru23Z9ixuV4LjYElNE4ro8hOA0k5pN8bYN5eUUS8DwHtQHI3rGr0+VH/lbYLDU
-	 X6+VinSvf2l3DmlZNlAlrjCQtRdkxaTOJc/2fFrVfw5c3q/FHIHrbQ/+FdrFBN0FVFqgy
-	 BueRKzk9ahIB48rx+2YVpgiGkVUjs3Dzwo1k19fucoU/u4HenoGxrI88eOPuRB0Jw+G/w
-	 HWNtPaiG4yIzcC6VJDBYkrmGOGpOvEpYlrQvAQVHsSvfk0jpBg9ByiFyjZubOCUi7hf1p
-	 Dl/iCXelk2ZzpaZ1uhle4NMOKhzVjjhdi/hoZrS6ESBpSPQ1KOle39ScPDksRqJxAQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=W1k9onoS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.189.85
-Received: from YT3PR01CU008.outbound.protection.outlook.com (mail-canadacentralazon11020085.outbound.protection.outlook.com [52.101.189.85])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796825785;
+	b=Ek93TmRCCBzOSoApLCLdLwISZpsgIX31YH00+fU8ry2r0gyKuJ/MhCU7BWlu+W+W5cU7
+	 +oRmQBYJNWIG1NKT1T1cxrF3m3v/N7/BoVWa5Ig6JX9Pyq1xaRU/tp0llkcz4T443H7Qi
+	 T/0wt9k+Ri8l07T5jathM+DZMoSAzgDYUj7tUgV/aXvIT8EpK1NCL5uaJC2deAO+cYLqR
+	 JOdbnv5orznfWRDP4sDFEiNOEZaG/LjneZSbb5XUUbyLGyTykdGgfnS2eCnxWHnjcFtQ7
+	 Gdv8i1fhJlPFg3ZptYNfwzMxwqXxDl57GAcuFk5Fsmza+53ahIma5uvCTRXfB4fdQfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825785;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=j6z7L1hkGorhf6JRzjghAEWjAlWrYGUNfjgAXk4Y8uQ=;
+	b=WXs0050buy4nq/xQjEt0FEC5GRE6IcRQwX+ivaY6wKfssKUdbaVjOk+MKz1VNrVLdNqs
+	 x9ug6p55+tCG2xsN45PuBs+7RwcM1Tge5WA0mIc+Cl8alc0hv3SvxUa6H7Ua2buegcNT6
+	 +2LTXSe9itZdyUK4rRNvEqNOepHGuzEOvwDnHU0e/ksQLurMYCCwdRviczh/laPLOw2B9
+	 O3NclNgzs6WKflwt/4n4X3vjwYPCCStJnOj70fr3RpzJOgmoVLDDWrOPWwPVspsTKdaY8
+	 JRKhIIFcMwoOQvj5E87XwNynNonX3zgU0x1hQxoPjKaifJGGjYxwNa+LD7sNjHbheWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KLFoEZSu;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D3C606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:16:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5D3C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B442606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B442606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=W1k9onoS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wWJVsRMqD60O+oFEnpLwjng53QuOARhpAqls7GZqoAy1MqcMBmv9EwQAdJudlwZLk8O7059u4NNWLLissFMSPOxAh4lHSGU6JoALRvnjz1DhI/cQW2t4bwqWOsWEnBcTfVjnSsDk8kQ2slSfLLT7Af0FBGyWpnE3oaabiPEPFM3ldCna6f4mCt+8mUTo3sM0v2Bmv8SD8WY8d9XuCepRv08GVHdl4ggw/h1AKmUVhnHjwpf/K+z7Ee9+j0j04g/YKpfuhfzCld3KDMmINIyhEOm2vV0Ae7eWBaYwfnzSBAJxzqZHmBfrq/AdnDIyWZYdWi85sI6YwaV0eBuobp6tVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DWlw8VeaUnwJB3YFiqoEyEbTSHMglZi7fa9PE7dVxdw=;
- b=CLauJmpzEHk9CYs0DW74sujUV4/IxDjiv0InLDvtyZyyXaaSejjr0Ven/dea9ODfZeq9LMHe6eN8PN6RTaERGmfFlO1kDo5/DkByR/umPuTFKOg1iU0ThIZjXDN+S38FvBm051hjB3gvi4UNMYH7jY9+6L6ZBd48WiQREmSFbnfYNma6697OUtUyX2WtZGHNOYGdjYUicfOwQeqdWpj92JMhlzhrU8QpaBgmbfnES1ytSOYPB9IzuJowGXFqEfpVZfqSbZXZQBMpH5tEcz9BgPKlaD/gH9ytAmEVwfos6lv0RMudfs0SBF+fUtuex/8v/0zwMPuaSSU7PL5LOAhsEw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
- dkim=pass header.d=efficios.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DWlw8VeaUnwJB3YFiqoEyEbTSHMglZi7fa9PE7dVxdw=;
- b=W1k9onoSVLkKUk1wcCw8Yhis/3BklGCQyRrwPzZMWHQGxT90ocft0nrj+UYWwR7prCekDr3D+Z2179xwGSRPDARSbYGp1mTPqtN4ovoKQduOmAsANOm6mTvNzq0twgFUfLeq1242pyuxGJilffHS/Y051Jtr+/UcXE5DO0m54mg87ujJtMQiJCi3E9Em9OK52GkFTOSl+lWg7TFd9Q3R6BfJJaauiMLXqdIYPI/H3WDgo/3bKsdLObSFShdlqVAaMN/C42Qpm/FVQVNcBeIJLFywSyxB6k4W6PFcpUtEjeqKbo3EALKOYKFrVxKmCNbP55B6BjT1FnjS29a9P9qFGQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=efficios.com;
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10) by YT1PR01MB8313.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:c0::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 14:16:18 +0000
-Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 14:16:17 +0000
-Message-ID: <c738f803-ba97-413c-8e2c-3a80bb8c6ca8@efficios.com>
-Date: Wed, 9 Dec 2026 09:16:16 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v34 05/14] sched/proxy: Clear blocked_donor when the donor
- stops donating
-To: Peter Zijlstra <peterz@infradead.org>, John Stultz <jstultz@google.com>
-Cc: LKML <linux-kernel@vger.kernel.org>, Ingo Molnar <mingo@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>,
- Thomas Gleixner <tglx@linutronix.de>, Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Valentin Schneider <vschneid@redhat.com>,
- Suleiman Souhlal <suleiman@google.com>, Andrea Righi <arighi@nvidia.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Zimuzo Ezeozue <zezeozue@google.com>,
- Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>,
- "Paul E. McKenney" <paulmck@kernel.org>,
- Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>,
- Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>,
- hupu <hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>,
- "zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>,
- "Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
-References: <20261202035248.1210026-1-jstultz@google.com>
- <20261202035248.1210026-6-jstultz@google.com>
- <20261209131253.GA2668804@noisy.programming.kicks-ass.net>
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Content-Language: en-US
-In-Reply-To: <20261209131253.GA2668804@noisy.programming.kicks-ass.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: YT4PR01CA0275.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:109::26) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:1d0::10)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=KLFoEZSu
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AURJ73645718;
+	Wed, 9 Dec 2026 14:16:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=j6z7L1hkGorhf6JRzjghAEWjAlWrYGUNfjgAXk4Y8
+	uQ=; b=KLFoEZSuwuwOC/i+/78Jx1JQzLjveCcOybrOo8KPsEFwi9o2yGT3tLJMW
+	GkNjWLRfYOQmdKKibnAudRjvIi6Jv8/QaOwNFLJspvGfwTeAn17T8DF1YY5Ak3AU
+	F1KyHO344eGicB2yKbaKuAIaL5ZG6kz5SlSvT5LVYYpDzmfpPDlnsnZj5la0O8Eb
+	PiU/4j/AAybdkUHU6I2h/H7nFTkAMBg4tRIqY81F/+tLo8hRQ6ZPZnc7tacSQFd4
+	LDaFhRWW/XtZpJHIRr7FX2KJtpYOkoWbENsK2zI9CiAQTEbzrBlixDS+g1GgVAnZ
+	sjYe4L/2cZuvhL15hRFZ85apdIJTQ==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43c34b-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:16:02 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYHiK2500534;
+	Wed, 9 Dec 2026 14:16:01 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcxehf2ga-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 14:16:01 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EG0G910945356
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 14:16:00 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 078D058056;
+	Wed,  9 Dec 2026 14:16:00 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6E70158052;
+	Wed,  9 Dec 2026 14:15:52 +0000 (GMT)
+Received: from li-7bb28a4c-2dab-11b2-a85c-887b5c60d769.ibm.com.com (unknown [9.39.27.209])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 14:15:52 +0000 (GMT)
+From: Shrikanth Hegde <sshegde@linux.ibm.com>
+To: maddy@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, gregkh@linuxfoundation.org,
+        rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
+        driver-core@lists.linux.dev, mingo@kernel.org, peterz@infradead.org,
+        tglx@kernel.org, sudeep.holla@kernel.org
+Cc: sshegde@linux.ibm.com, christophe.leroy@csgroup.eu, kprateek.nayak@amd.com,
+        srikar@linux.ibm.com, tim.c.chen@linux.intel.com, yu.c.chen@intel.com,
+        ritesh.list@gmail.com
+Subject: [PATCH v3 0/6] cacheinfo, powerpc, sched: Move powerpc to generic cacheinfo
+Date: Wed,  9 Dec 2026 19:45:38 +0530
+Message-ID: <20261209141544.388107-1-sshegde@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,154 +95,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|YT1PR01MB8313:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5392ffe4-0778-4aca-4e03-08df55fefdba
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|22082099003|18002099003|56012099006|261022075727099003|261028144727099003|261026140227099003|261022105027099003|261009223027099003|10067099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	EEZoRyhtwWoauAEhvwJkxypI1TcUErGpbnp8bZ9qAjh6BVxwl2/sdXAqBhJGbNdYsY4TYO+2I4EJzcJzKSLrRnQScMk7j9Mcfi8GoVejT6+JbPodC51acgQ0eT2kAFfQ1LChYnro2dUcVpuh3ts+maPxKq5bYwMBmYIYU32G8iJpXMQztz3HRdztKsADrCbN3Yf2mGttqNZBpd/Ok3Tggk74e0TZQQ9LUlfhKJgIm0UPw562IyhgQSBbftsVOun823b8y3oz3zv/0IHOV2lHsPwwoGUxt6ku04Ysr+jvCnFGw+Y0UyJIGH8T77JHtSFC+5hKqAMIb01jXDfzCIlAcm7V7pmimzBi3/gv9WC9bHqpS80LEqOm1rvjC7qnWAs2Di17/nKOdeTB/OsYpsro9qcvktlQfu64UhVThr2QftVRVq/4xF+nc3OmHg6hOMwnqQB6YUdM8pLHxV6/ifGuhZUtaMlMdK1dLTOJs3Um5+LPfJpSpL3RnFhF/YF5AezdkKoIuyDHasxG46UVeZa89+gM5WCy4miAZD+mRlhbPR6TXb6ISLyx3tLvLZvaYGOo9vmEiIMc2xmb0u85967VSAcIVrxMezsMrHEvQJzDvQk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(22082099003)(18002099003)(56012099006)(261022075727099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RElnSlh3NjczMVkrT21YTk1KYVdyV1Q1N0NLUDFpdTNrdVBQL0l2YmZKSm5E?=
- =?utf-8?B?MlEvVGtLOHh0cHFsV2V5UGdxZEhhZXlpd0pjZXZwOHVLTkx6R2pVYmdqZUxz?=
- =?utf-8?B?ME1sdU9YQTZhUG0zVEppYUxzVUkyYTFONXN3aWgzN1pCby9Gc3J2SGR3VDhG?=
- =?utf-8?B?Y2ZjZjdPQytmeFM1cmkvSFgxS2RvSjlJdllRNnRRSzBYT3pKcUdlRGZFTE5z?=
- =?utf-8?B?UDhWTlVFakhmSFVaOUprdGtWQ3pQWjBvVkc1dmp2SUJnZlVkZkowZkVEcWhm?=
- =?utf-8?B?aWRjWFdBUnY1WXM2bjEzanliQzFvRkRXWjY2QlRsZjY0aGRBNDFkQUg1UEFU?=
- =?utf-8?B?N3M4dTlmdXdJRUo0eUlNazVHQXZ2bmlFd25KQVF4TEoyUlhQaGdvMW1NdHhk?=
- =?utf-8?B?aW9Lc2JOeGhicTN0L1FYVkpoRVFqZnpCWitMbkdRS1NVTzRsK2YyeEFoU2l1?=
- =?utf-8?B?bHdDSG9Pcm5Ld2F6R3NsM0ZzN3NQSFgrMEFiRzFNOGdyaWRtS2xoYlpMTDA4?=
- =?utf-8?B?ancvTzFvVnJ1M2tZTlpMSi9tbnNzVVRpblg2M1E0TTdFRmZ1MGl2Mnp1WUtU?=
- =?utf-8?B?b1oyNXVlUHFqL0Q2TEsweVh2UG5HQ1Z1bEwwY0QxWCtZOGpQQ3dDS0xJVGg3?=
- =?utf-8?B?NFdRZUZ1cno2NVBCa05EQlpaUnlxZk56UkwvSVJmaWlydDdiV3dQMzh3c1Y5?=
- =?utf-8?B?QVNBK1NjZDNkZjNJM2RDbGFDa0FwYTJXZ1NrdUdhUHZUL1gyQnNySkZmMWZx?=
- =?utf-8?B?eDhpa1lITjBBMnpvellBb1c3VCtzU2t2bVo2dnVhSi9aTndiUUgyb0FUZEhG?=
- =?utf-8?B?TXgyTTViTmZnejV0ZmRsZVBiMmx4VUtVVm1iZTF5Y2YzOU9UelZDK2dURGE3?=
- =?utf-8?B?Q1I4R2o1SnlxYlNjTDd1eUczcW1xeGZXRGZ6TTIyYU10Q2NCcHEvK2tJVUZB?=
- =?utf-8?B?TTJZK25sektraHdYVThTUnIvOEl4aTk5N3UzM3c1OEEydlU3K0tBeHcrcDU4?=
- =?utf-8?B?Z2ZUeFplMlJPWmxEOXVUR3BxVUduWVlXN1VnMDdGVENpTVphTXQ3dThXT2g5?=
- =?utf-8?B?clBGdkRQUHBYSm1GMHhNcTFnclZ4dlZDWm1ZZFpkVlJxcWxKYVoyaWg0N2l6?=
- =?utf-8?B?WGo3d0Q5RWNqMWsweWYyaWNGY0VwdnpXL2x2c2NtS0ZEcmZQWExLaWVSOTJU?=
- =?utf-8?B?QkZYTmlOM0dDT0NSWmo2T3Z5bFFoVCtrdnlta3RSQVdXemxJek1KQ0I1YnJj?=
- =?utf-8?B?dmE4QTY2RFB3N09JaGpyVDZKNEtvVm5SejZmUm9GNmdUYXRHdDdaYmFnM0VQ?=
- =?utf-8?B?OEZscC9GZWJtblY5NklHcmNPK3JIZDdOTDVuVkx2MDAvZndCdUlVcis3NEdD?=
- =?utf-8?B?eWZkK3RIeGkwZWo2VFNPWUF2ZHlyMVNmak5zUlpicUMyN3RCMjRjVWg1Z1pP?=
- =?utf-8?B?THB1WXBoOTdnVEdJN0Y1RGFrWXdCclc2ZGJTR012SDlpM0d1TWorMDQzTkNU?=
- =?utf-8?B?eE9WUUtXNTI2cFJSM2NuLzFhVHdXMU9RN3UzL0JZbFNBME5TM20ydHpaY1Ix?=
- =?utf-8?B?ZlZHdm5XdU8veU1hd3JGbmtORi9iMDU2a3R1Z0ZINnBhWEJJQlYwdzFpTHk1?=
- =?utf-8?B?bDBFeEhMZUdka3hIdEt4SlZTbEREc2dDd05LenBQMU1hQlZqNHEvbTIvRGYv?=
- =?utf-8?B?NU5YbDRmSm9JSUJzM2lGcWU1dmhWcWhCOUFCWUFJTFBaQWo4eXZtNkxkUkVx?=
- =?utf-8?B?Wnl2Y1NSUy9tSzk0Mm5pRUJvYTRwempGQzdqQjVCTGtpeThqU255cWRQNGZJ?=
- =?utf-8?B?emhmRjBBNE1Ga3VaSHNwVlVtamhTd3Z4NWY4em15UHhLTnZmZGY2VEtBVGpG?=
- =?utf-8?B?NzNtWkxpMUJrWGtCNnNjR0RrWEJKZjFLSXNmSDBBL3NmK0Jwd3BrQmJCeGI2?=
- =?utf-8?B?RHR4aGR4V0gyN2tMdzdMSS9UcS9HaGlDTHZ5bjJZWjhzdWNqdWtqaU5sNVZ3?=
- =?utf-8?B?UXhjZUdqSWxuQ0lYNXFBTlNKeGdKWkQrWkpSQ3dKVzVGbHJCcG5Ebi84eDRk?=
- =?utf-8?B?Vm1hUTBJMWR3bWtTODF3ZGl6eTgwTDdSWVkvR3JyalhGNmk1WG1JRlduVHBB?=
- =?utf-8?B?djlOdlBWUXFlSGRZeno1WndDbmpSb3AwZmM3WExqVzV3aWM2cHd4Yi9iQWVQ?=
- =?utf-8?B?SUFEYXNISFJvZUxJcnhGeWhIYmZHY2tpcUNZYWhGc2wrOUxRbFNIdlFuTUU3?=
- =?utf-8?B?c1hDRmFjYStvbFpubFU1d0N3UDQ4Q00wMk43Z2FReis4OWRhTitaRjU5Z09K?=
- =?utf-8?B?clJLS2dBa2FEejM4M3B4aCtMNXpxZlFqbFJGd25NL0R4Q3ZNRERKMHZpTlZk?=
- =?utf-8?Q?CAXiB2XY90GCc3UPAh3z+AaUm4YHJdN0SilJ5?=
-X-OriginatorOrg: efficios.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5392ffe4-0778-4aca-4e03-08df55fefdba
-X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:16:17.7880
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: If3ZEVVOQvyKdZ71+0uJqblAfR1lDv+NPIxZsTbcXi7Le0jm56dws16LRq4rXp2hSVSONdoWEXwv/zzyovTIGAWfXDS7dS9q19qmSCOAtts=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: YT1PR01MB8313
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfX/IQcEYPSQ5U0
+ ADuNiu5wOUeM16I57zGUE8DjPaGi6+WjHrz2Mi/F61kNuqVMUZVdjPuQG1KqHN/GPk7ONLLgcqb
+ UTJAGJBDvgNcHM5LwfB1k2gcF82nQFNCr70UXEBGWoRz84mrwJju35f0mYg1tKjqOXjmmSqoERy
+ BNkoBa/c+Nkb01/6QRpXe9ApZtoklgy/t4Gc77HxQktLHM05NayxSOsmcfo+IK12nfjqzc1059E
+ EDdh6oTyTw9WK80mq9YSq5gS0kUkcbnadQA7fmrwsj5UYD6wmxTRvxkuQTSYjJoDmEsv1lDJeqG
+ aaqPeloDquJapuVWxwQs8tACGGh9ID4c3VGvRVUkzrNdaE1/uNMl/XD2/gKDU10OjF2m9AUoD/9
+ UlMT8TSZPBsSSdnDaCjowhDksLMUZ2Sn8SjUm1XB6dAY3zAupKJrtevLhwCI9EsIi12AzJfP3nW
+ ZJDJN36i+0cw63Fyc0w==
+X-Proofpoint-GUID: VnNOvZ0j_2c999PztjeSCzyXkqm_Ikfv
+X-Proofpoint-ORIG-GUID: oLUzr9uL3_VpaOYIR_dWltqzbFVbER0x
+X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b1962a3 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=cbreRthL68bSeTLNck0A:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MiBTYWx0ZWRfXyXF/Ui1vSFrd
+ J7YfLvmfWSjGujcA0cqKP1Ebt0VMlw/VfQ4jHA9m/5sikwk7fPkVtoxDTmqdEbwmjEnPb9buiHz
+ Wqt5Vi37x5MPp9et9Yrhh3Le+pLO+GM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090052
 
-On 2026-12-09 08:12, Peter Zijlstra wrote:
-> On Wed, Dec 02, 2026 at 03:52:33AM +0000, John Stultz wrote:
->> But the donor can stop donating while the owner keeps running. It is
->> woken,
->
-> I are is confused; owner->blocked_donor is per necessity a blocked task.
->
-> Per patch #3, any such task waking will cause a reschedule. And thus we
-> re-evaluate the whole thing.
+Please refer to v2's cover letter for all the details on context,
+why it is necessary for llc_override to work, extention to generic
+cacheinfo, cacheinfo leaves destroy/create necessary due to LPM/DLPAR,
+scripts used to validate and test scenarios covered.
 
-You are right for a wake-up on the owner's runqueue, on a preemptible
-kernel. Patch 3 requests a reschedule there, and __schedule() then sets
-blocked_donor again. The owner schedules at its next preempt_enable()
-at the latest. Until then its CPU reports no RCU quiescent state, so
-the donor cannot be freed. The changelog should not list the wake-up.
+drivers/base/* maintainers, Sudeep,
+can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
+should I split it up? (which may be confusing without
+context)
 
->> or a change of its scheduling class
->
-> This one is fun. But I'm not immediately seeing how its a problem. That
-> is, we should reschedule if the priority of a blocked task changes,
-> simply to re-evaluate the proxy chain, but without a wakeup, the task
-> cannot go away.
+Thomas, Peter,
+A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
+setup the of_node referrence at the correct place. i.e part PATCH 4.
+It is for powerpc only. can it go via powerpc tree?
 
-The case is a switch to SCHED_EXT. scx_prepare_setscheduler() takes
-the blocked task off the runqueue with sched_proxy_block_task(). That
-function reschedules only when the task is rq->donor. In a chain of
-three tasks, owner->blocked_donor is the middle task, not rq->donor.
+Peter, Ingo,
+There is removal of powerpc comment in sched/topology.c.
+i.e PATCH 6. Can that change go via powerpc tree? or should I send it
+out later separately?
 
->> or of its affinity takes it off the runqueue.
->
-> Changing the affinity of a blocked task like this should not affect
-> anything as long as it is on the blocked chain. Such changes should only
-> take effect once it wakes up again.
+v2->v3:
+- Don't take the write lock across device tree update since it
+  can run potentially for a long time.
+- Also use cache-size for calculating unified leaves (sashiko)
+- stale dev->of_node for CPU never onlined and potentially DLPAR
+  removed/added with different FW node.
+  Check and update the of_node referrence on before online (sashiko)
+- Use of_cpu_device_node_get instead of of_get_cpu_node since the
+  new hotplug state always sets it before cache_info hotplug handler.
 
-Agreed that it should not. Today it does. affine_move_task() skips
-rq->donor, but it moves any other queued task that is not running. The
-middle task of a chain is such a task.
+v2: https://lore.kernel.org/all/20261127152242.306333-1-sshegde@linux.ibm.com/
 
-> I'm not entirely sure I see this working; per #3 any wakeup, which is
-> required to exit, will cause a reschedule.
->
->
-> What am I missing?
+base:
+powerpc/next-test at 80bdafc64130 ("powerpc: fix kernel-doc warning")
 
-In both cases, the blocked task leaves the owner's runqueue before
-its wake-up, so patch 3 does not reschedule the owner. After the
-switch to SCHED_EXT, ttwu_runnable() is not called. After the
-affinity change, it runs on the new runqueue.
+Note that bulk of the code and changelog was assited by AI under my
+guidance. I have gone through the full changeset and it seems
+reasonable. Also I have ensured the changes to generic cacheinfo
+won't affect other architecture as per my understanding.
 
-Three tasks form a chain on CPU 0. X waits for a mutex that D holds.
-D waits for O's mutex in mutex_lock_killable(). T is a task on CPU 1.
-The signal arrives before CPU 1 picks D.
+The testcases are covered and marked as success if cache values are
+preserved. (all done on powerpc )
+===================================================================
 
-  CPU 0                                 CPU 1
-  -----                                 -----
-  O runs, in the kernel, preemptible
-  rq->donor == X
-  O->blocked_donor == D
-                                        T: sched_setaffinity(D, CPU 1)
-                                          move_queued_task(D, CPU 1)
-                                        D gets a fatal signal
-                                        D runs and exits
-                                        D is reaped
-  tick: quiescent state
-                                        grace period ends, D is freed
-  mutex_unlock()
-    __mutex_unlock_slowpath()
-      raw_spin_lock_nested(&D->blocked_lock)
+  - Normal boot on dedicated LPARs		- Success
+  - Normal boot on shared LPARs			- Success
+  - Normal boot with lockdep on dedicated	- Success *
+  - CPU Hotplug (Dedicated and Shared LPAR)	- Success
+  - CPU Hotplug with lockdep			- Success * 
+  - LPM cacheinfo teardown and rebuild		- Success
+  - DLPAR CPU remove and add			- Success
+  - DLPAR CPU remove and add with lockdep	- Success *
+  - DLPAR add logical CPUs not present at boot	- Success
+  - DLPAR reuse free CPUid from different node	- Success *
+  - Normal boot on PowerNV			- Success *
+  - CPU hotplug on PowerNV			- Success *
 
-This comes from reading the code. I did not reproduce it. O must stay
-in the kernel without scheduling while D exits and a grace period
-ends.
+* indicates the testing was done with v2 version.
 
-If an affinity change of a blocked task waits for its wake-up, the
-affinity case goes away. The SCHED_EXT case still needs the clear in
-sched_proxy_block_task(). I did not check whether another caller of
-deactivate_task() can move the middle task of a chain.
+Shrikanth Hegde (6):
+  cacheinfo: Allow architectures to provide custom cache IDs
+  cacheinfo: Support unified caches described by d-cache properties
+  cacheinfo: Add firmware topology replacement helpers
+  powerpc: Set CPU device OF node before generic cacheinfo setup
+  powerpc/cacheinfo: Move to generic cacheinfo
+  sched/topology: Remove stale comment around llc_bytes on powerpc
 
-Thanks,
-
-Mathieu
+ arch/powerpc/kernel/cacheinfo.c              | 993 ++-----------------
+ arch/powerpc/kernel/cacheinfo.h              |  13 -
+ arch/powerpc/kernel/sysfs.c                  |  62 +-
+ arch/powerpc/platforms/pseries/hotplug-cpu.c |  37 +
+ arch/powerpc/platforms/pseries/mobility.c    |  35 +-
+ drivers/base/cacheinfo.c                     | 192 +++-
+ include/linux/cacheinfo.h                    |   4 +
+ include/linux/cpuhotplug.h                   |   1 +
+ kernel/sched/topology.c                      |  11 +-
+ 9 files changed, 394 insertions(+), 954 deletions(-)
+ delete mode 100644 arch/powerpc/kernel/cacheinfo.h
 
 -- 
-Mathieu Desnoyers
-EfficiOS Inc.
-https://www.efficios.com
+2.52.0
+
