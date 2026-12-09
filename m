@@ -1,88 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848760;
-	b=0DgpCCMHxmaX6B9XL4SKzeg/8ZuXWdtRYxuUVR6q5zhKMkMj+yyXfpQvA5fGvbmPKnwE
-	 MwSAa4AIggk9iNgqJ7OrcCK5dxkW2g+wOplnVs7mxSm4coT2p1EGoMDvBzvDGvbIy2Yt0
-	 iktV/xc9hEsRk2v3eZ1B7gHE6ieAHYZFL5A10dCKwv6sfl0gSuvGX7HY2LfAyfnu3gbHG
-	 KAzP5f4mUfbkZuHWnYooab0QqpWsj7SI9F3ZISzaw01FBPoZF+GmN43dODvSxLJ3K50zs
-	 HNguQZiEzjkzES66/pcQTv4F/9EPyqmQF9DLXKJVwSWrDV6ML/zGnslyiZ0fNp6XT5g==
+	t=1796848815;
+	b=Q07YHgK9johL5QlK8SbUc4o5PRKP2phprMNJmmvaok7aZAY1r3HsR9CqyFWBFFIn7143
+	 QgyYlwgT1RCFzjS8wb2S2K0i92W4V5lfWOVcd3nk9bgPZaFdlVNiruuggcyv8FZKbDHa5
+	 X4yw2i0My+QbtVTkxX0LTyzbkcf9Qg6f//PhO7epXJwdWssYOiAlDZTaIvDXOHjFX0aOV
+	 ty6GE3jxY+vlw6cEEV01SJFdJN5o0MEAMVH4dMehd295IJHTJdTbYqxo34syUd10/4agF
+	 deOK7XgTae6YWfZOI62uw8FC2X4Dh47UWei6yDi1BxuCUEH/1DdQfU+fNDYLgJi3BHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848760;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
-	b=GHFrObZ/l5VHQE5mUUga6zVlOoOjV49QsxZSw8c70NxJu85WZyyFybeu5bfV7AvkeYP2
-	 WeHwnFN3bl+A83J1GSGRvaDOCjtyssLMxV1mSSHBuGWgvIc40uvhuqT7Y6tjLxIvRzxRl
-	 FLYY9+jktGdWNUanNjZ4UnDcOV3JfAORrTm3sWTswCeLRbqe9WpHwwRAjCbYtNErEC5aP
-	 2BWytml/1wuoEs60q4bDCZDbR80Rlr4bCDp91FYArUCtHtK52+gjRU3dB4h0UQjl7p3ez
-	 CHaaBSmtv1WGqGlXfF82kA699yjQTSv6XfBIfGceK+Tr+Ng0MnVCWJh2XxFsSkFf3TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848815;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=xdH5lgU7uwrUIwyVHQ/KsSiaqbvjTvMnfWgOCt8sksc=;
+	b=TMNCao0IZmYLlQzuWimCZetB3MsG4KATyGWu/gYLZ0AILkCQCLu05T+QwlUmlxSWKYbA
+	 /OgachHt8JzREAf+wsoN96CNBN2TenZBx1RekSE3a5q3JlffvrNG7B4jI6/JtTT4l5Hcx
+	 6WBbON7Z32HaCK3OXdT/0mD94h0VQHR/CUQC9CHfKoQHt/tNkSokTdqVldNL9sETC6elr
+	 PK8ZVMU4IJFd1f9hQ/RGTqeeruJJBLsZY27oqW9/HTpB0dgm3CfL2VQBklwNTDHIWTvKD
+	 2gLTf3NtG72t/mlUjoCSyB0RjT+AZj6Xv0kDPOGv3PxGCroLj6pFoTkueJhMhhhv1QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2QEhWNk;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=L3dXqT6t;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B60F606A68A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B60F606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F54606A33A;
+	Wed,  9 Dec 2026 20:40:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90F54606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K2QEhWNk
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-845788309b4so644893a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796848759; x=1797453559; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
-        b=K2QEhWNk3ejR37h1Bu0HvFbScc5ygSjXP+Ypv2LCRRFWEvxDMd5IOsX10W6oxD8J2B
-         5pB8lbpDZjr+0FM+KEt19bKowhOVg5O5ynXksWhmd6JGDNYeYRhg9FE6A+JLQMlhDrwh
-         WopyLhVu6cE76LA2uT1M+WlZTXgUsP+NbkyW8Ewm1a7HJS34kysR5cSw9YNjet3sWQyA
-         k6ihRSStQ9qFulC1sC6bml1YmjkSw+h9PUIZ22fRgSVE9+6tfC0LdkZK2MlFg/RENth1
-         KVZfRNlfCDGKsqy481APU3YbmIi1g6lXx7QV3F0rzj8qO8ogrJU43wrqStcvbXV/rNBn
-         Jbtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848759; x=1797453559;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=JQQTW9LUi3W/A38GenLhjrk4pcgoQNlJiVvU1Dkkmz0=;
-        b=B/dBcRiKp77OMdq5gWZf7w/a8iPxYhdOs3tOaybKEcOuClGj4FdjcnUuFkXtzUJp5T
-         1aJaATb728Ro6+FMqt0FEthfsiY77lT4Sx6lFTRaY8cyo2GbCzuvY6YssB0WVTHpAnEA
-         nWqi95vqEq7SIyG/81Uil+FlneS1T1NVbK/icke5UZIsyjRZjlgC4CxChp78chAqcP3n
-         1oOyvbsN14WGcDAf3TVyhHtjgzyUKlPjtOMEnkwTNlD373NlC/NcxetG8vPQpn77fnIX
-         NQZwoRuDa2l62axe4prbfcDfqdNlMZwUcFjF4CB0WO/tVCsxNgJ5Lwnyn4CHuov0cexV
-         5Jnw==
-X-Forwarded-Encrypted: i=1; AL+hErEbzyCkQHljMTvXbBDqGHhZfSJMroHRpKNUyFqHfxGZWI8OBz9F8ftGRdPcCmBbC1UkY9m3unD7vUbblf8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xOCjLwnMT10dnb9N88kv34eEPvMFrFC8TZm5WFxU/izf3NbWe
-	rG+hW7TQGP0+UScPGYFobg6yPDkvHqq3U00lEa0uScizCsOzCW/k2PHF
-X-Gm-Gg: AZFdTZcykruh3dnf7KcVBbsV3HdPqz50fXihhMeaTc/dA5B8fTjO5ReonzQVoujQalJ
-	wmZWCIdX8eyg7hawI630UWoDYEZbJL8afg+Ipx3ZUWfboihU/y15wDo5fVMaHuuWCIIGzlEVuz1
-	YG8wij0BFo5GsUoFpiKHB3QByG9iDlSpJD+NtziN8JosJYxAttyW/OkXkEQxIDPXN5mOoLTf4aR
-	wftu5NxfqW4+GopTTVY/3xyF3nUKqvtHj3M2CUuEEZE3SZRC8+XPlhTRLldImoI/GviD0THUOn4
-	QxES1KR0n8J6zuESwZHydYybCKCSwQ6+yIAvuPBOp/+GgUnaG3WjmXWdR1Dnir6tfSpGJHNeeVd
-	zzwAzlKAV/XlAHm3HQa+6PGBKk03TI4aPzZ/MSnojIrlB2tTpExaHdtplAvj1PWvcrxFxv7LX6+
-	yeEO69qWLEq0S3WBkerNA0vT5Gq3Dwa8iy5l9lPpdoDPlU8eBKOU0Bq8whb0fqfmSMZ0GPkMqc/
-	/yDRdGv8s4/GQX1UeDP4lidoagfNEdyR9RQTIKeqlE6uOrP3ji5kHxk4xe5Jx4Lm3iFZIfOVyBy
-	B0PLTIFfT31ktym2yDGKfY1nWFFOlBMNQp2Jg56lJIoKms4BIkb+p1QicnhBxFomSI4dA2evRPC
-	9/Kds0b74ClZM8RGBlVJQs7PaHySe+6lVFRb8C/7FLQlGWOtBBIPsTnAqBELCxFiXPhiU24Gs7x
-	OVEENsjsOqzO0bGqkcfcSFsUFqjhdWfTHnY1DC1+4ACiyvJpI0EqDTkQ==
-X-Received: by 2002:a05:6830:264b:b0:82a:bf47:a080 with SMTP id 46e09a7af769-8643c526437mr2987037a34.27.1796848759050;
-        Wed, 09 Dec 2026 12:39:19 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d98851csm3543259a34.23.2026.12.09.12.39.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:39:18 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 09 Dec 2026 13:39:05 -0700
-Subject: [PATCH] mtd: rawnand: match the full ID of the Toshiba TC58NVG1S3H
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=L3dXqT6t
+Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c000:c46b:42a7:e360:499f])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7058b3d5f;
+	Thu, 10 Dec 2026 04:40:09 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,63 +48,121 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-submit-toshiba-tc58nvg1s3h-id-v1-v1-1-c783ab628c0d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQrCMBCF4auUWTvQxFRSryIu0nRsRjCVTAxC6
- d0ddfnB438bCBUmgXO3QaHGwmtWmEMHMYW8EPKsBtvbk7H9iPKaHlyxrpJ4Cljj4HNbjByTLrE
- ZNHN0zoXRD96CZp6Fbvz+XVyuf2vjTrF+u7DvH80pUImEAAAA
-X-Change-ID: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] drm/meson: encoder_dsi: assign priv before drm_bridge_add()
+Message-Id: <00E1E4CD-DCDD-4193-B9EB-6EB3231FA5F1@stu.pku.edu.cn>
+Date: Thu, 10 Dec 2026 04:39:59 +0800
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: dri-devel@lists.freedesktop.org,
+ linux-amlogic@lists.infradead.org,
+ Neil Armstrong <neil.armstrong@linaro.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25c88f68703a1kunm3ed79bd95d2ca
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQhofVhpCQ0gfGUMeHRhNHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0tBGE9NGUFPSRpMQR5ITUtBT0
+	JCHVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=L3dXqT6tRIwxk0/LUrYf1Zr9171mTZm5rvM18GUXyT1NCalTOdr0De/zJYkCFU2UxdL33dd38RZMX4gth4ItOt11yo0DkTwXEGU9VBm1/K1GlbfEd2izNZqBaGrwdX89x0zufXNgnZ5p/cc/Y0hDIDrE2FwaCdhgrHxsGLG7SH0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=xdH5lgU7uwrUIwyVHQ/KsSiaqbvjTvMnfWgOCt8sksc=;
+	h=date:mime-version:subject:message-id:from;
 
-Older Toshiba 2 Gbit SLC NAND chips return the same first five ID bytes
-as the TC58NVG1S3H, and are therefore identified as one. The 43 nm chip
-on the Seagate GoFlex Home, which returns 98 da 90 15 76 14 03 00, is
-then set up with a 128-byte OOB and an 8-bit ECC requirement instead of
-the 64-byte OOB and 1-bit requirement the Toshiba extended-ID decoder
-derives for it. Data written with the previous layout can then fail to
-read back.
+meson_encoder_dsi_probe() publishes the DSI bridge before storing the
+driver private data: drm_bridge_add() runs at
+drivers/gpu/drm/meson/meson_encoder_dsi.c:135 and the assignment
+"meson_encoder_dsi->priv =3D priv" follows at :137.  The bridge comes
+from devm_drm_bridge_alloc(), which zero-initializes the whole
+container, so ->priv is NULL until the assignment.
 
-These five bytes describe the density and organization of the chip,
-which are the same across generations; the process node is only
-encoded in the sixth byte. Match all eight bytes the TC58NVG1S3H
-returns, as most other Toshiba entries do, so that other chips are
-decoded as before.
+drm_bridge_add() links the bridge into the global bridge_list and
+releases bridge_lock before it returns, so from that point a concurrent
+of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
+meson_encoder_dsi_atomic_disable() loads ->priv and then writes
+priv->io_base + _REG(ENCL_VIDEO_EN) with no check in between; an
+atomic_disable() that runs while ->priv is still NULL reads
+NULL + 16 (offsetof(struct meson_drm, io_base)) and the calling task
+dies in the oops.
 
-Fixes: 0ee27d8e4c99 ("mtd: rawnand: add Toshiba TC58NVG1S3H")
+A v7.3 KASAN kernel with the unmodified driver, with a test module
+looking the bridge up from another CPU and calling atomic_disable()
+inside the window held open by a kretprobe for 1000 ms:
+
+ BUG: KASAN: null-ptr-deref in =
+meson_encoder_dsi_atomic_disable+0x29/0x50 [meson_drm]
+ Read of size 8 at addr 0000000000000010 by task repro/80
+ CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 =
+#1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  meson_encoder_dsi_atomic_disable+0x29/0x50 [meson_drm]
+  b85_kicker_thread+0xfa/0x130 [b85_kick]
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 0000000000000010
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+
+No in-tree caller reaches this bridge inside the window: the
+atomic_* callbacks only become reachable through drm_dev_register(),
+which runs later in the same probe.  The window itself is two
+statements of probe time; the report above was produced by an
+out-of-tree, root-loadable test module that looks the bridge up and
+calls atomic_disable() directly, with a kretprobe widening the window
+for testing.
+
+Assign ->priv before drm_bridge_add() so that the bridge is only
+published once its private pointer is set.
+
+Fixes: 42dcf15f901c ("drm/meson: add DSI encoder")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/mtd/nand/raw/nand_ids.c | 4 ++--
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+the meson modules built from the unmodified v7.3 sources and bound to
+stub platform devices (no Meson hardware in the guest): a test module
+looked the bridge up with of_drm_find_and_get_bridge() from another CPU
+and called .atomic_disable inside the window held open by a kretprobe
+for 1000 ms after drm_bridge_add(), producing the report above in 3/3
+runs.  With this patch applied, the same flow gave no report in 1/1
+run and the callback returned normally.  checkpatch --strict is clean.
+The probe order is the same on master b83b037f934e, where this patch
+applies.
+
+A reproducer is available privately on request.
+
+ drivers/gpu/drm/meson/meson_encoder_dsi.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/nand_ids.c b/drivers/mtd/nand/raw/nand_ids.c
-index 9b2dd246398f..ca1162ea761b 100644
---- a/drivers/mtd/nand/raw/nand_ids.c
-+++ b/drivers/mtd/nand/raw/nand_ids.c
-@@ -30,8 +30,8 @@ struct nand_flash_dev nand_flash_ids[] = {
- 		{ .id = {0x98, 0xd1, 0x90, 0x15, 0x76, 0x14, 0x01, 0x00} },
- 		  SZ_2K, SZ_128, SZ_128K, 0, 8, 64, NAND_ECC_INFO(1, SZ_512), },
- 	{"TC58NVG1S3H 2G 3.3V 8-bit",
--		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76} },
--		  SZ_2K, SZ_256, SZ_128K, 0, 5, 128, NAND_ECC_INFO(8, SZ_512) },
-+		{ .id = {0x98, 0xda, 0x90, 0x15, 0x76, 0x16, 0x08, 0x00} },
-+		  SZ_2K, SZ_256, SZ_128K, 0, 8, 128, NAND_ECC_INFO(8, SZ_512) },
- 	{"TC58NVG2S0F 4G 3.3V 8-bit",
- 		{ .id = {0x98, 0xdc, 0x90, 0x26, 0x76, 0x15, 0x01, 0x08} },
- 		  SZ_4K, SZ_512, SZ_256K, 0, 8, 224, NAND_ECC_INFO(4, SZ_512) },
-
----
-base-commit: 91d67e9cb907c85ad19e23bbb5657f467833c532
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
-change-id: 20261209-submit-toshiba-tc58nvg1s3h-id-v1-1dc444a98582
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+diff --git a/drivers/gpu/drm/meson/meson_encoder_dsi.c =
+b/drivers/gpu/drm/meson/meson_encoder_dsi.c
+index 912cd676bbe2..6c6c6194bf03 100644
+--- a/drivers/gpu/drm/meson/meson_encoder_dsi.c
++++ b/drivers/gpu/drm/meson/meson_encoder_dsi.c
+@@ -132,10 +132,10 @@ int meson_encoder_dsi_probe(struct meson_drm =
+*priv)
+ 	meson_encoder_dsi->bridge.of_node =3D priv->dev->of_node;
+ 	meson_encoder_dsi->bridge.type =3D DRM_MODE_CONNECTOR_DSI;
+=20
+-	drm_bridge_add(&meson_encoder_dsi->bridge);
+-
+ 	meson_encoder_dsi->priv =3D priv;
+=20
++	drm_bridge_add(&meson_encoder_dsi->bridge);
++
+ 	/* Encoder */
+ 	ret =3D drm_encoder_init(priv->drm, &meson_encoder_dsi->encoder,
+ 			       &meson_encoder_dsi_funcs, =
+DRM_MODE_ENCODER_DSI,
 
