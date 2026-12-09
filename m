@@ -1,121 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834801;
-	b=K15LqbDdB7GQnBnWcvcOhHgFrFYdIavLfcq9SC/j18xMb94TlEEbIPaeGaIqW8LL5Eok
-	 Vvz+jq/4mJ1QRR5Qoc7aXMSNhb83JXueqA0YvDXMOGN9P8nhH5oVs/AW9Lfh3Wr+oVtfs
-	 nTHcQZZjHy2U3i0UbIB65YHBZP0V5Hbfq9mNQSjCFZAj4tbTIFOlZuh2PlQ4WNWCEt4Cq
-	 FOzXDLrZAGuEG4neyXrk7KY6KfsALtr76M8uaiQFV3BN+oXsOjjWVu7qtzPyBIt+1eCbn
-	 SrsN13Ey7jLDyB7LAbR2+pJNYDvwOPyqkFLpMKjTh8f2wbUOGGeSkDnhmi8jFfi/NLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834801;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
-	b=PO/hNoyA1SZgfV8JjOYIDNTjwvF+b3yBOhtGnKlnlSkqPuFcw/qLObfkoxanks9/x9Jk
-	 mP8aL+BZjrqw/SQVq0iEs78Mv4zckKjDsUgQCFIA8rqjgqx9hpRDuW1had869inY0a3jw
-	 qnIvxAv3Zz2jD4GXFXwJySOggMl8YV4MzPmX4zdvetrVAP9Oi8vPB2qGbUqT6moVOiGSK
-	 poLhqQGL/3hnfc3aFs1BwntJ6RilvkY0gsSuH0b0gRqe/MnghUqVmIdcMF2BNW9W9UcH/
-	 GgJ+6bVPlN0x8iUNCqUfr6siAZPNupVFvNLE5KUm5lFJ68khgNK0lzPWTbRSsp5QSHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ctvHNuwc;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ISqM7B4A;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796834805;
+	b=OjA7xA5OPH8QhRK1k5ar/pUokLniBmTSbuvFQYKEupZy+bFbeK9OeONknjAQyntnxLYO
+	 7eDQfbTnoQzLeBhQiyNkNamlHmRzNggVcfGDCT2BzksR7Si98G9OtLE4G1LJ6NUly/zp3
+	 dupxp+hAMqCteHi8E3apw2laXz4YxFRCx5zvRUg8dcaTir+rb10Gi57DHAnDYODADytWb
+	 JEF5alrqrZweWpZ3wx5fFGx0mvPE+vGwkm/7hxAkrh9qVv3mC0roCFc9NQSHYSMRGsE+w
+	 MzeA0qqBT4a0DaQYVADQuxSyYfnDMbpY8d/mX/vOYmEzTiXqjCx97m2Q1uqY/d3Y5/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=hRi/Lc8HU4Cl0DOBa2I22MMxyTLN14s8pJkwSdGj43w=;
+	b=u/aJXdBmWMhqexPFbVD9KBXWmX4gqn1IT7cT4RlJlHgxdY0r8oWMvsSIRT7EYF1GxaOi
+	 oFc5+BPjTqa+kdTdMyfMCgHUl1A0ypxXMCZTrplaSLITz/HS7LR1LmpuZ3EtEhkXBFs0j
+	 vcxq4zkAk3KPCNYCVaMkqn15DaLwlzLLw23Aig+0yJKYk5UDsW9110FQbaiJiRtokF2TW
+	 8zhSYvLs68n8nhNWqk9L/06+tPVheE78nbLH6sQvSf3N0saLhQRQbYZ8K9BBdgg6Uf+HM
+	 MKxigHTILqF2KdlMSxz1hUmK6BeHpS2Inc3Hu1a9Qu8g6WaW9Zrk6BFcD5QEG+v5qRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MHQbao4l;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0BF606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:46:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0BF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D0E606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3D0E606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ctvHNuwc;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ISqM7B4A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796834800;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
-	b=ctvHNuwcEfVZ4qPwy7k+Od0Nre86NtMjXEBWi0mR21NY8cnX8tG13oO/W5OnOPRu/kIzMa
-	Nylv2JTQUPXee1MV7rlfHX5f1jpRYza2MKqFozvl5RbBsCFKDarE+Tnmo+Lrg1it/EOWnY
-	N+xKUtv/hvmM1KM31lVdDneL/kxYv+8=
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
- [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-665-8vrZVhCfNGqvlVbR-BExeA-1; Wed, 9 Dec 2026 16:46:38 +0000
-X-MC-Unique: 8vrZVhCfNGqvlVbR-BExeA-1
-X-Mimecast-MFC-AGG-ID: 8vrZVhCfNGqvlVbR-BExeA_1796834798
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4f7d6b98eso795557b3.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:46:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796834798; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HwvOqpYtSaYigOmQQF99RE+D65+ve9a4bLY69gO4CTKRhZN3/sOUiNYvLGGY4iiTF5
-         EVbtO1AzhYYPnWCWaiw2IWYbCBNHeC3Nvlfjh5h7SipwyCITx1zMKoAHmSrNnFBOLyl4
-         smSxfOq5mSdJEHUzQy6vf5EvxpWLF3CV1hwr6wmvegaCJlgt5rD0RyU/YmMv+Y50ouCG
-         cJbHweIwpi99QX+aoMQBnawbWD4CKKumtOug2GKSw8apvGXpENnlSPbpTry+0vfoxK9j
-         4uze7U1uma1K8D8UeMmGm2e67lHDjuE8F+XeXPszTKLmfLL9aWce6LEuauFo8XHPy1Lr
-         MyQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
-        fh=we1+mDdeeMlfbPDKVR9jYNPJvH5HJXbZHmm3ZwI07yY=;
-        b=RvvJuwifbcFW6MQM3qfulSgUy+BkT7ky0bYPAdABvMakLX7bEjj2NtdTKXeGuqwNmE
-         B6gopOw/Dtxt8u7JAHYTmTmNBL4OGOQSHCB7TbA6HP51rPUJJ6ICwHcu2V1/BRDwS9fT
-         W1kdzHMTr8X1T57iIx1jEZ6AmWnIZrsr4/qFknCtoD5r4BzYXhrGQhdCZFPnJlYoTRjB
-         G5VW9yhdqM1Ex2g9TkjKrAXmktEN6TQQu72N8on08GdtePuGfWQkAHHNlY8+GFfYA5MQ
-         pPWPxcQX7DUboxaENnqyXQ/OxedlmlX48mag2xGU2C9CFeiCixZZRYRdJAh6aMFVlJnS
-         WugA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MHQbao4l
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e292a53ff5so705135b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:46:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796834798; x=1797439598; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=linaro.org; s=google; t=1796834804; x=1797439604; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
-        b=ISqM7B4AmvRIBGTlJ2mrSCw0pORoYdSt3VKo5MXjokCuHoz10DXM3nFCDnJAZ6+/yv
-         RLCupvBksqSiCMVKOi4cToBwHa9e10f3Kbv4+Y8E0IHqmvGEcuyrE6jrHzlEtaRYTccD
-         c4qKOVzaX8ymmYBj5OnM9p7iaKTVbubC3C8iCZFakjvpc2dQzaOWMzCtC1H4YVUFwETf
-         vSA2VXBSCPOdXXbbcAI4imgc3sotFVU3LPgL+M/uEMhAx6JBkmaza10ftB7pDDTfixJf
-         8fK0+2s7HjNJqxd5qd00V83UsQ15RIfXPHzrLkaO3HFSQxWMcZ9pUUSdpfRV+ZQgaPA+
-         C1KA==
+        bh=hRi/Lc8HU4Cl0DOBa2I22MMxyTLN14s8pJkwSdGj43w=;
+        b=MHQbao4lwXpXHBlq3OMal0OlouD0aPBPV/dBknALlQl1oFK6yiUnqO4eBE66ZYQEvb
+         3Wtwi29J1l6bZFPrAz51amX4S0tMFLkG9ijXpkOR64hr9TdF5r/0ZpeNM82hk/pl4LtC
+         eAoHMFr8JflHgG1yqUoexIz6U8nw/vzq7b5kIFM+xFAgTRZmojSEFvKLuQ76azzjzqPu
+         kpHWe90BEx0RmzQGWC7it+bGbTH/wjaov8SL92q+tZNP1vlnpkINurNIljUrwAW3qozS
+         MAuLJRdmopCAemGERoGINJELBstZRTwajhJtufmsqCczA8C9WJtoXnm8sQGgzLWtERRk
+         DcFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834798; x=1797439598;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796834804; x=1797439604;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
-        b=btoWLsAVj5k8nNu1JiG39cl4vMCWK3eMTLX1d2kKN7lHKNSSE5K16aBOdounng4T7A
-         nQW2VxGuivAA2ePRHjct7ocXBdBb784D1oHsCkHeWfbaSCb8ujCqSDP/1MvfguSphWrQ
-         sRbvppH/CnAG5xKZvpeQDL16jIMsLnsOOL0O3jwFXsKvsq7uI6r2t0R4KV2ou6umrKeS
-         a2r//gRCZ3nW+MOIn6Ah3v0Cy4CbkchK62cM7SuoX9mPqmnXCgxR0FkUApyiGEpEvCr0
-         Aq5S/OQE+hiLX4OSRVZn3RmJSvoz6WoMTpqer56JyVqK0OpCGp+EPhdNv8QMJ5QeSTlI
-         Z3MA==
-X-Forwarded-Encrypted: i=1; AL+hErFJy5VdLyDowtDtmPWOJldCZPjE0Ma7OCtNebCBZ9bonam0IHeDE8ZcIT30yvBN6OGyvAct2Bs4oPHrbyE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9fNbQmviYONWlrygFLvvSip60g3lu6JhtYkRrVgps/bGPY/BRL
-	RGGTAFzfNdS+Wd09Rxve8CSOPJqBk8BVmdFyrLZEPfmINF+MuraYAal+emxSq0uuLGM0RKt7yRv
-	j926YqdGxbgSH/GCMW/vwosUzgMibcG35t0Z1xB2LsjTAD3GMxufUBTTJKFDsSgwHp70ra8SEk/
-	HjanuZtLoLBKKjfuoxpBi7fPWUD/W+j62cahM8nJ9t
-X-Gm-Gg: AZFdTZf0KuyuXTPZGKtE4fDPRuf3FYZuVtTlNI0r1enyVAIEVkRI0koWIwhLvtaJ6uA
-	6jMJUcwlKy5nMqgi+YXbtZUkQMjFe1VRKFXsiYAoRH80iu8jgbDgqNLpAlpbT067WHaS0JSs4uR
-	R/OLUCCQ+7hjC+z/KooapITa1NLkG0bspmdOiW1cy3sXXU8kyWeqW4JmhGw61dCZG0HkKhVqCuo
-	qKVtCDWSE8Mr5Qia/raQQ8zyv2UTe28GN6CZNPO6vGTwLYCrnconhHMtoc=
-X-Received: by 2002:a05:690c:6210:b0:8b3:b779:fb2c with SMTP id 00721157ae682-8b7487335b8mr109417b3.29.1796834797614;
-        Wed, 09 Dec 2026 08:46:37 -0800 (PST)
-X-Received: by 2002:a05:690c:6210:b0:8b3:b779:fb2c with SMTP id
- 00721157ae682-8b7487335b8mr109257b3.29.1796834797158; Wed, 09 Dec 2026
- 08:46:37 -0800 (PST)
+        bh=hRi/Lc8HU4Cl0DOBa2I22MMxyTLN14s8pJkwSdGj43w=;
+        b=hDoBKM3d0tKHb7L9TxEMbsxK+e2MsrYM3xt5bhD/mvp3KIJsL1fOK05OyRVdyXWyj0
+         XDGfqB6wBXatsP+YUgAwgEB19R7LSAHBYaN9bJxTQu/jeXR7yWVYz/uGIKrTxvIP83Jf
+         Is+fEpRDUdcV46m/xEuksCNDVhu6TPUlvDpvL44pKSAbawFdJw3v4w4YR1cHTp+rttva
+         zlYmgwzAo98yWdigf7J9Ltz5KcXPABv6PYxJNkHr6gIgk6IWcsY/6Mub3Cfc4Y1lXb66
+         /23E5KCF3vNKE8GoYaKsGG44q+O3SBjiblZlO0Ka4cWOiQWfiSgEccfw4PGVrhWeDXSg
+         MCbw==
+X-Forwarded-Encrypted: i=1; AL+hErFDfmEQPfKutz5vNAeYqig0OJR35LJMNMXQrtbZLhgwGrzDpsjw+ZWdJIfbtqZ4AHxX1AyR9IjlBerso0g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9cd3xRumYFHDwb0gTpIW8E8WwdbEoWikyvD40LWVoec1lIBFda
+	L8ymMpaP+/jj+VcJLykg6PelarKaeDDmfwT8wqnp8lcFP6ZE/rYGxT7qGwxp7/g7EwDQ0CV2I+2
+	PCav9
+X-Gm-Gg: AZFdTZcyaOMgMdV160P/lUoYSpjXna0S6k0pYqFf08bZD7UxK8UgyDCg5jtfg7FQuh9
+	nYgCUxDUQbslR/r+LDeM+3KEZYtGz/52J2quwgw73SpOfE5/NOqC6iaIaTVGz5s9PzDXBNhLG2V
+	qugiZp2T25bPQ4Cuo44vQSJOPV6rjZ8CReQIguDgz2oq0vJRF6xsV2iX94xmLwVShjDp98SPOir
+	cG1v9YWfeTMVRaQ+uQyzAuLj+EchEt3KLd+nGGynVofuZHLZbW6xuPBHLbc8aFeHnCmxluccKXS
+	8RfEhMww2lxxkgCNaI8rItnXfcVGnodG5YhhAxKcATGOTBzKSeDvsfcfrPTvN3JL9jzKN4tSGdT
+	UjHfcACUxRj7CLQFcvsh/h4q9ZeTlDFQh296p9FhdboS+92AvHQNqGosDgPYq4GQuKrVNNCM0Hx
+	iUTQDes8mXJ+3ydrw1/1kdGcomWG5B4baBrP0PddbVH2XNl0Mcmt2ij1JnKokl6Zpq2nIq1BMGV
+	YJpjYxrNK+G5XMXLGaq5aQRPMhP5Gtywp5hx/BYjK48LhzSafXswDkKuZ9Tjd/C5rpDIUtHR71K
+	B+RBNopse4JgCxa5C2wgEyG+I+3K11Q=
+X-Received: by 2002:a05:6a00:2387:b0:8b5:94e0:91a2 with SMTP id d2e1a72fcca58-8e4fef06cd8mr3812605b3a.10.1796834803973;
+        Wed, 09 Dec 2026 08:46:43 -0800 (PST)
+Received: from p14s ([2604:3d09:148c:c800:e9f1:78b2:5f84:ec43])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d03c0sm2048279b3a.20.2026.12.09.08.46.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 08:46:43 -0800 (PST)
+Date: Wed, 9 Dec 2026 10:46:41 -0600
+From: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Chrispine Tinega <dev@chrispinetinega.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] rpmsg: char: Drop messages that arrive while the
+ device is closed
+Message-ID: <axmF8ZenKkS8JqyO@p14s>
+References: <20261209065551.1292545-1-dev@chrispinetinega.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,116 +98,166 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209164104.205631-1-eperezma@redhat.com>
-In-Reply-To: <20261209164104.205631-1-eperezma@redhat.com>
-From: Eugenio Perez Martin <eperezma@redhat.com>
-Date: Wed, 9 Dec 2026 17:46:00 +0100
-X-Gm-Features: Aa3M54r0fK5Ajn-V3-0c06m983p1VSzAIJZ_jFwEQsPP61PiA4FM6_e31q5YQdg
-Message-ID: <CAJaqyWc6deOt08sxCcXOmvXO-Xht8OxLLrkYbyZbu_cqxJZVKA@mail.gmail.com>
-Subject: Re: [RFC 0/4] virtio_net: send coalescing CVQ commands without rtnl
- and allow them in VDUSE
-To: mst@redhat.com
-Cc: Dragos Tatulea DE <dtatulea@nvidia.com>, linux-kernel@vger.kernel.org, 
-	Paolo Abeni <pabeni@redhat.com>, Yongji Xie <xieyongji@bytedance.com>, 
-	netdev <netdev@vger.kernel.org>, virtualization@lists.linux.dev, 
-	Jason Wang <jasowangio@gmail.com>, Maxime Coquelin <mcoqueli@redhat.com>, 
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209065551.1292545-1-dev@chrispinetinega.com>
 
-On Wed, Dec 9, 2026 at 5:41=E2=80=AFPM Eugenio P=C3=A9rez <eperezma@redhat.=
-com> wrote:
->
-> VDUSE does not accept VIRTIO_NET_F_CTRL_VQ since commit 56e71885b034
-> ("vduse: Temporarily fail if control queue feature requested").
-> virtio-net waits forever for the device to answer a control virtqueue
-> command, often while holding rtnl_lock, so a userspace device that never
-> answers could block rtnl_lock forever.
->
-> This series stops holding rtnl_lock while virtio-net sends the
-> notification coalescing commands, by moving virtio-net to the netdev
-> instance lock, and allows VDUSE devices with VIRTIO_NET_F_CTRL_VQ when
-> they only use control virtqueue features whose commands are never sent
-> with rtnl_lock held.
->
-> - Patch 1 converts virtio-net to ndo_set_rx_mode_async, which the core
->   requires before a driver can use the instance lock. It follows the
->   IPoIB conversion: the callback only schedules the existing rx mode
->   work.
->
-> - Patch 2 protects the DIM profiles that ethtool updates with the
->   instance lock instead of rtnl_lock for drivers that use it, so
->   coalescing can run without rtnl_lock.
->
-> - Patch 3 moves virtio-net to the instance lock. Interrupt coalescing,
->   ring resizing, RSS and link settings, and the ethtool GET operations,
->   no longer hold rtnl_lock. set_channels keeps it, and so do XDP,
->   features and MAC address changes, as the core still calls them with
->   rtnl_lock held.
->
-> - Patch 4 allows VDUSE devices with VIRTIO_NET_F_CTRL_VQ together with
->   VIRTIO_NET_F_NOTF_COAL, VIRTIO_NET_F_VQ_NOTF_COAL and
->   VIRTIO_NET_F_GUEST_ANNOUNCE, using an allowlist so new features are
->   not allowed by mistake.
->
-> The check uses an allowlist: when a device asks for
-> VIRTIO_NET_F_CTRL_VQ, every feature it offers must be in the list.
-> Unknown features, including future ones, are rejected, so a new
-> feature that sends commands with rtnl_lock held is not allowed by
-> mistake. Devices without VIRTIO_NET_F_CTRL_VQ are not affected, as
-> virtio-net sends them no control virtqueue command. The check can
-> become a denylist once virtio-net keeps a reliable list of the
-> features that need rtnl_lock.
->
-> The next step is to allow VIRTIO_NET_F_CTRL_MAC_ADDR and
-> VIRTIO_NET_F_MQ. Coalescing goes first because it needs fewer changes.
+On Wed, Dec 09, 2026 at 09:55:51AM +0300, Chrispine Tinega wrote:
+> A char device bound to an rpmsg channel reuses the channel's default
+> endpoint, and that endpoint stays bound when the last file is closed.
+> rpmsg_ept_cb() keeps running and appends an skb to eptdev->queue for
+> every message, with no limit. The queue is purged only on release, so
+> nothing frees it while the device stays closed.
+> 
+> An endpoint created through RPMSG_CREATE_EPT_IOCTL does not have this
+> problem: it is destroyed on release, and messages sent to it while the
+> device is closed are dropped by the bus.
+> 
+> On a TI AM62x whose M4F core sends about four 64-byte messages a
+> second, kernel memory that cannot be reclaimed grew by 2.2 MB in the
+> 10 minutes the reading process was stopped, about 850 bytes a message.
+> At that rate a reader that is down for a day holds about 320 MB.
+> 
+> Drop messages while eptdev->ept is NULL, as the bus already does for an
+> endpoint that does not exist. This also drops a message that a
+> transport delivers from inside rpmsg_create_ept(), before
+> rpmsg_eptdev_open() sets eptdev->ept, which was queued until now. The
+> device is not open yet at that point.
+> 
+> Hold eptdev->queue_lock (irqsave) around the check and enqueue in
+> rpmsg_ept_cb() and around updates to eptdev->ept, and purge the queue
+> in rpmsg_eptdev_release() before releasing eptdev->ept_lock. This
+> prevents an in-flight callback from enqueuing an skb after release has
+> purged the queue, and prevents a concurrent open from racing with the
+> purge. Release already discards whatever the last reader left unread,
+> so delivery across a close is not something a reader can depend on
+> today.
+> 
+> Fixes: bc69d1066569 ("rpmsg: char: Introduce the "rpmsg-raw" channel")
+> Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
+> ---
+> Changes in v3:
+> - Drop the eptdev->default_ept condition, as Mathieu asked: check
+>   eptdev->ept alone. A message that a transport delivers from inside
+>   rpmsg_create_ept(), before rpmsg_eptdev_open() sets eptdev->ept, is
+>   now dropped on a non-default endpoint too, where v2 still queued it.
+> - Reword the comment in rpmsg_ept_cb() and the commit message to match.
+> 
+> v2: https://lore.kernel.org/all/20261123191453.1172967-1-dev@chrispinetinega.com/
+> v1: https://lore.kernel.org/all/20261115110040.363306-1-dev@chrispinetinega.com/
+> 
+>  drivers/rpmsg/rpmsg_char.c | 32 +++++++++++++++++++++++++++-----
+>  1 file changed, 27 insertions(+), 5 deletions(-)
 >
 
-Previous discussions about this proposal, it diverted so much that I
-changed the title:
-https://lore.kernel.org/lkml/20251007130622.144762-1-eperezma@redhat.com/
+Applied.
 
-> RFC:
-> =3D=3D=3D
-> A VDUSE device offering VIRTIO_NET_F_CTRL_VQ, VIRTIO_NET_F_NOTF_COAL,
-> VIRTIO_NET_F_GUEST_ANNOUNCE and VIRTIO_NET_F_STATUS can still make
-> virtio-net hold rtnl_lock forever, blocking the network configuration of
-> the whole system. The net core takes rtnl lock or vdpa lock and wait for
-> the workqueue to finish:
->
-> - ethtool -C keeps the netdev instance lock while its command is stuck.
->   Closing the device, and unregistering it when the device is removed,
->   take rtnl_lock and then the instance lock, so they wait for it with
->   rtnl_lock held.
->
-> - The link announce acknowledgment is sent from the config work, and
->   the DIM work sends per queue coalescing commands. virtnet_close() waits
->   for both works with cancel_work_sync() while holding rtnl_lock, and
->   virtnet_remove() waits for the config work with flush_work() while
->   holding the global vdpa_dev_lock.
->
-> These steps reproduce the issue with a VDUSE device that does not reply
-> to those commands:
-> - ethtool -C eth1 rx-usecs 50 & # VDUSE never replies
-> - ip link set eth1 down &       # waits for the instance lock, rtnl held
-> - ip link show                  # hangs
->
-> Maybe we can break the device after a timeout only in these teardown
-> paths?
->
-> Eugenio P=C3=A9rez (4):
->   virtio_net: convert to ndo_set_rx_mode_async
->   net: protect DIM profiles with the netdev ops lock
->   virtio_net: request ops lock
->   vduse: allow the virtio-net control virtqueue for coalescing
->
->  drivers/net/virtio_net.c           | 37 ++++++++++++++++++++-------
->  drivers/vdpa/vdpa_user/vduse_dev.c | 41 +++++++++++++++++++++++++++++-
->  lib/dim/net_dim.c                  |  8 +++---
->  net/ethtool/coalesce.c             |  3 ++-
->  4 files changed, 74 insertions(+), 15 deletions(-)
->
-> --
-> 2.56.1
->
->
+Thanks,
+Mathieu
+ 
+> diff --git a/drivers/rpmsg/rpmsg_char.c b/drivers/rpmsg/rpmsg_char.c
+> index d8868faacdc3..fb03adac5fd8 100644
+> --- a/drivers/rpmsg/rpmsg_char.c
+> +++ b/drivers/rpmsg/rpmsg_char.c
+> @@ -77,6 +77,7 @@ struct rpmsg_eptdev {
+>  int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
+>  {
+>  	struct rpmsg_eptdev *eptdev = dev_to_eptdev(dev);
+> +	unsigned long flags;
+>  
+>  	mutex_lock(&eptdev->ept_lock);
+>  	if (!eptdev->rpdev) {
+> @@ -89,7 +90,9 @@ int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
+>  		/* The default endpoint is released by the rpmsg core */
+>  		if (!eptdev->default_ept)
+>  			rpmsg_destroy_ept(eptdev->ept);
+> +		spin_lock_irqsave(&eptdev->queue_lock, flags);
+>  		eptdev->ept = NULL;
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  	}
+>  	mutex_unlock(&eptdev->ept_lock);
+>  
+> @@ -108,19 +111,32 @@ static int rpmsg_ept_cb(struct rpmsg_device *rpdev, void *buf, int len,
+>  {
+>  	struct rpmsg_eptdev *eptdev = priv;
+>  	struct sk_buff *skb;
+> +	unsigned long flags;
+>  
+>  	if (!eptdev)
+>  		return 0;
+>  
+> +	spin_lock_irqsave(&eptdev->queue_lock, flags);
+> +	/*
+> +	 * No file has the endpoint open. A channel's default endpoint stays
+> +	 * bound while the device is closed, so this callback keeps running,
+> +	 * and queuing now would grow the queue without limit until the device
+> +	 * is opened again. Drop the message.
+> +	 */
+> +	if (!eptdev->ept) {
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+> +		return 0;
+> +	}
+> +
+>  	skb = alloc_skb(len, GFP_ATOMIC);
+> -	if (!skb)
+> +	if (!skb) {
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  		return -ENOMEM;
+> +	}
+>  
+>  	skb_put_data(skb, buf, len);
+> -
+> -	spin_lock(&eptdev->queue_lock);
+>  	skb_queue_tail(&eptdev->queue, skb);
+> -	spin_unlock(&eptdev->queue_lock);
+> +	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  
+>  	/* wake up any blocking processes, waiting for new data */
+>  	wake_up_interruptible(&eptdev->readq);
+> @@ -149,6 +165,7 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
+>  	struct rpmsg_endpoint *ept;
+>  	struct rpmsg_device *rpdev = eptdev->rpdev;
+>  	struct device *dev = &eptdev->dev;
+> +	unsigned long flags;
+>  
+>  	mutex_lock(&eptdev->ept_lock);
+>  	if (eptdev->ept) {
+> @@ -180,7 +197,9 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
+>  	}
+>  
+>  	ept->flow_cb = rpmsg_ept_flow_cb;
+> +	spin_lock_irqsave(&eptdev->queue_lock, flags);
+>  	eptdev->ept = ept;
+> +	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  	filp->private_data = eptdev;
+>  	mutex_unlock(&eptdev->ept_lock);
+>  
+> @@ -191,19 +210,22 @@ static int rpmsg_eptdev_release(struct inode *inode, struct file *filp)
+>  {
+>  	struct rpmsg_eptdev *eptdev = cdev_to_eptdev(inode->i_cdev);
+>  	struct device *dev = &eptdev->dev;
+> +	unsigned long flags;
+>  
+>  	/* Close the endpoint, if it's not already destroyed by the parent */
+>  	mutex_lock(&eptdev->ept_lock);
+>  	if (eptdev->ept) {
+>  		if (!eptdev->default_ept)
+>  			rpmsg_destroy_ept(eptdev->ept);
+> +		spin_lock_irqsave(&eptdev->queue_lock, flags);
+>  		eptdev->ept = NULL;
+> +		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+>  	}
+> -	mutex_unlock(&eptdev->ept_lock);
+>  	eptdev->remote_flow_updated = false;
+>  
+>  	/* Discard all SKBs */
+>  	skb_queue_purge(&eptdev->queue);
+> +	mutex_unlock(&eptdev->ept_lock);
+>  
+>  	put_device(dev);
+>  
+> 
+> base-commit: 965089d20d55154ccb9949dc6a8dc0e40ced067e
+> -- 
+> 2.53.0
+> 
