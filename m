@@ -1,111 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812442;
-	b=4C2bCB0XpbHcKkWBwy2Fa/+rHVoKnZmjrpP5GFWkyv/Jdch1FmZNZoMTB0TDXGSalS8Y
-	 CPLRqTEiPQYFtW5pmdc79iHKaOx82HDX3gXX78Iy631wqFWiB7MIFsgiflBVHuBg29B5V
-	 bd5Le4NJgwOg+Uf7x6N1/wOqryGQbPklhiN3z505HRhpxkInb1gZxo5inAlcdnQeHRbMX
-	 RxVRPjY+Q2GDYeLSxgzIL1YTnN158OmPn2svxFO18Y4GBrjEzyvPn1Uqp8nTCKzUXHXWl
-	 rY2l0to8+7BTcSrNVozw7CwE9bSDRiRYxmy3rY02gdvjXSKgHiTZSXK+Qj916MAomaA==
+	t=1796812466;
+	b=tkhP16I63Bl9Ha2noywy2stjaZdY7HEMjV9AdNkWFDYrQnalBDuh7eFUN0nSENBieCxb
+	 l80ui+z86cye9eqKUsbao+lOJoAJq2RvVZHfmSUleFYgHPObOmasBjpuwdYW3k0BfZUPA
+	 rqkUUbY92sBJUvIQYOXOuRidZJG6xAAUhkZ97+3GbfUVSFgafh6onvds7gOFNUcHj/Nsk
+	 Mo0p79nV7m/uyBuCyNv1KUL7BePoh6v6bDgqhIHWa7vrAUlNLiGphm7cgjB7QRNGVFW4t
+	 SHGjy45KSFauOu3FsZMq0sMA9PZiuZFM+Y2d/PpFsOitysKbr2qtEf4jvg0TZwYq72Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812442;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=muA3U0nGVltEWubT2EuHXHrwHTyFm/bGQZAR7ZAsVlA=;
-	b=2WWuM7qf37kRS0wiLx5iaaCIIeFgGWhvXhU3/JP33IfAXtcOVGRqmPD6xFf0m+anaU1j
-	 Pela4IxoGR2rt504brhP7ZBcYVujmHBvi2xkNPW6343G6L2AssKAqpXb19PBuVhfg0zre
-	 VjGpfngGcAJMbccdqVj94qLUvyIN72wzJFHtkmPlgFz3WMVCdqZlMaE88ldC6CYGhMgGZ
-	 pWwiaPykoQydV5i75Lrh6kaC7qjgglgAEZ+z/IuUkMWyarfnOt9mwt+pfoHQBm1rZ8DHG
-	 WM0sRtFVZZ8zn2WrBwmvVjcRRMznMJOBUVmC0nYv1xyPnorIy0Fjb9dboH1bInkZZ/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812466;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hsKRwo43Ek8Opmz0yy6ie/vvKo0EQL5ANreERweKCJc=;
+	b=3QQW715ukoZyyt3jr8ph3/F2gFdAIFygV1PFTkfNWr70x5OhtPobNJ++hSS6o0YMNA0I
+	 gxaKh9B24Fsv+s9xCgVdzA7FZ81GGqDVcMQZZbgS2+PgkWtlfnGzy/6TnvrelJG02bBMw
+	 BKCl8andp/k3FyyeBFe+V22hm1unpUCfo3YAX7VryLEc1ZdOsVYBkmBe5YqPUeOwCNDI5
+	 t7Uuy/6VXQronOeeMkhsD/GiPgwFFNQ+MrDjgDsjpiHl2wWnZqBpxdpx1U4/NDPgs3uym
+	 mNzc4Lnh+7yFAGkxZdzXjr6kt5lzJtMwTui6qRzung6t2eoaW19hTR3oNDdZLwrNvJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="a/rBIFJB";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C825g3Ag;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=exein.io;
+	spf=pass smtp.mailfrom=exein.io;
+	dkim=pass header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=hfCuYRyY;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D551A606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:34:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D551A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA19606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA19606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=exein.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=exein.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=a/rBIFJB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C825g3Ag
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASksh2234379
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 10:34:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	muA3U0nGVltEWubT2EuHXHrwHTyFm/bGQZAR7ZAsVlA=; b=a/rBIFJBKMqG2EDL
-	4M+uuBHq4tu3RZb8DeDqHR38lSqjG56J/WnN809dJyupTOFJKxhwEemHk3WvjvZY
-	Y4HHkMF6clzMCStsEpVJMdV+32X4j7sLiV2izaaSubDIljEHb42wf7nCn84uujJx
-	5sv28VxkRCAv5ScYPV2udRQ+4BXlt++tqxAPWXwDhU4QQf/9g1yKXgLUAXoJRgL0
-	f4O2JWGlY+h2/W5FaeWElAwNNBFTO+eJsuuWWuxsp9Ia/p3WO89fUOBKQOF6OAkD
-	jGaE+V105hCH8F1BEbZDCeRpqM0utwh2N/M8Fbbj5/pOyLQ2A0ZcDE8h0Ix2vtyK
-	SX+D8g==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jewtchruv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:34:00 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53657d237ddso1526581cf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:34:00 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=exein.io header.i=@exein.io header.a=rsa-sha256 header.s=google header.b=hfCuYRyY
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so3856925e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:34:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796812440; x=1797417240; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=muA3U0nGVltEWubT2EuHXHrwHTyFm/bGQZAR7ZAsVlA=;
-        b=C825g3Agsx3ISnNVA9GqHHolA65LIsG9HXXVF/Tnc3w9iANwHI664Uw7/qK8Xpz6lD
-         BjSYgyU4lbLpP/Gpu/+/zF8E0+9I7+0RXL4fc3DEUHFrsqRzpvkP46ykIb4tzVR7NzeQ
-         HM+AcWvDuLD9MnO6wzdIlwc/ShXTNcDOyrxLsbCQpFAehBt98KVLNI2G7w2rkJTGjPAm
-         4kU2DeRkyRmcHU0KZOnEtdKfberm5ARELXSqQbZ6dmB6zWH4I7Azpb0udhKURgsm9Miw
-         FoYYQgEd/8IGq/smM+YWxs55kkFIIb18i9eo6PyAF4Cr+p2q2wh9b91aEsk+28fAGBRU
-         39UQ==
+        d=exein.io; s=google; t=1796812464; x=1797417264; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hsKRwo43Ek8Opmz0yy6ie/vvKo0EQL5ANreERweKCJc=;
+        b=hfCuYRyYlS8VqwGBB/MJctB4U6g+sEQp0+uP4/2yayRjveL2HD62HxD1KgAxVOFQis
+         blsBMesRU21C/GVNo37iLA4TpBxlfO5Mwx4DAfz7wF8tGHVVeXGuVAJGc5G6yskhvlAx
+         02g5rWjGQWztne31TCWxcY64XZf/Zn7J1+EJQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796812440; x=1797417240;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796812464; x=1797417264;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=muA3U0nGVltEWubT2EuHXHrwHTyFm/bGQZAR7ZAsVlA=;
-        b=d84BffTlsmstrOcaYW/etc8iqoZTFxN4xslu4xOzMP00YMqsJc9sa9VjtM50sGnv6P
-         JUdSbY0++m+qoUl3//ORQkfzNG6r9Aiorlh0Ypm4TFuLqkhyIFniqk5kf3RNHJvoMdQX
-         +EBuHP/Z5R/yZIceJTGq1RgO5LMqy7Wz6OJhfiiZUK+4/TUofIVRWaVwUNBsILkdFr+X
-         DYocKtT/3Wd7bnKFs97ZlUzs61MnZBNJLyvzRzaV6N9B+BPZaslXFSs4HP2hecNL/tRA
-         mna8QT2TPjFc/7LvwnhytSg2eKuj6mCYXKYNrI55AYyo92KIO9KG8uzV2OjxeMdt2269
-         Lb8A==
-X-Forwarded-Encrypted: i=1; AL+hErEbb5j9G1cNNKRZ0KhSjrL2AzOdj9KZ7tZZhvI0zLBocKq7sM/uk3WFvUvnH3hI6lEQa2MTt0zKNdIOvaU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DXeygq5PPQdGTuezlXL7pimGETmTd3fZfLtYzNcDQ+ebnSbRM
-	YuyZS7D+b5gVDKGSDmYc/sS7Wgczeb7Fc6t6SFpAZ5+sdTCLnYgaD8Z/CIst5e9e5PTeqhqAd5N
-	EOGleo+hHjBf8hwghtQVfuDCiiBmfrfzlOSr1a+CT07ALvFTqBYscZN8RcnL8ZOPIi7g=
-X-Gm-Gg: AZFdTZdFznveYE8z0cLjPWQEgCsX7k8DkkbhKdGRai3+u2AJchnSY7dHSI2PAVKfFBy
-	IZooQ3tEOixUryQXEJ+EnMNzXU2/XyUhiMiWT0O+mGXNxQqbaW/8VH1Vjvoqk+hzCgFImTVjWXj
-	yMbW7mOgdgpSLQnieoYS/0Cp5bfAd4oqXV6LwwqMZyn6A7zbpotITXNFBRqK/sqXX6Wqi15Tn8Q
-	PWwHTU0j37puX26K7N9C5YppmmD+94OUIaMOrJrmM5revOo81WFM/mtGSvMkfcrzATHQiwUpnwx
-	uaqtm9OGBP4XEAfvh2sFDBV8f/s/lSwHP6556ypNeGByZ5lWqb0+2WXL0VMGlHW4irlSszyPGkW
-	v5hTajnbKXdXkE4wD0TniQedrC+3veOI5n7XAhGCFxPBs2aG+ePErzM+HAAN8DerkJU8/Qg==
-X-Received: by 2002:a05:622a:e48e:20b0:535:f9db:3b86 with SMTP id d75a77b69052e-55e8505aa32mr9418721cf.3.1796812440201;
-        Wed, 09 Dec 2026 02:34:00 -0800 (PST)
-X-Received: by 2002:a05:622a:e48e:20b0:535:f9db:3b86 with SMTP id d75a77b69052e-55e8505aa32mr9418311cf.3.1796812439617;
-        Wed, 09 Dec 2026 02:33:59 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c559798102csm67444566b.3.2026.12.09.02.33.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 02:33:58 -0800 (PST)
-Message-ID: <90669b75-4c0c-4d00-9791-36ca8d21d798@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 11:33:56 +0100
+        bh=hsKRwo43Ek8Opmz0yy6ie/vvKo0EQL5ANreERweKCJc=;
+        b=f1H2jrg32a/NYZLChdCXJ8BOpIudIlXe2znbzPnybpg6G+wWkDr1OVS8p2QZxXSo8T
+         hudm0VZ8Rz+SBBhdKCrjjgqsy3WvSaZ2AeKvZ0SMi2y5WHWxmJyJGeDNhFYYb/pHJ6+E
+         z28+KXRcrP5ctRalAfVRik0H9Wt6a8fl0Dt1emwKxrgl4H1GD802QTzexmkMQOs/YQFq
+         XTD8vkazQxP/wPvCUDE+DaoQByk8ugv2VyAXm/ci2qwm8upXWpDyoa4lV8972qjjcpLK
+         OELW1yOQsTzN/VwvAehvPIPdCGDyXx/hjLscpJjHQkiXnlefVmPb91L4TXCq3JVoNKsT
+         MTcA==
+X-Forwarded-Encrypted: i=1; AL+hErEnZWvY4R2PT7wor+d8kA9K+N7liPT4E1OP8i86xydtbEbvQk8Q6wCkfMiDw3vPR82Rqx5U9nX3nXDqq0Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+1QbKW4Dj5P/xqfW46ptFMVy8OrMkadUgx6Y+zypj+AQjIjrzq
+	kbVATebTeXghPRG5NRoyVy30XLufsp6AGyF84lp9vJvhrt8LqiEsIyBFmGCBTyMwy1o=
+X-Gm-Gg: AZFdTZdfPrzJ2nO4wrlLmo4UEQJcQqOStfHn9Wj9HG1apEWYi5QcrAyThtmlSK8hphH
+	Nsma+Ct4EjFtZk9eeJXqj8I54aMymx1ez0pK1EJiiEiIK9hDPVqxx3qnWOd15jXSzR0q4poN6wP
+	hDqidvZC0O1RtI0CoZVoDuA6L3XbzNSKcGIKddsjriNcWL9AyMZ8GTStblupNFGHOWjWF+VF8zp
+	cCVWvXGME+OGhgq2+OKI/Mkt5KSA1VODJKU9bCV3CNF2IZDhYuI2vUCkdeND/V/5AXGfBKnd2YU
+	I28qQBmiyLmN1biclfp59FQGw73/u1oLI9XOO78agiXACXdJExJBGPHbLuB5s9Ue4qAFhPDAaUK
+	OUOZv0ZlrP231r0R5AYUbMgIeDqfkvp05AHYreWQSs9Gd60g03GfxIv8Ten9lemW11Eo6F7AoQJ
+	C3V0D1ibllsjkpZyj784EErTBLwetQ1dHXSx/D3BrklQR0efmjhdoIHZGo9IzOnMg30iMLN6LiG
+	izcHJc865dFT+HxV8PNscfpQxYUONloCGM1EJl3PCdLSOgWVrIvbEx6vXWxN26mbDxnbxtRHLWb
+	Nlfex7oLSnJOylzETtFQ7AJAU52qx3XzsJi7bHHk2rPbYjCXtA==
+X-Received: by 2002:a05:600c:45c3:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bc0ed3bff5mr38543825e9.33.1796812463885;
+        Wed, 09 Dec 2026 02:34:23 -0800 (PST)
+Received: from fedora ([213.233.3.178])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11cfa356sm22195955e9.10.2026.12.09.02.34.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:34:23 -0800 (PST)
+From: Lorenzo Colombini <lorenzo@exein.io>
+To: Russell King <linux@armlinux.org.uk>,
+	linux-arm-kernel@lists.infradead.org
+Cc: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Richard Weinberger <richard@nod.at>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lorenzo Colombini <lorenzo@exein.io>,
+	stable@vger.kernel.org
+Subject: [PATCH] ARM: ftrace: fix frame pointer slot in return_to_handler for Thumb-2
+Date: Wed,  9 Dec 2026 11:33:15 +0100
+Message-ID: <20261209103315.792266-1-lorenzo@exein.io>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,85 +98,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dts: qcom: sm8250: make the ADSP remote heap
- no-map
-To: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <6b18147a.0b417f4e.2cb6bc.e17f@mx.google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: hSQZII0meNBnnvlI957mQ26PijLOtYKi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzOCBTYWx0ZWRfXyTsYlnCa6o1N
- fPZf01XXr+DsjGEzGK8Z93b/PKzUtjMdd5DL76powIfjwMhuF+00KvwEEymP2EmOWhlKKc1jhh0
- KQJr9bn5wandfM+5c+Dn2l0SRwoGiVM=
-X-Proofpoint-GUID: hSQZII0meNBnnvlI957mQ26PijLOtYKi
-X-Authority-Analysis: v=2.4 cv=XLal2ghE c=1 sm=1 tr=0 ts=6b192e98 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=WgsKx6pSzmChaL6fMIoA:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzOCBTYWx0ZWRfX0QeMwRKLJUGU
- KaZmdyTFcwOAMTeXGm44EB6Afl9OXffppNrbJc5LekjK8tSxf4G+kAz7civsQnFDQs/CMekk8Ju
- j32oyGPEt2UtydYjUYR7YX1msw9X3xQf7J4rUBOMScpGxbuRaa5BUfHmuPo4F+AR5nGc9+dS/VS
- KgvBhZovll76aKsupstjwD2Nka0rGHDloPizLAtsRFQYP4zp0y94kWLfJ0hVxkiMkN93mj2/A4C
- 3uYe1OkfpAK4lthyvje/Jk6AjvLHfy8aGg6VXpVLq4QdG8bWphKS9CoOOTHKGciRD+08qD1UfeE
- T1w9pctGAxaS0seow055j1tTCKYU3+8MAfdwaLonj4q+LDgT81Sahv2FUbypiZk7ADZSLi8BBgH
- Y+YwnS7+OHHz2lpbQt/xUvfFtFmpnPlpnq5kXCsi1PPO1dJt/NR3I+PSCVIGgSdw1lji74ud+Ke
- bxCyYtHdeyBSQz6cyOA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 clxscore=1015 impostorscore=0 suspectscore=0
- malwarescore=0 phishscore=0 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090038
+Content-Transfer-Encoding: 8bit
 
-On 12/8/26 3:30 PM, Vladislav Poplavskiy wrote:
-> The ADSP FastRPC remote heap is described as a reusable shared-dma-pool,
-> but fastrpc_rpmsg_probe() hands the whole region to the DSP VMs
-> (qcom,vmids = LPASS, ADSP_HEAP) with qcom_scm_assign_mem() right at
-> probe, without allocating it from the pool first. The CMA pages stay
-> available to the page allocator for movable allocations after the
-> hypervisor has already revoked HLOS access to them.
-> 
-> Once memory pressure makes the allocator dip into the pool, the first
-> CPU access to such a page (e.g. folio_zero_user() on an anonymous
-> fault) stalls the core for good: it stops taking interrupts, including
-> pseudo-NMI, and the other cores pile up behind it (RCU stalls, "SMP:
-> failed to stop secondary CPUs"). Nothing reaches pstore.
-> 
-> On a Xiaomi Pad 6 (sm8250) this reproduced in 1-3 minutes with a few
-> browser windows open. Bisecting by disabling DT nodes: all DSPs off ->
-> stable; ADSP only -> hangs; ADSP with its fastrpc node disabled ->
-> stable. With this change the same load ran for 2+ hours, including a
-> stress-ng vm/mmap/madvise/fault/futex run at load ~55 with CmaFree
-> down to ~2 MiB, without a single hang.
-> 
-> Make the region no-map so it is carved out of the linear map and never
-> reaches the page allocator.
-> 
-> Fixes: 531ce288b6dd ("arm64: dts: qcom: sm8250: Add memory-region for audio PD")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-> ---
+Since commit 9aa791c8d7bf ("ARM: 9457/1: ftrace: Implement
+HAVE_FUNCTION_GRAPH_FREGS"), return_to_handler stores the stack pointer
+at function exit in the ARM_fp slot of the pt_regs regardless of the
+assembly dialect. Whenever the function returns, it gets the value back
+with ftrace_regs_get_frame_pointer() which then calls
+frame_pointer(regs), and on Thumb-2 kernels that macro reads ARM_r7,
+because GCC uses r7 as the frame pointer in Thumb-2 code. The code puts
+it in the FP register slot thus the return_to_handler reads whatever
+uninitialized garbage is found in the R7 slot. Compiling the kernel with
+the FTRACE_STARTUP_TEST and booting makes the tracer go through the
+integrity checks for ftrace, one of which being
+HAVE_FUNCTION_GRAPH_FP_TEST which detects the stale frame pointer and
+returns into this panic():
 
-Already fixed by
+  WARNING: kernel/trace/fgraph.c:747 at ftrace_return_to_handler+0x23a/0x378, CPU#0: swapper/0/1
+  Bad frame pointer: expected f0825e38, received 0
+    from func mutex_unlock return to c041edc1
+  Call trace:
+    warn_slowpath_fmt from ftrace_return_to_handler+0x23a/0x378
+    ftrace_return_to_handler from return_to_handler+0x16/0x24
+  ...
+  Kernel panic - not syncing:
 
-c5e78d1c30a5 ("arm64: dts: qcom: sm8250: Make the ADSP remote heap no-map")
+Store the value in the slot that frame_pointer() reads which is
+CONFIG_THUMB2_KERNEL dependent. ARM (non-Thumb-2) kernels are not
+affected, as frame_pointer() is ARM_fp there like before.
 
-Konrad
+Reproduced on v7.4-rc5 with multi_v7_defconfig + THUMB2_KERNEL +
+FUNCTION_GRAPH_TRACER + FTRACE_STARTUP_TEST, booted in QEMU (virt,
+cortex-a15): the function_graph selftest panics as above without this
+patch and passes with it.
+
+Fixes: 9aa791c8d7bf ("ARM: 9457/1: ftrace: Implement HAVE_FUNCTION_GRAPH_FREGS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Colombini <lorenzo@exein.io>
+---
+I hit this while working on DYNAMIC_FTRACE_WITH_ARGS support for
+32-bit ARM (using -fpatchable-function-entry); that series will
+follow separately.
+---
+ arch/arm/kernel/entry-ftrace.S | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm/kernel/entry-ftrace.S b/arch/arm/kernel/entry-ftrace.S
+index e24ee559af81..90b9e8be033b 100644
+--- a/arch/arm/kernel/entry-ftrace.S
++++ b/arch/arm/kernel/entry-ftrace.S
+@@ -263,7 +263,11 @@ ENTRY(return_to_handler)
+ 	str	r1, [sp, #S_R1]
+ 	str	r2, [sp, #S_R2]
+ 	str	r3, [sp, #S_R3]
++#ifdef CONFIG_THUMB2_KERNEL
++	str	ip, [sp, #S_R7] @ frame pointer is r7 on Thumb-2
++#else
+ 	str	ip, [sp, #S_FP]
++#endif
+ 	mov	r0, sp
+ 	bl	ftrace_return_to_handler
+ 	mov	lr, r0				@ r0 has real ret addr
+-- 
+2.56.1
 
