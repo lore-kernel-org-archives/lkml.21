@@ -1,43 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805364;
-	b=I4/naYHKkXdc4M+SqDjQhelYodL78A4JPm25Lr4K7SBGtabnifrfG3Oh5R6N6z/0GjSg
-	 lWXvYS0V5CPOd6Coac1Jja8Tjy/y5IaPxUBVOgwWZ7DuN0xEJBuj2JAjcrfwPhTNmS/U3
-	 KLZ8f+rdwzv9I9B0S8KbrVad+ic4qwJVsmC+f/FiHDZn9Bqz+8d6eOdLZ5xZZb8euT1Lj
-	 xeY8n5EF3xz7KZWGlmxTpV9N0dvo818Pdh4Qm/IyBJBqjz3AXj4FY/G99Z7uTiwVbI+ss
-	 QlM19UX7n165Ivd+ZpH72/wM+RpxG3VoirHJRsuf9YiNhyxEqlv6s0+BKkHuy0Ilrmg==
+	t=1796805379;
+	b=NIfXwQC6b4zpYpXj4s1mTEaCb1dnqwmgEz3qyiy2ASKIm1eCwq00d+9zzh9yeB4b/GBL
+	 0xLTkIx6eUJdezJa3hHeTQcoRkT21jK+HbZjEginV9k2ycHXtT8Pe/iGUtc8ST7Cu1Ja6
+	 jL7ObcZZ6qTSZcJmC2Sj1fvbZW18fWhs3nmPoi0iBClZUm+U7jrNXJwVa0Ydg+Hm8Qykw
+	 tMSavFBgKoXFaHj2KqxNGTpAOc7U+U+vTfVlstJbzjc3wfigCR8ruXk/BSffa//a8CAr+
+	 d2lBdwb8NE7TKVUd9J1pFT5wJBaTLKurlzJhpkkbALZ2EyxyTgWfIfO8OwZlFor1MSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805364;
-	h=DMARC-Filter:Received:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=9qzZ9iNkAAoTnljxpUPTx6vizjlZNIUclOVj95/MIgw=;
-	b=kJ8SUWZOppG7pbe/9TC6MJgZoFD+p0hPEH95DEOwSCkjF4KLKaNx0VA/dJa24IZNjX9Y
-	 Z2Kk0b+Uq/UBxs8PJYFscs5rM0NIGIDeFDtzl0lwem5tkvYVO02RoefKJdDcGV7wosJm5
-	 +yvXFbv4qOlMU1cRlYvn0ktDo6TeZITv7T0SrUj4PxhufLJ/zgrOkzu3Vd2EQY61t/AEc
-	 jtCYDMOpORIJwq92VLMzZnv0TKmYL8ffp/rARHXAYG3cW6GBBa+gcKoUxKE9rIVe6Zxwk
-	 Gs8noaSBDAuVSw9ItQrX/Zc8F/FBHDon49xJ5E3f5tsy18lf4DZ+qCXsiLJXT74Sa1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805379;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Q0lvcB/43v1QIchRa4kccioM7Ls0Emf/4O16+VKeyfE=;
+	b=SKbhK3FBzSwxAJjqfXF4MHePgsE1tPPvgOQcrxOIPpEEru9kMRJ5u5PJSWhONkpqDH9u
+	 FWQely7o4wlRnhdEDk5gc78xzEz2B0DimYoT10PVT5rnl+YSzijcULIQjdxdtqzkZaLbY
+	 KDHD2d1eTkvM+isG7XpFOXL/N+e16kOciAR0P/MXakBpAveqZNQXFTSG+xI99wgtAbxD9
+	 Vkx5iQVnfeQ9SaW7i2BJf52oUUQZTfwNlio58T9xkBzzJE9+Pbci+LlSsWvrEizCNm/q1
+	 Y7K9vHTn69ZSZc8XLU2tRWMpnnSQYgmLiolCpJKKvFtBC19XETM1suen4udz7sFRRPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Nf6ZMmOP;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="bcD1m/wT";
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E4B606A32D;
-	Wed,  9 Dec 2026 08:36:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0E4B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F217A606A31D;
+	Wed,  9 Dec 2026 08:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F217A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Nf6ZMmOP
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7048d304d;
-	Wed, 9 Dec 2026 16:35:57 +0800 (GMT+08:00)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bcD1m/wT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796805379; x=1828341379;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=Q0lvcB/43v1QIchRa4kccioM7Ls0Emf/4O16+VKeyfE=;
+  b=bcD1m/wTq0uA7fAf1kdJLHpdWiUXj/9B5f/wFzhwsZlgGSjFdwaSt5U8
+   TdFgjfkfkrdaoYKNqUyLqAUtsNpeioP2KV2eI6dE/QklCW7lejwZbb6Vv
+   J/km/qnTNl2YtGsG8l8FC6Xvkhim3bFSClOTEonhBmU0F4tvsnw6UfqxT
+   +C/0GPXUhI98WEPMwN+nmCw7KMZt3HHDXTc/zKrpmISRpb795byQbWnvF
+   j8IL+5kunn7/2wosPZr/gFmF25FT4X+93pTSqdoO1nIzghkJCSTq3nvIj
+   3ssQumDHfmsvHZdAPi5T87c44FQ7lT7DPqVAtWwqmmTgc7OE7wp7QCGzi
+   A==;
+X-CSE-ConnectionGUID: mN5PhOiiSFyskiRFpHeRfA==
+X-CSE-MsgGUID: XKpuAVBcQFGUBBxcN9acmQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5769531"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5769531"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 00:36:18 -0800
+X-CSE-ConnectionGUID: N95o4DFYSc+MTB1QjIJoBw==
+X-CSE-MsgGUID: /rRig+UpR5iyVHBMAtKT5g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="16845235"
+Received: from yufei-super-server.sh.intel.com ([10.239.92.104])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 00:36:17 -0800
+From: Fei Yu <fei.yu@intel.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/3] dmaengine: idxd: Keep wqs dedicated without shared wq support
+Date: Wed,  9 Dec 2026 16:42:03 +0800
+Message-ID: <20261209084203.877917-1-fei.yu@intel.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261207081819.550247-3-fei.yu@intel.com>
+References: <20261207081819.550247-1-fei.yu@intel.com> <20261207081819.550247-3-fei.yu@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,158 +83,54 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH v2] media: m2m-deinterlace: set drvdata before
- video_register_device()
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-In-Reply-To: <6b1805b5.7439f5ce.3cd9b9.2227@mx.google.com>
-Date: Wed, 9 Dec 2026 16:35:47 +0800
-Cc: Frank Li <Frank.Li@nxp.com>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <88194559-221A-488E-9D81-5DCA2FA0D9F2@stu.pku.edu.cn>
-References: <4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu.cn>
- <6b1805b5.7439f5ce.3cd9b9.2227@mx.google.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>,
- linux-media@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa259f1f09203a1kunmd864acaf39dda
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGR1IVhpIGkhPTElMT0pKH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
-	VKS0tVSkJLQlkG
-DKIM-Signature: a=rsa-sha256;
-	b=Nf6ZMmOPNhFptMPi+QLvoNP9HzjhJGG14jrMnm8VxdsJlu/8kr2HpCXLoK4AnKoBVQaGl0ZyT+D1kTFYzttIFJiolME6Zbdsx6ZquRpuXUfdu72kBvjifMvBiR42F15X0igw9z+gFrTawsi6tsotoeWJLvA+9O72lI4pPTrOks8=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=9qzZ9iNkAAoTnljxpUPTx6vizjlZNIUclOVj95/MIgw=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-deinterlace_probe() registers the video device before it stores the
-driver data and before it creates the m2m device:
-video_register_device() is at
-drivers/media/platform/m2m-deinterlace.c:946, video_set_drvdata() at
-:952 and the v4l2_m2m_init() call at :958 (master 292ac9b693fa).
+The Sashiko review of v2 [1] reports two possible issues in this patch.
+I looked at both. I don't think either needs a change here; details
+below for anyone checking the review.
 
-Once video_register_device() has returned, /dev/video0 can be opened and
-deinterlace_open() runs with video_drvdata(file) still NULL.  It stores
-that NULL in ctx->dev (:842) and then evaluates pcdev->m2m_dev for
-v4l2_m2m_ctx_init() (:844), a read through the NULL pointer.
+1. Sashiko: idxd_wq_disable_cleanup() sets wq->flags to 0 and then sets
+   WQ_FLAG_DEDICATED. The cleanup holds only wq->wq_lock, and an enable
+   of a sibling wq runs idxd_device_config() under idxd->dev_lock only,
+   so it can see the wq as shared in between and fail with -EINVAL.
 
-Trace from a v7.3 KASAN test kernel with an unmodified m2m_deinterlace
-module.  The open() came from a second CPU while the probe thread was
-held for 3 s right after __video_register_device() by a kretprobe test
-module:
+   The window exists, but this patch does not add it. Without the patch,
+   the wq stays shared after the cleanup, so every later device
+   configuration fails, not just one that runs at the same moment.
 
- BUG: KASAN: null-ptr-deref in deinterlace_open+0x99/0x1c0 =
-[m2m_deinterlace]
- Read of size 8 at addr 0000000000000828 by task cat/85
- CPU: 1 UID: 0 PID: 85 Comm: cat Tainted: G           O        7.3.0 #1 =
-PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  deinterlace_open+0x99/0x1c0 [m2m_deinterlace]
-  v4l2_open+0x11a/0x250
-  chrdev_open+0x159/0x370
-  do_dentry_open+0x253/0x850
-  vfs_open+0x5a/0x1b0
-  path_openat+0x96d/0xe40
-  do_file_open+0x17c/0x2a0
-  do_sys_openat2+0xbe/0x160
-  __x64_sys_openat+0xd0/0x140
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000828
- Oops: 0000 [#1] SMP KASAN NOPTI
+   The cleanup also resets wq->wqcfg, threshold and priority without
+   idxd->dev_lock, while the idxd_wqs_config_write() of a sibling enable
+   reads them and rewrites wq->wqcfg of every wq that has a group. So
+   this is one case of an existing race between the wq cleanup and the
+   device configuration. Writing wq->flags in a single store, as Sashiko
+   suggests, closes the window for the mode only. Serializing the cleanup
+   against the configuration is a larger change, and I would leave it to
+   the rework mentioned in the cover letter rather than put it into a
+   stable fix.
 
-0x828 is the offset of m2m_dev in struct deinterlace_dev.  On a kernel
-without KASAN the same read faults in deinterlace_open() and the opening
-task is killed by the Oops.
+   If you would still like the single store, I can do it in v3:
 
-Store the driver data and create the m2m device before the video device
-is registered, so that an open() always finds a set up deinterlace_dev.
-The error paths follow the new order: a failure of
-video_register_device() releases the m2m device as well.
+	wq->flags = device_shared_wq_supported(idxd) ?
+		    0 : BIT(WQ_FLAG_DEDICATED);
 
-Fixes: 8f0755c06b90 ("[media] media: Add mem2mem deinterlacing driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/m2m-deinterlace.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+2. Sashiko: on a CPU with ENQCMD but PASID disabled (intel_iommu=off),
+   device_shared_wq_supported() still returns true, because idxd_probe()
+   sets IDXD_FLAG_USER_PASID_ENABLED whenever CONFIG_INTEL_IDXD_SVM is
+   enabled and the sva parameter is on.
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-m2m_deinterlace module built from an unmodified v7.3 source: an open()
-of /dev/video0 from a second CPU while the probe thread was held for 3 s
-right after __video_register_device() by a kretprobe test module
-produced the report above in 4/4 runs.  With this patch applied the same
-test gave no KASAN report or Oops in 2/2 runs, and the device registered
-normally once the probe continued; the negative-control module was built
-from an earlier copy of this patch whose only difference is one
-explanatory comment.  The module builds without new warnings with this
-patch and checkpatch --strict is clean.  The probe order is the same on
-master 292ac9b693fa, where the patch applies.
+   That is right, and it is the older problem listed under "Not addressed
+   here" in the cover letter: the flag is set unconditionally since commit
+   853b01b5efd7 ("dmaengine: idxd: Remove unnecessary
+   IOMMU_DEV_FEAT_IOPF"). wq_shared_supported() depends on the same flag,
+   and device_shared_wq_supported() follows it on purpose: a stricter
+   check would make idxd_wqs_setup() reject a configuration that
+   idxd_drv_enable_wq() had already accepted. The Nova Lake IAA is not
+   affected: that CPU has no ENQCMD, so the helper returns false there
+   anyway.
 
-A reproducer is available privately on request.
----
-Changes in v2:
-- Add the Signed-off-by line that was missing in v1.  No functional
-  change.
+[1] https://sashiko.dev/#/patchset/20261207081819.550247-1-fei.yu@intel.com?part=2
 
-Link: =
-https://lore.kernel.org/r/4A223F34-7C9C-4B50-A4C2-0725B7450B1C@stu.pku.edu=
-.cn
-
-diff --git a/drivers/media/platform/m2m-deinterlace.c =
-b/drivers/media/platform/m2m-deinterlace.c
-index 878733a..5c22300 100644
---- a/drivers/media/platform/m2m-deinterlace.c
-+++ b/drivers/media/platform/m2m-deinterlace.c
-@@ -943,29 +943,29 @@ static int deinterlace_probe(struct =
-platform_device
- 	vfd->lock =3D &pcdev->dev_mutex;
- 	vfd->v4l2_dev =3D &pcdev->v4l2_dev;
-=20
--	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
--	if (ret) {
--		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
-device\n");
--		goto unreg_dev;
--	}
--
- 	video_set_drvdata(vfd, pcdev);
--	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
--			" Device registered as /dev/video%d\n", =
-vfd->num);
--
- 	platform_set_drvdata(pdev, pcdev);
-=20
- 	pcdev->m2m_dev =3D v4l2_m2m_init(&m2m_ops);
- 	if (IS_ERR(pcdev->m2m_dev)) {
- 		v4l2_err(&pcdev->v4l2_dev, "Failed to init mem2mem =
-device\n");
- 		ret =3D PTR_ERR(pcdev->m2m_dev);
-+		goto unreg_dev;
-+	}
-+
-+	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
-+	if (ret) {
-+		v4l2_err(&pcdev->v4l2_dev, "Failed to register video =
-device\n");
- 		goto err_m2m;
- 	}
-=20
-+	v4l2_info(&pcdev->v4l2_dev, MEM2MEM_TEST_MODULE_NAME
-+			" Device registered as /dev/video%d\n", =
-vfd->num);
-+
- 	return 0;
-=20
- err_m2m:
--	video_unregister_device(&pcdev->vfd);
-+	v4l2_m2m_release(pcdev->m2m_dev);
- unreg_dev:
- 	v4l2_device_unregister(&pcdev->v4l2_dev);
- rel_dma:
-
+Thanks,
+Fei
