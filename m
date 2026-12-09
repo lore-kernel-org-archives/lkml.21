@@ -1,73 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845744;
-	b=lBs99XtmVFWBhRdL+MeZp2zxEjueEFsoo2lvRJ1MIAE3JyB+wr/EWWYG4k/aTIZkMEbg
-	 DKa+9ClRnDDZTc2/rvVzwaTNPXWdUynSBrrkFancQKT806UbE2DQF/GD8xBocGf839e+p
-	 ZxfTwDCZTXVWqFwOA/ukAQAmUOtam0E0vw+JU75Cbf68dkkJRg7s7aKXF8zYcJVMX5EM0
-	 f/U2jri4YdHGkG2Jez4676AAluXZ+3com9DehZE1si/hKTjlse1ZQDHQ/MoFZAYTwEcWq
-	 ewSDg8q78TewyTXKny3Ec2tMom3hWPnpXvA/0e7XMb5A8Spzmvdb0heiVhxRmkJOHhw==
+	t=1796845844;
+	b=4bly6egtUksRYyp5XocbLvl0Cnn9MrkQBdHlcRPLVzKJdd94rHD+oCWU+KuifqjsyyV6
+	 ftgnAn5lmtpQGMwndktTfLGi2/uoZsF/xkbr3WN2Mv1xWnbWVcpeRfWR+p2RyVjzo4nar
+	 W/DasLZtoQROfvPJ/WDmh+h3hqUMCfAEC3+U2LUieZGwLpLFkP50qZ/4c2iurNeiTAc+t
+	 dl9YyNezGXYj77k1SHCgzwLvTY4oQWDyyBaaGg5LSSVCZAcFtY6NzotqUzUfks0sqYD/L
+	 bTOXrbcvuBRgKqS10tE1Umv+cya/y+giPxVU8q3pc693vYdE0oIr0lOJqKMt8lcOD9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845744;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OPC4ml6Vvk5KXxHr567smFWjAwP7oV8vUpwHpIpAtTY=;
-	b=WN5qtZ2jox7+oRDcF4bSN8YspNhfam+JGHchsoV6/plyK6Ef0hd1403nuOEZd6PArLa2
-	 NgVc8cwi2ssJ425DVo1g19tvnfiRSZF5O+TkQmWBMtWOaJd1BKETBmpNyVgU3bovHXLiW
-	 U8td7nIxdSdX9KZ/LICC5UMOXfX3zce9wDEWUxDaORGQEobHxko9KiQjFPkJjDbQRvf/b
-	 OxryhsVx/3spCAhylw36nmZGpDttrSi4MjPRM8u92MbWpIwvMfKWU74sGNJ7FwxBntiqS
-	 j8ZbZOwixhYZ3SJuf9lcT811LzcUQXqqDyEMWFjk1gxpNW+dw0dpzP738wUSxGg2xlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845844;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=DrybwucdlH3Ljf94I5Ba7VnNHFkHG4x4binLWUVXWuc=;
+	b=u0yTNqcRD3WDB+vOk5Vaxkm2IIYwfpxqImKvRzqux/s1G/6F0lVHS0i+67Yg68emc9PF
+	 1d0s/MHkfWnomuEwpmpp2dUbPV+WN5lWdw4HfcuBDmGss2Bqs0pFx641W0ICJ8oFA4GUV
+	 jlQK3aszwrtXrbi1rTMAcB8BGtq8J7OsPo+Dj5bDgeDvmcjb4ATJnY4u1eRTfW2whn1DN
+	 ahvzOWix8m93EtrrRk5zPmLpQOz/xbSRGyCAXipmcbmzB+r9U4dlmeAaxj8PgEfzubXw6
+	 HXK6NtunbqhKdYcyqf3InTumiUNuS+lW1JwEDePVaPE3ZyK/KVm3bbiXDXAkFQ+NoVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d9S/oVAV";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GmenfZIP;
+	arc=none smtp.remote-ip=209.85.160.174
+Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDB0606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:49:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1526606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1526606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9S/oVAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A028A1F00A11;
-	Wed,  9 Dec 2026 19:49:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845744;
-	bh=OPC4ml6Vvk5KXxHr567smFWjAwP7oV8vUpwHpIpAtTY=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=d9S/oVAV/iX5rbw6Op6uDnqDlnuJjhbTzfpOhYQ/4G6xTFiCXV6tRn1qCFrqlpjyU
-	 1ctR+oXSt7Hu1ykfFpk3qqaWZ3tf8cnsZ9mvK+KoqeaeNjYXXkOfs79Dd5tHHPtZQF
-	 VGXMtZegYmHhdnqU2JAY/zRIvdF+M4DTtFmRutoNnHGAZBTkpQMxfLBT7DfTgq9uIi
-	 9zlIcOrr0QTaQvHZYw+u2ETSrSk8Xsy/OefR5xHsOdqwV3DpwvESCE+gydzITX1ipn
-	 Sd0X3PQWvRwKPBHw9taasKb/god7xQNUQURYhieQeprjyw5Fl0HHh/YSO+X7i8/Ur4
-	 KU3zhtC9PloNA==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 33253780043;
-	Wed,  9 Dec 2026 14:49:03 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 14:49:03 -0500
-X-ME-Sender: <xms:rrAZa6YGAGAfBeWbLEkPFhaJKOUjI7aEoKbLIf0-4tCFY4vZicYa0w>
-    <xme:rrAZa4PMktYxfICuNcCcjdEhuDQYzQJh58B9jbDvJkRn_sUBhoR1cTrF2Pu6CPN4B
-    1rSa6Pwaiy5BTAixYudR5mEsJxspjOe4oBqJCbzQp2HvltQ1UFNSRU2>
-X-ME-Proxy-Cause: dmFkZTEXC6Mt2DnNE2e55gqLp6C4UjlShKFe4AhdCtgCermjHR9LRALYF/qmH0NAFPyvhb
-    7T6ZYsxWjbOvYeXoGVZJczoLE2SFriPdnddndUM2D5EIOz+4AXC8Fp2XVVgn7fenUjFz/t
-    wBXZPLir8wWX+UfdJPc0jzgie5GUJFOeGaMzmjNGC7nsvSmiLsXZyrDmlWAoVThx+USCM9
-    Jd+beMjBdGPJqA4BnQmSYH9pCIxc34wsA+zWpLxXHrgJ1hMs8PN6Rx4jHh3tQU6yZTtABn
-    vYgSTyEmzX9SYGh2La5sBRUTwICQljoyzbkQaIrJQq+9oPzdTrocI6qiXzh+KAAuPBTWPM
-    ecQg8l2PYbJ1UU7/sIwGBPymwFQP3XhE2D61wUlDSYiWoJhldiZ6aQ1ijKAyJI54EbebUw
-    I6S1SgM+sToHgKzAD+11y8K6Jyb3xcC98h8TMlkpPqGQ/Ap77+ug4S3lUDz4eV/W5vqHJX
-    zf0sZxm2PYTm96LpuaFX7+VjSqEkTvg6E13YExRtRHH9kLjEZSNnMITeSsbBJr9pjy9vOo
-    YWFEl33+QdhGV44WefoH9OzWGmoXh2fjvpym5RSl7I2xtsGEQ6Tj5gX/B244cq9Fht4CDy
-    ItiBIYXgs3YPhGKyUAhqGV3HJ3LaNJMwJHmtiEfPNEMZtan/Pr0vluRlL1GQ
-X-ME-Proxy: <xmx:r7AZa53qxyR4G1PttsprKlB0iqIIn2G2yhjt0XnjsbHt1Sxj7X8t3A>
-    <xmx:r7AZa-vmUyXvWCNBeuB5aSeNvEO9fVJqNseZ7aqT_M1sJ_ceVfM__g>
-    <xmx:r7AZa5gDjzVYpqxaqneiiXQYXv6KrGfsy9DaQfTHQfXmt0oPoa6c6Q>
-    <xmx:r7AZa9B4yOsrgNAQ7o38M_2eGxWo7wnzuDGKjzeb52UWKvIYXOTqHg>
-    <xmx:r7AZaxXoTHB9xl_XNhbyBi7OmPbBRc9rR2nTD3ljT6eawrOVug7qONCH>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id E4611F60088; Wed,  9 Dec 2026 14:49:02 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GmenfZIP
+Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55d3563e50eso14629261cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:50:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796845843; x=1797450643; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DrybwucdlH3Ljf94I5Ba7VnNHFkHG4x4binLWUVXWuc=;
+        b=GmenfZIPqcuhHoYDbYJd3G7NNrKRZapfZslJh4QLG8APTiJWrgPNsrWnxOrp1NNq8f
+         RCebwOFrPqiij4MoZHsl+/y3Hm2l2ZA9bJUXoFbJkf6Mef1NEBHWC4To7JaMWjlmfKj8
+         bHCQ2h38b6wC6Qp54yRgsc4pXEvAO0E7tc8R/GUkGBVWwYcG4EO1A4ZmgKMG5cNDbDHw
+         EKTe46zUCxUP9Yu5oUwjjWSKk8p+GZlD+BHVRxYVFGspWr1LVYCa203Fr1ZIl52h26bY
+         v854atAMuuHqgtfoNdBV4TxLv4x5B4MP5Sj7rbZepJIPk/wVk8UWeaMqvQvNYuG7qJb2
+         cKYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796845843; x=1797450643;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=DrybwucdlH3Ljf94I5Ba7VnNHFkHG4x4binLWUVXWuc=;
+        b=0pcGAWN6E6pVFAxFKTDaRMAssK9vCFxON19AH0WyKRWjc4yWSc9WceUaFVEm+7ZfzP
+         qytFs4COdavKbsGJRwLvmInkKsssSj8QsHTGVh1vi2Up10YTvOQ9kDJb3DjSHBxBOuvb
+         yvdQGAhzWY1urChhpmzPm10pkIJQJGC6V0ORmEYplm54nAtp2ltCitj1h4vEGMjLvLtK
+         UKLM9ujvrphcOgrgUfmGSjWTBAYoFXQFBG7mN1puBkkPOYNZJvF8OMjcNmmtjza+uoL1
+         9FRyl7A36JGuLY4D0iT9p8geMKrYsRTeVsxAgXMKfHFf1gfC9y1vrFO27SfXGenEpntj
+         jscA==
+X-Forwarded-Encrypted: i=1; AL+hErFWz/fhyGCpkRgcTg2azxT4VQ/58hGcJwMvmXH0IIAZ4FjJMLf1IBMW9lrDMJuK5t85+fpQxr9rzZWrrBs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/2K9jVwGNov+Ft4SLY/e9szW2y0aFVtGH365jGhJMa8LXT0Qra
+	NnZnJHRu57/9xp5KchY8mNSnIkAzqzh0I3vKT0fwizOg1eJPso1WqfiQ
+X-Gm-Gg: AZFdTZddI1+ekAU15my3+qGUimy0cfiN67xibbGjDq9TKPxckNSWBQJDm9RpPVXzwcj
+	uNWYjKiVlpxXMU0Yso4iFRI9i7bNHmB1H/Uk/CPuezaj7zls+NXZi42mf+fWgBiRx0+dcRGqBdO
+	QEXOZQIjCAXQEkQkhWjMnz1vjIm5iLyLyklhF0F/ZfQtgS+SeRMpVevc3R9JRMLNhE3GmBc9Dvl
+	zA2oXKX2tgSWHL8i1YAnsumzGUyNttjgln+DfEUGhuDCUf/3vsd+Ymza4smaDq918m8+t/ZhEV5
+	g/yLWtalDBq7BJc2J9qaW486gOipdwoRZUWy55x7CPXWAS2mkhKqriXaUoa7xza/uXxBqGyuF9W
+	nssoLzjlC2oHkoxE7qrszu1oUmywXEktNZhr2ttLxXQcaY4dNr+QIDzi9OdO1f+8RYZYbVoROdX
+	zTHg9Yj9fjY6NnLO89XH7UZb8ZOSFVn4ACFVvBrtBmF9CfzrYu/H5XcQS6oRFukKn2qLbSuKasL
+	/OwT0HkO6dkxf1i6l4A0z2xlQQBpjD+S9r37I6ok680n0xVf2zyX/Tz3AQCFeI2nalfEB3lN2M4
+	RRcVgXL13N4ZQz7hsxwP
+X-Received: by 2002:a05:622a:4207:b0:536:93e0:4b46 with SMTP id d75a77b69052e-55e7da224f4mr56533751cf.25.1796845842790;
+        Wed, 09 Dec 2026 11:50:42 -0800 (PST)
+Received: from localhost ([70.8.223.26])
+        by smtp.gmail.com with UTF8SMTPSA id d75a77b69052e-55e7c45c701sm29314161cf.17.2026.12.09.11.50.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 11:50:42 -0800 (PST)
+From: "Peter Graham" <petegeeg@gmail.com>
+To: "Mark Fasheh" <mark@fasheh.com>, "Joel Becker" <jlbec@evilplan.org>,
+ "Joseph Qi" <joseph.qi@linux.alibaba.com>
+Cc: "Heming Zhao" <heming.zhao@suse.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, <ocfs2-devel@lists.linux.dev>,
+ <linux-kernel@vger.kernel.org>
+Subject: [PATCH] ocfs2: check target superblock in ocfs2_reflink_ioctl()
+Date: Wed, 09 Dec 2026 14:33:59 -0500
+Message-ID: <20261209193359.c112a36fd1763c69@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,186 +96,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ARGbHQpDctHN
-Date: Wed, 09 Dec 2026 14:48:41 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: rostedt@goodmis.org, mhiramat@kernel.org,
- linux-trace-kernel@vger.kernel.org
-Cc: mathieu.desnoyers@efficios.com, jolsa@kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
- mark.rutland@arm.com, chenhuacai@kernel.org, kernel@xen0n.name,
- maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
- pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- hpa@zytor.com, arnd@arndb.de, linux-arm-kernel@lists.infradead.org,
- loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-arch@vger.kernel.org
-Message-Id: <20261208213303.15984-3-mason@kernel.org>
-In-Reply-To: <20261208213303.15984-1-mason@kernel.org>
-References: <20261208213303.15984-1-mason@kernel.org>
-Subject: [PATCH v3 2/2] fprobe: Remove asm/fprobe.h
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-These headers encode fprobe pointers for the shadow stack, and nothing
-uses them now that it has IDs instead.
+ocfs2_reflink_ioctl() resolves the user-supplied oldname and newname
+paths and checks only that both reside on the same mount, without
+verifying that they belong to the OCFS2 superblock of the ioctl file
+descriptor. On an OCFS2 mount with refcount support enabled, passing
+paths on another filesystem causes ocfs2_reflink() to interpret the
+foreign superblock's s_fs_info as struct ocfs2_super, resulting in a
+slab-out-of-bounds read in ocfs2_refcount_tree() (or further
+type-confused superblock and inode access if the refcount feature bit
+happens to be set). Reject cross-superblock paths with -EXDEV by
+checking old_path.dentry->d_sb != inode->i_sb alongside the mount check.
 
-Signed-off-by: Chris Mason <mason@kernel.org>
+Fixes: bd50873dc725 ("ocfs2: Add ioctl for reflink.")
+Cc: stable@vger.kernel.org
+Assisted-by: Gemini:gemini-4-neon
+Signed-off-by: Peter Graham <petegeeg@gmail.com>
 ---
- arch/arm64/include/asm/Kbuild       |  1 -
- arch/loongarch/include/asm/fprobe.h | 12 --------
- arch/powerpc/include/asm/fprobe.h   | 12 --------
- arch/riscv/include/asm/Kbuild       |  1 -
- arch/s390/include/asm/fprobe.h      | 10 -------
- arch/x86/include/asm/Kbuild         |  1 -
- include/asm-generic/fprobe.h        | 46 -----------------------------
- 7 files changed, 83 deletions(-)
- delete mode 100644 arch/loongarch/include/asm/fprobe.h
- delete mode 100644 arch/powerpc/include/asm/fprobe.h
- delete mode 100644 arch/s390/include/asm/fprobe.h
- delete mode 100644 include/asm-generic/fprobe.h
+Tested in a QEMU x86_64 KASAN VM on mainline b83b037f934e (v7.4-rc6+):
+cross-filesystem OCFS2_IOC_REFLINK calls now fail cleanly with -EXDEV
+with no KASAN report, while same-filesystem OCFS2 reflinks still succeed.
+A minimal reproducer is available privately to maintainers on request.
 
-diff --git a/arch/arm64/include/asm/Kbuild b/arch/arm64/include/asm/Kbuild
-index 31441790b8082..5af30d772a8d0 100644
---- a/arch/arm64/include/asm/Kbuild
-+++ b/arch/arm64/include/asm/Kbuild
-@@ -8,7 +8,6 @@ syscall-y += unistd_32.h
- syscall-y += unistd_compat_32.h
+ fs/ocfs2/refcounttree.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6f..56aa222b8 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -4485,7 +4485,8 @@ int ocfs2_reflink_ioctl(struct inode *inode,
+ 	}
  
- generic-y += early_ioremap.h
--generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
- generic-y += qrwlock.h
-diff --git a/arch/loongarch/include/asm/fprobe.h b/arch/loongarch/include/asm/fprobe.h
-deleted file mode 100644
-index 7af3b3126caf1..0000000000000
---- a/arch/loongarch/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_LOONGARCH_FPROBE_H
--#define _ASM_LOONGARCH_FPROBE_H
--
--/*
-- * Explicitly undef ARCH_DEFINE_ENCODE_FPROBE_HEADER, because loongarch does not
-- * have enough number of fixed MSBs of the address of kernel objects for
-- * encoding the size of data in fprobe_header. Use 2-entries encoding instead.
-- */
--#undef ARCH_DEFINE_ENCODE_FPROBE_HEADER
--
--#endif /* _ASM_LOONGARCH_FPROBE_H */
-diff --git a/arch/powerpc/include/asm/fprobe.h b/arch/powerpc/include/asm/fprobe.h
-deleted file mode 100644
-index d64bc28fb3d3c..0000000000000
---- a/arch/powerpc/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,12 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_PPC_FPROBE_H
--#define _ASM_PPC_FPROBE_H
--
--#include <asm-generic/fprobe.h>
--
--#ifdef CONFIG_64BIT
--#undef FPROBE_HEADER_MSB_PATTERN
--#define FPROBE_HEADER_MSB_PATTERN	(PAGE_OFFSET & ~FPROBE_HEADER_MSB_MASK)
--#endif
--
--#endif /* _ASM_PPC_FPROBE_H */
-diff --git a/arch/riscv/include/asm/Kbuild b/arch/riscv/include/asm/Kbuild
-index 7721b63642f41..38d204ad0e1a5 100644
---- a/arch/riscv/include/asm/Kbuild
-+++ b/arch/riscv/include/asm/Kbuild
-@@ -4,7 +4,6 @@ syscall-y += syscall_table_64.h
- 
- generic-y += early_ioremap.h
- generic-y += flat.h
--generic-y += fprobe.h
- generic-y += kvm_para.h
- generic-y += mmzone.h
- generic-y += mcs_spinlock.h
-diff --git a/arch/s390/include/asm/fprobe.h b/arch/s390/include/asm/fprobe.h
-deleted file mode 100644
-index 5ef600b372f4b..0000000000000
---- a/arch/s390/include/asm/fprobe.h
-+++ /dev/null
-@@ -1,10 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--#ifndef _ASM_S390_FPROBE_H
--#define _ASM_S390_FPROBE_H
--
--#include <asm-generic/fprobe.h>
--
--#undef FPROBE_HEADER_MSB_PATTERN
--#define FPROBE_HEADER_MSB_PATTERN 0
--
--#endif /* _ASM_S390_FPROBE_H */
-diff --git a/arch/x86/include/asm/Kbuild b/arch/x86/include/asm/Kbuild
-index 47ef8cb482e3b..8414d0124381c 100644
---- a/arch/x86/include/asm/Kbuild
-+++ b/arch/x86/include/asm/Kbuild
-@@ -11,7 +11,6 @@ generated-y += xen-hypercalls.h
- generated-y += cpufeaturemasks.h
- 
- generic-y += early_ioremap.h
--generic-y += fprobe.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
- generic-y += ring_buffer.h
-diff --git a/include/asm-generic/fprobe.h b/include/asm-generic/fprobe.h
-deleted file mode 100644
-index 8659a4dc6eb6c..0000000000000
---- a/include/asm-generic/fprobe.h
-+++ /dev/null
-@@ -1,46 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only */
--/*
-- * Generic arch dependent fprobe macros.
-- */
--#ifndef __ASM_GENERIC_FPROBE_H__
--#define __ASM_GENERIC_FPROBE_H__
--
--#include <linux/bits.h>
--
--#ifdef CONFIG_64BIT
--/*
-- * Encoding the size and the address of fprobe into one 64bit entry.
-- * The 32bit architectures should use 2 entries to store those info.
-- */
--
--#define ARCH_DEFINE_ENCODE_FPROBE_HEADER
--
--#define FPROBE_HEADER_MSB_SIZE_SHIFT (BITS_PER_LONG - FPROBE_DATA_SIZE_BITS)
--#define FPROBE_HEADER_MSB_MASK					\
--	GENMASK(FPROBE_HEADER_MSB_SIZE_SHIFT - 1, 0)
--
--/*
-- * By default, this expects the MSBs in the address of kprobe is 0xf.
-- * If any arch needs another fixed pattern (e.g. s390 is zero filled),
-- * override this.
-- */
--#define FPROBE_HEADER_MSB_PATTERN				\
--	GENMASK(BITS_PER_LONG - 1, FPROBE_HEADER_MSB_SIZE_SHIFT)
--
--#define arch_fprobe_header_encodable(fp)			\
--	(((unsigned long)(fp) & ~FPROBE_HEADER_MSB_MASK) ==	\
--	 FPROBE_HEADER_MSB_PATTERN)
--
--#define arch_encode_fprobe_header(fp, size)			\
--	(((unsigned long)(fp) & FPROBE_HEADER_MSB_MASK) |	\
--	 ((unsigned long)(size) << FPROBE_HEADER_MSB_SIZE_SHIFT))
--
--#define arch_decode_fprobe_header_size(val)			\
--	((unsigned long)(val) >> FPROBE_HEADER_MSB_SIZE_SHIFT)
--
--#define arch_decode_fprobe_header_fp(val)					\
--	((struct fprobe *)(((unsigned long)(val) & FPROBE_HEADER_MSB_MASK) |	\
--			   FPROBE_HEADER_MSB_PATTERN))
--#endif /* CONFIG_64BIT */
--
--#endif /* __ASM_GENERIC_FPROBE_H__ */
+ 	error = -EXDEV;
+-	if (old_path.mnt != new_path.mnt) {
++	if (old_path.mnt != new_path.mnt ||
++	    old_path.dentry->d_sb != inode->i_sb) {
+ 		mlog_errno(error);
+ 		goto out_dput;
+ 	}
+-- 
+2.53.0
