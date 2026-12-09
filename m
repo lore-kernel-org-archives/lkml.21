@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796784705;
-	b=foAQQvPlqCi3dgpGoAXlENYpLEJXB7rk4N8pOLERfyhfKeXB9UnCPfOfwTWz+/PSSuIr
-	 Dp+bpA91sCOU9qkyV1GSSQUjq3JPdl/Lj44bx/226bT8J5/pd/5+QMOKzvXTh6lxQd7++
-	 7FrAR9BRJvBozGXj0UXzWEdtZPtoW0tgn61bx+5TPmOk4kJHkxZ3JrTtE98c1PByRFCPd
-	 qaN6kawqMqfBVRU1MiaGyoQLf5vDStNzxNRzaUjgUuVuaoH418ardcW3sr38PpWREfLxr
-	 unqgloqVmVYjV24ZKOC35xwjsZ8QoOXXzixLsDK2J049ILP1trnWAZ7m7POv+ZbKXzg==
+	t=1796784796;
+	b=Gc3/QSpkSorEy2PL1CGzIMKveZkhvNA6eJvLxvf6SGSp1E0TMx1fdh8036piWuaedXIK
+	 8CM9AAahWKSLA+alEPUgymp1NBXAlMe/mygloYgHab5uqvvQCaq07iwPe1MTpsaDMNP30
+	 c0FhEVW12BC//ex74YCO4P6bAcYG0R/g+FhWmwBh3iYKzDY6TL86i70Pp5uOXrLWAAq/h
+	 f63ycii9yWdBk/vdbFIJzt8Vcue85PvoEyoPHrVl6TKx2L/WTwrTNGc9LJGH/1pLCGbCt
+	 4zdnv9i4T/6IUIAe/sgELcZaB+1zy+XrRUABZ5b63CsNnWYE1uAgG5iD2KDk9H/wb6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784705;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cj9NZrVdQFk3zFZA8JYoNoxRc7YpUJasdj/iNZq8hUo=;
-	b=Ngj3vbWljfXnv6UI6MZ5xgiq48eY2GGJXNtgV24XyhmbCuqJxZsEVs7cCGMtOSeXtaxj
-	 +K5XjaWbatD5yHxW3SsWjum/fdieFKY+KymMPe3mUW7P/xEHquPjJotzjqdH6OcUlXHly
-	 SNWrWYIEQoQ66goKo9rhdPK5tZEVRLgFi3cZr1C9lPbGC7Ik7bY6PPxLYapsuokIHFfNF
-	 2EvI16h48fZCmyo0wQR1N1ol77ZaJz64qghQxR44ysFhvEEogF2J5i2trWQiftEfAV+g2
-	 7lDQUkjQ/ASb7a+DOVtEC3a/jdIIJciDw2JoKZkYtdGG9HfOifbYVB+AoqFq5B/q3qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784796;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=6K4OKntF0Wkz73G1allcv9Ss4f5LGojKCRTsUX/R/6U=;
+	b=xWY50WQKgaytrHG7HYFrwAY+lXpnQjYPrDYHn70WLDpGiO2iInuTqFO2KKF5Pv7xHBan
+	 HLA3RCEztjOYejY7mci0fb7zLPfvnZGsaxCE3dYd+81j36Vt4hjCeLyVXFNqC1UesOjt+
+	 9c7F/r3UhdiKJTnt/EZJf4/CPIdGoSGw8yo0nr37a3wkmMw7MKizDMN7K7NwiVUJdb4bR
+	 GFRJmrlQU3+VwVaPFXQ9cgUSlOZpC5DZlQC/CWZ26QqYX2boUm6CHaftkqj3OJQBlKwL2
+	 fmvvbyDR/HeiUFD51tVjdq8a6jKHADGQzQK42UMYThE2lGzazPKaGjMd7cjsZaFL7hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMYSiK7K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCFE606A333;
-	Wed,  9 Dec 2026 02:51:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMYSiK7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F03471F00A11;
-	Wed,  9 Dec 2026 02:51:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784705;
-	bh=cj9NZrVdQFk3zFZA8JYoNoxRc7YpUJasdj/iNZq8hUo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TMYSiK7KxUIX2PcJKRLHgVcOUXjp6duS1xZ0njK6c6PAY/gVl57wZNziBf5gr/iWs
-	 N9StaZQ5G0ZzXWkA/u0DF4ycqL6TgMMlSzmEdjXUm9zaJMju7Q/n9EmoZjxQWy4qzp
-	 iosKljtQcG4sgye1viIDh6r2JbJqj3zoI7OQN7RnwpcgQPaOAbdRR8o2ywdu+av3LR
-	 v6kPCuePXOoYSyy8y8KhZVXFm34rFn8g5nvQ6GonAg8VQBS84FoYQBjU8QyEgzYFS5
-	 1dDJvR4jWC3jskvhTga+8HhbBe+5OeBIAauzzA4hluScuUnDoyH/Y14C3AeuLNhH9N
-	 hYLorMPmmutFQ==
-Subject: Re: [PATCH net-next v2] net: mana: Clamp the recorded RX queue in
- mana_select_queue()
-From: netdev-bot+sashiko@kernel.org
-To: jmaxwell37@gmail.com
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- dipayanroy@linux.microsoft.com, ernis@linux.microsoft.com,
- longli@microsoft.com, gargaditya@linux.microsoft.com,
- hamzamahfooz@linux.microsoft.com, linux-hyperv@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- stephen@networkplumber.org
-Date: Wed, 09 Dec 2026 02:51:43 +0000
-Message-ID: <179678470348.3148.12969625267797208673@kernel.org>
-In-Reply-To: <20261208024238.1413089-1-jmaxwell37@gmail.com>
-References: <20261208024238.1413089-1-jmaxwell37@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5695F606A31D;
+	Wed,  9 Dec 2026 02:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5695F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=6K4OKntF0W
+	kz73G1allcv9Ss4f5LGojKCRTsUX/R/6U=; b=ep5kXKTEQBFbnFqQ/TlBfFsoqb
+	woVv+K5Px9qRWthqVLovm1og6x1vw9+0NVX91vjQ8Z4UIgJ9Ok94taiZGL51uZ0M
+	ivqtZV8qaNNeaRtgzxPIJatdKbwIJAysIvR2KJ9hCGRh6ix+ctt+sGovdyP95QKs
+	6mlZ4PplvXldJ3MGU=
+Received: from q.localdomain (unknown [113.200.174.35])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAmSpBowhhrIPIQAA--.11799S2;
+	Wed, 09 Dec 2026 10:52:59 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: XinCheng Wang <26031212453@stu.xidian.edu.cn>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	Christoph Hellwig <hch@lst.de>
+Subject: [PATCH] media: saa7134: Clear the audio thread pointer when creation fails
+Date: Wed,  9 Dec 2026 10:52:19 +0800
+Message-Id: <20261209025223.3453-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,88 +59,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkAmSpBowhhrIPIQAA--.11799S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uw1kZr45Jr43Kry8Ww4fuFg_yoW8Wr1DpF
+	WUtrWSka9rJw4qka1xJayS9r15Kas5XFW7Wa43uw1ruwnFqa12yry5AayDuF98Ar4fua15
+	JF15Ar9rG3yvkw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+	67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+	x0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73Uj
+	IFyTuYvjxU2QzVUUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUCCWsYGH9VrAAAsi
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+kthread_run() returns an error pointer on failure, but tvaudio_init2()
+leaves it in dev->thread.thread after printing a warning. Both the scan
+and teardown paths only test this field for NULL before passing it to
+wake_up_process() or kthread_stop(), respectively. A failed thread
+creation can therefore cause an invalid task pointer dereference.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Clear the saved pointer on failure so both paths treat the audio thread
+as absent, as they already do when no thread is needed.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 3e0e38e6e4b6 ("V4L/DVB (5724): Saa7134-tvaudio: kthread conversion")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/media/pci/saa7134/saa7134-tvaudio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-- [High] net: mana: missing zero check on num_txq in mana_select_queue()
-
---
-
-> diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> --- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-> +++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-> @@ -684,20 +684,29 @@ static int mana_get_tx_queue(struct net_device *ndev, struct sk_buff *skb,
->  static u16 mana_select_queue(struct net_device *ndev, struct sk_buff *skb,
->  			     struct net_device *sb_dev)
->  {
-> +	int num_txq = READ_ONCE(ndev->real_num_tx_queues);
->  	int txq;
->  
-> -	if (ndev->real_num_tx_queues == 1)
-> +	if (num_txq == 1)
->  		return 0;
->  
->  	txq = sk_tx_queue_get(skb->sk);
->  
-> -	if (txq < 0 || skb->ooo_okay || txq >= ndev->real_num_tx_queues) {
-> +	if (txq < 0 || skb->ooo_okay || txq >= num_txq) {
->  		if (skb_rx_queue_recorded(skb))
->  			txq = skb_get_rx_queue(skb);
->  		else
->  			txq = mana_get_tx_queue(ndev, skb, txq);
->  	}
->  
-> +	/* The queue was recorded by another device, which may
-> +	 * have many more queues than this port, so wrap it
-> +	 * into range like skb_tx_hash() does. Also take ethtool
-> +	 * txq changes into account.
-> +	 */
-> +	if (unlikely(txq >= num_txq))
-> +		txq %= num_txq;
-> +
->  	return txq;
->  }
->  
-
-[Severity: High]
-Can num_txq be zero here? remove_queue_kobjects() sets
-dev->real_num_tx_queues to 0 during unregister_netdevice_many_notify(),
-before the synchronize_net() that follows it. netdev_core_pick_tx()
-only skips ndo_select_queue when real_num_tx_queues == 1, so a value
-of 0 still reaches mana_select_queue().
-
-There seem to be at least two ways to get here in that window.
-
-On Azure, netvsc_select_queue() calls the VF's ndo_select_queue under
-rcu_read_lock() whenever vf_netdev is non-NULL.
-netvsc_unregister_vf() clears vf_netdev with RCU_INIT_POINTER() and
-does not wait for a grace period. A transmit on the synthetic device
-can therefore race with removal of the MANA VF. net_failover has the
-same shape.
-
-Separately, packet_snd() and tpacket_snd() hold a dev_hold()
-reference across sleeping allocations and then reach
-__dev_queue_xmit(), which picks the tx queue before it checks IFF_UP.
-
-With num_txq == 0 the early return is skipped and the fallback arm
-produces a non-negative txq. txq >= num_txq is then always true, so
-txq %= num_txq divides by zero and oopses.
-
-Before this patch there was no division here, and
-netdev_cap_txqueue() quietly capped the bogus index. That makes this
-a regression introduced by the wrap.
-
-Would changing the early return to num_txq <= 1 be enough, or would
-you rather guard the modulo itself?
-
+diff --git a/drivers/media/pci/saa7134/saa7134-tvaudio.c b/drivers/media/pci/saa7134/saa7134-tvaudio.c
+index 9e0c442abc761e70feab56533be288f90538b399..f9aa0dea204aa10a737c2c7140cbef9f8fb66100 100644
+--- a/drivers/media/pci/saa7134/saa7134-tvaudio.c
++++ b/drivers/media/pci/saa7134/saa7134-tvaudio.c
+@@ -1020,7 +1020,7 @@ int saa7134_tvaudio_init2(struct saa7134_dev *dev)
+ 		if (IS_ERR(dev->thread.thread)) {
+ 			pr_warn("%s: kernel_thread() failed\n",
+ 			       dev->name);
+-			/* XXX: missing error handling here */
++			dev->thread.thread = NULL;
+ 		}
+ 	}
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208024238.1413089-1-jmaxwell37%40gmail.com
+2.34.1
+
