@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829353;
-	b=rDbB8KcSEqm0E6gdwvwpWT3eo6pAqN7kSd04tZx505o323xDdiNZDVvp10bOgmvQ/+jb
-	 JeI1Zc89tp49E7g9wD9JE1bzRtDuMC9Mp5huAYX6dolMm7JzJgqLu/N71i2YW0ZQuZzCI
-	 BlBy1MnKwEc3aLzUGQjSyrGQbCFOMAoMwsmnXHyN/mfU9QmUXD9zUCUyB3yMPzCXsMCIQ
-	 BaLdxmN2wyVVKeveerZ1CeKmM7hjdxHBLU6xtu1K1kP4JIIADNKcwiJrbKLE8lRfPPBaG
-	 cOM77lzMOZu9d4zc4gkL4LfPyboZ1OWIVVT3rX2Ga+Ht6F1D//thTkvSe3/TgsNYZOA==
+	t=1796829364;
+	b=G63icX5Nzg0py18qGPg99Ki82Oshv2xvxxxll5Al6zDe5g14Xd9oSBFXKM9si/TUjwF6
+	 nYu/loL2ag4eoZOs5JZQwBzajF4T375aRaY9F0mjBVYiI+FlQiJ6BkeznzbIz4UQGEE4X
+	 +oMlwLxKz/99QjUSpRlWxM1VQi4lg9cLoaVFsews70TBTUuLmdOGHgNxROuShjC5ZsRjO
+	 3UDW5DeTR06hbWVJSqJyL/Gx6pf25EztLa4W027dssdRerc8//EjcDwhcRnfabYFdp6+3
+	 NzQ2rlFooKkrB4O+lO9fe7ZqAebn2wRsNB237pET9KnFc/0fPBTZNn6XwKQavSvUdQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829353;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=ajyuUPn4IBcpzYEzfo5aJxc/7es6GWTAbJOzNOCnrPE=;
-	b=Nf9bkvRMbUq8agGf/4HTgj794A0IKUG8RvUcvlDgV6MnYcNlHQ90UFnU5G3H7ijzquU3
-	 UUuCuMGI+74sZq92EQRxjh8HyQ/jl7jCOAQC4030P4RmCtWLb1wg/EMsCzY+yxEWDNmE4
-	 WBcU6SqUk4BzlrXvMUPkikxMqzChpE6lJ/PNrOsUqxMjS333vuQLWNd9+ImV1LwawZh7Q
-	 7myi2KAkqqWYHl108FIN4ZFou2h5oBxR9hMJIDcEdolsnN+Zqbu4KQVIMkXVGCTr2ruA3
-	 B0Nj9X1H0X7UhAzA6bJr5bpsAV4nzqeaBQMXPA9/wyhF2Olg/r2YtbCWXfneSaxiJHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829364;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=XJZBuSH1GK2xEzpPkS6jONI633mNCcIC1Mt4PYDfTHw=;
+	b=M97L/5SPj4XiabqsovMBumvbYbDCaQs3xzXk23seiypH6I/BGXC6IOMbpBYozFVmofdJ
+	 wAaeqqcjuwYe1pDf46b30kU1SI9D6tpwn1n5EAk5Q/HYgB1zQvEz1u7820pUjc/SBqvRZ
+	 UfIKLDFs6le/fJ7UtCE0Z++2CjKQAfwontEHLp6j0m74+az+YF2fmZtmD2UWJUbgVw/CV
+	 z/y6GdYIrlQsMjXJh4T39IIEzPiClaa4fsGWIaMr4+6DvKVhBR/SEc5IErCahdUWzXJf0
+	 Ujrn5JAowuq9GZQbyzMsiUDF4H7aP7FskRWqrZjeRdaExMCcvwa0OCUUrGGebB+f4GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk1ApHMF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PKmZKXwj;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D2E606A32D;
-	Wed,  9 Dec 2026 15:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AD5606A31D;
+	Wed,  9 Dec 2026 15:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4AD5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk1ApHMF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E511F00A11;
-	Wed,  9 Dec 2026 15:15:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829353;
-	bh=ajyuUPn4IBcpzYEzfo5aJxc/7es6GWTAbJOzNOCnrPE=;
-	h=Date:From:To:Cc:Subject;
-	b=Bk1ApHMFWN6VUH8SiFok3UC7/bRtJxw/0N36VnAojMB7B9iFC8DSFTPtxw0Gxzd0J
-	 OBdNdo0BepJP7SMFL6j3fDF/hZfRSOdZ3caUGA1yoQpzQGY00F0rc9V/Qmv5Y552ak
-	 pugX12aRnuaRiq6Mb6AT7kmi+CFsNqGg/iIcV+Qa+udt54fRv7b1mPEeQjoUaEezVx
-	 LjsbonXtLKYxwC+Qfk/d2ZUOHJOxmS/I6wi0QjRAL/97c9ALF1HmIpA/nBQycYp4xR
-	 wOA6Wgr99XJNU2GJhpb41VSFvz+IMXRk+0s04TkqwufFczRLpUI1wgQ/AYBj2SFKVo
-	 HW1SyZS/oAMmw==
-Date: Wed, 9 Dec 2026 15:15:49 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Greg KH <greg@kroah.com>
-Cc: KBuild Mailing List <linux-kbuild@vger.kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
-Subject: linux-next: manual merge of the tty tree with the kbuild tree
-Message-ID: <axlwpcOWZ7Hc0CUL@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PKmZKXwj
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AVEwS2221167;
+	Wed, 9 Dec 2026 15:16:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=XJZBuS
+	H1GK2xEzpPkS6jONI633mNCcIC1Mt4PYDfTHw=; b=PKmZKXwjfE173HZfdQSPgc
+	lFhkgEM5+OlJFfkPf50AOMJHIcG0y49TYB+kzzmuEtULySuDgMifpHYEcr5d9xbN
+	axpF5TXG8lMas4jrO8y5EYG7s9OCrCS4PQc29Ns8V7CM0ZAIb9khKhVVzz2pL4b9
+	rz55F+sm59/teScJv/ku9RaBUyzoifbyQ4vXDwJZtY4iVLmKiKJAK52ApuFYBPEI
+	vjLtwJxiG33L5io7eb0XY4ICIO0hnbnZk/jdrwduYmzKIeiXfVAWqjgxffV8iYoV
+	blNtQDhFnMIRkPQH40sT1PLMNKkuqvqCvcKB+/6R9sFxlk6x2gp2gcUnWnQILtgA
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcuy7s50p-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 15:16:02 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEnW2820174;
+	Wed, 9 Dec 2026 15:16:01 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee285tn9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 15:16:01 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9FG0tK6816300
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 15:16:00 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 35C5958063;
+	Wed,  9 Dec 2026 15:16:00 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 70AF658056;
+	Wed,  9 Dec 2026 15:15:59 +0000 (GMT)
+Received: from [9.61.24.183] (unknown [9.61.24.183])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 15:15:59 +0000 (GMT)
+Message-ID: <c3ffc29b-9a00-4558-9170-1216f561725b@linux.ibm.com>
+Date: Wed, 9 Dec 2026 10:15:59 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,366 +85,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="QRbdtOUoKcLR7SKY"
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 6/7] s390/vfio-ap: clear matrix_mdev link for queues
+ not reset on unassign
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261208103550.408508-1-jjherne@linux.ibm.com>
+ <20261208103550.408508-7-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Anthony Krowiak <akrowiak@linux.ibm.com>
+In-Reply-To: <20261208103550.408508-7-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX8ipDOUbioot0
+ AqwvIfskQnbA71T0qVTdoiDeXipHbcqtLeDvenE4tsUeogpv0yyJQOfn03o2FTs0e0uaeH98PXc
+ 13hZgAyhnyh1Hr0J6jJmpyz214Ad4rSPAQG3SUgZYtknu6PY2H2k7PLh93VYKfqOIUygmHu6tfx
+ h+pv7gTpGkaQ3KqYrDl5earGci3xgW9ZGXRrabN6VPQ4xb5ASToX9zwATV2BS1ybMhoZqBma66A
+ 1DbUVBkm7t9P26pdAeSmgnxX2ZLffiBq3ixGquGxb346grHfLhKswAmwWWA0qfV3iw0S22lhNl8
+ KluxjZX/Yu/CskorV00HX/+4TNNWrz+8mq8kLo7FtOz9qQvkTyRsREP2fqLApd45pkCxpsHaMRE
+ qe0twCbCSXqeM78O81StDSVqGBv7O39dvFH0f+GL8cp/NAmVe+PIL/1fmz4xE9eGJZA3RHMorVz
+ xG7//0N2y/vwBuxX1wg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NiBTYWx0ZWRfX6xslUzTALBzq
+ 0mrpZkGRwDE30RKyx4TYz38tbfy8QD2ICic7zyP7vPt1Wc7GD1sVeSDw12bgAIKHIzQmdfN1c3l
+ D6qaZ2MqlDXdWYUT6cxu6qqGyqRWk7Q=
+X-Proofpoint-GUID: 0pc3CynFAUpQEFLjwLVCgaPG8xnooUeU
+X-Proofpoint-ORIG-GUID: 0pc3CynFAUpQEFLjwLVCgaPG8xnooUeU
+X-Authority-Analysis: v=2.4 cv=ELSTQFZC c=1 sm=1 tr=0 ts=6b1970b2 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=5X-xwKODKKY0w4FvEVUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ priorityscore=1501 bulkscore=0 spamscore=0 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090056
 
 
---QRbdtOUoKcLR7SKY
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+On 12/8/26 5:35 AM, Jason J. Herne wrote:
+> When an adapter or domain is unassigned from a matrix mdev,
+> vfio_ap_mdev_unlink_adapter() and vfio_ap_mdev_unlink_domain() remove
+> each affected queue from the mdev's hash table. Only queues that are in
+> the guest's APCB are added to the reset list. A queue that was already
+> filtered from the APCB is unlinked but never added to that list, so
+> vfio_ap_unlink_mdev_fr_queue() is never called for it. Its
+> q->matrix_mdev keeps pointing at the mdev.
+> 
+> The mdev's matrix.apm/aqm no longer include the adapter or domain at
+> this point, so vfio_ap_mdev_unlink_fr_queues() called from
+> vfio_ap_mdev_remove() will not visit the queue either. When the mdev is
+> freed, q->matrix_mdev is left dangling. Later paths that dereference it,
+> such as vfio_ap_mdev_remove_queue(), can then access freed memory.
+> 
+> Clear the link for these queues in an else branch. Queues that are added
+> to the reset list keep their link until the reset completes, as before.
+> 
+> Clearing the link has a side effect. vfio_ap_free_aqic_resources()
+> needs q->matrix_mdev to unpin the NIB page and unregister the ISC, and
+> vfio_ap_mdev_remove_queue() calls it for queues that are no longer in
+> the host's AP configuration. Such a queue can still hold AQIC resources.
+> This happens when the adapter or domain is removed from the host
+> configuration while a guest is using AP interrupts. That path only
+> clears the shadow APCB bits and does not reset the queue. If the
+> adapter or domain is then unassigned before the AP bus removes the
+> queue device, the link is cleared first. The later cleanup hits
+> WARN_ON(!q->matrix_mdev) and leaks the pinned page and the ISC
+> registration.
+> 
+> A queue outside the host configuration is deconfigured, so it cannot
+> write to the NIB. Release its AQIC resources before clearing the link.
+> Queues still in the host configuration that were filtered from the APCB
+> have already been reset, or had their resources released or leaked by
+> the reset, so they have nothing left to free here.
+> 
+> Also drop the "qlist" NULL check. Both helpers have a single caller, and
+> that caller always passes a freshly initialized list.
+> 
+> Fixes: 70aeefe574cb ("s390/vfio-ap: reset queues after adapter/domain unassignment")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
 
-Today's linux-next merge of the tty tree got a conflict in:
+Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 
-  scripts/mod/devicetable-offsets.c
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c | 40 +++++++++++++++++++++++--------
+>   1 file changed, 30 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index 0e4ed7ee88b0..d019a2b48f95 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -1193,6 +1193,22 @@ static struct vfio_ap_queue
+>   	return q;
+>   }
+>   
+> +/*
+> + * Unlink a queue that is not being reset. If it is no longer in the host's AP
+> + * configuration it is gone, but vfio_ap_mdev_remove_queue() can't release its
+> + * AQIC resources once the mdev link is cleared, so release them here.
+> + */
+> +static void vfio_ap_unlink_mdev_fr_unreset_queue(struct vfio_ap_queue *q)
+> +{
+> +	if (!test_bit_inv(AP_QID_CARD(q->apqn),
+> +			  (unsigned long *)matrix_dev->info.apm) ||
+> +	    !test_bit_inv(AP_QID_QUEUE(q->apqn),
+> +			  (unsigned long *)matrix_dev->info.aqm))
+> +		vfio_ap_free_aqic_resources(q);
+> +
+> +	vfio_ap_unlink_mdev_fr_queue(q);
+> +}
+> +
+>   /**
+>    * vfio_ap_mdev_unlink_adapter - unlink all queues associated with unassigned
+>    *				 adapter from the matrix mdev to which the
+> @@ -1211,12 +1227,14 @@ static void vfio_ap_mdev_unlink_adapter(struct ap_matrix_mdev *matrix_mdev,
+>   
+>   	for_each_set_bit_inv(apqi, matrix_mdev->matrix.aqm, AP_DOMAINS) {
+>   		q = vfio_ap_unlink_apqn_fr_mdev(matrix_mdev, apid, apqi);
+> +		if (!q)
+> +			continue;
+>   
+> -		if (q && qlist) {
+> -			if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
+> -			    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
+> -				list_add_tail(&q->reset_qnode, qlist);
+> -		}
+> +		if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
+> +		    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
+> +			list_add_tail(&q->reset_qnode, qlist);
+> +		else
+> +			vfio_ap_unlink_mdev_fr_unreset_queue(q);
+>   	}
+>   }
+>   
+> @@ -1412,12 +1430,14 @@ static void vfio_ap_mdev_unlink_domain(struct ap_matrix_mdev *matrix_mdev,
+>   
+>   	for_each_set_bit_inv(apid, matrix_mdev->matrix.apm, AP_DEVICES) {
+>   		q = vfio_ap_unlink_apqn_fr_mdev(matrix_mdev, apid, apqi);
+> +		if (!q)
+> +			continue;
+>   
+> -		if (q && qlist) {
+> -			if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
+> -			    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
+> -				list_add_tail(&q->reset_qnode, qlist);
+> -		}
+> +		if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
+> +		    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
+> +			list_add_tail(&q->reset_qnode, qlist);
+> +		else
+> +			vfio_ap_unlink_mdev_fr_unreset_queue(q);
+>   	}
+>   }
+>   
 
-between commit:
-
-  3727d0f61858b ("devicetable-offsets: Include the needed device-id headers=
- instead of the catch-all")
-
-=66rom the kbuild tree and commit:
-
-  011c25a116568 ("devicetable-offsets: Include the needed device-id headers=
- instead of the catch-all")
-
-=66rom the tty tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined arch/riscv/kvm/mmu.c
-index a0df19e924d9e,c2a1519741665..0000000000000
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@@ -85,20 -85,22 +85,22 @@@ out
-  	return ret;
-  }
- =20
-+ static void riscv_mmu_resched_rwlock_write(struct kvm *kvm)
-+ {
-+ 	cond_resched_rwlock_write(&kvm->mmu_lock);
-+ }
-+=20
-  void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
-  {
-  	struct kvm_gstage gstage;
-- 	bool flush;
- =20
-  	kvm_riscv_gstage_init(&gstage, kvm);
-+ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
-+ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
- =20
-  	write_lock(&kvm->mmu_lock);
-- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-+ 	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-  	write_unlock(&kvm->mmu_lock);
--=20
-- 	if (flush)
-- 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
-- 					    size >> PAGE_SHIFT);
-  }
- =20
-  static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
-@@@ -205,15 -207,13 +207,13 @@@ void kvm_arch_flush_shadow_memslot(stru
-  	gpa_t gpa =3D slot->base_gfn << PAGE_SHIFT;
-  	phys_addr_t size =3D slot->npages << PAGE_SHIFT;
-  	struct kvm_gstage gstage;
-- 	bool flush;
- =20
-  	kvm_riscv_gstage_init(&gstage, kvm);
-+ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
-+ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
- =20
-  	write_lock(&kvm->mmu_lock);
-- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-- 	if (flush)
-- 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
-- 					    size >> PAGE_SHIFT);
-+ 	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-  	write_unlock(&kvm->mmu_lock);
-  }
- =20
-@@@ -332,7 -332,6 +332,6 @@@ out
-  bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
-  {
-  	struct kvm_gstage gstage;
-- 	bool flush;
- =20
-  	if (!kvm->arch.pgd)
-  		return false;
-@@@ -340,53 -339,38 +339,38 @@@
-  	lockdep_assert_held_write(&kvm->mmu_lock);
- =20
-  	kvm_riscv_gstage_init(&gstage, kvm);
-- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHI=
-FT,
-- 					     (range->end - range->start) << PAGE_SHIFT,
-- 					     range->may_block);
-- 	if (flush)
-- 		kvm_flush_remote_tlbs_range(kvm, range->start,
-- 					    range->end - range->start);
-+ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
-+ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
-+ 	kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
-+ 				     (range->end - range->start) << PAGE_SHIFT,
-+ 				     range->may_block);
-  	return false;
-  }
- =20
-+ static bool kvm_riscv_age_gfn(struct kvm *kvm, struct kvm_gfn_range *rang=
-e,
-+ 			      bool test_only)
-+ {
-+ 	struct kvm_gstage gstage;
-+=20
-+ 	guard(rcu)();
-+ 	lockdep_assert_not_held(&kvm->mmu_lock);
-+=20
-+ 	kvm_riscv_gstage_init(&gstage, kvm);
-+ 	if (!gstage.pgd)
-+ 		return false;
-+=20
-+ 	return kvm_riscv_gstage_age_range(&gstage, range->start << PAGE_SHIFT,
-+ 					  range->end << PAGE_SHIFT, test_only);
-+ }
-+=20
-  bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
-  {
-- 	pte_t *ptep;
-- 	u32 ptep_level =3D 0;
-- 	u64 size =3D (range->end - range->start) << PAGE_SHIFT;
-- 	struct kvm_gstage gstage;
--=20
-- 	if (!kvm->arch.pgd)
-- 		return false;
--=20
-- 	WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PUD_SIZE);
--=20
-- 	kvm_riscv_gstage_init(&gstage, kvm);
-- 	if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIFT,
-- 				       &ptep, &ptep_level))
-- 		return false;
--=20
-- 	return ptep_test_and_clear_young(NULL, 0, ptep);
-+ 	return kvm_riscv_age_gfn(kvm, range, false);
-  }
- =20
-  bool kvm_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
-  {
-- 	pte_t *ptep;
-- 	u32 ptep_level =3D 0;
-- 	u64 size =3D (range->end - range->start) << PAGE_SHIFT;
-- 	struct kvm_gstage gstage;
--=20
-- 	if (!kvm->arch.pgd)
-- 		return false;
--=20
-- 	WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PUD_SIZE);
--=20
-- 	kvm_riscv_gstage_init(&gstage, kvm);
-- 	if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIFT,
-- 				       &ptep, &ptep_level))
-- 		return false;
--=20
-- 	return pte_young(ptep_get(ptep));
-+ 	return kvm_riscv_age_gfn(kvm, range, true);
-  }
- =20
-  static bool fault_supports_gstage_huge_mapping(struct kvm_memory_slot *me=
-mslot,
-@@@ -450,10 -434,10 +434,10 @@@ static int get_hva_mapping_size(struct=20
-  {
-  	int size =3D PAGE_SIZE;
-  	unsigned long flags;
- -	pgd_t pgd;
- -	p4d_t p4d;
- -	pud_t pud;
- -	pmd_t pmd;
- +	pgd_t *pgdp, pgd;
- +	p4d_t *p4dp, p4d;
- +	pud_t *pudp, pud;
- +	pmd_t *pmdp, pmd;
- =20
-  	/*
-  	 * Disable IRQs to prevent concurrent tear down of host page tables,
-@@@ -469,18 -453,15 +453,18 @@@
-  	 * value) and then p*d_offset() walks into the target huge page instead
-  	 * of the old page table (sees the new value).
-  	 */
- -	pgd =3D pgdp_get(pgd_offset(kvm->mm, hva));
- +	pgdp =3D pgd_offset(kvm->mm, hva);
- +	pgd =3D pgdp_get(pgdp);
-  	if (pgd_none(pgd))
-  		goto out;
- =20
- -	p4d =3D p4dp_get(p4d_offset(&pgd, hva));
- +	p4dp =3D p4d_offset_lockless(pgdp, pgd, hva);
- +	p4d =3D p4dp_get(p4dp);
-  	if (p4d_none(p4d) || !p4d_present(p4d))
-  		goto out;
- =20
- -	pud =3D pudp_get(pud_offset(&p4d, hva));
- +	pudp =3D pud_offset_lockless(p4dp, p4d, hva);
- +	pud =3D pudp_get(pudp);
-  	if (pud_none(pud) || !pud_present(pud))
-  		goto out;
- =20
-@@@ -489,8 -470,7 +473,8 @@@
-  		goto out;
-  	}
- =20
- -	pmd =3D pmdp_get(pmd_offset(&pud, hva));
- +	pmdp =3D pmd_offset_lockless(pudp, pud, hva);
- +	pmd =3D pmdp_get(pmdp);
-  	if (pmd_none(pmd) || !pmd_present(pmd))
-  		goto out;
- =20
-@@@ -590,6 -570,12 +574,12 @@@ static bool kvm_riscv_mmu_dirty_log_wri
-  			break;
-  		}
- =20
-+ 		/* Let the slow path handle host-side write protection and CoW. */
-+ 		if (!(pte_val(old_pte) & KVM_GSTAGE_PTE_HOST_WRITABLE)) {
-+ 			ret =3D false;
-+ 			break;
-+ 		}
-+=20
-  		if (!dirty_marked) {
-  			mark_page_dirty_in_slot(kvm, memslot, gfn);
-  			dirty_marked =3D true;
-@@@ -634,6 -620,7 +624,7 @@@ int kvm_riscv_mmu_map(struct kvm_vcpu *
-  	bool is_hugetlb;
-  	bool unused =3D false;
-  	bool writable;
-+ 	bool host_writable;
-  	unsigned int vma_pageshift;
-  	gfn_t gfn =3D gpa >> PAGE_SHIFT;
-  	struct vm_area_struct *vma;
-@@@ -718,6 -705,8 +709,8 @@@
-  	if (is_error_noslot_pfn(hfn))
-  		return -EFAULT;
- =20
-+ 	host_writable =3D writable;
-+=20
-  	/*
-  	 * If logging is active then we allow writable pages only
-  	 * for write faults.
-@@@ -743,10 -732,12 +736,12 @@@
-  	if (writable) {
-  		mark_page_dirty_in_slot(kvm, memslot, gfn);
-  		ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, hfn << PAGE_SHI=
-FT,
-- 						vma_pagesize, false, true, out_map);
-+ 						vma_pagesize, false, true, host_writable,
-+ 						out_map);
-  	} else {
-  		ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, hfn << PAGE_SHI=
-FT,
-- 						vma_pagesize, true, true, out_map);
-+ 						vma_pagesize, true, true, host_writable,
-+ 						out_map);
-  	}
- =20
-  	if (ret)
-@@@ -754,7 -745,7 +749,7 @@@
- =20
-  out_unlock:
-  	kvm_release_faultin_page(kvm, page,
-- 				 unused || (ret && ret !=3D -EEXIST), writable);
-+ 				 unused || (ret && ret !=3D -EEXIST), host_writable);
-  	write_unlock(&kvm->mmu_lock);
-  	return ret;
-  }
-@@@ -809,17 -800,18 +804,18 @@@ long kvm_arch_vcpu_pre_fault_memory(str
-  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
-  {
-  	struct page *pgd_page;
-+ 	int order =3D get_order(kvm_riscv_gstage_pgd_size);
- =20
-  	if (kvm->arch.pgd !=3D NULL) {
-  		kvm_err("kvm_arch already initialized?\n");
-  		return -EINVAL;
-  	}
- =20
-- 	pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
-- 			       get_order(kvm_riscv_gstage_pgd_size));
-+ 	pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
-  	if (!pgd_page)
-  		return -ENOMEM;
-  	kvm->arch.pgd =3D page_to_virt(pgd_page);
-+ 	kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
-  	kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
-  	kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
-  	kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
-@@@ -827,28 -819,38 +823,38 @@@
-  	return 0;
-  }
- =20
-+ static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
-+ {
-+ 	struct page *page =3D container_of(head, struct page, rcu_head);
-+ 	int order =3D get_order(kvm_riscv_gstage_pgd_size);
-+=20
-+ 	kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
-+ 	__free_pages(page, order);
-+ }
-+=20
-  void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
-  {
-  	struct kvm_gstage gstage;
-  	void *pgd =3D NULL;
-- 	bool flush =3D false;
- =20
-  	write_lock(&kvm->mmu_lock);
-  	if (kvm->arch.pgd) {
-  		kvm_riscv_gstage_init(&gstage, kvm);
-- 		flush =3D kvm_riscv_gstage_unmap_all(&gstage);
-+ 		gstage.flush_tlbs =3D kvm_flush_remote_tlbs;
-+ 		gstage.yield =3D riscv_mmu_resched_rwlock_write;
-  		pgd =3D READ_ONCE(kvm->arch.pgd);
-- 		kvm->arch.pgd =3D NULL;
-+ 		/*
-+ 		 * Keep pgd_levels unchanged for lockless walkers that already
-+ 		 * observed the old root.
-+ 		 */
-+ 		WRITE_ONCE(kvm->arch.pgd, NULL);
-  		kvm->arch.pgd_phys =3D 0;
-- 		kvm->arch.pgd_levels =3D 0;
-+ 		kvm_riscv_gstage_unmap_all(&gstage, true);
-  	}
-  	write_unlock(&kvm->mmu_lock);
- =20
-- 	if (flush)
-- 		kvm_flush_remote_tlbs(kvm);
--=20
-  	if (pgd)
-- 		free_pages((unsigned long)pgd, get_order(kvm_riscv_gstage_pgd_size));
-+ 		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
-  }
- =20
-  void kvm_riscv_mmu_update_hgatp(struct kvm_vcpu *vcpu)
-
---QRbdtOUoKcLR7SKY
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZcKQACgkQJNaLcl1U
-h9DB0Qf/eVROuMPwHZB+AJ3Mq2FZq9PvhP/jW7MZdxvTD6uI+nn+AS20rWm+Uxi+
-8NEN1F5+YnlLdNo7ncu5nqF99owm1HYRzXsaeD5yEUSydvGH0K79NP2EHHE+ka1i
-Hpg+RnVSk63z2q5OwrOFEDltyOAiyciugRN3JC6DGejcrXdb2gXPsdC6J+nmxouk
-aECoG5SrUFgSWeH/vEr7WzI1Lu9iTrXLEv0Pewk+zER31EddnZg+fTiOTkElv1zA
-ve5CC+RWTK1TqKG0zdEZz04Oscxa0bosV85xmjM1Mdy8kpXgIht9vbpTZ/cN0Jx5
-E60+Ejc0Kn8yYkP2Tw62Ay4Huw+NXw==
-=8Oyo
------END PGP SIGNATURE-----
-
---QRbdtOUoKcLR7SKY--
