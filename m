@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841179;
-	b=e0zjN6hQLbJUJHnu1BQPeNYiM0/9T2GBOfLvAcHiChtI1EiRXRI7mbo2zW34EREHdDE6
-	 cKFHTlMEm634O5wHvq/SnEqzv6VUYlfsK9oyT6R6c6x9JuLFHJ4efdHbBZA/39DHPPvIx
-	 sUOXHMAc10ZzzlZenb/78l9BXcarWQpXVFWDGvgNDIJdgtcHMo+x91P5neYPtVLm+Q0JF
-	 xK5d3rVJe30eggZYRT3U5us9YBvxPpUdAjVCnvoiarB3iv1ORg0CSyCpyB0+eX1kCKL/Q
-	 luBZjp1cT5oLXEFp+xL8md/O+VAu2hf09+m46eU0TN4O/aOL8TQ6FaXM5YJQY97GMoA==
+	t=1796841194;
+	b=T2uRxwFsqz/uPmc9g23fFHfy2/f1GHj+4gDNHdoNV+jpF481XROEkQgofMVh6xpwquGX
+	 k+WWxwL4jXoi3ru+bpyE7hADDc7DOCKe6hDHVa4uAhZikux3r7D15spd8OgIE4NSQUpdu
+	 PS048QQICncw5iDb3Jt7GZFB7vyf1qvlmBtxgaAe5rpPYQQryDw1goKUk51H7e9QRIzjT
+	 ZjJgyDH5unUWjylz5dNXMkgsb8zD2Oyz2RWQ7GRrX7gIPodkmv32UslZi1x09twtg1Icc
+	 L40isk4hbeKtvNY+ZA0AYDAtVQyyo/jpDrwVnT/KtffyKBSKTMxfQuBmqYnNYSWIpAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841179;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nfWRaT8scukiz+jdOtMuWYF1ybCpUqndd/wXi0Mwce4=;
-	b=n2HarDbK2DOMU0P1radsYtF3cLAwlU2nCS1R2qgEQKdpORE2706o+NHYRaAQaZqKvp5B
-	 eAhwhwbJsxQVN33W88DyhEAtdNzpwYFjdRyWrtUSstCRO10fTsfKHpF79MGPL7Ocjyd0c
-	 aQAE4kNKIpSjnUc1E5/yeeQxcoGU2Iiso6GgEg5GWuHhe5WzOg5KZlZm5xtgD6drQea6G
-	 4gKz6a+CTuqFwUC6zDMdUnzsMoHvDvPSELuOBofE9ZE1r62fMnDqEwq0JIaEi87BY2fDP
-	 mNO8Xp894wWBgpNgbxx6LVBXEXJXCZgrKKTws5L/kIdCzWqWNWZG9MN+xqmhCrmmHiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=V5unu95jh0Qzf2PkRhrEjUznlMWQ6oiD+dOeZ0BV+oU=;
+	b=UIzbsAy9+nJY9dP1ZsNL3n9coQtNKTROCXmBUiseMDG0AdB6E6FlsZR7iPLWR2Qf1VBI
+	 JQweMLlg3eHUKO1x9NtcKOdRlR4pb7flsEqIfWqTfdmZKDG2TT07eUS4EP0yLuzHN3I93
+	 nQRkdxTdG1Lw6KBvOOWhY4AmFvuD5UMwWZIsQJq0VJbLtIeDbKYy+n90vTaUFVQn8iM3k
+	 xth4QLv2cKaUOGy+1f6J7Kvj578Bl/SNh20USN+r09QXGjtjaN4XRM148U0sBL40ulXtz
+	 ZAQDh6C9Rr0wPARGy7yX1Bv3MbVintes7IIZfotVUN+RYY49o33n4JyHv5dR1WitmCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c0GxVQO9;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S6PBKFft;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B80606A31A;
-	Wed,  9 Dec 2026 18:32:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B80606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFA5606A6B9
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:33:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AFA5606A6B9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c0GxVQO9
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-Type:Content-ID:Content-Description;
-	bh=nfWRaT8scukiz+jdOtMuWYF1ybCpUqndd/wXi0Mwce4=; b=c0GxVQO9FEUV4/g/FvP3CMhQmO
-	F6eg8uQe622xpvcmc/AVLVoi2G6wMYWJO4lkCcrLjufO+WKKxTrxAq1/LjYwj/Bh0gQoZTF6Xiwzw
-	5TbLgQ8ASYYOxXs+opOR8hleklQwC+Zpjf/AOzxliQ1WVFqoXJrGNgE/eJRhdxHFx16zFih7kO5+n
-	zJNwgk7OimqRoYIJ04jel5EqcT91mM3PyhMT5YpV2r9Ih9nEiMWDUD7SwdMtg5LOvTjfOO3FIm1o6
-	kuGa+etV8Cv28uQLEnFj5ANWnmKWm0mKOu8Y3P2g/G5gdGFAarqgl1jS1I6eTrPku6RdK0u/s4Y8Q
-	sKDNByAA==;
-Received: from [38.23.173.19] (helo=localhost)
-	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbMTI-0000000CyJk-1nF9;
-	Wed, 09 Dec 2026 18:32:56 +0000
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-To: Hirotaka Yamagata <hiro@pisnp.net>
-Cc: ljs@kernel.org,
-	david@kernel.org,
-	akpm@linux-foundation.org,
-	linux-api@vger.kernel.org,
-	chrisl@kernel.org,
-	kasong@tencent.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	arnd@arndb.de,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	jstultz@google.com,
-	minchan@kernel.org,
-	raging@google.com,
-	ishitatsuyuki@google.com,
-	"Liam R. Howlett (Google)" <liam@infradead.org>
-Subject: [RFC PATCH 2/5] selftests/mm: add a test for MADV_UNFREE
-Date: Wed,  9 Dec 2026 13:32:25 -0500
-Message-ID: <20261209183228.1312235-3-liam@infradead.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
-References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
- <20261209183228.1312235-1-liam@infradead.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S6PBKFft
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ab8b4887d4so775888b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:33:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796841193; x=1797445993; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V5unu95jh0Qzf2PkRhrEjUznlMWQ6oiD+dOeZ0BV+oU=;
+        b=S6PBKFftytjHByPjzTXrRDK0Wa+yl/ZLeMFQa0z/4YyEFMYB3H+wZ41nXNhr/CPCd/
+         4A/VPIeI0Ws1++CV72Ul5ZgjkdBEovOayJ4haqZlMEVHwgtunCPJcpcyWye8dnD916Xb
+         xE/cj5DvYfxLdXV4f9MBl/GNMZV+VYRS5HnYU1zNqVvcPfmOXrp7Ge9WotEY6ovHJ/EE
+         PbAboLcSZi0K2ooZq1wZBGKvEidbzDZB4iw7wociwcVU0HPn88JRxB1A56x9rF9eXUr4
+         xkRtpwJeArPFRvbqSjvRBk1r8RVjwQGTa4dWkzBYJ6wdE5fGeSNOC85+vKwmrA5ZfOyG
+         MGMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796841193; x=1797445993;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=V5unu95jh0Qzf2PkRhrEjUznlMWQ6oiD+dOeZ0BV+oU=;
+        b=f7YbxCpMtFtwhbvFsyTcRu4ndB+zHIKCxZ4zxxUhO+NEsz5jGS3Criu+PU2OX6KdF3
+         Eafj849+56vc7GupMNEn2+T8cP2coGdDskCKRf8OgIYL5bzF/OTKZjgBb1dLQ/66wJiH
+         +D9HsoF+HVCP4Gni6uKeicBtbMjYdsL8TgHdNJGLAM+bl6IxReQC4gpkhakggN+B4rcO
+         WXtzTK8Y5pL4/qeWkcLmT5R+6kgpmHgwsJqOfyjzugSXgTxyrOrt1AgqPiUhDPdkjOU0
+         1kWcRaPAJE8wy6wY+FS2i/6T+D2OmhSHEiA/5rwyeLy5axAOvxBdNTsB7fLI7ujnc4Cv
+         sIBg==
+X-Forwarded-Encrypted: i=1; AL+hErFvYgia3ATiioNfpm6Dhl6RQjMa2KxU3MAkgFIIf/7JXCEOhJuXAvQaowc5/Os+P2Keza2o5U3iLBv8ags=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5PH3ucWpsP4bTx+nJ7/EeovaCQSEXkJq9Ni3v7BIpgATOtUJk
+	vunyNbSq88yLdLvY1CSsX6EFZrwGmyUJhgVzmsOM3XG/LO46TeS8CCCWYU4mKPPFX7J2kdOPmPk
+	C/wKhY3vajA==
+X-Received: from jaqa20.prod.google.com ([2002:a05:6638:194:b0:624:49dc:558f])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:50aa:b0:4d6:90f3:74b4
+ with SMTP id 5614622812f47-57f93f63461mr3350033b6e.52.1796841192731; Wed, 09
+ Dec 2026 10:33:12 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:30 -0800
+In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,385 +78,468 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209183232.2129429-1-bgardon@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209183232.2129429-12-bgardon@google.com>
+Subject: [PATCH bpf-next v5 11/13] bpf, preload: add bpf_preload_oomd loader
+ and bpffs pinning
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
+	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Test that MADV_UNFREE keeps pages through MADV_PAGEOUT for small pages
-and PMD mapped huge pages, that pages already freed stay freed, and that
-shmem and droppable vmas are refused.
+Add CONFIG_BPF_PRELOAD_OOMD (tristate, default n) under BPF_PRELOAD to
+load the precompiled systemd-oomd style BPF OOM policy into vmlinux (or
+as a module):
 
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+- Disabled and unloaded by default (enabled=0), imposing zero boot-time
+  BPF verification or map overhead when unused.
+- Lazy-loads and attaches to the root cgroup at boot via
+  bpf_preload_oomd.enabled=1 or at runtime via
+  /sys/module/bpf_preload_oomd/parameters/enabled.
+- Registers oomd_policies and oomd_decisions for pinning into bpffs
+  once loaded.
+- User-loaded bpf_oom_ops policies attached to descendant cgroups or to
+  root with BPF_F_PREORDER automatically run ahead of the built-in
+  policy.
+
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
- tools/testing/selftests/mm/Makefile           |   2 +
- .../testing/selftests/mm/ksft_madv_unfree.sh  |   4 +
- tools/testing/selftests/mm/madv_unfree.c      | 303 ++++++++++++++++++
- tools/testing/selftests/mm/run_vmtests.sh     |   5 +
- 4 files changed, 314 insertions(+)
- create mode 100755 tools/testing/selftests/mm/ksft_madv_unfree.sh
- create mode 100644 tools/testing/selftests/mm/madv_unfree.c
+v4 -> v5:
+- New patch adding the kernel loader (bpf_preload_oomd) and bpffs map
+  pinning for the precompiled BPF OOM policy.
+---
+ kernel/bpf/inode.c                            |  61 ++++-
+ kernel/bpf/preload/Kconfig                    |  13 +
+ kernel/bpf/preload/Makefile                   |   4 +
+ kernel/bpf/preload/bpf_preload.h              |  16 ++
+ .../bpf_preload_reactive_systemd_oomd.c       | 244 ++++++++++++++++++
+ 5 files changed, 336 insertions(+), 2 deletions(-)
+ create mode 100644 kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
 
-diff --git a/tools/testing/selftests/mm/Makefile b/tools/testing/selftests/mm/Makefile
-index 675ec57d47dec..383b15a14d440 100644
---- a/tools/testing/selftests/mm/Makefile
-+++ b/tools/testing/selftests/mm/Makefile
-@@ -70,6 +70,7 @@ TEST_GEN_FILES += hugetlb-soft-offline
- TEST_GEN_FILES += khugepaged
- TEST_GEN_FILES += madv_cold_pageout
- TEST_GEN_FILES += madv_populate
-+TEST_GEN_FILES += madv_unfree
- TEST_GEN_FILES += map_fixed_noreplace
- TEST_GEN_FILES += map_populate
- ifneq (,$(filter $(ARCH),arm64 riscv riscv64 x86 x86_64 loongarch32 loongarch64))
-@@ -158,6 +159,7 @@ TEST_PROGS += ksft_ksm_numa.sh
- TEST_PROGS += ksft_madv_cold_pageout.sh
- TEST_PROGS += ksft_madv_guard.sh
- TEST_PROGS += ksft_madv_populate.sh
-+TEST_PROGS += ksft_madv_unfree.sh
- TEST_PROGS += ksft_memfd_secret.sh
- TEST_PROGS += ksft_memory_failure.sh
- TEST_PROGS += ksft_migration.sh
-diff --git a/tools/testing/selftests/mm/ksft_madv_unfree.sh b/tools/testing/selftests/mm/ksft_madv_unfree.sh
-new file mode 100755
-index 0000000000000..64f8648ea0406
---- /dev/null
-+++ b/tools/testing/selftests/mm/ksft_madv_unfree.sh
-@@ -0,0 +1,4 @@
-+#!/bin/sh -e
-+# SPDX-License-Identifier: GPL-2.0
+diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
+index 42292b699070..84b48a5a812b 100644
+--- a/kernel/bpf/inode.c
++++ b/kernel/bpf/inode.c
+@@ -493,6 +493,22 @@ static int bpf_iter_link_pin_kernel(struct dentry *parent,
+ 	return ret;
+ }
+ 
++/* pin map into bpffs */
++static int bpf_map_pin_kernel(struct dentry *parent,
++			      const char *name, struct bpf_map *map)
++{
++	umode_t mode = S_IFREG | S_IRUSR | S_IWUSR;
++	struct dentry *dentry;
++	int ret;
 +
-+./run_vmtests.sh -t madv_unfree
-diff --git a/tools/testing/selftests/mm/madv_unfree.c b/tools/testing/selftests/mm/madv_unfree.c
++	dentry = simple_start_creating(parent, name);
++	if (IS_ERR(dentry))
++		return PTR_ERR(dentry);
++	ret = bpf_mkmap(dentry, mode, map);
++	simple_done_creating(dentry);
++	return ret;
++}
++
+ static int bpf_obj_do_pin(int path_fd, const char __user *pathname, void *raw,
+ 			  enum bpf_type type)
+ {
+@@ -1126,6 +1142,25 @@ static int bpf_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ struct bpf_preload_ops *bpf_preload_ops;
+ EXPORT_SYMBOL_GPL(bpf_preload_ops);
+ 
++static struct bpf_preload_oomd_ops *bpf_preload_oomd_ops;
++static DEFINE_MUTEX(bpf_preload_lock);
++
++void bpf_preload_oomd_register(struct bpf_preload_oomd_ops *ops)
++{
++	mutex_lock(&bpf_preload_lock);
++	bpf_preload_oomd_ops = ops;
++	mutex_unlock(&bpf_preload_lock);
++}
++EXPORT_SYMBOL_GPL(bpf_preload_oomd_register);
++
++void bpf_preload_oomd_unregister(void)
++{
++	mutex_lock(&bpf_preload_lock);
++	bpf_preload_oomd_ops = NULL;
++	mutex_unlock(&bpf_preload_lock);
++}
++EXPORT_SYMBOL_GPL(bpf_preload_oomd_unregister);
++
+ static bool bpf_preload_mod_get(void)
+ {
+ 	/* If bpf_preload.ko wasn't loaded earlier then load it now.
+@@ -1154,8 +1189,6 @@ static void bpf_preload_mod_put(void)
+ 		module_put(bpf_preload_ops->owner);
+ }
+ 
+-static DEFINE_MUTEX(bpf_preload_lock);
+-
+ static int populate_bpffs(struct dentry *parent)
+ {
+ 	struct bpf_preload_info objs[BPF_PRELOAD_LINKS] = {};
+@@ -1185,6 +1218,30 @@ static int populate_bpffs(struct dentry *parent)
+ out_put:
+ 	bpf_preload_mod_put();
+ out:
++	if (parent->d_sb->s_user_ns == &init_user_ns &&
++	    bpf_preload_oomd_ops) {
++		struct module *owner = bpf_preload_oomd_ops->owner;
++
++		if (try_module_get(owner)) {
++			struct bpf_preload_map_info maps[BPF_PRELOAD_OOMD_MAPS] = {};
++			int oomd_err;
++
++			oomd_err = bpf_preload_oomd_ops->preload(maps);
++			for (i = 0; !oomd_err && i < BPF_PRELOAD_OOMD_MAPS; i++) {
++				if (!maps[i].map)
++					continue;
++				bpf_map_inc_with_uref(maps[i].map);
++				oomd_err = bpf_map_pin_kernel(parent,
++							      maps[i].map_name,
++							      maps[i].map);
++				if (oomd_err)
++					bpf_map_put_with_uref(maps[i].map);
++			}
++			module_put(owner);
++			if (!err)
++				err = oomd_err;
++		}
++	}
+ 	mutex_unlock(&bpf_preload_lock);
+ 	return err;
+ }
+diff --git a/kernel/bpf/preload/Kconfig b/kernel/bpf/preload/Kconfig
+index aef7b0bc96d6..51dec800a87f 100644
+--- a/kernel/bpf/preload/Kconfig
++++ b/kernel/bpf/preload/Kconfig
+@@ -18,4 +18,17 @@ config BPF_PRELOAD_UMD
+ 	help
+ 	  This builds bpf_preload kernel module with embedded BPF programs for
+ 	  introspection in bpffs.
++
++config BPF_PRELOAD_OOMD
++	tristate "Built-in systemd-oomd style BPF OOM policy"
++	depends on CGROUP_BPF && MEMCG && BPF_JIT && DEBUG_INFO_BTF
++	default n
++	help
++	  This builds an embedded systemd-oomd style BPF OOM policy (using a
++	  precompiled light skeleton) that can be enabled without clang or
++	  kernel sources via bpf_preload_oomd.enabled=1 or
++	  /sys/module/bpf_preload_oomd/parameters/enabled.
++
++	  Its configuration (oomd_policies) and status (oomd_decisions) maps
++	  are pinned into bpffs when mounted.
+ endif
+diff --git a/kernel/bpf/preload/Makefile b/kernel/bpf/preload/Makefile
+index 20f89cc0a0a6..d46dd89ab6a2 100644
+--- a/kernel/bpf/preload/Makefile
++++ b/kernel/bpf/preload/Makefile
+@@ -5,3 +5,7 @@ LIBBPF_INCLUDE = $(srctree)/tools/lib
+ obj-$(CONFIG_BPF_PRELOAD_UMD) += bpf_preload.o
+ CFLAGS_bpf_preload_kern.o += -I$(LIBBPF_INCLUDE)
+ bpf_preload-objs += bpf_preload_kern.o
++
++obj-$(CONFIG_BPF_PRELOAD_OOMD) += bpf_preload_oomd.o
++CFLAGS_bpf_preload_reactive_systemd_oomd.o += -I$(LIBBPF_INCLUDE)
++bpf_preload_oomd-objs += bpf_preload_reactive_systemd_oomd.o
+diff --git a/kernel/bpf/preload/bpf_preload.h b/kernel/bpf/preload/bpf_preload.h
+index f065c91213a0..5b154c8a628a 100644
+--- a/kernel/bpf/preload/bpf_preload.h
++++ b/kernel/bpf/preload/bpf_preload.h
+@@ -2,6 +2,9 @@
+ #ifndef _BPF_PRELOAD_H
+ #define _BPF_PRELOAD_H
+ 
++struct bpf_link;
++struct bpf_map;
++
+ struct bpf_preload_info {
+ 	char link_name[16];
+ 	struct bpf_link *link;
+@@ -13,4 +16,17 @@ struct bpf_preload_ops {
+ };
+ extern struct bpf_preload_ops *bpf_preload_ops;
+ #define BPF_PRELOAD_LINKS 2
++
++struct bpf_preload_map_info {
++	char map_name[32];
++	struct bpf_map *map;
++};
++
++struct bpf_preload_oomd_ops {
++	int (*preload)(struct bpf_preload_map_info *);
++	struct module *owner;
++};
++void bpf_preload_oomd_register(struct bpf_preload_oomd_ops *ops);
++void bpf_preload_oomd_unregister(void);
++#define BPF_PRELOAD_OOMD_MAPS 2
+ #endif
+diff --git a/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c b/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
 new file mode 100644
-index 0000000000000..a9aa2cbd0235e
+index 000000000000..ba31e8ce4cab
 --- /dev/null
-+++ b/tools/testing/selftests/mm/madv_unfree.c
-@@ -0,0 +1,303 @@
++++ b/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
+@@ -0,0 +1,244 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * MADV_UNFREE: keep what is left of a range given up with MADV_FREE.
-+ *
-+ * MADV_PAGEOUT stands in for memory pressure: it has reclaim look at exactly
-+ * the pages of the range, and reclaim frees a lazyfree page where it would
-+ * write any other anonymous page to swap.
-+ */
-+
-+#define _GNU_SOURCE
-+#include "kselftest_harness.h"
-+#include <asm-generic/mman.h> /* Force the import of the tools version. */
-+#include <errno.h>
-+#include <sched.h>
-+#include <stdbool.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <sys/mman.h>
-+#include <linux/mman.h>
-+#include <unistd.h>
-+#include "vm_util.h"
-+
-+#ifndef MADV_UNFREE
-+#define MADV_UNFREE 7
++#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
++#include <linux/bpf.h>
++#include <linux/bpf-cgroup.h>
++#include <linux/cgroup.h>
++#include <linux/fdtable.h>
++#include <linux/init.h>
++#include <linux/module.h>
++#include <linux/moduleparam.h>
++#include <linux/mutex.h>
++#include "bpf_preload.h"
++#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
++#include "oom/reactive-systemd-oomd/oomd.lskel-little-endian.h"
++#else
++#include "oom/reactive-systemd-oomd/oomd.lskel-big-endian.h"
 +#endif
 +
-+#define FILL 0xa5
++static DEFINE_MUTEX(oomd_lock);
++static bool enabled;
++static bool init_done;
++static bool exiting;
++static bool maps_registered;
++static struct bpf_map *oomd_ops_map;
++static struct bpf_map *oomd_policies_map;
++static struct bpf_map *oomd_decisions_map;
++static struct bpf_link *oomd_link;
 +
-+static size_t page_size;
-+
-+static void fill(char *p, size_t len)
++static int oomd_preload_maps(struct bpf_preload_map_info *maps)
 +{
-+	size_t i;
-+
-+	memset(p, FILL, len);
-+	for (i = 0; i < len / page_size; i++)
-+		*(uint64_t *)(p + i * page_size) = i + 1;
++	strscpy(maps[0].map_name, "oomd_policies", sizeof(maps[0].map_name));
++	maps[0].map = oomd_policies_map;
++	strscpy(maps[1].map_name, "oomd_decisions", sizeof(maps[1].map_name));
++	maps[1].map = oomd_decisions_map;
++	return 0;
 +}
 +
-+static bool page_intact(const char *p, size_t i)
++static struct bpf_preload_oomd_ops oomd_preload_ops = {
++	.preload = oomd_preload_maps,
++	.owner = THIS_MODULE,
++};
++
++static int oomd_attach_locked(void)
 +{
-+	const char *page = p + i * page_size;
++	struct bpf_link *link;
 +
-+	return *(const uint64_t *)page == i + 1 &&
-+	       (unsigned char)page[page_size - 1] == FILL;
-+}
-+
-+static bool page_zero(const char *p, size_t i)
-+{
-+	const char *page = p + i * page_size;
-+
-+	return *(const uint64_t *)page == 0 && page[page_size - 1] == 0;
-+}
-+
-+static size_t count_intact(const char *p, size_t len)
-+{
-+	size_t i, n = 0;
-+
-+	for (i = 0; i < len / page_size; i++)
-+		n += page_intact(p, i);
-+	return n;
-+}
-+
-+static size_t count_zero(const char *p, size_t len)
-+{
-+	size_t i, n = 0;
-+
-+	for (i = 0; i < len / page_size; i++)
-+		n += page_zero(p, i);
-+	return n;
-+}
-+
-+/*
-+ * A speculative reference can keep a page from being freed for a moment, so
-+ * try for a while, as droppable.c does.
-+ */
-+static bool pageout_until_zero(char *p, size_t len)
-+{
-+	int tries;
-+
-+	for (tries = 0; tries < 10; tries++) {
-+		if (madvise(p, len, MADV_PAGEOUT))
-+			return false;
-+		if (count_zero(p, len) == len / page_size)
-+			return true;
-+		sleep(1);
-+	}
-+	return false;
-+}
-+
-+static unsigned long lazyfree_kb(void)
-+{
-+	unsigned long kb = 0;
-+	char line[128];
-+	FILE *f;
-+
-+	f = fopen("/proc/self/smaps_rollup", "r");
-+	if (!f)
++	if (oomd_link)
 +		return 0;
-+	while (fgets(line, sizeof(line), f))
-+		if (sscanf(line, "LazyFree: %lu kB", &kb) == 1)
-+			break;
-+	fclose(f);
-+	return kb;
++
++	link = cgroup_bpf_struct_ops_attach_cgroup(oomd_ops_map,
++						   &cgrp_dfl_root.cgrp, 0);
++	if (IS_ERR(link))
++		return PTR_ERR(link);
++
++	oomd_link = link;
++	return 0;
 +}
 +
-+FIXTURE(unfree)
++static void oomd_detach_locked(void)
 +{
-+	char *area;	/* what was mapped */
-+	size_t area_len;
-+	char *p;	/* the part the tests use, aligned to its own size */
-+	size_t len;
-+};
++	if (!oomd_link)
++		return;
 +
-+FIXTURE_VARIANT(unfree)
++	bpf_link_put(oomd_link);
++	oomd_link = NULL;
++}
++
++static void close_and_clear_fd(int *fd)
 +{
-+	bool thp;
-+};
++	if (*fd >= 0) {
++		close_fd(*fd);
++		*fd = 0;
++	}
++}
 +
-+FIXTURE_VARIANT_ADD(unfree, small_pages)
++static void free_maps(void)
 +{
-+	.thp = false,
-+};
++	if (oomd_ops_map) {
++		bpf_map_put(oomd_ops_map);
++		oomd_ops_map = NULL;
++	}
++	if (oomd_policies_map) {
++		bpf_map_put(oomd_policies_map);
++		oomd_policies_map = NULL;
++	}
++	if (oomd_decisions_map) {
++		bpf_map_put(oomd_decisions_map);
++		oomd_decisions_map = NULL;
++	}
++}
 +
-+FIXTURE_VARIANT_ADD(unfree, huge_pmd)
++static int load_oomd_skel(void)
 +{
-+	.thp = true,
-+};
++	struct oomd_bpf *skel;
++	struct bpf_map *map;
++	int err;
 +
-+FIXTURE_SETUP(unfree)
-+{
-+	cpu_set_t one;
-+	int cpu;
++	skel = oomd_bpf__open_and_load();
++	if (!skel)
++		return -EINVAL;
 +
-+	page_size = getpagesize();
++	map = bpf_map_get(skel->maps.bpf_oomd_ops.map_fd);
++	if (IS_ERR(map)) {
++		err = PTR_ERR(map);
++		goto out_close;
++	}
++	oomd_ops_map = map;
 +
++	map = bpf_map_get(skel->maps.oomd_policies.map_fd);
++	if (IS_ERR(map)) {
++		err = PTR_ERR(map);
++		goto out_close;
++	}
++	oomd_policies_map = map;
++
++	map = bpf_map_get(skel->maps.oomd_decisions.map_fd);
++	if (IS_ERR(map)) {
++		err = PTR_ERR(map);
++		goto out_close;
++	}
++	oomd_decisions_map = map;
++	err = 0;
++
++out_close:
 +	/*
-+	 * MADV_FREE moves pages to the lazyfree state through a per-CPU batch
-+	 * that later calls drain on the CPU they run on. Stay on one CPU so
-+	 * that the tests know which state they are looking at.
++	 * Close all temporary fds including fd 0 so the caller (init or
++	 * userspace) does not keep BPF fds open.
 +	 */
-+	cpu = sched_getcpu();
-+	if (cpu >= 0) {
-+		CPU_ZERO(&one);
-+		CPU_SET(cpu, &one);
-+		sched_setaffinity(0, sizeof(one), &one);
++	close_and_clear_fd(&skel->progs.oomd_out_of_memory.prog_fd);
++	close_and_clear_fd(&skel->maps.oomd_policies.map_fd);
++	close_and_clear_fd(&skel->maps.oomd_decisions.map_fd);
++	close_and_clear_fd(&skel->maps.oomd_pgscan_state.map_fd);
++	close_and_clear_fd(&skel->maps.rodata_str1_1.map_fd);
++	close_and_clear_fd(&skel->maps.bpf_oomd_ops.map_fd);
++	oomd_bpf__destroy(skel);
++
++	if (err)
++		free_maps();
++	return err;
++}
++
++static int oomd_enable_locked(void)
++{
++	bool just_loaded = false;
++	int err;
++
++	if (!oomd_ops_map) {
++		err = load_oomd_skel();
++		if (err) {
++			pr_warn("failed to load built-in BPF OOM policy: %d\n", err);
++			return err;
++		}
++		just_loaded = true;
 +	}
 +
-+	self->len = read_pmd_pagesize();
-+	if (!self->len)
-+		self->len = 2UL << 20;
-+	self->area_len = 2 * self->len;
-+	self->area = mmap(NULL, self->area_len, PROT_READ | PROT_WRITE,
-+			  MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(self->area, MAP_FAILED);
-+	self->p = (char *)(((uintptr_t)self->area + self->len - 1) &
-+			   ~(self->len - 1));
-+
-+	if (madvise(self->p, self->len, MADV_UNFREE)) {
-+		ASSERT_EQ(errno, EINVAL);
-+		SKIP(return, "MADV_UNFREE is not supported");
++	err = oomd_attach_locked();
++	if (err) {
++		pr_warn("failed to attach built-in BPF OOM policy: %d\n", err);
++		if (just_loaded)
++			free_maps();
++		return err;
 +	}
 +
-+	if (variant->thp) {
-+		if (madvise(self->p, self->len, MADV_HUGEPAGE))
-+			SKIP(return, "MADV_HUGEPAGE is not supported");
-+		fill(self->p, self->len);
-+		if (!check_huge_anon(self->p, self->len, 1, self->len))
-+			SKIP(return, "no huge page was given");
-+	} else {
-+		madvise(self->p, self->len, MADV_NOHUGEPAGE);
-+		fill(self->p, self->len);
++	if (!maps_registered) {
++		bpf_preload_oomd_register(&oomd_preload_ops);
++		maps_registered = true;
 +	}
 +
-+	/* Does MADV_PAGEOUT free lazyfree pages here at all? */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	if (!pageout_until_zero(self->p, self->len))
-+		SKIP(return, "MADV_PAGEOUT does not free MADV_FREE pages here");
-+
-+	/*
-+	 * Looking at the freed pages mapped the zero page. Unmap it, so that
-+	 * filling the range again can be given a huge page again.
-+	 */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_DONTNEED), 0);
-+	fill(self->p, self->len);
-+	if (variant->thp && !check_huge_anon(self->p, self->len, 1, self->len))
-+		SKIP(return, "no huge page was given the second time");
++	return 0;
 +}
 +
-+FIXTURE_TEARDOWN(unfree)
++static int oomd_enabled_set(const char *val, const struct kernel_param *kp)
 +{
-+	munmap(self->area, self->area_len);
-+}
++	bool new_val;
++	int err = 0;
 +
-+/* The pages were only queued for the lazyfree state when MADV_UNFREE ran. */
-+TEST_F(unfree, kept_when_free_was_still_queued)
-+{
-+	int i;
++	err = kstrtobool(val, &new_val);
++	if (err)
++		return err;
 +
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_UNFREE), 0);
-+
-+	for (i = 0; i < 3; i++)
-+		ASSERT_EQ(madvise(self->p, self->len, MADV_PAGEOUT), 0);
-+
-+	ASSERT_EQ(count_intact(self->p, self->len), self->len / page_size);
-+}
-+
-+/* The pages were lazyfree already: smaps says so before, and not after. */
-+TEST_F(unfree, kept_when_already_lazyfree)
-+{
-+	unsigned long before, freed;
-+	int i;
-+
-+	before = lazyfree_kb();
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	/* The second call starts by draining what the first one queued. */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	freed = lazyfree_kb();
-+	if (freed != before + self->len / 1024)
-+		SKIP(return, "the pages did not all turn lazyfree (%lu kB of %zu)",
-+		     freed - before, self->len / 1024);
-+
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_UNFREE), 0);
-+	ASSERT_EQ(lazyfree_kb(), before);
-+
-+	for (i = 0; i < 3; i++)
-+		ASSERT_EQ(madvise(self->p, self->len, MADV_PAGEOUT), 0);
-+
-+	ASSERT_EQ(count_intact(self->p, self->len), self->len / page_size);
-+
-+	/* And it can be given up again. */
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_TRUE(pageout_until_zero(self->p, self->len));
-+}
-+
-+/* Only the half that was taken back is kept. */
-+TEST_F(unfree, half)
-+{
-+	size_t half = self->len / 2;
-+
-+	if (variant->thp)
-+		SKIP(return, "one huge page is kept or freed as a whole");
-+
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_EQ(madvise(self->p, half, MADV_UNFREE), 0);
-+
-+	ASSERT_TRUE(pageout_until_zero(self->p + half, half));
-+	ASSERT_EQ(count_intact(self->p, half), half / page_size);
-+}
-+
-+/* What reclaim already freed is not brought back, and is usable again. */
-+TEST_F(unfree, freed_pages_stay_freed)
-+{
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_FREE), 0);
-+	ASSERT_TRUE(pageout_until_zero(self->p, self->len));
-+
-+	ASSERT_EQ(madvise(self->p, self->len, MADV_UNFREE), 0);
-+	ASSERT_EQ(count_zero(self->p, self->len), self->len / page_size);
-+
-+	fill(self->p, self->len);
-+	ASSERT_EQ(count_intact(self->p, self->len), self->len / page_size);
-+}
-+
-+TEST(refused)
-+{
-+	size_t len = 16 * getpagesize();
-+	char *p;
-+
-+	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS,
-+		 -1, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	if (madvise(p, len, MADV_UNFREE)) {
-+		ASSERT_EQ(errno, EINVAL);
-+		SKIP(return, "MADV_UNFREE is not supported");
++	mutex_lock(&oomd_lock);
++	if (exiting) {
++		mutex_unlock(&oomd_lock);
++		return -ENODEV;
++	}
++	if (!init_done) {
++		/* Early boot parameter before late_initcall_sync() */
++		enabled = new_val;
++		mutex_unlock(&oomd_lock);
++		return 0;
 +	}
 +
-+	/* Nothing mapped. */
-+	ASSERT_EQ(munmap(p, len), 0);
-+	ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
-+	ASSERT_EQ(errno, ENOMEM);
++	if (new_val)
++		err = oomd_enable_locked();
++	else
++		oomd_detach_locked();
 +
-+	/* Not anonymous memory in the kernel's sense: it is shmem. */
-+	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS,
-+		 -1, 0);
-+	ASSERT_NE(p, MAP_FAILED);
-+	ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
-+	ASSERT_EQ(errno, EINVAL);
-+	ASSERT_EQ(munmap(p, len), 0);
-+
-+	/* Droppable memory is freed whatever was written to it. */
-+	p = mmap(NULL, len, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_DROPPABLE,
-+		 -1, 0);
-+	if (p != MAP_FAILED) {
-+		ASSERT_EQ(madvise(p, len, MADV_UNFREE), -1);
-+		ASSERT_EQ(errno, EINVAL);
-+		ASSERT_EQ(munmap(p, len), 0);
-+	}
++	if (!err)
++		enabled = new_val;
++	mutex_unlock(&oomd_lock);
++	return err;
 +}
 +
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/mm/run_vmtests.sh b/tools/testing/selftests/mm/run_vmtests.sh
-index 973cb715b3266..46d5defbed229 100755
---- a/tools/testing/selftests/mm/run_vmtests.sh
-+++ b/tools/testing/selftests/mm/run_vmtests.sh
-@@ -53,6 +53,8 @@ separated by spaces:
- 	test madvise(2) MADV_GUARD_INSTALL and MADV_GUARD_REMOVE options
- - madv_populate
- 	test memadvise(2) MADV_POPULATE_{READ,WRITE} options
-+- madv_unfree
-+	test madvise(2) MADV_UNFREE
- - madv_cold_pageout
- 	test madvise(2) MADV_COLD and MADV_PAGEOUT
- - memfd_secret
-@@ -345,6 +347,9 @@ CATEGORY="madv_guard" run_test ./guard-regions
- # MADV_POPULATE_READ and MADV_POPULATE_WRITE tests
- CATEGORY="madv_populate" run_test ./madv_populate
- 
-+# MADV_UNFREE tests
-+CATEGORY="madv_unfree" run_test ./madv_unfree
++static const struct kernel_param_ops oomd_enabled_param_ops = {
++	.set = oomd_enabled_set,
++	.get = param_get_bool,
++};
 +
- # MADV_COLD and MADV_PAGEOUT tests
- CATEGORY="madv_cold_pageout" run_test ./madv_cold_pageout
- 
++module_param_cb(enabled, &oomd_enabled_param_ops, &enabled, 0644);
++MODULE_PARM_DESC(enabled, "Load and attach built-in systemd-oomd style BPF OOM policy to root cgroup (default: 0)");
++
++static int __init bpf_preload_oomd_init(void)
++{
++	int err = 0;
++
++	mutex_lock(&oomd_lock);
++	if (enabled) {
++		err = oomd_enable_locked();
++		if (err)
++			enabled = false;
++	}
++	if (!err)
++		init_done = true;
++	mutex_unlock(&oomd_lock);
++	return err;
++}
++
++static void __exit bpf_preload_oomd_fini(void)
++{
++	mutex_lock(&oomd_lock);
++	exiting = true;
++	if (maps_registered) {
++		bpf_preload_oomd_unregister();
++		maps_registered = false;
++	}
++	oomd_detach_locked();
++	free_maps();
++	mutex_unlock(&oomd_lock);
++}
++
++late_initcall_sync(bpf_preload_oomd_init);
++module_exit(bpf_preload_oomd_fini);
++MODULE_IMPORT_NS("BPF_INTERNAL");
++MODULE_LICENSE("GPL");
++MODULE_DESCRIPTION("Built-in systemd-oomd style BPF OOM policy");
 -- 
-2.47.3
+2.56.1.987.g2ec0ab4260-goog
 
