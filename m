@@ -1,61 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804402;
-	b=bFETzUu2EujGdr1kP9ZVjiuwx376hjIdqi5gr7T2BOvOUx6bOrXCRJktZE7DTrbmeD9b
-	 yifGDW3Nrut2ci+t6Q8QW2D4RozlkBoD9l3Ux2xJSNNE+OxwWMXn9p3M6HNWgcT06vgBY
-	 NCSAD/LGjEoMi6sbiFVDNPoFjnV6gN300wj/nS2qrvOZqbHpr2lL0mzsdjPQlIiiUF5x1
-	 Jwc1MIu0bjlG+LaEPFHIL9NH0Gc7GXSo5/6P5Wtf5SaJFQoRVrxyOGEezXkOKc+3nWBQK
-	 b0MGEDM4rZ9LB/iG9THIV99Rvg4r9GuBLfFeRxlD9Mig0Z185XpqZKN6sm6mSsCx1yA==
+	t=1796804427;
+	b=QifwXWTFG8VNoD6jNB6MmbDi4L5+I2EtLlER78WQkb33VVPpYDdXgHyPn+/zwnsVgx4U
+	 o9SoVB7MvFawyC0bP3LGsSbd294NsA+xw/4JUdamjkVQS6rRWvsghaU4dAlB8aTYCt0lV
+	 uPjqkR4xfiPaZ8MZPwg9pir68J2MtAHzfDkH4UJvRQfW4TAPS60h/fyfIozqnaa59nodO
+	 miKpvrzJXq0qQ0Lu4bc8T4ApZGr8pezSu9uk022Fm+3kZAnM3nWzXw96fBFg3guJCFsv0
+	 HkG3Zq0+/c6497yTs0bnUG4cYpX9aanOs6NSbbyuiJx4/MfwrMddMRZkM6b4SUtPBPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804402;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=ZPhgTM4+61U3z+q0vk7/ZvFIk5F+hVfBOKfLHuyFaO8=;
-	b=2Vz+OwGeCga9gstkcjIgIrfHrVkoCULkSY9MppmLR8xsIPxPT6fGu4hvPGWg7XbL4KCH
-	 XpvAsi5+nxs3QdJ410Jvgps2pzqfNL3H2CLBDIv5zGyLp+16LC7b4cFNH0dp8cdM8iILR
-	 kX/om3c5/MI6rYFRoFXCu/RCltsaZVNycI/KzacT8tzPn20oHdLU9CL/Nt98AqgsLpvVR
-	 jLL3og7lcXS13DqGinmh0cd0XOmdaC/b7llp+/IsPwTvb8b9N7P7HI5+OF8I0vpGyXfW8
-	 pQ3IjdazWCWZQQV6NvYr206nMVEEoKCIrcrdOuzFUzA+l+VvZETJNyaTrWlWB1Hbp+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804427;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tjRH0zSCQTgoIalv0bb6NGf0L/eqF9l+yzyXq/xtmsA=;
+	b=nXwmx+qn32VTJ6OoUsDpg5WtckUaVAXefrCXUV///e5RaurH33d7jGWg5xoa01y/DWMk
+	 LD8GrsHQ9DXlMD/9ip0B1Lur1yNcQgKnvqLnRq5EBmUAfB8nZsuEngVhOVbVo1z08kp0K
+	 Y23zzqLOLk+PPqqAAOnk0tZLeJTnRLCOQHx+mSSeWpxbAxBAcu0EljkKF5LwcvE+1S23o
+	 +KPwsVPtmE+52AfDiLO6ktjNOMsBmJqtve2g04Hg20Mq390DtMZlxBZqfaSi4T28+KdwP
+	 /zJuG+Qcm70oGSdbn74FOaBOo9Fr/v865e+UBlXw4+rBRmlcKQfvHS6tTJhp8EY7wdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqwsubIt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1LgdiCM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0ED606A32D;
-	Wed,  9 Dec 2026 08:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E48606A31D;
+	Wed,  9 Dec 2026 08:20:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqwsubIt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CCD01F0092B;
-	Wed,  9 Dec 2026 08:20:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1LgdiCM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61CAD1F0092B;
+	Wed,  9 Dec 2026 08:20:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804401;
-	bh=ZPhgTM4+61U3z+q0vk7/ZvFIk5F+hVfBOKfLHuyFaO8=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=hqwsubItefKlibADmgH5VZREtNnm0xLd3J/OQxYogClGMRAtyNQAIViHBHNRjBpuW
-	 Gk2/ziqXR0XPr/V4T9jYL9SRv5AmZZMIGiJTvAsWjClHpFEJTsCpB6r1Y3+KSYu0cs
-	 dO2XPQB+v0WpmNBELgeikjZ1930vAbMvhHZJlNOJeWEx82qR65Bg4Gfhl4xHasTGMC
-	 EysHebMDzTIEi9O70KLUdJjIf9vlrWGL7lcigoloH7Uyc/jHbs4SUEzSo6qLych70U
-	 Zr8Jutt21XZ4IVdwawbjT+xiACviUxHdWVEt5AzBSmso+8U1lsh4x80XtitP9g/nel
-	 Ix01Eq/B9sihQ==
-Date: Wed, 9 Dec 2026 01:19:58 -0700 (MST)
-From: Paul Walmsley <pjw@kernel.org>
-To: Atish Patra <atish.patra@linux.dev>
-cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-    Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
-    Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-    Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
-    Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-    James Clark <james.clark@linaro.org>, Namhyung Kim <namhyung@kernel.org>, 
-    linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-    Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
-    linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 15/20] RISC-V: perf: Skip PMU SBI extension when not
- implemented
-In-Reply-To: <20260807-counter_delegation-v9-15-58658104e487@meta.com>
-Message-ID: <465f760d-9e03-dae3-a8b3-c50bf2bce5c4@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-15-58658104e487@meta.com>
+	s=k20260515; t=1796804426;
+	bh=tjRH0zSCQTgoIalv0bb6NGf0L/eqF9l+yzyXq/xtmsA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l1LgdiCMArtajmb+FeGrTRaICdzfsKBUA4sN9J8JK8kgwws0JUDx9UB0p9rHjjHqC
+	 WCPpJDJAceoCJ0kpRIP/upxfiI3MlmvCrfMsLlsYyZ/mKXF62QG/qqWbwkNvcj4hbN
+	 My7PH6LDIFoeHnsEpAikvpcMhr6ByECb18zVrE7squLToGx3KUXNdxOv5619r2XQEt
+	 R5c4pWwhnDBecvWvUywIbzJG8EaordL/UD81Bz36F6w2vNudklpfWYwZ/hbQoM8PO/
+	 lDCoFSpf7l9JeRZWFUydPRldh8Uw2BUgkvZ8OiGkGB01pQ2NqtbEYYkiUzkvP24DNh
+	 Do406/38lYwlA==
+Date: Wed, 9 Dec 2026 08:20:19 +0000
+From: Lee Jones <lee@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-kernel@vger.kernel.org, "Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Dave Jiang <djiang@mvista.com>, Dave Peterson <dsp@llnl.gov>,
+	dave_peterson@pobox.com, Dinh Nguyen <dinguyen@kernel.org>,
+	Doug Thompson <norsk5@xmission.com>,
+	Hanjun Guo <guohanjun@huawei.com>, linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Qiuxu Zhuo <qiuxu.zhuo@intel.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Sergey Temerkhanov <s.temerkhanov@gmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Thor Thayer <tthayer@opensource.altera.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Ying Huang <huang.ying.caritas@gmail.com>
+Subject: Re: [PATCH 00/14] EDAC: Fix 14 critical and high bugs across EDAC
+ core and drivers
+Message-ID: <20261209082019.GE12361@kernel.org>
+References: <20261207191843.1919506-1-lee@kernel.org>
+ <20261207211648.GAaxciQLL8GrIjIwok@fat_crate.local>
+ <20261208080345.GI12361@kernel.org>
+ <20261208215220.GAaxh8FGTQZpAQVcC4@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,21 +75,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208215220.GAaxh8FGTQZpAQVcC4@fat_crate.local>
 
-On Fri, 7 Aug 2026, Atish Patra wrote:
+On Tue, 08 Dec 2026, Borislav Petkov wrote:
 
-> From: Charlie Jenkins <charlie@rivosinc.com>
+> On Tue, Dec 08, 2026 at 08:03:45AM +0000, Lee Jones wrote:
+> > Sorry which Sashiko issues are being fixed by Versalnet?
 > 
-> When the PMU SBI extension is not implemented, sbi_v2_available should
-> not be set to true. The SBI implementation for counter config matching
-> and firmware counter read  should also be skipped when the SBI extension
-> is not implemented.
-> 
-> Signed-off-by: Atish Patra <atishp@meta.com>
-> Signed-off-by: Charlie Jenkins <charlie@rivosinc.com>
+> https://lore.kernel.org/all/20261208124624.460000-1-shubhrajyoti.datta@amd.com
 
-Thanks, queued for v7.5.
+Got it, thanks.
 
-
-- Paul
+-- 
+Lee Jones
