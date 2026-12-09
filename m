@@ -1,78 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796835288;
-	b=TTR6He5OCF7RofzaeINDsw/wkmcKtslI5pVv2VxJ6rO3kklQlKNOpnVni9bcLd2SO81v
-	 f7zXvteoluvLCXjzoYEuQVQug9mQ1q9O/xcEkw49OaGeo8lQCSbqNU2Dv+lFdBSgJ9xoI
-	 vdkVo+mgOjHBLxZZ5MtguhrwN0qy3/RM31iDNHGZvoJPdjtCQpvN2hmlPkoeAsRv3q4H/
-	 fEb17DLkzlIQ5iLmV3iZHKRZVqTUG/OBaAQh/b7di+ktFG9ETLIgiG/EQHCZX70pYmVgk
-	 p+93hP8k+//UFXyq+fvxgDvvRHjNZHry49a67q62HM6Qp3SijvR5GWCX4pud9e7FIEA==
+	b=GepokAE0LOAcuhmnfVs2ZxQ6CozHCfMyI5ZKH7OwQXWJJrm4ecJMvgJloHxpOzY/wAr6
+	 +6OOBWdZQoIjrLip4He2r34TJK5iwmEPrO0hVsrcmycdvRX789T2cmsJ4wGWT4k9BW+bS
+	 aNAorZKW1wyQ/FyivCHazDZUNb5u+aTAHyyyXN6hTOftRq3pmPUSJU0BSobMBLONb6GeZ
+	 I0aHDx9Sbipq0XXcb9ihnbDURwHUqpanWbwvyIlRp3bxjh1sGexX96IxWGp7/Nm/W7NeF
+	 fqH9LlRn5BsYmQjtG1xLv/Gm85SWAxOXdp6JT0yCGPNp1J+W6TKuU0g9YrcDbEkPsBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796835288;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wZihU5E//lao2Nif8fYL5es7VUSu94hyebAZmRmmYkY=;
-	b=NdFZJyzcOLOPXf+8+OY3/Rc4E3D1N5KWkYwaNhHC8b0ttbt/Mgqj93sge2rYE4sS9WWM
-	 j8S6hbAIUsZU7SXhJSFqqFppu7HUlN1gKLwjMJTn7LJ4z1blXTjUVDXf1Rh6PfnKUzOm8
-	 eOg0m0cABhikm9bEJeMDVDHhUz4f7YzL4NgcvnIEkK1yOg/Pnu2dHXRNJ2xuA/Wspu7ZM
-	 VtO1OD+zY+ssxbFmQAe1vFLL32VmenEGt4qY83gDGwqLzpKH+ySAEbBEOfJIsrVN1OAH/
-	 FzrTr4c8aQlaV+jE6V71BXIa2aNy1zz2lCWyRcrCMqcmJG/4XqzdTU9ovqgsfHtMmxw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9ENyUt0WI+RPfIejGNcjO1Jxi7MLIrS/5GgbJLiWAbg=;
+	b=pjrMzNFhg6uq+9x6Ik4irHy7Kzkbgz+FJFdsj09rmCJ0//eGjlAjyKA1tF3LzbxagQsG
+	 LSuS7JRMPrEWRAbDMmOcKJG1EMg8WFoZ/LIqtIHrptEOK2x2L12Cf+1GHDA8uwYJhSwYw
+	 oXSNURTp4P/ouDEE21hJe+1bD/EdVVR4L+EFcT7vXVVVG1PorDrzPILFhKzWjpQ11xMJR
+	 E50vHjE3mdUyygXpKkq0NhG8CLvaiNlKGLdNMwQqgD8hAxdLtAAc9RecbvROVGOmp2Wvu
+	 ydupBIuvpph9WRA0lsdSiPXCnGc7sKVmbWzfpCKDF2EWrEwcrsw+OkK9dJ+xLS3BKFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DMStGynb;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JssLP1X7;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB64606A680
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:54:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB64606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14430606A686
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14430606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DMStGynb
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a32576da88so676755f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:54:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JssLP1X7
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so7020595e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:54:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796835286; x=1797440086; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wZihU5E//lao2Nif8fYL5es7VUSu94hyebAZmRmmYkY=;
-        b=DMStGynbUnPMBtm1PzHvoQKRPUpYL6iNNWv3vaZrNGqt+yyS/ZLJw55XCxxuToulqs
-         ZoNF7QS1GPyrijfXqyaddbyd1OgFiLEWX9mcdM2L+VIWUi//RjBVtFKc7UibOUO10szC
-         Grp7ZbFrnUi2ljAKNNngJm+mmZsy5pIdGVPCN3Tk2d7nN5wc3hPz1JGmWXD8Nc9eaIE8
-         vaPvdb4JsKb5QE70dnmZgUgwbdTeltByc3XDuPX1tIz0HNOBqGO+dIihCgKJQvsr9M0W
-         yB+G7p9eYVzuPxdIh7cda/Hev1O6FrmybVQGfIHO9If+mqt62dyPXTYlJUznnXkFCqdw
-         dulA==
+        d=baylibre.com; s=google; t=1796835285; x=1797440085; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9ENyUt0WI+RPfIejGNcjO1Jxi7MLIrS/5GgbJLiWAbg=;
+        b=JssLP1X7MSrioByib+gebDKQiEtOij7sPDMbG3V3AQ09jIotM8ttpDSbM3vAsjxBn3
+         A9tY2hr6Wo9q1BKuZFiBMlGtfijQkCw8rdGy+vn9b2KBHDuT3E7FS6q1Ey+7AKVnaH4o
+         j7hT+qk1gCJdOXBrRFJVyZjHl112Rwh5rO8qe97GyVyKon/9suZrH/mZPzhmhs7uWKd7
+         xAAF3hHDM+3E49OHgl6cNWZqou5cMYwdSx0S2rY/qzEBPTMSKT+cL7V1fM2uz6KEOxY7
+         oa8yAYTOMUR5BuL6eLwtvtoy60LRRxaLH8hPkrmu3dh/UpMAlvVkUw1KQGrgaD9sN9bD
+         HGlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835286; x=1797440086;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wZihU5E//lao2Nif8fYL5es7VUSu94hyebAZmRmmYkY=;
-        b=QaO1Twe52alny5NIvRGpf0pPtaUWPiv6nI/ZrnyAR1bvSM8NmKdiWqUFlowC7Bdv5V
-         fiSgsujEgod7thrY1c9UAoz66+nlQtzB7KT/ykD82CkzjZtobeyvoEgUfhS9vT61mNeS
-         W5DCk0wfvPG/0R1JU0QVtfEIi5JPr3Ua5VUc30sISC9V4kFnNC43Mmea9nazL8lD6yr7
-         QLUJJPVjUJCeTVYW9ISCnn8LMC30J3bfBL1D9s6HvXc5ebJYdQGjOwvVFYEVkoVy5HhS
-         ykLy8t3xhnlTqqiAZg4mkQ3W9S2vRSlY+tQk41zY+2Bg3gkCWpMjsYC0miSZluBdK62N
-         HPDQ==
-X-Forwarded-Encrypted: i=1; AL+hErHLytI8TyjAZrumVt/9WL7GvpmIqp5fTFE/3r9WeQgWqDdjU0lXkAQlMuQLkw+5C+/nZzuBn9oXXXpVixs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1hBqiJJAvzGnDYlKXlxEP4t9+MXlgSyEQRfGEV2UikUwtL3zs
-	b+ppcnQipkCpNkrCFmH0BwNglcyu3cccTTsEdk3bfLBmEgW7VbFhfkU2P6a8CnhJXvw=
-X-Gm-Gg: AZFdTZcsE+p813pqrF7cXnpK2VlqynTDt2TV1FLvICxUMOrap8D+Tx1nbeNDqxAmsEP
-	tmpC4bsE04EJWrYd0iJQNHzU723G1nnykB7syaeRzkegpqVDa/nM9aAyuH9Yxd64rYWfCOTGqzB
-	JZZc9KProl6NthmJM/N56mMlm3eXz3f5UY1QCV5IvQL0KmkR1tkk6v5XVASWnlBFlL9pKu6s5VX
-	tCXs4UeudESpqBhN4/UTKagWC0cU0AEB+73b0frRNQAbebO0ZQN8REvxtLvc6HIY+fo+o8txbVl
-	zsg4g/yIGXePYi+h+9aCnga5+KsRPgaiT2CxQeiYj5a0MVJP+4un05nrpvurXvycCdpGTpvgfSh
-	aJZefb2AxTaxzCWBrKx6VTeViv+IV5Y7TRr3ecR8bvYg3JofGlDekOPP43RyC/Domfr42PPwDn/
-	ZirlCnpsuda9xwCoGPhzHyuV2cgx69IM/0aZ+s8WU0vyVrDuNOJ6Zz/68LMVWU3J3sPO/i22fH/
-	vwayF4Zch71oYtVciyVbV7i7ALgnLvrJA2IE3hE9WvokbD8PPHQnNd0GDckVDJGdOvua2t/rWMj
-	JXn1id/8yAHgUQnS/7wjdyHqxoGQ4XhettmG6GfUJbXhvZo=
-X-Received: by 2002:a5d:528b:0:b0:4dd:66fb:a17f with SMTP id ffacd0b85a97d-4e04793aebbmr5082017f8f.23.1796835285881;
+        d=1e100.net; s=20260707; t=1796835285; x=1797440085;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9ENyUt0WI+RPfIejGNcjO1Jxi7MLIrS/5GgbJLiWAbg=;
+        b=oBFXxa6wQ1DMg7qeTE9vEQkb1u5RmvrR2hWCANxHUSqf+Lrw9kXY1owG+ziY7HEm57
+         HeZg65y7UiLYWG/NDbpYrvoR1l0T92w9nMsfJrP8P0+Up9Lvrks3tHJS36TJH3GccEEh
+         3EuiA4BrwpKfxVglNM9mmEu2idxgCZsSUos2ZQmzm4yH+7JypjECmmdbZRVLiK5EOHf4
+         2WrrEJPTA0daY2Acd6nEBgavcAnzeDzlRGchsdGh61jkY5hBSfPWCMg4a/3yd3P0cnQp
+         9oPxy83LnYfFyQyQCeePbu8PFecdzJEOf5MQ0+r0N5xs5lMj5suAW7481nJXlzbos4I2
+         XE8g==
+X-Forwarded-Encrypted: i=1; AL+hErG82WSfEIwL06SLm2gLQd+ivsRZPR+6R3Dc3GrSNNnrnbBjV+saRYMpGiQSdVlWZidqf2XlRtNsD4UeiIE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uwBDVuQmegLqoQ4tPJc8jAti2QVhR/RXUSfbsYJORotxmEMZ0
+	YbAZqMr9bZTgatBA59FGfVP6CkFN/N1EHyZaDRllCBMM9TWXd1budQw+b23EXLdrjNM=
+X-Gm-Gg: AZFdTZfcuAnQYZfw7o7IBCghoOfw6bbfrIPcKqFsHcfoLyJs2wmgvysGIGrTHMeWEPR
+	VDx+hl6zvWDUxaydzmkLcYwUCPeB0DnqVSxdQMCzKbBF7SCFuTjwB7GeqTCVtfTFNGDmun2GSvw
+	WTmSwDICIi+GcgrsHQwVTDWSFI84u38xh0s6/tVWy0pIBBZx9eSseHBF8LZKdwW4pA6jq4U8ieE
+	6Mk6/oaKQ4JaKqj72P2Zcw5OPLpLLprZgv2Cn6WL+EBSzDdmA44EOLMV678d7v7XQOVZP6M1MDj
+	bKybJl25odNv0vEYpI+X7245Q3HePCpNm9PujF6N3NXoOvUv2tnGJp7qqcj5bFypKxWWb/r6iG6
+	bWVNXg/Kq9WfNkZC3y67BJziQ3G7m3YLk+CQbd4E1klZRS+wPVNAzzDoUlKKfq8oG7DzI97ucih
+	It24c3AsJBlD7nj/5EiT5AjsrAlkpYop5PgQaThgZCleeOJfZGJ+/K5XLCBy8k3HswVdfBxbjLs
+	d4WngKHsjjqp9166qWv0cfwHp3vYlNBOrVDfETRbLlTNpVzlgYreYx2vSGf7Ip7hEBu9sg06kI1
+	Wwo+SIqltNmYjXMEN33NI1nDAIVKUF+aeyjj/db36u/vOgUUQy27lxc/dWuwgbP6uvak
+X-Received: by 2002:a05:600c:620f:b0:4bb:e25c:e9f6 with SMTP id 5b1f17b1804b1-4bc0ed34186mr64450035e9.30.1796835285431;
         Wed, 09 Dec 2026 08:54:45 -0800 (PST)
 Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca73ffsm7326509f8f.7.2026.12.09.08.54.45
@@ -85,14 +84,11 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Chenghai Huang <huangchenghai2@huawei.com>,
 	linux-crypto@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] crypto: engine - finalize a request that do_one_request() failed
-Date: Wed,  9 Dec 2026 17:54:46 +0100
-Message-ID: <20261209165444.627291-5-jmhautbois@baylibre.com>
+	Jean-Michel Hautbois <jmhautbois@baylibre.com>
+Subject: [PATCH 0/2] crypto: engine - two fixes for engines without retry support
+Date: Wed,  9 Dec 2026 17:54:45 +0100
+Message-ID: <20261209165444.627291-4-jmhautbois@baylibre.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209165444.627291-4-jmhautbois@baylibre.com>
-References: <20261209165444.627291-4-jmhautbois@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,48 +100,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 6a89f492f8e5 ("crypto: engine - support for parallel
-requests based on retry mechanism"), a failed do_one_request() completes
-the request with crypto_request_complete() instead of finalizing it. On
-an engine without retry support, cur_req then keeps pointing at it and
-nothing kicks the pump: the engine never starts another request. The
-completion also runs with BH enabled, outside the softirq context that
-callbacks expect.
+While measuring what crypto_engine costs per request on an Amlogic
+S905X (amlogic-gxl, an engine without retry support), I hit one bug
+and one wasted wakeup. Each fix was reproduced before and checked
+after.
 
-Finalize it again, as the error path did before that commit, with BH
-disabled, which crypto_finalize_request() asserts since
-commit 4058cf08945c ("crypto: engine - check if BH is disabled during
-completion"). On an engine with retry support, the pump goes on to the
-next request anyway, so the work that crypto_finalize_request() queues
-only adds one pass of the pump, the same one every request completed
-by the driver adds.
+Patch 1: when do_one_request() fails, the request is completed without
+being finalized, so cur_req keeps pointing at it and the engine never
+starts another request. With a test build of amlogic-gxl that fails
+one do_one_request() in five, 10 requests out of 20 never completed;
+with the fix all 20 do, 4 with -EIO. It also completes the request
+with BH enabled. Cc stable.
 
-Reproduced on an Amlogic S905X with amlogic-gxl failing every fifth
-do_one_request(): without this, 10 of 20 requests never complete; with
-it, all 20 do, 4 with -EIO.
+Patch 2: every finalize wakes the pump only for it to find the queue
+empty and go idle. Going idle in finalize, after the completion, saves
+about a quarter of the CPU per request on a variant of amlogic-gxl
+that finalizes from BH work, at the same latency.
 
-Fixes: 6a89f492f8e5 ("crypto: engine - support for parallel requests based on retry mechanism")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
----
- crypto/crypto_engine.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Both were also run under QEMU/KVM with a test build of crypto_engine
+that drives virtio-crypto without retry support: self-tests, a check
+of every ciphertext, 8192 requests queued at once, and engine stop on
+module removal all pass.
 
-diff --git a/crypto/crypto_engine.c b/crypto/crypto_engine.c
-index 3d07dd5de4fa..c644e20ef04c 100644
---- a/crypto/crypto_engine.c
-+++ b/crypto/crypto_engine.c
-@@ -152,7 +152,9 @@ static void crypto_pump_requests(struct crypto_engine *engine,
- 	goto retry;
- 
- req_err_1:
--	crypto_request_complete(async_req, ret);
-+	local_bh_disable();
-+	crypto_finalize_request(engine, async_req, ret);
-+	local_bh_enable();
- 
- retry:
- 	if (backlog)
+After patch 2, the "Only do teardown in the thread" comment in
+crypto_pump_requests() is no longer true. Its branch was already dead,
+since the only caller passes in_kthread == true. I can remove the
+parameter and the branch in a follow-up cleanup.
+
+Chenghai Huang's series [1] fixes the retry pump loop, which can leave
+busy set on retry engines, and moves HPRE and ZIP to crypto_engine.
+The two series apply in either order and give the same crypto_engine.c.
+Patch 1 here also kicks the pump after a failed do_one_request(), one
+of the cases their patch 1 describes; their fix is still needed for
+the retry side. I had a fix of my own for that side and dropped it,
+since theirs covers it.
+
+Based on cryptodev-2.6 master, applies as is on its current head.
+
+[1] https://lore.kernel.org/r/20261208141644.433987-1-huangchenghai2@huawei.com
+
+Jean-Michel Hautbois (2):
+  crypto: engine - finalize a request that do_one_request() failed
+  crypto: engine - do not wake the pump only to go idle
+
+ crypto/crypto_engine.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+
+base-commit: 99f506c86bf8b6909564fff64eeaa64dec5996b9
 -- 
 2.47.3
 
