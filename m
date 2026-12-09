@@ -1,76 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803146;
-	b=oQyS9H4AAdvJEM4oCv8GdRGfsIys6ydfsI5g5t0uxf37EhQKeS+MwiieD+RAoNu9eoXE
-	 7UyiCCqnlbAC/IIMqe9sTShUMKEY1/VSzNVl1POJwpKHlCRwzO7ocfIiKKaTdaFeLGsO8
-	 goiysj9eXpjZMDKWpw503POVsI2aAP9H17qj2Vsu1ytdtog9kNGWC2gwFSCquyhrfEx/C
-	 /fowHCenR5RcrKhDChNesYXhPKjeJyC8fX6BkR+935Yj3iaEPlaL6exELPZznYGX9tNpq
-	 b9fc2+r00iHRMjhE/IlCaVmPXxl2mlZZ/ZtRxlQ32xDiXpPYrgEEyP8D27LL5/UM7hw==
+	t=1796803175;
+	b=DpzM6Me3wi2E+7RucG7RK+lKl1MHAJStjR3Mn3P5SdvIePghFMSHUW9cNdxVzsD4TJE6
+	 dxB9R/8Q1gbsqLIdHa7UAMkw8ibVtu0PesmfzdBKYor9pTj2SmPU9xm+L1ah0ajVujMnn
+	 goJllH6xApilueqHcy1rj9B0mDmOiyBJJvaQ/0qSzu79zNYwC1tilawdlhc4PpFAcMwxA
+	 DnzZOxwGZsADOq+cPNlY1FZpxgMnHWRGqOjDjqr4fHslWrA9UwS7SbEfAPbebXVTBcHBZ
+	 c0LFe/GG29qSYl0v5+FsDcVyfByCC6DDcTPL8R6qStEt3LJVQcJ8eCGC1LxVM5Pd8Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803146;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=I+WitbiQhLnipCkgAX1/Ur7+NNRGIJMfCuzu33RMkI8=;
-	b=c2lFqOWg2Z+ScTRBNn2Zao6LBdctaHM4HYYistn6gzEVTl6aZhBjDhKoQqIKFtTB7CXQ
-	 Pl5y2S8v4jXQ6RD7ZNaJq/ecNGI7nM4oNwgODP6tGfSfa+p8iTaDXHuO99a7Mpiu9bUSb
-	 uG7NaanGlheSPKNqQrHOlr1n3GzWtrVUaYimdPw2TcStANcbwDP0YZeiPLJFqEK0fOmwt
-	 yD85S6GRmYce9k2U54vOaPWIkq5w0cVuk41X6gJTPrqp4cZHNmsO+Sv2PUJaZDxUDvKc/
-	 4JBVnMy/gPKp4G/DAuwFkOERDUnBw1WvXZXY55giKV4Qs2M2XwvTMs6AUkTMPhFXb+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803175;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hWSW7vyYItWPTv+VkDYS6N/gz1/0692Zas+npZYbF1E=;
+	b=ekJqsq/HsZO7vPDJQ4+Y0DLYGkJKYzTlCTv2pu7pHyHIbuWqtMDcyojGGA3E8FcoqrDw
+	 ArZqcpBVL6galzTI8CNLHsiUzMTivwZDiZJi5namAw6TfdkXt0d/EAsnQoNNPrvjVNj6o
+	 FvgXu5/7joiNA7/c/6gjwCUmg+ZJJ/T8uN8KEnDcomUNz2qZr2ORYGn/xnca21JnO87uS
+	 7WDs38SiCOnEtuckqxA4tM5KcDBEoXV7rkVKQraD6nlu/gSgAeX6Rn9EKmEFua9nOAbyz
+	 pGXewQy314QLpJLc95Yy4MVKiWONOK9UNQ6hi6oB6fSn4geB9AH7AgQYRFaBIsOQLlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=r++D3dqv;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 460DD606A31D;
-	Wed,  9 Dec 2026 07:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 460DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=midu2HDT;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF68606A31D;
+	Wed,  9 Dec 2026 07:59:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFF68606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=r++D3dqv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=r++D3dqvtETfPG4WtvEbZsMPjcoSgS+Ia49mSqBQ0UDmNKEXRatxyIlCxwVVtJ5Bk/15u7zcetDUT
-	 0Fh9hXUGOrpeRQdZmgjMJVm92F1Dm38nSHpWg9w5q7hiK3XdeSl077Z/T87WUr8/kISev3cHCE0cl2
-	 5bJO14NJKRENSQb8=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b190a3f66f-6fa5e;
-	Wed, 09 Dec 2026 15:58:55 +0800 (CST)
-X-RM-TRANSID:2ee86b190a3f66f-6fa5e
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from openEuler-24.03.03 (unknown[104.224.130.48])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b190a2fe0a-4df5d;
-	Wed, 09 Dec 2026 15:58:55 +0800 (CST)
-X-RM-TRANSID:2ee96b190a2fe0a-4df5d
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: "Michael S. Tsirkin" <mst@redhat.com>
-Cc: Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Yunjian Wang <wangyunjian@huawei.com>,
-	Zhao Gongyi <zhaogongyi@bytedance.com>,
-	kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] vhost_net: make the XDP batch path drop bad TX packets like sendmsg()
-Date: Tue,  8 Dec 2026 23:58:38 -0800
-Message-ID: <20261209075838.54872-1-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=midu2HDT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=hWSW7vyYItWPTv+VkDYS6N/gz1/0692Zas+npZYbF1E=; b=midu2HDT2L5+d1iFAt/4go/RKx
+	oT3v9RgHJYLJ3LdMtKNtGc8z34si1OuNSm4ANFttdCEk3LJe3umU5sOMlH1m8QLnB/IJd8X5MfgF4
+	4cHhhT9U7agdpCfqNbBgsfA79EfwSnpRss1/HiT/G3/GSvq9Sem3m4dpT6+Wg+VAT43mKtuUR15pM
+	qvu73zYovHKdEtzBAr3/NQGkffkC5sypxYV1ZdXu5HviLuVCK+ZAx9WjZMhfjklImrKsJY22RQtD+
+	CkjSRITAML4z5kOrLZfKIDDaXYgoRhDW9x+lf9YJx8Rj4GZlhRGHOcUZusvokMr9cANJDKhHYHhKX
+	9tHMe7SQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbCaB-00000000UWY-3D1b;
+	Wed, 09 Dec 2026 07:59:25 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id D2C5D30033D; Wed, 09 Dec 2026 08:59:21 +0100 (CET)
+Date: Wed, 9 Dec 2026 08:59:21 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: Derek Parker <deparker@redhat.com>, bpf@vger.kernel.org, ast@kernel.org,
+	daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com,
+	memxor@gmail.com, tglx@kernel.org, mingo@redhat.com, bp@alien8.de,
+	dave.hansen@linux.intel.com, x86@kernel.org, mhiramat@kernel.org,
+	oleg@redhat.com, rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH bpf-next 2/5] x86/fpu: Implement user SIMD register
+ access
+Message-ID: <20261209075921.GZ2668564@noisy.programming.kicks-ass.net>
+References: <20261208213000.2441599-1-deparker@redhat.com>
+ <20261208213000.2441599-3-deparker@redhat.com>
+ <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,61 +74,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <976d3d02-f650-48e3-ac15-79f15cb8bb8c@intel.com>
 
-With unlimited sndbuf, handle_tx_copy() batches packets as XDP buffers.
-A packet that vhost_net_build_xdp() rejects with -EINVAL or -EFAULT,
-e.g. one with a bad virtio-net header, is then retried forever and the
-TX queue stalls, while on the sendmsg() path tun rejects the same packet
-and vhost drops it.
+On Tue, Dec 08, 2026 at 03:24:56PM -0800, Dave Hansen wrote:
 
-Drop it in the batch path too. -ENOMEM still falls back to the single
-packet path.
+> Could you talk a little bit about the decisions you made to implement
+> this with so many low-level pieces of the FPU infrastructure? Are there
+> no other similar users? Was there no code to refactor that can has a
+> similar role but can be reused for this task?
 
-Found by code review. Tested with a bad packet followed by a good one on
-/dev/vhost-net: the queue stalled before, both packets complete after.
-
-Fixes: 0a0be13b8fe2 ("vhost_net: batch submitting XDP buffers to underlayer sockets")
-Reviewed-by: Jiaming Fan <fan.jiaming@hotmail.com>
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
----
-v2:
-- Drop patch 1, the oversized frame is now rejected in tun [1].
-- Reword (Michael, Jiaming), add the missing \n (Jiaming), remove the
-  vhost_tx_batch() call before the drop (Sashiko).
-
-v1: https://lore.kernel.org/netdev/20261206132636.17250-1-yanhaishuang@cmss.chinamobile.com/
-[1] https://lore.kernel.org/netdev/20261208064041.21819-2-zhaogongyi@bytedance.com/
-
-The issue was found with the help of an AI coding assistant.
-
- drivers/vhost/net.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/vhost/net.c b/drivers/vhost/net.c
-index 4b325e771645..438a0ef11a75 100644
---- a/drivers/vhost/net.c
-+++ b/drivers/vhost/net.c
-@@ -824,11 +824,10 @@ static void handle_tx_copy(struct vhost_net *net, struct socket *sock)
- 			err = vhost_net_build_xdp(nvq, &msg.msg_iter);
- 			if (!err) {
- 				goto done;
--			} else if (unlikely(err != -ENOSPC)) {
--				vhost_tx_batch(net, nvq, sock, &msg);
--				vhost_discard_vq_desc(vq, 1, ndesc);
--				vhost_net_enable_vq(net, vq);
--				break;
-+			} else if (unlikely(err != -ENOSPC && err != -ENOMEM)) {
-+				/* Bad packet: drop it, as sendmsg() would. */
-+				pr_debug("Fail to build XDP buff: err %d\n", err);
-+				goto done;
- 			}
- 
- 			if (nvq->batched_xdp) {
-
-base-commit: d7125270506fc835861b11c289d2202fea9fc777
--- 
-2.43.0
-
-
-
+Perf has something like this.
