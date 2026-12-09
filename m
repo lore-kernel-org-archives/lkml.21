@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796846870;
-	b=j3QNXfP6WyIs5IrcHN2zPicabQWkMoRjZbJeX2Yvp7jkYElFCl/emycHlgdJaVA26lcf
-	 2VKtmLOeWPK4sL66VUabJlhsFGYCwE0Rtn+ZSO9HkXNt4LTpL1K9ZWckwMMb6emSoz9eq
-	 UHMq+4dPszIvZ80vYqJFthU8KCtPR40Jf80nSEzc/UOPQGm2SNh2bzbbHNDfpySXFAurG
-	 MwxW3MmVJCLjhWp6+Z7q7GrWzgvMyAhPisN3sriRZpej7ixPtyIkeiOTjLGJTYl+l9pls
-	 RyWMWHp9IWZVvEXCAaiVnl3bqFiLUOLD6o7XuOelGXT98vXyDHLTPCqMpZnpDlaBK5A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846870;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IsacyjkH51SD2HyFVjeolAEf+UpQAZyjGB37gI7+ZDk=;
-	b=L1CGKuP9s7qiLsLZe383CC+2nrGZ4LXj2Kl7Bkg68kf1Lxkl1yGWm0tHin897xOP7TWy
-	 aBGTJl3qwbVZtX4qrlNjlSpfS9jVCSUa/5A/QuwlEj7ms/NcPeRO15CItaxzBFLUp/MLS
-	 gW1Mth3AmWlD6l/aXe39XldvinNQoe54bVabe1EBpseP3h2qR3giFWDKyAA6vqE9Dg01r
-	 Mb6QMCx2vkgQO42Yfflnzd2q9G8CBJCkbHPkXhQGUZ8raqJw8TsgQwVdqOs17GFDns/rk
-	 BA/jQGSeCWMRk52iY6uryTiDxDUcvd7EDZlgwCc+cmnhqJqnAeCvVPzNHgwyig5m5Ag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJsvbdOV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A6B606A31A;
-	Wed,  9 Dec 2026 20:07:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LJsvbdOV
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796846870;
-	b=y5Qlcc1Vtw/o515LnypD6kTdpxYIvx+5c3VfdmhpgDY8gmgDbv5s1HxFXEptqGFIGrHU
-	 7BtapBrKNxud0v/jcdNCjUmVfzSnsBEaEY9NxG9vW5EksLZoSLpEBkXdfk0QZMZ08njtN
-	 VOQ4Ry5Gi+J1oGKWwDZ6H/CsfBepR3LhgipFJ4p8t3Yxjcel20guEF++RSIznSYTcOiVv
-	 /wN0uAxx1S+8tV60N/qyu2eBC77txdWABErX41Laf2jCZzxqqK0J8yb5kCf5cU/qpemWM
-	 6+yY2XfUypsB1p3DlBwD4sxX6ZwXTkq1SLmI3SH+RohY0l0DKmVbKl/Yq2AwOyCxr5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796846870;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IsacyjkH51SD2HyFVjeolAEf+UpQAZyjGB37gI7+ZDk=;
-	b=gP4mLtNmfnEH8wm69U5PmVmIhjuHyX3Nljotb+iHFEqE52bdljEd0t+pZ7QeO4CK0wdv
-	 K0D9qmf8+tnRKa0AvgEUf+T4ZEtM2TSGQCJYxQW6y/shy6s7shpCSSMLCP+JorGXWt/fH
-	 VEVEh8k3UzAy0wbWhuAnKKuvfmrRqssmRS/Si76JS8EZRF1oNVV0ZnLdb1M6FUno9o6I+
-	 VAl4bnZAsVlmLEUzEnmi9cktESikkWGHSbUXHRxVxZ+FxjHqdHrmxNugBYC92lsYVWRKK
-	 LAN/3Wuoc/wdOrcdD0gppjQBHwJhsSO4uWImvXo4ulGu91GlS/HpxfcKJQX4zMPmCaw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796846887;
+	b=MxQCUBCDZrn9lwHZiQGoceTJrPNhhHq6WQh1XpnNmMz3Dzujctjhmlyc2Qu2P87Z5Hj8
+	 3u5A65TJB0EIhqf89t3+QCR2nVy4DMx7vNKp07UQsDM5DKmeN+Kw6cdFKGBrJqUOST7zQ
+	 9FI+lFIWIIjUZmlQWN8bKqeo+a9PrUDfgyp6TQIGaxmZU6/Ioz2XiF7ZfuY4uNYPdAbeW
+	 5+j8Xr/+OzljxeGPWqP+MiJqHeQbgFN4V6seHAuiKzNRia8Ipp8aIwyutO6djjfURFFgp
+	 3o43mMc+OXlp6/MycaNLIQ3W//XPj/LEm5CcxDQ5f9+5L6f8+3Cy/VZEDdEMkOBCL6w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846887;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=oGsHLZRmP13gibLXeRXRyzInhjJNYqXAHRxms3iPJhk=;
+	b=nZd5RsJX/lubLDdrSNZ8y/4Y2pY09k7rmuxrla+xx6y+vlhqno9dztrLJ/sZdJrWg5M/
+	 A+ScqEwqqg5UqV8Ma8KS+qJHkbMMlhaLpGqYFsy2kFIxWi5C0hyDKhn+9IqVbGZBd3F18
+	 iinKMQTaqxAOIgTTmgYJsoedUeYAM3a0hy+VfiGQY6+v9GwLkTmIqrG7NIBHdhm1eovxY
+	 dcreGI5gS1fzPGXC7Afq/YA/AF9fLyDHfHfFUF2Bv5tZdOIHMo+fAsgdZaVGJhGocFnbV
+	 pG8JBOmf3kN60VV1K4tvbukKOoTksB1PfcSsZiPos7I8g+Yh8JYxFEaXFvog15H2wUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UbMMb6nX;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE7D81F00A04;
-	Wed,  9 Dec 2026 20:07:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796846870;
-	bh=IsacyjkH51SD2HyFVjeolAEf+UpQAZyjGB37gI7+ZDk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LJsvbdOVu+hnr2VqlClTBzHcgMyxU6cNlZY1OPFWwsTk/fiqThK7LZpVH8eJpAqgm
-	 WPV5bE90wKzDJYaj5MO12uf/ES9mNHVOeWPtD3Z2JoeWzP6L7edWGs9nYxalT5shlr
-	 RSQXwEXkD+yzKyYzz3CtVboCYXKwy/pGg3Kq+xWVcPPm+sb9aR0dLON0A9x99tKV2H
-	 r9qo71+7HrbRUxzski2gzUCWyDp3ROy064xbgZCKDaZpwtLOglJuyHvZRQ6cgc9GtX
-	 yBp3wvgB++6Cblg+E6vPluPKSoJKXJbv/10be2W7O00QF0oXMzWavA6fufOYNjRVXW
-	 WxnPOkH5wlLTQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 107C051277;
-	Wed,  9 Dec 2026 20:07:49 +0000 (UTC)
-From: Dave Butler via B4 Relay <devnull+david.butler.appgate.com@kernel.org>
-Date: Wed, 09 Dec 2026 20:07:49 +0000
-Subject: [PATCH iwl-net v2] iavf: cap max frame size and max MTU at the MAC
- maximum of 9728
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8C8606A31A;
+	Wed,  9 Dec 2026 20:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8C8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=UbMMb6nX
+Received: from omf13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7572D1A03F8;
+	Wed,  9 Dec 2026 20:08:04 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf13.hostedemail.com (Postfix) with ESMTPA id 60E1820013;
+	Wed,  9 Dec 2026 20:08:02 +0000 (UTC)
+Date: Wed, 9 Dec 2026 15:08:01 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ co+bba0c6b49150bef3@bugs.sh, Xiang Mei <xmei5@asu.edu>
+Subject: Re: [PATCH v5] ftrace: Finish removing subops after a hash update
+ failure
+Message-ID: <20261209150801.7f35bedf@gandalf.local.home>
+In-Reply-To: <20261206113738.2307040-5-bestswngs@gmail.com>
+References: <20261206113738.2307040-5-bestswngs@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,179 +62,415 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-iavf-v2-v2-1-40afc11572b9@appgate.com>
-X-B4-Tracking: v=1; b=H4sIABS1GWsC/yWMwQqDMBAFf0Xe2YW4itD+SvGQxk27pcSS2LQg/
- rtRj8MMsyBJVEm4VguiZE06hQJcV3BPGx5COhYGG+4bNhdSmz1lJm8b77q266U1KPUnitf/cbp
- Bf28KMmM4RfreX+Lm/YN13QBht8OfdAAAAA==
-X-Change-ID: 20261209-iavf-v2-fa1fc4346e30
-To: intel-wired-lan@lists.osuosl.org
-Cc: linux-kernel@vger.kernel.org, 
- Alexander Lobakin <aleksander.lobakin@intel.com>, netdev@vger.kernel.org, 
- Przemek Kitszel <przemyslaw.kitszel@intel.com>, Kohei Enju <kohei@enjuk.jp>, 
- Aleksandr Loktionov <aleksandr.loktionov@intel.com>, 
- Tony Nguyen <anthony.l.nguyen@intel.com>, 
- Dave Butler <david.butler@appgate.com>, 
- Jacob Keller <jacob.e.keller@intel.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796846868; l=7018;
- i=david.butler@appgate.com; s=agun-relay; h=from:subject:message-id;
- bh=dCSGu5d0I54c0XH0diAVtmCekuEkn7OFWx0UBLkuB70=;
- b=Mm56L8Es8JUXnXHH5CKVzgltJoI8irGIuXBhGiLhIjsQhcoQW3hq/6LM5HR0pYolYOnh4ANQ9
- UsIkux6sgZGDp/tTk9ON4+Q7IacIstj090A1VLR3zhsxx0iA7EPZpVj
-X-Developer-Key: i=david.butler@appgate.com; a=ed25519;
- pk=LcLlsrKZhYth62YutgL9FMXiMdrU/1p28umDwN9qtdw=
-X-Endpoint-Received: by B4 Relay for david.butler@appgate.com/agun-relay
- with auth_id=1814
-X-Original-From: Dave Butler <david.butler@appgate.com>
-Reply-To: david.butler@appgate.com
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Stat-Signature: ftnsdafr9osojwtabhu9tbwwdiytzewr
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: 60E1820013
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19FHYiUEoAhnDHHiA4dnPtAse7ocxofgQY=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=oGsHLZRmP13gibLXeRXRyzInhjJNYqXAHRxms3iPJhk=; b=UbMMb6nXAJkdxTwhhzM8Um0xgteg4ZvQi5y2B5BGZ24JTOWFyurUNS1FWcaxwjqAZ8rwDTcL3+zaAinuu54u8YOcSM/7cLTjsiZNRFb0SqUkydkOeALdQNgAFEhvmN1mgLLKbtt7/8/UUBkWYS+3Dea4akdGRto7Tf3t33TRSQw=
+X-HE-Tag: 1796846882-200854
+X-HE-Meta: U2FsdGVkX1/zIE2QpuCRpxaDZJcVxkAIJhO7hA07VA7aw5UK3cjfgD+teryplW51wdvi3K6mN2cYkLvZ96/GkQyTbfKuRwGjQUrnLkIY6HED9hNN7G018qM0QMK46/5/M8wnc1Dzf0pXjsGC1erMEXBc7PXJiQDuRWVMjm24fyRVXsmoNpal98ldICUPFxiifi6TwfL/CF4eJHG1liq/7iRd3/5Lhbk49L+1PW7A9hwRpjAZwhn+7NsxmgY7l7ukwSLbr9eYyUqJAxzOwbbWpPMnFmb+UIGHPHeHoHCmSYhR1UBvVuze3K4bO3X+C/EzEW3HGnh07r3N2fyjs9AVPe9fr0lZ7Ah+LbQ02mgoN2A+7UaXyujfRw==
 
-From: Dave Butler <david.butler@appgate.com>
 
-Since commit 5fa4caff59f2 ("iavf: switch to Page Pool"), when the PF
-does not advertise a max frame size (vf_res->max_mtu == 0), the VF
-derives both limits from the Page Pool multi-buffer ceiling, which is
-16382 bytes with 4K pages:
+[ Masami, you may want to look at this too. ]
 
-	max_pkt_size    = LIBIE_MAX_RX_FRM_LEN() = 16382
-	netdev->max_mtu = LIBIE_MAX_MTU          = 16356
+On Sun,  6 Dec 2026 03:37:42 -0800
+Weiming Shi <bestswngs@gmail.com> wrote:
 
-Before that commit max_pkt_size was capped at IAVF_MAX_RXBUFFER (9728)
-and max_mtu was fixed at 9702. Commit b84852170153 ("iavf: fix
-netdev->max_mtu to respect actual hardware limit") made max_mtu follow
-the frame size advertised by the PF, but a PF that advertises none
-still gets 16356.
 
-The MACs behind iavf (Intel E8xx/X7xx) support frames of at most 9728
-bytes, and the Linux ice and i40e PFs never advertise more, so they do
-not hit this. The ESXi "icen" PF for E810 does: guests behind it report
-maxmtu 16356 and no "invalid max frame size" warning is printed, so icen
-advertises max_mtu == 0 (or exactly 16382). The VF then sends
-max_pkt_size = 16382 in VIRTCHNL_OP_CONFIG_VSI_QUEUES, icen rejects it,
-and the queues never come up:
+> An allocation failure during graph unregistration can leave a removed
+> subop marked FTRACE_OPS_FL_ENABLED. For fprobe, this blocks filter
+> cleanup and can crash a later registration.
+> 
+> When another graph user remains, unregister_ftrace_graph() removes the
+> subop from fgraph_array[] and calls ftrace_shutdown_subops() to rebuild
+> the manager hashes. If rebuild_hashes() fails, the subop stays off the
+> manager list. If ftrace_update_ops() fails, it is added back. Either way,
+> FTRACE_OPS_FL_ENABLED, FTRACE_OPS_FL_SUBOP, and the managed pointer stay
+> set.
+> 
+> ftrace_free_filter() then warns and keeps the filter allocated. After the
+> last graph user is removed, enabling the fprobe again follows the stale
+> FTRACE_OPS_FL_SUBOP state and rebuilds the manager hashes for an empty
+> list. rebuild_hashes() leaves both output pointers uninitialized for an
+> empty list, so ops_equal() dereferences one of them and crashes.
+> 
+> Using failslab to fail an allocation in ftrace_shutdown_subops():
+> 
+>   cd /sys/kernel/tracing
+>   echo tcp_v4_connect > set_ftrace_filter
+>   echo function_graph > current_tracer
+>   echo 'f:poc udp_sendmsg%return' >> dynamic_events
+>   echo 1 > events/fprobes/poc/enable
+> 
+>   echo 0 > events/fprobes/poc/enable   # failslab injects -ENOMEM
+> 
+>   echo udp_sendmsg > set_ftrace_filter
+>   echo 1 > events/fprobes/poc/enable   # fails with -EBUSY
+>   echo nop > current_tracer
+>   echo 1 > events/fprobes/poc/enable   # crashes in ops_equal()
+> 
+> Oops: general protection fault, probably for non-canonical address 0xdffffc0000000802: 0000 [#1] SMP KASAN NOPTI
+> KASAN: probably user-memory-access in range [0x0000000000004010-0x0000000000004017]
+> RIP: 0010:ops_equal (kernel/trace/trace.h:1011 kernel/trace/ftrace.c:3416)
+> Call Trace:
+>  ftrace_update_ops (kernel/trace/ftrace.c:3464)
+>  ftrace_hash_move_and_update_subops.isra.0 (kernel/trace/ftrace.c:3795)
+>  ftrace_hash_move_and_update_ops (kernel/trace/ftrace.c:5096)
+>  ftrace_set_hash (kernel/trace/ftrace.c:6007)
+>  ftrace_set_filter_ips (kernel/trace/ftrace.c:6021 kernel/trace/ftrace.c:6770)
+>  register_fprobe_ips (kernel/trace/fprobe.c:290 kernel/trace/fprobe.c:1020)
+>  register_fprobe (kernel/trace/fprobe.c:979)
+>  ...
+> Kernel panic - not syncing: Fatal exception
+> 
+> ftrace_shutdown_subops() now detaches the subop on both failures and
+> clears FTRACE_OPS_FL_ENABLED, FTRACE_OPS_FL_SUBOP, and the managed
+> pointer. rebuild_hashes() initializes both output pointers to EMPTY_HASH,
+> so an empty list is safe. A failed manager update may leave old or
+> partially updated hashes, but they still cover the remaining subops.
+> Direct graph calls stay disabled until a removal succeeds and leaves one
+> user or a new first user registers.
+> 
+> Clearing FTRACE_OPS_FL_ENABLED lets callers free the filter. Graph
+> callbacks access the operation and filter with preemption disabled, so
+> callers must wait with synchronize_rcu() before clearing saved_func or
+> freeing the filter.
+> 
+> unregister_ftrace_graph() is split into start and finish helpers and
+> still calls both synchronously. unregister_fprobe_async() cannot wait for
+> the grace period, so fprobe detaches under fprobe_mutex and queues the
+> finish step and filter cleanup on system_dfl_wq. Graph-backed
+> registration flushes that work outside fprobe_mutex before reusing the
+> shared operation.
+> 
+> Fixes: 0ae6b8ce200d ("ftrace: Fix accounting of subop hashes")
+> Reported-by: <co+bba0c6b49150bef3@bugs.sh>
+> Assisted-by: LLM
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+> ---
+> Changes in v5:
+> - Flush fprobe_graph_cleanup_work outside fprobe_mutex in
+>   register_fprobe_ips() and queue it on system_dfl_wq instead of
+>   system_percpu_wq.
+> - v4: https://lore.kernel.org/r/20261203103722.3018885-3-bestswngs@gmail.com
+> 
+> Changes in v4:
+> - Rewrite the commit message for clarity and show the reproducer
+>   commands directly.
+> - Rebase onto 0df89587a56e.
+> - v3: https://lore.kernel.org/r/20261201042523.444837-2-bestswngs@gmail.com
+> 
+> Changes in v3:
+> - Replace the Tasks RCU waits and "RCU not watching" comment in
+>   unregister_ftrace_graph_finish() with synchronize_rcu().
+> - Drop the fprobe_graph_registered check in fprobe_return() and the
+>   WRITE_ONCE()/READ_ONCE() wrappers on fprobe_graph_registered.
+> - State in the changelog that the hash update failure only occurs on
+>   -ENOMEM (triggered with failslab) and drop Cc: stable.
+> - Rebase onto 4dce97c6c265 and refresh the decoded trace.
+> - v2: https://lore.kernel.org/r/20261122155620.319722-1-bestswngs@gmail.com
+> - v2 reproducer: https://lore.kernel.org/r/20261122155620.319722-2-bestswngs@gmail.com
+> 
+> Changes in v2:
+> - Merge the dependent teardown and graph-reader fixes.
+> - Defer the fprobe callback wait and filter release to a worker.
+> - v1: https://lore.kernel.org/r/20261103175832.3374540-2-bestswngs@gmail.com
+> 
+>  kernel/trace/fgraph.c          | 51 +++++++++++++++++++++++++++++-----
+>  kernel/trace/fprobe.c          | 42 +++++++++++++++++++++++-----
+>  kernel/trace/ftrace.c          | 22 +++++++++------
+>  kernel/trace/ftrace_internal.h |  2 ++
+>  4 files changed, 95 insertions(+), 22 deletions(-)
+> 
+> diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
+> index d1f79a85ed2e..8dea86a62ff4 100644
+> --- a/kernel/trace/fgraph.c
+> +++ b/kernel/trace/fgraph.c
+> @@ -1407,8 +1407,11 @@ int register_ftrace_graph(struct fgraph_ops *gops)
+>  	gops->ops.flags |= FTRACE_OPS_FL_GRAPH;
+>  
+>  	ret = ftrace_startup_subops(&graph_ops, &gops->ops, command);
+> -	if (!ret)
+> +	if (!ret) {
+>  		fgraph_array[i] = gops;
+> +		if (ftrace_graph_active == 1)
+> +			ftrace_graph_enable_direct(true, gops);
+> +	}
+>  
+>  error:
+>  	if (ret) {
+> @@ -1421,13 +1424,27 @@ int register_ftrace_graph(struct fgraph_ops *gops)
+>  	return ret;
+>  }
+>  
+> -void unregister_ftrace_graph(struct fgraph_ops *gops)
+> +/**
+> + * unregister_ftrace_graph_start - remove a function graph operation
+> + * @gops: graph operation to remove
+> + *
+> + * Remove @gops from graph dispatch, release its array slot, and update the
+> + * graph and subop state. Existing graph callbacks may still be using @gops
+> + * after this returns.
+> + *
+> + * Return: true if @gops was removed. The caller must then invoke
+> + * unregister_ftrace_graph_finish() exactly once before releasing @gops or its
+> + * filter, even if the subop hash update failed.
+> + */
+> +bool unregister_ftrace_graph_start(struct fgraph_ops *gops)
+>  {
+>  	int command = 0;
+> +	int ret = -EINVAL;
+> +	bool removed = false;
+>  
+>  	if (WARN_ONCE(!(gops->ops.flags & FTRACE_OPS_FL_GRAPH),
+>  		      "function graph ops unregistered without registering"))
+> -		return;
+> +		return false;
+>  
+>  	guard(mutex)(&ftrace_lock);
+>  
+> @@ -1441,16 +1458,17 @@ void unregister_ftrace_graph(struct fgraph_ops *gops)
+>  	if (fgraph_lru_release_index(gops->idx) < 0)
+>  		goto out;
+>  
+> -	fgraph_array[gops->idx] = &fgraph_stub;
+> +	WRITE_ONCE(fgraph_array[gops->idx], &fgraph_stub);
+> +	removed = true;
+>  
+>  	ftrace_graph_active--;
+>  
+>  	if (!ftrace_graph_active)
+>  		command = FTRACE_STOP_FUNC_RET;
+>  
+> -	ftrace_shutdown_subops(&graph_ops, &gops->ops, command);
+> +	ret = ftrace_shutdown_subops(&graph_ops, &gops->ops, command);
+>  
+> -	if (ftrace_graph_active == 1)
+> +	if (ftrace_graph_active == 1 && !ret)
+>  		ftrace_graph_enable_direct(true, NULL);
+>  	else if (!ftrace_graph_active)
+>  		ftrace_graph_disable_direct(false);
+> @@ -1461,7 +1479,26 @@ void unregister_ftrace_graph(struct fgraph_ops *gops)
+>  		unregister_pm_notifier(&ftrace_suspend_notifier);
+>  		unregister_trace_sched_switch(ftrace_graph_probe_sched_switch, NULL);
+>  	}
+> -	gops->saved_func = NULL;
+>   out:
+>  	gops->ops.flags &= ~FTRACE_OPS_FL_GRAPH;
+> +	return removed;
+> +}
+> +
+> +/**
+> + * unregister_ftrace_graph_finish - wait for callbacks using a removed operation
+> + * @gops: graph operation previously removed by unregister_ftrace_graph_start()
+> + *
+> + * Wait for existing graph readers, then clear the saved callback. This may
+> + * sleep. The caller may release @gops and its filter after this returns.
+> + */
+> +void unregister_ftrace_graph_finish(struct fgraph_ops *gops)
+> +{
+> +	synchronize_rcu();
+> +	gops->saved_func = NULL;
+> +}
+> +
+> +void unregister_ftrace_graph(struct fgraph_ops *gops)
+> +{
+> +	if (unregister_ftrace_graph_start(gops))
+> +		unregister_ftrace_graph_finish(gops);
+>  }
+> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+> index 47d565a1e2c5..9437dcd61b98 100644
+> --- a/kernel/trace/fprobe.c
+> +++ b/kernel/trace/fprobe.c
+> @@ -14,9 +14,11 @@
+>  #include <linux/rhashtable.h>
+>  #include <linux/slab.h>
+>  #include <linux/sort.h>
+> +#include <linux/workqueue.h>
+>  
+>  #include <asm/fprobe.h>
+>  
+> +#include "ftrace_internal.h"
+>  #include "trace.h"
+>  
+>  #define FPROBE_IP_HASH_BITS 8
+> @@ -279,6 +281,25 @@ static struct fgraph_ops fprobe_graph_ops = {
+>  static int nr_fgraph_fprobes;
+>  /* Is fprobe_graph_ops registered? */
+>  static bool fprobe_graph_registered;
+> +static void fprobe_graph_cleanup_workfn(struct work_struct *work);
+> +static DECLARE_WORK(fprobe_graph_cleanup_work, fprobe_graph_cleanup_workfn);
+> +
+> +static void fprobe_graph_cleanup_workfn(struct work_struct *work)
+> +{
+> +	unregister_ftrace_graph_finish(&fprobe_graph_ops);
+> +	ftrace_free_filter(&fprobe_graph_ops.ops);
+> +}
+> +
 
-	iavf 0000:0b:00.0: PF returned error -5 (IAVF_ERR_PARAM) to our request 6
-	iavf 0000:0b:00.0 ens192: NETDEV WATCHDOG: CPU: 3: transmit queue 3 timed out
+Should be a comment that this releases the mutex.
 
-virtchnl does not define what max_mtu == 0 means, and no PF that iavf
-supports can carry frames above 9728, so treat it as "use the MAC
-maximum", as the VF did before the Page Pool conversion.
+> +static void fprobe_graph_wait_cleanup(void)
+> +{
+> +	lockdep_assert_held(&fprobe_mutex);
+> +
+> +	while (work_busy(&fprobe_graph_cleanup_work)) {
+> +		mutex_unlock(&fprobe_mutex);
+> +		flush_work(&fprobe_graph_cleanup_work);
+> +		mutex_lock(&fprobe_mutex);
+> +	}
+> +}
+>  
+>  /* Add @addrs to the ftrace filter and register fgraph if needed. */
+>  static int fprobe_graph_add_ips(unsigned long *addrs, int num)
+> @@ -305,8 +326,8 @@ static int fprobe_graph_add_ips(unsigned long *addrs, int num)
+>  static void __fprobe_graph_unregister(void)
+>  {
+>  	if (fprobe_graph_registered) {
+> -		unregister_ftrace_graph(&fprobe_graph_ops);
+> -		ftrace_free_filter(&fprobe_graph_ops.ops);
+> +		if (unregister_ftrace_graph_start(&fprobe_graph_ops))
+> +			queue_work(system_dfl_wq, &fprobe_graph_cleanup_work);
+>  		fprobe_graph_registered = false;
+>  	}
+>  }
+> @@ -1006,13 +1027,18 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
+>  	struct fprobe_hlist *hlist_array;
+>  	int ret, i;
+>  
+> -	guard(mutex)(&fprobe_mutex);
+> -	if (fprobe_registered(fp))
+> -		return -EEXIST;
+> +	mutex_lock(&fprobe_mutex);
 
-Add IAVF_MAX_FRAME_SIZE (9728) and IAVF_MAX_MTU (9702). Cap
-max_pkt_size at IAVF_MAX_FRAME_SIZE, and use IAVF_MAX_MTU as max_mtu
-when the PF advertises no value or an invalid one, and as an upper
-bound otherwise. iavf_configure_queues() still reads vf_res on every
-call, so a smaller limit advertised after a reset (e.g. ice subtracts
-VLAN_HLEN when a port VLAN is added) is still honoured. With icen this
-restores the pre-Page Pool values, and an MTU above 9702 is now
-rejected by dev_validate_mtu(). A PF value between 9729 and 16382 is
-clamped silently; values above 16382 and too-small values still warn.
+Why did you remove the guard() and add back the mutex_lock()? The guard is
+perfectly fine to keep, even if the mutex gets released and taken again.
 
-Found in production on E810 + ESXi icen with SR-IOV and reproduced on
-E810-C (NVM 3.00) with ESXi 8.0.3 and icen 1.14.2.0. Tested there:
-unpatched, the queues never come up; patched, the VF comes up at 25G
-with maxmtu 9702, MTU 12000 is rejected and MTU 9000 is accepted. Also
-tested against the Linux ice PF on the same E810, adding and removing a
-port VLAN while the VF is up: no errors.
+Should add a comment here that the mutex does get released.
 
-Fixes: 5fa4caff59f2 ("iavf: switch to Page Pool")
-Cc: stable@vger.kernel.org # v6.10+
-Link: https://community.intel.com/t5/Ethernet-Products/E810-C-iavf-driver-issue-on-Linux-6-12/m-p/1737490
-Signed-off-by: Dave Butler <david.butler@appgate.com>
----
-v2:
- - also cap netdev->max_mtu (at 9702) so it matches the capped
-   max_pkt_size; raised by the Sashiko AI review bot on the net PR:
-   https://lore.kernel.org/netdev/20260928230429.495442-1-anthony.l.nguyen@intel.com/T/#me6ef69bdc42c3c1642d050e6b069ffca10e817e9
- - add iavf-local IAVF_MAX_FRAME_SIZE / IAVF_MAX_MTU instead of reusing
-   LIBIE_MAX_RX_BUF_LEN (a descriptor limit) for the MAC limit
- - warning text: "using default MTU" -> "using max MTU"
- - commit message: both limits, b84852170153, ice/i40e vs icen, port
-   VLAN handling, how it was found and the hardware it was tested on
- - target iwl-net; add Cc: stable; Closes: -> Link: for the forum thread
- - dropped v1 Acked-by/Reviewed-by tags due to the new max_mtu change
- - v1 ("iavf: cap advertised max_pkt_size at the single-buffer HW
-   limit") is already in the iwl-net dev-queue. This v2 is based on net
-   and is a full replacement: please drop v1 and apply this instead. If
-   you would rather keep v1 and take the max_mtu change as a follow-up on
-   top of it, I can send that instead.
- - v1: https://lore.kernel.org/intel-wired-lan/20260616200152.1421033-1-david.butler@appgate.com/
+> +	if (fp && !fprobe_is_ftrace(fp) && !fprobe_registered(fp))
+> +		fprobe_graph_wait_cleanup();
+> +
+> +	if (fprobe_registered(fp)) {
+> +		ret = -EEXIST;
+> +		goto out_unlock;
 
-Stable: the iavf_main.c hunk modifies code added by b84852170153 ("iavf:
-fix netdev->max_mtu to respect actual hardware limit"), which is already
-in 6.12.y and 6.18.y; this patch applies to those trees with line
-offsets only.
+And replace all the return ret; with goto unlock!
 
-The failure also reproduces with icen 2.3.3.0 and with E810 NVM 4.51.
----
- drivers/net/ethernet/intel/iavf/iavf_main.c     | 12 +++++++-----
- drivers/net/ethernet/intel/iavf/iavf_txrx.h     |  4 ++++
- drivers/net/ethernet/intel/iavf/iavf_virtchnl.c |  1 +
- 3 files changed, 12 insertions(+), 5 deletions(-)
+> +	}
+>  
+>  	ret = fprobe_init(fp, addrs, num);
+>  	if (ret)
+> -		return ret;
+> +		goto out_unlock;
+>  
+>  	if (fprobe_is_ftrace(fp))
+>  		ret = fprobe_ftrace_add_ips(addrs, num);
+> @@ -1020,7 +1046,7 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
+>  		ret = fprobe_graph_add_ips(addrs, num);
+>  	if (ret) {
+>  		fprobe_fail_cleanup(fp);
+> -		return ret;
+> +		goto out_unlock;
+>  	}
+>  
+>  	hlist_array = fp->hlist_array;
+> @@ -1034,6 +1060,8 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
+>  		synchronize_rcu();
+>  	}
+>  
+> +out_unlock:
+> +	mutex_unlock(&fprobe_mutex);
 
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_main.c b/drivers/net/ethernet/intel/iavf/iavf_main.c
-index 4de3ea852..84c2a255e 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_main.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_main.c
-@@ -2812,16 +2812,18 @@ static void iavf_init_config_adapter(struct iavf_adapter *adapter)
- 	 * Convert to MTU.
- 	 */
- 	if (!adapter->vf_res->max_mtu) {
--		netdev->max_mtu = LIBIE_MAX_MTU;
-+		netdev->max_mtu = IAVF_MAX_MTU;
- 	} else if (adapter->vf_res->max_mtu < LIBETH_RX_LL_LEN + ETH_MIN_MTU ||
- 		   adapter->vf_res->max_mtu >
- 			   LIBETH_RX_LL_LEN + LIBIE_MAX_MTU) {
- 		netdev_warn_once(adapter->netdev,
--				 "invalid max frame size %d from PF, using default MTU %d",
--				 adapter->vf_res->max_mtu, LIBIE_MAX_MTU);
--		netdev->max_mtu = LIBIE_MAX_MTU;
-+				 "invalid max frame size %d from PF, using max MTU %d",
-+				 adapter->vf_res->max_mtu, IAVF_MAX_MTU);
-+		netdev->max_mtu = IAVF_MAX_MTU;
- 	} else {
--		netdev->max_mtu = adapter->vf_res->max_mtu - LIBETH_RX_LL_LEN;
-+		netdev->max_mtu = min_t(u32, IAVF_MAX_MTU,
-+					adapter->vf_res->max_mtu -
-+					LIBETH_RX_LL_LEN);
- 	}
- 
- 	if (!is_valid_ether_addr(adapter->hw.mac.addr)) {
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_txrx.h b/drivers/net/ethernet/intel/iavf/iavf_txrx.h
-index df49b0b1d..6e78619a1 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_txrx.h
-+++ b/drivers/net/ethernet/intel/iavf/iavf_txrx.h
-@@ -105,6 +105,10 @@ enum iavf_dyn_idx_t {
- 		prefetch((n));				\
- 	} while (0)
- 
-+/* Max frame size supported by Intel E8xx/X7xx MACs */
-+#define IAVF_MAX_FRAME_SIZE	9728U
-+#define IAVF_MAX_MTU		(IAVF_MAX_FRAME_SIZE - LIBETH_RX_LL_LEN)
-+
- #define IAVF_MAX_BUFFER_TXD	8
- #define IAVF_MIN_TX_LEN		17
- 
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-index e6b7e8f82..f640c6c8a 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_virtchnl.c
-@@ -383,6 +383,7 @@ void iavf_configure_queues(struct iavf_adapter *adapter)
- 
- 	max_frame = LIBIE_MAX_RX_FRM_LEN(adapter->rx_rings->pp->p.offset);
- 	max_frame = min_not_zero(adapter->vf_res->max_mtu, max_frame);
-+	max_frame = min(max_frame, IAVF_MAX_FRAME_SIZE);
- 
- 	if (adapter->current_op != VIRTCHNL_OP_UNKNOWN) {
- 		/* bail because we already have a command pending */
+Ug, no, we removed this for a reason!
 
----
-base-commit: 39938b43216c6b673630304413616042d6cced3f
-change-id: 20261209-iavf-v2-fa1fc4346e30
+>  	return ret;
+>  }
+>  EXPORT_SYMBOL_GPL(register_fprobe_ips);
+> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+> index 5b161959e701..0fda24844d01 100644
+> --- a/kernel/trace/ftrace.c
+> +++ b/kernel/trace/ftrace.c
+> @@ -3672,6 +3672,8 @@ static int rebuild_hashes(struct ftrace_hash **filter_hash, struct ftrace_hash *
+>  	bool first = true;
+>  	int ret;
+>  
+> +	*filter_hash = EMPTY_HASH;
+> +	*notrace_hash = EMPTY_HASH;
+>  	temp_hash.filter_hash = EMPTY_HASH;
+>  	temp_hash.notrace_hash = EMPTY_HASH;
+>  
+> @@ -3713,7 +3715,13 @@ static int rebuild_hashes(struct ftrace_hash **filter_hash, struct ftrace_hash *
+>   * will not affect functions that are being traced by other subops that
+>   * still exist in @ops.
+>   *
+> - * If the last subops is removed from @ops, then @ops is shutdown normally.
+> + * If @subops is the last subop, @ops is shut down normally. Otherwise,
+> + * @subops is detached even if the manager hash update fails. The manager
+> + * hashes may be partially updated, but still cover all functions required by
+> + * the remaining subops.
 
-Best regards,
---  
-Dave Butler <david.butler@appgate.com>
+The above is a useless comment because if the hash fails, what does that
+mean to the caller?
 
+> + *
+> + * Return: 0 on success, or a negative error code on shutdown or hash update
+> + * failure.
+>   */
+>  int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_ops *subops, int command)
+>  {
+> @@ -3753,15 +3761,13 @@ int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_ops *subops, in
+>  	/* Rebuild the hashes without subops */
+>  	ret = rebuild_hashes(&filter_hash, &notrace_hash, ops);
+>  	if (ret < 0)
+> -		return ret;
+> +		goto out;
+>  
+>  	ret = ftrace_update_ops(ops, filter_hash, notrace_hash);
+> -	if (ret < 0) {
+> -		list_add(&subops->list, &ops->subop_list);
+> -	} else {
+> -		subops->flags &= ~(FTRACE_OPS_FL_ENABLED | FTRACE_OPS_FL_SUBOP);
+> -		subops->managed = NULL;
+> -	}
+> +
+> +out:
+
+Really? You think that's better than:
+
+
+	/* Rebuild the hashes without subops */
+	ret = rebuild_hashes(&filter_hash, &notrace_hash, ops);
+	if (!ret)
+		ret = ftrace_update_ops(ops, filter_hash, notrace_hash);
+
+?
+
+> +	subops->flags &= ~(FTRACE_OPS_FL_ENABLED | FTRACE_OPS_FL_SUBOP);
+> +	subops->managed = NULL;
+
+AI is horrible at creating maintainable code :-(
+
+-- Stevwe
+
+
+>  	free_ftrace_hash(filter_hash);
+>  	free_ftrace_hash(notrace_hash);
+>  	return ret;
+> diff --git a/kernel/trace/ftrace_internal.h b/kernel/trace/ftrace_internal.h
+> index 3235470e61b3..abb7776a247f 100644
+> --- a/kernel/trace/ftrace_internal.h
+> +++ b/kernel/trace/ftrace_internal.h
+> @@ -52,6 +52,8 @@ static inline int ftrace_shutdown_subops(struct ftrace_ops *ops, struct ftrace_o
+>  
+>  #ifdef CONFIG_FUNCTION_GRAPH_TRACER
+>  extern int ftrace_graph_active;
+> +bool unregister_ftrace_graph_start(struct fgraph_ops *gops);
+> +void unregister_ftrace_graph_finish(struct fgraph_ops *gops);
+>  # ifdef CONFIG_DYNAMIC_FTRACE
+>  extern void fgraph_update_pid_func(void);
+>  # else
 
