@@ -1,68 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808658;
-	b=Sz22mOkBsCDFanjWird8N/qST0badK0GqK/k/z2De0hoiqW/neesn5PlpgRT9bGgLRO/
-	 VJD/0zVrYCnMNreMwXCdkEoQr9mWPy+dQj24Rs1Zp4yy2qHiYXS4lTqvfUWxKP/nh+3oU
-	 Lx7aaFAAXukerQQtHhkSe3NMao5w9BZAu+Fw2OFeWHyqmo6uegXU1m86mwJqr7/zj9JAG
-	 nlg0vItqCGv4QuqZv9MpmOc8YckiEiPw+uiDLTXyK6u4rv1Bh7MIjpSQO6eu3po95yj4+
-	 IlQt/k4e2OYHkzcfAZ0esvt00FE/KD/7TKGB0FLGE5dCpiBsdZ8VKQf9O4h2Yc9Pang==
+	t=1796808695;
+	b=qQBNy0erBKXvX/gb1wqmGZUD17zjkXYdOeO3umL6JVJYjXiDad2/ZhEJayMFmbMf7b4Y
+	 IChoZcfzYojJdMqrhrTebdXv9l9smqR9eQTCLvoL37hpW/TbTIagApJdK21pAv9phO5XV
+	 0rUvTEtziyI1Tc9sM5qQvSxn/EUvSE95gWxe/AG8wiA1oyCX8F+lCM2AKtZsHe3bSkDnA
+	 hiQzmvC/4o+h6iq9iCzRA48F2lW81QvjsOz5q5mfii65BsDLns4DaW7zKS7UAu4cGidXr
+	 /mSm3MlorU6//Sp4jSqJewkTH6NMkzDBBhyENufuuN8tEek7+xXq3GWKzlFKV1gAykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808658;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=;
-	b=GikHLZZlRCAfAO8NDueIUD1mnE1mLtqm3UoTHcIzVDAPpM04yOwUthkZz5nif8rbi/kv
-	 b2UtujTnRIRtRoaFsOzJBv6DL/0hmdMJr+sAJN5ibjAa1eydik+r/cQrwarfvDEFK/n/d
-	 NxnW2m04Tec8OUpNDg/L6O8e8Zf3BB+Y39yV2h57BCJjeZVSsnzjTKs/bttfmFI77JWpr
-	 pW39jKszHS4XqDDaLAOKMTse24tjEjJlj3pLblaQEjFSKCxAgjaHnSSHp5y53OdD0Q2Sa
-	 FriOI0NYIYue5ECDT6V2fJy4Cc4iAcHllRjn/b35JCgQdKzd2UGZMpD6x8iZiKo9HlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808695;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mjSO3FQcPhmsH1lqWtI6AcXR+kNn4fAgkbex+DcAdYk=;
+	b=ic7fZlErucRJExrYS1wkIhmyIbk96l8k636sEXJtcJrZZ9XsTzI5WvB5Vj+Eo/1d50gd
+	 okJmXcawQyc8j1+XOLR4f9xh/iPLBqsN9ZLYvhcDDhvKtC5t9GIq4J606PbumrZJ+fgt+
+	 2ZHVOOB8ns2Ha03bNwZemWfCWpcjHx6Z06NUCywmg4oaA5w7QA1xt3rpnOkG8lwT28+BH
+	 bmyRDqxi6UvZShLYtqgKSJTnClGSnb/Fa5ESikPZ+Ip98PEA8WP1PnNuD4Z5KLQHDFYjG
+	 yylehu7Ihfp9f/l+44wgXyywBhrbXqHo0V3KeQTrzIUuTaE5QUNjdl/OXer8OMZ2TmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3tm8zKr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NXBQHtVy;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G2vstRAH;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F86606A33C;
-	Wed,  9 Dec 2026 09:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59214606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59214606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3tm8zKr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A4D1F0092B;
-	Wed,  9 Dec 2026 09:30:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808658;
-	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e3tm8zKr2+7K8icuEwswSXevvc/0k7FEO5Nw8xKm6/YTl/VbqDfzLjB1ev26YAbvd
-	 61j/GWykmAOWjstJRBO2ziu25qKPZZ7ByaUUnWi2IHILA0YA3SJ4FIHqLFviLgesIR
-	 xv3ngtcns6HcRuIGzkneLFybS/4Qdek0p4Aw2V4qSysgqm7Gh8xAy3EyHyEmoE9nS7
-	 bXKxA3OIa1uq3D4+65ErqXBwnjTkdp3ondP1rTnASJr2xgnkMsv//NY2YY3VIXTwUU
-	 fkuTSsZxIDeFWNh+lYJ6SGoXvXRJK671OQCD2QGky86Cn7Q/AktOXyVMTscXMKPiDK
-	 OR73RwV6NksEQ==
-Date: Wed, 9 Dec 2026 10:30:51 +0100
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Leo Yan <leo.yan@arm.com>, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	driver-core@lists.linux.dev
-Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
-Message-ID: <axkfy5OjP6DDFbtp@red-moon>
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
- <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NXBQHtVy;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=G2vstRAH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796808695;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=mjSO3FQcPhmsH1lqWtI6AcXR+kNn4fAgkbex+DcAdYk=;
+	b=NXBQHtVyO33Oz72n5ge/y9I7oK9pIb9QSXt9MwdDbs8HvZZDhYR9fsac7yTHj2Zv7se5Qn
+	YZKuVAY+xj9YxXtI7gCOJmLXUfdX1LHdgFj9ILVTR4UwBgQCd1hYo4vrdq40vWfyQH1CV4
+	OboN0MyZNF2SsZqA2cOkFW6evmsfGsI=
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
+ [209.85.222.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-660-ySpKlE8bOCiHlqXrjoEr1Q-1; Wed, 9 Dec 2026 09:31:32 +0000
+X-MC-Unique: ySpKlE8bOCiHlqXrjoEr1Q-1
+X-Mimecast-MFC-AGG-ID: ySpKlE8bOCiHlqXrjoEr1Q_1796808692
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9495a1f5e47so138840885a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:31:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796808692; x=1797413492; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mjSO3FQcPhmsH1lqWtI6AcXR+kNn4fAgkbex+DcAdYk=;
+        b=G2vstRAHPMEQ89zMNA5mF50vMWe0OPfio/0xlyuwhmLFMkubS/Ye5XfYxL7Id5wHkH
+         PunUSOxeQr19w7zovLwrCl1m4iWsoC8ak4ArIVOkErmRgUZhlWNhoBHgUe8C80aAK7Pt
+         EoCXBK91WUdv9fpXq6MDmg4VnCzZlqEY3eaiu1+mM7hv6Mc90pJspdhmF902f7vQ7KQR
+         VbUZFg5fQdmPk9VzfZk7adaTsjlQvsYlQsrilHH0VHNdneEf6R2tn6Lvt0nJ6hEddxae
+         ZjuNnaU3RGEtY+awh+v+S0u8dB3Rf08sBemE8WzvH9/V0xG6PM1GF49/n9f97acLdC+J
+         Yarg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796808692; x=1797413492;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mjSO3FQcPhmsH1lqWtI6AcXR+kNn4fAgkbex+DcAdYk=;
+        b=jTNVQ7+9eGcHbkOoiS0+ZP86jb6okmvaU0Jg92Y/Jl9xlUQW0rT0YBq0r/u+ZppMIk
+         CIntSudZe1PttyfpPgxozZIr1YzM3NmBq9aM0APUoA5dEXPe0C62IM2q5ZpLBFJsDOmH
+         t28N3sQZi5sM3VmuVNPeGl/qO7sOb2pGUEHi4JF9kSZqvtWem6P0Z1VUuIXy2kgj1SkQ
+         iXOntTnMr1WuOQ4Hz3HLmzapZHRXbYfaWK8mmvDtlZUAMy89G9SNZKTpSGZQEgQPAXZR
+         oNgj0i4bkurH161AFvKsMSV5dcOXest65nCLSDJwy0Jj/BpDDl9RVq0q8d0FrwFyWBAu
+         YTOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHqIduCpj/CEOgI33e01YG5oiBCPHfeWv05ZQkM42IVVYvtgCjBN2Xi+YYmF9h1hXV/V50LLL9ghtkR8ds=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VjJg7zVL2puG7ifbu+bAdFytEGmk/uJbQYU7x/VybsbynCVPG
+	dBJjLZchss4/HyMbZSv6SLlPFhEEBrBYctgqGMywIqGErKfKKWIySwq8l+RsPDWjC4KNvEGveA5
+	S3Sw4eetXqTCVKOa/5kPQZ3NovlsDTejO3cT2G29LP06RK5s3HLMZxpdPO4QMJ0xaHQ==
+X-Gm-Gg: AZFdTZfg8esb0pfG0LpYe0HQfN4Zax3Vbl4Z7whROaK//7yNfNbEUxVfl/ldaknfLcW
+	iQ6QIEuY7x7kBr+okMHU0llQeQgrRLY9R1wvAXSVy8UWwsQJRx8jCsiQFoYzhOUWzkz8s+XZGPf
+	h8kKy/Ew4jFVNNbbQag7PYpXr2+OmbmtiHMAaPCIZTxvnijFFbPsYmq4w6mH2kTXeZsKZFjv1oq
+	wu/Qk/nYHU+/PjudljoSjDSWcHWGl24K19gazXWiToHWbGyNO69P9xLk9QARLt6DH1c4x23aMPA
+	vM0vqSdXUnGVxX8EVEMzc+d6aiTOE1nmV+IITY9HLD52LPuZKtL6i2214OrnxMGYj397UtWdQpi
+	zrMbzrBb4gl+BSygKvjpEnYYKrCeAVADm5xtVAIQ7IFDCsqsIcj/RM6cubxA56OpyHK4A5Woaqf
+	bpXRP5BKjfnZAAQWTZ/17rVF227QkQg9KfCGEzUYTXcM2KV/VXtMzMq+SCLeIavpx38nsVUQFSz
+	MKmmcNmH2XM1OoO93LnWcar8skGydt5DcMjJ3gySBG4I6i8QSXk
+X-Received: by 2002:a05:620a:801b:b0:949:8b84:289c with SMTP id af79cd13be357-94ac2f84a54mr343019185a.81.1796808691767;
+        Wed, 09 Dec 2026 01:31:31 -0800 (PST)
+X-Received: by 2002:a05:620a:801b:b0:949:8b84:289c with SMTP id af79cd13be357-94ac2f84a54mr343016785a.81.1796808691338;
+        Wed, 09 Dec 2026 01:31:31 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac447e60dsm134641485a.41.2026.12.09.01.31.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 01:31:31 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ceph: only check the caps of a clean file early after its last close
+Date: Wed,  9 Dec 2026 09:31:28 +0000
+Message-Id: <20261209093128.2581184-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261203-ceph-cap-idle-release-clean-only-v2-1-19cb641fb484@clyso.com>
+References: <20261203-ceph-cap-idle-release-clean-only-v2-1-19cb641fb484@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,120 +122,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
 
-On Fri, Dec 04, 2026 at 07:35:34PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Mon, Nov 30, 2026 at 9:55 AM Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
-> >
-> > To describe and map GSIs for firmware nodes created out of ACPI static
-> > table entries in a uniform way later than at static tables parsing time,
-> > it is required to store GSI data (number, trigger/polarity and name) in
-> > the ACPI static fwnode for late retrieval.
-> >
-> > Define an ACPI static fwnode structure and add to it data that can store
-> > GSI number/flag/names to describe GSIs and their trigger mode/polarity,
-> > and implement irq_get()/property_read_string_array() callbacks for static
-> > fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
-> > in standard manner.
-> >
-> > Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> > ---
-> > Cc: Bartosz Golaszewski <brgl@kernel.org>
-> > Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> > Cc: "Rafael J. Wysocki" <rafael@kernel.org>
-> > ---
-> >  drivers/acpi/property.c | 41 ++++++++++++++++++++++++++++-
-> >  include/linux/acpi.h    | 68 +++++++++++++++++++++++++++++++++++++++++++------
-> >  2 files changed, 100 insertions(+), 9 deletions(-)
-> >
-> > diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
-> > index 8ee5a1f0eb48..4df29c725e44 100644
-> > --- a/drivers/acpi/property.c
-> > +++ b/drivers/acpi/property.c
-> > @@ -1766,7 +1766,46 @@ static int acpi_fwnode_irq_get(const struct fwnode_handle *fwnode,
-> >
-> >  DECLARE_ACPI_FWNODE_OPS(acpi_device_fwnode_ops);
-> >  DECLARE_ACPI_FWNODE_OPS(acpi_data_fwnode_ops);
-> > -const struct fwnode_operations acpi_static_fwnode_ops;
-> > +
-> > +static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
-> > +                                               const char *propname,
-> > +                                               const char **val, size_t nval)
-> > +{
-> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
-> > +                                               struct acpi_static_fwnode, fwnode);
-> > +       unsigned int i;
-> > +
-> > +       if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
-> > +               return -EINVAL;
-> > +
-> > +       if (!val)
-> > +               return node->irq_count;
-> > +
-> > +       nval = min_t(size_t, nval, node->irq_count);
-> > +
-> > +       for (i = 0; i < nval; i++)
-> > +               val[i] = node->irqs[i].name;
-> > +
-> > +       return nval;
-> > +}
-> > +
-> > +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode, unsigned int index)
-> > +{
-> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
-> > +                                               struct acpi_static_fwnode, fwnode);
-> > +       const struct acpi_static_irq *irq;
-> > +
-> > +       if (index >= node->irq_count)
-> > +               return -ENXIO;
-> > +
-> > +       irq = &node->irqs[index];
-> > +       return acpi_register_gsi(NULL, irq->gsi, irq->trigger, irq->polarity);
-> > +}
-> > +
-> > +const struct fwnode_operations acpi_static_fwnode_ops = {
-> > +       .property_read_string_array = acpi_static_fwnode_read_string_array,
-> > +       .irq_get = acpi_static_fwnode_irq_get,
-> > +};
-> >
-> >  bool is_acpi_device_node(const struct fwnode_handle *fwnode)
-> >  {
-> > diff --git a/include/linux/acpi.h b/include/linux/acpi.h
-> > index 9d3f039ebd94..8a4d218841c2 100644
-> > --- a/include/linux/acpi.h
-> > +++ b/include/linux/acpi.h
-> > @@ -64,17 +64,58 @@ static inline acpi_handle acpi_device_handle(struct acpi_device *adev)
-> >  #define ACPI_HANDLE_FWNODE(fwnode)     \
-> >                                 acpi_device_handle(to_acpi_device_node(fwnode))
-> >
-> > -static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
-> > -{
-> > -       struct fwnode_handle *fwnode;
-> >
-> > -       fwnode = kzalloc_obj(struct fwnode_handle);
-> > -       if (!fwnode)
-> > +struct acpi_static_irq {
-> > +       u32 gsi;
-> > +       u8 trigger;
-> > +       u8 polarity;
-> > +       const char *name;
-> > +};
-> > +
-> > +struct acpi_static_fwnode {
-> > +       struct fwnode_handle fwnode;
-> > +       unsigned int irq_count;
-> > +       unsigned int nr_irqs;
-> 
-> Or irqs_size.
-> 
-> > +       struct acpi_static_irq irqs[];
-> 
-> And is a __counted_by annotation missing?
+Hi Xiubo,
 
-Yep, I will fix it.
+From the code, this can still extend the MIX window when data is dirty
+at the idle deadline. With two writers in MIX, one can dirty a folio
+through a non-lazy MAP_SHARED mapping while holding Fw but no Fb, then
+unmap and close. The existing idle check can return its unused Fw before
+writeback completes; skipping the check can keep the MDS in MIX until
+that writeback completes.
+
+During the extra interval, another client can dirty a mapped folio
+without Fb, and a third client can write disjoint bytes to the same
+folio and complete an fsync. The mapped client's later whole-folio
+writeback can overwrite that completed write. The underlying mmap issue
+predates this patch, but skipping the check can extend its exposure.
+
+Please retain the early cap check for dirty files until this additional
+exposure is addressed.
 
 Thanks,
-Lorenzo
+Alex
