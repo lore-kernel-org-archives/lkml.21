@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777959;
-	b=f0mnSTSNlYQUSsLiSWOkQjF6RJAPkAAoI50w71roAlkYPXHjz1z66gTyCFDTYEUy1b6o
-	 5T7rOVdpe4zCB4f8xSdzRGOY3uqwlzbC4FEsrXJAlR0K72cWg9ZvJUVm4hy3vSiVCNSQ1
-	 7Ye3HU6WaJZ2efZqjoGeIUJcVq7D68rHwHLei9CeguOgrh2VgiMEfKm26F6wGf2quRjCp
-	 fVF/RGZuW1k5RFssZjSLoTHrLZS3KroBODjPjAb0ZXMSchGrP+65IPMlCABF7Hp/teVuU
-	 2F+/oPTZamxRvIABCSnE38foAYZT8HUT46HYjwjow2ifKtu6VJoYVmB9N0HGmhwQl4g==
+	t=1796777955;
+	b=etwNSi8Srs+HBcthlhsD1y1gQhxY2Af7WLJMz78R8yfPYPEo4/KQtYiJeNqhe/Ch4v48
+	 0TbEde1ZOBQO/i7qPXm8RrUy+iAI7PfFRL3Rn5TCHoYZGI1WE53XJfzbmrocHdkLjb7Y7
+	 CWPAmhajB/ZHzFBOUZq5x6RtBLajaASi6qqRny+qzp2vKLMZdFEoGlKcYaMthmn5neE/f
+	 2HOAaXUlz1UgLvdnGVhM2TZXAp6lxHh8D6nhgClGqyD0kCkhIZ63MHSrl8lw7V4Tc/nm9
+	 Hx/J0VXEBxbmg1P5J0mc+TT/gc01tI5QPo9P5HaPwYkd7qBXGdcl0mtdSDRgn1Nf/Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777959;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777955;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gxXbn2Gdg02oyZXSUyWhgiyblEhsTaKKm6gOHLNSFUk=;
-	b=psWNvPSWf3kXkU3uAPdL7Pv9BLgf4zRkdfH45yH2d629cJVxSXnMNz6l14JphARs47YB
-	 eBi4dqN2VlKOoDHKRiTPhEs6Z07dpeOIgptrGXzajSIzu2bMa6oL2j6hjj6unGmdM9RB1
-	 F79gRbgIhaHCQx4pgfBYGSTbI6Syl5wSgZJ36WuHuNihlYIsNE+BggoyQG8v+SXZYM+13
-	 bN3N3QYJaDyPipmCd0zI6Maf5vgosXI/lbfySp3yEyEV5fpCZfUAhJq4kVtYDfRGkkxMI
-	 CJbAgEVov5Vf20IATtofdBwESCH9ocb4i+JTVBezwNhBz5Q9Iw1CGT7C+izutxQNuFg==
+	bh=6/dUltOkQLH65ejJTTa8sP0cwhCCjGx12iwJeKeJS0k=;
+	b=lDSgOts+QmjrTaq7FtootSuZTwl0mkxhD5xyEzjyHByQNfKc2cLkRiyxwEWd0SeE58QO
+	 Z25oYDlCwA+7NM8VmqKyZfPgpUi26VaEuSKOx3vn17Jvsa64VomgnEb+eevrdOG2JB0JF
+	 Lk3vFw4VlHySjsVslcg8Xn4xlsrNwvj8uXZaY1PwkGXg456WQCKyYIPi3apmM0T9yCW+3
+	 pF330qqUa5cfTsrfxvIFqY0wolh69h5wYfw/QD7NB/O850ZDqWSB7Pwk2j1tHlQCvI0oB
+	 rYHGg6x0zs0uaQoXLaAhz2ZH12hklXod3fUpGxYnoiN1tIarXhOhxPv0R7ePeRiETaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4XwzOGH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWv6YKMg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5632E606C37E;
-	Wed,  9 Dec 2026 00:59:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17AB560A382E;
+	Wed,  9 Dec 2026 00:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4XwzOGH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBE341F01559;
-	Wed,  9 Dec 2026 00:59:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TWv6YKMg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D9A1F00A1B;
+	Wed,  9 Dec 2026 00:59:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777959;
-	bh=gxXbn2Gdg02oyZXSUyWhgiyblEhsTaKKm6gOHLNSFUk=;
+	s=k20260515; t=1796777954;
+	bh=6/dUltOkQLH65ejJTTa8sP0cwhCCjGx12iwJeKeJS0k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c4XwzOGHXdafjkAbbyyoGzVkY4MvUUE4JZb3Lcyybt7/DTUA5tMgJ5N9315zTny3s
-	 k/zAPnyjdrQzRBekSqHil6oCc2zKuYTg5LmzqiPcCEPk6+q9jH/ZuSHwBah+Zsd55w
-	 Ara0eFpCDNXls8S1RCb6AwO4/rkaAq3EqbknXIP7eMG3UwtdlOYx5PANjg/bby2hnD
-	 MRWJT3dzIo1IgD2EL7vstPIFxBxN6lLHPfZHMCoIv+WLdezjFZeGMX3vquZK7pekJz
-	 pX2iKGiAEafOYXrBhFPpV0dWAAkqikHru2jMutQkaFnw7qbiUMV05jB37LBestdQaE
-	 24VGjRv9Pg23A==
+	b=TWv6YKMgfUVXV6ZKB+WGD6Q0M/qSvn0yLDsClSv05j3QVozwBBivy/DAtwzEYmL4c
+	 6x2dNpNMJFF7VT9FnGa9r+pt6cmo08LASNBAkQa0M0nyANEVedc5jftWJ2nQxrY0qc
+	 6u4SkVMbVD709oc/hzSM4c1HEiLbmGDmqxcotwM5oumiTA3Jtm0KJ876LZ0WaOvWSC
+	 h1++oj8gNqbrTtoJN+i5Iw/kT8RyXYE3zUDqD6jhziI3cXdGd3o1U7L4wEmVfId+g6
+	 QnIR7j/gatA3AtAmkbhKV9QPqMzFV7/KdvpYD/RcUG5uJD8HJ2rUVtAch5DEHchkHm
+	 5mm4XpnBcqBmA==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,11 +48,10 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	Tom Lendacky <thomas.lendacky@amd.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	Lai Jiangshan <jiangshanlai@gmail.com>
-Subject: [PATCH v4 20/27] KVM: x86: Add KVM_REQ_MMU_SYNC_ALL_ROOTS
-Date: Wed,  9 Dec 2026 00:58:55 +0000
-Message-ID: <20261209005902.2515312-21-yosry@kernel.org>
+	Yosry Ahmed <yosry@kernel.org>
+Subject: [PATCH v4 12/27] KVM: nSVM: Drop svm->nested.initialized
+Date: Wed,  9 Dec 2026 00:58:47 +0000
+Message-ID: <20261209005902.2515312-13-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
 References: <20261209005902.2515312-1-yosry@kernel.org>
@@ -67,96 +66,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a new x86 request to sync all roots, current and previous. This will
-be used when syncing the shadow NPTs on nested VMRUN when an ASID flush
-(or new ASID) is requested by L1, as all physical translations in all
-roots should be sync'd (since shadow mappings are not tagged with an
-ASID).
+Do NULL checks on svm->nested.vmcb02.ptr instead of using a dedicated
+proxy 'initialized' field.  Make sure svm->nested.vmcb02.ptr is
+correctly set to NULL on initialization failures, as it is currently
+left as a dangling pointer.
 
-Refactor syncing all roots (currently only done by
-kvm_vcpu_flush_tlb_guest()) to a helper, and use it to handle the
-request.
+This makes it possible to directly do a NULL check on
+svm->nested.vmcb02.ptr before using it, instead of checking a different
+field, which is less error-prone.
 
-Clear KVM_REQ_MMU_SYNC when handling KVM_REQ_MMU_SYNC_ALL_ROOTS as the
-latter is a superset. Do not do so inside kvm_mmu_sync_all_roots(), to
-avoid any subtle behavioral changes from kvm_vcpu_flush_tlb_guest()
-clearing KVM_REQ_MMU_SYNC. It makes sense to always clear it when
-syncing the MMU, but there might be weird dependencies on the sync only
-happening before the actual vCPU run, and kvm_vcpu_flush_tlb_guest() is
-called in other code paths than handling KVM_REQ_TLB_FLUSH_GUEST before
-vCPU run.
-
-No functional change intended.
-
-Reviewed-by: Lai Jiangshan <jiangshanlai@gmail.com>
 Reviewed-by: Jim Mattson <jmattson@google.com>
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- arch/x86/include/asm/kvm_host.h |  1 +
- arch/x86/kvm/mmu.h              |  7 +++++++
- arch/x86/kvm/x86.c              | 11 ++++++++---
- 3 files changed, 16 insertions(+), 3 deletions(-)
+ arch/x86/kvm/svm/nested.c | 14 ++++++--------
+ arch/x86/kvm/svm/svm.h    |  2 --
+ 2 files changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/arch/x86/include/asm/kvm_host.h b/arch/x86/include/asm/kvm_host.h
-index 0d94634abcb03..cb8fddee2f3b6 100644
---- a/arch/x86/include/asm/kvm_host.h
-+++ b/arch/x86/include/asm/kvm_host.h
-@@ -132,6 +132,7 @@
- 	KVM_ARCH_REQ_FLAGS(33, KVM_REQUEST_WAIT | KVM_REQUEST_NO_WAKEUP)
- #define KVM_REQ_UPDATE_PROTECTED_GUEST_STATE \
- 	KVM_ARCH_REQ_FLAGS(34, KVM_REQUEST_WAIT)
-+#define KVM_REQ_MMU_SYNC_ALL_ROOTS	KVM_ARCH_REQ(35)
- 
- #define INVALID_PAGE (~(hpa_t)0)
- #define VALID_PAGE(x) ((x) != INVALID_PAGE)
-diff --git a/arch/x86/kvm/mmu.h b/arch/x86/kvm/mmu.h
-index 47d90575e1793..3513d94767854 100644
---- a/arch/x86/kvm/mmu.h
-+++ b/arch/x86/kvm/mmu.h
-@@ -170,6 +170,13 @@ void kvm_mmu_unload(struct kvm_vcpu *vcpu);
- void kvm_mmu_free_obsolete_roots(struct kvm_vcpu *vcpu);
- void kvm_mmu_sync_roots(struct kvm_vcpu *vcpu);
- void kvm_mmu_sync_prev_roots(struct kvm_vcpu *vcpu);
-+
-+static inline void kvm_mmu_sync_all_roots(struct kvm_vcpu *vcpu)
-+{
-+	kvm_mmu_sync_roots(vcpu);
-+	kvm_mmu_sync_prev_roots(vcpu);
-+}
-+
- void kvm_mmu_track_write(struct kvm_vcpu *vcpu, gpa_t gpa, const u8 *new,
- 			 int bytes);
- 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 4f91364017d66..09f1ab71abf0b 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -2034,8 +2034,7 @@ static void kvm_vcpu_flush_tlb_guest(struct kvm_vcpu *vcpu)
- 		 * a forced sync of the shadow page tables.  Ensure all the
- 		 * roots are synced and the guest TLB in hardware is clean.
- 		 */
--		kvm_mmu_sync_roots(vcpu);
--		kvm_mmu_sync_prev_roots(vcpu);
-+		kvm_mmu_sync_all_roots(vcpu);
+diff --git a/arch/x86/kvm/svm/nested.c b/arch/x86/kvm/svm/nested.c
+index 764f40d22a38f..a06a56f51d541 100644
+--- a/arch/x86/kvm/svm/nested.c
++++ b/arch/x86/kvm/svm/nested.c
+@@ -1140,7 +1140,7 @@ int nested_svm_vmrun(struct kvm_vcpu *vcpu)
+ 		return ret;
  	}
  
- 	kvm_x86_call(flush_tlb_guest)(vcpu);
-@@ -8157,8 +8156,14 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
- 			if (unlikely(r))
- 				goto out;
- 		}
--		if (kvm_check_request(KVM_REQ_MMU_SYNC, vcpu))
-+
-+		if (kvm_check_request(KVM_REQ_MMU_SYNC_ALL_ROOTS, vcpu)) {
-+			kvm_mmu_sync_all_roots(vcpu);
-+			kvm_clear_request(KVM_REQ_MMU_SYNC, vcpu);
-+		} else if (kvm_check_request(KVM_REQ_MMU_SYNC, vcpu)) {
- 			kvm_mmu_sync_roots(vcpu);
-+		}
-+
- 		if (kvm_check_request(KVM_REQ_LOAD_MMU_PGD, vcpu))
- 			kvm_mmu_load_pgd(vcpu);
+-	if (WARN_ON_ONCE(!svm->nested.initialized))
++	if (WARN_ON_ONCE(!svm->nested.vmcb02.ptr))
+ 		return -EINVAL;
  
+ 	vmcb12_gpa = kvm_rax_read(vcpu);
+@@ -1485,21 +1485,21 @@ int svm_allocate_nested(struct vcpu_svm *svm)
+ {
+ 	struct page *vmcb02_page;
+ 
+-	if (svm->nested.initialized)
++	if (svm->nested.vmcb02.ptr)
+ 		return 0;
+ 
+ 	vmcb02_page = snp_safe_alloc_page();
+ 	if (!vmcb02_page)
+ 		return -ENOMEM;
+-	svm->nested.vmcb02.ptr = page_address(vmcb02_page);
+-	svm->nested.vmcb02.pa = __sme_set(page_to_pfn(vmcb02_page) << PAGE_SHIFT);
+ 
+ 	svm->nested.msrpm = svm_vcpu_alloc_msrpm();
+ 	if (!svm->nested.msrpm)
+ 		goto err_free_vmcb02;
+ 
+ 	svm->nested.vmcb02.cpu = -1;
+-	svm->nested.initialized = true;
++	svm->nested.vmcb02.ptr = page_address(vmcb02_page);
++	svm->nested.vmcb02.pa = __sme_set(page_to_pfn(vmcb02_page) << PAGE_SHIFT);
++
+ 	return 0;
+ 
+ err_free_vmcb02:
+@@ -1509,7 +1509,7 @@ int svm_allocate_nested(struct vcpu_svm *svm)
+ 
+ void svm_free_nested(struct vcpu_svm *svm)
+ {
+-	if (!svm->nested.initialized)
++	if (!svm->nested.vmcb02.ptr)
+ 		return;
+ 
+ 	if (WARN_ON_ONCE(svm->vmcb != svm->vmcb01.ptr))
+@@ -1529,8 +1529,6 @@ void svm_free_nested(struct vcpu_svm *svm)
+ 	 * When the vmcb02 is freed, this optimization becomes invalid.
+ 	 */
+ 	svm->nested.last_vmcb12_gpa = INVALID_GPA;
+-
+-	svm->nested.initialized = false;
+ }
+ 
+ void svm_leave_nested(struct kvm_vcpu *vcpu)
+diff --git a/arch/x86/kvm/svm/svm.h b/arch/x86/kvm/svm/svm.h
+index cee8c57834f0a..0791602f05fe1 100644
+--- a/arch/x86/kvm/svm/svm.h
++++ b/arch/x86/kvm/svm/svm.h
+@@ -233,8 +233,6 @@ struct svm_nested_state {
+ 	 */
+ 	struct vmcb_save_area_cached save;
+ 
+-	bool initialized;
+-
+ 	/*
+ 	 * Indicates whether MSR bitmap for L2 needs to be rebuilt due to
+ 	 * changes in MSR bitmap for L1 or switching to a different L2. Note,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
