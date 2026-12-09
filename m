@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860390;
-	b=zOJAlbrX5fVp5p4Yas9h8FMCJMSKX3nqMdnNWHakKk11NLzI94NnXS/HrnWYzS9msDuo
-	 Z7+UZ0xXVxhpba4Epp0/+PMTf6YFsEU6aHh0+M4PuuOR9N98WeVhLLunQIRXi2kvUJbvF
-	 AGAF4J0xf3yMOAbj4hUdrrk2yAYXo54A062W56cMaFxV0yirVRSmP4HzDsLEqaogBUSCE
-	 lmNK5n3pU4e+UfEcIqrnWq31XqWdrtDhgeqoxvnZ5awj8R3UJXp6A4zKMVtJ/z1XyRDnu
-	 oCPN/+1d8s+2ll/FmtbN5gyJ3p/lomBl0hqr4SMEvvb/HSZyU23Z5G9A4RN6hVKKbmQ==
+	t=1796860424;
+	b=YLFQZvUsincaf6jQmlGZBS0GUzX7ZAS5ranuzCNrHBou4/T+oMImnQQbbqXsy9N7Ui3D
+	 EresfTqWLHDLqcqU7oGjs7ZMu4A9CXU9RA2p7pXQ6Hsh5MRTQOHuQ/CFiMaF5ufoOOdsL
+	 MI+1GtsNOOzyu6BzGFP/DqcFfEraw+6SpD2dKwNTCNk3wVVnY4nLOe82PPvglizgVnGxE
+	 rNDsPEUhSzyRkbvSkFJnztOZ05QYgio3xQ+4cCSs3T8UjBl60gNTfxcnqIx7n2JCdLpic
+	 KBJYiyjwHNEenTiYnlauWdmsADdsrxLyuMGdooK+3BuLActg/iZiarlCtDacIApCErQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860390;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=TLqNAaYyHpqf4trz03C2pDehMk7tOl11U49oxpniJKU=;
-	b=ziBNsVOCIvB85cuZlzLpRwSdSbB+tA62Zc/8Xo1Zl6cmwYAtnE9MSCGOg6drVxuhWdgJ
-	 LYNN9HE4BXqt296pwSRjB2EQkD/479O1Pl5Ccp4uPtbxP4WLEn+F3ruy3JBsFen+uqcJP
-	 BzFv/lA9l2TLdLnns5yVguVKPM2RO5NsbU9+Dr/D2jM2TmuhedQUKs/OWbo8nUUl78jbc
-	 J14+c2/iZcvdaseaKSiuZJCPSckfUdzc/zgV37lEwdJHmYMY3FYJlLunMNY1HB+mSyrV0
-	 qOCn4RHa1PUka4cTkW+uz/tWxMcerO332TyMpCcj5gAEF38S/Prti+WMQ7Eqpowj42Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860424;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=;
+	b=ufLXkUlaj2uCM7AXtxVqU8o65rJbA7q/14nzVbhzb3N3j5wXEB6qfiVybu0XR5Vy9Fjw
+	 lZtvm0Ijg1GkwwTjG6K49+c0bMqyVwAnnznc5lzpSigwYBfvnzMKIC3uAW75zWrro1Bma
+	 tYIKiG8Co1MVaXDUGDNglaXdouU2DZ4EzGDAKZE1ArkA+N3qC0bP2pSGuSNnpQyjlWAQ6
+	 3PpPffCPGKF7IcLNFXOm5Rv8KUeJm9sWNBf3gI+t7sVraJjM5lX/wxaPA684lDaxv+keO
+	 w2mGNnz0io+yIKJRDlZQEr/cqFT572kh061SZ4zQ+l/PgU1p5ZOLNkuU9X/K71MR27w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aUevHAQH;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7E7606A31A;
-	Wed,  9 Dec 2026 23:53:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7E7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B153606A31A;
+	Wed,  9 Dec 2026 23:53:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B153606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aUevHAQH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796860387;
-	bh=TLqNAaYyHpqf4trz03C2pDehMk7tOl11U49oxpniJKU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aUevHAQHprNbf3u7DjmE/i/BPGu/lTVFcvvfnh4Z7lu21qG56QlNl9CLh4BeYnqDY
-	 FocQ11fot6C8kZLGlu0OWEEempShIUv0a1z0PeOaHuwKiK0DAwGneXuk2Wi26bj7cS
-	 doNVGhvaOx2Yn3pU5S1Cx25VXUt9wvUEjCGJ8/lHFVTPg9QM4Beco8RSgXSpYZQvIM
-	 wrs09rNVfv5Gsy1JNLeY3g9jDxtxmpPPcBLemBTGq6FNVZDN7jOfBckvnYyc2CBlGw
-	 6ziCdQpO8aba7gtJ2QHdGhJ72MQfWIo38Ly5FQakBCghEsGmxGadKGbw+P+sFXi7tr
-	 9ejfxtTjP0GCA==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 162C16017F;
-	Thu, 10 Dec 2026 07:53:07 +0800 (AWST)
-Message-ID: <ca14fd8f6d98f609f61e155aaf4b9fb944bdf3db.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v2] ARM: dts: aspeed: msx4: describe the I2C5 mux tree
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Ender Hsieh <andhsieh@nvidia.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski
-	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
-	 <joel@jms.id.au>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
- <billy_tsai@aspeedtech.com>,  Marc Olberding <molberding@nvidia.com>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 10:23:06 +1030
-In-Reply-To: <20260904093412.2188620-1-andhsieh@nvidia.com>
-References: <20260904093412.2188620-1-andhsieh@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNFTMwIB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=n+J5OjGvlGeNNZRVwSmmvYEyZJ3qSPLQWlVJ01bnks8=; b=jNFTMwIB6HDg+yburCLcpuf8PR
+	CgYqSdoe0gw4m2psT4T4eEIqfCdMUveO3NgJ7tWaecxOf8HV+Ym/JXCA2OMVcC/zAf68k4e+3RKSI
+	0r1Ghb9m2B5B6At1q7HNk3SJlA2c8giEzma4g/PKiTzKxjaiqd9FQOLi13xgrsv++mvCiagMILpX9
+	6zAN5kmbqD4929B32VJfBUA+/D+E3pilX12e7hH5KVDIgn9Ph1Seu7sp/B9luRF9REw/ggCoPKDiU
+	GqCTqllULVKk5YPf00hvDKF+SrHELXxDQK7k0KqoNneJPD+ONMdiJHGtj56GzqzejMq2Df4I/rTSb
+	tmP8irvg==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbRTh-0000000DT0D-1USG;
+	Wed, 09 Dec 2026 23:53:41 +0000
+Message-ID: <ef34e7b7-84a8-42d2-aec4-f83e725bcb0f@infradead.org>
+Date: Wed, 9 Dec 2026 15:53:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,46 +58,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] block: move block IO controls from fs.h to blkpg.h
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org, Jens Axboe <axboe@kernel.dk>,
+ linux-block@vger.kernel.org, Doug Gilbert <dgilbert@interlog.com>,
+ linux-scsi@vger.kernel.org,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>, David Howells <dhowells@redhat.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-trace-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
+ <20261209011104.2861034-5-rdunlap@infradead.org>
+ <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <pfsvqoktzjd47z2fc2wxycmax2db3yq4z4xiuafxckjngqt3dw@7hc7ueo6homz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, 2026-09-04 at 18:34 +0900, Ender Hsieh wrote:
-> The MSX4 carries four PCA9548 8-channel muxes on I2C5, and a PCA9546
-> 4-channel mux behind channels 1 and 5 of the mux at 0x70 and channels 3
-> and 7 of the mux at 0x73. None of that is described here, so the muxes
-> are created from userspace and their channels are numbered in the order
-> userspace happens to create them.
->=20
-> That makes a channel's bus number a function of discovery order rather
-> than of where the channel sits in the topology, so anything that wants
-> to identify a device by its position has nothing stable to key on.
->=20
-> Describe the tree and give every channel an alias so the numbering comes
-> from the description instead. The aliases reproduce the numbers the
-> current userspace instantiation produces, so existing configuration
-> keeps working.
 
-What happened to that being unstable?
 
->=20
-> The four PCA9546 all answer at 0x72, and two of them sit behind
-> different PCA9548 on the same parent bus, so both can be exposed at once
-> if their parents are left selected. i2c-mux-idle-disconnect prevents
-> that.
->=20
-> I2C5 is shared with the host, which configures the voltage regulators
-> on it during POST, and a mux inside the CPLD decides which side reaches
-> the segment. The BMC is handed the bus once POST completes, so the muxes
-> described here do not necessarily answer when the kernel first probes
-> them, and the platform binds them once the CPLD reports the buses ready.
+On 12/9/26 1:33 AM, Jan Kara wrote:
+> On Tue 08-12-26 17:11:04, Randy Dunlap wrote:
+>> David wrote in 2012 in fs.h
+>> (607ca46e97a1 ("UAPI: (Scripted) Disintegrate include/linux")):
+>>   probably all these _IO(0x12,*) ioctls should be moved to blkpg.h.
+>>
+>> Move the block IO controls from fs.h to a more appropriate place
+>> in blkpg.h.
+>>
+>> After this move, I did multiple cross-ARCH builds and found 3 drivers
+>> that need to include blkpg.h. They are patched separately (prior to
+>> this patch).
+>>
+>> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+> 
+> Makes sense to me although I'm somewhat wondering whether this won't break
+> some userspace compilation (similarly as it broke some in kernel drivers)?
 
-This should rather be done with new_device. See the related concerns
-around drier binding:
+Yes, sashiko mentioned that also, and then provided a fix as well.
+I'll send a v2...
+Thanks.
 
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?=
-id=3Dfcbfaffee51a452cc8efcbaa3b88ec4595678424
+-- 
+~Randy
 
-That has been reverted for now, but I expect the concerns to stand:
-
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?=
-id=3Da287f97d4256b5f5527f5b5a54f8ada55e1482c7
-
-Andrew
