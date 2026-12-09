@@ -1,84 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834647;
-	b=2n8vaXJF0CGuqpqJKd1EFA+fPrhXOX+8u+na8GhAmLfoFKZeXEBv4WlPH77/KxC1lGA6
-	 k4EogS6Qkcqcy5Ufr3+60tBY9pfrvN1Rtac6RMF52+uASA2AEHMiqQSX1uNZVTYCFiIiI
-	 biptEgJU6/MXotuYriAPYNQYSTlYdU1Vwp7y7F90Z89dOJCzVC6pEMgHcXLWlu+Vamf/u
-	 EN/QxXiuESdaRFQQS370IriOCoUCjDkXGy5RhmIGG8nWySHvJupKKXdElKqo1lIt1oSe3
-	 xwneLvznhzfooWqUOidmbBCi6c86uS8xVYrDT1bAAhU8mwqk3BCDRYgHlmcWp77z4kw==
+	t=1796834652;
+	b=qYHhuFOkvgowAn5eKiJ3nsxvMkr8RIvnEC22cag+I9OwRt90Ld6R+6889W6Sw9SZ4s5r
+	 pbZtLd2S9BiYaOF/QRL+kJMkGuJr3HJ0+js1DWjXliFrZ3HI3+GUbkLL4NN1HaFY6jFFW
+	 5qdvvNKjex5r4L4Eg24GDyQNDIGvCZvQWIf3ZeINUm9SlW2UcrKSH67DiffOaUrk9NccB
+	 cgOM90CCflrJeYdgNvoXOJwdlevfuRzD0Vxasnc6O0XnSWhtAf/LeuTtGBgDpTONv6EL5
+	 u9Ncc1PJWyU1IAb9eTcNn+wmU12RNnbc233kj/KHj7Xg/71bELOWsBXiwtSKb7PFKBg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834652;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version;
-	bh=hJSdq+eVlA/4Lx/hhQSMyJc4oD3ZYimzuysbEe7UqwY=;
-	b=JC1bkzy9utC2kb3LFnCnOebXy/zwm2pQbcOrCVxm+/BLx3bTdIgnvrDKa0ecPaIxH1De
-	 KBaekKszLo70mRoxLndEgchONzRzmhE3OYUubhJsXiIk5xKxkaSCrs2M7mP5ijrsPBuBi
-	 pajVpt15z02ugNW4QzmwFJPnpxZwhnxAGJABMgrfQqGkeRgTPetBVlejnIuS3Ads/tSsl
-	 Oa7yuUiww9ruKlc2sv1+N7idawWn/Sl4PdxB2I8kc5m/XhRAP52SxZYQsqm1/ulSZZoTU
-	 YO99m6hwCYJ5H3ms8icerKM5R6BJyjdr78snNDN9sSLx35NK17O64AhUWw+ix1OUN2g==
+	bh=KCiibxwiDSzuDPEm58zS/ClrQa4upze3JIWcSKJ3ZAQ=;
+	b=3qmmvj8HPiMd5Z8QOD+osQjcv3pmrWxIRYtwFtI6/Z2pIynG7eK2e0sP/+VdXdQH/2lL
+	 /iDEMhsXtMVreyEwqmCoSh2HqJq0JK4nYBq+z1e/bmnd2F895RLL4j2A/Rl81gd1kCzJw
+	 9umfx0FUcQtTU+hPBBlHr+h+Jfr2V4cxp5Vyd11BaLRx73vO1fxgxDXCooj8DDMJ4sx18
+	 kXmFdmOCUmRT36rldRrO0j9M8phct6EOHgNU27WfVo6BmiFeU4QjdMrXXSmfkcFYknDAg
+	 hW1NYQl+V79RhwTq64gupnkUrBtZfYKGEcp64K+tNoj/QQSQy0qAoyF6gYLnmc6e5lQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XCxxwOQJ;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="IeXRcZe/";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CE7606A33C
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:44:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CE7606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CEBA606B506
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:44:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CEBA606B506
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XCxxwOQJ
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IeXRcZe/
 Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
 	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 7A07920025B;
-	Wed, 09 Dec 2026 17:44:00 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B19672016E8;
+	Wed, 09 Dec 2026 17:44:04 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796834640;
+	s=20260414; t=1796834644;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=hJSdq+eVlA/4Lx/hhQSMyJc4oD3ZYimzuysbEe7UqwY=;
-	b=XCxxwOQJCwIIqFsxKxnVcQ8mr8pCwuDRAhoQYw2n4HIyH+Iiz6JZpeaF8camb8f1YmC8fI
-	f8temQ/tf5gHE5adRvSFWfvU/lx7HnUJ9rjqwCFLGnJYyd2z1Ny2f30Gt6UiHhfdqkDIIz
-	ODhx7VKp7zzMT9WWnuWMv6KKjU90w/P6jtCFkguBXYfDpv7KDVn5TgfMFbkHx/WLD/nNJR
-	m0ed8ePf4Xptj1jMe0ED3PCfH3A/4xGQm6dVtW28lsyUkPCjyH95yvWYsMwWYG9iXYmML+
-	ActvSQ3wuRcTHtdXHW0XyhfcEqnrlWE/wYYAbq3f5xKdDIMKhgDOUUoEQf3Xmg==
+	bh=KCiibxwiDSzuDPEm58zS/ClrQa4upze3JIWcSKJ3ZAQ=;
+	b=IeXRcZe/pmRVpYak3t6zmNwNBjgA6nT5GaHVtyimxO+N10NnXjyHXTuVql5LW/Gd/TVyZi
+	lhoAIu7+BfqpTwdQL3yH0K7vZmxa65mrKfh3QEleQkdGohtoFRQgmdYGDdfLUcipYZDKRs
+	tc5f2P1QAWA1yw1eISuckSZQjC44wrXz+j+OdKi2sBMNz3PZfNH3ZH/JtCLTcdD+y17oHh
+	sUAQHsRV4ls6yVhcEsLodihG/Cqo6j57TaZagelq5jPzIGgBM4ax14GWSNqkAYEjMzgxrm
+	ptSXIMBz0+W9LKzE36sBKKQPGGFZKyHpe3VjySuoIwl/hmN92pqe0eXl48UhKQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796834640;
+	s=20260414; t=1796834644;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=hJSdq+eVlA/4Lx/hhQSMyJc4oD3ZYimzuysbEe7UqwY=;
-	b=Fso0jRZqKOyhZsB4PW/FrE9bp83gAJjpbYQomGsBeMPAOtPT+iicbw9xWSteb6sPe7Qr9H
-	dnzD8sdesrPKIYACNA2B2IQsb4PjKTlJg0PMCF40gm6IuJC/J9jxp81UfPSGzpYZHGKKt0
-	/uQBL1cWr7hNUUYhIsa6b+D4r5g67uIaCACYaEa8slRM8KSIyZWmTd1g367+iSawZR0VlP
-	/X9roGrl6p6XgiPqESzU9jCCoBEmiB/o0m+5QbK4sfHGCTBFrqLXyBQHu2aNYpGDhO84NS
-	k7lhFHS52LUv0CG+QmVYyPAPHZ0ZdZKJV3tBJdV5v9gr0t83NfCbaAxDj7fpUw==
+	bh=KCiibxwiDSzuDPEm58zS/ClrQa4upze3JIWcSKJ3ZAQ=;
+	b=K/lkKnDMkpnhj4DOuIY4nmAvUOVjRX1HIV1S3P3tJP9CVnbKInwl7MefaBWUl3OKcuicux
+	gdgU0c3kHZRJsNydWCAMLkOxWWn0wIDKWR4ZSl5rvyD6O7lh7HrhtM6d8uAvSZSpYdtrmS
+	zbBYD6zzTojaG1ajOuWywdFGtHgDArIML10QYsNvcZkPuJfBa5nyOjlqRtw/lCwqBX82uT
+	92tle8IfrXmijahI1Xo0bsq1r888uSVBSkk9jmU1ZHeFSJ6v8Pgw4iZtiFBDXOCjdd0pl7
+	vmB5PAi7MWtz57ODeKYRWmsKxu2EwwGILfThtVWpuPXQ3jFlVBDXcehdraCBjw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796834640; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796834644; a=rsa-sha256;
 	cv=none;
-	b=Pm+32d3mS8Zop/HEEldCfw3AwaSPr224ITteaO9mvr9EKgu6IC9u2YFwTNFrQqRyxlR2O6
-	J1d8/iWshmlFw6SqcwzKHVW35bPy+VLHsEH0HqQSH7NLuI/u9SqEWKy/SkMkhH6uvLLlri
-	TJJQJaX01oTGv2bqsUBeUGBTiLL+5SpYiCl93oszHRoAUFYx2L1DxB+vyuZjPqFFvsY5d5
-	RtGQNn0VoyhTNGg1CGv4Ch4P4ZsallhZlpsDs1Q5kT+idOibFQI7eTpGECK0pRUR5SnvYB
-	/jRW/36swOjlMDW+DMIMtzB3/D6hWHb70yYR40Y5SptMRou1lxdw+/zJjRvviA==
-Message-ID: <f8f90c78c985096d760a281f01a0c6c7f37a217e.camel@pengutronix.de>
-Subject: Re: [PATCH] reset: eswin: eic7700: select REGMAP_MMIO
+	b=XjLFhX3S648Bc79/c8jV1q3Ah3XILXjt9cw+tTuVRqDVwsy9ZqFlBqXh2aLEuhX1mQvYaB
+	UukEyLrbq3kuzfJyITvz6yCdk6tbI25rhyioJIxkOWng5cC/NtiyPvC5fw76JgojuiRbM0
+	9J74Xwu06INhsi8Xg1ECjyXEAIN0A3qZnLlLVxND9nKlKFf80bs0lPo4yRJ/KFSwHaEsFS
+	yd87ognH9+V076SoWpYg6A+IApg1vJsA+g1JNUqRZI/k2dkagKUUysqTNnnkHJaVgeVkCg
+	OHyT+44QFhJzJxy/LBcW3mhSfnOaRUzdRmdNf/s/a4aqPBtgjDWcsBzo7GJa6g==
+Message-ID: <850158539cd1e821eba4dd093516aa632138f94b.camel@pengutronix.de>
+Subject: Re: [PATCH] reset: imx8mp-audiomix: select REGMAP_MMIO
 From: Philipp Zabel <p.zabel@pengutronix.de>
 To: Pengpeng Hou <hppiscas@163.com>
-Cc: linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 17:44:00 +0100
-In-Reply-To: <20261130131806.82196-1-hppiscas@163.com>
-References: <20261130131806.82196-1-hppiscas@163.com>
+Cc: Frank.Li@nxp.com, s.hauer@pengutronix.de, kernel@pengutronix.de, 
+	festevam@gmail.com, linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Date: Wed, 09 Dec 2026 17:44:02 +0100
+In-Reply-To: <20261130131906.82444-1-hppiscas@163.com>
+References: <20261130131906.82444-1-hppiscas@163.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -92,9 +94,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mo, 2026-11-30 at 21:18 +0800, Pengpeng Hou wrote:
-> reset-eic7700.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but RESET_EIC7700 does not select
+On Mo, 2026-11-30 at 21:19 +0800, Pengpeng Hou wrote:
+> reset-imx8mp-audiomix.c initializes an MMIO regmap using
+> devm_regmap_init_mmio(), but RESET_IMX8MP_AUDIOMIX does not select
 > REGMAP_MMIO. The driver can therefore be enabled without the
 > required register-transport implementation and fail to build.
 >=20
@@ -106,9 +108,9 @@ On Mo, 2026-11-30 at 21:18 +0800, Pengpeng Hou wrote:
 
 Applied to reset/next, thanks!
 
-[1/1] reset: eswin: eic7700: select REGMAP_MMIO
+[1/1] reset: imx8mp-audiomix: select REGMAP_MMIO
       https://git.kernel.org/pub/scm/linux/kernel/git/pza/linux.git/commit/=
-?id=3D4b2a66be66279
+?id=3Db2098946f4c3
 
 regards
 Philipp
