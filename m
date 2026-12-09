@@ -1,63 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814245;
-	b=E4zuIWOhu/Lx4t4z6PEABTD+HWccNAslQbFxChssOMUgr4RhqDEQS30O/THTyxWbnt1/
-	 aRJ1wcaqzIb2Ak8ARsiA8b6Mqz1Dw2q+O/2ETQojzuWLTfi5dAYywMECI/g5veXMP/Oct
-	 1/bkUhMWdEpEeMo9+oroCzRvycO6VNgUAg52jRHLNzqQdL+tjbqDTwhZbjRkdTLEaka/J
-	 Qv2VZQeH/4WbzhuYQf9+R03OAusmWIxh7VbqRIaS6b8y5EOAvptUgpHML+HdPXU8WiIRO
-	 deSx5CioN9QwoIix35ROGo0JyDe/Vs0+PdSY07nCdoi83ByG2OsysLuXK75kcdN/hpQ==
+	t=1796814252;
+	b=DDOUI3Sx2cfPSQuisQbM8BbDEkDSbTD/zl+w0AeO5JE3VmWTb8lPzGXb97WHec3fp6pX
+	 IetMrv984XX+4GtEvjnAXbsG9qwiGwtm2eesjjwehzn87fKS9O29ezFHgNTEpCP9Ak7G2
+	 c5yyYEoAY1ZITZbJ743l5HRpEH7SmiI8ulikkPOM+DJWb5w4AF/Tpg9SQXsXvnTWYy2Lj
+	 p9rolGdHWK5zZ/R+EZP443GHRnbqW31Di2LCzTRams264SXl9+GK1nfAHgfMcTLSaFxlR
+	 RBVKZaK17GwFIFzQBtwP8ykphp6dzNMGnuJFXr0zoo2J+pFKlkldiLgLSAgKZfNb3Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814245;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=LDnRgviQ+7pDceCbkIGs2zJAF67FZwJT5j1wnlBMqIc=;
-	b=2b1W5gkbtmb83mvW18unAa/UOjlZTcqhXCLNIy961E7aR/WtPmyE+iloU7jJFA2TJ1i4
-	 lcVH28JFldh8orAcoszckCHXP2qKPTZ6XuMqrDypgQZvtiHS23rgID4PhNSSfm39veaIK
-	 NAVvyEOOedW5gMpHdGqL5flpqJeiliyYoOnbu4k1DF1jI84r9pEjV0k6EBOgaeEtLYJmB
-	 HA2QJaER7LPxHY6G1aJRNoQDvbsePjBe4T2ByMNzIT/cYL/lGQQbzHXasz1ax1InXqHXn
-	 nSYjCe7wznJkWkJAUFq84jrI1gta4/3fX0GNGordTzj97jIVQTLa+71ryzeGuHqOkNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814252;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=C6VMw5zv5Y5CT1iVnZzeEmflqAWrXxN612onQghYKAw=;
+	b=yYyYEQfpsej+3rsD+X64bKdIrfkFXsbxQNwHHzMCfxf47E5edaN++w066QUoUutVw5EJ
+	 rxU6fuFyE8IPZ2sdMeo6NNiqOg0G6miq6YnT0EaJJ+6ED9HLUmWOkQ7zSpwT7T+zGISkS
+	 Zd8IthX5E9biDtzumLHXLBGX6L+4nuWK/XDshShj/XjaBiQIkpNcZL/QzQP+MSYgsKP3M
+	 BI4pvhE1QniF+FYkkjaNYj0y4nPScae6YY6pmHX6/tQzNwgOm0rrvgQTH6X12xjNX0e94
+	 7FisPmkrWgQCODaPoX265EHhEijqXRFoQoqKxrTDJu4JW0jV20YM9mZOzCcVo/rlJfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=V9n46L0Z;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ED3606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:04:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87ED3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xbDrc-000000000MG-22ok;
-	Wed, 09 Dec 2026 11:03:44 +0000
-Date: Wed, 9 Dec 2026 11:03:41 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Sandy Huang <hjc@rock-chips.com>,
-	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Damon Ding <damon.ding@rock-chips.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Sugar Zhang <sugar.zhang@rock-chips.com>,
-	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/bridge: dw-hdmi-qp: Skip audio infoframe clear when off
-Message-ID: <0a97c0848f480651ae1cc53ca461f0373d5fa481.1796609448.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0944606A32D;
+	Wed,  9 Dec 2026 11:04:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0944606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=V9n46L0Z
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=C6VMw5zv5Y5CT1iVnZzeEmflqAWrXxN612onQghYKAw=; b=V9n46L0Z0yaVnfJlu1+xmdWhH2
+	j5jhH1CsmoJL8LuBlSiXtv1g8Dyh85rmVuxZ1pZLGhdOhrwG8zfNl4MthKAdIRjQ0YLzjrY0TP54Z
+	HtCoGI5p/Xucp1xNPDqiY1kAQuoXAWEYIF3Q+AvO+4+XLVAnmpVxbrpHbpB/Deova83aSWQ1JEYlA
+	g5w6Tq1NKVq/IyqjT6grdEpkYnjda9pR+zX4rvBhb1DhdG/frG6GKekjdWJmXrfHsWAQPmyq9DItV
+	FS8C7hNjFDbPpYksV/kH4JIzGGHzKIh3S+iVbRUXSNusv8yF8FYpfkX0VDfNuDEWXgyVnZXdUohvp
+	9CrEK8qg==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbFSw-00000000cWy-2CRS;
+	Wed, 09 Dec 2026 11:04:06 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id E0E05300673; Wed, 09 Dec 2026 12:04:04 +0100 (CET)
+Date: Wed, 9 Dec 2026 12:04:04 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Qing Wang <wangqing7171@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf/core: Preserve parent lost counts in inherited
+ group reads
+Message-ID: <20261209110404.GD2668564@noisy.programming.kicks-ass.net>
+References: <20261209075448.3467363-1-wangqing7171@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,55 +76,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261209075448.3467363-1-wangqing7171@gmail.com>
 
-Closing the HDMI PCM after the bridge has been disabled, which PipeWire
-does once the sink idles after DPMS off, reaches
-dw_hdmi_qp_bridge_clear_audio_infoframe() through
-drm_atomic_helper_connector_hdmi_clear_audio_infoframe(). With the PHY
-powered off by atomic_disable, its access to PKTSCHED_PKT_EN takes a
-synchronous external abort on RK3588 and the closing task dies with
-interrupts disabled.
+On Wed, Dec 09, 2026 at 03:54:48PM +0800, Qing Wang wrote:
+> perf_read_group() first reads the parent group's lost counts, then
+> reads the inherited child group's lost counts to the same slots in
+> the read buffer, overwriting the parent group's values.
+> 
+> Match perf_read_one(), which reads only the parent event's lost count.
+> In group reads, fill the lost fields only from the parent group's events
+> 
+> Fixes: 119a784c8127 ("perf/core: Add a new read format to get a number of lost samples")
+> Signed-off-by: Qing Wang <wangqing7171@gmail.com>
+> ---
+>  kernel/events/core.c | 14 ++++++++++----
+>  1 file changed, 10 insertions(+), 4 deletions(-)
+> 
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index e870f12c3ad8..5a64d4c18826 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -6172,15 +6172,21 @@ static int __perf_read_group_add(struct perf_event *leader,
+>  	values[n++] += perf_event_count(leader, false);
+>  	if (read_format & PERF_FORMAT_ID)
+>  		values[n++] = primary_event_id(leader);
+> -	if (read_format & PERF_FORMAT_LOST)
+> -		values[n++] = atomic64_read(&leader->lost_samples);
+> +	if (read_format & PERF_FORMAT_LOST) {
+> +		if (!parent)
+> +			values[n] = atomic64_read(&leader->lost_samples);
+> +		n++;
+> +	}
+>  
+>  	for_each_sibling_event(sub, leader) {
+>  		values[n++] += perf_event_count(sub, false);
+>  		if (read_format & PERF_FORMAT_ID)
+>  			values[n++] = primary_event_id(sub);
+> -		if (read_format & PERF_FORMAT_LOST)
+> -			values[n++] = atomic64_read(&sub->lost_samples);
+> +		if (read_format & PERF_FORMAT_LOST) {
+> +			if (!parent)
+> +				values[n] = atomic64_read(&sub->lost_samples);
+> +			n++;
+> +		}
+>  	}
 
-Return early from the clear callback while tmds_char_rate is zero, the
-condition the other audio callbacks already test. The helper still
-drops the stored audio infoframe, so the next atomic_enable starts
-without it.
+Oh, nice one.
 
-Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+But, given how __perf_output_begin() only ever increments the parent
+lost_samples count, all the child lost_samples count should be 0.
+
+Which is probably how you found this in the first place, righT? A 0
+value where you expected a !0 value (is this worth a selftest?)
+
+But since they are zero, can't we simply write it like a sum? that gets
+us easier code.
+
 ---
-The abort was captured over netconsole on a Radxa ROCK 5B running
-OpenWrt's 6.18 kernel, where dw_hdmi_qp_audio_disable() and the clear
-callback are the same as in drm-misc-fixes.
-
-Tested on the same board with the equivalent change on OpenWrt's
-6.18.64: with the display in DPMS off, PipeWire held the HDMI PCM open
-while every prepare failed with -ENODEV, and closing it by stopping
-PipeWire went through dw_hdmi_qp_audio_disable() without an abort on
-the console or netconsole. The display came back on wake.
-
-The analysis of the netconsole capture and this patch were drafted
-with an LLM coding assistant. I personally review every line of code
-before submission, and test manually on the hardware, then add my SoB.
----
- drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-index b268c93760877..d6d08c09df03d 100644
---- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-+++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-@@ -693,6 +693,9 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
- {
- 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index b9053434ad0a..d9a57eb974be 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -6179,14 +6179,14 @@ static int __perf_read_group_add(struct perf_event *leader,
+ 	if (read_format & PERF_FORMAT_ID)
+ 		values[n++] = primary_event_id(leader);
+ 	if (read_format & PERF_FORMAT_LOST)
+-		values[n++] = atomic64_read(&leader->lost_samples);
++		values[n++] += atomic64_read(&leader->lost_samples);
  
-+	if (!hdmi->tmds_char_rate)
-+		return 0;
-+
- 	dw_hdmi_qp_mod(hdmi, 0,
- 		       PKTSCHED_ACR_TX_EN |
- 		       PKTSCHED_AUDS_TX_EN |
-
-base-commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
--- 
-2.56.1
+ 	for_each_sibling_event(sub, leader) {
+ 		values[n++] += perf_event_count(sub, false);
+ 		if (read_format & PERF_FORMAT_ID)
+ 			values[n++] = primary_event_id(sub);
+ 		if (read_format & PERF_FORMAT_LOST)
+-			values[n++] = atomic64_read(&sub->lost_samples);
++			values[n++] += atomic64_read(&sub->lost_samples);
+ 	}
+ 
+ unlock:
