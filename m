@@ -1,77 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829471;
-	b=D5isdyaumndzyYWZ855u6+k8O+7koinxxkA+qPOtk/bZLDKGlwZb1OVCRNJbWbK4yTeX
-	 ta1Jm+LQ1/eyV4ld2WA0bDZVCo5avTvP2CVNNzuHTQBsTJUmYXbj3vJvv50DA7z1wB6bY
-	 rgNIg+iFDt8YFGdposb21Iszco+kQIdSPIFi1kNkc8/74l8G9To4qNJiDgkwzTcZ681V+
-	 inGb2Nve6zBqHk+oKz1m/9NsBM/Duyy8Mrac1MPJeeqL1We+VI+1H+hP+X7oliUd3na7q
-	 JY8mrK89+4B0MuVRGVgQsMigfDchWLq83tI1FpU8qE6o1Q2hsEwBWqIb5OkfMem/2KQ==
+	t=1796829482;
+	b=tGI3BFcr8OF6Dxqk6YNqW0u9sy0FLWs9CDzqwYNoSB7SenBkMPwAESzlvrxK2Y9vqNs0
+	 EcEoCNSwJCUGs1Xt8lPpa0t/FJK+rvN2lGEfV4KWJpb1Z4Tnz+Lq6SxeHJktnRJ+QP5Pu
+	 Sf7csWn3GnQPBGijnoXevg7eZmoXsJUxCFDacgKP7WzjhA9AXKgIAz+zRQiPtDvFWOAmq
+	 /T8ERvr5+DmuZvsRdnJE+zUyI2YYFvoWNRiAoqlo6sQjffRaErjwRPpVIfUPCui/X2Tjv
+	 HNiHXs49YLI3X6tMT156HtTFtS9m0NVr5u5TakJglA12Z8nNFGoAkP9UzGcxmJj9z3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829471;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829482;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Scanned-By;
-	bh=euNhXb42RMTTMPXpUukB7NHDF41OUnR5tf0Z+nQGWSo=;
-	b=3YhR7RIZtAwOtpTycyKN1RzrMa/mPpQ0ahuzDsjGZJyCJRxte9Ma/omQajWwG1elby5S
-	 sdZSvFlCM4YYdvAyg6uJx81VJUIGrXyxlskkkBMJNuqcN1f8c7s8YYGNtioodNNNlJ9Ul
-	 Qkf9B/s1CLKGoPKI/gbB5FMHditZ9QDzUwOBI0Al0eAaUmdHXFKNIVbkyeqmNNdRhaeiH
-	 ZGuJbH61Kh0eXennjSIRzYU/dJWGd4bt17mJLOgC+atutCwpor1mZPOtWp/TdaIhFROuF
-	 IT3oG6HuFfw/yRCu8kP4nY52D2HythENFmCPiD+9LIlN/tyjdn6pV+/TxX9Zs/YRt4A==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=scrWNPbb7AFicxgB5C2XwdzPtuMWWb5i6a/ZEZ0owh4=;
+	b=MdF0Lv8bTyjq0v9EzMijM2RHoFPrlvDCA7qqiIAHmcnEY75aH5RnP8KHd/+j7kLpMgVf
+	 qKg0j0H5GD5ZLntEUrTuLl/H1aF+exK1KH2e3OHYmnol1ldgvKHgc3aAooL8u/SjxgHaX
+	 hQxyM3/cGYFkFcDPPSFM8q48BqJTgjAbPpsHAt6J/XRGqRc61bcwMFShTR5VMapWxGUny
+	 k57mI1lXCF2gEPtmZzSSAI6qypJrghfjEvuhRjWQUFFN/rkUw9M4xykAGmfsgxjRi5iQ+
+	 0c7/ZKSaBHstKkZONDP/MzCCAPNfkcid/0ip24+8P/W/bPXbYlRuwiKR4V0PXezi18A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b2ybiTzu;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hju0fUXU;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 534C0606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:17:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 534C0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1003606A32D;
+	Wed,  9 Dec 2026 15:18:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1003606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b2ybiTzu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796829469;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=euNhXb42RMTTMPXpUukB7NHDF41OUnR5tf0Z+nQGWSo=;
-	b=b2ybiTzudePLGOQNnwRTwlQTKljNcb2tIQe41vYvif/Vv1W6Nv9roWrHau2vcf8uKG2sZa
-	mGldlM30FuNCQfJAAisiBexX1qFQSH50Mo+f1hbs52ZuYKtcYyjK/I5vedwVujPHK0MZZl
-	X0T0gDXShz4nlCXrvDou+lG5LWkSEtg=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-601-LGvkc_xIN2qR4zmkBm-K6Q-1; Wed,
- 9 Dec 2026 15:17:42 +0000
-X-MC-Unique: LGvkc_xIN2qR4zmkBm-K6Q-1
-X-Mimecast-MFC-AGG-ID: LGvkc_xIN2qR4zmkBm-K6Q_1796829461
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 22EA31830188;
-	Wed,  9 Dec 2026 15:17:41 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 0C6A91803A95;
-	Wed,  9 Dec 2026 15:17:38 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Wed,  9 Dec 2026 16:17:40 +0100 (CET)
-Date: Wed, 9 Dec 2026 16:17:36 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>,
-	"Paul E. McKenney" <paulmck@kernel.org>, Tejun Heo <tj@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, rcu@vger.kernel.org
-Subject: [PATCH 2/3] change next_thread() to use
- list_next_entry_circular_rcu()
-Message-ID: <axlxEDtIlsvFOxc9@redhat.com>
-References: <axlw_LXTGRZynZLK@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Hju0fUXU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796829483; x=1828365483;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=scrWNPbb7AFicxgB5C2XwdzPtuMWWb5i6a/ZEZ0owh4=;
+  b=Hju0fUXUPXpd4Zseg1D+AY/RkkHCOhrfuYb3JkXEp5xsNO53d1eNBnGE
+   AX4ktO1giNKDUUV+FzQPlU/Ta8PCJskCC6l34bRoo+swwibmPR2BwMMxR
+   3Us9kkpFzwvlP+kdPYAqpzdGDiMcLzPAZZiPcbRSV91l/r2KJlbrTM/Ya
+   BBcZB8ViOchN11mdvuf3i9dhI3cgKi8/MSJ+PTUtJUu26g5OeOW/0mqcj
+   T6zeR05AFCsuJ6QNvX+JeS6l9OEXWkt9aqfRNw9UB/r9BMUI+gMhoiBLs
+   pQedxx+ea2jY84IJs+M+e2WNrRowUuGWCLTxcA0GghLDShJE2NSimF9gp
+   A==;
+X-CSE-ConnectionGUID: xbCxABvlQmG3DXf1N1ieAA==
+X-CSE-MsgGUID: qCnYJcDjSDa0zzk9jvRmGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5692125"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5692125"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:18:02 -0800
+X-CSE-ConnectionGUID: bWp0+zllT1SP9Dhi+2xsTQ==
+X-CSE-MsgGUID: 0ju6zXsmQCOrobBJD0iJNw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15177442"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:17:59 -0800
+Date: Wed, 9 Dec 2026 17:17:56 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Potin Lai <potin.lai.pt@gmail.com>,
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
+	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] gpio: pca953x: Re-check level-triggered lines
+ that stay active
+Message-ID: <axlxJDFl4PtrOx4g@ashevche-desk.local>
+References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
+ <20261209-pca953x-level-reenable-v2-2-cc0431b9484c@flipper.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,100 +86,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axlw_LXTGRZynZLK@redhat.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+In-Reply-To: <20261209-pca953x-level-reenable-v2-2-cc0431b9484c@flipper.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-next_thread(p) assumes that p->group_leader is always the first entry
-on signal->thread_head. However, unless same_thread_group(current, p),
-this is not true during mt-exec. Thus, even with sighand->siglock held,
-while_each_thread()/for_other_threads() can loop forever: see commit
-bcf94025ade6 ("signal: fix lockup in complete_signal() racing with mt exec").
+On Wed, Dec 09, 2026 at 03:37:09PM +0400, Alexey Charkov wrote:
+> The expanders only interrupt when an input changes from the value last
+> read, so they cannot express a level that is still active once its
+> handler has run, or once its consumer re-enables the interrupt. That is
+> the case whenever a new event comes in before the handler, or the
+> deferred work of a consumer that disables its interrupt meanwhile, has
+> cleared the last one. No input changes, the expander stays quiet, and the
+> event sits unnoticed until an unrelated line on the same expander happens
+> to change.
+> 
+> On a board with a FUSB302 behind a TCA6416 this loses the source's Accept
+> in most USB PD negotiations, so the sink keeps timing out and issuing hard
+> resets for tens of seconds before it gets a contract. A FUSB302 driver
+> that handles its interrupt in the IRQ thread rather than in deferred work
+> stops getting interrupts within seconds of a burst of USB PD messages
+> instead: its RX FIFO fills up and the chip stops acknowledging them.
+> 
+> Read the inputs again once a level-triggered interrupt has been handled,
+> as a level-sensitive interrupt controller would raise it again while it
+> is active. Do that in the handler itself, as an expander nested behind
+> another one has no thread to run again. Leave out interrupts the consumer
+> keeps disabled, which would only spin, and stop once the expander's own
+> interrupt is disabled, as disable_irq() waits for the handler. A level
+> left active then raises no new interrupt, so re-check it on resume, and
+> abort the suspend if it is a wakeup source, as a level-sensitive wakeup
+> interrupt would.
+> 
+> Have the interrupt thread do the same when a level-triggered interrupt is
+> enabled, so that nested handlers stay serialized and never run under the
+> locks of whoever enabled it, except while the expander's own interrupt is
+> disabled and its registers are cache-only: resuming the expander does it
+> then, which also covers the lines resume enables before it. Hook
+> .irq_enable rather than .irq_unmask, as the core disables interrupts
+> lazily without masking them, so re-enabling one does not unmask it. An
+> expander nested behind another one only re-checks after its handler, as
+> it has no thread to wake.
 
-The only problem is that list_next_entry_circular_rcu() expects
-->thread_head to be non-empty, and as Nickolai Zeldovich pointed out,
-this is not necessarily true in the cgroup code if "leader" is already
-reaped. Change cgroup.c to use for_each_thread().
+Seems like AI generated novell, squeeze it to the point. All details better
+to depict in the respective documentation.
 
-TODO: update the comments above while_each_thread/for_other_threads.
-The former now has a single user, and should probably be killed.
+...
 
-Signed-off-by: Oleg Nesterov <oleg@redhat.com>
----
- include/linux/sched/signal.h | 10 +++++-----
- kernel/cgroup/cgroup.c       | 24 ++++++++++++------------
- 2 files changed, 17 insertions(+), 17 deletions(-)
+> struct pca953x_chip {
 
-diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
-index 0adb51ab1542..2ba6d7668291 100644
---- a/include/linux/sched/signal.h
-+++ b/include/linux/sched/signal.h
-@@ -662,6 +662,11 @@ extern void flush_itimer_signals(void);
- 
- extern bool current_is_single_threaded(void);
- 
-+static inline struct task_struct *next_thread(struct task_struct *p)
-+{
-+	return list_next_entry_circular_rcu(p, &p->signal->thread_head, thread_node);
-+}
-+
- /*
-  * Without tasklist/siglock it is only rcu-safe if g can't exit/exec,
-  * otherwise next_thread(t) will never reach g after list_del_rcu(g).
-@@ -762,11 +767,6 @@ static inline struct task_struct *__next_thread(struct task_struct *p)
- 					thread_node);
- }
- 
--static inline struct task_struct *next_thread(struct task_struct *p)
--{
--	return __next_thread(p) ?: p->group_leader;
--}
--
- static inline int thread_group_empty(struct task_struct *p)
- {
- 	return thread_group_leader(p) &&
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index e9625c92c3b9..9f1e270849ef 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -3077,12 +3077,12 @@ int cgroup_migrate(struct task_struct *leader, bool threadgroup,
- 	 * spin_lock_irq() implies RCU critical section here.
- 	 */
- 	spin_lock_irq(&css_set_lock);
--	task = leader;
--	do {
--		cgroup_migrate_add_task(task, mgctx);
--		if (!threadgroup)
--			break;
--	} while_each_thread(leader, task);
-+	if (threadgroup) {
-+		for_each_thread(leader, task)
-+			cgroup_migrate_add_task(task, mgctx);
-+	} else {
-+		cgroup_migrate_add_task(leader, mgctx);
-+	}
- 	spin_unlock_irq(&css_set_lock);
- 
- 	return cgroup_migrate_execute(mgctx);
-@@ -3105,12 +3105,12 @@ int cgroup_attach_task(struct cgroup *dst_cgrp, struct task_struct *leader,
- 
- 	/* look up all src csets */
- 	spin_lock_irq(&css_set_lock);
--	task = leader;
--	do {
--		cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
--		if (!threadgroup)
--			break;
--	} while_each_thread(leader, task);
-+	if (threadgroup) {
-+		for_each_thread(leader, task)
-+			cgroup_migrate_add_src(task_css_set(task), dst_cgrp, &mgctx);
-+	} else {
-+		cgroup_migrate_add_src(task_css_set(leader), dst_cgrp, &mgctx);
-+	}
- 	spin_unlock_irq(&css_set_lock);
- 
- 	/* prepare dst csets and commit */
+>  	DECLARE_BITMAP(irq_trig_fall, MAX_LINE);
+>  	DECLARE_BITMAP(irq_trig_level_high, MAX_LINE);
+>  	DECLARE_BITMAP(irq_trig_level_low, MAX_LINE);
+
+> +	bool irq_level_recheck;
+
+Why is located here? Can these two lines be swapped?
+
+> +	DECLARE_BITMAP(irq_level_active, MAX_LINE);
+>  #endif
+>  	atomic_t wakeup_path;
+
+Also check what `pahole` tells about the layout.
+
+...
+
+> -	bitmap_zero(pending, MAX_LINE);
+> +	/*
+> +	 * The chip only interrupts on input changes: rescan while handled
+> +	 * levels stay active and enabled. Stop once the expander's own IRQ is
+> +	 * disabled, as disable_irq() waits for this handler.
+> +	 */
+> +	do {
+> +		bitmap_zero(active, MAX_LINE);
+> +		bitmap_zero(pending, MAX_LINE);
+>  
+> -	scoped_guard(mutex, &chip->i2c_lock)
+> -		ret = pca953x_irq_pending(chip, pending);
+> -	if (ret) {
+> -		ret = 0;
+> +		scoped_guard(mutex, &chip->i2c_lock)
+> +			ret = pca953x_irq_pending(chip, pending);
+> +		if (!ret)
+> +			break;
+>  
+>  		for_each_set_bit(level, pending, gc->ngpio) {
+>  			int nested_irq = irq_find_mapping(gc->irq.domain, level);
+> @@ -1054,11 +1101,23 @@ static irqreturn_t pca953x_irq_handler(int irq, void *devid)
+>  			}
+>  
+>  			handle_nested_irq(nested_irq);
+> -			ret = 1;
+> +			handled = true;
+> +
+> +			if ((test_bit(level, chip->irq_trig_level_low) ||
+> +			     test_bit(level, chip->irq_trig_level_high)) &&
+> +			    !irqd_irq_disabled(irq_get_irq_data(nested_irq)))
+> +				__set_bit(level, active);
+>  		}
+> +	} while (!bitmap_empty(active, gc->ngpio) &&
+> +		 !irqd_irq_disabled(irq_get_irq_data(irq)));
+> +
+> +	/* Stopped for suspend: re-check on resume, or wake up for them */
+> +	if (!bitmap_empty(active, gc->ngpio)) {
+> +		bitmap_copy(chip->irq_level_active, active, gc->ngpio);
+> +		chip->irq_level_recheck = true;
+>  	}
+>  
+> -	return IRQ_RETVAL(ret);
+> +	return IRQ_RETVAL(handled);
+>  }
+>  
+>  static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
+> @@ -1402,6 +1461,16 @@ static int pca953x_restore_context(struct pca953x_chip *chip)
+>  	if (ret && chip->client->irq > 0)
+>  		disable_irq(chip->client->irq);
+>  
+> +#ifdef CONFIG_GPIO_PCA953X_IRQ
+> +	bitmap_zero(chip->irq_level_active, MAX_LINE);
+> +
+> +	/* Lines enabled or left active over suspend; set by the irqchip only */
+> +	if (!ret && chip->irq_level_recheck) {
+> +		scoped_guard(mutex, &chip->irq_lock)
+> +			pca953x_irq_level_recheck(chip);
+> +	}
+> +#endif
+> +
+>  	return ret;
+>  }
+
+Seems like some refactoring is needed to make this change clearer.
+
 -- 
-2.55.0
+With Best Regards,
+Andy Shevchenko
 
 
