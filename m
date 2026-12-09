@@ -1,56 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844492;
-	b=f0S8epF5YSPLsX/qIdeZxegxmnVrJ1JQEy/MhBJ1o33mfQnGLWtAZ/dYzmOMzKN0cjhm
-	 ej6hPmGyk3j1vsOprMhbbaC8V0DlkkvN/fwawCC8Dwqhbns6kkiZRGPN3wpPeHHINH4YZ
-	 aOoOiADdnHKdkGPIExRhKdtce0+qkpoSwpfgcoiyF7EcUDkfJ+W2n/DFNOTdUDxMUjICi
-	 4JaKQUWPgyE+NfuHbG5LQ/CpDrt27wijkzpxlNYCierDj02mU9L2Fyjc9baDoFsTzSyxO
-	 312KNLspuoEnv8MmEXAIn8C8ss35Ydk7AOljCkDoiZ/DOyMB9CTSbtGy/K6VWNxolNg==
+	t=1796844485;
+	b=YZwU7WSBwsPe3aHWCUeibH+GHza+NfcOJBnklPDN+/fjJXmYOzgqG3wFldAxvuqZ8f+g
+	 t1HDvxrxq/g39CHK/664SXOJ16j8Ml78tGU6hw4PuFGnUggiMTcPoyasCf9D6GOeaTE1L
+	 2IbfZ+tOwArcM6klrULWKPjokPAed5yPxKA29Yvfx1exUJ2D5uDh5cOSuqcqchmRqVMgg
+	 a02BWBA0v3gAXed58iOj9oxA0ieJGo7GHWGgpyLPg1uuPi4FzNn0sh49eH94HsfAX7TY2
+	 lkE+PLIV0PBMRJZhyBlDDNOkozYwpn7OIzJpPcFallbVPMQiTaizBlLiU7oINTYAdoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844492;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844485;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=AshteumwE9knXyeWvvbJVtUpuhbMwex7jHnVGch3IF0=;
-	b=dlsrX03GpcsRZNYVzNUKSgaIVEqsbdmVC7zXxVpALIRCS6P8QQoAfF6uuFNJjTCuFhmw
-	 0XRZjeqY+pHGc185/St24yuE+k5EKGFusGoiCUtCEGL0SSUqjBKWk+D5wGTW2F1UoygTM
-	 aK5/v1X8p3RYhJvLvuRQcd6tPH7u47QxJnOxnciMwdmSRUi4Q4akCZ4mLZvF+I5I7oA2m
-	 6LUDlMLA44BrfAedB2CwXq6h+TfM221X/XN9Qs+agSId7xoTQ0TYG+Hk/huBMGgpolx3A
-	 4REytm7evDQcUPCGvClnWprd9Hisr+E+uyN/dbbzGmk5c5WeKW+9neDtChanx3aRD4w==
+	bh=Zc2pmdZIGv7e60Gkws01FsI4Yu/gOJoFCmWxIWvhoZY=;
+	b=xBNNMzpZf49jIclcOTYls0r1JE1vJVbw+sfw/q5Idlu33R+eRK5zIXuUZlR8s1aqZAgG
+	 gXUQV8oajnQh0ij9BZ0FA6v52M/Mhrqq3AGrTupsckr/Sg46ulibSm0YnxwFcKiWc73K2
+	 c32I8sGSJx1yaae0eQEJgtkLThHYhEYYdkV3xtZGvzUMWO2C34YUaT6esOw/ljF8HX8Yn
+	 zdhmoz3RL2r5dIJAZxESPZavaIsWC8BKCLJMDcH40URA/kJ3We+b8wonvjduvmgR6Ew1N
+	 YkT/3KWOcLD16mslbRsS1NQH1rD9sEjqOoKHcemGLDQ2Ty+q2n6svK5pD2PkQ/FJEcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=XBsnqolv;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b="STdn/hZZ";
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F4860A262F;
-	Wed,  9 Dec 2026 19:28:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F4860A262F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6732606A32D;
+	Wed,  9 Dec 2026 19:28:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6732606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=XBsnqolv
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=STdn/hZZ
 Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7057b649b;
-	Thu, 10 Dec 2026 03:28:03 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7057b6440;
+	Thu, 10 Dec 2026 03:28:00 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 2/2] media: mediatek: vcodec: encoder: avoid dereferencing invalid vpu in IPI handler
-Date: Thu, 10 Dec 2026 03:28:02 +0800
-Message-ID: <20261209192802.65789-3-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 2/2] wifi: ath11k: return on invalid mem_seg_len in ath11k_qmi_msg_mem_request_cb()
+Date: Thu, 10 Dec 2026 03:27:58 +0800
+Message-ID: <20261209192758.65749-3-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261209192802.65789-1-hujt25@mail2.sysu.edu.cn>
-References: <20261209192802.65789-1-hujt25@mail2.sysu.edu.cn>
+In-Reply-To: <20261209192758.65749-1-hujt25@mail2.sysu.edu.cn>
+References: <20261209192758.65749-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,72 +58,54 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25c46f4c203a1kunm065d1e185aa5f
+X-HM-Tid: 0aa25c46e86c03a1kunmcdcb032a5aa52
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTU9PVkNMGU4ZHR4fTkJMGVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQ0sYVhodTx0dTUJPHh8eHlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=XBsnqolvWkTMg4Ml0jt6NIs5ZiaWTwvFl77qRQMkBVHFfl70pvCp1FcnkXeQEecK6Bneph1bM8XdE2A3vcNRfSN2+xoou6AWO2kRfbdLa0gba9pGtMVZ+7Ca7U+2PQEWHDMXrFM5bog9uDljvMFL4xQ/BVHFvnUsoP2WEhi+JG8=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=AshteumwE9knXyeWvvbJVtUpuhbMwex7jHnVGch3IF0=;
+	b=STdn/hZZQ8XxUYFNQ9U7e9yuXVlngPjK1EKK+YJMPsyhTkD8EcDbNhSrg3U/5gbkZrD2tYWbaBPSf814nErQ385sHcY29MD2L4R0abLkEK4+6xTEoEbsOGEk/LOP4C4x8KSqEiAY2pRBwa7VOL+lUoCCrx1kx7XuaIJS+IJ6qeU=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=Zc2pmdZIGv7e60Gkws01FsI4Yu/gOJoFCmWxIWvhoZY=;
 	h=date:mime-version:subject:message-id:from;
 
-vpu_enc_ipi_handler() dereferences vpu->ctx in mtk_venc_debug() before
-calling vpu_enc_check_ap_inst(enc_dev, vpu), and when
-vpu_enc_check_ap_inst() fails its combined error branch still dereferences
-vpu->ctx, writes vpu->failure = -EINVAL, and jumps to error: to write
-vpu->signaled = 1.
+ath11k_qmi_msg_mem_request_cb() checks whether msg->mem_seg_len is zero or
+exceeds ATH11K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01 (52), but only logs a
+warning and continues executing. It then stores the unchecked length in
+ab->qmi.mem_seg_count and loops up to qmi->mem_seg_count, reading past
+msg->mem_seg[52] (triggering a KASAN slab-out-of-bounds read in the QMI
+decoded message buffer) and writing past ab->qmi.target_mem[52] inside
+struct ath11k_base, with the oversized count also propagating to
+ath11k_qmi_alloc_target_mem_chunk() and
+ath11k_qmi_respond_fw_mem_request().
 
-A malicious or corrupted SCP/VPU firmware returning an invalid venc_inst
-therefore triggers an arbitrary-address dereference and kernel panic in
-IPI context.
+Return early after logging the warning when msg->mem_seg_len is out of
+range.
 
-Validate the IPI message length up front, check vpu_enc_check_ap_inst()
-before any dereference of vpu, and return immediately via
-mtk_v4l2_err(enc_dev->plat_dev, ...) when the lookup fails.
-
-Fixes: 1972e32431ed ("media: mediatek: vcodec: Fix possible invalid memory access for encoder")
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- .../mediatek/vcodec/encoder/venc_vpu_if.c       | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/net/wireless/ath/ath11k/qmi.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c b/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c
-index 0c825aa..20641a3 100644
---- a/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/encoder/venc_vpu_if.c
-@@ -66,15 +66,26 @@ static void vpu_enc_ipi_handler(void *data, unsigned int len, void *priv)
- 	const struct venc_vpu_ipi_msg_common *msg = data;
- 	struct venc_vpu_inst *vpu;
+diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
+index 7dc0733..a0e3e1e 100644
+--- a/drivers/net/wireless/ath/ath11k/qmi.c
++++ b/drivers/net/wireless/ath/ath11k/qmi.c
+@@ -3031,9 +3031,11 @@ static void ath11k_qmi_msg_mem_request_cb(struct qmi_handle *qmi_hdl,
+ 	ath11k_dbg(ab, ATH11K_DBG_QMI, "firmware request memory request\n");
  
-+	if (!priv || !data || len < sizeof(*msg)) {
-+		pr_err(MTK_DBG_V4L2_STR "invalid encoder IPI message (len=%u)", len);
+ 	if (msg->mem_seg_len == 0 ||
+-	    msg->mem_seg_len > ATH11K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01)
++	    msg->mem_seg_len > ATH11K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01) {
+ 		ath11k_warn(ab, "invalid memory segment length: %u\n",
+ 			    msg->mem_seg_len);
 +		return;
 +	}
-+
- 	enc_dev = (struct mtk_vcodec_enc_dev *)priv;
- 	vpu = (struct venc_vpu_inst *)(unsigned long)msg->venc_inst;
--	if (!priv || !vpu) {
--		pr_err(MTK_DBG_V4L2_STR "venc_inst is NULL, did the SCP hang or crash?");
-+	if (!vpu) {
-+		mtk_v4l2_err(enc_dev->plat_dev,
-+			     "venc_inst is NULL, did the SCP hang or crash?");
-+		return;
-+	}
-+
-+	if (!vpu_enc_check_ap_inst(enc_dev, vpu)) {
-+		mtk_v4l2_err(enc_dev->plat_dev, "invalid venc_inst %p", vpu);
- 		return;
- 	}
  
- 	mtk_venc_debug(vpu->ctx, "msg_id %x inst %p status %d", msg->msg_id, vpu, msg->status);
--	if (!vpu_enc_check_ap_inst(enc_dev, vpu) || msg->msg_id < VPU_IPIMSG_ENC_INIT_DONE ||
-+	if (msg->msg_id < VPU_IPIMSG_ENC_INIT_DONE ||
- 	    msg->msg_id > VPU_IPIMSG_ENC_DEINIT_DONE) {
- 		mtk_v4l2_venc_err(vpu->ctx, "venc msg id not correctly => 0x%x", msg->msg_id);
- 		vpu->failure = -EINVAL;
+ 	ab->qmi.mem_seg_count = msg->mem_seg_len;
+ 
 -- 
 2.34.1
 
