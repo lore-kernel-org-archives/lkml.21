@@ -1,63 +1,32 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796828195;
-	b=skGpIVevNdmKqlXREeoxF/OWob1F99dytTS3bbdGH0C0QOMToQZs8hk/U+LcX/zMUJwb
-	 X8dyZrUu08Bz9GMd3cZ83DrHVkS1szqRK7TDHplIA0PSqTs9nrpJ9mUWaY+6SA/0WkiRI
-	 DG4Jp5LUboHLZGAuv4hlkbq+NuHT8FxDGZkxcrrU7J/Ni/COj9l0En0nVO3DQG6Lry8me
-	 ylpZgd/Kvpcqra+O6tYsTsZTC+N4f9STVnKkOC4LwcKqNq5PcFglOp5lB9NYIdL8b4yMw
-	 fz1w837BNfRhV5ywAR6afFKsS/+AwS3Bdz91N6M4r0sjP4VosVj8WOVsPPF3Vh1TmoQ==
+	t=1796828259;
+	b=CVJUEI02BiOsUbjg+e8gEyFfsvG/BAlE3WpoloN5Gb26OW3Bi1hhfpXRlmmxOqunyLel
+	 Wttz0hLbM2SFeo9HUX3Fc/66Wd0DwPSIgkyLgdYunR+Zw5x/EIoHnRipY2aab462Saih1
+	 /1lts8kaEf7jXSuJ90RFZeQ6wUiAkLDjnckoxS/qu9HfxDqLQvn9iq1NMAqO5xIeXtofM
+	 5ri5KrRxKLMMUq4bgiR7glqHWP7sAhZBBzT1qHU5Cy0ARULRiBs4hR9Yr6sC0p/ZTkVlA
+	 wJdAYUIr+mI0/3xJGjz5GXn1vPiOB02xaboKTsuYh7Zn3v5iSYZ+tGnhtu6V0R2JmGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796828195;
-	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:
-	 Content-Transfer-Encoding:Content-Type:X-Lms-Return-Path:To:Cc:
-	 Message-Id:Mime-Version:X-Mailer:X-Original-From;
-	bh=mfB2Q+gAMJJ6KjVVBz1F/Zl869WlgwIu0AtHBTClHS4=;
-	b=FCeC+mvr6/ymKgF3quMJXsVUyzhLGuYUj0DhSVWsbvXo4dGmR32rIEOgQ08nbBMK6zeB
-	 SSnYqjPXXnJUZ0v/tTHOcXf6sB6BiYzV8iFRGHq4C8IYBVxy6smb4QV/Td1orIhFTQtpO
-	 wIt3+QVIyyddSKoKJdUgVyONji1hcnLainVTiRz1rOOj9/Lfr9NiYXjNRKWl81N/tFjB/
-	 dVmJ+V8b5+V4l76+w6Wh5awJ0nnmf2Tqac8wEsN9N5qXLxM/9AJyPHcp8ug7rEgQ5yCNo
-	 P3EUteikZaKcJSvcBdvxbd45JA/7UHp/L7QSEAPFN8brQcE3JBIoaC9Qe7lGc41RZbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796828259;
+	h=Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:
+	 From:To:Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=lncYBuQAOKgS4cJc78vH4yqcnq40MZJZzjzocLdXGOI=;
+	b=QGN5dPG/FCMGnOkQPsdLy8MpUovWZwvm9J+vn08f4lN6ESgkEi7EEpVpUCabyYbVVdX9
+	 ma4unXIJiK8OUV1FQS26psmMLDt3YpeM2EyFTx+dQs38xpAcU60Fr4kx+1i8pINiTbFzi
+	 XOl6Uf/3MYqiPniIJAQZYiaWX3xp62wltRh3JKGDll1PAWyEe3HPur2l/FxWJwluZ+7Ci
+	 dYe1iYhtIdT5li2oaN6L6UmkfFpRMI9oa9bUHOqb6eUs9JBERsQSHN39DqoQeDS0rPZcb
+	 FdSkWHLsLgv0M0SUkiGls+fgZst6iazowgWDIBOi9S4hoKIqd622197dpdrUNVFfqqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="MD0rq8C/";
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E526606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E526606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=MD0rq8C/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796828188; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=mfB2Q+gAMJJ6KjVVBz1F/Zl869WlgwIu0AtHBTClHS4=;
- b=MD0rq8C/hvp3CeJ668iHgUE2g8hK2ZsZwnAM7e917OXFnHVna/zIprOL1P+qzSRGVBM6aC
- EdZYaFSoUXq4DdNYl21w3zzaoReWvyRb1C+bES2MIP0GiH4HxkDpxb654O6rBs55MD4+pe
- KKkudsWFq48J25cLn5cnywZzE6gHc6BTKKXWIPgK5MZTRNDXepdeDTHsrcVj26Mo9M+Mzh
- ZzqkXmyjfTHogbPE9y5sV+BRtwOwLcRu4sJsGxKBnv6ILhuVdVAYn20tf/4eCBvDRPdcGS
- f0c69jAq9W6cK5K0Edb37r8/mviWtd4+UwIEqv+SajhdXuBSk2DxlSRyai9eBQ==
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Subject: [PATCH] x86/unwind/orc: Avoid tracing the per-frame RCU read lock
-Date: Wed,  9 Dec 2026 22:56:03 +0800
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b196c1a+2c7c35+vger.kernel.org+zhaogongyi@bytedance.com>
-To: "Josh Poimboeuf" <jpoimboe@kernel.org>, 
-	"Peter Zijlstra" <peterz@infradead.org>
-Cc: "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
-	"Borislav Petkov" <bp@alien8.de>, 
-	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
-	"H. Peter Anvin" <hpa@zytor.com>, 
-	"Sebastian Andrzej Siewior" <bigeasy@linutronix.de>, 
-	"Petr Pavlu" <petr.pavlu@suse.com>, <linux-kernel@vger.kernel.org>
-Message-Id: <20261209145603.61178-1-zhaogongyi@bytedance.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EB7606A31D;
+	Wed,  9 Dec 2026 14:57:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4E21F0092B;
+	Wed,  9 Dec 2026 14:57:33 +0000 (UTC)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,93 +35,123 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] PCI: hv: Don't use container_of() on non-vPCI buses in
+ config block ops
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Cc: Dexuan Cui <decui@microsoft.com>, haiyangz@microsoft.com, 
+ wei.liu@kernel.org, lpieralisi@kernel.org, kwilczynski@kernel.org, 
+ mani@kernel.org, robh@kernel.org, bhelgaas@google.com, davem@davemloft.net, 
+ jakeo@microsoft.com, saeedm@mellanox.com, linux-hyperv@vger.kernel.org, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ abhamidipati@microsoft.com, stable@vger.kernel.org
+In-Reply-To: <av+DI3Ff6qwD2yGc@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261119192937.570043-1-decui@microsoft.com>
+ <av+DI3Ff6qwD2yGc@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+Date: Wed, 09 Dec 2026 20:27:30 +0530
+Message-Id: <179682825019.82809.5094299434959594529.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4262;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=oFJa4YxTK977bO5AE4sI8dESrCH78MC3owYXoSHo7dM=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGWxckl2gaiZWIRGlHpMbe7i7h9+xJCf8PA4HW
+ /XkaevCGeOJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlsXAAKCRBVnxHm/pHO
+ 9dA9B/43GkQXslb/qBLeHgOMjZt5zh/lQ6ri7IlI4knq1WTkAtR6YjlKNGL4zeWG3wkrxvur5zR
+ wXPoYKYf40kK8aSBHWC4Iqd7ZODFKMdZIhwiK9Y+p8umc6r7B9+cSz3dU3GBwEqVRm7yKmtL8PW
+ VdYyYLhZTL+MqQ7n8NQ8x6JeVZ0ph/s1rgUcR3GT852PQ5Pk0Zay3o6YNu4h7SBBMFQrR2p17Np
+ XqA5p600dKX3qou58vf99h+3L8l/Yjfen4EIxVQvnvPQ/2J5ZjHUa/3kCD/y+XYERIL3tm1iHU/
+ E5KETw1wCTvV29onOUqsMIv7d3XUpvLJy/onANtEQ+80NJoo
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-ORC holds an RCU read lock while looking up and using a frame's unwind
-data. With lockdep enabled, that lock can emit a lock:lock_acquire
-event. Perf can re-enter ORC while collecting a callchain for the
-event.
+On 2026-11-19 18:15 -0500, Hamza Mahfooz wrote:
+> On Thu, Nov 19, 2026 at 11:29:37AM -0800, Dexuan Cui wrote:
+> > From: Aditya Bhamidipati <abhamidipati@microsoft.com>
+> > 
+> > hv_read_config_block(), hv_write_config_block() and
+> > hv_register_block_invalidate() are exported through hvpci_block_ops for
+> > mlx5_core, which calls them for its PCI function whenever it runs in a
+> > Hyper-V guest. They assume that pdev->bus->sysdata is embedded in a
+> > struct hv_pcibus_device and use container_of() on it.
+> > 
+> > That only holds for buses created by pci-hyperv. A Hyper-V guest can also
+> > have PCI devices behind other host bridges, for example the ACPI-enumerated
+> > ECAM root ports used for ePCIe (emulated PCIe) device assignment on Azure.
+> > For such a device, container_of() yields a bogus hv_pcibus_device, and
+> > mlx5_core crashes on a ConnectX VF. On a 7.0-based kernel it crashes in
+> > get_pcichild_wslot(), called from hv_register_block_invalidate() while
+> > the VF probes. On a 7.3-based kernel the VHCA invalidate work sends a
+> > packet on a bogus channel; UBSAN flags the spinlock, and a paging fault
+> > follows:
+> > 
+> >   UBSAN: array-index-out-of-bounds in kernel/locking/qspinlock.h:68:9
+> >   index 2129 is out of range for type 'long unsigned int [512]'
+> >   Workqueue: mlx5_hv_vhca mlx5_hv_vhca_invalidate_work [mlx5_core]
+> >   Call trace:
+> >    queued_spin_lock_slowpath+0x644/0x6e0
+> >    _raw_spin_lock_irqsave+0x98/0xf0
+> >    hv_ringbuffer_write+0x98/0x340
+> >    vmbus_sendpacket+0x9c/0x100
+> >    hv_read_config_block+0xf4/0x1b0
+> >    hyperv_read_cfg_blk+0x28/0x80
+> >    mlx5_hv_read_config+0x6c/0x130 [mlx5_core]
+> >    mlx5_hv_vhca_control_agent_invalidate+0x8c/0x280 [mlx5_core]
+> >    mlx5_hv_vhca_invalidate_work+0x88/0x120 [mlx5_core]
+> >    process_one_work+0x1dc/0x5b8
+> > 
+> > Commit 0d5acba6331c ("Drivers: hv: vmbus: Export hv_vmbus_exists() and
+> > use it in pci-hyperv") fixed the same crash for guests without VMBus, by
+> > not installing the ops at all. These guests do have VMBus, and their NIC
+> > and OS disk are on vPCI buses, so the ops are installed and a per-device
+> > check is still needed.
+> > 
+> > Treat the bus as a vPCI bus only if its ops are hv_pcifront_ops, and
+> > return -EOPNOTSUPP otherwise. mlx5_core ignores a failure to register the
+> > Hyper-V VHCA invalidate callback, so the VF probes normally.
+> > 
+> > Tested on an Azure ARM64 VM with 8 ConnectX VFs behind ACPI ePCIe host
+> > bridges, with a 7.0- and a 7.3-based kernel: all 8 VFs probe and their IB
+> > ports go Active, and a test module confirms that all three ops
+> > return -EOPNOTSUPP for a device that is not on a vPCI bus.
+> > 
+> > Fixes: e5d2f910cfec ("PCI: hv: Add a paravirtual backchannel in software")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Aditya Bhamidipati <abhamidipati@microsoft.com>
+> > Signed-off-by: Dexuan Cui <decui@microsoft.com>
+> > ---
+> > 
+> > It's based on the PCI tree's for-linus branch, and can also apply cleanly
+> > to v7.4-rc3, pci/next, hyperv-next and linux-next.
+> > 
+> >  drivers/pci/controller/pci-hyperv.c | 36 +++++++++++++++++++++--------
+> >  1 file changed, 27 insertions(+), 9 deletions(-)
+> > 
+> > diff --git a/drivers/pci/controller/pci-hyperv.c b/drivers/pci/controller/pci-hyperv.c
+> > index 824cf27e85e67..029d66a171216 100644
+> > --- a/drivers/pci/controller/pci-hyperv.c
+> > +++ b/drivers/pci/controller/pci-hyperv.c
+> > @@ -1451,6 +1451,21 @@ struct hv_read_config_compl {
+> >  	unsigned int bytes_returned;
+> >  };
+> >  
+> > +/*
+> > + * The config block ops are exported through hvpci_block_ops and can be called
+> > + * for any PCI device, including devices behind a non-Hyper-V host bridge
+> > + * (for example, ACPI-enumerated ePCIe roots). Only devices on a bus created by
+> > + * this driver are backed by a struct hv_pcibus_device.
+> > + */
+> > +static struct hv_pcibus_device *hv_pci_dev_to_hbus(struct pci_dev *pdev)
+> 
+> nit: seems like this would be a good candidate for inlining.
+> 
 
-In a lockdep-enabled QEMU run on 7.4-rc5, an NMI dump taken during an
-RCU stall showed two ORC walks on the stalled CPU's IRQ stack:
+No, please don't do that. Nowadays, compilers are smart enough to inline a
+function on their own and also note that the 'inline' keyword only serves as a
+hint to them.
 
-  <IRQ>
-  perf_trace_lock_acquire
-  lock_acquire
-  unwind_next_frame
-  perf_callchain_kernel
-  ...
-  perf_trace_lock_acquire
-  lock_acquire
-  unwind_next_frame
-  arch_stack_walk
+- Mani
 
-Use the underlying RCU read-side primitives to keep the module's ORC
-data alive without emitting lock_acquire or lock_release events for
-this read lock. Keep the rcu_is_watching() checks at both ends of the
-critical section. The module latch tree uses rcu_dereference_raw().
-The BPF fallback uses its own lockdep-instrumented reader.
 
-Fixes: 14daa3bca217 ("x86: Use RCU in all users of __module_address().")
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
-Lockdep-enabled QEMU on the base below:
-
-- Target RCU stalls: 11/50 baseline runs, 0/50 patched runs.
-- For preemptirq:irq_disable samples attributed to irqentry_enter by
-  caller_offs, short callchains (at most 5 entries) were 0/600, 0/620
-  and 0/580 on the baseline, and 0/627, 0/596 and 0/608 with the patch.
-
- arch/x86/kernel/unwind_orc.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
-index 6407bc9256bfb78448e1cfa3e9a1755168670e7c..602423add415155e20b4d7f5ef2b3dac898750c0 100644
---- a/arch/x86/kernel/unwind_orc.c
-+++ b/arch/x86/kernel/unwind_orc.c
-@@ -491,8 +491,16 @@ bool unwind_next_frame(struct unwind_state *state)
- 	if (unwind_done(state))
- 		return false;
- 
--	/* Don't let modules unload while we're reading their ORC data. */
--	guard(rcu)();
-+	/*
-+	 * Don't let modules unload while we're reading their ORC data.
-+	 * Use __rcu_read_lock() instead of rcu_read_lock(): the lockdep
-+	 * lock:lock_acquire/lock_release tracepoint can collect a perf
-+	 * callchain and re-enter the unwinder in the same context. Keep
-+	 * rcu_read_lock()'s rcu_is_watching() diagnostic.
-+	 */
-+	__rcu_read_lock();
-+	RCU_LOCKDEP_WARN(!rcu_is_watching(),
-+			 "rcu_read_lock() used illegally while idle");
- 
- 	/* End-of-stack check for user tasks: */
- 	if (state->regs && user_mode(state->regs))
-@@ -698,6 +706,10 @@ bool unwind_next_frame(struct unwind_state *state)
- 		goto err;
- 	}
- 
-+	RCU_LOCKDEP_WARN(!rcu_is_watching(),
-+			 "rcu_read_unlock() used illegally while idle");
-+	__rcu_read_unlock();
-+
- 	return true;
- 
- err:
-@@ -705,6 +717,9 @@ err:
- 
- the_end:
- 	state->stack_info.type = STACK_TYPE_UNKNOWN;
-+	RCU_LOCKDEP_WARN(!rcu_is_watching(),
-+			 "rcu_read_unlock() used illegally while idle");
-+	__rcu_read_unlock();
- 	return false;
- }
- EXPORT_SYMBOL_GPL(unwind_next_frame);
-
-base-commit: 41d1119e2f8577b4bd01d31321c6761af9140ce7
--- 
-2.39.5 (Apple Git-154)
