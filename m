@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845654;
-	b=FaT6c0CmSRPcUW3gUQMN3F3c2LkqDzFAe63ucNIc+kp1i36udyzmJtzFt9B5U1vee5eA
-	 qEz+oZcT20yZ3MBhWzbqtLB1GURDYdVYfLo94o6+C/t1mG2p4HSy1NNAccKDqA85rQacs
-	 agiEUxFxWoupUbP2t385Wv0bTPb7IY2pI7Zy8fWpzX4hrbiRTUR4tdPJsSSzIdBSwEb1j
-	 I+MZlD7gWwGmd9f2MkyCY93Ml1HnZYWnpH6p77yQUd464U9Cscs/gcr5WSjZGZbkAZjMj
-	 SNr5xsbxqMEIeZ9N7c6Sv4MWDkR0nWopveYIU8bmCP7oezNryf8tjJP+rCFQrOp+apA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845654;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8AcUq9kjmbezyOTYL5QovTiixUqS7gMK4Ihr2iEmle0=;
-	b=C2v6nyruxx4S61BK/4bJLUH8dnzG6Lhpfm+hwOFq4d29n1mD5tIje8Afi4IM/yf7dZWr
-	 M/TIwVIcCXlJHaEZAPapMOFS9uOAcP4bAw9LPzjF4DcLBCPo2R6GZ2aw5mXcFSRHj5FVp
-	 xGL7LHQ79NEg6BSi5tMZxibcd5ZyTDMKeT11aY5ufZd1KmmYHdJm/nqD0ynOLKgCUoRmi
-	 oX6wsn0U+3YmI/BUb9YhsYN8EFeb7ff+PthPnBqz42wKni8G0rXF2OzaPrQktnCKkhl06
-	 8qeqIUsf3Qy2hjqpT/MA9JQfDXwC1uQeop8pSUrnRawISfsN3Zyfhx//7F8zFaCajQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgtgZBrl;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796845685;
+	b=4AM97OrNrQJu/F2Bh8rKjfvJs1D36PoLYSNZ4nJXTXiL5IcJSb0roo2oDyQX8176Ljof
+	 EWvr9ksMtB8lESJbMvAvAU7ZqsZhsOM+Wd31Rw0YFgTFExFv4Qkhm4xbuFZ9AkCuHzL0r
+	 X03YyuHU7WUaJTt3Oj7WX/iftAwIZmwHTJ+gY5sfY8rQStJnAyK8wmb2w0KL+x+OxDEhF
+	 vpruDan+O+d+kEtEVoIieMnsMjCxxO5TAI30KHIeV3nALfKrXdQvhNbfbzvO2Iah2+pk1
+	 uUg2wq9k/HLPs1UoLjft2eQ5FjR//8/eTERjr4AA10VsAyVTaLUJvQrj74DvSnxq9tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845685;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fEmjYk9tnRMfJqI9c29VGXAECn5koHrehIDoDBuulCw=;
+	b=rC53A8CIp4QZ3W/InYv80OqeMjFZxeuI/Mh21EcZzX45Jmb9CbXI8J+Pasb10r597DXG
+	 CO/gw2WDVozejybIO4yIe0nNcnrc10GRAH9FaaLgKiExubGq9eoU8VWHC2zQPv/kISKvk
+	 46j8cNQcEs5gZPcDxGDoRhAwD+astHIE35b1orY2IF/iBSracEUyT32tB99soSqyKt2RR
+	 UwMbiCgh0AtgkpQh7NBCOIN7XCNxe2g8Mb/+N0FIgpENiL1BYuGaEiU4SJOUypiPzKJG6
+	 9Tr0YRZAjARJzjB2N6myVqwIZCgF5PBbMRi3nZEsmrqNeDTkEQZwA28wYjxX5vkgLOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvyrI4fO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB5A606A31A;
-	Wed,  9 Dec 2026 19:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFB9E606A31A;
+	Wed,  9 Dec 2026 19:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgtgZBrl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345C11F0092B;
-	Wed,  9 Dec 2026 19:47:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvyrI4fO
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796845685;
+	b=0dHdxakwp9+4hVB3JngcsL8Mxv27mZcskvCw35ZsF+r69Nj81iEoQH/pzYnxFOhx/iQy
+	 dci5AyLp/49hI+fZfz6dc0sfloPK3v1RsDo/sSFzlaE6BZFQgLj58j1A5HSTyURNnqBzh
+	 akeGtKSCIBXH2Tt849MG1RADZrL6+930saur652DkSEGabHfliCdH0WYIPCXIfwGPo8+T
+	 VPqhVyFLN62qrWrqfmWpUYq7yp+2lRcbTw4tAy+VjXjuYgrlmO5Kn7gwz2E+LF2QkjyfI
+	 HDtXvZumIVm+VV6D00CewkSIi5Sql/1oxyalg+PJ4nSXMyp8Vb4THyJdOpNXODzHtVQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796845685;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fEmjYk9tnRMfJqI9c29VGXAECn5koHrehIDoDBuulCw=;
+	b=KSlJ9n0M5gE69GjeQmPK2qYWdk+x6hz7bbJ8OmVYwxB8vB2QFbdoA2SkAJURDGHD0o08
+	 8/PSzKpPEBttSP51u/goph7YL38YzSGIYshdBOCi3sl0CgCOXnkM9y0uVaTIgjkiafZZW
+	 5jpRiB9gbPSl/KSzL4cuQAJr88vJRnZYayJecMezKF0yC1m5pnXwd6r1e116tC5bqM+yh
+	 CZEgqmUHvFBMNOdGGapYs01qBojcVrsKmr5NnDH0x9S/MeJxWF+G8sSrSyaLUsAYzZiqj
+	 N8Rw5rB3AeooHlnKaLrWLZUjhR3cqXSKrDa2kxyPGg9kqsfKR//Wnr1XFZVs32ZK3vg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B00791F00A04;
+	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845653;
-	bh=8AcUq9kjmbezyOTYL5QovTiixUqS7gMK4Ihr2iEmle0=;
-	h=From:To:Cc:Subject:Date;
-	b=hgtgZBrlAOlbE60JgoyLC2Gg7OF3+hHdGjTEqrUw43ZOFR9oMVY5PuTFqKHpN8OAi
-	 e3kvUO/XjnPYrW2pyXGDvy0V0hK/+N46+7BjYzKRuwW0F+9hPXpeSVBdKeYIrHH8lo
-	 /IKQO70kop886B/yyXlixpc6c5Pg4RhZ3xqPOePLXAeKi4Ui430nWB06L4ATWmoPjM
-	 DE9ploamJAWs5ns2FOxfGQ+BqIBws4s7Z1PwsFMVVBvryeVBIjU9BIokV1yMgUksam
-	 hsf1KhF+au/y+1kM2PrpCy6I5LaLZGnq2vaHX6b3BMITVt4574kEFFVivE3jGrfnSu
-	 NN7zApSoVs++Q==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>,
-	stable@vger.kernel.org,
-	Chris Mason <mason@kernel.org>
-Subject: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
-Date: Wed,  9 Dec 2026 19:47:16 +0000
-Message-ID: <20261209194716.661271-1-yosry@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	s=k20260515; t=1796845685;
+	bh=fEmjYk9tnRMfJqI9c29VGXAECn5koHrehIDoDBuulCw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LvyrI4fO03XG6zDtUabibX/BbuHv5F2qgzXmX0O/nHI5EGiXbXpnyMs5Yg/AAh79u
+	 4usdRJvN6wxdsmIXDgH0vvX+cynbn2UGuU0WHj9EWve/O9gC9yvP6Xh3roxghlihHz
+	 9mZP4gTWmK/mfRoI01Rt/rriDTpqauai0zcBH1PtTz38XBFjVfc6vMJN03FJbkhI47
+	 58t9Qg2u5xlOvQTgJWVlY0e+ZG9No/YW75+5uKgUdS3vwgYdRJvf0qY3Rvke4cKV4l
+	 aAHDX8Y1OAyXIMUL2wBxY9X6/o8spKh9YYtcHGL5XFSTngOgYaf38fIyZPSQ+qBRDY
+	 Dp/VZHRNdDyDg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F7B051B56;
+	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
+From: John Vrachnis via B4 Relay <devnull+john.al.vra.gmail.com@kernel.org>
+Date: Wed, 09 Dec 2026 21:48:03 +0200
+Subject: [PATCH RFC 1/2] crypto: asymmetric_keys/x509 - Use the obsolete
+ authorityKeyIdentifier
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,99 +83,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-x509-obsolete-akid-v1-1-508e015502b6@gmail.com>
+References: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+In-Reply-To: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
+ Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, John Vrachnis <john.al.vra@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796845683; l=5944;
+ i=john.al.vra@gmail.com; s=20261124; h=from:subject:message-id;
+ bh=YEDVDJ52SbejnhDGATiJ8aOotDteNzsGq9r4payq2gE=;
+ b=m2v2jX9U88Dj0Y4YaeEQ4TnH22yVyzvfLdBZCmIKTPwJyrDihZ2mbs6VkOZ2yj7wBTm06uvXt
+ EDhWghrUkW7AoCPIeIWMemXb5xWBPejDDnLCEIe1H9mP39rjCVS016E
+X-Developer-Key: i=john.al.vra@gmail.com; a=ed25519;
+ pk=dsOoK9BfFDyY0QBd5ot7lbyvsclTm7pCUIO6KCzcalc=
+X-Endpoint-Received: by B4 Relay for john.al.vra@gmail.com/20261124 with
+ auth_id=1629
+X-Original-From: John Vrachnis <john.al.vra@gmail.com>
+Reply-To: john.al.vra@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Zswap writeback allocates a folio in the swap cache, decompresses the
-previously stored page into it, and then writes it out to the backing
-swap device. The allocated folio is charged to the memory cgroup that
-the page was originally swapped out from.
+From: John Vrachnis <john.al.vra@gmail.com>
 
-As the folio allocation uses GFP_KERNEL, the allocation can trigger the
-OOM killer if reclaim fails. This could lead to an idle cgroup getting
-an OOM kill somewhat randomly due to a task in a different cgroup
-invoking zswap writeback. This is possible in the limit-based writeback
-worker as well as non-reclaim shrinker paths like drop_caches, which
-unlike normal reclaim do not run with PF_MEMALLOC and therefore do not
-force the cgroup charge.
+Some firmware ships certificates in the UEFI db that name their signer
+only in the obsolete authorityKeyIdentifier extension, OID 2.5.29.1,
+from the X.509 v2 drafts, rather than in the RFC 5280 one (2.5.29.35).
+Two such certificates on a Gigabyte X670 AORUS ELITE AX (BIOS F42f)
+make every boot log:
 
-Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
-writeback path, similar to readahead_gfp_mask(), to avoid invoking the
-OOM killer. To avoid the LRU walk hammering on memory cgroups that hit
-their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk on
--ENOMEM.
+  integrity: Loading X.509 certificate: UEFI:db
+  integrity: Problem loading X.509 certificate -22
+  integrity: Error adding keys to platform keyring UEFI:db
 
-zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zswap
-entry was already invalidated, which would unnecessarily halt the LRU
-walk. Return -ENOENT instead.
+Both certificates have Subject == Issuer == "CN=GIGABYTE", no
+subjectKeyIdentifier and no 2.5.29.35 extension, and are signed by a
+different GIGABYTE key, which the 2.5.29.1 extension identifies:
 
-Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Suggested-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+  2.5.29.1: SEQUENCE {
+    [0] keyIdentifier  (16 bytes)
+    [1] certIssuer     Name: CN=GIGABYTE
+    [2] serialNumber
+  }
+
+The parser doesn't know 2.5.29.1, so x509_check_for_self_signed() sees
+a self-issued certificate with no AKID, takes it to be self-signed and
+verifies its signature against its own key.  That fails with -EINVAL,
+and the certificate is rejected.  The same certificate with a 2.5.29.35
+AKID naming the same key loads.
+
+Recognise 2.5.29.1 and, only when there is no 2.5.29.35 extension, use
+its keyIdentifier as auth_ids[1], as if it had come from 2.5.29.35.
+certIssuer in the old form is a Name rather than GeneralNames, so
+x509_akid_decoder can't parse the extension; take only the [0] field
+and ignore an extension that is malformed or lacks it, as before.
+
+This doesn't make signature checking any weaker.  A certificate
+whose 2.5.29.1 keyIdentifier names its own key is still verified as
+self-signed.  One that names another key is treated as not self-signed,
+as with 2.5.29.35, so keyrings that have a restriction only accept it
+if restrict_link_by_signature() finds that key in the trust keyring and
+verify_signature() succeeds.
+
+This patch was written with the help of an AI coding assistant (Claude
+Code with Claude Opus 5.5), which wrote the code and this description
+from the root-cause analysis and test plan I gave it, built and tested
+it under virtme-ng, and ran checkpatch and sparse.  I reviewed all of
+it.
+
+Signed-off-by: John Vrachnis <john.al.vra@gmail.com>
 ---
- mm/zswap.c | 23 +++++++++++++++++------
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ crypto/asymmetric_keys/x509_cert_parser.c | 67 +++++++++++++++++++++++++++++++
+ include/linux/oid_registry.h              |  1 +
+ 2 files changed, 68 insertions(+)
 
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 811e240d71c8e..75635319314a9 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 		return -ENOENT;
+diff --git a/crypto/asymmetric_keys/x509_cert_parser.c b/crypto/asymmetric_keys/x509_cert_parser.c
+index bfd10f019..aa497715b 100644
+--- a/crypto/asymmetric_keys/x509_cert_parser.c
++++ b/crypto/asymmetric_keys/x509_cert_parser.c
+@@ -36,6 +36,8 @@ struct x509_parse_context {
+ 	const void	*raw_akid;		/* Raw authorityKeyId in ASN.1 */
+ 	const void	*akid_raw_issuer;	/* Raw directoryName in authorityKeyId */
+ 	unsigned	akid_raw_issuer_size;
++	const u8	*raw_old_akid;		/* Raw obsolete authorityKeyId */
++	size_t		raw_old_akid_size;
+ };
  
- 	mpol = get_task_policy(current);
--	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
--					 NO_INTERLEAVE_INDEX);
+ /*
+@@ -55,6 +57,60 @@ void x509_free_certificate(struct x509_certificate *cert)
+ }
+ EXPORT_SYMBOL_GPL(x509_free_certificate);
+ 
++/*
++ * Take the keyIdentifier from the obsolete authorityKeyIdentifier extension
++ * (OID 2.5.29.1) of the X.509 v2 drafts, which some firmware vendors still
++ * use instead of the RFC 5280 one:
++ *
++ *	SEQUENCE {
++ *		keyIdentifier		[0] IMPLICIT OCTET STRING OPTIONAL,
++ *		certIssuer		[1] Name OPTIONAL,
++ *		certSerialNumber	[2] IMPLICIT INTEGER OPTIONAL
++ *	}
++ *
++ * certIssuer is a Name, not GeneralNames, so x509_akid_decoder can't parse
++ * it.  Only the keyIdentifier is used.  If the extension is malformed or has
++ * no keyIdentifier, ignore it, as we did before it was recognised.
++ */
++static int x509_note_old_akid(struct x509_parse_context *ctx)
++{
++	const u8 *v = ctx->raw_old_akid;
++	size_t vlen = ctx->raw_old_akid_size;
++	struct asymmetric_key_id *kid;
++	size_t hdr, len;
 +
-+	/*
-+	 * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
-+	 * swap if possible. Otherwise, an idle cgroup at its limit can be
-+	 * randomly OOM killed from writeback.
-+	 */
-+	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
-+					 BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
- 	put_swap_device(si);
- 
- 	/*
-@@ -1121,7 +1127,7 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
- 	 */
- 	tree = swap_zswap_tree(swpentry);
- 	if (entry != xa_load(tree, offset)) {
--		ret = -ENOMEM;
-+		ret = -ENOENT;
- 		goto err;
++	if (vlen < 2 || v[0] != (ASN1_CONS_BIT | ASN1_SEQ))
++		return 0;
++	if (v[1] < 0x80) {
++		hdr = 2;
++		len = v[1];
++	} else if (v[1] == 0x81 && vlen >= 3) {
++		hdr = 3;
++		len = v[2];
++	} else if (v[1] == 0x82 && vlen >= 4) {
++		hdr = 4;
++		len = (v[2] << 8) | v[3];
++	} else {
++		return 0;
++	}
++	if (len != vlen - hdr)
++		return 0;
++	v += hdr;
++	vlen -= hdr;
++
++	/* [0] IMPLICIT OCTET STRING, short form length */
++	if (vlen < 2 || v[0] != (ASN1_CONT << 6) ||
++	    v[1] == 0 || v[1] >= 0x80 || v[1] > vlen - 2)
++		return 0;
++
++	kid = asymmetric_key_generate_id(v + 2, v[1], "", 0);
++	if (IS_ERR(kid))
++		return PTR_ERR(kid);
++	pr_debug("obsolete authkeyid %*phN\n", kid->len, kid->data);
++	ctx->cert->sig->auth_ids[1] = kid;
++	return 0;
++}
++
+ /*
+  * Parse an X.509 certificate
+  */
+@@ -96,6 +152,10 @@ struct x509_certificate *x509_cert_parse(const void *data, size_t datalen)
+ 			pr_warn("Couldn't decode AuthKeyIdentifier\n");
+ 			return ERR_PTR(ret);
+ 		}
++	} else if (ctx->raw_old_akid) {
++		ret = x509_note_old_akid(ctx);
++		if (ret < 0)
++			return ERR_PTR(ret);
  	}
  
-@@ -1233,9 +1239,9 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
- 	 *
- 	 *    Temporary failures, where the same entry should be tried
- 	 *    again immediately, almost never happen for this shrinker.
--	 *    We don't do any trylocking; -ENOMEM comes closest,
--	 *    but that's extremely rare and doesn't happen spuriously
--	 *    either. Don't bother distinguishing this case.
-+	 *    We don't do any trylocking; -ENOMEM comes closest (e.g. when a
-+	 *    memcg is at its limit), in which case retrying immediately is
-+	 *    unlikely to help and the walk is stopped.
- 	 */
- 	list_move_tail(item, &l->list);
+ 	cert->pub->key = kmemdup(ctx->key, ctx->key_size, GFP_KERNEL);
+@@ -631,6 +691,13 @@ int x509_process_extension(void *context, size_t hdrlen,
+ 		return 0;
+ 	}
  
-@@ -1262,10 +1268,15 @@ static enum lru_status shrink_memcg_cb(struct list_head *item, struct list_lru_o
- 		 * Encountering a page already in swap cache is a sign that we are shrinking
- 		 * into the warmer region. We should terminate shrinking (if we're in the dynamic
- 		 * shrinker context).
-+		 *
-+		 * Also stop hammering if the allocation is failing (e.g. hit
-+		 * memcg limit).
- 		 */
- 		if (writeback_result == -EEXIST && ctl->encountered_page_in_swapcache) {
- 			ret = LRU_STOP;
- 			*ctl->encountered_page_in_swapcache = true;
-+		} else if (writeback_result == -ENOMEM) {
-+			ret = LRU_STOP;
- 		}
- 	} else {
- 		zswap_written_back_pages++;
++	if (ctx->last_oid == OID_authorityKeyIdentifierObsolete) {
++		/* Only used if there is no authorityKeyIdentifier */
++		ctx->raw_old_akid = v;
++		ctx->raw_old_akid_size = vlen;
++		return 0;
++	}
++
+ 	if (ctx->last_oid == OID_basicConstraints) {
+ 		/*
+ 		 * Get hold of the basicConstraints
+diff --git a/include/linux/oid_registry.h b/include/linux/oid_registry.h
+index ebce40285..83b03e51d 100644
+--- a/include/linux/oid_registry.h
++++ b/include/linux/oid_registry.h
+@@ -91,6 +91,7 @@ enum OID {
+ 	OID_generationalQualifier,	/* 2.5.4.44 */
+ 
+ 	/* Certificate extension IDs */
++	OID_authorityKeyIdentifierObsolete,	/* 2.5.29.1 */
+ 	OID_subjectKeyIdentifier,	/* 2.5.29.14 */
+ 	OID_keyUsage,			/* 2.5.29.15 */
+ 	OID_subjectAltName,		/* 2.5.29.17 */
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
+
 
