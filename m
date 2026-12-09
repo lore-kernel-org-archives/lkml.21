@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796840757;
-	b=pRAtoaJBfoMvuBI3maXv64ZEL29OD1tNGKwkXjLHHRo4ZgWH7+qkv5L9HC/xNXc14md6
-	 ZITq4TjFLyFBDwOqFm6T3cCUyBlP7VRNi/oX2Geqf57PbfhJZCOY6S2kNyE3GJIB3qe/g
-	 MWXeWor1u3FXD46rY8HyzDe1rTTLbEKZpZFlynTchuBMfDwG5I50QyOglChbCQ7RoVKp2
-	 vOzhySUYXATEnB6CIuGCOR9uiUGu7UyYehbBcJla+En9sZq87cHfx3WD3Ezi0iampIjrC
-	 7q/jBL+qosvhwTusnxdvK4u+PwwVkL5xDaHkWMBpPW+aOvSNwewwSx0kOAqtLpSqSOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796840757;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lfnrMl7/NaqQbymiDWvdCF0wDKtrfPlti5RlIjpq7mg=;
-	b=0zOys7fB3y0Dg/Mkffy19g+CYaszKdGKUO7AyJdE0OHlBsInemFqLagX0JqdTWGHqOGh
-	 DxqFG0AfW4oBWj4xoNaWQnt2yDItZUxt+LaLvnH5v0Mt+gTq6rFnk1UGtAfqOZ9ho+eei
-	 mml5Df6SU9ePVva4CtLaXrbb+NRTureJNNDXzaiebdGrIkQL1USpumlspnZCvfb1T0Pyq
-	 av3tXVzMoofm7bKCrHJyfI89fdV5AhoDTDUyIlctOAsPTRGm5wcKQbkbN/fx5UL5wrTm1
-	 wERrZukqEZKopPrFD4WccgREQEPeAAzq4jW+UKJDnme/HjtIz9P8LOPhfyau10afZsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/retfh0";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796840824;
+	b=YC9tQSIOAPXCoGDNhTeEBCiYLIE9oGCEJ3stm5VL/WJincWatipnzpa4629wKgAUPGVE
+	 gCrukyXpgDY4qKe69Iu90AM4rltuKRmO2lZ3Pcls40LpWwjFuBDCMbCg+lxqYhnm9t+6Q
+	 YA6fYg4bq2cEtAkikFbSZ+edarSNDzBnSaTbbnqm4RyjY51dRTVxeW7+I6pyeH7ad0tWC
+	 w0oSraOEbwYS1Cw7ISRBpDIxksC/cUF5ArbbP+wIBOSXlhEmOOBshjh5zyJZcMKgLYmcp
+	 9PMx9/4mDOyImQ//m+SzRMNzHbTu1IHOO3LDPoOI05/VWwTAWLHxzrwsu0Giz1kml3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796840824;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=43F+BWePpe5G4mJhIqHSuCgZLXO2bK4PR5P4sEO8M4M=;
+	b=HVrXok5+EET1yAuH2l5p1yfdtHGt1I6kltspQoC3dtEH7Ta1X3jpqUJA9S8UpRvEDHic
+	 CCajbo2Xjp22UNIgCwQLeaMBSL1skK1pi4OYFe54Jtyzq/iKIe1RAUgn1BkrJsZR8MIVY
+	 KklUquhlY/tB/4eOrqC0y+cw2Zx4Wch0l7P/SRwyj7ONj9zs8Cgi9WgJe8jUMaH+WfuuG
+	 9doE/affT0qmXTESFR98a4ge2xh72rHiEgVhG3G+AaBDnoRq6+dkOy/5uqxkuatNLTtsh
+	 ojRTqK8SW/vWRzwee0hOP5qVtIbfjmoipw8KCvnuZ64w1ZHr20ufdjXDKl3aTsRTfSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Cmuhee/S";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71DF4606A31A;
-	Wed,  9 Dec 2026 18:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8F3606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8F3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/retfh0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCBA41F0092B;
-	Wed,  9 Dec 2026 18:25:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796840757;
-	bh=lfnrMl7/NaqQbymiDWvdCF0wDKtrfPlti5RlIjpq7mg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U/retfh0cwsIUtAqrrpu8HmiIJXuNev4rcNy3YHsgIUVtiFtCdXX15njJytn6h8yo
-	 haRifziz+SplkTJsSDQtwzIrRUbhZ67MNOwtLBbioq/czRU2nweoSGxAcMx8mpANSn
-	 mI1NBckVxckktgFpfUcrDCy0+fZjRzUNdMAOgJcn4d/vi216QApdi4AW7YYZTuzasS
-	 oicwmDMIkg5jHnhBYlltKtiky0ydFVdjUTWGphDlLwvepJd57YK/KLhb6v3kxOl/QO
-	 o4IwoFtZejL9z+XzkvfCw09mEv2g+25llyW/f5VOqTBWS+SryKX6jxWb1uqucdOoSQ
-	 eoCXh0C0FLVUw==
-Date: Wed, 9 Dec 2026 18:25:51 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	Iker Pedrosa <ikerpedrosam@gmail.com>,
-	Anand Moon <linux.amoon@gmail.com>
-Subject: Re: [PATCH v6 1/5] dt-bindings: timer: Add SpacemiT K1 timer
-Message-ID: <20261209-vocally-arson-7227313d4f1e@spud>
-References: <20261209-spacemit-soc-timer-v6-0-88c540359468@linux.spacemit.com>
- <20261209-spacemit-soc-timer-v6-1-88c540359468@linux.spacemit.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cmuhee/S
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67be9601f31so1062026d50.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:27:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796840823; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fPPO49vuk2YxZakWRUJllSJDV8IzyApq/pmYv2POvABCE70s9a2raQD+qo6UBvsvGN
+         Y460nhqbsnc7nRDAc95nvulwWKeSMdMOnJ4U2/x3Cl9P5IhlH+vRe3AwzfCLeMej2mNp
+         ccRAHSHXTHcuD51e2vkQj4kpQIBqk3lV23+k72sCm6keIpuz6fSuooUAfsWf+ZBIfupY
+         Uvsa5CQyq/IIHYhDknaFjuJrcQZ4ceDVe93G9+7UeTy6fLVTchh+Yyo5uH+kEsTTX2Y1
+         qZnIkUJFDnzKmLnUH7jJXAMBCyOg9KfnamnqUTt5VrZwqGtTMAYjD7oLt8d445iCwM8k
+         Dm/w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=43F+BWePpe5G4mJhIqHSuCgZLXO2bK4PR5P4sEO8M4M=;
+        fh=rupSM8+EzGsw1IDAC5K/dVpy9QdLLF658cCA+F/Zrwg=;
+        b=pqwL4bPxuUTOmYeoPS/3WPUunuH6HIjpuo17J+R7MY3F5N5MMMso+r7mRIDTYDkhu6
+         VUCBwsK+1WrMXYXmDqa131fJklNp+5Kopf+1WK63TpFzuDsv9p0kBAvTUZGgpRolA/No
+         HlrumC42zerBw1PRSBo05WKr5RChF9E7K8hseHYItScYz502poLRpB/vJOtbypYtZiu/
+         D68gVN3CBb9UbKy/0evqsTIxGPK4trxnv5jr74sTIx7urRg+m24kBFHnmdKWVzXgN9pd
+         c2OvyjIcBAM7/6D+Un7x5DsbQxIInWCKmVqGMU8M1nwwyTlkCN0Ns81z70a/nWpAl8Gm
+         76yw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796840823; x=1797445623; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=43F+BWePpe5G4mJhIqHSuCgZLXO2bK4PR5P4sEO8M4M=;
+        b=Cmuhee/SRZmpabagF402QM8BNB1dJe5KQ36SUbY/Oh35K7YdqyUhxbzgcqmbRwdTQJ
+         PMjDANOHqc5yZjYR/M/jJezEIqsu56jdNOddVvT7z9Em24/jHvSftS7Ib8yglEafFX5X
+         VLh9qTFxpQi2nwH6vohh+zvE12c5vHbMfB+bKMNWR2h5Vm1hb4yzXIHale1ls4HrNz8X
+         B4iHhchsPL95nfDle6BVAATC8ZNx0n+bKstbIG8kqL+kzoPVn0LN/SDEukrX7osAimSw
+         uPFVinX2f9JKEX0ba5hT85djWhtNlsExAKUXfxCUG+PMvUpd0iRhvL6b9w52EeI4sIsv
+         bgqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796840823; x=1797445623;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=43F+BWePpe5G4mJhIqHSuCgZLXO2bK4PR5P4sEO8M4M=;
+        b=EV3euVoERJaEJI1IBdCyxz/qiwJHBO5MYNAbsnsICDS74dk/Q+GzWV+DTO7OQIywgA
+         UWg0u2t1UyjToqI9njqs45LX/7mLx7xm8mu3h17cB5WONbT68xGXBadpfVplXUWSxjmp
+         G6yMabJX+P0DKoKr0yls3qxKf5v2JSGJQ9f6OmBzuM/0zCebzpgXEF5KaXzygtdCiOGM
+         EZ5Z02c9FrbSL+SomJLvYCQCaqK9oxvbyoFpXV+xaYI610uyEagXODJEWMB1NbG9mpGE
+         ZbBONKfJJj8wzuQH7XA2lzilqCk/1B7iN37OIuV2tKz8AeYOsxbYVXPGruR344zEv8TH
+         HQmQ==
+X-Forwarded-Encrypted: i=1; AL+hErFY2e9oTIAbvA6bhusxJNJ1Sn6slaq3to8fCZ0QE6V9du97YgT2CmHtMbZ0pV7WLNnVO+9e9pWOPPgRhN8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8aIUwovrkdTBQ+el8Mh4HiXcT3n6kE9zVvU7/KuRDLeYu/ndKX
+	UiBpnb7ZnN2Wuok0TpBvSZMRoqiRlzoqXGiRfDuzkizfxYuAarmsr7ft7naH7+3foIzZ5T0zmpD
+	yGjmUwTY9WHoBi+JVN57h11NAdCpNxpY=
+X-Gm-Gg: AZFdTZecRzXBeZ1BZQVt95TIKAi8PLiyRV3UAiyAdjkyjMIxYrIn/p7H1ui8nF1tOgX
+	BWx0DiGhLeyYshgXXhF8C4ZlEOCZfS7wszYdHZTqr5Acst1k9fgE8mMrnc5DJaCJSamuWan1cOI
+	082r/4p6PMha/VofWkQBwluiCf/8YzQLDduvCEDzXI+fky6TupdVYFn2G20M7wcUP/Vgc1o/R5N
+	YfA/mtVYDWte6OWF0k2SXj0bvTB9M5YPibM2fKVa36xsbuoAbq1EPT6RlbMevMZiOFty5iTjYLW
+	WZcay83xw55Ykgho7j2gO6Wy2R/h7yIl2vc8WBMfICAPUUD42dmS/XWez3BngI80wiyyBqbO11f
+	iMaJApXtcix7oeSgotyaHkDxY+RaIfsZoJygg2QhxkdTIyXCXF7vwWaCzMT6gZVF82Y2rKmf4sq
+	mhG4Imr2eRzzY=
+X-Received: by 2002:a05:690e:1c1a:b0:67d:e7da:4e3 with SMTP id
+ 956f58d0204a3-6802da58a76mr1395216d50.25.1796840823235; Wed, 09 Dec 2026
+ 10:27:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,46 +105,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="lp1xlPk6FFbavRNY"
-Content-Disposition: inline
-In-Reply-To: <20261209-spacemit-soc-timer-v6-1-88c540359468@linux.spacemit.com>
-
---lp1xlPk6FFbavRNY
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
+ <20261209-slub-calculate-sizes-dead-return-v2-4-cb6b2be5e5db@gmail.com> <58fc373a-a6e2-47ac-ad10-3249d86593df@gmail.com>
+In-Reply-To: <58fc373a-a6e2-47ac-ad10-3249d86593df@gmail.com>
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Date: Thu, 10 Dec 2026 03:26:52 +0900
+X-Gm-Features: Aa3M54pPrsfjmGInF5VXv9TKq2GGKUQ2MHHDMKII9pK3O9B9oxyecDLtUOoBMf4
+Message-ID: <CABFDxMHdQYUq_pmC8QBSiGaRRoxTcW-By80mU7q-SpnQjzWAwQ@mail.gmail.com>
+Subject: Re: [PATCH RESEND v2 4/4] lib/tests/slub_kunit: add a test case for kvrealloc()
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>, linux-kernel@vger.kernel.org, 
+	linux-mm@kvack.org, Michal Hocko <mhocko@suse.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 06:12:45AM +0000, Troy Mitchell wrote:
-> The SpacemiT timer block provides three 32-bit counters with identical
-> registers, each with three match comparators and an interrupt output.
-> Describe its register range, counter selection, interrupt, functional
-> and bus clocks, and reset.
->=20
-> Each counter has its own interrupt output, and the three match
-> comparators of a counter share it. Let a node select the counter it uses
-> with spacemit,counter, so the node has exactly one interrupt. K1 and K3
-> use counter 0.
->=20
-> K3 uses the same register interface, so describe its timer with a
-> SoC-specific compatible followed by the K1 fallback.
->=20
-> Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
-> Reviewed-by: Anand Moon <linux.amoon@gmail.com>
-> Signed-off-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+2026=EB=85=84 12=EC=9B=94 9=EC=9D=BC (=EC=88=98) =EC=98=A4=ED=9B=84 5:58, J=
+ose A. Perez de Azpillaga <azpijr@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=
+=84=B1:
+>
+> On 12/8/26 5:58 PM, Sang-Heon Jeon wrote:
+> > Add a test case that kvrealloc() zeroes the bytes beyond the requested
+> > size when it falls back to kvmalloc() with __GFP_ZERO.
+> >
+> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+>
+> nit bellow but either way:
+>
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+>
+> [snip]
+>
+> > +     p =3D kvrealloc(p, KMALLOC_MAX_SIZE + 1, GFP_KERNEL | __GFP_ZERO)=
+;
+> > +     for (i =3D 48; i < 64; i++)
+> > +             KUNIT_EXPECT_EQ(test, p[i], 0);
+>
+> nit: maybe a KUNIT_ASSERT_NOT_NULL() before the loop?
 
-Sashiko comments seem to have merit?
-pw-bot: changes-requested
+No problem. That should silence sashiko as well.
 
---lp1xlPk6FFbavRNY
-Content-Type: application/pgp-signature; name=signature.asc
+Thanks for reviewing.
 
------BEGIN PGP SIGNATURE-----
+> --
+> cheers,
+> jose a. p-a
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmdLwAKCRB4tDGHoIJi
-0uJPAQC0GEZL6NrOUewfny1NJgAmOO2oJABVYnJi0PdMsft4fwEAhd0R3Zc4ZHjk
-LtNWrGMiYQYCvFNHdWqf2tuhz9rzgAg=
-=YuW2
------END PGP SIGNATURE-----
-
---lp1xlPk6FFbavRNY--
+Best regards,
+Sang-Heon Jeon.
