@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821576;
-	b=2jkG/5HFo33U4g7vtgKaqkvyIiao1TkXsGTcmWP0fMsre2aQRLHSLeQQtOdDlaGpnY3e
-	 A1aq2s6+PsZ6kVYkufo7GZKQsxktt9AitK5MTUI0x02qpedTXB1kY74O4mV8brWByJMoT
-	 4wFYUDYhN2zYH7Kjq1k0bhHiPojocl5bejLznXRsHTICaLfdZerKrVyqLq0oMvMFZrblH
-	 WTlj6/NhTVGjubzA4GZUkq8krEjqgWc2ybe2o/vgGLxItbT3FDQZRMlI/Pc2xAo++2X8q
-	 /UMI2iPCq7BQFI/OIESv1Dx9WSIryxcvk/t/eO8/MEEpk9PK+0Ct1snFZeo/OjoGtpg==
+	t=1796821577;
+	b=Uq0FxVzG2MDb9YrJ+jXqpWDUvrEDFTGkGf4VSgr4eXdmGQtqZjtCXXssTsAFP+EvzLq/
+	 s1BAS72OWhBH6qq2JQiqPuN72pVFjub0WumENzLiYCdpTCCOStDcy1WQ8R5H0mMRXT9p8
+	 ZfD8UqeZqmWrv6P6v8zvk17EbrKqac0Tk6AfDM4QlMigSqvmfznPH/xFpt7CZVLxNr1qt
+	 v10Xaze4VPNLYkUU2G/PUQ4f1E/5xlZWDwBimw9YT2e3F3OqmD4NS0+bfoVHtoDRzHcIg
+	 7aVvubcCJOBRwi44vgjNrVGUi9RmiubVuUA9D9OpTedUzq+WaxQKPqXDOKHsTbvR46g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821577;
 	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=Qt+nQ6N5bw3ZzmtRdQWj2x7m44wl0vLhJz9Nos02Ij8=;
-	b=Gh9qcCFCVGKHVtsu0tati0WuCrkqQS8tY9CLVtbdIhJIFVwDitGy6S3KibK8SW5jZnuB
-	 h0J1OeEUpIGwHZtkzHR02zOI36/vtuefoM7e015M/7ZPo6zla7WnpkjdjHBho08qn3zDN
-	 dvftSy5fHwkDkfNGDlMgTnwL/6Iiv5K9TxQxEc2rZ+sus0sVh+fAekcXhJjxBEPBpZE0e
-	 vHvWNj2cV8IO8NOO8fZkpJf4G1nFks3Mrq6gA6BJ18zPr7id0mq4Yf2jlDirD3GKhC3d/
-	 LhP0QAz/B7P8AL8f1bcwEiWIxwqpaaBCLFB/BhvoyD+GW+GZPUfPyxS60yQy29HyBMw==
+	bh=DYEUZEZCdp/7MLXnSQm4HL6KjwvWp5V191WB4yIo6ag=;
+	b=yMhaq4lyf6+26vC/v4sbK6l+FlarcfhT4TkGROoVj2MYGgk9k4uY+9bqsNGVK8Nx6YCp
+	 fXZdcjxc37byPwV65763WC6OOyknzN2P4+MGC5U8FZ2X3RDDNGbzjyz93O8O1hF5q0W74
+	 6ek0bKzMZh9JXLc/vCZeuQxcybEfTExQHKrcHbhJMGF+GIXzupVDjJey0EioOiMj5O1A5
+	 +KpWikcltIoqgIubN8NFwbDZ7TM0EPPp7IqrXfaNRleekwXhRy+80atDUGP1WysdIjlmJ
+	 DOuJuKi234qzrQmjnlNKKZ2CuykgTmPgKlFR5BZhXuUi+znpRCXrvWiCOnLf/3BpMOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8B687606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 442F6606A33B
 	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:06:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B687606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 442F6606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxTtNAUhlrwBMnAA--.3398S3;
+	by gateway (Coremail) with SMTP id _____8Bxb9NAUhlrwxMnAA--.3012S3;
 	Wed, 09 Dec 2026 21:06:08 +0800 (CST)
 Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxBc09UhlrhjU7AA--.21947S5;
-	Wed, 09 Dec 2026 21:06:07 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJDxBc09UhlrhjU7AA--.21947S6;
+	Wed, 09 Dec 2026 21:06:08 +0800 (CST)
 From: Tiezhu Yang <yangtiezhu@loongson.cn>
 To: Huacai Chen <chenhuacai@kernel.org>
 Cc: loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH RFC 3/7] objtool/LoongArch: Fix build error under CONFIG_CFI
-Date: Wed,  9 Dec 2026 21:06:01 +0800
-Message-ID: <20261209130605.22237-4-yangtiezhu@loongson.cn>
+Subject: [PATCH RFC 4/7] LoongArch: Add types to indirectly called assembly functions
+Date: Wed,  9 Dec 2026 21:06:02 +0800
+Message-ID: <20261209130605.22237-5-yangtiezhu@loongson.cn>
 X-Mailer: git-send-email 2.42.0
 In-Reply-To: <20261209130605.22237-1-yangtiezhu@loongson.cn>
 References: <20261209130605.22237-1-yangtiezhu@loongson.cn>
@@ -54,59 +54,97 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxBc09UhlrhjU7AA--.21947S5
+X-CM-TRANSID:qMiowJDxBc09UhlrhjU7AA--.21947S6
 X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7urW7tr1xAw4UZw1kCFyUJwc_yoW8XFy7pF
-	1DC34kWr4UWrnrGw1kA3yrW34fJFZ7Wr40gFy8X3s2yrZ0qrn5tFsayFnIkFyDZw4Yk34I
-	qFsYqay7ur1jywcCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoW7tr4xXw48Cr15Zr48CrWDKFX_yoW5JFy5pr
+	9xAFn3GrWkGFn3KFykKayUur47J3Z7WrW2v3ZrCryrCFZrWr1qqr10qrnrXFyxWa1kArWI
+	9FyrCw1vyFWqqwcCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	0xBIdaVrnRJUUUk2b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
 	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
 	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
 	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
 	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
 	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
-	kF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07josjUUUUUU=
+	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcHUqUUUUU
 
-When CONFIG_CFI is enabled, Clang emits a 4-byte 32-bit type hash
-immediately before each function entry point. Currently, objtool
-attempts to decode these 4-byte preambles as instructions, which
-can accidentally match branch opcodes and trigger errors such as:
-
-  init/main.o: error: objtool: .text+0x0: can't find jump dest instruction at .text+0xffffffffffffe2c8
-
-In arch_decode_instruction(), first check if the current offset
-is outside any function symbol while the next instruction offset
-is the start of a function. If so, treat the 4-byte kCFI type
-preamble as a NOP so it is skipped during instruction decoding.
+Select ARCH_USE_SYM_ANNOTATIONS, define SYM_TYPED_FUNC_START in
+<asm/linkage.h> with the required .cfi_startproc directive, and
+annotate indirectly called assembly functions (ftrace_stub and
+ftrace_stub_graph) with SYM_TYPED_FUNC_START to emit type info
+needed for Kernel Control Flow Integrity (kCFI).
 
 Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- tools/objtool/arch/loongarch/decode.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ arch/loongarch/Kconfig               | 1 +
+ arch/loongarch/include/asm/linkage.h | 4 ++++
+ arch/loongarch/kernel/mcount_dyn.S   | 7 ++++++-
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/loongarch/decode.c
-index 6cd288150f49..dc65c23bdb54 100644
---- a/tools/objtool/arch/loongarch/decode.c
-+++ b/tools/objtool/arch/loongarch/decode.c
-@@ -328,6 +328,12 @@ int arch_decode_instruction(struct objtool_file *file, const struct section *sec
- 	insn->type = INSN_OTHER;
- 	insn->immediate = 0;
+diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+index f2b3c44b9f28..ed25f74fd136 100644
+--- a/arch/loongarch/Kconfig
++++ b/arch/loongarch/Kconfig
+@@ -79,6 +79,7 @@ config LOONGARCH
+ 	select ARCH_USE_MEMTEST
+ 	select ARCH_USE_QUEUED_RWLOCKS
+ 	select ARCH_USE_QUEUED_SPINLOCKS
++	select ARCH_USE_SYM_ANNOTATIONS
+ 	select ARCH_WANT_DEFAULT_BPF_JIT if HAVE_EBPF_JIT
+ 	select ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT
+ 	select ARCH_WANT_LD_ORPHAN_WARN
+diff --git a/arch/loongarch/include/asm/linkage.h b/arch/loongarch/include/asm/linkage.h
+index ae937d1708b2..97e94fbd2c77 100644
+--- a/arch/loongarch/include/asm/linkage.h
++++ b/arch/loongarch/include/asm/linkage.h
+@@ -29,6 +29,10 @@
+ 	SYM_START(name, SYM_L_WEAK, SYM_A_NONE)		\
+ 	.cfi_startproc;
  
-+	if (!find_func_containing((struct section *)sec, offset) &&
-+	    find_func_by_offset((struct section *)sec, offset + LOONGARCH_INSN_SIZE)) {
-+		insn->type = INSN_NOP;
-+		return 0;
-+	}
++#define SYM_TYPED_FUNC_START(name)			\
++	SYM_TYPED_START(name, SYM_L_GLOBAL, SYM_A_ALIGN)\
++	.cfi_startproc;
 +
- 	inst = *(union loongarch_instruction *)(sec->data->d_buf + offset);
+ #define SYM_FUNC_END(name)				\
+ 	.cfi_endproc;					\
+ 	SYM_END(name, SYM_T_FUNC)
+diff --git a/arch/loongarch/kernel/mcount_dyn.S b/arch/loongarch/kernel/mcount_dyn.S
+index 5729c20e5b8b..d3ac86709d10 100644
+--- a/arch/loongarch/kernel/mcount_dyn.S
++++ b/arch/loongarch/kernel/mcount_dyn.S
+@@ -3,6 +3,7 @@
+  * Copyright (C) 2022 Loongson Technology Corporation Limited
+  */
  
- 	if (decode_insn_reg0i26_fomat(inst, insn))
++#include <linux/cfi_types.h>
+ #include <asm/ftrace.h>
+ #include <asm/regdef.h>
+ #include <asm/stackframe.h>
+@@ -68,7 +69,7 @@
+ 	PTR_S		t8, sp, PT_R3
+ 	.endm
+ 
+-SYM_FUNC_START(ftrace_stub)
++SYM_TYPED_FUNC_START(ftrace_stub)
+ 	jr		ra
+ SYM_FUNC_END(ftrace_stub)
+ 
+@@ -132,6 +133,10 @@ SYM_CODE_END(ftrace_regs_caller)
+ #endif
+ 
+ #ifdef CONFIG_FUNCTION_GRAPH_TRACER
++SYM_TYPED_FUNC_START(ftrace_stub_graph)
++	jr		ra
++SYM_FUNC_END(ftrace_stub_graph)
++
+ SYM_CODE_START(ftrace_graph_caller)
+ 	UNWIND_HINT_UNDEFINED
+ 	PTR_L		a0, sp, PT_ERA
 -- 
 2.42.0
 
