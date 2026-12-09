@@ -1,121 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796846367;
-	b=U0V4yc2dP9I2RY7S7OGIU1/K1UFXkS4mUbJURmSMrIkVHEyXyz4q4C1gSauOWkjdX1c+
-	 +0tDvDF4RsSG4sSadjmVT0HWq4YxfBzIiDK6hB2HwPO9asPTbjU9GQU5Wn+cNVaIsbwU8
-	 KK+mbAM3sa7MwHXdr2JdBN2s/H8iOTyZUNwJFLrM3GjjTWz7gOJfyLgx3Dua4sXp1vA5s
-	 AxW2UbT7BFmlf7+MoSJSaN6OTFgLXHScUHjk0WobzP9/zId458Z3oHgr+CgKuJHVzR+8V
-	 6N1Vlb352uts+K7i8wBCanIfKVHgi+4t0ybtkGmKQ/8R2qSi9mA8T1Bv3MCvdVIloyg==
+	t=1796846526;
+	b=i66VwFDjJNRTfaPc6aQZf9Aze3YHoFCq2ggEmuW1Ycbpc8oApe9ts9Ulat+ptVodHaEM
+	 ksfgSbSsyZF7+EnS2XOzcCfPMmBTvXtkiWfM+POg4gn3FYDPgZtnG2n8tipyTkbWTB+Tf
+	 gyPAuVJa2XPSNzCo5cv1fBC93N1rjvHRI1TI8v3yjfvcwv+wqlAA9I8Ohnsqrd85AhKfN
+	 UHLCfRzj6IMV1aQV45HbEbwRz/u6cJg4M7Mg/CWVTdIE6/cJP/VWFTwfBM0z59BPVTwi0
+	 CLl+15HQoduleeF4HhErbC/rTDE1RqcYOhyEFmXGr6+d8e32djvpf4FIFk5e5hiZgAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846367;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846526;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LuIIS1nicCR408tXX2JtKsEtHv4DEKXJjV3/w+j1Bro=;
-	b=TohcaaMAARN2RbgeKMXZAdX8Axu1ytOr6WOEvivVWhLxQjSkiRafggaCCyBnlBWdAyHG
-	 GO1h7hzq8U1Tq73JUerr+3uoZCfNTQPL1U3NxQaLo2zn6tLdspo9rcQ0HtHdD60NP1GhJ
-	 aio7zcTaAsq2QMoY9LAfOPZyocvxv7r8M5foYHQhWLS3aqp3rfm2LEMCMDkvd7187NMQS
-	 8k7pG+LwUtFUpZgxeVfkiIL9+xGSLoiLYIPt3ZcjsrSUz6GfxYgdHMO5YfQST9GJ+vTtC
-	 GukDlvS8doapPyEErdkxGVkboLcaIgOXz+zPaDCkGzG+Lei5QYp/WMdBnGjw3y5O+jw==
+	bh=W040OtWPDbEgzZCJvD1i+kfWjohGx4oBObs0/x7O8Cg=;
+	b=iHi0/YctHgFROSRl0xaWYHJ7P8sr0DvDB2H/xwvF2kR5dmn63ZWeZ+G3qSYcDH9eXD1O
+	 O8WKfqlQpnxR6du3X0aVN4IaM7+8Bjrwbb85H8FLJ8r2SoqPU7zZoeg7ZKnubW+N4XX9/
+	 3fkjISxcASTk+GQyWZJfebx03dXEWT7VH116f8N7nVwIg0XfAdHxeELJHum1MuG1cqx6v
+	 acfEdLG6j4ba8hJXu/Ye9KenfFk9NOTPIQT3IwoQtXq4dtmu6u8hSqeB92UpCbLwzFUZj
+	 FspvuTuF3toE/JGJLaurpZwNovvaICpNol5UjAV55y+Gv62eBTSm49l7Ql+j5UAdMZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MziqiGGP;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YyTGiONw;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTzHM6tk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCA6606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:59:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFCA6606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78B2606A31A;
+	Wed,  9 Dec 2026 20:02:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MziqiGGP;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=YyTGiONw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796846366;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LuIIS1nicCR408tXX2JtKsEtHv4DEKXJjV3/w+j1Bro=;
-	b=MziqiGGP9gWOVZcFlChCiy4yq8sYutG1h3Lw+Yh6n5LX6CZBwVK/0aboIyxKarqbMwmYjU
-	KmwlCloy6WBRx/cBDtr1nZBzXCQXFR2SrAONFysRVhBxyo3zN8ZdrvFkufevLio5u2dpuW
-	UACWVOhJPq298KFNU4kSCoO+o0qUXbA=
-Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com
- [209.85.218.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-52-s68kTDAVMUe6dOh2qDuoKA-1; Wed, 9 Dec 2026 19:59:23 +0000
-X-MC-Unique: s68kTDAVMUe6dOh2qDuoKA-1
-X-Mimecast-MFC-AGG-ID: s68kTDAVMUe6dOh2qDuoKA_1796846363
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c514c051a65so136679966b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:59:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796846362; x=1797451162; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LuIIS1nicCR408tXX2JtKsEtHv4DEKXJjV3/w+j1Bro=;
-        b=YyTGiONwNj8ZqOawbx6bu/UGXb1hTae1SzsQMnSmPt1ctw0fopXtPWcR7et8wqn6m8
-         gc5L55yuRVNZmLXNvQLwDQyfFE7rMjtqOHdJlRTJR1FOaNMj+WvXZWb9PE9HtouK2RkS
-         6V9iQUMspnXSD7h7iSpbquzeNRtzWcG4VovW5s6ZNp4bjOfYbt73NBXMqH82xQKSbYrp
-         wgM51feGBHR5clcPdgRlU3Xu/k6HXzcDhy2IzsQXX1BPlx2c04GDLSeeackaOKvFgPPj
-         KaUcFUTEeUh59pBOihzNDz19M92dL8/Bf5XLWuYtjRsgcEKpYJDPg19y7vaUO987XUcN
-         PuWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846362; x=1797451162;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LuIIS1nicCR408tXX2JtKsEtHv4DEKXJjV3/w+j1Bro=;
-        b=ZS1wm2drl+EMYTp7DatP5a5SI/c+sfZbiIZUbWFlHcQjjLtfJSD7DXXUVQg12/ofuM
-         Xq6NvzLmbpvONS9epZLjpsWBSpte0ymFvdPt7vGXyKMKYXPvTzur5lm9om1QYqiwa2yh
-         Ugxu4hU0twzwItHweuetNlnUPQU+1VrwELQZuuAyomsp8mtw7g6hdKXaG9LPvAOc8WsV
-         CUVCGwzs7x2eZLmOeJXdMJR/7jsbGl0h0Du8poGpCe1uioifA7ATM9rOZNBj1V0tYGYJ
-         X6U/5KC23k/ycXjZzxJA9ilLMW7lMt1cgLQ1pO+EljXy4V2VhW3lTl5Cgj/128o2UgDP
-         p7FQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+e5Mo+95SR8tLIO/K6tNZpPVx2B7dmGE+NU2kpX0LvAtbjZ0OCN9teuFzIKr96XONNGMdMlfC1wxUZuU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeW/mFNXBGzZdGAJColh83G6uNXLzw9ePeKUo5Cbyq7X/4msc+
-	ZPZZwjOr9XHVhjMdGytdJ9SfYvmUHbteINzrvT1tNBhs+EZqg3I/oqf6Ft+J95uUhtEmTK6afKI
-	zV6Zm8J1GhcdwxB+lpOvZ0ojhmI5yYCKmPrnOjN9DOe4366KhFe5Tk4hUbA0GrMu2jg==
-X-Gm-Gg: AZFdTZdE9iXPXAdcxtKwNJuwIfVKmAm8W+ZFGYtRDnQq0YaAvatuXrvuT8lnoCUkhq4
-	gAiGsS68Bsf/PPVp01VOqRTrVECM+BsXPqGW+0a2BOo/yj9fZQnOaF0fetTZGM1jrWCt3GXKJTj
-	NJE6gTPwxwgfEOq1wHvdtkK+ODEJdLyC7wP06A0sXALLkZw+OFANd6oGu4hH7ZTtzKHZAI2R0ZD
-	9mvJJYDvlo8BtStrm61+ywtRzMaPjlN1L3FnZBi+o0WFvSU3cnt4g6/uFjUU7s6VR2xMn0VNGxR
-	L9UAubXVQazd8zsOFoqRgDwkKWVgJXvnYdkRkiayIyMtxbKWKtOqA0khStNiaQWlXAYpzIDQt8d
-	2Nj+r1NQj8rAj73xijjjShRh0JJM6amKO7k9l+lJ+Dq/RINvtXNBkuJMK5cOk7SkdH5ZJvIiYAw
-	e413aZ0OIYqTdVGZ/EevKdHmcevPOJdN+m9D59wMjT6mDcqw9hUsblt3EhIC7038XkpI0Lh8m8Q
-	z+AIyN4sIQCG+aaQWwmQGwmMEJMn9PR+cNmtjG4wJ58P7Z7nL/l
-X-Received: by 2002:a17:906:d288:b0:c40:9839:c892 with SMTP id a640c23a62f3a-c55960b65a8mr217915866b.19.1796846362593;
-        Wed, 09 Dec 2026 11:59:22 -0800 (PST)
-X-Received: by 2002:a17:906:d288:b0:c40:9839:c892 with SMTP id a640c23a62f3a-c55960b65a8mr217915366b.19.1796846362291;
-        Wed, 09 Dec 2026 11:59:22 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55a8af8383sm19618366b.3.2026.12.09.11.59.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:59:21 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	"Yan, Zheng" <zyan@redhat.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ceph: do not copy unset bytes into snapshot file handles
-Date: Wed,  9 Dec 2026 19:59:20 +0000
-Message-Id: <20261209195920.2815958-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261206-kbug-l033-v1-1-017eb6b6fdd5@gmail.com>
-References: <20261206-kbug-l033-v1-1-017eb6b6fdd5@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTzHM6tk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999131F0092B;
+	Wed,  9 Dec 2026 20:02:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796846525;
+	bh=W040OtWPDbEgzZCJvD1i+kfWjohGx4oBObs0/x7O8Cg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=YTzHM6tkr/QQdZakH4YAgHfZlEEzfnvZx8xis+/MvL/3hZPR5AvxxZoZ7Ft/MMB6z
+	 xRVaJ0ybcHCTlzKyNEY0i3W32JTYE/i5pyY/9N1Shp0BjM3JBkA5J6oSnUobN1bdyE
+	 AM677ZlURoUpj8fp753r5tQFnd6HCyTiGUUj879TBb52n80UMA8/9ybTRUf+an2cqr
+	 lC387tiQACvsb2ABGlCLgcbSFLA/j9vYFIyMk05dSRdRIoMyiEp2j9PLqXsEMFwKjG
+	 Tuvp2fPNwTYz3Yh/JqldwXJy5iOiL5mXRvW2Z1KrsRXDs7Dgc7+53PV7m5nXeFxYtV
+	 hpWJTF4CGy77g==
+Date: Wed, 09 Dec 2026 10:02:04 -1000
+Message-ID: <5e97c1884d63d5a7336cb1c2c3ef4a46@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Changwoo Min <changwoo@igalia.com>
+Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev, Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/7] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+In-Reply-To: <20261209154450.1281432-1-changwoo@igalia.com>
+References: <20261209154450.1281432-1-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,25 +57,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-Hi Anh,
+Hello, Changwoo.
 
-Setting parent_ino to zero fixes the leak, but fixing one field in one
-branch is too narrow. The snapshot handle should start out fully
-initialized, regardless of who supplied the buffer.
+The following is a Claude-generated review. It's fully AI-generated and I
+haven't vetted the points.
 
-NFSv4 is an example of how changing one field can affect a caller. As
-you noted, nfsd can reuse the parent's handle buffer for a .snap lookup.
-Changing parent_ino from the parent's inode number to zero can make a
-Linux client see a different handle for the same directory after a
-server upgrade and detach a bind mount there on revalidation.
+- 4/7: The staging branch of scx_bpf_task_set_priv() tests
+  current->scx.kf_init_task == p && in_task() but not which scheduler is
+  calling. ops.init_task() can be preempted, and the ops of the scheduler
+  @p is still on then run in the same task context. With a task which
+  moves itself into a sub-scheduler's cgroup:
 
-Please zero-initialize the whole struct ceph_nfs_snapfh after the length
-check in ceph_encode_snapfh(), then populate the fields that apply.
-That still encodes zero in the no-parent case, so please account for
-the NFSv4 upgrade behavior in v2.
+  1. scx_cgroup_task_migrating() calls the sub-scheduler's
+     ops.init_task() with current == @p, which stages a value.
+  2. @p is preempted inside ops.init_task(), and the root's
+     ops.stopping() calls scx_bpf_task_set_priv() on @p.
+  3. The value goes to p->scx.bpf_priv_oob, and the kfunc returns true
+     without changing p->scx.bpf_priv.
+  4. scx_rehome_task() installs the root's value, and the
+     sub-scheduler's ops.enable() sees it instead of the one its
+     ops.init_task() staged.
 
-Thanks,
-Alex
+  This was reproduced with a root scheduler which sets the value from
+  ops.stopping(), a sub-scheduler whose ops.init_task() spins for 300ms
+  and another SCHED_EXT task on the same CPU. It stops triggering with
+  !scx_locked_rq() added to the test. Remembering which scheduler's
+  ops.init_task() is running and comparing against it could be another
+  way.
+
+  When another task does the move, the root's ops.running() for @p may
+  be able to do the same with current being the mover. This one is from
+  reading the code.
+
+- 6/7: task_bpf_priv fails if the runner itself is on SCHED_EXT, as
+  ops.enable() then replaces the staged value before step 0 reads it:
+
+    $ python3 -c 'import os; os.sched_setscheduler(0, 7, os.sched_param(0)); os.execv("./runner", ["./runner", "-t", "task_bpf_priv"])'
+    ERR: task_bpf_priv.c:49
+    Expected skel->bss->probe_priv == INIT_MAGIC (6664667330766546848 == 6664511711216474647)
+    not ok 1 task_bpf_priv #
+
+- 7/7: scx_test_wait_pid_sleeping() reads /proc/<pid>/stat with a pid of
+  the test's own namespace, so sub_handoff fails in a PID namespace
+  whose /proc is the parent's:
+
+    $ unshare -p -f sh -c 'i=0; while [ $i -lt 5000 ]; do /bin/true; i=$((i+1)); done; exec ./runner -t sub_handoff'
+    ERR: sub_handoff.c:262
+    Target didn't go to sleep
+    not ok 1 sub_handoff #
+
+- 1/7: dup_task_struct() copies the parent's p->scx.sched, and
+  p->scx.bpf_priv from 4/7 on, and the copies stay until sched_fork()
+  reaches init_scx_entity(). A tracing program which sees the child in
+  between, e.g. in copy_creds(), gets the parent's id from
+  scx_task_sched_id(). This one is from reading the code and hasn't been
+  reproduced.
+
+Thanks.
+
+--
+tejun
