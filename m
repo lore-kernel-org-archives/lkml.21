@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831238;
-	b=lSMARqAanZrsYR7zhvRl2I5gKaYpiqj8UE83XaLL8WU8zOt0EIHhAl8znLYXjCGZkG6b
-	 fPrr1nwDxT55qQMUYs/k5Lkpbt5DqTJDzttxMPeu4kzfvYO7zWfdvf/HyGZ98Xb/0afKb
-	 pjwlFhXdMivKsrmHpxzxiC5ElDiA0x4FTQjmjAah7dDlfhwCeYnDUmFmD8W0FzFnKzCnL
-	 Vn3qhG3h6CrR1WjupQG37QNYw1CAIokGb9iVNtbhZzq5OKNJmSqRAWK9LpIfukRu3/mDK
-	 kYSmMkMR8GSFz7mpMGlwWhRxtXKl8Ea2pJbuPv6zqWGs4CYMgJBUAIc2Heu2ZJ9Bk1A==
+	t=1796831242;
+	b=V2qp7nk+34mU0HvzwV/atzzszmTAIjt3NwLRpqEawfc+LFCwZAV9UqEmLv7ghiUWXVGP
+	 aXnnhZwlBbJjFPnryeFHkwDLPzulyQJuSCLnNNUwPDDmzRvpwdJ9477hik5ludO6Itu2a
+	 C356ITXPG+aefOyo6OJzl6vmw0NDl7jE/tPrVnIhewPSfHgxEL5e4jw6hBcD9EL3jdvEU
+	 FNMbybV07Xpg3FH1Z2SZ7JbrFDtbDF8QTIZUi2R0Jopb7DaMmyKL7iYWB/e/w/6xOhSAw
+	 j4rzO9bjEiXUUZX6hpkY5CUcVAym15Sq4QEVADtISbxUEjCvcLXw7Vv5WiZ9KEt97SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831238;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6/QxFYLOs+z00nmx617I4UCv+OK09LikaTOJV08Ra7E=;
-	b=cWTs9h6W+LDUvz2jUyAVKj8cuQMimFP6U7HJ9XjoxmZzjiyp/qFH1C7Cd+wKAupqhhUh
-	 BiE1zrINZ/M+u77yJVLwEZk6BbKftI0RvLJFZzn6sr84dU/RJnkE43kw1xLov6XSx3xC6
-	 H0RqvKragmLyuEtPyNRAssKoApjzMGDFMSvSoAgwPMJoo1I3YkIeJmXGXf1Nsw8l0Yfnk
-	 lMaBTTfxJT5UG8MsD5+DMzKtDnUSWgV9mFZwQEMZ558Ka0oA2hTGp+M/9dHrdy0DWLbUm
-	 ppJ+E86SfkKN6euZZIM6emSnXiT5xP50EZUKQnVtpExJePNqy72SPbNimZKPjrFq99g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831242;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam_score:X-Spam_bar;
+	bh=pcqTK19rwwPFuoG1E7rpAgLGMLzGfPKxOjCsU2urTqg=;
+	b=4Q25e8/skfRNxXu5rG4oMF/dNILB80up7mCacSdGC0Vqt0tIPTLBNLirL1tAk+KrxZ4b
+	 Cu5FvgIVJm4CQu4uOr2gpoICg6Y9qybS8Mrsq16HpkskOlpBhW9w7TJRVmWnAMBm1XGhH
+	 eMvFZwfPnDTEQVRxQamQIW5ABw1c+C3mblmr6QhnumT+aK+8NDG6T6keYNM0LA/+doL6p
+	 u0k+YUaGqvtfrufxyh6CnXeGSJp/nrfpRozZAlfqT/eV2ym6etn+MXBI3KUdF4ZYW2/Y1
+	 yDXXjV1piSBv4VhUnBjFr+6IRy+OP2QzeuVpLJlzM0az4apyrc5Qkn4WCsKsc3QAV/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=kItQ3RUv;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=hugovil.com;
+	spf=pass smtp.mailfrom=hugovil.com;
+	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=kGVV5OGl;
+	arc=none smtp.remote-ip=162.243.120.170
+Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 462A4606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:47:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 462A4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E4C606A32D;
+	Wed,  9 Dec 2026 15:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E4C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=kItQ3RUv
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=6/QxFYLOs+z00nmx617I4UCv+OK09LikaTOJV08Ra7E=; t=1796831238; x=2112191238; 
-	b=kItQ3RUvF1rgPXAKUMPHrTtQjCTwFTHSF5iqU8WNPPbSW6EoiVpzg5wdDC7q9/KgBynLYdah0ZC
-	meJVsiOMYWAL+uj4KQXfQrrRPwQyerUyyI6tqTcxcR1EqMLdTQfwe3q3Na08R3dGegAMr087hA+8M
-	gp/Pse9MITTmAbpkN6Vq9sK6SvSXcYqaQG9Gu0TeWooD/rgHVzPymKa/GrfYfpvLrNGTJAMmu4mXR
-	64s95nwHmTqrA8s1KtizqizBTKRFlNzsY+ETYzspYmRwnURZT2evDw3AnAkDaaBYQ5Cxn1fgo5G76
-	8DpOJI4PsuDfH4QXf94sDCbYO3B+pDHWQJVQ==;
-Received: from [58.29.145.179] (helo=[192.168.8.152])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xbJsv-00000003zT9-3vHJ;
-	Wed, 09 Dec 2026 16:47:14 +0100
-Message-ID: <7af32b65-7acf-4cfc-96ef-a4c84df29681@igalia.com>
-Date: Thu, 10 Dec 2026 00:47:10 +0900
+	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=kGVV5OGl
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
+	; s=default; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject
+	:Cc:To:From:subject:date:message-id:reply-to;
+	bh=pcqTK19rwwPFuoG1E7rpAgLGMLzGfPKxOjCsU2urTqg=; b=kGVV5OGl5hFSXJXgdSeMfZb0Tw
+	lYRjWdEXvb0kuTT2a0asK7PakgOUDZ9wH8S6yOAtif7k4QWjUYqJX5PRJxcc/Jh47UbBBVX25R25t
+	lx1H65eodiKUj8XpL09XccEn8l3aupsBOCRLQgeFNMcKZvnVArkC5BhtVPSYQJul5III=;
+Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=localhost.localdomain)
+	by mail.hugovil.com with esmtpa (Exim 4.98.2)
+	(envelope-from <hugo@hugovil.com>)
+	id 1xbJt2-000000008MV-1Rpc;
+	Wed, 09 Dec 2026 10:47:20 -0500
+From: Hugo Villeneuve <hugo@hugovil.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: Hugo Villeneuve <hugo@hugovil.com>,
+	Tapio Reijonen <tapio.reijonen@vaisala.com>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: [PATCH v2] serial: max310x: simplify clock management with devm_clk_get_optional_enabled()
+Date: Wed,  9 Dec 2026 10:47:13 -0500
+Message-ID: <20261209154715.237533-1-hugo@hugovil.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,46 +64,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 5/6] selftests/sched_ext: Test p->scx.bpf_priv across
- class changes
-To: Tejun Heo <tj@kernel.org>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev,
- Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
- sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261206053728.2026272-1-changwoo@igalia.com>
- <20261206053728.2026272-6-changwoo@igalia.com>
- <bf90ea5e40dde3f000ac399b0959d228@kernel.org>
-From: Changwoo Min <changwoo@igalia.com>
-Content-Language: en-US, ko-KR, en-US-large, ko
-In-Reply-To: <bf90ea5e40dde3f000ac399b0959d228@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Spam_score: -1.0
+X-Spam_bar: -
 
+Use devm_clk_get_optional_enabled() helper instead of calling
+devm_clk_get_optional() and then clk_prepare_enable(). This simplifies
+cleanup code on probe failure or driver detach and allows to remove
+out_clk label and associated gotos.
 
+Reviewed-by: Tapio Reijonen <tapio.reijonen@vaisala.com>
+Signed-off-by: Hugo Villeneuve <hugo@hugovil.com>
+---
+Changes since v1:
+  - Added Tapio RB tag
 
-On 12/8/26 9:57 AM, Tejun Heo wrote:
-> Hello, Changwoo.
-> 
-> On Sun, Dec 06, 2026 at 02:37:27PM +0900, Changwoo Min wrote:
->> +/* Whether @p is the test task or its child */
->> +static bool is_target(struct task_struct *p)
->> +{
->> +	return p->tgid == target_tgid || p->real_parent->tgid == target_tgid;
->> +}
-> 
-> This matches every child of the runner and ops.exit_task() runs for all
-> tasks, so the test fails if the runner has another child alive:
-> 
->    $ sh -c 'sleep 30 & exec ./runner -t task_bpf_priv'
->    ERR: task_bpf_priv.c:141
->    Expected skel->bss->nr_exit == 2 (3 == 2)
->    not ok 1 task_bpf_priv #
+Sashiko found one pre-existing issue, and that is already fixed and
+submitted by Tapio:
+https://lore.kernel.org/all/20261120-max310x-teardown-fixes-v1-1-eb52c8b612df@vaisala.com/
+---
+ drivers/tty/serial/max310x.c | 27 +++++++--------------------
+ 1 file changed, 7 insertions(+), 20 deletions(-)
 
-Fixed in v4. The test records the tgid of the child the test task forks
-from ops.enable() and matches only that, without reading
-p->real_parent, which may also be freed by the time ops.exit_task()
-runs. Your command passes now.
+diff --git a/drivers/tty/serial/max310x.c b/drivers/tty/serial/max310x.c
+index de8a1f05cf30e..8a71127c29210 100644
+--- a/drivers/tty/serial/max310x.c
++++ b/drivers/tty/serial/max310x.c
+@@ -1880,23 +1880,17 @@ static int max310x_probe(struct device *dev, const struct max310x_devtype *devty
+ 
+ 	xtal = device_property_match_string(dev, "clock-names", "osc") < 0;
+ 	if (xtal)
+-		s->clk = devm_clk_get_optional(dev, "xtal");
++		s->clk = devm_clk_get_optional_enabled(dev, "xtal");
+ 	else
+-		s->clk = devm_clk_get_optional(dev, "osc");
++		s->clk = devm_clk_get_optional_enabled(dev, "osc");
+ 	if (IS_ERR(s->clk))
+ 		return PTR_ERR(s->clk);
+ 
+-	ret = clk_prepare_enable(s->clk);
+-	if (ret)
+-		return ret;
+-
+ 	freq = clk_get_rate(s->clk);
+ 	if (freq == 0)
+ 		freq = uartclk;
+-	if (freq == 0) {
+-		ret = dev_err_probe(dev, -EINVAL, "Cannot get clock rate\n");
+-		goto out_clk;
+-	}
++	if (freq == 0)
++		return dev_err_probe(dev, -EINVAL, "Cannot get clock rate\n");
+ 
+ 	if (xtal) {
+ 		fmin = 1000000;
+@@ -1907,10 +1901,8 @@ static int max310x_probe(struct device *dev, const struct max310x_devtype *devty
+ 	}
+ 
+ 	/* Check frequency limits */
+-	if (freq < fmin || freq > fmax) {
+-		ret = -ERANGE;
+-		goto out_clk;
+-	}
++	if (freq < fmin || freq > fmax)
++		return -ERANGE;
+ 
+ 	s->regmap = regmaps[0];
+ 	s->devtype = devtype;
+@@ -1920,7 +1912,7 @@ static int max310x_probe(struct device *dev, const struct max310x_devtype *devty
+ 	/* Check device to ensure we are talking to what we expect */
+ 	ret = max310x_detect(dev);
+ 	if (ret)
+-		goto out_clk;
++		return ret;
+ 
+ 	for (i = 0; i < devtype->nr; i++) {
+ 		unsigned int val;
+@@ -2082,9 +2074,6 @@ static int max310x_probe(struct device *dev, const struct max310x_devtype *devty
+ 			uart_remove_one_port(&max310x_uart, &s->p[i].port);
+ 	}
+ 
+-out_clk:
+-	clk_disable_unprepare(s->clk);
+-
+ 	return ret;
+ }
+ 
+@@ -2105,8 +2094,6 @@ static void max310x_remove(struct device *dev)
+ 
+ 		max310x_power(&s->p[i].port, 0);
+ 	}
+-
+-	clk_disable_unprepare(s->clk);
+ }
+ 
+ static const struct of_device_id __maybe_unused max310x_dt_ids[] = {
 
-Thanks,
-Changwoo
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+-- 
+2.47.3
+
