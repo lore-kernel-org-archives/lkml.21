@@ -1,76 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795826;
-	b=CnQBwCcBbesECll9AWe6ilBhapInG0YTQQejkyQI0j1T3+gLhQfU0ens0XP1/nUOuVwa
-	 89SoOKAQMCViLRZqN6Z7y6Zz1bx3/XcfX6bIRxG/rZ+yF4tk5mqfjybtoFO8HnsaW3eIf
-	 TuzdPbADpa+jZQWWc61wxBRmKSc2WcrE5RSO4mWStLySMBlt+ss0rmX+lV0w/TSN1woc0
-	 3tVY2DD0mwjybWNSpneAw9kdpSonQ6gBaSIdwbuV5iErTytyylV5JSsIuUyi0c46jq8s3
-	 gngA/ezKCJ5zQqJ3h70eo0go6AbSOhrsVJJaZh9bUIWJkLJ1NFEmOVWqYJ84JDKZMUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795826;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZkFAqCPrLKU/dz0w7cYlFD4lLChbtRnU0sG9oEvBzvU=;
-	b=2UyIM7wYcD/x/+FCUSPwP+s86dQ7FhiXeEmHpmklLgFEbGOd1NGSwYdTRqnepipCObhf
-	 0qzwY1sxQVbhXwGEoweS3j6fsL7qQ/vDhuq1hk7tq7CBF0Za5DXc0HlkN6uASRN6izD4X
-	 xfrz3FJadjjWk3ypDp9FCe2vRTg8I60ZoY+YdPZtVPmKnioZkBFO9zrnmJdFb+hlVGETz
-	 a7EJpn8wMjNXl5USf7xzI/xRq4zFVEAyDoDhssGhQ3zuEgl/mXJ5AbeAVMasd3/ZzyWzN
-	 GGXHbmEsuJYvbFdg/1QhhP7jGkoRSC1htnomdVHBqRV6n3uzaKw+vmMOcU1x+YTPugw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=A0EGylel;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.29
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796795833;
+	b=1c+pkHFs9Gce03nUyhRL9aTXIuY9oYJWFZfJwudFuMCbdG5BBFH0xOBHq4VSDVT90MV8
+	 MweThIVHrWlOyIFBYJMEcpTTEW6G8Z9C4fEvdZjrTxLbRxSIv7ZNd5qO4SNysmNC7CXy2
+	 FCKWLh3B71ar5NGNMjUuqxcRbmViE4BkF1zqX7lK0GD4HZ7F/StwSEZ7KiJXjdCoLmu9Q
+	 E5KMcdDJGf8lpc3h23uSNqMzNArtpdm4+k0ocvQlgVLfivCnhF+KUe7hME7U1C5mRu1pC
+	 cGVVVm/u2NfepNw72HQAfsteHWCpCKu64CXXwWHAPghYPvl0Kk9G86nRk+12ETizT7Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795833;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Wt1w6WqJXDM5k/ogQ77bXwjpT7m+7YWovq/bH9xNvUY=;
+	b=lpOr01QDOh7xHAliWmgb3t1ybmZbAR8bysvAIc2KjEavd5jdXdneTTOMvhFGiSWftkh8
+	 g0tKglXA3luDtWvToJ6aqRB/d6ZibZFlr89XG54K2t4N3ZtOiE78jTiIehf/J/x5hqxBY
+	 QtrNL3MvF6uKYRfYqS6RClEVVHLNqx6GJ6FMHdqDOmXKe3sFlw4/HFYprdH8JJx5kNb35
+	 b7H7yVF1JlxsBtkQ3Wpl1wy28RaTEYfIxNU7rxfGU1p5yFtBMuh7cGPiusau7kpXOl1uu
+	 5AqCnTCepG4zleqAZuSWxsMcAl9X4p8b+8qZDyTRagMsfiTWEDfs1iX0Mc6V/huNzwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eSdctJn2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.29
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010029.outbound.protection.outlook.com [52.101.201.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4106606A31D;
-	Wed,  9 Dec 2026 05:57:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4106606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3FA606A33B
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C3FA606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=A0EGylel
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=ZkFAqCPrLKU/dz0w7cYlFD4lLChbtRnU0sG9oEvBzvU=; 
-	b=A0EGylelLXBRS7BfZMfkzeX9k0jkDJyTfO0Nbwemzrxh3GJJrbvotTyFKeAI/b+ri9imI0CeZJd
-	H1XfJ2PapRZen/zz1NIUawfntYqogiVRXCa94SJR/gvskIID1b+86n77NO5QIviOcICbbFa+cWhGO
-	PJvwMisTjnEaMSb6fCaiVW5lmbjn5HwE4ZIsGjqTsnyJNx/ZlZnII6VJxiG5zbPS/HBULlo7Kb4dC
-	MEtwsNVH0qR6CUIbkYUrjAr+dXBROyLogpA/er6GLj3/bs1srXfQmNk+JA7YbmPFDscP6iluUKUsp
-	qUKf3Cty4jbg1sle6ilMm7GE/gWfMtwslNUQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.3 #2 (Debian))
-	id 1xbAfX-000000073vB-2xPG;
-	Wed, 09 Dec 2026 13:56:48 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Wed, 09 Dec 2026 13:56:47 +0800
-Date: Wed, 9 Dec 2026 13:56:47 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: mt4022@columbia.edu
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Mykyta Yatsenko <yatsenko@meta.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, tz2294@columbia.edu,
-	NeilBrown <neilb@ownmail.net>
-Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
- lookups with IRQs disabled
-Message-ID: <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
-References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
- <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eSdctJn2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=guJKfDZIRJQwT97FXuo0x8iT8ODQ/XleaaB1EErN9465SQ8PtLkuLC6zVW5OhfTAR8siP773gm71xs4uGujoGpeg6tBr2EDzvl7X9rTm5dkMxaWMQD7LODIxsfU9Fs+6Hu4QhT7611BqO2kzwuQAugnOLTSBRljV1Go3UPIp/KK/xXZ7/Mfcci/QX3zkSPLKf/UCDj6itNhaSB0V2Hs+P09caC+VPET0bDFt24QPg9/rSxVH5h3L0L/8d8JlTBL/WMEaJ4JYNpuIcB33LRVI5caRoEcsW0diBUPzhDB/pRBIrt482loE2cfMRb+gQhGlZRoZAXgg7uyA1+K7RKPmuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Wt1w6WqJXDM5k/ogQ77bXwjpT7m+7YWovq/bH9xNvUY=;
+ b=Kn9SeLxSLdLNMNeD/Ceym77/hW0UQGhRsJhvIwOG4G9bw5iWcZrje2ZQidvN5FW+5HDajyc79ztAAlcdmZn6kUOchkby3DYSdSuug5wJAOaTj1/mNBAu8gJhNwlVNdY7FONpdZdv73MGqBVq5tTyvS4Etr+67mjyuaP2PWo1fg3XbaNUq1nSh4je2YdljlYNMWaBldsFBFPQc07FjKVWA40jYgCkl5lPIJiDOB9nV0169OdbTscZOLUhG08fdhhALkirIL6+2tU8gdMWMFG74HHcVRMUPUxd6S30Kwph1FCMMbelojoMaCmK4N+Uc0YXVQ9bY+Vs+Rb2dyhS1gMzjA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=alien8.de smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Wt1w6WqJXDM5k/ogQ77bXwjpT7m+7YWovq/bH9xNvUY=;
+ b=eSdctJn2QDS149akOIb4fgjrS26uZDSc1AkbLBRTidfCrtnmrX2oE20w8iXsp4rovVYvwJusf+FNpACCMrVaL8yKyLs/L9XA28GEn7SgryvCdLg3D9AN0XCWpwyHkqLfJK12FCo8Tj0Q5uMJX8e8XEnOpvXZPEi+NUvyvDJ51OE=
+Received: from MW4P222CA0024.NAMP222.PROD.OUTLOOK.COM (2603:10b6:303:114::29)
+ by DS7PR12MB6285.namprd12.prod.outlook.com (2603:10b6:8:96::8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.13; Wed, 9 Dec 2026 05:57:06 +0000
+Received: from CO1PEPF00018865.namprd03.prod.outlook.com
+ (2603:10b6:303:114:cafe::2c) by MW4P222CA0024.outlook.office365.com
+ (2603:10b6:303:114::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
+ Dec 2026 05:57:06 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ CO1PEPF00018865.mail.protection.outlook.com (10.167.249.149) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:57:06 +0000
+Received: from gomati.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 23:57:02 -0600
+From: Nikunj A Dadhania <nikunj@amd.com>
+To: <bp@alien8.de>
+CC: <ashish.kalra@amd.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<joro@8bytes.org>, <kh05ifr4nd98@gmail.com>, <linux-coco@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <mingo@redhat.com>, <nikunj@amd.com>,
+	<tglx@kernel.org>, <thomas.lendacky@amd.com>, <x86@kernel.org>
+Subject: [PATCH 0/3] x86/sev: Fix port I/O bugs in the #VC handler
+Date: Wed, 9 Dec 2026 05:56:13 +0000
+Message-ID: <20261209055616.84011-1-nikunj@amd.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261209043248.GGaxjZ8EjX_Z2wtNyw@fat_crate.local>
+References: <20261209043248.GGaxjZ8EjX_Z2wtNyw@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,73 +107,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CO1PEPF00018865:EE_|DS7PR12MB6285:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1164e22b-332a-4939-31b3-08df55b9412f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|82310400026|23010399003|36860700016|1800799024|11063799006|6133799003|261009223027099003|3023799007|13003099007|22082099003|18002099003|261021123027099003|56012099006|10067099003|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	J2M2wWRqlT/mfD6F29pg4XLqj0WFfzH0LyDT1cJcJIbOlKB5Bh5vY4k5JsOVjQqRV6olaRFKfv8YoQozKRbOla8UhrkMI8y2QGXoytZZFhmMFAbuazCbOwdUYIvF+HiqutlUfZL5GEPlw59S0BGTcJYn/ve5J6GtH0tdZPhb2q4zQs6+/Dho+40GJ7jUPoD6B/asbu+msGWdYLhl7N3WjM8kI8QKUuSLlhbN6Oi43XqTOd4D0PBaCREccobSmJBKXSh/avaWaKx2AA/jy5UzQf8Bo4/430V2VUd/YkU59I0SbdioKWEabkHWFuxZFkdpuh7zUkgqxIXN43Satr0Qd63KInM6BhPgAnF16TFLI1iRecIQizNic1Md7zKFpp/v2IO2hcn9TgmTcHFMqIHEf+SNuMnni5bBHCibugdWTn0iZxv87oh+f/vBhdcPL2ryqElkWv/06/3smXn6M+TtLolhtqXL64PicwoBAQJFAETalFUcY8I0y7QRVnjppAThHISZXdd44jdsYoOO9omL/qhUU+cCDSxo8+oYpRY2boc9WqtqhXWAUaMvin9JIpa/6/ggHhlcF9ZtvE9PuK/QFwGlOf7n3AVKkqrMeBvefD1TDG/DMZ1rHg7D60RlhRMYnD1F/09DIS/KmRMpAK1eaitVB/vTF5CyqCgJGu1RsZE=
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(23010399003)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(3023799007)(13003099007)(22082099003)(18002099003)(261021123027099003)(56012099006)(10067099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	hh4KGAAkr6eFU/ebk0XfaYE4uawi31/C37mCJJl3+bBssnWA9rLR6RgGyk5tUxRtagu3H26YS5FDzzoF4TR7aCyz8gtnuEjLHcG9zxpFxNK+HjVqY//GYsMkU4ANAVzXcbmhxr4dlSvkru/VDzGMvD9Al6YvG/LUvhQi7N6wNL5Z4pSKvsKseZKTvpeRbekQhnylTFWTD3KvWbQb+aXoqjyvdNavyqmJz0zORFF4yFfwFrHP/T35e7oN41GjY0NyVc0H8HIVFWbXNb90V+/3p2Hu9oDG1xmKq23jidV6y7+sLznvRZbAUiQNP1yAh0hjQzQPSf3rLkdxR+I8bqKUpjBdb+DYPxcjzfS5p0qLbS9k3eY6RMGN63j5P0faXH42aascq8BGNrNAI0/K5gm3d64oDjo0L0NTDclJ99uNa17fNsuxKElh5l2vp4lfvDql
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:57:06.0094
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1164e22b-332a-4939-31b3-08df55b9412f
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CO1PEPF00018865.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6285
 
-On Sun, Nov 22, 2026 at 07:25:13PM -0500, Mani Tofigh via B4 Relay wrote:
-> From: Mani Tofigh <mt4022@columbia.edu>
-> 
-> The rehash links the last entry of a chain into the future table and
-> then unlinks it from the old chain.  A lookup that walks the old chain in
-> between ends in the new chain and retries.  A caller with IRQs disabled
-> can run inside that window on its own CPU, e.g., in NMI or in a kprobe,
-> and then the rehash never moves on and the retry never ends.
-> 
-> Don't retry for trylock_irqsoff callers with IRQs disabled.  The lookup
-> moves on to the future table, which has the moved entry and all entries
-> moved before it.  The rehash now stores entry->next with
-> rcu_assign_pointer(), so a lookup that walks into the new chain also
-> sees those earlier moves.
-> 
-> Suggested-by: Mykyta Yatsenko <yatsenko@meta.com>
-> Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
-> ---
->  include/linux/rhashtable.h | 11 ++++++++++-
->  lib/rhashtable.c           |  6 +++++-
->  2 files changed, 15 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/linux/rhashtable.h b/include/linux/rhashtable.h
-> index e5f5b9385cc3..746d62978215 100644
-> --- a/include/linux/rhashtable.h
-> +++ b/include/linux/rhashtable.h
-> @@ -638,6 +638,15 @@ static __always_inline int rhashtable_compare(struct rhashtable_compare_arg *arg
->  		      params.key_len ? : ht->p.key_len);
->  }
->  
-> +/*
-> + * A caller with irqs disabled may have interrupted the rehash on this cpu, so
-> + * its retry would never end. It finds the moved entries in the future table.
-> + */
-> +static __always_inline bool rht_lookup_retry(const struct rhashtable_params params)
-> +{
-> +	return !params.trylock_irqsoff || !irqs_disabled();
-> +}
-> +
->  /* Internal function, do not use. */
->  static __always_inline struct rhash_head *__rhashtable_lookup(
->  	struct rhashtable *ht, const void *key,
-> @@ -670,7 +679,7 @@ static __always_inline struct rhash_head *__rhashtable_lookup(
->  		/* An object might have been moved to a different hash chain,
->  		 * while we walk along it - better check and retry.
->  		 */
-> -	} while (he != RHT_NULLS_MARKER(bkt));
-> +	} while (he != RHT_NULLS_MARKER(bkt) && rht_lookup_retry(params));
->  
->  	/* Ensure we see any new tables. */
->  	smp_rmb();
+Fix two bugs in the #VC handler for port I/O (IOIO) in SEV-ES and
+SEV-SNP guests, and add a selftest. Both bugs are visible from user
+space, in a task that has I/O port permissions (CAP_SYS_RAWIO).
 
-This appears to be unsafe.  The reason for the retry is when an
-entry is removed from one rhashtable and re-inserted into a
-completely different rhashtable.  It is not due to rehashing,
-which is already handled by the future_tbl lookup.
+Patch 1: An 8-bit or 16-bit IN clears the upper bits of RAX. Use
+insn_assign_reg() for the result, the same helper that the TDX #VE
+handler uses since commit 941370fc93cc ("x86/tdx: Fix zero-extension
+for 32-bit port I/O").
 
-The change to RCU_INIT_POINTER on the other hand looks like a bug
-fix to the commit 46c749eac979c0bf280f760971367e9babe4d05f.  Perhaps
-it should be split out into a separate patch.
+Patch 2: After iopl(3), a port access from user space stops the task
+with SIGSEGV. vc_ioio_check() examines only the I/O bitmap of the task,
+and iopl(3) does not allocate one. The existing iopl selftest
+(tools/testing/selftests/x86/iopl.c) fails in an SEV-SNP guest because
+of this.
 
-Thanks,
+Patch 3: Add a selftest for the architectural behavior of the string
+I/O instructions and of IN from user space.
+
+I had a fix for the non-REP INS/OUTS retry bug in vc_handle_ioio() as
+well, but Yuhan Ren beat me to it [1], so I have dropped my version.
+
+The selftest checks the non-REP INS/OUTS as well, so in an SEV-ES/SNP
+guest it passes only when [1] is applied too.
+
+Testing: the ioport_insn (new), ioperm and iopl selftests, in an
+SEV-SNP guest and in a non-SEV KVM guest on the same host:
+
+                    v7.4-rc6 (SNP)     patched (SNP)        non-SEV guest
+  OUTSB, RCX=5      SIGSEGV            RSI += 1, needs [1]  RSI += 1
+  INSB, RCX=5       SIGSEGV            RDI += 1, needs [1]  RDI += 1
+  REP OUTSB, 5000   RSI += 5000        RSI += 5000          RSI += 5000
+  REP INSB, 5000    RDI += 5000        RDI += 5000          RDI += 5000
+  8-bit IN          RAX[63:8] = 0      RAX[63:8] kept       RAX[63:8] kept
+  16-bit IN         RAX[63:16] = 0     RAX[63:16] kept      RAX[63:16] kept
+  32-bit IN         RAX[63:32] = 0     RAX[63:32] = 0       RAX[63:32] = 0
+  iopl selftest     FAIL (outb 0x80)   pass                 pass
+  ioperm selftest   pass               pass                 pass
+
+With [1] applied on top, all the ioport_insn checks pass in the SEV-SNP
+guest.
+
+The bugs were found with the help of an LLM during a review of
+arch/x86/coco/sev.
+
+Based on v7.4-rc6.
+
+[1] https://lore.kernel.org/all/20261208162426.76369-1-kh05ifr4nd98@gmail.com/
+
+
+Nikunj A Dadhania (3):
+  x86/sev: Fix partial-register writes for 8-bit and 16-bit port I/O
+  x86/sev: Fix the #VC I/O permission check for iopl(3)
+  selftests/x86: Add a test for the port I/O instructions
+
+ arch/x86/boot/compressed/sev-handle-vc.c  |   3 +-
+ arch/x86/coco/sev/vc-handle.c             |   4 +
+ arch/x86/coco/sev/vc-shared.c             |   2 +-
+ tools/testing/selftests/x86/Makefile      |   2 +-
+ tools/testing/selftests/x86/ioport_insn.c | 210 ++++++++++++++++++++++
+ 5 files changed, 218 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/x86/ioport_insn.c
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.53.0
+
