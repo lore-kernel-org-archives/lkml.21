@@ -1,63 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.19.78.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803027;
-	b=NGqf+/PUv3QUpRdYSVDyzbVngQdD63MT6LVgrHhXuLOm1ZrHMJUrYMCF+otHlq97T3dG
-	 fUTam/QVhz6QH2FbPTuc9PVdp6z/8wPmpNdUsxHMYu2PA8XJtWybhTTfCIqxMqC0TgF5F
-	 CmvqemvfptLII3654NyfG4A73NfKy7HASvFojVulwFBb9A6k+A0rK44C0idn5OLmM3fyx
-	 guQ6MLE3FbfZI6WBp556MfOFNxGgu9fjkMWJ8tCXESYO17S5KUR/6DgKlOuYx8ITUVWlw
-	 mVk3vVFFYG7g9Z09+nAT6PrA1WlgDzobg1ug5NbWPFL+6Im/370B2K5dYgE7Y1hA5SQ==
+	t=1796803059;
+	b=dHGZ8GNmgtPPlYxZXFlBWl1F9DNyvzpYQ6Y6E1/+P1ofNS+PUjp43s+WmwWvA52OFGgt
+	 u6z59QM946JXgq+Wx/7Aenp3u74VB9vLj3m4SVhd8tf76G3xbrf37CC+YSUMDx7Om6BrB
+	 +ObPNTLy/J2SIridu1AdOmrnGWpoXRZxjqh6aEciCD2QuCJpPznL7Ex1jgCkDQ+uLHneK
+	 nLPwaxC5RT3RA3FvkkQBFkUltC3S2IPAnVEN/Eb5koj4OyxS5C48eJflqQVsn5is8LvJl
+	 KM1gn9cjA9No8YeLLpPJoHwy0fJ1mD2esFxC7dU1NdKzqk2st9bHyRo5L7qsjB1Lwvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803027;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam;
-	bh=JJoU7s/Q6UlQwQtxq4PxTIxTjwqG4rqT5I4U23JXpDw=;
-	b=G42pMONrHIeL0E5fjOFudeCTCzGCNDneOP3u3JA2YHlNBGZfcJ4Gk3OyL8AzXXpW+4Fq
-	 0wD+gkD9sBBd11RKYAV1O9Keu+kT2rkhqHYs+6cXPv3CxsiHL7jBc6bAYqbQrqpdZSwX+
-	 /vL9LYkdK6KyvXrp1AgNN8Ws3bBCnc85jG/qypfhnZCQ+umXYgft56dR+orrHqZWU4Ws+
-	 g5eYPTtJISjY4F/08K0o9lwBNSx8mAoFDvgm1OJJBeBa2FRzXHlLST6u/garWKqrHXlUU
-	 B5FknwANYI2XTqiFUlDmLTOuOT3RowfDTHHnnJ692q8mccIVwv9FDJMVQ7XIV9e8mjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803059;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dwVHVz8TC+CArpo2HX1tSpLb4IvhHDE3uKZxAFML1uE=;
+	b=EOUEzDwofis4/H7fULLFAICv7OGyftdNQocpi0h8C88EEjl9pCoT5rVUaJtFQWUb/8Ac
+	 eNFtByGhZN56Kr2UFjW9WchM/x9Eww7LOtE/ygh8IcyEDmtdKgk0tFUkd8AdtV7ut5bOo
+	 wlxRRP37j7wgusyAlWyp43NrOSfVgRpUHpR3IS0cZVPz8TT9uM32m1Ts+6vbX4DrdeyoU
+	 omtv8ni1QvcmRnKxh/CyCMiCdbBqpJW30LtF9qIzKS4OrpDH3pt5MBl4isFg/9Z1h6Kmy
+	 8M8RxonSkipY8+g8mRANTcSKz8Eb9pkkW9VroK++XS0CLR3q08djPqTvmBACIDJrWnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rambler.ru;
-	spf=pass smtp.mailfrom=rambler.ru;
-	dkim=pass header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=XFPDZGXT;
-	arc=none smtp.remote-ip=81.19.78.108
-Received: from carlos2.mail.rambler.ru (carlos2.mail.rambler.ru [81.19.78.108])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=C0PTgaLG;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7018606A31D;
-	Wed,  9 Dec 2026 07:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7018606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rambler.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rambler.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE5F606A688;
+	Wed,  9 Dec 2026 07:57:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE5F606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=XFPDZGXT
-Received: from localhost (localhost [127.0.0.1])
-	(Authenticated sender: minimumlaw@rambler.ru)
-	by carlos2.mail.rambler.ru (Postfix) with ESMTPA id E97FA175429B;
-	Wed,  9 Dec 2026 10:57:04 +0300 (MSK)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
-	t=1796803025; bh=JJoU7s/Q6UlQwQtxq4PxTIxTjwqG4rqT5I4U23JXpDw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XFPDZGXT/fSjTg+P79IestJKeU3gkyx1m+m6XtOJOJsBRvIEkSGCW9MtxWnHwJREJ
-	 u9f3f4NMJ8j1d12lrYO7n6IWPBubLz0QJPjDa+AsYg5/dscZVsDzXGBa/7M1rsTqGB
-	 EFpl4uf8DAp2QaacQDpOiCD2dqToxxu7AGAyckik=
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-To: Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	"Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Subject: [PATCH 2/2] media: rockchip: rkcif: fix capture width for 16-bit RAW8 MIPI formats
-Date: Wed,  9 Dec 2026 10:52:10 +0300
-Message-ID: <20261209075211.77450-3-minimumlaw@rambler.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209075211.77450-1-minimumlaw@rambler.ru>
-References: <20261209075211.77450-1-minimumlaw@rambler.ru>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=C0PTgaLG
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796803050; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=dwVHVz8TC+CArpo2HX1tSpLb4IvhHDE3uKZxAFML1uE=;
+	b=C0PTgaLG+yOQ0LGGtsvdhc6emOzQ8kgLv9/D1395Vky9yveQxcvsW85HFI8KYyiD7bPU6fDWNgqu1nWwChyPtTR+tjzSO+aai4i4VdlcZOxRDIPb6hKq42GSqBAbbNaBap2cWNV3dkiWNlNq5JXKTlJdwe2DszNi0H5TXnwoGl4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XGsTDVe_1796803047;
+Received: from 30.246.177.79(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGsTDVe_1796803047 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 15:57:28 +0800
+Message-ID: <60290376-55c3-4c87-860e-5b6de4ee846d@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 15:57:27 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,35 +53,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam: yes
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] mm: list_lru: charge per-memcg lists and XArray nodes
+To: Johannes Weiner <hannes@cmpxchg.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Chris Mason <mason@kernel.org>, David Hildenbrand <david@kernel.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dave Chinner <david@fromorbit.com>, Harry Yoo <harry@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Kairui Song <kasong@tencent.com>,
+ Matthew Wilcox <willy@infradead.org>, Muchun Song <muchun.song@linux.dev>,
+ Qi Zheng <qi.zheng@linux.dev>, Qinyun Tan <qinyuntan@linux.alibaba.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>
+References: <20261204173929.2355221-1-hannes@cmpxchg.org>
+ <20261204173929.2355221-2-hannes@cmpxchg.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261204173929.2355221-2-hannes@cmpxchg.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Packed YUV422 formats on MIPI CSI-2 use RKCIF_MIPI_TYPE_RAW8 (WRDDR 0x0),
-where the VICAP hardware counts crop width in bytes rather than pixels.
-Scale the width by (depth / 8) for RAW8 formats so the full line is
-captured instead of being truncated in half.
 
-Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
----
- drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-index 7619a0405d3..137d70689d2 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-capture-mipi.c
-@@ -741,7 +741,10 @@ static int rkcif_mipi_start_streaming(struct rkcif_stream *stream)
- 	if (match_data->mipi_ctrl0)
- 		ctrl0 = match_data->mipi_ctrl0(stream, active_out_fmt);
- 
--	ctrl1 = RKCIF_XY_COORD(width, height);
-+	if (active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_RAW8)
-+		ctrl1 = RKCIF_XY_COORD(width * (active_out_fmt->depth / 8), height);
-+	else
-+		ctrl1 = RKCIF_XY_COORD(width, height);
- 
- 	int_mask |= RKCIF_MIPI_INT_FRAME0_END(stream->id);
- 	int_mask |= RKCIF_MIPI_INT_FRAME1_END(stream->id);
--- 
-2.56.1
+On 12/5/26 1:39 AM, Johannes Weiner wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> If many child cgroups each create files on many filesystems, they can
+> consume several times their parent's memory.max in kernel memory that is
+> not charged to any memory cgroup.
+> 
+> A memcg-aware list_lru needs one struct list_lru_memcg per memory
+> cgroup, and each superblock has two such list_lrus: its dentry LRU and
+> its inode LRU. __memcg_list_lru_alloc() allocates the struct when the
+> cgroup first allocates an object for that list_lru, and stores it in the
+> XArray lru->xa. The struct stays until the cgroup goes offline or the
+> list_lru is destroyed, even if the object is freed right away. So N
+> child cgroups that each create a file on each of M filesystems leave
+> 2 * N * M structs behind, plus the XArray nodes that hold them.
+> 
+> None of this memory is charged: __memcg_list_lru_alloc() masks
+> __GFP_ACCOUNT out of its gfp mask, and lru->xa lacks XA_FLAGS_ACCOUNT.
+> 
+> Charge the structs and the XArray nodes to the cgroup they belong to.
+> __memcg_list_lru_alloc() makes that cgroup the active memcg for the
+> duration and adds __GFP_ACCOUNT to its gfp mask, so the struct and
+> the nodes, which the XArray allocates itself, are billed to it rather
+> than to whichever task is running. This covers every list_lru,
+> whether the object came from kmem_cache_alloc_lru() or the caller
+> allocated the lists directly.
+> 
+> The deferred split lists are allocated right after a large folio was
+> charged. They now take the folio's gfp mask instead of GFP_KERNEL, so
+> a failed charge fails the way the folio's would, and the fault falls
+> back to smaller pages instead of invoking the OOM killer.
+> 
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Dave Chinner <david@fromorbit.com>
+> Cc: Harry Yoo <harry@kernel.org>
+> Cc: Hugh Dickins <hughd@google.com>
+> Cc: Kairui Song <kasong@tencent.com>
+> Cc: Matthew Wilcox <willy@infradead.org>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Qi Zheng <qi.zheng@linux.dev>
+> Cc: Qinyun Tan <qinyuntan@linux.alibaba.com>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> [hannes@cmpxchg.org: charge all callers, pass the folio's gfp for the deferred split lists]
+> Signed-off-by: Johannes Weiner <hannes@cmpxchg.org>
+> ---
 
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
