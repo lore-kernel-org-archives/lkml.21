@@ -1,68 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807784;
-	b=fSPKzYziFxWiB06InrBeDnQ++/q75Op3GEOLTEGBXGtTzaRA/mu8pavofvy9ddvIM2gs
-	 gMYIb/bk8Nd8AuPsJn7weD04P+2gXdrBHmnS0kf4iHJFjM5k81HSJorZNLC3Q7ZKWLvc/
-	 Ev/FQpy4HutS4TwgT55uU3cNB9uGDCqhHhPrX3UyUlI0sIBX/Zt1nrHLc7JF/QDF/50vj
-	 hsCSHBHbZbnJmCblTx93MWS6oO3LbVcymJVGOuh1sLWx6krvj8Z1kiQM8xa2m0RATPbwQ
-	 37chch9N39SfWkFAUbuFgc5xR7XNIK74wGJPgD+PSPHAugqOq1rZf4FFYuYnaNGXd+g==
+	t=1796807794;
+	b=0SP951yT9UINMJiAf/BP7HRP2RpwWA5377c36df1+xzEd/r3WHn2Bj9RZ5YCu2gZyZL3
+	 y9PZrQkmdAjCRkV47FmdvtNWyHVm9caqi2QmABJ4sSJOomRNF53/ZxoUpUH5lohadi17p
+	 HK4PTuf9838pDqCAISnS9gHa5AWj1uLoq4aqpQC6m0a/TVWorVVUm6Dc48hV8nCQ/ccbV
+	 8YqjXaqWObprGovtD4v+3x06Tuc3KMBWpudJX3Ki+6xw9LWY/5mUmeS9fAl7/KkYb8Jlh
+	 cy+OZ1aEyPsFSjKJmLdUxlCRYz5N4dLtJ1DZRlJptRfWyOYwwItuHSLyR9m8bJvhM7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807784;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qI5R8rbOw+F0Rq1SyfIcsW6ack5TWOmZdvwXltl01VQ=;
-	b=ybdSj/OmkJcSPnZDxWu0BCybkQoouiDdHFV3ZsY7cGugNpRvUOd5FQiSTHtL1HRhh5Ro
-	 HiZCm7rCNRQ8WSWvI8sP4mqMVKKd2NZqto3dqyWxrvTTothWTBDHKZp1GYu8mnmxxksx+
-	 AsAS00gKs4SrMDedgf+VB6xrpVLeHHWPK1zzKNmDqfOz/SHpXCFHS+4ueWCCTsKSsqISB
-	 KA8zCxIXSnyY8gq3RC8/crSKyMRQPkDs82kTUi9Ssv3502NC6UlzcjjTUmxcUAPby4Hju
-	 gONn4sSv7UwlWOnjgoaMP02NK86iDuN4BY0Ho8Utc8BFGWdo0siBY8GS4Mk2b3iHbuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807794;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4ZdcAuKF4Q4UgrLLYcWnrDz/A41w9DmTIVAfRndqobk=;
+	b=A9e6w12ox0whZeSheBO1KSyr/9b2zM3aE4J9A4MbuJzUF71F8M2BHWhdtyOhfmv0u+12
+	 Y/9tHEnBOfwbZUvVcFCnzh6lmN5kQMqHjqCmbeM5vDbPc1ojvB5+EHK3oL4ymRxh3BTE7
+	 TOOzdPmEFAKvIXao1GqRaayZBMpk8jTXe4Yutz7mvYsnZnOqvs2UbyyzgUBNg/MVBRaeY
+	 wCklKxzel8sFiuWa87WX28rs2sRq9RFwOeTHFAS1uorY7pyvNRnRHh6px9BjJicB/dEjk
+	 DrMA1Ye0KvqC/a9Ti0vFZ5V3H31lG4+BYr/aQoHS1CY58rMLdMAhvQytljfJd73VgBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO8fp+Ek;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5PISUOx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D984606A32D;
-	Wed,  9 Dec 2026 09:16:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D363E606A31D;
+	Wed,  9 Dec 2026 09:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VO8fp+Ek
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB8141F00936;
-	Wed,  9 Dec 2026 09:16:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5PISUOx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650B61F0092B;
+	Wed,  9 Dec 2026 09:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796807784;
-	bh=qI5R8rbOw+F0Rq1SyfIcsW6ack5TWOmZdvwXltl01VQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VO8fp+EkWHkm0aKAnsvccSdzunCe4CBxzAJ7n5ODo6Jrcv1vXgDzOLfvu9uk9Yca7
-	 eoTNh/1inmlGdH7lksckRKQD2z53i1se7idT6ZjWwwYbLuR91rQiQkS4PFTx50P7um
-	 MJW5MTG9VHs2rzLvIEsNZMi4pBriXY929Fj8eq2jjwpO1Ns5rBosDxGCj+Tgp4/SQ1
-	 eafQTWfK42b3DHgL8yt9PdU09+R8AOx763rjawLomYtOT8L4DLbp+IugQNLV9TMycC
-	 1XjnUef4VJ5vx3v8Qob+O3UfYn3u4rktOB7rSCu6ViOVoA0gNWWBj+cHAO3uX6pIgN
-	 lNVmqkT6cfFBA==
-Date: Wed, 9 Dec 2026 10:16:17 +0100
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Leo Yan <leo.yan@arm.com>, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	driver-core@lists.linux.dev
-Subject: Re: [PATCH RFC v2 8/9] iommu/arm-smmu-v3: Add IRQ mapping
- -EPROBE_DEFER handling
-Message-ID: <axkcYXOX1VRWE5Zp@red-moon>
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
- <77b863a4-0809-4e67-832c-d8aca811c3cd@arm.com>
+	s=k20260515; t=1796807794;
+	bh=4ZdcAuKF4Q4UgrLLYcWnrDz/A41w9DmTIVAfRndqobk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=L5PISUOxlK5hITRLivYASmYZ/ggjpCl098kiwQeZYUxxOw78+ajldUvUg/2ohK7Jc
+	 hfvb59tpEcFlCByhT99Q+AqpVUPrsUt43d77/ish1ro0PPVTudPn3Bv3X0OYBYbL6r
+	 rUzI5DQ+N8FisQrkKIUtfRItJ/OBAm7UaeEPllFmmb2czT10ALGOnVhvQsDH+P9kO0
+	 a7TPmA7+UdMUz3PtyjjTnZL4CpAcfrKd287GrukhO8dkWcVEK9wfYcsVHDmlvIIsdl
+	 17Esq7ejAtlhEApNYL2Jy8owzmAh0EBJY1rac+S70yn1Dwp2eDR08IMnWP3Xicq+gz
+	 AvoSliPPqgtSQ==
+Message-ID: <4c45fdb6-94ff-4b8a-bff8-7cec14758cd1@kernel.org>
+Date: Wed, 9 Dec 2026 10:16:30 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,107 +51,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <77b863a4-0809-4e67-832c-d8aca811c3cd@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] hugetlbfs: fix symlink creation always failing with
+ -EINVAL
+To: Yili Zhang <zhangyili01@baidu.com>, muchun.song@linux.dev,
+ osalvador@suse.de
+Cc: linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261209072244.1614-1-zhangyili01@baidu.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261209072244.1614-1-zhangyili01@baidu.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 04, 2026 at 06:59:18PM +0000, Robin Murphy wrote:
-> On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
-> > With the advent of GICv5, IRQs mapping can fail if the interrupt
-> > controller the wired SMMU interrupts are routed to has not probed
-> > yet when the SMMU driver probes.
-> > 
-> > Handle -EPROBE_DEFER gracefully for IRQ mappings failures.
-> > 
-> > Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> > ---
-> > Cc: Will Deacon <will@kernel.org>
-> > Cc: Robin Murphy <robin.murphy@arm.com>
-> > ---
-> >   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 43 +++++++++++++++++++----------
-> >   1 file changed, 28 insertions(+), 15 deletions(-)
-> > 
-> > diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> > index 6d4520c47308..602a31ea3bd1 100644
-> > --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> > +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
-> > @@ -5779,13 +5779,26 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
-> >   	return ERR_PTR(ret);
-> >   }
-> > +static int arm_smmu_get_irq(struct platform_device *pdev, const char *name,
-> > +			    int *irq_out)
-> > +{
-> > +	int irq = platform_get_irq_byname_optional(pdev, name);
-> > +
-> > +	if (irq == -EPROBE_DEFER)
-> > +		return dev_err_probe(&pdev->dev, irq, "failed to get %s IRQ\n", name);
-> > +	if (irq > 0)
-> > +		*irq_out = irq;
-> > +
-> > +	return 0;
-> 
-> Might it be simpler to just return max(irq,0) by value here? Such that:
-> 
-> 	smmu->irq = arm_smmu_get_irq(dev, name);
-> 	if (smmu->irq < 0) // can only be -EPROBE_DEFER
-> 		return smmu->irq;
-> 
-> Or perhaps it's just me and the fact that I'm never particularly fond of
-> output arguments...
+On 12/9/26 08:22, Yili Zhang wrote:
+> hugetlbfs_symlink() stores the target through page_symlink(), which
+> calls a_ops->write_begin().  hugetlbfs has no write path, so its
+> write_begin() returns -EINVAL unconditionally, and symlink(2) on
+> hugetlbfs has never worked.
 
-Sure I will do.
+Why do we care?
 
-Thanks,
-Lorenzo
+-- 
+Cheers,
 
-> Cheers,
-> Robin.
-> 
-> > +}
-> > +
-> >   static int arm_smmu_device_probe(struct platform_device *pdev)
-> >   {
-> > -	int irq, ret;
-> >   	struct resource *res;
-> >   	resource_size_t ioaddr;
-> >   	struct arm_smmu_device *smmu;
-> >   	struct device *dev = &pdev->dev;
-> > +	int ret;
-> >   	smmu = devm_kzalloc(dev, sizeof(*smmu), GFP_KERNEL);
-> >   	if (!smmu)
-> > @@ -5833,22 +5846,22 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
-> >   	/* Interrupt lines */
-> > -	irq = platform_get_irq_byname_optional(pdev, "combined");
-> > -	if (irq > 0)
-> > -		smmu->combined_irq = irq;
-> > -	else {
-> > -		irq = platform_get_irq_byname_optional(pdev, "eventq");
-> > -		if (irq > 0)
-> > -			smmu->evtq.q.irq = irq;
-> > +	ret = arm_smmu_get_irq(pdev, "combined", &smmu->combined_irq);
-> > +	if (ret)
-> > +		return ret;
-> > -		irq = platform_get_irq_byname_optional(pdev, "priq");
-> > -		if (irq > 0)
-> > -			smmu->priq.q.irq = irq;
-> > -
-> > -		irq = platform_get_irq_byname_optional(pdev, "gerror");
-> > -		if (irq > 0)
-> > -			smmu->gerr_irq = irq;
-> > +	if (!smmu->combined_irq) {
-> > +		ret = arm_smmu_get_irq(pdev, "eventq", &smmu->evtq.q.irq);
-> > +		if (ret)
-> > +			return ret;
-> > +		ret = arm_smmu_get_irq(pdev, "priq", &smmu->priq.q.irq);
-> > +		if (ret)
-> > +			return ret;
-> > +		ret = arm_smmu_get_irq(pdev, "gerror", &smmu->gerr_irq);
-> > +		if (ret)
-> > +			return ret;
-> >   	}
-> > +
-> >   	/* Probe the h/w */
-> >   	ret = arm_smmu_device_hw_probe(smmu);
-> >   	if (ret)
-> > 
-> 
+David
