@@ -1,142 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.0
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796802343;
-	b=IlxXL/tD5Yq+AAZTESnOrUXT9eWw+2nod5L9/vDVjsDnNiE/BF0FZD9XfisrITHrIzQA
-	 D6vmG62t41VIaiMJb1ZgwyHVdvmFMRijY01EGMMIGtvgejrY4P/T/vBJ7pnZBF0WX5C/I
-	 q6qXCfuy4Yw45kZ7YJ2dgje25IRU4u0wxrLa0O0osMg5P5wpSUfGb88mkgnaNjMqCc5Fz
-	 2ErUvLB6tXGvJ2Z8FOLv1/mmkU1oY4RbNiBrXvQiHdusPM+aGshvkQJ4pgTAyPoHOrugO
-	 xYmotB/ib1C71Lcn9fkIvPCytVPL4kT214lxO4pXtPT5c4zIwyAZnYxOLy/OrIwyVow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802343;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7ERI39HZQhP0CnRh2/3Fp++jy3++thtFzqdg0pBI3Eg=;
-	b=bR9oA0+RTq5jqW758PdlnwxN8pYLn2KoQgjYwjVBj4EsmIXFhKmtb9VC9ZlkW9Ew6DBS
-	 6ryqqqd56bvSAU7s8wO+k0RiRfeXVddOyoH0sxT4xHgqHOgu0fL76LjveE+Up8hi7zfkD
-	 3g4uAUHHFsPqaHKxOreAoMKuFvKE7VtunekDZZzw9FezqLJiHENicLSrmIdYlbFQB/zQa
-	 /aEjJ4Sa8Y5kPk/OyUWYTp9fL219fl5hfumF/XN5hdU8epH8tIDsVZdf0aZlOVQdPyfqc
-	 9HrcjrbtRd/60F54TcQ6xnSI29YQ8aYd69bW//L4vxRUmtVd2imgaq2NShGjbgqsfMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=niadI7hF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.0
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010000.outbound.protection.outlook.com [52.101.85.0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796802363;
+	b=VIv3iUFavOqvvAAypL6da+OlycbpfdFqCGW8sEfGBW/jNr4qZYEHmaiOpHF9l3GP51Jb
+	 yWV6DJXRT71tIY82a8RRQkTSUOIoWxTYAas8SbjVrwQWdkAtQ8cboBHqKPNuW4lj082L5
+	 /ZdvTwfHfOubry4w0svd6q/gIJ0shmM0IGqKQWiL9TCuV9IvoLCg0ooXlNgSqU7wDmpGQ
+	 sbdMP6x3LNcoPL7M6rjMbDNN+UenUqDXxxcOZIPNxZqm36m+sEzVCMIAOQ5P5jxkqobrG
+	 aDA8sf+7IB6vs9A7vFKJnqHYykdHTC72+VCwvABWnAOWUT6BJZr8x2rWVzSyZR0DJdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802363;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=z5zEwgiyHdpnsl2wSqgVxGxUOH09NGN8wWuWaM4mie8=;
+	b=cpi9E5kLgqA4vV8b2xBsHZlYiIGVaxmCGC3BIYwU6mMNr/YeMPl0GZ5hGbt2DabsrE3S
+	 6b5VecKwpWApvsy4ZnYf5S99rnEUA7xKnFoDWpk3zAgnnWTrbZFjObtqPkwYlH0aErFmb
+	 WrHHK7JE9pC+LHdT+daPafk0T4t1SE6AroMN/HEYjjGBxB9iNXQs+RC8OMNzfBfgUljGa
+	 BuxhIKIAgvWKglVfg1VwuZrFsSUrE4fG0wK7P7a/B3OReIyhnyH/kgWAqckfOHAfYz1EE
+	 XWMqS422HPbmiQB9BpKQxXGXVTvxx4lpl0vwdfq4A0csuQl9BiNlLP+Mxxf3VdbOuHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCYMMG96;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAB4606A31D;
-	Wed,  9 Dec 2026 07:45:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AAB4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A3E606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:46:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=niadI7hF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tl9txxU/8oN3FR5mc8ficXMsgj+3nF+C2OeYBCedjH0ZsWeBpuMi824CX9qbLokuyDIoj/WZVW6V/gzOdimbMcE0RZpu488/eJfLAriTo4o7YlI9/QuxvhAZ3RDTYfbm6nMomI0aShzGrhxdyfsSNwXnOHRnbgmxlc6to8Xa94Tor4zTjfMEXrfM7sz/gu/3IsR7NG/FfNbMWdG6BnyRPR6Zdq3Wav520NRS3d90HjcIxhpSgv2OXG9C/oCPsr3bOyCic31pPbZ3wjLUjn2/gXM3NJzKwKAypiwChHg3ekZn7wvijTb4shTUIlrDhZm8TOvWe5xUkKp3NonVsBHSvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7ERI39HZQhP0CnRh2/3Fp++jy3++thtFzqdg0pBI3Eg=;
- b=Y/T9z6coOnGq5GzOAd6NFeFQAl8GdzpumEeUTfR1ZhgdqkqwvRZhDlQnANHngQQZyPQpcD+msMn8jZafr3CTh59u+TRV2vkSTR5niiIVW6LxEiLzGJSa/iFTKPw0KixK9opDt1M2+BvZ0JizRlXceX0+tnOz/1PqwdqiFKFbB5YfiyetQUQkGmoB7fDcXFdgGH7MqtBEwI9OoamtKuh3r2AL/hPOXfly9+XxeU7eNi90gHup8yxRx4dIK3uNnitlzlxKMmZkngZaLMTXOJjQfTqemY3et3nXqf06SQv68WSqBQlcP4KTLhVHv+olLDlcvkwmjVDOujuURkpPXcgBRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7ERI39HZQhP0CnRh2/3Fp++jy3++thtFzqdg0pBI3Eg=;
- b=niadI7hFdmkqhlVfbQ8snlc9+FvSxH93J8OZzcgwMoVe+iYpvY4DVDJT34rTT8/rzPcWPiPkFP7q13dZDYcEXYcUVhoqITiUp0zPhH1yq+2c91X/KBfGvXVJJ0Dz+2PSJIcbfaA7ejGyBuzcEYakjuXPnF8ojAZtRh6W26hvR8E=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS5PR12MB052986.namprd12.prod.outlook.com (2603:10b6:8:47e::11)
- by CH3PR12MB9080.namprd12.prod.outlook.com (2603:10b6:610:1a7::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 07:45:36 +0000
-Received: from DS5PR12MB052986.namprd12.prod.outlook.com
- ([fe80::4e51:5777:a687:af48]) by DS5PR12MB052986.namprd12.prod.outlook.com
- ([fe80::4e51:5777:a687:af48%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 07:45:36 +0000
-Message-ID: <01933fe6-d2a9-4cd0-910b-3e0f93a7769e@amd.com>
-Date: Wed, 9 Dec 2026 08:45:31 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: zynqmp: Disable DP for Kria SOM
-To: Rob Herring <robh@kernel.org>
-Cc: linux-kernel@vger.kernel.org, monstr@monstr.eu, git@amd.com,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>,
- "open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS"
- <devicetree@vger.kernel.org>,
- "moderated list:ARM/ZYNQ ARCHITECTURE" <linux-arm-kernel@lists.infradead.org>
-References: <ef31d389e963485d19ea5837d442ab0b1ac39b6a.1794574131.git.michal.simek@amd.com>
- <20261208211859.GA2561624-robh@kernel.org>
-Content-Language: en-US
-From: Michal Simek <michal.simek@amd.com>
-Autocrypt: addr=michal.simek@amd.com; keydata=
- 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
- mpwx1d8=
-In-Reply-To: <20261208211859.GA2561624-robh@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR05CA0027.namprd05.prod.outlook.com
- (2603:10b6:a03:33b::32) To DS5PR12MB052986.namprd12.prod.outlook.com
- (2603:10b6:8:47e::11)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lCYMMG96
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so173923a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:46:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796802362; x=1797407162; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=z5zEwgiyHdpnsl2wSqgVxGxUOH09NGN8wWuWaM4mie8=;
+        b=lCYMMG96IQC5J7sx0SHAhlWaNsb+6dctSSYaMckm8eCi7v4zBwhT6Rq9flaP7Og5/U
+         PiS5mff8y6PKPSlL6ogvtVtk25gfy1H+FwqZJGVimcDXodpIzToXJk3hEykcBl7dmNej
+         1NTEbt252gWXVlV0MAYOE9D1zHpG1tJQ4fT3OKlY90LvqSEMjCQ9qmj0emCwnZ4de3z2
+         SEulxF4RTdhdUyUuRooY/EzRqnPMEHTQ1Dd7n7SWkko/aaxdlTUuJpLa/OhXAX5HkwGN
+         RFD8Mqsthqxy07oYrPhacKjqe4tM0XtfZpOZ+OlGenMP5C1zWQT4nr3UmTXAMwr/4uOe
+         dJMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802362; x=1797407162;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=z5zEwgiyHdpnsl2wSqgVxGxUOH09NGN8wWuWaM4mie8=;
+        b=AirPAv1g2jfgVO0F3AQYNDuO7WrQpZUxWNk5QcHx6iA3tdDh6vBJQyLRURX6nCmcbY
+         AZ8Q3W5W2Smki53cdYhon5FMTyG6wbuLDyWJyhH/ftXqfAOK5Q9xp7Bfim0YiNx5WhKC
+         kkbvlDhqpocuNcqHJWKrHmkzdrcj3lF8aYuTCeJRJkOmMZleUX/YL8mi6XQAJr2ikdD8
+         7w/gXrn1OQRaSsYzugQdJNgNkNQ3AwNtoInkpg93OAHsi2D9cphpKJwdRvtoGyzFr8dn
+         Lr/YFL4ReydnmKiorZJhNbDtSUsqG/LmMbsLm2THOk/JZ9aTgKDk1zG8GAXPmV7PAHyG
+         5F6w==
+X-Forwarded-Encrypted: i=1; AL+hErHu7k1ohl2KXUZTpmlWqjBt80YrnCU5AN+UrYOrTHdBiF9uwvnj9WOwgaF1I/4bVssluuhkrmnTD46JWu4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3wT8ETx6TudtIS+f+O6NvdhUfxP2oRY1DIDx9HJY5KJZMkK1Q
+	7QFmXQvtY7673bBiQLLdonLlcsIFhbdceU8vGSoA9luQ91vcvM6J0ppH8IYvGJTNHZn060B9
+X-Gm-Gg: AZFdTZfQF0D8N1p43Gfy0+eu/SGcEvHnERbB8m5vrC3WnEV9+iuzfLpMODb3aaIb+5w
+	MuyVDzlm8eOKQwFDPaNrCjeCrWfgoCe42HQ+01HdyQJR4vM1JLsRjdrVi0FZLugFA6JNifpCCpM
+	DTn21TRiP4CZUe3gHaqE7CiD7FIlxtyOm3ya1DKnSYjNRN5pcYfk2CDwVXdBwanrNvSPzkmJIzb
+	+gjWiHaqYziFn4Bc6rz/rzFkfbxtURZGTl1M9u+4ESC4tYPZtm83NHV5w99j5/kQcFshJvz90FA
+	6pQURd92gAoeTiyJwGYFZvV1FY7+sEVMs9ULcCT1PhctaDqSuDAWhzhKeykheSlUMdaNi3z7Jbf
+	zmK34ylnJdntEtdxVHkSpOFy+H5xFbcJ6eskby/7/z1CVU7RmDM/mbX1wYBmyx+s+WyGFnanGj1
+	5X+LZtv94lqcwWGWcMQE1lPEzC24kdUvPVuP+pLpvz5r9CSFteCxIWM4VCPfCJP6OAmiN4wp0Os
+	h3Vx+hh/Q1IGNuGFSj9366wuhC8eF3cBFJ/ugPHz04nNoWLUlhnTACjUizld3MjoZ9XpGknPbyB
+	MX0IRXCSJ0ZUJY7EvI9P0do1A8DrqqaZCD7EVqkSC5vyS97D
+X-Received: by 2002:a05:6a20:2444:b0:3e2:99ef:ae97 with SMTP id adf61e73a8af0-41c56ca507fmr2156617637.12.1796802361495;
+        Tue, 08 Dec 2026 23:46:01 -0800 (PST)
+Received: from LMmOS-ACMY47NJV27 ([187.15.103.185])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1746fde3bsm948474a12.11.2026.12.08.23.45.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 23:46:01 -0800 (PST)
+From: "Hoa X. Nguyen" <nxhoa96@gmail.com>
+To: phil@philpotter.co.uk
+Cc: jay@artiphishell.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] cdrom: bound the device-supplied offset in cdrom_mrw_set_lba_space
+Date: Wed,  9 Dec 2026 14:45:56 +0700
+Message-ID: <20261209074556.14744-1-nxhoa96@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <axj4o1WQhC4BEyji@equinox>
+References: <axj4o1WQhC4BEyji@equinox>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -146,82 +97,252 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS5PR12MB052986:EE_|CH3PR12MB9080:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2f726d8c-a5b3-4eb4-de4f-08df55c86978
-X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|10067099003|18002099003|22082099003|11063799006|56012099006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	AVLwsl2wZcbR85z3z0Go1VVlcnupM8h0kePYjpDYLOabAPu4LrdCbg7nYcwAi7qdB4BBd6Sr+WhgWdMakM56tNTxwEj8tCdDgsLEjQZK99eXvDqVvjgihDKyBTckVrdBxg0gAwTmfY/ionUCOr4fxQDqIRIULNG4Y4FjBLVaGyUjcgiSJDOY2Vk+0IrbwU1XmfdBOqTpSc9YqdmHeRflxfbsiJbizDAHhTJK/G9uRSGXaycK2FKWVk4NFY9Xh8iHSuHAvgtltzRXQrQF+P7FhMECnIwsEabhycJ2TCL6yA+vPCotxIo2XNRCs6UHNxIonbXFRtt0lZUih32v4nzoFOKJw4BFZqfh64QnG04PGm5O7p3cWSl56IXePSKllkTjYkKnR0gaEQF6g3MNhz5xxV3sBGBSJHWq+fZ+QeL7AY5EmlV02v7HhGEG5VPeeFtYQZbOEwFfsi171qa7/QFvvjb1Jw7Ri224xbAo2mPuaMZ706uUqBdG4mXMPyaXksgSxCSfrf0lNan8bKc4gHbXsQc+ID9CKti7PnRGZtFBASffqq/S7FY/QnXatDj8oFYYQFL87z3VTyb/v2gqWNfqHefxIOt8jix2C3uDur1vm+6WXwKyjJ5D8yh6W/BYmEYP68HWUyZHJUbUEoQlfJQo6Tju1C6hcNJHwdLA+Ak8Cj8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS5PR12MB052986.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(10067099003)(18002099003)(22082099003)(11063799006)(56012099006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RmJlM0QrYlBYdzA3WUYyS20zMVM5ekl5Zll1RWFtek1UK2E3cTN1NlV0NWpm?=
- =?utf-8?B?emtQVWs5Si83OWdFdUtSM25iUXF3QThMVVNnd3RrZ1R3dTM1YXlYYStLNUdv?=
- =?utf-8?B?ajljejNybHJvcmtlUi9PMXlub09SMnpMZVJQL3pkUHRIcWNNdXMrR3F6NXl6?=
- =?utf-8?B?QzczRDlVUm8wU2lITGNJTWdZbitaWExmUGxFSThEWUZxdWtFTjNNVklaTlJW?=
- =?utf-8?B?K0N1MTJZMVNPSFEva21vVzhiL21kQzhqNDRORHhqYnZxdm1DTy9qc3FZUksv?=
- =?utf-8?B?WTB3MUdQbnFleVh3cS9YcHJUSlMyeUFoV3REbkJlU0lzakNZYUVERCtRQ09j?=
- =?utf-8?B?U2pTZ21OcWV0K2taK1J2Qk1FcXN6ZDYyKy9sT3M5Um5rcnFXY2dpUkl5SVFz?=
- =?utf-8?B?dWxoRUFoMmZtcUg5bDdqZTZGY3gwMHFTY1BCc2l4Vm84VHNTd2JIR1JMRVZ6?=
- =?utf-8?B?ZUEvaVhQa21GZWZBZFR4djNNcTZCenNzb1liZ2NORjdnYmxJbjNhSDYyQmJL?=
- =?utf-8?B?eGp2M1V0NVVoVlhoRGZwN09JbVdTdHpxTWtPRzVuLzBieGhMSGlOQVl3ZEZH?=
- =?utf-8?B?SDcrY1JKVmFVd1lFZXBVcjhIK01qN0U4RUVvSDJmdWdVQWZxMGx1LzY1cU5Q?=
- =?utf-8?B?YWdFbXJCSncxRGIrZUNWaWJKYVlCQUNqOTdIa3hNZFdyVUpyQXdpbDhOZlhY?=
- =?utf-8?B?S29SMjJoSUtXN0xjQVVrdk04KytLNHpCa21aQnRDVHg4NWdPQVBNVHBSam5C?=
- =?utf-8?B?RndEdGdkb2MzTVBYQWd6WW8xSDZoNXA0Qk9zYjhaVmoyZkVjZ0hWWjMwekJi?=
- =?utf-8?B?elhndVR2TnZBZExubVZKTUFVWE9aMlJYdm4yb3lDUnd1cGdLT2pwWW55N0dJ?=
- =?utf-8?B?WmREdmhCMkVqSktidVMrRDdyTmU5UlVYS0w3aWx2VTBnOGV6SDFPWXR1L0ZO?=
- =?utf-8?B?VVhEOU53NDRkM1JuR01VQ1JRcjNBbkRZdU1GczJPOHlYZlNOTTNnc0VGRlk3?=
- =?utf-8?B?YzBIQ014ZUJPRXpidHNVUHlVdU93cjFlWVJhQ0xtbHpybVJLb0lzV2d0MFZ5?=
- =?utf-8?B?WllhQ2ZuMEhlNHVYUHNSeTFkZkdUUkY3MTIyNFhhdXRIS21mRk5qM2xKNzZ5?=
- =?utf-8?B?M0x4VEVrejU1ZWlmYzlDWHdPN1dRcUVFanVSMUJYb1lacWNNQ3VkUDJ6OHg3?=
- =?utf-8?B?eVBZMEdSSUVWclN1dmcyQUV2RW1PdGxLOWJ6RFpadm90QlQreXB1UENrWktt?=
- =?utf-8?B?bzBnUHZXTVhNendrWElhdkF4NDU0ZWs1ckJsSkJzU00xWk5FYkZwMFZzbkhw?=
- =?utf-8?B?RmNBTWVhRVRTZnRXOTBhSUtwUHdCTjdmS3FBbUZ4YldxRTl2UThiRWhjSUFZ?=
- =?utf-8?B?aWU5cWx4a2lzUXBWS2Izc01mSlVaMjQvRWNIVkk3RG5Za1dzZkRKb1N2SzRr?=
- =?utf-8?B?TTh2cEZINEw4azkrNFJSL3Fhc3Z2VlFQcGJPeGwvbUNVY1RZMXBQYnhIYXpi?=
- =?utf-8?B?VDBiL3ZXS05VOVNEN0VEZkkwYUhYc0NTcXRqM3pZTE5ZZHE2eFh5aWQwQnpB?=
- =?utf-8?B?Zy9LNG1VQk9xUW5UT05VMDArRGVHZjJBbkZMclAyeEZENjYzK2hWMUptcWpM?=
- =?utf-8?B?M2J3a05lWjZZWlFpY2NnRklSUHhVRnNRd05lWmtSMUY2ajQ5b1R0aG5ZbU1E?=
- =?utf-8?B?Syswd2ZRQ20yNXpiOUFXMWNlaEV1NXk4SFM2RGlSdDU4eE1VeElaVnJ4L2p2?=
- =?utf-8?B?RHZFZmNZVUZoR2dQM1l3TEhBeFVaWkRGRGJlWElVdklNb3JZQVlGbktjSi8v?=
- =?utf-8?B?NnZCVno5bkkwaVB5cUhJSmpuL1NydFc4VWNIZkxTQWtQcDA0WkFGekNGci84?=
- =?utf-8?B?ODU5cHZlbjZjaUtxL3NQbUJJVm1sRkl3ejdBdmozSE1SMnVUdXVsWkNkK2Ru?=
- =?utf-8?B?WSs0ei9zTCtWY215ak9HdlBlTkdJR3g2eEVvZndoYTUxNHVNN3FMeG0wdTA5?=
- =?utf-8?B?Q0VGa21ham91bi8yL2tYOTFNdzUxWUROc3o0R0ZmYUJzcjc0RzIrM25Db3Nz?=
- =?utf-8?B?QTVaclcyam5qdE13QXVONUlKTU81TUEvR3JONkJCRHlENDdKM0p0UERrMDhi?=
- =?utf-8?B?TEpKSEhldG5MRTJRMkRUcVRTNG5ZOUpnd2pyYk5tOGYxcTRtUHhqSnhpMXY4?=
- =?utf-8?B?dW9sQ00xN1d6N1lJOS9GZU9mOWZ2NGE4NkRJeTNxMUlNRjRhMlBycndKSEdF?=
- =?utf-8?B?S2pld2Z5K3BVRDUwUk5VdmlSb1MzQnhhTDZYRm9DWklqZUpaRUlsUThtRzJK?=
- =?utf-8?B?NXZQR2Z0SXlMcUdpaTBKWFhXK1JiMi92cm8vT21paHhEM2o3WVRpZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2f726d8c-a5b3-4eb4-de4f-08df55c86978
-X-MS-Exchange-CrossTenant-AuthSource: DS5PR12MB052986.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:45:36.2522
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0EjFu7RgHA5tEv1xEb1wfe5T1uQSpNN3NgYyEZg3ndrQ02Fc6uj4RGL9halXpKxB
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9080
+Content-Transfer-Encoding: 8bit
 
+On Wed, Dec 09, 2026 at 06:43:47AM +0000, Phillip Potter wrote:
+> Thank you for your e-mail. I'd be interested to see your patch for sure.
+> I haven't yet passed on the original one for inclusion, but was going to
+> do so.
 
+It is at the bottom of this mail, below a scissors line, so "git am
+--scissors" will take it straight out of the message. Against 36727e33dc6a
+it applies with git am, builds clean at W=1 (x86_64 defconfig, gcc 15.2.0,
+drivers/cdrom/ only) and is checkpatch --strict clean apart from the
+missing Signed-off-by, which is yours to add and not mine.
 
-On 12/8/26 22:18, Rob Herring wrote:
-> On Fri, Nov 13, 2026 at 01:48:53PM +0100, Michal Simek wrote:
->> DP is enabled via DT overlays and there is no need to have it enabled for
->> SOM only. Schema validation also reports that phys/phy-names are required
->> property which is not valid for SOM only DTs.
-> 
-> What about the ZC1751 DC4 which has the same warning?
-The same warning but fix should be different which is to define missing 
-properties instead of removing it. Will look.
+Two things to say about it, one that matters and one that does not:
 
-Thanks,
-Michal
+ - the block descriptor length is rejected, same as his. If offset + 3 is
+   outside the 16-byte buffer there is no in-bounds byte to store to, so
+   refusing is the only thing left. (-EINVAL rather than -EIO; I have no
+   real opinion on which.)
+
+ - the mode data length is clamped rather than rejected:
+
+	cgc.buflen = min_t(unsigned int, size, sizeof(buffer));
+
+   Only 16 bytes were ever read in, so sending more than 16 back out is
+   never right - but a value larger than 16 is not by itself a malformed
+   reply, and that is the part I think is worth five minutes of your time.
+
+> Regarding clamping/the size check, Jay's patch looked fine to me,
+> but evidently I need to educate myself more on the meaning of various
+> specs :-) In terms of breaking compliant drives, I'd obviously err on
+> the side of caution there.
+
+Here is the actual wording, so you can check it rather than take my word.
+
+The point is that MODE DATA LENGTH is the length of the mode data the
+drive HAS, not the length it just sent you - and when the allocation
+length cuts the transfer short, the drive is specifically forbidden from
+shrinking the field to match.
+
+SPC-4, clause "Allocation length":
+
+  "The device server shall terminate transfers to the Data-In Buffer when
+   the number of bytes or blocks specified by the allocation length field
+   have been transferred or when all available data have been transferred,
+   whichever is less. The allocation length is used to limit the maximum
+   amount of variable length data (e.g., mode data, log data, diagnostic
+   data) returned to an application client. If the information being
+   transferred to the Data-In Buffer includes fields containing counts of
+   the number of bytes in some or all of the data (e.g., a parameter data
+   length field, a page length field, a descriptor length field, an
+   available data field), then the contents of these fields shall not be
+   altered to reflect the truncation, if any, that results from an
+   insufficient allocation length value, unless the standard that
+   describes the Data-In Buffer format states otherwise."
+
+Mode data is named there as an example of exactly the variable-length data
+the allocation length is limiting.
+
+SCSI-2 (ANSI X3.131-1994), 8.3.3, says the same thing in one sentence, and
+it is the one worth remembering:
+
+  "When using the MODE SENSE command, the mode data length field specifies
+   the length in bytes of the following data that is available to be
+   transferred."
+
+T10 has put the published drafts behind a guest-access form, but the SPC-4
+working draft sits on their FTP area without one:
+
+  https://www.t10.org/ftp/spc4r36u-temp.zip
+
+(FrameMaker sources of the book; the allocation-length clause is in
+concepts.fm, the mode parameter header in par-mode.fm.)
+
+So a drive that holds more than 16 bytes of mode page data, asked for 16,
+answers "here are your 16, I have 1024" - and that is correct behaviour,
+not a malformed reply. "size > sizeof(buffer) -> -EIO" turns it into a
+failed O_RDWR open of a working MRW drive.
+
+Possibly the quickest check of all is that the kernel already reads the
+field this way. sd_read_cache_type() asks with a small buffer on purpose
+and uses what comes back to size a second, larger request:
+
+	/* that went OK, now ask for the proper length */
+	len = data.length;
+	...
+	else if (len > SD_BUF_SIZE) {
+		sd_first_printk(KERN_NOTICE, sdkp,
+				"Truncating mode parameter data from %d to %d bytes\n",
+				len, SD_BUF_SIZE);
+		len = SD_BUF_SIZE;
+	}
+
+A reported length larger than the buffer is the expected case there, and
+the response is to truncate with a notice rather than to fail. And
+3d676e458fe0, the fix for this same bug class in scsi_cdl_enable(), made
+exactly the split this patch makes - clamp the length, reject only the
+offsets that cannot be satisfied:
+
+	avail = min_t(size_t, data.length, sizeof(buf));
+	if (data.header_length > avail)
+		return -EINVAL;
+
+One more thing about the shape of the fix rather than about the spec,
+because it bears on what you forward. Bounding only the offset is not
+enough, and I measured that rather than assuming it: I built that variant
+deliberately and ran it on a kernel without KASAN. With desc_length 14 -
+the reply shape Jay's reproducer uses - the guard fires, "cdrom: failed
+setting lba address space", open fails EROFS, and no MODE SELECT is issued
+at all, so the published reproducer passes. With desc_length 0 the store
+is in bounds, the guard never fires, and the guest still dies:
+
+  cdrom: sr0: mrw address space DMA selected
+  Kernel panic - not syncing: stack-protector: Kernel stack is corrupted
+  in: cdrom_mrw_set_lba_space.constprop.0+0x139/0x140
+
+because cgc.buflen = size is what sizes both the MODE SELECT and the
+residual memset at the end of scsi_execute_cmd(). Both patches in flight
+do bound the length, Jay's included, so this is not a criticism of his -
+it is only a reason not to drop the size half if the compliance concern
+makes it look optional. Clamp it, don't remove it.
+
+> Can I ask about your methodology out of interest, and how you found/noticed this?
+
+Nothing exotic. It started from 3d676e458fe0 ("scsi: core: Validate MODE
+SENSE lengths in scsi_cdl_enable()"). That is a device-supplied MODE SENSE
+length used against a fixed stack buffer, and the obvious question was
+whether the same pattern sits at the other call sites. So I went through
+the callers of scsi_mode_sense() and cdrom_mode_sense() looking for a
+length that comes out of the reply and is then used without being checked
+against the buffer it indexes or sizes. cdrom_mrw_set_lba_space() has both
+of them in four lines, which is how it came up. (I had not seen your
+thread at that point - Jay reported it first, and that is the record.)
+
+The checking is done with an emulated device rather than hardware. A
+usbredir peer written in Python - no binaries, no firmware - presents a USB
+CD-ROM to a QEMU guest, so every reply the drive makes is chosen by the
+script: INQUIRY, GET CONFIGURATION, MODE SENSE, including replies no real
+drive would ever send. The guest runs a KASAN kernel and a single static
+init that opens /dev/sr0 O_RDWR once and powers off, so a bad access is
+reported with its frame layout rather than guessed at from a crash. The
+same rig runs the conforming reply as a control on the patched kernel:
+that arm selects the address space and the open succeeds.
+
+The honest limit of that is worth stating, since it is the half you care
+about. It is an emulated conforming reply, not a conforming drive. I have
+no MRW hardware, so "the clamp does not break a working drive" rests on a
+reply I wrote to be conforming plus the spec wording above, and not on a
+real one. If anyone on the list has an MRW-capable drive, a single O_RDWR
+open of it on a patched kernel would be worth more than everything I
+measured.
+
+The reproducer is yours if you want it, and Jay's: about 600 lines of
+Python, an 80-line C init, two config fragments and four shell scripts.
+No binaries, no disk images, no firmware blobs. It needs
+qemu-system-x86_64 with usbredir and a kernel tree to build against, and
+it is parameterised on both length fields, so the conforming reply, the
+over-long one and the malformed one all run against the same kernel.
+I would rather send it off-list than post a bug-finding harness to lkml,
+but it is small and there is nothing in it you could not write yourself in
+an afternoon.
+
+(My earlier message in this thread went out under a different display
+name, same address - sorry for the confusion.)
+
+Regards,
+Hoa X. Nguyen
+
+-- >8 --
+Subject: cdrom: Validate MODE SENSE lengths in cdrom_mrw_set_lba_space()
+
+cdrom_mrw_set_lba_space() uses length fields returned by MODE SENSE to
+place a byte in a 16-byte stack buffer and to size the MODE SELECT that
+follows. A device can report a block descriptor length and a mode data
+length that are both larger than that buffer, and neither is checked
+against it.
+
+The store then writes a device-selected byte up to 64KB past the end of
+the buffer. cdrom_mode_select() can send up to 65537 bytes starting at
+the buffer, disclosing stack contents to the device, and the same
+cgc.buflen reaches scsi_execute_cmd() as bufflen, so a residual reported
+on that command zeroes stack past the buffer as well.
+
+This is reachable from cdrom_open() -> cdrom_open_write() ->
+cdrom_mrw_open_write() for any device that advertises MRW write support
+and is opened for writing. On a desktop host a removable-media
+automounter supplies that write-open, so no userspace access to the
+block device by the attacker is required.
+
+On upstream commit fe6ff8d5d675 ("Linux 7.4-rc5"), a build-specific
+QEMU/USB-gadget proof executed an attacker-chosen command as uid 0 and
+created a UID-0-owned marker, with KASLR, SMEP, SMAP, the stack
+protector and IBT enabled. The same chain was repeated against a
+distribution kernel on physical hardware.
+
+Reject a block descriptor length that leaves no in-bounds byte to store
+to, and clamp the MODE SELECT length to the buffer. The mode data length
+reports what the device has available rather than what it transferred,
+so a conforming drive may report more than the 16 bytes that were asked
+for; clamping keeps those drives working while bounding what is sent.
+
+The issue was reported first by Jay Vadayath, and was independently
+found during security research at OPSWAT Unit 515, in an audit of the
+device-supplied MODE SENSE length fields reachable from cdrom_open().
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Jay Vadayath <jay@artiphishell.com>
+Closes: https://lore.kernel.org/linux-kernel/20261111224541.56371-1-jay@artiphishell.com/
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Hoa X. Nguyen <nxhoa96@gmail.com>
+---
+ drivers/cdrom/cdrom.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/cdrom/cdrom.c b/drivers/cdrom/cdrom.c
+index c717e35ea2af..317816e6eed4 100644
+--- a/drivers/cdrom/cdrom.c
++++ b/drivers/cdrom/cdrom.c
+@@ -555,7 +555,8 @@ static int cdrom_mrw_set_lba_space(struct cdrom_device_info *cdi, int space)
+ 	struct packet_command cgc;
+ 	struct mode_page_header *mph;
+ 	char buffer[16];
+-	int ret, offset, size;
++	unsigned int offset, size;
++	int ret;
+ 
+ 	init_cdrom_command(&cgc, buffer, sizeof(buffer), CGC_DATA_READ);
+ 
+@@ -570,8 +571,14 @@ static int cdrom_mrw_set_lba_space(struct cdrom_device_info *cdi, int space)
+ 	offset = be16_to_cpu(mph->desc_length);
+ 	size = be16_to_cpu(mph->mode_data_length) + 2;
+ 
++	/* the device picks the offset, so it has to land in the buffer */
++	if (offset + 3 >= sizeof(buffer))
++		return -EINVAL;
++
+ 	buffer[offset + 3] = space;
+-	cgc.buflen = size;
++
++	/* MODE SENSE reports what is available, we only read this much */
++	cgc.buflen = min_t(unsigned int, size, sizeof(buffer));
+ 
+ 	ret = cdrom_mode_select(cdi, &cgc);
+ 	if (ret)
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+-- 
+2.54.0
+
