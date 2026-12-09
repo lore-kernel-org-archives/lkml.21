@@ -1,49 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835134;
-	b=cDlDuiw+n31ZsMW7nXeEd38ktPYQjW/B7M/6GI+j5tjLfhlZ03qR5LDBsalSXjoJtsqT
-	 HJb3uPrLrfpu3SGOdrDPr+ShKIEQLr7LnVDlqTpYrgxRQq2qcUNKPVFpsk3FgY+W9PZiQ
-	 GynntgARtulwNaKdpJ6AX5t319YsZDbz2HdcrROrJ3xlsEftZGUY+3Jm09nHz7eo5PNgg
-	 JTfvgy6uTamzwBL19wvZ2uJxGD+biDL7YTu6q4vlkciPsoXlrWLpcp4XdW1BSxf3kJg+t
-	 S5B8c6Hh2fTKMCEpmKzC3P9Pm8vEMtdKfCiVwa9Y7bRgKyKAMCTbhi8ntTE3KG+0PJQ==
+	t=1796835150;
+	b=sJSxzcCJRhjCMMu6sUcXG5EGxuDB07KS96tdbKD+Oa31WmHqXf4ZmsOZEPAtcewykSm7
+	 tOyG31U9MtThFyInXStBmXhPP/o3lLRIj4POZY/aGlQOjiapKQS54LJiJOlASE54HRDdl
+	 +A9p1uDPaKoL6suwVfCY8Imkh9zDxfE9Yn/UQ3rSJ9AolBrQmDTVFYRAH7SSp+PxvQugC
+	 z6HEPB0R8mhq+8gvGyI1vKclnKPBArLbRGs9HN+pQsTa2UVP/7qKTmbxC4SI5TvyCXRQ7
+	 4apkrzMInhCwhZNg60kISUEUwbc2xuA94xyi9N4NNOfClZ9FBpQioVYyi9V/TS7luqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835134;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=w6Mn4B6DR5yKN5VE9YTN6AFv9bRxN+2113mSGNx+ECk=;
-	b=dsrsCOwq8T8s1r3kihMrtYctzgVnqpNHPLDNETjWKwhgmEgq8T46JZl4j34/u4p3Nx22
-	 I1nMTfOh6q3SPGu7DP+qVSlgyFNuBJgleKFCMDKiqvPNxNfpM890k0U1im5GU5Aro7NDF
-	 uo6km6jxxVlZeRylSSC2gZSx9Km3Wb8iQhBeJ1ORDdMfM096LLLjO0y1Im5/tKOQGwNJN
-	 DNTWvsRzDP514WTTdUlhT/uwWwy3sqIHs9C/OdResjwqUMzALvXQAYKgMiVOHH5UBef1H
-	 RY1kN28ezMMr3eh/9M7YXxnCM8gUEPfyMCsdnMOofALbOVxEBJZp6CSGv4eyxp/NHlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835150;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xJg3hwe5sloIacOQY3jsWWHoXDTouwjJM0WDNVu16NI=;
+	b=iTrdjlO+Oc3d5fec6+ytkkRG/enLCI4QJAJ4E2JfPDiNOuK/WrDc6DBxMMMzQU2Q5PPd
+	 3/RSKse9Sy0Dwqlf5d7ZRe7a7YbC73+LYic9+dokgoRzGeBQKNu3WLP18zu7qlp2LA2zH
+	 w3fa4KRnK3rcg5B85iLpoXuijaaQbpOlN41aNAVS/Un0VEx4xfIdWrb5v/xAo64CPkNzk
+	 xi48Osk5O8UDzG4boPoF5Y7VKQ7Ntapk9KoUFsZtq0zQ+7fHDkx3QZe/jKJF/DCAq1zsV
+	 ubR7er9wuP0W2SMjLQ/X4yfD71hhneLYwAR5AdwLNspQBeu/H4JQU2aoPdJ+wpdz1Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaiXZEYN;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1827F606A6B3
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:52:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1827F606A6B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=none header.from=sang-engineering.com;
+	spf=pass smtp.mailfrom=sang-engineering.com;
+	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="G/6F32vX";
+	arc=none smtp.remote-ip=194.117.254.33
+Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8196260A2623
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:52:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8196260A2623
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaiXZEYN
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 897FA1477;
-	Wed,  9 Dec 2026 08:52:10 -0800 (PST)
-Received: from [10.57.33.5] (unknown [10.57.33.5])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5B7563F7B4;
-	Wed,  9 Dec 2026 08:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796835133; bh=87GaXy+DMFj6hpZO9M+ggcBmm+dXoMnHAwthGlWmcXA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=UaiXZEYNyyQ6Q30xr9Sq0nNzvNvxc1qXGe11GTbalBOmZ+pvHG+GMRPDR6LnrPnmU
-	 193v2DW2Sn3WPYjFGwbqTKGbZtghd/3p6qZoB+zKpdaDolIpmCQgi4Mh4FC09p20Oq
-	 /3E4gVXqQZZJToHH2KTOPj6l07Eu5AM8UTRbkBC0=
-Message-ID: <5fd9b23a-2c57-4316-8bf9-693d4c3ccfc5@arm.com>
-Date: Wed, 9 Dec 2026 16:52:06 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=G/6F32vX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=xJg3
+	hwe5sloIacOQY3jsWWHoXDTouwjJM0WDNVu16NI=; b=G/6F32vXflegjNUuHuuk
+	DzD+yDjK4DphC9S0YSWw/0YjJdK4x7HmCBNmXCoz6RpGUiXlJgTJmhoPcH/zgteT
+	OKyFa81buWCwu7lBenIfyvkBojtzhotI5xQMDC/C9XGLDQYFQt7Cp6xoGEx2cLjt
+	T0AfNg7fHRvlxXeod4itcR/zQ2P06o0EhN1SMNHSGmbHTUjYyYTnnwDJaaJbjvAb
+	8QKfOoao4kvFsjYR4yDK+5+BDwo5zTHO6oCy2GezYeYLaAJZsZENqfqC+mSZcHWy
+	VVorddNZtg59jj6D/hRcixNLiHpnv1ar3t88k6RNjuCBVkCvNJnscK7HM6ajrf7S
+	7w==
+Received: (qmail 367880 invoked from network); 9 Dec 2026 17:52:27 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 17:52:27 +0100
+X-UD-Smtp-Session: l3s3148p1@q9ejSDZiCuUujnuP
+Date: Wed, 9 Dec 2026 17:52:25 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-renesas-soc@vger.kernel.org, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] i2c: rcar: release DMA channels when host notify setup
+ fails
+Message-ID: <axmHSV7B4otWSc47@shikoro>
+References: <rc-b1-20261110-vc-182-eee62ef398fd@gmail.com>
+ <ec57d879-3b89-43d0-855d-723086e0a9fd@app.fastmail.com>
+ <8EEA85C0-CEAB-4E68-AC57-4979DCB7369F@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,198 +69,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the
- job affinity
-To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
-Cc: Boris Brezillon <boris.brezillon@collabora.com>,
- Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
- <adrian.larumbe@collabora.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Alexey Sheplyakov <asheplyakov@basealt.ru>,
- "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <gab396278223.0.1795759679613@nirvanahyj.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <gab396278223.0.1795759679613@nirvanahyj.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xT4rmbxqX3AOs0LP"
+Content-Disposition: inline
+In-Reply-To: <8EEA85C0-CEAB-4E68-AC57-4979DCB7369F@gmail.com>
 
-On 27/11/2026 06:07, Young-Jun Hong wrote:
-> Hi Steve,
+--xT4rmbxqX3AOs0LP
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi all,
 
-Sorry for the slow response - I'm rather snowed under at the moment.
+> You're right. I said pre-Gen3 because the driver disables Host Notify
+> on Gen3 and later. I overlooked that the pre-Gen3 controllers don't
+> support DMA, so there's no DMA channel to leak on that error path.
+>=20
+> Please disregard this patch. Sorry for the noise, and thanks for
+> catching this.
 
-> Thanks for looking into this.
-> 
-> Regarding (a), I personally ran those experiments on the hardware and reviewed the results.
+Yes and no. The described situation cannot happen and thus the patch
+description is wrong.
 
-My issue was specifically with the third patch - which claims to be
-fixing something, but AFAICT the thing it was fixing wasn't acually
-broken. Combined with the following patch then effectively undoing the
-change I can't see how the patch makes any sense. Each patch in a series
-is meant to stand alone on it's own merits.
+I think the patch itself is useful, though, because we might later add
+some code which also bails out to 'out_del_device' and then releasing
+DMA is needed.
 
-> The purpose of the testing was to determine whether the two non-coherent core groups of the Mali-T628 can be used together safely, whether doing so provides a meaningful performance benefit, and whether any correctness issues can be controlled through userspace scheduling rules.
-> 
-> The accuracy and performance comparison was performed on the same board and software stack at 600 MHz under three conditions:
-> 
->   Control A : job placement equivalent to upstream behaviour, using only core group 0 (4 cores)
->   Control B : both core groups enabled, with the additional userspace filtering rules disabled
->   Filtered  : both core groups enabled, with userspace filtering of known-risk jobs
-> 
-> Control A achieved 25.68 GFLOPS. Enabling both core groups increased throughput to 37.67 GFLOPS in Control B and 37.56 GFLOPS in Filtered, corresponding to roughly a 1.46x-1.47x speedup.
+In order to not overlook this tiny detail in the future, I'd vote to
+apply this code with an updated commit message. It won't hurt now but
+might save us a leak in the future.
 
-Yes - fairly obviously we'd expect a speed up in some benchmarks if we
-allow all the cores to be used.
 
-> However, Control B also reproduced all three previously observed hazard classes:
-> 
->   - Read-modify-write test (D8): lost updates in 10/10 runs
->   - TLS spill-related test: incorrect results in 2/5 runs
->   - CLBlast FP64 replay (P16): 56/56 replayed program executions produced mismatches
->   - GPU faults: 1
+--xT4rmbxqX3AOs0LP
+Content-Type: application/pgp-signature; name=signature.asc
 
-Again, as expected - there isn't coherency between the core groups, so
-extra care is required to make this work.
+-----BEGIN PGP SIGNATURE-----
 
-> With userspace filtering enabled, performance remained essentially unchanged while all observed correctness failures and GPU faults were reduced to zero.
-> 
-> Regarding (d), my measurements are consistent with your explanation that the hardware effectively ANDs the job affinity with the powered shader cores.
+iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZh0kACgkQFA3kzBSg
+KbYwyg//eKOMEQjZo+UGHjPl9Hw6oOipSWhV6Lf/Z9Yk4+rtbdPwAt7jJUOyY4N+
+ROho9G6tZlFuNMLHSMa8QosVon0HvkjSQj/JX4++Z3U38PCfgYEhRNJ3XrIaZjg8
+ID6ZATUrtEbrufQoKbB3yi3zSzatRtvcJ1qbQggm/oYhC86TtqERGQddJIvJsphX
+RtM+9EMVM62SjoD3rsJDClFPJ6x0ODqvXaxcftD9bZcAjiG8ewZn5mxq6uKCtmkF
+uWZlR6NdS9LOy5CqCS/xxFgGWOubMpnnfX9TacUVpdhtShx3un9YbRXcJ89S1klJ
+Nen6lrWC2msA1YvvX23o2h+k4OwQaJEn67px6Tibg33zcmabXBJoV+OQLwKRyf9K
+PgoEzrlFwfPmfoDgqWitWsk8yGWrncFMFhIXjnyK3YCGeJIIx5QVGRtC7ublFBCB
+KqpqIxjzD4q9hW1g4jm6UTB7SreSST4yUHxdHtX7r9qlrvMRx1AJdqRK8+re13zh
+SlshIyH6KZf4TG1OFDU7YPmT0aQKAyhitZ+xIp7Frql4aDYuhaGvdWqwlHPmiKKe
+ggCuFE2BUPluKAC+5rRvhqzvzUhWI8BS8uBr0Pf4bs0CqE4iDizqWYNODpr4dL5O
+bW2D3rRydebWy8IetvN9ECrUhpm0SoHhbQHKuI9pN+LC10oj97A=
+=IP39
+-----END PGP SIGNATURE-----
 
-What '(d)'?
-
-> With core group 1 powered off, writing an affinity of 0x3f still resulted in only 0x0f of shader cores being active during execution. Performance and output correctness were also unchanged. Based on that result, I agree that patch 3/4 does not provide a practical benefit by itself, and I am withdrawing 3/4.
-
-Thanks.
-
-> Regarding (b), I also agree that 4/4 effectively subsumes the intent of 3/4. If affinity is explicitly programmed on a per-job basis, there is no need for the change proposed in 3/4.
-> 
-> For (c), the measurements suggest that support for the second core group can provide a substantial performance benefit, but a kernel-side opt-in alone is not sufficient.
-
-I'm lost - you seem to be referring to a list other than my two-point list.
-
-> Without additional scheduling rules, D8, TLS and P16 workloads can produce incorrect results and GPU faults. With filtering enabled, the same performance gain is retained while the observed failures disappear.
-> 
-> Therefore, my current view is that a kernel-side opt-in is only meaningful when accompanied by corresponding userspace rules that decide which workloads may be dispatched to both core groups. The userspace side is outside the scope of this kernel series, so I am not proposing such a policy as part of these patches.
-> 
-> If there is interest in supporting this configuration further, I would be happy to share the measurement methodology and observations behind these results.
-
-I'm not against having better support for the T628 - and on the surface
-this series seems like it might help. But as things stand this is
-AI-slop and I don't want to waste my time trying to figure out what's
-valid or not.
-
-My suspicion is that this reply is generated by AI - parts of it make no
-sense. And it's difficult to move things forward when we're not
-communicating effectively.
-
-Regards,
-Steve
-
-> Best Regards,
-> YJ
-> 
-> -- 
-> Young-Jun Hong from Hiworks
-> 
-> 
-> 
-> ------------Original Message------------
-> Subject : Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the job affinity
-> Date : 2026-11-24 00:38:00
-> From : Steven Price <steven.price@arm.com>
-> To : Young-Jun Hong <nirvanah@nirvanahyj.com>
-> Cc : Boris Brezillon <boris.brezillon@collabora.com>, Rob Herring <robh@kernel.org>, Adrián Larumbe <adrian.larumbe@collabora.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alexey Sheplyakov <asheplyakov@basealt.ru>, "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-> On 06/11/2026 05:41, Young-Jun Hong wrote:
->>  On GPUs with more than one L2 (core group), panfrost powers only the
->>  first core group (panfrost_get_core_mask()), but the job affinity is
->>  written from shader_present, i.e. it also names the cores of the second,
->>  unpowered group (Mali-T628 MP6 on Exynos 5422: l2_present 0x11, 4+2
->>  cores, affinity 0x3f while only 0x0f is powered).
->>  
->>  Write the affinity from the same mask that was powered, so a job never
->>  names cores that are off.
->>  
->>  Tested on Samsung ARTIK 10 (Exynos 5422), Mali-T628 MP6.
->>  
->>  The analysis, the code and this changelog were produced with Claude
->>  Code (Anthropic), a coding assistant.
->>  
->>  Fixes: 6e55d273708b ("drm/panfrost: initial dual core group GPUs support")
->>  Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
-> 
-> So this patch might be a valid fix. But:
-> 
-> a) It's AI generated and I'm not sure whether any human thought has gone
-> into it.
-> 
-> b) The next patch in the series basically undoes the change.
-> 
-> The T628 is an awkward beast because it has these two (non-coherent)
-> core groups. So far there hasn't been much appetite for trying to
-> support it well because it's pretty rare and AFAIK it's the only GPU
-> which has this setup.
-> 
-> My own understanding is that this patch is also irrelevant in that the
-> GPU hardware will effectively AND the affinity with the powered on
-> shaders. Hence I'd want to see an actual user report (not an AI-report)
-> that this "fix" actually helps. Sadly I don't have hardware to test this.
-> 
-> Thanks,
-> Steve
-> 
->>  ---
->>  drivers/gpu/drm/panfrost/panfrost_gpu.c | 6 ++++++
->>  drivers/gpu/drm/panfrost/panfrost_gpu.h | 1 +
->>  drivers/gpu/drm/panfrost/panfrost_job.c | 2 +-
->>  3 files changed, 8 insertions(+), 1 deletion(-)
->>  
->>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
->>  index 6081b27829e1..420d224276a5 100644
->>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
->>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
->>  @@ -452,6 +452,12 @@ static u64 panfrost_get_core_mask(struct panfrost_device *pfdev)
->>    return core_mask;
->>  }
->>  
->>  +/* cores that panfrost_gpu_power_on() powers */
->>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev)
->>  +{
->>  + return pfdev->features.shader_present & panfrost_get_core_mask(pfdev);
->>  +}
->>  +
->>  void panfrost_gpu_power_on(struct panfrost_device *pfdev)
->>  {
->>    int ret;
->>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.h b/drivers/gpu/drm/panfrost/panfrost_gpu.h
->>  index b4fef11211d5..78a6270b7fcb 100644
->>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.h
->>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.h
->>  @@ -13,6 +13,7 @@ void panfrost_gpu_fini(struct panfrost_device *pfdev);
->>  u32 panfrost_gpu_get_latest_flush_id(struct panfrost_device *pfdev);
->>  
->>  int panfrost_gpu_soft_reset(struct panfrost_device *pfdev);
->>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev);
->>  void panfrost_gpu_power_on(struct panfrost_device *pfdev);
->>  void panfrost_gpu_power_off(struct panfrost_device *pfdev);
->>  void panfrost_gpu_suspend_irq(struct panfrost_device *pfdev);
->>  diff --git a/drivers/gpu/drm/panfrost/panfrost_job.c b/drivers/gpu/drm/panfrost/panfrost_job.c
->>  index 4ddf4b722ddf..33da86587db7 100644
->>  --- a/drivers/gpu/drm/panfrost/panfrost_job.c
->>  +++ b/drivers/gpu/drm/panfrost/panfrost_job.c
->>  @@ -143,7 +143,7 @@ static void panfrost_job_write_affinity(struct panfrost_device *pfdev,
->>    * Eventually we may need to support tiler only jobs and h/w with
->>    * multiple (2) coherent core groups
->>    */
->>  - affinity = pfdev->features.shader_present;
->>  + affinity = panfrost_powered_core_mask(pfdev);
->>  
->>    job_write(pfdev, JS_AFFINITY_NEXT_LO(js), lower_32_bits(affinity));
->>    job_write(pfdev, JS_AFFINITY_NEXT_HI(js), upper_32_bits(affinity));
-
+--xT4rmbxqX3AOs0LP--
