@@ -1,94 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796794824;
-	b=jfrYASJ3E71GAwlmaNxJ6Z48aRF+GdjHrrfQ6OJ7BXv5C9mZSULLGpRxW79S2YVRkasL
-	 OOX7BVSif4OxzaoN+dN7sLva594/pm/aBCbsmE974E9TRKKae1k4D513rezsOBkmdZGKF
-	 S9bBRN1Ih6mE7Q0b1jbuGdJIWmvVmRG7O+5XiDUJBIkYOjjXDuTclb3K0NAV3c7waD9Fr
-	 pV47hD9MZuo7lmXzyNBTXXxwE9Yc/oZY0NgcUeAtnWAOSOLPRrYLik1MgCM7sRPXdIy+l
-	 z3d2OSTIX1+MGIyzbmIA9cLuHFaOdTrGx8tH33iB01SMTKEXd3A7dV+InvlGuzDAcEg==
+	t=1796794883;
+	b=S0DZgLKpB+p34h39EevLfdIGC40Hx1QFM7ebIYILPmUsrmlTKM9IPqepAMBsbSqBIF4b
+	 HLeBXvxcgz/TyZk5Jam4ROe1qVFGF2IQvHdsvOcVug+K910wE6u2ev0AaeX1FIJOPal0e
+	 01Drykp0bXLI2byspiOSwhtsuXjFUhA4DzAVq4ZejNr6V99YO16+/CVOCABEorJJS7xFO
+	 P5D5EnjrLrQmGr+4Asah8h/bZnqlhaeaGo2x/khgIWHngVa7ieYYBEigGlM3R9jSt26Rn
+	 hTAhy2HBlr4boKX1Mp/5BouivkXykj3YjLTEdhvmsnL0TcPUsL/Y/Uqf3g3gc51PtvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796794824;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=pYs7UZuUPHlr392GFkC7wsajtFABZpO6PYJDHPvIDA4=;
-	b=zfNo++CRiBV6VKnw1FO/E9pOHcsd5CFWpt9pEqXI8xpMwym+dFz52vBGYpAZ1Mz0V93+
-	 //MxyosEoT345rlFKJN5BZdImggIux3GpWN4xVwzy7hb3Iqyp+lFgKJNc34ksoePwvCIH
-	 pSav8Z8D4GxUT0JbnIYVxKvpjws9lQX4i7RDxj5uHVfPNUPH85urDcwrnp4829WS0CMhE
-	 pgjgYzbIX6EUT3ckEB8VwjjY519fY0EayjU+3hoHLp+Yl7UoRSeyfhEawBxic5UTLF1p8
-	 FhJRQjP3s+DKn93gxHOzfHFKXTgei+xH3slL1JCYMZTMemzLcjCbM4Sc391Ajvri3hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796794883;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YBLGndzo57qYJscORFjKwZ5glXDtVsLtGKe+D348diI=;
+	b=1QKLtBoX2gjO8PvoTEE5d2w5zriJKRKL6U9uKEwGPKljycJL1au8dUgWhYwfK/dOdu5Z
+	 Jlll3HVYbqCy6wQC6WupL0D8J4TDN3KieJuoQ75sa3yjXPyGY/E0emRnN8zIS+9AbDrVZ
+	 IVtby6Gah+sBtnGFd4gc69xhnJ98KzLJPEYhKNYtAOUvuaSi1oNLYKB9bVz8MUh9rab/J
+	 sydINHC/YClrmlR9k4fDIg6ZDF0drg/i9F3X/6PxFrV/wDXQeU/7cfAVxexJGAXqmjTnw
+	 dxNslak6IdRp/mMBx7+0A5mqLxkgsu6dBPKUUyC5nE2UUG4qtRSQ7QNZwvdnthzZmbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ly47pGGO;
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HAOsiRmB;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cTz3DIMc;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594A4606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 594A4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5EF9606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:41:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5EF9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ly47pGGO
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso108040a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 21:40:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HAOsiRmB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cTz3DIMc
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B94lYRk495566
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 05:41:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=YBLGndzo57qYJscORFjKwZ5g
+	lXDtVsLtGKe+D348diI=; b=HAOsiRmBCynMT7DgfPj2QuP1UOV4St4Nt0i6fnYo
+	HVM/IYsYat0FWEa57gLbXZ9hE9m16+SnKFWfUkRsI1wlFDtrcak6siY10Fh35CEJ
+	6G6LD/LeZrBEF8qZNw/a6Bw1gkiQHWMnDBnDg/VfoFJ6zHg+AF9soOi/HrU5B6Z0
+	C+q4fPqgjrRJ5LLyjUWDFRNNEanwDwXRoFWiy4bYZmFdcbTOtIOGs3C9i5bAFp11
+	R0BO62QYTIXrsuSj9UR7VMrMuY/UNR9AA3UIPR55mTaazcyAcBHdGcPgfoT/zpnv
+	U4yIKvCwvnt1VKYigoz/z9u058oKGOE7ait+HjrkuZ9wSg==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jej2j3mxf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:41:21 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4748e93b0so102557a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 21:41:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796794824; x=1797399624; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pYs7UZuUPHlr392GFkC7wsajtFABZpO6PYJDHPvIDA4=;
-        b=Ly47pGGOJZ96gYYGt2DTk583CjlLIOl2aom8Q4pBJ4hagFfTqOxEQdq7wimlAwNXBa
-         /AtJ1mCr/y232xLYFQfvw1IH4WVe7g5f99QG6VDXavc6KFchWCiC7tl4mOloSCqxTM7n
-         L1ZO5WqZ880CFKmIpiQn7NUq4Zhmjj1fKuwYxh72fXwFJFnQmdxxe/p+OPLiQBOT2MeX
-         s0RtaLzWjRaH1X8pic6Y1fqhP2v4extZ0qxVqbPoiE1jbZFM5gHWr2hrvAiYfVmNSXAo
-         igSCfPoQUlwAJ1k6mfHtKp5lgvOURW/lEITOdXJl93J+1GchrW9mrMftAAZ7vZY9odo2
-         pObQ==
+        d=oss.qualcomm.com; s=google; t=1796794881; x=1797399681; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YBLGndzo57qYJscORFjKwZ5glXDtVsLtGKe+D348diI=;
+        b=cTz3DIMcCMLhU1gngE6mmjhGo/kuzVvMTOYFXabGZ7+8zOuFrgdH9kh67ZFDymxmCU
+         fY5TZQLYLfxrKf76JLGDOSC1Y/gyZbPEcvP5XPEcVkQtZuUYMbH2i5HxFUvze4y9MDpF
+         Id4bnUjC4AYH2NroE1hbvs9UUD0RtyywFebfpKM9drwv4MB5tmzPDcs6Xne7WibIsq+8
+         yr8nhO6CuAua6/vBufXjMI+t6VU1mIJqK5DDt4A11wrDo1x6DKnTs7Vk5KnjUnVvbQkD
+         zqtZS+42+uJVtYT0os4PTy0hf/ISVrUwzwMEqTr6cZuKmxe7wRF2tkdSq5T+v7r0rQH2
+         tXCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796794824; x=1797399624;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pYs7UZuUPHlr392GFkC7wsajtFABZpO6PYJDHPvIDA4=;
-        b=21uEvDIt4mxgnFHFNwFoFtULz1olVWsMghzwzF3mlpKxGurgtX2vpX9e43gyZwvMVq
-         53+lUxA73VvAX8Rn52x0+9ghJnEA+RKX9RH8rK7I67uJj7FZ4k/FqxSDaKyStmAkJkK0
-         RvR5n/gwm7jipVkL20r6Zp285RFCsE7Nxp+90uFATxQ8Q9aK6xXtTd06/hEDXZnjy/K5
-         TkUCL0DC/klWxtQs+hxH3peDLK4h9O/DWuoZlKKRXVtU4DAdn7QEaX9hQ23w8gxK68wq
-         vOSD6RfDO8+I3b11FjXzSaNILhsNa8iiZ0y+1qe0f5gpRO/1GWU/3eHaeeKQi9Xgttkh
-         GtbA==
-X-Forwarded-Encrypted: i=1; AL+hErEfdIAbzctjBd3i9bKUFCD2PhMWFFw5jq4hKGpoVnB8uUADYNms+C/FPIx0F9DPf5ZqdQGimBXFTSFE3Lw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/j6arL7/uI+g10k5Whta5qQzwboc0kA/4etrMKXzfPGhiyQ5IC
-	4c/ubZjuQqAub1Mq+zDsLeuQkYcyWzc/UNZoIkDmXFui2ve60HTi3EKOgcYJow==
-X-Gm-Gg: AZFdTZej1a+5KkVH3+hs6MjJtkB4j8w54NlwoeDePGHFQWFgOBbUquNF86LC4l6NXeT
-	4srBrn7y+ZMSBgxK6cnzCmdKFWmsGZOftcdeZn6x/Cjgukc0PlPHn62at/2HNT56VVAG5x9uNlM
-	57KgQ9fnf3yTJK8AddcMwjbyLxw5qyy22SVE/isdTVnPqaNdna1iWoujOz+B6aspypgTjs9JNh9
-	UVGKoOziaxn51BM6NS0qHHcl+rjOiKe6haLV1v5kG7uY7+z+p1cMXF8ZbrtiYKhrmsm7ecQjH89
-	F1Pw/yQzZmSdna9ckeTh91Oc5iQWDE3+oOAklicfvzRYquitHPrSxjkBR0QbJciSnmSBGgNe8l4
-	tY9F6hYg7ctniu+EpQVRILhwY3pnBHW4C0hU7JRPcXdLlBtxomrIZ8xYpOp79gNhl4D/6oN5tDY
-	FrrIm9StnsSYt71FWu/kxK7HL/8R5miEgNs2mU3VUksnxqEIfgq2bHVx6c75a1hItlpwge7dffR
-	822HAmSfc+ThD7W5btfaDIxleBQD3icXAKi1x88l26nNAdA6eDRn/grgddASdbEqgGloEtWKnor
-	tiGSYOfifxav26MjVBPqVMCV8A==
-X-Received: by 2002:a05:6a21:4910:b0:3ed:bfd2:7e36 with SMTP id adf61e73a8af0-41c5c8ab207mr1943548637.29.1796794823495;
-        Tue, 08 Dec 2026 21:40:23 -0800 (PST)
-Received: from srsys-zirajs ([147.46.174.210])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce17479b464sm733478a12.8.2026.12.08.21.40.20
+        d=1e100.net; s=20260707; t=1796794881; x=1797399681;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YBLGndzo57qYJscORFjKwZ5glXDtVsLtGKe+D348diI=;
+        b=ovPd6b+BLJFZF/5gTZ9KGHTiyM0qeUb3WTrrQZG5VqjVFDcid60RrnP/45h0AIjT0Z
+         LwMbkkhgRjZqoPpGhV3LBap0h07Flz1EY1lYWxivzYKh5qj+CStJ7xEgXBroWiRd3Hwe
+         a6y9P02bajShnqJysO04xeVEKv+ZGLJWvBTogBLl9DNkN+EX4aL5eSAsSYqXBBa5P7Av
+         7h0lMCiRWF7KE311XrN3Rr+dZ9IdIU345cVxxPr8j+aHayc2g2joDWojdga7hxk9SHMe
+         2zby2BHAzZ+U8G/iDSHj6eP/9X7dpQ/UhSvzlHeybXYmWZunZpP0EDL9QhsPFhQynpq/
+         RxtA==
+X-Forwarded-Encrypted: i=1; AL+hErF5bnn5x9h2tPrI94c26arO6oS+rktfQSag4szreMX8OzA4//SWp0WUlI7dzSPlR/6cXw4tdoMR6MaWFVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCzKCKwzrC9z/rUv1VB9Et3Zi4vPA19kq7fSA8HCI4XfeSRs9+
+	87KBZycQFDSpIqwJCfcLO4BkpEux1BT88RdqZhVluqcHwDVENZM+IIcuhvetjsXUu75cbmsTA6l
+	71AcQS3b9bKuh3MSBcSdafmvMsruXYGyiCaZNREYAXvNqVoHedamWElFx/+cTOJzj7bE0N36kvp
+	0=
+X-Gm-Gg: AZFdTZe7g4aZRC7wF85K5Yu4uKJeyTQdtMBqzFt/XzvC1Kuoi+Mm9BbB7RY2AUU1Zc/
+	lgyxOfmMzKDIbTsy4yIJTN+MUKJgk51GU2sngY3EJN8ltSlhBZsuyGZ8By8/PjCaEhYIRKmLVEk
+	Aa3harZ9yzHNTXLfE0OsFYSLImaDsPaIgDwFU/xO1vED5CUFa6CIYayDdW0ghsrl5fzQ7f3za/j
+	+G/OqG5QOBr7u9yiZnGOu8jmO3QyqjxnMaKwhdCWbGPCTyeE+f89a0iINyTPTGpjbcgP0jROlK8
+	ZUv/KxEVbn1JALh2SGBOb4srhNEN5yXLQeEV5bBvIzAHBsa/9PC95tFPbClBZcqEYREiisl+TPR
+	h2JXNB+IoDBPlh9/DvsbDpdRHzHnOyLQpZlViApG3g2k4wrl3laFQGe6Z6MTmCt7m7YkTB/CWse
+	6jnoVPOd2z1i7AayMrF2oBXvZRsfJii7ateyaBUkkTmp+b5CAzWLMIYYGpdVml9P9vlwJp4isFT
+	+bw0Y8cQ5gyijhxM5T/vyITOE8=
+X-Received: by 2002:a17:90b:3bcc:b0:3b0:9984:18c6 with SMTP id 98e67ed59e1d1-3b8708bf19emr3128289a91.3.1796794881105;
+        Tue, 08 Dec 2026 21:41:21 -0800 (PST)
+X-Received: by 2002:a17:90b:3bcc:b0:3b0:9984:18c6 with SMTP id 98e67ed59e1d1-3b8708bf19emr3128262a91.3.1796794880684;
+        Tue, 08 Dec 2026 21:41:20 -0800 (PST)
+Received: from hu-vishsain-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b884b0c9fesm435792a91.4.2026.12.08.21.41.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 21:40:22 -0800 (PST)
-Date: Wed, 9 Dec 2026 14:40:18 +0900
-From: Junseo Lim <zirajs7@gmail.com>
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/slub: cap the number of sheaves in each barn
-Message-ID: <axjpX7iENU4Dx_6K@srsys-zirajs>
-References: <20261208140254.6380-1-zirajs7@gmail.com>
- <axggXZKGbHx-nUXi@thinkstation>
+        Tue, 08 Dec 2026 21:41:20 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:11:12 +0530
+From: Vishnu Saini <vishnu.saini@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+        Pavel Machek <pavel@kernel.org>,
+        Griffin Kroah-Hartman <griffin@kroah.com>,
+        Florian Fainelli <florian.fainelli@broadcom.com>,
+        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org,
+        linux-rpi-kernel@lists.infradead.org,
+        linux-arm-kernel@lists.infradead.org, venkata.valluru@oss.qualcomm.com,
+        Jessica Zhang <jesszhan0024@gmail.com>
+Subject: Re: [PATCH 0/7] arm64: dts: qcom: eliza-evk: Add display support
+Message-ID: <axjp+ISCgtXipvKk@hu-vishsain-blr.qualcomm.com>
+References: <20261127-eliza_disp_all-v1-0-a18be7f65fd4@oss.qualcomm.com>
+ <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,95 +134,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axggXZKGbHx-nUXi@thinkstation>
+In-Reply-To: <aa5d1ce8-9078-4a71-9cc5-e73a2d81d15b@kernel.org>
+X-Proofpoint-ORIG-GUID: Go4Z26WnnNqPgXS12TiXEnK4olrveW_3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxOSBTYWx0ZWRfX6YAwQIZeLH2e
+ fHELU7m+7pjXzPIg52HAUq2jiM5koL4rj2u8T5JjoEo0XkqXfQ7LRBEwQKmnQZUdqSNO6VsqEvm
+ pITPx+9ZHxuMJesUjngrR8d3zJG/1w2xt33xyDd3ZM7I0kmIqOwmSU2crZkL54HInkg+kbZgEO+
+ yCMHk59K/MrC8+8zhPTYXH6jFyhPvrikiuz4Yks6WDYQYrBtIUzbFPye5PYFLGN4ufxaLTULNun
+ YKfD+p77eVsv1Nzbz6AYMUYNziwb9j2bjpst9W6esA718HFGZo8KkL+W21fh9z5GgZnn06fZa/o
+ t+IaVeIYqChCWyt3bgOZ2tk/bRlSYue1XBO3pP9pFbTAEfNiOFaGerTcb2r94r5+pUgMJb7oBIN
+ qhvG+cCbzwyGUWOujeiqjuR013jI0KdHeKM8MZfBvq8VkQsOAewEJRGDLoPbSUn91O80wEtRLyv
+ nxmbKNe9QhheuODL5iQ==
+X-Authority-Analysis: v=2.4 cv=XI+l2ghE c=1 sm=1 tr=0 ts=6b18ea02 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=NEAV23lmAAAA:8 a=cSziVDP4AAAA:20 a=iE-JTsYvWRF6eiq5fEkA:9 a=CjuIK1q_8ugA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-GUID: Go4Z26WnnNqPgXS12TiXEnK4olrveW_3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxOSBTYWx0ZWRfX3BVIlAWaDdjv
+ q7EHR8JuP28dS2ki4OnjDUI2PK0k+vs71KkRCj7EixUOueeQgxt0IpOoj40jdYlWJGhGCrV+UGy
+ j9pSvgJPDmaWtyCDIol8vwXWrZwcdq8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 phishscore=0 lowpriorityscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090019
 
-On Tue, Dec 08, 2026 at 04:00:16PM +0000, Harry Yoo wrote:
-> Hi Junseo,
-> 
-> On Tue, Dec 08, 2026 at 11:02:54PM +0900, Junseo Lim wrote:
-> > During __pcs_replace_empty_main(), the per-CPU sheaf lock is released
-> > while an empty sheaf is refilled. Other tasks can enter the same path
-> > and obtain or allocate more sheaves before the first task returns. The
-> > recovery paths then put those sheaves into the barn without enforcing an
-> > overall limit. Although this recovery path is uncommon, a userspace
-> > workload can trigger it repeatedly, causing the barn to grow well beyond
-> > its intended limits.
-> 
-> Can this grow without bound?
-> 
-
-It depends on the hardward. From what I've tested, the number of sheaves
-kept growing for the server environment, and varied about 70-250 of
-sheaves for laptop or desktop.
-
-> > Limit each barn to 20 sheaves, counting its full, empty, and partial
-> > sheaves.
-> 
-> I don't understand why we need this new rule (total # of sheaves <= 20).
-> Why enforcing MAX_FULL/EMPTY_SHEAVES isn't enough?
-> 
-
-I chose a total limit of MAX_FULL_SHEAVES + MAX_EMPTY_SHEAVES (20) to
-preserve the barn’s intended combined capacity. Checking the limits
-separately only in the put helpers would miss transfers between lists;
-for example, barn_replace_empty_sheaf() can change (nr_empty, nr_full)
-from (10, 1) to (11, 0) without changing the total.
-
-But if you mean checking the limits for empty and full sheaves
-separately, I can test changing the put-side checks to, for example:
-
-    if (barn->nr_empty < MAX_EMPTY_SHEAVES) {
-
-I would need to rebuild and test this, but I am concerned it could cause
-allocation/free churn in the RCU free path.
-
-> > I chose a total limit of 20 rather than 10. With a limit of 10, full
-> > sheaves can occupy every slot, leaving no room to retain empty sheaves.
-> > In the 10-sheaf experiment, this coincided with substantial allocation
-> > and free churn. For example, the counter deltas for the merged 704-byte
-> > cache (:0000704) over the measured runs were:
+On Sat, Dec 05, 2026 at 04:16:56PM +0100, Krzysztof Kozlowski wrote:
+> On 27/11/2026 09:49, Vishnu Saini wrote:
+> > Qualcomm Eliza EVK is using Lyra carrier card which supports multiple
+> > display configurations through the DSI0 interface. The DSI0 signals can
+> > be routed either to the DSI0 B2B connector or to the DSI0 22-pin
+> > connector, selected by the SW3.5 hardware switch.
 > > 
-> >                          sheaf_alloc   sheaf_free
-> >   unpatched                         0            0
-> >   cap=10                    1,431,768    1,431,768
-> >   cap=20 (this patch)               2            0
-
-This is what happened with a total cap of 10. I suspect separate limits
-could cause similar churn, although your proposed check would consider
-only nr_empty or nr_full, rather than the total barn count.
-
-> > When the barn is full, a newly returned full sheaf replaces an
-> > empty one if available; otherwise it is flushed and freed.
+> > This series enables HDMI output on the base Eliza EVK DT using the
+> > LT9611UXD DSI-to-HDMI bridge on the DSI0 B2B connector. It also adds
+> > overlays for the DLC0697 DSI panel and AUO G133HAN01 LVDS daughter cards
+> > on the DSI0 B2B connector, and for Raspberry Pi 7-inch and Waveshare
+> > 8-inch DSI touch panels on the DSI0 22-pin connector.
+> > 
+> > The HDMI, DLC0697 and LVDS DSI0 B2B connector paths expect SW3.5 to be
+> > off. The Raspberry Pi and Waveshare DSI0 22-pin connector paths expect
+> > SW3.5 to be on.
 > 
-> Same here. Why do we need this 'eviction' mechanism to solve the problem?
+> For more ~three  months this is in HWE branch, yet you just took pieces
+> of it without any coordination.
 > 
+> https://github.com/qualcomm-linux/kernel-topics/tree/early/hwe/eliza
 
-I should have explained this better in the patch description. And yes,
-the eviction is not required to fix the bug but is rather an
-optimization to keep the incoming full sheaf instead of an empty sheaf.
-If the patch should only focus on discarding excess sheaves, I can
-remove that part and discard the incoming full sheaf as well.
-
-> IMHO it's enough for barn_put_full/empty_sheaf() to handle this by
-> racily reading nr_empty/nr_full to solve the problem (just like what
-> rcu_free_sheaf() does now) or am I missing something?
-> 
-
-The problem is that the task can be preempted/migrated after the check,
-and other CPUs can pass the same check concurrently. rcu_free_sheaf()
-already has the same problem. Allocating user_key_payloads and
-RCU-freeing them in bulk causes the barn to overshoot its limits as
-well. Checking the limit while explicitly holding barn->lock prevents
-overshoot in these paths.
-
-Note that the RCU path was less controllable in my tests than the
-__pcs_replace_empty_main() refill path and overshot by about 4-5
-sheaves. I haven't investigated the race in the RCU path in depth
-yet, though.
-
-Thanks,
-Junseo Lim
-
+early/hwe/eliza branch was not showing to me until i see this link.
+But now i checked, the implementation is not same as what i did
+https://github.com/qualcomm-linux/kernel-topics/blob/early/hwe/eliza/arch/arm64/boot/dts/qcom/eliza-evk.dtsi
+it is LT9611UXC, what i enabled is LT9611UXD.
+ 
+> Best regards,
+> Krzysztof
