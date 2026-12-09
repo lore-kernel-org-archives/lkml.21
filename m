@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821759;
-	b=zCbeYxmRp5L3WKZ7AARVF2ngb+4KFNVJMUUIgtBxoOuT7ermcFCuAwIW9CBqDuF2lPHS
-	 UKEV2BNEmQ07vTUOTRFceQSlCPRISWYz+SwwlD8DA0ZKwNgabA5GbVAb/9qDfCzfTEvlO
-	 SdQIcfchJrARUXwfVd+YxF57cqhhZgVQBqUejvYDyW0Gl6cQODAUTQvSbKSCSTWfxEdAB
-	 k+tS6bi2i+KylJofx/8WR+usy0jnUnd5rKwMwWSDCkBYFJ5w5sqvedxkAPAYv8gT4J8bb
-	 l7qbhlyBoRMWuRHsacx9KrEe8LSyVZP9MtIO6uHHcPKLJezKg4hvM1lRyUW3YcgYIIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821759;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RhEKPjNv/kCnGuhfbMCF8VbWJGDs9CSXlDJj2vLY/6M=;
-	b=lSnoE/KqrWh07TynTOFwFe90cnYvoXCO/KTfG8TxaZr1jG8++NTpO8pi5DJ1ULMQbvgG
-	 cM/i4T0sEPfuhWzKBFj8AI5wvL4lm47xRqF2x1bcEHVeQNLPPFvEpDJBEDKb+dZhq2AyQ
-	 wE0RH3DIByUFzJ+2y+NOxqaHHy/gI432MjHuWaGZM32Kzf1iJ2Mb6SCZsniQY63J5ri6z
-	 LoBrmCfzVYJUOJJ+/I6Tg4B/YV2na1DNM4na9xoT3Lle5xWC/rgcSBSKCi2N02Q3Ds/2h
-	 LvkA9IvQ9sPeH1pXrhm0w0kTaJGunSfq2icdos3gcKyc5MDEl46DziOMrbeieRtGQ8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKkHedXE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796821773;
+	b=qzvhTGgV4L2EL1EnTUIyamkY7+hBCMaMki563sChf7b1SbVhHjfZjlSbFI8bCDEfJ7wC
+	 N5lHvig2HUgBqmISuZBhfYPq09UHt22FyT2lEerKAECfPYVNY9RAetl2gARDXRdkhV8D6
+	 vDQlYSFiFy7D0ckuCvJhfP8QQRwQChqzOkPx1EeSHvJGcxPE2CtjcPDr+KWuUeIQ/H++O
+	 gc1iZVZ8/z/aFlYpZ0+rBQVyDYR1pH5dbDL2DzlWP0+GEtmlnWbHN2ztPrMXGfC7T2M2h
+	 bufe8a2d/mLSJQ3C277fDv2QuS7g17NTXcSs4HlBUxqu2oMxPvojxa31oUIoYrYxGeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821773;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=xXvIFmGmDjWUxUKBhtLWhYc6nCN+3yIAmGwXgx4SQjA=;
+	b=n/e3Kv8O6lq/m3Vmt0AX8JGgG+XwfREgt1jBIpiBB9Fz6uIm9x5yy86tydUTFJZfBQue
+	 xtKfqTcjJ/M/5DknRKZhfRT6X2JV7qISB9R05Ezo6aMo30k8/CGiFs0rHDDbzh3m8UHoR
+	 ZZgWVZsEfQ5fbMEVNTf/F6JilX+VN2cLqvYdTDDQMKYlkXVIZYfWNTY28hmYBecgI4xP7
+	 Hpawwk0JCKm4gu4a2oZck3f1h3dKtmzifjvCqshHbzsTKX0LATm4RFOnqifdFx4arc+DV
+	 Bhc+SsMuvf4Mye2d88PRuv347y6A15IPa+dshS/HuvbAMTI0OWpwdchlk6/wgujSGew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QQYZZoBg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.8
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010008.outbound.protection.outlook.com [52.101.56.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247AB606A686
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:09:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47DB606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NKkHedXE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB3821F00A18
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:09:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796821758;
-	bh=RhEKPjNv/kCnGuhfbMCF8VbWJGDs9CSXlDJj2vLY/6M=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NKkHedXEp2It8ITa++9EpwDFnHkFv/wlPuPKXiE4C+Xr6qOefWWzlnp4BzX6KRW5f
-	 RWrGC6qz3fKAwfb4ATtU253yzPH/PQlVjOMF6wU62/K3U6JCDRd5lL7d8za+jl7L4K
-	 4lhdzXqElcfGZcej4t5C+w5O/myrXoD8sZeUyRXTVF2zZjRBQjfJp3oCmcLkYPVtrB
-	 9bPwU4dV9kSL0q4tfprEhPf+Lwxc8i9kOWvIxc9f/h2zY6zRMGzDIR1xHDTzXmQX8Q
-	 AFLzyBE+NAxg6dTaFVMukIG+dVkSMFj5FYbBIRAnkF7Sa2PAkf17dU0esv3JgGG2tb
-	 zsy1IluRE79aw==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso6859591fa.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:09:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHnjDmqJYCYCkbkaYU2dJyxDJ4D2RMwY7/SfhQuxtyEF2OEvJZZFz1SkLdQFxv4dAm5fXi/CV4VnT6T/wU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcJ8xuSJQ2xQ5PuYkh/RoQ1arRhEJSFVG+YVqonHTyQszZtp0P
-	42VQagAw0V8/qs7GAQLXneq1SzyFdhk6akQWrBDh9s49rRK19iKxME2m17RXGJS0/51MVUwUCiI
-	Nx2yK5WGlpjAv2nndgOW1RcW0QWQ6inY=
-X-Received: by 2002:a05:6512:4508:b0:5c3:96ed:8117 with SMTP id
- 2adb3069b0e04-5c3b4bc6499mr670193e87.15.1796821757248; Wed, 09 Dec 2026
- 05:09:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QQYZZoBg
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=WNqSwQI/LvTFMfa6rr09qWeGHprQYrpoCd2H1FLSufnUVNiKUNdNaiZCG3uLkTWh90T+LWPmoT7rqNpCbbtMAXy1QG8OAUNKk+ysy91uvSXAszkXAjmcv7zQKekdB6fLir/Q0ACq8VlTRRdCKHjV7c6RTV2jEPGAH/kOHQSsQ5Qa5fV/ho0At3TY2n1Dv4PEjrwiStuktYDGPlW1+KBbVJh7Wc/0faJNeBpw74voFAt7uq78dTzSzAE2z7gg8BO3Gqd9fIu7xI1Sf9PTyooLH4yjzZshpO7tQDuZHm/UUnXa8zCx/VUlFDb+2acJamtrNAOtwGGfF7M4ZIFh1/NwWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xXvIFmGmDjWUxUKBhtLWhYc6nCN+3yIAmGwXgx4SQjA=;
+ b=himA6DaGMhr65A5CyJu1kJbGfArlROGBf2nDlytk+zn7tYugBBJi+nverEIHFjBP35ZVAj9j7v2h7Kt0kWAF4i/JEGjd+5KD5mAnIZX6jJC9LQrv4CHJdTUNaIgKsXGuSsRP7x8d4ekaM41VK1+cs+adKeagqsAeTkwr3UsrdwqxeE+QUfttQWAskqWNeLB1GXSM1WUp2FC46AGY4jjcG+OGIWeiqhn0r2KLzfe8WoI0te1JoRhtKjZzlBJkWWTgIl9SxXo2sbnztgVnY7Jwd7WNB11sKFrph1T4wnPc+DeyUNffZ/o9+fjNTgxxZr0OIkj1D7vkF0dBjkVA78/XLA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xXvIFmGmDjWUxUKBhtLWhYc6nCN+3yIAmGwXgx4SQjA=;
+ b=QQYZZoBg9t+yoq6LVOwHHPW/Rxy43XSFnAYMGTwL3tGzZS4n1B1Gq4eHT3EkLFAETgY56qI+hvLAbgaggC6yEQNldKB3W8Z0TySy9FAJGVrFfq6N38Lv6g7lb54eCieHs0gKpknM10hVBOrJ3uI4tNywAvEh25xAkVdZp4OJNTU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by DS0PR12MB8294.namprd12.prod.outlook.com (2603:10b6:8:f4::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 13:08:17 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
+ 13:08:17 +0000
+Message-ID: <e37ba682-70da-4abe-97c3-46d6011a330d@amd.com>
+Date: Wed, 9 Dec 2026 14:08:12 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdgpu: Unreserve the GART BO before freeing it on
+ bind failure
+To: shyckless@gmail.com, alexander.deucher@amd.com
+Cc: amd-gfx@lists.freedesktop.org, airlied@gmail.com,
+ Harish.Kasiviswanathan@amd.com, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, simona@ffwll.ch, Felix.Kuehling@amd.com
+References: <20261209-amdgpu-gart-v1-1-873601df54d7@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261209-amdgpu-gart-v1-1-873601df54d7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR3P281CA0120.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:a3::18) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,96 +98,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn> <20261208195739799JhnUEUoZOFLzraxTpSQ7O@zte.com.cn>
-In-Reply-To: <20261208195739799JhnUEUoZOFLzraxTpSQ7O@zte.com.cn>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 9 Dec 2026 13:08:41 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H5BYFa378EjKhR7dqMu-21oUnYVGH9o_pg-4oF_ZE4p9Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rGh7efR61jA5OVhAh0pxQ0HxoWtTej4kgjOhJzlTa90KDy1lHOQ0WGbs0
-Message-ID: <CAL3q7H5BYFa378EjKhR7dqMu-21oUnYVGH9o_pg-4oF_ZE4p9Q@mail.gmail.com>
-Subject: Re: [PATCH 1/4] btrfs: defrag: set the compression incompat flags
- with a compression level
-To: shao.mingyin@zte.com.cn
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, neelx@suse.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS0PR12MB8294:EE_
+X-MS-Office365-Filtering-Correlation-Id: a3659800-f3c1-4c0e-8f1a-08df55f57d84
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|11063799006|261009223027099003|6133799003|22082099003|18002099003|261022105027099003|56012099006|261022075727099003|261021121427099003|10067099003|261026121527099003|261028144727099003|261021123027099003|261026140227099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	ygpdXiCnASfqTUxdCTOcgqF+2RsrB9gmn3BBiNuOzhN0J+ygdpd+AkEHh4tblMOOjR3But4CRo2DJLIkCwRUpnvLKsSrI9sMHXkKeHQk74FOR6EXMic+Zr2OjwVeopwA7uEIEPhhO+/IILvQVcipYeAlS+xxnyQ0WA9qMtGmJ4DGXmLguFSIfpUVQ915K6CcTot7BtL9/rXBF7ovpeRkuNTaxFo3peHh9hEcsfgMhnNEFEnxGD9JpYdkTiFBDdLrAgdSJC4Xu4YKbr6XP5oULrg3SFu/20sE65PHTyD14sAffesKc80gpOPIuKmCTEPKmUbdwsZZsW/dFMlZlxAr0nBFBJkeVPXjzYiSLTGKUHK6op/g/FOZuqDBsBWWiLQrbJ/5d5qsfpHtPKoy1fr5DyJ8tv5QBXgPxRX8DcipuAvTGrARkQX6rSy4ScaroQbN3pAwB40H32jk/686BMvHIEjla6T5mAV0dxH9aNkgxIWR5gtlE2dVxLAvqakOa0amgwcwyWiz6j8pQg8XngBwGP6kWEbTjZcqTpkIbOcnVchMjVngO/bWmkiFaov3LGUFM4ikFLxoGy5O0gpXZoPX3NZm18fwZDioQlSIVZyd+4pJoDo1BVO6p05/qmAeDdCio0zBlwAAHToBYlAdVQCOt1WXVqtv/87G3xxeDr9Nx/U=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(11063799006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022105027099003)(56012099006)(261022075727099003)(261021121427099003)(10067099003)(261026121527099003)(261028144727099003)(261021123027099003)(261026140227099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bUkxQ044SHRCeEhsaytJdTVEKzRmMCtKSTZXVHZBV1VSdVl3T3ZWUEpNZjRU?=
+ =?utf-8?B?RVpnWXhET3ZreXhNMGdzOEYwNTFkcGlrQlg1a21WNk4vWWZ3NCtiR2NIRzRK?=
+ =?utf-8?B?S1BWTXIxbUppWjRPQ0FZaVpQNE94ZndxZkZvY2Jkb1VsUUlaSm9lQjU3bjFJ?=
+ =?utf-8?B?WmtxbW4zSEZBTFBEL0dDQ05PcHlGYXBEOWdGcjVJNmtmVFM1V1F1b3VPKzc1?=
+ =?utf-8?B?RzhuT3BDbjhTcytjRDNGdWlvYTMzZVFFK2N6Wkt5c3dUWTVlcTZyUnNENHdN?=
+ =?utf-8?B?WGdZdngwcDhvaGRGSGNJWkNkbGRBdHMzdGswQXVOTjF1R3VGZ3JOWEcwdFM0?=
+ =?utf-8?B?TkxiMGh6MVBvUmM3OVhiR2dNekJ1NzRsb2xuZ3JqRXhxQWs4OEhkY08rUEFJ?=
+ =?utf-8?B?QlVpYXdXSGI5MjF6MHFOWGhoZWgwazM3UTBsaXVQdElVQnVVcms0emM5cjBu?=
+ =?utf-8?B?bDlEWU5lWDZodTVLdVRnNko2aDFsdG53SjRhUXpNNmtTV3RnM3lRckMvWjZ1?=
+ =?utf-8?B?RDVxbmVDUldjUEZtelhoa211b2pHTUZXS0lROE9zUURVVzlJQUJZdmcvbkZQ?=
+ =?utf-8?B?NlIxUDJWVDE1NVgya1lXbk5lMDd3Qis1WUFTeWo0NUNseWh0b0RlS0dXV2Q1?=
+ =?utf-8?B?aGtFb3BnME1VNWlwYzNZbGJYbmtQU0kzZVFPY0x6eHlhREtNaFE4T255Q0Jr?=
+ =?utf-8?B?a242bEkzRm5rVDhTY1pNNGI2cTIrVGVLUUkzbEE0RnRQbXJxK0Zqd2xaVkZK?=
+ =?utf-8?B?ajlka2wvTHYvRVJLeDhVdGhWR1pKaE1ibmNxcldjK1VPK25OYmFUZGs1ZW56?=
+ =?utf-8?B?RFZPbms0QVRVWVZIZWM5T1l1RFRNT1VIUzJFNThpc0x6UDIvQ25pS0d4eEQ3?=
+ =?utf-8?B?UExNdE5pQi9jbTJMbjd5cGROR29VQjc0cE96QlF3cEJvTUEvYUlUQlNYMDVO?=
+ =?utf-8?B?QWVua2h2K0Y3TEd6dkVzcTE5Q29GR2pETkNWVXpuSEVTK1hNYk5XQVZ5aFlK?=
+ =?utf-8?B?bmZEeStBc2JleW52ajRDTUtFOW55MHo5SGh4TGdjVU1KMTRJMGhaU2xyaERo?=
+ =?utf-8?B?bTd6a3Baai9JZHlHNGlHZkNaU0paazl5WGVYQWI4cmV5QUJGay9nUlZMQ0NP?=
+ =?utf-8?B?c1pYeFpQQk53aGo0UGtjeXNrZG8xRmRxS1lDZVBVa0NZb2JSd3o3Wm1ObUwx?=
+ =?utf-8?B?S1JVcFlOVTlxMFZlTmV0ODJZa3ZPMWYrbS9ST2hEdzhSclZwYUhYM2xHeC9t?=
+ =?utf-8?B?MjVhbWRuSmVydW9MMFVBcDIrRHdPZS9Xd2E2RittQ01QSDVmbkJwYngxaVpG?=
+ =?utf-8?B?MXBuTC85aSttODRiaDVJd0dkZHpqWlhNUlJlMm9xZndsRUNWdDM0aDRQUDhC?=
+ =?utf-8?B?Z0oxcWVDNCtLMWJOV0FDZlp1RHdGbkpoOHhuNlpwS2Fxdnl4NEpFZzBVK093?=
+ =?utf-8?B?Sk1hOU5uUE5wLytmclpYREgySjh0MXZraXlMREJHTUdTeWw5ZzVvUHZpM2pz?=
+ =?utf-8?B?MWRSKzg4S0lHUkRrK3hQUGMzRnZnYVhkWjN6MXFYVm4yMTFhRkc1MnRpcFV4?=
+ =?utf-8?B?YS9pcmI0cEFRd3l5aW9VenIrMEI4MzVNekpkYmR2Z29lazBYazViVmtUSWlJ?=
+ =?utf-8?B?azRreWNFdk5waEdqU0wvdWpMYmFGRnFnWVBWTGdjR2tCVG5iZHNETUJjSkFD?=
+ =?utf-8?B?anRmb0hBSVJ5dDFVWDF4alJqWGwvWUdzL2V4b2ZGRnJIYVhYVjByTW9xcjdz?=
+ =?utf-8?B?Y1N1TlBiZDJVVmxaVEFzL0dPVVFlYnUxc0pyeTBUblpyVEtBdW50QjdKMTVS?=
+ =?utf-8?B?UGlFVU5xYWJ6YzlOOHhqMWRNRndYUEZxdXdLK1pRRnZjcVcxbnBrOHd0TlVz?=
+ =?utf-8?B?ZVoxS3Q0RzNZRUp0VUNDSVhSUGtub2RmNTRjUVJBaGkzQUZzZFVISWM4L0wz?=
+ =?utf-8?B?eEt0K2wweU1aSkdvcm5rY3B1NHhZNXdPQ3U2U1Y4Z1UxWlAxOFNCdk1Sek82?=
+ =?utf-8?B?V1dscm9SRW1kN25oR29Uamw1OU5TamZoRnpWVEpvSzc3ZE1BQUVGb3Qza1Bz?=
+ =?utf-8?B?RmV6MVR0Ny8xUFN3bFRyUXplcW5qeEpRSnplSHNaSmlmRUFSWGk1Y0VvL3BK?=
+ =?utf-8?B?UjBDTXM3VUM4ejJsYjN4QzNYdkZBREU1WnQ0SXZzZkhRYjlpazEzOVJCUUYr?=
+ =?utf-8?B?dDZxT1ZtR3ViN1lMZ2RiMWpmQk9NcjBKTmZ2L3lBZ245bXdkY1VoK1l4ZElS?=
+ =?utf-8?B?TThHSFMvRG5Lbkc4SVFSV1VBWExTM2R4dWd4cjlPU3NIKy9nSFFQcHZTK2tW?=
+ =?utf-8?Q?5hRZfkyfa8RT/Smsrv?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a3659800-f3c1-4c0e-8f1a-08df55f57d84
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 13:08:17.3192
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TmyxtHJ3zS9BL2UGDs+3dxEecyhiYbJNKkcXyuWvcYpGX1sH1lZov2/CgTOm7n4B
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8294
 
-On Tue, Dec 8, 2026 at 11:57=E2=80=AFAM <shao.mingyin@zte.com.cn> wrote:
->
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
->
-> BTRFS_IOC_DEFRAG_RANGE takes a compression type and a compression level
-> (commit fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression
-> levels")).  Both are stored in the same 32-bit union member of struct
-> btrfs_ioctl_defrag_range_args, with the level in the second byte.
->
-> btrfs_defrag_file() decodes them into the local compress_type and
-> compress_level and uses those for the rewrite, but the code that sets
-> the incompat feature after a successful defrag still compares
-> range->compress_type against BTRFS_COMPRESS_LZO and
-> BTRFS_COMPRESS_ZSTD.  With a level the union value is type | level << 8,
-> so the comparison never matches and btrfs_set_fs_incompat() is not
-> called.
->
-> A filesystem can then contain ZSTD compressed extents without
-> BTRFS_FEATURE_INCOMPAT_COMPRESS_ZSTD, for example after "btrfs
-> filesystem defrag -c zstd:9" on a filesystem that was not mounted with a
-> compression option.  The superblock feature set no longer describes the
-> extents, which user space (dump-super, sysfs features) and non-Linux
-> btrfs readers rely on.
->
-> Compare the decoded compress_type, as the rest of the function does.
->
-> Fixes: fc5c0c582587 ("btrfs: defrag: extend ioctl to accept compression l=
-evels")
-> Cc: stable@vger.kernel.org # 6.15+
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-
-Will push it to for-next on github, thanks.
-
+On 12/9/26 13:04, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> When amdgpu_ttm_alloc_gart() fails in amdgpu_gart_table_ram_alloc(),
+> the code calls amdgpu_gart_table_ram_free() while the BO is still
+> reserved:
+> 
+> 	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
+> 	if (ret)
+> 		amdgpu_gart_table_ram_free(adev);
+> 	amdgpu_bo_unreserve(bo);
+> 
+> 	return 0;
+> 
+> amdgpu_gart_table_ram_free() reserves the same BO again, so it waits
+> for a reservation that the current task already holds. If the wait is
+> interrupted and the cleanup returns, amdgpu_gart_table_ram_alloc()
+> still returns success although adev->gart.bo has been cleared, and
+> gmc_v9_0_sw_init() goes on without the GART table.
+> 
+> Unreserve the BO before calling amdgpu_gart_table_ram_free(), and return
+> the error from amdgpu_ttm_alloc_gart() instead of reporting success.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: c9a502e981a9 ("drm/amdgpu: Allocate GART table in RAM for AMD APU")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 > ---
-> Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=3D-1) with a 512 MiB
-> btrfs image created by mkfs.btrfs 5.4.1.  A static PID 1 init mounts it
-> without compression options, writes a fragmented 1 MiB file and defrags
-> it with BTRFS_IOC_DEFRAG_RANGE using COMPRESS | COMPRESS_LEVEL, type
-> ZSTD, level 9, then verifies the data, counts FIEMAP_EXTENT_ENCODED
-> extents and reads the incompat flags with BTRFS_IOC_GET_FEATURES:
+> Compile tested on x86_64 (W=1, no new warnings). This path is only
+> used when gmc_v9_0 puts the GART table in system memory
+> (adev->gmc.real_vram_size == 0), and I don't have such a system to test
+> it.
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+> index c4c21dbbbdbf..b808e935cab3 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
+> @@ -200,9 +200,11 @@ int amdgpu_gart_table_ram_alloc(struct amdgpu_device *adev)
+>  	adev->gart.ptr = page_to_virt(p);
+>  	/* Make GART table accessible in VMID0 */
+>  	ret = amdgpu_ttm_alloc_gart(&adev->gart.bo->tbo);
+> -	if (ret)
+> -		amdgpu_gart_table_ram_free(adev);
+>  	amdgpu_bo_unreserve(bo);
+> +	if (ret) {
+> +		amdgpu_gart_table_ram_free(adev);
+> +		return ret;
+> +	}
+>  
+>  	return 0;
 
-That information is irrelevant, really.
-It's a trivial bug, we don't care about btrfs-progs version you used,
-that you used qemu on x86_64, that you used a 512M image, etc etc.
+Please make that "return ret;" and drop that extra return above.
 
->
->   base:  fiemap_encoded=3D8  incompat=3D0x161 (no COMPRESS_ZSTD)
->   fixed: fiemap_encoded=3D8  incompat=3D0x171 (COMPRESS_ZSTD set)
->
-> Both runs compressed the file into 8 extents and read the data back
-> unchanged, but only the fixed kernel set the flag (kernel log:
-> "setting incompat feature flag for COMPRESS_ZSTD (0x10)").  Both used a
-> fresh image and produced no kernel warning or crash.
->
->  fs/btrfs/defrag.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/btrfs/defrag.c b/fs/btrfs/defrag.c
-> index c6482aefa2a5..6de6571dc346 100644
-> --- a/fs/btrfs/defrag.c
-> +++ b/fs/btrfs/defrag.c
-> @@ -1490,9 +1490,9 @@ int btrfs_defrag_file(struct btrfs_inode *inode, st=
-ruct file_ra_state *ra,
->                                      &inode->runtime_flags))
->                                 filemap_flush(inode->vfs_inode.i_mapping)=
-;
->                 }
-> -               if (range->compress_type =3D=3D BTRFS_COMPRESS_LZO)
-> +               if (compress_type =3D=3D BTRFS_COMPRESS_LZO)
->                         btrfs_set_fs_incompat(fs_info, COMPRESS_LZO);
-> -               else if (range->compress_type =3D=3D BTRFS_COMPRESS_ZSTD)
-> +               else if (compress_type =3D=3D BTRFS_COMPRESS_ZSTD)
->                         btrfs_set_fs_incompat(fs_info, COMPRESS_ZSTD);
->                 ret =3D sectors_defragged;
->         }
->
+Apart from that good catch and with this change Reviewed-by: Christian König <christian.koenig@amd.com>.
+
+Regards,
+Christian.
+
+>  
+> 
+> 
+> 
+> 
+
