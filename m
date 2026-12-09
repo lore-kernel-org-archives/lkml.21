@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821874;
-	b=sC3yna29u2/D0NQ+CztArGxZktf2S0w796O1K7CLPW1AxgBPnlkglDg/XGwwxzxSTOap
-	 g5SaC8hPnrsKhjmpwiHty0tgS6cWB04HL1mV4kLk5rrDvCWPSLGfHEjJ1peQX977ZFVQK
-	 WO9SdZbJB5jV1VpHD/ESE0xPxEa6iTAnlRPKu4OQfZi4i1G/epipBxTsjCJX8vF38DYta
-	 hvVq7oCBJWWSujnRiVJs6yoXO1vaGoIcY1CdWC7qVmKYnkynGFODhXeqY7Kd85NO5j6oy
-	 ZqCZYBElVprTVuhSo8A/TUkCxp5f2TkW31kFFy3bV9/e75U60WFnzwdxVfP4Gl3ffRA==
+	t=1796821892;
+	b=vbi8/KmA4Fx/wcV8Y/i44alFZc5elq88NRyCjtXlkc7gHBManydo95VynMv9/Q/jk3ZL
+	 pvH1+QMukGYtpqeK+C5RIEQk+alCCKedgKQOOoGY3dQIlakb4gxbAM/mGYsqsnfBcvwVC
+	 lHDiIkEl3KN7LsKsyNXs3v0oh7Q8I3+jA41G/Q7tjxhFXDgDK2MB6AnDI1iuTIBCTfI73
+	 TQg0fSUKscXMYd4rih077eAVdtC9gsrPuDN6BIyU/9W/JIdiR15TSi6UNXDAo+4utkhuA
+	 DbD2e4CXQAnB+yffArw9MsAYZG2K6oSpbTWHLJw3j25MxAQRUjxOR/ZHJPwmiGYGDDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821874;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5sTBnEYd2/IT9/V2GNPA/t2VysO1X2th9taI19IoYJM=;
-	b=eebiv82hl86vhBLNk+82Yqjd5hGtNfObqE63w7XFXja37DRAPMp7nmBrSUDGKr/usX+w
-	 x5wlsf+KU4E46zVCnPMTekf5QwcDrHeS2MZHXZEhUUM/2ylWs0Y3uAzrjC2ssTdKqCoIk
-	 Ug3RdBkYPXVI8gmzxoS/JDNBslFxI3+SuE7cdIdvDSzoZfJB2U+Kk5C4H23ZQuN/HfGYV
-	 GqOXZSOdk/F99qEtmcYmT8K9hBd+lcYxF1wZlPg21d168lDODOqDojC/BOnLi6D8mmo+L
-	 2dLAMXX3XZqQaFI6kxv4QXO6R6oV2Cxk5JWAPWFVq4/TgZAKiSdvQ4U1dv2ZxI3ojBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821892;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yzUTQlTKcOp1KxMOyO/Jx9U3vWRxZY6lROFlw4cvb4A=;
+	b=blR5CNXLjv8bynxVnxUpTAgvTHSFNGC54f1HapchZ11KGjerRTbg+AtEg1k4lUXrrsJr
+	 zCOnoqueq2nP0T60qRzNsr0099StcLPjsGnf7zrCjMzjTKsIRDQBH01G+dupFZh1d151m
+	 zoN6pqnN2/xTnm9/amqGP6tiTDp/2gO6Tk0j+vSKNOQycDyja5wWexQEoEWRcbu2ApAFE
+	 1btHTwnOy51rNtGUBwxaOkEyBjA/8KxFHYipl5HISJTyaXDnIxT3TZJKqa0GlHV1TlGQY
+	 bTuuK/BRbZVxC69CYZ1dQsPpva0ujKiUT7Zg7rCT3Nno+uVN6yqZwRWqbDamL+Km05A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qj2sP5Hx;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5DVH3Lb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65868606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:11:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65868606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D6E606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:11:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qj2sP5Hx
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so7663445e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:11:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796821871; x=1797426671; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5sTBnEYd2/IT9/V2GNPA/t2VysO1X2th9taI19IoYJM=;
-        b=qj2sP5HxoZGLDnJLrRnVD+lIfbrouNE9jFYKOdKXAXKrb7v3374JGCGgZH83oto+DX
-         lrGe30qADyiYsu5Y/jB0eczhzR4weHUI2Vy6UjK2OA6wM6CPlhR02Qf3bV373vsqLS3D
-         A69LvS9SJYXsTO/8T2gZBZ1y8RfwzU56rluKnls0TnGDnYEZ68GybwHAwDINf1vBSWBQ
-         DqkQu/50u7sfTq85NC1btssNtRMVaRx8jYbP8/H3Y1+EY5x+1GFVEb+BbRE3++lzRiu4
-         H5squyVCY+QbWPCVp7HNuBfmSZV31Bs7W2UO48EJqKxh3FjZvQm7LZkE1oo80AWhUFmM
-         DB+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796821871; x=1797426671;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5sTBnEYd2/IT9/V2GNPA/t2VysO1X2th9taI19IoYJM=;
-        b=XA+VleCEGZw+wBlTRO1OBSEj7rcTpgV6SHuuPOGNLdxQmYJn5fRbio4hO2ymcvtlhw
-         R7/zGLihBS84DzdifMC1OaIgS1Fi/uHQrsR5tsU02bFeShP4W40VmORsaeMgr75GaF6U
-         0VWu1lD3l3r/zEqa/GVnZ257giVjfANYvixTfb6dp4EA/s30wTfVJkAkH4u4dERx1ifd
-         hYT/3Oci7g/fRmiXOVKDYoCwS4iFREM1odLBO/VVGieiB+btHqqAd8N9bRQeEzRJ0lcY
-         VY4dZ9/QMs737Q3XMaVnA8bgENje8i7S8ljDRGkVX11Gilsj1dV2iz0vaQKe+Kp6/RqM
-         PjSA==
-X-Forwarded-Encrypted: i=1; AL+hErGF2kxZsjF9xKS7aBAX8UWyQP7WocjnQYGVmOBuVWp3XJ02vpzHegKfsC4bE9cV7XSFOG0pi1k8zH9rr5A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8oKlrRplbvt8BGUNgxAKQLlCQGsNf2iNpPmIWSR0rlSFkxJDmh
-	1SFgAnrv3aXbLyvW3Mlq0PvdjtcM0qaHkFroyPBx8JK/igp7y6+xJ5iD
-X-Gm-Gg: AZFdTZehVusnsxEsH0UuMswsE6NtH6YB1cG/DhtRaZgwyAgQ8iABEh0bY/Z7lHWVRub
-	0KW95ff3IGoRc4p2gfJ1pZw5h4yUTB1c61pNXmEn89DseNXbepuKXnVd3jqZpX26ombJdXcloPH
-	S3HDNMherNtXDmMyzH/uWKs13Jzx5UB7ERN/fVMRLeIPXFWnKdXWJLbxAaVS0BWMJefWO6/f4rG
-	xzRBj/D0pjBMmp8e+V4o/Jdg5POB5AUC8GkfTpjmiNsb4j+FjXJM4CYDGMWskhATETLQ57H0aIw
-	GJ9QagsswYkrbx7S013SPB7ImLF9X5gxkR1DPfWYtvgMKMZ23CEBA0+6WjqzKIrb13KrvPPUMS9
-	BpzmX+sfqLAf/vXX7Tq0HNhTi/TEUOX4a2M/W7hk5oOop4d0aprG4/Kqiv1uod1TYM8ZEmInktl
-	Kutp5qjutGf2kn4onRVWtbv9K9d8ZNzJAJSx3ovzVZFlbNBIUH1pk4sDF1HvWMaRO1a5FbnJ0rP
-	F+gMNNu0u2B7AzrQXJT9lNw+5IROY711HjeAiPE4qYvtyyiTnc69nJvlhtbBwuGVJWp++gShHg9
-	j3+29ld+mG9dMfy+qUwnASzzEeQ=
-X-Received: by 2002:a05:600c:3f0d:b0:4bb:76f6:d23a with SMTP id 5b1f17b1804b1-4bc0ed3d1b5mr51048105e9.21.1796821870655;
-        Wed, 09 Dec 2026 05:11:10 -0800 (PST)
-Received: from metepc ([46.197.185.3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d90bb9sm29997745e9.5.2026.12.09.05.11.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:11:10 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: Zhu Yanjun <zyjzyj2000@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Moni Shoua <monis@mellanox.com>,
-	Kamal Heib <kamalh@mellanox.com>,
-	Amir Vadai <amirv@mellanox.com>,
-	Doug Ledford <dledford@redhat.com>,
-	Haggai Eran <haggaie@mellanox.com>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiayuan Chen <mrpre@163.com>,
-	syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com,
-	=?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-Subject: [PATCH v2] RDMA/rxe: hold req_pkts lock in get_req() to fix data race
-Date: Wed,  9 Dec 2026 16:10:07 +0300
-Message-ID: <20261209131052.1265957-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5DVH3Lb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9E11F0092B;
+	Wed,  9 Dec 2026 13:11:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796821891;
+	bh=yzUTQlTKcOp1KxMOyO/Jx9U3vWRxZY6lROFlw4cvb4A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J5DVH3LbqCWVrlzx4lvkZGVoKDDMwhKKOwS28TJ6JqYRwPMdJxLgePZ1rqP9pyG4V
+	 gHTbYlSZRPiVmaexh1cXBv4MODBNi4wKWi+bYlt/2uL7GWahlNbCJClE8rUGl64VbK
+	 CdKDSQ+AdwsArsgkjtsKIE3pTWdfnwQxerWdtRhyPRYSkj0HP8+qD1gCEeLTJ3nTLu
+	 fM+PCrW28BPHjGNd0+BNF0puWtJRXFUR+4dF/9e6u66VJ1fz5ljHKh59JROb48ziaX
+	 55CjHHwAeTprM4dzxwCJmGOzaK4Vv8NZhtXHJHN60Ka/fvra9zlRuFO67WVgava7fH
+	 dJF5R+E9FeHzg==
+Date: Wed, 9 Dec 2026 08:11:27 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
+Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Rong Xu <xur@google.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8] x86/mm/64: free the gap between BSS_MAIN and
+ BSS_DECRYPTED
+Message-ID: <fe424850-8535-4bf2-a03d-cad6a803bb23-hamza@kernel.org>
+References: <20261124010635.1299890-1-hamzamahfooz@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,60 +61,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124010635.1299890-1-hamzamahfooz@linux.microsoft.com>
 
-get_req() calls skb_peek() on qp->req_pkts without holding the queue
-lock while rxe_resp_queue_pkt() concurrently calls skb_queue_tail() on
-the same queue. As skb_peek()'s documentation requires, callers must
-hold the appropriate lock. Fix by holding req_pkts.lock around the
-skb_peek() call.
+On Mon, Nov 23, 2026 at 08:06:35PM -0500, Hamza Mahfooz wrote:
+> With CONFIG_AMD_MEM_ENCRYPT=y, BSS_DECRYPTED puts .bss..decrypted on its
+> own 2M-aligned range at the end of .bss. When SME or SEV is active,
+> sme_postprocess_startup() clears the encryption mask for the whole range
+> in the early page tables, one 2M page at a time.
+> mem_encrypt_free_decrypted_mem() later frees the part of the range that
+> isn't used, re-encrypting it first if needed.
+> 
+> However, nothing frees the padding that the 2M alignment inserts
+> between the end of BSS_MAIN and __start_bss_decrypted. Kernels that
+> support AMD memory encryption, e.g. distribution kernels or paravisor
+> kernels running inside confidential VMs, still waste anywhere between 0
+> and 2M - 4K on every boot, on any CPU, depending on where BSS_MAIN
+> happens to end. e.g., built with GCC 16.2:
+> 
+>   .config                             _end - _text  padding
+>   x86_64_defconfig + AMD_MEM_ENCRYPT         44.2M     616K
+>   Arch Linux 7.3.5-arch1-1                   60.2M    1160K
+>   OpenHCL paravisor, x64 CVM                 12.1M     196K
+> 
+> Mark the start of the padding with a new __start_bss_decrypted_gap
+> symbol, it ends at __start_bss_decrypted. The start can't be derived
+> from the existing symbols, as nothing marks the end of BSS_MAIN.
+> 
+> Free the padding at the beginning of mem_encrypt_free_decrypted_mem(),
+> which runs on every CONFIG_AMD_MEM_ENCRYPT=y kernel, whether memory
+> encryption is active or not. The padding lies outside of the range that
+> sme_postprocess_startup() maps decrypted, so unlike the unused part of
+> .bss..decrypted, it doesn't need to be re-encrypted.
+> 
+> Signed-off-by: Hamza Mahfooz <hamzamahfooz@linux.microsoft.com>
 
-  BUG: KCSAN: data-race in rxe_receiver / skb_queue_tail
+Ping?
 
-  write (task 578, cpu 0):
-   skb_queue_tail+0x80/0xa0 net/core/skbuff.c:4128
-   rxe_resp_queue_pkt+0x3e/0x70 drivers/infiniband/sw/rxe/rxe_resp.c:53
-
-  read (task 65, cpu 1):
-   skb_peek include/linux/skbuff.h:2179
-   get_req drivers/infiniband/sw/rxe/rxe_resp.c:62
-
-Fixes: 8700e3e7c485 ("Soft RoCE driver")
-Reported-by: syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=96410bbea3c2f06f292f
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
----
-v2: Hold the queue lock in get_req() instead of adding READ_ONCE() to
-    skb_peek()
-
- drivers/infiniband/sw/rxe/rxe_resp.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/infiniband/sw/rxe/rxe_resp.c b/drivers/infiniband/sw/rxe/rxe_resp.c
-index 02b16e2b49b8..776b46bf4aa1 100644
---- a/drivers/infiniband/sw/rxe/rxe_resp.c
-+++ b/drivers/infiniband/sw/rxe/rxe_resp.c
-@@ -58,13 +58,17 @@ static inline enum resp_states get_req(struct rxe_qp *qp,
- 				       struct rxe_pkt_info **pkt_p)
- {
- 	struct sk_buff *skb;
-+	unsigned long flags;
- 
-+	spin_lock_irqsave(&qp->req_pkts.lock, flags);
- 	skb = skb_peek(&qp->req_pkts);
-+	if (skb)
-+		*pkt_p = SKB_TO_PKT(skb);
-+	spin_unlock_irqrestore(&qp->req_pkts.lock, flags);
-+
- 	if (!skb)
- 		return RESPST_EXIT;
- 
--	*pkt_p = SKB_TO_PKT(skb);
--
- 	return (qp->resp.res) ? RESPST_READ_REPLY : RESPST_CHK_PSN;
- }
- 
--- 
-2.56.1
-
+> ---
+> v8:
+>  - Go back to freeing the gap from mem_encrypt_free_decrypted_mem(),
+>    like v5 did. It is called on every CONFIG_AMD_MEM_ENCRYPT=y kernel,
+>    so there is no need for an #ifdef or for a !CONFIG_AMD_MEM_ENCRYPT
+>    variant of BSS_DECRYPTED, and only one new symbol is needed. (Boris)
+>  - Free the gap before re-encrypting the unused part of
+>    .bss..decrypted, so that a set_memory_encrypted() failure can't leak
+>    it. (Sashiko)
+>  - Explain the problem in the changelog, add measurements and move the
+>    testing notes to the appropriate location. (Boris)
+> 
+> Testing: x86_64_defconfig + AMD_MEM_ENCRYPT + kmemleak +
+> debug_pagealloc, booted in QEMU/KVM with pti=on, pti=off and pti=on
+> debug_pagealloc=on, and in QEMU/TCG emulating an Intel Skylake CPU, where
+> PTI is enabled by default. Each boot ran two kmemleak scans without splats,
+> and the W+X check passed:
+> 
+>   Freeing unused kernel image (bss_decrypted gap) memory: 1948K
+>   Freeing unused decrypted memory: 2036K
+> 
+> Also, tested on a CoCo VM running on an AMD EPYC 7763v which generated
+> the following print:
+> 
+>   Freeing unused kernel image (bss_decrypted gap) memory: 184K
+> ---
+>  arch/x86/include/asm/mem_encrypt.h | 3 ++-
+>  arch/x86/kernel/vmlinux.lds.S      | 2 ++
+>  arch/x86/mm/mem_encrypt_amd.c      | 6 ++++++
+>  3 files changed, 10 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/x86/include/asm/mem_encrypt.h b/arch/x86/include/asm/mem_encrypt.h
+> index ea6494628cb0..c9722be2808f 100644
+> --- a/arch/x86/include/asm/mem_encrypt.h
+> +++ b/arch/x86/include/asm/mem_encrypt.h
+> @@ -112,7 +112,8 @@ void add_encrypt_protection_map(void);
+>  #define __sme_pa(x)		(__pa(x) | sme_me_mask)
+>  #define __sme_pa_nodebug(x)	(__pa_nodebug(x) | sme_me_mask)
+>  
+> -extern char __start_bss_decrypted[], __end_bss_decrypted[], __start_bss_decrypted_unused[];
+> +extern char __start_bss_decrypted_gap[], __start_bss_decrypted[],
+> +	__end_bss_decrypted[], __start_bss_decrypted_unused[];
+>  
+>  #endif	/* __ASSEMBLER__ */
+>  
+> diff --git a/arch/x86/kernel/vmlinux.lds.S b/arch/x86/kernel/vmlinux.lds.S
+> index 2438b89a4620..fae895638d06 100644
+> --- a/arch/x86/kernel/vmlinux.lds.S
+> +++ b/arch/x86/kernel/vmlinux.lds.S
+> @@ -94,6 +94,8 @@ const_cpu_current_top_of_stack = cpu_current_top_of_stack;
+>   * decrypted to avoid exposing more than we wish.
+>   */
+>  #define BSS_DECRYPTED						\
+> +	. = ALIGN(PAGE_SIZE);					\
+> +	__start_bss_decrypted_gap = .;				\
+>  	. = ALIGN(PMD_SIZE);					\
+>  	__start_bss_decrypted = .;				\
+>  	__pi___start_bss_decrypted = .;				\
+> diff --git a/arch/x86/mm/mem_encrypt_amd.c b/arch/x86/mm/mem_encrypt_amd.c
+> index 2f8c32173972..357e4389a5e4 100644
+> --- a/arch/x86/mm/mem_encrypt_amd.c
+> +++ b/arch/x86/mm/mem_encrypt_amd.c
+> @@ -545,6 +545,12 @@ void __init mem_encrypt_free_decrypted_mem(void)
+>  	unsigned long vaddr, vaddr_end, npages;
+>  	int r;
+>  
+> +	vaddr = (unsigned long)__start_bss_decrypted_gap;
+> +	vaddr_end = (unsigned long)__start_bss_decrypted;
+> +
+> +	free_init_pages("unused kernel image (bss_decrypted gap)",
+> +			vaddr, vaddr_end);
+> +
+>  	vaddr = (unsigned long)__start_bss_decrypted_unused;
+>  	vaddr_end = (unsigned long)__end_bss_decrypted;
+>  	npages = (vaddr_end - vaddr) >> PAGE_SHIFT;
+> -- 
+> 2.56.1
