@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842198;
-	b=q/Ls0HFKsyjjBxkcw3kxO+d4S7PSU3rLrFLAHG9I+LN+Cqa1gso1Pm/VjJfHnPPLNin4
-	 GziUjvlZk16mP4pR5d1YlgcQuZUI4T4EE09aK88WfjXjxbB59SmgOVWyGvNPnzeTnCCBZ
-	 yVQsn0rTJOMO8CzUOJONUG3YuUAENdW95KjWOsKXFolXko25e9QLmnc0LSsGrlNWO1+hs
-	 ulP/OM+QvjHtfxhsm0lih6gvbavRWPmvBKfHGk0SnBSVCxYTf2qZ1U7CbFaWq8t+cyWRz
-	 sNsbS37ezRErPSNTqeMvgms5VFZlLdnFqMF+SMBP+rmCJziBpXCT2ZJpZi39BjBdaaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842198;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Cm0NtOoFsG7WPlzkTO0SnyyiDIUnWzyI9ppWd4Yk/Z8=;
-	b=4iFz9f85xKKQuuzB1XwPi9yV/I7+CD97P+Oroz4MLQnRIRx0XVduSPtLgvQiBNljnQac
-	 Vi3m52o6qdibkixTeVCvs3TP1oUxHPX42qNyPYEwN2S2Q1KtHYIlH3tUQ4+HCUZ0lTp0n
-	 HgvMptaGHwGc6nsP7F2/pNURJpbAPm3KzfLhXiaEmBPyE33HH3kNhHM20ByM+XsbA23/j
-	 kb84CO/8ThwF0cPOYU2g2ICOGMVu5JA3UkfMpMYgjRG61QcCNIBKQH1XQGuOWUDDautHE
-	 jUf0GfYWg54I7twX1u73eo63FzKNCpehs1U4iFclToENmGnhR6imROszmIBYZHBmCrg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZeZfsoUw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.36
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011036.outbound.protection.outlook.com [52.101.52.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796842331;
+	b=Ahx/Aikn2SNq/eLN3FsI1XtcwwnxsmhWKCnhsSMrWaL19Ip7wJfOgFYfWMo6Z11EGQf1
+	 SyxYtxxW/zqHuNYaIHDigs9aZVDS9jdxSExAql8sA8Ysoyy7RTD3sFKrsGy6lgGbRqnMd
+	 cqzaQpRQtOJKidgrG/4dlSZARWFqykxo/Gl3dV+ebLApdaM8yStkhBLZ1rWzoTlAG1BOA
+	 tTfI6xQbMOoIJCFnaQMXP7Glwbvt5H80cpUr+glfyiGJwW5cEbkfUEf7ZR2ISSwr2JwJu
+	 R/7B/gVAZRLb6X+IkoD9ZQc2TDJGGFkGze35WKwV11DT4sRuXXcEU6ZwE/qOAA7EQng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842331;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2So0Af5sBZcQoUWSU7aNSZgZDaZe1hjtzv5nzfBeRoo=;
+	b=vxn1lQBnrXFAPrDfU8n7phWJY/7g7h+2q14p0rHmfcqDZuO265U2n4JeYaE+ULcyDuRw
+	 rK2VUMHDQcXm29RdXAw+Bz/8/g6an9EqTZJONu8jl4K+xOF567Iqscjvg4JgKh1Vqfptd
+	 6eNQu3IjIiLNoW9XkwpHncqIt44nbNICXi3+yokR7+ytNL/CAGx26eLwRiIM0EzJgXB3l
+	 M+gE3Zn32F1GyPI7dI2UbFBFkuJOIw/0L2kyb+b7fRVcoD4f6XdgiZ88npak98kk+uwcs
+	 mmW4RZkyqhyJS8fu+n8iy4mF5RW5CwdOqAd0GEm5+BORyCe66HrK9RxZACD6hTx18dg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se5H5uVq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA79D606A31A;
-	Wed,  9 Dec 2026 18:49:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA79D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E06D606A31A;
+	Wed,  9 Dec 2026 18:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZeZfsoUw
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qwinMm46pW+iFZ3KjCmmkJeXg0TOwLhLynB+2ox07Zzz/juRrY1r6aTBj+TKD1LoYEz6TVGclrQgD+GzD3OuYgxc9VXIXtQjIgRtD4oKj+2R4eVFVHKBH0A3nnaUxgGL01eAzqzkGyBNvNfyWBaOuaki90Sq8gSXjpPfqQMi7wLzdG3sN80qKkZdFNW9o0mlkUqG8mcwFtQ0N1il2bkiwpkIougnfS+BeTvXHpHlW0ruwKFFjjwSUgpVHWkGjDN+yH6fJ1flX6DTzVh9EfejfhmPwPVxuzlzCWX7vtVogYOqyVrYQ+ayOZNPF8xf+IZASLzfBX4Dxwp+pIaC4KqICg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Cm0NtOoFsG7WPlzkTO0SnyyiDIUnWzyI9ppWd4Yk/Z8=;
- b=aCUbaMiWOUpgFjXdDksI2N/75KWunfmpzhlJOc3cSQTLhw1aFawrg5/74bpV1sNENAQCYVGb9WnF3gOdilBZ9fS72NzUorXf9jkhLyPNFX+HztOZytj+Te4XZAh3i275O48APyIbXuXhDpagV6iINre9hGiHVsZhK3YDw5oFi2KWnPbpqbJRNm8kyA49BunhQ8RIqI8IjobdgUREGWOjKwugcoAeYxdGO76d181SxK0l4Z6Dm3b9KQbA2j7Xy37sjYEcVN7fzDYNIcq2C+9GjDYididxczZnW1NXjtnA1GjL+zspDsC61rLXVPxLvfPMt3eYELrK/CzIsFpX9kypPA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Cm0NtOoFsG7WPlzkTO0SnyyiDIUnWzyI9ppWd4Yk/Z8=;
- b=ZeZfsoUwIXexoAbUtSu8Ec0E7zsywYSM5QtVZ9rShoBf7WPSkY+exq3M6yLGr+939FUBnOsfnd0jTOtTKIYg1rzNnbfZ4Vn/LolL7DjEwa7HHCBJuPrcsk9yefjnKONeDlc2ryH0fNqOC/CMHMR6eQZpKiT9nCQKWPvDZn/aClXvZmnpdHpbRjcFei+DpejnWvNG3aP5pASk41KocOaz8+kG151umn/HzpVxTJyMbu5FqEe9To9tjXkQuh54dDQNXvTVQmtuYr/WWh9Me6Pm5hOznKaI2boK+gp1OkhMf4TIkEadfp6QnAifmWqws0DkYGhjVi7AiggA2Z/86QFpcw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15) by PH3PPF0DA98EFAA.namprd12.prod.outlook.com
- (2603:10b6:518:3::204) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Wed, 9 Dec
- 2026 18:49:55 +0000
-Received: from IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f]) by IA4PR12MB932075.namprd12.prod.outlook.com
- ([fe80::5a6f:1f74:6ccb:cf2f%3]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 18:49:55 +0000
-Message-ID: <a52750be-923c-469b-b4b5-8d66039406ee@nvidia.com>
-Date: Wed, 9 Dec 2026 20:49:49 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/mlx4_core: Fix potential special QP allocation
- leak on setup failure
-To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, tariqt@nvidia.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, eranbe@mellanox.com,
- saeedm@mellanox.com, talal@mellanox.com, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261204130524.2418940-1-liguangshuo@mail.sdu.edu.cn>
-Content-Language: en-US
-From: Tariq Toukan <tariqt@nvidia.com>
-In-Reply-To: <20261204130524.2418940-1-liguangshuo@mail.sdu.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TL2P290CA0011.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:2::14) To IA4PR12MB932075.namprd12.prod.outlook.com
- (2603:10b6:207:12d::15)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Se5H5uVq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC881F0092B;
+	Wed,  9 Dec 2026 18:52:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796842331;
+	bh=2So0Af5sBZcQoUWSU7aNSZgZDaZe1hjtzv5nzfBeRoo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Se5H5uVq4ahegzAZxgynv7SUk0ut7zJhmXIe4PivjindB1wG67ClKZmNl8rxzhsJr
+	 GkzyBSO6cgqVYNC9+L4LHjBrW7byati4JZIhmlvb/TO4lDbbw9MUvknx9l6IhTiDjN
+	 MeoBm7GLi/7T1ykAnLdwSTnuK83Inak8IPqBIn5lebqpxUzsM7Jx2Ueb/t1HrSd8JM
+	 pERdluKxX/vSiiwoTr22i5eCgeJZOnH7yM3S3rDjAlwk2N1sH9fYfaylCOyMTN5nnU
+	 jWnM8wbMktuAGyLhzuw6xxRdwgfY6eD8yGaWyk+ZzRBqqzaq77kEQ77rIjjbUnbXti
+	 T+QSzIboOuRCw==
+Date: Wed, 9 Dec 2026 10:52:08 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: Re: [PATCH v5 4/4] perf annotate-data: Cache the per-instruction
+ data type resolution
+Message-ID: <axmjWJhIdYxExaUy@google.com>
+References: <20261208042054.31225-1-acme@kernel.org>
+ <20261208042054.31225-5-acme@kernel.org>
+ <axewbbaLf-4FC4lr@google.com>
+ <axmMfUUIcYE1zwgE@phoenix2>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,100 +65,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB932075:EE_|PH3PPF0DA98EFAA:EE_
-X-MS-Office365-Filtering-Correlation-Id: cb06f2cb-53ec-4355-a884-08df562536f5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|11063799006|261009223027099003|18002099003|22082099003|261028144727099003|261021121427099003|56012099006|261026121527099003|10067099003|261022105027099003|261102123227099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	243DTFp901WZxtJMc/xJIM7x+Tv6R4rhXZGCIsC57kqAD8rPbdibhvdxELfs5xcFI5Y2VeSxTacaIYN4n0cCQ581GWRVDZemKob48CLSZjk3Z3Lwvn0/sCNgJMSST82K3UkI+Q0t/CnTM/I7+xK+60j6Mwnw1uP654EPuQonWIGLBjQTjrkK0ArB8OdT1thcSIsqROLOmfmOuuF5iu/nzWGRXiqg+fepVdT0QVx15j6D5i0EQjSvrSeVzlsUsOg0KLSq4YX6jTxMepiZZ8WySAdHNhyoRQbOetWSe+L4FOk5YhufzTt9fKHZ7J+Pr0rVmylxWtEeC/js5b06C3dPbor4OgKLnxw1K9wYfy6Hi1euoeojeCl+k3pfcga8L3NclTR69X7/akgpAT0YXslWq1CBwc/dPinfvYI70zuO+AMBpxcYl1S6In2bB+c9jIOR9jgcSoUIEeo2n6ZqQIyGA5UXUkysC2zK2xKh63pKm0sOq6fYsubz6TsaF8n8QRstFvQVSuZQPUmUPtjOlkGbYij19XK/xpkerlYZsr3ZRmAideAnfEMWDfUPh2OJkjR58ZTa7/ddTgooO3s9HgdDyLXLx+yy/0iJ6lzRLA4OVNSBwX94dvnS6fJmNTOC20qTkSkt9JOl7D3jd6cyuwdWqtXVSIQb/5TrH+q8/ngbAJc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB932075.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(261021121427099003)(56012099006)(261026121527099003)(10067099003)(261022105027099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TWhzSkRoa0R3cHNjaWtVamc5eWNhbGZkcUZDUU1qajkxMlJsN0N1czRoN3ll?=
- =?utf-8?B?cGFlY29tODd0MzFVZUQwcmJ4VkJEeUVCMlpvT0REMExYZi9nK3dtS2tGeFBl?=
- =?utf-8?B?bHNQQjZKd2tBT0pISFZjWjgrQ2dFQjEzWk5qUXNOZ0Z4UURnWnN0ZGh3b0ox?=
- =?utf-8?B?MnhlaUdodkdLMkQzc1YxOTR4djh3K3AxK2thWUkwM2FlbjhsVGw5ay9WMDZC?=
- =?utf-8?B?SytPaEhKVnhpaE1HWkRqQkhvSHcrN1UzZ3VnZEFpTWFlNkNtSGx0L1hzNWdY?=
- =?utf-8?B?bUd0NzNIM08rbC9Oam42bi9zMndQM3d0cGJReWJzQUZjTVU1RHpWS212VDh0?=
- =?utf-8?B?M3VBSk9EcXRRQ1diTjJoNTZYbGtGc0xrWWZCOVpaeTl3VVFYR2FEZ0h0UTZz?=
- =?utf-8?B?cGU4dSt6U3hEb2hPcGxnMFduNVFxZHhWQVFZbGN5YlkwQ0lIdm95QktwRWxj?=
- =?utf-8?B?TnpUQVdVRzNJMGJxcVU4bFE4Y1BZY0NNZWNXdDZxdk1QZ0pVaE9UTTJjcW4z?=
- =?utf-8?B?NHpodndYZ3NQS1RDdWJmYXJEa2dVRWk1eGNDaXBJdlRRWDd0cFN5WDVQZlky?=
- =?utf-8?B?cG9rK3RqVncyZmwzYlBhcmJtRHZYbVJDNUJieEpTb1J5Z20zMjZ3V1N0SFpa?=
- =?utf-8?B?Z1hiellJZ0FnQk1SemJjRGJxSXhORGNkY1J0d3Y2YlhNUEtNRkR4ZkJrampm?=
- =?utf-8?B?ang5S3BoSnpQdzg3SmpvK3pieXFMNlJjdll3WjZRNUNYbjdTaExoZWNzR3pa?=
- =?utf-8?B?cVpxMzdMM1JVcmpCS3dmT2tKcm5LL24velBOcWpXc2tJOXphQWU3Y0xwS0Qw?=
- =?utf-8?B?NmhHVmtYSnVXSDlFd1Y5djFOQmN5NzJPdThWbnhpS0M0WFg2R3JyYTY2Qndv?=
- =?utf-8?B?NnRKd3FaN2paMHA5cTl3WFpKOWNwb1VPbnZzTnNOWTJsRFNOZzRrOGhIOFNn?=
- =?utf-8?B?OTVUbXBXSTU3WnlhWmNIOVRJdXo5MVJSV2JoTmh4QTFkMWN3eVl3Ym5NQ1BT?=
- =?utf-8?B?YzY0K3RRdU9TQi9GckRQQjA2SGFnWlhnOUpxOTMweWtLR3NValJYM0FXTDlW?=
- =?utf-8?B?b0kzeHhlL2hqVVlqeEV3UG1uWGlYYldoMEdURmduRWROUnJ0MThjUlhyT09z?=
- =?utf-8?B?RnRCUEZSS20zNFJqeFB4cFAxSGRMSGVEcUFteGlGVEQ5ay96VjJUbTJxOS8z?=
- =?utf-8?B?TFhiZnExNlVwckVVSmpNREVnaUR3Rm5rWUx3QnBpbC9oR0FoTVZ5b3VYNkJo?=
- =?utf-8?B?em5iNWs0eEtuckxydDFsQlpUVEkyM29uUDBVRWlvZWlQWUlXTjNTa0U4WGZE?=
- =?utf-8?B?U0w0NXpXSTNIV1BPWTByOHFidWtCL2UvMEx3Y2NkSEs2YW1KYm9BeXRZa1Zt?=
- =?utf-8?B?azZhTUJQKzZKaU9jR3BaWktKeU5IVXBVQnRQcXlIUE5VaVhrclRhbVdnWUph?=
- =?utf-8?B?ZlNZT2R4Rk9GVjlRaXpISUYvd2kzWThBT0QvS1lKWkUvZ05iZEw3WHo5Ty92?=
- =?utf-8?B?bEtkdll1UWRQL0ZMSkMweDREelFpd1dkL2g3QS9yakt2MGluYUU0dWU3V2xa?=
- =?utf-8?B?NzlnazhCNC85Q29FdVBCWVV2VTNpeE5DdUZDb1Q0OGIxMDE3QnI3allxdXN5?=
- =?utf-8?B?TUE2RkQ2bXJlQWVSaTZRUm9QMXJ0eis3RHRIMHd6OS83Kzg2bHA3SlhxU1RV?=
- =?utf-8?B?MXRKbTZZNnVuNU12ay9SL3ltOFdhWllwWENEWVBqa2xrZ0F1eEhYd2x4Um1N?=
- =?utf-8?B?SVdKbWN4MGdlcWNuaHgyRTdaNFBNMW8vdWF1emZwVm8rK05EeXcwWUs5K25P?=
- =?utf-8?B?RmNDcld1YnhqcnBqL3FHMUVpYjRDZ01pcDhCdVNJV2VBYlZJWDEvSmlCNTBx?=
- =?utf-8?B?K09kbVAxRnNpdnh2dkl1elBYbXRLaXRSN0lSNDhTS3dNd3JoTUkraldEYW5I?=
- =?utf-8?B?SEY2QldNOXFIR0dpNnlYM0tpekYxeXh5SlVKRlN5b1lsbTJkVkV6UkxWc3hK?=
- =?utf-8?B?cG5HUGlGTVljdkhhdEpYaUtTeHVGUnBIdmhVNVJwREZTamx2YlZ4K2RHQ1Zl?=
- =?utf-8?B?MVo1YlVWcmY4NXl5TitTU1VkUEk2b0hZcHUxU010REZUcVFzR2FRMVY5dllC?=
- =?utf-8?B?cVA2N2FPcllXYzZCcVNzajVMaGE5NDM2SW43K0V0NlllbEJESHBaQjVTblhD?=
- =?utf-8?B?bUp3TkdueWFHTkJtUHZYVzdDWUg5dzdyMnlaNXRnNlU4aGVlaDJPaGxtS056?=
- =?utf-8?B?VWhpT0Z1T002WlNHMGtzbmNpYVdFQU1LM3BPakh5aXB4QlRYWkdLZTBHMm5Y?=
- =?utf-8?B?ODJJWmlEYThFOXJmOThLYUZUdUY5Wm9oNi9zNHdsRHJxT1dOb1VoUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cb06f2cb-53ec-4355-a884-08df562536f5
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB932075.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:49:54.7561
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 36FnRTz2gQJxgXW7Ry8NIBgDesuMXBBV69CojPoL+VmfEsp+5Q37yBn1Q8nEPBlxqWMW1jRBJKjY5JZNExmpDQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH3PPF0DA98EFAA
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <axmMfUUIcYE1zwgE@phoenix2>
 
-
-
-On 04/12/2026 15:05, Guangshuo Li wrote:
-> Multi-function masters also allocate the special QP capability array.
-> If later setup fails, the load error path only frees it for slaves.
+On Wed, Dec 09, 2026 at 02:14:37PM -0300, Arnaldo Carvalho de Melo wrote:
+> On Mon, Dec 07, 2026 at 11:23:25PM -0800, Namhyung Kim wrote:
+> > On Tue, Dec 08, 2026 at 01:20:54AM -0300, Arnaldo Carvalho de Melo wrote:
+> > > Resolving the data type behind a sampled memory operand parses the
+> > > instruction and then looks for the CU, the CFA, the scopes and the
+> > > variable in DWARF, all of it a function of the instruction rather than
+> > > of the sample: a 560k-sample redis capture touches only 3,700 distinct
+> > > instructions across the redis and kernel DSOs, so the walk is redone for
+> > > every sample of an instruction.
+> > > 
+> > > Memoize the result on (dso, ip): ip is sym->start plus the offset in its
+> > > disasm line, already dso-relative, and the types it yields live in the
+> > > dso's type tree, so the key holds a dso reference and every map of that
+> > > dso shares the entry.  On a capture of six instances of one program that
+> > > is a fifth of the keys a per-process key needs, with the peak RSS 6 MB
+> > > below it.  A saved stats delta is replayed on a hit, so that 'perf
+> > > report --sort cpu,type' and 'perf annotate --data-type --type-stat' come
+> > > out byte-identical to the uncached build on the multi-process captures,
+> > > the kernel-only i7 capture and the redis one.
+> > > 
+> > > The lookup runs before the debuginfo reload and the disasm scan, so a
+> > > hit skips them; a final no-memory verdict and the lock-prefix alias are
+> > > cached at the sample ip so those hits skip them too.  On the redis
+> > > capture - userspace and kernel samples, perf mem record on i7 - the
+> > > per-CPU data type report goes from 20.0s to 7.2s and --sort type from
+> > > 4.8s to 4.0s.  The data type profiling tests pass with and without
+> > > REFCNT_CHECKING=1.
+> > 
+> > I'm curious where this speedup comes from.  What is per-CPU data type
+> > report exactly?  I thought (dso, ip) is checked only once, so I didn't
+> > add a cache for the results.  But if you have multiple events and they
+> > have samples in the same location, then it'd hit.
 > 
-> Release the array for either role, as the normal unload path does.
+> Right, that is one of the cases, but then there is skid, there are cases
+> that end up not generating a hist_entry and then the negative result
+> keeps being performed over and over, I updated the series with an extra
+> patch that adds a debug mode to show the cache misses and hits to help
+> explain the work the cache saves from being performed more than once,
+> and here is a more detailed AI assisted response from a lot of back and
+> forth with me (I wouldn't be so patient to test that many possibilities
+> by hand, so yeah, thanks AI for helping me with that), that maybe helps:
 > 
-> This issue was found by our static analysis tool under development.
+> The per-CPU data type report is `perf report --sort cpu,type`, that is
+> where the 20.0s -> 7.2s comes from.
+
+Ah, right.  Having 'cpu' in the sort key will repeat the processing for
+the same instruction.  Same for the other sort keys that can split the
+DSO into different samples.
+
+Yeah, then it makes sense to have a cache for the type result.  It'd be
+good to support more sort keys efficiently.
+
+Thanks,
+Namhyung
+
 > 
-> Fixes: c73c8b1e47ca ("net/mlx4_core: Dynamically allocate structs at mlx4_slave_cap")
-The code change is right.
-
-The Fixes tag is not the right one, though. c73c8b1e47ca only moved
-the existing kfree() calls into mlx4_slave_destroy_special_qp_cap(),
-the slave-only condition was there before it. The PF allocation was
-added without a free on the load error path by:
-
-Fixes: 47605df95398 ("mlx4: Modify proxy/tunnel QP mechanism so that 
-guests do no calculations")
-
-b38f2879b7d2 ("mlx4_core: Fix memory leaks in SR-IOV error paths")
-then added the free on this path, but for slaves only.
-
-Please fix the tag in v2.
-Also, this fits better in net-next.
-
-With that:
-
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-
-pw-bot: cr
-
+> A hist entry is one row of the report: samples fold into it following
+> the --sort keys, and each event has its own hists.  The type is resolved
+> when that row is first sorted/formatted and memoized in he->mem_type, so
+> each entry walks at most once.  The point is that the entry is not per
+> instruction:
+> 
+> - the type sort entry compares by address (sort__type_cmp() is
+>   sort__addr_cmp()), so `type` puts the instruction address in the hist
+>   key;
+> - `cpu` adds the CPU to that key: one entry per (cpu, instruction);
+> - each event has its own hists, so multiply by the number of events;
+> - the key is the sample IP, not the instruction start: skid puts several
+>   sample IPs in the same disasm line, and the resolver maps them to the
+>   same instruction.
+> 
+> So "checked only once" would need one hist entry per instruction, which
+> these reports do not build.  The cache keys on the instruction start the
+> disasm line gives, so it collapses all of those entries into one walk.
+> 
+> On the 560k-sample redis capture (perf.data.i7-us), uncached build:
+> 
+>                                  hist entries  walks  insns  repeats
+>   --sort type                        16,738  14,750  9,618  5,132 (35%)
+>   --sort cpu,type                    97,149  86,557  9,618 76,939 (89%)
+> 
+> The hist entries are the rows of the same sort with `addr` in place of
+> `type` (the type key is the address), so each one calls the resolver
+> once; the walks are the entries that get past the debuginfo and disasm
+> checks and reach DWARF, and `insns` is the number of different
+> instructions those walks resolved, i.e. the cache key.  The 3.9M-sample
+> kernel capture (perf.data.i7) is 32,446 / 26,306 / 19,104 / 7,202 (27%)
+> and 184,265 / 148,501 / 19,104 / 129,397 (87%), 7.9 -> 6.9s and 26.9 ->
+> 9.8s.
+> 
+> The "3,700 distinct instructions" in v5's patch 4 log came from `--sort
+> dso,ip`, which perf parses as `dso,ipc` (prefix match), so it counted
+> IPC buckets.  The real number is 9,618; the "a fifth of the keys"
+> sentence in that log is the same trap, v6 drops it and keeps the 6 MB
+> RSS difference, which was measured directly.
+> 
+> To see it instead of taking my word, v6 adds a debug mode as 5/5 and
+> carries the five patches with the numbers above corrected:
+> 
+>   perf --debug dtype-cache report -i perf.data.i7-us \
+>       --vmlinux vmlinux.i7-us --sort cpu,type --stdio
+> 
+> one line per lookup, with the event, CPU and command, the (dso, ip) key,
+> the sample ip and the reused verdict.  The lock prefix and the event/CPU
+> repeats for qspinlock:
+> 
+>   dtype-cache: sample MISS event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7932 sample=0x6c7932
+>   dtype-cache: insn MISS event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7933 sample=0x6c7932
+>   dtype-cache: alias HIT  event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7933 sample=0x6c7932 -> MEM struct qspinlock +0
+>   dtype-cache: sample HIT  event=cpu_atom/mem-stores/P cpu=26 comm=io_thd_2 key=[kernel.kallsyms]:0x6c7932 sample=0x6c7932 -> MEM struct qspinlock +0
+> 
+> 0x6c7932 is the standalone lock line llvm-objdump prints, 0x6c7933 the
+> operand line; the alias copies the verdict back to the sample ip, so the
+> next event's lookup at 0x6c7932 is a hit.  A skidded or fused sample
+> shows the same with the insn key below the sample ip; its repeats hit
+> too, since 4/5 caches the final sample verdict in an entry of its own,
+> keyed by a kind byte that keeps it apart from the instruction's entry.
+> MISS lines are printed too, so the first resolution and the alias are
+> visible.
+> 
+> The hit still replays the stats and updates the per-type histogram, so
+> 89% fewer walks is 2.8x and not 9x.  `--sort type` alone still repeats
+> 27-35% (events and skid) and goes 4.8 -> 4.0s / 7.9 -> 6.9s, so it is
+> not only the per-CPU case.
+> 
+> -----
+> 
+> I'm resubmitting it now with the debug patch at the end.
+> 
+> - Arnaldo
