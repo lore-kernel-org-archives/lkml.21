@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793006;
-	b=pywb+nW4MZuQq7/NXmKXv/bDmzFY6cXCdNyoVGRXECg9/MDDITdLOKdWnJsy3yC2LCxu
-	 OT2IRfTnWmkC66nF71b1htfmXw/SdXncg2vWA0qZtQps8l/XeUdodf7Byq5xaaRnpW8yJ
-	 ZyESYDuIqXR7P2FqA+AFaNC2ceKf8btzGqqpvTzVSnGtiCTsYN6qsLAWHBLEGQEgZkyna
-	 gMP4k8z48QRy4arHbbS7Udwwcl6i6Zd/DwUjEkD+ycib8rMXzz3eJEKF2pHamRuooxHAu
-	 fxtqMKstX23PROSc9moUBi2f4n9JKp5XJPwb9wOks4gYns9as4vgucy7kEfuf8ll/aQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793006;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
-	b=UERzEx1vUNW+DRVi/CAjOQoeJGDxRwqaDt28rIO0aGAnir6TC4RyJKe9N8InyEXObHm/
-	 7mR+/t2fnKXDEhtzZozJ+S0A3dLVHDOq7dlLBHRUKLZ1UVVowsQkDF63lAuO2X2GsQEMF
-	 jYoXAqIQ1omFSAngbUpbc+HuY77G3eVLnTM76cvcDeN3oI3qW3tNlkDD2qNY5jdcnvgk/
-	 XBYBJ8Xu609qbRP/py6WTcldA9yvBk9U1MaY8e9czH9Fw9p9bH903uDj7XkeOGd+kZ8Ik
-	 +g39k3BtshS/qMnBwV1Kqog7cYcWy+MXkspJi+Pspdp3VwRsBbGAlAgYJ+2CaWh9Kww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796793022;
+	b=RUs8mCW1llM9zTPYL1c5CTkQwW4QWpZas88ZzEpOciuv45oiRH/31w2XGeWyFpCXyd2b
+	 yywwcB7VV9ZyVWP8fPAkRyktzx9IwhhbyEXfVky4/RJAwDFst/cLcuW41+GiDkp+fP61f
+	 qZqM6JLLRrJ3ioO/llXByW1o7Y6Y8UEr83BR5+zdXMEo0RapRTzMyjKQn8jbe2oGlkeDR
+	 A1WwBfDPEm8VO9N3tNYkgSlASIDWn2XCbhOgTYC/R5Fpi4zRjTyperhpXlfn1ZZAEJ6CM
+	 hNgrbx29D9Yx0WFpvNPrJaOqvmFWZMYQ3SHNsPXpogMvVhThSycnlPOF5Zmf1eopmwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793022;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=SfYafThETmzxd7Ov+n6rWWALT6LCs59WnXaWtfvYulQ=;
+	b=p7x2jrk+H5Oq3Ck2FQB3lkxb7FULruHyReBypmUSp0haAwGX53JZ0sE4xj2G455o/vmf
+	 k5JFKDiu4X0VenoiJC1Yn1jf6oyPSeXRZ/3p3MOhHcHO64ZK/ffFxA4Cc0VlgIpzzAcyi
+	 pL7Hv3FmHAi4IA3D67HMSEjY+BC313Ny/HVNHH1pPLhM3+fnCklW4NAzvkwRvUx/jp4wJ
+	 VoB89Ly4poRcOM+Sxc4gQBMw9cZkteRgtIdLZEDXVbj0psrkgBMgBNNTEBQfrxowt99pU
+	 zE4qb0B8tziQNQfHVdi8nS2DsATIm7Fp8ssldWd5fBI0jZ4Q0Cp3mT6nnoxR0nU9d3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKm7Frsv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277EA606A320;
-	Wed,  9 Dec 2026 05:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55033606A31D;
+	Wed,  9 Dec 2026 05:10:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rw7iRbif
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E9F1F00936;
-	Wed,  9 Dec 2026 05:10:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FKm7Frsv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796793022;
+	b=Ue96LT5scjUZMT3T2BlRrZeDX8KNPaiEUM1eQj24svRhgI6AA05TI1ANwl1yzitQWe8m
+	 vmF+AMbAN6rAAahvgvCNTXuaTg8Mv1EexqePxS4ReZtwKlJfS9spWZSfjDAOaVLMRGN6B
+	 IByil9ekD2BamoPSsMqD/jEFaIGX2xQtDqFlNVzpb7yAOFOsBuf+Quloc7Igpn+QuOP9i
+	 ASopGnKF2PfFnuuhxZw5SysSwYVREsjlW3IqLlim6YXvrPE1w8Fp2aAaHnB44PNa+Y22M
+	 IhalQUDn+P3UqtSzJ/kIhjg97k1J2NJsAVFlz70rPPtU+B8KLyivx7byFlKB25eKn1w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796793022;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=SfYafThETmzxd7Ov+n6rWWALT6LCs59WnXaWtfvYulQ=;
+	b=z14NJKNMx8/Yb+JbngytxpOM3n4Q4AfV6n8ugp2qEjqW+F0nJ5eye3bhtPwA1SaHus18
+	 IbLf7UcP/rWu6q8oJ9oHN2b8nM2qGbW5L5CdXsU6PKmZmvmy9P7ZX5WKI8sVcKN3YGmh9
+	 U4AT9JqYIJrgzMf4cj4beVToF55g9tALp1c1vvusEWVluTgUJFslGmGreUrqQSGB340LL
+	 D7JdCiWTBiLpyDtq7FG70FCSipNNbIp9snCxcadP6bbYqNI8EUaKrGI99mllal68vxzpE
+	 kiK9ygn/74nxZUl34dEvcqpZ4b6tfUa1oJIYLt6+YyTFQAHvsR/2oeS76EIR6somxJA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 866AB1F0092B;
+	Wed,  9 Dec 2026 05:10:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793006;
-	bh=uyZUWlTljdzBCoSn7HF9CM/3lCqXzTGtZSIa0AJL/r0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rw7iRbifKRpvCDppw4LFDs/FOQoYv/eyEiwdWGNYhwMygQoNsz5LgZ5xHjJOlKloa
-	 obP8fN6mq7MdEZGDXs++aGa84X4yOv36lgnFzYJZdM2SHbQ2s2Yk7grgejaRt8lOVS
-	 SNRqhr4weprkGj1gBijlBytyVMykQ77dGdI/cJBGxoccQSb/R7fWcsxPm/uzZD30Vz
-	 Q1/sjt/8nOxFbhpA2blIJgQiUAC9/XKFuabyxBAE4SD7eV2Ea22qJAutXNfRKZSxYE
-	 grIlUJlP9vNeUGuwINsc2byyCTIVdign3AGqTQGkAAsj4zjPnOZNoAYpcUQgd7MHEg
-	 U7DedUOAsOaIw==
-Date: Tue, 8 Dec 2026 21:10:04 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@linux.ibm.com>
-Cc: Bruno Meneguele <bmeneg@redhat.com>, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, keyrings@vger.kernel.org,
-	roberto.sassu@huawei.com, dhowells@redhat.com,
-	bauerman@linux.ibm.com, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org
-Subject: Re: [RFC PATCH 2/8] pkcs7: return the content digest from
- pkcs7_get_digest()
-Message-ID: <20261209051004.GF2380@sol>
-References: <20261127025912.1383750-1-bmeneg@redhat.com>
- <20261127025912.1383750-3-bmeneg@redhat.com>
- <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+	s=k20260515; t=1796793022;
+	bh=SfYafThETmzxd7Ov+n6rWWALT6LCs59WnXaWtfvYulQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=FKm7Frsvlg1813LMQZOI0yYHy73MqfmrMT7av2XVdkI7W09hXVzdQ5pGra8vfAM5n
+	 NtFocC5RHaM9Rjh/eBa75NXdriOFtkT1OYwcJXIvbs1p7Ylvn/Fq84ON6EbsGc1g4O
+	 j5VjYVfFig+5q/m53Hn3repzMTZ2Xl1Op/fgqANuj3mq/XnxgKb4C3t7BGh8WRDKDY
+	 3YvrBhYJkFaPsuVyji/UT5GncT3BVrl3wTwKxzXxl27nl8EhixwJb5feXiueE419ts
+	 FGTl3s6AyyEEOIdpfX+81Q17mNidRUvU7LMd8kJkV2TnVaxOuHsyWD8LLJ8vf+/U7Z
+	 c3zqDhspvgMcQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D7C285171F;
+	Wed,  9 Dec 2026 05:10:20 +0000 (UTC)
+From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
+Subject: [PATCH 0/5] media: i2c: it6625: fix link rate, CEC and HPD
+ handling
+Date: Wed, 09 Dec 2026 13:10:16 +0800
+Message-Id: <20261209-upstream-it6625-link-freq-fix-v1-0-01d5e1313154@ite.com.tw>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,145 +84,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <109e508c5f422be4bcfe976b305ba8bb04ce081c.camel@linux.ibm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALniGGsC/x2MQQqDMBAAvyJ7dsFEEqtfEQ+hrrpYo260FMS/u
+ /QyMHOYCxIJU4Imu0Doy4nXqGLyDN5TiCMh9+pgC+uNAs8tHUJhQT68tw4/HGcchHYc+IfuVZe
+ mCq6wNYE+NiHN/3/b3fcDWohW128AAAA=
+X-Change-ID: 20261202-upstream-it6625-link-freq-fix-589317a5029e
+To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Hermes Wu <Hermes.wu@ite.com.tw>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796793020; l=2096;
+ i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
+ bh=nz5SgZziWNC7YJtgmskyAirGP3JoxZjfv5nQbMX2wcU=;
+ b=Zeyq/+2XT00k/7BnB3Thnv21cx7AMiPdTShOvwGeGkN8Ey44TOlN3AjV5xLbop7N4dAjk/U8J
+ l07g6eMzG2cDezIcO1cR7d/L2JzCy4X9pCkgOv1HblC4F0X9lQT9r1q
+X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
+ pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
+X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
+ auth_id=310
+X-Original-From: Hermes Wu <Hermes.wu@ite.com.tw>
+Reply-To: Hermes.wu@ite.com.tw
 
-On Mon, Dec 07, 2026 at 10:02:20AM -0500, Mimi Zohar wrote:
-> [Cc: Eric Biggers, linux-crypto@vger.kernel.org]
-> 
-> On Thu, 2026-11-26 at 23:59 -0300, Bruno Meneguele wrote:
-> > When generating an appended module signature with authenticated attributes,
-> > allowed only for ML-DSA with OpenSSL v3.x, pkcs7_digest() stores the file
-> > content digest in sig->m and then check it against the messageDigest
-> > attribute, later on it overwrites sig->m with a copy of the whole
-> > attributes set, setting sig->m_size to its length and returning it to the
-> > caller.
-> > 
-> > As consequence, a caller like IMA always fails on its binary blacklist
-> > check because it's, possibly, comparing a file digest (blacklisted digest)
-> > against the authenticated attributes data (computed and stored at sig->m).
-> > On such case, return the messageDigest attribute instead.
-> > 
-> > Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestion it wants itself")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
-> 
-> Thanks, Bruno.  This is the right fix.  It parallels IMA sigv3, where the
-> signature covers a structure containing the hash algorithm and the file data
-> hash, and IMA includes that hash in the measurement list.  Here the signature
-> covers the authenticated attributes, and messageDigest, with sig->hash_algo, is
-> the file data hash.  It belongs in the d-modsig template field, not only in the
-> blacklist check.  More on that in 5/8.
-> 
-> Nits: "check" -> "checks", "As consequence" -> "As a consequence".  Also, sign-
-> file only generates authenticated attributes for ML-DSA with OpenSSL < 4, but
-> pkcs7_digest()'s handling of them isn't ML-DSA specific, so a short wording
-> change would avoid confusion.
-> 
-> This leaves pure ML-DSA, without authenticated attributes.  The signature is
-> over the file data itself, so the PKCS#7 message contains no file data hash, and
-> the parser sets hash_algo to "none".  As a result pkcs7_get_digest() has no
-> digest to return, which IMA needs for both the blacklist check and the d-modsig
-> template field.
-> 
-> > ---
-> >  crypto/asymmetric_keys/pkcs7_verify.c | 15 +++++++++++----
-> >  1 file changed, 11 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/crypto/asymmetric_keys/pkcs7_verify.c b/crypto/asymmetric_keys/pkcs7_verify.c
-> > index 356570b6d6aa..db3f6d080ccf 100644
-> > --- a/crypto/asymmetric_keys/pkcs7_verify.c
-> > +++ b/crypto/asymmetric_keys/pkcs7_verify.c
-> > @@ -155,15 +155,22 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, const u8 **buf, u32 *len,
-> >  	ret = pkcs7_digest(pkcs7, sinfo);
-> >  	if (ret)
-> >  		return ret;
-> > -	if (!sinfo->sig->m_free) {
-> > +
-> > +	/* 'm' holds the digest or a copy of authattr, if the algorithm signs
-> > +	 * the data directly.
-> > +	 */
-> 
-> This comment is confusing.  When there are authenticated attributes, sig->m no
-> longer holds the file data hash, but the signed attributes. The file data hash
-> is the messageDigest attribute, which is why it's returned directly.
-> 
-> Please update the comment.
-> 
-> > +	if (sinfo->authattrs) {
-> > +		*buf = sinfo->msgdigest;
-> > +		*len = sinfo->msgdigest_len;
-> > +	} else if (sinfo->sig->m_free) {
-> > +		*buf = sinfo->sig->m;
-> > +		*len = sinfo->sig->m_size;
-> > +	} else {
-> >  		pr_notice_once("%s: No digest available\n", __func__);
-> >  		return -EINVAL; /* TODO: MLDSA doesn't necessarily calculate an
-> >  				 * intermediate digest. */
-> 
-> Eric, David: could you explain what this TODO is intended to address?
-> 
-> >  	}
-> >  
-> > -	*buf = sinfo->sig->m;
-> > -	*len = sinfo->sig->m_size;
-> > -
-> >  	i = match_string(hash_algo_name, HASH_ALGO__LAST,
-> >  			 sinfo->sig->hash_algo);
-> >  	if (i >= 0)
-> 
+The IT6625 driver reports a fixed V4L2_CID_LINK_FREQ, but the firmware
+sets the MIPI rate from the HDMI pixel clock and the output format, so
+CSI-2 receivers configure their PHY for the wrong rate in most modes.
 
-I've been telling people not to implement or use PKCS#7, which is an
-unnecessary layer of complexity on top of the actual signature
-verification.  Then it gets done anyway, it causes problems, and the
-questions/issues go to me.  So it's a little frustrating.  Most of the
-problems this patchset is fighting are self-inflicted by PKCS#7.
+Patch 1 fixes that: it reports the link frequency through
+.get_mbus_config(), calculated from the pixel clock the firmware measures
+on the HDMI input, and drops the fixed control.
 
-Anyway, it looks like the (previously undocumented) function
-pkcs7_get_digest() is intended to return a digest of the signed content
-using the digest algorithm the signer used.  Only IMA uses it.
+Patch 2 adds a V4L2_CID_PIXEL_RATE control for receivers that read the
+pixel rate directly instead of using v4l2_get_link_freq(), such as
+rkisp1, sun6i-mipi-csi2 and qcom-camss.
 
-But that concept is ill-formed for modern algorithms like pure ML-DSA
-whose interface simply takes an arbitrary-length message directly.
+Patch 3 fixes an older race on remove: a VIDIOC_S_EDID that arrives
+before the subdev is unregistered can queue the HPD work again after
+remove has cancelled it.
 
-So, that is presumably what that TODO was trying to say and what the
--EINVAL was for.  I don't know why it was phrased as a TODO.
+Patches 4 and 5 fix the CEC interrupt handling. Patch 4 reports the
+transmit status before a received message is delivered, so a reply that
+arrives in the same interrupt is matched to its transmit. Patch 5 drops
+a received message whose I2C read failed instead of delivering it with
+a zeroed buffer.
 
-Can we take a step back and consider why IMA even wants to get these
-digests in the first place?
+Tested on a Raspberry Pi 5 (rp1-cfe) with 1080p60 and 720p60 UYVY input
+on four D-PHY lanes, on a 6.12 kernel with the series adapted to it:
+the calculated rate follows the input, and with the matching rate
+rp1-cfe no longer discards packets with corrupted headers. C-PHY and
+split mode were not tested.
 
-The first use case seems to be the blacklist check.  That's broken: the
-algorithm used needs to match the one that the blacklist uses (e.g.
-SHA-256 for UEFI dbx/MokListXRT), otherwise the blacklist doesn't work.
+Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
+---
+Hermes Wu (5):
+      media: i2c: it6625: report the real CSI-2 link frequency
+      media: i2c: it6625: add a pixel rate control
+      media: i2c: it6625: keep the HPD work disabled on remove
+      media: i2c: it6625: complete CEC transmits before delivering received messages
+      media: i2c: it6625: don't deliver a CEC message that failed to read
 
-So for the blacklist, IMA should just hash the stripped data itself
-using the algorithm the blacklist uses, rather than relying on whatever
-algorithm the signer chose (or none at all for pure ML-DSA).
+ drivers/media/i2c/it6625.c | 146 ++++++++++++++++++++++++++++++---------------
+ 1 file changed, 98 insertions(+), 48 deletions(-)
+---
+base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+change-id: 20261202-upstream-it6625-link-freq-fix-589317a5029e
 
-The only other use case seems to be putting a d-modsig entry in the
-measurement list so a remote verifier can validate modsig without having
-the file.
+Best regards,
+-- 
+Hermes Wu <Hermes.wu@ite.com.tw>
 
-With pure ML-DSA (without authattrs), that fundamentally isn't possible
-from a content hash, since ML-DSA signs the raw message directly via mu
-= SHAKE256(tr || M'), where tr depends on the signer's public key (which
-the kernel might not have at measurement time).
-
-If remote verification of ML-DSA appended signatures from the
-measurement list is needed, the signature has to cover a small structure
-containing a content hash (i.e. authattrs / signedAttrs, or IMA sigv3).
-
-Otherwise, you should just decide which hash algorithm you want in the
-measurement list and compute it directly in IMA (or leave the d-modsig
-entry empty for pure ML-DSA rather than inventing "mldsa65:").
-
-Also, even for legacy hash-based signers where d-modsig needs to match
-the signer's hash algorithm, IMA should just retrieve the hash algorithm
-(if any) from PKCS#7 and compute the hash itself, instead of assuming a
-hash can be extracted as a side effect of signature verification.
-
-Then pkcs7_get_digest() could just be deleted.  IMA is its only user.
-
-- Eric
 
