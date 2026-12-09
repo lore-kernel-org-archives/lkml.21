@@ -1,125 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796821563;
-	b=lll1JPX3pX/WRWVFPLzGNkO/VSJwPpaQ08lKYC+7KXx6D78xPqVz9ZfoNWylHoQluOIy
-	 tykqvffEUz/CKVCkRJuVKQPKQO+Al1eJHuZcN7fp0mg0ijIDrMrV865qTjkO33zhrKvPk
-	 bQ4HfoWiFyt2zdmMwIG/mY2c6b6y/tOazddt9jt7mh8izaVzj8c+MOjXL6U8e6TbxZ1ll
-	 Ag7/MHvV5XDk+eNpKMpghUEQWpsiyfJ/rzEkOdLUkx75VZUaEDMZXGRUsL9Gw1u8c50m/
-	 TL+mav7EKG9l2eOU7dKgbZjMR8tTiOdKt4wPD5VSZq3HXI/cULv51he3lhDFGQpY1pA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821563;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Reason;
-	bh=9FW1Uf4yeHEHzQnABZPOFfTecRRqSeTVwauOInd6Wfg=;
-	b=hERgwkncA+wVI1xkiJPFPc4IOLnfcopEtaS5YbATunOrQ1G8CcV5IuQY/3ujus5uioTE
-	 CuRzse4NpvsLUXl654HnFmkbEOwxg3Wu1GcCGWRYJIqrghGT8hb2UPHMjypKjU90UQS92
-	 RTefY0XPcajIqH2f9KGE5R9OxzaGFyoR6p9DBgD9REtBfc5/4UeXhg0EB83VTHkJJ8IKg
-	 QngzZBJdezS9WoI4/2C4PWfeJ7R9RjcsZEDNTLByJRhkF6zjU8s54eaj4VwcyuHsTEjKG
-	 SdRKKP3JEuiZ6GxxiOZf1BR5wA9b5lKfoWxdz5OXbfgqCHF6YpasBVFhr7/MFGGvjCg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b="Y/iy5D0s";
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=jvHoZVIT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE8C606A31D;
-	Wed,  9 Dec 2026 13:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE8C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=Y/iy5D0s;
-	dkim=pass (1024-bit key) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=jvHoZVIT
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9BvZkW947770;
-	Wed, 9 Dec 2026 07:05:56 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=PODMain02222019; bh=9FW1Uf4yeHEHzQnA
-	BZPOFfTecRRqSeTVwauOInd6Wfg=; b=Y/iy5D0sJYa4i8UgOgr/ZKBPrmZOXVi2
-	8PshYim7aS6DRTpWpr8UbIxhsq9nGlLA0x1zrJu7QoeME8O2pkAdUIbxOS7nzMxC
-	zhJXfAYnmf6N9K/jKfiXMMVftkNlc/xACLOEyLANXNTnPEHToLncWooujo5lSx7T
-	Ihf3XHAl2FKxFZ0d/mXHBqAlJgf8nj9rBMrpK8Uebi4Vqm6Hc2sFDlUY0bf48Gl4
-	gZtbbuk/PN3acJPHQffi/L1ENpcpGFsrBNXM9Zq1NCwI666CLF1L8P6aD+wQlxHW
-	PRCRV9eHeA7U/AykzpcVw2QkP4jwlveTbGAnr1scyvgKp8K8wqqFUQ==
-Received: from sn4pr2101cu001.outbound.protection.outlook.com (mail-southcentralusazon11022143.outbound.protection.outlook.com [40.93.195.143])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4jcfx1x5tp-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 07:05:55 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Q9CveH/t8QPdv7LGmhKA9/rEsUF6gUBaUvbvRSUbRgmS41ZMvV6/xpcS3aBueYCqssho5q52JKnOuA1rbrcrsLjgEI6/lmMSwcdh+j6Ls1FP1QfXMpxxn0sTOpcDANj5mREu3P1pRlsorsNELDhIhVbpjFeRem5YdFAAVhwZ+YORiYxzqWKXLBxzMcgxSc7zxGqiGGelwNfWoxCrZwnZS5buPxH3c4BV9DB+37AFxwsIozEHV5heg36tagZOeGe/EoLhJgk0j4zi+n26febdtik0BauFKuufiYFVGgrSc1CwBtfeFbNS/0U5KrjKxLytAyeIJF3CiUW3apKXdkpFdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9FW1Uf4yeHEHzQnABZPOFfTecRRqSeTVwauOInd6Wfg=;
- b=xfWhZ+ja6VDVaSYQroXHZ7nD+1svtICwi1X1+RfHxdbarMrjpJOo70X//zezWlKOyaWUIGs9zz4QDuMBaqcjJnvtgfwBPuOtr/5xl/gQjr0CbvqCi6wPf1I0puAJbxS83mRcPhujrEU9vfzSgxVs77dzXi966gv2MF9vRg9O4eYhk+D1okgcGn9xoVJq6wXPayfNY+7f7DcHFFrJqNaKkEiiiBKvTIuzoZRxGz/zTWYyqdffFQWlJfYWMu8lG+YHlS3Ccp5Ne/rqS7zOowpFgCxXJJ5VmpNK1v+KXwxz1Z4D7R4ldvPlPBl5RW6oQdbfO0g/CChzoxQ2HQf49bFbig==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=cirrus.com
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9FW1Uf4yeHEHzQnABZPOFfTecRRqSeTVwauOInd6Wfg=;
- b=jvHoZVITXQBuWw2xHYPCfN55OssErienQbXOZUEdcYeJg1ZaRHmLCCcCxonHRqg11/8/+IQnVqZO0SI2WcA+mg8l6N2m9jh0fS3u5Ze+oAJaixMCyMNIuJk3f/DM3KgvAqykoJ/ws0Pw3qKCzWMJrPhEfHWB5NvikHWjI7fzKHM=
-Received: from CY5PR13CA0035.namprd13.prod.outlook.com (2603:10b6:930:11::24)
- by PH0PR19MB5225.namprd19.prod.outlook.com (2603:10b6:510:92::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 13:05:51 +0000
-Received: from MWH0EPF000D8952.namprd05.prod.outlook.com
- (2603:10b6:930:11:cafe::11) by CY5PR13CA0035.outlook.office365.com
- (2603:10b6:930:11::24) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.0 via Frontend Transport; Wed, 9
- Dec 2026 13:05:51 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- MWH0EPF000D8952.mail.protection.outlook.com (10.167.249.218) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 13:05:50 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 5F8D5406543;
-	Wed,  9 Dec 2026 13:05:48 +0000 (UTC)
-Received: from ediswws06.ad.cirrus.com (ediswws06.ad.cirrus.com [198.90.208.12])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 476AA820273;
-	Wed,  9 Dec 2026 13:05:48 +0000 (UTC)
-From: Richard Fitzgerald <rf@opensource.cirrus.com>
-To: broonie@kernel.org, kuninori.morimoto.gx@renesas.com
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-        patches@opensource.cirrus.com
-Subject: [PATCH] ASoC: simple-card-utils: Fix use-after-free of c2c_params on re-bind
-Date: Wed,  9 Dec 2026 13:05:48 +0000
-Message-ID: <20261209130548.1398705-1-rf@opensource.cirrus.com>
-X-Mailer: git-send-email 2.47.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796821576;
+	b=wRBE9BNyS8/c+u4EPnCw5JPnvz3A4PnZJx83jYAr3xCCIOyCcqPTLT/u0Vb9vLpVQ9R/
+	 Y5ES7FWaI+i2wjgHR3caBBQC09j9nDYt9/QTAkBLKwiiYutQaGdAF7GhKxbkQyoATfxHj
+	 wldg/O/zu+5m+JUcEPWsGivmlCLnFUMDZdkF5iwFhxJCGz9jZaUksZDhiBCGbUOeRsUqV
+	 7BICpVxnFoEzsuNWKqrwBiHzMnytOVWCWSQ75ja0GVKxt1KvX/Aj8wK2JzwJZFX2LkF3i
+	 5Mtl7G+pG4+oJa60trSz9SYaeBtZ1tE0YPe6gwnyry53yJbFtg5bCm208YOIEuyP9Cw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821576;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=alZYqR5mQIWK2/2hB6rWijmNGvIprJ372+R/d8M/zBE=;
+	b=NFwP+VONwZx4IyebuBh7kmOqYdt4CAXu01h0e8lokjbMQis0hFl4q5aEAVQ3UepkpgMT
+	 Ap0mwGkEqL9/fU8ZVIFzBa9b0WHT1KJxxazNsFWcrGWh5QK8gNmFfqoQWTlB3vMDgrFNs
+	 RgTqNG3CAiUzuaXmniwPCqVSRTcwPzaUtmW8t8ff3zHytKi/RfggkmHGkN9es0VKRzC3M
+	 rPwMy2LI33FwJ5Y1mHjr8UO8xDqBJ0yTY96KE9pH6bt3vnowZvZT+l17UjaUtMgM2S7B9
+	 jyMg/sJGvB4t0iwiqKXrrm3C3pD9oKHLf+zuLoY1G6m3FeSZ5mj/Cn1EMcOb9zirXxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D2081606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:06:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2081606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8CxQNE_UhlrvRMnAA--.3423S3;
+	Wed, 09 Dec 2026 21:06:07 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxBc09UhlrhjU7AA--.21947S4;
+	Wed, 09 Dec 2026 21:06:07 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RFC 2/7] LoongArch: Implement syscall wrappers
+Date: Wed,  9 Dec 2026 21:06:00 +0800
+Message-ID: <20261209130605.22237-3-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
+In-Reply-To: <20261209130605.22237-1-yangtiezhu@loongson.cn>
+References: <20261209130605.22237-1-yangtiezhu@loongson.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,106 +54,204 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000D8952:EE_|PH0PR19MB5225:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 976ef32a-3788-45ec-4904-08df55f52640
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|61400799027|376014|82310400026|16102099003|10067099003|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261028144727099003|18002099003|56012099006|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	nTS7cLVGb55QIli9q5/eC/t5JJY6BZq21hMt+aHQjsJ2HvD6ChTFHcDOALuR6sGxeR4UeT1CqlfCZHW4cKR5wIZElH04OvWsshxuVE4UqabPIcDAsUG03j8oMO5XsPmZzlprRpgB1HU5aQR0pJfYhwB7XAySPpPv6JtesfzLP8DQks3esNOyLnFrWT9UtEvECWQDgx7lXTKD1kCMfNPs32sdckv8Oo8OjayeWClN/Knq14ZBiDZJahgYtgRkrigz2hnxeA+O1/kyf/hCeQqCIFYOW/TaAp3XafxGi5dD6lbEWRjcV9PtjgXy7+IIXPEcKE5rdiZe5ytvZXBilykeQgRVsv2K9Ls3XX5Y2HCUNf6HdSxIRCtmA7/QXRPExx21/ssO40dyYB5dXX8KMaP8R7Li0WBSFm1Wqb5VAe4jxDukc7s+h2WRSviVvISCPZjSiQax8xuB0MxDqWzA+fjlazSTZskXHn26TV+TXEvyJgH7v3n0p06URfNmDZS+Fc6ntOG9cdQMduCbPYYxooqOKofXjgruSkzJ6q92eg2YENrF3KGAGcLGFfeQis41qdyGU0yxsJefRrTdc9pgDg6WLJvmft+FXedr6ZfnSLRriPddE8go6Bu0M4dVKy/6tT+J978CSl0ee9vKq4nwhT6ypF8fSAMAY63+Q/N8o0b9iDszG/xfEdyI4r7+fFx7YEEP4dioEmUfyzUV8QOkakaEwA==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(61400799027)(376014)(82310400026)(16102099003)(10067099003)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261028144727099003)(18002099003)(56012099006)(5023799004)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	T+r+BUT3KNiwABReG2i0cFlwfelQMaNTjOjnvKvNCjgz9g8FwL1VlSodGWyVBx9gcZf9zVkVQO8q11f41xBvgDbjWg+ji3gvF6DO6lqNxNiGzV8Vy/rd5tj3FDrwA34pYLHKyrODH8AZpAh8mvUYh2C6PQAt4ICsqaTtRHLFogTuYcamKwWQwgnwJnMj6zN1IWf/q5eOipp83+OTRyE7GhIWwramJOKXT+5ok8AwnszkwSzgvGvR0a3Jc2nkKMJctei7HBSp9Ph5Mxk0qdWnxfGjFrAH1YPIe7AwmEk671zprUD3ETVsNnfbaH40e/shzcikL6xmYQ/TCz5JTO5iWJs0j8gSWjrqQxmm9fulmxDG08BrFBVpTBCLlOrHwPi18L1UJrEHUwmyPFMbrHVNxObn2ryoRfaxr382Sndw8baOFkCGJflV1DPlmGMwu0wv
-X-Exchange-RoutingPolicyChecked:
-	oiYMbCPkOTbKg4E7SIvBkWWyTQ0CMH7/X1B7yWPa6Bnih3bSFvI4yml7ExWbWiswWas5Xuj31R9lgpAbehQMcgXE+5YXSjCH0Gbu94dacLph3BdGamBM5u6eUdFL+kOiLmQrlZtip3nWTdOuO+JhUoxBFQOCQvdvmtgE/RgO05rNLC+F3dyzExk8cwrh294JJPQUWwqBekMFDkwxuQLiPJMDooRYPaHgCeD8nWmcPanP5SHCjJSXIcAsZdz2wGrLqEhi2nl3DzKBgGtTjV/+A/owEu9P3VSmANhAlVWv4Pf624QTGNPBjY866qiLBL6eYMZL9jSg93vYTxQ1N5YOfw==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 13:05:50.3727
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 976ef32a-3788-45ec-4904-08df55f52640
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-MWH0EPF000D8952.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR19MB5225
-X-Proofpoint-GUID: qjsz9GEEJv_qDoab9Uuww1Jrci_AGAMy
-X-Proofpoint-ORIG-GUID: qjsz9GEEJv_qDoab9Uuww1Jrci_AGAMy
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0OCBTYWx0ZWRfX4hNxBCsdq1e5
- p8G4kqFB85ww6Cx2mudjiTEEZ2xNZqn4LPQQC6FGGDW6qeQrm+MoCuGWvwO2MY4omPVV+ABB2FG
- RNY+CVUjaBOycvg+6IEKNFE9fFNJm50=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0OCBTYWx0ZWRfX1XSQvF/pRXB4
- y5gbRspEbN9vg3QFWEiVd8zXn5IusKop/Og2Bm9rn5joVShBz0+3ed/AMEAtwToqJtulJUaAt8O
- /UjDsnVDBa4oUJFnl9hP6bFbqB+RhXmoQ7hr5iWBJaxi2N90GCoZR0NaQjGRvs5kEEFkm/3+A+x
- XMOwyf9Qr7KtlTn6HA9FdXO+Gr9i1fFPVh2XnGSDEU5zMTutkQJGxNKs10Y89se0tGmIIaAX3U7
- U6EVny2JFK5Yh/ow0UsoJXA9EVloC9Btwp6TGc8LsiUNyK99qL97bmOeqj0xSzQng0/f3jeDKJv
- iM+tv2VdCSt3assbYxmysM7sXmET2v0eMBqKarjZnC+iATn+vb5RJWM9rpt9oVbfzvQ8dkkG4d6
- amOtpksWfa3Kb5R9cZJu2LfrQ+BZ+GnuaaZIHQ/t929XX88kL4dwf53cUF7CxMuU1hEiWFP64XO
- cm20Sr6ZZ9o5y54Gc8g==
-X-Authority-Analysis: v=2.4 cv=CeCdd7rl c=1 sm=1 tr=0 ts=6b195233 cx=c_pps
- a=ZgU9I8B0O1PKiENeC86Haw==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=w1d2syhTAAAA:8 a=K15DGfHiSxWAMKj22IoA:9
-X-Proofpoint-Spam-Reason: safe
+X-CM-TRANSID:qMiowJDxBc09UhlrhjU7AA--.21947S4
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW3AFy7tr1Uuw4rKF48CF4rJFc_yoWxKFWDpF
+	4DC34UGrs7Crn5ZasF934UWF1fCr4kWr1a9F13Ka9IkF1Iv3s5WryjgF9FyFnrA3s7GFWj
+	qaySk345uF45JabCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
+	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
+	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
+	kF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07josjUUUUUU=
 
-Allocate codec-to-codec params memory on the card device instead of the
-runtime component device to prevent a user-after-free if the card is
-bound again.
+Currently, sys_call_table[] stores syscall handlers with various function
+prototypes, and do_syscall() casts them to a single six-argument function
+pointer type.
 
-The c2c params are stored in the dai_link (which has card lifetime)
-but simple_init_for_codec2codec() was devm-allocating the c2c params
-memory on the runtime device (which has DAI component lifetime). This
-could lead to a use-after-free if a component is unbound and bound.
+Without syscall wrappers, indirect call signature mismatches will break
+Control Flow Integrity if CONFIG_CFI is enabled on LoongArch, and unused
+userspace registers remain exposed to syscall handlers under speculation.
 
-The failure sequence was:
+Select ARCH_HAS_SYSCALL_WRAPPER in Kconfig, add <asm/syscall_wrapper.h>,
+and update sys_call_table[] in syscall.c so all syscalls are wrapped as
+__loongarch_sys_<name>(const struct pt_regs *regs).
 
-1. The card binds. The link init allocates the params and stores them
-   in dai_link->c2c_params.
-2. A component is unbound. This unbinds the card and destroys the
-   runtimes, which frees the c2c params memory, but it does not
-   destroy the card or the dai_link. dai_link->c2c_params still points
-   at the freed memory and dai_link->num_c2c_params is still non-zero.
-3. The component is bound again and the card re-binds. The link init
-   sees that c2c_params is already set and doesn't allocate new params.
-4. When the c2c link powers up, DAPM reads the freed params.
-
-The params are part of the dai link, so they should have the lifetime of
-the dai link. The dai_link is allocated on the card device, so allocating
-the c2c params on the card device gives them the same lifetime.
-
-On re-bind, the existing check that skips the allocation when c2c_params
-is already set now reuses the original params, so nothing is leaked.
-
-This was found by AI (Claude Opus 5.5 and GPT-6.2-Astra) while reviewing
-ASoC core code. I have checked that the AI analysis of the bug seems
-correct, but I do not have hardware to test this on.
-
-Fixes: 95cfc0a0aaf5 ("ASoC: simple-card: Add support for codec2codec DAI links")
-Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- sound/soc/generic/simple-card-utils.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/loongarch/Kconfig                       |  1 +
+ arch/loongarch/include/asm/syscall_wrapper.h | 81 ++++++++++++++++++++
+ arch/loongarch/kernel/syscall.c              | 24 ++++--
+ 3 files changed, 100 insertions(+), 6 deletions(-)
+ create mode 100644 arch/loongarch/include/asm/syscall_wrapper.h
 
-diff --git a/sound/soc/generic/simple-card-utils.c b/sound/soc/generic/simple-card-utils.c
-index 2316ab3e79f1..044304359fc8 100644
---- a/sound/soc/generic/simple-card-utils.c
-+++ b/sound/soc/generic/simple-card-utils.c
-@@ -674,7 +674,7 @@ static int simple_init_for_codec2codec(struct simple_util_priv *priv,
+diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
+index b5ed4881d3c0..f2b3c44b9f28 100644
+--- a/arch/loongarch/Kconfig
++++ b/arch/loongarch/Kconfig
+@@ -28,6 +28,7 @@ config LOONGARCH
+ 	select ARCH_HAS_PTE_SPECIAL if 64BIT
+ 	select ARCH_HAS_SET_MEMORY
+ 	select ARCH_HAS_SET_DIRECT_MAP
++	select ARCH_HAS_SYSCALL_WRAPPER
+ 	select ARCH_HAS_TICK_BROADCAST if GENERIC_CLOCKEVENTS_BROADCAST
+ 	select ARCH_HAS_UBSAN
+ 	select ARCH_HAS_VDSO_ARCH_DATA
+diff --git a/arch/loongarch/include/asm/syscall_wrapper.h b/arch/loongarch/include/asm/syscall_wrapper.h
+new file mode 100644
+index 000000000000..4a2f04050e8d
+--- /dev/null
++++ b/arch/loongarch/include/asm/syscall_wrapper.h
+@@ -0,0 +1,81 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * syscall_wrapper.h - LoongArch specific wrappers to syscall definitions
++ *
++ * Based on arch/riscv/include/asm/syscall_wrapper.h
++ */
++
++#ifndef __ASM_SYSCALL_WRAPPER_H
++#define __ASM_SYSCALL_WRAPPER_H
++
++#include <asm/ptrace.h>
++
++#ifdef CONFIG_64BIT
++
++#define __SYSCALL_SE_DEFINEx(x, name, ...)						\
++	static long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__));			\
++	static long __se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__))
++
++#define SC_LOONGARCH_REGS_TO_ARGS(x, ...)						\
++	__MAP(x,__SC_ARGS								\
++	      ,,regs->orig_a0,,regs->regs[5],,regs->regs[6]				\
++	      ,,regs->regs[7],,regs->regs[8],,regs->regs[9])
++
++#else
++/*
++ * Use type aliasing to ensure registers a0-a5 are correctly passed to the syscall
++ * implementation when >word-size arguments are used.
++ */
++#define __SYSCALL_SE_DEFINEx(x, name, ...)						\
++	__diag_push();									\
++	__diag_ignore(GCC, 8, "-Wattribute-alias",					\
++			"Type aliasing is used to sanitize syscall arguments");		\
++	__diag_ignore(clang, 23, "-Wunknown-warning-option",				\
++		      "Avoid breaking versions without -Wattribute-alias");		\
++	__diag_ignore(clang, 23, "-Wattribute-alias",					\
++			"Type aliasing is used to sanitize syscall arguments");		\
++	static long __se_sys##name(ulong, ulong, ulong, ulong, ulong, ulong)		\
++			__attribute__((alias(__stringify(___se_sys##name))));		\
++	__diag_pop();									\
++	static long noinline ___se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__))		\
++			__used;								\
++	static long ___se_sys##name(__MAP(x,__SC_LONG,__VA_ARGS__))
++
++#define SC_LOONGARCH_REGS_TO_ARGS(x, ...)						\
++	regs->orig_a0,regs->regs[5],regs->regs[6],regs->regs[7],regs->regs[8],regs->regs[9]
++
++#endif /* CONFIG_64BIT */
++
++#define __SYSCALL_DEFINEx(x, name, ...)							\
++	asmlinkage long __loongarch_sys##name(const struct pt_regs *regs);		\
++	ALLOW_ERROR_INJECTION(__loongarch_sys##name, ERRNO);				\
++	static inline long __do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__));		\
++	__SYSCALL_SE_DEFINEx(x, name, __VA_ARGS__)					\
++	{										\
++		long ret = __do_sys##name(__MAP(x,__SC_CAST,__VA_ARGS__));		\
++		__MAP(x,__SC_TEST,__VA_ARGS__);						\
++		__PROTECT(x, ret,__MAP(x,__SC_ARGS,__VA_ARGS__));			\
++		return ret;								\
++	}										\
++	asmlinkage long __loongarch_sys##name(const struct pt_regs *regs)		\
++	{										\
++		return __se_sys##name(SC_LOONGARCH_REGS_TO_ARGS(x,__VA_ARGS__));	\
++	}										\
++	static inline long __do_sys##name(__MAP(x,__SC_DECL,__VA_ARGS__))
++
++#define SYSCALL_DEFINE0(sname)								\
++	SYSCALL_METADATA(_##sname, 0);							\
++	asmlinkage long __loongarch_sys_##sname(const struct pt_regs *__unused);	\
++	ALLOW_ERROR_INJECTION(__loongarch_sys_##sname, ERRNO);				\
++	asmlinkage long __loongarch_sys_##sname(const struct pt_regs *__unused)
++
++#define COND_SYSCALL(name)								\
++	asmlinkage long __weak __loongarch_sys_##name(const struct pt_regs *regs);	\
++	asmlinkage long __weak __loongarch_sys_##name(const struct pt_regs *regs)	\
++	{										\
++		return sys_ni_syscall();						\
++	}
++
++asmlinkage long __loongarch_sys_ni_syscall(const struct pt_regs *__unused);
++
++#endif /* __ASM_SYSCALL_WRAPPER_H */
+diff --git a/arch/loongarch/kernel/syscall.c b/arch/loongarch/kernel/syscall.c
+index 1a2a6acd3243..d5b26adf2067 100644
+--- a/arch/loongarch/kernel/syscall.c
++++ b/arch/loongarch/kernel/syscall.c
+@@ -22,8 +22,13 @@
+ #include <asm-generic/syscalls.h>
+ 
+ #undef __SYSCALL
+-#define __SYSCALL(nr, call)	[nr] = (call),
++#define __SYSCALL(nr, call)	asmlinkage long __loongarch_##call(const struct pt_regs *);
+ #define __SYSCALL_WITH_COMPAT(nr, native, compat) __SYSCALL(nr, native)
++#ifdef CONFIG_32BIT
++#include <asm/syscall_table_32.h>
++#else
++#include <asm/syscall_table_64.h>
++#endif
+ 
+ SYSCALL_DEFINE6(mmap, unsigned long, addr, unsigned long, len, unsigned long,
+ 		prot, unsigned long, flags, unsigned long, fd, unsigned long, offset)
+@@ -43,8 +48,11 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len, unsigned long,
+ 	return ksys_mmap_pgoff(addr, len, prot, flags, fd, offset >> (PAGE_SHIFT - 12));
+ }
+ 
++#undef __SYSCALL
++#define __SYSCALL(nr, call)	[nr] = __loongarch_##call,
++
+ void * const sys_call_table[__NR_syscalls] = {
+-	[0 ... __NR_syscalls - 1] = sys_ni_syscall,
++	[0 ... __NR_syscalls - 1] = __loongarch_sys_ni_syscall,
+ #ifdef CONFIG_32BIT
+ #include <asm/syscall_table_32.h>
+ #else
+@@ -52,8 +60,7 @@ void * const sys_call_table[__NR_syscalls] = {
+ #endif
+ };
+ 
+-typedef long (*sys_call_fn)(unsigned long, unsigned long,
+-	unsigned long, unsigned long, unsigned long, unsigned long);
++typedef long (*sys_call_fn)(const struct pt_regs *);
+ 
+ void noinstr __no_stack_protector do_syscall(struct pt_regs *regs)
+ {
+@@ -72,10 +79,15 @@ void noinstr __no_stack_protector do_syscall(struct pt_regs *regs)
+ 	if (likely(syscall_enter_from_user_mode_randomize_stack(regs, &nr))) {
+ 		if (nr < NR_syscalls) {
+ 			syscall_fn = sys_call_table[array_index_nospec(nr, NR_syscalls)];
+-			regs->regs[4] = syscall_fn(regs->orig_a0, regs->regs[5], regs->regs[6],
+-						   regs->regs[7], regs->regs[8], regs->regs[9]);
++			regs->regs[4] = syscall_fn(regs);
+ 		}
  	}
  
- 	ret = -ENOMEM;
--	c2c_params = devm_kzalloc_obj(rtd->dev, *c2c_params);
-+	c2c_params = devm_kzalloc_obj(simple_priv_to_dev(priv), *c2c_params);
- 	if (!c2c_params)
- 		goto end;
- 
+ 	syscall_exit_to_user_mode(regs);
+ }
++
++/* Not defined using SYSCALL_DEFINE0 to avoid error injection */
++asmlinkage long __loongarch_sys_ni_syscall(const struct pt_regs *__unused)
++{
++	return -ENOSYS;
++}
 -- 
-2.47.3
+2.42.0
 
