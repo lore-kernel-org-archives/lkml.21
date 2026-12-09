@@ -1,104 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817703;
-	b=DrMA6hh6/OorMp/bxjMfaJPY9gwziovZefKVj++9swRcn+BckmeQSsIwUvFl8Idv+4Aa
-	 6v88S71Vxny1yM4BRNv1Lc9VbWgWb4FsNTkNT28bxAGphLUf1j5EvvKqAmyx/z02AAF5U
-	 6x9D4wh0NvIAnmldu04fY9bl3Y2l83RtLhfjZaf0+ulIBsEcJnLrCQiS/SbdW4us8NTlP
-	 H+tHxI1LtxgXgYMuWaGpLbMvX04haZscgs4KF8sV3Tawkgz2yb1d5/ICPv35OPyXL0BIM
-	 8Z+iQGQ3iCRhZGpmfJdIW0JX64VTx8g9RNpZKEpeMN/Aa8QGm1Et2StWIheMNRvr1xA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817703;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=I9tIwvPEVpz6BxK8Kk5tI5DGkLJvmtpKDzxGwGJiG2Y=;
-	b=FQfa0/BvQ3T97nmXfmSR1ffco3S9wdo3JmHzaDWx7tVTGohzS/6V0Ju7nJTa7boEnhPd
-	 hqV7dvyudhPKlPwZ23N6Cz2LCFxz2EwCq902NhUTg/DFn+6BtQgUHw2Gisab2s/db90NQ
-	 EWlfu0CAY8itwb8FvddRyCetjRT0m22Hubz79ClqlmNLoO6jjzTVYCzVhuCRZ358AxYpK
-	 BMfMq2c/LJAdYkDZZIJ89qXeOP8F/ykhhjdgPJOwuNXZFXRyW6MXUvgZJnXS5eLji28iz
-	 R7VuZHrtM9PPsK7L3hkb9DDN0pbMTEswl3iwvrOfb6ZZHWFkqnq1fxAvbpo92kHyFmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=renesas.com;
-	spf=pass smtp.mailfrom=renesas.com;
-	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=LAo6sgtG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.41
-Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011041.outbound.protection.outlook.com [40.107.74.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796817726;
+	b=2f2jih1BwFZfh7aeyN+SRPNVddavVQPdcHT++6aBjRH4oIh8DO7i+WJAIaaQRIf7f5Ff
+	 ZYLGC6ErCOTGb81i2AD9FETfy82Bw41HR4hBzfNZGnYN+faLgEey1tYDfyDXbJ/bCf9Ej
+	 PETA7PBOcXNZeQm4mmBVLiNsRUEcKU2ULGm9zcLjah9YlOyVSBWcJz1wVJaS9hA6ZI9Ap
+	 CKM1bJ1iiw7fsITX0gkoL8lvqU5a1MThMAAuse0LAhWcHXgJWSzGGKLItw2WydHmhfeuA
+	 wSj189rI6OR8XjUtb2a1nxG3cbHb4Bmk6RgfJsil2ljNdIBdlVFG8IkOE7znd9bTrDQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aQhLfC/0Ff+yK+2JJ8doQuCOFGBZDo91iDyftBeA330=;
+	b=ARkcen/tYNXt3+z/OeKXh2SpL9nLYh8gaRnjwpDep0peFXWHymPEkGRh6Gk2CJvJPrBT
+	 83EsVdSVLmUtYjWZ97TqRKSAqTJH/qPFX+8PgPhLQ2MWaK2S/agICDjWEFSY7qNs/k4RE
+	 7Q+gViHtgNSc4AcMF89M2YfI0FZN482PtxokmuKRxhEIZbS6DSsBcgyveADeziA20LuEq
+	 MNFLgW/ZWqt1O06lufwRJc8HiU6RpTbzayU9bOnzUcmM3uxwqS7QuoqNieoRnt28EfC33
+	 mapPD21QTlIYTs9kd5/jj2bdRIs+Qs52QZwlUFbh3L2q5QnMPvvf+F+X5hZxXJo415g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQrsbNbW;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C52606A32F;
-	Wed,  9 Dec 2026 12:01:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C52606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525F3606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:02:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525F3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=LAo6sgtG
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NfSBSL34n1FXT7tlX+RQAEayN9q51ls986ffs3jMXb09pAfuKRXmMZU+VQkCehVziqfBTiCCl8Xn2EY37Co8BG0JN8sWDxGKHSw6ZqG8uE6F1CDgapcH2IF8j+i7RkFOrIlrhcxywdblAaTkHKOhzXaoyfnDhnQVtLMip8sHupLnihfvnmmny6UPlzMrdjxL/TGhwrnk/Ryp6yon4kbwOVehmwZ3LhRvnnGXvND4SD7eC96bbMO+5rNP6PtNWulmBBtE78301mRyH83suLEQa/4jehfc1BeZaVx0XfIqBBBJJzA+wMKV2cKlWaVOZZF3F5CFjVNZpJIMZjd6eF/mqA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=I9tIwvPEVpz6BxK8Kk5tI5DGkLJvmtpKDzxGwGJiG2Y=;
- b=SbZs1S7sLzJkMehwtjnqOPlaBi0XR570t/gOsIG+G5aNq2SHzlv3IcJAmvc6+VNvbMfvBhczXk/g3tNrXxBxouZPMSsO+Hw/yJ2WckBbNe6W7bNc7WV2K2ly/ehZs4bheZf3V/TZbiw6WJ87Cn+iM3wCb0/y4dL19l2rRjcX7dvogq8lB72l2681xDV22dFNUHi/k0aQa8OwjXQJQ5Id4Z551iOBlCvwBdwDAlOlHHRI33mzDUQ6QJbdNL3YJTiZ2YjdvAs/nva9Exl4vG191herS2XIsbfCOYmNs/feBWlOp7P+MEnGccy9/xMf4PsvGcbZUNCrPLiWkRhyx6d70Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 8.62.32.50) smtp.rcpttodomain=bp.renesas.com smtp.mailfrom=renesas.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=I9tIwvPEVpz6BxK8Kk5tI5DGkLJvmtpKDzxGwGJiG2Y=;
- b=LAo6sgtGB9CSKa33ENeRAOlxrV4wZ4OlEzkHSJLRtj7zSLhivq14J9SCIRtU+U8dSHB1RSUOFg9OzcoBYO+oaJu2ZBMujwL0nke2nWTAMRyjOajrgi18E09haAK4RuyrQawNpue9JoxlzsGgJdDX77ce8TPyuIzHKVQOrXktWgM=
-Received: from OS3PR01CA0022.jpnprd01.prod.outlook.com (2603:1096:604:db::9)
- by TYYPR01MB15150.jpnprd01.prod.outlook.com (2603:1096:405:1a3::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 12:01:38 +0000
-Received: from OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:db:cafe::aa) by OS3PR01CA0022.outlook.office365.com
- (2603:1096:604:db::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
- Dec 2026 12:01:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=renesas.com;
-Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
- 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
- client-ip=8.62.32.50; helo=ejcrelay005p.adwin.renesas.com; pr=E
-Received: from ejcrelay005p.adwin.renesas.com (8.62.32.50) by
- OS1PEPF0000D20E.mail.protection.outlook.com (10.167.240.37) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Wed, 9 Dec 2026 12:01:38 +0000
-Received: from demon-pc.adwin.renesas.com (unknown [10.226.93.6])
-	by ejcrelay005p.adwin.renesas.com (Postfix) with ESMTP id 0815D3000247;
-	Wed,  9 Dec 2026 21:01:35 +0900 (JST)
-From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-To: William Breathitt Gray <wbg@kernel.org>,
-	Biju Das <biju.das.jz@bp.renesas.com>
-Cc: linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-Subject: [PATCH v5 16/16] counter: rz-mtu3-cnt: use pm_runtime_resume_and_get()
-Date: Wed,  9 Dec 2026 13:59:39 +0200
-Message-ID: <20261209115939.3587933-17-cosmin-gabriel.tanislav.xa@renesas.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209115939.3587933-1-cosmin-gabriel.tanislav.xa@renesas.com>
-References: <20261209115939.3587933-1-cosmin-gabriel.tanislav.xa@renesas.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQrsbNbW
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so399317b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:02:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796817726; x=1797422526; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aQhLfC/0Ff+yK+2JJ8doQuCOFGBZDo91iDyftBeA330=;
+        b=dQrsbNbWPrTyFL2Zetz7Ofo37To/XncoYN4px9Jr0qqFWtbDypqra+Qo3QflLObFuV
+         4QgqPCqBLUMOB+nJGs6SretMEUV0Yruul3xm3Nx+b1bvq/TTr0gV4bMeGMBKhNWPT5xD
+         P81/ZoWarGiFGCEr0HkuNymSywtjm35AEasZjjDXD3TYfeg4h8o0VmhROMzE6CXKq1u9
+         q+dvg1snMNxGpnhryu/XIVAdYIb5WGOJHF2sxBdpxaR9DR9P3TZ/5tQ117glcw0qhU7Z
+         Bn9du7h0e4d70c1UCPHPBHoXsHQF1CYc4IWwJ3KIEUSWX93FTIF3XRtewOOuvPIBtH1e
+         I5KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796817726; x=1797422526;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aQhLfC/0Ff+yK+2JJ8doQuCOFGBZDo91iDyftBeA330=;
+        b=LVjBom81mHExlbYzRNrbQYktuqB7kcS/hfV8678ilIWftufMr4iHOTDA0LPRYyeDXB
+         OszDZJI5iuTkYGZLuLxBgxnUZgAW9tx4Xr9zz/s7SPOGnFJh/0nH4D1vEhyJxXnofNp4
+         iMsDP+hE6LjKl4oMJuOZEXpMjp5fh4mMChOHCAGQ8TJMr6oNqAnT+zobvgNm+MyTJRfy
+         wJjexjrwdmFrUotPvqd9woEnDvL+XYttMbm/aCMvWnZU8p64NIKW90dgGzILakkTx+5O
+         zjVHRvsrn7QHFGYyXbDZljr0WGaOstm2u0CIvwX0r/wgURKouGaJqxu3KRbjD/KgHcEX
+         GwIA==
+X-Forwarded-Encrypted: i=1; AL+hErG5S/9F57SN385B0GEcWMO2emYdHSKTq6jTT4v/D5NMsrt+Ww0OBpRBAeKNrY48Vv5S1+8+7uLWgNUVVzE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdjz9yGCCOn0bwt55XQk1t0IkQuHijjIPN3pEFVmZNb3dUM3/D
+	ZdYnzuHpfpvtyoY/xgqvNxJpdVDWJxPCeMNTmCot8Hwldzd+nayxP1of
+X-Gm-Gg: AZFdTZfRsg7skC0kA8nBJJuh/sJNTtT86ZPZE8VKmoBWwWUvgO6SC5UognHboqCgLuf
+	gwz+DkdNvS6IScj2kdEEKqppDjbdKk3hR9Q7NMR7vVHH9oi7yfB2C1i3NmvFjhs1TF2SwaeWnUg
+	nlR49l8o4skkPzFCcMFea3Z+OAw+6PnWUGa4qLBnV7oW0uG+0VNdyxgfO8dAcUeLd9MSKse7Q/C
+	fRawSPBMOr+sPf2RiF7Jqux6c9E/+WfpgQCChfwVU5SsL2bhW1AEKymhf3jtvJKd9M420ZIE9o+
+	guUhLS5YDFttwzBMBMiIeHVMKfFs0yNv2ZcTp2/rAlny8Pcfn+Pd5xT/0sNAZ0yLnifeEVbAiyU
+	1PmlsU2lCnFrt67UQaMiZh01cv35PP5nM4kouvjaZkRbT+WZ23OcpMiTJ1E+YHGM1cSVKmuC/me
+	81aAwZ4Lz6Afv5pePOusLqtwOouk6LOG97H3GCxxJK0D8qe4UnXNc4in2OqYUHL3LdZN7Y0QIKs
+	xap/okcOMkW5Hs6KIdtWdtjkEC2q6Pn+5+PxKIYh/YGNiVsHw+iflDKTswF6ZM413Ivg5scXaXV
+	IHghwZ01hsBU+p9A9/FwGFXkV261D2SV3sE=
+X-Received: by 2002:a05:6a00:2ea1:b0:8e2:a5ee:b3ac with SMTP id d2e1a72fcca58-8e4fb2cc4c5mr3040123b3a.17.1796817725531;
+        Wed, 09 Dec 2026 04:02:05 -0800 (PST)
+Received: from [192.168.0.129] ([45.64.236.111])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d3ad2sm1579403b3a.15.2026.12.09.04.01.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 04:02:05 -0800 (PST)
+Message-ID: <7cd0bcbe-3920-4dfb-a66a-25d7c890d1be@gmail.com>
+Date: Wed, 9 Dec 2026 17:31:22 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,79 +92,321 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: OS1PEPF0000D20E:EE_|TYYPR01MB15150:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 5dbfe2e8-6360-41d7-73df-08df55ec2df0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|11063799006|261009223027099003|261021123027099003|261021121427099003|22082099003|18002099003|56012099006|261102123227099003|261026140227099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	SjbJMm1QjKY/URz8FxNqHnY2BeTk4XDyE3n2AB30Ffsm/xScTsHk4wUpE+9dJ/KD166XoVnbkWBO8vtDJxtNZhQ9z8dXkh45WrKMvVHFC/8+VV4gg02zLKcz0j/XPZ+dI34ZjWriJcE9GKJa5oiLVPBoX1cRdJRCZkRW6FXOdoqaNno10lR0tB4/1QLV0xltbt2OtDrqqjYTnpAaKtUAgstRQ94bKHzV65buUq87xyWGtzj06bVaz8O7hP9jbbYgI5QkVmq8cgTPeJIpmzJJZPXMazsT5VI5Wi8NkhQd1dl639HD4MSHFNBuGIaZtc1mLXMMrNR/AKzyK0vvCzFp3jxMJOKrerSklPVinE1G7B22Illc49kGircrx3fQ38BqXuLeLlCB6VE5hleK1EMMXrZfhdmHSD95TB7poi6ssuiBRm2+Hen943/mBoC7ByBm2vADxmvKLV7znDHBs9Bj0jfM2fF2sWMV2JketByQxOq1CkeR1CBCjHyi1UBNBn+Ba7kcfosnuE/zh0SG8aB5Z/2nygI379tX8ALIF9eulos1zWbvhu5etEQv16Rga171STiBcmF8OC7TsbJl5GTSv4OFA6opG3sy1iirW3rev6xASJM9BCzo/w67FArR87OQk1HHxpJ9thGrsxxHMgizzB6ndchQs155/khsRM/xRee0kDSOcweH60Q1+EdmaGdP1LbJGCt/0jv/Yt7/yN7odQ==
-X-Forefront-Antispam-Report:
-	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay005p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(261021123027099003)(261021121427099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	JqQh8vRFuwkcDp3Iq0jcbiqGVrnNdHVeOLlh2MHhkJwAsrLoa95fJv6TZ47XY81+u4NsKQ6KErab68/1xI3zrGAlo9Pi1BIXFCsC+NmsLVPaQ+v53AVNSa4MjoPrDPT7vojbnwOZHKrPAf3QTiN9m2CZhNLV0sgBQGeyGShkWE75hWLs3TjrQgcAfYMOYmFH+iPwVugjFGswiEV+WqatDFANSY5KeTJmD/EfmHlphxQJeTS6ef8GDVRpoTG09SVtQXtyV7v9wy9ygTIgFHmVnuGMsDx5+7ECGl3gwhO6yfPdQSShVB1NvmhD0F8eUyUDrrld1HmyTHyHREkmn2GUFGZm6CsKu2/uQ3nbbjJt9NoAAbZBgrm9P1pGj9CD9v/5XdWMemDLLsOajFjINWiO8gsnXJNUJQl2GhFpjz78BwYHoBtMfDuzyFeYZHr+pJzz
-X-OriginatorOrg: renesas.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 12:01:38.0634
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5dbfe2e8-6360-41d7-73df-08df55ec2df0
-X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay005p.adwin.renesas.com]
-X-MS-Exchange-CrossTenant-AuthSource: OS1PEPF0000D20E.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB15150
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] x86/events/amd/iommu: Use a per-IOMMU cpumask
+To: Vasant Hegde <vasant.hegde@amd.com>, linux-perf-users@vger.kernel.org,
+ linux-kernel@vger.kernel.org, peterz@infradead.org, mingo@redhat.com,
+ acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org
+Cc: x86@kernel.org, dave.hansen@linux.intel.com, tglx@kernel.org,
+ bp@alien8.de, hpa@zytor.com, iommu@lists.linux.dev, joro@8bytes.org,
+ suravee.suthikulpanit@amd.com, sandipan.das@amd.com, ctshao@google.com
+References: <20261116115350.13740-1-vasant.hegde@amd.com>
+Content-Language: en-US
+From: Sandipan Das <sandipan.osd@gmail.com>
+In-Reply-To: <20261116115350.13740-1-vasant.hegde@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-pm_runtime_get_sync() may increment the runtime PM usage count even if
-the resume fails, which requires an explicit pm_runtime_put_noidle() to
-balance it.
+On 16/11/26 17:23, Vasant Hegde wrote:
+> IOMMU performance counters are accessed via MMIO. The AMD IOMMU PMUs
+> share one global cpumask, fixed to CPU0, so every IOMMU's events are
+> read through the same CPU. That prevents collecting per-NUMA-node
+> numbers (for example perf stat --per-socket). The mask is also never
+> updated, so counting stops if that CPU goes offline.
+> 
+> Give each IOMMU PMU its own cpumask. The CPU is chosen from the online
+> CPUs of the NUMA node of the IOMMU's PCI device, via
+> amd_iommu_idx_to_dev(). If the node is unknown or has no online CPU,
+> any online CPU is used. If no online CPU exists at all, that PMU is
+> not registered.
+> 
+> A CPU hotplug callback moves the reader when that CPU goes offline,
+> preferring another online CPU on the same node. If the reader had to
+> leave the node, it moves back when a CPU on that node comes online.
+> Events are pinned to the current reader so they share one context and
+> migrate together.
+> 
+> Assisted-by: Cursor
+> Signed-off-by: Vasant Hegde <vasant.hegde@amd.com>
+> ---
+> Changes from v2:
+>    - Addressed Sashiko review comment and added lock in sysfs read path
+> 
+> V2: https://lore.kernel.org/linux-iommu/20261113150502.685887-1-vasant.hegde@amd.com/
+> 
+> Changes since v1:
+>   - Rebased on top of v7.4-rc2
+>   - Added hotplug support
+> 
+> V1: https://lore.kernel.org/linux-iommu/20260517114026.6817-1-vasant.hegde@amd.com/
+> 
+> -Vasant
+> 
+>   arch/x86/events/amd/iommu.c | 147 ++++++++++++++++++++++++++++++++++--
+>   drivers/iommu/amd/init.c    |   7 ++
+>   include/linux/amd-iommu.h   |   1 +
+>   include/linux/cpuhotplug.h  |   1 +
+>   4 files changed, 151 insertions(+), 5 deletions(-)
+> 
+> diff --git a/arch/x86/events/amd/iommu.c b/arch/x86/events/amd/iommu.c
+> index f332c7089bd5..b4ed454a0636 100644
+> --- a/arch/x86/events/amd/iommu.c
+> +++ b/arch/x86/events/amd/iommu.c
+> @@ -10,6 +10,7 @@
+>   
+>   #define pr_fmt(fmt)	"perf/amd_iommu: " fmt
+>   
+> +#include <linux/device.h>
+>   #include <linux/perf_event.h>
+>   #include <linux/init.h>
+>   #include <linux/cpumask.h>
+> @@ -43,6 +44,8 @@ struct perf_amd_iommu {
+>   	u8 max_counters;
+>   	u64 cntr_assign_mask;
+>   	raw_spinlock_t lock;
+> +	int node;
+> +	cpumask_t cpumask;
+>   };
+>   
+>   static LIST_HEAD(perf_amd_iommu_list);
+> @@ -131,13 +134,32 @@ static struct amd_iommu_event_desc amd_iommu_v2_event_descs[] = {
+>   /*---------------------------------------------
+>    * sysfs cpumask attributes
+>    *---------------------------------------------*/
+> -static cpumask_t iommu_cpumask;
+> -
+>   static ssize_t _iommu_cpumask_show(struct device *dev,
+>   				   struct device_attribute *attr,
+>   				   char *buf)
+>   {
+> -	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(&iommu_cpumask));
+> +	struct pmu *pmu = dev_get_drvdata(dev);
+> +	struct perf_amd_iommu *perf_iommu =
+> +			container_of(pmu, struct perf_amd_iommu, pmu);
+> +	unsigned long flags;
+> +	cpumask_var_t mask;
+> +	ssize_t ret;
+> +
+> +	if (!alloc_cpumask_var(&mask, GFP_KERNEL))
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * Hotplug clears the outgoing reader and then sets the new one.
+> +	 * Copy under the lock so a reader cannot observe an empty mask.
+> +	 */
+> +	raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +	cpumask_copy(mask, &perf_iommu->cpumask);
+> +	raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +
+> +	ret = sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(mask));
+> +	free_cpumask_var(mask);
+> +
+> +	return ret;
+>   }
+>   static DEVICE_ATTR(cpumask, S_IRUGO, _iommu_cpumask_show, NULL);
+>   
+> @@ -207,7 +229,11 @@ static int clear_avail_iommu_bnk_cntr(struct perf_amd_iommu *perf_iommu,
+>   
+>   static int perf_iommu_event_init(struct perf_event *event)
+>   {
+> +	struct perf_amd_iommu *perf_iommu =
+> +			container_of(event->pmu, struct perf_amd_iommu, pmu);
+>   	struct hw_perf_event *hwc = &event->hw;
+> +	unsigned long flags;
+> +	unsigned int cpu;
+>   
+>   	/* test the event attr type check for PMU enumeration */
+>   	if (event->attr.type != event->pmu->type)
+> @@ -224,6 +250,18 @@ static int perf_iommu_event_init(struct perf_event *event)
+>   	if (event->cpu < 0)
+>   		return -EINVAL;
+>   
+> +	/*
+> +	 * Counters are read via MMIO from one CPU. Pin every event there so
+> +	 * they share a context and move together when that CPU goes offline.
+> +	 */
+> +	raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +	cpu = cpumask_first(&perf_iommu->cpumask);
+> +	raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +	if (cpu >= nr_cpu_ids)
+> +		return -ENODEV;
+> +
+> +	event->cpu = cpu;
+> +
+>   	/* update the hw_perf_event struct with the iommu config data */
+>   	hwc->conf  = event->attr.config;
+>   	hwc->conf1 = event->attr.config1;
+> @@ -417,9 +455,93 @@ static const struct pmu iommu_pmu __initconst = {
+>   	.capabilities	= PERF_PMU_CAP_NO_EXCLUDE,
+>   };
+>   
+> +/*
+> + * Pick a CPU to read this IOMMU's counters. Prefer an online CPU on
+> + * @node. @except is skipped so a CPU going offline is not chosen again;
+> + * pass -1 when any online CPU is acceptable.
+> + */
+> +static unsigned int iommu_pmu_pick_cpu(int node, int except)
+> +{
+> +	unsigned int cpu = nr_cpu_ids;
+> +
+> +	if (node != NUMA_NO_NODE)
+> +		cpu = cpumask_any_and_but(cpumask_of_node(node),
+> +					  cpu_online_mask, except);
+> +	if (cpu >= nr_cpu_ids)
+> +		cpu = cpumask_any_but(cpu_online_mask, except);
+> +
+> +	return cpu;
+> +}
+> +
+> +static int iommu_pmu_cpu_offline(unsigned int cpu)
+> +{
+> +	struct perf_amd_iommu *perf_iommu;
+> +	unsigned long flags;
+> +	unsigned int target;
+> +
+> +	list_for_each_entry(perf_iommu, &perf_amd_iommu_list, list) {
+> +		raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +		if (!cpumask_test_and_clear_cpu(cpu, &perf_iommu->cpumask)) {
+> +			raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +			continue;
+> +		}
+> +
+> +		target = iommu_pmu_pick_cpu(perf_iommu->node, cpu);
+> +		if (target < nr_cpu_ids)
+> +			cpumask_set_cpu(target, &perf_iommu->cpumask);
+> +		raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +
+> +		if (target < nr_cpu_ids)
+> +			perf_pmu_migrate_context(&perf_iommu->pmu, cpu, target);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int iommu_pmu_cpu_online(unsigned int cpu)
+> +{
+> +	struct perf_amd_iommu *perf_iommu;
+> +	unsigned long flags;
+> +	unsigned int target;
+> +
+> +	list_for_each_entry(perf_iommu, &perf_amd_iommu_list, list) {
+> +		if (perf_iommu->node != NUMA_NO_NODE &&
+> +		    cpu_to_node(cpu) != perf_iommu->node)
+> +			continue;
+> +
+> +		raw_spin_lock_irqsave(&perf_iommu->lock, flags);
+> +		if (cpumask_empty(&perf_iommu->cpumask)) {
+> +			cpumask_set_cpu(cpu, &perf_iommu->cpumask);
+> +			raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +			continue;
+> +		}
+> +
+> +		/*
+> +		 * A reader that fell off this node, because every local CPU
+> +		 * was offline, moves back when a local CPU returns.
+> +		 */
+> +		target = cpumask_first(&perf_iommu->cpumask);
+> +		if (perf_iommu->node == NUMA_NO_NODE ||
+> +		    cpu_to_node(target) == perf_iommu->node) {
+> +			raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +			continue;
+> +		}
+> +
+> +		cpumask_clear(&perf_iommu->cpumask);
+> +		cpumask_set_cpu(cpu, &perf_iommu->cpumask);
+> +		raw_spin_unlock_irqrestore(&perf_iommu->lock, flags);
+> +
+> +		perf_pmu_migrate_context(&perf_iommu->pmu, target, cpu);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>   static __init int init_one_iommu(unsigned int idx)
+>   {
+>   	struct perf_amd_iommu *perf_iommu;
+> +	struct device *dev;
+> +	unsigned int cpu;
+>   	int ret;
+>   
+>   	perf_iommu = kzalloc_obj(struct perf_amd_iommu);
+> @@ -440,6 +562,17 @@ static __init int init_one_iommu(unsigned int idx)
+>   		return -EINVAL;
+>   	}
+>   
+> +	dev = amd_iommu_idx_to_dev(idx);
+> +	perf_iommu->node = dev ? dev_to_node(dev) : NUMA_NO_NODE;
+> +	cpu = iommu_pmu_pick_cpu(perf_iommu->node, -1);
+> +	if (cpu >= nr_cpu_ids) {
+> +		pr_warn("Failed to find online CPU for IOMMU %d.\n", idx);
+> +		kfree(perf_iommu);
+> +		return -ENODEV;
+> +	}
+> +
+> +	cpumask_set_cpu(cpu, &perf_iommu->cpumask);
+> +
+>   	snprintf(perf_iommu->name, IOMMU_NAME_SIZE, "amd_iommu_%u", idx);
+>   
+>   	ret = perf_pmu_register(&perf_iommu->pmu, perf_iommu->name, -1);
+> @@ -483,8 +616,12 @@ static __init int amd_iommu_pc_init(void)
+>   		return -ENODEV;
+>   	}
+>   
+> -	/* Init cpumask attributes to only core 0 */
+> -	cpumask_set_cpu(0, &iommu_cpumask);
+> +	ret = cpuhp_setup_state(CPUHP_AP_PERF_X86_AMD_IOMMU_ONLINE,
+> +				"perf/x86/amd/iommu:online",
+> +				iommu_pmu_cpu_online, iommu_pmu_cpu_offline);
+> +	if (ret)
+> +		pr_warn("Failed to install CPU hotplug callback (%d)\n", ret);
+> +
+>   	return 0;
+>   }
+>   
+> diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+> index 3dd4ff145e55..f13aa858fd50 100644
+> --- a/drivers/iommu/amd/init.c
+> +++ b/drivers/iommu/amd/init.c
+> @@ -4077,6 +4077,13 @@ struct amd_iommu *get_amd_iommu(unsigned int idx)
+>   	return NULL;
+>   }
+>   
+> +struct device *amd_iommu_idx_to_dev(unsigned int idx)
+> +{
+> +	struct amd_iommu *iommu = get_amd_iommu(idx);
+> +
+> +	return iommu ? &iommu->dev->dev : NULL;
+> +}
+> +
+>   /****************************************************************************
+>    *
+>    * IOMMU EFR Performance Counter support functionality. This code allows
+> diff --git a/include/linux/amd-iommu.h b/include/linux/amd-iommu.h
+> index 5c9dcf720f84..e3bddbe1c21b 100644
+> --- a/include/linux/amd-iommu.h
+> +++ b/include/linux/amd-iommu.h
+> @@ -67,6 +67,7 @@ int amd_iommu_pc_set_reg(struct amd_iommu *iommu, u8 bank, u8 cntr, u8 fxn,
+>   int amd_iommu_pc_get_reg(struct amd_iommu *iommu, u8 bank, u8 cntr, u8 fxn,
+>   		u64 *value);
+>   struct amd_iommu *get_amd_iommu(unsigned int idx);
+> +struct device *amd_iommu_idx_to_dev(unsigned int idx);
+>   
+>   #ifdef CONFIG_KVM_AMD_SEV
+>   int amd_iommu_snp_disable(void);
+> diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
+> index 1b6dba159bb2..468e61c98e80 100644
+> --- a/include/linux/cpuhotplug.h
+> +++ b/include/linux/cpuhotplug.h
+> @@ -205,6 +205,7 @@ enum cpuhp_state {
+>   	CPUHP_AP_PERF_X86_UNCORE_ONLINE,
+>   	CPUHP_AP_PERF_X86_AMD_UNCORE_ONLINE,
+>   	CPUHP_AP_PERF_X86_AMD_POWER_ONLINE,
+> +	CPUHP_AP_PERF_X86_AMD_IOMMU_ONLINE,
+>   	CPUHP_AP_PERF_S390_CF_ONLINE,
+>   	CPUHP_AP_PERF_S390_SF_ONLINE,
+>   	CPUHP_AP_PERF_ARM_CCI_ONLINE,
 
-This driver ignores the return value of pm_runtime_get_sync(), risking
-accessing device registers even if resume failed.
+Reviewed-by: Sandipan Das <sandipan.osd@gmail.com>
 
-Replace it with pm_runtime_resume_and_get() and handle errors properly.
-
-Fixes: 0be8907359df ("counter: Add Renesas RZ/G2L MTU3a counter driver")
-Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
----
-
-V5:
- * no changes
-
-V4:
- * add Fixes tag
- * collect Reviewed-by from Biju Das
-
-V3:
- * no changes
-
-V2:
- * no changes
-
- drivers/counter/rz-mtu3-cnt.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.c
-index 08bc463c2d7d..58ccb448bc28 100644
---- a/drivers/counter/rz-mtu3-cnt.c
-+++ b/drivers/counter/rz-mtu3-cnt.c
-@@ -445,7 +445,10 @@ static int rz_mtu3_count_enable_write(struct counter_device *counter,
- 		return 0;
- 
- 	if (enable) {
--		pm_runtime_get_sync(counter->parent);
-+		ret = pm_runtime_resume_and_get(counter->parent);
-+		if (ret)
-+			return ret;
-+
- 		ret = rz_mtu3_initialize_counter(counter, count->id);
- 		if (ret < 0) {
- 			pm_runtime_put(counter->parent);
--- 
-2.56.1
