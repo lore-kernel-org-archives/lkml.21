@@ -1,115 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796836484;
-	b=R3in+lLw3H8qJ6ih1ChJ08AjtYkRIv0pplS4jfibZcMQiQzqu9G8SwvMr6ifY/wRAejS
-	 m7rc0Q/wo3kDSiQPWMjp+IsdKQ0RIvzGgRTfkZ4CQuVozp1Aoc9sq5/WUXnzqRydXIXmN
-	 3wTJGwaGnRtcTODvzb3PffXtv57fmhEXq0xooRGOBIqxwTTcMaYEpbqUsfA3XPPrvP8uS
-	 hVNsC8BlhwHV6IRYTdE/KXsNdfyb7vPVscbcs2K1CQnjH75CUDpjdWOj/+liIhAz0ykd+
-	 FtctPAFaHrURjiwjDueQwUFMPnFFL7KbVPIh3V1+5UvjsgQktptkcheH6seUCXF4VPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836484;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fYB+ZCQWeq5jjRqJfmqb9V2STE8m0i5t4nsy4IlD088=;
-	b=sNb4RiWu9ttDYpiBj2it268ndkc/lagh/2AUBzuzvsE/84UpBTipAIoqwgKFWathh29U
-	 6fr1vmZJeUBplBFCUkQRc2uP+pVfdgOvW5PHcrv0sNEU/34mruEt4gDqy8GMDgHVuZ3re
-	 wENhbFA6iTYw0jFWxDd3B+5zsTNrjcncdoSaNc5Bk/oQgBuHh2HKPts/LocaCTW82MHnb
-	 yvE4STzUl9lUJNnZ8qouI/toKtzkXY1ESEn97bTNJXIoYRh5Q86Qq19PlH9hmhbQYAZHl
-	 NuXsdBJZxyD0OVxVNykD87hK2kBIpJs1//b3z1hxwIQHHcv2vrkWQu6UPjbJsIgmIVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tKr772o8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.13
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013013.outbound.protection.outlook.com [40.107.162.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796836573;
+	b=OUZN0NB2HekcojcGczIOSq/ZGdEqE9/8wdJGFxRCY77X4FNI7EG/AQqutd59etxj07BN
+	 bVAjI1WnjkJLdttabs3RMVcMxznENqaC7c26YScxHFJznLklpRDezoE15F3DRNhVXoRe+
+	 7YAxpZDeKfZggDi2PLskmTCurUykK7xAgKsA77ARqq56MqboHSGwC6yo3ku6f4POAddIF
+	 6tyjIObcHdqFENvX6kiYpfyNLzOd+exNNzVYzSQJl0hMxJjC82aqYvxIxSMXyaNPs6sNX
+	 x4fQeXMxA1dHxaA0eLAz947FxWsyZozOoH5QHbu6rf6QJvy6hE5ShfxCIUGvc9RStbw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836573;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=sscrWAPehXnGFrzG4qBgurExtWKMPJXfI+4n6D4b+p4=;
+	b=HvmRvXdvSFS7HCf6DfGELwMyeMO0UVNTLdQklAZGApomsjBMT0jkbkvs6Xr6SxRcuZWY
+	 RbCodG9DZMOdXhxJ50hXJuc4fgUEnjmwl0D3QKOG2AVGs9YNBFVkmuRGRijJ/zUzCKBAP
+	 7brSPpoY0dP57arCCTBlj0/1oKsRTDH2V5Y+A8Vpx331tcvtwSKyMCpLZ8XlwKthok44p
+	 1sQwZZ44hFkjgOr9KXkkp9B5VLBzp8KIigotAELOwRKp8T/kwZy97CIO1GNoW8arTVm4N
+	 5Py1mEmdy5sxUtO3TGp/uIGHGw4fjIs0XvqYR2XryV7V6cs6oTu/X7U7JgqJ9+YZRug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iiEuLxKv;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACF6606A31D;
-	Wed,  9 Dec 2026 17:14:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CACF6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B7C606A32D;
+	Wed,  9 Dec 2026 17:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0B7C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=tKr772o8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Iq+0t5nMJasFmRp8XChnBiNiQxGt/ZlP8HnxXEAtpOk4av4ewbrHuM/HiDjhiPU2wb7YtXTUjG34NV6F6S/AplQoQ/TDchLU73xQSwv+THhN481fjpLeF9IRv8IuiiJAZksdKU6fe1OTlLWdMrZq4lpFRKZDDZmAOTotpME7O9wY9g43ySE+pn7yIms/E6ozeadxyimfZEOmth2wgIdm4VSxrbNslOJp2wDigH6MGeNAZg0eLM5+IqIXHSZbZVBDqIcd/4X3Yw9fCbANvTT0Cl6uF4ZGKAnYa+ueT/gsw4ZZVx9SdShmUVvcFqw1bCxJJb6QDKbZtFQcowZLEv4mZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fYB+ZCQWeq5jjRqJfmqb9V2STE8m0i5t4nsy4IlD088=;
- b=dHCIzdkbgtyoQ7rIvbJ5RIhP9UJpHsPhscjEuLYlf4ei6YJJcxUTyDO/k+e3HDoRHLz19plIfabs1JhUH4QQJtPiuPvxuhJW5Fwo/Bzp08ZkSdO/UsdWuVTxUQG/p0bEq/o1rsQckCltzQYyVD0pyxlGQJhA5HS94Z008fYq/7z2z1Jl6O0uH2GrNAGkYfUtPmRB4BmfG8kt1fH7vbo6EoGWMPU/sYOB6Pn0VrtVpq9saR1UJX+lrLuDkoMxz3lkhMgAWKNCGJeT7ZnCZZd1Qj5PryNiFnxDWWiPbPJGAowem144ZflUaR386HPMkredLUNH12hZZqpa7RqEIA5vTw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fYB+ZCQWeq5jjRqJfmqb9V2STE8m0i5t4nsy4IlD088=;
- b=tKr772o8AOXl/Wd61LzqCZusZry9o96ULb1JGTrDSh2v+zj82/yZwhdwx2pA6i0e+XFH5nF35NgUTfh+LpC+Z8SnT0PH/lbytVXohkfN9VQgg2Gyv5AgEyQrPIFeTP9Nvyq2fEPQXc91Ew8f4ARsqvyxxKNNVaAmN4nbvdS/NzQe5eyE8yIz0fvELGRcdHKIzj6/FvCkbljdjyQbLvj8hKpLV10ciuMcYtkQj8cc85YTdZoFlQ9rTcx6+TCUQYAJuyUePwz9p9IhUaQHGX3UlhRe1F3vr5+HM0jLIVVHpXvJr9YpXC+kB9eXIKGtsefpIZC90aJWR11+st3rPwK9yA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV4PR04MB222903.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
- 2026 17:14:39 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 17:14:39 +0000
-Date: Wed, 9 Dec 2026 12:14:30 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Sam Agazaryan <samagazaryan@google.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	linux-i3c@lists.infradead.org, Frank Li <Frank.Li@nxp.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Asutosh Pathak <asutosh.pathak@linux.intel.com>,
-	Vitor Soares <vitor.soares@toradex.com>,
-	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Jorge Marques <jorge.marques@analog.com>,
-	=?utf-8?Q?Przemys=C5=82aw?= Gaj <pgaj@cadence.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org, netdev@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v6 4/4] tools: i3c: add i3ctransfer utility
-Message-ID: <axmMdp6BGCUEvXMy@lizhi-Precision-Tower-5810>
-References: <20261208002704.2542659-1-samagazaryan@google.com>
- <20261208002704.2542659-5-samagazaryan@google.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208002704.2542659-5-samagazaryan@google.com>
-X-ClientProxiedBy: CPH1EPF00000542.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::651) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iiEuLxKv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796836573; x=1828372573;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=sscrWAPehXnGFrzG4qBgurExtWKMPJXfI+4n6D4b+p4=;
+  b=iiEuLxKvYNk7cFtCOHc2oN6r272Kn8kwVXBqrDM1HTXo0wKHV/ilc7P2
+   TGXZ+hDNjUIZCEGMFbclhoP24JX0cqheKztSCkKguQ8/D/HLTH0T8K+TQ
+   v3AUVaQuhCfsmyOGYLNDBabsc41r3htzRVfZ3Lrg6Jl4UhDbQHZ9rA6GG
+   8lAW/RyBegoxYxTzYUsgtJZYF0/28+cajG7u7W0V7ezkaLQ/ED+uy3q4a
+   BUR316MQmvaiT3PcV2wQ/GisuxHJAXUtAJlzlB68bRBbH2dpiESVN8Cib
+   7J8Y6YL7BNMfB26em0fA24Tc5zEoqzDdUDaZ0OpuVmM9ez1neHGZN4Qbe
+   g==;
+X-CSE-ConnectionGUID: vOJrsCP3QZi1ztXwoongpA==
+X-CSE-MsgGUID: nUvtMlgoSpGGBtj+RgLKLA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5740250"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5740250"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 09:15:58 -0800
+X-CSE-ConnectionGUID: RFnM6eENSWmpzyQIOnVrFg==
+X-CSE-MsgGUID: NC6rSKbNSLqjS/MgNiVSUw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15461166"
+Received: from amlin-018-114.igk.intel.com ([10.102.18.114])
+  by fmviesa008.fm.intel.com with ESMTP; 09 Dec 2026 09:15:54 -0800
+From: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: netdev@vger.kernel.org,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Paul Menzel <pmenzel@molgen.mpg.de>,
+	Grzegorz Nitka <grzegorz.nitka@intel.com>,
+	Sunitha Mekala <sunithax.d.mekala@intel.com>
+Subject: [PATCH iwl-next v17] ice: add support for unmanaged DPLL on E830 NIC
+Date: Wed,  9 Dec 2026 18:08:38 +0100
+Message-ID: <20261209170838.657380-1-arkadiusz.kubalewski@intel.com>
+X-Mailer: git-send-email 2.47.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,642 +85,1360 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV4PR04MB222903:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d50951cb-708f-4f03-abd5-fead29a14d83
-request-id: 33e813e7-1f53-445f-7fd4-08df5617e84c
-X-MS-Office365-Filtering-Correlation-Id: 33e813e7-1f53-445f-7fd4-08df5617e84c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|376014|7416014|19092799006|23010399003|10067099003|260925021311599003|260925021911599003|260925022911599003|56012099006|261022105027099003|261009221727099003|261009221227099003|261022115727099003|261102123227099003|261102130727099003|261009223027099003|261009220027099003|261009223327099003|261021123027099003|261026140227099003|261026121527099003|261028144727099003|261021121427099003|18002099003|22082099003|11063799006|4143699003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	2Kd92Keq52wWHv1Vbv9UB9iUEAwDVMqJYD8Hscw6MUadI8DIZpwjUZ/iTbqvtUCJvyn1V8IENNtZqhndo7nzTuX0loM7ycGCtbe4vAq1/lotbxeoqd7YH6XqrZxPA0rg1mtaIU43X4ZyGYH6KLryL4jV3FkT1QuXZjyMapFY7GbG9a4pytt8lU0itzeQGUEwUIFUbHWwblqEHDXHS/KeVhzpM3oj2NoFLy9qHCwmxOF9Gphs2/lZrZh59pTT8sF+q6sCQ2p0SdAmFZdVm2GfpcWHiG21ZWyLYanRyvlVhasoM/e6lCElR5hBTi6XXKvJ1ECk70bcQYYvJPtPxXXELKoVH5Q1U4EEHyCgaqkCsLXJYbof+qub26Fw2A3SOd46faK/Hxh/UJm4GXIP8BxAmblGYz4Gy5qYi/R4zBCfj2wuk5O9ct5u3/pG7v24/kav7WkE/myXdZLnG4+hgPpqlHeRKhyqyHb18kNGIhsWj6L4ns+EYc9Gu52f1eaMUfv7krwbs1pyGesbu1mt21A6SXtJJcIwlkrBHLkCDmS/Rx2ADunXFuKrTdDEVwdLhjhjkvGoVttwTcdUSFmH6GIRQsEFhjgvYKhbaSIsLi1M/de4L9v6Ww9zpxfb2QRHx5ySSosEjsLP4j9/esiPEcDGZtp0hnuOF2nLbkobPsfbFas=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(19092799006)(23010399003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(56012099006)(261022105027099003)(261009221727099003)(261009221227099003)(261022115727099003)(261102123227099003)(261102130727099003)(261009223027099003)(261009220027099003)(261009223327099003)(261021123027099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021121427099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?YYVvObOxRkFT0bHtVvFzkcsDeBfWDVtVbbyoqH1EgOOTXy8aNwILcIqd4ZNY?=
- =?us-ascii?Q?Z2mtowRwRk3cltJ42Rq4JPf9zqjXQOwp8DOIcl4tgAqvzU9KbiGxBpY1aBbO?=
- =?us-ascii?Q?6Nv6ZAg8hv82eoPLB3o4eqlmyTw8vVjIvEl2x+sXlQi+bE6cBFZPl17zIyoH?=
- =?us-ascii?Q?ehKwiW6EXtyRJEPRrqsZauXbE1BMUlOJ7I19JC9DNd7E0GEuKwRT+A/JxlMz?=
- =?us-ascii?Q?2xpRmagMZLyQws5gUY5/t+isumiIvBUSbk2zU42y0kR/g3FSrDHftFmoXEkp?=
- =?us-ascii?Q?b3y1FoMaL+rAKnKyv1CF5D6NCToLshTOmlpyQ9rUvQwc56AIZwUIM0KsQ5xt?=
- =?us-ascii?Q?/7/P9cSeWHjB0RvX8MDeVJbcLCIL4o5BK+jt3P/D1uBQUIR7GoKHsFlo48Ow?=
- =?us-ascii?Q?ljyGBt3W5xTqTXXdEKHtRju+V/kdJReafy6TEkpPPv43Gd3NZJZ9cE3M3h6A?=
- =?us-ascii?Q?Qz9h1Momxv/fq+dPu4TAjjLoc109wagjWWA2702XY1qfr9U/WAesUW9vpC6E?=
- =?us-ascii?Q?AeVW1t51OsMG/Hpi73YMm2IFlDKAjaz926J5ENNHVr3AccGHOGF3gGvKtclP?=
- =?us-ascii?Q?IajUy8tFUDxGg282FsdQ7ejFdBCQk4V6qPVPjB786slJdccibGaX4vxrWNqD?=
- =?us-ascii?Q?eD9bxZHsAISXQ1glEpiYyQKZ59HfTg11SKONy3dIgmiyV9nMErnv0eJIZlqx?=
- =?us-ascii?Q?XnSmw388SSpURmh08hfU9Z+IxD7R89McvnwwEAlvnYoIrCai/TaqLmScGKat?=
- =?us-ascii?Q?eI+AEzzFcZi8jzbFTjAax+OvxWSot8X2O3asrvHEsT5ToqA8HSahYIAJY5Gq?=
- =?us-ascii?Q?Hd6a1QWaqLIQmIQU5n76lSZ1hl3d4VHel/8vgKK7+lwlSf1nNzwHMmpRsNmz?=
- =?us-ascii?Q?Sq7WtbO7JQUPsxj8ff0uxoqJ7ello6ozAdiTUVelfERbAuU+NiLX6/JP7nnY?=
- =?us-ascii?Q?kUyJP/UKf9hlQFKSXo2yr0GebY79FXLlgN19ru1XG95rQ5pMLOw62m9BRlgH?=
- =?us-ascii?Q?TEsKIlWgjgRqYX4LSFNXKjo71cgECU0tO//dELvIAK+NTwJxfoF5vAWE4FLe?=
- =?us-ascii?Q?r8slaErLP7HKSlX8OaJR6+X7U4/U43wvzNNlUXS8rbt7Qxym2rVBhcdYEKtA?=
- =?us-ascii?Q?h9fgiRlLFfTVlswbHSqmAfAH3CbtNrbIpfDGBdlD52+E6WT7/NIaV2QLoEx2?=
- =?us-ascii?Q?X8lClQle6oJ/v8K9p+r/4nmvRLWsevi1JEKGsFLGU6yprwSOonFzHwSHrCOS?=
- =?us-ascii?Q?1iAi+y+ReDdDClOsXRKKbKW34DKniHdr1RMS8EpgiYGtwmTDRLqiFUq+EUpy?=
- =?us-ascii?Q?HxxYsE5QLluHIInK+yt/HXnnW74xqnx2P9YE9NrGzXoIYLTJPqVy1AAuTZor?=
- =?us-ascii?Q?UZYW20XGI8G3Vx+H67S0MiIeVCZPBVarSVEPhtTDZBJaHcXcVYSwqTo4SQyh?=
- =?us-ascii?Q?hQ3bnfbrr9vSSA485FJI362B9/mN1eUMr+CX0v6jRD/z9FJjWRlDEBoHOLcy?=
- =?us-ascii?Q?4ONeRDJTaotFpeMvThkMJxvyku75Ot6KDB8oh0oPBUdqo23y+14qIMIEXLhk?=
- =?us-ascii?Q?ocptrLtCcMrZZzYR7F2P1s2NLjdcbcmCXKyTcSGazGIAPVES4VTU6wDRjaEp?=
- =?us-ascii?Q?pk8DMAmL0xDNhGhnGlv0Ea63PQXOqKTTUpVC4hEZAFISU2Fhz/9YrR8XjTAD?=
- =?us-ascii?Q?RPH/iHJeurzjeGDPUykMA5plks8SQyjFhSsYkKvgiRbVqfFN9IyX4i/3ltpi?=
- =?us-ascii?Q?2zGi1oBuTFHtLv+PfiCTED7sncrPAAky46hfjxnyNaQqVI5Lr59D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 33e813e7-1f53-445f-7fd4-08df5617e84c
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:14:39.2871
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EoZZ1Kh5W4luJsUouePALX5G3b8BX3Pg2gR6iJ+HJ9M+2abuPvIH4IJLdygyEDEd6bKsVrNxYujoee7OaffEJ0PeIrj2e7g5f2DNN367IYkVqLZ9TXm5k1dp0+gaKo+L
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB222903
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 12:27:04AM +0000, Sam Agazaryan wrote:
-> Add the i3ctransfer userspace utility to tools/i3c/ for testing and
-> interacting with I3C target devices via /dev/bus/i3c/* character
-> devices.
->
-> Based on the i3ctransfer tool from i3c-tools by Vitor Soares, updated
-> for the unified I3C_IOC_XFER UAPI (struct i3c_ioc_xfer) and
-> I3C_IOC_GET_CAPS:
->   - Supports SDR and HDR (HDR-DDR, HDR-TSP, HDR-TSL) transfer modes
->     via -m/--mode and -c/--command options.
->   - Reports actual_len bytes received on read transfers.
->   - Queries and prints device capabilities via -C/--caps.
->
-> Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
-> ---
+Hardware variants of E830 may support an unmanaged DPLL where the
+configuration is hardcoded within the hardware and firmware, meaning
+users cannot modify settings. However, users are able to check the DPLL
+lock status and obtain configuration information through the Linux DPLL
+subsystem.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Such support is detected when the device has an E830 MAC, the device ID
+has an unmanaged pin table, the netlist contains a ZL80640 CGU node and
+firmware lists the 'loss of lock' health status code as supported. If
+detected, register single DPLL device with 1 input and 2 outputs and
+provide hardcoded/read only properties of a pin and DPLL device. User is
+only allowed to check DPLL device status and receive notifications on
+DPLL lock status change.
 
->  MAINTAINERS             |   1 +
->  tools/Makefile          |  13 +-
->  tools/i3c/.gitignore    |   3 +
->  tools/i3c/Build         |   1 +
->  tools/i3c/Makefile      |  58 ++++++
->  tools/i3c/i3ctransfer.c | 385 ++++++++++++++++++++++++++++++++++++++++
->  6 files changed, 455 insertions(+), 6 deletions(-)
->  create mode 100644 tools/i3c/.gitignore
->  create mode 100644 tools/i3c/Build
->  create mode 100644 tools/i3c/Makefile
->  create mode 100644 tools/i3c/i3ctransfer.c
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 7eb9d7cd86d5..3305808521f5 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -12726,6 +12726,7 @@ F:	drivers/i3c/
->  F:	include/dt-bindings/i3c/
->  F:	include/linux/i3c/
->  F:	include/uapi/linux/i3c/
-> +F:	tools/i3c/
->
->  IBM Operation Panel Input Driver
->  M:	Eddie James <eajames@linux.ibm.com>
-> diff --git a/tools/Makefile b/tools/Makefile
-> index cb40961a740f..7c17e7555fd7 100644
-> --- a/tools/Makefile
-> +++ b/tools/Makefile
-> @@ -20,6 +20,7 @@ help:
->  	@echo '  freefall               - laptop accelerometer program for disk protection'
->  	@echo '  gpio                   - GPIO tools'
->  	@echo '  hv                     - tools used when in Hyper-V clients'
-> +	@echo '  i3c                    - I3C tools'
->  	@echo '  iio                    - IIO tools'
->  	@echo '  intel-speed-select     - Intel Speed Select tool'
->  	@echo '  kvm_stat               - top-like utility for displaying kvm statistics'
-> @@ -70,7 +71,7 @@ acpi: FORCE
->  cpupower: FORCE
->  	$(call descend,power/$@)
->
-> -counter dma firewire hv guest bootconfig spi usb virtio mm bpf iio gpio objtool leds wmi firmware debugging tracing: FORCE
-> +counter dma firewire hv guest bootconfig spi usb virtio mm bpf i3c iio gpio objtool leds wmi firmware debugging tracing: FORCE
->  	$(call descend,$@)
->
->  bpf/%: FORCE
-> @@ -126,7 +127,7 @@ ynl: FORCE
->  all: acpi counter cpupower dma gpio hv firewire \
->  		perf selftests bootconfig spi turbostat usb \
->  		virtio mm bpf x86_energy_perf_policy \
-> -		tmon freefall iio objtool kvm_stat wmi \
-> +		tmon freefall i3c iio objtool kvm_stat wmi \
->  		debugging tracing thermal thermometer thermal-engine ynl
->
->  acpi_install:
-> @@ -135,7 +136,7 @@ acpi_install:
->  cpupower_install:
->  	$(call descend,power/$(@:_install=),install)
->
-> -counter_install dma_install firewire_install gpio_install hv_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install:
-> +counter_install dma_install firewire_install gpio_install hv_install i3c_install iio_install perf_install bootconfig_install spi_install usb_install virtio_install mm_install bpf_install objtool_install wmi_install debugging_install tracing_install:
->  	$(call descend,$(@:_install=),install)
->
->  selftests_install:
-> @@ -166,7 +167,7 @@ ynl_install:
->  	$(call descend,net/$(@:_install=),install)
->
->  install: acpi_install counter_install cpupower_install dma_install gpio_install \
-> -		hv_install firewire_install iio_install \
-> +		hv_install firewire_install i3c_install iio_install \
->  		perf_install selftests_install turbostat_install usb_install \
->  		virtio_install mm_install bpf_install x86_energy_perf_policy_install \
->  		tmon_install freefall_install objtool_install kvm_stat_install \
-> @@ -179,7 +180,7 @@ acpi_clean:
->  cpupower_clean:
->  	$(call descend,power/cpupower,clean)
->
-> -counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean:
-> +counter_clean dma_clean hv_clean firewire_clean bootconfig_clean spi_clean usb_clean virtio_clean mm_clean wmi_clean bpf_clean i3c_clean iio_clean gpio_clean objtool_clean leds_clean firmware_clean debugging_clean tracing_clean:
->  	$(call descend,$(@:_clean=),clean)
->
->  libapi_clean:
-> @@ -227,7 +228,7 @@ ynl_clean:
->
->  clean: acpi_clean counter_clean cpupower_clean dma_clean hv_clean firewire_clean \
->  		perf_clean selftests_clean turbostat_clean bootconfig_clean spi_clean usb_clean virtio_clean \
-> -		mm_clean bpf_clean iio_clean x86_energy_perf_policy_clean tmon_clean \
-> +		mm_clean bpf_clean i3c_clean iio_clean x86_energy_perf_policy_clean tmon_clean \
->  		freefall_clean build_clean libbpf_clean libsubcmd_clean \
->  		gpio_clean objtool_clean leds_clean wmi_clean firmware_clean debugging_clean \
->  		intel-speed-select_clean tracing_clean thermal_clean thermometer_clean thermal-engine_clean \
-> diff --git a/tools/i3c/.gitignore b/tools/i3c/.gitignore
-> new file mode 100644
-> index 000000000000..c915c062a04b
-> --- /dev/null
-> +++ b/tools/i3c/.gitignore
-> @@ -0,0 +1,3 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +i3ctransfer
-> +include/
-> diff --git a/tools/i3c/Build b/tools/i3c/Build
-> new file mode 100644
-> index 000000000000..6a22328ad983
-> --- /dev/null
-> +++ b/tools/i3c/Build
-> @@ -0,0 +1 @@
-> +i3ctransfer-y += i3ctransfer.o
-> diff --git a/tools/i3c/Makefile b/tools/i3c/Makefile
-> new file mode 100644
-> index 000000000000..104119516c64
-> --- /dev/null
-> +++ b/tools/i3c/Makefile
-> @@ -0,0 +1,58 @@
-> +# SPDX-License-Identifier: GPL-2.0-only
-> +include ../scripts/Makefile.include
-> +
-> +bindir ?= /usr/bin
-> +
-> +ifeq ($(srctree),)
-> +srctree := $(patsubst %/,%,$(dir $(CURDIR)))
-> +srctree := $(patsubst %/,%,$(dir $(srctree)))
-> +endif
-> +
-> +# Do not use make's built-in rules
-> +# (this improves performance and avoids hard-to-debug behaviour);
-> +MAKEFLAGS += -r
-> +
-> +override CFLAGS += -O2 -Wall -g -D_GNU_SOURCE -I$(OUTPUT)include
-> +
-> +ALL_TARGETS := i3ctransfer
-> +ALL_PROGRAMS := $(patsubst %,$(OUTPUT)%,$(ALL_TARGETS))
-> +
-> +all: $(ALL_PROGRAMS)
-> +
-> +export srctree OUTPUT CC LD CFLAGS
-> +include $(srctree)/tools/build/Makefile.include
-> +
-> +#
-> +# We need the following to be outside of kernel tree
-> +#
-> +$(OUTPUT)include/linux/i3c: ../../include/uapi/linux/i3c
-> +	mkdir -p $(OUTPUT)include/linux/i3c 2>&1 || true
-> +	ln -sf $(CURDIR)/../../include/uapi/linux/i3c/i3cdev.h $@
-> +
-> +prepare: $(OUTPUT)include/linux/i3c
-> +
-> +#
-> +# i3ctransfer
-> +#
-> +I3CTRANSFER_IN := $(OUTPUT)i3ctransfer-in.o
-> +$(I3CTRANSFER_IN): prepare FORCE
-> +	$(Q)$(MAKE) $(build)=i3ctransfer
-> +$(OUTPUT)i3ctransfer: $(I3CTRANSFER_IN)
-> +	$(QUIET_LINK)$(CC) $(CFLAGS) $(LDFLAGS) $< -o $@
-> +
-> +clean:
-> +	rm -f $(ALL_PROGRAMS)
-> +	rm -rf $(OUTPUT)include/
-> +	find $(or $(OUTPUT),.) -name '*.o' -delete
-> +	find $(or $(OUTPUT),.) -name '\.*.o.d' -delete
-> +	find $(or $(OUTPUT),.) -name '\.*.o.cmd' -delete
-> +
-> +install: $(ALL_PROGRAMS)
-> +	install -d -m 755 $(DESTDIR)$(bindir);		\
-> +	for program in $(ALL_PROGRAMS); do		\
-> +		install $$program $(DESTDIR)$(bindir);	\
-> +	done
-> +
-> +FORCE:
-> +
-> +.PHONY: all install clean FORCE prepare
-> diff --git a/tools/i3c/i3ctransfer.c b/tools/i3c/i3ctransfer.c
-> new file mode 100644
-> index 000000000000..a98348d0a649
-> --- /dev/null
-> +++ b/tools/i3c/i3ctransfer.c
-> @@ -0,0 +1,385 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Copyright (c) 2019 Synopsys, Inc. and/or its affiliates.
-> + * Copyright (c) 2026 Google LLC
-> + *
-> + * Author: Vitor Soares <vitor.soares@synopsys.com>
-> + */
-> +
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <getopt.h>
-> +#include <stdbool.h>
-> +#include <stdint.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <sys/ioctl.h>
-> +#include <unistd.h>
-> +
-> +#include <linux/i3c/i3cdev.h>
-> +
-> +#define VERSION "0.2"
-> +
-> +static const char *sopts = "d:m:c:r:w:Cvh";
-> +static const struct option lopts[] = {
-> +	{"device",		required_argument,	NULL,	'd' },
-> +	{"mode",		required_argument,	NULL,	'm' },
-> +	{"command",		required_argument,	NULL,	'c' },
-> +	{"read",		required_argument,	NULL,	'r' },
-> +	{"write",		required_argument,	NULL,	'w' },
-> +	{"caps",		no_argument,		NULL,	'C' },
-> +	{"help",		no_argument,		NULL,	'h' },
-> +	{"version",		no_argument,		NULL,	'v' },
-> +	{0, 0, 0, 0}
-> +};
-> +
-> +static void print_usage(const char *name)
-> +{
-> +	fprintf(stderr, "usage: %s options...\n", name);
-> +	fprintf(stderr, "  options:\n");
-> +	fprintf(stderr, "    -d --device  <dev>    device to use.\n");
-> +	fprintf(stderr,
-> +		"    -m --mode    <mode>   sdr (default), hdr-ddr, hdr-tsp, hdr-tsl.\n");
-> +	fprintf(stderr,
-> +		"    -c --command <cmd>    HDR command byte (0x00-0x7f W, 0x80-0xff R).\n");
-> +	fprintf(stderr, "    -r --read    <len>    read data length in bytes.\n");
-> +	fprintf(stderr,
-> +		"    -w --write   <block>  write comma-separated bytes (e.g. 0x01,0x02).\n");
-> +	fprintf(stderr,
-> +		"    -C --caps             query and print device capabilities.\n");
-> +	fprintf(stderr, "    -h --help             output usage message and exit.\n");
-> +	fprintf(stderr, "    -v --version          output version number and exit.\n");
-> +}
-> +
-> +static int parse_mode(const char *arg, uint8_t *mode)
-> +{
-> +	char *endptr;
-> +	long val;
-> +
-> +	if (!strcmp(arg, "sdr")) {
-> +		*mode = I3C_SDR;
-> +		return 0;
-> +	}
-> +	if (!strcmp(arg, "hdr-ddr") || !strcmp(arg, "ddr")) {
-> +		*mode = I3C_HDR_DDR;
-> +		return 0;
-> +	}
-> +	if (!strcmp(arg, "hdr-tsp") || !strcmp(arg, "tsp")) {
-> +		*mode = I3C_HDR_TSP;
-> +		return 0;
-> +	}
-> +	if (!strcmp(arg, "hdr-tsl") || !strcmp(arg, "tsl")) {
-> +		*mode = I3C_HDR_TSL;
-> +		return 0;
-> +	}
-> +
-> +	val = strtol(arg, &endptr, 0);
-> +	if (endptr != arg && *endptr == '\0' &&
-> +	    (val == I3C_HDR_DDR ||
-> +	     val == I3C_HDR_TSP ||
-> +	     val == I3C_HDR_TSL ||
-> +	     val == I3C_SDR)) {
-> +		*mode = (uint8_t)val;
-> +		return 0;
-> +	}
-> +
-> +	fprintf(stderr, "Error: invalid transfer mode '%s'\n", arg);
-> +	return -1;
-> +}
-> +
-> +static int rx_args_to_xfer(struct i3c_ioc_xfer *xfer, char *arg,
-> +			   uint8_t mode, int cmd)
-> +{
-> +	char *endptr;
-> +	uint8_t *tmp;
-> +	long len;
-> +
-> +	len = strtol(arg, &endptr, 0);
-> +	if (endptr == arg || *endptr != '\0' || len <= 0 || len > UINT16_MAX) {
-> +		fprintf(stderr, "Error: invalid read length '%s'\n", arg);
-> +		return -1;
-> +	}
-> +
-> +	if (mode == I3C_SDR) {
-> +		xfer->direction = I3C_DEV_DIR_READ;
-> +	} else {
-> +		if (cmd < 0 || !(cmd & 0x80)) {
-> +			fprintf(stderr,
-> +				"Error: HDR read requires command (-c) in range 0x80..0xff\n");
-> +			return -1;
-> +		}
-> +		xfer->cmd = (uint8_t)cmd;
-> +	}
-> +
-> +	tmp = calloc(len, sizeof(uint8_t));
-> +	if (!tmp)
-> +		return -1;
-> +
-> +	xfer->mode = mode;
-> +	xfer->len = (uint16_t)len;
-> +	xfer->data = (uintptr_t)tmp;
-> +
-> +	return 0;
-> +}
-> +
-> +static int w_args_to_xfer(struct i3c_ioc_xfer *xfer, char *arg,
-> +			  uint8_t mode, int cmd)
-> +{
-> +	char *data_ptrs[256];
-> +	int len, i = 0;
-> +	char *p, *tok;
-> +	uint8_t *tmp;
-> +
-> +	if (mode == I3C_SDR) {
-> +		xfer->direction = I3C_DEV_DIR_WRITE;
-> +	} else {
-> +		if (cmd < 0 || (cmd & 0x80)) {
-> +			fprintf(stderr,
-> +				"Error: HDR write requires command (-c) in range 0x00..0x7f\n");
-> +			return -1;
-> +		}
-> +		xfer->cmd = (uint8_t)cmd;
-> +	}
-> +
-> +	if (!*arg) {
-> +		fprintf(stderr, "Error: empty write data block\n");
-> +		return -1;
-> +	}
-> +
-> +	p = arg;
-> +	while ((tok = strsep(&p, ",")) != NULL) {
-> +		if (i >= 256) {
-> +			fprintf(stderr,
-> +				"Error: write data block exceeds 256 bytes\n");
-> +			return -1;
-> +		}
-> +		data_ptrs[i++] = tok;
-> +	}
-> +
-> +	tmp = calloc(i, sizeof(uint8_t));
-> +	if (!tmp)
-> +		return -1;
-> +
-> +	for (len = 0; len < i; len++) {
-> +		char *endptr;
-> +		long val = strtol(data_ptrs[len], &endptr, 0);
-> +
-> +		if (endptr == data_ptrs[len] || *endptr != '\0' ||
-> +		    val < 0 || val > UINT8_MAX) {
-> +			fprintf(stderr, "Error: invalid byte value '%s'\n",
-> +				data_ptrs[len]);
-> +			free(tmp);
-> +			return -1;
-> +		}
-> +		tmp[len] = (uint8_t)val;
-> +	}
-> +
-> +	xfer->mode = mode;
-> +	xfer->len = (uint16_t)len;
-> +	xfer->data = (uintptr_t)tmp;
-> +
-> +	return 0;
-> +}
-> +
-> +static int print_caps(int file)
-> +{
-> +	static const struct {
-> +		unsigned int mode;
-> +		const char *name;
-> +	} modes[] = {
-> +		{ I3C_SDR,	"sdr" },
-> +		{ I3C_HDR_DDR,	"hdr-ddr" },
-> +		{ I3C_HDR_TSP,	"hdr-tsp" },
-> +		{ I3C_HDR_TSL,	"hdr-tsl" },
-> +		{ 0,		NULL },
-> +	};
-> +	struct i3c_ioc_caps caps = {
-> +		.size = sizeof(caps),
-> +	};
-> +	bool first = true;
-> +	size_t i;
-> +
-> +	if (ioctl(file, I3C_IOC_GET_CAPS, &caps) < 0) {
-> +		fprintf(stderr, "Error: failed to get capabilities: %s\n",
-> +			strerror(errno));
-> +		return -1;
-> +	}
-> +
-> +	fprintf(stdout, "capabilities:\n");
-> +	fprintf(stdout, "  xfer_modes:    0x%08x",
-> +		(unsigned int)caps.xfer_modes);
-> +	for (i = 0; modes[i].name; i++) {
-> +		if (!(caps.xfer_modes & (1U << modes[i].mode)))
-> +			continue;
-> +		fprintf(stdout, "%s%s", first ? " (" : " ", modes[i].name);
-> +		first = false;
-> +	}
-> +	fprintf(stdout, "%s\n", first ? "" : ")");
-> +	fprintf(stdout, "  features:      0x%llx%s\n",
-> +		(unsigned long long)caps.features,
-> +		(caps.features & I3C_CAP_XFER) ? " (xfer)" : "");
-> +	fprintf(stdout, "  max_xfers:     %u\n", (unsigned int)caps.max_xfers);
-> +	fprintf(stdout, "  max_total_len: %u\n",
-> +		(unsigned int)caps.max_total_len);
-> +	fprintf(stdout, "  max_write_len: %u\n",
-> +		(unsigned int)caps.max_write_len);
-> +	fprintf(stdout, "  max_read_len:  %u\n",
-> +		(unsigned int)caps.max_read_len);
-> +
-> +	return 0;
-> +}
-> +
-> +static void print_rx_data(const struct i3c_ioc_xfer *xfer)
-> +{
-> +	const uint8_t *tmp = (const uint8_t *)(uintptr_t)xfer->data;
-> +	uint16_t len = xfer->actual_len <= xfer->len ?
-> +		       xfer->actual_len : xfer->len;
-> +	int i;
-> +
-> +	fprintf(stdout, "  received data (%u bytes):\n", len);
-> +	for (i = 0; i < len; i++)
-> +		fprintf(stdout, "    0x%02x\n", tmp[i]);
-> +}
-> +
-> +int main(int argc, char *argv[])
-> +{
-> +	uint8_t mode = I3C_SDR;
-> +	struct i3c_ioc_xfer *xfers;
-> +	bool show_caps = false;
-> +	char *device = NULL;
-> +	int file, ret, opt, i;
-> +	int nxfers = 0;
-> +	int cmd = -1;
-> +
-> +	while ((opt = getopt_long(argc, argv, sopts, lopts, NULL)) != EOF) {
-> +		switch (opt) {
-> +		case 'h':
-> +			print_usage(argv[0]);
-> +			return EXIT_SUCCESS;
-> +		case 'v':
-> +			fprintf(stderr, "%s - %s\n", argv[0], VERSION);
-> +			return EXIT_SUCCESS;
-> +		case 'd':
-> +			device = optarg;
-> +			break;
-> +		case 'm':
-> +			if (parse_mode(optarg, &mode))
-> +				return EXIT_FAILURE;
-> +			break;
-> +		case 'c': {
-> +			char *endptr;
-> +			long val = strtol(optarg, &endptr, 0);
-> +
-> +			if (endptr == optarg || *endptr != '\0' ||
-> +			    val < 0 || val > UINT8_MAX) {
-> +				fprintf(stderr, "Error: invalid command '%s'\n",
-> +					optarg);
-> +				return EXIT_FAILURE;
-> +			}
-> +			cmd = (int)val;
-> +			break;
-> +		}
-> +		case 'C':
-> +			show_caps = true;
-> +			break;
-> +		case 'r':
-> +		case 'w':
-> +			nxfers++;
-> +			break;
-> +		default:
-> +			print_usage(argv[0]);
-> +			return EXIT_FAILURE;
-> +		}
-> +	}
-> +
-> +	if (!device || (!nxfers && !show_caps)) {
-> +		print_usage(argv[0]);
-> +		return EXIT_FAILURE;
-> +	}
-> +
-> +	file = open(device, O_RDWR);
-> +	if (file < 0) {
-> +		fprintf(stderr, "Error: failed to open %s: %s\n",
-> +			device, strerror(errno));
-> +		return EXIT_FAILURE;
-> +	}
-> +
-> +	if (show_caps) {
-> +		if (print_caps(file)) {
-> +			close(file);
-> +			return EXIT_FAILURE;
-> +		}
-> +		if (!nxfers) {
-> +			close(file);
-> +			return EXIT_SUCCESS;
-> +		}
-> +	}
-> +
-> +	xfers = calloc(nxfers, sizeof(*xfers));
-> +	if (!xfers) {
-> +		close(file);
-> +		return EXIT_FAILURE;
-> +	}
-> +
-> +	optind = 1;
-> +	nxfers = 0;
-> +	mode = I3C_SDR;
-> +	cmd = -1;
-> +
-> +	while ((opt = getopt_long(argc, argv, sopts, lopts, NULL)) != EOF) {
-> +		switch (opt) {
-> +		case 'h':
-> +		case 'v':
-> +		case 'd':
-> +		case 'C':
-> +			break;
-> +		case 'm':
-> +			parse_mode(optarg, &mode);
-> +			break;
-> +		case 'c':
-> +			cmd = (int)strtol(optarg, NULL, 0);
-> +			break;
-> +		case 'r':
-> +			if (rx_args_to_xfer(&xfers[nxfers], optarg, mode, cmd)) {
-> +				ret = EXIT_FAILURE;
-> +				goto err_free;
-> +			}
-> +			nxfers++;
-> +			break;
-> +		case 'w':
-> +			if (w_args_to_xfer(&xfers[nxfers], optarg, mode, cmd)) {
-> +				ret = EXIT_FAILURE;
-> +				goto err_free;
-> +			}
-> +			nxfers++;
-> +			break;
-> +		}
-> +	}
-> +
-> +	if (ioctl(file, I3C_IOC_XFER(nxfers), xfers) < 0) {
-> +		fprintf(stderr, "Error: transfer failed: %s\n", strerror(errno));
-> +		ret = EXIT_FAILURE;
-> +		goto err_free;
-> +	}
-> +
-> +	for (i = 0; i < nxfers; i++) {
-> +		bool is_read = (xfers[i].mode == I3C_SDR) ?
-> +			       (xfers[i].direction == I3C_DEV_DIR_READ) :
-> +			       (xfers[i].cmd & 0x80);
-> +
-> +		fprintf(stdout, "Success on message %d\n", i);
-> +		if (is_read)
-> +			print_rx_data(&xfers[i]);
-> +	}
-> +
-> +	ret = EXIT_SUCCESS;
-> +
-> +err_free:
-> +	for (i = 0; i < nxfers; i++)
-> +		free((void *)(uintptr_t)xfers[i].data);
-> +	free(xfers);
-> +	close(file);
-> +
-> +	return ret;
-> +}
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
+When present, the DPLL device locks to an external signal provided
+through the PCIe/OCP pin. The expected input signal is 1PPS
+(1 Pulse Per Second) embedded on a 10MHz reference clock.
+The DPLL produces output:
+- for MAC (Media Access Control) & PHY (Physical Layer) clocks,
+- 1PPS for synchronization of onboard PHC (Precision Hardware Clock) timer.
+
+Changes affecting all devices:
+- pf->dplls.lock is now initialized in ice_init_dev() and destroyed in
+  ice_deinit_dev(), and pf->dplls.health_notify_rwsem is initialized in
+  ice_init_dev(), so both stay valid while the service task may deliver
+  health status events across devlink reload.
+- ice_dpll_deinit_dpll() clears the dpll pointer and
+  ice_dpll_deinit_info() clears the pin counts.
+- ice_dpll_init_direct_pins() and ice_dpll_deinit_direct_pins() accept
+  a NULL dpll device.
+
+v17:
+- Drop devlink health from the description, the lock status is exposed
+  only through the dpll subsystem.
+- Describe the detection requirements and the changes affecting all
+  devices.
+- Simplify kernel-doc of ice_dpll_lock_state_init_unmanaged() and
+  ice_dpll_init_unmanaged().
+- Fix stale pf->dplls.lock comments in ice_ptp.c.
+- Fix 0xFF21 comments.
+
+v16:
+- Fix build with CONFIG_PTP_1588_CLOCK=n, reported by the kernel test
+  robot. ice_main.c called ice_cgu_get_num_pins(), which is only built
+  together with PTP support, leaving ice.ko with an undefined symbol.
+  Move the unmanaged dpll detection into ice_dpll.c behind a new
+  ice_dpll_is_unmanaged(), which is stubbed out in that configuration.
+
+v15:
+- Do not drop a lock status event that arrives before the dpll device is
+  registered. Firmware reports each transition only once, so the state is
+  now always recorded and the pending notification is emitted by
+  ice_dpll_init_unmanaged() once the device exists.
+- Initialize pf->dplls.lock once per pf in ice_init_dev(), so an event
+  delivered by the still-running service task cannot find a destroyed
+  mutex after a devlink reload.
+- Seed the initial lock state with pf->dplls.lock held across the
+  firmware read, so a concurrent event is not overwritten by the older
+  value the read returned.
+- Drop the now redundant notify parameter of
+  ice_dpll_lock_state_set_unmanaged() and factor the state decoding out
+  into ice_dpll_health_lock_status().
+- Publish each unmanaged pin count only after its array is allocated, and
+  clear both counts on teardown, so a non-zero count never pairs with a
+  NULL array.
+
+v14:
+- Close TOCTOU race between health-event gate and unmanaged dpll teardown.
+- Initialize health_notify_rwsem once per pf in ice_init_dev(), not on
+  every devlink reload.
+- Check hardware family before probing for unmanaged dpll support.
+- Do not report dpll lock status changes through the firmware devlink
+  health reporter, they are informational and not failures.
+- Warn when the firmware health status code list is truncated.
+- Document @unmanaged and @health_notify_rwsem.
+- Document that unmanaged lock-state tracking is event-driven only and is
+  not re-seeded after reset.
+- Document the fixed embedded sync properties and the NULL pin private pf
+  of the unmanaged pins.
+
+v13:
+- Fix double init/destroy of pf->dplls.lock in the unmanaged path.
+- Fix UAF race between health-status notify and dpll teardown.
+- Don't register phase-offset-monitor ops for unmanaged dpll.
+- Reject zero pin count in ice_dpll_init_info_direct_pins().
+- Gate unmanaged DPLL detection to E830 hardware.
+- Use firmware-reported health_status_count instead of a fixed scan.
+- Remove unused/duplicate unmanaged-DPLL helper code.
+- Comment the default-locked semantics for unmanaged dpll.
+
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Signed-off-by: Grzegorz Nitka <grzegorz.nitka@intel.com>
+Tested-by: Sunitha Mekala <sunithax.d.mekala@intel.com> (A Contingent worker at Intel)
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Signed-off-by: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
+---
+ .../device_drivers/ethernet/intel/ice.rst     |  80 ++++
+ .../net/ethernet/intel/ice/devlink/health.c   |  14 +-
+ .../net/ethernet/intel/ice/ice_adminq_cmd.h   |  16 +-
+ drivers/net/ethernet/intel/ice/ice_common.c   | 182 ++++++++
+ drivers/net/ethernet/intel/ice/ice_common.h   |   6 +
+ drivers/net/ethernet/intel/ice/ice_dpll.c     | 423 +++++++++++++++++-
+ drivers/net/ethernet/intel/ice/ice_dpll.h     |  24 +
+ drivers/net/ethernet/intel/ice/ice_main.c     |  19 +-
+ drivers/net/ethernet/intel/ice/ice_ptp.c      |   8 +-
+ drivers/net/ethernet/intel/ice/ice_ptp_hw.c   |  34 ++
+ 10 files changed, 766 insertions(+), 40 deletions(-)
+
+diff --git a/Documentation/networking/device_drivers/ethernet/intel/ice.rst b/Documentation/networking/device_drivers/ethernet/intel/ice.rst
+index 0bca293cf9cb..b720763e25af 100644
+--- a/Documentation/networking/device_drivers/ethernet/intel/ice.rst
++++ b/Documentation/networking/device_drivers/ethernet/intel/ice.rst
+@@ -941,6 +941,86 @@ To see input signal on those PTP pins, you need to configure DPLL properly.
+ Output signal is only visible on DPLL and to send it to the board SMA/U.FL pins,
+ DPLL output pins have to be manually configured.
+ 
++Unmanaged DPLL Support
++----------------------
++Hardware variants of E830 may support an unmanaged DPLL:
++
++- Intel(R) Ethernet Network Adapter E830-XXVDA8F for OCP 3.0,
++
++- Intel(R) Ethernet Network Adapter E830-XXVDA4F.
++
++In the case of the unmanaged DPLL, the configuration is hardcoded within the
++hardware and firmware, meaning users cannot modify settings. However,
++users can check the DPLL lock status and obtain configuration information
++through the Linux DPLL subsystem.
++
++When present, the DPLL device locks to an external signal provided through the
++PCIe/OCP pin. The expected input signal is 1PPS (1 Pulse Per Second) embedded
++on a 10MHz reference clock.
++The DPLL produces output:
++
++- for MAC (Media Access Control) & PHY (Physical Layer) clocks,
++
++- 1PPS for synchronization of onboard PHC (Precision Hardware Clock) timer.
++
++Example output of querying the Linux DPLL subsystem can be found below.
++
++.. code-block:: console
++  :caption: Dumping the DPLL pins
++
++  $ <ynl> --spec Documentation/netlink/specs/dpll.yaml --dump pin-get
++  [{'board-label': '1588-TIME_SYNC',
++    'capabilities': set(),
++    'clock-id': 282574471561216,
++    'esync-frequency': 1,
++    'esync-frequency-supported': [{'frequency-max': 1, 'frequency-min': 1}],
++    'esync-pulse': 25,
++    'frequency': 10000000,
++    'id': 13,
++    'module-name': 'ice',
++    'parent-device': [{'direction': 'input',
++                       'parent-id': 6,
++                       'state': 'connected'}],
++    'phase-adjust-max': 0,
++    'phase-adjust-min': 0,
++    'type': 'ext'},
++   {'board-label': 'MAC-PHY-CLK',
++    'capabilities': set(),
++    'clock-id': 282574471561216,
++    'frequency': 156250000,
++    'id': 14,
++    'module-name': 'ice',
++    'parent-device': [{'direction': 'output',
++                       'parent-id': 6,
++                       'state': 'connected'}],
++    'phase-adjust-max': 0,
++    'phase-adjust-min': 0,
++    'type': 'synce-eth-port'},
++   {'board-label': '1588-TIME_REF',
++    'capabilities': set(),
++    'clock-id': 282574471561216,
++    'frequency': 1,
++    'id': 15,
++    'module-name': 'ice',
++    'parent-device': [{'direction': 'output',
++                       'parent-id': 6,
++                       'state': 'connected'}],
++    'phase-adjust-max': 0,
++    'phase-adjust-min': 0,
++    'type': 'int-oscillator'}]
++
++.. code-block:: console
++  :caption: Dumping the DPLL devices
++
++  $ <ynl> --spec Documentation/netlink/specs/dpll.yaml --dump device-get
++  [{'clock-id': 282574471561216,
++    'id': 6,
++    'lock-status': 'locked',
++    'mode': 'manual',
++    'mode-supported': ['manual'],
++    'module-name': 'ice',
++    'type': 'pps'}]
++
+ GNSS module
+ -----------
+ Requires kernel compiled with CONFIG_GNSS=y or CONFIG_GNSS=m.
+diff --git a/drivers/net/ethernet/intel/ice/devlink/health.c b/drivers/net/ethernet/intel/ice/devlink/health.c
+index 3909e55b9638..9bf0431b7219 100644
+--- a/drivers/net/ethernet/intel/ice/devlink/health.c
++++ b/drivers/net/ethernet/intel/ice/devlink/health.c
+@@ -236,7 +236,19 @@ void ice_process_health_status_event(struct ice_pf *pf, struct ice_rq_event_info
+ 		status_code = le16_to_cpu(health_info->health_status_code);
+ 		health_code = ice_get_health_status(status_code);
+ 
+-		if (health_code) {
++		if (status_code == ICE_AQC_HEALTH_STATUS_INFO_LOSS_OF_LOCK &&
++		    pf->dplls.unmanaged) {
++			/* Firmware reports every unmanaged dpll lock state
++			 * transition with this code, re-locking included. It
++			 * is informational and not a failure, so it gets its
++			 * own path and deliberately does not reach
++			 * devlink_health_report(), which would bump
++			 * error_count and latch the shared firmware reporter
++			 * into DEVLINK_HEALTH_REPORTER_STATE_ERROR on every
++			 * normal state change.
++			 */
++			ice_dpll_lock_state_set_unmanaged(pf, health_info);
++		} else if (health_code) {
+ 			switch (le16_to_cpu(health_info->event_source)) {
+ 			case ICE_AQC_HEALTH_STATUS_GLOBAL:
+ 				pf->health_reporters.fw_status = *health_info;
+diff --git a/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h b/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
+index 42878abac9eb..270951ee583f 100644
+--- a/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
++++ b/drivers/net/ethernet/intel/ice/ice_adminq_cmd.h
+@@ -1500,6 +1500,7 @@ struct ice_aqc_get_link_topo {
+ #define ICE_AQC_GET_LINK_TOPO_NODE_NR_PCA9575		0x21
+ #define ICE_AQC_GET_LINK_TOPO_NODE_NR_ZL30632_80032	0x24
+ #define ICE_AQC_GET_LINK_TOPO_NODE_NR_SI5383_5384	0x25
++#define ICE_AQC_GET_LINK_TOPO_NODE_NR_ZL80640		0x27
+ #define ICE_AQC_GET_LINK_TOPO_NODE_NR_E822_PHY		0x30
+ #define ICE_AQC_GET_LINK_TOPO_NODE_NR_C827		0x31
+ #define ICE_AQC_GET_LINK_TOPO_NODE_NR_GEN_CLK_MUX	0x47
+@@ -2483,12 +2484,17 @@ enum ice_aqc_health_status {
+ 	ICE_AQC_HEALTH_STATUS_ERR_BMC_RESET			= 0x50B,
+ 	ICE_AQC_HEALTH_STATUS_ERR_LAST_MNG_FAIL			= 0x50C,
+ 	ICE_AQC_HEALTH_STATUS_ERR_RESOURCE_ALLOC_FAIL		= 0x50D,
++	ICE_AQC_HEALTH_STATUS_INFO_LOSS_OF_LOCK			= 0x601,
+ 	ICE_AQC_HEALTH_STATUS_ERR_FW_LOOP			= 0x1000,
+ 	ICE_AQC_HEALTH_STATUS_ERR_FW_PFR_FAIL			= 0x1001,
+ 	ICE_AQC_HEALTH_STATUS_ERR_LAST_FAIL_AQ			= 0x1002,
+ };
+ 
+-/* Get Health Status (indirect 0xFF22) */
++#define ICE_AQC_HEALTH_STATUS_CODE_NUM				64
++
++/* Get Supported Health Status Codes (indirect 0xFF21) and
++ * Get Health Status (indirect 0xFF22)
++ */
+ struct ice_aqc_get_health_status {
+ 	__le16 health_status_count;
+ 	u8 reserved[6];
+@@ -2514,6 +2520,13 @@ struct ice_aqc_health_status_elem {
+ 	__le32 internal_data2;
+ };
+ 
++/* Get Supported Health Status Codes response buffer entry (0xFF21),
++ * repeated per supported health status code.
++ */
++struct ice_aqc_health_status_supp_elem {
++	__le16 health_status_code;
++};
++
+ /* Admin Queue command opcodes */
+ enum ice_adminq_opc {
+ 	/* AQ commands */
+@@ -2677,6 +2690,7 @@ enum ice_adminq_opc {
+ 
+ 	/* System Diagnostic commands */
+ 	ice_aqc_opc_set_health_status_cfg		= 0xFF20,
++	ice_aqc_opc_get_supported_health_status_codes	= 0xFF21,
+ 	ice_aqc_opc_get_health_status			= 0xFF22,
+ 
+ 	/* FW Logging Commands */
+diff --git a/drivers/net/ethernet/intel/ice/ice_common.c b/drivers/net/ethernet/intel/ice/ice_common.c
+index daea08354c9d..3081938cbd13 100644
+--- a/drivers/net/ethernet/intel/ice/ice_common.c
++++ b/drivers/net/ethernet/intel/ice/ice_common.c
+@@ -3049,6 +3049,29 @@ bool ice_is_cgu_in_netlist(struct ice_hw *hw)
+ 	return false;
+ }
+ 
++/**
++ * ice_is_unmanaged_cgu_in_netlist - check for unmanaged CGU presence
++ * @hw: pointer to the hw struct
++ *
++ * Check if the unmanaged Clock Generation Unit (CGU) device is present in the netlist.
++ * Save the CGU part number in the hw structure for later use.
++ * Return:
++ * * true - unmanaged cgu is present
++ * * false - unmanaged cgu is not present
++ */
++bool ice_is_unmanaged_cgu_in_netlist(struct ice_hw *hw)
++{
++	if (!ice_find_netlist_node(hw, ICE_AQC_LINK_TOPO_NODE_TYPE_CLK_CTRL,
++				   ICE_AQC_LINK_TOPO_NODE_CTX_GLOBAL,
++				   ICE_AQC_GET_LINK_TOPO_NODE_NR_ZL80640,
++				   NULL)) {
++		hw->cgu_part_number = ICE_AQC_GET_LINK_TOPO_NODE_NR_ZL80640;
++		return true;
++	}
++
++	return false;
++}
++
+ /**
+  * ice_is_gps_in_netlist
+  * @hw: pointer to the hw struct
+@@ -6320,6 +6343,165 @@ bool ice_is_fw_health_report_supported(struct ice_hw *hw)
+ 				     ICE_FW_API_HEALTH_REPORT_PATCH);
+ }
+ 
++/**
++ * ice_aq_get_health_status_supported - get supported health status codes
++ * @hw: pointer to the HW struct
++ * @buff: pointer to buffer where health status elements will be stored
++ * @num: number of health status elements buffer can hold
++ * @count: on success, set to the number of elements firmware reported
++ *
++ * Return:
++ * * 0 - success,
++ * * negative - AQ error code.
++ */
++static int
++ice_aq_get_health_status_supported(struct ice_hw *hw,
++				   struct ice_aqc_health_status_supp_elem *buff,
++				   int num, u16 *count)
++{
++	u16 code = ice_aqc_opc_get_supported_health_status_codes;
++	const struct ice_aqc_get_health_status *cmd;
++	struct libie_aq_desc desc;
++	int ret;
++
++	ice_fill_dflt_direct_cmd_desc(&desc, code);
++
++	ret = ice_aq_send_cmd(hw, &desc, buff, num * sizeof(*buff), NULL);
++	if (!ret) {
++		cmd = libie_aq_raw(&desc);
++		*count = le16_to_cpu(cmd->health_status_count);
++	}
++
++	return ret;
++}
++
++/**
++ * ice_aq_get_health_status - get current health status array from the firmware
++ * @hw: pointer to the HW struct
++ * @buff: pointer to buffer where health status elements will be stored
++ * @num: number of health status elements buffer can hold
++ * @count: on success, set to the number of elements firmware reported
++ *
++ * Return:
++ * * 0 - success,
++ * * negative - AQ error code.
++ */
++static int
++ice_aq_get_health_status(struct ice_hw *hw,
++			 struct ice_aqc_health_status_elem *buff, int num,
++			 u16 *count)
++{
++	const struct ice_aqc_get_health_status *cmd;
++	struct libie_aq_desc desc;
++	int ret;
++
++	ice_fill_dflt_direct_cmd_desc(&desc,
++				      ice_aqc_opc_get_health_status);
++
++	ret = ice_aq_send_cmd(hw, &desc, buff, num * sizeof(*buff), NULL);
++	if (!ret) {
++		cmd = libie_aq_raw(&desc);
++		*count = le16_to_cpu(cmd->health_status_count);
++	}
++
++	return ret;
++}
++
++/**
++ * ice_is_health_status_code_supported - check if health status code is supported
++ * @hw: pointer to the hardware structure
++ * @code: health status code to check
++ * @supported: pointer to boolean result
++ *
++ * Return: 0 on success, negative error code otherwise
++ */
++int ice_is_health_status_code_supported(struct ice_hw *hw, u16 code,
++					bool *supported)
++{
++	const int buff_size = ICE_AQC_HEALTH_STATUS_CODE_NUM;
++	struct ice_aqc_health_status_supp_elem *buff;
++	u16 count;
++	int ret;
++
++	*supported = false;
++	buff = kzalloc_objs(*buff, buff_size);
++	if (!buff)
++		return -ENOMEM;
++	ret = ice_aq_get_health_status_supported(hw, buff, buff_size, &count);
++	if (ret)
++		goto free_buff;
++	/* Not expected to happen with current firmware, which cannot report
++	 * more codes than the driver buffer holds. Warn instead of silently
++	 * scanning a partial list, because a @code living past the cut would
++	 * be reported as unsupported and disable a feature for no visible
++	 * reason. If this ever fires, the buffer handling needs revisiting.
++	 */
++	if (count > buff_size)
++		dev_warn(ice_hw_to_dev(hw),
++			 "firmware reports %u supported health status codes, only %u can be read, code support detection may be incomplete\n",
++			 count, buff_size);
++	count = min_t(u16, count, buff_size);
++	for (int i = 0; i < count; i++)
++		if (le16_to_cpu(buff[i].health_status_code) == code) {
++			*supported = true;
++			break;
++		}
++
++free_buff:
++	kfree(buff);
++	return ret;
++}
++
++/**
++ * ice_get_last_health_status_code - get last health status for given code
++ * @hw: pointer to the hardware structure
++ * @out: pointer to the health status struct to be filled
++ * @code: health status code to check
++ *
++ * Return: 0 on success, negative error code otherwise
++ */
++int ice_get_last_health_status_code(struct ice_hw *hw,
++				    struct ice_aqc_health_status_elem *out,
++				    u16 code)
++{
++	const int buff_size = ICE_AQC_HEALTH_STATUS_CODE_NUM;
++	struct ice_aqc_health_status_elem *buff;
++	int ret, last_status = -1;
++	u16 count;
++
++	buff = kzalloc_objs(*buff, buff_size);
++	if (!buff)
++		return -ENOMEM;
++	ret = ice_aq_get_health_status(hw, buff, buff_size, &count);
++	if (ret)
++		goto free_buff;
++	/* Not expected to happen with current firmware, which cannot report
++	 * more records than the driver buffer holds. Warn instead of silently
++	 * scanning a partial list: the last match within a truncated window
++	 * is not necessarily the most recent record, and callers that use
++	 * this as a one-time state seed would then latch a wrong value with
++	 * nothing to correct it. If this ever fires, the buffer handling
++	 * needs revisiting.
++	 */
++	if (count > buff_size)
++		dev_warn(ice_hw_to_dev(hw),
++			 "firmware reports %u health status records, only %u can be read, the newest record for a code may be missed\n",
++			 count, buff_size);
++	count = min_t(u16, count, buff_size);
++	for (int i = 0; i < count; i++)
++		if (le16_to_cpu(buff[i].health_status_code) == code)
++			last_status = i;
++
++	if (last_status >= 0)
++		memcpy(out, &buff[last_status], sizeof(*out));
++	else
++		memset(out, 0, sizeof(*out));
++
++free_buff:
++	kfree(buff);
++	return ret;
++}
++
+ /**
+  * ice_aq_set_health_status_cfg - Configure FW health events
+  * @hw: pointer to the HW struct
+diff --git a/drivers/net/ethernet/intel/ice/ice_common.h b/drivers/net/ethernet/intel/ice/ice_common.h
+index 60fc380d5fe9..bb36bdd34270 100644
+--- a/drivers/net/ethernet/intel/ice/ice_common.h
++++ b/drivers/net/ethernet/intel/ice/ice_common.h
+@@ -163,6 +163,7 @@ ice_aq_get_phy_caps(struct ice_port_info *pi, bool qual_mods, u8 report_mode,
+ bool ice_is_phy_rclk_in_netlist(struct ice_hw *hw);
+ bool ice_is_clock_mux_in_netlist(struct ice_hw *hw);
+ bool ice_is_cgu_in_netlist(struct ice_hw *hw);
++bool ice_is_unmanaged_cgu_in_netlist(struct ice_hw *hw);
+ bool ice_is_gps_in_netlist(struct ice_hw *hw);
+ int
+ ice_aq_get_netlist_node(struct ice_hw *hw, struct ice_aqc_get_link_topo *cmd,
+@@ -189,6 +190,11 @@ ice_get_link_default_override(struct ice_link_default_override_tlv *ldo,
+ 			      struct ice_port_info *pi);
+ bool ice_is_phy_caps_an_enabled(struct ice_aqc_get_phy_caps_data *caps);
+ bool ice_is_fw_health_report_supported(struct ice_hw *hw);
++int ice_is_health_status_code_supported(struct ice_hw *hw, u16 code,
++					bool *supported);
++int ice_get_last_health_status_code(struct ice_hw *hw,
++				    struct ice_aqc_health_status_elem *out,
++				    u16 code);
+ int ice_aq_set_health_status_cfg(struct ice_hw *hw, u8 event_source);
+ int ice_aq_get_phy_equalization(struct ice_hw *hw, u16 data_in, u16 op_code,
+ 				u8 serdes_num, int *output);
+diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
+index 935b3a22b6e1..7298f4101681 100644
+--- a/drivers/net/ethernet/intel/ice/ice_dpll.c
++++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
+@@ -19,6 +19,7 @@
+ #define ICE_DPLL_SW_PIN_INPUT_BASE_SFP		4
+ #define ICE_DPLL_SW_PIN_INPUT_BASE_QSFP		6
+ #define ICE_DPLL_SW_PIN_OUTPUT_BASE		0
++#define ICE_DPLL_HEALTH_STATUS_LOCKED		1
+ 
+ #define E825_RCLK_PARENT_0_PIN_IDX		0
+ #define E825_RCLK_PARENT_1_PIN_IDX		1
+@@ -115,6 +116,10 @@ static const struct dpll_pin_frequency ice_esync_range[] = {
+  *+----------------+-------------+------------+------------+
+  */
+ 
++static const struct dpll_pin_frequency ice_esync_range_unmanaged[] = {
++	DPLL_PIN_FREQUENCY_1PPS,
++};
++
+ /**
+  * ice_dpll_is_sw_pin - check if given pin shall be controlled by SW
+  * @pf: private board structure
+@@ -1223,9 +1228,11 @@ ice_dpll_pin_state_get(const struct dpll_pin *pin, void *pin_priv,
+ 		return -EBUSY;
+ 
+ 	mutex_lock(&pf->dplls.lock);
+-	ret = ice_dpll_pin_state_update(pf, p, pin_type, extack);
+-	if (ret)
+-		goto unlock;
++	if (!pf->dplls.unmanaged) {
++		ret = ice_dpll_pin_state_update(pf, p, pin_type, extack);
++		if (ret)
++			goto unlock;
++	}
+ 	if (pin_type == ICE_DPLL_PIN_TYPE_INPUT ||
+ 	    pin_type == ICE_DPLL_PIN_TYPE_OUTPUT)
+ 		*state = p->state[d->dpll_idx];
+@@ -2640,9 +2647,14 @@ ice_dpll_input_esync_get(const struct dpll_pin *pin, void *pin_priv,
+ 		mutex_unlock(&pf->dplls.lock);
+ 		return -EOPNOTSUPP;
+ 	}
+-	esync->range = ice_esync_range;
+-	esync->range_num = ARRAY_SIZE(ice_esync_range);
+-	if (p->flags[0] & ICE_AQC_GET_CGU_IN_CFG_FLG2_ESYNC_EN) {
++	if (pf->dplls.unmanaged) {
++		esync->range = ice_esync_range_unmanaged;
++		esync->range_num = ARRAY_SIZE(ice_esync_range_unmanaged);
++	} else {
++		esync->range = ice_esync_range;
++		esync->range_num = ARRAY_SIZE(ice_esync_range);
++	}
++	if (p->flags[0] & ICE_DPLL_IN_ESYNC_ENABLED) {
+ 		esync->freq = DPLL_PIN_FREQUENCY_1_HZ;
+ 		esync->pulse = ICE_DPLL_PIN_ESYNC_PULSE_HIGH_PERCENT;
+ 	} else {
+@@ -3433,6 +3445,19 @@ static const struct dpll_pin_ops ice_dpll_output_ops = {
+ 	.esync_get = ice_dpll_output_esync_get,
+ };
+ 
++static const struct dpll_pin_ops ice_dpll_input_unmanaged_ops = {
++	.frequency_get = ice_dpll_input_frequency_get,
++	.direction_get = ice_dpll_input_direction,
++	.state_on_dpll_get = ice_dpll_input_state_get,
++	.esync_get = ice_dpll_input_esync_get,
++};
++
++static const struct dpll_pin_ops ice_dpll_output_unmanaged_ops = {
++	.frequency_get = ice_dpll_output_frequency_get,
++	.direction_get = ice_dpll_output_direction,
++	.state_on_dpll_get = ice_dpll_output_state_get,
++};
++
+ static const struct dpll_device_ops ice_dpll_ops = {
+ 	.lock_status_get = ice_dpll_lock_status_get,
+ 	.mode_get = ice_dpll_mode_get,
+@@ -4095,8 +4120,10 @@ ice_dpll_deinit_direct_pins(struct ice_pf *pf, bool cgu,
+ 			    struct dpll_device *second)
+ {
+ 	if (cgu) {
+-		ice_dpll_unregister_pins(first, pins, ops, count);
+-		ice_dpll_unregister_pins(second, pins, ops, count);
++		if (first)
++			ice_dpll_unregister_pins(first, pins, ops, count);
++		if (second)
++			ice_dpll_unregister_pins(second, pins, ops, count);
+ 	}
+ 	ice_dpll_release_pins(pins, count);
+ }
+@@ -4128,12 +4155,15 @@ ice_dpll_init_direct_pins(struct ice_pf *pf, bool cgu,
+ 	int ret;
+ 
+ 	ret = ice_dpll_get_pins(pf, pins, start_idx, count, pf->dplls.clock_id);
+-	if (ret)
++	if (!cgu || ret)
+ 		return ret;
+-	if (cgu) {
++
++	if (first) {
+ 		ret = ice_dpll_register_pins(first, pins, ops, count);
+ 		if (ret)
+ 			goto release_pins;
++	}
++	if (second) {
+ 		ret = ice_dpll_register_pins(second, pins, ops, count);
+ 		if (ret)
+ 			goto unregister_first;
+@@ -4142,7 +4172,8 @@ ice_dpll_init_direct_pins(struct ice_pf *pf, bool cgu,
+ 	return 0;
+ 
+ unregister_first:
+-	ice_dpll_unregister_pins(first, pins, ops, count);
++	if (first)
++		ice_dpll_unregister_pins(first, pins, ops, count);
+ release_pins:
+ 	ice_dpll_release_pins(pins, count);
+ 	return ret;
+@@ -4523,6 +4554,18 @@ static void ice_dpll_deinit_pins(struct ice_pf *pf, bool cgu)
+ 	struct ice_dpll *de = &d->eec;
+ 	struct ice_dpll *dp = &d->pps;
+ 
++	if (d->unmanaged) {
++		ice_dpll_unregister_pins(dp->dpll, inputs,
++					 &ice_dpll_input_unmanaged_ops,
++					 num_inputs);
++		ice_dpll_unregister_pins(dp->dpll, outputs,
++					 &ice_dpll_output_unmanaged_ops,
++					 num_outputs);
++		ice_dpll_release_pins(inputs, num_inputs);
++		ice_dpll_release_pins(outputs, num_outputs);
++		return;
++	}
++
+ 	ice_dpll_deinit_rclk_pin(pf);
+ 	if (pf->hw.mac_type == ICE_MAC_GENERIC_3K_E825) {
+ 		if (ice_pf_src_tmr_owned(pf) &&
+@@ -4843,23 +4886,29 @@ static int ice_dpll_init_pins(struct ice_pf *pf, bool cgu)
+ 	const struct dpll_pin_ops *input_ops;
+ 	int ret, count;
+ 
+-	input_ops = &ice_dpll_input_ops;
+-	output_ops = &ice_dpll_output_ops;
++	if (!pf->dplls.unmanaged) {
++		input_ops = &ice_dpll_input_ops;
++		output_ops = &ice_dpll_output_ops;
++	} else {
++		input_ops = &ice_dpll_input_unmanaged_ops;
++		output_ops = &ice_dpll_output_unmanaged_ops;
++	}
+ 
+ 	ret = ice_dpll_init_direct_pins(pf, cgu, pf->dplls.inputs, 0,
+ 					pf->dplls.num_inputs, input_ops,
+-					pf->dplls.eec.dpll,
+-					pf->dplls.pps.dpll);
++					pf->dplls.eec.dpll, pf->dplls.pps.dpll);
+ 	if (ret)
+ 		return ret;
+ 	count = pf->dplls.num_inputs;
+-	if (cgu) {
++	if (cgu || pf->dplls.unmanaged) {
+ 		ret = ice_dpll_init_direct_pins(pf, cgu, pf->dplls.outputs,
+ 						count, pf->dplls.num_outputs,
+ 						output_ops, pf->dplls.eec.dpll,
+ 						pf->dplls.pps.dpll);
+ 		if (ret)
+ 			goto deinit_inputs;
++		if (pf->dplls.unmanaged)
++			return 0;
+ 		count += pf->dplls.num_outputs;
+ 		if (!pf->dplls.generic) {
+ 			ret = ice_dpll_init_direct_pins(pf, cgu, pf->dplls.sma,
+@@ -4935,6 +4984,7 @@ ice_dpll_deinit_dpll(struct ice_pf *pf, struct ice_dpll *d, bool cgu)
+ 	if (cgu || pf->hw.mac_type == ICE_MAC_GENERIC_3K_E825)
+ 		dpll_device_unregister(d->dpll, d->ops, d);
+ 	dpll_device_put(d->dpll, &d->tracker);
++	d->dpll = NULL;
+ }
+ 
+ /**
+@@ -4967,12 +5017,14 @@ ice_dpll_init_dpll(struct ice_pf *pf, struct ice_dpll *d, bool cgu,
+ 		return ret;
+ 	}
+ 	d->pf = pf;
+-	if (cgu || pf->hw.mac_type == ICE_MAC_GENERIC_3K_E825) {
++	if (cgu || pf->dplls.unmanaged ||
++	    pf->hw.mac_type == ICE_MAC_GENERIC_3K_E825) {
+ 		const struct dpll_device_ops *ops = &ice_dpll_ops;
+ 
+-		if (type == DPLL_TYPE_PPS && ice_dpll_is_pps_phase_monitor(pf))
++		if (type == DPLL_TYPE_PPS && !pf->dplls.unmanaged &&
++		    ice_dpll_is_pps_phase_monitor(pf))
+ 			ops =  &ice_dpll_pom_ops;
+-		if (cgu)
++		if (cgu && !pf->dplls.unmanaged)
+ 			ice_dpll_update_state(pf, d, true);
+ 		ret = dpll_device_register(d->dpll, type, ops, d);
+ 		if (ret) {
+@@ -5001,6 +5053,33 @@ static void ice_dpll_deinit_worker(struct ice_pf *pf)
+ 	d->kworker = NULL;
+ }
+ 
++/**
++ * ice_dpll_pin_freq_info - find pin frequency from supported ones
++ * @hw: pointer to the hardware structure
++ * @pin_idx: pin index
++ * @input: if input pin
++ *
++ * This function searches through the array of supported frequencies for a
++ * DPLL pin and returns single frequency pin is capable, if pin support only
++ * one frequency. Shall be used only for dpll with driver hardcoded frequency.
++ *
++ * Return:
++ * * 0 - failure, pin uses multiple frequencies,
++ * * frequency - success.
++ */
++static u64 ice_dpll_pin_freq_info(struct ice_hw *hw, u8 pin_idx, bool input)
++{
++	struct dpll_pin_frequency *freqs;
++	u8 freq_num;
++
++	/* Get supported frequencies for this pin */
++	freqs = ice_cgu_get_pin_freq_supp(hw, pin_idx, input, &freq_num);
++	if (!freqs || freq_num != 1 || freqs[0].min != freqs[0].max)
++		return 0;
++
++	return freqs[0].min;
++}
++
+ /**
+  * ice_dpll_init_worker - Initialize DPLLs periodic worker
+  * @pf: board private structure
+@@ -5197,6 +5276,8 @@ ice_dpll_init_info_direct_pins(struct ice_pf *pf,
+ 	default:
+ 		return -EINVAL;
+ 	}
++	if (!num_pins)
++		return -EINVAL;
+ 	if (num_pins != ice_cgu_get_num_pins(hw, input)) {
+ 		pf->dplls.generic = true;
+ 		return ice_dpll_init_info_pins_generic(pf, input);
+@@ -5208,6 +5289,36 @@ ice_dpll_init_info_direct_pins(struct ice_pf *pf,
+ 		pins[i].prop.board_label = ice_cgu_get_pin_name(hw, i, input);
+ 		pins[i].prop.type = ice_cgu_get_pin_type(hw, i, input);
+ 		if (input) {
++			if (pf->dplls.unmanaged) {
++				pins[i].freq = ice_dpll_pin_freq_info(hw, i,
++								      input);
++				pins[i].state[0] = DPLL_PIN_STATE_CONNECTED;
++				/* Embedded sync is a fixed property of the
++				 * input on unmanaged E830 designs: the pin is
++				 * always esync capable and always has esync
++				 * enabled, so the values are hardcoded on
++				 * purpose. There is no AQ interface to query
++				 * or change them in unmanaged mode, and
++				 * nothing about this is runtime configurable,
++				 * so reporting the constant board property is
++				 * the accurate answer here.
++				 */
++				pins[i].status =
++					ICE_AQC_GET_CGU_IN_CFG_STATUS_ESYNC_CAP;
++				pins[i].flags[0] = ICE_DPLL_IN_ESYNC_ENABLED;
++				/* skip priority, capabilities, phase range,
++				 * pin state AQ query and freq_supported -
++				 * not available for unmanaged DPLL
++				 *
++				 * pins[i].pf is intentionally left NULL: the
++				 * unmanaged pin ops
++				 * (ice_dpll_input_unmanaged_ops) take the pf
++				 * from the dpll private data instead, and no
++				 * callback registered for these pins reads
++				 * the pin private pf.
++				 */
++				continue;
++			}
+ 			ret = ice_aq_get_cgu_ref_prio(hw, de->dpll_idx, i,
+ 						      &de->input_prio[i]);
+ 			if (ret)
+@@ -5221,6 +5332,23 @@ ice_dpll_init_info_direct_pins(struct ice_pf *pf,
+ 			if (ice_dpll_is_sw_pin(pf, i, true))
+ 				pins[i].hidden = true;
+ 		} else {
++			if (pf->dplls.unmanaged) {
++				pins[i].freq = ice_dpll_pin_freq_info(hw, i,
++								      input);
++				pins[i].state[0] = DPLL_PIN_STATE_CONNECTED;
++				/* skip output state caps, phase range,
++				 * pin state AQ query and freq_supported -
++				 * not available for unmanaged DPLL
++				 *
++				 * pins[i].pf is intentionally left NULL: the
++				 * unmanaged pin ops
++				 * (ice_dpll_output_unmanaged_ops) take the pf
++				 * from the dpll private data instead, and no
++				 * callback registered for these pins reads
++				 * the pin private pf.
++				 */
++				continue;
++			}
+ 			ret = ice_cgu_get_output_pin_state_caps(hw, i, &caps);
+ 			if (ret)
+ 				return ret;
+@@ -5238,10 +5366,13 @@ ice_dpll_init_info_direct_pins(struct ice_pf *pf,
+ 		pins[i].prop.freq_supported_num = freq_supp_num;
+ 		pins[i].pf = pf;
+ 	}
+-	if (input)
++	if (input && !pf->dplls.unmanaged) {
+ 		ret = ice_dpll_init_ref_sync_inputs(pf);
++		if (ret)
++			return ret;
++	}
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ /**
+@@ -5470,8 +5601,10 @@ static void ice_dpll_deinit_info(struct ice_pf *pf)
+ {
+ 	kfree(pf->dplls.inputs);
+ 	pf->dplls.inputs = NULL;
++	pf->dplls.num_inputs = 0;
+ 	kfree(pf->dplls.outputs);
+ 	pf->dplls.outputs = NULL;
++	pf->dplls.num_outputs = 0;
+ 	kfree(pf->dplls.eec.input_prio);
+ 	pf->dplls.eec.input_prio = NULL;
+ 	kfree(pf->dplls.pps.input_prio);
+@@ -5536,6 +5669,110 @@ static int ice_dpll_init_info_e825c(struct ice_pf *pf)
+ 	return ret;
+ }
+ 
++/**
++ * ice_dpll_health_lock_status - lock status reported by a health status record
++ * @buff: health status record, zeroed when firmware reported none
++ *
++ * Return: DPLL_LOCK_STATUS_LOCKED unless a loss-of-lock record says otherwise.
++ */
++static enum dpll_lock_status
++ice_dpll_health_lock_status(const struct ice_aqc_health_status_elem *buff)
++{
++	if (buff->health_status_code == 0 ||
++	    le32_to_cpu(buff->internal_data1) == ICE_DPLL_HEALTH_STATUS_LOCKED)
++		return DPLL_LOCK_STATUS_LOCKED;
++
++	return DPLL_LOCK_STATUS_UNLOCKED;
++}
++
++/**
++ * ice_dpll_lock_state_init_unmanaged - initialize lock state for unmanaged dpll
++ * @pf: board private structure
++ *
++ * Initialize the lock state for unmanaged DPLL by checking health status.
++ * For unmanaged DPLL, we rely on hardware autonomous operation.
++ * Seed the lock state from the last loss-of-lock record; afterwards it
++ * changes only when firmware sends a new health status event.
++ *
++ * Return:
++ * * 0 - success
++ * * negative - init failure reason
++ */
++static int ice_dpll_lock_state_init_unmanaged(struct ice_pf *pf)
++{
++	u16 code = ICE_AQC_HEALTH_STATUS_INFO_LOSS_OF_LOCK;
++	struct ice_aqc_health_status_elem buff;
++	struct ice_dpll *d = &pf->dplls.pps;
++	int ret;
++
++	mutex_lock(&pf->dplls.lock);
++	ret = ice_get_last_health_status_code(&pf->hw, &buff, code);
++	if (!ret) {
++		d->dpll_state = ice_dpll_health_lock_status(&buff);
++		d->prev_dpll_state = d->dpll_state;
++	}
++	mutex_unlock(&pf->dplls.lock);
++
++	return ret;
++}
++
++/**
++ * ice_dpll_init_info_unmanaged - init dpll information for unmanaged dpll
++ * @pf: board private structure
++ *
++ * Acquire (from HW) and set basic dpll information (on pf->dplls struct).
++ * For unmanaged dpll mode.
++ *
++ * Return:
++ * * 0 - success
++ * * negative - init failure reason
++ */
++static int ice_dpll_init_info_unmanaged(struct ice_pf *pf)
++{
++	struct ice_dplls *d = &pf->dplls;
++	u8 num_inputs, num_outputs;
++	int ret;
++
++	d->clock_id = ice_generate_clock_id(pf);
++	num_inputs = ice_cgu_get_num_pins(&pf->hw, true);
++	num_outputs = ice_cgu_get_num_pins(&pf->hw, false);
++	ret = ice_dpll_lock_state_init_unmanaged(pf);
++	if (ret)
++		return ret;
++	/* Publish each pin count only once its array exists, so that a
++	 * non-zero count never pairs with a NULL array.
++	 */
++	d->inputs = kzalloc_objs(*d->inputs, num_inputs);
++	if (!d->inputs)
++		return -ENOMEM;
++	d->num_inputs = num_inputs;
++
++	ret = ice_dpll_init_pins_info(pf, ICE_DPLL_PIN_TYPE_INPUT);
++	if (ret)
++		goto deinit_info;
++
++	d->outputs = kzalloc_objs(*d->outputs, num_outputs);
++	if (!d->outputs) {
++		ret = -ENOMEM;
++		goto deinit_info;
++	}
++	d->num_outputs = num_outputs;
++
++	ret = ice_dpll_init_pins_info(pf, ICE_DPLL_PIN_TYPE_OUTPUT);
++	if (ret)
++		goto deinit_info;
++
++	d->pps.mode = DPLL_MODE_MANUAL;
++	dev_dbg(ice_pf_to_dev(pf), "%s - success, inputs:%u, outputs:%u\n",
++		__func__, d->num_inputs, d->num_outputs);
++	return 0;
++deinit_info:
++	dev_err(ice_pf_to_dev(pf), "%s - fail: d->inputs:%p, d->outputs:%p\n",
++		__func__, d->inputs, d->outputs);
++	ice_dpll_deinit_info(pf);
++	return ret;
++}
++
+ /**
+  * ice_dpll_init_info - prepare pf's dpll information structure
+  * @pf: board private structure
+@@ -5646,6 +5883,43 @@ static int ice_dpll_init_info(struct ice_pf *pf, bool cgu)
+ 	return ret;
+ }
+ 
++/**
++ * ice_dpll_lock_state_set_unmanaged - determine lock state from health status
++ * @pf: board private structure
++ * @buff: health status buffer
++ *
++ * Set unmanaged dpll lock state based on health status code and internal data.
++ * Firmware reports each transition only once, so the state is recorded even
++ * when the dpll device is not registered yet; the notification is then armed
++ * and ice_dpll_init_unmanaged() emits it.
++ * Context: Acquires and releases pf->dplls.lock (must release before notify
++ * if called). Holds pf->dplls.health_notify_rwsem for read across the whole
++ * function, including the out-of-lock notify call, so ice_dpll_deinit() can
++ * drain any in-flight caller before freeing the dpll device.
++ */
++void ice_dpll_lock_state_set_unmanaged(struct ice_pf *pf,
++				       const struct ice_aqc_health_status_elem *buff)
++{
++	struct ice_dpll *d = &pf->dplls.pps;
++	bool notify = false;
++
++	if (!ice_pf_src_tmr_owned(pf))
++		return;
++
++	down_read(&pf->dplls.health_notify_rwsem);
++	mutex_lock(&pf->dplls.lock);
++	d->dpll_state = ice_dpll_health_lock_status(buff);
++	if (test_bit(ICE_FLAG_DPLL, pf->flags) &&
++	    d->prev_dpll_state != d->dpll_state) {
++		d->prev_dpll_state = d->dpll_state;
++		notify = true;
++	}
++	mutex_unlock(&pf->dplls.lock);
++	if (notify)
++		dpll_device_change_ntf(d->dpll);
++	up_read(&pf->dplls.health_notify_rwsem);
++}
++
+ /**
+  * ice_dpll_deinit - Disable the driver/HW support for dpll subsystem
+  * the dpll device.
+@@ -5656,7 +5930,7 @@ static int ice_dpll_init_info(struct ice_pf *pf, bool cgu)
+  * handling them.
+  *
+  * Context: Call only if ICE_FLAG_DPLL was set. pf->dplls.lock lifetime is
+- * managed by ice_init_features()/ice_deinit_features().
++ * managed by ice_init_dev()/ice_deinit_dev().
+  */
+ void ice_dpll_deinit(struct ice_pf *pf)
+ {
+@@ -5680,15 +5954,25 @@ void ice_dpll_deinit(struct ice_pf *pf)
+ 		up_write(&pf->dplls.txclk_notify_rwsem);
+ 	}
+ 
++	/* Wait for in-flight ice_dpll_lock_state_set_unmanaged() readers,
++	 * e.g. a devlink health event handler racing with teardown, before
++	 * the pps dpll device and pins are freed below.
++	 */
++	if (pf->dplls.unmanaged) {
++		down_write(&pf->dplls.health_notify_rwsem);
++		up_write(&pf->dplls.health_notify_rwsem);
++	}
++
+ 	if (pf->dplls.kworker)
+ 		ice_dpll_deinit_worker(pf);
+ 
+ 	if (pf->hw.mac_type == ICE_MAC_GENERIC_3K_E825)
+ 		cancel_work_sync(&pf->dplls.txclk_work);
+ 
+-	ice_dpll_deinit_pins(pf, cgu);
++	ice_dpll_deinit_pins(pf, cgu || pf->dplls.unmanaged);
+ 	if (!IS_ERR_OR_NULL(pf->dplls.pps.dpll))
+-		ice_dpll_deinit_dpll(pf, &pf->dplls.pps, cgu);
++		ice_dpll_deinit_dpll(pf, &pf->dplls.pps,
++				     cgu || pf->dplls.unmanaged);
+ 	if (!IS_ERR_OR_NULL(pf->dplls.eec.dpll))
+ 		ice_dpll_deinit_dpll(pf, &pf->dplls.eec, cgu);
+ 	if (!IS_ERR_OR_NULL(pf->dplls.txc.dpll))
+@@ -5699,6 +5983,53 @@ void ice_dpll_deinit(struct ice_pf *pf)
+ 	ice_dpll_deinit_info(pf);
+ }
+ 
++/**
++ * ice_dpll_init_unmanaged - initialize support for unmanaged dpll subsystem
++ * @pf: board private structure
++ *
++ * Set up the device dplls for unmanaged mode, register them and pins connected
++ * within Linux dpll subsystem. Allow userspace to obtain state of DPLL.
++ *
++ * Context: pf->dplls.lock is owned by ice_init_dev()/ice_deinit_dev().
++ */
++static void ice_dpll_init_unmanaged(struct ice_pf *pf)
++{
++	struct ice_dpll *d = &pf->dplls.pps;
++	bool notify = false;
++	int err;
++
++	if (!ice_pf_src_tmr_owned(pf))
++		return;
++	err = ice_dpll_init_info_unmanaged(pf);
++	if (err)
++		goto err_exit;
++	err = ice_dpll_init_dpll(pf, &pf->dplls.pps, true, DPLL_TYPE_PPS);
++	if (err)
++		goto deinit_info;
++	err = ice_dpll_init_pins(pf, true);
++	if (err)
++		goto deinit_pps;
++	set_bit(ICE_FLAG_DPLL, pf->flags);
++
++	mutex_lock(&pf->dplls.lock);
++	if (d->prev_dpll_state != d->dpll_state) {
++		d->prev_dpll_state = d->dpll_state;
++		notify = true;
++	}
++	mutex_unlock(&pf->dplls.lock);
++	if (notify)
++		dpll_device_change_ntf(d->dpll);
++
++	return;
++
++deinit_pps:
++	ice_dpll_deinit_dpll(pf, &pf->dplls.pps, true);
++deinit_info:
++	ice_dpll_deinit_info(pf);
++err_exit:
++	dev_warn(ice_pf_to_dev(pf), "DPLLs init failure err:%d\n", err);
++}
++
+ /**
+  * ice_dpll_init_e825 - initialize support for dpll subsystem
+  * @pf: board private structure
+@@ -5826,8 +6157,52 @@ static void ice_dpll_init_e810(struct ice_pf *pf)
+ 	dev_warn(ice_pf_to_dev(pf), "DPLLs init failure err:%d\n", err);
+ }
+ 
++/**
++ * ice_dpll_is_unmanaged - check if device provides an unmanaged dpll
++ * @pf: board private structure
++ *
++ * Check the cheap, purely local conditions first and only ask firmware when
++ * they all hold, instead of doing an unconditional round trip on hardware
++ * that can never support this mode. ice_cgu_get_num_pins() also doubles as an
++ * E835 exclusion: E835 device IDs share ICE_MAC_E830 with true E830 parts but
++ * have no entry in ice_cgu_get_pin_desc()'s switch, so it returns 0 pins for
++ * them.
++ *
++ * Return: true if the device provides an unmanaged dpll, false otherwise.
++ */
++bool ice_dpll_is_unmanaged(struct ice_pf *pf)
++{
++	u16 code = ICE_AQC_HEALTH_STATUS_INFO_LOSS_OF_LOCK;
++	bool unmanaged;
++
++	if (pf->hw.mac_type != ICE_MAC_E830 ||
++	    !ice_cgu_get_num_pins(&pf->hw, true) ||
++	    !ice_is_unmanaged_cgu_in_netlist(&pf->hw))
++		return false;
++	if (ice_is_health_status_code_supported(&pf->hw, code, &unmanaged))
++		return false;
++
++	return unmanaged;
++}
++
++/**
++ * ice_dpll_init - initialize support for dpll subsystem
++ * @pf: board private structure
++ *
++ * Set up the device dplls, register them and pins connected within Linux dpll
++ * subsystem. Allow userspace to obtain state of DPLL and handling of DPLL
++ * configuration requests.
++ *
++ * Context: pf->dplls.lock mutex is initialized/destroyed by
++ * ice_init_dev()/ice_deinit_dev(), not by this function.
++ */
+ void ice_dpll_init(struct ice_pf *pf)
+ {
++	if (pf->dplls.unmanaged) {
++		ice_dpll_init_unmanaged(pf);
++		return;
++	}
++
+ 	switch (pf->hw.mac_type) {
+ 	case ICE_MAC_GENERIC_3K_E825:
+ 		ice_dpll_init_e825(pf);
+diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.h b/drivers/net/ethernet/intel/ice/ice_dpll.h
+index b4584959a6ac..ce438756f0b2 100644
+--- a/drivers/net/ethernet/intel/ice/ice_dpll.h
++++ b/drivers/net/ethernet/intel/ice/ice_dpll.h
+@@ -27,6 +27,7 @@
+ #define ICE_CGU_R11_SYNCE_S_BYP_CLK	GENMASK(6, 1)
+ 
+ #define ICE_CGU_BYPASS_MUX_OFFSET_E825C	3
++#define ICE_DPLL_IN_ESYNC_ENABLED	ICE_AQC_GET_CGU_IN_CFG_FLG2_ESYNC_EN
+ 
+ /**
+  * enum ice_dpll_pin_sw - enumerate ice software pin indices:
+@@ -151,9 +152,14 @@ struct ice_dpll {
+  * @output_phase_adj_max: max phase adjust value for an output pins
+  * @periodic_counter: counter of periodic work executions
+  * @generic: true when generic DPLL ops are used
++ * @unmanaged: true when dpll lock state is derived only from firmware
++ *             health-status events, with no ref-priority/state AQ
++ *             configuration support (E830 unmanaged CGU mode)
+  * @txclk_work: deferred TX reference clock switch worker
+  * @txclk_switch_requested: a TX ref clock switch is queued in @txclk_work
+  * @txclk_notify_rwsem: drains in-flight TXCLK notifications on teardown
++ * @health_notify_rwsem: drains in-flight unmanaged dpll health-status
++ *                       notifications on teardown
+  *
+  * Locking:
+  *   Acquisition order (top to bottom):
+@@ -164,6 +170,9 @@ struct ice_dpll {
+  *           -> ctrl_pf->dplls.lock
+  *           -> adapter->cgu_synce_lock
+  *
++ *     health_notify_rwsem (read)
++ *       -> pf->dplls.lock
++ *
+  *   PTP hardware semaphore path:
+  *
+  *     adapter->ps_lock
+@@ -185,6 +194,12 @@ struct ice_dpll {
+  *     dpll_*_change_ntf() calls. ice_dpll_deinit() takes the write side
+  *     standalone (not nested under any other lock) to drain in-flight
+  *     readers before pins and the TXC DPLL device are freed.
++ *   - @health_notify_rwsem is held for read across
++ *     ice_dpll_lock_state_set_unmanaged(), including the out-of-lock
++ *     dpll_device_change_ntf() call. ice_dpll_deinit() clears
++ *     ICE_FLAG_DPLL first, then takes the write side standalone (not
++ *     nested under any other lock) to drain in-flight readers before
++ *     pins and the pps DPLL device are freed.
+  *   - adapter->cgu_synce_lock serializes changes of the CGU registers R10 and
+  *     R11. All E825C PFs reach one CGU, so @lock, which is per PF, does not
+  *     cover them.
+@@ -216,17 +231,26 @@ struct ice_dplls {
+ 	s32 output_phase_adj_max;
+ 	u32 periodic_counter;
+ 	bool generic;
++	bool unmanaged;
+ 	struct work_struct txclk_work;
+ 	bool txclk_switch_requested;
+ 	struct rw_semaphore txclk_notify_rwsem;
++	struct rw_semaphore health_notify_rwsem;
+ };
+ 
+ #if IS_ENABLED(CONFIG_PTP_1588_CLOCK)
++bool ice_dpll_is_unmanaged(struct ice_pf *pf);
+ void ice_dpll_init(struct ice_pf *pf);
+ void ice_dpll_deinit(struct ice_pf *pf);
++void ice_dpll_lock_state_set_unmanaged(struct ice_pf *pf,
++				       const struct ice_aqc_health_status_elem *buff);
+ #else
++static inline bool ice_dpll_is_unmanaged(struct ice_pf *pf) { return false; }
+ static inline void ice_dpll_init(struct ice_pf *pf) { }
+ static inline void ice_dpll_deinit(struct ice_pf *pf) { }
++static inline void
++ice_dpll_lock_state_set_unmanaged(struct ice_pf *pf,
++				  const struct ice_aqc_health_status_elem *buff) { }
+ #endif
+ 
+ #endif
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index ca97908e4374..84f5fc247204 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -4724,6 +4724,9 @@ int ice_init_dev(struct ice_pf *pf)
+ 		return -EIO;
+ 	}
+ 
++	mutex_init(&pf->dplls.lock);
++	init_rwsem(&pf->dplls.health_notify_rwsem);
++
+ 	ice_start_service_task(pf);
+ 
+ 	return 0;
+@@ -4733,6 +4736,8 @@ void ice_deinit_dev(struct ice_pf *pf)
+ {
+ 	ice_service_task_stop(pf);
+ 
++	mutex_destroy(&pf->dplls.lock);
++
+ 	/* Service task is already stopped, so call reset directly. */
+ 	ice_reset(&pf->hw, ICE_RESET_PFR);
+ 	pci_wait_for_pending_transaction(pf->pdev);
+@@ -4746,14 +4751,6 @@ static void ice_init_features(struct ice_pf *pf)
+ 	if (ice_is_safe_mode(pf))
+ 		return;
+ 
+-	/* pf->dplls.lock guards TSPLL/CGU access shared between the DPLL
+-	 * subsystem callbacks and the PTP periodic worker's TSPLL monitor.
+-	 * Initialize it before ice_ptp_init() so the PTP kworker never sees
+-	 * an uninitialized mutex, and destroy it in ice_deinit_features()
+-	 * only after ice_ptp_release() has drained the kworker.
+-	 */
+-	mutex_init(&pf->dplls.lock);
+-
+ 	/* initialize DDP driven features */
+ 	if (test_bit(ICE_FLAG_PTP_SUPPORTED, pf->flags))
+ 		ice_ptp_init(pf);
+@@ -4761,8 +4758,11 @@ static void ice_init_features(struct ice_pf *pf)
+ 	if (ice_is_feature_supported(pf, ICE_F_GNSS))
+ 		ice_gnss_init(pf);
+ 
++	pf->dplls.unmanaged = ice_dpll_is_unmanaged(pf);
++
+ 	if (ice_is_feature_supported(pf, ICE_F_CGU) ||
+-	    ice_is_feature_supported(pf, ICE_F_PHY_RCLK))
++	    ice_is_feature_supported(pf, ICE_F_PHY_RCLK) ||
++	    pf->dplls.unmanaged)
+ 		ice_dpll_init(pf);
+ 
+ 	/* Note: Flow director init failure is non-fatal to load */
+@@ -4798,7 +4798,6 @@ static void ice_deinit_features(struct ice_pf *pf)
+ 		ice_ptp_release(pf);
+ 	if (test_bit(ICE_FLAG_DPLL, pf->flags))
+ 		ice_dpll_deinit(pf);
+-	mutex_destroy(&pf->dplls.lock);
+ 	if (pf->eswitch_mode == DEVLINK_ESWITCH_MODE_SWITCHDEV)
+ 		xa_destroy(&pf->eswitch.reprs);
+ 	ice_hwmon_exit(pf);
+diff --git a/drivers/net/ethernet/intel/ice/ice_ptp.c b/drivers/net/ethernet/intel/ice/ice_ptp.c
+index 2b8b6f2a7ef8..ad177c8f91e3 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ptp.c
++++ b/drivers/net/ethernet/intel/ice/ice_ptp.c
+@@ -3043,8 +3043,8 @@ static void ice_ptp_tspll_monitor(struct ice_pf *pf)
+ 	 * write pf->ptp.tspll_locked; without holding pf->dplls.lock across
+ 	 * the HW read here, a preempted monitor could observe stale HW state
+ 	 * and then overwrite an accurate cache update from the DPLL callback.
+-	 * pf->dplls.lock is initialized in ice_init_features() before the PTP
+-	 * kworker starts and destroyed in ice_deinit_features() only after
++	 * pf->dplls.lock is initialized in ice_init_dev() before the PTP
++	 * kworker starts and destroyed in ice_deinit_dev() only after
+ 	 * ice_ptp_release() has drained the kworker, so it is always valid.
+ 	 */
+ 	mutex_lock(&pf->dplls.lock);
+@@ -3372,8 +3372,8 @@ static int ice_ptp_setup_pf(struct ice_pf *pf)
+ 	/* Seed the per-PHY Tx reference clock usage map for this port.
+ 	 * Only meaningful on E825 (other MAC types don't expose tx-clk
+ 	 * selection). No locking is needed because this runs during
+-	 * ice_ptp_init() before pf->dplls.lock exists and before any
+-	 * link event or DPLL callback can observe the map.
++	 * ice_ptp_init() before any link event or DPLL callback can
++	 * observe the map.
+ 	 */
+ 	if (pf->hw.mac_type == ICE_MAC_GENERIC_3K_E825) {
+ 		u8 port_num, phy;
+diff --git a/drivers/net/ethernet/intel/ice/ice_ptp_hw.c b/drivers/net/ethernet/intel/ice/ice_ptp_hw.c
+index ee178473fd12..1035c03fa310 100644
+--- a/drivers/net/ethernet/intel/ice/ice_ptp_hw.c
++++ b/drivers/net/ethernet/intel/ice/ice_ptp_hw.c
+@@ -22,6 +22,10 @@ static struct dpll_pin_frequency ice_cgu_pin_freq_10_mhz[] = {
+ 	DPLL_PIN_FREQUENCY_10MHZ,
+ };
+ 
++static struct dpll_pin_frequency ice_cgu_pin_freq_156_25mhz[] = {
++	DPLL_PIN_FREQUENCY_RANGE(156250000, 156250000),
++};
++
+ static const struct ice_cgu_pin_desc ice_e810t_sfp_cgu_inputs[] = {
+ 	{ "CVL-SDP22",	  ZL_REF0P, DPLL_PIN_TYPE_INT_OSCILLATOR,
+ 		ARRAY_SIZE(ice_cgu_pin_freq_common), ice_cgu_pin_freq_common },
+@@ -133,6 +137,18 @@ static const struct ice_cgu_pin_desc ice_e823_zl_cgu_outputs[] = {
+ 	{ "NONE",	   ZL_OUT5, 0, 0 },
+ };
+ 
++static const struct ice_cgu_pin_desc ice_e830_unmanaged_inputs[] = {
++	{ "1588-TIME_SYNC", 0, DPLL_PIN_TYPE_EXT,
++	  ARRAY_SIZE(ice_cgu_pin_freq_10_mhz), ice_cgu_pin_freq_10_mhz },
++};
++
++static const struct ice_cgu_pin_desc ice_e830_unmanaged_outputs[] = {
++	{ "MAC-PHY-CLK", 0, DPLL_PIN_TYPE_SYNCE_ETH_PORT,
++	  ARRAY_SIZE(ice_cgu_pin_freq_156_25mhz), ice_cgu_pin_freq_156_25mhz },
++	{ "1588-TIME_REF", 1, DPLL_PIN_TYPE_INT_OSCILLATOR,
++	  ARRAY_SIZE(ice_cgu_pin_freq_1_hz), ice_cgu_pin_freq_1_hz },
++};
++
+ /* Low level functions for interacting with and managing the device clock used
+  * for the Precision Time Protocol.
+  *
+@@ -6050,6 +6066,24 @@ ice_cgu_get_pin_desc(struct ice_hw *hw, bool input, int *size)
+ 	case ICE_DEV_ID_E823C_SGMII:
+ 		t = ice_cgu_get_pin_desc_e823(hw, input, size);
+ 		break;
++	case ICE_DEV_ID_E830CC_BACKPLANE:
++	case ICE_DEV_ID_E830CC_QSFP56:
++	case ICE_DEV_ID_E830CC_SFP:
++	case ICE_DEV_ID_E830CC_SFP_DD:
++	case ICE_DEV_ID_E830C_BACKPLANE:
++	case ICE_DEV_ID_E830C_QSFP:
++	case ICE_DEV_ID_E830C_SFP:
++	case ICE_DEV_ID_E830_XXV_BACKPLANE:
++	case ICE_DEV_ID_E830_XXV_QSFP:
++	case ICE_DEV_ID_E830_XXV_SFP:
++		if (input) {
++			t = ice_e830_unmanaged_inputs;
++			*size = ARRAY_SIZE(ice_e830_unmanaged_inputs);
++		} else {
++			t = ice_e830_unmanaged_outputs;
++			*size = ARRAY_SIZE(ice_e830_unmanaged_outputs);
++		}
++		break;
+ 	default:
+ 		break;
+ 	}
+
+base-commit: 86282fe08edb267a6e8462a74b3d3ec588081d33
+-- 
+2.47.0
+
