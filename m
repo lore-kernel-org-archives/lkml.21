@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855710;
-	b=r1kTeY6W12/ETQPY5xHP8oIt9C7js8DWYxs1E56fxc9Msa/2P98Ey0Go/DKG014nnRp7
-	 embd+CQf0usFRBetJG/kB157mb9eAy28SZ0DHrpi5P7WLgNTHhU7T43w8NJ6mOCHgE1qQ
-	 j7dBtK3KIoNErQlsDLTsQQwCjig130cMQ6IRH3QudhbQKGOm97UwMBpvJE8e9v92NDcXz
-	 V1s5CHiqwUWE1MjioGsEF8lc1oh04cFi1NF7wkgNkljUZCMoCWaMiDjxf79YBvMiWFPmL
-	 5I0SR/SimDO9LN5Xeolp9Cs8d3qveZOP/ZJCUouOhrQUQeAP48QC6zN5erNH8ov2s0w==
+	t=1796855839;
+	b=I5oWwDCV1Wx+dXJiIyqw6DJxTQv5eJhJUovyw3hsEvqoY7/GTeSpMgqUvEFlheQThvWo
+	 LZfZatqj2H0y0NpH8bJLOVcalkduxiGdOL4LnVOR/pZcOxZa7ji9f2XlQ3doL0IJPRlpm
+	 9MngtcQu+eqnpq5yyEM8KcWpYeCYLgQy/IHRfuaSib6kStQHCST5zF5aTVtogC69ujhKp
+	 dzmR7G97GTN8dZJpAE7RkPwwp/AP+VjbiCoPH0L6eHJnSOjZ6ZoVBKpPbXgrqpUi2l0u8
+	 MIAb3grMz0yfrSVxl7lTRty/tivnBxlcB0jwBU7Z43AiixRvC0cyVl5yEyhO4Dt8ipw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855710;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tjlNfMSQAvdTh59HQvdRZYZUta1u4XleHTnT2pq/Lsw=;
-	b=0KrxhkE9r0KEYY3VJ9/QuJJe5CXZLzOtTfgKDtilKEihtsB3otk4Xc0Pa9Tku3Y+Lksd
-	 Qs8VynhpCrRuu+xBrHKDxtz0q79bLFsyamuM0yShrN93M9xB3eVdrValalciXmYA+G2fA
-	 klD4Ds7IZ2BmDVt6r9dl+cpXgU4ZsIIzwUTgOgdnR8iRlmRVJ74C32NVv47gVWsvr3B4V
-	 mfchiNUCU0NT+nTV2mj6BfYbwXJGT/2xcghugFEwQI460RXLGIGLx/MO7QOJnjGDYH8RJ
-	 Ezm1KhWQFZaeZZj7XAbVMLy/sJ5WjEmzXd0DPGUKnAdJw0SxTAoUtMoRTjlvHT7qATA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855839;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=iScCUGJ63GjZLhHTgpNS5lfrHHX2Y3xLzlWa40KMQuM=;
+	b=OurwoD0XN0fTYzwxEOoyEPXhIozNriGlf+YiATKTczBhd4DEYH6vRql+8lJM8HPyDqPY
+	 I7iuwb2VH/JzY5X2OvhmPIEBR7wD/oQ7mnKkAFxaWJCvIIaWDMtNdTtPsHqof12In1FSH
+	 3p0eQnDv6xYDtT0TRYDjwHCjHBFFxHctxFZ0EDDv3mOF3eM6TIOpjio2uysBXVpELKXOU
+	 spiT9/+k7/mbpPE+uTzitpL5ib+DFoyIXZT8sXtfQPc3Qvcvnw9OTX83UbD/BBPRkkkk4
+	 wTwDCsSX4noJeB4ejlRjRRzHkRwegb+CPBwJYaYKvR0hps5K9oe/9dAADHnEVGkeM7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNo54L7W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uLJyjL9G;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0idAbf67;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADC4606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7D3606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:37:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C7D3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNo54L7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D1C1F00A22
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:35:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796855710;
-	bh=tjlNfMSQAvdTh59HQvdRZYZUta1u4XleHTnT2pq/Lsw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=eNo54L7WOp4qlWoZrKsrp6A7YpEI9l1177R6h8tmKUeV0utBk8jTV8VXzeCtKTTD6
-	 beGTiUC0dTDD6ZRlnXR6CYaUSip2CPSOf/AJsaHK0R1sxIjqAFs1h1X6tMKxKBM140
-	 qLNKCaWKtDSgtc52BTvqmaCfVZm0xFuzN0DB686cgKtBmwmgKOjhQd4saSTjMgDAJO
-	 ZSWWpWmtDOdYz4qSS/c/kT+8L5zSNH/AqNCeQriqhslfqhZMS9eBFcObi1vaTN7zUD
-	 NK14hBYCpaRg/maWNFGL4VNJgrLO0Si0DJDTwAvWUb2CLJzGX7RPECPs9Zw3OK88OG
-	 8bkD5glKYzIBg==
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso1972117a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:35:10 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH7GClI0M6wEWK7KI0K6OtIFkfI2cc96YKoA7ErFTlr0rTsUCnf1ylZGXrXJhgeYs8Dz+WG2RB8r/TBNko=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMaFdHf3Ej00xWRXngi8TvmQ7TVwfP7FbjCg35raMINOUkRPVI
-	WjdpXXWKln2es+OwLN9oUZj+x7XXnPvxEYVxLDI43eUvAzvSiSrH/sfJ9oNRRjwLtjBk82/kLEa
-	zBMfQ/AMYiI0mVvtipTxQUpgmU5k1XuI=
-X-Received: by 2002:a05:6402:2350:b0:6ba:85c8:9fd3 with SMTP id
- 4fb4d7f45d1cf-6be65fd7fa8mr2865532a12.31.1796855709163; Wed, 09 Dec 2026
- 14:35:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uLJyjL9G;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0idAbf67
+Date: Wed, 09 Dec 2026 22:37:14 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796855836;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iScCUGJ63GjZLhHTgpNS5lfrHHX2Y3xLzlWa40KMQuM=;
+	b=uLJyjL9GEsCloiX9P1ZSf5cDWuVnqgT6krmvknT2ey48BAICmNKCxPCAP4ElWQrgDiTmyR
+	ZoUIfWO7SOEguqcMySx9sYlEa9aZ9B08n4Ri6+9xgZc1vZZOR3eIG0dHbvCctLjb8RvwJY
+	m+A69vCU3YNQpsDsEgM32r1LXNb9hHXjn9xoK2Sg9SWWNFE+VLbt7LleSzuQMS0C2xh2/2
+	zg3DPgmoYYKT2vr1owuah57ICd0HCjP4iTvRfh0ZOb7BCOcgDu2/apW3aorQYB4pGzc/8X
+	pe3tLJbCmMBBVDMV55/8uS7pyYYv8iul3df6PQI3sw1Gh8h+aFS1XxEUZADSBg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796855836;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iScCUGJ63GjZLhHTgpNS5lfrHHX2Y3xLzlWa40KMQuM=;
+	b=0idAbf673hc4SvqjoNrV5DU4Np08U1pHp+xO4slQDJpn5ZhG8wlEPR4zuiMEQO9gKgA6yC
+	0njxKNOMQKgzwwAA==
+From:
+ clocksource-bot for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-kernel@vger.kernel.org
+Subject: [clocksource: timers/drivers/next]
+ clocksource/drivers/mips-gic-timer: Remove remaining
+ CONFIG_GENERIC_GETTIMEOFDAY ifdeffery
+Cc:
+ thomas.weissschuh@linutronix.de, Daniel Lezcano <daniel.lezcano@kernel.org>
+In-Reply-To:
+ <20261203-vdso-generic-gettimeofday-mips-v1-1-bdb73a8655e3@linutronix.de>
+References:
+ <20261203-vdso-generic-gettimeofday-mips-v1-1-bdb73a8655e3@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,57 +82,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796819475.git.metze@samba.org> <bc0442a9-b9f5-432f-ad5f-6145ad2280de@samba.org>
- <7035825505d625368819e8238d6aa678@manguebit.org>
-In-Reply-To: <7035825505d625368819e8238d6aa678@manguebit.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 10 Dec 2026 07:34:56 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_u=rGhKN_=joPHJNXafC+Of_tfh0+FgO66N8QfVpfgQg@mail.gmail.com>
-X-Gm-Features: Aa3M54rgLbPZilH19VjL1zIE6URaSRTM28YBT-U8eKmy1aKgOYCzkarz7s61cy4
-Message-ID: <CAKYAXd_u=rGhKN_=joPHJNXafC+Of_tfh0+FgO66N8QfVpfgQg@mail.gmail.com>
-Subject: Re: [PATCH v4 0/14] smb: client: don't sleep through reconnects and umount
-To: Paulo Alcantara <pc@manguebit.org>
-Cc: Stefan Metzmacher <metze@samba.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, Eduard Zateev <hackerowskiy@gmail.com>, 
-	Aurelien Aptel <aaptel@nvidia.com>, linux-cifs@vger.kernel.org, 
-	samba-technical@lists.samba.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Message-ID: <179685583423.2286038.3835224412109790880.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 10, 2026 at 5:51=E2=80=AFAM Paulo Alcantara <pc@manguebit.org> =
-wrote:
->
-> Hi metze,
->
-> Stefan Metzmacher <metze@samba.org> writes:
->
-> > This series needs smbdirect_socket_set_status() from ksmbd-for-next
-> > and is based on the client fixes from cifs-fixes-7.4-rc6.
-> >
-> > ksmbd-for-next is still based on v7.4-rc4, so there's currently no
-> > public tree the series applies to completely: on ksmbd-for-next only
-> > patches 1-12 apply, patch 13 conflicts in SMB2_open() with
-> >
-> >    d07b26fe7c1c ("smb: client: fix -EACCES when creating read-only file=
- without O_EXCL")
-> >
-> > That's also the reason Sashiko is not able to apply the patches,
-> > so there's no Sashiko review of this series yet.
-> >
-> > The following smbdirect series depend on the same combination, so
-> > having ksmbd-for-next on v7.4-rc6 would help for them as well.
->
-> I don't think you need any of that.  linux-next already has all the
-> commits you need for this series to work.
->
-> You probably want to use the 'base-commit: ...' tags to tell sashiko
-> where to apply your series on top and then perform the reviews.  AFAICT,
-> it should work.
->
-> Additionally, this series should go through #cifs-next with reviews from
-> Namjae on the smbdirect patches.
-I=E2=80=99ll review the smbdirect patches once Sashiko=E2=80=99s review is =
-complete.
-Thanks.
+The following commit has been merged into the timers/drivers/next branch of c=
+locksource:
+
+Commit-ID:     405ebe296395ac9e8bef565a9d0e47c6edc07224
+Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano=
+/linux.git//405ebe296395ac9e8bef565a9d0e47c6edc07224
+Author:        Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+AuthorDate:    Thu, 03 Dec 2026 08:06:18 +01:00
+Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
+CommitterDate: Wed, 09 Dec 2026 23:33:01 +01:00
+
+clocksource/drivers/mips-gic-timer: Remove remaining CONFIG_GENERIC_GETTIMEOF=
+DAY ifdeffery
+
+Since commit 1bafc1f65972 ("vDSO: Make clockmode constants available
+without CONFIG_GENERIC_GETTIMEOFDAY") the clockmode constants are always
+available.
+
+Setting the member won't have any impact if no vDSO is available,
+but the code is simpler.
+
+Drop the ifdeffery.
+
+Signed-off-by: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
+Link: https://patch.msgid.link/20261203-vdso-generic-gettimeofday-mips-v1-1-b=
+db73a8655e3@linutronix.de
+---
+ drivers/clocksource/mips-gic-timer.c | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/drivers/clocksource/mips-gic-timer.c b/drivers/clocksource/mips-=
+gic-timer.c
+index fc97b31..f3e9f55 100644
+--- a/drivers/clocksource/mips-gic-timer.c
++++ b/drivers/clocksource/mips-gic-timer.c
+@@ -283,10 +283,7 @@ static void gic_clocksource_promote(struct work_struct *=
+work)
+ 		return;
+=20
+ 	WRITE_ONCE(gic_use_local_counter, true);
+-
+-#ifdef CONFIG_GENERIC_GETTIMEOFDAY
+ 	gic_clocksource.vdso_clock_mode =3D VDSO_CLOCKMODE_GIC;
+-#endif
+=20
+ 	if (mips_cm_revision() >=3D CM_REV_CM3 || !IS_ENABLED(CONFIG_CPU_FREQ)) {
+ 		sched_clock_register(mips_cm_is64 ?
