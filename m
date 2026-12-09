@@ -1,100 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816959;
-	b=XMX+h2U7RM7xw62CexS7KcYd3AJCLa5pe/zQSY+feUM0Hu7+ympeZEU0Lh+UVVxniQVl
-	 Zrazct0bbKDyxXVFyaHzmbRT4nSwggXEr6QxLbWGNdXwe99Lz50rzGquw7WrG06AVKvaC
-	 5xCY1f2AtNqCMn3Lp92Chnm6AHADtoqlDB8B7mMmMqAwsDCrBuq+w/Q65sEeq0eWlJqi+
-	 F4IFsLhacyI09dbQ0cA//mxHizWHVcClHryFZalzybLF1No9f8WG2EPvOcyfzrYsRRxWO
-	 Bhqh8zPZFzI3ZWSEZvsYCo9s1UZ5Yr03eqH4hXiPf9fmVlPX9p7KnCEuW4dHrjsMonw==
+	t=1796817010;
+	b=gAiUn5DIEmYm5SbMBTak8c7rnqrTz4cFVBDSIgcuF+i2OTra0oVd5q7iJNH/iEsT+kEJ
+	 SIY+b2eprzKI66id5NCMMIfEI1KdLltG7J9r9W32eXXrOgmA98o6Ead9z4KlJMwct8akp
+	 0xNxb4LJ9bP2y+eCUvEg70hEpwDKDhyhR36qZVoOVupx7rPEl50BRNLGW9PkzVSOU0Bt1
+	 EeyziaPioipmvzVjyv7b4kXE3SRR+eyzwSeHLV5gIGOmNyvuYFM5UR1aQyUGLVIxd2kD6
+	 7zJFvjY8c+GxLmIF6e29mbg2fnX0YTKnD7fyNGKJwG35OTxUwOG76ZJ2mr/ybQxYJeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816959;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=X29h8mFUXExFBF0pbBcy981cCR6PtkYS9igkgAf7v6I=;
-	b=zZIMErdB1d6Vbl076biXyrrz5n6p8ETCaL36/9C9cuRG3edPFduhSUd3IZXaeZnFk/m9
-	 +/KertO9Yo3AtTDiXku1HdMYih59LDkqA26gdkLuBMNBVreRy8XzHDVTcxLSKML+sHkcO
-	 qKjzFpNHMru8ExQueexbFXkCROqVlg/FmHp0OcTa9+ePE+coqkOi0EhBiDJF1Q+vPmTXI
-	 pn5miZI77dI6UtDjE1lAd6prq0JdH63yVN9VKxAWh/M9ORmiU9381uzx/6X6Z8/XouKWM
-	 lpqV1AgtB6EdNPZNFo9QfVK9DNYZXLkXIUt3iTtpPY90aO/XLkEMYqj6xA2oH+lmS+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817010;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:References:
+	 In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=S1p4UEOCEARk3YcP0ynqQWThvX8tYa4RR6VD8YAfl2E=;
+	b=HyUDUTjzVZ64u+Fme6ltTnqTsC/cYb8KMkZcA+BzACdJ2BdtmiRLr2QGlZG1cZ5I1rhe
+	 gWUK9gfezzNC08UIMh2iKPhryIP5hkt6+sNHYoIkDpBhHcPQiktpYoNWDxHWAZouH+d2l
+	 FUutA+XE/VaIW9O/oH7dPKh72wYGzadTKFV6FdrEECNCYjpFaQzeRD4SyxCKfQpYmYkf6
+	 85tGd3g1/X1eO4Y4wS5+joz4rXHqHErGKZAFVd3jLaynOaTHywSDyb0bhu9Ub5OgOQI2j
+	 Y6TgTmlAV+5WB2B2FvdaVy1qH1pvC6Rhg51ulPc+Ie5/q9EQSG/wOPb34rqqG4ZJIaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=eSXPCAFw;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=PZWwPQ7U;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=G3jARLFW;
+	arc=none smtp.remote-ip=104.30.16.97
+Received: from bg-jh.cloudflare-smtp.net (bg-jh.cloudflare-smtp.net [104.30.16.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5333606A686
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5333606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45BC606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:50:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E45BC606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=eSXPCAFw
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492f0a1b685so753837f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:49:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796816957; x=1797421757; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=X29h8mFUXExFBF0pbBcy981cCR6PtkYS9igkgAf7v6I=;
-        b=eSXPCAFwfJnb/wNn6saqO29R8OA7kiC+/FtCcvWFA3gluI+qGuuNO/xoIdf1SAFuF5
-         hpwxa3lj3QryOkmv4aGcHdPFIwmt4VEbZHZDwHSZQRFcRLNQDCBx7E77AI0A8E6pGwrG
-         nUCrJ54bW1iYRhyfaOHXcfQzt7RqDIdq8mMh3Eqgng9IiWgEI+qNYdL/9b3y8j4+gPmL
-         Bc9O+Y1dUWiU3UCcVZRUtEtEA30go7K7bfBLQCGjr7F3RTD99eYEmNcYBp91duba/eFo
-         RXWcnPnoBuKjZgdUVIo8ih9jzPCt7dVkOTO0kZtKOXZt/ZjGtwuBfnZBz1CKgYPkECvX
-         MLkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816957; x=1797421757;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X29h8mFUXExFBF0pbBcy981cCR6PtkYS9igkgAf7v6I=;
-        b=iNdF/t93qetZutxbdVHoLqxwlWDq+K90IcYTbdIvD+gWLM8J0Rxww+p4AiXeQpJG75
-         L5LXwlN+/ztt6fzf8N+mD94s8ZWdJgq5VxMXv+39n7oqvRAoUbLx5yIVtgCC6/aKHOhW
-         3E38FoKOEKqTjA52WggukbaGSUHqi6ifmabcRNrtvPsWozbV2sBa5ifIAFQL4Lszzslx
-         pUAsVMcK58cI6b5emqf7o5xtTrLWsFLSNatmKb+Cba0TilduqrbE6cQjIChZEEvHxbWe
-         jTS6I/gnkayp3gkTUnv+44K3/Tf4ftznyaj+19dY+DfhErUizecqdIbSdJkSRUa1bh3+
-         wQLg==
-X-Forwarded-Encrypted: i=1; AL+hErGcSPBDt17XE8kHNarkL2CZeqf8VXB9UvuW6rslew8QL4G3AUwQYSF9G1ZUhOfCO0wc3GJw4xS+xtcWlf0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uET/8C8kNbiwATPOxtn6SPBxJOGJDBDfBVCq312iTGsBbZC5Wzi
-	WM3ZWUth1m4RJYiX9dDWuDLUNVgqsT/PXZpNxfuhTPcKunWqIuXObst3sV5MUzjUQjpDBPG3w4M
-	g3d0zSCk=
-X-Gm-Gg: AZFdTZdv2dY/CoiKYCLBEq4doAxjWIsP+aVTCCwKzUHUTNbpJdFdxjuTycKe1trRzx8
-	gL+mKmhBJjpRexQvFJfnd45DNMOPZ2T/XJlDQFSZjhFRW45iOGI6TWHs81KFcUs2RnSZcxTIM8l
-	c4NFtdpcxVG2mOd5+B2qBWticWw+XK6YIs9PfhcjKIgWQ7d0WXNPrhbHwWbMUopvDXtpvR5aHiR
-	lHRuyDE7sOCssuk63Mq23C4LB7HA+bf4dB2k/YeQmF+ru2r/7KMx8PGtPhEtIn0pCiG4AJ1IDbb
-	O5RDR8gXzKokujBhXeuwGz8+5E9zEpKqd4jGOAKanOyvT4JfvLH+uF6UjjE9dgQhFS9p4HmPPDt
-	d/XkuPwBo4n7Icm6w5YF+78kLN0qHfGrLVyK3oQmR7HAqHRubjTddGjr8xaF8Qb7ZGSsYHeoSiK
-	AO3gGaWFb+H4g9GPdtL5KbmOQcMTAylhzVrvX+wUut3qwJljlZHOBUJnA99RrJVy4MxkoRo5WoB
-	DtDoCmQPsN3VTqyjyXn7A5+9bC2ApjyKcoZg1s3D4wz46iy2KtXGZBqsqdCDyZliW+J8FyAJSIQ
-	z/JIuNQvS4ez0FE6lrw=
-X-Received: by 2002:a05:6000:381:b0:4e0:f861:2ac0 with SMTP id ffacd0b85a97d-4e0f8706dc6mr2196410f8f.41.1796816956921;
-        Wed, 09 Dec 2026 03:49:16 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5affsm5994502f8f.13.2026.12.09.03.49.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:49:16 -0800 (PST)
-Date: Wed, 9 Dec 2026 12:49:14 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>,
-	Joel Granados <joel.granados@kernel.org>
-Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
-Subject: proc_dointvec: was: Re: [PATCH v1] printk: clear
- saved_console_loglevel on /proc/sys/kernel/printk writes
-Message-ID: <axlAOu2qgckvwWHi@pathway>
-References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
- <axhNCyVB6UzOxJe9@pathway.suse.cz>
- <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev>
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=PZWwPQ7U;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=G3jARLFW
+DKIM2-Signature: i=1; m=1; t=1796817009; d=talkjune.com; mf=PGIxYXVqNHpi
+	Mjd3dWVndWsydTVocWx3Z2hhaHphdG40ZzU2b2t4ZnFpaXU3NDVuaG0yeXFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:Mp2jK9Pfm8KcaTM/YiepzcW/37bjF8XUBQjcIvHBA6g5cY02ET9D
+	nYhnd1mWB+qd+tGX4CVIUZhohOuHjgbUIEzt6Jt/SOfh3TkIFC9CjgYnVlfkb7ofkzLLIN9b
+	OIuGwIhkKtj/lIlW1l3Febp2RunxS8x6mO+R/NpC16Fx1ZYa6MbAeLwDyOZBShQZ7zGjelWX
+	heESSCZqzDxwSxuC7C6ecBeX0xowb4O7KnOovjZGDD/Z29PH3pfzzc+SjW9Z3IOweJa85+jx
+	cZ/fnt1HbHus0zIKRW6etPuOIhiGZVKVApMmOZlMe2w2zaVua3GfpYl3KEnhFII7qgmMZ3H+
+	tg==;
+Message-Instance: m=1; h=sha256:mR04F5bDjr2Ju1pwLkrTi5/63IQL8kVrvhLjF1VI
+	2Yg=:hnFvGromADLOQC6lMAlHzpL0Tnwm0Tyjv2MIDw1ZHPA=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796817009; x=1797421809; bh=
+	S1p4UEOCEARk3YcP0ynqQWThvX8tYa4RR6VD8YAfl2E=; b=PZWwPQ7U3L9VQSwFsd5vI3dhfRr
+	AtfPvBBKTu29vGF5FwYKeqFG9PApQlHQ37wdalEUga+RtIVDhnIgBpS6sug+inwx1kHpZkvD33m
+	zl3JmT9NyYWUMYbOTRH4ss8xHsn8e9N3H7ifg4oC6oB7kMXKOxUE35TND49i7Ak8vgIRHjVKDB5
+	C0HdY4hRSIm9eovralMl6yneCXJRoHWzAJGytJLujBc5kGuSyKfyxJXnrwlcXL3AlcVWYfPV6iG
+	HBgVyJu5GmZjl7Xrpx4fv4W6I2MG/haJ2qZFf4dS5Z0wzdyBFdpi5z4nEsLYwLDnMs1AWmUja7T
+	fhcBsHFCDXolYqw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=In-Reply-To:References:To:Subject:Date:From:Feedback-ID:from:reply-to:cc
+	:resent-date:resent-from:resent-to:resent-cc:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796817009; x=1797421809; bh=
+	S1p4UEOCEARk3YcP0ynqQWThvX8tYa4RR6VD8YAfl2E=; b=G3jARLFWi/uwmLX2y9DOQm4y0sA
+	4/ueFFX3UL/ZjOpsnw4nITLSBrZdkgqa48nJSJeuzZPJmkU2hSwJj+qOOLPW/JrlC550oIimwoH
+	veNlkMcni8zQxiymx19lacyvQrEd00fMEhMN2PLPch7OY/IVNDJwPYZjmmRMA/jWRJW+DwGYnAr
+	16VAglrZ2Q6rPcHz8Fl2SlOVhzpTpNIHDRZRMfPSLPNEZITvXzNmhQ7TU0X7bj9DJJprGABpiwT
+	h20/kNoumfMMyzLSw+W+YFugIRTh/HLzUIITXJqfbMNfHUD9PpoUIwWrk7W+poLpnrP0NzAxKaz
+	W7V9pWGa384beDw==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <M1b2AVfimC8OSBbYpkNVSsTW3sntu2Gu3Umd@talkjune.com>
+Date: Wed, 09 Dec 2026 11:49:59 +0000
+Subject: [PATCH v2 1/2] dlm: check the slot count of a status reply against
+ its length
+To: "Alexander Aring" <aahringo@redhat.com>, "David Teigland" <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com>
+In-Reply-To: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,333 +86,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Adding Joel into Cc for the proc_dointvec() error handling.
+dlm_slots_copy_in() takes rf_num_slots from the low nodeid's status
+reply, which receive_sync_reply() copied into ls_recover_buf, and walks
+that many struct rcom_slot entries after the rcom_config without
+checking them against the reply's h_length.  rf_num_slots is a 16-bit
+value from the wire, while ls_recover_buf is DLM_MAX_SOCKET_BUFSIZE
+(4096) bytes, room for 251 slots.  When no listed slot matches a member,
+the search for that member reads every entry: a reply that claims more
+slots than it carries reads past the message, and one that claims more
+than 251 reads past the end of ls_recover_buf, up to about 1 MiB with
+65535.  If an entry there holds a member's nodeid, the 16 bits after it
+become that member's slot.
 
-On Wed 2026-12-09 11:05:36, Xuanqiang Luo wrote:
-> On 2026/12/9 at 3:31 Petr Mladek wrote:
-> > On Fri 2026-11-27 16:15:48, Xuanqiang Luo wrote:
-> > > From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> > > 
-> > > When console logging is temporarily disabled via syslog(2)
-> > > SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
-> > > do_syslog() stores console_loglevel in saved_console_loglevel and later
-> > > restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
-> > > plymouth-quit).
-> > > 
-> > > Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
-> > > re-enabling logging") clears saved_console_loglevel on
-> > > SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
-> > > implicitly re-enables console logging. However, /proc/sys/kernel/printk
-> > > uses proc_dointvec() directly and leaves saved_console_loglevel stale.
-> > > If systemd-sysctl sets kernel.printk (e.g., "4 4 1 7") while console
-> > > logging is disabled during boot, a later SYSLOG_ACTION_CONSOLE_ON
-> > > silently overwrites console_loglevel back to the old saved value (e.g.,
-> > > 7), flooding slow serial consoles with notice/info messages.
-> > > 
-> > > Move saved_console_loglevel to file scope and wrap proc_dointvec() in
-> > > printk_sysctl_set_loglvl() to reset saved_console_loglevel to
-> > > LOGLEVEL_DEFAULT on successful writes
-> > 
-> > This is good.
-> > 
-> > > , while leaving it intact on reads,
-> > > empty/invalid writes, and non-zero-offset writes ignored under
-> > > SYSCTL_WRITES_STRICT. Because /proc/sys/kernel/printk always writes
-> > > starting at console_loglevel, valid offset-0 writes clear
-> > > saved_console_loglevel even when re-writing the current loglevel (e.g.,
-> > > kernel.printk = "1 4 1 7"), matching SYSLOG_ACTION_CONSOLE_LEVEL
-> > > semantics (at the cost of also clearing it if a caller rewrites
-> > > console_loglevel solely to adjust later fields).
-> > 
-> > This is a lot of words which are hard to follow. It might be enough to
-> > say that the saved value is cleared only when a new one is set.
-> 
-> Hi Petr, thanks a lot for taking such a close look and for all the
-> suggestions.
-> 
-> Yeah, I definitely got too wordy there. I will trim the changelog in v2.
-> 
-> > > Serialize saved_console_loglevel and console_printk[] updates across
-> > > do_syslog() and /proc/sys/kernel/printk with a dedicated
-> > > console_loglevel_lock mutex
-> > 
-> > Using mutex for synchronizing few assigments look like an overkill.
-> > Sleeping locks are typically used to synchronize non-trivial
-> > operations.
-> > 
-> > Simple spink_lock would be better.
-> 
-> Actually, I felt a mutex was a bit heavy too. The reason I didn't use a
-> spinlock directly is that when I checked kernel/sysctl.c,
-> proc_dointvec() calls kmemdup(..., GFP_KERNEL) when
-> table->maxlen > sizeof(int), so it can sleep. If we end up keeping a
-> lock, I can move the parsing outside the spinlock. Though if we go with
-> your force_minimum_loglevel idea below, I guess we won't need a lock at
-> all.
-> 
-> > > (using READ_ONCE/WRITE_ONCE for console_loglevel to match proc_dointvec())
-> > 
-> > This does not explain why READ_ONCE/WRITE_ONCE is there. On the 1st
-> > look, using READ_ONCE/WRITE_ONCE in a code synchronized by mutex
-> > does not make much sense.
-> > 
-> > On the 2nd look, the READ_ONCE/WRITE_ONCE actualy make sense
-> > because console_loglevel is read without taking any
-> > locks in several other code paths, especially in
-> > suppress_message_printing(). So, this is the reason and this is
-> > also why proc_dointvec() uses the READ_ONCE/WRITE_ONCE.
-> 
-> Right, I didn't explain the reason well there. As you suggested below,
-> for v2 I will split the READ_ONCE()/WRITE_ONCE() changes into a
-> separate patch and explain that they pair with lockless readers like
-> suppress_message_printing().
-> 
-> > > , keeping syslog_lock scoped
-> > > to ringbuffer reader state and avoiding contention or lock-ordering
-> > > dependencies with syslog readers and console registration.
-> > 
-> > > --- a/kernel/printk/printk.c
-> > > +++ b/kernel/printk/printk.c
-> > > @@ -1737,11 +1737,17 @@ static void syslog_clear(void)
-> > >   	mutex_unlock(&syslog_lock);
-> > >   }
-> > > +/*
-> > > + * Protects @saved_console_loglevel and serializes syslog(2) and
-> > > + * /proc/sys/kernel/printk updates to console_printk[].
-> > > + */
-> > > +static DEFINE_MUTEX(console_loglevel_lock);
-> > > +static int saved_console_loglevel = LOGLEVEL_DEFAULT;
-> > > +
-> > >   int do_syslog(int type, char __user *buf, int len, int source)
-> > >   {
-> > >   	struct printk_info info;
-> > >   	bool clear = false;
-> > > -	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
-> > >   	int error;
-> > >   	error = check_syslog_permissions(type, source);
-> > > @@ -1782,26 +1788,32 @@ int do_syslog(int type, char __user *buf, int len, int source)
-> > >   		break;
-> > >   	/* Disable logging to console */
-> > >   	case SYSLOG_ACTION_CONSOLE_OFF:
-> > > +		mutex_lock(&console_loglevel_lock);
-> > >   		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
-> > > -			saved_console_loglevel = console_loglevel;
-> > > -		console_loglevel = minimum_console_loglevel;
-> > > +			saved_console_loglevel = READ_ONCE(console_loglevel);
-> > > +		WRITE_ONCE(console_loglevel, minimum_console_loglevel);
-> > > +		mutex_unlock(&console_loglevel_lock);
-> > 
-> > Sigh, this is rather complicated. An easier solution might be to
-> > introduce a variable similar to "ignore_loglevel", e.g.
-> > 
-> > static bool __read_mostly force_minimum_loglevel;
-> > 
-> > Then this code can be as simple as:
-> > 
-> > 	case SYSLOG_ACTION_CONSOLE_OFF:
-> > 		force_minimum_loglevel = true;
-> > 		break;
-> 
-> Yeah, this is much cleaner, since we can drop both
-> saved_console_loglevel and the lock.
-> 
-> I went through the console_loglevel users in the tree with this
-> approach in mind, and ran into a few things I'm not completely sure
-> about:
-> 
-> First is console_verbose() (called on panic, oops, watchdog, etc.).
-> Right now, if the system crashes while dmesg -D is active (for instance
-> during boot under Plymouth), console_verbose() bumps console_loglevel
-> so the backtrace still makes it to the console. With
-> force_minimum_loglevel, I think console_verbose() would also need to
-> clear force_minimum_loglevel (when !printk_console_no_auto_verbose),
-> otherwise non-KERN_EMERG messages during a panic/oops would still be
-> suppressed.
-> 
-> Then there are paths that write console_loglevel directly, like
-> sysrq_handle_loglevel() (Alt-SysRq-0..9), sysrq_handle_{term,kill}(),
-> and kdb. While force_minimum_loglevel is true, changing the loglevel
-> via SysRq wouldn't actually take effect unless those paths clear it as
-> well.
-> 
-> One more thing I noticed is a user-visible difference on reads: today,
-> after dmesg -D, reading /proc/sys/kernel/printk shows
-> minimum_console_loglevel as the first value (which also matches
-> man 2 syslog). If we leave console_loglevel untouched, reads will keep
-> showing the original value unless we also override the first field on
-> reads in printk_sysctl_set_loglvl().
-> 
-> I'm honestly a bit unsure which way is better. Would you rather go with
-> force_minimum_loglevel and handle those cases too, or stick with
-> saved_console_loglevel and a spinlock?
-> 
-> > >   		break;
-> > >   	/* Enable logging to console */
-> > >   	case SYSLOG_ACTION_CONSOLE_ON:
-> > > +		mutex_lock(&console_loglevel_lock);
-> > >   		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
-> > > -			console_loglevel = saved_console_loglevel;
-> > > +			WRITE_ONCE(console_loglevel, saved_console_loglevel);
-> > >   			saved_console_loglevel = LOGLEVEL_DEFAULT;
-> > >   		}
-> > > +		mutex_unlock(&console_loglevel_lock);
-> > >   		break;
-> > 
-> > This could be:
-> > 
-> > 	case SYSLOG_ACTION_CONSOLE_ON:
-> > 		force_minimum_loglevel = false;
-> > 		break;
-> > 
-> > 
-> > >   	/* Set level of messages printed to console */
-> > >   	case SYSLOG_ACTION_CONSOLE_LEVEL:
-> > >   		if (len < 1 || len > 8)
-> > >   			return -EINVAL;
-> > > +		mutex_lock(&console_loglevel_lock);
-> > >   		if (len < minimum_console_loglevel)
-> > >   			len = minimum_console_loglevel;
-> > > -		console_loglevel = len;
-> > > +		WRITE_ONCE(console_loglevel, len);
-> > 
-> > The WRITE_ONCE is good. But it is should be added in a separate patch.
-> > 
-> > >   		/* Implicitly re-enable logging to console */
-> > >   		saved_console_loglevel = LOGLEVEL_DEFAULT;
-> > 
-> > The variable saved_console_loglevel won't be needed anymore.
-> > 
-> > > +		mutex_unlock(&console_loglevel_lock);
-> > >   		break;
-> > >   	/* Number of chars in the log buffer */
-> > >   	case SYSLOG_ACTION_SIZE_UNREAD:
-> > 
-> > Then we could update
-> > 
-> > static bool suppress_message_printing(int level)
-> > {
-> > 	int check_console_loglevel;
-> > 
-> > 	/* ignore_loglevel has historically the highest priority */
-> > 	if ((unlikely)ignore_loglevel)
-> > 		return false;
-> > 
-> > 	if ((unlikely)force_minimum_loglevel)
-> > 		check_console_loglevel = minimum_console_loglevel;
-> > 	else
-> > 		check_console_loglevel = READ_ONCE(console_loglevel);
-> > 
-> > 	return level >= use_console_loglevel;
-> > }
-> > 
-> > > @@ -1855,6 +1867,34 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
-> > >   	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
-> > >   }
-> > > +#ifdef CONFIG_SYSCTL
-> > > +int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
-> > > +			     void *buffer, size_t *lenp, loff_t *ppos)
-> > > +{
-> > > +	loff_t pos = *ppos;
-> > > +	int old_loglevel;
-> > > +	int err;
-> > > +
-> > > +	if (!write)
-> > > +		return proc_dointvec(table, write, buffer, lenp, ppos);
-> > > +
-> > > +	mutex_lock(&console_loglevel_lock);
-> > > +	old_loglevel = READ_ONCE(console_loglevel);
-> > > +	err = proc_dointvec(table, write, buffer, lenp, ppos);
-> > > +	/*
-> > > +	 * Implicitly re-enable logging to console. Under SYSCTL_WRITES_STRICT,
-> > > +	 * non-zero-offset writes return 0 without updating table->data, so
-> > > +	 * require either offset 0 or an observed console_loglevel change.
-> > > +	 */
-> > > +	if (!err && *lenp &&
-> > > +	    (!pos || READ_ONCE(console_loglevel) != old_loglevel))
-> > 
-> > Why "!pos"? IMHO, the handler is allowed to skip spaces when
-> > SYSCTL_WRITES_LEGACY is used. I think that ("!err" && "*lenp") check
-> > should be enough to make sure that some values were updated.
-> > 
-> > Also I would skip the comparison of old_loglevel value.
-> > I would assume that a successful write disables the forced minimum_loglevel.
-> > 
-> > > +		saved_console_loglevel = LOGLEVEL_DEFAULT;
-> > > +	mutex_unlock(&console_loglevel_lock);
-> > 
-> > We will still need this helper function. But I would just do something like:
-> > 
-> > 	err = proc_dointvec(table, write, buffer, lenp, ppos);
-> > 
-> > 	/*
-> > 	 * Successful write implicitly re-enables logging to the console.
-> > 	 * Under SYSCTL_WRITES_STRICT, non-zero-offset writes return 0
-> > 	 * without updating table->data, so require some read lenght.
-> > 	 */
-> > 	if (!err && *lenp)
-> > 		force_minimum_loglevel = false;
-> 
-> Oh, about !pos: when I looked at proc_vec() in kernel/sysctl.c, under
-> the default SYSCTL_WRITES_STRICT it does:
-> 
->     if (SYSCTL_USER_TO_KERN(dir)) {
->         if (proc_first_pos_non_zero_ignore(ppos, table))
->             goto out;
->     }
->     ...
-> out:
->     *ppos += *lenp;
+In addition, dlm_slots_copy_in() previously read rf_generation and
+updated ls->ls_generation before checking that h_length covers struct
+rcom_config or validating num_slots and the slot array length.  Because
+dlm_recover_members_wait() ignores the -1 return value of
+dlm_slots_copy_in(), a truncated or malformed reply could overwrite or
+zero ls->ls_generation even when rejected.
 
-Ah, I have misunderstood the meaning of *lenp. I though that it was
-length of the proceed input and expected that it was 0. The name
-is a bit misleading.
+receive_rcom_status() sends a struct rcom_config and as many slots as it
+counts in rf_num_slots, so a reply from a correct node always carries
+them.  Check that h_length covers struct dlm_rcom + struct rcom_config
+before reading rf fields, and validate num_slots and the full slot-array
+length before updating ls->ls_generation.  h_length itself was checked
+against DLM_MAX_SOCKET_BUFSIZE when the message was received.
 
-> 
->     return err;
-> 
-> So when a non-zero-offset write gets ignored, it jumps straight to out
-> and returns 0 with *lenp still non-zero (not cleared to 0), without
-> touching table->data at all. That's why I added the !pos check in v1,
-> and the old_loglevel check was just a fallback for
-> SYSCTL_WRITES_LEGACY/WARN.
->
-> Honestly though, non-zero-offset writes are pretty obscure. If you
-> think it's not worth worrying about that edge case, just checking
-> (write && !err && *lenp) (so reads don't clear it) is totally fine with
-> me, and the code is definitely much cleaner.
+Found and written with an LLM coding assistant.  Tested with KUnit
+tests on UML with KASAN that pass crafted status replies to
+dlm_receive_rcom() and then call dlm_slots_copy_in() as
+dlm_recover_members_wait() does.  On the unpatched tree a reply that
+claims 252 slots triggers:
 
-IMHO, checking *pos (original *ppos) value is wrong because non-zero
-starting *ppos looks acceptable with SYSCTL_WRITES_LEGACY mode.
+  BUG: KASAN: slab-out-of-bounds in dlm_slots_copy_in+0x39f/0x680
+  Read of size 4 at addr 0000000080417000 by task kunit_try_catch/28
+  ...
+  The buggy address belongs to the object at 0000000080416000
+   which belongs to the cache kmalloc-4k of size 4096
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region [0000000080416000, 0000000080417000)
 
-In fact, even checking *lenp looks like a hack.
+With this patch that reply is rejected, as are replies truncated before
+struct rcom_config, replies with zero slots, and replies that claim a
+slot more than they carry, leaving ls->ls_generation unchanged; replies
+that carry their slots, up to the 251 that fill ls_recover_buf, give
+each member its slot as before.  Not tested on a running cluster.
 
-A better solution might be to change proc_vec() so that it returns
--EINVAL when it skipps the read because of
-proc_first_pos_non_zero_ignore(). I mean this:
+Fixes: 757a42719635 ("dlm: add node slots and generation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mar Dominguez <mar@talkjune.com>
+---
+Changes in v2:
+- Check that h_length covers struct dlm_rcom + struct rcom_config before
+  reading rf fields, and validate num_slots and the slot-array length
+  before updating ls->ls_generation, so rejected or truncated replies do
+  not mutate lockspace state (pointed out by Sashiko AI review).
 
---- a/kernel/sysctl.c
-+++ b/kernel/sysctl.c
-@@ -778,8 +778,10 @@ static int proc_vec(const struct ctl_table *table, int dir, void *buffer,
+Link to v1: https://lore.kernel.org/gfs2/8Wou33pbXLpsi12pXeaaT4Qu4pJC63XbLc=
+IW@talkjune.com
+ fs/dlm/member.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/fs/dlm/member.c b/fs/dlm/member.c
+index 3a1c558ce..d7600260e 100644
+--- a/fs/dlm/member.c
++++ b/fs/dlm/member.c
+@@ -102,11 +102,34 @@ int dlm_slots_copy_in(struct dlm_ls *ls)
+ 	struct rcom_slot *ro0, *ro;
+ 	int our_nodeid =3D dlm_our_nodeid();
+ 	int i, num_slots;
++	unsigned int len;
+ 	uint32_t gen;
+=20
+ 	if (!dlm_slots_version(&rc->rc_header))
+ 		return -1;
+=20
++	/*
++	 * ls_recover_buf holds the reply as received, h_length bytes of it.
++	 * The config header and every slot the reply claims must be inside
++	 * the message before updating lockspace state.
++	 */
++	len =3D le16_to_cpu(rc->rc_header.h_length);
++	if (len < sizeof(struct dlm_rcom) + sizeof(struct rcom_config)) {
++		log_error(ls, "%s message too short %u", __func__, len);
++		return -1;
++	}
++
++	num_slots =3D le16_to_cpu(rf->rf_num_slots);
++	if (!num_slots)
++		return -1;
++
++	if (len < sizeof(struct dlm_rcom) + sizeof(struct rcom_config) +
++		  num_slots * sizeof(struct rcom_slot)) {
++		log_error(ls, "%s num_slots %d too large for length %u",
++			  __func__, num_slots, len);
++		return -1;
++	}
++
+ 	gen =3D le32_to_cpu(rf->rf_generation);
+ 	if (gen <=3D ls->ls_generation) {
+ 		log_error(ls, "dlm_slots_copy_in gen %u old %u",
+@@ -114,10 +137,6 @@ int dlm_slots_copy_in(struct dlm_ls *ls)
  	}
- 
- 	if (SYSCTL_USER_TO_KERN(dir)) {
--		if (proc_first_pos_non_zero_ignore(ppos, table))
-+		if (proc_first_pos_non_zero_ignore(ppos, table)) {
-+			err = -EINVAL;
- 			goto out;
-+		}
- 	}
- 
- 	err = apply_conv_on_vec(conv, table, type, data_size, dir, *lenp, buffer,
+ 	ls->ls_generation =3D gen;
+=20
+-	num_slots =3D le16_to_cpu(rf->rf_num_slots);
+-	if (!num_slots)
+-		return -1;
+-
+ 	ro0 =3D (struct rcom_slot *)(rc->rc_buf + sizeof(struct rcom_config));
+=20
+ 	log_slots(ls, gen, num_slots, ro0, NULL, 0);
+--=20
+2.53.0
 
-Then we would know that the table (value) was updated only when
-(!err).
 
-Joel, what do you think about it, please?
-
-Best Regards,
-PEtr
