@@ -1,45 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807246;
-	b=LdEg+3lTIlHtbJmvkF1iOIUUuT8H+8KRoy8SojTWyeup0yFmoRk8ddvobAZ3c2dStH4l
-	 /l8xx3UHg71C0p/AHchvCZe22RkH3axQYvcm1vouoTnRvgJxB5E4SJpjLU9lFkLuWpsUL
-	 sqJpGsjeb3TLN3jp4eS54r8XsexjH+FTkVun9rkOZEtEbf7Mkfjf4Lai64w7kSBDJtBs9
-	 bEopO6WVUp+8bkjwjCQz+1iXHseQYIUZR16iM6l2jSTRutaQybHqd9XoXBHXZDTD2wXta
-	 CSeGkShpT6nbxGoMtS6M0tIez00FsNEbRk2utUPHiMP/iz3slGQVGQR8pdsmgPagQwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807246;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=uWRZ2zPTLypmDLmGcLfuPN4QcC485Gz43FU8jADMyag=;
-	b=shlEKwJXpHSwKz03Lt9UgNMI3JsWH3n6HxLTY7Do3Hh6mYVERXRnwa7JcS5syy66FHjT
-	 yEsg//zGW/0D6gdGk0RNZimxMgXy5owDdx4O7nDsgLlXNA8zKqOkOmyT6UoQYnCbiiZ/8
-	 hdaQseX1ihxksPjZmr3SqgJBvgJj0oHx5ZahN9Bv8jwqcN1xynyn/B4+dyZEyOoSTMjqb
-	 GOkW6FvGcIW/dJ0VHRLsBYXEi23RV9C7a4OAMlTDfXbFKYEPXnkj+W5m5h/b6RuRDFyjE
-	 0l7keANKu3re7hvcE1gbRdErWgO03YLaDN0ka4i4/sTKe3YxizrDU4GUXL+t8rawnAQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eYBCGiaA;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796807272;
+	b=QT6z3IJDVSRxOc9uP45g4RfS5AejA8n8jh9+DeHbwQpJDiKhZEbpkvw4YAA/b6QrZaNJ
+	 tvwDJj92C09qzxKTmrVTRup475ows7QAKH7s2lE7URE3tqzlzvN8xSVjhDrOaqCIBqZsv
+	 Kdh7AXtxMZexMQiVieMzvXqpmjQFwfD8WLrWpCZrP7c+R+qds38TQml9n/6RQp92k6m2F
+	 zEM9YsAJJfwvJWhTHMVBC76ZB6op1JDvxNbiwD5RxoShnA8pRRmlS3KAWy8KJTh47+tpk
+	 ci8uMZZ0vCYV92WSW+f9/ID0JPLGVHWLdTiskLYHQA5XsO7Wp/CgUGebOVQsaCLmjEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807272;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=;
+	b=4yW9dIprlybhgdhP6AoRXDjBcKTmFj7dQSd6YJQ5dQ+77qvgj2qh8wrtKVCuv4NyTbuV
+	 o3EH1NvCzvwOogn/7oW5FSNYb0pP56Qz9BoUkNHYKYmxh9W8zTfMjpzmGDQEclTxoj7ng
+	 4YRa5VIpOCO6lx2ob0ocvTsU5zlA7IohOhZtyE1sf7Vjjy+KVGvev8ZJaHZ7f4oMOu8lU
+	 3dRBwesj10y0xJw/gn3K7VG0C4Qv5sQKGhUtTPfsO4F6PmA2EknmSsAAsAXhVi8Mk0p41
+	 u+t6eyxAbp4UyJD+iP+bPJq/ao3Wl5ckli8fSfJ8rJgdUf8h8fIVAWOFOMWR6HOdIsQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=V4HufmaF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB3B606A31D;
-	Wed,  9 Dec 2026 09:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB3B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75E0606A31D;
+	Wed,  9 Dec 2026 09:07:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A75E0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eYBCGiaA
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 704a38e3a;
-	Wed, 9 Dec 2026 17:07:18 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=V4HufmaF
+ARC-Seal: i=1; a=rsa-sha256; t=1796807210; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=IzQUpOhSi75HgUxlWfS3kbcTJwrPhmUDp7+pZtwl8xNubRMhKnA8rv7dT20MrRBzmK9eyMaexGLdtowctfTjuoM3v7WAyY6cyvhMkAZctI0LD5RI9vcx1Xn1+LPRf9odNCkDpWxILp1L00TcyM0KY2pc7vnJcIF1BWoIK7OT8pE=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796807210; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=; 
+	b=LPIzBPzCoX6xgr62Ajbo6svAqm+g1VWWTLgiCPp+RzpIraq4wuocc5ggtwjdvxHUDrH+I7JKHTd5RFTVF0D/s1Jblou2baNj16W4gjjn8bZpaJT1CHxNcNy6ae2wdc/8bEhmpDYwR8aHS00azn5IVPadWqRegmfDz/SRcL9AmUY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=benjamin.gaignard@collabora.com;
+	dmarc=pass header.from=<benjamin.gaignard@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=V4HufmaF49uEdfQt6gBYaIIOm6lIolpv33azjfgE8+TpbjNjQtXio1NcnT0t1hMC/8sd/K7ECGxyTMpUM4WluHkqB3BvuRbI+NY5vl7F3WxDhRpWqPTokln334FEiy56H9ydV/6fZBY5eu23vJqnwFnANvuZWB62S5CkuMxjcI4=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=5mZvvOYNfkpm96fJXKD+FV11Fy9f19bWz1NJTJ0Mcp0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796807207063256.1217252527555;
+	Wed, 9 Dec 2026 01:06:47 -0800 (PST)
+Message-ID: <3e61b292-8ec0-4b49-8c38-67122ae89bdc@collabora.com>
+Date: Wed, 9 Dec 2026 10:06:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,175 +57,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] thermal: rcar_thermal: release the IRQs before the sensors in
- ->remove()
-Message-Id: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
-Date: Wed, 9 Dec 2026 17:07:07 +0800
-Cc: linux-kernel@vger.kernel.org,
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
-To: =?utf-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.com>,
- Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>,
- linux-renesas-soc@vger.kernel.org,
- linux-pm@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25a0ea2a103a1kunm45f4c0e43bda5
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTh9IVh8ZGkxKSB9MQkkeS1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=eYBCGiaAX/Db2w4owFHP/Kw00wzdS/djJ/hdXroSWIRTn6yoyPFVMParaWpvFqKG45VbHscEKnlVw+iPQq1oKI2wujUXuBSs3lKKzkobdMdmPleU2m6O+zNAg+DRZPoF+UYwFHDMPZ1eFDekAIK7w3KSdf+hMuWKCzK3ZQ9zIuE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=uWRZ2zPTLypmDLmGcLfuPN4QcC485Gz43FU8jADMyag=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1 1/4] media: verisilicon: g1: rework VP8 codec
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+ Frank Li <Frank.li@oss.nxp.com>
+Cc: p.zabel@pengutronix.de, mchehab@kernel.org, Frank.Li@nxp.com,
+ s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
+ linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, kernel@collaboar.com
+References: <20261208165810.58657-1-benjamin.gaignard@collabora.com>
+ <20261208165810.58657-2-benjamin.gaignard@collabora.com>
+ <axhjzQESlCqvTVr-@SMW015318>
+ <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
+Content-Language: en-US
+From: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+In-Reply-To: <5d341fa23b85b653efff853f2d241285cfa2f86d.camel@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-rcar_thermal_remove() only masks the interrupts and cancels the work;
-the IRQs stay requested until the devres list is released after =
-->remove()
-returns.  That list is torn down in reverse order, so the per-sensor
-structs (allocated after the IRQs) are freed before devm_irq_release()
-drops the handler.  rcar_thermal_irq() walks common->head without any
-guard, so an interrupt arriving in that window - and, with
-CONFIG_DEBUG_SHIRQ, the synchronous call made by free_irq() itself -
-reads the freed sensor structs.
 
-KASAN reports a slab-use-after-free in rcar_thermal_irq+0xbb/0x120 (read
-of size 4, priv->id in rcar_thermal_had_changed), reached from =
-free_irq()
-via release_nodes(), devres_release_all() and device_unbind_cleanup().
-An excerpt of the report is included below the --- line.  It was
-reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
-CONFIG_KASAN=3Dy and CONFIG_DEBUG_SHIRQ=3Dy.
+Le 08/12/2026 à 22:16, Nicolas Dufresne a écrit :
+> Le mardi 08 décembre 2026 à 14:08 -0600, Frank Li a écrit :
+>> On Tue, Dec 08, 2026 at 05:58:07PM +0100, Benjamin Gaignard wrote:
+>>> The codecs implemented for G1 hardware do not use the `hantro_reg`
+>>> structure to describe registers bitflieds, unlike the codecs
+>>> developed later for G2.
+>> And empty line between paragraph
+>>
+>>> This patch changes how hardware bitfields are described to unify
+>>> the coding style across the Verisilicon driver.
+>>> It also introduces a new way of programming the hardware: all values
+>>> are first written to memory and then copied to the hardware in a
+>>> single operation.
+>> Are you sure that tolerate difference write order to register?
+> The ip only tolerate raster order for the register writing, this has been a
+> common source of bug, similar to skipping a register, even if not useful
+> for the specific codec used in the current operation.
 
-Remember the IRQ numbers that were requested successfully and release
-them with devm_free_irq() at the start of ->remove(), while the sensors
-are still alive.  Disable the channels (ENR =3D 0) before that, guarding
-the MMIO against the error pointer that common->base holds when the
-probe fails early, because ->remove() is reused for the probe rollback.
+Yes it works very well on the hardware.
+I have fully test it on imx8mq.
 
-Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=3Dy) with the =
-in-tree
-rcar_thermal module and a stub device-tree node.  Unbinding the driver
-gives the report below in 3 of 3 boots of the unmodified driver; with
-this patch applied, the same unbind produces no warning or KASAN report
-(1 boot).  With a device node that makes the probe fail, so that the
-probe error path calls ->remove(), the probe returns -EINVAL before and
-with the patch (1 boot each).
+Benjamin
 
-A reproducer is available privately on request.
-
-[    5.089536] BUG: KASAN: slab-use-after-free in =
-rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089541] Read of size 4 at addr ffff88800b765198 by task =
-init.sh/76
-[    5.089543]=20
-[    5.089546] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           =
-O        7.4.0-rc6 #2 PREEMPT(lazy)=20
-[    5.089550] Tainted: [O]=3DOOT_MODULE
-[    5.089551] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, =
-arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[    5.089553] Call Trace:
-[    5.089554]  <TASK>
-[    5.089555]  dump_stack_lvl+0x68/0xa0
-[    5.089564]  print_report+0xcb/0x5f0
-[    5.089569]  ? __virt_addr_valid+0x19b/0x300
-[    5.089574]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089577]  kasan_report+0x96/0xd0
-[    5.089580]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089585]  rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
-[    5.089589]  free_irq+0x350/0x4c0
-[    5.089595]  release_nodes+0x5a/0x90
-[    5.089600]  devres_release_all+0xec/0x140
-[    5.089604]  ? __pfx_devres_release_all+0x10/0x10
-[    5.089609]  device_unbind_cleanup+0x4d/0x120
-[    5.089613]  device_release_driver_internal+0x25a/0x2f0
-[    5.089617]  unbind_store+0xb1/0xc0
- ...
-[    5.089745] Freed by task 76:
-[    5.089746]  kasan_save_stack+0x24/0x50
-[    5.089748]  kasan_save_track+0x14/0x40
-[    5.089750]  kasan_save_free_info+0x3b/0x60
-[    5.089753]  __kasan_slab_free+0x57/0x80
-[    5.089755]  kfree+0x324/0x510
-[    5.089757]  release_nodes+0x72/0x90
-[    5.089759]  devres_release_all+0xec/0x140
-[    5.089762]  device_unbind_cleanup+0x4d/0x120
-[    5.089764]  device_release_driver_internal+0x25a/0x2f0
-[    5.089767]  unbind_store+0xb1/0xc0
-[    5.089769]  kernfs_fop_write_iter+0x1f3/0x2b0
-[    5.089773]  vfs_write+0x5fd/0x7d0
-[    5.089776]  ksys_write+0xc9/0x160
-[    5.089777]  do_syscall_64+0x11a/0x610
-[    5.089780]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
----
- drivers/thermal/renesas/rcar_thermal.c | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/thermal/renesas/rcar_thermal.c =
-b/drivers/thermal/renesas/rcar_thermal.c
-index af6d09a75bb6..afe967e4c61d 100644
---- a/drivers/thermal/renesas/rcar_thermal.c
-+++ b/drivers/thermal/renesas/rcar_thermal.c
-@@ -39,11 +39,14 @@
- /* THSSR */
- #define CTEMP	0x3f
-=20
-+#define RCAR_THERMAL_MAX_IRQS	2
-+
- struct rcar_thermal_common {
- 	void __iomem *base;
- 	struct device *dev;
- 	struct list_head head;
- 	spinlock_t lock;
-+	int irqs[RCAR_THERMAL_MAX_IRQS];
- };
-=20
- struct rcar_thermal_chip {
-@@ -376,9 +379,22 @@ static void rcar_thermal_remove(struct =
-platform_device *pdev)
- 	struct rcar_thermal_common *common =3D =
-platform_get_drvdata(pdev);
- 	struct device *dev =3D &pdev->dev;
- 	struct rcar_thermal_priv *priv;
-+	int i;
-=20
--	rcar_thermal_for_each_priv(priv, common) {
-+	if (!IS_ERR_OR_NULL(common->base))
-+		rcar_thermal_common_write(common, ENR, 0);
-+
-+	rcar_thermal_for_each_priv(priv, common)
- 		rcar_thermal_irq_disable(priv);
-+
-+	for (i =3D 0; i < RCAR_THERMAL_MAX_IRQS; i++) {
-+		if (common->irqs[i] > 0) {
-+			devm_free_irq(dev, common->irqs[i], common);
-+			common->irqs[i] =3D 0;
-+		}
-+	}
-+
-+	rcar_thermal_for_each_priv(priv, common) {
- 		cancel_delayed_work_sync(&priv->work);
- 		if (priv->chip->use_of_thermal)
- 			thermal_remove_hwmon_sysfs(priv->zone);
-@@ -448,6 +464,7 @@ static int rcar_thermal_probe(struct platform_device =
-*pdev)
- 				       IRQF_SHARED, dev_name(dev), =
-common);
- 		if (ret)
- 			goto error_unregister;
-+		common->irqs[i] =3D irq;
-=20
- 		/* update ENR bits */
- 		if (chip->irq_per_ch)
---=20
-2.43.0
-
+>
+>>> This new approach will be used in the next generation of hardware
+>>> to improve performance.
+>> why? I suppose should be similar if use writel_relaxed().
+> I guess we don't know what we are doing, and the doc says use that only if
+> you know what you are doing. But to be fair, for codec we really want to go
+> the shadow buffer direction as it open up bunch of optimization, including
+> programming the register in ram ahead of the completion IRQ.
+>
+> Nicolas
+>
+>> Frank
+>>
+>> _______________________________________________
+>> Linux-rockchip mailing list
+>> Linux-rockchip@lists.infradead.org
+>> http://lists.infradead.org/mailman/listinfo/linux-rockchip
