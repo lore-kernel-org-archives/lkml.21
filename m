@@ -1,103 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854102;
-	b=C17VTKvGpIdG/jspo1/NYNfRSg3b/0pGmpwwUjG4F+b1dJc4F15Dzuu6mC67cL4yG8d1
-	 /GazCLEYqWQP3Rrl5baO/WQV6Cm18OpbWhfSsSB4uLetLKvFHnsC0QDCzbMntzPUmCkD5
-	 JAIvcNKxk9g9qxnIxn0cKTt+mDBtlKNaahfOBvIPvKdGpGCNyrUKaM8w0sLnmKG5rA1hI
-	 0aE0QNbq7pYaBbEw+I/VM+u7H03e3wlOi5L+3yvBskK6UNbG9aPKI6YLZJfvRS8Vp0e4M
-	 FdXUjILcQVZlvhL7VDP3ahEAKlGq+WPOpA4+5ZB9E3G6VvhRJQf+f6zpGYsRHdvSoeg==
+	t=1796854153;
+	b=lCFfPHmNqzXY0F0bNYxKy10TAXpFi8M9twwnnS9+Pc7mOHWXSZgWSYXzeR7AgJgE7zhV
+	 EZ7fbDv7Ob01Mr5I5dXIGenJZmzF7hlY9icwB91kZJk5Y9QTwnQdUkEcDveXMJ1X8vP06
+	 /NRb5YVZZREvOqGL5Zxkdx64dP93i269cGHqiU+owU1NdGcvInpDa8+mjntrfudcF3UIQ
+	 oX/Bzzr27/0ZaJMSEcA/6VeNeCLzsd+q4P2BY5YIT3zKyk/bjksuCqQ6AF7OCbHlFdnyG
+	 qK2jaxuOgwSNdtcgJHOExLaUTVEKoQyhcEmuKObcD3Tyq4wPP20hKBl2srjqEr/XI3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854102;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=A5fHQn/OmMJKSORpQezoG0ACh/Vnx+9gXrM5LdSHIwU=;
-	b=jKhXnXvaYof4w/SC/H4SH9CRKDxVfPGqMb87EphAZZLiPcTFltnT12HwK5f+1gVmzoCq
-	 lkCrt2h8zOmBQvOoq0DLBfpqSbNfF84ZAsWkKbfAm5yb2ywEq+3QE/nDBOgeayryUD6KU
-	 bkvuPZbb+sZjJtNccIBbBIR0sBB81MnnNKgyf8Bg8s0T/b6vdfXrXPPBKXb6maTE+n6Tx
-	 2hPBEiZcjMCPquTg1YM3tHT9CCyBa8+7GcknGRtOX6ejAItraAaRAd3Lq8/6FxX3q/jnt
-	 44kLAonTpX7ES7SWYM3XwrZPKbowHUk6bxuDncr9UZ3jxF3teHmVEeQMkyfb27Q2RpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854153;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=Ts2cBIL86J/GsoWdpeFLSw1hpsvZLSdO/zhtNIgvyjM=;
+	b=M5DS9vVd+uX00ZqIvC7W1j7rDphqveMC2JSGBSAjUmFT9M8j3BdS0gA25hdD/n0u4lQ3
+	 lHbEC2kSo7PXl2gwsoYHUtvRQhsQclbQCaEOZ+Bssi14g/QTxFR9e+cY0zZEH3niYUXy2
+	 8v9mQgRhJrRMl+OxuLwih2BO0BfD6TSngm8v6e1LZEaN/iYj2KdTeyHijputWzMlvBQx4
+	 Eq1kNemj4zbUrYLvLSiQzOiOxfsTdnJIl3PY+WPl0cp9vjwSfeO6zeXSSi1fMcxfWugXI
+	 Let30cGHKFxppKENricc7gnc9aUwZftIdGBK20OH5SpFYUXagqPTnd6iF6lXnV5/6nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kNzZaXvE;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y1TGIgJX;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ecWbYQHh;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 815E8606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 815E8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276AA606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:09:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 276AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kNzZaXvE
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e292a53ff5so869878b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:08:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Y1TGIgJX;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ecWbYQHh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796854152;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ts2cBIL86J/GsoWdpeFLSw1hpsvZLSdO/zhtNIgvyjM=;
+	b=Y1TGIgJXm8P+TKulXRFIsLAHBsQWJAl9KxBoj8BLcNub4FVU9cacFwv0XXiX6FpiBfv5rS
+	ewC0g3ItfeMArKX4Va3Vp/bUlFvZYf3SSYqjrzMORBM95R++dl3vfL/+yJUndKUOmQ8h5f
+	Dutcc0A4G2k6cbjC3kPVnL8O0AllAJQ=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-376-x80iR9IDPBOAys-IkwKvMg-1; Wed, 9 Dec 2026 22:09:10 +0000
+X-MC-Unique: x80iR9IDPBOAys-IkwKvMg-1
+X-Mimecast-MFC-AGG-ID: x80iR9IDPBOAys-IkwKvMg_1796854149
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e011829easo827535f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:09:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796854101; x=1797458901; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A5fHQn/OmMJKSORpQezoG0ACh/Vnx+9gXrM5LdSHIwU=;
-        b=kNzZaXvEFpyljwPgPU6l7Ut1P6sQ8BZjGraB3oBcC4KU92ywgn98PDcDhl6nn0C/r1
-         4bx51gwY8fjpid9Dg3dRYTOLmKTwDnxV2R1295hyr7LKnnCLBKTooaVe0Ya5tmFFtGuT
-         SV/KuEtpqqCEacd4UlQNlm+QZss4IYxcC5vUhFqIMt7cyiILidSzTwDkVtHBcb14HKzo
-         K5nQGT48lcUC9CbX6EZSIaa1ZB6vVwJlexjE9Q/CQJ8kMCRdjT1VLXeQ+aG5M5S7FC8K
-         wFM8OwsoVEKXZsF2pxPi7dUrZv1rGy8NphtZVwXkpYoIC4r/DtxqXDSlt5LqapBsPJTr
-         zOXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796854101; x=1797458901;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1796854149; x=1797458949; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=A5fHQn/OmMJKSORpQezoG0ACh/Vnx+9gXrM5LdSHIwU=;
-        b=Hf5Opd4ZN/Xz0rwJRjM7yZE15alUmpbx/uEL7cpRg+HV9dixyVNv9joWPoeY+HHuPX
-         Wkeeys6OilIHKsTvKNdD51vu6T3AOROWeWlOHHbUG2FP9tKkGxkIXlIszBdmlKZ+XlO/
-         02vqYjXJiTSzvrtQBBZi+hgv6XY+AeVnbi9fQNf7E1Jqu5gl9QegQTEcHWvXWeKO3lGd
-         M65UObfZTBaHtiYLJSfZo8lV/1+mhQrCSkkbdFZChTn47HixTkg2g900KHL6u10rvWjC
-         OnhX119xo+Z1BF2iwezBlgyEDIwwh8K52qXwsAJzT+H8sff1fmlvyuoDR7Jj646uTVn9
-         6TyQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwcW+/uITMXwj2fHdyko+pY0Scg9hgIBkJ+DO/CeAIXPMiHqhmJ//HIC9gZmoVktcsfi2lR9iHxMeA+jQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF5gzyua2WcEv/SFe84PJbrYtO0gM0yByEVKDOEJ6BwRyQIPQc5
-	7ykgaYGaHij4BfcC6Lh07Cm43Cno0cPkj3WHtAIjOoGmuML+KhnuQE3SgspAxdgURH8=
-X-Gm-Gg: AZFdTZepQ2m9Jc8pSQr11AEdVYnw0sM2j0mLvxbffjoZlmitfYmL5v68odUvGJWUyYF
-	XGELPNB7u7tD6lCv3DiyohG6orvz2INk3SjE88hMIR1o2d15+GV5Ct6SnLkzKLChdnYmzV5jJ4P
-	KRckfRxijw65HAQTVo/JMcUpfL9ETybSNhrUAcv2e09hk+vVWI69YqE3+YbBJTJx4V1kOF/Kpkp
-	V2oZvhb+8xUloqOJRQUVl3LhrV3H4v2AziClYRlFHIPIE46+s1l0e1vc6w54Pr9GSxBqru8LGz4
-	ikq3wpvKK/N3gMAvDO9J6cWc6edgqwrUfkcdCJTBslC8N2xSO5wdsAI1alV7T95khIMdCREax9a
-	k0UYi+31PES1XGVs3i7RKpJZHRAJaCfvMr12FEfx53UaLzK8Gt9AG7U9JffGdOHGfk8cAeS5BfZ
-	Yxb6DjZUJVrRYfUdlKXU120wf2V+kW8I6j4/H+vFQ5pAlzrs1a/2aVdkNt5xAKZpvSTEqj2eQoV
-	J55JBNEuOcCa8bYP59gLVGLmKVJtx7s6c2NCbM7btjECCYe9gv5wq+7+Rl2/SGtuQfNf54pxw2t
-	ow91hXBj3YPWEbNA01/nagi2iVA7r5xyfOdk1oW1oA==
-X-Received: by 2002:a17:90b:4f4a:b0:3b1:83aa:5b53 with SMTP id 98e67ed59e1d1-3b86f84f972mr4130599a91.58.1796854100810;
-        Wed, 09 Dec 2026 14:08:20 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:45::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5eb2sm24484135ad.23.2026.12.09.14.08.19
+        bh=Ts2cBIL86J/GsoWdpeFLSw1hpsvZLSdO/zhtNIgvyjM=;
+        b=ecWbYQHhGrmEcqnZ6SFvpn0t+toO0aaTCLDDjagJ1rKDtVKexi/cvCVzVdOZvrTZiv
+         M4sQ0yj7oDyShiLoAFEV1nyiNKcJ3GuRCRNFUnNajhUrCNpo9tnlewM6ywZYbpMsoYHP
+         Inmi5WoFOuIQ/bswZHUMtGT8125LjDkGxt0oTqRJ+Gun0qjojtuIl6tsyqo6OP3Re8Rl
+         UEHef51GIc7bz4qDNrJOsLOtXLo90MFBeS3pVsP+nhIt5ghW+pOfV/TpZAnSD8YUQnET
+         i6+0Nm21C9LFOGC+rchoMu4kIoy3feznEL/6ldjk5wH+SBPb81t21oKrX7LOe9n/prId
+         Ptpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796854149; x=1797458949;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ts2cBIL86J/GsoWdpeFLSw1hpsvZLSdO/zhtNIgvyjM=;
+        b=bOMT1NSg47H7NhxUwuYsGdTCrgpDxlbP5hy1vTU3GuWPUbdyMv9dBMzQYL9usPHbI+
+         VQVrzmN6RNBQWuNeUKaxEt8tJfFx14o5iarOXcVXIZ5NM0nfx6QnWC5u68OzAshl3QCl
+         iyYwekrWHivUTqjM+ZhWf1NP5Zdmx9eBjaD+eKYG9YVDLa1LK1JHw5HUFGYWKjhVj85K
+         +xkZmnDikb0VSCB7qq3gMdCHI166R//YZuqIDi9/CQDyBMWlRx3eyuH0syXImJ9js+tX
+         RCLw736AV//L4daEPEQs/5y09RLxAklLhJxn2QUaI7LTvruCfQ1YcFH/1LgKPyDABSbg
+         U6rQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkTeUxgg7pHDJX2LLdO86mYsPhwOoi9g/OghZlLSV8jEBEOV+FZCs2YMhQliIdK/Cw3UEXR5zJcXqEegU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6WeR26/SHBTXW8dlF6hJU5yzvrtQhSKn5omHcSv1p8dCvoGYD
+	kFhvtoek6RTE17AfZscpv62vmANng0qnGktN0I1mC5dlAPIpBXOsBivWPdMSP6x6dIHeHxZKz5C
+	yV0AhjfzxO60Plovk9xZAKIFNBEaxdY/pPrP0//0X5LtaT75aB3oGkKHyYwAnlDt5kQ==
+X-Gm-Gg: AZFdTZet7VfeY0FVqo9lTXvhDXnRMDJr+PMTMjxADXvNm6YzPD6ddDs+P6VzR9hbYDP
+	FOlbEJg9oGgkNkBIcV+ieB82yL+9leiK8D2H71TFLy2soFxWsG51uS9wH7xNTitnAcuHaem+Vjs
+	mQdwBz3iPjwVhFPivnc20xUQuHUbjiuSrh4UEBY5aYZSPDWiAsEpiq4POln2FI4txtfb7xHTYr1
+	NFMjZqNofwEWGHV5E2+EFqOTy1xYdwrFYgX4pyBAuWinPsmhtlVuWrEKwKqqRXxSqbqReJphMmX
+	8irnu9VmnkG2+th59djgGN6dihUDHgMJebeI4votNDm1g7rxa9/eJyoI6SvDHYEw548K4DAUbrD
+	5f/+oW/i8JeBpyIHvdUpCwhT4bMXj+HzksDOjF3Jpr8b2jGsSRBx+QKCkfmFgpWZCWEiQtLuw/u
+	+18kQCgeP0v3t0c4VooEYIOQrDnI/ppwVAiw==
+X-Received: by 2002:a5d:5589:0:b0:4a7:e4c7:2775 with SMTP id ffacd0b85a97d-4e04912d27fmr5602144f8f.45.1796854148725;
+        Wed, 09 Dec 2026 14:09:08 -0800 (PST)
+X-Received: by 2002:a5d:5589:0:b0:4a7:e4c7:2775 with SMTP id ffacd0b85a97d-4e04912d27fmr5602112f8f.45.1796854148248;
+        Wed, 09 Dec 2026 14:09:08 -0800 (PST)
+Received: from vschneid-thinkpadt14sgen2i.remote.csb (213-44-135-146.abo.bbox.fr. [213.44.135.146])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e16a450786sm3209534f8f.32.2026.12.09.14.09.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:08:20 -0800 (PST)
-Date: Wed, 9 Dec 2026 14:08:19 -0800
-From: Joe Damato <joe@dama.to>
-To: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	Youling Tang <youling.tang@linux.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Youling Tang <tangyouling@kylinos.cn>,
-	Nikolay Borisov <nik.borisov@suse.com>
-Subject: Re: [PATCH] x86/cpu: Use prefetcht0 for prefetch() on 64-bit
-Message-ID: <axnRUyNyQNMUXgh2@devvm20253.cco0.facebook.com>
-References: <20261103060658.696994-1-martin.ankerl@gmail.com>
+        Wed, 09 Dec 2026 14:09:07 -0800 (PST)
+From: Valentin Schneider <vschneid@redhat.com>
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, Ingo Molnar
+ <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli
+ <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
+ <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
+ <mgorman@suse.de>, K Prateek Nayak <kprateek.nayak@amd.com>, Barry Song
+ <baohua@kernel.org>, Yicong Yang <yangyicong@hisilicon.com>, "Gautham R.
+ Shenoy" <gautham.shenoy@amd.com>, Tim Chen <tim.c.chen@linux.intel.com>,
+ linux-kernel@vger.kernel.org
+Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Subject: Re: [PATCH v2] sched/topology: Fix sd_share_id of CPUs without a
+ cluster domain
+In-Reply-To: <20261208172817.272007-1-keisuke.nishimura@inria.fr>
+References: <20261208172817.272007-1-keisuke.nishimura@inria.fr>
+Date: Wed, 09 Dec 2026 23:09:06 +0100
+Message-ID: <xhsmhik12nm2l.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,88 +123,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261103060658.696994-1-martin.ankerl@gmail.com>
+Content-Type: text/plain
 
-On Tue, Nov 03, 2026 at 07:06:20AM +0100, Martin Leitner-Ankerl wrote:
-> x86-64 does not define ARCH_HAS_PREFETCH, so prefetch() from
-> <linux/prefetch.h> is just __builtin_prefetch(). The kernel builds with
-> -mno-sse, and clang then drops __builtin_prefetch() without a warning,
-> while gcc emits prefetcht0. An x86-64 defconfig vmlinux has 8
-> prefetcht0 with clang 22.1.8, all from inline assembly, and 62 with gcc
-> 16.2.1. Also prefetch_range() is empty on x86-64 with any compiler, it
-> needs ARCH_HAS_PREFETCH.
-> 
-> Give x86-64 its own prefetch(), a prefetcht0 in inline assembly, which
-> every x86-64 CPU has, and define ARCH_HAS_PREFETCH for 64-bit too. Not
-> the 32-bit alternative: it becomes prefetchnta on CPUs with SSE, a
-> non-temporal prefetch, which would change what gcc builds emit today.
-> 
-> Afterwards clang's vmlinux has 57 prefetcht0, the new ones in 34
-> functions, e.g. __blk_mq_alloc_requests(), prepend_path(),
-> __alloc_skb(), tcp_ack() and the receive paths of e1000, tg3, sky2,
-> r8169 and forcedeth. gcc's stay at 62. With gcc 16.2.1, prefetch_range()
-> adds 16 to hfi1's receive functions and 8 to scsi_debug, which a
-> defconfig does not build. Youling Tang proposed to define
-> ARCH_HAS_PREFETCH in <linux/prefetch.h> instead [1].
-> 
-> KVM guest with one CPU on a Ryzen 9 7950X at a fixed 4.5 GHz, clang
-> 22.1.8, 6 boots per kernel in turns, ns per call, median (range):
-> 
->                     before                 after
->   io_uring IOPOLL   680.1 (679.6..684.6)   664.9 (663.1..668.4)   -2.3%
->   getcwd()          912.9 (912.0..1019.4)  901.4 (900.1..907.3)   -1.3%
-> 
-> IOPOLL reads 4 KiB from null_blk, 32 per submit; getcwd() is 40
-> directories deep. Built with gcc, where both kernels have the same
-> prefetches, the two differ by +0.4% and 0.0%. pread() with O_DIRECT, UDP
-> and TCP over loopback, times() and clock_gettime() change no more than
-> that. Unfortunately the NIC receive paths need real hardware, so they
-> are not measured.
-> 
-> Fixes: ab483570a13b ("x86 & generic: change to __builtin_prefetch()")
-> Link: https://lore.kernel.org/20240529032059.899347-2-youling.tang@linux.dev/ # [1]
-> Cc: Youling Tang <tangyouling@kylinos.cn>
-> Cc: Nikolay Borisov <nik.borisov@suse.com>
-> Signed-off-by: Martin Leitner-Ankerl <martin.ankerl@gmail.com>
+On 08/12/26 18:28, Keisuke Nishimura wrote:
+> @@ -720,13 +719,15 @@ static void update_top_cache_domain(int cpu)
+>       rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
+>
+>       sd = lowest_flag_domain(cpu, SD_CLUSTER);
+> -	if (sd)
+> +	if (sd) {
+>               id = cpumask_first(sched_domain_span(sd));
+> -
+> +	} else {
+> +		sd = rcu_dereference_sched_domain(cpu_rq(cpu)->sd);
+> +		id = sd ? cpumask_first_and(cpu_smt_mask(cpu), sched_domain_span(sd)) : cpu;
+> +	}
 
-I could be mistaken, but AFAICT this patch was not yet applied. My testing on
-real hardware shows a very significant impact.
+That works, but it really shows that we want this be a transitive-down
+property of the CLUSTER level, which I think pre-degeneration processing
+handles better - I know, I know; but I went and wrote it and I think it
+expresses the requirements of cpus_share_cache() better. What do you think?
+(blatantly untested)
 
-I don't want to steal Martin's thunder, but if the x86 folks want anything
-addressed before this can be applied, I'd be happy to help in any capacity from
-sending an updated patch (assuming Martin can't/doesn't want to) to testing on
-real hardware; please let me know how I can help.
+---
 
-I ran into this independently while testing an mlx5 RX prefetch patch
-[1] on a clang-built kernel (clang 21.1.7): the patch's prefetches were
-missing from the binary, and so were the existing net_prefetch() calls
-in the mlx5 RX path. A gcc build of the same mlx5 en_rx.o has 11 prefetcht0
-from prefetch()/net_prefetch(); the clang build has none.
+diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
+index c6337416d03d7..3dabdafe44817 100644
+--- a/kernel/sched/sched.h
++++ b/kernel/sched/sched.h
+@@ -2247,6 +2247,9 @@ queue_balance_callback(struct rq *rq,
+ #define rcu_dereference_sched_domain(p) \
+ 	rcu_dereference_all_check((p), lockdep_is_held(&sched_domains_mutex))
+ 
++#define __for_each_domain(start_sd, tmp_sd) \
++	for (tmp_sd = start_sd; tmp_sd; tmp_sd = tmp_sd->parent)
++
+ /*
+  * The domain tree (rq->sd) is protected by RCU's quiescent state transition.
+  * See destroy_sched_domains: call_rcu for details.
+@@ -2254,9 +2257,8 @@ queue_balance_callback(struct rq *rq,
+  * The domain tree of any CPU may only be accessed from within
+  * preempt-disabled sections.
+  */
+-#define for_each_domain(cpu, __sd) \
+-	for (__sd = rcu_dereference_sched_domain(cpu_rq(cpu)->sd); \
+-			__sd; __sd = __sd->parent)
++#define for_each_domain(cpu, tmp_sd) \
++	__for_each_domain(rcu_dereference_sched_domain(cpu_rq(cpu)->sd), tmp_sd)
+ 
+ /* A mask of all the SD flags that have the SDF_SHARED_CHILD metaflag */
+ #define SD_FLAG(name, mflags) (name * !!((mflags) & SDF_SHARED_CHILD)) |
+diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
+index 6b9f8292f6418..504bb7fc569d3 100644
+--- a/kernel/sched/topology.c
++++ b/kernel/sched/topology.c
+@@ -702,14 +702,11 @@ static void update_top_cache_domain(int cpu)
+ {
+ 	struct sched_domain_shared *sds = NULL;
+ 	struct sched_domain *sd;
+-	int id = cpu;
+ 	int size = 1;
+ 
+ 	sd = highest_flag_domain(cpu, SD_SHARE_LLC);
+ 	if (sd) {
+-		id = cpumask_first(sched_domain_span(sd));
+ 		size = cpumask_weight(sched_domain_span(sd));
+-
+ 		/* If sd_llc exists, sd_llc_shared should exist too. */
+ 		WARN_ON_ONCE(!sd->shared);
+ 		sds = sd->shared;
+@@ -719,17 +716,6 @@ static void update_top_cache_domain(int cpu)
+ 	per_cpu(sd_llc_size, cpu) = size;
+ 	rcu_assign_pointer(per_cpu(sd_llc_shared, cpu), sds);
+ 
+-	sd = lowest_flag_domain(cpu, SD_CLUSTER);
+-	if (sd)
+-		id = cpumask_first(sched_domain_span(sd));
+-
+-	/*
+-	 * This assignment should be placed after the sd_llc_id as
+-	 * we want this id equals to cluster id on cluster machines
+-	 * but equals to LLC id on non-Cluster machines.
+-	 */
+-	per_cpu(sd_share_id, cpu) = id;
+-
+ 	sd = lowest_flag_domain(cpu, SD_NUMA);
+ 	rcu_assign_pointer(per_cpu(sd_numa, cpu), sd);
+ 
+@@ -761,6 +747,24 @@ cpu_attach_domain(struct sched_domain *sd, struct root_domain *rd, int cpu)
+ 	struct rq *rq = cpu_rq(cpu);
+ 	struct sched_domain *tmp;
+ 
++	/*
++	 * SD_CLUSTER represents real underlying hardware properties, but may
++	 * be degenerated out due to hotplug or topology layouts, e.g. SMT and
++	 * CLUSTER spans are the same so CLUSTER gets degenerated.
++	 *
++	 * keeping CLUSTER domains alive in such cases doesn't make sense, but
++	 * they still carry relevant information for cpus_share_resources(), so
++	 * record that before degeneration.
++	 */
++	if (static_branch_unlikely(&sched_cluster_active)) {
++		__for_each_domain(sd, tmp) {
++			if (tmp->flags & SD_CLUSTER) {
++				per_cpu(sd_share_id, cpu) = cpumask_first(sched_domain_span(tmp));
++				break;
++			}
++		}
++	}
++
+ 	/* Remove the sched domains which do not contribute to scheduling. */
+ 	for (tmp = sd; tmp; ) {
+ 		struct sched_domain *parent = tmp->parent;
 
-I backported this patch to a 6.16 kernel and measured it on a NIC
-receive path: Xeon Gold 6548N (Emerald Rapids, DDIO on), ConnectX-7 at
-200G, 24 queues, one per core, a chain of XDP programs doing XDP_TX,
-678B average packets from a traffic generator.
-
-18 Mpps (97 Gb/s), no RX drops either way:
-
-                               before     after
-  prefetcht0/packet              0.01      2.01
-  softirq, % of 24 cores         47.3      38.4
-  cycles/packet                  2423      2046   -16%
-  instructions/packet            5273      5247
-  IPC                            2.17      2.57
-  L3 misses/packet               2.12      0.57
-
-For comparison, the mlx5 prefetch lookahead patch [1] on top of this one,
-reduces softirq to ~34% and cycles/packet to 1752, at 18 Mpps.
-
-The 2 prefetches per packet are the existing net_prefetch() on the
-packet in mlx5e_skb_from_cqe_mpwrq_linear(), now emitted.
-
-Tested-by: Joe Damato <joe@dama.to>
-
-[1] https://lore.kernel.org/netdev/20261104195241.1883539-1-antonio@mandelbit.com/
-[2] https://lore.kernel.org/netdev/axnLW8wP1VYcqxLT@devvm20253.cco0.facebook.com/
