@@ -1,71 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781910;
-	b=hTKfP2n6JZ8JCtuq+GKxtTDidU98dXwxFzFP7AY8WqE2y9DEiBJ3uvyM5RSMXTXOolMO
-	 TgUyejS7e18sbloDEEv6EJZ6K6xEuvwiFi/iVfXpkr9KPzeUyHfciWBC2EOXtYnbvxPI9
-	 H6BGNDf18rrDAUgNHwTXiPl/m+V3RE8j3Ki4cIaBR2Np9Q8PdeUL+JJspyM6XgbMTgxYO
-	 jRewzKA7JMlNKi8Q+n2ggym1bo7RyytViMW28KjrRNRhisKLqA8DYX2/VWYlU+1D4OCJY
-	 P356xwFXdaiinUP3asX9XavryDX0nD/UaLFFfzAfyAOupVA7YiNLhITbnGvuyJaweaQ==
+	t=1796781950;
+	b=25+X9mr80MSpO98G8jbUGYnvh6d0ZFfz1JQBURkbyop2x9E+39qlJXdXM/FuE3OG7sBD
+	 9XFSrXEY6g0CfB+B8KhpFpvXfZ5fkkUUfy/X/bBBO7yvVyGClfa4gV/Uu3wcc2G7ggaPA
+	 0c7EXlTFdPZzx1OaTpDPrWaV6YTRuA6D5EJMpLERyKgL0TmDE2NTIwMbKqiaUmJ6d4lqK
+	 PKioaGajwLD87NzK+Ix6OP8sWVk+9bjPraaSRAynIl9DhZPREW5eGntYwClWXIjz2PXvl
+	 eSNZ74RQ/GI2vU8YrCE4rXkZePPW1zVDxHTWe9lmpAw2xHoFWjPzywvU6SU2Fr4f3Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781950;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pq+dJ3dFm8KrhFVAwDzaxsTaeyA8ja/l1OTYKZNRC0s=;
-	b=tIsLW5M/vKES9AiKdRlcxXm/zU+atYwKqoX/WWHGvBINR31EBupVWfeiJ6rKfagAlfG2
-	 J5kAhLo99E8Isf4UG916Hvjwu8tyewo/bqgzEOu82ZtT7kKBV1tNaMbic0O16p19nK3LO
-	 BPGzlUWoi4iZcHUQ2w6nWnXBIxQAfe22n5NeQhcz2dTLrygnGSWKBPNVWT0Vf40YDDAC4
-	 oQDQXHnU/J7595hRGKCk4Qr/q3IhEqtC11MOxhGf3SBFEV3KZue+TDS1LG5cX1D2bg8ya
-	 BeEgLa2ScLIxpHOv8+ms13wxXs/LbbzBdS2JTqs3/gmsM25qGbb+4H2WLtxwvUboRNA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gsnCpAk4yUgIY+0QhUkAtBaRQpSXWTkjJX8hANbXmQs=;
+	b=3SEtwby4CR3WyfEdHc6jMPh+vgAfg8qz8FDNKRC7FNGZddX/WVZM62JfojvT+GhOGW0Y
+	 hdWWDtNlNMGSIomjRyzSObMtAc6qe0czo8I0HzOQvfp6b90ZOscUvqMn1qeizFDeVwID1
+	 +AGo/FEj03THGnZIrJXStVqdSXSg0wWavS9LtELR1+JQYsHwHXIlhwNXQV8KbJLxusVkj
+	 SR2Gg8lCw1+2CKyqXdRCpTlP5w8n5STXL0xXrg7uOcwmUNoFRTHENbnV9FjtCbRIK/kTf
+	 +zGyOdGWbsP0BgJXoKLTg3MyCFUFJTvAJdEVCb18LQUUZgqWgKX+ehSw5PrpaO8j6/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ov5tAz4B;
-	arc=none smtp.remote-ip=91.218.175.50
-Received: from mta0.migadu.com (out-50.mta0.migadu.com [91.218.175.50])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e2X+toET;
+	arc=none smtp.remote-ip=95.215.58.100
+Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D932D606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D932D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B284606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B284606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ov5tAz4B
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=e2X+toET
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=583jNNzPWxrbNoEW29OYPwxvhHxtPFX1FHJ6E0K2Fcg=;
+DKIM-Signature: a=rsa-sha256; bh=h/C7O1nRmDLXCb7cJkrUnGSht0aFFgYFdr10ufmN7P8=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796781907; v=1; x=1797386707;
- b=ov5tAz4B0wgt7zgszPA2bmZLxmd45didwejD5A6bqMVY5HCDlSn0nxLs4UBlG7iBTYzgnRC9
- NNxbUudYBqkv2T/n0I8WuKrBui2j4BH1X4x2bHQm3wBp7rnusBfLU9HQtA4b5FB92wIS7NX7Z5f
- 8p0on57lw6R67DmsncY0IiWc=
+ t=1796781948; v=1; x=1797386748;
+ b=e2X+toETa+jnEbCx2dMifsdXCwmUP0icwgc2AhG1xOpPd3rtUGxh9mVN0zS6NMymQrNKMdlO
+ bcYb0pziqHCm83thZDY2yvHmT1TSXw1pFbFYXSywDX1QvPVRwSVjO0U69imVGTJTpwDEdd83tF1
+ imHxqbouZAdVnVMy5docj6EA=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 5db3bee392f70d7c;
-	Wed, 09 Dec 2026 02:05:04 +0000
-X-Mizu-Trace-ID: 5db3bee392f70d7c
+Received: by smtp.migadu.com with ESMTPS id 6d37262c78c28253;
+	Wed, 09 Dec 2026 02:05:47 +0000
+X-Mizu-Trace-ID: 6d37262c78c28253
 X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 10:04:59 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/3] x86/crash: Reserve crashkernel=size@offset at
- 1M-aligned offsets again
-Message-ID: <axi3S2eSPGRh5D4J@fedora>
-References: <cover.1796764253.git.chris@chrisdown.name>
- <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
+Message-ID: <12c516ca-d2a3-4ad5-9f55-addd7b5de5cd@linux.dev>
+Date: Wed, 9 Dec 2026 11:05:36 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,106 +58,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <938034baad21299a511a209feb01dac97e8adb9e.1796764253.git.chris@chrisdown.name>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
+ /proc/sys/kernel/printk writes
+To: Petr Mladek <pmladek@suse.com>
+Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
+ Steven Rostedt <rostedt@goodmis.org>,
+ Sergey Senozhatsky <senozhatsky@chromium.org>, linux-kernel@vger.kernel.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
+References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+ <axhNCyVB6UzOxJe9@pathway.suse.cz>
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+In-Reply-To: <axhNCyVB6UzOxJe9@pathway.suse.cz>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 12/08/26 at 04:38pm, Chris Down wrote:
-> Since x86 moved to the generic crashkernel reservation code in v6.7,
-> crashkernel=size@offset fails for any offset that isn't a multiple of
-> 16M. For example, on a 4G x86-64 guest booted with nokaslr, where we
-> easily have over 1G of free memory:
+On 2026/12/9 at 3:31 Petr Mladek wrote:
+> On Fri 2026-11-27 16:15:48, Xuanqiang Luo wrote:
+>> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>>
+>> When console logging is temporarily disabled via syslog(2)
+>> SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
+>> do_syslog() stores console_loglevel in saved_console_loglevel and later
+>> restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
+>> plymouth-quit).
+>>
+>> Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
+>> re-enabling logging") clears saved_console_loglevel on
+>> SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
+>> implicitly re-enables console logging. However, /proc/sys/kernel/printk
+>> uses proc_dointvec() directly and leaves saved_console_loglevel stale.
+>> If systemd-sysctl sets kernel.printk (e.g., "4 4 1 7") while console
+>> logging is disabled during boot, a later SYSLOG_ACTION_CONSOLE_ON
+>> silently overwrites console_loglevel back to the old saved value (e.g.,
+>> 7), flooding slow serial consoles with notice/info messages.
+>>
+>> Move saved_console_loglevel to file scope and wrap proc_dointvec() in
+>> printk_sysctl_set_loglvl() to reset saved_console_loglevel to
+>> LOGLEVEL_DEFAULT on successful writes
 > 
->     crashkernel=256M@1000M
->     crashkernel reservation failed - memory is in use.
+> This is good.
 > 
->     crashkernel=256M@1024M
->     crashkernel reserved: 0x0000000040000000 - 0x0000000050000000 (256 MB)
+>> , while leaving it intact on reads,
+>> empty/invalid writes, and non-zero-offset writes ignored under
+>> SYSCTL_WRITES_STRICT. Because /proc/sys/kernel/printk always writes
+>> starting at console_loglevel, valid offset-0 writes clear
+>> saved_console_loglevel even when re-writing the current loglevel (e.g.,
+>> kernel.printk = "1 4 1 7"), matching SYSLOG_ACTION_CONSOLE_LEVEL
+>> semantics (at the cost of also clearing it if a caller rewrites
+>> console_loglevel solely to adjust later fields).
 > 
-> As you can see, the messaging we give to users here is a bit janky too,
-> that's fixed in the next patch.
-> 
-> The bug likely went unnoticed since the usual offsets are multiples of
-> 16M, but nevertheless this means that a command line that worked up to
-> v6.6 may have silently stopped working.
-> 
-> Before the conversion, x86's reserve_crashkernel() only used CRASH_ALIGN
-> when it searched for a region itself, and asked memblock for 1M
-> alignment when the user gave an offset. arm64, riscv and loongarch
-> already used their CRASH_ALIGN for both, so x86 is the only architecture
-> whose accepted offsets changed.
-> 
-> To fix this, let's add CRASH_FIXED_BASE_ALIGN. This is the alignment
-> reserve_crashkernel_generic() asks for when the user gives an offset,
-> and it defaults to CRASH_ALIGN, so other architectures are unaffected.
-> x86 sets it to 1M, which restores the pre-v6.7 behaviour.
-> 
-> Fixes: 9c08a2a139fe ("x86: kdump: use generic interface to simplify crashkernel reservation code")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  arch/x86/include/asm/crash_reserve.h | 2 ++
->  include/linux/crash_reserve.h        | 3 +++
->  kernel/crash_reserve.c               | 4 +++-
->  3 files changed, 8 insertions(+), 1 deletion(-)
+> This is a lot of words which are hard to follow. It might be enough to
+> say that the saved value is cleared only when a new one is set.
 
-Acked-by: Baoquan He <baoquan.he@linux.dev>
+Hi Petr, thanks a lot for taking such a close look and for all the
+suggestions.
 
+Yeah, I definitely got too wordy there. I will trim the changelog in v2.
+
+>> Serialize saved_console_loglevel and console_printk[] updates across
+>> do_syslog() and /proc/sys/kernel/printk with a dedicated
+>> console_loglevel_lock mutex
 > 
-> diff --git a/arch/x86/include/asm/crash_reserve.h b/arch/x86/include/asm/crash_reserve.h
-> index 047f638a766d..b5dafc771325 100644
-> --- a/arch/x86/include/asm/crash_reserve.h
-> +++ b/arch/x86/include/asm/crash_reserve.h
-> @@ -5,6 +5,8 @@
->  /* 16M alignment for crash kernel regions */
->  #define CRASH_ALIGN             SZ_16M
->  
-> +#define CRASH_FIXED_BASE_ALIGN  SZ_1M
-> +
->  /*
->   * Keep the crash kernel below this limit.
->   *
-> diff --git a/include/linux/crash_reserve.h b/include/linux/crash_reserve.h
-> index 30864d90d7f5..5c8cce363147 100644
-> --- a/include/linux/crash_reserve.h
-> +++ b/include/linux/crash_reserve.h
-> @@ -46,6 +46,9 @@ static inline bool arch_add_crash_res_to_iomem(void)
->  #ifndef CRASH_ALIGN
->  #define CRASH_ALIGN			SZ_2M
->  #endif
-> +#ifndef CRASH_FIXED_BASE_ALIGN
-> +#define CRASH_FIXED_BASE_ALIGN		CRASH_ALIGN
-> +#endif
->  #ifndef CRASH_ADDR_LOW_MAX
->  #define CRASH_ADDR_LOW_MAX		SZ_4G
->  #endif
-> diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
-> index eee37a11380c..d3364242e3a9 100644
-> --- a/kernel/crash_reserve.c
-> +++ b/kernel/crash_reserve.c
-> @@ -393,11 +393,13 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
->  					bool high)
->  {
->  	unsigned long long search_end = CRASH_ADDR_LOW_MAX, search_base = 0;
-> +	unsigned long long align = CRASH_ALIGN;
->  	bool fixed_base = false;
->  
->  	/* User specifies base address explicitly. */
->  	if (crash_base) {
->  		fixed_base = true;
-> +		align = CRASH_FIXED_BASE_ALIGN;
->  		search_base = crash_base;
->  		search_end = crash_base + crash_size;
->  	} else if (high) {
-> @@ -406,7 +408,7 @@ void __init reserve_crashkernel_generic(unsigned long long crash_size,
->  	}
->  
->  retry:
-> -	crash_base = memblock_phys_alloc_range(crash_size, CRASH_ALIGN,
-> +	crash_base = memblock_phys_alloc_range(crash_size, align,
->  					       search_base, search_end);
->  	if (!crash_base) {
->  		/*
-> -- 
-> 2.56.1
+> Using mutex for synchronizing few assigments look like an overkill.
+> Sleeping locks are typically used to synchronize non-trivial
+> operations.
 > 
+> Simple spink_lock would be better.
+
+Actually, I felt a mutex was a bit heavy too. The reason I didn't use a
+spinlock directly is that when I checked kernel/sysctl.c,
+proc_dointvec() calls kmemdup(..., GFP_KERNEL) when
+table->maxlen > sizeof(int), so it can sleep. If we end up keeping a
+lock, I can move the parsing outside the spinlock. Though if we go with
+your force_minimum_loglevel idea below, I guess we won't need a lock at
+all.
+
+>> (using READ_ONCE/WRITE_ONCE for console_loglevel to match proc_dointvec())
+> 
+> This does not explain why READ_ONCE/WRITE_ONCE is there. On the 1st
+> look, using READ_ONCE/WRITE_ONCE in a code synchronized by mutex
+> does not make much sense.
+> 
+> On the 2nd look, the READ_ONCE/WRITE_ONCE actualy make sense
+> because console_loglevel is read without taking any
+> locks in several other code paths, especially in
+> suppress_message_printing(). So, this is the reason and this is
+> also why proc_dointvec() uses the READ_ONCE/WRITE_ONCE.
+
+Right, I didn't explain the reason well there. As you suggested below,
+for v2 I will split the READ_ONCE()/WRITE_ONCE() changes into a
+separate patch and explain that they pair with lockless readers like
+suppress_message_printing().
+
+>> , keeping syslog_lock scoped
+>> to ringbuffer reader state and avoiding contention or lock-ordering
+>> dependencies with syslog readers and console registration.
+> 
+>> --- a/kernel/printk/printk.c
+>> +++ b/kernel/printk/printk.c
+>> @@ -1737,11 +1737,17 @@ static void syslog_clear(void)
+>>   	mutex_unlock(&syslog_lock);
+>>   }
+>>   
+>> +/*
+>> + * Protects @saved_console_loglevel and serializes syslog(2) and
+>> + * /proc/sys/kernel/printk updates to console_printk[].
+>> + */
+>> +static DEFINE_MUTEX(console_loglevel_lock);
+>> +static int saved_console_loglevel = LOGLEVEL_DEFAULT;
+>> +
+>>   int do_syslog(int type, char __user *buf, int len, int source)
+>>   {
+>>   	struct printk_info info;
+>>   	bool clear = false;
+>> -	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
+>>   	int error;
+>>   
+>>   	error = check_syslog_permissions(type, source);
+>> @@ -1782,26 +1788,32 @@ int do_syslog(int type, char __user *buf, int len, int source)
+>>   		break;
+>>   	/* Disable logging to console */
+>>   	case SYSLOG_ACTION_CONSOLE_OFF:
+>> +		mutex_lock(&console_loglevel_lock);
+>>   		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
+>> -			saved_console_loglevel = console_loglevel;
+>> -		console_loglevel = minimum_console_loglevel;
+>> +			saved_console_loglevel = READ_ONCE(console_loglevel);
+>> +		WRITE_ONCE(console_loglevel, minimum_console_loglevel);
+>> +		mutex_unlock(&console_loglevel_lock);
+> 
+> Sigh, this is rather complicated. An easier solution might be to
+> introduce a variable similar to "ignore_loglevel", e.g.
+> 
+> static bool __read_mostly force_minimum_loglevel;
+> 
+> Then this code can be as simple as:
+> 
+> 	case SYSLOG_ACTION_CONSOLE_OFF:
+> 		force_minimum_loglevel = true;
+> 		break;
+
+Yeah, this is much cleaner, since we can drop both
+saved_console_loglevel and the lock.
+
+I went through the console_loglevel users in the tree with this
+approach in mind, and ran into a few things I'm not completely sure
+about:
+
+First is console_verbose() (called on panic, oops, watchdog, etc.).
+Right now, if the system crashes while dmesg -D is active (for instance
+during boot under Plymouth), console_verbose() bumps console_loglevel
+so the backtrace still makes it to the console. With
+force_minimum_loglevel, I think console_verbose() would also need to
+clear force_minimum_loglevel (when !printk_console_no_auto_verbose),
+otherwise non-KERN_EMERG messages during a panic/oops would still be
+suppressed.
+
+Then there are paths that write console_loglevel directly, like
+sysrq_handle_loglevel() (Alt-SysRq-0..9), sysrq_handle_{term,kill}(),
+and kdb. While force_minimum_loglevel is true, changing the loglevel
+via SysRq wouldn't actually take effect unless those paths clear it as
+well.
+
+One more thing I noticed is a user-visible difference on reads: today,
+after dmesg -D, reading /proc/sys/kernel/printk shows
+minimum_console_loglevel as the first value (which also matches
+man 2 syslog). If we leave console_loglevel untouched, reads will keep
+showing the original value unless we also override the first field on
+reads in printk_sysctl_set_loglvl().
+
+I'm honestly a bit unsure which way is better. Would you rather go with
+force_minimum_loglevel and handle those cases too, or stick with
+saved_console_loglevel and a spinlock?
+
+>>   		break;
+>>   	/* Enable logging to console */
+>>   	case SYSLOG_ACTION_CONSOLE_ON:
+>> +		mutex_lock(&console_loglevel_lock);
+>>   		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
+>> -			console_loglevel = saved_console_loglevel;
+>> +			WRITE_ONCE(console_loglevel, saved_console_loglevel);
+>>   			saved_console_loglevel = LOGLEVEL_DEFAULT;
+>>   		}
+>> +		mutex_unlock(&console_loglevel_lock);
+>>   		break;
+> 
+> This could be:
+> 
+> 	case SYSLOG_ACTION_CONSOLE_ON:
+> 		force_minimum_loglevel = false;
+> 		break;
+> 
+> 
+>>   	/* Set level of messages printed to console */
+>>   	case SYSLOG_ACTION_CONSOLE_LEVEL:
+>>   		if (len < 1 || len > 8)
+>>   			return -EINVAL;
+>> +		mutex_lock(&console_loglevel_lock);
+>>   		if (len < minimum_console_loglevel)
+>>   			len = minimum_console_loglevel;
+>> -		console_loglevel = len;
+>> +		WRITE_ONCE(console_loglevel, len);
+> 
+> The WRITE_ONCE is good. But it is should be added in a separate patch.
+> 
+>>   		/* Implicitly re-enable logging to console */
+>>   		saved_console_loglevel = LOGLEVEL_DEFAULT;
+> 
+> The variable saved_console_loglevel won't be needed anymore.
+> 
+>> +		mutex_unlock(&console_loglevel_lock);
+>>   		break;
+>>   	/* Number of chars in the log buffer */
+>>   	case SYSLOG_ACTION_SIZE_UNREAD:
+> 
+> Then we could update
+> 
+> static bool suppress_message_printing(int level)
+> {
+> 	int check_console_loglevel;
+> 
+> 	/* ignore_loglevel has historically the highest priority */
+> 	if ((unlikely)ignore_loglevel)
+> 		return false;
+> 
+> 	if ((unlikely)force_minimum_loglevel)
+> 		check_console_loglevel = minimum_console_loglevel;
+> 	else
+> 		check_console_loglevel = READ_ONCE(console_loglevel);
+> 
+> 	return level >= use_console_loglevel;
+> }
+> 
+>> @@ -1855,6 +1867,34 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
+>>   	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
+>>   }
+>>   
+>> +#ifdef CONFIG_SYSCTL
+>> +int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
+>> +			     void *buffer, size_t *lenp, loff_t *ppos)
+>> +{
+>> +	loff_t pos = *ppos;
+>> +	int old_loglevel;
+>> +	int err;
+>> +
+>> +	if (!write)
+>> +		return proc_dointvec(table, write, buffer, lenp, ppos);
+>> +
+>> +	mutex_lock(&console_loglevel_lock);
+>> +	old_loglevel = READ_ONCE(console_loglevel);
+>> +	err = proc_dointvec(table, write, buffer, lenp, ppos);
+>> +	/*
+>> +	 * Implicitly re-enable logging to console. Under SYSCTL_WRITES_STRICT,
+>> +	 * non-zero-offset writes return 0 without updating table->data, so
+>> +	 * require either offset 0 or an observed console_loglevel change.
+>> +	 */
+>> +	if (!err && *lenp &&
+>> +	    (!pos || READ_ONCE(console_loglevel) != old_loglevel))
+> 
+> Why "!pos"? IMHO, the handler is allowed to skip spaces when
+> SYSCTL_WRITES_LEGACY is used. I think that ("!err" && "*lenp") check
+> should be enough to make sure that some values were updated.
+> 
+> Also I would skip the comparison of old_loglevel value.
+> I would assume that a successful write disables the forced minimum_loglevel.
+> 
+>> +		saved_console_loglevel = LOGLEVEL_DEFAULT;
+>> +	mutex_unlock(&console_loglevel_lock);
+> 
+> We will still need this helper function. But I would just do something like:
+> 
+> 	err = proc_dointvec(table, write, buffer, lenp, ppos);
+> 
+> 	/*
+> 	 * Successful write implicitly re-enables logging to the console.
+> 	 * Under SYSCTL_WRITES_STRICT, non-zero-offset writes return 0
+> 	 * without updating table->data, so require some read lenght.
+> 	 */
+> 	if (!err && *lenp)
+> 		force_minimum_loglevel = false;
+
+Oh, about !pos: when I looked at proc_vec() in kernel/sysctl.c, under
+the default SYSCTL_WRITES_STRICT it does:
+
+     if (SYSCTL_USER_TO_KERN(dir)) {
+         if (proc_first_pos_non_zero_ignore(ppos, table))
+             goto out;
+     }
+     ...
+out:
+     *ppos += *lenp;
+
+     return err;
+
+So when a non-zero-offset write gets ignored, it jumps straight to out
+and returns 0 with *lenp still non-zero (not cleared to 0), without
+touching table->data at all. That's why I added the !pos check in v1,
+and the old_loglevel check was just a fallback for
+SYSCTL_WRITES_LEGACY/WARN.
+
+Honestly though, non-zero-offset writes are pretty obscure. If you
+think it's not worth worrying about that edge case, just checking
+(write && !err && *lenp) (so reads don't clear it) is totally fine with
+me, and the code is definitely much cleaner.
+
+Thanks again,
+Xuanqiang
