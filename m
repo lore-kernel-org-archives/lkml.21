@@ -1,47 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836729;
-	b=ctM6tpa6mPmQQIPDAvdabg9FBOv61NOjom6syWotCpA8M3eMwHAzF05k+m6wrHR+rwEE
-	 vzoHSpFjnXkYS5J0njWnq5Ll2h2Ba3y6l9X/39kdhSXMSx+O0RnWWUdv166MVSOUgZDWd
-	 KfU/GD1lLwc41mow61dKnwD4/YeIqRgwAruwOnyEOQkXJJ90HjsqKFf4xJVfZc02jhboz
-	 b3Vkkl5ciimLeIriYfR2Le/jUOqoUq8qvvaW2TArCCUWw3T9dPUBktkKt/x42lZy2qCKp
-	 fgzay/QtAbYQwxVdsP+MwqCCzFZ+WzH0rJm54mB0i54Q8CgIz3Ye89AF0wv2nSP8OBw==
+	t=1796836732;
+	b=oP4vstF/xL+v9/xUP0Q+EwN9zulyiVrBu+ni+5zSFHUFXkwgnBZg2NiJ+11c1/ztfZLm
+	 4YAQEpAQju7X6A8Qde9STsX40vG+kxf4FTq3rN4wG5b5sRxq9FWMa3oXP41+g08C0BZ3P
+	 e263Gx38S17F4RYAEJlIDqI77d72fpOgmLGlMv4nV4sfXmUoQQOlLPqtXpEkZbzrHmIbQ
+	 OUr+O9v6Sm+dsPuPGfpfwHHGaQh8nJuHF9XOmeFufApNJwPlDw3bz0qtlmHnzGFGjwrjD
+	 0UKxrx8TwhDw/5xtJ7ziYgKSLSLrheVO9Gs/qHZuIUPJeM8iGru3n53Iwawz+WjTUDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836732;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nZPw1DM3pHDpXVbFCWqNXqRVOOJbvUI0zXcraByphvM=;
-	b=4GzNOpfTjRpnYCLFMmto4Fg2gXBV352Aaky91SwNbEL03BOkOVVc43q5OkOJ+LO3TowN
-	 bvUSsmj5vUE3AiQvsglRQzCGQ1NyJcER0ZWCYEFQw8ZmLzVoHHhuUeQr7YTK8610KZmWn
-	 S2ADUf9p2WnSISxZ1Trl4c7KPJDyGL9YH/sar04RA9m7+A21Pf2YZP5+9J2+8qlhv+nEC
-	 oiI6qiY+I68/W18aWxf6528p9k6zOtL/tDa3GHJ1j7Y1luez/rrJV0X7EuYuQxDEE43Pj
-	 HHS84B4yXXRmlB9HBb32w//Ap0phaxOThy5NmNq2WjvaIgsqsMOqloVQhWCL1aynrkQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CGKP75uWk2ErZonUOX9UQh5eSoqxMhxUpCVa0qo7Ml4=;
+	b=Nm0Oq4W17CK7ycddQu5TcE50RpqjHURn7eIK8nekFVfjLMo7F2RUzB8AVUWDZxRIHCK3
+	 8p5ijzKUp6vFsafA+0VsHjRAUtdd1FYxVZJKuU0JmFtOGTncbdiIM0Wlgsd0uT7UKMhX3
+	 Sjp4XW2dy2OMJNHVwgBVaYoT1AJqPBl6CRxfN9gIPdf2a4+Pbba/BmcuFO8QbcxWQY6Zs
+	 u295GOGBozwEavjKAFFwqhzqnIQkojnI5edkh72wIBRCOoaxwTEZkIyTEE4JfdDUEe6rv
+	 SjxpIehExYKIhkn86Sva/QkVOA7UbT5/C0fZQr/WOCldlCLHw+RleWqRrVYXB+bp6IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PELos/5J";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe4s5zML;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5722606A31D;
-	Wed,  9 Dec 2026 17:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5EC2606A31D;
+	Wed,  9 Dec 2026 17:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PELos/5J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEED81F0092B;
-	Wed,  9 Dec 2026 17:18:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe4s5zML
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46F71F0092B;
+	Wed,  9 Dec 2026 17:18:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836729;
-	bh=nZPw1DM3pHDpXVbFCWqNXqRVOOJbvUI0zXcraByphvM=;
-	h=From:To:Cc:Subject:Date;
-	b=PELos/5J6FMBjq29ora2IAikd80dHGQyQIatUyVB7+UsRrKfZ4hHFrLkOn81yAhX1
-	 SsQrxHFOPfT9pDRJQS0KJGY4cvW9vjx1UooQFyqBu5S/FYCW3sn8ZHo3runAtN3iYG
-	 6N8BaLElE8onEOWQ89qPfLzIKo2h0GPwlDYyjS8K6gesMH25JEPwfUO8PlGOHuldgL
-	 1VIUlHyroSluxZYfKAUmWRBNoQGBZ8aeCbJ0m4q/g1xheHcn0d19+xas01djNZorIy
-	 /7Cut6FMHJSQggtMLgTNRjz2g96XI8sg7wcfF7/71dvANXsKTu0oFr47BAG4oJ7aSO
-	 8jyXylfyVuaCw==
+	s=k20260515; t=1796836732;
+	bh=CGKP75uWk2ErZonUOX9UQh5eSoqxMhxUpCVa0qo7Ml4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Oe4s5zMLWJrI/57GjvFv46FR+5dbBeJgdeLLXvzvRP08WMuEj/S1VxxlNdQ4LnZbC
+	 3JousOCx8RYU8mrTLpa2JrRvtYMZFsRmAF5B6X+Cryjlacwtc1tboN7Sib5FDs6owF
+	 fE8TLnkrVfyUR8jjvbiF4/S59Xs6cmKyurmByOYctvxXzW4NZNeNcpuAmWG4pVQBAz
+	 59Mip60nRLVU5+KgsQA3IAotvBdl+/BKHenpC1UzQBZJ937c5HD0o+s+E/ait54cZK
+	 NwQ5Ifrqor0SIvvgThGRKnauem29+bIQh4NGZCKKcsdX0N0jtNbVbPlGQNWtpTxSjj
+	 dJs1Vayvqfxiw==
 From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>,
-	linux-perf-users@vger.kernel.org
+To: Namhyung Kim <namhyung@kernel.org>
 Cc: Ingo Molnar <mingo@kernel.org>,
 	Thomas Gleixner <tglx@linutronix.de>,
 	James Clark <james.clark@linaro.org>,
@@ -50,11 +49,14 @@ Cc: Ingo Molnar <mingo@kernel.org>,
 	Adrian Hunter <adrian.hunter@intel.com>,
 	Clark Williams <williams@redhat.com>,
 	linux-kernel@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@kernel.org>
-Subject: [PATCH v6 0/5] perf annotate-data: Cache the per-instruction data type resolution
-Date: Wed,  9 Dec 2026 14:18:38 -0300
-Message-ID: <20261209171843.19834-1-acme@kernel.org>
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: [PATCH v6 1/5] perf annotate-data: Skip the standalone lock prefix line
+Date: Wed,  9 Dec 2026 14:18:39 -0300
+Message-ID: <20261209171843.19834-2-acme@kernel.org>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209171843.19834-1-acme@kernel.org>
+References: <20261209171843.19834-1-acme@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,100 +68,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Five patches: patch 4 memoizes the per-instruction data type resolution
-in perf report/annotate, keyed on (dso, ip) - the walk is a function of
-the instruction, not of the sample, and the types it returns live in the
-dso's type tree, so every map of that dso can share one entry.
+llvm-objdump prints a lock prefix on its own line with the operands on
+the next.  find_disasm_line() already skips it when resolving a sample,
+but __hist_entry__get_data_type() walks it directly for --code-with-type
+and counts it as an instruction with unparsable operands.  A prefix
+carries no operands, so return early instead, matching the sample path.
 
-Patches 1-3 have to come first.  Patch 1 skips the standalone lock prefix
-line llvm-objdump emits, which --code-with-type counted as an instruction
-with unparsable operands.
+Fixes: 30c5a3941d0f1633 ("perf annotate: Implement code + data type annotation")
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/util/annotate.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Those can be cherry-picked first if further discussion about the cache
-is deemed needed.
-
-Patch 2 fixes the code-with-type setup of symbol__annotate_fprintf2():
-an unchecked NULL map and an ignored map_symbol__get_arch() failure.
-Patch 3 passes the annotated map_symbol down where the resolution goes
-through &he->ms while the disasm line it is handed belongs to the symbol
-being printed, which is not the same thing in the annotate browser once
-it navigates into a callee.
-
-Patch 5 adds a dtype-cache debug sublevel: --debug dtype-cache prints a
-utilization summary (lookups, hits, replays, entry counts) at session
-end; =2 adds one line per lookup with the event, CPU, (dso, ip) key,
-sample ip and the verdict reused.
-
-- perf annotate-data: Skip the standalone lock prefix line
-- perf annotate: Guard the code-with-type setup in
-  symbol__annotate_fprintf2()
-- perf annotate: Pass the annotated map_symbol to the data type
-  resolution
-- perf annotate-data: Cache the per-instruction data type resolution
-- perf annotate-data: Print the data type cache lookups
-
-What changed from v5
-(https://lore.kernel.org/r/20261208042054.31225-1-acme@kernel.org):
-
-  - The cache key gains a kind byte (INSN / SAMPLE) so an instruction's
-    verdict and a sample's final verdict cannot share an entry: the early
-    lookup replays SAMPLE, the inner resolver and the TUI look up INSN.
-    A fused sample now caches the verdict from the previous line, so its
-    repeats skip the DWARF reload and disasm scan.  Key 16 -> 24 bytes;
-    peak RSS stays below the uncached build.
-  - New patch 5, the debug mode above: a utilization summary by default
-    (so the hit rate can be read without flooding the terminal), =2 for
-    the per-lookup lines that show the per-CPU/per-event repeats.
-  - Patch 4's "3,700 distinct instructions" was a `--sort dso,ip` row
-    count, but perf parses that as `dso,ipc` (prefix match); the real
-    count is 9,618 instructions reaching the walk, 86,557 walks.  The
-    "a fifth of the keys" clause is dropped for the same reason; the
-    6 MB RSS difference was measured directly.
-  - Patch 1 gets the Fixes tag sashiko asked for (30c5a3941d0f1633);
-    patch 3 gets the same Cc: Namhyung as patch 2 (both fix 7dbe89ca3d54).
-  - Debug: the type name is printed straight into pr_info() (a 64-byte
-    buffer truncated long C++ names), the doc says --stdio/--debug-file
-    rather than the TUI, and the example spacing matches the output.
-
-On the redis capture (560k samples, perf mem record on i7, userspace and
-kernel types) the per-CPU data type report goes from 20.0s to 7.2s and
---sort type from 4.8s to 4.0s; on the kernel-only i7 capture 26.9s to
-9.8s and 7.9s to 6.9s.  Reports byte-identical to the uncached build;
-the data type, annotate and TUI tests pass with and without
-REFCNT_CHECKING=1.
-
-Disclosure: this series was developed with an AI coding assistant.  It
-read the resolution hot path and the annotate browser call chain, wrote
-the cache, the stats replay, the map_symbol plumbing and the debug mode,
-folded the review findings, ran the A/B comparisons, the identity checks
-and the REFCNT_CHECKING=1 build, and measured the per-instruction repeat
-counts.  I reviewed the code and the measurements.
-
-Thanks,
-
-Arnaldo
-
-Arnaldo Carvalho de Melo (5):
-  perf annotate-data: Skip the standalone lock prefix line
-  perf annotate: Guard the code-with-type setup in
-    symbol__annotate_fprintf2()
-  perf annotate: Pass the annotated map_symbol to the data type
-    resolution
-  perf annotate-data: Cache the per-instruction data type resolution
-  perf annotate-data: Print the data type cache lookups
-
- tools/perf/Documentation/perf.txt |   8 +
- tools/perf/ui/browsers/annotate.c |   1 +
- tools/perf/util/annotate.c        | 527 ++++++++++++++++++++++++++++--
- tools/perf/util/annotate.h        |   6 +
- tools/perf/util/debug.c           |   3 +
- tools/perf/util/debug.h           |   1 +
- tools/perf/util/session.c         |   1 +
- 7 files changed, 519 insertions(+), 28 deletions(-)
-
+diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+index e270d16ce1778487..8683c3fde4e70e45 100644
+--- a/tools/perf/util/annotate.c
++++ b/tools/perf/util/annotate.c
+@@ -3003,6 +3003,14 @@ __hist_entry__get_data_type(struct hist_entry *he, const struct arch *arch,
+ 	struct annotated_item_stat *istat;
+ 	int i;
+ 
++	/*
++	 * llvm-objdump puts a lock prefix on its own line, operands on the
++	 * next.  find_disasm_line() skips it for samples; do the same here so
++	 * --code-with-type does not count a prefix as a bad instruction.
++	 */
++	if (ins__is_lock(&dl->ins) && *dl->ops.raw == '\0')
++		return NULL;
++
+ 	istat = annotate_data_stat(&ann_insn_stat, dl->ins.name);
+ 	if (istat == NULL) {
+ 		ann_data_stat.no_insn++;
 -- 
 2.56.0
-
 
