@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855839;
-	b=I5oWwDCV1Wx+dXJiIyqw6DJxTQv5eJhJUovyw3hsEvqoY7/GTeSpMgqUvEFlheQThvWo
-	 LZfZatqj2H0y0NpH8bJLOVcalkduxiGdOL4LnVOR/pZcOxZa7ji9f2XlQ3doL0IJPRlpm
-	 9MngtcQu+eqnpq5yyEM8KcWpYeCYLgQy/IHRfuaSib6kStQHCST5zF5aTVtogC69ujhKp
-	 dzmR7G97GTN8dZJpAE7RkPwwp/AP+VjbiCoPH0L6eHJnSOjZ6ZoVBKpPbXgrqpUi2l0u8
-	 MIAb3grMz0yfrSVxl7lTRty/tivnBxlcB0jwBU7Z43AiixRvC0cyVl5yEyhO4Dt8ipw==
+	t=1796855864;
+	b=g/rdKoETeaHafl1Rse9y/mZ1CDZiOSXMurMFzAnFF3O9kahhXVQo/VrKWpDozCEjkkZd
+	 4LsRy56+EyLKGbUjxXpTLPoHnSm7Gd3JIsGv9gppRIcps+Wd3wXLBjeZEi9iB2i3a0/Fv
+	 e/vF6uJSvjdqalOj3W/Z8uXj/pVrBoklq1VWe6J8xHbH4rpzMXROe+vgXPLQ5xUh48CXX
+	 r+osYTQs2OQaCBVzYtkWEqd99PDgUqSCG3tmCBRrGwoNQvtAp22fP9+0IpVOwcf1Y/MKj
+	 ZLuWQh4Uah1xTjAqtFDQuDJEjxVniTP3RdEug1EzM1ZQRqR6D6HECOGogbFUDIXRVnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855839;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=iScCUGJ63GjZLhHTgpNS5lfrHHX2Y3xLzlWa40KMQuM=;
-	b=OurwoD0XN0fTYzwxEOoyEPXhIozNriGlf+YiATKTczBhd4DEYH6vRql+8lJM8HPyDqPY
-	 I7iuwb2VH/JzY5X2OvhmPIEBR7wD/oQ7mnKkAFxaWJCvIIaWDMtNdTtPsHqof12In1FSH
-	 3p0eQnDv6xYDtT0TRYDjwHCjHBFFxHctxFZ0EDDv3mOF3eM6TIOpjio2uysBXVpELKXOU
-	 spiT9/+k7/mbpPE+uTzitpL5ib+DFoyIXZT8sXtfQPc3Qvcvnw9OTX83UbD/BBPRkkkk4
-	 wTwDCsSX4noJeB4ejlRjRRzHkRwegb+CPBwJYaYKvR0hps5K9oe/9dAADHnEVGkeM7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855864;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=zyr++dxUEiPizlpzwrnBan5NOFdHSKjVQIQaPRtfKnM=;
+	b=mBgB/WUfKzHaBKO/GRpUjTMzEdH/JjdsrGZzYeH2LqmpYnim7kNzuVkzzxnLQ9NaZ07/
+	 YKTzZGYScuRyxjJ5TyVxI43fMr+DpsPxW6CFTFRGsFkZSRQ70hZC9/S4k4aSDfyMzE2lO
+	 /1Y5NiUI0lVkEvbtq2bCRO5PvVl6lsOvkynEikelJPBwyAWQRCd2Y9gMcH4tjDJfjOr6I
+	 9eTJFvco/SP3rHOU3CfjWjnITIFbRfUFirGoMddIG1UKhx3VlgkGFptln8A7cwLz3D1uB
+	 Htnb+8LL/YIoWFxNa3hD5hznUI/x9A3QjBc6MFbL+TCdir38TkcnpiDAOAR1rAa3hdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uLJyjL9G;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0idAbf67;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="glOCu/wA";
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7D3606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:37:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C7D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388BE606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388BE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uLJyjL9G;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=0idAbf67
-Date: Wed, 09 Dec 2026 22:37:14 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796855836;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iScCUGJ63GjZLhHTgpNS5lfrHHX2Y3xLzlWa40KMQuM=;
-	b=uLJyjL9GEsCloiX9P1ZSf5cDWuVnqgT6krmvknT2ey48BAICmNKCxPCAP4ElWQrgDiTmyR
-	ZoUIfWO7SOEguqcMySx9sYlEa9aZ9B08n4Ri6+9xgZc1vZZOR3eIG0dHbvCctLjb8RvwJY
-	m+A69vCU3YNQpsDsEgM32r1LXNb9hHXjn9xoK2Sg9SWWNFE+VLbt7LleSzuQMS0C2xh2/2
-	zg3DPgmoYYKT2vr1owuah57ICd0HCjP4iTvRfh0ZOb7BCOcgDu2/apW3aorQYB4pGzc/8X
-	pe3tLJbCmMBBVDMV55/8uS7pyYYv8iul3df6PQI3sw1Gh8h+aFS1XxEUZADSBg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796855836;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iScCUGJ63GjZLhHTgpNS5lfrHHX2Y3xLzlWa40KMQuM=;
-	b=0idAbf673hc4SvqjoNrV5DU4Np08U1pHp+xO4slQDJpn5ZhG8wlEPR4zuiMEQO9gKgA6yC
-	0njxKNOMQKgzwwAA==
-From:
- clocksource-bot for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-kernel@vger.kernel.org
-Subject: [clocksource: timers/drivers/next]
- clocksource/drivers/mips-gic-timer: Remove remaining
- CONFIG_GENERIC_GETTIMEOFDAY ifdeffery
-Cc:
- thomas.weissschuh@linutronix.de, Daniel Lezcano <daniel.lezcano@kernel.org>
-In-Reply-To:
- <20261203-vdso-generic-gettimeofday-mips-v1-1-bdb73a8655e3@linutronix.de>
-References:
- <20261203-vdso-generic-gettimeofday-mips-v1-1-bdb73a8655e3@linutronix.de>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=glOCu/wA
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5ffcf15feso1069984c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:37:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796855863; x=1797460663; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zyr++dxUEiPizlpzwrnBan5NOFdHSKjVQIQaPRtfKnM=;
+        b=glOCu/wArQHa7uHwSofbLTOZNRsxhSicjd2wjcHbZ55h0lumjGDVWTF4+QVeGbX13F
+         kjCsMqvKYihwasNR4COknEt7ROftaQ7aRP8M7FrjjZP9CkZE84XJfjXPVG3bPwLcbLPo
+         6hYOdke6P78iPzDsywZ63N0Z4nuQ0PzhAHVHf/mqziFfubU1j85uVpVfEjRNrSJtELGa
+         BHRDAHB7vB2xqLZUn6vnexC83IBtCMd7ExDhV70SmGK6Gk8JwCQaak8+YjvRXBaLj779
+         +vPK6a3eVrEDIxUv4nMlOnN+9gNJnqzhh3coDreHyc03b5phkRRO/UvxOCjh2+tzzRny
+         LBvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796855863; x=1797460663;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zyr++dxUEiPizlpzwrnBan5NOFdHSKjVQIQaPRtfKnM=;
+        b=I90Sbmi1A8Tmp6PiL6Y3YulR5Png4SYQ2JLxsypKxPgMSEl5tOUC+kn04cvx05wYbC
+         ouoAdMmCL7U+zq/X9u90tGu+OW6mR9/aYFHUs57Wso0wqRkQ455wnPw+HNQnL8DT6HiD
+         FSCh7vrwi6BRsp0ZRlq6Bs4+aWLeyBBFOBpyDvpYAKCJyLC1eRr5l0GzQ0ulXEnM38rl
+         WTZQrh/zPB24nwJe2GHarAematSC/O3fl8lvDFzM+4mt4E0lrfL1gy7dC3Rt+pbzyjhN
+         VIi8OQj/HRzEWlNR8tl+hhwgrQd+FsAzWANI1BxWRGXIeHTR0dkBICmcCBOj6YrEsIPs
+         WnKA==
+X-Forwarded-Encrypted: i=1; AL+hErFMSKCqxwJKpspeCrbBtIQtvDtCsdMWl+xDZ5nGFmfid2cL71sr9xszHMhaaygGgYpHcLM19jUppp0dCgc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HPKmzbFeMba7I0+icuRMT+rTCJSsgH8niW91E1AdBSVtN2hXl
+	80jhL/3dWZaEEGkDmG/l+IM+vyVivn7KR5fIM8N5lqejV/nrRKabCxU6wqgfS5adMzd6vCfU/uS
+	cEfqH6g==
+X-Received: from dldyr19-n1.prod.google.com ([2002:a05:701b:4513:10b0:1b5:22d1:1ece])
+ (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:42cf:20b0:1a8:4997:65f6
+ with SMTP id a92af1059eb24-1b5fe890c48mr3405658c88.20.1796855863049; Wed, 09
+ Dec 2026 14:37:43 -0800 (PST)
+Date: Wed,  9 Dec 2026 22:37:40 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,60 +75,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <179685583423.2286038.3835224412109790880.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209223740.3960875-1-weihsu@google.com>
+Subject: [PATCH bpf-next] bpf, btf: allow pointer-sized ctx loads for bpf_iter
+ on 32-bit kernels
+From: Wei-chung Hsu <weihsu@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, weihsu@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-The following commit has been merged into the timers/drivers/next branch of c=
-locksource:
+BPF iterator context structs (struct bpf_iter__*) wrap pointer fields with
+__bpf_md_ptr(), an 8-byte-aligned union placing the native pointer at
+offset 0. When a 64-bit CO-RE BPF iterator program is relocated against a
+32-bit kernel's vmlinux BTF (ptr_sz == 4), libbpf rewrites context pointer
+loads from 8 bytes (BPF_DW) to 4 bytes (BPF_W).
 
-Commit-ID:     405ebe296395ac9e8bef565a9d0e47c6edc07224
-Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano=
-/linux.git//405ebe296395ac9e8bef565a9d0e47c6edc07224
-Author:        Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
-AuthorDate:    Thu, 03 Dec 2026 08:06:18 +01:00
-Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
-CommitterDate: Wed, 09 Dec 2026 23:33:01 +01:00
+btf_ctx_access() currently rejects any pointer-argument load whose size is
+not sizeof(u64), failing with "func 'bpf_iter_dmabuf' size 4 must be 8" on
+32-bit kernels even though btf_struct_walk() already validates against
+btf->ptr_sz and BPF_LDX_MEM(BPF_W) zero-extends cleanly into the 64-bit
+BPF register.
 
-clocksource/drivers/mips-gic-timer: Remove remaining CONFIG_GENERIC_GETTIMEOF=
-DAY ifdeffery
+Permit sizeof(void *) non-sign-extending loads for BPF_TRACE_ITER pointer
+arguments in btf_ctx_access(), leaving 64-bit kernels and all non-iterator
+program types unchanged.
 
-Since commit 1bafc1f65972 ("vDSO: Make clockmode constants available
-without CONFIG_GENERIC_GETTIMEOFDAY") the clockmode constants are always
-available.
+Verified on 32-bit ARM (armv7l) running both iter/dmabuf and iter/bpf_map
+BPF iterator programs.
 
-Setting the member won't have any impact if no vDSO is available,
-but the code is simpler.
-
-Drop the ifdeffery.
-
-Signed-off-by: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
-Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
-Link: https://patch.msgid.link/20261203-vdso-generic-gettimeofday-mips-v1-1-b=
-db73a8655e3@linutronix.de
+Signed-off-by: Wei-chung Hsu <weihsu@google.com>
 ---
- drivers/clocksource/mips-gic-timer.c | 3 ---
- 1 file changed, 3 deletions(-)
+ kernel/bpf/btf.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clocksource/mips-gic-timer.c b/drivers/clocksource/mips-=
-gic-timer.c
-index fc97b31..f3e9f55 100644
---- a/drivers/clocksource/mips-gic-timer.c
-+++ b/drivers/clocksource/mips-gic-timer.c
-@@ -283,10 +283,7 @@ static void gic_clocksource_promote(struct work_struct *=
-work)
- 		return;
-=20
- 	WRITE_ONCE(gic_use_local_counter, true);
--
--#ifdef CONFIG_GENERIC_GETTIMEOFDAY
- 	gic_clocksource.vdso_clock_mode =3D VDSO_CLOCKMODE_GIC;
--#endif
-=20
- 	if (mips_cm_revision() >=3D CM_REV_CM3 || !IS_ENABLED(CONFIG_CPU_FREQ)) {
- 		sched_clock_register(mips_cm_is64 ?
+diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+index a57e303a2..f5928467b 100644
+--- a/kernel/bpf/btf.c
++++ b/kernel/bpf/btf.c
+@@ -7010,7 +7010,16 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
+ 		return false;
+ 	}
+ 
+-	if (size != sizeof(u64)) {
++	/*
++	 * On 32-bit kernels, BPF iter context structs wrap pointers with
++	 * __bpf_md_ptr() (8-byte aligned union with the native pointer at
++	 * offset 0). CO-RE relocates loads of those fields from 8 bytes to
++	 * sizeof(void *), which zero-extends cleanly into the 64-bit BPF
++	 * register as long as it is not a sign-extending load.
++	 */
++	if (size != sizeof(u64) &&
++	    !(prog->expected_attach_type == BPF_TRACE_ITER &&
++	      size == sizeof(void *) && !info->is_ldsx)) {
+ 		bpf_log(log, "func '%s' size %d must be 8\n",
+ 			tname, size);
+ 		return false;
+-- 
+2.47.0
