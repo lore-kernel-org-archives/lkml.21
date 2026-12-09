@@ -1,80 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796845686;
-	b=y9mTXNyutneJ8I+WFtgehnFvK3kvxxyqNc46U4QejFhtq4Ev4bJAPQOp9xHENuibrjRk
-	 zwngE5LrAKfM5B3b+RU17g6rCakP53M/hOvGY7HRRpHaz7Uz2S+6vqR3amRD/i6wgrI7z
-	 DCKLOxYNGGtz6Dvklvusn4GHa8Z0PjcFTCMtZzk3VkfOzF7rzdtYA7f27QnUGmTiiqKk4
-	 0iDwcDhw7X/jvbpymgs+ZXp/HYL+Ub6nPvmpblLmcSAvdbIBDEs5A4/5r6F5Z+9e04q20
-	 BtsLQPhAJizHeGSaJ3PlphSQlsp9lTfy0/3wAP57vbdwE5QBR1mc5P6KO4wYR1UkS4w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845686;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=FXuBgW+fp85YRM9c9H5LAkNJ0W0XqYoxGK54fd3T5tA=;
-	b=3L+paabyHBWwI8ZlWEcpCJ7LRxEveOWH3eroIewgzayQqqza5Yu4ureeIuciHszNHLAI
-	 plxnsdX1g4z9IwzYbxQVXgae4DPRQ6d7PbTK3SgdKS5VzV4iQQFoeFbXaZdC3tKD5H8tP
-	 HFDp7M0ChW5rHFIVvPQJ0BoDb+QWAXut+GnxLztLb4riUVxkTR817A5Kaa87iC282gs+O
-	 UhgxtxljggdTbTnLgq4O5q50i8JzVUayahUTSfx0uqcwsXN+tIxs92SvWQLJ/bONeO3AX
-	 GX2Nn/iO1u6kMmS6Xz8U/eEaLB30HE3uYXQDHiwOSJUsQ6YiUgwUI93Tvq2vWPAmoHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gcz8CpWz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796845736;
+	b=HVBR5peE8l1elW9DxwIhVQ0vpe0ZERFuJNy0AEKwCQaAcJKoEw5UMYmSSrQuVz3HWKgM
+	 xsIob4rbqdSD/P3hJjkqOazwN6XV5K0nQVV73jFnty9rLQ6SUXNQ374YZrIaZN2JE4kOl
+	 aORyAHA7ebhRdxJQnkzhwYg62fOX91WHl3Iw9WxQD9glydMcq3GnlOPr+ienZYtLPxzeR
+	 oo+G+RFwSnSD4kZG4kF9Azmh0bOo4TcCdvHefJRwsySNLXNHx/UeUIj3hxcyMb1Cm7jzK
+	 G7PC+GyxM12hEzPlo2zs4MLu3i+eHmbI2GCXeHHkLc2sFDYfxv3q0tgdjcE6Fc3/dsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845736;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kRHBpridDqvsGXAO92xMmDaSkWVNMFdMPmVYpurV0ps=;
+	b=i/cAMHm56FNXeVWwUgEYrONtXzWRIYqCUJEh0Zt7phRGsr+Cw4ZiidYMpGFmAHnEpkjG
+	 cJ+xWzewtbbb9YUZTLP3kIZJjkN/WS2ylx/Jfkjy3+rV12uT/qDQq7JMwsyMCEEkSuCMc
+	 sbDA35efjDid9Mr/TxudPDyjLCx4q7HSWCT9wRPWw0gyAeyAD1Bh0UZiSzfhZbxmfbQBv
+	 r5Vi3X26jCYJSLj4K7eLUVNMb3degml6fvAjzeUXwGPMgB+GVNeeDM0v/abzizq4PYC0r
+	 tnJp5JI8d8u62vX6Oi4nNN9Pd3anIpCsZ91M6wNvisfqFT+iaE+570hBzqskEHB3EUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnBIjeBm;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5487606A339;
-	Wed,  9 Dec 2026 19:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78233606A31D;
+	Wed,  9 Dec 2026 19:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gcz8CpWz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796845686;
-	b=N7Q3tvdzV1eFEFQokC1+G1KGRjq6wRY1Z8tRqzTyjX8r9ojmBeiHYN0DEemG/Wo3Q3cf
-	 NSztulGQsEMxJZqOCcs4JbQvQp8tfMYk0zAFP/ki/cA8Sgy6pRRdnoEshRLLA6Hu66Rt9
-	 PokWsx+rm/GynNgRrAQRoCjdwwe+2U+xnYCe4Y3xXxSv/7OxqxnRNYORG8LBZVbdYyyLT
-	 Kv1iPzjNQEq8wKePv/EU6ETdk2eT3sEaCIshqtDuJz3suJgiNUHu/JM5blThTxiCgFq1n
-	 1yC3OLOeRYLdtWPkCWVU7JGt/i7/X8CjWBY2D7WLvzIIM3usoNQ0mIPI/sEues9KEWQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796845686;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=FXuBgW+fp85YRM9c9H5LAkNJ0W0XqYoxGK54fd3T5tA=;
-	b=2xUlm72Ep7liVnWyWETleNVdHcxuuPVgw64pl0Tph4SP6d34VbFUazgOpmn4zOUHRCVA
-	 IUAobxONWWyLSSg5lNySZ6TtFCOq/F8XwxFk48YGdpnjDwGvhO+kQJJwBnC/horWXVqA3
-	 haD3z8uls8/ytWTjkg9VxOTBU0jdEYqoj3WC44CxxzMBJRnxHZV9T31t13sslhx3H0aPQ
-	 LyN2M/GthhvGTRGqxrSMBTrtUOUped0Py2KVHLNKZxWtHJNUIyF5IaxnGbWFN81Hlp7yh
-	 qJbKN6pDfdvl1Iby5Ub41JgcWECqpsZNOs4HEeCNbp5bERU4DKDXYHK/LkFqHRm97sQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 708FD1F00936;
-	Wed,  9 Dec 2026 19:48:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnBIjeBm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EA8E1F00A04;
+	Wed,  9 Dec 2026 19:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845686;
-	bh=FXuBgW+fp85YRM9c9H5LAkNJ0W0XqYoxGK54fd3T5tA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Gcz8CpWz6X+dSFyt12EU9HZ4WYnyTfQqeYRvAWlMWhpY7vjCqkr0ivl+G56l8v6Kz
-	 rlb354NEgaPuzuKNhhxiOY7Ks4XSXUCNxWTa4zmpjTUyfPTwM4FxRoZpXJboJ8uJlp
-	 1/cAX4ISbsF5KZ094ob2dUPvuSc8nXgbztwDbXL6k1eyZVBoRkUahZ4MJHWbEUREYl
-	 FWsDKd7LeqYZmBNfgYSJ0/Ro3qOy3p/CDXEOUHuA1ySbxxtinoQ/dYmdYG7LDa3zeu
-	 2v4KLG/vhNeaWMu57F8vFLn/nt9K8SkY8zSSRlr/IUXd7kDMcKraijaqLC6Nz/Olo7
-	 /8gKAqsI2t15A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C836B51B5A;
-	Wed,  9 Dec 2026 19:48:03 +0000 (UTC)
-From: John Vrachnis via B4 Relay <devnull+john.al.vra.gmail.com@kernel.org>
-Subject: [PATCH RFC 0/2] crypto: asymmetric_keys/x509 - Accept certs that
- use the obsolete AKID (2.5.29.1)
-Date: Wed, 09 Dec 2026 21:48:02 +0200
-Message-Id: <20261209-x509-obsolete-akid-v1-0-508e015502b6@gmail.com>
+	s=k20260515; t=1796845736;
+	bh=kRHBpridDqvsGXAO92xMmDaSkWVNMFdMPmVYpurV0ps=;
+	h=Date:From:To:Cc:Subject;
+	b=UnBIjeBmrZ2aI1DJ4zySk22dKvDEjd87JG5MQG+6eA0QzC3sckShv+EMK/4nunpBs
+	 KG7wO/8SKZWll7xduwVQouPdxrCa3gm9jZHuK/NcIN2puiAZWsdkO8OnGpB/oloPAy
+	 XCknu5rxorWeQHXEGohRsbDg2DN0LFcb5pnlT0+ZmxwKkgoQgEQpTxkmQUWJycVhA9
+	 PZ4x7fT/8z3vWP+UdmEPuTfETkfES6VRIV0fA/qydzzdpTb2I0baoi6BlpwIrAwQIm
+	 c25hk8Bd1Mrcm1Wzjs9RiSVnykvugfqyz5YZexCmt/jiPClkyKMbeIik0pXRB0uKKI
+	 9Rg5Oslceluvw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id B2434780043;
+	Wed,  9 Dec 2026 14:48:54 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 14:48:54 -0500
+X-ME-Sender: <xms:prAZayVjsQ806KVolyPNE8drZaeRLUCCK2Bm4uch7-kSgEqXanV55g>
+    <xme:prAZa5ZIRWWx5l5_FCy4-IBq4Y1ShLgLTMQECOloJ7_X_TwfetiDhLAxUdO15cb72
+    f76KoDobTlC6Udurvdsn3YewK9F2jA5BI2yba32fU-oNppdYsnCJsg->
+X-ME-Proxy-Cause: dmFkZTGs8avcy8FFjVI0dhehxzqd6u+kQlWXlWJ8NoF+2hvW23fSHgmCF72RWI0ZoJaFkD
+    IK041/5sMNoSidHkaAc8KBuq4nUHmD4SnaCRwsA24UGNALdKtYLTpZOJ7NMf1g4Eqe1W5f
+    xsY9OWGZtFEj+tAo0gNib6FbXvDTbice5SSeBQ+6IvP5iKIvKi3eCo2MlT4d8l5s1RKlWy
+    GW9NsA26Y9l+23Hytuw+dGkGIQ5d2bxCsqqylmkHNCNbp392JoV0S/S5OCYTa1MkuV7Vsb
+    IDue3LQ2zEuIIFuuzQONqIa4Dvi8LkkE3kAg6IWW23QbBAXbusX1CK9kRLGwJ2fdbOP/Wt
+    qNZNaFx8aeVm78ejDWno50EO5fahyHcTVUYNPPc6KeUoeWnmggreoG9G9WOIz/DHM7Ovfc
+    exiGXxkMQQ7nZ7ozuX9SkQXhyknraihSb4L9YGWchUgNB6J5VYQJwsYn/UVhkGKRPbvTvp
+    753F9jmwLMr36EZPsr2SI/v8R/ydxjWQO9KTi27HJp/JdVyhwEqncPO/vmBoPHo33KaSqA
+    dX6EVxH3RaVNwKIiUCJCBHZYZSws6G3+elkmrg/WlVZdrtBg2a9GHvuicFmAu15UPHaKOd
+    P1aHJAeMHlHWFqxyt8n9Gh/5qJDCFrtn6gxHOkHBPp16Mr6KW9tsLQbRUyZg
+X-ME-Proxy: <xmx:prAZax4hEH_48a4PgcrQu4HaZgnFId1YlXm1J36MabvkKo2m3xDH_w>
+    <xmx:prAZa0-dAWjosZjUYTvbUvmkDHv0djDdUin0Mr1VO9fiZGIpaEhEfg>
+    <xmx:prAZa7tVYsO1LYiJsGDiP1Who3KgFSJRHXcDyJp1rAAx-iEYz0YNRg>
+    <xmx:prAZayQa7-tmRPhvvE37XLS0Owh_aC_ZiMzYI7SWYfT9_95zyXC0SA>
+    <xmx:prAZaw2P7Lyc73qpKpNgsyuKW01pPX2mG15twkIemKXX4RAdqn0hphsw>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 69BC9F60088; Wed,  9 Dec 2026 14:48:54 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,249 +77,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: ARGbHQpDctHN
+Date: Wed, 09 Dec 2026 14:48:34 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: rostedt@goodmis.org, mhiramat@kernel.org,
+ linux-trace-kernel@vger.kernel.org
+Cc: mathieu.desnoyers@efficios.com, jolsa@kernel.org, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, catalin.marinas@arm.com, will@kernel.org,
+ mark.rutland@arm.com, chenhuacai@kernel.org, kernel@xen0n.name,
+ maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+ chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+ pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+ hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+ borntraeger@linux.ibm.com, svens@linux.ibm.com, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, arnd@arndb.de, linux-arm-kernel@lists.infradead.org,
+ loongarch@lists.linux.dev, linuxppc-dev@lists.ozlabs.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-arch@vger.kernel.org
+Message-Id: <20261208213303.15984-1-mason@kernel.org>
+Subject: [PATCH v3 0/2] fprobe: Use unique IDs to tell fprobes apart
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrCMBAF0KsMf92BmWhFsxU8gFtxUZNRB6Upi
- Uih9O6C7wBvQbPq1hBpQbWvNy8jImlHSM9hfBh7RiQECTvVsOW5lwOXWytv+xgPL8+cRLJK0n4
- fNugIU7W7z//0gvPpiOu6/gAxq35eaQAAAA==
-X-Change-ID: 20261124-x509-obsolete-akid-c00d10c15823
-To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
- Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-kernel@vger.kernel.org, John Vrachnis <john.al.vra@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796845683; l=11380;
- i=john.al.vra@gmail.com; s=20261124; h=from:subject:message-id;
- bh=ro7SaMGCcAp92jX5Uje4iGGM49zbw8jiaOgYf8JvC5Y=;
- b=nw4KHCDHfwaDZYNiFTzPqh6RR6D+ZottQvoJwXAMs6WfYLL0gilDCZ0Hx+MjqeDQvotLmvH1d
- XGObmuoCpwEA7vL8pMuW7AAq2eI+mPs8giIaR8mxdkYohLLA7S7vqbF
-X-Developer-Key: i=john.al.vra@gmail.com; a=ed25519;
- pk=dsOoK9BfFDyY0QBd5ot7lbyvsclTm7pCUIO6KCzcalc=
-X-Endpoint-Received: by B4 Relay for john.al.vra@gmail.com/20261124 with
- auth_id=1629
-X-Original-From: John Vrachnis <john.al.vra@gmail.com>
-Reply-To: john.al.vra@gmail.com
 
-On a Gigabyte X670 AORUS ELITE AX (BIOS F42f), every boot logs, twice:
+Hi everyone,
 
-  integrity: Loading X.509 certificate: UEFI:db
-  integrity: Problem loading X.509 certificate -22
-  integrity: Error adding keys to platform keyring UEFI:db
+This is v3 of the AI generated fix for fprobe_return(), which can call the wrong
+fprobe's exit_handler, or a NULL pointer.
 
-Users of other Gigabyte boards on other distributions report the same
-pair of errors.  The db holds seven certificates.  The five Microsoft
-ones load; the two "CN=GIGABYTE" ones don't:
+- Patch 1: the fix.
+- Patch 2: removes asm/fprobe.h, because nothing uses it now.
 
-                 cert6                       cert7
-  Subject        CN=GIGABYTE                 CN=GIGABYTE
-  Issuer         CN=GIGABYTE                 CN=GIGABYTE
-  Serial         34cc1b4e...                 negative (-77759bf8...)
-  Validity       2022-09-30 .. 2027-09-30    2023-09-05 .. 2053-09-05
-  Key / sig      RSA-2048 / 4096-bit sig     RSA-4096 / 2048-bit sig
-  Extensions     basicConstraints CA:TRUE,   2.5.29.1 only
-                 2.5.29.1
-  SKID           none                        none
-  2.5.29.35      none                        none
-  2.5.29.1 [0]   6b4a8aec403b7d31...         654b668a864d76e8...
-  2.5.29.1 [1]   Name CN=GIGABYTE            Name CN=GIGABYTE
-  2.5.29.1 [2]   62841e21...                 7fd057df...
+AI generated tests reproduce the bug, and it's gone with patch 1.
 
-Both are self-issued but not self-signed: a different GIGABYTE key
-signed them, and only the obsolete X.509 v2 draft authorityKeyIdentifier
-extension (2.5.29.1) says which.  The parser doesn't know that OID, so
-x509_check_for_self_signed() treats them as self-signed, verifies the
-signature with the certificate's own key and fails.  The error is
--EINVAL; in my tests a same-size wrong key gave -EINVAL too, so the
-mismatched key and signature sizes are not what causes it.  Linux needs
-neither certificate to boot.  The cost is the error messages, and the
-vendor's db keys are missing from the platform keyring.
+Changes since v2:
 
-Patch 1 recognises 2.5.29.1 and, only when there is no 2.5.29.35, uses
-its [0] keyIdentifier as auth_ids[1].  Patch 2 adds KUnit cases.
+- Patch 1: use one 64-bit header on all architectures.  On 32-bit, IDs never
+  repeat any more, and no time that another tracer left looks like a header
+  (Sashiko).
+- Patch 1: leave fprobe_registered() as it is.  In v2, it searched the whole
+  fprobe_table (Sashiko).
+- Patch 2: new (Sashiko).
 
-Design notes:
+Changes since v1:
 
- - x509_akid_decoder can't be reused: in 2.5.29.1, [1] holds a Name,
-   not GeneralNames.  I tried it: cert6 and cert7 then fail with
-   -EBADMSG instead of -EINVAL.  Patch 1 takes only [0] and parses it by
-   hand, as x509_process_extension() already does for SKID, keyUsage
-   and basicConstraints.
+- Patch 1: give each registration a new ID.
 
- - 2.5.29.1 is only looked at after the main decode, if no 2.5.29.35
-   was seen.  So 2.5.29.35 wins whichever order the extensions come in.
+v2: https://lore.kernel.org/all/20261207202447.15984-1-mason@kernel.org/
+v1: https://lore.kernel.org/all/20261207012423.15984-1-mason@kernel.org/
 
- - A malformed 2.5.29.1, or one without [0], is ignored as it is today,
-   so no certificate that loads now is rejected.
+This is on top of v7.4-rc6.
 
-Does this make anything less strict?  For parsing, yes, in a narrow
-case: a self-issued certificate whose 2.5.29.1 names another key now
-parses without a signature check.  That is what a 2.5.29.35 AKID
-already gets today, and what any certificate with Issuer != Subject
-gets.  The self-signature check at parse time does not decide trust.
-Where trust is decided, nothing changes:
+Chris Mason (2):
+  fprobe: Use unique IDs to tell fprobes apart
+  fprobe: Remove asm/fprobe.h
 
- - restrict_link_by_signature() (builtin, secondary, and
-   key_or_keyring restrictions) finds the signer in the trust keyring
-   by auth_ids and calls verify_signature().  An auth_ids[1] from
-   2.5.29.1 only lets the right signer be found; the signature must
-   still verify.
-
- - pkcs7_validate_trust_one() also ends in verify_signature() against a
-   trusted key.
-
- - A certificate whose 2.5.29.1 keyIdentifier equals its own SKID is
-   still checked as self-signed, and still rejected if that signature
-   is bad.
-
- - restrict_link_by_ca() checks no signatures and already accepts any
-   CA certificate with Issuer != Subject.  The platform keyring has no
-   restriction.
-
-Testing, in virtme-ng (x86_64, cryptodev-2.6 master at 04cd6899a7
-plus these patches, KEYS, ASYMMETRIC_KEY_TYPE, X509_CERTIFICATE_PARSER,
-SYSTEM_TRUSTED_KEYRING, RSA, SHA256, KUnit).  Python
-(python3-cryptography) generated 36 certificates, loaded with
-"keyctl padd asymmetric" into an unrestricted session keyring, a keyring
-restricted with key_or_keyring:<ring holding a test CA>, and one
-restricted with builtin_trusted.  The real db certificates were loaded
-too.
-
-  case                                             before    after
-  ---------------------------------------------------------------------
-  self-issued, other key, no AKID (2 variants)     EINVAL    EINVAL
-  + 2.5.29.1 naming signer (3 variants)            EINVAL    loads
-  + 2.5.29.35 naming signer                        loads     loads
-  self-signed                                      loads     loads
-  self-signed + 2.5.29.1 naming itself             loads     loads
-  2.5.29.1 claims "self", bad signature            EINVAL    EINVAL
-  both AKIDs, 2.5.29.35 -> signer (both orders)    loads     loads
-  both AKIDs, 2.5.29.35 -> self, bad sig (both)    EINVAL    EINVAL
-  self-signed + malformed 2.5.29.1 (5 variants)    loads     loads
-  self-issued, other key, empty 2.5.29.1           EINVAL    EINVAL
-  Issuer != Subject, forged sig, no AKID           loads     loads
-  restricted: 2.5.29.1 cert signed by trusted CA   EINVAL    loads
-  restricted: 2.5.29.1 names CA, forged sig        EINVAL    EINVAL
-  restricted: 2.5.29.1 names unknown key           rejected  ENOKEY
-  restricted: 2.5.29.35 signed by CA / forged      loads/EINVAL (same)
-  restricted: self-signed, w/ and w/o 2.5.29.1     rejected  rejected
-  builtin_trusted: CA-signed / forged / self       rejected  ENOKEY
-  real cert5 (Microsoft PCA 2011)                  loads     loads
-  real cert6 (GIGABYTE)                            EINVAL    loads
-  real cert7 (GIGABYTE)                            EINVAL    loads
-
-The errno for a bad RSA signature varies with the random test keys
-(EINVAL or EBADMSG).  Only load/reject is asserted.  KUnit x509_parser:
-9/9 pass with both patches.  With only patch 2, x509_old_akid and
-x509_old_akid_kid_only fail as expected.
-
-checkpatch --strict: clean apart from one CamelCase CHECK, which
-follows the existing OID_* naming.  W=1 C=1 (sparse) and smatch on
-crypto/asymmetric_keys/: no warnings.
-
-Boot path: QEMU with OVMF (Secure Boot build) in Setup Mode, with the
-db variable set to a byte-for-byte dump of the board's db.  Without the
-patch, load_uefi_certs() logs the same "Problem loading X.509
-certificate -22" / "Error adding keys to platform keyring UEFI:db" pair
-twice.  With it, all seven certificates end up in .platform.
-
-Fuzzing: 1500 certificates with a random 2.5.29.1 value (well formed,
-non-minimal and long-form lengths, truncated, wrong tags, oversized or
-empty keyIdentifier, trailing bytes, junk), in four shapes: self-signed;
-self-issued by another key with and without SKID; and with a 2.5.29.35
-as well.  A Python copy of the parsing rules predicts each result.  All
-1500 matched before and after the patch (217 change, as predicted),
-with KASAN, UBSAN, lockdep, PROVE_RCU, DEBUG_PAGEALLOC, SLUB_DEBUG_ON
-and DEBUG_OBJECTS enabled; no reports, and kmemleak found no leaks.
-
-Trusted keyrings, module signing and PKCS#7: a kernel with a test CA
-("Test Vendor") built in via CONFIG_SYSTEM_TRUSTED_KEYS, booted with
-module.sig_enforce=1.  The intermediates are self-issued "Test Vendor"
-certificates with their own key, like the GIGABYTE ones.  For each, a
-PKCS#7 message signed by a leaf certificate, with the intermediate
-embedded in the message, was checked with the pkcs7_test key type
-against the builtin keyring; then the intermediate was added to
-.secondary_trusted_keys; then a module signed with its key was loaded:
-
-  intermediate                  PKCS#7 chain   secondary add   module
-                                before/after   before/after    before/after
-  2.5.29.1 -> CA, signed by CA  rej / ok       rej / ok        rej / ok
-  2.5.29.1 -> CA, forged        rej / rej      rej / rej       rej / rej
-  no AKID, signed by CA         rej / rej      rej / rej       rej / rej
-  2.5.29.35 -> CA (control)     ok  / ok       ok  / ok        ok  / ok
-
-An unsigned module was refused in every run.  The patched kernel
-rejects the forged intermediate when it checks the signature, not
-while parsing.
-
-The parser was also built as a module (x509_key_parser, public_key and
-oid_registry all =m): the KUnit suite, the 39 cases and the fuzz set
-pass, across two load/unload cycles.
-
-KUnit x509_parser also passes 9/9 under QEMU on i386, 32-bit ARM
-(clang) and big-endian s390 (clang).  W=1 builds are clean with clang
-for x86_64, arm64, s390 and big-endian ppc64, with gcc for i386, with
-the KUnit test as a module, and for allnoconfig.
-
-Not tested: real hardware (no test kernel was installed on the affected
-machine).  On big-endian, only the KUnit cases were run.
-
-Other X.509 code doesn't take 2.5.29.1 either: OpenSSL 3 treats the
-2.5.29.1 intermediate above as a self-signed root ("self-signed
-certificate in certificate chain"), and chains the 2.5.29.35 one.
-
-Prior art: Lee, Chun-Yi's "X.509: Add messages for obsolete OIDs" in
-2019 [1][2], for Acer db certificates that failed with -EBADMSG and used
-both 2.5.29.1 and the obsolete sha1WithRSASignature OID.  It went the
-other way: it logged a message and returned -ENOPKG for 2.5.29.1 (which
-it called subjectKeyIdentifier), so such certificates would always be
-rejected.  Mimi Zohar gave a Reviewed-by; there was no further reply
-after a ping in July 2019, and it was not merged.  I found no code
-handling 2.5.29.1 in the current tree.
-
-[1] https://lore.kernel.org/all/20190322062738.19852-1-jlee@suse.com/
-[2] https://lore.kernel.org/all/20190502041202.30753-1-jlee@suse.com/
-
-There is no Fixes: tag.  2.5.29.1 has never been supported, so no
-single commit introduced this.
-
-Questions for the maintainers:
-
- 1. Do you want this at all?  Or should certificates that only use the
-    obsolete OID stay rejected, with the fix left to firmware vendors?
-    The X.509 v2 draft extension was superseded long ago, but such
-    certificates seem to be shipping in current firmware.
-
- 2. If you want it: is taking only [0] enough?  [1] + [2] could also
-    fill auth_ids[0], at the cost of more parsing code.
-
- 3. Should it go to stable, given that the effect is only log noise and
-    missing platform keys?
-
-AI disclosure: this series was written with the help of an AI coding
-assistant (Claude Code, model Claude Opus 5.5).  I gave it my root-cause
-analysis and the facts about the certificates, and asked it to write a
-generator for test certificates and a keyctl runner, find the tree and
-maintainers, implement the smallest fix, test it under virtme-ng before
-and after, run checkpatch/sparse/smatch, and draft this letter.  It
-wrote the code, tests and text.  I reviewed all of it and can answer
-for it.  The test scripts are available on request.
-
----
-John Vrachnis (2):
-      crypto: asymmetric_keys/x509 - Use the obsolete authorityKeyIdentifier
-      crypto: asymmetric_keys/x509 - Test the obsolete authorityKeyIdentifier
-
- crypto/asymmetric_keys/x509_cert_parser.c |  67 ++++++++++++++
- crypto/asymmetric_keys/x509_parser_test.c | 149 +++++++++++++++++++++++++++++-
- include/linux/oid_registry.h              |   1 +
- 3 files changed, 212 insertions(+), 5 deletions(-)
----
-base-commit: 04cd6899aaaeeab82afb97e58eb8619fde35b47d
-change-id: 20261124-x509-obsolete-akid-c00d10c15823
-
-Best regards,
--- 
-John Vrachnis <john.al.vra@gmail.com>
+ arch/arm64/include/asm/Kbuild       |   1 -
+ arch/loongarch/include/asm/fprobe.h |  12 ---
+ arch/powerpc/include/asm/fprobe.h   |  12 ---
+ arch/riscv/include/asm/Kbuild       |   1 -
+ arch/s390/include/asm/fprobe.h      |  10 ---
+ arch/x86/include/asm/Kbuild         |   1 -
+ include/asm-generic/fprobe.h        |  46 -----------
+ include/linux/fprobe.h              |   4 +
+ kernel/trace/fprobe.c               | 116 +++++++++++-----------------
+ 9 files changed, 51 insertions(+), 152 deletions(-)
+ delete mode 100644 arch/loongarch/include/asm/fprobe.h
+ delete mode 100644 arch/powerpc/include/asm/fprobe.h
+ delete mode 100644 arch/s390/include/asm/fprobe.h
+ delete mode 100644 include/asm-generic/fprobe.h
 
 
+base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
