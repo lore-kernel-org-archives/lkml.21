@@ -1,138 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854832;
-	b=xgk9MIO9zM01DN9iCoacXjSDzEwChMQ1LUz2x5pC68AyRWmOMGjdyZ6oVJrMqPHr3RTD
-	 yJaaC58d281w5SSltpn9W//dkhlDZmUbzQ7xdw4JUtWt1n6bVlpi3Raa6+QKL7jS27ZqW
-	 myw4whlzgk4BnCdbfnjUzONGZ+OZ+gZJ9ySgXEnL2Exuf+Pza5R4v8U28CPjq7QBe7z2g
-	 dDgM9gtdquOpzE275cwXYfMywN7K4r2m6uCMmTMpzccR/8qVgYS32aeHoOhaTReJZQBRn
-	 4oGE8hfJSczFfZCaR+mwoOD2IEpYcR+wvr75I6g1aBa/UvyubyWPoO89FYfS6p270wQ==
+	t=1796855017;
+	b=Fb5SmmKEwpnIYGY9du3AwCEd55LRxd/CqhdUmHvCniK78uk2lZgtAntVJMddQFMiW++K
+	 uwu8ySwioeRkSPmSwjncTDOg69hcpRWJ9ewVvyo5UKcK13wFHeJjcbnI6xg8Ke5WxKrXk
+	 U4U2WOjh7R3l+heQBSLGHMyc0SJAbmWzjoPLZOLYpG61Q2TwIZUWTdyskocxvGajVrgXw
+	 0TdalAuSAO30DFPk7falygefwUlf9nqE6Xcw2K75vPvQ0YxVrqdgaRYdEy5UAt/yB2hmU
+	 v3utLI7y/cWvCkBumT5c5DPFALwDg/iJZA+/Mbc44q6ihDzBzs2M+MamUyi2JI26+hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855017;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=0jqh4DqoC0dQPIF1djXnpuzgcxF/e4VZWW3Ne7hKiCs=;
-	b=KoYZbXz1uLlikV6kXUwhnEZae9yBsLC0nKm6CXz8DCi8XokYReRK5UN4hYL7bIRZu6o4
-	 syTsgyHub67GDTTS3QgN9KKBt3foQkNmtKe2RIJ8TffsnjDXztAh/9S0fIz6zTPtX7+i2
-	 U9dV43o7XRrlA6X3ZU2fsqlUtxQCPMvz0+INDEs384fg0XxLHlizT4yBkBqcZlaZYQ+A7
-	 PSAW4s5SRvAUbA9UgETLiMkQSAh/Ep0N7YTNC8P/4qHAsrmVFwRy7rAT5BUhTGNfkWp4T
-	 urbBs3hgdnK5n0/PdJq1GF/QNqxS1UlZuLOVGAI23Ia5EHy0jwUaGFmi0UNsX6gD7+A==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
+	b=LJ2TCcCRnnkGOzeTer0iZlkIkAfmRRwgnSxwsT7qu4+BEUUeH/5haRImV+9DspjbDemb
+	 53zogeCs17SmVryH3kS0DkQUU/6yJUgDNTd4+Z8uONbUOHFoRQiNc48HMrOhuc6GMqoY6
+	 gSYILHfYQtUuC0W715U7KOrArnsWe4tHJPqxuoL6LsdpH5xVN92W95vIl6U7Bi9ZdUeDM
+	 8jGGmzLBaWE84RavyKLQOTfsvQFmBOmzll1+MO7iOWKKw6ticKd7MxTt2isZ69mfOw/Dr
+	 beYzQcAZCGljAtZ+wiL0yA3AmeU3XfGBJRNmaR96xf/ljjfZ8oHdYGg1CLZs673UaYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W9wAYRog;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNV+ChAt;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4D3606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:20:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4D3606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAFE4606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:23:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAFE4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W9wAYRog
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b5981c4834so13039197b3.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:20:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wNV+ChAt
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so13942855e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:23:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796854831; x=1797459631; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0jqh4DqoC0dQPIF1djXnpuzgcxF/e4VZWW3Ne7hKiCs=;
-        b=W9wAYRog1gAaySnB4qmrAm4h7t1WVxBeKZWdwAmf8Dnsq2iXQzNvR3k95xrCZv61iN
-         gxIuR/iQJZ8oeJAvYB/rb6/PN/OyNtirIlHU4SFfTCRINVIlEs9agEhHHiv9DGFPtA/q
-         MOfCsLycy1AxJDuXadbYUeDf3/v7R2HxuP3dfTEh53qdT/wj+FcaUmUhKHLWVlyNjfoE
-         LfkiJJohFVKknW4Qzajp796GTy0nmb/pOucS911SGsX1BT2Xx816scwF+Pptz+7rJCNb
-         xQLGLGMqGLYCwEReIlxo1VazSPVJQjL3vdjTs40hMM2R31Ba1cYKxL6GgVHRsvdyq6Ov
-         64Qw==
+        d=linaro.org; s=google; t=1796855015; x=1797459815; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
+        b=wNV+ChAt/NZGvbyAoQZJiGPll0lZrljUp0k76Bh1KgE/mLzbyIwSfJWnzPlkuhgpzl
+         ZTVZisPXFPbeB+TBGWvZFm0DaogyYeYFigTExDjfcc0Oiz4q0ESimxySM06r8TQFr8HS
+         iGnJLDzIj/OujAv8Sm4t3a2N+kdpabRV41MVF34xfQlmEyseSFvvhefHmbVtY1FOL49+
+         Oz0yZqOqw70YCoe5IOkp7740A/gQibiJ1A8LX8A8rIITZ33eKrSjHAxkr7ROISSnzdlv
+         MnvIeNH8I5B4A9d0WDmovNpU2H0pXXylSD52WLgymeD71W7mPny7jV2k0m37IrPk5NYF
+         8jIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796854831; x=1797459631;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0jqh4DqoC0dQPIF1djXnpuzgcxF/e4VZWW3Ne7hKiCs=;
-        b=UkfmHLXu9oj3DuyvaEhe60sDEyrTIZ5WI7wm1jowg3OpsTr93/b7QtstRcdny5dsw9
-         gthO1uvBh0mnyCcq0lpzEKCoC8mmZL1xByMkgnpglTk3OA1/jvbV1pXLohanoAdDgGMx
-         VrXV5RxV+IPj8+ts1pzeNjkAxddQuY1tOU72s5nUCSwMvbNtWfVD0zeH0VFD4kjxO0lU
-         vrkzgO4UJakczjmvRlkkoQVhBBxJIE7M8vzL3XNUkl7YJvl+usrL6PLDJmB4rxdKjnzl
-         1TVK8lLwuCP/PifBUv0YUY+prpxyVH4EbZ94OkfJu2ctnz2vpxXeKvsrCnyYrD4wndeI
-         v6RA==
-X-Forwarded-Encrypted: i=1; AL+hErH6XdXyTXqxdTRqkApes17Ca/AgwXBVhS3MQCi5sN1DcUmXZX5S6REt8cwcSv3qZNHkAuJx351rX3T33ws=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/l49YdLFsWQ1KH4Qq8pynFOq6XvTEKMCXDeUtnFrUBGIpTkRSu
-	VgR/blg5Cd5yEUMlZ2d88iAF1XeRK8xRoBQ8Py9+J7pkh38rLBOkMkfkNNZ/JXjFZcM=
-X-Gm-Gg: AZFdTZcI4CND2ugENgva4YpcmPGLu8KIQJkMOK+MpZYUu6gR8KR5NGP1uJ7BjMhfUil
-	731OwbtUI0E7peS4CCR+GpULHKKBHwR6A+JM89V+kQiu12GcHztKv8E5rsmiNz3fDbq4RYsJmOB
-	k5mib2pvmYpDPuupfTEBpzBK4PIfwLcb9knBBxGJ+D9mmr29i1UM05cSn0e/1pls+PeZUHMjcSb
-	tJ1BDgyMWB+qZB4pRgaICR65xwmVEESvXG9HQfcq5eCP71NHouFIfszxTrDvdHT3UBt3Kj2k+BU
-	oqVyZVtuyM2uyLGwo/3qx6yUUZYXEkH+JwLR3AN8/m9SRLZtuvrnZQ8iAKVVhBLWjcsR72Du9HA
-	mRREsZm6CMHScci2VH+GPy5csTSCP6x7l1U91MGZ0ZSnwXWTLUwJ5E8gwuXkjOjEZj8tpRdNIBg
-	HjDGdX4BXq8KDPz4fZsge1k/7pDTSBoFXWIUNKF6P0rBKgxdm3OdqaU+zc1DrLXvj6rqy6mZbtr
-	MvRUHARdzZAzgnbRcG3ezLszJ+ztqyCofISeZ5m1stbRvy0x4MS8WpkJyKgZB5IsvsPPIOa2vTq
-	24OLBamOTtfO/gRF/npzzyf+OW8ukiFoxLd2ITS0qoLtSIbfjpWbyzebbA54HOyjoAzTiH2U1Xh
-	USiNq+RvsD0TXVtRpCNXy2WhmPnTLMi8MktsSEgcqiHI9HFb70X2YzJqf+8cFaJRyCZH6Atr4dg
-	hh4L4bstU1jZOVj/IU2Gc=
-X-Received: by 2002:a05:690c:a58d:b0:8b3:7782:6772 with SMTP id 00721157ae682-8b735adfd87mr15872027b3.49.1796854831125;
-        Wed, 09 Dec 2026 14:20:31 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:3544:b650:7a70:a7a8? ([2600:1700:6476:1430:3544:b650:7a70:a7a8])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366bad39sm16217897b3.27.2026.12.09.14.20.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:20:30 -0800 (PST)
-Message-ID: <1d53f6634ae38435a80e25ec21af68bfdec96d84.camel@dubeyko.com>
-Subject: Re: [PATCH v3] hfsplus: validate attribute key name length on every
- read path
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li	
- <frank.li@vivo.com>, Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew
- Morton	 <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 14:20:29 -0800
-In-Reply-To: <179676206879.3973704.14730123037880798430@skku.edu>
-References: <179653694340.214440.16243261264542319861@skku.edu>
-	 <3dd1fbdbc94f4a1b41629565295ceec68e616186.camel@dubeyko.com>
-	 <179672376861.1719019.11774890849217871285@skku.edu>
-	 <1d63ec72330ca8a4b18769c4350fac5fffde87d7.camel@dubeyko.com>
-	 <179676206879.3973704.14730123037880798430@skku.edu>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        d=1e100.net; s=20260707; t=1796855015; x=1797459815;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZoaNIffZ2nAcgslwchlR0E2LvcRmGFIXNccZ3/IUV5c=;
+        b=2pJm5ClOe6+7ASauy6iUJ2rUpBCVnEqjSOJMv5w6Rt2cPVy0fGN42NxsO5CFZjI7az
+         D4BIS4qZ48ra+5ZLB2SmgcAUJddS46YA8NiS43NkDJqC6ZJPTHZL3OcA4ERdUy4QF8eK
+         hKDJL5r0fDsyKM/soYvoLF7OydUebSFDosmjqQrFP4H0ZFftO7ygexCcQa4Maf2f5zTk
+         7/4Qiq8mP0XBKOQyiBuMf6v+TM4Z6zVjyaEf4WDayRuYP0aHJzy9Wuw2poxteDysruQr
+         yYpNRj/IG6cJpsfukUjyc4VF28xAAgu8RPror5ceqWQXTqmDgA7IiaUPCzyATMRYRUfB
+         kDbA==
+X-Forwarded-Encrypted: i=1; AL+hErEKcwOvHU7IKjLb77NrXbKxp417j5m288CkiCwnDQHIlOy+M5PmbY1wU8mvtXdAXTE9bRAnm9TEcZBbIaw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/nGf/+31vDbsr1gw3mBwTi9M2HpUUwMxmb83yy05cTa0VS6Lkh
+	9yQPJrUuh7GsyhcHuUxHMBiwuMrmlJe088EnAJAc1Ll5INvj8ILT11sdKBU2i+IxfRE=
+X-Gm-Gg: AZFdTZdn9BatVhfyZB1GQ/oqkn1dr4SZ1gguggqCBccgJhiW78yieD6LvUT+t4ZaAig
+	X/KgYXtZCSieP0ebzWsGTEXDSLTxu5bXzEbSD9qJxBZUe90NC78C/Qx650BSlCALd41IbvXGUcT
+	qWAu1C5JVXxwTOwDMv0ChmlTXcdMgw4kO9j+HP8LHbiOKzBv6dyVjvnzhRCCUV0RaA5q9oBIMS8
+	n3pXLAjJhzmossYoAXOX+wUju8bixhbOSu4fgi8/1e2p8yQg1msjqE/0rkkFP+eTLFwoCzmkyZe
+	P4VWSDha7lGCIXvfSt/Xyc9BE8naH1Rg3JR91Pcwa25cLtPmnl2I0ecb+kAKkwDrIWh/N7aI1Jd
+	SMczWmBQbG81iGy/iuc+MjBF5A+FTSfJG4mfJ8imX6tH54fwqpSPi1lvkpVnOyjggBfMj1I8M+0
+	MlF6CI4oEAeAog1boQcyyoBNEkQ/+JoqTz7igWq0gMjAhcfKQRulj5GdzZzuNc+ExOnGJyjQXXk
+	+z+5G1AsHD4j+BXI+GFqTYr2ikR5aV3uYcOhdIv0h2UHzojdXhBZdzC7KBPOirrRNQ53quI+Aqa
+	8luXsZbokJXRv5T35Y4gB23xK0t32aldPh0/yL6njw==
+X-Received: by 2002:a05:600c:1e22:b0:4bb:e7b4:31e5 with SMTP id 5b1f17b1804b1-4bc0ed3bbfdmr73783975e9.9.1796855014806;
+        Wed, 09 Dec 2026 14:23:34 -0800 (PST)
+Received: from [192.168.0.167] ([109.77.105.118])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1aadaca9sm5716735e9.2.2026.12.09.14.23.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 14:23:34 -0800 (PST)
+Message-ID: <cd7d1ec2-79bb-4f1b-bfa7-3490b4f3756d@linaro.org>
+Date: Wed, 9 Dec 2026 22:23:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -142,88 +90,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] media: iris: give the gen1 encoder the visible frame
+ size
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261206-b4-iris-gen1-10bit-v1-0-a01a8b901ce1@oss.qualcomm.com>
+ <-_DfkPJ5NFejYj3Qot4m1VZI8zhsas87Z9dTRc6kkHojOZZZ9cQBsVNeviTnZ5D31cBaxN-zWmGDnS9lx6vDzA==@protonmail.internalid>
+ <20261206-b4-iris-gen1-10bit-v1-1-a01a8b901ce1@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261206-b4-iris-gen1-10bit-v1-1-a01a8b901ce1@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-09 at 05:34 +0900, Kyuwon Cho wrote:
-> On Tue, 2026-12-08 at 12:08 -0800, Viacheslav Dubeyko wrote:
-> > I cannot reproduce these failures; they pass on my side:
-> >=20
-> > =C2=A0 generic/128 generic/131 generic/338 generic/394 generic/441
-> > =C2=A0 generic/484 generic/554
-> >=20
-> > and these are not run on my side, because my test devices don't
-> > support FITRIM:
-> >=20
-> > =C2=A0 generic/260 generic/288
-> >=20
-> > The failures I can't reproduce are probably caused by differences
-> > in
-> > the test environment, not by the kernel.
->=20
-> Yes, they came from my test VM, not the kernel.
-> The VM lacked a few things the tests need:
->=20
-> - /dev/fd did not exist, so tests using process substitution failed:
-> =C2=A0 generic/554, and generic/260 and generic/288 before they reached
-> the
-> =C2=A0 FITRIM check.
-> - The loopback interface was down, so the generic/131 client could
-> not
-> =C2=A0 reach its server.
-> - Without udev, the dm-error device nodes were not created
-> =C2=A0 (generic/338, generic/441, generic/484).
-> - The fsgqa users had no home directories, so su printed a warning
-> =C2=A0 into the generic/128 output.
-> - The 2G test device was too small for generic/394, whose ftruncate
-> =C2=A0 failed with ENOSPC.
->=20
-> With these fixed and 8G devices, all seven pass and generic/260 and
-> generic/288 are not run, with and without the patch.
->=20
-> > Could you share for them:
-> >=20
-> > - the xfstests version (git commit);
->=20
-> for-next at 71641219 ("generic: check that RWF_DONTCACHE I/O drops
-> its
-> folios"), plus three local xfs-only tests.
->=20
-> > - your local.config and the type of TEST_DEV/SCRATCH_DEV (loop,
-> > =C2=A0 virtio, real disk);
->=20
-> =C2=A0 export FSTYP=3Dhfsplus
-> =C2=A0 export TEST_DEV=3D/dev/vdb
-> =C2=A0 export TEST_DIR=3D/mnt/test
-> =C2=A0 export SCRATCH_DEV=3D/dev/vdc
-> =C2=A0 export SCRATCH_MNT=3D/mnt/scratch
->=20
-> Both devices are raw-image virtio disks in a QEMU VM, 2G in the first
-> run and 8G now.
->=20
-> > - whether the fsgqa and 123456-fsgqa users exist on the test system
-> > =C2=A0 (generic/128 and other tests need them)?
->=20
-> They existed, but without home directories.
->=20
-> > Also, generic/563 (in the quick group) fails on my side but isn't
-> > in
-> > your list: cgroup writeback doesn't charge the writes ("write has
-> > value of 0"). Is it marked as "not run" for you?
->=20
-> Yes, it was not run because cgroup2 was not mounted in the VM.
->=20
-> With the fixed VM, I reran the quick group on HFS for-next with
-> Ozgun's
-> v5 series, with and without v4. Both kernels fail the same five
-> tests,
-> the ones you listed:
->=20
-> =C2=A0 generic/091 generic/263 generic/563 generic/740 generic/760
->=20
-> generic/563 fails with "write has value of 0", as on your side.
->=20
->=20
-
-Sounds good that we are on the same page now. :)
-
-Thanks,
-Slava.
+On 05/12/2026 23:09, Dmitry Baryshkov wrote:
+> On HFI gen1 the encoder input and output resolutions are set to the
+> aligned format sizes, so a 1280x720 stream comes out as 1280x736 even
+> after userspace crops it to 720 lines with S_SELECTION: the firmware
+> encodes the whole aligned buffer, padding included. Formats whose
+> aligned height differs from the output alignment break completely: the
+> firmware does not scale up, and with a 720-line QC10C input against a
+> 736-line output it returns empty bitstream buffers.
+> 
+> Pass the cropped frame size, limited to the raw size, as the input
+> resolution, and the same size as the output resolution unless scaling
+> was requested, as the venus driver does for the same firmware
+> interface. The padded layout is already described to the firmware by
+> the plane stride and scanlines.
+> 
+> Fixes: 92e007ca5ab6 ("media: iris: Add V4L2 streaming support for encoder video device")
+> Signed-off-by: Dmitry Baryshkov<dmitry.baryshkov@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
