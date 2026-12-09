@@ -1,61 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804164;
-	b=lB87ykbXqCtsN7HgfyunXAKt5ctLG1eYqSy8Yavne5Ms0ndFmJU12CYeOFxpVrCykGiU
-	 fXpirpgzRFq2e2z3m9ZqutGdYcJNbSO79iHSQA/cestcWqjCDhYrE6fh1HMH9I1qLGfOF
-	 pnh/k9EeTnx8S4M8Rb9XtcV6LJ618ia0VNzl1kruCjJt2EVJDTgjMPQUSBkhip3b4v5pL
-	 5lgyJ5TWWfmnVbGa//gFZpRWZYOKYx8YeGUm5EKSnow+RKTHjEEX/qGLcHw+ecjhwmqau
-	 h5QkXYCwbEWc/0lT4WlRIgeaa2Vk053UD/vv9K8i9zBH5Ka4Ztanb5olOndN8Ne/9OQ==
+	t=1796804170;
+	b=ZRB94Il1J/sN+3iSlpbzcVkY/3f2o9jhn9EVDx6Io9+o5ME8K1pCNAk8TgZRWvU9zY7m
+	 ZvbrLFXL/FFQRfBGKy1SifCm62D14ulZJlmebcPevg6HLvUbFJ+7zu/EjsE12WUG4kS96
+	 +tei8xq0m2YVzD/r7mvEk9GN7L+0jx8am2+9k/yFvltYfrLIj4gZPtC+v0FHT7vE0wrf4
+	 OPFu/l9Oj+xYs0aeO0tXYLt4ycvZ4HPoHdoCtyaCtt/XVzjHE0XzHY4XhUMZtvkdyus0G
+	 Q3+FWs6ujzbME/7hCLRT4wL/1OcNDyUc0KJsXIQNmPuFCzAOoY9O4Dbhp43AtMdI9mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804164;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=+9BvQzkNuLrv5sw1TmooSrKyFexrupe+C4fgTh4C+Cw=;
-	b=1Ixhu7d8xHOKeBVq2eNsvrXnJp9FL7s2otlCaPbKpCmysENHaN+iUoXIYy/vEVyTjbBT
-	 oDeqdF6I82Y44Y3vaxnWRhOtRdfYLH7u1VFNGvQ7Cbeq+PBcbkiyQuKpnBtJvPv7yP2hk
-	 m+NF1QcxoavFyMGpX5i/gv6K4iLLbb+1FU0Hz2yFhiQz0A2gM9EVOAhCKt3eOLWUAcEw3
-	 UhFj6HS9cYXxuU+D/xBaIxQKV7tcL9IZnPJ2R6xXUOVCunDdKR+qHnc/4gpjcXIr/Cda0
-	 84sWLqppjrbMcymNASa9PRRQhoTwDIl3aTuWTuC+vJ6OyAk+KiDel4wJ83T8GnQepkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804170;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=ClhDGViSv/adUSJa52YCtQwLLUOYBzIKgxW3E8P3ynA=;
+	b=rGFwp6q5ewfaMF7DVEELMetSTezZR3mCbde0PEQD5+BUqW5c/qisjEG550Dh6cJvz6bz
+	 GD+yOouWKkaKRTEeu4URtwakMrtzrwfn3gV7RVsSqsSg8D5hUKk1BMblk7x/wIKD7vIJ0
+	 6htCh5VEKxhwum3siyXKfWtqkeoe1rqRw5eqybFnkGDdl0aDU03tl5kmXy6Ym9i8bBVkT
+	 Lsj/STEIpcz6KMMKHj0DTSDZ1zko80ufZPp5QvVAWLwprV5yO4zIoc1Vv788WmFH9g14z
+	 IAZxsuR1lRRNKynukJEA+mTcEuXRiCuQXIlff0GsIdoIHcfko+oKG6AqSxVj+g8+67g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DWZ6rF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ustc.edu;
+	spf=pass smtp.mailfrom=ustc.edu;
+	dkim=pass header.d=ustc.edu header.i=@ustc.edu header.a=rsa-sha256 header.s=default header.b=Fa5YgCPg;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 423A0606A31D;
-	Wed,  9 Dec 2026 08:16:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D670606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:16:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D670606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ustc.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ustc.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1DWZ6rF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AA2A1F0092B;
-	Wed,  9 Dec 2026 08:16:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804164;
-	bh=+9BvQzkNuLrv5sw1TmooSrKyFexrupe+C4fgTh4C+Cw=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=E1DWZ6rFhW2sqiLa18/GOkRuATUj7fNyfVAU5vSFixJtcR7XieOQAQUKkTssDtSq1
-	 YJ9RagM7cry7lQEca+CAXtgdQSIZYuI6KaUm4cwz3QNE1Dym69+E36zBa8Y9w+fKoX
-	 qcpXIsvs40NwZGsVKivwV9y807jul6Y9kRXG3KIOUm2r5ev+jjK1tenIFcVxWRlSVS
-	 HDYTEMI9RrUfmrW0++PeQqZWN8TBggqJu+rk2jbz6SD07wWYwgt3Rl2NTKCVs1GVNS
-	 lk0m/RWKo4wikeYssRWMGeJ3pXf78aqNROFUXoEbYvrZ6fvi7zUeqlgZFEixIW4A0S
-	 cYnROUyj3Sgqw==
-Date: Wed, 9 Dec 2026 01:16:01 -0700 (MST)
-From: Paul Walmsley <pjw@kernel.org>
-To: Atish Patra <atish.patra@linux.dev>
-cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-    Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
-    Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-    Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
-    Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-    James Clark <james.clark@linaro.org>, Namhyung Kim <namhyung@kernel.org>, 
-    linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-    Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
-    linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 12/20] RISC-V: perf: Modify the counter discovery
- mechanism
-In-Reply-To: <20260807-counter_delegation-v9-12-58658104e487@meta.com>
-Message-ID: <8e3719f2-8a0b-b347-b2c1-f3d10797a558@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-12-58658104e487@meta.com>
+	dkim=pass (1024-bit key, unprotected) header.d=ustc.edu header.i=@ustc.edu header.a=rsa-sha256 header.s=default header.b=Fa5YgCPg
+Received: from localhost (unknown [101.226.143.244])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7047ebf9c;
+	Wed, 9 Dec 2026 16:16:03 +0800 (GMT+08:00)
+From: Chunsheng Luo <luochunsheng@ustc.edu>
+To: Hugh Dickins <hughd@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Chunsheng Luo <luffyluo@tencent.com>
+Subject: [PATCH] shmem: avoid materializing holes in private shmem mappings
+Date: Wed,  9 Dec 2026 16:15:55 +0800
+Message-ID: <20261209081555.763924-1-luochunsheng@ustc.edu>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,321 +56,167 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa259dfb8c503a2kunm76e7aa1337cdd
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhkfVkNMHkpJGkpPSRhCH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVSUlNVUpPSFVJT09ZV1kWGg8SFR0UWUFZT0tIVUpLSU
+	9PT0hVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=Fa5YgCPgkLrXPSeSnbaxcetJ0Gft59+fGm0+X9NzeWaL9FeU/MM28fi+BqlFwKKsEFioxKxuM4OqOU01J3IxZfbZQrDbQfiZuglbizBwu3VuGvSzYFsFFxVU//GYZ1Z/N9wYqrevHm8WVhaBP3CbUa1igDG2wsERWxm/rj4iR8Y=; c=relaxed/relaxed; s=default; d=ustc.edu; v=1;
+	bh=ClhDGViSv/adUSJa52YCtQwLLUOYBzIKgxW3E8P3ynA=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, 7 Aug 2026, Atish Patra wrote:
+From: Chunsheng Luo <luffyluo@tencent.com>
 
-> From: Atish Patra <atishp@rivosinc.com>
-> 
-> If both counter delegation and SBI PMU is present, the counter
-> delegation will be used for hardware pmu counters while the SBI PMU
-> will be used for firmware counters. Thus, the driver has to probe
-> the counters info via SBI PMU to distinguish the firmware counters.
-> 
-> The hybrid scheme also requires improvements of the informational
-> logging messages to indicate the user about underlying interface
-> used for each use case.
-> 
-> Signed-off-by: Atish Patra <atishp@rivosinc.com>
+A hole in a private mapping of a tmpfs file is logically all-zeroes. The
+fault path nevertheless allocated a page-cache folio to back it, which
+accounted i_blocks and, on a write fault, was then COW'd into a private
+anonymous page - charging memory twice for zero data.
 
-Thanks, I updated this to use a bitmap to align with one of the recent 
-fixes, and updated it to apply, and queued the following for v7.5.  I'd 
-appreciate it if you could take a look to make sure I didn't break 
-anything.
+This matters for sandbox workloads that keep a sparse VM memory template
+in tmpfs and restore many sandboxes from it with mmap(MAP_PRIVATE): as the
+guest reads and writes its memory, the template's holes are replaced by
+real page-cache folios even though the mapping is private, so the template
+stops being sparse and tmpfs memory usage keeps growing.
 
+Handle the hole directly in shmem_fault():
 
-- Paul
+ - read fault: map the shared zero page read-only, mirroring the
+   zero-page path in do_anonymous_page();
 
+ - write fault: zero-fill the already preallocated COW page and finish
+   the fault with VM_FAULT_DONE_COW.
 
-From: Atish Patra <atishp@rivosinc.com>
-Date: Fri, 7 Aug 2026 01:09:07 -0700
-Subject: [PATCH] RISC-V: perf: Modify the counter discovery mechanism
+Shared mappings and non-hole pages keep using the existing
+shmem_get_folio_gfp() path. The hole handling is skipped when
+mm_forbids_zeropage() is set, the mapping's pgoff is out of the file's
+i_size, or a swap entry is present.
 
-If both counter delegation and SBI PMU are present, the counter
-delegation will be used for hardware pmu counters while the SBI PMU
-will be used for firmware counters. Thus, the driver has to probe
-the counters info via SBI PMU to distinguish the firmware counters.
-
-The hybrid scheme also requires improvements of the informational
-logging messages to indicate the user about underlying interface
-used for each use case.
-
-Signed-off-by: Atish Patra <atishp@rivosinc.com>
-Reviewed-by: Anup Patel <anup@brainfault.org>
-Link: https://patch.msgid.link/20260807-counter_delegation-v9-12-58658104e487@meta.com
-[pjw@kernel.org: updated to apply; switched to DECLARE_BITMAP; cleaned up comments and commit message]
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Signed-off-by: Chunsheng Luo <luffyluo@tencent.com>
 ---
- drivers/perf/riscv_pmu_sbi.c   | 161 +++++++++++++++++++++++++--------
- include/linux/perf/riscv_pmu.h |   4 -
- 2 files changed, 122 insertions(+), 43 deletions(-)
+ mm/shmem.c | 98 +++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 97 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index 0509d31b5b74..e3d1e91654eb 100644
---- a/drivers/perf/riscv_pmu_sbi.c
-+++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -66,6 +66,20 @@ static bool sbi_v3_available;
- static DEFINE_STATIC_KEY_FALSE(sbi_pmu_snapshot_available);
- #define sbi_pmu_snapshot_available() \
- 	static_branch_unlikely(&sbi_pmu_snapshot_available)
-+static DEFINE_STATIC_KEY_FALSE(riscv_pmu_sbi_available);
-+static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
-+
-+/* Avoid unnecessary code patching in the one time booting path*/
-+#define riscv_pmu_cdeleg_available_boot() \
-+	static_key_enabled(&riscv_pmu_cdeleg_available)
-+#define riscv_pmu_sbi_available_boot() \
-+	static_key_enabled(&riscv_pmu_sbi_available)
-+
-+/* Perform a runtime code patching with static key */
-+#define riscv_pmu_cdeleg_available() \
-+	static_branch_unlikely(&riscv_pmu_cdeleg_available)
-+#define riscv_pmu_sbi_available() \
-+		static_branch_likely(&riscv_pmu_sbi_available)
- 
- static struct attribute *riscv_arch_formats_attr[] = {
- 	&format_attr_event.attr,
-@@ -88,9 +102,10 @@ static int sysctl_perf_user_access __read_mostly = SYSCTL_USER_ACCESS;
- 
- /*
-  * This structure is SBI specific but counter delegation also requires counter
-- * width and CSR mapping. Reuse it for now.
-- * RISC-V doesn't have heterogeneous harts yet. This need to be part of
-- * per_cpu in case of harts with different pmu counters
-+ * width and CSR mapping. Reuse it for now; we can have firmware counters for
-+ * platforms with counter delegation support.
-+ * RISC-V doesn't have heterogeneous harts yet. This needs to be part of
-+ * per_cpu in case of harts with different pmu counters.
-  */
- static union sbi_pmu_ctr_info *pmu_ctr_list;
- static bool riscv_pmu_use_irq;
-@@ -100,6 +115,11 @@ static unsigned int riscv_pmu_irq;
- 
- /* Cache the available counters in a bitmask */
- static DECLARE_BITMAP(cmask, RISCV_MAX_COUNTERS);
-+/*
-+ * Cache the available firmware counters in another bitmask.  Using
-+ * RISCV_MAX_COUNTERS for the maximum is overkill.
-+ */
-+static DECLARE_BITMAP(firmware_cmask, RISCV_MAX_COUNTERS);
- 
- static int sbi_pmu_event_find_cache(u64 config);
- struct sbi_pmu_event_data {
-@@ -898,34 +918,44 @@ static int rvpmu_sbi_find_num_ctrs(void)
- 		return sbi_err_map_linux_errno(ret.error);
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 3129210eab96..dddf55665b14 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -2715,9 +2715,63 @@ static vm_fault_t shmem_falloc_wait(struct vm_fault *vmf, struct inode *inode)
+ 	return ret;
  }
  
--static int rvpmu_sbi_get_ctrinfo(int nctr, unsigned long *mask)
-+static u32 rvpmu_deleg_find_ctrs(void)
++/*
++ * Map the shared zero page read-only for a private read fault on a hole.
++ * This mirrors the zero-page path in do_anonymous_page(): a hole in a
++ * private mapping is logically all-zeroes and must not be materialized
++ * into the page cache.
++ */
++static vm_fault_t shmem_fault_zeropage(struct vm_fault *vmf)
 +{
-+	/* TODO */
-+	return 0;
++	struct vm_area_struct *vma = vmf->vma;
++	struct mm_struct *mm = vma->vm_mm;
++	unsigned long addr = vmf->address;
++	pte_t entry;
++	vm_fault_t ret = 0;
++
++	if (pte_alloc(mm, vmf->pmd))
++		return VM_FAULT_OOM;
++
++	entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
++
++	vmf->pte = pte_offset_map_lock(mm, vmf->pmd, addr, &vmf->ptl);
++	if (!vmf->pte)
++		return VM_FAULT_NOPAGE;
++
++	if ((vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) ?
++	    !pte_same(ptep_get(vmf->pte), vmf->orig_pte) :
++	    !pte_none(ptep_get(vmf->pte))) {
++		update_mmu_tlb(vma, addr, vmf->pte);
++		goto unlock;
++	}
++
++	if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
++		ret = VM_FAULT_SIGBUS;
++	if (ret)
++		goto unlock;
++
++	if (userfaultfd_missing(vma)) {
++		pte_unmap_unlock(vmf->pte, vmf->ptl);
++		return handle_userfault(vmf, VM_UFFD_MISSING);
++	}
++
++	if (userfaultfd_wp(vma) &&
++	    (vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) &&
++	    pte_marker_uffd_wp(vmf->orig_pte))
++		entry = pte_mkuffd_wp(entry);
++
++	set_ptes(mm, addr, vmf->pte, entry, 1);
++	update_mmu_cache_range(vmf, vma, addr, vmf->pte, 1);
++	ret = VM_FAULT_NOPAGE;
++unlock:
++	pte_unmap_unlock(vmf->pte, vmf->ptl);
++	return ret;
 +}
 +
-+static int rvpmu_sbi_get_ctrinfo(u32 nsbi_ctr, u32 *num_fw_ctr, u32 *num_hw_ctr)
+ static vm_fault_t shmem_fault(struct vm_fault *vmf)
  {
- 	struct sbiret ret;
--	int i, num_hw_ctr = 0, num_fw_ctr = 0;
-+	int i;
- 	union sbi_pmu_ctr_info cinfo;
- 
--	pmu_ctr_list = kzalloc_objs(*pmu_ctr_list, nctr);
--	if (!pmu_ctr_list)
--		return -ENOMEM;
--
--	for (i = 0; i < nctr; i++) {
-+	for (i = 0; i < nsbi_ctr; i++) {
- 		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_GET_INFO, i);
- 		if (ret.error)
- 			/* The logical counter ids are not expected to be contiguous */
- 			continue;
- 
--		set_bit(i, mask);
-+		if (cinfo.type == SBI_PMU_CTR_TYPE_FW) {
-+			/* FW counters use SBI logical ids; skip any that collide */
-+			if (bitmap_read(cmask, i, 1)) {
-+				pr_warn_once("SBI firmware counter %d overlaps a delegated hardware counter, ignoring it\n",
-+					     i);
-+				continue;
-+			}
- 
--		cinfo.value = ret.value;
--		if (cinfo.type == SBI_PMU_CTR_TYPE_FW)
--			num_fw_ctr++;
--		else
--			num_hw_ctr++;
--		pmu_ctr_list[i].value = cinfo.value;
-+			/* Track firmware counters in a different mask */
-+			bitmap_set(firmware_cmask, i, 1);
-+			pmu_ctr_list[i].value = cinfo.value;
-+			*num_fw_ctr = *num_fw_ctr + 1;
-+		} else if (cinfo.type == SBI_PMU_CTR_TYPE_HW &&
-+			   !riscv_pmu_cdeleg_available_boot()) {
-+			*num_hw_ctr = *num_hw_ctr + 1;
-+			bitmap_set(cmask, i, 1);
-+			pmu_ctr_list[i].value = cinfo.value;
-+		}
+-	struct inode *inode = file_inode(vmf->vma->vm_file);
++	struct vm_area_struct *vma = vmf->vma;
++	struct inode *inode = file_inode(vma->vm_file);
+ 	gfp_t gfp = mapping_gfp_mask(inode->i_mapping);
+ 	struct folio *folio = NULL;
+ 	vm_fault_t ret = 0;
+@@ -2734,6 +2788,48 @@ static vm_fault_t shmem_fault(struct vm_fault *vmf)
  	}
  
--	pr_info("%d firmware and %d hardware counters\n", num_fw_ctr, num_hw_ctr);
--
- 	return 0;
- }
- 
-@@ -938,10 +968,10 @@ static inline void rvpmu_sbi_stop_all(struct riscv_pmu *pmu)
- 	 * which may include counters that are not enabled yet.
- 	 */
- 	for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
--		if (!pmu->cmask[i])
-+		if (!pmu->cmask[i] && !firmware_cmask[i])
- 			continue;
- 		sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_STOP,
--			  i * BITS_PER_LONG, pmu->cmask[i],
-+			  i * BITS_PER_LONG, pmu->cmask[i] | firmware_cmask[i],
- 			  SBI_PMU_STOP_FLAG_RESET);
- 	}
- }
-@@ -1199,16 +1229,54 @@ static void rvpmu_ctr_stop(struct perf_event *event, unsigned long flag)
- 	/* TODO: Counter delegation implementation */
- }
- 
--static int rvpmu_find_num_ctrs(void)
-+static int rvpmu_find_ctrs(void)
- {
--	return rvpmu_sbi_find_num_ctrs();
--	/* TODO: Counter delegation implementation */
--}
-+	int num_sbi_counters = 0;
-+	u32 num_deleg_counters = 0;
-+	u32 num_hw_ctr = 0, num_fw_ctr = 0, num_ctr = 0;
+ 	WARN_ON_ONCE(vmf->page != NULL);
++
 +	/*
-+	 * We don't know how many firmware counters are available. Just allocate
-+	 * for maximum counters the driver can support. The default is 64 anyways.
++	 * A hole in a private mapping is logically all-zeroes. Avoid
++	 * materializing it into the page cache (which would account i_blocks
++	 * and, on a write fault, still COW into a private anonymous page,
++	 * costing double memory): map the shared zero page for reads, and
++	 * zero-fill the COW page for writes.
 +	 */
-+	pmu_ctr_list = kcalloc(RISCV_MAX_COUNTERS, sizeof(*pmu_ctr_list),
-+			       GFP_KERNEL);
-+	if (!pmu_ctr_list)
-+		return -ENOMEM;
- 
--static int rvpmu_get_ctrinfo(int nctr, unsigned long *mask)
--{
--	return rvpmu_sbi_get_ctrinfo(nctr, mask);
--	/* TODO: Counter delegation implementation */
-+	if (riscv_pmu_cdeleg_available_boot())
-+		num_deleg_counters = rvpmu_deleg_find_ctrs();
++	if (!(vma->vm_flags & VM_SHARED) &&
++	    vmf->pgoff <= (MAX_LFS_FILESIZE >> PAGE_SHIFT) &&
++	    ((loff_t)vmf->pgoff << PAGE_SHIFT) < i_size_read(inode)) {
++		folio = filemap_get_entry(inode->i_mapping, vmf->pgoff);
++		if (!folio) {
++			if (unlikely(userfaultfd_missing(vma)))
++				return handle_userfault(vmf, VM_UFFD_MISSING);
 +
-+	/* SBI PMU is only needed for firmware counters; delegation is independent */
-+	if (riscv_pmu_sbi_available_boot()) {
-+		num_sbi_counters = rvpmu_sbi_find_num_ctrs();
-+		if (num_sbi_counters < 0) {
-+			/* Keep going if delegation already gave us counters */
-+			if (!num_deleg_counters) {
-+				kfree(pmu_ctr_list);
-+				pmu_ctr_list = NULL;
-+				return num_sbi_counters;
++			if (vmf->flags & FAULT_FLAG_WRITE) {
++				/* Private write: zero-fill the COW page. */
++				if (WARN_ON_ONCE(!vmf->cow_page))
++					return VM_FAULT_SIGBUS;
++				clear_user_highpage(vmf->cow_page,
++						   vmf->address);
++				__folio_mark_uptodate(
++					page_folio(vmf->cow_page));
++				ret = finish_fault(vmf);
++				if (!ret)
++					return VM_FAULT_DONE_COW;
++				/*
++				 * do_cow_fault() only releases vmf->cow_page
++				 * if @ret carries VM_FAULT_ERROR.
++				 */
++				return ret;
 +			}
-+			pr_warn("Firmware counters unavailable (%d), continuing with %u delegated hardware counters\n",
-+				num_sbi_counters, num_deleg_counters);
-+			num_sbi_counters = 0;
++
++			/* Private read: map the shared zero page. */
++			if (!mm_forbids_zeropage(vma->vm_mm))
++				return shmem_fault_zeropage(vmf);
++		} else if (!xa_is_value(folio)) {
++			folio_put(folio);
 +		}
-+		if (num_sbi_counters > RISCV_MAX_COUNTERS)
-+			num_sbi_counters = RISCV_MAX_COUNTERS;
 +	}
 +
-+	/* cache all the information about counters now */
-+	if (riscv_pmu_sbi_available_boot())
-+		rvpmu_sbi_get_ctrinfo(num_sbi_counters, &num_fw_ctr, &num_hw_ctr);
-+
-+	if (riscv_pmu_cdeleg_available_boot()) {
-+		pr_info("%u firmware and %u hardware counters\n", num_fw_ctr, num_deleg_counters);
-+		num_ctr = num_fw_ctr + num_deleg_counters;
-+	} else {
-+		pr_info("%u firmware and %u hardware counters\n", num_fw_ctr, num_hw_ctr);
-+		num_ctr = num_sbi_counters;
-+	}
-+
-+	return num_ctr;
- }
- 
- static int rvpmu_event_map(struct perf_event *event, u64 *econfig)
-@@ -1518,12 +1586,21 @@ static int rvpmu_device_probe(struct platform_device *pdev)
- 	int num_counters;
- 	bool irq_requested = false;
- 
--	pr_info("SBI PMU extension is available\n");
-+	if (riscv_pmu_cdeleg_available_boot()) {
-+		pr_info("hpmcounters will use the counter delegation ISA extension\n");
-+		if (riscv_pmu_sbi_available_boot())
-+			pr_info("Firmware counters will use SBI PMU extension\n");
-+		else
-+			pr_info("Firmware counters will not be available as SBI PMU extension is not present\n");
-+	} else if (riscv_pmu_sbi_available_boot()) {
-+		pr_info("Both hpmcounters and firmware counters will use SBI PMU extension\n");
-+	}
-+
- 	pmu = riscv_pmu_alloc();
- 	if (!pmu)
- 		return -ENOMEM;
- 
--	num_counters = rvpmu_find_num_ctrs();
-+	num_counters = rvpmu_find_ctrs();
- 	if (num_counters < 0) {
- 		pr_err("SBI PMU extension doesn't provide any counters\n");
- 		goto out_free;
-@@ -1535,10 +1612,6 @@ static int rvpmu_device_probe(struct platform_device *pdev)
- 		pr_info("SBI returned more than maximum number of counters. Limiting the number of counters to %d\n", num_counters);
- 	}
- 
--	/* cache all the information about counters now */
--	if (rvpmu_get_ctrinfo(num_counters, cmask))
--		goto out_free;
--
- 	ret = rvpmu_setup_irqs(pmu, pdev);
- 	if (ret < 0) {
- 		pr_info("Perf sampling/filtering is not supported as sscof extension is not available\n");
-@@ -1639,13 +1712,23 @@ static int __init rvpmu_devinit(void)
- 	int ret;
- 	struct platform_device *pdev;
- 
--	if (sbi_spec_version < sbi_mk_version(0, 3) ||
--	    !sbi_probe_extension(SBI_EXT_PMU)) {
--		return 0;
--	}
-+	if (sbi_spec_version >= sbi_mk_version(0, 3) &&
-+	    sbi_probe_extension(SBI_EXT_PMU))
-+		static_branch_enable(&riscv_pmu_sbi_available);
- 
- 	if (sbi_spec_version >= sbi_mk_version(2, 0))
- 		sbi_v2_available = true;
-+	/*
-+	 * We need all three extensions to be present to access the counters
-+	 * in S-mode via Supervisor Counter delegation.
-+	 */
-+	if (riscv_isa_extension_available(NULL, SSCCFG) &&
-+	    riscv_isa_extension_available(NULL, SMCDELEG) &&
-+	    riscv_isa_extension_available(NULL, SSCSRIND))
-+		static_branch_enable(&riscv_pmu_cdeleg_available);
-+
-+	if (!(riscv_pmu_sbi_available_boot() || riscv_pmu_cdeleg_available_boot()))
-+		return 0;
- 
- 	if (sbi_spec_version >= sbi_mk_version(3, 0))
- 		sbi_v3_available = true;
-diff --git a/include/linux/perf/riscv_pmu.h b/include/linux/perf/riscv_pmu.h
-index ecaa40370830..84d095f98249 100644
---- a/include/linux/perf/riscv_pmu.h
-+++ b/include/linux/perf/riscv_pmu.h
-@@ -15,10 +15,6 @@
- 
- #ifdef CONFIG_RISCV_PMU
- 
--/*
-- * The RISCV_MAX_COUNTERS parameter should be specified.
-- */
--
- #define RISCV_MAX_COUNTERS	64
- #define RISCV_OP_UNSUPP		(-EOPNOTSUPP)
- #define RISCV_PMU_SBI_PDEV_NAME	"riscv-pmu-sbi"
+ 	err = shmem_get_folio_gfp(inode, vmf->pgoff, 0, &folio, SGP_CACHE,
+ 				  gfp, vmf, &ret);
+ 	if (err)
 -- 
-2.53.0
+2.43.7
 
