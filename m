@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796803867;
-	b=wI2WOcs0AOzVMsgfJcZZZqcwBcwoyiAZWR0/voMS3onS2MapvtwIrUxnVtrQTYqbZXlg
-	 bBxXz3jrfZdu/cHvYonZdjReZcwRGc21LnVbFpban7MLFIH0l/yrfbrdd5lh07xM/MsUu
-	 R8hYpZEtFZK4aXxKT4C3CxJBkf1hsK3hAANi1/LKv3VF2r1rc+U3FOjgPkgGfZX+pFucr
-	 9758j21a9iut6VhAEPqNpE7N3D4u/nLiey7jExr3X/yBlSfEeUb0J6XL+g9BwVHpWY8ZZ
-	 y8GeSjj0eW6ZfK/ziPAGN2klro8mnTsS90dJNAxo9ypncKcvE/8wpSaII3IfpfTr2QQ==
+	t=1796803898;
+	b=iwZlee6l0YINbOyaUPu8x6Y1tK4CEbhkQ+nVaxRpWclYF6GtcI5e6vBdAdfM7ihdciK3
+	 2PbdGOlPuGapzIK79EmlkQ1M7lHbHwZJvN7oBr8r7Ircwt+9ujkq3z4FbrL0mSZrQfVDL
+	 31BE6kn9H5indlepFDgZ+U5fzIggRmfBrL/z3y3PV3bSQ4MNzz+bvlBfGVEhL1MCwwJ0O
+	 OGxvarIEO5XS3o65NpH/u2RYpK5KDuxBGAAbVEMQZDSy6/Y43vs7cZD4N8IdgbD7B3xH3
+	 CtRC0ELqSnKuvFTW7SMIN4BhrlsqWnB2dDIA88HfGCwHqjdfazJfvBvgHG3CpVGukjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796803867;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=Xmgp5VLUdFEiZOUBjhbkN+BEEJC8oIQW6Ci9MBQuo5U=;
-	b=XpEY9vISbTaJ/HSjmC2KlB/P3NJ/48YHhUj4OyyHgX6QEmVS5Vcjg2+iqvpBR1BxHW3M
-	 gYnmWUXTZGVyRi3Iwy36PwIj6mtmVfJEAoXCfjQDnA1zcIM+o1MfCkbTrBB7V3ha8e2Q3
-	 if4dWicncnSAxngYUhMDuQtqGwWY4ltoafV7Gr7Rhu4l/esPpn7ivP/FxvjYxpZXHTSkz
-	 KOXvXtGTkhJahKe7wx35/Prkuth7FeiW2eT6FLzj3CI7VHddWqiA8sYcfsPjxGURp+6vx
-	 Lz7dC6Zx9bf/qYadhgy10mJ1TECuty1bTOU62Az95/m2LoFMcSDGDIfQVeWxxf8ALag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796803898;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=X5AxoDwcI7fbPce8xFU3/2fh9HxjwTTtutxbqaFOJsU=;
+	b=ayvPdbpx+W5Eqtch32pj6bRldLWd9JEYD/5N0jBPZMeN/WvwltYc/z0gyGNJvYHhhoVJ
+	 ZDj2hwbrxflctlG0ON90MenwtwKCVhTvZDsjKUBG65eyu0i3ORn8e4/vtr1zoyOdLYlVS
+	 ff/hpOCRQHzZMncESeFxp6bnWM6/BPWIYbI/X80PDVmkJxgz20NpGpKN5PLwphKzyRTBj
+	 LTioLz7OV9S8M22TU6jY64CLXNz7ES2WRICGcM4o8FOZaGvJwH4OMzqv5F6xEjgSErEvH
+	 GapvhTLUpmhKsRTZFfF1SIEE/NAzLd/e/Y94Q8u93Hgs+ws4iUus5do5ePte9VCzmnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qxrAbqC4;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PGeyrbgp;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FE6A606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FE6A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF54C606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF54C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=qxrAbqC4
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261209081103euoutp021c04a79f133ac8bed46fe4e0418a1e9c~vh5groWRM2069920699euoutp02X
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:11:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261209081103euoutp021c04a79f133ac8bed46fe4e0418a1e9c~vh5groWRM2069920699euoutp02X
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796803864;
-	bh=Xmgp5VLUdFEiZOUBjhbkN+BEEJC8oIQW6Ci9MBQuo5U=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=qxrAbqC4tndQJTwVnApfAa7Jl5oSoAGWlXgBrCNIiyrr0Urk2Vn2Lpi1Wt8vH3Lvf
-	 5bIUkGYZtAZSezm0XWQrtYv9H82uYFkAn79naMGtmgGfNojStUtyn1EvHiv5vIaROp
-	 KRTYqERtbDeJfIToXoEjUU231Q1PYRDCGff19Xhc=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209081103eucas1p2e027487e8a3395a7754556f89a454e3f~vh5gjQrgL0799807998eucas1p2E;
-	Wed,  9 Dec 2026 08:11:03 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261209081103eusmtip1d1cffedd86840dc1968d6d6e78c87ce4~vh5gVb6UR1709617096eusmtip1O;
-	Wed,  9 Dec 2026 08:11:03 +0000 (GMT)
-Message-ID: <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
-Date: Wed, 9 Dec 2026 09:11:03 +0100
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PGeyrbgp
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796803887; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=X5AxoDwcI7fbPce8xFU3/2fh9HxjwTTtutxbqaFOJsU=;
+	b=PGeyrbgpXbWOCblGjAC2EeHhau5NTAEeVs7Bc4Quo/i6VbKPnnCoiAvybJ4j3kV9Q7gFiyQRQ8mAetjbvWZ0sOW2k0UO4yOJ9nXet1j5oen0Va7ryBo3kX6B+U4nxIX94NdyUjLhubOAafGRwudTnde2G5h9ZW0UpgJ2JkvOB3Q=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XGsilQ2_1796803885;
+Received: from 30.246.177.79(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGsilQ2_1796803885 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 16:11:26 +0800
+Message-ID: <9a478bbb-5980-47fd-bdef-3341dfecff21@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 16:11:25 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,159 +53,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
- syncs
-To: Juanlu Herrero <juanlu@fastmail.com>, Robin Murphy
-	<robin.murphy@arm.com>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261209081103eucas1p2e027487e8a3395a7754556f89a454e3f
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59
-X-EPHeader: CA
-X-CMS-RootMailID: 20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59
-References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
-	<CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
-	<20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/mglru: prefetch the previous folio in scan_folios()
+To: Ridong Chen <ridong.chen@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Ridong Chen <chenridong@xiaomi.com>
+References: <20261207071321.3788560-1-ridong.chen@linux.dev>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261207071321.3788560-1-ridong.chen@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 05.12.2026 00:07, Juanlu Herrero wrote:
-> Partial syncs may search many hash buckets. Track a conservative size
-> bound per bucket and skip those unable to contain the requested range.
->
-> The bound grows on insertion and resets when the bucket empties; ordered
-> map/sync/unmap lifetimes keep it conservative. Bucket locking orders
-> updates even when later insertions do not change the bound.
->
-> Use the full lookup for overflowing ranges and retry failed searches
-> that skipped buckets to preserve diagnostic selection.
->
-> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+
+
+On 12/7/26 3:13 PM, Ridong Chen wrote:
+> From: Ridong Chen <chenridong@xiaomi.com>
+> 
+> isolate_lru_folios() and inc_min_seq() prefetch the next folio on the
+> list while walking it, but scan_folios() does not. scan_folios() runs
+> under the lruvec lock, so the cache miss on each folio's flags and lru
+> fields is paid while the lock is held.
+> 
+> Prefetch the next folio, like isolate_lru_folios() does. scan_folios()
+> takes folios from the tail, so the next one is the previous entry on
+> the list.
+> 
+> When many tasks reclaim from the same memcg, they serialize on the
+> lruvec lock, so shortening the critical section also shortens the wait
+> of the other reclaimers. That is why the gain grows with the number of
+> threads.
+> 
+> Test: random 4K pread() on files 3x the memcg limit, one thread per CPU,
+> all threads in one memcg, base and patched interleaved in one boot.
+> 
+> On an arm64 tablet with 8 CPUs, reads per second per thread (5 rounds):
+> 
+>    threads    base     prefetch
+>       1     180688      +1.5%
+>       2     189663      +2.0%
+>       4     181787      +3.2%
+>       6     168018      +3.8%
+>       8     146523      +6.1%
+> 
+> On x86 (i7-13700HX), 3 rounds:
+> 
+> 1. Single thread, toplev:
+> 
+>                    base    prefetch
+>    Memory_Bound    37.0%   35.8%
+>      DRAM_Bound    14.1%   13.6%
+> 
+> The difference is within noise. perf stat shows the prefetch does cut
+> misses, per 1000 reads:
+> 
+>                        base      prefetch
+>    L2 miss loads        9621       9151    -4.9%
+>    L3 miss loads        3512       3201    -8.8%
+>    stalls_l2_miss    1005849     949796    -5.6%
+>    stalls_l3_miss     721517     671991    -6.9%
+>    cycles            5171345    5155932    -0.3%
+> 
+> The saved cycles are only about 1% of the total, so single-thread
+> throughput doesn't change.
+> 
+> 2. Multiple threads, perf lock contention on the lruvec lock:
+> 
+>    threads   avg wait            max wait
+>       8      17.7 -> 15.7us      76 ->  68us
+>      16      52.0 -> 39.5us     200 -> 163us
+>      24     116.4 -> 87.9us     332 -> 252us
+> 
+> The number of contentions stays about the same, but each wait gets
+> shorter, so the gain comes from the lock being held for less time.
+> 
+> 3. Throughput:
+> 
+>    threads     1      8      16      24
+>              +0.6%  +1.9%  +8.4%  +15.5%
+
+I'm a bit surprised that 24 threads show such a big gain. I guess this 
+could be CPU-related. Anyway, the change looks good to me.
+
+> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
 > ---
->  kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
->  1 file changed, 47 insertions(+), 9 deletions(-)
->
-> diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
-> index f5605ac800fbe..e9d72e7dc5e82 100644
-> --- a/kernel/dma/debug.c
-> +++ b/kernel/dma/debug.c
-> @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
->  struct hash_bucket {
->  	struct list_head list;
->  	spinlock_t lock;
-> +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
-> +	unsigned long max_entry_size;
 
-This should be u64 probably to match the type of entry->size.
-
-
->  };
->  
->  /* Hash list to save the allocated dma addresses */
-> @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
->  						   struct dma_debug_entry *ref,
->  						   unsigned long *flags)
->  {
-> -
->  	struct dma_debug_entry *entry, index = *ref;
-> +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
->  	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
-> +	/*
-> +	 * Wrapped ranges and misses after skipping buckets need the full
-> +	 * lookup to preserve diagnostic selection.
-> +	 */
-> +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
-> +	bool skipped = false;
-> +
-> +retry:
-> +	entry = __hash_bucket_find(*bucket, ref, containing_match);
-> +	if (entry)
-> +		return entry;
-> +	put_hash_bucket(*bucket, *flags);
->  
-> -	for (int i = 0; i < limit; i++) {
-> +	for (int i = 1; i < limit; i++) {
-> +		unsigned long max_entry_size;
-> +
-> +		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> +		*bucket = &dma_entry_hash[hash_fn(&index)];
-> +		if (use_bound) {
-> +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
-> +			if (max_entry_size < ref->size ||
-> +			    max_entry_size - ref->size < min_offset) {
-> +				skipped = true;
-> +				goto next;
-> +			}
-> +		}
-> +
-> +		*bucket = get_hash_bucket(&index, flags);
->  		entry = __hash_bucket_find(*bucket, ref, containing_match);
->  
->  		if (entry)
->  			return entry;
->  
-> -		/*
-> -		 * Nothing found, go back a hash bucket
-> -		 */
->  		put_hash_bucket(*bucket, *flags);
-> -		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> -		*bucket = get_hash_bucket(&index, flags);
-> +next:
-> +		min_offset += 1ULL << HASH_FN_SHIFT;
->  	}
->  
-> +	*bucket = get_hash_bucket(ref, flags);
-> +	if (skipped) {
-> +		index = *ref;
-Nit: Can we avoid starting the retry from the same bucket that has been
-already checked during the first, failed scan here?
-
-
-> +		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
-> +		use_bound = false;
-> +		skipped = false;
-> +		goto retry;
-> +	}
->  	return NULL;
->  }
->  
-> @@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
->  			    struct dma_debug_entry *entry)
->  {
->  	list_add_tail(&entry->list, &bucket->list);
-> +	if (entry->size > bucket->max_entry_size)
-> +		WRITE_ONCE(bucket->max_entry_size, entry->size);
->  }
->  
->  /*
->   * Remove entry from a hash bucket list
->   */
-> -static void hash_bucket_del(struct dma_debug_entry *entry)
-> +static void hash_bucket_del(struct hash_bucket *bucket,
-> +			    struct dma_debug_entry *entry)
->  {
->  	list_del(&entry->list);
-> +	if (list_empty(&bucket->list))
-> +		WRITE_ONCE(bucket->max_entry_size, 0);
->  }
->  
->  /*
-> @@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
->  	}
->  #undef DMA_ATTR_UNMAP_VALID
->  
-> -	hash_bucket_del(entry);
-> +	hash_bucket_del(bucket, entry);
->  	put_hash_bucket(bucket, flags);
->  
->  	/*
->
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
