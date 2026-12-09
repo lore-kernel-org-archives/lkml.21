@@ -1,58 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812360;
-	b=BcQ1ZRaTHJcEXCl0yQsAp/x9CMl9fm8VT7NrFbdbhy+uh27D+wQu3+ETZBMH4UnxIUCp
-	 9NWzcFYRlfhcj5fL4MKUI61Mhi6PeFXESqvbJ33xj7C6RGSCpmQexv3V77orCgTPubMai
-	 1I1dvh+v1gPoTgahedX89sw7G0uBGGtctyCSnRDt9qvpCAfAqNxRSAINEKyItm8FzZLdX
-	 VcOJr3OWixxBypT0CpIqlpYyzJsM+DiE4pmgv3pgDsVLszqu8PXlMgDsNGqeAmtKMTmta
-	 +iInUhefUWLNfFWYCYq/avYJxv1VwVjEPr+s86SgdevLbTn7LIMM7MNqZOigcolLjKw==
+	t=1796812424;
+	b=v/CdeV1cRXvyz+80StPOti7Iu4tcmRDaPQHi78I3SBerSAE3LzCm47aQwsqmkxXWoGiI
+	 cG24+zr2jl4UJm+2ggMWuV6a7LGrAMNw+UaNPuP/rKGoe+VTlSsgQroBW+XAa8uwrngFu
+	 UULaO+tFlPBuZcqjeiV/P58PxJRYWj4r5jumZmBtbA4cdlaRsI+2RW0rFt0vn3xnGImof
+	 DgRCwrHdP9PuXdZd1fJvAY3p1JSg+odXTTVlqA8LcYDI3URysYw81gfeQ6csdg5Q3wE2Y
+	 sM+mw5GewlMoWPcTnysdDfIb8y1FlbnQCbogxdlVJHHmxPD6u/5i+EQNMPsd5xRQAjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812360;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oh1rCRMTCrknztq+AGAAE++wcTGLREX3FkyAGkfTBQg=;
-	b=IN/WUmJ1Csnbp5X/2/UqntYKUQNC6Vjhi1EFiUtso/T4L9PfwAWW/XbK+D1BCvCNi76/
-	 qOSKu/Fr2DUm4d3aGPYmohGNPtLmGJ/pfXPzA2mi33LnOSQFRIww+EwfLqzYpL/S5fZPv
-	 /JDLEuAs0ci+XfrBLpgputMPMLigsZckG4dLbGbVR3WKm7aZjIf3jRA814kGd4RE97y6X
-	 4k79bweganCZu4ZHoQ7myrKOVYQNYteymco0PjZct1vBRvFOdI9BIhlkt8EcgNQX8ny+d
-	 J0grm/+KsGh50ocsJbBqHjiK18xpqChX1+sUta4UFa9kh8NBMxbnVb5T4qhAlxwl0Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812424;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oqVhZ1hGs/z0YJ4Jn4x6BSxV0oeBaTLsAtslau5N3ZU=;
+	b=28chZ7JbgwQ3/FXiWGqTEOo75fc3z7WGeXo7ro8cEn+0NdT/fwnDGT8jTQJwqXiXJAZz
+	 8ZsakZ4ldssQuOcBhYJ+WQJyb04E3I4HKd0BU6wrpt+v+2zoWpupTm4oQ0WvUcuStqaJz
+	 LGxs6H5VnWwSf7PBl97dD/0CrHOaXN2c/LqCkNMt4pp0LGuJIl2pvX/McB2bWr5iIPSV4
+	 GexLBee53ORgfplS75Yhcb7dMtSnBFR4hh4YKrHqfwYVrWbRZh2wwoDE7a7UeaWhSWpF5
+	 yMzlTlFGn5+AaGydI642XZDWbhge7+kazr7QogPSVnujiiiA/NKf4QoNhDBPO4TSVqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lq/K27lK";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2FD606A31D;
-	Wed,  9 Dec 2026 10:32:40 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KcEBWI3I;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76A16606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:33:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A16606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq/K27lK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6441F0092B;
-	Wed,  9 Dec 2026 10:32:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812360;
-	bh=oh1rCRMTCrknztq+AGAAE++wcTGLREX3FkyAGkfTBQg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lq/K27lKmUhVi8PISjfAraMezrp2k0PS5NnoKDozNj1FBRCjIMs7jZySZ8FreF0eO
-	 knOawOXzOpqER0xCHfq43uP8YdRZBMxu6+7GylNonFNBro5VCUc7IV7YSPx5caoAL8
-	 ZCXAkXzIV+8PHoonhHdauyUWsUyZfDe+nQJdZudTSpnjXTc/E91SFZd1L1jy2VW7yj
-	 lm/XxRohrPe6G/HmMKXZsFlnU/uTXOD5kktMvS9zIFj6hcKakb/jePlUBLy8/meJf4
-	 DNYx2DKKq3QkjK9NSK3TDbPpswjJCvmms6CXVsAkhUUFBh5ohn606xeAmHaWXE+O8s
-	 Ed6xdSzEwWL2A==
-Date: Wed, 9 Dec 2026 11:32:37 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: John Crispin <john@phrozen.org>
-Cc: Stefan Roese <sr@denx.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	Christian Marangi <ansuelsmth@gmail.com>, devicetree@vger.kernel.org, lei.dong@airoha.com, 
-	Linqi.zhang@airoha.com, linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, Rajeev.kumar@airoha.com, 
-	upstream@airoha.com, Weifeng.xu@airoha.com, zhengping.zhang@airoha.com
-Subject: Re: [PATCH v5 0/3] i2c: mt7621: add Airoha AN7589 support
-Message-ID: <axkuKLeQESMV7_uu@zenone.zhora.eu>
-References: <20261202180430.3572052-1-john@phrozen.org>
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KcEBWI3I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=KcEBWI3Ico+YpQXoI6ckEfYugaX09j9Sxgejzpz9JOkACLEb5jDTCsmM7W6fhR0XAEExizLTkBG2L
+	 l90uWnYmbGFXe6qctaXdNO8OeKZ4DfyImR36yTEUIf5VS+atfyqxS8OPHYqOWfLib/wmtJKVggKSLg
+	 aykvRi2GBhUdJwbY=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b192e80ad3-d27b9;
+	Wed, 09 Dec 2026 18:33:39 +0800 (CST)
+X-RM-TRANSID:2ee76b192e80ad3-d27b9
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from Z04181456177947 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b192e81096-56c90;
+	Wed, 09 Dec 2026 18:33:39 +0800 (CST)
+X-RM-TRANSID:2ee36b192e81096-56c90
+From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+To: Christophe Leroy <chleroy@kernel.org>
+Cc: Zhao Feng <zhaofeng2@cmss.chinamobile.com>,
+	Li Yang <leoyang.li@nxp.com>,
+	Roy Pledge <Roy.Pledge@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] soc: fsl: qbman: fix OF node leak in qbman_init_private_mem()
+Date: Wed,  9 Dec 2026 18:33:35 +0800
+Message-ID: <20261209103336.95-1-zhaofeng2@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <51da26a4-4a12-4e59-946d-3f54a9ded957@kernel.org>
+References: <51da26a4-4a12-4e59-946d-3f54a9ded957@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,18 +73,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202180430.3572052-1-john@phrozen.org>
+Content-Transfer-Encoding: 8bit
 
-Hi John,
+On Wed, Dec 09, 2026 at 07:59:38AM +0100, Christophe Leroy (CS GROUP) wrote:
+> I have the feeling this is already fixed by
+> https://git.kernel.org/pub/scm/linux/kernel/git/chleroy/linux.git/commit/?h=soc_fsl&id=a8404977c6f938435e88f6d3e17a21c1b4c05413
+>
+> Please confirm.
 
-> John Crispin (3):
->   i2c: mt7621: assert and deassert the reset line
->   dt-bindings: i2c: mt7621: add Airoha AN7589
->   i2c: mt7621: add support for Airoha AN7589
+Confirmed.
 
-pushed to i2c/i2c.
+Commit a8404977c6f9 ("soc: fsl: qbman: Release the private memory node
+reference") fixes the exact same leak in qbman_init_private_mem(): the
+mem_node reference obtained via of_parse_phandle() /
+of_find_compatible_node(). The __free(device_node) annotation covers
+every path my v2 handled with the out_put label: the
+of_reserved_mem_lookup() failure, the reg-property insertion errors
+and the successful return.
+
+Please drop my v2; your soc_fsl branch already carries the fix.
 
 Thanks,
-Andi
+Zhao Feng
+
+
