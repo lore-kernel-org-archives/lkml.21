@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806220;
-	b=Bi6JV9Kodv/tk/fKg8cCd/wMTFhIrNqYrhy9JBgZV3EwOeP/Tu8a7fpdpc8niIGEmNqJ
-	 VQ66iCUyV/M2d9QRdgH2j+f/UkWJ6j63peZzntWIiSIIbsFvCciRS/PNM+Hg1cP86h8Ft
-	 XDTvwiG+amdmUSAfVfP+xvXkNOFeKpYvdnXsdGCvG3S9TJBuCdUQjHh6PtU3NmukfEN9L
-	 ape6y5XMXhDYRO3NIMDoEKzJ8WwPP4TUOJZsE2HEQhHjbk2y2ZUp6VkKeVmHZc2VSexVt
-	 8XvVrtQrphpiwQ4sDiXiLK1jiD7KMP/jp28UQrCvZSRSy3Krpr3+RDgInrflCDAu49g==
+	t=1796806134;
+	b=C4WA8mWYSKIIdmR5RwEBch9jnmZaqxgwhwtOkUMHtWhphtIzLvELhOOMcgrGpJPbsUsg
+	 bJA1UaTrwsdhQKCll6aIz65OzaTmg+b0/90qeQUwrSCHPiT778Du/bvYVi24w82r7lgm1
+	 cnE9ip4J87nmGRsfdNxXD+T7pNGifI4fWK8uyd0EM0j5n2v8//MQzErYAsORwyBiDdiQN
+	 wKuFeQYeiazvB3AJiTloZRHyqFT54l0+HBx7qxXxHcfSeGYmQbv55QYsbD4mpjsS3LtgV
+	 L73J2fBphd2JPJ6dLTINipYNNZj+xRqNBi0BK0k8UcwWokren8qZkAEBcBo1m1ruULQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806220;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dsgA8CcbCjtZfzs9n0Oz3cejdoZF8Z/T+Hb+sbJXoUw=;
-	b=ODeW+97qa2eZlwKU1kCgbNkBPSaJGSr+FsW5UG3swP8ox8xHjEH9sfoKe1gEfE/lF6wT
-	 vthK7D8lsZpJU3OzjolqFGAFSHREwkGNKEkjmQ+X3RmbIutfFxocVUm0naxyFNS0fcyUT
-	 PVNsfGxelKokeZfyhZNgAF5wi07Dmoi3jOtDqM9bKOcStoJwlvotrXB/it205HmtpbuGi
-	 M8QA0BSyWLuNpW33qR++knuK3w2kvrR50sjW0u0QOaRd+7n7F4nsYFXp7wIjmjyZvFRrH
-	 DqYdJKHYCzR4YF0Qs3MkMz/7e2DDthVP2QY2v8WE+VYJUIDKU40flFhqax+IBPdklgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806134;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bVFGUGd3jYoRp8BzbJ1EUT+oA/dwGBKYmfB+Vh9uN/w=;
+	b=z/qYOMb9wQG9arHf2dkkKr6aWajyuSMSa3cNJ7Nav0cEptGXfIhwXxyiVpiM8kTQgDER
+	 xdnfgQUoyZ72F4P7p9QEFAq6UEk28e1px8s4DqUzIEnkGnLKWcPSXALmYH3Ms1fCrGpgv
+	 8fckZ41i1D9TNa/EkTFDBuBrAcKu4KCeZcwnwNO2RBUS3OIRcvLFM3pt0Al5y03W3wBqm
+	 5Ho9yi1YNHoQBYPOOEzmV5mZaiikmUlpLcwgMvhE4Cd0Hy0fxsoPdrRmvOd0ZZiFMsTcm
+	 2EGqY1nsNF1ANBu5/FQ0rifTJKxKJnr8aGzSd/gDOEe+/uyJDBZcgeIGY7f23LJjkfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvUQiwX2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=KPTIllwP;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F317B606A31D;
-	Wed,  9 Dec 2026 08:50:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAFF606A31D;
+	Wed,  9 Dec 2026 08:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAFF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bvUQiwX2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BE61F0092B;
-	Wed,  9 Dec 2026 08:50:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796806219;
-	bh=dsgA8CcbCjtZfzs9n0Oz3cejdoZF8Z/T+Hb+sbJXoUw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bvUQiwX28fkYPw/NzSwbImS14oXPNgkXAmws8YBugMiALzzEdvNjpYwwhjo0+J3N0
-	 YZn9e1MxqSwm3K1Knm7likAbaOTZ2M+/xalZDAFL48psJdNX0a9ygEAqR6rCmmdH8o
-	 17jCNzUYE8EVmPmKfvS0TQplMBFTsrNy8ayRtO+y7Q9V8xmzfS3pAEY4PGKEG3S/xg
-	 MMsf4X/voXcZduInubzRVU33BlbwOJDiaExf71ayliIAqRXMPylP+Y2YRQtg+OLkYl
-	 ty4cj0L/N1RvtjECPw9tbOJn4i6c6pWWifhtbw9Iult9dio9swqUXjol6idT0r1uTl
-	 X2/CAE11CNfoA==
-Date: Wed, 9 Dec 2026 09:50:17 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Zhi-Jun You <hujy652@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sujuan Chen <sujuan.chen@mediatek.com>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH net v3] net: ethernet: mtk_wed: fix double free with
- mtk_wed_free_rx_buffer
-Message-ID: <axkWScPj_giztkIN@lore-desk>
-References: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=KPTIllwP
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=bVFGUGd3jYoRp8BzbJ1EUT+oA/dwGBKYmfB+Vh9uN/w=; 
+	b=KPTIllwPd3kOzqXH6wSJjQvyMg4gPtp+4id8JKRdeO+JC+kN+bBcdHwlMl0WMAXlZEPMCtefB30
+	V+usP9wQPEMhB2opmmgiA7ymIrf8ZtiwHo+wSFa7/qxG7R0df/5J9I1XpSzUGclqDdX/4W9Srgait
+	BzhpoFc3RpgSAmTo9vzPmkHt0rF/4yf4ZWD+g8onim6t37Q8+Uv3gYVBOn4ThlrhZw/BQIRdohpsA
+	3eRK0kpZj1r1ISmcC9BVEEHdJP8+2G7oVYPW6tgzQLur0DFiiluTwR+/OTLQMNe7r1X9C8W8+csEp
+	Q1G8HSloq3dpx5D1MWHKF80Tvb1oSrN7P0uA==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.3 #2 (Debian))
+	id 1xbDLu-000000076uS-2FJc;
+	Wed, 09 Dec 2026 16:48:43 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Wed, 09 Dec 2026 16:48:42 +0800
+Date: Wed, 9 Dec 2026 16:48:42 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: mt4022@columbia.edu
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Mykyta Yatsenko <yatsenko@meta.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, Thomas Graf <tgraf@suug.ch>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, tz2294@columbia.edu,
+	NeilBrown <neilb@ownmail.net>
+Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
+ lookups with IRQs disabled
+Message-ID: <axkV6qJx9qOk0hj9@gondor.apana.org.au>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+ <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
+ <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,124 +81,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="e3/M8UuSgmQU01Po"
-Content-Disposition: inline
-In-Reply-To: <20261208-doublefree-v3-1-fff4c061f74f@gmail.com>
-
---e3/M8UuSgmQU01Po
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
 
-> mtk_wed_free_rx_buffer and mtk_wed_hwrro_free_buffer leave
-> rx_buf_ring.desc, hw_rro.desc and hw_rro.pages set.
->=20
-> On v3 hardware, this would lead to double free because
-> mtk_wed_hwrro_free_buffer is called twice and the NULL checks are
-> bypassed.
->=20
-> On v2 hardware, a failed mt7915_dma_start follow by unbind would also
-> lead to double free.
->=20
-> Fix this by cleaning up dangling pointer of rx_buf_ring.desc, hw_rro.pages
-> and hw_rro.desc.
-> Also remove the duplicated mtk_wed_hwrro_free_buffer call.
->=20
-> Fixes: b08134c6e109 ("net: ethernet: mtk_wed: add mtk_wed_rx_reset routin=
-e")
-> Fixes: 1543b8ff02f0 ("net: ethernet: mtk_wed: add wed 3.0 reset support")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Link: https://sashiko.dev/#/map/216156
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhi-Jun You <hujy652@gmail.com>
+On Wed, Dec 09, 2026 at 01:56:47PM +0800, Herbert Xu wrote:
+>
+> The change to RCU_INIT_POINTER on the other hand looks like a bug
+> fix to the commit 46c749eac979c0bf280f760971367e9babe4d05f.  Perhaps
+> it should be split out into a separate patch.
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Actually, I don't think there was a bug here before your patch,
+since we always rehash entries from the end of the bucket list
+first, working backwards.  So it was the *pprev assignment that
+required the write barrier, not the assignment of entry->next.
 
-> ---
-> Changes in v3:
-> - Update commit message
-> - Add anoter fix tag
-> - Link to v2: https://patch.msgid.link/20261127-doublefree-v2-1-c0c6d3da3=
-b52@gmail.com
-> ---
-> Changes in v2:
-> - set dev->rx_buf_ring.desc, dev->hw_rro.pages and dev->hw_rro.desc
->   to NULL after freeing
-> - update commit message
-> - link to v1: https://patch.msgid.link/20261104-double-free-v1-1-efa52326=
-702f@gmail.com
->=20
-> To: Felix Fietkau <nbd@nbd.name>
-> To: Lorenzo Bianconi <lorenzo@kernel.org>
-> To: Andrew Lunn <andrew+netdev@lunn.ch>
-> To: "David S. Miller" <davem@davemloft.net>
-> To: Eric Dumazet <edumazet@kernel.org>
-> To: Jakub Kicinski <kuba@kernel.org>
-> To: Paolo Abeni <pabeni@redhat.com>
-> To: Matthias Brugger <matthias.bgg@gmail.com>
-> To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> To: Sujuan Chen <sujuan.chen@mediatek.com>
-> Cc: netdev@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-mediatek@lists.infradead.org
-> ---
->  drivers/net/ethernet/mediatek/mtk_wed.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethern=
-et/mediatek/mtk_wed.c
-> index 0bae25247798..0f215dd3d2d4 100644
-> --- a/drivers/net/ethernet/mediatek/mtk_wed.c
-> +++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-> @@ -880,9 +880,11 @@ mtk_wed_hwrro_free_buffer(struct mtk_wed_device *dev)
-> =20
->  	dma_free_coherent(dev->hw->dev, dev->hw_rro.size * sizeof(*desc),
->  			  desc, dev->hw_rro.desc_phys);
-> +	dev->hw_rro.desc =3D NULL;
-> =20
->  free_pagelist:
->  	kfree(page_list);
-> +	dev->hw_rro.pages =3D NULL;
->  }
-> =20
->  static void
-> @@ -896,6 +898,7 @@ mtk_wed_free_rx_buffer(struct mtk_wed_device *dev)
->  	dev->wlan.release_rx_buf(dev);
->  	dma_free_coherent(dev->hw->dev, dev->rx_buf_ring.size * sizeof(*desc),
->  			  desc, dev->rx_buf_ring.desc_phys);
-> +	dev->rx_buf_ring.desc =3D NULL;
-> =20
->  	mtk_wed_hwrro_free_buffer(dev);
->  }
-> @@ -1722,7 +1725,6 @@ mtk_wed_rx_reset(struct mtk_wed_device *dev)
->  				   false);
->  	}
->  	mtk_wed_free_rx_buffer(dev);
-> -	mtk_wed_hwrro_free_buffer(dev);
-> =20
->  	return 0;
->  }
->=20
-> ---
-> base-commit: 06fe740f7becfac128bb83c66326184e2c5ffa93
-> change-id: 20261115-doublefree-c43a6e0c0149
->=20
-> Best regards,
-> -- =20
-> Zhi-Jun You <hujy652@gmail.com>
->=20
+Whether your patch really needs this or not, I'm not sure yet.
 
---e3/M8UuSgmQU01Po
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxkWSQAKCRA6cBh0uS2t
-rGEqAPsEgACckKuk1/SnhMntllxsJduDU7HVSnpsnCpRJkQAXAEA4JdJxIVsuFut
-ELFcZXCKr1zUFOZbqG16jTrmsoZ43Ak=
-=Q450
------END PGP SIGNATURE-----
-
---e3/M8UuSgmQU01Po--
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
