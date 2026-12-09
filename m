@@ -1,58 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805894;
-	b=THkNtxgVTBL+X7ZvCiHOJIbkpKPwEyMU8eIT4Qch+uT6KWn4BfBOXSYgD4SXWDHhpxYZ
-	 4W/Euw0r+dJAcdoAN8w5oappkhFV41s3wFmvSEZq5wm1x2EtyjTGaeAC0Qj+eExexEnru
-	 AcFLYNJY5KMKEKb5lLXtXG8HUtJWK3B/FHEF2Ch2Gr1KfodF8Svus6xlXMI5DBgqz6KsM
-	 8Vzz6hI6YLWS4Z9Pq7lmjoXDfpH2BAjgEnqJy6d26NzQeEy2YuUU4gELxvvzQWat+9c6R
-	 oVUg6rJGdWQPkjOToj2snl5YzH3vfVsxa3g9MCDZAqWZt5G7/Wfmm90V1pMp92aohkQ==
+	t=1796802847;
+	b=sO4lgOy0+RhnZqDrZR/UQfu9bDOjbGe4XvRSBRiZm5hiAmgJDxnHCiAwoWYJHMmD9B+B
+	 NrlsnAJJa4sMvcQabDkd+xKI2XCp1ScNcEBspoSsHuvFdHUlb5GKnq4N7mOSXpCyyd9q7
+	 vHMGZSwya8JlKjaZ0UtoLEm9YS5IPLKTwjZGY3c/y/4YJhX+aMKu589s96/fq4281Ow7W
+	 VL94kYR3KhcEqm+xMa0fv26UgB3htOItBZA+r2qODd02M48G0q6kyKd7c1zPmPcDvcEKd
+	 TSAZ6bMmDxdW2GL3EBagd1OII5FBE5lsOAV/nRPOv+0Fs7CXmtd++JcyWhjb/Ox4eYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805894;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=oLuPUzZHzo4tHnI7GGf1Hdpd7r4AqzrViBVKNDTOX/s=;
-	b=xEGDD06HSymBvTcZ7yOOoVjSRwD/wOcZM+FLAEbUO1e6zU8ehdrQWjW5B5Ie8mr0AMy+
-	 6gnesUyCTKtuxgxTWco+jfHUPLxHvm+Ph6XVfUystvYnOJ1oA9EMNYfWFVk2wLj7HsElz
-	 NOBVYMeL4cjJpXFCv+JjHpe9x70gakLRzQlycYD4ZNmaRDNdCFP6T2QXA1G884yJomL6F
-	 RBCFSqSP9L+poHj5m2ndUcsCQIkZKgsEiEvyOWpk+yfwqyglYkySVltYkFIxyhs9iaFRn
-	 gNmBYkqxK+Vz3E/Sy1DpNwzEReVRrpI1THDI2sre7lUhLZzGt2uDLYvLnjoQeps7Q/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fZ7/YkZFJAOrydeVv+OWqpIdRCrN6n2gevjKV76/G8I=;
+	b=Ww4KOD0/j12CH/HA9k4/GsXI0032IwiTkEIO/hHNfrhg7hiMQMEFO5Ww29lyjNd2u/UC
+	 eqyuYO1l+2ZitQClGq+Y0GGczCvtZ002wqW2sB8gIvVyMt4Ng+HIo++8LjHm8tcg1FKe0
+	 Qg62lUIEBTVM31DGWpsu9x35a/gaaEAxjIIC5w5w5PJ0bPOBB5JKg2EdMVH42Mk7ESuBa
+	 kZaZCqEGo2GS6JMVUYO+ErUlL/kILuYFkY7e9V7P7S6FmEVGJYQMY1QuxR9ae6ahkcKnG
+	 xaj6nv91hXM4BmItWOnSmCdI5z2rEbacQU66+7VLkFtEtK1mL6LbBfDBrWn6MU+GjKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=cYR5k0ad;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMiensC1;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6493606A31D;
-	Wed,  9 Dec 2026 08:44:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6493606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20613606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:54:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20613606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=cYR5k0ad
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=oLuPUzZHzo4tHnI7GGf1Hdpd7r4AqzrViBVKNDTOX/s=;
-	b=cYR5k0adeqeFo2Bzl8BgpOOIce26yafIxTTG3dL9FjWdz9xnnYU4qY1xlDFZVOUfzYuqfooSG
-	iK7nTiJGiVB4ovPYLkby6Ow2502xCZEcySaT7ycNG2OfkwCSQGPAysuve94enX0utcoTmCgca4g
-	P2F0v0V4sbW1wuXMUkz/Uvc=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jkq9W2Kl9zpSth;
-	Wed,  9 Dec 2026 16:43:11 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8BAF040572;
-	Wed,  9 Dec 2026 16:44:38 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 9 Dec
- 2026 16:44:37 +0800
-Message-ID: <9d17773d-f7f0-4125-8e10-5d630b6c04eb@huawei.com>
-Date: Wed, 9 Dec 2026 16:44:36 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMiensC1
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38190551625so978551eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:54:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796802846; x=1797407646; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fZ7/YkZFJAOrydeVv+OWqpIdRCrN6n2gevjKV76/G8I=;
+        b=NMiensC11KjhbD4TmGx/Ixgp/d44aMM8Lc8uDWc2J6zBloNEyxxWqhmg8w+us387Bn
+         7cm1EzO0awNVkxQFvCFZYUvboulFL0Kt2s0P0ROyU+iU4AKTkYmqKtvrmR8zmaOXz3Ui
+         8IQXD84eHCnAUB8dZFblE8WyXOxiqR6B4GboRJXTIRCdJSlPd/Gqc+p9Ta5gYfVeY21c
+         IN1T/q06WXR87cPaE+RDdy3U0QCRCgqPI3oZF9Ub/jdUM6yjL31aca49py3283VrHktV
+         N2RsqaLLrVwhuMr7GRoHQtZMVVeDCO82B/Ngt06bDGHzBby2cRpPwb/YMWbX2lKwX3cA
+         wV5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796802846; x=1797407646;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fZ7/YkZFJAOrydeVv+OWqpIdRCrN6n2gevjKV76/G8I=;
+        b=smIWdFNqvAFgmJOUvZOe7yPi7juAhE0JTGFBjlWOLwdezHeuFEDxxLxX1Nb7HhAZI0
+         2ibkq45JfMbiBh4ILZcdkC4ZZVj/g2m5ijqWi+Uk+XQpCI+DvtC+L8QI+ALgcxjRo98m
+         F/lv6zW8oOYgOIE9rCJ7AKoFDo52AA/0arPbFZ8KFWMPnHZ1JxJmVp1J7e6AmjSi1DqX
+         qEEuArIlMStMy3e6XTP4Gr0QfKp+0n7KpSL5JlGBtOgp+k/vESBewiOx3sfB4DkS7hwo
+         emgPDDwAPfv112jhmFw8jwRqM9k4A0HRLITEHVR0ucL8aigj+SiDUhZMjNggvb2tX4hg
+         GrnA==
+X-Forwarded-Encrypted: i=1; AL+hErGjNvyvuWVFvAGXCHiG1FcE1TuuiUmCkeby52NzHdxQRiW7StuJDDIH/2hhEtYxB3gDcbYNTpwuIgru2Ao=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/fwApc4ZzQGn34SFzo8IxnZb40KW6Oc59gLa6Optxt+6g3OsYP
+	Ae9Bbba2WbzA2n9FWFEHTDVWCrpi1wpG+C72zNWfTrU84doYBnHF9rVk/gOpzZsg
+X-Gm-Gg: AZFdTZd655AzKHAa0cpD89Wiq7HYfheiCzBkVj6oywUl3TfUSSu/JTcZ4Q1oZ2kYtGe
+	zexCguZWrOzHieBhySQO4K3mGXfwpwTnyAG6dB4IVvze1H+CHX/wwYYqEDmFG5xnwZSAjHSpV7e
+	Yn82YzUOcgNeWcQ3YPHVg/USGFKKnxYKJDL0lL/znE1OwBaqxc4mGkk8zkG2RkB73RnQSfLEY5N
+	KTQrZTVX2w7JbbpLeNQ3KtExKiscEMX1w9Uk4p2R86LTR9pa8Nv7HBdmfELQCFwKPEZ67tkTSvD
+	6sZHO3YNWeUmZP8uYWixruASAQOzVRh8PO1nSA9zXbI9BDI4hxGXwGSOT6Dzpmlf3yuoLOhm4tr
+	Q+FzXQpo2HrELM2nC1H8+xdd55SmfkirH0zQGaselOKUk4B1moVuviqt+LmuYQMmuEJ2f+9ybV3
+	ENvbN04olx0JCIGw/lm0jdGxgKOyvV5R/oWFxm99jhAKZOrKPedlcnGbNFiBsOWr8dpQZRPn64j
+	t13+qkUPO8mbxTPlevraKdTEUms2eJmcaAFH6Xv2jbqpUMsnrLZ13GMvX+7PXxmIdpSPyiKiVkr
+	1kp/ujoK6YF2CHwSsHvMeYl1VfIOVcFdbEZRQFy28zwjSGlod8x3GbQOQe5daiQWkEQHoY6Y2O8
+	=
+X-Received: by 2002:a05:7022:3f0e:b0:1b5:f27a:da42 with SMTP id a92af1059eb24-1b5fe8350a3mr1705447c88.14.1796802846222;
+        Tue, 08 Dec 2026 23:54:06 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe684a79sm5136082c88.9.2026.12.08.23.54.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 23:54:05 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Simon Glass <sjg@chromium.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Vladislav Leonov <vlad@zlab.su>,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v4 1/4] dt-bindings: soc: rockchip: grf: Add RV1106 compatibles
+Date: Wed,  9 Dec 2026 07:53:44 +0000
+Message-ID: <20261209075347.1336619-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <921eb4d5-d625-4fb2-815b-b50f0d63a8a5@kernel.org>
+References: <20261208165948.1280063-1-weihong.guan@gmail.com> <20261208165948.1280063-2-weihong.guan@gmail.com> <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org> <921eb4d5-d625-4fb2-815b-b50f0d63a8a5@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,192 +110,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 5/8] fs/resctrl: Stop the limbo handler while resctrl
- is unmounted
-To: Reinette Chatre <reinette.chatre@intel.com>, <tony.luck@intel.com>,
-	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
-	<babu.moger@amd.com>, <fustini@kernel.org>, <corbet@lwn.net>,
-	<skhan@linuxfoundation.org>, <rdunlap@infradead.org>, <bp@alien8.de>,
-	<tan.shaopeng@fujitsu.com>, <gshan@redhat.com>, <jic23@kernel.org>,
-	<fenghuay@nvidia.com>, <will@kernel.org>, <zengheng4@huawei.com>,
-	<x86@kernel.org>, <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>
-References: <20261208120853.4042454-1-ruanjinjie@huawei.com>
- <20261208120853.4042454-6-ruanjinjie@huawei.com>
- <7bdbc60d-2824-4ab2-9ef0-91e6d71cc4ca@intel.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <7bdbc60d-2824-4ab2-9ef0-91e6d71cc4ca@intel.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
+On 09/12/2026 07:55, Krzysztof Kozlowski wrote:
+> On 09/12/2026 07:54, Krzysztof Kozlowski wrote:
+>> Please drop the tag, this did not happen. In the future, please add only
+>> applicable tags.
+>
+> And to clarify - this was completely fake stuff:
+> https://lore.kernel.org/all/20260804083856.11447-1-vlad@zlab.su/
 
-
-在 2026/12/9 9:09, Reinette Chatre 写道:
-> Hi Jinjie,
-> 
-> The issue reported by sashiko looks real to me:
-> 	https://sashiko.dev/#/message/20261208120853.4042454-6-ruanjinjie%40huawei.com
-> 
-> On 12/8/26 4:08 AM, Jinjie Ruan wrote:
-> 
-> ...
-> 
->> diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
->> index 0aac9bf3647c..f85d698d9120 100644
->> --- a/fs/resctrl/monitor.c
->> +++ b/fs/resctrl/monitor.c
->> @@ -852,6 +852,13 @@ void cqm_handle_limbo(struct work_struct *work)
->>  	 */
->>  	mutex_lock(&rdtgroup_mutex);
->>  
->> +	/*
->> +	 * If the filesystem has been unmounted this work no longer needs to
->> +	 * run. cqm_resume_limbo_handler() restarts it on the next mount.
->> +	 */
->> +	if (!resctrl_mounted)
->> +		goto out_unlock;
->> +
-> 
-> Could the patch make sure the limbo handler is neither queued nor
-> running while resctrl is unmounted, rather than only stopping it from
-> doing work? Then nothing is left for the next mount to trip over, and
-> queuing it without a delay at mount cannot be redirected.
-> 
-> That needs two things. First, wait for the handler at the end of
-> resctrl_unmount(), after resctrl_mounted is cleared and rdtgroup_mutex
-> is dropped, since the worker takes that mutex, but while still holding
-
-Yes, the worker indeed takes that rdtgroup_mutex.
-
-> cpus_read_lock() to keep the domain list stable:
-
-Sounds good.
-
-> 
-> 	resctrl_mounted = false;
-> 	mutex_unlock(&rdtgroup_mutex);
-> 	cqm_drain_limbo_handler();
-> 	cpus_read_unlock();
-> 
-> with
-> 
-> 	void cqm_drain_limbo_handler(void)
-> 	{
-> 		struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
-> 		struct rdt_l3_mon_domain *d;
-> 
-> 		lockdep_assert_cpus_held();
-> 		lockdep_assert_not_held(&rdtgroup_mutex);
-> 
-> 		if (!r->mon_capable || !resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID))
-> 			return;
-> 
-> 		list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held())
-> 			cancel_delayed_work_sync(&d->cqm_limbo);
-> 	}
-
-Thank you for the code example!
-
-> 
-> The test is the same as in cqm_resume_limbo_handler(), because
-> d->cqm_limbo is only initialized when the occupancy event is enabled.
-
-Yes, you are absolutely right!
-
-resctrl_online_mon_domain()
-  -> if (resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID))
-         INIT_DELAYED_WORK(&d->cqm_limbo, cqm_handle_limbo)
-
-> The !resctrl_mounted test above is still needed, for a worker that
-> fires between resctrl_mounted being cleared and the drain reaching its
-> domain.
-
-Yes, as you said above, we need to guarantee the limbo handler is
-neither queued nor running while resctrl is unmounted
-
-> 
-> Second, keep the handler from being armed again until the next mount.
-> resctrl_offline_cpu() queues it without a delay even while resctrl is
-> unmounted, so cqm_setup_limbo_handler() could return early in that case,
-> the way mbm_setup_overflow_handler() already does:
-
-Sounds good, these two pieces of code are very similar now.
-
-> 
-> 	lockdep_assert_held(&rdtgroup_mutex);
-> 
-> 	/* The limbo handler does not run while resctrl is unmounted. */
-> 	if (!resctrl_mounted)
-> 		return;
-> 
-> Every caller holds rdtgroup_mutex. add_rmid_to_limbo() is still allowed
-> to arm the handler while the groups are removed, since resctrl_mounted
-> is only cleared afterwards, and that is the worker the drain then waits
-> for.
-> 
-> Waiting after rdtgroup_mutex is dropped leaves one gap: a new mount can
-> run while the drain is still going, and the drain can then cancel the
-> worker that mount has just queued. Mounting and unmounting need to be
-> serialized for this to be safe. Tony's "arm,x86,fs/resctrl: Enumerate
-> AET on every resctrl mount" (v14 18/24) adds resctrl_mount_lock for
-> exactly that, held across all of resctrl_unmount() and across
-> rdt_get_tree() up to kernfs_get_tree():
-> 
-> 	https://lore.kernel.org/all/20261019205031.16977-19-tony.luck@intel.com/
-> 
-> Only the part that adds the lock is needed here, without the AET hooks.
-> Could that be split out into a patch ahead of this one, with the drain
-> done while resctrl_mount_lock is held? Tony's patch would then be based
-> on it.
-
-Will add the resctrl_mount_lock first.
-
-> 
-> 
->>  	/*
->>  	 * Ensure the worker is dedicated to a CPU as intended and not
->>  	 * relocated by workqueue subsystem as part of CPU going offline.
-> 
-> ...
-> 
->> +void cqm_resume_limbo_handler(void)
->> +{
->> +	struct rdt_resource *r = resctrl_arch_get_resource(RDT_RESOURCE_L3);
->> +	struct rdt_l3_mon_domain *d;
->> +
->> +	lockdep_assert_cpus_held();
->> +	lockdep_assert_held(&rdtgroup_mutex);
->> +
->> +	if (!r->mon_capable || !resctrl_is_mon_event_enabled(QOS_L3_OCCUP_EVENT_ID))
->> +		return;
->> +
->> +	list_for_each_entry_rcu(d, &r->mon_domains, hdr.list, lockdep_is_cpus_held()) {
->> +		if (!has_busy_rmid(d))
->> +			continue;
->> +
->> +		/*
->> +		 * The unmount may have left the worker queued. Cancel it so
->> +		 * it is queued again on a CPU picked now.
->> +		 */
->> +		cancel_delayed_work(&d->cqm_limbo);
-> 
-> With the handler drained on unmount there is nothing left queued to
-> cancel here, so the cancel_delayed_work() and its comment could go.
-
-Yes, you are right!
+Sorry, my mistake: I carried it over from v3 without checking it. It
+will be gone in v5.
 
 Thanks,
-Jinjie
-
-> 
-> 
->> +		cqm_setup_limbo_handler(d, 0, RESCTRL_PICK_ANY_CPU);
->> +	}
->> +}
->> +
->>  void free_rmid_lru_list(void)
->>  {
-> Reinette
-
+Weihong
