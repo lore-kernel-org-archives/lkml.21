@@ -1,130 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851050;
-	b=RlG41to02bZDCCCUWltq6R0kIp6F0zuNeuED1g6qPOXbUAGhtrN1OOt7EV6AZyVD1W5P
-	 zWN4nO5jbL0WpJKyQP/j5NRZ/z1PLRselPK2De2Pt0EQH5o7KQRQfxeboiSkCtq7lxNvD
-	 2F63jApnL6cEdTWsHIBMl4m39R7HtPVUhAZN4wHjAEUtyo6bP/4zBfRgiqRCUtEkVdpE4
-	 x0ln0noZDikW9j7gq/76CnAyb3oIV9Xvg6ueqdON6dXPTuEeJq4lehtoSzbioA+N9hjd8
-	 jJM3EtEv9Eq2l4YxwKV1J1fGpkKJuzWSWwJa7KL7kLRe271SiYNGFdGviGyY5aDDCww==
+	t=1796851051;
+	b=2MH7ChY88rTRQPNnixrPGibG3Ywa7f6q4J9mLjWrZ79sA7choN6B/KxdDvomKlOF3TNn
+	 3mLm1oab1hq9jfgfw3ZXCxAubjoRclNFYgCJJ9gbGiguPszZHsCyLrmb2sxewp+EYlRNr
+	 F/ti5rwLcfJ/+vQgTuiHvEV7LwJFL9uZM72ZpG/yZsyF6jD5YoU/F0NBFhESX+AdgV62N
+	 31erVP5M3fn8G39JoLDq//SEIFsEvk1YLe+llwUR7TYlcDeS7jYQO5y/LoINVQxPJ0Dpr
+	 yCEp+x94fAIWesvablB+8SeDZeQbJG476fx7EPf/BHNPknYmrtLo4RhxxcGH15x3QQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851050;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GN7/8+zm5b45jHBG4sIUt1fQSsO7ig8IDABKax9q7aA=;
-	b=qiLmiOGa2DvV31wc73S61LR9aFwqbqZiJ6SMv9pc8Rl8KignE6WP//OGlsBXtJXdgill
-	 NSa1lOTOUx/Xl3oPxiiAAY1sv8eybNZA7ZjZoEFvZaqteC0EXoYn6C1mIAVPgfKReQRFf
-	 rJTUyx6OSWaed8l6QNBjfaOzSfzBAcdirzQ8q1sA+w1kIxo14cMGZM5oyocXFAs3KV7rT
-	 SeAJ8xR4zOJkbpRS5tHvmGYyH9GKS2o9OQu3FoNRst5xC9HDZul7vPY25WhE/COmltDNt
-	 ORQOqCHAkkHNxPlsQGd/BRag9B+tZicgw7mqhRkTazl542f1p05jb3i5OFn+caaxlRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796851051;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
+	b=d6S+PQi28mIDY53hMhgDXtzqcXDM/XgCNRfukNVDQBYHAZgP/0qWemJtBFL0hn8XR/zh
+	 +nuEmgXVX6ovdtFXIaCB34s7O/hhjko+ClZ1glgyLATbf7TyoudSIuTW4o4ZQx2i7NQSD
+	 UyzD/HvBz6W4RKw4xdTcU2qGRH4HMAFdnZh52NWE7CoNTPlENeuX5UEAsntikzc7NVI2E
+	 HdDqogx7tBJzE2TSeUQ6W1ZGAWtS9CHVdb7nOWwxu/Qsror4FG57tffBet60t9+aPGKCi
+	 d1lmtRcrYK0odbeIobL7xmOLH7SdtkrLUkiEHiSAEcjC5or/uANAwALjtoY6SBwiEIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iMNWziu0;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aieX8pe2;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYSMUJjZ;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 845F1606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:17:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 845F1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 743C1606A681
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 743C1606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=iMNWziu0;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=aieX8pe2
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 8DFE47A0263
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:17:28 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Wed, 09 Dec 2026 16:17:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796851047;
-	 x=1796937447; bh=GN7/8+zm5b45jHBG4sIUt1fQSsO7ig8IDABKax9q7aA=; b=
-	iMNWziu0L81q4AuTP1flg26C3hKXa6XMcLPIzKPATgQczDGJFl6c3s9xjNP53mcy
-	Q3b4QX/ITmh1GElr7G+7uVGI9g9QoUoTVndpgV9oMb/paXptf0ZjTFfJo57xjNE1
-	Fg21XZjt8u060X0sKq/u+/BihEBjVjDhYnwopiw6odrl60KFDzLTysTD505T8/xS
-	yYX4pVvAjVtUhEUa7eTt0kxYujowv3JXRgSvt2LDENnWPrvyg4iEMrBo2hsfm/JH
-	SLAM34BkjMNChi7QnOtv+wddmM+Fw28IEl16aondWACQVhUWkoQPZZmXvmdx8+pF
-	OmvIZgSHon3O1VKGiV/7yw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796851047; x=
-	1796937447; bh=GN7/8+zm5b45jHBG4sIUt1fQSsO7ig8IDABKax9q7aA=; b=a
-	ieX8pe2boebAfoKDgy6b6hymPqMexMRh6nxxBfZx6wLKonhMDr0chIl8Ll9jLly0
-	Ca1B+cuYhyvUZbv0cy7ioLVOGnO2IkqafYuLoKe7xzdatV5vTSRDFocRRRs6oiFf
-	b3g2r+OX4rXPpTimCWO189AzQMwHlSp1MEEPmLLq5lEDdueSYSKxb+nKZoN3CXNX
-	IHrNJjyU6HbFS50GWe/WLoHzBjDob+a3QZ0JRAESR7hS4gF+2grYZuwc3I89ELi7
-	iSTVBmT8oI+NhAZyFpsbyUC2YnMwHnyQ/taikNU4wp9c2uWYMSA3heJyd+nwpLlJ
-	9fV459FMkri3zSN6YhHFQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796851047; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:XW+8VoWjfczAIrboBsC7HgXaNCU+q+Ks4kEX22DNjwdJc4I
-	pq9JKQoYsHHehqMZ3X/KN1NCBLKfrr1CgPxum4dgj+WD/BJREMZGhnvqGD3mBYad
-	943Y4kjELwg5AgyM4F1c5OCFRYUwUNo+4WAy2fTIHdIHBnXDD5ADtIKj8Wt9hHXt
-	fqoCcdwVlzySmGgs94vDMyQmJGW1bQxYMk4Z9/Ft9THu1Jd9S+lfhQCj6HplaqXj
-	LHpysslUtWgyGV9vLwQuPNwoYRQ5S9RddP6m+DuXSQ46adHORI/tGj0pwNDAoqG5
-	01w+dTg8YM0DktrNJUtCbufDY6Opr0IxmDwju7g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ys64L1JxXnqy1vmhDHvCE5jrloAFEnXA2vA/UKp1zFw=:dTltuKqUSldvW2YM++C6MK43eUyVuyth9D8nC469xA0=;
-X-ME-Sender: <xms:Z8UZa17bxkgshReYkj3ZMppH2ySOtM72n740fYgwOr9yHfk0IyLdQA>
-    <xme:Z8UZaxTF3LcoLWjKO6Gb_AU_ZJi3JdWxx93I6G7ZutoKbU5IPkbzJ-5iJzd9uHTRp
-    CqNkveWFKEFWNkksAlkqi5lBSyg-85a74fMUXaQmOnHwjDE8US678Y>
-X-ME-Received: <xmr:Z8UZa4ea6yMHQo8LTYQgab1BpycRt_eHhfNzlMh1jcelo54HyDR7yCwKeKMLCQ>
-X-ME-Proxy-Cause: dmFkZTF/NOz+oRx4uPqZ992M3aC7v19aj07Y+/T6VF/hcS0QOdP/QMAUpaxY0APgZFfVOw
-    9iNep4HEwBmwEliqOsYmft6raf7Ubp9ibzQ9yEypRp39VzzGY79ZAgfiPBrlDj5abj50h8
-    iI2nyC8CwLH4kw1LDVPK2cqCvz7Y49nf1kfr8eQezz0+SoihLWApI4KmjK5tLhmLQbqPcK
-    MlEmE2AryrxBSyNnvYAapFQtoNNH4GP8hzQzpqgf5XXAIT7ddsXp7wWyLvdZrQuaTTwmJM
-    x0oXDr+7VloIQfq2UihEcvOBNS+ETKm3rTAGX43wnl0u08dxVGK9Qvn/GgE/BkbbViDxG4
-    6IqRXBJkvY7TH37MRineDH2LBLRb0jDsp2YeUhcuu2eTSexvGsXfcZdbWbUH9RddIO9MV6
-    4QfI4IazUc1L8/pDNoF+GzgQdDTV2y/Bj104l7RkMFXNxVBjSU+xEVV96SORZ8qwj3td3g
-    emULdtlornPSf9Q46j8cmM5wiJDjA13ICbqKbvFclppYOpqfVUBrW4w/cwaFE7Bm2qiWEw
-    2woDRd2cJil0cbx1UECSR6zp3IA6UWhprhTSNTznM6k3YYcsiOWNc5t/VcvrDyPL49I+vz
-    XwTP2CtIP3OWZwyK61krBsVtw9C8KF5tho8Uwn+RO/AljhHUhnmgGOnz99hA
-X-ME-Proxy: <xmx:Z8UZaxSs9T6n0CYwFg_F_73s-a5l6-5uttmUqsk6pMHtrCVlDpri1Q>
-    <xmx:Z8UZaxNebovsnGnhKf-R7agTvCu1nWz_QlCPEyTLL-y1Tu3pIX3Z8g>
-    <xmx:Z8UZa0XUFYTin-rBCuR6_nuBh-p1U-Li17I8xLD54jBPOyRxYIgliw>
-    <xmx:Z8UZaxZtV97waRteuNhGIjfkwszBchITnsGjwEbhsX6ieC5YIi8iaQ>
-    <xmx:Z8UZa6Q1gdABXECAcxLrDd-QC9WCT0vJTe3fbEVPylZlw4FNrY7AgUKW>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 16:17:25 -0500 (EST)
-Date: Wed, 9 Dec 2026 14:17:22 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Simon Song <xinmengs@nvidia.com>, Longfang Liu <liulongfang@huawei.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, "Kevin Tian" <kevin.tian@intel.com>,
- <kvm@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Shameer Kolothum
- <skolothumtho@nvidia.com>, Yishai Hadas <yishaih@nvidia.com>, Danilo
- Krummrich <dakr@kernel.org>, Zhi Wang <zhiw@nvidia.com>, Alok Kumar
- <alkumar@nvidia.com>, Manish Honap <mhonap@nvidia.com>, Ankit Agrawal
- <ankita@nvidia.com>, Aniket Agashe <aniketa@nvidia.com>, Neo Jia
- <cjia@nvidia.com>, Kirti Wankhede <kwankhede@nvidia.com>, Surath Mitra
- <smitra@nvidia.com>, Krishnakant Jaju <kjaju@nvidia.com>, Alexandre Courbot
- <acourbot@nvidia.com>, John Hubbard <jhubbard@nvidia.com>, alex@shazbot.org
-Subject: Re: [PATCH 2/2] hisi_acc_vfio_pci: report the size of BAR2 through
- get_bar_len()
-Message-ID: <20261209141722.4fd5d441@shazbot.org>
-In-Reply-To: <20261209025018.1786193-3-xinmengs@nvidia.com>
-References: <20261209025018.1786193-1-xinmengs@nvidia.com>
-	<20261209025018.1786193-3-xinmengs@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PYSMUJjZ
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-389c0b3ede3so132806eec.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:17:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796851050; x=1797455850; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
+        b=PYSMUJjZWzyu/php+Nf5W7wGqXiFBAzv+PT3+S0a6rnO62XPwXMuIljxEacOBl1gfz
+         +aorGJko07H80LOyv6gf4NGlj6CxHdLCGY72rXA+pUi6GMfCUu5kCQ8jJnBjCQ0VFAg8
+         HCL68JsKRTNoziSd2S9WAB2GbFD7AS/sY1vFY7vCmrGwgYEzkaYUIksCGFCMSduppwHu
+         ZssQpaO23KSKie4r7Z3FkBdkJqbtTDgTceLP23ya5EC3IKBRtOMnBO0QwYizK1i4oskY
+         H6QuvFznTr3uYo11ymEeCqc46uQRp9H6xV0/Xo8mQ0mqqO/O0Ljsxf/jAXDGhcZlwJk4
+         7xdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796851050; x=1797455850;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gsaAFBd3c7pwPnoRLxp6tHydOmsWOR7hhvgMMQXhxbM=;
+        b=iqZMmN/paJJ8Yo0HsrMVk2yTCsSQyJ8G79+lJIzjdr9sxJCBQN0yLzazI+OpG3jLQX
+         41ePZUpzFrYalBmfuEM7rC389s4wCntvPPHSjPWgxb2xbO8y63JpnVJ3+aCAE69x/hts
+         w3S6oof85gGWuTS+l2iKP16h48Q0Gf9eDn2HngWNkQGsi0zxpY4LKUbMp2jwQ8LFhQOK
+         ahQ2qwW6BeiGizUZ1eEU42AWVahBV/CdriEUGPMmnYxG3fYJwvA2BBq42A4X3ZTI1CcW
+         dYnGmUS88W4vYzZGWTDxFie67x939XAHwZe926qckieAmHVrWtbkp/swP/f71NZTH3c1
+         Z0ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFy+R4yMeOhwmUCWY3PG9xN2smFpXEo/hlPBlLZYLBh8Gxi0vKyAJ1DsBBI1/pdJt/8XZoTJQyz515hwrk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRzR3xIheEJsprPSnuBoMjxwmOCHLRCPWszfW6WZ6TAyqLkLvq
+	Rthr9hh2FKgKUiXdCpFECDxaH55ZLL5ZXFxBxvs6WqanR0tp+pzzZ4Ot
+X-Gm-Gg: AZFdTZeSRVL6LjFNCC9TkBHfhp9wE4HhEF/hc/A0cvVFige83zefKP4e8JpdaFkuYa/
+	4G73dd1iaziPX/Bkr5Pm1/R6XV+eVYxt2aeLixT9hX+v5qZ/m50B5PvejdD6jcEAGE6TDqGo+/E
+	6wEcFymK4UB8c2PFKoJ3+qM5L4kuY/t2MWwt5EOHHludNoPmDPIkaAm7+eKr6qeqCQ3lDUSu113
+	F769BDI41Ku/eXbZjsxsvJLYEGnoIe7c5Mk6JHglge3tz9HcfiSUpPosPoVWdovSXrcC+GThehb
+	iisz4xzLEFYATdPoNaBEeOriZRGPbGCpcABJynCbrnuClEYSV2YrJZYW/IWLAekMr7tXAJbxZzu
+	XZroOaiS/zotHc/fyCJWfA7hQw1T99xdTjK3xgPS5UIAW+gydUtLF4Kxz9zLQYD+q59IJ2dJMH3
+	k+9Ns2UzSa83Rpi070wkb5yv3bxAUSRHVnQdkkr8VPFgsit6P0QZLAV+xBqkSPUEzSxWtJEWa9/
+	5B6ZNHQPiWFDWP6+7vFw69bvwK9mF5nAqz1Gr8wIeIvHqXRDAuwcdMGOwO686O4bQWw4cRyK6OY
+	d1pV+S0l1emS0HjaK3S/pNQ0Q8GbZgHtkrTyd+j0wbc=
+X-Received: by 2002:a05:693c:41db:10b0:386:a8e0:ac22 with SMTP id 5a478bee46e88-389c33baea1mr3675561eec.0.1796851050336;
+        Wed, 09 Dec 2026 13:17:30 -0800 (PST)
+Received: from [10.176.29.252] ([2409:40c2:5058:c651:76df:dddf:593f:7c65])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6ada5sm11624282eec.10.2026.12.09.13.17.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 13:17:29 -0800 (PST)
+From: Bhargav Joshi <j.bhargav.u@gmail.com>
+Date: Thu, 10 Dec 2026 02:45:15 +0530
+Subject: [PATCH v2 8/8] ARM: dts: ti: omap: omap3: drop redundant
+ ti,omap34xx compatible
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,211 +93,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-ti-omap-dts-fix-v2-8-4b0904c4688b@gmail.com>
+References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
+In-Reply-To: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Mark Jackson <mpfj@newflow.co.uk>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-omap@vger.kernel.org, Bhargav Joshi <j.bhargav.u@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796850955; l=3535;
+ i=j.bhargav.u@gmail.com; h=from:subject:message-id;
+ bh=jri6nBzGvo7WR0hrKsV9CTp3NHp+rQpMzDIfCM+mcUU=;
+ b=QAAHAX9Sk3wQ73cbUUnisb8IJgEkm0GLH7bVRK2psuOq7MGXEDY5BvfX/gPLsGtsaOJ/2VXkh
+ YFRPQxBK8HlC28e0Qe+KUCHg5lryqzW65pUf/NyJ/l1OmgUhc/3ZRvF
+X-Developer-Key: i=j.bhargav.u@gmail.com; a=ed25519;
+ pk=IqNDwUZKECEA+n8wXctFLBbYL9NhFstZNbOznm/nX1k=
 
-On Tue, 8 Dec 2026 18:50:13 -0800
-Simon Song <xinmengs@nvidia.com> wrote:
+Commit 6ddf6c91e6f8 ("ARM: dts: omap3: bulk convert compatible to be
+explicitly ti,omap3430 or ti,omap3630 or ti,am3517") added "ti,omap3430"
+to but left "ti,omap34xx" behind. Drop the redundant "ti,omap34xx".
 
-> In VF-control migration mode the upper half of BAR2 holds the
-> migration control registers. The driver limits the region info, read,
-> write and mmap to the lower half itself, but the BAR sizing that VFIO
-> shows in the configuration space still uses the physical size, and an
-> ioeventfd is accepted in the hidden half.
-> 
-> Report the size with get_bar_len(), so that the VFIO PCI core applies
-> it on these paths too, and remove the driver's own handlers. The
-> region flags and capabilities of BAR2 then follow the core's normal
-> BAR handling.
+Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+---
+ arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts  | 2 +-
+ arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts    | 3 ++-
+ arch/arm/boot/dts/ti/omap/omap3-ha.dts        | 3 ++-
+ arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts | 3 ++-
+ arch/arm/boot/dts/ti/omap/omap3-thunder.dts   | 3 ++-
+ 5 files changed, 9 insertions(+), 5 deletions(-)
 
-Fixes: 6abdce51af1a ("hisi_acc_vfio_pci: Restrict access to VF dev BAR2 migration region")
+diff --git a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
+index 0c6f14963e5ea..0a32ccc84e932 100644
+--- a/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
++++ b/arch/arm/boot/dts/ti/omap/omap3-cm-t3530.dts
+@@ -9,7 +9,7 @@
+ 
+ / {
+ 	model = "CompuLab CM-T3530";
+-	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
++	compatible = "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap3";
+ 
+ 	/* Regulator to trigger the reset signal of the Wifi module */
+ 	mmc2_sdio_reset: regulator-mmc2-sdio-reset {
+diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
+index 94f6b7931e333..e231209be3a15 100644
+--- a/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
++++ b/arch/arm/boot/dts/ti/omap/omap3-ha-lcd.dts
+@@ -8,7 +8,8 @@
+ 
+ / {
+ 	model = "TI OMAP3 HEAD acoustics LCD-baseboard with TAO3530 SOM";
+-	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
++	compatible = "headacoustics,omap3-ha-lcd", "technexion,omap3-tao3530",
++		     "ti,omap3430", "ti,omap3";
+ };
+ 
+ &omap3_pmx_core {
+diff --git a/arch/arm/boot/dts/ti/omap/omap3-ha.dts b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
+index 19e471eb3b4e1..d4d883f588eca 100644
+--- a/arch/arm/boot/dts/ti/omap/omap3-ha.dts
++++ b/arch/arm/boot/dts/ti/omap/omap3-ha.dts
+@@ -8,7 +8,8 @@
+ 
+ / {
+ 	model = "TI OMAP3 HEAD acoustics baseboard with TAO3530 SOM";
+-	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
++	compatible = "headacoustics,omap3-ha", "technexion,omap3-tao3530",
++		     "ti,omap3430", "ti,omap3";
+ };
+ 
+ &omap3_pmx_core {
+diff --git a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
+index 1beefc3194224..c2b4c707cd9e0 100644
+--- a/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
++++ b/arch/arm/boot/dts/ti/omap/omap3-sbc-t3530.dts
+@@ -8,7 +8,8 @@
+ 
+ / {
+ 	model = "CompuLab SBC-T3530 with CM-T3530";
+-	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
++	compatible = "compulab,omap3-sbc-t3530", "compulab,omap3-cm-t3530",
++		     "ti,omap3430", "ti,omap3";
+ 
+ 	aliases {
+ 		display0 = &dvi0;
+diff --git a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
+index c87956c59b083..a0cd06d4e39ac 100644
+--- a/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
++++ b/arch/arm/boot/dts/ti/omap/omap3-thunder.dts
+@@ -8,7 +8,8 @@
+ 
+ / {
+ 	model = "TI OMAP3 Thunder baseboard with TAO3530 SOM";
+-	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530", "ti,omap3430", "ti,omap34xx", "ti,omap3";
++	compatible = "technexion,omap3-thunder", "technexion,omap3-tao3530",
++		     "ti,omap3430", "ti,omap3";
+ };
+ 
+ &omap3_pmx_core {
 
-Only the ioeventfd half of this allows the user access they're not
-intended to have.  The config space BAR sizing is just adherence to
-existing emulation convention.  We could consider preceding this with a
-smaller patch that only fixes ioeventfd.  It's probably not used, so
-chances are we could get away with implementing an ioctl handler that
-drops that ioctl (removed when we convert to .get_bar_len).  Otherwise
-it turns into a thing and we need to range check the ioeventfd.  I'm
-somewhat inclined just to leave it as an endeavor if someone is
-inclined to provide a separate fix for stable.
-
-Longfang, how do you want to handle it?
-
-Otherwise a good cleanup, and with similar code removal expected in
-nova-vgpu, it seems worthwhile.  Thanks,
-
-Alex
-
-> Suggested-by: Alex Williamson <alex@shazbot.org>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
-> ---
->  .../vfio/pci/hisilicon/hisi_acc_vfio_pci.c    | 124 +++---------------
->  1 file changed, 19 insertions(+), 105 deletions(-)
-> 
-> diff --git a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> index c82c59246a3f..7473abc01a25 100644
-> --- a/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> +++ b/drivers/vfio/pci/hisilicon/hisi_acc_vfio_pci.c
-> @@ -1268,122 +1268,33 @@ static struct hisi_qm *hisi_acc_get_pf_qm(struct pci_dev *pdev)
->  	return !IS_ERR(pf_qm) ? pf_qm : NULL;
->  }
->  
-> -static size_t hisi_acc_get_resource_len(struct vfio_pci_core_device *vdev,
-> -					unsigned int index)
-> +static resource_size_t hisi_acc_get_bar_len(struct vfio_pci_core_device *vdev,
-> +					    int bar)
->  {
->  	struct hisi_acc_vf_core_device *hisi_acc_vdev =
-> -			hisi_acc_drvdata(vdev->pdev);
-> +		container_of(vdev, struct hisi_acc_vf_core_device, core_device);
-> +	resource_size_t len = pci_resource_len(vdev->pdev, bar);
->  
->  	/*
->  	 * On the old HW_ACC_MIG_VF_CTRL mode device, the ACC VF device
->  	 * BAR2 region encompasses both functional register space
->  	 * and migration control register space.
->  	 * only the functional region should be report to Guest.
-> -	 */
-> -	if (hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
-> -		return (pci_resource_len(vdev->pdev, index) >> 1);
-> -	/*
-> +	 *
->  	 * On the new HW device, the migration control register
->  	 * has been moved to the PF device BAR2 region.
->  	 * The VF device BAR2 is entirely functional register space.
->  	 */
-> -	return pci_resource_len(vdev->pdev, index);
-> -}
-> -
-> -static int hisi_acc_pci_rw_access_check(struct vfio_device *core_vdev,
-> -					size_t count, loff_t *ppos,
-> -					size_t *new_count)
-> -{
-> -	unsigned int index = VFIO_PCI_OFFSET_TO_INDEX(*ppos);
-> -	struct vfio_pci_core_device *vdev =
-> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
-> -
-> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
-> -		loff_t pos = *ppos & VFIO_PCI_OFFSET_MASK;
-> -		resource_size_t end;
-> -
-> -		end = hisi_acc_get_resource_len(vdev, index);
-> -		/* Check if access is for migration control region */
-> -		if (pos >= end)
-> -			return -EINVAL;
-> -
-> -		*new_count = min(count, (size_t)(end - pos));
-> -	}
-> -
-> -	return 0;
-> -}
-> -
-> -static int hisi_acc_vfio_pci_mmap(struct vfio_device *core_vdev,
-> -				  struct vm_area_struct *vma)
-> -{
-> -	struct vfio_pci_core_device *vdev =
-> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
-> -	unsigned int index;
-> -
-> -	index = vma->vm_pgoff >> (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT);
-> -	if (index == VFIO_PCI_BAR2_REGION_INDEX) {
-> -		u64 req_len, pgoff, req_start;
-> -		resource_size_t end;
-> -
-> -		end = hisi_acc_get_resource_len(vdev, index);
-> -		req_len = vma->vm_end - vma->vm_start;
-> -		pgoff = vma->vm_pgoff &
-> -			((1U << (VFIO_PCI_OFFSET_SHIFT - PAGE_SHIFT)) - 1);
-> -		req_start = pgoff << PAGE_SHIFT;
-> -
-> -		if (req_start + req_len > end)
-> -			return -EINVAL;
-> -	}
-> -
-> -	return vfio_pci_core_mmap(core_vdev, vma);
-> -}
-> -
-> -static ssize_t hisi_acc_vfio_pci_write(struct vfio_device *core_vdev,
-> -				       const char __user *buf, size_t count,
-> -				       loff_t *ppos)
-> -{
-> -	size_t new_count = count;
-> -	int ret;
-> +	if (bar == VFIO_PCI_BAR2_REGION_INDEX &&
-> +	    hisi_acc_vdev->drv_mode == HW_ACC_MIG_VF_CTRL)
-> +		return len >> 1;
->  
-> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
-> -	if (ret)
-> -		return ret;
-> -
-> -	return vfio_pci_core_write(core_vdev, buf, new_count, ppos);
-> -}
-> -
-> -static ssize_t hisi_acc_vfio_pci_read(struct vfio_device *core_vdev,
-> -				      char __user *buf, size_t count,
-> -				      loff_t *ppos)
-> -{
-> -	size_t new_count = count;
-> -	int ret;
-> -
-> -	ret = hisi_acc_pci_rw_access_check(core_vdev, count, ppos, &new_count);
-> -	if (ret)
-> -		return ret;
-> -
-> -	return vfio_pci_core_read(core_vdev, buf, new_count, ppos);
-> +	return len;
->  }
->  
-> -static int hisi_acc_vfio_ioctl_get_region(struct vfio_device *core_vdev,
-> -					  struct vfio_region_info *info,
-> -					  struct vfio_info_cap *caps)
-> -{
-> -	struct vfio_pci_core_device *vdev =
-> -		container_of(core_vdev, struct vfio_pci_core_device, vdev);
-> -
-> -	if (info->index != VFIO_PCI_BAR2_REGION_INDEX)
-> -		return vfio_pci_ioctl_get_region_info(core_vdev, info, caps);
-> -
-> -	info->offset = VFIO_PCI_INDEX_TO_OFFSET(info->index);
-> -
-> -	info->size = hisi_acc_get_resource_len(vdev, info->index);
-> -
-> -	info->flags = VFIO_REGION_INFO_FLAG_READ | VFIO_REGION_INFO_FLAG_WRITE |
-> -		     VFIO_REGION_INFO_FLAG_MMAP;
-> -	return 0;
-> -}
-> +static const struct vfio_pci_device_ops hisi_acc_vfio_pci_dev_ops = {
-> +	.get_bar_len = hisi_acc_get_bar_len,
-> +};
->  
->  static int hisi_acc_vf_debug_check(struct seq_file *seq, struct vfio_device *vdev)
->  {
-> @@ -1578,11 +1489,11 @@ static const struct vfio_device_ops hisi_acc_vfio_pci_migrn_ops = {
->  	.open_device = hisi_acc_vfio_pci_open_device,
->  	.close_device = hisi_acc_vfio_pci_close_device,
->  	.ioctl = vfio_pci_core_ioctl,
-> -	.get_region_info_caps = hisi_acc_vfio_ioctl_get_region,
-> +	.get_region_info_caps = vfio_pci_ioctl_get_region_info,
->  	.device_feature = vfio_pci_core_ioctl_feature,
-> -	.read = hisi_acc_vfio_pci_read,
-> -	.write = hisi_acc_vfio_pci_write,
-> -	.mmap = hisi_acc_vfio_pci_mmap,
-> +	.read = vfio_pci_core_read,
-> +	.write = vfio_pci_core_write,
-> +	.mmap = vfio_pci_core_mmap,
->  	.request = vfio_pci_core_request,
->  	.match = vfio_pci_core_match,
->  	.match_token_uuid = vfio_pci_core_match_token_uuid,
-> @@ -1694,6 +1605,9 @@ static int hisi_acc_vfio_pci_probe(struct pci_dev *pdev, const struct pci_device
->  		return PTR_ERR(hisi_acc_vdev);
->  
->  	hisi_acc_vdev->drv_mode = drv_mode;
-> +	/* Only the migration ops hide the migration control registers */
-> +	if (ops == &hisi_acc_vfio_pci_migrn_ops)
-> +		hisi_acc_vdev->core_device.pci_ops = &hisi_acc_vfio_pci_dev_ops;
->  
->  	dev_set_drvdata(&pdev->dev, hisi_acc_vdev);
->  	ret = vfio_pci_core_register_device(&hisi_acc_vdev->core_device);
+-- 
+2.56.1
 
