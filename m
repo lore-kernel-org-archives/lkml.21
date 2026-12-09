@@ -1,98 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.68
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796801672;
-	b=mlmipGqKB5AJyLW4u2Si9PkhCLnA5s39rLNesL88eWxW1M1MuZacTpEHVboweAOEzxuv
-	 GINWBoOJNzMt3Tp/P1wwtNV2/Fv+nudiMD0L8YKsHt+y7CEb+TWDCi9Q6YLW4BIMoWuVC
-	 hNFP/vtUjveKAoTu+A6Zn5df4jUk8fOqwhWKbYqVMFUw3FLZoLRLvGmLhAX1szBSzBvqY
-	 BrFXRY+sFquN/Jz8R1Ac4MI7gaFlJkl0qG/GmWQ5f/GYLTISKB0bNGN5BxPV1uIwNvh+A
-	 56Dq+Knsh1TR7zOnZkVBKUSOR1YBofbGhk63PrgvicFoYv8aeNKhHlu27YQJa7SApAQ==
+	t=1796801667;
+	b=QDIvwyl9rBKKLMHYxiU62Ua0cHMN+0sqdNSIfv/vmIq40bb3RGKCcpTxoYyDP08yvyS4
+	 fN1kKXDa3vTH607Fnask0lCfRF+IucdQzktWM/7V4QWQPbddU9OKIn+p87VhVN5RfD8jE
+	 IxalkZvCY6Ru2dCJikwX9236SGGoGDYHdK00Z4B4Lj4iuPM2grswkNQDqO8zhwORJYt1g
+	 3fSp5/FgGfHy/MdX3g8fTKtIllmQPjON87YWOo9OfNTy+T1Wi9kwG+seYS8ZmnLkTyoo9
+	 b5movDcNY47HLm7VV5/Oh1NS5gTABX5jKbtWORff6ZifPjaCBYKRkSqf/zEkC5W1uCw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801672;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1xYt359h8hitFO86A0rI7T1klbP4YJTJ6yi37PJAdBc=;
-	b=jGFyS92E5vuyBTtyCfpHUPh2LI9Fv9FnYfOEN3vCBLWyquAr6AUtrwCk/Oet4MyClFgJ
-	 OHS7TB5Ll3PRfO32FRvjuRvbdqJVIdI5zxcPNPdIFl/lJfVKfQ3xSbs8NURT1VDzIE9Di
-	 cfYAAJ/94qda24s1+6tCTe++UWuANQMqKUIMPFBJFkyN+Zvq5VEtWGrfNB94qS5lZlsCt
-	 b7tdtXnt/07PuU5S0GiJtXZwHKjGoydo3sITw37ARmzSZLfKlTVoZZCRjz5owvu2tdszM
-	 QLayLjAhNz1mNDDAnJDt72TDwp9x0ep/fNQvbcsTimDW/QV2vjJlFobQdF0vUi79B1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801667;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=q+bM4qHL2ACzJH8ffoqjRIq30QaysQFZJZdvR1wnxpQ=;
+	b=2geDShFllguYnyuG9h8Ij+tFIZdLtJWkR/j/PRyw/brNw9mUDngQQS2TEeJoA2QlU2Q3
+	 j6pHOPfK1TIIocJEPHYQ+1XCDQyY2GDm44JypUoDaPNIIDlgOOwcb1h325C81CZERjkQ6
+	 NzpFSe9WVo1B8ZpQYCw+oWqc1caQquuHZzvE6Fh82Y3FBKwDOeorWNkmJfeXdukquj5SF
+	 gw/0Yxt8VP0Qa4x9ilbbXPas/qtubdQoJFgKCHh7oRTDaBbXC1SILs1+9nioxmdBSIKm2
+	 HSC+5/Kpc0bNBNI1qPhfShI9tReQlOvmQfvFLcBjb9Wq4CMpZFex+S0Rwri/YiZ12Ag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nearthlab.com;
-	spf=pass smtp.mailfrom=nearthlab.com;
-	dkim=pass header.d=nearthlab.com header.i=@nearthlab.com header.a=rsa-sha256 header.s=google header.b=V8fbFvJD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=axis.com;
+	spf=pass smtp.mailfrom=axis.com;
+	dkim=pass header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=WLUVmH0R;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.68
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011068.outbound.protection.outlook.com [40.107.130.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BEA606A6A6
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BEA606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nearthlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nearthlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F21606A686;
+	Wed,  9 Dec 2026 07:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F21606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=nearthlab.com header.i=@nearthlab.com header.a=rsa-sha256 header.s=google header.b=V8fbFvJD
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b564fe29cfso198055a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:34:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796801671; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nz69XzSNnnxaR4pcYFTJry2Zjqard4FcRjS01A94oybn4v/6A0KJ9+w5uRI00k6M1e
-         p+rzWhNTt1+nn3B/8gxDAv0eztVdYOdUJFS9MxXQYImLmEf380nMnumwBsFdlbDuW2Kq
-         y9aut2d54vBJqYmV5IfTQT2rdmnKK8r0Pr9ZgpNMDD5KXyITKxH4V1jFrTb1G3q9GA6U
-         mWssZD8AVqwE6o1i2ASeAogbAtBQ3i2OIfm8GgtokzmNSHr1EWqfCNNUSSO55r38G5iO
-         pAF1Y56XFlCg8sTXgeE8dLTMmYZWciG1KmsJh3UwpBZY80hzEfblahK9ILWsWf3NYwUL
-         puUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1xYt359h8hitFO86A0rI7T1klbP4YJTJ6yi37PJAdBc=;
-        fh=Z0NGz4vUnXItqoaiSRoAoeSv2U/wk8YHD7c7BViax10=;
-        b=kpMEf419Rr2RnJsw8O83lIx1jUT1mYqKWsHEwPXj118OMdVmmz24e20mE9OP/ZMIMd
-         aZHG6BOtirYft7ARuZ8f6D93h8KrLfaO0jgx4JkbBBTd5iF8wx+q87YAySYfluqYTC7X
-         HK2ToM8OvuHVn5byc8Y+0+ld+5wHWP/vtxxESrrU1DJAUYsDjUDKj3vfX7O0XNpd0KrW
-         Os0hJBUvpVP7JtBdYVkkU570hTQX0bbUhyw4DHOOMOJG48Qw4swoIrbdK37dB6dUpYNu
-         eQXP4WiaS78C4drrG7arbYsYCJidVDcOUjenq5SiwOv2bw6TITQ9Pr4iE/C+KvcrFK76
-         a7Ug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nearthlab.com; s=google; t=1796801671; x=1797406471; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1xYt359h8hitFO86A0rI7T1klbP4YJTJ6yi37PJAdBc=;
-        b=V8fbFvJDDXr0axe+DO9dohwGudrBpv9xQ6VEvwHThVHLx+Pyj31yPGSHNHh9dx4aH/
-         duQLyE1kVtE/aOfTZ6qoWGJRp4TVxkHK2S8nkbfpuD+hpzuIK76K6qsurnz677/yCBrW
-         rYVE/wCejs1IjqrRY/F1Y5X1JdcLPKHzh8OV0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801671; x=1797406471;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1xYt359h8hitFO86A0rI7T1klbP4YJTJ6yi37PJAdBc=;
-        b=i+PkG++DElMgN6AbVoOB0fz/OKNSRJLnLlaQYScHPSiC06BguMbjiceLUWuK5qdoWU
-         NHL2aLDF/7upOO/EeCGHQ8/vjBfHdfclM7ta4hoorXpvM0pBRPVcckPAwm0qi8BeUs4j
-         QFy8j0lfSkT/WsCio2L/hMkIE8T1ImjfGk8GpEOMiNCNGdiOnXp8J6ww+AUW9Sg/aChN
-         9PqzPJ5Al8ReHFyy9f7Fw5l+vB53KzjmP2CpcNtl0a6mybYZ7AJJGwugTLeV3BWTfqvG
-         BNTzJefpqrbELW1eM139PARB3RTVPRVAb2Vgqs+iv5n4o0RFCvZHrgWEFwEjyNCWKFnu
-         QPnA==
-X-Forwarded-Encrypted: i=1; AL+hErHObUFZpXu3Gpub8Uz7Lqp9fF08WAd18G/ukWdm71NAKsHVLBdAhiu9fkkyx+I3PIoDlFUCWIAXO5K5pSc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGIK5u7s4hUKW6skqO7VvK4bDVQrTK4YB1G19hYFSbW5qlDNx6R
-	QYTwBVRkxOS8zR8pfktkCmQj64/rPpDRpaWqKo4t3RYw26zjHnDsWrbhiL12HlnWv8XnEpwe24y
-	ApnYtLbWAs+KIdWQQMQNWehq+GaTpwnD55kpwv+vrFQ==
-X-Gm-Gg: AZFdTZdAr96BJUU+3qZd7/7ZwHUBmkqjmOA8lRTyDUS5EjzC/E+Jcb8DdzgHsmzoJkX
-	0s+W9EHeT3aKfa1hDHDfxd0dP2+8nJvOXrmv0HKNJXWwFM/5i6dSJ/jyehX/lNjbQHl2vJz1Gac
-	9CD1WNRLObXXcmFI48y5sgVIVcuvXwfoouQJVlHby4JXBrC6moudZtk7Sib5E8QuiCgAEbSbnoU
-	K/2YsLZ4VPI5gy3EQMcLhsknmsvdD2uixZ4TYLh2fKnLC1eWiOB40Q2fS0vmN72fHs1r8ylIMvs
-	aGPAkRf4yDpENyh5rcdWxMAaAvn7l3LARt4qk0svah7cDMJPFJ+Kyevoboje3mTeLYTka9OQjOq
-	V6Zw0CCnOkwBtAdC/MckZ1clzJoYCrIpDdDKPggXHMG46xWSL0ES6IcCe2IFTBv4NeP6/sPvfKw
-	==
-X-Received: by 2002:a17:90b:2710:b0:3b4:1bf1:988a with SMTP id
- 98e67ed59e1d1-3b86f752a8fmr2016054a91.55.1796801670624; Tue, 08 Dec 2026
- 23:34:30 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=axis.com header.i=@axis.com header.a=rsa-sha256 header.s=selector1 header.b=WLUVmH0R
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=t931Pzh7qJWXGf+eIpVt5+xwJMUHdjcp02Qg8PZUbRzdFWyfE8TZPl8ApKyJ51ToypRVKGIbdHAVx1a3S535Bt3zVRDpWE+IfWp5OC26y6nf3agXOcVSzCUC7XBt3mfmvI0H1iEGM5rkp7Zrz8kBfJ0RTvZeYdJBmZlajt5J/G1TUNaRbbNBNlFgn05N1o4QO6BcZAknqV2JL1YSXLZBjNMgHMEmWWR6A4VwSNWnYnRQARhePsBIxg9wA99cMxmKVTX2KzIiYlPtPkMJ9D/trRGRZquayfQwkJ9uZOvV6TVrGUuDek9byjGxJrOh+jXpe5Q8Zxs+7TVObx/Qs2B4hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=q+bM4qHL2ACzJH8ffoqjRIq30QaysQFZJZdvR1wnxpQ=;
+ b=RmIoE1k1Xunp3sNR09Ozdg4/5XebcXHParf/JZp7Bv5/PrAR6sFkdp5Ffk0cR5K07ZekOxmXdIRVf4G9yG0DWZgutE+urc2Rh2f9rb5i9eNotva1W3daxlnLiO8+g0eQFSPEcum3ac3sYQOjIAgJNig6dVLbwCmXmS9ZVGuNhoB0ddYPQzObmKuG3GASbnHf2rcLvP2jBcUjXcO8jZ3DO//UcS3En+lAm+5L/X0sG06OGvt7Fed29OT2vrjeFw+QsrKbWFXzfT/6HnZNutyanifDQ3ypGefPc4UR25202Y/3B1epNgfF1Wp1GunrJeunIuBWCYRMtmPoOvrGn0v+dw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=axis.com; dmarc=pass action=none header.from=axis.com;
+ dkim=pass header.d=axis.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=q+bM4qHL2ACzJH8ffoqjRIq30QaysQFZJZdvR1wnxpQ=;
+ b=WLUVmH0R5RF/q6j8M7DErOkEgqWCFPWIlkj8mY6p+SC/fyrPXnHQewR0TBKAX9tt6YD+UEOrCsLLePNz4KbL6RJ7RyQfwUmrtXxAuLoY9y8bzYSfDsx34vaJMeubyudAHdWGVf+McNhdaiY5YEvsGUOjkowP7YSuynG6dr2TMZo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=axis.com;
+Received: from PR3PR02MB6107.eurprd02.prod.outlook.com (2603:10a6:102:69::13)
+ by DBBPR02MB10580.eurprd02.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 07:34:22 +0000
+Received: from PR3PR02MB6107.eurprd02.prod.outlook.com
+ ([fe80::d5ff:af3e:123b:3865]) by PR3PR02MB6107.eurprd02.prod.outlook.com
+ ([fe80::d5ff:af3e:123b:3865%2]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 07:34:22 +0000
+From: Henrik Grimler <henrik.grimler@axis.com>
+Date: Wed, 09 Dec 2026 08:33:06 +0100
+Subject: [PATCH v2 03/22] ARM: dts: samsung: exynos3250: add blank lines to
+ nodes
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-exynos-arm-cleanup2-v2-3-7c2183eddaed@grimler.se>
+References: <20261209-exynos-arm-cleanup2-v2-0-7c2183eddaed@grimler.se>
+In-Reply-To: <20261209-exynos-arm-cleanup2-v2-0-7c2183eddaed@grimler.se>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: kernel@axis.com, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Henrik Grimler <henrik.grimler@axis.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11558; i=henrik@grimler.se;
+ h=from:subject:message-id; bh=7Xztg4UQ4wN7GHhMqLd/rI3iwSfSj7ueVUyah+rUe+w=;
+ b=owEBbQGS/pANAwAKAbAHbkkLcWFrAcsmYgBrGQRTDZMEB/q2P4txQX4ZadcPV+e9WCyNPd17l
+ gpBsTJrlVSJATMEAAEKAB0WIQQsfymul4kfZBmp4s2wB25JC3FhawUCaxkEUwAKCRCwB25JC3Fh
+ a9RPCACq1SdpLIP2DCvmnuf0csVItZxo0lKKzjw69+U6yjGts5sgdjFd1AHzICJqPynjNuJQqvz
+ s6b9dQcicIaDY1G+nX1hHBOFAK0zyZfJ1Ba8WutPWKREg1W6KmcVpQYra25CeentfBLlV64iREk
+ n6V4Fgc4F+a6mANlWvXDVwKwhV1d2IeS54KLDrFndfdluIFD1jSufSYcCaRPHxU2rr8Gqo3ZycL
+ CrEtiHfF1hZQqTFNszJb1c3i0VkA68R/ewm1ew3UJnKnAadziTc/x8uoRWUQ5ykXcPvYmfZ9wq6
+ tXZQvyc3VYb9uE2TtxjdtF8MRtbpWBVdhqnn+0LRdIfFo2H2
+X-Developer-Key: i=henrik@grimler.se; a=openpgp;
+ fpr=2C7F29AE97891F6419A9E2CDB0076E490B71616B
+X-ClientProxiedBy: MM0P280CA0038.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:190:b::22) To PR3PR02MB6107.eurprd02.prod.outlook.com
+ (2603:10a6:102:69::13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,323 +111,560 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
- <20261013160612.GA1522005@bhelgaas> <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
- <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13> <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
- <87qzg2r6vg.ffs@fw13> <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
- <87jylrnu2x.ffs@fw13> <87wlpljfcw.ffs@fw13> <87o6awkdw7.ffs@fw13> <87ik14kdrf.ffs@fw13>
-In-Reply-To: <87ik14kdrf.ffs@fw13>
-From: =?UTF-8?B?SGFuIC8g7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
-Date: Wed, 9 Dec 2026 16:34:19 +0900
-X-Gm-Features: Aa3M54oQb12IAMTVPd705ayqpEX7WKNFVtuUohaPKPe-J7WwfKapXoYf_Q3Fxp8
-Message-ID: <CAFg7d9YRORuJUWvscC=RBRxdtZmvRQQE2BcG-L1=WoG1Tg2T4Q@mail.gmail.com>
-Subject: Re: [PATCH v3] PCI/MSI: Enforce power of two allocations for MSI
-To: tglx@kernel.org
-Cc: helgaas@kernel.org, jim2101024@gmail.com, florian.fainelli@broadcom.com, 
-	lpieralisi@kernel.org, kwilczynski@kernel.org, mani@kernel.org, 
-	bhelgaas@google.com, bcm-kernel-feedback-list@broadcom.com, robh@kernel.org, 
-	linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	inochiama@gmail.com, radu@rendec.net, zhouchaoyong@ruijie.com.cn
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: PR3PR02MB6107:EE_|DBBPR02MB10580:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: fd8aef9f-7173-4507-a3f7-e5640bb6d3f9
+request-id: 02ffddbb-939b-4fd0-1d83-08df55c6d787
+X-MS-Office365-Filtering-Correlation-Id: 02ffddbb-939b-4fd0-1d83-08df55c6d787
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|22082099003|10067099003|261009223027099003|261102123227099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|18002099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	NsJlvGjq6Rc3/8gMcMXAh41Abe0kBb7dhfzkVLxT8vPpMrYbHFIbstYe+Pb+HK0zSXW3D8K1aTPslAtLzIRnspjdxmDsUxzIJOL4iaXhUJpU3jPw5wIcs+LB498CBmWrOo1+ukZ18OXV+aEJ7+HP1RldqkuNGguJBncwGlOyFsoGAfSRk4Lx2dkhTQvNQy+RRs8SRzoTGhaM1WbM06eczSZHaxf4bU78VcRj2IjpsX0Mj93uYVjePA01Kv/8HdC5tVZKqmtR8LgR75s3SB2nb+9hcCJrNJBT2W2DRWygAqRaD6zSBvxvWS2s+YKGdLO3U4I881xwvCD496pnvHzJVqu3uVFjOsMdxrBNDf99D0+hrX9ZckTVvX00qtXIeommvrKpS2xZUOzHL7Gy+eYA3yDh/djXxB4C3nbiDUekUkkbvLcDSD7CpPAW5IIWMKMnWRJuGaL5q34aHrLLaxere0YSin97bG3fxmTJP9q7MpLD3N6+0U1Bc4JqDWmwqlDcbylhGUil/owQhpmUkuj8WymnaXu5ek8QJEklRZFXKu+OJzuM0M8qsbZC7tf61HVuCl6SEFecXbekWribRsIfJRKmd6gNrTv8itj9WeYMhcuq5JWyIXdDcz3SQkSqGwToQSzeoDx8uq6oENRrVi7GAl8JUpVBppr41gxpVYm7XtY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(22082099003)(10067099003)(261009223027099003)(261102123227099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YlZjVVJ1d2QwM2tUcjFQMy92QmNMbFJjb05nZmFzRVJtQUxqak11dGpmT2JP?=
+ =?utf-8?B?bUllTS83bkNBQXpuTkdERHM5MCttYy9TMXV0WTR3Nmx0TmdueGUvYlVvSGhz?=
+ =?utf-8?B?aVNsOTl5RDBkNHoxc2UzYTRVT3hHNmlZSFl4M3plZm1DTkVCK2VXZU1NWEM3?=
+ =?utf-8?B?S0V6TCtQcVBtVkprbWYyTHFaTzZqdk94WCtHbEY1WFFQV3QwS09vcS9NN1c4?=
+ =?utf-8?B?eXRQTEdsSC9nVVlVelJXd29BZmhzL2hDL1hXWnlkam5IaTlzVExEYU5RUCtI?=
+ =?utf-8?B?RlVsbU1GamJ5T3UrZ2dlbm16S3AxSXY4TmU0NzZPT0pyUExuZkJqSjQ3Vm84?=
+ =?utf-8?B?N2ZjeEVGeFVJd2s0ODdTYlo4bFhIcnYzMmIrcTNGbEdkMm84RC9idFl3QlJW?=
+ =?utf-8?B?SDVoVnJFdk5CdUhQV2tuWGZpK2QwdEF4Rm83NTMxS2wvZy9VeGd4SXdHMEF6?=
+ =?utf-8?B?NkpzbzBmVGx4WXg0OWRaanNOTWovS0VQZlhvZU5wSWdxc0lVdHRvOEJoUTF3?=
+ =?utf-8?B?VVlEWDlBNVQ2WkJrMHBRMDFjcElXTlhXQmNUd3BnYmRSK3U4VHZ4S0Q1eVh0?=
+ =?utf-8?B?aDNLUkFkREJLTll1SnRSeHUrWlVDenpGVUpYcXNuRSt3VzA5NmN3YXFPWWMr?=
+ =?utf-8?B?RE9IMXI0bS9HNHVWZXZ6UUxucFlHSXFwUHBkUTNJblFCWlBxMDdkR3FnTmIx?=
+ =?utf-8?B?cjN5U3hLRnNxRDVETExVZ3J5ZDZybVRXZUo0dEpBYWNuNE9aL0tmaU1wOXJa?=
+ =?utf-8?B?bE1XZGtNMENtTnJ2WndWSjJvVmtTM0J3RVkxdEtBUi9ZdXMwaFcwRXJpNmE1?=
+ =?utf-8?B?SGE0ZG82NnRzSFdZK2s5Qmxqa1BSKy9hUVJQcFdrdjk3WGU4a3E0eUR0OGt5?=
+ =?utf-8?B?cWU0dENYR1BZNzdwYU1xM21mb084T3VXUG1SYXpJVHFyTXE3dU8xdGdJQ28v?=
+ =?utf-8?B?eitabjRVMEZUN2orcTJxay9jWkM0MVQ0SUVwZHZOdE5Lem4vZ2RUYjBLLytC?=
+ =?utf-8?B?a05LK0ZwZFRNekIxTldMempjT1JENXpUMmdVam53Uk4raU9ZVXR2OGhYNE5U?=
+ =?utf-8?B?TmJYSDRFem54NHlqSlpyL3lMTVgxTG9iRHZHM2VFNTlqbEFTZ1lTaHh3NUtF?=
+ =?utf-8?B?dkVJMXpoTkxFRHhzNHVnNWxTNUdvQkkzcWxZaC8ycUFpWGxvQlV4QWsyRnFy?=
+ =?utf-8?B?K1NHbWxiZjk5c0J6RWRIL1RnOFhHNm5pWTBQK3NSRE44SkpiS3J0Sjd5dzdj?=
+ =?utf-8?B?TDNOUHZUVHJJc24xVTh2Vis4RG9sTUVUWUZzeng4MDJkRGQzS1FGSlh3ME9l?=
+ =?utf-8?B?ZWhucDFNeGFyWG9xcXRkU1VqNktveitxL3ZyeEt2N0wyU3E5ZHhRbHlOeS9z?=
+ =?utf-8?B?ZzViRGkrMEZmRmJ0a0JlQThEUDN6ejVlQ2hDUWNURS9mNE5xOEdjUndMT0hI?=
+ =?utf-8?B?dk5NaWZnbG5qY0lZS0hUb2k3NEh0cUMyZ1pCbzVNSGNqV1JWc29OMUw3Z2tN?=
+ =?utf-8?B?aUlZRGMvYW1GMjlvQ1diTHozY3c5Q3EvNDZqYWdvK21Va0RpOEZzMnFUaXRt?=
+ =?utf-8?B?QldrTXBSOWJoM1FPcWgzai85VFhMOHZpcWFVNkpXYjBDT2g1RkJJUU9SUkoz?=
+ =?utf-8?B?SjhCSGNrUlhUMU9za09SSklRb2RpTTNYL0gzQ1ZRU29pSWIvVy9aV3FMV1Jj?=
+ =?utf-8?B?VkNjWTJKSjZWZDl0VXJDMWNzbEtjS0dqbDhRT0Q5UlRlWGxHeS9tRTREanpK?=
+ =?utf-8?B?Zi9wbFRXcmt2NDN3K0RPTklyV2NqUkhJdUd4R3hkcnN1V2krWkRoWm5sSFJL?=
+ =?utf-8?B?QkVET2J5S29oNk00RUJBUSsvanZlZjZMSHZ1dERpaVlBanAzYTFFSm41Mks4?=
+ =?utf-8?B?d29TOVlzMjdMQkRsNkRYSkN0VzhzRklBenpSQzhtSmFTNHdHRWRYckpIRms2?=
+ =?utf-8?B?T3RsK3luQ2J4eXdwWTZzTkEybUw4VG5VV0hqWXdlY1lxdENnTm1Bdk5RSXZn?=
+ =?utf-8?B?THNiVStVY0ZweGo5MkNvN01ua2R5L0xOMWVtZ3FEbm50bjFBb0tIdTNWdnhF?=
+ =?utf-8?B?N0U4NElpcDlZL2pvcmI3eWJJWlFaWitXOFI1YmNDNy9wSXlGeGc5ZEpHczFX?=
+ =?utf-8?B?Q1lRbTllY0V5SDZpZUJtL2VYZHBBUnJZdmFLZjl4K2JWaUNQc3F3b0NBT3pC?=
+ =?utf-8?B?OUtteGo1eEZTZ1p5ZjlIK2dZeXg2dVNqR3BBaXJzeUV2VDdDUVJ4T3BMNXQ3?=
+ =?utf-8?B?YU5zNHBwVHRnb2dxUlNhamJ5RG5aZEE2bi93K3RHa2s3UGowMnNTNG54YlBa?=
+ =?utf-8?B?bDd0N25mTW1CMEs4TUhUZGx6NGdZSTgyb2QrMDVzRHlWQytqWTltUT09?=
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02ffddbb-939b-4fd0-1d83-08df55c6d787
+X-MS-Exchange-CrossTenant-AuthSource: PR3PR02MB6107.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 07:34:22.1424
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 8mg52NCb1KQkJ8DYbQ1p7mj518UsEHv229dygoHhEpCTLMDYBWcsz3ClBcJS9Im73JXwSO6V4gfr+K3Gj9AD5Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBBPR02MB10580
 
-On Mon, Dec 07 2026 at 22:00, Thomas Gleixner wrote:
-> V3: Use the actual correct version of the change
+The status property should be last and be preceded by a blank line,
+and all child nodes should be separated by a blank line. Add where
+applicable, to fix warnings from dt-check-style in strict mode like:
 
-Hi Thomas,
+  samsung/exynos3250.dtsi:51: [required-blank-lines] "status" must be preceded by a blank line
+  samsung/exynos3250.dtsi:60: [required-blank-lines] child node must be preceded by a blank line
 
-Tested on BCM2712 with rpi-6.12.y (6.12.93) and KASAN, V3
-backported. A test module requests 3 MSI vectors; 5 loads with
-PCI_IRQ_AFFINITY and 5 without, on each MSI parent:
+Signed-off-by: Henrik Grimler <henrik.grimler@axis.com>
+---
+ arch/arm/boot/dts/samsung/exynos3250.dtsi | 65 +++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
-  MSI parent           report   with affinity   without affinity
-  brcmstb              no       5 of 5          5 of 5
-  BCM2712 MIP          no       5 of 5          5 of 5
+diff --git a/arch/arm/boot/dts/samsung/exynos3250.dtsi b/arch/arm/boot/dts/samsung/exynos3250.dtsi
+index 86a229c2d14e..393436a90358 100644
+--- a/arch/arm/boot/dts/samsung/exynos3250.dtsi
++++ b/arch/arm/boot/dts/samsung/exynos3250.dtsi
+@@ -48,6 +48,7 @@ bus_dmc: bus-dmc {
+ 		clocks = <&cmu_dmc CLK_DIV_DMC>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_dmc_opp_table>;
++
+ 		status = "disabled";
+ 
+ 		bus_dmc_opp_table: opp-table {
+@@ -57,18 +58,22 @@ opp-50000000 {
+ 				opp-hz = /bits/ 64 <50000000>;
+ 				opp-microvolt = <800000>;
+ 			};
++
+ 			opp-100000000 {
+ 				opp-hz = /bits/ 64 <100000000>;
+ 				opp-microvolt = <800000>;
+ 			};
++
+ 			opp-134000000 {
+ 				opp-hz = /bits/ 64 <134000000>;
+ 				opp-microvolt = <800000>;
+ 			};
++
+ 			opp-200000000 {
+ 				opp-hz = /bits/ 64 <200000000>;
+ 				opp-microvolt = <825000>;
+ 			};
++
+ 			opp-400000000 {
+ 				opp-hz = /bits/ 64 <400000000>;
+ 				opp-microvolt = <875000>;
+@@ -81,6 +86,7 @@ bus_fsys: bus-fsys {
+ 		clocks = <&cmu CLK_DIV_ACLK_200>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_leftbus_opp_table>;
++
+ 		status = "disabled";
+ 	};
+ 
+@@ -89,6 +95,7 @@ bus_isp: bus-isp {
+ 		clocks = <&cmu CLK_DIV_ACLK_266>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_isp_opp_table>;
++
+ 		status = "disabled";
+ 
+ 		bus_isp_opp_table: opp-table {
+@@ -97,15 +104,19 @@ bus_isp_opp_table: opp-table {
+ 			opp-50000000 {
+ 				opp-hz = /bits/ 64 <50000000>;
+ 			};
++
+ 			opp-80000000 {
+ 				opp-hz = /bits/ 64 <80000000>;
+ 			};
++
+ 			opp-100000000 {
+ 				opp-hz = /bits/ 64 <100000000>;
+ 			};
++
+ 			opp-200000000 {
+ 				opp-hz = /bits/ 64 <200000000>;
+ 			};
++
+ 			opp-300000000 {
+ 				opp-hz = /bits/ 64 <300000000>;
+ 			};
+@@ -117,6 +128,7 @@ bus_lcd0: bus-lcd0 {
+ 		clocks = <&cmu CLK_DIV_ACLK_160>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_leftbus_opp_table>;
++
+ 		status = "disabled";
+ 	};
+ 
+@@ -125,6 +137,7 @@ bus_leftbus: bus-leftbus {
+ 		clocks = <&cmu CLK_DIV_GDL>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_leftbus_opp_table>;
++
+ 		status = "disabled";
+ 	};
+ 
+@@ -133,6 +146,7 @@ bus_mcuisp: bus-mcuisp {
+ 		clocks = <&cmu CLK_DIV_ACLK_400_MCUISP>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_mcuisp_opp_table>;
++
+ 		status = "disabled";
+ 
+ 		bus_mcuisp_opp_table: opp-table {
+@@ -141,15 +155,19 @@ bus_mcuisp_opp_table: opp-table {
+ 			opp-50000000 {
+ 				opp-hz = /bits/ 64 <50000000>;
+ 			};
++
+ 			opp-80000000 {
+ 				opp-hz = /bits/ 64 <80000000>;
+ 			};
++
+ 			opp-100000000 {
+ 				opp-hz = /bits/ 64 <100000000>;
+ 			};
++
+ 			opp-200000000 {
+ 				opp-hz = /bits/ 64 <200000000>;
+ 			};
++
+ 			opp-400000000 {
+ 				opp-hz = /bits/ 64 <400000000>;
+ 			};
+@@ -161,6 +179,7 @@ bus_mfc: bus-mfc {
+ 		clocks = <&cmu CLK_SCLK_MFC>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_leftbus_opp_table>;
++
+ 		status = "disabled";
+ 	};
+ 
+@@ -169,6 +188,7 @@ bus_peril: bus-peril {
+ 		clocks = <&cmu CLK_DIV_ACLK_100>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_peril_opp_table>;
++
+ 		status = "disabled";
+ 
+ 		bus_peril_opp_table: opp-table {
+@@ -177,9 +197,11 @@ bus_peril_opp_table: opp-table {
+ 			opp-50000000 {
+ 				opp-hz = /bits/ 64 <50000000>;
+ 			};
++
+ 			opp-80000000 {
+ 				opp-hz = /bits/ 64 <80000000>;
+ 			};
++
+ 			opp-100000000 {
+ 				opp-hz = /bits/ 64 <100000000>;
+ 			};
+@@ -191,6 +213,7 @@ bus_rightbus: bus-rightbus {
+ 		clocks = <&cmu CLK_DIV_GDR>;
+ 		clock-names = "bus";
+ 		operating-points-v2 = <&bus_leftbus_opp_table>;
++
+ 		status = "disabled";
+ 	};
+ 
+@@ -203,6 +226,7 @@ cluster0 {
+ 				core0 {
+ 					cpu = <&cpu0>;
+ 				};
++
+ 				core1 {
+ 					cpu = <&cpu1>;
+ 				};
+@@ -262,18 +286,22 @@ opp-50000000 {
+ 			opp-hz = /bits/ 64 <50000000>;
+ 			opp-microvolt = <900000>;
+ 		};
++
+ 		opp-80000000 {
+ 			opp-hz = /bits/ 64 <80000000>;
+ 			opp-microvolt = <900000>;
+ 		};
++
+ 		opp-100000000 {
+ 			opp-hz = /bits/ 64 <100000000>;
+ 			opp-microvolt = <1000000>;
+ 		};
++
+ 		opp-134000000 {
+ 			opp-hz = /bits/ 64 <134000000>;
+ 			opp-microvolt = <1000000>;
+ 		};
++
+ 		opp-200000000 {
+ 			opp-hz = /bits/ 64 <200000000>;
+ 			opp-microvolt = <1000000>;
+@@ -448,6 +476,7 @@ rtc: rtc@10070000 {
+ 			interrupts = <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 74 IRQ_TYPE_LEVEL_HIGH>;
+ 			interrupt-parent = <&pmu_system_controller>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -458,6 +487,7 @@ tmu: tmu@100c0000 {
+ 			clocks = <&cmu CLK_TMU_APBIF>;
+ 			clock-names = "tmu_apbif";
+ 			#thermal-sensor-cells = <0>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -517,6 +547,7 @@ jpeg: codec@11830000 {
+ 			assigned-clock-rates = <0>, <150000000>;
+ 			assigned-clock-parents = <&cmu CLK_DIV_MPLL_PRE>;
+ 			iommus = <&sysmmu_jpeg>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -542,6 +573,7 @@ fimd: fimd@11c00000 {
+ 			power-domains = <&pd_lcd0>;
+ 			iommus = <&sysmmu_fimd0>;
+ 			samsung,sysreg = <&sys_reg>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -557,6 +589,7 @@ dsi_0: dsi@11c80000 {
+ 			clock-names = "bus_clk", "pll_clk";
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -578,6 +611,7 @@ hsotg: usb@12480000 {
+ 			clock-names = "otg";
+ 			phys = <&exynos_usbphy 0>;
+ 			phy-names = "usb2-phy";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -590,6 +624,7 @@ mshc_0: mmc@12510000 {
+ 			fifo-depth = <0x80>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -602,6 +637,7 @@ mshc_1: mmc@12520000 {
+ 			fifo-depth = <0x80>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -614,6 +650,7 @@ mshc_2: mmc@12530000 {
+ 			fifo-depth = <0x80>;
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -624,6 +661,7 @@ exynos_usbphy: usb-phy@125b0000 {
+ 			clocks = <&cmu CLK_USBOTG>, <&cmu CLK_SCLK_UPLL>;
+ 			clock-names = "phy", "ref";
+ 			#phy-cells = <1>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -653,6 +691,7 @@ adc: adc@126c0000 {
+ 			clocks = <&cmu CLK_TSADC>, <&cmu CLK_SCLK_TSADC>;
+ 			#io-channel-cells = <1>;
+ 			samsung,syscon-phandle = <&pmu_system_controller>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -685,6 +724,7 @@ gpu: gpu@13000000 {
+ 				 <&cmu CLK_SCLK_G3D>;
+ 			clock-names = "bus", "core";
+ 			power-domains = <&pd_g3d>;
++
+ 			status = "disabled";
+ 			/* TODO: operating points for DVFS, assigned clock as 134 MHz */
+ 		};
+@@ -717,6 +757,7 @@ serial_0: serial@13800000 {
+ 			clock-names = "uart", "clk_uart_baud0";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&uart0_data &uart0_fctl>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -728,6 +769,7 @@ serial_1: serial@13810000 {
+ 			clock-names = "uart", "clk_uart_baud0";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&uart1_data>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -739,6 +781,7 @@ serial_2: serial@13820000 {
+ 			clock-names = "uart", "clk_uart_baud0";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&uart2_data>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -752,6 +795,7 @@ i2c_0: i2c@13860000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c0_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -765,6 +809,7 @@ i2c_1: i2c@13870000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c1_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -778,6 +823,7 @@ i2c_2: i2c@13880000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c2_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -791,6 +837,7 @@ i2c_3: i2c@13890000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c3_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -804,6 +851,7 @@ i2c_4: i2c@138a0000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c4_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -817,6 +865,7 @@ i2c_5: i2c@138b0000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c5_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -830,6 +879,7 @@ i2c_6: i2c@138c0000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c6_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -843,6 +893,7 @@ i2c_7: i2c@138d0000 {
+ 			clock-names = "i2c";
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&i2c7_bus>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -860,6 +911,7 @@ spi_0: spi@13920000 {
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&spi0_bus>;
+ 			fifo-depth = <256>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -877,6 +929,7 @@ spi_1: spi@13930000 {
+ 			pinctrl-names = "default";
+ 			pinctrl-0 = <&spi1_bus>;
+ 			fifo-depth = <64>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -890,6 +943,7 @@ i2s2: i2s@13970000 {
+ 			dma-names = "tx", "rx";
+ 			pinctrl-0 = <&i2s2_bus>;
+ 			pinctrl-names = "default";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -902,24 +956,28 @@ pwm: pwm@139d0000 {
+ 				     <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>,
+ 				     <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
+ 			#pwm-cells = <3>;
++
+ 			status = "disabled";
+ 		};
+ 
+ 		ppmu_dmc0: ppmu@106a0000 {
+ 			compatible = "samsung,exynos-ppmu";
+ 			reg = <0x106a0000 0x2000>;
++
+ 			status = "disabled";
+ 		};
+ 
+ 		ppmu_dmc1: ppmu@106b0000 {
+ 			compatible = "samsung,exynos-ppmu";
+ 			reg = <0x106b0000 0x2000>;
++
+ 			status = "disabled";
+ 		};
+ 
+ 		ppmu_cpu: ppmu@106c0000 {
+ 			compatible = "samsung,exynos-ppmu";
+ 			reg = <0x106c0000 0x2000>;
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -928,6 +986,7 @@ ppmu_rightbus: ppmu@112a0000 {
+ 			reg = <0x112a0000 0x2000>;
+ 			clocks = <&cmu CLK_PPMURIGHT>;
+ 			clock-names = "ppmu";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -936,6 +995,7 @@ ppmu_leftbus: ppmu@116a0000 {
+ 			reg = <0x116a0000 0x2000>;
+ 			clocks = <&cmu CLK_PPMULEFT>;
+ 			clock-names = "ppmu";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -944,6 +1004,7 @@ ppmu_camif: ppmu@11ac0000 {
+ 			reg = <0x11ac0000 0x2000>;
+ 			clocks = <&cmu CLK_PPMUCAMIF>;
+ 			clock-names = "ppmu";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -952,6 +1013,7 @@ ppmu_lcd0: ppmu@11e40000 {
+ 			reg = <0x11e40000 0x2000>;
+ 			clocks = <&cmu CLK_PPMULCD0>;
+ 			clock-names = "ppmu";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -960,6 +1022,7 @@ ppmu_fsys: ppmu@12630000 {
+ 			reg = <0x12630000 0x2000>;
+ 			clocks = <&cmu CLK_PPMUFILE>;
+ 			clock-names = "ppmu";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -968,6 +1031,7 @@ ppmu_g3d: ppmu@13220000 {
+ 			reg = <0x13220000 0x2000>;
+ 			clocks = <&cmu CLK_PPMUG3D>;
+ 			clock-names = "ppmu";
++
+ 			status = "disabled";
+ 		};
+ 
+@@ -976,6 +1040,7 @@ ppmu_mfc: ppmu@13660000 {
+ 			reg = <0x13660000 0x2000>;
+ 			clocks = <&cmu CLK_PPMUMFC_L>;
+ 			clock-names = "ppmu";
++
+ 			status = "disabled";
+ 		};
+ 	};
 
-Not tested: bulk free on the brcmstb path. brcmstb on this tree
-still uses pci_msi_create_irq_domain(), so the new branch in
-irq_domain_free_irqs_hierarchy() is not reached.
+-- 
+2.43.0
 
-Tested-by: Sangwoo Han <sangwoo.han@nearthlab.com>
-
-If you think it's appropriate, please feel free to add:
-
-Suggested-by: Sangwoo Han <sangwoo.han@nearthlab.com>
-
-Thanks,
-Sangwoo
-
-
-2026=EB=85=84 12=EC=9B=94 8=EC=9D=BC (=ED=99=94) =EC=98=A4=EC=A0=84 6:00, T=
-homas Gleixner <tglx@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> PCI/MSI supports multiple interrupts. The hardware allows to enable up to
-> the maximum supported number in power of two steps. Quite some MSI parent
-> domains require power of two allocations for that as well.
->
-> Device drivers do not necessarily request a power of two aligned number o=
-f
-> interrupts and on teardown the PCI/MSI domain the core code frees the
-> interrupts one by one, which leaves the unused overallocated vectors stal=
-e
-> and unusable in the MSI parent domain.
->
-> PCI/MSI-X is not affected because it allocates vectors one by one and doe=
-s
-> not have the MSI requirement of consecutive vectors which all are based o=
-n
-> a single MSI message where the device MSI mechanism indicates in the lowe=
-r
-> bits which of the consecutive vectors to trigger.
->
-> Fix this by enforcing power of two allocations for multi-MSI. This requir=
-es
-> addinitional changes:
->
->   - The affinity spreading must take the extra unused vectors into accoun=
-t
->     and initialize their affinity mask with the default affinity mask.
->     Otherwise the interrupt descriptor allocation which copies the masks
->     would access the mask array out of bounds for the extra allocated
->     vectors. This is handled in msi_alloc_desc() to confine the insanity =
-to
->     the MSI internals. The PCI/MSI core still creates the affinity
->     descriptors based on the number of used vectors.
->
->   - Free MSI vectors in bulk and not one by one to ensure that the
->     allocated space is freed in one go.
->
->     That ensures that power of two allocations in the MSI parent domains
->     are freed in one go.
->
-> The downside is that this approach uses a bit more memory for the unused
-> vectors, but the upside is that these unused interrupts become the target
-> for a spurious interrupt on misbehaving hardware instead of triggering an
-> adjacent vector which is owned by some other device.
->
-> The extra allocations are unlikely to exhaust the vector space on CPUs
-> which provide a large space, e.g. the ARM[64] GIC variants. On vector spa=
-ce
-> constraint CPUs, e.g. x86, this is not a problem either because those do
-> not natively support multi-MSI. On such CPUs multi-MSI is only available
-> with interrupt remapping. Interrupt remapping itself is a memory table
-> which is sized to the maximum supported vectors of a device anyway. The
-> actual vector consumption of the overallocated interrupts is not an issue
-> because unrequested interrupts are remapped to a catch all spurious vecto=
-r.
->
-> Fixes: 4615fbc3788d ("genirq/irqdomain: Don't try to free an interrupt th=
-at has no mapping")
-> Reported-by: Han Sangwoo <sangwoo.han@nearthlab.com>
-> Reported-by: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
-> Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-> ---
-> V3: Use the actual correct version of the change
-> V2: Use nvec and not nvec_alloc for memcpy() and make the
->     affinity allocation depend on CONFIG_SMP. !SMP kernels hand in NULL
->     because irq_calc_affinity_vectors() is a stub so the whole thing
->     can be optimized out. - sashiko
-> ---
->  include/linux/msi.h    |   28 +++++++++++++++-------------
->  kernel/irq/irqdomain.c |   13 +++++++++++++
->  kernel/irq/msi.c       |   48 ++++++++++++++++++++++++++++++++++++++----=
-------
->  3 files changed, 66 insertions(+), 23 deletions(-)
->
-> --- a/include/linux/msi.h
-> +++ b/include/linux/msi.h
-> @@ -161,29 +161,32 @@ struct msi_desc_data {
->
->  /**
->   * struct msi_desc - Descriptor structure for MSI based interrupts
-> - * @irq:       The base interrupt number
-> - * @nvec_used: The number of vectors used
-> - * @dev:       Pointer to the device which uses this descriptor
-> - * @msg:       The last set MSI message cached for reuse
-> - * @affinity:  Optional pointer to a cpu affinity mask for this descript=
-or
-> - * @iommu_msi_iova: Optional shifted IOVA from the IOMMU to override the=
- msi_addr.
-> - *                  Only used if iommu_msi_shift !=3D 0
-> - * @iommu_msi_shift: Indicates how many bits of the original address sho=
-uld be
-> - *                   preserved when using iommu_msi_iova.
-> + * @irq:               The base interrupt number
-> + * @nvec_used:         The number of vectors used
-> + * @nvec_alloc:                The number of vectors allocated. pow2(@nv=
-ec_used) for PCI Multi-MSI
-> + * @msi_index:         Index of the msi descriptor
-> + * @dev:               Pointer to the device which uses this descriptor
-> + * @msg:               The last set MSI message cached for reuse
-> + * @affinity:          Optional pointer to a cpu affinity mask for this =
-descriptor
-> + * @iommu_msi_iova:    Optional shifted IOVA from the IOMMU to override =
-the msi_addr.
-> + *                     Only used if iommu_msi_shift !=3D 0
-> + * @iommu_msi_shift:   Indicates how many bits of the original address s=
-hould be
-> + *                     preserved when using iommu_msi_iova.
->   * @sysfs_attrs:       Pointer to sysfs device attribute
->   *
->   * @write_msi_msg:     Callback that may be called when the MSI message
->   *                     address or data changes
->   * @write_msi_msg_data:        Data parameter for the callback.
->   *
-> - * @msi_index: Index of the msi descriptor
-> - * @pci:       PCI specific msi descriptor data
-> - * @data:      Generic MSI descriptor data
-> + * @pci:               PCI specific msi descriptor data
-> + * @data:              Generic MSI descriptor data
->   */
->  struct msi_desc {
->         /* Shared device/bus type independent data */
->         unsigned int                    irq;
->         unsigned int                    nvec_used;
-> +       unsigned int                    nvec_alloc;
-> +       u16                             msi_index;
->         struct device                   *dev;
->         struct msi_msg                  msg;
->         struct irq_affinity_desc        *affinity;
-> @@ -198,7 +201,6 @@ struct msi_desc {
->         void (*write_msi_msg)(struct msi_desc *entry, void *data);
->         void *write_msi_msg_data;
->
-> -       u16                             msi_index;
->         union {
->                 struct pci_msi_desc     pci;
->                 struct msi_desc_data    data;
-> --- a/kernel/irq/irqdomain.c
-> +++ b/kernel/irq/irqdomain.c
-> @@ -1614,6 +1614,19 @@ static void irq_domain_free_irqs_hierarc
->         if (!domain->ops->free)
->                 return;
->
-> +       /*
-> +        * MSI free() operations free the interrupts of each assigned MSI
-> +        * descriptor. Except for PCI multi-MSI there is only one per MSI
-> +        * descriptor. PCI multi-MSI free() can be done in bulk. If the d=
-omain
-> +        * data exists for the first interrupt, then related interrupts m=
-ust
-> +        * have domain data as well.
-> +        */
-> +       if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_PARENT | IRQ_DOMAIN_FLAG=
-_MSI_DEVICE)) {
-> +               if (irq_domain_get_irq_data(domain, irq_base))
-> +                       domain->ops->free(domain, irq_base, nr_irqs);
-> +               return;
-> +       }
-> +
->         for (i =3D 0; i < nr_irqs; i++) {
->                 if (irq_domain_get_irq_data(domain, irq_base + i))
->                         domain->ops->free(domain, irq_base + i, 1);
-> --- a/kernel/irq/msi.c
-> +++ b/kernel/irq/msi.c
-> @@ -62,6 +62,28 @@ static inline int msi_sysfs_create_group
->  static int msi_domain_prepare_irqs(struct irq_domain *domain, struct dev=
-ice *dev,
->                                    int nvec, msi_alloc_info_t *arg);
->
-> +static bool msi_desc_alloc_affinity(struct msi_desc *desc, const struct =
-irq_affinity_desc *affinity)
-> +{
-> +#ifdef CONFIG_SMP
-> +       if (!affinity)
-> +               return true;
-> +
-> +       /*
-> +        * The caller initialized @affinity for @desc::nvec, but interrup=
-t
-> +        * descriptor allocation requires @desc::nvec_alloc size.
-> +        */
-> +       desc->affinity =3D kcalloc(desc->nvec_alloc, sizeof(*desc->affini=
-ty), GFP_KERNEL);
-> +       if (!desc->affinity)
-> +               return false;
-> +
-> +       memcpy(desc->affinity, affinity, desc->nvec_used * sizeof(*desc->=
-affinity));
-> +       /* Set the extra over-allocated affinities to default */
-> +       for (unsigned int i =3D desc->nvec_used; i < desc->nvec_alloc; i+=
-+)
-> +               cpumask_copy(&desc->affinity[i].mask, irq_default_affinit=
-y);
-> +#endif
-> +       return true;
-> +}
-> +
->  /**
->   * msi_alloc_desc - Allocate an initialized msi_desc
->   * @dev:       Pointer to the device for which this is allocated
-> @@ -83,12 +105,13 @@ static struct msi_desc *msi_alloc_desc(s
->
->         desc->dev =3D dev;
->         desc->nvec_used =3D nvec;
-> -       if (affinity) {
-> -               desc->affinity =3D kmemdup_array(affinity, nvec, sizeof(*=
-desc->affinity), GFP_KERNEL);
-> -               if (!desc->affinity) {
-> -                       kfree(desc);
-> -                       return NULL;
-> -               }
-> +
-> +       /* PCI Multi-MSI allocations must be power of two aligned */
-> +       desc->nvec_alloc =3D roundup_pow_of_two(nvec);
-> +
-> +       if (!msi_desc_alloc_affinity(desc, affinity)) {
-> +               kfree(desc);
-> +               return NULL;
->         }
->         return desc;
->  }
-> @@ -1333,20 +1356,25 @@ static int __msi_domain_alloc_irqs(struc
->
->                 ops->set_desc(&arg, desc);
->
-> -               virq =3D __irq_domain_alloc_irqs(domain, -1, desc->nvec_u=
-sed,
-> +               virq =3D __irq_domain_alloc_irqs(domain, -1, desc->nvec_a=
-lloc,
->                                                dev_to_node(dev), &arg, fa=
-lse,
->                                                desc->affinity);
->                 if (virq < 0)
->                         return msi_handle_pci_fail(domain, desc, allocate=
-d);
->
-> -               for (i =3D 0; i < desc->nvec_used; i++) {
-> +               for (i =3D 0; i < desc->nvec_alloc; i++) {
->                         irq_set_msi_desc_off(virq, i, desc);
->                         irq_debugfs_copy_devname(virq + i, dev);
->                         ret =3D msi_init_virq(domain, virq + i, vflags);
->                         if (ret)
->                                 return ret;
->                 }
-> +
->                 if (info->flags & MSI_FLAG_DEV_SYSFS) {
-> +                       /*
-> +                        * This only exposes desc->nvec_used and ignores =
-the
-> +                        * overallocated MULTI-MSI ones.
-> +                        */
->                         ret =3D msi_sysfs_populate_desc(dev, desc);
->                         if (ret)
->                                 return ret;
-> @@ -1610,13 +1638,13 @@ static void __msi_domain_free_irqs(struc
->                         continue;
->
->                 /* Make sure all interrupts are deactivated */
-> -               for (i =3D 0; i < desc->nvec_used; i++) {
-> +               for (i =3D 0; i < desc->nvec_alloc; i++) {
->                         irqd =3D irq_domain_get_irq_data(domain, desc->ir=
-q + i);
->                         if (irqd && irqd_is_activated(irqd))
->                                 irq_domain_deactivate_irq(irqd);
->                 }
->
-> -               irq_domain_free_irqs(desc->irq, desc->nvec_used);
-> +               irq_domain_free_irqs(desc->irq, desc->nvec_alloc);
->                 if (info->flags & MSI_FLAG_DEV_SYSFS)
->                         msi_sysfs_remove_desc(dev, desc);
->                 desc->irq =3D 0;
