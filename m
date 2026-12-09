@@ -1,61 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841876;
-	b=vhAGl2JRZMYG/zEPgcA7OfmpRAdAH5rWQpI4ZYwpPx9bgep8FVaRJBszclmCF4gRxiHo
-	 u99hd+2RAZ60PZBLv9RJk3a62bvIWBo3liFp3JEW95ltYV1YHuSCZayVPM2QYnxqw3SrW
-	 aqlZh8ebh33MF0HX8BdFDf/o8MrciqQ6N1ASqlkCECfjrtUxQehrrT93h5qxJILR6iXqp
-	 mHZF2UDaQjg5AdkAdGl+dwpJLQTb6MBENUR8hYntV7wTBg8qLADE6LpV1BkMQwAeN50gw
-	 bk5LmK7ZcY28UEq2hzQUakjnuyOrEbPxBZgXyk2StTszel85XtgPsZQh0Bxul9koKyQ==
+	t=1796841924;
+	b=Eu8S0qFJTz7P7glW72MkwODq5Eyg41QzK01+n6Qy2rDbciZ5IHqSH8dy4I9YBHMstcwv
+	 C5zv3ag7UdqGL6oRuEuT19e+2r/3pYySjm7Os3TlkXZgSylkEAlnnplg4tb/hjO+4I+wX
+	 RYkFPGBOWay7h8NMNdxenXnsPXUykES1VtGEL2qsbqCHDLbp4I+qtFy56Ci6rOLvFwqOI
+	 h9rOrN4+r7V/2irAMgjk2aMInfn08RRTH3bQte9m7N5ivqXgBUzEdgHLtrMDf0ycBk0hN
+	 cNwcEkkmZtGRk2Fc1kFuVWEEp2CYsem2xL0nkXdWFwZ783rVmX2YK/6AJ4/qoglyOXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841876;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1No/mA5UTDeA0hvJQr5iDeRm2DQdzOnZvvK9KDOYKSY=;
-	b=dfq8qf+guXO7O03P9UduKIsFKaOSlPGvPiRMpUuuf2pjNmUYpzo7/gx68JgPokYqxKrs
-	 GQfkS1tyn37ug1J+Dk0mMctYKOgfOQpDQfXfxWePzUWoa+6eQXgMXh4/GC4FC8EpqEuTy
-	 M1ZyfZwVnJgZkRPnbNoBa47+Hz1B4+KsNdzcTfIxGzajCa1MAQByeq1xl65GrlMiiFYc6
-	 1WyP9ISQAwlw/ccywlrY7pbyqeuT1WxC2XXitmMqA9KQGHvPcz651yTx0OwPrarTKfKQ4
-	 JuclMSadOuH7Ea15d6DYOVWrzQ7LPj3F0cptw3vQZGWUx6CrDTbPP8HhZTNlwDSSzLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841924;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jGFbhYbwAg5XNFiy3l/ByQj+S0nHLltBAx04DUaQObQ=;
+	b=jMa0lW6VNR1R2dsP4sMLnM4/lR5fpwjlFggkCZ9VUByb2sJRi57cawGvXL4KojM07e7u
+	 XDmquzsGg/ZhWyYO5tMfT3eOt9QYVKzuE3CzbkD/sQ44hLXLKCnYjgz7+iQHvxhNmhI9b
+	 RaGljD8DNQ4m+wl62TwnCg6GCMcwIfoCd9We8IZypsg3dCCMAnF7ULVkJyX0Zh1Q0A1X6
+	 t8mD+8Rx5yusWwugwFpFoK6xbzG2N1BboW4q1KrTtxPSYq3UeKch+z+XRuqEKZtoz4dKz
+	 Fz66n0mBr5953icuxgq8G/5pZ72ZahWggT0uuavIVRlfW0HLDakKuU7ZU1oefIIzsJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlrC+qeA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AddUstAj;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3974160A2602;
-	Wed,  9 Dec 2026 18:44:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AB2606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91AB2606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UlrC+qeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1CB81F00A04;
-	Wed,  9 Dec 2026 18:44:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796841875;
-	bh=1No/mA5UTDeA0hvJQr5iDeRm2DQdzOnZvvK9KDOYKSY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UlrC+qeAjMDlV9vIIwA7sB3Jk2Er1W2slhBraV4thjmldcP1xr/ZPLmM89MLgwwq1
-	 qujRx8tDNIF/TCvA9XAlESKLuOSh6QGMZ+2u6ur2O0iIaMsME1x6uoGLl+LSzbFi8A
-	 pPjcnqKsp9ZkC5dl1NV9PVgiK6CDDWFsdvgylAMwRBpMiRXEsBNTV7Qejv65kKt5xz
-	 SSrxr9vjVUGdAiY5ft/qiKq5xn198IBxRV0C2OENuEC0JySBGBkkbYlxwpm/vlJZAU
-	 pVWSnbXFNpQR73SkYt8MUDNCS270t2W5ehUOx/GAmKw730gXiCoA50eOjpIECmXRax
-	 gvfAS9mM13RxQ==
-Subject:
- Re: [PATCH net-next v5] selftests: net: add tests for the QRTR socket family
-From: netdev-bot+sashiko@kernel.org
-To: muralikrishna2444b@gmail.com
-Cc: mani@kernel.org, shuah@kernel.org, hangbin.liu@linux.dev,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 18:44:34 +0000
-Message-ID: <179684187452.3148.12429880689347798825@kernel.org>
-In-Reply-To: <20261207034410.311191-1-muralikrishna2444b@gmail.com>
-References: <20261207034410.311191-1-muralikrishna2444b@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AddUstAj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796841924; x=1828377924;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=jGFbhYbwAg5XNFiy3l/ByQj+S0nHLltBAx04DUaQObQ=;
+  b=AddUstAjiPh0uWXU/CYtfpY2I2tebEf+MRfoOeGlrQVeETfFO5B2MJUj
+   TW8ZJMRx7lvQIdo2Qd8aMwPMGsd72CxvKyIlKz36ySKXp80+vYTZu9jfc
+   gO/vuiXWNK93+Pp/PDKsdEl4KflyE10ULeIlMdAINwZs2Iy06LDK15Tw+
+   C7/evSCOxrtbeuHDUCLNnmGMBluLXUhJCft40Sr9F0XNwrmqOV8Pky+KH
+   AtAHKRHPdwhGiKNBW2N/CYqQ7B45RVBE2I6oAXlnpSJXwN9Vz6oIrbYWR
+   UQv7CYmIbmMCqcjzzn8nxv+pjgLUkX6xCkZW8S1LxA9wmqtCj4X5FFrwP
+   w==;
+X-CSE-ConnectionGUID: 9XN/ZHabTgi9twsb03FWCg==
+X-CSE-MsgGUID: bylfB7ujRl+c+uGEzwE8+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5754637"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5754637"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 10:45:23 -0800
+X-CSE-ConnectionGUID: tLF11szJQFOmVULjvTHyWQ==
+X-CSE-MsgGUID: c6w+X4jCR2qdNdgG9rDLog==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15382120"
+Received: from unknown (HELO [10.241.243.28]) ([10.241.243.28])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 10:45:23 -0800
+Message-ID: <592157a0e79076f7496e699ee9c1545f24647e51.camel@linux.intel.com>
+Subject: Re: [PATCH] sched/cache: Update nr_running_avg before testing it in
+ task_cache_work()
+From: Tim Chen <tim.c.chen@linux.intel.com>
+To: Chen Yu <yu.c.chen@intel.com>, Hang Zhengyang
+ <hang.zhengyang1010@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+ Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+ <vincent.guittot@linaro.org>, Dietmar Eggemann	 <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall	 <bsegall@google.com>, Mel
+ Gorman <mgorman@suse.de>, Valentin Schneider	 <vschneid@redhat.com>, K
+ Prateek Nayak <kprateek.nayak@amd.com>, Chen Yu	 <chen.yu@linux.dev>, Luo
+ Gengkun <luogengkun2@huawei.com>, 	linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 10:45:22 -0800
+In-Reply-To: <axk0rER59QFx9XWm@chenyu-dev>
+References: <20261203073737.2470074-1-hang.zhengyang1010@gmail.com>
+	 <axk0rER59QFx9XWm@chenyu-dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.1 (3.58.1-1.fc43) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,157 +91,188 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Wed, 2026-12-09 at 18:59 +0800, Chen Yu wrote:
+> On Thu, Dec 03, 2026 at 03:37:35PM +0800, Hang Zhengyang wrote:
+> > task_cache_work() returns early when invalid_llc_nr() is true, and it
+> > updates grp->nr_running_avg only at its end. invalid_llc_nr() also test=
+s
+> > that average, so once a burst of threads pushes it over the LLC limit,
+> > it is never updated again. The process then loses cache-aware
+> > scheduling until it execs or llc_aggr_tolerance is raised, even after
+> > it goes back to a few threads.
+> >=20
+> > The early return is meant for single-threaded processes. Split
+> > invalid_llc_nr() into llc_single_threaded() and exceed_llc_nr(). Return
+> > early only for a single thread, a zero llc_aggr_tolerance or
+> > exceed_llc_capacity(), and test exceed_llc_nr() after the scan has
+> > updated the average.
+> >=20
+> > Processes over the limit now scan every epoch, and the limit is tested
+> > with the current epoch included.
+> >=20
+> > Fixes: 7b34bb1ca324 ("sched/cache: Skip cache-aware scheduling for sing=
+le-threaded processes")
+> > Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> > ---
+>=20
+> I tested this patch on an Intel server with multiple LLCs.
+> It fixes a large run-to-run variance in hackbench threads/pipe with
+> one group and 20 fds (hackbench -g 1 --threads --pipe -s 100 -f 20).
+> Under this setting, the number of threads just equals to the number
+> of CPUs in a LLC, which exposes the run-to-run variance issue.
+>=20
+> Without the patch, all the threads usually stay in one LLC. But in
+> some runs nr_running_avg crosses the limit partway through, stops
+> being updated, and grp->cpu stays at -1. The threads then spread
+> across LLCs and the run becomes up to ~10x slower, so the results
+> are unreliable.
+>=20
+> With the patch, all runs stay aggregated and the results are=20
+> very stable. Run time is normalized to the mean of the patched
+> runs (lower is better):
+>=20
+>                before                    after
+>   long run     0.96x - 9.35x (CoV 70%)   0.98x - 1.03x (CoV 3%)
+>   short run    1.00x - 1.54x (CoV 16%)   0.95x - 1.03x (CoV 3%)
+>=20
+> The CoV is significantly improved, so with the change suggested by
+> Tim applied:
+>=20
+> Tested-by: Chen Yu <yu.c.chen@intel.com>
+> Reviewed-by: Chen Yu <yu.c.chen@intel.com>
+>=20
+> Hi Tim, do you think we can fold this fix together with footprint
+> patches which fix the issues from Jemmy Wong and Jirka, as a series?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Yes, I think that's a good idea.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tim
 
-- [Medium] On Qualcomm boards with an IPA modem, the new qrtr_endpoint
-  selftest resets the IPA driver's modem QMI state on every run,…
-- [Low] The comment on bind_unprivileged_port in
-  tools/testing/selftests/net/qrtr/qrtr_sock.c states a rule that is…
-
---
-
-selftests: net: add tests for the QRTR socket family
-
-This adds kselftests for net/qrtr. qrtr_sock checks the AF_QIPCRTR bind,
-port assignment and local delivery rules. qrtr_endpoint writes crafted
-frames to /dev/qrtr-tun to exercise the validation in qrtr_endpoint_post().
-A qrtr.sh wrapper loads the modules and runs both programs, and the patch
-adds net/qrtr to the default selftest TARGETS.
-
-Link: https://lore.kernel.org/r/20261203122145.144381-1-muralikrishna2444b@gmail.com [v4]
-Link: https://lore.kernel.org/r/20261202120303.257866-1-muralikrishna2444b@gmail.com [v3]
-Link: https://lore.kernel.org/r/20261201104515.45339-1-muralikrishna2444b@gmail.com [v2]
-Link: https://lore.kernel.org/r/20261124150753.115914-1-muralikrishna2444b@gmail.com [v1]
-
-> diff --git a/tools/testing/selftests/net/qrtr/qrtr_endpoint.c b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
-> new file mode 100644
-> index 0000000000000..332910bb402f3
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/qrtr/qrtr_endpoint.c
-> @@ -0,0 +1,424 @@
-
-[ ... ]
-
-> +/*
-> + * The node id the test endpoint claims. Accepted frames make the kernel assign
-> + * it to the qrtr-tun endpoint, even if another node already has it, so it must
-> + * not be the id of a real remote processor on a Qualcomm board. Those ids come
-> + * from firmware and are small; use one near the top of the 16-bit node fields
-> + * of a version 2 header instead.
-> + */
-> +#define TEST_SRC_NODE		0xfff0
-
-[Severity: Medium]
-Does using 0xfff0 keep the suite from disturbing a Qualcomm board that has
-an IPA modem? The commit message says:
-
-  The test endpoint claims node id 0xfff0, well clear of the small ids
-  Qualcomm firmware gives its remote processors, so that running the suite
-  on a Qualcomm board does not impersonate one of them.
-
-Five tests write a frame that qrtr_endpoint_post() accepts: valid_hello,
-data_to_normal_port, resume_tx_to_normal_port, legacy_control_port and
-valid_v2_hello. Each of them reaches qrtr_node_assign(node, cb->src_node),
-which registers node 0xfff0 for the qrtr-tun endpoint.
-
-FIXTURE_TEARDOWN(tun) then closes the fd, and that sends a BYE from node
-0xfff0 to the local name server:
-
-qrtr_tun_release()
-  qrtr_endpoint_unregister()
-    pkt->cmd = cpu_to_le32(QRTR_TYPE_BYE);
-    qrtr_local_enqueue(NULL, skb, QRTR_TYPE_BYE, &src, &dst);
-
-In ctrl_cmd_bye(), node_get() allocates node 0xfff0 if the name server has
-not seen it yet. The function therefore does not return early, and it
-forwards the BYE to every local server:
-
-net/qrtr/ns.c:ctrl_cmd_bye() {
-    ...
-	pkt.client.node = cpu_to_le32(from->sq_node);
-
-	xa_for_each(&local_node->servers, index, srv) {
-    ...
-}
-
-IPA's QMI server is one of those servers, and ipa_server_bye() ignores its
-node argument:
-
-drivers/net/ipa/ipa_qmi.c:ipa_server_bye() {
-    ...
-	memset(&ipa_qmi->modem_sq, 0, sizeof(ipa_qmi->modem_sq));
-    ...
-	ipa_qmi->modem_ready = false;
-	ipa_qmi->indication_requested = false;
-	ipa_qmi->indication_sent = false;
-}
-
-Won't this clear the IPA driver's modem handshake state on every run, even
-though the modem is still up?
-
-The test could also run during the initial handshake, after
-ipa_client_new_server() sets modem_sq but before init_driver_work sends
-INIT_DRIVER. Could modem bring-up fail in that case?
-
-The patch also adds net/qrtr to the default TARGETS in
-tools/testing/selftests/Makefile, and qrtr.sh modprobes qrtr-tun. So a
-normal root kselftest run on such a board would take this path.
-
-The notes below the --- line say the ipa_server_bye() behaviour looks like
-a bug in ipa_qmi.c, but those notes won't reach git history. Should the
-commit message and the comment above TEST_SRC_NODE say this? Or should the
-fixture or qrtr.sh avoid the accepted-frame tests when IPA is present?
-
-> diff --git a/tools/testing/selftests/net/qrtr/qrtr_sock.c b/tools/testing/selftests/net/qrtr/qrtr_sock.c
-> new file mode 100644
-> index 0000000000000..307b76d21f4a0
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/qrtr/qrtr_sock.c
-> @@ -0,0 +1,425 @@
-
-[ ... ]
-
-> +/*
-> + * A port at or above the ephemeral range may be claimed by any user, so the
-> + * bind must succeed even with CAP_NET_ADMIN dropped. The first port of the
-> + * range is checked too, since qrtr_port_assign() makes it unprivileged
-> + * although the comment above it says ">": another socket on the system may
-> + * already hold it, but the bind must not be refused for lack of privilege.
-> + */
-> +TEST_F(qrtr, bind_unprivileged_port)
-
-[Severity: Low]
-This isn't a bug, but does this rule hold for the whole port space?
-sq_port is a __u32, but __qrtr_bind() stores it in a signed int:
-
-net/qrtr/af_qrtr.c:__qrtr_bind() {
-	int port;
-    ...
-	port = addr->sq_port;
-	rc = qrtr_port_assign(ipc, &port);
-    ...
-}
-
-qrtr_port_assign() then compares it as a signed value:
-
-	} else if (*port < QRTR_MIN_EPH_SOCKET && !capable(CAP_NET_ADMIN)) {
-		rc = -EACCES;
-
-Every sq_port from 0x80000000 to 0xffffffff, QRTR_PORT_CTRL included, is
-negative there and needs CAP_NET_ADMIN. The test's assertions only use
-ports up to QRTR_MAX_EPH_SOCKET, so they are correct. Only the comment
-states the rule too broadly.
-
-Could the comment say the rule covers ports up to 0x7fffffff?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207034410.311191-1-muralikrishna2444b%40gmail.com
+>=20
+> thanks,
+> Chenyu
+>=20
+> >=20
+> > Notes:
+> >     Tested on tip/sched/core 74ce3843347b in KVM guests with debug kern=
+els.
+> >     A process runs 16 busy threads for 1.5 s, then keeps 2 busy. I read
+> >     nr_running_avg and grp->cpu with gdb, two runs each:
+> >    =20
+> >       guest                   before                after
+> >       2 x 8 cores, no SMT     avg 8, cpu -1         avg 2-3, LLC set
+> >       2 x 8 cores, SMT2       avg 7, cpu -1         avg 4-5, LLC set
+> >    =20
+> >     Cost: on a 32-CPU guest, four hackbench -T processes over the limit
+> >     take 0.665 s before and 0.663 s after (15 runs each), and
+> >     task_cache_work() is below 0.01% in perf. I could not test a large
+> >     machine.
+> >    =20
+> >     Not changed here: update_avg_scale() rounds each step toward zero, =
+so
+> >     near the limit the average stays on the side it came from (with SMT=
+2,
+> >     5 threads after a burst stay excluded). Rounding to the nearest val=
+ue
+> >     makes the decision flip often around the limit instead, so that nee=
+ds
+> >     hysteresis and a separate patch.
+> >    =20
+> >     I used Claude Code to find the issue, write the patch and run the
+> >     tests. I reviewed the patch.
+> >=20
+> >  kernel/sched/fair.c | 36 ++++++++++++++++++++++++++++--------
+> >  1 file changed, 28 insertions(+), 8 deletions(-)
+> >=20
+> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> > index 2d9d3d686261..24cd99ed54aa 100644
+> > --- a/kernel/sched/fair.c
+> > +++ b/kernel/sched/fair.c
+> > @@ -1492,13 +1492,14 @@ static inline bool fits_llc_nr(u64 nr_threads, =
+unsigned int nr_cpus)
+> >  	return nr_threads * 5 < (u64)nr_cpus * 4;
+> >  }
+> > =20
+> > -static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_=
+struct *p,
+> > -			   int cpu)
+> > +static inline bool llc_single_threaded(struct task_struct *p)
+> >  {
+> > -	int scale;
+> > +	return get_nr_threads(p) <=3D 1;
+> > +}
+> > =20
+> > -	if (get_nr_threads(p) <=3D 1)
+> > -		return true;
+> > +static bool exceed_llc_nr(struct sched_cache_group *grp, int cpu)
+> > +{
+> > +	int scale;
+> > =20
+> >  	/*
+> >  	 * Scale the number of 'cores' in a LLC by llc_aggr_tolerance
+> > @@ -1512,6 +1513,15 @@ static bool invalid_llc_nr(struct sched_cache_gr=
+oup *grp, struct task_struct *p,
+> >  			    scale * per_cpu(sd_llc_size, cpu));
+> >  }
+> > =20
+> > +static bool invalid_llc_nr(struct sched_cache_group *grp, struct task_=
+struct *p,
+> > +			   int cpu)
+> > +{
+> > +	if (llc_single_threaded(p))
+> > +		return true;
+> > +
+> > +	return exceed_llc_nr(grp, cpu);
+> > +}
+> > +
+> >  /*
+> >   * A task counts in nr_pref_llc_running while it is queued on its pref=
+erred
+> >   * LLC (pref_llc_queued) and runnable (!sched_delayed), keeping the co=
+unter in
+> > @@ -2018,8 +2028,12 @@ static void task_cache_work(struct callback_head=
+ *work)
+> >  				     READ_ONCE(llc_epoch_period), 1)))
+> >  		return;
+> > =20
+> > +	/*
+> > +	 * Don't scan for what can't be aggregated anyway. The number of
+> > +	 * active threads is only known after the scan, see below.
+> > +	 */
+> >  	curr_cpu =3D task_cpu(p);
+> > -	if (invalid_llc_nr(grp, p, curr_cpu) ||
+> > +	if (llc_single_threaded(p) || !get_sched_cache_scale(1) ||
+> >  	    exceed_llc_capacity(grp, curr_cpu)) {
+> >  		if (READ_ONCE(grp->cpu) !=3D -1)
+> >  			WRITE_ONCE(grp->cpu, -1);
+> > @@ -2095,6 +2109,14 @@ static void task_cache_work(struct callback_head=
+ *work)
+> >  		}
+> >  	}
+> > =20
+> > +	update_avg_scale(&grp->nr_running_avg, nr_running);
+> > +	if (exceed_llc_nr(grp, curr_cpu)) {
+> > +		if (READ_ONCE(grp->cpu) !=3D -1)
+> > +			WRITE_ONCE(grp->cpu, -1);
+> > +
+> > +		return;
+> > +	}
+> > +
+> >  	if (m_a_occ > (2 * curr_m_a_occ)) {
+> >  		/*
+> >  		 * Avoid switching sched_cache_grp->cpu too fast.
+> > @@ -2108,8 +2130,6 @@ static void task_cache_work(struct callback_head =
+*work)
+> >  		 */
+> >  		WRITE_ONCE(grp->cpu, m_a_cpu);
+> >  	}
+> > -
+> > -	update_avg_scale(&grp->nr_running_avg, nr_running);
+> >  }
+> > =20
+> >  void init_sched_mm(struct task_struct *p)
+> >=20
+> > base-commit: 74ce3843347b0fe192e9bf29f46e1a266515defa
+> > --=20
+> > 2.53.0
+> >=20
