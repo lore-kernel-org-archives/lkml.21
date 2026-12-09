@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826953;
-	b=0y+Yo+9HoMUDIoM3Umf1+YpU92kib6Crk14zGJjCJP2Bppbp89JLyFy/spZtGf367J/L
-	 UblUjPKn7AjYv9g5MMYJ6Y7fjsqM2nHXq1CkcnoKO6bBNfAPhoKu6fgwlaTumBweG+mPj
-	 LNK8q1EBUmn6rk57rF0hHmPBZyQYRv+rcCEs3lCeWuZdTUI2tZhi9pwnMtSNN+PRsxstl
-	 GCWvcRH7+WXHJu03gqQD35+tUQrBo9C0gO1fTVZlSHSRd8Vvchq6O8xztMyFKcy/+uwLu
-	 LHKO6xPwAAFs0fHdgX9+Fw4jAWip+kRhBmQg+A6W6j0NLJJONAn+wNTuJ1JNS2277Nw==
+	t=1796826957;
+	b=Nh5sPjdlldvTgHPXu/hnY+8NI5EvmEKg4hsh3hBPmSY69n72b4t7WrvPpYc2OjhdhpWu
+	 L+TfFqfQJqy/MSxvww7BpJxqaQ3aToeHkhJz/GO6R06BHlTMhU2PbX+BUBcLDaXLQxuhM
+	 6HZ7bthxm69WDXO+vU4VRL/HOnu51IwP4lCPlhxzqqkErHHofFFd6ty16rHy+JMcN5xLI
+	 99BpbWiFdUhZTmbUQCXGdfFitnma38OVIarB9hE5vMAm3vhgnvvQc3+3TZ72VDtPgO6Z0
+	 6Ism07uu6qd4PsXXRTp+IsIqYZ7xVuB+grokQOB9ue6iq3dRDy9AkphCzv+Z/PYz99A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826957;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DnUyVaPekaIUxzIb0O0C06fnMnniCGDagunkPmK96Sg=;
-	b=1gDPqyCyeOFaHhTdxE/z7OgUqk3sVFH6HtpUxjA9cLaYr6KOAvW9pFXr1izpthdbamuZ
-	 r6CBJP9DctCs2kt+td6Uyq3hb27WC+V35Nbf/A8apn5lVnXBI21n3motdtDSOD3f4h4L6
-	 Ix+pzEhoGstBdnhuYLsHFZYR/YafPpGFNFlzCQsEq/tpA/tt01Rdm7o9YV0bp4ijbv/QM
-	 oexLoYHoVWeMXmDL7rlxUK1GUddGHuCav8hL/JNFhEvsOvQDkv2Jcd0dStrPARjA0F7iV
-	 PfID0VS/a8leIVh73uRrJkQJZ1Cgm83f8Q1OvW/dsLy3sWNBcaXU2c+I3ot9xlkFyfA==
+	bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
+	b=wLRkn62Af167bqjmc8fubMVgYF/HuaZHhH9CvxNw7yM/W1Gih5VGfR+OiuVX4ls4QXRe
+	 SEpTlsVFCICXBnl2N6EbmIaW+B4ih7OBXUlpomZgSHDNd0UoR6cYKJtFzO3G98NgBGlrK
+	 s/nolCYBfekB1TduaOlzL66KYAR8rl+GeDjXSr4beYCHZQcxdfYvA70NkmtXDT1fhSp1+
+	 ROR9XqlkIFPJ/sw37ndkjXdDaCuiNR92YOFeVTHEXtkM917VMGtwhgz5MRkTofDXcobBQ
+	 x5oV/dBowAtJhV4cgAITDMqL/ik3Cs+0gC//lY4If5XiZlraO4URJ3x0hhL7TfOvLaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0rXGxA4R;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5pcKtp;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFD3606A339
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:35:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BFD3606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00252606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00252606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0rXGxA4R
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b167ffd132so1652010a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:35:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yr5pcKtp
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c559e9bf774so70393966b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:35:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796826951; x=1797431751; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796826955; x=1797431755; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DnUyVaPekaIUxzIb0O0C06fnMnniCGDagunkPmK96Sg=;
-        b=0rXGxA4RA0e8napj13jX6p0aig3qy1kbRfYrCRQO4PCa0cF7QfLdlQqc9NrfCbMMKA
-         bD23A1kJ7q/H3s5af7+zN5KLkZEM+KP7DbRQsZSaBbhVgYyUfyCcWd+BUOh+C1P4h+x0
-         oYzaj7Im2yGPH1qoNvS6vltlM3nyJFPCfSXjmpGm14vg/GLMLAe5ie45So6k70KtKbZ6
-         HejbJy6h/xt7WJmXMdVy+He/plDOaWP9mLIOCPt8/P0CYlIZ5CwbXHEmtBZE/VzmT+Dc
-         18C55sRk5YbllYCjW2b4vI744yYVhs2lbPBxDZQO3MSiSM7ZusDP8Vsod3mixmW0mvO3
-         rG1g==
+        bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
+        b=yr5pcKtpUNp5moD/BfZPuSWxCIJNGsK0xq3Mfx/Ta02HanRtof8pMVnTJcw0u4lbvj
+         F5oRIiGpn9207Q5D3dso7Cy9tVspTBi6NeLtd0erQRZJQ6643aSecNUMh+QHcBulIl0G
+         6CrhHFX/OHLJ8mp+aMbRTrvx8nCTxRv6VKpaqsuYAl+NWNWQC8fgNFIBYrFYHX3/0AfA
+         fTZzBzddv0RZvtVEoZHKf8wdBGMWyxPUpNH3vt+jvWtmt5dRD4hYBMwXw7kji6Konv6D
+         04W8sPl7DF7RKFePTzYfSg8gJadhQUYL+oo99mufe0C/ao6BXfDiTs+1azXxh3QV51fF
+         rmVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796826951; x=1797431751;
+        d=1e100.net; s=20260707; t=1796826955; x=1797431755;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DnUyVaPekaIUxzIb0O0C06fnMnniCGDagunkPmK96Sg=;
-        b=AMeRE9lqgRjvyi2/MyWUhbksBQAsG3D8yA2MAfjz2oxgJix3R97b/jHlqca5UxQTbs
-         sNR5wPzu7Ho7QkFHYyNqV6JHZBb+FHFaBd2B6dfqqSayRlVmJ+NvKclWDL5exbK5sYTq
-         FTwvwI39ZLeS5SDF7JhWK1wl8RvBD3delgDJ+T/08d0Dw1PciHL1ml8GktmgoG6jGTHW
-         Dmml4hHQv+53WUdCzw3DtXNXsVJXeTV5kMR4K3/YEc7fj2Au9dl2zkpJB9vzboBrmbm8
-         nZ5qFxivBsrHAMN6Xz34aVzTovOl+hl0IpsyJIjiPSYg5ED7sK6+rm3GEvXpTYYpU+R+
-         bqzA==
-X-Forwarded-Encrypted: i=1; AL+hErGthygT3F4QM4RWKKLkGrQMc6puLe1aBDdEA5gmTOpcOSrtRYPJO9ZGvt2nV+a+CGV2hDGVRaxbW8czNDc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQLLDWuFPpgu9DYTTFx6Vcqb9xVq4W0830wRmNdK55rPwf6h5/
-	39ZAJfBC2u1YE4c9SAoQ4mxCimAxB0xhLnuFi+5SvwbQG99AsAcNd2TN
-X-Gm-Gg: AZFdTZfctmiddxH/HIQIB932bF1NllE0Ambd/+lifVzAsefnvJEI93e/TFUvFDdniB5
-	QSA4y38y1VwfpWzaENzP7bhnF9hC8MGeDxFIVYNhDoTFC2edplFudNVVKZ1+TiG2lwjNyVmh0mz
-	Ghs2lehQeHYUz8QL6UgM6jvCVBf4BAKR/SwgrRpbq41NlsUTSmA74yhn/xnkEIxJObOGCYJSkeQ
-	qN0F9/UN5ZFBkbR6lrkSFDzplfrvxyoRe0FIt/Pc6jnYZVYOQfObMoApfejQqCFTSzJv3DqMIg6
-	EP4asuwVrk6Kgwptg0YjPM27/HmrC10R28bxOfcmjem2VHgTjjcbhdItaI8CL24vzK4nJVdFUG7
-	AhuCTxLfoAFBaYEHkT0nTTF0bvs1UTio5tuftmPBw9Im0nk/343x8IcGUXub957Wh4HDA5U/Hbi
-	mMHtovYDziCA4+DC3FQlkw3BdXgjDp0tme5Ufpxk2j8xh04DQtFUKFeEm4IBhKoY9ztS3bMEj1T
-	TkVog1HkHWYZyXVQmGe+B+PZ24i0UP/yrMb7cSnvmtasKC2Wga1opvid+0A4wCx4EjVGZ3dzhlo
-	Nr7hsx02YqJka/gr3CUDEi9U15wRaIrO8r3VdarttVt1s6oUGSqJLXpc2Ah95fxD
-X-Received: by 2002:a05:6402:4504:b0:6b7:28f:a3ac with SMTP id 4fb4d7f45d1cf-6be65de4746mr1673839a12.7.1796826951354;
-        Wed, 09 Dec 2026 06:35:51 -0800 (PST)
+        bh=utpJx8Cd847ywMsidSbkQlwahQ5KVFRRMmFlpQfQqwA=;
+        b=z+L8FWi5ikLlzWxdqETW6TuDndZp67HmWUHmS/MrphZakmxuzLelNxnEs0XREtl3N8
+         v1gQJM6T7Bz2R38CPMGwfG2wDiQSwTcZrBDifB8WFh9eJdjr9h1XZppfQ6yR8uQ+kBhd
+         +bE8xupUYE4LuGxxHTLr38VYl2gDZ/vv0XRzpzhcz1p/gIe52oCrIbIR+b4YWX1oSosz
+         /Gb845/W5Tn+jsKosjBSleGLqS2H+UbKLBzO7PzDx88PGbseZrYVoSfYdqaLtIjCt4q7
+         tDOwEMOCd6ZBRZrKYRpY7blldjJRFiUcxnFxfbR/c7ppbsw7bjHu9hwnFHScf5l2ifs2
+         jmxg==
+X-Forwarded-Encrypted: i=1; AL+hErGJKUKMiOCWknU8vc7ZqSwCOJ9WeLeGYyAG77kWGtPREgjpYc+vzJZ27Eae8MNfKld1Q+bwrIzF0Six6fo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hP7VeRq2rRdbvhA56in7Rf9Gi7x4B/0Nd6uSYle+iuetPYlOv
+	2qvsZK/vHcnFBYhCSQPzGpOuBiWNIzYoKfmiiMdvgtAePW8NNdFj1f/T
+X-Gm-Gg: AZFdTZdE86EXOBU6KDBp2XQIhsgOnvtzwFhqXZ9gcfVEv87hcCoosUkz8wtgdBzmHMg
+	977/4001z0sDMxKZt9p/7pH4i4thlEArqpjb2iZnFR9MBSk+qT4HjNKnontu6x8gFlg8GYqmOct
+	3TLJdNNx8vELy21pb0VGvOLZrHwhK/Spa1dj6eA/l9xp6aVxbsIpejR8On+IeBQBeJ5zo0WAL4/
+	fHYWHIiEZ8fiKkisEtpApsLtNhIqqwZsgathyCzVhRjVb3TdLdWP2lAuXLasaTiwa0lUGKJeb0Z
+	upmsYKul3hAxbvjHZxsDjZdm0bOZ7OmZ8faRh12fbBYf25ysLPk5fgqCAlr2s3t05nfxf24aIrl
+	vgviBmilwRVTK4NdTfWwdOdsLB3b0PjISdTOcrMdrF9MHp85Eohe8+oG7lSrTybjXZJ6UnPjg4p
+	N0g57nQ7d1o5PTBgP/miz5QV9xgfMXVdy0JhtJE27acBC4xyjmNcR5JHMH/5GpQBPqKLo+L2tiK
+	FU6SsOKm1Suhb2SEgx5q3XS31YPpcbnzknJyGbfuGBwTqPVLzL+22l8Jj+C17zi4lc14puCVRy6
+	ieBsHnWnQTuoTDkJ6JtC0AAqhBwn8esfvyWx86Fe+j8=
+X-Received: by 2002:a17:907:94cf:b0:c55:699d:1b19 with SMTP id a640c23a62f3a-c5596137cc2mr265092166b.21.1796826955296;
+        Wed, 09 Dec 2026 06:35:55 -0800 (PST)
 Received: from lin-mg.qblox.lan ([185.177.137.147])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c10698sm84937866b.50.2026.12.09.06.35.50
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c10698sm84937866b.50.2026.12.09.06.35.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:35:50 -0800 (PST)
+        Wed, 09 Dec 2026 06:35:54 -0800 (PST)
 From: Maria Garcia <mariagarcia7293@gmail.com>
 To: linux-gpio@vger.kernel.org
 Cc: Linus Walleij <linusw@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Linus Walleij <linusw@kernel.org>,
 	=?UTF-8?q?Theo=20L=C3=A9brun?= <theo.lebrun@bootlin.com>,
 	Maria Garcia <mariagarcia7293@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] gpio: pca953x: Fix TCA6418 bulk transfers and input caching
-Date: Wed,  9 Dec 2026 15:33:20 +0100
-Message-ID: <20261209143321.95348-2-mariagarcia7293@gmail.com>
+Subject: [PATCH v2 2/2] gpio: pca953x: Fix TCA6418 interrupt handling
+Date: Wed,  9 Dec 2026 15:33:21 +0100
+Message-ID: <20261209143321.95348-3-mariagarcia7293@gmail.com>
 X-Mailer: git-send-email 2.52.0
 In-Reply-To: <20261209143321.95348-1-mariagarcia7293@gmail.com>
 References: <20261123113234.197852-1-mariagarcia7293@gmail.com>
@@ -104,17 +104,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TCA6418E does not support PCA-style 0x80 auto-increment on the
-command byte, uses MSB-first bit ordering in Bank 0, and requires
-input registers to be marked volatile so regmap does not return
-stale cached values.
+Unlike standard PCA953x expanders, the TCA6418E has dedicated interrupt
+control and status registers:
+- GPIO_INT_EN (0x1a..0x1c) to enable or mask per-pin interrupts
+- GPIO_INT_LVL (0x26..0x28) to select rising (1) or falling (0) edge
+- GPIO_INT_STAT (0x11..0x13) for clear-on-read per-pin status
+- INT_STAT (0x02), where GPI_INT (BIT(1)) must be cleared via W1C
 
-Disable REG_ADDR_AI for TCA6418_TYPE, apply bitrev8() to Bank 0
-in bulk read/write helpers, and mark TCA6418_INPUT volatile.
-
-Also, add IRQ-related registers to the tca6418_check_register
-function for the sake of completion: GPIO_INT_EN, GPIO_INT_LVL,
-GPIO_INT_STAT, INT_STAT
+Update pca953x_irq_bus_sync_unlock(), pca953x_irq_pending(), and
+pca953x_irq_setup() to program and acknowledge these registers. Also
+reject IRQ_TYPE_EDGE_BOTH as the hardware only supports a single edge
+polarity per pin at a time.
 
 Fixes: 6c99a046edfa ("gpio: pca953x: Add support for TI TCA6418")
 Reported-by: Guy Morand <guy.morand@bytesatwork.ch>
@@ -122,123 +122,132 @@ Closes: https://lore.kernel.org/linux-gpio/CAFOBSkSHt5nwdqsf=V0esBh23oTkOzy--9-v
 Tested-by: Guy Morand <guy.morand@bytesatwork.ch>
 Signed-off-by: Maria Garcia <mariagarcia7293@gmail.com>
 ---
- drivers/gpio/Kconfig        |  1 +
- drivers/gpio/gpio-pca953x.c | 41 +++++++++++++++++++++++++++++++------
- 2 files changed, 36 insertions(+), 6 deletions(-)
+ drivers/gpio/gpio-pca953x.c | 83 +++++++++++++++++++++++++++++++------
+ 1 file changed, 70 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 55e4280029d8..de004be9c2ba 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -1263,6 +1263,7 @@ config GPIO_MAX732X_IRQ
- 
- config GPIO_PCA953X
- 	tristate "PCA95[357]x, PCA9698, TCA64xx, and MAX7310 I/O ports"
-+	select BITREVERSE
- 	select REGMAP_I2C
- 	help
- 	  Say yes here to provide access to several register-oriented
 diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-index b662bcf7b9be..45cc5a05297f 100644
+index 45cc5a05297f..4dd5a7ad2d6c 100644
 --- a/drivers/gpio/gpio-pca953x.c
 +++ b/drivers/gpio/gpio-pca953x.c
-@@ -10,6 +10,7 @@
+@@ -910,6 +910,12 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
  
- #include <linux/atomic.h>
- #include <linux/bitmap.h>
-+#include <linux/bitrev.h>
- #include <linux/cleanup.h>
- #include <linux/device.h>
- #include <linux/errno.h>
-@@ -37,9 +38,14 @@
- #define PCA953X_INVERT		0x02
- #define PCA953X_DIRECTION	0x03
- 
-+#define TCA6418_INT_STAT	0x02
-+#define TCA6418_INT_STAT_GPI	BIT(1)
-+#define TCA6418_GPIO_INT_STAT	0x11
- #define TCA6418_INPUT		0x14
- #define TCA6418_OUTPUT		0x17
-+#define TCA6418_GPIO_INT_EN	0x1a
- #define TCA6418_DIRECTION	0x23
-+#define TCA6418_GPIO_INT_LVL	0x26
- 
- #define REG_ADDR_MASK		GENMASK(5, 0)
- #define REG_ADDR_EXT		BIT(6)
-@@ -384,22 +390,37 @@ static bool pcal6534_check_register(struct pca953x_chip *chip, unsigned int reg,
- 	return true;
- }
- 
--/* TCA6418 breaks the PCA953x register order rule */
-+/*
-+ * TCA6418 breaks the PCA953x register order rule
-+ * Access masks: BIT(0) readable, BIT(1) writeable, BIT(2) volatile
-+ */
- static bool tca6418_check_register(struct pca953x_chip *chip, unsigned int reg,
- 				   u32 access_type_mask)
- {
--	/*  Valid Input Registers - BIT(0) for readable access */
-+	if (reg == TCA6418_INT_STAT)
-+		return access_type_mask & (BIT(0) | BIT(1) | BIT(2));
+ 		/* Unmask enabled interrupts */
+ 		pca953x_write_regs(chip, PCAL953X_INT_MASK, irq_mask);
++	} else if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
++		/* 0 = falling edge, 1 = rising edge */
++		pca953x_write_regs(chip, TCA6418_GPIO_INT_LVL, chip->irq_trig_raise);
 +
-+	if (reg >= TCA6418_GPIO_INT_STAT &&
-+	    reg < (TCA6418_GPIO_INT_STAT + NBANK(chip)))
-+		return access_type_mask & (BIT(0) | BIT(2));
-+
- 	if (reg >= TCA6418_INPUT && reg < (TCA6418_INPUT + NBANK(chip)))
--		return (access_type_mask & BIT(0));
-+		return (access_type_mask & (BIT(0) | BIT(2)));
- 
--	/*  Valid Output Registers - BIT(1) for writeable access */
- 	if (reg >= TCA6418_OUTPUT && reg < (TCA6418_OUTPUT + NBANK(chip)))
- 		return (access_type_mask & (BIT(0) | BIT(1)));
- 
--	/*  Valid Direction Registers - BIT(2) for volatile access */
-+	if (reg >= TCA6418_GPIO_INT_EN &&
-+	    reg < (TCA6418_GPIO_INT_EN + NBANK(chip)))
-+		return access_type_mask & (BIT(0) | BIT(1));
-+
- 	if (reg >= TCA6418_DIRECTION && reg < (TCA6418_DIRECTION + NBANK(chip)))
- 		return (access_type_mask & (BIT(0) | BIT(1)));
- 
-+	if (reg >= TCA6418_GPIO_INT_LVL &&
-+	    reg < (TCA6418_GPIO_INT_LVL + NBANK(chip)))
-+		return access_type_mask & (BIT(0) | BIT(1));
-+
- 	return false;
- }
- 
-@@ -577,6 +598,9 @@ static int pca953x_write_regs(struct pca953x_chip *chip, int reg, unsigned long
- 	for (i = 0; i < NBANK(chip); i++)
- 		value[i] = bitmap_get_value8(val, i * BANK_SZ);
- 
-+	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE)
-+		value[0] = bitrev8(value[0]);
-+
- 	ret = regmap_bulk_write(chip->regmap, regaddr, value, NBANK(chip));
- 	if (ret < 0) {
- 		dev_err(&chip->client->dev, "failed writing register: %d\n", ret);
-@@ -598,6 +622,9 @@ static int pca953x_read_regs(struct pca953x_chip *chip, int reg, unsigned long *
- 		return ret;
++		/* Unmask enabled interrupts */
++		pca953x_write_regs(chip, TCA6418_GPIO_INT_EN, chip->irq_mask);
  	}
  
+ 	/* Switch direction to input if needed */
+@@ -917,6 +923,10 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
+ 	if (ret)
+ 		goto out;
+ 
++	/* (in/out logic is inverted on TCA6418) */
 +	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE)
-+		value[0] = bitrev8(value[0]);
++		bitmap_complement(reg_direction, reg_direction, gc->ngpio);
 +
- 	for (i = 0; i < NBANK(chip); i++)
- 		bitmap_set_value8(val, value[i], i * BANK_SZ);
+ 	bitmap_or(irq_mask, chip->irq_trig_fall, chip->irq_trig_raise, gc->ngpio);
+ 	bitmap_or(irq_mask, irq_mask, chip->irq_trig_level_high, gc->ngpio);
+ 	bitmap_or(irq_mask, irq_mask, chip->irq_trig_level_low, gc->ngpio);
+@@ -936,7 +946,15 @@ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
+ 	struct device *dev = &chip->client->dev;
+ 	irq_hw_number_t hwirq = irqd_to_hwirq(d);
  
-@@ -1251,7 +1278,9 @@ static int pca953x_probe(struct i2c_client *client)
+-	if (!(type & IRQ_TYPE_SENSE_MASK)) {
++	/* TCA6418 only supports either rising or falling edge at a time (per pin) */
++	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
++		if (type != IRQ_TYPE_EDGE_RISING &&
++		    type != IRQ_TYPE_EDGE_FALLING) {
++			dev_err(dev, "irq %d: unsupported type %d\n", d->irq,
++				type);
++			return -EINVAL;
++		}
++	} else if (!(type & IRQ_TYPE_SENSE_MASK)) {
+ 		dev_err(dev, "irq %d: unsupported type %d\n", d->irq, type);
+ 		return -EINVAL;
+ 	}
+@@ -1002,6 +1020,28 @@ static bool pca953x_irq_pending(struct pca953x_chip *chip, unsigned long *pendin
+ 			return false;
+ 	}
  
- 	pca953x_setup_gpio(chip, chip->driver_data & PCA_GPIO_MASK);
++	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
++		unsigned int stat;
++
++		ret = regmap_read(chip->regmap, TCA6418_INT_STAT, &stat);
++		if (ret || !(stat & TCA6418_INT_STAT_GPI))
++			return false;
++
++		ret = pca953x_read_regs(chip, TCA6418_GPIO_INT_STAT, pending);
++		if (ret)
++			return false;
++
++		/* Clear GPI_INT in INT_STAT */
++		ret = regmap_write(chip->regmap, TCA6418_INT_STAT,
++				   TCA6418_INT_STAT_GPI);
++
++		if (ret)
++			return false;
++
++		bitmap_and(pending, pending, chip->irq_mask, gc->ngpio);
++		return !bitmap_empty(pending, gc->ngpio);
++	}
++
+ 	ret = pca953x_read_regs(chip, chip->regs->input, cur_stat);
+ 	if (ret)
+ 		return false;
+@@ -1113,19 +1153,36 @@ static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
+ 	if (!(chip->driver_data & PCA_INT))
+ 		return 0;
  
--	if (NBANK(chip) > 2 || PCA_CHIP_TYPE(chip->driver_data) == PCA957X_TYPE) {
-+	if (PCA_CHIP_TYPE(chip->driver_data) != TCA6418_TYPE &&
-+	    (NBANK(chip) > 2 ||
-+	     PCA_CHIP_TYPE(chip->driver_data) == PCA957X_TYPE)) {
- 		dev_info(dev, "using auto increment\n");
- 		regmap_config = &pca953x_ai_i2c_regmap;
- 	} else {
+-	ret = pca953x_read_regs(chip, chip->regs->input, irq_stat);
+-	if (ret)
+-		return ret;
++	if (PCA_CHIP_TYPE(chip->driver_data) == TCA6418_TYPE) {
++		/* Ensure all interrupts are masked and stale flags cleared */
++		bitmap_zero(irq_stat, gc->ngpio);
++		ret = pca953x_write_regs(chip, TCA6418_GPIO_INT_EN, irq_stat);
++		if (ret)
++			return ret;
++		ret = pca953x_read_regs(chip, TCA6418_GPIO_INT_STAT, irq_stat);
++		if (ret)
++			return ret;
+ 
+-	/*
+-	 * There is no way to know which GPIO line generated the
+-	 * interrupt.  We have to rely on the previous read for
+-	 * this purpose.
+-	 */
+-	ret = pca953x_read_regs(chip, chip->regs->direction, reg_direction);
+-	if (ret)
+-		return ret;
+-	bitmap_and(chip->irq_stat, irq_stat, reg_direction, gc->ngpio);
++		/* Clear TCA6418_INT_STAT */
++		ret = regmap_write(chip->regmap, TCA6418_INT_STAT,
++				   TCA6418_INT_STAT_GPI);
++		if (ret)
++			return ret;
++	} else {
++		ret = pca953x_read_regs(chip, chip->regs->input, irq_stat);
++		if (ret)
++			return ret;
++
++		/*
++		 * There is no way to know which GPIO line generated the
++		 * interrupt.  We have to rely on the previous read for
++		 * this purpose.
++		 */
++		ret = pca953x_read_regs(chip, chip->regs->direction, reg_direction);
++		if (ret)
++			return ret;
++		bitmap_and(chip->irq_stat, irq_stat, reg_direction, gc->ngpio);
++	}
+ 	mutex_init(&chip->irq_lock);
+ 
+ 	girq = &chip->gpio_chip.irq;
 -- 
 2.52.0
 
