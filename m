@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801790;
-	b=e6lUOpXz86lmUQZmfYwVYGQhOWfoSLMW53m08+Juf5BGYUWWCQZtdC6/TDmkEcmV1vBB
-	 nCIBV1KLFyAnoPJcxoxJCQu9MMlV4ODTc+rVFtN1va3CDkmWIJd7iuA9Dj6al/7A1rEoi
-	 hTilyun67rnkvRmeEPFxZbRD8DL72o3Svsg1GMSmIjOoQfdO8sO00r8K4wxwUebGD+kGN
-	 kLOSCH3G8b5lLEN/yBiRlt5eqWT5mn8yviRDc81rWCkscyrHdUZG9FhfA3P62zDFP6w8/
-	 lRuCXTTYZJ0sWfmlAz5puSkkCacZjn56VL7MsC5nnBrSsJexh6WrhUJEtPsv2mJWJaQ==
+	t=1796801863;
+	b=BH3AmfqcbKfipi+iCw4vSUJBhys8ix0Y2aYPbtYsntbFCAD3zNoGttJMdL7v0PNKh80D
+	 YNyzoRd+m0eNulL40i3O7O5a5sp4hoBJVOPg1MpErA7fNqQX+WDNzeQJyNTJ45oMtNHJU
+	 7sWlNJEwv6oWBK3l7u2Reyp9cmnKkMwsxHx7DhJPoRrkJ4sp3X40VtZ9et+jCetZE/nvh
+	 gsC0YBWzJ+6+jWBGkrbgMBl2e1/m6xTshPLOM3Fb6DB+w0HK2FADq7PiaDx7s1jjp/AaK
+	 ooWqf4CTxyVYYN3tkSRbbHU9lZnkrLDeimqi0ihDwqM12v+Y0Ur2ATo8MO/qA2Mp9vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801790;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pdLuRWQDuei+C46S9BUmE41p2Qqo4/p2C/+/wDRoxMo=;
-	b=plRn87uST+ZAt2kTIfhLr1G1KCKfMZkzG/+6jIwEJiKjULo3GUiS0oJhQhWDlfA3Psnl
-	 25vhxX50cHckKmgw0TsAjP4c58mpEoqk7BY527J+4mOx1YKoEZED3g8UskxrLokuTPdCD
-	 0x/hjJNaPqQta2LnQy3UHEBIWEFWS4jEs0tdoACXaSTX0tDFSBeARxj6gH19EZQXSUfnZ
-	 vR+8FP1ZcpRRJU0qf+7UkbCVtDPpXAGOZeUefrbPo88T6CBDu53BV3I3y3c6arGEDmt6u
-	 ZvMvtaoAKhUbs0Kfa0gD7MUykQKqH1AHlVKEC0YW7methoCvb257tDup1zZ7Iz3rIIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801863;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
+	b=yNkbWyhLjbhzD5PZufT+PXAvjSEo7eRtlFwJEw6JQl3QITEO+jnni6gpZOYR93OOuDah
+	 TjL1IEOYQMlR/L5Lk1TAPlmFA91M/ujAIxyZrIzSUf8wG0keReBTcl1ptObc6HjTDXJKl
+	 LmOXXl8sRtymKyVSVWQkvEDp1COPyA6gXyDeOJpy/JJAxJRt4herFawqIVHcceJUo5b3x
+	 9GD9M5F4ugrDGeUHEni55cQIzL1iwoQGFyESFJEc8bdr+rcQ45kuh0A6rWQMBhgi9RxHr
+	 dHDxqawt1G8EPi0I4ixzt2ZfUqOTnSNAR3H4jlOznBnnJde0+T9YFnQ50os5UFUQ40w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ww/lZscl";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OmntTYWH;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FAC606A335;
-	Wed,  9 Dec 2026 07:36:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A00D4606A339;
+	Wed,  9 Dec 2026 07:37:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A00D4606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ww/lZscl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E1A1F0092B;
-	Wed,  9 Dec 2026 07:36:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801789;
-	bh=pdLuRWQDuei+C46S9BUmE41p2Qqo4/p2C/+/wDRoxMo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ww/lZscln6nqBK48ZUJXW5Ke+66TBn8wbDAMzIIoVZv9kFf2ZgMkKx4v3r5KeI5P+
-	 E/qTgOL4VF7fSQvRnlmDk8kfTVNv5H9fnbFgZC5HtlWBpIRZPAi61B6/QjDDGvG7y9
-	 Ar4IVaSzhwtgh7Ok/Dn2U8ESmHGwH8oiSG1bF+nfCOCO8swdBvoldjNVI4HuUL8yqD
-	 obsVJ8a7ln0OvSiybp86oLP33zwHCYDv8D/8JQkkqhcoz8/KYSMWLKZYqdBXjkBA9J
-	 HMhGbX3ttmllQLWIns4xfupimhT+mY9mPfjGYcg2emE60nE4ee1NjVbIdcNphM3/1v
-	 Wdn5kcEErUs8w==
-Date: Wed, 9 Dec 2026 08:36:26 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andy Gross <agross@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
-	devicetree@vger.kernel.org, Sireesh Kodali <sireeshkodali1@gmail.com>
-Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953 and MSM8996 IPA
-Message-ID: <20261209-delicate-discerning-grouse-12d11c@quoll>
-References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OmntTYWH
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796801858; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=C5O/WHrIYrVpHNgY8dZAnNMVLHhYy0ge8YrmXrwn4MM=;
+	b=OmntTYWHJA/nCm8pw6AT1uATCUQLMtHNwSCbbapLjxIgkR9QrELG9WZYmXAFFp42LzmWlxZtgZtmrxMUXFABDE7zhAq7ky9vhdeDlJJrPYiWPuJ2gzEPVnZqAnqeV+bhbMQOYpM1rLEdTBEFFZTrs0SKr5dEmToswiBQT6i21R4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R231e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=fengwei_yin@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGsT6Pn_1796801854;
+Received: from U-V2QX163P-2032.local(mailfrom:fengwei_yin@linux.alibaba.com fp:SMTPD_---0XGsT6Pn_1796801854 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 15:37:35 +0800
+Date: Wed, 9 Dec 2026 15:37:33 +0800
+From: YinFengwei <fengwei_yin@linux.alibaba.com>
+To: Zi Yan <ziy@nvidia.com>
+Cc: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Matthew Wilcox <willy@infradead.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	cgroups@vger.kernel.org, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mm: set bit 0 of _nr_pages so that it never reads as an
+ objcg
+Message-ID: <axkFPXFc1YYA_nbR@U-V2QX163P-2032.local>
+References: <20261208-kpagecgroup-alloc-v1-1-8e17e17687dc@samsung.com>
+ <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,21 +81,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <DNF1PAIBRXU5.3EZ9EUFDLVFMO@nvidia.com>
 
-On Mon, Dec 07, 2026 at 03:46:45PM +0300, Nickolay Goppen wrote:
-> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
-> ---
->  .../devicetree/bindings/net/qcom,ipa.yaml          | 41 +++++++++++++++++++---
->  1 file changed, 37 insertions(+), 4 deletions(-)
+On Mon, Dec 07, 2026 at 10:53:16PM -0500, Zi Yan wrote:
+> On Mon Dec 7, 2026 at 8:11 PM EST, Daejun Park via B4 Relay wrote:
+> > From: Daejun Park <daejun7.park@samsung.com>
+> >
+> > page_cgroup_ino() can see a free page as a folio and then load its
+> > memcg_data after prep_compound_page() made it a first tail page. There
+> > memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
+> > objcg pointer. Reading /proc/kpagecgroup as root then oopses.
+> > print_page_owner_memcg() can oops the same way.
+> >
+> > A PageTail() recheck after the load misses a folio that is freed
+> > again in between. Set bit 0 (MEMCG_DATA_OBJEXTS) in _nr_pages
+> > instead, so the reader gets no memcg. Make _nr_pages an unsigned long
+> > to keep the bit in bit 0 of memcg_data on 64-bit big endian.
+> > page_owner tests the same bit to print "Slab cache page", so also
+> > check PageSlab() there.
 > 
+> Alternatively, can we limit the changes at reader side? I am not sure we
+> want to make setting _nr_pages complicated because of reference-less and
+> lockless readers.
+> 
+> I asked LLMs to come up with a reader-only fix. Since the overlaid
+> _nr_pages is always a power of two and no larger than
+> MAX_FOLIO_NR_PAGES:
+> 
+> 1. 1 << order on 64-bit little endian and 32-bit,
+> 2. (1 << order) << 32 on 64-bit big endian (the other half is 0, since
+>    memcg_data is 0 when a page enters the allocator).
+> 
+> the reader rejects memcg_data if it matches either value above. A false
+> positive is only possible on 64-bit big endian, for an objcg sitting
+> exactly at such a power of two, and then the folio just reads as
+> uncharged.
+> 
+> The patch is below (the comments need a cleanup). A test on arm64
+> similar to Daejun's has shown that oops is eliminated after the patch is
+> applied. Two udelay(200)s are used in two separate runs, one in
+> page_cgroup_ino() between page_folio() and the memcg_data load, the
+> other in __split_folio_to_order() right after clear_compound_head() of
+> head + 1.
+> 
+> 
+> diff --git a/include/linux/memcontrol.h b/include/linux/memcontrol.h
+> index 80a24aad35de1..a85952c977824 100644
+> --- a/include/linux/memcontrol.h
+> +++ b/include/linux/memcontrol.h
+> @@ -15,6 +15,7 @@
+>  #include <linux/hardirq.h>
+>  #include <linux/jump_label.h>
+>  #include <linux/kernel.h>
+> +#include <linux/log2.h>
+>  #include <linux/page_counter.h>
+>  #include <linux/vmpressure.h>
+>  #include <linux/eventfd.h>
+> @@ -24,6 +25,7 @@
+>  #include <linux/page-flags.h>
+>  #include <linux/shrinker.h>
+>  #include <linux/irq_work_types.h>
+> +#include <asm/byteorder.h>
+>  
+>  struct mem_cgroup;
+>  struct obj_cgroup;
+> @@ -508,6 +510,50 @@ static inline struct mem_cgroup *folio_memcg_check(const struct folio *folio)
+>  	return obj_cgroup_memcg(objcg);
+>  }
+>  
+> +/* Where folio->_nr_pages sits in the memcg_data word it overlays */
+> +#if defined(CONFIG_64BIT) && defined(__BIG_ENDIAN)
+> +#define MEMCG_DATA_NR_PAGES_SHIFT	32
+> +#else
+> +#define MEMCG_DATA_NR_PAGES_SHIFT	0
+> +#endif
+> +
+> +/**
+> + * memcg_data_lockless_objcg - decode memcg_data loaded without a reference
+> + * @memcg_data: page->memcg_data, loaded with READ_ONCE()
+> + *
+> + * A PFN walker that holds no folio reference can take the first tail page
+> + * of a large folio for a folio, and that page's memcg_data overlays
+> + * folio->_nr_pages. Rechecking PageTail() or similar after the load does
+> + * not help: the page can become a tail and stop being one again before the
+> + * recheck, and a split makes it stop being a tail without any free.
+> + *
+> + * Decide from the loaded value instead. Read through memcg_data, _nr_pages
+> + * is a power of two no larger than MAX_FOLIO_NR_PAGES, shifted into the
+> + * upper half on 64-bit big endian. A real memcg_data is 0, has
+> + * MEMCG_DATA_OBJEXTS set, or holds an object cgroup pointer, which is a
+> + * kernel address and so lies above that range on 32-bit and 64-bit little
+> + * endian. Should a pointer ever fall into it, the folio is only reported
+> + * as uncharged. This needs nothing from the paths that allocate, free or
+> + * split folios.
+> + *
+> + * The caller must hold the RCU read lock until it is done with the result.
+> + *
+> + * Return: the object cgroup @memcg_data points to, or NULL.
+> + */
+> +static inline struct obj_cgroup *
+> +memcg_data_lockless_objcg(unsigned long memcg_data)
+> +{
+> +	if (memcg_data & MEMCG_DATA_OBJEXTS)
+> +		return NULL;
+> +
+> +	/* The overlaid folio->_nr_pages of a first tail page */
+> +	if (is_power_of_2(memcg_data) &&
+> +	    memcg_data <= MAX_FOLIO_NR_PAGES << MEMCG_DATA_NR_PAGES_SHIFT)
+> +		return NULL;
+I wonder whether we can use memcg_data < PAGE_OFFSET here without caring
+ENDIAN and 64/32 bit?
 
-Nothing here has any commit msg and nothing looks actually tested/built.
 
-Best regards,
-Krzysztof
+Regards
+Yin, Fengwei
 
