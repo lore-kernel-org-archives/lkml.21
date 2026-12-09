@@ -1,112 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808594;
-	b=qV1G7SKElaPdHJu1mHXgY3RDKJhFjttlfPKgwAqzfamQfwItXARZGXj09c/L4UXCj2Hq
-	 kKBFgoMYo+hKJRAMpILVpojiOuNLHhxo1LarviIwhdeEmTLO6wH3RYHoN7i1rm6KaquVj
-	 oTm1jJgdLo0T9c1N96h9TaFOzglUPL0IXbiRJWJBN9oqyWpvSpv8xtPt4BxN5PHID3sZZ
-	 kKbbtXnxHAbYVyzDAWPLMXDF1mN2HnCV6w/EhygL7LNvwT/AfX2G28SbwMnwRnHwaB/tf
-	 HVES/eAOQupFhQbn08KoPV4KXCPUHpP5mFiSOfjvlEbLqKkT0Zid61yJBPyKDte6eYA==
+	t=1796807433;
+	b=G9SAgNHLy++0B09T681x7PFqYQUVyOxxofk+EZQec+HBq+5izVl9Ny1c059qftM7UtHG
+	 rKGUA4V38wkLQ6gby5IZV9U3S+mEgt0v6//Zmj9kGrsnf55da/bHddoT1CqN9MO1DX5ek
+	 cFYBq8RsymPhD+q4nLvB8OftKgikcZXjweMtfdrWCcf8bXjEYm6ucLlk3CnqF8V9/whX+
+	 zlmky1HVl/Y2/eyVF7aqAOGriYGF71yMvGB4dDkHb3R+tBThHta5Yq577fxisL04vB5X2
+	 a0G5q9+AlJk6UnBiXQ+zMwd94UExmGmnY4AXgLmKTxlhk5kSOf4faZwLhgEBEFmKzWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808594;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=;
-	b=Q2JHyAB37wapQC3gVoJJwZnuTJYsqESHhpznTLdwK49NduJ2YYF3fMYJ6dKJZgCiVSt9
-	 XQAJrfaEKnGKQrL9aGdo2VPjcY9OicqMmuKDi5gOmKYETgcz3/I8HtZ7S+8U2l7aLYdDj
-	 A+MODcrpeyTmfPLD4KlN9+22Twacs3Z/GmbqoDcD10JuWY7dQ/26DsR/dor/7zEBGIOln
-	 ww2kOS+9rD8YQeeopLcZLqdpjGdqAt4ITmN5DvAFxv963PzEiZv5rU9WkY2qnXWEO1RCT
-	 ntvAitz63WTLf77JI4sXVAYiRWguHvycHZw/cVgcMyWUd/i/SDTeM/8+I9SFra13iPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807433;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Sx9anzbn2xmmAMc2jaXj1RByeDxtsp1+JpDBYGtINQs=;
+	b=PhA84zNQq+fhGBAkN46W7PMrFo/JLaGJbgWkvbtGf3E5zgKnqduL4da0C1WP2svohgt8
+	 IBjCofzpzT9+lfqNxchUrneN0KkXLcNt6ISWWdwLVyPMJPVXMlXAhEgxkL+YwpumIOxov
+	 tgb3YHLIN4nq27y1qLRINd9nzogteqNRehlWKizvulx2kwDeP8I0qGGnsRM2EUFeIL3Y/
+	 45tAFN57lG4rtmaSnwI25RDiFGlhYG2faU4GWsbjg3ImsK7acFmmKQk38UBg/y368tgAF
+	 Fk1h1aDF4vv6mjiXx427C/Hpf9dXFfMzknVNBmjFwJ8S08itDyZcQGjdbRwn8XV9hTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="V7XG/mmO";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jRM7JLCM;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZjuDiYt;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A9D606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A9D606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AEC0606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AEC0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=V7XG/mmO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jRM7JLCM
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97arW12697858
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:29:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=; b=V7XG/mmOnG3+RIw+
-	pMuaJV6tH575BEHNrerPu7GD27uwSzPJY41lIKOCC9XU2iFETHBKKTKGyO61ubpv
-	vcMfPKAe3qW03P7LizEYfKO7NjVrHwE4uli2K2rFOcGUXZ3IfukeuoewRRQp3wDB
-	OVoNeyiQnSAlqLPaZG0fwDD6WSEaNJfZnC6mQ9FkxpVlT78W6XgokAP/EASBsMaQ
-	PsMiBXna53yrVH1kVqYAqJ+O3Im81M5djhOhvGOo6VTL97MkPhqyQ7fDv//3QARS
-	Q0hkAD4kXF9zlW+ZY3q1I0t3ZVWq6q5DnlK/mojjf2umPT6xm+E0iaUKjTcWXQTp
-	TtXAkQ==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173rs3b-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:29:53 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f19a986336so5507335ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:29:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uZjuDiYt
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-170135e43c7so1075763c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:10:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796808592; x=1797413392; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=;
-        b=jRM7JLCMrqP7bg+wfwKZx3wAjqWIUrDCIHghjB+kSzWy+ekaxG3A/7xL6sqWteGFQ4
-         A6SeWsdBXh0EXItvvVOOa7NiGuNRVHF2Q71REV30FnbPT7cwdtnltPObms8WWp+iROYc
-         0Blmc7D9+j+AscDndPQUJNzl9WEXzGXoVUKw92riAVM8ROD5erRvPDxnYUkiLxJkM6HQ
-         kNcUp3SBCHknWL0mjYpl0Uq/0JJtNST+Fp/RY1N6XwP/ICHg3Pvz7Ad9fExy2Hfz5025
-         7zVXxd4DTyMRC2wLWbqQHswOez0LefBcIn7Ms8T1fjUKDOJe8uUnUafXnhXltMlbaDrM
-         WIIw==
+        d=gmail.com; s=20260707; t=1796807432; x=1797412232; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Sx9anzbn2xmmAMc2jaXj1RByeDxtsp1+JpDBYGtINQs=;
+        b=uZjuDiYtvM12s+8xGY7IJlUviq2UDuZ5FYvZ1Y0tyJ749N8EULpy18DZQv1EJaCIbK
+         qOwEvgdnZQJvHj+pgl18kAk3VmUs0Z7iiSceDxa71bQF4Pplh0E/Y3So29FyoM0wtQ9w
+         ORE8uGo3akEiwocfgvNkF4NoiGP4wwt7XolH37WzeHGkbltm3TpJ2QDj6SVrLnfPXvDc
+         J/zAugQByjpZhz3I/iVh5UQ1GAAN1CkTYdQj57wZ6IyJXGNp+7eVHrMAoso/kH49zaIG
+         /PpHNHdXsKwXI7PYDOrrC3s5J8ew17Co64HdP+vTqm9xZ/G8k2iKfC4F+PQXFzhwlBef
+         J3oA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808592; x=1797413392;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Txy7owAwNfjad/yh/j//YYI6GCr7KNH/9+PCb6lkaaw=;
-        b=IOqFxQwpd5T6jfv4MtzL1H0TdmS0Pn+BzRgG10G1MsO8dohaGYCpa3Jv+tl7C26fhv
-         Ya7z8llmk4ehsIKcJY59308Wj38pY5BfJRBcFotgZGEjILpUCTbUxi0EkHqD6FF97wPX
-         B22dy/uDIljiod6b1EwOJCuy0uMdR/CXuFLkhg4CnHPOr7j+d6nEDwTU5jI8BZDL/Rat
-         VKy3Z4hTId8tKCgt5FZcA+Re4gLYcm1NyZhreAZrvKY4Z+tpVoVmHrbKiVaRTypMOU/t
-         MtFHSXxpQIxGkeud1A8JuJTjEAzcQrnd4dIPvOJEpiVfrgPqLgP+KtRS5mtBLxD8cNEc
-         aoXQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSADnJhDIPQ7SbGczYmM2HRKfsivmOazL03bGmqczw+ojGPtvfv6PWuPc1f21MRFclS466ehJinSlBq5c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWu1+sz51hac6kQmTZnpj84D/gJw7N7XW+wq8zZc5IiYIktNR9
-	7d1LByAPppyTX8lQ0qLH+qDHSk04/8pWTdrmFX0io2csxnXcRKQ1NPkD45uqpSsVGqKjARno8jd
-	xyJ9FIeVWqT67zGRcYunyNv5wJ4eqxL4MgQ6mTXfUkVo+OljqoDW8pnILxQDucc43EFQ=
-X-Gm-Gg: AZFdTZc5PfoPQGKGLZWKpzjAJ77TXkST+N/YEIMeEsacOuMjSQGW/xfwd37kBucDfkH
-	WRijKG3/Fg9SlHfsuOY9Bjo/CdYBsB5muK2JEvf8MHIA+NO7t0u1Ktly4vHQNV2bISkdfwpKma1
-	P64kLOcZ2qFl9Q4Mxppk8NIJyzeSsIylt6ssf91peD1/iQ0U8Eq2n6kLbWJK8rWStP2qVcuoaYZ
-	iiD6mivLYCWc6E4zn0i4JEsyGcH26u91ip9bgsk/KInBWspCfiQxIa2pVOpAyhikq09+iw/w7xk
-	xuP9IKeX+LzMKu6DQaKWMOzi/doAJ3ZrT5Dc4YGK2geF9XcYDEmyNCpn7s+CSz+rNWWtHSQ0ZSP
-	exCCwfxT8cC7/BzJMg4fn0M7IjnSYP2W1jKOHL2FJ9f5kCTAhrKiiVapJNw4hc/ljOAbRaRTCPc
-	XAdhc=
-X-Received: by 2002:a17:902:d2cc:b0:2ef:d157:e128 with SMTP id d9443c01a7336-2f42c55daaamr24102945ad.52.1796808591976;
-        Wed, 09 Dec 2026 01:29:51 -0800 (PST)
-X-Received: by 2002:a17:902:d2cc:b0:2ef:d157:e128 with SMTP id d9443c01a7336-2f42c55daaamr24102645ad.52.1796808591464;
-        Wed, 09 Dec 2026 01:29:51 -0800 (PST)
-Received: from hu-gkohli-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f6d84sm12161715ad.58.2026.12.09.01.29.45
+        d=1e100.net; s=20260707; t=1796807432; x=1797412232;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sx9anzbn2xmmAMc2jaXj1RByeDxtsp1+JpDBYGtINQs=;
+        b=qH3ao16i9f9zDeYn/9DmG2ph1bxstOEYqWMAqr/Q5TxzkaU6AtrXiDJylN9noR2/9l
+         68i9zS58V9sb+SzgWSnCSZXG/uRJdQ9o85dKOs+trLe8gTlYp1DuGd9OzuLJHVu1+T98
+         FGaLVC6vy2pHXhHeHvUCqLcWfUKMlrsPm/j3w3z6lxkZvhuPHtVMvtN8Tno7Ea0WtQA4
+         U3jqIAHayq4MG7vkXIc3F6710dWaoi7wRsMq8Zo37OWvDxBtOI6zmG8jM4K9iMlzS3RL
+         rreeQZcs/mqTMxIQ3CLdaArsbFm54EEDAhIhI1naSsHvj2uhYJIBt5BOZMy3k28X/WCv
+         9MTQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4BGtbBZcibVd2N5NvFBP5Q5bneVVZUSQEpkOJDyIn1dTQNz0Tw6wMFaGKCbC90trl6PbP2ZdzXihJ6y8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rhEA71+r4RGuZGsFrJ/LGu5M4g+mNMAo+LnodSdCGuKR9fviL
+	ygFJ7MtduGHZTEA/DeXYfduLbFkLWgEJY9BBTp8+kiDoOhNLqhr1U21q
+X-Gm-Gg: AZFdTZe7I5CR4tdJBFClKBgQoZGAjhKq8vnwIT52TU4C2Dd2WnaI3Pge8nqoopMdELj
+	i6gLHEWrXy4oJEpDan2615yMLcr7qeRZQ8sDfm5NzvX+heCGqhd4w4Ud7KvcfwaYHy4e3r83K6v
+	se0G2GKfYXLNSDfXxOfrPLVBNBZNeQC57s6mS4FH5ZWo/nY0TgTPRAf3RtxTnAa05EyT5Pokofv
+	yebOVH+OonZKf+FXydaHuIqxIVA7b32YJjGwgRPVyHy/0bYx1I8cfDSXLcpLn141byaEpz+bBeM
+	zGJLofoGGAK0lXv+/7DFbjlF3hVwvxHAncwn9BY9lqF22aWQMPSdVe+CMwta8qMx3xsXqddIn8j
+	GwNP6y2To68GUq+6FExY2tt/OH0chfZKZV2z035IRH+yzj1ui/kFanjkVODhaLvMjZWlEMVw8G5
+	zMGp40HpbgQwqOIttOkCEyPyQDHCRUcVhILgKqAxeIh6iz/LQeN4tu0Ti1Vkw95S1faNkszdxmu
+	OzWzExu/SWy1Xw7qYGyHJ7lwef4s0olEO6G5ct6WzKVhe319kOVjtJcVmTW7RF/z0ElfwxpRiSG
+	pludAjEgOwlTY3lTloCXGIXeecX4vIcDIaEVQ/Tp/w==
+X-Received: by 2002:a05:701b:291c:b0:1b3:b8a2:825d with SMTP id a92af1059eb24-1b5fe7554cdmr1928870c88.3.1796807432455;
+        Wed, 09 Dec 2026 01:10:32 -0800 (PST)
+Received: from 10-86-26-218.ban-spse ([165.204.217.251])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe65774csm7232662c88.3.2026.12.09.01.10.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:29:51 -0800 (PST)
-From: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 14:57:34 +0530
-Subject: [PATCH v4 5/6] arm64: dts: qcom: kodiak: use thermal hw-bin trips
+        Wed, 09 Dec 2026 01:10:31 -0800 (PST)
+From: Gokul K <gokul02k@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	kvm@vger.kernel.org
+Cc: Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	Peter Gonda <pgonda@google.com>,
+	Jing Zhang <jingzhangos@google.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/3] KVM: selftests: Fix resource leaks in the SEV and stats tests
+Date: Wed,  9 Dec 2026 14:38:56 +0530
+Message-ID: <20261209090859.205245-1-gokul02k@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,266 +99,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-thermal_bin-v4-5-5edbbcddbca1@oss.qualcomm.com>
-References: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
-In-Reply-To: <20261209-thermal_bin-v4-0-5edbbcddbca1@oss.qualcomm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>, Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>
-Cc: linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org,
-        Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>,
-        Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796808553; l=6291;
- i=gaurav.kohli@oss.qualcomm.com; s=20260302; h=from:subject:message-id;
- bh=1dSnEtdRofzNFXIqGlli2ENr0P9RFwyz3tptqwEk5rQ=;
- b=pGHzkWgUrTkw2BT8uV1PrpOzljqqYDO+4/SxU650IyH9BIanve5qaN99MHJPn7XZi5UPiLbp7
- t+XHuSd+dGWACQyEN9IU8cfSu1t3yKLS+kq5Wtsxqzp1Xg/F8CbJwXv
-X-Developer-Key: i=gaurav.kohli@oss.qualcomm.com; a=ed25519;
- pk=IdNsqe8rWsF6dbpGHfwPEH9zM0nbOdRH72HxUT9qPak=
-X-Proofpoint-GUID: sNkreRUSbFRLXmUZo9PZqUcNlIb2OXnb
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b191f91 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=qTZB-rSUoNwGSBBruFQA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXyOdXaSPnsJ6e
- 3c+9pwTdsMVwp6tj+LEISWptc0e14RJJNB82GCAW8cBqmvZixoHI8zjW1bSrKsN8w0GcTswT8pY
- l9jSX2lVtcB7mODskX6HF/GWbshV66k=
-X-Proofpoint-ORIG-GUID: sNkreRUSbFRLXmUZo9PZqUcNlIb2OXnb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXycKUlGxCP0Dt
- bVWTde1eb7RNu6hfdy7knyaCT2LfCFG64mPR/3cEKizaXwx9v0tO1IFa6l66PNiyf4rAvdZigG2
- sK0RoU0pPzpFL1LwJ7Se0C9vg64RjQHmpzJAUg5B3hajBshwfDwF6/IjlIJIzP2iCl1pwzoNGzO
- GwDbviOikGvgdSDE6qSrT7b3fMEWNkVPavSObmnIxvDDUJJReK1IldoI4RxtbnBzU8ALohsOPN0
- Yo9fG02p24fUZn4aFw/CvtfKXvbQKjw7roUH8hXu9WRtaKZhhnbaB2GT3zhQwOmpAs7huGYtaBk
- 3g6V9OH6hPWOwnjJfSFOJtEe0zeouPAFqEYkzfce63zhMGfbXxqCT27/mqp2u+v4bm+WW2CSVOJ
- bIGh2D7lmRZBCDdfT2bM7AGlgtGPPmUwpfOKptP6gkwfzmMbJu17ZwtzJCsk3TfeDPqvRAmWC33
- HgD+8OQ/ePJVSJhMUCA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
- malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090034
+Content-Transfer-Encoding: 8bit
 
-From: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
+Resource leaks found while auditing the selftests.
 
-kodiak-based SoCs are binned at manufacturing time, with the bin
-computed from the jtag-id and feat-id qfprom fuses.  The tsens driver
-now reads these and feeds the resulting bin to the thermal core, which
-selects per-bin trip temperatures.
+Patches 1 and 2 are both /dev/sev descriptors. The first is the one that
+matters: every SEV VM opens /dev/sev into vm->arch.sev_fd and nothing
+ever closes it, because x86 never provided a kvm_arch_vm_release(). arm64
+is the only architecture that overrides that hook today. The second is
+sev_init2_tests.c opening the device once per KVM_SEV_INIT2 ioctl and
+keeping none of them.
 
-Add the jtag-id and feat-id nvmem cells to the tsens nodes and convert
-the passive mitigation trip points from a fixed 95C to per-bin values
-(95C for bin 0x1, 105C for bin 0x2) using the new
-temperature-bin-millicelsius/thermal-hw-bin properties.
+Patch 3 is unrelated to SEV: stats_test() in kvm_binary_stats_test.c
+returns early when the kernel reports no stats descriptors, without
+freeing the id string or closing the stats fd.
 
-Signed-off-by: Amit Kucheria <amit.kucheria@oss.qualcomm.com>
-Co-developed-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
-Signed-off-by: Gaurav Kohli <gaurav.kohli@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/kodiak.dtsi | 58 +++++++++++++++++++++++++++---------
- 1 file changed, 44 insertions(+), 14 deletions(-)
+Compile-tested and run on an AMD host without SEV, so patches 1 and 2
+are compile-tested only - the paths they touch need an SEV-capable
+machine. kvm_binary_stats_test passes 4/4 before and after patch 3. Nine
+x86 selftests were run with and without patch 1, which touches the
+library every x86 test links, and gave identical results:
+set_memory_region_test and x86/state_test fail both ways, as this host's
+kernel is older than the tree, and x86/kvm_clock_test skips.
 
-diff --git a/arch/arm64/boot/dts/qcom/kodiak.dtsi b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-index 7a2ca5698140..678906df2b84 100644
---- a/arch/arm64/boot/dts/qcom/kodiak.dtsi
-+++ b/arch/arm64/boot/dts/qcom/kodiak.dtsi
-@@ -1024,6 +1024,18 @@ qfprom: efuse@784000 {
- 			#address-cells = <1>;
- 			#size-cells = <1>;
- 
-+			jtag_id: jtag-id@180 {
-+				reg = <0x180 0x3>;
-+				/* bits = <offset width>: 20 bits at offset 0 */
-+				bits = <0 20>;
-+			};
-+
-+			feat_id: feat-id@182 {
-+				reg = <0x182 0x2>;
-+				/* bits = <offset width>: 8 bits at offset 4 */
-+				bits = <4 8>;
-+			};
-+
- 			gpu_speed_bin: gpu-speed-bin@1e9 {
- 				reg = <0x1e9 0x2>;
- 				bits = <5 8>;
-@@ -5810,6 +5822,8 @@ tsens0: thermal-sensor@c263000 {
- 			compatible = "qcom,sc7280-tsens","qcom,tsens-v2";
- 			reg = <0 0x0c263000 0 0x1ff>, /* TM */
- 				<0 0x0c222000 0 0x1ff>; /* SROT */
-+			nvmem-cells = <&jtag_id>, <&feat_id>;
-+			nvmem-cell-names = "jtag-id", "feat-id";
- 			#qcom,sensors = <15>;
- 			interrupts = <GIC_SPI 506 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 508 IRQ_TYPE_LEVEL_HIGH>;
-@@ -5821,6 +5835,8 @@ tsens1: thermal-sensor@c265000 {
- 			compatible = "qcom,sc7280-tsens","qcom,tsens-v2";
- 			reg = <0 0x0c265000 0 0x1ff>, /* TM */
- 				<0 0x0c223000 0 0x1ff>; /* SROT */
-+			nvmem-cells = <&jtag_id>, <&feat_id>;
-+			nvmem-cell-names = "jtag-id", "feat-id";
- 			#qcom,sensors = <12>;
- 			interrupts = <GIC_SPI 507 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 509 IRQ_TYPE_LEVEL_HIGH>;
-@@ -7169,7 +7185,8 @@ cpu0_alert0: trip-point0 {
- 				};
- 
- 				cpu0_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7212,7 +7229,8 @@ cpu1_alert0: trip-point0 {
- 				};
- 
- 				cpu1_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7255,7 +7273,8 @@ cpu2_alert0: trip-point0 {
- 				};
- 
- 				cpu2_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7298,7 +7317,8 @@ cpu3_alert0: trip-point0 {
- 				};
- 
- 				cpu3_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7341,7 +7361,8 @@ cpu4_alert0: trip-point0 {
- 				};
- 
- 				cpu4_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7384,7 +7405,8 @@ cpu5_alert0: trip-point0 {
- 				};
- 
- 				cpu5_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7427,7 +7449,8 @@ cpu6_alert0: trip-point0 {
- 				};
- 
- 				cpu6_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7470,7 +7493,8 @@ cpu7_alert0: trip-point0 {
- 				};
- 
- 				cpu7_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7513,7 +7537,8 @@ cpu8_alert0: trip-point0 {
- 				};
- 
- 				cpu8_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7556,7 +7581,8 @@ cpu9_alert0: trip-point0 {
- 				};
- 
- 				cpu9_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7599,7 +7625,8 @@ cpu10_alert0: trip-point0 {
- 				};
- 
- 				cpu10_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7642,7 +7669,8 @@ cpu11_alert0: trip-point0 {
- 				};
- 
- 				cpu11_alert1: trip-point1 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7757,7 +7785,8 @@ gpuss0-thermal {
- 
- 			trips {
- 				gpuss0_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
-@@ -7784,7 +7813,8 @@ gpuss1-thermal {
- 
- 			trips {
- 				gpuss1_alert0: trip-point0 {
--					temperature = <95000>;
-+					temperature-bin-millicelsius = <95000>, <105000>;
-+					thermal-hw-bin = <0x1>, <0x2>;
- 					hysteresis = <2000>;
- 					type = "passive";
- 				};
+Changes in v2:
+- 3/3: the early return also leaked the stats fd (sashiko-bot). Jump to
+  a label at the end of stats_test() instead of freeing id in place, add
+  a second Fixes: for the fd, and retitle the patch to match.
+- 1/3: changelog only. Dropped "mirroring arm64", which closes its fd
+  without resetting it; say where sev_fd gets its -1; and note that a
+  restarted SEV VM does not get /dev/sev back.
+- 2/3: unchanged.
+- Cover letter: dropped the claim that these are all on paths that run
+  normally. Patch 3's is a sanity check.
+- Rebased onto the current kvm-x86 next.
+
+v1: https://lore.kernel.org/all/20261201090632.2482795-1-gokul02k@gmail.com/
+
+Gokul K (3):
+  KVM: selftests: Close /dev/sev when an SEV VM is released
+  KVM: selftests: Close the SEV fd opened for each KVM_SEV_INIT2 ioctl
+  KVM: selftests: Clean up in stats_test() when no stats are defined
+
+ tools/testing/selftests/kvm/kvm_binary_stats_test.c | 3 ++-
+ tools/testing/selftests/kvm/lib/x86/processor.c     | 6 ++++++
+ tools/testing/selftests/kvm/x86/sev_init2_tests.c   | 5 ++++-
+ 3 files changed, 12 insertions(+), 2 deletions(-)
 
 -- 
-2.34.1
+2.54.0
+
 
