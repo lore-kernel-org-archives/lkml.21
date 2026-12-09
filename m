@@ -1,91 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796832063;
-	b=3kE8+5O/UCZsItEatfWeJZbGNPZuZSkvAAcEjNKT1L4gCOouLdHQc7nwdZFAP/2JZd3y
-	 05kE5e7RLTKv7BYp8qTZ25fVJjhWvpwj6XVEZxyC7F59Y6b0g4ermFmIg7sKcW1JjHY4z
-	 d1xefdjzwuV/1jrn393Up2qTrOOVClOdzpnkgJOIkWd5hI4ZAUJvTZS/IUHPIMu7wZoXU
-	 2PzFHGesNt7I9TNXv0h/C6P4ANXi2MRuvEymPNDZMOXgUFNFLO2KFQkPxjoF0C2bGIoNd
-	 gap3+uUSaAHGfEiPtp0PwVGa7KXxHbi4R7zkpZtaMks5N7cuXRKsJVlf88l2QzJXYUg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832063;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=SadzAuKsdQCVNHSpjJdNbH7xEA43OrwQmuDnLE9qcJ0=;
-	b=JBmxbxEZ83JS8g39Pu/9+nebP/BI0Jgc9s5kInv8rIYpvCU3PLFSTShV6RmZfN+jPH9I
-	 M424Th+IhOq1VCLwj42BvX3qbPhl4QAAcFTieLBk5qByvsngvAgN9geg8wlQN9qbzPvkK
-	 mEjwe5sCvfe3iX2MRxfSfeIQkqL2oGM7ko5PMIqN/HSxkjMQdeA8QGVUHTP/2PdUC+Ltb
-	 m5lHaUyhkriEgbosed5KF1oLzGiLZ4m5gexlZfr2fT0skZCuoxAPiNI/veU0a4zlcmq44
-	 +p3VLh9H3pRYCXcvHtLiq4W1yew99ZgiNh2QhWnd4f8RfzLWb6h4l7OW907l2B5Nrbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eFVp2F10;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796832076;
+	b=gI6sJK0j+VbKIWWDe6G1X3WsndGMe68RPvz6yngu+XU3RH1LMcicN2+eKAQpQWLtc9oK
+	 jJPwcIg1j+uzBkzYCcxaKY5FeDH4qmgQO4K89BDmDhKm/sFy1cKHAIMCJ32veLVTN/vMY
+	 lrQEf4po+4wbiJxQH3FYB2auHwwBLqHBI6vzHRxMZ7fCPZI8vdtE5cP6ThzDpvzdGa6MY
+	 S1bWgUb27iZ3/EP60Wq0Nyh4uCAM3Q14uo3bROidFMC1NYBn/Un4R5Ub4fbsVIGhKhEa8
+	 d0GfGtT31A6JCgnIQAA0JVwRrSooxztiMOeXteck2c/J1l3pVMK+hvprZh4Ymygw0qA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832076;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wQPA9lxuWplIoh8PSHDRdKuw9Jc7j1ROmRAkb0rJkpE=;
+	b=zjQ7LR0sI/jfsUKs0SlbyQOyL4tElobL2BkdBTOmSWqBGgBY+iyyz2IRFdNlZiWZSxCr
+	 K/Y3GNlzqRu8T7V2KQ70Ck/pGrskaG7A4hx0WX4v3zeyJAbj2usKeUC6kuue5eRBqouM5
+	 I1b4MxVLKhTDWw8e7I/MeJgNsUklSZbB7Bc5fMJ31hOsFkAt6dwN0IFGJoxCwaV5OcLf1
+	 KfG6Po1lA2muYH95vzkzSypBzxVxRvlB8DOd2SUQ9vdDsCpwpPGItkAll/oDB7jylei83
+	 lA09GX54TkpZRxPO2TIyI7AecNHabi7rwBQneOl9VAsZ0A+HH05veypoTG1ha44Vgcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gW1Atsxy;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QtGNImKz;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44F53606A33A;
-	Wed,  9 Dec 2026 16:01:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44F53606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CA5606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:01:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16CA5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eFVp2F10
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 864F720013F;
-	Wed, 09 Dec 2026 17:00:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796832056;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gW1Atsxy;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QtGNImKz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796832075;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=SadzAuKsdQCVNHSpjJdNbH7xEA43OrwQmuDnLE9qcJ0=;
-	b=eFVp2F10yJqbwJn0Wf2uyzGu3IV48nwHwhZ/2jY+vqyEwhr8BbihJIF4LN8t7rnfdLRjIe
-	L1T86bMWV7dN5Qq+kprjxZbIcKCSFx7taHJDLUBXLVRcyCifvIghZv3osNp3aiXpEfk6M8
-	8vfCGwHKbPZsFbvnkKTsBw37Sxel20ObM847D+rJUtrjNRLDBRFyxoeD2bV2OlmDkwJSKc
-	NdVVCYn0VqgePzQkuPuHWCKrt84k0KpYB1qOF8mfds9FW565Bns3kTjEhgcgk/eFae1WDW
-	MfYhY453ibGLYe2mlfOYyhq5k5UNst9YvAFJzw0CkZ1CN16rBHzHDu43NZxJMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796832056;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SadzAuKsdQCVNHSpjJdNbH7xEA43OrwQmuDnLE9qcJ0=;
-	b=IYRLLXpPGgytsabs9BGFdn4CdM++0eAPxoz2v86sdnwyEhqWSKtROOEVlvmYd9vVoqJDRY
-	Wfd2YMSpdwt9o2wPsSOMzqEwhkg5cP9yJY77eHVe4+Dq3bYua3bmGPk261fS/Sn23Ewrl8
-	V6rKEgvbxMthLx1KX32IRP4kY5YOVqxiO105dQxAC3kJ6CSL8cJhNS7VgN/gzIwWtbGcYQ
-	79vnYJ1YqxWihU/E0t6BGG+pUIs0IU7BwTbGx8+CQOOS5JONoyrvnauCQyByyJ/stSm3P6
-	SwV1YCKYOHRKPFPQCIRcj85N35kaJqfFOwrAySv6boN/LiHwho2LcN4O37GuVQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796832056; a=rsa-sha256;
-	cv=none;
-	b=OS499fEz1wTT5BjcEWFLueZ3l+RtIGu5m3A9xpV62oTVlisGu3F1cC7Ozt6mqTGvFlRtmU
-	2NyUzvGooxilbS98BFR9GTdeJznOe8SMAmZ8kHXlzwZAmhnsFHe0TeOuF6quE6y39apan8
-	QARtwKD5wbRoKj581ffN0EACXcqFQnX1bbaqomk93y9wq3PIeZxwHK3qjvBw3Wvsp8XCUn
-	uAofB7uRV+H2xdr926wmk1s3CiOwwSQv8Exk0imEiLHAXkHrrYK9yEB0NlZKFfXYZcosJr
-	KfFoKKGlNsVakzpSY/SpnhcjCFM2tit6HPnoeQR1iap5Snu/hVqq20rRgOPuww==
-Message-ID: <a86a83dcbec7bdd19e857f37fd8a2d63671874df.camel@pengutronix.de>
-Subject: Re: [PATCH v1 0/2] Add System-1 CRG for JHB100 SoC
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jerome Brunet <jbrunet@baylibre.com>, Changhuang Liang
-	 <changhuang.liang@starfivetech.com>
-Cc: Brian Masney <bmasney@redhat.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>,  Stephen Boyd <sboyd@kernel.org>,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 17:00:56 +0100
-In-Reply-To: <179683127420.3916230.14933553013049223961.b4-review@b4>
-References: <20261128083554.2993-1-changhuang.liang@starfivetech.com>
-	 <179683127420.3916230.14933553013049223961.b4-review@b4>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	bh=wQPA9lxuWplIoh8PSHDRdKuw9Jc7j1ROmRAkb0rJkpE=;
+	b=gW1AtsxyQvHaHK0GQ9zDCpzlYp6jQhxkMI6GLV2Nwn6WrxIGlNBvq/h9un3Qar88XzDB+t
+	dHdbXy/z6wryMVuWV5arLzjqSvOtzKOfG6tbN7BfFCuJxMscPOxCn9/UwlPfa5hu/knmRZ
+	Ilp51nhz1TZSTwfdZ6DhFu8UG12h7t8=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-358-WwlEPZvTN0Cpk4eAmtsUIQ-1; Wed, 9 Dec 2026 16:01:11 +0000
+X-MC-Unique: WwlEPZvTN0Cpk4eAmtsUIQ-1
+X-Mimecast-MFC-AGG-ID: WwlEPZvTN0Cpk4eAmtsUIQ_1796832070
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4a7c864000eso751234f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:01:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796832070; x=1797436870; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wQPA9lxuWplIoh8PSHDRdKuw9Jc7j1ROmRAkb0rJkpE=;
+        b=QtGNImKzuweVv3aXFl8Vxq8vye4gJJ5iYC+YdHYzG8wG0/n2BCB7rPBJhuw6/LPcjD
+         OYWrTe4+/VmTiJCK7Lo3CKl8yjn2qV26wzxkoPAPAYa05oHtR9zNtYLie7w+6+FIP+IN
+         Uap2NOJa4AZRDy2UaoYpDqz5D3DoDsPaeTgcgN7K75x/9Y4DZjJhF9sZ6PotRAZM9g7j
+         Ev9e6FXBkPD60CjjWEIW6P1EuDAiEuCJAee5bn6bxZr9oOx+ApEpmBJzHVKGJm0l+ncA
+         wQArxyoHgLlcGCG/aWuVLjHgX5xXQhtTA7pIRWci47y8g7lpU366wW2i2Rov10p4ArjO
+         GWOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832070; x=1797436870;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wQPA9lxuWplIoh8PSHDRdKuw9Jc7j1ROmRAkb0rJkpE=;
+        b=umcVHCh6lVqL1lqd1XuqXigQy6aKmGaPKkwrw9ULP6uO5Recdx/AB5O9HdkdT9Oxy0
+         yNIzDZjFLUdGRFEvWimKunkYz+ya8bJ1nlCSyGbLoEH8ysp7WNqGSwzZmeFnShN4OHEq
+         VDmc0VIAZQ7r+6XAenWRysJBjhO4Pk+Ub2gFoXcZobF9k2NB/EE6PymtVyLdr77O4ebc
+         a20rcEQ8a9CW5Qc3lR66Y2vag88REOtxrX/sjUJkDWBCl0xoKJIPgYlfAXkBvPSc9tn4
+         r5tbIRWYnRqBlJTZUgB6dSgQbi2+JNMbltIgJCmFbAGT4IFwgEFsNX7/xOje76PDM/lV
+         t4Ew==
+X-Forwarded-Encrypted: i=1; AL+hErEW/x/RwfKjI6rPc7dVl8QteqZntBlOuCrkBqEcWAxxOpfT12r9qtpCC6Vi7cRjZ/9S30mlKmCstepCI0Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QKMs0CbkBIw2xbAyrQfzl7v7jxbbU7HiE0zeSI1Rk6hZ1IB9k
+	43fE2BZTQejuq0qi34mUvJrL8kLpLgLIykDUjXqaKssYJNsCTfd07xx0uEANctcYL0oRwAH7fFW
+	suqMOR6JL8sJyRH5ZqJOWFPr3rE1K/cGFWb91/GOS3n3OaU5bBpgYs8/2cV5aX+OROQ==
+X-Gm-Gg: AZFdTZdpNmvwWpnqprytG6wfVRyjCcAhZtiHbC3QvVWX9FQjSgzZYMd1gm9wX/BBGPS
+	H8d+2Ud9Zbh0z4HPxjLylgmFXNYD/xYH2UHBN8v45kJtgqTI99QLWui7Y57dp9FI2oJ099f5ttA
+	KhvpZagZb9K/tqUu73AvG5hkBzrWE5DPK2H+zyYsSS3Ac2A38DBUO8jag8Rg+3vNFNncltUhqNX
+	fbxtaFZ7RQE+2aZq5kklH8NJbYTtlCOjlf+5SolOyOAMACDAJ0R1aPuvfYIVjGlUofmMftpI+0z
+	29SR7ZHQJAHV8f7xENBcnBjq9yE/lfCB/LR7ePMyzzXrVmTBeRaaPTQmdVQ7jp+mhDULhvSD4vB
+	TNUBYyuG7QkXIGaHfSUGkarG99cfnCP8zajrLLtxqg3W2t8nKVmR3hL1GNxd+bhgQdGaRTFjXhb
+	viz8krThOMbG+3uzzHp9uwgBNpwRsQ+vytz5Mm96evzeA1LkdjU1fIXbzxE9c4BXbfbuGya6ePD
+	5xFSJ8Iu1uvTYQH3EnQHeVuScXi9zl7dL5ZERZgu/rI806N8yLRglQ=
+X-Received: by 2002:a05:600c:5246:b0:4bb:ea05:6f19 with SMTP id 5b1f17b1804b1-4bc0ed1248fmr59256775e9.10.1796832069746;
+        Wed, 09 Dec 2026 08:01:09 -0800 (PST)
+X-Received: by 2002:a05:600c:5246:b0:4bb:ea05:6f19 with SMTP id 5b1f17b1804b1-4bc0ed1248fmr59256145e9.10.1796832069194;
+        Wed, 09 Dec 2026 08:01:09 -0800 (PST)
+Received: from [192.168.1.10] ([67.218.232.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f187870sm52004375e9.4.2026.12.09.08.01.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:01:08 -0800 (PST)
+Message-ID: <2eba6cf9-7f5d-4ca7-9ce6-f00fff9477b7@redhat.com>
+Date: Wed, 9 Dec 2026 17:01:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,68 +113,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning
+ logic
+To: Yixun Lan <dlan@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: Trevor Gamblin <tgamblin@baylibre.com>,
+ Hung-Chun Tseng <alan.tseng.cs@gmail.com>, linux-mmc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Vincent Legoll <legoll@online.fr>,
+ Long Wan <long.wan@linux.spacemit.com>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ Iker Pedrosa <ikerpedrosam@gmail.com>
+References: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+Content-Language: en-GB
+From: Iker Pedrosa <ipedrosa@redhat.com>
+In-Reply-To: <20261201-07-k3-sdhci-fix-v2-0-6645f4fe6eb1@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mi, 2026-12-09 at 16:47 +0100, Jerome Brunet wrote:
-> > The JHB100 SoC includes CRG (Clock and Reset Generator) for multiple
-> > subsystems:
-> >=20
-> > The JHB100 SoC is divided into multiple subsystems, and basically
-> > each subsystem includes a CRG(Clock and Reset Generator):
-> > =C2=A0- sys0crg/sys1crg/sys2crg/
-> > =C2=A0- per0crg/per1crg/per2crg/per3crg/
-> > =C2=A0- voutcrg
-> > =C2=A0- vcecrg
-> > =C2=A0- gpu0crg/gpu1crg
-> > =C2=A0- cpucrg
-> > =C2=A0- usbcrg
-> > =C2=A0- host0crg/host1crg
-> > =C2=A0- pcierpcrg
-> > =C2=A0- husb0crg/husb1crg
-> > =C2=A0- husbcmncrg
-> > =C2=A0- husbd0crg/husbd1crg
-> > =C2=A0- npucrg
-> >=20
-> > [1]: https://lore.kernel.org/all/20261008123338.11081-1-changhuang.lian=
-g@starfivetech.com/
-> >=20
-> > This is a split of the previously sent large series [1].
->=20
-> Ideally, keep the version numbering going next time. It is a lot easier t=
-o follow
->=20
-> > The original series had too many patches, and there was a lot of
-> > similar logic among the patches. To reduce the burden of repeating
-> > similar comments and reviews, the original series of patches was
-> > split up and a new series was established.
-> >=20
-> > This series is based on the clk-next branch.
-> >=20
-> > Changes since previous submission:
-> > - Change RESET_STARFIVE_JHB100 from select to imply.
-> > - Describe each clock parent with a struct jh71x0_parent_data. The cloc=
-k
-> > =C2=A0=C2=A0table is now made of struct jh71x0_crg_clk_data entries, fi=
-lled with
-> > =C2=A0=C2=A0JH71X0_EXT_PARENT() and JH71X0_INT_PARENT().
-> > - Drop the ext_clk/num_ext_clk members of struct jh71x0_crg_domain_info=
-.
-> > - Drop the CLK_IS_CRITICAL and CLK_IGNORE_UNUSED flags.
-> > - Index the reset map by reset ID and drop .discontiguous.
-> >=20
-> > Changhuang Liang (2):
-> > =C2=A0=C2=A0clk: starfive: Add JHB100 System-1 clock generator driver
-> > =C2=A0=C2=A0reset: starfive: jhb100: Add System-1 reset controller supp=
-ort
->=20
-> Nitpick: reset should come first since the clock driver instanciate it.
->=20
-> Does the reset part depends things we merged through clk in this cycle ?
-> - If no, I can apply the reset change now, and leave the reset to Philipp
-> - If yes, then the reset will have to go through clk too and
-> =C2=A0=C2=A0I'll wait for Philipp's Ack on this change.
+On 12/1/26 11:54, Yixun Lan wrote:
+> This series includes some bug fixes and improvement to
+> SpacemiT SDHCI driver, which relate to pinctrl, PHY,
+> clock, tuning logic. Most of them are quite independent,
+> but put them together here for people to easy review.
 
-It's yes, this depends on d856a10191b8 ("reset: starfive: Add StarFive
-JHB100 System-0 reset driver").
+Reviewed-by: Iker Pedrosa <ipedrosa@redhat.com>
 
-regards
-Philipp
+-- 
+Best regards,
+Iker Pedrosa
