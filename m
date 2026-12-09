@@ -1,66 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796780263;
-	b=Fbns9pVDQSayKCUPab1YUkAgUyUCaT3vFZHYEjuDK1kog5dacfIvQ/qAQfLEd8LvLxQO
-	 Cb7G4h7PPsl/F8YNmRjiuUZHeTYQibrt/b4GIfas4uOsoKirBrzkdlqDHaOyLqKLEZpEy
-	 nA2OON9iMXm3Oe9mt0cu69sHl92mrhOdoUWfGhG3Ajyw5cWTDS6Ap95NQQUjP4XOvBJdG
-	 1hoee3tB3yg55tadzK47vmqbaMAqJGPTYCQomXTr1O/UkjW9n30QGYuTePp+w/D51gu3E
-	 3YVtA4X6poNCy/A4Vzxnz6284Qagvh/75ix3aZM7h8QqD5FGBX36ObCXIo+siMB+R1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780263;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Message-ID:In-Reply-To:
-	 References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
-	bh=4E48lA6qkhEHmlLx1y/SaRW73l/E2g5XIhohmTIqPfo=;
-	b=R5+eAgKiEVVCGBDj7l0dXDdB3EsV75m7ihdpa/EYA+Ew8VZ5xkF/P5kiDCy7XDEB+7tH
-	 o1mbYxT9J9/+WI4NUU2pmLgLGt4IQOgEE/A9CklycsmKAKzcp9dwh+3UEUdgD/k7ConCH
-	 lc8vF0D1Kqo+9IVi5xnt9+j4yqdgIvcbeWJsKsB/I4vA7zzbbd5xDY+ayTErQDrBiybxR
-	 1AsiiKGMU1165Qvk6/30mtJiVWkqHdOYq2AvLl36O2KJOQs5gt9mCh+YFSfBGv3WNJOcn
-	 OBRwGcmpdNEqhnxFY6rg04O1DnYoWr1AsdQdGPqbSTWXxK8J/NkKEt9qJf57lN2q4VA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sakurapi.org;
-	spf=pass smtp.mailfrom=sakurapi.org;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.52
-Received: from sender6-of-o52.zoho.com (sender6-of-o52.zoho.com [165.173.180.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796780438;
+	b=P5RzL63yXbysZ6/bQvV1SxRTCp2REMkNgR78In11K5n3R3Z9o3qwyQwuWmuyvtPz+2OB
+	 aLMRyJuCKSa/AZmrL7UElwUsbvWFnz9QVtFNsECzdapRpECo7YHQgDmyE/FK18vAtxBSJ
+	 /q27TlSe6chOqsnRvxmYMifovZFZnQaq7iMRD1qPNzUBG9xTInBrK2XxzZpDSbUbiVGX8
+	 OiIZ23lpLlxhBd5jb9Jj6S1xA5cPBuhYPYqiCknrSoPHqiq2OH5/sTvFqKTwh5b56b+TX
+	 4NXS+liddzmPR+YlKZ/yLyQk8ibyzrrAY/7P6rfISy7vPekJsJkl4rDbEMYkURwf8SA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Received:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=snY51c6tNwRV1NkCM43cGA3OHehWXPyxDoRWH/sikzg=;
+	b=yUVzgIK8Oh6suRkRpBJLKVqyS4ZKFnS6PSBHkj26YienfWhFsHwYjy4Fvz+Oa/lGB7jZ
+	 3gOL8GaDqNw8tUX1kmwaOpcsQT0hrU6W7pwAyjPUiyGJpGFOzYCavoYNFECmytpp74JuN
+	 +coPpt5u/Y1V6zERVkBSrUv9f5F1/goE2fXV81pz6UIQ7dhK8Z9YZGVb3zYqo8Lgd+at4
+	 LtTtumCNojGT8t6vDKDcM4KVAHT3n6xWK1G/X5ibi/27Q8+Nl20bkDsvzWfGWU9NYeg4p
+	 fhGRr74QakzOb6xhV+ERn0r8vzC3A6ZZCzpIiLMFiQ+0/+MRMZmkv9WRSeHQWm5oSrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ypd3kC3V;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CB5606A31D;
-	Wed,  9 Dec 2026 01:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26CB5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sakurapi.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakurapi.org
-ARC-Seal: i=1; a=rsa-sha256; t=1796780229; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Okq6SuK3XoJxvuqzfIqk2G7bnHsGgTxfx/9wcVgIH9CstYZAABjIYL2XO0LA0xAD5tamCTJ1jwgk8jwtdNGPFGf3oFjQ92cayRMhoBH31Tum5Vs+KMblVF4CDs9JKFR+ELlRT3TalPFECHIllYpI7FOkYlofViSLU37NAhiVYOk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796780229; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=4E48lA6qkhEHmlLx1y/SaRW73l/E2g5XIhohmTIqPfo=; 
-	b=P9r4sSa0XZMBLv9bnO5sNysdxFGCHuHv4VSEExtxNQ47GG3wxmecR+FVCgZSn+8JV3eK3uRvhp1dQX9jAEUHoLCPs3shAf/noG2IwwMVdWkWKtyGekSo11F+mosimV4urTL4aXzVIddpKxLzKpUX3JjjbzRTbH0qfhTlnwqh16U=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	spf=pass  smtp.mailfrom=thesnowfield@sakurapi.org;
-	dmarc=pass header.from=<thesnowfield@sakurapi.org>
-Received: from mail.zoho.com by mx.zohomail.com
-	with SMTP id 1796780227150978.8600681866956; Tue, 8 Dec 2026 17:37:07 -0800 (PST)
-Date: Wed, 09 Dec 2026 09:37:07 +0800
-From: Chiyuki Akatsuki <thesnowfield@sakurapi.org>
-To: =?UTF-8?Q?=22Heiko_St=C3=BCbner=22?= <heiko@sntech.de>
-Cc: "Chaoyi Chen" <chaoyi.chen@rock-chips.com>,
-	"Sandy Huang" <hjc@rock-chips.com>, "Andy Yan" <andyshrk@163.com>,
-	"Rob Herring" <robh@kernel.org>,
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>,
-	"Conor Dooley" <conor+dt@kernel.org>,
-	"Damon Ding" <damon.ding@rock-chips.com>,
-	"Yuanpai Zhang" <ssp97@sakurapi.org>,
-	"dri-devel" <dri-devel@lists.freedesktop.org>,
-	"devicetree" <devicetree@vger.kernel.org>,
-	"linux-rockchip" <linux-rockchip@lists.infradead.org>,
-	"linux-arm-kernel" <linux-arm-kernel@lists.infradead.org>,
-	"linux-kernel" <linux-kernel@vger.kernel.org>
-Message-ID: <1a258727a2c.85e1b2da91020.1038216364344112680@sakurapi.org>
-In-Reply-To: <qGCyiQvTRxClTdfiq3kYmA@sntech.de>
-References: <20261206-b4-rk3308-vop-v1-0-f686c327e0e7@sakurapi.org> <1a2507ef625.222204e0226351.605676303231942560@sakurapi.org> <44c477b2-e311-4522-ad44-370e8b1b0dbf@rock-chips.com> <qGCyiQvTRxClTdfiq3kYmA@sntech.de>
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE634606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 01:40:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE634606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ypd3kC3V
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso277892a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 17:40:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796780437; x=1797385237; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=snY51c6tNwRV1NkCM43cGA3OHehWXPyxDoRWH/sikzg=;
+        b=ypd3kC3V6tqLVS7Kgiej2g6HKIPmofpOWe1BV4afZe1GH8a8BSF2KGBY9A8pzNi+hu
+         9ujeRysRZb/idQGP4V/n9VmULAwbMYvCfy4zSG/WMLVmdwbtNTQn53liNP6lmh7V1LQp
+         f4V7gXp7qjuzn7V8oD9IKMgO9/Ct2ucvqLYWZSfwhrGHqWHkMnu4lrhl5go9hLLcNE4r
+         8XmFu4VTOMlYb0A7/HNZ0XkyeC7rDkzRKBgWJ2tH9lhnmTlmwlNQos0g/Wc0Cel9zz1k
+         OmarU011TlfHqkvr9x0rtpwwStcQbVUnUBB6OLaC3sdA6Mw/0mCvdsTcQJvtQDRstJw3
+         Zp5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796780437; x=1797385237;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=snY51c6tNwRV1NkCM43cGA3OHehWXPyxDoRWH/sikzg=;
+        b=KXP//+C9XSo65kQxdUVXdEPKSPX+C5NqZ49poLQ8MqV/DJU8PaE6V1xlisNS70tANR
+         1CKd4YkedI5VQJBy8+6lHKil0gi3s2e1MHl+el7b2GiGACSn/qozYmV4ZAXAPkgGZ63L
+         LRNgCAkLhaKgO+l6/UQLQeFa0cbjdor8v502G6AV+3+4FKSgWMbvtUWkACDu0Rl8dE5D
+         gMt6G2t+NTH/anAhn1M98Ayy65mIiYFSqk6DUpAuUbB0epKyk0NByYRdVStFEJ+0hK8p
+         qKKsPiScG2hruQN4DQrPSUl6B34xn9F6vBd8JJPPjUDRQ03ri2l8JPdiqEnTcAAw3SZl
+         CXEw==
+X-Forwarded-Encrypted: i=1; AL+hErE14SvYp97keq2ODj5GaQmMJBO/wQAzBoDhgetQgNxdnB5BR/KHXuzBSRUgPlc8uYtIkHW/s695MtkAH1E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhD0FU4Xy3V94Dw5McQ0DV015BTidsgdj0MNxgPbE3B+vXlNwI
+	xdoVzWdXnmRk9mpFyUSRkM4QVPBVisYpjK5oUqCTh/nWt5+UsFvuQfA798wPKA==
+X-Gm-Gg: AZFdTZf0uT98ZoMtIlrV/iT7wD3xRxonSAZUuRJusZPl/7DPDO1cHeZ7kTk6z1D15Df
+	mdPl2EGfZPVwZ/mCBMWmxyb9mOkWppZF8Yg1tgRhRawkRD+nvwYJtYTRyWUNo7Pq2QJxgBkFZ4P
+	cD0AabRbFpYUGU14QXFO3EvdNirJ9hxgsAZKkOTt53MiwJml+MRzfnaIdLHOz9OAy7X5zGh8MBE
+	WNO+h8WX36+dkrPg4ZekQCMdfVMEfmJbGSr0yCaLvoc8tPtqd7uAGV100YAiANh8oSQro/WskyN
+	OzZhS1lUuV3BQMxAe0oeP8yy8JtzVqSG2KSqs/SK7PkP0Ppo5nUQ68SRbAW9wUmBhqQoUa2fZTJ
+	U27QAzNpqwJ+Am3SWrRmwm40T/y7SL1403JBuNAL5hOfjvnX4MCCweWmc69nii+7ZBDi9R3Xji2
+	afDXp3APu8yhqaUeBkdeFz13nyIrSMR2ZnVnXB1Xae94HMZZBKjiKcGkiti5H/m8goIBft6caEA
+	7v0YIhGm+TDUQOd+TOzP2dHLH+QM12VQVLrP5z0notUdDhfNEQwDYVr4maGBZ0pEWmr2dZbAFbp
+	+Xh6FJNDnELW6VCtkJje3pcc+QIvHxFgrWplUgHcGnU8UL3V/Q==
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr1490484a91.25.1796780436850;
+        Tue, 08 Dec 2026 17:40:36 -0800 (PST)
+Received: from twhmp6px (mxsmtp211.mxic.com.tw. [211.75.127.162])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fd2ddsm653117b3a.8.2026.12.08.17.40.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 17:40:36 -0800 (PST)
+From: Cheng Ming Lin <linchengming884@gmail.com>
+X-Google-Original-From: Cheng Ming Lin <chengminglin@mxic.com.tw>
+Received: from hqs-appsw-a2o.mp600.macronix.com (unknown [172.17.236.67])
+	by twhmp6px (Postfix) with ESMTPS id CA7D9413607B;
+	Wed,  9 Dec 2026 09:40:33 +0800 (CST)
+To: Michael Walle <mwalle@kernel.org>
+Cc: =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH v2 1/2] mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page programs from 4BAIT
+Date: Wed,  9 Dec 2026 09:40:28 +0800
+Message-Id: <20261209014028.233661-1-chengminglin@mxic.com.tw>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20260914-mtd-spi-nor-new-issi-chip-v2-1-3cd4d7e434b2@analog.com>
+References: <20260914-mtd-spi-nor-new-issi-chip-v2-0-3cd4d7e434b2@analog.com> <20260914-mtd-spi-nor-new-issi-chip-v2-1-3cd4d7e434b2@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,66 +111,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Importance: Medium
-User-Agent: Zoho Mail
-X-Mailer: Zoho Mail
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thanks for researching. I've submitted patch v2, update the resolution to 1=
-080p. :)
+Hi Michael,
 
+On v7.4-rc6, writes to a MX25U51245G are lost without any error, and
+I tracked it down to this patch, now commit 68d7115d77a8.
 
-From: Heiko St=C3=BCbner <heiko@sntech.de>
-To: "Chiyuki Akatsuki"<thesnowfield@sakurapi.org>, "Chaoyi Chen"<chaoyi.che=
-n@rock-chips.com>
-Cc: "Sandy Huang"<hjc@rock-chips.com>, "Andy Yan"<andyshrk@163.com>, "Rob H=
-erring"<robh@kernel.org>, "Krzysztof Kozlowski"<krzk+dt@kernel.org>, "Conor=
- Dooley"<conor+dt@kernel.org>, "Damon Ding"<damon.ding@rock-chips.com>, "Yu=
-anpai Zhang"<ssp97@sakurapi.org>, "dri-devel"<dri-devel@lists.freedesktop.o=
-rg>, "devicetree"<devicetree@vger.kernel.org>, "linux-rockchip"<linux-rockc=
-hip@lists.infradead.org>, "linux-arm-kernel"<linux-arm-kernel@lists.infrade=
-ad.org>, "linux-kernel"<linux-kernel@vger.kernel.org>
-Date: Tue, 08 Dec 2026 20:52:44 +0800
-Subject: Re: [PATCH 2/3] drm/rockchip: vop: Add support for RK3308
+Setup: Zynq-7000 board, the flash on an octal-capable spi-mem
+controller with spi-tx-bus-width = <8> and spi-rx-bus-width = <8>.
 
- > Am Dienstag, 8. Dezember 2026, 03:40:18 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Chaoyi Chen:=20
- > > Hi,=20
- > >=20
- > > On 12/7/2026 8:33 PM, Chiyuki Akatsuki wrote:=20
- > > > Hi Chaoyi,=20
- > > >=20
- > > > Thanks for the review.=20
- > > >=20
- > > > 1280x800 is came from the VOP chapter in the RK3308 TRM-Part2 (Revis=
-ion 1.1, Aug. 2018),=20
- > > > although other sections of the datasheet/TRM mention 1080p.=20
- > > >=20
- > > > Since there seems to be an inconsistency in the documentation,=20
- > > > could you confirm whether the RK3308 VOP hardware actually supports =
-up to 1920x1080?=20
- > > >=20
- > > > If 1920x1080 is the actual the limit, I will update to 1920x1080 in =
-v2.=20
- > > >=20
- > >=20
- > > It seems there are two chip variants: RK3308/RK3308B=20
- > >=20
- > > The two seem to differ in terms of maximum resolution, but=20
- > > unfortunately I can no longer find the records.=20
- > =20
- > Looking through a lot of the RK3308-variant-datasheets the internet=20
- > all of the rk3308-variants - including the RK3308b (and b-s, h1, h1-s,=
-=20
- > h2, j, k) list a resolution of 1080p for the VOP.=20
- > =20
- > So it does seem 1080p is the correct value here ;-)=20
- > =20
- > =20
- > Heiko=20
- > =20
- > =20
- >=20
+The MX25U51245G (c2 25 3a) is a quad flash. Its SFDP is rev 1.6
+(JESD216B, BFPT of 16 DWORDs) and its 4BAIT DWORD1 reads 0xffff8f7f.
+Bits 31:20 are all set because they are reserved in JESD216B, so
+bits 23 and 24 now look like 1-1-8 and 1-8-8 page program support.
 
+debugfs shows:
 
+  protocols
+   read       1S-4S-4S
+   write      1S-8S-8S
+   register   1S-1S-1S
+  opcodes
+   read       0xec
+   program    0x8e
+
+The flash ignores 0x8e. A full chip test (erase, write 64 MiB of
+random data, read back) gives:
+
+  erase:  OK, reads back as all 0xff
+  write:  mtd_debug returns 0, no kernel message
+  verify: the whole chip still reads back as 0xff
+
+Reads are not affected. The BFPT parser stops before DWORD17 on a
+JESD216B flash, so 1-1-8 and 1-8-8 reads never enter
+params->hwcaps.mask, and the 4BAIT read bits are ANDed with that mask.
+The page program bits are taken from 4BAIT alone, with no revision
+check.
+
+Since these bits do not exist in JESD216B, I think they should only
+be trusted on a newer SFDP revision. As a fix I tried ignoring 4BAIT
+DWORD1 bits 24:20 when the BFPT is JESD216B or older, the same check
+the BFPT parser already uses for the octal reads in DWORD17. With it
+the write protocol goes back to 1S-4S-4S (0x3e) and the full chip
+write/verify passes.
+
+Does gating on the BFPT revision look right to you, or would you
+prefer another way? I can send a patch once we agree on the approach.
+
+#regzbot introduced: 68d7115d77a8
+
+Thanks,
+Cheng Ming Lin
