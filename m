@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833780;
-	b=HtIJ4lKSAMdN4Jkc1AzPh2+TsGO9Ea+NXlN2WiQVCHRkfDRApjv+uxl+uxSmXZXUZDiO
-	 rVsNDBTDlUDaw3dNjFpEOzA6PEw0UcAt2q/2SFBuF1uoGk1AUJ1zGXelV864OZcmar1s/
-	 BLSNGvGOJ7CzZBbwr7PuiGutqLI6z7PFzaKNOFmw+pDrlfze3b/Cb0bkvR4T3G2NYF8CF
-	 NXRprdcZRH/fTi/AbO6on2xDI4MDbU6PCT7rUWmkMlnnWdhgabwQOYUEjx1StnkANykBS
-	 ihF9XcaSdTmRzZbtSlShU6vr4+1SnXpmqKN6a6nvMQGY33roycqP5JdOmb5KqczkFUg==
+	t=1796833784;
+	b=ZT3yBg0x8kXjgcLP+inCjf8+MgcRlSSXy+YWxpOAUTQERXnlvp0hjSsIQG2uqy7v+ACX
+	 pliBaf3o+nJD5qZcuJntg7FCC4Xx6wg/TF6ICSqv3zZu9xskOMueWBS5KY/KUOoQATGFm
+	 ioFbn1DBSq8wYI6SuC9OLJ/w0EvNwCULDVYAuoy+qeGZunytXcBxA4rliy0Bfkm8UML6R
+	 ffwi2RERndrzKGDPGHgWnGQ2nH2qPH0JRLSu+XGMB8i5M6S2boZZTVfiM3i4nDMbMvUlb
+	 NuoIlI7cBFpC/A8o5Hdq+R5V+445PDKVilUiBq4bBUicKXsuctIjBF2cSh2zCTL5KNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833780;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=BprO1jGaA4AOEvPKo2KtZ+oneqbc+EHUJxLIMOR7T2A=;
-	b=S9wi3qWPDQN3Ip3cYgCq9O9VoDRAHDfiONVR7dhfm6k0KBhTParak3gAdvYMJY6fw8QA
-	 jLKxhj2b6aVsl5ejpCRMsH7qR2Z2/SZ0WuxKRVzPFZSFq6MxtFzRkB+8BjWU3STQ2gmZu
-	 oGJs0oCb/pM7+8KgTxo51lgnNyAzwIezoEAJ5FV/C9V8aBy1hNBUPUvAI4U/H8LVpqfdS
-	 oKOFlGIXCXggYV+5id2t5aVzldQcwqHJhDylonb1KnUTk3THJJCCk9PVmithMGY9pzgJA
-	 AISKjo7nAMNpDv5kH2RjtZ0wlf4DX2W1A28GAj+ew/sTS69uOi2C5UWBx2shH7bGqGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833784;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9wGohv5DzXoNztaKXbo1JGV1bGutJ5zKOOFtchUw/BA=;
+	b=AyJbIIXWujaSj/FGBWYVcM4/3S0IVAw+O+KDzboXcn3qpI15hY/zIRmG2W9JYMXodJX+
+	 PkcTTkf/IQsSFazIIt740sgDuSPYRWVY9UB3cZ4ieIONg59zpiPyxl/hB+5Dg1i208uJ0
+	 uU0WCN4hBRQtY+9BYSLmznRpQh68wx0Ti3NymnZG3ONNcy1zvxn2BsKNoHhzusIBC5YI3
+	 2gGFPxTK8H2nbblLl9YJNexS/KwJVtREmlTIQO8I3m2inmHgHodCe91p7aiHXul2xa0wy
+	 bWtHkb3dq1JzV8dI+oYDv81DdOioNDJ0ZW+cNLVf5aFSHeL9T3MpgUt7fyd4v2j88ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIzAnsI0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11550606A32D;
-	Wed,  9 Dec 2026 16:29:39 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZzdK++SO;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 107FB606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 107FB606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIzAnsI0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23A861F0092B;
-	Wed,  9 Dec 2026 16:29:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833779;
-	bh=BprO1jGaA4AOEvPKo2KtZ+oneqbc+EHUJxLIMOR7T2A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GIzAnsI0U8eTJ2JxHoKi/jBNiUfa1mmqHH2n6co3qLkgoLS1A3qjOJb6q5O8RJHuz
-	 oweU4T/PB/D/t7KL62CAkOvL7ffcIEhSPQFeIc/B7ur0wUOPsbtgvuutvlZi2ChrSH
-	 X/jc7bC5WuU6G5Z0sDaFG4ia2ICpsAGOD5LTeZMxoqYwvMnJl+cFRsxuZ3WNdnsSCg
-	 TDJA68QE6qtN0rzKp7sOKxpRcWYbaZsjInNIoN8q2dH0HrexCqL3M0QAiXzXgNzbvk
-	 1OiqVPZ2jgMp6ocVY3DmSxo36XiFroGQ3+0LbKS9F9s45QOVE5PnRZ0VVg7nthUozJ
-	 1TrmDLHSHsZjA==
-Date: Wed, 9 Dec 2026 16:29:34 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Aniket Limaye <a-limaye@ti.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	lianfeng.ouyang@starfivetech.com, s-jain1@ti.com,
-	andriy.shevchenko@linux.intel.com
-Subject: Re: [PATCH v5 2/2] i2c: Add Synopsys Advanced I2C (DWC_i2c) driver
-Message-ID: <a91ac72f-7898-436f-8e0b-31dc1cc87d11@sirena.org.uk>
-References: <20261111-tda54-upstream-i2c-v5-0-280a4a779b24@ti.com>
- <20261111-tda54-upstream-i2c-v5-2-280a4a779b24@ti.com>
- <9c6d2830-f502-4b88-84fe-59f2dfb4e71e@sirena.org.uk>
- <af910e71-4f7b-4f27-b659-4c5875d6dce5@ti.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZzdK++SO
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8327E143D;
+	Wed,  9 Dec 2026 08:29:40 -0800 (PST)
+Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AF8153F871;
+	Wed,  9 Dec 2026 08:29:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796833783; bh=OiJ11N4fBBSndgYck0WeMlAersvqGcggo8Cj2wRAsws=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ZzdK++SO/OadpUXl6H3LKtjwNWL5Q0o11vS1AfNb8dfXO4UK0grUlukmeHzDkxkjJ
+	 w8ETF6mE3C4Mohif89Vpe24FEam7lnur+ung03pyJP7gJ9IpqFrb14d36AZ6zsUyf1
+	 DvXuE1VM7ZZ8zA0YOobO7yOZ4WoQLVwJVUgQ5KTg=
+Message-ID: <3e813698-e720-4961-a53e-078182a793d0@arm.com>
+Date: Wed, 9 Dec 2026 16:29:40 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,48 +53,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="QKf6iEMdppFnybOI"
-Content-Disposition: inline
-In-Reply-To: <af910e71-4f7b-4f27-b659-4c5875d6dce5@ti.com>
-X-Cookie: glibido:
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/13] irqchip/gic-v5: Fix misc IRS and ITS host driver
+ issues
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>
+Cc: Marc Zyngier <maz@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Timothy Hayes <timothy.hayes@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jonathan Cameron <jic23@kernel.org>,
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Fuad Tabba <fuad.tabba@linux.dev>, Sashiko AI <sashiko-bot@kernel.org>
+References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com>
+ <877bhkjkh6.ffs@fw13> <axl6sflO_1AuzuOM@red-moon>
+Content-Language: en-GB
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+In-Reply-To: <axl6sflO_1AuzuOM@red-moon>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 09/12/2026 15:58, Lorenzo Pieralisi wrote:
+> On Tue, Dec 08, 2026 at 08:32:37AM +0100, Thomas Gleixner wrote:
+>> On Wed, Nov 25 2026 at 14:40, Sascha Bischoff wrote:
+>>> This series fixes issues in the GICv5 host IRS and ITS drivers.
+>>>
+>>> The ITS invalidation serialisation fix addresses Sashiko's report of a
+>>> race between event and device invalidation commands [1]. The other
+>>> patches fix IRS allocation and routing, ITS table selection and cache
+>>> maintenance, ACPI coherency handling, and resource cleanup. The IRS
+>>> synchronisation change prepares for upcoming KVM callers.
+>>>
+>>> Since v2, Fuad reported missing cache maintenance and L1 invalidation
+>>> when allocating an L2 device table, as well as unsafe table cleanup
+>>> after a hardware timeout [2]. This revision includes his L2
+>>> device-table cache-clean patch and fixes for L1 invalidation and the
+>>> host ITS timeout paths. The L2 IST timeout patch is deferred at
+>>> Lorenzo's request while he reworks the approach.
 
---QKf6iEMdppFnybOI
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Hi Thomas, Lorenzo,
 
-On Wed, Dec 09, 2026 at 03:30:55PM +0530, Aniket Limaye wrote:
-> On 01/12/26 23:13, Mark Brown wrote:
+>>
+>> I wanted to pick this pile up, but stumbled over the following:
+>>
+>>      1) All but patch 3 have a Fixes tag
+>>
+>>      2) Patches 4,5,6,8,9,12,13 have a cc:stable. The others not..
+>>
+>> That's confusing at best and I have no idea what's the plan here.
 
-> > I need to sort some non-technical things before I can send the support
-> > for the platform I'm working with publicly, it's all extras to support
-> > ACPI enumeration and add the relevant device specific data.  Thanks so
-> > much for doing this, you've made my life a lot easier!
+Yeah, sorry for that. I'll repost these shortly with what Lorenzo 
+suggests below.
 
-> I will incorporate the backup-compatible suggestion in v6.
+I'll put the current Patch #3 at the end as it addresses an upcoming 
+issue, and leave off the Cc:stable and Fixes trailers.
 
-> Although I am also working through other commitments, so will only be able
-> to send v6 by mid next week.
-> Hope that is okay
+> 
+> Sorry Thomas. I think that all fixes should go to stable and the non-fix
+> either moved to the end of the series or be resent as a standalone patch
+> so that it can be queued separately - whatever is best for you.
+> 
+> The series needs to be resent anyway since a tiny change spotted by Fuad
+> is required on patch 9.
+> 
+> Thanks,
+> Lorenzo
 
-That sounds great, if I'm still waiting for the non-technical stuff by
-Friday I'll try to send out the parts of the change that aren't held up
-then.
+Thanks,
+Sascha
 
---QKf6iEMdppFnybOI
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZge0ACgkQJNaLcl1U
-h9A7Uwf/Wef82N3vv8Mw6qEOMPV7nlrE4xW4Rlkka6SH9r3ue+Sb8EKjdJ4iuE2E
-w1yKt4z/z7R8b41qVbY8LiL3U4HQ8Q4OUtu9PxWRGPf0ozsGMWzYHJdHsvOu/LcZ
-t0u1pRxx851VSh5xQthWVq2LNFPHDz9U1iAhbYG4UcCesQE4Zw4Z2pdc/Fpbict3
-jTiTCj4Fb1DvsMzW2GsQ6UkkIIaduipngNrqc0sHGjvrIm1METSUQ28Mwsr6X2rN
-Oj4d3crv+9tNHN1YruPRmtLhU3Skf10jashZQVRlsQtn3YoAcL781hHRftbaSFB/
-18KXdnrerjRAlboTfIWW1+3A2fom1w==
-=eYdl
------END PGP SIGNATURE-----
-
---QKf6iEMdppFnybOI--
