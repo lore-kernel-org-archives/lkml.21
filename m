@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829013;
-	b=0+pLwXm1SwAHFJaAiKo/bYvdlEvmawuLVA+wsciU1jDa1VI5nfqA1VJXBtye9awKzjbL
-	 w0UXy3jIEtO73DzL3TD6B4mffzsa0AhE5+KfvoAxvJDAzPSMkrmgWaVCKx8/Qabg1yI9D
-	 IkMlVU7/cg+RML3FyNCcJzEIrk8rVz/Gr9+ryxDOePHfulhbFpmjnd1ibghEuv8kHHH1V
-	 0tWIg5N6PLmd2u2cCajaqmuyBB7ZCJCB81zjBvevhIX3RMCG/6hCOV33tCoINLL6x2tdp
-	 eCE9q5U/vcgfC8ZFlVjHGfKZxKWBDZ4rnAZ7NAeL+Pl4qJfQh5NRZsWAOk3OJjcqxOg==
+	t=1796829053;
+	b=OmNNlYlW57EyPk5MsDUoUGp7TdO6fRqSry/t7i9ISgERe6izYpf8pV3jypd098zHXnmk
+	 ea4/mBKhT9dJZzlLA8kM3eETyetLr94BSPj+tW+GRQZH21gSE43MqY4UFMVO2amImQCv6
+	 TNRVgTq8JNgb49pnJEl56RkkNk+Yjd/Bx9ibp7mj7CAJXfAbSKzd2NNZuqjyuWGZl2gXg
+	 W0FjUY/o4DPEb+oGQwy4havqOyDj1gGFs9L4LV2IEWNNkbJEdmp3YHAUxc2QPfFkHqau1
+	 s3rIFbU/MDb4/siW30G12hR8qn1LGTodwY8Etxhlw1eB62NDMNFIqXUK7dGO4lXC+Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829013;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HmtuPQ0Pb+dcmA4AJBdwFkIZ0Xp1NzvxMK98GQyzecg=;
-	b=su4R736QAfTlUhvJWc37dCby/hea97jNwQh5+DMjGoEi3aQ/l0od6XlqKrFm2+FfOO16
-	 XotERaCozfavMjNeBQocpmbjVw0TLG5kPp9lvZqwBXupGvCWc+y9LUTlJZRz2ZWHkVeH/
-	 QIsZJr78H0DPUC1Psw1ZzpvGE+KWXG/3j9mMWpE7ijcO1Pl0A1CXzXHyMAHG5mgeX5fZ/
-	 wxoWJufkTnzYRTLZABc1SjBylhyHgD+Uy+Z5X9HPO/LYtVE3We3zJ+kjEDXhjcxwQml57
-	 gMV2hfYQ8qLdDsEpSnUiklpnWVutQFjeJVRMXBSYeGOib6ZfulWPexXc0nCGe1zlU9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829053;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=H4eazKOodTKHv4isIvbWvzUm0/BiBgq00r34Sgt+fjw=;
+	b=r7bAE4ydLJBEN/7Vs5U+o0+eSHmg6Q3u4c/x3bBCEbnUVPmJM4fvIJ7iZaHH2hOJKOkj
+	 6ngrs01ymHX4p93a1hqNAI8psDE/yLjNl5/ELRWAriSxkHHlIxMqeM4uG+icsb4Km2/Lr
+	 lsb+NKlE+xW7YaDotptA9/KLa0P7V95etJuXua7s7ntTyIxuJotSUQcd468xfqJXFUBDE
+	 E1ICfK4wLZXoO1hS658e6aU0FMaVEEFNHWyQ3wUKofI78T4twwI39eRhAKsZ03YVOngJB
+	 Znd6RfEohKDF6vOUJzxjP+2hVjT7HOh6H44NYVzj4rHNf9rFTMVwcthEiixmxSne8Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo+Zl1vD;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fr1AOJ7G;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E68D606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E68D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5563E606A32D;
+	Wed,  9 Dec 2026 15:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5563E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yo+Zl1vD
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ffcf160dso783893c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:10:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Fr1AOJ7G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796829012; x=1797433812; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HmtuPQ0Pb+dcmA4AJBdwFkIZ0Xp1NzvxMK98GQyzecg=;
-        b=yo+Zl1vDaTk/JEEYwBzXCvrC9DZ8+2LQgMjGT+dhD72w3Apt3DiTSgRF02K2MPTbRn
-         9zNQ2+wwkUO61jrMM6KssIsyCOSl9DCosFkZjtnAMqGcyLCJE4YtJ8EyMnJH/Gi9gyTq
-         FwMbEQA7Pco/XZjnGFFRFRTtG8fERvi/C2hHddQ6vODvBmSZYuTNQDw1QCAhqsCWiCWT
-         tR00V/ygyFwZIedz2+Bl0A7Cf6jDz4meeh8XGBaDaspGjMuj5I1Igbu8KXr0zUYIFzUk
-         j8f3GGcFBjVwY4FeQyJzPs720cxQGg0UAI8zo3QrmD7SF2BE6J4V4LXcn170PF/kXcU0
-         p2SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796829012; x=1797433812;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HmtuPQ0Pb+dcmA4AJBdwFkIZ0Xp1NzvxMK98GQyzecg=;
-        b=Wq7WUCYuwVS/fdoej7L1C/oGWWRPz6+gljTiA/ZVfmYx8DCHmHL7rjgX6DhJzW3QgJ
-         8kqxp1DZk1IheIewYllsVYvfeESRKkKlPwhDwViLZbCf+ku+0lkrsyRPfrZxwcMVTwM6
-         7eYiTJx2IwKyuAynzioc2ffclq7hk0fjykQvChz+jKEbwKbFfENfruz7Ju4WZ6Vuq5Ve
-         YkHLc2SeFTQPYNKI5N5YR7nRZD3pyc67OOkvB5mCvIrHKMGPaUU1AWkD7AT6VwqIadmZ
-         LkqUTOphxolZE7AXdk5XCKeRJGk1MkZj21pnKYQCZj2s+dX8hDqqP38oQfEAhVJe+/FD
-         gbCg==
-X-Forwarded-Encrypted: i=1; AL+hErE+aXWWgno5oqgKNItxUhsD7ZbVNkRtscYOYN38M7Srox4toDioX1x0HBI6rQE1rCmafdo0TZroFuBUiKs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHk6BLUk5vjSZLk+Yy3GDMI3MPHf4QnzGFV5ZBgih2Z+KlIf7Z
-	c6EQX5tbqHIwjm/m52v66bOT4o0wM0xfQ82WGl7Szh7Z9cYP9i6Tbhv2
-X-Gm-Gg: AZFdTZdnb++1umZHaTYRSH6W/hJwoB4VmNrDrMrQG3gAy8J+qlhqHMgcPmlp/ODE1r+
-	WLc4QfHdT4N2mwOGcP2e6KVmO8QssB+1kIvn7ZyjhSQrO4bIe9/vWAU8Dhz3dBaKk/X5LlhjOnK
-	0pFGl5YIqlcwycjDhhVqsfjpZFCCwwfyZJBHO5XvElZagzMOO3vzlHCnxB5uZCYhPm2rVuqHCmH
-	Oj7qAuGVRRfMR3doeeCbJs1wgy+1SYLR48pdtsRCLt9kOT2zWw0s2zLBgi35M6i2J2SqefrE9ZN
-	ra9miHMgRDnKyrEZLiym//4UL56otB4UUXIOJQwDcNYk53n05OZDBhm9DTY8428vbcKSvkcqizN
-	W/BVkJct+Y2p/dIzgyqI7KoO5Y9JL91YE7sSqvj+jg1wyuN4cDQ4USEUvRMUBCyrOcBTfXlVpeb
-	blFEAU1QIrppMUwXA1pJU8hVcV2q+t4mA7k25t/F/fRrwQ4RXL2WiuzIaOz+Oazn62Z7hBJOPYZ
-	Dg4ktem5tWP2rGOkw5a4UmsQzfDkIGwBYm3e7ZCtcyOi0uS98BWltnZ6kcLqcf3tAkP5lPZwYzV
-	Jt+l6fi2XgamifEpDkLy66xUHqy0
-X-Received: by 2002:a05:693c:88d5:20b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-389bc3deab7mr2775375eec.34.1796829011846;
-        Wed, 09 Dec 2026 07:10:11 -0800 (PST)
-Received: from operator.. ([36.255.89.1])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6bacesm10318161eec.13.2026.12.09.07.10.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:10:11 -0800 (PST)
-From: Ashutosh Yadav <yadavxashutosh@gmail.com>
-To: nikhilgtr@gmail.com
-Cc: andy@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	dlechner@baylibre.com,
-	jic23@kernel.org,
-	krzk+dt@kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	nuno.sa@analog.com,
-	robh@kernel.org,
-	u.kleine-koenig@baylibre.com
-Subject: Re: [PATCH v4 0/2] iio: magnetometer: add support for Melexis MLX90393
-Date: Wed,  9 Dec 2026 20:39:58 +0530
-Message-ID: <20261209150958.21237-1-yadavxashutosh@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20260627095519.8377-1-nikhilgtr@gmail.com>
-References: <20260627095519.8377-1-nikhilgtr@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796829054; x=1828365054;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=H4eazKOodTKHv4isIvbWvzUm0/BiBgq00r34Sgt+fjw=;
+  b=Fr1AOJ7GloIRvqK+Rbt8U9QWw7RU1rp0OK93XOEAWYjLgDxIXwUd9iei
+   MxvRmcGbRL9UmbbAWpWP6tE8BpZ2NM9himarwe1Qo3WhT6R27XihiE1XX
+   kmoQoVHO73zqcfQr9U+I7mbSU2HUmjLWJ1Vp/4DftafED0zvhMbRtrFCt
+   zJOS1/STlLvmXDRsm2kKPq9oBxZCL8WSuHm524ci8sxmUtutzEkqj3iIJ
+   Cr3TnODqdxE+y/8njRaGO5NtrFZQG0Tj4+1Jqp1VxxsSAeM4KOoEcjehw
+   3oM+q9MWh6NmULExuBmN7i5EyosMhXSovS/kUJ1/QHQLmLpCask6LRw60
+   A==;
+X-CSE-ConnectionGUID: 8XUJeOstR1OBRndoP5+SRQ==
+X-CSE-MsgGUID: x2Qh3+OPS4iwfDrBU+mxdQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5809746"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5809746"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:10:53 -0800
+X-CSE-ConnectionGUID: ly/bAo/uR9+EpVZIu8owAw==
+X-CSE-MsgGUID: 20X9mAJlTq2JsSiyrG+MnQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15315131"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.67])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:10:50 -0800
+Date: Wed, 9 Dec 2026 17:10:48 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Potin Lai <potin.lai.pt@gmail.com>,
+	Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
+	bui duc phuc <phucduc.bui@gmail.com>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] gpio: pca953x: Re-check level-triggered
+ interrupts that stay active
+Message-ID: <axlveP__WUTct3uJ@ashevche-desk.local>
+References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,18 +83,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Nikhil,
+On Wed, Dec 09, 2026 at 03:37:07PM +0400, Alexey Charkov wrote:
+> The pca953x-family expanders only interrupt when an input changes, so
+> the driver's emulation of level-triggered interrupts misses a level that
+> is still active once its handler has run, or once its consumer enables
+> it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
+> USB PD controller goes through a TCA6416, this loses messages in most
+> USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
+> thread [1], the driver stops getting interrupts altogether after a burst
+> of USB PD messages.
+> 
+> Patch 2 makes the expander read its inputs again after handling a
+> level-triggered interrupt that is still enabled, and when one is
+> enabled, as a level-sensitive interrupt controller would raise it again
+> for as long as it stays active.
+> 
+> Patch 1 fixes a deadlock that is already there: suspend calls
+> disable_irq() with i2c_lock held, which waits for the IRQ thread, which
+> takes i2c_lock to read the inputs. Sashiko found it in review of v1,
+> which made it far easier to hit, and patch 2 relies on the fix.
+> 
+> Patch 2 does not cap the rescan. A consumer that returns IRQ_HANDLED
+> with its line still active storms on any level-sensitive interrupt
+> controller as well, and a cap would drop a level that is still active,
+> with nothing to retry it for an expander nested behind another one.
+> 
+> Tested on a Flipper One with the FUSB302 interrupt going through a
+> TCA6416: Ping floods from another board at either power role, suspend
+> to RAM woken by a single Ping and under a Ping flood, and USB PD
+> negotiation with an iPhone 17 Pro. With a 50ms delay added after each
+> nested handler to widen the window, v1 hangs in suspend under a Ping
+> flood, and v2 does not.
 
-I am interested in working on support for the MLX90393. Could you please
-share the current status of this series? Is a newer revision planned, or
-has it already been queued for merging?
+Do you need to add anything to the documentation?
+Documentation/driver-api/gpio/pca953x.rst
 
-If you are no longer working on it, I would be happy to continue the
-series and address the remaining review comments. After the core and I2C
-support are settled, I am also interested in adding SPI support as a
-separate follow-up series.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Thanks,
-Ashutosh Yadav
+
