@@ -1,88 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816728;
-	b=p1jp0ZFltjuipYYrm2NVrl88KP+YzI1+1XCoXJ2lqHYnGXk08NwVZONkWZX9h2Jji+Ew
-	 KQ+9O7JCexAT/sXxxWOHi9P+bF4A3LXdlaqWMYz7x1T3/G6yqjq4kenjZnoQZ+5gq7g+Q
-	 21Ne6+y9WNZeCRG3XIepd8y75jQ1/gjFdRMiqXWreQhDM0KVdvv4KbBQqPqTXcEZzlNIz
-	 nJSxpilzxbYtRcKO7wPa9hoqIbMiFftfqiA3qc5W8K+8Tp7dJF765K7SNojHjMoZNazbb
-	 dfLzjxXLQzDyFM6Z0EJsjb0ZiFsG0UFhqOtmNY8uHPX7WU9buvGEiShYcA79kxZtWyA==
+	t=1796816842;
+	b=e9cpMvPlEq+aHuXjesJmE7AtMGBYIvoZXORU5SuhVm7w6Li6K00jQZJCC3rIGEuJAjFH
+	 Aa0Z/BJQ12+87MHm8oHxzvlK3hgw0+GO7bdktwoCYyWziyl25JHidoxgxMvgPmS5Vb5Dc
+	 daxhQa1DLy4A4K65E0q63+YpapwcI32IODO6//A/9MekFF9CsvDoDj4HfDcrDQO4Aa3HQ
+	 FboUTPmEz7tDTO+I9c9t3V1aKHqfHG5Rh25bRiznsc4jCHJZrjyDZqVUBANlmD3hUbr0U
+	 ssqX2C7M3IKfY+iEdx2XTMuZ/4QIdefQtkm0CyTp398OwlRqGSDl3J2MtF/D5v20pyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816728;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2z4JfhnkaNuRTuZ1P+kKdGcVnP5o+uq6Z4MR4JWV0Fo=;
-	b=j62tFHaEDMK6md0/pHrVyyby/gLuJ6n65hwBmOGQsJtHZmC/aRW+W41CIVZYRe14Q9li
-	 Em++MKLJheB+NFgeKkn/zoXM+lfWAWkQsAP/YLj2b7U5ZnIrJCGRQJDKao0EZnpOtPZb3
-	 n+QeYLhYbGbdAvydtXxS7kMpiRV787pFggLKCK3mtV9prppoVcmhgNPzzKbfUd98oPuFs
-	 5ryJ1LvE/K4vCQUpowL4A8nC3qOP/wpAIvQTH9WOvdfBwjTk3hgTSNvBh3EMlGOs+C8yF
-	 2f/SbEo3aiH921HSFFI6Be4IwTXyd8kTlO+GJXfwKLkGg64ykpQ25mRqiHtoesyK6Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816842;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 X-PGP-Key:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=OgbYUR0g2/GqFKs2SJPI/i+Mjkm6068GjLiflTGNn0k=;
+	b=Sfd1jWIpeACgQ2e87hjY+NS0y2PgrOMqDcrR/MtkWEJFiPzPpihxGW+WmHlqvAJWmmIr
+	 NmImRhe0PtPqOo+xuaoyXv/2ekBAszLKDbRAYbcWpoks5trJOZkOND93TqWguuS+MtVlV
+	 d1dq9P0d8zbx+PzYLNhAOEXaF0USkYl/F/+9ziHG4vtf/s3BjD3a9bpokjDmcdqcDsLlB
+	 2eum1vN1oWdzOO4w90W/6MhsbrkffMbEy8HkI7D9C1OKF66BHsVgLYLMCQ7lObdRQWKwD
+	 vTlUdGV1k8TTIF2BeOe4+uE8qFD2kc8EIvxGYxhnzek4JGcidPgFhJU4PQd48W+Lnuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sZXtYY9B;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vbuFTEME;
+	arc=none smtp.remote-ip=91.218.175.80
+Received: from mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D12606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:45:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D12606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67426606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67426606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=sZXtYY9B
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso6874735e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:45:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796816726; x=1797421526; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2z4JfhnkaNuRTuZ1P+kKdGcVnP5o+uq6Z4MR4JWV0Fo=;
-        b=sZXtYY9Bp5FYzbhVeZyg8h/bUVn9ua43zM18MWBIxx/FBE3e1ZusS3kErYinPD+3Hj
-         wqIHUcLZzIXG4ZRbhpQeNjWP8S2+J2WQVRJciK69XGHaN7IBZQ5PhKA+0sDCzXq0fFuv
-         dPT/Q7JAOYH3TZWad5ew66J/aOo6HfAnVt692SqpOfdxMZtw6hm/zEJcpKEa3z41ICFC
-         OwkAZHjtZz4yiccu7H/bRNQi/XFAAZTv7+NW2b2W+eMmZ0qbfQfWO6cNHS5NlcwRH0sY
-         EFWXI2j9c7fJHHkREOvGTrrsxMV+OqDAbjoLanoIuKFYkc9wdgq/8UuucZLYev2gBbNm
-         ManA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816726; x=1797421526;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2z4JfhnkaNuRTuZ1P+kKdGcVnP5o+uq6Z4MR4JWV0Fo=;
-        b=0wrLVhgZxDNwkWxQDtEqB521mhgP3jP1gvxOR8STvwK/K8VyJ8BlvpH8zlSVzs8WjV
-         wyYXEWCla0P9Y6zw/k02RQKr71xfvM/C0LeedA/u4B0KDtNhx4dzugzEsU4P6nN5Dt3W
-         nwkWgKaWwpMvLZAD9Ex7EF1ZcA+UvUSGOiWUKKD/fGJPkLo0H+/UxpkTXY4dpNb3GkEr
-         o58VopIKF00pSbdfCatuyV0T+ll3Szm3a10TsEgi2iIIFQoCkEAXuQhW7bqsRrQqE3W4
-         zHyvKDJuRt9aiTuiHEZKxo8zrgyVUB/DPyj6nSPhGVAXBkZkPgowpo9CGUB5Uv4cPZu8
-         +wgQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoGJwgwOyllUd4ZiLcTNHVi/hsKfDIGk+QU9sQ+DHp3Cjvq+0100I4Hfck3v10hu2kM5lb73P6x4Pv0NM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/XJ6eDqfr/7YjexK+T//43A05TrzNAxMwxHYxy/iKa8Ox3+/NI
-	JQTMk+0UEV9Ykq+4S7ZWaWWZERe30+HYBqOfQpSwkAeRG60UtJzMr/ZlSTOz0BySse8=
-X-Gm-Gg: AZFdTZf7J5Tdj7ABzfu/ONzAUz8skG5weApg/ElQMfMigr9Uj90XpHruOkfy+9A8YtB
-	tPSzX1uqtDAz88SgicBECnLj03kpN9pAmTDSV05nBEYbLzde9OBJ5Fh4eZvhHzpofXUE96dUgYp
-	s96ycRHOwzb6kGMBHrepXzB+bnaUz/YcNYlTvU4/+xJ2L3p9kXYSiXg47LRc1jDpHpVThkEV62a
-	SxnYRFCsM/Koa4LaFYBOotRxOR4bIvhy5xRtcx4XXjrK5iHBStU7X24MU1mPiB0LF/9Jadf1Ps9
-	9x3trfvlAOFfsfeuO6+Q9hJ5boRNtnwHdRtyJo511lCpfVXU8FcMsDPc4BOopEzO97X890jmWJb
-	7KKSm7YfUBLdXfXJKnV1fE9MV4SHCDsSgKiFl2Tf+CiOw42voXnNuqTfdIfXA5AvFitSKGFjq2V
-	SIOHePbRIwftM9tISvi5BVI5Zu7Sm+G8yXTbMNEDTMjV0RG29iYpI/FKdi0zdcvJidHcmztuFxz
-	c6o6nJy+3ePQiJmSjiSXjzyWEZAe+UzMxjUd7CoVkHX2kFrHZ0ZlCaBPpE2zH/R+6rh6d64Ctsa
-	th8owvDO8tO5Ot6K4ImBJ5oI7du8aOCCVQezgQ==
-X-Received: by 2002:a05:600c:8b56:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bc0ed447dfmr47821955e9.30.1796816725945;
-        Wed, 09 Dec 2026 03:45:25 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0295c5036sm5804481f8f.43.2026.12.09.03.45.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 03:45:25 -0800 (PST)
-Message-ID: <cdf3ffa9-7981-4286-bb5f-78914bdca1ef@linaro.org>
-Date: Wed, 9 Dec 2026 13:45:22 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vbuFTEME
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1kogEVhsU4lIoOWM9te6L7dUqlDRrswuhzHwq0wJLhE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796816839; v=1; x=1797421639;
+ b=vbuFTEMEtcjonsoS5dxfaHg376SE/R5CR33/HI6rn4LRaITt9UgUbzv0llLWjpdsRS18gsGU
+ pD297TFkAMRpq3nRE2cPNY9wYGVJy/K5NMyJQZZa9J3oJMs5o3hLZ80FwJo00vYLX4q2bs3/oTk
+ KCanjkfOdfhvQqMqPmU9fHAU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e960cdb693228a1c;
+	Wed, 09 Dec 2026 11:47:19 +0000
+X-Mizu-Trace-ID: e960cdb693228a1c
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 17:17:12 +0530
+From: Jai Luthra <jai.luthra@linux.dev>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mattijs Korpershoek <mkorpershoek@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, Pratyush Yadav <p.yadav@ti.com>, 
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Rishikesh Donadkar <r-donadkar@ti.com>, 
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: ti: j721e-csi2rx: Stop DMA on failure in
+ sd_enable_streams()
+Message-ID: <axk_hvHr7LwgxW9o@freya>
+X-PGP-Key: http://jailuthra.in/files/public-key.asc
+References: <20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org>
+ <xhkdbzeuezsgo.fsf@mkorpers-koolstof.csb>
+ <axk8wCmvNs-W7B6o@freya>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,158 +71,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/4] dt-bindings: mailbox: goog-mba: Add goog-mba
- mailbox bindings
-To: Doug Anderson <dianders@chromium.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Lucas Wei <lucaswei@google.com>,
- Joonwon Kang <joonwonkang@google.com>, Krzysztof Kozlowski
- <krzk@kernel.org>, Subhash Jadavani <sjadavani@google.com>,
- Peter Griffin <peter.griffin@linaro.org>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Brian Norris <briannorris@chromium.org>, Conor Dooley <conor+dt@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- Juan Yescas <jyescas@google.com>
-References: <20261207221902.1761867-1-dianders@chromium.org>
- <20261207141749.v3.3.Ia186a29119b4b5c409815b755e0c2c3965b0495f@changeid>
- <14ece239-497a-49ce-8d95-d789432aa142@linaro.org>
- <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <CAD=FV=UNvwncoGxBEAk4SXw7oFhDSOCGV0UvbVihZd4e1EH7RQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6pwyt4ofqtfsndjk"
+Content-Disposition: inline
+In-Reply-To: <axk8wCmvNs-W7B6o@freya>
 
 
+--6pwyt4ofqtfsndjk
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] media: ti: j721e-csi2rx: Stop DMA on failure in
+ sd_enable_streams()
+MIME-Version: 1.0
 
-On 12/8/26 7:07 PM, Doug Anderson wrote:
-> Hi,
+Hi Sakari, Mattijs,
 
-Hi!
+On Wed, Dec 09, 2026 at 05:06:12PM +0530, Jai Luthra wrote:
+> Hi Mattijs,
+>=20
+> On Wed, Dec 09, 2026 at 10:57:59AM +0100, Mattijs Korpershoek wrote:
+> > Hi Jai,
+> >=20
+> > On Wed, Nov 04, 2026 at 16:24, Mattijs Korpershoek <mkorpershoek@kernel=
+=2Eorg> wrote:
+> >=20
+> > > ti_csi2rx_sd_enable_streams() configures some hardware
+> > > resources (PIX_RST and shim). It also marks the DMA as active.
+> > >
+> > > When v4l2_subdev_enable_streams() fails in that function, an early
+> > > return is done without cleaning up these resources.
+> > > This crashes the kernel when the buffer gets unmapped later:
+> > >
+> > > Unable to start streaming: Link has been severed (67).
+> > > [ 4492.749621] Unable to handle kernel paging request at virtual addr=
+ess fffffdffd829c388
+> > > [ 4492.762081] Mem abort info:
+> > > [ 4492.764862]   ESR =3D 0x0000000096000006
+> > > [ 4492.768606]   EC =3D 0x25: DABT (current EL), IL =3D 32 bits
+> > > [ 4492.773913]   SET =3D 0, FnV =3D 0
+> > > [ 4492.776956]   EA =3D 0, S1PTW =3D 0
+> > > [ 4492.780090]   FSC =3D 0x06: level 2 translation fault
+> > > [ 4492.784959] Data abort info:
+> > > [ 4492.787835]   ISV =3D 0, ISS =3D 0x00000006, ISS2 =3D 0x00000000
+> > > [ 4492.793311]   CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
+> > > [ 4492.798359]   GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0, Xs =3D 0
+> > > [ 4492.803663] swapper pgtable: 4k pages, 48-bit VAs, pgdp=3D0000000c=
+58227000
+> > > [ 4492.810358] [fffffdffd829c388] pgd=3D0000000000000000, p4d=3D10000=
+00ffbf4f403, pud=3D1000000ffbf4e403, pmd=3D0000000000000000
+> > > [ 4492.820959] Internal error: Oops: 0000000096000006 [#1]  SMP
+> > > [ 4492.826602] Modules linked in: imx219 v4l2_cci ds90ub953 mux_gpio =
+j721e_csi2rx ds90ub960 cdns_csi2rx wave5 videobuf2_dma_contig videobuf2_mem=
+ops v4l2_fwnode v4l2_mem2mem videobuf2_v4l2 videobuf2_common v4l2_async at2=
+4 m_can_platform videodev k3_j72xx_bandgap ti_k3_dsp_remoteproc mc m_can ca=
+n_dev mc_evbase i2c_atr
+> > > onboard_usb_dev fuse zram zsmalloc rpmsg_ctrl rpmsg_char cdns display=
+_connector omap_hwspinlock ti_k3_r5_remoteproc phy_can_transceiver tidss ti=
+_k3_common omap_mailbox drm_client_lib drm_dma_helper cdns_mhdp8546 ti_tfp4=
+10 drm_display_helper drm_kms_helper cec sa2ul cdns_dphy_rx drm cdns3_ti rt=
+i_wdt drm_panel_orientat
+> > > ion_quirks backlight dm_mirror dm_region_hash dm_log dm_mod
+> > > [ 4492.887132] CPU: 3 UID: 0 PID: 1457 Comm: yavta Not tainted 7.2.0-=
+rc1-00371-g40ef2669cb4a #86 PREEMPT
+> > > [ 4492.896417] Hardware name: ti Texas Instruments AM69 SK/Texas Inst=
+ruments AM69 SK, BIOS 2027.01-rc1-00132-gee9fc27f2a2a 01/01/2027
+> > > [ 4492.908128] pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS =
+BTYPE=3D--)
+> > > [ 4492.915071] pc : __zap_vma_range+0x5c8/0x1500
+> > > [ 4492.919427] lr : __zap_vma_range+0x5bc/0x1500
+> > > [ 4492.923770] sp : ffff800087c438e0
+> > > [ 4492.927070] x29: ffff800087c439e0 x28: ffff800087c43aa8 x27: 0000f=
+fffb720c000
+> > > [ 4492.934189] x26: ffff00080dfd2060 x25: fffffdffd829c380 x24: ffff0=
+0080dfd2060
+> > > [ 4492.941307] x23: 000000068a70efc3 x22: 0000ffffb720c000 x21: 00000=
+00000000000
+> > > [ 4492.948427] x20: ffff800087c43a58 x19: 0000ffffb72f9000 x18: 00000=
+00000000000
+> > > [ 4492.955545] x17: 0000000000000000 x16: 0000000000000000 x15: 0000f=
+fffb72f9000
+> > > [ 4492.962663] x14: 0000000000000000 x13: 0000ffffb7eacfff x12: 0000f=
+fffb70fe000
+> > > [ 4492.969781] x11: 0000ffffb7ea1fff x10: 0000ffffb7e9ffff x9 : 0000f=
+fffb7ed9fff
+> > > [ 4492.976899] x8 : ffff800087c43b28 x7 : 0000000000000000 x6 : ffff0=
+0080a621dc8
+> > > [ 4492.984018] x5 : 0000ffffb720c000 x4 : 0000000000ffffff x3 : 00000=
+000000000ed
+> > > [ 4492.991137] x2 : 000000068a70efc3 x1 : ffffc1ffc0000000 x0 : fffff=
+dffd829c380
+> > > [ 4492.998255] Call trace:
+> > > [ 4493.000690]  __zap_vma_range+0x5c8/0x1500 (P)
+> > > [ 4493.005035]  unmap_vmas+0x54/0x11c
+> > > [ 4493.008426]  unmap_region+0x84/0xe0
+> > > [ 4493.011903]  vms_complete_munmap_vmas+0xec/0x1e0
+> > > [ 4493.016506]  do_vmi_align_munmap+0x164/0x1a0
+> > > [ 4493.020761]  do_vmi_munmap+0xa8/0x160
+> > > [ 4493.024411]  __vm_munmap+0xa8/0x130
+> > > [ 4493.027887]  __arm64_sys_munmap+0x20/0x3c
+> > > [ 4493.031883]  invoke_syscall.constprop.0+0x40/0x108
+> > > [ 4493.036662]  el0_svc_common.constprop.0+0x38/0xd8
+> > > [ 4493.041351]  do_el0_svc+0x1c/0x28
+> > > [ 4493.044653]  el0_svc+0x20/0x78
+> > > [ 4493.047700]  el0t_64_sync_handler+0xa0/0xe4
+> > > [ 4493.051870]  el0t_64_sync+0x198/0x19c
+> > > [ 4493.055522] Code: 97fffe63 b94013e3 aa0003f9 b4002d40 (f9400400)
+> > > [ 4493.061597] ---[ end trace 0000000000000000 ]---
+> > > [ 4493.066226] note: yavta[1457] exited with preempt_count 1
+> > > [ 4493.071790] ------------[ cut here ]------------
+> > >
+> > > Implement proper clean-up on error handling to avoid this crash.
+> > > Also fix the error handling for media_entity_remote_source_pad_unique=
+().
+> > >
+> > > Fixes: 3ed9c0a1fdba ("media: ti: j721e-csi2rx: add multistream suppor=
+t")
+> > > Signed-off-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+> >=20
+> > As you are listed as a maintainer for this driver, do you have any
+> > feedback on this patch?
+> >=20
+> > I understand that times are busy.
+> >=20
+>=20
+> Sorry, this got lost in my inbox, the fix LGTM.
+>=20
+> Reviewed-by: Jai Luthra <jai.luthra@linux.dev>
+>=20
 
-> 
-> On Tue, Dec 8, 2026 at 8:05 AM Tudor Ambarus <tudor.ambarus@linaro.org> wrote:
->>
->>> +  The "host" of an MBA instance has full access to everything in the MBA
->>> +  instance. It can access its own private set of "host" MBA registers, the
->>> +  "global" MBA registers, and all of the "client" MBA registers.
->>
->> would it worth to specify that the global registers are read only?
-> 
-> Yes, clarifying that makes sense. In hardware, almost all of the global
-> registers are read-only identification and configuration registers
-> (version, mailbox count, per-mailbox buffer sizes, etc.); there is a
+The logs are a bit too verbose for a commit message, but I guess the bug and
+fix are easy to understand without the log.
 
-Can configuration like google,{tx, rx}-queue-payload-words and
-google,rx-payload-words be discovered by querying the global registers?
+Sakari, could you drop those lines when applying, or should Mattijs repost a
+trimmed version?
 
-cut
+> > Thank you for your time.
+> >=20
+> > Regards
+> > Mattijs
+> >=20
+>=20
+> Thanks,
+>     Jai
 
-> 
->>> +properties:
->>> +  compatible:
->>> +    const: google,lga-mailbox-array
->>> +
->>> +  reg:
->>> +    items:
->>> +      - description: Host registers (not accessible to client)
->>
->> why an AP-inaccessible host region is described?
-> 
-cut
-> 
-> Since these bindings explicitly describe the MBA from a single client's
-> point of view, I'll drop the host region from `reg` in v4 so `reg` only
-> describes the global registers.
+Thanks,
+    Jai
 
-sounds good
+--6pwyt4ofqtfsndjk
+Content-Type: application/pgp-signature; name="signature.asc"
 
-cut
+-----BEGIN PGP SIGNATURE-----
 
->>> +      google,mba-queue-mode:
->>
->> so google,tx-payload-word implies google,mba-queue-mode but
->> google,rx-payload-word doesn't.
->>
->> Would it be cleared to encode the convention directly, e.g.
+iQIzBAABCgAdFiEETeDYGOXVdejUWq/FQ96R+SSacUUFAmsZP78ACgkQQ96R+SSa
+cUV4uA/+PR5k7jpugpa99ufymvu1rm3YJKFK/xsj9Shx5nkjzB7KkH2FNKpLjRJc
+SphUYE2pby5pKpIevyPwo03F/qXmq3afFuyW5+bZtEeaA0Y+xGOSk4St9hjzTIVL
+za2aqq9A37wyWkPfceRfy2/j3i3/608gGZSiyGSYotZJ4t4kAp5ZRnuyxmj5SMzD
+o3Q+gcIPcNgscBoLj17hbPn+VUUu/CokmSgEvXx+4yCGPReZEiIUI63ZZhV8QSvQ
+ODkshIkWrzhVbeby1sGm2bFjCHHA5D9KyalRj+rXSIGcxvspSkr+833AbLJJ5glE
+ElLb5HprWswUT/DUkznRUYeZ1el+/y1liiqRuDpKZPegdY2fFJQ6m4XvBl9loUCO
+vyEKQH0JmccuOf43cTqG1Yyx/y89CTl+ZN1hL4g/EU+6rQTTdkKAtMtxCK8hLkpB
+jtLYQgkderiz6UMlxsJNuZJjVBuUxu9fb+37eYMc4kfGKwoO7gYdeyom7xUmLtnp
+58PryCggJOj270Uc1iRdNQ8CS6PfmU5GsrdDAeJSis3/cTZKpEaU44cehnw6bUnN
+mEMQ1JDlX7e9IZZp5VpAO6jFGGft3pXSbX2O/Wl+mUlouLSfrgruZGgRPYGVLOdU
+ZmomdMnW6YYO0NsAhnP2duXjyNQ2enkxZr50rgFSbGn+44OiFTU=
+=4uOB
+-----END PGP SIGNATURE-----
 
-cut
-
-> Does going with `google,tx-queue-payload-words`,
-> `google,rx-queue-payload-words`, and `google,rx-payload-words` sound
-> good to you?
-yes. Unless these properties can be discovered via the global registers.
- 
-> 
->>> +        mailbox-array@5240000 {
->>
->> mailbox-array isn't a generic node name. Shall we use mailbox?
-> 
-> I guess? I don't feel super strongly about it, but to me it feels
-> weird to call this a "mailbox" since it isn't a mailbox itself.
-> It's just the overall container of a bunch of mailboxes.
-> 
-> Do any DT maintainer folks have any opinion here? I guess if I
-> don't hear anything I'll change this to mailbox@ as suggested.
-> 
-
-yeah, I'd keep mailbox and mention in the commit message that the
-parent isn't itself a mailbox provider.
-
-> 
->>> +            reg = <0x0 0x05240000 0x0 0x00010000>,
->>> +                  <0x0 0x05250000 0x0 0x00010000>;
->>> +            ranges = <0x0 0x0 0x05260000 0x00020000>;
->>
->> if host, global and client regions are always contiguous within
->> an instance, we could have a single reg covering the whole block.
->> Is the layout fixed?
-> 
-> Two reasons to keep the parent `reg` separate from the client `ranges`:
-> 1. As noted above, the host region is not always mapped into the AP's
->    address space (for GSA on Laguna, the AP only sees global and
->    client).
-> 2. On Laguna the global (64 KiB) and client (4 KiB per mailbox) regions
->    are contiguous, but individual 4 KiB client slots are
->    firewall-protected and may belong to other processors or security
->    realms (such as TF-A, GDMC, or AOC). Keeping the client space in
->    `ranges` and giving each AP-accessible sub-node its own `reg` means
->    Linux only describes and maps the slots it actually owns, and avoids
->    overlapping parent and child `reg` windows (which would conflict with
->    `devm_of_iomap()` claiming each child's resource).
-> 
-> With the host region dropped, the parent's `reg` will just cover the
-> global registers (`0x10000` bytes) and `ranges` will map the client
-> region.
-sounds good
-> 
->>> +            mailbox@5000 {
->>> +                reg = <0x5000 0x1000>;
->>> +                interrupts = <GIC_SPI 255 IRQ_TYPE_LEVEL_HIGH 0>;
->>> +
->>> +                #mbox-cells = <0>;
->>
->> direction isn't described for non-queue mailboxes. This could be
->> doorbell-only, variable size TX or half duplex.
->> google,mailbox-mode and google,payload-words would work here too.
-> 
-> That's intentional for non-queue mailboxes. Unlike queue mode (where TX
-> vs RX changes how the controller sets up virtual channels, queue
-> tracking, and IRQ masks), in non-queue mode the hardware is symmetric
-> and the controller driver doesn't need to distinguish between
-> doorbell-only, variable-size TX, and half-duplex with 0-word RX. The
-> client driver passes the TX payload size on each transfer, so the only
-> thing the controller needs from DT is how many words to read on an RX
-> interrupt (0 by default).
-> 
-> I can add brief comments in the example above `mailbox@4000` and
-> `mailbox@5000` to make it clearer what conventions they illustrate.
-
-sounds good, thanks!
-ta
-
-
- 
-
+--6pwyt4ofqtfsndjk--
