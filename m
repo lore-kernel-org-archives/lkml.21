@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860357;
-	b=uWp8Pk67VzGoDeLcWZ3vZ3HaWg/yIbQFoasOM0Pbedqq0CzICqCkCj5EuamnkCQAR/Sa
-	 GE1A+ydbFq4f/4SPRBBwYu/Qrr9LekAR3Y92PQjieqN1Gkar4kjMDNNgDn0/uPMXz0BGa
-	 Uo3TCXBdBwFb2+RM1KR/lKlqKdKQVnzWZ6xEBYbl2HdBxb+89pl3jImjUrDYNh5cA29O0
-	 4P8J39hWBiL2xwdOow9J8+VFaS1v2fS7Ex3DsnIwDN1KHWSPqCOBegcgGF7kuKPDpWi6P
-	 T5eiVxQuEhihC39DGctRkSgDrF4SYpqjvB2+Fyn88TYMbdgQd58QPrPjxc9ouMKDHJA==
+	t=1796860390;
+	b=zOJAlbrX5fVp5p4Yas9h8FMCJMSKX3nqMdnNWHakKk11NLzI94NnXS/HrnWYzS9msDuo
+	 Z7+UZ0xXVxhpba4Epp0/+PMTf6YFsEU6aHh0+M4PuuOR9N98WeVhLLunQIRXi2kvUJbvF
+	 AGAF4J0xf3yMOAbj4hUdrrk2yAYXo54A062W56cMaFxV0yirVRSmP4HzDsLEqaogBUSCE
+	 lmNK5n3pU4e+UfEcIqrnWq31XqWdrtDhgeqoxvnZ5awj8R3UJXp6A4zKMVtJ/z1XyRDnu
+	 oCPN/+1d8s+2ll/FmtbN5gyJ3p/lomBl0hqr4SMEvvb/HSZyU23Z5G9A4RN6hVKKbmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860357;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZagRlo6EN27fjOb3EDwtDZQVPZrFlyClwZdAiVYisy4=;
-	b=j5vLfLcVg9xAHpXBhrWBRYa2zmA/26eDKH8CPI67HvCg+AQNRNVZMYY1rqKwfx+NWSSe
-	 lXF+FQ1O/Owhpc/PDmZFXx2JRDD+8DfJJZ5DExYAoZklZfSPggN2iGJPFZyP9cquHEbJm
-	 4lt4DM/n/Bgx/2mBlCYkPDWdYNDBYUCs0QWVzRS+XZ+Zu04OIp7E8lnI5/KgqXV5mhll4
-	 NAlYYki0jXskFPnLFwBXQHELTyJ5N+HZclLCnqgyL1+dnFV5XGTfigjZ5lckKDv/AkTUX
-	 hh3FdQ8eXaF7RkP1pQN3Gh19usqfTMABJWT7r7Y7vhHju9kyUCXHP0isQtevf4YsjXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860390;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=TLqNAaYyHpqf4trz03C2pDehMk7tOl11U49oxpniJKU=;
+	b=ziBNsVOCIvB85cuZlzLpRwSdSbB+tA62Zc/8Xo1Zl6cmwYAtnE9MSCGOg6drVxuhWdgJ
+	 LYNN9HE4BXqt296pwSRjB2EQkD/479O1Pl5Ccp4uPtbxP4WLEn+F3ruy3JBsFen+uqcJP
+	 BzFv/lA9l2TLdLnns5yVguVKPM2RO5NsbU9+Dr/D2jM2TmuhedQUKs/OWbo8nUUl78jbc
+	 J14+c2/iZcvdaseaKSiuZJCPSckfUdzc/zgV37lEwdJHmYMY3FYJlLunMNY1HB+mSyrV0
+	 qOCn4RHa1PUka4cTkW+uz/tWxMcerO332TyMpCcj5gAEF38S/Prti+WMQ7Eqpowj42Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNggzESO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=codeconstruct.com.au;
+	spf=pass smtp.mailfrom=codeconstruct.com.au;
+	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aUevHAQH;
+	arc=none smtp.remote-ip=203.29.241.158
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C44606A32E;
-	Wed,  9 Dec 2026 23:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7E7606A31A;
+	Wed,  9 Dec 2026 23:53:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7E7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNggzESO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA0B1F00A11;
-	Wed,  9 Dec 2026 23:52:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796860357;
-	bh=ZagRlo6EN27fjOb3EDwtDZQVPZrFlyClwZdAiVYisy4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNggzESOQXiW4NDhom2Mv1QWSJV7iKjM9OpAI4gzh/85UEJxtmNqWRiq9QkWcYA74
-	 SQY7KDvp8Qy1UaP6Y+9RoFaBFFHatUgbWI4YHrYy5YxyECtTHZiRlPt3kAUlFEEVP6
-	 2RHeFMDr6grhblcy6PDhfiurb1DgN5a7rOYtZmiEF1Khzw719yf/SUGpteMWD3tfuT
-	 WxdOma63YzkVAEf2YZe8+ACRUwLXCLU7cSMl4UCQRrLy+d7HQq4Q5rpY/ymhRzW/gV
-	 PNYvSjzn2mLwCzBTqQ47q+PQZAQnj0OvxuofkiaVLeFjQ60gvH5WGRs+r1zNh59+q5
-	 Sh998orjEpfYA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: steven@rostedt.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers with tracepoint_srcu
-Date: Thu, 10 Dec 2026 08:52:34 +0900
-Message-ID: <undine-1796860354445927867-61bc510a0f3a1001@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261209143108.6bb9688c@gandalf.local.home>
-References: <20261204161150.21170-1-mhiramat@kernel.org> <undine-1796462574527977604-0da2a90da49a73cd@undined.local> <20261209143108.6bb9688c@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aUevHAQH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1796860387;
+	bh=TLqNAaYyHpqf4trz03C2pDehMk7tOl11U49oxpniJKU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=aUevHAQHprNbf3u7DjmE/i/BPGu/lTVFcvvfnh4Z7lu21qG56QlNl9CLh4BeYnqDY
+	 FocQ11fot6C8kZLGlu0OWEEempShIUv0a1z0PeOaHuwKiK0DAwGneXuk2Wi26bj7cS
+	 doNVGhvaOx2Yn3pU5S1Cx25VXUt9wvUEjCGJ8/lHFVTPg9QM4Beco8RSgXSpYZQvIM
+	 wrs09rNVfv5Gsy1JNLeY3g9jDxtxmpPPcBLemBTGq6FNVZDN7jOfBckvnYyc2CBlGw
+	 6ziCdQpO8aba7gtJ2QHdGhJ72MQfWIo38Ly5FQakBCghEsGmxGadKGbw+P+sFXi7tr
+	 9ejfxtTjP0GCA==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 162C16017F;
+	Thu, 10 Dec 2026 07:53:07 +0800 (AWST)
+Message-ID: <ca14fd8f6d98f609f61e155aaf4b9fb944bdf3db.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v2] ARM: dts: aspeed: msx4: describe the I2C5 mux tree
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: Ender Hsieh <andhsieh@nvidia.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski
+	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
+	 <joel@jms.id.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+ <billy_tsai@aspeedtech.com>,  Marc Olberding <molberding@nvidia.com>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 10:23:06 +1030
+In-Reply-To: <20260904093412.2188620-1-andhsieh@nvidia.com>
+References: <20260904093412.2188620-1-andhsieh@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,18 +72,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
 
-Hi Steve,
+On Fri, 2026-09-04 at 18:34 +0900, Ender Hsieh wrote:
+> The MSX4 carries four PCA9548 8-channel muxes on I2C5, and a PCA9546
+> 4-channel mux behind channels 1 and 5 of the mux at 0x70 and channels 3
+> and 7 of the mux at 0x73. None of that is described here, so the muxes
+> are created from userspace and their channels are numbered in the order
+> userspace happens to create them.
+>=20
+> That makes a channel's bus number a function of discovery order rather
+> than of where the channel sits in the topology, so anything that wants
+> to identify a device by its position has nothing stable to key on.
+>=20
+> Describe the tree and give every channel an alias so the numbering comes
+> from the description instead. The aliases reproduce the numbers the
+> current userspace instantiation produces, so existing configuration
+> keeps working.
 
-On Wed, 9 Dec 2026 14:31:08 -0500
-Steven Rostedt <steven@rostedt.org> wrote:
+What happened to that being unstable?
 
-> Hmm, this patch doesn't apply cleanly to the fixes branch (which has also
-> been pulled into Linus's tree). Can you rebase off of v7.4-rc6?
+>=20
+> The four PCA9546 all answer at 0x72, and two of them sit behind
+> different PCA9548 on the same parent bus, so both can be exposed at once
+> if their parents are left selected. i2c-mux-idle-disconnect prevents
+> that.
+>=20
+> I2C5 is shared with the host, which configures the voltage regulators
+> on it during POST, and a mux inside the CPLD decides which side reaches
+> the segment. The BMC is handed the bus once POST completes, so the muxes
+> described here do not necessarily answer when the kernel first probes
+> them, and the platform binds them once the CPLD reports the buses ready.
 
-Sure, I will rebase it onto v7.4-rc6 and send v3.
+This should rather be done with new_device. See the related concerns
+around drier binding:
 
-Thanks,
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?=
+id=3Dfcbfaffee51a452cc8efcbaa3b88ec4595678424
 
+That has been reverted for now, but I expect the concerns to stand:
+
+https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?=
+id=3Da287f97d4256b5f5527f5b5a54f8ada55e1482c7
+
+Andrew
