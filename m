@@ -1,59 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854391;
-	b=XH3ckRtwrBIGD0OYGglC8xym9+1tZYPsJvnTVIV368kBxpSwo0psIWHO2zCsQa/yEO4y
-	 nkoAOYVyeArOqeexO+/eaeFCOeg5umtt0caZcKdHRnkk8ycqc+M3yC291dJgJZTuuUvQB
-	 QJve21wBBIT2Wk0ALrSpvI7aBWET3eH9846KldnHlpJc2rtTTz0rDM91TNYHgGZdY6SyS
-	 WW945w+ThA6rjOCyqZSlIWL2gWMkmdkUTRZxuRAA9MSQhOPi2t5dNhoTyeDeRq6tQulYM
-	 Jc/YgMHssPqI8Ckm1DJusz/I4sXboWpliH2mco0CPZiEXedMP+08XOVnX33lkwvHa8w==
+	t=1796854596;
+	b=lv2dTtQB/S3Gv06P8YDL/i3NPOfJu1u9v4wd8Eagm0rCYd/rF/HHwdEpTLpWMFWEYVVM
+	 DgCBuPRAptjOAHVQv4fKjKSFE2vxQFbxRFOF9k/Mr9aiycAEie7BMjIdptCRgwcNTloAb
+	 NLIQ/GNayBVfsvpPFB9PFtTPKPZGze4GCOuzCFf6XWHYm3s4OCYGdL+xnm3pwJmLTfe7s
+	 ZtwHNiSh8gg36WME+EgKxRLB00Ctb97clIEBQ2f4JmroInL5apH+P2AffDZak2yq4Tl/N
+	 +JFNUF6kTLGuJcDFqgf0BjXav2YQejna5lGLETj3q0IsDKcky/K130hOeIJIlF5LfwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854391;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=O4tL4+o/EtbcHCe8z++rjijZuTRAnjyvvqpSOBu6BNc=;
-	b=yNL9q4XHXDBqPZgT+nVlnmevmWlqlOzbYAZZAiUGZRew4nDZt9G33GCRreFnj0ixdLDJ
-	 OexsojdASjEvPnvMsZNW+mhvioY1r4aXyulOIOkVbWj6Obbkwg+Q1JlmGpEnvkDB7sJfx
-	 tc+PD9X7LFtcLIXRB+JyeoVEOmJa+NHUqi95G7uPbWeRloVb5vlXaKWMIwG5AZD7E0Osq
-	 w9kYLW96LhvuW9f1Px2DNi7i0fCskm7bu0mfRmSSMg7HLq+NlqkdVvP70HhyZhbbPn9ht
-	 P5OAEt+qXjVNnKnk6/zZC7qdbAhZ2GZZ9Nc4a/lUdEqu70uTKsFxdmTp7oPxRQDhb9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854596;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Content-Type:Content-Transfer-Encoding:MIME-Version:From:To:
+	 Cc:Subject:In-reply-to:References:Date:Message-id:Reply-To;
+	bh=HBmsGxEmWLknPbIXM2XtlCYZRHwwl2x3IxpZ50u4Jl8=;
+	b=Mp/Bx/G9VYRDFoAPsSnoVet8cxXIEydIlkkSDa31PyQZi59qTpJRmuuSLmr84d4DLw3h
+	 JmIyKW9htcmwdE3/KrPPA5I7Phdm1xaXoIuxLDgYIxA76Aw06DDP1FNqtH6IvXmi8CkMr
+	 ZQ7lfd+ha4TGJHvEH/oeoiS7Xc1X3tYbxAABhMXkCl9e8Dp6vgM43m8GUIAfCkf+2+eRA
+	 zbzWQT6HoM0mbKYe4f2dSAFOzEUa8dXq5rX9bQ/WDOnaMOlKXdfkZTTKTc4JAeXhE4s1u
+	 M7dvWkin6wogxlIBuMxAzt6xx7SFI0XBMFaFijjRyBedEZipZxYPwvLhdE3J5MhFhjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXOnS+iA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ownmail.net;
+	spf=pass smtp.mailfrom=ownmail.net;
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=e9r55KTG;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2WOovKOa;
+	arc=none smtp.remote-ip=103.168.172.138
+Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 37500606A327;
-	Wed,  9 Dec 2026 22:13:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A4F606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A4F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXOnS+iA
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 55BBB1F0092B;
-	Wed,  9 Dec 2026 22:13:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796854390;
-	bh=O4tL4+o/EtbcHCe8z++rjijZuTRAnjyvvqpSOBu6BNc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EXOnS+iAizxEFdnkZJwGdb+kE+1JICXkpJbFLd2FchEegCD4pq9zJtSb3Ea7fcHbL
-	 arBqomwBT9W64pAWyLBVux/NImMCbEELLW++ymdr8owHlJSKBDLWc63dtxAvPXidyM
-	 MccLXQXQZ3z0cp30V2x3m54eStc0wQfBi9PtDHfbadnk31Q7TTiIT2bgMddcm2JUXM
-	 yPN6J59hh5av8K2vgby9qTNLH33WbkJRfRS9kR/NWZHPdc9b79IdffXH54BR4bOp7e
-	 sEXPwc7+uiGQ7ITbImOrEHFhLUlnS+8yaHKCGAH+YhRAd9+yUVI0y/6jeBUHM+OQuL
-	 409E0W1Cz77Bw==
-Date: Thu, 10 Dec 2026 00:13:07 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Andy Lutomirski <luto@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	Andrei Vagin <avagin@gmail.com>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Dmitry Safonov <0x7f454c46@gmail.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar
- initialization
-Message-ID: <axnSc57t1pZzb0Nc@kernel.org>
-References: <20261209221145.1259129-1-jarkko@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=e9r55KTG;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2WOovKOa
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailflow.phl.internal (Postfix) with ESMTP id 48EA81381B7A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:16:34 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Wed, 09 Dec 2026 17:16:34 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to; s=fm1; t=
+	1796854594; x=1796861794; bh=HBmsGxEmWLknPbIXM2XtlCYZRHwwl2x3Ixp
+	Z50u4Jl8=; b=e9r55KTGIrLtOnkseZS1lF7f4jVg5mECy1z0DYxaFIeV3p83946
+	BiP/iJRDfU5y2jINIZACK7x9Ta1dJetLKMTUoIbe5IzR3qme2O4bVmkV6H/t8XrC
+	QMjnRLKkpNzelzToPMtaucYRxprd3prj48oVu2ml1U9xj85v5GTsOC90eYWShPKl
+	4fc0QHtfa2Ch2gS+F4RfR8k81kWsw+IXvSG2ldEMRma05DwZ2cAMr1eUgTFSqHq3
+	8M8u1CkMB3XmwjmM5N7lWbnjVa0gVOBCBK5cnbcImV0zXtrTyHldL5DBW7pqgSdZ
+	q08blde9pk2Pn7x7s1WU90cVo5LxAlS4Xlw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796854594; x=
+	1796861794; bh=HBmsGxEmWLknPbIXM2XtlCYZRHwwl2x3IxpZ50u4Jl8=; b=2
+	WOovKOaHu5NF5vCvIlUv9HAD0hqpLIUHmFepwwDOxnhI63tIm23JBBvbBUrImiSA
+	+nSwQdJMcrfivxM3++S+GTEZ85QZMjoc6/YaD2en1iMPflPn2Y7HfM9Ko+pRY45J
+	OsCvYgxDMksKqQAmYT96fzOoKzpV4Slsd+c3gUd2nlqQ6omQkNnF6tpOpwV+dM+O
+	DiVGTps3Q3zXrN/JK7QPIM6D1IBX1sJ+eENAkGk14gu0Rkv3IFjW3mD/iZVyXQWn
+	LJ7tRMQg0TOAXBT07eSD62xgCrXgOnSL+7GGVGZh134MvBVnssZzJXIKRIwwuYaD
+	5UEPMIZqCtH+5QfOBxNZA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ownmail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796854594; d=ownmail.net;
+	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:T6BDlqJqBwX4ABWwKSscIiEwRpg5BicjZQRd8NmDOifIBKR
+	Sn1fzqEQnjShpQcr7qwzPRd2jjapefiSLijamY3SwATlWHBh86pFKOjAepr4W3LD
+	VddO6QPe+AuRlgJACybpOc1DG05/HejXy366LDkirUqayXj8zn6ZNvutdNHPzWs8
+	1lDGXMv8+5afPWvso11fpSD9VhsiLmloXQ09729h+kAQ+A87V6Baev9l001ZR+Dn
+	NhNpIPAAydJUjXTkiki5SIWGUyadOLJYiHIePQWCCdHY7B4rgWIwZSpNbYV5sQJQ
+	q+oWSdJRKmhwMDM9d/Ft+QzAWYwWZ6PU3eS1kyA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,reply-to,
+	subject,to;
+Message-Instance: m=1; h=sha256:gdL6WHUBbGRL0/NBV9r8wS54ojbsPnwjVhxAEYF4BY8=:naHTVnz9Ous1mVO2HQqolfiz+q17EnAJDSBpsSUnXw4=;
+X-ME-Sender: <xms:QdMZa7Bb3OXUlDTo3u0JbvyG59SeEvdRdI2JUwpvBPjarqGZf18fcg>
+    <xme:QdMZa9P5FQwz_-NMpFM91GqvgKfou78gH30m3v-7-wiB1vNLaRJfwx4xe3xNytLRi
+    6WeQsA9izW1NXwgtrTlrCUjvZ9Yzz_qS52KuUXfrZrHiG2O4w>
+X-ME-Received: <xmr:QdMZaxRKm8i_xMooAe_CElvsthhkGUFTCkv9E1cctImIFGLfy30-bx82aSby_NUVbRvxxKye9aIKvTQIeEhoNzdt-4OLrBI>
+X-ME-Proxy-Cause: dmFkZTF41h24i2BOGdtlOC16N44oz0xKfLkGenUldsHeXmACdP1nAEy7QNpbe7O3XAHbAF
+    4IQh/AY6Fh+o2eK+69Jqeej3CZ3t+kI8Gb5D/dCL9nKhPj+Ho2b525qdzdb1mG5o8la+Ua
+    NZxlhlfp9CqQt8K3FBYOo4qdLNks98VYpgyNl6OythSdPFSzJjuIMLVnQGaAgXEZ7sC+yS
+    0lInofFf5lzBUVzM5z9q9XdHNLt/Aocyg50wUVdN7k9VvUkBJOsAzLf4L/cf6iIGwUHXYK
+    bn7QtgPiwmM62xo7GDFNdH8E8ww0QqCE/UO6k2BHKoE+zXO0f1IYL4HKvZxsepXcT1LGlV
+    1d6pjR65nvpoelbv6XiXOta8BljoBtJTnWDuEulPvMLzz4AZ4fcNBwHFiyRUB+lGCcW5H/
+    ALNIhDSsaYYkh+01Tk/1hxgv+fU9KlLegJ2A8/EGis8nFBbsCPqcHATevq2ETAGfi50Z9F
+    dBzA+zkI0wkiiFZA9Mw88NI6w70aMPRmeFrbMe65t8qVmEBfs/K/SgBiSOSSRg8uhid5ni
+    EMmJn81z18gbT4Nn0eaYgSLSAX5Rr/3pr5676xnOFPuH5xyFLp6ai6AE4Cn/T/cQ15ozdT
+    x0BbtjBTJE3S2b0JeGtRrIPXffxrJD8GR4dMjHr10k98KYjVWPflBxXvsODA
+X-ME-Proxy: <xmx:QdMZa-vJRl87jDJY6VJYa2BYRetHWNowJ-KMVdweTv4yJUfHaNKfoQ>
+    <xmx:QdMZa_Va7mGGLcZDK_53F21zlTTnpY5CDfwqcUyiWJUQPJoTMOtyBQ>
+    <xmx:QdMZaynp7Jk9zdReHjc-1SOByYaYXZ_-D5fLAD6vZyqOn4MS6ehXRQ>
+    <xmx:QdMZayBv7rGkK0I7Izweop1KM6pd8rpdnUews5XTi3j9i4bFmvPXsQ>
+    <xmx:QtMZa6GrJyqSoyQJQi0rh8ij4ZoRKYVviUbEjjKfM9N_EnshcXo5UmgO>
+Feedback-ID: i9d664b8f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 17:16:27 -0500 (EST)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,26 +118,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209221145.1259129-1-jarkko@kernel.org>
+From: NeilBrown <neilb@ownmail.net>
+To: "Herbert Xu" <herbert@gondor.apana.org.au>
+Cc: mt4022@columbia.edu, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Mykyta Yatsenko" <yatsenko@meta.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "Shuah Khan" <shuah@kernel.org>,
+ "Thomas Graf" <tgraf@suug.ch>, "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+ linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, tz2294@columbia.edu,
+ "David S. Miller" <davem@davemloft.net>
+Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
+ lookups with IRQs disabled
+In-reply-to: <axka6jsj0el_pMLF@gondor.apana.org.au>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+  <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
+  <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
+  <axkYSTrGDgppjQvU@gondor.apana.org.au>
+  <axka6jsj0el_pMLF@gondor.apana.org.au>
+Date: Thu, 10 Dec 2026 09:16:24 +1100
+Message-id: <179685458474.34864.12946282341720380272@noble.neil.brown.name>
+Reply-To: NeilBrown <neil@brown.name>
 
-On Thu, Dec 10, 2026 at 12:11:45AM +0200, Jarkko Sakkinen wrote:
-> Concurrent time threads can see frozen_offsets before vvar_page is
-> published. Synchronize the froze_offset update with smp_load_acquire()
-> and smp_store_release().
-> 
-> Cc: Andrei Vagin <avagin@gmail.com>
-> Cc: Andy Lutomirski <luto@kernel.org>
-> Cc: Anna-Maria Behnsen <anna-maria@linutronix.de>
-> Cc: Dmitry Safonov <0x7f454c46@gmail.com>
-> Cc: Frederic Weisbecker <frederic@kernel.org>
-> Cc: Thomas Gleixner <tglx@kernel.org>
-> Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
-> Cc: stable@vger.kernel.org # v5.10+
-> Fixes: afaa7b5ac7c8 ("time: Allocate per-timens vvar page")
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+On Wed, 09 Dec 2026, Herbert Xu wrote:
+> On Wed, Dec 09, 2026 at 04:58:49PM +0800, Herbert Xu wrote:
+> >
+> > Question for Neil:
+> >=20
+> > Did this stuff actually end up getting used in the kernel? IOW do
+> > we have a concrete rhashtable user that moves entries from one table
+> > to another without going through an RCU grace period?
+>=20
+> https://lore.kernel.org/all/874lh0t1ls.fsf@notabene.neil.brown.name/
 
-Sorry, failed with git send-email first trial, thus resend.
+Well that is interesting....
+Partly because
+Commit: 82208d0d54ab ("rhashtable: detect when object movement between tables=
+ might have invalidated a lookup")
 
-Br, Jarkko
+says that the rhashtables functionality doesn't support
+SLAB_TYPESAFE_BY_RCU functionality.
+
+
+>=20
+> So it looks like it was initially planned for lustre.  Well lustre
+> still isn't in mainline.  So unless we have an actual user of this
+> feature, I'd like to remove it.
+>=20
+> Any objections?
+
+No objections.  Checking for actual users would need a bit of care but
+probably isn't too hard.
+
+Thanks,
+NeilBrown
+
+
+>=20
+> Thanks,
+> --=20
+> Email: Herbert Xu <herbert@gondor.apana.org.au>
+> Home Page: http://gondor.apana.org.au/~herbert/
+> PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+>=20
+
