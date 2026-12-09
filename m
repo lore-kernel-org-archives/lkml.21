@@ -1,63 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841700;
-	b=GYC6Hoxyu29h5P4A92jW3dQnmaW3uz7KKR4wGgBq/aGtw0v4EQphzPFbyvT1qWFa4x++
-	 nBLP7T3rfDrbuQUwmuNE7WAT4IwmRpcGqJIqkvUbEFbq7ZtjusfRrhf6ASyQLi5lawysD
-	 Ib9sgdyZbeCTz6BIYvkASiImMlNebMnqh8auTVB4MEfy7hA2Of8fT6cewEjgZbISqEYVs
-	 w8lTM7Wjxj/63QY4jHdX2K9djGqmmG5nnGOzSCQNV6wK+pgjMfhdlDyevpNVQzY+WHu3+
-	 IjecCTH+u631vkj3pgDFl1vcU8iSXRcZj16124mvYpTSNNESrZKgAlcvquP31SKjQhw==
+	t=1796841712;
+	b=Lw+YXezNucJn5XmoUzPrgAxAzTEfAe5YFuXsCBmnG64nGPqwz3gPWssij7ArZIS29Mvg
+	 Q4jDDcjFOI6sDx9CWIHu4gVVTrw3kwRxN2dpUKDVtPEFDBxVXOBxr0P8g4AeeV192o2uI
+	 p1Q3XeZjLLI/ZNohL/ChsddbHNkqJGKUiPgT6BPGu89g4JkTePKdN2XsWZkwIBsB/+erE
+	 F2YoOSh14wSZimCva0IpUMrL/x5BlOiuIYwQyufzz/L13jPtxqi6rfX/B+6zTZlznULv8
+	 13GAWNII+I2nbpZGi+lEnjxgqI0x1AXvlIps93qyhcgPFS/WgzBGGzUmb2CeKT+h3vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841700;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=2bzdRrTiEEW1jAdPvkD1FPTGMDzXzF7PxBIC0WCwTpY=;
-	b=21i1n0FEt+WQTeXR9/UTexpj0LYb4boeYUDBGIDSM93+F9b0q1VJmA9H91cwLZO2oRLz
-	 0zLIt06EzaxetrmuYcsyCiApTEQHqMq3TvY10XZtDoxkECd0cGKo4/dVrBlbE0QOq4iG8
-	 mOhpJ7Pdjt9WBF6IDQXfkYVY5SV8nFQQaPUbc3cazKXFUPX9VOjeRp3HeeKCDWBPxrWti
-	 IWjjrzgTDbNlDvwAPf5MhCJnwyiHfSRichH6bddotNb/OTVbq6iDSZePAQ6BeTbMnVNbv
-	 u4IAou4WQZhMC/uXhCGCa62r9UiMeTkE3K0DIa4dZ1XhVY65iF2hEpRiPipSjYTWcoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841712;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=+j1KI02i4P2LgYahQ0hA9a31LWoXR11idmWz1Te5dlM=;
+	b=xJUr4Z+rl5MsQSoy6OMw6gfNYwca5A9gOazM6InyIMLwdS6FcwPswNvqJPQTInEe4C1b
+	 fiDoNfAqx/7KHCEToWRp0pqX3+Bn2z4AWaB9tLziEy717J4U9yotpeck9zoufYEEgmxw6
+	 tNWS0sOEgEAfHRjlu0Ld2m1xcCxb3G6W6Ik7vKqUFDuQ9qVxaWfnxnI5WFeS7qGqieWa3
+	 hMvF14TYF5ND59ljG47UwJkhg2+3zZ5ZM89gsTt7F9jnVLPsGCKAwyeGkaGODoNVPAOfp
+	 Hr5mij6d38tBgBmNyng0cffB9Qul86nAU9I/s68zSDBXCCFt9xlT6tKA0tSGI26njlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tl4WFICN;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE4F3606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:41:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4F3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=guUEycJZ;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBDB606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EBDB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tl4WFICN
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EF2861476;
-	Wed,  9 Dec 2026 10:41:35 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F190C3F871;
-	Wed,  9 Dec 2026 10:41:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796841698; bh=N6H5rLjMW9OoQlGOMGG1KOfI2R0eyxbw+myl/zMy5pQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=tl4WFICNWcq9r4L6oaF/3/C/eaDLXu7mGD7WHjAkKDRr9lEkBIb11GD14ZUCcRSzl
-	 IhYZke4h6dp79dt1ct48KjtcAjz3N1ylA9G5CelQyGPN+SDsahGpgSPynGP6n97+OE
-	 uFT0mF1bKXk6HPmYWAdS2CaRiFvK+xOt8v8iq1KU=
-Date: Wed, 9 Dec 2026 18:41:34 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
- compat vDSO
-Message-ID: <axmg3oYcGYkp9Z0w@arm.com>
-References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
- <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=guUEycJZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796841711;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+j1KI02i4P2LgYahQ0hA9a31LWoXR11idmWz1Te5dlM=;
+	b=guUEycJZdKq8ExpmUwTxTM6wiVYhk0x1jn51JS03//9qe5i8riIHa/M+XBWZJX2eHdwkYx
+	ye7Qn1cP/ycOE8r+9GrXNTjNrAHYrxonJx1+nfzSc/87bvzN+X78s7KkXI3NHduGZ2fB92
+	WhStnvjXdlUPpBYd4XVVXlYxUT4x0Aw=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-655-oTmt3kkgOaWTUeAnRbhNaw-1; Wed,
+ 9 Dec 2026 18:41:44 +0000
+X-MC-Unique: oTmt3kkgOaWTUeAnRbhNaw-1
+X-Mimecast-MFC-AGG-ID: oTmt3kkgOaWTUeAnRbhNaw_1796841702
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 43BCE1965632;
+	Wed,  9 Dec 2026 18:41:41 +0000 (UTC)
+Received: from deparker-thinkpadp1gen2.rmtusca.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id CB898BAD;
+	Wed,  9 Dec 2026 18:41:36 +0000 (UTC)
+From: Derek Parker <deparker@redhat.com>
+To: bpf@vger.kernel.org
+Cc: dave.hansen@intel.com,
+	peterz@infradead.org,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	andrii@kernel.org,
+	eddyz87@gmail.com,
+	memxor@gmail.com,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	mhiramat@kernel.org,
+	oleg@redhat.com,
+	rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [RFC PATCH bpf-next 0/5] bpf: Read user floating-point registers from uprobes
+Date: Wed,  9 Dec 2026 10:41:35 -0800
+Message-ID: <20261209184135.2495101-1-deparker@redhat.com>
+In-Reply-To: <20261208213000.2441599-1-deparker@redhat.com>
+References: <20261208213000.2441599-1-deparker@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,137 +94,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAHk-=wgcro99UyPOiYs3dkjUW_iuUm51o3=-9pc=131dBDojQQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Wed, Dec 09, 2026 at 09:00:04AM -0800, Linus Torvalds wrote:
-> On Wed, 9 Dec 2026 at 01:27, Fuad Tabba <fuad.tabba@linux.dev> wrote:
-> >
-> > Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
-> > __ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
-> > that take operands with the "rZ" constraint. The compat vDSO includes
-> > that header and is built as AArch32 code, for which clang rejects the
-> > constraint:
-> 
-> Oh, interesting. I just copied the array_index_mask_nospec() case, but
-> obviously with the zero register case.
+Hey all,
 
-We got lucky I guess with this function as it didn't reach gas in the
-compat vDSO build.
+Apologies again for sending this patch series through, it was a much
+earlier draft that should not have been sent out and isn't
+representative of what the final series was meant to look like. To
+close out this thread, I have sent the final series I meant to ship:
 
-> So I get the feeling that pretty much *everything* in that header
-> should be protected by that
-> 
->   #ifdef __aarch64__
-> 
-> Or maybe this should all be written as macros? I do note that almost
-> everything else in that file is macros, but the new __ternary_nospec
-> stuff copied the array_index_mask_nospec() case which isn't...
-> 
-> IOW, I'd like this to be a bit more consistent and logical - because
-> the bug happened simply due to copying existing practice.
+  https://lore.kernel.org/bpf/20261209182601.2492487-1-deparker@redhat.com/
 
-Not a strong preference but I think a guard would be easier, covering
-array_index_mask_nospec(). Even if we turn those into macros, they don't
-make sense for arm32 vDSO.
+This series should be considered abandoned and superseded by the
+linked series. Sorry again for the noise here.
 
-There was a time when we had vdso/compat_barrier.h. It's still around
-but I don't think it has any effect as we ended up including
-asm/barrier.h directly and its macros get expanded before the compat
-one.
+Thanks,
+Derek
 
-I think we should limit how much we include in the vdso, or at least the
-compat one. Something like below (claude helped crafting it and
-testing). Not a fan of the guard in asm/barrier.h but we could introduce
-a generic vdso/barrier.h and include that instead of asm/barrier.h in
-the vdso code. Anyway, the quick hack, without dedicated vdso/barrier.h:
-
--------------8<-------------------------
-diff --git a/arch/arm64/include/asm/barrier.h b/arch/arm64/include/asm/barrier.h
-index a81bcdcf12bf..052ee1b35263 100644
---- a/arch/arm64/include/asm/barrier.h
-+++ b/arch/arm64/include/asm/barrier.h
-@@ -9,6 +9,14 @@
- 
- #ifndef __ASSEMBLER__
- 
-+#ifndef __aarch64__
-+/*
-+ * The compat vDSO is built as AArch32 code and includes this header via
-+ * vdso/helpers.h. Only give it the AArch32 barriers.
-+ */
-+#include <asm/vdso/compat_barrier.h>
-+#else /* __aarch64__ */
-+
- #include <linux/kasan-checks.h>
- 
- #include <asm/alternative-macros.h>
-@@ -255,6 +263,8 @@ do {									\
- 	(typeof(*ptr))VAL;						\
- })
- 
-+#endif /* __aarch64__ */
-+
- #include <asm-generic/barrier.h>
- 
- #endif	/* __ASSEMBLER__ */
-diff --git a/arch/arm64/include/asm/vdso/compat_barrier.h b/arch/arm64/include/asm/vdso/compat_barrier.h
-index d7ebe7ceefa0..eb8d001f4261 100644
---- a/arch/arm64/include/asm/vdso/compat_barrier.h
-+++ b/arch/arm64/include/asm/vdso/compat_barrier.h
-@@ -7,29 +7,19 @@
- 
- #ifndef __ASSEMBLER__
- /*
-- * Warning: This code is meant to be used from the compat vDSO only.
-+ * Warning: This code is meant to be used from the compat vDSO only, via
-+ * asm/barrier.h.
-  */
--#ifdef __arch64__
-+#ifdef __aarch64__
- #error This header is meant to be used with from the compat vDSO only
- #endif
- 
--#ifdef dmb
--#undef dmb
--#endif
-+#define isb()		asm volatile("isb" : : : "memory")
-+#define dmb(opt)	asm volatile("dmb " #opt : : : "memory")
- 
--#define dmb(option) __asm__ __volatile__ ("dmb " #option : : : "memory")
--
--#define aarch32_smp_mb()	dmb(ish)
--#define aarch32_smp_rmb()	dmb(ishld)
--#define aarch32_smp_wmb()	dmb(ishst)
--
--#undef smp_mb
--#undef smp_rmb
--#undef smp_wmb
--
--#define smp_mb()	aarch32_smp_mb()
--#define smp_rmb()	aarch32_smp_rmb()
--#define smp_wmb()	aarch32_smp_wmb()
-+#define __smp_mb()	dmb(ish)
-+#define __smp_rmb()	dmb(ishld)
-+#define __smp_wmb()	dmb(ishst)
- 
- #endif /* !__ASSEMBLER__ */
- 
-diff --git a/arch/arm64/include/asm/vdso/compat_gettimeofday.h b/arch/arm64/include/asm/vdso/compat_gettimeofday.h
-index a03e34b572f1..9ff3f4e074ae 100644
---- a/arch/arm64/include/asm/vdso/compat_gettimeofday.h
-+++ b/arch/arm64/include/asm/vdso/compat_gettimeofday.h
-@@ -14,8 +14,6 @@
- #include <asm/unistd_compat_32.h>
- #include <asm/errno.h>
- 
--#include <asm/vdso/compat_barrier.h>
--
- #define VDSO_HAS_CLOCK_GETRES		1
- 
- #define BUILD_VDSO32			1
--------------8<-------------------------
-
--- 
-Catalin
