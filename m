@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793642;
-	b=1U0TFXZDXKqsRaB9oMiZYI11xVpULJbiHI6J7uhFYPTF+03d+gT+DWjmJk2b2ISVgww4
-	 hI2oEFlA3GpKpEV/2j20Z91ze8bJV/eU1RrQkp2JWzh+sQlnBINM7WkMtrk6VShG5LfYF
-	 6nfssm9GUobP7xz2SI3DLbTJ+XY6mOVuPWhMxI5Gkyda0RU8wLq88mty7WRxczdemq9xa
-	 4ALGNIZOvAoNyI8vdmUNAWQkYATGFiUBJiPu3IfavO9TGgsHp0rbYlo7ju9HyAgMDJHO9
-	 x6EtWm5XTBSitIgc2YnIE6QC5yICFc16IsM7LS/UHhbusW5NTEOob8PuKA/H+7PR36g==
+	t=1796793643;
+	b=csj48MllnvEOtMvWJZjmgO7Ns1tWc1Uz0VXfzZbjF4jJmfhx6JnQB4ie7gX3Bi3/xypv
+	 blxNv41EeNjO25AptP3ubdnKwPtq2lk8hWUZYE18onJhfiQrp83S2oObKBXPBD8VudbFM
+	 nn3L1wVDa0a91uKw4zfjsj6rw1Ud8iOiTWYBJtlt/Tik2rdvaCxlWkgDHr3BZMhFKh/ot
+	 QlPdSzxKqQDfHtTqPUR2OZR22DPGknq6WiIffHc0V8R324yKAdK427C/u0TQIJvlccIXy
+	 rkcxeRikZussaxMIU2TnTt3IXuMGtLAqYUnlDpmDt8+tpig8iIaBVLUW4cHd9DMFMmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793643;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=6uLW1zKjh2mGt2YKZ5rnn8xC+/r3vDdIbNYtyZXoHxs=;
-	b=DyEn8ynIIY4pN3PZ6lXpAV5nSMQB2Qu1DPQHqeaqgzJpFczxhzwi9l9O7dsDfqAIBtEM
-	 WAdoCdRJdjN6rFsOQr1xl4/0EL99OC7CJwelYjwJ61i6tOJNB25tZGVq8KRfvVvTdpGK5
-	 0UobtRXz5HzVk2JBGsNFpoGgQPVj5l9Uh/2EMNYJdCI7DCSA1zjsxMKvXEUYTtDu+oMip
-	 roZFFBeWPxdxqPv+6VIY1/ND9tNjtE9DaePTes2kUqeYqONWe+W6XHU6pqBWLHNqz0p0j
-	 n7KXghV/Fj3pEAEO3LjgxG/yORfHvCLbSOXJL42O0sHFQZbz0gdh1ApLnRp+J7ZkYpQ==
+	bh=quBh8rnX2cpqWphyuiUw0iF2ce5KZIiWGzqSX5dTe+o=;
+	b=RxKOcHdJ8JWK/Qz+7YgiTu0sbkv8mUaqGqtwjUWQ+cXmND7HMN8Kfy2EUiyJvl+6piZD
+	 +bFAvurRLZ73gs9hWvYHbI5iJstDNbvgIaBNHofMb/0Ob23mhsmFraRXzz3D5HysCueLn
+	 GuBfpL5btbDxTbPDmRXSEdeW7Z9jzPCBFtzS2JxOZ0mYZBqB19djMqD2Ei70TZbccbyGH
+	 Kmy59l/9kJW9efnbkA4zeZjIE/M5zNDfaJN5F65rjVed6f/9dj6uerTrC9kipSFrF1NcT
+	 /MoQbla7pMeyz9iBiq5B8dy3ivt5ot2jzdwhtMzACyQw06CjtYdI3i9viJpSCcYYeCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT0mqLSR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzI+YLah;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10492606A69C;
-	Wed,  9 Dec 2026 05:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B72F606A6AF;
+	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QT0mqLSR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02451F00A11;
-	Wed,  9 Dec 2026 05:20:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzI+YLah
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C5D1F00936;
+	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793641;
-	bh=6uLW1zKjh2mGt2YKZ5rnn8xC+/r3vDdIbNYtyZXoHxs=;
+	s=k20260515; t=1796793643;
+	bh=quBh8rnX2cpqWphyuiUw0iF2ce5KZIiWGzqSX5dTe+o=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=QT0mqLSRrZ4ZYEp2nVQPP0EoE1jAQ5sMrnfxhkHeCnrV4PAFCVo0c2ExtfH22a3qP
-	 Do/Thm0htsJj/LUXKLD9G4Ybo8FP3ItvrL3m8qrCm04aHgjixB4E4Pg0Oe8F9r1kZ7
-	 Dsq0ApEEROCnpuA2NcQjdWVoFh5lZkL167oarvCot1jrC5opfhjp6l2jXtyZbjSSmd
-	 EnsN1iJNWZMzUVdlBPbpZd5AWdziobtPhEKLCecfzJIaIIICr2BwGsYhoirkf9tbs7
-	 hF2nqBMC0I2vocm2uU5HjA0BzPUpOXcx9YRYcqffqQoF2mIGHScccSVGlqrz2O6Rcd
-	 2AHlIXoiZGc8A==
+	b=bzI+YLahQ+Ej2PTiclcweGEEDLsk+0EZuE+jhU2TX7xoArgyrD30Jn3aAXaOQC32D
+	 v5QTbNZBrsaq27VzGv8H0yCl0pKhOkwdqw6TZKiWhCkowGhdIO3pngUtMtK+5qAIzF
+	 lTCrdHBsZe0eiTpOPEc9b3Ncf6SickmtDyTW7ZNyDY5OhlmlfbXG8c4b3sCAC8wbAA
+	 kZsQrLy5V4CvEKI2TTGekFLi3D7dI+fLLKUxweDztAT1K66KIeIU+sZg8/tj8u4xtW
+	 2Tg/Z+wEIYC+AgAsddVyhg5K4RODx1+pKV/kLdH0HaB1vG+2TCIToH8Cj04Bhu948u
+	 vm0kh70kqWxGw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3D1F3808236;
-	Wed,  9 Dec 2026 05:20:41 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B5D3808236;
+	Wed,  9 Dec 2026 05:20:43 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,40 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] xen-netback: size the queue name for multi-digit
- ids
+Subject: Re: [PATCH net] keys, dns: Limit the payload dump in
+ dns_resolver_preparse()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679364039.1636849.15906840180474779768.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:40 +0000
-References: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
-In-Reply-To: <20261202044203.292-1-chenaibing@cmss.chinamobile.com>
-To: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Cc: wei.liu@kernel.org, paul@xen.org, xen-devel@lists.xenproject.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179679364189.1636849.14597177507992215514.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:41 +0000
+References: <20261202123156.764901-1-x-professor@outlook.com>
+In-Reply-To: <20261202123156.764901-1-x-professor@outlook.com>
+To: Yingjie Wang <x-professor@outlook.com>
+Cc: dhowells@redhat.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, jarkko@kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed,  2 Dec 2026 12:42:03 +0800 you wrote:
-> xenvif_connect() names each queue with
+On Wed, 2 Dec 2026 12:31:59 +0000 you wrote:
+> With the dns_resolver "debug" module parameter set,
+> dns_resolver_preparse() prints the whole key payload, using datalen as
+> the "%*.*s" precision.  add_key() accepts payloads of up to 1MiB - 1
+> bytes, but vsnprintf() limits the precision to 32767, so a larger
+> payload hits:
 > 
-> 	snprintf(queue->name, sizeof(queue->name), "%s-q%u",
-> 		 be->vif->dev->name, queue->id);
-> 
-> QUEUE_NAME_SIZE is IFNAMSIZ + 5, which has room for a three digit queue
-> id.  The interface name can be 15 characters and %u can print ten
-> digits, so the format can produce 28 bytes including the terminator into
-> a 21 byte buffer.  gcc notices this in a W=1 build, and CONFIG_WERROR
-> turns it into a build failure:
+>   precision 32768 too large
+>   WARNING: lib/vsprintf.c:2659 at vsnprintf+0x1019/0x12a0, CPU#0: repro/284
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next] xen-netback: size the queue name for multi-digit ids
-    https://git.kernel.org/netdev/net-next/c/e0684dc62b4e
+  - [net] keys, dns: Limit the payload dump in dns_resolver_preparse()
+    https://git.kernel.org/netdev/net-next/c/72b2808b4db9
 
 You are awesome, thank you!
 -- 
