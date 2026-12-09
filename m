@@ -1,144 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796823313;
-	b=sn4DKx3OBTA27eXaqlDPWlaEFCvyye6FRJYWRWgBCsxhQ8BzU5Myd5Bkny2gOojhNkgi
-	 3hppFe16b/z18/9JtfHWeCDoji0hsqEuH7xZ1f4B1rxYWBmdtlRCJKc+/ptV9nABKzNec
-	 lNnCxwzZwEt3BSptMHbvGfnFFVqEfJi/BFs42z9puB5nT2h037ZHaYEFsrwJ60Y60G9N1
-	 I1jYvzpmwYSoFg5cOfOERVXW0thHrdIPcoWrAnHxRgL5Aqj4Nf8TgTauodgFS1zwvdqQ1
-	 6sgdpiwuxWbJxoAL7XF8ECOMXG8WNzDhXJv9laNetE2y9mGCVq5ruXulgNYtkPuerxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823313;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=qvXLEkLRYn5n+f3p2rftKML62FjiQN2z7QulknSuChk=;
-	b=pNpAB0vXxJx5yQ1cwLjT+CTr0dvov69AuLbHMHjU+EnB3nddl7dOSpdnE7DCuF2xCn2d
-	 0Ud9NRc0u4LWwmUKol53IsvrNJydIjKl6wJqCukJHT0SMpTc36fvtZtXrInb5J0In4jaA
-	 Tj9dtqjQDRk1F4nvV2Fgi3GjrW/li3Q/Okuze5QiFC4oUVoj7NHcjwSG0RTpYV2kfkeix
-	 2pGIp3P6Hc3xhO8VY6iZJ3AdhaFEJRUePhR6Qmib6n8oJgjci/txE1wQoPhNJLsRJ60cq
-	 rl9KGDAy9Czu5eBa7BPnylTKCHnECxLxSx1pJqn+OjKjwmdVykd1zMFgo9n7kztf2cA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=fh8PFbnr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.125.8
-Received: from TYVP286CU001.outbound.protection.outlook.com (mail-japaneastazon11011008.outbound.protection.outlook.com [52.101.125.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796823309;
+	b=NzJOAzq3olqS/0GjDx81aROHIVVJnRaE9/4JVtPNIkn3gUoN7gKEPkedsR6mCxF+p/0m
+	 /V4bFLMSdT/EvmTBvmoslekpq3g6rvZEcR9dy9SdwBGm7dhYeN6un09acGEc+SBVkxiW4
+	 6E8tSh18zuS2QYIB5jzE69fFOioARwUqfBR6emOVGO5HExM43Jhum3cz9h4kO6r2ihxdk
+	 /D6V16Sld7/1LBXwGGGaxhN/O0GAUlKL/w4QBjn4Qjkq7sIBu0RJW6s8X/7TWVqfrza0M
+	 y/c9iW0WrGP85ax5wYaCOCntSN4r5XPg3Agmsq8+gwXoBCEY4Bodrmln5mzDJxIMP7A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823309;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=J8N6zWfx+zYoaFCpqXYYhaj9ig86LYcfbB7g4uzJzqo=;
+	b=IgB6r2PmyA5Wnii7UH1rccPuXQRc+F20nOUCfjXxQr4mbcJyNWOhvrW8o5hIaMHmqUkc
+	 2qNJTiQ9k1hgLZj72kpYpQ/pXjnFB5gU0FdILS54l+6g+I6d6elEqR/dD2PD2/HHB7Vwx
+	 qrQJb9zmYdkMumrZtTa8h1OrD0PRkfUBVdkMWsVWIimgGLKW6mLaXduu/y4A2ELb1qjpf
+	 rz//b6US2107nc9gyW1nvobmETvCmaMrb5ZPjtSk6UByFRUeHkkfZWeBV/8QfmsCqfl8c
+	 RUp+DwjWZgqQQoBe5Y/c4arzzjVck262Vxne5Hl6bnZSrjqjfWYjMxu25xnVtFdMQYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yoxcu.de;
+	spf=pass smtp.mailfrom=yoxcu.de;
+	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=j4gFQWsG;
+	arc=none smtp.remote-ip=194.36.144.171
+Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D61606A69C;
-	Wed,  9 Dec 2026 13:35:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D61606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07C5606A32D;
+	Wed,  9 Dec 2026 13:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A07C5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=fh8PFbnr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J094SEMsDvo2QZ6AJxYYQ/hZxlN/sxVHTxZq3n73ar7BqZLylH3HXdS0/WQoJdYSnemhFd3LGpB7lqrdMPVfzybESWrJ/+SCQDyJ202FJDccYv/t/78pvv/7H3VRfQ9F/6vloycpkxENHbvZeKb3fFaK/beJEdtB7q+LykVPJuNq5kGcvq0eZwsQQFq1CAXjc1X+ncCt1ZgABgjtPAFghjtgGaNlxSh78GK1xD7b0/wQhXjCLQh4QO5LVC8LWby1SnYwokSEz/U82XciIwJsHubjCphEJpC5n37Yn8YtcSdWfFoVkJ8PMymtJEhRmqkGlO4+fsRE+GP06FCikwY+jQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qvXLEkLRYn5n+f3p2rftKML62FjiQN2z7QulknSuChk=;
- b=VnytZjXM5cYWfS9rM5pdFR/p0uycpj2yuDsxOvQHg52bWDpIk49QiD9jxha+RJ8WpIvj5Ylvi911Bz9MvFtRWIj9qtsx3x+LZr5WNX7y9wGMF4VwI/h/mWSYvwXOH5tZZXxqM9+llVhNLw/lIPrd1mUAtJo28jlezv989dvrqMRHQr7LE6VdqdyNb5xRj/006ibxs8aI5VMnKyfX6G+0RXVsNFOP6q8PUb+y79ImFTZHVcQF+ZY+f+7SEBaTzq/zC7WvtmbcZEe5ribl/ayeFlq33WD0ohVE+CKiAatEQeZ+KTnYiz9tFQA9xxslf12Lcd0PATdb0iExDAm+glcCSQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qvXLEkLRYn5n+f3p2rftKML62FjiQN2z7QulknSuChk=;
- b=fh8PFbnrZejR32yNrjZczR5wGtelImiKW3FEsJHcns59YlUq9l8XU/OL4Sa4/CbUAsylw/F/kEEhXGnS9VqQFflfch61qMNkIEH0EkxwVL8eiQeDG9VDJEm2T7QdpoOfvJhGhlVW8HDpf/8NsS32VfyYmkzS37QG8rjZDii4YpU=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by TYYPR01MB7119.jpnprd01.prod.outlook.com (2603:1096:400:de::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 13:35:10 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
- 13:35:10 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>, William
- Breathitt Gray <wbg@kernel.org>
-CC: "linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-Subject: RE: [PATCH v5 09/16] counter: rz-mtu3-cnt: cache count values
-Thread-Topic: [PATCH v5 09/16] counter: rz-mtu3-cnt: cache count values
-Thread-Index: AQHdh9UAVmSkIZOZeECVYbmvI1tCb7dUtHjQ
-Date: Wed, 9 Dec 2026 13:35:10 +0000
-Message-ID:
- <TYYPR01MB660386A4157FD000AAC09D7086552@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261209115939.3587933-1-cosmin-gabriel.tanislav.xa@renesas.com>
- <20261209115939.3587933-10-cosmin-gabriel.tanislav.xa@renesas.com>
-In-Reply-To:
- <20261209115939.3587933-10-cosmin-gabriel.tanislav.xa@renesas.com>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|TYYPR01MB7119:EE_
-x-ms-office365-filtering-correlation-id: cb6e9a80-3158-4f6c-9c42-08df55f93f0a
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|4143699003|261009223027099003|261021123027099003|261021121427099003|22082099003|18002099003|3023799007|56012099006|261102123227099003|261026121527099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- sd+IoU/+IxDfDBI0DpW+5m5JJEtUclgNfm0t1hFz8Fv8dFaTXeUDnbDorUjd6HgnssFZ6JRmb1So/Nh49OHLOgrZIrYeuylUe4TBBjH6dwOFpE3sFOECrhBoaVGMQpdzEbW7agWQDdLBITrrAL+qAEh8SLKN2ZYPdOQda2dxN0xpBSjI16SIo+xeAAK4B6OTd+0wVb579OALZICSPtvhP9oDqgQ9KiuOck3c3XgAW8MXAczQSvAZje9o9XAPpXzY7+fQLZzwO5eudQTcd7WbFjmQPUko7Fv/FeO/mO1/+zgKDWXq1Zl1hTNkumK7z0f7t9TksiQoZDLop+6DgYOeLTnt0Yjhcy36wRNJix8s2IaSdTZBiptmjKE/VxKcWLBXrCV0fvSrrKa8pBZK1lIcaD+kHv3tRKgvcGP/ahTc+gCBpgXBKLzyvt1167pyk8gQOsjrJsQ5OdsogYZWlS4zYP+CEMWo6g4tNmqNoGkFo608w/rLNMDW2KLw0TiP7L/HZO9aYJk0nn8nsLQALIy+Nykqyj3oFDZb0Hlu+m8z/Qt/fzNyRkd5oQMBXliM0YPiINnZ4T08SBATYXVkwiEbIItBG83E4bb01LNyf8J0We3xc4mcJSxc1xavT0ajF2/ZpMjvtES8TLzjL8/w1bF0FITIlV7ZicLHms6WTIF1Jg1emeyegdKxuixG4bF3GDae2VQhQR8G0KOVRxbq9Owe3X2uKYOincDDPVxabcigpmU=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(261009223027099003)(261021123027099003)(261021121427099003)(22082099003)(18002099003)(3023799007)(56012099006)(261102123227099003)(261026121527099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?G8UggC9Z/h85hfgx87Io6yDxyO5W4CCWvEUkFp8EK+agQtDA1/JeTT3/bVpt?=
- =?us-ascii?Q?8Vn8YTxG1t7DsLmFJw9h5NfoD3rfQ/5SDM1iF8Tx2zpKFxpUfxHgvjISFDz0?=
- =?us-ascii?Q?uVJ+ljIA8+lJZFXjH9QYJm+ulTAf1dzN4VKUQ0RW/7+aJc5+Y6wEZVMNmSoC?=
- =?us-ascii?Q?VqGykoJp1JXW/Vg0k/yh/OKMZ1VJJyTJ0qtswzSAz4IFjMxCMtUVzXUV10pL?=
- =?us-ascii?Q?wiP6O1xv8dG9QJ8a6ml5R+gcD7i93ZyaU4N94XtP0GhV9zlp64WFjk3h4BwT?=
- =?us-ascii?Q?ekf3d7yCSVtoblwAI+n6LN6X96290JuPR8XhGHba5aAxzA89iW1dfgxxHmnh?=
- =?us-ascii?Q?yKT6mIAheU2gdu0hFQEvOtljxGk7Xzm7E3A1Fm4cyYs0ATsZHZLDFmQJ10Zd?=
- =?us-ascii?Q?nHRap+yYN84WlR7lU0zk6bv4rfLSf2Y2uxMXJlxVgpOGBndRSju2cq+nQZ2x?=
- =?us-ascii?Q?yOvyTDZz8FcjT+9Tkz4cqKhwOrIXBA5fAu4hmQiZy13x0Tqpa5N0wqZFRXtU?=
- =?us-ascii?Q?ZAMst8pKHjseysn9PrqKIfdnzhIVQlksWpXsO521yEqhhSxjFh0Znk7NdEDF?=
- =?us-ascii?Q?uNgcP3Ss3Hx6FLt0QS2vTMayKYRjnAgOBC7QqATeBwZZi2jnfxEu2yVj4gEv?=
- =?us-ascii?Q?ZHHv8ZoGweVb0QeblF5oGWIfnL+hl2KjeFfpI8iCG4dgfyDtOwp7go6uIofG?=
- =?us-ascii?Q?7PB8LL7sZT73NkYfdlwgoU6YscgjcDWaGGDjDC6yOeRH/DuJWao9K04y42g5?=
- =?us-ascii?Q?afdWyITlCgfsvOHEuUy28ShQhaBd2S0z+ojKlyuvK659f1I2BXL/FjxJ18Pc?=
- =?us-ascii?Q?wlDhmMNlWDPoZ2GY5Ky1oOJb21ZS3xDmkJjPw0NmFTHRSQHxR0Wx4Qx+AfXg?=
- =?us-ascii?Q?yqf9Hs6PZbaxYY85IRKMgxB9rrrEc4VUX53RLcudOH8g95lEvT+fs2fIpOEw?=
- =?us-ascii?Q?fpDYRPtsKq/ngKAb4FSvLJ8yX2B55Kxr0O0oBPIwgXQp8H+2PLLo8DYlonpt?=
- =?us-ascii?Q?1I+N0ZiuUx9T3AtWi/S5ky5edAy23yErJizhIQJ7wDZBzYeOCoOzEVDfZQKd?=
- =?us-ascii?Q?H8KAqzuqH/K/x/Gg85vUKBWxwUglvl6xHdd0STtnk/2A71z/28cfykOBw2gl?=
- =?us-ascii?Q?apMx0qoBMfF4lmgpFDjOG+hecB/Do5WYZc4epUudpGPe6CH779BxX/UKKosx?=
- =?us-ascii?Q?qItzkxoIlOKFfFpPQ4Ti826k0KoOzk/lMCXWv04sgL86+gAVrMsS+bmBz6rs?=
- =?us-ascii?Q?x5TAii9FWdqOpQvcehPL8kLsOkr/C3DBgf5QGOecmmC7x8rgBKbzhCcK+HXV?=
- =?us-ascii?Q?bPHZHIoimXFjKUFvWx1pzHGLJ2d/PXm5rlImaLPwlq/SDYSY0UIRUkwdg3eD?=
- =?us-ascii?Q?E4DcZCQ8CEo0/0SDFx2qkn3gm7JS2/qb6WQ3bBaIsXMNnUr78zBPnZp24K0L?=
- =?us-ascii?Q?C01iDhzHXNM57NSD2Amqf7flTL8akbKIkmFEEdnXsZKLApWBFWROvQuvndND?=
- =?us-ascii?Q?IAuUE++D8a0hqfhqt3fCXCqi8Ltcz52UtzcYf12xnitWI0gbK8Bv9YrOUq60?=
- =?us-ascii?Q?POu+s8HQ7u5nA+XmyDVKxxagL6a9S7UvrdvoBC/v7uO54fDsTkEP8oimNpGM?=
- =?us-ascii?Q?DjL2NbD7rFuF08fuole2V62yTXCYt0Epznnk8KzdfSR0DbT1wXa1SaV9lsA3?=
- =?us-ascii?Q?N7v+JA/E0OFDL8MVpUtbj+FVMkV0nmwUkZDrJA7ZiCC32owJBOA7e5wEqwA1?=
- =?us-ascii?Q?MyZqt2KrfQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=j4gFQWsG
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BED8E1D87B5C;
+	Wed, 09 Dec 2026 14:35:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
+	t=1796823306; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=J8N6zWfx+zYoaFCpqXYYhaj9ig86LYcfbB7g4uzJzqo=;
+	b=j4gFQWsGzwSVaABjqYTszl6hn3YCwfRI/METeyFL/gYit2utLLFUoIM41rNooGE19R6UEh
+	c2dMnS6QL0aZUxFccxAXgHUoeskVOVzpxRvw+VHn6LelqNSKm9KLNohR4KjNFmsPSE7GiH
+	F1ohULQNSgOowu73Vew1yJCXwL/3yHFUbAGXp+KFpPycq8Y6LksRyW1loLLgb7N9e6HkQz
+	zp5n5v61DeclljAE9SYRoPfgOHH4qQXC3x+qTtKBUarfc1l0wvdfevBmN82dChK/+pmMdl
+	sgMWJvEjuIFP1Yn2vqQTOMQ7heXhTPkiGBq1dVGZXv919tLmQXquphgjiBEFfg==
+From: Michael Auer <mick@yoxcu.de>
+To: Jeff Johnson <jjohnson@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org,
+	ath10k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Michael Auer <mick@yoxcu.de>
+Subject: [PATCH v3 2/3] wifi: ath10k: configure the WoW action frame wakeup filter
+Date: Wed,  9 Dec 2026 14:34:47 +0100
+Message-ID: <20261209133448.1144601-3-mick@yoxcu.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261209133448.1144601-1-mick@yoxcu.de>
+References: <20261209133448.1144601-1-mick@yoxcu.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -148,187 +66,251 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cb6e9a80-3158-4f6c-9c42-08df55f93f0a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 13:35:10.2438
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: vZ2mby1VN5oOqv+btzfQ17Z3dmLAiOGXF55xvzvA5lTLP2qaESQZKKGKK1eaQ95//VHoWvRh6t4Oam7EIIfAywTfhR2qgSHQfWwYYZGQoyk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB7119
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+On WCN3990 almost every system suspend with WoWLAN enabled ends within
+a second. The firmware wakes the host with wake reason 38,
+WOW_REASON_ACTION_FRAME_RECV.
 
-> -----Original Message-----
-> From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-> Sent: 09 December 2026 12:00
-> Subject: [PATCH v5 09/16] counter: rz-mtu3-cnt: cache count values
->=20
-> If an MTU3 channel is used in counting mode, and then in PWM mode, when r=
-eturning to counting mode the
-> count value is lost because the TCNT register is overwritten by PWM mode.
->=20
-> To handle this issue, save the count value on disable and restore it on e=
-nable, and also save it
-> inside rz_mtu3_count_write().
->=20
-> To avoid writing the count value register when the count is disabled, and=
- to prepare for the removal
-> of the rz_mtu3_lock_if_counter_is_valid()
-> function which is susceptible to TOCTOU races because of the ch->is_busy =
-check, only read or write the
-> count value if the count is enabled.
->=20
-> Mask the count value to the channel's width before caching it, so an out-=
-of-range write to a 16-bit
-> channel is truncated the same way a direct register write would have been=
-.
->=20
-> Since runtime PM is ensured to be resumed if the count is enabled, drop t=
-he pm_runtime_get_sync() and
-> pm_runtime_put() calls.
->=20
-> Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+Qualcomm's own host drivers (qcacld-2.0 and qcacld-3.0) send
+WMI_WOW_SET_ACTION_WAKE_UP_CMDID, which sets the action frame
+categories that may wake the host. ath10k never sends it, so the
+firmware default applies.
 
-Reviewed-by: Biju Das <biju.das.jz@bp.renesas.com>
+Send it for station vdevs in ath10k_vif_wow_set_wakeups() with the
+values of qcacld-3.0: allow spectrum management, QoS, public, SA query,
+protected dual of public, WNM, WME, FST and VHT action frames, and
+ignore spectrum management Measurement and TPC Requests. A failure is
+logged and does not abort the suspend.
 
-Cheers,
-Biju
+On a OnePlus 6, 3 of 3 WoW suspends were woken within 1 s with reason
+38 before this change. With it, suspends last until a real wakeup
+(magic packet, pattern match or RTC). In a one hour idle test with a
+push connection the phone was suspended 87.6 % of the time.
 
-> ---
->=20
-> V5:
->  * no changes
->=20
-> V4:
->  * no changes
->=20
-> V3:
->  * no changes
->=20
-> V2:
->  * add struct rz_mtu3_cnt::count documentation
->  * mask 16-bit counter value to preserve behavior
->=20
->  drivers/counter/rz-mtu3-cnt.c | 47 ++++++++++++++++++++++++++---------
->  1 file changed, 35 insertions(+), 12 deletions(-)
->=20
-> diff --git a/drivers/counter/rz-mtu3-cnt.c b/drivers/counter/rz-mtu3-cnt.=
-c index
-> 2af39f9295b7..167213472e0b 100644
-> --- a/drivers/counter/rz-mtu3-cnt.c
-> +++ b/drivers/counter/rz-mtu3-cnt.c
-> @@ -67,11 +67,13 @@
->   * @ch: HW channels for the counters
->   * @count_is_enabled: Enabled state of Counter value channel
->   * @ceiling: Cache for ceiling values
-> + * @count: Cache for count values
->   */
->  struct rz_mtu3_cnt {
->  	struct mutex lock;
->  	struct rz_mtu3_channel *ch;
->  	u32 ceiling[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
-> +	u32 count[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
->  	bool count_is_enabled[RZ_MTU3_MAX_LOGICAL_CNTR_CHANNELS];
->  };
->=20
-> @@ -157,6 +159,23 @@ static void rz_mtu3_set_ceiling(struct rz_mtu3_chann=
-el *const ch, int id,
->  	rz_mtu3_8bit_ch_write(ch, RZ_MTU3_TCR, RZ_MTU3_TCR_CCLR_TGRA);  }
->=20
-> +static u32 rz_mtu3_get_count(struct rz_mtu3_channel *const ch, int id)
-> +{
-> +	if (id =3D=3D RZ_MTU3_32_BIT_CH)
-> +		return rz_mtu3_32bit_ch_read(ch, RZ_MTU3_TCNTLW);
-> +	else
-> +		return rz_mtu3_16bit_ch_read(ch, RZ_MTU3_TCNT); }
-> +
-> +static void rz_mtu3_set_count(struct rz_mtu3_channel *const ch, int id,
-> +			      u32 count)
-> +{
-> +	if (id =3D=3D RZ_MTU3_32_BIT_CH)
-> +		rz_mtu3_32bit_ch_write(ch, RZ_MTU3_TCNTLW, count);
-> +	else
-> +		rz_mtu3_16bit_ch_write(ch, RZ_MTU3_TCNT, count); }
-> +
->  static int rz_mtu3_count_read(struct counter_device *counter,
->  			      struct counter_count *count, u64 *val)  { @@ -168,12 +187,9 @@ =
-static int
-> rz_mtu3_count_read(struct counter_device *counter,
->  	if (ret)
->  		return ret;
->=20
-> -	pm_runtime_get_sync(counter->parent);
-> -	if (count->id =3D=3D RZ_MTU3_32_BIT_CH)
-> -		*val =3D rz_mtu3_32bit_ch_read(ch, RZ_MTU3_TCNTLW);
-> -	else
-> -		*val =3D rz_mtu3_16bit_ch_read(ch, RZ_MTU3_TCNT);
-> -	pm_runtime_put(counter->parent);
-> +	if (priv->count_is_enabled[count->id])
-> +		priv->count[count->id] =3D rz_mtu3_get_count(ch, count->id);
-> +	*val =3D priv->count[count->id];
->  	mutex_unlock(&priv->lock);
->=20
->  	return 0;
-> @@ -184,18 +200,19 @@ static int rz_mtu3_count_write(struct counter_devic=
-e *counter,  {
->  	struct rz_mtu3_channel *const ch =3D rz_mtu3_get_ch(counter, count->id)=
-;
->  	struct rz_mtu3_cnt *const priv =3D counter_priv(counter);
-> +	u32 count_val =3D val;
->  	int ret;
->=20
-> +	if (count->id !=3D RZ_MTU3_32_BIT_CH)
-> +		count_val &=3D U16_MAX;
-> +
->  	ret =3D rz_mtu3_lock_if_counter_is_valid(counter, ch, priv, count->id);
->  	if (ret)
->  		return ret;
->=20
-> -	pm_runtime_get_sync(counter->parent);
-> -	if (count->id =3D=3D RZ_MTU3_32_BIT_CH)
-> -		rz_mtu3_32bit_ch_write(ch, RZ_MTU3_TCNTLW, val);
-> -	else
-> -		rz_mtu3_16bit_ch_write(ch, RZ_MTU3_TCNT, val);
-> -	pm_runtime_put(counter->parent);
-> +	if (priv->count_is_enabled[count->id])
-> +		rz_mtu3_set_count(ch, count->id, count_val);
-> +	priv->count[count->id] =3D count_val;
->  	mutex_unlock(&priv->lock);
->=20
->  	return 0;
-> @@ -382,6 +399,8 @@ static void rz_mtu3_32bit_cnt_setting(struct counter_=
-device *counter)
->=20
->  	rz_mtu3_set_ceiling(ch1, RZ_MTU3_32_BIT_CH,
->  			    priv->ceiling[RZ_MTU3_32_BIT_CH]);
-> +	rz_mtu3_set_count(ch1, RZ_MTU3_32_BIT_CH,
-> +			  priv->count[RZ_MTU3_32_BIT_CH]);
->=20
->  	rz_mtu3_8bit_ch_write(ch1, RZ_MTU3_TIOR, RZ_MTU3_TIOR_IC_BOTH);
->=20
-> @@ -398,6 +417,7 @@ static void rz_mtu3_16bit_cnt_setting(struct counter_=
-device *counter, int id)
->  	rz_mtu3_8bit_ch_write(ch, RZ_MTU3_TMDR1, RZ_MTU3_TMDR1_PH_CNT_MODE_1);
->=20
->  	rz_mtu3_set_ceiling(ch, id, priv->ceiling[id]);
-> +	rz_mtu3_set_count(ch, id, priv->count[id]);
->=20
->  	rz_mtu3_8bit_ch_write(ch, RZ_MTU3_TIOR, RZ_MTU3_TIOR_NO_OUTPUT);
->  	rz_mtu3_enable(ch);
-> @@ -443,6 +463,9 @@ static void rz_mtu3_terminate_counter(struct counter_=
-device *counter, int id)
->  	struct rz_mtu3_channel *const ch =3D rz_mtu3_get_ch(counter, id);
->  	struct rz_mtu3_channel *const ch1 =3D rz_mtu3_get_ch(counter, 0);
->  	struct rz_mtu3_channel *const ch2 =3D rz_mtu3_get_ch(counter, 1);
-> +	struct rz_mtu3_cnt *const priv =3D counter_priv(counter);
-> +
-> +	priv->count[id] =3D rz_mtu3_get_count(ch, id);
->=20
->  	if (id =3D=3D RZ_MTU3_32_BIT_CH) {
->  		rz_mtu3_disable(ch2);
-> --
-> 2.56.1
+Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
+
+Signed-off-by: Michael Auer <mick@yoxcu.de>
+---
+v3: build the category map and the ignore bitmap from the
+WLAN_CATEGORY_* and WLAN_ACTION_SPCT_* names (same values), move the
+wake reasons to patch 1
+v2: unchanged
+
+The per-category array has 32 words, like the 2018 qcacld-3.0 for
+sdm845. qcacld-2.0 and newer qcacld-3.0 send 256. The fw-api defines
+it as a variable length array, and all allowed categories are below
+32. I only tested 32.
+
+ drivers/net/wireless/ath/ath10k/wmi-ops.h | 19 +++++++++
+ drivers/net/wireless/ath/ath10k/wmi-tlv.c | 47 +++++++++++++++++++++++
+ drivers/net/wireless/ath/ath10k/wmi-tlv.h | 41 ++++++++++++++++++++
+ drivers/net/wireless/ath/ath10k/wmi.h     |  1 +
+ drivers/net/wireless/ath/ath10k/wow.c     | 10 +++++
+ 5 files changed, 118 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath10k/wmi-ops.h b/drivers/net/wireless/ath/ath10k/wmi-ops.h
+index f3f6b5954b27..780c2947cc5f 100644
+--- a/drivers/net/wireless/ath/ath10k/wmi-ops.h
++++ b/drivers/net/wireless/ath/ath10k/wmi-ops.h
+@@ -179,6 +179,8 @@ struct wmi_ops {
+ 						    enum wmi_wow_wakeup_event event,
+ 						    u32 enable);
+ 	struct sk_buff *(*gen_wow_host_wakeup_ind)(struct ath10k *ar);
++	struct sk_buff *(*gen_wow_set_action_wake_up)(struct ath10k *ar,
++						      u32 vdev_id);
+ 	struct sk_buff *(*gen_wow_add_pattern)(struct ath10k *ar, u32 vdev_id,
+ 					       u32 pattern_id,
+ 					       const u8 *pattern,
+@@ -1422,6 +1424,23 @@ ath10k_wmi_wow_host_wakeup_ind(struct ath10k *ar)
+ 	return ath10k_wmi_cmd_send(ar, skb, cmd_id);
+ }
+ 
++static inline int
++ath10k_wmi_wow_set_action_wake_up(struct ath10k *ar, u32 vdev_id)
++{
++	struct sk_buff *skb;
++	u32 cmd_id;
++
++	if (!ar->wmi.ops->gen_wow_set_action_wake_up)
++		return -EOPNOTSUPP;
++
++	skb = ar->wmi.ops->gen_wow_set_action_wake_up(ar, vdev_id);
++	if (IS_ERR(skb))
++		return PTR_ERR(skb);
++
++	cmd_id = ar->wmi.cmd->wow_set_action_wake_up_cmdid;
++	return ath10k_wmi_cmd_send(ar, skb, cmd_id);
++}
++
+ static inline int
+ ath10k_wmi_wow_add_pattern(struct ath10k *ar, u32 vdev_id, u32 pattern_id,
+ 			   const u8 *pattern, const u8 *mask,
+diff --git a/drivers/net/wireless/ath/ath10k/wmi-tlv.c b/drivers/net/wireless/ath/ath10k/wmi-tlv.c
+index 01f2d1fa9d7d..57e6b10f7539 100644
+--- a/drivers/net/wireless/ath/ath10k/wmi-tlv.c
++++ b/drivers/net/wireless/ath/ath10k/wmi-tlv.c
+@@ -3713,6 +3713,51 @@ ath10k_wmi_tlv_op_gen_wow_add_wakeup_event(struct ath10k *ar,
+ 	return skb;
+ }
+ 
++static struct sk_buff *
++ath10k_wmi_tlv_op_gen_wow_set_action_wake_up(struct ath10k *ar, u32 vdev_id)
++{
++	struct wmi_tlv_wow_set_action_wake_up_cmd *cmd;
++	struct wmi_tlv *tlv;
++	struct sk_buff *skb;
++	__le32 *bitmaps;
++	void *ptr;
++	size_t len;
++
++	len = sizeof(*tlv) + sizeof(*cmd) +
++	      sizeof(*tlv) +
++	      WMI_TLV_WOW_ACTION_WAKE_UP_NUM_CATEGORIES * sizeof(__le32);
++	skb = ath10k_wmi_alloc_skb(ar, len);
++	if (!skb)
++		return ERR_PTR(-ENOMEM);
++
++	ptr = (void *)skb->data;
++	tlv = ptr;
++	tlv->tag = __cpu_to_le16(WMI_TLV_TAG_STRUCT_WOW_SET_ACTION_WAKE_UP_CMD);
++	tlv->len = __cpu_to_le16(sizeof(*cmd));
++	cmd = (void *)tlv->value;
++
++	cmd->vdev_id = __cpu_to_le32(vdev_id);
++	cmd->operation = __cpu_to_le32(WMI_TLV_WOW_ACTION_WAKE_UP_OP_SET);
++	cmd->action_category_map[0] =
++		__cpu_to_le32(WMI_TLV_WOW_ACTION_WAKE_UP_CATEGORY_MAP0);
++
++	ptr += sizeof(*tlv);
++	ptr += sizeof(*cmd);
++
++	tlv = ptr;
++	tlv->tag = __cpu_to_le16(WMI_TLV_TAG_ARRAY_UINT32);
++	tlv->len = __cpu_to_le16(WMI_TLV_WOW_ACTION_WAKE_UP_NUM_CATEGORIES *
++				 sizeof(__le32));
++	bitmaps = (void *)tlv->value;
++	bitmaps[WLAN_CATEGORY_SPECTRUM_MGMT] =
++		__cpu_to_le32(WMI_TLV_WOW_ACTION_WAKE_UP_SPECTRUM_MGMT_IGNORE);
++
++	ath10k_dbg(ar, ATH10K_DBG_WMI,
++		   "wmi tlv wow set action wake up vdev_id %d category map 0x%08x\n",
++		   vdev_id, __le32_to_cpu(cmd->action_category_map[0]));
++	return skb;
++}
++
+ static struct sk_buff *
+ ath10k_wmi_tlv_gen_wow_host_wakeup_ind(struct ath10k *ar)
+ {
+@@ -4272,6 +4317,7 @@ static struct wmi_cmd_map wmi_tlv_cmd_map = {
+ 	.wow_enable_cmdid = WMI_TLV_WOW_ENABLE_CMDID,
+ 	.wow_hostwakeup_from_sleep_cmdid =
+ 				WMI_TLV_WOW_HOSTWAKEUP_FROM_SLEEP_CMDID,
++	.wow_set_action_wake_up_cmdid = WMI_TLV_WOW_SET_ACTION_WAKE_UP_CMDID,
+ 	.rtt_measreq_cmdid = WMI_TLV_RTT_MEASREQ_CMDID,
+ 	.rtt_tsf_cmdid = WMI_TLV_RTT_TSF_CMDID,
+ 	.vdev_spectral_scan_configure_cmdid = WMI_TLV_SPECTRAL_SCAN_CONF_CMDID,
+@@ -4604,6 +4650,7 @@ static const struct wmi_ops wmi_tlv_ops = {
+ 	.gen_wow_enable = ath10k_wmi_tlv_op_gen_wow_enable,
+ 	.gen_wow_add_wakeup_event = ath10k_wmi_tlv_op_gen_wow_add_wakeup_event,
+ 	.gen_wow_host_wakeup_ind = ath10k_wmi_tlv_gen_wow_host_wakeup_ind,
++	.gen_wow_set_action_wake_up = ath10k_wmi_tlv_op_gen_wow_set_action_wake_up,
+ 	.gen_wow_add_pattern = ath10k_wmi_tlv_op_gen_wow_add_pattern,
+ 	.gen_wow_del_pattern = ath10k_wmi_tlv_op_gen_wow_del_pattern,
+ 	.gen_wow_config_pno = ath10k_wmi_tlv_op_gen_config_pno,
+diff --git a/drivers/net/wireless/ath/ath10k/wmi-tlv.h b/drivers/net/wireless/ath/ath10k/wmi-tlv.h
+index ea18ed8939db..1cb9e957658f 100644
+--- a/drivers/net/wireless/ath/ath10k/wmi-tlv.h
++++ b/drivers/net/wireless/ath/ath10k/wmi-tlv.h
+@@ -189,6 +189,10 @@ enum wmi_tlv_cmd_id {
+ 	WMI_TLV_EXTWOW_ENABLE_CMDID,
+ 	WMI_TLV_EXTWOW_SET_APP_TYPE1_PARAMS_CMDID,
+ 	WMI_TLV_EXTWOW_SET_APP_TYPE2_PARAMS_CMDID,
++	WMI_TLV_WOW_ENABLE_ICMPV6_NA_FLT_CMDID,
++	WMI_TLV_WOW_UDP_SVC_OFLD_CMDID,
++	WMI_TLV_WOW_HOSTWAKEUP_GPIO_PIN_PATTERN_CONFIG_CMDID,
++	WMI_TLV_WOW_SET_ACTION_WAKE_UP_CMDID,
+ 	WMI_TLV_RTT_MEASREQ_CMDID = WMI_TLV_CMD(WMI_TLV_GRP_RTT),
+ 	WMI_TLV_RTT_TSF_CMDID,
+ 	WMI_TLV_SPECTRAL_SCAN_CONF_CMDID = WMI_TLV_CMD(WMI_TLV_GRP_SPECTRAL),
+@@ -2202,6 +2206,43 @@ struct wmi_tlv_wow_add_del_event_cmd {
+ 	__le32 event_bitmap;
+ } __packed;
+ 
++/* Action frame categories that may wake the host from WoW, as in
++ * qcacld-3.0.
++ */
++#define WMI_TLV_WOW_ACTION_WAKE_UP_CATEGORY_MAP0		\
++	(BIT(WLAN_CATEGORY_SPECTRUM_MGMT) |			\
++	 BIT(WLAN_CATEGORY_QOS) |				\
++	 BIT(WLAN_CATEGORY_PUBLIC) |				\
++	 BIT(WLAN_CATEGORY_SA_QUERY) |				\
++	 BIT(WLAN_CATEGORY_PROTECTED_DUAL_OF_ACTION) |		\
++	 BIT(WLAN_CATEGORY_WNM) |				\
++	 BIT(WLAN_CATEGORY_WMM) |				\
++	 BIT(WLAN_CATEGORY_FST) |				\
++	 BIT(WLAN_CATEGORY_VHT))
++
++/* Per-category bitmaps of action codes to ignore (1 = ignore). Like
++ * qcacld-3.0, ignore spectrum management Measurement and TPC Requests.
++ */
++#define WMI_TLV_WOW_ACTION_WAKE_UP_NUM_CATEGORIES	32
++#define WMI_TLV_WOW_ACTION_WAKE_UP_SPECTRUM_MGMT_IGNORE		\
++	(BIT(WLAN_ACTION_SPCT_MSR_REQ) | BIT(WLAN_ACTION_SPCT_TPC_REQ))
++
++enum wmi_tlv_wow_action_wake_up_op {
++	WMI_TLV_WOW_ACTION_WAKE_UP_OP_RESET = 0,
++	WMI_TLV_WOW_ACTION_WAKE_UP_OP_SET = 1,
++	WMI_TLV_WOW_ACTION_WAKE_UP_OP_ADD_SET = 2,
++	WMI_TLV_WOW_ACTION_WAKE_UP_OP_DELETE_SET = 3,
++};
++
++/* WMI_WOW_SET_ACTION_WAKE_UP_CMD_fixed_param, followed by a
++ * WMI_TLV_TAG_ARRAY_UINT32 of per-category action code bitmaps.
++ */
++struct wmi_tlv_wow_set_action_wake_up_cmd {
++	__le32 vdev_id;
++	__le32 operation;
++	__le32 action_category_map[8];
++} __packed;
++
+ struct wmi_tlv_request_peer_stats_info {
+ 	__le32 request_type;
+ 	__le32 vdev_id;
+diff --git a/drivers/net/wireless/ath/ath10k/wmi.h b/drivers/net/wireless/ath/ath10k/wmi.h
+index b59ec3728f13..f1a560fb3447 100644
+--- a/drivers/net/wireless/ath/ath10k/wmi.h
++++ b/drivers/net/wireless/ath/ath10k/wmi.h
+@@ -944,6 +944,7 @@ struct wmi_cmd_map {
+ 	u32 wow_enable_disable_wake_event_cmdid;
+ 	u32 wow_enable_cmdid;
+ 	u32 wow_hostwakeup_from_sleep_cmdid;
++	u32 wow_set_action_wake_up_cmdid;
+ 	u32 rtt_measreq_cmdid;
+ 	u32 rtt_tsf_cmdid;
+ 	u32 vdev_spectral_scan_configure_cmdid;
+diff --git a/drivers/net/wireless/ath/ath10k/wow.c b/drivers/net/wireless/ath/ath10k/wow.c
+index 92af8bc63362..5fc68e6cdeb6 100644
+--- a/drivers/net/wireless/ath/ath10k/wow.c
++++ b/drivers/net/wireless/ath/ath10k/wow.c
+@@ -380,6 +380,16 @@ static int ath10k_vif_wow_set_wakeups(struct ath10k_vif *arvif,
+ 		}
+ 	}
+ 
++	if (arvif->vdev_type == WMI_VDEV_TYPE_STA) {
++		/* Without this filter WCN3990 wakes the host on action
++		 * frames right after WoW is enabled.
++		 */
++		ret = ath10k_wmi_wow_set_action_wake_up(ar, arvif->vdev_id);
++		if (ret && ret != -EOPNOTSUPP)
++			ath10k_warn(ar, "failed to set action frame wakeup filter on vdev %i: %d\n",
++				    arvif->vdev_id, ret);
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
+
