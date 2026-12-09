@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829375;
-	b=x/P7x5D3Uz4TZLyn+rwP50zzAAYHzCrVSPqVY2rlMN8kg5OA6dHg3/+4z9bo5IoDV7cC
-	 xrT/HJ46n0e9WonLOq9dEhDRfDeWkqGo4fFrRuST9cPldlo9PuK+mZFeRLIPCgtScwxaG
-	 /vVAsz2Rm8x2SPkHT1pTG7b2Gb6F/nGlyj4kRy1nXwnwphc6JkLsyBcf2Uv/pbp8b3o3V
-	 ZF4zOvD20RpFPsWBSzxSeURFqdixEfsVYvv/0k4ATw/ZPiItqQUZeAklkFg3IpUII66UA
-	 hOtXFAkDUoGW4ISJ8Qn/ePP+8aVIbApimfA99MyLvvkcXwaXiyTGu08LWafPhFl5ljA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829375;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=ZIOjdMRgX+UzSS3U3tbS7F99g5UZWnNdjlCS4wwYgO4=;
-	b=O/lAqwoUgLRRYi7b+4XpoIz7ILTiHZhxIP29g6FyQIkN9cAcgCbcetPUlzC4KI6+qCcc
-	 Z5u2Jk4uSEDuF00A/MwOqxxKDmeTQUplfY02bUtr7hk0PYbPAFspvrgsAYB1xN+Z1HNoH
-	 6HGi0UlOy/HONHOFibfGP0gWiTaMU+/SAbFOJhwzzfbOA2kjwzGHiNI0mvf8Sj5nese7b
-	 JPJiq28089SI8EIs1ARwSsH6NBKC5lp3F8maaUQPoTPfYpG86yW9SuqPeFJgfQqAeco8L
-	 JHP2byl4789oYrY50k73lS3ipYEp4YghJ+VGKfvqVIbFvu75cGpLWAuUTZuZ5CM89qQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoI+SJia;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796829435;
+	b=4wJKtMvs9Ya5s7JNRt03jaN5l637aYFjpkM1SIapTt2yYcWCk71OFqJpUgIF3J9rjNJf
+	 amoLx5RFAyjIalqXPWMAo4NYgIbfisJ3Yy9Dr1f1YKt941STut0y0rO67gWqcvjj4KXov
+	 KK1O+EB/Xy2bMuB1BGSkDuWMtcons73fpg120D6PYBzNKBjoXBzZd/Kbsz+5D6jI81ThM
+	 zgABvKF0wryMmEnY1TJ2+tN2oDUVSH6AgRp8XYvg7xjiS9vYKDJiB1tKS4QlUKASCpITr
+	 vfLpj2QWPy6IBypiVFzJCM7dlARLw+QaZ3EYxu357DEhuGSjEBQapwle+llXLwKy1og==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OvGYa+fyHBKh/jMaI5GTAu6qJT5epjNSffcyKMB3Ghw=;
+	b=ta6Eqpi/i5Qj1v5rMcOYRTvh8cxcVmXkeaxIATCwxDGKt8TiMgPDW8nOvQ3MsG8Fp45v
+	 f8NIV+TzyuEsunYyLynSi/jfNYjbwqTmUcpRsfApzqja+8q7tb1pn8IrLtGjEnRBoylbC
+	 Y+PB+uNjt+VbgaT1Y2zhq89zT+2g9vHIs/eMD6ccGENhXcoiKr7VwmpPN/1JM1I9ng9Ef
+	 qas9iKbvau55QimPBZl0X6j+n1af3E/dc8c5PDk2+ziQ4qC/BYRIyskHW5xYAYFInj1g+
+	 KIn4v+3SsllzMbAQ37wv7yDmZUdn4AskKxHg2r+blKUVhGOfsujbZNPWKbtU03utZ4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xafRKQdt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381A4606A31D;
-	Wed,  9 Dec 2026 15:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B0E4606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B0E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KoI+SJia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BD3A1F00A06;
-	Wed,  9 Dec 2026 15:16:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829375;
-	bh=ZIOjdMRgX+UzSS3U3tbS7F99g5UZWnNdjlCS4wwYgO4=;
-	h=Date:From:To:Cc:Subject;
-	b=KoI+SJia95NXP2vxa1kIhyyuvIwcgXqkBPstz/Tsazy8eVZYqlZMeTepcE/5FDn5C
-	 ymwvXXO3DgpISlWLxOGWJIToRSVnemHMZiV/YcS786c5g5I5m5x9ACO6ZRev8zgkdz
-	 o22FkEQqxx87AQSsVPeNKHAlUNvDBnkxR1GgywL9VNba3cLtM47RhEOX7kzuAh8tf3
-	 9YRhpjcwQJa0E88ZA2VkFgxlOzoL8ihZT2BBh1z8h2J1gQAULcck1nlR4uZMeJMzEL
-	 3DPSEoTCMUDnnCGLSo/Fn9duPjCO0zcMp18CoC+qJU++PZJVQfszb4ofdO+lN5y2U4
-	 T4aimRSYArl6A==
-Date: Wed, 9 Dec 2026 15:16:10 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Anup Patel <anup@brainfault.org>
-Cc: Anup Patel <anup.patel@oss.qualcomm.com>, Can Qi <qican5708@163.com>,
-	Kyle Zeng <kylebot@openai.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	SeungJu Cheon <suunj1331@gmail.com>,
-	Tan Chi <tanchi25@mails.ucas.ac.cn>
-Subject: linux-next: manual merge of the kvm-riscv tree with the origin tree
-Message-ID: <axlwuv4R1i_cd3Yk@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xafRKQdt
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67bee1f693bso883144d50.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:17:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796829434; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ouGs248a9B/9N61x4BUdPbFLYOa0WBJ1QCzatoJNkEIfTPm6bFNj7FXELA74Hwr6RP
+         xFUWDfo1+FaA3gjWkIdL6kjo6nV2On9iXIooCgHbPrQuriIYXx9lrNtd9rC1P23ImrHJ
+         ZRlUphOuIYZOxTwEtW9j/8Y0W3lXv8y747hHXIZW3JonRf6Y/BgiHrWqoK0SKqrXoxpB
+         NapHDzYmNmBysCyglVx/vOBvtT9CZQqgsb7dU8dL4gTdm1HIxExgI4XRBm8oCkjNRVI4
+         INke5WpZ61rT9aKOSbP39H4dmz0KrWS+T3RIKhBb4sbpmnP0wtCE8rm9wOXcyc+V6BGQ
+         avlA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=OvGYa+fyHBKh/jMaI5GTAu6qJT5epjNSffcyKMB3Ghw=;
+        fh=UWrzUn91iejonJgq56a1GEGKLhnykf1DSyF4/JPA6mI=;
+        b=aKhkkFR1vUKiQqA/lmrvXYokODsCAaS0GiSxvLkkJuq+zz0uozbCk0N9h3HIvLuooh
+         124EtXBBvTtz7t7dtIIiuWCQRoPPNTemR+ySV9ZQaRG0x9RJzWTQ5l1Jqr+NT4i5z4Wx
+         M/UgeTFRmY4X8CNbTD7RbgRmUiZBDjk6yqo3RbXsYpkwVV7MloM5agqxerH2mgUw4mL3
+         nSy8q0K+iBhowahF5BKXLcbtra+UXaVNAaFVkcidkncZRmR67YJkAASHASU24JxnLSD3
+         zkyg8ZXQyPL69DGClFfkto/ckNaDJtVs2+Xdd7f0KEVY22cRaU9lYREYStqcrmgsCsBS
+         ocbg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796829434; x=1797434234; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OvGYa+fyHBKh/jMaI5GTAu6qJT5epjNSffcyKMB3Ghw=;
+        b=xafRKQdt6ByUVne9MD5jOeyQvFerLFSqyQrrHrRIMiwDwiTOD9vkxDhWlnJxlBBc3z
+         vNvCV5BfFOKqSaHyrsPR0RohiL3JiPXNOMcfx/TY9ltgkUa054RouGVDB7h6UuRFSL5B
+         q8WV7Uj6D+bmyXEwIMZLjtr782IvGEbXRLesxDBINJ3vMf/tXxkptg38bt8Qi7lQsVhN
+         E+++vPEycU0wfXXyHEk0laNgkmYnMT+1GpolWZZNO8R3cOaiaIzWluj0bL/6u/M6nkGB
+         DraSoG3nvQwuOOPT/AfibDHuz8RAv5+CyrQlhvUtWCtF+AhDyDxV8o50Vw5Gk/cD+DK5
+         2gCQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796829434; x=1797434234;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OvGYa+fyHBKh/jMaI5GTAu6qJT5epjNSffcyKMB3Ghw=;
+        b=LoGQORZF7ZcVAZe8pa6wHDDJOyY1keEbhK4BnF8F+JN7X8sVaBBS+B5tMf7lW65rJE
+         vjmH0Lyc1LUHFPclmuu3+J9rs+eo/Laa8SZTUJOOkZDKYDrM22tgJ6KEqbc5vsP8uOAM
+         GScL+4diUikzYvT54GpGIAb++zoAzSXbE87HDxmEoulUp4IPJ8X2Pa5X7wK8bYS4DO9s
+         jhG2nOzZMVPZjfTamKzEa0ovI36U2CEc8Q463y6CReGQC0p9agiMRiKz2FH4WOzt7kF/
+         cNf7dVkUrjyuR2lfNOAsvKCg0erbtCWpnvrdOSGNU4Zeef574fQ73YtaPghSMRxZ0z+W
+         2XNA==
+X-Forwarded-Encrypted: i=1; AL+hErEV/DkFmXL9AqWSWE9RM+mFVCSp9K9mlFMsVgg9LeehtART1JSugWM9xi48kMNV1hbsXlCP0mv0/NMhK9M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81zNH5xBldtSmaEisWXfrubfSVb1Grh0+fdF74WsmWMCLx0SCh
+	XDEE08WgVfXX9DSTTotGzplhey4DBdLkz5AhMnvwgcgl05vmVoHySlYyQdcFgAE7QdIm6IdanYJ
+	nRfQ0ltUrKfgSdFMvktO16qNnRKsn1lc=
+X-Gm-Gg: AZFdTZe7sYb3EPlWWcgv3AVjoO2pKslZzOnt+GYVnTXW6V1Uh91EfMAaKvOA/uE5sJX
+	UbOOOzR/ZlVp0rYiOEAYSTNCHvZBJp9RsxjbBQafaxnUWMOsX1MbgvKAI8kMOItDThOyhq4eLBS
+	2fU3b/TWMpS63NDw2+bGJPBOl017PTAj2MrJrIDSpMTlXyhXZl/7tTbrxWQB9dYOuTEwfpQsN/i
+	Nsprs7878Qvjw7i8DGuLj3wvBzbnjHDCLwp5S+gt9cTHUurZiGnR308lwCK4e7xMfO6sB/u51bX
+	evR1Lu4drIZCZRSL4fX+98WpmDstCGASt6naSCeA/Fgv0U14Mc5bdjbMKU4NEvbxXsLtjtuzllT
+	XV2BahH3dfqZ/lc0B5kY9cFXR4htZ9unpDwpPJS54CbTEn33HqxAddz3hTd79gibv+8t7KPB0Kg
+	IQJNdhKznxrS5qldurTrlmqsEiMmBUJqAtWa6OHwGt1e51cd089y6uS4hktDo=
+X-Received: by 2002:a05:690e:801:20b0:67d:c29e:944e with SMTP id
+ 956f58d0204a3-6802db22bd2mr840482d50.48.1796829434198; Wed, 09 Dec 2026
+ 07:17:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,375 +105,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5xJGH6nsEzwig9pG"
-Content-Disposition: inline
-
-
---5xJGH6nsEzwig9pG
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261209-selinux-isec-igrab-v2-1-8758b9dfd660@jamessawyer.co.uk>
+In-Reply-To: <20261209-selinux-isec-igrab-v2-1-8758b9dfd660@jamessawyer.co.uk>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Wed, 9 Dec 2026 10:17:03 -0500
+X-Gm-Features: Aa3M54qSYz9OjYzBw1b-W4KgKBh-UHVLC2bjl9t3ci1Z7RpbXm9QAVvcqc5SvAo
+Message-ID: <CAEjxPJ7p+ia_n7HeooHD8R70Dy+k+CKfmh1mBuNzLdzTzaPkNQ@mail.gmail.com>
+Subject: Re: [PATCH v2] selinux: take the inode reference before unlisting it
+ in sb_finish_set_opts()
+To: james@jamessawyer.co.uk
+Cc: Paul Moore <paul@paul-moore.com>, Ondrej Mosnacek <omosnacek@gmail.com>, 
+	Al Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, selinux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+On Wed, Dec 9, 2026 at 9:28=E2=80=AFAM James Sawyer via B4 Relay
+<devnull+james.jamessawyer.co.uk@kernel.org> wrote:
+>
+> From: James Sawyer <james@jamessawyer.co.uk>
+>
+> sb_finish_set_opts() walks the superblock's list of inodes whose labellin=
+g
+> was deferred. For each one it removes the isec from the list, drops
+> isec_lock and only then calls igrab() on the inode, which it holds no
+> reference to.
+>
+> inode_free_security() only takes isec_lock when the isec is still on the
+> list. Once the loop has unlisted it, a concurrent eviction skips the lock
+> and the inode can be freed before igrab() runs, so igrab() reads freed
+> memory.
+>
+> Call igrab() before list_del_init(), while isec_lock is held and the isec
+> is still listed. An eviction that has reached inode_free_security() then
+> waits for isec_lock, so the inode stays allocated, and igrab() returns
+> NULL for an inode that is already being freed. The lock order this adds,
+> isec_lock then inode->i_lock, matches the existing callers: the
+> security_d_instantiate() path takes isec_lock before the dcache takes
+> i_lock, and nothing takes isec_lock under i_lock.
+>
+> Unlist the isec with list_del_init_careful(). inode_free_security()
+> checks the list with list_empty_careful() without the lock, and the
+> release pairs with it, so an eviction cannot see the isec as unlisted
+> before igrab() has finished with the inode.
+>
+> btrfs had the same pattern in btrfs_destroy_delalloc_inodes(), which
+> syzbot reported as a slab-use-after-free in igrab().
+>
+> Reproduced on 7.4-rc6 (arm64, QEMU, KASAN + PROVE_LOCKING) with a
+> diagnostic-only msleep() after the spin_unlock() and a tmpfs file
+> unlinked inside that window during the first policy load:
+>
+>   BUG: KASAN: slab-use-after-free in igrab+0x24/0x250
+>   Write of size 4 at addr ... by task cat
+>    igrab
+>    sb_finish_set_opts
+>    selinux_set_mnt_opts
+>    delayed_superblock_init
+>    iterate_supers
+>    selinux_complete_init
+>    selinux_policy_commit
+>    sel_write_load
+>   Freed by task 0:
+>    kmem_cache_free
+>    shmem_free_in_core_inode
+>    i_callback
+>    rcu_core
+>
+> With this change and the same delay, 40 of 40 in-window unlinks gave
+> no KASAN report and no lockdep splat. Without the injected delay the
+> window is a few instructions wide, and it is only open while a policy
+> is first loaded or a superblock is first initialised.
+>
+> This issue was found and the fix written with AI assistance.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 
-Today's linux-next merge of the kvm-riscv tree got a conflict in:
+Would appreciate a vfs maintainer confirming that this is correct but
+it looks right to me.
 
-  arch/riscv/kvm/mmu.c
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-between commit:
-
-  20bca73f7af4c ("RISC-V: KVM: Flush TLBs *before* dropping mmu_lock, e.g. =
-when yielding")
-
-=66rom the origin tree and commits:
-
-  8511a85fc7949 ("RISC-V: KVM: Use cond_resched_rwlock_write() in kvm_riscv=
-_gstage_unmap_all()")
-  4eb034a84c85d ("RISC-V: KVM: Flush TLBs before dropping mmu_lock when yie=
-lding")
-  a92e6041c5e5e ("RISC-V: KVM: Account G-stage page table memory")
-  4f1fbd1d4ab9b ("KVM: riscv: Only fast-path dirty-log write faults on host=
--writable leaves")
-  a5c12c6f1bcc4 ("KVM: riscv: Age G-stage PTEs locklessly")
-  e1cb56e36edee ("KVM: riscv: Free G-stage page tables after an RCU grace p=
-eriod")
-  64add6aa20af5 ("KVM: riscv: Age all G-stage PTEs in a GFN range")
-
-=66rom the kvm-riscv tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined arch/riscv/kvm/mmu.c
-index a0df19e924d9e,c2a1519741665..0000000000000
---- a/arch/riscv/kvm/mmu.c
-+++ b/arch/riscv/kvm/mmu.c
-@@@ -85,20 -85,22 +85,22 @@@ out
-  	return ret;
-  }
- =20
-+ static void riscv_mmu_resched_rwlock_write(struct kvm *kvm)
-+ {
-+ 	cond_resched_rwlock_write(&kvm->mmu_lock);
-+ }
-+=20
-  void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
-  {
-  	struct kvm_gstage gstage;
-- 	bool flush;
- =20
-  	kvm_riscv_gstage_init(&gstage, kvm);
-+ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
-+ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
- =20
-  	write_lock(&kvm->mmu_lock);
-- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-+ 	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-  	write_unlock(&kvm->mmu_lock);
--=20
-- 	if (flush)
-- 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
-- 					    size >> PAGE_SHIFT);
-  }
- =20
-  static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
-@@@ -205,15 -207,13 +207,13 @@@ void kvm_arch_flush_shadow_memslot(stru
-  	gpa_t gpa =3D slot->base_gfn << PAGE_SHIFT;
-  	phys_addr_t size =3D slot->npages << PAGE_SHIFT;
-  	struct kvm_gstage gstage;
-- 	bool flush;
- =20
-  	kvm_riscv_gstage_init(&gstage, kvm);
-+ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
-+ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
- =20
-  	write_lock(&kvm->mmu_lock);
-- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-- 	if (flush)
-- 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
-- 					    size >> PAGE_SHIFT);
-+ 	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
-  	write_unlock(&kvm->mmu_lock);
-  }
- =20
-@@@ -332,7 -332,6 +332,6 @@@ out
-  bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
-  {
-  	struct kvm_gstage gstage;
-- 	bool flush;
- =20
-  	if (!kvm->arch.pgd)
-  		return false;
-@@@ -340,53 -339,38 +339,38 @@@
-  	lockdep_assert_held_write(&kvm->mmu_lock);
- =20
-  	kvm_riscv_gstage_init(&gstage, kvm);
-- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHI=
-FT,
-- 					     (range->end - range->start) << PAGE_SHIFT,
-- 					     range->may_block);
-- 	if (flush)
-- 		kvm_flush_remote_tlbs_range(kvm, range->start,
-- 					    range->end - range->start);
-+ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
-+ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
-+ 	kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
-+ 				     (range->end - range->start) << PAGE_SHIFT,
-+ 				     range->may_block);
-  	return false;
-  }
- =20
-+ static bool kvm_riscv_age_gfn(struct kvm *kvm, struct kvm_gfn_range *rang=
-e,
-+ 			      bool test_only)
-+ {
-+ 	struct kvm_gstage gstage;
-+=20
-+ 	guard(rcu)();
-+ 	lockdep_assert_not_held(&kvm->mmu_lock);
-+=20
-+ 	kvm_riscv_gstage_init(&gstage, kvm);
-+ 	if (!gstage.pgd)
-+ 		return false;
-+=20
-+ 	return kvm_riscv_gstage_age_range(&gstage, range->start << PAGE_SHIFT,
-+ 					  range->end << PAGE_SHIFT, test_only);
-+ }
-+=20
-  bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
-  {
-- 	pte_t *ptep;
-- 	u32 ptep_level =3D 0;
-- 	u64 size =3D (range->end - range->start) << PAGE_SHIFT;
-- 	struct kvm_gstage gstage;
--=20
-- 	if (!kvm->arch.pgd)
-- 		return false;
--=20
-- 	WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PUD_SIZE);
--=20
-- 	kvm_riscv_gstage_init(&gstage, kvm);
-- 	if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIFT,
-- 				       &ptep, &ptep_level))
-- 		return false;
--=20
-- 	return ptep_test_and_clear_young(NULL, 0, ptep);
-+ 	return kvm_riscv_age_gfn(kvm, range, false);
-  }
- =20
-  bool kvm_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
-  {
-- 	pte_t *ptep;
-- 	u32 ptep_level =3D 0;
-- 	u64 size =3D (range->end - range->start) << PAGE_SHIFT;
-- 	struct kvm_gstage gstage;
--=20
-- 	if (!kvm->arch.pgd)
-- 		return false;
--=20
-- 	WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PUD_SIZE);
--=20
-- 	kvm_riscv_gstage_init(&gstage, kvm);
-- 	if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIFT,
-- 				       &ptep, &ptep_level))
-- 		return false;
--=20
-- 	return pte_young(ptep_get(ptep));
-+ 	return kvm_riscv_age_gfn(kvm, range, true);
-  }
- =20
-  static bool fault_supports_gstage_huge_mapping(struct kvm_memory_slot *me=
-mslot,
-@@@ -450,10 -434,10 +434,10 @@@ static int get_hva_mapping_size(struct=20
-  {
-  	int size =3D PAGE_SIZE;
-  	unsigned long flags;
- -	pgd_t pgd;
- -	p4d_t p4d;
- -	pud_t pud;
- -	pmd_t pmd;
- +	pgd_t *pgdp, pgd;
- +	p4d_t *p4dp, p4d;
- +	pud_t *pudp, pud;
- +	pmd_t *pmdp, pmd;
- =20
-  	/*
-  	 * Disable IRQs to prevent concurrent tear down of host page tables,
-@@@ -469,18 -453,15 +453,18 @@@
-  	 * value) and then p*d_offset() walks into the target huge page instead
-  	 * of the old page table (sees the new value).
-  	 */
- -	pgd =3D pgdp_get(pgd_offset(kvm->mm, hva));
- +	pgdp =3D pgd_offset(kvm->mm, hva);
- +	pgd =3D pgdp_get(pgdp);
-  	if (pgd_none(pgd))
-  		goto out;
- =20
- -	p4d =3D p4dp_get(p4d_offset(&pgd, hva));
- +	p4dp =3D p4d_offset_lockless(pgdp, pgd, hva);
- +	p4d =3D p4dp_get(p4dp);
-  	if (p4d_none(p4d) || !p4d_present(p4d))
-  		goto out;
- =20
- -	pud =3D pudp_get(pud_offset(&p4d, hva));
- +	pudp =3D pud_offset_lockless(p4dp, p4d, hva);
- +	pud =3D pudp_get(pudp);
-  	if (pud_none(pud) || !pud_present(pud))
-  		goto out;
- =20
-@@@ -489,8 -470,7 +473,8 @@@
-  		goto out;
-  	}
- =20
- -	pmd =3D pmdp_get(pmd_offset(&pud, hva));
- +	pmdp =3D pmd_offset_lockless(pudp, pud, hva);
- +	pmd =3D pmdp_get(pmdp);
-  	if (pmd_none(pmd) || !pmd_present(pmd))
-  		goto out;
- =20
-@@@ -590,6 -570,12 +574,12 @@@ static bool kvm_riscv_mmu_dirty_log_wri
-  			break;
-  		}
- =20
-+ 		/* Let the slow path handle host-side write protection and CoW. */
-+ 		if (!(pte_val(old_pte) & KVM_GSTAGE_PTE_HOST_WRITABLE)) {
-+ 			ret =3D false;
-+ 			break;
-+ 		}
-+=20
-  		if (!dirty_marked) {
-  			mark_page_dirty_in_slot(kvm, memslot, gfn);
-  			dirty_marked =3D true;
-@@@ -634,6 -620,7 +624,7 @@@ int kvm_riscv_mmu_map(struct kvm_vcpu *
-  	bool is_hugetlb;
-  	bool unused =3D false;
-  	bool writable;
-+ 	bool host_writable;
-  	unsigned int vma_pageshift;
-  	gfn_t gfn =3D gpa >> PAGE_SHIFT;
-  	struct vm_area_struct *vma;
-@@@ -718,6 -705,8 +709,8 @@@
-  	if (is_error_noslot_pfn(hfn))
-  		return -EFAULT;
- =20
-+ 	host_writable =3D writable;
-+=20
-  	/*
-  	 * If logging is active then we allow writable pages only
-  	 * for write faults.
-@@@ -743,10 -732,12 +736,12 @@@
-  	if (writable) {
-  		mark_page_dirty_in_slot(kvm, memslot, gfn);
-  		ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, hfn << PAGE_SHI=
-FT,
-- 						vma_pagesize, false, true, out_map);
-+ 						vma_pagesize, false, true, host_writable,
-+ 						out_map);
-  	} else {
-  		ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, hfn << PAGE_SHI=
-FT,
-- 						vma_pagesize, true, true, out_map);
-+ 						vma_pagesize, true, true, host_writable,
-+ 						out_map);
-  	}
- =20
-  	if (ret)
-@@@ -754,7 -745,7 +749,7 @@@
- =20
-  out_unlock:
-  	kvm_release_faultin_page(kvm, page,
-- 				 unused || (ret && ret !=3D -EEXIST), writable);
-+ 				 unused || (ret && ret !=3D -EEXIST), host_writable);
-  	write_unlock(&kvm->mmu_lock);
-  	return ret;
-  }
-@@@ -809,17 -800,18 +804,18 @@@ long kvm_arch_vcpu_pre_fault_memory(str
-  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
-  {
-  	struct page *pgd_page;
-+ 	int order =3D get_order(kvm_riscv_gstage_pgd_size);
- =20
-  	if (kvm->arch.pgd !=3D NULL) {
-  		kvm_err("kvm_arch already initialized?\n");
-  		return -EINVAL;
-  	}
- =20
-- 	pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
-- 			       get_order(kvm_riscv_gstage_pgd_size));
-+ 	pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
-  	if (!pgd_page)
-  		return -ENOMEM;
-  	kvm->arch.pgd =3D page_to_virt(pgd_page);
-+ 	kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
-  	kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
-  	kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
-  	kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
-@@@ -827,28 -819,38 +823,38 @@@
-  	return 0;
-  }
- =20
-+ static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
-+ {
-+ 	struct page *page =3D container_of(head, struct page, rcu_head);
-+ 	int order =3D get_order(kvm_riscv_gstage_pgd_size);
-+=20
-+ 	kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
-+ 	__free_pages(page, order);
-+ }
-+=20
-  void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
-  {
-  	struct kvm_gstage gstage;
-  	void *pgd =3D NULL;
-- 	bool flush =3D false;
- =20
-  	write_lock(&kvm->mmu_lock);
-  	if (kvm->arch.pgd) {
-  		kvm_riscv_gstage_init(&gstage, kvm);
-- 		flush =3D kvm_riscv_gstage_unmap_all(&gstage);
-+ 		gstage.flush_tlbs =3D kvm_flush_remote_tlbs;
-+ 		gstage.yield =3D riscv_mmu_resched_rwlock_write;
-  		pgd =3D READ_ONCE(kvm->arch.pgd);
-- 		kvm->arch.pgd =3D NULL;
-+ 		/*
-+ 		 * Keep pgd_levels unchanged for lockless walkers that already
-+ 		 * observed the old root.
-+ 		 */
-+ 		WRITE_ONCE(kvm->arch.pgd, NULL);
-  		kvm->arch.pgd_phys =3D 0;
-- 		kvm->arch.pgd_levels =3D 0;
-+ 		kvm_riscv_gstage_unmap_all(&gstage, true);
-  	}
-  	write_unlock(&kvm->mmu_lock);
- =20
-- 	if (flush)
-- 		kvm_flush_remote_tlbs(kvm);
--=20
-  	if (pgd)
-- 		free_pages((unsigned long)pgd, get_order(kvm_riscv_gstage_pgd_size));
-+ 		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
-  }
- =20
-  void kvm_riscv_mmu_update_hgatp(struct kvm_vcpu *vcpu)
-
---5xJGH6nsEzwig9pG
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZcLkACgkQJNaLcl1U
-h9CirQf/ZwTQsjv2g/GrPvfcu2Lz+yajwODqd3zo1k5oxkjz5SM2nDJ9F1VfV4Uf
-TPsqtyXsZqd3lq/Uayl/GIPOJVhws0VF6MJv8hgqDjcx35ZDP641ieIWiuZNYs2C
-YUMyfS9d1+/HJvrC8MJtpVEHTfVo7sKzt2Y9gb+StS5/bKUl7JPJngRwwcA3Vn2z
-pBfWCSWl/tzMnODfBjQPXE3HFIUDvlQF0Invhfvk+Gb/0G+AXjMQv5zWyXE639eO
-xx2sCyTpJbELIbMFBcY8IaltOlvHuMhEVAlzKOdLED2fwXtGj159Zhaunlhe0hJR
-cBQfxfO3VU8n+S+Br4WEY57WQYiiMA==
-=qGLV
------END PGP SIGNATURE-----
-
---5xJGH6nsEzwig9pG--
+> ---
+> Notes for reviewers (not for the commit):
+> - Reachability: the window only exists while a superblock's deferred
+>   inode list is walked, which is the first policy load or the first
+>   initialisation of a superblock. Both need privilege, so I am treating
+>   this as an ordinary bug fix, not a security report.
+> - The reproducer needs a diagnostic msleep() after the spin_unlock() to
+>   hit the window on demand; without it I have not seen it trigger. The
+>   diagnostic patch and the initramfs script are available on request.
+> - The new nesting is isec_lock -> inode->i_lock. I found no path that
+>   takes isec_lock under i_lock (every security_d_instantiate() caller in
+>   fs/dcache.c runs before the dcache takes i_lock), and the patched run
+>   under PROVE_LOCKING was clean.
+> - Found and fixed with AI assistance, per
+>   Documentation/process/coding-assistants.rst.
+> ---
+> Changes in v2:
+> - Add the missing Signed-off-by (Stephen Smalley, Sashiko).
+> - Unlist with list_del_init_careful() so the release pairs with the
+>   lockless list_empty_careful() in inode_free_security() (Sashiko).
+> - Fixes: 1da177e4c3f4. c9180a57a9ab only moved code that already
+>   dropped isec_lock before igrab() (Stephen Smalley).
+> - Cc Al Viro and Christian Brauner, as Stephen did on v1.
+> - Retested with the v2 code: 40 of 40 in-window unlinks, no KASAN, no
+>   lockdep splat; the original order still reports the igrab() UAF.
+> - Link to v1: https://patch.msgid.link/20261209-selinux-isec-igrab-v1-1-0=
+5173c1bbc4e@jamessawyer.co.uk
+> ---
+>  security/selinux/hooks.c | 14 +++++++++++---
+>  1 file changed, 11 insertions(+), 3 deletions(-)
+>
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 5f6a81868341..48b27fad02d1 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -601,10 +601,18 @@ static int sb_finish_set_opts(struct super_block *s=
+b)
+>                 struct inode_security_struct *isec =3D
+>                                 list_first_entry(&sbsec->isec_head,
+>                                            struct inode_security_struct, =
+list);
+> -               struct inode *inode =3D isec->inode;
+> -               list_del_init(&isec->list);
+> +               struct inode *inode;
+> +
+> +               /*
+> +                * Take the reference while isec is still listed: once it=
+ is
+> +                * off the list, inode_free_security() no longer waits fo=
+r
+> +                * isec_lock and the inode can be freed under us. The rel=
+ease
+> +                * in list_del_init_careful() pairs with list_empty_caref=
+ul()
+> +                * there, so igrab() is done before the isec looks unlist=
+ed.
+> +                */
+> +               inode =3D igrab(isec->inode);
+> +               list_del_init_careful(&isec->list);
+>                 spin_unlock(&sbsec->isec_lock);
+> -               inode =3D igrab(inode);
+>                 if (inode) {
+>                         if (!IS_PRIVATE(inode))
+>                                 inode_doinit_with_dentry(inode, NULL);
+>
+> ---
+> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+> change-id: 20261209-selinux-isec-igrab-39227db91816
+>
+> Best regards,
+> --
+> James Sawyer <james@jamessawyer.co.uk>
+>
+>
