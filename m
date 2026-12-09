@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836310;
-	b=lSl8hguWoTbXYt5xaG1EkIrueKDSppq6dSX8FQ7yYnlTsFGL8EMx1uLwLcuNB6QitN8+
-	 irjTmIrVJHOUPE2edelVPnj+gmpE2emJTyqwf4tewAz110P2m1d2SBqMLvw8oV4Syv0Rl
-	 hzVoWRqYRhvBwLXseh89fNKke88Gr604I7wTExJQy4JOeYcIvhu6jgMV14v+66ydMSuB3
-	 ZeG6nnJdTyy/m1pqgsVsFu6ZuKXr6p+4kRHbeT96dIe8KbII4HmBlaatuDj+VZqt5mHXe
-	 rSHyQA75mVOEbvYKNvUE6WVaVzBGT0nzA+DjOVoWM1iS/eauYKWOzuMJQrpsv3xK8/A==
+	t=1796836311;
+	b=nu5z1G5L1q5cdh/TeLAtqElifV39wEZ40C3iVC1Ei1B0zALhWC8ZW/QQ1ksfPrl9DqBC
+	 OgLcFzdMDeMD8ujGG8YhxtMnt5cGHXcnTejlOQU/IevCJzrsFls4L6Sm1VBwekI/TTZRc
+	 WQATAdcG+9zSCt1oEh5LoCZrkxORs60Rj1IJCKgnlaQDTHP6mAfZTkCvMO70gbcZt1O6b
+	 J2a66xr1X55u5xgFnqIIFQT981VBC5392/9OniQ0rhwKrPWSj5f4G7VTWwgos59KFyP/c
+	 /xjoHflSejk3WpCgP70DcGu4pvbttXu3SozviZzgYUnaTccuWhQZGxDE8SN898x0lAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836310;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=75kwI7CsJIxORtmXui6HHZxW0dCeDMWKw+abiLSUvSg=;
-	b=G+yej3s3oFGSp4es6DP1NJjCpmFhixP+EsVxADefLvR5SLcHgPZg61jWyCrDbuYq+88l
-	 IeZwn5JwJsLrqK5ACk/+00oJcB7u2YP9zqpyh2QWTSdPiwOs/1Q1haVLhH0dQsisBLq/H
-	 06Mkp5yUlxPTGXa8hlK/eGLS7Pn5uNf0Jujh7V7iTMDq7Vmtguh1g6tA2QYaS9pjV94Zp
-	 891YhJBid3LxSFiQ4pK3eTDydGq0cgbDiF+HL+fsz47H/bfc15QIjHts+OQvK2spCvkN4
-	 Uli7egSuSLZivHFmP+7BmXcOe5GHM9+xIXCQM578uUg0mp6POaVG/Fj3nQHBr8pDfWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836311;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ECSFEzWuDrBiNsL4JLKZfdM0e9errRNJZlle+iBf/gI=;
+	b=QO2NXkybvl7SqsKRNWhRP9FtdndBhZ2nrgQRv6Pvju+08JTI+KOSSBmVi4g+lZODfrnN
+	 YNxjZWIzjIt1a44lPGP9g6f44uyDujBVyjloJcjeOiZinTmWLMoHnE5t5LQRuoDvEKg0E
+	 HxqraLPdDiq1BlGQueVQj+I/Hx5BVYrP8KXnywGvzQnYWUVRttNq3W9xdEqNFmN5KBCat
+	 M2gnQH3Z/5RUXheO8UykdIzsu0fHkOivaqC3iBjwrHgF+y+NQ3BYOfVtpTmguP+PdTXqR
+	 oqAqCVCKr/M0h8xRMjWuZX+KM7XI5PAhWRtyOXMUIwVC6z3QuJ5B5XFpsl4Qjz6qlBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnW7hauQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mOuzo/or";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CACF4606A31D;
-	Wed,  9 Dec 2026 17:11:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B75606A33C
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GnW7hauQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799C71F0092B;
-	Wed,  9 Dec 2026 17:11:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOuzo/or
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C451F00A1E
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836310;
-	bh=75kwI7CsJIxORtmXui6HHZxW0dCeDMWKw+abiLSUvSg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=GnW7hauQ/MwlMpBF5Ua3ev//iX0uUaDqnt2VnE0XtnGe+AzImoJBWZwCAHuVEM2mS
-	 VkQ1Fw4U7xJw80ca8vYKPpOsLf7vgeIZlQnFVpq/9X+OKFcGeIFmYrhNuT71TGgo+3
-	 yx1HdJxVTSxLBnV0Q9cMmrinz6+SQO35Y54LuRHWrDWwngEbqhVMS/4GjYmLiHJCTz
-	 JdGc8MRcLIPhBh9wrveK1T3iqCzlvAc1E45gvEy/EXEgKqdnvQCOH/UGaL1cHfSR2r
-	 G8S5RjrQRczgvmh7qACyXaBrgoG53ziD53DOiJ0ycDUAH6n3yqqbMNU5FstoZLA6HP
-	 VwNBwAiYlHOFA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Pengpeng Hou <hppiscas@163.com>
-Cc: pavel@kernel.org, griffin@kroah.com, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130125011.75788-1-hppiscas@163.com>
-References: <20261130125011.75788-1-hppiscas@163.com>
-Subject: Re: (subset) [PATCH] leds: aw200xx: select REGMAP_I2C
-Message-Id: <179683630763.2771.4567927755329133421.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:11:47 +0000
+	s=k20260515; t=1796836311;
+	bh=ECSFEzWuDrBiNsL4JLKZfdM0e9errRNJZlle+iBf/gI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mOuzo/oruC/bT6vB63QtHp7yix5/wQeqYxtvojXHCrY5fPQEG501vMFqrBHsI/elE
+	 Ipa/tAE9QlOJxuSi6flEHJMuxGDc42OZEdiJ4TODe6KMruSWlfnGT8Am7/CYRrAvdI
+	 wVRQdN/FInZA/+hTlRvQ1iS4LGYOfSa9hMgusg3NycwGWuUxBBGoqAsB5Ljs2CYzu2
+	 tF3L6UL5fZuvnhE/mc8dVmBPvXZT9nTw943Agy5Ca1jPmGyWRpQloRn6+z5tQ/gvCC
+	 WqxqyPrNbwjfy1u7hjntiHLaAnIveFZwN0CPKF93ri67qP4NBz03pLz0DoLLxcCoaM
+	 UUoZjmCu6vpSg==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b00804c30aso454571fa.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:11:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEoPFxFEny6t1SpBRpdh894AZnj9Qlwi3APzQrSiS5KpdQQcYFWsDuoKdCJmuwA3q7kgtwMijJreD5hx4Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGBpXlG369ItQX+0P6dp34Z/6f0Lc4zrKAls5EgpFKnzsuria27
+	DNxrZH2W+3R29FSQ7bhw6zqk5a0zTMP034RdGat4ES8fwape65h1aL71AnB63m7ajQgaHpzH5vc
+	7w2zW2MnZy0I0A4rCjJGc70M2Mw3PayQ=
+X-Received: by 2002:a05:6512:3e0e:b0:5c3:a0db:76dc with SMTP id
+ 2adb3069b0e04-5c4218dd0d2mr15560e87.17.1796836310209; Wed, 09 Dec 2026
+ 09:11:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,27 +59,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+References: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+In-Reply-To: <20261130-rtl8365mb-ets-strict-v2-0-9639f6f40499@pengutronix.de>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 9 Dec 2026 18:11:37 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkEwRDTjaTQS9OxFE0QTarWZbw9W2krHZVTEdkxc40ZuQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oH5OmsJTulp_O4r9aYUz-UNU_mw_bkqdJXtauvLoXXBrmTJEG7g0Ypsgw
+Message-ID: <CAD++jLkEwRDTjaTQS9OxFE0QTarWZbw9W2krHZVTEdkxc40ZuQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 0/2] net: dsa: realtek: rtl8365mb: offload ETS
+ strict priority
+To: Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Luiz Angelo Daros de Luca <luizluca@gmail.com>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
+	=?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kernel@pengutronix.de
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 20:50:11 +0800, Pengpeng Hou wrote:
-> leds-aw200xx.c initializes an I2C regmap using
-> devm_regmap_init_i2c(), but LEDS_AW200XX does not select REGMAP_I2C.
-> The driver can therefore be enabled without the required
-> register-transport implementation and fail to build.
-> 
-> Select REGMAP_I2C so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> [...]
+On Mon, Nov 30, 2026 at 2:23=E2=80=AFPM Oleksij Rempel <o.rempel@pengutroni=
+x.de> wrote:
 
-Applied, thanks!
+> This series adds strict priority egress scheduling to the rtl8365mb
+> switch ports.
 
-[1/1] leds: aw200xx: select REGMAP_I2C
-      https://git.kernel.org/lee/leds/c/52bbc981322d
+The series:
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
---
-Lee Jones [李琼斯]
-
+Yours,
+Linus Walleij
