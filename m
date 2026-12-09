@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796819740;
-	b=ZNF0ofdcfTZL+xLvM6Xv4c7GB0xN5VeeydXJ6CFyjADLX0fx1/c9PuaDOl0qrDz8RMBW
-	 1pc8KPAvUhgNK4asKnKRLBeF+QqQr4POZMl8kkyjnlOTpG1I7BHA2LMEQok/dfcIgx9za
-	 btCRdrmovtypJSeilJW/6NlPUcpEaxlzn+O2SzRED5b2VeUMAOFM7vq7SB9B1MTfYgFq4
-	 dFTwDPdPx3n96EABojxIYrODzJgvtdDSbvwz8FthsQ1QQ76dbhxg85L1xTt3jHYGwE1oI
-	 TgKLGpGAUe4WVoiKdF8iTwmlphq04GEx2z3+sXPzenlWcwhp/5S0+no0UwEbggigpiA==
+	t=1796819765;
+	b=P2BSLWgPy05j5DStIyQlPcbrbKiE3c9/Kdvf8K/jcKqImymy0B8wdkWY4qWMH9YUQtru
+	 4AvHqD+k5h04J1UO9aBs9b6wfIUlcCvrsGDQitTqhncvIAbRDLxLIOeyZXGwBYVS3hvZP
+	 +/6q2bJ+OvJx5mvaE77GNvIM/zPuz1mPP1sgMlBLcBOBriHVYWAVbPq+jjgxJrgLZJ3z8
+	 QmGiMK/CWSkCw/ec/ubSfDl8MVPN4LKi63Xv0vKv2ojVbfxPgUq61AMaI+h/fh+FZX6+Q
+	 zU7n6XG7IAy2px5QoA7bEuQSQ9V3kt/NoUgkyXv1BMBratFE3bJ2jve18IKfCdiG6ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819740;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=IUNjt/TJNonEeH/0ZfT6tjMTKJ54VoTOJ/oIsDarTqw=;
-	b=cmAgs30R6KGXH8qhrQAwSuO8jZip8hQX52Ofc+vCqd/F3UPRueQ3/I7W7Vr2NSiFl+Bs
-	 tMKEQVUq8iV/i8K7aIcNZVrP2Bgf2PkALYdgOTsctzH0otS1h4AzwSAX4dhw1R2/8SVHG
-	 Atbql4EYrd6JM4vqz4upWh4QNR1qqXY9bvIYwNuser5gPYjL9txyxuK4OvHzy2ngfvkFc
-	 NE3iWrYlsgRyBq3v7CX81OA0tVAp1YsgMeW2KWNcwNm2VUQsBZtMb2eizndMjGLbfPuzC
-	 WEX0fZLzGkAaFL1LEtRXiGlQ0b2ZN+7I8gAn23YP3dLwzHONJrrS/0o2xCHwK+ayYQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819765;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=hfc8TrLY7+ffputfAbOMiMjskIEgEZlXzMXsyD6Igvs=;
+	b=ruKJ0XlSNIxB0XAZmcGGn/0SK2bJOT/qWLL71CuXvrGlSnGbAJ/8yiVhY45Ka3BMYE98
+	 rFkZ6xdoU25kUASCBY89zM76Oap6tesi+fhtBfiUjYSRajLoZlFkHRyYSzY7oC4UTnqC0
+	 2gqqO1Eiwblg22QFppE/5RZ/0gA0J3L/+CPL5Gra9gK4zIAqQ+jOWjvAj3Ks3l4X3j/W4
+	 uQQriN1jk9AVS4fxw6SxwjdAAwpaWjU0L0T4Jg5joa6u+x3VJSE0dayhJEDbBOrrMATw6
+	 XwPi1QH53+OECcuMTUHzE0QnfDw7ICCqEdZ9VP/ozqpekdUib/8VS7u8wS4RWo4Ho4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.198
-Received: from mail-oi2-f6.google.com (mail-oi2-f6.google.com [74.125.231.198])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=P3ZFMBN3;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A113E606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:35:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A113E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f6.google.com with SMTP id 5614622812f47-550f311b527so299851b6e.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:35:39 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796819738; x=1797424538;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54374606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:36:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54374606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=P3ZFMBN3
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso5876305e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:36:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796819763; x=1797424563; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IUNjt/TJNonEeH/0ZfT6tjMTKJ54VoTOJ/oIsDarTqw=;
-        b=VwfhEXgVkK76lPPmL6F+k+25kVuoFoOsZB43Ve/NBcNlR1C4lXwpYar8iQRSSXZrd4
-         cBoFegy7GK31m+g/lXwbXuBrrtQCteWgCe04VEwCpN0o14bTFBw0mfvkKF8q7U0vBGLo
-         ElqTxPLv6jUMmstptfpNnkIdT90SHxfL8qfPtw7tMLRd+/Bs63TVYY1BVpx+giAuONrA
-         uji1vGN1lh39x0acWPXx9jL8u88y582TY+oBPv8YqYoaKFSemZiE2v/dGkh+cUa/HNIA
-         RKFf6zV5CFGDFTlSQla6moNBg6umvEIRbYabDhZJdJ0z06lo1HopbrwDrqg6+n8SoXn/
-         cGZA==
-X-Forwarded-Encrypted: i=1; AL+hErGAawO9XpX1d8unSFtfA7NTprk0bPPVFnRfNEJxejzrqvrTmygcg8OwwAwIO28eEQJ16gk9TL4xifrvw/Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cXevpMlDJGZ9HVosPOpmNPYueI5mlWiC4UMfJeU+ycc5u8YXi
-	Ba9scbRuBDm+I2c7c6LDvWFCqi0qh0+u2rZz/mtmFMJb4EXkAR3ej/q46G/zp3lwir/w7DIB7sR
-	expEZGtkLjoOVY6Hka8SS7Ii4LYI5XlGptfZbtL9tg1nsDgK0gorFl64eGIE=
+        bh=hfc8TrLY7+ffputfAbOMiMjskIEgEZlXzMXsyD6Igvs=;
+        b=P3ZFMBN3fKJQXf6vStW3BOkUHxzxv24DT5UJ62+/KVXp2MR2tIzOqjbf4LS7BJszjj
+         lNtFMUs8FMsTLdIELXdXMU9/E+QcEkkzCizS/jepopgJjqLLjbDijvvfA7LbQegGHZN5
+         tFpJ+MNbtC1deS7OdFAxAyTxKVdcwVsHfSp9B3q/3M7Ql4IQkKzOqp2jm2YKLBumJe0A
+         M6UVof25JgsJWeZYdBM1lvtzkqK0NGWChULOwMM23GGv9y+ZMk8tQs3Ep8iyRZhFjg4P
+         JSIcXr7iLrGNDIjf96cL0lT3uENTM7RW2D3c4z/9L8a/hXCWFmzviHttkXe+Hk9NLGez
+         eQnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796819763; x=1797424563;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hfc8TrLY7+ffputfAbOMiMjskIEgEZlXzMXsyD6Igvs=;
+        b=2ltMbEJYaCK71Cmo8xBjbO027RJru3clnS35Y1wxJ4mQJXDLBTI+3csrpC0vSl8e+Q
+         3I62hH5H60RoxP/sXM/X0z5EyzT8YKD25cIdllW3vPVkDeKD/Tct4HU+QjcLub+v0XmU
+         espGNuT3PcOTvFIJGpFgiCkNYUS7G81L1z61flXtBhCmkcZAP70Wj0ARuM6fUqFTBwXK
+         pTD3n1zdzP5OtELbmCRp8EyhaDndBA/LwvQm2Ak2UP+EpmohexFE68FwiQcwImLGQrtW
+         P7E3TNA6BbJFO60TlwgHKpac2lRSlw8Zswp2jh/llPxUaxQXMEBOAhLh4id6sMm0QuSB
+         w4ug==
+X-Forwarded-Encrypted: i=1; AL+hErET4p6lI8NI7vuVb/2xQdx0N+mMxjI0XHpTA8GHXPDvi0OKlO2BKqU/lY4oHAxUzTEwo2zvVlgSKOBO9eg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YObfJwVhy5t3rACi5ZVc6D652wThQYynC7YwcVvZHjlIkQay0
+	YFkpOUwLvFOdB1IJwgOjLSTT/0G8VTsJ26zgjcApYM2N/wHgQatb6M5+SD4UOIV4/kI=
+X-Gm-Gg: AZFdTZeihmd9k2yVIuWmpnGdAWi7ZW8BoBZ8zKs6Zx3r3kOg2QATHCvtVUK4BEp3u2E
+	QVUL7IxfnDVBFmLf38C+joX30DDAH7s+uA4iffIpdkByCtNEHVlWaUtxvWbMgMviE0CTJf7FdXE
+	O2j0+VWsmul8aNu7Gqzrn5yA6RbK2ezkTvkKA/+Z3Fox3nAvuV3Xh3Lh74oExDZdBbfdIyy6h2T
+	yqarhsdrYCv6GzXY3nO0BdVo7B/jwiaW/VS3UkQOBHaESj0PC+bpjB3wC2dZRJ0VWOj3vVPKVRi
+	jO9Kcda8YdOLY8mwUslCs6hkPR9C4wX1PHkW+6evDSDFZ7mBBZdg44DRBvNP5O9WntMm+hQPKLN
+	XdZpHqspZUAe5ZKxOvNuYzeqp5J2JBLefiM1H7IwNZeSt7W4m+nckQ85r+cqWPcnivvu4LYUrgC
+	U4t+Wg2CbaZIVbbmd4U95yB7Q3HsOND6CEgGUcNTA53QDAK5RArySx6wUtlF1kySXZ9a/imsSzo
+	Z/4WxpKZ9BcgK44nBnuu0xEwqz0vEBRKNctfszXMfa9qWRsuVWIRYMqdH5DbyfZ40xhbq5zTDRI
+	ERjWr9BvTFECyHJNJK3DL/++s93qPDUuoxhLf0T9BTzgGzZEaakvoIlo5wVIlj7FmA==
+X-Received: by 2002:a05:600c:1e22:b0:4a1:88de:9e8b with SMTP id 5b1f17b1804b1-4bc0ed3ba5cmr52517325e9.5.1796819762545;
+        Wed, 09 Dec 2026 04:36:02 -0800 (PST)
+Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c81365sm6158144f8f.52.2026.12.09.04.36.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 04:36:02 -0800 (PST)
+Message-ID: <0a5fe3b6-0319-4448-9839-c110d6f51bab@suse.com>
+Date: Wed, 9 Dec 2026 13:36:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,199 +92,476 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fe4:b0:573:d802:fc1 with SMTP id
- 5614622812f47-57f93dabd84mr2222035b6e.30.1796819738568; Wed, 09 Dec 2026
- 04:35:38 -0800 (PST)
-Date: Wed, 09 Dec 2026 04:35:38 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b194b1a.032c4f57.1554a0.0003.GAE@google.com>
-Subject: [syzbot] [net?] possible deadlock in ptp_clock_settime
-From: syzbot <syzbot+4b6ee86c06554b4267ff@syzkaller.appspotmail.com>
-To: 25031212117@stu.xidian.edu.cn, 26031212468@stu.xidian.edu.cn, 
-	anna-maria@linutronix.de, byu@xidian.edu.cn, frederic@kernel.org, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/3] module/kallsyms: sort text symbol indices and use
+ binary search
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: linux-modules@vger.kernel.org, Sami Tolvanen <samitolvanen@google.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ Daniel Gomez <da.gomez@kernel.org>, Aaron Tomlin <atomlin@atomlin.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Jordan Rome <linux@jordanrome.com>,
+ Viktor Malik <vmalik@redhat.com>, Petr Mladek <pmladek@suse.com>
+References: <20261118145125.29399-1-stf_xl@wp.pl>
+ <20261118145125.29399-3-stf_xl@wp.pl>
+Content-Language: en-US
+From: Petr Pavlu <petr.pavlu@suse.com>
+In-Reply-To: <20261118145125.29399-3-stf_xl@wp.pl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
+On 11/18/26 3:51 PM, Stanislaw Gruszka wrote:
+> Module symbol lookup via find_kallsyms_symbol() performs a linear scan
+> over the entire symtab when resolving an address. The number of symbols
+> in module symtabs has grown over the years, largely due to additional
+> metadata in non-standard sections, making this lookup very slow.
+> 
+> Build a separate array of indices to core text symbols and sort it by
+> resolved address during module load. Binary-search this array for core
+> text address lookups to avoid scanning the entire symbol table.
+> Sorting only the index array preserves symbol-table order for existing
+> consumers.
+> 
+> The additional module load overhead is small. In repeated module load
+> tests [1], this change increased load time by up to 4%, depending on the
+> kernel configuration. No measurable increase was observed with cold
+> caches or with configurations enabling other features that increase
+> module load time.
+> 
+> Sorting could theoretically be done at build time, but would require
+> reproducing the kernel's symbol address resolution. Keeping that logic
+> in sync with the module loader would be error-prone. Build-time sorting
+> would also increase kernel build time, contrary to recent efforts to
+> reduce it [2].
 
-syzbot found the following issue on:
+I suggest dropping the last sentence about not wanting to do the sorting
+during the build because it would increase the build time. As you point
+out, the problem is that the module layout isn't known until runtime. If
+it were known at build time, the sorting should definitely be done then,
+so that it is performed only once.
 
-HEAD commit:    065bc586f60a Add linux-next specific files for 20261207
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-console output: https://syzkaller.appspot.com/x/log.txt?x=116772e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=c332b09e9212ff63
-dashboard link: https://syzkaller.appspot.com/bug?extid=4b6ee86c06554b4267ff
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+> 
+> The improvement can be observed when listing ftrace filter functions.
+> 
+> Before:
+> 
+> root@nano:~# time cat /sys/kernel/tracing/available_filter_functions | wc -l
+> 74908
+> 
+> real	0m1.315s
+> user	0m0.000s
+> sys	0m1.312s
+> 
+> After:
+> 
+> root@nano:~# time cat /sys/kernel/tracing/available_filter_functions | wc -l
+> 74911
+> 
+> real	0m0.167s
+> user	0m0.004s
+> sys	0m0.175s
+> 
+> (there are three more symbols introduced by the patch)
+> 
+> Link: https://gist.github.com/sgruszka/09f3fb1dad53a97b1aad96e1927ab117 [1]
+> Link: https://lwn.net/Articles/1105642/ [2]
+> Signed-off-by: Stanislaw Gruszka <stf_xl@wp.pl>
 
-Unfortunately, I don't have any reproducer for this issue yet.
+It would be helpful to add some numbers showing how much additional
+memory this optimization requires per module.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/a8e02038edd8/disk-065bc586.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/74bdca7d293c/vmlinux-065bc586.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/f98d0ff9595a/bzImage-065bc586.xz
+The patch looks ok to me overall. Below are some minor comments.
 
-The issue was bisected by AI to:
+> ---
+>  include/linux/module.h   |   2 +
+>  kernel/module/internal.h |   2 +
+>  kernel/module/kallsyms.c | 194 ++++++++++++++++++++++++++++++---------
+>  3 files changed, 154 insertions(+), 44 deletions(-)
+> 
+> diff --git a/include/linux/module.h b/include/linux/module.h
+> index f6f90cd88f15..8e9d049d1e07 100644
+> --- a/include/linux/module.h
+> +++ b/include/linux/module.h
+> @@ -374,8 +374,10 @@ struct module_memory {
+>  struct mod_kallsyms {
+>  	Elf_Sym *symtab;
+>  	unsigned int num_symtab;
+> +	unsigned int num_text_syms;
+>  	char *strtab;
+>  	char *typetab;
+> +	unsigned int *text_idxtab;
+>  };
+>  
+>  #ifdef CONFIG_LIVEPATCH
+> diff --git a/kernel/module/internal.h b/kernel/module/internal.h
+> index 061161cc79d9..00538644772f 100644
+> --- a/kernel/module/internal.h
+> +++ b/kernel/module/internal.h
+> @@ -71,6 +71,8 @@ struct load_info {
+>  	bool sig_ok;
+>  #ifdef CONFIG_KALLSYMS
+>  	unsigned long mod_kallsyms_init_off;
+> +	unsigned long num_text_syms;
+> +	unsigned long text_idxtab_off;
+>  #endif
+>  #ifdef CONFIG_MODULE_DECOMPRESS
+>  #ifdef CONFIG_MODULE_STATS
+> diff --git a/kernel/module/kallsyms.c b/kernel/module/kallsyms.c
+> index 5dae0832714a..4e7a1c5a3b8b 100644
+> --- a/kernel/module/kallsyms.c
+> +++ b/kernel/module/kallsyms.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/kallsyms.h>
+>  #include <linux/buildid.h>
+>  #include <linux/bsearch.h>
+> +#include <linux/sort.h>
+>  #include "internal.h"
+>  
+>  /* Lookup exported symbol in given range of kernel_symbols */
+> @@ -75,26 +76,27 @@ static char elf_type(const Elf_Sym *sym, const struct load_info *info)
+>  	return '?';
+>  }
+>  
+> -static bool is_core_symbol(struct module *mod, const struct load_info *info,
+> -			   unsigned int symnum, const Elf_Sym *src)
+> +static unsigned int is_core_symbol(struct module *mod,
+> +				   const struct load_info *info,
+> +				   unsigned int symnum, const Elf_Sym *src)
+>  {
+>  	const Elf_Shdr *sec;
+>  	enum mod_mem_type type;
+>  
+>  	if (symnum == 0 || is_livepatch_module(mod))
+> -		return true;
+> +		return 1;
+>  
+>  	if (src->st_shndx == SHN_UNDEF ||
+>  	    src->st_shndx >= info->hdr->e_shnum ||
+>  	    !src->st_name)
+> -		return false;
+> +		return 0;
+>  
+>  	if (is_ignored_kernel_symbol(&info->strtab[src->st_name]))
+> -		return false;
+> +		return 0;
+>  
+>  #ifdef CONFIG_KALLSYMS_ALL
+>  	if (src->st_shndx == info->index.pcpu)
+> -		return true;
+> +		return 1;
+>  #endif
+>  
+>  	sec = info->sechdrs + src->st_shndx;
+> @@ -104,9 +106,96 @@ static bool is_core_symbol(struct module *mod, const struct load_info *info,
+>  	    || !(sec->sh_flags & SHF_EXECINSTR)
+>  #endif
+>  	    || mod_mem_type_is_init(type))
+> -		return false;
+> +		return 0;
+> +
+> +	return 1 << (type == MOD_TEXT);
+> +}
 
-commit 8db547d3ecd3a1ca528839c43a37371330835eea
-Author: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-Date:   Mon Nov 16 03:28:53 2026 +0000
+is_core_symbol() should be renamed to something like symbol_classify()
+or symbol_category() now that it no longer returns just true/false. It
+would also be clearer if it returned a proper enum value instead of
+using magic numbers, for instance:
 
-    posix-clock: Initialize cdev state before publishing
+enum symbol_class {
+	SYM_IGNORED,
+	SYM_CORE_TEXT,
+	SYM_CORE_OTHER,
+};
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=7c924a3d-40b6-477e-889c-a481641fa25f
+> +
+> +static unsigned int bsearch_text_symbol(struct mod_kallsyms *kallsyms,
+> +					unsigned long addr,
+> +					unsigned long *bestval,
+> +					unsigned long *nextval)
+> +
+> +{
+> +	unsigned int mid, low = 1, high = kallsyms->num_text_syms + 1;
+> +	unsigned int sym_idx, best = 0;
+> +	unsigned long thisval;
+> +
+> +	while (low < high) {
+> +		mid = low + (high - low) / 2;
+> +		sym_idx = kallsyms->text_idxtab[mid - 1];
+> +		thisval = kallsyms_symbol_value(&kallsyms->symtab[sym_idx]);
+> +
+> +		if (thisval <= addr) {
+> +			*bestval = thisval;
+> +			best = sym_idx;
+> +			low = mid + 1;
+> +		} else {
+> +			*nextval = thisval;
+> +			high = mid;
+> +		}
+> +	}
+> +
+> +	return best;
+> +}
 
-AI-generated root cause summary:
-Lockdep reports a false-positive circular locking dependency between
-`&ptp->n_vclocks_mux` and `&clk->rwsem` because a virtual PTP clock's
-`clk->rwsem` lockdep subclass (`PTP_LOCK_VIRTUAL`) is set too late.
-`ptp_vclock_register()` calls `ptp_vclock_set_subclass()` only after
-`ptp_clock_register()` returns, whereas `posix_clock_register()` initializes
-`clk->rwsem` with the default subclass (`PTP_LOCK_PHYSICAL`) and acquires
-`down_write(&clk->rwsem)` in its `cdev_device_add()` failure path while
-`n_vclocks_store()` still holds the parent physical clock's `n_vclocks_mux`.
-Consequently, lockdep conflates the child virtual clock's `rwsem` with the
-parent physical clock's `rwsem`, which is acquired before `n_vclocks_mux` in
-`pc_clock_settime()` -> `ptp_clock_settime()`.
+bsearch_text_symbol() seems to use unnecessarily +1 offset. The main
+loop can start with low=0, high=kallsyms->num_text_syms and then use
+kallsyms->text_idxtab[mid], which is a bit simpler.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4b6ee86c06554b4267ff
+> +
+> +static const char *kallsyms_symbol_name(struct mod_kallsyms *kallsyms,
+> +					unsigned int symnum)
+> +{
+> +	return kallsyms->strtab + kallsyms->symtab[symnum].st_name;
+> +}
+> +
+> +static unsigned int search_kallsyms_symbol(struct mod_kallsyms *kallsyms,
+> +					   unsigned long addr,
+> +					   unsigned long *bestval,
+> +					   unsigned long *nextval)
+> +{
+> +	unsigned int i, best = 0;
+> +
+> +	/*
+> +	 * Scan for closest preceding symbol, and next symbol. (ELF
+> +	 * starts real symbols at 1).
+> +	 */
+> +	for (i = 1; i < kallsyms->num_symtab; i++) {
+> +		const Elf_Sym *sym = &kallsyms->symtab[i];
+> +		unsigned long thisval = kallsyms_symbol_value(sym);
+> +
+> +		if (sym->st_shndx == SHN_UNDEF)
+> +			continue;
+> +
+> +		if (is_ignored_kernel_symbol(kallsyms_symbol_name(kallsyms, i)))
+> +			continue;
+> +
+> +		if (thisval <= addr && thisval > *bestval) {
+> +			best = i;
+> +			*bestval = thisval;
+> +		}
+> +		if (thisval > addr && thisval < *nextval)
+> +			*nextval = thisval;
+> +	}
+>  
+> -	return true;
+> +	return best;
+> +}
+> +
+> +static int sym_idx_cmp(const void *a, const void *b, const void *priv)
+> +{
+> +	const Elf_Sym *syms = priv;
+> +
+> +	unsigned int idx_a = (*(unsigned int *)a);
+> +	unsigned int idx_b = (*(unsigned int *)b);
+> +
+> +	unsigned long val_a = kallsyms_symbol_value(&syms[idx_a]);
+> +	unsigned long val_b = kallsyms_symbol_value(&syms[idx_b]);
+> +
+> +	if (val_a < val_b)
+> +		return -1;
+> +	if (val_a > val_b)
+> +		return 1;
+> +	/*
+> +	 * For equal-address symbols (aliases), make bsearch_text_symbol()
+> +	 * select the same symbol as linear search.
+> +	 */
+> +	return (idx_a < idx_b) - (idx_a > idx_b);
+>  }
+>  
+>  /*
+> @@ -121,7 +210,7 @@ void layout_symtab(struct module *mod, struct load_info *info)
+>  	Elf_Shdr *symsect = info->sechdrs + info->index.sym;
+>  	Elf_Shdr *strsect = info->sechdrs + info->index.str;
+>  	const Elf_Sym *src;
+> -	unsigned int i, nsrc, ndst, strtab_size = 0;
+> +	unsigned int i, nsrc, ndst, ntxt, strtab_size = 0;
+>  	struct module_memory *mod_mem_data = &mod->mem[MOD_DATA];
+>  	struct module_memory *mod_mem_init_data = &mod->mem[MOD_INIT_DATA];
+>  
+> @@ -135,9 +224,14 @@ void layout_symtab(struct module *mod, struct load_info *info)
+>  	nsrc = symsect->sh_size / sizeof(*src);
+>  
+>  	/* Compute total space required for the core symbols' strtab. */
+> -	for (ndst = i = 0; i < nsrc; i++) {
+> -		if (!is_core_symbol(mod, info, i, src + i))
+> +	for (ndst = ntxt = i = 0; i < nsrc; i++) {
+> +		unsigned int sym_type;
+> +
+> +		sym_type = is_core_symbol(mod, info, i, src + i);
+> +		if (sym_type == 0)
+>  			continue;
+> +		if (sym_type == 2)
+> +			ntxt++;
+>  
+>  		strtab_size += strlen(&info->strtab[src[i].st_name]) + 1;
+>  		ndst++;
+> @@ -147,7 +241,11 @@ void layout_symtab(struct module *mod, struct load_info *info)
+>  	info->symoffs = ALIGN(mod_mem_data->size, symsect->sh_addralign ?: 1);
+>  	info->stroffs = mod_mem_data->size = info->symoffs + ndst * sizeof(Elf_Sym);
+>  	mod_mem_data->size += strtab_size;
+> -	/* Note add_kallsyms() computes strtab_size as core_typeoffs - stroffs */
+> +	/* Note add_kallsyms() computes strtab_size as text_idxtab_off - stroffs */
+> +	info->text_idxtab_off =
+> +		ALIGN(mod_mem_data->size, __alignof__(unsigned int));
+> +	mod_mem_data->size =
+> +		info->text_idxtab_off + ntxt * sizeof(unsigned int);
+>  	info->core_typeoffs = mod_mem_data->size;
+>  	mod_mem_data->size += ndst * sizeof(char);
+>  
+> @@ -161,12 +259,28 @@ void layout_symtab(struct module *mod, struct load_info *info)
+>  	mod_mem_init_data->size = ALIGN(mod_mem_init_data->size,
+>  					__alignof__(struct mod_kallsyms));
+>  	info->mod_kallsyms_init_off = mod_mem_init_data->size;
+> +	info->num_text_syms = ntxt;
+>  
+>  	mod_mem_init_data->size += sizeof(struct mod_kallsyms);
+>  	info->init_typeoffs = mod_mem_init_data->size;
+>  	mod_mem_init_data->size += nsrc * sizeof(char);
+>  }
+>  
+> +// static void pr_tab(unsigned int *tab, unsigned int n, Elf_Sym *syms)
+> +// {
+> +// 	int i;
+> +// 	// printk("\n");
+> +// 	for (i = 0; i < n; i++) {
+> +// 		printk(KERN_CONT "%d,", tab[i]);
+> +// 	}
+> +// 	printk("VALUES \n");
+> +// 	for (i = 0; i < n; i++) {
+> +// 		printk(KERN_CONT "0x%08llx,",
+> +// 		       (unsigned long long)syms[tab[i]].st_value);
+> +// 	}
+> +// 	printk("\n");
+> +// }
+> +//
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+4b6ee86c06554b4267ff@syzkaller.appspotmail.com
+This debug code should be removed.
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
+>  /*
+>   * We use the full symtab and strtab which layout_symtab arranged to
+>   * be appended to the init section.  Later we switch to the cut-down
+> @@ -174,7 +288,7 @@ void layout_symtab(struct module *mod, struct load_info *info)
+>   */
+>  void add_kallsyms(struct module *mod, const struct load_info *info)
+>  {
+> -	unsigned int i, ndst;
+> +	unsigned int i, ntxt, ndst;
+>  	const Elf_Sym *src;
+>  	Elf_Sym *dst;
+>  	char *s;
+> @@ -199,15 +313,20 @@ void add_kallsyms(struct module *mod, const struct load_info *info)
+>  	mod->core_kallsyms.symtab = dst = data_base + info->symoffs;
+>  	mod->core_kallsyms.strtab = s = data_base + info->stroffs;
+>  	mod->core_kallsyms.typetab = data_base + info->core_typeoffs;
+> -	strtab_size = info->core_typeoffs - info->stroffs;
+> +	mod->core_kallsyms.text_idxtab = data_base + info->text_idxtab_off;
+> +	strtab_size = info->text_idxtab_off - info->stroffs;
 
-kcov: kcov_start: t = ffff88802153bf00, size = 524288, area = ffffc900060a1000
-debugfs: creating file '0xffff8880144e8000'
-debugfs: creating file 'mask'
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L     
-------------------------------------------------------
-syz.3.1597/13277 is trying to acquire lock:
-ffff88802d5648b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: ptp_vclock_in_use drivers/ptp/ptp_private.h:123 [inline]
-ffff88802d5648b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: ptp_clock_freerun drivers/ptp/ptp_private.h:140 [inline]
-ffff88802d5648b0 (&ptp->n_vclocks_mux){+.+.}-{4:4}, at: ptp_clock_settime+0x17c/0x290 drivers/ptp/ptp_clock.c:100
+Please move the mod->core_kallsyms.text_idxtab and strtab_size
+assignments before the mod->core_kallsyms.typetab setting to match the
+order in which the data is laid out in layout_symtab(). It actually
+confused me and I thought strtab_size was being calculated incorrectly
+until I looked at layout_symtab() again.
 
-but task is already holding lock:
-ffff88802d564128 (&clk->rwsem#2){++++}-{4:4}, at: get_posix_clock kernel/time/posix-clock.c:25 [inline]
-ffff88802d564128 (&clk->rwsem#2){++++}-{4:4}, at: get_clock_desc kernel/time/posix-clock.c:213 [inline]
-ffff88802d564128 (&clk->rwsem#2){++++}-{4:4}, at: pc_clock_settime+0x17d/0x2b0 kernel/time/posix-clock.c:298
+>  	src = kallsyms->symtab;
+> -	for (ndst = i = 0; i < kallsyms->num_symtab; i++) {
+> +	for (ndst = ntxt = i = 0; i < kallsyms->num_symtab; i++) {
+> +		unsigned int sym_type;
+>  		ssize_t ret;
+>  
+>  		kallsyms->typetab[i] = elf_type(src + i, info);
+>  
+> -		if (!is_core_symbol(mod, info, i, src + i))
+> +		sym_type = is_core_symbol(mod, info, i, src + i);
+> +		if (sym_type == 0)
+>  			continue;
+> +		if (sym_type == 2)
+> +			mod->core_kallsyms.text_idxtab[ntxt++] = ndst;
+>  
+>  		mod->core_kallsyms.typetab[ndst] = kallsyms->typetab[i];
+>  		dst[ndst] = src[i];
+> @@ -219,9 +338,14 @@ void add_kallsyms(struct module *mod, const struct load_info *info)
+>  		strtab_size -= ret + 1;
+>  	}
+>  
+> +	WARN_ON_ONCE(ntxt != info->num_text_syms);
+> +	sort_r(mod->core_kallsyms.text_idxtab, ntxt, sizeof(unsigned int),
+> +	       sym_idx_cmp, NULL, dst);
+> +
+>  	/* Set up to point into init section. */
+>  	rcu_assign_pointer(mod->kallsyms, kallsyms);
+>  	mod->core_kallsyms.num_symtab = ndst;
+> +	mod->core_kallsyms.num_text_syms = ntxt;
+>  }
+>  
+>  #if IS_ENABLED(CONFIG_STACKTRACE_BUILD_ID)
+> @@ -244,11 +368,6 @@ void init_build_id(struct module *mod, const struct load_info *info)
+>  }
+>  #endif
+>  
+> -static const char *kallsyms_symbol_name(struct mod_kallsyms *kallsyms, unsigned int symnum)
+> -{
+> -	return kallsyms->strtab + kallsyms->symtab[symnum].st_name;
+> -}
+> -
+>  /*
+>   * Given a module and address, find the corresponding symbol and return its name
+>   * while providing its size and offset if needed.
+> @@ -258,7 +377,10 @@ static const char *find_kallsyms_symbol(struct module *mod,
+>  					unsigned long *size,
+>  					unsigned long *offset)
+>  {
+> -	unsigned int i, best = 0;
+> +	unsigned int (*search)(struct mod_kallsyms *kallsyms,
+> +			       unsigned long addr, unsigned long *bestval,
+> +			       unsigned long *nextval);
+> +	unsigned int best;
+>  	unsigned long nextval, bestval;
+>  	struct mod_kallsyms *kallsyms = rcu_dereference(mod->kallsyms);
+>  	struct module_memory *mod_mem = NULL;
+> @@ -269,6 +391,11 @@ static const char *find_kallsyms_symbol(struct module *mod,
+>  			continue;
+>  #endif
+>  		if (within_module_mem_type(addr, mod, type)) {
+> +			if (type == MOD_TEXT && kallsyms->num_text_syms > 0)
+> +				search = bsearch_text_symbol;
+> +			else
+> +				search = search_kallsyms_symbol;
+> +
+>  			mod_mem = &mod->mem[type];
+>  			break;
+>  		}
+> @@ -281,28 +408,7 @@ static const char *find_kallsyms_symbol(struct module *mod,
+>  	nextval = (unsigned long)mod_mem->base + mod_mem->size;
+>  	bestval = (unsigned long)mod_mem->base - 1;
+>  
+> -	/*
+> -	 * Scan for closest preceding symbol, and next symbol. (ELF
+> -	 * starts real symbols at 1).
+> -	 */
+> -	for (i = 1; i < kallsyms->num_symtab; i++) {
+> -		const Elf_Sym *sym = &kallsyms->symtab[i];
+> -		unsigned long thisval = kallsyms_symbol_value(sym);
+> -
+> -		if (sym->st_shndx == SHN_UNDEF)
+> -			continue;
+> -
+> -		if (is_ignored_kernel_symbol(kallsyms_symbol_name(kallsyms, i)))
+> -			continue;
+> -
+> -		if (thisval <= addr && thisval > bestval) {
+> -			best = i;
+> -			bestval = thisval;
+> -		}
+> -		if (thisval > addr && thisval < nextval)
+> -			nextval = thisval;
+> -	}
+> -
+> +	best = search(kallsyms, addr, &bestval, &nextval);
+>  	if (!best)
+>  		return NULL;
+>  
 
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #1 (&clk->rwsem#2){++++}-{4:4}:
-       down_write+0x91/0x200 kernel/locking/rwsem.c:1631
-       posix_clock_register+0x167/0x1c0 kernel/time/posix-clock.c:174
-       ptp_clock_register+0x1187/0x1650 drivers/ptp/ptp_clock.c:452
-       ptp_vclock_register+0x3e2/0x7a0 drivers/ptp/ptp_vclock.c:256
-       n_vclocks_store+0x2df/0x940 drivers/ptp/ptp_sysfs.c:230
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&ptp->n_vclocks_mux){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       ptp_vclock_in_use drivers/ptp/ptp_private.h:123 [inline]
-       ptp_clock_freerun drivers/ptp/ptp_private.h:140 [inline]
-       ptp_clock_settime+0x17c/0x290 drivers/ptp/ptp_clock.c:100
-       pc_clock_settime+0x243/0x2b0 kernel/time/posix-clock.c:308
-       __do_sys_clock_settime kernel/time/posix-timers.c:1152 [inline]
-       __se_sys_clock_settime kernel/time/posix-timers.c:1136 [inline]
-       __x64_sys_clock_settime+0x253/0x2a0 kernel/time/posix-timers.c:1136
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  rlock(&clk->rwsem#2);
-                               lock(&ptp->n_vclocks_mux);
-                               lock(&clk->rwsem#2);
-  lock(&ptp->n_vclocks_mux);
-
- *** DEADLOCK ***
-
-locks held by syz.3.1597/13277: 1, on CPU#1:
- #0: ffff88802d564128 (&clk->rwsem#2){++++}-{4:4}, at: get_posix_clock kernel/time/posix-clock.c:25 [inline]
- #0: ffff88802d564128 (&clk->rwsem#2){++++}-{4:4}, at: get_clock_desc kernel/time/posix-clock.c:213 [inline]
- #0: ffff88802d564128 (&clk->rwsem#2){++++}-{4:4}, at: pc_clock_settime+0x17d/0x2b0 kernel/time/posix-clock.c:298
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 13277 Comm: syz.3.1597 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- __mutex_lock_common kernel/locking/mutex.c:646 [inline]
- __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
- ptp_vclock_in_use drivers/ptp/ptp_private.h:123 [inline]
- ptp_clock_freerun drivers/ptp/ptp_private.h:140 [inline]
- ptp_clock_settime+0x17c/0x290 drivers/ptp/ptp_clock.c:100
- pc_clock_settime+0x243/0x2b0 kernel/time/posix-clock.c:308
- __do_sys_clock_settime kernel/time/posix-timers.c:1152 [inline]
- __se_sys_clock_settime kernel/time/posix-timers.c:1136 [inline]
- __x64_sys_clock_settime+0x253/0x2a0 kernel/time/posix-timers.c:1136
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007fa6575a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fa6583af028 EFLAGS: 00000246 ORIG_RAX: 00000000000000e3
-RAX: ffffffffffffffda RBX: 00007fa657835fa0 RCX: 00007fa6575a9c99
-RDX: 0000000000000000 RSI: 0000200000000180 RDI: 00000000fffffffb
-RBP: 00007fa65763b18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fa657836038 R14: 00007fa657835fa0 R15: 00007ffeb9bc5678
- </TASK>
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+-- 
+Thanks,
+Petr
