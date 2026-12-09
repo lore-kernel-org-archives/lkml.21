@@ -1,109 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804718;
-	b=czLT95Lpm9lAPTv+Ncp1Fcuq6BzazRcPyWSGr64o1ICiXDEYPMgnCcg+UO9ETHA/703A
-	 0b1LD5VrVO5qvt+1mjg5+0MdpmnIGQANHosfraAg8CBdH0v3SwHuImUuqhyQWSpzAaWvY
-	 14B50D5ErrWPFZT5rawBzEap4SI83Jj+dXo2ftf8hgF1fRq8VUZz3KfMB9agAu+TBsfRo
-	 22WWNlUQVzvrq41vvt9oGYy/ZuDdFVU88l+w+T2BJG20GF65hGZ9Bzh+U7V62GLHhrmd7
-	 KhygBS2T/EPRZGEgmOAyXyFrsu46WsH47Ag6/DwPRK+6uYFaIvfwS4+4NUx/5boKTwg==
+	t=1796804720;
+	b=r4+fbDCGv4ID6m9ZFsCVOZ2fjQIj4eDOUpNssd47DTtC5rM+f0syexTEPvwDaNgZf1Kg
+	 YkmXzNWAUYIKoaAMOzppggSrxTUSbaIaaYCTqC8rkvVkJcLDAPgnfoPyzn7nP8AnZD0pr
+	 2vrwyBu+DV2zUdZwl7WRS9eoafwO6VCc0aAWXF2silQV7hbnRgIQGIKd1IjYnYXtkzTsH
+	 s1CP3V0/iZ5Uvp0EsJHkG6rfWtMC4oxDNvo96oguNeefaslNq/8dvDqSiOAFCOM2Rf8k1
+	 FTBytMImslDAZWQYrJuAkN2hDPJBf11KCbAx8wmvnD22yTY3bwWFUDyM+BprxOyz24g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804718;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=3SSyv4zIC2/JKgPGHmrIsZ1jE9QSupwy4+GE+vFz+68=;
-	b=gs075JHmmIJJ+SjDdld1xbkCUqarJLNBc4Qwk2WUJU3SFnA2lx00IRXE2VpZ48XOEZ2M
-	 OUo8mhHVfj+53CV+23/uH5ZhqS0TXiCoFw3TFSdzCQwcmhsDKbl4gB3Cg62GknIeyGiin
-	 Qy04nmKMbBxH26gKRdqvi76XYD1t4wLAL3WHRupfy2fUuSTK0phKM6f0amePVKzd1n+mg
-	 fHCKH/Dfg+/OMpI5xxNYykvA3BWEUNsKZuxzfg7tSiI6f6iXRIA83neUfa+DPEZRqahxZ
-	 kb2fjEKiJK2idwpNQAPoW1AczJy8aCzfD6mBlQrUNSL12+2z6gEdr9iGYvso0ALkl6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804720;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0CaqeDt6KH3y8LeLcn6eJdqhAqyCmFn68yw+2Wq1Kas=;
+	b=gmTuL4a7GPC5SdVshKMvSokickH7VcMadn+EMB9aeJzxn/RJdHKJP2V9fNC+FCLK5w9n
+	 vu/AX/pYEIjYFxsS4CpjpfzFcD9Vx8526WIaUfO37VylwTvtkG27Mn+n/XrJgraLe+aI4
+	 uC5brVBfu18UFBuYvDk0dJmvzM0GszVKY2nTeybJQ5nFpcybtVO0kTqdSNJkm4gnSwK81
+	 26slbIo0N1nPEclZ6Tu29ZS8R0XavnDMov5LyHUJyDLH9SRms7o3SniqR5k8pmV1SdF+E
+	 BPdfvZxFBOG8ElObDD6pt5YGywJjn2wy7MNek60WUDn48ENGMsRNbOYYtJd71q88sUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KAJcKNCv;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AznNVP75;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="Ouxt6A/W";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q1hTETBr;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=o+zQtgJO;
+	arc=none smtp.remote-ip=92.121.32.55
+Received: from inva130.nxp.com (inva130.nxp.com [92.121.32.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC0C606A32D;
-	Wed,  9 Dec 2026 08:25:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC0C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D5E7606A33B;
+	Wed,  9 Dec 2026 08:25:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D5E7606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KAJcKNCv;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AznNVP75;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ouxt6A/W;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=q1hTETBr
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 54BCE226B7;
-	Wed,  9 Dec 2026 08:25:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796804716; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3SSyv4zIC2/JKgPGHmrIsZ1jE9QSupwy4+GE+vFz+68=;
-	b=KAJcKNCvaZtN4FxnjkE0lFxzXAGaeyRTclbh7VG+0JIHnY1DfA6V0Y94pxg++UdtyVKfex
-	iS7VDBV/JiSv6dJ03KqUh6a1PiyFQ0O1SeP1Jf8LJkuxtIcaQemyW5hKDLKE09KYEiYohn
-	BHKWDnten5RBdeuNwiaAlcn+EYrZhvk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796804716;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3SSyv4zIC2/JKgPGHmrIsZ1jE9QSupwy4+GE+vFz+68=;
-	b=AznNVP7550fLLu2vMF/QnpmzcFxlOEhG2lQDTEQn2NNQttgaW2GW7bI4WPx43HlmR19oHO
-	a+BwteiGR6k0RiBQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="Ouxt6A/W";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=q1hTETBr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796804715; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3SSyv4zIC2/JKgPGHmrIsZ1jE9QSupwy4+GE+vFz+68=;
-	b=Ouxt6A/WRs7fOit3gOjMGjBwOa5SOIUmpCL+htI3yf6+6rW+oX6TmKu0iwmuSf7dJlkgAi
-	2CjjNqeHeFPtsMhb1Y5Ol7bhfp7R7Ute0ky5sCBVFejNvLPJpBp9VG/9wZhKZS2LB9m7sy
-	2WXxXATRMdNhxuP0Kfiwv4iJcEVfQno=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796804715;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3SSyv4zIC2/JKgPGHmrIsZ1jE9QSupwy4+GE+vFz+68=;
-	b=q1hTETBrp2/RzDoGnrWOh25HH4//RTeyIg4RMsCyiCywH7Mha4/qFb58l3kIgw1Z3spREJ
-	UPyWrEizcASts5BA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 096EC134AB;
-	Wed,  9 Dec 2026 08:25:15 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id f6PBM2oQGWsdDgAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 09 Dec 2026 08:25:15 +0000
-Date: Wed, 09 Dec 2026 09:25:14 +0100
-Message-ID: <87qzfqc13p.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: usx2y: do not clear urb->transfer_flags after usb_submit_urb()
-In-Reply-To: <20261208132735.2151721-1-zihengw03@163.com>
-References: <20261208132735.2151721-1-zihengw03@163.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=o+zQtgJO
+Received: from localhost (localhost [127.0.0.1])
+	by inva130.nxp.com (Postfix) with ESMTP id 2B88B6000499;
+	Wed,  9 Dec 2026 09:25:18 +0100 (CET)
+X-Virus-Scanned: amavis at nxp.com
+Received: from inva130.nxp.com ([127.0.0.1])
+ by localhost (inva130.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id DxK2_GA62cen; Wed,  9 Dec 2026 09:25:15 +0100 (CET)
+Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
+	by inva130.nxp.com (Postfix) with ESMTP id C9D486000490;
+	Wed,  9 Dec 2026 09:25:14 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva130.nxp.com C9D486000490
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
+	s=nselector2; t=1796804715;
+	bh=0CaqeDt6KH3y8LeLcn6eJdqhAqyCmFn68yw+2Wq1Kas=;
+	h=From:To:Cc:Subject:Date:From;
+	b=o+zQtgJOkEk6v7x2cD3TvMzZOcIQ7GjFg0vOGpBID6w/D+J1/owfJtJ4UqR/a8FhE
+	 fNAYrFpQ7suYP34pPTRiTvJc7Pj6J+WCjlw6+Z4mXJqm5JuM59Xh+xWdgLq9csXG7d
+	 Zyvz1rc6dUlo2+Fp46PzafzfTBtnL2DJFGpmqgjx7KjUzo00s9otb+u4f9K7uAGj8w
+	 r+tvWnEtRPtKs/QbnENuCLngbPED27PioLdF65u2LFQwlauQUmPfCV5r00w75hgr8P
+	 8LpXZI0BlNTdEO6RDTdwzTNLArox4kLpUVV39X6TlV164RbfHGIbQ0iew9qarhz2qB
+	 fqi2bhEQoIC9Q==
+Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 8BBCC18000B6;
+	Wed,  9 Dec 2026 16:25:13 +0800 (+08)
+From: Lakshay Piplani <lakshay.piplani@nxp.com>
+To: alexandre.belloni@bootlin.com,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	potin.lai.pt@gmail.com,
+	changhuang.liang@starfivetech.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org
+Cc: pankit.garg@nxp.com,
+	vikash.bansal@nxp.com,
+	priyanka.jain@nxp.com,
+	Lakshay Piplani <lakshay.piplani@nxp.com>
+Subject: [PATCH v15 0/3] Add support for NXP PCF85053 RTC
+Date: Wed,  9 Dec 2026 13:55:05 +0530
+Message-Id: <20261209082508.2006858-1-lakshay.piplani@nxp.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,65 +83,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Rspamd-Queue-Id: 54BCE226B7
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-12.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_TO(0.00)[163.com];
-	FREEMAIL_ENVRCPT(0.00)[163.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Score: -12.51
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 08 Dec 2026 14:27:35 +0100,
-Ziheng Wei wrote:
-> 
-> Both usx2y_usbpcm_urbs_start() and usx2y_urbs_start() overwrite
-> urb->transfer_flags with 0 after usb_submit_urb() has succeeded.
-> 
-> Once an URB is submitted, it is owned by the USB core and HCD until its
-> completion handler runs. During submission, usb_submit_urb() sets internal
-> flags such as URB_DIR_IN and URB_DMA_MAP_* in urb->transfer_flags.
-> Clearing urb->transfer_flags while the URB is in flight races with
-> completion and can prevent usb_hcd_unmap_urb_for_dma() from properly
-> unmapping the transfer buffer.
-> 
-> Neither usx2yhwdeppcm.c nor usbusx2yaudio.c sets any driver-owned flags in
-> urb->transfer_flags, and the USB core manages its own internal flags across
-> submissions, so simply remove both post-submission assignments.
-> 
-> Found by LLM-assisted static analysis. Compile-tested on x86_64.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+This patch series adds Device Tree binding and driver support for the
+NXP PCF85053 RTC.
 
-Applied to for-next branch.  Thanks.
+The PCF85053 is a dual-interface I2C real-time clock supporting time and
+alarm functionality and a programmable CLKOUT output.
 
+This revision addresses four findings reported by Sashiko on v14 and
+introduces a generic RTC core helper, rtc_hw_tm_sub(), to avoid duplicating
+the start-year offset conversion logic in the driver.
 
-Takashi
+The helper allows drivers to compare hardware timestamps in the RTC core's
+logical time domain, preserving alarm expiry and range validation semantics
+across hardware calendar wrap while keeping rtc_add_offset() private.
+
+Changes in v15:
+- Introduce rtc_hw_tm_sub() as a separate RTC core patch.
+- Use rtc_hw_tm_sub() for PCF85053 alarm validation instead of duplicating
+  the RTC core's start-year offset logic.
+- Validate decoded hours in 12-hour mode when reading the time and alarm.
+- Correct the comment describing alarm_offset_max.
+- Use device-specific default CLKOUT names to avoid clock name collisions
+  across multiple instances.
+
+The Device Tree binding is unchanged from v14.
+
+Patch 3 depends on the RTC core helper introduced in patch 2.
+Both patches should therefore be applied through the RTC tree
+in series order.
+
+Previous revision (v14):
+https://lore.kernel.org/linux-rtc/20261208111209.681606-1-lakshay.piplani@nxp.com/
+
+Lakshay Piplani (3):
+  dt-bindings: rtc: Add pcf85053 support
+  rtc: interface: Add rtc_hw_tm_sub() helper
+  rtc: Add NXP PCF85053 driver support
+
+ .../devicetree/bindings/rtc/nxp,pcf85053.yaml | 100 ++
+ MAINTAINERS                                   |   8 +
+ drivers/rtc/Kconfig                           |  10 +
+ drivers/rtc/Makefile                          |   1 +
+ drivers/rtc/interface.c                       |  26 +
+ drivers/rtc/rtc-pcf85053.c                    | 948 ++++++++++++++++++
+ include/linux/rtc.h                           |   2 +
+ 7 files changed, 1095 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+ create mode 100644 drivers/rtc/rtc-pcf85053.c
+
+-- 
+2.25.1
+
