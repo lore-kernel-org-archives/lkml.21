@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807244;
-	b=OEJjkIZl+5rBnhR0ZQDTB45fPdy9RNq6C2O3i2va1KeOybiAZNr9dB12tuk1GgpNyUux
-	 KGi6cJ25rzFc8Qpat1ELQuMAbbb3kwr+YWg6zeBHnJPXHa7vNpmLUoajJ8HqjkdO+0Wxg
-	 SWpOjTZCPchTnmVvWpJgTmF/vqyUjDW2u4ZzS3JBc5C4VXFoqRU6QYLhRWhezBoLtZKrL
-	 AzzXe1w4l47tDp9JkjGtaX75GjXuUa+Z+V8xchOKNeVTb2CR5NbiAMPXPh1z5H8Wb9Lu5
-	 OfY3S1h1U/z9n7Gj4LjQIr9/RxT/JcSwhj/rdnn8NS5yul6jaO1NjH2y6cvIQysNkRA==
+	t=1796807246;
+	b=LdEg+3lTIlHtbJmvkF1iOIUUuT8H+8KRoy8SojTWyeup0yFmoRk8ddvobAZ3c2dStH4l
+	 /l8xx3UHg71C0p/AHchvCZe22RkH3axQYvcm1vouoTnRvgJxB5E4SJpjLU9lFkLuWpsUL
+	 sqJpGsjeb3TLN3jp4eS54r8XsexjH+FTkVun9rkOZEtEbf7Mkfjf4Lai64w7kSBDJtBs9
+	 bEopO6WVUp+8bkjwjCQz+1iXHseQYIUZR16iM6l2jSTRutaQybHqd9XoXBHXZDTD2wXta
+	 CSeGkShpT6nbxGoMtS6M0tIez00FsNEbRk2utUPHiMP/iz3slGQVGQR8pdsmgPagQwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807244;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RZ3aCbZyqbMpWGAIfn/OE1mGGW1/cdWO97figTNcQyE=;
-	b=f/LsKTYC0iviJX5ZQzaYu+ki5xyHAGpJn6XwxdV0Ba4oBZcA+GGVYVmG4/e4JLz1wivt
-	 GPqoe4FyeAav6HFOsPZiN27u2wHsaGZbEbbmowjr4sm+no9MIk3CX5+TuFXX4M0uHj57u
-	 Oplg2YTuq947NyINJkz9jutE7JXQZ4Yd9A03Glmdx09HM/hw+gchG/Dv6lhSrHmYTrISd
-	 lyAComU2mr9kBrPMiqb6qjxNPl43N+TGvUkTHd4nTrKYO/Ct+hNVeIg5Ra3MSOgTpYWo2
-	 op8ss650fAambvAyGzMRJFsYxS5qkW5EZc4c83DJMdfQkiERz/wkrHLZjs9RfH0GnNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796807246;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=uWRZ2zPTLypmDLmGcLfuPN4QcC485Gz43FU8jADMyag=;
+	b=shlEKwJXpHSwKz03Lt9UgNMI3JsWH3n6HxLTY7Do3Hh6mYVERXRnwa7JcS5syy66FHjT
+	 yEsg//zGW/0D6gdGk0RNZimxMgXy5owDdx4O7nDsgLlXNA8zKqOkOmyT6UoQYnCbiiZ/8
+	 hdaQseX1ihxksPjZmr3SqgJBvgJj0oHx5ZahN9Bv8jwqcN1xynyn/B4+dyZEyOoSTMjqb
+	 GOkW6FvGcIW/dJ0VHRLsBYXEi23RV9C7a4OAMlTDfXbFKYEPXnkj+W5m5h/b6RuRDFyjE
+	 0l7keANKu3re7hvcE1gbRdErWgO03YLaDN0ka4i4/sTKe3YxizrDU4GUXL+t8rawnAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZ7myMwV;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eYBCGiaA;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE1B606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:07:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE1B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB3B606A31D;
+	Wed,  9 Dec 2026 09:07:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB3B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZ7myMwV
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso6015935e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:07:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796807243; x=1797412043; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RZ3aCbZyqbMpWGAIfn/OE1mGGW1/cdWO97figTNcQyE=;
-        b=fZ7myMwV5fL6+46ZDYmjLdTEC/zwXQ2WobIsO6GPeJoE9v0h3NogBOpEqTAPREdbc0
-         aRwa/l4gfe3qpsnkw+uxmAqcYyAhtYmBPzQC0IOxUKBK/7VrXNwMt7dPpczm7g3XKcv4
-         4Molb4YdVqMbSDwlLe8xYdCUljFXlbLM0I6Fofm/g7V/28SyNRSp3d4NbctX7VIMyzbR
-         ehQedFOZbr6GSqttvVD8T9QQ1EEp4AuOcoddRWIkNBm4UHysAejBhVz02jhcnQpzyqsG
-         Fv18qfnnx/X/S8s8hoAbdwUso+zFmogXCTlwihzR+7R5Qlv+EchTbX88SD9UvbSbhrtx
-         3AUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796807243; x=1797412043;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RZ3aCbZyqbMpWGAIfn/OE1mGGW1/cdWO97figTNcQyE=;
-        b=j6WVFzarBh3W2R/8hVBcv1nLACbBarjeky4+c3ngfqoxasjHEvA8EaFowpTzrBfjOI
-         kwyFTiDgXv4h22PWMVqzvH2+ZB8OCk30m4doHEdBZx0y6ZS8HqCHY/mwGJ+RmyaF6Bor
-         TYt591mx13YSIUwNnchgVf9dsKo5l9O7vSjXcbpIAQeWSneK9NlJiGNXPabxS7v7TpgW
-         ff/93P/B8FgfTTj9J/IcGP8nh0PT2ku/BwQgICothE+1hXXxXlTZ6oyfpzz2v2iHzdfj
-         f6KCaLuh8OpTbv5HTxkg3dWMECSE70igS36VSv9QwhfLjKpaAkdKvFEIBQGimZ5NNXAr
-         yn+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGjAH9+T0vr9DcNSXCfVSbk/x8Z8REMaKA7rRGF+tDIo5ymfkqFseKKS+6AuC+e2hEMdKV9wrWIYzOawq8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SNtE1c7ZuilhQEWIb7NnU1gWPvyV5o+TnMhxLEOgjgWOuN53B
-	3Sg1L5yZ9R0FJ9T6DgxzrNmRhJdjIwcDCdAdH1nQlxURKNb67kVQQKGK
-X-Gm-Gg: AZFdTZdoST5F8L/oZw1Wosv9g3kmnPkvxJNaTFw2v2IQ4UdAgzD3BBXUT/UgNuwub0N
-	908A0BgfpKmK/mF758FmL4e8y0x+gDoDGVE9Fb3g8ZU7Rx6KAYvOOU1r4sRbGxyskPukj/y+IiW
-	Jb/fakOdP6pf6CasuXOcpykV4opqNrijCMA2OCS9nRlp3bZ4PnltEHeM79fBmGLVFLbZ2qQLO56
-	NzuTh03FRgDUkjZ2ibFXJV1p8sMqWYPiDoQXGVdgCcOKcQJoWMKDzL40jD7jkzuk9g8ECyo/jf1
-	6Vw1+LFlJyXUI2TUwsshpalvGT3AqYN/Azqk4oEqP96R/RCZEwWqtJ1/TDfSSG4pVi6mzlYyfeG
-	GEWmPpQUoiQ2uFI4HTiLA/mFT39svdzI76vcalS8MKhhZvQpssyYyo1ZeMjM8UUfNrK/eDKRxyD
-	A02v8X1gDx71OY54k8T59Kbyux0AdLDTnk4WENtraJX+OApriMKBWbQaEICz1cOG0WkB/q5GprG
-	22MJ2xm/LlAT23VjF4ZZ5YFI/XDavP8Iosv3qr6AAGCDiMcwY22L/M1ykca1XRSA7SccabHGgzq
-	IcAOJDrgxSU5jJneHnXl1ZuG/dwYsdY=
-X-Received: by 2002:a05:600c:3b1a:b0:4a2:1a:a120 with SMTP id 5b1f17b1804b1-4bc0ed05378mr38686465e9.6.1796807242337;
-        Wed, 09 Dec 2026 01:07:22 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11da44e0sm20227985e9.10.2026.12.09.01.07.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 01:07:21 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Harry Wentland <harry.wentland@amd.com>,
-	=?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/vkms: init vblank after modeset
-Date: Wed,  9 Dec 2026 10:07:11 +0100
-Message-ID: <20261209090712.478143-1-oaroraetimis@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eYBCGiaA
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 704a38e3a;
+	Wed, 9 Dec 2026 17:07:18 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,49 +48,175 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH] thermal: rcar_thermal: release the IRQs before the sensors in
+ ->remove()
+Message-Id: <96ACCE72-CF79-4C6F-91CB-60C57EB0B3C4@stu.pku.edu.cn>
+Date: Wed, 9 Dec 2026 17:07:07 +0800
+Cc: linux-kernel@vger.kernel.org,
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+To: =?utf-8?Q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.com>,
+ Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>,
+ linux-renesas-soc@vger.kernel.org,
+ linux-pm@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25a0ea2a103a1kunm45f4c0e43bda5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTh9IVh8ZGkxKSB9MQkkeS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=eYBCGiaAX/Db2w4owFHP/Kw00wzdS/djJ/hdXroSWIRTn6yoyPFVMParaWpvFqKG45VbHscEKnlVw+iPQq1oKI2wujUXuBSs3lKKzkobdMdmPleU2m6O+zNAg+DRZPoF+UYwFHDMPZ1eFDekAIK7w3KSdf+hMuWKCzK3ZQ9zIuE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=uWRZ2zPTLypmDLmGcLfuPN4QcC485Gz43FU8jADMyag=;
+	h=date:mime-version:subject:message-id:from;
 
-drm_vblank_init() registers its drmm release before vkms_modeset_init()
-allocates the CRTCs, so the CRTCs are freed before the vblank timer is
-canceled. An in-flight commit can re-enable a CRTC after
-drm_atomic_helper_shutdown() and re-arm the timer; the timer callback
-then runs on freed memory at the final drm_dev_put().
+rcar_thermal_remove() only masks the interrupts and cancels the work;
+the IRQs stay requested until the devres list is released after =
+->remove()
+returns.  That list is torn down in reverse order, so the per-sensor
+structs (allocated after the IRQs) are freed before devm_irq_release()
+drops the handler.  rcar_thermal_irq() walks common->head without any
+guard, so an interrupt arriving in that window - and, with
+CONFIG_DEBUG_SHIRQ, the synchronous call made by free_irq() itself -
+reads the freed sensor structs.
 
-Call drm_vblank_init() after vkms_modeset_init().
+KASAN reports a slab-use-after-free in rcar_thermal_irq+0xbb/0x120 (read
+of size 4, priv->id in rcar_thermal_had_changed), reached from =
+free_irq()
+via release_nodes(), devres_release_all() and device_unbind_cleanup().
+An excerpt of the report is included below the --- line.  It was
+reproduced by unbinding the driver in a QEMU VM running 7.4-rc6 with
+CONFIG_KASAN=3Dy and CONFIG_DEBUG_SHIRQ=3Dy.
 
-Fixes: 13fc9b9745cc ("drm/vkms: Add and remove VKMS instances via configfs")
-Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+Remember the IRQ numbers that were requested successfully and release
+them with devm_free_irq() at the start of ->remove(), while the sensors
+are still alive.  Disable the channels (ENR =3D 0) before that, guarding
+the MMIO against the error pointer that common->base holds when the
+probe fails early, because ->remove() is reused for the probe rollback.
+
+Fixes: e0a5172e9eec ("thermal: rcar: add interrupt support")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/gpu/drm/vkms/vkms_drv.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Tested in QEMU on 7.4-rc6 (KASAN, CONFIG_DEBUG_SHIRQ=3Dy) with the =
+in-tree
+rcar_thermal module and a stub device-tree node.  Unbinding the driver
+gives the report below in 3 of 3 boots of the unmodified driver; with
+this patch applied, the same unbind produces no warning or KASAN report
+(1 boot).  With a device node that makes the probe fail, so that the
+probe error path calls ->remove(), the probe returns -EINVAL before and
+with the patch (1 boot each).
 
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
-index 28b99511f186..6b44ad9cecad 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.c
-+++ b/drivers/gpu/drm/vkms/vkms_drv.c
-@@ -192,6 +192,10 @@ int vkms_create(struct vkms_config *config)
- 		goto out_devres;
- 	}
- 
-+	ret = vkms_modeset_init(vkms_device);
-+	if (ret)
-+		goto out_devres;
+A reproducer is available privately on request.
+
+[    5.089536] BUG: KASAN: slab-use-after-free in =
+rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+[    5.089541] Read of size 4 at addr ffff88800b765198 by task =
+init.sh/76
+[    5.089543]=20
+[    5.089546] CPU: 1 UID: 0 PID: 76 Comm: init.sh Tainted: G           =
+O        7.4.0-rc6 #2 PREEMPT(lazy)=20
+[    5.089550] Tainted: [O]=3DOOT_MODULE
+[    5.089551] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, =
+arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[    5.089553] Call Trace:
+[    5.089554]  <TASK>
+[    5.089555]  dump_stack_lvl+0x68/0xa0
+[    5.089564]  print_report+0xcb/0x5f0
+[    5.089569]  ? __virt_addr_valid+0x19b/0x300
+[    5.089574]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+[    5.089577]  kasan_report+0x96/0xd0
+[    5.089580]  ? rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+[    5.089585]  rcar_thermal_irq+0xbb/0x120 [rcar_thermal]
+[    5.089589]  free_irq+0x350/0x4c0
+[    5.089595]  release_nodes+0x5a/0x90
+[    5.089600]  devres_release_all+0xec/0x140
+[    5.089604]  ? __pfx_devres_release_all+0x10/0x10
+[    5.089609]  device_unbind_cleanup+0x4d/0x120
+[    5.089613]  device_release_driver_internal+0x25a/0x2f0
+[    5.089617]  unbind_store+0xb1/0xc0
+ ...
+[    5.089745] Freed by task 76:
+[    5.089746]  kasan_save_stack+0x24/0x50
+[    5.089748]  kasan_save_track+0x14/0x40
+[    5.089750]  kasan_save_free_info+0x3b/0x60
+[    5.089753]  __kasan_slab_free+0x57/0x80
+[    5.089755]  kfree+0x324/0x510
+[    5.089757]  release_nodes+0x72/0x90
+[    5.089759]  devres_release_all+0xec/0x140
+[    5.089762]  device_unbind_cleanup+0x4d/0x120
+[    5.089764]  device_release_driver_internal+0x25a/0x2f0
+[    5.089767]  unbind_store+0xb1/0xc0
+[    5.089769]  kernfs_fop_write_iter+0x1f3/0x2b0
+[    5.089773]  vfs_write+0x5fd/0x7d0
+[    5.089776]  ksys_write+0xc9/0x160
+[    5.089777]  do_syscall_64+0x11a/0x610
+[    5.089780]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+---
+ drivers/thermal/renesas/rcar_thermal.c | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/thermal/renesas/rcar_thermal.c =
+b/drivers/thermal/renesas/rcar_thermal.c
+index af6d09a75bb6..afe967e4c61d 100644
+--- a/drivers/thermal/renesas/rcar_thermal.c
++++ b/drivers/thermal/renesas/rcar_thermal.c
+@@ -39,11 +39,14 @@
+ /* THSSR */
+ #define CTEMP	0x3f
+=20
++#define RCAR_THERMAL_MAX_IRQS	2
 +
- 	ret = drm_vblank_init(&vkms_device->drm,
- 			      vkms_config_get_num_crtcs(config));
- 	if (ret) {
-@@ -199,10 +203,6 @@ int vkms_create(struct vkms_config *config)
- 		goto out_devres;
- 	}
- 
--	ret = vkms_modeset_init(vkms_device);
--	if (ret)
--		goto out_devres;
--
- 	vkms_config_register_debugfs(vkms_device);
- 
- 	ret = drm_dev_register(&vkms_device->drm, 0);
--- 
-2.56.1
+ struct rcar_thermal_common {
+ 	void __iomem *base;
+ 	struct device *dev;
+ 	struct list_head head;
+ 	spinlock_t lock;
++	int irqs[RCAR_THERMAL_MAX_IRQS];
+ };
+=20
+ struct rcar_thermal_chip {
+@@ -376,9 +379,22 @@ static void rcar_thermal_remove(struct =
+platform_device *pdev)
+ 	struct rcar_thermal_common *common =3D =
+platform_get_drvdata(pdev);
+ 	struct device *dev =3D &pdev->dev;
+ 	struct rcar_thermal_priv *priv;
++	int i;
+=20
+-	rcar_thermal_for_each_priv(priv, common) {
++	if (!IS_ERR_OR_NULL(common->base))
++		rcar_thermal_common_write(common, ENR, 0);
++
++	rcar_thermal_for_each_priv(priv, common)
+ 		rcar_thermal_irq_disable(priv);
++
++	for (i =3D 0; i < RCAR_THERMAL_MAX_IRQS; i++) {
++		if (common->irqs[i] > 0) {
++			devm_free_irq(dev, common->irqs[i], common);
++			common->irqs[i] =3D 0;
++		}
++	}
++
++	rcar_thermal_for_each_priv(priv, common) {
+ 		cancel_delayed_work_sync(&priv->work);
+ 		if (priv->chip->use_of_thermal)
+ 			thermal_remove_hwmon_sysfs(priv->zone);
+@@ -448,6 +464,7 @@ static int rcar_thermal_probe(struct platform_device =
+*pdev)
+ 				       IRQF_SHARED, dev_name(dev), =
+common);
+ 		if (ret)
+ 			goto error_unregister;
++		common->irqs[i] =3D irq;
+=20
+ 		/* update ENR bits */
+ 		if (chip->irq_per_ch)
+--=20
+2.43.0
 
