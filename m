@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777424;
-	b=u8CjcOyPf8rVwwGSLZBWoWH4V6ooyLM5fww5Ofsyg8YSRDlh/KmoGceEE9SJnPmp3DwW
-	 84+vA8KaCPr2mzGEMbhidv1kd0wYCX1okigAiUgEVz9ZWZsoA2+mZJtYzU1ynA78EubHw
-	 S2u8PFlK3fqY0BsPsBPT5bJFiVcY9v7evTbQfiYy68RB/Rr0TD3Qzjpnbg2mGSNChkqLU
-	 ZFCSEq9K+UkYsPoDLPDXa1nJq27zype3lVHycu1eWZ+NshylwC0ldAJJ56GB2aVow1hEl
-	 5auo/+bClE9abRfcb+UnQaqoqtYGvsSwbReOna4Q5Cnx9vvZxlexEC30dJt7D+HA7+Q==
+	t=1796777441;
+	b=AMI0CU97KdKFK8WbCWYnWWAwpfCm0CtK0BC093ECI7CZUxBu3GHCJBeOoTX7e7NCxjH7
+	 R/4Tei1PqV9WTAwhYI0wvvVbYRtykA0RX7qjlmQlCKV2bXTQr1/uTPoWm7fpZILp1Xph6
+	 md+MkIUVq4q2XND9V2aReO6ZRsl7UyZy4lCVeDfuJFL/DtZqH5BKj4wD5sZcyIHiWxu8f
+	 nerZk/m/wmQR/F4ymR0+ekQwuUtbM4IvG+JbsjJnsYPg3CxMJ7EtmL2WBvWV9ScP8m71P
+	 rh4Pz1adaLkboVvxKXyRz1AKLVlyiFW4ZSBzmY8LnIMndgEO3XTma/6+dBOdPaeYhGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777424;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=g8NHos4ly1On4QZP89CyRYb2i5T1BtLtKHX0z7jgwyo=;
-	b=Co0SB2sk4WC8qVf/kn6r8Z2lEbdoPuVWMzE7Ez1S9vdfADQO4U1nXg9LGWy2GE3WsCZP
-	 w1gPaVYVj5tED2A3UnU1X7bqz4j6r5j3Ftw34rwBEVYVYcD7U9SAAUk4HwFxsv13nPG+u
-	 GC+GvSa8FSywHsk34fg+yo4rui37+PwyfHKMCmgDjS+12yEGRLJYSxqDaEM7n/YnCpv7b
-	 gyWU4MCup9bcX305aCNUo/dfM+/nuX4Ys+oSnxG+3PP6A4hVw4TGOyUOyrLfhu8juhNt2
-	 fp2Y7Z6rwu/tZzRMabv1y7PnhjNRh5j16YKz+kCEJbZQWkby7Pbw9itaJbaQGgLx7GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+	b=YGPVmRkyUEvdTN1iYiVIFKzK7iH+skrsCwEM+FkovvzLw69Cx8yTYHPOGiQaEZkuQW5J
+	 hrELpe3NjOg6odSqCxFUK9U4Dixqd+u+D0/9NqOLZdZv3JMLh48SBrAUmV9kD79a8LgbL
+	 v7xFoLYQSv2gwWeEee0Mxx3OtsXaJ0fnmAYaLN6nn08KI9Wclevgrlhz1pJhfcI+kBA5F
+	 0tJoEBHqUKKdBqIXTQlextioFdpjrmYjieYimscKxrp/5/BjUpfAt1iVPTh4JTQfTg8UR
+	 42RPCUESWOauQJs1uvEWKt1L4Yw/9+bBBhjNLFyDBfBFUkBksOWDIyNUJIO7s1G/biQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4lGUDmQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DE1606A320;
-	Wed,  9 Dec 2026 00:50:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB1B606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 00:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB1B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4lGUDmQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2248B1F0092B;
-	Wed,  9 Dec 2026 00:50:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777424;
-	bh=g8NHos4ly1On4QZP89CyRYb2i5T1BtLtKHX0z7jgwyo=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=j4lGUDmQBvzkVa3QKn7LFXL5w4SgRsNP0aDD4hNnuxnL79bdb0ee26S8DvxJv+6yh
-	 DjK0K0gap0rpBxt+qweV5I+pZJ704GpRAY4oKDEp9hMDGO5oBSnlFFppwxYC1BWMgm
-	 BMWdE/KC5AemiquI1TXbzHVBpTVxgH9fKb74X5+cK2RS0sw5BMquotVSZw9K3XNkzX
-	 49mTBDadW842k/CbSKhh4ktoyVL/+ttqM8DSju7+ZPC5yYOE4PnI96ec+GrMBYFD7N
-	 hm07td8NyfkkNesy0UIUUi74noiFmIbskhWuAm4E+28wziZM8kO33pLRxcucjIL1M/
-	 dAKJ0xgngNECA==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id E4998CE0503; Tue,  8 Dec 2026 16:50:23 -0800 (PST)
-Date: Tue, 8 Dec 2026 16:50:23 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Zqiang <qiang.zhang@linux.dev>
-Cc: frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
-	urezki@gmail.com, boqun@kernel.org, rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcutorture: Fix null-ptr oops in rcu_gpwrap_lag_cleanup()
-Message-ID: <eb364a5b-d554-444a-9c4b-e5abc9da8458@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261207094703.8383-1-qiang.zhang@linux.dev>
- <21e0a6f4-ea12-4430-b798-0d6225bce6c3@paulmck-laptop>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UUiffB2f
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-949b0d3232fso67673485a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 16:50:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796777440; x=1797382240; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+        b=UUiffB2fu99gacbmIfFpi6TLwWVCNu4VFZy49xfGV/MYKSQxUP7M8A6MgQ51E4a+Fc
+         GXdxpbR3eYCU01fpFt0g+EXmq4Q4otIeOvvmOO4Vd0Z331/OvPMxMq+i6FJePS/r4btf
+         VMzQFCok+lzlPXoeUoZjPfpB6/LMcFERnCS71/N6gmIf2qq10K8DdYt0mvgvT2O6U/f2
+         HgVMhrBEzeR/+2JI9G/6z0yfg2qkDQt7pBJbcYDbUaHM3KSRQ7t0DstH00vi1fkgDGZb
+         j0KEjL4ZMWMd4DRIpsR+lkoA+YlpIrEzrhpkIGZJ8YnFav+JcFCRXqgN3iiiigLiunjD
+         +ong==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796777440; x=1797382240;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FeMd498WbcW7Zp0UNH32taD8hNP1hmD9kEzXYI0jUhA=;
+        b=EAsZFlGMHjCvffvS9Liybddzzg/WEqRu88GYa57VibI0Lh6CvOqv2NRGtzNqX+tIet
+         h9REzA+X4hNfXERg2Lq3hkBgUiC+d8otReLPVrvJ1S6UpXOA4ItXYQvuLc4/AePc7HKv
+         l6ny4WpClL2hpjYdLfz+Fwqjxv38/gsVNZeZvUHjGuAbgkMKwPuecA3wbcmhiPz+BBV1
+         aNn2I6au8iJDwXY6Jr8PpMYAiBVz8Tj+FT+PFE6ky7FUW35emxS+HZAQK2rYJaRV2g1j
+         cQJ9qZwxPQbtJGM72n5/XzyF2YlPVjDVmdOqc5S+c/b3JAbh/mmeCrhsNucNuDO293iN
+         8oFQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhIYUpJc1DdedmCSZXpanCbkIp6G1q6IAgMrF2fRSHKY7MU4KEmxZeGrQgdnPI5fN9IxP6mnzHbJi2WXc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XQrpgw/0qv/DTBZ9E+mZh0Y1uRgU77kOFZ73bxVqLFQT8vtm4
+	X6qsSxysxyjgTS90P+3ciSPUjK5+0eoyz0rmeG3WxRiW5ePvCnxGJQi3vMOCxeXseSGUV7uNzkU
+	MSl/uf5L8hg==
+X-Received: from qvpr1.prod.google.com ([2002:ad4:4041:0:b0:920:ffe1:3a6b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:710d:b0:93f:1936:b1fc
+ with SMTP id af79cd13be357-94ac2ebf28emr202589685a.78.1796777440075; Tue, 08
+ Dec 2026 16:50:40 -0800 (PST)
+Date: Tue, 08 Dec 2026 19:50:39 -0500
+In-Reply-To: <20261207224731.1740952-1-toddfreed@meta.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,102 +77,85 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <21e0a6f4-ea12-4430-b798-0d6225bce6c3@paulmck-laptop>
+Mime-Version: 1.0
+References: <20261207224731.1740952-1-toddfreed@meta.com>
+Message-ID: <willemb.1e312eb5c5e68@google.com>
+Subject: Re: [PATCH net-next v4 00/13] psp: introduce socket-less associations
+From: Willem de Bruijn <willemb@google.com>
+To: Todd Freed <toddfreed@meta.com>, netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"=?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=" <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>, 
+	Daniel Zahka <daniel.zahka@gmail.com>, Donald Hunter <donald.hunter@gmail.com>, 
+	Dragos Tatulea <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org, 
+	Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>, 
+	Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>, 
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org, 
+	"=?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?=" <ast@fiberby.net>, Qingfang Deng <qingfang.deng@linux.dev>, 
+	"=?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?=" <toke@redhat.com>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	"=?UTF-8?B?Sm9uYXMgS8O2cHBlbGVy?=" <j.koeppeler@tu-berlin.de>, Hangbin Liu <hangbin.liu@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Alexandre Cassen <acassen@corp.free.fr>
+Content-Type: text/plain; charset="utf-8"
 
-On Tue, Dec 08, 2026 at 04:49:31PM -0800, Paul E. McKenney wrote:
-> On Mon, Dec 07, 2026 at 05:47:03PM +0800, Zqiang wrote:
-> > For RCU testing, the gpwrap_lag module parameter is enabled by default,
-> > and provides ->set_gpwrap_lag(), so the rcu_torture_cleanup() always
-> > invokes rcu_gpwrap_lag_cleanup() without checking whether the gpwrap_lag
-> > hrtimer was setup. if any of the many initialization steps fails before
-> > rcu_gpwrap_lag_init() has run, the statically allocated gpwrap_lag_timer
-> > is still in uninitialized state, the hrtimer_cancel() on such a
-> > never-initialized timer, will trigger the following oops:
-> > 
-> >     Oops: general protection fault, probably for non-canonical address
-> >     0xdffffc0000000002: 0000 [#1] SMP KASAN PTI
-> >     KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-> >     RIP: 0010:hrtimer_active+0x54/0x280
-> >     Call Trace:
-> >     <TASK>
-> >      hrtimer_try_to_cancel+0x6b/0x530
-> >      hrtimer_cancel+0x10/0x20
-> >      rcu_torture_cleanup+0x9e4/0xe40 [rcutorture]
-> >      rcu_torture_init+0x16c7/0x3ff0 [rcutorture]
-> >      do_one_initcall+0x64/0x430
-> >      do_init_module+0x292/0x6e0
-> >      load_module+0x5ac6/0x6f10
-> >      idempotent_init_module+0x357/0x6e0
-> >      __x64_sys_finit_module+0x10c/0x160
-> > 
-> > This was reproduced: insmod rcutorture.ko stall_cpu=360 stall_cpu_block=1
-> > 
-> > This commit Add a gpwrap_start flag that rcu_gpwrap_lag_init() sets only
-> > after the timer has been successfully set up and started, and guard all of
-> > rcu_gpwrap_lag_cleanup() on it.
-> > 
-> > Fixes: aafe12f98064 ("rcutorture: Perform more frequent testing of ->gpwrap")
-> > Signed-off-by: Zqiang <qiang.zhang@linux.dev>
+Todd Freed wrote:
+> PSP associations today are bound to a TCP socket when created. Traffic
+> on that socket is encapsulated in transport mode PSP, and encrypted.
 > 
-> Tests passed, but given that rcu_gpwrap_lag_init() is invoked after
-> torture_shutdown_init(), isn't it possible for rcu_gpwrap_lag_init()
-> and rcu_gpwrap_lag_cleanup() to run concurrently?
+> This series adds PSP which isn't bound to a socket, which allows PSP
+> encapsulation and encryption to be applied to forwarded traffic. You can
+> use this to transparently apply PSP to flows, with help from userspace
+> to manage the tc rules and orchestrate key exchange.
 > 
-> Yes, this is pre-existing, and yes, this would be a corner case.
-> And maybe I am confused.  But if I am not confused, it would be good to
-> fix this as well, most likely in a separate patch.
+> Socket-less PSP is managed over the PSP netlink family. Tx associations
+> hold the peer's key in the device, and are addressable by ID, for the tc
+> psp encap action. Rx does not have any kernel state.
+> 
+> Since the kernel keeps no Rx state, it doesn't enforce key rotation for
+> socket-less Rx. Userspace must remove the decap rules of an SPI before a
+> second rotation lets the device allocate the same SPI again. The
+> documentation patch describes this, with ways to use tc to keep track of
+> the rules.
 
-Oh, and other than that:
+A few high level architecture questions, especially with the follow-up
+series in mind:
 
-Tested-by: Paul E. McKenney <paulmck@kernel.org>
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+In general, tc offload mirrors a software path so software and hardware
+behave the same way (e.g., for exception packets and netdevsim testing).
+This series adds a fair bit of core stack support to handle egress
+transport mode in software, yet the planned switchdev modes (ingress
+encap and tunnel mode) would be offload-only. Is the sw path here
+expected to be actually exercised, or just for testing / tc rules.
 
-Over to Joel and Boqun.
+On ingress encap specifically: in switchdev, a VM's transmit arrives on
+its representor's ingress, so the tx rule is encap on ingress followed
+by mirred egress redirect to the uplink. Patch 6 notes that software
+drops encap on ingress because IP routing would overwrite the dst
+carrying the PSP association, but mirred redirect bypasses IP routing
+(similar to act_tunnel_key set + mirred redirect). Could software allow
+ingress encap for that redirected path, and only drop if a packet
+continues past tc ingress into the local stack, rather than making
+ingress encap offload-only? (which also breaks the sw/hw parity which
+questions the reason for implementing sw egress support).
 
-							Thanx, Paul
+On tunnel mode: skipping a virtual netdev makes sense for transport mode
+only. Once tunnel mode is added, though, there may be outer headers,
+routing and neighbor lookups, fragmentation, and MTU to handle (unless
+always fully end-to-end). Other protocols (like vxlan or geneve) pair a
+tunnel netdev with tc for this rather than doing tunnel encap in an
+offload-only tc action. How do you see tunnel mode fitting into this tc
+action, and would it make sense to work that out before settling on the
+uAPI?
 
-> > ---
-> >  kernel/rcu/rcutorture.c | 11 ++++++++---
-> >  1 file changed, 8 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> > index 49a259e55834..8e3a16993b5c 100644
-> > --- a/kernel/rcu/rcutorture.c
-> > +++ b/kernel/rcu/rcutorture.c
-> > @@ -4627,6 +4627,7 @@ static enum cpuhp_state rcutor_hp;
-> >  
-> >  static struct hrtimer gpwrap_lag_timer;
-> >  static bool gpwrap_lag_active;
-> > +static bool gpwrap_start;
-> >  
-> >  /* Timer handler for toggling RCU grace-period sequence overflow test lag value */
-> >  static enum hrtimer_restart rcu_gpwrap_lag_timer(struct hrtimer *timer)
-> > @@ -4666,15 +4667,19 @@ static int rcu_gpwrap_lag_init(void)
-> >  	gpwrap_lag_active = false;
-> >  	hrtimer_start(&gpwrap_lag_timer,
-> >  		      ktime_set((gpwrap_lag_cycle_mins - gpwrap_lag_active_mins) * 60, 0), HRTIMER_MODE_REL);
-> > +	gpwrap_start = true;
-> >  
-> >  	return 0;
-> >  }
-> >  
-> >  static void rcu_gpwrap_lag_cleanup(void)
-> >  {
-> > -	hrtimer_cancel(&gpwrap_lag_timer);
-> > -	cur_ops->set_gpwrap_lag(0);
-> > -	gpwrap_lag_active = false;
-> > +	if (gpwrap_start) {
-> > +		hrtimer_cancel(&gpwrap_lag_timer);
-> > +		cur_ops->set_gpwrap_lag(0);
-> > +		gpwrap_lag_active = false;
-> > +		gpwrap_start = false;
-> > +	}
-> >  }
-> >  static void
-> >  rcu_torture_cleanup(void)
-> > -- 
-> > 2.17.1
-> > 
+
+
