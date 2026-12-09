@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818788;
-	b=z5TylltTLQSh/kWN2Jm1abFmvVjE675J4tdJOSJghyMtjIfuBl5h9A0DQ0blSpb+YNyg
-	 abffSdQ9Hh4722vabeYiAX6ZjylyF6NLOQewlhsBhGZ2r+JjPOT9JHVn8Ey7tr3QKWE9O
-	 z2V5jkz/UzHOaYKa1/Cn7IhS3QG3QORWsdNCSCzQsAYMeUUAFzzIJYjPtgGYl4ZlqjPk3
-	 TEdiWBvp0UZzEI6EWSkuRXeJ2lctE2W6tyHpx5rJumDEO8dt4ZvdDH7rttrZCLmeDbOk2
-	 yoRPJn+XlYg8HrItsgplySuDkw7/SQuvzo4WW78u8VXcfnvoD+kr75fiusY5fEKTMjw==
+	t=1796818789;
+	b=Rlb2eeYzdiZozaWoHs3dDqVWlZXlGALiW1IOKFi3la0JttSJP3n3wra2/50NGT3H4n1s
+	 RzG+RUdlBW+KL7HnIeqy9F50p9unBDwPZKr7pwEbDqy4ZwTiBoC1zhdsadkFVUCplbeGB
+	 E44ssnbadhVfmX1bo9gKxut83ykacUgfBzitXaS09UvSwxb0LBwzZulgMR819uTIl6j9B
+	 bEFEWzAtGpoHvfkIlX7c5Q7L9/169vFXI4YsqjSQMGaC4S64ZQG35cd87VzEIsCte4aZe
+	 P1VpJ/6jn+FMKHMXIrzUaJu1FvnQVrKT2pyVBlbJugn5etdWNHbIjml1bP4HARPXsBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818789;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=OXFIW1zOfGvBDeizwlfN9/WWii23YuYgg2xftrlrN4o=;
-	b=EWddoesUe8CXldBo35ZGvK5Iv7WX4L/tX+9B1rsc6UrmeMHXd6o+V/lXV/+eg3Ngq+fL
-	 6bVYlBml7LJMu4L/t6SithnG92xybfcbSCx0zjbRV8oheL4oC+QWqiyZBoFhkUyK4rgf3
-	 xoXCuV8sa8WJJ/gqTErVYCZEIMkhZQsEuWJD+lCTwtUqYASAk25sZaQ05qMTjO1ky86vJ
-	 zFok0oqwqI3Rd+E4LhmPa/0KODRuoyqljnyw+bInK8ITpR1tZkmwAOudzUKtT50V/qa0E
-	 TJpAAu7ge8kUlHwKB1hE7z7Y4cZnYYc1XGiFOtE63bIRcRZClxYPn2qXqz/GLAGQKdA==
+	bh=t/7g2y2lM2WYiye5wlSWN78CqAiRxewstPYWeZS2Bgw=;
+	b=v1avNsNArfFyT4BFwkpWavYgan/eDNzcINvYYNpDu9fQFsotRx1/Mz1tRAURAbnHB5RY
+	 ZZTavhfjurdgsJGmHrcAj0ggbPqyULKWVi46Fev4jQZjrgn/kPGFF0ufXNJpmbUv0oo2K
+	 7ehuZdiV76o5Tq+zObFrj3LA3WhisV5ZC/3Bady8O+key4tFwKiaRcN5VP5a1NbjhnHxh
+	 u7MBqX1DQRGGHScH6K6v5LK78LbSHUQDDkHHXzWPLxpu/frIDTriYFeblZMLSij3kNdLu
+	 B3cEWftsTfPwfQLtqGqB0kn1x+rlfovqCwBxF/deLu534cABRrY+TCRqX5c4lW78LAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=riscstar.com;
 	spf=pass smtp.mailfrom=riscstar.com;
-	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lCzGj7oT;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=OMCWUKgB;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D0D606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:19:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D0D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E3C606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E3C606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=lCzGj7oT
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso533783f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:19:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=OMCWUKgB
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso565833f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:19:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=riscstar.com; s=google; t=1796818786; x=1797423586; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OXFIW1zOfGvBDeizwlfN9/WWii23YuYgg2xftrlrN4o=;
-        b=lCzGj7oTn79FXPT7DFXzTbfOTC74oPeyOr7wAOgISujk8/kCubI2tcfGzAl8hqPo1S
-         Vy+RhGfp/y5/INa5DmrlTCT+IhA2E22ecXv9FkEmJDgTRiF57odiFT5zFoAKF2zH9/8S
-         kwsIeoDwmTeMbLZ4ciosSSIhVwxaMouxCc5rBdMpM3Kfau0hrb8r1OPoi/iSE7So0TIn
-         xyWjAK5bUPzTPspSZdhDbFGtvcVhvaRX/NnBXoyywDNACwJFDt/1JWs09TlHnH9lWaVB
-         QgjlgfcBxNeT6sgl2kB3But5yisyNKbWZrsirw1vLbadVcIdW44ri7e74DCf1EyQRdeK
-         bITw==
+        d=riscstar.com; s=google; t=1796818787; x=1797423587; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t/7g2y2lM2WYiye5wlSWN78CqAiRxewstPYWeZS2Bgw=;
+        b=OMCWUKgBaObpRRF20E+jNsi+bJv56upNlndc4LUqplGTRoWqljAmLrPn9ZZUBh09Ad
+         MZTJiB+NUm8gvMGO4cdKLPpRHuQjPB6UtnmQ2lcrY2frHqUhHpFZF1JmV61lV/1rj80u
+         m+Kh0qTx1iAKjQ2k3pBU36oNLSYYNwl7MmSbBjhXpLycq37qJ3+foK0Sx/HDVjTlpwiA
+         +DMtJlHdTDW0NK9uReu6piGH8PNukO7dE1uHnET2sv5knEmqqMOvO4B/+OlXoBfzQX1s
+         p+XC19SOl1NvqXgIqyYHJXVYOb+D+zcAtCO7T1DbyDZ/dei8kyumla7c7ga0Nvmes6RD
+         NRbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818786; x=1797423586;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OXFIW1zOfGvBDeizwlfN9/WWii23YuYgg2xftrlrN4o=;
-        b=ocJGQT3STWLLtHpaavlXpQJfM+qkiPaZ28uckO940eCaN23Y1yBTBtEoVNtSTeMOAu
-         NKiy+RHAkjboGb5ssrJxfP0ZdRYH2HViGrtuijuoRq5+jre5baWjNkznynDFPjnnf8hr
-         4o2MdoB1+juaaVI8HdQN0mwR7alBXjVt+F9nM/vF75MzU618pWtZ7vt7Hl770ldkf5kd
-         /EyBLnpE3JPwmyj421PnU6kKULnvREpzms/He8FztV4rzAObDPfW2R+6RsFsVpw2Io2H
-         rMWJXEqi+WXSQTIIC0ONatIhUKkyXBqmTT3EBpyQArMEfpRm/lGWXknHsjJ1DbIPittM
-         ws6A==
-X-Forwarded-Encrypted: i=1; AL+hErEigAbaO1P9oEZs+eWoap4OdRitRAzksoCuE71G4UF5OnN2eySMCSO3gNXZ1TTkgtsdimS/fNHEYDxUgf0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj3FDLUZidkvkJBRWbhIXcw9i+B81o93a5xWb0pglze0+eoQ4S
-	Kt5esDL127zcPQYpFWjPBGtBBu61+eQIrbCheXtkX6cTnhBP/5E0AKu0wgGRoWn5j2o=
-X-Gm-Gg: AZFdTZcXD1L+D73Z32NYP9+m7BS1L8K8/LPqSd9BXDrKH7u2Q/zHPwVESUC/rKIRcPJ
-	KckC6LbaZy/V88nvIJy5BctT4CeL2JqJ9ToW722edOdiI4II7sx40i/ty6phzVs0z5ztZqQGY4C
-	/Jm6ff/TZ/PtwngNuVgwotJc8xCCSOv/I/G7PTuJ6DaZ5ZUji1fN12OvOX+fZst0FaqRwQtaY1/
-	eUJnOmA+aFDXZ+Osv1YcVv1oUhWkrLl4v+kzLZ2ucncAO2tJ6Rui3RI4arskHYqUOP5iYqnGCPi
-	53/2RzwP9xAGJ6F0OyLHNWdW9F7GoGxGB1u29EO/reOMpZPz2rgt+XySkbcM8aOya+kJPsvHkqh
-	ZGGTfgU1qEnxgu7nN64ejhZJTzNHMce3y3uKlSW5e9FK6qNNKo5hmKZExhDKnIBAia7vQFNu0NG
-	0ACUaGoIV7vMUq3SwywgZLlgd7AamTePUL1bHQ80ZpAy71rUoMsxCsOjwfZCNi/IGyoRIqK3h6x
-	MN/VG/xF1MaIkB5u7+umCQxpaFJIiXU7ZYtf5Q7bCDxXogEjQmcplajVl52JeP1VtF6C5rrMCCy
-	RbnohaRWG1lUO8oRGKIoTIPxULMkm7D1lnB0m1biPpw3TE6JUwN6ZYaddGfKZ2C6Q5F2Bt1E/5l
-	ZpeYtLS16UtLsEFTUyVvv7xmv1xDIDdq2jRD5QAnTw5ejx2ExsjLYXlQx7gJqWQTWBUYiZJrJbO
-	PxC/wuiai9cmgLsg==
-X-Received: by 2002:a05:6000:2382:b0:4b4:510c:519e with SMTP id ffacd0b85a97d-4e0467009demr5336916f8f.27.1796818785963;
-        Wed, 09 Dec 2026 04:19:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796818787; x=1797423587;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=t/7g2y2lM2WYiye5wlSWN78CqAiRxewstPYWeZS2Bgw=;
+        b=bf7vupALSThHTdhItmAVwcQkdv4sZIimBCDz6NQfTUa3TnWPoWbW3Q0vsGaEGCuwsJ
+         CxdJybab7lTocun0ICrz8r75tdaNNVsKaV8fMuJ4HVDQBPI6p0m9BgFYTgJxsj7/KoP2
+         TPEn6XMMlMNxaKTlzN67mtQDkBbp0tFz1mGkmiOiu+rI8hXJBWs60C3M0IrMwqQ1i8Uz
+         hta5wdD8hyt9AAZ2R5eMJk0c2PxFVWwyOnFtcy1YoCGfv8+d126n3IA8j5B9HaLudQV+
+         TQUn8aJQtPoL1eunm7jepXGIUo9WDI5db3mAxLKf1hiJGueRuS45TjMDObYzSwXL8G0N
+         G0TQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjEXvPPYl9EQ4lPp18IiiRI05nAYqDrgGAZhznhHv9e5SFjiKK5qmHYUquakQng3RLZ4b5c5N74j5ekUE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXAExZij8PSOqclwTrMhVlj0SlFoH4hddTrOdXci0Q+LJO0n8T
+	dXSR5aWBuvnA9IGJP+t2DYlZORQIe8Ypz8MJwuklLEcdnSde17SUdGQEdm6fPY/hE5k=
+X-Gm-Gg: AZFdTZc8Q38eWxcIBm/8JAm7reVW+rjNNhZcnAm+gFIAQoU4LWeyAzcoTbyXvztJfWH
+	yaa9RWpCkz73BVqt3VZ2MrZDuHVidPalswt3RKMnAQhxkANoQgJIPyrP1LTtxJUzSh8sjW4yuYJ
+	fkK33sqWHUENru+T7yMi5QbDFa5HGxC8f+0O/xuB8AAiAm84nWXyXWWExjKhvGQRaAiQuj392TB
+	BNavzLc0BCB3RbCAXjorj4PY8FWxDVlc0kLaIhRW3BFkN7K+/UUM4uwV7oRtxwT2ecXrTlhhRJq
+	0+/gJ3htb3/wwmeD2Fdr4we2af2kaSanBNzZvfFzrDVQEK80JoSOBTkpAVO+dv0CEHnsgFPwE87
+	f8WMsOZMwDLEjZLYGpz5fJwNsLbUihpWYndplqra2VnlQLuJBuOct7Se4eUyJrDeF/mWmyrBzKJ
+	bcyBokooE8jLesqpiGIPZCPAcksxD1vQySI3ugYD3bkyXY7e3FGQAJYM/MnpNvpxhKMlaxBtSfO
+	kX2l1J3vMt2hSWwCfMqrXVuOSp8b8vEoJROnPnRIrEz7KumBBrMVnujO3naZraN0w7dsUWZywuu
+	tLoqIJ0bI2ir3fIwYjwT0vZ7G38ykYKLehTWZ6DAfWUCS8/Opm/UtAVw92smEm+lyNI07dnAPR/
+	tilcI+RiMnrwhMIpcsU07DVXUlscEW47fxHz5UTcm1z/Z8zf43cCduu7yd8WiOIPfiXmmqbhSKr
+	85K7dKgJ4OqVz6bQ==
+X-Received: by 2002:a05:6000:1847:b0:4a8:1b63:215d with SMTP id ffacd0b85a97d-4e0496ea9b4mr4932353f8f.27.1796818787039;
+        Wed, 09 Dec 2026 04:19:47 -0800 (PST)
 Received: from aspen.lan (aztw-33-b2-v4wan-169864-cust3247.vm26.cable.virginm.net. [92.239.204.176])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm436587f8f.15.2026.12.09.04.19.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm436587f8f.15.2026.12.09.04.19.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:19:45 -0800 (PST)
+        Wed, 09 Dec 2026 04:19:46 -0800 (PST)
 From: Daniel Thompson <daniel@riscstar.com>
-Subject: [PATCH net-next 0/8] net: stmmac: Add support for the dcbnl
- interface
-Date: Wed, 09 Dec 2026 12:18:05 +0000
-Message-Id: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
+Date: Wed, 09 Dec 2026 12:18:06 +0000
+Subject: [PATCH net-next 1/8] net: stmmac: reset priority when a VLAN flow
+ is deleted
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,10 +97,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAP5GGWsC/x2MywqEMAwAf0VyNtDWJ/srsofaRg1oXNqyFMR/t
- 3gZmMPMBZECU4RPdUGgP0c+pYiuK3CblZWQfXEwyvTaqBFjOg7rMK+FDXo3y46t9oPtlGm1VVD
- KX6CF83udQCihUE7wve8HYzelxG8AAAA=
-X-Change-ID: 20261208-stmmac-xgmac3-dcbnl-41d7a50241a0
+Message-Id: <20261209-stmmac-xgmac3-dcbnl-v1-1-f3b1ba984b65@riscstar.com>
+References: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
+In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
  Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -113,92 +112,130 @@ Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Daniel Thompson <daniel@riscstar.com>, Alex Elder <elder@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3494; i=daniel@riscstar.com;
- h=from:subject:message-id; bh=rETtrcUuMstu6QFiUK3ddPJKTVId1gDwu4i0Odkp55A=;
- b=owEBbQKS/ZANAwAKAXzjJV0594ihAcsmYgBrGUcAVWmPLKlezW0OnMd/btgYUbvM3UjWnTeI1
- PE6XbEHkXmJAjMEAAEKAB0WIQQvNUFTUPeVarpwrPB84yVdOfeIoQUCaxlHAAAKCRB84yVdOfeI
- oSHvD/0arRJvtmkZbInlMDkZLd2ownDRS2sUDD8VoqDBx3dXcHEidVuzMbK6JBy6KBQCVYLAaI7
- XY3VAMk6P/2+zk+DvYSJ6lpe5tAYkT9nL2q3fpK4uY/biUdfQtE6x1T0HKiQenvuIdyo37m0cA2
- KiCey6HPgI102/BT4ABqZytkn4kFYuUhHFYYfYfEcneLeqhaZDXDw2jYuOH9dsP6jVdth4b9cae
- jegm3t3IUGU8lAFJJJ1SKdwF5C772zLGoprOpUxR2mWFmB7ic+1ffr1iAZEvpALEgjpayZV/zJ5
- gMHVBBk/YwMrBTkFbTXi7CFAuE2dGOQALLznDDII30HTzmwHjoHOdQquakvopnHd3nd068hoAe5
- 6BMANDCiYdy+QxkKFK/kuaoW2B0j3X11E5S/O9PYzvhsK3SNLyFYsWmh/BtYu3MdRqOxhKWwXvM
- kiciBNJgSn67K2ys6WuvaCLFiPJCI0kmFZQslTDg+tLErSCVXQ13k4zViaJUWz1bsBlGW2/BMz0
- lUQKXfNy21ML+nnmL5xM/op+MuYU4A027DUSOvR0HR8AUV2/0mugf+yyUw3C1LRrRl5YltIzt2c
- V8FvEWDp8Dau0eCB+ptWrFeXJ9F7kwbxgKqVn5nCiBSGCuX+d42ycerHud5XKvyRx1P2MMTDU14
- sQ7r0/OKISQlR2w==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4772; i=daniel@riscstar.com;
+ h=from:subject:message-id; bh=WCIwqQvR9wdcNH6lTN7Rkf8imOStIj0E/sS1IE4Fy5M=;
+ b=owEBbQKS/ZANAwAKAXzjJV0594ihAcsmYgBrGUcMQtgXdJLL+E7dDu4fuMvWkq1IWAbOE15mV
+ etRQf3uwBSJAjMEAAEKAB0WIQQvNUFTUPeVarpwrPB84yVdOfeIoQUCaxlHDAAKCRB84yVdOfeI
+ oVWOD/41I0j2FUFawPqvYMyD6Kk58KPvdIYT73r1abkShpvwo3ufFgHt4WnG5TkWA+5477c+Ck7
+ w6HGZk4JUjigPliLAHgoSawm5DuCoApgZrqgY84JDbCaOKxR4HwUhVN5xjsMlm5QDimoLJOOu+O
+ uefPUBEaM6E2kd0LKGZDY/FRlQppdTDgIZm5VEDWo6gSaEJopCbDS2It1++tJRTaK+PQA4IoaIg
+ ThX2AF6Gpmqld7G5wX6sLsKw3LfVhuGVVWtDx2JLSqpqGaJr67yq8q7gbv6GRg2q43gsHHzn+p2
+ y2YydPEM6yUWMKLL6EN5pG+QbDy3ZXjC9vevzLqgYD6VMs/N1wz3RDx2LWcsYlFslncO1D+wn71
+ ICjyjc1IGdjpB0aA70DkxKDP4LJWGqxBcxY1c0waWXhS+ZdcNwVT+ESiS7+qqHseg+YluB7ChMN
+ CGGOwTO/F3OKZTK/k9nq/x/TCv4XMI5CC1C7fQcC1Qj79nU6OXW7uTrw+KmXTQK8njK4uX4th6n
+ TczIFbO3/bEQYv6vTF0YUfcpZ7cAnUXVi13EorTj9I3O4O1rsLqt/ang6JjByZRUjSuzMUXQfN0
+ KimWG4t0etHk4R4aPNPg+e8CYxxo2Sik0V+L60QJm9Bk5EaYEE3P57TV80uu0OfLwtg5fKxYFBA
+ upAL+wvcpbwRKSQ==
 X-Developer-Key: i=daniel@riscstar.com; a=openpgp;
  fpr=E38BE19861669213F6E2661AA8A4E3BC5B7B28BE
 
-This series provides support for the dcbnl interface. It is motivated
-by PFC. However since the PFC interfaces are not standalone a lot of
-additional infrastructure had to be added.
+Currently, when a VLAN flow is deleted, tc_update_vlan_prio() rebuilds
+the per-queue priority masks from the platform configuration and the
+remaining filters, then reprograms the queues to the hardware. However,
+if no fitlering is set up in the platform data, then this has no actual
+effect on the filters programmed to the hardware because the hwif does
+not offer any interface to deconfigure a priority (writing zero to a queue
+is a nop).
 
-As a result this patchset is larger than I'd like but I've arrange
-it to introduce things gradually. In fact I think it could be partially
-applied anywhere in the patchset and still offer some improvements
-(especially patch #1 which is bug fix for something queued for the next
-kernel).
+To resolve this we must first extend stmmac_rx_queue_prio() to allow a
+priority to be removed from *all* queues. With this in place we can update
+tc_update_vlan_prio() to revert any unclaimed priorities back to the
+reset state.
 
-The first three patches are foundational fixes, although admitedly
-these fixes also make it easier to add dcbnl support on top. For
-these patches I hope the individual commit messages are sufficient
-to justify each change even if it was not laying foundations for
-the dcbnl code.
-
-The final five patches fill out the dcbnl interface:
-
-4. Is a minimal implementation of dcbnl::ieee_set/get_ets that limits
-   support to strictly prioritized traffic only. Whilst not especially
-   useful on its own is a minimal way to show how dcbnl ops interact
-   with the rest of the system. On that basis #7 is the most important
-   patch to understand how I have integrated dcbnl ops.
-5. Adds support for ETS
-6. Adds support for mixed ETS/strict-priority traffic. This is
-   separated from patch #8 because it is XGMAC specific and supporting
-   it requires changes to the hwif. It also marks the point in the
-   series where we start adding capabilities that we could not emulate
-   with offloaded qdiscs.
-7. Adds PFC support (yay)
-8. Adds stats counters that can (and have) been used to verify the PFC
-    packets are being issued for the right priorities when the RX
-    queues are overwhelmed.
-
-All testing has been on XGMAC 3.01a cell found on the Toshiba TC9564
-(which Alex Elder has been sending patches for separately). However
-this series is independent of the device support code. Other than
-providing a test platform there should be no other dependencies on the
-Toshiba hardware.
-
+Fixes: edf10f5c2513 ("net: stmmac: rebuild VLAN priority steering when filters change")
 Signed-off-by: Daniel Thompson <daniel@riscstar.com>
 ---
-Daniel Thompson (8):
-      net: stmmac: reset priority when a VLAN flow is deleted
-      net: stmmac: reapply the VLAN flow filters during open
-      net: stmmac: refuse to reinit queues when taprio is offloaded
-      net: stmmac: add strict priority dcbnl support
-      net: stmmac: add TSA ETS support to dcbnl
-      net: stmmac: add support for mixing strict and ETS in dcbnl
-      net: stmmac: add support for PFC in dcbnl ops
-      net: stmmac: add PFC per-priority counter reporting
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c   |  7 +++++++
+ drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c |  7 +++++++
+ drivers/net/ethernet/stmicro/stmmac/hwif.h          |  4 ++++
+ drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c     | 12 ++++++++----
+ 4 files changed, 26 insertions(+), 4 deletions(-)
 
- drivers/net/ethernet/stmicro/stmmac/Makefile       |   2 +
- drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   7 +
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |   1 +
- .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |  66 ++++-
- drivers/net/ethernet/stmicro/stmmac/hwif.h         |  17 ++
- drivers/net/ethernet/stmicro/stmmac/mmc.h          |  11 +
- drivers/net/ethernet/stmicro/stmmac/mmc_core.c     |  27 ++
- drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  35 ++-
- drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c   | 294 +++++++++++++++++++++
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 192 +++++++++++---
- drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c    |  49 +---
- 11 files changed, 612 insertions(+), 89 deletions(-)
----
-base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
-change-id: 20261208-stmmac-xgmac3-dcbnl-41d7a50241a0
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+index efbe2ec4c213f35b5b1f7516458c46f926863cc5..824d60040700f22a010ba80c6bf9b86fe9dfa628 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+@@ -122,6 +122,13 @@ static void dwmac4_rx_queue_priority(struct mac_device_info *hw,
+ 	ctrl2 &= ~clear_mask;
+ 	ctrl3 &= ~clear_mask;
+ 
++	if (queue == STMMAC_RX_QUEUE_NONE) {
++		/* Route the priorities to no queue at all */
++		writel(ctrl2, ioaddr + GMAC_RXQ_CTRL2);
++		writel(ctrl3, ioaddr + GMAC_RXQ_CTRL3);
++		return;
++	}
++
+ 	/* First assign new priorities to a queue, then
+ 	 * clear them from others queues
+ 	 */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index d5bcbd6dfadf00282bd61d819828e3e45f64ed86..d87943ca40505b8e817e08d066b5eaa81baaf05c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -116,6 +116,13 @@ static void dwxgmac2_rx_queue_prio(struct mac_device_info *hw, u32 prio,
+ 	ctrl2 &= ~clear_mask;
+ 	ctrl3 &= ~clear_mask;
+ 
++	if (queue == STMMAC_RX_QUEUE_NONE) {
++		/* Route the priorities to no queue at all */
++		writel(ctrl2, ioaddr + XGMAC_RXQ_CTRL2);
++		writel(ctrl3, ioaddr + XGMAC_RXQ_CTRL3);
++		return;
++	}
++
+ 	/* First assign new priorities to a queue, then
+ 	 * clear them from others queues
+ 	 */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+index 6895ae21f91882f8670668631e1a8dd51fd71dbb..f2d3c54aa7a071d5745ef9ec999aa219087a1925 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+@@ -310,6 +310,10 @@ enum stmmac_lpi_mode {
+ };
+ 
+ /* Helpers to program the MAC core */
++
++/* Route the priorities to no RX queue at all */
++#define STMMAC_RX_QUEUE_NONE MTL_MAX_RX_QUEUES
++
+ struct stmmac_ops {
+ 	/* Initialise any PCS instances */
+ 	int (*pcs_init)(struct stmmac_priv *priv);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
+index 5df6ef1dd4389de7d8528e4ad3e9108aa88cadf1..1189d3132f4dc49c28206057628040f839eca90a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c
+@@ -686,6 +686,7 @@ static struct stmmac_rfs_entry *tc_find_rfs(struct stmmac_priv *priv,
+ 
+ static void tc_update_vlan_prio(struct stmmac_priv *priv, u8 prio)
+ {
++	u32 unclaimed = GENMASK(VLAN_PRIO_FULL_MASK, 0);
+ 	u8 prios[MTL_MAX_RX_QUEUES] = {};
+ 	struct stmmac_rfs_entry *entry;
+ 	unsigned int queue, i;
+@@ -714,13 +715,16 @@ static void tc_update_vlan_prio(struct stmmac_priv *priv, u8 prio)
+ 		prios[entry->tc] |= entry->vlan_prio;
+ 	}
+ 
+-	/* Install the new assignment before clearing the previous queue. */
++	/* Track unclaimed priorities */
+ 	for (queue = 0; queue < priv->plat->rx_queues_to_use; queue++)
+-		if (prios[queue] & prio)
+-			stmmac_rx_queue_prio(priv, priv->hw, prios[queue], queue);
++		unclaimed &= ~prios[queue];
++
++	/* Update the hardware */
+ 	for (queue = 0; queue < priv->plat->rx_queues_to_use; queue++)
+-		if (!(prios[queue] & prio))
++		if (prios[queue] & prio)
+ 			stmmac_rx_queue_prio(priv, priv->hw, prios[queue], queue);
++	if (unclaimed & prio)
++		stmmac_rx_queue_prio(priv, priv->hw, unclaimed, STMMAC_RX_QUEUE_NONE);
+ }
+ 
+ static int tc_add_vlan_flow(struct stmmac_priv *priv,
 
-Best regards,
 -- 
-Daniel Thompson <daniel@riscstar.com>
+2.47.3
 
