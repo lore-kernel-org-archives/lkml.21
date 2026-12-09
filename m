@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796793637;
-	b=VCKq+AY+1hTG7FWHnuynTInifhqnsQtqu1ZgoFlD24HJwiTCDRWoVrugF6VLDBw/5ZpW
-	 +O/axbE1jIg9UGf0czByS6X47GWbhbRziBwBSACkNEx3bevcIXCarQeuy/kOzogmGyQDa
-	 m6rLoq9AyL+at2IljZs3PL5VvvhXd6wz8vAxD/SVs5ln2XS50mU3afkndQpAuz2I5zneD
-	 EOpnv9lbE6HUAilGCqKbLvJOhkFTv57buddMhJMmRwUW9CWOPj4ytR6XZDs+bpN7tflxM
-	 EaHKeAwSwzl3fWJYROYIefbMCzOGnYzuM4qPnc/bqBzAcMWG/v86h11zcoL2xP6yogg==
+	t=1796793634;
+	b=xIJ+UJ7wGRQhx6gLesKpH/p3lJG51dFxbvNkADJVs/Ustj6ctRI6gY3impG/4XuLSt8X
+	 UkZdfkuqc1eZd4zUi6BL5EZwWfaBl+2CJY5oxE0Kk9uNqO0wxB9z18lKcA0eZOPZrsM7q
+	 8cBzF3GSEozuOy+tVNXLuaUwaSotUqkV08iHnNe1QYMCbUYC1Ox+ySwUog1y7lk1siYx8
+	 hwJ7d7MqM75UmR+T0WeKamgzK0eGckwXgXmp9HsWFKq47lzDs+PyX6dz4XvJgLopbbc4u
+	 BUBXowO4mBJOih/43hnt4obTjsHL+Cu7n+CHlpi0aMZofweZIUXj+fQZETesd+tZmtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796793637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796793634;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=xNuLd5USMsBycA2XBzYTh3rObrue2oMxh73baT0I5os=;
-	b=QG1Bvq7DRrK1RqmX9CcX1KUgzHhZElcLvDdLVOe8TNY/ePMFVxqX9olArfIUca9fjW9L
-	 I/mvwBLe9NlpXlmgglhbJ0loOa9tuf5tcXAiwLsdInexUssltP36L3OXCwgcQpAOPc0pN
-	 WFVyO8rtlbKdsVI+Ed9QR+mpkoqWLdgyTiDiAGeW1uDDCcvjGMdKqlTY7n0Htd9qIcDYn
-	 L9AmjEfdKFUVnIKLwEuQqECF2Z7CdZ8Z9Ne/jN3wF4kTD7MjepK0iQgJsSz2/hz2ac/jm
-	 OC6Y0pJTFzhcZKLjeVLXUC7tRO78D4ioh5B+9VWtQBFwdkjgGuz5y+SUgb4fhvQyoag==
+	bh=Rl/BMewsvLk9r0+JOy+a0po+BnYetfU3MqmAYQBToSc=;
+	b=nxzH0LkFU6cjyFuZHfrP8x1uVXbpKuCHlyMKXfeUyog8Ku48zPCiDs1ZRCJBwKqEhO6k
+	 3A8y4CMQKqeet9kTzgwcEbck7ZK/qo1S7XdxTnyKD0BSfcEONNffBL19piTDktbqrdTKs
+	 MbM8KFGR38vlKv2XSw41ogTI7YkRdjWSqXAq6j8Lek0k5BleqqcwuHNVTb9J5OjyVdpao
+	 gQ9ash+HjaUineom2uQDdMqtUdijkdPxVuvIAuSLART8aj9mxVtwRUEwrddrSsFxRVFJ9
+	 bVEENCn0YDR93uYUjuaOxt3SuWrwFvNWKhsNpTZMd6aSJlP7gaqZWCJQTefvMWefo7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hjdp9/cn";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZE3Ilh5D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A342F606A31D;
-	Wed,  9 Dec 2026 05:20:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97914606A32F;
+	Wed,  9 Dec 2026 05:20:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjdp9/cn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65C641F0092B;
-	Wed,  9 Dec 2026 05:20:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZE3Ilh5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D941F00A04;
+	Wed,  9 Dec 2026 05:20:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796793637;
-	bh=xNuLd5USMsBycA2XBzYTh3rObrue2oMxh73baT0I5os=;
+	s=k20260515; t=1796793634;
+	bh=Rl/BMewsvLk9r0+JOy+a0po+BnYetfU3MqmAYQBToSc=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hjdp9/cnGiOFyULG7p38u1L9tbQLYR4zJ50oOkp5V8MhwxV76vXlseMe7+NGThT8e
-	 2wUtjSTwoXrXmPjrFjOmEG/lk5OlzKL86VoNbRYlpazRBexUN0ILDfof0oEj6Ps/zX
-	 J6WoHrXqL4MrSMb+HaFjJrLHFnkzrVz31Fwo9Vk29xDNOCBgjZvHPd7pu0/mWglyB8
-	 1QSBcuTJPmsS0rwalWPgUf/klqWlpFTV5aK3LdX68Xb73eavyyTjfQIhT1gYILkKEE
-	 aZ5fn8mngt4lhzrbA/wf479zTbEvleHb+W3WVtTw6Tg4kEJTKdjp97Ln7SrVdFH81f
-	 3Zcn5Z7BMLRBA==
+	b=ZE3Ilh5DTDTjKk3LQzyIEe6UFUbCSlbsj8v/XPQgPsaq0AOOIbmAtTEQv2tM+5cVM
+	 Q0CRYI5YiY+nCUNnn5wC5hp3Mmil4TzqA3gbXMmYW+f03U35i2uPYCC49154z+hs5G
+	 Ac1r4noSjuriAlS8U/oKOTBK8gXEz9BYxxLbQ4bHHYm8ckRR6xJHy2Bbydft2mE2sN
+	 hX8KPeThobAODtijo/csQrIi1y7VPgWXQsxFi2rCaZ9K+5ouwuDB9xOWOk2xTN+04F
+	 5zTzlwXm5ywdEwfvCVHDsKqGdmXC0MG4oN7nDcKkYWKjrL1sw+Q9U6xPX0R5YtZA3j
+	 jQeBi4sVxTKhQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A163808236;
-	Wed,  9 Dec 2026 05:20:37 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B1C3808236;
+	Wed,  9 Dec 2026 05:20:34 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,40 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] bonding: roll back fail_over_mac if enslave
- fails
+Subject: Re: [PATCH net v2] tipc: validate peer address attributes in
+ tipc_nl_peer_rm()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179679363589.1636849.5301367438590514860.git-patchwork-notify@kernel.org>
-Date: Wed, 09 Dec 2026 05:20:35 +0000
-References: <20261203-bond_fail_over_mac-v2-1-6d6c32ca65e6@kylinos.cn>
-In-Reply-To: <20261203-bond_fail_over_mac-v2-1-6d6c32ca65e6@kylinos.cn>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179679363289.1636849.14789303062007634776.git-patchwork-notify@kernel.org>
+Date: Wed, 09 Dec 2026 05:20:32 +0000
+References: <20261203165930.404266-1-irogers@google.com>
+In-Reply-To: <20261203165930.404266-1-irogers@google.com>
+To: Ian Rogers <irogers@google.com>
+Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev, elkin@google.com
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Thu, 03 Dec 2026 14:04:04 +0800 you wrote:
-> From: Hangbin Liu <liuhangbin@kylinos.cn>
-> 
-> bond_enslave() can change bond->params.fail_over_mac as a side
-> effect: when the first slave cannot set its own MAC address and the
-> bond is in active-backup mode, fail_over_mac is forced to "active" so
-> bonding never writes the slave MAC. If enslave fails later, the
-> forced value stays behind, silently changing a user-configured
-> option after a failed operation and affecting subsequent failover
-> behaviour.
+On Thu,  3 Dec 2026 08:59:30 -0800 you wrote:
+> tipc_nl_peer_rm() documents TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID as
+> mutually exclusive ways to identify the peer to remove, but checks them
+> in two independent if-blocks with no fallback. If a TIPC_NL_PEER_REMOVE
+> netlink request contains an empty nested TIPC_NLA_NET attribute (or only
+> unrelated TIPC_NLA_NET_* attributes), 'addr' stays uninitialized on the
+> stack and is passed to in_own_node() and tipc_node_find(). If both
+> attributes are present, TIPC_NLA_NET_NODEID silently overwrites the
+> address parsed from TIPC_NLA_NET_ADDR.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] bonding: roll back fail_over_mac if enslave fails
-    https://git.kernel.org/netdev/net-next/c/27384b7d3df6
+  - [net,v2] tipc: validate peer address attributes in tipc_nl_peer_rm()
+    https://git.kernel.org/netdev/net-next/c/456df3a6853e
 
 You are awesome, thank you!
 -- 
