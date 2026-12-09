@@ -1,75 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841197;
-	b=Pk7HA8E6AVriNyaicXvRIm5unE302Tr5K//96xqNekrnMrOQe3LzSHXI2DSR5899l2FK
-	 K7oE/jQeiV7ly8dRNRZClIbPf16II9Xb+ThDdai0MkeFo0PAXAMFj7wUcpjnIWo5i5Hvk
-	 do66NBn04BVvhzxp8GpwxfIf4XB/e6bryMF9vQUhgwPaRSfpzPGtpyFJmNptfAZCDi+ud
-	 TBC1bCVjQh/oNFmhgH/a55Nd6eJHmr2qHrZJUSserQSAKMExIqpoWC19XZTHu3+7ad60H
-	 OzYdXfky3VkFGvxAlPQZoRxG/tbNPgM0/SyCqaykZ7HWK7EnUrpTWbLOqdJiINjPh1Q==
+	t=1796841189;
+	b=QtMciEB+Cko9GxtdTMpXXhzOmbmrlIaA+94JTg8TNZbXCoZ2wWqbfJEkbT7jdu12WRn2
+	 hRqiKbCfp4gXcwm3WfqFTLoVPwh2OTuYjUfJ5UGK40yERjU+84r7BZohqVcg++OX3Rdcq
+	 VWAKcHKUoq/dQxQzF6TI6IZoRrqeOBJO1ut+Vck7TXNEeivo+cp8WC1Dx6wwpXn2dE1lj
+	 FICET5go24azn7JhRcM/icy/SLPQxmiG5tZ5vr7mgXyx4SF0OkqUNdlBRr+VL8jWs3Kyj
+	 RDs9ZlmvrYt25jkMDiIEftnZNL7yvTk+kD+7qlQ/y0SafcpjwGmPa3pzVsmjqBlVYmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-	b=w30frXcx6k1PLnkp6M2Tz4St6pa3VZLzExoVlBKdr2qX4hLlk5OeJ8M/SCqBGkLE1xsf
-	 yurnwVtMArHsLEJnEJTXwVOrfANFD/Fybp+hPSojQ50Gwx1uQdX9FVSMu8N0SRuSiN3P+
-	 z9nrtnDPGDiBUrQUygt4T1mfaAOqYVsJQsKWuBBF/hKs+sCF4o1fR7HfyUF7Le5fq7e1w
-	 Q7fxMEhA4l1mX7geFk9C8nbpwaaQskQ+aOJv/wRWp2vQ5Vcs2QEsxVf7LNOiTzxjEGNGI
-	 98c2LNiWcydKvNc41aSH43frI8CZ6/4g6666qTRmXtvTsZy5bmmFFM+NPwhm0+hIUEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841189;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=47zqIpMfA+T0C+/e9wEI/sk4hPtV3uNS12hUlPbXdAk=;
+	b=kYiO1gJbK/OeD/To+LOqGGcHIaVQhSXLPCkzS6+nHwqu+/k26Mqlld13OsJNQWCqLURN
+	 YAPJNOMJgRX0f3NBFQMfZ4VCNv//xX5aqpSDvvszWWR+SAB3LcOLg0jAqheYhYzKG2ol4
+	 nmrPyc/zh/E4fMZBoROry2BHrnwbwFSxufAU08FV2QYFOxufgcA2xKH/F+doCqa2ohah0
+	 JpcgLsuYwcfdvwaUXksts+rI6FkDnfRUkbHTaK1DlnKw8bErir/kFAZXEAmrkWj63eNBU
+	 kWFTolaYctJo6cvl69RTMQvCxQEt2kboTJWZ1O3toa6l2Baq9tYNn6l4UQjFD+eE+XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mn1EUS61;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="qLrxN6/1";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78EE8606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78EE8606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EDB60A2626;
+	Wed,  9 Dec 2026 18:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EDB60A2626
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mn1EUS61
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57e3f40cc16so801340b6e.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:33:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841195; x=1797445995; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-        b=mn1EUS61+Zs1MhsW4buOqXGjwXlzAByJXlmMgtGt42QtsNdR9BnMJgmi6HgLeg9OQG
-         qYC37SalUMr2uUYx1e5rzyL/UANaxe48g/zP3wKxLgvclccMbGfjSmceqjRWQD51gELx
-         EI5e3gpoaZPyD2OV/GJDGAfaBL5KmgalhJwwnrq4AAmNyc2NiI8/RR2xqW0jpDtliGvm
-         YLUE4mRTl0thaiQFdxJ4vnO2QqQhx/EJz8icmy/9WYG24/XUl0kcEZewTasYhHRpK7fu
-         r8e+rsGjnfbubV6NtOaZiKLHnfPvoqYazQkBOPgNLl+l64sg8/jMsoEYD4ZWBCXE8vnQ
-         qPAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841195; x=1797445995;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=d9hjp5p1OuEf3eqD/n2pkQC4MccH8t5JG70noMhGdyU=;
-        b=WicJ2EeFVjHoLcB7zoC41oqGRR0AxEjGqffLSNUhonRO6rdZKfRxw5QU5no6LroIwy
-         +NxI/8LT7+YSCqApRmarL5C+njB02f+qRMT7sF1AWlu9JQa3lq4IoQHPOzfes4QQvigE
-         4ELI/TxVHOLjS1Io4nccgKEspf2NrR0/gIqof+L8K7Ti8QClPTL+oi1J1lDclhmQI68p
-         vTJr7me6RcqZXk74/z5m1Fc+LuE0xgEzrOG+izgQcE0E3Jy/wYCMYktvUfN3056t1EiV
-         99D4EPP1wfwgSRYLoTJmdre7RsQakXzXSZSLjL++j4pvlTCb1gepwMEM5MwL20LIYf7m
-         qo/w==
-X-Forwarded-Encrypted: i=1; AL+hErEqoViE39MMjrU7tczVHZNN8dQwP+tfntZTGXUXQE4u/iJXJnglS7X3WxsWYBeGXxJA4ERcdwtsaxWJoHg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGN5XgeNPfwqQKCqo3h8jBgWmS7QDMZV9ACRoSIlH73v/E5JjAh
-	ZdbPzAMElW+kgy3mdPx8V3qf0vxSQjYZr7DqhIw76yCsyr8zSe+Adec9q664NZqPCbBXC9rMdLq
-	s25/FBmaCAg==
-X-Received: from jagd19-n1.prod.google.com ([2002:a05:6639:13:10b0:624:431a:23ce])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4fde:b0:568:2816:33bc
- with SMTP id 5614622812f47-57f93eacf38mr3165356b6e.66.1796841195115; Wed, 09
- Dec 2026 10:33:15 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:32 -0800
-In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qLrxN6/1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=47zqIpMfA+T0C+/e9wEI/sk4hPtV3uNS12hUlPbXdAk=; b=qLrxN6/1ojxCYcyaW2rRukkw+x
+	6BC5/Wcn4AnDgJAZY/lWVa6OUthVzJjM7Gur70LBmoIDhp7DS9wsh6pUbrMomVlnZydv5jp6bCDcB
+	DoeGdvGzAGl8mL+KlA8VBLAom7hEmFMrt98NsrHKZFBMTwUtAbX48DaUgz0Db5Ps2Jh34M3MmPuYs
+	+xbBhkFSUX4DiXea5R3589EU9N9sqDzyVlOwxwZu8OR0yZgZeed/Oj6I0NcWwbgqi+7ZhYRtVFeGL
+	EaCD8b0ZuxltI7P/QhUxlifKwj3R+pb2TjazC+VkfN1KoohrYeCO4oskrOHOL2WQ8XDr3zLCpH6Zi
+	DX9NL6JQ==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbMTS-0000000CyLc-0xMa;
+	Wed, 09 Dec 2026 18:33:06 +0000
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: Hirotaka Yamagata <hiro@pisnp.net>
+Cc: ljs@kernel.org,
+	david@kernel.org,
+	akpm@linux-foundation.org,
+	linux-api@vger.kernel.org,
+	chrisl@kernel.org,
+	kasong@tencent.com,
+	rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	arnd@arndb.de,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	roman.gushchin@linux.dev,
+	shakeel.butt@linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	jstultz@google.com,
+	minchan@kernel.org,
+	raging@google.com,
+	ishitatsuyuki@google.com,
+	"Liam R. Howlett (Google)" <liam@infradead.org>
+Subject: [RFC PATCH 4/5] mm/madvise: keep the vma lock for MADV_FREE and MADV_UNFREE under userfaultfd
+Date: Wed,  9 Dec 2026 13:32:27 -0500
+Message-ID: <20261209183228.1312235-5-liam@infradead.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261209183228.1312235-1-liam@infradead.org>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,189 +88,106 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209183232.2129429-1-bgardon@google.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-14-bgardon@google.com>
-Subject: [PATCH bpf-next v5 13/13] Documentation/bpf: Document BPF OOM
- handling and kfuncs
-From: Ben Gardon <bgardon@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Tejun Heo <tj@kernel.org>
-Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
-	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
-	Yafang Shao <laoar.shao@gmail.com>, Lian Wang <lianux.mm@gmail.com>, benbwgardon@gmail.com, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, cgroups@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Document reactive BPF OOM policy attachment, execution semantics,
-kfuncs, and the built-in CONFIG_BPF_PRELOAD_OOMD policy in
-Documentation/bpf/bpf_oom.rst, link it into Documentation/bpf/index.rst,
-and add it to the BPF OOM entry in MAINTAINERS.
+madvise() falls back to the mmap read lock for any vma registered with
+userfaultfd since userfaultfd_remove() drops the mmap lock to deliver
+UFFD_EVENT_REMOVE.  That only happens when UFFD_FEATURE_EVENT_REMOVE
+was requested, and MADV_UNFREE never calls it.
 
-Signed-off-by: Ben Gardon <bgardon@google.com>
+Keep the per-vma lock for MADV_UNFREE, and for MADV_FREE when the
+context has no remove event.
+
+With three other threads in mmap() and munmap(), MADV_FREE + MADV_UNFREE
+on 64K of a userfaultfd range drops from 33502ns to 1467ns.
+
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 ---
- Documentation/bpf/bpf_oom.rst | 117 ++++++++++++++++++++++++++++++++++
- Documentation/bpf/index.rst   |   1 +
- MAINTAINERS                   |   1 +
- 3 files changed, 119 insertions(+)
- create mode 100644 Documentation/bpf/bpf_oom.rst
+ include/linux/userfaultfd_k.h | 18 ++++++++++++++++++
+ mm/madvise.c                  | 26 ++++++++++++++++++++++++--
+ 2 files changed, 42 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
-new file mode 100644
-index 000000000000..a4a5ac0f05ef
---- /dev/null
-+++ b/Documentation/bpf/bpf_oom.rst
-@@ -0,0 +1,117 @@
-+.. SPDX-License-Identifier: GPL-2.0
+diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
+index 2005d99e14d8d..76c6865857402 100644
+--- a/include/linux/userfaultfd_k.h
++++ b/include/linux/userfaultfd_k.h
+@@ -254,6 +254,19 @@ static inline bool userfaultfd_armed(struct vm_area_struct *vma)
+ 	return vma_test_any_mask(vma, __VMA_UFFD_FLAGS);
+ }
+ 
++/*
++ * vma_has_uffd_event_remove() - Check if userfaultfd_remove() sends an event.
++ * @vma: The vma
++ *
++ * Return: true if the context has UFFD_FEATURE_EVENT_REMOVE.
++ */
++static inline bool vma_has_uffd_event_remove(struct vm_area_struct *vma)
++{
++	struct userfaultfd_ctx *uffd_ctx = vma->vm_userfaultfd_ctx.ctx;
 +
-+================
-+BPF OOM Handling
-+================
++	return uffd_ctx && (uffd_ctx->features & UFFD_FEATURE_EVENT_REMOVE);
++}
 +
-+Overview
-+========
+ static inline bool vma_has_uffd_without_event_remap(struct vm_area_struct *vma)
+ {
+ 	struct userfaultfd_ctx *uffd_ctx = vma->vm_userfaultfd_ctx.ctx;
+@@ -398,6 +411,11 @@ static inline bool userfaultfd_armed(struct vm_area_struct *vma)
+ 	return false;
+ }
+ 
++static inline bool vma_has_uffd_event_remove(struct vm_area_struct *vma)
++{
++	return false;
++}
 +
-+Linux supports customizing out-of-memory (OOM) handling with BPF via
-+``struct bpf_oom_ops`` (cgroup-attached ``struct_ops``) invoked by
-+``out_of_memory()`` before the kernel's OOM selector. Policies can choose
-+one or more tasks to terminate or back off while an existing OOM target
-+exits.
+ static inline int dup_userfaultfd(struct vm_area_struct *vma,
+ 				  struct list_head *l)
+ {
+diff --git a/mm/madvise.c b/mm/madvise.c
+index 35f2c7f2693c6..0940f28db71e1 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -1730,6 +1730,29 @@ static bool prepares_anon_vma(int behavior)
+ 	}
+ }
+ 
++/*
++ * uffd_needs_mmap_lock() - Check if a userfaultfd vma needs the mmap lock.
++ * @vma: The vma
++ * @behavior: The madvise behaviour
++ *
++ * Return: true if the vma lock is not sufficient for @behavior.
++ */
++static bool uffd_needs_mmap_lock(struct vm_area_struct *vma, int behavior)
++{
++	if (!userfaultfd_armed(vma))
++		return false;
 +
-+BPF OOM handling requires ``CONFIG_CGROUP_BPF=y`` and ``CONFIG_MEMCG=y``.
++	switch (behavior) {
++	case MADV_UNFREE:
++		/* Nothing is removed */
++		return false;
++	case MADV_FREE:
++		return vma_has_uffd_event_remove(vma);
++	default:
++		return true;
++	}
++}
 +
-+Attachment and Execution Order
-+==============================
-+
-+A reactive policy defines a ``struct bpf_oom_ops`` map with
-+``SEC(".struct_ops.link")`` and attaches it to a cgroup v2 directory via
-+``bpf_map__attach_cgroup_opts()``.
-+
-+- Attaching to the root cgroup covers system-wide OOMs as well as
-+  fallback from descendant memory cgroups.
-+- Effective handlers run from the OOMing memory cgroup upward toward the
-+  root by default, unless an ancestor attaches with ``BPF_F_PREORDER``.
-+- Multiple links on the same cgroup are allowed; relative ordering
-+  uses ``BPF_F_BEFORE`` / ``BPF_F_AFTER`` with ``BPF_F_LINK`` (and
-+  ``BPF_F_ID`` when specifying ``relative_id``). Do not pass
-+  ``BPF_F_ALLOW_MULTI`` (rejected with ``-EINVAL``).
-+- Handlers are invoked with ``oom_lock`` held and page faults disabled.
-+  Sleepable kfuncs (including dual-mode sleepable kfuncs) are restricted
-+  via ``is_kfunc_allowed`` to an explicit OOM-safe allowlist
-+  (``bpf_mem_cgroup_flush_stats()`` and ``bpf_oom_kill_process()``) to
-+  prevent deadlocks on ``mmap_lock`` or ``oom_lock``.
-+- Returning a positive value signals that the OOM event has been
-+  handled and stops traversal. Returning ``<= 0`` delegates to the
-+  next effective handler and ultimately to the in-kernel OOM handler.
-+- ``SysRq-f`` (``is_sysrq_oom(oc)``) always bypasses BPF handlers.
-+
-+Struct Ops Interface
-+====================
-+
-+``struct bpf_oom_ops`` (``include/linux/bpf_oom.h``):
-+
-+.. code-block:: c
-+
-+    struct bpf_oom_ops {
-+        int (*handle_out_of_memory)(struct oom_control *oc,
-+                                    struct cgroup *cgrp);
-+        char name[BPF_OOM_NAME_MAX_LEN];
-+    };
-+
-+- ``handle_out_of_memory(oc, cgrp)``: Sleepable callback
-+  (``SEC("struct_ops.s/handle_out_of_memory")``). ``oc`` is a read-only
-+  ``struct oom_control *`` whose ``oc->memcg`` field is verified as
-+  ``TRUSTED_OR_NULL`` (``NULL`` for global OOMs, trusted pointer for
-+  memcg OOMs). ``cgrp`` is the cgroup where this policy instance is
-+  attached. ``handle_out_of_memory`` is required and validated when the
-+  ``struct_ops`` map is updated/attached.
-+- ``name``: Policy name logged in OOM reports (validated via
-+  ``bpf_obj_name_cpy()``; defaults to ``"bpf_defined_policy"`` if empty).
-+
-+BPF Kfuncs
-+==========
-+
-+Kfuncs for ``struct bpf_oom_ops``
-+---------------------------------
-+
-+``int bpf_oom_kill_process(struct oom_control *oc, struct task_struct *task, const char *message__str)``
-+  Sleepable kfunc (restricted via default-deny filter to ``bpf_oom_ops``)
-+  that terminates ``task`` through ``oom_kill_process()``, preserving OOM
-+  logging, memcg ``memory.events`` accounting, asynchronous OOM memory
-+  reclamation, and ``memory.oom.group`` recursive behavior.
-+
-+  Kernel-enforced constraints:
-+
-+  - Returns ``-EPERM`` for tasks exempt via ``oom_unkillable_task()`` (such
-+    as ``init`` and kernel threads).
-+  - Returns ``-EINVAL`` if ``task->signal->oom_score_adj == OOM_SCORE_ADJ_MIN``
-+    (``-1000``), or if ``oc->memcg`` is non-NULL and ``task`` is outside
-+    ``oc->memcg``'s hierarchy.
-+  - Returns ``-ESRCH`` if ``task`` has no live ``mm`` or already has
-+    ``MMF_OOM_SKIP`` set.
-+  - Returns ``-EBUSY`` if ``task`` is in ``vfork()`` (``in_vfork()``).
-+
-+Memory Cgroup Kfuncs
-+--------------------
-+
-+Handlers commonly pair the above with the kfuncs in ``mm/bpf_memcontrol.c``:
-+``bpf_get_root_mem_cgroup()``, ``bpf_get_mem_cgroup()``,
-+``bpf_put_mem_cgroup()``, ``bpf_mem_cgroup_usage()``,
-+``bpf_mem_cgroup_page_state()``, ``bpf_mem_cgroup_vm_events()``,
-+``bpf_mem_cgroup_memory_events()``, and ``bpf_mem_cgroup_flush_stats()``.
-+
-+To check whether a task is already exiting due to OOM, read
-+``BPF_CORE_READ(task, signal, oom_mm) != NULL`` directly via CO-RE.
-+
-+Built-in Policy (``CONFIG_BPF_PRELOAD_OOMD``)
-+=============================================
-+
-+A precompiled (light skeleton) ``systemd-oomd``-style BPF OOM policy is
-+available under ``kernel/bpf/preload/oom/reactive-systemd-oomd/`` via
-+``CONFIG_BPF_PRELOAD_OOMD`` (``tristate`` under ``BPF_PRELOAD``):
-+
-+- Enable at boot with ``bpf_preload_oomd.enabled=1`` or at runtime via
-+  ``/sys/module/bpf_preload_oomd/parameters/enabled``.
-+- Pins ``oomd_policies`` (optional per-cgroup ``OMIT``/``AVOID``
-+  preferences) and ``oomd_decisions`` (last OOM decision) in ``bpffs``
-+  when mounted. With an empty ``oomd_policies`` map, it ranks leaf and
-+  ``memory.oom.group`` cgroups by ``pgscan`` delta with ``memory.current``
-+  as a tie-breaker.
-+- Any user-loaded ``bpf_oom_ops`` policy attached to a descendant cgroup
-+  or to the root cgroup with ``BPF_F_PREORDER`` runs ahead of the built-in
-+  policy.
-diff --git a/Documentation/bpf/index.rst b/Documentation/bpf/index.rst
-index 638a00d42bc2..f226cfc41dc7 100644
---- a/Documentation/bpf/index.rst
-+++ b/Documentation/bpf/index.rst
-@@ -22,6 +22,7 @@ that goes into great technical depth about the BPF Architecture.
-    kfuncs
-    cpumasks
-    fs_kfuncs
-+   bpf_oom
-    programs
-    maps
-    bpf_prog_run
-diff --git a/MAINTAINERS b/MAINTAINERS
-index d4ef52c5594b..d363c490604b 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5177,6 +5177,7 @@ M:	Shakeel Butt <shakeel.butt@linux.dev>
- L:	bpf@vger.kernel.org
- L:	linux-mm@kvack.org
- S:	Maintained
-+F:	Documentation/bpf/bpf_oom.rst
- F:	include/linux/bpf_oom.h
- F:	mm/bpf_memcontrol.c
- F:	mm/bpf_oom.c
+ /*
+  * We have acquired a VMA read lock, is the VMA valid to be madvise'd under VMA
+  * read lock only now we have a VMA to examine?
+@@ -1743,8 +1766,7 @@ static bool is_vma_lock_sufficient(struct vm_area_struct *vma,
+ 	/* Remote processes unsupported. */
+ 	if (current->mm != vma->vm_mm)
+ 		return false;
+-	/* Userfaultfd unsupported. */
+-	if (userfaultfd_armed(vma))
++	if (uffd_needs_mmap_lock(vma, madv_behavior->behavior))
+ 		return false;
+ 	/*
+ 	 * anon_vma_prepare() explicitly requires an mmap lock for
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.47.3
 
