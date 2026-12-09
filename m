@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796784401;
-	b=qy6d4YLgCgtZkTc7/0iZBc9tiFUscdSFyjN99OkFeg9KgJ8sCrzPk9ZP4TNU2D0xGVKU
-	 Eo1ZeTPWdhXGD2EmFRUD8t2ubylfVPy6UAykzSNDL5ANwoxtDVGIaAikID6JbgyUlwKLF
-	 DcLw0zKoS8wUWmXiwEft7rIiFdIEQiZ0MvDuNy43L+4nfWdpjDg/xqnG2Ayw4sl+hl463
-	 ax2bqBnCLwPC/ppi/y8NPjK0gK1CIsV/i8Az8YhuhtSvfJqMA/N4d/Hd65irHLLitHwjf
-	 bBXRXj+L3zDxO2mWbrnJWcSjwgqPefHYMavLFs99lM5Iv4DgF0LL+GRM6T4wN5ibfkg==
+	t=1796784568;
+	b=F0PQ2o/g2PBPKHbZo+jBEFE5vs5aEpZYkeU7K5wE7AWTuda3qstqs19cNlTnq34uQmB4
+	 5memcAXikr9pVnd8ewII5bZOuiE8etRZ7xiX9GmVjd+N6Vv4s/wkd+O/xp4DEJAJquq5i
+	 ACCkH0Y0Lo7lSXmEm1ug1/ccwV+LMt2VK/So0we5JAa+KK/Tc+ZxoZmxHDEH00kRTRs1X
+	 7d1zDZK4PBcnnCWI0IqCqYFViKRtWrNRpy9DMScdvSBT05e1P2W0I7CB32rB1ntnBx3ES
+	 dAVwGMNP8BgA9LKaaxcq82j0i/LZQAoAOoLsrMgGBGe41l+yTkXGoiuozWp9uMuYy3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796784401;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
-	b=pE4akEc2lUBywuAA28f8sOlcXAcLc+VZXDmMeGffLRBhlakU7ySfq10TnWRkGZ5vfesC
-	 Ixcd9pSj+Z/MPg1F/YeeLJjCu/m5FerFpOZCZ88PnR9T8/6S7e3uaAH4MYIqaFJ/5r3FG
-	 hVRtnSdbK3i+BOiFRbPY1vEBEUCydpSQxftDYntKudVShvUaojgXEQyv3/6+EyHpcWGE+
-	 y9FdmcD0K9A3f1SLSkxEoxGQVwEktOI+y5T2ZmXlwPxmmawTjb/s0PpUVoIY1mPmjATSB
-	 MWpYA5FUQznIU17pyydq+ATUB/bjObEU7PYZa4TUPxRCQmeSZp7IPd4LggziRCW253Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796784568;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dc/qz23pADcmFNM2zs1PlqFxFI8TxoXF6h3T6BfpvOE=;
+	b=L7uBQ2cdrgJZUzcnov/igO3JO6HeUnci9KkJhGgIdGOoRXpGK9L7EOd0wE01DUELMxMs
+	 AZIvsuLMDGHNR6w25AQGs/rlmMlHa2dkU9F+8u6bTBrnUOCKx4wzS1J3BT9HszucvVkva
+	 YtN5iyCHKfZ9znu/AVot6r1hXgyX5ymIJfgQNHm69Nra79RuR90ZylMqm7Mz+HpSGLLkZ
+	 QXSgG3wpsD76FCwnoNAw7p34+znqZu+Q8GtwismeSVahx9yS/SM1UNZt7OmnLJZqwcujq
+	 Q+xS86iQJCwVYD26Cax1xZBnNHXuxElmcEXPNG5FZOZ19FBKm4mG63F7UVeu7No/r5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+7hh7GI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038D1606A320;
-	Wed,  9 Dec 2026 02:46:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+7hh7GI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796784400;
-	b=ky3jvPHLIdsPSxr7aH4a1JfNA/UCovBTRG5E9GqrVKxFC2z1etMhgBiKcFj0IYB0EdSu
-	 Kf44e8FTJcIIH+nYBvMDjWf5K3S526AULXjPwA1V44Ah/V6QdXA248Vq1IXa61ioQZWa/
-	 CoI//uqercTj7nA6EUHMnsM0rY5W8ePsfX5By7hfp4cDk37RRgplE1Gpx/kqDBrUnRjsh
-	 ZEusPzsqxR3/+4+mWE05LQs+IAksyBapKKGMKqs7/wV7+JADOootGKSc0+YozzGg10QQW
-	 2ZlZWkoovtw7RoirlGJ6RdHALtvxglhqZRSnv8fO7FTl/eSxfmOlEF6C22Uk9UhAexA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796784400;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
-	b=oEJ2lZ16pH6Jek/sSmOwm96dwCN91TFnXK2TOMT7oX1eLc9LfD9lkmEivAdoFYGZ2SK5
-	 ORD2TbTW09WbpOBSZiThfr+BahQfWx/Rt9h70UiX5RK7xjw+3Jkg6Yd93GnOHH+hWLctK
-	 EStMSrPdhkC1NhwCCh2dDskunQPqpj9DQd9HmSbwf8ueB+wkgTl+Zv70tqnfwtcc+zgys
-	 MDlOp10KkYmt8Sdw2E880/Uo8NyFI3ibA1ArEz2pVpEAhF6Sq4d7m0BIr/ez73ml6jRfy
-	 0dWc0wW4keFO/s/HJKCvC+H+aGYXunLMY9lKCsfyVoyOXDO2tZusShiS37RkBnEQ7oQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="oc/xxhpw";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07A751F0092B;
-	Wed,  9 Dec 2026 02:46:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796784400;
-	bh=F4bQMK5hAF2O/d1vxDgQVch2WwLJbGuZYWc+NZtHIsY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=B+7hh7GIFvT2KPdGOrFGfVWSZsefGEzoGZ/4KeeIsULWrpK4h5ZqnPN9ogH4kU+Ru
-	 d+2L4/kb5mDL+4ReTvaVu1bWLMyfVU4qxaVl8dyu/9bPYeXxj5JVsO/uujWkrby5YV
-	 qihxuxODq8jplSNhC8KpKz5Ot7z91T3c3W0waUK0Ejbdgy0j9GRxFpvr/Qm8YdRWxY
-	 7zhcdjtbsw99xvc1QQ8jgNFcnehmDZbHLl4q+mIO4vz96kD12HEnYB7pS5Bvk3aY9U
-	 XljnYq2lHpetMQDS8WI5hHpBBI1QgXhT3P0+qxBKhDpniL64y8u772fJ40zEnxdy+R
-	 CDEk4uMhrLGxA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 53E08516C0;
-	Wed,  9 Dec 2026 02:46:39 +0000 (UTC)
-From: Anubhav Gupta via B4 Relay <devnull+anubhav.gupta.rubrik.com@kernel.org>
-Date: Wed, 09 Dec 2026 02:46:39 +0000
-Subject: [PATCH] serial: 8250: always disable IRQ during UART_BUG_TXEN
- startup test
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DEE606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:49:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08DEE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oc/xxhpw
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38190551625so708706eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:49:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796784567; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VAqVivtE1GG/yOfVXKsvSclF8NIjOOPAXR0n0nV2uwgSldyxzJiTUeWfJv5A62QRwh
+         p+4HHGEhH/h1Z8ddFiLD+aB9sEwWGL9Bj62YoW8y2Vah2IE0D4lgvoIGRVuXTLdrIKvA
+         gllHkj7YmyzLB+zGzgWS0LBNVQzuTdnYl8HAzy4Fft/+6vBD4uNtlGrfO/P+9N7cGA4c
+         ocHok4o28sdFg5F2W2UsIKQPzb01MRLVvWo9ZxcKD8DlKH1SjLNafgA5VhuWpaZqO8I9
+         7J3bCkkGsmkFBR8eHa6ehMTq6fteoJJvuSFJvhKfLe7CzNf9q4Zuf3U57Vi4wJfRhs89
+         /zPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dc/qz23pADcmFNM2zs1PlqFxFI8TxoXF6h3T6BfpvOE=;
+        fh=edBCTLsR/N8+tEDPh+vwSM3h2pysCKVEnBxgelpBPOg=;
+        b=g9HvMBjbHjZvwFr/sQhlUrMATUDUon2s9Ijp1CSMybr7hq2lafmjtzpdu+rQX8XLu+
+         htOTTwBK/2LFzwzmki4EznNzcuzP40dN0d8hB02sA1dj31Xs9oZBnFMzjYVSClQiFiIQ
+         LUbXQMzfDdsXcm08YtpuFXGpARdO1KLFmKqeGB2SmqeUmTXLr+kRs5qzCCI7PWNL21+A
+         ZaZNjQkKsZUyFvi98X5DeIGRyxZAZdSqK7b94Bh9Zj0SYxML3JWi/rcCCK7lZCUu4mJv
+         dYMGSBFX9KC1300cD+AOsO4DT9wS74KMwUMJMuv2oXO7julaAH3DPxaEn+/pyaEWaoYk
+         Mc6w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796784567; x=1797389367; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dc/qz23pADcmFNM2zs1PlqFxFI8TxoXF6h3T6BfpvOE=;
+        b=oc/xxhpwOhc4y7ueO35fAzybL85yb7RYUGcw/TFmTGge8mO/62iKC0KPNypAQcxMRJ
+         PKnEw7MKPc/TwOGBnr0aTnatSE1oN/738uXrEujTWbHjYM2hSTN4eVDbjx8if/wA/wtB
+         nCrjbJe+gCjKC405KW1pnXkNrdS2gc409W5Rsz7DhG1LQwGFRLJ8sCMyLYTo2FyCpjSp
+         d6TU9FrKWUOAvpGrx1sjaeMhrooOC/NlMDmhULT0owJvxF83O29AF6q32cqK//y1iPes
+         GJnfEu5miBRrA+t/18eSF1Rn5Oze7Feimb4YCndC4noqCgImgN5JZI5CnLB5iHdWGXGJ
+         PBfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796784567; x=1797389367;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dc/qz23pADcmFNM2zs1PlqFxFI8TxoXF6h3T6BfpvOE=;
+        b=AmTHsO5thptDd8Yxj+JXSeR1hhF2JtGmbSQyjvndXlcLma4uyaDPrOXBInMrrQPjX0
+         J7BRGcFW0m/e/V2joy98KAxKAYJq3MoPLWl8boDND1lyij6CWrx12VebTW6SZuUfSNm5
+         IZfEJsI/zU0PO83T2c2VSMhymDX/PoD5zBMFYTDwHhTcySFWn3dh0JeoHSjbzATi87P3
+         C2Rs/8I0K8RaBTC8pF718RstvBxpkKnrfbzeRaiQTtLT09aqx1xscMOOpFqtSG+VxjTX
+         e1ioiCcVeSw75qAIMZAhhcXbbR5MZXi7dKGikD8ZJ1bpOdc/GodRMRyX6mf+d2luLyZl
+         PwBA==
+X-Forwarded-Encrypted: i=1; AL+hErGHotYvR/33x864URGXxahnU035CdrzVyAM/s53ymn43zl5laagjvkMgyPS0NLIcHA5caCh4ClvrHef/bA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAStuHeS/srVoCQuLxKB0j+MeGiaabkJyeY6+V2XdUDnSl1F6i
+	+AtqnX3/NkFCVITc1azcTo9cKph7om0m7m4oJ1/t04U2CcsJ+5jNjukFEWxwE4UrwRb/cO5E5pz
+	gMe9FVt1hSJAk/+HDpTx2Rgv303kQ2YREP/xVhGE=
+X-Gm-Gg: AZFdTZeCy1tp4AM3nm3zNXPmfi9vgS+Ux85tG9aINc1Q+ve2mknfLTBX8XV6MWlo8oR
+	U8mFhpZTQg3KWvp5pFbZdaLCtsgxlH3eIqQAwjlroRbJSpLRseB9q6MFYP2XgyoXcbnrpGPQ5Bn
+	FWqBcAKoVVStBm0cczOdEbx3Me0XT229kUN4CRFrCJG2jL7bAb+X3s1MF1bEA84T/HyFYARdIsZ
+	WmavHDXCi6vY9Yty/bpOtNBPLxscKEgmA6rztsDt1I82jkF07D4aJCbKI1J1LPQPrBNHJc6EwHb
+	XCweL1Z7RPP2A6i46Vr9toLcG+lvTJfqG8D40arXyAyE3h/TDThZOpuO1xfgv93YaFWFMG0XXbP
+	ZRSgBcKsLlQhZOhRNWJoZGUY5dVS0cJUNY39vEkj9t40IvUf1YPwNlE1rn0fiyKVjQ893nGADN4
+	rhzRs5xEHvBgso8bJh5FZm
+X-Received: by 2002:a05:7300:8cac:b0:386:aff0:6109 with SMTP id
+ 5a478bee46e88-389bc42a672mr1950777eec.2.1796784566894; Tue, 08 Dec 2026
+ 18:49:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,129 +105,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-fix-uart-bug-txen-race-v1-1-4a900343d70a@rubrik.com>
-X-B4-Tracking: v=1; b=H4sIAA7BGGsC/yXMQQqDMBCF4avIrDtgpiKtV5EukjjR6SKVSVIE8
- e5NdfnBe/8OiVU4wdDsoPyVJJ9YYW4N+MXGmVGmaqCWekPtHYNsWKxmdGXGvHFEtZ7RuGeYQvc
- g8g7qeVWuyzM8vi6n4t7s878Gx/EDG/PXlHoAAAA=
-X-Change-ID: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- Peng Zhang <zhangpeng.00@bytedance.com>, stable@vger.kernel.org, 
- Anubhav Gupta <anubhav.gupta@rubrik.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796784399; l=4274;
- i=anubhav.gupta@rubrik.com; s=20261203; h=from:subject:message-id;
- bh=35ap8SwDvYKwhE0h34xa7pKHZjGIqGVmZ1th4hekwgk=;
- b=DXEev/XwTqMmHa23c6wAC7wjhoI9qZ6kiyOU/ofSmAtScjFxpgpDJWyua3pXM7C+VZlMpdXx4
- 2pos0YJa/D/B9Sd72oWx+U7jTAjN4w2SVWpjiJI/tMXIZ1I6unfPlRg
-X-Developer-Key: i=anubhav.gupta@rubrik.com; a=ed25519;
- pk=SrvaJv28vz+1w046msUeF6SgDLZ6dshk9u9HNx0hy6g=
-X-Endpoint-Received: by B4 Relay for anubhav.gupta@rubrik.com/20261203 with
- auth_id=1730
-X-Original-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
-Reply-To: anubhav.gupta@rubrik.com
-Content-Transfer-Encoding: 7bit
+References: <20261208213810.562280-1-dnlbtz@gmail.com>
+In-Reply-To: <20261208213810.562280-1-dnlbtz@gmail.com>
+From: Angel <angellindo@gmail.com>
+Date: Tue, 8 Dec 2026 21:48:49 -0500
+X-Gm-Features: Aa3M54r3VwODEcUvmxqw8yj4kJn06jGhHQm_I7DKGXQtXTa9b577E7u_kAssEhw
+Message-ID: <CACiNov7VQb2XxEgX9U1XLcKtRvqs4-59XJn992LA=SP0U6evLA@mail.gmail.com>
+Subject: Re: [PATCH v2] platform/x86/intel/pmc: Add Sunrise Point-H support
+To: Daniel Betz <dnlbtz@gmail.com>
+Cc: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, Xi Pardee <xi.pardee@linux.intel.com>, 
+	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Anubhav Gupta <anubhav.gupta@rubrik.com>
+Hi Daniel, Xi,
 
-Commit 039d4926379b ("serial: 8250: Toggle IER bits on only after irq
-has been set up") ensured port->irq is registered and enabled before
-serial8250_do_startup() runs its hardware self-tests. Commit
-24b98e8664e1 ("serial: 8250: always disable IRQ during THRE test")
-subsequently added unconditional disable_irq(port->irq) / enable_irq()
-around serial8250_THRE_test() because the live interrupt handler races
-with the test's UART_IIR reads on SMP systems.
+Thanks for picking this up, applying Xi's comments and adding the tests
+on a second MacBookPro14,3. Sorry for not sending the v2 myself after
+the November review.
 
-However, the second startup self-test immediately below it --
-serial8250_iir_txen_test(), called from serial8250_initialize() --
-toggles UART_IER_THRI and reads UART_IIR in the exact same way without
-disabling port->irq:
+I re-tested the v2 on my MacBookPro14,3 with kernel 7.3.6: ltr_show and
+pch_ip_power_gating_status now use the Sunrise Point map, and all 19 LTR
+registers, PPFEAR and SLP_S0 match a direct read of PWRMBASE through
+/dev/mem (59/59). No warnings on load.
 
-	serial_port_out(port, UART_IER, UART_IER_THRI);
-	lsr_temt = serial_port_in(port, UART_LSR) & UART_LSR_TEMT;
-	iir_noint = serial_port_in(port, UART_IIR) & UART_IIR_NO_INT;
-	serial_port_out(port, UART_IER, 0);
+The v2 looks good to me as is, and I'm fine with the commit message
+changes under my Signed-off-by. Please go ahead with it; no need to
+withdraw.
 
-guard(uart_port_lock_irqsave)(port) only disables interrupts on the CPU
-calling open(), while serial8250_default_handle_irq() on the IRQ-owning
-CPU reads UART_IIR before acquiring port->lock:
-
-	iir = serial_port_in(port, UART_IIR);
-	return serial8250_handle_irq(port, iir);
-
-When open() runs on a CPU other than the IRQ owner, enabling
-UART_IER_THRI legitimately asserts THRE and fires port->irq. If the
-IRQ-owning CPU executes its lockless serial_port_in(port, UART_IIR)
-before the startup CPU reads UART_IIR, that read clears the pending
-THRE interrupt in hardware (0xc2 -> 0xc1). The startup CPU then reads
-UART_IIR_NO_INT (0xc1) with UART_LSR_TEMT (0x60) and falsely sets
-up->bugs |= UART_BUG_TXEN for the remainder of the boot.
-
-While spurious UART_BUG_THRE merely arms a backup timer, spurious
-UART_BUG_TXEN is fatal on Supermicro X11DPT-B servers with an Aspeed
-AST2500 eSPI virtual UART (ttyS1, 0x2f8, IRQ 3): writing THR before
-UART_IIR is read (~1.04% of write-first bursts: 1,872 stalls across
-300,000 Workaround-Mode bursts, 100% with internal IIR=0xc2 pending, vs.
-0 / 150,000 stalls in normal read-first mode) leaves the edge-triggered
-eSPI Virtual Wire stuck HIGH, permanently silencing IRQ 3 and blocking
-PID 1 once the 4 KB console xmit buffer fills.
-
-Empirical hardware verification on Supermicro X11DPT-B / AST2500:
-  - Startup probe (different CPU, IRQ 3 enabled): 146 / 10,000 (1.46%)
-  - Startup probe (same CPU as IRQ 3):              0 / 10,000 (0.000%)
-  - Startup probe (with IRQ 3 disabled):            0 / 30,000 (0.000%)
-  - Full OS reboots (unpatched, bugs=0x0):          0 /  6,026 hangs
-  - Full OS reboots (bugs=0x2, natural + forced):  79 /    136 hangs
-  - Full OS reboots (patched, warm + cold soak):    0 / 10,118 hangs
-    and 0 / 10,118 false UART_BUG_TXEN flags (7,107 warm + 3,011 cold).
-
-Disable port->irq around the scoped_guard(uart_port_lock_irqsave, port)
-block in serial8250_initialize(), matching serial8250_THRE_test() in
-sleepable open() context.
-
-Fixes: 039d4926379b ("serial: 8250: Toggle IER bits on only after irq has been set up")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anubhav Gupta <anubhav.gupta@rubrik.com>
----
- drivers/tty/serial/8250/8250_port.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 36b2b0a2c0..7a5b5fd92a 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -2319,11 +2319,18 @@ static void serial8250_iir_txen_test(struct uart_port *port)
- 
- static void serial8250_initialize(struct uart_port *port)
- {
--	guard(uart_port_lock_irqsave)(port);
--	serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
-+	if (port->irq)
-+		disable_irq(port->irq);
-+
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		serial_port_out(port, UART_LCR, UART_LCR_WLEN8);
-+
-+		serial8250_init_mctrl(port);
-+		serial8250_iir_txen_test(port);
-+	}
- 
--	serial8250_init_mctrl(port);
--	serial8250_iir_txen_test(port);
-+	if (port->irq)
-+		enable_irq(port->irq);
- }
- 
- int serial8250_do_startup(struct uart_port *port)
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-uart-bug-txen-race-1b9fdf4822cb
-
-Best regards,
---  
-Anubhav Gupta <anubhav.gupta@rubrik.com>
+Angel
 
 
+On Tue, Dec 8, 2026 at 4:38=E2=80=AFPM Daniel Betz <dnlbtz@gmail.com> wrote=
+:
+>
+> From: Angel Lindo <angellindo@gmail.com>
+>
+> spt_core_init() decides between the Sunrise Point and Cannon Point
+> register maps by looking for the Sunrise Point PMC PCI device, but only
+> the SPT-LP ID (0x9d21) is listed. On Skylake-H/Kaby Lake-H systems with
+> a Sunrise Point-H PCH (PMC 8086:a121), pci_dev_present() fails and the
+> driver takes the Coffee Lake path, using cnp_pmc_dev. That map does not
+> describe this PCH, so the debugfs output is wrong.
+>
+> Seen on a MacBookPro14,3 (i7-7820HQ, PCH-H, PMC 8086:a121). With the
+> stock driver, ltr_show lists Cannon Point IP names (SOUTHPORT_A, CNV,
+> EVA, ...) and every entry reads RAW 0xffffffff. I was debugging why
+> the package never goes deeper than PC3 on this machine, and without a
+> working PMC map there is no way to see which PCH IP blocks it.
+>
+> Add the SPT-H PMC ID to spt_pmc_pci_id[] so these systems use the
+> Sunrise Point map.
+>
+> The PFEAR map is reused from SPT-LP as is. SPT-H has two more PCIe
+> controllers (SPD and SPE) which spt_pfear_map does not cover, so
+> pch_ip_power_gating_status is incomplete for them. Bits 13 and 21 are
+> RSVD in the SPT map but SPD/SPE in the Cannon Point map; without
+> documentation for PCH-H the map is left unchanged.
+>
+> Tested on MacBookPro14,3 (Apple firmware 529.140.2.0.0), kernel 7.2.5,
+> with the module built with this ID:
+> - ltr_show lists the Sunrise Point IP names, and the values match a
+>   direct read of the PWRMBASE registers through /dev/mem bit for bit.
+> - pch_ip_power_gating_status follows device state: LPSS reads On while
+>   the Bluetooth UART (00:1e.0) is bound and turns Off once it is
+>   unbound and the UART enters D3hot.
+> - No warnings on load.
+> - slp_s0_residency_usec reads 0 on this machine.
+>
+> Also tested on a second MacBookPro14,3, kernel 7.3.6: ltr_show,
+> pch_ip_power_gating_status and slp_s0_residency_usec match the
+> PWRMBASE registers read through /dev/mem; ltr_ignore and ltr_restore
+> set and clear the IP's bit in LTR_IGNORE at 0x30c; after a hibernation
+> the module is still loaded and LTR_IGNORE reads as before it.
+>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Angel Lindo <angellindo@gmail.com>
+> [Daniel: dropped the Fixes tag, stated that the PFEAR map does not
+>  cover SPD and SPE, added the tests on a second machine]
+> Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
+> ---
+> Changes in v2 (Daniel Betz):
+> - Dropped the Fixes tag.
+> - Stated that the PFEAR map does not cover SPD and SPE.
+> - Added the tests on a second MacBookPro14,3.
+>
+> I sent a patch for the same bug on 2026-12-05 without having seen
+> Angel's v1, and Xi asked us to coordinate. Since Angel's v1 got its
+> review on 2026-11-16 and no v2 yet, this is his patch with Xi's
+> comments applied, Angel kept as author. This replaces my patch. Its
+> Union Point ID (0xa2a1) is left out until someone can test it on a
+> 200 series system. Angel, if you would rather send v2 yourself, say
+> so and I'll withdraw this one.
+>
+> v1 (Angel): https://lore.kernel.org/all/20261005-intel-pmc-spt-h-v1-1-78c=
+98e4f4620@gmail.com/
+> my patch: https://lore.kernel.org/all/CAH5ZuK96PB4dwHxHLKGA8xxL9tT_0Jr3=
+=3DLuVfjWpVXK+Y_gV2Q@mail.gmail.com/
+>
+>  drivers/platform/x86/intel/pmc/core.h | 1 +
+>  drivers/platform/x86/intel/pmc/spt.c  | 1 +
+>  2 files changed, 2 insertions(+)
+>
+> diff --git a/drivers/platform/x86/intel/pmc/core.h b/drivers/platform/x86=
+/intel/pmc/core.h
+> index e55164e58..7d3c4318c 100644
+> --- a/drivers/platform/x86/intel/pmc/core.h
+> +++ b/drivers/platform/x86/intel/pmc/core.h
+> @@ -36,6 +36,7 @@ DEFINE_FREE(pmc_acpi_free, void *, if (_T) ACPI_FREE(_T=
+))
+>
+>  /* Sunrise Point Power Management Controller PCI Device ID */
+>  #define SPT_PMC_PCI_DEVICE_ID                  0x9d21
+> +#define SPT_H_PMC_PCI_DEVICE_ID                        0xa121
+>  #define SPT_PMC_BASE_ADDR_OFFSET               0x48
+>  #define SPT_PMC_SLP_S0_RES_COUNTER_OFFSET      0x13c
+>  #define SPT_PMC_PM_CFG_OFFSET                  0x18
+> diff --git a/drivers/platform/x86/intel/pmc/spt.c b/drivers/platform/x86/=
+intel/pmc/spt.c
+> index b50534aa2..5c4b8d536 100644
+> --- a/drivers/platform/x86/intel/pmc/spt.c
+> +++ b/drivers/platform/x86/intel/pmc/spt.c
+> @@ -138,6 +138,7 @@ static const struct pmc_reg_map spt_reg_map =3D {
+>
+>  static const struct pci_device_id spt_pmc_pci_id[] =3D {
+>         { PCI_VDEVICE(INTEL, SPT_PMC_PCI_DEVICE_ID) },
+> +       { PCI_VDEVICE(INTEL, SPT_H_PMC_PCI_DEVICE_ID) },
+>         { }
+>  };
+>
+> --
+> 2.43.0
+>
+
+
+--=20
+Ing. Angel Lindo
+Director de Operaciones @ Ultratech
++507 6326-1581
+LinkedIn
