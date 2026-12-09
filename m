@@ -1,58 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800968;
-	b=FrnmaElQJTB2idoNQ2YNVEmRD+vJ57BuWhxsKMaFvUlCr3EeFaoYEKTjVc5qMS395QoQ
-	 1P/YpslnmBMlPCwcK+jJZo87qTVr24qMpkdiC95uJkGUGPVdtY2zk9z6DellCOAQtijEE
-	 UaXCRo3V3ZgIYVJ5VEwI7Sy1HFopB5VKDPJwOtcEO5Z6mxqvfcDqJAZf9kA1Lpnl86nn/
-	 N9DLEGbhRAUn6tctfzX1c7sYlgnR5x/cxIkeO8ByALf02UD9n0dKBl1ZPcLxwrzk74UCa
-	 t7zG4j969R9WfpEhrDxOFAZBNYWD8g8yPhemklNxX6NPkPc7nk6Z/ttY4/ffhGe0M+Q==
+	t=1796800979;
+	b=JVwxFneoQDzq2hUYdMIcrbsFgAaiAIkpThi6rDkMLCz1tGvYMytI/rUGFyYA/OXmiyHn
+	 2W+YrYo5k0WD31NDhr2/sesnwvQv+pkQPXBSIvnrtP653KDQt55qSGf78qhkhm5IiZ6K9
+	 yHNhj2lLEHuXRqw48bVt/HLC5JTuhk06V9IgXOlr9C6JdQSiWXmd8ksKaQIs1d8qx/Ljl
+	 mzTq6DOcARzbhHkp1qc/U90E2l98wuCvroQbNpccQ8s9SPLbbztWCYPvNKxgPwTYs2E0G
+	 sf6cthjQQlH6zcKPCJWnNBxtQhwotPEgBLvIPBTBrXLQfj5JXexQabXfyPrcJ1KP05g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800968;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=ZTtyoaLkyuHXMWMMxSY62/x7jsmNShwEP1IgjD0hkck=;
-	b=tyd6oBo9UEEslinFN0Q5RCW6lMnqq+agMUvrF2RzIB4X2e7JYrpFYBzQNouc01jUC0AQ
-	 KZ5x5atRzOnZO9SnsTsrkZ2WnZ+zZQPdqz/DlzJU26bj8uVdskbW0NeliPiP32pTB41vE
-	 fGkhPQhJFPmZHdptIvauMfRm2scgj5WuKr5kurOHJV27i5+Dpjs3lNXpoZQiAn1JQIi+g
-	 4iSFNCU8SAr7zbMkj4MLpCcz6mY3jp/PG0/QctIiI9WWsNxENFLByhQqV421ZUSIXxD6Y
-	 qXCa8jckFujI2iULCVKmtxJp59/OUij6OIcVnOzo9Mdr6FyNDTttOY9RRTbViLkZZIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800979;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy:DKIM-Signature;
+	bh=0flEC5V6DLRW3OLqY2FwRpVmWofUKpQ2zzIHcAiILzw=;
+	b=ZrTfTfm2WkJUUqSQ8EnLbazNiy+u2DpsZFlx9ZAl09TnKWLktCAhFWN0MQQA4l9SGUw/
+	 O3y5YryChP4DZ//DgchB/TdCIdKbnCucrSqwnH2gFZsAmfwphZP4Srbw5uw6ZwaSIPsHa
+	 zk8TC4VNEDG8xWbulku0Ud3+L41jHUh7BCrdXsfO8GRFmPZls/olqaRrlicZvd/PnSZEL
+	 ZwiqFqB9/cVgzvtllbLgSZATPVI4KochLAIhwLXH4hIqt4tIYfkpw+zoe8tPHNYr6y7ne
+	 /xjycRKqtH5rH907q9DlLn2pGsEULsEMvxYlzGvusEIHEoQaH97oFJCmjt+SlUYNC1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuM1AYTh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297BA606A31D;
-	Wed,  9 Dec 2026 07:22:47 +0000 (UTC)
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=ZkMDC7bt;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id E1FDE606A31D;
+	Wed,  9 Dec 2026 07:22:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1FDE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuM1AYTh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2058A1F00A06;
-	Wed,  9 Dec 2026 07:22:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800967;
-	bh=ZTtyoaLkyuHXMWMMxSY62/x7jsmNShwEP1IgjD0hkck=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HuM1AYThOlfUZPtPE32QUlhwdEx4mgm079AqObINfWVh87+qesY6VmSTybWvmpJ1P
-	 i6AB6AgXWLgXRRPGyDW1wkeM/8ahTbaX1A6jpsTl5ZNgE65oTnYDc7C2fHB1wOpg8d
-	 7ZuJ4+pa5tEIZLTeCbsgQKawIommcVZzD1bGD6s2ZnREBsVueMbCUemRn4d2RtmDAo
-	 Rppcs+w713kdu/Iz/Mmmx2s8Ie8dXyGcrlfDfv6bjzObft7dLLuUS8dqSj0haDMEHi
-	 Xa4cvh0n8K7pZTvvSlFxhFK5co2bZfByG0qqvJwoDcmWEfNfZdV3XW75kHaZtOaURA
-	 TEghQvaHStSUA==
-Date: Tue, 8 Dec 2026 23:22:45 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Tabby <nyanpasu256@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf
- report/script`?
-Message-ID: <axkBxY4hKwrm6-TQ@google.com>
-References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
- <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
- <axPJa1vWTn0MDFPd@google.com>
- <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=ZkMDC7bt
+X-MD-Sfrom: zhangyili01@baidu.com
+X-MD-SrcIP: 172.31.51.15
+From: Yili Zhang <zhangyili01@baidu.com>
+To: <muchun.song@linux.dev>, <osalvador@suse.de>
+CC: <david@kernel.org>, <linux-mm@kvack.org>, <linux-fsdevel@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, Yili Zhang <zhangyili01@baidu.com>
+Subject: [PATCH] hugetlbfs: fix symlink creation always failing with -EINVAL
+Date: Wed, 9 Dec 2026 15:22:44 +0800
+Message-ID: <20261209072244.1614-1-zhangyili01@baidu.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,75 +49,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
+Content-Type: text/plain
+X-ClientProxiedBy: bjhj-exc10.internal.baidu.com (172.31.3.20) To
+ BJKJY-Exc19.internal.baidu.com (172.31.51.15)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1796800975;
+	bh=0flEC5V6DLRW3OLqY2FwRpVmWofUKpQ2zzIHcAiILzw=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=ZkMDC7btLZcjzJdetizbU8/LtF9HQ+l3W4EiYXMacN1H/2miQ2gwApg/fkevIFfBJ
+	 SheYToPwuELaNdcG/P8SloXNUTDv/wi9Jl7bkWXV5vsZlzcSuTD0BotV4Tpv7GBAyF
+	 f7JuLx8R9KqQkBX92wcTKNymUVgBsI2MExFR3GbEJfCLvklozvvhu3c1/bLIfP8Tp+
+	 MUMJKBkU9MO5gsL07+U8PQoq+6+4gns0ZYo2Wq/vXOu9zXQrQG8rw5YTlo6UxQkXxu
+	 0kictCYpHcWpoSa37N1SN1j0Iyq+Mq96mbSLhhUklKjeT5BW/OLvN3tfWbX+7Mgowl
+	 HMwCykKd2XWmg==
 
-On Sun, Dec 06, 2026 at 02:41:48PM -0800, Tabby wrote:
-> Not directly related, but `perf record --off-cpu -g` followed by `perf
-> script` outputs indirect samples at time 2^64. These resolve *all*
-> stack frames as [unknown] ([unknown]) (missing both symbol and
-> object), including the same address as `55b121bb0075 _start+0x25
-> (/usr/bin/htop)` which is resolved normally in all `cpu/cycles/P` and
-> direct offcpu-time samples. I wonder if `perf script` won't resolve
-> symbols at a timestamp the object has already been unloaded from
-> memory.
+hugetlbfs_symlink() stores the target through page_symlink(), which
+calls a_ops->write_begin().  hugetlbfs has no write path, so its
+write_begin() returns -EINVAL unconditionally, and symlink(2) on
+hugetlbfs has never worked.
 
-Oh, thanks for the report.  Right, the off-CPU samples are generated at
-the end of session and have timestamp of -1.
+Store the target in a kmalloc'ed buffer attached to the inode instead,
+the way shmem implements fast symlinks.  symlink(2) limits the target
+to PATH_MAX bytes, so this is always a small allocation and no
+shmem-style folio fallback is needed.  This drops the resv_map
+allocation for S_IFLNK inodes as well: a symlink cannot be mapped,
+faulted, or truncated, so it has no use for a reservation.
 
-> 
-> On Sat, Dec 5, 2026 at 12:21 AM Namhyung Kim <namhyung@kernel.org> wrote:
-> > IIUC you used frame-pointer based callchains then debug info won't help
-> > the unwinding itself (it's already done in the kernel) but perf may add
-> > inlined functions in the middle using the debug info.
-> >
-> > I don't know what samply does but I guess it reads samples from the data
-> > file.  Then it's strange it sees different call stacks.
-> 
-> I could look into Samply and perf report/script's stack resolution
-> using a LLM (don't have the energy to do it by hand). Would you be
-> able to make use of any findings (to justify the resources spent)?
+Signed-off-by: Yili Zhang <zhangyili01@baidu.com>
+---
+ fs/hugetlbfs/inode.c | 37 ++++++++++++++++++++++---------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-I'm just curious why frame-based callchains which are already in the
-samples are different when you use Samply.  The inlined entries are
-added by perf report/script using binary's DWARF data.  But other
-entries should be identical.
+diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
+index f83c85caf874..2dc5b62c1b52 100644
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -608,7 +608,7 @@ static void hugetlbfs_evict_inode(struct inode *inode)
+ 	remove_inode_hugepages(inode, 0, LLONG_MAX);
+ 
+ 	resv_map = HUGETLBFS_I(inode)->resv_map;
+-	/* Only regular and link inodes have associated reserve maps */
++	/* Only regular inodes have associated reserve maps */
+ 	if (resv_map)
+ 		resv_map_release(&resv_map->refs);
+ 	clear_inode(inode);
+@@ -922,7 +922,7 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
+ 	 * Reserve maps are only needed for inodes that can have associated
+ 	 * page allocations.
+ 	 */
+-	if (S_ISREG(mode) || S_ISLNK(mode)) {
++	if (S_ISREG(mode)) {
+ 		resv_map = resv_map_alloc();
+ 		if (!resv_map)
+ 			return NULL;
+@@ -957,8 +957,7 @@ static struct inode *hugetlbfs_get_inode(struct super_block *sb,
+ 			inc_nlink(inode);
+ 			break;
+ 		case S_IFLNK:
+-			inode->i_op = &page_symlink_inode_operations;
+-			inode_nohighmem(inode);
++			inode->i_op = &simple_symlink_inode_operations;
+ 			break;
+ 		}
+ 		lockdep_annotate_inode_mutex_key(inode);
+@@ -1022,22 +1021,28 @@ static int hugetlbfs_symlink(const struct mnt_idmap *idmap,
+ 			     struct inode *dir, struct dentry *dentry,
+ 			     const char *symname)
+ {
+-	const umode_t mode = S_IFLNK|S_IRWXUGO;
+ 	struct inode *inode;
+-	int error = -ENOSPC;
++	char *link;
++	int len;
+ 
+-	inode = hugetlbfs_get_inode(dir->i_sb, idmap, dir, mode, 0);
+-	if (inode) {
+-		int l = strlen(symname)+1;
+-		error = page_symlink(inode, symname, l);
+-		if (!error)
+-			d_make_persistent(dentry, inode);
+-		else
+-			iput(inode);
++	inode = hugetlbfs_get_inode(dir->i_sb, idmap, dir, S_IFLNK | 0777, 0);
++	if (!inode)
++		return -ENOSPC;
++
++	len = strlen(symname) + 1;
++	link = kmemdup(symname, len, GFP_KERNEL);
++	if (!link) {
++		iput(inode);
++		return -ENOMEM;
+ 	}
++
++	inode->i_size = len - 1;
++	inode_set_cached_link(inode, link, len - 1);
++	d_make_persistent(dentry, inode);
++
+ 	inode_set_mtime_to_ts(dir, inode_set_ctime_current(dir));
+ 
+-	return error;
++	return 0;
+ }
+ 
+ #ifdef CONFIG_MIGRATION
+@@ -1199,6 +1204,8 @@ static struct inode *hugetlbfs_alloc_inode(struct super_block *sb)
+ 
+ static void hugetlbfs_free_inode(struct inode *inode)
+ {
++	if (S_ISLNK(inode->i_mode))
++		kfree(inode->i_link);
+ 	kmem_cache_free(hugetlbfs_inode_cachep, HUGETLBFS_I(inode));
+ }
+ 
+-- 
+2.27.0
 
-Can you run perf script with --no-inline option?
-
-Thanks,
-Namhyung
-
-> 
-> > >
-> > > Kernel: 7.3.5-arch1-1 (64-bit)
-> >
-> > Can you please share your perf version as well?  Is it the same when you
-> > run the latest version (in perf-tools-next)?
-> 
-> I'm currently running `perf version 7.3.7-1` after a system update,
-> but I booted with kernel 7.3.5-1 and don't know what userspace I
-> performed testing on..
-> 
-> I haven't really worked on perf-tools-next before. Looking at
-> https://perfwiki.github.io/main/development/, cloning
-> https://git.kernel.org/pub/scm/linux/kernel/git/perf/perf-tools-next.git,
-> it seems the HEAD branch is master which is 6 months old. I'll be
-> checking out perf-tools-next instead.
-> 
-> After installing `perf-tools-next` userspace on commit
-> 0c5b14dd4501568d92fe5b61402f2f4b7089f35c (on top of kernel
-> v7.3.7-arch1) and rebooting, I get somewhat different results:
-> 
-> - _start >__libc_start_main > call_init (inlined) >
-> __libc_start_call_main (well this is one more function resolved than
-> before)
-> 
-> -> CommandLine_run > Platform_done (inlined) > LibSensors_cleanup
-> (inlined): The inlined stack frames do not exist in the source code
-> text.
-> 
-> -> ScreenManager_run > wgetch > [unknown] > __poll > syscall_cancel >
-> internal_syscall_cancel: The same unresolved stack frames.
