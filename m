@@ -1,119 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816251;
-	b=W0iSh/ipO5YytTTMMmIf7gcbglBXasI5xGPqbc6Ql7KCVTi1Qth5Pmvur17LRaoGC624
-	 KIZDp21me3ZuRo7Oef+CoBETt4ZXaxozZx2bC1KEYUUA5uGI05RFtld9kXosLxmR/bSj5
-	 qnnnNYD/WqpcmwqPw0ZNa9LOosr5Ty48T97Y6pCGmXUO24VngbWiPQgQDc6ZC834h2KMR
-	 sM3hjGZJFgwDHgwXgHWa5EW7foc7QOzyEHjBiZS29YHwSDhW0q5U3laOK8ImCo6tFAkph
-	 yPfUp1YwOl2O/glR8NPKJTzNdyTlDG6U4l/2IIbxmyp0xx8ryInxJGtU3nHiZ15FhYA==
+	t=1796816255;
+	b=xNlL4cH6w6Pz5y25Gqr36Zbfw83Rj+D93xEq/vEqjCSOKe4tlqMw8jbikmfoqK5DWZld
+	 Iin2H8s1E3850XnYDf23tGSAziQrUCcSmNfPfNDY7Nux0bWgdPuv1b+dJ0qGy8/scePVf
+	 UvIHnd7+xwwLwsXigsISOpIIvssgJYWX0MI9NVHXv/CpmVkP7vJk+mmDDPSxY/V2cfWec
+	 JhKjkIiWAnuicORR7OIWaIKhyYLA2UKMOTe/IJeFtpirSJ98/kbDvvVO+8M86L0A5ROQ5
+	 9Ps/PIcmraqA6GF7ZGQHWJjewl/RS9BjPUzlDUBlBNtA9VCGtMs/OFSEHHDi3+xj0Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816255;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=53TUK4zzVXxYIchIyUxVH/xedkguw/YNZquJ0FlfuPA=;
-	b=Q0ToE6uIyEMLaFtItp34r8FgkdXpPEbtPpBkvsnMMZ55o1BvrIUHC5tZq0USahrzmf83
-	 AYtOQA1Ji1PnkxcvmkLTa19OKGITM9Lt5i0LOCOF5ZDc2aD2abKYXz1lKUFHJh7ouZHVg
-	 jRfziYOgfwfOwZuI8QAhE+aLb/Wbt4t16obP1pX1rAd8mjiHq+AIAaEMY6MRX6NCjVRDr
-	 4Gz+FBExoKio2mWJNUWAnq71sMgMJiY4BnMf5S4n5R95rmboD5XUHi9fKRfjfBziqgJuB
-	 kq/Mb7LDmt2T77/F3AJHHfo1CIul5jUQ/0WDQqymhb8dbgZuaB2TJ+dpe/aFPJTnMXQ==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=/Jq+CzbV7CbRECmK3cK27vlhjXDlo/fpb99o5DDj5kY=;
+	b=d+0RCs+LUnJVmYwdLGZC4nnCD1tnywWGOofTVg5CxYrrNQNqn68M9rN78TuesPGG6TQT
+	 kQxEa2hFtYPxBTjardT/cSki3vs9ghup+g7gCCgMDPQd4AN60vb/8O8klM947hAh7te5J
+	 PV6iwu7XnL3meXRqEXYjvYz52dV7WhAQrz66V0Cv7n/bnrqKs9y+yJvhV0lvZZKO2w5jd
+	 HQOgAtNUue5aHtCfqLCvRt1N6Zm+kvZq4Qn7N3mJlW4t6HZSETYE4Y7+H7tmSyk5B+K+4
+	 5SKDhoiI5Rm77s+t09Bkyej1FGoeIN+5JH2T9hSfowhLyunaD6mmSVijaZnDpYpSyJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wC5y3Uar;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RolpSdQJ;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CABE606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:37:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CABE606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54998606A33A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54998606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wC5y3Uar
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so560536b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:37:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=RolpSdQJ
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso7817975e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:37:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796816251; x=1797421051; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=53TUK4zzVXxYIchIyUxVH/xedkguw/YNZquJ0FlfuPA=;
-        b=wC5y3Uar8gLq3Yeq/2YtLRMVq8rV2NPwCizjXsWNcgW5BDjUgrdX6Ywjuv+0DHi6/e
-         8lrjQbwqfA4kbr0TupRBO3yMz5lU7j67Nz/+/plUzbiSuEmEzWnlb96k/0/eQGcmyoAc
-         xjHngXHQae0ZOKozpQCudVIIpXIOv/qabiujd9mqS93YJZKGiRopRfupLQZWseK5Jtuu
-         O2vZEPVA8fNc7KMJAzgyKTXh9psl7NM2E7fXSDFer1vdApTGKy0FZg3yXEGdo+irGLwG
-         PjQeqTSDokIKy6EP8y167MIWfA/YtAOjayMwB+BSTwQMUEYvdRo4XaExkZjdLGdAH1WY
-         qXCw==
+        d=flipper.net; s=google; t=1796816253; x=1797421053; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/Jq+CzbV7CbRECmK3cK27vlhjXDlo/fpb99o5DDj5kY=;
+        b=RolpSdQJHDF2NZVoTYE7P5a/y1VcneHdpEm+cdyyaKPyoCW2C6K/io1dVPt8T2rx7E
+         jOZrL9qX4NdTRj27Bz7Si4jupafVR8WFobDjWJ7kzNc44H7npvzgkJC1SgT32xV1zJsT
+         47BJ7wqgpVgIBRdiasMV14MRDjiQ8WnDD3SECpiDkS/KXxtalpVbzqy+7YnTkKF8xDGW
+         SeZlhegWViCsw+CECkA9OURMDell/oque4HUZ2K1qhqmdoPGXZkC7hKzDnnWEPc+4hA0
+         WmFiI9RAGoMEz2cPkkX3y+sQ0ClDqC7bBHleyS7WyqiqsXF0l1lB9wVy5Tdo0K58N8dW
+         u6Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816251; x=1797421051;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=53TUK4zzVXxYIchIyUxVH/xedkguw/YNZquJ0FlfuPA=;
-        b=yN/bsw+tgLJOjy0FR+Xf79E09mawgQ77PPCb2d2xrldDTyaF5a+JANUygDlQ+EhzMu
-         ke/tAzcMpQFtHMpcZmA+yV+SlVck6CA3pS2UGoUqfG8ngfp9++bK6pGTc6eWwk29Nord
-         WvUEHrDBsvh1n7hNko8mMbLNyggdkv3i61WsEAxz+i14AuDu8oWJ2kIEH5ZBfwYX7i39
-         V2ioECCPz3j98I4mXj96VnY1rEGkJTjRVTxYV7gQl8Wmv5WPpEM12OTwykGiwjlKXwm2
-         bPWxIrFJY3uKY9Q0CO0CnP/l5eORudyr/8YlusHi6gn2xZWPxB24k3ic0yHZ2/xtoB8M
-         y0Hg==
-X-Forwarded-Encrypted: i=1; AL+hErFqaxsAPX6oQO4xK4LP+VkFEeRzpjidfUl+/4MqpxnnQi2TbOr4DoLZxgDzYw0feMeqNFDiPhIvr5aty9g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnjiTgf8OVl+/ULBm1kp+jvkD8Nr86SvJy1A3futKdXQKL7+Os
-	zSw6UrkCeYmpDXB7jaouiG6zPQJz9RYvN/AExuMwXWZ5BKdH82HIufzohDgxb+D+sao=
-X-Gm-Gg: AZFdTZfS3kRm9oMHTAX7oz008eF59eLkrSWa6AITqTIhNAK6eJiTH88+Bw6vWpOsyIB
-	E+ZSelBQ98l430yw3rE806kzz3ajiAPbOeLUbdMFP6uGtmZyspCVhzntxbLGGVLBwKwByW1GNJF
-	iqMzguyj4h679p87JCMY4+9iA2Xppt7cJyTLWAo+3i6v+PS5i7mlU3akxcJPaaaNdOYHUMiKzu8
-	LAmTsGSeRwCuXMtNiKJYzAr3+lE3zQZOl57KwMWl1g/o4+nRTFDW73te70h3XAZNiKVGOADjPhq
-	P0PYMUFl+9oAeOl4ecPJeyt9rUwo4WkO4iCZJd1p2o7yaCvofE8VqdZBrtXb87hhSeDOeDjYh/6
-	2op+UAECAnhD3rXSADYkqe0q9ztnBGYB08UQE7sXO2M6fcLNzBiQMthTSlmtY2q89VMNST2+aWg
-	tewTX2RmfDhUapHiVf4gYbLQSFQTvJAuaGQmujzX1fStwkWXfieWBBNRAOVyI4QeVEJWC0bEMO0
-	sTmpcArnHwFa9Rjc3sOAiwCQJgBmRIQe4v68KZnFFTs7EmTPxa5e6QTR810oJsNHBLVXvCoNm1Q
-	768Faod2uaqZwrIeKdiu+HO3N6nNsQzGCbDtDOIUSr0ANAV5IOfncpnTkp0AAc87JcP5bSeTJxQ
-	KTU2EGA==
-X-Received: by 2002:a05:6a00:2e23:b0:8e2:80ca:5333 with SMTP id d2e1a72fcca58-8e4fb9a4f62mr3030419b3a.31.1796816250672;
-        Wed, 09 Dec 2026 03:37:30 -0800 (PST)
-Received: from DaejunLaptop.vivo.xyz ([98.98.232.245])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb9a5391sm1551862b3a.29.2026.12.09.03.37.20
+        d=1e100.net; s=20260707; t=1796816253; x=1797421053;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/Jq+CzbV7CbRECmK3cK27vlhjXDlo/fpb99o5DDj5kY=;
+        b=z3V0YpAPmI+D7ZzmOaeO00FuGwjDo7PaRJaoHcJrVQA/yJac4WHIw0sI1grpAGyypJ
+         fZLdCoojS+oyqpP8sJD5MOfsRZzHsH++s1SRKI+aQtcFY5BRG75T1QVPBpPg4bFb3gi+
+         BiP2k9kIX56RQNyASu9soXDJ20/6QW1tchCB79A3QDCeDbyXRz4YcCdtObz+x4+MpfE8
+         w+XifYVRw/sbcWkOJ7q8upq+noDeyFfiL69vsbZOCtVDFJorGxSH2XOESrdIiCXaTZAm
+         tQL7Q3ePggjtWQHz9TckxCFMoXOavKDWyldSKZQ/4aTLIY7jwHbxBtf5HtO+vLtI1Wp4
+         eYFA==
+X-Forwarded-Encrypted: i=1; AL+hErHHX+m3sXiuDSwFRwL29JbUIec74PbXiks6kHOi9Dvzhj+I3RdOmM2btnHBhDmF+8Gfyj07tKSv4WqGJw8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81LYL7OfhlQhSHrB+iLvyqjoC89atFraZMkYrVDx/tAupE2QBc
+	K0oFWy7M0DPsk+WQG0iO4cu7RiJgO+sDhLyAeUC6W92lRBwswgD7mkseJfKwSp9Mw3DLkzspsz6
+	rc1kTi9Y=
+X-Gm-Gg: AZFdTZe86wCRXwaZoPH4rAAeFdiJWQlUTIEIYRXSG5+90tXoxssrh8J6aeo+4S2aULp
+	xUjaEhmtx2ZBY/8Wg1frVmQqbH2ZACHc4oRfW08+1Om7UHqHgXVFJtt41IVB04w6rBXTajSTPMm
+	n2tipkc8kXSztLHfiHLdZqa30qES3pxEuIaQJCiAGh1jM5OXaIq92BhZkmQ4+wWBf0z5CUK6Af0
+	+JBHtq+8mHPEdXgsx75wmfyg3zMpUQp4EFbWkZxs4cBnedIZgzmsBCb/9co7y+w/3deTWfII0Yg
+	j+p+qYztU6dS3+BNrdU5eVYTmKoRXbV1DBQF4O5tcuw7cmMqbHQryIRu1y3Sg+lpcryuiwZPhed
+	G0b6nimH2QAheR1eWIDm6psC5Nw4tAj0yCMayAIHWW9/3+j090JOgPcrS/QoQO3cNWgz4X1TDoP
+	jSGopksa23I7vuReja4uExlTF/KdwfP8ubZdD0hbeUtO4oqOJjFPIVLxB9WfprcYGr1jiSqhHC/
+	TJq3DntTIxTahPI0W3aLMMYVoSrrlGixty4yrRs8zAZza47CMNzh8ptBCKpBIAXhbpk2LhmsxFS
+	ybxeJ6yAmXetIF+7sd165NGQ6oihQ/J4b4gP7xyH2cu3RyK+fB9Uudvo5Rsma3g5BTsS6xxffie
+	oHGDjh5skUw==
+X-Received: by 2002:a05:600c:c4a4:b0:4bb:e306:b046 with SMTP id 5b1f17b1804b1-4bc0ed28519mr51190605e9.27.1796816252650;
+        Wed, 09 Dec 2026 03:37:32 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11db9284sm26981825e9.15.2026.12.09.03.37.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:37:30 -0800 (PST)
-From: Daejun Park <pdaejun@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: daejun7.park@samsung.com,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	Harry Yoo <harry@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Nico Pache <nico.pache@linux.dev>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Barry Song <baohua@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v3] mm: fix /proc/kpagecgroup oops during large folio allocation
-Date: Wed,  9 Dec 2026 20:37:16 +0900
-Message-ID: <20261209113716.8-1-pdaejun@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <1d6f8913-7f64-4f42-9d44-53089164d259@kernel.org>
-References: <20261209-kpagecgroup-alloc-v3-1-980183a117c8@samsung.com> <1d6f8913-7f64-4f42-9d44-53089164d259@kernel.org>
+        Wed, 09 Dec 2026 03:37:32 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Subject: [PATCH v2 0/2] gpio: pca953x: Re-check level-triggered interrupts
+ that stay active
+Date: Wed, 09 Dec 2026 15:37:07 +0400
+Message-Id: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,29 +95,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNTQ6DIBgFr2JYlwawGO2q92hcfOqz0hAkYImN8
+ e71Z93lJO/NLCwiGER2zxYWkEw0o9tAXTLWDuRe4KbbmCmhCimk5r6lSuczt0iwPACOGgtOICq
+ LHErrhm1nH9Cb+RA/65Pjp3mjnXbbvhhMnMbwPcpJ7rszInPxL5Ikl5yqsuqUFrqj26O3xnuEq
+ 8PE6nVdf8Ih0ovQAAAA
+X-Change-ID: 20261015-pca953x-level-reenable-aeaa863e255b
+To: Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Potin Lai <potin.lai.pt@gmail.com>
+Cc: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
+ bui duc phuc <phucduc.bui@gmail.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Alexey Charkov <alchark@flipper.net>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3048; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=ywCMug2FAOh5q3to2r7FjLhZPeJ0qK8lBhUnPr/5lCQ=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRL2ubNCpq+/abclvPMvPnHjCz/h928GDl1xVXT76FK7
+ NdU5t9U6ZjIwiDGxWAppsgy99sS26lGfLN2eXh8hZnDygQyRFqkgQEIWBj4chPzSo10jPRMtQ31
+ DI10jHWMGLg4BWCqX9Qy/M9R38QYedTwQNGxHfxbA/vunIpyi7+lxSveNNuu7YoVSyIjw9onLHN
+ 3VnDqvtMrbbh5K3PDvqcnTrOZ7/ir5rS+K2D5KiYA
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-On Wed, Dec 09, 2026 at 10:29:16AM +0100, David Hildenbrand (Arm) wrote:
-> On 12/9/26 03:08, Daejun Park via B4 Relay wrote:
-[...]
-> > A PageTail() recheck after the load misses a page that becomes a tail
-> > and stops being one in between. Instead, decode the loaded value in both
-> > readers with memcg_data_lockless_objcg(). It returns NULL for every
-> > value _nr_pages can take. On 64-bit big endian it also returns NULL for
-> > an objcg at a power of two up to MAX_FOLIO_NR_PAGES << 32. Non-kmem
-> > folios charged to that objcg then read as uncharged.
->
-> Why not simply trylock the folio and avoid all that?
+The pca953x-family expanders only interrupt when an input changes, so
+the driver's emulation of level-triggered interrupts misses a level that
+is still active once its handler has run, or once its consumer enables
+it again. On a Rockchip RK3576 board where the interrupt of a FUSB302
+USB PD controller goes through a TCA6416, this loses messages in most
+USB PD negotiations. With the FUSB302 handling its interrupt in the IRQ
+thread [1], the driver stops getting interrupts altogether after a burst
+of USB PD messages.
 
-Thanks. A trylock alone cannot close this race. The race is a free
-page being allocated as part of a new large folio, and without a
-reference a trylock does not stop that allocation. It would also set
-PG_locked on a free page, a flag the allocator expects to be clear.
+Patch 2 makes the expander read its inputs again after handling a
+level-triggered interrupt that is still enabled, and when one is
+enabled, as a level-sensitive interrupt controller would raise it again
+for as long as it stays active.
 
-With a reference taken first, as Lance points out, folio_try_get()
-fails on charged large kmalloc pages. They stay frozen at refcount
-zero, so /proc/kpagecgroup would report them as uncharged. v3 checks
-the loaded value instead, which needs no reference.
+Patch 1 fixes a deadlock that is already there: suspend calls
+disable_irq() with i2c_lock held, which waits for the IRQ thread, which
+takes i2c_lock to read the inputs. Sashiko found it in review of v1,
+which made it far easier to hit, and patch 2 relies on the fix.
+
+Patch 2 does not cap the rescan. A consumer that returns IRQ_HANDLED
+with its line still active storms on any level-sensitive interrupt
+controller as well, and a cap would drop a level that is still active,
+with nothing to retry it for an expander nested behind another one.
+
+Tested on a Flipper One with the FUSB302 interrupt going through a
+TCA6416: Ping floods from another board at either power role, suspend
+to RAM woken by a single Ping and under a Ping flood, and USB PD
+negotiation with an iPhone 17 Pro. With a 50ms delay added after each
+nested handler to widen the window, v1 hangs in suspend under a Ping
+flood, and v2 does not.
+
+[1] https://lore.kernel.org/r/20261127-fusb302-getsourcecap-v2-0-6770eb1e7945@flipper.net
+
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+Changes in v2:
+- New patch 1, fixing a deadlock between suspend and the IRQ thread,
+  which v1 made easier to hit (Sashiko)
+- Patch 2: read the inputs again in the handler itself rather than wake
+  the IRQ thread, which would deadlock with suspend (Sashiko) and does
+  nothing for an expander nested behind another one
+- Patch 2: do not re-check a line switched to level triggering while
+  it is disabled, as enabling it re-checks anyway (Sashiko)
+- Patch 2: re-check on resume the lines enabled or left active over
+  suspend, and abort the suspend for a wakeup line left active
+- Rebased onto next-20261208
+- Link to v1: https://patch.msgid.link/20261130-pca953x-level-reenable-v1-1-a989d2505da4@flipper.net
+
+---
+Alexey Charkov (2):
+      gpio: pca953x: Don't wait for the IRQ thread under i2c_lock
+      gpio: pca953x: Re-check level-triggered lines that stay active
+
+ drivers/gpio/gpio-pca953x.c | 142 +++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 115 insertions(+), 27 deletions(-)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261015-pca953x-level-reenable-aeaa863e255b
 
 Best regards,
-Daejun
+--  
+Alexey Charkov <alchark@flipper.net>
+
