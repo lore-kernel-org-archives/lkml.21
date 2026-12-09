@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835075;
-	b=pHz7IHYJ/ZV9JiFu76XwWWI2o6ca1x31Ir/Uei7SLUMVXKoJjrL2x6ucUa4Ek0hc0k2z
-	 vBm2XyHmH1/oL+ICKOdL7ZblQGkxjlDAKQqtzHgc7YnK+8UngLW4D2G6PBBN8Gx+T7lLE
-	 MpPr/ivvIOita2hsze2JLxZTB0uG8HPXli95zcmOxoDWmkmW/ZoI/Ni/qVDCHu/7EiY0W
-	 Ny3A0SbAfn2jHTnYv8CKiAp+9jPvqA5kNtdFfg09uGmNzL7EqcyF0IstyFbQWa3SYVr4I
-	 nXySsvDXk6GqksPZ7dbZBcNepLyW/EJl//eVej54fyvKfXZuUVk7TBlbIeYCdQgh+pA==
+	t=1796835077;
+	b=K/a3ytpHQEwz3WfC4gUKMwDZ+eUEN2dS4FSccYl6jyIrCcy44bc2eXkFdS1cY2WaYAof
+	 F03Qv9erfiRbt/t/zTl9soJvOWLwu6IwqzbVtGZGbOKiGH+hmVpJogzpX7noTVJt60CyC
+	 0N2zO7EwB7z0jnQ01Apd7shVaYvPpHenLwjk2DtW0HkgHLiqJRZ88aXjxMiB9pVlx2N40
+	 jBZeHI4VR2Fo2QQ4A/VOZMtSZAWQESKLu2vkCDWslKfmPnmAVaspYpYuZ4JTdYcNq0uTq
+	 3WaFuEVkjLMngnlcw+tUM3fJFv8DSNB5UrAXDRp4a3x2W5Qil+WsV79jEjAUYEWSQEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835077;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rHJy6qntIVzZ0YZmzNMHRyN0/F5FoZpom1d1inR4FGI=;
-	b=wQd3i2xHo4s8jInZSFS30Zt/9Efwh/OEsm2rGFbfl24rckLuJwiPwygnwVD4bW9X9mT5
-	 TzyRpizwYvC9BhtbCgI78ojGeIRVBYlW8iRfcwCmbsp5c3k2Tpu8CQmkYSNut4v7p7L6K
-	 LoFluLVzRezGqXnGUGxKWIsCYWPFBc++fwRHAc6xu8rPtgDjieeIpJK/QmRk4j8H/u5+p
-	 99aVYZLsCRChaJ/qdDcqB3oMbve8c+zuFeYoy8rJZNNBwQ/Xho1iZAXYCKa4Zo2Yd7PaH
-	 IQJAk844OiXuMKilM1uaz6KRcP3g+9T19eNAU3oZv1Y0OjVXh3wdCZy6txehT++W0lw==
+	bh=2AMPQfPk4HRO7XtgTzGXo/U0U/jnqfXSJ/Z5MABowgw=;
+	b=1sytwavgBcbXsADZUEUv8fmlHCgRqJ3KHDBX1XF3SEasS8pXNiONio3A5f2zHkAnYgP3
+	 xR6zF5KjE5uLccmlwyvjEVJDa0aLnLU1gXXEIS2b7nt+ztb8wEWOtKxP80RjtcU5ZYMHv
+	 6ARlozVZgGkt9cKiPxHczUGUSy6Yk8IZdYy2//0QkA1N2hbRi+bQX3SGzvuhCd0wKukNv
+	 tg5koo+sOYmMqVlnFf1kFDkRdFwXZx3DwuNPsjQxYhJBNjCv02lBe/ZHogc1ExDmMztEP
+	 C5bg0MUgoq000AGde2l9ai4IifgubJ5wZ6oHEM7z8hQakGf5MKiavK/pPCTvG3vsXew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ideasonboard.com;
 	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=iHd0j1Ii;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=inA5kUZb;
 	arc=none smtp.remote-ip=213.167.242.64
 Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5922B606A698;
-	Wed,  9 Dec 2026 16:51:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5922B606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2266E60A2625;
+	Wed,  9 Dec 2026 16:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2266E60A2625
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=iHd0j1Ii
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=inA5kUZb
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 3AD68232C;
-	Wed,  9 Dec 2026 17:48:24 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 8E2D12336;
+	Wed,  9 Dec 2026 17:48:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796834905;
-	bh=vMj4RqXEEtVtek1wjowiAyXyminBlp9JEcW355K/zew=;
+	s=mail; t=1796834906;
+	bh=JFMU/wykQboKxgYO3qKMgVkHtdNAOqwplTGph/IhWv8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=iHd0j1IiGRbzwq3rySXc8mZj3BFOeUrGrHn5hONPndbk1eVUFdNYAyh7fUKToFQ2P
-	 s3eSot5wNamtqoYCAUCpU5Gd6HLuwZ6l6XSseL0g9tCY1yhLZMEQWxShbkCchtfAfz
-	 MdhxVaG17OgofsC0bulieMHDeqA/PeR83nycezu4=
+	b=inA5kUZb2TYiEkJcZsMt2C1vQtH9IVu/0/MPbEKzaDz5r8m+ZiAXYGcy2pK66bDfu
+	 z1VpQjNgQw+vNUAZwHKDo4aWGU7fkEhiUr+pb+L7DnbLiJLtC/VsYi/JzvfCb4ULCY
+	 7joNcGZFtbgbMk8A1nLUe5CeXL20blEUhlEDQPys=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Wed, 09 Dec 2026 18:50:32 +0200
-Subject: [PATCH v6 09/12] drm/tidss: oldi: Add power domain support
+Date: Wed, 09 Dec 2026 18:50:33 +0200
+Subject: [PATCH v6 10/12] drm/tidss: Add support for AM62P display
+ subsystem
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-beagley-ai-display-v6-9-191e4892223a@ideasonboard.com>
+Message-Id: <20261209-beagley-ai-display-v6-10-191e4892223a@ideasonboard.com>
 References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -76,192 +77,57 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5184;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1532;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=vMj4RqXEEtVtek1wjowiAyXyminBlp9JEcW355K/zew=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbux1VrzJrzb6KN+OkCkadjlzQ2nq3j4PQvO
- uzHaafk7V+JAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7gAKCRD6PaqMvJYe
- 9ZawD/0akyRed59s2Db6MfzeBjDVORAW15gqiKXGgeKSYmpbGTu/EcABKgDdiwBrA34jyIZwSkf
- FQt7tDLc0fhv8n5M/jizaDS8gbKYYoKzNrtD8d/94V5+P0z4RzU/3Rm66nYsxjmVm1iKPpOfDXJ
- ia8It1uVvl+9C+s/n6iJE+KdoIrClcdSrgHXU/IoipRxaZeu4o3b4waW2p1Q0Ff9GrG3gxtY2g8
- Zm5mSM6H1xUReT5UVnOPzroA+WFjzmm5Y3QTeXBIogAN8X8AO1qYx29s2Z00aUw+h9bzzADkT2S
- fVUQUc3MC24qBD0enCOGpFjwl3NNW815OpBn1b57RA8x/UL7Ora0h44Y49WqfJgufUs2zV0/al5
- mvLrpICe7Njx29SfuNW0fXIdok663EOOFe+PKeh7TSkABeFO//imsWLeeEZ4pN+T1JaC2LeH2fU
- Go9hSDiQQCcA8VVrnOYc/rmohlIrQ/9co4Ivm0enOWIudd1z7qTp6ylyjYt1q33ZsZFB4Xag2dn
- pVHPOOjhNo+O+WlcxWRR8Zz/q9Q/BtDakwBr5spFY8tzi+afKJrM+C3dUWOFZlqanz+42zQ4B2x
- AIZT1zXVCAi8reR1ARYAFvjquDuoQWqxsWYzph56HECDfnkmdJwgTA68MsNCSsFxIaIBFwPL3Hu
- za2IPSnkcKexp2w==
+ bh=WlFYeQmed9Fc3Y6Mho6rt19BVPOikW9wlnUtwBYDGUc=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbu8SQSzbywmZ+elQxo/gs0EXdtTlxYxQSEZ
+ yyips2kM8iJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7gAKCRD6PaqMvJYe
+ 9SttEACfWSXviHof2pramGQB6k7/XTB3WGB43BacE8MzHE694Fytcj5DtwNk3ACiKYt9XPMf/tB
+ NWgvTzZW5xlb6ZVwFoanZLS6pSMqQ+nEBP/oqEzi4/lULm7biZ1s3DMGSOZA786TIQtW/YPcV+p
+ 1XLD2EqouATvAf/O2fEx/vgcZ6Sjrw6ZAyQTL0Dh7SnQ3aNzzrr2esmxxmj7nWUJDA0KubwsDHO
+ NxIJaYVc3MmD1JeBFZ9AWUuB5YJaIJfzV0xqRp4wNd9831mpycq2ZNTTvvW8Qo9XzEORfHLOYmF
+ +VzV/2HaFdUMA8nNmnuvUc8pWYYkJ1wwiyrPiHctkXkT3E/DcLbzSqV7AAzMs1QpArPEzPxrawD
+ xYGkleoFi5jv6KU53YJRupioiJkehEmJZy4ni2pN0PrHOouZGwIZr/wY4fUtgzFXiQ9iIq+NF0S
+ OK465dmO2GncpCYo3lY0wiPP2M1RZsGcpxACReREPJBTf/9ySsbWRRaHuB33ySgZDoBvUJkwXuA
+ j7HPCfWC0w2K/H2nSzHXxFafY3g6S6yjAYp+tbv06JSG2AuIh94Oz8xqROc+nmOo2lKfRf9u7Ql
+ hSEy6NG49n1A6q+YShJuKWdUsXNiSJZ2f313C77za2nLvbpW/gr8WLww4f9yW5Pwo3LlbK5jvRH
+ 6EIpDe6PSy2kRvw==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 
-The OLDI TXes on AM62P and J722S have power domains of their own. Now
-that OLDIs are aux devices, we can add runtime PM support which lets
-the device framework to handle the power domains.
+From: Swamil Jain <s-jain1@ti.com>
 
-In dual-link mode, the primary OLDI TX bridge also drives the secondary
-OLDI TX. Create the device of the secondary OLDI TX first and in the
-probe of the primary OLDI TX, add a device link with DL_FLAG_PM_RUNTIME
-to the device of the secondary, so that the runtime PM of the primary
-also resumes the secondary.
+The DSS controller on TI's AM62P SoC features two instances of the TI
+DSS. Each DSS instance supports two video ports, similar to the DSS
+controller found on the TI AM62X SoC. This allows three independent
+video streams to be supported: OLDI, DPI, and DSI.
 
+Since the DSS instances on AM62P are architecturally similar to those
+on the AM62X DSS controller, the existing dispc_am625_feats
+configuration can be reused for the AM62P DSS support.
+
+This commit adds the necessary device tree compatibility entry for
+"ti,am62p-dss" in the tidss driver, pointing to dispc_am625_feats,
+thereby enabling DSS support on AM62P devices.
+
+Signed-off-by: Swamil Jain <s-jain1@ti.com>
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 93 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 83 insertions(+), 10 deletions(-)
+ drivers/gpu/drm/tidss/tidss_drv.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index f790b370bb87..1288ca75a606 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -13,6 +13,7 @@
- #include <linux/of_graph.h>
- #include <linux/mfd/syscon.h>
- #include <linux/media-bus-format.h>
-+#include <linux/pm_runtime.h>
- #include <linux/regmap.h>
- #include <linux/slab.h>
- 
-@@ -38,6 +39,8 @@ struct tidss_oldi {
- 
- 	struct clk *serial;
- 	struct regmap *io_ctrl;
-+
-+	struct device *companion_dev;
- };
- 
- struct oldi_bus_format {
-@@ -247,6 +250,8 @@ static void tidss_oldi_atomic_pre_enable(struct drm_bridge *bridge,
- 	if (oldi->link_type == OLDI_MODE_SECONDARY_CLONE_SINGLE_LINK)
- 		return;
- 
-+	WARN_ON(pm_runtime_get_sync(oldi->dev) < 0);
-+
- 	connector = drm_atomic_get_new_connector_for_encoder(state,
- 							     bridge->encoder);
- 	if (WARN_ON(!connector))
-@@ -292,6 +297,8 @@ static void tidss_oldi_atomic_post_disable(struct drm_bridge *bridge,
- 
- 	/* Clear OLDI Config */
- 	tidss_disable_oldi(oldi->tidss, oldi->parent_vp);
-+
-+	pm_runtime_put(oldi->dev);
- }
- 
- #define MAX_INPUT_SEL_FORMATS	1
-@@ -491,6 +498,47 @@ static const struct component_ops tidss_oldi_component_ops = {
- 	.unbind = tidss_oldi_component_unbind,
- };
- 
-+static void tidss_oldi_unlink_companion(void *data)
-+{
-+	struct tidss_oldi *oldi = data;
-+
-+	device_link_remove(oldi->dev, oldi->companion_dev);
-+	put_device(oldi->companion_dev);
-+}
-+
-+/*
-+ * Add a device link from the primary OLDI TX of a dual link to its
-+ * companion, so that the runtime PM of the primary also resumes the
-+ * companion.
-+ */
-+static int tidss_oldi_link_companion(struct tidss_oldi *oldi)
-+{
-+	struct device *dev = oldi->dev;
-+	struct device *companion_dev;
-+
-+	struct device_node *companion __free(device_node) =
-+		of_parse_phandle(dev->of_node, "ti,companion-oldi", 0);
-+	companion_dev = device_find_child(dev->parent, companion,
-+					  device_match_of_node);
-+
-+	if (!companion_dev)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "OLDI%u: Companion OLDI not found.\n",
-+				     oldi->oldi_instance);
-+
-+	if (!device_link_add(dev, companion_dev,
-+			     DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME)) {
-+		put_device(companion_dev);
-+		return dev_err_probe(dev, -EINVAL,
-+				     "OLDI%u: Failed to link the companion OLDI.\n",
-+				     oldi->oldi_instance);
-+	}
-+
-+	oldi->companion_dev = companion_dev;
-+
-+	return devm_add_action_or_reset(dev, tidss_oldi_unlink_companion, oldi);
-+}
-+
- static int tidss_oldi_probe(struct auxiliary_device *auxdev,
- 			    const struct auxiliary_device_id *id)
- {
-@@ -511,6 +559,10 @@ static int tidss_oldi_probe(struct auxiliary_device *auxdev,
- 	if (ret)
- 		return ret;
- 
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return ret;
-+
- 	link_type = get_oldi_mode(oldi_tx, &companion_instance);
- 	if (link_type == OLDI_MODE_UNSUPPORTED) {
- 		ret = dev_err_probe(dev, -EINVAL,
-@@ -585,6 +637,12 @@ static int tidss_oldi_probe(struct auxiliary_device *auxdev,
- 	oldi->link_type = link_type;
- 	oldi->dev = dev;
- 
-+	if (link_type == OLDI_MODE_DUAL_LINK) {
-+		ret = tidss_oldi_link_companion(oldi);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/*
- 	 * Only the primary OLDI needs to reference the io-ctrl system
- 	 * registers, and the serial clock.
-@@ -754,16 +812,31 @@ int tidss_oldi_create_devices(struct device *tidss_dev)
- 	if (!oldi_parent)
- 		return 0;
- 
--	for_each_available_child_of_node_scoped(oldi_parent, child) {
--		ret = get_parent_dss_vp(child, NULL);
--		if (ret == -ENODEV)
--			continue;
--		if (ret)
--			return ret;
--
--		ret = tidss_oldi_create_device(tidss_dev, child);
--		if (ret)
--			return ret;
-+	/*
-+	 * Create the devices of the secondary OLDI TXes first. The probe of
-+	 * a primary OLDI TX then finds the device of its companion.
-+	 */
-+	for (int pass = 0; pass < 2; pass++) {
-+		bool create_secondaries = pass == 0;
-+
-+		for_each_available_child_of_node_scoped(oldi_parent, child) {
-+			bool secondary;
-+
-+			ret = get_parent_dss_vp(child, NULL);
-+			if (ret == -ENODEV)
-+				continue;
-+			if (ret)
-+				return ret;
-+
-+			secondary = of_property_read_bool(child,
-+							  "ti,secondary-oldi");
-+			if (secondary != create_secondaries)
-+				continue;
-+
-+			ret = tidss_oldi_create_device(tidss_dev, child);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 
- 	return 0;
+diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
+index 01e9ed91e0f7..c94b89ea6818 100644
+--- a/drivers/gpu/drm/tidss/tidss_drv.c
++++ b/drivers/gpu/drm/tidss/tidss_drv.c
+@@ -321,6 +321,7 @@ static const struct of_device_id tidss_of_table[] = {
+ 	{ .compatible = "ti,am625-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62a7-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am62l-dss", .data = &dispc_am62l_feats, },
++	{ .compatible = "ti,am62p-dss", .data = &dispc_am625_feats, },
+ 	{ .compatible = "ti,am65x-dss", .data = &dispc_am65x_feats, },
+ 	{ .compatible = "ti,j721e-dss", .data = &dispc_j721e_feats, },
+ 	{ }
 
 -- 
 2.53.0
