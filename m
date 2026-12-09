@@ -1,63 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782328;
-	b=R6djRdim2KevtCRXDftjwXgyelq31GXiYlmxIP+xQwRp6tMpHH9/5tZssd6OgR7v6GYR
-	 yIBZY8/TZg4OtAKVNWMnWeznMictEMBj8gZvwgAfoCFRHLikaydf1A/PdGTbkDI2xHKaY
-	 1NFVrpipnxVolN19DBRPZ4AnU06tgNBYdltddZX57+W4Kih8m7F5fK+LiQvfTNEaV9L6C
-	 dYBVo4D+OSGoEqkeuViyYU+u7lxHvJ2BBqykE8HoPCxJTN9uajP5ILPNTCPto97JQPn+c
-	 EcgfgUGHOVrzQ9jrGGyZXYk7EYLAG+KwO17jTPo6avu9qQziFeRkrD+Trf3pBkeRJTg==
+	t=1796782654;
+	b=Mie/VG22WtEzLkPoST4cJ9ruBxvkenxzEZ6IBe1VxSaovmgRZI9F7nE1BU34A7RNmf7U
+	 sIbN3uCVPWQ1jUZhrCYEmp/jHLSkbsK6fVK9xE4hy3B3f4enegegQvAuaGBIDMZNG4oi6
+	 0hHtzwOAaGQVp2l3gffMt2Crtrvtm1uLKxFLyjyH34FGsePBSy1j8rvfZ2qOp3n1AtY/y
+	 MTDHuqLlXRJuiEQBzi+rXCN1a9p/CFXKHfIkDG4kAXZoPdPdBxOVQTg2Xyt9w2ttdte/L
+	 H0x1eS3JOqTW/Klyyb18Hc82eIccfYNoxvA72ExRB5vlLWMqcuK+D8YbuRAVPPui8pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782328;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wATT8F+uznhrjUCOx/jIAhib5m9brSgu5rGZx+uZzTk=;
-	b=cAAm8LZwVtZgBu8xCy8/RG8sEL9VNDXz/Pl537aNw+bMHDCnVSklqnlEMSzUdp4yT5Vy
-	 +MQx4WTw6rXBRQIIdRf5b+wQlbdURMCFVsCeozWUuMcrvBLnoMHhm+wpljls50IztUkJn
-	 YvC0hJoHZNcK5ryiVdINyiB5lQAdgD523rQkpLwajMV+eHp7p+jqyfKINhlTfa5HzzAda
-	 iCojQ3Mf8P6tV/Q8+WxNi/v5gbrHMOvGBnX1iIQCV/8FPFBLqR2TDqNyGca7ExSus08Up
-	 /K4cpQ7Z4q1JsgulFirEyyIcPUSMZ7eyrpyEAvKukWZgeK8VtN2xIJ7N8XYoTGMPA8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782654;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
+	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
+	 X-Virus-Status;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=P6hxUSAnMSANgyn/Pq4GSXLw3OpCpY1MSOIuDF1eUNxgfNkzOH5UWXDv0jQ/JDz3xfef
+	 J1BEBKtynEm3ekJvs2HpCXiQEDzp5tJ9/ERi6Ptz1RXcwhiZaM1sdOxNmdxyhgequu3Zn
+	 vFQQtbicj3XR9wuuax5hFeFhLlrhvAN2uQayrJ885T4dwUdTuXPs8qWgQxGGA9qdhpIsL
+	 INKfRlijyiBBRr0w8NuYopVS+tvn83UpVIJgQNZTCUwqdxq/FjO2x5JW2Jx4/wyST76RN
+	 QCDRWGyRsoqzk+DZi0GrDUK/RnWkJ3v4uODz+0lh4DshqQ48V07I57JirTvq4AadLUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD2jHNBU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE81606A31D;
-	Wed,  9 Dec 2026 02:12:07 +0000 (UTC)
+	dmarc=pass header.from=uniroma2.it;
+	spf=pass smtp.mailfrom=uniroma2.it;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TtNYHmcY;
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b="k/D4oeTS";
+	arc=none smtp.remote-ip=160.80.4.32
+Received: from smtp.uniroma2.it (smtp.uniroma2.it [160.80.4.32])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6326606A31D;
+	Wed,  9 Dec 2026 02:17:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6326606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD2jHNBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3FD71F00A07;
-	Wed,  9 Dec 2026 02:12:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796782327;
-	bh=wATT8F+uznhrjUCOx/jIAhib5m9brSgu5rGZx+uZzTk=;
-	h=From:To:Cc:Subject:Date;
-	b=oD2jHNBUXEvrPxbfTeDj4ErFCftRrdiTBkoFXIeBF+qYFQJLg+b+xGUPt/ZAZnTMp
-	 +CgprX+MtMVQPBiLFBUo+fCGJr8jWe0YYl45Zv4bsRPo1oAt1f1mQMkmnSqVDYwggm
-	 vVQGtEia1ReYzo/PYGbBv2HUEFtfXW4l/F2zWeyo5npVgJSInlBHgplFdys8e/peDb
-	 0dw++EET+me1y/kW+AkBd4vHi4q8rfCX8k0x88kgvqSeK3T7E8kGphEE72PK1DPw5Y
-	 fC8HAeuJOeESgArS1zE42N0AnY1m3Ik4B+7ZwdlMshVjTQp5oHAShUb/EhzMs45KFu
-	 JUzVkNEU4T8QA==
-From: Sasha Levin <sashal@kernel.org>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/msm: clean up GPU devfreq when msm_drm_init() fails
-Date: Tue,  8 Dec 2026 21:12:04 -0500
-Message-ID: <20261209021204.3741704-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=TtNYHmcY;
+	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=k/D4oeTS
+Received: from smtpauth-2019-1.uniroma2.it (smtpauth.uniroma2.it [160.80.5.46])
+	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B92GxOA009596;
+	Wed, 9 Dec 2026 03:17:04 +0100
+Received: from lubuntu-18.04 (unknown [160.80.103.126])
+	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id 6BF2B1202CA;
+	Wed,  9 Dec 2026 03:16:54 +0100 (CET)
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
+	s=ed201904; t=1796782614; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=TtNYHmcYPK74l/8xEPSXbRce6lNTo3DnBZswttssgJAoZVbGUzhdfW8oMgkumXMPnCboC7
+	umq+KssWbNFFuIBA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
+	t=1796782614; h=from:from:sender:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=J0yd9GMvxKAFAf2+0QWZ3eHdvNp2globyEGyafuj6LI=;
+	b=k/D4oeTSged17tsBVDE8GXyyGRgnH7JbDOMxXIewHQ3KNEH+phjkt89OOPDPoR9baQJqs9
+	h0SYwPr/01hWW377ts/awYHxTIq/8Q/oWR3waoXnK4JaMvWAL8BBvDZPgj1R1ByJbEXVJ4
+	kPFnx49Z2NMFp8dVQHT96KYQUT2sV1/Bb0DBNL+S/vZ0QwuA+UnTI4DqIMK4I+1nB40y/O
+	x42fjeSAlAxdsBwhiJQHZD5DmyKa+wYvsVU1s6+rtCWBSsy+54VDn2kZU9jwIUsrIGGNj5
+	KKQI9Zo3wBt0dcP0M9Cf3dPd3bjWYKAokc2wkdwxSS4AsTMJx00cjDNzVv4lTg==
+Date: Wed, 9 Dec 2026 03:16:54 +0100
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+Cc: "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+ <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        Shuah Khan
+ <shuah@kernel.org>, netdev@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        Hangbin Liu <liuhangbin@kylinos.cn>,
+        Stefano Salsano <stefano.salsano@uniroma2.it>,
+        Andrea Mayer
+ <andrea@common-net.org>,
+        Andrea Mayer <andrea.mayer@uniroma2.it>
+Subject: Re: [PATCH net-next v7 6/6] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-Id: <20261209031654.8eeacd3feecab0870f9401f7@uniroma2.it>
+In-Reply-To: <20261207-srv6_flavors_endx-v7-6-915f36aaaa35@kylinos.cn>
+References: <20261207-srv6_flavors_endx-v7-0-915f36aaaa35@kylinos.cn>
+ <20261207-srv6_flavors_endx-v7-6-915f36aaaa35@kylinos.cn>
+X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,88 +91,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
+X-Virus-Status: Clean
 
-Commit 0d5461dd40f0 ("drm/msm: Attach a driver to the GMU") moved the GPU
-devfreq setup from msm_gpu_init() to msm_drm_init() and its teardown from
-msm_gpu_cleanup() to msm_drm_uninit(). At that time msm_drm_init() called
-msm_drm_uninit() when it failed after binding the components. Commit
-cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure") made
-msm_drm_init() unwind its own error paths instead, and they do not undo
-msm_devfreq_init().
+On Mon, 07 Dec 2026 09:25:16 +0800
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-If msm_drm_init() fails after msm_devfreq_init() has registered a
-devfreq device, for example because msm_drm_kms_init() fails,
-component_unbind_all() frees the GPU while that devfreq device and its
-boost QoS request are still registered. So is the cooling device, if one
-was registered. The QoS request is embedded in the struct msm_gpu that
-was just freed.
+> From: Hangbin Liu <liuhangbin@kylinos.cn>
+>
+> Add an End.X flavor scenario to srv6_end_flavors_test.sh that applies
+> the same PSP policies as the End scenario, alone and combined with
+> NEXT-C-SID, with every node bound through its adjacency (e.g. 4>2 for
+> rt-4 towards rt-2, 2>h towards the host).
+>
+> Extend policy elements to <nodeid:op:act>, with <op> specifying the
+> flavors and <act> selecting the action. Encode the adjacency in End.X
+> SIDs, for example fcff:3::400a and fcbb:0:34a9:: for rt-3 toward rt-4.
+>
+> Add consumed-SRH coverage for End.X. Insert the extra SRH at ingress
+> because End.X forwards through its configured adjacency.
+>
+> Install unreachable routes in table 90 on rt-3 and rt-4 for the hs-1
+> to hs-2 policies (i.a) and (i.c). These routes make the next SID
+> lookup fail if End.X falls back to End, while forwarding via nh6
+> still succeeds. The route on rt-4 in (i.c) covers the NEXT-C-SID
+> shift.
+>
+> Probe kernel support for End.X PSP and skip the End.X tests if the
+> probe fails. Document the packet paths to each test section so the
+> route taken by the traffic is clear.
+>
+> Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+> [snip]
 
-Suspend the GPU and call msm_devfreq_cleanup() before unbinding the
-components, as msm_drm_uninit() does. Move that code into a helper that
-both paths use.
+Many thanks for fixing the $2 comment of setup_rt_unreachable(), and
+for taking in all the review comments across the versions of this
+series.
 
-Fixes: cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-cb59a53567c8 is only in msm-next so far, so this can be folded into it.
-Build tested only (arm64 defconfig); I have no board to make
-msm_drm_init() fail on.
+Ciao,
+Andrea
 
- drivers/gpu/drm/msm/msm_drv.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index 42cf102e9fd5b..3da67d974b3ba 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -148,6 +148,20 @@ struct msm_drm_private *msm_drm_get_priv(struct device *dev)
- 	return devres_find(dev, msm_drm_priv_release, NULL, NULL);
- }
- 
-+static void msm_drm_devfreq_cleanup(struct msm_drm_private *priv)
-+{
-+	struct device *gpu_dev;
-+
-+	if (!priv->gpu_pdev)
-+		return;
-+
-+	gpu_dev = &priv->gpu_pdev->dev;
-+
-+	if (pm_runtime_enabled(gpu_dev))
-+		WARN_ON_ONCE(adreno_system_suspend(gpu_dev));
-+	msm_devfreq_cleanup(dev_to_gpu(gpu_dev));
-+}
-+
- static int msm_drm_uninit(struct device *dev)
- {
- 	struct msm_drm_private *priv = msm_drm_get_priv(dev);
-@@ -173,13 +187,7 @@ static int msm_drm_uninit(struct device *dev)
- 	if (priv->kms)
- 		msm_drm_kms_uninit(dev);
- 
--	if (priv->gpu_pdev) {
--		struct device *gpu_dev = &priv->gpu_pdev->dev;
--
--		if (pm_runtime_enabled(gpu_dev))
--			WARN_ON_ONCE(adreno_system_suspend(gpu_dev));
--		msm_devfreq_cleanup(dev_to_gpu(gpu_dev));
--	}
-+	msm_drm_devfreq_cleanup(priv);
- 
- 	component_unbind_all(dev, ddev);
- 
-@@ -279,6 +287,7 @@ static int msm_drm_init(struct device *dev, const struct drm_driver *drv)
- err_shrinker_cleanup:
- 	msm_gem_shrinker_cleanup(ddev);
- err_unbind:
-+	msm_drm_devfreq_cleanup(priv);
- 	component_unbind_all(dev, ddev);
- err_put_dev:
- 	ddev->dev_private = NULL;
-
-base-commit: 5bdd4ddf756506d0837c6db2f46dee625775bf1e
--- 
-2.53.0
-
+Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
