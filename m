@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830053;
-	b=4S3jyetYhqBIEz6292XDOgfjjX9Rb0HAfYQ5lERbNDqN50pw6GUUUo4q24IAwkhEi2Ly
-	 fB1lZW0h8d0HaXydDeA/A0A9dxidFxJ3z1BJBCGyw0n1Tp6bdxaUP82ladx9hDteqqu4v
-	 8zH+SekdLDDzQK1/HeA+j/wzsQ2rXQBOCCKAACXwjxJokNVqU2zPE9oXmnP/ziXD/cnTP
-	 B8EntSU0SwN6GHPF4lTb8qTC0PFWfu0+2qBnstydoJdZPQKPVMuWTNoL3O1UhmnisX5kD
-	 BKgGCjKu+NpZg5lTJDI27udRTGtSrsGtk0X4b9EMUu/QU9zQfsaYhgtA41XfF3H3MEA==
+	t=1796830079;
+	b=opF1l5D2fOMw5cYBiaI2+OAVf4gQJeu4d+FQlolKfKfnyPbFmwN9ew7LaCXWhrCoSwFt
+	 Z1SfDKxS5xjxFRdOHwm/z18p4td6mYgDn8HPAQvM0jit9JNXTTUlzOc60/id4iP+fYYrn
+	 gWRQ968MvrFNoHoj1j+C6y9dHAZVe9bv5/OT8zr23+sA9z43VWmuSvuEwqIlEiErUWWJI
+	 Hsfc8FNseSjYC9j5Q9kORQ1emsx+JeeYqKZMMsezNPorJvzPodL7gyB9BCT2+OXecRbkT
+	 p69t/WP2m4vkBYHz0KrCY3An7JFEGaZ6hRAutvx9Gxr6LFkhaK6BHOfXxzVM42TXZOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830053;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=/3ladjGosBlVhz5Rc6CYWifNHsTUvMyf1RkGJVYH8oE=;
-	b=p4+K20xPJUdObsFMUuvlZlT+tCrYYPrkrck72qGhsU3/yHPaI36NZ18pcOsDW1/NJroq
-	 SmegK51GUHwAkYBVc5SBHap+j1jxV91EOIdV1Ewk1epLj7jSmSYTKlitGQXD8jSy8RhwJ
-	 xkDSaCAcq4jJeswKf3sc1aQ52Hpu58OOXbXTI+18zS5uZLFp4K3GEblrP9LHAt/zVJQNZ
-	 ghCmp7k7w9g+6p4D7ljgd2QDwhnCGkUOnxS07kDxN0CEVqZwxXkeiYZgNLcV/ZaoVentn
-	 kSUIoFfBbxpGyc81vak6sk+9ttlqD8y8RC0prsRILODKpGQWVHsj7ntv81nrkHeHijQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830079;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yeT5DmrRBHnHzcMUirJzyfnMFSqTb+CUNh9SMK18a/4=;
+	b=m3pe3Hiy+jSogk5WrEWaN8ZUXk0nPhpqaqy2awL/BjNSHQvizCNARDTe+tFzeeIRNFHx
+	 sAr17OrUuT9oYg+ggI4mXayB8ffY+V4a+jxAWCC61SKLE1x9xo7rygYVexaxGAMJ8XNrv
+	 WHVQWci7mWR7fK3pJMocV4YmtH8LcE/pIiVa9hR119YdAN/l5CGBOsGBOFguqOakPwVb5
+	 MAnq5tKIYl8kKIzLDp2t7+RWavrkjkIYh8fL0JAFZz037P2JW/J0f/Dgi3seaw1/XL86o
+	 Kqf+HdykwVZuUjKqE9l2AKrv9dMeyhuAi6K5lvYPzDx8xOfQElixWpVzMl5L91jV12Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAYzCgMu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F122606A698;
-	Wed,  9 Dec 2026 15:27:33 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98BD8606A687;
+	Wed,  9 Dec 2026 15:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98BD8606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAYzCgMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EC0B1F00936;
-	Wed,  9 Dec 2026 15:27:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830052;
-	bh=/3ladjGosBlVhz5Rc6CYWifNHsTUvMyf1RkGJVYH8oE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fAYzCgMuApF0BhVjkLwhlhYsO904qEbFBHRAEtPUQIlg1VH9GGJobgiTER3kPfvUc
-	 H/pcKPVLzmbiG68zUEnyoxdfhbAKizpzHmysDVWzNAUIwjTnSWZqaHzDyGGhEul2Tv
-	 3WCzs7hoKH5rhmOMwcdo9nINbvdfe3YFWfBqTaMPCbHvR5Mm4/bccDkApBJ9BzFFYt
-	 q/HGqytSi2m9RfkZVHHZfohsj5IpTjdOPnOtHo6df1/+dc/TNPo/EwydXFZhuZxdQf
-	 vSpQhp1vNn8O6A8PiFtu7ciJuMP9euAK6Kvaq+HxzCqoglgRjR6qspTU4fuxLmAWmR
-	 xJ0o/XLV3O4vQ==
-Message-ID: <d3dd0725-fffd-4274-8f23-cc57d990e2f1@kernel.org>
-Date: Wed, 9 Dec 2026 16:27:27 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 02DE2143D;
+	Wed,  9 Dec 2026 07:27:55 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 064AB3F632;
+	Wed,  9 Dec 2026 07:27:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796830077; bh=ZpZ7sqt1tQRzdr5FkzL2p0fJKkA+sju1xZIaL+JGSjA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=AR5teQ5IoMfGpj0XuuXobqFcDhOhFiPOMZI7tTlWD38a7wBBiRDxs8KQzz+ydK8j3
+	 P6ULzUfi18IbVxyAuBGEqHEr3f2zA5k+Qpu2C9U1C8Nm6Pnh6yssnYjI9s/hvTnhyc
+	 /xh7DOQn9ZGWUXKGKkTZH9gl9Ct1CyBTROIf9fU0=
+Message-ID: <bcec7c73-cd16-460a-96ec-240c3165f3af@arm.com>
+Date: Wed, 9 Dec 2026 15:27:50 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,97 +54,220 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] page allocator sashiko fixes
-Content-Language: en-US
-To: Alexander Lobakin <alobakin@pm.me>,
- Mel Gorman <mgorman@techsingularity.net>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>,
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Usama Arif <usamaarif642@gmail.com>
-Cc: "Harry Yoo (Meta)" <harry@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-7-steven.price@arm.com>
+ <20261207110358.00003dbf@oss.qualcomm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207110358.00003dbf@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/8/26 19:12, Vlastimil Babka (SUSE) wrote:
-> This fixes a bunch of sashiko-flagged bugs. The first one is actually
-> not a real bug, but worth doing anyway.
+On 07/12/2026 19:03, Jonathan Cameron wrote:
+> On Fri,  4 Dec 2026 11:57:13 +0000
+> Steven Price <steven.price@arm.com> wrote:
 > 
-> The last is a RFC because hugetlb (and longerm pins) isn't my expertise.
-> The changelog mostly paraphrases claude output and while it looks
-> plausible to me, I can be missing some basic knowledge like "yeah we
-> don't pin gigantic hugetlbfs folios anyway because xyz".
+>> The RMM owns the stage 2 page tables for a realm, and KVM must request
+>> that the RMM creates/destroys entries as necessary. The physical pages
+>> to store the page tables are delegated to the realm as required, and can
+>> be undelegated when no longer used.
+>>
+>> Creating new RTTs is the easy part, destroying them is a little more
+>> tricky. The result of realm_rtt_destroy() can be used to effectively
+>> walk the tree and destroy the entries (undelegating pages that were
+>> given to the realm).
+>>
+>> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
+>> the protected IPA half, then use REALM_TERMINATE to move the Realm to
+>> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
+>> entries are not live and need no explicit unmap. Undelegate the root
+>> RTTs only after the RD has gone away.
+>>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>>
 > 
-> I'm including it in the series because it relies on the previous fix.
+> One of the corner cases below took more reasoning out than I think
+> it needs to.  Maybe for that unaligned last chunk an early exit
+> would be better than iterating off the end and relying on the final
+> call being a noop.
 > 
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
-> Vlastimil Babka (SUSE) (4):
->       mm, page_alloc: use ac.highest_zoneidx in bulk alloc watermark check
->       mm, page_alloc: honour defrag_mode in the bulk allocation
->       mm, page_alloc: honour PF_MEMALLOC_PIN in alloc_contig_frozen_pages()
-
-Applied all to page_alloc/for-7.5/defrag_mode
-(some technically are not related to defrag, but /misc has older base and
-there would be conflicts)
-
->       [RFC] mm, hugetlb: prevent allocating hugetlb_cma folio when pinning
-
-Dropped as unnecessary.
-
->  mm/hugetlb.c    |  9 ++++++---
->  mm/page_alloc.c | 11 ++++++-----
->  2 files changed, 12 insertions(+), 8 deletions(-)
-> ---
-> base-commit: 3806131a4d9532557d7c57c8e5368967f07bbf22
-> change-id: 20261208-page_alloc-sashiko-fixes-a37e7763df5d
+> More than possible I'm missing something though!
 > 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index ee16f5364b9a..f176ea9184d7 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+>> +
+>>  static int realm_create_rtt_levels(struct realm *realm,
+>>  				   unsigned long ipa,
+>>  				   int level,
+>> @@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_destroy_rtt_level(struct realm *realm, int level,
+>> +				   unsigned long start, unsigned long end)
+>> +{
+>> +	ssize_t map_size;
+>> +	unsigned long addr, next_addr;
+>> +
+>> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
+>> +		return -EINVAL;
+>> +
+>> +	map_size = kvm_granule_size(level - 1);
+>> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
+>> +		return -EINVAL;
+>> +
+>> +	for (addr = start; addr < end; addr = next_addr) {
+> 
+> As previous up to you but you could do
+> 
+> 	for (unsigned long addr = start;
+
+Ack.
+
+>> +		phys_addr_t rtt_granule;
+>> +		long ret;
+>> +		unsigned long align_addr = ALIGN(addr, map_size);
+>> +
+>> +		next_addr = ALIGN(addr + 1, map_size);
+>> +
+>> +		if (next_addr > end || align_addr != addr) {
+>> +			/*
+>> +			 * The target range is smaller than what this level
+>> +			 * covers, recurse deeper.
+>> +			 */
+>> +			ret = realm_destroy_rtt_level(realm,
+>> +						      level + 1,
+>> +						      addr,
+>> +						      min(next_addr, end));
+>> +			if (ret)
+>> +				return ret;
+>> +			continue;
+> 
+> I'm a little confused by this path. If next_addr > end is the reason we entered
+> here we destroy the next level, then when we continue here we set
+> addr = next_addr and there for come here again but this time addr is past end
+> as well which seems odd. Maybe if this is that end (rather than the start of
+> the loop where align_addr != addr applies) a break is appropriate?
+> 
+> I assume is functionally fine as is because that extra realm_destroy_rtt_level()
+> call will just be a noop.
+
+If next_addr > end then "continue" will process the 'for' iteration
+expression (addr = next_addr) and then test (addr < end) which will be
+false, so 'continue' is effectively the same as 'break'.
+
+So there's no extra realm_destroy_rtt_level() call. But this is perhaps
+not especially obvious - so I can put in an explicit:
+
+	if (next_addr >= end)
+		break;
+
+>> +		}
+>> +
+>> +		ret = realm_rtt_destroy(realm, addr, level,
+>> +					&rtt_granule, &next_addr);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		switch (RMI_RESULT_STATUS(ret)) {
+>> +		case RMI_SUCCESS:
+>> +			free_rtt(rtt_granule);
+>> +			break;
+>> +		case RMI_ERROR_RTT:
+>> +			if (next_addr > addr) {
+>> +				/* Missing RTT, skip */
+>> +				break;
+>> +			}
+>> +			/*
+>> +			 * We destroy the RTT range for the full IPA
+> 
+> wrap to 80 chars.
+
+Ack
+
+>> +			 * space, after everything is unmapped. Also we
+>> +			 * descend down only if we cannot destroy a
+>> +			 * top level RTT. Thus RMM must be able to walk
+>> +			 * to the requested level. e.g., a block mapping
+>> +			 * exists at L1 or L2.
+>> +			 */
+>> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
+>> +				return -EBUSY;
+>> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
+>> +				return -EBUSY;
+>> +
+>> +			/*
+>> +			 * The table has active entries in it, recurse deeper
+>> +			 * and destroy the RTTs.
+>> +			 */
+>> +			next_addr = ALIGN(addr + 1, map_size);
+>> +			ret = realm_destroy_rtt_level(realm,
+>> +						      level + 1,
+>> +						      addr,
+>> +						      next_addr);
+> 
+> wrap to 80 chars.
+
+Ack
+
+>> +			if (ret)
+>> +				return ret;
+>> +			/*
+>> +			 * Now that the child RTTs are destroyed,
+>> +			 * retry at this level.
+>> +			 */
+>> +			next_addr = addr;
+>> +			break;
+>> +		default:
+>> +			WARN_ON(1);
+>> +			return -ENXIO;
+>> +		}
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int realm_destroy_rtts(struct kvm *kvm)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned int ia_bits = realm->ia_bits;
+>> +
+>> +	lockdep_assert_held(&kvm->arch.config_lock);
+>> +	if (WARN_ON_ONCE(!realm->stage2_unmapped))
+>> +		return -EINVAL;
+>> +
+>> +	/* Root RTTs remain until after the RD has been destroyed. */
+>> +	return realm_destroy_rtt_level(realm, realm->start_level + 1,
+>> +				       0, 1UL << ia_bits);
+> 
+> You've used BIT() for this elsewhere. Why a bare shift for this one?
+
+I think I must have missed it when switching over to BIT() a few
+revisions ago - thanks for spotting.
+
+Thanks,
+Steve
+
 
