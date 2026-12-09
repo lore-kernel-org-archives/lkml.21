@@ -1,98 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796780750;
-	b=rdt8bF3BUT0Ifb6I50/rh/vKFBnJ+dIN2tPmyvt3gEGj71shqBjT8931+IBFbDTBmFt0
-	 XtYRVH9oXy6YOftx2HbCepv2ME8qCT2frxQP0ZlQDnQKJaVBJDM4CYXFoYibqP+4H+Pw4
-	 QkDoVkeIFrfD/rlAxCALAngi8p3Q502fcOqxgeoD1AOhvxUljJsAJOgPAObFEmGAVx5bX
-	 WnNrov3iiq+0SVPC5hXMXdnUcaZbS6NnXVHjPK1kHJQtAWC0rssskri/LQP58xhwmHZIB
-	 6ofvT4ZBdcHAiGGktAT10goY/0UvTlsIfI2i1l0UcWEdFKvqEdHAr1Tgvvv11LHczMg==
+	t=1796780910;
+	b=xKUp4GGqQmKFkjh3/3fak+Qr/Zl4ss86q8LbsI+0bb7DWrQsErYy6TZJjw1uyw3SN0G1
+	 PaNmd7p8a1dpoKkwhVtVx6ryp1o5bHSSSMkZmqUl01C6tKzuqYyAVvcxwcgsLekjCQmSW
+	 HorjPaoiaZHvxNmwq3UlucTaKC1ER6J5c7r6RgvSganpLnBdo1haXa/bwfdCulz1pOWu0
+	 sb81T8lMU7kmALJ4RR7OD+t+3ajO+cUdr9WfLP0xDVDbSVbuIOIR9jZfcmNDLXkD1xQpq
+	 /thfZFWbIp3XzV+SqAcFdz5vlg7GyOoQfhH84/eSL1HjlDKyc2/QuY3SbuFa7Zhj0pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796780750;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780910;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9oNTgvN+608Ft5y4Ik3KT3629sr6uoJKS5sJoYVK2GE=;
-	b=GvJbsknLz94VnFCwXZPrRBs6czP1G11og7+OTcx1lK2oeEBTZ4Xng11OwTmll80lQv+F
-	 b6vfV1Ie6PHNkZa1PaUdL6gHYBNmYPuARbwLt5Pi4+9XKdBWdOJXqKhy4noAywjGfP8fB
-	 8e9pahVyZQNFXmrItDZbkBhm827CZbkpZA9bLXSB9LT/32QxUu0cP9tMNjxtPrJJMfzuj
-	 X2xT5pejgXGdxvrDdFJwHx1S8YJUe+wp84vP1U4Hz7ICcRGlavPdOKqNs9e01bO+85wJC
-	 XiMLR3N/7gzjblu21b6hLbj/qZDdCW4duAehjDqVL6e2Pa7IMA7aDtFy3MbGDxnnSxg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BKCpmkZcnhDtO+BlP4mQhHhhE2m0nmNun6MqF5e1gPc=;
+	b=e71YfTSFlemKf+eaaP5R470oEFo5nD1tNOyB09Xeqznr7A5M1Pt9AzPSXQ8e9AJEjG3c
+	 yXQjGVm90xIWk/UZk1KGflN90psmJDcB/zyQuq9XW5LhlEZQmayDxrhjLin0hF3OmhUuJ
+	 2xR5gsIGrR4lLBUuE/ANHBRsQaugAVj3xW2AnsPZPFGprcxG8a8AdozZbCBccyrVAlYKK
+	 TTvpNMr66qIZo8dTgpRpIB21EmVepxFR27YeYf6aGNFpx8Ec7Wd/PgnrS1OCZm1DnYT/D
+	 PGdDw1IoO9Wi9sxqp4qK0mZEiIzL5H91aaSot0qIfZeOLiAuDuvZKk5m/KBKDkpPolw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjkzVGn6;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDKsrg7U;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F997606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 01:45:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F997606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28FF606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 01:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28FF606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jjkzVGn6
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ffcf1681so191720c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 17:45:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oDKsrg7U
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389b4de3b08so145877eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 17:48:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796780749; x=1797385549; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9oNTgvN+608Ft5y4Ik3KT3629sr6uoJKS5sJoYVK2GE=;
-        b=jjkzVGn6mX96KfW0qjot7lcLKkQuqi439RN1zsR06oOVklUTc491TqP+GHn2UJb4uY
-         yq9ItiVXjqin7bQJjvz7qwmnnHh7BBgMvgo4DCN4FT4VhLmuZMTjAzYr7/yhmKk43fmn
-         0/HB91WTHlR3fFY27FpUOD0XgpdLSP1JzPT4RkbnUhcnF0kgmCYCcm7Fpk45tQB2addY
-         Rfo049djBEcQWiPqkgeaW04jXNk4Gll7Y55HWry3PI7IfuxfttKOTez1ukGIqUn2nExV
-         Jbnv7fyQ2M/SthbuPkn3zicu7GRseCFkj4RqbURLf3YpQllvIJqo7KBparZXziF9IHok
-         xL0Q==
+        d=gmail.com; s=20260707; t=1796780909; x=1797385709; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BKCpmkZcnhDtO+BlP4mQhHhhE2m0nmNun6MqF5e1gPc=;
+        b=oDKsrg7UuA6YiOw0XenSA+nNFiNiBlGVSMHgOsWN7iD+zVDaExcL1/yIFuarcY5ANt
+         4qG4KI6Qo1/uF2dE6GZ9Ky9UK0G/71dkfLiSXK8z3Iyl+/o2X3v70VZUkzDnCinLjZ4m
+         0vjlfEPZMfZ3nKIQjTLOSwttz39TKpYaMdI+ERn0udzJ6Z05t5nLkc45HufcKFu3/gSY
+         WKHImBOOKeK28QgNbpTBg168fqIOeKKizGptqZeMDFQO23Ufi6b6exjn6eJl2DwKQ4Qb
+         Tau2xgL66mrgCGjRT7qLNEBUmBB1LymXMXhiT5oS7yGGaM0yOcOnzVBFhKxkc3c8Ol0K
+         Ia/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796780749; x=1797385549;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9oNTgvN+608Ft5y4Ik3KT3629sr6uoJKS5sJoYVK2GE=;
-        b=k5ea6sNFyNYHecqEbVeAvN/XwsKfk0lSgUZx8rCBPfVzDx7Mi59oQqBTZbSjQAs62F
-         q9F0+jPPxhHz/nRYSQFHoEEVJSVzBgkshAmlmr+YrnqmOK6T72qTw7cqvI6cvef3S/mY
-         yaA9lGu97EHEN7Shpakfshmwrl1nfRteB6W0rrLPrQ4sg/r/Ua/3cAiXv0J/fDyHdzOx
-         4xHztBaPlNDUqnXlnzaDBlEY04LW0Wt/VxtPhLnKJXPyHhXObWRtx73ea4scHrYvZo4Z
-         zS89uCp52x77m6Y2l7vE4d+AVWhsCFJ5+dhInOs1lU7t7C5ypEhRy2kYVAYz2uiE3b9v
-         nYng==
-X-Forwarded-Encrypted: i=1; AL+hErEBhUuaBG4YpAUtNjIXTSPyfvukSnmf05NytEIjMNM8g23WeKVhSM0s4S++Urewd2x9eQMIKxkaMJH3HtQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LikksUt2jqNlnIPFiQ3T5yvAgKE2m7+/qWdbgPUNh5Hqf/rlL
-	TEHQ49ZAx6NkQO6xnGTVQeQQk/cmsYsr4EflgOuyTT/SkR9NatSEMeZF
-X-Gm-Gg: AZFdTZfuOEx3d96YV0kTuFaH3sC0HtZ9aX4JgcRrE+oXR/nSUuzoGaT0dGgNJnjcZuv
-	UqEvIDnJN2g47fEdjtDPpXZNebjRKGrHnr00iViv2uhsX65fEamAB4wh4yXFaZjbe9LdVgd9jHv
-	qoY/axRUkPKAyPSOGb0F9EsFYmaxLngCkEOsWOiBRawLYESgE0r82QYMy0560B3Lk6160HYLTqJ
-	0xOcBFzmVOPJthGrt19uA4W/FFXesV1pmbt+IcNu6nNGFBkyGppN/HtqfzCuT9Ht/K+5AkmgDtL
-	bgGRynTRp47znOmH65S9miq8ywvK2ua6pO7l8uqolPqo97is1BFNz4IplQvPqcf7eG2pmGzCQbN
-	2HpYghodb4ZPLoQkzHaU1trPJAWa7GjzVwDic0YTeEiUUIvOO4nxhElAMV1l/qvvnrMfNPOwXlW
-	ULOh6KeiJAMjPczFwByJPn7gNDNCJZHZMwR66d09FPFZ7NjbLhB29XA6pLDCk/AUvjci2ygebT0
-	TV8amxRFl0c/+as8mn1weYi2MqS6t42YER1DgO7ElhhzryA/scHk0bdjh/AoVrzoVIwJb1OShCq
-	tYOBPu5Lmiz6sMT2sMgLngc=
-X-Received: by 2002:a05:701b:4516:20b0:1b2:4c54:d976 with SMTP id a92af1059eb24-1b5fe8791bdmr826431c88.31.1796780749265;
-        Tue, 08 Dec 2026 17:45:49 -0800 (PST)
-Received: from unix.. ([181.229.23.179])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe689c7esm3338429c88.10.2026.12.08.17.45.47
+        d=1e100.net; s=20260707; t=1796780909; x=1797385709;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BKCpmkZcnhDtO+BlP4mQhHhhE2m0nmNun6MqF5e1gPc=;
+        b=gDRQBkLkn8EwR1ssU1Pd2RWbJ/IRmYX3Hsgtsb026kCNzp3K+OEVhDZE0ZMZ3gkAEQ
+         +3LVdlYpZsGp/RNMFugln/XL9A1AYWyG39Yd5KQn4PVkDktvlOYevAtfMxtG26JNVl4G
+         /9Mihl8Da82daW7t1KhZnSzotQMmOjao570ZEqiPMv337ADYQotoMV9Pjb9X1jd5cj1k
+         29evqDbMJ+m6rhavJh3G67V/SWV+F80yUCsYnosomeMk795f2En7UKIJDGLugzEJSH5w
+         q/Gy/zMq87UPvhqhPb+8GGh1h5U/KkNF+SZjL4ejmsEsyF/cqQLQCeoFLRcFzGNtx4pr
+         aVdg==
+X-Forwarded-Encrypted: i=1; AL+hErFi+0qn3Gt7RRuAdqWn8wqBqIN7u2pc+Rqfldrrm0MI+NhXhBkEv+VmbA4PM9mm2wt+zo5IdXxGpZh9C3o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZMVTBjQOHBUbDf7j3k3G/ZXTZ61+QBKFaLJ7uca+Km8iOUB8M
+	Das817y5NBS0C2WyLVWhqvLJqFitnQF8laZ6hJem+XRZAvEmGNryVyiY
+X-Gm-Gg: AZFdTZfmqdCnneaPC3V0Q4/rt2aCpgoPPc1h8PAnaYjB7FXTzgKdip5Jww4wYFiwjoZ
+	nI8Rv29kFRJcqxn1DH3Dtt8UsHqZkoGxq6UHeobyQIi469hSy2hOwEpjtBUa65xPLRAyrfqi+t1
+	oDt6O4tFjb3/7CRn8yX+/rWb+0bcqMXK1oDYfWU9N4B1fHGsHqExurhYgn913F5Grn5aakbqS8N
+	Q5Xgd6kMPi7+iCO5QJE5frjDFd/pHjS+cVNjeZocYzrLIpBiJScs3XOVTKTvGg+3vcQj+O0Qg11
+	iToJxDqG4ZyC7Ydu2zRFNX5/KPU2dqRZ8yKy1zzhZDK92uikSp8cqnxCF9Gm7Q4wWtdCShnBXjb
+	FCBDYyGyWU5TZKieqIjzzzTXgRN1P9YMvOGisjSr7/DE6UCuGUziLaOxK/LqP6goWQAce+/ftoV
+	DRDksE5OeYv4iVYE6emzbp2ORAmEAP8I8DBE1grFbEH5gEIURkRSTiWTjtN7ipT6BWTYgcoS2bF
+	fFZngzCwE4N+X6B0nTbIcMH7mUxbVqRi3/hz6lO/TZgZhzQLOxWagpFSuuUOZ28LnoXS7ZNkFVa
+	MJd91bAP2cJkKvlInP+JrbwX3FFA2p9A1lbeA+t7hpzYoXRLU1hRv2Caf0Bc9x+gcnwtFifO5Ey
+	W3iTtm2wSKXyY
+X-Received: by 2002:a05:693c:23ca:b0:385:5b47:8aad with SMTP id 5a478bee46e88-389bc5d3195mr1078625eec.19.1796780908822;
+        Tue, 08 Dec 2026 17:48:28 -0800 (PST)
+Received: from Stonking ([2401:4900:ca93:75cb:d7fa:f02a:4c73:f9b])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befbcd8esm2236702eec.21.2026.12.08.17.48.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:45:48 -0800 (PST)
-From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Huang Wei <huangwei@kylinos.cn>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 1/1] usb: typec: ucsi: acpi: fix use-after-free on remove
-Date: Tue,  8 Dec 2026 22:45:42 -0300
-Message-ID: <20261209014542.1358377-2-ivanrwcm25@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209014542.1358377-1-ivanrwcm25@gmail.com>
-References: <20261209014542.1358377-1-ivanrwcm25@gmail.com>
+        Tue, 08 Dec 2026 17:48:28 -0800 (PST)
+From: Rohinthan P <rokinthanp03@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] media: dvb-ttusb-budget: fix reversed memcpy direction in ttusb_cmd()
+Date: Wed,  9 Dec 2026 07:18:19 +0530
+Message-ID: <20261209014820.14048-1-rokinthanp03@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,115 +95,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ucsi_acpi_remove() frees the UCSI instance before the ACPI notify
-handler is gone, so a late notify uses freed memory. Removing the
-handler first does not work: ucsi_unregister() waits for command
-completions that only the handler signals.
+Commit allocating DMA-safe buffers on struct ttusb switched ttusb_cmd()
+to copy commands through ttusb->send_buf and replies through
+ttusb->last_result, but both memcpy() calls had reversed or wrong
+destination pointers:
 
-ucsi->ntfy cannot gate that. ucsi_unregister() waits for ucsi_init()
-via cancel_delayed_work_sync(), and ucsi_init() assigns ucsi->ntfy
-before the wait returns, so a cleared connector-change bit comes
-back. quiescing is private to this driver. init does not write it.
+  - memcpy(data, ttusb->send_buf, len) before usb_bulk_msg() sends
+    stale contents of ttusb->send_buf and overwrites the caller's
+    command buffer.
+  - memcpy(ttusb->send_buf, ttusb->last_result, len_result) copies the
+    device reply into ttusb->send_buf instead of the caller's data
+    buffer.
 
-remove() sets the flag under notify_lock and drops the lock before
-ucsi_unregister(). The handler stays up: completions still run, and
-the connector number is masked off so ucsi_connector_change() is not
-reached. The handler is removed next, which flushes kacpi_notify_wq,
-and only then is the instance destroyed.
+Fix both memcpy() directions, validate len and len_result against
+MAX_SEND and MAX_RCV before accessing the DMA buffers, and clamp the
+debug-print reply length to MAX_RCV.
 
-notify_lock publishes the flag to a handler already running. Holding
-it across ucsi_unregister() deadlocks: that wait is completed by the
-handler.
-
-Fixes: f56de278e8ec ("usb: typec: ucsi: acpi: Move to the new API")
-Cc: stable@vger.kernel.org
-Reported-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://lore.kernel.org/all/20260718021142.3146566-1-fanwu01@zju.edu.cn/
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+Signed-off-by: Rohinthan P <rokinthanp03@gmail.com>
 ---
-Changes in v4:
-  - Gate on quiescing. ucsi_init() restores ucsi->ntfy (v3).
-  - Do not write ucsi->ntfy from the ACPI driver.
+ drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-v3: https://lore.kernel.org/linux-usb/20261208233109.1134380-1-ivanrwcm25@gmail.com/
-v2: https://lore.kernel.org/linux-usb/20260903232121.271776-1-ivanrwcm25@gmail.com/
-
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index 9c14f93a9340..9529613d1389 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -10,6 +10,7 @@
- #include <linux/module.h>
- #include <linux/acpi.h>
- #include <linux/dmi.h>
-+#include <linux/mutex.h>
+diff --git a/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c b/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c
+index 7a4d28c..07910ed 100644
+--- a/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c
++++ b/drivers/media/usb/ttusb-budget/dvb-ttusb-budget.c
+@@ -146,10 +146,15 @@ static int ttusb_cmd(struct ttusb *ttusb, u8 *data, int len, int len_result)
+ 	if (mutex_lock_interruptible(&ttusb->semusb) < 0)
+ 		return -EAGAIN;
  
- #include "ucsi.h"
- 
-@@ -24,6 +25,14 @@ struct ucsi_acpi {
- 	bool check_bogus_event;
- 	guid_t guid;
- 	u64 cmd;
-+	/*
-+	 * notify_lock publishes @quiescing to a handler already in progress.
-+	 * Do not hold it across ucsi_unregister(): that waits for completions
-+	 * this handler signals. @quiescing itself has to stay set afterwards:
-+	 * ucsi_init() assigns ucsi->ntfy while that wait runs.
-+	 */
-+	struct mutex notify_lock;
-+	bool quiescing;
- };
- 
- static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
-@@ -289,10 +298,20 @@ static void ucsi_acpi_notify(acpi_handle handle, u32 event, void *data)
- 	u32 cci;
- 	int ret;
- 
-+	guard(mutex)(&ua->notify_lock);
++	if (len < 0 || len > MAX_SEND || len_result < 0 || len_result > MAX_RCV) {
++		err = -EINVAL;
++		goto err;
++	}
 +
- 	ret = ua->ucsi->ops->read_cci(ua->ucsi, &cci);
- 	if (ret)
- 		return;
+ 	if (debug >= 3)
+ 		dprintk("> %*ph\n", len, data);
  
-+	/*
-+	 * Keep command completions. Drop the connector number so
-+	 * ucsi_connector_change() is not reached.
-+	 */
-+	if (ua->quiescing)
-+		cci &= UCSI_CCI_BUSY | UCSI_CCI_ACK_COMPLETE |
-+		       UCSI_CCI_COMMAND_COMPLETE;
-+
- 	ucsi_notify_common(ua->ucsi, cci);
- }
+-	memcpy(data, ttusb->send_buf, len);
++	memcpy(ttusb->send_buf, data, len);
  
-@@ -328,6 +347,7 @@ static int ucsi_acpi_probe(struct platform_device *pdev)
- 		return ret;
+ 	err = usb_bulk_msg(ttusb->dev, ttusb->bulk_out_pipe,
+ 			   ttusb->send_buf, len, &actual_len, 1000);
+@@ -173,12 +178,12 @@ static int ttusb_cmd(struct ttusb *ttusb, u8 *data, int len, int len_result)
+ 	}
  
- 	ua->dev = &pdev->dev;
-+	mutex_init(&ua->notify_lock);
+ 	if (debug >= 3) {
+-		actual_len = ttusb->last_result[3] + 4;
++		actual_len = min_t(int, ttusb->last_result[3] + 4, MAX_RCV);
+ 		dprintk("< %*ph\n", actual_len, ttusb->last_result);
+ 	}
  
- 	id = dmi_first_match(ucsi_acpi_quirks);
- 	if (id)
-@@ -366,11 +386,14 @@ static void ucsi_acpi_remove(struct platform_device *pdev)
- {
- 	struct ucsi_acpi *ua = platform_get_drvdata(pdev);
+ 	if (len_result)
+-		memcpy(ttusb->send_buf, ttusb->last_result, len_result);
++		memcpy(data, ttusb->last_result, len_result);
  
--	ucsi_unregister(ua->ucsi);
--	ucsi_destroy(ua->ucsi);
-+	/* Leave the handler installed: unregister waits for its completions. */
-+	scoped_guard(mutex, &ua->notify_lock)
-+		ua->quiescing = true;
- 
-+	ucsi_unregister(ua->ucsi);
- 	acpi_remove_notify_handler(ACPI_HANDLE(&pdev->dev), ACPI_DEVICE_NOTIFY,
- 				   ucsi_acpi_notify);
-+	ucsi_destroy(ua->ucsi);
- }
- 
- static int ucsi_acpi_suspend(struct device *dev)
-
+ err:
+ 	mutex_unlock(&ttusb->semusb);
 -- 
-2.43.0
+2.55.0
+
