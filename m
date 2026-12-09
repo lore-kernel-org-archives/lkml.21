@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837542;
-	b=L4V3Hj673qlwwFo9sDcX8HBCCm56fbuZ3I+qx9DRcjAZn6KMki+LXF2q8JMOv4iHaVru
-	 QKKQ5cVbyF/uuTPjZ6rtHpSORyTgc9QnpJG4Gsu/QZnnzdZwfDHFe+MvhuaiUXIfqGsFh
-	 k7MjKQHdlFvKzcJudSAxXnEbbour70XaZOe29lOn7132hInAQVl0N2jeAvVc5OG99u/uV
-	 9nQ5urNcFRI4yKeMV/kz7Rc9DosixR2W4cxsFL4Bs0BLKry6q1RogIitsgFRqlq/zaADK
-	 xH0BIl8MOgfOIhCgetgK+A6GeKtS0ex7s5KVNPxjbbhmCe/SVoiU00JojpBK5gamzhw==
+	t=1796837559;
+	b=bYoCS4Bwn0p3svqoL/tzniAFy22gaFXfip7ntF0V3X+KmHvqP6L6/EFsyCOj2c0af4cz
+	 VF5/GRZW5nHv7wl70EkvLrSXWg60z1s1S/f8FJdI0UjB+esvodKEgzLs/wiNxAMv8SJNO
+	 QJY2Q4K0LUjox4I5ZupKJDmrty1HICBi8zs1vdKl+mzyCdaxIrTPeK61WejBDSP8r2AQn
+	 +U/2fyd/GeZ5y74QD7X/SCbW6fxKi7CQsepgeBrVihxAIFFCE7+Ut+eQLCRflImwps8Co
+	 yKRDzCuo8mq6cs2qf+FvnWlpOhATXvQ0zIQwZtv7LA/ec/lsjU/wQsBXqQ+S0qfCTgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837542;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ANnEbKy5ExRLYbji4AEQ/CWKfNU15i/wteinlTApV+Y=;
-	b=a++fI6+XG7qNLvIPifHXa1pvOldd8ehOp3Wzrvv1y//YVTHUvxOv/VviGyMS/cr3oxtm
-	 GknYcthKzaXZIqXURiohxguQE7ZMdrPxjMdQ4Bv1o/d4Lb7Rm5fC2YEUXVOs2Qj2Ex8db
-	 Og5YQfGCbUZuCO4pAHi+U8d8Rwl1kSieWHc51VwdjbFYz2UaZuZZUN+he4HqjDBcsH1n7
-	 ZQR5j3oKzCJQYD2jIG8Ib0daC8vtESGzdjRsK56Dp/3ci9udtq1C5qhcBVz8A9lOpFVgV
-	 NSYOzSQsH/3277a8TOGXXc+tRcMk+N06prEWcqTFDOaD6plGhgplONexHHgNwI15Uog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837559;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=u77XbIiUQjyyNtEhTINnOcoB+N2AxbUHEnFCtnbEF7o=;
+	b=KvBuCzJCz9K1v23AtlTYk75QvPSNJtU7kyk0zWVVzFMkufi/aKAqGK132GECUck+RGS+
+	 R7fg/PqzMIUidPwfTtv3MMgeuYKRSiGk8mMdkY0f041Q+jCBP64QEQv4vwsdymXJ9gO9u
+	 U1RLNKqSI8NUrO3c1W8KMpu6sGYR+jslCCQgCujW9CN1fNKYkcyqCLzyfd75KA7zjTzGv
+	 Qow2f9sk/CNhwoCh/zWUUn98K0FbAsm46FrWDDbCZ1J2X9SlPxHG59ocPaRt1TadTfpXk
+	 AnCvMeYeKy3koq87n8959rKgjoXCTQ11hTR1YGtDG8IqCAWW4HargiHAa7MxlbbqfGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fejIX0RI;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpYFDQsP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A2D606A687;
-	Wed,  9 Dec 2026 17:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A2D606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EA9606A685;
+	Wed,  9 Dec 2026 17:32:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=fejIX0RI
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2DF5A40E0244;
-	Wed,  9 Dec 2026 17:32:19 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id HlBIjnDcuYwC; Wed,  9 Dec 2026 17:32:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796837535; bh=ANnEbKy5ExRLYbji4AEQ/CWKfNU15i/wteinlTApV+Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fejIX0RI/JEr2gp2YQNyfbo/0VEO0/a0QqOBWa9fL798nMD7mr6qKHhpl8EGafvLp
-	 9vr92P88qaQMGvZuhfE5algEde1xCZ1HMNASOCbwro2VnLKgTvUoetJzTjF4WEBz2e
-	 ExIuaEJV7n8AO6XtMAtGLRPj7PtAoEm14XtC0cIOltU4gvx3z+pO+38cOL7HVgvid4
-	 e1wTCR+oBU6YkyXJ4bTPNmlRmwLcN2czp5bLadWLH9af1eoTfIbvjh5wc0nYWLDr8j
-	 kJ31RUSdzly4jfkLk74UuCov629tybLDck+VJTpiEv3V8cwVxlgPLtDoooHMg96kP7
-	 g+2uwyhv+a03TJml4FvMapGegQ7r3aVI0qvMB5P/4i7Qql3qUgPYf5Ylkve7ksdKRf
-	 tlwldy+xePVw7iBgZia2MlN+6YG3JiBTCTiKkJpT9u1zlY/oxSrhXMa3sh5k1P/OgR
-	 HncrS3x/nzInKJVkncYvF7ECZ/4Ta7nM61PXTcaT81LtKrTgJAmVfxp6AGI+HJdi8E
-	 878zWWzMfkwvtjpnn5nDtIuaEBoiLZdIo29kCkgRxSjQhbmDovNyeCCRq2hOVr5QLm
-	 f/Mefpuu106YHOvLW6zBSJey86JJtH1pRsxRVGn0NP6UWms1rtIjLa8Rx4v2scZG8N
-	 022cYqSxUjnVfd/jVCkfxU/g=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 8914140E0268;
-	Wed,  9 Dec 2026 17:32:03 +0000 (UTC)
-Date: Wed, 9 Dec 2026 09:32:00 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Tony Luck <tony.luck@intel.com>, linux-edac@vger.kernel.org,
-	Sherry Sun <sherry.sun@nxp.com>, Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>, Ye Li <ye.li@nxp.com>,
-	LnxRevLi@nxp.com, imx@lists.linux.dev, stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] EDAC/layerscape: Allow building the driver for i.MX9
-Message-ID: <20261209173200.GBaxmQkPcqTr6djac5@fat_crate.local>
-References: <20261209150235.325472-1-stefan.ghetu@nxp.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpYFDQsP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD551F00936;
+	Wed,  9 Dec 2026 17:32:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796837558;
+	bh=u77XbIiUQjyyNtEhTINnOcoB+N2AxbUHEnFCtnbEF7o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DpYFDQsPe+aFtTljBfIjcFxHAGfzgO+7hjCzW45rxaoFkVwniYbLeEsBVyVbGqXOM
+	 ZGS6whtp9z4/uVufmOP139H32CCvkERnyfHOyMA3cY+DWtx4b4HePG7eyY4sKrZZBv
+	 +o/Rv2l3cRO/EAWVJbcbfVo7ylEo9OhhU7zAIw+eNb0umyMTqOTJNA7GZxUn+elrOn
+	 9anHVaXx1lQpeiAvEtC+O5a+MzOfH0GlnAdGQPZs/GYNSfbKIAFjZ8pm7BHcTAHa8P
+	 5WwgDAxiNYZkUknaH/0eIfhX+xbdIzdgs6gx+ho5llaaobqEgUalEvHETMJ3F1XehS
+	 OF1dSu8YvaOSQ==
+Date: Wed, 9 Dec 2026 17:32:33 +0000
+From: Lee Jones <lee@kernel.org>
+To: aiyengar1990@gmail.com
+Cc: Mark Brown <broonie@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	driver-core@lists.linux.dev, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3 2/2] mfd: syscon: Give each syscon its own lockdep
+ class
+Message-ID: <20261209173233.GW12361@kernel.org>
+References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
+ <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,55 +64,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209150235.325472-1-stefan.ghetu@nxp.com>
+In-Reply-To: <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
 
-On Wed, Dec 09, 2026 at 05:02:35PM +0200, Stefan Ghetu wrote:
-> From: Sherry Sun <sherry.sun@nxp.com>
+Arnd,
+
+Any thoughts?
+
+> From: Arun Iyengar <aiyengar1990@gmail.com>
 > 
-> Commit ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR
-> controller") added the "nxp,imx9-memory-controller" compatible to the
-> layerscape EDAC driver, but EDAC_LAYERSCAPE still depends only on
-> ARCH_LAYERSCAPE || SOC_LS1021A. A kernel configured for i.MX platforms
-> only (ARCH_MXC without ARCH_LAYERSCAPE) therefore cannot enable the
-> driver, even though it supports the i.MX9 DDR controller.
+> All syscon regmaps share the lockdep class of the regmap_init_mmio() call
+> site. On RK3588 the VO1 GRF calls clk_enable() under its regmap lock, while
+> the CRU's GRF gates take the SYS GRF regmap lock under enable_lock. Lockdep
+> reports a circular dependency and turns itself off.
 > 
-> Add ARCH_MXC to the dependency list, as done for EDAC_SYNOPSYS and
-> FSL_IMX9_DDR_PMU.
+> Give each syscon its own class.
 > 
-> Fixes: ddb8a8a022b9 ("EDAC/fsl_ddr: Add support for i.MX9 DDR controller")
-> Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 > ---
-> Changes in v2:
-> - Depend on ARCH_MXC instead of SOC_IMX9, to avoid COMPILE_TEST
->   enabling EDAC_LAYERSCAPE alongside EDAC_MPC85XX on PowerPC and to
->   not tie the driver to the tristate SOC_IMX9 option (Sashiko review)
-> - Add Fixes tag (Sashiko review)
+>  drivers/mfd/syscon.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
 > 
->  drivers/edac/Kconfig | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/edac/Kconfig b/drivers/edac/Kconfig
-> index 4c70729..82f90c8 100644
-> --- a/drivers/edac/Kconfig
-> +++ b/drivers/edac/Kconfig
-> @@ -322,7 +322,7 @@ config EDAC_MPC85XX
+> diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
+> index 21a7fcdd2737..e0d5558b3382 100644
+> --- a/drivers/mfd/syscon.c
+> +++ b/drivers/mfd/syscon.c
+> @@ -13,6 +13,7 @@
+>  #include <linux/err.h>
+>  #include <linux/hwspinlock.h>
+>  #include <linux/list.h>
+> +#include <linux/lockdep.h>
+>  #include <linux/mutex.h>
+>  #include <linux/of.h>
+>  #include <linux/of_address.h>
+> @@ -29,6 +30,7 @@ struct syscon {
+>  	struct regmap *regmap;
+>  	struct reset_control *reset;
+>  	struct list_head list;
+> +	struct lock_class_key lock_key;
+>  };
 >  
->  config EDAC_LAYERSCAPE
->  	tristate "Freescale Layerscape DDR"
-> -	depends on ARCH_LAYERSCAPE || SOC_LS1021A
-> +	depends on ARCH_LAYERSCAPE || SOC_LS1021A || ARCH_MXC
->  	help
->  	  Support for error detection and correction on Freescale memory
->  	  controllers on Layerscape SoCs.
+>  static const struct regmap_config syscon_regmap_config = {
+> @@ -62,6 +64,9 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+>  	if (!base)
+>  		return ERR_PTR(-ENOMEM);
+>  
+> +	lockdep_register_key(&syscon->lock_key);
+> +	syscon_config.lock_key = &syscon->lock_key;
+> +
+>  	/* Parse the device's DT node for an endianness specification */
+>  	if (of_property_read_bool(np, "big-endian"))
+>  		syscon_config.val_format_endian = REGMAP_ENDIAN_BIG;
+> @@ -162,6 +167,7 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
+>  	regmap_exit(regmap);
+>  err_regmap:
+>  	iounmap(base);
+> +	lockdep_unregister_key(&syscon->lock_key);
+>  	return ERR_PTR(ret);
+>  }
+>  
+> 
 > -- 
-
-Applied, thanks.
+> 2.55.0
+> 
+> 
 
 -- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Lee Jones
