@@ -1,60 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843609;
-	b=jD3XoKqBnRVY/EiUNDWKm8HIpj4l/AYJteZy/rTyXLbiVYuQ/E62VeIeEMFCJFLWDhFP
-	 9YNAhFRJFo4xKAi2QKEoG8dituKV70jEhmcFpYA6rHkoJ4flSCk2weDmt9mYu4f06rI5z
-	 x3Z+9KXj9NOMFrt0itrcbizKEpD1MeS5WOMOhLmHFFwAzC9gBxpNx0QqrojMTGgNt3dJM
-	 Ibel7AZ2v4k/1XMNY7RYFNy+LQD7QNffVbC6SwA5m7JmE5TMnqs8viMQa/uanwB7Lk4In
-	 nUi/B7OIHXqummSWR6Xzo9M2mMbqHhpJ8exJGz91n4d03y8bv9OejduEF/+v/AWT4yw==
+	t=1796843611;
+	b=VQsJ9VPstiAV8/Nl55WjRQk5aR7XhL4vcaNdj/f81Pwov1moE7SCwxx9E81l8dsc4+zQ
+	 I2/EvCzsxww6KvWdz4RQ32NMB0YSon03KMmxkW2J+uAJieZEMeDUBMh5LwY8/ZqEZyyks
+	 6BG0N9QXOIZ8ZowRccdGeOQ/yPj0WwwgwJDHU8KqtWaw3lPFTZcJxmEUCgj6rt/+MMZqs
+	 9EQd1Dq6ogqUCu7RA1CEHHyUn4j+Hnv2eCyQ/rJ2YQ6mVQV1X3FBJVk6uEuFwP4GePcsg
+	 fuRwQxkKxSuCfEHQKFk2CCOA3b3C+Sox3ER1vaZrbPnUtykLJ2PdmtojRTATC3qiJRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843611;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=KWg/UUHMdzwDOg7zt4vWk4zEPl6SpsYStmD0cREg/oI=;
-	b=OH32uJy7Qk/7qba2Ti1EzraSBsF6cxPrC//9PwQPtwWyErZgZSGOKeAE9YQQdainLypc
-	 lSp5yyybQLONZp9JffsdI1heLLaXgzH+dfdS7bEEeUBPDqh4qaZnxEGj63iGk8PGS76JM
-	 575iy+s3XTjQ20ANLxIr6oXin9LU3iHnJAk83D12pErMwncRxLzUgfl5biTvZrxhCVlL9
-	 /i5S1YMnItvgDQlx7LdRti3TH4MTWuSO3BwT4150fu7tduIYlF5esWA4x3nJ2iYlbhk2u
-	 jl4IRgT1V8vTIGP2RpyA1eQaXcpZWP+xqNYeve4qz5GZ+WTNBfZZ7TfVeQ5iuvn7D6g==
+	bh=D58vBt86uqdOl/KVqMNOg9YsmBB/fut7uI5vCN2xlnY=;
+	b=PmVt61lUBg5djv/MDR6t9RFHdw6yvuZkYYiGGrqVbTbLVuPAisvm4dUb1f10XnBAKRrC
+	 t32MshQrL9tAMkPaaR4qav1S48UfBFcg0ND15N2WNERIqheFzEraNobJQDHaulzxXmlv2
+	 jY7G8KXsvibPedpJ4p9WK3N33hGydK+1Pxi6mTlpUFydz6/Emo2YQ4iN45EtRzbptsYpl
+	 QenYNwEiUhZg+HP4UITTjOIRRR/hd9YPYMBl/MSX6ltv1AYubFu13DW0K1NzxWfZHXHq5
+	 iJAKa0qbv2FMGExx7o2H11h5BmsKCOnxYYmJdZZqetd+kPhYwsZbPMfmrzVB+YfBWzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhWx4KCq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANh9rN5I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AAA606A31A;
-	Wed,  9 Dec 2026 19:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD95606A33B;
+	Wed,  9 Dec 2026 19:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhWx4KCq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A644C1F00A06;
-	Wed,  9 Dec 2026 19:13:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANh9rN5I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5491F00A11;
+	Wed,  9 Dec 2026 19:13:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843609;
-	bh=KWg/UUHMdzwDOg7zt4vWk4zEPl6SpsYStmD0cREg/oI=;
+	s=k20260515; t=1796843611;
+	bh=D58vBt86uqdOl/KVqMNOg9YsmBB/fut7uI5vCN2xlnY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IhWx4KCqTpC9tAgIt1NfXdwlsGTXOQlJhgzLW7tSrx1FoC/x+a+UoYGbIFpSYBq0S
-	 R9xha2D056Siylh2s8sBjosOrFThdYdqp2WiriJS1YRGgVJjp0s0ufmmANLCpkqxvv
-	 pVND6LyLBcDv9S2xB4WfpCTINPWbdz35MXgPeamIK0cyIstYYP+4D2c9Yo8n3+mm00
-	 uJrlRtzswPNbCMkcVgz90PydldbM4Q+ZdOUBcchnvGhEXn0jF3nTDB3dJGx3P/HHvn
-	 tJAla3NPFzRgNIb7b/WugKcc/oveUhzRQz8aNmQWcHoGRadti/Ir795MFTUHc1rUt8
-	 8Gx8r5GDK2+nw==
+	b=ANh9rN5I15BlDe/Sj1cJKKtYoyjilURMKJvy9OlSnrIMyL4XyspHZFMnVQlEYpewJ
+	 qMNVcSZFxpztFex18fGTbp4ZvhyHHJdlpVCGBy578k+xbnKAkWyQ/LdgtrghEe2Nik
+	 TwgGuPRBxOXZczdGeVg6sdakwdeBNTvpI+2/5LB80Mbb3hrK621t/YE9N8a/YJ/Joi
+	 TqSiKFt9ogFqYdeDcWpxixH+DgBgaSvnsm8Fm43E2ZPkUYTIprvgnKILMYEDyIZMPo
+	 sH31p8tIMXhLosl8SLTV4bVCUluP4h0LpvvEVYAf6eDhe4/HRhFwkATe/wDb7IBgbP
+	 zFNM8Fq0gIiWA==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Elkin Cruz <elkin@google.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	llvm@lists.linux.dev,
-	irogers@google.com,
+To: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Varadarajan Narayanan <quic_varada@quicinc.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Gokul Sriram Palanisamy <quic_gokulsri@quicinc.com>,
+	Sricharan Ramabadhran <quic_srichara@quicinc.com>,
+	Kathiravan T <quic_kathirav@quicinc.com>,
+	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
-Date: Wed,  9 Dec 2026 13:13:15 -0600
-Message-ID: <179684360148.665079.18213249214194611093.b4-ty@b4>
+	devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/2] Add a few minor enhancements to the Qualcomm IPQ GCC drivers.
+Date: Wed,  9 Dec 2026 13:13:16 -0600
+Message-ID: <179684360162.665079.8444773155813375094.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208234604.1914264-1-elkin@google.com>
-References: <20261208234604.1914264-1-elkin@google.com>
+In-Reply-To: <20261208-ipq_clk_changes-v2-0-0af7caf96086@oss.qualcomm.com>
+References: <20261208-ipq_clk_changes-v2-0-0af7caf96086@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,21 +82,29 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 08 Dec 2026 23:46:04 +0000, Elkin Cruz wrote:
-> In qcom_llcc_probe(), if platform_get_irq_optional() fails with an error
-> other than -ENXIO (for example -EPROBE_DEFER), probe returns directly
-> instead of jumping to the err label. Because devres frees the allocated
-> llcc_drv_data on probe failure, the global drv_data pointer is left
-> dangling at freed memory: subsequent llcc_slice_getd() calls hit a
-> use-after-free, and deferred probe retries fail immediately with -EBUSY
-> at the if (!IS_ERR(drv_data)) guard.
+On Tue, 08 Dec 2026 10:18:41 +0530, Kathiravan Thirumoorthy wrote:
+> This series adds USB, NSS, and clock-related updates for several
+> Qualcomm IPQ SoCs, including:
+> 
+>   - Configure the USB UTMI reference clock to 24 MHz on IPQ5018,
+>     IPQ5210, and IPQ5332 to fix USB enumeration issues.
+>   - Wire the USB3 PHY PIPE clocks to GCC on IPQ5424 and IPQ9574.
+>   - Add NSS MEMNOC clocks and corresponding clock and ICC IDs for
+>     IPQ5424.
+>   - Connect the IPQ5424 PPE clock to GCC and document the required
+>     clock input ordering.
+>   - Add UNIPHY XPCS reset definitions required for NSS support on
+>     IPQ5210.
+>   - Fix IPA-related typos in the IPQ5424 APSS clock driver.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
-      commit: cd268117c86b229b7519dda04840a992ca2a122e
+[1/2] clk: qcom: gcc-ipq5210: add UNIPHY XPCS reset entries
+      commit: 06bc56815770de285125beeb3dbb4c1ce1165882
+[2/2] clk: qcom: apss-ipq5424: fix 'ipa' typos
+      commit: 75fb3114613c6f05b3662deccd4b34746b958e67
 
 Best regards,
 -- 
