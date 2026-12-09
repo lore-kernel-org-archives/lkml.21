@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796839883;
-	b=CHZIo6a2VAPLBO3ya5XYqm8KAFbm1qix/+oFZ6y07UqTCVEK52UtOLV8YKMizkMkX4oP
-	 8HmWQnKCd8AUEVcWg5IryEszW4nWZXX5fk3H1Ka/17NZwoKw7qxbeAIIfoAdpRKbFEb+O
-	 p5PmKNRcThiW3k4gMNio+p+Jfawnpyyj/URupjArPeG1c4dGqTkb1zXpPoUPb1ep4VFvI
-	 gAQ+eQnmMY7mrr+0RN3AscRxRrghDaWzJxXTY/6Jmv3pqTV+vVfrPz7MlI/d99EBoG/g5
-	 HUS+/GTSAZKfJSFfY/N/fMQRgjtazbb5ozfZ8s2pm8pX83/wd7UnOz5BQv9POUzLkyg==
+	t=1796839887;
+	b=cSY/EWrcuFvac8HzG7oUU8V8/+mZwQALgFfFMLP0gWqG4qfmK65NhbKuTY3HeiEH/rrm
+	 gnWVjq2WK711jNi1x/ACK3eVC+j46LL3xWEYiW4mB2EDBrAIIoYRwfqep8B1HT5hmsuvI
+	 sNLL2v0PNNflucQv6/M3KBVgu3qelVFW1EoVJ/heOB6BewVSRS0hcUH0Rh/Ir2/7QZrH1
+	 99IybeWrudyOIuMSOncp7muaHr39VucafDIN8LjDGdO7WT7yiemgmgfsx6FbrOD5BbYI5
+	 6pHRFGgsevEr3jZ+x7GyXkvNrsvamggqfCde6FxaVaDdUpErc1iHWsZaTjxQho0iKJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796839883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796839887;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/MTPuVhqpR1mrP0mFl6qD/J/OV5HnNQWtLRvfUMwajY=;
-	b=SxYqwePLQ8WRBbXjGvlYJgnFPmDzSZvBDcEpGGVls54SqhIag51KWkiaC3nu7ZRMqywL
-	 q3VixpNh0Y+/3EVuE+vMumn66T3ixJ3ZgrwKfQMx4lSBSHeelRAlw64GZGTXV4UXfWMyC
-	 /R3i8PHYhPmrr5JbT633Vte3VMbfAvJU7JtL3uCnM81N1rRNnufCke9mxmJK6+ShvVMLK
-	 W4H080fc/bzfKprmQuhzUxADbuhtmy5+bnhxUB7xVAl4Qxj6z0WRx+qzkLNbm4n3bm4s/
-	 Qs0hf5Hb9mvCNiVyReuCg9lUOeFBDMFd/+yqVw6MDFuBFsAI+Oy5c9mCKJpIxHF6fRg==
+	bh=pSsXzwKRf67qr7djpkSK3iXA6DaGERcMIQMPbXSgKkk=;
+	b=Tri3jvjPByIg+fbfrSfXkSNmu4vHCnClY3LMBF2CpQXUBRFnr9hIN7zaISSgLm4wVUw9
+	 0cvVSqbQuzihsGUDVnl67Roc1JSIjVFQoc5QkNrmSoohtcN6Eyr+ehPx3MucOSkzJqymW
+	 6uWIeVAXXcu+7wE6sSIcWKgMBsQVjz0xjK87VgyWRl+u1pciVR1gQk1OfXEOt5CWXZEeT
+	 xveWURWV+o+k/pkZHu9gqON/+V1Kzwa+PgjN1UZ3fNBwU8RHWkcQE6RN2JmwgawvG1OEI
+	 fslZhFQ3R1nBw0BxgJE2/0pF9Lv9suypesw2kQD0zKKbyIA0RYYWMrLgJUK9Dh1MQkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kEQCU2Um;
-	arc=none smtp.remote-ip=91.218.175.131
-Received: from mta0.migadu.com (out-131.mta0.migadu.com [91.218.175.131])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AecvYFCF;
+	arc=none smtp.remote-ip=95.215.58.89
+Received: from mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2F29606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2F29606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A32606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A32606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kEQCU2Um
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AecvYFCF
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vUqiArJanWLgSUR12bKQWUf1/xi1PVmM7SoGgi2hdvI=;
+DKIM-Signature: a=rsa-sha256; bh=hZg/Kr8yWfwHwB6KTgHJlUA8TqYBbm9sJhMq7ymc8tw=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796839879; v=1; x=1797444679;
- b=kEQCU2UmVR551BCGl5MB0fHH5llrEsRmPSGqTyEv6Dwcbt/nz1YjtNWHurKFWRwdsmPOjWKR
- 0WvMctR1Ve4e2Ht7+Hp5Ni4/9xGD8c26o4W9UD/4u9V7cjsGwbP/VFHaf1VCQCDq6GNI3lNw7ci
- MrwrRddOEYEC1GjU0JMWZs68=
+ t=1796839884; v=1; x=1797444684;
+ b=AecvYFCFPp8GC+yj0PjLWLHCdaFtbjgQdW2bwCho2I+I35+/le5gQ3d018I/hohA4/JGH58w
+ cfHt5iBfSUDwdlz7D6IbL57Kunbts1M/YNJ8Henpxg82qXRHeo8SbJz5TRIZrc3Ye1CWdAs+iyz
+ ECE5ueSdwdS8wipFz9hEpEOs=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 2b5b1de3564b1334;
-	Wed, 09 Dec 2026 18:11:19 +0000
-X-Mizu-Trace-ID: 2b5b1de3564b1334
+Received: by mta10.migadu.com with ESMTPS id e3bd7874df864510;
+	Wed, 09 Dec 2026 18:11:24 +0000
+X-Mizu-Trace-ID: e3bd7874df864510
 X-Migadu-Flow: FLOW_OUT
 From: wen.yang@linux.dev
 To: Joel Granados <joel.granados@kernel.org>,
@@ -54,9 +54,9 @@ To: Joel Granados <joel.granados@kernel.org>,
 Cc: Wen Yang <wen.yang@linux.dev>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/6] sysctl: factor out the registration body
-Date: Thu, 10 Dec 2026 02:10:44 +0800
-Message-Id: <5af791fffcd49cc634ff0f718bb1fd3f73d5db48.1796838508.git.wen.yang@linux.dev>
+Subject: [PATCH 2/6] sysctl: move poll state out of struct ctl_table
+Date: Thu, 10 Dec 2026 02:10:45 +0800
+Message-Id: <b41f2c166bab00e9c989a0333bc845695fc4a0c7.1796838508.git.wen.yang@linux.dev>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1796838508.git.wen.yang@linux.dev>
 References: <cover.1796838508.git.wen.yang@linux.dev>
@@ -73,118 +73,399 @@ Content-Transfer-Encoding: 8bit
 
 From: Wen Yang <wen.yang@linux.dev>
 
-The body of __register_sysctl_table() will also be used by the poll
-registration that follows.  Move it into __register_sysctl() and let
-the existing function be a one line wrapper.  No behaviour change.
+Only the utsname hostname and domainname entries use the poll pointer,
+yet every struct ctl_table, including each per netns copy, carries it.
 
+Allocate the poll slots together with the header instead, one per
+entry, for tables registered with the new register_sysctl_poll_sz(),
+and mark such headers with a non-NULL polls pointer. struct ctl_table
+shrinks by one pointer (56 to 48 bytes on 64-bit, 32 to 28 on 32-bit).
+
+This removes DEFINE_CTL_TABLE_POLL(), __CTL_TABLE_POLL_INITIALIZER(),
+proc_sys_poll_event() and the poll pointer from struct ctl_table.
+A table that wants poll() is registered with register_sysctl_poll()
+instead, and its writer calls proc_sys_poll_notify(header, entry) with
+the returned header and an element of its table.
+
+Every entry of a poll table gets a slot, not only the entries that are
+notified; the extra slots are never woken.
+
+Suggested-by: Joel Granados <joel.granados@kernel.org>
 Signed-off-by: Wen Yang <wen.yang@linux.dev>
 ---
- fs/proc/proc_sysctl.c | 85 +++++++++++++++++++++++--------------------
- 1 file changed, 46 insertions(+), 39 deletions(-)
+ fs/proc/proc_sysctl.c   | 110 +++++++++++++++++++++++++++++++++++-----
+ include/linux/sysctl.h  |  41 +++++++--------
+ kernel/utsname_sysctl.c |  15 ++----
+ 3 files changed, 124 insertions(+), 42 deletions(-)
 
 diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
-index eeebf813668e..cffc0ee75923 100644
+index cffc0ee75923..b3f9a50f983d 100644
 --- a/fs/proc/proc_sysctl.c
 +++ b/fs/proc/proc_sysctl.c
-@@ -1326,6 +1326,51 @@ static struct ctl_dir *sysctl_mkdir_p(struct ctl_dir *dir, const char *path)
- 	return dir;
- }
+@@ -59,8 +59,56 @@ EXPORT_SYMBOL(register_sysctl_mount_point);
+ #define sysctl_clear_perm_empty_ctl_header(hptr)	\
+ 	(hptr->type = SYSCTL_TABLE_TYPE_DEFAULT)
  
-+static struct ctl_table_header *
-+__register_sysctl(struct ctl_table_set *set, const char *path,
-+		  const struct ctl_table *table, size_t table_size)
-+{
-+	struct ctl_table_root *root = set->dir.header.root;
-+	struct ctl_table_header *header;
-+	struct ctl_dir *dir;
-+	struct ctl_node *node;
+-void proc_sys_poll_notify(struct ctl_table_poll *poll)
++/* Support for userspace poll() to watch for changes */
++struct ctl_table_poll {
++	atomic_t event;
++	wait_queue_head_t wait;
++};
 +
-+	header = kzalloc(sizeof(struct ctl_table_header) +
-+			 sizeof(struct ctl_node)*table_size, GFP_KERNEL_ACCOUNT);
-+	if (!header)
++struct ctl_table_polls {
++	struct rcu_head rcu;
++	struct ctl_table_poll poll[];
++};
++
++static struct ctl_table_poll *
++sysctl_entry_poll(const struct ctl_table_header *head,
++		  const struct ctl_table *entry)
++{
++	struct ctl_table_poll *polls;
++	int i;
++
++	if (!head->polls)
 +		return NULL;
 +
-+	node = (struct ctl_node *)(header + 1);
-+	init_header(header, root, set, node, table, table_size);
-+	if (sysctl_check_table(path, header))
-+		goto fail;
++	polls = head->polls->poll;
++	for (i = 0; i < head->ctl_table_size; i++)
++		if (&head->ctl_table[i] == entry)
++			return &polls[i];
 +
-+	spin_lock(&sysctl_lock);
-+	dir = &set->dir;
-+	/* Reference moved down the directory tree get_subdir */
-+	dir->header.nreg++;
-+	spin_unlock(&sysctl_lock);
-+
-+	dir = sysctl_mkdir_p(dir, path);
-+	if (IS_ERR(dir))
-+		goto fail;
-+	spin_lock(&sysctl_lock);
-+	if (insert_header(dir, header))
-+		goto fail_put_dir_locked;
-+
-+	drop_sysctl_table(&dir->header);
-+	spin_unlock(&sysctl_lock);
-+
-+	return header;
-+
-+fail_put_dir_locked:
-+	drop_sysctl_table(&dir->header);
-+	spin_unlock(&sysctl_lock);
-+fail:
-+	kfree(header);
++	WARN_ON_ONCE(1);
 +	return NULL;
 +}
 +
- /**
-  * __register_sysctl_table - register a leaf sysctl table
-  * @set: Sysctl tree to register on
-@@ -1373,45 +1418,7 @@ struct ctl_table_header *__register_sysctl_table(
++static void *proc_sys_poll_event(struct ctl_table_poll *poll)
++{
++	return (void *)(unsigned long)atomic_read(&poll->event);
++}
++
++/**
++ * proc_sys_poll_notify - wake up the pollers of a sysctl entry
++ * @head: header returned by register_sysctl_poll_sz()
++ * @entry: entry of the registered table that changed; it must be one of
++ *         the elements of the table passed at registration
++ */
++void proc_sys_poll_notify(struct ctl_table_header *head,
++			  const struct ctl_table *entry)
+ {
++	struct ctl_table_poll *poll;
++
++	if (!head)
++		return;
++
++	poll = sysctl_entry_poll(head, entry);
+ 	if (!poll)
+ 		return;
+ 
+@@ -633,13 +681,15 @@ static int proc_sys_open(struct inode *inode, struct file *filp)
+ {
+ 	struct ctl_table_header *head = grab_header(inode);
+ 	const struct ctl_table *table = PROC_I(inode)->sysctl_entry;
++	struct ctl_table_poll *poll;
+ 
+ 	/* sysctl was unregistered */
+ 	if (IS_ERR(head))
+ 		return PTR_ERR(head);
+ 
+-	if (table->poll)
+-		filp->private_data = proc_sys_poll_event(table->poll);
++	poll = sysctl_entry_poll(head, table);
++	if (poll)
++		filp->private_data = proc_sys_poll_event(poll);
+ 
+ 	sysctl_head_finish(head);
+ 
+@@ -652,6 +702,7 @@ static __poll_t proc_sys_poll(struct file *filp, poll_table *wait)
+ 	struct ctl_table_header *head = grab_header(inode);
+ 	const struct ctl_table *table = PROC_I(inode)->sysctl_entry;
+ 	__poll_t ret = DEFAULT_POLLMASK;
++	struct ctl_table_poll *poll;
+ 	unsigned long event;
+ 
+ 	/* sysctl was unregistered */
+@@ -661,14 +712,15 @@ static __poll_t proc_sys_poll(struct file *filp, poll_table *wait)
+ 	if (!table->proc_handler)
+ 		goto out;
+ 
+-	if (!table->poll)
++	poll = sysctl_entry_poll(head, table);
++	if (!poll)
+ 		goto out;
+ 
+ 	event = (unsigned long)filp->private_data;
+-	poll_wait(filp, &table->poll->wait, wait);
++	poll_wait(filp, &poll->wait, wait);
+ 
+-	if (event != atomic_read(&table->poll->event)) {
+-		filp->private_data = proc_sys_poll_event(table->poll);
++	if (event != atomic_read(&poll->event)) {
++		filp->private_data = proc_sys_poll_event(poll);
+ 		ret = EPOLLIN | EPOLLRDNORM | EPOLLERR | EPOLLPRI;
+ 	}
+ 
+@@ -1328,20 +1380,33 @@ static struct ctl_dir *sysctl_mkdir_p(struct ctl_dir *dir, const char *path)
+ 
+ static struct ctl_table_header *
+ __register_sysctl(struct ctl_table_set *set, const char *path,
+-		  const struct ctl_table *table, size_t table_size)
++		  const struct ctl_table *table, size_t table_size, bool pollable)
+ {
+ 	struct ctl_table_root *root = set->dir.header.root;
+ 	struct ctl_table_header *header;
+ 	struct ctl_dir *dir;
+ 	struct ctl_node *node;
+ 
+-	header = kzalloc(sizeof(struct ctl_table_header) +
+-			 sizeof(struct ctl_node)*table_size, GFP_KERNEL_ACCOUNT);
++	header = kzalloc(size_add(sizeof(*header),
++				  array_size(sizeof(struct ctl_node), table_size)),
++			 GFP_KERNEL_ACCOUNT);
+ 	if (!header)
+ 		return NULL;
+ 
+ 	node = (struct ctl_node *)(header + 1);
+ 	init_header(header, root, set, node, table, table_size);
++	if (pollable) {
++		struct ctl_table_polls *polls;
++		size_t i;
++
++		polls = kzalloc(struct_size(polls, poll, table_size),
++				GFP_KERNEL_ACCOUNT);
++		if (!polls)
++			goto fail;
++		header->polls = polls;
++		for (i = 0; i < table_size; i++)
++			init_waitqueue_head(&polls->poll[i].wait);
++	}
+ 	if (sysctl_check_table(path, header))
+ 		goto fail;
+ 
+@@ -1367,6 +1432,7 @@ __register_sysctl(struct ctl_table_set *set, const char *path,
+ 	drop_sysctl_table(&dir->header);
+ 	spin_unlock(&sysctl_lock);
+ fail:
++	kfree(header->polls);
+ 	kfree(header);
+ 	return NULL;
+ }
+@@ -1418,7 +1484,7 @@ struct ctl_table_header *__register_sysctl_table(
  	struct ctl_table_set *set,
  	const char *path, const struct ctl_table *table, size_t table_size)
  {
--	struct ctl_table_root *root = set->dir.header.root;
--	struct ctl_table_header *header;
--	struct ctl_dir *dir;
--	struct ctl_node *node;
--
--	header = kzalloc(sizeof(struct ctl_table_header) +
--			 sizeof(struct ctl_node)*table_size, GFP_KERNEL_ACCOUNT);
--	if (!header)
--		return NULL;
--
--	node = (struct ctl_node *)(header + 1);
--	init_header(header, root, set, node, table, table_size);
--	if (sysctl_check_table(path, header))
--		goto fail;
--
--	spin_lock(&sysctl_lock);
--	dir = &set->dir;
--	/* Reference moved down the directory tree get_subdir */
--	dir->header.nreg++;
--	spin_unlock(&sysctl_lock);
--
--	dir = sysctl_mkdir_p(dir, path);
--	if (IS_ERR(dir))
--		goto fail;
--	spin_lock(&sysctl_lock);
--	if (insert_header(dir, header))
--		goto fail_put_dir_locked;
--
--	drop_sysctl_table(&dir->header);
--	spin_unlock(&sysctl_lock);
--
--	return header;
--
--fail_put_dir_locked:
--	drop_sysctl_table(&dir->header);
--	spin_unlock(&sysctl_lock);
--fail:
--	kfree(header);
--	return NULL;
-+	return __register_sysctl(set, path, table, table_size);
+-	return __register_sysctl(set, path, table, table_size);
++	return __register_sysctl(set, path, table, table_size, false);
  }
  
  /**
+@@ -1447,6 +1513,23 @@ struct ctl_table_header *register_sysctl_sz(const char *path, const struct ctl_t
+ }
+ EXPORT_SYMBOL(register_sysctl_sz);
+ 
++/**
++ * register_sysctl_poll_sz - register a sysctl table whose entries can be polled
++ * @path: The path to the directory the sysctl table is in.
++ * @table: the table structure, see register_sysctl_sz().
++ * @table_size: The number of elements in table.
++ *
++ * Like register_sysctl_sz(), but every entry gets a poll slot so that
++ * userspace poll() on its file is woken up by proc_sys_poll_notify().
++ */
++struct ctl_table_header *register_sysctl_poll_sz(const char *path,
++						 const struct ctl_table *table,
++						 size_t table_size)
++{
++	return __register_sysctl(&sysctl_table_root.default_set,
++				 path, table, table_size, true);
++}
++
+ /**
+  * __register_sysctl_init() - register sysctl table to path
+  * @path: path name for sysctl base. If that path doesn't exist we will create
+@@ -1526,8 +1609,11 @@ static void drop_sysctl_table(struct ctl_table_header *header)
+ 		start_unregistering(header);
+ 	}
+ 
+-	if (!--header->count)
++	if (!--header->count) {
++		if (header->polls)
++			kfree_rcu(header->polls, rcu);
+ 		kfree_rcu(header, rcu);
++	}
+ 
+ 	if (parent)
+ 		drop_sysctl_table(&parent->header);
+diff --git a/include/linux/sysctl.h b/include/linux/sysctl.h
+index e5d7226ab6f5..d6f1ec8dcaa9 100644
+--- a/include/linux/sysctl.h
++++ b/include/linux/sysctl.h
+@@ -200,24 +200,6 @@ int proc_ulong_k2u_conv_kop(ulong *u_ptr, const ulong *k_ptr,
+  * cover common cases.
+  */
+ 
+-/* Support for userspace poll() to watch for changes */
+-struct ctl_table_poll {
+-	atomic_t event;
+-	wait_queue_head_t wait;
+-};
+-
+-static inline void *proc_sys_poll_event(struct ctl_table_poll *poll)
+-{
+-	return (void *)(unsigned long)atomic_read(&poll->event);
+-}
+-
+-#define __CTL_TABLE_POLL_INITIALIZER(name) {				\
+-	.event = ATOMIC_INIT(0),					\
+-	.wait = __WAIT_QUEUE_HEAD_INITIALIZER(name.wait) }
+-
+-#define DEFINE_CTL_TABLE_POLL(name)					\
+-	struct ctl_table_poll name = __CTL_TABLE_POLL_INITIALIZER(name)
+-
+ /* A sysctl table is an array of struct ctl_table: */
+ struct ctl_table {
+ 	const char *procname;		/* Text ID for /proc/sys */
+@@ -225,7 +207,6 @@ struct ctl_table {
+ 	int maxlen;
+ 	umode_t mode;
+ 	proc_handler *proc_handler;	/* Callback for text formatting */
+-	struct ctl_table_poll *poll;
+ 	void *extra1;
+ 	void *extra2;
+ } __randomize_layout;
+@@ -235,6 +216,8 @@ struct ctl_node {
+ 	struct ctl_table_header *header;
+ };
+ 
++struct ctl_table_polls;
++
+ /**
+  * struct ctl_table_header - maintains dynamic lists of struct ctl_table trees
+  * @ctl_table: pointer to the first element in ctl_table array
+@@ -249,6 +232,9 @@ struct ctl_node {
+  * type.SYSCTL_TABLE_TYPE_DEFAULT: ctl target with no special considerations
+  * type.SYSCTL_TABLE_TYPE_PERMANENTLY_EMPTY: Identifies a permanently empty dir
+  *                                            target to serve as a mount point
++ *
++ * @polls: poll slots of a table registered with register_sysctl_poll_sz(),
++ *         or %NULL
+  */
+ struct ctl_table_header {
+ 	union {
+@@ -268,6 +254,7 @@ struct ctl_table_header {
+ 	struct ctl_dir *parent;
+ 	struct ctl_node *node;
+ 	struct hlist_head inodes; /* head for proc_inode->sysctl_inodes */
++	struct ctl_table_polls *polls;
+ 	enum {
+ 		SYSCTL_TABLE_TYPE_DEFAULT,
+ 		SYSCTL_TABLE_TYPE_PERMANENTLY_EMPTY,
+@@ -296,9 +283,13 @@ struct ctl_table_root {
+ #define register_sysctl(path, table)	\
+ 	register_sysctl_sz(path, table, ARRAY_SIZE(table))
+ 
++#define register_sysctl_poll(path, table)	\
++	register_sysctl_poll_sz(path, table, ARRAY_SIZE(table))
++
+ #ifdef CONFIG_SYSCTL
+ 
+-void proc_sys_poll_notify(struct ctl_table_poll *poll);
++void proc_sys_poll_notify(struct ctl_table_header *head,
++			  const struct ctl_table *entry);
+ 
+ extern void setup_sysctl_set(struct ctl_table_set *p,
+ 	struct ctl_table_root *root,
+@@ -310,6 +301,9 @@ struct ctl_table_header *__register_sysctl_table(
+ 	const char *path, const struct ctl_table *table, size_t table_size);
+ struct ctl_table_header *register_sysctl_sz(const char *path, const struct ctl_table *table,
+ 					    size_t table_size);
++struct ctl_table_header *register_sysctl_poll_sz(const char *path,
++						 const struct ctl_table *table,
++						 size_t table_size);
+ void unregister_sysctl_table(struct ctl_table_header * table);
+ 
+ extern int sysctl_init_bases(void);
+@@ -343,6 +337,13 @@ static inline struct ctl_table_header *register_sysctl_sz(const char *path,
+ 	return NULL;
+ }
+ 
++static inline struct ctl_table_header *
++register_sysctl_poll_sz(const char *path, const struct ctl_table *table,
++			size_t table_size)
++{
++	return NULL;
++}
++
+ static inline void unregister_sysctl_table(struct ctl_table_header * table)
+ {
+ }
+diff --git a/kernel/utsname_sysctl.c b/kernel/utsname_sysctl.c
+index 6c1522201e39..ad1956e405c6 100644
+--- a/kernel/utsname_sysctl.c
++++ b/kernel/utsname_sysctl.c
+@@ -15,6 +15,8 @@
+ 
+ #ifdef CONFIG_SYSCTL
+ 
++static struct ctl_table_header *uts_sysctl_header;
++
+ static void *get_uts(const struct ctl_table *table)
+ {
+ 	char *which = table->data;
+@@ -62,7 +64,7 @@ static int proc_do_uts_string(const struct ctl_table *table, int write,
+ 		down_write(&uts_sem);
+ 		memcpy(get_uts(table), tmp_data, sizeof(tmp_data));
+ 		up_write(&uts_sem);
+-		proc_sys_poll_notify(table->poll);
++		proc_sys_poll_notify(uts_sysctl_header, table);
+ 	}
+ 
+ 	return r;
+@@ -71,9 +73,6 @@ static int proc_do_uts_string(const struct ctl_table *table, int write,
+ #define proc_do_uts_string NULL
+ #endif
+ 
+-static DEFINE_CTL_TABLE_POLL(hostname_poll);
+-static DEFINE_CTL_TABLE_POLL(domainname_poll);
+-
+ // Note: update 'enum uts_proc' to match any changes to this table
+ static const struct ctl_table uts_kern_table[] = {
+ 	{
+@@ -110,7 +109,6 @@ static const struct ctl_table uts_kern_table[] = {
+ 		.maxlen		= sizeof(init_uts_ns.name.nodename),
+ 		.mode		= 0644,
+ 		.proc_handler	= proc_do_uts_string,
+-		.poll		= &hostname_poll,
+ 	},
+ 	{
+ 		.procname	= "domainname",
+@@ -118,7 +116,6 @@ static const struct ctl_table uts_kern_table[] = {
+ 		.maxlen		= sizeof(init_uts_ns.name.domainname),
+ 		.mode		= 0644,
+ 		.proc_handler	= proc_do_uts_string,
+-		.poll		= &domainname_poll,
+ 	},
+ };
+ 
+@@ -129,15 +126,13 @@ static const struct ctl_table uts_kern_table[] = {
+  */
+ void uts_proc_notify(enum uts_proc proc)
+ {
+-	const struct ctl_table *table = &uts_kern_table[proc];
+-
+-	proc_sys_poll_notify(table->poll);
++	proc_sys_poll_notify(uts_sysctl_header, &uts_kern_table[proc]);
+ }
+ #endif
+ 
+ static int __init utsname_sysctl_init(void)
+ {
+-	register_sysctl("kernel", uts_kern_table);
++	uts_sysctl_header = register_sysctl_poll("kernel", uts_kern_table);
+ 	return 0;
+ }
+ 
 -- 
 2.25.1
 
