@@ -1,88 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801325;
-	b=4OXtmKdKgdRAEZGlRkYD76fNqhDML9WgNDhU9op9S5telBp6qcKsRixbUH3DUshhEr1k
-	 8n/S8TUBwMHGyIj/FawAT2YuW4++7GGVcRk6+so1V+wk/zYJ5ozvcSqsh7968Y9Mg8qg7
-	 rvVMfL6C/Nmojvv4Eb5OjWhlEkUb9dgxy+cSuYO7i+BIS4Iw6Cfv/Zz2GPdkfhUvX+KmW
-	 DV9yzFck1gku2S4MevmJ1RTrI1LR/voPjpQhyOagAeqlQyvyez2B1DxjZLflYtuaRymMs
-	 jDJAh1UGs+WPiL8eYXJgasvJVNfLtCnIP5BOBhNFktgKTvNHUa9Npa4yu2m2y2Gqv8Q==
+	t=1796801328;
+	b=dPFapey3ySNBYwxRHyF4zSXhKNlny6fuF4YYaDDNa010wMdfT1bK3aDUuZ/dEMKDbTlu
+	 yGT8Az7OjVj86QmG0zYbn6zEXdf5zOycZnZMi3sFnMCvtzyvWjrJaIoqo7k5B29a05pUT
+	 gxMF1FgMY96vR7QWKiwpZ3j+6kg5wycPrOGzidxzzZynTq1QDBKJVGtu/QOQc9se2x6X2
+	 z2WRTZlbF9XR2fA1IcMDgAUCkp9U9e8hk1exZ7yrKRNHcm2Ijkz62b6vUB0lyfbeY8df6
+	 xZ5DV1ICuUK+dYA5X3cwjgPeTyb5SzToXa1XYoZMDKI+X2p2g7qDMJy1zD4Yvch2OWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801325;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801328;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:To:Cc:X-Mailer;
-	bh=9JSyIXdqKSUY2rkXg9Bk63GyhJgpssqCjJct7yGRP/A=;
-	b=fGfvmEOIopssvO0PY/2la+EWhaFenwwSM28Q7B1viryWia4JmIP/umzkc759vHIUtT15
-	 vDWtZtyJVrtKzDbygV4XzvxxTvfiCsKtfdGBCD8DVwXzvop+ES9s1JSFKIHsYW/cXrkBm
-	 r3h9NgSdTcfrMw9X0IFGlEv+uzyJUSv2rAgAfbNObTUtL3B0MLvZFLsHTu9VptAH4+bCr
-	 Izy+yYokagOc753BmvV4N15Sl5SwP+9HmYouk/L9nRuTaTYSspBy2HgVr3IftM1v30dUt
-	 eab+DAyCwjjZVGnSiKJI1M5BDeVBtZ8vNyNqr1Sjb2XJSHU0kr2BjnBbn5yzUhHJZ6g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+	b=i8ZmBvges7FPfAz6VLTHw62Rpngbmrc6VlOHsm7v3ANkRYdUrD3KX5iwXI36APJQ7EuE
+	 kLIRcSTGOUlt96cDyFXXR3Vc3RJGlVj1i1O8JuSHs89YQu9V6u0/lgz20WdsnftwM7doY
+	 lKce2TEXJEjNi+MckH6IWNAIU4gSe7TVU7s2RsMIabhNZ72uZJn7sKLtUqwpaPQBXekkU
+	 rg95ziNo4qtJOhEZcScWNwZn04OMkhw+2PW4p839XO2LV+s0j9wg6dBH6pLG3/g6Kb8eZ
+	 WTAI9uKOEAOMgXxIs+U/cTnXDDaJUn0I0dvcmU/OQhm87OntBsSoNywe0+Fa7UZk5dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7zR8XYG;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="IVkvKhi/";
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214A6606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:28:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 214A6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F5B606A688
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F5B606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7zR8XYG
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so1756105e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:28:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IVkvKhi/
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so302107b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:28:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796801323; x=1797406123; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9JSyIXdqKSUY2rkXg9Bk63GyhJgpssqCjJct7yGRP/A=;
-        b=o7zR8XYGoxgIogC1ICVQNyvTrO12R2BawzX0hgpTKZty/56MhlmE5dGDjFnebWmb0G
-         QvgxWKFgGk9eiIr62aDUCGUzCz5lJ4MmwzbOp51ybU5SD7f8lmF6rr27sQfnjHYomIop
-         jZuZcSWjS9PO5AHbAocpGCVCY40cvqJ8ewpuV+koJrW9trgM4w++Mnf+ODEtRZ5p+3MR
-         /GucAwaPM79RSkfD/o5N+IeuNMrPnM8aKfPr2V8QyZRf10R/cif8esPaD6hE9hJZ3qq0
-         dgdZl/o8MDzOvuw7MaTL2Imhw7Pqicr7rzNe3sm8HBXqog8GibDuSxFyi/klanYSNN+I
-         spgQ==
+        d=gmail.com; s=20260707; t=1796801328; x=1797406128; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+        b=IVkvKhi/g0+TMQlA8kX0EUHNpOOWGuAvfqZFa4WIEQp5FXQcGuY3vauqEfJvwb3yB2
+         qA5b1j2QKipywV3iJlirXXp7bDpMrbnEhl92Cb1uQFwhv313GvO49t5tkwnrFYMmZnck
+         IlmzcISxwRT8btD6eFuPnT9+hj338ILggp/ma4Q0mgsMsMm33/6xx9UmVi1lFN4Bb9A8
+         4iWwZPW8W+1Hr42I0yyvAV8GHstgWw3ITxnRnEGPxQkn0kQxir/EXuhtvuw6yr4ZAwgM
+         Py6N5IDzu7CEcfFLVZwzriqpe8w1/q6pXF4mYW36+6ulXjVwqgbfhrP7fTBwdLSYaOsZ
+         5/eQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801323; x=1797406123;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9JSyIXdqKSUY2rkXg9Bk63GyhJgpssqCjJct7yGRP/A=;
-        b=iuheAkWLyYztcdJeUsdYPpQ8J7t366AtxQqtVnwXa0lnPiHOJEwLSfJr3rgh67iPEW
-         A2yi2kAqh3mYdPLHiAUPkmbdZYtpB+pn/BPJdbb8AB782H1oCwiee+5ohNn1DAruWgIf
-         oL2HGKqrkT32zaH+oxns9PTt+yPgV7WTwtX4jodTGxe46eW0N9rvmO/VUQMsPLtgLRFG
-         11wh/6aDGDqmGO+AEgDomAKAPXSJYx1ZtLmMBbsfAYnkP2VNXwskobMnW4l+Xk0Aay/8
-         tIkuaYLnHozMuPMfiJjHsS3AOQjVZtih0qS8jPlzTUlZuRCdHcZ8wKgZWqYD+JfE6bsn
-         Cu0A==
-X-Forwarded-Encrypted: i=1; AL+hErHfjivajp7S/eNIwqpcwj2zOhuuJe871tLAYdKVN8OiDAutNgRkvYFjdZw4cCySTE85djKpRSxE6A0lwVw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/W8iI5akrIZdrvnv831Npg0f+yirRAUh7XwGtFglPpRW2ZHQXc
-	wfzYJNRxEkrj3wQ6RWRaY5nd6EzHCKJfyLVdpilPZJu69KSkXjA+P9B9
-X-Gm-Gg: AZFdTZfGzhYzldkIkWztfD7XytmYRJ/j5oI1eBnFTdPZ42AL++bWlIu3wGpoYag8Mow
-	ifRNuAvFZgEA1OXK63MHe5shyInMFTc7PTEgKHZWKaoDsjYtp4c+WpHbfjdO6lmdmAuBwLwUnui
-	I2+CdMja5mdnwihWm9YRCdBTQJl3+wxzZX/Znp7lmmoY0j2dU2Myg2u4B1UoahwEE79TQt+ipXf
-	emx6oaHYyKIh7PjhjsyLRa6i2Ewr2FtCod8F0xD02Qu51VN4SagXNo2wmyTfUBhK6n2HZqFQ+b5
-	cpECMlDvi8nWCj+5rHr36on8y2uiK5WrBKSP2q++quSKppoy6rkKROs8t+PO4m2fEGd98M+5T30
-	fs2/M3iQlG6vGIfC9H0NHCDU4wmXyLVVGb2hSBAvKR64AGFzjs96XbJB1c4QJCF3nYRseE9/D4B
-	rWMnolIFAy+qtcfQdSY/fOTzj6AZ18WJa78NHBmlb/n4nBQImbKjGvkVRN53LwbpJEih26zocmh
-	scWfTMzd9VD051sb4EzjqmwG1VOk4FhYTk8sI3chJYhGBIgQKFDSA19E8BxOcfhweILIHvlK8aG
-	gbZ5s0tvxz+oqDMi6fn5Fp5TOcNaJmirHvkykCljW8jGWmWtAQ7x32bvAnY=
-X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id 5b1f17b1804b1-4bc0ecc4d19mr32879335e9.4.1796801323497;
-        Tue, 08 Dec 2026 23:28:43 -0800 (PST)
-Received: from [192.168.66.14] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006239sm4104600f8f.33.2026.12.08.23.28.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:28:42 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-Subject: [PATCH RESEND v2 0/4] drm/vkms: speed up composition with a
- precomputed gamma LUT
-Date: Wed, 09 Dec 2026 08:28:33 +0100
-Message-Id: <20261209-lut-v2-0-38e1ed2ce47c@gmail.com>
+        d=1e100.net; s=20260707; t=1796801328; x=1797406128;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6hmSMc/zAozjfZqubU6xEGRYAVdOwnacRoqyHnRVnlo=;
+        b=JngyrDi2RwoIACS+zsqkH1Kp/Ss8Pj/zCVxqva9RouLcfDfXlzwEwxH+riNI6bRjpY
+         N/1zTS+nIjVIFUMWoRsc8xo8wr/RruCamC0yxwMYbEUqRBgbzlF/XabZtBDdj0VKzRrC
+         qxfZVUobpoYa6VGFuZFfqbzueahm8ehgm3cgOozHFFQ3+sgWnleQzM+CaxQ3/RYVk1+U
+         xNmCfv3oNTGLG+Bjy2RM822J84MlDCX8SHeF0178Ur9MnmB/bGg4DOREKzu20fsoq1Ki
+         NUDY7CV3A/XOCFeTmYk8iDAp29LwsBfnPed+dcG9FgswIVmjAgE8sQXBzZpDuD/tIRHM
+         hD1w==
+X-Forwarded-Encrypted: i=1; AL+hErFpYZe78m52mEifOoJIcIKQ0EfaWSDoAROR6Yn0H9Ys4AnG9TABh6OPPSahr8SHhrtfB/++kuhE5q7v2Uk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkhlL8RliH+KK6s+0a//pXRD1dwhexOz6ZwNiOHCvoDMX6lsiS
+	MbA7OVmz2Kns+Q1Jg7RX1cFFbR+hl+zTao5Vm/ky9ViCCIGUJAjHDWQ=
+X-Gm-Gg: AZFdTZdCS8sVPGIzLqidbGx9iSUjOZWwfU+WfO8fgyiOp+uePpPiyFjydySa/F7ooJI
+	1i3DCgCuoRNLSdUm9ynIG2G6kKK77tehCDEzF6HtBVcPE8ovTm65YP5xsJTx1lwRyH+q5gdYdEk
+	lLARtWcodsSF95Fq2AyWjaqLV0cHOP2fvVUmfIx5ppndHXDZ64gNZOsv89F5MMKgLSq0gFYenlE
+	WVWjpy5GpAtW1GrEzgaSRba4kCym7nOhvHtAzrhpd7YsTOY0ZfANsCH18pun2U7VktVWp0UkGDB
+	PADubVrp+6uS/ju+somtPCs29OXBKR1EcMsT7aLLaQe0LIIgDDmH8+fUvDHVr8E6O8KEpcge4zx
+	T5vBiz4z3RnRf1ytwzbLqufso3EFxLyjiwWF2gLcxSKE1fkPfh4eH+bXDVeUH9lahLoO0CuyRbG
+	OxqAatbyN6n7xFmiE2f9JjBzEqSfSaJHQrAPvNZ/xl+s94Nz31vZGbxBGAAuPrgriUH2mxNZkf4
+	miL/KmiLik0/7x/IAlJB6cU6nS2HNMyPeimuQvX3btAWDkQhNZHm63SfMYLlm5Rhl8vGNwgq7ZD
+	O9sPniYRinbOTvSlFumVu8zAZxgHFGZZXHtCBRsxTB5PZ9n6h2lFHbG+BBW/i0ae2PI1G22KZp8
+	NSnvekhA5M5264g==
+X-Received: by 2002:a05:6a00:2885:b0:8e1:8f12:314d with SMTP id d2e1a72fcca58-8e4fb2cc83emr1874534b3a.20.1796801327456;
+        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fcef6sm1150168b3a.1.2026.12.08.23.28.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 23:28:47 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Ralph Metzler <rjkm@metzlerbros.de>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: ngene: delete I2C adapters and free IRQ on buffer config failure
+Date: Wed,  9 Dec 2026 15:28:42 +0800
+Message-ID: <rc-900-20261201-vc-459-d0712707e067@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,70 +98,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, 
- =?utf-8?q?Ma=C3=ADra_Canal?= <mairacanal@riseup.net>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Arthur Grillo <arthurgrillo@riseup.net>, 
- Helen Koike <helen.fornazier@gmail.com>, 
- Vignesh Raman <vignesh.raman@collabora.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Oarora Etimis <oaroraetimis@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Four patches: a fix so that a frame uses the gamma LUT of the state
-it is built from, a precomputed table instead of per-pixel
-interpolation, a KUnit test for the table, and the CI xfails that can
-go with it.
+When ngene_buffer_config() fails in ngene_probe(), the code jumps to
+fail1, where ngene_release_buffers() vfree()s the struct ngene, without
+calling ngene_stop(). Both I2C adapters added by
+ngene_start() stay registered with their struct device embedded in the
+freed memory, the interrupt handler stays installed with the freed
+struct as its cookie, and the CXD2099AR client and module reference
+taken by cxd_attach() are never released. Later accesses to the
+adapters, such as reading their sysfs name attribute or registering
+any I2C driver, then use freed memory. The path is taken when the card
+loads its firmware but does not answer the buffer configuration
+command in time.
 
-apply_lut() interpolates every channel of every pixel: 2.36M per frame
-at 1024x768. kms_plane@pixel-format takes 160.1-167.8 s and
-pixel-format-source-clamping 78.9-83.8 s; both are Timeout in
-vkms-none-fails.txt.
+Add a fail3 label for this failure that releases the CXD2099AR client
+with dvb_module_release() and then falls through to ngene_stop().
+cxd_detach() cannot be used here because dvb_ca_en50221_init() has not
+run yet. The client is released before ngene_stop() because
+i2c_del_adapter() would otherwise unregister it first.
 
-A channel value is a u16, so a channel has 65536 possible outputs.
-Patch 2 computes them once per LUT change into three tables (384 KiB)
-and applies the LUT by indexing them; the output stays bit-identical.
-The subtests take 9.70-9.84 s and 4.87-4.90 s.
-
-Patch 4 must be merged with patch 2, or the subtests still time out.
-
+Fixes: dae52d009fc9 ("V4L/DVB: ngene: Initial check-in")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
-Changes in v2:
-- Rebase on drm-misc-next c157bf895df5.
-- LUT_TABLE_ENTRIES uses BIT(16) (Louis Chauvet).
-- Re-ran kms_plane@pixel-format and pixel-format-source-clamping: 3/3
-  SUCCESS each, 9.753-9.903 s and 4.870-4.902 s.
-- Link to v1: https://patch.msgid.link/20261108-lut-v1-0-f762d70ae4cd@gmail.com
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_DVB_NGENE=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: the nGene card accepts its firmware but does not answer CMD_CONFIGURE_BUFFER/CMD_CONFIGURE_FREE_BUFFER within 2 s; the device controls this, and any local user can then read the stale adapters' sysfs name.
+Found with static refcount analysis and LLM-assisted code review; the patch was drafted with LLM assistance.
 
----
-Oarora Etimis (4):
-      drm/vkms: use the gamma LUT of the state being composed
-      drm/vkms: precompute the gamma LUT for every channel value
-      drm/vkms: add a KUnit test for the precomputed LUT table
-      drm/ci: drop the kms_plane pixel-format xfails for vkms
+Guangshuo Li's November 16 patch, "media: ngene: Fix potential stale
+I2C adapter on initialization failure", handles a failure inside
+ngene_start(). This patch handles buffer configuration failure in
+ngene_probe() after ngene_start() has succeeded.
+https://lore.kernel.org/r/20261116-c29ba55625-media-ngene@mail.sdu.edu.cn
 
- drivers/gpu/drm/ci/xfails/vkms-none-fails.txt |  2 -
- drivers/gpu/drm/vkms/tests/vkms_color_test.c  | 54 +++++++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_composer.c          | 47 ++++++++++++++++++-----
- drivers/gpu/drm/vkms/vkms_composer.h          |  3 ++
- drivers/gpu/drm/vkms/vkms_crtc.c              | 24 ++++++++++++
- drivers/gpu/drm/vkms/vkms_drv.h               |  6 +++
- 6 files changed, 125 insertions(+), 11 deletions(-)
----
-base-commit: c157bf895df548f74ff90cc1ae63067ee5acac68
-change-id: 20261108-lut-4fde3dee44ce
+ drivers/media/pci/ngene/ngene-core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Best regards,
---
-Oarora Etimis <oaroraetimis@gmail.com>
--- 
-Oarora Etimis <oaroraetimis@gmail.com>
+diff --git a/drivers/media/pci/ngene/ngene-core.c b/drivers/media/pci/ngene/ngene-core.c
+index db6796240bce..2bd261db5ee1 100644
+--- a/drivers/media/pci/ngene/ngene-core.c
++++ b/drivers/media/pci/ngene/ngene-core.c
+@@ -1691,7 +1691,7 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
+ 
+ 	stat = ngene_buffer_config(dev);
+ 	if (stat < 0)
+-		goto fail1;
++		goto fail3;
+ 
+ 
+ 	dev->i2c_current_bus = -1;
+@@ -1703,6 +1703,8 @@ int ngene_probe(struct pci_dev *pci_dev, const struct pci_device_id *id)
+ 
+ 	return 0;
+ 
++fail3:
++	dvb_module_release(dev->channel[0].i2c_client[0]);
+ fail2:
+ 	ngene_stop(dev);
+ fail1:
 
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
