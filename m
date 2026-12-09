@@ -1,148 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831145;
-	b=YSm8iE6h9BbyojVJKW1kUxZJ9fNGqwIgbIwJYNG1A9yaY5NR3yiyYn4aeK077xo6yNML
-	 oyMDtFXksY+3IFW9HTDIhggLiBp3tbHbWCKWycqh1WTY3R1EN6ne0RRKs9mDCU/ewuZOP
-	 bUceXGVA0RVD53GqongX/jl2MN2mENJDCQKzgJGO4x6av/Gmw8ABA1QtPY7y6EwcK5Cnw
-	 QktuN8iEra52tJyeuQxtGnb1u1qFDdKZbz6UnMuBfddWy5KqwPST48s4I7HfhK9lNeL0A
-	 KNaurahCIGlC40Om818GTNGCaV2mTE67sNTNTvHDbI/fCQJDQZEBW1d2SYdLNZ96keg==
+	t=1796831153;
+	b=4MWBUSM0iZVP7bSGCzsWB1wxR93vyTMWxSCSQas3JWu/g6V8ZrB1ANTa8d9jwXtzt1ZS
+	 cnBz6AbZN61ILiQWX4rqxaB/7/upAP0aiIgU76mXyCmlMuynFNO1P2jaSHyJGO0HVpbBU
+	 PPtjZAJce6l8BwAVCfe1lSmcox7CB3waP7QIPI+GPuVmiK7nfRXrT7rbuw0CIDVrNfcJD
+	 5sQRxWqxlsEwEyI1fScvtTj30dWNR8bqY0BbbxccZW95CtsXxDnDga2vvu8l23wcuS/5O
+	 emo+RP/3K5WLP7TBVz7o19dwg7rrjZFGn1WcjKYaozZEXRefSu0RMVjlXbQ3jGtzCfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831145;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
-	b=J3f3Thg/nPWsVaGLTxJSGGHz7W6+e3L3NR+KeKUNiJjZA9sbPBW3WUn/SOvkxSwTkWez
-	 9jTpkqdMlwNC4X6rQ5ZuE/8Y0dIWa6eyxkYZrqPXD1d2nwBktL+p+Aq6yF9184XkV7+4i
-	 R52/8biftX2MlELnbsciOhKF+i2C9gRZgDH3ErjsySfK//CLqbKgZq4mMPlmRXbg6X7hg
-	 3mNThfe1oZJ3qy0K2lTcrFvkfceaMzekGKKY+KQXvhTdX3VPe5qww/33MTO5F2z3uvHfd
-	 kPehTKVVQIUvIPZjtYQkdaul6xQihf3UtFlhvGRXS1E7aXrGWPJcaZ1nNqXB5sdMbKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831153;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=degT0W/3YqI05Y3rARiByT772i0OEjcbROuHaaFsoYk=;
+	b=WhRUa+fnezDM1vJ16kAdpG8CPSaXC16UEJDTeMR2XQ+CHj0mv5VcyFFoOhlCsiXnnVo8
+	 VRerqNpHiKgi1hnbpwXGenelKebaoUHTaUxfPpd/oT9szOdRixxsM/zI/morzmx+zr8Vb
+	 /1lItaxMT4t51DNAKlN3J8IgWp4VrU3Dyd1ZaQq2XsyMjowzMLQLS3nGJhC2BpXikMsak
+	 RkWWDoSdGdMfkW0BAMyRd+1j53QAWh/7eCIaRgUUdIXiPDCQrup3wLEeXSosJcWwFfAso
+	 Ll9DLWnNxq1ozf/6B8xoqxkhrCpNWsOEIgJTjAqaatf58BVE+7hOSNrkfUVhohwtdaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Thn2fw47;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AEB6606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AEB6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6086606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:45:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6086606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XymdgO54;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MT38cNjd
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FbWEF3665903
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 15:45:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=sxTGXALZJ7JENmVnMdzvft1K
-	sGl7ybtEKAf6b74A10o=; b=XymdgO54A2+aPhbf6f90dxTk4IREm5Rs+uEjKdBV
-	uUDgyzx+FBjcQ/ReTCIu1JutkB6onyiYTvJgUf0rfQyMZ82t3q9MUfSz8C/2fcOF
-	8b52XlamnutyPWFuPDFLUDjlIoj+jduKz9hE44RqflW2pFOUdJTEsoYupoPdfcpY
-	hlQqft0S68MsXO/NB/lt3fj4dJ1Km97Umb0H20oOfOHPbOujbWL8pPMhipO756s+
-	LaoO326TgrDGuk1KSGYw4WEpmR4KvA7698tzLW4AQvYWlfBtpHYITUujYAkdUnPN
-	Ymv80L6Qh5KPRg+z6hUowHVoyQmsEDfQlbefPlhDbua8Eg==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9abg4n-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 15:45:43 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5363b06bcb2so21893991cf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:45:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796831143; x=1797435943; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
-        b=MT38cNjdvT6hSISAwCcRv6knB3zfd3zh6OzQ8e2dbZSGPMhFwMuxPE6Q9s7xiiBDyT
-         2yclPeoPArM/6V4HdgbdocHfSuKwvfDhcw2tVU5HO8gXr3N2w+Gl0JfRTstYoVJZqvg0
-         qr4P5LnPGst570oSm/lcrMKI7YKoLhC0jXVLYy7AWHH8jnDU9jbVV8pxweybIyOXZ1jS
-         lSQud1xCM1yHayw7HSr5wT4DY85atMfx2Tpsqqskp/tMGwquuuQVhzxgxThDJQcaDBr2
-         qaZ+A65LbG1gBOjoYbqOvTqkJSBhsw+LPIePWREix6KX52eukdzMMG/jdSFEZeDnGLc3
-         mfpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796831143; x=1797435943;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sxTGXALZJ7JENmVnMdzvft1KsGl7ybtEKAf6b74A10o=;
-        b=IWTdJLmNArZNGmBcKdKSQw3QQQVDV0Y02fmn0ds5Vug9ArF+X9RfHEHnNcJm37jjY4
-         ovHhqAwRWp/AC1hHzpZd76pdW69ozjRILL5cjynT966iZPXLf/RTx3c5dYHwJfq/hucv
-         Y6zKlXfMJ2UdQ8G+tKFxBZuGBqQQGBf48jvH1dt1BzZhkb0pJWM5pVw/Kc62xitdEE6g
-         W9yoN/PNBFzQafBN1wwIH8mZyQIO/Pfa41pMhMLoONJ84ImaxyN8JP1y4HEI4KTGuWEL
-         hCVra+ps9mUiZyk2/MxOPL2XYpnVj15oi48IHrUxa6OL53Z8Q+mLUwNtI7XiglkvS00m
-         Z3Ew==
-X-Forwarded-Encrypted: i=1; AL+hErEIvNeH1mYreCKO/sOvfN/aN5aJ7+hBLPWIZHr4Ek4611zIInR0eUdaD51KjDQDnDVNfbHBKbCU6k4NwQo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEy4/LLVP+icXNoBjYlPGL8jcO7nqtmJ+vSulVdHmKFDFhhPgW
-	QX5t73a/RWuGhm6suyyDQTsB8RtCzBqzJ8h11Ku6/sW9QFyQUoMvAs1Z6PWWHUFlDRbz0sQBj//
-	QELXhfPbuZjTKCgdgYTN1VWfDhugEQAipWxte8OqRkHYeqPO4sDXWv9gTbEfZReMLlD0=
-X-Gm-Gg: AZFdTZd7EyTGPncvGRunIrq6QVTfwougRD1FzmcAbzMHS7KEiS5prfozNkLFenTKniI
-	Q1YvTAc0fBRngYGqJvgJPnj+t9LzF9K622JJCCbTMMKd5xWK1jp1ui7ZRejL59IDS6MoqS4RPwV
-	pKq6BtLaBddsLrOoyEWXq16ObXbIDVugqHPa3+5c2VrJvepSEH6/3Dz7KmQCVWhdrllrSQw8Lw/
-	7tnJ+O9L5SV6dLy/jmdsoaKnBvu+iYFK5rXQV7rb2D947XipiohGzMLF5rYxguEXEa1H5VQqPmd
-	Yp/oaO8osTYSZq4C1LmQpOr3QII6ubG8+HiRQpqiHq1DKXrqtE0Z7DzLdqR8iM5cJfQNUAbJ+Ui
-	BWKY6Bj0/ev0UX6kJknMCx5gwn+KZJ4MmbBVHzndaubx/nAlwFmKOUge0gLa7KFAoqZV1
-X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41900221cf.46.1796831142483;
-        Wed, 09 Dec 2026 07:45:42 -0800 (PST)
-X-Received: by 2002:a05:622a:408b:b0:536:c00a:b7a2 with SMTP id d75a77b69052e-55e7da50926mr41899291cf.46.1796831141874;
-        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
-Received: from mai.linaro.org ([2a05:6e02:1041:c10:2e9d:5648:516b:2d75])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ed0bfd8sm51769655e9.0.2026.12.09.07.45.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:45:41 -0800 (PST)
-Date: Wed, 9 Dec 2026 16:45:38 +0100
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-To: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>,
-        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-        Stanley Jhu <stanleyjhu@google.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Georgi Djakov <djakov@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-scsi@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-pm@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v4 07/12] dt-bindings: thermal: qcom-tsens: Document the
- Halliday Temperature Sensor
-Message-ID: <axl3oiFRf6zPAylk@mai.linaro.org>
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
- <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=Thn2fw47
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=degT0W/3YqI05Y3rARiByT772i0OEjcbROuHaaFsoYk=;
+	t=1796831152; x=2112191152; b=Thn2fw471lGC22gMTUH8hKxRJBVA9V5QsUKolRZaYFalGei
+	9ll1BZLt+E0QodGOnx0TWM7Im83h3NMXHQjLbKyCIm/dLfBUhqpxLWI8Ibem8rJlN9q8SvsbH5K/k
+	/J0Bskj5UY88y2UE4/3QlM1v5BQxf9eNVCcIh6lRdrNQSgLpE6dmQ+d+VjSzWytucYuRCdMZsyjxD
+	MkWYXIVqpIUxSx15qkMBCnGh6yYBx+dc8VyrahhTC90fiGrzZ8Np2zZLUQg9H7RwuSjQq15ApDRYU
+	lAzfeYeRQcUtdB9N8Z/9YYlTrmm40EOZoglIqxYsm46HvOJqlRCV+Zu2nnLfgYhA==;
+Received: from [58.29.145.179] (helo=localhost)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xbJrR-00000003zQF-247z;
+	Wed, 09 Dec 2026 16:45:49 +0100
+From: Changwoo Min <changwoo@igalia.com>
+To: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com
+Cc: david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>,
+	kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 7/7] selftests/sched_ext: Test task field reset across sub-scheduler handoffs
+Date: Thu, 10 Dec 2026 00:44:50 +0900
+Message-ID: <20261209154450.1281432-8-changwoo@igalia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209154450.1281432-1-changwoo@igalia.com>
+References: <20261209154450.1281432-1-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,42 +72,521 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130-halliday-dts-v4-7-8bd36ef89b74@gmail.com>
-X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b1977a7 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=pGLkceISAAAA:8 a=FpJZ3zaJYtZe58H0xY4A:9 a=CjuIK1q_8ugA:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-ORIG-GUID: udl0wvAGxFByPQE_mEAhsvHf03Vain94
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX57K7uJQ5YWtg
- l+IvVPqsgUUlo7Gz92Ljd1n4w+dfBhdoXfeyL3ePY9S2tlkGgWW6Y94VDiRFOH4fu8Zd0MX+thF
- K6iuElhBXcvq131JazjDBBDe5yLdBSi0ELDIv4F/PJDGoSoWekY4enRLfzgr3kGnS+uLSq392pr
- sTY+rYti1AqgmXTaCzo7SqCYo2e9An0gz9mdrA4JJT/r9WcPFe7dR31WtiEQw9m5TllothsXtLk
- pE4+0Uy4gy7RPhxRv74vNfRiAWwJrUWmAPwvKxfwtLvG99QsnbZEAJDGKvXRIT/Lp1Z+dhA4xAv
- X2fbb+hy6xP+aMRFn8QC5BIoLntw+ClOf6T3PBtqWimaWJX9GAfqm5ygawzy/MJcoO/ETbmIF1G
- kJGVn8GUOtehdeufpPMAAzcI1GiH+BXeGJ+w1CIRgjSEDONCzoCnqeQZEqk17nkOnYdw0/sqzro
- IH0BSWPwWQIrO+nCX6A==
-X-Proofpoint-GUID: udl0wvAGxFByPQE_mEAhsvHf03Vain94
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX3QbtRKegJ0Mk
- CvttJI13Exg464ilqsquAT1C7a6i65zI+88rNW5pPvFmtMO/6QyvgkJ8S5usizT6KIFLdFbrmrS
- /RXbAKgSPfRU0A3eJilmv5Hc4nsyYNw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090058
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 01:46:21PM +0000, Stanislav Aleksandrov wrote:
-> Document the Temperature Sensor (TSENS) on the Qualcomm Halliday SoC.
-> 
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-> ---
+A task handed between a root scheduler and a sub-scheduler must not
+carry the bpf_priv and dsq_vtime of the scheduler it left, even when that
+scheduler writes them from ops.exit_task(). Its bpf_priv must instead be
+what the new scheduler's ops.init_task() staged.
 
-Applied, thanks
+Load one scheduler twice, as the root and as a sub-scheduler on a cgroup.
+A task in that cgroup goes to the sub-scheduler when it attaches and
+back to the root when it detaches. Both schedulers stage bpf_priv from
+ops.init_task(), set it from ops.enable(), and set bpf_priv and dsq_vtime
+from ops.exit_task(). Every ops.enable() must find its own staged value
+and dsq_vtime cleared.
+
+The receiving scheduler's ops.init_task() runs while the task is still
+on the other scheduler. It must see the task as not its own, and
+scx_task_sched_id() there must report the other scheduler, which a test
+with a single scheduler can't show.
+
+The test skips where sub-schedulers aren't supported.
+
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+---
+ tools/testing/selftests/sched_ext/Makefile    |   1 +
+ .../selftests/sched_ext/sub_handoff.bpf.c     | 172 +++++++++++
+ .../testing/selftests/sched_ext/sub_handoff.c | 288 ++++++++++++++++++
+ 3 files changed, 461 insertions(+)
+ create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/sub_handoff.c
+
+diff --git a/tools/testing/selftests/sched_ext/Makefile b/tools/testing/selftests/sched_ext/Makefile
+index 1ab274250403..1dcaf60c5b33 100644
+--- a/tools/testing/selftests/sched_ext/Makefile
++++ b/tools/testing/selftests/sched_ext/Makefile
+@@ -201,6 +201,7 @@ auto-test-targets :=			\
+ 	sched_id			\
+ 	sub_caps_kfunc			\
+ 	sub_core_caps			\
++	sub_handoff			\
+ 	task_bpf_priv			\
+ 	test_example			\
+ 	total_bw			\
+diff --git a/tools/testing/selftests/sched_ext/sub_handoff.bpf.c b/tools/testing/selftests/sched_ext/sub_handoff.bpf.c
+new file mode 100644
+index 000000000000..96b67c92f66a
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/sub_handoff.bpf.c
+@@ -0,0 +1,172 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * A cid-form scheduler for the sub_handoff selftest, loaded twice: as the root
++ * and as a sub-scheduler on a cgroup.
++ *
++ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
++ * Author: Changwoo Min <changwoo@igalia.com>
++ */
++#include <scx/common.bpf.h>
++
++char _license[] SEC("license") = "GPL";
++
++#define PRIV_MAGIC	0x5c7da7a000000000ULL
++#define INIT_MAGIC	0x5c7d1a1700000000ULL
++#define VTIME_MAGIC	0x5c7d7173e0000000ULL
++
++struct {
++	__uint(type, BPF_MAP_TYPE_ARENA);
++	__uint(map_flags, BPF_F_MMAPABLE);
++	__uint(max_entries, 1 << 4);
++} arena SEC(".maps");
++
++u64 __arena_global arena_touch;
++
++/* The task handed between the schedulers, set by set_target() */
++s32 target_pid;
++
++/* The same task's pid in user space's PID namespace, set by user space */
++s32 target_vpid;
++
++/*
++ * ops.enable() calls on the target, those that didn't find the bpf_priv this
++ * scheduler's ops.init_task() staged, and those that saw a dsq_vtime left
++ * behind
++ */
++u64 nr_enable, nr_enable_unstaged, nr_stale_vtime;
++
++/* Failed writes that the checks above depend on */
++u64 nr_enable_set_fail, nr_exit_vtime_fail;
++
++/* ops.exit_task() calls on the target, and those that failed to set bpf_priv */
++u64 nr_exit, nr_exit_set_fail;
++
++/*
++ * ops.init_task() calls on the target, those that saw a bpf_priv, those that
++ * found the target on this scheduler, and those that set bpf_priv
++ */
++u64 nr_init, nr_init_priv, nr_init_own, nr_init_set;
++
++/* This scheduler's id, and the target's owner id at ops.init_task() */
++u64 sched_id, init_owner_id;
++
++/* ops.enable() calls that didn't find the target on this scheduler */
++u64 nr_enable_not_own;
++
++UEI_DEFINE(uei);
++
++s32 BPF_STRUCT_OPS(sub_handoff_select_cid, struct task_struct *p, s32 prev_cid,
++		   u64 wake_flags)
++{
++	return prev_cid;
++}
++
++void BPF_STRUCT_OPS(sub_handoff_enqueue, struct task_struct *p, u64 enq_flags)
++{
++	scx_bpf_dsq_insert(p, SCX_DSQ_LOCAL, SCX_SLICE_DFL, enq_flags);
++}
++
++void BPF_STRUCT_OPS(sub_handoff_enable, struct task_struct *p,
++		    struct scx_enable_args *args)
++{
++	if (p->pid != target_pid)
++		return;
++
++	if (scx_task_sched_id(p) != scx_bpf_sched_id())
++		__sync_fetch_and_add(&nr_enable_not_own, 1);
++	if (p->scx.bpf_priv != (INIT_MAGIC | sched_id))
++		__sync_fetch_and_add(&nr_enable_unstaged, 1);
++	if (p->scx.dsq_vtime)
++		__sync_fetch_and_add(&nr_stale_vtime, 1);
++
++	if (!scx_bpf_task_set_priv(p, PRIV_MAGIC | (u32)p->pid))
++		__sync_fetch_and_add(&nr_enable_set_fail, 1);
++	__sync_fetch_and_add(&nr_enable, 1);
++}
++
++/*
++ * @p is not on this scheduler yet. On a handoff, it is still on the other
++ * scheduler, whose bpf_priv this sees. The value set here is staged and must
++ * reach this scheduler's ops.enable().
++ */
++s32 BPF_STRUCT_OPS(sub_handoff_init_task, struct task_struct *p,
++		   struct scx_init_task_args *args)
++{
++	u64 owner;
++
++	if (p->pid != target_pid)
++		return 0;
++
++	__sync_fetch_and_add(&nr_init, 1);
++	if (p->scx.bpf_priv)
++		__sync_fetch_and_add(&nr_init_priv, 1);
++	owner = scx_task_sched_id(p);
++	init_owner_id = owner;
++	if (owner == scx_bpf_sched_id())
++		__sync_fetch_and_add(&nr_init_own, 1);
++	if (scx_bpf_task_set_priv(p, INIT_MAGIC | sched_id))
++		__sync_fetch_and_add(&nr_init_set, 1);
++	return 0;
++}
++
++/*
++ * @p is still on this scheduler, so both writes succeed. Neither may reach the
++ * scheduler @p moves to.
++ */
++void BPF_STRUCT_OPS(sub_handoff_exit_task, struct task_struct *p,
++		    struct scx_exit_task_args *args)
++{
++	if (p->pid != target_pid)
++		return;
++
++	__sync_fetch_and_add(&nr_exit, 1);
++	if (!scx_bpf_task_set_priv(p, PRIV_MAGIC | (u32)p->pid))
++		__sync_fetch_and_add(&nr_exit_set_fail, 1);
++	if (!scx_bpf_task_set_dsq_vtime(p, VTIME_MAGIC))
++		__sync_fetch_and_add(&nr_exit_vtime_fail, 1);
++}
++
++s32 BPF_STRUCT_OPS_SLEEPABLE(sub_handoff_sub_attach,
++			     struct scx_sub_attach_args *args)
++{
++	return 0;
++}
++
++s32 BPF_STRUCT_OPS_SLEEPABLE(sub_handoff_init)
++{
++	arena_touch++;
++	sched_id = scx_bpf_sched_id();
++	return 0;
++}
++
++void BPF_STRUCT_OPS(sub_handoff_exit, struct scx_exit_info *ei)
++{
++	UEI_RECORD(uei, ei);
++}
++
++struct task_struct *bpf_task_from_vpid(s32 vpid) __ksym;
++
++/* p->pid is in the initial PID namespace, which user space may not be in */
++SEC("syscall")
++int set_target(void *ctx)
++{
++	struct task_struct *p = bpf_task_from_vpid(target_vpid);
++
++	if (!p)
++		return -ESRCH;
++	target_pid = p->pid;
++	bpf_task_release(p);
++	return 0;
++}
++
++SCX_OPS_CID_DEFINE(sub_handoff_ops,
++		   .select_cid		= (void *)sub_handoff_select_cid,
++		   .enqueue		= (void *)sub_handoff_enqueue,
++		   .init_task		= (void *)sub_handoff_init_task,
++		   .enable		= (void *)sub_handoff_enable,
++		   .exit_task		= (void *)sub_handoff_exit_task,
++		   .sub_attach		= (void *)sub_handoff_sub_attach,
++		   .init		= (void *)sub_handoff_init,
++		   .exit		= (void *)sub_handoff_exit,
++		   .flags		= SCX_OPS_SWITCH_PARTIAL,
++		   .name		= "sub_handoff");
+diff --git a/tools/testing/selftests/sched_ext/sub_handoff.c b/tools/testing/selftests/sched_ext/sub_handoff.c
+new file mode 100644
+index 000000000000..7951a78c829a
+--- /dev/null
++++ b/tools/testing/selftests/sched_ext/sub_handoff.c
+@@ -0,0 +1,288 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Verify that a task handed between a root scheduler and a sub-scheduler
++ * arrives with the p->scx.bpf_priv its new scheduler's ops.init_task() staged,
++ * and without the bpf_priv and dsq_vtime of the scheduler it left, even when
++ * that scheduler writes them from ops.exit_task().
++ *
++ * Copyright (c) 2026 Meta Platforms, Inc. and affiliates.
++ * Author: Changwoo Min <changwoo@igalia.com>
++ */
++#define _GNU_SOURCE
++#include <bpf/bpf.h>
++#include <errno.h>
++#include <limits.h>
++#include <sched.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/wait.h>
++#include <unistd.h>
++#include <scx/common.h>
++
++#include "cgroup_util.h"
++#include "scx_test.h"
++#include "util.h"
++#include "sub_handoff.bpf.skel.h"
++
++#ifndef SCHED_EXT
++#define SCHED_EXT	7
++#endif
++
++/* As long as the longest sched_ext watchdog timeout */
++#define WAIT_TIMEOUT_MS	30000
++
++struct sub_handoff_ctx {
++	struct sub_handoff *root_skel;
++	struct sub_handoff *sub_skel;
++	char sub_cg[PATH_MAX];
++	u64 sub_cgid;
++	bool cg_created;
++};
++
++/* Wait until *@ptr reaches @val, return its last value */
++static u64 wait_u64(u64 *ptr, u64 val)
++{
++	u64 deadline = scx_test_now_ns() + WAIT_TIMEOUT_MS * 1000000ULL;
++	u64 v;
++
++	while ((v = __atomic_load_n(ptr, __ATOMIC_ACQUIRE)) < val &&
++	       scx_test_now_ns() < deadline)
++		usleep(1000);
++	return v;
++}
++
++static void cleanup(void *ctx_ptr)
++{
++	struct sub_handoff_ctx *ctx = ctx_ptr;
++
++	sub_handoff__destroy(ctx->sub_skel);
++	sub_handoff__destroy(ctx->root_skel);
++	if (ctx->cg_created)
++		cg_destroy(ctx->sub_cg);
++	free(ctx);
++}
++
++static enum scx_test_status setup(void **ctx_ptr)
++{
++	struct sub_handoff_ctx *ctx;
++	char root[PATH_MAX];
++
++	if (!__COMPAT_struct_has_field("sched_ext_ops", "sub_cgroup_id")) {
++		printf("SKIP: sub-schedulers not supported\n");
++		return SCX_TEST_SKIP;
++	}
++
++	if (cg_find_unified_root(root, sizeof(root), NULL)) {
++		printf("SKIP: cgroup v2 root not found\n");
++		return SCX_TEST_SKIP;
++	}
++
++	ctx = calloc(1, sizeof(*ctx));
++	SCX_FAIL_IF(!ctx, "Failed to allocate context");
++
++	/*
++	 * SCX_ENUM_INIT() exits the process if vmlinux BTF can't be loaded, so
++	 * run it before creating the cgroup that would then be left behind.
++	 */
++	ctx->root_skel = sub_handoff__open();
++	ctx->sub_skel = sub_handoff__open();
++	if (!ctx->root_skel || !ctx->sub_skel) {
++		cleanup(ctx);
++		SCX_FAIL("Failed to open skels");
++	}
++	SCX_ENUM_INIT(ctx->root_skel);
++	SCX_ENUM_INIT(ctx->sub_skel);
++
++	if (snprintf(ctx->sub_cg, sizeof(ctx->sub_cg), "%s/scx_sub_handoff_%d",
++		     root, getpid()) >= (int)sizeof(ctx->sub_cg)) {
++		cleanup(ctx);
++		SCX_FAIL("Sub cgroup path too long");
++	}
++	if (cg_create(ctx->sub_cg)) {
++		cleanup(ctx);
++		SCX_FAIL("Failed to create sub cgroup (%d)", errno);
++	}
++	ctx->cg_created = true;
++
++	ctx->sub_cgid = scx_test_cgroup_id(ctx->sub_cg);
++	if (!ctx->sub_cgid) {
++		cleanup(ctx);
++		SCX_FAIL("Failed to read sub cgroup ID");
++	}
++
++	if (sub_handoff__load(ctx->root_skel)) {
++		cleanup(ctx);
++		SCX_FAIL("Failed to load root skel");
++	}
++
++	ctx->sub_skel->struct_ops.sub_handoff_ops->sub_cgroup_id = ctx->sub_cgid;
++	if (sub_handoff__load(ctx->sub_skel)) {
++		cleanup(ctx);
++		SCX_FAIL("Failed to load sub skel");
++	}
++
++	*ctx_ptr = ctx;
++	return SCX_TEST_PASS;
++}
++
++static int set_target(struct sub_handoff *skel, pid_t pid)
++{
++	skel->bss->target_vpid = pid;
++	return scx_test_run_prog(skel->progs.set_target);
++}
++
++static enum scx_test_status handoffs(struct sub_handoff_ctx *ctx, pid_t pid,
++				     struct bpf_link **root_link,
++				     struct bpf_link **sub_link)
++{
++	struct sub_handoff__bss *root = ctx->root_skel->bss;
++	struct sub_handoff__bss *sub = ctx->sub_skel->bss;
++	struct sched_param param = {};
++	u64 nr_enable;
++
++	SCX_FAIL_IF(set_target(ctx->root_skel, pid),
++		    "Failed to set the root's target");
++	SCX_FAIL_IF(set_target(ctx->sub_skel, pid),
++		    "Failed to set the sub-scheduler's target");
++
++	*root_link = bpf_map__attach_struct_ops(ctx->root_skel->maps.sub_handoff_ops);
++	SCX_FAIL_IF(!*root_link, "Failed to attach root scheduler");
++
++	/* Step 1: Move the target to the sub-cgroup */
++	SCX_FAIL_IF(cg_enter(ctx->sub_cg, pid), "Failed to move target into sub cgroup");
++
++	/*
++	 * %SCX_OPS_SWITCH_PARTIAL takes only SCHED_EXT tasks. Switching the
++	 * target makes the root, the only scheduler yet, enable it and set its
++	 * bpf_priv.
++	 */
++	SCX_FAIL_IF(sched_setscheduler(pid, SCHED_EXT, &param),
++		    "Failed to switch the target to SCHED_EXT (%d)", errno);
++	nr_enable = wait_u64(&root->nr_enable, 1);
++	SCX_EQ(nr_enable, 1);
++
++	/* Step 2: Attaching the sub-scheduler hands the target over */
++	*sub_link = bpf_map__attach_struct_ops(ctx->sub_skel->maps.sub_handoff_ops);
++	if (!*sub_link && errno == EOPNOTSUPP) {
++		printf("SKIP: sub-schedulers not supported\n");
++		return SCX_TEST_SKIP;
++	}
++	SCX_FAIL_IF(!*sub_link, "Failed to attach sub scheduler (%d)", errno);
++
++	/*
++	 * The sub-scheduler's ops.init_task() runs while the target is still on
++	 * the root. It sees the root's bpf_priv and stages its own. The root
++	 * then exits the target, and its ops.exit_task() sets bpf_priv and
++	 * dsq_vtime. The handoff must replace the former with the staged value
++	 * and clear the latter, so the sub-scheduler's ops.enable() must see
++	 * only its own staged value.
++	 */
++	nr_enable = wait_u64(&sub->nr_enable, 1);
++	SCX_EQ(nr_enable, 1);
++	/* The sub-scheduler's ops.init_task() found the target on the root */
++	SCX_GT(root->sched_id, 0);
++	SCX_GT(sub->sched_id, root->sched_id);
++	SCX_EQ(sub->init_owner_id, root->sched_id);
++	SCX_EQ(sub->nr_init, 1);
++	SCX_EQ(sub->nr_init_priv, 1);
++	SCX_EQ(sub->nr_init_own, 0);
++	SCX_EQ(sub->nr_init_set, 1);
++	SCX_EQ(root->nr_exit, 1);
++	SCX_EQ(root->nr_exit_vtime_fail, 0);
++	SCX_EQ(root->nr_exit_set_fail, 0);
++	SCX_EQ(sub->nr_enable_unstaged, 0);
++	SCX_EQ(sub->nr_stale_vtime, 0);
++
++	/* Step 3: Detaching the sub-scheduler hands the target back */
++	SCX_ASSERT_ALIVE(ctx->sub_skel, uei);
++	bpf_link__destroy(*sub_link);
++	*sub_link = NULL;
++
++	/*
++	 * The same checks in the other direction, from the sub-scheduler's
++	 * ops.exit_task() to the root's second ops.enable(). The root's counters
++	 * also cover its first ops.init_task() and ops.enable(), when it loaded
++	 * and in step 1, where the target had no bpf_priv yet and the root's
++	 * staged value was installed when it loaded.
++	 */
++	nr_enable = wait_u64(&root->nr_enable, 2);
++	SCX_EQ(nr_enable, 2);
++	SCX_FAIL_IF(!SCX_TIMED_WAIT_UEI(ctx->sub_skel, uei, WAIT_TIMEOUT_MS),
++		    "Sub-scheduler didn't exit");
++	SCX_EQ(ctx->sub_skel->data->uei.kind, EXIT_KIND(SCX_EXIT_UNREG));
++	SCX_EQ(root->nr_enable_set_fail, 0);
++	SCX_EQ(sub->nr_enable_set_fail, 0);
++	/* The root's second ops.init_task() found the target on the sub-scheduler */
++	SCX_EQ(root->init_owner_id, sub->sched_id);
++	SCX_EQ(root->nr_init, 2);
++	SCX_EQ(root->nr_init_priv, 1);
++	SCX_EQ(root->nr_init_own, 0);
++	SCX_EQ(root->nr_init_set, 2);
++	SCX_EQ(sub->nr_exit, 1);
++	SCX_EQ(sub->nr_exit_vtime_fail, 0);
++	SCX_EQ(sub->nr_exit_set_fail, 0);
++	SCX_EQ(root->nr_enable_unstaged, 0);
++	SCX_EQ(root->nr_stale_vtime, 0);
++	SCX_EQ(root->nr_enable_not_own, 0);
++	SCX_EQ(sub->nr_enable_not_own, 0);
++
++	/* Neither handoff may have made the root exit with an error */
++	SCX_ASSERT_ALIVE(ctx->root_skel, uei);
++	return SCX_TEST_PASS;
++}
++
++static enum scx_test_status run(void *ctx_ptr)
++{
++	struct sub_handoff_ctx *ctx = ctx_ptr;
++	struct bpf_link *root_link = NULL, *sub_link = NULL;
++	enum scx_test_status status;
++	int pfd[2];
++	pid_t pid;
++	char c;
++
++	SCX_FAIL_IF(pipe(pfd), "Failed to create pipe (%d)", errno);
++
++	/* The target sleeps through the handoffs and exits when the pipe closes */
++	pid = fork();
++	if (pid < 0) {
++		close(pfd[0]);
++		close(pfd[1]);
++		SCX_FAIL("Failed to fork target (%d)", errno);
++	}
++	if (pid == 0) {
++		close(pfd[1]);
++		_exit(read(pfd[0], &c, 1) == 0 ? 0 : 1);
++	}
++	close(pfd[0]);
++
++	if (scx_test_wait_pid_sleeping(pid, WAIT_TIMEOUT_MS)) {
++		status = handoffs(ctx, pid, &root_link, &sub_link);
++	} else {
++		SCX_ERR("Target didn't go to sleep");
++		status = SCX_TEST_FAIL;
++	}
++	if (status != SCX_TEST_PASS && UEI_EXITED(ctx->root_skel, uei))
++		SCX_ERR("Root scheduler exited (kind=%llu): %s",
++			(unsigned long long)ctx->root_skel->data->uei.kind,
++			ctx->root_skel->data->uei.msg);
++	if (status != SCX_TEST_PASS && UEI_EXITED(ctx->sub_skel, uei))
++		SCX_ERR("Sub-scheduler exited (kind=%llu): %s",
++			(unsigned long long)ctx->sub_skel->data->uei.kind,
++			ctx->sub_skel->data->uei.msg);
++
++	bpf_link__destroy(sub_link);
++	bpf_link__destroy(root_link);
++	close(pfd[1]);
++	waitpid(pid, NULL, 0);
++	return status;
++}
++
++struct scx_test sub_handoff = {
++	.name = "sub_handoff",
++	.description = "Verify that sub-scheduler handoffs reset the task fields",
++	.setup = setup,
++	.run = run,
++	.cleanup = cleanup,
++};
++REGISTER_SCX_TEST(&sub_handoff)
+-- 
+2.56.1
+
