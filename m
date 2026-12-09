@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830925;
-	b=GfpehbMrJcC11FfjRIMv/rxG727gJIH5kH8t58+jzmnROtlLazqVIrWcLcXDBR6SUMWP
-	 YpDg+RDZlbgHy2NZ8nYRfpiFQh7cVJWSxIU893k+TyXunCcwo329LDDl7fCXd3Y0v+bI4
-	 Pl6+wW9VoEwopte5rrcRhP4o7zuv3QikPJcioVGipyfsv+YkgUwXOLjgDMtcYb2AVidMa
-	 r3ecRN49Hjs/j4ge4IoQb1TxstnEmTwJPgJyY9Jo0wt4ah3git3fhDRbNCEzoNsr4DwPh
-	 NR/tSP9JaJQpVZDniIeHdHfOpcRUsko2IidXdS0IH+uOQY23SUURtVL5L76zhu+oWlg==
+	t=1796830994;
+	b=IBuQfJ6S0wQ0Og8dxv/uCNDrMTQtTqIW+uVL7PJDBEU/uD7IlCzfUhpsLfrsCbQOrX5D
+	 tGEmVBaREggSVH2JdOxeZKl5EgIKMj41gKV43zMrUvQXYDmQ3m1fxzaqnBIXoU9dr0F3a
+	 roqxeInYo+pVMik0PCwhCuuRFNhBPX7+Nn9UZA0u5y/6vrXpUtHuMAp7SI+wr4lYYB/sO
+	 fnJwfUdryJg0tQL+wzH5yv6xIJ7ucIdi7GGuD7G6r9p3segitPUhbZlNEjOcNeATcj6p1
+	 c8bZKCZQrSXwKe2hcP6OditsPc58dosJP3ONgpyf0h7ifJHGMN3cSFcSrcJxoXlAPFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830925;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=4JinpXKa1xpoAJ+5CmkUI9kq7EniCvfKvV3XdLuqRTg=;
-	b=x/iyD1dXm9a6Q/dC25SNVm3BHBl2oNJvINtvCpYnhVi4Lg3r8ai7nOoiIMOoWRZn41tv
-	 UmExmpAHb31Eo5tNlDN5EWf/Er8bf4MkttBWIva6WYRGLxtXmCVLUoSqupLxptCStxCFM
-	 gyF5eneQix2uECX7RZiW/GsP4G0/WtdpZAtDKkJquyAVt6z1LXKKwiy0QtJ46vs5mbP7N
-	 63KRJmdrWBwtu1b1B3Ld7X+ibuFUjb5e7HLsaOT6kb8snYtN9OJBqkfzAOti1PevgSDut
-	 Ir8n8ZmsF1O4RFPTRLhkQBXilaGpeGpqOi0OTHspp6vz+07mf9ifa++I/VdsgiBaQBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830994;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vHsYEwTvhRVIRPt02WuJ/jzgl+zIOUJP90YE8T+yy1Y=;
+	b=ajiEzG64b1atjMtGFu0BB4s8DWMiR0Fa8SHJLmXnCWnu7NbgghFzhU3oeWqNOYcBOpyL
+	 N5IEEWjwlrxnGupssTnfFeG5d7usHFM9jbkZKamQc6/CGjzUx9Qdcqy4fzv7RnX72Rnp3
+	 gu4BgYlCtD3og1e0uBX2Q9amSnp8SNnchunzaxMVY5txqa7hQvQDIXZzmTErUnuBcgVbz
+	 6V1WT6Hu+VqSZ8IeCMHGwFLoT3ysBCRaHnRq6gGLPcxuP8dBYsau60FCA5G4M0M+rKELD
+	 f73mdsygsynPOYGXgtRYMRhiD6Hfpdr59pKvDe+838ySaBLtX1bEzK9PBMoen+IRGFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+BvQ4tk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSg6SDqP;
+	arc=none smtp.remote-ip=95.215.58.106
+Received: from mta1.migadu.com (out-106.mta1.migadu.com [95.215.58.106])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3226606A31D;
-	Wed,  9 Dec 2026 15:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BA3606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:43:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6BA3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+BvQ4tk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6CE41F00A04;
-	Wed,  9 Dec 2026 15:42:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830925;
-	bh=4JinpXKa1xpoAJ+5CmkUI9kq7EniCvfKvV3XdLuqRTg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=W+BvQ4tkKzWdng2QbL4QlgApFrTWEoNTLYfsHP+c66TtpOCvIUXwVVChks92uYhlj
-	 qikdC9tqvOWzc0f7Kg0yuoOhnenvHaDarafBQrHa3U832uucwotDG7sGtRsZnYe9M/
-	 aGsLvSspzkAIOhfEVOtFUr8SNlkaN3Nv41BjwEk0fvAHxGScVp6GHVTBODeZ+wAIG3
-	 z4LVDUJy4byQK6N44Fv2xWEArkJfx4cMtG7Qy2FORCuHiM0vyWUsdB7ByKTa46d1xs
-	 XvwYTt6FAS4n9P45wdYmefANX/lKdyyvdUw+TD5kJ7jDhR8EiTgWsonpG0REPyH2/t
-	 ///skkx2HTSnQ==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
- Ulf Hansson <ulfh@kernel.org>, mfd@lists.linux.dev, 
- linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
-References: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
-Subject: Re: (subset) [PATCH v3] mfd/regulator: db8500-prcmu: Remove EPOD
- regulators
-Message-Id: <179683092204.84586.11895971374255634255.b4-ty@b4>
-Date: Wed, 09 Dec 2026 15:42:02 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZSg6SDqP
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BPN7eEC4nu7tk2lhEVtmQOnGk7U7GuiIoZCnZM/vp10=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796830991; v=1; x=1797435791;
+ b=ZSg6SDqP+snjmcMMvcp2MM2nd+TQ86/q0S3IfXMI8NAYtndn9qk5pcmTIrxnep9x5LzH5GuI
+ I4MzB1yOkvVz/ibdGlMq72SBgc1NClFDLa6o/UB+XaEEg4PSdUgBcYjRwW3oIkYiUh1f8qUhcXB
+ 28ghY7MxdI07a3T7mZ8xTe7I=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7ac59f1116f23eae;
+	Wed, 09 Dec 2026 15:43:11 +0000
+X-Mizu-Trace-ID: 7ac59f1116f23eae
+X-Migadu-Flow: FLOW_OUT
+From: Leon Hwang <leon.hwang@linux.dev>
+To: "Jia Zhu" <zhujia.zj@bytedance.com>
+Cc: Leon Hwang <leon.hwang@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Petr Mladek <pmladek@suse.com>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Aaron Tomlin <atomlin@atomlin.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] Partially revert "hung_task: dump blocker task if it is not hung"
+Date: Wed,  9 Dec 2026 23:41:57 +0800
+Message-ID: <20261209154232.82285-1-leon.hwang@linux.dev>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261209115056.58598-1-zhujia.zj@bytedance.com>
+References: <20261209115056.58598-1-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,21 +74,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, 02 Dec 2026 11:05:19 +0100, Linus Walleij wrote:
-> Remove the obsolete DB8500 PRCMU regulator drivers.
-> 
-> Drop the regulator build hooks and the db8500-prcmu-regulators MFD
-> cell now that EPODs are power domains.
-
-Applied, thanks!
-
-[1/1] mfd/regulator: db8500-prcmu: Remove EPOD regulators
-      commit: cd78a5e6eac2b5aa356f67aa7a24bbad41ec44cb
-
---
-Lee Jones [李琼斯]
-
+On Wed,  9 Dec 2026 19:50:56 +0800, "Jia Zhu" <zhujia.zj@bytedance.com> wro=
+te:=0D
+> This partially reverts commit 1440648c0fee ("hung_task: dump blocker=0D
+> task if it is not hung").=0D
+=0D
+Looking back at the discussion in [1], this patch reintroduces the=0D
+duplicate task dumps that commit 1440648c0fee intended to eliminate.=0D
+=0D
+I'm fine with the occasional duplicate dump. The warning budget can run=0D
+out before the blocker gets its own report, so it makes sense to print=0D
+its stack alongside the blocked task.=0D
+=0D
+We can revisit the duplicate dump issue later.=0D
+=0D
+[1] https://lore.kernel.org/all/tfzs3z7yjs6ppobm53hxwjzhhptgq2aqc2obylblz5r=
+k7mdstg@bkas4xcq66xk/=0D
+=0D
+Acked-by: Leon Hwang <leon.hwang@linux.dev>=0D
+=0D
+>=0D
+> Skipping the blocker dump in debug_show_blocker() when the blocker is=0D
+> also hung assumes the outer scan will report it later. However, if=0D
+> earlier tasks exhaust hung_task_warnings_budget first, the hung=0D
+> blocker's stack trace is never printed (~21%-60% of hung-owner scans in=0D
+> our production logs).=0D
+>=0D
+> Since hung_task_warnings already bounds total output per stall, always=0D
+> dump the blocker in debug_show_blocker() again, while keeping the=0D
+> task_is_hung() helper now used by check_hung_uninterruptible_tasks().=0D
+>=0D
+> Fixes: 1440648c0fee ("hung_task: dump blocker task if it is not hung")=0D
+> Cc: stable@vger.kernel.org=0D
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>=0D
+> ---=0D
+> Link: https://lore.kernel.org/r/20261207051706.25100-1-zhujia.zj@bytedanc=
+e.com=0D
+>=0D
+>  kernel/hung_task.c | 15 ++++++---------=0D
+>  1 file changed, 6 insertions(+), 9 deletions(-)=0D
+>=0D
+> diff --git a/kernel/hung_task.c b/kernel/hung_task.c=0D
+> index b8554aedc589b..04376028e7968 100644=0D
+> --- a/kernel/hung_task.c=0D
+> +++ b/kernel/hung_task.c=0D
+> @@ -146,7 +146,7 @@ static bool task_is_hung(struct task_struct *t, unsig=
+ned long timeout)=0D
+>  }=0D
+>=0D
+>  #ifdef CONFIG_DETECT_HUNG_TASK_BLOCKER=0D
+> -static void debug_show_blocker(struct task_struct *task, unsigned long t=
+imeout)=0D
+> +static void debug_show_blocker(struct task_struct *task)=0D
+>  {=0D
+>  	struct task_struct *g, *t;=0D
+>  	unsigned long owner, blocker, blocker_type;=0D
+> @@ -223,14 +223,12 @@ static void debug_show_blocker(struct task_struct *=
+task, unsigned long timeout)=0D
+>  			       t->pid, rwsem_blocked_by);=0D
+>  			break;=0D
+>  		}=0D
+> -		/* Avoid duplicated task dump, skip if the task is also hung. */=0D
+> -		if (!task_is_hung(t, timeout))=0D
+> -			sched_show_task(t);=0D
+> +		sched_show_task(t);=0D
+>  		return;=0D
+>  	}=0D
+>  }=0D
+>  #else=0D
+> -static inline void debug_show_blocker(struct task_struct *task, unsigned=
+ long timeout)=0D
+> +static inline void debug_show_blocker(struct task_struct *task)=0D
+>  {=0D
+>  }=0D
+>  #endif=0D
+> @@ -238,13 +236,12 @@ static inline void debug_show_blocker(struct task_s=
+truct *task, unsigned long ti=0D
+>  /**=0D
+>   * hung_task_info - Print diagnostic details for a hung task=0D
+>   * @t: Pointer to the detected hung task.=0D
+> - * @timeout: Timeout threshold for detecting hung tasks=0D
+>   * @this_round_count: Count of hung tasks detected in the current iterat=
+ion=0D
+>   *=0D
+>   * Print structured information about the specified hung task, if warnin=
+gs=0D
+>   * are enabled or if the panic batch threshold is exceeded.=0D
+>   */=0D
+> -static void hung_task_info(struct task_struct *t, unsigned long timeout,=
+=0D
+> +static void hung_task_info(struct task_struct *t,=0D
+>  			   unsigned long this_round_count)=0D
+>  {=0D
+>  	trace_sched_process_hang(t);=0D
+> @@ -274,7 +271,7 @@ static void hung_task_info(struct task_struct *t, uns=
+igned long timeout,=0D
+>  		pr_err("\"echo 0 > /proc/sys/kernel/hung_task_timeout_secs\""=0D
+>  			" disables this message.\n");=0D
+>  		sched_show_task(t);=0D
+> -		debug_show_blocker(t, timeout);=0D
+> +		debug_show_blocker(t);=0D
+>=0D
+>  		if (!hung_task_warnings_budget && !hung_task_call_panic)=0D
+>  			pr_info("hung_task: further per-task details suppressed until warning=
+ budget is reset (see sysctl kernel.hung_task_warnings)\n");=0D
+> @@ -351,7 +348,7 @@ static void check_hung_uninterruptible_tasks(unsigned=
+ long timeout)=0D
+>  			 */=0D
+>  			atomic_long_inc(&sysctl_hung_task_detect_count);=0D
+>  			this_round_count++;=0D
+> -			hung_task_info(t, timeout, this_round_count);=0D
+> +			hung_task_info(t, this_round_count);=0D
+>  		}=0D
+>  	}=0D
+>   unlock:=0D
