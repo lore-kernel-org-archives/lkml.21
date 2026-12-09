@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821576;
-	b=EXBUEFiR7wR7qlWJDDmeYEt4pWAm4CwCTssItbKBDOdCBjysiK7X2OUQuKwxjBBifkOq
-	 yr+fVUsJLgulmFm9fR2HLos1ct11l+bFiQmNnq0nDRlPccc8Y2iyzAc0sA/oMaU9fFSqR
-	 JyHDDauTOI7z+4T2AxIlSymaug2vzwU5wbo+yAe3AE+Hu5gcDZL+Sa0YQ7WTZHRkmHyFR
-	 b6d6zyc14DOhhC1+/KcSJW7i9jKzK11+TvvA5S8fT4+rma1IFxzXPfCxw8czXrFdNL+DA
-	 79dlgntL47CeFeFsIWuZ81e735n5vPBKdHPOBad2l3L0DXgt7E0u6Sp1zF2IIQDhiWg==
+	t=1796821592;
+	b=sq6Vbbel+tx+rgAFXBQJx9j9Tu+3L2KRVpEQ7HG/o1JJb5G8cwPjGihXSijcGAMJZjAT
+	 oxy6dXU1uDJdDXi1yRt9MskvlZBR0Soayo/HdsmEGLjGeVWjZqQZ6F+Qju1P2mk80hpWT
+	 NcTG94P6G/Ubh3AcpPVJkWTFZig+ypMmFBteLWBx2u3Xuts0kNgq+ljAwLIDXmfbEM6QJ
+	 CDaoWFYTEYVunptkaBydCypviBiT7FPQZD7doSFQbH8GoR0/1YFQZ/TLviLgn8+hya0l9
+	 XXo1pOpx11k2AIXNRkuX8F/5lYRXc0A3nJm/2MOl5L4d5KsVzzm4r1RcoPIBLh9Ow2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821576;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=CoQRtHxSPUQzlGyBjQ4q/uPWbdpethjUM+X4LPyoewA=;
-	b=unJ1/hn311RQtZHyqLesjIUod91lf6xQysDT20djwt3q4M4DsLRXbxBbNktYh31927fp
-	 8zPNORnPTT3zzbvgecV+QTV0Q3snUychPDnmMMFr/RNHowW21LTlhW/7PTWx7I7clYVc2
-	 omezk/06NxE0AxWydN1P/Ui+XV5p1W9YERcihYQZdZAv79td68Y+BzKQ1WBtiLV6e6KRl
-	 Ou3MwkVZNj/tqOTo2KWk/8/nk0uxO/IhCAKx4ZY47e+cG5M4GFacc4UN7swW0SCtczP83
-	 7m7ujXftIN59tsYD/V5apjggk048KDm6q5RP82Dkvbhz+No4QAPRAbQSCnSdzhHx+Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821592;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QYN3J3w97KRX4qVrcHn85Rr9g0a/HDmmLd/oP4apyRo=;
+	b=hv4zfrVsiTE818Iedqu7FRDrmyXz3th7/T17VyYyF2v5pdKg9Q65V2AY1E2vsWvRuFF8
+	 GXAJSLx9hfqdH5ULfLmbVCJLQEsLKymNB9ETNSotEsMp2EXyXWYZhhYmN2e9p0nhj/5+/
+	 ZV+xp0oNG+r/NvUoVpjcyEkPCso9rnlBQ8lc8k3xroTDGINfuVMzo2F05guruUbI1M4ou
+	 NkFcdN62BljCCAFfl4/kqvfJe5Ndfj6dI5ln5XNLA4shBX+Nr/+a8vuN7rgyu+kQvLGQg
+	 9v5yqjOQmVQYz/x4AhQkx7ZPaUhOAouaqNXWgszx0/9aS5MfV8A2k6WLzme4pq5OQqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2744606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:06:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2744606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8DxTNA+UhlruhMnAA--.2834S3;
-	Wed, 09 Dec 2026 21:06:06 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJDxBc09UhlrhjU7AA--.21947S3;
-	Wed, 09 Dec 2026 21:06:06 +0800 (CST)
-From: Tiezhu Yang <yangtiezhu@loongson.cn>
-To: Huacai Chen <chenhuacai@kernel.org>
-Cc: loongarch@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RFC 1/7] LoongArch: Make syscall table const
-Date: Wed,  9 Dec 2026 21:05:59 +0800
-Message-ID: <20261209130605.22237-2-yangtiezhu@loongson.cn>
-X-Mailer: git-send-email 2.42.0
-In-Reply-To: <20261209130605.22237-1-yangtiezhu@loongson.cn>
-References: <20261209130605.22237-1-yangtiezhu@loongson.cn>
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRtBPnFC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C91606A32D;
+	Wed,  9 Dec 2026 13:06:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRtBPnFC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B3751F0092B;
+	Wed,  9 Dec 2026 13:06:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796821592;
+	bh=QYN3J3w97KRX4qVrcHn85Rr9g0a/HDmmLd/oP4apyRo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=XRtBPnFC/XVwBwK/DDeExVTb42iz+uDyQiFGU/9t3X6cSQfXaS4nbN2oxkuZ+kwhl
+	 AD2lEMJOTKaQKKJSpICruKP+NUc4Wj+yyaCJfIeAKBkv5gE89U0eFE2kG9ZXCFFv9F
+	 tz94Kh5XMdxPdfzwh0LULYCXkiEf4txRA+pJVZFIy8713JNxpOeam1LuQAqi1iwrVb
+	 4W7gKtByz7PvxDuTV1rjAQQOP4sU1OCYd4+t0FyztVWAhpSIlmuIyNZV8LDquhrSVa
+	 ltGbz0o2bn0DFf1OhRKZtfR89FC9n86cJx78nBmwP0VJ2qTYhRCXGYVXiOh/lmquuT
+	 DUTIlsv0bqd/g==
+Subject: Re: [PATCH net] net: dsa: sja1105: Limit the bridge ageing time to
+ the MAXAGE range
+From: netdev-bot+sashiko@kernel.org
+To: weidongw@illinois.edu
+Cc: olteanv@gmail.com, andrew@lunn.ch, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, edumazet@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 13:06:31 +0000
+Message-ID: <179682159107.3148.17789623330508537543@kernel.org>
+In-Reply-To: <20261206-kbug-l1930-v1-1-5b2ee501f02c@illinois.edu>
+References: <20261206-kbug-l1930-v1-1-5b2ee501f02c@illinois.edu>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,79 +63,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJDxBc09UhlrhjU7AA--.21947S3
-X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoW7CFW7tryrWryfCFWxGr4ftFc_yoW8uFyDpF
-	yDAw1kKr4rW3WFyF9rAFyUWrs8Ja1DuF12q3WDKr15AwnrXa45Xr1DJasFqF18tay7GrWF
-	qrsayry3tF4DXagCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r126r13M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AK
-	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
-	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv
-	67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
-	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
-	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0x
-	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
-	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6x
-	kF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07jjpB-UUUUU=
 
-sys_call_table[] should never be modified at runtime. Mark it as const
-so that it is placed in the read-only data section, at least preventing
-modification of the syscall table at compile time for now and preparing
-for strict kernel RWX protection in the future.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Before:
-  $ sudo grep -w -E '(__start_rodata|__end_rodata|_sdata|_edata|sys_call_table)' /proc/kallsyms
-  9000000002390000 D _sdata
-  9000000002390000 D __start_rodata
-  90000000039b4000 D __end_rodata
-  9000000003c64420 D sys_call_table
-  9000000004bcfc00 R _edata
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-After:
-  $ sudo grep -w -E '(__start_rodata|__end_rodata|_sdata|_edata|sys_call_table)' /proc/kallsyms
-  9000000002390000 D _sdata
-  9000000002390000 D __start_rodata
-  9000000002f21100 D sys_call_table
-  90000000039b4000 D __end_rodata
-  9000000004bcec00 R _edata
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
- arch/loongarch/include/asm/syscall.h | 2 +-
- arch/loongarch/kernel/syscall.c      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+- [High] The new limit `ds->ageing_time_max = 0x7fff * 10` in
+  sja1105_setup() can be bypassed.
 
-diff --git a/arch/loongarch/include/asm/syscall.h b/arch/loongarch/include/asm/syscall.h
-index d9275010f548..a98aec1e1a6c 100644
---- a/arch/loongarch/include/asm/syscall.h
-+++ b/arch/loongarch/include/asm/syscall.h
-@@ -18,7 +18,7 @@
- #include <asm/ptrace.h>
- #include <asm/unistd.h>
- 
--extern void *sys_call_table[];
-+extern void * const sys_call_table[];
- 
- static inline long syscall_get_nr(struct task_struct *task,
- 				  struct pt_regs *regs)
-diff --git a/arch/loongarch/kernel/syscall.c b/arch/loongarch/kernel/syscall.c
-index 62264e422467..1a2a6acd3243 100644
---- a/arch/loongarch/kernel/syscall.c
-+++ b/arch/loongarch/kernel/syscall.c
-@@ -43,7 +43,7 @@ SYSCALL_DEFINE6(mmap2, unsigned long, addr, unsigned long, len, unsigned long,
- 	return ksys_mmap_pgoff(addr, len, prot, flags, fd, offset >> (PAGE_SHIFT - 12));
- }
- 
--void *sys_call_table[__NR_syscalls] = {
-+void * const sys_call_table[__NR_syscalls] = {
- 	[0 ... __NR_syscalls - 1] = sys_ni_syscall,
- #ifdef CONFIG_32BIT
- #include <asm/syscall_table_32.h>
+--
+
+net: dsa: sja1105: Limit the bridge ageing time to the MAXAGE range
+
+This patch sets ds->ageing_time_max in sja1105_setup() to the largest
+value the 15-bit MAXAGE field can hold (in units of 10 ms). The goal is
+for the DSA core to reject ageing times that don't fit with -ERANGE,
+instead of truncating them silently.
+
+> diff --git a/drivers/net/dsa/sja1105/sja1105_main.c b/drivers/net/dsa/sja1105/sja1105_main.c
+> index 06be555b08351..a99a43fc57fbd 100644
+> --- a/drivers/net/dsa/sja1105/sja1105_main.c
+> +++ b/drivers/net/dsa/sja1105/sja1105_main.c
+> @@ -3100,6 +3100,9 @@ static int sja1105_setup(struct dsa_switch *ds)
+>  	ds->mtu_enforcement_ingress = true;
+>  	ds->assisted_learning_on_cpu_port = true;
+>  
+> +	/* MAXAGE is a 15-bit field in units of 10 ms */
+> +	ds->ageing_time_max = 0x7fff * 10;
+> +
+
+[Severity: High]
+Can very large ageing times get past this limit? The commit message
+says "the core rejects values that do not fit with -ERANGE". However,
+dsa_port_ageing_time() in net/dsa/port.c converts the value into an
+unsigned int before dsa_switch_ageing_time() compares it:
+
+net/dsa/port.c:dsa_port_ageing_time() {
+	unsigned long ageing_jiffies = clock_t_to_jiffies(ageing_clock);
+	unsigned int ageing_time = jiffies_to_msecs(ageing_jiffies);
+    ...
+}
+
+The inline jiffies_to_msecs() returns unsigned int, so any millisecond
+value of 2^32 or more wraps.
+
+The bridge accepts IFLA_BR_AGEING_TIME as an unbounded u32 in
+centiseconds. Take this command on a 64-bit kernel with HZ=1000:
+
+  ip link set br0 type bridge ageing_time 429496830
+
+This reaches DSA as 4294968300 ms, which wraps to 1004 ms. A value of
+429496730 wraps to 4 ms.
+
+Both wrapped values then pass the new check:
+
+net/dsa/switch.c:dsa_switch_ageing_time() {
+    ...
+	if (ds->ageing_time_max && ageing_time > ds->ageing_time_max)
+		return -ERANGE;
+    ...
+}
+
+sja1105_set_ageing_time() then programs MAXAGE as 100 (1 s) or 0,
+reloads the static config, and returns success. Meanwhile br->ageing_time
+holds the ~50 day value. Isn't that the "truncated to a much shorter one,
+or to zero, while the request succeeds" behaviour the commit message
+says is removed?
+
+This is not limited to 64-bit. On 32-bit with HZ=100 or HZ=250, the
+(MSEC_PER_SEC / HZ) * j multiplication in jiffies_to_msecs() also
+overflows before clock_t_to_jiffies() saturates. For example, with
+HZ=250 and c=429496830, j is 1073742075, and 4 * j wraps to 1004.
+
+The bridge join path hits the same wrap:
+
+dsa_port_switchdev_sync_attrs()
+  dsa_port_ageing_time(dp, br_get_ageing_time(br))
+
+So a sja1105 port can join a bridge that already has such an ageing
+time, and the shortened value gets programmed.
+
+The wraparound itself is in net/dsa/port.c and predates this patch. Still,
+the guarantee this patch claims depends on it. Could the clock_t to ms
+conversion in dsa_port_ageing_time() be done in u64, returning -ERANGE
+when the result exceeds UINT_MAX, before the min/max comparison? Or
+should the commit message be adjusted to describe what the limit
+actually covers?
+
+>  	return 0;
+>  
+>  out_devlink_teardown:
+
 -- 
-2.42.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206-kbug-l1930-v1-1-5b2ee501f02c%40illinois.edu
