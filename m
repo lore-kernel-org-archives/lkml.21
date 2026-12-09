@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830079;
-	b=opF1l5D2fOMw5cYBiaI2+OAVf4gQJeu4d+FQlolKfKfnyPbFmwN9ew7LaCXWhrCoSwFt
-	 Z1SfDKxS5xjxFRdOHwm/z18p4td6mYgDn8HPAQvM0jit9JNXTTUlzOc60/id4iP+fYYrn
-	 gWRQ968MvrFNoHoj1j+C6y9dHAZVe9bv5/OT8zr23+sA9z43VWmuSvuEwqIlEiErUWWJI
-	 Hsfc8FNseSjYC9j5Q9kORQ1emsx+JeeYqKZMMsezNPorJvzPodL7gyB9BCT2+OXecRbkT
-	 p69t/WP2m4vkBYHz0KrCY3An7JFEGaZ6hRAutvx9Gxr6LFkhaK6BHOfXxzVM42TXZOg==
+	t=1796830084;
+	b=fBIGFbDTvXyjwHZHlSAq3uxTJrBwcOIoEp/3mFv1dfw+X8ab37wyI7HDt3q1mH4MPwYs
+	 SVxFmKJlQT+DTAXlKUjRM9mJaFQo6JxZi4L6krk1LxG2QTDA0+VmvlSjDnw+yTPkn5rsM
+	 x5nomBkAwPBQcV1AGjBlNYfo4pPrnVJOJ/r2v2LbiYq96gLE3tJfBg08tdeoU3OAC6vvK
+	 m3+q0MGrd9jd0Yim6sYhr3NY4eSZr/cGklrgn3lEYosICsoXzPqqYdjLlU75cC++vI0uP
+	 HG1a5PMuIESEYFny+EhL4rneIm2Hgs9FdexBOCD41OsfMC+vJrRFv4Sulqjy6ouhkwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830079;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=yeT5DmrRBHnHzcMUirJzyfnMFSqTb+CUNh9SMK18a/4=;
-	b=m3pe3Hiy+jSogk5WrEWaN8ZUXk0nPhpqaqy2awL/BjNSHQvizCNARDTe+tFzeeIRNFHx
-	 sAr17OrUuT9oYg+ggI4mXayB8ffY+V4a+jxAWCC61SKLE1x9xo7rygYVexaxGAMJ8XNrv
-	 WHVQWci7mWR7fK3pJMocV4YmtH8LcE/pIiVa9hR119YdAN/l5CGBOsGBOFguqOakPwVb5
-	 MAnq5tKIYl8kKIzLDp2t7+RWavrkjkIYh8fL0JAFZz037P2JW/J0f/Dgi3seaw1/XL86o
-	 Kqf+HdykwVZuUjKqE9l2AKrv9dMeyhuAi6K5lvYPzDx8xOfQElixWpVzMl5L91jV12Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830084;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tJI68iTqFD/GFZzhoTXjOWxvzuTAgwuz3Y2OcPzbg8k=;
+	b=zNoLMI781znCTnlu8PhrlgSGXUEojzh2W/hr94YO+hSVxH4YOuZXhr2pmzu/JTkeDJfW
+	 LrrSAYpf0KcmCrscw6E06pyvzku3xRTh5SlZG9s7JTaVFvmLYn8IB/YI2Z6KJr1FxAGCj
+	 cThL2JkOSkiQDZ6nb89O2A8/2zugJqg071LKL1Fy/K0gI2n78RXSdipkOaUzYd9g2uF7g
+	 jZN+k1Ap3mFTj6CzBaHx+kO7qvy1HQvLmxgH4iD60hupEMxnBnzsoPQv9s9wbKSMqPqVj
+	 5ror3GFwTM2Hmzfs09bydqxxR+gHV62aiCXkXgpJLDN6Z57b294vXYRmtIMp0L6LCGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98BD8606A687;
-	Wed,  9 Dec 2026 15:27:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98BD8606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4Gjdr6F;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC0C5606A33B;
+	Wed,  9 Dec 2026 15:28:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=AR5teQ5I
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 02DE2143D;
-	Wed,  9 Dec 2026 07:27:55 -0800 (PST)
-Received: from [10.57.33.5] (unknown [10.57.33.5])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 064AB3F632;
-	Wed,  9 Dec 2026 07:27:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796830077; bh=ZpZ7sqt1tQRzdr5FkzL2p0fJKkA+sju1xZIaL+JGSjA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=AR5teQ5IoMfGpj0XuuXobqFcDhOhFiPOMZI7tTlWD38a7wBBiRDxs8KQzz+ydK8j3
-	 P6ULzUfi18IbVxyAuBGEqHEr3f2zA5k+Qpu2C9U1C8Nm6Pnh6yssnYjI9s/hvTnhyc
-	 /xh7DOQn9ZGWUXKGKkTZH9gl9Ct1CyBTROIf9fU0=
-Message-ID: <bcec7c73-cd16-460a-96ec-240c3165f3af@arm.com>
-Date: Wed, 9 Dec 2026 15:27:50 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4Gjdr6F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8CC51F00A10;
+	Wed,  9 Dec 2026 15:28:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796830084;
+	bh=tJI68iTqFD/GFZzhoTXjOWxvzuTAgwuz3Y2OcPzbg8k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=K4Gjdr6FNaUOWiOQkNOl6pk7dLUcjLBGlSOKL4hYbwzfKC/3wbbCCEwfr3ilMfmC6
+	 K6C7bF/1KgBHf/hxXQwLIHWMAeqwlTT1hJ3O80Jr17RWNZrrnKtqRqy+kv51iH7G4u
+	 tEwmq802BsjtG0fXkIg1dSVnCoLzjE37UMPlE5g3mLJwA8/Fe24vpSIJs61ZkOnM/Q
+	 EYwuJY8MdxiCplRQAPtVQrs7AoC9ihEgEDaRCsRQEszdQP9vHuLq3rS9WVICny4at6
+	 5HQQfZK24QlvcNX9Wumi+gKSpcHatEr4QMXIpgaj58Zclp2nj0dx4SBNDbMo+zQnl4
+	 8JvUYKP8gR4VA==
+Message-ID: <2bb6a02b-39a3-4f59-92a1-d6b62141428b@kernel.org>
+Date: Wed, 9 Dec 2026 16:28:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,220 +52,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 06/11] KVM: arm64: CCA: Destroy RTTs
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
- Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>
-References: <20261204115725.45272-1-steven.price@arm.com>
- <20261204115725.45272-7-steven.price@arm.com>
- <20261207110358.00003dbf@oss.qualcomm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261207110358.00003dbf@oss.qualcomm.com>
+Subject: Re: [PATCH v2 4/5] ASoC: rt5651: Don't disable the IRQ twice when
+ disabling jack detection
+To: shyckless@gmail.com, lgirdwood@gmail.com, broonie@kernel.org
+Cc: liam.r.girdwood@linux.intel.com, yung-chuan.liao@linux.intel.com,
+ linux-kernel@vger.kernel.org, cezary.rojewski@intel.com, tiwai@suse.com,
+ pierre-louis.bossart@linux.dev, kai.vehmanen@linux.intel.com,
+ linux-sound@vger.kernel.org, oder_chiou@realtek.com, perex@perex.cz,
+ peter.ujfalusi@linux.intel.com
+References: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
+ <20261209-intel-jack-exit-v2-4-cb56a8ceec71@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261209-intel-jack-exit-v2-4-cb56a8ceec71@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 07/12/2026 19:03, Jonathan Cameron wrote:
-> On Fri,  4 Dec 2026 11:57:13 +0000
-> Steven Price <steven.price@arm.com> wrote:
+Hi,
+
+On 9-Dec-26 13:39, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
 > 
->> The RMM owns the stage 2 page tables for a realm, and KVM must request
->> that the RMM creates/destroys entries as necessary. The physical pages
->> to store the page tables are delegated to the realm as required, and can
->> be undelegated when no longer used.
->>
->> Creating new RTTs is the easy part, destroying them is a little more
->> tricky. The result of realm_rtt_destroy() can be used to effectively
->> walk the tree and destroy the entries (undelegating pages that were
->> given to the realm).
->>
->> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. Unmap
->> the protected IPA half, then use REALM_TERMINATE to move the Realm to
->> ZOMBIE. Destroy non-root RTTs before destroying the RD. Unprotected
->> entries are not live and need no explicit unmap. Undelegate the root
->> RTTs only after the RD has gone away.
->>
->> Signed-off-by: Steven Price <steven.price@arm.com>
->>
+> The rt5651 IRQ is requested with IRQF_NO_AUTOEN and is enabled only by
+> rt5651_enable_jack_detect(), once a jack-detect source has been set up.
+> rt5651_disable_jack_detect() calls disable_irq() unconditionally, so a
+> set_jack(NULL) while jack detection is already off leaves the IRQ with
+> an extra disable depth. The next enable_irq() then doesn't enable it and
+> jack detection stays dead until the driver is reloaded.
 > 
-> One of the corner cases below took more reasoning out than I think
-> it needs to.  Maybe for that unaligned last chunk an early exit
-> would be better than iterating off the end and relying on the final
-> call being a noop.
+> This happens with bytcr_rt5651 when the card is unbound after a system
+> suspend, before the deferred resume work has re-enabled jack detection:
+> the suspend_pre callback has already called set_jack(NULL), and the
+> exit callback added by the next patch calls it again.
 > 
-> More than possible I'm missing something though!
+> rt5651->hp_jack is only set when the IRQ gets enabled, so return early
+> if it is NULL, like rt5640 and es8316 do.
 > 
->> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
->> index ee16f5364b9a..f176ea9184d7 100644
->> --- a/arch/arm64/kvm/rmi.c
->> +++ b/arch/arm64/kvm/rmi.c
+> Sashiko pointed this out while reviewing the bytcr_rt5651 patch.
 > 
->> +
->>  static int realm_create_rtt_levels(struct realm *realm,
->>  				   unsigned long ipa,
->>  				   int level,
->> @@ -143,6 +167,125 @@ static int realm_create_rtt_levels(struct realm *realm,
->>  	return ret;
->>  }
->>  
->> +static int realm_destroy_rtt_level(struct realm *realm, int level,
->> +				   unsigned long start, unsigned long end)
->> +{
->> +	ssize_t map_size;
->> +	unsigned long addr, next_addr;
->> +
->> +	if (WARN_ON(level > KVM_PGTABLE_LAST_LEVEL))
->> +		return -EINVAL;
->> +
->> +	map_size = kvm_granule_size(level - 1);
->> +	if (WARN_ON(!IS_ALIGNED(start, map_size)))
->> +		return -EINVAL;
->> +
->> +	for (addr = start; addr < end; addr = next_addr) {
+> Fixes: 34c906ddacd2 ("ASoC: rt5651: Allow disabling jack-detect by calling set_jack(NULL)")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+
+Thanks, patch looks good to me:
+
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+
+Regards,
+
+Hans
+
+
+
+> ---
+> Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
+> with these codecs.
+> ---
+>  sound/soc/codecs/rt5651.c | 3 +++
+>  1 file changed, 3 insertions(+)
 > 
-> As previous up to you but you could do
+> diff --git a/sound/soc/codecs/rt5651.c b/sound/soc/codecs/rt5651.c
+> index 1115a1b14d1d..9983d81806cb 100644
+> --- a/sound/soc/codecs/rt5651.c
+> +++ b/sound/soc/codecs/rt5651.c
+> @@ -1971,6 +1971,9 @@ static void rt5651_disable_jack_detect(struct snd_soc_component *component)
+>  {
+>  	struct rt5651_priv *rt5651 = snd_soc_component_get_drvdata(component);
+>  
+> +	if (!rt5651->hp_jack)
+> +		return;
+> +
+>  	disable_irq(rt5651->irq);
+>  	rt5651_cancel_work(rt5651);
+>  
 > 
-> 	for (unsigned long addr = start;
-
-Ack.
-
->> +		phys_addr_t rtt_granule;
->> +		long ret;
->> +		unsigned long align_addr = ALIGN(addr, map_size);
->> +
->> +		next_addr = ALIGN(addr + 1, map_size);
->> +
->> +		if (next_addr > end || align_addr != addr) {
->> +			/*
->> +			 * The target range is smaller than what this level
->> +			 * covers, recurse deeper.
->> +			 */
->> +			ret = realm_destroy_rtt_level(realm,
->> +						      level + 1,
->> +						      addr,
->> +						      min(next_addr, end));
->> +			if (ret)
->> +				return ret;
->> +			continue;
-> 
-> I'm a little confused by this path. If next_addr > end is the reason we entered
-> here we destroy the next level, then when we continue here we set
-> addr = next_addr and there for come here again but this time addr is past end
-> as well which seems odd. Maybe if this is that end (rather than the start of
-> the loop where align_addr != addr applies) a break is appropriate?
-> 
-> I assume is functionally fine as is because that extra realm_destroy_rtt_level()
-> call will just be a noop.
-
-If next_addr > end then "continue" will process the 'for' iteration
-expression (addr = next_addr) and then test (addr < end) which will be
-false, so 'continue' is effectively the same as 'break'.
-
-So there's no extra realm_destroy_rtt_level() call. But this is perhaps
-not especially obvious - so I can put in an explicit:
-
-	if (next_addr >= end)
-		break;
-
->> +		}
->> +
->> +		ret = realm_rtt_destroy(realm, addr, level,
->> +					&rtt_granule, &next_addr);
->> +		if (ret < 0)
->> +			return ret;
->> +
->> +		switch (RMI_RESULT_STATUS(ret)) {
->> +		case RMI_SUCCESS:
->> +			free_rtt(rtt_granule);
->> +			break;
->> +		case RMI_ERROR_RTT:
->> +			if (next_addr > addr) {
->> +				/* Missing RTT, skip */
->> +				break;
->> +			}
->> +			/*
->> +			 * We destroy the RTT range for the full IPA
-> 
-> wrap to 80 chars.
-
-Ack
-
->> +			 * space, after everything is unmapped. Also we
->> +			 * descend down only if we cannot destroy a
->> +			 * top level RTT. Thus RMM must be able to walk
->> +			 * to the requested level. e.g., a block mapping
->> +			 * exists at L1 or L2.
->> +			 */
->> +			if (WARN_ON(RMI_RESULT_DATA_LEVEL(ret) != level))
->> +				return -EBUSY;
->> +			if (WARN_ON(level == KVM_PGTABLE_LAST_LEVEL))
->> +				return -EBUSY;
->> +
->> +			/*
->> +			 * The table has active entries in it, recurse deeper
->> +			 * and destroy the RTTs.
->> +			 */
->> +			next_addr = ALIGN(addr + 1, map_size);
->> +			ret = realm_destroy_rtt_level(realm,
->> +						      level + 1,
->> +						      addr,
->> +						      next_addr);
-> 
-> wrap to 80 chars.
-
-Ack
-
->> +			if (ret)
->> +				return ret;
->> +			/*
->> +			 * Now that the child RTTs are destroyed,
->> +			 * retry at this level.
->> +			 */
->> +			next_addr = addr;
->> +			break;
->> +		default:
->> +			WARN_ON(1);
->> +			return -ENXIO;
->> +		}
->> +	}
->> +
->> +	return 0;
->> +}
->> +
->> +static int realm_destroy_rtts(struct kvm *kvm)
->> +{
->> +	struct realm *realm = &kvm->arch.realm;
->> +	unsigned int ia_bits = realm->ia_bits;
->> +
->> +	lockdep_assert_held(&kvm->arch.config_lock);
->> +	if (WARN_ON_ONCE(!realm->stage2_unmapped))
->> +		return -EINVAL;
->> +
->> +	/* Root RTTs remain until after the RD has been destroyed. */
->> +	return realm_destroy_rtt_level(realm, realm->start_level + 1,
->> +				       0, 1UL << ia_bits);
-> 
-> You've used BIT() for this elsewhere. Why a bare shift for this one?
-
-I think I must have missed it when switching over to BIT() a few
-revisions ago - thanks for spotting.
-
-Thanks,
-Steve
-
 
