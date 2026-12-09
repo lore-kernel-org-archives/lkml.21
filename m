@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842603;
-	b=FD+3Asi6V9k59oSxtTZ04DChhGoedyAsGRPoe+6Y4w1QABZt0SpP5oJ6yizfECgt4fea
-	 1S5HbljwrSlw4W7j0uL7G2G4Tq6Agzz8EvMeXdeNMWKm9+mk2VZT+KgUFO9MRVOBbOrIE
-	 jBAdhQqLDYj5UXE2nmmcP9WdtMxo1xXgSUnAus0qKY12PDzxS9k8FfkSB9x4QcrLBiRdD
-	 mBCqlZHG76hM9U6I93oSjwdDGit5KN8FRCtIJbRXp6aunVRKGnGmxrPlr4wKzF4B+LK86
-	 514EwWCagqEINDid1nYdjHkGvuQ+Erw0aaj+HPJqin4jEvLeHFzQLoU6jca73tOo04g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842603;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YovYtpIplOfj0EN8WdV2DzrNcKlTe294T852RePS3j0=;
-	b=AJ31lGPTfuahRPHZQmxdzzgTeYK0LvJbRb0zdDuU9XN/iRu8GrYccGzd2M/RRgjaOwCm
-	 vYpGmYxCzBMhPYVjTPoU1ibIO2D58mbguGIkWCUnlHTpZrLeNTFn/yhndxF9eeSt98ETE
-	 fIAdqcj8y9RTOcuinnsYKfkvaVuSg7ZZ6IANRTdvi0D5lwT3QXDAGKuayXEM0vUCOc9+t
-	 /7NldSgOHutVpyhN+JuSFZpiYTzRRMxbk8HpcXTulAxS64BNHnt8MKpJrDU/c6rR4zgye
-	 YhPrXTPnLW+Xc0Qj0oUJap4zKZm6uDqqbTAQRex1fnhVRZFoyq7ik4xK6pvslev9oIw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpm1d9Tb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6533606A6AE;
-	Wed,  9 Dec 2026 18:56:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpm1d9Tb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796842602;
-	b=G1aF48jv+CT1od+7bojur7d1+CC0RwZkkZQIDw97bKlA6GrbqDd13wi+SzjPaAZwyykJ
-	 4DvQGrcjnpbUeb8gIlqg4D1iQaTnpWh992bkM670xrOUrCZ7Otec2ohIsENB9CV6/HiRB
-	 0CwxlAmXEoVYG1l/ILL3tGHRxIBwQHcTvAo06fAmEECjoMO52WM/hlZDnNQdtHjaXg9Ad
-	 1vJHssjlM5IMuJZgOAT6yuWnhD63SHm82iPEEq2xeY0veiVei9FWrSOnvQI0a1PJcccwC
-	 XGsoh0xWqG+stXZjCSIoCDlmL19S0jsXiGmN0wtSkqDRDg/bvpO1OiOmRyPr9J38vfg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796842602;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YovYtpIplOfj0EN8WdV2DzrNcKlTe294T852RePS3j0=;
-	b=kQ4NXlv/7R9qxsdPjSlNo3HU9ONSgoirwW0P9blbfFfUujha4wPymKrjhV1prIQzdZcs
-	 1RE7amolkFBBLESe5UjcsEfcREEri6GcPR/WGsHdgDXeXsD4laQP3n235I3iTol29yDTf
-	 BbqA8b7VhLgLMI8xr4VnrjyjgKW3altYGFOoNa7flPNY03cQzsmZh6J1nOpUlHsx8nPrX
-	 LYHwDGd8ZwT05lGUHKN65WHafUTfM89CAzal4AN06xHLtIXDtnipSTm/nAM7C4KvHdvVH
-	 qs+bLVcoEAPp0vtiB8Sja93I6BTfdpxIPrUH2Ww2VSxFQQu0gwKfdrReVIv9EKJLgbg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796842652;
+	b=MCgyZcC4lmvQEUUWJdcyIIzU/bB58PzOtPCrjlylvdVABxrynanOg9W1XStm3CQUZWA8
+	 qSCjI8y174QSJoYGk8FzplZ0Zu7jzxNM/rwnseZT+E3tFp6F97xgAsXNTToLrbllZahjR
+	 o5F5u6TKJZPbZd8S1G/xgb+HjUAjAZjp7xf/1kQbeBLe9wnO91yIAGLX+rWDV8r7BVHdg
+	 I3XGExT6G4H6MNkilETfCSnvnL1IGpT1N0mWUzExreXfFX24aPYM3q0izFYaKFXPsirs5
+	 MCzQ5+l7lvbRyAxw18W1y5yYOb6accvfeuaain5XayYNTRlPqCXiK++R0bvlGV82icA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842652;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=pNNJsiKfXrx87gxnnKbscUo2XLBP5Vt9jeycnonlF4E=;
+	b=StlIOOhnrYi8YTV+P8TU6c/KLzdbWYXFBPEvziF33+043rpJ8bVRyct/dRvyGoJL3MFZ
+	 0IjwfSC7IwnS1SkJtFQ14YPEF8zLhu0vCAXBQ53S5qqvzAYreq1fMMmhcfpAIHOm649/m
+	 fplQEsQM1AJdrc6IBrktUznTErA4ARRJU+LvJeSG7JT/XNdcvP15E82JE19TFRV/VH8fq
+	 gUp72uYY5a55cXiRbhHS+l1naX4si2qEF6zUWSL6aZvtNMq0xRt6J3zEllS+7+a/BR3NK
+	 pChmbmZnlf4kwrmtxV03+PUXlQLuqOaj0I4f5swoREBBeKisQIle+W50ezXxkoanRAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d1IOyzHv;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 276141F00ACC;
-	Wed,  9 Dec 2026 18:56:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842602;
-	bh=YovYtpIplOfj0EN8WdV2DzrNcKlTe294T852RePS3j0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Dpm1d9Tbw9DmfZH+xa3MDKL/WDH8xtykfRtOkWHP47FNOyYBH2FM5ChS+ul110tpv
-	 pwmLEZiXG4XQDZgnGhs4kfy4DUkaE8D7OXyYii4xVnMqo8jrjo0LffCYgSZgQ8JqnZ
-	 sp2njlnJN4WLrzej/NHPnoou5dBBXqVDjzbxIZLCUA3t/5zPjLg2UsNzkJSDXZYDq3
-	 gWHUlQgKbWwBQ1AL4FzwPB95hYwl7DW1pjjU4aQVoqNMEt/lb+OoHuFr0kyJ37F+oP
-	 rsuKW1zYSHfvCjuMWmRFgKW+sOfNsNmxX6Q5lX7AGjMMVE9Cq7GetPHbZ0rtzO/B1n
-	 /Y6zbN1LxPmYQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 88A3051B21;
-	Wed,  9 Dec 2026 18:56:41 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 21:56:42 +0300
-Subject: [PATCH net-next v8 3/3] MAINTAINERS: Add Cortina CS7542 MDIO
- controller entry
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513D1606A329
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 513D1606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d1IOyzHv
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso761700f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:57:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796842651; x=1797447451; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pNNJsiKfXrx87gxnnKbscUo2XLBP5Vt9jeycnonlF4E=;
+        b=d1IOyzHvtbwGOwldqXpBFjvapvebhz8UzQY3f/FJeOQO8ZW82G3iACh3K/eV5OY8y+
+         htyu9zuAjuzF1rK5ibf8xNKOzf+0zxa7Wt1CTDSYLF17hyqD9md7h1tvmwIk85qQRHy+
+         rwtJhkrypjUVa4ZBUjhmMjqYEDLX6mvgiAxRNsXFn7/XAyYx/2wo92cDFrVkNJXVd6hg
+         oDJUNQ+MAdJOAQXuwnBN3YNET/g21rawUzmPh8XdV12f5njJFuSGlWi3jVm3UyAhcRNy
+         cvGTspX8quCUFsIBPA1zyV0ThZEwy2De+7VCgDOZccoWfKpDpwn9BipjB9rsojeaMHTT
+         hztQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842651; x=1797447451;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pNNJsiKfXrx87gxnnKbscUo2XLBP5Vt9jeycnonlF4E=;
+        b=H6m1lIVKyScFuSQ9s16Yi1bPAdaa0sGnWPRBd1AwTHIVIjfbcR7nW8ND7StvzsEkzx
+         2rhQQ1EvENQr/DqpJQiDPwlRHgoPFi4CPTIy4VeivIaGMnOXcrw5E2AgZyKbtztUytX7
+         WAPAGUoCXemJ9TVhnE5ywMQS8V80IE6dw0OFHMLSSoiVNPf2jIoBG6Y73SWNThq9Zv4S
+         riTwuy/IJM2l+av2lf9F1TVKXmyRsM9qsII7ZLDm/8OLRq6Nm4K7ofc/LvHbsyCiMN89
+         t1UZyTd0K5HTaUyi5G2i27k3Ou33P7GJQh7caQxlgnp6AcapJXL/DvjFmTiyVi4KIiu8
+         IR/A==
+X-Forwarded-Encrypted: i=1; AL+hErGksDDRnijC/Zd7NKT4G10gyb90GtXPsbgXpAi4Hko0U1k2n/687jAeYq7g/LiufLZ1oZaSr17Ux8jHgtg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcRvWX7RrKP9QNHmnm+eR26dN8p9Dhnm2sLY2mh7IDJTDwTNdL
+	1TBQ9wrgyR+A5yw5KHILMy+lrzljavjNJnioOo+pUjXsR9okX6T9Hna8tSYjr+6TKRg=
+X-Gm-Gg: AZFdTZfehsCbrd9114L5rNiRCErSjHMWx3WVbqKRSUv2yCmfZXl7KgQTCWwsQeAI5CK
+	Jh39Nz4dupjzfrHNOAzcdQdYNYn4PmgOQWB3QGtO6niJs+6u2S9+qpxX/SvTKl/HihkjCYOq6cZ
+	N8a/BiL+uS/Qf7XsrZIP1CnAyItE10T1gomwd3PoPWyBgZpr0wSkUV3H7OTjgqpf9RBzUhXEw1t
+	y1x0aZ0/+8RCI3Ki/erBzasmVq6uwGJ9Wa/ajG7uQVfdpdT/XIgBdcoEIBPX3t8qmUVXTC5Mh0h
+	LFNcl+gNXuSe0Qld+Mi07q5TWhBNeM+Dtmt83l9zJXagWC0qDJnCA0HKSMdSYw7U2ZB2c1lnLVi
+	TJoUK7D63+fglgo5DOJROdlIsvV3rU9oSf0KWk98pqxtIgHf6eP7GQrdl43MwAMNUIfx/j1H9yr
+	je9QCJZ5fsepczmpSIulcyy3IlD5i1N82TgjtxmP8Vff45YxciOvqS8HIQ24rIFavF6DP2Gn4rh
+	DIlhTi/Jjr4un+VLrbwuYQQoEWQLuPbT8NdXEFkIL+7e6bb9fU8wLjm+A6GJKJDoquaFsM9Ev2e
+	l768Gwkg9bFORYswv0Lp8q+35OEgAwUV/6uft2ACZx3BUs/KXzI866UABwR8eg1YXOSHJRCHN0q
+	Q0PgTBaAgJWf1Zw9MS/rxRQ3SNQPpjDwplCWH4HPHbYDoNgrL5RYK8LGOiC30dkTghw==
+X-Received: by 2002:a5d:5589:0:b0:4a7:e4c7:2775 with SMTP id ffacd0b85a97d-4e04912d27fmr5185766f8f.45.1796842650473;
+        Wed, 09 Dec 2026 10:57:30 -0800 (PST)
+Received: from rumirand-microsoft-surfacepro.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be57c3sm7371487f8f.20.2026.12.09.10.57.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 10:57:30 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: Maximilian Luz <luzmaximilian@gmail.com>,
+	Sebastian Reichel <sre@kernel.org>
+Cc: linux-pm@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] power: supply: surface_battery: handle battery event 0x1a
+Date: Wed,  9 Dec 2026 19:57:06 +0100
+Message-ID: <20261209185708.361698-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209183431.319317-1-ramonjesusmiranda@gmail.com>
+References: <20261209183431.319317-1-ramonjesusmiranda@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,64 +101,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-cs7542-mdio-v8-3-d94db449281a@gmail.com>
-References: <20261209-b4-cs7542-mdio-v8-0-d94db449281a@gmail.com>
-In-Reply-To: <20261209-b4-cs7542-mdio-v8-0-d94db449281a@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, Andrew Lunn <andrew+netdev@lunn.ch>
-Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796842599; l=887;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=nLwQJP/UhelgqN64URv+w+zJr/kjQGWkSCaIM/mIwhg=;
- b=X20MzQB2q/EU12l1VSx+EeWtgnrHTVCg1+agTgamCOCLHtU+XPMWf2ts8DaEva4OltPUbftJK
- DnnHZ+uzP2kAgmsnryDWT7ovTefdYKcjo7hAItMIPUtQUppWN5vODSG
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Hi Max,
 
-List the binding and driver under the author maintaining the Almond+
-platform support, together with the appropriate subsystem mailing list.
+A quick follow-up on the point I left open: I have now logged the
+battery events while plugging and unplugging the charger, two cycles of
+each, with the system otherwise idle.
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+- Each transition gives one 0x17 (adapter), one or two 0x16 (BST) and a
+  few 0x53 (DPTF), all within about a second of the change.
+- Plugging in and unplugging give the same set.
+- 0x1a did not show up in any of the four transitions.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 9336fa93ce38..ec5053dc52d3 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6933,6 +6933,13 @@ S:	Maintained
- F:	Documentation/hwmon/corsair-psu.rst
- F:	drivers/hwmon/corsair-psu.c
- 
-+CORTINA SYSTEMS CS7542 MDIO CONTROLLER
-+M:	Fil Dunsky <filipp.dunsky@gmail.com>
-+L:	netdev@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
-+F:	drivers/net/mdio/mdio-cs75xx.c
-+
- COUNTER SUBSYSTEM
- M:	William Breathitt Gray <wbg@kernel.org>
- L:	linux-iio@vger.kernel.org
+So far 0x1a has only appeared when the system draws more than a weak
+charger can supply, as described in my previous mail.
 
--- 
-2.53.0
-
-
+Thanks,
+Ramón
