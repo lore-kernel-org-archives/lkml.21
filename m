@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796776850;
-	b=kQgiMF0Kp38awCcwB29IkpwWrBPOvD6xI+9+CBzxVS09lRFQpggkGCe96kkQSFTLu2Yp
-	 T+7oK7nn8C4Wft22S99QBqdAtEjDmsv1UK0slcyr7337u4/Mq2O4p+NRJeu4u6fbe+CQl
-	 5N8jHf8ViglfGSNhZsoSrK0pK+cZompiq1MtoScyB/skLEg25fQJHEKB4usPHPbOokESr
-	 FwJTA+UXSqxMjun2mqkQu9sJ2uCNzYlsl5+yaQYGOXsiN0ygMfCrx2CvON5zYLG62+RRb
-	 4K2UeLPiNFmiSwgIbCnYd7atE/YFr1zrAYcwK1DhBtUEIdsh75+E79azLk3PPB5q7ww==
+	t=1796776906;
+	b=qWdk1p09Gi4Zl9BgoGXDSDY7bADY3i8ekkt1Yilnv3MKyeihMxxsB2wDFIORJRrmS/cI
+	 28U9ki85Z/0mNdSy7/8sH51v3XiB2hg26v8JoIx7vW8iwCGwY0vqyVN5yI79XA01HGufZ
+	 77UT39C+a3XHT0M/jZDeDYVpt9x5Q8gjAqdEWGCbp1DuWcM06TjKoyHOiJKHD8ZJIimYa
+	 P9qf2ePONcxi4KptCmqYZKfjA5mq8NSCIpofR5sTZZd1s7NUxSkU97E2jxDwSgP2VcY4s
+	 Ch+8MWB0QjSJxBxoN/A/1m1JMX+JZudFTUCtUekmi5yFM2YBM2xEaMYT0or/DH8BA/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796776850;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=NDWWZSBGBlFP6sslrnFK5gOVZBnZktmHwLAjJNTZAH4=;
-	b=lv3Z8tDnTIhnpWMdnAuoUWoD9nWorVPOi6wwtUXtlkEbir9GfCJ1+aibczt4ofmdQmzk
-	 v2fvHZRajWj51Yu5Yn8TAsywR/+3Om+W+MDIvq2CPIJIVwmY7mIJdnUBzlZoSpUWzGOoJ
-	 IlaySqiKaz02u7gfgO95dRz7+JsuUdJ0ZI+eA8pSDChXSav+x3mf282IQGrS3uIxqSTT4
-	 ElgDm3KMQmfX3WvT1A61p3da32YQjolHjRXvrCyBfEgAaUDfNJfEi17WmQDb2rKEbAy+5
-	 Bux1ZKtQDWXx7OwNerPsgCXXMJ27WPfFY2h4dJ/K76C4NaLgm+cgT2jb+Od8gq906wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796776906;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=e/HoyUsIGOkZn/rE7iSQgIh+4OGka6aScExkuie/PiM=;
+	b=R/Shas+tectrn35KhbLXQX1wm5Ujx8T2SSUuaEPx/cdPku5yK8Y0keMb0ikvYHmpQGGl
+	 B4wsrEhDnMZJpqVs2dD14kAr3FVWR2DFtVqC/pEzHv5neiDo6tX/v39zDD4ht4hAMfsDP
+	 Gmpf6xyyCw8qxl+pnF8O7eFiOh6E2YXD5jzCo+drluRmxPnV0ZlNdlBe505tML/qKOFfN
+	 2Og4IfxjHc8hDVlK/2bAK/95edvts2W5c2j5uEmS24BksM/IBDIktPdQGB2cSmOBd76n0
+	 tiFSm/sBXB3qoFKzcCMn1+B6cPbbmoKVWYDl55xT4eEvCXsf236wtnHUiSCtER1pbtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nOlN0J9/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbmB52zq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA71606A333;
-	Wed,  9 Dec 2026 00:40:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A10A606A31D;
+	Wed,  9 Dec 2026 00:41:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nOlN0J9/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 997681F00936;
-	Wed,  9 Dec 2026 00:40:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbmB52zq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58801F00A04;
+	Wed,  9 Dec 2026 00:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796776850;
-	bh=NDWWZSBGBlFP6sslrnFK5gOVZBnZktmHwLAjJNTZAH4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=nOlN0J9/pwzkSgfxTIaNZY/WMRjggfr3Iaqx0zVHNUPiV2A6I0TlZ1ti8mdtFxq/H
-	 jahjUBVm5vPuYajcGY3J8Cdk/fkwkF92YP4qNGCWaRg+FK4lhVAoOHK14LM4syiAiA
-	 YChxqtGm+OTKJjMbRucLAcxPEmIRxUYGO5RuOxwPmWkO1wF3sVlW3OBN0xmzPmP1j8
-	 DWmdZ4T+PtBwcOj2MQwp4whgqqCnn/viNPreSsZZruOEXypRAyxWHdw2E05Uso3gdb
-	 YzK4SkW6YweaghUrfStavwGtTG4d+/JSnqIH0e1goXPrcXSob9qbRN8x8Xde5DbC9J
-	 wnQwLm0O/zdJw==
-Subject: Re: [PATCH net-next v7 2/2] net: pse-pd: add LED triggers for each PI
-From: netdev-bot+sashiko@kernel.org
-To: github@szelinsky.de
-Cc: o.rempel@pengutronix.de, kory.maincent@bootlin.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- lee@kernel.org, pavel@kernel.org, jelonek.jonas@gmail.com, ross@r-sc.ca,
- netdev@vger.kernel.org, linux-leds@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 09 Dec 2026 00:40:49 +0000
-Message-ID: <179677684920.3148.12008346487296489577@kernel.org>
-In-Reply-To: <20261205133742.905114-3-github@szelinsky.de>
-References: <20261205133742.905114-3-github@szelinsky.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796776905;
+	bh=e/HoyUsIGOkZn/rE7iSQgIh+4OGka6aScExkuie/PiM=;
+	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
+	b=dbmB52zqaQvJQcHf/yIPwIUGPkqUxPKjV2b4aFbbEpyzJy51ILCJzzTZ3uQGtwVsc
+	 t7d7zr93fG4Ak9jtYAmUXNUiE2AM3S3eHWK4US9yxCM4zNtgdkiQdXfAcKSf62OfAO
+	 ykrbNJFIYG/e3fRJO5ona1ae0rcfooavcmMdAB8/itDghQvDdpunv45BS3t5whBjjm
+	 WvQl6Gp/mwzKsYmGW7HCWGVYbmQOaj4hEU6dQCLXq/Ki2bVQG8OqIw2oWynE7vNlIB
+	 w+m0X9deWFqAfP4meNxBSs3tLuTHmcdnfGSG9aFiwpYl9slLaCREOJoyLkvyQujCXA
+	 N6KNSaY0rnQhg==
+Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
+	id 8B6FBCE0503; Tue,  8 Dec 2026 16:41:45 -0800 (PST)
+Date: Tue, 8 Dec 2026 16:41:45 -0800
+From: "Paul E. McKenney" <paulmck@kernel.org>
+To: KunWu Chan <kunwu.chan@gmail.com>
+Cc: Zqiang <qiang.zhang@linux.dev>, rcu@vger.kernel.org,
+	dwmw2@infradead.org, jiangshanlai@gmail.com, josh@joshtriplett.org,
+	work@onurozkan.dev, rostedt@goodmis.org,
+	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org,
+	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org,
+	urezki@gmail.com, puranjay@kernel.org, shuah@kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 03/17] srcu: Try idle expedited GPs in the caller
+Message-ID: <7815886f-cc97-407d-bd57-e3a92fb254f2@paulmck-laptop>
+Reply-To: paulmck@kernel.org
+References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
+ <20261201161815.1637481-4-kunwu.chan@gmail.com>
+ <3586a02b-90b6-4327-a7a1-b570e4b9bf99@paulmck-laptop>
+ <d672ccf1b72ce44a74cf689fc2db9f08166b55f8@linux.dev>
+ <CAN_Opa-bg3qot4VjnxQ4uEO2qrUx7hYM+ABjZpyzCcZQ6k70MQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,205 +69,237 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAN_Opa-bg3qot4VjnxQ4uEO2qrUx7hYM+ABjZpyzCcZQ6k70MQ@mail.gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Tue, Dec 08, 2026 at 05:50:31PM +0800, KunWu Chan wrote:
+> On Tue, Dec 8, 2026 at 9:27 AM Zqiang <qiang.zhang@linux.dev> wrote:
+> >
+> > >
+> > > On Wed, Dec 02, 2026 at 12:18:01AM +0800, Kunwu Chan wrote:
+> > >
+> > > >
+> > > > Avoid the completion callback round trip for expedited GPs that can
+> > > >  finish in the caller. If the cookie is already complete after taking
+> > > >  the locks, return. When starting a GP, scan each retired rank once
+> > > >  and use normal GP completion. The fastpath preserves the guarantee
+> > > >  that a cookie obtained before synchronize_srcu_expedited() polls
+> > > >  complete after it returns.
+> > > >
+> > > >  Disable preemption before taking either mutex. On a scan miss, queue
+> > > >  irq_work before unlocking because the fallback callback may need a
+> > > >  later GP.
+> > > >
+> > > >  Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > > >
+> > > This generally looks good, but could you please take a look at Sashiko's
+> > > feedback for this patch?
+> > >
+> > > https://sashiko.dev/#/patchset/20261201161815.1637481-1-kunwu.chan%40gmail.com
+> > >
+> 
+> Hi Paul.
+> 
+> Sashiko asked:
+> > Does calling __srcu_gp_end() here still wake a kworker on the boot CPU on
+> > every fastpath grace period when ss_state is SRCU_SIZE_SMALL?
+> 
+> When the caller starts and completes a SMALL GP, __srcu_gp_end() tries
+> to queue callback work on the boot CPU even if the list is empty.
+> With 16 spaced calls from a non-boot CPU, I observed 16 worker wakeups
+> and 16 IPIs. In a separate case, I kept the boot worker busy so the
+> work stayed pending after the first enqueue. Only one of 32 attempts
+> queued the work, with no associated wakeups or IPIs.
+> 
+> For v2, I plan to trylock the boot CPU's sdp->lock after publishing
+> GP completion and skip queueing only if the callback count is zero
+> under that lock. The prototype made no queueing attempts in three
+> runs of 64 GPs each with no callbacks. In separate tests, callbacks
+> submitted on either side of the check targeted a later GP and ran
+> after it completed.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Sounds good, looking forward to seeing what you come up with.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> > >  Thanx, Paul
+> > >
+> > > >
+> > > > ---
+> > > >  kernel/rcu/srcutree.c | 113 +++++++++++++++++++++++++++++++++++++++++-
+> > > >  1 file changed, 112 insertions(+), 1 deletion(-)
+> > > >
+> > > >  diff --git a/kernel/rcu/srcutree.c b/kernel/rcu/srcutree.c
+> > > >  index 16b1a6b677e1..d7773825e814 100644
+> > > >  --- a/kernel/rcu/srcutree.c
+> > > >  +++ b/kernel/rcu/srcutree.c
+> > > >  @@ -588,6 +588,25 @@ static unsigned long srcu_readers_unlock_idx(struct srcu_struct *ssp, int idx, u
+> > > >  return sum;
+> > > >  }
+> > > >
+> > > >  +/*
+> > > >  + * Check the inactive rank once under srcu_gp_mutex. Retirement limits
+> > > >  + * late increments for the wrap bound in srcu_readers_active_idx_check().
+> > > >  + * Reject SLOWGP even without PROVE_RCU.
+> > > >  + */
+> > > >  +static bool srcu_readers_inactive_check(struct srcu_struct *ssp)
+> > > >  +{
+> > > >  + int idx = !(ssp->srcu_ctrp - &ssp->sda->srcu_ctrs[0]);
+> > > >  + unsigned long rdm;
+> > > >  + unsigned long unlocks;
+> > > >  +
+> > > >  + lockdep_assert_held(&ssp->srcu_sup->srcu_gp_mutex);
+> > > >  + unlocks = srcu_readers_unlock_idx(ssp, idx, &rdm);
+> > > >  + if (rdm & SRCU_READ_FLAVOR_SLOWGP)
+> > > >  + return false;
+> > > >  + smp_mb(); /* A, pairs with the readers' B and C. */
+> > > >  + return srcu_readers_lock_idx(ssp, idx, false, unlocks);
+> > > >  +}
+> > > >  +
+> > > >  /*
+> > > >  * Return true if the number of pre-existing readers is determined to
+> > > >  * be zero.
+> > > >  @@ -1693,8 +1712,96 @@ void call_srcu(struct srcu_struct *ssp, struct rcu_head *rhp,
+> > > >  EXPORT_SYMBOL_GPL(call_srcu);
+> > > >
+> > > >  /*
+> > > >  - * Helper function for synchronize_srcu() and synchronize_srcu_expedited().
+> > > >  + * Try one reader-free GP without waiting for mutexes or readers.
+> > > >  + * Take both mutexes before GP start to exclude an older callback tail.
+> > > >  + * Disable preemption across both mutexes to keep the GP moving.
+> > > >  */
+> > > >  +static bool srcu_expedited_fastpath(struct srcu_struct *ssp)
+> > > >  +{
+> > > >  + unsigned long cookie, flags;
+> > > >  + int cpu;
+> > > >  + int ss_state;
+> > > >  + struct srcu_usage *sup = ssp->srcu_sup;
+> > > >  +
+> > > >  + if (!srcu_init_done || rcu_scheduler_active != RCU_SCHEDULER_RUNNING ||
+> > > >  + (READ_ONCE(ssp->srcu_reader_flavor) & SRCU_READ_FLAVOR_SLOWGP))
+> > > >  + return false;
+> > > >  +
+> > > >  + /* Pending callbacks are a hint to use the worker. */
+> > > >  + for_each_possible_cpu(cpu)
+> > > >  + if (rcu_segcblist_n_cbs(&per_cpu_ptr(ssp->sda, cpu)->srcu_cblist))
+> > > >  + return false;
+> > > >  +
+> > > >  + /* Reader hint. Ordered scans follow GP start. */
+> > > >  + if (srcu_readers_active(ssp))
+> > > >  + return false;
+> > > >  + cookie = get_state_synchronize_srcu(ssp);
+> > > >  +
+> > > >  + preempt_disable();
+> > > >  + if (!mutex_trylock(&sup->srcu_gp_mutex))
+> > > >  + goto out_preempt;
+> > > >  + if (!mutex_trylock(&sup->srcu_cb_mutex))
+> > > >  + goto out_gp;
+> > > >  + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > > >  + if (poll_state_synchronize_srcu(ssp, cookie)) {
+> > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > > >  + mutex_unlock(&sup->srcu_cb_mutex);
+> > > >  + mutex_unlock(&sup->srcu_gp_mutex);
+> > > >  + preempt_enable();
+> > > >  + return true;
+> > > >  + }
+> > > >  +
+> > > >  + ss_state = smp_load_acquire(&sup->srcu_size_state); /* See init_srcu_struct_nodes(). */
+> > > >  + /* Keep per-CPU sequence maintenance in the normal driver. */
+> > > >  + if (rcu_seq_state(READ_ONCE(sup->srcu_gp_seq)) != SRCU_STATE_IDLE ||
+> > > >  + ULONG_CMP_LT(sup->srcu_gp_seq, sup->srcu_gp_seq_needed) ||
+> > > >  + !((sup->srcu_gp_seq + RCU_SEQ_GP) & counter_wrap_check) ||
+> > > >  + (ss_state != SRCU_SIZE_SMALL && ss_state != SRCU_SIZE_BIG)) {
+> > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > > >  + goto out_cb;
+> > > >  + }
+> > > >  +
+> > > >  + smp_store_release(&sup->srcu_gp_seq_needed, cookie); /* See srcu_funnel_gp_start(). */
+> > > >  + WRITE_ONCE(sup->srcu_gp_seq_needed_exp, cookie);
+> > > >  + srcu_gp_start(ssp);
+> > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > > >  +
+> > > >  + /* Match the scan and flip order in srcu_advance_state(). */
+> > > >  + if (!srcu_readers_inactive_check(ssp))
+> > > >  + goto out_reschedule;
+> > > >  +
+> > > >  + srcu_flip(ssp);
+> > > >  + raw_spin_lock_irqsave_rcu_node(sup, flags);
+> > > >  + rcu_seq_set_state(&sup->srcu_gp_seq, SRCU_STATE_SCAN2);
+> > > >  + sup->srcu_n_exp_nodelay = 0;
+> > > >  + raw_spin_unlock_irqrestore_rcu_node(sup, flags);
+> > > >  +
+> > > >  + if (!srcu_readers_inactive_check(ssp))
+> > > >  + goto out_reschedule;
+> > > >  +
+> > > >  + /*
+> > > >  + * Contention can set ALLOC during a SMALL GP. Both states queue
+> > > >  + * callbacks on the boot CPU. Leave allocation to the worker.
+> > > >  + */
+> > > >  + __srcu_gp_end(ssp, false, ss_state);
+> > > >  + preempt_enable();
+> > > >  + return poll_state_synchronize_srcu(ssp, cookie);
+> > > >  +
+> > > >  +out_reschedule:
+> > > >  + /*
+> > > >  + * Hand off this GP before unlocking. The caller's callback
+> > > >  + * may need another GP.
+> > > >  + */
+> > > >  + irq_work_queue(&sup->irq_work);
+> > > >  +out_cb:
+> > > >  + mutex_unlock(&sup->srcu_cb_mutex);
+> > > >  +out_gp:
+> > > >  + mutex_unlock(&sup->srcu_gp_mutex);
+> > > >  +out_preempt:
+> > > >  + preempt_enable();
+> > > >  + return false;
+> > > >  +}
+> >
+> > If srcu_expedited_fastpath return false due to srcu_readers_inactive_check()
+> > return false, the synchronize_srcu() need wait for at least two SRCU GP.
+> 
+> Yes. By the time either scan fails, the caller has already started a
+> GP. The worker takes over that GP, and the fallback queues
+> wakeme_after_rcu and takes a fresh snapshot for it. The callback needs
+> at least the next GP, so the call spans at least two GP completions.
+> 
+> I plan to keep the fallback in v2 and document that cost. I tried
+> polling the original cookie once after dropping the locks and
+> re-enabling preemption. In both SCAN1 and SCAN2, this avoided the
+> fallback callback if the worker had already completed the original
+> GP. If it was still in progress, the fallback waited for the next GP.
+> 
+> Zqiang, do you see a simple way for the caller to wait for the
+> original cookie while that GP is still in progress?
 
-- [Medium] On pd692x0, the new LED refresh worker reads the controller
-  every second on its own, and nothing coordinates it with a firmware…
-- [Medium] pd692x0_i2c_probe() registers the PSE controller, and so the
-  new LED triggers, even when the firmware is FW_NEED_UPDATE or…
-- [Low] The commit message says a board can bind an LED to the new
-  triggers with linux,default-trigger.
-- [Low] The kernel-doc of pse_pi_get_states() (pse_core.c:740) says
-  @enabled is "true if the PI is admin enabled, as ethtool reports it".
+One possible trick is to let ->srcu_gp_seq_needed and friends
+communicate what is required.  Of course, some care would be required
+in synchronization.
 
---
+							Thanx, Paul
 
-net: pse-pd: add LED triggers for each PI
-
-This commit adds two LED triggers per PSE PI, "delivering" and "enabled",
-behind the new PSE_LED_TRIGGERS option. While an LED is bound to a
-"delivering" trigger, a delayed work polls the power status of every PI
-once per second. Several core paths now also update the LEDs under
-pcdev->lock.
-
-> Add two LED triggers per PI. "delivering" is on while the PI powers a
-> PD, "enabled" while the PI is admin enabled. The triggers are named
-> "pse-<dev_name>:pi<N>:delivering" and "...:enabled". Userspace binds an
-> LED to them in sysfs, or a board with linux,default-trigger, like the
-> PHY LED triggers.
-
-[Severity: Low]
-Can a board actually use linux,default-trigger for these triggers without
-failing dtbs_check?
-
-Documentation/devicetree/bindings/leds/common.yaml limits
-linux,default-trigger to a oneOf. It allows a fixed enum plus these
-patterns:
-
-    - pattern: "^cpu[0-9]*$"
-    - pattern: "^hci[0-9]+-power$"
-    - pattern: "^mmc[0-9]+$"
-    - pattern: "^phy[0-9]+(rx|tx)$"
-
-A name like "pse-1-0020:pi0:delivering" matches none of them, and the
-patch does not change the binding.
-
-The name is also built from dev_name() in pse_led_trigger_register()
-("pse-%s:pi%d:%s"). For I2C controllers that is the bus number plus the
-address, so a DT string would depend on how Linux enumerates the buses.
-
-Apart from the Kconfig help text, nothing documents these new trigger
-names. The PHY LED triggers cited as precedent have the same schema gap.
-
-> diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-> index 07cbc585a8984..f350e3c567d6a 100644
-> --- a/drivers/net/pse-pd/pse_core.c
-> +++ b/drivers/net/pse-pd/pse_core.c
-
-[ ... ]
-
-> +#if IS_ENABLED(CONFIG_PSE_LED_TRIGGERS)
-> +/**
-> + * pse_pi_get_states - Read the delivering and enabled state of a PI
-> + * @pcdev: PSE controller device
-> + * @id: PI index
-> + * @delivering: out, true if the PI delivers power. NULL to not read it.
-> + * @enabled: out, true if the PI is admin enabled, as ethtool reports it.
-> + *	     NULL to not read it.
-
-[Severity: Low]
-This isn't a bug, but does "as ethtool reports it" hold for PIs without a
-power domain?
-
-pse_ethtool_get_status() only fills the admin state when pw_d is set:
-
-    if (pi->pw_d) {
-        status->pw_d_id = pi->pw_d->id;
-        if (pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d)) {
-    ...
-
-With pw_d == NULL, ethtool reports no admin state at all. Here,
-pse_pw_d_is_sw_pw_control(pcdev, NULL) returns false, and the code below
-reads the hardware state through ops->pi_get_admin_state().
-
-[ ... ]
-
-> +static void pse_led_refresh_worker(struct work_struct *work)
-> +{
-> +	struct pse_controller_dev *pcdev =
-> +		container_of(work, struct pse_controller_dev, led_work.work);
-> +	unsigned long start = jiffies;
-> +	bool bound = false;
-> +	int i;
-> +
-> +	for (i = 0; i < pcdev->nr_lines; i++) {
-> +		struct pse_pi_led_triggers *trigs;
-> +		bool delivering;
-> +
-> +		mutex_lock(&pcdev->lock);
-> +		trigs = pcdev->pi[i].led_trigs;
-> +		if (trigs && trigs->nr_delivering && !pcdev->unregistering) {
-> +			bound = true;
-> +			if (!pse_pi_get_states(pcdev, i, &delivering, NULL))
-
-[Severity: Medium]
-Could this periodic read collide with a pd692x0 firmware upload?
-
-Before this patch, pd692x0 had no IRQ or poll source, so all of its I2C
-traffic came from user actions. This worker now sends
-pi_get_pw_status() commands on its own every second.
-
-pd692x0_pi_get_pw_status() only checks priv->fw_state through
-pd692x0_fw_unavailable(), and nothing synchronizes that check. The
-firmware upload ops talk to the same I2C client and never take
-pcdev->lock. pd692x0_fw_prepare() just does:
-
-    priv->fw_state = PD692X0_FW_PREPARE;
-
-and then enters program mode.
-
-Suppose a refresh read passes the fw_state check just before
-pd692x0_fw_prepare() runs. Its write, the 30 ms sleep and the
-i2c_master_recv() would then overlap with the DOWNLOAD_CMD and "TPE\r\n"
-handshake.
-
-If the reply is lost, pd692x0_recv_msg() falls back to this:
-
-    msleep(10000);
-
-    ret = pd692x0_send_msg(priv, msg);
-    ...
-
-and finally pd692x0_reset(). Those keep reaching the bus for more than
-10 s while the bootloader erases flash and receives S-records.
-
-Can the refresh steal the reply bytes that pd692x0_fw_recv_resp()
-expects as exact strings, or insert command and RESET frames into the
-programming stream? That could fail the update and leave the controller
-in PD692X0_FW_BROKEN.
-
-> +				pse_led_set(&trigs->delivering,
-> +					    &trigs->last_delivering,
-> +					    delivering);
-> +		}
-> +		mutex_unlock(&pcdev->lock);
-> +	}
-> +
-> +	/* Stop when no LED uses "delivering". Binding one starts it again. */
-> +	if (!bound)
-> +		return;
-
-[Severity: Medium]
-What happens when the read keeps failing, for example on a pd692x0 with
-outdated or broken firmware?
-
-pd692x0_i2c_probe() still calls devm_pse_controller_register() when
-fw_state is PD692X0_FW_NEED_UPDATE or PD692X0_FW_BROKEN, so the triggers
-get registered. In that state, and during an update, every
-pd692x0_pi_get_pw_status() call hits pd692x0_fw_unavailable():
-
-    case PD692X0_FW_PREPARE:
-    case PD692X0_FW_WRITE:
-    case PD692X0_FW_COMPLETE:
-        dev_err(&priv->client->dev, "Firmware update in progress!\n");
-        return -EBUSY;
-    case PD692X0_FW_BROKEN:
-    case PD692X0_FW_NEED_UPDATE:
-    default:
-        dev_err(&priv->client->dev,
-            "Firmware issue. Please update it!\n");
-        return -EOPNOTSUPP;
-
-The worker sets bound = true regardless of the error and requeues
-without any back-off.
-
-With a "delivering" LED bound, for example through
-linux,default-trigger, would this log one dev_err() per bound PI per
-second until the firmware is updated, and during the update as well? On
-a PD69200 system that is up to 48 lines per second.
-
-> +
-> +	/* Wait at least as long as this round took. So on a slow
-> +	 * controller with many PIs, at most half of the time goes to the
-> +	 * LEDs.
-> +	 */
-> +	queue_delayed_work(system_freezable_power_efficient_wq,
-> +			   &pcdev->led_work,
-> +			   max(msecs_to_jiffies(PSE_LED_REFRESH_MS),
-> +			       jiffies - start));
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205133742.905114-1-github%40szelinsky.de
+> Thanks,
+> Kunwu
+> 
+> >
+> > Thanks
+> > Zqiang
+> >
+> > > >  +
+> > > >  static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+> > > >  {
+> > > >  struct rcu_synchronize rcu;
+> > > >  @@ -1716,6 +1823,10 @@ static void __synchronize_srcu(struct srcu_struct *ssp, bool do_norm)
+> > > >  }
+> > > >  might_sleep();
+> > > >  check_init_srcu_struct(ssp, false);
+> > > >  +
+> > > >  + if (!do_norm && srcu_expedited_fastpath(ssp))
+> > > >  + return;
+> > > >  +
+> > > >  init_completion(&rcu.completion);
+> > > >  init_rcu_head_on_stack(&rcu.head);
+> > > >  __call_srcu(ssp, &rcu.head, wakeme_after_rcu, do_norm);
+> > > >  --
+> > > >  2.43.0
+> > > >
+> > >
