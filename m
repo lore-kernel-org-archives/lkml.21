@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849008;
-	b=lZDqs9nXmNlxFRUcmShRA9JEpXzB5aPAKPpiAhabeJBiC2IfiNq8xkdssjE5Z27rJLW3
-	 AoLKjD1iTGmesz8LhaagwVwoAa/HzBUpMeyrPa28vIEqmcrnEZ5m3D3stnLJTF1mnQ5Hw
-	 dR/sYzWL5GKyr10l4o2KjhlV+S5F0Jc+KZdReC/MmK33PQ5qJQ+eL0mcV4FX1rVzLxRNf
-	 sfv/NOhzukUmB0tDhy6dG2Fw+9gOkx6MmwYJlljsx788zxu2eBId7kkx3iPGwbzQlxDPG
-	 sJtJFl3Rm7EgEIC01AXX/MOJhFEgLkjL0xdcN7l2dmz7Pj2SFE4U8AUOe0ayxAV9Ybw==
+	t=1796849010;
+	b=vCHP+TGM5LAFbdL5B3/lorJBTSMY4VPnE5hemITK159kG1OLU9iAh3xb1hjjy+KCrBuI
+	 hHhoZf27WcJQ3IBV26K5ABEcEuddPxzzGJ94VrumnCtVcpQevYOiSSC1eb5hYz6S9t6e1
+	 ni6bOAAiq7dH4yyOF9Saqi652gz6qbFSfULGBv8DN01Nyc6wuTV9BoiCNfBeJ+c8zPqGO
+	 Hf60tUK0dKTiASxDPMtsdOzXqiRA75QGDZPUTcltcwqNp5vrVQMz5I7xB4bNySFVggKuJ
+	 mUe+CCRmY/rlBlQDVe2JJWlYxC7E7XcoUY48DMElxiKe1znSR/xxQiy2dKMKEnKqrTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849008;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:To:Cc:X-Mailer;
-	bh=rRlY+4gwHHueg+lF/+bBOjRMj2R++t3aSgNqKm1H23E=;
-	b=gO69jrzzr2mpc1bO5qqMPBfar+Lv9V0pi1NnUkHQ9Boh6Q/zuRoKHnC01XMjnit5KYid
-	 YtgAR7tF4X4bCU+q4fyTuYUHIUfkxkp73xqmUmF9Y6Pn7rNIdOIO/tVmp4tJ+wFKcKFuH
-	 iBRSyfN0CjourvJ2kL13ddkkPM5u61hd/2rWR7QpEIsjx0Kudy4Nd8dbPo48G3h+B6QGs
-	 aDfDkC3DeMqizVMgmLVFqNFKpDbYv0rh4MsUK3gmVpQk9dad2glL+xzOnGPtXjUPg4hNh
-	 iviEYipvrLGqW+QojVe6Xv/hUHuaTllPzh1yIVJyZsC3jhSAs0zJAy+i/N9dHPBUswg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849010;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=;
+	b=yekzmOidPiCh5yD7AOT0LaQvS1U9f1+hD667dID519W92wcBeMATPiHtlrmiP4cJBuL9
+	 WE6OetkfA3Ym7FWeX0cCwzbCk2fA+l2QuZ7LzdEKQD/xVvkhbqXrOylQpqhxpWIPHtfdF
+	 IuK8oJ4cBhkFtjQA/X/LKB+RptYJwvji3JGGmzS+tV7rLSQK9QWXSNkQH3HRYe/fKmlkr
+	 tM3v5BoYSRp6rIS52w+N+ZWP8p8VgbaDisSzGZNtVtME2YORwx2XFGIaT29CKCYamJsS2
+	 zxQ/NMG8Mn6+hGvb3gfGi9llcvZYL8Ga5h/oYvjfuGGPvrZIMmimG6zT7jd5zbbtUCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jg9mX8p5;
-	arc=none smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UoxoKoMD;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80680606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80680606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE484606A68B;
+	Wed,  9 Dec 2026 20:43:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE484606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jg9mX8p5
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-677bc4704cbso1366985d50.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:43:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UoxoKoMD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849006; x=1797453806; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rRlY+4gwHHueg+lF/+bBOjRMj2R++t3aSgNqKm1H23E=;
-        b=Jg9mX8p5d35SGPyjdyXLMtzBHL5GH0pFJ4Cvx/5I2dZws2lx6RvQU+pKrCvgHc7CXK
-         Ir1haX4bqooBY+dfu4N99FNPC9x0hyYnq2juwvG//88zNASNcG/bTVmMUYnuC4brCTNk
-         6cX4y5wmIN+wIiOWDI/GXPwhwRsNyomp+A0qEVz/uu0oqEMvj2OST1KldnU/EE6TTqf/
-         oM2ccpTY0Rw9Ufuzkw3pEU7/vYNXTcnMa8L480CYUUc5ceOXxUBuBCeINzunGS2Z9VG4
-         dmcNP1vE0DWCEXgoMdrkZ05HtCQ2Y768lQiiqGBOLD1o+zIJqRdLBHmAb1T7icNg/Aga
-         zJAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849006; x=1797453806;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=rRlY+4gwHHueg+lF/+bBOjRMj2R++t3aSgNqKm1H23E=;
-        b=xG5JcRKxV/BRDrLGhchbYAt2ce0jqu1xxlVHMRf59fa4DnjW72dbtJbp2NEaKiw0I/
-         JgHw65ySzaweRJneTsqU9EbXiVEb9GvA6WDnXLEGjD9ktMU2ooFjEIV5Fff90/s66gR0
-         wDhT9XE50gpUPmFtR+93WoNkRbLBndt87QtHWIB70fUGe0Zp5RDGBwkRZ+QBJsDLyPyp
-         W5M3dDjV/FonefposKD23OsOxvshKUTuPHT3+cYv0jhz+IOquM6cfzf9Bcy8GNBFaBwe
-         IGYXir7F+zCzx7WQMbzV1zI3m5cZDUWg7tOnfpdAfPPEHZUrpOy2fQV2N0bwWz/jhUtY
-         w85Q==
-X-Gm-Message-State: APuU4Z8IwCMbdMdyhPOKJqC0P3tqwSbHVbx4FE0ROCn/4VJifCKkvEeB
-	K8SxdayKj+aDRJUNdDvMZe9YUAgWrwr/p9/9dM02YsQ2Pq3Rg7uDxydC
-X-Gm-Gg: AZFdTZcjUg1WvbiRbiG4e+As9gquG5D2+cTYifV1vJa+VdybpsTSdFKD7iUAL2D0oZ0
-	BNldY28SMZ8LJOtuLn+o0R8IS4Worzy1FC8cQq36fJFQzIBdjqMiK565St7HBCbog4lP7InBWUb
-	Znh5B+62zHa8UJOiAEQYVqyFmUEF4f3OO/GW4tu9ACvlNNdFq5unSFHPP2/a2aluUQb5pzBx+y5
-	+zjZCv+nvmYblMSK2M4vpa65OJrTnF2G5Y+c0oHRW383IS8oUivFg+rPmc/6mnRAi3QAp2nk+eF
-	14RdNz23eL10IWLPBLRyM7uBIuxkK8A2g0zfjeYsIgPDpwhheI6rSJUDI1HfCQUeDw4MTByTDR5
-	wGbflIXTigWaEcGOHv4cuNz8yQaaWLV3JgfXXP1Bh+7sKD+aANuZTDfqvLP8x1uLrlV4BLMixBs
-	0Rm5B2FajBrPbixwoicveyPT5n2FOtbWia3z+THncPiB7ptCrU5ld2tNtrS1o9L3FXlecV4adW5
-	3yKE7Z6dKeAcaYPo0yt4//MqRszJgig1SsenI+WICuOIoGINHFbphiVpzmtdjEVXYySfjBgKuui
-	Jv9PKlPOws7KRPI0PS+qlYWdWQ==
-X-Received: by 2002:a05:690e:11c7:b0:67d:b66f:dc96 with SMTP id 956f58d0204a3-6802db5e957mr1455031d50.118.1796849006586;
-        Wed, 09 Dec 2026 12:43:26 -0800 (PST)
-Received: from localhost ([2a03:2880:30ff:5::])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366dec83sm14945717b3.36.2026.12.09.12.43.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:43:26 -0800 (PST)
-From: Daniel Zahka <daniel.zahka@gmail.com>
-Subject: [PATCH net-next 0/4] eth: mpnic: default RSS context
-Date: Wed, 09 Dec 2026 12:43:17 -0800
-Message-Id: <20261209-mpnic-rss-v1-0-76f5baa71327@gmail.com>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796849009; x=1828385009;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=;
+  b=UoxoKoMDPyB59fFUeGkC3itVKaplE/ExUIho7PS3Ltc4WEj+mZxqD5y3
+   BTcvl0rzZ+QYj/YtNyfjmlrPR5pz5ZIrPvHTUFcoDJ89jvCWdT5niPpdq
+   9ucsvtTLp06is7zkjmBHFdWQtrPrIwwsXSemdwWnim3oTtdEhVW4QkbJA
+   8i2yxxUk7FmSROzej90MjQ9/ZAOP/Umbi95dGR53VbFfBaWEUhA3Z0ApN
+   Z7DaXuBfqx6FDIgy4GwuZk83QhyoJE8rqt3+uTYeA48oe2bGOZk8/VJ2Q
+   OVfZjCij2DZ+Yxtkr+XHFTCEFCr2GP7RFpp5u8M6rAWe3X9zU9VaWZfAq
+   g==;
+X-CSE-ConnectionGUID: lderrE97QjCHoKE1kHkLNw==
+X-CSE-MsgGUID: 2qSxY3ZNRmmmSZiM6ogriQ==
+X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
+   d="scan'208";a="36430393"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:43:29 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:19360]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
+ id a2de7ff0-f156-43c7-ab29-96294efa0709; Wed, 9 Dec 2026 20:43:29 +0000 (UTC)
+X-Farcaster-Flow-ID: a2de7ff0-f156-43c7-ab29-96294efa0709
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 9 Dec 2026 20:43:29 +0000
+Received: from u34cccd802f2d52.amazon.com (10.106.239.16) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 9 Dec 2026 20:43:26 +0000
+From: Haris Okanovic <harisokn@amazon.com>
+To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
+ Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
+	<jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
+	<adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-perf-users@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <harisokn@amazon.com>
+Subject: [PATCH v4 3/3] perf/arm-cmn: Convert to PERF_PMU_SCOPE_DEVICE
+Date: Wed, 9 Dec 2026 14:42:23 -0600
+Message-ID: <20261209204223.2830795-4-harisokn@amazon.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209204223.2830795-1-harisokn@amazon.com>
+References: <20261209204223.2830795-1-harisokn@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,72 +90,252 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGW9GWsC/x3MMQqAMAxA0atIZgNtRSteRRxKjZrBKI2IIL27x
- fHB57+glJgUhuqFRDcrH1Jg6wriFmQl5LkYnHGdtc7gfgpHTKpIJvbeN20w/QylPxMt/PyvEYQ
- uFHoumHL+AIBpDIFlAAAA
-To: Alexander Duyck <alexanderduyck@fb.com>, 
- Jakub Kicinski <kuba@kernel.org>, kernel-team@meta.com, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
- Jesper Dangaard Brouer <hawk@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Stanislav Fomichev <sdf@fomichev.me>, 
- Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, 
- Mohsin Bashir <mohsin.bashr@gmail.com>, Eric Dumazet <edumazet@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
- bpf@vger.kernel.org, Dimitri Daskalakis <daskald@meta.com>, 
- Mohsin Bashir <hmohsin@meta.com>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-This series hashes received frames over the active Rx queues with a
-default RSS context. Until now the device delivered everything to Rx
-queue 0.
+Set pmu::scope to PERF_PMU_SCOPE_DEVICE and remove the driver-tracked cpu,
+hotplug hooks, and the 'cpumask' attribute, since perf core does this
+for device scope PMUs.
 
-The RSS parameters for a received frame are computed by the device's Rx
-action metadata pipeline. A baseline set of actions is applied to all
-frames, and then select actions can be overwritten as a result of TCAM
-or table lookups with configurable priority. The device can store 64
-426b RSS keys, and a flat 2^14 entry indirection table. The action setup
-used to implement default RSS is to have key id 0, and indir offset 0
-and current size be applied to the default action set. Then the mask of
-hash fields is selected by a higher priority table lookup keyed by the
-packet type.
+Define a filter_allowed_cpus() callback to keep preference for CPUs local
+to the interconnect's NUMA node, and a migrate_cpu() callback to update
+DTC interrupt affinity on migration.
 
-The raw 32b hash and 4b packet type are included in Rx completion
-fields, which are used to set skb hash fields if NETIF_F_RXHASH is
-active.
+migrate_cpu() also waits for any handler still running on the CPU being
+left, since DTC registers and counters are serialized by only being
+touched from pmu::cpu with interrupts off. perf core calls it with the
+events stopped, so the wait covers the window where the interrupt and
+the counters would otherwise be on different CPUs.
 
-Lastly, ethtool support for configuring the default RSS key, indirection
-table, and per flow hash fields is provided.
-
-Signed-off-by: Daniel Zahka <daniel.zahka@gmail.com>
+Signed-off-by: Haris Okanovic <harisokn@amazon.com>
 ---
-Daniel Zahka (1):
-      eth: mpnic: support configuring the RSS key and indirection table
+ drivers/perf/arm-cmn.c | 106 ++++++++++-------------------------------
+ 1 file changed, 24 insertions(+), 82 deletions(-)
 
-Dimitri Daskalakis (3):
-      eth: mpnic: hash received frames over the Rx queues
-      eth: mpnic: report per-skb Rx hashes
-      eth: mpnic: support configuring the RSS hash fields
-
- drivers/net/ethernet/meta/mpnic/Makefile        |   1 +
- drivers/net/ethernet/meta/mpnic/mpnic_csr.h     | 102 +++++++++++++++
- drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c | 167 ++++++++++++++++++++++++
- drivers/net/ethernet/meta/mpnic/mpnic_init.c    |   7 +
- drivers/net/ethernet/meta/mpnic/mpnic_netdev.c  |   6 +
- drivers/net/ethernet/meta/mpnic/mpnic_netdev.h  |  10 ++
- drivers/net/ethernet/meta/mpnic/mpnic_rpc.c     | 147 +++++++++++++++++++++
- drivers/net/ethernet/meta/mpnic/mpnic_rpc.h     |  16 +++
- drivers/net/ethernet/meta/mpnic/mpnic_txrx.c    |  16 +++
- 9 files changed, 472 insertions(+)
----
-base-commit: c6178d99575e0f97246ac255c7b086393bb6af90
-change-id: 20261120-mpnic-rss-e0c87735a08d
-
-Best regards,
+diff --git a/drivers/perf/arm-cmn.c b/drivers/perf/arm-cmn.c
+index 68a096c1fe6b0..5f27fe03c25a8 100644
+--- a/drivers/perf/arm-cmn.c
++++ b/drivers/perf/arm-cmn.c
+@@ -388,17 +388,12 @@ struct arm_cmn {
+ 	struct arm_cmn_dtc *dtc;
+ 	unsigned int num_dtcs;
+ 
+-	int cpu;
+-	struct hlist_node cpuhp_node;
+-
+ 	struct pmu pmu;
+ 	struct dentry *debug;
+ };
+ 
+ #define to_cmn(p)	container_of(p, struct arm_cmn, pmu)
+ 
+-static int arm_cmn_hp_state;
+-
+ struct arm_cmn_nodeid {
+ 	u8 port;
+ 	u8 dev;
+@@ -1511,17 +1506,6 @@ static const struct attribute_group arm_cmn_format_attrs_group = {
+ 	.attrs = arm_cmn_format_attrs,
+ };
+ 
+-static ssize_t arm_cmn_cpumask_show(struct device *dev,
+-				    struct device_attribute *attr, char *buf)
+-{
+-	struct arm_cmn *cmn = to_cmn(dev_get_drvdata(dev));
+-
+-	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(cmn->cpu)));
+-}
+-
+-static struct device_attribute arm_cmn_cpumask_attr =
+-		__ATTR(cpumask, 0444, arm_cmn_cpumask_show, NULL);
+-
+ static ssize_t arm_cmn_identifier_show(struct device *dev,
+ 				       struct device_attribute *attr, char *buf)
+ {
+@@ -1534,7 +1518,6 @@ static struct device_attribute arm_cmn_identifier_attr =
+ 		__ATTR(identifier, 0444, arm_cmn_identifier_show, NULL);
+ 
+ static struct attribute *arm_cmn_other_attrs[] = {
+-	&arm_cmn_cpumask_attr.attr,
+ 	&arm_cmn_identifier_attr.attr,
+ 	NULL,
+ };
+@@ -1981,11 +1964,7 @@ static int arm_cmn_event_init(struct perf_event *event)
+ 	if (event->attr.type != event->pmu->type)
+ 		return -ENOENT;
+ 
+-	if (is_sampling_event(event) || event->attach_state & PERF_ATTACH_TASK)
+-		return -EINVAL;
+-
+-	event->cpu = cmn->cpu;
+-	if (event->cpu < 0)
++	if (is_sampling_event(event))
+ 		return -EINVAL;
+ 
+ 	type = CMN_EVENT_TYPE(event);
+@@ -2243,48 +2222,28 @@ static int arm_cmn_commit_txn(struct pmu *pmu)
+ 	return 0;
+ }
+ 
+-static void arm_cmn_migrate(struct arm_cmn *cmn, unsigned int cpu)
++static int arm_cmn_filter_allowed_cpus(struct pmu *pmu, struct cpumask *allowed_cpus)
+ {
+-	unsigned int i;
+-
+-	perf_pmu_migrate_context(&cmn->pmu, cmn->cpu, cpu);
+-	for (i = 0; i < cmn->num_dtcs; i++)
+-		irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu));
+-	cmn->cpu = cpu;
+-}
++	struct arm_cmn *cmn = to_cmn(pmu);
++	int node = dev_to_node(cmn->dev);
+ 
+-static int arm_cmn_pmu_online_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
+-{
+-	struct arm_cmn *cmn;
+-	int node;
++	/* Any CPU can drive the CMN, but prefer local ones */
++	if (node != NUMA_NO_NODE &&
++	    cpumask_intersects(allowed_cpus, cpumask_of_node(node)))
++		cpumask_and(allowed_cpus, allowed_cpus, cpumask_of_node(node));
+ 
+-	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
+-	node = dev_to_node(cmn->dev);
+-	if (cpu_to_node(cmn->cpu) != node && cpu_to_node(cpu) == node)
+-		arm_cmn_migrate(cmn, cpu);
+-	return 0;
++	return cpumask_empty(allowed_cpus) ? -ENODEV : 0;
+ }
+ 
+-static int arm_cmn_pmu_offline_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
++static void arm_cmn_migrate_cpu(struct pmu *pmu, unsigned int cpu)
+ {
+-	struct arm_cmn *cmn;
+-	unsigned int target;
+-	int node;
+-
+-	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
+-	if (cpu != cmn->cpu)
+-		return 0;
+-
+-	node = dev_to_node(cmn->dev);
+-
+-	target = cpumask_any_and_but(cpumask_of_node(node), cpu_online_mask, cpu);
+-	if (target >= nr_cpu_ids)
+-		target = cpumask_any_but(cpu_online_mask, cpu);
+-
+-	if (target < nr_cpu_ids)
+-		arm_cmn_migrate(cmn, target);
++	struct arm_cmn *cmn = to_cmn(pmu);
++	unsigned int i;
+ 
+-	return 0;
++	for (i = 0; i < cmn->num_dtcs; i++) {
++		WARN_ON_ONCE(irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu)));
++		synchronize_irq(cmn->dtc[i].irq);
++	}
+ }
+ 
+ static irqreturn_t arm_cmn_handle_irq(int irq, void *dev_id)
+@@ -2341,10 +2300,6 @@ static int arm_cmn_init_irqs(struct arm_cmn *cmn)
+ 				       dev_name(cmn->dev), &cmn->dtc[i]);
+ 		if (err)
+ 			return err;
+-
+-		err = irq_set_affinity(irq, cpumask_of(cmn->cpu));
+-		if (err)
+-			return err;
+ 	next:
+ 		; /* isn't C great? */
+ 	}
+@@ -2842,7 +2797,6 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 
+ 	cmn->dev = &pdev->dev;
+ 	cmn->part = (unsigned long)device_get_match_data(cmn->dev);
+-	cmn->cpu = cpumask_local_spread(0, dev_to_node(cmn->dev));
+ 	platform_set_drvdata(pdev, cmn);
+ 
+ 	cfg = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+@@ -2876,6 +2830,7 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 		.attr_groups = arm_cmn_attr_groups,
+ 		.capabilities = PERF_PMU_CAP_NO_EXCLUDE,
+ 		.task_ctx_nr = perf_invalid_context,
++		.scope = PERF_PMU_SCOPE_DEVICE,
+ 		.pmu_enable = arm_cmn_pmu_enable,
+ 		.pmu_disable = arm_cmn_pmu_disable,
+ 		.event_init = arm_cmn_event_init,
+@@ -2887,6 +2842,8 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 		.start_txn = arm_cmn_start_txn,
+ 		.commit_txn = arm_cmn_commit_txn,
+ 		.cancel_txn = arm_cmn_end_txn,
++		.filter_allowed_cpus = arm_cmn_filter_allowed_cpus,
++		.migrate_cpu = arm_cmn_migrate_cpu,
+ 	};
+ 
+ 	this_id = atomic_fetch_inc(&id);
+@@ -2894,17 +2851,13 @@ static int arm_cmn_probe(struct platform_device *pdev)
+ 	if (!name)
+ 		return -ENOMEM;
+ 
+-	err = cpuhp_state_add_instance(arm_cmn_hp_state, &cmn->cpuhp_node);
++	err = perf_pmu_register(&cmn->pmu, name, -1);
+ 	if (err)
+ 		return err;
+ 
+-	err = perf_pmu_register(&cmn->pmu, name, -1);
+-	if (err)
+-		cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
+-	else
+-		arm_cmn_debugfs_init(cmn, this_id);
++	arm_cmn_debugfs_init(cmn, this_id);
+ 
+-	return err;
++	return 0;
+ }
+ 
+ static void arm_cmn_remove(struct platform_device *pdev)
+@@ -2914,7 +2867,6 @@ static void arm_cmn_remove(struct platform_device *pdev)
+ 	writel_relaxed(0, cmn->dtc[0].base + CMN_DT_DTC_CTL);
+ 
+ 	perf_pmu_unregister(&cmn->pmu);
+-	cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
+ 	debugfs_remove(cmn->debug);
+ }
+ 
+@@ -2957,28 +2909,18 @@ static int __init arm_cmn_init(void)
+ {
+ 	int ret;
+ 
+-	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
+-				      "perf/arm/cmn:online",
+-				      arm_cmn_pmu_online_cpu,
+-				      arm_cmn_pmu_offline_cpu);
+-	if (ret < 0)
+-		return ret;
+-
+-	arm_cmn_hp_state = ret;
+ 	arm_cmn_debugfs = debugfs_create_dir("arm-cmn", NULL);
+ 
+ 	ret = platform_driver_register(&arm_cmn_driver);
+-	if (ret) {
+-		cpuhp_remove_multi_state(arm_cmn_hp_state);
++	if (ret)
+ 		debugfs_remove(arm_cmn_debugfs);
+-	}
++
+ 	return ret;
+ }
+ 
+ static void __exit arm_cmn_exit(void)
+ {
+ 	platform_driver_unregister(&arm_cmn_driver);
+-	cpuhp_remove_multi_state(arm_cmn_hp_state);
+ 	debugfs_remove(arm_cmn_debugfs);
+ }
+ 
 -- 
-Daniel Zahka <daniel.zahka@gmail.com>
+Haris Okanovic
+AWS Graviton
 
