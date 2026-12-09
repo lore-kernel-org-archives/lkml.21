@@ -1,82 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826961;
-	b=lU+XbHapY/xP0alnvPFTFgNCbHttg+67VZjzKrpvYiKBXaXb1C8V/GKROnxl4OBv7Ow0
-	 1ER6eyhG+cBxuSA/SkXrNtWltPMhZ5GIKXMq2ebb0yoB1uVHsClO/XiK0NV6yfAtJTZSH
-	 b4HUk2m7xV9Ezvyct9MWzhxDb5xgjWuRRxo6x/lZ5+USDDcRHyFS1zVHUhhFZHqSF7s9V
-	 60bGml7tkERg9VUtUgJiziuA/PPVkoYgCPtVyuCUfmrPiyOfBXm0MJxvzNpXZ4XLSDo1P
-	 pAWbPprs84z7dhad2b80YY8WpozCKowuJqeLS3sojmrWZU2S+a8fxHIJpj4QNrOCnoA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826961;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=PyCKbAIVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=;
-	b=DLPHncUgDfx/nt/P7xurWzD7rd16BYW5XLEkiwUKKpQlFCq2bQs0ObySQsdB7TCE5iDS
-	 mVb94+sv61Pifi0gFlAY4pCoCx/qUcSRFAxdNkSTtoXODIi8eDlei4zpgCkJsMfSZ8z0X
-	 2odylpsK+oD7qkhqzCT4xgBPVujRExikTq/uUFav+TpUupXjXkyx1wVG1yO+/yoIzcgO1
-	 WoHX3wNSge97W+4hYqvp+InEWuoXAfnSlRY6VF1Tx5CPlqTnEoMTZXjTYzjMFrROBg3Y+
-	 9/hGbgV69Q++jIuGt0Aj7o/BsuWpLGM6r0s0ZtOwCfVqM0j+JTp07r5sjyMW310EVBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796826993;
+	b=h72E6zEU/PQ+723Ng+WCVO5JKSWTa7m21WZUm0fJWwZAe1Q2/qQwvaJSxIGmoqBwXRpX
+	 FlhMJZ3s1QpqMet9q77DKXZOA8fhYg8yUO+GLAoQQ08RFbOp/Nq3sgfS/By2l1GUG75IN
+	 ALE/HU7Fy9O48LOYH4UKzXkBUeXPHTsZABw3XrF0oDoWnmC6er2/RDNlHMGwfKjAEFl5M
+	 1Wlq7EaClAt5UIyzb2qvAVoZzE/exXoo1hlyU0jQ3HK8gpHGcGgmRt4nmOtM/kbpE6Q90
+	 9WmLlFVb6mZU0i8IJDhYugkkM3T6/qioPHmaQfKNp783198kNCLiYg/Cuw3D+oX3fIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826993;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
+	b=w8z9KWHWmNNuCYe1nxf/W1MMhcnMuBzdoLZSRGbnMIhEEOuY5NWmncAshTO+OnkxkMsV
+	 DGAafIHXDPcIZx8MLevDQ+yGcNEONis5V8lD4xkeYf3oHsl+3BqWJaxAokcKtHxFTnS5k
+	 QDmURWP8LkoXxOC4FVZbhSecuhglatH2K0JDmOwpWdYuaI4UsRwpmq9KgeDG6uWTs4nPK
+	 +EVcRK2jUuZfOzmwsebnV5aaWTSsG3dhUkTebqE7+0hMwhzbGb2bSceO8cuMxIdD4Ei6T
+	 PnOVOHdrKbl/MhfvBASulIL/GvmTOXNTufOIwKib0sitJzZPaX52U6hRkLqWtjz7IHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Kskjal+F;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.60
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011060.outbound.protection.outlook.com [52.101.70.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CC82606A31D;
-	Wed,  9 Dec 2026 14:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CC82606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50396606A32F;
+	Wed,  9 Dec 2026 14:36:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50396606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ks00FBHN
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUK6F3503036;
-	Wed, 9 Dec 2026 14:35:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=PyCKbA
-	IVKG/4KvHpgvzGIJngq3OhXxN3i4A/eQ8etcQ=; b=Ks00FBHNZAe5U0RY5JKY8K
-	oVtqgxeov/YkStQkuWqvXnISgy0zPtzvtxDoHg6LP/R74gCqhVn1FmfxVUJE+zRo
-	at0SiWNQIJFnbdFdweQCCFV20QBdzEt2iHGTxE4oNxVmB3mhJ3tr6oZ5M2/uNeDT
-	bWODkypfJowVJ0oPfZXGZLC61BYPC205xoF7ORbEcYF6WRuinuXgdimXPk/GeXtY
-	/zofDQal3EjbWzr+pV6vd4pZ1RkOnP0RQpYJOZKIjsYxZaKz0pzSf5TwPrNuOlej
-	kRghb9s738F9Y5feA3zAosaO9PYn//32b/u4ygGwgG8+MQy8StPARsopSzTLj6Gg
-	==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab443aa-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:35:29 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYEfm2820155;
-	Wed, 9 Dec 2026 14:35:28 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jee285p3g-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 14:35:28 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9EZOaf48300382
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 14:35:24 GMT
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F2CED20043;
-	Wed,  9 Dec 2026 14:35:20 +0000 (GMT)
-Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1638420040;
-	Wed,  9 Dec 2026 14:35:13 +0000 (GMT)
-Received: from [9.39.27.209] (unknown [9.39.27.209])
-	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 14:35:12 +0000 (GMT)
-Message-ID: <11808146-4c7e-49f9-811f-0d85c4d12a70@linux.ibm.com>
-Date: Wed, 9 Dec 2026 20:05:11 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Kskjal+F
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TP172g0ajhnkX+GDd52N/K7GCwIFpu8FyYpRslCcV5gWZRQzGzAyNr2xArYCpR/71NTcNgFwQrsjG2f2/rH0KnBrImhQYZ4h8VmeaSdayH+Hd25f707R1yUtOIchazKZWfE1ScF7SP9SxHXNDcNyiI8WDOqJ+tDvZhlPH5kMybrqL5RwtGmSa3FpVZKjpxwhE74ftAaM6TW8WeEDv9umUvz9lL56LVy73tuG4aVxgcAUbyx7Oc/VHF6usDFuVaZmKf3gjsCXciWwhvKhpnUf97DayRQEkev7tl9W867OifnbSD0Pq5Ut7RUOWBQCU+WjgKNjfgsj6M3r/64UFZFbSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
+ b=uvLWlDY7WrYenhrziJO2H3XfPjoj3If48NI1USkec055TmI2QwjSt0kad8UfBrGZvTP+Y0sQClIKYwA9VThzFLQqb3GWLX0Ilo6tatVaeQtqoswOmxz1jlHY2HLGJ6KwW9/eIivwpNpURxurliauiaFWgnOgWS+minIeCr0ld4ZfE2ciZTyxlEbMM8j96VoupYmIczePEONdnnBgUTlWCs7ucdaZryzWEChX/Xlwf+j4GJtBjjyQxiVn4Bo+ckeCQJqlTBoyP+eOiKPxJHaifOMjOXLnkrlFoRam6K0gTwM2WZmck2LpVgNqr5HZRa+vuvY5eyjGosyFmjUFkq1GTQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DaDwdnAMglZqjbGFlxpQudNTRqQgHZkuyxVnH7P8QoY=;
+ b=Kskjal+F9tiAeqxdvW1gCR+QiiFgcknHG0JHBoc4ciVTJo5HQ9aQ2JDN+BFYJe6OR8JhL/OGR/wUMsl/mKAIDO4y+dVIWOLLB2ZbpD38esf9ywAWSsYIZ5nf0BlM4FNhde6IS7f1heDE5ReMERporSoyjEx6Zulf7EFlIMJWpgzV4D394NP3Zb6aWP4G3VHU+6QYsDhF144E+96yiytDa4ckZv3iEsSrCghQDHuygjFBhoZftrxLTNpPzlVCcLcN3rfxqadHn58Xps5zYswG5mnh3sCBFvmz5s3Uyuf985SozpXHENvwZdJeGDhJBWn2kSpPwJFKjPpWGeL45ShZ5w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by DUYPR04MB12644.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 14:36:28 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%6]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 14:36:28 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Wei Fang <wei.fang@nxp.com>,
+	Clark Wang <xiaoning.wang@nxp.com>,
+	Richard Cochran <richardcochran@gmail.com>,
+	netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	LnxRevLi@nxp.com,
+	imx@lists.linux.dev,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH net] ptp: netc: Clear TMR_OFF when reinitializing the timer
+Date: Wed,  9 Dec 2026 16:36:15 +0200
+Message-ID: <20261209143615.312548-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: AS4P192CA0016.EURP192.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5e1::11) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,159 +103,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/7] virt: steal_governor: warn on unexpected preferred
- mask states
-To: Yury Norov <ynorov@nvidia.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-        Thomas Gleixner <tglx@kernel.org>, Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi
- <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Mete Durlu <meted@linux.ibm.com>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org
-References: <20261113184257.621707-1-ynorov@nvidia.com>
- <20261113184257.621707-6-ynorov@nvidia.com>
- <75748781-c20c-4b1b-acc9-ba8e6e06cf60@linux.ibm.com> <axb0Gst3W_EEqt4J@yury>
-Content-Language: en-US
-From: Shrikanth Hegde <sshegde@linux.ibm.com>
-In-Reply-To: <axb0Gst3W_EEqt4J@yury>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXx4+jodnjPSjf
- o8ufZbfMg3prf1xRLqIhhKL4HzW6+IOTR1zRSR51f6Ti6P1XBvzXk4kCDkmORIzcgp6hi/zVqNE
- xsdB9oUe6eL8mGl6BUSToY6e9JcbmJ5Yvr0SAZK7aeuFXyK0UsmCAxcIRlI7LQ4vH0aaEby28Ay
- wGgDV/wRjH2Duo1LhYc7iVFljxNfBEpiGC8SN4Xa4yVTK1Sxadkw2ik7pz6FretKXhBE/P6lLID
- 7XLlj65GZRy120kjFcnjCYA81T3MWJaPiO/04sMDYFFSPQg6HaZUaAaqMUBj0UuUvqPpHCX+VmK
- ai7a+e4zh/X7VPEMrkCgVDHVCLlsmUkohtYnBUvQ4/I9Bl6wqLxjUqYeO3R+Dn8T5dYIcCYzL2i
- InfS7ybqPncK8uKphd9i9f71KBtuGRP/nLUrrw+LuBIP9x3TzAjLehzCB1VPi9CSWgLKm6tpB40
- 4QyQkTt2QlohB6V2KtQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfXywbv/pJZBRF5
- u9Sx/HYq5HkeF6hUKP28Bx7L36nPgbJh0+qhAT43BE+HQ6e2BxyNW7Xx+kPWZtZ4qaYCacN0VCu
- s6FRbN4Tjyz8iH3uDcz5U1E055zBPdk=
-X-Proofpoint-GUID: BlxcEAGLE378GcPRQbfxToUOyNn4t_aC
-X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b196731 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=Ikd4Dj_1AAAA:8
- a=mwSMZUyiRsed0sQlBS0A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: XKMZbE2ifAa3ZL3S8IP2Gh1HdgPFLaNw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090054
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|DUYPR04MB12644:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 5db3573c-754d-4aa4-b7e0-b6fbab9adde7
+request-id: fd64329c-152e-4a1a-c0b6-08df5601cf06
+X-MS-Office365-Filtering-Correlation-Id: fd64329c-152e-4a1a-c0b6-08df5601cf06
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|376014|7416014|1800799024|56012099006|11063799006|6133799003|18002099003|10067099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	XerB8j9N9EEEjtfuts3GrIEtHYvfAB/hv5APF9hQSU79wkXgwE5xVedd+V2M0ee3ODl2jQzAhrO6I/cl2pOgWXXhpevYyzWVqb7h5lQyoQsVos3j088cF0KCjYwjOPJ0kfHnTI64A4WvBsG9iDIPszxbalf3oqLnMjX7jEtP1mk5hpra8s4gGw6G1J9eoemnck9xQ2Jhc2b+Bd+faKfSXDwEVLoY+oIRUV+UdouAnpupoR2Z46rt42AqZw8IdlIqM93GTqM+8diRDJIYqW8RanCjJN4sKBJlq0H5y7zQ8dA7RKvCtyRs+zeon2t3peMJSS2FFQExE55zijVy3hVJukHF8VeBbmER+eZE1jB3Ks6slHvFkajq69dkvObeau1QnqslPRx6IcpBhUCYkJptryrTSq1bMlQYdi3htvMxw2NCpx0t2Q3eT8KWKjDyCHxg+ScnlsJyL26vCAS81hyqwLASMSzP/oHGhqdvIeYXacM/Ih28IpJUo8FfmPI4T2PqJ6QElA1/pBaj7QHFdi++W2liLm8Y/d68P3yp/AFGZ3aFkauyh9FAfcaLD8LvWFvDm7N6HGJLabCZK6fEra+94G9CXZP4QJSkZ/49mPhEDw+pzPIoMYTwKOXcSKTp1fsoWeO7BdL1X3feaGvt1vuoEaVkXIscHzvb49sVJwWMsKg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(376014)(7416014)(1800799024)(56012099006)(11063799006)(6133799003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?iT7zVmgc7jxwgyN5u6z41HDtp2MOFpy6iK61scNtBFSfyCC4zMfPpRqHFSsC?=
+ =?us-ascii?Q?CXtuasS70LdPcN5KZVa+dnytO3gHu/DlwpOl8vj1c3K7C4/+952zIbxgCCTU?=
+ =?us-ascii?Q?leTkDrsdMXcykPVqPkd+azVFjeZHFmGKgHxGnn8tlRHtap5oc3b+5C4FinVg?=
+ =?us-ascii?Q?HTzAglJnF7OsyM7io6rAYX2e7uAemO0C87RPBb0zEDf3PkC7X1wYuXPcm4V9?=
+ =?us-ascii?Q?G32qMskt5zmjp7S4ULmlNGAfl3LSWxLOaiyytV6OOPiA2/0k9Dch61LuWn2y?=
+ =?us-ascii?Q?4kCSJtmFG5Xad3QcIacfDmkYcQ7YRc7qnjB5DBKrscjik40Go6Zt5kJ8Ck8r?=
+ =?us-ascii?Q?JS/h92IklkZCe/8uw1Tzud+8/DRkhyp7KPJygIG9AOox2My8fNOYEFI5RliY?=
+ =?us-ascii?Q?q+oMLslXweOnBzQmRSymvDiTcjRcVEhjAkRisrDY+qxpLpxSLmTR03vGliki?=
+ =?us-ascii?Q?hSOyCeyTiME5MWVLeSWleSL+E+khqIcWdxsDwpuTklVgnsvxXTvpACvFZFkP?=
+ =?us-ascii?Q?xJ3MH1+GLC6Zko6D1RKOJrypyv02rxUoPRxKQ9u/5aunLClAzea8JYTo9dIQ?=
+ =?us-ascii?Q?OQPepxyK812J1fU8mqU2q/z6hlYE3NhzLl4uv05VzWLYRU0bDceHDOssJxn7?=
+ =?us-ascii?Q?YAKMycnJhSaS/HOiONuqIU4ZI2N82nn8txAkk+d0LBu8bEu3IR4wCmA9rmAZ?=
+ =?us-ascii?Q?0/z7E6coBacU5JUjOJHsglDPOrW49JlKamn15XMyTI/t/QCwH8H9gu1QXQVl?=
+ =?us-ascii?Q?FWtBX3By9yME4qacJtTg8RCIGy76uvyCYinD52a+2EjU7KE2sTWGTFRNzDkC?=
+ =?us-ascii?Q?Hsq2e1TNsAwTc2Cuir0+ZqYunfdrAR3nKM1uYrc0bjf216YCAAkRDdElV3cT?=
+ =?us-ascii?Q?ZLFIAtZKK2IGkUafdBfJkPVH3RaGoXziyjPs2wrOK5hTKx+QfGfDjEVFFNpU?=
+ =?us-ascii?Q?PqFB5Dwj+hrveI1S3CJdCpuQhFAEsj9CmxwEgZEsRc7t0ZWsQWTjipo9bdZa?=
+ =?us-ascii?Q?tKt66wOsMCsPyzFJ/g7sh5sjBnmwKHOF7QGeeoaGciqonjquSpftzFPg4+Ys?=
+ =?us-ascii?Q?8PFIN0ChEIHzxzbNBzzNvo1dMq3Wz1wXfWvAIWh9LZnMHTtRS6J5/mLWZWd+?=
+ =?us-ascii?Q?S7FI2B0dV8uckQN85H+FuezjgxISB3R0QgoTraKx0dlaDUv1ME91vxo/ym1c?=
+ =?us-ascii?Q?ukANK5cXU6ulWf0Ixcr/VNB5PHW0aUPtsE9TSei1YdreE4XuifKTkKhmGNIi?=
+ =?us-ascii?Q?AasH/zZapBDFIINYtlFZIEMPcR91IxxUG4YNlG79PnqjoqHDM95bdKAKBCip?=
+ =?us-ascii?Q?kXSoXCcaNB2mqKwIqoRMKAyNi9jWzcMYj64Hxzj1bTBkR8uogfcD5pkQuJ9K?=
+ =?us-ascii?Q?FX5TTxRpoUaVWqmQpNe3QucuTWYkDk5tjw2QDN28VMYTzjl7nZ2HS0ftueOT?=
+ =?us-ascii?Q?05j0KToXRK8rAKht+un493lF4Ba6I9H6JBVnTMjvHL7m1XAdaOrj9Mql9KHD?=
+ =?us-ascii?Q?g0pqZps7oZPMrmOfJoLXf4FuFGFWNoupFsRtmDwMyiBdZ5iM++BAmGYkLq/L?=
+ =?us-ascii?Q?1+C4ndQHpko6PkjLLm6iyAbzWV1wZPyNUOFVc8XqfDOyNCjXT8CNaqHSsY3g?=
+ =?us-ascii?Q?tT6AFoByxwuRa6VKTZSyJTEAr/oMdPJKk14XbGf4bm2gI5JN1sKwq6cnEa3r?=
+ =?us-ascii?Q?szF5S6zMOieFNUg13fPEEsWKgZLnZ8LvZbI641WLpCtdthIw?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fd64329c-152e-4a1a-c0b6-08df5601cf06
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:36:27.9695
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 86JrVYzJkmmrcFXke33mhTJL6fRRGXvXCx8ez4go8K13M9hCl6rjYntJLiTwq9GsMJcGjw8G7/JeUrNZo5Lj7g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUYPR04MB12644
 
-Hi Yury.
+From: Clark Wang <xiaoning.wang@nxp.com>
 
-On 12/7/26 11:29 PM, Yury Norov wrote:
-> On Sat, Nov 28, 2026 at 10:12:27AM +0530, Shrikanth Hegde wrote:
->> Hi Yury.
->>
->> On 11/14/26 12:12 AM, Yury Norov wrote:
->>> Now that preferred cpumask access is properly serialized, and CPU
->>> hotplug restores all remaining active CPUs as preferred when the
->>> last preferred CPU gets offlined, the corresponding logic in the
->>> driver is redundant.
->>>
->>> Instead of removing it completely, add WARN_ON()s in the corresponding
->>> paths to harden the preferred CPUs mask management and highlight that
->>> this condition is not expected during normal operation.
->>>
->>> Signed-off-by: Yury Norov <ynorov@nvidia.com>
->>> ---
->>>    drivers/virt/steal_governor.c | 9 ++++++---
->>>    1 file changed, 6 insertions(+), 3 deletions(-)
->>>
->>> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
->>> index 8cd5c0f3e3ef..c34d91267ec1 100644
->>> --- a/drivers/virt/steal_governor.c
->>> +++ b/drivers/virt/steal_governor.c
->>> @@ -142,6 +142,11 @@ static void decrease_preferred_cpus(void)
->>>    	lockdep_assert_cpus_held();
->>>    	lockdep_assert_held(&cpu_preferred_mutex);
->>> +
->>> +	/* We can't end up with no preferred CPUs under normal conditions. */
->>> +	if (WARN_ON(cpumask_empty(cpu_preferred_mask)))
->>> +		return;
->>> +
->>
->> With this, we will end up with 2 WARN's for the same thing.
->> Once here and once again in preferred_cpus_valid.
->>
->> What we have in preferred_cpus_valid covers this already. Why again here?
-> 
-> Thanks for pointing that. This one is worth to remove.
->   
->>>    	cpu = cpumask_first_and(housekeeping_cpumask(HK_TYPE_KERNEL_NOISE),
->>>    				cpu_preferred_mask);
->>>    	if (cpu >= nr_cpu_ids)
->>> @@ -150,8 +155,6 @@ static void decrease_preferred_cpus(void)
->>>    	/* Always leave first housekeeping core as preferred. */
->>>    	first_hk_core = topology_sibling_cpumask(cpu);
->>>    	cpu = cpumask_last(cpu_preferred_mask);
->>> -	if (cpu >= nr_cpu_ids)
->>> -		return;
->>>    	/* Find the last CPU which doesn't belong to that first hk_core. */
->>>    	if (!cpumask_test_cpu(cpu, first_hk_core)) {
->>> @@ -246,7 +249,7 @@ static void steal_governor_loop(struct work_struct *work)
->>>    	 * else: steal ratio is within bounds. Still do design checks so that
->>>    	 * module restores to active if CPU hotplug breaks those assumptions.
->>>    	 */
->>> -	if (!preferred_cpus_valid()) {
->>> +	if (WARN_ON(!preferred_cpus_valid())) {
->>>    		reset_preferred_cpumask();
->>>    		return;
->>>    	}
->>
->> Regarding this series, IMHO we should split the patches into
->>
->> 1.ones which are actually about fixing the hotplug race (PATCH 3 and 6)
->> 2.ones which are needed only when the another write interface comes in (PATCH 1,2,4,5,7).
-> 
->   #4 handles hotplug during a worker run;
->   #3 and 6 handle hotplug between worker runs
->   #1 and 2  also have a case today. If hotplug offlines the last preferred
->   CPU, the scheduler is left with an empty preferred mask until the governor
->   repairs it. Patch 2 restores the remaining active CPUs as preferred directly
->   in sched_cpu_deactivate(), using the helper from patch 1. I’d keep those two
->   together in the hotplug series.
-> 
-> I can move the mutex part of #4 together with #7 into the sysfs follow
-> up. Would that work for you?
-> 
+After a warm reset, the NETC timer clears TMR_OFF, TMR_CNT and
+TMR_CUR_TIME, but the timer clock domain keeps an internal copy of
+TMR_OFF. When software re-enables the timer, TMR_CNT restarts from the
+value programmed by software, while TMR_CUR_TIME still tracks the stale
+offset until TMR_OFF is written again.
 
-Yes. Having a series about addressing hotplug alone would be good.
+netc_timer_init() writes TMR_OFF before reprogramming TMR_CNT, so the
+stale internal copy is not refreshed. This can bring the PTP clock back
+with an old offset on reinitialization paths such as resume.
 
-I still think #1 and #2 policy should be within the steal governor
-unless we have multiple updaters. But if you feel core should handle it, keep it.
+Write 0 to TMR_OFF again after TMR_CNT has been programmed, so
+TMR_CUR_TIME follows the freshly initialized counter value.
 
-> Thanks,
-> Yury
+Fixes: 87a201d59963 ("ptp: netc: add NETC V4 Timer PTP driver support")
+Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ drivers/ptp/ptp_netc.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/ptp/ptp_netc.c b/drivers/ptp/ptp_netc.c
+index 1a327a7..0cf34ec 100644
+--- a/drivers/ptp/ptp_netc.c
++++ b/drivers/ptp/ptp_netc.c
+@@ -787,6 +787,7 @@ static void netc_timer_init(struct netc_timer *priv)
+ 	ktime_get_real_ts64(&now);
+ 	ns = timespec64_to_ns(&now);
+ 	netc_timer_cnt_write(priv, ns);
++	netc_timer_offset_write(priv, 0);
+ 
+ 	/* Allow atomic writes to TCLK_PERIOD and TMR_ADD, An update to
+ 	 * TCLK_PERIOD does not take effect until TMR_ADD is written.
+-- 
+2.53.0
 
