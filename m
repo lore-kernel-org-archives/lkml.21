@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841262;
-	b=T5KBluw1RFEs5eH7/dRQvYQzGQTmqGe7FeAr3EO35h15OA8cfYSeA7srxKoZqGqCpB3e
-	 xIvPDt1rquCpkCtPRkM5DVk8Ek8bkvqfT6oNWdKA/Lz4LwgqrzKs6M7Ftg1hMAuLIk8Jn
-	 gTH96IfsXFipUdw1HXFPKkIItvVN9GCu70v8W+WiG+r6ajoXxBr5TqXMmkhEsdFqQfcqh
-	 zl0mK+G0tCAUuqAu2KTQGTk9gnbscgGGI5FhaIHoaXYipUn4Pg+yn/W1ugbwv7hG+LKaw
-	 WpLSkCkpThvb5A3f5QgjsSHSQXvPVAkGTUZ7nD1/qWMfNKGlB3bt2JaBtE99zYQCs7g==
+	t=1796841279;
+	b=whzLKok2pGvg7wSR/JMOs0SqW4MrVtlek5rm7yjkPyngARCcG5gFYCJ4GjKdL0r1h/M7
+	 8udjwmwWaQ7Kysp+e1SOT7hKT38ybYcQGceL1wTMAeHhoWmEA/ugSEnHA33yLfE8GLzMd
+	 BBP+qH3yyj8bij7pPRAZyW7k060IKgid+xCJOzw0yplID3Y1yc186Rc5Ity/tQU3HA8C1
+	 iFYm/cr8xpMYkXhw/FiVPiNnrRvP4FSy/d0oWtWyNj3wt757Esgh+G4p1/97ZFJ35cmAG
+	 Nh2LDAlDW+Pp+Dq5jf2Pou6w1og6tSZhxtGZegrFtCKyVJUvt+v9L4NHHwZD7eRN1XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841279;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FPM6Su4DcBW/z654Np0ZGRLvRMXZQRFyydqgAwYA4js=;
-	b=37g5RXhCScVyAmRhqC96w4s96H5LNxf7iKGc976rXIPmbduHu8gDLPKSWoJ4I74vk8mE
-	 3MV/jLfQH7by8JMRx9Ask2JqVUGD50TdOSNuM+K6sD69HRXXXfYKqQTkpBDVG9k73Po5I
-	 2gWsNAe25DAUCT3KYIsg7sJGM0m+kQwQ24EFANLthZfmr11xRZp7/jkUCs9EmRzynmrg7
-	 hfT0iJcTPciRWutXAhtcaZyskgEkgEbdNbBTZPXutZzDerqFYCXzNtvsCv+Jv+UsMp1Ed
-	 sPCw7S2aPQucrjJfMBWHQkYcTq8as8TdqMU7t7N1WZ7Gfxy47y2QfdFWTqjE/eRVguQ==
+	bh=y7qMqNilQXhaEmy9QmnPbGMvc4+UNE4TDJhqhdaZ6fQ=;
+	b=e7eshHb7XoImHCj0LoeYJ72S54qTkTpDjCvp+Zcip9lAl7WKzdArOa8C4QnEVR/wzraQ
+	 XLZL0lTbOgP4kxzFMoCZy5mAxImGTAAFkZmqu8CDZwjcDl+gWYMentG4ihmlMe1ZnDZSH
+	 tLAUQAGa6+e52PfdxqIdgQzAt+L79u2p9VSpxhqtFUph9PegZXi+9bm2TOkq71zqO8+11
+	 nK+2Uc3xZ3tCp8v4JpJlK1ArW8+Sw7jnm6gAtrjbfpwt9XJP/qvB5K7ei49PDilCKCOsy
+	 KJwF75AspwMNzEjNGYu2sX+GgxYoByso8G1+3xaH8f/xsohDBmv04ajpsd5Pq0Flo2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i8yh/lIX";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmrOWKSf;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2CD606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:34:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2CD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B22606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B22606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i8yh/lIX
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so12163525e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:34:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nmrOWKSf
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1086484f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:34:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796841261; x=1797446061; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796841278; x=1797446078; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=FPM6Su4DcBW/z654Np0ZGRLvRMXZQRFyydqgAwYA4js=;
-        b=i8yh/lIXQTfQg42R8SvGS+K/X5EjbuO+4d7syoOzXFzSm3RSaCmp9iTC2hCUf89PHt
-         XsMrG7jIwAOLna35Jv5o1GSEWnqqn8+U916oxh6nbs8wqgpxZ70yMKmV8Iw5aGcN3BcI
-         V17gJtjx6GwPj+G0RBBQOWvkNUDQ9rbq8UwupMp/IgKapz60301Ky7IixtjJtsPdnoZd
-         doCgXqVApJNYHZZVZoSkltS5zxY1Lr2NkCvXBnf5j34bXiu0NAhWoocx5rnTPt/uN5zV
-         JFZvEWgRG2iB87vBSg7RKzV5Snn5EW+bo/xFYafinNshCI880dyFVgK551i2Uen8plN4
-         2Krw==
+        bh=y7qMqNilQXhaEmy9QmnPbGMvc4+UNE4TDJhqhdaZ6fQ=;
+        b=nmrOWKSfvth0O3R6Xh3yygCc4S5BMc7n0yqQz3ImOPIHohEJh0H9MOFdaq6mDslx01
+         CS1gTdvhJ9zspKVLDPxmeaEQoLdHmbPJkd3tnWJRNEg29llJQpEK53LngAD2sn2HmBx/
+         9rehF4ayrXwP73VGMC0HD+t2fQRHjy5V0LjMwfkhS6U6+L3Ih2l7f6Fl5GoFpK0W5hmR
+         I7R+/g/31m0Rftd3GQa+0fCh5uTIlALGzkNmYsFWuYb7odf16Zsk7gibX9q62iMmgPpi
+         MPTv3J4ezK1/dJF7XYnzdmEHjGjYZfGl6Eq+CsuPsp3IFRudDJbzUgQKijZJLTNo/hY5
+         EnrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841261; x=1797446061;
+        d=1e100.net; s=20260707; t=1796841278; x=1797446078;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FPM6Su4DcBW/z654Np0ZGRLvRMXZQRFyydqgAwYA4js=;
-        b=yrGJE0GTEV7AAivJL3MCHa4fisDmmB8BOAm5F6nBmkVTQhPav1dDdts0RkdmROv4hF
-         eAk/c6BLoQ2ghrmX0VPJOE6P2jVWIkSbY7ymD9OyjSfOFNlT6l+RUVaHEdrq9qcZFnJS
-         P+4ZfJUt289byWQR6ILK691hSiLfYaA4cKzUfW/espQSmWBSTjENUlkOZJFfJNGAQ9Ma
-         17ZS/yCluxXjom9xFM0p25Q3UkdfJsTAcZOiQwBzeTtJR9kBPRV8z4jR2EKVtSpjbenf
-         MKvYJlxoofAD4QTI2XISSs96w+b6JQWBsrjKXxAR8TxzNq+tWAoxYLTnA+K/tyxe7ELJ
-         2bHg==
-X-Forwarded-Encrypted: i=1; AL+hErFy0u2B2QMMUcJtqhv2a378bX4vBST2mGBVLTE/VVwzaaEqvXSx9NovLHauyN1NtJuxrlVtsNJPVtOt6oc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MeFTl49yqYCgFQf0EQUxF3iwjG6lRrb8EmM5HrIIo2wmBqwxZ
-	Eg8aB1W7Z4c2F+Rk3K3BoWMSI9cP8pwBAwIs78yzbEaOPrH3Cd9XSvLy
-X-Gm-Gg: AZFdTZci0QTelHJ5MIIRS0vzvU9p2hp0DKdLIKCYMrdUFZB5nUFkRSxbciG/8lo1WF1
-	iz5LvKhgoQAYBkp1kyu2iCTp3cCTbaDnPC+mJeOWeR2Gg3Ea6WXAKBn2oHT6W/YJZA+GK5XhrbB
-	g4VSeJxSWeOBKxfPObWxCEpehm+njR4cEAa4jfCNqn6NiXtT5XzXt7OIvhYnr0XQS1+YjjYn7j2
-	wt0cCopMXPJOjA3rIMU0GGSZEIRjfhkCx13fxfY3GOAIzsujbhUDmcidX8CecGyYGp7kJDdT6au
-	YWgfA5Nt4oUEQ4AkKTRpz/5H/lFTB0bip5fKiQ7oqkMGiytXXzSAzBSYV8i0KUP+aBIKTMgqbIR
-	AutwZQ4gtU0Vf0kbqGtifdwd8vr8ZxSM/XgcUAEvzcadfpwtWKX0o4xJAiR67Lqq8juf9gXKQg0
-	kbvxd6D9ae2gJcKYnxIBY0Sq48VE87wFh+xuL2vzvB5TjEvHiZ5Vy9AweKzRA9sMnc5Ahc65KKP
-	3fCggiuvwPu/YOGhhHWHiD8tkhYufkVcK4SY2yUljzkfEsZUUWN6bF6OvY4X8tg8pvSdaaKIWrv
-	rZOKGrOf2WAzUiYraoTW1swfDIaNWccyd4Glqd06kOU0/7HLcxb+2ofFL4slJBqss6dNPk/Ooyy
-	nG/3j1I3KlY3I5onUicOH0Wlv9TPYibf+xcpJo5mKJnUtiWabbenBwdR1yQz5W2m12Q==
-X-Received: by 2002:a05:600c:8b70:b0:4bb:e92c:b10d with SMTP id 5b1f17b1804b1-4bc0ecd648dmr70415745e9.2.1796841260786;
-        Wed, 09 Dec 2026 10:34:20 -0800 (PST)
+        bh=y7qMqNilQXhaEmy9QmnPbGMvc4+UNE4TDJhqhdaZ6fQ=;
+        b=Od1dZaN7ak3Rfa/oG1sARSUefePgtQemGXKy3Da/huyTXlHBZH/XX6Kz1H3s8QVO/v
+         VF90wBVU53NilsMAm2We26WXoq6OQ05lqUp8Ta5Xtr2c8vMKbgWosVO00CcJWuRe1c1I
+         /T9DbyY9+qHK9nz9dU3TXZIzXY4gYBae//m7TYnO3DKQNGkMuqf1A13+rQQwes9cZrsG
+         Xc6Hw7zoLAMuCPLjbKRoCu0BLwJV9NAtX64cziST+xqUSnlAXXQNO4ammzd+qOkF3R/w
+         bjo48OCOYNpdQ+xtL9AWIRgZk8ahnk9jSrwdyFSXtE6BQkhcjcOwIDwF9h5JeZnwXCOP
+         hWag==
+X-Forwarded-Encrypted: i=1; AL+hErHPY00+jN4rQ8Um6wqVIKMeKc1eYjE8p9RpRF8wvp63nythrC213CLNv4j/sg0Z6MEMc2drnHa/PdMDMjE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH9UtHLSUDevjQ8z/GYvE90X1sibivcVf4rU+fnBrWRDgusWGSE
+	OMhTgrkJ2CQl8iDTcRsMDOn8LF7gkrGHezLpMSz9ih1s/b/PY9L4hLQgTIg4g8bK4QE=
+X-Gm-Gg: AZFdTZcNvcfFycqd2bYPWBwxcvQddaXFNiPme4Zl6Ve8HU276o+seZVNs0GK9gGWXd3
+	o+nBaVFnneF9Fgd7F3tY6uz2zyor6u3KXK2FU/L/E4nX8anNNArhHDGT0Afxt3Pf6Xwa4bNEpPm
+	tSVu1WLwGkkVvtll5yQJUp1zWo5ksVUBq7veBeEs/Kp+lAIVG+72L9bCHSomB3RBKuOSrW7awNC
+	yqQIyhFoKoOBRZeXrTn9WkLew+zIKOaOZFvWc++GkLMKCdbDHiWuKfbu77/JN2mEGBQO728YPEk
+	RH1M5wK2P30a1SlrYg47ib61gh8gluigC9r+Jz+vVKCx3y2KLy24zEAQV2WlepIozBFy1RfujKH
+	e4D4F1Cu3lO+MevJMD2CCe8SYOWJWLh7J0qEzvkwaf7x8FpR54QYCSEOIsG3+rOdCLBof/Mugs3
+	76cOQzYCYyYBPlH/8VDbsxtZOVUNYEiFxF8M6fd2DojOS7phCie4mCuiOcC3HcGgg14HWxCPm+K
+	XGyc4tLziGG46bt1l6KaLjZeDuIthhNBjF30rlf0qcbdHye9b7fdYSHxZrcuh+nMDWur4fmxlCx
+	T2CHk2RglVjHpRJAMA4HtZmXmTTOIANnvOP6eyRoKi0TlBzv5acRwNMbXpUetguYr8AtYXH4d4A
+	hFhYQ8UohKCUskNmgk8V0QFnf5XoM4T61NAXhS+dvUAS2Jd3lDy1YG8C76HNBnZyXmg==
+X-Received: by 2002:a05:6000:40cb:b0:493:28c4:331e with SMTP id ffacd0b85a97d-4e04b781fb3mr6071625f8f.28.1796841277466;
+        Wed, 09 Dec 2026 10:34:37 -0800 (PST)
 Received: from rumirand-microsoft-surfacepro.lan (233.red-83-61-65.dynamicip.rima-tde.net. [83.61.65.233])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm7979981f8f.44.2026.12.09.10.34.20
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02e188fb7sm7757989f8f.42.2026.12.09.10.34.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 10:34:20 -0800 (PST)
+        Wed, 09 Dec 2026 10:34:37 -0800 (PST)
 From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
 To: Maximilian Luz <luzmaximilian@gmail.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
+	Sebastian Reichel <sre@kernel.org>
+Cc: linux-pm@vger.kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] HID: surface-hid: support keyboard backlight on Surface Pro Keyboard (045E:09AE)
-Date: Wed,  9 Dec 2026 19:32:44 +0100
-Message-ID: <20261209183246.316058-1-ramonjesusmiranda@gmail.com>
+Subject: Re: [PATCH] power: supply: surface_battery: handle battery event 0x1a
+Date: Wed,  9 Dec 2026 19:34:30 +0100
+Message-ID: <20261209183431.319317-1-ramonjesusmiranda@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <06ca6c0e-ba61-4ac7-900d-8f4d588ab4d6@gmail.com>
-References: <06ca6c0e-ba61-4ac7-900d-8f4d588ab4d6@gmail.com>
+In-Reply-To: <cdf44987-3a3e-41f2-a067-8181aea08880@gmail.com>
+References: <cdf44987-3a3e-41f2-a067-8181aea08880@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,21 +109,33 @@ Hi Max,
 Sorry for the slow reply.
 
 On 03/11/2026, Maximilian Luz wrote:
-> Should this whole thing not be an HID driver? I don't like the idea of
-> hard-coding report parsing here.
+> I don't particularly like it being named 0x1A. Do we know what exactly
+> triggers this event?
 
-Yes, agreed. The keyboard's report descriptor already describes the
-backlight: feature report 0xd5 lists the levels, feature report 0xd6
-holds the current one, output report 0xd5 sets it, and input report 0xd5
-is the brightness key. A small HID driver bound to 045E:09AE can work
-with those reports through the HID core, so surface-hid stays a plain
-transport. I'll respin it that way as v2 and drop the changes to
-surface_hid_core.
+Fair point, I didn't know when I sent it. I have now logged every battery
+event (TC 0x02, TID 0x01) for about half an hour on the Surface Pro 11,
+together with the battery state, on AC the whole time:
 
-v2 will also address what the Sashiko review raised on this version:
-locking around the cached level, not stepping the level when reading it
-back fails, restoring it on resume, the LEDS_CLASS dependency, and the
-teardown race.
+- 0x1a carries a single byte of payload.
+- It does not show up at idle or under moderate load, where only 0x16 (BST)
+  and 0x53 (DPTF) arrive. I have not yet checked plugging or unplugging
+  the charger.
+- It shows up when the system suddenly draws much more than the charger
+  can supply. Loading all 12 cores while on a weak charger, so that the
+  battery discharges although AC is present, gives 0x1a with payload 0x0f
+  about 4 seconds in, then 0x1a with 0x14 about 18 seconds later. I got
+  the same two events, in the same order and with the same timing, in two
+  separate runs.
+
+So it looks related to battery discharge power or current limiting, but
+that is a guess: I have no documentation for it and no way to see what
+the payload means beyond those two values. Do you know of any reference
+for it, from the Windows side for example?
+
+Unless we can name it properly, I'd rather not add a made-up name. For a
+v2 I could either drop the patch, or keep the event handled silently next
+to the protection-status TODO with a comment describing only what was
+observed. Which would you prefer?
 
 Thanks,
 Ramón
