@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842603;
-	b=TNdX6q7fBktMZxklVOZMeDvky1yXw6Lx+e/cdmFYhQNL+2H02YwRbXglZZ8md/IRsHiZ
-	 aqOTcyHG0BqpLKfJEhHuP7+Nfyjx/g8p2O0kVtABOLmYgFVgizTrujpDZ5pUqFKxOKc9s
-	 cc7U6nXGoSAp5gSjuS4FKYg7LTZETwzcmZkmkOkyLGn+Zkja7kQexFu1VBO9hxgTcMSki
-	 Xy0BeHc8UAUaEmOxwilsPXGoaUz2f7XBtA00aeRpTzEDfp6YhDgYEFX9xnN5Za8eXgQVM
-	 TGazdv+bDSYlU9EIwzmllleDk4V3ut9Cj39wfnJIR+LzJurjixc+45CbybY65GojquQ==
+	t=1796842602;
+	b=3JQzIGDvrNev9bbx38UIePLqXj0y852f+Ds8EKpB/Fod0m8upmwgdDOiZ0DRcNtvvFPD
+	 yXhZIanFhfi+7dBTCx3+c8Nt4tjxNOgjowfEmi4KVMW/L4QNFaIVVu8MV6bkEIwUxL5Ak
+	 LyClhsI20WhC6QdOIEu9Qfli2h3u9ay3G+mf0m+lVcoqXiIvVtd+xoah+Ji1ejsf0p/jc
+	 aTiicfd/8x1ZiX+q2FBBuhQhoYyOJugDspnN79PZw1JwCRmApwvoMh63+njGLE6IhUxms
+	 IJxfPswzO25hkenL+39GxcBRHR5aCIKaFf1r6h54dBHTAvRvm+4kXQ1oBPx6hwBMe5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842603;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0BdRry4ueu5zdUnRghWzKTylwhal1oE02MBp1EAh1jI=;
-	b=V8BMzHSR5Ra0uVMe0qRuk/T6pSewXCo7/TnUiJnr0nzjIAfLfNfZcfIGPZS6VjQNAKpQ
-	 cXxPj7gdHbYIVgHJjJEl37iZutMUzgw2DIzbITSnalWOm+Kiw3jLuUNi5lH2WiLasznn6
-	 NgXJhPR9Gwt+chO+aIn4hlZaPUbdug8eGk0zVkkxpuay35BNx72b1qq2AlOCjT/Qw6dQl
-	 F1kkywsTFNNaRVgJIEEnrI2lDyrsVQuzceW9+T+7rFRlzwoOILIV5VSCi3JxG/FERHoQ9
-	 xy2u+qO33KuyddrngvkdnvHk6AZRivCX8gEoPB/ns755CBsQ0PbUCRBSs4aNb8qF6eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842602;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/fv28uLGG3c4rizy2cv2EIr9ZPVdAnbpy8Vo8TZGTxs=;
+	b=T2F5mPzB3LWEtVEAHc7o4BtD6iAmjZZuPryc0H2tcZQy6EZx3qB5YC/0roff0V4D5SVH
+	 v5s4wmLV5GhYUeGLE1acj9omEodFgHolrBJpqlRBtF574kh2hDpezkMp7hfE+NN9Smzet
+	 jxFepMkULaYG0jvOwzGZZ9kvjaTSoXS1BTpzau3BcoHMVU8DS6dmY4CIIaKiaMlci7feb
+	 9AYohlux7BDTDxAwN33Cp56ADXFDPfvZfIlz4tMWPGfuftm+fkOtBCEiJazo29naA7C2T
+	 sSWOG/RLp3bLbWJxFItcXqmkeLpAyn47b4eHHvWBrgh4dZk1TSQ2SkHUvFWSg/0AjLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kobge7W+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkriSExU;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB9B606A6A6;
-	Wed,  9 Dec 2026 18:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E347606A331;
+	Wed,  9 Dec 2026 18:56:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kobge7W+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkriSExU
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796842603;
-	b=waMBETd2Kj4niuLmT9lyeOnDJLWtpy9pqBLQ7wgEzSpC+YAHAcEqQvxHAjEj0tOirCa8
-	 Y9UiSdN06eGrHZb2sVqff8ZjTkKFDpfGmdXI/Jwl8BJ56KByOQi5ssqIutXsqYTgrG9JY
-	 XstnHGmltC3kFovrEA5a2+Hsy2YMOg4UWXHTiA3G8dcr+7J0ZWFkX404Zn97j1ggQRbDj
-	 f7yErBFuJw1NvV9qtrwFKBlyakK0kEIgFe+jRG+ONR8tp4KZFuZ0avio3QI6aujiPEYUs
-	 vVi6InlOIL1yUDH49ldDSWSxwssgsf2wuJU8hPlQyee3mWLigzv5Y3BnpfaFns4spqQ==
+	t=1796842602;
+	b=nngHti9Uk9erz++Fr804Ij/OfCGeNiHntGKqQoWsyJ3ACKquW57kuXbaU1Bpo6rZ6g44
+	 HnhnSx1A3S4Ub46uJsjBUiaUiryyNWOpMqSaLJnYmkSklG7VeiUfcznFWu+NxvvC3zeS2
+	 PJZClcz9tmeaCESQr4ACb9ZaJRtvSctGz9kfDUJEze1OlLkUz8RHvFr39vNzD8cp5hjzF
+	 eN9qqj5JfSfcehVU/tKg4zaBJjChDCq9MtTZIsEAZuTu8uUTydjDL1WTTPsXuxMznIKry
+	 y1B5oz7B6wejAX6BOYeJBvK//MOrTziqaPuUj+b2Zb/f1VD9hUho/A1qDpPGUTMmdog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796842603;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0BdRry4ueu5zdUnRghWzKTylwhal1oE02MBp1EAh1jI=;
-	b=tASlWC7Ow4Opxp32gwL7N5IuW8ERWaGVRuu9+zCrtbgxt402kA0vKZpFTcqVritn1KfZ
-	 ptENbNVuwWzBL6bYTvkFJK8jUFr37/kHWqB+PffPFoEpmJvhTHdwWmyfnQshFaPDgnWhz
-	 z9st9k2ZeM0a6qaeLdPXmj5yn3i8tPIncRStbRDm2GXR4YInJV/73iA6CIspuvsAmriy6
-	 lXrVMUD/0M1RoiakHL/hlpH+1kikHeEHHS2p/ardhkuV9GuVHxuEw2aUXCCg0GG8Z1dy2
-	 tWsr9ITpFnq+WaTRp2FHgPIp1WFwLB2TpnxO6hEZoFuPXJu3VpQmhwvcezKPZS6V2lw==
+	c=relaxed/relaxed; t=1796842602;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/fv28uLGG3c4rizy2cv2EIr9ZPVdAnbpy8Vo8TZGTxs=;
+	b=MxxPlYHWduyYieeituuDh1IbHfoY7WPvbk0IusBWUX6iGyFPJr9+q7OyjkiqSS1f+MpR
+	 z3bXRJdW/hPAvzWwq1E6hKloKLcalC9uGkH7yDIUxCCwNLERt0sfixM7X5JUvyQ6lfhL1
+	 PIzuryAqxnwOkEvUzmtYf0Cbm26f5mhRbLosk1Hcd9pvz9fF2K5gkAQlwT/IRfGZnFFte
+	 6bmft2ukHNpUEhI2t1DpqSZ3fmm4EfOEN38dD3EUczcMR7mCeJKjk7067n8Z//AnBljd8
+	 T/VaJkIcVCb6RCJqYG32Y6O3cmjQJxst7JZraDrKp09rYyFN2hhwfhrU1v1MlO1UeMQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D7A7C1F00A17;
+	by smtp.kernel.org (Postfix) with ESMTPS id 6C86C1F00AD1;
 	Wed,  9 Dec 2026 18:56:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842603;
-	bh=0BdRry4ueu5zdUnRghWzKTylwhal1oE02MBp1EAh1jI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Kobge7W+GEgwURN6iRA6krvpdHSyO6fvSnY26NhwzT9FHrBXv+TxLKSyKcuSqCXno
-	 Ieab1osSUtjkQjqZrkFOST+HJoN7PRAcfGdW6/m3JFYxumtHLjHM49GMf6+KTyYWBi
-	 lvY83cKhQcqjvxvIW0/XPnGghGnzGejKGjKF4xOW28aX35plx9DTmKTC8TqHrFUYpW
-	 8EtqwhyJ73JbPCNOVD2Fm2pXTp6bQUwzXHgctNzj/hYarEye+yv0i5/oZWla+j8mDy
-	 hsPQriZMuFL/+K3LNmDRHbnwRgM6D+yc1PWmfbSFOS297nEahP6EPFS3DN/jGpvpYs
-	 TClAtIDqIAG3Q==
+	s=k20260515; t=1796842602;
+	bh=/fv28uLGG3c4rizy2cv2EIr9ZPVdAnbpy8Vo8TZGTxs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=SkriSExUILkySHQLMlAwo2ECmTLD7h/WOvBQg3XunfRDA0YavPUAYlAzddBgJtB0+
+	 KMZwSF0RCtXe8m+wtEN2fneMnh+aSWulZYgTvxGLIsR25wEyadXrgpKH7sXo9SK0hb
+	 lo0je+H9141ZBjnuSy13KoFrFIx+9vujGBDERm4o7yIlcMHFC/Kbaj3+sQ/v5kaG2l
+	 YiQCFerAzTnCd39ZvgDe3UdEfff/mkhBmQ1yJ1XDm8cEUtGq5TPubiM+hLjwbgoDC5
+	 YlgS6J1xbPIf44/11ul404WY/uOlcQ135s8q7FsuqdkBzCfG28Hwul9XttBkT2e6sA
+	 qTkSLEZG7NbCw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D6B151B1D;
+	by lkml.kernel.org (Postfix) with ESMTP id 0052A51B0A;
 	Wed,  9 Dec 2026 18:56:41 +0000 (UTC)
 From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 21:56:41 +0300
-Subject: [PATCH net-next v8 2/3] net: mdio: Add Cortina CS7542 bus
- controller
+Subject: [PATCH net-next v8 0/3] Add Cortina Systems CS7542 MDIO controller
+ support
+Date: Wed, 09 Dec 2026 21:56:39 +0300
+Message-Id: <20261209-b4-cs7542-mdio-v8-0-d94db449281a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,14 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-cs7542-mdio-v8-2-d94db449281a@gmail.com>
-References: <20261209-b4-cs7542-mdio-v8-0-d94db449281a@gmail.com>
-In-Reply-To: <20261209-b4-cs7542-mdio-v8-0-d94db449281a@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33QzU7EIBAH8FfZcBYDw/BRT76H8VDosItxW1Nqs
+ 2bTd5fWg02JHiczv/8M3FmmMVFmT6c7G2lOOQ19KdzDiYVL25+Jp67UDAQYKUFxjzxkqxH4tUs
+ Dp4BIVltygKygj5Fium2BL6ynifd0m9jrTyd/+jcK05q3zl5Snobxa9s9y038tWaWXHADphOtI
+ OWxez5f2/T+GIbrFj7D/xwKVwKNJqek0+rI1Z6biquVa6uaVkQFoI8c99xWHAsvZ9sYREDbVVz
+ /chBYcV14aHzjtfRRu+rtZs91xU3hAI6UhBgl+iO3e14fb9efD0IJ6cFSG/d8WZZvWn3/MUICA
+ AA=
+X-Change-ID: 20261123-b4-cs7542-mdio-ec44e757e824
 To: "David S. Miller" <davem@davemloft.net>, 
  Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
  Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
@@ -97,311 +103,96 @@ To: "David S. Miller" <davem@davemloft.net>,
 Cc: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796842599; l=9136;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796842599; l=3879;
  i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=Og8AXabEdvICFxZf3hOOMVng5e03NJYhALeGIGHYBQc=;
- b=g7rawQ3N433bU0Bf2EDZgOY+29iM49D8pzSJHLDK1AVlhU5ZN1VRWz4NOVoXk+NTXOdofJEP6
- Ef/r/pC+xZvDhywwvJJ2gnxeWB2UpM7TRD2Pik65/3xz5LA7S/EgAE+
+ bh=z84gKxAidD0DpNB4dZ0lwTs02Zvr5GvCDTf8opuVhFY=;
+ b=sO7sPBeD73+7j+8yZIF2gK4riFKi/Qg0BfaYVLmhpPAm7kga20YdRH0tMVFKr77VECNfCkJqL
+ WBKFHtakPkhB4PUXbjtXiMkW0LgiR6rEDRIYypdfqRHDU6bWBe6LjIH
 X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
  pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
 X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
  auth_id=1085
 X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
 Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Add a Clause 22 MDIO controller with an APB input clock and bounded,
+sleepable polling. The driver accepts a requested MDC frequency and
+preserves a nonzero firmware divider when the board omits it.
 
-Register a Clause 22 MDIO bus driven by an APB input clock. Set MDC
-from clock-frequency if present and otherwise keep a valid divider from
-firmware. Use a frame-dependent timeout for slow MDC rates.
+Changes in v8:
+- Allow the standard clock-frequency property and size the transaction
+  timeout for the selected divider.
+- Drain late completions and read the data register before acknowledging
+  DONE. Reject firmware auto-poll without writing the controller.
+- Restore the divider after system sleep. On Almond+ the requested 1 MHz
+  selected divider 75 with the 150 MHz APB clock. Verified read/write,
+  timeout recovery and device PM callbacks with a perturbed divider in
+  a RAM boot. USB Debian automatically resumed after the RAM test.
+- Link to v7: https://patch.msgid.link/20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf@gmail.com
 
-Reject firmware auto-poll before writing registers. On Almond+ an
-active auto-poll engine stalls subsequent manual transfers, even after
-disabling its slot maps. Pair DONE with its request and read the
-result before acknowledging completion. Drain a pending command at
-system suspend and restore the manual mode and divider on resume.
+Changes in v7:
+- Clarify how the binding treats firmware-set MDC and the absence of preamble suppression.
+- Simplify the driver commit message to describe the final behavior.
+- Drop report trailers from new code as requested by Andrew Lunn.
+- The driver source is unchanged.
+- Link to v6: https://patch.msgid.link/20261205-b4-cs7542-mdio-v6-0-228e312ff14b@gmail.com
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Changes in v6:
+- Give the scheduler a 6 to 20 us delay window between MDIO polls.
+  Keep the initial register read and the 10 ms timeout.
+- Verify immediate completion, normal completion and timeout using the
+  Linux polling macros. Build the ARM driver built-in and for OpenWrt
+  as a module.
+- Link to the report: https://lore.kernel.org/all/sashiko-outbox-251027@kernel.org/
+- Reject clock-frequency in the binding while keeping firmware-set MDC.
+  Validate the Almond+ DTB and reject one with clock-frequency added.
+- Link to the binding review: https://lore.kernel.org/all/179644615714.3146.7992850630581806957@kernel.org/
+- Link to v5: https://patch.msgid.link/20261204-b4-cs7542-mdio-v5-0-c9b9b51bf58d@gmail.com
+
+Changes in v5:
+- Rebase onto current net-next after the HiSilicon FEMAC MDIO driver
+  was removed (Willem de Bruijn).
+- Pick up Rob Herring's Reviewed-by on the unchanged binding.
+- Link to v4: https://patch.msgid.link/20261127-b4-cs7542-mdio-v4-0-0e37fc0c47d5@gmail.com
+
+Changes in v4:
+- Enable the required APB input before accessing MDIO registers and keep it
+  enabled through bus teardown.
+- Clarify MANUAL transaction selection and preservation of the firmware
+  MDC prescaler.
+- Link to v3: https://lore.kernel.org/all/20261126-b4-cs7542-mdio-v3-0-35739a0f3225@gmail.com/
+
+Changes in v3:
+- Use sleepable polling in the MDIO bus callbacks.
+- Describe the experimentally established APB input and allow the inherited
+  optional clock-frequency property.
+- Remove the unused private mii_bus pointer.
+- Link to v2: https://lore.kernel.org/all/20261123-b4-cs7542-mdio-v2-0-30465e831853@gmail.com/
+
+Changes in v2:
+- Drop pending-frame state after Andrew Lunn's review.
+- Sort Kconfig/Makefile entries and retain Andrew's Reviewed-by on the
+  MAINTAINERS patch only.
+- Link to v1: https://lore.kernel.org/all/20261123-b4-cs7542-mdio-v1-0-626d0a0e3b4d@gmail.com/
+
 ---
- drivers/net/mdio/Kconfig       |  12 +++
- drivers/net/mdio/Makefile      |   1 +
- drivers/net/mdio/mdio-cs75xx.c | 230 +++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 243 insertions(+)
+Fil Dunsky (3):
+      dt-bindings: net: Add Cortina CS7542 MDIO controller
+      net: mdio: Add Cortina CS7542 bus controller
+      MAINTAINERS: Add Cortina CS7542 MDIO controller entry
 
-diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-index 6f272fae4bb5..3fd35d6be760 100644
---- a/drivers/net/mdio/Kconfig
-+++ b/drivers/net/mdio/Kconfig
-@@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
- config MDIO_CAVIUM
- 	tristate
- 
-+config MDIO_CS75XX
-+	tristate "Cortina Systems CS7542 MDIO controller"
-+	depends on OF_MDIO && HAS_IOMEM
-+	help
-+	  Support Clause 22 PHY register access through the CS7542 MDIO
-+	  controller, retaining the prescaler configured by platform firmware.
-+	  Transactions use bounded polling.
-+	  Device Tree describes the PHYs sharing this management bus.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called mdio-cs75xx.
-+
- config MDIO_GPIO
- 	tristate "GPIO lib-based bitbanged MDIO buses"
- 	depends on MDIO_BITBANG
-diff --git a/drivers/net/mdio/Makefile b/drivers/net/mdio/Makefile
-index e02c66a02545..3680c781c806 100644
---- a/drivers/net/mdio/Makefile
-+++ b/drivers/net/mdio/Makefile
-@@ -11,6 +11,7 @@ obj-$(CONFIG_MDIO_BCM_IPROC)		+= mdio-bcm-iproc.o
- obj-$(CONFIG_MDIO_BCM_UNIMAC)		+= mdio-bcm-unimac.o
- obj-$(CONFIG_MDIO_BITBANG)		+= mdio-bitbang.o
- obj-$(CONFIG_MDIO_CAVIUM)		+= mdio-cavium.o
-+obj-$(CONFIG_MDIO_CS75XX)		+= mdio-cs75xx.o
- obj-$(CONFIG_MDIO_GPIO)			+= mdio-gpio.o
- obj-$(CONFIG_MDIO_I2C)			+= mdio-i2c.o
- obj-$(CONFIG_MDIO_IPQ4019)		+= mdio-ipq4019.o
-diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
-new file mode 100644
-index 000000000000..68bd0b436df5
---- /dev/null
-+++ b/drivers/net/mdio/mdio-cs75xx.c
-@@ -0,0 +1,230 @@
-+// SPDX-License-Identifier: GPL-2.0
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/math64.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_mdio.h>
-+#include <linux/phy.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/property.h>
-+
-+#define PER_MDIO_CFG			0x00
-+#define   MDIO_CFG_MANUAL		BIT(0)
-+#define   MDIO_CFG_DIVIDER		GENMASK(31, 16)
-+#define PER_MDIO_ADDR			0x04
-+#define   MDIO_ADDR_PHY			GENMASK(4, 0)
-+#define   MDIO_ADDR_REG			GENMASK(12, 8)
-+#define   MDIO_ADDR_READ		BIT(15)
-+#define PER_MDIO_WRDATA			0x08
-+#define PER_MDIO_RDDATA			0x0c
-+#define PER_MDIO_CTRL			0x10
-+#define   MDIO_CTRL_DONE		BIT(0)
-+#define   MDIO_CTRL_START		BIT(7)
-+
-+#define CS75XX_MDIO_POLL_US		20
-+#define CS75XX_MDIO_TIMEOUT_US		10000
-+#define CS75XX_MDIO_DEFAULT_HZ		2500000
-+#define CS75XX_MDIO_FRAME_CYCLES		80
-+
-+struct cs75xx_mdio {
-+	void __iomem *base;
-+	unsigned long apb_rate;
-+	unsigned int timeout_us;
-+	u16 divider;
-+	bool pending;
-+};
-+
-+static u64 cs75xx_mdio_frame_us(struct cs75xx_mdio *priv, u32 divider)
-+{
-+	/* Allow for frame overhead in addition to the 64 Clause 22 bits. */
-+	return DIV64_U64_ROUND_UP(2ULL * divider * CS75XX_MDIO_FRAME_CYCLES *
-+				  USEC_PER_SEC, priv->apb_rate);
-+}
-+
-+static int cs75xx_mdio_configure(struct cs75xx_mdio *priv)
-+{
-+	u32 cfg = readl(priv->base + PER_MDIO_CFG);
-+	u32 previous = FIELD_GET(MDIO_CFG_DIVIDER, cfg);
-+
-+	/* Switching from active automatic polling can stall the engine. */
-+	if (!(cfg & MDIO_CFG_MANUAL))
-+		return -EOPNOTSUPP;
-+
-+	/* Finish any outstanding manual frame at its original MDC rate. */
-+	fsleep(cs75xx_mdio_frame_us(priv, previous ?: U16_MAX + 1U));
-+	cfg &= ~MDIO_CFG_DIVIDER;
-+	cfg |= FIELD_PREP(MDIO_CFG_DIVIDER, priv->divider);
-+	writel(cfg, priv->base + PER_MDIO_CFG);
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	return 0;
-+}
-+
-+static int cs75xx_mdio_wait(struct cs75xx_mdio *priv)
-+{
-+	u32 val;
-+
-+	return readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
-+				  val & MDIO_CTRL_DONE, CS75XX_MDIO_POLL_US,
-+				  priv->timeout_us);
-+}
-+
-+static int cs75xx_mdio_drain(struct cs75xx_mdio *priv)
-+{
-+	int ret;
-+
-+	if (!priv->pending)
-+		return 0;
-+
-+	ret = cs75xx_mdio_wait(priv);
-+	if (ret)
-+		return ret;
-+
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	priv->pending = false;
-+	return 0;
-+}
-+
-+static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
-+{
-+	struct cs75xx_mdio *priv = bus->priv;
-+	int ret;
-+
-+	/* Discard any late completion before changing the command. */
-+	ret = cs75xx_mdio_drain(priv);
-+	if (ret)
-+		return ret;
-+
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	writel(addr, priv->base + PER_MDIO_ADDR);
-+	if (!(addr & MDIO_ADDR_READ))
-+		writel(data, priv->base + PER_MDIO_WRDATA);
-+	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-+
-+	priv->pending = true;
-+	ret = cs75xx_mdio_wait(priv);
-+	if (ret)
-+		return ret;
-+
-+	if (addr & MDIO_ADDR_READ)
-+		ret = readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
-+	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-+	priv->pending = false;
-+
-+	return ret;
-+}
-+
-+static int cs75xx_mdio_read(struct mii_bus *bus, int phy, int reg)
-+{
-+	return cs75xx_mdio_xfer(bus, MDIO_ADDR_READ |
-+			       FIELD_PREP(MDIO_ADDR_REG, reg) |
-+			       FIELD_PREP(MDIO_ADDR_PHY, phy), 0);
-+}
-+
-+static int cs75xx_mdio_write(struct mii_bus *bus, int phy, int reg, u16 val)
-+{
-+	return cs75xx_mdio_xfer(bus, FIELD_PREP(MDIO_ADDR_REG, reg) |
-+			       FIELD_PREP(MDIO_ADDR_PHY, phy), val);
-+}
-+
-+static int cs75xx_mdio_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct cs75xx_mdio *priv;
-+	struct mii_bus *bus;
-+	struct clk *clk;
-+	u64 divider;
-+	u32 freq;
-+	int ret;
-+
-+	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
-+	if (!bus)
-+		return -ENOMEM;
-+
-+	priv = bus->priv;
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	clk = devm_clk_get_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to enable APB clock\n");
-+
-+	priv->apb_rate = clk_get_rate(clk);
-+	if (!priv->apb_rate ||
-+	    cs75xx_mdio_frame_us(priv, U16_MAX + 1U) > UINT_MAX / 2)
-+		return dev_err_probe(dev, -EINVAL, "invalid APB clock rate\n");
-+
-+	divider = FIELD_GET(MDIO_CFG_DIVIDER, readl(priv->base + PER_MDIO_CFG));
-+	if (device_property_present(dev, "clock-frequency")) {
-+		ret = device_property_read_u32(dev, "clock-frequency", &freq);
-+		if (ret || !freq)
-+			return dev_err_probe(dev, -EINVAL, "invalid MDC clock rate\n");
-+		divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
-+	} else if (!divider) {
-+		divider = DIV64_U64_ROUND_UP(priv->apb_rate,
-+					     2 * CS75XX_MDIO_DEFAULT_HZ);
-+	}
-+	if (divider > U16_MAX)
-+		return dev_err_probe(dev, -ERANGE, "MDC clock rate too low\n");
-+
-+	priv->divider = divider;
-+	priv->timeout_us = max_t(u64, CS75XX_MDIO_TIMEOUT_US,
-+				 2 * cs75xx_mdio_frame_us(priv, divider));
-+	ret = cs75xx_mdio_configure(priv);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "firmware left automatic MDIO polling active\n");
-+	platform_set_drvdata(pdev, bus);
-+
-+	bus->name = "cs75xx-mdio";
-+	bus->read = cs75xx_mdio_read;
-+	bus->write = cs75xx_mdio_write;
-+	bus->parent = dev;
-+	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
-+
-+	return devm_of_mdiobus_register(dev, bus, dev->of_node);
-+}
-+
-+static int cs75xx_mdio_suspend(struct device *dev)
-+{
-+	struct mii_bus *bus = dev_get_drvdata(dev);
-+
-+	guard(mutex)(&bus->mdio_lock);
-+	return cs75xx_mdio_drain(bus->priv);
-+}
-+
-+static int cs75xx_mdio_resume(struct device *dev)
-+{
-+	struct mii_bus *bus = dev_get_drvdata(dev);
-+
-+	guard(mutex)(&bus->mdio_lock);
-+	return cs75xx_mdio_configure(bus->priv);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(cs75xx_mdio_pm_ops, cs75xx_mdio_suspend,
-+				cs75xx_mdio_resume);
-+
-+static const struct of_device_id cs75xx_mdio_of_match[] = {
-+	{ .compatible = "cortina,cs7542-mdio" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, cs75xx_mdio_of_match);
-+
-+static struct platform_driver cs75xx_mdio_driver = {
-+	.probe = cs75xx_mdio_probe,
-+	.driver = {
-+		.name = "cs75xx-mdio",
-+		.of_match_table = cs75xx_mdio_of_match,
-+		.pm = pm_sleep_ptr(&cs75xx_mdio_pm_ops),
-+	},
-+};
-+module_platform_driver(cs75xx_mdio_driver);
-+
-+MODULE_DESCRIPTION("Cortina CS75xx MDIO bus driver");
-+MODULE_LICENSE("GPL");
+ .../bindings/net/cortina,cs7542-mdio.yaml          |  56 +++++
+ MAINTAINERS                                        |   7 +
+ drivers/net/mdio/Kconfig                           |  12 ++
+ drivers/net/mdio/Makefile                          |   1 +
+ drivers/net/mdio/mdio-cs75xx.c                     | 230 +++++++++++++++++++++
+ 5 files changed, 306 insertions(+)
+---
+base-commit: aea6deaf6b3c8a204242a4ca1fdb26e8e74de5fc
+change-id: 20261123-b4-cs7542-mdio-ec44e757e824
 
--- 
-2.53.0
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
 
 
