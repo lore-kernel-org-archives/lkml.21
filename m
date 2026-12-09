@@ -1,75 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824301;
-	b=MYCZtw0Jw5eO4JutTWotiTuXD98oCx1k7/WNfqqcsxAPnqh0Kagps0RWKUdmJzxoRJca
-	 TS19k8ekNOaXOKM0le3ixOlNkDer0Dcz0oYe/XJT/6HNOS9mYQfps90LN0a/8Io7WIrFh
-	 ycVHKhO3b9e1poTSyE65LAYf9eWhL8S2mXwO8+fsh18g828lUN64OAvICg8/D3Z804rG+
-	 8CTwFxUvCBhdZYXD0G0HDxa8HztRdrXudeZvc0IAnNoThKcUlbVREn9WILjObqgTuphbH
-	 6jxFs2wh2V9r3vBeyS5YhJN4e4PMuMjEv3OfBbgPR2jwHyqN2BjhvNaGtFmXQHc5stA==
+	t=1796824328;
+	b=AOJTnogTfhBEXxVpidS1vRw+GiFtJafzk2rwGCSC9OdCwBwHQROz5zhTQHKn84Pwhemk
+	 lPk6AgpRzdLDOWJ0Qwn1YZs9kL3Yy6lP5llHUMQfJ6veMVFPP7veon81nX2yqUuJ/Ql22
+	 veD7kwuAQV6u7BWbjx8COoiLCAvFaZk73DteFzos7z7V55Zk6FegI6MmaE6G5gl6KIGkg
+	 ZFPegq2+t/1lfVEHXWclVYLSPQ8JEhaSGVUmZnqVj2mOFa9aBotYU6+Tu1M4ipICKYTLo
+	 1n4IH+t/cGsGmxLL29JpXBHBvgLLwBlfk7oW0Ks8U63uE3Kgm7nRMYwipVYdgoyj98Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824301;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9MgCZNOnUU6poXOF16JmRDLUBOpJ7RtnC8PIAEGGoF4=;
-	b=Kbxq0SPDWzC9/AgImlbIhTVLWDLurQM1yQqQ6zSDi8jlLWk0tNa2weySksQqoSW12j+s
-	 KnRXV4vWflR8m4iQMU4PXrhSYdkERRCtZ8tvTa2kMY3w16oX3rOz0qb9NqJnuOiylyGpd
-	 NBaYyt2xO3Xk8T5YebhjlfUdB54Se+rs82nqnvOkpQh38PmO0KzW2nEhHxsRHMlEl05Zl
-	 Z4dTPbcCkBU1Ad5KMl2JqcWBNUW73htBjH48qKiky+w9M2FhuNf/RdG0Y/y2dkIqsXd06
-	 BW6Oju7PSQR06iJk1Tf56dA4rGCtn4HxQPXFOH7PaKeTp+XKq85SfR46pU3yZs3qk1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824328;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=SQWrXblLsmSGr6XDkrQgGxOJY2XZ3LxLgW4wqddT2OQ=;
+	b=ng2zCiM7gbb9EYnl9leCAggOQ7SoH/sAGxYUk4NCLH3LM+inuXDWncPI6sbYE12D0qiU
+	 80Vrq+ZTs57AqIOEx3zbIMNf1buJzlmVUFDYz/cnqEQ5Nc95fLiZEhm/iNmtnNjwmRFTC
+	 aTxBuZiB8yGHefayKq414O9sJ1xmGCx8UuH0w6NSZQbPUr5/lLl1JeZD7BQCEoknyTcuz
+	 z84q7BZ2cppb7gsKFYgcJZy5gVF02BiMG6nuss4eOJqgrT+0r1SpBaLFpfn/2M875OOrG
+	 ktFwc4sk0K1h9rXeTmaH0LJMOR88WAmkF50w9pKL4M6LqseLNOnjZ/a8nkDVepsGJ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHH7X1ft;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v1J3o8qn;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FE3606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:51:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE31606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE31606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHH7X1ft
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C3351F00A06;
-	Wed,  9 Dec 2026 13:51:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824300;
-	bh=9MgCZNOnUU6poXOF16JmRDLUBOpJ7RtnC8PIAEGGoF4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oHH7X1ftlMWdpmJXQs7B8494+q01eQc982WHMV51jb8LjeVdSwGOOJuXlgSyai6Xl
-	 9IrGZAGkLbyymGbrtv+Li22H2+phPD7uvHdWTHkavRA4kFQHcG2NVDPhbeyA7sfZJL
-	 ITk5HAj8rGqgLhtQCTYk936dmuCRfnBk/SaTpImR0ghO2Rz/KQLUSgxGGQqqXgwb5D
-	 SfXYhh8CNJjGEZyGW1MprMF2//OItuAznTZQ4mM3rGKB5+QNtckYMrtSO1mOi/EGUh
-	 qGmN/8vE+8L5FF6VXg5rcgcvTCohAbd8yor7Hx+LUBUkUR3XywHSBtxRYgE7JLXid4
-	 L1lp8ZuA5lurg==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 181F2198004A;
-	Wed,  9 Dec 2026 08:51:38 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Wed, 09 Dec 2026 08:51:38 -0500
-X-ME-Sender: <xms:6VwZa9769XTNlKJJGrp4qKZwGZXRQh1uZd9GQ5ROf5C9rrdZ7cEBPg>
-    <xme:6VwZa1RZ_Bvm4Vz4cF4ivt_MY5boFPdWbZIti2JSUbriAj2DfuTuoGDJ2v14qBch0
-    -aQXXILVS_3yjQ4gRz-_drMBVGtFZ3AmWGhbrYQ0ooLcomNquF91swE>
-X-ME-Received: <xmr:6VwZa6kg6oASmPkjUy6mB5Ftrdg9CmXmq_vbcMuM3sukQkKUp742R76DH2gsowKUBt6L-A>
-X-ME-Proxy-Cause: dmFkZTGsqs+h+6Q+8bsxXFNPv1tO3pxeHrSB8Czn+P5YHfYjhsX/bmkUVitH2N4O7E+yo5
-    RB1oShChiMPSc1bc9+zfCZPv/d1posvqQhtzSpl/jrKL+HetON8bi+hqoP8+PQEv0bKi0t
-    meA5h3wPtEnSXDoGrtj4Ed8QAK5iEiy6jhACGtcOsR6/SRmYZsDsB9OM0ZoVIFOAb9kCz4
-    ZgJBFz+ZCfZgkb6dgqcVlcaJUjJajQP7x/2AbB6OM4uabK1N4zoogHHj1jlgIeGDavtT+1
-    KkQ2F3B4eQDB8jORUD5MPP8pYShHDkQAYNcg//WzyHU7LXDx0K2u+CkEpQRqOsWFQO6dHI
-    97Ap9hoq4gZmDL3nUFs4stiIyYZwWTfP/rc6oTRMHvayozl5jqxKtpDjtH9/hbZGsJY29u
-    CnVFnQmcLoF2kMrcPzFOdybBurOhw3V3/u3GYDdHX4a7iryGCSVSCkD7/2s/U6cnqg9an/
-    a1pFpMmlZj9n5bN7d8qVRVASfrMwvxrLbkdkutNum3ATQA+cH1xBBSxricchJ4a+8o50JW
-    eftv4LgGOnstK8XDBv1AX6PHDYYUHRYGvY7jD7urT4ghQesmjEPf8MvW+CpElC1t2heNUJ
-    jqer7rk6dIDZSiyT1djuEG5kjSeYfQiTYcY3rFMCAI2qxj66NjQbIO2Xh2Yw
-X-ME-Proxy: <xmx:6lwZaxTiOgKu5pKKtgnnPZSlNbCa5McmyFbE2vRhgjzm34PBHqxmyA>
-    <xmx:6lwZa5s_yzCn87_9fIuzRxnNKC-S6FQaowitUPOutX0l1e2gMgIG_Q>
-    <xmx:6lwZay7KPaKZxA_oTBvldLLJb2ZeXBC7JLGXsZz3ZgLImfM7uaUiqQ>
-    <xmx:6lwZa8jZPz8Vt68r83oBUqKwKcYvoALWwEZ0KS9xOaphbmsSZripBw>
-    <xmx:6lwZa8k5y9ZulWhTmwQTVRnWjyrkW0xPJtSL5NxjSF21jxpq2XA2TXo5>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 08:51:35 -0500 (EST)
-Message-ID: <a26be5ed-61ef-41ee-aab4-b789b8ceacaf@kernel.org>
-Date: Wed, 9 Dec 2026 14:51:34 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=v1J3o8qn
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 147BD1A19E0;
+	Wed,  9 Dec 2026 13:52:06 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D892E601DE;
+	Wed,  9 Dec 2026 13:52:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ECAD011ED1856;
+	Wed, 09 Dec 2026 14:51:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796824319; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=SQWrXblLsmSGr6XDkrQgGxOJY2XZ3LxLgW4wqddT2OQ=;
+	b=v1J3o8qn3tTW8UQxyZ0XC+kmY1IuleHuug/fjmJoObg0lmtG32kCA56NuzBo62WDbIrUPD
+	rMw0f8yi4bJTbXRoYw2pMaNdwD8Z+f/3GfO8J4qlw2QDfQdqVkFd1vm9DK+MPieRcRUm8f
+	BKWgIktVGM/8GDW2QrXu4yPNKhBy84H5bfn8szPX982mJD0JHSgFdbINN/qeFCXRsn7M0E
+	eaDufMxn7iYn6BNA/z/JeIXgWuDm6/+kNFDB0KOydnLhkpeUWamIImkSPUewFc8uB5dJ8S
+	6IEbryLne+UyDB3ne+27lxFWBKEBw/j7Oul/YiICpWZT0MhAdJJMRq7JkrJeTg==
+Date: Wed, 9 Dec 2026 14:51:49 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Ernest Van Hoecke <ernestvanhoecke@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+ "Miquel Raynal (Schneider Electric)" <miquel.raynal@bootlin.com>, Frank Li
+ <Frank.li@oss.nxp.com>, Kieran Bingham <kieran.bingham@ideasonboard.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>, Linus Walleij
+ <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, Uwe
+ =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?= <ukleinek@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Geert Uytterhoeven <geert@linux-m68k.org>,
+ Leonardo Costa <leonardo.costa@toradex.com>, Frieder Schrempf
+ <frieder.schrempf@kontron.de>, devicetree@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+ linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, Ernest Van Hoecke
+ <ernest.vanhoecke@toradex.com>, Uwe =?UTF-8?B?S2xlaW5lLUvDtm5pZw==?=
+ <u.kleine-koenig@baylibre.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/8] of: base: Fix stack overflow in
+ of_parse_phandle_with_args_map()
+Message-ID: <20261209145149.109ac9bc@bootlin.com>
+In-Reply-To: <20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+References: <20261209-fw-devlink-nexus-ready-v4-0-f3b591e01f1e@toradex.com>
+	<20261209-fw-devlink-nexus-ready-v4-1-f3b591e01f1e@toradex.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,43 +85,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] rust: const_eval: add `#[const_only]` attribute
-To: Gary Guo <gary@garyguo.net>
-Cc: Eliot Courtney <ecourtney@nvidia.com>, Miguel Ojeda <ojeda@kernel.org>,
- Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
- Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org
-References: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/3/26 7:24 PM, Gary Guo wrote:
-> We have a lot of helper const functions which are intended to be used
-> during const evaluation only and runtime calls should not be generated. Add
-> a macro to denote this explicitly.
-> 
-> This is similar to C++'s consteval keyword; however, I did not use
-> `consteval` as the name of the attribute as it fails to capture that
-> annotated functions *must only* be used in const evaluation. My preferred
-> name for this attribute is actually `#[const_eval_only]` but after sampling
-> people's opinion on the attribute, it was settled that `#[const_only]` is
-> the name that most people are okay with.
-> 
-> I refactored build_error.rs to const_eval_select.rs to make it generic
-> enough for any functions that we prefer different behaviour between const
-> eval and runtime. The rust/Makefile changes are generated by Gemini 4 Neon
-> and I have validated it.
-> 
-> Signed-off-by: Gary Guo <gary@garyguo.net>
-That's great!
+Hi Ernest,
 
-Acked-by: Danilo Krummrich <dakr@kernel.org>
+On Wed, 09 Dec 2026 11:24:16 +0100
+Ernest Van Hoecke <ernestvanhoecke@gmail.com> wrote:
+
+> From: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> 
+> of_parse_phandle_with_args_map() reads the #<stem>-cells property of the
+> provider referenced by the consumer into list_size. It then copies that
+> many cells of the consumer's specifier from out_args->args[] into the
+> on-stack initial_match_array[]. Both arrays hold MAX_PHANDLE_ARGS cells,
+> but list_size is never checked against that limit. A malformed
+> Devicetree with a larger cell count therefore makes the copy read past
+> out_args->args[] and write past initial_match_array[].
+> 
+> Reject a cell count larger than initial_match_array[], as is already
+> done for each provider selected by a <stem>-map entry.
+> 
+> A plain reference to such a provider, without a map, now also fails.
+> Previously it succeeded with the specifier truncated to MAX_PHANDLE_ARGS
+> cells by __of_parse_phandle_with_args().
+> 
+> Fixes: bd6f2fd5a1d5 ("of: Support parsing phandle argument lists through a nexus node")
+> Suggested-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+> Link: https://lore.kernel.org/all/aq1CSswlo57jZpMH@monoceros/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Saravana Kannan <saravanak@kernel.org>
+> Signed-off-by: Ernest Van Hoecke <ernest.vanhoecke@toradex.com>
+> ---
+> v4: Check against ARRAY_SIZE() and add a BUILD_BUG_ON() (Herve)
+> v3: New patch (Uwe)
+> ---
+>  drivers/of/base.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+
+Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+
+Best regards,
+Hervé
