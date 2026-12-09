@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836057;
-	b=xDy7ZxvE8jUKwtTJUus9NAZ+ZQYC+++yGiSx7TALXl00HINiob1UubXhnKuQJiEeZwWY
-	 THw1m2d+m6XDuL1NqO8fzkdNqs5DvR1PNqxOxXEPK96dZYlBHK4wAfryDfcVAnxqY/k0N
-	 eoeoPC7H5/b8NJGAfRe+7THdhjJrmc9lzaHlFsY2AAxq5vKeWN4bgXvgIswYnuR7ACkSa
-	 OeDRt982XDOzsRZ7CdrOJkWrxsVF52vSC8PdErm/wPyBcqzgsZNAYTCml9A9fGm3iKBzo
-	 pCx/I+Ju3TzL7X704dEk8AosPP53Sv5e26HhI4mKN1EE1GgUcKIw6xY5uGs8YIt6WaQ==
+	t=1796836204;
+	b=1ka+NMgl3KQOYcBu1BU1QV7wDuE5ji10w8KLAgKhKlJpPanIWTm3OaNMfp8abhcMydQi
+	 8ZASjy7qsyhHGf5GpsbySHaKmmWTqqwQqYLskhCoUyhTOVtH8IwDC9VdHPasXG1UbKST4
+	 23UyPQWcqtdSfjB8mor+Pp7rke+IQb07LrtaSGXyOJLyIsa/Id08JR9mH4COrh5F9VV3t
+	 OrS5Ob6WYtF6wGzebdFhWIl094Hu0jGHKa2jQfXuRWNNMcEG+WeQJ0uVjW86HVim7AfTJ
+	 cgyl+/9eVzkyf2n+Td6jx0MgKDRCkQNP9VhZ/6u/F4YhWYrbnbAYXUhFjGln0Z6q73g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836057;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QP0GgGmN0SJvjas9GRSj2W6zCyBnXf2HWAUVrZtxwsA=;
-	b=v66d/Dmh9cVAkIv/KKSJLmSRv8LLFL1fu+4uajUldrL33Izd0HLkCUtGxDvFmJmWbYPx
-	 zxWjwi3IssN3LMc3/Yhtk6BUG2wZhdACkv1LGCNQV5qDHpSU5m2IwVD2WC6TQRbqLgLqH
-	 ieUOeM0zhUsjYkbren9zvrJMU7k3hNGcOrdt9ihJkXiLnEPTMVAauffdQxfIyO7ClPcGI
-	 s0h0IAtnynvJ3Ylw72X3dik3kwPS1/nhgD5SIMnGCgJ/ViyJUkcyonuUt+p6LDott+iNp
-	 cYHlOXZk1HbkOyzBhQdpfe211H/gJJNW8uFT7vLuVS3m9k+HZ9v+nfwxga/cUin6KoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836204;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
+	b=cfhqXjpbvGYWGPL/GNplGYMYuYEGkJquh90PdWQRddDawwm4Fr3koYK4oQmvcc4yLkkn
+	 hlMOhsKPuwMTyW+Tfm3nY6IvouD8XV5tH6YZ/H1z2TZg0bL8CBMngSoVhgl/65xk7C8/P
+	 cJEwZ8jMtBHEcdtPqmkM46yNDKzOKnM1RCylQe7xUzumPCJZr7+UbPO+oeyCo64xYL2T6
+	 41BACCbmE7eQNb8bgL//P58wTYqXFIveV85pnaotPrNNFG93UcvrrOT6LVJl6dLAo/l93
+	 IatGq0dsQXI30nGjFCJBIrjIBA73TM6NoxwiE8MEhZ+9/Pz5fbP7+PyCDrGsOLXshww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tds+h8/s";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtojE6fd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559CE606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:07:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EA6606A31D;
+	Wed,  9 Dec 2026 17:10:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tds+h8/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9E3F1F00A11;
-	Wed,  9 Dec 2026 17:07:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtojE6fd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7FE1F00936;
+	Wed,  9 Dec 2026 17:10:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836057;
-	bh=QP0GgGmN0SJvjas9GRSj2W6zCyBnXf2HWAUVrZtxwsA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tds+h8/sNdr8LAfAK4LX7KCW0hn4O+nOFREPwRR3LfjugXRX8qbZLu1Z3XleUwel9
-	 4i1+J/JMBoSk/1rhVcV+0Aw/ZrUQz7bZCmtFmgSeAlejVHb+yOeEExu2Hpk+G5L4eY
-	 rN4KoUXxVl52176zemRwModYuhp8w/mm6BbioDwugTnkMkLiM3j4/dGGl3JHYDGOn5
-	 V0xWRWNqknbEpyQPTjm05KZMNmlHcsuLisji5VARWcausTYJZPN3TsVCpjrKEHDKF2
-	 2WK92i4BmSBfcw8CTqpqF+7sOZsuYLyX97hHSC9pGsvcyfvPOBYyA9vQ12dMS6o3nk
-	 EJ/AXOXTgLAjA==
-Date: Wed, 9 Dec 2026 18:07:31 +0100
-From: Thorsten Blum <blum@kernel.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>
-Subject: Re: [PATCH v2] macintosh: ans-lcd: add missing MODULE_DESCRIPTION()
-Message-ID: <axmK04TTnxtU0PtQ@kernel.org>
-References: <20261124180642.2867269-1-rdunlap@infradead.org>
+	s=k20260515; t=1796836203;
+	bh=BqzdNvQ4m3aaXBpLaMXjht27HMxhOu8FJp7lkXc++uA=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=XtojE6fdhOISVyuexdCHOPNxF5q1zQN4JGSdeCtqV25DE2UfRftmNHv5KuD2x8wr4
+	 FPufO44MQeeyzMTsuRxbinHGbfeuEzyEexH/AlNdjdjowo9dPgJP7w4ReBS53NOqbw
+	 yOoEJGQHSpHHXwQPqvkupm2OFyaFcHomWTLUiHhvP0xkz1k4zjKoqx8zBG702Wul9k
+	 0TQjgYiBcgLdQULwvJkj1Rl1emPw5gGALvWCxPZSuPn6tNdO1KmUs92Y3ySmn/F1+N
+	 yC/uO0NAd7tdRXa2k/BNa8nUU4l5v+mQsb9GD7juSQl8IrHZxK/F6JrgEYnB1Ni0EO
+	 zkwXrNXZfs8GA==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Priyanka Mani <priyankamani2100@gmail.com>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Florian Eckert <fe@dev.tdt.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+References: <ee85f4614c5e030d7636ad60502249478d3c6469.1796024108.git.priyankamani2100@gmail.com>
+Subject: Re: (subset) [PATCH] leds: ledtrig-tty: Fix memory leak in
+ ttyname_store() on timeout
+Message-Id: <179683620031.1625.15526674363861485182.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:10:00 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,18 +62,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124180642.2867269-1-rdunlap@infradead.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Tue, Nov 24, 2026 at 10:06:42AM -0800, Randy Dunlap wrote:
-> Add missing MODULE_DESCRIPTION() that is now required since
-> 6c6c1fc09de3 ("modpost: require a MODULE_DESCRIPTION()").
+On Mon, 30 Nov 2026 07:59:50 +0000, Priyanka Mani wrote:
+> ttyname_store() duplicates the user supplied name with kmemdup_nul()
+> before waiting for the trigger work to complete. If the wait times out,
+> the function returns -ETIMEDOUT without freeing the duplicated name, so
+> every timed out write to the ttyname attribute leaks that buffer.
 > 
-> WARNING: modpost: drivers/macintosh/ans-lcd.ko: missing MODULE_DESCRIPTION()
+> Free the buffer before returning on the error path.
 > 
-> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-> ---
-> v2: add commit that requires MODULE_DESCRIPTION (Christophe)
+> [...]
 
-Reviewed-by: Thorsten Blum <blum@kernel.org>
+Applied, thanks!
+
+[1/1] leds: ledtrig-tty: Fix memory leak in ttyname_store() on timeout
+      https://git.kernel.org/lee/leds/c/78dade4e33cb
+
+--
+Lee Jones [李琼斯]
+
