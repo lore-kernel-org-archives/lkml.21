@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796818400;
-	b=hawYtpm2+z+h8sKVYELiDJlK3jHC9SNTwCgCMzM/OnLcnNEWOO2YJYsCTV/fvwlEBKWW
-	 1rMe0Nd68VyfVBp6vVKV1cP/yx+Bko0lzyqYUelQxuBawi2WLkjlBX/TiwGkwyoCJg/ZO
-	 oQh4vqs7BbF6CVms8zej3tSB6X6BNQGVg3+PqcN8p1nD05UdI5DBoNvzZVCrf0KzPNXX4
-	 AOOtVokyLM88w4vus4gkqoa6B/veF3CO/FG36Xce3ytMSX5EtGPpkrC2JkF0W6iO7cvxs
-	 eUL3bX0iAaL197VMFqShm03NYa7D1644i3FwbsaUAEVbIQ0SO9b6XGfqyHEx0XjNW9w==
+	t=1796818407;
+	b=lUms0Qgqc/jSRsm0rM20qIWuOunE3AiTrLGsVdQ8JeVDSODU9Kl59l6n7znSvpgRxisM
+	 vClrY71Lo4d6xH4G1Ngt6/8byi99D481jXNdfwYyITE45zC9Vs1LOCsvM30JIjvP7ltO+
+	 RzR6LZICqZmVPJlF9SuUCGtWQU5XES8q5t3liCh+P5VEMBbGmnMuph3pCjcC1nQU1y5GO
+	 GTFisKI7BKO00qcu6dJsthCcNi5595ycSmV0zYAWxo7JnvU9J/IFEWDYdpS12FNnjGsYy
+	 phpuT5OEZXcKtCnCpbUQz/FkHMPzFuu6SFNMhhwYDU2HFxk2RUcVY1MFdc8LqH0mlSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796818400;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818407;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NuaHj0Sj2a4u3vr4XpmLk5xAuQU4TrHOEZJYZp1cHLY=;
-	b=R2YvIc15YbpnvGhEF8gJd/ydfI1Q6pt2FayOWDcrLdoLmQMwBrIe2hy+cIeEKVQTXaqe
-	 LrUzYFG1KGZ/rWkg3JTTIlcrIwtjXZvUXHaONS3FouOwej9Loy8n9QTvU/vh7YrdV3HQL
-	 nsTT7J6AccfT/LfZu1qVQ1+qGbSB3y5n8kxIi8d3JSNPISIbMZQBQJjL/rndlifPUCUbZ
-	 d+ARy9dXHrgWQ/S3XE/n0WewpehRSDp8OBt2AcBA9I/uS7ZAggQmer9v5yjW9ls1YREdY
-	 rKpXJsrt4BvRP6AMTkG1FD1+1+ueLFiucAhfkiVotD8ST/BsGQwuGHO31HdqGS+RMaA==
+	bh=6Nnzu8Z36Rd1APaFClp7m/LPhEjs+HQjxakI3lLwIw8=;
+	b=j+Cy82bYA2oXPpsAZcxvm9z50C0OGQk72HbphRDFVbakxydn5KjhizkiCA7bxwFt5k9+
+	 0l34M8y04k8oxjTn9Z3ekAjbu6dCnpELc/jzrB5peqmc9yGBI0D98cRUEt2PxoGckqMJ/
+	 T5Akien74A9fmwNKLc705yrYCy5KicBYfW15X5Gu2J8Wj9yY4vlPJ0eoB9SQ5VbvjyVd0
+	 MmnVrtSxdEgDnveZ2Z1R4wlaGoUR6D/Pck7Ff3oyFcgINEF403pIxm/dAqM2JK/W4OJDJ
+	 74qdD7SgtLXjYW6kEK6oHKDu3CioLKZ7CkuY+hDqNhHK/9mVHaIs7SzD2Nlx+xAziaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bnbt2bAj;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwKJse3+;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0922606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:13:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0922606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195CC606A680
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195CC606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bnbt2bAj
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0414c1062so5875465ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:13:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YwKJse3+
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0fb8ca55aso565626b3a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:13:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796818399; x=1797423199; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796818406; x=1797423206; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NuaHj0Sj2a4u3vr4XpmLk5xAuQU4TrHOEZJYZp1cHLY=;
-        b=Bnbt2bAjPPtfz5NxcUbxZFeKKBxyxu+6mnrARX3Ao4S5gx+chFiftYy1KSnkcrjaxM
-         sOrbtuJ3+r6c8ae05ILY2XZPtWiLeCO8Q5aHsQCb2Z/SVoCjQc2RMTbYdVo0H2BZPaeN
-         kVFqn9wMlqhVCH1V7K399iRdLv3vbvm5puZ2/ftS7t0ITLX0gE7UkiAR7hCvQJMa2H0a
-         R2cZPVSwFUIQPDs9EMjEqt9z9qcxAiO2ys+P+w3im7WllEJqzqJeU9X0nEtnvNTH+wzX
-         KeMzWb6SAgOg6WbW0k7RgMyhJE6lmIllL0Up/hQ7vflUdSyPMPNK01lRMzYhs9rMMHpV
-         D4BQ==
+        bh=6Nnzu8Z36Rd1APaFClp7m/LPhEjs+HQjxakI3lLwIw8=;
+        b=YwKJse3+c96xclan0r1TCUwWapP1SuYLIWE7ZDayrsJLPuRbPzO8EmzQvYisvYdGRv
+         Jtts+ImtpS+Fpq+Pt1SLPsPMZN3CRmZ1ZGMGTWHHGkcBdXFPV4lfKvcxTviUQRmYS9uE
+         3ZmE6AV/e/4xrMJphfWtKUnYawtRvQKm4BXi+UiuLMdXnKnImP0U05kAsVeiiy1UMHEu
+         rrp3E9xj81osEkHxhCwuIz2ONKYsZEWuE9jyzsF1oYu3mIIHaH95ZJ+tY/wAhhrGTixz
+         hbhncrCxYMWzofxl8jATW5e3Uy/ZZoEXJOIIFwkzsM0F6jKp80hQfW5Q/9t06mlq0Ms8
+         1MVQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796818399; x=1797423199;
+        d=1e100.net; s=20260707; t=1796818406; x=1797423206;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NuaHj0Sj2a4u3vr4XpmLk5xAuQU4TrHOEZJYZp1cHLY=;
-        b=TawMTrMgXYD4uknKzWX8mAmmus174yKupIUR4VGVGJauIA7Y9ogVbwu96EKi7m0FOn
-         cdprwW9FR8O1Hv1N4Oqz8ZpAcApLONFJUspGiRxJmeUVl5KadpecjwtsKt4ulft8COgO
-         2ikHsqOaqdWXzw/tfMJjy3eg+z6lQGLwiZNMY4J+7gHbiyGKnlr5zg5i7tO5QQngjOUI
-         c5OXJs7ojWxP0l2iYu0kPShJw9BswrTHvo1rvf5hZeqO2b3bVa1uIK6fUV7Rk7OT7VR1
-         /Cm9Iq/XsxDhIjuoSvsK5y9Hrjj6PhSvMpm3l1DVmWXN0nfazUSenRiXUiJb81ZmUSqQ
-         0yQg==
-X-Forwarded-Encrypted: i=1; AL+hErG3b+RR0PvnNX7SFSyzoIEKzUDPSIKGVXwWIKjvqiOFN+O+Cr2kSwLoBMlOsOXX5FTAkKRMTX3YwBeAotw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXkKGyXfn15o2vTrHpqKHJ3WQ3J2CSQv/P9TsjRFN68f7vxi92
-	5jamzuSZrZ7fowcwYEGMdd92s7ve8wRDkczqHhXVqgwwSK1KQDI4Mt6m
-X-Gm-Gg: AZFdTZcapS+S90iNboMVbBqgJMX/l3vevx2qimp8C5BRGMCfdh/lHPfFJZ97KR9fX1E
-	THVGGGqyBfymnp4IcMWPVG2N09JmWnezaE1vzN4+li74XxruoF8mRuDmU5Y9W0pvcCbsrqfMeKj
-	X0lmJphkwTjXHcSE5mB6UMpODuPDbir3EBI9M/Z/GTN4XNSpYxdN8hL9b/SDnb4kGtgfS3YZt+A
-	dXTCkjhfdzMnZvEXG2FVv8sSqfUhvIjY703gfmW/uNTFikJ1bvbT6o2ykykO8Y+AlSepi3RH1VP
-	J3/EmnQ2WJY8y5furucx8WqtqxNUWnSgy8E9xd1PBw5SOm3tRcYAfSm/GMdYi4tvqNQ+b2v2QXC
-	eEL82f6YO/iJXdO+ugOAGpxLGmLvRiVTJ/c1IG6u9cAL36marguuspR7fwwRgF/Tp6oh5oVgKiz
-	+WlNIWykdCnIUhZa6DOv/aIpldIvI2AYjtfb6zE0qTaduzAk07wf6VEXBc7wt4Dh25MGGUweCya
-	9AsFBOwZnSqH7WPvHgURsX87GnIg89H5s1fwYs7IUHBEGHw07I67umAxPaWIlijIuqQXvgixdw+
-	fJdtYce4Y/zkCIDTAXYkAcASuqprYzjR7FGDoNma4X7ADRNt6Ef/sPaYAfS6
-X-Received: by 2002:a17:90b:42:b0:3b1:b66a:c05 with SMTP id 98e67ed59e1d1-3b86f370fd4mr2484884a91.14.1796818399094;
-        Wed, 09 Dec 2026 04:13:19 -0800 (PST)
+        bh=6Nnzu8Z36Rd1APaFClp7m/LPhEjs+HQjxakI3lLwIw8=;
+        b=K5XT/N0+qe185W7aN7hTgJr/QPa6kyGeSYpxPShLje5qByMBcg85Smx28geCBotKm3
+         0f8LYPp8E9Zf/RTG45FHWVrHffEjGTWqkIiYSb7G0fCEATJMu5ZkjT06leZxVfY1NHaG
+         hCoYDJqB/9MmzEaiCA9VLjhtIGOGvcEzWcYzg//dNOa/sawj4sHDUcNorlKduo1p9YLt
+         PeIheK5cmtRYo1/lIIrBxtVBHVcHQ9Uwp5ueO8mW77Sv2t/2BQmH99Q/NL1eicNb1ZT4
+         yc0pTd+NuBxuhrEfzKrBfYdBVYtIiEZK+PmBKLPZ+YR25HwoGwxikEe4Ed1EewvOdK74
+         IXyw==
+X-Forwarded-Encrypted: i=1; AL+hErHODoelp2oUYpvQIw5bhU0KxPHMSW2nxbJHCI+Oyk0gjEefJO8GzJEQ/Pea49RqizoIxtq1a2W/A65qFuQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx+TanYwJcNac4IbylKTz6I8th2CXMgbYqMK7YcRRB/bvyNXiT
+	6xAs88Z9KDHVRPVHipYpxOScsXr+AbMlNeCuM4Izfn8sYEiLr36voOhN
+X-Gm-Gg: AZFdTZeAtc7sNaA0k8hbZPO8tFblccD4cwF+qcgHqowOrrxpfbfYQWt+m9CW0lkWPLS
+	fWZt2wq+7i4G9w2DAsIu7K1WeAyy+VIxlXLUjAIF03xp8gdoEFxrTo2fw/HsSyEjosr/5hKMt7U
+	8qx5aBbcu5DqqaPKORgGuTGjB3zvobkgltRkxq9ABAghSTkpm6zgKRFYyMiTffbwh8MC9whFIBH
+	OG4Nl3mDFC30okUgwfHq9AuTSu/hB6dU+1vHk7Im8oU3+wh2GIxTDeCEVeVyKD/Bi0voEBHSnWh
+	essWrj2m6g/IazwX9jvwPHR9q4yNQ9bcc7At/UfJA9A3NVxhNhhEBatLZgxv2kwCDHSIIfzIkhI
+	8/E1IReTuwBmvke1Om5l4eIPBCNk/4Vp7BJvfPNUOG+KCTtpubXMPub/j2BpszciiCYcAM+Hiek
+	cVs1Lu7olrZMxnXQra8BewXyriOVOKZFIa5JV1zI+aI9S455PPtjDeuLUFNx0E0ur1yuYCMDSIk
+	tQ+bV3NceVBJiUYtLI+j2ksKkRg9LPnWEE1XT7hagzusfDub8IvlzHFW+ujggroylknzFfz6ueZ
+	QGIHlEyJsIUX/+NL9YH0pNqT9EqEnBItzPjhs17x0rRk16frbrsFht9Vr6iLsQ==
+X-Received: by 2002:a05:6a00:4f88:b0:886:77eb:38fb with SMTP id d2e1a72fcca58-8e4ff5de473mr2987559b3a.25.1796818406341;
+        Wed, 09 Dec 2026 04:13:26 -0800 (PST)
 Received: from localhost.localdomain ([125.81.164.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fbf8cf25sm1646249b3a.33.2026.12.09.04.13.14
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fbf8cf25sm1646249b3a.33.2026.12.09.04.13.19
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 04:13:18 -0800 (PST)
+        Wed, 09 Dec 2026 04:13:25 -0800 (PST)
 From: Jack Wang <163wangjack@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
@@ -94,9 +94,9 @@ Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Victor Nogueira <victor@mojatatu.com>,
 	Vinicius Costa Gomes <vinicius.gomes@intel.com>
-Subject: [PATCH net v6 1/2] net/sched: cbs: use signed 64-bit math for BYTES_PER_KBIT conversions
-Date: Wed,  9 Dec 2026 20:13:00 +0800
-Message-ID: <20261209121301.66308-2-163wangjack@gmail.com>
+Subject: [PATCH net v6 2/2] net/sched: cbs: use atomic64_t for idleslope and sendslope
+Date: Wed,  9 Dec 2026 20:13:01 +0800
+Message-ID: <20261209121301.66308-3-163wangjack@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209121301.66308-1-163wangjack@gmail.com>
 References: <20261209121301.66308-1-163wangjack@gmail.com>
@@ -111,48 +111,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BYTES_PER_KBIT is unsigned long, so ILP32 uses 32-bit unsigned math.
-Since v6.8, negative sendslope turns positive, breaking software CBS
-and cbs_dump(), while high idleslope and port_rate overflow.
+q->idleslope and q->sendslope are written in cbs_change() under
+rtnl_lock() without holding qdisc_lock, while cbs_dequeue_soft() reads
+them concurrently on the TX path under qdisc_lock. On 32-bit SMP
+kernels, non-atomic 64-bit accesses split into two 32-bit accesses and
+can tear.
 
-Cast speed in cbs_set_port_rate(), and qopt->idleslope and
-qopt->sendslope in cbs_change(), to s64 so the multiplications use
-64-bit arithmetic on all architectures.
+Convert both fields to atomic64_t. cbs_dump() is also updated to use
+atomic64_read() for type consistency and future lockless dumps.
 
-Found by manual code inspection and verified on an ARCH=i386 kernel
-build under QEMU.
+Found by manual code inspection and verified on a 32-bit SMP kernel
+(ARCH=i386) under qemu-system-i386 -smp 2.
 
-Fixes: 000db9e9ad42 ("net/sched: cbs: Use units.h instead of the copy of a definition")
-Fixes: 397006ba5d91 ("net/sched: cbs: Fix integer overflow in cbs_set_port_rate()")
+Fixes: 585d763af09c ("net/sched: Introduce Credit Based Shaper (CBS) qdisc")
 Signed-off-by: Jack Wang <163wangjack@gmail.com>
 ---
- net/sched/sch_cbs.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ net/sched/sch_cbs.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/net/sched/sch_cbs.c b/net/sched/sch_cbs.c
-index 1c93469c56e3..9ef31ecdaa05 100644
+index 9ef31ecdaa05..0638d58a8e87 100644
 --- a/net/sched/sch_cbs.c
 +++ b/net/sched/sch_cbs.c
-@@ -335,7 +335,7 @@ static void cbs_set_port_rate(struct net_device *dev, struct cbs_sched_data *q)
- 		speed = ecmd.base.speed;
+@@ -75,8 +75,8 @@ struct cbs_sched_data {
+ 	s64 credits; /* in bytes */
+ 	s32 locredit; /* in bytes */
+ 	s32 hicredit; /* in bytes */
+-	s64 sendslope; /* in bytes/s */
+-	s64 idleslope; /* in bytes/s */
++	atomic64_t sendslope; /* in bytes/s */
++	atomic64_t idleslope; /* in bytes/s */
+ 	struct qdisc_watchdog watchdog;
+ 	int (*enqueue)(struct sk_buff *skb, struct Qdisc *sch,
+ 		       struct sk_buff **to_free);
+@@ -188,15 +188,16 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+ 		return NULL;
+ 	}
+ 	if (q->credits < 0) {
+-		credits = timediff_to_credits(now - q->last, q->idleslope);
++		s64 idleslope = atomic64_read(&q->idleslope);
  
- skip:
--	port_rate = speed * 1000 * BYTES_PER_KBIT;
-+	port_rate = (s64)speed * 1000 * BYTES_PER_KBIT;
+-		credits = q->credits + credits;
++		credits = q->credits +
++				timediff_to_credits(now - q->last, idleslope);
+ 		q->credits = min_t(s64, credits, q->hicredit);
  
- 	atomic64_set(&q->port_rate, port_rate);
- 	netdev_dbg(dev, "cbs: set %s's port_rate to: %lld, linkspeed: %d\n",
-@@ -405,8 +405,8 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
+ 		if (q->credits < 0) {
+ 			s64 delay;
+ 
+-			delay = delay_from_credits(q->credits, q->idleslope);
++			delay = delay_from_credits(q->credits, idleslope);
+ 			qdisc_watchdog_schedule_ns(&q->watchdog, now + delay);
+ 
+ 			q->last = now;
+@@ -213,7 +214,7 @@ static struct sk_buff *cbs_dequeue_soft(struct Qdisc *sch)
+ 	/* As sendslope is a negative number, this will decrease the
+ 	 * amount of q->credits.
+ 	 */
+-	credits = credits_from_len(len, q->sendslope,
++	credits = credits_from_len(len, atomic64_read(&q->sendslope),
+ 				   atomic64_read(&q->port_rate));
+ 	credits += q->credits;
+ 
+@@ -405,8 +406,8 @@ static int cbs_change(struct Qdisc *sch, struct nlattr *opt,
  	/* Everything went OK, save the parameters used. */
  	WRITE_ONCE(q->hicredit, qopt->hicredit);
  	WRITE_ONCE(q->locredit, qopt->locredit);
--	WRITE_ONCE(q->idleslope, qopt->idleslope * BYTES_PER_KBIT);
--	WRITE_ONCE(q->sendslope, qopt->sendslope * BYTES_PER_KBIT);
-+	WRITE_ONCE(q->idleslope, (s64)qopt->idleslope * BYTES_PER_KBIT);
-+	WRITE_ONCE(q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT);
+-	WRITE_ONCE(q->idleslope, (s64)qopt->idleslope * BYTES_PER_KBIT);
+-	WRITE_ONCE(q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT);
++	atomic64_set(&q->idleslope, (s64)qopt->idleslope * BYTES_PER_KBIT);
++	atomic64_set(&q->sendslope, (s64)qopt->sendslope * BYTES_PER_KBIT);
  	WRITE_ONCE(q->offload, qopt->offload);
  
  	return 0;
+@@ -475,8 +476,8 @@ static int cbs_dump(struct Qdisc *sch, struct sk_buff *skb)
+ 
+ 	opt.hicredit = READ_ONCE(q->hicredit);
+ 	opt.locredit = READ_ONCE(q->locredit);
+-	opt.sendslope = div64_s64(READ_ONCE(q->sendslope), BYTES_PER_KBIT);
+-	opt.idleslope = div64_s64(READ_ONCE(q->idleslope), BYTES_PER_KBIT);
++	opt.sendslope = div64_s64(atomic64_read(&q->sendslope), BYTES_PER_KBIT);
++	opt.idleslope = div64_s64(atomic64_read(&q->idleslope), BYTES_PER_KBIT);
+ 	opt.offload = READ_ONCE(q->offload);
+ 
+ 	if (nla_put(skb, TCA_CBS_PARMS, sizeof(opt), &opt))
 -- 
 2.53.0
 
