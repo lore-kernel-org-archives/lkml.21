@@ -1,62 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852994;
-	b=f7N7HoSr3CXup9EptAqCRIV0RmbWbIxqp5lp3QiP5jSYS6Q16Qi5Dd8gbICg7jlgHgJS
-	 Oa2+8XkKZ4cN0v3ZnWf/KklLoYO+R5xXJJLEJEMOxv8GRcAVAPEsjqCSVHwG8BLnNn174
-	 Rg5Ktoyh9JOmzRxY58COmavEQs2N86zPufjw0Ja6u0Km0LmEdcxQ6WTwuzRR7A2px9+zR
-	 uEvjYml4IP90FJzXqwflfQFmU0czcXwFr4OJLYFDWZT9Rw4npNWKJ6UAFceYp99VOxUqJ
-	 Lz3qtoS/Efa7FDCXS3AvwVtr3nagGcegxhznSqBUedDvEjarN2yfP5GBCFejX76ul+Q==
+	t=1796853024;
+	b=tl2JqyNa/SiZmvWi0DDw3eFUUGbgDo4PaAI45kfsVSRpo4ptrUCDvGLaD0uSKXQDsLIx
+	 wgJLlQLfhEkF7cVWbnm4sUM6BkP9x4tyKiKuFNYrwmrMFkT1odG6v08Xfit16mCRcwhox
+	 mIT6VnIhZPZQRKk3+wlLYJF9pUuzwXucrb8/jYfUVLjT779kStkQKwAIxLPeowj0prOP/
+	 doPRYK0Mt+y/RhPyqy2L4YyKqiWHxYmzCpYXaU3DlJ/jyt1aVO5EdF1GpOOm9105EVRGD
+	 RJmA0QZVAS+Ci46V2IHSfJcoS/rht8cKH5gl3ZkChGNwMoUhalD0xoHNQRkhBQpYpTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853024;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=zS0nU1VGFmnmb+qzCjnJfKT54xIoxh88WA/3NwgAJPU=;
-	b=rVlQAI06HT1okaBwyWqW88DaeobfGRfDC8axTcQ838X5GM7bYTtiaA6pFuKloPIx2xbB
-	 Z72VF+7oqDwDPG24Y/l9aROmZfbiBhGEVR+P7pcTNTTb/IEzegi4MC426krCSKkucvInC
-	 Ymjw1D2+EmBW9UCIhLs9o9rif5HifTTQTNnrOcP18Hnx3vkirRmt6008+/EYp6PdZQhE6
-	 lutjzz2tmMvaNQake39PdF4Nye+VKsGD+3ZNTbJYPOKz3eamXzG738HsYNj4fHz2i+Wre
-	 UiGCx/fvSpfK/WX+wneoBI52nSetsjUx7JL7QhAGPw70BW1kFN4C5FCtwTVqWtWgH0A==
+	bh=2qPodMeMmIfMZJU01LrbKq+ydlqRa0u8b1oTKOrWPgY=;
+	b=DNccSG4XNA5SxF/OXfkiUoAQOPhTMAeo2jOHrRv3sv8SoKl9sW4iRvlznZhfDoWeYr24
+	 hFOxcJWypaHp5AKB1f9UTzw7fs42YmwbAxRwOYPyBUWT8TNgN13wQjy2w6Eens3whDyLU
+	 w5RDpuUv8Bg4gc7u+/5JaLlfAxduPmXB2tQOc7aB9YFOZAkUObUEGVW9mzaA3aKkh/Bze
+	 m/QAqkGNnda/yTBFO7ll7l2BUIIBM+dx9kjUu4wLx9j1Ksqt82Syuj4GIhcJLcFIegVcX
+	 8CDH4xnnjRwj0lJj8YUOWwpxt/InWrElBhpFbbMbFN9JuocWXlOhFo3IcXSLwkFO6MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vl6sp2sY;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TIpcvZW2;
 	arc=none smtp.remote-ip=45.254.49.197
 Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B99A9606A31A;
-	Wed,  9 Dec 2026 21:49:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B99A9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CA96606A31A;
+	Wed,  9 Dec 2026 21:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CA96606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vl6sp2sY
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=TIpcvZW2
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 705991005;
-	Thu, 10 Dec 2026 05:49:48 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7059927cb;
+	Thu, 10 Dec 2026 05:50:21 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
+To: Hans Verkuil <hverkuil@kernel.org>,
+	linux-media@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Zilin Guan <zilin@seu.edu.cn>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Yuho Choi <dbgh9129@gmail.com>,
-	Satanand Burla <satananda.burla@caviumnetworks.com>,
-	Felix Manlunas <felix.manlunas@caviumnetworks.com>,
-	Robert Richter <Robert.Richter@caviumnetworks.com>,
-	Raghu Vatsavayi <rvatsavayi@caviumnetworks.com>
-Subject: [PATCH net] liquidio: kill droq tasklet before freeing output queues
-Date: Thu, 10 Dec 2026 05:49:29 +0800
-Message-ID: <20261209214943.1107219-1-yuanfuxie@stu.pku.edu.cn>
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Subject: [PATCH] media: cobalt: Flush queued work before unmapping bar1
+Date: Thu, 10 Dec 2026 05:50:04 +0800
+Message-ID: <20261209215010.1108724-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -68,107 +55,130 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa25cc8ba3e03a1kunmf5b9697b5f95e
+X-HM-Tid: 0aa25cc9392b03a1kunm4bf59db15f98f
 X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCQxgdVkNMHR0YTUtKTE9LSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSEwZVkkfHxpJSkNMHkwfQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=Vl6sp2sYzk6aJZIw/HP37tHGEZGgqnOPDt7S51SpmlFb8KWSL9bXn5U09t30BZf2hSiHknKrSq4PFM7wghKixzqw2CDROlJRdwuGK+1udrXWYPtvf1K5++Q/ZpsmmEKdZApCxuy+4pMDsW+q5eC3OT/8uOBxzxp3HECCRRjBwP0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=zS0nU1VGFmnmb+qzCjnJfKT54xIoxh88WA/3NwgAJPU=;
+	b=TIpcvZW2aBgjzpeMTdmbYTziclBfF+pKvbxKdYsLa4VxAjQqQTtn8GPa0iuDHhTEwBBIfAFltPSxp9LxYK+qsr0dvWkt3VWLrr8mdoK8UsUIrtOB5Wv9RAnZMnsHTp5WoyCh+KcaB4HcOQ1OaAW1kQxqa4FwxENWyCevwlvtbEs=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=2qPodMeMmIfMZJU01LrbKq+ydlqRa0u8b1oTKOrWPgY=;
 	h=date:mime-version:subject:message-id:from;
 
-octeon_destroy_resources() tears the device down in the wrong order.
-On the OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE path it deletes each
-output queue with octeon_delete_droq(), which memsets and vfrees
-oct->droq[i], and it later unmaps the PCI BARs with
-octeon_unmap_pci_barx(). The droq tasklet is only killed at the very
-end of the function. Until then the tasklet is still enabled and can
-be scheduled: liquidio_destroy_nic_device() re-enables it with
-tasklet_enable(), and lio_wait_for_oq_pkts() calls tasklet_schedule()
-while polling the queues.
+In cobalt_remove() and in the err_pci unwind of cobalt_probe()
+(drivers/media/pci/cobalt/cobalt-driver.c), cobalt_free_msi() calls
+free_irq() on the IRQF_SHARED handler cobalt_irq_handler. With
+CONFIG_DEBUG_SHIRQ=y, free_irq() invokes the handler once; the handler
+queues cobalt->irq_work_queue with queue_work()
+(drivers/media/pci/cobalt/cobalt-irq.c:173). The unwind then runs
+cobalt_pci_iounmap(), which unmaps cobalt->bar1 and clears it
+(cobalt-driver.c:285-286), and destroys the workqueue only afterwards
+(cobalt-driver.c:746 and :781), so destroy_workqueue() flushes the
+already-queued work after bar1 is gone.
 
-octeon_droq_bh() runs in softirq context and shares no lock with the
-remove path. If it runs while octeon_destroy_resources() is between
-octeon_delete_droq() and the final tasklet_kill(),
-octeon_droq_process_packets() dereferences the freed droq, which ends
-in a KASAN vmalloc-out-of-bounds report, a page fault on the vfreed
-memory, and a kernel oops. The path is reached via
-liquidio_remove() -> liquidio_destroy_nic_device() ->
-octeon_destroy_resources().
+When the flushed cobalt_irq_work_handler runs after the unmap, it reads
+COBALT_SYS_STAT_MASK through cobalt_read_bar1()
+(drivers/media/pci/cobalt/cobalt-irq.c:213), which is an ioread32() on
+the stale mapping, and the read faults. This is reached by unbinding the
+device, which runs cobalt_remove(), or by a probe failure reaching
+err_pci. The oops observed:
 
-Found by a static analysis of remove() ordering in network drivers.
-
-  BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets
-  Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1
-  Call Trace:
-    octeon_droq_process_packets+0x2a/0x230
-    octeon_droq_bh+0xab/0x1a0 [liquidio]
-    tasklet_action_common+0x187/0x200
-  BUG: unable to handle page fault for address: ffffc90000045078
+  BUG: unable to handle page fault for address: ffffc90000900508
   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+  RIP: 0010:ioread32+0x32/0x70
+  Call Trace:
+   <TASK>
+   process_one_work+0x5a7/0xcf0
+   ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+   worker_thread+0x30f/0x5b0
+   kthread+0x1dc/0x220
+   </TASK>
+  CR2: ffffc90000900508
 
-Fix this by killing the droq tasklet at the top of the
-OCT_DEV_IN_RESET / OCT_DEV_DROQ_INIT_DONE case, before the queues are
-deleted. A queued or running tasklet is drained there, so it can no
-longer touch freed queues or unmapped BARs. The tasklet_kill() at the
-end of the function is kept for the other teardown cases. No other
-behaviour changes.
+Drain the work before bar1 is invalidated: in cobalt_remove(),
+destroy_workqueue() now immediately follows cobalt_free_msi(), before
+cobalt_s_bit_sysctrl() and cobalt_pci_iounmap(); in the err_pci path,
+flush_workqueue() is added after cobalt_free_msi() and before
+cobalt_pci_iounmap(), leaving the existing destroy_workqueue() at err_wq
+for the earlier failure branches. The work queued by the free_irq()
+spurious call is then completed while bar1 is still mapped. There is no
+functional change on the success path.
 
-Fixes: f21fb3ed364b ("Add support of Cavium Liquidio ethernet adapters")
+Fixes: 85756a069c55 ("[media] cobalt: add new driver")
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Tested on Linux 7.4-rc6 (commit 292ac9b693fa) in QEMU on x86_64 with a
-KASAN-enabled debug kernel. The liquidio modules were built out-of-tree
-against that tree from the unmodified driver sources; the patched
-modules for the negative control were built the same way with this
-patch applied. QEMU has no model for this device, so a helper stub
-module presents the emulated pci-testdev to the driver as a CN23XX PF
-device (fake configuration space and CSR region, with
-pci_enable_device()/pci_request_region() forced to succeed); the
-driver's probe then fails at the interrupt request and its own
-rollback path calls liquidio_remove(). To make the teardown race
-observable, the stub re-kicks droq_tasklet on CPU 1 and widens the
-window at the entry of octeon_droq_process_packets() by 2 s. Before
-the patch, this PoC produced the KASAN vmalloc-out-of-bounds report
-followed by an oops in 3 out of 3 runs; the excerpt below is from one
-of them. With the patched modules, the same PoC drained the tasklet at
-the new tasklet_kill() and reached a clean power-down with no such
-report. The probe and remove path otherwise completes normally in the
-negative control, the patched modules build against 7.4-rc6, and
-scripts/checkpatch.pl --strict reports no errors or warnings.
+Tested on Linux 7.4-rc6 (292ac9b693fa), forensic kernel config with
+KASAN, lockdep and CONFIG_DEBUG_SHIRQ, run in QEMU. The cobalt driver
+does not correspond to a QEMU device, so probe and removal were driven
+against a stand-in PCI device (q35 machine, pcie-root-port, e1000e
+bound to cobalt via driver_override, module built out-of-tree from the
+unmodified sources with cobalt(ignore_err=1)), together with an
+environment stub module: it fakes register read values (kretprobes on
+ioread8/ioread32 for the stand-in BAR range) and widens the teardown
+window (when the second pci_iounmap return unmaps bar1 it requeues the
+work and busy-waits, so the teardown thread stays inside the
+iounmap-to-destroy_workqueue window; the stub only supplies the
+environment and does not modify the driver). With the unpatched module
+the oops below appeared in 3 out of 3 runs; the excerpt is from one of
+them. With the patched module built from the same sources, the same
+test runs to completion with no oops or warning and shuts down
+normally; probe and removal behave as before. The patched module
+builds against the same tree, and scripts/checkpatch.pl --strict
+reports 0 errors and 0 warnings.
 
 A reproducer is available privately on request.
 
-[   13.181000] BUG: KASAN: vmalloc-out-of-bounds in octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
-[   13.181016] Read of size 8 at addr ffffc90000045078 by task ksoftirqd/1/26
+[    3.718335] BUG: unable to handle page fault for address: ffffc90000900508
 	...
-[   13.181029] Call Trace:
-[   13.181077]  octeon_droq_process_packets+0x2a/0x230 [liquidio_core]
-[   13.181103]  octeon_droq_bh+0xab/0x1a0 [liquidio]
-[   13.181109]  tasklet_action_common+0x187/0x200
-[   13.181125]  run_ksoftirqd+0x33/0x60
-[   13.181137]  kthread+0x1dc/0x220
+[    3.719742] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 	...
-[   13.181192] BUG: unable to handle page fault for address: ffffc90000045078
-[   13.195067] Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+[    3.721024] Workqueue: cobalt-0 cobalt_irq_work_handler [cobalt]
+[    3.721313] RIP: 0010:ioread32+0x32/0x70
+	...
+[    3.725378] Call Trace:
+[    3.725501]  <TASK>
+	...
+[    3.725812]  process_one_work+0x5a7/0xcf0
+	...
+[    3.726650]  ? __pfx_cobalt_irq_work_handler+0x10/0x10 [cobalt]
+[    3.726935]  worker_thread+0x30f/0x5b0
+	...
+[    3.727324]  kthread+0x1dc/0x220
+	...
+[    3.728795]  </TASK>
+	...
+[    3.729462] CR2: ffffc90000900508
 ---
- drivers/net/ethernet/cavium/liquidio/lio_main.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/media/pci/cobalt/cobalt-driver.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/cavium/liquidio/lio_main.c b/drivers/net/ethernet/cavium/liquidio/lio_main.c
-index e303956b4bf1..0edf4de51e13 100644
---- a/drivers/net/ethernet/cavium/liquidio/lio_main.c
-+++ b/drivers/net/ethernet/cavium/liquidio/lio_main.c
-@@ -1057,6 +1057,7 @@ static void octeon_destroy_resources(struct octeon_device *oct)
- 		fallthrough;
- 	case OCT_DEV_IN_RESET:
- 	case OCT_DEV_DROQ_INIT_DONE:
-+		tasklet_kill(&oct_priv->droq_tasklet);
- 		/* Wait for any pending operations */
- 		mdelay(100);
- 		for (i = 0; i < MAX_OCTEON_OUTPUT_QUEUES(oct); i++) {
+diff --git a/drivers/media/pci/cobalt/cobalt-driver.c b/drivers/media/pci/cobalt/cobalt-driver.c
+index ca96cbe4f194..a0c835598746 100644
+--- a/drivers/media/pci/cobalt/cobalt-driver.c
++++ b/drivers/media/pci/cobalt/cobalt-driver.c
+@@ -739,6 +739,7 @@ err_i2c:
+ 	cobalt_s_bit_sysctrl(cobalt, COBALT_SYS_CTRL_HSMA_TX_ENABLE_BIT, 0);
+ err_pci:
+ 	cobalt_free_msi(cobalt, pci_dev);
++	flush_workqueue(cobalt->irq_work_queues);
+ 	cobalt_pci_iounmap(cobalt, pci_dev);
+ 	pci_release_regions(cobalt->pci_dev);
+ 	pci_disable_device(cobalt->pci_dev);
+@@ -774,11 +775,11 @@ static void cobalt_remove(struct pci_dev *pci_dev)
+ 	}
+ 	cobalt_i2c_exit(cobalt);
+ 	cobalt_free_msi(cobalt, pci_dev);
++	destroy_workqueue(cobalt->irq_work_queues);
+ 	cobalt_s_bit_sysctrl(cobalt, COBALT_SYS_CTRL_HSMA_TX_ENABLE_BIT, 0);
+ 	cobalt_pci_iounmap(cobalt, pci_dev);
+ 	pci_release_regions(cobalt->pci_dev);
+ 	pci_disable_device(cobalt->pci_dev);
+-	destroy_workqueue(cobalt->irq_work_queues);
+ 
+ 	cobalt_info("removed cobalt card\n");
+ 
 -- 
 2.43.0
 
