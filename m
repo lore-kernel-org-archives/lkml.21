@@ -1,74 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843611;
-	b=VQsJ9VPstiAV8/Nl55WjRQk5aR7XhL4vcaNdj/f81Pwov1moE7SCwxx9E81l8dsc4+zQ
-	 I2/EvCzsxww6KvWdz4RQ32NMB0YSon03KMmxkW2J+uAJieZEMeDUBMh5LwY8/ZqEZyyks
-	 6BG0N9QXOIZ8ZowRccdGeOQ/yPj0WwwgwJDHU8KqtWaw3lPFTZcJxmEUCgj6rt/+MMZqs
-	 9EQd1Dq6ogqUCu7RA1CEHHyUn4j+Hnv2eCyQ/rJ2YQ6mVQV1X3FBJVk6uEuFwP4GePcsg
-	 fuRwQxkKxSuCfEHQKFk2CCOA3b3C+Sox3ER1vaZrbPnUtykLJ2PdmtojRTATC3qiJRA==
+	t=1796843614;
+	b=B2i3mA7y2zqxhW+ynXiWQjP3fBFf5ASPHHKN3WVb7b7WWqvxL7sBoTphfklzUn14iAAZ
+	 zAiJvPKUhFovORG+yxNLVTEXRrXzj7YgCXH3cpsRHxjKdLxCocbNB0nvM6zfS7uAE9yQl
+	 ESK/s9Am7mMUQKdwXA2IUrgqJKgeh9vmlHdxLGSqpomeSV8br307YJski4BZSE62JBlZm
+	 UtaN8EhjkS4NrNSnK5yI9S6UDGKb5qdy/GJbjckEtnZKNaYqNrZAy1l9hJezPMqUzp6g3
+	 ZCg4Sv9htjkZjIdFe4U1xc3SoojDFZY0WZeU5CMpEITUekyOyiTc7eCdQ1gOzfkbomA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=D58vBt86uqdOl/KVqMNOg9YsmBB/fut7uI5vCN2xlnY=;
-	b=PmVt61lUBg5djv/MDR6t9RFHdw6yvuZkYYiGGrqVbTbLVuPAisvm4dUb1f10XnBAKRrC
-	 t32MshQrL9tAMkPaaR4qav1S48UfBFcg0ND15N2WNERIqheFzEraNobJQDHaulzxXmlv2
-	 jY7G8KXsvibPedpJ4p9WK3N33hGydK+1Pxi6mTlpUFydz6/Emo2YQ4iN45EtRzbptsYpl
-	 QenYNwEiUhZg+HP4UITTjOIRRR/hd9YPYMBl/MSX6ltv1AYubFu13DW0K1NzxWfZHXHq5
-	 iJAKa0qbv2FMGExx7o2H11h5BmsKCOnxYYmJdZZqetd+kPhYwsZbPMfmrzVB+YfBWzA==
+	bh=Ovlps066koH1FxtufgQHQjKNTD+G6hBQp6PSO7WAyr4=;
+	b=KVnHKkLqUMC3n4U9CZLeoZkebQ9hKuVe5iunVN9NtbaY7F/hOvCeykw+aOj/IE359uqu
+	 dt7v2EsFToThQhQnW6xHmAD53LzfCxdFwgFJRbAqyU+T9M58IPSuaPLjINOSHU6OtsoIn
+	 SLxqX0smBrcqJ++9+gas7rtAULQtSR2CKohyQ0Z8EFI9SdFj0boorr/39JWPP6r/H0Dvm
+	 725mmigcPQI32pQVAlnMO3f12gLmUZJadg24l341vnFOrf3PkIHVOzi2gQ0vMj9kLKe3T
+	 +NhJrmIFKD8GnkgRFF68wgJ4+f+dWuNxoxXUpXfN42/VQT125Q/KfKL4wibEWEkzgJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANh9rN5I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J4/dWRvf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DD95606A33B;
-	Wed,  9 Dec 2026 19:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95594606A31D;
+	Wed,  9 Dec 2026 19:13:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANh9rN5I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5491F00A11;
-	Wed,  9 Dec 2026 19:13:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4/dWRvf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C651F00A1A;
+	Wed,  9 Dec 2026 19:13:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843611;
-	bh=D58vBt86uqdOl/KVqMNOg9YsmBB/fut7uI5vCN2xlnY=;
+	s=k20260515; t=1796843614;
+	bh=Ovlps066koH1FxtufgQHQjKNTD+G6hBQp6PSO7WAyr4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ANh9rN5I15BlDe/Sj1cJKKtYoyjilURMKJvy9OlSnrIMyL4XyspHZFMnVQlEYpewJ
-	 qMNVcSZFxpztFex18fGTbp4ZvhyHHJdlpVCGBy578k+xbnKAkWyQ/LdgtrghEe2Nik
-	 TwgGuPRBxOXZczdGeVg6sdakwdeBNTvpI+2/5LB80Mbb3hrK621t/YE9N8a/YJ/Joi
-	 TqSiKFt9ogFqYdeDcWpxixH+DgBgaSvnsm8Fm43E2ZPkUYTIprvgnKILMYEDyIZMPo
-	 sH31p8tIMXhLosl8SLTV4bVCUluP4h0LpvvEVYAf6eDhe4/HRhFwkATe/wDb7IBgbP
-	 zFNM8Fq0gIiWA==
+	b=J4/dWRvfBu7iWlIkh0S779SXdK6tclRPirMbhxPyQvh59XF2PwWCqWCHUwxTLw7bP
+	 OUb0l7+CtjPG1Ahyx3Ht+wVeynL0fptoTpb0M3USPOSPOjK4UTGExLDG0n0zUjL6ug
+	 PyFqhvU/r3JbfcTPEncbmdJCUuzAJAf8gu5a5ql2JSXKGCpA7LTcpeRpQMRF35Baw0
+	 yxCImZprqsvRTrYo0xKEMwBF5WIchfdO9ccj3osrWTmk86KjvUtF70MrriQEU0PnKk
+	 GDKIM3IkhDDxPC7Frul/qb/ooYBlyNSLgUpHssGCbXTGJF736Ut1SGjFbmRtk4Ljsb
+	 AoKj79xfutHDw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Varadarajan Narayanan <quic_varada@quicinc.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Gokul Sriram Palanisamy <quic_gokulsri@quicinc.com>,
-	Sricharan Ramabadhran <quic_srichara@quicinc.com>,
-	Kathiravan T <quic_kathirav@quicinc.com>,
-	Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v2 0/2] Add a few minor enhancements to the Qualcomm IPQ GCC drivers.
-Date: Wed,  9 Dec 2026 13:13:16 -0600
-Message-ID: <179684360162.665079.8444773155813375094.b4-ty@b4>
+	Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
+Subject: Re: [PATCH] arm64: defconfig: Enable PCM1681 and ADAU1977-I2C drivers
+Date: Wed,  9 Dec 2026 13:13:20 -0600
+Message-ID: <179684360146.665079.14883526246221733744.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-ipq_clk_changes-v2-0-0af7caf96086@oss.qualcomm.com>
-References: <20261208-ipq_clk_changes-v2-0-0af7caf96086@oss.qualcomm.com>
+In-Reply-To: <20261209025642.233148-1-shengchao.guo@oss.qualcomm.com>
+References: <20261209025642.233148-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,29 +67,15 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 08 Dec 2026 10:18:41 +0530, Kathiravan Thirumoorthy wrote:
-> This series adds USB, NSS, and clock-related updates for several
-> Qualcomm IPQ SoCs, including:
-> 
->   - Configure the USB UTMI reference clock to 24 MHz on IPQ5018,
->     IPQ5210, and IPQ5332 to fix USB enumeration issues.
->   - Wire the USB3 PHY PIPE clocks to GCC on IPQ5424 and IPQ9574.
->   - Add NSS MEMNOC clocks and corresponding clock and ICC IDs for
->     IPQ5424.
->   - Connect the IPQ5424 PPE clock to GCC and document the required
->     clock input ordering.
->   - Add UNIPHY XPCS reset definitions required for NSS support on
->     IPQ5210.
->   - Fix IPA-related typos in the IPQ5424 APSS clock driver.
-> 
-> [...]
+On Wed, 09 Dec 2026 10:56:42 +0800, Shawn Guo wrote:
+> Qualcomm Nord RIDE and RRD boards use the PCM1681 audio codec for
+> playback and the ADAU1977 codec for Capture. Enable both drivers
+> as modules in arm64_defconfig.
 
 Applied, thanks!
 
-[1/2] clk: qcom: gcc-ipq5210: add UNIPHY XPCS reset entries
-      commit: 06bc56815770de285125beeb3dbb4c1ce1165882
-[2/2] clk: qcom: apss-ipq5424: fix 'ipa' typos
-      commit: 75fb3114613c6f05b3662deccd4b34746b958e67
+[1/1] arm64: defconfig: Enable PCM1681 and ADAU1977-I2C drivers
+      commit: 0b7588cf614726a2e1ec445975d63813e34daab7
 
 Best regards,
 -- 
