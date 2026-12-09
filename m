@@ -1,45 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812138;
-	b=M0NCgid6WibqsEa2R/XdJ/FzfHEKEyksGBZvYQrSuTZ77VW/Hy/4vVm3otQsDYkNh+bW
-	 n01WJwRXRpM54Nw92SwwPfALcj7WMoQT9/sBOilrRoerifhOHeW2+TsguE5nHmhPNAsKc
-	 rFWY3yl6kgiNTgK0MCRadj8OAp4Z6WQBAR2Ufi7mzaehqrc2LG33TlxUuJb/cZTsjV8Ji
-	 fKRoMZuNzRjjqqqg40Q9LoHPTMOxTnNhYRPP4jRrI9uwSHFLt0an0cxQeFeWiM4CDRPF1
-	 HLFqLPEs3gPyGVxIk39x19BSJipHJnLHzvL9tEmAxjxRQ65vV48NFTPXg1DsjAqUJLg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812138;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
-	b=k1EbxmvagrzUJ03IcUCos9eIlVBN5UzjndE4WmpYsOvw/s6Xmct5AIO6TLl/VgW5bL2k
-	 fFKCiViHKFdYvr58dT2qWgmWHpNm6tQMl9a7VcF5xGIRQHwmGAVQr8Eajl19eGnebdMia
-	 vNNchAZJBansSPHDRvapFdokOncknl0vLMITKjBXIreThXMPgpXlm1IzRgZLXV+6yXy7H
-	 A2czSq7h8keaTHVNowzdXeYO9IJ14nKapUfi4WWA47wKTvcOC5KXGcoEOzcXRgwTlR3xC
-	 aGRiaYy8Ac+039wH5qF1D1bkG+LEh0dUe2Vx8P4kGAj32e9B6ZxYqEJOi2Lpu9/FQtw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.38
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796812158;
+	b=jaaf7nH01Y4KNxD12PUnnqZS2gu7XuOaFrbPhGcH9mwNXSloH5PRYNyDiWTF5EtC8Zfk
+	 BhvShxZmnwoKvneimn6FBzGmZbvK9O++cCfpuCMu7jEFtSRZI9cJCNoiwYWKcF6m+6YVF
+	 WfB6yyplpCh0FhMAk0wN0KTy4RF0Ac0nHfXhs7wMSWdgXa0jBTVHfZdCkdZ39tkCV9Z/5
+	 tpupuYZlsxSd9XDEqeUpxpe/IVq9UxlZRTgVXR12eipVtka7dunyluxvRlqUPUEqa49jb
+	 NTvaWA+svgEVEfO86LPeDEa5D2DlVIGxTRN0VUgVNpYbZ2Eh5WpRsyFk8rr2Oj8psXg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812158;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=d9XjAtzA+xHaIgq0sCainGC2Q0CiMeftKUjGfiSzwk4=;
+	b=B27sEK96OIfrecRNGyXFYczy1OBiLIBnU7bcEHJSzumWdBFo8miCJb6wu/IaT0w6HAGa
+	 N300O/sqLpfHZpwMOb3RQ16IDP9LWzOxolshFsn+QtNJnvaGveVKyuf56Ex2lbjmXg5nF
+	 Gz5JSmuR4giCuDAAYfuzJLVWHLzVNv6jAwZv3d6OFdLbQxnkX24xDHm98ampUygJ+WZTx
+	 Dt9WzVm1ccXxmVE4K6VmNUI+CXwRLsJhJvPwemJm45bLVk0/6zo3hnUbnn4vsrJyGdiqo
+	 NruZm6t9q2mshpu7v9hh9XlIyoy8jHhRlAM2QWiPFffY8XU54LAu5CXsrMz1pPuYGoA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bp.renesas.com;
+	spf=pass smtp.mailfrom=bp.renesas.com;
+	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=JKBRdcuL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.38
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010038.outbound.protection.outlook.com [52.101.228.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451C8606A31D;
-	Wed,  9 Dec 2026 10:28:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC88606A336;
+	Wed,  9 Dec 2026 10:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC88606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=em7E7Lii
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887061F0092B;
-	Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796812138;
-	bh=JRBkQmWBn60cJOZrEdVwMv2LreU1VemoC1xCSM+hUs8=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=em7E7LiiI1COYb2ZcD1e1qXZ3Hp+cHAt5q6Gwt9YnQNMLXU95BEJVPu441JA/DE8h
-	 a8GHQEv25g15P/EyGXThNbAF/uTJPWw19b37uiDhtCgjdvxbIQDzDBXLb2RoLiC3+S
-	 7hZgbBpmMEUhyK6hR3OQU6YTx/MhZsi6KLa0Hx97ZfxvUt3t/BA4N31p65ZX+Dg1OS
-	 rSpiSLExH0hPIPUPfWvu+SlhCZcqE0Q5yzpd6JcSSRXbHfVlfUw1Z2FitxsLlCcQ4A
-	 bZgwwqrhIFNnV8UWlrXfZ2aMyPsMn6q5YmLw1x0RsYcjTPgu64BIPPOzKgAZxv23aQ
-	 zutMerdrbtSDg==
-Content-Type: multipart/mixed; boundary="===============2406233966518071368=="
+	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=JKBRdcuL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PTZW43g5ZpI45RLhoYuxl6/sOgF6/64Aw6Pdvg8+YIHAF44Q9b9zCWn0zjzA3rlaBMEiwuHwOtfpPPh3wzhwlw4/oFTzDtTjhdapI/SABx+mSwOvWdXLZaO4MwsQKBJQS37isZONZqGpjmTC6IFXr+aAGmZurycDkIBnxNtHF6BYYj/3T51yBHFRmDxMKrUQfounIl5lTgRpRCYiVI3aignv1NFATDbjU1OZO2byyXGh2O+U3GW8bnwKeZ6kIW/B8GI9g3jb0PcGCf7AHV05MNkA+w1Fux2r3unG0hCBIUzK4cc8g8FD+OEJzH0Uei0fi3ZOBjjYE2lmImU3UnLv3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=d9XjAtzA+xHaIgq0sCainGC2Q0CiMeftKUjGfiSzwk4=;
+ b=s9F3u8KBFMB+GZC2+B/wT/34VKfIJ5BmL+j1sVrQ0KMpX2eimaDPN5OJsgXP87BxLVlSRZk6twa9nK11YLewPQwotYF6g3w/4n2mJ4LCXhbETK5BSizJn8yOP4yImZcmEsHSTZed1HdGcorb40yD9xyw296RKVPP8uXwfN2ofg77LW7TKmWwJD8NMHaj7ETzcrRAk0Efr10cPD7PGmv2+F73ovTi0hTVpogQ31Z8L1XBJWam6DcmlyPwDU9ePujpFo0wpbsat4PniZganplAlrt7hFyAYNMnWet/3F0rAGoESqQ16U6/QOUygUMHlAb4flCoI9kK8iV07dofaevzCA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
+ header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=d9XjAtzA+xHaIgq0sCainGC2Q0CiMeftKUjGfiSzwk4=;
+ b=JKBRdcuLo//5UO23Si7Q5rLQut8x0DIisQWG/9c0MvHcHcRgY9fC9sSDWMPsWiJkyML0Ky1Hiy7onFVNBo8pYmKA7b2VueoMCq8Df9RK43kZ6+R6AUdTFppdicoMnt/m5Eq3IaracVqUBgvF4uQVsfZu8SOFYSzb6QcAImJq7r8=
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
+ by OSOPR01MB17992.jpnprd01.prod.outlook.com (2603:1096:604:478::23) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
+ 2026 10:29:13 +0000
+Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
+ ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 10:29:13 +0000
+From: Biju Das <biju.das.jz@bp.renesas.com>
+To: wsa+renesas <wsa+renesas@sang-engineering.com>, "biju.das.au"
+	<biju.das.au@gmail.com>
+CC: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
+	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v4 0/3] Add RZ/G3L HS400 support
+Thread-Topic: [PATCH v4 0/3] Add RZ/G3L HS400 support
+Thread-Index: AQHdfDFBb60r7MNG4UGxZOdoVlLGv7dUjLEAgAAKqWA=
+Date: Wed, 9 Dec 2026 10:29:13 +0000
+Message-ID:
+ <TYYPR01MB66035F07F62CBECD73EB6A2086552@TYYPR01MB6603.jpnprd01.prod.outlook.com>
+References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
+ <axkkEiat29MCW4up@shikoro>
+In-Reply-To: <axkkEiat29MCW4up@shikoro>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=bp.renesas.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OSOPR01MB17992:EE_
+x-ms-office365-filtering-correlation-id: 3577bb72-501a-49b3-f2fa-08df55df44df
+x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|56012099006|4143699003|18002099003|22082099003|261028144727099003|261022105027099003|261026140227099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ x91I9pg9+nfWETwXE1CgE4Zi4qMtUCpjBfx2wun/bgWwJsxNYVN/18ztJhB92T1nmKYtyrLv/MjK+R4dJWcHEwNqu3dSfWRWCPL8z1kNv4PVOHUxY2Whv8IOwnVgSp9DFGHWA9/yt2D6hebcNZDZf7qGYkCvL5zO69IGYLiwBqqDLf8xOJqdObbxg5fZHm7Fqrk70JeV2c7Rt6xDgQ6A0IoNoSbV2InJyhTk3OGxBfyxy9wmCulxNA2xJ+fZ55XGRA+eEFz58iN/osHDU9iu92D2BitQY4bDU0f6/i+qPA+PQxL9CrGKnHCt7lyqZYIGdGj29dS4dOm4cbG0z0mAnPE3RfSzjv/50nB/8bAJH2SOS58LTFX8tts6xu8c8/0/O5zFMkDPTaMMmngZZ71Bwk9B/a4mH4v3xbvUZLXeAMdRFRYIH1TDyIW6gWwqu7WQcAYuhk34TVOOywgxFz9BYIboNbxdCth0st9VMJjf143Kj2QCTrjkQvLvfbT+pJvJVk214XLm4dTIY8bVm/LwHIK6Yl0wRr+JDlWV99Itw5tbSCGIRUgoKZEKXjWLNeJnvzv5lTHWgpoyI7RPvBwxg6Nqi7PF6gP/fryHXrKkR52a/rZEcEZZaV3wGEAz2NXUF16wyeSk9GG8VL5+uTCAnQxcDmpHMRluLzNN88pD32sAVRgfvpxyHsRVDvjD4n1w89X86aVDUI6k/k+H1Uhfx50TTVe0sNnSl8q8jmv/4L4=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261026140227099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?ukoSIMuanfgpHl8ZIAV/emkbbPqUAnUpIDP2RR/i4FpnJuI591QrOPlxjOW9?=
+ =?us-ascii?Q?g6mab6lIIaQk1Zuu1QVeaineFuU39XiOO4sj9wmNrI2QU3bZtXBN/3M7K9MQ?=
+ =?us-ascii?Q?MoMIsCwy/iIMqfLFxBxOJV0aHf2VRyHgQSXeOsqslJmIVmfpOjp0f6W9uxzr?=
+ =?us-ascii?Q?38tkT/4Q5YJzhhxfUmsr972DQj6eC3/pCgFqmFeAi5QPVx5PK5TvfXM3A37m?=
+ =?us-ascii?Q?NKSHwI7SfwsLwa2JEuWXjNw5peKos7gbm8YW+pfYNjnGIwr/DgjG7JtkWtSw?=
+ =?us-ascii?Q?d32nmn6qXk1TV1OwBAItCMEF9l1stkxlrAzPZJCcA5XxbBym/y4WI1dtIz09?=
+ =?us-ascii?Q?DjIbuIcVerQl4fQTQtoFTkHUyAP20D7kYgCahgswjnFNB/0qedrjYM/HO88h?=
+ =?us-ascii?Q?bSmcbpR+2qMdr8p8x5+UrMQut4YLGdF2s7voPJ0nLqKKGXXbAwcJ1rABw4E4?=
+ =?us-ascii?Q?oZOLRLlel9tTVAkB65vinfay+5zZ+W1jLjjyO0JUToWzPhcPruWIQU/PqC8X?=
+ =?us-ascii?Q?Te7M6KfcHwiySWm8R7CwvgZtwLw5MeOBzFuoWhTJh/4ng3x/GuXjWtnlbBJo?=
+ =?us-ascii?Q?nh4C2ByMAahCxWvu00OYChk5OIdjv5iD2qElUu5HcFvA/GluMGT03MWE3ksO?=
+ =?us-ascii?Q?v4NnDdghtbCdRu8vPdK+MzrSAVsxUqLv4pwXb7E7deEajJSH6E9RrIQYPtkF?=
+ =?us-ascii?Q?fSTN8m7HtKt5M9eR0e9ZX+uppa7zw74eEDqJNVV5dZryUmRriPpN/aSmbQHJ?=
+ =?us-ascii?Q?8/a9g07xJ436slzWL4bIX+6PIKzYp7XnWU09FsqOSn/zr4LyZSvryXU4aOQX?=
+ =?us-ascii?Q?3TvJqG+sZQx1RshaBPn9AfmZQqTGe4OKFj+tfBVBJuHa40YKcOcUuzA6P3fv?=
+ =?us-ascii?Q?Zsd2O2cQxCVZ9z86xLehBcwWMEwwWf74AEw/wMoRLRNFGOfzD2MDDTik249W?=
+ =?us-ascii?Q?+v1pspd/umZ1FBiQITKWtrgPt+7KKS/myCTGNShwFo8FGfeMI6XJd/rcdAFA?=
+ =?us-ascii?Q?Pj11W8SXXSMS7xdiqTAQN7/7hPo/gU0NU8dwt/8YsiVqcUQnte08yxTP5Gsc?=
+ =?us-ascii?Q?6trKDMbckCP6Voo5Y58JeEZPUPiT6C1YIsOn9ZSec4bpOEcZxOg2u2lscU4i?=
+ =?us-ascii?Q?mk+lVB15oqvbygrVe/ZlNDOWiZrwRcMqmcORycLjahnNObrNM04zA3W2aIUf?=
+ =?us-ascii?Q?QY47nipwEWMwl1qxwD4HrtiUw44QjdxmP5OZEFOI6z8WeIbZJTR+bFZHvCAe?=
+ =?us-ascii?Q?SDYB3m8RFwcWdyo+eCdwzoDK+A2Gu7Fu3LD0Q9PKv3stEmEckzAgVGIWAaqc?=
+ =?us-ascii?Q?p1QKczHJuSJ5JmZROvGvfFSUjLypGGrAWLsmfrbv7w2lrlMtc6dfFrA5iDly?=
+ =?us-ascii?Q?Egy5hGaBd9WsC7Dykmg0aryqJ2sL8u/beic5hVOhajsa8YPiKWNh7B+aolYS?=
+ =?us-ascii?Q?P5/LzCuheLMe7WtU01sUVd/Y+YkB2HxxMaeJkO4d+kP+//hNzxALtKuoT8uM?=
+ =?us-ascii?Q?4OqHxbNwHSZvPylpmxOQ2T/mCAPtIqH8u2B6+JuARlvwUGrOl4VjiQpPtFej?=
+ =?us-ascii?Q?8BgnMl9e8mpaL5sIIRS2MPrObFKZWPLVxKjb3PRsNtYkcWWH2eyKiF0Ck3+t?=
+ =?us-ascii?Q?tce9ycsd1r82eF+CJa+YIpqzMG6PNPHoMHDo1Lqjxvvc8tAPsTsVwCscNFAd?=
+ =?us-ascii?Q?V13YdGuQjr6rajJOsMsGFoz75VFQ0YiIw0VAPnhV6TTrB/SzPUZYWkIf1IAd?=
+ =?us-ascii?Q?4cgRNXOVaw=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,107 +149,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <ca1add41a24cfc38e56d466c9cc31887a306727bfe80607325976ca07eb56a89@mail.kernel.org>
-In-Reply-To: <20261209094532.72177-1-jiayuan.chen@linux.dev>
-References: <20261209094532.72177-1-jiayuan.chen@linux.dev>
-Subject: Re: [PATCH bpf v2] bpf, sockmap: Disable the stream parser
-From: bot+bpf-ci@kernel.org
-To: jiayuan.chen@linux.dev,bpf@vger.kernel.org
-Cc: jiayuan.chen@linux.dev,davem@davemloft.net,edumazet@kernel.org,kuba@kernel.org,pabeni@redhat.com,willemb@google.com,horms@kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org,jakub@cloudflare.com,rhkrqnwk98@gmail.com,mhal@rbox.co,mattia.meleleo@coralogix.com,kuniyu@google.com,linux-kernel@vger.kernel.org,netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  9 Dec 2026 10:28:57 +0000 (UTC)
+X-OriginatorOrg: bp.renesas.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3577bb72-501a-49b3-f2fa-08df55df44df
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 10:29:13.1176
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: v4rIO9lsYzyV9BJ79TximG2L1fCjA8IJNXDnUJlxwPE1p7usrDdJ8CfJF2n/yaiAZmYdQXNkCedC3gu9jKet4fV3eKJhNOW7dsD+7LdwOWU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB17992
 
---===============2406233966518071368==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Hi Wolfram,
 
-> bpf, sockmap: Disable the stream parser
+> -----Original Message-----
+> From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+> Sent: 09 December 2026 09:49
+> To: biju.das.au <biju.das.au@gmail.com>
+> Subject: Re: [PATCH v4 0/3] Add RZ/G3L HS400 support
+>=20
+> On Tue, Nov 24, 2026 at 04:31:18PM +0000, Biju Das wrote:
+> > RZ/G3L SDHI IP support HS400 and HS400 ES mode. This patch series aims
+> > to add support for HS400 mode. HS400 ES mode support will be added
+> > later.
+> >
+> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+>=20
+> Just to make sure: did you test these changes on the non-G3L platforms li=
+ke the other G3L-SDHI patches
+> so far?
 
-TL;DR: Nits only: after removing the stream parser tests, leftover dead
-selftest code remains (strp parameter, prog_stream_parser/parser_map,
-skb_use_parser, txmsg_omit_skb_parser). Could it be dropped too?
+Yes, RZ/G2{H,M,N,E} the R-Car Gen3{H2N,M3-W,M3-N,E3} equivalent.
+I just tested mmc_read/mmc_write test from mmc_test.
 
-> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_basic.c
+Cheers,
+Biju
 
-[ ... ]
-
-> @@ -1432,8 +1430,6 @@ void test_sockmap_basic(void)
->  		test_sockmap_zc();
->  	if (test__start_subtest("sockmap recover"))
->  		test_sockmap_copied_seq(false);
-> -	if (test__start_subtest("sockmap recover with strp"))
-> -		test_sockmap_copied_seq(true);
-
-This isn't a bug, but now that the "sockmap recover with strp" subtest is
-gone, test_sockmap_copied_seq() is only called with strp set to false.
-
-Could the strp parameter and the 'if (strp)' block that attaches
-prog_skb_verdict_ingress_strp as BPF_SK_SKB_STREAM_PARSER be dropped as
-well, or are they meant to stay until the bpf-next removal?
-
->  	if (test__start_subtest("sockmap tcp multi channels"))
->  		test_sockmap_multi_channels(SOCK_STREAM);
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-> --- a/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/sockmap_listen.c
-
-[ ... ]
-
-> @@ -727,24 +727,18 @@ static void test_skb_redir_to_connected(struct test_sockmap_listen *skel,
->  					int sotype)
->  {
->  	int verdict = bpf_program__fd(skel->progs.prog_stream_verdict);
-> -	int parser = bpf_program__fd(skel->progs.prog_stream_parser);
->  	int verdict_map = bpf_map__fd(skel->maps.verdict_map);
-
-This isn't a bug, but this removes the last users of
-skel->progs.prog_stream_parser and skel->maps.parser_map in
-prog_tests/sockmap_listen.c.
-
-Are prog_stream_parser and parser_map in progs/test_sockmap_listen.c still
-needed, or could they be removed along with their last users?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/bpf/test_sockmap.c b/tools/testing/selftests/bpf/test_sockmap.c
-> --- a/tools/testing/selftests/bpf/test_sockmap.c
-> +++ b/tools/testing/selftests/bpf/test_sockmap.c
-> @@ -950,16 +950,6 @@ static int run_options(struct sockmap_options *options, int cg_fd,  int test)
->  		goto run;
->  
->  	/* Attach programs to sockmap */
-> -	if (!txmsg_omit_skb_parser) {
-> -		links[0] = bpf_program__attach_sockmap(progs[0], map_fd[0]);
-> -		if (!links[0]) {
-> -			fprintf(stderr,
-> -				"ERROR: bpf_program__attach_sockmap (sockmap %i->%i): (%s)\n",
-> -				bpf_program__fd(progs[0]), map_fd[0], strerror(errno));
-> -			return -1;
-> -		}
-> -	}
-> -
-
-This isn't a bug, but txmsg_omit_skb_parser is now never read, and its
---txmsg_omit_skb_parser option is still accepted and does nothing.
-
-Similarly, test_txmsg_ingress_parser() and test_txmsg_ingress_parser2() were
-the only writers of skb_use_parser and opt->check_recved_len, so the
-'if (skb_use_parser)' block in run_options() and the check_recved_len
-branches in msg_loop() can no longer execute.
-
-Could skb_use_parser, txmsg_omit_skb_parser (and its option),
-check_recved_len and those blocks be dropped along with the parser cases,
-or are they intentionally kept until the bpf-next removal?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/48277357836
---===============2406233966518071368==--
