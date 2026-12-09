@@ -1,145 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796812158;
-	b=jaaf7nH01Y4KNxD12PUnnqZS2gu7XuOaFrbPhGcH9mwNXSloH5PRYNyDiWTF5EtC8Zfk
-	 BhvShxZmnwoKvneimn6FBzGmZbvK9O++cCfpuCMu7jEFtSRZI9cJCNoiwYWKcF6m+6YVF
-	 WfB6yyplpCh0FhMAk0wN0KTy4RF0Ac0nHfXhs7wMSWdgXa0jBTVHfZdCkdZ39tkCV9Z/5
-	 tpupuYZlsxSd9XDEqeUpxpe/IVq9UxlZRTgVXR12eipVtka7dunyluxvRlqUPUEqa49jb
-	 NTvaWA+svgEVEfO86LPeDEa5D2DlVIGxTRN0VUgVNpYbZ2Eh5WpRsyFk8rr2Oj8psXg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812158;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=d9XjAtzA+xHaIgq0sCainGC2Q0CiMeftKUjGfiSzwk4=;
-	b=B27sEK96OIfrecRNGyXFYczy1OBiLIBnU7bcEHJSzumWdBFo8miCJb6wu/IaT0w6HAGa
-	 N300O/sqLpfHZpwMOb3RQ16IDP9LWzOxolshFsn+QtNJnvaGveVKyuf56Ex2lbjmXg5nF
-	 Gz5JSmuR4giCuDAAYfuzJLVWHLzVNv6jAwZv3d6OFdLbQxnkX24xDHm98ampUygJ+WZTx
-	 Dt9WzVm1ccXxmVE4K6VmNUI+CXwRLsJhJvPwemJm45bLVk0/6zo3hnUbnn4vsrJyGdiqo
-	 NruZm6t9q2mshpu7v9hh9XlIyoy8jHhRlAM2QWiPFffY8XU54LAu5CXsrMz1pPuYGoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=JKBRdcuL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.38
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010038.outbound.protection.outlook.com [52.101.228.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796812177;
+	b=XQ9cOBZCa1CBa3HZNNGn+0ZKezNYEQqcNU2c0//jS9T2nawaFpqIgC+NaRhGjqJcAcby
+	 CncR/Iccbh9/6vBun9pGw4uZD+xoigcJhJhymH3Vz8DqWNSxuFGSxLzyQpdyFx7sRqRJt
+	 ZaSp/tzyFIlMqgG26H39xenwKa324i0X3utok2M1yGCYPjXi6jDEsXuQngcV52XiUM9dd
+	 Jl6Yh1rwm3JHY69m1fE929NhS8g69+3g6jjaGk1QX1eHHlLcscZCLiufUZLqpui/mTo2r
+	 wdifZlJZWQgkExitYeEvtc6iOiS1HI+MZDiPWXpKGoWCCkFIOPXoLbYpx2WEQ4UH+Ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812177;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=aIUizm6ad3fvTxl1g3kFREjnfkHjyOHFZnTZ2oy8CgI=;
+	b=0UB1VKidq5W4CeZXQ3Gjck3/lKsqJZ7+D9qDKSNE4kmTpdtjCEvWCFBYEq7Kob315Bln
+	 pAh/1oi99YoN15YX1fzVmX2ubMCa6cGtIjRhctqr1lcCYOrdoXo5BBQ1V60Hv+0ZqKkhR
+	 dQv7N9rCb4AGYfQejMWElczzxX30PMKQsO436yCtfmJeAKbX+LFHIO2UfBp6on+EFygWO
+	 XOcODSNjGUs7Opt3Pb60PkQARzsSZVY8kAcfM98cLPALC3uzHfkXGuwfURgVWfdSyoDHa
+	 B7tl1bEXnXyBEOAikOIFtA0CJCr0S94Ik8npL///0qW9s98LMZ8/V+Sfm2+vXoq0xmw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hl0jU4uR;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC88606A336;
-	Wed,  9 Dec 2026 10:29:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC88606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC8F606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC8F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=JKBRdcuL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PTZW43g5ZpI45RLhoYuxl6/sOgF6/64Aw6Pdvg8+YIHAF44Q9b9zCWn0zjzA3rlaBMEiwuHwOtfpPPh3wzhwlw4/oFTzDtTjhdapI/SABx+mSwOvWdXLZaO4MwsQKBJQS37isZONZqGpjmTC6IFXr+aAGmZurycDkIBnxNtHF6BYYj/3T51yBHFRmDxMKrUQfounIl5lTgRpRCYiVI3aignv1NFATDbjU1OZO2byyXGh2O+U3GW8bnwKeZ6kIW/B8GI9g3jb0PcGCf7AHV05MNkA+w1Fux2r3unG0hCBIUzK4cc8g8FD+OEJzH0Uei0fi3ZOBjjYE2lmImU3UnLv3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=d9XjAtzA+xHaIgq0sCainGC2Q0CiMeftKUjGfiSzwk4=;
- b=s9F3u8KBFMB+GZC2+B/wT/34VKfIJ5BmL+j1sVrQ0KMpX2eimaDPN5OJsgXP87BxLVlSRZk6twa9nK11YLewPQwotYF6g3w/4n2mJ4LCXhbETK5BSizJn8yOP4yImZcmEsHSTZed1HdGcorb40yD9xyw296RKVPP8uXwfN2ofg77LW7TKmWwJD8NMHaj7ETzcrRAk0Efr10cPD7PGmv2+F73ovTi0hTVpogQ31Z8L1XBJWam6DcmlyPwDU9ePujpFo0wpbsat4PniZganplAlrt7hFyAYNMnWet/3F0rAGoESqQ16U6/QOUygUMHlAb4flCoI9kK8iV07dofaevzCA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=d9XjAtzA+xHaIgq0sCainGC2Q0CiMeftKUjGfiSzwk4=;
- b=JKBRdcuLo//5UO23Si7Q5rLQut8x0DIisQWG/9c0MvHcHcRgY9fC9sSDWMPsWiJkyML0Ky1Hiy7onFVNBo8pYmKA7b2VueoMCq8Df9RK43kZ6+R6AUdTFppdicoMnt/m5Eq3IaracVqUBgvF4uQVsfZu8SOFYSzb6QcAImJq7r8=
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com (2603:1096:400:e0::9)
- by OSOPR01MB17992.jpnprd01.prod.outlook.com (2603:1096:604:478::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Wed, 9 Dec
- 2026 10:29:13 +0000
-Received: from TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f]) by TYYPR01MB6603.jpnprd01.prod.outlook.com
- ([fe80::145b:b854:162:2e7f%5]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
- 10:29:13 +0000
-From: Biju Das <biju.das.jz@bp.renesas.com>
-To: wsa+renesas <wsa+renesas@sang-engineering.com>, "biju.das.au"
-	<biju.das.au@gmail.com>
-CC: Ulf Hansson <ulfh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v4 0/3] Add RZ/G3L HS400 support
-Thread-Topic: [PATCH v4 0/3] Add RZ/G3L HS400 support
-Thread-Index: AQHdfDFBb60r7MNG4UGxZOdoVlLGv7dUjLEAgAAKqWA=
-Date: Wed, 9 Dec 2026 10:29:13 +0000
-Message-ID:
- <TYYPR01MB66035F07F62CBECD73EB6A2086552@TYYPR01MB6603.jpnprd01.prod.outlook.com>
-References: <20261124-sdhi_hs400-v4-0-df452ccd9bca@bp.renesas.com>
- <axkkEiat29MCW4up@shikoro>
-In-Reply-To: <axkkEiat29MCW4up@shikoro>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TYYPR01MB6603:EE_|OSOPR01MB17992:EE_
-x-ms-office365-filtering-correlation-id: 3577bb72-501a-49b3-f2fa-08df55df44df
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|11063799006|56012099006|4143699003|18002099003|22082099003|261028144727099003|261022105027099003|261026140227099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- x91I9pg9+nfWETwXE1CgE4Zi4qMtUCpjBfx2wun/bgWwJsxNYVN/18ztJhB92T1nmKYtyrLv/MjK+R4dJWcHEwNqu3dSfWRWCPL8z1kNv4PVOHUxY2Whv8IOwnVgSp9DFGHWA9/yt2D6hebcNZDZf7qGYkCvL5zO69IGYLiwBqqDLf8xOJqdObbxg5fZHm7Fqrk70JeV2c7Rt6xDgQ6A0IoNoSbV2InJyhTk3OGxBfyxy9wmCulxNA2xJ+fZ55XGRA+eEFz58iN/osHDU9iu92D2BitQY4bDU0f6/i+qPA+PQxL9CrGKnHCt7lyqZYIGdGj29dS4dOm4cbG0z0mAnPE3RfSzjv/50nB/8bAJH2SOS58LTFX8tts6xu8c8/0/O5zFMkDPTaMMmngZZ71Bwk9B/a4mH4v3xbvUZLXeAMdRFRYIH1TDyIW6gWwqu7WQcAYuhk34TVOOywgxFz9BYIboNbxdCth0st9VMJjf143Kj2QCTrjkQvLvfbT+pJvJVk214XLm4dTIY8bVm/LwHIK6Yl0wRr+JDlWV99Itw5tbSCGIRUgoKZEKXjWLNeJnvzv5lTHWgpoyI7RPvBwxg6Nqi7PF6gP/fryHXrKkR52a/rZEcEZZaV3wGEAz2NXUF16wyeSk9GG8VL5+uTCAnQxcDmpHMRluLzNN88pD32sAVRgfvpxyHsRVDvjD4n1w89X86aVDUI6k/k+H1Uhfx50TTVe0sNnSl8q8jmv/4L4=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TYYPR01MB6603.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(261026140227099003)(10067099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?ukoSIMuanfgpHl8ZIAV/emkbbPqUAnUpIDP2RR/i4FpnJuI591QrOPlxjOW9?=
- =?us-ascii?Q?g6mab6lIIaQk1Zuu1QVeaineFuU39XiOO4sj9wmNrI2QU3bZtXBN/3M7K9MQ?=
- =?us-ascii?Q?MoMIsCwy/iIMqfLFxBxOJV0aHf2VRyHgQSXeOsqslJmIVmfpOjp0f6W9uxzr?=
- =?us-ascii?Q?38tkT/4Q5YJzhhxfUmsr972DQj6eC3/pCgFqmFeAi5QPVx5PK5TvfXM3A37m?=
- =?us-ascii?Q?NKSHwI7SfwsLwa2JEuWXjNw5peKos7gbm8YW+pfYNjnGIwr/DgjG7JtkWtSw?=
- =?us-ascii?Q?d32nmn6qXk1TV1OwBAItCMEF9l1stkxlrAzPZJCcA5XxbBym/y4WI1dtIz09?=
- =?us-ascii?Q?DjIbuIcVerQl4fQTQtoFTkHUyAP20D7kYgCahgswjnFNB/0qedrjYM/HO88h?=
- =?us-ascii?Q?bSmcbpR+2qMdr8p8x5+UrMQut4YLGdF2s7voPJ0nLqKKGXXbAwcJ1rABw4E4?=
- =?us-ascii?Q?oZOLRLlel9tTVAkB65vinfay+5zZ+W1jLjjyO0JUToWzPhcPruWIQU/PqC8X?=
- =?us-ascii?Q?Te7M6KfcHwiySWm8R7CwvgZtwLw5MeOBzFuoWhTJh/4ng3x/GuXjWtnlbBJo?=
- =?us-ascii?Q?nh4C2ByMAahCxWvu00OYChk5OIdjv5iD2qElUu5HcFvA/GluMGT03MWE3ksO?=
- =?us-ascii?Q?v4NnDdghtbCdRu8vPdK+MzrSAVsxUqLv4pwXb7E7deEajJSH6E9RrIQYPtkF?=
- =?us-ascii?Q?fSTN8m7HtKt5M9eR0e9ZX+uppa7zw74eEDqJNVV5dZryUmRriPpN/aSmbQHJ?=
- =?us-ascii?Q?8/a9g07xJ436slzWL4bIX+6PIKzYp7XnWU09FsqOSn/zr4LyZSvryXU4aOQX?=
- =?us-ascii?Q?3TvJqG+sZQx1RshaBPn9AfmZQqTGe4OKFj+tfBVBJuHa40YKcOcUuzA6P3fv?=
- =?us-ascii?Q?Zsd2O2cQxCVZ9z86xLehBcwWMEwwWf74AEw/wMoRLRNFGOfzD2MDDTik249W?=
- =?us-ascii?Q?+v1pspd/umZ1FBiQITKWtrgPt+7KKS/myCTGNShwFo8FGfeMI6XJd/rcdAFA?=
- =?us-ascii?Q?Pj11W8SXXSMS7xdiqTAQN7/7hPo/gU0NU8dwt/8YsiVqcUQnte08yxTP5Gsc?=
- =?us-ascii?Q?6trKDMbckCP6Voo5Y58JeEZPUPiT6C1YIsOn9ZSec4bpOEcZxOg2u2lscU4i?=
- =?us-ascii?Q?mk+lVB15oqvbygrVe/ZlNDOWiZrwRcMqmcORycLjahnNObrNM04zA3W2aIUf?=
- =?us-ascii?Q?QY47nipwEWMwl1qxwD4HrtiUw44QjdxmP5OZEFOI6z8WeIbZJTR+bFZHvCAe?=
- =?us-ascii?Q?SDYB3m8RFwcWdyo+eCdwzoDK+A2Gu7Fu3LD0Q9PKv3stEmEckzAgVGIWAaqc?=
- =?us-ascii?Q?p1QKczHJuSJ5JmZROvGvfFSUjLypGGrAWLsmfrbv7w2lrlMtc6dfFrA5iDly?=
- =?us-ascii?Q?Egy5hGaBd9WsC7Dykmg0aryqJ2sL8u/beic5hVOhajsa8YPiKWNh7B+aolYS?=
- =?us-ascii?Q?P5/LzCuheLMe7WtU01sUVd/Y+YkB2HxxMaeJkO4d+kP+//hNzxALtKuoT8uM?=
- =?us-ascii?Q?4OqHxbNwHSZvPylpmxOQ2T/mCAPtIqH8u2B6+JuARlvwUGrOl4VjiQpPtFej?=
- =?us-ascii?Q?8BgnMl9e8mpaL5sIIRS2MPrObFKZWPLVxKjb3PRsNtYkcWWH2eyKiF0Ck3+t?=
- =?us-ascii?Q?tce9ycsd1r82eF+CJa+YIpqzMG6PNPHoMHDo1Lqjxvvc8tAPsTsVwCscNFAd?=
- =?us-ascii?Q?V13YdGuQjr6rajJOsMsGFoz75VFQ0YiIw0VAPnhV6TTrB/SzPUZYWkIf1IAd?=
- =?us-ascii?Q?4cgRNXOVaw=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hl0jU4uR
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 1D1604E41925;
+	Wed,  9 Dec 2026 10:29:35 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DF578601DE;
+	Wed,  9 Dec 2026 10:29:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 609C711ED0617;
+	Wed, 09 Dec 2026 11:29:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796812172; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=aIUizm6ad3fvTxl1g3kFREjnfkHjyOHFZnTZ2oy8CgI=;
+	b=hl0jU4uROLzo8ndHnUqA4TmzNdO8wsLLzTgDQ0i1JAr74CC4HMN7jZ9JBhslSn5yIWAvYj
+	cB2V2Rn3z7Y2Acv4GcZXpL2sTLXGxaf9mb27WTx+3LaNj2mZsbVC5iS46T3LddZejeD63x
+	ZaexO9Og4zulPGDLCYvZ/0DelPqzFz1haO+o0uwc6xCmvELpxg7NcawnmyQ3Y1Vui0/BRh
+	uXfyLz2XyQn1MjaCpHB7KMksZvhGzpLGEx89HvGnGbNfwkNYX79Cdeiyx02I9qfP0JrPX/
+	Ip8JOE9RXbESLTLTFKgQMqh0fqH+Mxqa1Y6YB51LGJ+95pmGMaQnnwYkWesJfA==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
+ Tero Kristo <kristo@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Siddharth Vadapalli <s-vadapalli@ti.com>,
+ Andrew Davis <afd@ti.com>, Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, thomas.petazzoni@bootlin.com,
+ Chintan Vankar <c-vankar@ti.com>, Abhash Kumar Jha <a-kumar2@ti.com>,
+ Thomas Richard <thomas.richard@bootlin.com>,
+ Gregory CLEMENT <gregory.clement@bootlin.com>,
+ =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-phy@lists.infradead.org
+Subject:
+ Re: [PATCH v2 04/22] dt-bindings: phy: cadence-torrent: add phy-mode
+ constants
+Date: Wed, 09 Dec 2026 11:29:21 +0100
+Message-ID: <XY2ynMXDQVKJL5c-WDXU_Q@bootlin.com>
+In-Reply-To: <20261208185500.GA1019618-robh@kernel.org>
+References:
+ <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+ <20261202-phy-cadence-torrent-ng-v2-4-0b493387347b@bootlin.com>
+ <20261208185500.GA1019618-robh@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,40 +94,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYYPR01MB6603.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3577bb72-501a-49b3-f2fa-08df55df44df
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 10:29:13.1176
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: v4rIO9lsYzyV9BJ79TximG2L1fCjA8IJNXDnUJlxwPE1p7usrDdJ8CfJF2n/yaiAZmYdQXNkCedC3gu9jKet4fV3eKJhNOW7dsD+7LdwOWU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSOPR01MB17992
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Wolfram,
-
-> -----Original Message-----
-> From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> Sent: 09 December 2026 09:49
-> To: biju.das.au <biju.das.au@gmail.com>
-> Subject: Re: [PATCH v4 0/3] Add RZ/G3L HS400 support
+On Tuesday, December 8, 2026 at 7:55=E2=80=AFPM, Rob Herring wrote:
+> On Wed, Dec 02, 2026 at 04:08:49PM +0100, Benjamin Robin wrote:
+> > Add the CDNS_TORRENT_MODE_* constants to
+> > `include/dt-bindings/phy/phy-cadence.h`. They are used by the Cadence
+> > Torrent PHY driver and referenced by the "cdns,phy-mode" property to
+> > select an optional configuration for a given PHY standard.
+> >=20
+> > The Torrent PHY supports multiple standards (PCIe, USB, SATA, XAUI,
+> > SGMII, ...). Some of them expose additional configuration options,
+> > each encoded as a bit in "cdns,phy-mode":
+> >=20
+> > - USB:
+> >   CDNS_TORRENT_MODE_USB_IO_11V selects the 1.1 V I/O supply voltage
+> >   (instead of 1.2 V), which affects the TX full-swing magnitude
+> >   multiplier configuration for the USB TX/RX pad supply.
+> >=20
+> >   CDNS_TORRENT_MODE_USB_G1 limits the link to SuperSpeed Gen 1 (5 Gb/s)
+> >   instead of Gen 2 (10 Gb/s, SuperSpeed+) to reduce power.
+> >=20
+> > - SATA:
+> >   CDNS_TORRENT_MODE_SATA_LP limits the link to SATA Gen 2 (3 Gb/s)
+> >   instead of allowing Gen 3 (6 Gb/s), to reduce power.
+> >=20
+> > - XAUI:
+> >   CDNS_TORRENT_MODE_XAUI_LP restricts the link to 1X operation
+> >   (3.125 Gb/s lane rate), dropping the 2X rate (6.25 Gb/s), again to
+> >   reduce power.
 >=20
-> On Tue, Nov 24, 2026 at 04:31:18PM +0000, Biju Das wrote:
-> > RZ/G3L SDHI IP support HS400 and HS400 ES mode. This patch series aims
-> > to add support for HS400 mode. HS400 ES mode support will be added
-> > later.
-> >
-> > Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> Limiting the link speed for power is policy which I don't think should=20
+> be in DT. But you may need to limit because a board can't support a=20
+> higher speed. We already have 'max-link-speed' for PCIe for example.=20
+> It could be reused for other cases possibly. In any case, the need for=20
+> this is not Cadence specific.
+
+Thank you for the suggestion.
+=20
+> >=20
+> > - SGMII:
+> >   CDNS_TORRENT_MODE_2500_BASEX overclocks the link to 2500BASE-X
+> >   (called "SGMII+" in the user guide) instead of 1 Gb/s.
 >=20
-> Just to make sure: did you test these changes on the non-G3L platforms li=
-ke the other G3L-SDHI patches
-> so far?
+> Wouldn't 'phy-connection-type =3D "2500base-x"' cover this case? That=20
+> property goes in the ethernet controller though. I think generally the=20
+> controller needs to know about the speed, so I think that's the right=20
+> place for such a property. We just need a way to communicate that to the=
+=20
+> phy, but that's a Linux problem, not DT.
 
-Yes, RZ/G2{H,M,N,E} the R-Car Gen3{H2N,M3-W,M3-N,E3} equivalent.
-I just tested mmc_read/mmc_write test from mmc_test.
+You are right: for that, I need to implement the set_mode() function for
+the PHY registered by the Torrent driver. The initial goal was to
+configure it statically, and then add dynamic configuration later (as
+explained in the cover letter). However, I agree with you that this is
+not the right approach.
+So, for now, to keep this series as simple as possible, I will remove
+this change from the series and submit it later in a separate series.
+The same applies to the 'max-link-speed' property.
 
-Cheers,
-Biju
+=2D-=20
+Benjamin Robin, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
+
+
 
