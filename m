@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786524;
-	b=FljGaiLNqSsBPhDP03JUQpd1s692F9bNYTSLuDoYzlm7e+9fiysOh1WHMD9hF1UrZRRU
-	 058eIqn8mDCvSKfIqgeifMU09WVBDonhQ7qy7pGHdABViTvlFlW+7y4v1Yb1tDMc8qgmM
-	 ROlGmuBzRSuj62DrQBEgpphmReoB7I9syLYm8cTwC6uT7ukdj/5nxxixnDO4WMZOPygkL
-	 BaYTwBYr0ogIs4dhflgH/wOrtr4OYnNMvUINqlEADYEItprsiX3wDEyGL1iomZMWNyX4/
-	 tNucFZQsHkBnJPpq042rKspsJgW2dzp6M9/LrfOvc4O4TYFP58Dw+Xt+r6/sQjNFMXA==
+	t=1796786528;
+	b=FKG2QY4PbmQdvLMZ7FDxmWOnHr+AaeHnRIUn279QHVPPXT9ll9IUT+0irm1PI94e93L9
+	 5ynhEgnrMp194BTj1Q8FwSO0qdxQWr9gSVWQpKifGsMeMNzbPoj5MElFgXgiI2X7Rc4Y5
+	 vWYkc7BNDZ9PvraApOPRDJe2tJvnmrXFGBkmPF9yBnMjTdKkyuxj958spfCK2OJ6z1R4R
+	 Kf41qb0pUmvZZtrPaPV4Ga6Vw9C+RwGgB4ZhZXUjfal+oYaBVW5hyOrgxCYavR/OrX9H8
+	 n4X+qdCGSHtvL43wI7tFX5pfqUkBVJ6wnFvcHGTSkzOOvn2yNKXXZUfpoWgvx46XoSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786528;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=NYrNrxZjEyj2/rP3YtwR2eDoryp426rY+aUHw0+nROk=;
-	b=p+ERtqe/aii5UDcHxsA/NcqHtzdVjV1FJYKEtR8OofsbxTyrjxf79N9egKd8zQu8qlv2
-	 DZVIl/77bqd6UKhMxu0mIpX04JSp8Lir3KMRxdi3ibtqvigsQslUG5NfsvHn5HJ/toZ5w
-	 QN57sLu/HpybU/vj7eJgBHrsRj/09hMUNSMhY7Xna+RvNUqX5UVVKhCzXdiMDyNDqFmLp
-	 JrWKSwSJLlKn5L+GGPIzcJPryA77ipyrY4rBqsUgvbgcKA6OxaUG1xvS2QKXjf8tH73Ny
-	 wGM9goGDkuMJUJMz/G4sYq2xM+2ndML12qBUGyeVMRdj3wbOlYUaYKkU/Buqo06Y6lA==
+	bh=wcrPmDpg3wKYMtMeeXxGCx57St/Kfk8W0KZUXZEzIPI=;
+	b=KAwPHvIOziKeu2ywelJdXPhCi19qG/ogpIZAkE7ZKRmsBjek833TTfSWeZUzVeJsSJU8
+	 NGdt+xd37uJueuvrtEEHvxzBCIjjIO3HdivjOxUQmG8gbRW6ayAiPRcStCCwGUbWN1mWh
+	 ErW9SLeeWdM6wVhe1za7jFSTFVeOPFryBOnRcSUz+czr3fq6trgEO/YYDk1T4zErY2nBQ
+	 Tzhm+c08UW/cFIL7uszFGYMkUvDmH2G0N7CLbt7zET0LKd+SQCy1fGeHZUQPREKEHt7EM
+	 tmBSS6iM9mcyaeXFbHJkO9T5LSo1YW1sxi02QeMOYQoRjtpOQmWnW5Hdo/9KG/IyDag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel.dk;
 	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=fSMFUc3M;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=q6er04hq;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4888E606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4888E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FDD4606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:22:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FDD4606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=fSMFUc3M
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38699cf08dfso654825eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:22:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=q6er04hq
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2761c69fbso1100337c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:22:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796786523; x=1797391323; darn=vger.kernel.org;
+        d=kernel.dk; s=google; t=1796786527; x=1797391327; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NYrNrxZjEyj2/rP3YtwR2eDoryp426rY+aUHw0+nROk=;
-        b=fSMFUc3M8cMR/M5WDDfAapWqQoYavuozjTNN4Pf4G2bGgKm49ftK3phLt2+iznP/L+
-         4DBuxKenvq8Vk/hI9ru5EYcXaPLJNp5lgSZHknR+pHRZXd4V46DdNSKjFJUJ0sL4T95c
-         Ask7OCKGT2shNCnEifByHWfe5l6dA+hYAi5RqEd8WQwBHwFk97SkUcGNpwI0zeVVbXtU
-         DUDTaBiSyyTCTDOD7uQ7Zp9RuLhM/PwjlrD7sqMc2rHMKwUFRm74Yw6U2LrM/Q04ShsX
-         Ed3QU2cqBzNfps6bE1/CmqeKGiDdrJMjn5yO9df3sOfJaFtw8siKj8rfnUZ8t7sOGzrK
-         KeHw==
+        bh=wcrPmDpg3wKYMtMeeXxGCx57St/Kfk8W0KZUXZEzIPI=;
+        b=q6er04hqJXxIvM6t3fl/1CYyb68UBkBGeVXoJcajDVHx9g/F7WGMFrD4WjMPtV82pt
+         Sh2umQHZUD4GrHdwxO5d2LCCAtEOkbxGf9ux/uJa5XnEIz9iGjV9/QsD2V2Yuxs7Db2P
+         T2Q+LdpjaAV75xWqrHyAXaIStbsCe1pi7BcVI7U8FZaxXdwUdWYWNJF3t2Z0CruU3zRM
+         62EsDz+2e7yap3/WgnVO0mTsd3an4KUkhncEcpxrTXPvCjgJN9wRcee22f/vgK0YzNMa
+         3BQ4vpjOWaIIJsIBnlMoOHYbYM+bnfwQFvHl98pJP5yQTNZZxDsSKm3/Bz35FImG57cn
+         uUNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796786523; x=1797391323;
+        d=1e100.net; s=20260707; t=1796786527; x=1797391327;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NYrNrxZjEyj2/rP3YtwR2eDoryp426rY+aUHw0+nROk=;
-        b=IyjV1yFiBaPMMATQtgJQ3xEOpSqasjraAhTIKsG4bifwGqV+5IYUnKXsw0gig3SjZp
-         D0wQ01CLyWqK59VeysOF/ibYBONFo300umh+7AD6/oX9Qo9mO1FZZuISFneef59W4qqP
-         KyrbBZFhYAkFSrFDIpO4SX8lLEzsQF5vkglAjN07Xim0dR2tLOBF/0LMq2G5x22kWS0M
-         jAeKUwrWM8d/20n63ALGUQ+MmgKIgExejaqZ0UhyoHaGMH+6NILzfCzU5KGezZoHXgyp
-         0lpLJZ42Vix19CNcU4IcLP06QRm34P/pzhAPLJbXiq540KqNDSyKq/YO7m0ktdK+JHN6
-         JxgQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNNqDD7grvABQAZWXQSG54xMyhnGEq2bTuB7/KLyUHs6TpZlTvT5mmISVPRqefhQxwYPNJBS5kx6/LDAY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsKp+g4wiuK8ZWWMvC4qyTi4gPGlsJAUISNXFuAQgK8uAM81uC
-	Zhp6c7QPMuvWXb5iTKu2m7jsntW84ibSsSXbkGXY0/B3qR16Qetp+T/pu/hF7CtCodI=
-X-Gm-Gg: AZFdTZdmvpUKheAiIoI+Y5GP57nWFscK593LDyXAxam1ZKmlih20td0MIF0Tqy5TyWC
-	JXHYxgHoHHPplVpb6h5Yq8+hTpMXJXnyfUXXNq1WhktUzHgtd0XwBhhz9I0bzZTBdokn+Uo1hlu
-	mFI5PHEGAsJ84GtjXjOrgjWeAWAgN3TVxzkITOAtQM2miM/fBTdp5dBMLO1uxlnYV7beSF6gFGq
-	hZ1EDrqdO75UjdvMVStfGEk+49pHArU2itv/B48JQw1AS7UdixhoUQ9HyOxmjehJanMqjJcZ0HK
-	L9i/4Y9WJmhUQXmHxIe/Q5LiN7Paj8PNz/pc4hvsvxKoP2UAZoj6Po0goC4+Q+aQS4sk8AYCGZG
-	+msJcjt+NPGB+coBqge9ASeMTOomU9j0u+vLJVV4iLAxnngbJmF75ILE9XkP9HXxid2u0uZFhuq
-	g6/hccwhNReVz/5CpRLZc2zYH+6PzHn82AKxGhd0/AzHG4z94Qhel9B1WWPgysrkkRGjds8/oaj
-	8B3v+WjRbLPiwH7agfPFzeuF4O2N2ML9CIy13HtISoOqhGe/Yaz4ZLFBw/MGKcxkwXfEPoN/NPo
-	WQOpiBpL22qXL6zGhpr4i6M6ub/Gwk7oLVMLgOJsPJ6EMQn++CbmDJaWOr7fEtnRN8gBLz8TQ23
-	pWl5z0HluClhWqiqka+TwgrsGDazuCSPptdcfxcdqXh1iFAAO
-X-Received: by 2002:a05:693c:69c5:b0:386:d2a2:135b with SMTP id 5a478bee46e88-389bc40ca7fmr1348758eec.39.1796786523267;
-        Tue, 08 Dec 2026 19:22:03 -0800 (PST)
+        bh=wcrPmDpg3wKYMtMeeXxGCx57St/Kfk8W0KZUXZEzIPI=;
+        b=BWsb4mhIX98ETlNjhdms40t0t9bRbCQ4i0TkCSzV/PKjafLSXf4qUVzluywGb6wWR0
+         tlfKmBCibz5/ScIJTbxNR7SWBhFhr/Xf9HYMry9n0oZAgBKLk3GSovb+1fT20qR3KEY4
+         5kU2bES0kUIo5n+v4gwqCjdHepI8Ve6SOQo5DDRmcjCgRPsfApb/ht9OlRzIZ/fg4T0D
+         kZ4x9RLPuv/rabBLWtWrfywGKGKml8gfdPoq+uGb/66loSyrxGnSqYfVXLc2IGji789F
+         uwWFGE5BX2OiXuQhaEXzJd6WYIZtWqXYSN5JqiaSzPA1h+GrQ7SZSoSFc8+MaUqMGmDl
+         NKrg==
+X-Forwarded-Encrypted: i=1; AL+hErF2iolxKLqKDj3yFN+/a5FFz6+SVVjaoKAsnRa1OSB1Qy7DEF/GBJSQq5anSai8JWrpbstsBylShn17aQs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkBCNJRHPvMWbBdv0NgALu7Ww3c31H8+W1olbBuRVt/CSIzBEt
+	7rQeuEk7JVeZWZ+Bd09JmScVq1syZscpW19RRqVXc2j8QkLO728ggFEZ6mEElLu27+4=
+X-Gm-Gg: AZFdTZeU0pN0AJCvyMfQRg7LxiYELqCoNbHhx3kWWI+fFIMWRsjvfiKFYQ/W6EANULs
+	wskv+Sh2vsmprgzfLJc0SjB6T580SDWVbR5C6s42QiNgwGLscpCweel11l3OTsrZEAs+kHyqUgP
+	HPNwHULi5OCxC8dW5J1zw2gek5ELmRmFCYwuPjoWGQnik3mzoVM9nyZY2X1i5qvTQpbQj0TMH01
+	VdMFYvv3SX/sLz203eCrHdXjNrJw4omUkhgg3oUGlCM9lu7Uqe2f+j9TuL5Wvf/oI2eyY3hoAF3
+	AL6sL+ugWC6wXTYKZqm3+vhPCJU9nouufTdOQKQev1RdeD/yb0ySo6gUmtJ+07VNpgFxzNrZtoH
+	LCes49GFAe99ebTQ1g9b0DB/g2aL9Ud9Hwa44w77cJNiqY/Djah+YHE08gjuotGwFsjNKWHBlWA
+	PWis4P7+UenSFVexXPhcWbWpvaB65YJqzOSRcgf2s/EeekBTRYcokgB4B87rRiLMGUjk/Kq9qDW
+	YG8HI55G0+mmEJY0Yj1IZzaPfOlJLxhJTN4km1vtZHDnL2bfRAo47jccNOfv2DTU2LGAemRohYr
+	ZfAJVWUmHbQUja5E2H5UGbPzExJS27Czwq9W5zIC4CF1/+R6sL9WSNTcFA67+OWnmvkUic3ahXI
+	b9dkTVTuVNrMJWWNr15g8b7fG0RiOaIBH6ezS/YIEPLSCG3/V
+X-Received: by 2002:a05:693c:20c3:10b0:362:fa87:2aa6 with SMTP id 5a478bee46e88-389bc2bbd68mr1284465eec.0.1796786527603;
+        Tue, 08 Dec 2026 19:22:07 -0800 (PST)
 Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm6626247eec.3.2026.12.08.19.22.01
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm6626247eec.3.2026.12.08.19.22.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 19:22:01 -0800 (PST)
+        Tue, 08 Dec 2026 19:22:06 -0800 (PST)
 From: Jens Axboe <axboe@kernel.dk>
-To: Ming Lei <tom.leiming@gmail.com>, Sandeep Dhavale <dhavale@google.com>
-Cc: kernel-team@android.com, stable@vger.kernel.org, 
- Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261207223647.472703-1-dhavale@google.com>
-References: <20261207223647.472703-1-dhavale@google.com>
-Subject: Re: [PATCH] ublk: set BLK_MQ_F_STACKING on tag_set
-Message-Id: <179678652140.15559.2925310393557682058.b4-ty@b4>
-Date: Tue, 08 Dec 2026 20:22:01 -0700
+To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207005157.2228682-1-hang.zhengyang1010@gmail.com>
+References: <20261207005157.2228682-1-hang.zhengyang1010@gmail.com>
+Subject: Re: [PATCH] io_uring/zcrx: check the DMA address alignment of
+ large rx buffers
+Message-Id: <179678652608.15559.2115083885193596464.b4-ty@b4>
+Date: Tue, 08 Dec 2026 20:22:06 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,30 +104,21 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.15.2
 
 
-On Mon, 07 Dec 2026 14:36:46 -0800, Sandeep Dhavale wrote:
-> ublk_add_tag_set() currently omits BLK_MQ_F_STACKING from tag_set.flags,
-> so blk-mq registers every ublk hardware queue on CPUHP_AP_BLK_MQ_ONLINE.
-> When the last online CPU mapped to a hctx goes offline while requests
-> are still in flight on that hctx, blk-mq waits for all in-flight
-> requests to complete before allowing the CPU to go offline.
-> 
-> Because ublk requests are completed by a userspace daemon rather than
-> hardware interrupts, the daemon may be unable to make progress while a
-> CPU is being taken offline. For example, on Android systems where
-> snapuserd uses multi-queue ublk to serve virtual A/B OTA snapshots,
-> system suspend freezes userspace (including snapuserd) before
-> freeze_secondary_cpus() takes non-boot CPUs offline. If an asynchronous
-> read (such as readahead) remains in flight on a non-boot hctx when
-> userspace is frozen, taking the last CPU of that hctx offline stalls
-> waiting for the frozen daemon to complete the request until a wakeup
-> event occurs or a hardware watchdog resets the device.
+On Mon, 07 Dec 2026 00:51:57 +0000, Hang Zhengyang wrote:
+> With rx_buf_len set, io_area_max_shift() checks that every DMA segment
+> of the area is a multiple of the buffer size, but not that it starts
+> aligned to it. io_populate_area_dma() cuts niovs from the segment
+> start, so they all inherit the misalignment. For example, without an
+> IOMMU, a 1MB user area that starts 64K into a 2MB huge page is a single
+> segment. It is accepted with an rx_buf_len of 128K, and its niovs are
+> only 64K aligned. A dma-buf can have the same layout.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] ublk: set BLK_MQ_F_STACKING on tag_set
-      commit: 4fb9a1b3c51d390d76ddcddf175a48d4423db883
+[1/1] io_uring/zcrx: check the DMA address alignment of large rx buffers
+      commit: 75f65139881db1995dff3c25c5802b1d9b5e3cd6
 
 Best regards,
 -- 
