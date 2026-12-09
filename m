@@ -1,67 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835211;
-	b=x7tskTiiABMoqU85n8ZiQtCD/bRAKtmrGUvdVDDhznu+W9QPVC6I3SX2V4YOKTSVoM9g
-	 658GPfL9kfBIeDedwC2HsJzqYBO+G4XnbwO2p0nVslF4rAkwFSaoVKvoQ9x7v+0mH9qHb
-	 V5NbPOAHhaoFG2gMcnZYpHIwPPJ6H1yjD5tD9AMFISwZR9jUv8Pnmh1wdREYkb6LglL85
-	 Qd+ROl1JuIwHytDUiQWvLmFEZ0nfh1XIfDJJsudnPB+CmZGTFMVCPB0P79OmXdi4L81vl
-	 u7ZpDB5f2Du/80QfpmjRO3Zj9hWUtGcY2fkWt2HShJH73uwUbpxVLy/6qQLQiM2g1Tw==
+	t=1796835218;
+	b=Ikgvp5lHSBW/6xCtd+6oh2hlcrccyrbbbRchph1zgy4HuPX8SQT6pu64VJf5c1dYUJEB
+	 0JM5Ofr4nLP12mxAtK1k25DtBLzM5UKj+G7pgJn4LSBMz8b07Zi4LaVXwPR77+5SDS3jp
+	 qR4l9Ou9z654s+d4/dknvIs5ATeOGYsDkc/GvK0clw35b66PiFe2b3Icf6aL7ZZZhLcL1
+	 jiakKuKB/fzsKj5bIiWGfeg1j/frjPBvCbM2NZ8Qhbn1+hZEqOD0PVdUSL1ARpYc04n5l
+	 46hkEbUKyFRoepP0LRLh8nCs7zmL20rbK2CXPoRXTpssZrd46XFkJ3ibnj8dvHeJqsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835211;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	b=KvUZLW0CO5fETKsU6vTK+M7XiSkQtNAz3aPc3fThE/V55Xj4ps96BSLGqL1C4cp/ZGGc
-	 vuRwVMDUKo6oLj4fRwM/0py9NAYDzTkggj4DC4INB7AYkQG8xolht6rt443fFivMuDIks
-	 7oMPSCVKk5gL/fTB2o6JUz5T687RpFI+6tSqlzFvY487CdgTMg9daSFDUSNOQMvNui/bh
-	 r5HgCFQvFHdDeEWsLYYWrv9xHDEHYc2V0bh0BgbdijpIZyyyAe+agkJcKZuZPeTsq4q5X
-	 3ZenwE3WWPIm2rKQB6KOCn3CRT0n25MaCOoYGRit4kqrgQjoFl7hEdX7xUKlXHX45kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835218;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XklRUY5fmRLbfKjKGi0dad1piu9B1WtfByC3l38ZsKI=;
+	b=o21uL2G/qXN0FQttqhQhkWA+kCuYUcSdZVghynXKfrIlJWctl5HTF9Q3BJld8UZL6DfJ
+	 Tea1ass5hYBujABCqhQxm5dwdyPgC8eKujWfR3uc3avZC7ONzGDIg47DXbnTCEZ/dKu83
+	 LfU68QqfTFTQ4CU67DkLf0IGupfCv8m2CGMU67y1o0cqdB/kEm0zgwYFGE531rjeFFCdx
+	 GfxjAxFkiTNyjSbjXK0heja9AiSIBSZBukl8v0/V4AQsPojmhDX8qFv51aOA8oEuwsG2p
+	 0C6QI6ZQY6u1a0kvN7TcsDVLq1I5EffGesA/Gs3iXu4CQuVBzXyZ3abkjocJ33QdS/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qe1mifLy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=true.cz;
+	spf=pass smtp.mailfrom=true.cz;
+	arc=none smtp.remote-ip=178.217.244.18
+Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C88606A31D;
-	Wed,  9 Dec 2026 16:53:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qe1mifLy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72E911F00936;
-	Wed,  9 Dec 2026 16:53:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796835211;
-	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qe1mifLyKcYVQx/17sZMSnwVEU1Qe6jh8m90W7x9DvFlM2wKe1wll8n2U/HgVwYQs
-	 k6rFDYf++HgKy8/NPg0m0u6J6XHSokDc4uIYKB6b26SmDougPoE0hAxxfNGixh6x85
-	 svFcrMr8oFSoG4PSu+UinYI9Tfaa3Gq6F0MHkhpr4ij2+Nv7oGUE8vPGIN21IIjxLh
-	 fmcgyeIVtSuHuLmAeZnW/TRmrjZvXfsO/Qka+kDNq5xMd8av20Vd7ZzSMOiljUj3Yi
-	 g4fbl2EiMs5kauUsZ00vyzVRUYrSYeCaO9HReRlmFOMbVG9kZYCJGTx2X72653jeyt
-	 bTyfjN+9DafeQ==
-From: netdev-bot+sinfo@kernel.org
-To: Brian Vazquez <brianvv@google.com>
-Cc: Brian Vazquez <brianvv.kernel@gmail.com>,
- Tony Nguyen <anthony.l.nguyen@intel.com>,
- Przemek Kitszel <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Pavan Kumar Linga <pavan.kumar.linga@intel.com>,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- Madhu Chittim <madhu.chittim@intel.com>, Joshua Hay <joshua.a.hay@intel.com>,
- linux-kernel@vger.kernel.org, David Decotigny <decot@google.com>,
- Li Li <boolli@google.com>, Emil Tantilov <emil.s.tantilov@intel.com>
-Subject: Re: [PATCH iwl-net] idpf: add read memory barrier when checking Tx
- completion descriptor
-Date: Wed, 09 Dec 2026 16:53:29 +0000
-Message-ID: <179683520995.3307.16552705368429260373@kernel.org>
-In-Reply-To: <20261209164955.540174-1-brianvv@google.com>
-References: <20261209164955.540174-1-brianvv@google.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A261606A689;
+	Wed,  9 Dec 2026 16:53:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A261606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
+Received: from meh.true.cz (meh.true.cz [108.61.167.218])
+	(Authenticated sender: petr@true.cz)
+	by smtp-out.xnet.cz (Postfix) with ESMTPSA id BAACB3F08;
+	Wed,  9 Dec 2026 17:53:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
+	t=1796835207; bh=ypqXM8pYYTmlLciGGjedjCKENaJ+gvfAo4FRtcNEYs8=;
+	h=From:To:Cc:Subject:Date;
+	b=UdzUQy3Txf2f+LDf0PqzZABeCBk+P7CanfemLW/LnwA6PegRY0eudSf8Pl9q9oSec
+	 u/eW90as7H55xymBqu2aFcVVeYRGsyrwix99Ttm0GDj1QDZhMR8u8FJC8PMo6xSrnV
+	 pQl6dr6ir+a4YcZHnyazi4Vtq7teAGlKAgf8ux9c=
+Received: 
+	by meh.true.cz (OpenSMTPD) with ESMTP id 9c36aa84;
+	Wed, 9 Dec 2026 17:36:09 +0100 (CET)
+From: =?UTF-8?q?Petr=20=C5=A0tetiar?= <ynezz@true.cz>
+To: Jonathan Cameron <jic23@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Petr=20=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
+Subject: [PATCH 0/2] iio: pressure: add InvenSense ICP-20100 driver
+Date: Wed,  9 Dec 2026 17:53:16 +0100
+Message-ID: <20261209165318.3819642-1-ynezz@true.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,30 +65,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi!
+From: Petr Štetiar <petr.stetiar@prplfoundation.org>
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This series adds Device Tree bindings and an IIO driver for the TDK
+InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+The driver exposes direct single-shot pressure and temperature reads
+(raw, scale, and offset) using forced Mode 4 conversions.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
+jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
+a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
+Device Tree). The Rev A OTP boot path was exercised via KUnit tests
+rather than Rev A silicon.
 
- - What hardware the change was tested on. For driver fixes please
-   mention the device (and if relevant firmware version) used for
-   testing, or say that the change was not tested on real hardware.
+Petr Štetiar (2):
+  dt-bindings: iio: pressure: add InvenSense ICP-20100
+  iio: pressure: add driver for InvenSense ICP-20100
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+ .../iio/pressure/invensense,icp20100.yaml     |  53 ++
+ MAINTAINERS                                   |   7 +
+ drivers/iio/pressure/Kconfig                  |  11 +
+ drivers/iio/pressure/Makefile                 |   1 +
+ drivers/iio/pressure/icp20100.c               | 503 ++++++++++++++++++
+ 5 files changed, 575 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/pressure/invensense,icp20100.yaml
+ create mode 100644 drivers/iio/pressure/icp20100.c
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+
+base-commit: b9e48c71faf371d5866a7ac3eeb7bcc2779ad95b
