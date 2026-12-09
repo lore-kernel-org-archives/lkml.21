@@ -1,79 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796837107;
-	b=wAs0vI3qpMQe7k/eqG6xRe9jwdUqQeixClPQMaqNy+gHn80obQCeZ/rqkuepXBGfjcoA
-	 E38WBAGHZMr1ckNARinYOAlWNXjx6KOfUF3faa8lFyNS50+/l2vvgPZd86Su52CjBICqS
-	 +DbTplnsqTobbVFKHNA1ij6lYqjJaB1KkcUeLSds7/VodJOgPSUf0SR22sSeEd5EyQv23
-	 GTWXAXJj8tMGORmkJ1jaO/nRovv2KVtSKtI/Gd7V92SBCdUgyOUa7xI0WpBQs/TQsZhx5
-	 w5I9Hn1IebgesS7/0HdqUMS1zM11MqOTrZiMzvQqH77qrwH7GseVIqVRM3jkfHdkmpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837107;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=M6zZKqG7QPJ6Myi1PPda35u5ap4IogeLDIL/5mgLKGY=;
-	b=LWtII9FRiXs7vJrPuylNkG2j6b5rdWRsOdSz9kvBa2DLQR9HaXXeSUj/YGqyELycapgK
-	 H6JYoDv3UrvHxHIFCg5ygLT8orOeiE0hozC2zWW0OvXtAxG4bPRN92hQDOlYw4TJ2lOI2
-	 Az8KSNueY4XEoiPLAnnAu1qqEdFbr4JHMB7LLaDLXrAOgvzFdu/PEEeRb2wf18XGfopt/
-	 +1XJFOCo6v80+74zRUxuONMlCyNkvn7warCN1L3cELCW9jYBB++gP9UtvaHC5jSI/ZQYu
-	 zduC1BRyIzItl9YHmm6pvnsTBDRRDCTvkTDGDRWB1+dhYk+0Bh6NtGwlkmhqWcfHOwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzWRG5rK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EF2F606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:25:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MzWRG5rK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796837107;
-	b=oSY8YeF15HD5TR8rqe39kz+Vv+IF0h9U+hcdXs8+B0PWl4N8BJjq7rjVJEGLAEQ3Ncr+
-	 y9B2LmJj/047era4uptMZLclgg5O2cCrgdqpz7Gs+jenow6iOE4UgFcfRuXi13BqrCGlh
-	 RGq3HFqH8WTPl3N9zXkfFOqI/CtRttNLI4u63Kgl5seNN0T7d8DQUeclcYYldCefwI6A7
-	 4/a1Q1/fsCjaa8HE/KGbQ1OGJCyM/ZdQzuTm4ZqxNtNO3QlfYfw+ZQOxMu5OiaLB7alSn
-	 WgEZ6MlOX5LxcD2BNNivOT5HRUBpWvvfHtJqPKVDTrsQIgo36WccxFHVhEw2t4+w0cw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796837107;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=M6zZKqG7QPJ6Myi1PPda35u5ap4IogeLDIL/5mgLKGY=;
-	b=gZqBMvUwryDnkdA7TNhL6nzImMgIj/WSMVa0wEUxN945ua414yRGEIsGFwXrahBANDBh
-	 geywVhHKqm/82xucIVZQakYXy+TBgJm7C/P3AE0lqe5hZB9EFSaC5kVOJaNlAfuPc6oTP
-	 fhnXu1whtwDPkM1YcsG38JX7Q97bqiGf++w/fXEIlg0aPkEmsrk42J59XH4FQzV4f042m
-	 m8LfPtlQgpd+f6DkAtLl6F6QxMkduTczpKly0kx/17Nqry/RlCExa2pEoRhfvmFjXGfSj
-	 4/hxb8yJ5LsozuVcWc3gEC7bB+VT0O+W0HaM0KeqR7Yu7fjFGtyLuFNMZ8egb0lSjfQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796837114;
+	b=isIygYoS++5RWitJwmCXsWxmODO97RmHnVL7r9TDp67xq13JJUziWW3JvKuD0hDpkdea
+	 YSSPllnWz8myadd5nESsr9PuqHhyru/l6imXX3LI4cviwu4Bi4SsjzOx4peYoX0pIFbYc
+	 PiFA222B09haavYYTgqV1JCpmFypd4RVLVk7jxp57Fja60Ov2V51ZX3lZHOQh+YBApFN7
+	 prkw8DPVMJGh0wq2rik9w2w6OquucDj55lcWRNSFeO+rwqQ1aowFpehDF+QdlaC5Y0ORO
+	 4TpwPsbEH+ODyw7tvHU5rRkXIoVptGdo53gbjlSkG3E+1tj+rxl//I2xCt7MruNVjGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837114;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=NgOrU/OL0ZdDQy2baGUj9Ixy0fSEWt4xAQpIHfX2jT4=;
+	b=i1+zT+CmAXXL7vshRYBvsAV1mcAF+wKZvhEi2Mp3oIFFzFzEVkHqWdPH7cIDJLz1BAO+
+	 /3W6kJPz4eK0O1DRlvGv+zkdCmTf6ZtJlIzdv0VOtHzZLg/inKLaE4X0KL3scmGk29xS8
+	 6voIY8a2wzVXV9RIrH36rpF39/R7KGzfowHEEDCr3PqTuYF1gYgi95EA/vbywMe3h5bza
+	 DgBFRHJhxMMKyGm5UyyUQy+67lL0QIVCuEpPVgQiHteGkE5VJhwm+OI4fchAEmOonYNg1
+	 9rW9USOp2ZcU00voiYpEADh7aXi+zYW4LSC4U0DEYq5V7a53hBMX+7lMPZ/6pq4/eLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PMNoILn2;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Zdqks5bs;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9AEB11F0092B;
-	Wed,  9 Dec 2026 17:25:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837107;
-	bh=M6zZKqG7QPJ6Myi1PPda35u5ap4IogeLDIL/5mgLKGY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=MzWRG5rKRUVMgF3pKb/xEn96Pw4vADF1WFub1E1HrrhIIlQvL0ev+QfROv5EZUTH3
-	 hmTx0ujP4NihP+4JzTsq6M5jscQzJruL7LgXbVdKh5dg3F5CMJqHxhrUJTAmWiolx4
-	 y8eexLI+GBVG47djvhjzZqy2D71nKUHLzeOJubRIRjfS+++m09QnS6KJUidkjh0vgU
-	 VDuXstrz1qvnd7PhZ/RooNDmrBWSK5DQU9vyZ3rBEANLHP5wYweBJ1pPxNH+NYSRTw
-	 W5V3NDdJ4Rc7Ksd4AS+L8xrVBx13dbDEw46ekICx9MxxadEBVgmDo6FADHdGOzvuty
-	 WVmGIS9cyreEQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1B51D51A9E;
-	Wed,  9 Dec 2026 17:25:06 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 17:25:05 +0000
-Subject: [PATCH RFC] accel/ivpu: Require CAP_PERFMON to start the metric
- streamer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42070606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42070606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=PMNoILn2;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Zdqks5bs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796837112;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NgOrU/OL0ZdDQy2baGUj9Ixy0fSEWt4xAQpIHfX2jT4=;
+	b=PMNoILn251Hy4V5qLxdIXHeTZnee4kzmlTVkG7+SPYnyoBYBUytIGM34EIRzWYwKIa4Tzy
+	YAI9qGPMVl3YoYpiHxKCN8XN5vbMtu9s+0hLwIoqERw/ztW8bap+uZLPktgs+5W3/8fr/x
+	2NBsobO4el+zGj8BI4vbJdB+Ny9ybzo=
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-368-RHHY3IR5Mo-sxU-hKXiVkw-1; Wed, 9 Dec 2026 17:25:10 +0000
+X-MC-Unique: RHHY3IR5Mo-sxU-hKXiVkw-1
+X-Mimecast-MFC-AGG-ID: RHHY3IR5Mo-sxU-hKXiVkw_1796837110
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55c5cbc838aso21543821cf.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:25:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796837110; x=1797441910; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=NgOrU/OL0ZdDQy2baGUj9Ixy0fSEWt4xAQpIHfX2jT4=;
+        b=Zdqks5bsO6OTYwQjcGYB9hOfEs1vxgLx3uv7kEfEH2cWkYD3WQOPNEuABFQOj2GVpz
+         jD6V7pgL7De3OsD59L26YXCIlO+Cag0oaD+LkNjMSnbDj7/iFu6TOpLANBjI1yxEtB+o
+         fg9HG+zILSqtpJPnDLSCUPagYFsnVzxe7XMel8CdHeA2oL1GVTyAhzgYzHzDb4ygUAlB
+         Huv3AhU7eu71WF6d9S2qbEWxIR0x88KcixslamPo7kmky6OhPJLMMLbUDanDzikS9Act
+         IfS2cQ2XSObpzt4tQib/D+L3WUub3J5UkYobLZx7Baz477Q6RKTPhMl2CBUV+3imZSL5
+         Vz4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796837110; x=1797441910;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NgOrU/OL0ZdDQy2baGUj9Ixy0fSEWt4xAQpIHfX2jT4=;
+        b=dOs8L8QASom0Wab7k8wnAqLjU+W1U8+8Z3Bpzf2mUhsWaaGIGuRpseJGZ0cWbbIGxJ
+         pDZ/P3JC4zo76SBEnVO31tOXLjoQuCwpw+UDvvkUo0Ia61k2eTzCnaGD7e2AJmeZQhSD
+         PokCnk6pZmg9m+YCMjD/Yh7+bU377c1PvrKsxTniibBtxviiFUHFzYaoCzv5cFaRxXu3
+         CaTEttKvluuSlXilKqpzPtCrBLPGmneG570UPFbBwafmXPCDeba0Su+8y1GX2AOKRd6O
+         BdBijFAH1N13XvpKuVPvA4EAI6cfWX3OV1E7FQtK6RfGjg44AmrYuxUcbIJF/5ieJX0j
+         yMug==
+X-Forwarded-Encrypted: i=1; AL+hErFtNjhhlZEYkw6iTzEJ6czlGelkoT+poKftWFsiGC+J64RkAq0gOYzSe//ZaMsCghnDXEF16Kq1XepPooc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHc9u8wbQabBJz+jjMvnRGo+WIfdgBbhFmSATViXMj8wyfjiXcF
+	E9TPJJ+G1eXmU95py6nxyzqdiy6aOojmhBl/A2kyX8zSXtt0JDBOzIE54We2jn0aurjRMm8CwLx
+	8ZkjSvSLjG94NxyTtvvIzTAuFnAi/PMBBTLJ7glHvh5IRw7FtcHTdw3FTjacanVcU+Q==
+X-Gm-Gg: AZFdTZfat86hPmwIP8ORXol5cKAw9qbSihblrySeBAOpqy/l3Zk/9g81GBGFNSWJIns
+	rZnpneKSJrIJqSXzVxlVLD63r0gLE3KZdwyVoYUfNTTuPNTuhEZRBwTYXJSVIytbVIbrqPXon+F
+	vyDH7xXakKdQHEIe4T4RlHzpQl7gu4JoSF1BNKlnN2B2EEUYESwX0KMJmSlrpR4zKz4nCmc2HGk
+	kwXWAe9sVdCLXbxDeYOvmnG5lwKXbg4YIPW3iOWNYn2rPPOz1ubxSZXFT+8GeHYHE/WCWxqXr1T
+	d016waliGbyJxurQU19Z333EdPLwMadaztejrxUrIndT5g7U0Qw3+1yFxjDs5wOW55b/5x4RgK9
+	Q2s3QGkPxtdXyklcClnKMDWeUKzsWaO+gxMhGnpZBteJe2JtXpR3M6q4M59YEHL0gt0hcJw8tOi
+	87Tepo1Fqo85apxadXeuHUHvP5Eg9gw7yvwBfpIWTBh1GaWGc/Uee/E8oAxh4UY6cPtPfn+SQ=
+X-Received: by 2002:a05:622a:4296:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-55e7da74da0mr51556131cf.67.1796837109363;
+        Wed, 09 Dec 2026 09:25:09 -0800 (PST)
+X-Received: by 2002:a05:622a:4296:b0:55d:2e32:fea0 with SMTP id d75a77b69052e-55e7da74da0mr51555241cf.67.1796837108664;
+        Wed, 09 Dec 2026 09:25:08 -0800 (PST)
+Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c31484fesm22720346d6.19.2026.12.09.09.25.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:25:07 -0800 (PST)
+Message-ID: <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
+Subject: Re: [PATCH v2] iommu/vt-d: Disable superpages on Haswell when
+ integrated graphics is enabled
+From: Laurence Oberman <loberman@redhat.com>
+To: Tobias Laas <tobias.laas@posteo.de>, linux-block@vger.kernel.org, 
+	linux-ide@vger.kernel.org, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Cc: sashiko-reviews@lists.linux.dev, Johnathan Chan
+ <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
+ Lu	 <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu	
+ <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel	
+ <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe	
+ <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>, Will Deacon	
+ <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Aigeus
+ <info@aigeus.net>, 	regressions@lists.linux.dev
+Date: Wed, 09 Dec 2026 12:25:06 -0500
+In-Reply-To: <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
+	 <sashiko-outbox-256317@kernel.org>
+	 <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,105 +133,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-ivpu-ms-rfc-v1-1-090dc16b4d01@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPCOGWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3cyyglLd3GLdorRk3cREyxTLlNRkC9MkAyWgjoKi1LTMCrBp0Up
- Bbs5KsRDB4tKkrNTkEpA5SrW1AKUvmk50AAAA
-X-Change-ID: 20261209-ivpu-ms-rfc-aa9d9dec85b0
-To: ogabbay@kernel.org, andrzej.kacprowski@linux.intel.com, 
- dawid.osuchowski@linux.intel.com, karol.wachowski@linux.intel.com
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- jacek.lawrynowicz@linux.intel.com
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796837105; l=3131;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=bpTbAIfoUtBMmbdLBbYRnXUf/du+kx22MeNtAmszzl0=;
- b=F107liA/9ST64ZTHA3r5Sm1+px7K4R9Yn+T5UkuYjEZrrs9f4TxYooRnZY2sIWNkvbqcbD20q
- ycCPo1rzMirCa+SI0Jrl17ZJkT/fMhtqYteQgME3HjG/dz6lluS7KL/
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+On Wed, 2026-12-09 at 12:27 +0000, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1).
+> While
+> the latter supports superpages, they must be disabled when the
+> integrated
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-
+> 006
+> and 329001-007), the BIOS is required to disable superpages in this
+> case,
+> but unfortunately some implementations don't.
+>=20
+> This can result in DMAR faults like:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
+>=20
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR
+> unit
+> reports SLLPS =3D 0, superpages were not used when the integrated
+> graphics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
+>=20
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level
+> independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use
+> superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+>=20
+> Various non-graphics devices can trigger these when intel_iommu=3Don,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM
+> guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device
+> 1f.2).
+>=20
+> The issue becomes easier to trigger with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the
+> default
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be
+> used
+> for I/O requests when max_sectors =E2=89=A5 4089, this change uncovers th=
+e
+> problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA
+> SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+>=20
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=3Dsp --filename=3D/dev/sda --direct=3D1 --readonly \
+> =C2=A0=C2=A0=C2=A0 --rw=3Dread --bs=3D2M --iomem=3Dmmaphuge --iodepth=3D8=
+ --ioengine=3Dlibaio
+> \
+> =C2=A0=C2=A0=C2=A0 --runtime=3D30 --time_based
+>=20
+> Since passing intel_iommu=3Don,sp_off avoids the problem, disable
+> superpages
+> early during boot with a PCI fixup when a Haswell integrated graphics
+> device is present (with IDs from include/drm/intel/pciids.h ).
+>=20
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs,
+> while
+> both DMAR units support superpages starting with Broadwell.
+>=20
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel
+> Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+>=20
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Closes:
+> https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
+> Reported-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Closes:
+> https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.=
+com
+> Reported-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Reported-by: Aigeus <info@aigeus.net>
+> Closes:
+> https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Reported-by: Tobias Laas <tobias.laas@posteo.de>
+> Suggested-by: Bart Van Assche <bvanassche@acm.org>
+> Suggested-by: Laurence Oberman <loberman@redhat.com>
+> Link: https://askubuntu.com/q/1565093
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D220693
+> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D221545
+> Link: https://bugs.debian.org/1112627
+> Link: https://github.com/omacom/omarchy/issues/12550
+> Assisted-by: LLM
+> Signed-off-by: Tobias Laas <tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan <johnathanc@novasilicon.dev>
+> Co-developed-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Signed-off-by: =C5=A0imon Posp=C3=ADchal <70sp@protonmail.com>
+> Cc: stable@vger.kernel.org
+> ---
+> Changes in v2:
+> - Fixed a logical error in the description identified by Sashiko AI
+> review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+> =C2=A0 DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+> =C2=A0 include/drm/intel/pciids.h as suggested by Sashiko AI review
+> ---
+> =C2=A0drivers/iommu/intel/iommu.c | 28 ++++++++++++++++++++++++++++
+> =C2=A01 file changed, 28 insertions(+)
+>=20
+> diff --git a/drivers/iommu/intel/iommu.c
+> b/drivers/iommu/intel/iommu.c
+> index 5a2e705a2f2e..7c1ccaea7016 100644
+> --- a/drivers/iommu/intel/iommu.c
+> +++ b/drivers/iommu/intel/iommu.c
+> @@ -23,6 +23,7 @@
+> =C2=A0#include <linux/syscore_ops.h>
+> =C2=A0#include <linux/tboot.h>
+> =C2=A0#include <uapi/linux/iommufd.h>
+> +#include <drm/intel/pciids.h>
+>=20
+> =C2=A0#include "iommu.h"
+> =C2=A0#include "../dma-iommu.h"
+> @@ -4143,6 +4144,33 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL,
+> 0x2e30, quirk_iommu_rwbf);
+> =C2=A0DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e40,
+> quirk_iommu_rwbf);
+> =C2=A0DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x2e90,
+> quirk_iommu_rwbf);
+>=20
+> +#define INTEL_DEV_ID(_id, ...) (_id)
+> +static const unsigned short intel_haswell_igfx_dev_ids[] =3D {
+> +	INTEL_HSW_IDS(INTEL_DEV_ID)
+> +};
+> +
+> +static void quirk_iommu_no_superpage(struct pci_dev *dev)
+> +{
+> +	int i;
+> +
+> +	if (risky_device(dev))
+> +		return;
+> +	/*
+> +	 * Haswell requires superpages to be disabled when
+> integrated
+> +	 * graphics is enabled
+> +	 */
+> +	for (i =3D 0; i < ARRAY_SIZE(intel_haswell_igfx_dev_ids); i++)
+> {
+> +		if (dev->device =3D=3D intel_haswell_igfx_dev_ids[i]) {
+> +			pci_info(dev, "Disabling IOMMU
+> superpages\n");
+> +			intel_iommu_superpage =3D 0;
+> +			break;
+> +		}
+> +	}
+> +}
+> +
+> +DECLARE_PCI_FIXUP_CLASS_HEADER(PCI_VENDOR_ID_INTEL,
+> +	PCI_ANY_ID, PCI_BASE_CLASS_DISPLAY, 16,
+> quirk_iommu_no_superpage);
+> +
+> =C2=A0#define GGC 0x52
+> =C2=A0#define GGC_MEMORY_SIZE_MASK	(0xf << 8)
+> =C2=A0#define GGC_MEMORY_SIZE_NONE	(0x0 << 8)
+>=20
+Hi Tobias,
 
-The metric streamer ioctls need no privilege, so any user who can open
-the accel node can sample NPU metrics. The request that
-ivpu_jsm_metric_streamer_start() sends to the firmware only carries the
-metric group mask, the sampling rate and the buffer:
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
 
-	req.payload.metric_streamer_start.metric_group_mask = metric_group_mask;
-	req.payload.metric_streamer_start.sampling_rate = sampling_rate;
-	req.payload.metric_streamer_start.buffer_addr = buffer_addr;
-	req.payload.metric_streamer_start.buffer_size = buffer_size;
+Nice simplification using INTEL_HSW_IDS.=20
 
-There is no context ID, so the driver does not ask the firmware to
-limit the counters to the caller's work. Intel's VTune documentation
-for NPU profiling also says that it "collects metrics system-wide,
-similar to CPU uncore metrics" [1]. If that holds for these metric
-groups, the counters, such as DMA bandwidth and cache hits and misses,
-include the work of other users.
-
-i915 restricts global OA sampling with perfmon_capable() when
-perf_stream_paranoid is enabled. Propose the same capability
-requirement for starting an IVPU metric streamer: return -EACCES unless
-the caller has CAP_PERFMON or CAP_SYS_ADMIN.
-
-Found with a static analysis tool and checked by hand.
-
-Link: https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2026-0/npu-exploration-analysis.html [1]
-Fixes: cdfad4db7756 ("accel/ivpu: Add NPU profiling support")
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-This is an RFC because I can't see in the driver what the firmware
-actually samples, and because it changes what users in the render or
-video group can do. Two questions:
-
-- Intel's NPU profiling documentation describes metric collection as
-  system-wide. Does that scope apply to the metric groups exposed
-  through this ioctl on all supported devices and firmware versions?
-  If they only count the caller's own work, this patch is not needed.
-- If they are system-wide, should IVPU use a direct perfmon_capable()
-  check as here, follow the system-wide perf permission policy (as xe
-  does with perf_allow_cpu()), or provide an administrator-controlled
-  opt-out like i915's perf_stream_paranoid, so that unprivileged
-  profiling keeps working where the admin allows it?
-
-Found by code inspection; compile tested only (W=1), not tested on
-hardware.
----
- drivers/accel/ivpu/ivpu_ms.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/accel/ivpu/ivpu_ms.c b/drivers/accel/ivpu/ivpu_ms.c
-index 489ab51d3341..2d19b089792a 100644
---- a/drivers/accel/ivpu/ivpu_ms.c
-+++ b/drivers/accel/ivpu/ivpu_ms.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <drm/drm_file.h>
-+#include <linux/capability.h>
- #include <linux/pm_runtime.h>
- 
- #include "ivpu_drv.h"
-@@ -46,6 +47,9 @@ int ivpu_ms_start_ioctl(struct drm_device *dev, void *data, struct drm_file *fil
- 	    args->sampling_period_ns < MS_MIN_SAMPLE_PERIOD_NS)
- 		return -EINVAL;
- 
-+	if (!perfmon_capable())
-+		return -EACCES;
-+
- 	ret = ivpu_rpm_get(vdev);
- 	if (ret < 0)
- 		return ret;
-
-
-
-
+Regards,
+Laurence
