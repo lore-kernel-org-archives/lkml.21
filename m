@@ -1,63 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796846298;
-	b=nvoeSSWLRS5/eBDDtKEmwquaoWiSlv4vZlGwTKnC4Qa8kuMYBGZJUGAvLLUSzA9+RArZ
-	 7m20g2bH+kZZAh8IUk9ywdSccOvdXBJQ155Jce3XPDq7pxrJ/OqFkboN2qkTLYOdVnHeU
-	 WgP1SUVZciWD+Yjk1BKbVQXclP3wfxMbZpfYiE62UU13JiDsxiHwVDlQS+G/c8OAyjv4C
-	 Lc5/wbqZqD3ByfjcOwtx5LrzOfl8zwq+pzTz+tzrDhn30+OhRXd2xDJFxyw3xLfYmm9Eb
-	 di6BPjWV5I3I/wW0+SGFZfjQ6BdP3d7OxVAkK2FFG7Utzlo4TvSPwd2KYXCbWgQPwAg==
+	b=JQKWPwNjAR7zDhPTNCF/raeBtxTSPkFw0SSvgzvT+MOH6ack9rxSdonwrW82zCHy/6fa
+	 UZQYCCPHDk0induF3DIUggBRsvPOh3tHiTiB1LYo0o4Xv/8AVLPfVwK3B6lsykuAz8EWL
+	 6oF5+TIqdUVvijnvWzDnHzOrSQzMgKV/wnisviz2r3qGo2ZKtC8152FQcrZ+WlBzdTT+1
+	 dwqohG+NtBYeQulXCZojCdbuNqVGUbFef3zd18CD7+RDKBl+97ggISIkzj/sSp7jCxqWb
+	 uNtbHRrjw1LaW39FTvGcR2pzMykYOl6u4w9r3jLXqz9UAnJ5OQSVr2nL7IcSohyaTOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796846298;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=b4XGL0yQes9gbi8OaddPtmZu1kA7unXRhrCVp8G6yt8=;
-	b=QuQxWnBtkFUqOGjVJr/1bPsBiivEITopPDzgIBjjwRAz6oN2HdxCFBDo58ibU/puc7yz
-	 yvE6iiFy9tGQq8Q3JVl8aKvmTMuPIIZEvx3NAePKeCMqAJuymy32SdGIe6TXZzZ83kkNZ
-	 CVEvfRseEt9vZyGpGstAN3muyFQAce8vwW+GBQ049WLUM11hkhDcK+lBaFh2KYA58Yvmm
-	 26jswylE6zm9+IK3/LKEYqMa+LPX1byuA20RgX9I6sbLC7NcI9l4ud/7oR5f8WceacUX3
-	 AuKXtGV7fHNQ+OiNV7iZx1uVbu+YXKk1mXMFSnsFSq54ryUvvvxoe2PjkFqXBztoqQA==
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=ElpRuOhqvKq9NFIRlqV02bRsuLT3vzW2UBgdCVOWxyk=;
+	b=JixtORJjs95zWErq+7nWQrotFCLAljK0d7orhtBdd3AYNgHjQHXeg/vKIv1wEu3C2Mjn
+	 Pv6pkDMGXFr1myXAP16/ktGtOgThpnN/3AqMAN0icTt0H/dBlzs0GRaJoizaKRO7dNYZ3
+	 fXhLXZfIZ+IjewlLOfKWpOHAmgKpwWJsm9Gfy+57D+MRxnXokNuUDbZUllCUtirelC5g7
+	 oUk1RitcVa1YYdu8o6ukH0tCWfyzsZSx/aXIkxz8X3xpN/fP+CuX9cFxctbEm+zczoUeX
+	 /Lgzcq7fp4VYJFHoVBuKvxmcqT5CoaJWvhc3NA9zn/7SKuq0xeyCkZRtKFelpSwHxhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7kYrhZL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VGbkG8/p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297CB606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B73606A680;
 	Wed,  9 Dec 2026 19:58:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c7kYrhZL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214661F00A07;
-	Wed,  9 Dec 2026 19:58:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGbkG8/p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 895051F00A18;
+	Wed,  9 Dec 2026 19:58:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796846298;
-	bh=b4XGL0yQes9gbi8OaddPtmZu1kA7unXRhrCVp8G6yt8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c7kYrhZLsdee8A4r0LIr8DqAKTuwPjouxbpZ4v2qeQixdnSsa40ySrueWLBXTAgNV
-	 iGVvIWEVerwfdXrgne3C74IkG3cUMQLnC0BE3gFEmnK1dqqNdcdXOx73dLAbvb9vHM
-	 UURZ/kVPVtkljP8TH7dm6Kg3TQL4oUfLxHwBHXFcoIikFujjaTTgW7RS4eTqg/EI0S
-	 RPv7BkcMfcC8Liem2UyeZMJvRDaC9y3I3Je8LCCfGWU4ecr03CkiT4FLc/ept9n2+M
-	 fgSbieReqkXuvVsueG8RLJ7c0Pr8fbjO1WocD+dR5uC+5Bf8/+1joxlbIdGMw7BUrj
-	 lOv0nuYg4R5mQ==
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	sashiko-bot <sashiko-bot@kernel.org>
-Subject: [PATCH v8 2/5] perf annotate: Guard the code-with-type setup in symbol__annotate_fprintf2()
-Date: Wed,  9 Dec 2026 16:58:02 -0300
-Message-ID: <20261209195805.31443-3-acme@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209195805.31443-1-acme@kernel.org>
-References: <20261209195805.31443-1-acme@kernel.org>
+	bh=ElpRuOhqvKq9NFIRlqV02bRsuLT3vzW2UBgdCVOWxyk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VGbkG8/pdjE4m/4y2lxifw6Tcg5mZj17Yv2aQtSSedKYNfpZ+yOd+843JtxO1GFSt
+	 lxPCMN+Uy8hAjQOzMHEadQoHyOKb6FOwPxSLNDatjsmDCWglQPB/nzfDMZQLua+91V
+	 FyUdKSD81p9ipkCXIw76LqSum/xkjV1LMxmHMinZtCjASKZitoCwBPqbCrGGWtjVh9
+	 DV7tIfXMXyuKl4YeCiJi9pQL0wdvS3A2Dgate2xmXAmDf6AgkHSLXVjzcZoUkkfP0a
+	 lY5KQ53nIeFfwU+mByOaA8mooJpHyNRMfR20x4Tm2OTbb5VnqtyEUSINiw6l/H34QH
+	 lc/h5X6iCPT+A==
+Subject:
+ Re: [PATCH net-next v7 2/3] net: mdio: Add Cortina CS7542 bus controller
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 19:58:17 +0000
+Message-ID: <179684629709.3148.1832768443429760785@kernel.org>
+In-Reply-To: <20261207-b4-cs7542-mdio-v7-2-6c0301b27eaf@gmail.com>
+References: <20261207-b4-cs7542-mdio-v7-2-6c0301b27eaf@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,46 +65,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Arnaldo Carvalho de Melo <acme@redhat.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-With --code-with-type, symbol__annotate_fprintf2() loads the arch and
-the debuginfo from &apd->he->ms unconditionally: when the selected entry's
-own leaf is unmapped (he->ms.map NULL) while a mapped callchain frame or
-branch target is annotated, map__dso(he->ms.map) dereferences NULL, and
-the ignored map_symbol__get_arch() return leaves apd->arch NULL with
-apd->dbg set, which annotate_get_insn_location() then dereferences.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Check the map and the map_symbol__get_arch() result before loading the
-debuginfo.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-254905@kernel.org
-Fixes: 7dbe89ca3d5496a3 ("perf annotate: Add --code-with-type support for TUI")
-Cc: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
----
- tools/perf/util/annotate.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- [Medium] After a timeout, the driver can return data from an earlier,
+  timed-out transaction as the successful result of a new one.
+- [Low] The switch out of automatic PHY polling at probe does not wait
+  for the poll engine to go idle.
 
-diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
-index 8683c3fde4e70e45..0ae9b2a41e446a2e 100644
---- a/tools/perf/util/annotate.c
-+++ b/tools/perf/util/annotate.c
-@@ -1636,9 +1636,9 @@ static int symbol__annotate_fprintf2(struct symbol *sym, FILE *fp,
- 	};
- 	struct annotation_line *al;
- 
--	if (annotate_opts.code_with_type) {
--		map_symbol__get_arch(&apd->he->ms, &apd->arch);
--		apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
-+	if (annotate_opts.code_with_type && apd->he->ms.map != NULL) {
-+		if (map_symbol__get_arch(&apd->he->ms, &apd->arch) == 0)
-+			apd->dbg = dso__debuginfo(map__dso(apd->he->ms.map));
- 	}
- 
- 	list_for_each_entry(al, &notes->src->source, node) {
+--
+
+net: mdio: Add Cortina CS7542 bus controller
+
+This commit adds a platform driver for the Cortina CS7542 MDIO controller,
+which provides Clause 22 read and write access. At probe time the driver
+switches the controller from automatic PHY polling to software-initiated
+transactions and keeps the MDC prescaler set by firmware. Each transaction
+polls the completion bit with a 10 ms timeout.
+
+> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
+> new file mode 100644
+> index 0000000000000..48d755bb74498
+> --- /dev/null
+> +++ b/drivers/net/mdio/mdio-cs75xx.c
+> @@ -0,0 +1,128 @@
+
+[ ... ]
+
+> +#define CS75XX_MDIO_POLL_US		20
+> +#define CS75XX_MDIO_TIMEOUT_US		10000
+> +
+> +struct cs75xx_mdio {
+> +	void __iomem *base;
+> +};
+> +
+> +static int cs75xx_mdio_wait(struct cs75xx_mdio *priv)
+> +{
+> +	u32 val;
+> +	int ret;
+> +
+> +	ret = readl_poll_timeout(priv->base + PER_MDIO_CTRL, val,
+> +				 val & MDIO_CTRL_DONE, CS75XX_MDIO_POLL_US,
+> +				 CS75XX_MDIO_TIMEOUT_US);
+> +	if (!ret)
+> +		writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+> +	return ret;
+> +}
+
+[Severity: Medium]
+What state is the controller left in when readl_poll_timeout() returns
+-ETIMEDOUT here?
+
+Nothing aborts or resets the frame that is still in flight. The register
+map also has no busy bit that could be checked before the next access. The
+next cs75xx_mdio_read() or cs75xx_mdio_write() then does this:
+
+    writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+    writel(..., priv->base + PER_MDIO_ADDR);
+    writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
+    ret = cs75xx_mdio_wait(priv);
+
+Suppose the timed-out frame A completes after transaction B has cleared
+MDIO_CTRL_DONE. Can A's completion satisfy B's poll?
+
+If so, cs75xx_mdio_read() returns PER_MDIO_RDDATA as a successful result.
+That value belongs to A's PHY and register, or it is corrupted because
+PER_MDIO_ADDR was rewritten mid-frame. In the same way,
+cs75xx_mdio_write() could return 0 even though its own frame never ran.
+
+A timeout here means the frame really did not finish within
+CS75XX_MDIO_TIMEOUT_US, because readl_poll_timeout() checks the condition
+again after expiry. One way to get there is a firmware-set prescaler that
+gives an MDC below about 6.4 kHz. A 64-cycle Clause 22 frame then takes
+more than 10 ms, and the driver never checks the prescaler field. If the
+frame time is between 10 and 20 ms, every other access could return stale
+data as success.
+
+This depends on two things the driver can't confirm without the
+datasheet: whether the controller still sets MDIO_CTRL_DONE for a frame
+that already timed out, and how MDIO_CTRL_START behaves while the engine
+is busy. Should the engine be reset or quiesced on timeout, or confirmed
+idle before a new transfer starts?
+
+[ ... ]
+
+> +	/*
+> +	 * Select software-initiated accesses instead of automatic PHY polling.
+> +	 * Read-modify-write preserves the firmware MDC prescaler in bits 31:16.
+> +	 */
+> +	cfg = readl(priv->base + PER_MDIO_CFG);
+> +	cfg |= MDIO_CFG_MANUAL;
+> +	writel(cfg, priv->base + PER_MDIO_CFG);
+> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
+
+[ ... ]
+
+> +	return devm_of_mdiobus_register(dev, bus, dev->of_node);
+> +}
+
+[Severity: Low]
+After MDIO_CFG_MANUAL is set, does anything wait for an automatic poll
+frame that is already in progress to finish?
+
+The comment says firmware may leave the controller in automatic PHY
+polling mode. Probe sets MDIO_CFG_MANUAL and clears MDIO_CTRL_DONE back to
+back. Bus registration then starts the first PHY ID reads:
+
+cs75xx_mdio_probe()
+  devm_of_mdiobus_register()
+    ...
+      cs75xx_mdio_read()
+
+An auto-poll completion that arrives before the first manual access is
+harmless, because cs75xx_mdio_read() clears MDIO_CTRL_DONE before it sets
+MDIO_CTRL_START.
+
+The case that matters is a poll frame still on the wire when the first
+manual MDIO_CTRL_START is issued. If setting MDIO_CFG_MANUAL does not
+abort that frame, could the manual transfer overlap it on the bus? Could
+its completion satisfy the manual MDIO_CTRL_DONE poll instead?
+
+Either way, the first PHY ID read during bus registration could return
+the wrong value, so a PHY could be missed or bound to the wrong driver.
+This also depends on hardware behavior the driver doesn't document:
+whether auto-poll signals through MDIO_CTRL_DONE, and whether setting
+MDIO_CFG_MANUAL aborts the current frame.
+
 -- 
-2.56.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-b4-cs7542-mdio-v7-0-6c0301b27eaf%40gmail.com
