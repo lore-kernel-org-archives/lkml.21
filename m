@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796816058;
-	b=gtFkHGMXDIuDopZu6fdCafkVNJe2CJNvH13bklDFol+avg5Qq/NIlOoOCbKf2OkX3g0/
-	 fNH2cHTHNP0qsy6XK+s1Ec8nkdLQ4BfPOUWacZEvrHHvhnmIC2ceCcbIq/q+5BXItyrdi
-	 oARUfkARnyuAB1WiSczyLwBSraieJrjdPP5dETe2vlXtysndyBjPuHAKdYJQFBdHblCiH
-	 muXHYBdnvVunWguHeY51lCrLOzWEZ2u64ppOYt1a9h1O8ft3iOJe7wYaXuozj0JXPBefQ
-	 hC3lixMsgPXgqX9MNlV3aOywVJp2L+szMyTD9AAn74j1NRs1Jd0DM/N/aX+pXXHqr2g==
+	t=1796816061;
+	b=QGaKwY7lPVR6qwYAkcHO50MbyNhtprG3eYsa+blL+MiAsLZxtS+E1Bbu0U/f1Ck9ysyD
+	 k//87x+1fkNpJBRYypVxbMoRMVgbYKk+h5N88+CbBv0b+IMive5lORoAEG17ztZWz91ay
+	 BGzFuTSB3/jqkPi018RlwsyTY+7tzAqAuLrUn0LK3jlcfOSBP1wN1PKqyDf9HKqRXLvDA
+	 yNZVYk5/riz/deIMXPSw9rUNdGUFSem5uJR3OpTPC31loAL80G/TVUpz1A+Wq2kKpgIls
+	 VY1553aPl6CqZ4o5eF6QA1McE/CuouMmqOHQfZ+MRd7y4L5xYNS4NBbd0IJ5Jo+r+Fw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816058;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
-	b=s8aibgqUGvs3e9Ec5CGNch6cB9XjRFttGVEYtxhWNC9jJsJwuRV21XD55v06woTst3CI
-	 zV3OcWWHm+DGTAWaf2ktL1bYiet96T4w5xf72erIWSKXeMr1NHAmNo38QDUzN6P4JyFSS
-	 ++WZ0LYhQZFCkcfg/Mu8XRp4ociPnuWM+F+tvKZR2VrVLDACNEjQ15q4Q8bQBxdzIXh9a
-	 bUa9qnQ/34Swo+uZ2xKTUenVcJJw0mujOESPqrkQlE1kDL9dMzcHZNKiQflC5bgYkUwTu
-	 eYtsWlAx6PX0Z9A46R2yy1KQ2zd65K3VdXEVo4sE2MIZ68KfL97Qcc05l1upbuICMzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816061;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nnlyy2kdPj3dqlowx/ZW04Th8h0Xra2lJTwVIGx1/IY=;
+	b=BFBozuamHRdKys78tvcnhZ2eWsEpRQZP2fkyMj9GOJcWLQYLDYNQnJbTQvCcHLxZEw/V
+	 5SenqkoDnUrsH6InNrxDA6iVlVOaudSPjArHHN12m7oC8Vv8KSl+guGlBjQn95hVu5ArF
+	 RD3pwrQ62KcPzMarBc9OJIbsmICYSvZ2vMRkPgrBZ4IdhJUDzXtrI/zh5WJmfrgKb05A+
+	 gPKyqj11630CsqkOsTFFEomOPj4g6qYyLWuIKsWsFGhPONFElxgnkTdU56fgWxyWXKsz4
+	 X1BP+0iyqjF42DdQr53x7n3VWaSl6IBpRhLaWhUEaT1XFQegekjN7zPo/Q2Kdnq+JAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FTqdx4SG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hp2iPRTW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79134606A68A;
+	Wed,  9 Dec 2026 11:34:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hp2iPRTW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796816061;
+	b=KBlRuMrJ+hCGIQPs0wRE4jeTLcURZ7Lb2lxgvwZLPuHxbxeFuEbCltuwMD15vtSbuYl3
+	 jUVQ7+opem1AuoT7XSc+XVRPAhRdoChbAH6FV5AnPdWXSlYG3A8L7jgoveBzae1pF150D
+	 dPzVUV33J/c4qg07mNa9peh9CXgjAM6Uh38O+OgpEZJK8UqTpYtIeL2LJyMMoDk0qMWtp
+	 P2w5S7j+AcaoV3vVoqG+5HC3bx5jJLRGK+uJmLupERHw6WPNgcHBViTrDJqTFIfFuMy0B
+	 9wqyboSEGiU9S3Hu0rHKnhBt7hsm02MzZsMfvbzd+UarN7sWf8yS7a5htGP/jFBtksQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796816061;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nnlyy2kdPj3dqlowx/ZW04Th8h0Xra2lJTwVIGx1/IY=;
+	b=qgQ8ke8E9H7ezeYpW9cwYceApUVEsrsZ+XXkGFo+TyI3UFLuBcY61ihQmwtR2sZOb44F
+	 zom+1j7BDl82mKEW0NsFK6p40NfRsiw3FAwXqbF37//oYNZwO+fKnsGvPjQWyGg+a7dNZ
+	 J4MRAo88Z8c3dj/RXkQjytPMXB3TfnU5kR0lvB9uoklwaeNzu94dhiS4FFq/n43Oc2VcI
+	 cVYPNnU0fYtVNZLhP2Ju140zxoOm/A9yerhJmB2kJxOs8u3FfYaDNcaoVM5/grTQufaD4
+	 Bvwlyv3bz4K/draTO6Kt4JuRmFloteZbRDsN4lu9BeZqPLy5km2TVHExPHcb4TdSV4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25E2606A32D;
-	Wed,  9 Dec 2026 11:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25E2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FTqdx4SG
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 88FBF201460;
-	Wed, 09 Dec 2026 12:34:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816054;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
-	b=FTqdx4SGpmNxyEU2D6YnlwiH+4sYz+bQ06/wqmyQSUHsluKDMvkK0WRMr4zaK4UqHe0qZw
-	GaUUEot10pfClBT9BrzT/Kt9o7X8xvZAdPF96ltqRlIpF1SOhsFnoGwPtOTqiKM6+NDgYs
-	0kWXErax0q9JnXNPmaHJwTrQ24j/N8DWKNEvU4jpkvMaS7j01Rmvr4KI0NN12eZ6dWuUJf
-	Hvkbp97oV1+/V3jUYX+4mWelMf3MMHSzwqOdGU5PMGWAaGX7cjEaGk7P4gGpZY1JmV0deh
-	d37Tp39kh3zMq+AeJDW7VJLdtNjw5frOp8xO2VncPVdEsqbriM7tIDsiatrw8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816054;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TP4Xz+EmNuBgc8td508Te5Xu3xs+UPhF/sNORvvWvL0=;
-	b=HZX7zVpjk9JYenTP6XFttpZlRwa3zR1piBaGC84xJd3eDEKvUvFxS4f8eV/ZrvwYOc22T0
-	e+sWTXjKOz+UfI3LNM/jKI/TYVzAPQ6y/6KPldlnGSjImMq36PWlVKldA6HRiy/II/WmVg
-	n4514LpIVYTnZFoREqpo8QVmXVGryR9Z32It/QrUhj7lOezW/pzk1WXY6kgmRlqDm0hPBR
-	DprW3J6MpB7GC66m25SkjWdQIck5boEM1PrRYM7cdWRCFlO/tvTqR4odN878UIi3dCL1SO
-	U6YSS6lXU36xes8Pi7mgAXFwflcBseNkXTQfSQq2WiauBhP1zedb5VSKtDWnww==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796816054; a=rsa-sha256;
-	cv=none;
-	b=X80jtzpw6MKnQSMd5kIbD4tKjp+VcvMYMpIu+xqzuxvqxbEYvaXrtp+Cczk72nKEG9ovJr
-	R+bRzTEOHAD1sw1xbzJnrRxIhpJd/Iyy2CUy2WMcgB+9/NGJgY3kc4eKM05+BI7Z6isFpH
-	ktErWjuj6YYGwxk+Np6z7Dtm/HWDqzWTp7nrxkDn3XD6xsXUFqT+NZC2VYHUkyJHHDabdn
-	bPNr4HtYoNrfTBat4nPtHkB4SISV8FMQE3pyC9wMgnZdbj6mJe7hjOkra0TdbGwshoPHwW
-	OfPqE1/g70a43kCmloLuJgLdGt91RsSzdLBpE7FFxC5rDzYQX99V0QJ4RC7giA==
-Date: Wed, 9 Dec 2026 12:34:14 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
- <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
- <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 80B3F1F00A06;
+	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796816061;
+	bh=nnlyy2kdPj3dqlowx/ZW04Th8h0Xra2lJTwVIGx1/IY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hp2iPRTWQEU8s4/CXkI2NOPLgGrWkE5LHV0By+S7E6nE+YF0lhs/84FwAEHQeujW1
+	 qVnGFkbKxxURVjkdzc8PqkFN4AMivTeKpJpJvMVd/FCPTaQmAZPezY+V65mPNlEQz1
+	 EsymIZfMGwMluEkdbCfe9WwZFfDwZHZLJH1QDVuLUXNxAUi3DbtuQzQBGO86G1QquL
+	 7kGEhZmQrcaSPTf8gAhjgcpIeJfBH+u82rRw8azR2xZZjU0ZhIpT9wWiz0s3oDmGFR
+	 mIeGawYXvQoRRfn2i142DqtRWI4osSrTx9pZ07RNLb/zLyAkQc/tGXkoT1SrnAOHnb
+	 /GHEKX4k47geQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 10F0651886;
+	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
+From: Shunsuke Nagashima via B4 Relay <devnull+shunsuke.nagashi.ma@kernel.org>
+Date: Wed, 09 Dec 2026 20:34:05 +0900
+Subject: [PATCH ath-next v2 1/2] wifi: ath10k: skip disassociation down for
+ a station vdev that is not up
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,71 +83,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gkfritk3zjevvtij"
-Content-Disposition: inline
-In-Reply-To: <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-ath10k-series-v1-send-v2-1-d46cc978b62e@nagashi.ma>
+References: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
+In-Reply-To: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
+To: Jeff Johnson <jjohnson@kernel.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+ James Prestwood <prestwoj@gmail.com>, Conn O'Griofa <connogriofa@gmail.com>, 
+ Tawheed Makhdoomi <_@tawheed.cc>, Michael Auer <mick@yoxcu.de>, 
+ Fabricio Akio <fabricioakio@gmail.com>, Orel Fichman <orelmz@gmail.com>, 
+ Shunsuke Nagashima <shunsuke@nagashi.ma>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816058; l=4541;
+ i=shunsuke@nagashi.ma; s=20260927; h=from:subject:message-id;
+ bh=Lv5z//cJo5HQ6MgR6EpCjicOoEUz9XW7PSU5XaEpiSA=;
+ b=GJLyT1jxKOA4W/dh2ar04eVn3rXMSaMdmm6ZDnh7lOmUIXMlcGL1/LtcTGV5CORe5zgburar1
+ Gm0RcPlvfpKCldRjfTG8+0dyqSxz+FhBhjA1tskcQ6SpzWjIiYdKa8L
+X-Developer-Key: i=shunsuke@nagashi.ma; a=ed25519;
+ pk=5WP8Bzifiy3DFoCeQ1lLy2osPmlNAkq71Un7ly9lbpk=
+X-Endpoint-Received: by B4 Relay for shunsuke@nagashi.ma/20260927 with
+ auth_id=1069
+X-Original-From: Shunsuke Nagashima <shunsuke@nagashi.ma>
+Reply-To: shunsuke@nagashi.ma
+Content-Transfer-Encoding: 7bit
+
+From: Shunsuke Nagashima <shunsuke@nagashi.ma>
+
+ath10k_bss_disassoc() sends WMI_VDEV_DOWN whether or not the vdev was
+brought up. When mac80211 replays the station state during
+reconfiguration, it can call it for a station whose connection attempt
+is still pending: the vdev is started but not up, and the AP peer
+exists. On WCN3990 firmware WLAN.HL.2.0.c10-00459, a VDEV_DOWN while
+the peer still exists makes the firmware assert.
+
+Send VDEV_DOWN from ath10k_bss_disassoc() only when arvif->is_up is
+true, and log when it is skipped. The next patch brings down a station
+vdev that never came up after the stop in
+ath10k_mac_op_unassign_vif_chanctx().
+
+Normal disconnects are not changed. With this patch and the next one,
+in a CONFIG_ATH10K_DEBUG build, no DOWN was skipped in 5 WPA3 cycles
+(4 of them with an association rejection with status 30 first) and
+5 WPA2 cycles, and each normal disconnect sent exactly one VDEV_DOWN
+from ath10k_bss_disassoc(). The change is not specific to WCN3990, but
+only WCN3990 was tested.
+
+Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c10-00459-QCAHLSWMTPLZ-1
+
+Tested-by: Michael Auer <mick@yoxcu.de> # OnePlus 6 (WCN3990)
+Signed-off-by: Shunsuke Nagashima <shunsuke@nagashi.ma>
+---
+Notes:
+
+- This patch was run on the device only together with the next patch.
+  The path it changes was run in a CONFIG_ATH10K_DEBUG build: a hardware
+  restart through debugfs while an association was pending (waiting
+  after a status 30 rejection). With only the next patch (the same code
+  as in this series), the firmware asserted in the VDEV_DOWN from
+  ath10k_bss_disassoc() 29 of 29 times. With this patch added, it did
+  not assert (0 of 5), and the down was skipped each time. The debugfs
+  restart path itself gives SMMU fault and IRQ warnings, with or without
+  this patch.
+
+- v2: rebased on ath-next after commit 0517d60096ee ("wifi: ath10k:
+  reset TXBF before taking the vdev down on disassoc"), which moved the
+  TXBF reset in front of the down. The lines this patch adds and
+  removes did not change, only their context. For a vdev that is not
+  up, the driver now sends the TXBF reset and no down: the same WMI
+  commands as with v1, where the reset came after the skipped down.
+  The device results above are from v1 on the test kernel below, which
+  does not have 0517d60096ee. v2 was only build-tested.
+
+- I tested only WCN3990 (hw1.0 SNOC, WLAN.HL.2.0.c10-00459). Michael
+  Auer tested v1 of this patch and the next one on a OnePlus 6
+  (WCN3990, WLAN.HL.2.0.c8-00050) with a 7.1-rc1 based kernel. TDLS,
+  P2P client and multiple vifs were not tested.
+
+- Test kernel: a v7.2-based kernel on a comma four (SDM845) that also
+  carries three out-of-tree ath10k patches (MAC address, in-order rx
+  A-MSDU, SET_KEY wait).
+
+AI-assistance disclosure:
+
+I worked on this with Claude (mainly claude-opus-5-5 and
+claude-fable-5-1) and Codex (gpt-6-astra). They helped go through the
+logs and sniffer captures, draft the code changes and the debug builds,
+and write the English of the commit messages. I reviewed the code. All
+device tests ran on my own comma four, and the results above come from
+those runs. For v2, Claude (claude-opus-5-5) also did the rebase onto
+ath-next and the build checks.
+---
+ drivers/net/wireless/ath/ath10k/mac.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
+index 249d12216983..c10587b1a377 100644
+--- a/drivers/net/wireless/ath/ath10k/mac.c
++++ b/drivers/net/wireless/ath/ath10k/mac.c
+@@ -3203,10 +3203,21 @@ static void ath10k_bss_disassoc(struct ieee80211_hw *hw,
+ 		ath10k_warn(ar, "failed to recalc txbf for vdev %i: %d\n",
+ 			    arvif->vdev_id, ret);
+ 
+-	ret = ath10k_wmi_vdev_down(ar, arvif->vdev_id);
+-	if (ret)
+-		ath10k_warn(ar, "failed to down vdev %i: %d\n",
+-			    arvif->vdev_id, ret);
++	/* During hw restart reconfiguration, mac80211 replays disassociation
++	 * for a station with a pending connection attempt. The vdev is started
++	 * but not up, and the AP peer exists. A down then asserts at least
++	 * WCN3990 firmware.
++	 */
++	if (arvif->is_up) {
++		ret = ath10k_wmi_vdev_down(ar, arvif->vdev_id);
++		if (ret)
++			ath10k_warn(ar, "failed to down vdev %i: %d\n",
++				    arvif->vdev_id, ret);
++	} else {
++		ath10k_dbg(ar, ATH10K_DBG_MAC,
++			   "mac vdev %i disassoc bssid %pM skip down (not up)\n",
++			   arvif->vdev_id, arvif->bssid);
++	}
+ 
+ 	arvif->def_wep_key_idx = -1;
+ 
+
+-- 
+Git-157)
 
 
---gkfritk3zjevvtij
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
-
-On 09.12.2026 11:07:45, Zelong Dong wrote:
-> =E5=9C=A8 2026/12/9 18:42, Marc Kleine-Budde =E5=86=99=E9=81=93:
-> > On 09.12.2026 10:37:24, Zelong Dong wrote:
-> >>>> +static void flexcan_top_level_init(struct flexcan_priv *priv)
-> >>>> +{
-> >>>> +	u32 reg;
-> >>>> +	struct flexcan_top_regs __iomem *top_regs =3D priv->top_regs;
-> >>>> +
-> >>>> +	reg =3D FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
-> >>>> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
-> >>>> +	priv->write(reg, &top_regs->ts);
-> >>>> +
-> >>>> +	reg =3D priv->read(&top_regs->ctrl);
-> >>>> +	reg &=3D ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
-> >>>> +	reg |=3D FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
-> >>>> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
-> >>>                                                                 ^
-> >>> Please define a constant for the "2"
-> >> sorry, this is a bit misleading, it should mean a count for glitch,
-> >> which is a pulse width which will be filtered.
-> >> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
-> > That makes sense. How did you come up with the value 2 here?
->  =C2=A0count =3D <3n * filter_clk_period>
->
-> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, count =
-=3D
-> 2*3*12.5ns =3D 75ns.
->
-> value 2 is a typical value.
-
-So the value depends on the filter clock rate?
-
-At 8mbit/s a 75ns glitch filter would be half the bit time, right?
-Should it on the bit rate, too?
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---gkfritk3zjevvtij
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxk8swAKCRDMOmT6rpmt
-0qdMAP9bYNZ1ngVrUtOAWtwtbHNooLwk8CUa3znTAH2AXUM3zgD/Xc7Xzlo9k9sy
-1LFTAKLbYO6O16CeacRfwUe12WtyjQk=
-=8SIX
------END PGP SIGNATURE-----
-
---gkfritk3zjevvtij--
