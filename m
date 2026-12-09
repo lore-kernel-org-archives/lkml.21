@@ -1,126 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852248;
-	b=yY/TbSVlmTf1tPFVvHe4AjWhRFu9DLQUPLr3Lyu400OsWX6+nvDVwp0E2hB0wZZLh6Dp
-	 orHSz5bkxWuxYZo/KKEksOXRUpvXzfD9/OvmUZVR6vY8fjR9v0pJNFABxGFDi6TaUsIWR
-	 yhxI5C2jVg6f7EOyAZyjYpBrYomojj8Ffo+4Ut0mRGEiv3NaY2DmhmZ4pJ3wI7fUP/B/w
-	 tGcB9EKPqJ5PsWe8GKszMY6tTlEctrTVYMODBikXS0vWW7OZUw99cTInj5VXSUp/FaQkV
-	 wd08NFpyw577A9mk3YaJRLqO2jpk48RN3uEvgruBhMeAbRnKmnpwrju8HGBJtAKLJng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852248;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=gXwU08ysulykI2tpHQVSwqRheuMXPLObpw7VYXBaDgU=;
-	b=ag/WIJoFjDq2cpdveXjQFismuzflfnn8qBCZ2/2alSQgkzarDE1S1lEIgVuZyuWFcBB0
-	 deM5kmr5zpRrm0f7cQm/2jBv/TCrz+ePGrLA0tW6uYNOOybYn973xRCBGEsbNu2td2260
-	 bDecV+Jx+sZ6OW2VtBf28AyYyK+Iuq9z3qlzTFgz79Uz7UZpq3VQvZj90iqw1nsiJoMM9
-	 RSY9edGENeNc086J9+1Cq+w2HgsqkoDjJuMJrJirf3sns38f6YptTJYkJmq5s3lwiRAaq
-	 ddIdAzAw/giCUM2n/zWjr5cuCdBCCewUbjg3TdGs9DCSIzdw4PsusrsO09B7jN34UGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.com;
-	spf=pass smtp.mailfrom=fastmail.com;
-	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=V4xrzM7k;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="tePVX/fH";
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796852269;
+	b=NXnWFz1jxmw3EQy9jWtMXVffZalZxeoYKdDWvzlual0U0SXnJZR93kD9dxPD0Br/Gwvz
+	 pOLCXyhYGzy3tXOPDHhdPujWUcBPiFG2StvGP8kWPJ05Bm8siaC7Bjxg8KDjIXEPinITe
+	 Ys7bMahjMb0pXulT75xAd3sl/AbNXcpBvH9sjrIg9+vrpZLv2Asez90GeN/Tz8yq5OvRG
+	 QsVWgq4IMkzSgpX6kFDXFf4sxJWSYrMghYqgn1KEjwK458LgxH447+CRBnIAFO5LP27fW
+	 Ehc8H7s5FawwXjDQ+s/guzKx0djvZNtzTP4tmpl5MznyfuRHStcF6EQtikY/cLLaj1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852269;
+	h=DMARC-Filter:DKIM-Signature:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:From:To:Cc:Message-ID:X-SimpleLogin-Type:
+	 X-SimpleLogin-EmailLog-ID:X-SimpleLogin-Want-Signing;
+	bh=XWiPB9Tm8O2JfnIRrXNcU08og2Xj+xOpfhD5Na2/VkA=;
+	b=A2RaKkjJSAlq82Ja5jRi/RK5K4rYeGeRVPM/Bos+i45KM9ptLblUZPWU6p94DsY5H4FY
+	 LroV53R5UP89B20ejbTOZ3doIeqcOAfteafqtHAfdc5Dh41ynWhwcuOpDqP9TBr7Q1+AD
+	 rCa6bmPcN6ZGLCHXM44kH7SRlIRWrSK85ublYMkU/BG7Y8wLjcaMlwLOP+iaSMJ2tBloT
+	 8fx1QrTmvRgynVzyTvrEbT4oQnnBPQB9ugNjDGWw5CYNOWkL987hqDr95eqEiLAIs4in0
+	 68ewktXLRtN3Vf8Yy27xXP+TvGVjBSA4Y4ibgq6oDgQL5D8+Z0xyvuC35UiKvULEGtQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=8alias.com;
+	spf=pass smtp.mailfrom=8alias.com;
+	dkim=pass header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=epOpPC2j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=176.119.200.169
+Received: from mail-200169.simplelogin.co (mail-200169.simplelogin.co [176.119.200.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77464606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:37:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77464606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EFD606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EFD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=8alias.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8alias.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm1 header.b=V4xrzM7k;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=tePVX/fH
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfout.stl.internal (Postfix) with ESMTP id EBCC31D000F8
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:37:26 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Wed, 09 Dec 2026 16:37:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796852246;
-	 x=1796938646; bh=gXwU08ysulykI2tpHQVSwqRheuMXPLObpw7VYXBaDgU=; b=
-	V4xrzM7kBZZWACzgIx01KwYdWTZhKkSinAXOpOKUHZnLwW5kBQWHpHzr6rp4ws4F
-	1m4F4LBdhyKi7L3A4QC9XAZ4sowcZLvD78GGSbzcK5j3ODc/tLn24o3f8ZqsfmpQ
-	JtItCcbxRRDStTGUP7fZ09yA1NxE9jD9Cv86vxfjLCgitZhLjI8N1wN//ZjIdYup
-	Nrq78jXKzrgczBvntQt4RC0b8hB2t5cOwVxs2o+obCTv8v7FEq/uCnuKPXe968oV
-	KSutQJ5DPTxqGz1gbNohhRoj87Ih08hO4oYipHeSdSFNBuNiIYqBP0F98uhPn0Y1
-	SYnM65UkW9Fki6ArfJ2Y8Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796852246; x=
-	1796938646; bh=gXwU08ysulykI2tpHQVSwqRheuMXPLObpw7VYXBaDgU=; b=t
-	ePVX/fHIP6qzOrom9gwcdjr4KTNuuX4hjSWk6iGHNvvXiCDwZkbiVn63CxD4mGkS
-	+uGn9PJ5lauagKMkD9qrtmPGOIoRxY1WrhvyDuOs7+z8tZ2CDKvDcl/Fy1582lm5
-	NkHutUY4kwj7fC5XeX1ED+vZtAh5O7HHNybvDN7c8lObZqThRa9hnQ2IHwCaLg+W
-	oFOMYAP4VBmTSokb4ENFXzGNcGKsNYpOKn1AOkI+eaTL2zrjBJuFAn+lcwcZvvUY
-	2lyAtvI6J3mFWL/RPzEzmG+HnMraCy0MaCLQ4mPbkCtQkX6hcIHFDeecKmxABsu6
-	r5+b2XsBVx+CSiKqJJmfg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796852246; d=fastmail.com;
-	mf=PGp1YW5sdUBmYXN0bWFpbC5jb20+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:RW4ejMtl8Vz1cULHRoIqRNjfzY2yImjzr2D3Zl5vO5YZAWk
-	k6MmuJr6c7QqWYPbtJxVCo510MAJHLtrI4VTNhYlW3BMiGo9/yWVnDO1cOgsKpuO
-	1jC5hP+viBqVHgaXfyR2oeqL3s+YLiAQhwAysouH8v7HbyUx+4GglcdJVf2KXWlj
-	UqDshufk79wc0P+r41XaxilizdSYO/x3LRO/ZmlZJdzLnS2KgznVwj5wsXZwdW+4
-	Q2cM2g0J3OubAF729vBCpCSzRRoK0PyKEW0DaAEyUsAXuW4goSMp+vTRad70hQoh
-	htTpzFpEeyrCshT/TrWVHvKQQu9zIapx8w6vQuQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:N8ivQh5JW3hfY4gLgUcbnVbw+7tTMGPXZBcp5Zc0fP4=:yyBErDZznOdtGjYGwTOEMxlNm6OIZjHHSEbXUsVPesg=;
-X-ME-Sender: <xms:FcoZa4D9WLT_2VMD0XIM4nJL5oHQywOeFSU3Uc-bONjWxf6xPVUgaA>
-    <xme:FcoZa4X9xEjLDE2-TK9KtMdrpGRw1T7R4lYHOjj8fQsdyVKn7N_cZgt5mjLBNsRkm
-    0_7LmYnjLSe7-ii6UNJUPmpOJGtp7Mp7pantzdPOGX0sNMfTmePEl7U>
-X-ME-Received: <xmr:FcoZa2ClgrHgsTpidNQ_TyeZAl2Iv2v8pokJgAR_XkUgkMerFhdboCcKFAsQkycuPv33RFl4_iqtUSyUaLI>
-X-ME-Proxy-Cause: dmFkZTFLqOv9Q+N/BhXG5DPIZcnHHbZnOMQGBu1bVA4E9kuTi6bvkJdXMOQBhwkcA36QOm
-    kGnHIUVbizxgfRhxgI1dmFRK2GAEyFxh/Hncw/H1C4b/ZA6C8g0Ti+V6011J5B9HUwl5bb
-    MvkLgzhqGHp/yz9gSd4Z+zAo4tBoKcRrndf3esXNdXM/ec9B67poiaqpXh66vJu96RY8t1
-    rlOl56DhSg9i+D4/gr14LcORQhcCPmgMuj8vwYdYSrlHyDjilDl3vBwcELNfkW5y9ukZfa
-    +l2M405J9fHE4GQh74V8QzXAasrTEqG+xiAgLTLGGXah5T8pbZtF2Zz2FFJOctJBi8MjQH
-    m7/eNKFtalMW/KxLVbsTZZaWu7WAEs/SOdL3VLfHTvqeYLVuzI+fGH1gdKxUHY088anWhP
-    BRjalnpMeXzwxOfkhDY0WHQg8De53Awpk82l3kiV6aJeP01saR45aWAhBBIWYJMpYHos8m
-    ZLHhQxxE22GT4MQCCOmAeKmpZzT6hDGqF2j+lY6JFGTeqNyS9Js7w5yOGxSYuyeMtmT2gF
-    uG0CFOnEPVbihuNOc+r9lFfCy5EO13sJKCj9jETUJhAmBYDHEgWBgW6ogj+JMVQUAgvcJJ
-    YGHIqt77M8rmtL6OPWoXn+sp8HMKkhEuPftpBAf+xl3C55ars8oD/KRTcXdg
-X-ME-Proxy: <xmx:FcoZa7_3SvhmvsNgCXc7Y9eFT0tRhX0sPHzUJjGZoG9wOGO4V_YZ2w>
-    <xmx:FcoZa9EpgKCoD6lHFc8T20kUgipJgxz8724NctqITqdJWw9oNLEDSg>
-    <xmx:FcoZa5N6_GGrQ52wo9U5YqjNSW3ijtDTb_WaNrWRzZQjfn4dt0MGUw>
-    <xmx:FcoZa3fVNqto-pAQxfAYiw0_SZDEbV1xdeiQPhl0DD-EEKSW_Usf2Q>
-    <xmx:FsoZa4Ebo00DcM5ODY73l5HjQsX58_FeWwI3BtYGHvv_bksAoZsp2GAe>
-Feedback-ID: i80b64ba7:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 16:37:25 -0500 (EST)
-Date: Wed, 9 Dec 2026 13:37:25 -0800
-From: Juanlu Herrero <juanlu@fastmail.com>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
- syncs
-Message-ID: <axnJ4HOc_uKPQ21V@devvm8761.dkl0.facebook.com>
-References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
- <CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
- <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
- <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
- <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=8alias.com header.i=@8alias.com header.a=rsa-sha256 header.s=dkim header.b=epOpPC2j
+ARC-Seal: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626; t=1796852267;
+	cv=none; b=0LVm/PZvtKUtGMVsDG94Z5+/THS5Ua3bQfUaA0gfcLrngPFQYum0wUUTskFS7JhYLgpUaw5ayGBDjhkADgP7VL1IfZrBiFZDTfDbi53ZtZrx2fgO7f1p2cDEVx9iizlSTfsN+K4ViXUIcuQkB0mq1VSZyAu0veHJ19rwlrAfsE5B2iSSQvZEKEDPITR0gntSaehx4HDrYr95FNZ7nH4Gpc8bCX7kv7OB/XtAzad0ow0Omz0O23r3wAAw8fFcCQMGftYeMus2mPgMRcnmnWiZH/Yaor4+1+WJC4u2l+psMQOdOQ1TDm6XANv1Jx7GyMCAxHUxUC3UGEjeNHcYERj2iQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=simplelogin.co; s=arc-20230626;
+	t=1796852267; c=relaxed/simple;
+	bh=Ln0I21MBVHz7XnSYP1jpG0OvHu2w5iVGTepbs+CygAU=;
+	h=Date:Subject:From:To:Cc; b=hpjfLif1U8qR6MJHkJ/sBToMuQEUDjajKg9HSXMHYs8GIVOkZGgPZK0nkeblsvYdoAUoPDknT6xjLOwkb+/ejtY0gPq8LwS0n1pbREHQVZftFOzAwJHD8oH32BwCWMWJHbsSidNOlp4GLruwWPimlV6Dli13kg8cv7ePOJXoItbqRfghcRZuhY436RZbISEVhkIozWhOW0CC2zj6SHKIUL0tf7VrFOZLLj95IM5EeRvvJwihzedRmdCk19bURLWHLg7J8NxTtHr5jBejjDozAQhIXkhA2VlWkb2bMBy2lmCP0iwhUhAbQGWS3yDqN2nTfDH1p3/URF3scXotX7b3RQ==
+ARC-Authentication-Results: i=1; mail.protonmail.ch
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=8alias.com; s=dkim;
+	t=1796852267;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=XWiPB9Tm8O2JfnIRrXNcU08og2Xj+xOpfhD5Na2/VkA=;
+	b=epOpPC2jV/Nf2t0uN8Y10ygwhVnN7rrQpH2OmOJgtMZPuUGOEKngPuq1Ouu7mSjtGHpN5A
+	OQnXleEVvp4kkcCxZQ35iLNsO42DqRf6LF9owvIGJSjj5Uo6tF2hr+KMeDtVzvG5JaW9Eu
+	TgAK+wXrCVQPwjnNTPeKgkVU24bPXjY=
+Date: Wed, 09 Dec 2026 21:37:40 +0000
+Subject: [PATCH RESEND 6.12.y 0/2] Fix ioremap of addresses above 4 GiB on
+ x86-32 PAE
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,147 +61,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: =?utf-8?q?Radek_Marci=C5=88a?= <github.unusual340@8alias.com>
+To: stable@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,Ingo Molnar <mingo@redhat.com>,Borislav
+ Petkov <bp@alien8.de>,Dave Hansen
+ <dave.hansen@linux.intel.com>,x86@kernel.org,Andrew Morton
+ <akpm@linux-foundation.org>,David Hildenbrand
+ <david@kernel.org>,linux-mm@kvack.org,Arnd Bergmann <arnd@arndb.de>,Michael
+ Kelley <mhkelley58@gmail.com>,linux-kernel@vger.kernel.org
+Message-ID: <179685226611.7.829265824136840032.1847888462@8alias.com>
+X-SimpleLogin-Type: Reply
+X-SimpleLogin-EmailLog-ID: 1847888493
+X-SimpleLogin-Want-Signing: yes
 
-On Wed, Dec 09, 2026 at 02:38:09PM +0000, Robin Murphy wrote:
-> On 09/12/2026 8:11 am, Marek Szyprowski wrote:
-> > On 05.12.2026 00:07, Juanlu Herrero wrote:
-> > > Partial syncs may search many hash buckets. Track a conservative size
-> > > bound per bucket and skip those unable to contain the requested range.
-> > > 
-> > > The bound grows on insertion and resets when the bucket empties; ordered
-> > > map/sync/unmap lifetimes keep it conservative. Bucket locking orders
-> > > updates even when later insertions do not change the bound.
-> > > 
-> > > Use the full lookup for overflowing ranges and retry failed searches
-> > > that skipped buckets to preserve diagnostic selection.
-> > > 
-> > > Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
-> > > ---
-> > >   kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
-> > >   1 file changed, 47 insertions(+), 9 deletions(-)
-> > > 
-> > > diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
-> > > index f5605ac800fbe..e9d72e7dc5e82 100644
-> > > --- a/kernel/dma/debug.c
-> > > +++ b/kernel/dma/debug.c
-> > > @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
-> > >   struct hash_bucket {
-> > >   	struct list_head list;
-> > >   	spinlock_t lock;
-> > > +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
-> > > +	unsigned long max_entry_size;
-> > 
-> > This should be u64 probably to match the type of entry->size.
-> > 
-> > 
-> > >   };
-> > >   /* Hash list to save the allocated dma addresses */
-> > > @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
-> > >   						   struct dma_debug_entry *ref,
-> > >   						   unsigned long *flags)
-> > >   {
-> > > -
-> > >   	struct dma_debug_entry *entry, index = *ref;
-> > > +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
-> > >   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
-> > > +	/*
-> > > +	 * Wrapped ranges and misses after skipping buckets need the full
-> > > +	 * lookup to preserve diagnostic selection.
-> > > +	 */
-> > > +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
-> > > +	bool skipped = false;
-> > > +
-> > > +retry:
-> > > +	entry = __hash_bucket_find(*bucket, ref, containing_match);
-> > > +	if (entry)
-> > > +		return entry;
-> > > +	put_hash_bucket(*bucket, *flags);
-> > > -	for (int i = 0; i < limit; i++) {
-> > > +	for (int i = 1; i < limit; i++) {
-> > > +		unsigned long max_entry_size;
-> > > +
-> > > +		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> > > +		*bucket = &dma_entry_hash[hash_fn(&index)];
-> > > +		if (use_bound) {
-> > > +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
-> > > +			if (max_entry_size < ref->size ||
-> > > +			    max_entry_size - ref->size < min_offset) {
-> > > +				skipped = true;
-> > > +				goto next;
-> > > +			}
-> > > +		}
-> > > +
-> > > +		*bucket = get_hash_bucket(&index, flags);
-> > >   		entry = __hash_bucket_find(*bucket, ref, containing_match);
-> > >   		if (entry)
-> > >   			return entry;
-> > > -		/*
-> > > -		 * Nothing found, go back a hash bucket
-> > > -		 */
-> > >   		put_hash_bucket(*bucket, *flags);
-> > > -		index.dev_addr -= (1 << HASH_FN_SHIFT);
-> > > -		*bucket = get_hash_bucket(&index, flags);
-> > > +next:
-> > > +		min_offset += 1ULL << HASH_FN_SHIFT;
-> > >   	}
-> > > +	*bucket = get_hash_bucket(ref, flags);
-> > > +	if (skipped) {
-> > > +		index = *ref;
-> > Nit: Can we avoid starting the retry from the same bucket that has been
-> > already checked during the first, failed scan here?
-> 
-> Hmm, in fact maybe it's simpler not to view it as a conditional "retry" at
-> all, just an effective reordering of the search - we do one pass scanning
-> just the buckets for which size <= max_entry_size, then a second pass
-> scanning just the buckets for which size > max_entry_size, and in the normal
-> case we simply expect to have found something and returned early before even
-> getting to that second pass.
-> 
-> Thanks,
-> Robin.
-> 
-> > > +		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
-> > > +		use_bound = false;
-> > > +		skipped = false;
-> > > +		goto retry;
-> > > +	}
-> > >   	return NULL;
-> > >   }
-> > > @@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
-> > >   			    struct dma_debug_entry *entry)
-> > >   {
-> > >   	list_add_tail(&entry->list, &bucket->list);
-> > > +	if (entry->size > bucket->max_entry_size)
-> > > +		WRITE_ONCE(bucket->max_entry_size, entry->size);
-> > >   }
-> > >   /*
-> > >    * Remove entry from a hash bucket list
-> > >    */
-> > > -static void hash_bucket_del(struct dma_debug_entry *entry)
-> > > +static void hash_bucket_del(struct hash_bucket *bucket,
-> > > +			    struct dma_debug_entry *entry)
-> > >   {
-> > >   	list_del(&entry->list);
-> > > +	if (list_empty(&bucket->list))
-> > > +		WRITE_ONCE(bucket->max_entry_size, 0);
-> > >   }
-> > >   /*
-> > > @@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
-> > >   	}
-> > >   #undef DMA_ATTR_UNMAP_VALID
-> > > -	hash_bucket_del(entry);
-> > > +	hash_bucket_del(bucket, entry);
-> > >   	put_hash_bucket(bucket, flags);
-> > >   	/*
-> > > 
-> > Best regards
-> 
+From: Radek Marci=C5=88a <github.unusual340@8alias.com>
 
-Thanks to both of you for the feedback and I will incorporate it in v3!
+Both patches are stable-only. In these trees the x86 PAGE_MASK is an
+unsigned long, so "phys_addr &=3D PAGE_MASK" on a 64-bit physical address
+clears bits 32-63. __ioremap_caller() and __early_ioremap() both do
+this and map the low 32-bit alias of anything above 4 GiB.
 
--- 
-Juanlu Herrero
+Mainline is not affected since v6.13, where commit efe8419ae78d ("vdso:
+Introduce vdso/page.h") and commit d4a65302dd84 ("vdso: Change
+PAGE_MASK to signed on all 32-bit architectures") made PAGE_MASK signed
+on 32-bit. Neither was marked for stable. They cannot go to 6.6.y and
+older, which lack CONFIG_PAGE_SHIFT (added in v6.9). They do apply to
+6.12.y, but together with the i915 build fix in commit 8fd236b00fc1
+("drm: i915: Change fault type to unsigned long") they change PAGE_MASK
+on every 32-bit architecture, the kind of change that caused the arm32
+regression d4a65302dd84 itself fixes. So these patches cast at the two
+affected sites instead.
+
+Please apply to 6.12.y, 6.6.y, 6.1.y, 5.15.y and 5.10.y; the series
+applies unchanged to all five. 6.18.y and later have the upstream
+change.
+
+Reproducer for 1/2: i386_defconfig plus CONFIG_HIGHMEM64G=3Dy,
+CONFIG_VIRTIO_PCI=3Dy and CONFIG_HW_RANDOM_VIRTIO=3Dy, booted with
+
+  qemu-system-x86_64 -M q35 -accel kvm -cpu host,host-phys-bits-limit=3D44 =
+\
+    -m 5G -object memory-backend-ram,id=3Dbig,size=3D4G,share=3Don \
+    -device ivshmem-plain,memdev=3Dbig -device virtio-rng-pci \
+    -nic none -nographic -no-reboot \
+    -kernel arch/x86/boot/bzImage -append "console=3DttyS0 panic=3D-1"
+
+The extra options get the virtio BARs above 4 GiB with SeaBIOS 1.16.2,
+1.16.3 and 1.17.0. Since 1.16.3 SeaBIOS places 64-bit BARs high when
+the guest has RAM above 4 GiB, which on q35 starts at -m 2816M; before
+that only when the 32-bit window overflows, which the 4 GiB ivshmem BAR
+forces. host-phys-bits-limit=3D44 keeps SeaBIOS 1.16.3 from placing them
+beyond the 44 bits a PAE kernel can address.
+
+On 6.12.121 the virtio BAR 4 at 0xe0100000000 gets mapped at physical
+0x0-0x3fff (per /proc/vmallocinfo), the device ends up FAILED and the
+log shows
+
+  virtio_rng virtio0: probe with driver virtio_rng failed with error -2
+
+With 1/2 applied the mapping is at 0xe0100000000, the device reaches
+DRIVER_OK and /dev/hwrng returns data.
+
+Nothing in a QEMU boot early-maps memory above 4 GiB on i386, so 2/2
+was tested with a throwaway late_initcall that calls
+early_memremap(0x100000123, 16) and prints slow_virt_to_phys() of the
+result: 0x123 on 6.12.121, 0x100000123 with 2/2 applied.
+
+Unmodified v7.3 in the same setup (CONFIG_X86_PAE=3Dy in place of
+CONFIG_HIGHMEM64G=3Dy, which no longer exists) gets both mappings right.
+
+Built with GCC 16.2, run on QEMU 11.1 with KVM.
+
+To preempt DCO concerns, this really is my public GitHub identity.
+Latest merged PR (2026, commit has this email): https://github.com/lxc/incu=
+s/pull/4590
+Oldest merged PR (2020, commit has my name): https://github.com/ChargeTimeE=
+U/Java-OCA-OCPP/pull/120
+
+Radek Marci=C5=88a (2):
+  x86/ioremap: Sign-extend PAGE_MASK when aligning the physical address
+  mm/early_ioremap: Sign-extend PAGE_MASK when aligning the physical
+    address
+
+ arch/x86/mm/ioremap.c | 2 +-
+ mm/early_ioremap.c    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+--=20
+2.56.1
+
+
+
