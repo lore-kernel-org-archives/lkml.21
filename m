@@ -1,103 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802957;
-	b=zbrLbB6iysI/YNDP84+5QZDEbfpsjt2yrR9dW09dF4PxA4rl328WlHiH80YyzXLGUV05
-	 EakZDuBS3kFASVE3yWSOjoDk++VzBBHrRoZ9lTScXhc9rV7EF1KR3DxWzjh8s7cz7nIdf
-	 FhdFKewxTfCjiQ2HID9YC+qW8IUtKzM0I5YHPOzb/FuqYLPrkWZT7K7mshnn5UXXBfd/+
-	 6XeNdro+CJpJmDbVNPEt/NBBfOgGE8A0dYf8mOj6iTn1EEYw7KhWejFU64YXkR972dPvW
-	 6WSmo53NmOPF2YG+8yHU2flmQm7TXIiB31Kw4v69FIGmLGMWJ0RzNTNVk+GiqlXQKtA==
+	t=1796802971;
+	b=McFqd7eCduE+6AOM6uCVEM7OB8/vrJ3qDzcscv8E5BK2Uc99XhxDOsPKxMX/0Qq89XQ8
+	 TAogjjFJVtKRuYdg+X1AD1tBHINRSqGtppej5gmaeNUBD43dIMo2PwItuhPmnOwcR6mlu
+	 pdN5JQW/HL8pk7wbMVN1ZyXfDSABPMyBcBr4wUYvUTEuuNO6ESt61cvIqL3Kv9X2BvASm
+	 ykfiN4RO95WwtUaKCey3N7K2mha+jvcKQnpXcDBBs8vWt8CuYo56ee8Fegs0DlnB4crBg
+	 hC9qlUwYXnaaifRW19ld4ya2isnTNHYk+6YS/XTjguSuWqDEfRD3xuZgmAFLKPSY9jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802957;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:Received;
-	bh=D2cYhMARK6IdZMxeOQ+lXEVTSnS2V95sxBFBGoSfrcU=;
-	b=KyM9kyHb+7aC16Ugh+pHKBxRUVFonDyTbLa3f+gbKKkFgfzABpCKbO6qJkFDN0KDxHHa
-	 LzF8pO69OIQfoB/7vySfBrWV4dcrN6PxgUY6fKpXbT25cl+pXDTTbySWY0THCGzQtZ8I4
-	 rAk/z/ZPSSA05B9PT5kZOJbrL8+GhfMHIbn2XE2AvAyZlh3XqLsuG99EGfpyVMUIY5TzU
-	 uYXSE4XEoQy06wTe+lJx1279zIW5bv9RvYUFHo66/khZheGyoOWqUihdplOqo77hhKXpC
-	 Ptxdm3U06YH00/kHoDuV4MTatqQsec4/LBHJjZMXqNjZAC5N0iZyOwawyILhwEMkXRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802971;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kwBHUqUsLyGx7Qr0UgLY5BvFqmY7hS810PM8RK8ytGA=;
+	b=a4lId9slPs8O4CgEVF+erl6//ZN1gi48y1R4jIvGjkcemxlw9DgqU+XYSltjdPxOm/xQ
+	 eHJORV9gdNeL02bu/1sPM7srVC7W/Caci7rV8rrVdt3rpY24XoSCU2Bv5eTWID2iOu+K6
+	 jOoPx15unxHnPo6v6qrheLhUBT7Q5YybW+YZpHxN3SS+/TLPzbZ0Of3ahVs1BXrfaQ0pi
+	 0NMODJlYVsdIldGD/WQsBRVuGmpBOyIcYNebsr3KOxEEl8zucx7a/gJwZBc5xnRFBCJOG
+	 3z73mZaJvt43cRZRmkuuWeUpLTiCIxN2qaqNOh8sLxYGXhQtYFRO3ZKrfP0WM2QbR0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=chromium.org;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4Jt6hR3;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=djRgp+Bb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jnoVDKK;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C05606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:55:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83C05606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AABE6606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AABE6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R4Jt6hR3
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b2382bf051so348144b3a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:55:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796802956; x=1797407756; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=D2cYhMARK6IdZMxeOQ+lXEVTSnS2V95sxBFBGoSfrcU=;
-        b=R4Jt6hR3iUzpgDzorYQTCZLsv+u0YxpoN5gaKlb4XCD+OJ7F3PCdQSJsFL71iFNgPw
-         aUa0U9FzBmys1Ks4to5eWoCZ5/6J+LgFXv77psoo7P3Qu0WBIxmDO81zsVxG5PqTNJXh
-         NYsRrrOCfpjbpddoSeBfwSJYzjXCU3IruzQVl+R0WSiyr4ZUA5AOTL8gOtuof7fdQpnp
-         ozLzslORF9pQasofnpm8qAMSrwvMas8xIbOgfWGCkEZnJCE++o8VFWN7nanU+ZHotmCd
-         vSW13JtqG9sl/TGL1IWWJH3XWzwnSHNRX4TfhTv+eGAWfjz+0+8OM+NY8aeDdnEg3QIH
-         hASg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796802956; x=1797407756;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D2cYhMARK6IdZMxeOQ+lXEVTSnS2V95sxBFBGoSfrcU=;
-        b=mLI1bqLgOUVpPAvuC/W7b5aOwmwUuYanfQHMmImNLR5C65hHlXQWFEJUk23PutpaH2
-         xbAIVhjiyoVYrVuLENAUylITn44VBDbYW1ig8daDb4ogOMOBn/AuJtXoYPZyqiWPgocn
-         dgg1nb8aROwQgxwlQOQqmkmCt8W0PmJAz6SxB+9nCZPCtNuArD55qWBYLfsWyH/op+Ir
-         WhAYF4gD3Z8oZxeGOyhdIiXR/7pfcJejKZps57pM0tMp0NOqf084VFZKobkxY7nAbtlR
-         etOLk66Ie8mhxx++fUihner4SR7dk89KmU3R4GCAFkKGKnyEF2y3Hig6Kb7Vp4/B0HOL
-         hnrQ==
-X-Forwarded-Encrypted: i=1; AL+hErEGaJaC+VSX9K7gjtBCUNBHngaQBZNVNBkgF+HqPK+9/npzbH/SUy4eh+c1V529qH7lvhMPZlvrqpfn+gQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3m7ffEMwGEjm01A6OwoPdDdw/2X53kH9OCdkC62lG9QegLsYS
-	IELvvI8y+6LgRH+H3SaB5FuChG+sIhmEwXDNbi4PkDNzlceEmyf2vScqXx17m2W+VA==
-X-Gm-Gg: AZFdTZfeVAyBGl3PwjDGRwzHipI0f4KdfGCaMRQpIPBv/HaSl6hIKbKHUM+zmZr9dmC
-	G67iiYtwd43j5/6VLi+auOpHqT5Gt5UGPCE2sgOgyrE8BEdXtNS7tti8odNinPk61EgyartJMk3
-	COa2CKnwbWS8p1AFjamsw5SjO+yQd0o1zErbSGkDtkMx9RFz2PkJMYaQaX7W15DVLIoL2EZSRoX
-	Pf2Q0wHCxGQPWXs01BM1GNNB79Y0a19PRTbEv3i9mKXlPfc+5KSZmCe+zvPCfZPgXy92k4yhobW
-	YGMNxN3MB63LxwiJSQdyo6gAsYcDR0eAYku4zfI01EUh6ItWdNb6I8T9ulBvn86eQzsrpi1WVn6
-	Qta0A3A1quIsi4Da2LjeHXAvQs5SGfLducz2HSw7o12piNVr83IztENO67LJ+9y5KZpIwRxrKTy
-	8PRyVcYnLNpStjFGH30bRm6G+fUxCk12Kj8SeLqyVxp9ABM/Gwy1JtZu9pW+uMLOGryTVyBMVhw
-	wK+wuTpl1bTjN6em2TyCLlrGr+9CGWmO/vZ4KIG3ckiuj9YhywYO1Ws7URawJ07JAGF5kO6sQie
-	Y4oW7G2COPEH0IQj0KbNg0DQY3pVIqpiWyJsf/DGml1b0E6ps6fzC6OGCvHFSHIkkBt3KSc8xWg
-	zxfaJkcHbf6RJ3ZgnCE7hdVNMowYcNj+XnLrhPCu/z9jpZ/8xjf0YNdQCTFQLVWZIszv96mRs9Y
-	CNlZPa8hn7i7E/hxC0sZcU75wiLr8WIme5
-X-Received: by 2002:a17:90b:1f8e:b0:3b0:a7b5:c046 with SMTP id 98e67ed59e1d1-3b86f7529a5mr2497318a91.54.1796802955170;
-        Tue, 08 Dec 2026 23:55:55 -0800 (PST)
-Received: from google.com (196.126.197.35.bc.googleusercontent.com. [35.197.126.196])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc2760e3sm1191046b3a.38.2026.12.08.23.55.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:55:54 -0800 (PST)
-Sender: Benson Leung <bleung@google.com>
-Date: Tue, 8 Dec 2026 23:55:51 -0800
-From: Benson Leung <bleung@chromium.org>
-To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-Cc: chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Benson Leung <bleung@chromium.org>,
-	Abhishek Pandit-Subedi <abhishekpandit@chromium.org>,
-	Jameson Thies <jthies@google.com>,
-	Andrei Kuchynski <akuchynski@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Guenter Roeck <groeck@chromium.org>, shivakumarmar@google.com
-Subject: Re: [PATCH v2] platform/chrome: cros_ec_typec: Re-register cable on
- late SOP' discovery
-Message-ID: <CANLzEkts7y42ZXm+YqM2MvRqZuXSWhzSpope_PYvje+vfrztdw@mail.gmail.com>
-References: <20261204093848.3212079-1-shivakumarmar@chromium.org>
- <20261207074915.918809-1-shivakumarmar@chromium.org>
- <axkGfaoLRS2avq39@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=djRgp+Bb;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=+jnoVDKK
+Date: Wed, 9 Dec 2026 08:56:07 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796802968;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kwBHUqUsLyGx7Qr0UgLY5BvFqmY7hS810PM8RK8ytGA=;
+	b=djRgp+BbWTJAW5JhDARhK3sHw2Lj5/pCjFdhnTGmBGsUN/tFHtNKQMjdF5CxVW0coB9RWD
+	xoR4cBgbu9mgmmzkNMRpUexpbnMuZWY29kfk4KEk54B+NHXVreRIZbGmTQ6pm0wKq3ZJqk
+	A9n+X/5OChROF76/U970ZnCzNdOfAuxF0CqQrP5aIupQLm86ZYzGiYYhndstnqMlQeH6p0
+	3LqjW9CFPMNaE+be8VtL14KquQR7Amuf8w+6UKwk2r+1HTxyXqD0eLabEoc44nZ5joV96B
+	tofNTM+VyIlhxfwUhPxAr0Zm9M9kBLK2rVHMQaTGX9fYamD28zBnP1/O9+xq9A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796802968;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kwBHUqUsLyGx7Qr0UgLY5BvFqmY7hS810PM8RK8ytGA=;
+	b=+jnoVDKKCpRwI6TykIvvthJnhKenZ7A+JQvf6tX+6aE6+f2GwEchmJrlKVUigZFFYR322P
+	AP2Y8F2IrIAh19CQ==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Yiyang Chen <cyyzero16@gmail.com>
+Cc: Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Thomas Gleixner <tglx@kernel.org>, Xin Zhao <jackzxcui1989@163.com>,
+	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] softirq: Limit the BH count warning to RT BH lock
+ users
+Message-ID: <20261209075607.3AP4SjYf@linutronix.de>
+References: <4103eb7e6caea1afad16e5523ded3f2a30c40ee8.1795455101.git.cyyzero16@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,54 +76,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="emE70W35k918i48U"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axkGfaoLRS2avq39@google.com>
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 8 Dec 2026 23:53:56 -0800
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <4103eb7e6caea1afad16e5523ded3f2a30c40ee8.1795455101.git.cyyzero16@gmail.com>
 
---emE70W35k918i48U
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On 2026-11-24 01:42:11 [+0800], Yiyang Chen wrote:
+> __local_bh_disable_ip() warns if a non-preemptible task first disables
+> BHs while the per-CPU BH count is nonzero. Without the RT BH lock,
+> this check can turn off lock debugging on a valid call sequence.
+=E2=80=A6
+> Guard the warning with CONFIG_PREEMPT_RT_NEEDS_BH_LOCK for as long as
+> the lock is optional. If the lock is removed, as discussed earlier,
+> the check can go away with it.
+>=20
+> Fixes: 3253cb49cbad ("softirq: Allow to drop the softirq-BKL lock on PREE=
+MPT_RT")
+> Link: https://lore.kernel.org/lkml/20260310115534.3477871-1-jackzxcui1989=
+@163.com
+> Signed-off-by: Yiyang Chen <cyyzero16@gmail.com>
 
-Hi Shiva,
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 
-On Wed, Dec 09, 2026 at 07:45:38AM +0000, Benson Leung wrote:
-> > -		goto sop_prime_disc_exit;
-> > +		return rey;
->
-> Looks like you introduced a typo. You meant return ret; here.
-
-A few quick additinoal follow-ups for v3 (otherwise the code and commit
- message look good to me):
-
-1. Please make sure to compile-test v3 against chrome-platform/for-next
-   before sending it out, so typos like "return rey;" get caught first.
-   For a quick single-file build test (keeping the tree clean):
-
-   make O=/tmp/build allmodconfig
-   make O=/tmp/build -j$(nproc) drivers/platform/chrome/cros_ec_typec.o
-
-2. Please send v3 as a new top-level email thread rather than passing
-   "--in-reply-to" referencing v1/v2. Keeping the "Link to v2:" line
-   under "---" is sufficient to link the previous revision.
-3. On mailing list replies (like your reply on the v1 thread), please
-   avoid top-posting and use trimmed, inline (interleaved) plain-text
-   replies instead.
-
-Thanks,
-Benson
-
---emE70W35k918i48U
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQQCtZK6p/AktxXfkOlzbaomhzOwwgUCaxkJhwAKCRBzbaomhzOw
-wpCrAP98KVx+y+svWisuGoDt+ofZLrcNnHQFYaXYrm2pNQlsGgEA0jM8+sdBgG/m
-UH46yLkz2UMRveXE3kZMUvoFyQ5k+wk=
-=lufP
------END PGP SIGNATURE-----
-
---emE70W35k918i48U--
+Sebastian
