@@ -1,108 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809769;
-	b=swgHnRY+WWINftuSETyYAl19KIFdp/kdS6w2YUIavp/LESYvHsk0ZjtdAH3booOQAMsS
-	 JJ30QRzjQoUWOxTKUdgfm8tlYBmUggJONkXqHKF6KBRnIUvGcau9iY65g1/iMmuu1M9ib
-	 05KRVF+0nnpqEO0W9sHiH2yt2iPIuPDT+ayuql2Avs/KnjDJQzK2efGbyk1HJVL65/upt
-	 C9ktGPuKawtn8Rc7yp4xy1PxFYhGoYuGhTI2Aw5RXDwZL+4WiUVE8DRcrrG8ply2VSNhC
-	 NgjpoeOMmWsBcFpPrtaO1w1zQSzRdr3iyI+zte6MUtyRaQgdhmD5aW10A/L9MN6cDzg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809769;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=e+Jgu149lZTJuy9FQFktbY4c8WkwHflGLdzQaBU/oJU=;
-	b=Qhm1dARMFtLSXRsoK+M1qs2G8S1CE581bm820dM5eoWtZbOnkq3Sh2DPYnSgqgVeavAm
-	 xj8zgd2Q4S22Qg2qRq3euKEjHlZSC70IxGXGz3qVHf+vo2874fGIMi4AcsXMhFQN4B+ft
-	 bDxPeLrlZ4FAj7j7qVorXqlcnRRLrQZ86sM/8gWB62gw/AFBZVBcIzwFpIZuLjCK7CAYq
-	 MH0SoT5hAQ0VZWhwOxzDkAnjT5CWA+w5rF/ZiIxYXT9qU7zw+s1Os9KNpS2lV4XDdUdmR
-	 O+rqJNQjdpEaIIpT6eMqj3wG1EeKc/d25xcJt9AsTv8Q7yG2u2dFoEJExMgt9gXz12A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FpeCxA8Y;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aWFcDwRT;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796809782;
+	b=uuNbFZuBi1FS0oTOyuDJM5oFiq6Wq17nc20N//s+kU7Fc4rRBHS+3j/N0tv8ooa5A1BH
+	 IGF+ImCaNE13ZWDkaoR01ctgv/6bFFbpUuR89lAPjMFINWHVDpYo0lSMg5igdeCVzhzv+
+	 8CYao7n2IrGKf9ugQMHfoJKP0V7+ic1OMFk6gCvbEpVR/m0jWnLVGjwXDNNJ73H5ITE8h
+	 o+tOJl4wd0i1QzMK+c6wI8XX1CXfQnuXPLttkT+CU0c3gsKKB3KclHZA28RvS4rfhp1gp
+	 lS6/LXeS70B8eRcvvmvAYkNoLva5uvSKuD2gxvN3BZFkViyzEVyBAkUmyfdGIk/pstQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809782;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-Disclaimer:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=9KFGj/N55TEPASKApFWx+UZYkWhJxA521T7y1ASV3OI=;
+	b=SqfEMdA8fIGRiP7bg4lwyobRwRvOVXOwuAN72lHatkAhZHeg/oIGBctAonQlCHroGpyR
+	 T8eNZd0ROqP+un5GzWTpiU/41MRr7VZpbF7HVUuy0pvjD2xPT94Fihge00u0WvBCXkqSN
+	 JOiApZEWVa4r0a2XHelJcKgAuU1OzKiauSB/8r1eyw0isou06C0pMOFaSRqIHIxaU0Oah
+	 Zh8ni46/frmFQaCKoczYGyagKSprdX1LYescW8H0La84kcQN5nN/ozgBs7jVpiXuNH9Yw
+	 VEXXAfGU9HB6iPAelxdPiMl5z9l/7DAcJtNv9aTLk3M8V6AHdOoA/OdYygB4nD8Bf8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hT0YQYIU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013009.outbound.protection.outlook.com [52.101.72.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 435A6606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:49:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 435A6606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C776E606A31D;
+	Wed,  9 Dec 2026 09:49:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C776E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FpeCxA8Y;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=aWFcDwRT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796809768;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=e+Jgu149lZTJuy9FQFktbY4c8WkwHflGLdzQaBU/oJU=;
-	b=FpeCxA8YoMLRvgf6DCNa3o/6H6FKVg9Nz+tNLw5tQbJ7wP6N51a4jHjvBp4bi3NvFabKQj
-	skSA/41J8c+IuY0iTU96x/LO7fTnWGMK8bMjFp9h+Gj5XF3EkUAOJtZzu4MKuJGucKN1yN
-	OuGfLHCawFYkdUqisqyotqWiigOFOXU=
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
- [209.85.214.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-664-6eqYtGz0MIaf_yaRUpU2fg-1; Wed, 9 Dec 2026 09:49:26 +0000
-X-MC-Unique: 6eqYtGz0MIaf_yaRUpU2fg-1
-X-Mimecast-MFC-AGG-ID: 6eqYtGz0MIaf_yaRUpU2fg_1796809766
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f05c68629cso5729445ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:49:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796809765; x=1797414565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e+Jgu149lZTJuy9FQFktbY4c8WkwHflGLdzQaBU/oJU=;
-        b=aWFcDwRT7pcKH9uTy60+kgdwwUB/UjU8kJ1auoYlT90ZD168MFpkMsIcT+03X7WvMe
-         PnvKpnCYPizKG2C7h672nMGHxz+5oaZ2zGF3kD6mlpEGcoI8dMWA4KwOf9eEXv3VDlPM
-         STT15sLWHxk4NVCqXdfqkqgWDaxOM7NWBsU3Ijso/OwpwhCxqz0DbJrFq/Vr3lQTapGw
-         J62Oee0Q3AU5jXrSHn+4+fL6olae/9ML/YZQP8fgID4JTBosNZaY3HLm4Iygt78qPn16
-         fYheyFRXk0DeEl4P1oo+kS0h+br2MemcBH4Oh6vPNx9ZtFldhKOKAAcUAsjApB3qVe4Q
-         Scaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796809765; x=1797414565;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e+Jgu149lZTJuy9FQFktbY4c8WkwHflGLdzQaBU/oJU=;
-        b=Y4jEjd3olRLaRZRLIc9qYHp0ICbHzZ5NdJ/X3zuXtFJ4YRW5kDzx2x10mfoUmzlU/s
-         2NrOge4F2wvSIXW+ppoRlO+3VuyYS/0qRy3MtueW6yWRqxmzTnIaQbWsD6ox0slkrzJb
-         3pIRk6W8mN/IcoXeIGcds1yqY2HOjPYY5+EKtGNAV23wT2WE/sLde6ZYxfUMvO2r95sw
-         aQ3+O8VBpMdXGguNUEyaL42+Hg2bxsgsLi85F5pbzV52HUVb3ihymSrYzHIHQWI4Qm6v
-         u+n6EU6qsAVFJe7ztAy/I+G1PF2L03kOCl9TxlhLQ4oNHSHhVuepIXAMdsGTGCfZifML
-         jl0Q==
-X-Forwarded-Encrypted: i=1; AL+hErFdhsH3Oh6vhxxsMgoIfppA8Y1vpxaR0DGsjigsTWWzlz/rDPPvY+em/kEpIEPsJkBUP1xlB/Qq8Cu3FUI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzYlgyy6qJkw242x9KPtrnxcRjGUs1UwpqN+cL6v4jrZWqQvZl
-	gBTEE7bYrSWx0z4N2GaL9IAIssFP5vBuN3rWcP0dOkexD9/fIyrfGzKPidzvlS2v38szkhYhC7o
-	tPh7P+e54BkHn8PbZVCuF/m7Ldc7LD8flmT6TCHrrL3bFC4AEqgmaCPhzoAU4AIG9sw==
-X-Gm-Gg: AZFdTZexPMu6ZDWffAAbKe7ZCtTZmuU7j2l9VcaqVlaKcp0oeQFrEEwLyqnQoZ2PIx/
-	VWM+EPhSIVadX55Ln31ZHr1GSS1ll4N4Wzdv0mCghOOW82SpTkCof3O4jHQdwuBF3AZhy9JivOR
-	GfzZn2thLUpfWAJUWZ0H6Q/PnqOfAVsGAzvg+7Yh7Q9MTIa13gQV5t+WDV7jtzRir/iOd1gWMSr
-	h4T9xZHZeQdl0BADzpvG5N4UWP/tWE3TXbabaCw1XS4cCgOYsYwluGtbfkCxtvYFvc+/0Pdl14T
-	yrTv74BLlOiVKdT1MkZq9Pmvy9Jh0JQaBfkmdAjUZVZddDfkCTZgrw2VbnuaA9EPsTvwNmnKlXy
-	UshJZ0LZ8hhE40cahy1zr6m+QbnyhmyNHr/+521Kz72e9aXni6vQnWcm1/NZelY8v6Mq8dRLSIy
-	R0I+3j1tWULBJnimB/M4Eps0Y9JEkSu+PaTNRwOa/UHEs=
-X-Received: by 2002:a17:903:144b:b0:2e9:5ed2:c394 with SMTP id d9443c01a7336-2f42c596233mr20252965ad.44.1796809765507;
-        Wed, 09 Dec 2026 01:49:25 -0800 (PST)
-X-Received: by 2002:a17:903:144b:b0:2e9:5ed2:c394 with SMTP id d9443c01a7336-2f42c596233mr20252775ad.44.1796809765011;
-        Wed, 09 Dec 2026 01:49:25 -0800 (PST)
-Received: from ?IPV6:2401:4900:1cc5:ceb6:4d13:1e36:63b4:36c0? ([2401:4900:1cc5:ceb6:4d13:1e36:63b4:36c0])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c412495sm12630885ad.74.2026.12.09.01.49.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:49:24 -0800 (PST)
-Message-ID: <17071821-3202-4010-9e69-11786b35192e@redhat.com>
-Date: Wed, 9 Dec 2026 15:19:18 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=hT0YQYIU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HIfVkZ37jUbczkttAWdJMZIrOPeJyUybKPTwXYnaIPvBTKPYXrGEY0cgiyodPEYwBvKEN+NobQ8UtlMt0BahuTO8aoT8R7rpPg6OA0t9zS0sZ0sF3TW7J7tVpQqzQT5/kBYj+RrLFT6lTuqVTfrX6uTJrSkxuKbRPWxYl80FI+0uRQ2dmPKNuSD/6zm/429IAN2pTs7Ypr/68vjE+TzgiIdlukoX4hfiHuQb3ftU1TcFpo34E3J/y2+DzVvFtvsFc652HF+Sx9j9w6E5y/EGUUimeRSLypG77AVYKMMRv3/usYAo8zg6YBRjUVdoArOc2g2RV0GYw1LkaSyTWBKMwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=9KFGj/N55TEPASKApFWx+UZYkWhJxA521T7y1ASV3OI=;
+ b=ngkciSzgOocUggw44l3znXr2HhhWqRYY2PyOUadbMVvod+xJg/sVwE90z+34vjXCYiVeLc2TyQfL2VXgK/5xq5hoEF5oIHjh5nn8AoIk3O9UoZw2UM26gfPQ2vnzW9dsyoy7f+cVKve28zf1lUgOI5xNOopKGoZvhsIC7uFax7FGmxJyb0AU2ymJC+VsNIqHUWYmKBoZYsPUH5IdTnyfpkIjr1e/04s1UYsv/sdIIQu5hzXrXb9Ox81a+Bz9euij9gm2h82tICU0Jsfsogvi+JyDUCFj3SfetsDZ3Y0B5ZKYxkcC3HOoN7xrWUItl7EV2sW5qp+gHcQXW/Qxo2Nx6w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=9KFGj/N55TEPASKApFWx+UZYkWhJxA521T7y1ASV3OI=;
+ b=hT0YQYIUSzDMxnSutYK0d1GZfJ+uy4Cy4sXfB+LWMkPp0cLkUHBqZE5SMY0clfv0k2Z/gVO9jq6Ih0Dhhx7G2h4YP+Ywo7ZtjtOUKtuLPtyUF6vJ3mGnXKRBO0jWfyT6kFztlBYvqRFWkHs2W7dgEdyr3oI6zL/l/zKujXBp9phoI0wI8NIt5NZyZ6ToBaS/KUKjvNGxACfwzqicg6uVLbjm3/EoWOEVlRH/PLvU9yCWzjsHgJOYnGuNDHLnbECb7avHFmuARI5YbiN5eAcftNI6nKrN5sosAR1a5sxdgo10MFNhwlAXmgXB22kjWAhhIM1vHDKTMwhKhKD+XL2BRA==
+Received: from DUZPR01CA0238.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4b5::9) by DU4PR10MB9046.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:10:563::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 09:49:25 +0000
+Received: from DB1PEPF000509ED.eurprd03.prod.outlook.com
+ (2603:10a6:10:4b5:cafe::99) by DUZPR01CA0238.outlook.office365.com
+ (2603:10a6:10:4b5::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 09:49:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ DB1PEPF000509ED.mail.protection.outlook.com (10.167.242.71) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 09:49:24 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 9 Dec
+ 2026 10:50:44 +0100
+Received: from gnbcxd0016.gnb.st.com.gnb.st.com (10.130.77.119) by
+ STKDAG1NODE2.st.com (10.75.128.133) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 10:49:20 +0100
+Date: Wed, 9 Dec 2026 10:49:13 +0100
+From: Alain Volmat <alain.volmat@foss.st.com>
+To: Lee Jones <lee@kernel.org>
+CC: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>, Andi Shyti
+	<andi.shyti@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Enrico Zanda
+	<e.zanda1@gmail.com>, Cedric Madianga <cedric.madianga@gmail.com>,
+	=?iso-8859-1?Q?Cl=E9ment?= Le Goffic <clement.legoffic@foss.st.com>,
+	<linux-i2c@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH v2 4/9] i2c: stm32f7: Prevent duplicate execution of
+ stm32f7_i2c_dma_callback()
+Message-ID: <axkkC4EAPnZCUzq0@gnbcxd0016.gnb.st.com.gnb.st.com>
+References: <20261208163248.1658285-1-lee@kernel.org>
+ <20261208163248.1658285-5-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,117 +117,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/memtest: don't overwrite KHO preserved memory
-To: Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>,
- Mike Rapoport <rppt@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>, kexec@lists.infradead.org,
- kernel-team@meta.com
-References: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
-Content-Language: en-US
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <c703bd46244910a2af6dda58277c4bb101204103.1796785170.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261208163248.1658285-5-lee@kernel.org>
+X-Disclaimer: ce message est personnel / this message is private
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DB1PEPF000509ED:EE_|DU4PR10MB9046:EE_
+X-MS-Office365-Filtering-Correlation-Id: e34f82e8-23c6-4d15-9da9-08df55d9b571
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|376014|1800799024|7416014|36860700016|5023799004|4143699003|11063799006|6133799003|18002099003|22082099003|10067099003|261026121527099003|56012099006|261021121427099003|261028144727099003|261009223027099003|261021123027099003|261022105027099003|261026140227099003|261022075727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	/fqYW7sFzjQuEkIsg66bKfdkqUGZ5TFBqYtHrIrqq/M7KnPgebHab8nY5Rb3RzSWaOxquQnzshVt7C2vPLfjVN8WOsOb/pC/JmK1Puu98Zd3OmDQKc4h9T7MjEW9M5TKdESNzfUMYXOGGOUPKKzSw8jaiyegjX7tbMEojUAYrF6PEM9xsYyrSwJjwjKHLn2l4S9CnfI8k5pyj7GXOdKuFUmQgvSbYHJNwFXbybcwMN9SQqkw11AdUDPfueVCQ+CRn32yiDmvRb5SukzIQojOiOUpU2jWnrfHSt3fcdZV9Wy1hj4+6nATnt7RiOtYJexZqnWH2x5uBu1oYvZ9YJmrsvJk0pHYFC28YftepgvcJg223S4IenvzbC3F0AV3hbRwx9Pf+aIncFTwxlzPUYDSQm1H4OA2VRVG5h5Ue8EgXYc7EXsZ2om/jEtMofCVC6Ajbmo5jWxc8hHQupS1uvUIgcVTsMOUuDJ1hWef05Q534OnKQ/Px/UkDvp3b5BnCqrmWgatOP48EpBj0DG2bWxXZu3fMOKvo6hIhP6oflbJj6d5qT5Z7ELWmRNVAVLsCrnexrCKgOG0ztXHEOfTadz/xSnWt0bPfI59yCFf74wuUz215Hhn1dNb0KM1eVpvpzXWFyksyuwekEKXEUmeDsAxdA==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(1800799024)(7416014)(36860700016)(5023799004)(4143699003)(11063799006)(6133799003)(18002099003)(22082099003)(10067099003)(261026121527099003)(56012099006)(261021121427099003)(261028144727099003)(261009223027099003)(261021123027099003)(261022105027099003)(261026140227099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	yXhPghJjGUy8/eaca9MLgPoHqR3q5OK85JP8fdM0ceaVvrjTUbFLu5WR7Eybpjf3ItlGs+31cDf6Z1hY1/p25icrTeeSCELTpYMYA3JfcukNNPlezHidxzYNt6fheHTSGJdvNo6guxL3yZK3gNuNJAwIIEaWcfpTAKHRB6eQucRkwN8w5EL0/kD2XbqGI5G6knLXiUaTpMQnng3Dql/dtahjWBBUSs9qwjYGrsUayHYVmGZJL1wfptA076wUWTAKlHxvL2d+8DG5cHBOPkEdRv5ee/WTDVgtWg75feJWR2Ox0cTXL7HeqyZXYFq+dYuJ45iJGSoWoODLXhlmBN3NuU5QBy9W5L3Wasfn1fb1b+qmk4ttzOjJEveTHk2TH6mowp0z1Tjed1WYQT9VyaQGjnHZixbpp/qU3Ims8Yyp7tdXyv/nrTDkTFsNzLMoVOo0
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 09:49:24.9050
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: e34f82e8-23c6-4d15-9da9-08df55d9b571
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DB1PEPF000509ED.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR10MB9046
 
+Hi,
 
+thanks for the update.
 
-On 09/12/26 8:29 am, Chris Down wrote:
-> early_memtest() writes its patterns over the free ranges in memblock.
-> After a KHO kexec that isn't safe, because the memory that the previous
-> kernel preserved is not reserved in memblock until kho_memory_init(),
-> and the architectures that support KHO call early_memtest() from
-> setup_arch(), long before that. So with memtest= on the command line,
-> the preserved memory is overwritten before KHO has read any of it.
+On Tue, Dec 08, 2026 at 04:31:47PM +0000, Lee Jones wrote:
+> stm32f7_i2c_dma_callback() can be invoked both by the DMA engine upon
+> transfer completion and directly by the threaded event or error IRQ
+> handlers on NACK, error, or timeout conditions.  When these race,
+> dma_unmap_single() and i2c_put_dma_safe_msg_buf() execute twice on the
+> same buffer, causing double DMA unmap and double free.
 > 
-> For example, on a 4G x86-64 guest, preserving a memfd through LUO and
-> then kexecing with memtest=1 gives:
+> Guard stm32f7_i2c_dma_callback() with an atomic dma_cleanup_pending
+> flag so cleanup runs at most once per prepared DMA transfer, signal
+> completion with complete_all(), and route threaded IRQ error/timeout
+> paths through stm32f7_i2c_dma_abort(), which terminates the DMA
+> channel, runs cleanup if still pending, and waits on dma->dma_complete
+> so a sibling IRQ thread cannot complete the transfer while another
+> thread is still unmapping or freeing the buffer.  On a DMA completion
+> timeout in stm32f7_i2c_isr_event_thread(), also set f7_msg->stop = true
+> so multi-message transfers terminate cleanly rather than continuing to
+> the next message and overwriting f7_msg->result.
 > 
->     KHO: found kexec handover data.
->     early_memtest: # of tests: 1
->       0x0000000000100000 - 0x00000000ad800000 pattern 0000000000000000
->       [...]
->       0x000000013b400000 - 0x0000000140000000 pattern 0000000000000000
->     KHO: failed to get preserved memory map
->     WARNING: kernel/liveupdate/kexec_handover.c:1927 at kho_memory_init_early+0x53/0x170, CPU#0: swapper/0
->     BUG: kernel NULL pointer dereference, address: 0000000000000000
-The panic quoted in the changelog is a latent NULL deref in KHO's
-error path, not a direct memtest fault. kho_memory_init_early() leaves
-kho_bootmem == NULL while kho_bootmem_cnt is non-zero on its err path;
-free_area_init() then calls kho_bootmem_overlap(), which dereferences
-kho_bootmem[i].
-
-So, clearing kho_bootmem_cnt in the KHO error path is the right fix. A
-NULL check in kho_bootmem_overlap() alone is not enough because it
-leaves a stale count behind.
-
-
->     RIP: 0010:kho_bootmem_overlap+0x27/0x60
->     Kernel panic - not syncing: Attempted to kill the idle task!
-> 
-> One doesn't have to ask for a memory test across a live update to get
-> here, since kexec --reuse-cmdline carries memtest= over from the running
-> kernel.
-> 
-> To fix this, let's skip the test on a KHO boot.
-> 
-> Fixes: d59f43b57480 ("memblock: add support for scratch memory")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+> Fixes: 6aae87fe7f18 ("i2c: stm32f7: unmap DMA mapped buffer")
+> Closes: https://sashiko.dev/#/bug/linux-ec58601d-83aa-4888-8bad-aa0356a7ae85
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->  Documentation/admin-guide/kernel-parameters.txt |  3 +++
->  mm/memtest.c                                    | 10 ++++++++++
->  2 files changed, 13 insertions(+)
 > 
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index 0b3c140babd9..7159a96b81ed 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -4054,6 +4054,9 @@ Kernel parameters
->  			fills the memory with this pattern, validates
->  			memory contents and reserves bad memory
->  			regions that are detected.
-> +			Memtest is skipped after a KHO kexec, because
-> +			it would overwrite the memory that the previous
-> +			kernel preserved.
->  
->  	mem_encrypt=	[X86-64] AMD Secure Memory Encryption (SME) control
->  			Valid arguments: on, off
-> diff --git a/mm/memtest.c b/mm/memtest.c
-> index 520d41534cfa..1bdee49451bb 100644
-> --- a/mm/memtest.c
-> +++ b/mm/memtest.c
-> @@ -2,6 +2,7 @@
->  #include <linux/kernel.h>
->  #include <linux/types.h>
->  #include <linux/init.h>
-> +#include <linux/kexec_handover.h>
->  #include <linux/memblock.h>
->  #include <linux/seq_file.h>
->  
-> @@ -114,6 +115,15 @@ void __init early_memtest(phys_addr_t start, phys_addr_t end)
->  	if (!memtest_pattern)
->  		return;
->  
-> +	/*
-> +	 * Memory that the previous kernel preserved is not reserved in memblock
-> +	 * until kho_memory_init(), so it is still in the free ranges here.
-> +	 */
-> +	if (is_kho_boot()) {
-> +		pr_warn("early_memtest: skipped on a KHO boot\n");
-> +		return;
-> +	}
-> +
->  	pr_info("early_memtest: # of tests: %u\n", memtest_pattern);
->  	for (i = memtest_pattern-1; i < UINT_MAX; --i) {
->  		idx = i % ARRAY_SIZE(patterns);
+> v1 => v2:
+>  - Signal completion with complete_all() and wait with bounded wait_for_completion_timeout(..., HZ) in stm32f7_i2c_dma_abort() to close the dual-IRQ thread race
+>  - Document setting f7_msg->stop = true on DMA completion timeout in stm32f7_i2c_isr_event_thread()
+>  - Drop Alain Volmat's v1 Reviewed-by tag following the synchronisation change
 > 
-> base-commit: ac7c811188aff9c65e9ae64d876a5a7146e26fa2
+>  drivers/i2c/busses/i2c-stm32f7.c | 38 +++++++++++++++++++++++++-------
+>  1 file changed, 30 insertions(+), 8 deletions(-)
 
--- 
+Reviewed-by: Alain Volmat <alain.volmat@foss.st.com>
+
 Regards,
-Mukesh Pilaniya
-
+Alain
