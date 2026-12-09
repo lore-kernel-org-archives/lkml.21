@@ -1,94 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820600;
-	b=iY74px1JhhVnr8X/nBrxRePYztRmbGCPD8A1zmfZZtymg8ZtGbGu77AT8ObDcUXAL8ag
-	 wwda9o2iknZlchSk7ob4TEoIXziDRUWNa9sQbIEjB4FMMg39v7E/KFzGycrt0hrBjD7QA
-	 nPRhFpgyWVX/T6kdRaF/ecjYhHQCvqrKI0iHVTDaxOC/emt9Kq5CdoNiRAy+aWKLFQoPC
-	 B+qo2j2UeRL3AyQBMlMwhEBQ+icS4Mr3FxwyaBXtBnamKgh3vVPuYe4hNmiaAGLdCF2PF
-	 kaDgu7/lUJnSDvvYelooxS3Z3gMGm5CCO+VqDmSLaveFrvhtNd9KFfjN1a8EKX4BjLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820600;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796820627;
+	b=D6nbhcIgW4qU120+zXjv8hW/dai7x3xJs4cId+HqTLVryc+mlSYeuOjFhCO1w4s8DT4K
+	 ANdR5l1qZLiejcZ8mhjFLbvc88DtLYHwjvZuWG7pjCalmBzewqfNt4S1+4PNasSd6OD/j
+	 HUkAZ9FDCZ3P/Ry/2qX29J6PUhSXAaey+TdAnwvsbBihQoFb4TxYqm6NIlrpOOoqqcSPP
+	 xPuzUs+DoNqnAJ9BsoNaMDNCu0XGRx5z56qZZSw2N/v+wkA+LR9InLztaQUwct+Its9R6
+	 iOhBSl5l6ok/dzIn2jYyO3qSFj15IAC6oHipVyt2whr7/aa5ntKo3OhN/lJvVkzJTUA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820627;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=yrLlzHI+ASVP17CLl6W3Pwr1k6EsX4DXMZTBYCXeLMc=;
-	b=PRYPUIzZJQORVGk0SgILALhV2v284WlTZXrpAlAr4P+Dw69qO5dFNP75J0iH0OJHJt8s
-	 JZyzHMxSNCyUVfziFURBeAGHXVRYAGMZxXWnQGMX367iHSqU+mvPDRLOlQL8i4ywyKh7S
-	 ut1TTGA7hv2iYfSX4mo4Sv7BSmC2p7ND4cgL/PZ/tvTY9QhK1JUz01PJJKVQ/QOrcDw0Z
-	 Ypd69Ynn4NbR0p7wJa0rqlqGD2ER4L4ecE915XiHdwOpIwyr4UcDl6cJw9WfI61MFTW8b
-	 /hJoD2bR+6AbVywtDV5HWbpx9de3ZhAM+E6QVKAVNqbZ0LuEf0MQnOfC3bUfEmeWyuA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+	b=DprpuIvpGwbMYClcouD5zdnSUl2TASCk9TCk1vgyDw30Bdn8VMwyJ1K2smpGiOMTNQTW
+	 9cjqp+uFr7PzY9CTOVR6Euq+p+6faz4iQt4Bhf5wBoOHvEgUFQ16gnIxNWZeoL/BMqgC+
+	 SVeDcz08OAzLQrYGIg6vfgPt3VXttTWjIPoSH/yAo9DJM+TFhOJaYp+gf91VCfy1QAeeM
+	 nafC68vIfLvEjAfLH2zwjLtXvv0ZbXZRO/sPLabMRCq4s/x0M+Yp0wdK1FfyFb5Ntf38a
+	 Nak6IicXuIN9C4XXq3xGxEIeMuhAE2081hek+lbUXxfEOSgwNVOQZqAdTOREXoHYj+w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmd6F1Ug;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2A1606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:49:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2A1606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03BE606A69E
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A03BE606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pmd6F1Ug
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so483652a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:49:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3IqWswB
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b724a664ebso8223737b3.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:50:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796820625; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y90p+WGiJE8P+HGtl9FSKEoyXcZkU9NDEQv0qn9CY6f2xqwBQiP0lAOydDg1ZLlYMj
+         A1Xa1/TDXO98i1lJEfLyppO4WG1gsH9RqVasDFtvzvhtE3FWI6H0MtZVdWm4E+lAlrfy
+         wHVoB2BkB7Ct+kPusJWDSSHa50NB6xsC+RJ81cFL62TjZjZU8/oE5RDeseoKBVTLS4ev
+         AapaC3CH2mRvTyVGTmeHsNwxIDumt0iSjvWqrLkzgXN88a5/9cMMXMMjzzNxY0BQNy4r
+         4qtBIOp+c3EzWZJapT3UHAkJMMyAxNR3iOsIjcNSD1ikkTUvIfOJS3lzGotLOMHfUt87
+         8F0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        fh=YYIlUUFcqDi9x+XhIo82NSZJhRO/Fi52sGnmEd/68o8=;
+        b=LABIgb4WTO2gLPsntrUHPQjPeFpIfW02dKJ1cECAEOxxdhIF//zZa+F8lLw0K+PEuS
+         sD4RJWSjqni2QHhedI083LLNKri16u63fSlnKNTzPGoa+bQ4x3Jrcv0UM6YiA5ARxA8I
+         4xUkWkCWowugAf8V0rR/XCaFGURvQhI7sXndYA67yu3ESIO9lv5MXivu39z/f4OCoiI9
+         3mL4XdgANoICdIf3QV+IHLiKGPHI8J7bHfiITcmM0gUGvSwFhJDAUbUnhRJbeMfzobpp
+         IjSbs3L+8KcokfA3n4+S6lLDOAvmFmEKgELfRpWRVd9vDdan989+KBCqk599iBiuNhYG
+         DExA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820588; x=1797425388; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yrLlzHI+ASVP17CLl6W3Pwr1k6EsX4DXMZTBYCXeLMc=;
-        b=pmd6F1Ug8eG4Q8Vd95icUN+LrVZTqB2w2M+ZWps78HpK+VIUAPStFgXEyqrqptWxcu
-         Pd1/gYxTXPZevcdTPmBBsJ7o/CmEuJHxmWP/quwEDC9GXLzmgLRr/WxwDz5GkUKT8DUH
-         glk1Gm3Vkqqh64pZQ9hQSiK+L22MA0uLmtz5sgr/io5YdukvenfbfBldGW37m9XQQ3PG
-         V9VgG0ZLdfXf0llPpiiRn2mpeb8PZPDMv2ya/w0Ql6qbQS6YX0uT5RiELxpxgWg1FSCJ
-         rl2PbzjWcPe/8CFSuIqtjN24YY+fTSvAr0ZR4z8ivTcthTHbjteLwrAgGCvWyVsc1rjz
-         aPRg==
+        d=gmail.com; s=20260707; t=1796820625; x=1797425425; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        b=T3IqWswBkSrvih/SLAJGcaqcopSkiMWz4xZJaXfxAwiplE5XfV3C4vwwWbbZkQd3Oo
+         z5u1Wzc4du+OAxFud/l9BVn8gwb4U0oX8qNo+3jTQxv4lQtLNM/paXoigXK5yN568Hny
+         Q+3rbuWdl0iLURjvlmA5vTVXYjoIxYMsxGPx2crpjg85GQ37cmVSiSwy7+zH9fXYmuNR
+         e9DoPHc9ssffNXVk/2P/Wm/RBlI/XlZtOVHj8KhtI3aC/GMpgG6e3BgTFXIyT3C2NaIm
+         Q8RRbUQ7oG3BT/1T7LdlJ0agVuWb6js+QQ1o1hlJmZDzgA1gP4t0YYkS8rdPhM2Fe9Eb
+         wnpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820588; x=1797425388;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yrLlzHI+ASVP17CLl6W3Pwr1k6EsX4DXMZTBYCXeLMc=;
-        b=aulILoGdJarQ35660V4tJcfBG/+s2Udbd1E8upL0BSGZWx5BwjTR1fnRh2OeydCtzx
-         OTEMdWUz+78GXi7YFfpvlSDj4/WbHYRNwjsbIQiD8f037DAxZMkToMIGaCQoLWImSaZC
-         ZUkJYfgtjQDEbvPasIDdNykQJ4HLzAM4i5BvlibELh3xUWB/YHv0GWZNPUdnwPYZv4M6
-         VZJc09Jag09pFR3fSUnFsuux+W3j+IzBwum94KX5SMDUQWTQ/j2DGcmJrnxN3IgCVgJD
-         kQMaZGN9lcgtCNOaUcpkMQWCAQ3J89A9JLAMW1xd2Bcu6nTrSgcagyT2EhDFNIcFmlp1
-         1Cyw==
-X-Forwarded-Encrypted: i=1; AL+hErEMZJgpec6miB+JC8fK94Rr2Dz6JSNTIerZhBtC+7Q7S2P5jYn+u0e4DKQwWABakt8Mu7ktpo3FgHpKoPg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGVWpX0rgHvvfwjwd0YifWoHxsooFEpmq3DM8LMZSwEAqVC1i8L
-	UBJsupP7OIfraYuw4Be4Sgz9b2fQdRp4gR1MtsyTW1OFEGanOJCQ8Bjd
-X-Gm-Gg: AZFdTZc+7Ji96oy9Lj6qPOVpdSpD9noqFG28xxE8X/182i11uQ9RsYmwpeBsb3tYqEK
-	88wNmipBp33pSrR64zca/0FX8NALiLu2JsakbXJstacXVy5WS2uX8ynQJbafl+C1skHIQeUK/92
-	TEhHQqxGHBbReoRQdBQe3XcFPd2QgM4MQ45ygl2UWlNtCXAoxPe97e9XN9nZMQhEFKCTNk3UKsV
-	4YO5eFtSQ18kgopOeVeWFbhP01nP6g5uCgd8MLJ84YF+rj1xvDkBS4/3aR1g4kHeonmRugAHCnp
-	nsNHtYg73i1T6Akq/AFKzdtSBWubiZ/YDJSYrOW4eEuUWB9WpcXW2YR/RWCt4V9wGSNyQM2fxFq
-	N6Hvx6oXRsO4gK/wCH6WXJhnSGeppCZD86pftOf4sqNJRbFI/VXxntEsCheIW5WneVqlV6PDWNn
-	otmo/I8Udr/VeqxwrMNRNSEdO8F6JtmStgI93LlA0DKrjgIyAcELJKQv/Mdq7ooW/z4dqpnalAW
-	x6PnEjsmo7lWhHJMWeiZ8Ir3JJYAoNnHLIoE0FQkx9UGB4bPr1ixlqiAl+UeCa6Dhke27zajKgD
-	10YKKRLj5HdMaHNRciFsh7WuREFCC0Wuog==
-X-Received: by 2002:a17:90b:57eb:b0:3b4:f23:43f8 with SMTP id 98e67ed59e1d1-3b86f39b84bmr2961160a91.20.1796820587854;
-        Wed, 09 Dec 2026 04:49:47 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b87314b0adsm1380954a91.2.2026.12.09.04.49.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:49:47 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: james.morse@arm.com,
-	ben.horgan@arm.com
-Cc: reinette.chatre@intel.com,
-	fenghuay@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v2] arm_mpam: make the mon_sel_lock guard return -EIO
-Date: Wed,  9 Dec 2026 20:49:43 +0800
-Message-Id: <20261209124943.2539948-1-leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1796820625; x=1797425425;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kixyK7fSnR7S6ThSekyD8OT5Yjj4TUPzaFFuAnNhpXk=;
+        b=kSPVN4lrh9vwFRJOeJEaLT+5iZoyhvWtNLmDPPhgiD6RVvUji2XRCroRIgd9mKB/CA
+         0n5rJykZCG8VimnkIZEnkv60uGf49oXXrXCgSgnDATRJ/C7hcbv3Dga1TJdh4ZIFMYQI
+         Xnb6ZdX31Z3o4JJVKuWY1u2V0DPsAKDYEue964Ww4VeNB7AL4Y/9kKkKEUxAgIa9hZni
+         5cBWu8TdPjVjcrYvzXoMqDetyNwnCXg8tWJtvE2o8ddUYM72Ikbj69O/HovXtYRsXj12
+         zMgaWfPa5TewJ5cFDF+qG/U2gF2fK+4sUPbq7cKsfj6n0mw0jdFZdsjF6iTJkVWwILb2
+         n8Yw==
+X-Forwarded-Encrypted: i=1; AL+hErHzoSSAF7SP/pt91c9IfDd/xPnjeeifBE1jc9pIq5TB4ResM+JUhyRY99oYle5GE0ithmAss13zjEzwABw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9RXr++O81WEKY4t4SxLt6yBzSR3hFxJRLOvgz2gpwbXglCjmL1
+	FdoTJF7OWhVOV7wZW+3SYH7CsQ5Qxi5FguARk4ngztOfwlozQmstEvRFFGelg9XVAOj0YQ18aI6
+	P81/Ow+RcUN8LkDdNuoUH8MwhrwR0deM=
+X-Gm-Gg: AZFdTZdcePKFIv6WNxiUoQxwgt3R3cYYVfm7ccYkcaYPeNp6wbwykub1iT4caCSeuMR
+	ZKx3gxEzU4X5SF/ZePGq2CIVzQzOIofI9GtC4Q7rYA/mrZIqEytJupeln4TWGhJy79bX2S/xWu3
+	BudFQRK9vHaYDBULhBLyZASD8npvl85cgwAYEC2wUe1fZoXZD7EWIbvW9XAdVlnGh88+Hiqz8Dc
+	wsdW3jgF00v8BIu5MP0IYd9BswHBwUln8RM6gT/vvRxS5KbqE/ArDaiI2MxS/IzKxOEuOwXZoZn
+	XxCOSw7rQRJengXRYjurIT5rNQ4yKuxVL59SQbWPWppPvp2AsVxMZl14oOD+9WECs2pbpxuyECv
+	wukegFFwWp7t3KVYvhlEERF3s/5rZH7AGSAqweMJgkWz0hLYfRqYL+COPyYU4GFCZAEeh5n2ZID
+	+hvsV3aVe3mdSP8L+HkAzB+PH76B++X5CT8vqc4+DSRNOXdL2cMhWkHwmQTobs+qOxwBE79leYx
+	QPSJ26SFUg7vRY=
+X-Received: by 2002:a05:690c:c50d:b0:8a9:e801:231c with SMTP id
+ 00721157ae682-8b735a55821mr8169117b3.20.1796820625450; Wed, 09 Dec 2026
+ 04:50:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,46 +106,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-3-5981a5a9700d@gmail.com>
+ <20261207-untrimmed-justice-525cc8fe8bed@spud> <CANpmGNsQdrXprW226x5-kJAuZV-GwvrCaeuZD2fy1ZCB5LdXmg@mail.gmail.com>
+ <20261208-endorse-bazooka-046a83f79a0b@spud>
+In-Reply-To: <20261208-endorse-bazooka-046a83f79a0b@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Wed, 9 Dec 2026 23:50:14 +1100
+X-Gm-Features: Aa3M54qm0yJiOdqSzbxrd4o7rZZ5MSXn1k442XBuY6On01KjREOYhSP34dLKQ_0
+Message-ID: <CANpmGNtb9ycM3v+K2-ZYQCw04bB0VUrcSbJX0TnryypQ5ovAZw@mail.gmail.com>
+Subject: Re: [PATCH v6 3/8] dt-bindings: input: apple: Add DockChannel HID transport
+To: Conor Dooley <conor@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The mon_sel_lock guard class reports -EBUSY when the lock cannot be taken,
-but every other failure path of mpam_mon_sel_lock() returns -EIO.
+Hi Conor, Krzysztof and Rob,
 
-Encode the error with ERR_PTR(-EIO) in the guard class, so that
-ACQUIRE_ERR() reports -EIO as well. The cleanup must not unlock an error
-pointer, so it now uses IS_ERR_OR_NULL().
+On Wed, Dec 9, 2026 at 7:28=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> > Their current lineup pairs less performant SoCs with the "cheap"
+> > (non-STM) trackpad and more performant SoCs with the haptic (STM)
+> > trackpad for business reasons, but this is just a heuristic and not
+> > reliable enough, as a discussed by me with Krzysztof [1] and Yureka
+> > with Rob [2].
+>
+> Yeah, I figured it was going to be something like that.
+>
+> This patch seems fine, but I would like the country code default moved
+> in here I think.
 
-Suggested-by: Ben Horgan <ben.horgan@arm.com>
-Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
-Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
----
+In v5 and all previous versions, it used to be in here. It was then
+moved because a "HID country code" could apply to any device, not just
+this.
 
-Changes in v2:
-- Use !IS_ERR_OR_NULL() in the cleanup condition (suggested by Reinette
-  Chatre).
-- Drop the Fixes tag and the resctrl user-visible effect from the commit
-  message: the ACQUIRE() sites do not return to resctrl, so this is an
-  internal consistency change.
- drivers/resctrl/mpam_internal.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As I noted in my reply on Patch 1 [1], Rob and Krzysztof previously
+indicated to me that the country code may be better suited to a
+generic schema.  Could you please discuss amongst yourselves and let
+me know which is preferred for v7?
 
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 1f86cc158100..b31a5b26e483 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -204,8 +204,8 @@ static inline int mpam_mon_sel_lock_init(struct device *dev,
- }
- 
- DEFINE_CLASS(mon_sel_lock, struct mpam_msc *,
--	     if (_T) mpam_mon_sel_unlock(_T),
--	     mpam_mon_sel_lock(msc) ? msc : NULL, struct mpam_msc *msc);
-+	     if (!IS_ERR_OR_NULL(_T)) mpam_mon_sel_unlock(_T),
-+	     mpam_mon_sel_lock(msc) ? msc : ERR_PTR(-EIO), struct mpam_msc *msc);
- DEFINE_CLASS_IS_COND_GUARD(mon_sel_lock);
- 
- /* Bits for mpam features bitmaps */
+[1] https://lore.kernel.org/asahi/20261207-b4-apple-mtp-keyboard-v6-0-5981a=
+5a9700d@gmail.com/T/#mb42ee4fc79beaa9aa176248407d4418929212402
 
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.34.1
-
+Thanks,
+Michael
