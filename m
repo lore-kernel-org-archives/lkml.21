@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782697;
-	b=v+3gruKV0IPwp87ftA7sLEwUQmDiGOteD0KpCYAlEz2Z3hSJCn9xah3lcOreevr+WAjU
-	 Expftj+FzNFuSTNXjER/Pr5QXIkYCfDum4iAsSJmwrO+d1y6imnRPRybaBQD0Pg5DkKth
-	 Mtdjhs9dU31XdK2I/KSggqZhdJpkjS5S4SpHmllUCwEzBSHidxREEvVFP0JXMu4k9KITx
-	 QSjjdb1hRm0iNQvX3NSe0J/XB9Mc5XehUNg/xBDUjl7tGAJIG+0gKjBHjEq/qYIAv911i
-	 rA913pvlcKyVJgS4G0oALCWYV3/pSLQxuhUOWfa78EHv/G/fr859fs/VWKNwnbpTeVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782697;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796782726;
+	b=LasVp6Fhepwr1m1g4iw93+dirNXrCEl7cshsBt8mPh/BMO4kaDMkqD17Rznm5otnNsGL
+	 ANcwJrJ63JUeVlIv+c+VOIA1+nOcQceIRBY9xwRVxNDrbwSabfB2f9Y13BvLCNPa7TP3n
+	 K/L7IMb5HVSxPxR3hpNYu33W6zDExjNj9kaTY7lMW6uY/6RzZSCHu9+xxvZ5uz+y2iKFR
+	 JOWdvinjUJb+bU5ZiTFiXHGVR2hxmGK4+gRmO+lSUkie9sBll11BP2KfIswMXDtIP0dCW
+	 5div8mAgQ78W4shfJRgF//SMEQuNEpj9dd+WoRBY1KWrdnnEGBWWGwtqFlTR+OjXBJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782726;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=effLxjJuiNO2MeNoyQbdUeBlOf7GfnCcpCTmJfTNPsU=;
-	b=lEnf/SQM1FA9uyIEwWp+7cRPP4Kxh4OBvHEQ8PcwNK0kZtZlNanv1ovEd11EVUJamTcW
-	 lf0gjJUtx+vunDdNFZEQBe8fGKRtQIXzMTQ1N4lyHljJN+yo/I0Ckyyu1a5gmrOdYUIff
-	 IauWNevNIT0LVpswOcX+LFeTsGBA+BlajYDKE8/w/TLmY/bG/fW/leiMSa44cu52JQyMk
-	 G+jypYe4kQXza0KNS+zs/xcAvJ2aORFY0NhXfPAie7fSyLrXScQfBVwNZTfzXgSoiCGmM
-	 l5/Mig4SsFDbgJVGczlWjAfWTuH1ma3sHGZvXQxoG1s+6nc3i3RQQrO/INqXc5g70ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R14Irw0V;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+	b=qgHQxJ7pIfpFP/2XnRGMYGeVtbm0uSwHw1dEIHtsisCos0qWfPf8I3aHkMgRH4t0hqtq
+	 UhctFbsbSW45oOEnvgEdAPodHk/hQCnAJZjpcEOO8KCLZsUoh4jXtsdpyQEhxBNek98ji
+	 qjO5SB/qmk6HsbToV4OVVUB0Vd9yxn3ZyHZUkGx/GECn45+xDir3frceiWzyenDhudphI
+	 h4AkZTe8q1IyGlrCGjs5LmbfdLN2HpsS2pgIivqAGJIVlqacV+RORGoxqI/1xtOp7cOJ6
+	 sxVijRJ4S9psqgOUxxFbwqJIGxxEGaFwNG/sfdduC4QooSkyx2iJURVNh4yjODYP1Cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iBdVmz8n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.50
+Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3F2606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E62606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95E62606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R14Irw0V
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-389abda70cbso528641eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:18:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iBdVmz8n
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c35549daeaso4171e87.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:18:45 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796782724; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iIBzmUtzHDy3uFLKzWlTDFY22xAS65SmiS3LG94U1fwvFQqXktlQXDxInLQ2mVt+S3
+         hS/2/s3DQnd25qp7wZ9Fbzn7eMx2LsRbNuHHZISnzWspBC8bU4Gfx5I8mx5FZJR9TM09
+         gEUwyIKtsI5BOmVB+HJFh3PeBn51mdX6T0qPVBN8TzhoIBqDWYJSGEz9G0m8Az4E2Qah
+         P6ZnNO3uzU2Lz93m0aGR+FFzjjv/2G+S4Xe4XiQdREaNk0+DYpTR05Nsgv51T/MkiXkM
+         x7Vx2RgqkSWm8a75k0pqE5jz2Q/wQf47uA0R7LXnpk5+x8aw3SVv7DpyrajQdogs58Hl
+         rGoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+        fh=WilOq+9BKnAuzpdYCwVGR22z9c8d6coYEG50UrB1QQs=;
+        b=mgG2+3AnjNmBURvTHHysE/rFcEl5LjVgux3LvcHvi5Mmw2i7wb4K67yyYSQSoBOptR
+         QrGb4YWoYzaQU4dt5R2eOvIY8CSq7kOAbqziWYaKPHmBrFPHOAOY9UKI7bxxXevlttYd
+         08o4gchyuw3IfiwqpHPa9Tj2dd2ViBfKzmpPxBG3Lrq8mc3E+5OtL9OYmHqVBd++nmZ7
+         ZQi/zZud9sQDmsw2IEiRe/TXvL61T9IpvdCPHF7m7P/ikHbJzwiCW2ZgOre2rbG58OnR
+         WyK/whYJa8ZIpPp0PG/NgXYrfcanTtT+tyz6yIQAtJJzR1pDyLsJxOxIAeeqOkXSZuL7
+         A9zw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796782696; x=1797387496; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=effLxjJuiNO2MeNoyQbdUeBlOf7GfnCcpCTmJfTNPsU=;
-        b=R14Irw0Vwa3a6VA6lNpgo1uzayiGvzxB3NRrz0yi5sABDZ6SeRxr9OYFtVhB/oaX+I
-         vxDgwRTXr8X0dh+Rf440e+0Vziq2Aj0MIiIOIq4TVNZJNIVl/2sFrwBZkz1NAVOx5bO4
-         EoNAGwP6+JBUXP0lmCNV2Qr6R8DUzKmh+ehLUFitGolQVE4BXHpuirSIo+i6zR7Q2d7A
-         PHw/wy0v6qvyzA3+nB6pd0/9Kd8YGEjFGu/PxsAiFWW8uIvoKAonLbC0wcvkvxLDkI3W
-         1dqZJruHIqJOyKZSj7U0magtVIspyDCztCBHPD8FGA+0LXg3I8dp8p0yOxsL9eCL9PA3
-         JarA==
+        d=google.com; s=20260707; t=1796782724; x=1797387524; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+        b=iBdVmz8nmW/UkB2OyH20iwgC3Fh5vMpK2+3CPNQ9eITq0dZNgtQwSr7rzZ1Ki1Iy6b
+         hKFkk1pmA5ka00FHwynsxOq24hZCY4PUO7iTwMa+Jen7/2QqBnaHl7S2QeRT8uSBuFkj
+         UdFklZwmqMAdt6/sSjLi1/9oDNOLo/b0wRYLizvqpU1a2CshHlQWcbyCo7+QLl2Qfx/D
+         /FrdZePab2ovnUUS3DSlHg0UyENeUgModA5SNU5LOads4bbibKfhlg4GztDEm629Y4C/
+         BCVQzHBbI8tt7V4JG64HHwESrva54wN1o7+T2qtltDxudoBksd5vODuFw+6/tZEEbyXn
+         VJNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796782696; x=1797387496;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=effLxjJuiNO2MeNoyQbdUeBlOf7GfnCcpCTmJfTNPsU=;
-        b=fYvsShWkVQ3quwesN5MEnjC23W1hfEna2KgwxjrIrWBRnpgSjHXRr+HEhL/OwB7QQy
-         YAKoDLLBITzm9dQP8vgaWjbEBlXczgayiLV1U4lRJgXkLloqYEd71p2AWSVhaJutFdDz
-         6zkhDFO7jinArcI6p8A/2cn0wvzwDfvsginObXmZ7r0gyqJQ9ueaeEp9lIbk3LlPZeEZ
-         gjjKQwWyOlIgySIzcJkoxgfzE+Q/UMsA+GgioHQv0ZWIlswmsduC6aYRT64zEO7X7b2Y
-         I683cf4QgGYwmiD90xn0gCglnCrYfJXNLrdoHb6f4lSg0b7xJ0+jMXUs5O6dEzLsqR67
-         U5qA==
-X-Forwarded-Encrypted: i=1; AL+hErGPoaF8kvUqQtaUV4ZDypbbga+LDJG9zYpeBkXLn2SjFL7nAPmYMNAPTQet5UvTDhOkWwzZlO9Ba+PIZq4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuBYsDhHwfPTDyKp6n5EIEQWrkyEswE0UrCUoOb3hi/hCit9lH
-	4LXGNGAsoF3SSbN3DJNCwB+DnQtaY+KIcc4OekScBfkLl8OJfRuEOxNG
-X-Gm-Gg: AZFdTZc+U79zwVUdP2H4HalzTOlX71WTSZofsUdZZwNL0dXsLpUguuhLQ8lMCPubdBd
-	8IXwcLf2JzF4ji6I3BkFBCQVb8sW8OryK1ynQIeOKo2m9LDbccQbTn/4PMZuAzBhfYHLmropKpo
-	41U6Kj0eKtbxv1WjBA5aQJ9i75jDW33OlH5nYq5YdCp1Sid4dXlqjYPpII5YDafFZlS5AozNsW4
-	gcL1Q56aNQSv1oyR2bYiEdchPhdxKGvNKzIwLracmBwtmaBMt82YWqFw1seN6cdKvnWyoNI3WCI
-	D28YVDIbSU4rbYOkigogRmmf0i/C5HtxsgsA8bY7BDZkwWvPA5m5jej1YZGqSe+wBI46Whym6X+
-	adRX4hmuOR86YM9S2tO3zI3bBQSUIAWR4PjiN75sWVRUCsiJQKN4r4CcPHBWyWdJ8IN88USMiir
-	fsCZiAGZjivhZeCYnf5ol41ztYsMDauI09CE6pYn+jSKtBTeGQ1or+kMP6k1qCM5BTrITly3Kzb
-	aTa2xEjVUprGou2HaJaYtLwrJrbi8hFTV45pP1uPYt6JRGN14mmA4tP85Umt7fpHoKPyNcu3UZE
-	EZWOx4hgnbJARgogZg02MSwDkU/7FXI/gj55GUw7uS50
-X-Received: by 2002:a05:7300:d0a3:b0:376:203e:7d7b with SMTP id 5a478bee46e88-389bc4229d6mr1155200eec.2.1796782695948;
-        Tue, 08 Dec 2026 18:18:15 -0800 (PST)
-Received: from unix.. ([181.229.23.179])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befa229dsm2616650eec.17.2026.12.08.18.18.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:18:15 -0800 (PST)
-From: =?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>
-To: linux-usb@vger.kernel.org
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Huang Wei <huangwei@kylinos.cn>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/1] usb: typec: ucsi: acpi: fix use-after-free on remove
-Date: Tue,  8 Dec 2026 23:18:12 -0300
-Message-ID: <20261209021812.1453332-1-ivanrwcm25@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209014542.1358377-2-ivanrwcm25@gmail.com>
-References: <20261209014542.1358377-1-ivanrwcm25@gmail.com> <20261209014542.1358377-2-ivanrwcm25@gmail.com>
+        d=1e100.net; s=20260707; t=1796782724; x=1797387524;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FNSJ8fZwWQ5khbBb5tyziTYIgkhbyzzh5v94aLQMSN4=;
+        b=h9gzohxQAbbau7gvjHzSQ9lXJQK9qngNMmHJ3VtagtNp+fZG1NIoRwa8YSWiWpb+LT
+         foBWnkcVQDYMXgT97e9Qo00qgQBrej/jcZgOEuvGU3ssFt14HZjbJO8PGDnfN/sGkFPd
+         fgYU4cx4MiKCNKxTm+Exn52NEu51wHrmKKAI0w3042I6Kod04JY7SWFXpBgye4wg/HwY
+         JUoKawUTnv3QrN1+UdYrFoR9kcsQSsNfrnS/VXE3cWW+RwvezbF8ttmUgSl3BztoWVxR
+         UpPQXBeNbFCZV4fvBfe8EKsSZTO8glkHQ4oHpmLfpfN3VnOHCE1xqffxDZkmrD5RCEA+
+         JZEw==
+X-Forwarded-Encrypted: i=1; AL+hErHmchw4t0jTHscUEMICJxJSCz27EPDqjFxmSMWJvnH1CcPvXOQSwlRyo27UCbNR//M0XIOUydX5OfC5PPU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2/8D4NetZCP7S2ONBd2cH/Cu31mMSxFPgitlMZzyv6Mv5mNUb
+	A9VdmLeBluQZgMVz6sI1HUYlpi+bKSb9kcTGa0AxZxi/XZIFTm4H9KWMWK371P6HXFFp7Q9WtQD
+	A2NX5rzEynb7eJcKOFIYuit534r23+T06CSe3ktnf
+X-Gm-Gg: AZFdTZfS0vc6W3Y5ZfrDWsomnBE9S8JyvXhNneCQU6YPsg/PgV9KAFU9hHtGnGpItfx
+	EQ9hlhqjMsSM0ZHpQb6LjTgpBVMa9tCNxGJH+9V1jHJR1ORRdh0YLgmRP3Y/zoX9z85hNIzrv6p
+	hz1pYZi7fTya+L7JMtG38xEr3aHL7GGkoshNDFsfBrg1C1iquGnG+AuTDlYHf+3kUl5Ytj0z9B6
+	/ggAZekJgNEXNt/taW/3zf/p22kT993xltEDeAK+ugTv3KdSbTEjfauH0xTf8idBUzWTK9AeeKa
+	5T14wLRTa8015tykjEcEU7Pr2hrrATWwn7u/1BesnxfQxc1Ni3Yybvpi7pg4DNqSvekwhIU/wv8
+	kExbRxOYPA+D0Djll/K0fzaVabfAEa9vzBIeJci0mG7tE1qDCFl9wn6WpPwuHOjle6+xiFqKpLT
+	r24o6zMF4hJ5ipq60/AeKacV5+eE0CuhNP7ni89eNjkBWZ
+X-Received: by 2002:a05:6512:6c3:b0:5c3:858a:ec53 with SMTP id
+ 2adb3069b0e04-5c3b69f7ce7mr20639e87.30.1796782723247; Tue, 08 Dec 2026
+ 18:18:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,12 +105,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261205100518.687948-1-arighi@nvidia.com> <20261205100518.687948-4-arighi@nvidia.com>
+In-Reply-To: <20261205100518.687948-4-arighi@nvidia.com>
+From: Josh Don <joshdon@google.com>
+Date: Tue, 8 Dec 2026 18:18:31 -0800
+X-Gm-Features: Aa3M54oCD97tY0j1SJ3Ve5AJZnzD0to83Y7kMwa_dbCCdO7rFS_BERkiGCaBn9E
+Message-ID: <CABk29Nsz0Kqq4xctseo5cYsFGEjwdU25J7-xOpRBM2wy8PxqMA@mail.gmail.com>
+Subject: Re: [PATCH 3/6] bpf: Let kernel code import pages into an arena
+To: Andrea Righi <arighi@nvidia.com>
+Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	John Fastabend <john.fastabend@gmail.com>, Vishal Verma <vishal.l.verma@intel.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
+	David Vernet <void@manifault.com>, Changwoo Min <changwoo@igalia.com>, 
+	Vineeth Pillai <vineethrp@google.com>, Peilin Ye <yepeilin@google.com>, Zhi Wang <zhiw@nvidia.com>, 
+	Lee Trager <ltrager@nvidia.com>, Balbir Singh <balbirs@nvidia.com>, 
+	Shameer Kolothum <skolothumtho@nvidia.com>, 
+	Himadri Chhaya-Shailesh <himadrics@protonmail.com>, NchangRoy <royfru44@gmail.com>, bpf@vger.kernel.org, 
+	sched-ext@lists.linux.dev, nvdimm@lists.linux.dev, linux-cxl@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: should be
+Hey Andrea,
 
-Fixes: 8243edf44152 ("usb: typec: ucsi: Add ACPI driver")
+Thanks so much for this series, sorry it took a while to review.
 
-f56de278e8ec kept the same order when moving to the new API.
-8243edf44152 introduced it: ucsi_acpi_remove() unregisters the PPM,
-which frees the instance, and only then removes the notify handler.
+I think overall this looks like a really good direction, based on our
+previous discussion on v1. I only had two comments, inline below.
+
+On Sat, Dec 5, 2026 at 2:07=E2=80=AFAM Andrea Righi <arighi@nvidia.com> wro=
+te:
+>
+> A paravirt transport, such as pvsched, can share guest memory with the
+> host without a file: the guest registers ordinary pages with a device,
+> and the host driver pins them. Such a driver needs to map the pages into
+> an arena, and to revoke them synchronously when the guest detaches or
+> the VM goes away, without waiting for BPF programs to free them.
+>
+> Add a kernel API around the imports of the arena:
+>
+>   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
+>                               struct page **pages, u32 page_cnt,
+>                               void (*release)(struct page **pages,
+>                                               u32 page_cnt, void *priv),
+>                               void *priv);
+>   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr,
+>                                 void *priv);
+>
+> The pages are mapped like the ones of a memfd and stay the caller's:
+> the arena calls release once it no longer maps them, whether
+> bpf_arena_unmap_ext_pages() revoked them, a BPF program freed them or
+> the arena was destroyed. bpf_arena_unmap_ext_pages() returns after the
+> release, so the caller can free the pages then. BPF accesses to revoked
+> pages fault like the ones to free arena pages.
+>
+> Suggested-by: Vineeth Pillai <vineethrp@google.com>
+> Signed-off-by: Andrea Righi <arighi@nvidia.com>
+> ---
+>  include/linux/bpf.h |  21 +++++++++
+>  kernel/bpf/arena.c  | 109 +++++++++++++++++++++++++++++++++++++++++++-
+>  2 files changed, 128 insertions(+), 2 deletions(-)
+>
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> index 4f8d419fd824e..53521e65fc2f6 100644
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
+> @@ -789,6 +789,27 @@ static inline void *bpf_arena_alloc_pages_sleepable(=
+void *p__map, void *addr__ig
+>  }
+>  #endif
+>
+> +#if defined(CONFIG_BPF_SYSCALL) && defined(CONFIG_MMU) && defined(CONFIG=
+_64BIT)
+> +int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr, struct page *=
+*pages, u32 page_cnt,
+> +                           void (*release)(struct page **pages, u32 page=
+_cnt, void *priv),
+> +                           void *priv);
+> +int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv)=
+;
+> +#else
+> +static inline int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,=
+ struct page **pages,
+> +                                         u32 page_cnt,
+> +                                         void (*release)(struct page **p=
+ages, u32 page_cnt,
+> +                                                         void *priv),
+> +                                         void *priv)
+> +{
+> +       return -EOPNOTSUPP;
+> +}
+> +
+> +static inline int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 add=
+r, void *priv)
+> +{
+> +       return -EOPNOTSUPP;
+> +}
+> +#endif
+> +
+>  extern const struct bpf_map_ops bpf_map_offload_ops;
+>
+>  /* bpf_type_flag contains a set of flags that are applicable to the valu=
+es of
+> diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+> index 2de13091750f3..35704ae12e69b 100644
+> --- a/kernel/bpf/arena.c
+> +++ b/kernel/bpf/arena.c
+> @@ -1101,7 +1101,7 @@ static void zap_pages(struct bpf_arena *arena, long=
+ uaddr, long page_cnt)
+>   * from vmalloc area and from all user space vma-s, so that nobody can
+>   * populate it while stale TLB entries or user ptes are still around.
+>   */
+> -static int arena_free_range(struct bpf_arena *arena, long uaddr, long pa=
+ge_cnt)
+> +static int __arena_free_range(struct bpf_arena *arena, long uaddr, long =
+page_cnt)
+>  {
+>         u64 full_uaddr =3D clear_lo32(arena->user_vm_start) + uaddr;
+>         long kaddr =3D bpf_arena_get_kern_vm_start(arena) + uaddr;
+> @@ -1117,7 +1117,7 @@ static int arena_free_range(struct bpf_arena *arena=
+, long uaddr, long page_cnt)
+>         int ret;
+>
+>         /* An overlapping free must not release the range before this one=
+ is done */
+> -       guard(mutex)(&arena->zap_mutex);
+> +       lockdep_assert_held(&arena->zap_mutex);
+>
+>         ret =3D raw_res_spin_lock_irqsave(&arena->spinlock, flags);
+>         if (ret)
+> @@ -1194,6 +1194,12 @@ static int arena_free_range(struct bpf_arena *aren=
+a, long uaddr, long page_cnt)
+>         return 0;
+>  }
+>
+> +static int arena_free_range(struct bpf_arena *arena, long uaddr, long pa=
+ge_cnt)
+> +{
+> +       guard(mutex)(&arena->zap_mutex);
+> +       return __arena_free_range(arena, uaddr, page_cnt);
+> +}
+> +
+>  static void arena_free_pages(struct bpf_arena *arena, long uaddr, long p=
+age_cnt, bool sleepable)
+>  {
+>         /* The first mmap() may be setting the user range right now */
+> @@ -1599,6 +1605,105 @@ static void arena_free_irq(struct irq_work *iw)
+>         schedule_work(&arena->free_work);
+>  }
+>
+> +/**
+> + * bpf_arena_map_ext_pages - map pages that a kernel supplier keeps into=
+ an arena
+> + * @map: the arena, which the caller holds a reference to
+> + * @addr: page-aligned arena address where the pages are mapped, as BPF
+> + *        programs see it
+> + * @pages: the pages, kept by the caller until @release
+> + * @page_cnt: number of pages
+> + * @release: called once the pages are no longer mapped
+> + * @priv: passed to @release, identifies the pages for bpf_arena_unmap_e=
+xt_pages()
+> + *
+> + * Map @pages at @addr, which must be free, for a supplier such as a
+> + * paravirt transport. They are imported like the pages of a memfd, see
+> + * bpf_arena_import_memfd(), until bpf_arena_unmap_ext_pages() revokes t=
+hem,
+> + * bpf_arena_free_pages() frees any of them or the arena is destroyed. T=
+hen
+> + * the arena unmaps them and calls @release, which may sleep: BPF progra=
+ms
+> + * no longer access them. They write the pages through a kernel mapping,
+> + * which doesn't mark them dirty.
+> + *
+> + * @release runs under a mutex of the arena: it must not take a lock tha=
+t is
+> + * held across bpf_arena_unmap_ext_pages().
+> + *
+> + * Context: process context, may sleep.
+> + * Return: 0 on success, negative error code otherwise.
+> + */
+> +int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr, struct page *=
+*pages, u32 page_cnt,
+> +                           void (*release)(struct page **pages, u32 page=
+_cnt, void *priv),
+> +                           void *priv)
+> +{
+> +       struct bpf_arena *arena =3D container_of(map, struct bpf_arena, m=
+ap);
+> +
+> +       if (map->map_type !=3D BPF_MAP_TYPE_ARENA || !page_cnt || !releas=
+e)
+> +               return -EINVAL;
+> +       return arena_map_ext_pages(arena, addr, pages, page_cnt, release,=
+ priv);
+> +}
+> +EXPORT_SYMBOL_GPL(bpf_arena_map_ext_pages);
+
+What do you think about making the addr arg optional, which would
+allow relying on the arena to tell us where it was able to find a slot
+to map the import? This could be nice if e.g. we have an arena both
+allocating normal arena pages as well as importing pages. Then we
+could also reuse the existing arena page-finding bin pack logic,
+rather than having downstream deal with the fragmentation.
+
+> +
+> +/**
+> + * bpf_arena_unmap_ext_pages - revoke pages mapped by bpf_arena_map_ext_=
+pages()
+> + * @map: the arena, which the caller holds a reference to
+> + * @addr: the address the pages were mapped at
+> + * @priv: the @priv they were mapped with
+> + *
+> + * Unmap the pages and call their release callback before returning, unl=
+ess
+> + * the arena released them already. Either way, BPF programs no longer a=
+ccess
+> + * them when this returns: their accesses there fault like the ones to a=
+ free
+> + * page of the arena.
+> + *
+> + * A bpf_arena_free_pages() of the pages that a BPF program called befor=
+e this
+> + * is complete when this returns, also if the arena deferred it. One tha=
+t runs
+> + * concurrently or later may free whatever is allocated at @addr next: t=
+he
+> + * caller and the BPF programs have to agree on who releases the pages.
+> + *
+> + * Context: process context, may sleep.
+> + * Return: 0 if the pages were released here, -ENOENT if they were alrea=
+dy,
+> + * -EINVAL if @map is not an arena or @addr is not page-aligned.
+> + */
+> +int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr, void *priv)
+> +{
+> +       struct bpf_arena *arena =3D container_of(map, struct bpf_arena, m=
+ap);
+> +       struct mem_cgroup *new_memcg, *old_memcg;
+> +       struct arena_import *imp;
+> +       long pgoff, page_cnt =3D 0;
+> +       unsigned long flags;
+> +
+> +       if (map->map_type !=3D BPF_MAP_TYPE_ARENA || (addr & ~PAGE_MASK))
+> +               return -EINVAL;
+> +       /* Pages were mapped: the user range is set */
+> +       if (!READ_ONCE(arena->user_vm_start))
+> +               return -ENOENT;
+> +       pgoff =3D compute_pgoff(arena, addr);
+> +
+> +       /*
+> +        * Complete the deferred frees: one of these pages would otherwis=
+e run
+> +        * after the range is free again, and free what is allocated ther=
+e next
+> +        */
+> +       irq_work_sync(&arena->free_irq);
+> +       flush_work(&arena->free_work);
+> +
+> +       /* A concurrent free releases the pages before this finds them go=
+ne */
+> +       guard(mutex)(&arena->zap_mutex);
+> +
+> +       /* No other rqspinlock is held, so this one can only time out */
+> +       while (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
+> +               cond_resched();
+> +       imp =3D arena_find_import(arena, pgoff);
+> +       if (imp && IMPORT_START(imp) =3D=3D pgoff && imp->priv =3D=3D pri=
+v)
+> +               page_cnt =3D imp->page_cnt;
+> +       raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
+> +       if (!page_cnt)
+> +               return -ENOENT;
+> +
+> +       bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
+> +       while (__arena_free_range(arena, (u32)addr, page_cnt))
+> +               cond_resched();
+> +       bpf_map_memcg_exit(old_memcg, new_memcg);
+> +       return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(bpf_arena_unmap_ext_pages);
+> +
+
+I'm trying to conceptualize the handoff here as a vm tears down. I
+think in the basic example, each VCPU has a cached pointer to its
+arena area, which bpf programs can use to look up info about that
+VCPU; we can easily delete that pointer and wait for an RCU period to
+elapse for safety there. But this is arena memory, so it is
+conceptually possible for there to be other dangling pointers (managed
+by the scheduler, for example) to some per-VM arena imported pages.
+Those pointers wouldn't be automatically cleaned up here. Maybe the
+answer here is that we clearly document that programs shouldn't
+arbitrarily cache pointers into imported pages, and make sure the
+transport (pvshm) does all the necessary handoff.
+
+>  __bpf_kfunc_start_defs();
+>
+>  __bpf_kfunc void *bpf_arena_alloc_pages(void *p__map, void *addr__ign, u=
+32 page_cnt,
+> --
+> 2.56.1
+>
+>
+
+Best,
+Josh
