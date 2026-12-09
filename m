@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832813;
-	b=TjOCR/a9uCdP9IW7XIS0cojT5gfxeocH2b9FK01oLli9028JobkHi4o0hz93u6lWmeLc
-	 ZOBpYEpmI6yWz+4bavtoJ+Hlbns5n0vIaBeLqjRNXfdIJA9JewJgYb8bJ/PvtaiRdHSKV
-	 q9geWpokexkn8ny5s8iu+0U89JHjdk9AhEAYRpjiVdz17EaGsldZRSzSpiXiyy3YkGiCJ
-	 Of/3XNPhxt3cRZmgi5IsOLF0eQ8lNsYbcTpttJOyYhNODSJDgkFfBA1Ut+4CmCqyeEz5D
-	 LflrEMKX0ZEStk7t5oaY9hOBTRP8StxHz0UdeY8jxuWBGhTHGfgn/bW1GF5eB9gobBQ==
+	t=1796832845;
+	b=WQSLB5V6anBp4amdENO+qzvDML1nXoqTFtCDwUzbtW/mL+uRB5ugjUzKNcAZ1Bkga17Q
+	 EOF81l7FEPWtioneM1n5eb6v2ne4siDySI6gxCaBGR1an7f/YYOtRCUN65u5aEOXNW35s
+	 WNZ5C+DKTzZulJAQCkSUKN1q8gKV+Q/lJhNJBuOy1NckQfN8wDgfNPsNks73fiMfqz+Pj
+	 azhuPtUrt/OqE0TVr1rE1DacEUXbeZM0cCL1Tn5BGPwARODjHmiCjs2bDoqyl2cgVm2Ru
+	 KPY1BarQizKVdUvvoOYRFMJc3Tj4LbP2UznkYLRAVcgVqALaBWSqmtSZMcSLV3SSjug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832813;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/AWcvrqFq7iRCQEETklw4t7jci/xPqo8oLbrvV1TLyw=;
-	b=Df3ZEfJZcbRPu414Am+gwVJqyxT9N6UyML3cSPZFfgQuwq2sFb5x0zFgBu36awW/jpWI
-	 DBBt6Yrj88hfS2E9X/SjSQtuupyq4nU04OUbbRhQl69ddLmGEHabuaznoDxRrg/bgEILl
-	 uauHpEIsV6IsSypMweP5Tz140kO/VSzpQ9i9kHqnlkOEfR8ANp3O6oeMmvWly0qVfiD1G
-	 EODa19h2o++oYDOsA0Vu6w/zGevlZ/dSE8v6uUec1+ibPLgOjO/zpFVM/rEuw4SYQM2Gh
-	 P/TgdbUnw1hnTKdjLwnw02V6VsxE0+qaZSUMwTvnvKWYfveDSWJjtuWQhAv58PGmhIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832845;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=;
+	b=Fb6NBXXyQkeu+1G6loWLgzG4GiWNCaaqr3P6LUl+xwM8uj9FUmEO5c9dXTH4QAXbiiax
+	 u/JbN08moT4bEkE2CWk7VL6SgwaVyBY9uymDJP54O1yr0dPxmltlbCSkEmY5vRlbSbgXc
+	 ui0lL53CZD7K2I3vIe+c1mbswqxQjA3gtQtCSQ+1p9fSDMA1Mx1NEbRqJs+U02kfi5LrD
+	 /KUh/KnJJGlv9IbmVUTrI3UKCl+eDbR9RLqrC1k/WLDNhvYjPAK9z/B5towjCYpmnyXGy
+	 SOCoYLWSiDRsjziKP7IIKMRDPNpcGUdxOWlhbNC2dlMNfGywDehekX8WxmT7SzxO8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WYcy8eNq;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD44A606A31D;
-	Wed,  9 Dec 2026 16:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD44A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VgUBZoXL;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kudmdy5p;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F537606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F537606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WYcy8eNq
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6A88A143D;
-	Wed,  9 Dec 2026 08:13:29 -0800 (PST)
-Received: from [10.57.33.5] (unknown [10.57.33.5])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 111A83F7B4;
-	Wed,  9 Dec 2026 08:13:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796832812; bh=Xnzf96zI0Gv5QsCbt/lW5Aoh11doYhkkyEqOnGPEZkQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=WYcy8eNq46YKbJqHVj1RAWZ1RzWSpd6RliPcw5SJv5Yedz+ujat/DXwQyo2iApvjZ
-	 y3pn65PZhCeb6+xtpQljUKmcDNrYPausHzN0wIggw6BXtvE/85WmThhVO65c3AStOe
-	 RGtA4+K6mr4AobrzF9j2dalIVnq61qZ/awrQkTEg=
-Message-ID: <cecd1058-4e7c-4d73-a21a-67822460eb6e@arm.com>
-Date: Wed, 9 Dec 2026 16:13:20 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VgUBZoXL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kudmdy5p
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9Ee2Iu1658702
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 16:14:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=; b=VgUBZoXLI7TRr+QD
+	GSb1ubS6Kxg7ljsDSy97/TnNH4A9XOyzW7Ug+rr83XQLdVgqBXMTHg3vvkXZqKPF
+	6WUOgCS5eLP1LoKxNF0DUiqmDLYNJRyskjQfSyNZKDe5Vekfz5ya3JV/Eh1YvjKr
+	4xDuujSpZOI+fzmUDIpb2LfgfE2jmKETz8Lh1JnwjfLuxyL+FHA+dyVgdbmsKGTh
+	6V1SrvVkuvYDjXrKT5QPJGDTsyJyi8nTmtYZmUpmdn4Q7BgOy07t4Fp2wSjHQO+8
+	GFAMZL4RvdKi3EuYGJhaGmXfD9IWjNEJgAETNK8DXcjs1tooTbShr6wsZVEDLisI
+	S+4VDw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8xv8hjw-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:14:03 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9460411fce4so17063085a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:14:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796832843; x=1797437643; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=;
+        b=Kudmdy5ptFMUx6DmKhBn4VeoVaLNX9iaogrslpIHV5w7j4859bQ7U66F/Y3QCmUy4v
+         Goll9u9hCImVi5tDMgLJu6ZhAgC98riQBF4AKyO5P/u/fMReZxnSeHqi+GWbF3TOthUE
+         2yqRqpK0PKk0pp0SJ1HEa65nIXCwelDFazYEJPy/F954WjRFH9zx5JIhuN7AqBNVQ1SH
+         f0TWdObcFKR9SVOjaCLkvLyQzv4sAWxezGA6UK2UFzY9GwYDvlN1OJaaeVPQ4Yms52MX
+         7SSgwPGVUmJd9WEWztM4bNdOu2ge+KB1qS81hnKl6ovmS7gcVkb3lRrc1DamQgmg4hNT
+         pi+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832843; x=1797437643;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8i+ACNdCQ5CWmPiQZzw0+lsHhWUF/w/jt8P42bYFKCo=;
+        b=uGg2bB3iW3WxoDvMXkYzBVyH7F4CKEC157xYM5/7tmFRam5IdLol//pelruTr/ZQHF
+         ltofNzW+PKMjOrOo3HT9UQfQ7tn0ctiIFHPxVA4arLSrDcBspxuqLbgb5GteTc9psvJn
+         FACoAQYav3//+cGcRSLssDhf0ZsCd1NIOqCQ1aUUc2Q2JGRKiwmQLHjj5xSH+2KWAx19
+         U/PNOC1yBmqX5OLcR7+M5vNGTtAoaIpEe6JRSPhgNGqBPo32CWGMn9YKjyBjqGbUUmUT
+         Ftq1i7623i/o98p65AC+osHzoKt3QWEI1DSg8nt34tgLkOJRtT12M7Cd2kv5bmZla8SZ
+         1XLQ==
+X-Forwarded-Encrypted: i=1; AL+hErFui8P7mokeuxyUX9YL8u7UAHtBQchtgOQO1YvUv+QmT0teNlXmSGrkvZcVHWBr3NmcXho/HV5CLfoSqnI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z//7IsFKHJG6ZH6kNRNN5SEc9Fii4sDOzajCB54na31uSiVZpPk
+	50piEEc9rz5wziilAnmS15D2TbUts9wAOZEqXO9bKIDpMgCH1gCDjUBnQWqAyrI99x/GOWWbpO2
+	w3BoiQ7JdAbJJW7BIkb/denoW5Ha3YdmoKpadtWsTwy55X0FsBys9me+ZFeYt3yAMd0k=
+X-Gm-Gg: AZFdTZcDsOnkZEZy/YN/pXeBrjqRE5FprED8+t3vEovUxTrAH4PH6La8pzAdGBPbxEi
+	BlSOT024wFtt9zRhBpFjMd9UDFvRIK2xqMFygyxhh9cyBJVInylz+8e8nqdpAUDUBQjyncpgDWO
+	OugCOrKsHktXNrSBmqJM0+EtR7J+7qnhsTlNNIKqpndsW3XvxRA004+rfQpGsV44UAAw7VB7Jyg
+	0+wWeuvy+GsFD42dE/LrVi6N4aIBAefmVbrKhC2Syxw3y6OlIepRAwMCq4rr6JqPwMxhQStURTh
+	bcuoOsyaQGO33D3hOxcv38hgyve5k4KhtcyUSxKUpGCJcJdqtgrvLNhi6XW8brK/jn6riuQ2X1q
+	XmbobcQ7a6qD6qXkLJyTf+aTbLeDVFfaSnAduG+BioCrT36oQNEXHkXfUVheCQBQB5pmeaA==
+X-Received: by 2002:a05:620a:a7c9:10b0:949:6e6a:e85c with SMTP id af79cd13be357-94ac9473482mr274103585a.4.1796832842588;
+        Wed, 09 Dec 2026 08:14:02 -0800 (PST)
+X-Received: by 2002:a05:620a:a7c9:10b0:949:6e6a:e85c with SMTP id af79cd13be357-94ac9473482mr274097285a.4.1796832841875;
+        Wed, 09 Dec 2026 08:14:01 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e252c1sm893665a12.2.2026.12.09.08.13.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:14:00 -0800 (PST)
+Message-ID: <b5def3bd-4028-4758-bce1-f619ff8fe922@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 17:13:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,78 +116,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 00/11] KVM: arm64: CCA: Prepare Realm memory management
-To: Abhishek Kumar Gupta <abhishek.gupta@oss.qualcomm.com>,
- kvm@vger.kernel.org, kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
- <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
- Alexandru Elisei <alexandru.elisei@arm.com>,
- Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
- linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>, lokanadha.r@oss.qualcomm.com
-References: <20261204115725.45272-1-steven.price@arm.com>
- <5b839140-8a56-409d-a418-1cc03656d2a6@oss.qualcomm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <5b839140-8a56-409d-a418-1cc03656d2a6@oss.qualcomm.com>
+Subject: Re: [PATCH 1/4] remoteproc: qcom: Fix bounds check in adsp_da_to_va()
+To: Atul Akella <atul.akella@gmail.com>, andersson@kernel.org,
+        mathieu.poirier@linaro.org, sibi.sankar@oss.qualcomm.com,
+        quic_srichara@quicinc.com
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261106184312.100-1-atul.akella@gmail.com>
+ <20261106184312.100-2-atul.akella@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261106184312.100-2-atul.akella@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2MCBTYWx0ZWRfX2KBaukA6k1Hc
+ KTwXcEFx1re7i3VUVX1yOGrile4ib9bXS/OHBq468rNsYhFbYQUia4tgmup7ne6tuudBvEQS80B
+ iua4rkNeVrB1CjsAHcKUq8JqrZE96KQ=
+X-Proofpoint-ORIG-GUID: tmBMuD_0TwjX_5Y-ZJa3i2KNyej2005G
+X-Authority-Analysis: v=2.4 cv=Is6L47/g c=1 sm=1 tr=0 ts=6b197e4b cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=E4ycadI1TCjYcBWHacUA:9
+ a=QEXdDO2ut3YA:10 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-GUID: tmBMuD_0TwjX_5Y-ZJa3i2KNyej2005G
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2MCBTYWx0ZWRfXxDtAGMyuxVpg
+ 0Kiv4n4jM7l8AEuF5MD87RB/NXKrHmn3JKibb1tyu1oXhnxo6QTOqWzXuGT0CUc89sfsxaJY9yb
+ YMiIG+6IOYhUSN8xzHYG24oWs6/Rn/oqrvnz2lWsPUcYYE6Jm8mplKHBRmPO6uNHlfKYXLmfE4N
+ YHta7hIDeJ2Ka4nN0zR4EKz88F0c0aegotCoRZCfDAcDHzC2ISOhGUC3kHhmmH4Rl4kuVVuxLCt
+ huUGmPHCX4NkPka9JQxGQea2n20a622j4tioFW3V/dsLE8FK0ibtwEklQ0/TrOJqc98JXthcgEr
+ 4D+Dg7LBadcLvznx1U6IVIxICpmTZGk0bbHFuMazQVLFQ2+UoeduAoL4T99thHAMMhiSETdN8Yi
+ mV4k57roLvJXkq8SJQ48kOy5DZRC2TqhI8EyWe7qH0pvf5Zvx+cF11LVctxEr/ots5ACNosc+wE
+ wY+YUIzDlhKZpcV9ESg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 malwarescore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090060
 
-On 08/12/2026 10:58, Abhishek Kumar Gupta wrote:
-> Hi Steven,
+On 11/6/26 7:43 PM, Atul Akella wrote:
+> offset is calculated as da - adsp->mem_reloc and stored in a
+> 32 bit signed int, while da and adsp->mem_reloc are both u64.
+> For a sufficiently small da, the 64bit difference is truncated
+> into the 32 bit int, bypassing the offset < 0 underflow check
+> with a small positive value. Additionally, offset + len >
+> adsp->mem_size can itself overflow when offset and len are both
+> large, providing a second bypass.
 > 
-> On 04-12-2026 17:27, Steven Price wrote:
->> This series adds the memory management plumbing for CCA, building on the
->> basic RMM support [1]. Thanks to everyone who reviewed and tested the
->> earlier versions.
->>
->> The patches introduce internal Realm VM state, prepare Realm stage-2
->> setup and teardown, and provide RTT mapping and invalidation helpers.
->> Realm memslots are restricted to the lower half of the IPA space because
->> the protected and shared halves alias each other. The final patch
->> connects the helpers to KVM's stage-2 MMU operations.
->>
->> This is the memory management portion of the larger Realm host series.
->> Realm descriptor creation, REC entry and exit, activation, and the new
->> uAPI follow in the integration stack. This series alone does not enable
->> Realm creation.
->>
->> The integration branch [2] includes Realm creation, REC entry and exit,
->> and the remaining host support on top of this series. The MM branch [3]
->> contains just this series.
+> da and len come from firmware's ELF program headers via
+> rproc_da_to_va(), and the result is used by the ELF loader
+> to write firmware segments, so a malformed firmware image can
+> cause writes outside the carveout.
 > 
-> [snip]
+> Rewrite the bounds check entirely in u64 arithmetic. Reject
+> underflow before computing offset (da < adsp->mem_reloc).
+> Replace the addition based overflow check with a
+> subtraction based one (len > adsp->mem_size - offset) so no
+> intermediate sum can wrap.
 > 
-> We tested the v6 integration branch [1] on our internal virtual platform
-> and successfully booted Realm VMs using both kvmtool [2] and QEMU [3].
-> 
-> We also ran the kvm-unit-tests [4] against the integration branch. All
-> applicable tests passed, except Realm PMUv3, which remains unsupported
-> due to a known RMM limitation. This is expected.
-> 
-> 
-> [1] https://gitlab.arm.com/linux-arm/linux-cca
->     branch: cca-host-mm/v6/integration
-> [2] https://gitlab.arm.com/linux-arm/kvmtool-cca.git
->     tag:cca-kvm-v20
-> [3] https://lore.kernel.org/all/20261109223110.1619504-1-
-> mathieu.poirier@linaro.org/
-> [4] https://gitlab.arm.com/linux-arm/kvm-unit-tests-cca.git
->     branch: cca/v4
-> 
-> For this series, feel free to add:
-> Tested-by: Abhishek Kumar Gupta <abhishek.gupta@oss.qualcomm.com>
+> Fixes: dc160e449122 ("remoteproc: qcom: Introduce Non-PAS ADSP PIL driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Atul Akella <atul.akella@gmail.com>
+> ---
 
-Thank you very much for the testing!
-
-Steve
+https://lore.kernel.org/linux-arm-msm/20260921-b4-q6v5_address_truncation_fixes_upstream-v1-2-f19b4b947bba@oss.qualcomm.com/
