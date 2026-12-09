@@ -1,52 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835078;
-	b=aJSE+k/xLYrfnOVqpz0QceEkIx10NU+TReVsBVRpTDfflOWaHhi/F+gPuwFZtO3ZCAXM
-	 74wDzA0hgrf8GGmHzxaUYqqKkr5fDzmQ3oPUGqWJeI2iPCl5iVWx3XEX65xJ24uVKqTv5
-	 ZjvcZ9CBzvdjp1fRTRChWG15G7uyHyx7QT8ukc7L8OnqHNqRjmCZEHapvbZE59kCOes46
-	 a4vcRr7FmbcOWN1ju+T7W3Y1tp+1emfk8/yjK2McqnJTgq3ZTP0uM5/eDkxgow4EUEbsW
-	 enDkyGi/cNWIzO3bu6fuHQzlts7Jj3L4uzyPLrU+PIiaMYz2f2bVjG/PXLjy1IjmAew==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835078;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=nNO/95D15SH6grObNGi2uM68pndqs+pHMDQe6xSgYnQ=;
-	b=NaDx1cBVflV3S8HOOvke+vchLIhVGSdgwgsYOBTNp0EJ8yzZH9pZcFoFaf6v37/aILib
-	 van8R1xYP68KaMJkR5uttqmiqoI+HUM6T4c2mnzBMPBAHJ5Cw1l5NizPJ+ZZhCcDKxxGU
-	 S/iBD0t6AkYg4PvnErGVe8XWvfTBnaFecSyTJZ+XXZO0+nmufDgSD+QvcyHG2/XEgHVWy
-	 8EAkmxexAINuaSb8uD2QIAb8AFw3W80G0n8mX5/G80oRsFZVOevrtJS8MV28DJ3kjHdxe
-	 LtS7WJRWB7ROBSpwyW165j3dNbd0rT0OxleXE/0UjFNtE9/S4GPWiaXbuZ5eKGZh9ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mdr4HvKx;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796835127;
+	b=1VW0f3XhXCAMj+Y/OhuF5kFCryiRXZT4o8UpMPBvmZc63Gc0DNbLJ6aLs9fOulvhCor6
+	 PQp//hcyyS8N/vz/HHAnr0K7wg8I8FOu6ajYNr+k2zSJBkJwq0P4rRSkDF4Yf8a8VwJZd
+	 Rgrsyo8aamcwJ5GZqvtHw9MLVZpHhO30Kr8wfssRXLXbFjBdbN92e29G1ImD7YGUnmaBj
+	 8LzITUBV/UBWSTv25pRE6rzxvFMwujd03XEzG1XQezHXQG5SgL5KAf+EL/t6KVREZY13a
+	 tB7+6ITXydrWP6AYsBsceZeCp/2KVY0aVGzMmZwVIzVafpNo0dEjBr9CxjB0567txiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835127;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+	b=PqaGu6Cs3oQBuLDICc7p4UOExq98vLnZBZGgpdlfx7t/0B2GfIlqepim75tEtDCQevzy
+	 itKbA+x+YQU73PNWJN7IP+i9t0nF8rMxPJ4KpQd9laVbUOIn1iDnzbXcF4tzD51/uA70/
+	 TsvDcw6zmB96tgtDsvSG2A4hejZWvPoE0JjcRIYvwgu0MIr3UokgipFhmvqp+7dmhPQSh
+	 fbBpgu13/ZcpxrMWVLc/YCp+jMAItczsgr5s+lmMjhNv7LCkz9EaUCGkfBwOZrsY6sADD
+	 BGLsHviXvRZmLnbcJz190PBljidqPVvPAuZPpbNqQFdQTG/80MYeLCr9m+ji2VQ8MaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZYZJTO6C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.53
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012053.outbound.protection.outlook.com [52.101.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D2260A5BC4;
-	Wed,  9 Dec 2026 16:51:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D2260A5BC4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25822606A31D;
+	Wed,  9 Dec 2026 16:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25822606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=mdr4HvKx
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E56932456;
-	Wed,  9 Dec 2026 17:48:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796834908;
-	bh=FC3xYUw+bMgWMTLmkJMIHNxDAKuAlplxDKjnaonbNoM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=mdr4HvKxDmSb+B7HyL3uOozsKPpFVINvQCJF4QWkZekEyle87zlnYvJdG8ZzaWzBP
-	 SwITIyYZIUSTCK/+ShxX/exTgLVHs5VWMpCCeDLU+lqUj1EmnSIk3PT8KE5M1Ud5Hg
-	 GxehYZiapvNRzBsA2c3AGybiyxmzofzSUQODI84Y=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Wed, 09 Dec 2026 18:50:34 +0200
-Subject: [PATCH v6 11/12] arm64: dts: ti: k3-am62p-j722s-common-main: Add
- support for DSS
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ZYZJTO6C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NUEL3KFGGfEEfx5XHUkaxVxX7nvTWtqd9I5NmkMnfwv37LAmjrNfgz5WjK7MVGmCR2IbEV6WqQMCzQNqEKaN09ifJVDm81NXZuAugq2lgga0JqRGa/UdR5xKA6INsa4F9GtUNeuaxXmw0rwborNlmQAbbDeox3DSd21vBevCxlXj4ed2s3ZKur9OLArAl8lDrjLdtwZQ/e0Jc3iCgfndInDRy1X3s1BNLcaJc6YiaZERwXhSh4PbHeoiUkcczDp9AOf/1G+WqYIsNXltUBoH+phmBdeDSaGVUyW0qN5uggnl0gxpmqgbh32cSTNnt/MA2CTvjIFkgG9Z2cw8dCosuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+ b=Rr4EliyPXZg6SczKtWb4Op+FiX1XiITi95pkRNCXWve3kiDpNcvM3ZWPvOEtfB7k5cblYDNVOVwG+c5ZfqgJLx08yHmSmt1i9vFxRmkFgE8m1T8gC+xaXzYrMD8XT5JA7Xevte/nkSaXjhZ20m7f1fyMEeO0csvCRF/484y1Jb2ab107FKTJTCTExA/oI4F1KYKSD+wm1cqZWDVX6pYuZiqMKB2HLuURDwm9WU+UBmC0h6cx5xkug5pQDYYDCUVpcGzNEFfumTEhyHvSx/W2pCvgJFXMc6YLNAuOzRJc3WZATkyvbFv8pZdeWv05K2De5HCVZn6y1T2yweKkQtHSTw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OGtgDFQavXwwe8fSiAfX5VFWfgtrdN+s/Fcmsu3eOq8=;
+ b=ZYZJTO6CzTHUpILZQqABgM2Sem+xJ9NIiwGHGQoI64PFILUGMBCNq3M2dcH0DwhkpCQ8vFWdZH5x7SQPuw+3fla65DvBpA52jrJk63McXA4A2dkqpeGQ8WPGn7Zi21ilu+TNOFmKOuoopO3u0iMH6kb3HhwQU/C8DzdxNiDoUAMbBN9hJOv25pC+8ISkbykL8fNNLScx6gyrFyZ3+yA9ZRCzsGF5oybDqtJemghBAorCvVX05PHJwDKeMhm7VtuiLqEKMfBjPsOXcumvygamoY+k+NbbCRwfpFKyYFsIuLN1X7s0kfpxv2752OEY/KLy8XIza8ZRbi/TK+Ek04LL+A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM0PR04MB12033.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec
+ 2026 16:52:04 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 16:52:04 +0000
+Date: Wed, 9 Dec 2026 11:51:50 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Sam Agazaryan <samagazaryan@google.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-i3c@lists.infradead.org, Frank Li <Frank.Li@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Asutosh Pathak <asutosh.pathak@linux.intel.com>,
+	Vitor Soares <vitor.soares@toradex.com>,
+	Oleksandr Shulzhenko <oleksandr.shulzhenko.viktorovych@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Jorge Marques <jorge.marques@analog.com>,
+	=?utf-8?Q?Przemys=C5=82aw?= Gaj <pgaj@cadence.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Jeremy Kerr <jk@codeconstruct.com.au>,
+	Matt Johnston <matt@codeconstruct.com.au>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org, netdev@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v6 1/4] i3c: use actual_len for read transfers
+Message-ID: <axmHJo52PkPPLXV8@lizhi-Precision-Tower-5810>
+References: <20261208002704.2542659-1-samagazaryan@google.com>
+ <20261208002704.2542659-2-samagazaryan@google.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208002704.2542659-2-samagazaryan@google.com>
+X-ClientProxiedBy: PH7PR17CA0027.namprd17.prod.outlook.com
+ (2603:10b6:510:323::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,310 +119,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-beagley-ai-display-v6-11-191e4892223a@ideasonboard.com>
-References: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
-In-Reply-To: <20261209-beagley-ai-display-v6-0-191e4892223a@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9741;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=9ARa7NqU4+8+sSvQ3V5rMez0lHEvyca7Ajr1a+kXiHY=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrGYbuCiiaZxL+Du1xFGv8kQ66ygCWI1WamtQP4
- mpIsb0DfwyJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCaxmG7gAKCRD6PaqMvJYe
- 9fhHD/9GKkwyeaRqWhPwxQx8lRIBjmjMGMipsPGYdA4tVC+Ap5WhHMPJhQb477+UXjBMcOxhph3
- 137dTqfOBCOYk17GUK6RWH0UgRd05MTuHPJCk5WpJxwx/VdacFvz5j2Kdw+IOQCFWl0UhXbT+KA
- Tr1VUaNXdTQny6xUFbLkRV1jpSrYGWncNXWKq2yp+u4dg1HQiXa64BnCtWxhkiOlxvMYK1/VuLZ
- zcVwgp4UeBNqxODDjeOdCHhoROHWvlcu67DLG0TGvMDjOzusM8hvjeUIhpomGxZTelDKE9G4y1J
- Z4644JtpJGaXk1/yGG7W/8z95misk0Q32J/ic3wXn4CjsMtxsFWm1x8jRXt3uYN+PWzRceaL7Ex
- BYSASzeAWyAWEa70Gt++rJBiDmxP+zEfh1CSUynsF9Cs84WrXRrDtBKPqaELq52Y9oYUkUj1O0r
- hdJFgCxPBlCaJeG4K6LVVrk8aPdufF6Kja3pMs40+EqLV1mlU7v2wvO8Vn+JzNGpWZR2l6XKkqW
- 4h57egwRLx4XWhLlHeZOaM9aA9Jw/TJ/f5iRxUXExi2m4eEUKrwFcoFYYo18azmh0lz2vwtpKsz
- vK8vQJz5aLcfMfQVx1WPBvBrvFBuY1zL51LBtQbTyTgDLKUg11ledtmgoupJxHUv2DNC27hgFJ7
- eA/uko0se9qrAlw==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM0PR04MB12033:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4cf5d7d0-98ae-4f95-9df2-116025a182b0
+request-id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
+X-MS-Office365-Filtering-Correlation-Id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|19092799006|23010399003|366016|18002099003|22082099003|10067099003|56012099006|261022105027099003|261102123227099003|261021121427099003|261028144727099003|261026121527099003|261022115727099003|261026140227099003|261009223027099003|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	HCsH9WyrKnBMeeWJNASdQJk2bjFkpRV0jXSS7HsFQsKFBvN2RAgNFoRLMlXx64XI5WMQDZNYS381iejt9n5nV9RxjkZ0XMpg/uWaVAaRpU7G9FbQarc/fkjsLyX89fTHY33MA+//pQFMFGB/Sd0Rmv1TVSNSypZivviHiUMIjF9OUgBfuBkt58ZxVcPRMXkezh7Wjs0nxnWcngdM4ieH3hhL7Q3VeV3CqUc8D8Bx8Jpb/yB5bU3MHtScocZBiuDHLjc/WQQMZvVLDWvrQU33JLrN/s+/3lIBdQSUicFD0+EH5+Wwjl7AF9gqFyn3DycBB74DzVw9z+usjgnsAPLqPp84eVrpLlqzMDvboisy/L8ZXrpeJv2tLWGmNGoqv7I4bYNIhxR6aXn/a/QPtq1EcuZhKOhmGOMyR/ANLvaMYIYHlWVHELjHBwAwzX237pQT7hBOCvyVQbPpmpNph7n+e3iFhjEZnnu2qXmYDscyRuEk3lb825vFRaFbmoTR9uC/zYGExAEh/yBezg+7vBG7T/jqsLDTigYFQiK299AD/NuGmlGfopP4uoadVlISR3cq5QUVOkrKbtoLmo9YmuyrP5Susy8RoBP3cOONpNrXE+2F33cM9FoUcJAS9vg3uGKh8Tal6I7HNVRSlomhTsf/1iZjlM74a7au1KTYAomKQCM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(19092799006)(23010399003)(366016)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261022115727099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?IKrKPHP3dCvsCqi0B3hUg/o9F1rnmpBt1W+lKUV+Feh+ATa0EXBx4+6VCUgc?=
+ =?us-ascii?Q?e18JK+tQq2led+UkNSPM8tZqiBdsiqzFqE88ja2QiUpcZR73S3CQKrwMH4Dt?=
+ =?us-ascii?Q?z3RV6kCVrvUhUD/PMBR5MCWjQcO5CKGJGII9jFDKz8aRxXhWCGT0NkbCNIlt?=
+ =?us-ascii?Q?vxik5C2CBsj94uGFVjWkoMUGQ2Wepmwi6bUskyoxgbGcC5C9Ysuu+O0a4EhD?=
+ =?us-ascii?Q?YOVZnaaycSV0w2mpX7iG3zwE2WD52zlLt7SCzGuwawIrwK2J7oU2+XgsWO2T?=
+ =?us-ascii?Q?nuPzVGZMWHVDwWaD++OUiU85npMRxTkiYtyoQR8cfjbinDSHS/G7t4P8ZAlV?=
+ =?us-ascii?Q?6m9HrWBOk2kpNOvp4trb/8jKcFTLutDH3ze3eERv4yqQeTwKuD54veTIhuE9?=
+ =?us-ascii?Q?uP9yArqOfcoangRVPxpZpVcgU4gRk6qE2SLBINttjkp3UqMw+9viIDPhxpcE?=
+ =?us-ascii?Q?RHMk5Aity9Ft4Or9+UtQjSgB/p3eD+HhYi8UbfEyyOxtEGwEfrKuHPuO3FiF?=
+ =?us-ascii?Q?d+zWMnC4h8p5KzUPuBjPt8YsGEAt71gcoQzP5TuPEcikfMIRoAoy/mwgZbxw?=
+ =?us-ascii?Q?NEXC8DZDL+Nl3f7v+t/2CkhF0vgxMaZ+6kgTgqIYjq2Bmiga5b4tZB0hd+M8?=
+ =?us-ascii?Q?XxTaAkgxWp0h3ON3TC5Mhe+YmuNIXJFfmZVR7pDuEJMSTmOaQvCybyOkmQZD?=
+ =?us-ascii?Q?qskT6ZEssFRFb5GCV/0vvWYo4SrVE0QKTXsHMxoDoW97j4a0+BmImPfBP6xt?=
+ =?us-ascii?Q?PaP+S9EhRvxvbMzOxG0zBEPdHj42Vca9augY5gawdRXCPn8RKhKDUcizWweU?=
+ =?us-ascii?Q?VlSeY7tGrTK/6qnsGoh9LiziXKMsmQ0o8oLliZWus9J38HgT74hhoVscf0As?=
+ =?us-ascii?Q?qntREOBxIUuEKi+Oct2v9I0mdqa0/6iqFv+sAQZloWMmX+u0J2KW1RU8t7in?=
+ =?us-ascii?Q?QX8444rSo8OiZ61Cc7FUY1hu3EpNLQ8NoAkPjakNVSXuuL3O0lxgGnPUdGsQ?=
+ =?us-ascii?Q?dSwaeyXi+wbN2h8aW67s/3RYCTlzrBo6uM6Bnd1pvgMtLg+MYgUdzo0JJPmG?=
+ =?us-ascii?Q?GvueNZk2Fey19dmmDcMUCoyRbgd0CUgh+gK86Qo5jxJoiKfsoFsXCGmXzpg9?=
+ =?us-ascii?Q?eAukv+oUYTD7mojNxUOQrxlYATQ+f/TFa+z148CwNo/YNQFOXiNjZ5isrnd5?=
+ =?us-ascii?Q?ZlPB27N++20xO3/BzmCuNNtDnssmNitnRJDe9740KSgvT+MSUGmBoVpM2WmQ?=
+ =?us-ascii?Q?KKGqahKAYbbDi12amhWApI7w36aGdPtBd3wl+78aIsZGuRcYdSBqNuhAD5cc?=
+ =?us-ascii?Q?IZOCgzdAY2669eotOT3vUxBxF1BYczOdczfWsyUjohJbrEUTxizA7tWy8zuL?=
+ =?us-ascii?Q?Iivplom0elp0caLhV21qzJltzrb9PjsclpOQAJmezqz9lrgfj1zkbe5L6aVA?=
+ =?us-ascii?Q?smqE3H0LJCOGN3TOiBAMtiWEFgrQ3k7fHuq6cV+MP9X/spLbaOYH7xkqMCNL?=
+ =?us-ascii?Q?3nAvS96EGgMtPeVs0oYdmzvQAYBHjzGuUFjswAnq2QuK+UwetryHGBhMK0Iv?=
+ =?us-ascii?Q?Ym9/XL3F9zdnPHXw8lW49JneJ0r5X9dZ4nJW9ugGKWf48zkHac38uqyOV68E?=
+ =?us-ascii?Q?VRjTjwLcSNi+3QWsNOZXdCpyeuQ3KFYQ4prqpIbZkDLsaeactgvJxc+NAvkG?=
+ =?us-ascii?Q?Q3UJymxu86L5b8azLn81CBbszNYMBZSMWlCpp6FX6+WcVYI+s/ZR93HJ3WHy?=
+ =?us-ascii?Q?zlP2icYcPdZJg+zBiwCU2smQKHFzaES/8SLvmEbhHHiAzvIiXa6C?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 34349bc5-e4ed-4570-d5ba-08df5614c05a
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:52:03.7633
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 41617fqwMNH3cyhUzvKvV6kQVesbGf0VnNinXEj4a741SL3YvfaPsAptoh3DjrlzOqeNnAFryaOirIAU6p0eAt0bWogj1PnyK8Tw6uMstK/eXXZu2Ss97fuJWn6edDqo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB12033
 
-From: Jayesh Choudhary <j-choudhary@ti.com>
+On Tue, Dec 08, 2026 at 12:27:01AM +0000, Sam Agazaryan wrote:
+> I3C controller drivers report the length of a read in two different
+> ways. The amd and svc drivers set i3c_xfer.actual_len to the number of
+> bytes received, while the dw and mipi-i3c-hci drivers overwrite
+> i3c_xfer.len with it and leave actual_len at 0. The adi, cdns and
+> renesas drivers report neither. A target can end a read early, so a
+> device driver cannot tell how many bytes it returned without knowing
+> which controller it sits behind.
+>
+> mctp-i3c relies on the dw and mipi-i3c-hci behavior: it reads len after
+> the transfer. On the other controllers it treats every read as
+> MRL-sized and fails the PEC check on shorter packets.
+>
+> Make actual_len the one way to report the received length:
+> - Clarify in <linux/i3c/device.h> that actual_len is the number of
+>   bytes received on a read, valid only if the transfer succeeded.
+> - Make the adi, cdns, dw, mipi-i3c-hci and renesas drivers set
+>   actual_len on reads and leave len unchanged. The renesas driver
+>   returns 0 even when a transfer fails, so it sets actual_len only
+>   for reads that completed without an error.
+> - In i3c_dev_do_xfers_locked(), zero actual_len before the transfer
+>   and clamp it to len afterwards. It is then 0 for writes and when
+>   the controller driver returns an error, and a misbehaving
+>   controller driver cannot make callers read past their buffers.
+> - Make mctp-i3c use actual_len.
+>
+> The mctp-i3c change has to be in the same patch as the dw and
+> mipi-i3c-hci changes: with only one side applied, mctp-i3c would read
+> the wrong length on those controllers.
+>
+> The i3cdev driver added later in this series relies on this to report
+> how many bytes a target returned, both from read() and in the
+> actual_len field of I3C_IOC_XFER.
+>
+> Fixes: e5e3df06ac98 ("i3c: add actual_len in i3c_priv_xfer")
+> Co-developed-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
+> Signed-off-by: Meagan Lloyd <meaganlloyd@linux.microsoft.com>
+> Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+> ---
+...
+> diff --git a/include/linux/i3c/device.h b/include/linux/i3c/device.h
+> index cb3374e4f9fa..22f51df69cb6 100644
+> --- a/include/linux/i3c/device.h
+> +++ b/include/linux/i3c/device.h
+> @@ -59,7 +59,9 @@ enum i3c_xfer_mode {
+>   * @rnw: encodes the transfer direction. true for a read, false for a write
+>   * @cmd: Read/Write command in HDR mode, read: 0x80 - 0xff, write: 0x00 - 0x7f
+>   * @len: transfer length in bytes of the transfer
+> - * @actual_len: actual length in bytes are transferred by the controller
+> + * @actual_len: number of bytes received on a read, valid only if the
+> + *		transfer succeeded. Set by the controller driver and clamped
+> + *		to @len by the core; 0 for a write
 
-TI's AM62P and J722S SoCs support 2 display subsystems (DSS), DSS0 and
-DSS1, each with two video ports (VP) and two video planes. The outputs
-from the DSS VPs can be routed to two OLDI TXes (OLDI0, OLDI1), a DSI
-TX, or parallel DPI output.
+0 for write is not what expected, suppose it should be the same as len for
+SDR. after support HDR, some target may reject some data, which may less
+than len.
 
-DSS0 supports:
-- VP0: OLDI0 in single-link mode or OLDI0 and OLDI1 in dual-link or
-  clone mode.
-- VP1: DPI
+Frank
 
-DSS1 supports:
-- VP0: OLDI1 in single-link mode, or DPI
-- VP1: DPI or DSI
-
-The DSI is only connected to VP1 of DSS1, but OLDI and DPI are shared
-between the DSS instances. Thus only a single VP can output to DPI, and
-a single VP can use an OLDI block. Note that in single-link
-configuration OLDI0 can be used by DSS0, and at the same time OLDI1 can
-be used by DSS1.
-
-Add the necessary nodes to k3-am62p-j722s-common-main.dtsi, including
-DSS0, DSS1, OLDI0, OLDI1, DPHY and DSI.
-
-An important note about OLDIs:
-
-We have two OLDI hardware blocks. Each OLDI has certain configuration
-that has to be done before it can be used. The OLDI blocks get this
-configuration directly from the DSS block, via DSS registers. However,
-as a single OLDI block can be used either with DSS0 or DSS1, the
-source for the configuration changes according to (probably, this is
-unclear) a DSS related clock mux.
-
-So, afaics, when thinking about Linux device hierarchy wrt. control
-busses, OLDI blocks are children of DSS blocks, and they reside in a
-special DSS bus. And the OLDI parent changes according to the mux. As
-far as I know, there is no way we can represent this in the DT.
-
-Thus the solution used here (and in the driver) is that each DSS node
-contains the OLDI nodes that can be used with that DSS. Thus the DSS0
-node has two child nodes, OLDI0 and OLDI1, and the DSS1 node has one
-child node, OLDI1. The OLDI1 nodes thus refer to the same piece of
-hardware, and they cannot be used at the same time. The selection which
-OLDI nodes to use are chosen in the board dts files, so assuming the dts
-files are correct, no resource conflict can happen.
-
-This is not a very nice solution, but the hardware doesn't make it easy
-to have a clean solution, and, most importantly, this works.
-
-Signed-off-by: Aradhya Bhatia <a-bhatia1@ti.com>
-Signed-off-by: Jayesh Choudhary <j-choudhary@ti.com>
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-[tomi.valkeinen: various fixes and improvements]
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
----
- .../boot/dts/ti/k3-am62p-j722s-common-main.dtsi    | 110 +++++++++++++++++++++
- arch/arm64/boot/dts/ti/k3-am62p.dtsi               |  20 ++++
- arch/arm64/boot/dts/ti/k3-j722s.dtsi               |  16 +++
- 3 files changed, 146 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-index e93f4ddbb2dd..378459164a91 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p-j722s-common-main.dtsi
-@@ -64,6 +64,11 @@ audio_refclk1: clock-controller@82e4 {
- 			#clock-cells = <0>;
- 		};
- 
-+		dss_oldi_io_ctrl: oldi-io-controller@8600 {
-+			compatible = "ti,am625-dss-oldi-io-ctrl", "syscon";
-+			reg = <0x8600 0x200>;
-+		};
-+
- 		phy_gmii_sel: phy@4044 {
- 			compatible = "ti,am654-phy-gmii-sel";
- 			reg = <0x4044 0x8>;
-@@ -1111,6 +1116,63 @@ dphy0: phy@30110000 {
- 		status = "disabled";
- 	};
- 
-+	dphy_tx0: phy@301c0000 {
-+		compatible = "ti,j721e-dphy";
-+		reg = <0x0 0x301c0000 0x0 0x1000>;
-+		clocks = <&k3_clks 238 16>, <&k3_clks 238 1>;
-+		clock-names = "psm", "pll_ref";
-+		#phy-cells = <0>;
-+		power-domains = <&k3_pds 238 TI_SCI_PD_EXCLUSIVE>;
-+		assigned-clocks = <&k3_clks 238 1>;
-+		assigned-clock-parents = <&k3_clks 238 2>;
-+		assigned-clock-rates = <25000000>;
-+		status = "disabled";
-+	};
-+
-+	dss0: dss@30200000 {
-+		compatible = "ti,am62p-dss";
-+		reg = <0x00 0x30200000 0x00 0x1000>, /* common */
-+		      <0x00 0x30202000 0x00 0x1000>, /* vidl1 */
-+		      <0x00 0x30206000 0x00 0x1000>, /* vid */
-+		      <0x00 0x30207000 0x00 0x1000>, /* ovr1 */
-+		      <0x00 0x30208000 0x00 0x1000>, /* ovr2 */
-+		      <0x00 0x3020a000 0x00 0x1000>, /* vp1: Used for OLDI */
-+		      <0x00 0x3020b000 0x00 0x1000>, /* vp2: Used as DPI */
-+		      <0x00 0x30201000 0x00 0x1000>; /* common1 */
-+		reg-names = "common", "vidl1", "vid",
-+			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-+		power-domains = <&k3_pds 186 TI_SCI_PD_EXCLUSIVE>;	/* DSS0 */
-+		clocks = <&k3_clks 186 6>,
-+			 <&dss0_vp1_clk>,
-+			 <&k3_clks 186 2>;
-+		clock-names = "fck", "vp1", "vp2";
-+		interrupts = <GIC_SPI 84 IRQ_TYPE_LEVEL_HIGH>;
-+		status = "disabled";
-+
-+		oldi-transmitters {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			dss0_oldi0: oldi@0 {
-+				reg = <0>;
-+				clocks = <&k3_clks 186 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 243 TI_SCI_PD_EXCLUSIVE>; /* OLDI0_VD */
-+				status = "disabled";
-+			};
-+
-+			dss0_oldi1: oldi@1 {
-+				reg = <1>;
-+				clocks = <&k3_clks 186 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-+				status = "disabled";
-+			};
-+		};
-+	};
-+
- 	gpu: gpu@fd80000 {
- 		compatible = "ti,am62p-gpu", "img,img-bxs-4-64", "img,img-rogue";
- 		reg = <0x00 0x0fd80000 0x00 0x80000>;
-@@ -1131,6 +1193,54 @@ vpu: video-codec@30210000 {
- 		sram = <&oc_sram>;
- 	};
- 
-+	dss1: dss@30220000 {
-+		compatible = "ti,am62p-dss";
-+		reg = <0x00 0x30220000 0x00 0x1000>, /* common */
-+		      <0x00 0x30222000 0x00 0x1000>, /* vidl1 */
-+		      <0x00 0x30226000 0x00 0x1000>, /* vid */
-+		      <0x00 0x30227000 0x00 0x1000>, /* ovr1 */
-+		      <0x00 0x30228000 0x00 0x1000>, /* ovr2 */
-+		      <0x00 0x3022a000 0x00 0x1000>, /* vp1: Used for DPI/OLDI */
-+		      <0x00 0x3022b000 0x00 0x1000>, /* vp2: Used for DPI/DSI */
-+		      <0x00 0x30221000 0x00 0x1000>; /* common1 */
-+		reg-names = "common", "vidl1", "vid",
-+			    "ovr1", "ovr2", "vp1", "vp2", "common1";
-+		power-domains = <&k3_pds 232 TI_SCI_PD_EXCLUSIVE>;	/* DSS1 */
-+		clocks = <&k3_clks 232 8>,
-+			 <&dss1_vp1_clk>,
-+			 <&k3_clks 232 4>;
-+		clock-names = "fck", "vp1", "vp2";
-+		interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-+		status = "disabled";
-+
-+		oldi-transmitters {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			dss1_oldi1: oldi@1 {
-+				reg = <1>;
-+				clocks = <&k3_clks 232 0>;
-+				clock-names = "serial";
-+				ti,oldi-io-ctrl = <&dss_oldi_io_ctrl>;
-+				power-domains = <&k3_pds 244 TI_SCI_PD_EXCLUSIVE>; /* OLDI1_VD */
-+				status = "disabled";
-+			};
-+		};
-+	};
-+
-+	dsi0: dsi@30500000 {
-+		compatible = "ti,j721e-dsi";
-+		reg = <0x0 0x30500000 0x0 0x100000>, <0x0 0x30270000 0x0 0x100>;
-+		clocks = <&k3_clks 231 2>, <&k3_clks 231 5>;
-+		clock-names = "dsi_p_clk", "dsi_sys_clk";
-+		power-domains = <&k3_pds 231 TI_SCI_PD_EXCLUSIVE>;
-+		interrupt-parent = <&gic500>;
-+		interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
-+		phys = <&dphy_tx0>;
-+		phy-names = "dphy";
-+		status = "disabled";
-+	};
-+
- 	hsm: remoteproc@43c00000 {
- 		compatible = "ti,hsm-m4fss";
- 		/* contiguous regions but instantiated separately in HW */
-diff --git a/arch/arm64/boot/dts/ti/k3-am62p.dtsi b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-index 9d6266d6ddb8..08541e615fb6 100644
---- a/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-am62p.dtsi
-@@ -89,9 +89,13 @@ cbass_main: bus@f0000 {
- 			 <0x00 0x0fd80000 0x00 0x0fd80000 0x00 0x00080000>, /* GPU */
- 			 <0x00 0x20000000 0x00 0x20000000 0x00 0x0a008000>, /* Third peripheral window */
- 			 <0x00 0x30040000 0x00 0x30040000 0x00 0x00080000>, /* PRUSS-M */
-+			 <0x00 0x301c0000 0x00 0x301c0000 0x00 0x00001000>, /* DPHY-TX */
- 			 <0x00 0x30101000 0x00 0x30101000 0x00 0x00010100>, /* CSI window */
- 			 <0x00 0x30200000 0x00 0x30200000 0x00 0x00010000>, /* DSS */
- 			 <0x00 0x30210000 0x00 0x30210000 0x00 0x00010000>, /* VPU */
-+			 <0x00 0x30220000 0x00 0x30220000 0x00 0x00010000>, /* DSS1 */
-+			 <0x00 0x30270000 0x00 0x30270000 0x00 0x00010000>, /* DSI-base1 */
-+			 <0x00 0x30500000 0x00 0x30500000 0x00 0x00100000>, /* DSI-base2 */
- 			 <0x00 0x31000000 0x00 0x31000000 0x00 0x00050000>, /* USB0 DWC3 Core window */
- 			 <0x00 0x31100000 0x00 0x31100000 0x00 0x00050000>, /* USB1 DWC3 Core window */
- 			 <0x00 0x40900000 0x00 0x40900000 0x00 0x00030000>, /* SA3UL */
-@@ -144,6 +148,22 @@ cbass_wakeup: bus@b00000 {
- 		};
- 	};
- 
-+	dss0_vp1_clk: clock-divider-oldi-dss0 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 186 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
-+	dss1_vp1_clk: clock-divider-oldi-dss1 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 232 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
- 	#include "k3-am62p-j722s-common-thermal.dtsi"
- };
- 
-diff --git a/arch/arm64/boot/dts/ti/k3-j722s.dtsi b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-index ca10c6904b69..dd04accfc518 100644
---- a/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-+++ b/arch/arm64/boot/dts/ti/k3-j722s.dtsi
-@@ -228,6 +228,22 @@ cbass_wakeup: bus@b00000 {
- 		};
- 	};
- 
-+	dss0_vp1_clk: clock-divider-oldi-dss0 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 186 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
-+	dss1_vp1_clk: clock-divider-oldi-dss1 {
-+		compatible = "fixed-factor-clock";
-+		clocks = <&k3_clks 232 0>;
-+		#clock-cells = <0>;
-+		clock-div = <7>;
-+		clock-mult = <1>;
-+	};
-+
- 	#include "k3-am62p-j722s-common-thermal.dtsi"
- };
- 
-
--- 
-2.53.0
-
+>   * @data: input/output buffer
+>   * @data.in: input buffer. Must point to a DMA-able buffer
+>   * @data.out: output buffer. Must point to a DMA-able buffer
+> --
+> 2.56.1.987.g2ec0ab4260-goog
+>
