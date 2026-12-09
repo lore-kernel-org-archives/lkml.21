@@ -1,71 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782319;
-	b=APSA3PzomkBYQe3v/f028b3izdDRAWzAp+kCITIxBoO8U96heXt80AXlfPvCzWHxJwQL
-	 zHhdctIt1a1q6oS+hM06MTcGo01hm7wxfbLA62rZuR/lGsTp6i+2A3Y/MAotlTat6xrV1
-	 2DqPNX7WgDIjBvCbSe1Dp/fAn+kTYEMf6BXIWg8iB+/Z1lxjo4TYka+zOrrMAfSs494pv
-	 TK5UryZp4CC2N0mP4vOYiX7KzTqIFNYSsSs6x+ERBeH0Rh1EbzZCBdlW0LYY6j7KVqK3v
-	 NIHxOlnCbfxDgJj/QVJsZ+eEvrfjo2v2+pg+D7/9nMbq/nbhdcl4Dq1yl+XFWF9EQ6Q==
+	t=1796782328;
+	b=R6djRdim2KevtCRXDftjwXgyelq31GXiYlmxIP+xQwRp6tMpHH9/5tZssd6OgR7v6GYR
+	 yIBZY8/TZg4OtAKVNWMnWeznMictEMBj8gZvwgAfoCFRHLikaydf1A/PdGTbkDI2xHKaY
+	 1NFVrpipnxVolN19DBRPZ4AnU06tgNBYdltddZX57+W4Kih8m7F5fK+LiQvfTNEaV9L6C
+	 dYBVo4D+OSGoEqkeuViyYU+u7lxHvJ2BBqykE8HoPCxJTN9uajP5ILPNTCPto97JQPn+c
+	 EcgfgUGHOVrzQ9jrGGyZXYk7EYLAG+KwO17jTPo6avu9qQziFeRkrD+Trf3pBkeRJTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782319;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pnz0Uzm7I6trT/hpNinlGUI/rnyv8x6XqRcFvq+UnzY=;
-	b=kdoNWdZ4rgH6fWZNsybxRfwTOvtMpgOYshlviTSqfcuhL3biZQjdlVZIiVRqjSZinIJm
-	 jsdxCWwt4pcLEbDtpJlYwjCWvU6le9KsWSX1PN7wkJqPlKrAgXFYgbRugy5hVwxBgFChZ
-	 iqksNLS+VwKWXlezjdIFHxLF84jpUQmQ0k/sPX2E/Yjo8AYiD2Iw2eVlejBqtbTiDkt/w
-	 n6tp9P4NOaAA3kXmZxmD3QAWwZe1eVBhXgVyWW4AmDmzcephB0s2vlH6OJwqKjRk8o75y
-	 HoLWzGROpxnWVBFUOiX2gFLBstgiG7mDWluit5UKKX3ns4Ri+4RBrtzvCbOMo1w69OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796782328;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wATT8F+uznhrjUCOx/jIAhib5m9brSgu5rGZx+uZzTk=;
+	b=cAAm8LZwVtZgBu8xCy8/RG8sEL9VNDXz/Pl537aNw+bMHDCnVSklqnlEMSzUdp4yT5Vy
+	 +MQx4WTw6rXBRQIIdRf5b+wQlbdURMCFVsCeozWUuMcrvBLnoMHhm+wpljls50IztUkJn
+	 YvC0hJoHZNcK5ryiVdINyiB5lQAdgD523rQkpLwajMV+eHp7p+jqyfKINhlTfa5HzzAda
+	 iCojQ3Mf8P6tV/Q8+WxNi/v5gbrHMOvGBnX1iIQCV/8FPFBLqR2TDqNyGca7ExSus08Up
+	 /K4cpQ7Z4q1JsgulFirEyyIcPUSMZ7eyrpyEAvKukWZgeK8VtN2xIJ7N8XYoTGMPA8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="rL/OslcP";
-	arc=none smtp.remote-ip=91.218.175.110
-Received: from mta0.migadu.com (out-110.mta0.migadu.com [91.218.175.110])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD2jHNBU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9DD606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:11:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E9DD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE81606A31D;
+	Wed,  9 Dec 2026 02:12:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rL/OslcP
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NCdgK89cC/C2bUzXDsi8IxumAPuoUVw7fc4Is3ttwH4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796782315; v=1; x=1797387115;
- b=rL/OslcPXiQhXt/KriFtvk0N8D8w1YzMhSUpFa6Q9fNqnZez/85EqndsUHvScop/YP5ZgeCx
- GwECEE3Px7nx38jQ9Dws3riPdeV5QCJppGtIKMFhE40z6yJirUL8GuWXz90kJngzxX/XMLwKaAm
- etyXfZZGBtHir2rknR1BMOWg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 90cb6096d1921f42;
-	Wed, 09 Dec 2026 02:11:55 +0000
-X-Mizu-Trace-ID: 90cb6096d1921f42
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 10:11:51 +0800
-From: Baoquan He <baoquan.he@linux.dev>
-To: Chris Down <chris@chrisdown.name>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 3/3] Documentation: kdump: Mention that the
- crashkernel offset must be aligned
-Message-ID: <axi45_JXhFJUebL6@fedora>
-References: <cover.1796764253.git.chris@chrisdown.name>
- <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oD2jHNBU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3FD71F00A07;
+	Wed,  9 Dec 2026 02:12:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796782327;
+	bh=wATT8F+uznhrjUCOx/jIAhib5m9brSgu5rGZx+uZzTk=;
+	h=From:To:Cc:Subject:Date;
+	b=oD2jHNBUXEvrPxbfTeDj4ErFCftRrdiTBkoFXIeBF+qYFQJLg+b+xGUPt/ZAZnTMp
+	 +CgprX+MtMVQPBiLFBUo+fCGJr8jWe0YYl45Zv4bsRPo1oAt1f1mQMkmnSqVDYwggm
+	 vVQGtEia1ReYzo/PYGbBv2HUEFtfXW4l/F2zWeyo5npVgJSInlBHgplFdys8e/peDb
+	 0dw++EET+me1y/kW+AkBd4vHi4q8rfCX8k0x88kgvqSeK3T7E8kGphEE72PK1DPw5Y
+	 fC8HAeuJOeESgArS1zE42N0AnY1m3Ik4B+7ZwdlMshVjTQp5oHAShUb/EhzMs45KFu
+	 JUzVkNEU4T8QA==
+From: Sasha Levin <sashal@kernel.org>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/msm: clean up GPU devfreq when msm_drm_init() fails
+Date: Tue,  8 Dec 2026 21:12:04 -0500
+Message-ID: <20261209021204.3741704-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,85 +67,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2eca4e934dd7aabb5f39e80e8f7b2b2f55e76572.1796764253.git.chris@chrisdown.name>
+Content-Transfer-Encoding: 8bit
 
-On 12/08/26 at 04:38pm, Chris Down wrote:
-> kdump.rst says that if the start address in crashkernel=size@offset
-> isn't aligned to the architecture's alignment, the space below the
-> alignment point is wasted. That isn't quite true even for s390, which
-> rounds the start address up, since the reservation then just starts at
-> the next aligned address and the memory below it stays usable. But x86,
-> arm64, riscv and loongarch pass the offset unchanged to
-> reserve_crashkernel_generic(), which actually has different behaviour.
-> It, instead, simply reserves nothing at all, which is quite different
-> from what the docs say.
-> 
-> So, let's document the rules here to avoid confusion and a missing
-> kdump when it's needed.
-> 
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  Documentation/admin-guide/kdump/kdump.rst       | 15 ++++++++++-----
->  Documentation/admin-guide/kernel-parameters.txt |  4 +++-
->  2 files changed, 13 insertions(+), 6 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/kdump/kdump.rst b/Documentation/admin-guide/kdump/kdump.rst
-> index 7587caadbae1..b0c270ba66e6 100644
-> --- a/Documentation/admin-guide/kdump/kdump.rst
-> +++ b/Documentation/admin-guide/kdump/kdump.rst
-> @@ -264,10 +264,14 @@ crashkernel syntax
->  
->           crashkernel=256M
->  
-> -   If the start address is specified, note that the start address of the
-> -   kernel will be aligned to a value (which is Arch dependent), so if the
-> -   start address is not then any space below the alignment point will be
-> -   wasted.
-> +   If the start address is specified, it has to be aligned to a value which
-> +   is arch dependent. For example, it is 1MiB on x86, and 2MiB on arm64,
-> +   loongarch, and 64-bit riscv. If it is not aligned properly, nothing will
-> +   be reserved.
-> +
-> +   However, note well that on some architectures like s390, unaligned start
-> +   addresses are rounded up instead, and the reservation starts at the next
-> +   aligned address.
+Commit 0d5461dd40f0 ("drm/msm: Attach a driver to the GMU") moved the GPU
+devfreq setup from msm_gpu_init() to msm_drm_init() and its teardown from
+msm_gpu_cleanup() to msm_drm_uninit(). At that time msm_drm_init() called
+msm_drm_uninit() when it failed after binding the components. Commit
+cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure") made
+msm_drm_init() unwind its own error paths instead, and they do not undo
+msm_devfreq_init().
 
-Then it sounds like s390 isn't doing a right thing. crashkernel=x@y is
-supposed to be an expert command, means you know very clearly the memory
-layout and occupation of the current system, and you want to reserve the
-memory region exactly as you see. Rounding up will obviously break the
-semantics. Anyway, it's up to s390 dev.
+If msm_drm_init() fails after msm_devfreq_init() has registered a
+devfreq device, for example because msm_drm_kms_init() fails,
+component_unbind_all() frees the GPU while that devfreq device and its
+boost QoS request are still registered. So is the cooling device, if one
+was registered. The QoS request is embedded in the struct msm_gpu that
+was just freed.
 
->  
->  2) range1:size1[,range2:size2,...][@offset]
->  
-> @@ -341,7 +345,8 @@ Boot into System Kernel
->  
->     On x86 and x86_64, use "crashkernel=Y[@X]". Most of the time, the
->     start address 'X' is not necessary, kernel will search a suitable
-> -   area. Unless an explicit start address is expected.
-> +   area. Unless an explicit start address is expected. Note that X, if
-> +   explicitly specified, must be aligned to 1MiB (0x100000).
->  
->     On ppc64, use "crashkernel=128M@32M".
->  
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index dce9b8f3ae98..91592d86e998 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -1061,7 +1061,9 @@ Kernel parameters
->  			upon panic. This parameter reserves the physical
->  			memory region [offset, offset + size] for that kernel
->  			image. If '@offset' is omitted, then a suitable offset
-> -			is selected automatically.
-> +			is selected automatically. Some architectures require
-> +			offset to be aligned, and will fail to reserve anything
-> +			if it is not properly aligned.
->  			[KNL, X86-64, ARM64, RISCV, LoongArch] Select a region
->  			under 4G first, and fall back to reserve region above
->  			4G when '@offset' hasn't been specified.
-> -- 
-> 2.56.1
-> 
+Suspend the GPU and call msm_devfreq_cleanup() before unbinding the
+components, as msm_drm_uninit() does. Move that code into a helper that
+both paths use.
+
+Fixes: cb59a53567c8 ("drm/msm: unwind msm_drm_kms_init() on failure")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+cb59a53567c8 is only in msm-next so far, so this can be folded into it.
+Build tested only (arm64 defconfig); I have no board to make
+msm_drm_init() fail on.
+
+ drivers/gpu/drm/msm/msm_drv.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
+index 42cf102e9fd5b..3da67d974b3ba 100644
+--- a/drivers/gpu/drm/msm/msm_drv.c
++++ b/drivers/gpu/drm/msm/msm_drv.c
+@@ -148,6 +148,20 @@ struct msm_drm_private *msm_drm_get_priv(struct device *dev)
+ 	return devres_find(dev, msm_drm_priv_release, NULL, NULL);
+ }
+ 
++static void msm_drm_devfreq_cleanup(struct msm_drm_private *priv)
++{
++	struct device *gpu_dev;
++
++	if (!priv->gpu_pdev)
++		return;
++
++	gpu_dev = &priv->gpu_pdev->dev;
++
++	if (pm_runtime_enabled(gpu_dev))
++		WARN_ON_ONCE(adreno_system_suspend(gpu_dev));
++	msm_devfreq_cleanup(dev_to_gpu(gpu_dev));
++}
++
+ static int msm_drm_uninit(struct device *dev)
+ {
+ 	struct msm_drm_private *priv = msm_drm_get_priv(dev);
+@@ -173,13 +187,7 @@ static int msm_drm_uninit(struct device *dev)
+ 	if (priv->kms)
+ 		msm_drm_kms_uninit(dev);
+ 
+-	if (priv->gpu_pdev) {
+-		struct device *gpu_dev = &priv->gpu_pdev->dev;
+-
+-		if (pm_runtime_enabled(gpu_dev))
+-			WARN_ON_ONCE(adreno_system_suspend(gpu_dev));
+-		msm_devfreq_cleanup(dev_to_gpu(gpu_dev));
+-	}
++	msm_drm_devfreq_cleanup(priv);
+ 
+ 	component_unbind_all(dev, ddev);
+ 
+@@ -279,6 +287,7 @@ static int msm_drm_init(struct device *dev, const struct drm_driver *drv)
+ err_shrinker_cleanup:
+ 	msm_gem_shrinker_cleanup(ddev);
+ err_unbind:
++	msm_drm_devfreq_cleanup(priv);
+ 	component_unbind_all(dev, ddev);
+ err_put_dev:
+ 	ddev->dev_private = NULL;
+
+base-commit: 5bdd4ddf756506d0837c6db2f46dee625775bf1e
+-- 
+2.53.0
+
