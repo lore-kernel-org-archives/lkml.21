@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800630;
-	b=pTIYg3lWfWBjb6gWQUQe3MDd4NNYA9k/Jyb+qY8bULMwrQqm68n8BUWNUY0k6ZODVppF
-	 K7GQ5Du4D41bbRFgPqad3KAZUSmE3GJ5c4zFpX64uD+UumuPhniOO5jjuFvjoXajNiY6G
-	 xWXy6rB1LG5KzUeWtH2vh8Iakg6smhRoJqcr9JUY0Tsg1tkSb9tTiLVQDWMo8hMk7NmNs
-	 4v+eh7mvfJEA2woJE7bYEM28i5CmE82q/rHTRc8Ch00fNjWAk3XFaPZT1RYZtUrI5SYRM
-	 dKbo1FsR4e5Au/+BqdCgICpw/d23y7q0FDnurhTbb1PHGosRDEOl26X0BURirA9zNuw==
+	t=1796800744;
+	b=aHbKXshVpfHeAz2UaKCP92hVWwxVnokwiQu6NRH3SQPJbjr0XBShsgo1SRn4OSgcWgI5
+	 d7RH/H/5KVhM97P/z+oF+nVOC6OhY6dy3tG87Vnlbz7lGziG0rPjzDeaEK7Kg5U0h1Lku
+	 hlsL6eHvGkm5ff9ECpCnk6sDifBavAtA4r2aNB1P6itYzeGuVVIOiIs/b/6Pg5XwYDhzE
+	 gBjwrIiouG6sbHgwFW8N6FRJKckRHuJXGPczWQ8grVkWup+OmloeXxKZRj9K+dytyNm7H
+	 3LEX6jthN3Kx3d4tDNTexUKGKcDvLiVaQxpCxICFPtCko9azKS2/CAAHQcRnZ91jrRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800630;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=NuXmbUDA0ZCpcQjgTKeVgOEPuu4B00/BBq/GtG4QVdg=;
-	b=yEfLKEqTEd2cAZORC9zXjnR7OyhS4L//3KZR+pQMSnyyKjvvgx1Kn0aBdrbBCh4H0Ntm
-	 WF3fAsoylTtGR/xXhATwD9F/oyJkLIWKKBn/V9nS6/sd+0Koe0GEz6lJsRtcGupk6C8xV
-	 5y8NnCAkPNW0gFxqylmeirjc+xMBE0Cng0NjpPMkpsPYjEIlObs3rgoCbn/bcj85Ss0wp
-	 cGiSLRdwAtF3IacrYe9O9JFwXjHBm504zGZJK3M8lHHysbnHVDQiccO5Y8pSpDdnMrjcV
-	 XWMTB9OVPpbu9VB8qAwOchkWFxknG5GhvKxt21zaf8ecTxIw4w8lIQOLmaT3c4TzGZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800744;
+	h=DMARC-Filter:DKIM-Signature:Date:Content-Transfer-Encoding:
+	 References:User-Agent:X-Lms-Return-Path:Message-Id:Mime-Version:
+	 In-Reply-To:Cc:From:Content-Type:To:Subject:X-Original-From;
+	bh=lG256HXNMZsibgZJmnRAHw78AqftA5ouyIz8UJrysrk=;
+	b=RBw+LwBMofYkTqXUl/e+vCSVbTnijkTGEMoEny+5TkWDGOH/QMVF3qLeMF+v6hz6qOGq
+	 nNbZ1OqdKd/2IB9xS1o5L0r+XGLeH0nzKuPuR9qdc1mRJRjbaCH6dnT5AFAlTNL7Iaulg
+	 7XJ8nIvyQpOq1gyH/gl9n+0JlOj1ZJNyBQtzMl8nKJIpdlCjwJaDh138n3sr9QKNnYZ0n
+	 5MogA8txLqnkSO/r3kRmYGQP28RIuHDDxljo68SlAiVN4tE5/MDb0cigdWGdOgD34kB6V
+	 NJDrA5CknjlAlC8xhfwG5rGzx8OlWyoEyukdMdXRzyk8gqlZ75SKohi0RFoC2BJbeng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SU61maZR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=lI+WjEhB;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E66C606A31D;
-	Wed,  9 Dec 2026 07:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E476B606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:19:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E476B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SU61maZR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0855B1F0092B;
-	Wed,  9 Dec 2026 07:17:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800629;
-	bh=NuXmbUDA0ZCpcQjgTKeVgOEPuu4B00/BBq/GtG4QVdg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SU61maZR/+JCNCmAMK/d4IkbQLnYJhtXf9GBh7kwLfs7RAc9Io+AYPURNnZgCG7+g
-	 TNVHRJXUghhCcv1SiD5CiEZuR/Nb/GWzeK1+g7jtWHacQQ5DWT25zaKtRteHDzk5s3
-	 0iCD1EtuW23VKs/TqSzgKOshMNfcOxUv7rgVCH/7W0QlHCjSFYCchZnP4dHqCPujBL
-	 K/7caRrMTbbQUIp2IMeC/CBf3NgAds1SgW7MlenARmxNnhySFq+loPolW56lq4Ayw7
-	 /V/sr3tOCx4P16LANOAq+XuVWlsyBCR9K5m1+q13htYLNS3xgBwqBcOCWxCgWteugv
-	 1KHG7Yy9gZY8Q==
-Date: Wed, 9 Dec 2026 08:17:06 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: "roberhu001@163.com" <roberhu001@163.com>
-Cc: wens <wens@kernel.org>, "jernej.skrabec" <jernej.skrabec@gmail.com>, 
-	samuel <samuel@sholland.org>, robh <robh@kernel.org>, krzk+dt <krzk+dt@kernel.org>, 
-	conor+dt <conor+dt@kernel.org>, devicetree <devicetree@vger.kernel.org>, 
-	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, linux-sunxi <linux-sunxi@lists.linux.dev>, 
-	linux-kernel <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
-Message-ID: <20261209-neon-turtle-of-enhancement-db6fd1@quoll>
-References: <20261206024158.31959-1-roberhu001@163.com>
- <20261206024746.6838-1-roberhu001@163.com>
- <179661770935.531324.15521577899827993978.b4-reply@b4>
- <202612072351403950840@163.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=lI+WjEhB
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796800733; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=lG256HXNMZsibgZJmnRAHw78AqftA5ouyIz8UJrysrk=;
+ b=lI+WjEhBrxV0yNP964g9nwexZobpHoZfHVcA6hHlzyanqoh1rpHxp2WhX5edRo7skgkQHh
+ iG9G2vUHyqE+2HTJh3xNayN/xsieHe/MoyLvD3qc0u6UV2MQ/Ps7L65aCchdKBmAmXXxQx
+ 8zLLTBVzztesYPkHwfBCVC4GYQ6cxjNvH8wpPXr+1UkUMF8hAQhRN8aCl41/f467XUBwjH
+ jANBxCp5JMsqbngaF4txN3e3YkQGXScTLAwRhyxHs3vOHkVCmHm/HGMOYQzKKxHRphZAHC
+ +OEDKPidS3wkBxwbDz3ZkFjvZemdrKTdnW8puCl/3meT+ktG7NXnzsHpw/rgqw==
+Date: Wed, 9 Dec 2026 15:18:37 +0800
+Content-Transfer-Encoding: quoted-printable
+References: <20261207215220.2842115-1-kbusch@meta.com> <147571f2-7194-4390-9f1a-2fe78900fe30@bytedance.com> <axgmCxYxjTkTOa62@kbusch-mbp>
+User-Agent: Mozilla Thunderbird
+X-Lms-Return-Path: <lba+26b1900db+835b74+vger.kernel.org+changfengnan@bytedance.com>
+Message-Id: <ad25df5d-cb29-4a2d-a6df-b10e8820476b@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,72 +57,84 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <202612072351403950840@163.com>
+Mime-Version: 1.0
+In-Reply-To: <axgmCxYxjTkTOa62@kbusch-mbp>
+Cc: "Keith Busch" <kbusch@meta.com>, <linux-nvme@lists.infradead.org>, 
+	<linux-kernel@vger.kernel.org>, <hch@lst.de>, <tglx@kernel.org>
+From: "Fengnan" <changfengnan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: "Keith Busch" <kbusch@kernel.org>
+Subject: Re: [PATCH 0/4] timer driven interrupt polling
+X-Original-From: Fengnan <changfengnan@bytedance.com>
 
-On Mon, Dec 07, 2026 at 11:51:40PM +0800, roberhu001@163.com wrote:
-> Hi Krzysztof,
+=E5=9C=A8 08/12/26 23:45, Keith Busch =E5=86=99=E9=81=93:
+> On Tue, Dec 08, 2026 at 03:44:15PM +0800, Fengnan wrote:
+>> I'd like to refine the policy on top of this series and run a full
+>> head-to-head comparison against your current version. Before doing
+>> that, could you share your thinking behind two of the policy changes
+>> in patch 4?
+>>
+>>     1. Dynamic period (66% * outstanding * irq_ns, 10us..1ms) and the
+>>        post-drain period check in nvme_adaptive_poll():
+>>        Was the main goal to save CPU at higher QDs and filter out low-QD=
+ /
+>>        rate-limited workloads?=20
 >=20
-> Thanks for the review.
+> No, CPU savings wasn't the goal.
 >=20
-> "ailian" is Shenzhen Ailian Technology Co., Ltd. (=E6=B7=B1=E5=9C=B3=E5=
-=B8=82=E8=89=BE=E9=93=BE=E7=A7=91=E6=8A=80=E6=9C=89=E9=99=90=E5=85=AC=E5=8F=
-=B8),
-> an ODM/OEM company based in Shenzhen, China. The MR-DHV3 board is one of
-> their Allwinner V3s OEM designs; the PCB silkscreen is "MR-DHV3_V1.0".
->=20
-> I will update the vendor-prefixes.yaml description in the next revision
-> to use the full company name so it is easier to identify.
->=20
-> Thanks,
-> Zunyi Hu
->=20
->=20
-> =C2=A0
->=20
->=20
->=20
-> From:=C2=A0Krzysztof Kozlowski
->=20
->=20
->=20
-> Date:=C2=A02026-12-07=C2=A012:28
->=20
->=20
->=20
-> To:=C2=A0Zunyi Hu
->=20
->=20
->=20
-> CC:=C2=A0Chen-Yu Tsai; Jernej Skrabec; Samuel Holland; Rob Herring; Krzys=
-ztof Kozlowski; Conor Dooley; devicetree; linux-arm-kernel; linux-sunxi; li=
-nux-kernel; Krzysztof Kozlowski
->=20
->=20
->=20
-> Subject:=C2=A0Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-D=
-HV3 board
->=20
->=20
->=20
-> On 2026-12-06 10:47 +0800, Zunyi Hu wrote:
->=20
->=20
->=20
-> > Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
->=20
->=20
->=20
-> > compatible string.
->=20
->=20
+> I couldn't arrive at a universally better period even on just one drive
+> under different workloads, so the period is derived rather than a set
+> value.
 
-I understand nothing from above. Completely corrupted email. Be sure to
-read netiquette for mailing lists.
+Oh, I see.
+Here=E2=80=99s what I=E2=80=99m thinking:=20
+I=E2=80=99ll test your strategy on my machine, covering about 10 different =
+types of
+drives, including Gen3, Gen4, QLC, and TLC. I=E2=80=99ll share as detailed =
+data as
+possible so you can use it to optimize your strategy.
+At the same time, I=E2=80=99m also testing a new strategy I=E2=80=99ve deve=
+loped based on
+the irq_poll_timer architecture.
+I=E2=80=99ll share the test data for my strategy, along with the reasoning =
+and
+trade-offs behind it.
+These tests should take about 3=E2=80=934 days to complete.
+We can review them together once they=E2=80=99re done.
 
-Best regards,
-Krzysztof
-
+>=20
+> I only had one model of drive to experiment with, so the resulting
+> policy here may have overfit that setup. Thanks for sending your data
+> over. I'll try to incorporate this information into a better policy.
+>=20
+>>        On single-drive qd256 we saw CPU drop from
+>>        99.9% to 68.5%, which is great for CPU efficiency, but the long
+>>        ~280us period left most of the throughput gain on the table (+3.4=
+%).
+>>        And on qd64 writes / 12-drive qd128, re-checking period after
+>>        draining the CQ seems to either prevent entry or kick queues back=
+ to
+>>        IRQs early (as Sashiko also noted).
+>=20
+> The post-drain check is a leftover from when the period was recomputed
+> on every poll, and I agree it ends polling too early. I'll fix that.
+>>
+>>     2. Re-introducing periodic revalidation every 64 poll windows
+>>        (NVME_ADAPTIVE_REVALIDATE):
+>>        We had dropped periodic re-sampling earlier because on multi-driv=
+e
+>>        workloads, a single queue returning to IRQ mode while other queue=
+s
+>>        keep polling tends to measure an uncontended (faster) IRQ baselin=
+e
+>>        and then fail its next trial. Was there a specific workload shift
+>>        case where you found periodic revalidation necessary?
+>=20
+> It exists to refresh irq_ns, which the period is built from. It's also
+> where backoff gets reset. Without it, a long workload that occasionally
+> fails POLL will ratchet up the backoff, then only reset after an idle
+> gap, even if polling wins most of the time. No specific workload shift
+> motivated it, though, and your point about measuring an uncontended
+> baseline is a good one. If dropping revalidation works better, backoff
+> just needs another way to decay, like after some number of successful
+> poll samples.
