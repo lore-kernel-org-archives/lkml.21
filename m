@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836850;
-	b=o83H3kmv5yXb2hLFMIVlXCyxvLRPpDAUoskPRuvJCXcmDwYEAtWCF8GsYWlsxpjrA5ae
-	 czGoyJs7F8t+wJbxpYI3a6u52U+S7rgSrtlOQ/JoUEONXcHQtvJKdGAmooi+APief+Y4C
-	 LMl56joJQfT3/Oi4Ic7D/VuV4xN+heFd0XQu49q5Nv/g07tfPNpmymfGYUxxwQVUQe/0O
-	 cB3I+HHcPnk3oX8h3MEKZiX9OGWjy2TUDSvxt2Tpridi11aW54MZCjnR63aGTP0g1PQk8
-	 +thSfpRS6KXSEWPF/e8N/CO3g/wpdpqu9PIujBZYokCvjTN0dsdVDnP/g8AkhIHw+MQ==
+	t=1796836851;
+	b=YsY52mnWXs2u5UBJsF527qOZjBfNNTEXAn7moh1ddXId34XsC6X0WDlgpQjWZUhaBRWz
+	 fq3/k9CMlF8DkymAU/AzuUiOM+QkQ2RVapK2UeuxY3u8t71Qm8CmFdPj9nLcLdJb2dcGj
+	 tl4j8wFRq6HzJEEeLXS6k3ZknefhOAED5otPXHJ2123NKY6vUG3wHfDLtqYm35MivFt3s
+	 2S1FU5dFecPMTRUoOlSCrLyXMkfTOyveLAETGKv6RYl09CVhkTF240U0aPq1WGCEtS5VC
+	 hUZyYqk9mX6zP5WRiIYuT5aqqNXsagfOUhGaEHaTDfBp6E+EX1HKtfelj8ItbwJSMqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836851;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EK3GORwvi4SKnwKc3cxYDX1gp7Ixk4DQblEawGL1Lp4=;
-	b=2Pn22Ba6IH7q2+am1c4LZOrmIIrr1mZjef1c7MRL/APyLbcYB0hU+o9mWSrs8TV200g2
-	 nCebijOGCothwfk0sAdWB+Up0Z50MfwTBDtPVs2zbQqcN6XPh+vC2s3cCAr0stJDP6p2o
-	 wCKKjcc2mK2+zAVLMmveT6VjMCWnNoyluYLg+NZPrp2+mHfaoplMq3Vo4ruIrf+dNrydh
-	 cp8xK+mDcH30vFIUMOXUDocgT9s2lqoqS+lzR+pNXMWhjJTE83UlbyiGpXWZkh2jwbNb8
-	 CmIwTTq/y0fkSjMtbm3+SbYyEM6K5KSPlP9JoKgzL/I57ymOkZ92vEMq37J/9TlK+gw==
+	bh=l3PVrsInokEaOoHid1Q0tKuSvcW3izi7sznoc2+82UE=;
+	b=r3CPaWe4Nc1R67ToxccrIncLIIC6bENZci1+kcNP/G2GiLnBb3MCRQ1AUI7wbnwR4T7s
+	 fgIIibXW5ro3zP0fzyjB/xyU9cm7MLk87BdLIc+jeNM2kcmFKzPEq+NqkolbevvZcsC3j
+	 IpSBBz9O+F91byZa8ULbGG0STyfv3LQFLY0WrFnygUMyJLqQzi+R9Qk05EedOoHwuYZmr
+	 n+3bEg+SnAigmX6TflXwBJZStEVg6N4rVU2anPtahC3/k9KFXK6WjUjq4A/laKQmvp9wA
+	 9l7Edz/RoP+MrsE9GGCNSdCwFLoPNhfBztj7/W1m4lSefanunoPlMMH+zDh8Lp+n+EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oYcGX6Z6;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USnHIyK5;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AF3606A684
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:20:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66AF3606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79CC5606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:20:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79CC5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oYcGX6Z6
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-389a8a5cb5bso144719eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:20:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USnHIyK5
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1379d236149so349381c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:20:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796836849; x=1797441649; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796836851; x=1797441651; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EK3GORwvi4SKnwKc3cxYDX1gp7Ixk4DQblEawGL1Lp4=;
-        b=oYcGX6Z678lkWybv0mn6/s7prWOTvpf8sxWokppIP1jxjyLmR6667l/KpCjVRU1ojI
-         a60J4SKjc6rJ8KIl69F7D5rNUOZbozDS7NbA9e+LpdcUSf2JjeA5pcFy3E5jMEv0V1ZS
-         7xw4v+xAChBl925JhDE9L+Hc55OmSKAbzDmrcB6gRHHj8FIUffcEErepvztWtZHE2FWk
-         WtdwErF1qr7h5uPNSpx9KWczKSiqs5ej4JesyV08cTz6G9OqZJamnEONAqFfSrL4tC64
-         FaIgRdO9FxpxuGpWnQC9aFKVIt1+PtVEGDX1YKWjg/Cl7pSgW1KiKDrEiWOQRa5EHdeb
-         zrLQ==
+        bh=l3PVrsInokEaOoHid1Q0tKuSvcW3izi7sznoc2+82UE=;
+        b=USnHIyK5Y2BgwLQQ7gJxt8vK2Zacn5SK4CzwpKTVzP4Nl5uOQLlkMf+cONY7ZuRi1U
+         R/zI2nethurSlXzvStUM8TWp6PDUGcOCir/umUc4EitcchsJ7UEtTxSrY/AZU9Q3nvlp
+         n8D7e2rp5WBN6yGLXadxDqTQwPLjc1qzxjx5d5+HwDllwtKpZpTiKFuR4DXWkBbnEkdo
+         FJgCykenZ7p8QdnynQvtYlBpV2Ew5BR2Q90urFQ+UQ831WVdQgWwNLsUbbM8Bvc7MpW1
+         KR48BP4OkhDpWfxE635aayloHYv98DUHDwjXD0ShXsc0Zl0BCPhNtMXNnbMNmy6ZJvt8
+         Nm2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796836849; x=1797441649;
+        d=1e100.net; s=20260707; t=1796836851; x=1797441651;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EK3GORwvi4SKnwKc3cxYDX1gp7Ixk4DQblEawGL1Lp4=;
-        b=Clpstoex9veD8KSF0A4m6nWPcuRsb7vAZB0tbaZuIHIUok6J6nrenbj9Upv6X+mVA+
-         ABIeoEPeXeUrD3td7hWCVnv45eLPIFNyC8iwGinWoChuckXViTiQSK6pt7Pl1NVoeUYp
-         XO45urIBdogHSLipm5kAneRe2YCmhsuidisW5c5xWa5ZM7KtUq1hJLmToItYWmK4LVDl
-         k2s6dyGl6g0truMziZ+TdDWlq4Cp8Jt+TuwfOeq8qhAq84r9+zLcLN3rLMktFPcaBzDn
-         s7ysZe16XOU1iZReoTrNo6A1Ar5hsySJoPAvyFRFi44qZtyiomaWFoIYudItYuxeNiCN
-         MsdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQLHUAcOYAuM7EGwXApFdCc88QrUZqI9wYJPeE/RN5unnHxXtbgPjKTqAVjtqF29cka/HsHuRTx4Luvsw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGt3VYS4njE7TJ9SQW6cUFa9HzG6j6sTpRqSX9dsPFKr7onQqZG
-	izECOUvy15aVZyT1AIVGFr8EU2hrHjff8y+zW86rBPeU6lgEXiFaUG1P
-X-Gm-Gg: AZFdTZeWJ3KaMGc4UM6SjxzzyItCxaltWnlrmv418Uk2AJH5ueGGyb1aohD1WN69UXz
-	7zGEDD5MPXjB9eG0N+umP+F5uEhdDsTPq3MEuKbxENl6h7abLlAY+w71kLC6BjvLE9O9HuK4SW0
-	gwHRbgsYh5vNZdxfV/IcT+cfEKN1L/IhMbHG166i6QIBFfMtkowdSCW6XjbYdv+HeNmZEE5xW1B
-	Z4drp2m6HrtY9gDFsZ9YET8w6+/Lo9NVumGn0T30RMMRwfIa7Mo55LUzsPinS97cSuR/7Ef9iMy
-	/Fi4ugZP1ubWf2zC7uWfBLGRooc/QgLDypquqAhzUY6HKNl4Nw3jm7KyeF8cfo/8ak8g7iitcrU
-	xOc0NjJkvbMxNxgFLZevIpqG6VKO1XtGrsPuYu8yPmUVpT43jlcxoeW3mvWilZWwaqCM70mwHKo
-	9vdfzLJRyM4ZykjJFelvPuVvK/6JwYQmKFvgog8LS9AlcnwSE3T+NjNnc5u6MNUezPLTwD/67+P
-	bFx1QpfxLYhwT7LIWcDWUoPEoSJ/K9a1K3/ftGFBD9UQL5pboAIXUqiojOK9bCf92MRzR69cjhC
-	GT7Punp0l8PGFCKa
-X-Received: by 2002:a05:693c:26c3:b0:386:240c:19dd with SMTP id 5a478bee46e88-389bc32f03emr2954493eec.9.1796836849455;
-        Wed, 09 Dec 2026 09:20:49 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:67::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm9142055eec.19.2026.12.09.09.20.48
+        bh=l3PVrsInokEaOoHid1Q0tKuSvcW3izi7sznoc2+82UE=;
+        b=pTL0tzPQV9/y+anEkZGQXzkyC0TXNPBDfFsAjS8Hf4wzwmepAhenK5F5cNHzTIKqin
+         bhNXmI4UEJBllqoFyhyATxg3qTAGSOHhC2MrE9HbjJrWBHQISVaYwL+qcE0jwKsAca+r
+         fVeXWf+r8+/j2wR/YbvsTi09t9UFmDBEoTWpxOSUuatEmlQYjozQV7p8P+0qjZ11FCdT
+         l2GW7aJbHqHoare4FMkCwd12mhqDAzPx9wOzBwF8FsCzWibzan6mQTX+D937tkPBWE4M
+         OGBvlF5N5EN3Wkh+VhPuGtnqir8qrk9cbVlaZpdoCtxRGjUOfSsurix+tBPFi3Act2U4
+         my5w==
+X-Forwarded-Encrypted: i=1; AL+hErHCFX9hq8GdlB97A8MpM1QP3Dug/8jrorZyIgzNxHHF4irLIbY/ChyYlnLL1ikIJqwu6IRk1NSGCJTG9IE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+An9UPEerSMyUkHsgPONGDF6J9QlysDaN30cKHx1K2yZ5JhF5k
+	1BFzAf/bhRDgaap/Du2RpSvWfx9LYtdA6VXazN+Yue2DO9FQSJP1K0Zf
+X-Gm-Gg: AZFdTZdEB6VPb+2FN1eYKofyTM49FNEnswaxTXIpC92OuRpGlNCLKeI8Hym/uYm32Gr
+	K0ouX/48ZyY6H6sPZfAed6NHJlvNqVP8u41K/JNGdBP31I7s6xoxYpOnYX69qad8Jo6gyPev1bI
+	xul591RKg2NJzQZK/zQqO9xM0RhsZGfo9Q+fyx/9V5DjoGGlOkCgkYwLA9KIlASXCfvVXGBgR4f
+	JlalWdnVKB3rLBBe1CvuqMgvGmB1kodoZok7b10Q9KWx4t6eKuet9+Td5OImVJdsjwP72DYPkDu
+	Bqx0QtDZYhiliVhwBAffpJMs44upQg0Pk/8C3zf2ozQGDFNGaT5noBwfPXszNbKVtaAMO1S0YwF
+	ffYFTKMAU7YD+aSADryXD+ADyIFOBNlfCKDPearWsXV/7Caqo5gfw6DzU3HnhxZ18omYx37CzcF
+	xLCk3ZikYSVu9Vm/ZcdLV61p1OJpBmB5AMsC+U+d//l+VSf8Vlj3P+yNPWStrbCK4yUlLUJyV5p
+	pYgyBYq2q3Cqov9plALdSYAwSOpeVRWKN/x1RJ1OVdtXXFMFKiFIH6u7+dr/jCaowscy1t4Es/v
+	gnk4Z77MLQ/zzc/O
+X-Received: by 2002:a05:701b:4194:10b0:1b2:3497:5998 with SMTP id a92af1059eb24-1b5fe8cb8e3mr2665294c88.36.1796836850537;
+        Wed, 09 Dec 2026 09:20:50 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:6e::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66a2d8sm9887348c88.7.2026.12.09.09.20.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:20:49 -0800 (PST)
+        Wed, 09 Dec 2026 09:20:50 -0800 (PST)
 From: Stanislav Fomichev <sdf.kernel@gmail.com>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -94,9 +94,9 @@ Cc: davem@davemloft.net,
 	willemb@google.com,
 	linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next v3 1/4] selftests: drv-net: kperf: support request-response tests
-Date: Wed,  9 Dec 2026 09:20:42 -0800
-Message-ID: <20261209172046.715934-2-sdf.kernel@gmail.com>
+Subject: [PATCH net-next v3 2/4] selftests: drv-net: add a closed-loop request-response test
+Date: Wed,  9 Dec 2026 09:20:43 -0800
+Message-ID: <20261209172046.715934-3-sdf.kernel@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261209172046.715934-1-sdf.kernel@gmail.com>
 References: <20261209172046.715934-1-sdf.kernel@gmail.com>
@@ -114,95 +114,84 @@ Content-Transfer-Encoding: 8bit
 
 From: Stanislav Fomichev <sdf@fomichev.me>
 
-Let KperfResult tell the rate of the transactions of request-response
-tests and, when the client is asked for them with --time-stats 2, their
-latency percentiles and maximum, as seen by the source, which sends the
-requests. Request-response tests should run one connection; of more,
-the first value kperf reports for each metric is kept.
+Add rr.py, which measures back-to-back transactions of a kilobyte each
+way, which fits in a 1500 byte MTU, over one connection with kperf, and
+reports their rate and the latency percentiles and maximum which kperf
+reports.
 
 Reviewed-by: Björn Töpel <bjorn@kernel.org>
 Signed-off-by: Stanislav Fomichev <sdf@fomichev.me>
 ---
-v2: https://lore.kernel.org/netdev/20261130174609.314114-1-sdf.kernel@gmail.com/
-v1: https://lore.kernel.org/netdev/20261123174120.505808-1-sdf@fomichev.me/
----
- .../selftests/drivers/net/lib/py/kperf.py     | 33 +++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ .../selftests/drivers/net/perf/Makefile       |  1 +
+ .../testing/selftests/drivers/net/perf/rr.py  | 47 +++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100755 tools/testing/selftests/drivers/net/perf/rr.py
 
-diff --git a/tools/testing/selftests/drivers/net/lib/py/kperf.py b/tools/testing/selftests/drivers/net/lib/py/kperf.py
-index 8ee8c5ba2ff7..3092d3c56b7f 100644
---- a/tools/testing/selftests/drivers/net/lib/py/kperf.py
-+++ b/tools/testing/selftests/drivers/net/lib/py/kperf.py
-@@ -2,6 +2,8 @@
+diff --git a/tools/testing/selftests/drivers/net/perf/Makefile b/tools/testing/selftests/drivers/net/perf/Makefile
+index 1a90537d2726..91feb0d62a7b 100644
+--- a/tools/testing/selftests/drivers/net/perf/Makefile
++++ b/tools/testing/selftests/drivers/net/perf/Makefile
+@@ -3,6 +3,7 @@
+ TEST_PROGS := \
+ 	devmem.py \
+ 	iperf.py \
++	rr.py \
+ # end of TEST_PROGS
  
- """Run and parse kperf network performance measurements."""
- 
-+from __future__ import annotations
+ TEST_INCLUDES := \
+diff --git a/tools/testing/selftests/drivers/net/perf/rr.py b/tools/testing/selftests/drivers/net/perf/rr.py
+new file mode 100755
+index 000000000000..e426de74ef08
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/perf/rr.py
+@@ -0,0 +1,47 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
 +
- import re
- import shlex
- import subprocess
-@@ -13,14 +15,29 @@ from lib.py import cmd, ksft_pr, rand_port, wait_port_listen
- 
- _SECTION_RE = re.compile(r"==\s+(Source|Target)\b")
- _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
-+_RPS_RE = re.compile(r"\b([0-9]+(?:\.[0-9]+)?) RPS\b")
-+_LAT_RE = re.compile(
-+    r"\b(p25|p50|p90|p99|p999|p9999|max):([0-9]+(?:\.[0-9]+)?)us\b")
- 
- 
- @dataclass
- class KperfResult:
--    """Aggregate throughput (Gbps) of both endpoints."""
-+    """Aggregate throughput (Gbps) of both endpoints. Request-response tests
-+    also tell the rate (per second) of the source, which sends the requests,
-+    and with --time-stats 2 its latencies (usec). They should run one
-+    connection: of more, the first value kperf reports for each is kept.
-+    """
- 
-     source_throughput: float
-     target_throughput: float
-+    rate: float | None = None
-+    p25: float | None = None
-+    p50: float | None = None
-+    p90: float | None = None
-+    p99: float | None = None
-+    p999: float | None = None
-+    p9999: float | None = None
-+    lat_max: float | None = None
- 
- 
- class KperfRunner:
-@@ -133,6 +150,7 @@ _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
-     def parse(output):
-         """Parse human-readable kperf client output."""
-         throughput = {"Source": [], "Target": []}
-+        rr = {}
-         section = None
- 
-         for line in output.splitlines():
-@@ -149,9 +167,20 @@ _RATE_RE = re.compile(r"\b(Tx|Rx)\s*([0-9]+(?:\.[0-9]+)?)\s+Gbps\b")
-                 if (section, direction) in (("Source", "Tx"),
-                                              ("Target", "Rx")):
-                     throughput[section].append(float(value))
-+            if section != "Source":
-+                continue
++"""Measure TCP request-response performance with kperf."""
 +
-+            # Request-response tests run one connection, keep the first
-+            # value kperf reports for each metric
-+            match = _RPS_RE.search(line)
-+            if match:
-+                rr.setdefault("rate", float(match.group(1)))
-+            for name, value in _LAT_RE.findall(line):
-+                key = "lat_max" if name == "max" else name
-+                rr.setdefault(key, float(value))
- 
-         if not all(throughput.values()):
-             raise ValueError("incomplete kperf result")
- 
-         return KperfResult(sum(throughput["Source"]),
--                           sum(throughput["Target"]))
-+                           sum(throughput["Target"]), **rr)
++from lib.py import KperfRunner, NetDrvEpEnv, ksft_exit, ksft_metric, ksft_run
++
++
++# One connection, a kilobyte each way, which fits in a 1500 byte MTU, and
++# latency percentiles
++RR_ARGS = [
++    "--time", "10",
++    "--warmup", "100",
++    "--num-connections", "1",
++    "--req-size", "1024",
++    "--resp-size", "1024",
++    "--time-stats", "2",
++    "--validate", "no",
++]
++
++
++def _report(result) -> None:
++    ksft_metric("rate", result.rate, goal="higher")
++    ksft_metric("latency_p25", result.p25, goal="lower")
++    ksft_metric("latency_p50", result.p50, goal="lower")
++    ksft_metric("latency_p90", result.p90, goal="lower")
++    ksft_metric("latency_p99", result.p99, goal="lower")
++    ksft_metric("latency_p999", result.p999, goal="lower")
++    ksft_metric("latency_p9999", result.p9999, goal="lower")
++    ksft_metric("latency_max", result.lat_max, goal="lower")
++
++
++def closed_loop(cfg) -> None:
++    """Measure back-to-back transactions."""
++    with KperfRunner(cfg) as runner:
++        _report(runner.run(RR_ARGS))
++
++
++def main() -> None:
++    """Run the request-response performance tests."""
++    with NetDrvEpEnv(__file__, sw_test=False) as cfg:
++        ksft_run([closed_loop], args=(cfg,))
++    ksft_exit()
++
++
++if __name__ == "__main__":
++    main()
 -- 
 2.53.1-Meta
 
