@@ -1,73 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832685;
-	b=C9eEHforrON+K7uw7LjoYqDy3mORqqGowlGS7f7U8S1qksMi+M/eSv+s/Qae5PvO7Rfh
-	 am97yN6jMTmE3tI0oZZ+NZohyN1KQ432UFaSMMr+g59pK8aR1EYbgofhzJ216ypW1sdTT
-	 pBiStS/HAzsNm+C1a1coYkjL8diousvvIXwB4+wh5ARYAXKwPGvjPNuW82oVBQ7Hk6z+v
-	 KV3R+gj7xtX5vUTx/vy+Wr/TPdj11O0SnxWRQVySN7Uz0nSXtwnYfp/EkRebboahxysMS
-	 vBInkc9ckMki1ONs3LIuhjfHIB/MCt+h9KS7lw5q1ZHLKg4kKiOF5N04/94eqmkSSXg==
+	t=1796832717;
+	b=eYKZQYWnTSVYYJGZj/OmqJyhZUqacJPktQLzV8bYCgBsUdn1t2Yoep/rvbRNPxYze4Em
+	 tDci9H+l9AxWAPnPRbUA5Fri+Wt/LgRjyrFmCxElD05z6lV3u6UZuAz1c4KOfTYA4HOpo
+	 qlht7i9kWgdsdmujkGWlTpp8GP8YaIs9hg5TfYSdYgcrrcrN4CSPxzDxJ7fn83t2lsl4G
+	 Bzx1Jz9b3Bl1dAistGbe///4ZtJ5B4jSzIBP9hMA5E5hMbLLW6GcMvPqR4Ll6n9PeQ7ZF
+	 gI6D7MI5d+S/9GI392ZHf1zpeqFUuEcIZUMWqO7emQQU3K7BTY+R1R5hhuuqnCgBJAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832685;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=QpTPWIFDJWHZLEJ6IzbuJnmTyg9Ukz4kGe7HPA+9CPQ=;
-	b=0wyNbi9FimSufnn3xp5fPQ24qFoG+ad0LRkXaoM8V1L5WmTpKkSHdAEYRVBgd/s/Zmig
-	 EeHxlFf+u1+Xy9oAm/QPGhBn0o8U6TJtBdzBHlfKYheG96Wio4pYWV0Cm+gwZcRFQR0mU
-	 mYR50JAkB/dMPoIRDLPPlU2MP31JNbjDbQ51KwHdG7cUTdR0hxooznaenNKw97kz+/GLJ
-	 lSHoJV9k8EOtgD20KjyI7n0B7J1aHvHVHYD6AuUcQxVWwsRbXR9CAD7ECKD3SO9U83pHt
-	 18tc+DXzBWyNrzrxMcyj908pR8mg8wWlNFXKMw3QMSJS5iXJpvY/WF5JD40IO/Clu+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832717;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8T211+ws0/2fsIrtsnqPBrLEzCTSNsMJqZfEy5v0Tt8=;
+	b=5L1CIC6N1zCCNn/kDCZwb+3KJ2hCY9nB1qGiTbOWVAQ2+mVSX6NsNnJoMPICCMaEa0FC
+	 U9Ca95YjSSL6eahA7MJUw7Jf/QRtDbfZPmGj+JfVx+3mPmNwyJB/lkewzbiuoSbbiqEx6
+	 DCmUir8T53ayU+ZQ2hz56TxEf3idCAhmVyDdEeC7Vnq7ItB2FbZgJlhyggXtaOro3spVq
+	 08gqFHK6vYUDn0dWkzoLZ485Nd/NWRtP8ATQs8gYrO4SRBvIQbsl8/lZp9jv2r015uWa+
+	 J/7z8kD1a3HLueXfbBlUttBM4S2o1PdAmOmO5QlNKnqDx6Qbr9FV2aYBcymjSSCRgjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGimnaaF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28979606A334;
-	Wed,  9 Dec 2026 16:11:25 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vWIVPd5l;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17DEA606A31D;
+	Wed,  9 Dec 2026 16:11:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DEA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGimnaaF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50BD21F00A10;
-	Wed,  9 Dec 2026 16:11:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796832684;
-	bh=QpTPWIFDJWHZLEJ6IzbuJnmTyg9Ukz4kGe7HPA+9CPQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=dGimnaaFBlXQNZ26rYLgOqpb8oml3pPZMilv+ECCALvuCp9NtN+oNaRdtbQ81muyi
-	 IOva9i760lGgriP0H6YagIbG2gSQAliMT5FFNFY8VCa/UQz4iM9Dsa4MQR0uOlznsx
-	 4P5XVDhixvT561Aed5GSmYmxXXspsxJIjNjuXw2EWQiyLXw9xN/7x2KvaUaFq8pCdW
-	 lo4S2K9vMXIWcQUCx7kVDzc105WGL4rZxHnT8s5YQpDQMov9ojYL0e1ps29cet7f1r
-	 uOHSutsgRklZYwkGmkIwKZ2UuYbcQniY3YIeD287CtbjG6XdXJjxXe3hyLxF4Bf9If
-	 u48MdCyMZ351A==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 97ABEF40066;
-	Wed,  9 Dec 2026 11:11:23 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 11:11:23 -0500
-X-ME-Sender: <xms:q30ZawvNJix6mimeodHRcy-F9XPInlf4rKXb2EagKIKcWoWCp1lcGg>
-    <xme:q30Za4QDcBRs7XYiFVpfIgbzP5aJ0n7wT9gwMORKgQfP1jZSGX_mu42IAsj594G00
-    UzfsntHfjeFMXTcAw_FvOgzTP2DTb-KNajNb-EmNhO0ebvt1z8RRqHA>
-X-ME-Proxy-Cause: dmFkZTEDXVzBLVIniK4WlftlQjb/sn2iWYEIJmmeHwxTMeGiRa3pJCniOnTx0GoG3UN05o
-    veJxT7bcetReTNRbWhGFOK+ZbTaeCKUnqTblRDZSc8mF1a78sx1xgFVFZOtubrw2v7o17V
-    RZdDWoaOnxFUBBbjCUssFAem3D5GtTXYVJuEAO005aN1HBsDOJaMT2nalaBz0IJPWVROOD
-    K4ZHJHhHbn5TrZHb3fiaMQ2y4XSOKnmomgAbrmOHYCOEN2XkWx22zL5KMKHEqYCLU4bklq
-    gW0LgRsFOl2Gqdh+INSyjM5/AWASfrtbrNXvYBsX5FqGNkoQ2wS2dgvmN2BjTVe8Wvo/RU
-    TvvvuE4Sm4X7bqQO3IGpF+WOBy2XX7yAj2RBpB6q/cdUaCWv7JSseyXuRPMs4cpHtroCvh
-    qfBUit8uKcbcLO/27h/D5w25O1dASNzPacHkrY8FiO3jWCZIBly5hmFUFyYZvZjL0F8obX
-    pi0cGZkBJapcZS9iH5D7f9lk5v9vPeiBOBR1fjcX7M5jyobhDKEIcBPWeOpVaRSJVjM3uB
-    xf9J2ueoSbvVOtrnWOFAflTXuLaQczqTwJTXryXXByzQ4Yn3bGs2ssqb/5SqNxQABbcpP9
-    aCk6Cgb+TjiWPCKjcamhNIaGjSiMCLMakRBio5lLH1aoOM4pRGXfHan0V1WQ
-X-ME-Proxy: <xmx:q30Za6s4qAL6fWa_wX6WkCDwgO5yNX2OtjZGdpJoSmY3JMi5XGeBEQ>
-    <xmx:q30ZayZZu6mOE_J3xyO3y0qMAm3OCl0so1m7khXBJVipl1XdlslFOQ>
-    <xmx:q30Za5_k5tG0kRPKYC2B_KG-OabgwTK8c3fEDe8kLq7Tj65RGb4UDQ>
-    <xmx:q30Zaya1-pS00cWA4DqBrdBCjbQFnvlz3vqJNcph5qbWFdQpWE-y9g>
-    <xmx:q30Za3StdQMOS0PbnzaLKKzpGVIJLlzl1NK0BAb3mmOn--unr7ct9UR1>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 6510B780070; Wed,  9 Dec 2026 11:11:23 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vWIVPd5l
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 81FED143D;
+	Wed,  9 Dec 2026 08:11:52 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 856603F7B4;
+	Wed,  9 Dec 2026 08:11:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796832715; bh=KCgSmpiMsMUsUI6k4yR6zSp+SQLeiX+MboweXCTJt2o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=vWIVPd5lD3rYdc5VVcI4iSCGQFurTMn6dIAvuWayPnnO8Ye+/TttUcHqLRc4LDheo
+	 +rhsYHbvDwq2hGpkzg196NYhRpOBWC46ZtY3didnN6+udwNEkEu1BjCBejVoxr3xH1
+	 eA/HcC2SMh6E1HghvwBovltbqgwW63ksiA3xJjFw=
+Message-ID: <035fc182-54bd-46bc-975d-49351fb5eb85@arm.com>
+Date: Wed, 9 Dec 2026 16:11:47 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,237 +53,567 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A9LewrdhW5Ro
-Date: Wed, 09 Dec 2026 11:11:03 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: koraynilay <koray.fra@gmail.com>, "Namjae Jeon" <linkinjeon@kernel.org>,
- "Hyunchul Lee" <hyc.lee@gmail.com>, "Paulo Alcantara" <pc@manguebit.org>,
- "Jonathan Corbet" <corbet@lwn.net>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>,
- "Christian Brauner" <brauner@kernel.org>,
- "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>
-Cc: "Eric Biggers" <ebiggers@kernel.org>, "Theodore Tso" <tytso@mit.edu>,
- "Jaegeuk Kim" <jaegeuk@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>, "Jeff Layton" <jlayton@kernel.org>,
- "Jan Kara" <jack@suse.cz>, "Alexander Aring" <alex.aring@gmail.com>,
- "Darrick J. Wong" <djwong@kernel.org>,
- "Andrey Albershteyn" <aalbersh@kernel.org>,
- =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
- "Lauri Gates" <lauri.gates@gmail.com>,
- "Christoph Hellwig" <hch@infradead.org>, "Dave Chinner" <dgc@kernel.org>,
- linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org,
- linux-cifs@vger.kernel.org
-Message-Id: <f55ec025-dad7-479c-8fe4-747a298d8906@app.fastmail.com>
-In-Reply-To: <20261209143951.211723-1-koray.fra@gmail.com>
-References: <20261209143951.211723-1-koray.fra@gmail.com>
-Subject: Re: [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/11] KVM: arm64: CCA: Support runtime faulting of
+ memory
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev,
+ Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>,
+ Alexandru Elisei <alexandru.elisei@arm.com>,
+ Christoffer Dall <christoffer.dall@arm.com>, Fuad Tabba <tabba@google.com>,
+ linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>
+References: <20261204115725.45272-1-steven.price@arm.com>
+ <20261204115725.45272-11-steven.price@arm.com>
+ <20261207114242.00001070@oss.qualcomm.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261207114242.00001070@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+On 07/12/2026 19:42, Jonathan Cameron wrote:
+> On Fri,  4 Dec 2026 11:57:17 +0000
+> Steven Price <steven.price@arm.com> wrote:
+> 
+>> At runtime, if the realm guest accesses an IPA without a stage-2
+>> mapping, then KVM fixes up the stage-2 mapping for the backing memory.
+>>
+>> For memory in the lower (protected) region of IPA, verify that the
+>> corresponding guest_memfd page is private before delegating to the RMM.
+>> The RMM then maps the delegated page into the Realm.
+>>
+>> For memory in the upper (shared) IPA region, map the backing page as
+>> non-secure memory. Check that a guest_memfd page is shared when the
+>> fault uses guest_memfd; ordinary userspace-backed memslots can only be
+>> mapped at unprotected IPAs and follow the normal user memory fault path.
+>>
+>> If the fault IPA and guest_memfd attributes disagree then exit to
+>> userspace with KVM_EXIT_MEMORY_FAULT so the VMM can perform the required
+>> conversion. If a shared IPA has no memslot, KVM follows the existing
+>> MMIO or abort-injection path. The latter can result in injecting a SEA
+>> to the guest.
+>>
+>> Realm faults may need to create RTTs, including when updating a
+>> mapping after a permission fault. Take the write side of mmu_lock
+>> and top up the MMU cache for these faults. Do not pre-fault Realm
+>> memory.
+>>
+>> The lock helpers are in a header compiled by nVHE too. Make
+>> kvm_vm_hyp_is_distrusting() available there for the lock choice.
+>>
+>> Co-developed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+>> Signed-off-by: Steven Price <steven.price@arm.com>
+>>
+> Given I rarely dip much into KVM, take that into account for my review below.
+> For the KVM specific stuff I'm assuming others will cover that better than me!
+> 
+> All the comments are pretty much code style and organization things. The only
+> one I really care that much about is the wording of the comment. + my grumpy
+> complaints about unrelated changes. With those resolved.
+> 
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+>> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+>> index a1ae89ce3707..ee81d147336c 100644
+>> --- a/arch/arm64/kvm/mmu.c
+>> +++ b/arch/arm64/kvm/mmu.c
+> 
+>> @@ -1890,6 +1898,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
+>> +{
+>> +	struct kvm *kvm = s2fd->vcpu->kvm;
+>> +	bool write_fault = kvm_s2_fault_is_write(s2fd);
+>> +	bool exec_fault = kvm_s2_fault_is_exec(s2fd);
+>> +	bool is_private;
+>> +	enum kvm_pgtable_prot prot = KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W;
+>> +	phys_addr_t mapped_top;
+>> +	kvm_pfn_t pfn;
+>> +	gfn_t gfn;
+>> +	u64 mmu_seq;
+>> +	void *memcache;
+>> +	int ret;
+>> +
+>> +	memcache = get_mmu_memcache(s2fd->vcpu);
+>> +	ret = topup_mmu_memcache(s2fd->mmu, memcache);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
+>> +	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
+>> +						  s2fd->fault_ipa);
+>> +	VM_WARN_ON_ONCE(write_fault && exec_fault);
+>> +	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
+>> +
+>> +	mmu_seq = kvm->mmu_invalidate_seq;
+>> +	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
+>> +	smp_rmb();
+>> +
+>> +	if (is_private != kvm_gmem_is_private_gfn(kvm, gfn)) {
+>> +		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
+>> +					      PAGE_SIZE, write_fault, exec_fault,
+>> +					      is_private);
+>> +		return -EFAULT;
+>> +	}
+>> +
+>> +	ret = kvm_gmem_get_pfn(kvm, s2fd->memslot, gfn, &pfn, NULL);
+>> +	if (ret) {
+>> +		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
+>> +					      PAGE_SIZE, write_fault, exec_fault,
+>> +					      is_private);
+>> +		return ret;
+>> +	}
+>> +
+>> +	kvm_fault_lock(kvm);
+> 
+> Worth a DEFINE_GUARD() to make our lives easier?
+> Perhaps a follow up though given those patches sometimes attract more attention
+> and argument than you may want to today.
 
+I'd prefer to handle it as a follow up - and get this series progressed.
+I can imagine arguments since there's an if() in the lock/unlock functions.
 
-On Wed, Dec 9, 2026, at 9:39 AM, koraynilay wrote:
+>> +	if (mmu_invalidate_retry(kvm, mmu_seq)) {
+>> +		ret = -EAGAIN;
+>> +	} else {
+>> +		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
+>> +				    prot, memcache, &mapped_top);
+>> +		if (mapped_top > s2fd->fault_ipa)
+>> +			ret = 0;
+>> +	}
+>> +	kvm_fault_unlock(kvm);
+>> +
+>> +	return ret == -EAGAIN ? 0 : ret;
+>> +}
+> 
+>> @@ -2297,8 +2364,63 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>>  	return ret;
+>>  }
+>>  
+>> +static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+>> +			      const struct kvm_s2_fault_vma_info *s2vi,
+>> +			      enum kvm_pgtable_prot prot,
+>> +			      void *memcache,
+>> +			      struct kvm_s2_fault_result *result)
+>> +{
+>> +	struct kvm *kvm = s2fd->vcpu->kvm;
+>> +	bool writable = prot & KVM_PGTABLE_PROT_W;
+>> +	phys_addr_t mapped_top = 0, map_start = 0;
+>> +	long mapping_size = s2vi->vma_pagesize;
+>> +	kvm_pfn_t pfn = s2vi->pfn;
+>> +	gfn_t gfn = s2vi->gfn;
+>> +	int ret = -EAGAIN;
+>> +
+>> +	kvm_fault_lock(kvm);
+>> +	if (mmu_invalidate_retry(kvm, s2vi->mmu_seq))
+>> +		goto out_unlock;
+>> +
+>> +	if (mapping_size == PAGE_SIZE && s2vi->max_map_size != PAGE_SIZE) {
+>> +		mapping_size = transparent_hugepage_adjust(s2fd, &pfn, &gfn);
+>> +		if (mapping_size < 0) {
+>> +			ret = mapping_size;
+>> +			goto out_unlock;
+>> +		}
+>> +	}
+>> +
+>> +	map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
+>> +	ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
+>> +			    prot, memcache, &mapped_top);
+>> +	if (mapped_top > s2fd->fault_ipa)
+>> +		ret = 0;
+>> +
+>> +out_unlock:
+>> +	/* A partial writable mapping still requires the backing folio to be dirty. */
+>> +	kvm_release_faultin_page(kvm, s2vi->page, mapped_top <= map_start,
+>> +				 writable);
+>> +	kvm_fault_unlock(kvm);
+>> +
+>> +	if (ret == -EAGAIN)
+>> +		return result ? ret : 0;
+>> +
+>> +	if (result && !ret)
+>> +		result->mapping_size = mapped_top == map_start + mapping_size ?
+>> +				       mapping_size : PAGE_SIZE;
+> 
+> That statement isn't particularly easy to read.  Perhaps just use an if / else and
+> burn a few more lines for readability.
+> 
+> 	if (result && !ret) {
+> 		if (mapped_top == map_start + mapping_size)
+> 			result->mapping_size = mapping_size;
+> 		else
+> 			result->mapping_size = PAGE_SIZE;
+> 	}
 
-> (NOTE: the v8 and v7 changes are just copy-pasted from the individual
-> patches, so please read them there)
->
-> v8 changes:
-> - use ~mask instead of ~FSX_FILEATTR_MASK in file_attr_to_fileattr() to
->   so it's masked against 64 bits intead of 32.
-> - flag table: 
->   - improve legend, add RO/M which will be used for the future MAYSHARE
->     xflag;
->   - make legend normal text instead of a note;
->   - add note that any xflag may be writable when using masks, according
->     to filesystem capabilities;
->   - improve language and clarity of flag descriptions;
->   - re-order *INHERIT flags to be right above their normal counterparts,
->     mirroring PROJID;
-> - improve language of [#rw0] note;
-> - add nested bullet point list for what to do when adding xflag counterparts
->   of flags and mention also updating the fill_* helpers;
-> - change "host namespace" to "initial user namespace" in -EINVAL cases;
-> - punctuation fixes.
->
-> v7 changes (fix sashiko reported issues [10]):
-> - fix ecryptfs in the same way as overlayfs to avoid returning -EINVAL
->   on RMW no-ops. See v7 changes of the filesystem contract in the docs
->   commit for details.
-> - allow VER0 < VER1 usizes, to match older behaviour that allowed VER0 <
->   PAGE_SIZE usizes (and VER1 < PAGE_SIZE);
-> - fail on 0 rw_mask from userspace in file_attr_to_fileattr() instead of
->   later to avoid taking useless locks.
-> - fix regression from v5 that would make masks filesystems clear PROJID
->   on converted RMW operations.
-> - add FS_XFLAG_COMPR to cifs_fileattr_get();
-> - correct commit message for fa->flags ntfs fix.
-> - correct FILESTREAM description (it's settable also on files);
-> - correct FS_EXTENT_FL ro/rw status for SETFLAGS;
-> - improve PROJID note to also include fsx_projid, since that's the name
->   of the field for fsxattr;
-> - add get_only_masks note on file_getattr() description;
-> - improve wording and add flag table reference in description of how
->   filesystems can handle flags (the sentence under the fill_* helper
->   signatures);
-> - improve locking description;
-> - add detail of how file_[gs]etattr behave on missing ->fileattr_[gs]et();
-> - add note to specify rw_mask == 0 behaviour in file_setattr() summary;
-> - update filesystem contract to explain that ->fileattr_set() can
->   receive rw_mask == 0 because of RMW no-op, i.e. setting the flags
->   exactly as they are already set on the inode. (this is the change
->   related to the ecryptfs fix, because ecryptfs' vfs_fileattr_get returns
->   masks when running on masks filesystems, but a chattr -d on a file
->   without d (no-op) makes vfs set rw_mask == 0 during conversion, which
->   gets passed to ecryptfs' fileattr_set and then rejected by the inner
->   vfs_fileattr_set);
-> - drop RVBs because of the changes.
->
-> v6 changes (some also reported in each relevant patch for review
-> convenience):
-> - drop ",overlayfs" / ",ntfs" prefixes from patch subjects and change
->   "initial" to "VFS" in the vfs implementation patch subject;
-> - move size macros move to the UAPI patch instead of the set_preserve()
->   patch;
-> - put set_prepare() patch before set_preserve();
-> - add set_preserve() explanatory comment;
-> - move FSX_FSXATTR_SET_MASK addition from the projid patch to the vfs
->   implementation patch;
-> - clean set_convert()'s first if;
-> - restore fscrypt flags usage and add TODO to switch it to xflags;
-> - move xflags_to_flags addition from the set_prepare() patch to the vfs
->   implementation patch;
-> - move file_attr_to_fileattr call back to before path lookup in
->   file_setattr;
-> - change `fa->fsx_projid > 0` to `fa->fsx_projid` in the projid patch;
-> - clear masks in ovl_fileattr_get() in the vfs implementation patch,
->   reword get_only_masks commit message (as per [5]) and make the
->   get_only_masks comment clearer;
-> - use fileattr_fsx_ok() in fileattr_has_fsx();
-> - add comment to fileattr_has_fsx() on who should use it;
-> - add value field column in flags table in docs and rename the attribute
->   column name from "Flag" to "Attribute";
-> - improve some more doc language;
-> - add Amir's Reviewed-by tags after the requested changes (thanks again!);
-> - remove overlayfs bug report from cover letter (*should* be stale now);
-> - review the xfstests.
->
-> v5 changes:
-> - split the v4 masks patch (3/7) into smaller patches, and separate
->   get_only_masks into the overlayfs fix patch;
-> - move FSX_COMMON / FSX_RDONLY_MASK comments into the rename patch;
-> - add FSX_EXTSIZE_MASK to the rename patch to avoid having to always OR
->   the two extsize macros in the later patches;
-> - simplify file_attr_to_fileattr() with an early return when !use_masks;
-> - fix mid-series ntfs regression by guarding the COMPR/ENCRYPT check
->   with fa->flags_valid (kept in xflags conversion patch, removed in the
->   masks conversion patch);
-> - move NTFS_{RO,RW}_XFLAGS macros into the xflags conversion patch;
-> - replace open-coded extsize/projid/cowextsize check with
->   fileattr_fsx_ok(), rename fileattr_has_invalid_fsx_masks() to
->   fileattr_fsx_masks_ok(), and build it on top of fileattr_fsx_ok() in the
->   masks conversion patch;
-> - docs: merge the two flag tables (ordered BOTH, XFLAGS-only,
->   FLAGS-only, drop RESERVED/EOFBLOCKS, add single-fs notes and
->   descriptions);
-> - docs: clarify {flags,fsx}_valid for get vs set;
-> - docs: document get_only_masks's writable-counterpart requirement;
-> - docs: add the Filesystem Contract for Masks section;
-> - add patch comments for 2/12, 8/12, 9/12 and 10/12.
->
-> v4 changes:
-> - add patch 2/7 to shorten internal xflag macro names (FSX_*) and document
->   FSX_COMMON / FSX_RDONLY_MASK;
-> - split ntfs conversion into flags->xflags (5/7) and masks support (6/7);
-> - add use_masks and get_only_masks selectors to struct file_kattr, and clamp
->   FS_IOC_SETFLAGS in fileattr_set_convert() (as discussed in [9]);
-> - rename fileattr_set_{rmw_to_mask,mask_to_rmw}() to
->   fileattr_set_{to,from}_masks();
-> - reject rw_mask == 0 and clearing value attributes with non-zero values
->   with -EINVAL;
-> - add FSX_FSXATTR_SET_MASK and clamp unmasked new_xflags in
->   fileattr_set_from_masks();
-> - add fileattr_has_invalid_fsx_masks() and use it in ntfs_fileattr_set();
-> - update docs per v3 review (focus on internals, reference man-pages,
->   VER0/VER1 phrasing);
-> - dropped all Assisted-by tags and add LLM-usage explanation above.
->
-> v3 changes:
-> - refactor the big if/else in vfs_fileattr_set() to a
->   fileattr_set_convert() helper and simplify (hopefully?) its code;
-> - drop fscrypt flags -> xflags patch and just use xflags_to_flags() in
->   vfs;
-> - add FS_XFLAG_COMPR/ENCRYPT in a separate patch instead of in the ntfs
->   one ([6]);
-> - move FILE_ATTR_SIZE_VER* variables from the uapi header to the
->   internal header ([7]);
-> - rename AT_FILE_ATTR_MASKS to AT_FILEATTR_MASKS ([8]);
-> - change "legacy" references to "rmw" references in both comments and
->   helper names ([8]);
-> - add docs.
->
-> v2 changes:
-> - make fa_xflags_{rw,ro}_mask in struct file_attr __u64;
-> - add AT_FILE_ATTR_MASKS to opt in to mask semantics instead of needing
->   unreliable heuristics on usize and mask values;
-> - reject intermediate sizes between VER0 and VER1;
-> - reject non-zero masks on SET without AT_FILE_ATTR_MASKS;
-> - add patch 2/4 for fscrypt_prepare_setflags;
-> - add xflags_to_flags() / flags_to_xflags() and
->   fileattr_set_{legacy_to_mask,mask_to_legacy}() to translate between
->   legacy RMW callers/filesystems and _mask callers/filesystems;
-> - clamp fa->fsx_xflags to rw_user_mask in file_attr_to_fileattr();
-> - update fileattr_set_prepare() to validate capabilities and projid
->   changes against rw_user_mask / xflags;
-> - move the rw_mask == 0 early-return no-op from file_setattr() into
->   vfs_fileattr_set();
-> - put FS_XFLAG_COMPR in FS_XFLAG_RDONLY_MASK only (keep FS_XFLAG_ENCRYPT
->   in both FS_XFLAG_COMMON and FS_XFLAG_RDONLY_MASK);
-> - update ntfs_fileattr_set() to apply only bits selected in
->   fsx_xflags_rw_mask;
+Ack
 
-These posts are getting to be a nuisance.
+>> +
+>> +	return ret;
+>> +}
+>> +
+>> +typedef int (*kvm_s2_fault_map_fn)(const struct kvm_s2_fault_desc *s2fd,
+>> +				   const struct kvm_s2_fault_vma_info *s2vi,
+>> +				   enum kvm_pgtable_prot prot,
+>> +				   void *memcache,
+>> +				   struct kvm_s2_fault_result *result);
+>> +
+>>  static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>> -			  struct kvm_s2_fault_result *result)
+>> +			  struct kvm_s2_fault_result *result,
+>> +			  kvm_s2_fault_map_fn fault_map)
+>>  {
+>>  	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
+>>  	struct kvm_s2_fault_vma_info s2vi = {};
+>> @@ -2309,8 +2431,9 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  	/*
+>>  	 * Permission faults just need to update the existing leaf entry,
+>>  	 * and so normally don't require allocations from the memcache. The
+>> -	 * only exception to this is when dirty logging is enabled at runtime
+>> +	 * exceptions are when dirty logging is enabled at runtime
+> 
+> This doesn't work as a change. Plural exceptions, singular thing (the and
+> seems to be about the two parts of the condition).   You are adding a second
+> one but in a different sentence. Use some formatting to avoid this confusion.
+> 
+> 	The exceptions to this are:
+> 	- Dirty logging is enabled at runtime and a fault needs to collapse a block
+> 	  entry into a table.
+> 	- Realms can require new RTT levels when replacing a mapping.
 
-The size of the change logs above suggest this series is not
-ready to be merged, let alone reviewed.
+Agreed, what I had was ugly wording - the other exception (not in your
+wording) is the pKVM one below. I'll reword this to have a bulletted
+list as you suggest.
 
+>>  	 * and a fault needs to collapse a block entry into a table.
+>> +	 * Realms can also require new RTT levels when replacing a mapping.
+>>  	 * Under pKVM a permission fault can also collapse pages into a block,
+>>  	 * which needs a fresh mapping object, and the hypervisor requires the
+>>  	 * min-pages memcache even when the install allocates nothing.
+>> @@ -2340,7 +2463,7 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+>>  		return ret;
+>>  	}
+>>  
+>> -	return kvm_s2_fault_map(s2fd, &s2vi, prot, memcache, result);
+>> +	return fault_map(s2fd, &s2vi, prot, memcache, result);
+>>  }
+> 
+>>  
+>>  /* Resolve the access fault by making the page young again. */
+>> @@ -2461,10 +2602,10 @@ int kvm_handle_guest_sea(struct kvm_vcpu *vcpu)
+>>   */
+>>  int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>  {
+>> +	struct kvm *kvm = vcpu->kvm;
+>>  	struct kvm_s2_trans nested_trans, *nested = NULL;
+>>  	unsigned long esr = kvm_vcpu_get_esr(vcpu);
+>>  	struct kvm_s2_mmu *mmu = vcpu->arch.hw_mmu;
+>> -	struct kvm *kvm = vcpu->kvm;
+> 
+> Why this move?  Feels unrelated.
 
-> 2026-12-09 14:39 [PATCH v8 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> 2026-12-08 17:45 [PATCH v7 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> 2026-12-07 23:51 [PATCH v6 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
-> 2026-12-05 14:23 [PATCH v5 00/12] Add f*_xflags_{rw,ro}_mask flags to the fileattr API koraynilay
+Ack
 
-We have a standing policy on linux-nfs@ that states new series
-versions should be posted at least 24 hours after the previous
-version to avoid overloading our reviewers.
+>>  	phys_addr_t fault_ipa; /* The address we faulted on */
+>>  	phys_addr_t ipa; /* Always the IPA in the L1 guest phys space */
+>>  	struct kvm_memory_slot *memslot;
+>> @@ -2557,8 +2698,9 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+>>  		nested = &nested_trans;
+>>  	}
+>>  
+>> -	gfn = ipa >> PAGE_SHIFT;
+>> +	gfn = kvm_gfn_from_fault(kvm, ipa);
+>>  	memslot = gfn_to_memslot(kvm, gfn);
+>> +
+> Grumpy hat on.  Unrelated change. Good to avoid this sort
+> of change in a patch doing anything else.
 
-Each time your series is posted, it triggers a bunch of LLM
-reviewing agents that consume tokens someone has to pay for.
+Sorry about that.
 
+>>  	hva = gfn_to_hva_memslot_prot(memslot, gfn, &writable);
+>>  	write_fault = esr_abt_is_write_fault(esr);
+>>  	if (kvm_is_error_hva(hva) || (write_fault && !writable)) {
+> 
+>> diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+>> index f176ea9184d7..d48481a33f8f 100644
+>> --- a/arch/arm64/kvm/rmi.c
+>> +++ b/arch/arm64/kvm/rmi.c
+> 
+>> +static int realm_map_protected(struct kvm *kvm,
+>> +			       unsigned long ipa,
+>> +			       kvm_pfn_t pfn,
+>> +			       unsigned long map_size,
+>> +			       struct kvm_mmu_memory_cache *memcache,
+>> +			       phys_addr_t *mapped_top)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	phys_addr_t phys = __pfn_to_phys(pfn);
+>> +	phys_addr_t rd = realm->rd_phys;
+>> +	phys_addr_t delegated_phys;
+>> +	unsigned long ipa_top;
+>> +	unsigned int retries = 0;
+>> +	long ret = 0;
+>> +
+>> +	if (WARN_ON(!IS_ALIGNED(map_size, PAGE_SIZE) ||
+>> +		    !IS_ALIGNED(ipa, map_size)))
+>> +		return -EINVAL;
+>> +
+>> +	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
+>> +		if (delegated_phys == phys) {
+>> +			/*
+>> +			 * It's likely we raced with another VCPU on the same
+>> +			 * fault. Assume the other VCPU has handled the fault
+>> +			 * and return to the guest.
+>> +			 */
+>> +			return 0;
+>> +		}
+>> +		/* Partial delegation - map as much as we can */
+>> +		map_size = delegated_phys - phys;
+>> +	}
+>> +
+>> +	ipa_top = ipa + map_size;
+>> +
+>> +	while (ipa < ipa_top) {
+>> +		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
+>> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
+>> +							   ipa_top - ipa,
+>> +							   RMI_OP_MEM_DELEGATED);
+>> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
+>> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
+> 
+> This isn't great to read an occurs a couple of times.  Maybe a helper to get
+> the length that the last cnt * block_size is doing.
 
-> Documentation/filesystems/fileattr.rst | 496 +++++++++++++++++++++++++
-> Documentation/filesystems/index.rst    |   1 +
-> Documentation/filesystems/vfs.rst      |  20 +-
-> fs/ecryptfs/inode.c                    |  13 +-
-> fs/file_attr.c                         | 392 ++++++++++++++++---
-> fs/ntfs/file.c                         |  98 ++---
-> fs/overlayfs/copy_up.c                 |   2 +-
-> fs/overlayfs/inode.c                   |   7 +-
-> fs/smb/client/cifsfs.c                 |   4 +-
-> include/linux/fileattr.h               | 136 ++++++-
-> include/uapi/linux/fcntl.h             |   6 +
-> include/uapi/linux/fs.h                |  38 +-
-> 12 files changed, 1090 insertions(+), 123 deletions(-)
-> create mode 100644 Documentation/filesystems/fileattr.rst
+Agreed.
 
-It's not clear to me why linux-nfs@ is Cc'd on this series. I
-encourage you to trim your To: and Cc: list to include only
-those who truly need to review the proposed changes.
+>> +		unsigned long out_top;
+>> +
+>> +		ret = rmi_rtt_data_map(rd, ipa, call_top, flags, range_desc,
+>> +				       &out_top);
+>> +		if (ret < 0)
+>> +			goto err_undelegate;
+>> +
+>> +		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT) {
+>> +			/* Create missing RTTs and retry */
+>> +			int level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
+>> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
+>> +
+>> +			if (++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
+>> +			    level < realm->start_level || level >= req_level) {
+>> +				ret = -ENXIO;
+>> +				goto err_undelegate;
+>> +			}
+>> +			ret = realm_create_rtt_levels(realm, ipa, level,
+>> +						      req_level,
+>> +						      memcache);
+>> +			if (ret)
+>> +				goto err_undelegate;
+>> +
+>> +			continue;
+>> +		}
+>> +
+>> +		if (ret) {
+>> +			ret = RMI_RESULT_STATUS(ret) == RMI_BLOCKED ? -EAGAIN : -ENXIO;
+>> +			goto err_undelegate;
+>> +		}
+>> +
+>> +		/* An IRQ can stop the RMM before it maps the first entry. */
+>> +		if (out_top == ipa) {
+>> +			ret = -EAGAIN;
+>> +			goto err_undelegate;
+>> +		}
+>> +		if (WARN_ON_ONCE(out_top < ipa || out_top > call_top)) {
+>> +			ret = -ENXIO;
+>> +			goto err_undelegate;
+>> +		}
+>> +
+>> +		phys += out_top - ipa;
+>> +		ipa = out_top;
+>> +		*mapped_top = ipa;
+>> +		retries = 0;
+>> +	}
+>> +
+>> +	return 0;
+>> +
+>> +err_undelegate:
+>> +	/*
+>> +	 * Keep completed mappings: unmapping them would destroy their RIPAS.
+>> +	 * A range which cannot be undelegated remains owned by the RMM.
+>> +	 */
+>> +	WARN_ON(rmi_undelegate_range(phys, ipa_top - ipa));
+>> +	return ret < 0 ? ret : -ENXIO;
+>> +}
+>> +
+>> +static int realm_map_unprotected(struct kvm *kvm,
+>> +				 unsigned long ipa,
+>> +				 kvm_pfn_t pfn,
+>> +				 unsigned long size,
+>> +				 enum kvm_pgtable_prot prot,
+>> +				 struct kvm_mmu_memory_cache *memcache,
+>> +				 phys_addr_t *mapped_top)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +	unsigned long attr, flags = 0;
+>> +	phys_addr_t rd = realm->rd_phys;
+>> +	phys_addr_t phys = __pfn_to_phys(pfn);
+>> +	unsigned long ipa_top = ipa + size;
+>> +	unsigned int retries = 0;
+>> +	long ret;
+>> +
+>> +	if (WARN_ON(!IS_ALIGNED(size, PAGE_SIZE)))
+>> +		return -EINVAL;
+>> +
+>> +	switch (prot & (KVM_PGTABLE_PROT_DEVICE | KVM_PGTABLE_PROT_NORMAL_NC)) {
+>> +	case KVM_PGTABLE_PROT_DEVICE | KVM_PGTABLE_PROT_NORMAL_NC:
+>> +		return -EINVAL;
+>> +	case KVM_PGTABLE_PROT_DEVICE:
+>> +		attr = MT_S2_FWB_DEVICE_nGnRE;
+>> +		break;
+>> +	case KVM_PGTABLE_PROT_NORMAL_NC:
+>> +		attr = MT_S2_FWB_NORMAL_NC;
+>> +		break;
+>> +	default:
+>> +		attr = MT_S2_FWB_NORMAL;
+>> +	}
+>> +
+>> +	flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_MEMATTR_MASK, attr);
+>> +
+>> +	/*
+>> +	 * An instruction fetch from an unprotected IPA takes a Synchronous
+>> +	 * External Abort in the Realm. KVM never handles an execute permission
+>> +	 * fault for an unprotected mapping.
+>> +	 */
+>> +	if (prot & KVM_PGTABLE_PROT_R)
+>> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
+>> +	if (prot & KVM_PGTABLE_PROT_W)
+>> +		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
+>> +
+>> +	/* TODO: Batch mappings with RMI_ADDR_TYPE_LIST. */
+>> +	flags |= RMI_ADDR_TYPE_SINGLE;
+>> +
+>> +	while (ipa < ipa_top) {
+>> +		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
+>> +							   ipa_top - ipa,
+>> +							   RMI_OP_MEM_UNDELEGATED);
+>> +		unsigned long call_top = ipa + RMI_ADDR_RANGE_COUNT(range_desc) *
+>> +			rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
+>> +		unsigned long out_top;
+>> +
+>> +		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
+>> +					 &out_top);
+>> +		if (ret < 0)
+>> +			return ret;
+>> +
+>> +		if (ret) {
+>> +			/* Create missing RTTs and retry */
+>> +			int level = RMI_RESULT_DATA_LEVEL(ret);
+>> +			int req_level = KVM_PGTABLE_LAST_LEVEL -
+>> +				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
+>> +
+>> +			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
+>> +				return -EAGAIN;
+>> +			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
+>> +			    ++retries > KVM_PGTABLE_LAST_LEVEL + 2 ||
+> 
+> Perhaps a comment on why that number of retries? Seems very specific!
 
-Please be courteous.
+I'll pull it out into a #define with a comment.
 
+>> +			    level < realm->start_level)
+>> +				return -ENXIO;
+>> +
+>> +			/* Replace an existing mapping to update its permissions. */
+>> +			if (level >= req_level) {
+>> +				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
+>> +							 memcache);
+>> +				continue;
+>> +			}
+>> +
+>> +			ret = realm_create_rtt_levels(realm, ipa, level,
+>> +						      req_level,
+>> +						      memcache);
+>> +			if (ret)
+>> +				return ret;
+>> +
+>> +			continue;
+>> +		}
+>> +
+>> +		/* Retry the fault after releasing mmu_lock to service the IRQ. */
+>> +		if (out_top == ipa)
+>> +			return -EAGAIN;
+>> +		if (WARN_ON_ONCE(out_top < ipa || out_top > call_top))
+>> +			return -ENXIO;
+>> +
+>> +		phys += out_top - ipa;
+>> +		ipa = out_top;
+>> +		*mapped_top = ipa;
+>> +		retries = 0;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +int realm_map_ipa(struct kvm *kvm, phys_addr_t ipa,
+>> +		  kvm_pfn_t pfn, unsigned long map_size,
+>> +		  enum kvm_pgtable_prot prot,
+>> +		  struct kvm_mmu_memory_cache *memcache,
+>> +		  phys_addr_t *mapped_top)
+>> +{
+>> +	struct realm *realm = &kvm->arch.realm;
+>> +
+>> +	*mapped_top = 0;
+> 
+> My gut instinct would say put that in the if block rather than
+> having the ugly, set then set it to something else in the good path.
+> I'd hope the caller never uses it anyway if we return an error and this
+> is just defensive API stuff.
 
--- 
-Chuck Lever
+If the mapping size requested is large, but the mapping operation fails
+part way through, then mapped_top is used to identify which part has
+succeeded. So the intention is that mapped_top is valid even when
+returning an error.
+
+But I agree this is probably better in the if() rather than setting it
+twice on the happy path. Hopefully the compiler would have optimised it
+away, but I might as well be explicit.
+
+Thanks,
+Steve
+
+>> +	if (kvm_realm_state(kvm) != REALM_STATE_ACTIVE)
+>> +		return -EBUSY;
+>> +
+>> +	ipa = ALIGN_DOWN(ipa, map_size);
+>> +	*mapped_top = ipa;
+>> +	if (!kvm_realm_is_private_address(realm, ipa)) {
+>> +		return realm_map_unprotected(kvm, ipa, pfn, map_size, prot,
+>> +					    memcache, mapped_top);
+>> +	}
+>> +
+>> +	/* It's impossible to map protected pages read-only. */
+>> +	if (WARN_ON(!(prot & KVM_PGTABLE_PROT_W)))
+>> +		return -EFAULT;
+>> +	return realm_map_protected(kvm, ipa, pfn, map_size, memcache,
+>> +				   mapped_top);
+>> +}
+>> +
+>>  void kvm_destroy_realm(struct kvm *kvm)
+>>  {
+>>  	struct realm *realm = &kvm->arch.realm;
+> 
+
