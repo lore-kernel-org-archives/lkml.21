@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.85
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.121.53.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796860288;
-	b=WWKndwazqnxjWwoBAu9AmAuOqe0OO0RubgZRnB0bbxGqJxe5mZdsHUn/k8j7WeOkZQTV
-	 2dasXrDpoqOdZRFA86jWxp6P4co6kRBc8aOE1hF/iPE4koY+gXPksZKt0rR1CKOzN8qm8
-	 nX58Fv2TGH59GZ+Aj3DTX0NyjM2Vm5jwbXcPqMYLttt2Go/TYqMjq44F/3XE/3arpcmXY
-	 iErRfTW5SegXaU3GB+TH3umSzxgc0oF/Z1k6F7u/ZGinpNbWtiEhye6ZX66bGcMp9DPRb
-	 oxhvc6YkafkFZR8vZD83R/946ovIvDb7ThAgOn5rUHWzf8R/y1Y4Ui2NZaP6N4H7PWg==
+	t=1796860290;
+	b=T0jUWBQZP6xzW1t21BdNhC8qjtum1jZUVojdhHPgKBWV5K9hio+r6HFZw2dju97PPQjR
+	 yIrmZ7avCQ4/xWFiLh7O1LHHiUWPuLOyTZPC9FvhkCWTCkin41KQr2BnaMD6Mb71C+lwg
+	 T21rcNm1xdCTXNVpzxLzbEa+4caMMNktW555fh9IsOUFiNPMAyu+j3eMsb7Pm45pJMhnr
+	 H/uEin2YY6oNwaKM+GJRaGVg1MzAF/PJJl+LFim95f1YXEBJitgkG3L8XDsxz2zlEUt+W
+	 n1XWbU3V5Y4rZ0GzA7rrPP+6LI5ijvGhOfACU17AQ5tj5+XtOdSlehSKbLL+nK/7GCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796860288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796860290;
 	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:X-CMAE-Analysis:
 	 Feedback-ID:X-SECURESERVER-ACCT:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=Oshb1N+7d3ShFEV384GRopcqnhrg8u+YSeIPC40XOVU=;
-	b=mK8Ecu5ILBAczotwZgoVCyAZumwHdeEx9JDv+2kmaPgRTFqzDGnUW7dGpW0hUZdSsbur
-	 w+z7E5lEV/QEH6YrOZfJt7O/n+AkXc7Cj+uhNFrnH0dSMmViUzaiMBytHl2isWjj+orn1
-	 2gC0yGZl5Idkd9vvc8wYsEAPgeHw0Xo3Qur3eiviGHuOGc59K2TAUrUuH6DBKsXj/wNhW
-	 tiOXXi4iwyLEWAh3c+JyYP6W3fw+RpeekfEYD6cQPM+X6rffwCQlDwTd0xNnlo7bVknjo
-	 Ss9pML48ZYC7UbnftLx64vW1b4qP16SfgwLd0s+PMqg6SV6z+7zwz7Lx+eeQncugYLQ==
+	bh=RTWmlxaQ2Ha8YBAMirwSslA1bBfEFfgbfyLjXOotjxc=;
+	b=RDNtzPjCi527CSG4/6lXie/H0WqIDE+5zVeJ8p4LWBrrDGMYzyZOEdFOghvxTYea8EXq
+	 cNTBlfcaf21NO46vRSURg8h5Yk5xwo+pyiGnwRfu8vAYLCqeHa/RfRwiFOTnSD6VIs+7J
+	 zCkv3Tgd5Awd9p88+oDzHmwYjcmGW2GXLuOHEGiIkGOJ+8NQPelOtuX9BtVQr11tg6uby
+	 frjEGwPXRtbsPPtg77rcL0qAbjYGRwM69jSEVi/bzUJvo/RiiUwSRNF4RJf5TJS6mWfeD
+	 733l9azE7xmaK/c614RfajBJ7VVVV7hhmJSXsasrIT1z5u+0oYkdEf/WUeyomoJoGHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=squashfs.org.uk;
 	spf=pass smtp.mailfrom=squashfs.org.uk;
-	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=vaQWRngC;
-	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=VBR+FLIS;
-	arc=none smtp.remote-ip=188.121.53.85
-Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.85])
+	dkim=pass header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=EmT4TFi4;
+	dkim=pass header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=UT8rqi6J;
+	arc=none smtp.remote-ip=188.121.53.88
+Received: from sxplsmtpa04-08.prod.sxb1.secureserver.net (sxplsmtpa04-08.prod.sxb1.secureserver.net [188.121.53.88])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB45606A697
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB45606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BA38606A68D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:51:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BA38606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squashfs.org.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=vaQWRngC;
-	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=VBR+FLIS
+	dkim=pass (2048-bit key, unprotected) header.d=secureserver.net header.i=@secureserver.net header.a=rsa-sha256 header.s=secureserver2 header.b=EmT4TFi4;
+	dkim=pass (2048-bit key, unprotected) header.d=squashfs.org.uk header.i=@squashfs.org.uk header.a=rsa-sha256 header.s=secureserver1 header.b=UT8rqi6J
 Received: from avalon.fritz.box ([82.69.79.175])
 	by :SMTPAUTH: with ESMTPA
-	id bRQyxPP7vdr08bRRIxFYOM; Wed, 09 Dec 2026 23:51:13 +0000
+	id bRQyxPP7vdr08bRRKxFYOU; Wed, 09 Dec 2026 23:51:15 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secureserver.net;
-	s=secureserver2; t=1796860274;
-	bh=Oshb1N+7d3ShFEV384GRopcqnhrg8u+YSeIPC40XOVU=;
+	s=secureserver2; t=1796860276;
+	bh=RTWmlxaQ2Ha8YBAMirwSslA1bBfEFfgbfyLjXOotjxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vaQWRngC1JqS77D06XbF985zQugEla2Z1nsbn/ZgYGN7uyhg6Ejo1S+D9BrgiZlCb
-	 vSH7HfWWM+fte3Dk1uNnSHd3nJ0JYplRSa6k9GTjnwVu+7jM9gYV5Vv8lD/InkITyb
-	 bXHogdxPgZTqH7O+nFeIMQ+nvp1K6lW7qaTpjjZhajhxbGhQMlKdDBqQd30kYrDk2f
-	 eVPescLcUN5mDgV42n4t8WranHN5q1RLzyBvUMndkStV74JFmBShm8hQW2DUGK628Q
-	 IkF7u99FREStrQZVy/oSfiuoZ0opGXdaqASKUIgKcpdGfBsgmRtogMXU28J7QcI8EJ
-	 PXg0ynuvXkA9w==
+	b=EmT4TFi4TW9iwfdnI1KaaVUPadsP1bwVCD7EXsRmcTFTcsn3dRRg9AB4Rc0quJNqV
+	 Y/BJ1sgJllpV0avMcLZKWfCjk+KGVILYYzrGd7Yc81rDmbmU8F6V4s+CgCSkxvreTo
+	 k+NKq7RmC2VCrhrzd0AZtr4uCuxf8rnwK5xsg/HuoYXCX5CkzBjI/fWXRG6ZvZ+OWJ
+	 acjNN/XRGVxI6aL4k2MfOSavh4GwUsgIQsmlDW+qq16lcVtIHts0cTINRcyCSEH+i5
+	 ftklzo5xeuoCxz6tL/EmVmGam7fb+lpLsvccxytP0CyuztF6npj8kGuBQfZ1jh6wMm
+	 Y0UKM7QL2XCVQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squashfs.org.uk;
-	s=secureserver1; t=1796860274;
-	bh=Oshb1N+7d3ShFEV384GRopcqnhrg8u+YSeIPC40XOVU=;
+	s=secureserver1; t=1796860276;
+	bh=RTWmlxaQ2Ha8YBAMirwSslA1bBfEFfgbfyLjXOotjxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VBR+FLISsi/ntrssTw6V2V9PrZ6qtObDu16Era403esALDfmwjmNzrUwOMFRMcckA
-	 dBKQxN529/CCFrgz9hUGfQsmrl+kZqBV2grbeI+zWX9kvX4Aif7sth1yxR+t8v0ArP
-	 pL0NhPqBz5ePWlXoXwFFF96+9xqn+2hn1q/qYNIlDOtuKnJnFxVZsCStPMifPi2w0o
-	 d2pz6s4SO1EV2lGld43We3/5DtJGjX5sHA9VwPobAuo1YXpMA6g8qxALOEklx9Hoyd
-	 onVgDMG1+Mg+m9jbyR/UjWQ/MeWhz69Y3DUxzJv+Lw4cMMxneuUlOJBPRAKNvXXGMw
-	 kCaETT6gwT5LA==
-X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e972
+	b=UT8rqi6J1YiHZlnIOAe+kXxvpC83Q1kPlU2nKqnrPhE5TEuy4WEF8Q6HPsHC2EJg8
+	 gvneYFxehO8OzIPNCZdlEj/X9VC9SGJ3gv7QZihJHdi4krY7c2gESDSWKb/MS0HITb
+	 9uV1x3uJgriHRjT4UB+6PCLHiMeuiPViRxMG2BA9TqNqGIqZn1qsIbIPogSSMZp6Cp
+	 Kdjb476AAp4kE8toW/stN3pS3rIHGdJCgLhF8Zi+yhobP8RWFI+lHbc3dAx5U3RRw8
+	 VI2f0mdkX9sJ4jP+4pyhlAIFFbBk5WysvY0NAr64B8Tk4qDv38eciPBNoPp/I0mvpd
+	 YI8MGZwo+YYNA==
+X-CMAE-Analysis: v=2.4 cv=OJiyTiaB c=1 sm=1 tr=0 ts=6b19e973
  a=84ok6UeoqCVsigPHarzEiQ==:117 a=84ok6UeoqCVsigPHarzEiQ==:17 a=FXvPX3liAAAA:8
  a=_bInhHkTttLfAsG6xnIA:9 a=UObqyxdv-6Yh2QiB9mM_:22
-Feedback-ID: c08b43efbacc7ee55dacfdb7405a432d:squashfs.org.uk:ssnet
+Feedback-ID: 92c18fbd5a78b46c849ed6c393c66167:squashfs.org.uk:ssnet
 X-SECURESERVER-ACCT: phillip@squashfs.org.uk
 From: Phillip Lougher <phillip@squashfs.org.uk>
 To: linux-kernel@vger.kernel.org,
 	akpm@linux-foundation.org
 Cc: Phillip Lougher <phillip@squashfs.org.uk>
-Subject: [PATCH v5 05/23] Squashfs: convert SQUASHFS_LOOKUP_* to inline functions
-Date: Wed,  9 Dec 2026 23:50:31 +0000
-Message-ID: <20261209235049.821595-6-phillip@squashfs.org.uk>
+Subject: [PATCH v5 06/23] Squashfs: convert SQUASHFS_ID_* to inline functions
+Date: Wed,  9 Dec 2026 23:50:32 +0000
+Message-ID: <20261209235049.821595-7-phillip@squashfs.org.uk>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261209235049.821595-1-phillip@squashfs.org.uk>
 References: <20261209235049.821595-1-phillip@squashfs.org.uk>
@@ -84,9 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfEa8UYG2g82hVxIYEzl/BJx+UFzuVh+iM8PLpSjCAGkNkQc6M6bYQGqCSVTRnlA80Jz4JhSrgmBUxWNETwU5wyTiPAHRd3byKf6uzriU5/m0pUlJjwXI
- k2+jKNvDRS6cM8Dll+P/JQ6tqP8V8p+XaHQNlszcxtwiy5vMeqqv39mAEICdI035S0lD1HUggyhtt8+ulFoxOx5vu5TdoNbEDDWevpkg7EJRkOWbv/eBGdvI
- Qpj+zqJpDuCj3LYPQrb5nwevGKROMR/GuJo1rnfA/alHXshjAvqId/EruOE5Zyew
+X-CMAE-Envelope: MS4xfPaJ3KmN6icOaeBTaM713AHJ42wB5niviOggIwms1KcoTRLlOEXK5Pssi2LxrfW7oEpbXrBdc5is1HOwOFcRpSKvXeSMBVbtTM3+vk14nFVvKNY5IQ2y
+ 8OHhpcNdQQH9IR1VqC3TN8AQ/N9KI47egzzsqeo3DNfoUJ8IpaRMu6LJw7HxHFStb+3ubp89ho1STYjULYKiEccFi/Q24Fl2MJtZQgqDgBvmu29uCyFPWjHi
+ ITLvb783Nd1JHK9Y+3HnSebtDb2FglH7/C16U32QJ4xgReeYHH04N9op4qXGIEto
 
 Convert old fashioned #define macros into inline functions.  This has
 the following improvements:
@@ -102,106 +102,105 @@ the following improvements:
 
 Signed-off-by: Phillip Lougher <phillip@squashfs.org.uk>
 ---
- fs/squashfs/export.c           |  9 +++++----
- fs/squashfs/squashfs_fs.h      | 16 ----------------
+ fs/squashfs/id.c               |  9 +++++----
+ fs/squashfs/squashfs_fs.h      | 15 ---------------
  fs/squashfs/squashfs_helpers.h | 27 +++++++++++++++++++++++++++
- 3 files changed, 32 insertions(+), 20 deletions(-)
+ 3 files changed, 32 insertions(+), 19 deletions(-)
 
-diff --git a/fs/squashfs/export.c b/fs/squashfs/export.c
-index 62972f0ff868..ad7cc882d789 100644
---- a/fs/squashfs/export.c
-+++ b/fs/squashfs/export.c
-@@ -31,6 +31,7 @@
+diff --git a/fs/squashfs/id.c b/fs/squashfs/id.c
+index ea5387679723..5630f5ec159a 100644
+--- a/fs/squashfs/id.c
++++ b/fs/squashfs/id.c
+@@ -24,6 +24,7 @@
+ 
  #include "squashfs_fs.h"
  #include "squashfs_fs_sb.h"
- #include "squashfs_fs_i.h"
 +#include "squashfs_helpers.h"
  #include "squashfs.h"
  
  /*
-@@ -39,8 +40,8 @@
- static long long squashfs_inode_lookup(struct super_block *sb, int ino_num)
+@@ -33,8 +34,8 @@ int squashfs_get_id(struct super_block *sb, unsigned int index,
+ 					unsigned int *id)
  {
  	struct squashfs_sb_info *msblk = sb->s_fs_info;
--	int blk = SQUASHFS_LOOKUP_BLOCK(ino_num - 1);
--	int offset = SQUASHFS_LOOKUP_BLOCK_OFFSET(ino_num - 1);
-+	int blk = squashfs_lookup_block(ino_num - 1);
-+	int offset = squashfs_lookup_block_offset(ino_num - 1);
- 	u64 start;
- 	__le64 ino;
+-	int block = SQUASHFS_ID_BLOCK(index);
+-	int offset = SQUASHFS_ID_BLOCK_OFFSET(index);
++	int block = squashfs_id_block(index);
++	int offset = squashfs_id_block_offset(index);
+ 	u64 start_block;
+ 	__le32 disk_id;
  	int err;
-@@ -115,8 +116,8 @@ static struct dentry *squashfs_get_parent(struct dentry *child)
- __le64 *squashfs_read_inode_lookup_table(struct super_block *sb,
- 		u64 lookup_table_start, u64 next_table, unsigned int inodes)
+@@ -60,8 +61,8 @@ int squashfs_get_id(struct super_block *sb, unsigned int index,
+ __le64 *squashfs_read_id_index_table(struct super_block *sb,
+ 		u64 id_table_start, u64 next_table, unsigned short no_ids)
  {
--	unsigned int length = SQUASHFS_LOOKUP_BLOCK_BYTES(inodes);
--	unsigned int indexes = SQUASHFS_LOOKUP_BLOCKS(inodes);
-+	unsigned int length = squashfs_lookup_block_bytes(inodes);
-+	unsigned int indexes = squashfs_lookup_blocks(inodes);
+-	unsigned int length = SQUASHFS_ID_BLOCK_BYTES(no_ids);
+-	unsigned int indexes = SQUASHFS_ID_BLOCKS(no_ids);
++	unsigned int length = squashfs_id_block_bytes(no_ids);
++	unsigned int indexes = squashfs_id_blocks(no_ids);
  	int n;
  	__le64 *table;
  	u64 start, end;
 diff --git a/fs/squashfs/squashfs_fs.h b/fs/squashfs/squashfs_fs.h
-index 3dbd174b5f21..89b998f57a2b 100644
+index 89b998f57a2b..25dd89a2c6ad 100644
 --- a/fs/squashfs/squashfs_fs.h
 +++ b/fs/squashfs/squashfs_fs.h
-@@ -107,22 +107,6 @@ static inline int squashfs_block_size(__le32 raw)
+@@ -107,21 +107,6 @@ static inline int squashfs_block_size(__le32 raw)
  	return (size >> 25) ? -EIO : size;
  }
  
--/* inode lookup table defines */
--#define SQUASHFS_LOOKUP_BYTES(A)	((A) * sizeof(u64))
+-/* uid/gid lookup table defines */
+-#define SQUASHFS_ID_BYTES(A)		((A) * sizeof(unsigned int))
 -
--#define SQUASHFS_LOOKUP_BLOCK(A)	(SQUASHFS_LOOKUP_BYTES(A) / \
+-#define SQUASHFS_ID_BLOCK(A)		(SQUASHFS_ID_BYTES(A) / \
 -					SQUASHFS_METADATA_SIZE)
 -
--#define SQUASHFS_LOOKUP_BLOCK_OFFSET(A)	(SQUASHFS_LOOKUP_BYTES(A) % \
+-#define SQUASHFS_ID_BLOCK_OFFSET(A)	(SQUASHFS_ID_BYTES(A) % \
 -					SQUASHFS_METADATA_SIZE)
 -
--#define SQUASHFS_LOOKUP_BLOCKS(A)	((SQUASHFS_LOOKUP_BYTES(A) + \
+-#define SQUASHFS_ID_BLOCKS(A)		((SQUASHFS_ID_BYTES(A) + \
 -					SQUASHFS_METADATA_SIZE - 1) / \
 -					SQUASHFS_METADATA_SIZE)
 -
--#define SQUASHFS_LOOKUP_BLOCK_BYTES(A)	(SQUASHFS_LOOKUP_BLOCKS(A) *\
+-#define SQUASHFS_ID_BLOCK_BYTES(A)	(SQUASHFS_ID_BLOCKS(A) *\
 -					sizeof(u64))
--
- /* uid/gid lookup table defines */
- #define SQUASHFS_ID_BYTES(A)		((A) * sizeof(unsigned int))
+ /* xattr id lookup table defines */
+ #define SQUASHFS_XATTR_BYTES(A)		(((u64) (A)) * sizeof(struct squashfs_xattr_id))
  
 diff --git a/fs/squashfs/squashfs_helpers.h b/fs/squashfs/squashfs_helpers.h
-index b99ca67c729a..aafc75a3a435 100644
+index aafc75a3a435..b9c517a50642 100644
 --- a/fs/squashfs/squashfs_helpers.h
 +++ b/fs/squashfs/squashfs_helpers.h
-@@ -78,4 +78,31 @@ static inline s32 squashfs_fragment_index_bytes(u32 fragments)
+@@ -105,4 +105,31 @@ static inline s32 squashfs_lookup_block_bytes(u32 inodes)
  {
- 	return squashfs_fragment_indexes(fragments) * sizeof(long long);
+ 	return squashfs_lookup_blocks(inodes) * sizeof(long long);
  }
 +
-+/* inode lookup table defines */
-+static inline s64 squashfs_lookup_bytes(u32 inodes)
++/* uid lookup table defines */
++static inline s32 squashfs_id_bytes(u16 ids)
 +{
-+	return (s64) inodes * sizeof(s64);
++	return (s32) ids * sizeof(unsigned int);
 +}
 +
-+static inline s32 squashfs_lookup_block(u32 inodes)
++static inline s32 squashfs_id_block(u16 ids)
 +{
-+	return squashfs_lookup_bytes(inodes) / SQUASHFS_METADATA_SIZE;
++	return squashfs_id_bytes(ids) / SQUASHFS_METADATA_SIZE;
 +}
 +
-+static inline s16 squashfs_lookup_block_offset(u32 inodes)
++static inline s16 squashfs_id_block_offset(u16 ids)
 +{
-+	return squashfs_lookup_bytes(inodes) % SQUASHFS_METADATA_SIZE;
++	return squashfs_id_bytes(ids) % SQUASHFS_METADATA_SIZE;
 +}
 +
-+static inline s32 squashfs_lookup_blocks(u32 inodes)
++static inline s8 squashfs_id_blocks(u16 ids)
 +{
-+	return (squashfs_lookup_bytes(inodes) + (SQUASHFS_METADATA_SIZE - 1)) /
++	return (squashfs_id_bytes(ids) + (SQUASHFS_METADATA_SIZE - 1)) /
 +		SQUASHFS_METADATA_SIZE;
 +}
 +
-+static inline s32 squashfs_lookup_block_bytes(u32 inodes)
++static inline s16 squashfs_id_block_bytes(u16 ids)
 +{
-+	return squashfs_lookup_blocks(inodes) * sizeof(long long);
++	return squashfs_id_blocks(ids) * sizeof(long long);
 +}
  #endif
 -- 
