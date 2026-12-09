@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.121.32.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804721;
-	b=4No3vLgq4SDzgqC/HqPYcYLvQMLsOi5sJOMqE98qdi/aITgpzhQMFdYRp3vCa/qE3+Cn
-	 mo0DOhLziFHIX/KmxTSe2yP+2uLB1Foa+knqRg13gUu68yryHyWiJ0xbYaSPdPbxSDkb4
-	 W6DDcv+GkXPwtVVEv71gQc5RRRWIHYtfBe5UDK1XZPoqipn7hKKoF6gU9rIAn6PAum02l
-	 6JRcBAANTB3DQTx2hrzWRNxUoZOc/1eGwLYBf6SWelmkRdyFgaHXa/mUz9x403RACr4Y8
-	 Q4oB5H8XdVXh972EQVvMwmPnv/2/m+/rKwj/M6JEIScmIsUeONNAWskooudVP6ZQZVQ==
+	t=1796804719;
+	b=Ub33B03ISvaNgxefFOrQvlQ399nRGR6yVAKUfnNdlzU+xEDEwNfDjExt7367ryS1p+Bl
+	 +rGZIq3sE46CduLJ7Scfub7SzE5FZGlYfpWAoqkJUNSZrpcO96Hq4Gr4V5/xEtyHgyEzr
+	 NQ1x/qzcYkPdAZkMHKlnL/SrEk53r6T11CITTo137AjfMXw0X/aLvx2ZQ33lA37SzGbHK
+	 ogPqF6Hfhq0VqYjQzo0mKaZ7o1ffP9Dp9VvJ0Qcyy1DTh+/Ii58OfhK9jjf/oJxkGw1lm
+	 +YuO+iMjdjUCZWk/rSx2aXSTGFFw2lFk5UDs7FyfQm33pQz3cm3hi4h25an3jxLbGHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804719;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SpTPRrCQZMqgrcVz6vvqcKR3v9AQGC3G/yG70HjL4lo=;
-	b=g+TmvRSvQwgsb20RdtTTOj014Hx479CNV+M1ys+Bqjus5VllnOkx7MC34V2ArN+tJkE5
-	 awJoF3I3iroOTY9Vejv81R+YX5NRg7Kr3eyEOuYlk5At3DecO3wv8fQSEW4x6AKD9eNEI
-	 13niK2JypdguIM6ODgLywFdlXjBZd4Za1EDF17bAHyHAvpFSZ9iA4Tl8CsjWncre9e3tZ
-	 +1bAUC4eJaPRYaZ6O7xE0xQ+S8rSP2SbqTJ+Wgjn01QczPYLzoiJYbrOJbl5ZJ5z9XYO5
-	 1cmJyeNpGsT0+FG+foZJ5L5uqm5KfhVjKHBGBnYVhRLGwRCrJUnKRnvQcpB3Yn79wKw==
+	bh=opJGRRTjmVCu+4adWEuQJZo+8Na4v1WlweCuI06EzWg=;
+	b=j6ag+Cjg3Uhxflo9v3JzLKNZyUSe5ENHvEeEyFU1+WjIEr63nZsZoAX+iT1iZaSifxQz
+	 NM7W+4DSUxpneUoTp9yZo0Em2ozJZjrXRTotC6asHEkTrAji6OC+KKZV0TttuBk2qzUOf
+	 jOt1IsHbjUwdxO+5md9iq42XIyjg9FlrvwG2MEmAhzt9rWlxs2SBeM/255rxsXEiROBfX
+	 a3Afhpo7h5qXOdXivYwSw8QbdM8mOl3P+PF3/rYUAhGIuzzlcl0YSmfHjjhClwsWtvZW3
+	 8kroz9twsl1v6V0//mZqMkLjUci5UVxtMLHwT2Fu4c3Cg+WhpkWDtM2y8DtgZJ/k3Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nxp.com;
 	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=iIPuWEj+;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=a2pPrx1S;
 	arc=none smtp.remote-ip=92.121.32.54
 Received: from inva129.nxp.com (inva129.nxp.com [92.121.32.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C86606A31D;
-	Wed,  9 Dec 2026 08:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C86606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06E5A606A334;
+	Wed,  9 Dec 2026 08:25:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06E5A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=iIPuWEj+
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=nselector2 header.b=a2pPrx1S
 Received: from localhost (localhost [127.0.0.1])
-	by inva129.nxp.com (Postfix) with ESMTP id 1BAA26000289;
-	Wed,  9 Dec 2026 09:25:19 +0100 (CET)
+	by inva129.nxp.com (Postfix) with ESMTP id 74D0C60000BD;
+	Wed,  9 Dec 2026 09:25:17 +0100 (CET)
 X-Virus-Scanned: amavis at nxp.com
 Received: from inva129.nxp.com ([127.0.0.1])
  by localhost (inva129.nxp.com [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gGPVk3nFL9tS; Wed,  9 Dec 2026 09:25:17 +0100 (CET)
+ id dW_Ony3GXsEq; Wed,  9 Dec 2026 09:25:16 +0100 (CET)
 Received: from aprdc01srsp001v.ap-rdc01.nxp.com (aprdc01srsp001v.ap-rdc01.nxp.com [165.114.16.16])
-	by inva129.nxp.com (Postfix) with ESMTP id D9D9060000BA;
+	by inva129.nxp.com (Postfix) with ESMTP id 0AF22600009E;
 	Wed,  9 Dec 2026 09:25:16 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com D9D9060000BA
+DKIM-Filter: OpenDKIM Filter v2.11.0 inva129.nxp.com 0AF22600009E
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com;
-	s=nselector2; t=1796804717;
-	bh=SpTPRrCQZMqgrcVz6vvqcKR3v9AQGC3G/yG70HjL4lo=;
+	s=nselector2; t=1796804716;
+	bh=opJGRRTjmVCu+4adWEuQJZo+8Na4v1WlweCuI06EzWg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=iIPuWEj+iFQnP3Iv5nWMxK4FUHkdnwTK56aZ2CD7k/+z5IDS0Om8tl+szQYmxEAhF
-	 c7sXzoAe7fa3Y1g7bk2BmZx5jYUS6EzIBjiL6854ZZUFhMD0mr+sBEkEWkA/PsFRUU
-	 09UsBxFT6qMo88K5bPMMu81PMNtvMZUjHmAXTTzEQnlykij32Pz2+T64JF16vnoyXZ
-	 gIIpdCv236QFBbTEYh857hemNyzLtBF4OoaisaMv0NGg0Cm4o8i4Th7pXK7NaoX/25
-	 aeKbIvjdaafwQkVWxaCHdB+VktdCmrpKlheTJ9nHCmE1nn4YNR1sfWtVzRsITbeuUU
-	 Of85wLzIwTqCw==
+	b=a2pPrx1SCC/fAJXhFr3lzZNnun12/2gbeUBbRPvBcK9jgD3U7mWf7XUAeo2IViohf
+	 mn7Pb9/UHRszDM47f0Wt8TkQ2dXR4+dheFWvYgyf5d1K9mAPcG6di7gi3RcC/scXOU
+	 Mc6mweQj9jKpRKXsUEK/8NtLLFBNbVYasC1wx3W0sE/bHhTB0Bk4FdbhOGZ7++anBJ
+	 9gLIIXzYTWjpi/UKZxrPY1cWmoDgFd58II9cRPdjSuQFKTiQovOG1sVcuDUbBRA13k
+	 1R+ZSfQhGwSlY6A/mudFjpNsV11/nNLZ/2NdTK9Em/scrUzFmcbLRGBNG4UdwbavhY
+	 jBvuovKJNJLdw==
 Received: from lsv03900.swis.in-blr01.nxp.com (lsv03900.swis.in-blr01.nxp.com [10.12.177.15])
-	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id 04D0C18000B6;
-	Wed,  9 Dec 2026 16:25:15 +0800 (+08)
+	by aprdc01srsp001v.ap-rdc01.nxp.com (Postfix) with ESMTP id C82151800229;
+	Wed,  9 Dec 2026 16:25:14 +0800 (+08)
 From: Lakshay Piplani <lakshay.piplani@nxp.com>
 To: alexandre.belloni@bootlin.com,
 	linux-rtc@vger.kernel.org,
@@ -71,9 +71,9 @@ Cc: pankit.garg@nxp.com,
 	vikash.bansal@nxp.com,
 	priyanka.jain@nxp.com,
 	Lakshay Piplani <lakshay.piplani@nxp.com>
-Subject: [PATCH v15 2/3] rtc: interface: Add rtc_hw_tm_sub() helper
-Date: Wed,  9 Dec 2026 13:55:07 +0530
-Message-Id: <20261209082508.2006858-3-lakshay.piplani@nxp.com>
+Subject: [PATCH v15 1/3] dt-bindings: rtc: Add pcf85053 support
+Date: Wed,  9 Dec 2026 13:55:06 +0530
+Message-Id: <20261209082508.2006858-2-lakshay.piplani@nxp.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261209082508.2006858-1-lakshay.piplani@nxp.com>
 References: <20261209082508.2006858-1-lakshay.piplani@nxp.com>
@@ -88,85 +88,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the "start-year" property is specified, the RTC core maps times
-between the hardware range and the expanded range using rtc_add_offset()
-and rtc_subtract_offset().
+Add device tree bindings for NXP PCF85053 RTC chip.
 
-Drivers that compare the alarm with the current time in ->set_alarm() may
-obtain an incorrect time difference when the hardware calendar wraps. This
-can cause a future alarm to be reported as expired (-ETIME) instead of
-being rejected as beyond the hardware alarm range (-ERANGE).
-
-Hardware timestamps alone cannot distinguish an expired alarm from a future
-alarm across the calendar wrap. The comparison requires the start-year
-mapping maintained by the RTC core.
-
-Introduce rtc_hw_tm_sub() to convert both hardware timestamps using
-rtc_add_offset() and return their signed difference in seconds.
-
-This allows drivers to perform alarm validation without duplicating the
-offset conversion logic or accessing RTC core offset fields directly, while
-keeping rtc_add_offset() private.
-
-The PCF85053 driver introduced later in this series is the first user of
-this helper.
-
+Signed-off-by: Pankit Garg <pankit.garg@nxp.com>
 Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 ---
- drivers/rtc/interface.c | 26 ++++++++++++++++++++++++++
- include/linux/rtc.h     |  2 ++
- 2 files changed, 28 insertions(+)
+V14 -> V15: - no changes
+V13 -> V14: - Drop unnecessary literal block scalar indicators from the
+              interrupts and "#clock-cells" descriptions.
+	    - Add Reviewed-by from Rob Herring.
+V12 -> V13: - Split primary and secondary interface examples into separate
+              examples using standard I2C node names.
+            - Place vendor-specific properties after standard properties in
+              the examples.
+            - Drop Reviewed-by from Conor Dooley due to binding changes.
+V11 -> V12: - Drop the nxp,write-access property as write ownership
+              is no longer configured statically.
+	    - Describe nxp,interface in terms of the two hardware
+	      I2C interfaces.
+	    - Update the single-host and dual-host examples.
+V10 -> V11: - no changes
+V9 -> V10: - Add description for the active-low level alarm interrupt.
+           - Move the PCF85053 MAINTAINERS entry to the driver patch.
+V8 -> V9: - Document optional CLKOUT clock provider and add it to the example.
+          - Disallow interrupts and nxp,write-access on the secondary interface.
+          - Describe the alarm interrupt as active-low level triggered.
+          - Use 'const' for the single compatible string.
+V7 -> V8: - Use 'unevaluatedProperties: false' instead of 'additionalProperties:
+            false'.
+          - Fix typo in 'nxp,interface' description ("ready only" -> "read only").
+V6 -> V7: - no changes
+          - Added Reviewed-by: Conor Dooley <conor.dooley@microchip.com>
+V5 -> V6: - Dropped driver-specific commentary from property descriptions.
+          - Simplified and clarified descriptions for better readability.
+V4 -> V5: - Updated schema validation logic to enforce correct combinations of
+            'nxp,interface' and 'nxp,write-access' using oneOf clauses.
+          - Refined property descriptions for clarity and hardware alignment.
+V3 -> V4: - Add dedicated nxp,pcf85053.yaml.
+          - Remove entry from trivial-rtc.yaml.
+V2 -> V3: - Moved MAINTAINERS file changes to the driver patch
+V1 -> V2: - Handled dt-bindings by trivial-rtc.yaml
+ .../devicetree/bindings/rtc/nxp,pcf85053.yaml | 100 ++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
 
-diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
-index 96626f8068f9..70190342cad2 100644
---- a/drivers/rtc/interface.c
-+++ b/drivers/rtc/interface.c
-@@ -64,6 +64,32 @@ static void rtc_subtract_offset(struct rtc_device *rtc, struct rtc_time *tm)
- 	rtc_time64_to_tm(secs - rtc->offset_secs, tm);
- }
- 
-+/**
-+ * rtc_hw_tm_sub - Subtract two times in the hardware range
-+ * @rtc: the RTC device
-+ * @lhs: hardware time, such as the alarm passed to ->set_alarm()
-+ * @rhs: hardware time, such as the time returned by ->read_time()
-+ *
-+ * When the "start-year" property expands the RTC range, the hardware range
-+ * wraps and a plain subtraction of two hardware times can be off by the
-+ * length of the range. Convert both times to the expanded range first.
-+ *
-+ * Return: the signed difference @lhs - @rhs in seconds, computed after both
-+ * times have been mapped to the range expanded by "start-year". The result
-+ * is negative when @lhs is earlier than @rhs.
-+ */
-+time64_t rtc_hw_tm_sub(struct rtc_device *rtc, const struct rtc_time *lhs,
-+		       const struct rtc_time *rhs)
-+{
-+	struct rtc_time l = *lhs, r = *rhs;
+diff --git a/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+new file mode 100644
+index 000000000000..f32f11653b34
+--- /dev/null
++++ b/Documentation/devicetree/bindings/rtc/nxp,pcf85053.yaml
+@@ -0,0 +1,100 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright 2025-2026 NXP
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/rtc/nxp,pcf85053.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+	rtc_add_offset(rtc, &l);
-+	rtc_add_offset(rtc, &r);
++title: NXP PCF85053 Real Time Clock
 +
-+	return rtc_tm_sub(&l, &r);
-+}
-+EXPORT_SYMBOL_GPL(rtc_hw_tm_sub);
++maintainers:
++  - Pankit Garg <pankit.garg@nxp.com>
++  - Lakshay Piplani <lakshay.piplani@nxp.com>
 +
- static int rtc_valid_range(struct rtc_device *rtc, struct rtc_time *tm)
- {
- 	if (rtc->range_min != rtc->range_max) {
-diff --git a/include/linux/rtc.h b/include/linux/rtc.h
-index 169d93520dbd..551bd27ae5b5 100644
---- a/include/linux/rtc.h
-+++ b/include/linux/rtc.h
-@@ -198,6 +198,8 @@ extern int rtc_read_next_alarm(struct rtc_device *rtc,
- 			       struct rtc_wkalrm *alrm);
- extern int rtc_set_alarm(struct rtc_device *rtc,
- 				struct rtc_wkalrm *alrm);
-+time64_t rtc_hw_tm_sub(struct rtc_device *rtc, const struct rtc_time *lhs,
-+		       const struct rtc_time *rhs);
- extern int rtc_initialize_alarm(struct rtc_device *rtc,
- 				struct rtc_wkalrm *alrm);
- extern void rtc_update_irq(struct rtc_device *rtc,
++properties:
++  compatible:
++    const: nxp,pcf85053
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++    description:
++      Alarm interrupt output. The ALRT pin is active-low and should be
++      configured as a level-low interrupt.
++
++  "#clock-cells":
++    const: 0
++    description:
++      Present when the CLKOUT pin is exposed as a clock provider. In a
++      dual-host configuration, only one PCF85053 interface node should
++      expose CLKOUT as a clock provider.
++
++  clock-output-names:
++    maxItems: 1
++
++  nxp,interface:
++    $ref: /schemas/types.yaml#/definitions/string
++    enum: [ primary, secondary ]
++    description: |
++      Identifies which of the two I2C interfaces of the PCF85053 this node is
++      connected to.
++        - "primary": SCL1/SDA1. Has write access to the control and status
++          registers, including the TWO bit that selects which interface may
++          write the time registers.
++        - "secondary": SCL2/SDA2. Has read-only access to the control, status
++          and alarm registers, and may write the time registers only while
++          TWO is cleared.
++
++required:
++  - compatible
++  - reg
++  - nxp,interface
++
++unevaluatedProperties: false
++
++allOf:
++  - $ref: rtc.yaml#
++  - if:
++      properties:
++        nxp,interface:
++          const: secondary
++    then:
++      properties:
++        # The secondary interface has read-only access to the control and
++        # status registers, so it cannot service or clear the alarm IRQ.
++        interrupts: false
++
++examples:
++  # Host connected to the primary interface. This covers the single-host
++  # case as well as the first host of a dual-host setup.
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    i2c {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      rtc@6f {
++        compatible = "nxp,pcf85053";
++        reg = <0x6f>;
++        #clock-cells = <0>;
++        clock-output-names = "pcf85053-clkout";
++        interrupt-parent = <&gpio2>;
++        interrupts = <3 IRQ_TYPE_LEVEL_LOW>;
++        nxp,interface = "primary";
++      };
++    };
++
++  # Second host of a dual-host setup, connected to the secondary interface.
++  - |
++    i2c {
++      #address-cells = <1>;
++      #size-cells = <0>;
++
++      rtc@6f {
++        compatible = "nxp,pcf85053";
++        reg = <0x6f>;
++        nxp,interface = "secondary";
++      };
++    };
 -- 
 2.25.1
 
