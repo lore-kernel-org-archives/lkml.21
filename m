@@ -1,131 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820180;
-	b=sCnIRfOlIcINox3K5CDs6w/UgMDdAsZcvKE+s8tyYNQ3vpcmJ9Nfy1hSVEMvT3Mfy4D8
-	 TYGBaO8wu6153ShhkO7t8F++KU1SPIhZUaClpJtZghWC8aCD9GU8utnNUcdPnve4SKMau
-	 RmCCCeL+hgN6phjZ/yPZMcRO4ihUxizQxS40+zyQpTK/QJBYxXraeOS+r48n5J4B3dDOx
-	 4QBaQvWq3G/gabVdzmv2lw7MODVCYzKlNdxGmDXiEhYUgWtst7T1ncHdIHJswMQ+kiGmL
-	 s6+07Uin2U+cWAE6c1s4xeuhISqzfRsIBs9qA/i2XDFUDC7Seq525wneakXVfcar3VQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820180;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=;
-	b=GjG/24CkZvQsqglQKsSChP6pOZv0bRvKCmLjJH3cU5L5CxHD9HXAGkQaGe5wkdGg2Px5
-	 jFWn/ktGGoZN+n4ujuoJvUcFkPbGIv5Nh9Wze1l+6wNTwUS6y0lVEGSGKtv7zVpg8jllx
-	 VCEsw8lkfV+NGvEVQH8zzKGdaH+89ZXN8UCRThpZdjP5WeHTo90cHWWiEAJ99sJYmNSvt
-	 MeUVzCYLJMjizw7CCWnNFRG5ATa8I2rnKHZqQGO3075Tf+uxE6pr0KA5U2atK7eoNba4K
-	 C/0xEZDDudzoTMoQ21rMdZ/9JIC2WNfeMTHpmw+7dn6wQwyaSjF8WjKtsZnMA3YzwAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=JtOjrHdd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iwIjIZVf;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796820224;
+	b=QWfdEX3RSESxgpr4irDM/OP0rp+MEgvDv84/Pb2YF30nF+BA4t5eRPIV5sVDVrGSP+lA
+	 xYalpFDmj5mRVZ3gJbJrFtFmOzBLZkV3mFJgwr/OhEnk2s3DejPKg+D8TmDkwVqvhSXwR
+	 Rb7Ypy0vc+VKUqiqLayg+P89AyYWktqtiwXZDesmwc0ubARSzGeJtnibEUA+tWOg1RIkB
+	 IUNyWTRk1gY6ejls/vzcjOukR6cE0WZjm+TlZp+luRT+goSbAivOdqzQNb3EA8iuh4vr/
+	 owIZ6Bg8tKLsoeA+/3jLi9NfzF7G+Q/JsOQpdcAHSwzTQNHmy24Sufpq3AYwz8+Bzkw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820224;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
+	b=N/2IqHJA4b29gX06L1WGjnO+GXF0aQAI9C1yer8Bo3UHxtpaECMRZRi5MTqxVuLLvPeX
+	 o3tIYa4POLC6Ub/B8uZabHKR2T2VzAhrT6V4Vu5RCARoqlk2xRG+Xl5pq9cZej5D/yf32
+	 3GmHD1BdGTVoAfjPT4s7MKFOk5A6Y7rlx0r3exzfOg86PQs+cM4/FWdAZer/yPRvjhZ+7
+	 ai0KdgdQNsQ8rZMkxl78c8/4i755komtdEIS982bzVUif6qOrpQjlaDx2DUO3dfrlpfOz
+	 2DJPY3YhhSQmqkBgNPMutTjrllDusR0sxy/AEyEZsnhgK2xd2GHMY4ZiPs//15HvtIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SptGPBLY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A23AE606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A23AE606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAEB606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAEB606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=JtOjrHdd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=iwIjIZVf
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 31F807A0323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:42:59 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 09 Dec 2026 07:42:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796820177;
-	 x=1796906577; bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=; b=
-	JtOjrHddHRzwF35oOn0NQMC8JO85reMZIWHU1zGZjD2kQ+FMNM/zqhedRPIZvJ3Z
-	k7Rd9SspO8XxH8Izb5bRUCDZjyIfnXwYxb8s9GdcFCEMpGuRi6RhkUqDUpg/zsBa
-	WbMm8cGy8Pr2c3wvQzM/2CyaE3fmckpqw3CsI9p8cHFQmVdxhQzeZH8QwbmyQl3v
-	JdcbCXGt6X3j6T83qGL0G2H3++yd1ZZPo8S+2S3IdfaIWunpHAQWyXKOU0hDQKGD
-	JZinCpJyY12iCwAmhiDuC8ehLUw9tiN7vUNo9s52rbtmwv87Epiqq6EQfrEw9IhS
-	QrZ5HG3yVCRY65tpanZE6g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796820177; x=
-	1796906577; bh=dlfHULElsNBQqFvZDpbOiCszfM0Xe8pMxW7GQFacAM8=; b=i
-	wIjIZVfVOEY13CMIYg86uLyl9Bg36JsQauDnqRlBFXnQNUBoH/PZymsrNfVpx3lc
-	1fwDjVjM4/tF0nWLkrauTl54lGZwX6ElcmX7fxni3skuv8uUC3/FEsKa2DPUNhsi
-	+D9A2N3q+LJn93y8TZ0FlFbqTkLrSi2Hskl4/e+su0Ry77nIG3Z5yiTZGV+8+Izb
-	Ka+1TEF0S9WGFbtG2V62tbJwP7Dq9qaJFOGHrWTkNENDxHM+2/CJfLyNVp/WY/Vt
-	X75+aa0VXuqiA7Ar79nlGSYKw/77QiyvsoQ7RtT8dsU8sXKt3ttIH7BUJMMtjDJ/
-	5uwqFFUQ21UeYzSSr6tUw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796820177; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:p/ugh7LPhCF/hQLqfrl14pZNi4iN/NBXWwhzYzNYRJgS3hf
-	BCIT7YXNpiiTdltPHnlN/mYNSwgKlZVEfhzjOBqj8spfY2OfdhUt9G8AgRX+NeOP
-	VW8F9g41aknZ/2aqSlBUtWmXInL016asskRYb5+Nu/K1ZY2c/bn+axOmiZPHzuUH
-	s0hlPo8JRw+c8wXnNb/04Q/S81PGq1nP87LkWWy9jQG4qAXIOFf3SxYytJXCAvqo
-	L7e5fx92/NUo5YLf2yRN2gw2LtxtC0HbGPOOb3NVt4AA++V7jRhyaMNZV114kXc5
-	9Umtv+5wuabS0PXJjfmNWEwGveEoULqqttih3XQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:J3edaZuTqR0cppeAFRnFYP6SlviDnLEv6xtSZF7HSHA=:5TqKSAXFOIVMv8e9DbxJXymMhLYFuoNObjuBpr2+a6c=;
-X-ME-Sender: <xms:0UwZaySoSMiblADBU5TliYtivJt_iAjm8Z5U_SyybZ-7WOEtHsOYMw>
-    <xme:0UwZa5GgAWWpbA43xzrtricMOB03tYi6UN2V2u34AH803cvVx9F6lODpbsvl2UHzR
-    H6OLHh1Sm_v7d1TaTmRRjIwdQWvlj5d8VXCu3_2Nz5EbRi1Vgs>
-X-ME-Received: <xmr:0UwZa0eoztYuY9VY-IAdpmrpBEzKGr-zj8KsHG14yzI17nX6bsXMj2PsGHo4nq_hVu-OEumGvNyyn65mjejmryG02IE>
-X-ME-Proxy-Cause: dmFkZTGxmqPE7XK9m/+o81pc3PnEk9tKBk73Gc/0k/qiRrsHnpCoUvVYqNdPCuMcUUYIYS
-    ViCsNdLA6UeNcy3PeeX//p72UCVDEpU6KnBhP1cH0g49QBEKh5CQHR2goT+WkoMVS0PlT3
-    YJipPzKbUo8UYHOaW5smBNX/b35HnqrYkWGwOgdBUGQQUmoIbX1YlZOxbJBpE7GaEpiqPM
-    IS2tspvCxj1s0PbRV188L5O5Dk41l3bG9v++539ZThTLGM4ssVjN1xcDi3gysVXOzk/w7Z
-    YDAsbJtmhcPFWTulvo1K2mqgh1s+enyD+p8RRQruUJYWalZIPZyCpFDh8f7h2z/dJ68Hr5
-    //QHJrSrddpaIQ1u2fAzG9V1EFMXxTafkTK8/fAbEyUCOn8hxzz9re9h19xk8C0jDJ9d9I
-    pruMbAoy+KKw62WOyuPvEscNNvHNKrNTDnZJOm7q6ItZR29Dly4b8GetASeExnueVUyXED
-    YbkUqmW0k+1watP6TPQkuJsOMKTJm/b87kaNEX3T9HOuZk/1zG9niOaJsh0O1CJCsgCsjD
-    D6zwIYKfRN95xhvJoiNG8vpYmdetIqKlynYc5RNNE7jZNrzHdqKSHjzQ31Eu+JaMD+VVkO
-    bxF37fmeqm3t7YIW3vuwnoHTmdPvitEmLO5l6Pas0t9sNeJ65RSAc2KaexRQ
-X-ME-Proxy: <xmx:0UwZawsYXX-2qjuwIdRi2PnioEtd2dtHI3GqcmdgjqiD6Ng-cOUrIA>
-    <xmx:0UwZaye8htiVrPOEDgcKHxMCFEeRttUF75AIxResST6mchiPWDZpfw>
-    <xmx:0UwZa8rtyZ_7332zkhuiBr9wp6c9BzDnB4X3-p9yM0o3TZwoo_Zw1Q>
-    <xmx:0UwZa4_-k6v2KSZtUJmS_QzTmnCSNujDICy5OWXHIZfS5eS40xRDHw>
-    <xmx:0UwZaw0ktICkeJEdIojdE3QFJLKiZ6GeEOJYNVoY23JIZf5V0UPsNORe>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 07:42:56 -0500 (EST)
-Date: Wed, 9 Dec 2026 21:42:51 +0900
-From: Greg KH <greg@kroah.com>
-To: Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Nicolas Schier <nsc@kernel.org>, Sasha Levin <sashal@kernel.org>,
-	Mark Brown <broonie@kernel.org>, ChunAn Wu <an.wu@canonical.com>,
-	Nathan Chancellor <nathan@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-next@vger.kernel.org
-Subject: Re: linux-next: build failure after merge of the tty tree
-Message-ID: <2026120913-primate-smooth-1dfd@gregkh>
-References: <axbnubwZEwq3UnyG@sirena.org.uk>
- <20261207205946.962696-1-sashal@kernel.org>
- <2026120839-debunk-ducktail-ce82@gregkh>
- <20261208144949.2562130-1-sashal@kernel.org>
- <axg1EsXcg5uv1Cud@monoceros>
- <axhXwbxl2zFsK0yj@levanger>
- <2026120938-crease-earful-1602@gregkh>
- <axkHistG7qn2a3JX@monoceros>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SptGPBLY
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b0d126f631so7940907b3.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:43:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796820223; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H1Q4xqN4ErYGLpDH/L6ILxneGTsOWm8Hf93JLdnu1/r7BZDAujNGs/xssUBiEZp05Q
+         SM7OvusaFdFFPhwBBGfMsdA+eiOK+qu3kJdNdf4OnL+xlUI4RiCTK+RCDLWiBgwzF9y1
+         kpU1V4pk1JegAxWQpnYYt2J7BOJqZNQLz0iVeMRlGKFRU1t9TO8Uq+G4NOi+F4OGHztK
+         TtYIFxdYZYPUt4lOlo2fwZI4N26lhI/ogPPR6MGRmhdBFHijJ+HK8tRxKns0meg/CrOi
+         k5F0g5M9XIJqq5tNZWCjj2c80FCutv2T7sOBYWT3gH/sRBpDsV+Gl2pCj8CJthHMNty9
+         SEOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
+        fh=TbvT8fiV+OpnxofgJtgDhKtwTbwbedphSHIOrj7kT6I=;
+        b=gNwhuASo1j/LzWMHJG5i++5h5W7DCITgYGxcCdYl0ZbRxtPxqQ+U3b03eFHoWuB8YE
+         kiaJIUD/X71llQ887zIIMw0/eKbdcjxxmhSDM7tAeRY0gafV4MHZZMSzC90gFwXVyPix
+         D20+4xW3P8zOwrr6E0lu12J58RgWVDGwH3+lhfxZaD59gNAOS/8QBNrJa8JiPL9evjvi
+         ++YplHtNxC5coAOQPlHQX71+6T3/GQHPMKcBfIswpcAifoHRHZzD1wJLTpcEbXIW4GZl
+         lzxSnvwADGGOdpobGWY8MYaaq8baFMSj4+6YZtqrTWMoZt3w8Ank92vI/jRtjvBEuvxZ
+         vrXg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796820223; x=1797425023; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
+        b=SptGPBLYwAL9ReNEfdBH9Jw2WWSOcyQXC74DOWD7Avp7WRaEP/xiviN1yDxK/aJrME
+         0TJLrw4gvEcSIurbtBf9jsM6GdLW3ht8QwAHtHYgR3UgUTHT8WcmncNd+JbxiesLSla8
+         d8DEpXISu/ygG5X0fSHcft07z/OzYs3BCST6FcI6Bufd/uqClbahyd3Y4c+amLpQD/Sb
+         K05iPBX3ePGubUv3EwkUZJM/T5eJ94nHLGZ0OAkVgaDizph74XWjcWC/xGehOKiewzt4
+         Zx/ZOsbJVgJntjgR7FFAYXpF/nlHIQmahpvS6h3jnu3724QKO/k0KSMvIX4UoRXh4AM+
+         rcfA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796820223; x=1797425023;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J3tyEiWS6NoWfG1DhykbejD+wfF088P/w9jRmj4Bpko=;
+        b=IAreBIVJlT0imPrPcVbXRuTZZm3V6uUIHNrz8HJeVhaD5L573BvMJoCSHunTgtLEc7
+         w+SkGyWMsf6n/QGWu68hBL9PjawZLWwVszsONM0NXFxQ+j1GxO3+MHHyBQn/JBF8p7k4
+         sHE22UyCqwCWrvmiiO08FrdzFJ0MA+mzN+GwSP33U0m9dtHgzHnwursL7XqmJVMRYhq2
+         JMjW3e1+Yv/GcACqsBLZMIsDTl8yeck1l749tWf+lvUZbY3Z+KO3P2JqnNUVtIewiIJx
+         RqWwOVVumlBK4KDiSEWbG7Ko8HV256mc7fqOZ3AmfQtjktCdZz2ejGIFd0XRcEgpvufm
+         c2Sg==
+X-Forwarded-Encrypted: i=1; AL+hErEk8d+aD8KLwOq/whS9jpq49UpRgw5ibWEnh37p5fjvC58zaCsYC+mXukVcPyre4r03LIuWB7wvYrbWX40=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/tBrxNF5ch8SJJD3alNAhpYP2WD6Kif5HpOAJp5v8zYJC3j6+w
+	gOE1D63h4pbm3MfZZTMeaenD+Py7Zxlt3wTmo/xV/+SHgrgD2fQLSjCs31+ov67sEBy1ccxzsDf
+	HaFU2/1F5y2JBIoHhhfVVdKYJJqhxFJ4=
+X-Gm-Gg: AZFdTZdqikcPyxaujL7EH3rS/mxjv7go9koJug1EpDlmYy7XCymD/38NVjWOR15zxv5
+	sPWp+sm7wZr+jGdV9JP0a9alZWhNdfRMHIouQyrSKgFQF8lzUj48eR14NlFmcdh7NSgCxzbw1jB
+	9oohaXSQLuhZaqjP8Wvs2e8GMPuRiM+y5ShMxM4GGnyOamZ6JTSgeuYlZUWEHqFJMxSQEehzM5+
+	ajK6VPZo2u0g9DO7Mvqxpa8jkw2x9n+XD76tzLPU6c6yjjWUe+rdQySXlfw4Rtnos8xV8IIjfSw
+	wvI8YNsMFhKtTHj86wIZQGeqggUcehcewiWjwlDjStEusGayKb0FhIRgU4GmDlQ79POI11EZBuj
+	8S/SqeDq91J7QfRNcAXs2ATmOCt2aYbsbkigZ/cdJTNAFWuJeUZkvAGQO7CBal/yBBnntMdytiH
+	Cntw3kvvts4oHgIA1sbTG8w0MJY2m/h0+5Jw4hytYPa52gLkpdTqrxqiw3E1ID2TYb9+7BxXmcQ
+	xazXgc8nDdkk44=
+X-Received: by 2002:a05:690c:f08:b0:8b5:9560:47f2 with SMTP id
+ 00721157ae682-8b735aa4d9fmr12928307b3.15.1796820222564; Wed, 09 Dec 2026
+ 04:43:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,74 +106,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axkHistG7qn2a3JX@monoceros>
+References: <20261207-b4-apple-mtp-keyboard-v6-0-5981a5a9700d@gmail.com>
+ <20261207-b4-apple-mtp-keyboard-v6-2-5981a5a9700d@gmail.com>
+ <20261207-haven-arrive-8f07b1223590@spud> <CANpmGNtJeWGsoBi6C581Dug7PDz5nbJDeSg9jn71ezsET+xrVg@mail.gmail.com>
+ <20261208-snarl-unexposed-f932930fd875@spud>
+In-Reply-To: <20261208-snarl-unexposed-f932930fd875@spud>
+From: Michael Reeves <michael.reeves077@gmail.com>
+Date: Wed, 9 Dec 2026 23:43:31 +1100
+X-Gm-Features: Aa3M54psQaWhXHtdhx6s1jGR3S2l-sGBmD755BIEhWp7lhi9L_wyUk9UJrc1v8E
+Message-ID: <CANpmGNs3Og=0CRUotYxgHk4wqB8Dp4Cwa_jCk+syO3WBUb1Qjg@mail.gmail.com>
+Subject: Re: [PATCH v6 2/8] dt-bindings: input: Add common HID properties schema
+To: Conor Dooley <conor@kernel.org>
+Cc: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Jiri Kosina <jikos@kernel.org>, 
+	Benjamin Tissoires <bentiss@kernel.org>, asahi@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-input@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 08:52:59AM +0100, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Wed, Dec 09, 2026 at 03:51:59PM +0900, Greg KH wrote:
-> > On Tue, Dec 08, 2026 at 08:17:21PM +0100, Nicolas Schier wrote:
-> > > On Tue, Dec 08, 2026 at 05:51:36PM +0100, Uwe Kleine-König wrote:
-> > > > On Tue, Dec 08, 2026 at 09:49:49AM -0500, Sasha Levin wrote:
-> > > > > On Tue, Dec 08, 2026 at 09:40:19AM +0900, Greg KH wrote:
-> > > > > > So I shoudl apply this to the tty tree, right?  Let me go do that,
-> > > > > > thanks!
-> > > > > 
-> > > > > Sorry, I should have said: it won't apply to tty, Uwe is right. The
-> > > > > list of device-id includes in scripts/mod only exists in the kbuild
-> > > > > tree. tty still has the mod_devicetable.h catch-all there and builds
-> > > > > fine by itself.
-> > > > > 
-> > > > > It's only needed once the two trees meet, so it has to be a fixup in
-> > > > > Mark's merge, and a note to Linus in whichever of the two pull requests
-> > > > > goes in second.
-> > > > 
-> > > > Alternatively if one of the two commits is considered stable (or can be
-> > > > made stable) that one can be merged into the other tree to reduce the
-> > > > burden on Linus and the one creating the PR description because then git
-> > > > gets it right by its usual magic.
-> > > 
-> > > Thanks for the suggestion!
-> > > 
-> > > Greg, I pushed tag
-> > > 
-> > >   kbuild-mod-devicetable-deprecation-cont-7.5
-> > > 
-> > > to
-> > > 
-> > >   git://git.kernel.org/pub/scm/linux/kernel/git/kbuild/linux.git
-> > > 
-> > > which could be merged into your tree and then Sasha's fix can be
-> > > applied.
-> > 
-> > Very cool, I've taken this in my tty tree now, along with Sasha's fix,
-> > so all should be good going forward.
-> 
-> The history looks as follows there now:
-> 
-> 	$ git fetch https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
-> 	...
-> 	$ git log --oneline --graph --decorate --boundary next/master..FETCH_HEAD
-> 	* 0fc23d8d9db8 Fix build failure after merge of the tty tree
-> 	*   eadf17512399 Merge tag 'kbuild-mod-devicetable-deprecation-cont-7.5' of ssh://gitolite.kernel.org/pub/scm/linux/kernel/git/kbuild/linux into tty-next
-> 	|\  
-> 	| * 89e9e9d94b9d file2alias: Include the needed device-id headers instead of the catch-all
-> 	| * 011c25a11656 devicetable-offsets: Include the needed device-id headers instead of the catch-all
-> 	| * 019f9dc4b0d2 Move struct cpu_feature to a <linux/device-id/cpu_feature.h>
-> 	| * 44b3ba9aa197 s390/pkey: Include <linux/device-id/ap.h> for struct ap_device_id
-> 	* | 5bcb6363c45c serial: sunzilog: remove unused linux/circ_buf.h include
-> 	* | c7aad0a0dc0a serial: sunsu: remove unused linux/circ_buf.h include
-> 	...
-> 
-> So eadf17512399 still has the build failure. IMHO the build fix by Sasha
-> should be squashed into the merge commit to make every commit buildable.
+Hi Conor,
 
-Understood, but as the tree is now public, I can't rebase it sorry.
-Let's live with the "merge point can not build" problem.
+On Wed, Dec 9, 2026 at 7:26=E2=80=AFAM Conor Dooley <conor@kernel.org> wrot=
+e:
+> On Tue, Dec 08, 2026 at 06:24:07PM +1100, Michael Reeves wrote:
+> > 0 is the default value to mean that the HID device has no specific
+> > localization ("Not Supported" in the spec [1]), i.e. that the specific
+> > localization is either unknown or irrelevant.
+> >
+> > In the specific case of Apple hardware, it means that the bootloader
+> > hasn't been able to determine the localization of the specified
+> > device, or that the device is not localized.
+>
+> The thing with defaults is that it means that any device without the
+> property has the default behaviour, which you're prescribing to be
+> that there is no localisation or that the localisation cannot be
+> determined.
+> I think I would expect the default to be set on a per device basis
+> rather than globally, presumably the default for some other device could
+> well be something specific.
 
-thanks,
+It more so means "unknown localisation" (and in Apple, that could be
+unknown because it isn't localised OR localisation can't be found). If
+a HID device doesn't specify this property, then its localisation
+status is unknown. So then it seems suitable to be the default? If the
+localisation is known, then it overrides it.
 
-greg k-h
+> > > I dunno enough about USB HID to know why this is needed, but it is od=
+d
+> > > to me that something like this has only become required now.
+> >
+> > This isn't for USB HID (which can report it at runtime). It is just
+>
+> Well ain't that confusing.. I think you need to reword your commit
+> message explicitly to cover that the intended use for this is non-USB
+> devices that cannot report it. As-is, it looks to someone like me that
+> this is intended for USB HID!
+>
+
+Will do so in v7, thanks!
+
+Thanks,
+Michael
