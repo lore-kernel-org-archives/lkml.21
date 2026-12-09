@@ -1,72 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814913;
-	b=q6bkrqIbhw3nkdA/ZxuhX5aDL1m3d/HnXd8ZqigXFVLh0M/9IbTdESTrV60VRYYdL00T
-	 C5NKbCjHop636ENXjNmH4zVeHoZNfS0MF2co0GBgX6X5NUjgyPtbQg0Q1WSAMgbwRCqx5
-	 G8m140SjBWCbwtHvtHYHUQRcE5P0OeKfK7N/NTXAVeXTk3GGUWof0sNka21Gg38Lhwm1B
-	 HwjqRpAVQbeERBJyWkb9p+8nnGeR2+BsZEHr8c37lL+7g7u6oa7T0du6LwxF6u86gwtmi
-	 fRngDfUYrJAoNwzl4N2lMOKdT8tb0TUhraa0bgkV7Fb4Gof2ipnG7iaoiMy0gLQ6SFg==
+	t=1796814958;
+	b=XwuEEElch/qyy/MGCdNptysFPABkxzsg5xIrZp0lsRTeNhKoPkTO8mtiMZBn2X1Jk8Re
+	 /pZSEQobKJS/6v2/gJXByJkRAv9LKRRGJEEyydHu4W3YWLbwyK5JYCkfxyBhqVFKe3sZN
+	 J9BgnZ9kCUIzFOqvEReTeyV/CtD4O7F7tXiDhrQzaV7PVk1613pCXccX8huCXFXLsmO2o
+	 1+N8fWe9MCDya54R15un9yIMhxjauLusiZvdWdUhjMbJ+Ik0f0RztBnQEC/9aJCYBD9qp
+	 X/i1olU/E8adDwZ1Dba8LH5bwwXixX2dtu5zMcxJqPuQ7Xxl0Dpithe0xlLkG02vPFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814913;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=RDXd58a7/d8E32VIK50Wn2ujB3OZGY2nHRA2ZNYsoHs=;
-	b=paYjVARow34pLG/ZtQ7CiPAZ9b5gBzV6WwS1ypLXxEdVnQ8Pb7HtCdxVNssuHOTYZChy
-	 b62XJxLKnBaAbGx78XEa/46iOwEioLmwR6Au5HrEzSkYZw5OaBQQ/N9pJZTeGcRMnOcOG
-	 d2Q9ZlCkJyRQqPjhB9l6NwJyGwh5WdcFS4MOQHUcJTS0v1fTy5zWm/xoErwPQNUH1cTxJ
-	 mr34Bq1/L+Fgen4qE2FhCiFIAmBk3VaezQ89ZyS2Q9LM8fCQ9mGc5dlxkKOJ+j4pwS6fi
-	 lvfyQMtbgQ/NJ5Yjeg6iLz1LYC6xzP2sKPPoCt9xtzAHkMV+eZ+mfgbdghNiW4kXecw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814958;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ClA//HlM9lc+rINESrkwTH3Z6VGp+i6KsJXhOI8DBW8=;
+	b=1Jiu+9I9pBxdHUF98XwwR7zQDxw4rMYJI/tF02RZ9nglmfXURBzcVPZ5XCl4iiFo4JTq
+	 48CSpe48/ZdWfPIrvTaIKjNIIdtg4JW4UwSwWiHeFW+HnYiq7FG+NVdS0nFd4u0uroxBR
+	 g1EVLVHmMRVRHRu4jIHifk8QvClQxGCXMBSy/LEjCSqKq25Z6XU4/psqZ1fPKfS3794J5
+	 /VSPXoZY3+hErWyso8XP8jAWZCx4WltvvpAVyiRXPxWhOm+vlh/76lir6/kneiBqyp3Nk
+	 tC1+HTIpNNPEvXTGUouDPHE0RpHH6VDsV8MAbpzGtwPrI7oqx09p21IJSWq7uWREHAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--michalblk.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hR6IhwCc;
-	arc=none smtp.remote-ip=209.85.218.70
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cdVnFfPL;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92A1E606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:15:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92A1E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--michalblk.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12E9606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D12E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hR6IhwCc
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c558b447cdaso52923366b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:15:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796814911; x=1797419711; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RDXd58a7/d8E32VIK50Wn2ujB3OZGY2nHRA2ZNYsoHs=;
-        b=hR6IhwCchI6JnVqIWU8W3Nz702JK+yCIcapA9wYtFpd1ATY3uMnCXcC846x6nl7TA3
-         a6CTQrZpjqYfCGbL21E0Sb2cAG8PpbgoFs2xY+TVsVKX+eDji9T6WpFdQkduOLaOsQe2
-         DxIaDrL30nSPuWX53iT/iSaOwdQz38wEgOKz0bhdH6aRiwidEFkzIshdQsaZol/iTBtN
-         6BDh2RyskzxWBywCRaEIoZklAS6mk3BYtnxdBlnsIcnMxDV8zGqd1se08LSErNUsPVwN
-         WlBylLbE8WqV6/m6JkwnFb2RpwVH1CrgNmDsVY6PNQN/o1TeNKB47gEjXYcYQTuD6zh8
-         wGDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796814911; x=1797419711;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RDXd58a7/d8E32VIK50Wn2ujB3OZGY2nHRA2ZNYsoHs=;
-        b=DZYtPbUpHTeBsjlTgKgtjC2qEuQkyaoF+YwSlH+ZTWFbYFPTpdJdWZKYlMT5c29vv8
-         fFHmgsxyNXAPg56vw1+7Nk5zxVTbhKzcywVfs2XUbxuiucQJMmETijyt6bTSwFkbkcSB
-         pwZa4yhdAWiZAH0mWVMHEbKvjkuI9k/PYAearwUCuFBhih1I+uxxCVEFjGr9EwATsFPf
-         wwRvzM7cTp5SixKnZHJdFQw+4nWDkg4L++ltN/UbDlrWTooe/YlXKtvl8IGUo2yALyR4
-         Cmvsvl/fzNb4mW5FQJVnf22xv9DoCyZSFcsT8+CixyPTHhrtGzXW4gLr9EUDboXzkL43
-         /0TQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyJFGzIBJtd39PfVwwFkY2qt8WbBhYGUgfzmj7XP8sdTy/to7yQnGqX0gVXbjZ1INsQwMEToJRKwogDFg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Eyd35T3s2FnTUiddmRvFxzVdKvwt1bn4zf4HQO/gu6k7fwuJk
-	YBQivQb2qsInHP7YzUuNcN29y9zTG3pYiirjKu1kxxIlUp1/uvGF7j+uLS1MoVoZbbg7Hc9l9yn
-	S9OKfXCt16XvxQLWsYQ==
-X-Received: from ejbg19.prod.google.com ([2002:a17:906:3493:b0:c55:83a1:59fb])
- (user=michalblk job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:906:6b02:b0:c52:bd88:642d with SMTP id a640c23a62f3a-c55962a198amr143891466b.22.1796814910873;
- Wed, 09 Dec 2026 03:15:10 -0800 (PST)
-Date: Wed,  9 Dec 2026 11:15:10 +0000
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=cdVnFfPL
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796814954; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=ClA//HlM9lc+rINESrkwTH3Z6VGp+i6KsJXhOI8DBW8=;
+	b=cdVnFfPLMFzFLBpTfAdKSO6/4P1WzX07NfM8CMNHaUuZCbQrySlcN+Sfus+8aj1xOMV99RujZ1YoIClAnPDcS7OvVIzCJEwaEkFXgX/KW0rbSItYyg12CqpU+fnFbd8WoQntVMCrkrqPO/ARB16ZuyxuL2zRzdp9QScdup6qnOs=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R321e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtXRtl_1796814953;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtXRtl_1796814953 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 19:15:54 +0800
+Message-ID: <8f9d0863-14ea-44a5-9a5e-92eaf3b2245c@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 19:15:53 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,95 +52,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209111510.346562-1-michalblk@google.com>
-Subject: [PATCH] sched/deadline: Update the tick dependency when a dl_server
- is (de)queued
-From: Michal Blaszczyk <michalblk@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>
-Cc: Ingo Molnar <mingo@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Yicong Yang <yangyicong@hisilicon.com>, Frederic Weisbecker <frederic@kernel.org>, 
-	Kuba Piecuch <jpiecuch@google.com>, linux-kernel@vger.kernel.org, 
-	Michal Blaszczyk <michalblk@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 03/12] ocfs2: reject xattr bucket entries that overlap
+ the header
+To: Siddh Raman Pant <siddh.raman.pant@oracle.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <cover.1796639284.git.siddh.raman.pant@oracle.com>
+ <9622f0dfeb3e0fe9ba2bbeeaeb2e513c64964f61.1796639284.git.siddh.raman.pant@oracle.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <9622f0dfeb3e0fe9ba2bbeeaeb2e513c64964f61.1796639284.git.siddh.raman.pant@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Commit 52d15521eb75 ("sched/deadline: Don't count nr_running for dl_server
-proxy tasks") fixed a CPU hotplug stall by no longer counting dl_servers in
-rq->nr_running: inc_dl_tasks() and dec_dl_tasks() skip add_nr_running()
-and sub_nr_running() for them. Those helpers also update the tick
-dependency, so since then nothing re-evaluates it when a server is queued
-or dequeued, although a queued server still counts in
-rq->dl.dl_nr_running, which sched_can_stop_tick() checks first.
 
-If the dependency is evaluated while a server is queued, e.g. when a task
-is enqueued or dequeued, TICK_DEP_BIT_SCHED gets set and stays set after
-the server is dequeued, until something else updates the dependency. On a
-nohz_full CPU running a single task that could run tickless, nothing may
-do that for a long time and the tick keeps running at HZ.
 
-This is easy to hit with sched_ext: a task with SCX_SLICE_INF on a
-nohz_full CPU runs tickless until a per-CPU kworker runs there. The kworker
-starts the fair server; once the server's zero-laxity timer fires while the
-CPU is busy with the EXT task, the server is queued, and the kworker's next
-wakeup sets the dependency. After the server is dequeued, the tick keeps
-running. In a 4-vCPU QEMU guest with nohz_full=1-3 and HZ=1000, one
-CPU-bound EXT task with SCX_SLICE_INF pinned to CPU 2 (scx_simple) takes
-333-1009 local timer interrupts/s, varying from run to run, after
-"echo 1 > /proc/sys/vm/stat_refresh" (which queues work on every CPU),
-and even before it, as kworkers run on the CPU periodically. With this
-patch it takes 0-1/s. A single CPU-bound CFS task wasn't affected in this
-test.
+On 12/7/26 6:28 PM, Siddh Raman Pant wrote:
+> A bucket stores the xattr header and entry array before the names and
+> values. The bounds check allows a name to start inside the header. If
+> the name is empty, its value starts at that same offset and can overlap
+> xh_check, the field that stores the bucket's CRC and ECC.
+> 
+> OCFS2 computes those check values over the whole bucket with xh_check
+> cleared so the checksum does not include itself. To verify a read,
+> ocfs2_block_check_validate_bhs() saves the stored CRC and ECC, clears
+> xh_check in the cached buffer, recomputes the CRC, then restores the
+> saved fields. The caller holds osb_xattr_lock during verification and
+> releases it before validating the xattr entries.
+> 
+> Two readers can hold the inode and xattr locks in shared mode. While
+> one verifies the checksum, the other can read an external value root
+> that overlaps xh_check and see a zero cluster count in place of the
+> stored CRC.
+> 
+> Require each name to start after the entry array before computing a
+> pointer to its value. Use the bucket-relative offset because the entry
+> array can span multiple blocks.
+> 
+> Fixes: 2cf82b46d5e4 ("ocfs2: validate external xattr entries when reading metadata")
+> Reported-by: Sashiko AI <sashiko-bot@kernel.org>
+> Link: https://sashiko.dev/#/patchset/cover.1796465362.git.siddh.raman.pant@oracle.com?part=3
+> Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 
-Restore the tick dependency update for servers in inc_dl_tasks() and
-dec_dl_tasks(). Servers are still not counted in rq->nr_running, which is
-what fixed the hotplug stall, so the stall doesn't come back. As
-before the nr_running change, a queued server keeps the tick running on
-a nohz_full CPU, consistent with how sched_can_stop_tick() treats
-dl_nr_running.
+Looks fine.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-Fixes: 52d15521eb75 ("sched/deadline: Don't count nr_running for dl_server proxy tasks")
-Signed-off-by: Michal Blaszczyk <michalblk@google.com>
-Change-Id: I575bd5c5fe3d7554677b9507a08f0344825f0c57
----
-
-Notes:
-    Whether a queued dl_server should need the tick at all is a separate
-    question, see Juri Lelli's "sched/deadline: Make dl-server nohz full
-    aware" (not merged). This patch only restores the dependency update and
-    is independent of it.
-
- kernel/sched/deadline.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index dfae08625342e..597be18dfd9d8 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2257,8 +2257,11 @@ void inc_dl_tasks(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
- 
- 	dl_rq->dl_nr_running++;
- 
-+	/* Servers aren't in nr_running, but sched_can_stop_tick() sees them. */
- 	if (!dl_server(dl_se))
- 		add_nr_running(rq_of_dl_rq(dl_rq), 1);
-+	else
-+		sched_update_tick_dependency(rq_of_dl_rq(dl_rq));
- 
- 	inc_dl_deadline(dl_rq, deadline);
- }
-@@ -2271,6 +2274,8 @@ void dec_dl_tasks(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
- 
- 	if (!dl_server(dl_se))
- 		sub_nr_running(rq_of_dl_rq(dl_rq), 1);
-+	else
-+		sched_update_tick_dependency(rq_of_dl_rq(dl_rq));
- 
- 	dec_dl_deadline(dl_rq, dl_se->deadline);
- }
--- 
-2.56.1.987.g2ec0ab4260-goog
+> ---
+>  fs/ocfs2/xattr.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+> index 2d32cba2a36f..d9ce7a79a92f 100644
+> --- a/fs/ocfs2/xattr.c
+> +++ b/fs/ocfs2/xattr.c
+> @@ -1280,7 +1280,8 @@ static int ocfs2_validate_xattr_bucket(struct ocfs2_xattr_bucket *bucket,
+>  		if (ret)
+>  			return ret;
+>  
+> -		if (name_offset >= region_size || block_off >= bucket->bu_blocks)
+> +		if (name_offset < struct_size(xh, xh_entries, xattr_count) ||
+> +		    name_offset >= region_size || block_off >= bucket->bu_blocks)
+>  			return ocfs2_error(sb,
+>  					   "Invalid xattr bucket %llu: entry %d name is out of bounds\n",
+>  					   (unsigned long long)blkno, i);
 
