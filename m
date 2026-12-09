@@ -1,108 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.1
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796824923;
-	b=xSvyHKYBUqNUpaPN/MXEW2qODUoWd164DvYr68q5ATpeRtigOItDbHaz2Lrt3a5dUZe3
-	 2xVVCSprH8xjo8buqGyV//Vk9wetnAZwWhCJAdA6su4RDLd6Nhwv4L1Fr4eJGXbx+OeCo
-	 Z/+osU1HwYFc2RL8Qn5wbURnrpzzda5TQM6LK3s5PVBDZ6Xtg/5sAOB2yYgwaPrq2Nsxo
-	 TdPwScCewBVjHjknQshS4gWYByvQZQKEjhk4ay2EdE4ess7irjcMmHP61d8ppRWdbzvPt
-	 sF179w7TcvhNL0jG35xrnmDRDj17w010/Lv2Bbqr07BtdK6EOcv1/PQKG4CraMEU7Ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824923;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iNPsrHNkFVgSDVzwqfX+XkqX6VSDiuQH0c+uaiXS568=;
-	b=A6QUn6w426OjBFAayMmwTA+7pJmBc5tL99dJAXHTDoyJPfInrMqXw6EhGyeLEfco8+uK
-	 g9MciP70BDJxJ1IPioraDD+PuhwBrKFwYLa0LONBDAKbfFAJoQhPA2OzUgyCKDseekJRV
-	 4g4Wu+agjVEgpyR/7Whiu3LjstaOPRYHCyOdj2yZAsES3SUhlpxlhIwiLqnwGOqMt1uyB
-	 Sg7MbRBK+03ngQY2oHhjdHbWWdn4HNYALlNsAY4/cBLySw3yp1yd4DRYBgHbGY+v2JdwE
-	 Zed1yV91Cq4FUXdCxq6yiTEiuHcNZ/nXEAlsUsHcO/E20o7nTvghLMmJ4Qfq+AbGPOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HfUhfaZv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.1
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012001.outbound.protection.outlook.com [52.101.48.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796824936;
+	b=2vxwvjNMEvKCAklvPBKzqcZyvoCvvSu5USXU6nHU1MLaQDW2ujTivsjLjiVWn9T+EvyL
+	 JjK8wrP6sxOnE+druHpDETIbxmabPDD7+g46DSCQoJDBLwccriS50+3B5/h7OrRM8a9mJ
+	 M2bHRtBy23ekoJ7o5WNFcdcd3d5ht+qJLEq8FaPn/fpdJKuQ22axlF5f/atGHkVc3I8m0
+	 rcru0C4mcuI+mdvbRAK6KYlAKyu/2voU4JSEwrePhAveVfyafrv3bViDtdLUgbu7L3Gw/
+	 ilnMYDupBPmyM5hXam2kU66UI/F7jZnBA6ZvBoHz23IUxtkxTlFgEQv4fX2Ecd9gO0A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824936;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=QaWIq0dkrEnD9qrMBIlZX4TznQ/eTxRQSOvf7FGhfrY=;
+	b=kQaHLJL7nY6BBivYobgOiS9B3u4WpZla5cyJat4UZK0WB3Ro2Haoufx3R3L6o+kGSM51
+	 riFi5EHSgC9dNvxpZuk15B/J9Tr69EaKCT5QBYDKBMxKt0WRtEfUnlRmfGqV0pBHm1qVJ
+	 03OVVgoWkf0tnRrfU3VW6/DpzYwkbrrkpkUWcVfnOatfHbUMl/uFs8xgzu47Q7a70nIc6
+	 fXjJHAhN8NHafvynP42JpL7/+aU0xSBkYwYQa5bNRRsbd5fFhhw26v7ELFF8w3LKOJ0dA
+	 S9QNQWe7iQtGcFNnlYy7C1e8QoijhxHt8hLl77qJPxy2j/S6fFfK+yW9RKFPTBvMfAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yKn5ETyc;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C54D8606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:02:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C54D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B44606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B44606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HfUhfaZv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LO7j3/1XMd5R8V5BcZMo/DIjTvvaXlNczqkfmd7dHJP055Tym8uKRQpdcqkK0d/P6sLe7sw/nc5/CMBqy7SLwlGqzbu2mJrF719eSmi+fJ26V3hauTyVXZlZUXkN8ryPuH1wumYmBd84ueAoV/qMzohSIf2oNQ1lOVqRfC+7aPdMjwqoNeUItWMCk2YYY72M7Rg9rHLW97VVpnWHxWbOu02AH4L64IXnI7Y4WlaSu4eY03gmz+LSc7tlb9v5og7u0B2jBjq9HFuuHLykSk22BKoiaAGkJVh3YyS0ELNf6YHbTsdmbbhjxs68y57wYTCDODXPHa7sTY9NwCcA71kQzA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iNPsrHNkFVgSDVzwqfX+XkqX6VSDiuQH0c+uaiXS568=;
- b=wXQz8/kKrhgAym1eKkmWUBgEYWz1DOiRkhcWlnkReQIZNe9/qCNNLCo+o2T6+FG8eb2XBW56h0lPKEzRrdv8glYCnwvY7uKNVi1gAQT7RtYLLDB5z7WIBmSFptD1+BrX2lLOSFkgujDF1QqqitaRQziZCiV7iByTqMhCMTzatwg+ZgVDvMX2kJxzEtB08d5y3SgfpGXcRPibzF0b9kKwvJtVi6W0tAAjOgYCPYnuZlBQJMyPQsiLUQJHg7VOQJ9c3H2SqVZVdnDihsY1MJoPuTfEq1UaWdOdGDUniAz5qvPjsb+tx2gqrHYyJhcjGgZ/6gu8sAEhSxSc1pAL7TkiXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iNPsrHNkFVgSDVzwqfX+XkqX6VSDiuQH0c+uaiXS568=;
- b=HfUhfaZvjj8igJN8MtoJv3xNX6+3wQWed55oblUZgfeQqeHjCNBp/p2kZuyaJIviUySV6/5bjBLYFup5QskOjzSjifzIGtc1raF4y2Hhc1HBIPY4tBuKnrzH3nmCD6E2n7cojrY61woH1RWd5QzdMdy3udjs3Inbm3R6KZ1wgdB/ZkCowODjaGlWmNQIYTVlenkPNSxsTuN45nRgWP0l7lpVVzLE/4KAp3moWP0rMBqGjAZYMSSTteYD08lffJWEyMIXj79+JNByrfGFOJAjwxkXmFvOrfDpkTNzIckuk/yh/l9JIFge1JEs2RuD1OYZgJSHHymBT6pMb58DPjfU/g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by DS7PR12MB8273.namprd12.prod.outlook.com
- (2603:10b6:8:ed::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
- 14:01:14 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 14:01:14 +0000
-Date: Wed, 9 Dec 2026 10:01:13 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Nicolin Chen <nicolinc@nvidia.com>, "joro@8bytes.org" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"rafael@kernel.org" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 0/6] iommu/arm-smmu-v3: Support guest-level Realm
- VSMMU (Part-1)
-Message-ID: <20261209140113.GO139675@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB48356A15CE58C0459E0EB9158C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-X-ClientProxiedBy: YT4PR01CA0298.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10e::17) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yKn5ETyc
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2BB294E4192C;
+	Wed,  9 Dec 2026 14:02:14 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D5230601DE;
+	Wed,  9 Dec 2026 14:02:13 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 309EA11ED18BC;
+	Wed, 09 Dec 2026 15:02:03 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796824928; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=QaWIq0dkrEnD9qrMBIlZX4TznQ/eTxRQSOvf7FGhfrY=;
+	b=yKn5ETycEvI/oa8+7fvI3Hg4UNpTAA+VWINvWTd9Zv8X32y1ShSNjmquAGPDYXmcDKMUsG
+	6OWnDaNYp7VuADDRYlbh69x6hUyyO5FYKXof5VnzdHpj4NKQcwn93Wwg/xmQ7jYyGgCKsX
+	+C80lopyDRz7kVwbEV8gkm8jq94y4v8btffvVSaDm61qeV0GUku/dtYu4F97+UvIBZcQP8
+	zxRGXBVgNx/4GSpwKT9D7x2RHLQreUM8pED14Qu+lJzy/uhNxBesNwA3c3vzTj6hz+XXPF
+	bwt4nxdM3DuaLmDT9ZFNsctkD/EMXpjajqR/qmcnUkcM4q8WH3v7pI7Tcmmm8g==
+Message-ID: <bbb4ca0b-76a0-4cd4-b154-816699ea4738@bootlin.com>
+Date: Wed, 9 Dec 2026 15:02:02 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,170 +62,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS7PR12MB8273:EE_
-X-MS-Office365-Filtering-Correlation-Id: 87802a17-a4a7-4d2d-952c-08df55fce322
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|11063799006|4143699003|6133799003|22082099003|18002099003|20052099010|261028144727099003|10067099003|261026121527099003|261022075727099003|261022105027099003|261021121427099003|261021135927099003|261102123227099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info:
-	U24ZJAgBnGxp/8fj+JWlZrU0eWer5lNI1XeANcRUwgNSIW3Vov6dtMgBZEEXpGmq9rWY1uEZhSnKWF/bDyjr0ZYfECKq71ALa9BkV/fAARMz54dVpF4V9iQIZKXobrV1H4Vxhb2ZXtOe5lU4sf3EJMD+X280RjOgB0hZhJiZBDBX30E8JacT89xEeJ9503MKWfimHw9zMlQP/o+oyz8wBcx9e/nhtsoPs8FU2UQg8qLssDBrdEIxiOL+ENTLwN7IyCjh9CK3HV7vkVrc5bj9Nst1xnsesBr8+yPR43th4YTy0eloLyADVTbLZzaTemXYKfl1Apqrr/GBSAlEqAH7ywH3ZfKq5WGvfl4q6mUdNAVBFJfFfWsn3b7iZOYfsVSjUvFXYsgrVJtSG7cds3p5rS7u591V3ggVCaBAaFc161Kqkzs5u/POZJfDNdGpaJwSoxS9jTmpe8f1F3r4DXMMgi3rrigx2lNYL9GSUweZHGE4oobzv9ldI9yxDTKC58OoT9sWChyh2UAa38MpRNXem4Fc5q8I0XGfpFVU4sVrhkNU+PKyI1GBfOX8O6nLax4tkqliAyMliCa24kNgqac1dXbGFX1f/53H30W/MtlAF2HYqL1WQderfXkryewKWM2uYIfUh2VwhYSA2/NBbr3YwYM/eqAuXhhMWM4DZvhTstQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(11063799006)(4143699003)(6133799003)(22082099003)(18002099003)(20052099010)(261028144727099003)(10067099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021121427099003)(261021135927099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?HakQCPRxmM3Yh941a7FX//+GoMB7eFM1QAY6bz7dDuWPHCTVuHMPrZpaZJec?=
- =?us-ascii?Q?hm9YV1zEjWTn2O6AxSRD69mu1Kz55oGL5xVUX70hPZ+leLIQt8t4TfAWP4p9?=
- =?us-ascii?Q?clliMIHyEzJB+9OSJjo9cv+ACgYR25d4ak2PS/2rrn/Qs1itCkSRApw2nKvW?=
- =?us-ascii?Q?Sl4XAn30eOgboDP4Weww1nmC5wyLS+AD7F5gNbwd7HTEHyQx6/kZmHBKu0p0?=
- =?us-ascii?Q?wdCW3CWEzPgkgALaB1jivlt9OK3hw4lhhWiOsoe+vRfFxG4aYWkhI3sKe8SS?=
- =?us-ascii?Q?W1CXXefo82LZtRzTYa8pWa2kWXu22ZffLDKiDgeQGVlWayFcEJYN9/cMri//?=
- =?us-ascii?Q?E77wejDafHFY3g8EQB/tkIfDtoP0jlFjOrsGup1iP3KDeFjwXIqCqn2JVPOc?=
- =?us-ascii?Q?Xw2pztH3wLWk3sqswLGQCJGT6Uqu89xdIIBIA59Z8sfZIhAQgjT71k1Op5+X?=
- =?us-ascii?Q?YDsLZWvcX5vSlTmVX5tYLd4RAdd9fAkfi8se/+CIfBeM0sV14wA30tlpfpMk?=
- =?us-ascii?Q?IroJOHC0yZp8LMusUjVGsvdN1vlH9zXRBs+L0d58q8D6JTwi8FMsZDwT4FbS?=
- =?us-ascii?Q?iylrU0kLOkgDxGxpszX2RpAiF9q9GQbFMxvc4Yl5O+AR+iVEgODcVpkX/7VO?=
- =?us-ascii?Q?gWPZFIDxLBifkdL6wB6vMEs0fBKm+vqr9TLhhnN6KHQMu0rd6w9NDIka+yNc?=
- =?us-ascii?Q?E/ikpRmDdP7JbKFqrqIp0fF2y98/Ys+Sr28wG/XqBaPaxFY7dCYldWy6qeZe?=
- =?us-ascii?Q?gZ7hEOmxqv6mh/y1iRsNnP2WnOMh18AjKbt35HeLeP0kBnfsDyWYgg4495au?=
- =?us-ascii?Q?S95aFV93kVRgHyOrbbS8Hm/pyDvEPN11Ubfp6CXG8CN1/Rl+j/d7x1jGz8Kh?=
- =?us-ascii?Q?l7mhcnjO54osbEDgXS/CGJaqHmWt5rJRrJtxGxLl8hQRvRlPdpeDjREgl3r6?=
- =?us-ascii?Q?N25/nsRaSiIypO/usqLHfk1CHNxUbtggw25Y1dZfnyA1nopQfs0J+bNPlHc9?=
- =?us-ascii?Q?Aqaab2oZXUenxcri6xfAuoGs9+NS/9RCz0ePMnzJ1hET/9UCcWcANyEmvQ4q?=
- =?us-ascii?Q?ocRGzNK2OJjGK+4bq7JZ26NwlaS3zW7j2jv09ygmPBNCXPycFb8qhBGsm6no?=
- =?us-ascii?Q?jh+xP6hLDhwSbvDjU4EDX2tUVZVm6ETuYlQzXJU/0WOQqruKap4UmLObqNYe?=
- =?us-ascii?Q?6jtKXXOVqX9kmsyE3rW4G4Q0HP14ze+zMjpMzmSlIC6AQ+DcaGBKlH2iboIb?=
- =?us-ascii?Q?FMKv9hzdyyCMCm2JyPMJuqEcI4WSpvDrmsDkcS93Fr6IIQgsBvais1nytXf5?=
- =?us-ascii?Q?TEg/r/HKw3tfF7yluVW910Tza+eWJH1YXvG3Su6scirQBHCMAjGVgPzEuH6q?=
- =?us-ascii?Q?H9om8JLrWn/CFif4ow9P2QARuogaOLeiDvBKLlHS8Ugh7xP+Ubv3+JMUmAcl?=
- =?us-ascii?Q?bvDlU7WUd4h4yQjiXkSot0dKohZT/yv/fYzCGCD7qL/pJ5RaBs5Zsx6tf4i6?=
- =?us-ascii?Q?LUdlEcALgM+3epVXkyXhIE9IPJpgNcbCdIYKCCeJWggZuTPMKwBocPsMnbQp?=
- =?us-ascii?Q?j55nvY2Pj8zHXWedyqaoka4a8lQPzGEQwwHP89fveaqMIJJ+eVI/jio1Q7iE?=
- =?us-ascii?Q?iceOo0XfbmfEgIs8RrUSCZgBx88qViNdwFQ2p2pSp6oaNYVBE6Vl2dtJaP9a?=
- =?us-ascii?Q?EPzCI3iB2ZzPlsrF0xBcWtp874qpkMsWLpgD9sbyZ8oH94iz?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 87802a17-a4a7-4d2d-952c-08df55fce322
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:01:14.1994
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: l1zxKNkizvwXWL7fnwjjd7xCXqjcfsdyAgYaDEUiqMYhSCFBoCqqVXkK//54Avlh
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8273
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/vkms: widen the packed pixel offset to size_t
+To: Oarora Etimis <oaroraetimis@gmail.com>,
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Melissa Wen <melissa.srw@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, =?UTF-8?Q?Ma=C3=ADra_Canal?=
+ <mairacanal@riseup.net>, =?UTF-8?B?Sm9zw6kgRXhww7NzaXRv?=
+ <jose.exposito89@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261207084914.8120-1-oaroraetimis@gmail.com>
+ <20261207090522.12675-1-oaroraetimis@gmail.com>
+From: Louis Chauvet <louis.chauvet@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261207090522.12675-1-oaroraetimis@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, Dec 09, 2026 at 05:47:39AM +0000, Tian, Kevin wrote:
-> > From: Nicolin Chen <nicolinc@nvidia.com>
-> > Sent: Tuesday, December 1, 2026 3:34 PM
-> > 
-> > This series prepares Realm guest IOMMU and DMA subsystems for devices
-> > that
-> > are present but not yet inside the Realm trust boundary.
-> > 
-> > Inside a confidential guest, we expect that all the iommus are going to be
-> > T=1 aware; there seems to be no interest in supporting IOMMUs that handle
-> > T=0 only. This means they only work on devices that have been put into the
-> > run state and issue T=1 transactions.
+
+
+Le 07/12/2026 à 10:05, Oarora Etimis a écrit :
+> block_y * block_pitch can exceed INT_MAX and make the offset negative,
+> which reads in front of the buffer. Use size_t for the block pitch and
+> the offset.
+
+What kind of screen are you trying to emulate? That is a 32k*16k buffer 
+using argb8888 :)
+
+Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
+
+> Fixes: d6dc39e49567 ("drm/vkms: Update pixels accessor to support packed and multi-plane formats.")
+> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+> ---
+> v2: drop the redundant casts.
 > 
-> there are three possibilities: T=1 only, T=0 only, T=1 and T=0
+>   drivers/gpu/drm/vkms/vkms_formats.c | 11 ++++++-----
+>   1 file changed, 6 insertions(+), 5 deletions(-)
 > 
-> "no interest in ... T=0 only". then any interest in handling both T=1/T=0?
+> diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
+> index 6f3ade34fad4..5a1b7c6100a7 100644
+> --- a/drivers/gpu/drm/vkms/vkms_formats.c
+> +++ b/drivers/gpu/drm/vkms/vkms_formats.c
+> @@ -32,7 +32,7 @@
+>    * With this function, the caller just have to extract the correct pixel from the block.
+>    */
+>   static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x, int y,
+> -				 int plane_index, int *offset, int *rem_x, int *rem_y)
+> +				 int plane_index, size_t *offset, int *rem_x, int *rem_y)
+>   {
+>   	struct drm_framebuffer *fb = frame_info->fb;
+>   	const struct drm_format_info *format = frame_info->fb->format;
+> @@ -45,8 +45,8 @@ static void packed_pixels_offset(const struct vkms_frame_info *frame_info, int x
+>   
+>   	int block_x = x / drm_format_info_block_width(format, plane_index);
+>   	int block_y = y / drm_format_info_block_height(format, plane_index);
+> -	int block_pitch = fb->pitches[plane_index] * drm_format_info_block_height(format,
+> -										  plane_index);
+> +	size_t block_pitch = (size_t)fb->pitches[plane_index] *
+> +			     drm_format_info_block_height(format, plane_index);
+>   	*rem_x = x % drm_format_info_block_width(format, plane_index);
+>   	*rem_y = y % drm_format_info_block_height(format, plane_index);
+>   	*offset = fb->offsets[plane_index] +
+> @@ -75,7 +75,7 @@ static void packed_pixels_addr(const struct vkms_frame_info *frame_info,
+>   			       int x, int y, int plane_index, u8 **addr, int *rem_x,
+>   			       int *rem_y)
+>   {
+> -	int offset;
+> +	size_t offset;
+>   
+>   	packed_pixels_offset(frame_info, x, y, plane_index, &offset, rem_x, rem_y);
+>   	*addr = (u8 *)frame_info->map[0].vaddr + offset;
+> @@ -128,7 +128,8 @@ static int get_block_step_bytes(struct drm_framebuffer *fb, enum pixel_read_dire
+>   static void packed_pixels_addr_1x1(const struct vkms_frame_info *frame_info,
+>   				   int x, int y, int plane_index, u8 **addr)
+>   {
+> -	int offset, rem_x, rem_y;
+> +	size_t offset;
+> +	int rem_x, rem_y;
+>   
+>   	WARN_ONCE(drm_format_info_block_width(frame_info->fb->format,
+>   					      plane_index) != 1,
 
-AFAICT nobody has an iommu that can handle both T=1 and T=0 through
-the same translation tables stored in private memory.
-
-Maybe a reworded description:
-
-PCIe defines a translation architecture for confidential VMs that
-creates two independent IOVA spaces called T=1 and T=0. The three
-architectures have choosen to implement this by binding the two IOVA
-spaces to unique IOMMU instances, and thus they end up with two
-translations. Further the two unique instances are unable to walk each
-others page tables because the T=0 instance can never read private
-memory and for security we don't put the T=1 instance's data on shared
-memory.
-
-Due to this vIOMMU presented to a confidential VM controls either the
-T=1 or T=0 IOVA space, not both. Controlling both would require two
-vIOMMU instances per device in the guest, and two copies of all the
-translation tables.
-
-Linux does not support two IOMMU instances per struct device, and we
-see no use case for a device to concurrently use both IOVA
-spaces. Thus Linux expects the VMM to optionally supply a T=0 vIOMMU
-for non-TDISP devices and a T=1 vIOMMU for TDISP devices. Never both.
-
-This design flows out into the DMA API, a struct device is either
-operating in the T=0 IOVA space or the T=1 IOVA space, never
-both. (ignoring MSI) Changing DMA API IOVA spaces requires rebinding
-the driver.
-
-When a vIOMMU is presented it is used when the DMA API is using the
-T=x space that it translated for, and it is bypassed when the DMA API
-uses the other one.
-
-Like all cases when the IOMMU is absent Linux assumes the translation
-under a bypassed T=x state is IDENTITY.
-
-Provide a way to probe a vIOMMU, understand what its T=x translation
-is, and then handle cases where the DMA API is not using that same
-translation space.
-
-[Nicolin it would be nice to generalize the code along these lines and
-make it so a VIOMMU that is T=0 works correctly if the DMA API is in
-T=1. This series only handles the reverse..]
-
-> > While T=0, the device remains outside the Realm trust boundary. Its DMA is
-> > translated by the host or hypervisor:
-> 
-> DMA is always translated by pIOMMU. Just about which page table to use...
-
-Logically there are two pIOMMUs. Like Intel has two scalable context
-tables, and the secure/host is selected by the T bit. For all intents
-and purposes that is behaving like two physical IOMMUs
-
-> > 
-> >     [device: T=0] ===> [hypervisor] ===> [memory]
-> 
-> so a DMA doesn't go to hypervisor
-
-It does, it goes to the hypervisor controlled 'scalable context entry'
-> 
-> >         |
-> >         +-- (guest association) --> [confidential IOMMU: blocking DMA]
-> > 
-> >          Legend: ===> DMA path; --> guest topology and control
-> 
-> what is 'guest association'?
-
-The TDX module controlled 'secure scalable context entry'
-
-> > After reaching T=1, the device is inside the Realm trust boundary. Its DMA
-> > may use the guest VSMMU after RMM binds the device to its virtual stream:
-> > 
-> >     [device] ===> [VSMMU: S1] ===> [RMM/PSMMU: S2 + DPT] ===> [memory]
-> 
-> what is DPT?
-
-ARM's word for the mechanism that protects translated memory
-operations, since there is no IOVA. (securing ATS)
-
-> > Then implement SMMUv3 support:
-> >  - Let a CPU-integrated IOMMU declare that its DMA can reach private
-> >    memory, so coherent allocations and streaming mappings avoid the
-> > SWIOTLB
-> >    shared pool
-> 
-> why highlighting "CPU-integrated"?
-
-It is a distinction from a PCIe device that has to discover and change
-its T=x mode. Here we know the SMMU is in T=1 mode already because we
-asked the RMM.
-
-"CPU integrated devies" means devices that don't go through any
-IOMMU. The IOMMU itself, the interrupt controller (someday), and DMA
-done by the RMM/TDX/etc would be examples.
-
-Jason
