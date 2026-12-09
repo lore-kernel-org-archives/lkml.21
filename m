@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843606;
-	b=ZF3jMVo3kxZFcMgwtuMZ2Gq7EjWoEwBcaf0Ef35QNAhxmts4R4Nuo0CmckP8EHCTI/MO
-	 1qMwRuCgWuZHDWNnAbPDt7IQrWQGez3NBCCqmTNOmK9RbFMG33dp9ynAfaOHN/LEPjXkF
-	 H+ypeP5k2/lWS1Buamy5qGjAj2ukesLlXqm78bYmcB7WI6vV/fyu6t/TgbfjY9km1T8Ry
-	 f08B+XkiYkNEAOvpCDEhaa+HoKIJZ1ZdExc9Hs0dJGwkVWKGp0U4AtHXRawP7bNZgELkt
-	 dtCZJik/krstr6h5p9GG9Y7Aa/V1+I/oPtl1HxwM/zAGYP/ECBs+JAOvTnu8OBiuCrA==
+	t=1796843609;
+	b=jD3XoKqBnRVY/EiUNDWKm8HIpj4l/AYJteZy/rTyXLbiVYuQ/E62VeIeEMFCJFLWDhFP
+	 9YNAhFRJFo4xKAi2QKEoG8dituKV70jEhmcFpYA6rHkoJ4flSCk2weDmt9mYu4f06rI5z
+	 x3Z+9KXj9NOMFrt0itrcbizKEpD1MeS5WOMOhLmHFFwAzC9gBxpNx0QqrojMTGgNt3dJM
+	 Ibel7AZ2v4k/1XMNY7RYFNy+LQD7QNffVbC6SwA5m7JmE5TMnqs8viMQa/uanwB7Lk4In
+	 nUi/B7OIHXqummSWR6Xzo9M2mMbqHhpJ8exJGz91n4d03y8bv9OejduEF/+v/AWT4yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843606;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zQBR7WIqp8iVn7JCoWIWpXgIixknatah/kPKdsOcfCg=;
-	b=XbF83HkLDAuT4S8GLOJnJpX2AGkLkVJKZ/1HFQ73+8E8x4eOx65EnrhEJXrNCe3FLtLh
-	 HMEUQc2yUzJVnYYqbC5YlCqptgpOPxTJb5xSnGQn0dPZGuDnl2meHJYGaTaZkTVzQiD5S
-	 ZEsZ1U/W52RLG2D5YgDDORuweKZRsmuT1M4NDDU1k8T25PvPbBU4xHGPU8ZV9r9/DNc3u
-	 u39GOAqdgIcr5AyB/+855A75+i/xeoHPOwEZPArkPqFg/dmr6igOyCJRI44qMWMPkXV2d
-	 kVLvKBu8kcGJVXEQ0vP1F0iWF6O6kJjaf5hXnKb9ziL7hYDj5I8uPECuryptgErFWGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843609;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KWg/UUHMdzwDOg7zt4vWk4zEPl6SpsYStmD0cREg/oI=;
+	b=OH32uJy7Qk/7qba2Ti1EzraSBsF6cxPrC//9PwQPtwWyErZgZSGOKeAE9YQQdainLypc
+	 lSp5yyybQLONZp9JffsdI1heLLaXgzH+dfdS7bEEeUBPDqh4qaZnxEGj63iGk8PGS76JM
+	 575iy+s3XTjQ20ANLxIr6oXin9LU3iHnJAk83D12pErMwncRxLzUgfl5biTvZrxhCVlL9
+	 /i5S1YMnItvgDQlx7LdRti3TH4MTWuSO3BwT4150fu7tduIYlF5esWA4x3nJ2iYlbhk2u
+	 jl4IRgT1V8vTIGP2RpyA1eQaXcpZWP+xqNYeve4qz5GZ+WTNBfZZ7TfVeQ5iuvn7D6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+uAEcqO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhWx4KCq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B366606A31A;
-	Wed,  9 Dec 2026 19:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1AAA606A31A;
+	Wed,  9 Dec 2026 19:13:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+uAEcqO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E971F0092B;
-	Wed,  9 Dec 2026 19:13:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhWx4KCq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A644C1F00A06;
+	Wed,  9 Dec 2026 19:13:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843606;
-	bh=zQBR7WIqp8iVn7JCoWIWpXgIixknatah/kPKdsOcfCg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F+uAEcqOOhiJ0bFAY/15+STfovqPbdoLaU41rRqdsXpqrsXyjoN6rvILIOfB+EGtm
-	 sfs8TUKSYALGJq63MU1+7NJayVAsJvgfNSRth6XRuWrNOG/QWNqUC47i2fc8nmOPc+
-	 m5SCK9FC+Fhkf3/dnHff/u32g0UA9P374tDoGzdbrzXfWUY9XLnI7YZCqmIy+JGCNM
-	 d2T7Ck5ss4iMXk3dpOmm6utwr74c5dh+chg1WbSeHfutmydTTJ3Kv6C7tMDkZue3u2
-	 yNpcp1kea+fUKwRPcnthlMM8X6a1NgF93MvB3fZ6nmHt/5xt12V+tQxXkZY6LbuDLu
-	 ZjCVK+9+e6SKQ==
-Date: Wed, 9 Dec 2026 16:13:23 -0300
-From: Arnaldo Carvalho de Melo <acme@kernel.org>
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: Re: [PATCH v5 4/4] perf annotate-data: Cache the per-instruction
- data type resolution
-Message-ID: <axmoUwZFmKyA0OX4@phoenix2>
-References: <20261208042054.31225-1-acme@kernel.org>
- <20261208042054.31225-5-acme@kernel.org>
- <axewbbaLf-4FC4lr@google.com>
- <axmMfUUIcYE1zwgE@phoenix2>
- <axmjWJhIdYxExaUy@google.com>
+	s=k20260515; t=1796843609;
+	bh=KWg/UUHMdzwDOg7zt4vWk4zEPl6SpsYStmD0cREg/oI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=IhWx4KCqTpC9tAgIt1NfXdwlsGTXOQlJhgzLW7tSrx1FoC/x+a+UoYGbIFpSYBq0S
+	 R9xha2D056Siylh2s8sBjosOrFThdYdqp2WiriJS1YRGgVJjp0s0ufmmANLCpkqxvv
+	 pVND6LyLBcDv9S2xB4WfpCTINPWbdz35MXgPeamIK0cyIstYYP+4D2c9Yo8n3+mm00
+	 uJrlRtzswPNbCMkcVgz90PydldbM4Q+ZdOUBcchnvGhEXn0jF3nTDB3dJGx3P/HHvn
+	 tJAla3NPFzRgNIb7b/WugKcc/oveUhzRQz8aNmQWcHoGRadti/Ir795MFTUHc1rUt8
+	 8Gx8r5GDK2+nw==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>,
+	Elkin Cruz <elkin@google.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	llvm@lists.linux.dev,
+	irogers@google.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
+Date: Wed,  9 Dec 2026 13:13:15 -0600
+Message-ID: <179684360148.665079.18213249214194611093.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208234604.1914264-1-elkin@google.com>
+References: <20261208234604.1914264-1-elkin@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,43 +64,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axmjWJhIdYxExaUy@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 10:52:08AM -0800, Namhyung Kim wrote:
-> On Wed, Dec 09, 2026 at 02:14:37PM -0300, Arnaldo Carvalho de Melo wrote:
-> > On Mon, Dec 07, 2026 at 11:23:25PM -0800, Namhyung Kim wrote:
-> > > I'm curious where this speedup comes from.  What is per-CPU data type
-> > > report exactly?  I thought (dso, ip) is checked only once, so I didn't
-> > > add a cache for the results.  But if you have multiple events and they
-> > > have samples in the same location, then it'd hit.
- 
-> > Right, that is one of the cases, but then there is skid, there are cases
-> > that end up not generating a hist_entry and then the negative result
-> > keeps being performed over and over, I updated the series with an extra
-> > patch that adds a debug mode to show the cache misses and hits to help
-> > explain the work the cache saves from being performed more than once,
-> > and here is a more detailed AI assisted response from a lot of back and
-> > forth with me (I wouldn't be so patient to test that many possibilities
-> > by hand, so yeah, thanks AI for helping me with that), that maybe helps:
- 
-> > The per-CPU data type report is `perf report --sort cpu,type`, that is
-> > where the 20.0s -> 7.2s comes from.
- 
-> Ah, right.  Having 'cpu' in the sort key will repeat the processing for
-> the same instruction.  Same for the other sort keys that can split the
-> DSO into different samples.
- 
-> Yeah, then it makes sense to have a cache for the type result.  It'd be
-> good to support more sort keys efficiently.
 
-And then this comes originally from my work on integrating perf with
-pahole, where pahole (or other tools) expect a per-sample resolution of
-types (a CTF output with all samples having the type resolved, when
-possible), no hist_entry involved, so the "cache" effect a hist_entry
-has (to some degree, as we saw in this series), is not there at all and
-we really need a real cache to avoid repeating the type resolution at
-each sample.
+On Tue, 08 Dec 2026 23:46:04 +0000, Elkin Cruz wrote:
+> In qcom_llcc_probe(), if platform_get_irq_optional() fails with an error
+> other than -ENXIO (for example -EPROBE_DEFER), probe returns directly
+> instead of jumping to the err label. Because devres frees the allocated
+> llcc_drv_data on probe failure, the global drv_data pointer is left
+> dangling at freed memory: subsequent llcc_slice_getd() calls hit a
+> use-after-free, and deferred probe retries fail immediately with -EBUSY
+> at the if (!IS_ERR(drv_data)) guard.
+> 
+> [...]
 
-- Arnaldo
+Applied, thanks!
+
+[1/1] soc: qcom: llcc-qcom: reset global drv_data on IRQ lookup failure
+      commit: cd268117c86b229b7519dda04840a992ca2a122e
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
