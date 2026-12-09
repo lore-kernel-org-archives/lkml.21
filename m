@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796791880;
-	b=aDPgVLvaEHRXjpIAFH3Ohmh0S3paFSKG2kHvUQ/vxeLCCcscoHYvU4Ror/BppULpDEfT
-	 r8rQ4PLCMcBg3PDz7AP79rwO8nVgNhKthHAjJzmNC2XrTxVwVUe7T909XKxoQqW+hPjVs
-	 +cZbcUMpLsmJn2ce3OujecZQbcGz0kVOwmZV72GGuEUZtzC8Abes2sYSP1xE7eGgcL9LY
-	 8nO78cpJkIipl9K0F9uBcUMiz+PCp0yElqoJz2rItpgQQzCd5L5nUmLDiF+dqA9USRtMO
-	 xRibTUfsPSYopl+xuMklcW9eKQCXZl6uUS0xUtxTw3ooOundjWHN5vgXPbZOBYB3ZRQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791880;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796792316;
+	b=XQsgI/iDdVIjjhWMh0Qjg8tlN01m0ZNTRpfDD9j3TX+oA4jSQkPpyWMKG3EAQ8tshrCH
+	 1RFWP3KWGZDKT0PeLM3wNVVQhXgxVTFgtIublFni3D8qycdp1CKKhycsT/zKJwCvhqDz7
+	 dv5za0lEItT/CBqZNBy4XnlPOxLGBm3cm+eloTDS8FaVOM7qOedvRiWSC9UddLV0v/fwv
+	 vVYuGO96c1S7tBX+7V/0R9JPlIIeanC1oKmKWPt375VNqBLsQ87YYeN03LIt4rYxfAond
+	 Xnhe56Smv5KrokVfR8vB42R64bPO2KJRGqz2Zl8RWUwlfGUNpjHVT8APTVDlUgGN5+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796792316;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=S/Nir0zwjr+wCLzzQ5Uce6CbDIDyDgA9RHmIbmJWNTU=;
-	b=a3m3RIbRQxPwDl0kp5rHJQf+8ugHdPF7MKV3as1k5AU6JY9Azimbw5fW5nWfkucCF/LR
-	 t9HYT3PEwhN+3XwyivTs54RDv90lZgUDDR7YAnhR5PK/SUgB+kFE1rLSoret0qGH1lWeC
-	 iBMLW3SaVKmN0WjSxtIuHwd9CdhNBDzfn/Yxo7AaplHwvVSgf1OQJQVIJ5HuYZ0KXa6Rb
-	 21Rx0yRztVjIP10uvzaZrnTGuypsGkCFvL9oO1AZcOxI6WcaWJRWpUNAlOoxLkUZsSpih
-	 Zz8zyGg5siZWpaKk8GpolVCVdGWLO0TfiOqCE0MGFzO51clb7222kmgbZjstVhlYrMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dIEUHY5R;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=jf2Xm/snG2WxX2FQR4E+vzUUZDjvifXrNFL9WNRSXuE=;
+	b=w11M/yEeWtodBO6wNVKAs5n1bi0xsIsHC39n8s5JIXRUR/8Eh3sBibKstDF0Y1XGvy4v
+	 AvkS2/uJGB4LQuWk7IT8EXNs8hdaxyoS0TxkO806H8aWFm44491Tmbe7XsisCI0Fe30kj
+	 VwQk3h/RLPKzfQYL0UK5Hzdn6dKwd4Oh/GRHcuIs1iC01+FN2u+2XIPVt9ZFcHYUeKf48
+	 hNqLFu2+llAWTGfZ+lD+10FFbf3hW4WTNy9hLY30YyP++np+jbLtI2bSt2rKdTnBrTj3f
+	 w7MypqAZFUbPTzWPIKjfNy/1Fw7sT20GCYQ+ad2Pb2o9MOB/sX/zRsE4jrBE66pej/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PuCW+4le;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FEF9606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FEF9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC4B606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:58:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dIEUHY5R
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6ba4ce91e21so4876a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:51:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796791878; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Txf5yVobUFzTiauMtLAyfIQcoB/s5CiCAASLnObvvTRpVGLa1OJNEh+XMRR1TLo5SY
-         iuHstAKFlzWM1dOAW0K5sCY9CKfXOgnKq4vgA8njIQJ6930jE6XLIOr1rPvC/NSPGSp4
-         BUkuOsu4nAGJ9HP62vXxhjBYulih9tAt1a9ni6u/V46MyFqIr/EsnbEbQPpO6+yQrWkS
-         9wFpqdBCxp4LddCMkmv/yEOuVbPOLu7BzcuI98chFn2BF+C96UjMunJVsibje9SEHbhX
-         PVV0nFN5cxCGjmDDdZXBRbNdhgRjm6gtxqUXiIo43Jij+pGR3rktWPksogmbaguPTzIz
-         aEXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=S/Nir0zwjr+wCLzzQ5Uce6CbDIDyDgA9RHmIbmJWNTU=;
-        fh=wtoY5lRO+KscVNII61P4TYZjEAb4UdoqUK+E/M9YTj8=;
-        b=A9ZYWyntXJsHFmG+9itLBZsorLMufO982QUpkoc5Tx8R74pSKe+X9/OY7wkufsZLf9
-         hLMfR1PJ+tIuKyVqAG1mZFbcseM9EMc7jyX/wmNZ8N/LK5CNGVGmpNvxhLBC4sGmtsnv
-         9PCgLpbidOc41J23qMd+eP7UIkeB+2nUjr31TIsKF3/rxOsdWvEgI3VMOVcgFoX41R+2
-         KRIrxfefXQwydq/+DC8B25NAyxsna+jGxjRAL3KQj40SIAemwaLeQNblBXVR4VzprajP
-         WvMQ/jYanPLxRxgKW2hlUD30idsDMeWIaX5PD4ZlEZBeCtbxVh5LOIniIxBG52QNmbb4
-         F6LA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=PuCW+4le
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so262972a91.3
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:58:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796791878; x=1797396678; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=S/Nir0zwjr+wCLzzQ5Uce6CbDIDyDgA9RHmIbmJWNTU=;
-        b=dIEUHY5ROu5reug6DEPTiEg9s3CxCDPUjk0KI04pB/GGUVTp28nJpnwDXAkwldFTHy
-         Lt/oC5sDoRqKlgDLro08NvE1sSohOUpUMLDMxrh03tKKh790X2pCac3p759xFvw35nXP
-         +kRjxMO9Upy0T9+N7biHJnEgOd2PkCNcbftwMhrp6S7D0owfp1mg4OkavuJ0oXGIyLZ0
-         IHO9ytcQTpzVkF+h78MapF4J8vE9Sbr95TMj6oGORXDjOwo1IZ9u/iw01LbNHhnNTaPq
-         9TrUsN5mKqOPa0IRNdHT4Go5i1BBHPbDdW3c6B2yUq1j0Rh/1P5hgfgNASmAzKWUHqlO
-         vYtQ==
+        d=chromium.org; s=google; t=1796792315; x=1797397115; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jf2Xm/snG2WxX2FQR4E+vzUUZDjvifXrNFL9WNRSXuE=;
+        b=PuCW+4lepZZrekWAP4NuGn9r+GRUWkWJSnH7geve6CJo+rvwzXbKqk5M5qP407spll
+         4Sa2kI5ekwzbpuu1AFH44aLmAVYyNp2/FfhqXv/PW04NghVCvurivrrUAjvSVIBiZlo+
+         k9ozMBwNL7uf3jEgLZfS0NpSIjrJmKzNVJ2Xg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796791878; x=1797396678;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=S/Nir0zwjr+wCLzzQ5Uce6CbDIDyDgA9RHmIbmJWNTU=;
-        b=rChRTuYDzUsjnyNfrnaSu4HjIErcVSHRx2KCMlkl8V34cFpbqRDknziRx7uHjES2Yu
-         UEl+oy87ylsEOcvhMgOWfgck4zH92MlTp0kfUGw7ejmsBbh7ctzaAq/UluhONUudEshW
-         KR6g1HntMRgTwJg8DcA3HFHrbNn5f41Go0NnXZuhPfIyKmAZ1Ut+xtY/bQSy7tN9M3/I
-         9knyOxku6EaoAAygZormWswtzce09PZB3vs1WydNyeInvKXvTdQFvrTBtBVqhfGz8m1r
-         pDELahmT6ZpZlFY2G4HxnLA5+1hdPWrcUAqUMzj6oww1//MKd96DGT7doCnp6/eUT1DH
-         MWeg==
-X-Forwarded-Encrypted: i=1; AL+hErH6qvyMSdJW3HOhuDjDdTd18SJMu1rHw3VXxJ5KgXPh/Ztm0mlXwmIW/AaBeUeOamOrfmtsS871khQA1sg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFA+HejoVvpOpa7ivHo6ySR+ykvJW/oaDOz8EZfy1KMHJE1JiNz
-	8q1HIZOA6KY4uV8d1fTLfHgsp9GWbIk8E4M8Ztmqrk54MhiKlAZxvh2cnLoW0Bbgien7D+gqxBT
-	yVc5752FDkIEGYm9CqREIzcCJ80R+576jZMs14PpK
-X-Gm-Gg: AZFdTZc8oad3zAELmY5dlr/gVpI2j5weD5LOScyyQDpHApihqWUBZrJ0WeTt/5NG0x8
-	AN745+W+JLuc4YQGxiOgwUQ3mx3owJn7qkyZTpOUxnp5EwE0MT+NPONzdU7lmUPcQQxY6pYllut
-	9jn1uRsW1AyebU6DvoqrU7AlqY2CqI3dbIS3iQtXV7IJRiHRCH4QdSE9GtN//XzgtrY1HxtcLzB
-	jznVlbr4vWCQtu0eCxC9bVBL7Vv2QVGxrIZZzdBCWuU6HK1oBQN7BLQ/6vXuUTjCjjBGDO/Qn0A
-	ovy2TceWEbJzLBKD3Xm1QRkeanJRWkYj4ObqW0TlB9IvaB2QuRAldeOXcmyIL844t6/0cDKQDY2
-	zUTbA3jszFUV9DBOTppx8hK9pL9yo22zGr8HMNdsQmku3MAAyPoCnECr7fB2/VFhfqlzU9GM8dx
-	bJohXMV2sEe8Nf
-X-Received: by 2002:a05:6402:2043:b0:6bc:c261:4c82 with SMTP id
- 4fb4d7f45d1cf-6beed1b0d9cmr18578a12.30.1796791878230; Tue, 08 Dec 2026
- 20:51:18 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796792315; x=1797397115;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jf2Xm/snG2WxX2FQR4E+vzUUZDjvifXrNFL9WNRSXuE=;
+        b=O80IMWx6iSbyqIzquS+ajiD5UZOfnY2VpUr3r184w/1kBvvFjKf42o49zGyojHMYW7
+         f+QThEvZ1QMlAE8OV/3fpbhQFvu0szgI4MEqhkUlEuD/M3z8BjBE6SEG0f5dkb9ObRtD
+         oDu27/COrkM0oD/rFeIFxeB078G5iwrwZm6D1uzqivKD8xMPYPIaAdVvzWWl0ptO0w65
+         kT+JQUtaEtoJKTfvhF+0YDz4J2igvlgOnn8QuJSb4ldmCfF6ughOe0UMKrpzZumC6hpP
+         tN+N+OGW153k2p2cMDVjVkCQfIjfQ490NCGCfoObw9fzNav0liI5/u6jmIhFW28tdiuY
+         GMGw==
+X-Forwarded-Encrypted: i=1; AL+hErFpzCwECv3mGHzfvHAjcJeTXPj9QDm2EWxzdTnS5mC01ggFT5P3tr7iKHRbnAUvSqagKc0iNxrm/4fqOZM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHk9ByBrgTJM2gncu5XRNZbZFHVFGg+iW9L2XkQdNQd9tuRwqCx
+	bgbQUWCDp7xOuuM1Dm0oxafnGN/drFjZYQ9azMvRVnB5fpLGjdSv0/tzEpImZmbKyA==
+X-Gm-Gg: AZFdTZdS9JgI6t4IFIXNRWNHlceGSnrPxH7sKJRiDtbbaoTY/q03JHohyNyP5gUeEFn
+	XRkB+GCUk2lMFxCwhJZAKnixX2PJX/iU8EplRJuyLZTwVf4FG1rbfNar3yGXdKLrcLJa6XII9sk
+	nti59iNtQvSVesXQA+0g3w2praIMuLSKcPounXy4gVamJlqE1J0A+CfWu6GkjevdgyHb8Rsh83t
+	Fm6VP2uFYUpomQwVt4ayEvNlmMnVFdqrdaLc7Bc8PL1ff5j85HwG7JqmuvSjL/H/UAUows0kJVf
+	7tLwh2ZW9dPeHe7N2HqAz0Z6sYkOAvpGJa1pTmFaWMZY3jsUoNRozHD5Cu05Iw2rvz+N57vV5Bm
+	fg/yhdBw9UIEbAQwhmvyIgV10xm+9eul9iWYmC61QYfXFj1D8VUMTrQ/btPfx8XukbYXvd8bNj+
+	AyMkdjbwOvnkrFZpExXPZRWXepFKXB4tnsUL/jVoKqy5E51Mk2RR6P2pS0dZMTbtC8n3WcJkHy0
+	L9Q5kdHhR71Q7uPTC4ctL0ztaY+xeGOCyQ+FEmM/SeEScoEDAWBslYtzN4BHd5tL42K6uX7Qcqh
+	C3wTNq6Rql4pS+JdYK96gsC+X4TrB0rrX/BGBIrER2egXYpHsXlrGvYm/u/p/AokNkRA
+X-Received: by 2002:a17:90b:5886:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b86f52fd95mr1738730a91.54.1796792315359;
+        Tue, 08 Dec 2026 20:58:35 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b87162b3fbsm1056343a91.0.2026.12.08.20.58.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:58:34 -0800 (PST)
+Date: Wed, 9 Dec 2026 13:58:30 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, Barry Song <baohua@kernel.org>, 
+	Brian Geffon <bgeffon@google.com>, Minchan Kim <minchan@kernel.org>, 
+	Richard Chang <richardycc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Nanzhe Zhao <nzzhao@126.com>, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v3 0/5] zsmalloc: replace shrinker with deferred
+ compaction
+Message-ID: <axjegZk9ga61L2n3@google.com>
+References: <20261207115852.49249-1-senozhatsky@chromium.org>
+ <axiIkDkzZaxRyK8-@google.com>
+ <axi2jKUf0NQkPjeR@google.com>
+ <CAO9r8zMfEDMMN+20KYOnP+bMq4=W0pQn_BPGMg_Kh6O=3ffgvw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,40 +103,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208023330.1546554-1-powenkao@google.com> <20261208023330.1546554-3-powenkao@google.com>
- <6565d02dd1d74f52cdc40a532f7f6a984963a28b.camel@mediatek.com>
-In-Reply-To: <6565d02dd1d74f52cdc40a532f7f6a984963a28b.camel@mediatek.com>
-From: Brian Kao <powenkao@google.com>
-Date: Wed, 9 Dec 2026 12:51:06 +0800
-X-Gm-Features: Aa3M54pRXivMPztkUfr-Ex6Em5TQuZTNlz-jJr3cBmsCkfioz3QIoYhxopaMlVc
-Message-ID: <CA+=0d2ZvVK1k9q_GSqC3QMMAfHFGx8ZuQeEuHkpAKXe4XXE90g@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] scsi: ufs: core: Support multi-run FOM averaging
- during TX EQTR
-To: Peter Wang <peter.wang@mediatek.com>
-Cc: linux-scsi@vger.kernel.org, Konstantin Vyshetsky <vkon@google.com>, 
-	Randall Huang <huangrandall@google.com>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>, 
-	Stanley Jhu <stanleyjhu@google.com>, 
-	"James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAO9r8zMfEDMMN+20KYOnP+bMq4=W0pQn_BPGMg_Kh6O=3ffgvw@mail.gmail.com>
 
-Hi Peter,
+On (26/12/08 20:30), Yosry Ahmed wrote:
+> On Tue, Dec 8, 2026 at 6:03 PM Sergey Senozhatsky
+> <senozhatsky@chromium.org> wrote:
+> >
+> > On (26/12/08 22:47), Yosry Ahmed wrote:
+> > > On Mon, Dec 07, 2026 at 08:58:37PM +0900, Sergey Senozhatsky wrote:
+> > > > This is a follow-up to Chris's shrinker removal patch [1] and Barry's
+> > > > Pixel 6 fragmentation numbers [2].
+> > > >
+> > > > Removing the shrinker avoids mid-swap compaction stalls, but without
+> > > > any automatic compaction we risk regressing memory footprint on systems
+> > > > that do not run a userspace compaction daemon, and on systems that do
+> > > > proactive swap-out without hitting memory pressure (no shrinker
+> > > > triggers).
+> > > >
+> > > > Replace shrinker callbacks (now removed) with deferred threshold-based
+> > > > compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
+> > > > configure or disable it).
+> > >
+> > > It's unfortunate that we don't have sysfs knobs for zsmalloc to set this
+> > > tunable there instead of doing it in zram/zswap.
+> >
+> > Yeah I also agree that zswap should have sysfs knobs, just like
+> > zram does :)
+> 
+> Zswap already has sysfs knobs. I was talking about zsmalloc. If
+> zsmalloc has a sysfs knob for the compaction threshold then we don't
+> need to have sysfs knobs in zram (and potentially zswap), right?
 
-On Tue, 2026-12-08 at 14:28 +0800, Peter Wang wrote:
-> Could add kernel-doc for these two function like the others in
-> this file?
+Sure, I understood what you meant.  I need to think about it.
+Primarily the concern is that maybe a completely different
+sysfs path will require some SElinux, etc. policies changes,
+but I know nothing about that.
 
-Will add kernel-doc for both in v3.
-
-> Is it required to re-apply the TX EQTR settings on every run?
-> If not, could apply them once before the loop and only repeat
-> the trigger and RX_FOM read?
-
-Keeping ufshcd_apply_tx_eqtr_settings() inside the loop avoids assuming
-all host controllers and vendor preserve EQTR settings across runs.
-Profiling on HS-G6 hardware at txeq_meas_loops=20 shows step 3 is ~5%
-of loop time so the overhead is small. Keeping step 3 in the loop for v3.
-
-Thanks,
-Brian
+I am not opposed to the idea.  We traditionally had everything as
+zram knobs, but maybe we can fork out zsmalloc-specific ones.
