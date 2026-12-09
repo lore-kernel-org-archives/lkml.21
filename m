@@ -1,120 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823667;
-	b=GJUSldMivoygBt9W0P+FGqI9SRGQI6AUd+mfUsHCEh+kPXvMdh2n+4ycT2QsF9T4m3Fo
-	 c2vFsB9smLk4c2ZuxZXZKj/qlEYxqKfDH3pIaaBE8Gn442g5Q1SWA/c1ZgOpa6Ixkm3KQ
-	 NoGQXvgyBJdbMJZHoyW+XNCPbgTiIK63mNJFFhWm1PyLp3Lgwvk9dQnVtNy5hFIJbDvaH
-	 VJRuNT5Wy0StlqxpDNZr5wTzuNPnGDkhScP6JQTzmZ0xo4Be17Mncd6x+rZyiDABf1mP5
-	 6wf32OV/yBIf2bRMwXRcc61Yi6tYuqEpBYWyAIQlTDAsNwGyzfjmzK9Ezn1JiKQI4Rw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823667;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zqe82R11yQMRH888cs2+dvvz+kiVwQJDMwiAVCgqnIM=;
-	b=yX/VLG/EeWx2/rRMx5qzP6tLElmc5+vQxFEFKcQJTnI/Xg0DAl7jVHzIAFSyrLu0KlZF
-	 h8RfpMNnsS319Lsl+SwzI+5FKyOcD8cAAEjKNHg+zVKcLTEm3XY6C9fbVFRLO/LXrnLcW
-	 6Ghiax/skV0CLCyWkeLlKX5Y7v4zQWd4/QgAIyOx9wyhsPzEfZwHtFyeGjKLeZVtfl3cJ
-	 f/NPaNQIHqKtOaJkn2d/5swP7vo2dI+APMtHGnWSm5mTP/h1+gfIiJ16NQcl+H42GR4/k
-	 DMfJCbK3gneJ/gFqHGmEjfIqBHFoyvSWc7VrzvuV3W/w/wfhJShJS/y719KeSXtRgrg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HkbhhlR5;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796823668;
+	b=xgWEzlDhBXe2c6eyRA6pgbtSVybpl4h956dNkRhAafOf/NI9KOBDlfRgF1HRRuJCoivB
+	 nC0At7PErSVxaHeA3Xzcww5PRq/3WbaOWaHkMcg23NQWA+KQl2aZGSAlAZf+96gsswieN
+	 i9IFnXcKIE6SrlZ6spxu8APtxaAn9IKuZm7aG8PSvsJgJmCQpTXSART2rx4pfxUlxlPAU
+	 98+lSh2DWkPMT95rgxkB/TOIjRH2y7BTcgp5yv1BjxbntDNyXDBRtxW2aNhPuHFosqyC9
+	 vW05nflt61yveIrrtk3TKgROPM/6Thy9Dozuqf404t12EpQqkXakcOZSYyjfrnS9moA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823668;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6maOKrqM/5zelpCIBbqAe1+7f/H+DKscxFVDAH6jnog=;
+	b=HB0k8KGTpTmIr/D+WdAGWUL+j6Bg7IcV/AmMvYcAdDgrxoFwdGhtrSQHSDUNR8eMkO9W
+	 cKl8yXYcYJjo8ZbYVAaWxAAiA3YTETudGgqVT+6zULDLsst/fO/CoqXTyxxMh0E4hXTwb
+	 yFGUEC936XOmEz4Pd4GoR8wUrz/dIiDd+nRRc1qzbyNh8xBj5rDekXjeVfXg0a7kLRsXt
+	 onDP17/jse6zpbpCYT3ogAw5Yeq2icuxiKbdpeHZ9R1k9WZSxUN1EFHi/ev6HZriUVjU3
+	 /yCqhJBxKg0e0d5w6hEK6G3Yu14rDcpFYLAjEQUf+uEBAvGsdP3jzaThsIh0P2+xFiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4PB6J5u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D546260A6F44;
+	Wed,  9 Dec 2026 13:41:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4PB6J5u
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796823668;
+	b=EWdjnoQacqaq9pgTGAdh59QCdrqFsYoE6IujPLdDyT280WMXXbBgSsUoTHY6VAk8f0Z2
+	 BnwP8XLk0UmAyZIxnzKk8a6D55jj4MTMyfjhHTkRHJTRJjzS7Pi8qkRgMrqEoC6OdXL9u
+	 OEtGQ7amXAey9GUsNZRf6IhgErihHXaRMzrBn5v+hrsgQw7ClbcRNLCYmjVsQMHPjX60e
+	 yabVrGal8jgZx/K084p6gHf0Ycu8gfLlrbeRVyDoNRc7b9T8VKVgwhDUZ74pTz09hR70i
+	 NlrNPFPkQn27usPnqYVU5NMDFnV6wNQuNa8+4g77Ad0HMw6jFsIHr9RIsPGv0qFeCTw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796823668;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6maOKrqM/5zelpCIBbqAe1+7f/H+DKscxFVDAH6jnog=;
+	b=ML/mArGMAuyTo85oW/EkY+bwSHZxstNDP2W5nxFg08WSvWeGAnh8AduaFdUaLUNRRFT5
+	 dl82YNlo1N05KVA0uLe3TxlW5rKIqwVYS89V62CQPs7xFR+EbpEVNKnbHjK8trL3PVOfy
+	 aGp3/tGXZW5RCSm1CqMx8RvXS0X4eJjmmZjFwi4t++56c8mHD/9Qg1RqcltqzHDglH9Im
+	 zKBw3DKDFlzG8lGY4jq8EeaKugOHjicYUR3CQxB0qDmYu0NriL73ghLaA2cUmRbo6mbcw
+	 QUHDx7lrZ7L1aIwkzZB7ZWGMA5cY0aLyiwwhVbqspPXcL/CZtHKXrSDNfwn29ObNg9Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E9760A3811
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:41:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16E9760A3811
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HkbhhlR5
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-389abda70cbso1166593eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:41:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796823666; x=1797428466; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Zqe82R11yQMRH888cs2+dvvz+kiVwQJDMwiAVCgqnIM=;
-        b=HkbhhlR570Ij1Fj0K/dyQA/mXdUaFHTJcmnbYm+PfvBKFeWX466YvzoKyMeU1bPjrW
-         ZiBQXmmlxv8VKcHD5XRmL8bDYtP71nYf7OSW+5zMQL1AcjDrmnO24NcwxPTlN6NUAbyC
-         c7kEyLj1g6D62afr8j79VJad6TLkGP7J88mN5MuuuG/TIfuY2lYk3gSvCr9Bd/vg1n5r
-         bUppdNolkKNhK3RbzmW01r6/5wnbvT3Zb1/F4g3Q+wwZZFB13nzdeKNzxg0R2H+Y9580
-         jqTY/Up8K1B0CzIcASUS0pTX1KoI/RS9PigbicxcVZMv069UkhfKh7OXiO3Dc6kH8rUv
-         jFwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796823666; x=1797428466;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zqe82R11yQMRH888cs2+dvvz+kiVwQJDMwiAVCgqnIM=;
-        b=ROHbib0XvQ3OMRMpcEGmyNyCH3Zq7Uxbuzygc+9rv0ylMb/Tvqx97pYK53LC8C3sRR
-         G1m/djbP9/6rCzEU+r0w2IFaw9q0Xygve5sS82Mcckt+T6F+/EWAGDnipQBtNiZ0ijE7
-         S4HsDCnj6Ir9IWZ/N9I37UXO+Znh7vSOya2phD0C3zqd9p7Ivq1dcuixjXudzTji8pj8
-         7QI6UvIIt33Zs9eDfMic2rw5p1cgzRS+cJKYhnsT8kY8YYx5HterNPtc77S0QzfAwGE+
-         QZ5UVmhPN6xG0MQFk7htZIwFuZ8V/m3qnoN9SlvylIMafCqBR440pyavuop8GFE5aFnL
-         lFlA==
-X-Forwarded-Encrypted: i=1; AL+hErECAYfDscfl/39YsVSCwjXQbS7SkwSUgk1L0vMp5Tl5qbG8DBnA9uW3az5tC0onByG5HAhObnXYAEvCEto=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUv77SEFEOkzcGwph/3fSfGWZhTQzBHpraVbGdS1DDJdfJb1xg
-	P6rnaXTNgif0dkbALLv5XicINBAsXurigw9+S1tX4gRBUOT4BaBRMWiV
-X-Gm-Gg: AZFdTZdd2pjHDH+tgbLNmy3YErmxWHwCkhhvBTxoo5AwZ/XZvK4T7Pcgkq68vBL+g5d
-	Ea077LFfXhyETGtUo6yYQjhg7qJdiLGz1juOvp8yvjncr0tq0VLmS5C5KDZR3dmjJqVz+bBbRDg
-	20zr9yiylP6A1+n0UrDvC6y2606VWr4jh5zk46Qk/6uVwuwva4WB6dbJ8rwkIu3Zn50h5gkyoDD
-	x8DT+rFhwPkKWjqfY1rh4Mc4TYU4faUtnLqYG0IAexpuDE4QwArtCTc98sjhVkfKp/HsznhLuQQ
-	CwhFlII1XzA9fiub2TZqM9+E5nMw7kP2P4GrMaQaku7F3/TMCYDnXXqe8jkMw30LdM3djDKtDOb
-	xN8c5BlhMpmBe6VpjnTwb8TcttY2sDJJaEHYzZDAc+y6+WLhrzupEf/UtNgQVFg+rOCcXRUxWwI
-	ps7QExbtP8a6mmOd8g4hTpkvkCjZ6rVE6DTnrQshET+fsIgyq0AC/9bNCbYbvtOCgpWhpayTtze
-	iXhv7rvt/w+eFZq60AzzBAxamEDEd4puofGEfsNina5C0QS5nSdJsPLc0iKbR0GcMqHC53GMa1r
-	0uzee3TBEbuM1M3DYf3gnc25IkGu6rkyxJxxptPAKkle36TGpKgjL47ltIPAZKVIa9Ysk1w+dBK
-	FeEwWBE/CUE+bHeQ2SaLIOx4f7A0e4iTlohli282Sdwj5vWrcgjExRy2HA+7ziAFsdNdIbBV8Nt
-	/sjb4hyI8BLJbsNhPrHso81Q==
-X-Received: by 2002:a05:7301:908:b0:372:32a1:b384 with SMTP id 5a478bee46e88-389bc63d25fmr2549630eec.33.1796823666155;
-        Wed, 09 Dec 2026 05:41:06 -0800 (PST)
-Received: from localhost.localdomain ([2001:ee0:8204:a678:ac50:3303:1047:e03c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm8341897eec.25.2026.12.09.05.40.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 05:41:05 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Oder Chiou <oder_chiou@realtek.com>,
-	Shengjiu Wang <shengjiu.wang@nxp.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Cezary Rojewski <cezary.rojewski@intel.com>,
-	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
-	u.kleine-koenig@baylibre.com,
-	Arnd Bergmann <arnd@arndb.de>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>,
-	amade@asmblr.net,
-	Hemanth Selam <hemanth.selam@gmail.com>,
-	Chancel Liu <chancel.liu@nxp.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Tristan Madani <tristan@talencesecurity.com>,
-	patches@opensource.cirrus.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v3 2/4] ASoC: codecs: cx2072x: Use devm_pm_runtime_enable()
-Date: Wed,  9 Dec 2026 20:40:23 +0700
-Message-Id: <20261209134025.1269-3-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
-In-Reply-To: <20261209134025.1269-1-phucduc.bui@gmail.com>
-References: <20261209134025.1269-1-phucduc.bui@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CA3581F00A2E;
+	Wed,  9 Dec 2026 13:41:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796823668;
+	bh=6maOKrqM/5zelpCIBbqAe1+7f/H+DKscxFVDAH6jnog=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=E4PB6J5utktTXFgKJj4bYH+brLKlOR53KHy4KiKey1NqpZI4n2TRKY3j1sgvZ6xKD
+	 l8vYgMmZ/Gu9K4tpRDi+SJU78SlP4y3A5JWVlZn7EyZBesTMmePLPN/mA2PYv2uHz8
+	 SSOJLiCdFvpi0on6FxHuLV0EyDL0P1W/Ys5f9oj1nHDpJgY4kFw1Dw1QyxgSlZQ2W6
+	 9EpHv/6ckUE/zI4PgTDD7T3JY+E/UKmnmJtfBf1LznVRUoweDPcvG1VBz0+XA0m8oo
+	 WcZXQgGmOHtjHXzP7A81EeLsxkf802qQJN+26dhGc+KZ1BkImP+hiX94VMBjmYqhjX
+	 tJEAlb785davw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0A86451989;
+	Wed,  9 Dec 2026 13:41:04 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Wed, 09 Dec 2026 13:41:03 +0000
+Subject: [PATCH 20/25] libceph: support one-shot requests to a given shard
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,61 +82,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-20-855629aab191@uk.ibm.com>
+References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
+In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=6503;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=ggnJpEUJychAHxanUQ4tCohIS+Ve6eAbRIDivGNQGlg=;
+ b=iT2yOCKeWrz3PHSnVXMJVbFTEB5Va3lGqnHu0P0Q1ooqU557z8lEhBCArZMMLMdrkV174sJPY
+ bU9DyNxZagPB27atzwc8zVVh2WDnlVtGw0asGQzHRX8aKz/FjJwskar
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-Use devm_pm_runtime_enable() instead of pm_runtime_enable() and drop the
-now-redundant cx2072x_i2c_remove() callback. Also enable runtime PM
-before registering the ASoC component.
+The sub-reads of an EC split read each go to a given shard and must not
+be retried elsewhere: if the shard has no OSD, its PG changes or its OSD
+fails the read with -EAGAIN, the split read gives up and reads from the
+primary instead.  Let CEPH_OSD_FLAG_FORCE_OSD send a request to shard
+r_t.ec_forced_shard, and CEPH_OSD_FLAG_FAIL_ON_EAGAIN complete it with
+-EAGAIN in those cases rather than retry it, as Objecter does.  Such a
+request keeps CEPH_OSD_FLAG_EC_DIRECT_READ when its PG changes.
 
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+A read that is planned for one shard is good only where it was planned:
+r_t.ec_forced_osd and r_t.ec_forced_pool name the OSD and the pool that
+the shard was chosen in, and calc_target() leaves the request homeless,
+to fail with -EAGAIN, unless that OSD still has that shard in that
+pool.  A redirect fails it with -EAGAIN as well.  For the redirect of a
+pool migration that is what Objecter does, and the migration watermark
+is left alone: the primary's redirect of the retry moves it.  Other
+redirects, which Objecter follows, don't reach such a read: tiers allow
+no reads from shards.
+
+Written with the help of Claude Code, an AI coding assistant.
+
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- sound/soc/codecs/cx2072x.c | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ include/linux/ceph/osd_client.h |  3 +++
+ net/ceph/osd_client.c           | 56 ++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 56 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/cx2072x.c b/sound/soc/codecs/cx2072x.c
-index ee6abe6eddca..0ad205dbcce4 100644
---- a/sound/soc/codecs/cx2072x.c
-+++ b/sound/soc/codecs/cx2072x.c
-@@ -1672,22 +1672,15 @@ static int cx2072x_i2c_probe(struct i2c_client *i2c)
+diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
+index eb7183c36d3c..26bbb6fb192f 100644
+--- a/include/linux/ceph/osd_client.h
++++ b/include/linux/ceph/osd_client.h
+@@ -236,6 +236,9 @@ struct ceph_osd_request_target {
+ 	bool used_replica;
+ 	u64 ec_read_off;                   /* the read of a 1-op request */
+ 	u64 ec_read_len;                   /* ditto */
++	int ec_forced_shard;               /* for CEPH_OSD_FLAG_FORCE_OSD */
++	int ec_forced_osd;                 /* ditto: the OSD it was on */
++	s64 ec_forced_pool;                /* ditto: the pool it was in */
+ 	bool paused;
  
- 	dev_info(cx2072x->dev, "codec version: %08x,%08x\n", ven_id, rev_id);
+ 	u32 epoch;
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index 3125c6069dda..b9a942b4d67c 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -467,6 +467,9 @@ static void target_copy(struct ceph_osd_request_target *dest,
+ 	dest->used_replica = src->used_replica;
+ 	dest->ec_read_off = src->ec_read_off;
+ 	dest->ec_read_len = src->ec_read_len;
++	dest->ec_forced_shard = src->ec_forced_shard;
++	dest->ec_forced_osd = src->ec_forced_osd;
++	dest->ec_forced_pool = src->ec_forced_pool;
+ 	dest->paused = src->paused;
  
--	ret = devm_snd_soc_register_component(cx2072x->dev,
--					      &soc_codec_driver_cx2072x,
--					      soc_codec_cx2072x_dai,
--					      ARRAY_SIZE(soc_codec_cx2072x_dai));
--	if (ret < 0)
--		return ret;
--
- 	pm_runtime_use_autosuspend(cx2072x->dev);
--	pm_runtime_enable(cx2072x->dev);
-+	ret = devm_pm_runtime_enable(cx2072x->dev);
-+	if (ret)
-+		return ret;
+ 	dest->epoch = src->epoch;
+@@ -1878,7 +1881,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
+ 	/* OSDs drop direct and replica reads sent in an earlier interval */
+ 	if ((any_change || t->used_replica ||
+-	     (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)) &&
++	     (t->flags & (CEPH_OSD_FLAG_EC_DIRECT_READ |
++			  CEPH_OSD_FLAG_FORCE_OSD))) &&
+ 	    ceph_is_new_interval(&t->acting,
+ 				 &acting,
+ 				 &t->up,
+@@ -1937,7 +1941,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		t->peering_crush = pi->peering_crush; /* struct */
  
--	return 0;
--}
--
--static void cx2072x_i2c_remove(struct i2c_client *i2c)
--{
--	pm_runtime_disable(&i2c->dev);
-+	return devm_snd_soc_register_component(cx2072x->dev,
-+					       &soc_codec_driver_cx2072x,
-+					       soc_codec_cx2072x_dai,
-+					       ARRAY_SIZE(soc_codec_cx2072x_dai));
- }
+ 		/* a direct read whose PG changed goes to the primary */
+-		if (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)
++		if ((t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ) &&
++		    !(t->flags & CEPH_OSD_FLAG_FORCE_OSD))
+ 			t->flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
+ 				      CEPH_OSD_FLAG_LOCALIZE_READS |
+ 				      CEPH_OSD_FLAG_EC_DIRECT_READ);
+@@ -1956,6 +1961,24 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 			}
+ 			t->osd = acting.osds[pos];
+ 			t->used_replica = pos > 0;
++		} else if (t->flags & CEPH_OSD_FLAG_FORCE_OSD) {
++			int shard = t->ec_forced_shard;
++
++			/*
++			 * That shard only, and only where the read was
++			 * planned for it, as in Objecter: homeless, to
++			 * be failed with -EAGAIN, if the object is in
++			 * another pool by now or the shard is on
++			 * another OSD.
++			 */
++			if (pi->id == t->ec_forced_pool &&
++			    shard < acting.size &&
++			    acting.osds[shard] == t->ec_forced_osd)
++				t->osd = acting.osds[shard];
++			else
++				t->osd = CEPH_HOMELESS_OSD;
++			t->spgid.shard = shard;
++			t->used_replica = true;
+ 		} else {
+ 			int shard = ec_direct_read_shard(t, pi, &acting);
  
- static const struct i2c_device_id cx2072x_i2c_id[] = {
-@@ -1717,7 +1710,6 @@ static struct i2c_driver cx2072x_i2c_driver = {
- 		.pm = pm_ptr(&cx2072x_runtime_pm),
- 	},
- 	.probe = cx2072x_i2c_probe,
--	.remove = cx2072x_i2c_remove,
- 	.id_table = cx2072x_i2c_id,
- };
+@@ -2761,6 +2784,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 		}
+ 	} else if (!osd_homeless(osd)) {
+ 		need_send = true;
++	} else if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++		dout("req %p fail_on_eagain homeless\n", req);
++		err = -EAGAIN;
+ 	} else {
+ 		maybe_request_map(osdc);
+ 	}
+@@ -4363,6 +4389,20 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
+ 		WARN_ON(1); /* MOSDOpReply v4 is assumed */
+ 	}
  
++	if ((req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) &&
++	    (m.redirect.migration_wm || !ceph_oloc_empty(&m.redirect.oloc))) {
++		/*
++		 * A read that was planned for one shard isn't sent
++		 * anywhere else: it fails with -EAGAIN, as in Objecter.
++		 * The watermark of a pool migration is left alone, the
++		 * primary's redirect of the retry moves it on.
++		 */
++		dout("req %p tid %llu redirect, fail_on_eagain\n", req,
++		     req->r_tid);
++		complete_request(req, -EAGAIN);
++		goto out_unlock_session;
++	}
++
+ 	if (m.redirect.migration_wm) {
+ 		struct ceph_pg pgid = m.pgid; /* struct */
+ 		struct migration_wm *mw;
+@@ -4406,7 +4446,8 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
+ 		goto out_unlock_osdc;
+ 	}
+ 
+-	if (m.result == -EAGAIN) {
++	if (m.result == -EAGAIN &&
++	    !(req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN)) {
+ 		dout("req %p tid %llu EAGAIN\n", req, req->r_tid);
+ 		unlink_request(osd, req);
+ 		mutex_unlock(&osd->lock);
+@@ -4593,10 +4634,19 @@ static void scan_requests(struct ceph_osd *osd,
+ 			fallthrough;
+ 		case CALC_TARGET_NEED_RESEND:
+ 			cancel_map_check(req);
++			if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++				complete_request(req, -EAGAIN);
++				break;
++			}
+ 			unlink_request(osd, req);
+ 			insert_request(need_resend, req);
+ 			break;
+ 		case CALC_TARGET_POOL_DNE:
++			if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++				cancel_map_check(req);
++				complete_request(req, -EAGAIN);
++				break;
++			}
+ 			check_pool_dne(req);
+ 			break;
+ 		}
+
 -- 
-2.43.0
+Git-155)
+
 
