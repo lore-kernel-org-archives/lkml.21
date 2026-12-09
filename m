@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796788216;
-	b=nmyqnM3kpLuMTJ2SFaGuRSX1itVMV/st2Ij1A33oFivBV1ma9N0toRiO5JKVvQ7S3Vf1
-	 bAcyn9em7YxG1G9jt4ZJkv6WU0uEINe/Tj2UcfrtWsnBBH6cmmlnP6mfscHYfituUD/JG
-	 e4y/1r7BaOoF91Xgj1r24OIUQ+HPcVPOiaTNm5OcCHt781XWgiTOIF1C9B5xFDOFybYcM
-	 rG+q+dSg54nOtAFxgf/+ng2V9jpnCh+1F5NV92UM03aXcFXl2Sz/w/QBxHa0ZJJQfeLSw
-	 hSR6NqM2i6M5S3QEVOvqlStj/dxh0sm2j60sezkH5U9usXVfN7fUtI9cWXs5p9za7+Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788216;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=WdV8ibcOxDS2xRqqFqxqi5pJmR0bxstfycXiTwi461c=;
-	b=OtzcabhwX8H0qC2B+i3t5/m47/B0Vm6ktL2qN3H0di4MJAXsxXLR4hD0iwXPQAbaI7Mr
-	 Vj+RVDZ+RMQVHAIOE/8muthx8JB6QwxZo7XSWCTOGfVpJMrnIWm26WPfMulac8+kEUFx2
-	 ipxQ8MTKWmCWoWrbjb1xY4s83mlDroqXdqBV18mpFY7MvbdPG151EPEIwqKpUlOTNheP5
-	 wFq3jOl+PmbHY6DqtAjR8xEcm8KIbtD2Sg5sdMaN6a5fuWtA5zl8uChrlcUNtCim7KIbq
-	 hl30HfF1yQ/gtNtJFBLpENUdxAhyREhT6ChillVZo9e986uBK9Zl8uDKb9lMogVwByw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpAS077e;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA76606A31D;
-	Wed,  9 Dec 2026 03:50:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YpAS077e
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796788216;
-	b=pZAjxDMem9buCO8MR/VfCH70OiGJ4H80w7bSAmciqnzFh6wfLPUyNnQZdTYzD3UYMmWm
-	 YlOxdlgera1E9XrOS3oX3EiyBR8BzRCtLxzG2C5MuuGqzgEEY4Su3gh1yZqvm5ogBN22y
-	 /8/Bx6kkgTxGMUaJsE+03waGB9YIlCTH/HhNp0qropBKLe7igC20klSYsPuvSVzUcU5F8
-	 K3JZiJ4vCiGvQqqRLLefGbitexlSpGTi79zxNrMyX9tgZ3q9nfoGRx0oGoSDfV0cgMgLB
-	 QUOvLOCCs0Dam2pkD3Jc/2zb7ad+X2kE1FHgyNk7c/J9XEgFtOrqnB+Tc4IwPB23k5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796788216;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WdV8ibcOxDS2xRqqFqxqi5pJmR0bxstfycXiTwi461c=;
-	b=riK8UsHSNrmSMOga/yKOwjMh+SEtltCtWYnCpjxY7F+qlsB+Y8xBMQCT512cQ9LqqWDn
-	 iBL8upbh8NKwgIKNMjP6/lOMhgnhUObJ2i3bu/fZhl5WXUj0inZgwatVNes2F2Iss16hm
-	 2qEWi7cELQ2X2RK9KPkioeLz9/3LHskgjtlkHdOlac1HeSKwGvSonutXE7rxc+snba6JB
-	 qHAU7NdxwFkJZY244KzANTh6cEOG/eLAik0BGEIetUkrWZRlmNcsd2t/teAVSS/UR5Hs6
-	 z6ob15s0CTf8k+WPlp/J1R+/Zehko2twJPD3c+XWWbQu7ZTLW9D4b4Ay4/JhxzNG40Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796788417;
+	b=fdqaCSJZc5iAkQxptvfNFZDhpJGX1A8M8NmYdXHVmPCiRg9dUYEx0sWMpxocJbBDAXa4
+	 pdzX2ojsEg/WCgXPYmgsRTV1HNGW4SklUmwht0KMf2gNDdKdawOXcZ8HAlgF0h8vcm7nw
+	 bq9p5fyKYqTXWaS379UWggVi8qWR6zxbvsUvvmMX7O/q/8VmVgNL+32BJFCBD/BaHphPq
+	 xqGFjl7Z8BpHZOcwesc0MuKLxl9QmLsSnJRMwmkSk5FIlQic6pVV/BuYYXEOBdcK+eYyr
+	 C8J1aYNu9qhkHtj6gqW8BULYspolQ9TU6W8IZgpZlXOAN1/+Mbu24dz8iMKMq0WTdtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788417;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=dlGIFa/2fbzb7s/iWddhmjWBPYPjOvjXrQU3QJxHk+s=;
+	b=4qezdNz5EBuFJg/K1zjN424Q0KQc4MCX13ek2JaJm4TVAiIPAwcnKMZMZ56lp/sl59Mj
+	 EC+JUxYDK+4RP5mmnYVdvxayfw8H3hRUp9yuAxwGkm7qxa/qWAsZGsL1DZLwAwOqGZDqb
+	 4y1pVq+9luXKGjw3CeWtdVPM6FoJblMHSV6OVdSJeuvknM/YEoRqfcYVewNOBPuiimFTc
+	 CtamJhaQw87Cp+eDiAUSLBeg16Hi+pl12l80GrtMwqtoLIEd2nlgWy+y+jE2Ptxi21101
+	 NhUAO+J4nI2bclyaEZ2VJ7HXJjTYkgrUpkvEVkza07DL1LZdG3gLNZO8nPcEeY9TzUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FQ99shle;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A217E1F0092B;
-	Wed,  9 Dec 2026 03:50:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796788216;
-	bh=WdV8ibcOxDS2xRqqFqxqi5pJmR0bxstfycXiTwi461c=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=YpAS077eOcraV8ZFqDrLwi3n7IZq/ztkFtjHKq+AOAvfzluEbFnBhxcGLxxEvdssJ
-	 a5xmMlEGbRl+g9ephH59m9m4qVcey+b3yCzGQfMlxDsrjeQMA0ZwLz7dOFtEQJTytb
-	 u61XI0sQI28q7bBe3UuqcqHTVskt0uDiViWPoEoxtmkvxy26XTCAvhzAavjHUXAn/h
-	 pRVgsdczrkmxld7LU+Rpuz1fBZoHpycjmeIKgruvGxOmjXCHNmyz5sbbbuZPSgJTZv
-	 LNj1jlh/0xTq2H77Rq8eOMkdQ/xmVNjYHhSRcpOE1m8w5UayNbRbgOJW5g/b0zkb1N
-	 yyuEcOzdHDB1A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 02C24516D9;
-	Wed,  9 Dec 2026 03:50:15 +0000 (UTC)
-From: Myria Sarvay via B4 Relay <devnull+myrialsarvay.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 14:50:13 +1100
-Subject: [PATCH] arm64: dts: apple: t8112-j473: Add wlan/bt PCIe device
- nodes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B3E606A31D;
+	Wed,  9 Dec 2026 03:53:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29B3E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FQ99shle
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8L0sGI1895871;
+	Wed, 9 Dec 2026 03:53:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=dlGIFa
+	/2fbzb7s/iWddhmjWBPYPjOvjXrQU3QJxHk+s=; b=FQ99shledTdFITEn7FgTjH
+	VpmHJyyTsMBG7yAHCC8N9jfuWV9PWYJh/BPqiBTx+tpYPRXQ+BO1W1ukdGep6ZBL
+	pOTqM2JYmcJ3XtgDNCXEtm1XuUtn3/4R2OJz1F9zYtl0P6trK4twLNK6j8Drc9g4
+	oEFk6X/bJy8dcDwj0G7CFfBI6K/pCPyjaf6EGIpFB5S9CZvCl6GwQI8jTL5Vaqrg
+	uWAJnE7anJxItvZBsQf654QYCiZGwqQ9Ni3NgYhNOEQale+KnZv7LXs6N/P1VJdc
+	om7JEEo0aZLdUoTRJIRP7X9FQ7Ap8AhLnF0r2xQSh8wa9XcGhEeM+tM0nzwCGVWA
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78udvbs-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 03:53:19 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B92QO023960207;
+	Wed, 9 Dec 2026 03:53:18 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jcwavwcs4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 09 Dec 2026 03:53:18 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B93rIIq9044874
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 9 Dec 2026 03:53:18 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2B3D45805E;
+	Wed,  9 Dec 2026 03:53:18 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9B0D15805A;
+	Wed,  9 Dec 2026 03:53:17 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.176.108])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  9 Dec 2026 03:53:17 +0000 (GMT)
+Message-ID: <a24811139ecb657d3554f5e431c68be832a98bee.camel@linux.ibm.com>
+Subject: Re: [PATCH] ima: allocate the new hash table before detaching
+ staged measurements
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Cong Nguyen <congnt264@gmail.com>,
+        Roberto Sassu
+ <roberto.sassu@huawei.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+        Eric Snowberg
+	 <eric.snowberg@oracle.com>,
+        linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+In-Reply-To: <20261127075732.252471-1-congnt264@gmail.com>
+References: <20261127075732.252471-1-congnt264@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 08 Dec 2026 22:53:17 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,95 +100,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-m2-mac-mini-wifi-v1-1-6a2e0c0e7783@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Nyw6CMBBFf4XM2hHa+ORXDIsyDDLGAnaKmhD+3
- SouT3LuuTMoB2GFMpsh8FNUhj6B2WRAneuvjNIkBlvYg7HFCb1F7wi99IIvaQWNseddTeeCbAt
- pNgZu5f1LXqqVdapvTPHb+RuBH1P6iqsGtVNGGryXWGZOXSe5G8c7ow6UNxGP2z1Uy/IBclRdt
- K4AAAA=
-X-Change-ID: 20261208-m2-mac-mini-wifi-11294bc90c2f
-To: Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, 
- Neal Gompa <neal@gompa.dev>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Myria Sarvay <myrialsarvay@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1590;
- i=myrialsarvay@gmail.com; h=from:subject:message-id;
- bh=O6nyZgs6d0LQYMlUARYenIDZI5mvogk0GTtflfa/KBU=;
- b=owJ4nJvAy8zAJRbk4iixYu2/l4yn1ZIYsiXOf915Wz9woVlamfyFb1++3NzPca7yn0z7jz2Wl
- Sb/4pM/ce/sKGVhEONikBVTZNE3TdOezNZwqXSZ6xaYOaxMIEMYuDgFYCJGixkZplZ5+TxY0BJr
- 4pX7kevQjrw8g67SshmrDKylnXlY20+fY2S4Yp+1sqBpGcOa7s233DVfWv1XOiflIXEl7Iiv8B+
- bW+0sACzaSko=
-X-Developer-Key: i=myrialsarvay@gmail.com; a=openpgp;
- fpr=2F35662B930680D275A645B452444118A8ADFEE9
-X-Endpoint-Received: by B4 Relay for myrialsarvay@gmail.com/default with
- auth_id=1027
-X-Original-From: Myria Sarvay <myrialsarvay@gmail.com>
-Reply-To: myrialsarvay@gmail.com
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAxMCBTYWx0ZWRfX98B/vP9/r8RI
+ yNICyDD3/ZJZJx6M4cbdAE1ycGs/cA/ZK9Eh8bqegVLWTrf93ffPJbc8OJXd7Cc3V0f+QZKu76d
+ EGysnrZJM0nheY4AfdupBh+Gdpy+7ifMOFWlHKfNL0hF93FpexQp5gYNhibF+Cwn0+l7dRVxblp
+ eC8K/vzvwweOcxrJzsjXEkZH+GsYPLJnGxXaPD9zD4cPmH6KZ8qiMuw8k2V5HxMbQrP+AfT5NaB
+ AlwFYgH4Q78UFkLoljDBEe1kN0vHxDX5htNxi6HCts6ajl5JsKqXn0SnXDtztmOiNZ1myhibBqj
+ y0ysAKsrDz1DTJRu3Bp7kWjFuyr5jq2jNAOcGIua3ZQh7B62I/F8ELi9RxS9q/bt9FTRsPbjBpd
+ COMZA3faJD3xd8dAc8RvFHIuGhODnv6B2uCcXiadurJrdEaO7eyJUGEbp1hugP8kf0rN6IjLg+7
+ Nbm3t1Yjom7lu/KtRSg==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b18d0af cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=pGLkceISAAAA:8
+ a=lcAAyXrFifh1x_cA0RUA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: ywjTzagCnEuHP-OEe-9B0MmvkGorNXtU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAxMCBTYWx0ZWRfX1lgyctnQcJ1y
+ iivezisH+vxWFo88BaNsIrunNGBdVVA43hykjy6eKTBNFPsmbL6S8HMYEtk2qLBVupJCgeYvL3n
+ aV+q9vjsVQa4bOoT4PeH1JDgT4DKFpM=
+X-Proofpoint-ORIG-GUID: 2lSe3Bg_pUDv_BCXjlxnxf5BV3EO_L50
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1015
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090010
 
-From: Janne Grunau <j@jannau.net>
+On Fri, 2026-11-27 at 14:57 +0700, Cong Nguyen wrote:
+> ima_queue_staged_delete_all() moves the staged measurements to a local
+> list and clears the staged counters before it allocates the replacement
+> hash table with ima_alloc_replace_htable(). If that allocation fails, the
+> function returns -ENOMEM with the entries already detached from
+> ima_measurements_staged and never freed, because ima_queue_delete() is
+> only reached on success. The entries are then on no list, and a retry
+> finds nothing to delete.
+>=20
+> Allocate the hash table first, so that the -ENOMEM return leaves the
+> staged state unchanged. Both steps run under ima_extend_list_mutex.
+>=20
+> Fixes: c26d9d9246cc ("ima: Add support for flushing the hash table when s=
+taging measurements")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 
-Add the PCIe WIFI and Bluetooth nodes to the M2 Mac Mini devicetree.
+Thank you for the three patches:
+- ima: allocate the new hash table before detaching staged measurements
+- ima: free the restored template entry on error in
+ima_restore_measurement_list()
+- ima: free the rule label list in ima_free_rule()
 
-Signed-off-by: Janne Grunau <j@jannau.net>
-Co-developed-by: Myria Sarvay <myrialsarvay@gmail.com>
-Signed-off-by: Myria Sarvay <myrialsarvay@gmail.com>
----
-This wasn't sent earlier, as it uses the BCM7388 wifi card, support for
-which was only added recently.
----
- arch/arm64/boot/dts/apple/t8112-j473.dts | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+All three patches are now queued in the next-integrity branch of
+kernel/git/zohar/linux-integrity.git.
 
-diff --git a/arch/arm64/boot/dts/apple/t8112-j473.dts b/arch/arm64/boot/dts/apple/t8112-j473.dts
-index 105a9d118980..3c18f686ea9c 100644
---- a/arch/arm64/boot/dts/apple/t8112-j473.dts
-+++ b/arch/arm64/boot/dts/apple/t8112-j473.dts
-@@ -18,7 +18,9 @@ / {
- 	chassis-type = "desktop";
- 
- 	aliases {
-+		bluetooth0 = &bluetooth0;
- 		ethernet0 = &ethernet0;
-+		wifi0 = &wifi0;
- 	};
- };
- 
-@@ -48,6 +50,23 @@ &ps_disp0_fe {
-  */
- &port00 {
- 	bus-range = <1 1>;
-+
-+	wifi0: wifi@0,0 {
-+		compatible = "pci14e4,4434";
-+		reg = <0x10000 0x0 0x0 0x0 0x0>;
-+		/* To be filled by the loader */
-+		local-mac-address = [00 10 18 00 00 10];
-+		apple,antenna-sku = "XX";
-+		brcm,board-type = "apple,miyake";
-+	};
-+
-+	bluetooth0: bluetooth@0,1 {
-+		compatible = "pci14e4,5f72";
-+		reg = <0x10100 0x0 0x0 0x0 0x0>;
-+		/* To be filled by the loader */
-+		local-bd-address = [00 00 00 00 00 00];
-+		brcm,board-type = "apple,miyake";
-+	};
- };
- 
- &port01 {
-
----
-base-commit: ec881cf8b4bbf8b82d08cd8417e5657ed5bf8ee7
-change-id: 20261208-m2-mac-mini-wifi-11294bc90c2f
-
-Best regards,
---  
-Myria Sarvay <myrialsarvay@gmail.com>
-
-
+Mimi
