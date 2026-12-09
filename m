@@ -1,122 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822749;
-	b=YYmeF98Vj9P6Ad4HcZA7KRlgqe0WPdgIuCo66ylPnotx4297FiRqFbUuR6pxOBUaqC0P
-	 V2vTUJ6Mk+nkERmZ6gaFRmxxYHzzkCbufMHAyPBmHV2BcNFkHK1DbfDq2TFZf1sx3rlQ1
-	 HLM8PPZp+T5qkKLcJVzaeKVOc+X14jwrAF5HtOjvNnUfELkmyf3C8/8upW88arL2i1q/N
-	 VHnR92qb54lF4pyBgP/Y0/5Doj5c4H7cFUltpkTAdVZ4FnrjG3zKYcfvuQlJG4ysWjsaM
-	 j42u5aaFzq8Dd4dKu6KwaBvMpcZwDV/tn6EwkMb6N8mZqVULXfmQQepF5Sdm74rOyEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822749;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=kIP7DEniR5Wjq9kCrROZzcsFI75UsQqtFu3RlMmPYew=;
-	b=ynwnL10CjOcgcJ344RqP3a55iZpz08Y4Vh//1KtHRLG+5KurfJ6qtHffvjcjhnOr3QVj
-	 pUEk/gRNydm4L1vGKoW2KgV8aQtvVxOPGPLW7gt9dTv+PAPUDOHU+vec0hQqSI096LwW6
-	 0yq3KKCFnhKJM04g0yWZIXWcvAyNkMkO01s8DKgDlbHuo18NOVJQ5Szu6nvNhXVHG7Phd
-	 nPwA2OQVfLCn9cNv6VKyDDBbyogz0uYXUlLB6L8osVx9Fslmpm5Se1X/mHJQDfwNU4Wdj
-	 +A9FesjGAhNNwd/eqeceLBvVQBUencolY3LAh0CjdyEmqi0eQi9Kvv3cJ6DzzzPkRRw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IqrRjzrP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kswtgyvh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796822769;
+	b=ZTjswia5ljzusjv3bDzlf/B2if6NjY9mzYXng+v9XsUDpm44Bp5Wlhoc0+Hd45wHpUoq
+	 MnKIibk4HVWJZVp/hQoDdMawXrsTF6/6+hH4E3ttUuCG5hjbWCSBlm8c5a9ldqe1lB2+M
+	 eCeDV9/JsU96HFPU8y1OfmW7OmdhJlzbsUhPPWHp9meMzNjnoVlTtU/w1snG/ehdD9b4X
+	 3gme5LLbeJrOSOZc5ZMqFhY4lsDuu2NJYkU8EDbBN53XHdvuxv4GdJn08Dh9uiTDaAGlC
+	 E4qrkdbG7MGW/3LHMIZKNBsoKU6lx56/izkkaU6jGYtedHmdBiVCsc5IJGzzEwW4cpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822769;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=//hRdou+stHdzRg0mx4P61ya4W9rV+TQOux0kYXPcUY=;
+	b=DlMQQGp/xPphMPOZhCrueLvUGpqrFx/nHekRMbrnqH3cU3xfkX+y0YfCzOdeppRdW21g
+	 lw5vzpgcLC0mh7dcRsSz4TtNrknkcaOoQm6aAO241jg5HcwtAhydYxhCEKyvi4pXDhXyE
+	 XdqRaxUoPkTq2h4YASHMesbQh4cWp+N+M1wtjPEEiV60uIOyDxHZ4H7djdX3GiqvuPTRA
+	 sYigkbPL89jNanY43JgeRyFaWKHVWOsE98RNVhyjC00EjK+xupqtDBN7aoBCeznC1Q9F7
+	 nHxrgS6It32+DvGOH+mWvC+pwKuzpF3j+CXVWohIq2GD03vdUwAaAZfnXe8IouVau3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cy9YZ/Fl";
+	arc=fail smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B9C606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:25:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B9C606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5530606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5530606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IqrRjzrP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kswtgyvh
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASKrT423116
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 13:25:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=kIP7DEniR5W
-	jq9kCrROZzcsFI75UsQqtFu3RlMmPYew=; b=IqrRjzrPHAoqggljv8EARyyaBoX
-	J/sT0SebgHHrKJry+yRbbMuMOdux+dAUNbUfJon1JtUpzoKW0C1imjZOcB9DC50m
-	gV5XJURFMzAbihG5YTTDaMHUV2IK8JxOEgchC5wwp0F+L/1HmSbYms1jPvJLPIo5
-	QLhqX3ia+3M0Xt/ZpUVlD0e4mAwBryc6LXveP9C3StkT4mygKOCl2Khlvps1zlKl
-	p0/Y6Tpjy3ybccv5WjA2EzHM4WMiGmtiJauecJ06X/p1PWZARECKZaN8rH+AqxJr
-	FamFfhQ8bxSxMnnx48QOJaBj4ViLaeJhtSW3dzjL1KRtWTfqmioelnQDE2A==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqbv3v4x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:25:48 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55d2f5f1e1dso13023251cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:25:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cy9YZ/Fl
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c00c727a26so93802e87.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:26:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796822767; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AyRhnU1D+lj5gLS7+yLwDQ0N1C/LqfwadVKPQL4Dm5UssmaHYhRVHfNVcVC67fJAS3
+         DS70P8GuxY9dgezFJD/qCAmpISSG2g84c+QfmU59pYBUCVSITmhguf8wkDgK5AXQ7e1w
+         rukMhl1VBHc6G3yFq1zXrxM5JYf1kXm82oceXtfzs7taPVt3Kx+G6iCkuyvMGkpTe3Pd
+         Fed12zfD+9x4grK/wJYqupsYym6dNCsdT3TV2q2f4okxI7CyXrBrVaSEjdqIT5HFVLiE
+         n7nh0wVUWeiHf49cPAmoh0TkvFcU157gjZaK91fHU/rCXsZo5GrD4YPwzpRRCPUODSLf
+         nBlQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=//hRdou+stHdzRg0mx4P61ya4W9rV+TQOux0kYXPcUY=;
+        fh=/7RAQ7+VqRzvtwYtnToIgPwY4UO+9T6s62teZh+R1ZI=;
+        b=iazlW43lojO67CuiPi+cQ/fuV5eqG8+tqkhILll7EUMpBWqbijDH1cgCNV4pZuEt2X
+         ij1Ix2ROgQ3k5pG8vU7EXi4J+i0IjbiQkQdJUte2a7yrEIdzt2ALa1viVTjNKsttzUHz
+         imVbwQ04GaMKX98k1LXDyJ/oB/QoXYdza6O25GcIa8X/fQLeRreT6vs9q1qIqANTawc9
+         ahJc+qDKbnWeY6P7pxQFhUPsJQucWRa1aXSUVfnmKIgj5fOyUw76Mwtlo0q3xv0HK8vy
+         APecIY8rgJ49Eo6V/rUmy6xrxRmcNimwseUEd/S7y4FG5YaXUlyOEW2Yr0Roz9ea8lc5
+         nN/g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796822748; x=1797427548; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kIP7DEniR5Wjq9kCrROZzcsFI75UsQqtFu3RlMmPYew=;
-        b=kswtgyvhbeF3YvAAgVuDMHuAhyn/m0nAYO5aVLMqe6X7Zpkm7F1wHvR1efnPss6+cq
-         23rqv5Lrrc2MdcWB5VwKfTKPKfuCNJ99OcmrKpaKy/iCEzQNEF/o0hHMs6oW8cHdRH2U
-         ipVvdatPro04nmnR9qpYY1nXoA+DSaH3NOC5kHoctTapdk3js2dAUNbB+U0FtNqMHfOw
-         hnhPdGoSrwYA+NabXny4/FCDcJ7mP4HVEE0S1o85iwNh/wWEbVnk3+sUkv9bIGfgoAh6
-         21C0+NbT2/zpVqoNCAqilwuB+/3AMvSQB3JClkxdZ7kCSx+5xc0K0D3IvmL+RSI8JBjX
-         +vSg==
+        d=gmail.com; s=20260707; t=1796822767; x=1797427567; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=//hRdou+stHdzRg0mx4P61ya4W9rV+TQOux0kYXPcUY=;
+        b=cy9YZ/Fl19wVqOZHph3Dy9qJI6gMylc3v9wvdeaTh6OK17PThfCdgvGkuQcCPlTcps
+         5CSklXW7CYtQJv71mojF6Byd4GXLGFd4YJVZCqs01KHJlgt+kqGATSHhjliNA8fsWYNW
+         86vr79NFeQBRQ6y1RLsqbNb6KBWLeUeK/2/eNPFq/oZUZ5YjincsK4QAS7sKXGLhBDGp
+         Ux7Dz/NAx9oF83wQFCkZuBMbki5NXpw3RUEdm1sKExO7Oek6oj0EixUqjnwuMNV5fe2i
+         CodhB5Mq/HunDkevRw7QB75W20eB9rjHq5UYLqrQopogL4hSeIkBGjQQOlSLBo5XVtpn
+         yLAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822748; x=1797427548;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kIP7DEniR5Wjq9kCrROZzcsFI75UsQqtFu3RlMmPYew=;
-        b=S/jmWnslYbZ3+FUQdcvLgdOdV6yGyUUyjFEOuZ5GkUaY57W1KxWlUZ7iz9HcVHjEef
-         hoI7FRgI4qSPRagfKGnx7gR4Kt8bmaPYtLPM2CvJ1lj7ynaYqJm+LAyiwFe2h/Qq9eSe
-         etW+heHwfKNZLfztRr3tMs0+Ia2gQu5TAxq1E4Ik8lAQltpeo0fHTKLp+B1RguS4PISJ
-         ZikM6d1crUUnE+jjMUdVsvi1PiiLrnT40Rg8hgdoo7v09oqMgE5Eu6kbtZgDEAvI+RCq
-         v4OJrvs9YlCHeqzyPIQXd5CMOKIQtpFTK5xxnKkofLpfUlGTctTUivJGageY0kWTXbbp
-         TxfQ==
-X-Forwarded-Encrypted: i=1; AL+hErGn1/94mAjBbbtjvTNf6u+dL2/aVPDM0WicMnhc4fr0m4TmXHnDmqXbss8aWYRsHdRYLf9yLND2X1SN+iQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RZG3c7mqkKUjZ86GfNgOyz1DuVPEEsUVxOYqArFlev8cK6aFn
-	kcPVrOeBXAHZh97vs3CckWpfXpqfZeCTAvVib7nhgPpP6JIqMi4vhj2SN+H7lc2bWygG9/0Dja2
-	tPMMXIatQFYsTe5lx/+dQaemYugIcL3n9Df+bKXBLXYSAFs3taaNpvaqRwuBwhDoWVQo=
-X-Gm-Gg: AZFdTZcdQx5902n48Z35muTT0pS2RTE8F8aoJPQZrf5MxAoDHcXTlBI2pT4yDfA44+I
-	Yh3kHQaEIHr54VBrxysDlYdtTtX4p+9ffGnOLPbyInG67HeCE8sJcRWGaK7wEu2l9o3Uz0djL80
-	hhm5Jhpl8h9AfMsKk6ihUeRWYaI7dYzxLuyJThfw1xPAZoo5xfohPx9amR1E3FWJdanDgUZ3nYF
-	CjMlGhFvk9UUaBCiGeltxa5ZZJltcM4d/PbB78+rlGklxt6KXAJsUXuSkSMWMPnRPoX2Z8rR+nB
-	5iq4uv03jC5ti2a1Bqc4shfQwQsrBvdmqKg/NMCoXRol20KOT6fyygNBLF8RR1uIYgWixND29hC
-	s25r/H78FJz7d4t3PKwNyBAv6dKPQD89gAJN7D3glp+VTNq3/6un0OP+5o/I8bkYX5O2iGMj2TM
-	sYLZX7XYbCEZuOmN7PT2BR7rEuwyO37R0=
-X-Received: by 2002:a05:622a:2597:b0:55b:d0f1:1dd3 with SMTP id d75a77b69052e-55e7daa5d5dmr31134021cf.76.1796822747533;
-        Wed, 09 Dec 2026 05:25:47 -0800 (PST)
-X-Received: by 2002:a05:622a:2597:b0:55b:d0f1:1dd3 with SMTP id d75a77b69052e-55e7daa5d5dmr31133611cf.76.1796822747004;
-        Wed, 09 Dec 2026 05:25:47 -0800 (PST)
-Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66630454sm678873a12.7.2026.12.09.05.25.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:25:46 -0800 (PST)
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        driver-core@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@kernel.org>, Brian Masney <bmasney@redhat.com>,
-        Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: [PATCH 2/2] driver core: Fix use-after-free for devs in the deferred_sync list
-Date: Wed,  9 Dec 2026 14:25:25 +0100
-Message-ID: <20261209132530.168320-3-ulf.hansson@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
-References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1796822767; x=1797427567;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=//hRdou+stHdzRg0mx4P61ya4W9rV+TQOux0kYXPcUY=;
+        b=xIye3uXW0GgfS2coWst07R5BWfnde6z12N6kZcWEnZj8hwxGsCsjO0gybAiipHAWqT
+         vqdeuTW1skqVPyrUAoTtpDm6QLJzoca4+GiJBdVfy97ai0EU5BSvOMe4Md3osxJ8Wd6U
+         vwUbMyxRARyBgPxVPnlUDPlSBiaR5WsR6kSmnXIqyrDPYT9oJCzvikkGh7nMgAGh+bgp
+         5h/FnmX1QMjhaKzlkcYZasEpYEoqClGyCc4A0G6NymNgFpoT7LCHN9zN1XLRW/m6xP9E
+         SdCd0kXaYoOTupOQW5oH60Pi/8ou3Ku9HE1CIOQExizQlaZMUrDotlhhEZTZXpJ8rhqV
+         su6A==
+X-Forwarded-Encrypted: i=1; AL+hErHBleM6RYJNfoMpFEDqKcMUwt1fyhcjKjRuYPnh8Y6oxNCxkduS8snuy5tp50mCSfdM6zvalW5pRWbbEsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBZ6IR2tCN1pKLNzEy7M55adMqcdDbjh+vma+ek+TUVk82lSMt
+	pH827Vmo5QOwW0A0CPeJ14kSI2qHJnJuUMCc1djsgTAzVAmtCYYCHM3M2a1u3C9CZ3ERz8b7ElS
+	6MJyvem6r6XQdxsmS/YstEBeLME0QwNs=
+X-Gm-Gg: AZFdTZdQToM39/F2mmbPV22/TLECFJCay49LIIZItYkB3tV+pjTnDaMrxKUSjEv5Mhw
+	hliuQ93E5GzvWpq6/eH4oR7rYMVyffi1SZZWxJ+uSO8hBUmL0JoFsE3LzPgR+xBfj5azQbM+oBp
+	PC+1g/hogcSfjk7zZ8MgSTprkf12lJJGKPvjFvm94T9AV7HbAkXXGtcmez4NMcKlsJSygcNaXCZ
+	GKw8rP+OZWt4wJ9MjoD2kgQoF/cLB+vP0FsvwsLnZxDFL2pn4Bbaej8FvAoeEGmU5ZjTsTfcXHc
+	X6cJ36ZzvMBozG08Ju8Y4MKzQN3ypzsvWRwDKgkZ3uE/rw6yEa2EZ2+X5gwrsyAqyZnePZLUldA
+	8CdRU20SKJ3xd1iduBSr4HVL2RhfJZXKzIBYP7rVusIG6NQlu7hiS7wF0e50ZsVmM15WA4Ikp2i
+	tNZeESgzo2bhx4VzsBVtLhZkHbh2D06Gs32ycFBzHm9Akn64w1AddtqYFbpGQlBppzj4IBCMm4m
+	B7iZfOLkI6QPfqTAojY9DEJV/iCrXJt/mK7A1paju/ciBRLZINIZY0cG8zJ8EAYr3mEVFi4
+X-Received: by 2002:a05:6512:15a8:b0:5c3:a067:567e with SMTP id
+ 2adb3069b0e04-5c3b8592a65mr476230e87.5.1796822766864; Wed, 09 Dec 2026
+ 05:26:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,110 +106,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: qIwAOGRmItagldNv48uZKCdtKC1evIHK
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX8lZqhyFoGatg
- 5y2FUxb8I8lQXnnk0Ns8ldUAE7oc0gj6ngw8e8HV0V94lSMmxwZEdCveROa+xgmczwqSk6mo8ET
- j378s811nycBI5lgB16ZSQsM5EuGV1emSb09dLFyduZqZdos9/gf+7e3TmpmfoaCZeWz7Gyhzqv
- 4DSgQwqUEfyH/eiPWI0Gpe76/HxhjjUKb1yzwE3F2WM7b/eNXAUwhwoCUGpKbr7sK94hBcqvvrC
- gdQZYaNstnKinw1FofNozWjS1BCgjdShMp4Jq2zZsudhgaY0nM4iku2/tMe9ZhK4eMB5aggdSho
- k+LdJrl1eC6Jf1f9YO+NHdqzZ+qRNF3vrHTFYS0G08SuuiPIxlfhgkyP8sqc7UKh5K7AhnveJNr
- 5xgsk6uOnidz+mfTUog3QUnC27ZfmjIYdkWMqF317kMGayrIx312pElVwgjf74qp25jYp9IC4wR
- 4bTudqC+jy9CqIzvdlw==
-X-Authority-Analysis: v=2.4 cv=G/CJgNk5 c=1 sm=1 tr=0 ts=6b1956dc cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=NmvYfOb7eQr4MIvXuioA:9 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: qIwAOGRmItagldNv48uZKCdtKC1evIHK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfXw6d9plU4Xd93
- w4D5io6BzLzTa7o154fNrkXnqIpFuOP2SlQSpG9BP464CapsnsZXr+Rj+8iNQCKOP/3fh2th5sG
- Asvry+OoZ3Jx5AQzr4MLL1sKLvZmY/w=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 spamscore=0 impostorscore=0
- lowpriorityscore=0 bulkscore=0 phishscore=0 suspectscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090050
+References: <20261203-cv-v3-0-bf8bfa2593cf@garyguo.net> <20261203-cv-v3-2-bf8bfa2593cf@garyguo.net>
+ <CANiq72kLjbotSDAnhKvp1a9jLnBoQVbPd49hjwbciHFikj_04Q@mail.gmail.com>
+In-Reply-To: <CANiq72kLjbotSDAnhKvp1a9jLnBoQVbPd49hjwbciHFikj_04Q@mail.gmail.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Wed, 9 Dec 2026 14:25:54 +0100
+X-Gm-Features: Aa3M54qo62-PU3xcNLhbC4QKlx-JHu3gjpbIxUw9k3ItzxdHLIBVXFyChBp3TDU
+Message-ID: <CANiq72==1qVCFWhjBuNUp6jG5U2Z=M8ekL2XR5trO7h50hF0JA@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] rust: const_eval: add `#[const_only]` attribute
+To: Gary Guo <gary@garyguo.net>, Greg KH <gregkh@linuxfoundation.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Johan Hovold <johan@kernel.org>
+Cc: Eliot Courtney <ecourtney@nvidia.com>, Miguel Ojeda <ojeda@kernel.org>, 
+	Boqun Feng <boqun@kernel.org>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+	driver-core@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When sync_state is temporarily paused, a supplier device may be put on the
-deferred_sync list to be handled later on when sync_state is resumed.
-Before that happens the device could be removed and released, which would
-leave a dangling pointer on the list and lead to a use-after-free.
+On Wed, Dec 9, 2026 at 2:21=E2=80=AFPM Miguel Ojeda
+<miguel.ojeda.sandonis@gmail.com> wrote:
+>
+> On Thu, Dec 3, 2026 at 7:25=E2=80=AFPM Gary Guo <gary@garyguo.net> wrote:
+> >
+> > diff --git a/rust/kernel/device_id.rs b/rust/kernel/device_id.rs
+> > index f0b9cb84e58e..126be49d9ecb 100644
+> > --- a/rust/kernel/device_id.rs
+> > +++ b/rust/kernel/device_id.rs
+> > @@ -10,6 +10,8 @@
+> >      mem::MaybeUninit, //
+> >  };
+> >
+> > +use crate::const_eval::const_only;
+> > +
+> >  /// Marker trait to indicate a Rust device ID type represents a corres=
+ponding C device ID type.
+> >  ///
+> >  /// This is meant to be implemented by buses/subsystems so that they c=
+an use [`IdTable`] to
+> > @@ -108,6 +110,7 @@ impl<T: RawDeviceId + RawDeviceIdIndex, U: 'static,=
+ const N: usize> IdArray<T, U
+> >      /// Creates a new instance of the array.
+> >      ///
+> >      /// The contents are derived from the given identifiers and contex=
+t information.
+> > +    #[const_only]
+> >      pub const fn new(ids: [(T, &'static U); N]) -> Self {
+> >          let mut raw_ids =3D [const { MaybeUninit::<T::RawType>::uninit=
+() }; N];
+> >
+> > @@ -144,6 +147,7 @@ impl<T: RawDeviceId, const N: usize> IdArray<T, (),=
+ N> {
+> >      ///
+> >      /// The contents are derived from the given identifiers and contex=
+t information.
+> >      /// If the device implements [`RawDeviceIdIndex`], consider using =
+[`IdArray::new`] instead.
+> > +    #[const_only]
+> >      pub const fn new_without_index(ids: [T; N]) -> Self {
+> >          // SAFETY: `T` is layout-wise compatible with `T::RawType`, so=
+ is the array of them.
+> >          let raw_ids: [MaybeUninit<T::RawType>; N] =3D unsafe { crate::=
+mem::transmute(ids) };
+>
+> Greg/Rafael/Danilo/Johan: could you please give a quick Acked-by for
+> the diff chunk above? It is straightforward: it restricts the
+> functions to not be called at runtime, i.e. they are only expected to
+> be called from a const context.
+>
+> Or we could move the example to a separate patch, which may be clearer an=
+yway.
+>
+> Thanks!
 
-Fix this by removing the device from the deferred_sync list in
-device_links_purge(), which is before the device can be released.
+I didn't realize they were not Cc'd from the patch -- done now.
 
-Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-Cc: stable@vger.kernel.org
-Suggested-by: Saravana Kannan <saravanak@kernel.org>
-Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
----
- drivers/base/core.c | 27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index ff64fa20b693..b8ab198accba 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -1304,6 +1304,18 @@ static void __device_links_supplier_defer_sync(struct device *sup)
- 		list_add_tail(&sup->links.defer_sync, &deferred_sync);
- }
- 
-+static void device_links_remove_deferred_sync(struct device *dev)
-+{
-+	struct device *pos;
-+
-+	list_for_each_entry(pos, &deferred_sync, links.defer_sync) {
-+		if (pos == dev) {
-+			list_del_init(&dev->links.defer_sync);
-+			break;
-+		}
-+	}
-+}
-+
- static void device_link_drop_managed(struct device_link *link)
- {
- 	link->flags &= ~DL_FLAG_MANAGED;
-@@ -1565,7 +1577,6 @@ void device_links_no_driver(struct device *dev)
- void device_links_driver_cleanup(struct device *dev)
- {
- 	struct device_link *link, *ln;
--	struct device *pos;
- 
- 	device_links_write_lock();
- 
-@@ -1588,17 +1599,7 @@ void device_links_driver_cleanup(struct device *dev)
- 		WRITE_ONCE(link->status, DL_STATE_DORMANT);
- 	}
- 
--	/*
--	 * If the device is on a transient sync_list leave it there to be
--	 * processed later on, but delete it from the deferred_sync list.
--	 */
--	list_for_each_entry(pos, &deferred_sync, links.defer_sync) {
--		if (pos == dev) {
--			list_del_init(&dev->links.defer_sync);
--			break;
--		}
--	}
--
-+	device_links_remove_deferred_sync(dev);
- 	__device_links_no_driver(dev);
- 
- 	device_links_write_unlock();
-@@ -1714,6 +1715,8 @@ static void device_links_purge(struct device *dev)
- 	 */
- 	device_links_write_lock();
- 
-+	device_links_remove_deferred_sync(dev);
-+
- 	list_for_each_entry_safe_reverse(link, ln, &dev->links.suppliers, c_node) {
- 		WARN_ON(link->status == DL_STATE_ACTIVE);
- 		__device_link_del(&link->kref);
--- 
-2.43.0
-
+Cheers,
+Miguel
