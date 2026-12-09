@@ -1,148 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.8
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796832998;
-	b=lvKCybTY6PrZhey3SkWrcUVsvQaZGeZHlF5axhml4Gee7Y4waM2c5fvGr3aDQ6Uthuxo
-	 7VwCvOv4YaASUN7b4mwfm/VjzQH6HER54VSH3lTJYwS4AYLRRSxa7j06i55/UqYBDjvHg
-	 Px7iN0+BexWEEd+nHcY/e08j3nQFCH/3N6oBkH6feY1zd9eJfW6v7UkKSOcJinNLjyf0S
-	 LthWmo/W3wC28zogv0D+nnpQcRClRlS0VKUgsd4zVO2Rd9AgCLF+XqhWRTk+JGmp+wFgG
-	 boHeLuRB3vbbN4w35zdbg5L9pbLXVBj6zi8c/h4yfU3DY44wICO5JTlT98Qtysl8qbQ==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	b=Jxh42nr7nZorEvb18IjK2qBb3XYmiXw0E0HP5eXO21eGpEViy8ZYduVdxZnKog6BFYOO
+	 NhrWotWIAVdzbmQnDrKvG+xPysLuodNtEq6gAnRyaqJStLjI7jx4r7YYBLdsOlj8tb1n5
+	 lMux4gzbTPFuWXx5jbnWg4pIKseT6sSOX4lvRkizksz1vurZLT6XZdKJ/5f0kav3vssUm
+	 RjDh2NY1zB5A2DyiFLwoIcg6Sr20Wm5YiTHUpTh8Twb/Cd9zxduAR3qpSWVSXRHCrT1UD
+	 saqLdplkKvyOxefiz+FG/dCdkAvv0bMQo0Ld4bDCmhWQ6i+nf/aOMi6sUyOnTkR0PGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796832998;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Authentication-Results-Original:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Bo+OlT5Z6Zi0gN6S/Iso5u/Q3onwUZvyr14jU17OCi4=;
-	b=MJQAUXmIwlv62qpc1hfjwa1XLhz5DxPcvZ1ed6grhub3j6mshRYlk7F/7dXwVPSr55lp
-	 JFpEyd7hSAD+Ixr9z3RWHjruAxprpTtFReQmuGHjTPcoohG1uM+ioMvko+eFDZ/mw4lw3
-	 hjuEDC7GV2iIVPlExnHJNWSZgtJydKCqq+2NbNsEvycjLhTKYaiMnnxtEfIQCoKmPeM6Z
-	 5MtbPcZjpCJYONK7mN3KzYLomv+yCLh4Wqwqhe3sRIcEan7jV/sHoWdXPUQ5nqVQsbwZs
-	 bcd+8j5+VUhJ1LcTnq3cEq3djU4eM1b05NohTEECaJ/KD7MSOllL9umAoDBSgjzRHCw==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NvrfdMZr;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NvrfdMZr;
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.65.8
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011008.outbound.protection.outlook.com [52.101.65.8])
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=GNhNg0hEv10FvujPtxtuJ5OiNJQj3ywejE4TXtqIM9s=;
+	b=Dxwjz2sZ7oLoGDS9SZv24jyiOhKcGKQfxL8VsGpjQXhWvAgry0LDuM4j9ey+v8D12/Co
+	 q83GMQ23DQGjMvjFc4366iWFKBMaMgwF5pJ4reVsKS8ppAXZ5FQF2U9zoPLc4P7Zsc7T6
+	 Y0BKMXCCYo4ForDS0EUCuFNtZLIpFyfn8MucvzJuc46+DC/LgEIFDXQ4yy7hZskXUuQpH
+	 nJv5nPeH+Xc16wuvveOy94hLKzsLZzg+N8KnNQySslCYiPICOw/epB18tG/qMvl9o6JGo
+	 1tY6rCGDTnpaFKXWCfAyvPUczL7i/YxD+UwG9xBVsRuc+qdywsTXJ8TKZqPvSJtptHA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VGW2uw24;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=db4NUzzH;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CAF606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5716606A681
 	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46CAF606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5716606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NvrfdMZr;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=NvrfdMZr
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=TdBXa57lmVFBA7S49fcEB8NSgQ0HnQxdDxT7Z5XQN/7+yOtk3Tg5piTDdDCpDNSXqshEDMTx5Pe5baob7lX2hfdJ2jU+9/YGeYQ6CPFttUvUhiqGc/gy2t2ZezqC5qo40/TZ4UE3KoNaeD/SoXlVj+76hBhU1M3qaQ4P7SE90ivnIP2vXhvbtrb8lsfFAJ4FfB1xbZrBhScxbWrR6xFUrRllJtiZttZaukDIqnaW4Omz2c3bolqvH6s9u8JsE56XBsFNb/rF2f4O6a0xEXmT4s10sR+ndYZ7qVClg1Gw52Eo250cl/tL9qdx6kzUfeG5StuRlbivZIy8mqhqtBTiCw==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Bo+OlT5Z6Zi0gN6S/Iso5u/Q3onwUZvyr14jU17OCi4=;
- b=eYiWEjlVB+DI7mR6yWFQLBC2tR4JH8KmzFXB09Na6LSMS8FpZfGe427wpYD0zwC6rWcTys8gjaV/E83jLPqnAPDcpCwP3uTNpMJmPK0bQbkNa+cEIDg/U3qtHnKQoXM7pVWDarvzOb3Wf5OIpeyaR75WR3SfJQWm5tCcz70MS7kzOvV21rGv10rOfe2wOBrpXR39XZmSJtirA5g7Yt1wOFblADoAKudWyiwaGGRL5VNoTUPsMZWI6uQ3Js1jfqRG8ooY7jJSMkOLEZ+yke1TVxyUYKmTWCRSNj5UnsU/Bffs8Cu2UTEGlJag9x71S01uvX4iqjdiLBRPPjTaIAhi2Q==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=arm.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=arm.com;
- dkim=pass (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Bo+OlT5Z6Zi0gN6S/Iso5u/Q3onwUZvyr14jU17OCi4=;
- b=NvrfdMZrAk9VjNkjcncnftm+4+TZXVnJeWXq7D3/Uesr3jo1yNwvlpssq6KSF6FbsB5A4LA6dPULoiLCARr+B86DIGEORXnbU1cCFRqJX1JE6gIXMgaKCmihTlXXSSJ7xtb08FMWvg+mdR7ht1SyZvuWb0Oo6SI1ZpdcTpOsLvE=
-Received: from MAD0EPF000008EF.ESPP292.PROD.OUTLOOK.COM (2603:10b6:140::31c)
- by PA1PR08MB247993.eurprd08.prod.outlook.com (2603:10a6:102:54f::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 16:16:31 +0000
-Received: from MAD0EPF000008BA.eurprd04.prod.outlook.com (2603:10b6:140::1a9)
- by MAD0EPF000008EF.outlook.office365.com (2603:10b6:140::31c) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9
- via Frontend Transport; Wed, 9 Dec 2026 16:16:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- MAD0EPF000008BA.mail.protection.outlook.com (10.167.241.169) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Wed, 9 Dec 2026 16:16:29 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ctd8WOgNbYMbEuOifUQc+AgxkI0WuzdYJnyLPu3ZLQ9mOWwhT6yoL6OaAUNoF/sZfanldXsxC0YtAHt1twqwHMCxoMpwREyqbJusBZ4QlJYt9cp3gnYdOYGNEmcd0ywrCCmvVz4F3VY7Dl8ULKhFDa1t45s/eEi62atcgMwL/WyZWHOlU9Hym/eJFh0XxVcIeK5Tpis1c1whlyhkTezoYVYqov2Jja1ZNkJTSzFKay+13YTXShFGjmP/jv9iL0iC6EJc3tF9vV0C9s7i9Bi56/3HZQ1RZvCzkqVHKg/tYGQPhUCgdY6YyahPvrBEnfMIlyIjK2TlpPGR201GVcngJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Bo+OlT5Z6Zi0gN6S/Iso5u/Q3onwUZvyr14jU17OCi4=;
- b=SdQSUven0wjR8f9C4LZwWXhrH/SfsIQWshYIhohbevCg5Et37+FpZhMxjtQbB/IEqgaSBZ+4GAKNX/+KEmcPj/DgDmG9AoGL1bWkxcLM+tbWsh1+p8xWqoqSmU7ERLqYF7KL6ndXSUb1s1ALXs5uS5Hfgdf+Q4T7aeAodxDJJaQvd9JBcRXIuQHPPUxbVoRA1+DM6Lm6JFn5TqQNNsJzby7Bgfgox84aDNVxYdtRRpod3dTpx+yA7waX1atb81cW16TXXaKsAt0e1+qx1Sqj9/t0lJgVRealNBO2BpZnmPKLe8wqrO33gXzoOGbCy4YNG4audWO0uQYAECMtsdF/qw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Bo+OlT5Z6Zi0gN6S/Iso5u/Q3onwUZvyr14jU17OCi4=;
- b=NvrfdMZrAk9VjNkjcncnftm+4+TZXVnJeWXq7D3/Uesr3jo1yNwvlpssq6KSF6FbsB5A4LA6dPULoiLCARr+B86DIGEORXnbU1cCFRqJX1JE6gIXMgaKCmihTlXXSSJ7xtb08FMWvg+mdR7ht1SyZvuWb0Oo6SI1ZpdcTpOsLvE=
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-Received: from MIWPR08MB568805.eurprd08.prod.outlook.com
- (2603:10a6:290:e9::16) by AM8PR08MB5732.eurprd08.prod.outlook.com with HTTP
- via P2P; Wed, 9 Dec 2026 16:15:56 +0000
-Received: from MIWPR08MB568805.eurprd08.prod.outlook.com
- ([fe80::be50:76ed:509a:b9f2]) by MIWPR08MB568805.eurprd08.prod.outlook.com
- ([fe80::be50:76ed:509a:b9f2%4]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 16:15:56 +0000
-From: Karunika Choo <karunika.choo@arm.com>
-To: dri-devel@lists.freedesktop.org
-Cc: nd@arm.com,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	Steven Price <steven.price@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	linux-kernel@vger.kernel.org,
-	Akash Goel <akash.goel@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Subject: [PATCH v3 05/17] drm/panthor: Add AM_RESOURCE_GROUP support
-Date: Wed,  9 Dec 2026 16:14:57 +0000
-Message-ID: <20261209161518.3540772-6-karunika.choo@arm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209161518.3540772-1-karunika.choo@arm.com>
-References: <20261209161518.3540772-1-karunika.choo@arm.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: LO4P123CA0147.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:188::8) To MIWPR08MB568805.eurprd08.prod.outlook.com
- (2603:10a6:290:e9::16)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VGW2uw24;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=db4NUzzH
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9EMGSl2019487
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 16:16:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	GNhNg0hEv10FvujPtxtuJ5OiNJQj3ywejE4TXtqIM9s=; b=VGW2uw24qlvwWMWF
+	ilsJMmx4oriwcUPZL2zDBEyRh98o/jN7wJ9fljU3zsjxBo5oMRdzoVONOHUpdENG
+	JHfZa084D8Jd4+0LNf5OsPuvs1uSF0YuFV47fRyW9qzJVWHvtaluA9BORW2WnDXl
+	ipDvEf7K6xMUVknpyre/5ynjbi+JqB+ONj2QOkC/7QtWHWsQeK/Whc4s1HtHZtti
+	Kui5G5zIqSCxwieFOK5hnq0LsC7pxYfYwuEaooU6zWG2Kr9YvGtOP5ZjIwNDwarS
+	c/z5YZFRZCdd87Nq4OEfT3IjwuxDJVVnYv/eorW8U6xtwyRWVozdupF1tvvbC1gB
+	I2fLfQ==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pn8mn0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:16:36 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f02539bed9so62719e0c.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:16:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796832996; x=1797437796; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GNhNg0hEv10FvujPtxtuJ5OiNJQj3ywejE4TXtqIM9s=;
+        b=db4NUzzHc3T5Bjq9CGib4Cg5sScbRAsv44+gCKHGxZPmr9OP25Ko9e2hwYk/wFxNsc
+         no1zRWZkV8tKZBy03Tj/GsnhnWWatTkA3FTDAwLtha9Gtxn0de72MWO3HB/0zM4TrT/1
+         6iVN/cJzRfgAv+eMn3DEZQTPbaWgr3DGR2wsUaDAY22IbENlhwc9VpgXV8xasF82nxqg
+         RMJCPUEvqV2vOyUFbXm/8+T5oPpKfN2ZMFpoaGTh+bosEXNZ5HRk3tgu7nQU+tLkmmEe
+         9hVGP5OmQ4GqPhE7Mnxcxlyl7vwTFXTdcl8kgQkqRrs8z5ZOoyKoYaoJCSJA6CnBR9fS
+         6FVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796832996; x=1797437796;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GNhNg0hEv10FvujPtxtuJ5OiNJQj3ywejE4TXtqIM9s=;
+        b=AdpiCFdKso468doR3is6sxHL4MAoougort6h5oY2fjX7GQugi48a6NpSQe3Ugq0vcu
+         JyiiC7mUjh3caQ2bS2CHtUrFHHvL3uIFgcKSsDNhtg5S4Lt+oHJUMF8UBrwmjkVgjokz
+         MTuqM9b7NnQ2EInpxi/cfK2Jm6rZwNcMH2sEKXBYWnFx8DE60r3e0/lMZjomwCIJyHK7
+         zXtHZ2sqUZ0ykAbzzAE6MmPGwgLcimbfjDcXqEvMJi5amFq/i6E33C0PlXtDGEcjHk5y
+         jHpJZ9kl767IWtu5YR1mSNOWoYZuMCgs07ZyRoQHq+QAwR4TEuuKPnP26aUo9CXE7aOI
+         yIzQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKwBxaVlGeSV6p/U62SdCcKrnk3gscW0t02ghTzc3DR/G9RVVw3SsHk6Slmd89aul/Xvk8sT8tjeP7MBg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFTdjh3P7vRXxaHL1hfTtkHKR8b8iEdiLthnhT6RhExKAR9jssJ
+	1XH5/8POLbkGuminE1JSv37+B6rP5G9c+hn90dtilVUAUKGlasHjic8a/Al5bmhWKNnBBGxdWhe
+	IlPACu1GDKG8qua9wqjwO1ofQTvhDk8TvVnmXt241ncbWUhUYycQBDES8qnQlm5vYg80=
+X-Gm-Gg: AZFdTZesvyUSZovHpV/eiWRsLiiQBpC8V1U3kQ96Yhjc5Gci2ftzwWV9+i78KKv71bW
+	fxn/h1Oky4nM70P7Qh9fFkUAhDmSYtTU7IfpHCuB410rC2yNktP00M/Vb1y1tyRyqfgE+FVTr5C
+	XL2SmJHpMjc4pdChyt35tkHuALmRrDI9TxHUlNGrjThMVSagwCa6s0Quq6Lr8Tr0j1zVwz62IUH
+	qnns3TUgvDCniWmi8Iq91+TYehZmLisE1XxP7PO8A6LPGBhiYvLrWCZVtZVXO42ms6Hh2qGFdIl
+	pWoSSfYhOeM1rV6LpUyydizT3l3iyv7jX8f1I5G/UQO7PI6m72KppNwsYZ2VVzUC+kj+iTMe5wo
+	5gksCjVUknk5vWsjMlKKo32RImw8LMsfs1dN0TiDr0dlwLbD5IrEuyhNw6t6Q6m2MoGfHDQ==
+X-Received: by 2002:a05:6102:6818:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7db4fd0d665mr1057060137.0.1796832996121;
+        Wed, 09 Dec 2026 08:16:36 -0800 (PST)
+X-Received: by 2002:a05:6102:6818:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7db4fd0d665mr1056991137.0.1796832995482;
+        Wed, 09 Dec 2026 08:16:35 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be65e250cdsm803268a12.4.2026.12.09.08.16.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:16:34 -0800 (PST)
+Message-ID: <2cf67d82-7823-43b7-bcf5-57351b6a4b95@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 17:16:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -152,592 +115,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic:
-	MIWPR08MB568805:EE_|AM8PR08MB5732:EE_|MAD0EPF000008BA:EE_|PA1PR08MB247993:EE_
-client-request-id: cb4ad9e7-525e-49f3-a31c-94fa07b435c2
-request-id: 5457b251-4a8f-42fd-6c65-08df560fb497
-X-MS-Office365-Filtering-Correlation-Id: a12b55cb-541f-41c3-853a-08df560fc8a6
-X-LD-Processed: f34e5979-57d9-4aaa-ad4d-b122a662184d,ExtAddr,ExtAddr
-x-checkrecipientrouted: true
-NoDisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|22082099003|10067099003|261022113327099003|261022075727099003|261009223027099003|261021123027099003|261009221227099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261026121527099003|18002099003|11063799006|56012099006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info-Original:
- LVXRWORCSSPyuWaJAGxdJK4m185ymAe8oW5WI4/Ggb/FW9UrcyZ4SYFQfjEBmOuJTIvxe+u/DzO9s0fHjyZWCPLhbvnjQ2zMQFDSNe9V4IdIFOv1BGSaS3V4CYUQYMTn7Dj+lAzu6UJ2QPHs/SaWrcolLDLSiEVHy/Qenwa3HChOcHAIBCkzF10jwMhOYJ+Uhsr3X025BzsbozH6c+gclvhn0M1lIpLj8pM2sDJHMOZAvefru8qA0Nrel3qjCnItprgxMxq/8Wi8zyC9m5jLjD4Gy2QJLpdY78jsJab60Y/BqiO/5OLUmZYOD/V+r23RW08akZNTszJ9D13GKNtN1pc+C5dXr73ZhtJ/8gdy8M5/m0blIg1ayzw67Wb60hPZv3OAICjN+HNpYuqDxfXXpVMYKtZQ/qdvx3Rq8fBwpbG8pHTemu/e5LHRx51R3OJU6pTOGWFGt9yOgbEyn+jLrxZIoWq0LMC/4zdq01mVVYhN3E85Xyeko3BDLeqj1MMlkUm5CWDEwNKIMLe4b8S2CwE3EOm5CgSwrQHpVADOyR0yy0YurEIMr16pYg+kBbOtyGx4sE39+idMlp9hmWY994xTDn3xzNsbPF8Z//Xkgz/ynVxN+R4bdX1kTgX2Vjdj
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(22082099003)(10067099003)(261022113327099003)(261022075727099003)(261009223027099003)(261021123027099003)(261009221227099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261026121527099003)(18002099003)(11063799006)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-Exchange-RoutingPolicyChecked:
- HopKhlPevHhbKVfEd5koHHl4lc9xiy6iACKNADwLiViyXKcRTWCPG0oq+6QBxByezVbfD41tpA72CNu+EkGZqa4gtZUtTpz2usWuGWfVBiMUc5/PYbBkjGXRROciqtUDlKPZwT3DRp+XGVDf+mgGF0W5aoe1lF+c8MxzKaW90XhfDKaueBO6AhQiWvjGfv/u2GBTXZWrV99nzQK2wgUPqrmzxGwsNlIfMH3AYrS5iw9oX6C29hzuUe3oY3J42ktkCex7FiB2Dv1VsI+AsbsdzHbfy7ID1VFot+QAwS+Vj7aaWn6ifKO8/jm1l/+B8N6mghDLZQcRS1gty0XSRpjwWA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR08MB5732
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- MAD0EPF000008BA.eurprd04.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	5457b251-4a8f-42fd-6c65-08df560fb497
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|14060799003|35042699022|36860700016|1800799024|376014|82310400026|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022113327099003|261022075727099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|261009221227099003|11063799006|6133799003|13003099007|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	Tz/CU3DDjV037flHbfKQBwwBYii3yLY7/o37vCS9o7wmQr+cRNL7NzpMKB2Ooyw4ro74ZjBlNibQ4YPoks+VzX3/s4+QFdF65MlkwHLiLzkNOUs+ZPTDZGiFFZ0NnsnXCF0Qln7vDqlPf2LaCXlsEdRrqSPEv7ODoXC9ruihBYxg74No30/ZFVLkFMryTG90lkvrOobKmlS/S76D5ncgE97LN7S5NCgrLqx9Am6YpTHgdvVoXlAn/OJR/e5nCNaYqROljruM6HL8YNbRlck/Iopz1Y6yfctEYtMa6LOtNWXLA6Ju2f2B7GYe53TsTJZCzI3NNfZmIpIP29uR6vXPTLgsOzJ/Mj/qEkC08wmwv9As2des6pDdgNZxjCRtjnb/rvO4/i8gl8K7r0BbwXogwRAO5Rpm7VVQw+4rEB6Jct67ExnGtQDpfbBEkj2xRODNT4e+CU9j5UNgGI+m7cOxJV4Wzi4z6gJRntBnFRxf6DeP2CC1JubOxj5nGgnPpBGEtj4G+76RJYxMl8rVBSesUAP4U0dggkkXnxm5MQ9i30yoUU9+s95PZS1Jk7mdta67wsbLeYdjSlOM7Jj8S/Az2x98zZ6dd2APM/uT+VpYL4rIymzjhjnE+JIIDLWXXc+uAh9QNvMwXwmHzJpd4lhj6Q==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(14060799003)(35042699022)(36860700016)(1800799024)(376014)(82310400026)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022113327099003)(261022075727099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(261009221227099003)(11063799006)(6133799003)(13003099007)(261009223027099003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	jgqUqAAxIsfAdJkL+GgxHhaMa0FRvg03HFxJe+k6DG+gpeZJTRm0sCc2jEhgjVRUfex6qRTnpEVwFGlo2qxG6Ea3B/sDSvuRiN//v9Z/O5LJcmNUPp++FDeLbfpfPXVqMXftAPZlMBzPzRNrENKvKI8tphj0MeVCeH5+nUge4xJFyWY//s1ZsJHMRdO1BlS5EGv903Fge4/gFYTQyfiJd4ozNrX3T8wrOtZYll46GJCFS1DM42PGW6AbUsTa+SoqFqKbDSPZAAxX+wHHiemGqDYt4Q6tYTJdzAZotbUAQXCPDBY8nTCOn9zD2Nj5lK1UjzP+50QuNE853/V+oFU61MVlHM9sBNglqkORW+DSgGVfV3q9XRdfsxQ3SDWomSUcyhicoGm+CAut+URioRcyZNMA6S8fZrPjkRYI079XBBZyZxyr9Tgy1t2b8b9PUgfm
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:16:29.8886
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a12b55cb-541f-41c3-853a-08df560fc8a6
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MAD0EPF000008BA.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR08MB247993
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] remoteproc: qcom: Fix bounds check in
+ wcnss_da_to_va()
+To: Atul Akella <atul.akella@gmail.com>, andersson@kernel.org,
+        mathieu.poirier@linaro.org, sibi.sankar@oss.qualcomm.com,
+        quic_srichara@quicinc.com
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261106184312.100-1-atul.akella@gmail.com>
+ <20261106184312.100-5-atul.akella@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261106184312.100-5-atul.akella@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: S8sbYUTOKsY9WYMZTujLr3IMHLQ-gYp_
+X-Proofpoint-ORIG-GUID: S8sbYUTOKsY9WYMZTujLr3IMHLQ-gYp_
+X-Authority-Analysis: v=2.4 cv=W+etxhWk c=1 sm=1 tr=0 ts=6b197ee4 cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=E4ycadI1TCjYcBWHacUA:9
+ a=QEXdDO2ut3YA:10 a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA2MCBTYWx0ZWRfX++O7X5iVyHzo
+ vERaKVTCDOTQ/aqIiQcZP+Gxh3YudyDJTsYJHbJfXFL0yERIqIzkpxdKQAOY++KIs1vamJt2M7U
+ xhZyyn2KLkodMSo8LsEG1hLT88BPlBw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA2MCBTYWx0ZWRfXxRerfm+Yo6UH
+ fxC0TLMrhIxc0JPvCzYwAYtaVG9S7ibyaQOZeS5spo8iEDxQyFVThSYyvG7OSKmePJDxcp+z4gc
+ eJx8za6fW9uwEi3pxeLJ0cQNzUu2SHd6jnozXtGgNMntYO46iGEGXsNo3S80lIInvTxeNs5c6Cp
+ rLk4C2a476rk871Yt48ESbBijnftlGBTt1b14i5JPMkCJy52IGAIjNpNQEIZrvhYsrXSVn1/i2G
+ EGpxV0t1Anp+grtJLem7L1kuApttmeF+XtM02ZnFQMaqP1quZs4OlsrU+E5WEJVDvruTHe0dWx3
+ WKxjVKf6okFcgtEBXSVNZC1Z7MaiCifDT/DOjUzeXR8oRzKa8rIMyYMqQxD8ecMnOPycOm37Hwm
+ KcOoyGcMvZhqKMrDLzk5WLj5UosU7GthFp8c4RZFxnXYB3G9sWX9DwYbQljGXy8Fwu3Lk8hCX9M
+ Sjv/d4UclQdWtLu1VMg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 adultscore=0 malwarescore=0 lowpriorityscore=0
+ phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090060
 
-Add resource-group probing for the arbitration device, including MMIO
-resources, IRQ handling, per-AW AM message helpers, handshake
-negotiation, and retry work for deferred outgoing messages.
+On 11/6/26 7:43 PM, Atul Akella wrote:
+> offset is calculated as da - wcnss->mem_reloc and stored in a
+> 32 bit signed int, while da and wcnss->mem_reloc are both u64.
+> For a sufficiently small da, the 64bit difference is truncated
+> into the 32 bit int, bypassing the offset < 0 underflow check
+> with a small positive value. Additionally, offset + len >
+> wcnss->mem_size can itself overflow when offset and len are both
+> large, providing a second bypass.
+> 
+> da and len come from firmware's ELF program headers via
+> rproc_da_to_va(), and the result is used by the ELF loader
+> to write firmware segments, so a malformed firmware image can
+> cause writes outside the carveout.
+> 
+> Rewrite the bounds check entirely in u64 arithmetic. Reject
+> underflow before computing offset (da < wcnss->mem_reloc).
+> Replace the addition based overflow check with a
+> subtraction based one (len > wcnss->mem_size - offset) so no
+> intermediate sum can wrap.
+> 
+> Fixes: aed361adca9f ("remoteproc: qcom: Introduce WCNSS peripheral image loader")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Atul Akella <atul.akella@gmail.com>
+> ---
 
-Hook resource groups into arbitration init, teardown, and runtime PM.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Signed-off-by: Karunika Choo <karunika.choo@arm.com>
----
-v2:
-- Revert child node parsing from v1.
-- Tighten protocol validation and reject incompatible messages.
-- Drain pending messages on suspend.
-- Fixes the following issues raised by sashiko:
-  - Simplify and clean up rutnime PM handling and termination paths.
-  - change message retry work to delayed work.
-  - Add irq_lock to prevent MMIO access as a result of shared IRQ while
-    GPU is powered off.
-  - Fix irq number storage.
-  - Add check for allocation failure from devm_kasprintf
-- Link: https://lore.kernel.org/all/20260922205638.7B1DE1F000FF@smtp.kernel.org/
-v1:
-- Updated DT structure and accompanying parsing to handle child nodes
-  instead of named platform resources.
-- Hold runtime PM reference during message retries.
-- Fix suspend resume ordering.
-
- drivers/gpu/drm/panthor/arbitration/Makefile  |   3 +-
- .../panthor/arbitration/panthor_arbitration.h |   5 +
- .../arbitration/panthor_arbitration_drv.c     |  15 +
- .../arbitration/panthor_resource_group.c      | 373 ++++++++++++++++++
- .../arbitration/panthor_resource_group.h      |  20 +
- 5 files changed, 415 insertions(+), 1 deletion(-)
- create mode 100644 drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
- create mode 100644 drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h
-
-diff --git a/drivers/gpu/drm/panthor/arbitration/Makefile b/drivers/gpu/drm/panthor/arbitration/Makefile
-index b0b6b2e3edf8d..2d2684321d978 100644
---- a/drivers/gpu/drm/panthor/arbitration/Makefile
-+++ b/drivers/gpu/drm/panthor/arbitration/Makefile
-@@ -4,7 +4,8 @@
- obj-$(CONFIG_DRM_PANTHOR_ARBITRATION) += panthor_arbitration.o
- panthor_arbitration-y := \
- 	panthor_arbitration_drv.o \
--	panthor_partition_control.o
-+	panthor_partition_control.o \
-+	panthor_resource_group.o
- 
- INCLUDES = \
- 	-I$(src)/..
-diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-index fc3610aefae29..9612bfc6c4417 100644
---- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-+++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration.h
-@@ -9,8 +9,10 @@
- 
- struct device;
- struct panthor_partition_control;
-+struct panthor_resource_group;
- 
- #define AM_ARB_MAX_PC_COUNT			1
-+#define AM_ARB_MAX_RG_COUNT			1
- #define AM_ARB_MAX_AW_COUNT			16
- 
- /**
-@@ -22,6 +24,9 @@ struct panthor_arbitration {
- 
- 	/** @pc: Pointer array to partition control data */
- 	struct panthor_partition_control *pc[AM_ARB_MAX_PC_COUNT];
-+
-+	/** @rg: Pointer array to resource group data */
-+	struct panthor_resource_group *rg[AM_ARB_MAX_RG_COUNT];
- };
- 
- #endif
-diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-index a27d24c3679fa..0e8ffd3c1e6da 100644
---- a/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-+++ b/drivers/gpu/drm/panthor/arbitration/panthor_arbitration_drv.c
-@@ -12,6 +12,7 @@
- 
- #include "panthor_arbitration.h"
- #include "panthor_partition_control.h"
-+#include "panthor_resource_group.h"
- 
- #define PANTHOR_PM_AUTOSUSPEND_DELAY_MS 100
- 
-@@ -20,6 +21,10 @@ static int panthor_arbitration_runtime_suspend(struct device *dev)
- 	struct panthor_arbitration *adev = dev_get_drvdata(dev);
- 	int ret = 0;
- 
-+	ret = panthor_resource_group_suspend(adev);
-+	if (ret)
-+		return ret;
-+
- 	ret = panthor_partition_control_suspend(adev);
- 	if (ret)
- 		return ret;
-@@ -36,6 +41,10 @@ static int panthor_arbitration_runtime_resume(struct device *dev)
- 	if (ret)
- 		return ret;
- 
-+	ret = panthor_resource_group_resume(adev);
-+	if (ret)
-+		return ret;
-+
- 	return 0;
- }
- 
-@@ -66,6 +75,10 @@ static int panthor_arbitration_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto err_term;
- 
-+	ret = panthor_resource_group_init(adev);
-+	if (ret)
-+		goto err_term;
-+
- 	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
- 	if (ret)
- 		goto err_depopulate;
-@@ -81,6 +94,7 @@ static int panthor_arbitration_probe(struct platform_device *pdev)
- 	of_platform_depopulate(dev);
- 
- err_term:
-+	panthor_resource_group_term(adev);
- 	panthor_partition_control_term(adev);
- 	pm_runtime_put_sync_suspend(dev);
- 
-@@ -106,6 +120,7 @@ static void panthor_arbitration_remove(struct platform_device *pdev)
- 	pm_runtime_disable(adev->dev);
- 
- 	panthor_partition_control_term(adev);
-+	panthor_resource_group_term(adev);
- 
- 	if (ret >= 0)
- 		pm_runtime_put_noidle(adev->dev);
-diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
-new file mode 100644
-index 0000000000000..e413cfd9e6d25
---- /dev/null
-+++ b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.c
-@@ -0,0 +1,373 @@
-+// SPDX-License-Identifier: GPL-2.0 or MIT
-+/* Copyright 2026 ARM Limited. All rights reserved. */
-+
-+#include <linux/interrupt.h>
-+#include <linux/iopoll.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/property.h>
-+#include <linux/workqueue.h>
-+
-+#include "panthor_am_msg.h"
-+#include "panthor_arbitration.h"
-+#include "panthor_device_io.h"
-+#include "panthor_resource_group.h"
-+
-+#define AM_RG_IRQ_RAWSTAT			0x80
-+#define AM_RG_IRQ_CLEAR				0x84
-+#define AM_RG_IRQ_MASK				0x88
-+#define AM_RG_IRQ_STATUS			0x8C
-+#define   AM_RG_MESSAGE_MASK			GENMASK(15, 0)
-+
-+#define AM_RG_AW_MESSAGE(n)			(0x100 + (n) * 0x20)
-+
-+#define AM_RG_RETRY_DELAY_US			10
-+
-+struct rg_aw_data {
-+	/** @msg: Messaging data */
-+	struct panthor_am_msg msg;
-+};
-+
-+struct panthor_resource_group {
-+	/** @dev: Device pointer */
-+	struct device *dev;
-+
-+	/** @name: Resource name */
-+	char *name;
-+
-+	/** @iomem: CPU mapping of the partition control IOMEM region */
-+	void __iomem *iomem;
-+
-+	/** @irq: IRQ number */
-+	int irq;
-+
-+	/** @irq_lock: Lock protecting IRQ state. */
-+	spinlock_t irq_lock;
-+
-+	/** @irq_suspended: Flag indicating if IRQ was suspended. */
-+	bool irq_suspended;
-+
-+	/** @aw_data: Data for each access window */
-+	struct rg_aw_data aw_data[AM_ARB_MAX_AW_COUNT];
-+
-+	/** @wq: Resource group workqueue */
-+	struct workqueue_struct *wq;
-+
-+	/** @msg_retry_work: Work to retry sending pending messages */
-+	struct delayed_work msg_retry_work;
-+};
-+
-+static void rg_retry_messages(struct work_struct *work)
-+{
-+	struct panthor_resource_group *rg = container_of(
-+		work, struct panthor_resource_group, msg_retry_work.work);
-+	bool retry = false;
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(rg->dev);
-+	if (ret) {
-+		dev_warn(rg->dev, "Failed to resume to retry messages");
-+		return;
-+	}
-+
-+	for (u8 aw_id = 0; aw_id < AM_ARB_MAX_AW_COUNT; aw_id++) {
-+		struct panthor_am_msg *msg = &rg->aw_data[aw_id].msg;
-+		int ret;
-+
-+		ret = panthor_am_msg_retry(msg);
-+		if (ret == -EBUSY || ret == -EAGAIN)
-+			retry = true;
-+
-+		if (ret == -EINVAL)
-+			dev_warn(rg->dev, "AW%u send FIFO unexpectedly empty", aw_id);
-+	}
-+
-+	if (retry)
-+		mod_delayed_work(rg->wq, &rg->msg_retry_work,
-+				 usecs_to_jiffies(AM_RG_RETRY_DELAY_US));
-+
-+	pm_runtime_put_autosuspend(rg->dev);
-+}
-+
-+static void rg_send_msg(struct panthor_resource_group *rg, u8 aw_id,
-+			u64 message)
-+{
-+	int ret;
-+
-+	ret = panthor_am_msg_send(&rg->aw_data[aw_id].msg, message);
-+	if (ret == -ENOSPC)
-+		dev_err(rg->dev, "AW%u send FIFO is full", aw_id);
-+
-+	if (ret == -EBUSY) {
-+		dev_dbg(rg->dev, "AW%u has pending messages, scheduling retry work", aw_id);
-+		mod_delayed_work(rg->wq, &rg->msg_retry_work,
-+				 usecs_to_jiffies(AM_RG_RETRY_DELAY_US));
-+	}
-+}
-+
-+static void rg_send_init_msg(struct panthor_resource_group *rg, u8 aw_id,
-+			     u8 ack, u8 version)
-+{
-+	u64 message = ARB_VM_INIT_MAKE(ack, version);
-+
-+	rg_send_msg(rg, aw_id, message);
-+}
-+
-+static void rg_respond_to_handshake(struct panthor_resource_group *rg,
-+				    u8 aw_id, u64 message)
-+{
-+	struct rg_aw_data *aw_data = &rg->aw_data[aw_id];
-+	bool acked = AM_MSG_ACK_GET(message);
-+	u8 version = AM_MSG_VERSION_GET(message);
-+	u8 reply_version = AM_MSG_CURRENT_VERSION;
-+	int ret;
-+
-+	ret = panthor_am_msg_version_validate(&aw_data->msg, version, acked,
-+					      &reply_version);
-+	if (ret == -EOPNOTSUPP)
-+		dev_warn(rg->dev,
-+			 "AW%u protocol version (%u) not supported (min: %u, max: %u)",
-+			 aw_id, version, AM_MSG_MIN_SUPPORTED_VERSION,
-+			 AM_MSG_CURRENT_VERSION);
-+
-+	/* AW initiated the handshake, reply with supported version */
-+	if (!acked)
-+		rg_send_init_msg(rg, aw_id, 1, reply_version);
-+}
-+
-+static void rg_handshake_init(struct panthor_resource_group *rg)
-+{
-+	for (u8 aw_id = 0; aw_id < AM_ARB_MAX_AW_COUNT; aw_id++)
-+		rg_send_init_msg(rg, aw_id, 0, AM_MSG_CURRENT_VERSION);
-+}
-+
-+static void rg_handle_message(struct panthor_resource_group *rg, u8 aw_id,
-+			      u64 message)
-+{
-+	struct rg_aw_data *aw_data = &rg->aw_data[aw_id];
-+	u8 msg_id = AM_MSG_ID_GET(message);
-+
-+	if (!msg_id)
-+		return;
-+
-+	if (msg_id == VM_ARB_INIT) {
-+		rg_respond_to_handshake(rg, aw_id, message);
-+		return;
-+	}
-+
-+	if (!panthor_am_msg_supported(&aw_data->msg)) {
-+		dev_warn_ratelimited(
-+			rg->dev, "Unsupported AW%u (message protocol)", aw_id);
-+		return;
-+	}
-+
-+	switch (msg_id) {
-+	case VM_ARB_GPU_REQUEST:
-+		/* TODO: on_request */
-+		break;
-+	case VM_ARB_GPU_STOPPED:
-+		/* TODO: on_idle */
-+		break;
-+	default:
-+		dev_warn(rg->dev, "Invalid message (0x%llx)", message);
-+		break;
-+	}
-+}
-+
-+static irqreturn_t rg_irq_raw_handler(int irq, void *data)
-+{
-+	struct panthor_resource_group *rg = data;
-+	unsigned long message_mask;
-+	u32 status;
-+	u8 aw_id;
-+
-+	scoped_guard(spinlock_irqsave, &rg->irq_lock) {
-+		if (rg->irq_suspended)
-+			return IRQ_NONE;
-+	}
-+
-+	status = gpu_read(rg->iomem, AM_RG_IRQ_STATUS);
-+	if (!status)
-+		return IRQ_NONE;
-+
-+	message_mask = status;
-+	for_each_set_bit(aw_id, &message_mask, AM_ARB_MAX_AW_COUNT) {
-+		u64 message = panthor_am_msg_read(&rg->aw_data[aw_id].msg);
-+
-+		rg_handle_message(rg, aw_id, message);
-+	}
-+
-+	gpu_write(rg->iomem, AM_RG_IRQ_CLEAR, status);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void rg_drain_pending_messages(struct panthor_resource_group *rg)
-+{
-+	unsigned long message_mask;
-+	u8 aw_id;
-+
-+	if (pm_runtime_status_suspended(rg->dev))
-+		return;
-+
-+	message_mask = gpu_read(rg->iomem, AM_RG_IRQ_RAWSTAT) & AM_RG_MESSAGE_MASK;
-+
-+	for_each_set_bit(aw_id, &message_mask, AM_ARB_MAX_AW_COUNT) {
-+		u64 message = panthor_am_msg_read(&rg->aw_data[aw_id].msg);
-+
-+		rg_handle_message(rg, aw_id, message);
-+	}
-+
-+	gpu_write(rg->iomem, AM_RG_IRQ_CLEAR, message_mask);
-+}
-+
-+static void rg_irq_suspend(struct panthor_resource_group *rg)
-+{
-+	scoped_guard(spinlock_irqsave, &rg->irq_lock) {
-+		rg->irq_suspended = true;
-+
-+		if (!pm_runtime_status_suspended(rg->dev))
-+			gpu_write(rg->iomem, AM_RG_IRQ_MASK, 0);
-+	}
-+
-+	synchronize_irq(rg->irq);
-+}
-+
-+static void rg_irq_resume(struct panthor_resource_group *rg)
-+{
-+	guard(spinlock_irqsave)(&rg->irq_lock);
-+	rg->irq_suspended = false;
-+	gpu_write(rg->iomem, AM_RG_IRQ_MASK, AM_RG_MESSAGE_MASK);
-+}
-+
-+int panthor_resource_group_suspend(struct panthor_arbitration *adev)
-+{
-+	for (int i = 0; i < AM_ARB_MAX_RG_COUNT; i++) {
-+		struct panthor_resource_group *rg = adev->rg[i];
-+
-+		if (!rg)
-+			continue;
-+
-+		rg_irq_suspend(rg);
-+		rg_drain_pending_messages(rg);
-+	}
-+
-+	return 0;
-+}
-+
-+int panthor_resource_group_resume(struct panthor_arbitration *adev)
-+{
-+	for (int i = 0; i < AM_ARB_MAX_RG_COUNT; i++) {
-+		struct panthor_resource_group *rg = adev->rg[i];
-+
-+		if (!rg)
-+			continue;
-+
-+		rg_irq_resume(rg);
-+	}
-+
-+	return 0;
-+}
-+
-+void panthor_resource_group_term(struct panthor_arbitration *adev)
-+{
-+	for (int i = 0; i < AM_ARB_MAX_RG_COUNT; i++) {
-+		struct panthor_resource_group *rg = adev->rg[i];
-+
-+		if (!rg)
-+			continue;
-+
-+		disable_delayed_work_sync(&rg->msg_retry_work);
-+		rg_irq_suspend(rg);
-+	}
-+}
-+
-+static int resource_group_init(struct panthor_arbitration *adev, int i)
-+{
-+	struct panthor_resource_group *rg;
-+	struct device *dev = adev->dev;
-+	struct irq_data *irqdata;
-+	struct resource *res;
-+	void __iomem *iomem;
-+	u32 irq_flags = 0;
-+	char *name;
-+	int irq;
-+	int ret;
-+
-+	if (adev->rg[i])
-+		return dev_warn_probe(dev, -ENODEV,
-+				      "resource-group %u already present", i);
-+
-+	rg = devm_kzalloc(dev, sizeof(*rg), GFP_KERNEL);
-+	if (!rg)
-+		return -ENOMEM;
-+
-+	name = devm_kasprintf(dev, GFP_KERNEL, "rg%d", i);
-+	if (!name)
-+		return -ENOMEM;
-+
-+	res = platform_get_resource_byname(to_platform_device(dev),
-+					   IORESOURCE_MEM, name);
-+	if (!res)
-+		return -ENODEV;
-+
-+	iomem = devm_ioremap_resource(dev, res);
-+	if (IS_ERR(iomem))
-+		return dev_err_probe(dev, PTR_ERR(iomem), "%s: Failed to ioremap", name);
-+
-+	rg->name = name;
-+	rg->dev = dev;
-+	rg->iomem = iomem;
-+
-+	spin_lock_init(&rg->irq_lock);
-+	rg->irq_suspended = true;
-+
-+	rg->wq = devm_alloc_ordered_workqueue(dev, "panthor-%s-wq", WQ_FREEZABLE, name);
-+	if (!rg->wq)
-+		return -ENOMEM;
-+
-+	INIT_DELAYED_WORK(&rg->msg_retry_work, rg_retry_messages);
-+
-+	for (int i = 0; i < AM_ARB_MAX_AW_COUNT; i++)
-+		panthor_am_msg_init(&rg->aw_data[i].msg,
-+				    rg->iomem + AM_RG_AW_MESSAGE(i));
-+
-+	irq = platform_get_irq_byname(to_platform_device(dev), name);
-+	if (irq < 0)
-+		return irq;
-+
-+	rg->irq = irq;
-+
-+	irqdata = irq_get_irq_data(irq);
-+	if (irqdata)
-+		irq_flags = irqd_get_trigger_type(irqdata);
-+
-+	ret = devm_request_irq(
-+		dev, irq, rg_irq_raw_handler, irq_flags | IRQF_SHARED,
-+		devm_kasprintf(dev, GFP_KERNEL, "panthor-%s-irq", name), rg);
-+	if (ret)
-+		return ret;
-+
-+	adev->rg[i] = rg;
-+
-+	rg_irq_resume(rg);
-+
-+	rg_handshake_init(rg);
-+
-+	return 0;
-+}
-+
-+int panthor_resource_group_init(struct panthor_arbitration *adev)
-+{
-+	for (int i = 0; i < AM_ARB_MAX_RG_COUNT; i++) {
-+		int ret = resource_group_init(adev, i);
-+
-+		if (ret == -ENODEV)
-+			continue;
-+
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h
-new file mode 100644
-index 0000000000000..b8633abdd8eb8
---- /dev/null
-+++ b/drivers/gpu/drm/panthor/arbitration/panthor_resource_group.h
-@@ -0,0 +1,20 @@
-+/* SPDX-License-Identifier: GPL-2.0 or MIT */
-+/* Copyright 2026 ARM Limited. All rights reserved. */
-+
-+#ifndef __PANTHOR_RESOURCE_GROUP_H__
-+#define __PANTHOR_RESOURCE_GROUP_H__
-+
-+#include <linux/types.h>
-+
-+struct device;
-+struct panthor_arbitration;
-+
-+int panthor_resource_group_init(struct panthor_arbitration *adev);
-+
-+void panthor_resource_group_term(struct panthor_arbitration *adev);
-+
-+int panthor_resource_group_suspend(struct panthor_arbitration *adev);
-+
-+int panthor_resource_group_resume(struct panthor_arbitration *adev);
-+
-+#endif
--- 
-2.43.0
-
+Konrad
