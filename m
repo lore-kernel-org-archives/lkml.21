@@ -1,53 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796791264;
-	b=pWfA84oOu/TYvHuoBBZm7wvjts5sy/45ZBR8DuncZUl/Kf9c6v7sI/IZCPhek5I6SwMw
-	 ze2pWGhT3Xbo0l50shsIQbcWhSCVtaHcSIksd2Hfxr/U0pLe6faEas1KMS1uDlhJVp6qQ
-	 QmQQbR5Tca0Sqft4kb+0d4Vr5/7+1a+4nP5cgJu/1O+qJfIzwBTgdzkonFeErGUtZet40
-	 gxjwXtbteMx0Y5+bNcNHOwlOOAMDaVH9IDqog54r6nXQ7sR61lSJB8vV7jiDyYw/m4DJz
-	 HXd1RasIvC/8yA/weu1R9LfNNVDOnpEaXxWrhrF+vUtQGgoaoCsQ4TKqoEjswAWB+mw==
+	t=1796791268;
+	b=EwaYIUPEFG0am6AoNySrOnfTWd9IbMxyZ1Pm8wIM2s8OShHOrlV/7zt6ePhoq5bAtpaU
+	 cWueKz1GKvX2CqruXDsyViSV1PgMbAsIcPMgjdprndjtd3+AEUqDJTIN+t+LeN47mWOJq
+	 umXQWObqZH6Ai2VXeqkBTPE2AGuFmSMTA99J5MDU8ZcYJmKKM+4Hq38zHiG88apoC9Vd9
+	 T0J2rNIkVHF3Zsr1DnXakJrvUbWhGELvuYTWOf/jsedeM7Ijs0T6jTkfbzWQUUldd4vQm
+	 iSJ9CYKje2mNxwbi7ih1M1IJPrwY3lmpu+Zz1AF9CtYSzyBio6vqMp9o51BH/g+ZMwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796791264;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xgcNvw98o4ed42805iJrx0EPo8100b7RIiKnDwoEhAo=;
-	b=ORq23houbNJ1zLKlrGbuMk2yl+QKKzAdSQserBIU12J1/WyscjyMZUGMizApWPO98lwu
-	 WtBYMLAzObbu25cJbszQq1gb/TO1phmKy4l10tRohbKyGCmYjw3bYAueDAlWxlJ2WkgQ6
-	 So/P3iq/p7HtPvtickNniIalVEPYHsWdxknlU/ArcmP1sNoFED4i73a3iFt4EsCBoxviB
-	 vLHWHo+KhiEENIfaqVC3HK42TTqVBaLQnRmpQ1am68v4mTaVypO09lCVoK3TAbbAFAhGs
-	 D3WqCqkvkLfWAqBgTtNHhMHls2oHJiG/8NzLjGeTNCKszen0jintmSUThm08irFikZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791268;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
+	b=x5N9sFJqz/XtLwNCxHAtSx3a48OikDEmEs14j0cbBr7X0OxnnLHbzQrwxtu/87OBNSnz
+	 WPAWry1KxleJuhvoD4iVyv2mXAGdG+76An3qItPNVrp5PBJeqYw9JvORtA+fmRFHN0xuk
+	 JeUd7FnKNQZSFXFvu1DJPdxBgvjZJDsB392FDNVW5M9TBbUe6rqLG7t6aLUzZBBeIAgHm
+	 SsgjMEMMD2Zi785mRyRGvUABIVkn0lMPAGL55QVVYKVO2jV0YNxQ5bt+T0d2eaLnGrzeM
+	 p8pQVdYZa1ybjaNrF0+EI4KiIUwhjMtjYhYisbUtvR3jrIA2dSuFM6Uu3xzUuPSnU2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TY1850OW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmzSucuM;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEAC3606A31D;
-	Wed,  9 Dec 2026 04:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B557606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B557606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=TY1850OW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2993B1F0092B;
-	Wed,  9 Dec 2026 04:41:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EmzSucuM
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-70b875f6f13so447333eaf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:41:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796791264;
-	bh=xgcNvw98o4ed42805iJrx0EPo8100b7RIiKnDwoEhAo=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TY1850OWRqEg+OXROREr42H1FqhNU+D2JQj+raSGyWWVN4sP9WSSgYpnJwfPBsU64
-	 mf5/jwrHZubu/oT4cr7iix3h6HA9eyggKVQYXeZpZECp/4PnFoViuqRLa2/L7174Gz
-	 CfvwNmG1QpCDMIc2QJoVAFNaLIKJ9ZUCtaMi7UnY=
-Date: Tue, 8 Dec 2026 20:41:03 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Shashank Mohan Jain <jain.sm@gmail.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Matt Wu
- <wuqiang.matt@bytedance.com>, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] objpool: fix nested pushes from NMI context
-Message-Id: <20261208204103.617761328555faf7c9784883@linux-foundation.org>
-In-Reply-To: <20260928084125.67104-1-jain.sm@gmail.com>
-References: <20260928084125.67104-1-jain.sm@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796791267; x=1797396067; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
+        b=EmzSucuMyAFdNkNqPt7KLfpkMkJF3C2G8synf221rK67gEUy0Wbjp3kB0f6IA51skg
+         mExJJArJ+jbrEjky2IwDlZif5jcY7b3sXOW/qo6dwWkdpVyUSoBp8FzWBcfOKnhaTCxL
+         3GxTNDgZOmH5sshNqFrdQNHcMI6XO3D/Z6U6sVITjKNCLWjDBJn0rcvrfuBYxsgX8CqX
+         V9PQkoywgSLyJPe0vT+kdqb7yTc0GsihoKT3vjSgeyEb8LBbN2rJ/olQpsc8oBb17Kb7
+         LPowY5rl6vIiQCac25c2gOza2DsbMrbfX5zc/MG3jI3Ief5SRBQWBDPlZocwB/bC0uL4
+         vR+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796791267; x=1797396067;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=SWpj95dZPHhPvS4Wzl9KPf+KsScatzGKQhjcYdd5zMM=;
+        b=czKETlA6OSJ1tbzGn3Kh6kyy7TwzGHyRrmdTgHVBD9vDpx+tbPTCBqlYCCy229SIRt
+         vQFdxz17Ls2xWkD8kSceCSVOWjBre+BOoEILPodf5KVVoTZ7uXRH13db5otkoVeRIN7U
+         AEkrsHGe3FLs+nvQ6GjFu5t+KoiMURo6DK9m3jXp8HWUz+68NjP4qLjvGDR5fNjlUk5h
+         zM65sYFTwBdkIQWEzYVTA0dkAyctANTHS/cMRSY+Obc/sNhKyX4pc5YwGUac2KPZc4iz
+         LRHK8VAbmxwXxGDY87Q8z008mDmnGaVNGtwUFfvJdRgm2lueWpxlymL5Mna9umAYEV0B
+         PMEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGXB6Q6RjgVSPwNECiPyELvcKTyGob9P4Z4WvLvSmGmeV94L49+TNx8cR84HbHG0V8rwpyZ4kjX7T8jJek=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DU3tkb6tPZIda7MtOQZlcvquukPLip66fp15Np6P/MrxudFcV
+	raxiZrFM2qkmuvw1MIphnZsD6p+jIiBanGZVrzgtRyKyh7W4/LtJ1sXW
+X-Gm-Gg: AZFdTZd+9wpw/fnf5PF0VfCkpSRQBvTYyIq82+gQC/zDx3AERFHP4VuXxxLlV+Qguq7
+	O3LszAHttsYbIr3LTwBCGE7mXq04MGtjpWPZXJ4SEymPT5TG4LEWQaJUabSRAqtII4aZtu6MH+j
+	DIZSuc1/xI6hNZjrc/AA896UWcVnJAw/Pziri/fRbWVVQbPHqswHDS4T9M86v0zht13IJ/Q3ZFR
+	N4Xu2X4gvLhHNUPR4n0AE5n+zBP4/qI297sUeXKRRa3RUkMRWBff3frXsc/4jKjFnxrJ0i9J7Nz
+	wyMgJ2m8YP224xjh67oA6gYvxjRQT7pwJ9iFV+55y8pXIpa6jTAfapyh2vXpXcQ0uxv6l+LKqi1
+	Vk1Yx/ut0cH42Pqd586h0pUIc3J3AeVBtFNar2iJEvFWqerBhpAyI69X/rUMiZ1z9T81pWZN00l
+	iYwY37czuKHZgUCdJq1Tu5AifrSt0wCwbvwRwD5kEDA/YARCkM7fXwzb8E1AsxFhUNO/iFv4M56
+	GyY82XAEgvjfE1WoUN/frzkbP2QsejvBJLpW1RXnnhKD7t2QDP6bwlD06BsBUGRLVfQQzvm7z/U
+	InmDT/ZiqB/qzYt+hEESnZDrZOjbUwalOUp/Do11WyAPvLUGjG5MiDjxvY9UQJtlT9UE3288aNT
+	ZmwYY5g5M3PjRHaAjtaZyzXzzXvpw3R2lAVjxHYa7GTQr5YDqvLlGR30xm5KuZaMmwmBx6Z153w
+	Jsk6EgWQzb4ZXut2ZsRUt1C6/JhERRRmXIsvlSdxsj3pkTrdz3/+T2oeA=
+X-Received: by 2002:a05:6820:a65e:20b0:71b:3f10:c4ce with SMTP id 006d021491bc7-71c29a1cdb1mr819978eaf.41.1796791267294;
+        Tue, 08 Dec 2026 20:41:07 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c230c5cdsm1303798fac.17.2026.12.08.20.41.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:41:06 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v4 0/3] mtd: serialize dynamic partition registration with
+ removal
+Date: Tue, 08 Dec 2026 21:40:58 -0700
+Message-Id: <20261208-submit-mtd-partition-publication-v1-v4-0-75c711c0a746@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,62 +93,88 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOyW7EIAwG4FcZcS4tJktDT32PqgcWZ+JqsgiYq
+ NUo716TuUQ9TSWQ+A3+8E0kjIRJvJ1uIuJKieaJQ/10En6w0xklBc5CK90CqE6mqxspyzEHudi
+ YKXODXK7uQt7u5xVk3Wrj0NThFVvB0hKxp+/9l4/Pe2bmC30udHnhbELpop38UEqsv5R97+L7g
+ VKe488+5grF+d9EvEB61/daOagawPfzaOny7OdRlIlWfTC1eszUbHbKdD6gAtPCX7M6muYxs2L
+ ThqBCaJre+e5obtv2C5xyFTGwAQAA
+X-Change-ID: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Yuqiang Sun <izaiahsun@gmail.com>, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On Mon, 28 Sep 2026 14:11:23 +0530 Shashank Mohan Jain <jain.sm@gmail.com> wrote:
+A BLKPG partition update that runs while the flash driver is being
+removed can leave a new partition registered after the driver frees the
+master, or removal can free the partition while the ioctl is still
+adding its sysfs files. Patch 1 accepts BLKPG updates only after
+mtd_device_parse_register() has succeeded and until
+mtd_device_unregister() starts. It does not depend on the other two
+patches.
 
-> objpool_push() runs with interrupts disabled, but a kretprobe that
-> returns in NMI context can push to the same per-CPU slot in the middle
-> of it. With rethook-based kretprobes (and, before v6.14, fprobe) this is
-> reachable since kretprobes moved to objpool in v6.7. The nested push
-> publishes slot->last past the unwritten entry of the interrupted push,
-> so a pop on another CPU can take a NULL or stale pointer, which hands
-> an object out twice and loses another, and slot->last can move
-> backwards, after which a pop on the owning CPU spins with interrupts
-> disabled.
+Virtual concat devices are registered without going through
+mtd_device_parse_register(), so their partition list and locks are never
+initialized, and every ioctl on them locks an uninitialized chrdev_lock.
+Patch 2 moves that initialization into mtd_init_master() without
+functional change, and patch 3 calls it for virtual concat devices.
 
-Thanks.
+Patch 3 conflicts with Yuqiang Sun's pending rework of
+mtd_virt_concat_create_join() [1]. On top of that rework, the
+mtd_init_master() call goes right before add_mtd_device(mtd).
 
-The problem is real, I reproduced it in qemu and confirmed that the
-patch fixes it.
+[1] https://lore.kernel.org/r/20261103143953.69642-1-izaiahsun@gmail.com
 
-> 
-> ...
->
-> Testing is described under "---" in each patch. In short: KUnit on UML
-> x86_64 (4 CPUs, 3 runs before and after, plus 1 CPU and CONFIG_SMP=n),
-> W=1 builds for x86_64 and i386, checkpatch --strict. Not tested: real
-> NMIs through a kretprobe on hardware, weakly ordered architectures, and
-> performance in the kernel.
+---
+Changes in v4:
+- Split into three patches, with the BLKPG fix first
+- Check the gate in the BLKPG ioctl, which already holds chrdev_lock,
+  rather than in locked variants of mtd_add_partition() and
+  mtd_del_partition()
+- Keep add_mtd_device() and del_mtd_device() as they are. Initialize
+  virtual concat devices with the new mtd_init_master() instead, and
+  keep BLKPG disabled on them
+- Leave plat-ram registration unchanged
+- Shorten the commit message of the BLKPG fix
+- Link to v3: https://patch.msgid.link/20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com
 
-I tested NMI kretprobes and emulated aarch64.
+Changes in v3:
+- Use chrdev_lock to serialize BLKPG and direct partition updates with
+  unregister. Keep the existing partition-list lock scopes.
+- Open dynamic updates only after registration succeeds, including on
+  masters exposed before parsing. Preserve the locks on a second call.
+- Handle the virtual concat master's direct registration and teardown
+  through the shared MTD publication paths.
+- Link to v2: https://patch.msgid.link/20261120-submit-mtd-partition-publication-v1-v2-1-8098cde01961@gmail.com
 
-A/B testing summary:
+Changes in v2:
+- Use mutex guards to keep publication and teardown lock scopes explicit.
+- Link to v1: https://patch.msgid.link/20261108-submit-mtd-partition-publication-v1-v1-1-cbff20b1351e@gmail.com
 
-: With both KUnit test patches present, the x86 control kernel without
-: the objpool fix failed the local and remote cases in two fresh runs.
-: Each remote run handed out 30 objects twice and lost 30 objects. With
-: all three patches, three KUnit cycles passed without hidden entries,
-: double handouts or lost objects. A real PMU NMI kretprobe return pushed
-: to the same pool during an outer push on B. An instrumented run reached
-: the reservation window without corrupting the queue.
-: 
-: On B, injected failures in objpool_init(), KUnit cleanup-action
-: registration and popper thread creation each reached the intended
-: error path. Cleanup completed with no worker left behind. Both KUnit
-: cases passed on an emulated two-CPU AArch64 kernel; this does not cover
-: every hardware memory ordering. There were no unexpected KASAN or
-: lockdep reports.
+---
+James Hilliard (3):
+      mtd: serialize dynamic partition registration with removal
+      mtd: core: initialize master partition state in a helper
+      mtd: virt_concat: initialize the master state of the concatenated device
 
-The performance cost is minor:
+ drivers/mtd/mtd_virt_concat.c |  1 +
+ drivers/mtd/mtdchar.c         |  5 +++++
+ drivers/mtd/mtdcore.c         | 20 ++++++++++++++++++++
+ drivers/mtd/mtdcore.h         |  1 +
+ include/linux/mtd/mtd.h       |  4 ++++
+ 5 files changed, 31 insertions(+)
+---
+base-commit: 14b6830335eb6d70dec7a235094d66c22d38eb07
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/fixes
+change-id: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
 
-: Using BPF bench trig-kretprobe, five confirmatory runs measured
-: 8.235 M hits/s without the objpool patch and 8.138 M/s with it
-: for one producer (1.18% slower). With four producers, the medians
-: were 31.269 and 31.130 M/s (0.45% slower), with no scaling loss.
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
-I have a -fix patch which addresses the Sashiko things.  I'll send that
-in reply to your [2/2].  I'll then package it all up and send it out
-for review.
