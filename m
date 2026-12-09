@@ -1,54 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858824;
-	b=5JbKB5C4LnPooy9ovgeY4rF60pvwnq1RrRblYH0AQBSdyOC0JaWncFx1kVhflbHCpeIe
-	 KyBQijYn7j+0Ey4AYBAUC5d/w8vfXDynGnMAe+9p0leMcQEA8SGJRgxKcM5HkRB5uu9va
-	 4ISQ2E1yGtIcpTJCGdsGRh4ZafVJlXdaAUZGQjym+nRoWc5Tuu1CbC3mdtIcIT7hGd49f
-	 yNUKzgExiu97zSsmiu8TOs3vbnZfGVO82B9Ym98Djiwtabkm54TUYjXrY5Zb2G+FjznQS
-	 3VJ38AZV80PxAGFoYpoUnnQrRxW9BkALdWf6sCk+Lv/dcAXcV67U5BTcRYK+a7+M9EQ==
+	t=1796858882;
+	b=g7v2T8lnKa+2LcwyKwY89D2KjmCrs1h3DKB5Fp/8LS6jAkF/oDZhKKdo8AjbiHI0vvw8
+	 jrkx9MokER+t0eF9DFvUfpFOuNZYZIiJ745/7+mGnBZ+gdPQ84qrFlrQVxJzoZM6Ac4Dw
+	 FFx36tWnDSH+5onCP6gpIAZ5WQ+mrP1u7KOJfcA3HrI9USZUN077aelGUBbpBiC0G0T5Q
+	 Tnb2rd4HkM2g6HiC+EG61K7PiUIu5p4kd1dDidagv6naengJp7ckA5pY+HSUErTgR3osx
+	 bp8Qp+4w0P+FEqvyOktCxze8ZY5aFcCOPPkTTtdXfpuLdGCyICzflfBNV7Pf/he7ECg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858824;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=+NXY4gBnuWG8k1vQNP2iQFcUHenXIbjKgvZTc9VuYgQ=;
-	b=DgGtMG5FkZU+YwFlEstoKdZbVBpMBK+GM6Ggtq5BJZo1x2G68uObCYynqJuKiHj2zrK1
-	 nnDef630XnnSFoyNBx5pRtIbbUVjojpi/IRkmOzEsMcni+SUQ3zA0WnwBrsqnf9aaUytg
-	 hRTnuug4qCktcXCg1nFfgRfe0hmnC1niWxs/Eg4fCZK9v9Msb2xV3GJD4T16WlBWcEoI+
-	 JsXe5xQsLh+VPunhpFjqyq30mGkT+H7P7sabsQ7L5NP5S3EuPhVdmJsxpx9j7wyLEwCvM
-	 dpsFR6n8WM5FD0Iw6JPyZCLasoT9AciseYfThqGX1uH6OVpmhu3TiHdx0XrqG/1qkzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858882;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=P/FJQVelJJeeMyId0S1iuqKXS0CUG+BVxcn9mhaP2ts=;
+	b=y68Cg+SNy0AWFr+c+b00hFOZtTL5ac9RVdyPpFV7CG4bdUuEjNWCV9hf0/wdHdGsHZ/W
+	 Wy6VyH/bnfEVUvDtZrq86ValafwzpARHrhBWksDr9QCBhwm/e1Gv4eIogpdnH40eNWcts
+	 hHSnNdtrFX10pJKFfYnsg4I/fR7VSSXC1okqUX+4B8jgbGrf3hsmm9w54LNoDTqVOjt6l
+	 xXCVbTDApRHxLjaJtDcmFH1xqpy4SVTgYGEy5HoQv8pWuW3mmNxRPNvQ327QM9TAe4eOE
+	 lp0/5jnpYBmrg9N9z0UUPqEymAlN1hBSNkLo73ta4zjD5Rf7z/3cqWerBjzSDsR92kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WCcxw+hL;
-	arc=none smtp.remote-ip=91.218.175.149
-Received: from mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfxaz8rh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860F4606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 860F4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68728606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 23:28:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WCcxw+hL
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9UKbSwQTWQmXt6mwBxqhYrK7aPHieyLlTeSN4Z+0gtw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796858821; v=1; x=1797463621;
- b=WCcxw+hLq08FA7fWn6MnGtPa9BQzuwrYPTZAmdH3+uVaak2Ja0//huTSd7QUY0ngaoZ7/67F
- 0Pbo5p4/PEluzYqKSSyYh0Q0xzfwN/lPhimVGmzqCqfLUE274H+PWLbz1fRsvex7znP9MC/FYeY
- tlRMYqpjJFoC9nNEKqwKbCqU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c93a1d489d16d057;
-	Wed, 09 Dec 2026 23:27:01 +0000
-X-Mizu-Trace-ID: c93a1d489d16d057
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8fbcbd0e-2728-442f-b76f-5e09be320ffa@linux.dev>
-Date: Thu, 10 Dec 2026 00:27:01 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pfxaz8rh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF501F0092B;
+	Wed,  9 Dec 2026 23:28:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796858882;
+	bh=P/FJQVelJJeeMyId0S1iuqKXS0CUG+BVxcn9mhaP2ts=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=Pfxaz8rhdH88x4PrgrSEJmjtFs5cixwtIyXAZiT9BDdRg/bl8ED81inlMtRstSHJE
+	 k4AcPzZ+UTdcjQT6OVcBUcsEUPb8vulHJdSrbq7ARBRsubBH1Uvmng/zuawejv+hxI
+	 UNmS0ur/NCWwPCXIXivcvqHKTZQ83LZidg//Fuly11vJg7TOcUWYBS2lv8qtQg2X/Q
+	 njCez7EdD9UKIe7Yc2J1WKgAnVpTIGhb4qMfOoPRkp4+3Vw9WrL5XKtfara6sE1nyb
+	 5xlebdthPcQfmYfYQdlSgZy4DU13Q6ldi7AUfbF/KWFGqZLzD+i8Y8sOWwSQvfDzlK
+	 xvFd5joO/ypHw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,71 +49,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/asus: asus-wmi: Restore mic-mute LED state after
- resume
-To: slavabirin1@yandex.ru, Corentin Chary <corentin.chary@gmail.com>,
- "Luke D. Jones" <luke@ljones.dev>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-References: <20261208-for-next-v1-1-f1e8df2df195@yandex.ru>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261208-for-next-v1-1-f1e8df2df195@yandex.ru>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] regulator: act8865: Tie the power-off handler to the
+ PMIC
+From: Mark Brown <broonie@kernel.org>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: lgirdwood@gmail.com, broonie@kernel.org, romain.perier@gmail.com, 
+ linux-kernel@vger.kernel.org, liguangshuo@mail.sdu.edu.cn
+In-Reply-To: <20261128110234.875419-1-202300460064@mail.sdu.edu.cn>
+References: <20261128110234.875419-1-202300460064@mail.sdu.edu.cn>
+Date: Wed, 09 Dec 2026 23:27:58 +0000
+Message-Id: <179685887866.65207.16368250261423786149.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=745; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Iqgscele/i8mvnnVrlMfqj+2GNjMUOdbY4tQ0UX7XcM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlH/9f8u7nWq3Nti8XTk06MkVyxRkH/cIFET7FZzpvy
+ U04Uej3oaOUhUGMi0FWTJElLov7ZX3J6zV8Bxe2wcxhZQIZwsDFKQATKT3FyPAn4S/LgSVLF9/9
+ PU/m7FdvHSfpphT/jpLjHhXhSpwfGP4x/LM9sK/OwTmUSzBlUtiBymL9LULPOJRdjL4tf2Gh4B3
+ KygkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+> The global power-off callback can outlive the I2C client on probe
+> failure or unbind. Register a managed handler with the PMIC as its
+> context so the callback is removed before its regmap is released.
+> 
+> This issue was found by our static analysis tool under development.
 
-On 12/8/26 09:14, Slava Birin via B4 Relay wrote:
-> From: Slava Birin <slavabirin1@yandex.ru>
->
-> On the ASUS Vivobook 15 M1502YA the firmware turns the mic-mute LED off
-> across hibernation. After resume the microphone is still muted and the
-> LED class device still reports brightness 1, but the physical LED stays
-> off until the mute state is toggled again, so it no longer reflects the
-> actual mute state.
->
-> Set LED_CORE_SUSPENDRESUME on the mic-mute LED so the LED core turns it
-> off on suspend and re-applies the cached brightness through
-> micmute_led_set() on resume. The Lenovo WMI hotkey utilities driver
-> does the same for its audio-micmute LED.
->
-> Tested on an ASUS Vivobook 15 M1502YA: with the microphone muted, the
-> LED is lit again after resume from hibernation.
->
-> The problem was diagnosed and the change drafted with the help of an AI
-> coding assistant (Claude); I reviewed and tested the result.
-
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
-
-> Fixes: b644c95598ad ("platform/x86: asus-wmi: Add mic-mute LED classdev support")
-> Signed-off-by: Slava Birin <slavabirin1@yandex.ru>
-> ---
-> platform/asus: asus-wmi: Restore mic-mute LED state after resume
-> ---
->  drivers/platform/asus/asus-wmi.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-> index 552080ff5..c57908e6c 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -2239,6 +2239,7 @@ static int asus_wmi_led_init(struct asus_wmi *asus)
->  		asus->micmute_led.max_brightness = 1;
->  		asus->micmute_led.brightness_set_blocking = micmute_led_set;
->  		asus->micmute_led.default_trigger = "audio-micmute";
-> +		asus->micmute_led.flags = LED_CORE_SUSPENDRESUME;
+> +static int act8865_power_off(struct sys_off_data *data)
+>  {
+> -	struct act8865 *act8865;
+> +	struct act8865 *act8865 = data->cb_data;
 >  
->  		rv = led_classdev_register(&asus->platform_device->dev,
->  					   &asus->micmute_led);
->
-> ---
-> base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-> change-id: 20261208-for-next-185327782f30
->
-> Best regards,
-> --  
-> Slava Birin <slavabirin1@yandex.ru>
->
->
+> -	act8865 = i2c_get_clientdata(act8865_i2c_client);
+>  	regmap_write(act8865->regmap, act8865->off_reg, act8865->off_mask);
+> -	while (1);
+> +	while (1)
+> +		cpu_relax();
+> +
+> +	return NOTIFY_DONE;
+
+How could we possibly reach this return given the above loop?
+
+-- 
+Mark Brown <broonie@kernel.org>
