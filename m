@@ -1,121 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796834781;
-	b=Or6ZjsfN2xAFZ/VYgg5yrnEOApBRKy6X5nYtgPX3xLHcufVkV08NPY2NBzy06fbeAT83
-	 bFHbGH4MJEA7ePr9YEQLD3Qns32FTtwAvcTJbU9AcLHbJJuQYvNnVhHnz0wvaF3vH2tpW
-	 6WN42Ch6eEd5BxEBbrBi0aZrtL5ZxAEgmVXWzSUEj3HOtW6HLzKDhY2BqB1CzwaAD66XL
-	 sS1eniQ8yWBZdpADFbotGhFOM+TjsMPMhipg36Ad7R6K4r8L+gB3g5Uqu9F8e2Hps8kQP
-	 mcQXLSu3LGlWfYtRFQ+OGzkWn2Axof1pvnOzv0USlg2tUPxCy8b+j6XOsvvT8R3nLog==
+	t=1796834801;
+	b=K15LqbDdB7GQnBnWcvcOhHgFrFYdIavLfcq9SC/j18xMb94TlEEbIPaeGaIqW8LL5Eok
+	 Vvz+jq/4mJ1QRR5Qoc7aXMSNhb83JXueqA0YvDXMOGN9P8nhH5oVs/AW9Lfh3Wr+oVtfs
+	 nTHcQZZjHy2U3i0UbIB65YHBZP0V5Hbfq9mNQSjCFZAj4tbTIFOlZuh2PlQ4WNWCEt4Cq
+	 FOzXDLrZAGuEG4neyXrk7KY6KfsALtr76M8uaiQFV3BN+oXsOjjWVu7qtzPyBIt+1eCbn
+	 SrsN13Ey7jLDyB7LAbR2+pJNYDvwOPyqkFLpMKjTh8f2wbUOGGeSkDnhmi8jFfi/NLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834781;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7aT1Hh4gVUFotqncc3EkEku9MchnUF+QHnbqI71nL+k=;
-	b=HxUpaz2KXdtYTNpXYItRnsGjr/HiwLxcT6MHwLezC0zz7WomiOM62oap1/eOIT7SbrmO
-	 Kya4KliNl9PTOzMqgWNhajuF3oH95ZuLURo5N3mDsnE3czavBOy4w+C1y851GF/EZExbW
-	 48BKD1s74iNGS8+KYOIwXhEb8NFt2hvdxwn9QoiY8UTledFNxodcGLBD444njf4zOGBOE
-	 SemuJMqY3LRxUl2Ic5/SeimiKfcUakQ1I/glNnhbIWCKuOQBd4wU4hwuwzIfcEflSns58
-	 5iA2WwA9tT+t4sdQKnTURNz5Umhzr17w35MMPaWTwaxDoPEPHDyqWF9je7BaV8O8mRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834801;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
+	b=PO/hNoyA1SZgfV8JjOYIDNTjwvF+b3yBOhtGnKlnlSkqPuFcw/qLObfkoxanks9/x9Jk
+	 mP8aL+BZjrqw/SQVq0iEs78Mv4zckKjDsUgQCFIA8rqjgqx9hpRDuW1had869inY0a3jw
+	 qnIvxAv3Zz2jD4GXFXwJySOggMl8YV4MzPmX4zdvetrVAP9Oi8vPB2qGbUqT6moVOiGSK
+	 poLhqQGL/3hnfc3aFs1BwntJ6RilvkY0gsSuH0b0gRqe/MnghUqVmIdcMF2BNW9W9UcH/
+	 GgJ+6bVPlN0x8iUNCqUfr6siAZPNupVFvNLE5KUm5lFJ68khgNK0lzPWTbRSsp5QSHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JuJ+gc61;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.16
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012016.outbound.protection.outlook.com [52.101.43.16])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ctvHNuwc;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ISqM7B4A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A618F606A335;
-	Wed,  9 Dec 2026 16:46:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A618F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0BF606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:46:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0BF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JuJ+gc61
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eCcZSPyEKVfW6/XviDWsOFA9mrScg9wGUAOtJkY/yLbDYS97VWw+Ws9Q6eobTo/IOCO9DAFfhdhXEcFnUqgqEVNvuSazHLu6EQZjcxchMRkGvChgAMNfgG3LDQJeIKCBEt3DJnmJvppbzoKiEv9UVy1Ew+DauMDbWW3rv2t6ChKu2hKbHTDix0xgGswqmgPlv8KmGr3qegqYadZnidnMZbaIkIRcQnHElyG0wmuV94WzkhtReagww9InVLr7h15gnqGmGyI5KL+D1KhvVJgAdqg4GDEGTlW17WDVDpIdWkIkZoUPT3LXjpoYQce2aGxued0O2sq3cqQ3853H5Z1yXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7aT1Hh4gVUFotqncc3EkEku9MchnUF+QHnbqI71nL+k=;
- b=elIgBbwyYCO2gBnJlTylQFnNOqGhCBKwZEoJPVmo04rEiq+wAYkfhqCz5TN3FztcmgocKcXr83v8BW4q7alzjZBKmayTmomy+lD6x8tx0FpaAARkzJ3NiJ/2C8AkIeoxLiaEIMFygA+rxkp9boj8AnbPj3M0Zbg4mGgO0SadDxGEiFAc+VjiE6JCiQHnJvdW1N3Z6avSvBXeBti/XYTHW+Fz2ROwt4ikTCW+ywuu+E5WTqlztvqzve4oy2Y6UXmwdSgW6htfdmgz/2D9bcukq1FzlpIq2hWC9SRQL5eg40S6wrZ5hpUyQWk2nVQo9wsimgVgqAs8nsEyK6iWgE5l0Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7aT1Hh4gVUFotqncc3EkEku9MchnUF+QHnbqI71nL+k=;
- b=JuJ+gc61oNAeP46ZGislieIcVRNx2mhOO1CF2gwiOFJ1SUIPz6gE4b93WmYIS7xcC5acDbmJhs9kZUF+yvymjbNI74FPTmMqmRJJI+bMbthnlVlWGgN6dkGeGRh187I4I6/nmpHM7WiRim1HuqmXfoV61CXfm7xfYWCEcUFedoCdH6eSETXOZlTt4OZ3OUs6vUcGsGDCCWItBSIYUq0vtEbIVjx/nNLj9JcbozKp2jfMlYqjDEt3cg8cecFyiUplnYgNZYzg4Zk/FTmsl2ERyaJbDtkdFvVfPsJbPOQJWjMIBOTr3LxIycYeUttO41TaP5cBFKVbdgYStUeAvj1TrA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22) by IA1PR12MB6185.namprd12.prod.outlook.com
- (2603:10b6:208:3e7::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 16:46:02 +0000
-Received: from CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205]) by CHAPR12MB999248.namprd12.prod.outlook.com
- ([fe80::4972:8062:d74e:b205%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 16:46:01 +0000
-Message-ID: <6e54f2ce-e151-426e-bb66-4c46ea97f29c@nvidia.com>
-Date: Wed, 9 Dec 2026 17:45:50 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2 10/15] net/mlx5e: Handle restarts with
- XDP-only providers
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Magnus Karlsson <magnus.karlsson@intel.com>,
- Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
- Donald Hunter <donald.hunter@gmail.com>,
- Alexander Duyck <alexanderduyck@fb.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- Leon Romanovsky <leon@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, netdev@vger.kernel.org, bpf@vger.kernel.org
-Cc: Simon Horman <horms@kernel.org>, Stanislav Fomichev <sdf@fomichev.me>,
- Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
- Emil Tsalapatis <emil@etsalapatis.com>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, David Wei <dw@davidwei.uk>,
- Tao Cui <cuitao@kylinos.cn>, linux-kernel@vger.kernel.org,
- kernel-team@meta.com, "Mike Marciniszyn (Meta)"
- <mike.marciniszyn@gmail.com>, linux-rdma@vger.kernel.org,
- linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org
-References: <20261204162723.755897-1-bjorn@kernel.org>
- <20261204162723.755897-11-bjorn@kernel.org>
-Content-Language: en-US
-From: Dragos Tatulea <dtatulea@nvidia.com>
-In-Reply-To: <20261204162723.755897-11-bjorn@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BE1P281CA0129.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:b10:7a::19) To CHAPR12MB999248.namprd12.prod.outlook.com
- (2603:10b6:610:2ff::22)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ctvHNuwc;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ISqM7B4A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796834800;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
+	b=ctvHNuwcEfVZ4qPwy7k+Od0Nre86NtMjXEBWi0mR21NY8cnX8tG13oO/W5OnOPRu/kIzMa
+	Nylv2JTQUPXee1MV7rlfHX5f1jpRYza2MKqFozvl5RbBsCFKDarE+Tnmo+Lrg1it/EOWnY
+	N+xKUtv/hvmM1KM31lVdDneL/kxYv+8=
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-665-8vrZVhCfNGqvlVbR-BExeA-1; Wed, 9 Dec 2026 16:46:38 +0000
+X-MC-Unique: 8vrZVhCfNGqvlVbR-BExeA-1
+X-Mimecast-MFC-AGG-ID: 8vrZVhCfNGqvlVbR-BExeA_1796834798
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4f7d6b98eso795557b3.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:46:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796834798; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HwvOqpYtSaYigOmQQF99RE+D65+ve9a4bLY69gO4CTKRhZN3/sOUiNYvLGGY4iiTF5
+         EVbtO1AzhYYPnWCWaiw2IWYbCBNHeC3Nvlfjh5h7SipwyCITx1zMKoAHmSrNnFBOLyl4
+         smSxfOq5mSdJEHUzQy6vf5EvxpWLF3CV1hwr6wmvegaCJlgt5rD0RyU/YmMv+Y50ouCG
+         cJbHweIwpi99QX+aoMQBnawbWD4CKKumtOug2GKSw8apvGXpENnlSPbpTry+0vfoxK9j
+         4uze7U1uma1K8D8UeMmGm2e67lHDjuE8F+XeXPszTKLmfLL9aWce6LEuauFo8XHPy1Lr
+         MyQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
+        fh=we1+mDdeeMlfbPDKVR9jYNPJvH5HJXbZHmm3ZwI07yY=;
+        b=RvvJuwifbcFW6MQM3qfulSgUy+BkT7ky0bYPAdABvMakLX7bEjj2NtdTKXeGuqwNmE
+         B6gopOw/Dtxt8u7JAHYTmTmNBL4OGOQSHCB7TbA6HP51rPUJJ6ICwHcu2V1/BRDwS9fT
+         W1kdzHMTr8X1T57iIx1jEZ6AmWnIZrsr4/qFknCtoD5r4BzYXhrGQhdCZFPnJlYoTRjB
+         G5VW9yhdqM1Ex2g9TkjKrAXmktEN6TQQu72N8on08GdtePuGfWQkAHHNlY8+GFfYA5MQ
+         pPWPxcQX7DUboxaENnqyXQ/OxedlmlX48mag2xGU2C9CFeiCixZZRYRdJAh6aMFVlJnS
+         WugA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796834798; x=1797439598; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
+        b=ISqM7B4AmvRIBGTlJ2mrSCw0pORoYdSt3VKo5MXjokCuHoz10DXM3nFCDnJAZ6+/yv
+         RLCupvBksqSiCMVKOi4cToBwHa9e10f3Kbv4+Y8E0IHqmvGEcuyrE6jrHzlEtaRYTccD
+         c4qKOVzaX8ymmYBj5OnM9p7iaKTVbubC3C8iCZFakjvpc2dQzaOWMzCtC1H4YVUFwETf
+         vSA2VXBSCPOdXXbbcAI4imgc3sotFVU3LPgL+M/uEMhAx6JBkmaza10ftB7pDDTfixJf
+         8fK0+2s7HjNJqxd5qd00V83UsQ15RIfXPHzrLkaO3HFSQxWMcZ9pUUSdpfRV+ZQgaPA+
+         C1KA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796834798; x=1797439598;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C9bLsCvdb6W99rvIFQOVJr6S+i9JF/ZeX+oTqkPrXPI=;
+        b=btoWLsAVj5k8nNu1JiG39cl4vMCWK3eMTLX1d2kKN7lHKNSSE5K16aBOdounng4T7A
+         nQW2VxGuivAA2ePRHjct7ocXBdBb784D1oHsCkHeWfbaSCb8ujCqSDP/1MvfguSphWrQ
+         sRbvppH/CnAG5xKZvpeQDL16jIMsLnsOOL0O3jwFXsKvsq7uI6r2t0R4KV2ou6umrKeS
+         a2r//gRCZ3nW+MOIn6Ah3v0Cy4CbkchK62cM7SuoX9mPqmnXCgxR0FkUApyiGEpEvCr0
+         Aq5S/OQE+hiLX4OSRVZn3RmJSvoz6WoMTpqer56JyVqK0OpCGp+EPhdNv8QMJ5QeSTlI
+         Z3MA==
+X-Forwarded-Encrypted: i=1; AL+hErFJy5VdLyDowtDtmPWOJldCZPjE0Ma7OCtNebCBZ9bonam0IHeDE8ZcIT30yvBN6OGyvAct2Bs4oPHrbyE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9fNbQmviYONWlrygFLvvSip60g3lu6JhtYkRrVgps/bGPY/BRL
+	RGGTAFzfNdS+Wd09Rxve8CSOPJqBk8BVmdFyrLZEPfmINF+MuraYAal+emxSq0uuLGM0RKt7yRv
+	j926YqdGxbgSH/GCMW/vwosUzgMibcG35t0Z1xB2LsjTAD3GMxufUBTTJKFDsSgwHp70ra8SEk/
+	HjanuZtLoLBKKjfuoxpBi7fPWUD/W+j62cahM8nJ9t
+X-Gm-Gg: AZFdTZf0KuyuXTPZGKtE4fDPRuf3FYZuVtTlNI0r1enyVAIEVkRI0koWIwhLvtaJ6uA
+	6jMJUcwlKy5nMqgi+YXbtZUkQMjFe1VRKFXsiYAoRH80iu8jgbDgqNLpAlpbT067WHaS0JSs4uR
+	R/OLUCCQ+7hjC+z/KooapITa1NLkG0bspmdOiW1cy3sXXU8kyWeqW4JmhGw61dCZG0HkKhVqCuo
+	qKVtCDWSE8Mr5Qia/raQQ8zyv2UTe28GN6CZNPO6vGTwLYCrnconhHMtoc=
+X-Received: by 2002:a05:690c:6210:b0:8b3:b779:fb2c with SMTP id 00721157ae682-8b7487335b8mr109417b3.29.1796834797614;
+        Wed, 09 Dec 2026 08:46:37 -0800 (PST)
+X-Received: by 2002:a05:690c:6210:b0:8b3:b779:fb2c with SMTP id
+ 00721157ae682-8b7487335b8mr109257b3.29.1796834797158; Wed, 09 Dec 2026
+ 08:46:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,84 +125,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999248:EE_|IA1PR12MB6185:EE_
-X-MS-Office365-Filtering-Correlation-Id: bb0c5ecc-ed07-4223-c0b4-08df5613e7d4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|7416014|18002099003|921020|22082099003|10067099003|56012099006|261026130827099003|261022105027099003|261028144727099003|261021123027099003|261021130227099003|261022115727099003|261026140227099003|261022113327099003|261026121527099003|261021135927099003|261022075727099003|261021121427099003|261102123227099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	sRUM3UfdL23uDdLeWz7ID1IlLrsgMFcFCRuQFdwoAIVF+Wrsxw3kr7unr4PBirTmR1/Kz2sp8FVYswNd+aSAxIEBBGm04yDDlca+EwxpONrBJsloGJpqSKHLS4yUIatYtEAFdMftPEbXTmgQoLzCs2we1Gd+Ra/Q7rtppuOInnod8MO0SNVo/XlonCgTWO1OWACoOABC/ltDGKOtw64AdpYLGI1LJKXMzCA1wyV55kozbpSX/WEFnj0KMRZA41x5fEzwdArTd90/YPO7cRCstoFhLentIMXtOXhBYI2hjRX/GF8QIRQY4I8emJGiykwoy2bwOo2Ve6Jr7+W2UWWlxyFdByooCdAvVDqXFLgRCeZzmZ+VPUMvH5gkJ30QEu9x9/oHxNzC/3N/JGx24X3/h9wlYX5QwUIW6BNI/8W8nJS1pdvPLhyM6h2ZWoq97/HnuH+GU69gK+92iJmOVEP8kLRdn06L5Bhpk064F1nQbh40tb54OTCTNyD1Y5eR2KUIsWAQXDm0Hho53KgxOS5uuS3LchQw0e50EN2QXwphpLv+S1ObmYFq7M7ZVu4ReXPApRh0ApndLVibeWjNsq3jeki9Z9PRBzB+7BDeIcWLMoSXd+hn1F5/gUNPgeZIILq3u/KRP3UxKfQRGE7DV/i/ptiu8hNSacgoS7Eucc1xKhb0YzeLAmX466QQOO+KzZfakEh24Yb0T0udyL975DiV9A==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999248.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(7416014)(18002099003)(921020)(22082099003)(10067099003)(56012099006)(261026130827099003)(261022105027099003)(261028144727099003)(261021123027099003)(261021130227099003)(261022115727099003)(261026140227099003)(261022113327099003)(261026121527099003)(261021135927099003)(261022075727099003)(261021121427099003)(261102123227099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UU11UjRtSHdSTzEwV2hvLzJ4T1hhT2VlNTBjbUowd2YrY1J6Rng4a1BvLzh4?=
- =?utf-8?B?cm5IWWliNVpmc3BuNnp4SzdqUmY5Y20vRHJEeVZBRWM0ODRLeVZVOHo3TEJL?=
- =?utf-8?B?aGlJSU5ub2h0NzhrSEZRZFJIRGh5WnB1T0hIOXYvc0doejk1TFdIQW5kcnFI?=
- =?utf-8?B?NEszQ3BnNUs0OGlXd1BaajVtQjBWZ1ZDbDdlcy9WbERjM1p5ZG5lSDEvTlMx?=
- =?utf-8?B?cUljWlBvdmxrc1pmdjAxbGloU3E2SFJmQ1BBV0tFSnNOWC9EMjBidFNleDFM?=
- =?utf-8?B?WTM3My9nZm9Sb0Y0SnRtMnBLUXVtRFE4Uk9XSngyUHNHTndwTWh0SGs1UDBX?=
- =?utf-8?B?YXE3di9VbGxVSENsWWplaUhGZWsxVTRUa2VhVjZPd2cvR1hLMHVIcXlGRWk0?=
- =?utf-8?B?VE9McUVFV041RXlpL3dTYUNCOThwenR3SW1nNkloejlaSHlkUTkxVVRGeDhU?=
- =?utf-8?B?bkRUekNPaXBoKzFiQXlMZmNnR21POHR1YXN4cFhkOW1hWU44OFVnR3BrakFD?=
- =?utf-8?B?NE1vR3RvMmxUc2NNVmtBNWd3Ui9leE5GTnFyaFdtL2dBdldQNnVwTDR4RE16?=
- =?utf-8?B?eHlycG93UklWQkRnTmd6VkY1c3owSUNEeDNXaEwyM3FVMHNOL3NDcE5rL3BP?=
- =?utf-8?B?QTZPS1BVdHNNN1A5M2lFNWgxelF2WWRaUHdxSEtRZ2hmekJxeTRjK2dlejNX?=
- =?utf-8?B?ZTF3YjlzMGh2NlBvN3JKM3pManRGcmVvSDNLNjIyL3c1QW9HY3U2RnFDTnhn?=
- =?utf-8?B?aEY5enJtdGNjeEZ4aEpGWGdraDIzN2tVR1oxV3MrYzRDMFZRQ25heWxzQTV3?=
- =?utf-8?B?SjZHQ3llSGVFbzZWaU5Da0RkVCtUWXQ4V2dMRm9aSDEzVEMzdXFxNy9PcDNa?=
- =?utf-8?B?VCs4Y2hGaGJCNEJWSXNHOEFXb0ZERjlJK3l3ZlpDT2VxaTdad2QxTTZhbGFK?=
- =?utf-8?B?Y09FL00ycThodFp0N3pubzVjazhIQUxwZytwQ3Q5Y1lmMHV4MEt3a25GWmVO?=
- =?utf-8?B?eU95ZHRVbXd1cEFENithOUZ2eWVlWWlTTzU4RHEwbThmVWRNaGhJNzlEeWVq?=
- =?utf-8?B?cFlMaURxbHlmUi9rWUdCUktibDE1ZjJveUl6MnBibm8wTUlDVjl1U21mVkp2?=
- =?utf-8?B?MlRNOTJRNUhLVlBQaEpQMFZLSVpPcjJwY3ZjdjJMWDBRYmd1UVAxMGlzTU5V?=
- =?utf-8?B?SnAwbnhGQlhNYktFcFlnTGhOcGlzWFlUU3k2Q3RUbmllNlQvelQ4R1BzaG5W?=
- =?utf-8?B?WXFNNkFjc1NVUE82bGVBQ2pWNkVTa0lKc2ljWWRnTXU4aHNicTZvYzlmUzIw?=
- =?utf-8?B?Tis0bTVKUzVhOFlHWXRGVTdjaUkxVmw5RUZjVUR1RXQ1NzVWUWVidXlOaW0r?=
- =?utf-8?B?bHpYdis4TWxwTGhzQlViN0hlSU4vOUs4SDBaWTVXbVQ1czZOcEVrZGN1WlJS?=
- =?utf-8?B?NnpORmQ1aW4wN1ZGcEdLbllXNzVpemJwVHVpQ3JCY1RNVUM3djUyY2RJa2Uy?=
- =?utf-8?B?L0s2KzJFak9DUXo3N0lTU1Z5OUkreDgwam1IZkRLdS9WaGM3dEN6bTlOZzJS?=
- =?utf-8?B?Ni9NVU5iRFYraDlWZUp4VDJLTGkrL2YyT2k2Sm5haHRDRkd6RS9ZN08zSnF2?=
- =?utf-8?B?NllsdVpBdXNVeXprU2hGOEd5QVZveWdqcVRDRjZrU1dHUHlFR0hmbnR4ZVZI?=
- =?utf-8?B?aVBQOHhVY21DdDNpdWc2U0R0aDRkMWUzMWI0T2Z1aWpDd1FraVVGb016b3hq?=
- =?utf-8?B?OWlzbmMveFAyY0R3Z3VRa2lZb3VQK2Zjc0s3STJFbFRQRllLOStPTmZFamhz?=
- =?utf-8?B?TmcvYkQ4TGtERGdrdlJ4V29vWmpwSUp4NTlQbHlYTmhtT2h0dFYrVjRodWZ4?=
- =?utf-8?B?RDdYcDB6YlhuQ0tCY1FISVg5MHhlcXQ5MnMrcllLTHJueURSRHQvYndqMC9I?=
- =?utf-8?B?UVd5WWZrYU42M1pxOHM2bjkvUU1NNU9jWlNZaUd1bTk1c3RrYW9zK1YwUHp0?=
- =?utf-8?B?YUpUMDZPd0VQR0crd2tFMkRFaEZHelJhSzdWcWlUOHI4NTJjNmtXMFEvWFdo?=
- =?utf-8?B?Y2VxWmY2cDdWNG42cnlRdEFhc2lzNFY4MC9UeHZzeGFyWk9PUmNoYjZFRDdF?=
- =?utf-8?B?OCtlZVBHZGhlWk5PRUp2UHJOemN2OGlldTNtS2lkL09abkM1aDVDUHVmNG9x?=
- =?utf-8?B?ckhBSGJyVHZCdDkzR3ZlR2lDNGE2a2U5ZWFkMXhkSVVEV2kwY1N6NUxjUGVQ?=
- =?utf-8?B?R3MzTmFyMnRER3VvSUxSMnNtNzZzbXBxMnFtWGI4Q1habzNwQ0tGdGFBaGQv?=
- =?utf-8?B?RDJKNVF1ZC9lNXlubkx3M0I5aWV2TmJRZnJ5M052a2pwYnhHRjZ2Zz09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb0c5ecc-ed07-4223-c0b4-08df5613e7d4
-X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999248.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 16:46:01.4732
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ouug3GL/nbEe/j/aFMcxP5b+8kvlow+Q/EL/bdP1dgeE61degL6fRm8q3uGJ3x/W/IxCCPDwVHHxH3FHXXBkYw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6185
+References: <20261209164104.205631-1-eperezma@redhat.com>
+In-Reply-To: <20261209164104.205631-1-eperezma@redhat.com>
+From: Eugenio Perez Martin <eperezma@redhat.com>
+Date: Wed, 9 Dec 2026 17:46:00 +0100
+X-Gm-Features: Aa3M54r0fK5Ajn-V3-0c06m983p1VSzAIJZ_jFwEQsPP61PiA4FM6_e31q5YQdg
+Message-ID: <CAJaqyWc6deOt08sxCcXOmvXO-Xht8OxLLrkYbyZbu_cqxJZVKA@mail.gmail.com>
+Subject: Re: [RFC 0/4] virtio_net: send coalescing CVQ commands without rtnl
+ and allow them in VDUSE
+To: mst@redhat.com
+Cc: Dragos Tatulea DE <dtatulea@nvidia.com>, linux-kernel@vger.kernel.org, 
+	Paolo Abeni <pabeni@redhat.com>, Yongji Xie <xieyongji@bytedance.com>, 
+	netdev <netdev@vger.kernel.org>, virtualization@lists.linux.dev, 
+	Jason Wang <jasowangio@gmail.com>, Maxime Coquelin <mcoqueli@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 04.12.26 17:27, Björn Töpel wrote:
-> An XDP-only provider backs an RQ with UMEM chunks that come back only
-> through that queue. Currently, mlx5 assumes that an RQ can always get
-> more pages, which does not hold across a channel restart.
-> 
-> While a queue has such a provider:
-> - skip its RQ, as the XSK RQ already is, in the wait for posted WQEs
->   on activation. FILL may stay empty, so the wait would time out and
->   the health reporter could turn off the ICOSQ;
-> - close the old channels of a switch before the new ones run, as the
->   old RQs hold the buffers that the new ones need, and their last puts
->   must not overlap the new NAPIs.
-> 
-Is there a reason why this can't be split in separate patches?
+On Wed, Dec 9, 2026 at 5:41=E2=80=AFPM Eugenio P=C3=A9rez <eperezma@redhat.=
+com> wrote:
+>
+> VDUSE does not accept VIRTIO_NET_F_CTRL_VQ since commit 56e71885b034
+> ("vduse: Temporarily fail if control queue feature requested").
+> virtio-net waits forever for the device to answer a control virtqueue
+> command, often while holding rtnl_lock, so a userspace device that never
+> answers could block rtnl_lock forever.
+>
+> This series stops holding rtnl_lock while virtio-net sends the
+> notification coalescing commands, by moving virtio-net to the netdev
+> instance lock, and allows VDUSE devices with VIRTIO_NET_F_CTRL_VQ when
+> they only use control virtqueue features whose commands are never sent
+> with rtnl_lock held.
+>
+> - Patch 1 converts virtio-net to ndo_set_rx_mode_async, which the core
+>   requires before a driver can use the instance lock. It follows the
+>   IPoIB conversion: the callback only schedules the existing rx mode
+>   work.
+>
+> - Patch 2 protects the DIM profiles that ethtool updates with the
+>   instance lock instead of rtnl_lock for drivers that use it, so
+>   coalescing can run without rtnl_lock.
+>
+> - Patch 3 moves virtio-net to the instance lock. Interrupt coalescing,
+>   ring resizing, RSS and link settings, and the ethtool GET operations,
+>   no longer hold rtnl_lock. set_channels keeps it, and so do XDP,
+>   features and MAC address changes, as the core still calls them with
+>   rtnl_lock held.
+>
+> - Patch 4 allows VDUSE devices with VIRTIO_NET_F_CTRL_VQ together with
+>   VIRTIO_NET_F_NOTF_COAL, VIRTIO_NET_F_VQ_NOTF_COAL and
+>   VIRTIO_NET_F_GUEST_ANNOUNCE, using an allowlist so new features are
+>   not allowed by mistake.
+>
+> The check uses an allowlist: when a device asks for
+> VIRTIO_NET_F_CTRL_VQ, every feature it offers must be in the list.
+> Unknown features, including future ones, are rejected, so a new
+> feature that sends commands with rtnl_lock held is not allowed by
+> mistake. Devices without VIRTIO_NET_F_CTRL_VQ are not affected, as
+> virtio-net sends them no control virtqueue command. The check can
+> become a denylist once virtio-net keeps a reliable list of the
+> features that need rtnl_lock.
+>
+> The next step is to allow VIRTIO_NET_F_CTRL_MAC_ADDR and
+> VIRTIO_NET_F_MQ. Coalescing goes first because it needs fewer changes.
+>
 
-Thanks,
-Dragos
+Previous discussions about this proposal, it diverted so much that I
+changed the title:
+https://lore.kernel.org/lkml/20251007130622.144762-1-eperezma@redhat.com/
+
+> RFC:
+> =3D=3D=3D
+> A VDUSE device offering VIRTIO_NET_F_CTRL_VQ, VIRTIO_NET_F_NOTF_COAL,
+> VIRTIO_NET_F_GUEST_ANNOUNCE and VIRTIO_NET_F_STATUS can still make
+> virtio-net hold rtnl_lock forever, blocking the network configuration of
+> the whole system. The net core takes rtnl lock or vdpa lock and wait for
+> the workqueue to finish:
+>
+> - ethtool -C keeps the netdev instance lock while its command is stuck.
+>   Closing the device, and unregistering it when the device is removed,
+>   take rtnl_lock and then the instance lock, so they wait for it with
+>   rtnl_lock held.
+>
+> - The link announce acknowledgment is sent from the config work, and
+>   the DIM work sends per queue coalescing commands. virtnet_close() waits
+>   for both works with cancel_work_sync() while holding rtnl_lock, and
+>   virtnet_remove() waits for the config work with flush_work() while
+>   holding the global vdpa_dev_lock.
+>
+> These steps reproduce the issue with a VDUSE device that does not reply
+> to those commands:
+> - ethtool -C eth1 rx-usecs 50 & # VDUSE never replies
+> - ip link set eth1 down &       # waits for the instance lock, rtnl held
+> - ip link show                  # hangs
+>
+> Maybe we can break the device after a timeout only in these teardown
+> paths?
+>
+> Eugenio P=C3=A9rez (4):
+>   virtio_net: convert to ndo_set_rx_mode_async
+>   net: protect DIM profiles with the netdev ops lock
+>   virtio_net: request ops lock
+>   vduse: allow the virtio-net control virtqueue for coalescing
+>
+>  drivers/net/virtio_net.c           | 37 ++++++++++++++++++++-------
+>  drivers/vdpa/vdpa_user/vduse_dev.c | 41 +++++++++++++++++++++++++++++-
+>  lib/dim/net_dim.c                  |  8 +++---
+>  net/ethtool/coalesce.c             |  3 ++-
+>  4 files changed, 74 insertions(+), 15 deletions(-)
+>
+> --
+> 2.56.1
+>
+>
