@@ -1,61 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854825;
-	b=BiPpgmeeCGXnrlXeb6mm23k61z99NPVGyZS8wMEJ12axEX1PX23sYmglB/aQpEWM0DNd
-	 SzYVm0Nj1jjoidZdUnyfG27NT7HawgML5hHDIIX5STpFSTlAA18zH5PS4BTvV+7zmYI1b
-	 P38KOFsEhrQR+yKB/dBYH9DrkXcn5/0vx68tya206fgt8+OuBoJ/gUvUr5Eods8j9CLZJ
-	 OkIDva1FpdFkDojN4T7YrKylsOen5VIlngkgtq53Ozl7lLQ58zsAhSfmFsg+3ES3wuHFl
-	 xOU/9C/MMXqplP+tiFDeTohOWyjHKt2JWjeb2CMwgipE7t6SJDizCoElG/bgfnuF4dw==
+	t=1796854832;
+	b=xgk9MIO9zM01DN9iCoacXjSDzEwChMQ1LUz2x5pC68AyRWmOMGjdyZ6oVJrMqPHr3RTD
+	 yJaaC58d281w5SSltpn9W//dkhlDZmUbzQ7xdw4JUtWt1n6bVlpi3Raa6+QKL7jS27ZqW
+	 myw4whlzgk4BnCdbfnjUzONGZ+OZ+gZJ9ySgXEnL2Exuf+Pza5R4v8U28CPjq7QBe7z2g
+	 dDgM9gtdquOpzE275cwXYfMywN7K4r2m6uCMmTMpzccR/8qVgYS32aeHoOhaTReJZQBRn
+	 4oGE8hfJSczFfZCaR+mwoOD2IEpYcR+wvr75I6g1aBa/UvyubyWPoO89FYfS6p270wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854825;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=r+1fqgDt4+ME5MAlYqmeXG2CMfOwwhb+EOHepF2DssY=;
-	b=0Ar/AA6QCY8ABPG7rzljj5yWFNZiaRc43h+6sXOxQd9hrIHSP0QY3dyMp27DqT96J/dN
-	 o+7oJVI3VTILPBH7pz5gg1jsBuoX8sleLFx/MxOXkSuoSzIXwt6bxuaIdKCnfWsOivDAu
-	 t53xNf5uVq5Qno1gRULYH1uAuuGon6VFXF1DPF2eMqbuUNjdqnojzXM0PR+Ny5GplMcY6
-	 mj6ggzsBZCNL4QfwvgEhu5MQ991/mZU+Hmou95pqQgHYOUAWbakMIY4zz+Yjg4g+vNjBl
-	 R/3pnCD7/vd/fs+AOj5vN2Hloi+vpfAp2QX6TLy1BvOjIbzXvStHFwm3wCsbxXvc9wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854832;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=0jqh4DqoC0dQPIF1djXnpuzgcxF/e4VZWW3Ne7hKiCs=;
+	b=KoYZbXz1uLlikV6kXUwhnEZae9yBsLC0nKm6CXz8DCi8XokYReRK5UN4hYL7bIRZu6o4
+	 syTsgyHub67GDTTS3QgN9KKBt3foQkNmtKe2RIJ8TffsnjDXztAh/9S0fIz6zTPtX7+i2
+	 U9dV43o7XRrlA6X3ZU2fsqlUtxQCPMvz0+INDEs384fg0XxLHlizT4yBkBqcZlaZYQ+A7
+	 PSAW4s5SRvAUbA9UgETLiMkQSAh/Ep0N7YTNC8P/4qHAsrmVFwRy7rAT5BUhTGNfkWp4T
+	 urbBs3hgdnK5n0/PdJq1GF/QNqxS1UlZuLOVGAI23Ia5EHy0jwUaGFmi0UNsX6gD7+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaoYG6Vy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W9wAYRog;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0434606A31A;
-	Wed,  9 Dec 2026 22:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E4D3606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:20:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E4D3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gaoYG6Vy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BDDF1F0092B;
-	Wed,  9 Dec 2026 22:20:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796854825;
-	bh=r+1fqgDt4+ME5MAlYqmeXG2CMfOwwhb+EOHepF2DssY=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=gaoYG6Vy7pEBQQtokgy5DZtnWrgRCK+OQz8dLoSftl6GskrQwGGsXWo3J659HUEMe
-	 5UojdUa5DVBma1WGDs0/EMbnOJ2GYgTZIFR6Qb+9lS2Vw6kLD+M4ZQwru3aRglJSBv
-	 hEg9bNLb+h5bxMsYZJh7E7TBiB/xNQMPM3u5cL5FeSrcqhnH79WK2ocmkmvCaKChZ8
-	 hsqsFbCY8riJ60c8mHZh+MdrWoHbf6NMAfYN7j7RmsTwhjua3FJ4ct/Qwgegasg9B2
-	 P6MXxHfOP2AWtbakkVFQ1VSCpNx6gioiy8z9XAgHQHVYfdkFiaP1MT5UUWOql17/8R
-	 6IqcfldISGCJg==
-From: Brian Masney <masneyb@kernel.org>
-To: Yifeng Huang <huangyifeng@eswincomputing.com>, 
- Xuyang Dong <dongxuyang@eswincomputing.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Han Gao <gaohan@iscas.ac.cn>
-Cc: Brian Masney <bmasney@redhat.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
- Min Lin <linmin@eswincomputing.com>, 
- Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>, 
- Pritesh Patel <pritesh.patel@einfochips.com>, 
- Han Gao <rabenda.cn@gmail.com>, Brian Masney <masneyb@kernel.org>
-In-Reply-To: <20261110-eic7700-tcu-aclk-v1-1-72db82bf59c1@iscas.ac.cn>
-References: <20261110-eic7700-tcu-aclk-v1-1-72db82bf59c1@iscas.ac.cn>
-Subject: Re: [PATCH] clk: eswin: Keep the TCU AXI clock enabled
-Message-Id: <179685475442.356087.13193380496049097393.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:19:14 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W9wAYRog
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b5981c4834so13039197b3.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:20:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796854831; x=1797459631; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0jqh4DqoC0dQPIF1djXnpuzgcxF/e4VZWW3Ne7hKiCs=;
+        b=W9wAYRog1gAaySnB4qmrAm4h7t1WVxBeKZWdwAmf8Dnsq2iXQzNvR3k95xrCZv61iN
+         gxIuR/iQJZ8oeJAvYB/rb6/PN/OyNtirIlHU4SFfTCRINVIlEs9agEhHHiv9DGFPtA/q
+         MOfCsLycy1AxJDuXadbYUeDf3/v7R2HxuP3dfTEh53qdT/wj+FcaUmUhKHLWVlyNjfoE
+         LfkiJJohFVKknW4Qzajp796GTy0nmb/pOucS911SGsX1BT2Xx816scwF+Pptz+7rJCNb
+         xQLGLGMqGLYCwEReIlxo1VazSPVJQjL3vdjTs40hMM2R31Ba1cYKxL6GgVHRsvdyq6Ov
+         64Qw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796854831; x=1797459631;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0jqh4DqoC0dQPIF1djXnpuzgcxF/e4VZWW3Ne7hKiCs=;
+        b=UkfmHLXu9oj3DuyvaEhe60sDEyrTIZ5WI7wm1jowg3OpsTr93/b7QtstRcdny5dsw9
+         gthO1uvBh0mnyCcq0lpzEKCoC8mmZL1xByMkgnpglTk3OA1/jvbV1pXLohanoAdDgGMx
+         VrXV5RxV+IPj8+ts1pzeNjkAxddQuY1tOU72s5nUCSwMvbNtWfVD0zeH0VFD4kjxO0lU
+         vrkzgO4UJakczjmvRlkkoQVhBBxJIE7M8vzL3XNUkl7YJvl+usrL6PLDJmB4rxdKjnzl
+         1TVK8lLwuCP/PifBUv0YUY+prpxyVH4EbZ94OkfJu2ctnz2vpxXeKvsrCnyYrD4wndeI
+         v6RA==
+X-Forwarded-Encrypted: i=1; AL+hErH6XdXyTXqxdTRqkApes17Ca/AgwXBVhS3MQCi5sN1DcUmXZX5S6REt8cwcSv3qZNHkAuJx351rX3T33ws=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/l49YdLFsWQ1KH4Qq8pynFOq6XvTEKMCXDeUtnFrUBGIpTkRSu
+	VgR/blg5Cd5yEUMlZ2d88iAF1XeRK8xRoBQ8Py9+J7pkh38rLBOkMkfkNNZ/JXjFZcM=
+X-Gm-Gg: AZFdTZcI4CND2ugENgva4YpcmPGLu8KIQJkMOK+MpZYUu6gR8KR5NGP1uJ7BjMhfUil
+	731OwbtUI0E7peS4CCR+GpULHKKBHwR6A+JM89V+kQiu12GcHztKv8E5rsmiNz3fDbq4RYsJmOB
+	k5mib2pvmYpDPuupfTEBpzBK4PIfwLcb9knBBxGJ+D9mmr29i1UM05cSn0e/1pls+PeZUHMjcSb
+	tJ1BDgyMWB+qZB4pRgaICR65xwmVEESvXG9HQfcq5eCP71NHouFIfszxTrDvdHT3UBt3Kj2k+BU
+	oqVyZVtuyM2uyLGwo/3qx6yUUZYXEkH+JwLR3AN8/m9SRLZtuvrnZQ8iAKVVhBLWjcsR72Du9HA
+	mRREsZm6CMHScci2VH+GPy5csTSCP6x7l1U91MGZ0ZSnwXWTLUwJ5E8gwuXkjOjEZj8tpRdNIBg
+	HjDGdX4BXq8KDPz4fZsge1k/7pDTSBoFXWIUNKF6P0rBKgxdm3OdqaU+zc1DrLXvj6rqy6mZbtr
+	MvRUHARdzZAzgnbRcG3ezLszJ+ztqyCofISeZ5m1stbRvy0x4MS8WpkJyKgZB5IsvsPPIOa2vTq
+	24OLBamOTtfO/gRF/npzzyf+OW8ukiFoxLd2ITS0qoLtSIbfjpWbyzebbA54HOyjoAzTiH2U1Xh
+	USiNq+RvsD0TXVtRpCNXy2WhmPnTLMi8MktsSEgcqiHI9HFb70X2YzJqf+8cFaJRyCZH6Atr4dg
+	hh4L4bstU1jZOVj/IU2Gc=
+X-Received: by 2002:a05:690c:a58d:b0:8b3:7782:6772 with SMTP id 00721157ae682-8b735adfd87mr15872027b3.49.1796854831125;
+        Wed, 09 Dec 2026 14:20:31 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:3544:b650:7a70:a7a8? ([2600:1700:6476:1430:3544:b650:7a70:a7a8])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366bad39sm16217897b3.27.2026.12.09.14.20.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 14:20:30 -0800 (PST)
+Message-ID: <1d53f6634ae38435a80e25ec21af68bfdec96d84.camel@dubeyko.com>
+Subject: Re: [PATCH v3] hfsplus: validate attribute key name length on every
+ read path
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li	
+ <frank.li@vivo.com>, Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew
+ Morton	 <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 14:20:29 -0800
+In-Reply-To: <179676206879.3973704.14730123037880798430@skku.edu>
+References: <179653694340.214440.16243261264542319861@skku.edu>
+	 <3dd1fbdbc94f4a1b41629565295ceec68e616186.camel@dubeyko.com>
+	 <179672376861.1719019.11774890849217871285@skku.edu>
+	 <1d63ec72330ca8a4b18769c4350fac5fffde87d7.camel@dubeyko.com>
+	 <179676206879.3973704.14730123037880798430@skku.edu>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,29 +142,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=282; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=kcp2/iTG8DQJ5A010V1h1M/hA5C9RPzXPZsLrFO5vyg=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIlrygKnFF15dh0/vXsRSbdcedm1KzniLxrudqv4l/kv
- SC7xnSejlIWBjEuBlkxRZYluUYFEamrbO/d0WSBmcPKBDKEgYtTACbyvoPhn3rsLsbCCO9ju15N
- Ltt1KOi3l51K641c3UajzvzinR1bJzMyHPZhD9ox02zime8rzk9+qS9Q0nac07ZhBpNCZMPaBSv
- m8wMA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
+On Wed, 2026-12-09 at 05:34 +0900, Kyuwon Cho wrote:
+> On Tue, 2026-12-08 at 12:08 -0800, Viacheslav Dubeyko wrote:
+> > I cannot reproduce these failures; they pass on my side:
+> >=20
+> > =C2=A0 generic/128 generic/131 generic/338 generic/394 generic/441
+> > =C2=A0 generic/484 generic/554
+> >=20
+> > and these are not run on my side, because my test devices don't
+> > support FITRIM:
+> >=20
+> > =C2=A0 generic/260 generic/288
+> >=20
+> > The failures I can't reproduce are probably caused by differences
+> > in
+> > the test environment, not by the kernel.
+>=20
+> Yes, they came from my test VM, not the kernel.
+> The VM lacked a few things the tests need:
+>=20
+> - /dev/fd did not exist, so tests using process substitution failed:
+> =C2=A0 generic/554, and generic/260 and generic/288 before they reached
+> the
+> =C2=A0 FITRIM check.
+> - The loopback interface was down, so the generic/131 client could
+> not
+> =C2=A0 reach its server.
+> - Without udev, the dm-error device nodes were not created
+> =C2=A0 (generic/338, generic/441, generic/484).
+> - The fsgqa users had no home directories, so su printed a warning
+> =C2=A0 into the generic/128 output.
+> - The 2G test device was too small for generic/394, whose ftruncate
+> =C2=A0 failed with ENOSPC.
+>=20
+> With these fixed and 8G devices, all seven pass and generic/260 and
+> generic/288 are not run, with and without the patch.
+>=20
+> > Could you share for them:
+> >=20
+> > - the xfstests version (git commit);
+>=20
+> for-next at 71641219 ("generic: check that RWF_DONTCACHE I/O drops
+> its
+> folios"), plus three local xfs-only tests.
+>=20
+> > - your local.config and the type of TEST_DEV/SCRATCH_DEV (loop,
+> > =C2=A0 virtio, real disk);
+>=20
+> =C2=A0 export FSTYP=3Dhfsplus
+> =C2=A0 export TEST_DEV=3D/dev/vdb
+> =C2=A0 export TEST_DIR=3D/mnt/test
+> =C2=A0 export SCRATCH_DEV=3D/dev/vdc
+> =C2=A0 export SCRATCH_MNT=3D/mnt/scratch
+>=20
+> Both devices are raw-image virtio disks in a QEMU VM, 2G in the first
+> run and 8G now.
+>=20
+> > - whether the fsgqa and 123456-fsgqa users exist on the test system
+> > =C2=A0 (generic/128 and other tests need them)?
+>=20
+> They existed, but without home directories.
+>=20
+> > Also, generic/563 (in the quick group) fails on my side but isn't
+> > in
+> > your list: cgroup writeback doesn't charge the writes ("write has
+> > value of 0"). Is it marked as "not run" for you?
+>=20
+> Yes, it was not run because cgroup2 was not mounted in the VM.
+>=20
+> With the fixed VM, I reran the quick group on HFS for-next with
+> Ozgun's
+> v5 series, with and without v4. Both kernels fail the same five
+> tests,
+> the ones you listed:
+>=20
+> =C2=A0 generic/091 generic/263 generic/563 generic/740 generic/760
+>=20
+> generic/563 fails with "write has value of 0", as on your side.
+>=20
+>=20
 
-On Tue, 10 Nov 2026 21:32:05 +0800, Han Gao wrote:
-> clk: eswin: Keep the TCU AXI clock enabled
+Sounds good that we are on the same page now. :)
 
-Applied, thanks!
-
-[1/1] clk: eswin: Keep the TCU AXI clock enabled
-      https://git.kernel.org/clk/linux/c/0b5599f825e5
-
-Best regards,
--- 
-Brian Masney <masneyb@kernel.org>
-
+Thanks,
+Slava.
