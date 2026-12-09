@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796838267;
-	b=xzuRvdQ4M08gINITFRm4uGRzjEZMaw1thT3lGeKdUDRKNg1W37Q5pTTLTNOU4OudfUS4
-	 u55HFjGo9vwH3wrXc3KN1IA9nSxDSEZvLphxxdm1GVOzxcc2PhDmFk9wkcl+o7Xy5nWW9
-	 ksYsx0tttLV9Zo2WTWTeBYPmvUwcjw1Lu86aFnNqCXtBjWKwj2oOI3OOM2brmv9pu5b7V
-	 vVQhXfREiKPYIYNU9BdQsXIrpOZk3Nddm24V+wTaTTF6W7dQ7HsHC7o711TEBm1ilOsjh
-	 NLE5ZguyM1druWRTX+LsM8Wur4q4tKFeW3C0jnBn1QJQoUbtap2Io9Hxvd4VqlzfYhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838267;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mxe1PkqcQhlYYkLyZ3YeAa0kEoduUYuiJVEF7SEeuW4=;
-	b=H0Junh8MENQ05P35GMQZoCdxtKSwDgOqzTyqoHnEfsJXrNjgb2FEKdQyRmAfG/dD1Llc
-	 LStl9AocVO/s27JrN9AukbmgyI9AYMHV3knRxIzuhF3h1Rdw9/gUWnP9NnS2iGE9mJXal
-	 vUPhYKBGPBQJvNxBZEhP4s5Mg8DKfBgHln1Z5YSAynzlVp+fLnba9a/csJl4aix+cJ0Sf
-	 Lkf87GKgWGdglKkQ1GNxVe4XRHB4R3IKq6y1RQ3lT9VyylEZtxytMFtOGfL0Ntx8uVpgr
-	 akSbbDCmvSXm2HZvr+af7BZDXpsCNxBuBdxorJSpcxDJVAs1w+CP4PMmX9CRcJQe03w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tGGJa5MB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.66
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013066.outbound.protection.outlook.com [40.107.201.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796838402;
+	b=QXDrKyXtxXsf42LXI/6IT8MwBVzXNCvH4/RhZBxLNeQm+zKyAc6Ef6N0cFQZYgJRujcB
+	 l8jxxRLiVYGpapuSxdJlEgJWq/+kXKoFYaedE2bcse71SYI0kY0+ewkpFdUTaYp5lgK0d
+	 YB1FUymE8s84T6Kc4BIaYlvQbJN5zJtk3cOejXZdmpmfkvP8nZD3i4gQqjfG31NLmAAZ1
+	 /0pvH4nytkPx+mvDm/rUYVFoTijAs0t5hnLbfo+/rqd1Fknv14/SIMWlf1AtqIA7cc0XR
+	 UMkKHhFXyogHNrVhmqaJP0EMRYhgcKR8J3R9k3AS+Ax5+LAtgj7LcrKNCvq9YDIBbEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Message-ID:Subject:To:Cc:In-Reply-To:References:MIME-Version:
+	 Date:Content-Type:Content-Transfer-Encoding;
+	bh=IYa8OoEGndh0CYAFQL4eHnBZjApZ/dD6pCLXpJCqxMk=;
+	b=wU4q1t2ND07K4Gd0M0yCAObiuIpycryN41gRj+24EIY2EeD9l2Xp1YaZ8rke6K9kCuxO
+	 q5IKGcayTZ/+97uplsNjeMXu1uEZQKHt/qev3RXO9HlsFzbC+7wiBcZa5uCB8LY5M5Xm4
+	 NhNEs5JzWuYB2L5EGGkjxZ5ClAZDoIaPCTeJd7nVD8Sf17+5SIlZj3+PdcYJE0uRRYVG6
+	 K27REbQmcukUyTSsNIOduWEHzubFgjr3ROPW/zTttFhFjprEF6HTm94xuhvSg6k2OcTEC
+	 +bw4oJc/XhdwfvJGY/WiysxaH2m+MrTMeVz5BRD4iT1QSFcVazOhwTPfexZ7fv3GsTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OptQIIhC;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4750A606A31D;
-	Wed,  9 Dec 2026 17:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4750A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3526606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3526606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tGGJa5MB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KKxu8hldQC4bwLqQ72WaOIdc4mm578bPQPgeyyJ522wVGkzOO+ytXFZr4/3/KhwNPiUJqgGlYGjcei7AlDOzfyxqLYe9zAXDHVlQuLvH4rL/ZjeJI+FnGip1BtlQ1aSA3PdzwXLhr5Ow12fSsmm0QnLewhLf0jpeF0k/REkAItznfQclvsLpjdPKQoL8IxzFpF7LYfdAf2DiTKCyEyDkGBj5NLR9tAPlBydL+Dsk6YFFwJzDqTl/X52sAVrgEVx45fgRLDW80CNDT0PfXsvdWGgcfEPhPL0Cw8euoXMROSA2xWSdwqfTLcdR4nt+MU4YARejqhipbYMlSEkZLGgfQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mxe1PkqcQhlYYkLyZ3YeAa0kEoduUYuiJVEF7SEeuW4=;
- b=zF+jM5VTOeix8exSKVEnI8k5huTKG8SQ8UYAL09RGPNMlImLBFm6IhTi9hW+UzZ4sjYOQR86umLYrpToKhsuo4E1yCAnOd/TCg2bkYPQLpl1euyzX5+Iuq5WyYRNvpyx20sJX4tL0AjuCi/F5ob1wydN0enSb2UixX0x0eWoxIFo8beE6cXvzoeJT0FuuBD0tn8Vvr1SomRrHfBeSUbmAROcVYLoZh46Dx4V6H6ObKfY3B6CMVRPPbWGGkIkrPkId+GdcaEXHM3FSXcu7VhgG+VniMJcfjKNrJcgVynGrpbk2b9dh/h4REPNrRz++31WXMaLrp2RzemeFYlKPrv2Uw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mxe1PkqcQhlYYkLyZ3YeAa0kEoduUYuiJVEF7SEeuW4=;
- b=tGGJa5MBbiFN3TET4OkxS4jFC9sytHB0kL/ZPteSRkwqQSvrAF2u2pNY+CRltTqPbqIyXKxKIt3aVLkr7aaGxeSLgc4i7ETgR85pvXJEU1mW7KvAOkGRE7IKPKhR9NYiO7oQGZhcCMrcPnLWxv+6gBlsv33xc87tTISeoVErjjwM5sv2OL63CgvWVg0H1FIwJxcpvqGJnAb5nZ/2ZgYMQ81qYfcnIHasceQH6jwg4jhfwsnY89coeuFlBrtuunM4Q/jNITi6o/B9mzHIikiQHzKjbc40hWvlC0LWkm+fqvdbD4vvGzbliW1Kk0FIJbiLtFRTbiqBwC1QCkTxZgTfew==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by DS0PR12MB8218.namprd12.prod.outlook.com
- (2603:10b6:8:f2::15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 17:44:21 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 17:44:19 +0000
-Date: Wed, 9 Dec 2026 13:44:18 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Selvin Xavier <selvin.xavier@broadcom.com>,
-	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
-	Leon Romanovsky <leon@kernel.org>,
-	Devesh Sharma <devesh.sharma@broadcom.com>,
-	Doug Ledford <dledford@redhat.com>, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 01/10] RDMA/bnxt_re: Validate SGE count in
- bnxt_re_post_srq_recv()
-Message-ID: <20261209174418.GA1817689@nvidia.com>
-References: <20261207115153.2995616-1-lee@kernel.org>
- <20261207115153.2995616-2-lee@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207115153.2995616-2-lee@kernel.org>
-X-ClientProxiedBy: YT4PR01CA0446.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10d::7) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OptQIIhC
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f03eeda984so7759755ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:46:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796838401; x=1797443201; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:date:mime-version:references
+         :in-reply-to:cc:to:subject:message-id:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IYa8OoEGndh0CYAFQL4eHnBZjApZ/dD6pCLXpJCqxMk=;
+        b=OptQIIhCkFkBvOD0B1cxN21xpm64UBNy0APFW5c9VMIHm6bELAlNguw+RLpAoplZ6F
+         P8XM8MKtqD5So9wWY9FjYv3QmnESdmTenj62AHaekQnndDnvdNCuTIKVqdWh0RxRuJQb
+         sDoURj6mRxbk1loypPwRhelXAoKfXn7M1PSJStCsZi6yz5ESe2AtJgTxspemoWYWLfvV
+         bK79+bQQsdX3xnSi62UvNXjhgItW+wrsSd//u8G5F/ihTPUqbxPon+iUz44J2rBgAc+u
+         Omp8g3FnG7QCL53FA0U93I4eFeOuhlNdqhA8ps8Hk/4gesYj16v9nSnKmDJqKtnxig3X
+         cDqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796838401; x=1797443201;
+        h=content-transfer-encoding:content-type:date:mime-version:references
+         :in-reply-to:cc:to:subject:message-id:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IYa8OoEGndh0CYAFQL4eHnBZjApZ/dD6pCLXpJCqxMk=;
+        b=POA0GYwSL3+Isgrf6Hu5cxWya5lUZe/NJsWPqnNOSuqgIXWahg+f8w8TH3DkYlxWiT
+         j9+yWlN8ejKcoK62sBeOHDxwWxJQL58KrGrc6XWnDxxryZjpZgUkzjfImJCeJA8K/m0R
+         KzGM9ZZB7sEVRRPmm1nDMoDgBFlohLyDo/HRN3I3WcExOxQpgk49MeVvR1AIEV+r9gO7
+         ieh0rPHBOF6POCuH8KXgCExom8RA9ZUaxb63Bm8mNKsS4LhqTburXACqWwkad54zVjS2
+         0TYWzOOGVoSSCRbN6rczuB9/3Ed6n/93cL7jbfMRX4mXTygrKuA4Egttfbslqkv6sTRt
+         yCLQ==
+X-Forwarded-Encrypted: i=1; AL+hErEn/waigM2OSQhKipleznYb2fh6JIJzUmF2BQDuMhTuhBDoFzUWuQES+uz3JP3qryhFawe7rL0CFhIbKjM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx0yhGa78B3WqeWrIRXeRP2m8wzQG5TG5nO/Gx6TzEBd3kqblW
+	C+Xps0etc+fICR05z9a+s+rQzZLc13Lsf38Je04iZY0zRAc57RZblq09CiU2WWBGz2M=
+X-Gm-Gg: AZFdTZfSP7bOgLgxSqqyVtaEjZPbVYRf5SjVfx8/kpAVSFzIMGp+g8LoD0xW/CMdaCO
+	DmvHELKwQ58iQSV4XB754jRmzs/N3csh5i6TnDjn2mufgXs2BVdKcSYM5IeyTt3+bE72J6LQm24
+	yYYuBZ+8oSl7bmlYOIgGe8K7KbiAtfE6do4rPW8vSoAAu8sDJ4upEynNRnFWN939cr7HwOhTSle
+	alt9+ocKowvriDu5gzRpXUJr8nCGW9p4fI9c1x7Wg3VSMpISv2Lgs0ukKpepWNKx9VSuaiv69PC
+	IB/Rlr1IOqJtcXOapbGrCSiUIUvKZe93bP35AtpjfscC73YkxHxyiDryrnNzZNdbFSx7FBEDgJn
+	1Xx1VLLc+zAIjMw2S607F6h/53aD1aboLfUyhdr8vxmutFpLAicNTu6cBJrfnKP/p9CWLCeWKbx
+	yPa6zJQOzU0sAy7WCk4uIMA8Os6dDMPV6YnSTiGCjiRraS/1P1iUkxzfOd3xCmXEOkmh65pvRtv
+	qTmZcSz4YBnxa1VH1zidZ11XhDJK28gDDdjAKWibkta3/7WQQQZNprZB8k5myCtxtFtQTHUjB58
+	jZwBGUaP5oCWnXiJZrT7iu4c+Sepyi2Yt4nqeeyZqBGbayG9QOJCxI6zr4LwEh551cZsXUegl2J
+	hA/GXIgmgy8boTMJV4Gaw5M+8pw==
+X-Received: by 2002:a17:903:3504:b0:2e2:dfe4:adab with SMTP id d9443c01a7336-2f42c41eafemr34430505ad.10.1796838401065;
+        Wed, 09 Dec 2026 09:46:41 -0800 (PST)
+Received: from [127.0.0.1] (ip68-107-67-45.sd.sd.cox.net. [68.107.67.45])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f7610sm21501475ad.63.2026.12.09.09.46.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:46:40 -0800 (PST)
+From: jasmeet.bhatia.us@gmail.com
+Message-ID: <13f862e10e6bdf53642cededd6d9dd81@gmail.com>
+Subject: Re: [PATCH v2] ALSA: usb-audio: Reset Blue Yeti firmware 0.20 after
+ system resume
+To: tiwai@suse.com
+Cc: perex@perex.cz, g@b4.vu, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261118013948.73155-1-jasmeet.bhatia.us@gmail.com>
+References: <20261118013948.73155-1-jasmeet.bhatia.us@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,94 +97,266 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS0PR12MB8218:EE_
-X-MS-Office365-Filtering-Correlation-Id: d51411a5-8230-4c3c-8696-08df561c0d7f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|22082099003|18002099003|261028144727099003|56012099006|261026121527099003|261021121427099003|261102123227099003|261022075727099003|261026140227099003|261022105027099003|10067099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	1rweAichAKwMpgoT8jAalVMpLAhPBQ0LS76phC9gtRH1pKbZTjIvwhpe34Rk4m0EYFHqcxZuotHth+k03SR9JpyxSlU49tB2hNNbgKG7/YvF5FMfhyzbOXxAPyXB6F+vkBbLE8uJk17azVVJ39wkiemdgqBvP8NY0n+keJvbiDGk5EPghFIB3k38MHFeOjoR8hqBhw+Hjl8bR5BG+QwR9kuuzRMFcSy9gu4gD1hmCDqh8d7Xtc/vcfjkqNw9+pNdS2fWYvDt5XzClnCWh3cJFlEGOj9tyMJD18ev0jQymhltbWj3lFyqD9Sl2LzO05zrK/eHGLKmOzWzg+5du13HUOiss/biJb4QCUGuvZaPA63bx+2o846f4AqCX/4y76hr+jPGRNmLkdxDCTjk/oPfbyjZuQM2z1QSPTXpOpXVmyFoacFBUObjb/jdmc10Egk8s2d+bSusve2K8Q0XHyLRTp/e/muzmw4p9WYsL5aX+58cTBtPiWdmF3PJdzICsT/26vNinhLu2ti03sUYcCv5DNJznauGGD3uh/owQ0NVEuo7h8Z2xz6eM4nRmowjhnu5Ne22wKmC0P2X4jgSUdjreu6xH+Nd21GIMyxMzZnTrYLiIhibMNwqlF45rPHAKoLXZykgYih4qVuOmibYI7JXI/CAE3dSIYNNnwnEYqj8oJw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(22082099003)(18002099003)(261028144727099003)(56012099006)(261026121527099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026140227099003)(261022105027099003)(10067099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?BtVmaM+TePKhmIeqErtbOKelg5LowgjNxnoU9Pw0IBSpxD/8gLmPJL7YDIi9?=
- =?us-ascii?Q?3+TDZHuB9QAdMFPyhTZeggfnDTzNtr+llGrTANn4LjZ3BiLafjU01awPtBf4?=
- =?us-ascii?Q?BqeFkqlIvdPnmil6Vs1hIgdWFTycqAFdtXL1cBK8lKqezWk3BTW8zeu/cY1W?=
- =?us-ascii?Q?c9Qj/y2yClk3Unm8L5Az4UzT4ceflM+S16kkNYwfFpgrtu6ixpqVD4TCmfED?=
- =?us-ascii?Q?qQoQ6ZSIKm/Du+PxueBH9GiQG9rV38W1m2OAOcyVxmIVDYzwdmurHClyDFkG?=
- =?us-ascii?Q?NB0AWHHEX52sxSZLVfiNcwlzi7DzfDtxhhgTJkdcu/P+d3WDiDhCB1QTCXeY?=
- =?us-ascii?Q?meXuji7tEyzIpL8+oTe9t3uxSbuy2QpaP2pdIeu33gQgpcFiOXz4Au3Pjyk/?=
- =?us-ascii?Q?idlNiMDwsz0h2wWlCT7M1bedivxM9MW5iqtaDV7F6xJip/xi89QTbFKs8OQG?=
- =?us-ascii?Q?0xuc7z3c88EZp0TMoyX5hL1/XM/8u7maQSZ8zapUPah15d9VXQGQhxRqjSXn?=
- =?us-ascii?Q?3DK8UgtpQyH7iPlRX+BFX1Y3AAFUu69/zdBjh/9MwJOjn9/FIB5Qrt1J4Rr2?=
- =?us-ascii?Q?DpBmPKWYgDKtXv47vLQBsI4mDgrqNJbgN8SFFpR2cWkCDDUXAKFCNC/6jNzq?=
- =?us-ascii?Q?EjAI+HPoXYnwJgVVlbZU9kx2iea4fau2FX2EqZ6Gq4NrY5HRECaN3EbwFw2q?=
- =?us-ascii?Q?61S9BMUm7Duk0u0TU+SFoL1YK2arTjaHX6/JOCL4sdu2Ba5hVjn7qAqun2aG?=
- =?us-ascii?Q?02UskxFjxv7zty5fk9HPohLc4Z6i41I1gtkgVG45ZvHwp2rkk/vnMcVhekZZ?=
- =?us-ascii?Q?zrvlbewXz/mWW7ppP0C26wRyU0LcMgnyD47pe7U+cT76KfUFoWjVGCL0oifU?=
- =?us-ascii?Q?ugcOa+kvWp5XADt6ZJxPNi3gali8D5s88uGiyzsuhWlhY6D2/QQ4LKv4iqAd?=
- =?us-ascii?Q?+Mji1Q2FSsKbVeG8I0j8fr0BJ1F9l+VnpA41OMHzFQyGc+/WwRYA73BKXRaN?=
- =?us-ascii?Q?7bf50ot3CVd4s3TEYyZPz6MnihHXHw5u8d6ZIiytICyo0vAhgzzTuL7ukfC5?=
- =?us-ascii?Q?DnztOF7jVkqEZqqmw/0d/s00DbXvq1bO9yopM+BSe3G5ba3jw3kMKR6YXPPj?=
- =?us-ascii?Q?Wz4lqGaCGECD1SHuazU5R+td9QALMO/mMC+IhFYarMiVGmqU11R7DGpYPkFB?=
- =?us-ascii?Q?VZDtBfoOsbDikW8u/exi6aObHu8tRoQZFr+YFFZF4qCJ91lBuJ6vxJAasIUu?=
- =?us-ascii?Q?6EdY28e56AVuuZNqTEBFkmj3gWcq6LDGgcUH/0UcLOd0fYUlnml5HSPMSNYa?=
- =?us-ascii?Q?E+d75RAILf+AKJH+ZtfwsBxIwGa8K7wci1jNfK/VRkYzxzQCaAdSIES5AKr3?=
- =?us-ascii?Q?H970ZYQFVBaWwM+k6bbCfSwGiXHpUzYYQt2/ni7FdiIgML6AdO8QJZpsBW6v?=
- =?us-ascii?Q?75+VLIdguS63DKPWEhnzG049egosCmAt73mVzxmS5sS7S2DXtkBbkDzLahA0?=
- =?us-ascii?Q?ST5u9HaMVPs+CT/iA3djmRhvTVtjN5uZFjzHwDzwgVqeozckUqJUwTU6H51M?=
- =?us-ascii?Q?EirZB2sDSAS9Yy6vaVl2Lq57FUOowDmZau7So/FgqLVm28k/sxU/93a+sp1g?=
- =?us-ascii?Q?ZsjztI17LeKsbQIP/QX4GlGZM+gIM98mEhGkaCjIF1dnCWq6rIp+oU2xg6vQ?=
- =?us-ascii?Q?COO78Nl/D2y6mZ8xjxVrgSOHG2F5PshTTK5+Rpq5B2K4YAfL?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d51411a5-8230-4c3c-8696-08df561c0d7f
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 17:44:19.6993
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GZYp6ARTanqScgoOuTHE4ajDni0NgKGq9t71ibdiptJXo2e2RfU2G77nufRFaXWo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8218
+Date: Wed, 09 Dec 2026 17:46:39 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2026 at 11:50:59AM +0000, Lee Jones wrote:
-> bnxt_re_post_srq_recv() copies wr->num_sge entries into the fixed-size
-> stack array wqe.sg_list without validating wr->num_sge against
-> srq->qplib_srq.max_sge.  Posting an SRQ receive work request with more
-> SGEs than supported overflows the kernel stack.
-> 
-> Reject negative or oversized wr->num_sge values with -EINVAL and set
-> *bad_wr before calling bnxt_re_build_sgl(), matching bnxt_re_post_recv().
-> 
-> Fixes: 37cb11acf1f7 ("RDMA/bnxt_re: Add SRQ support for Broadcom adapters")
-> Closes: https://sashiko.dev/#/bug/linux-226287cf-d29a-408d-acc1-de866781e4c7
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Hi Takashi,
+
+Just following up on the patch since it's been about three weeks since
+the v2 submission.
+
+I would appreciate any feedback on the revised implementation, and
+whether this deferred reset approach is acceptable in the USB audio
+driver.
+
+Thanks for your time and review.
+
+Jazz
+
+On Tue Nov 17, 2026 at 5:39 PM -08:00, jasmeet.bhatia.us@gmail.com wrote:
+> From: "Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>
+>=20
+> Blue Yeti Classic microphones (046d:0ab7, bcdDevice 0x0020) may
+> remain enumerated after system suspend/resume while capture fails with
+> -EIO.  USB resets, unbind/rebind and USB_QUIRK_RESET_RESUME do not
+> recover capture on this firmware.
+>=20
+> Send the device-specific AudioControl SET_CUR command to restart the
+> Yeti's MCU and USB logic, allowing it to disconnect and re-enumerate.
+> Since the command disconnects the device, defer it to a freezable work
+> item after the last ALSA interface completes its system-resume
+> bookkeeping instead of sending it inline from the resume callback.
+>=20
+> Keep a single work item in the card, avoid overlapping reset requests,
+> and serialize scheduling against the disconnect shutdown transition.
+> Drain the work item before ALSA resources are released.  On a failed
+> control transfer, allow a later system resume to retry while the device
+> remains connected, without immediately requeuing the running work.
+> Disable runtime autosuspend for the affected firmware so that a
+> runtime-suspended interface does not bypass this system-resume path.
+>=20
+> On the affected device, five consecutive system suspend/resume cycles
+> caused automatic disconnect and re-enumeration, with capture working
+> without a manual replug.  Unplug/replug and suspend while unplugged
+> followed by reconnect were also tested. ftrace confirmed that the
+> firmware-reset worker completed in about 2 ms.
+>=20
+> Signed-off-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
 > ---
->  drivers/infiniband/hw/bnxt_re/ib_verbs.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> index 92d8995b5895..2237d6d37280 100644
-> --- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> +++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-> @@ -2394,6 +2394,13 @@ int bnxt_re_post_srq_recv(struct ib_srq *ib_srq, const struct ib_recv_wr *wr,
->  		/* Transcribe each ib_recv_wr to qplib_swqe */
->  		wqe.flags = 0;
->  		wqe.num_sge = wr->num_sge;
-> +		if (wr->num_sge < 0 || wr->num_sge > srq->qplib_srq.max_sge) {
-> +			ibdev_err(&srq->rdev->ibdev,
-> +				  "Limit exceeded for SRQ Receive SGEs");
+> v2:
+>   - Rebase onto ALSA commit 01f46c3244c9.
+>   - Use one embedded work item per card instead of dynamically
+>     allocating work and managing module references.
+>   - Queue after ALSA system-resume bookkeeping completes.
+>   - Synchronize reset scheduling with shutdown and drain work
+>     during disconnect.
+>   - Retry failed transfers on a later system resume.
+>   - Disable autosuspend only for the affected firmware.
+>=20
+> v1: https://lore.kernel.org/lkml/20261021231754.16928-1-jasmeet.bhatia.us=
+@gmail.com/
+>  sound/usb/card.c     | 17 +++++++++++++-
+>  sound/usb/quirks.c   | 61 ++++++++++++++++++++++++++++++++++++++++++++++=
+++++++
+>  sound/usb/quirks.h   |  4 ++++
+>  sound/usb/usbaudio.h |  6 ++++++
+>  4 files changed, 87 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/sound/usb/card.c b/sound/usb/card.c
+> index 59979b7..e681cb8 100644
+> --- a/sound/usb/card.c
+> +++ b/sound/usb/card.c
+> @@ -756,6 +756,7 @@ static int snd_usb_audio_create(struct usb_interface =
+*intf,
+>  	atomic_set(&chip->active, 1); /* avoid autopm during probing */
+>  	snd_refcount_init(&chip->usage_count);
+>  	atomic_set(&chip->shutdown, 0);
+> +	snd_usb_init_resume_quirk(chip);
+> =20
+>  	chip->usb_id =3D usb_id;
+>  	INIT_LIST_HEAD(&chip->pcm_list);
+> @@ -767,6 +768,8 @@ static int snd_usb_audio_create(struct usb_interface =
+*intf,
+>  	INIT_LIST_HEAD(&chip->mixer_list);
+> =20
+>  	snd_usb_init_quirk_flags(idx, chip);
+> +	if (snd_usb_yeti_fw_020(dev))
+> +		chip->quirk_flags |=3D QUIRK_FLAG_DISABLE_AUTOSUSPEND;
+> =20
+>  	card->private_free =3D snd_usb_audio_free;
+> =20
+> @@ -1104,12 +1107,20 @@ static bool __usb_audio_disconnect(struct usb_int=
+erface *intf,
+>  				   struct snd_usb_audio *chip,
+>  				   struct snd_card *card)
+>  {
+> +	unsigned long flags;
+> +	bool first_disconnect;
+> +
+>  	guard(mutex)(&register_mutex);
+> =20
+>  	if (platform_ops && platform_ops->disconnect_cb)
+>  		platform_ops->disconnect_cb(chip);
+> =20
+> -	if (atomic_inc_return(&chip->shutdown) =3D=3D 1) {
+> +	/* Exclude new reset work before waiting for pending work to exit. */
+> +	spin_lock_irqsave(&chip->resume_reset_lock, flags);
+> +	first_disconnect =3D atomic_inc_return(&chip->shutdown) =3D=3D 1;
+> +	spin_unlock_irqrestore(&chip->resume_reset_lock, flags);
+> +	if (first_disconnect) {
+> +		cancel_work_sync(&chip->resume_reset_work);
+>  		/* wait until all pending tasks done;
+>  		 * they are protected by snd_usb_lock_shutdown()
+>  		 */
+> @@ -1248,6 +1259,7 @@ static int usb_audio_resume(struct usb_interface *i=
+ntf)
+>  	struct snd_usb_stream *as;
+>  	struct usb_mixer_interface *mixer;
+>  	struct list_head *p;
+> +	bool system_resume =3D false;
+>  	int err =3D 0;
+> =20
+>  	if (chip =3D=3D USB_AUDIO_IFACE_UNUSED)
+> @@ -1291,12 +1303,15 @@ static int usb_audio_resume(struct usb_interface =
+*intf)
+>   out:
+>  	if (chip->num_suspended_intf =3D=3D chip->system_suspend) {
+>  		snd_power_change_state(chip->card, SNDRV_CTL_POWER_D0);
+> +		system_resume =3D chip->system_suspend !=3D 0;
+>  		chip->system_suspend =3D 0;
+>  	}
+>  	chip->num_suspended_intf--;
+> =20
+>  err_out:
+>  	atomic_dec(&chip->active); /* allow autopm after this point */
+> +	if (system_resume)
+> +		snd_usb_apply_resume_quirk(chip);
+>  	return err;
+>  }
+> =20
+> diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+> --- a/sound/usb/quirks.c
+> +++ b/sound/usb/quirks.c
+> @@ -11,6 +11,7 @@
+>  #include <linux/usb.h>
+>  #include <linux/usb/audio.h>
+>  #include <linux/usb/midi.h>
+> +#include <linux/workqueue.h>
+>  #include <linux/bits.h>
+> =20
+>  #include <sound/control.h>
+> @@ -1708,6 +1709,66 @@ int snd_usb_apply_interface_quirk(struct snd_usb_a=
+udio *chip,
+>  	return 0;
+>  }
+> =20
+> +/* Blue Yeti Classic firmware 0.20 stops capturing after system resume. =
+*/
+> +bool snd_usb_yeti_fw_020(struct usb_device *dev)
+> +{
+> +	return le16_to_cpu(dev->descriptor.idVendor) =3D=3D 0x046d &&
+> +	       le16_to_cpu(dev->descriptor.idProduct) =3D=3D 0x0ab7 &&
+> +	       le16_to_cpu(dev->descriptor.bcdDevice) =3D=3D 0x0020;
+> +}
+> +
+> +/* The device-specific SET_CUR command reboots the MCU and USB device. */
+> +static void snd_usb_yeti_reset_work(struct work_struct *work)
+> +{
+> +	struct snd_usb_audio *chip =3D
+> +		container_of(work, struct snd_usb_audio, resume_reset_work);
+> +	static const u8 reset_cmd[] =3D { 0x00, 0x09, 0, 0, 0, 0, 0, 0 };
+> +	int err;
+> +	unsigned long flags;
+> +
+> +	if (atomic_read(&chip->shutdown))
+> +		return;
+> +
+> +	err =3D usb_control_msg_send(chip->dev, 0, UAC_SET_CUR,
+> +				   USB_DIR_OUT | USB_TYPE_CLASS |
+> +				   USB_RECIP_INTERFACE,
+> +				   0x0a00, 0x1900, reset_cmd,
+> +				   sizeof(reset_cmd), USB_CTRL_SET_TIMEOUT,
+> +				   GFP_KERNEL);
+> +	if (err && err !=3D -ENODEV)
+> +		usb_audio_warn(chip, "Blue Yeti resume reset failed: %d\n", err);
+> +	if (err) {
+> +		/* Retry only on a later system resume if still connected. */
+> +		spin_lock_irqsave(&chip->resume_reset_lock, flags);
+> +		if (!atomic_read(&chip->shutdown))
+> +			chip->resume_reset_queued =3D false;
+> +		spin_unlock_irqrestore(&chip->resume_reset_lock, flags);
+> +	}
+> +}
+> +
+> +void snd_usb_init_resume_quirk(struct snd_usb_audio *chip)
+> +{
+> +	spin_lock_init(&chip->resume_reset_lock);
+> +	INIT_WORK(&chip->resume_reset_work, snd_usb_yeti_reset_work);
+> +	chip->resume_reset_queued =3D false;
+> +}
+> +
+> +void snd_usb_apply_resume_quirk(struct snd_usb_audio *chip)
+> +{
+> +	unsigned long flags;
+> +
+> +	if (!snd_usb_yeti_fw_020(chip->dev))
+> +		return;
+> +
+> +	/* Keep queueing atomic with disconnect's shutdown transition. */
+> +	spin_lock_irqsave(&chip->resume_reset_lock, flags);
+> +	if (!atomic_read(&chip->shutdown) && !chip->resume_reset_queued) {
+> +		chip->resume_reset_queued =3D true;
+> +		queue_work(system_freezable_wq, &chip->resume_reset_work);
+> +	}
+> +	spin_unlock_irqrestore(&chip->resume_reset_lock, flags);
+> +}
+> +
+>  int snd_usb_apply_boot_quirk(struct usb_device *dev,
+>  			     struct usb_interface *intf,
+>  			     const struct snd_usb_audio_quirk *quirk,
+> diff --git a/sound/usb/quirks.h b/sound/usb/quirks.h
+> index 0a723c2..2b0ce93 100644
+> --- a/sound/usb/quirks.h
+> +++ b/sound/usb/quirks.h
+> @@ -15,6 +15,10 @@ int snd_usb_apply_interface_quirk(struct snd_usb_audio=
+ *chip,
+>  				  int iface,
+>  				  int altno);
+> =20
+> +bool snd_usb_yeti_fw_020(struct usb_device *dev);
+> +void snd_usb_init_resume_quirk(struct snd_usb_audio *chip);
+> +void snd_usb_apply_resume_quirk(struct snd_usb_audio *chip);
+> +
+>  int snd_usb_apply_boot_quirk(struct usb_device *dev,
+>  			     struct usb_interface *intf,
+>  			     const struct snd_usb_audio_quirk *quirk,
+> diff --git a/sound/usb/usbaudio.h b/sound/usb/usbaudio.h
+> index c6d5921..1ef0f33 100644
+> --- a/sound/usb/usbaudio.h
+> +++ b/sound/usb/usbaudio.h
+> @@ -7,6 +7,8 @@
+>   *   Copyright (c) 2002 by Takashi Iwai <tiwai@suse.de>
+>   */
+> =20
+> +#include <linux/spinlock.h>
+> +#include <linux/workqueue.h>
+>  #include <sound/core.h>
+> =20
+>  /* handling of USB vendor/product ID pairs as 32-bit numbers */
+> @@ -43,6 +45,10 @@ struct snd_usb_audio {
+>  	unsigned int system_suspend;
+>  	atomic_t active;
+>  	atomic_t shutdown;
+> +	/* Protects reset queueing against concurrent device shutdown. */
+> +	spinlock_t resume_reset_lock;
+> +	struct work_struct resume_reset_work;
+> +	bool resume_reset_queued;
+>  	struct snd_refcount usage_count;
+>  	u64 quirk_flags;
+>  	unsigned int need_delayed_register:1; /* warn for delayed registration =
+*/
+> --=20
+> 2.47.3
+> base-commit: 01f46c3244c9df036f751d12e4d2037a029f3891
 
-This is an in-kernel API we don't validate in kernel users are using
-it correctly on a fast path like this. If we did mis-using a kapi
-should be flagged with a WARN_ON assertion to cover the function call
-invarient.
-
-If there is a real issue here it is outside this function...
-
-Jason
