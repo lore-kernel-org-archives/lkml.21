@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814695;
-	b=qXzpmhUr2sVcjsksCFm3TfspRFJ96ZBC2HIZBfgttp2PeQQ5oOspENeo0Wag1vm2zFt2
-	 ii/6l6LszV6SekJ9y5EEAzhxfKhgsb6U+i0blCl0h9ucpN0TBMmr64z3Geb3bx7pzmBmR
-	 DSXNgYJ4vFPyUGBmIiqxQG+5JtlKIINCM/35ENF2f6as++F3S2lyfYKV7bKREEkww6MdT
-	 3oVQ1HdDuBgkZMXljdAolLXXQORRvNK+w18ACiGG0dRzPo8JpXzLwJxdsEQOEIXOE+65p
-	 cD85ypV9FU75XXhAI2yrIh/WZM+72WyRHRYCqKhSH06UZ3t8itw7hbGGRH9lYn78GWQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814695;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OWQlgspHQmHZH9znI0VBdW8Np6LFJImYQEM6z4QOoyo=;
-	b=PkrGlbfTdDXkrBNao+6qXnY3IcdpEaPjnB6ac43S4AGKvESjqnDWW4LV3nJcBpaJIngX
-	 E5l9o+h4X7yKdXvH+Pr+Bu0JCLAXfnGqYb2mBJtOElorCPFfdxFcDi8dpSTk23SUDtXNt
-	 B3JbAULb2bsPNvwuzR82b8JPhX8F5WopeZu7Sf7SS0BJ9AE6b8RCJMQiPxt06P1u4gg+y
-	 tlgt9jlFB3RefbqWZfVTtiAJZd9MVq/fSfpzmFfheBxIKJwxnXtw8l101ilO574YCAFcN
-	 ux+pS7SIsIaTF7PrLIQvLFWhwt22aEtpJajHCApskUJ5ET9A8nR9+IVCX9ajsvaBXbA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rUU6CrEi;
-	arc=none smtp.remote-ip=95.215.58.147
-Received: from mta1.migadu.com (out-147.mta1.migadu.com [95.215.58.147])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796814751;
+	b=v7fITiF4p7y0CPrIFDoFcRlyDXD/+jc+00r/YWT2ZjGb/Y8rT1ktTti13X6utwxno8/q
+	 z/tjZhu63Fi3QgJArQhaEfyUZyWr5Odrwcef7zj1SVXv+MThYlkfvohfU5Ds+/9t0nFpC
+	 qhRxHh5A0BgfG3paiYz7s3sXBm5Ogh5MibEAadty3Sa87TeUFHMpzoi4qqIXtXolQxPVR
+	 Qtfxq+9M95OKYlSbEYqIrs05Ea5TUMKaKrQkI4LB9G5GEDhu7Yh7GvIc6WZRsR8u5Ybrx
+	 fVIGaKfsXW3k6CSxtyqqz+8JYIArIEag9Y6qnJScvVbfWV31uVd5/imz0ahzTqg2K+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814751;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JHz+TSDubU6lekF9GP0aD5K7ljWRMQMWo9QmkmWJ6yQ=;
+	b=n2Yktl1d1o0f6S0DWQ1p91jZcCpy1Lx2XLc1djMKaY9Oa852ejncgzSU4mR/zB1/rBLQ
+	 g6UdladX19VQsyFmLpXUrlBN2Wg2CKzzcjYuqYbI8y/pduKgXXXFf/y6rFlJBVCVTJEk3
+	 8oKhAGXRUIuAWTALDQvfLIzhpMRqGJJGNEyV548dsy4Bj3XwHbwLT0yN/rYPasKeWhkyj
+	 mMMOp/q+MNmiFy+/jXucIuGlqQbzjYMmcaRcndLwSLGxPWv0Hl+EZAznX/g/Q6/3DQBR0
+	 aqcd1diyiQjx5TL0Al1BKvfhds+K3B3ADNWQaryZyDQm5GufkPCGfyWOHKHErpd5/jA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="iZ/qVjYa";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.37
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010037.outbound.protection.outlook.com [52.101.61.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546EA606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:11:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 546EA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63FDB606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:12:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63FDB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rUU6CrEi
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NoxknSrSrVslFQrjuieiXLflzk2m+TtDxGYnfV6JjPo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796814692; v=1; x=1797419492;
- b=rUU6CrEi1m3Mo37r+wTdn7cl9hZqlqwdKilUHDKqv6UiTrKySSvdDaYkPRxbYjPc4A8BZyo4
- yPjB5sUvDQ6+w0S2QGQyzPECuU6d8JmmxFlNH796NjVUMfExdwtBznxo76R2NrqJdLhvBgFQWRt
- 1AaR0iUHUkbabgrbEwfcPbZA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 847ff68eff2e35a6;
-	Wed, 09 Dec 2026 11:11:31 +0000
-X-Mizu-Trace-ID: 847ff68eff2e35a6
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: david@kernel.org
-Cc: daejun7.park@samsung.com,
-	akpm@linux-foundation.org,
-	willy@infradead.org,
-	ziy@nvidia.com,
-	kas@kernel.org,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	roman.gushchin@linux.dev,
-	shakeel.butt@linux.dev,
-	muchun.song@linux.dev,
-	harry@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	surenb@google.com,
-	brendan.jackman@linux.dev,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] mm: fix /proc/kpagecgroup oops during large folio allocation
-Date: Wed,  9 Dec 2026 19:11:23 +0800
-Message-ID: <20261209111123.4932-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <1d6f8913-7f64-4f42-9d44-53089164d259@kernel.org>
-References: <1d6f8913-7f64-4f42-9d44-53089164d259@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=iZ/qVjYa
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=f5TMTYBxArM3vFDg9LukzQPYTMyekQR2idC+pJkrYQz94kxK2iX0xMmhsAUFkE17ZLDY4d0ftRR0KakLTDp24M8krKInRIN7qS8lDt9OleIB2C50Gvj8lDmi9pNznfEzkVoJh1dOthLOHvK5QklSzcobXPp49nxCSA+pNje7KlGOGUDRB026rCLLqL88XQomV8iEtbubiJmst2Ccvusgwo0TgxnBYzzkR3RJJ2ckYA2yNrKk1USROroOJcKMzPuhlTlbDKbObbuuw4tXA+Yw6SP91F+LfoNxnpiaIV5lLa9yKBCdt6DTn1ww3i+sEir7bKFTyIvr/BMCszPwxshKTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JHz+TSDubU6lekF9GP0aD5K7ljWRMQMWo9QmkmWJ6yQ=;
+ b=k8QV2Rw6aTXGKrwbQXGTadTewOAYvZxk5msP5joumFS/BvBjX7t8InKkX0koLoV8nOoMGlYqphUf76B9T4TEHvR+yq1T8qawhxtPSW0bbfDQyfER8mOx6kIaYN2bEZbuzEKPl/fVBfauktVzEzWQzRtKMO7YpOQ/oUxSN44HZU61SRNpGO1R+vZ4n8u6EGx6gu0QEwOSsKowQKfjjeC3rPv6brepHb0FXk/kw+rsfd8yyCyJSqiImMj7wGH5i9tfW0x94Wfor2kdRIqEaMe+nyKilajmLniUtxPcidMHmBDGCACHQE5eedwnQn3Sv4DA5TnwyeWsAREadAo2KLR1cw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=alien8.de smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JHz+TSDubU6lekF9GP0aD5K7ljWRMQMWo9QmkmWJ6yQ=;
+ b=iZ/qVjYaMajum4AcYsdfDoHvkAxasJ0ZVYl6H2cbHUjgBU7agGpNOO47QsDwFImYBoGIvr3/Q3ujwb82KCwfxO3oTF6hsRzn9FWF82+U+KEeNEaLe6mRZUFIqNlslcYOFsvdTyJDmvwwgZb0LzEpCJpqAhKWFuPUiofbnrrBh/s=
+Received: from BN9PR03CA0490.namprd03.prod.outlook.com (2603:10b6:408:130::15)
+ by MW6PR12MB7086.namprd12.prod.outlook.com (2603:10b6:303:238::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 11:12:26 +0000
+Received: from BN3PEPF00022BD5.namprd03.prod.outlook.com
+ (2603:10b6:408:130::4) by BN9PR03CA0490.outlook.office365.com
+ (2603:10b6:408:130::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Wed, 9
+ Dec 2026 11:12:22 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BN3PEPF00022BD5.mail.protection.outlook.com (10.167.248.100) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 11:12:22 +0000
+Received: from gomati.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
+ 2026 05:12:19 -0600
+From: Nikunj A Dadhania <nikunj@amd.com>
+To: <bp@alien8.de>, <linux-kernel@vger.kernel.org>, <thomas.lendacky@amd.com>
+CC: <dave.hansen@linux.intel.com>, <hpa@zytor.com>, <joro@8bytes.org>,
+	<linux-coco@lists.linux.dev>, <mingo@redhat.com>, <nikunj@amd.com>,
+	<tglx@kernel.org>, <x86@kernel.org>
+Subject: [PATCH] x86/sev: Release the GHCB of an offline CPU before AP creation
+Date: Wed, 9 Dec 2026 11:12:06 +0000
+Message-ID: <20261209111206.119777-1-nikunj@amd.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,34 +105,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BD5:EE_|MW6PR12MB7086:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6d3be71e-c906-4785-7904-08df55e54c51
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|82310400026|1800799024|36860700016|11063799006|5023799004|261009223027099003|261021135927099003|261021121427099003|18002099003|56012099006|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	e0zct9h0CfViC2qLtHchVcFl/24JVnvO/5OGjnLkY8Ss+7u1kP0bzBtM1NHPMAHPEhWoXQ+kf7NFIy9U0iqMDzV/kbp6hqaLcOwgvh90RGX1PyGpJiWKTaY1EmTbpiFgAvTRxKFqGnV4S4xBxp0W24LGFRjOdr2NHBKcVA2QzO+MAV7BHBylYisieHWc/nKglVkY/7lcdxlNGxVNscVBF2RC6Of8EwdnTM0ni5kgRrgnkamQinNjRx4VCnPLALYhz+GA69C1R4Zpj4EKnfjSwYZC1w1VhBOqhERz9Qja1z0WMpTz1kL0HOkLIhtob04sdzT2ye87VmHhnb6+ubTiv5oFI3bJi1br6RthukNa2fZv9eVaLILHp1QFLcutzGsAZIRUfY2DHWwbLqVeMUiZsE2CMIKU9o+S9FAGadPGXeVdggxx/rTzGnUQcUURKhOZP4oZZ7gxrQ3rxOiB/3wUwh2/pvn/hRXhdABahsY0eHPtPaYVbGk46eA98dGaiFNNt8PejapYe2DFMVC0XprQ5vUdyDHHes8B9TqqDcpSvIkSLumD+HlTRGeh/qLcBdzhxW6vcDE/Ay5V5pH2RUSbaoZaAXebkuHN5YK9DV8xfqHru2k6rwPN06OHiykjXkwkx8DrGoCbSGz29hgjWJQaaSLwfT512tE6l2VeRBkfRNe4jirELE1LuuQiBHwtRTqCqK/uqG7VsO6jvRYMtjBoWA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(23010399003)(82310400026)(1800799024)(36860700016)(11063799006)(5023799004)(261009223027099003)(261021135927099003)(261021121427099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	LlF4WTpBpqHKsttVFtXwO+MUSt76NNZLn54k6BYXOCOZX8rddfZh/kv4bzZ/lz2+gBR+Hv9EAPndVOunf+bzTWtWL4EVLnk0jWWhwx9voRAmyKP+POg6Vs2l/1Oaf+jZLwP7nC/9luPlYYZCKf2TICMgZ2vHQhm/8SC+9PQyY0JdjcY8tWm9g2Uvtl+0qjRQbf+fP5skQAPhgJPQlF1MWEdUzVnz6fE9I4vo2Mif41K8W0Ur34MGEkUy1ziAwcLDK6ef24e3lhFaxk4rVTCHyejlH78T7TS0FxZFM78r5mBVemhVuvpgRcMYcAOlJAJDO++LO50h188z9HXB0ACYYFEkR3vaincNMJ5g4mvW63+aX14zVq4F9ewQLRgOd73JxfGUq5jKRuBHoF1JDuJ5ZD+tIpI6IREkHKkh7i8fKXzSKB9+bTKRwJGRO6S7cxjg
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:12:22.5750
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6d3be71e-c906-4785-7904-08df55e54c51
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN3PEPF00022BD5.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB7086
 
+An SEV-SNP guest panics when the kernel brings a CPU online the second
+time:
 
-On Wed, Dec 09, 2026 at 10:29:16AM +0100, David Hildenbrand (Arm) wrote:
->On 12/9/26 03:08, Daejun Park via B4 Relay wrote:
->> From: Daejun Park <daejun7.park@samsung.com>
->> 
->> Reading /proc/kpagecgroup can oops when a large folio is allocated at
->> the same time. Reading the page_owner debugfs file can oops in the
->> same way. Both need root.
->> 
->> page_cgroup_ino() can see a free page as a folio and then load its
->> memcg_data after prep_compound_page() made it a first tail page. There
->> memcg_data holds _nr_pages, which folio_memcg_check() decodes as an
->> objcg pointer.
->> 
->> A PageTail() recheck after the load misses a page that becomes a tail
->> and stops being one in between. Instead, decode the loaded value in both
->> readers with memcg_data_lockless_objcg(). It returns NULL for every
->> value _nr_pages can take. On 64-bit big endian it also returns NULL for
->> an objcg at a power of two up to MAX_FOLIO_NR_PAGES << 32. Non-kmem
->> folios charged to that objcg then read as uncharged.
->
->Why not simply trylock the folio and avoid all that?
+  Unable to handle #VC exception! GHCB and Backup GHCB are already in use
 
-Wouldn't we need to get a reference on the folio first, though?
-page_cgroup_ino() can be called without one.
+sev_es_play_dead() stops the CPU in sev_es_ap_hlt_loop():
 
-And folio_try_get() would miss charged large kmalloc pages since their
-refcount is zero ...
+  sev_es_play_dead()
+    sev_es_ap_hlt_loop()
+      __sev_get_ghcb()              <- gets the GHCB
+      VMGEXIT(AP_HLT_LOOP)          <- under SNP, the CPU does not return
+      __sev_put_ghcb()              <- not reached
+
+Under SNP, AP creation starts the CPU again: wakeup_cpu_via_vmgexit()
+builds a new VMSA and starts the CPU from it. As a result the CPU never
+releases the GHCB, and ghcb_active stays set.
+
+The CPU then falls back to the backup GHCB. When the kernel offlines the
+CPU again, the loop acquires the backup GHCB and, for the same reason,
+never releases it. Both flags now stay set. The next #VC on that CPU
+finds no free GHCB, and the guest panics.
+
+Do the work of __sev_put_ghcb() for the CPU before the AP creation
+event: invalidate the GHCB and clear both flags. The CPU is halted at
+that point and starts from the new VMSA, so nothing holds its GHCB when
+it runs again.
+
+Fixes: 0afb6b660a6b ("x86/sev: Use SEV-SNP AP creation to start secondary CPUs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nikunj A Dadhania <nikunj@amd.com>
+
+---
+
+Reproducer: In an SNP guest with 4 or more CPUs:
+
+  for i in `seq 1 5`; do
+    echo "offlining $i"
+    echo 0 > /sys/devices/system/cpu/cpu3/online
+    sleep 1
+    echo "onlining $i"
+    echo 1 > /sys/devices/system/cpu/cpu3/online
+    sleep 1
+  done
+
+Without this patch the guest panics at the second online:
+
+  offlining 1
+  onlining 1
+  offlining 2
+  onlining 2
+  smpboot: Booting Node 0 Processor 3 APIC 0x3
+  Kernel panic - not syncing: Unable to handle #VC exception! GHCB and Backup GHCB are already in use
+---
+ arch/x86/coco/sev/core.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/arch/x86/coco/sev/core.c b/arch/x86/coco/sev/core.c
+index eb2e853e950aa..0149aa905c2ca 100644
+--- a/arch/x86/coco/sev/core.c
++++ b/arch/x86/coco/sev/core.c
+@@ -757,6 +757,7 @@ static void *snp_alloc_vmsa_page(int cpu)
+ static int wakeup_cpu_via_vmgexit(u32 apic_id, unsigned long start_ip, unsigned int cpu)
+ {
+ 	struct sev_es_save_area *cur_vmsa, *vmsa;
++	struct sev_es_runtime_data *data;
+ 	struct svsm_ca *caa;
+ 	u8 sipi_vector;
+ 	int ret;
+@@ -864,6 +865,19 @@ static int wakeup_cpu_via_vmgexit(u32 apic_id, unsigned long start_ip, unsigned
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * The CPU in sev_es_ap_hlt_loop() holds its GHCB. AP creation starts
++	 * the CPU from a new VMSA. Therefore the CPU does not return to the
++	 * loop, and does not run __sev_put_ghcb() to release the GHCB.
++	 *
++	 * Do the work of __sev_put_ghcb() here, so that a free GHCB is
++	 * available at the next #VC on that CPU.
++	 */
++	data = per_cpu(runtime_data, cpu);
++	vc_ghcb_invalidate(&data->ghcb_page);
++	data->ghcb_active = false;
++	data->backup_ghcb_active = false;
++
+ 	/* Issue VMGEXIT AP Creation NAE event */
+ 	ret = vmgexit_ap_control(SVM_VMGEXIT_AP_CREATE, vmsa, apic_id);
+ 	if (ret) {
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.53.0
+
