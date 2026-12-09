@@ -1,122 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844423;
-	b=LABo06kawSihq7JR0M4DhkXIVk2pec9uqF4Z2OcQ/Rwpqxe6sByPZOYeJGd2OsO6xhsU
-	 ijOv0kWzsI+pwlnXVa9fPT7l8f7R6ykN/OwFigLEM3eG2I1dMvJZsmWBPoobIKK8XopLL
-	 Qt66xJctVgtBpI/n2ZoqUAQCnxKwbEqT/zhuYfghbu7jKZLjB2oyYyPPJ9/AKSalfNOa9
-	 2uHX5WZcNlPYK61y92G8r0K2ifhX1TyqgYFPMQa0f6t0BeQ6JC2mf9jwD/aJhe91cZONd
-	 f2mmFUgM0IR9NFdpk6s7+gcNkhMW/mu9iZY9zcXnGQeHTww6aW0nrwI7MWvKBxhXn8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844423;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ulSg8H/jNOmBAZRvDQtq41U8oLrFv1rNN7Hf5++e9nw=;
-	b=Ilt5/axii1NNMjnGCSFH1XAME/QYL4h+DdGtXKtQoYbAT5TQaczOsqWOnL/m2M3WsvX1
-	 TaHLvF8Idm7ZI0HU7nNPQZzNPfJJd12IgGblwliP1HG03VaftMSZgOoGnXzpTOxR48aGK
-	 o5WpDtPqIY1QP/+xaCP2JtC3c+e1aBCqCduqt17w7rGLCaE+VVt212bAZ1M7V3p7cg5HR
-	 ZDirdWo8/kjCU85mS7XbuPWp/gjXQGUJj7/jW8pLC8a3k6F4IDLLp6KmB9mCgnJBuOk+L
-	 gB6XqCf+CuQoLTYUr2rIW0Q0fBhErVbkwCErhVg9iT0wCKcWGT2DLmWa/rM8WlDcHlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8FUaFf;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796844419;
+	b=UbiUpjjMQVijIO7QXKQ5J/t/LVuYvN4OERsy6+34NkQ/JWdSqNaAhoVtiqLArdUSZEXl
+	 UAcLxX7rBbXyCwSCpWIpdDcBvpoAMKwCjQFrShC7n4XKxHXw0cVbu3HHlO+CMoTfLx/xZ
+	 feKQPRW4Y9e9UIDohkhmuSeJ97uipz6tQB/WLRwuej0lzEzazhLlXj4EQGqihIkiDBJAL
+	 /mEsw6NRCvegGzqbqdxxNTTdHJCENtFECY6rVAN1BY+tnRB7l/2cyHZhUbJPVI7BiqyA1
+	 sLuaGebv4pD0uRiCN6wabALILr1McSG5LAgjzDXvuQ0oh1VYPacxvkMuFVsiMt7G1xA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844419;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=slCz8hS8z3U5nyflXCaN5yWsk0DVOvUDShtPAtpqF9c=;
+	b=DaFdPlK6GCMs3kG4ykcn2MvlpK/wdXsSF4QPm4X79QOi5Vw01a1mSNjGp8Qs4pP3jkNP
+	 L8653iEzpO18kfjNZmG1liRKbrZwEVgufc1Lsa3RAslEhwXFfuwbO5NHt48yY6H2HRu2X
+	 uRUfVJuGIHOjaFue6esckiGBa207KAH2shqL9VsimcHv1CGi5sldX2ELxGRqQX8tchJEl
+	 mQC6o5NLo6cDlSQooR5rx5pyc5nq7k4gJn+6Z7Fw2IX8xqOcv1qplL+rb5WnKyn1uIpJ0
+	 lStbhe4G6Y4Y+fVwaXFRXf4XHkzSfp5Gm5c3YjMv1vWGNWCyzOvv4E30yn8Fo0uQTAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mvjyYFI4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.22
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013022.outbound.protection.outlook.com [52.101.83.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6010606A6B7
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6010606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576D9606A32D;
+	Wed,  9 Dec 2026 19:26:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 576D9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Z8FUaFf
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491971ac844so1097231f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:27:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796844421; x=1797449221; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ulSg8H/jNOmBAZRvDQtq41U8oLrFv1rNN7Hf5++e9nw=;
-        b=0Z8FUaFfJpGxZ7dNXvuxuMe9PopXuy/VrQ9j/N5n8SySBRZ55bOZhZLpPmp2e5QLSD
-         YiO9XovVCU65SlhCPrnVry1D4GFCazodERDqyeR9+spUVZIkmaEhyQUNvnBg4JbYmWf/
-         iZQGNmLGQQXIYbPF7iQaueRIPvb41ig0/3k2MO0/jrd04fF41Yi7cTgU6PzMBp/sb5qN
-         MC0n7uIieI2zVfXWnPclkz1ibUwnXo85ywuXmWJVHcBoKzFlcuYb0z9grMmCW6kTXTKK
-         mltAqFYeOrHrpUjVR907TDbtndy5R+2l3Z36l2JziGkvBMzKxiPVzSGQMunBmBIyraZn
-         U3og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796844421; x=1797449221;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ulSg8H/jNOmBAZRvDQtq41U8oLrFv1rNN7Hf5++e9nw=;
-        b=f2KoXSNcTPnrNxOYEgew9QdP0/uWLipuTM2b5XbWwqjcG3rWHjU2QajpVTe9EJBliS
-         B5Mzfmmc1kvAM+dr1IkE3Ck+bcQBxAOo43U1xdNSJM4lphH5tVxSE8h1Ws5FcziwbFuw
-         Vm8pENjMVj1/YGlfRMtBHrVFC0Or9j/l/FI7JJgj9FvER7k1bqPUuq868lenuBvr/vpA
-         PlvUVc8XXI9kKIrmCbqX9H0pO5opgYiYj3nb5FNrvGd8rnmmtTNojlFm05gwIIU3F8P0
-         Z5TVVzy4IHlJ1/JVzjEZLVTPBf0WmBd7pr2Ts8pt6pVM/96EH/xLnbEOl7TRSJZ4snt+
-         FKvw==
-X-Forwarded-Encrypted: i=1; AL+hErG0vvS/UwgxU74MS9hHcWF8Emrs2pxly2GyZzoNwn76PG8J+s3O45LGhghJFXWYZ+IE8dEq1vdBOXMI1ak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbNNvHUx4zNsKjfJEPK7qkUVqj/PZHWtB/cOylS8/dStxmh+wN
-	IMXTXyA5S4CFF4Y465MAUPoGZbZvYPLwFD5DEVAntdHAArDSt2a7fjJV
-X-Gm-Gg: AZFdTZdtjTl6RO1OQvAeIVHwMDd6MtoHmsRRVuL6ol7FlRubS/nWQkzMnCzHMYvZtVo
-	6aYV6UUYGpLwYQ5fHKV/HIftLIxj3LuTRqi8xBBKTTAEUOFTSXhPxLxalcRhREayTdVJN7FIMYh
-	ouWXcfhF+gDVGC6KcmlmkMxhsZ39SJ8Hyy4v+TxQQ7lBw2Ga2t6In6GdAE9U5RJswiARQZ/hVWE
-	AMw0mRG4U7UVqsuUIwUW0bsy1DE858twTFSLDASGhCWbmaI/uwboUi2TqtylfgrARiQDEXop62U
-	vvnZVl6XxeIwvr88c2j7l9rN27RDH3SbzGtTZo4kAjeBkGMQT3wPpKEqElq6FwTtr7aJF+r8tlp
-	Qbf9InhfnucDCcERVhTClOjGRHRWnRs7m8nAsjj5wbLZwKmKqu+np7k13REwormm/m2FBV3TG7g
-	DitWVixBq5+DIV6iF/cC95q9nMJS7rExQs3IYQAlvKlEr7UlJkt4zVcoTCN+ncOMWZS32zZrn+S
-	3MCptVunXOq9SjJulsfaOwYhrJtMfxA5/LwHbkaOKI7IgsRvWFEuZ1pTaW+szvQmg9Fa00QWQpF
-	NxcM2JaXLCZ+f1+owjHAxto9yEsMiK/npkoUClUiUylKchcb0rwpDAumId6Jxc8Ib/G2GEktNV5
-	I0JQcK069ISNR/WtAPHS+1tIoWmJxIwztrQ==
-X-Received: by 2002:a5d:5d89:0:b0:488:7dc6:4e9 with SMTP id ffacd0b85a97d-4e04737de41mr7390722f8f.10.1796844420949;
-        Wed, 09 Dec 2026 11:27:00 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4e029007665sm8658055f8f.38.2026.12.09.11.26.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:27:00 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mvjyYFI4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ENEMjcW8UCyUM/xmKawiXInLpHS6B03lrI/FW9ua4gsZLcmfsDx1Nlqd/DN8wKvwXndw/q8iBhUI+IyvXB5SjutdqADm2ahEtOyTqzlSA3AqVAspWXc0OwXlo8E7KnmRyRSK7o+ugUsH32ZThNa23BlYEy2X3MZKZjFu07J8zywfftm+DMnVzs6aSPN25SLuvywBJJbvwKpJE+d+K1R9hb8LXk7uy/2xbHQAELfXqXLl/YtVh/cFeTO96a2ovdY1hOUnnhrfUHR0uYIz0W1t5gxH3SThJu+AaSKNdC75ZPfavzU8Ebs1ouHcLPm1UpjxdtIdXVfb4M39vlb2W3goEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=slCz8hS8z3U5nyflXCaN5yWsk0DVOvUDShtPAtpqF9c=;
+ b=ciW/QlXHB5eWTJ/dzIWrtWjw1AobcMG1vvLhNztj7MnnpyLhl1D3O14uQXvTStumuEdGhvPmua2NNBq5e0LMvV4MkKnKv32dTEVv+G4cpxqvMdDcdsfF3h0m/pYG5PNCzibbe3Y2tMMv+U9t9x/qCnnbjpyaMbut+pmLrjOwTgs0zeovf2rp9Q6mpiSHhBnzQjbv2bnVnRTxH73wi/LCZojydEoEpzndoszezzY0QSeLfSmd/c8KBolB9f8rO8edt/aUJrEuidnFXhRQm8mZxty+ragTlKZGhMcB8kQ4KvakrVNsN1+kH3TxpxXDdLxk2mnzwb2tKPo0e9Gdz78KYg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=slCz8hS8z3U5nyflXCaN5yWsk0DVOvUDShtPAtpqF9c=;
+ b=mvjyYFI4rj3rREUOmbq9sBbQI+esfGZsD+dLTXUWtFK8aAO05xovnBpJQ2GS6/xp3DQTEuZmDObEhoVr7YsW7JykSDZM3RyOekiHORPZq/r3UZMF+zK4AvKcGNG7TCqCAwzW/06XzbEsK0WI8REwpnmpcHeGkIuBmAjEj8vEIT5C7tRYGr0ug4/BbMsRSJ55Gi1N90juiWEjvOwJaBV8pJteGCIk2xLMxEx9cggAHylC0WFM2kVblX5R46AwsTC2cFIxHpkt8SXKUnwdkg+8ppen6RS1Kj3ltmsSzxWHu+25OLlqthuc5e2bXW5W6uM3WSNVFnJpv772oPqnyTlMSg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS4PR04MB9244.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 19:26:54 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 19:26:54 +0000
+Date: Wed, 9 Dec 2026 14:26:44 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	llvm@lists.linux.dev
-Subject: [PATCH net-next v25 03/15] net: phylink: introduce internal phylink PCS handling
-Date: Wed,  9 Dec 2026 20:26:27 +0100
-Message-ID: <20261209192644.816952-4-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261209192644.816952-1-ansuelsmth@gmail.com>
-References: <20261209192644.816952-1-ansuelsmth@gmail.com>
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, tbevis@amazon.com,
+	linux-i3c@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 07/10] i3c: mipi-i3c-hci: Add support for the AST2700
+ I3C controller
+Message-ID: <axmrdHhLLwrC2731@lizhi-Precision-Tower-5810>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-7-e8b9553560ed@aspeedtech.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-7-e8b9553560ed@aspeedtech.com>
+X-ClientProxiedBy: PH0PR07CA0087.namprd07.prod.outlook.com
+ (2603:10b6:510:f::32) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,561 +104,599 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS4PR04MB9244:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b67096bb-c3d8-4171-8afe-0945c25e0c3f
+request-id: 26011ca5-6ac4-4a38-930e-08df562a620e
+X-MS-Office365-Filtering-Correlation-Id: 26011ca5-6ac4-4a38-930e-08df562a620e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|7416014|376014|11063799006|4143699003|56012099006|18002099003|6133799003|3023799007|22082099003|261026121527099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|10067099003|261021123027099003|261009223027099003|261102123227099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	wme74ZqCiEeZb+cTZ/mpMBxMID22JDhUQBQkmi5hG3k6bHaMfS722yK9pa6HAG+AjCUSefEGb1pPxI2XTZMhPOyGwc7BO2Ed08jnzJxJXo1IehGqPNPPljmnsPWaMqgSAFV1IH2PPuS21MLYDN+xZqNg6Aka/+SYRUZHzl+XYK7rgOVKYrrSy4Uarhq8dReuBwrjmamPaHVEkkIR4fpcntl2JFzzVq6qb31FU8Z3O4ArP4/KsPlQQrg3iHKmyrH2/ou4PFkew4lGlHE5+Cv98A2hZvCV06bs3PvA+NSrNmvgvip8BfPZfHLbnkRhwPmpmhkrCbyoVG+2a06RNFts6umesViG+d0/eFfvdGJmWR+JRpU70HCHPXDO8T5wFlArxXAPzbeGIfeeo51IaA3IQ4ExfvPq87Q/MHuGem8AQ44vOjdhbEdKa6bCU50wiMnK6ChzFTMWbhZAgWnhzSuNfj9s9oRMuh2BSkDET5FE2cQvDbHcNJHbao5mWjEduwLsijkSJIr6xaYD1jGApSkeiyvgmhuDRfsMYA/WhQ5ucZgG/ngw9AdQ7yAraSNSRo+Ihv6+avcjHRNeYMY0Nb6r0HHTfYNvVWhzN7H9i2DCnwcY8lZQETSUJXr2dU9paSrknuGbpqhC1beU6Ss/3Xo5zAOoEWoi/H6EuYlY+FNSqu0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(7416014)(376014)(11063799006)(4143699003)(56012099006)(18002099003)(6133799003)(3023799007)(22082099003)(261026121527099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003)(261021123027099003)(261009223027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?jCy18fcFZZD8BLkAivEwmhAjLqyqaa7angd8C2sOZqoDMA9oQQ7KSertHsJA?=
+ =?us-ascii?Q?prJ4PSibb35Y6K6AZjvdPoCRwNV16QI3Sr1nhiib7BJpbwvrSMeN6zqpuL5t?=
+ =?us-ascii?Q?lU6UYyZ7uQmZrBLZD+MROLuuiRkhgzdtTkd9forETj/PZNaKx6DkENUxQHkg?=
+ =?us-ascii?Q?WBd+8gMq+DfgQJsKqibdHOyxZOAi94Uy2Ebb5c6ejxB+N/KPkbbzLnhwi7cS?=
+ =?us-ascii?Q?Sm7ScRR0D157HTD8IpWCUu9sCikps01VfMkcnNtaaA5leyJoB3kVRJyw1uTC?=
+ =?us-ascii?Q?Nmq/Yt6Ml7DyeGlqklFkDAUOby1MSnUcsWT3r3sxLPbFwlKUAm6fBL2OH1II?=
+ =?us-ascii?Q?1Gsg7YSH9jnc5O2Sw1qdA3xl5zlIRF9JuM+gp95i/rf76Y9yEyu+dXfGltjz?=
+ =?us-ascii?Q?ob7tp4tqVj1QOUJgk6GlP0jl90MyWBmY5urX5wqbOUYD2ryyBf0VfjMUE7+y?=
+ =?us-ascii?Q?uttfj3E20xtdRgEo7GIQbm2kuvBXI9QZc73Hfmildx5bvhFMfgCVh1bLPLWm?=
+ =?us-ascii?Q?0uwEdXEbXy2zJ7chagLaZbtbfEyxzKLo7Mc0yvZ4/0qggz1gEqW3M/sJfUxq?=
+ =?us-ascii?Q?DZRgYCif+s6eflh9TT2HSmaTfjKgTO8QuxsmziIOFOtbAeZBU3LCGPrdtgmQ?=
+ =?us-ascii?Q?4jU3RtYvMU3svb0C5G2v7liGjW00qayIhT0SRrJC+AEJPqDGNUPPe04/Q7UU?=
+ =?us-ascii?Q?/MIyXAIBJ/RSWTw9iQpJigO6NfLR3wssuT9LNsROaqM/0qnP4CJEdQIRVQbs?=
+ =?us-ascii?Q?c6x3ct1zZp7gux0FcPXXN92N7EyLJAsPelFr9UVUovr31YarWG9FyybAGSFa?=
+ =?us-ascii?Q?hbcNoySlgd7ub8COqIlvuQTMID5h6O+6MAGPSr1yxMK1BMI03tgx6Higc58X?=
+ =?us-ascii?Q?A6dIX36tJRASNSUpSftWgaI6XY54Qf78QKBUPsA6KNcY3YIOoD9PfAIPQq3V?=
+ =?us-ascii?Q?UARdqYGJBwcy4UkQVFIRqT57Gf1cLWFMk8zV08Nwhte0W0zX73ob7niSEuGY?=
+ =?us-ascii?Q?s+6v5MpUopZqWUt/wIIxNekdirq+et5OPUjdQRo1ftGAzGfkNaPhGmcP9/eo?=
+ =?us-ascii?Q?LSvGuafH0uHS07bvcsYrtAQ10imKDpL7GYdCOSSvZki69qWVVa3lq65zrvnI?=
+ =?us-ascii?Q?6Omv3rh/L/ynzEc6gVQTQZbXX3CKe8LHuFRFSMoFcgFrYSDcXSOTmg65PVpl?=
+ =?us-ascii?Q?CoQIavSz+eAGeruA+p9WS0LQZsGGteQ0Nna2eHz5JVvYa9WOSaXQ5jvYHiRf?=
+ =?us-ascii?Q?7ISLT1i+7rYmkNrh+Lsq0+Q5MmIVe3SwE63HY7wZuR13je/RVJ88+fnrTekn?=
+ =?us-ascii?Q?uQlMg5dq2XuXs+yFAGG/tLRCtDBVtAFtTXjZO7o0tSFRJM5inBWoMYXQResu?=
+ =?us-ascii?Q?cTWVCdXlq3obwloKOsrvD0mtm30+77nhKAO+JRkrWG3+FPl4033wpWCZ7m78?=
+ =?us-ascii?Q?2RNGGVWUYXLNWMruIjU/WT+dFHThISdGMufERmZpZ3Eym61+QiXKtCTprPkS?=
+ =?us-ascii?Q?UFKm52PZ6HsNJT3la1oVmA/n9D9Jl7V+1I3dbn+oVbb1kJCiauW3rjBIf0Kk?=
+ =?us-ascii?Q?0M6lAg8tlip/Ve7z0dPh7rurPYGZByakzoOXSc5UcrOnLB8wLvLGVme95Usn?=
+ =?us-ascii?Q?kp7GH0fOZ/PW9SnARfwwqKay2bl3OlQ4PoB/M3vOZlj2qyLYS/iAURzWUNBo?=
+ =?us-ascii?Q?4Rpa3lirZEyng8ocXUWJYs9++8Vy378h2FqxesSDesGtcS/EjjnG/nUKGZO0?=
+ =?us-ascii?Q?/gklCaZF3TY1HBMJh96MG85vdG7n8cxLJWyDFBKvwmmnrdLyWmAT?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 26011ca5-6ac4-4a38-930e-08df562a620e
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:26:54.5106
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NO0gMgx7KXHqcddAnnC03t1/t6LE3BeqNh6hs4fohCWXFeO2e8vumClEnItYPMjvsXPnufunbI8HYL5xVq08dpOxBVWaZHpaidW1WklZNJqMg5haLo64ON+DF52jZFxV
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9244
 
-Introduce internal handling of PCS for phylink. This is an alternative
-way to .mac_select_pcs that moves the selection logic of the PCS entirely
-to phylink with the usage of the supported_interfaces bitmap in the PCS
-struct.
+On Thu, Dec 03, 2026 at 11:07:32AM +0800, Billy Tsai wrote:
+> The AST2700 I3C controller carries an ASPEED vendor extended
+> capability describing an in-house control block and a PHY programming
+> window. Recognize the ASPEED MIPI vendor ID in the extended capability
+> parser and cache both register bases via the generic vendor_data
+> pointer, which other vendors (e.g. NXP) also populate. The capability
+> is parsed only for controllers matched with HCI_QUIRK_VENDOR_RESOURCES,
+> which allocates vendor_data, and a zero offset leaves the corresponding
+> base unset, as for the core HCI sections.
+>
+> Bringing the controller up for transfers needs more than the generic
+> HCI reset sequence: the vendor block has to be switched to master
+> mode, PHY timing registers programmed from the selected bus rate (with
+> i3c-*-ns device tree properties to override values derived under
+> nominal bus loading), and all interrupts funneled through a vendor
+> summary register whose handler dispatches to the same core and IO
+> handlers as the generic path. Master clock stall is enabled alongside
+> master-mode init so an underrun pauses and resumes the transfer
+> instead of aborting it. Hook this initialization into bus setup and
+> resume, and acquire the core clock and reset-names resources the
+> binding describes for it; probe fails if the vendor capability was
+> expected but the hardware doesn't actually expose the register blocks
+> it needs.
+>
+> During normal operation, the vendor DAA index registers must be told
+> which DAT slot is being assigned during ENTDAA, clearing all four
+> index register banks each time since the controller scans forward
+> across all of them for the first bit set to pick the address to
+> assign. The PIO/IBI FIFOs also need resetting after a DMA error or
+> abort, which the core already implements behind
+> HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET, so set that quirk.
+>
+> Each of these behaviors gets its own quirk bit
+> (HCI_QUIRK_VENDOR_BUS_SETUP, HCI_QUIRK_BOARD_PHY_TIMINGS,
+> HCI_QUIRK_VENDOR_INTR_SUMMARY, HCI_QUIRK_VENDOR_RESOURCES,
+> HCI_QUIRK_VENDOR_DAA_INDEX), set together for the
+> "aspeed,ast2700-i3c-hci" compatible alongside DAT_INDEX_IS_ADDR,
+> DMA_64BIT and TX_START_THLD.
+>
+> Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+> ---
+...
+> +int hci_extcap_vendor_ASPEED(struct i3c_hci *hci, void __iomem *base)
+> +{
+> +	struct aspeed_i3c_vendor_data *vd = to_aspeed_vendor_data(hci);
+> +	u32 offset;
+> +
+> +	/* vendor_data only exists for controllers matched with this quirk */
+> +	if (!(hci->quirks & HCI_QUIRK_VENDOR_RESOURCES))
+> +		return 0;
+> +
+> +	offset = readl(base + 0x04);
+> +	vd->inhouse_regs = offset ? hci->base_regs + offset : NULL;
+> +	offset = readl(base + 0x08);
 
-A MAC using internal PCS handling should provide a callback to fill
-the available PCS in .fill_available_pcs in phylink_config and set
-.num_possible_pcs to the number of elements in the array. The MAC should
-also define a new bitmap, pcs_interfaces, in phylink_config to define
-which interface modes require a dedicated PCS.
+Can you define register macro for 0x4 and 0x8
 
-In phylink_create(), when .num_possible_pcs is nonzero, an array of PCS
-pointers is allocated with .num_possible_pcs entries and
-.fill_available_pcs is called with the phylink_config, the array and
-its size.
+> +	vd->phy_regs = offset ? hci->base_regs + offset : NULL;
+> +
+> +	return 0;
+> +}
+> +
+> +bool aspeed_i3c_vendor_cap_found(struct i3c_hci *hci)
+> +{
+> +	struct aspeed_i3c_vendor_data *vd = to_aspeed_vendor_data(hci);
+> +
+> +	return vd->inhouse_regs && vd->phy_regs;
+> +}
+> +
+> +static void aspeed_i3c_core_rst_assert(void *data)
+> +{
+> +	reset_control_assert(data);
+> +}
+> +
+> +int aspeed_i3c_alloc_resources(struct i3c_hci *hci, struct platform_device *pdev)
+> +{
+> +	struct aspeed_i3c_vendor_data *vd;
+> +	struct reset_control *rst;
+> +	int ret;
+> +
+> +	vd = devm_kzalloc(&pdev->dev, sizeof(*vd), GFP_KERNEL);
 
-The MAC will fill this array with pointers to the available PCS.
+new API devm_kzalloc_obj
 
-This array is then parsed and a linked list of PCS is created based on
-the allocated PCS array filled by the MAC via .fill_available_pcs(),
-skipping empty entries and PCS instances that are already attached.
+> +	if (!vd)
+> +		return -ENOMEM;
+> +	hci->vendor_data = vd;
+> +
+> +	rst = devm_reset_control_get_optional_exclusive(&pdev->dev, "core");
+> +	if (IS_ERR(rst))
+> +		return PTR_ERR(rst);
+> +
+> +	ret = reset_control_assert(rst);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = reset_control_deassert(rst);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_add_action_or_reset(&pdev->dev, aspeed_i3c_core_rst_assert, rst);
+> +	if (ret)
+> +		return ret;
+> +
+> +	/*
+> +	 * Unlike "core", "dma" is shared across every I3C instance and the
+> +	 * DMA engine behind it does not tolerate being reset once running,
+> +	 * so it is only ever deasserted here, never pulsed.
+> +	 */
+> +	rst = devm_reset_control_get_optional_shared_deasserted(&pdev->dev, "dma");
+> +	if (IS_ERR(rst))
+> +		return PTR_ERR(rst);
+> +
+> +	vd->clk = devm_clk_get(&pdev->dev, NULL);
+> +	if (IS_ERR(vd->clk))
+> +		return PTR_ERR(vd->clk);
+> +
+> +	return 0;
+> +}
+> +
+...
+> +
+> +int aspeed_i3c_phy_init(struct i3c_hci *hci)
+> +{
+> +	u16 hcnt, lcnt, total_cnt, min_tbit_cnt, cas_lcnt, cas_cnt, cbp_cnt;
+> +	u32 pp_sda_hold = 0, cas_ns = 0, cbp_ns = 0, sr_p_low = 0;
+> +	struct i3c_bus *bus = i3c_master_get_bus(&hci->master);
+> +	u32 pp_high = 0, pp_low = 0, od_high = 0, od_low = 0;
 
-Link each PCS to its phylink instance with rcu_assign_pointer(). Use a
-global mutex to serialize the ownership check and updates across phylink
-instances. Rebuild phylink's supported_interfaces from the MAC bitmap and
-the PCS modes that are also set in pcs_interfaces.
+In dt binding, these default valure is not 0.
 
-Share PCS teardown between phylink_destroy() and the phylink_create()
-error path. Clear the PCS associations, unlink the list entries and wait
-for an RCU grace period before freeing phylink.
+> +	struct device_node *np = hci->master.dev.of_node;
+> +	u32 sdr_ctrl0_reg, ctrl0, ctrl1, ctrl2;
+> +	unsigned long core_rate, period_ns;
+> +
+> +	core_rate = clk_get_rate(to_aspeed_vendor_data(hci)->clk);
+> +	if (!core_rate) {
+> +		dev_err(&hci->master.dev, "invalid core clock rate\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	period_ns = DIV_ROUND_UP(NSEC_PER_SEC, core_rate);
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_CAS_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SU_STO_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL0,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL0_CAS, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL0_SU_STO, lcnt));
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SCL_H_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SCL_L_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL1,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL1_SCL_H, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL1_SCL_L, lcnt));
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL2,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL2_ACK_H, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL2_ACK_L, lcnt));
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_HD_DAT_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_AHD_DAT_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FM_CTRL3,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL3_HD_DAT, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FM_CTRL3_AHD_DAT, lcnt));
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_CAS_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_SU_STO_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL0,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL0_CAS, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL0_SU_STO, lcnt));
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_SCL_H_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_SCL_L_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL1,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL1_SCL_H, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL1_SCL_L, lcnt));
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL2,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL2_ACK_H, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL2_ACK_L, lcnt));
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_HD_DAT_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FMP_AHD_DAT_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I2C_FMP_CTRL3,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL3_HD_DAT, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I2C_FMP_CTRL3_AHD_DAT, lcnt));
+> +
+> +	of_property_read_u32(np, "i3c-pp-scl-high-period-ns", &pp_high);
+> +	of_property_read_u32(np, "i3c-pp-scl-low-period-ns", &pp_low);
+> +	if (pp_high && pp_low) {
+> +		hcnt = aspeed_i3c_ns_to_cnt(pp_high, period_ns);
+> +		lcnt = aspeed_i3c_ns_to_cnt(pp_low, period_ns);
+> +	} else {
+> +		/*
+> +		 * Each of hcnt/lcnt is programmed as N-1 (the PHY counts N
+> +		 * cycles for a stored value of N-1), so pre-subtract 2 here
+> +		 * to cancel the two implicit +1s and match the requested SCL
+> +		 * period exactly. Clamp the pre-subtraction value so
+> +		 * total_cnt cannot underflow when an unrealistically high
+> +		 * scl_rate leaves less than 3 cycles per period.
+> +		 */
+> +		unsigned long cycles_per_scl = DIV_ROUND_UP(core_rate, bus->scl_rate.i3c);
+> +
+> +		total_cnt = max_t(unsigned long, cycles_per_scl, 3) - 2;
+> +		if (hci->master.bus.mode == I3C_BUS_MODE_PURE) {
+> +			hcnt = DIV_ROUND_DOWN_ULL(total_cnt * 2, 5);
+> +			lcnt = total_cnt - hcnt;
+> +		} else {
+> +			hcnt = DIV_ROUND_UP(I3C_BUS_THIGH_MIXED_MAX_NS,
+> +					    period_ns) - 1;
+> +			lcnt = total_cnt - hcnt;
+> +		}
+> +	}
+> +
+> +	ctrl0 = FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL0_SCL_H, hcnt) |
+> +		FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL0_SCL_L, lcnt);
+> +	sdr_ctrl0_reg = aspeed_i3c_get_sdr_ctrl0_reg(hci);
+> +	aspeed_i3c_phy_write(hci, sdr_ctrl0_reg, ctrl0);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_SDR0_CTRL0, ctrl0);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_DDR_CTRL0, ctrl0);
+> +
+> +	min_tbit_cnt = DIV_ROUND_UP(60, period_ns) - 1;
+> +	ctrl1 = FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL1_TBIT_H,
+> +			   max_t(u16, hcnt, min_tbit_cnt)) |
+> +		FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL1_TBIT_L,
+> +			   max_t(u16, lcnt, min_tbit_cnt));
+> +	aspeed_i3c_phy_write(hci, sdr_ctrl0_reg + ASPEED_I3C_PHY_CTRL1_OFFSET,
+> +			     ctrl1);
+> +	aspeed_i3c_phy_write(hci,
+> +			     ASPEED_I3C_PHY_I3C_SDR0_CTRL0 +
+> +			     ASPEED_I3C_PHY_CTRL1_OFFSET, ctrl1);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_DDR_CTRL1, ctrl1);
+> +
+> +	/*
+> +	 * tCAS and tCBP default to a value derived from the SCL low period
+> +	 * of the applicable bus context, clamped to the MIPI I3C minima
+> +	 * (tCAS >= 38.4 ns, tCBP >= 19.2 ns). Explicit device tree values
+> +	 * are used as-is; the binding carries the minima as constraints.
+> +	 */
+> +	if (hci->master.bus.mode == I3C_BUS_MODE_PURE)
+> +		cas_lcnt = lcnt;
+> +	else
+> +		cas_lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_I2C_FM_SCL_L_NS,
+> +						period_ns);
+> +	of_property_read_u32(np, "i3c-cas-period-ns", &cas_ns);
+> +	of_property_read_u32(np, "i3c-cbp-period-ns", &cbp_ns);
+> +	cas_cnt = cas_ns ? aspeed_i3c_ns_to_cnt(cas_ns, period_ns)
+> +			 : max_t(u16, cas_lcnt,
+> +				 DIV_ROUND_UP(ASPEED_I3C_PHY_OD_MIN_CAS_NS_X10,
+> +					      period_ns * 10) - 1);
+> +	cbp_cnt = cbp_ns ? aspeed_i3c_ns_to_cnt(cbp_ns, period_ns)
+> +			 : max_t(u16, cas_lcnt,
+> +				 DIV_ROUND_UP(ASPEED_I3C_PHY_OD_MIN_CBP_NS_X10,
+> +					      period_ns * 10) - 1);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL0,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL0_CAS, cas_cnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL0_CBP, cbp_cnt));
+> +
+> +	of_property_read_u32(np, "i3c-od-scl-high-period-ns", &od_high);
+> +	of_property_read_u32(np, "i3c-od-scl-low-period-ns", &od_low);
+> +	if (od_high && od_low) {
+> +		hcnt = aspeed_i3c_ns_to_cnt(od_high, period_ns);
+> +		lcnt = aspeed_i3c_ns_to_cnt(od_low, period_ns);
+> +	} else {
+> +		hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_OD_SCL_H_NS, period_ns);
+> +		lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_OD_SCL_L_NS, period_ns);
+> +	}
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL1,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL1_SCL_H, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL1_SCL_L, lcnt));
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL2,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL2_ACK_H, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL2_ACK_L, lcnt));
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_HD_DAT_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_AHD_DAT_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL3,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL3_HD_DAT, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL3_AHD_DAT, lcnt));
+> +
+> +	of_property_read_u32(np, "i3c-pp-sda-hold-ns", &pp_sda_hold);
+> +	hcnt = aspeed_i3c_ns_to_cnt(pp_sda_hold ?: ASPEED_I3C_PHY_HD_DAT_NS,
+> +				    period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(pp_sda_hold ?: ASPEED_I3C_PHY_AHD_DAT_NS,
+> +				    period_ns);
+> +	ctrl2 = FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL2_HD_PP, hcnt) |
+> +		FIELD_PREP(ASPEED_I3C_PHY_I3C_CTRL2_TBIT_HD_PP, lcnt);
+> +	aspeed_i3c_phy_write(hci, sdr_ctrl0_reg + ASPEED_I3C_PHY_CTRL2_OFFSET,
+> +			     ctrl2);
+> +	aspeed_i3c_phy_write(hci,
+> +			     ASPEED_I3C_PHY_I3C_SDR0_CTRL0 +
+> +			     ASPEED_I3C_PHY_CTRL2_OFFSET, ctrl2);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_DDR_CTRL2, ctrl2);
+> +
+> +	of_property_read_u32(np, "i3c-sr-p-scl-low-period-ns", &sr_p_low);
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_SR_P_HD_NS, period_ns);
+> +	lcnt = aspeed_i3c_ns_to_cnt(sr_p_low ?: ASPEED_I3C_PHY_SR_P_SCL_L_NS,
+> +				    period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_SR_P_PREPARE_CTRL,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_SR_P_PREPARE_HD, hcnt) |
+> +			     FIELD_PREP(ASPEED_I3C_PHY_SR_P_PREPARE_SCL_L, lcnt));
+> +
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_PULLUP_EN, 0);
+> +
+> +	hcnt = aspeed_i3c_ns_to_cnt(ASPEED_I3C_PHY_OD_DAP_NS, period_ns);
+> +	aspeed_i3c_phy_write(hci, ASPEED_I3C_PHY_I3C_OD_CTRL4,
+> +			     FIELD_PREP(ASPEED_I3C_PHY_I3C_OD_CTRL4_DAP, hcnt));
+> +
+> +	return 0;
+> +}
+> diff --git a/drivers/i3c/master/mipi-i3c-hci/aspeed.h b/drivers/i3c/master/mipi-i3c-hci/aspeed.h
+> new file mode 100644
+> index 0000000000000..7ff1f66b67cd9
+> --- /dev/null
+> +++ b/drivers/i3c/master/mipi-i3c-hci/aspeed.h
+> @@ -0,0 +1,160 @@
+> +/* SPDX-License-Identifier: BSD-3-Clause */
+> +/*
+> + * Copyright (c) 2026 ASPEED Technology Inc.
+> + *
+> + * AST2700 specific MIPI I3C HCI definitions
+> + */
+> +
+> +#ifndef VENDOR_ASPEED_H
+> +#define VENDOR_ASPEED_H
+> +
+> +#include <linux/bitfield.h>
+> +
+> +#include "ext_caps.h"
+> +#include "hci.h"
+> +
+> +struct platform_device;
 
-phylink_validate_mac_and_pcs(), phylink_major_config() and
-phylink_inband_caps() are updated to support this new implementation
-with the PCS list stored in phylink.
+why need this? missed include file?
 
-For interface modes set in pcs_interfaces, they walk the list and use
-phylink_validate_pcs_interface() to find the first PCS that supports
-the requested interface. phylink_major_config() fails if it cannot
-find a PCS for that interface.
+> +
+> +/*
+> + * The AST2700 vendor extended capability points to an in-house control
+> + * block and a PHY programming window inside the controller's register
+> + * space, plus the core clock and reset lines the AST2700 binding
+> + * specifies. All of it is ASPEED-specific, so struct aspeed_i3c_vendor_data
+> + * stays private to aspeed.c; everyone else reaches it only through the
+> + * functions below.
+> + */
+> +struct aspeed_i3c_vendor_data;
+> +
 
-phylink_validate_pcs_interface() applies the same validation previously
-used for a PCS returned by .mac_select_pcs. An empty supported_interfaces
-bitmap in the PCS struct means that all interfaces are supported.
+...
 
-A MAC using the PCS list must set pcs_interfaces, .num_possible_pcs and
-.fill_available_pcs together. phylink_create() returns -EINVAL if the
-configuration is incomplete or if the PCS list is combined with
-.mac_select_pcs.
+>
+> +static void aspeed_i3c_bus_setup(struct i3c_hci *hci)
+> +{
+> +	/*
+> +	 * Enable master clock stall: when the controller cannot keep the
+> +	 * data pipeline fed it holds SCL low instead of underrunning, so a
+> +	 * transfer pauses and resumes cleanly rather than aborting.
+> +	 */
+> +	aspeed_i3c_write(hci, ASPEED_I3C_CTRL,
+> +			 ASPEED_I3C_CTRL_CLOCK_STALL_EN |
+> +			 ASPEED_I3C_CTRL_INIT |
+> +			 FIELD_PREP(ASPEED_I3C_CTRL_INIT_MODE,
+> +				    ASPEED_I3C_INIT_MST_MODE));
+> +}
+> +
 
-The phylink pointer in struct phylink_pcs tracks when a PCS is attached
-to a phylink instance. With internal PCS handling, the pointer stays
-set while the PCS is on the list, even when another PCS is selected.
+You already have aspeed.c, move aspeed's implement to that files.
 
-phylink_pcs_change() is also changed to verify that the PCS that triggered
-a link change is the one that is currently used by the phylink instance.
+>  static void i3c_hci_set_master_dyn_addr(struct i3c_hci *hci)
+>  {
+>  	reg_write(MASTER_DEVICE_ADDR,
+> @@ -153,6 +168,15 @@ static int i3c_hci_bus_init(struct i3c_master_controller *m)
+>  	struct i3c_device_info info;
+>  	int ret;
+>
+> +	if (hci->quirks & HCI_QUIRK_VENDOR_BUS_SETUP)
+> +		aspeed_i3c_bus_setup(hci);
+> +
+> +	if (hci->quirks & HCI_QUIRK_BOARD_PHY_TIMINGS) {
+> +		ret = aspeed_i3c_phy_init(hci);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	if (hci->cmd == &mipi_i3c_hci_cmd_v1) {
+>  		ret = mipi_i3c_hci_dat_v1.init(hci);
+>  		if (ret)
+> @@ -880,6 +904,47 @@ static irqreturn_t i3c_hci_irq_handler(int irq, void *dev_id)
+>  	return result;
+>  }
+>
+> +static irqreturn_t i3c_aspeed_irq_handler(int irq, void *dev_id)
+> +{
+> +	struct i3c_hci *hci = dev_id;
+> +	u32 status, inhouse_status;
+> +
+> +	guard(spinlock)(&hci->lock);
+> +
+> +	if (hci->irq_inactive)
+> +		return IRQ_NONE;
+> +
+> +	/*
+> +	 * The vendor summary register ORs together the core HCI status
+> +	 * (CAP), the PIO/DMA ring status (PIO/RHS) and the in-house block's
+> +	 * own status (INHOUSE) into single bits, so each source is
+> +	 * dispatched to the handler that knows how to service it.
+> +	 */
+> +	status = aspeed_i3c_read(hci, ASPEED_I3C_INTR_SUM_STATUS);
+> +	if (!status)
+> +		return IRQ_NONE;
+> +
+> +	if (status & ASPEED_INTR_SUM_CAP)
+> +		i3c_hci_core_irq(hci);
+> +	if (status & (ASPEED_INTR_SUM_PIO | ASPEED_INTR_SUM_RHS))
+> +		hci->io->irq_handler(hci);
+> +	if (status & ASPEED_INTR_SUM_INHOUSE) {
+> +		/*
+> +		 * The in-house block has no dedicated handler; just
+> +		 * acknowledge its status bits so the summary IRQ clears.
+> +		 */
+> +		inhouse_status = aspeed_i3c_read(hci, ASPEED_I3C_INTR_STATUS);
+> +		aspeed_i3c_write(hci, ASPEED_I3C_INTR_STATUS, inhouse_status);
+> +	}
+> +
+> +	/*
+> +	 * Unlike i3c_hci_irq_handler(), this IRQ is not shared
+> +	 * (IRQF_SHARED is not passed at request_irq() time), so a nonzero
+> +	 * summary status is always ours to handle.
+> +	 */
+> +	return IRQ_HANDLED;
+> +}
+> +
+>  static inline bool is_version_1_1_or_newer(struct i3c_hci *hci)
+>  {
+>  	return hci->version_major > 1 || (hci->version_major == 1 && hci->version_minor > 0);
+> @@ -931,6 +996,11 @@ static int i3c_hci_reset_and_init(struct i3c_hci *hci)
+>  	 * Bit 0:5 are defined in IP version < 0.8 but not handled by PIO code
+>  	 */
+>  	reg_write(INTR_STATUS_ENABLE, GENMASK(31, 10));
+> +	if (hci->quirks & HCI_QUIRK_VENDOR_INTR_SUMMARY) {
+> +		aspeed_i3c_write(hci, ASPEED_I3C_INTR_SIGNAL_ENABLE, 0);
+> +		aspeed_i3c_write(hci, ASPEED_I3C_INTR_STATUS_ENABLE,
+> +				 GENMASK(31, 0));
+> +	}
+>
+>  	/* Make sure our data ordering fits the host's */
+>  	regval = reg_read(HC_CONTROL);
+> @@ -1014,6 +1084,15 @@ static int i3c_hci_do_reset_and_restore(struct i3c_hci *hci)
+>  	if (ret)
+>  		return -EIO;
+>
+> +	if (hci->quirks & HCI_QUIRK_VENDOR_BUS_SETUP)
+> +		aspeed_i3c_bus_setup(hci);
+> +
+> +	if (hci->quirks & HCI_QUIRK_BOARD_PHY_TIMINGS) {
+> +		ret = aspeed_i3c_phy_init(hci);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	i3c_hci_set_master_dyn_addr(hci);
+>
+>  	mipi_i3c_hci_dat_v1.restore(hci);
+> @@ -1191,6 +1270,11 @@ static int i3c_hci_init(struct i3c_hci *hci)
+>  	if (ret)
+>  		return ret;
+>
+> +	if ((hci->quirks & HCI_QUIRK_VENDOR_RESOURCES) && !aspeed_i3c_vendor_cap_found(hci)) {
+> +		dev_err(&hci->master.dev, "required vendor capability not found in hardware\n");
+> +		return -ENODEV;
+> +	}
+> +
+>  	/* Select our command descriptor model */
+>  	switch (FIELD_GET(HC_CAP_CMD_SIZE, hci->caps)) {
+>  	case 0:
+> @@ -1215,6 +1299,8 @@ static int i3c_hci_probe(struct platform_device *pdev)
+>  {
+>  	const struct mipi_i3c_hci_platform_data *pdata = pdev->dev.platform_data;
+>  	struct clk_bulk_data *clks;
+> +	irq_handler_t irq_handler;
+> +	unsigned long irq_flags;
+>  	struct i3c_hci *hci;
+>  	int irq, ret;
+>
+> @@ -1253,6 +1339,12 @@ static int i3c_hci_probe(struct platform_device *pdev)
+>  	if (hci->quirks & HCI_QUIRK_DMA_64BIT)
+>  		dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
+>
+> +	if (hci->quirks & HCI_QUIRK_VENDOR_RESOURCES) {
+> +		ret = aspeed_i3c_alloc_resources(hci, pdev);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	ret = devm_clk_bulk_get_all_enabled(&pdev->dev, &clks);
+>  	if (ret < 0)
+>  		return dev_err_probe(&pdev->dev, ret,
+> @@ -1264,9 +1356,15 @@ static int i3c_hci_probe(struct platform_device *pdev)
+>
+>  	hci->irq_inactive = true;
+>
+> +	irq_handler = i3c_hci_irq_handler;
+> +	irq_flags = IRQF_SHARED;
+> +	if (hci->quirks & HCI_QUIRK_VENDOR_INTR_SUMMARY) {
+> +		irq_handler = i3c_aspeed_irq_handler;
+> +		irq_flags = 0;
+> +	}
+> +
+>  	irq = platform_get_irq(pdev, 0);
+> -	ret = devm_request_irq(&pdev->dev, irq, i3c_hci_irq_handler,
+> -			       IRQF_SHARED, NULL, hci);
+> +	ret = devm_request_irq(&pdev->dev, irq, irq_handler, irq_flags, NULL, hci);
+>  	if (ret)
+>  		return ret;
+>
+> @@ -1301,6 +1399,16 @@ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
+>  	{ .compatible = "microchip,sama7d65-i3c-hci",
+>  	  .data = (void *)(ulong)(HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
+>  				  HCI_QUIRK_RESP_BUF_THLD) },
+> +	{ .compatible = "aspeed,ast2700-i3c-hci",
+> +	  .data = (void *)(ulong)(HCI_QUIRK_DAT_INDEX_IS_ADDR |
+> +				  HCI_QUIRK_DMA_64BIT |
+> +				  HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET |
+> +				  HCI_QUIRK_TX_START_THLD |
+> +				  HCI_QUIRK_VENDOR_BUS_SETUP |
 
-The .mac_select_pcs implementation is not changed but it's expected that
-every MAC driver migrates to the new implementation to later deprecate
-and remove .mac_select_pcs.
+Can you convert .data to struct hci_drvdata, put callback function call
+in here
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/phy/phylink.c | 271 ++++++++++++++++++++++++++++++--------
- include/linux/phylink.h   |  20 +++
- 2 files changed, 239 insertions(+), 52 deletions(-)
+	if (drvdata->alloc_resources)
+		drvdata->alloc_resources(...)
 
-diff --git a/drivers/net/phy/phylink.c b/drivers/net/phy/phylink.c
-index d45fad53dc19..8e91879bbb24 100644
---- a/drivers/net/phy/phylink.c
-+++ b/drivers/net/phy/phylink.c
-@@ -27,6 +27,9 @@
- #include "sfp.h"
- #include "swphy.h"
- 
-+/* Serializes changes to PCS list ownership across phylink instances */
-+static DEFINE_MUTEX(phylink_pcs_ownership_mutex);
-+
- enum {
- 	PHYLINK_DISABLE_STOPPED,
- 	PHYLINK_DISABLE_LINK,
-@@ -66,6 +69,9 @@ struct phylink {
- 	/* The link configuration settings */
- 	struct phylink_link_state link_config;
- 
-+	/* List of available PCS */
-+	struct list_head pcs_list;
-+
- 	/*
- 	 * What interface are supported by the current link.
- 	 * Can change on removal or addition of new PCS.
-@@ -526,20 +532,58 @@ static void phylink_validate_mask_caps(unsigned long *supported,
- 	linkmode_and(state->advertising, state->advertising, mask);
- }
- 
-+static int phylink_validate_pcs_interface(struct phylink_pcs *pcs,
-+					  phy_interface_t interface)
-+{
-+	/*
-+	 * If PCS define an empty supported_interfaces value, assume
-+	 * all interface are supported.
-+	 */
-+	if (phy_interface_empty(pcs->supported_interfaces))
-+		return 0;
-+
-+	/* Ensure that this PCS supports the interface mode */
-+	if (!test_bit(interface, pcs->supported_interfaces))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Use either .mac_select_pcs or the available PCS list to find a PCS
-+ * for the requested interface. Skip searching the list if the MAC
-+ * doesn't require a dedicated PCS for that interface.
-+ */
-+static struct phylink_pcs *phylink_select_pcs(struct phylink *pl,
-+					      phy_interface_t interface)
-+{
-+	struct phylink_pcs *pcs;
-+
-+	if (pl->mac_ops->mac_select_pcs)
-+		return pl->mac_ops->mac_select_pcs(pl->config, interface);
-+
-+	if (!test_bit(interface, pl->config->pcs_interfaces))
-+		return NULL;
-+
-+	list_for_each_entry(pcs, &pl->pcs_list, list) {
-+		if (!phylink_validate_pcs_interface(pcs, interface))
-+			return pcs;
-+	}
-+
-+	return ERR_PTR(-ENODEV);
-+}
-+
- static int phylink_validate_mac_and_pcs(struct phylink *pl,
- 					unsigned long *supported,
- 					struct phylink_link_state *state)
- {
--	struct phylink_pcs *pcs = NULL;
- 	unsigned long capabilities;
-+	struct phylink_pcs *pcs;
- 	int ret;
- 
--	/* Get the PCS for this interface mode */
--	if (pl->mac_ops->mac_select_pcs) {
--		pcs = pl->mac_ops->mac_select_pcs(pl->config, state->interface);
--		if (IS_ERR(pcs))
--			return PTR_ERR(pcs);
--	}
-+	pcs = phylink_select_pcs(pl, state->interface);
-+	if (IS_ERR(pcs))
-+		return PTR_ERR(pcs);
- 
- 	if (pcs) {
- 		/* The PCS, if present, must be setup before phylink_create()
-@@ -553,13 +597,10 @@ static int phylink_validate_mac_and_pcs(struct phylink *pl,
- 			return -EINVAL;
- 		}
- 
--		/* Ensure that this PCS supports the interface which the MAC
--		 * returned it for. It is an error for the MAC to return a PCS
--		 * that does not support the interface mode.
--		 */
--		if (!phy_interface_empty(pcs->supported_interfaces) &&
--		    !test_bit(state->interface, pcs->supported_interfaces)) {
--			phylink_err(pl, "MAC returned PCS which does not support %s\n",
-+		/* Recheck PCS to handle legacy way for .mac_select_pcs */
-+		ret = phylink_validate_pcs_interface(pcs, state->interface);
-+		if (ret) {
-+			phylink_err(pl, "selected PCS does not support %s\n",
- 				    phy_modes(state->interface));
- 			return -EINVAL;
- 		}
-@@ -966,18 +1007,13 @@ static void phylink_pcs_enable_eee(struct phylink_pcs *pcs)
- 		pcs->ops->pcs_enable_eee(pcs);
- }
- 
--/* Query inband for a specific interface mode, asking the MAC for the
-- * PCS which will be used to handle the interface mode.
-- */
-+/* Query the in-band capabilities of the PCS for this interface mode. */
- static unsigned int phylink_inband_caps(struct phylink *pl,
- 					 phy_interface_t interface)
- {
- 	struct phylink_pcs *pcs;
- 
--	if (!pl->mac_ops->mac_select_pcs)
--		return 0;
--
--	pcs = pl->mac_ops->mac_select_pcs(pl->config, interface);
-+	pcs = phylink_select_pcs(pl, interface);
- 	if (IS_ERR_OR_NULL(pcs))
- 		return 0;
- 
-@@ -1250,6 +1286,12 @@ static void phylink_pcs_neg_mode(struct phylink *pl, struct phylink_pcs *pcs,
- 	pl->act_link_an_mode = mode;
- }
- 
-+static void phylink_pcs_rcu_wait(struct phylink *pl)
-+{
-+	cond_synchronize_rcu(pl->pcs_rcu_state);
-+	pl->pcs_rcu_state = get_completed_synchronize_rcu();
-+}
-+
- static void phylink_pcs_clear_phylink(struct phylink *pl,
- 				      struct phylink_pcs *pcs)
- {
-@@ -1260,7 +1302,7 @@ static void phylink_pcs_clear_phylink(struct phylink *pl,
- static void phylink_major_config(struct phylink *pl, bool restart,
- 				  const struct phylink_link_state *state)
- {
--	struct phylink_pcs *pcs = NULL;
-+	struct phylink_pcs *pcs;
- 	bool pcs_changed = false;
- 	unsigned int rate_kbd;
- 	int err;
-@@ -1271,20 +1313,16 @@ static void phylink_major_config(struct phylink *pl, bool restart,
- 
- 	pl->major_config_failed = false;
- 
--	if (pl->mac_ops->mac_select_pcs) {
--		pcs = pl->mac_ops->mac_select_pcs(pl->config, state->interface);
--		if (IS_ERR(pcs)) {
--			phylink_err(pl,
--				    "mac_select_pcs unexpectedly failed: %pe\n",
--				    pcs);
--
--			pl->major_config_failed = true;
--			return;
--		}
--
--		pcs_changed = pl->pcs != pcs;
-+	pcs = phylink_select_pcs(pl, state->interface);
-+	if (IS_ERR(pcs)) {
-+		phylink_err(pl, "failed to select PCS for %s: %pe\n",
-+			    phy_modes(state->interface), pcs);
-+		pl->major_config_failed = true;
-+		return;
- 	}
- 
-+	pcs_changed = pl->pcs != pcs;
-+
- 	phylink_pcs_neg_mode(pl, pcs, state->interface, state->advertising);
- 
- 	phylink_dbg(pl, "major config, active %s/%s/%s\n",
-@@ -1311,13 +1349,15 @@ static void phylink_major_config(struct phylink *pl, bool restart,
- 	if (pcs_changed) {
- 		phylink_pcs_disable(pl->pcs);
- 
--		if (pl->pcs)
--			phylink_pcs_clear_phylink(pl, pl->pcs);
-+		if (pl->mac_ops->mac_select_pcs) {
-+			if (pl->pcs)
-+				phylink_pcs_clear_phylink(pl, pl->pcs);
- 
--		if (pcs)
--			rcu_assign_pointer(pcs->phylink, pl);
-+			if (pcs)
-+				rcu_assign_pointer(pcs->phylink, pl);
-+		}
- 
--		pl->pcs = pcs;
-+		WRITE_ONCE(pl->pcs, pcs);
- 	}
- 
- 	if (pl->pcs)
-@@ -1932,6 +1972,58 @@ int phylink_set_fixed_link(struct phylink *pl,
- }
- EXPORT_SYMBOL_GPL(phylink_set_fixed_link);
- 
-+static bool phylink_add_pcs(struct phylink *pl, struct phylink_pcs *pcs)
-+{
-+	struct phylink *owner;
-+	bool added = false;
-+
-+	if (!pcs)
-+		return false;
-+
-+	mutex_lock(&phylink_pcs_ownership_mutex);
-+	owner = rcu_access_pointer(pcs->phylink);
-+	if (owner == pl)
-+		goto out;
-+
-+	if (WARN(owner, "%s: PCS already attached to a phylink instance\n",
-+		 __func__))
-+		goto out;
-+
-+	list_add_tail(&pcs->list, &pl->pcs_list);
-+	rcu_assign_pointer(pcs->phylink, pl);
-+	added = true;
-+
-+out:
-+	mutex_unlock(&phylink_pcs_ownership_mutex);
-+	return added;
-+}
-+
-+static int phylink_fill_available_pcs(struct phylink *pl,
-+				      struct phylink_config *config)
-+{
-+	struct phylink_pcs **pcss;
-+	int i, ret;
-+
-+	if (!config->num_possible_pcs)
-+		return 0;
-+
-+	pcss = kzalloc_objs(*pcss, config->num_possible_pcs);
-+	if (!pcss)
-+		return -ENOMEM;
-+
-+	ret = config->fill_available_pcs(config, pcss, config->num_possible_pcs);
-+	if (ret < 0)
-+		goto out;
-+
-+	for (i = 0; i < config->num_possible_pcs; i++)
-+		phylink_add_pcs(pl, pcss[i]);
-+
-+out:
-+	kfree(pcss);
-+
-+	return ret;
-+}
-+
- /**
-  * phylink_update_pause_state() - Update the phylink pause frame configuration
-  * @pl: a pointer to a &struct phylink instance
-@@ -2052,6 +2144,65 @@ void phylink_update_mac_pause_capabilities(struct phylink *pl, unsigned long mac
- }
- EXPORT_SYMBOL_GPL(phylink_update_mac_pause_capabilities);
- 
-+static void phylink_parse_supported_interfaces(struct phylink *pl)
-+{
-+	struct phylink_pcs *pcs;
-+
-+	/*
-+	 * A mode supported by the MAC may still require a PCS. Start with
-+	 * the modes that can operate without a dedicated PCS.
-+	 */
-+	bitmap_andnot(pl->supported_interfaces, pl->config->supported_interfaces,
-+		      pl->config->pcs_interfaces, PHY_INTERFACE_MODE_MAX);
-+
-+	/*
-+	 * Only add PCS-supported modes that phylink will select a PCS for.
-+	 * Otherwise, phylink may accept a PCS-only mode and configure it without
-+	 * a PCS.
-+	 */
-+	list_for_each_entry(pcs, &pl->pcs_list, list) {
-+		DECLARE_PHY_INTERFACE_MASK(pcs_interfaces);
-+
-+		phy_interface_copy(pcs_interfaces, pl->config->pcs_interfaces);
-+
-+		if (!phy_interface_empty(pcs->supported_interfaces))
-+			phy_interface_and(pcs_interfaces, pcs_interfaces,
-+					  pcs->supported_interfaces);
-+
-+		phy_interface_or(pl->supported_interfaces,
-+				 pl->supported_interfaces,
-+				 pcs_interfaces);
-+	}
-+}
-+
-+static void phylink_detach_pcss(struct phylink *pl)
-+{
-+	struct phylink_pcs *pcs, *tmp;
-+
-+	mutex_lock(&pl->state_mutex);
-+
-+	mutex_lock(&phylink_pcs_ownership_mutex);
-+	/* Remove every PCS from phylink PCS list */
-+	list_for_each_entry_safe(pcs, tmp, &pl->pcs_list, list) {
-+		phylink_pcs_clear_phylink(pl, pl->pcs);
-+		list_del(&pcs->list);
-+	}
-+
-+	if (pl->pcs) {
-+		phylink_pcs_clear_phylink(pl, pl->pcs);
-+		WRITE_ONCE(pl->pcs, NULL);
-+	}
-+	mutex_unlock(&phylink_pcs_ownership_mutex);
-+
-+	/*
-+	 * Wait for readers that may have obtained this phylink throug
-+	 * a PCS while phylink_major_config() was clearing the association.
-+	 */
-+	phylink_pcs_rcu_wait(pl);
-+
-+	mutex_unlock(&pl->state_mutex);
-+}
-+
- /**
-  * phylink_create() - create a phylink instance
-  * @config: a pointer to the target &struct phylink_config
-@@ -2073,9 +2224,25 @@ struct phylink *phylink_create(struct phylink_config *config,
- 			       phy_interface_t iface,
- 			       const struct phylink_mac_ops *mac_ops)
- {
-+	bool has_pcs_interfaces = !phy_interface_empty(config->pcs_interfaces);
-+	bool has_pcs_callback = config->fill_available_pcs;
-+	bool has_pcs_count = config->num_possible_pcs > 0;
- 	struct phylink *pl;
- 	int ret;
- 
-+	if (has_pcs_interfaces != has_pcs_callback ||
-+	    has_pcs_interfaces != has_pcs_count) {
-+		dev_err(config->dev,
-+			"phylink: error: pcs_interfaces, num_possible_pcs and fill_available_pcs must be set together\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
-+	if (mac_ops->mac_select_pcs && has_pcs_interfaces) {
-+		dev_err(config->dev,
-+			"phylink: error: either .mac_select_pcs or phylink_config  pcs_interfaces must be used\n");
-+		return ERR_PTR(-EINVAL);
-+	}
-+
- 	/* Validate the supplied configuration */
- 	if (phy_interface_empty(config->supported_interfaces)) {
- 		dev_err(config->dev,
-@@ -2091,6 +2258,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 	mutex_init(&pl->phydev_mutex);
- 	mutex_init(&pl->state_mutex);
- 	INIT_WORK(&pl->resolve, phylink_resolve);
-+	INIT_LIST_HEAD(&pl->pcs_list);
- 
- 	pl->config = config;
- 	if (config->type == PHYLINK_NETDEV) {
-@@ -2128,8 +2296,12 @@ struct phylink *phylink_create(struct phylink_config *config,
- 	__set_bit(PHYLINK_DISABLE_STOPPED, &pl->phylink_disable_state);
- 	timer_setup(&pl->link_poll, phylink_fixed_poll, 0);
- 
--	phy_interface_copy(pl->supported_interfaces,
--			   pl->config->supported_interfaces);
-+	/* Fill the PCS list with available PCS from phylink config */
-+	ret = phylink_fill_available_pcs(pl, config);
-+	if (ret < 0)
-+		goto free_pl;
-+
-+	phylink_parse_supported_interfaces(pl);
- 
- 	linkmode_fill(pl->supported);
- 	linkmode_copy(pl->link_config.advertising, pl->supported);
-@@ -2137,7 +2309,7 @@ struct phylink *phylink_create(struct phylink_config *config,
- 
- 	ret = phylink_parse_mode(pl, fwnode);
- 	if (ret < 0)
--		goto free_pl;
-+		goto unlink_pcs_list;
- 
- 	if (pl->cfg_link_an_mode == MLO_AN_FIXED) {
- 		ret = phylink_parse_fixedlink(pl, fwnode);
-@@ -2156,6 +2328,8 @@ struct phylink *phylink_create(struct phylink_config *config,
- release_link_gpio:
- 	if (pl->link_gpio)
- 		gpiod_put(pl->link_gpio);
-+unlink_pcs_list:
-+	phylink_detach_pcss(pl);
- free_pl:
- 	kfree(pl);
- 	return ERR_PTR(ret);
-@@ -2178,16 +2352,9 @@ void phylink_destroy(struct phylink *pl)
- 	if (pl->link_gpio)
- 		gpiod_put(pl->link_gpio);
- 
--	if (pl->pcs)
--		phylink_pcs_clear_phylink(pl, pl->pcs);
--
--	/*
--	 * UWait for readers that may have obtained this phylink throug
--	 *  a PCS while phylink_major_config() was clearing the association.
--	 */
--	cond_synchronize_rcu(pl->pcs_rcu_state);
--
-+	phylink_detach_pcss(pl);
- 	cancel_work_sync(&pl->resolve);
-+
- 	kfree(pl);
- }
- EXPORT_SYMBOL_GPL(phylink_destroy);
-@@ -2656,7 +2823,7 @@ void phylink_pcs_change(struct phylink_pcs *pcs, bool up)
- 	rcu_read_lock();
- 
- 	pl = rcu_dereference(pcs->phylink);
--	if (pl)
-+	if (pl && READ_ONCE(pl->pcs) == pcs)
- 		phylink_link_changed(pl, up, "pcs");
- 
- 	rcu_read_unlock();
-diff --git a/include/linux/phylink.h b/include/linux/phylink.h
-index 27515d0bc57e..87bfd8775808 100644
---- a/include/linux/phylink.h
-+++ b/include/linux/phylink.h
-@@ -12,6 +12,7 @@ struct ethtool_cmd;
- struct fwnode_handle;
- struct net_device;
- struct phylink;
-+struct phylink_pcs;
- 
- enum {
- 	MLO_PAUSE_NONE,
-@@ -151,6 +152,8 @@ enum phylink_op_type {
-  *		     if MAC link is at %MLO_AN_FIXED mode.
-  * @supported_interfaces: bitmap describing which PHY_INTERFACE_MODE_xxx
-  *                        are supported by the MAC/PCS.
-+ * @pcs_interfaces: bitmap describing for which PHY_INTERFACE_MODE_xxx a
-+ *		    dedicated PCS is required.
-  * @lpi_interfaces: bitmap describing which PHY interface modes can support
-  *		    LPI signalling.
-  * @mac_capabilities: MAC pause/speed/duplex capabilities.
-@@ -160,6 +163,14 @@ enum phylink_op_type {
-  * @wol_phy_legacy: Use Wake-on-Lan with PHY even if phy_can_wakeup() is false
-  * @wol_phy_speed_ctrl: Use phy speed control on suspend/resume
-  * @wol_mac_support: Bitmask of MAC supported %WAKE_* options
-+ * @num_possible_pcs: num of possible phylink_pcs PCS
-+ * @fill_available_pcs: Callback to populate the zero-initialized array of
-+ *			@num_possible_pcs PCS instances in order of preference.
-+ *			Unavailable entries must be left as NULL.
-+ *			Returns a negative errno on failure or a non-negative
-+ *			value on success (not an entry count).
-+ *			Called in a sleepable context with no guarantee
-+ *			that RTNL is held.
-  */
- struct phylink_config {
- 	struct device *dev;
-@@ -172,6 +183,7 @@ struct phylink_config {
- 	void (*get_fixed_state)(struct phylink_config *config,
- 				struct phylink_link_state *state);
- 	DECLARE_PHY_INTERFACE_MASK(supported_interfaces);
-+	DECLARE_PHY_INTERFACE_MASK(pcs_interfaces);
- 	DECLARE_PHY_INTERFACE_MASK(lpi_interfaces);
- 	unsigned long mac_capabilities;
- 	unsigned long lpi_capabilities;
-@@ -182,6 +194,11 @@ struct phylink_config {
- 	bool wol_phy_legacy;
- 	bool wol_phy_speed_ctrl;
- 	u32 wol_mac_support;
-+
-+	unsigned int num_possible_pcs;
-+	int (*fill_available_pcs)(struct phylink_config *config,
-+				  struct phylink_pcs **available_pcs,
-+				  unsigned int num_possible_pcs);
- };
- 
- void phylink_limit_mac_speed(struct phylink_config *config, u32 max_speed);
-@@ -497,6 +514,9 @@ struct phylink_pcs {
- 	struct phylink __rcu *phylink;
- 	bool poll;
- 	bool rxc_always_on;
-+
-+	/* private: */
-+	struct list_head list;
- };
- 
- /**
--- 
-2.55.0
+	to avoid below pattern,
 
+> +     if (hci->quirks & HCI_QUIRK_VENDOR_RESOURCES) {
+> +             ret = aspeed_i3c_alloc_resources(hci, pdev);
+> +             if (ret)
+> +                     return ret;
+> +     }
+
+
+Frank
