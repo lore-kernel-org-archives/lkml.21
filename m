@@ -1,80 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796676;
-	b=EPw0pyAxPnVP2ML3bbaCYFe3u9AUrVJcYjOWRUzRkfI4ADSpISB/2UOrXMcU4qhvSyBL
-	 YEVU2W12XYsWi5mZxIzpHzpdF8Q6ACleFlh+KpjZZecq39nERMeha1vI5OkmiY/gPGouy
-	 3s2FuCZ/WTUx10YEqe6cdn5FqwjMGuv65uVli4hFte0E79EVyrGRp9dHsSFvE1fdy4jDC
-	 /lBuyF0KkNlOfvDHam5EbOI2WUiJq90JbJeBfs5MtsUscord3laQ4z0H5aFv8LS358UWk
-	 DUdYFQY/Zdy3l6hSeTAUc7EwLJ/wX39rCTvt9qj3QfmjHsk7n9W7XVPJbVKnZgJ8BAw==
+	t=1796796725;
+	b=LDwzu+cva17zJbLmt1D9Mn/WCnSNDtnQglGIxN3B8zFM7L3cXlCTD7VVyu3huSevATIW
+	 NzC8uZbtRoHhmKbkBTZk0PM8GkobR2nOGXVKlj1OGa9zIkvcZI1HiEKKGfSkwy8YIuSnW
+	 5im7ZsMQ38MSP7XDK73mS3K7Shn02tbXO525dVdlyHBgj4s5ySjp6CwEeuWhNk5p28LgP
+	 11y++3wKCB3rP5qy2WiAEa5znWe9GyWdw08yc/b+uCkhizJ/aBoUfZDabasCZmuUH8z1Q
+	 cQuXAE7trb5Or4wlCrzdApvj5Q0oqvHPHrNAXD0ZoU5YFWI6UVFsrDm61/cp4Km5xwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796725;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=h7Z78kPoO9bGE5Vy+ZItCxjqKkF0cIzWdRIGMmMeyjk=;
-	b=rZ7WP3ZWg8D0r5DK2YWyt20XsNi7Y0e9NVveSfS9Iy7xKitWwTJleezU1XDVn7mbcC1Q
-	 8BsdYD4oE6vBkqdEYpfrzu+thVGK3P4wx1ZRnRVWMQfAB5NwjDX4+XsuEtmEExlti2jxr
-	 hqxg86hIUqqi/cwxB7LE9H708iweWuWxx6/YMFrPnxgYzlakBtL2mxoG/O5aeaRI7nsTe
-	 auq2wt1/KwI45XyF3KQpo6v7oqtr2bMPKxkzvgCFnCYbIe3tgHtELsqV1dDfZJiGqrMUM
-	 HjA4h2BH+EGHBenjxywrSvQFpPyI1HaFv40sQ4ED7+c55MoRYSraZwJsx3C8T3Tr2mQ==
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=sAEfZUOC2JXU+I/QDMwuGgjEJ31Iv5vTvvAT9U0CEpg=;
+	b=JCH6E0Bx1LCvvhBpZ7VXuUFy16nAuSjtqy13USXSo6lutm2pgdT4GJbY7nZc+gH0AjhU
+	 i6xC+s2y0SRg3JLUbsq+qL5D0Jb7wAbgmuNdiVcxBIGS0U0fWNya6Mpf9XW1k1YX4yG5k
+	 o+bhj+X1vvDZ5TdztKrbFw2pGg9fSosyRtquVdA2D8AaJL1f4oqQHDm6FKF3wqVWGsJ0l
+	 4u4/unYd2wJRG6JdM6aiNnfLIz9UH9ktbSRNyDswN8jbQt97mSERsykJ/64WszMCtOIG8
+	 qrlpKg5jx4v02mvIn/aBUAXHL15X0QvqjSjmBMTQLBEhQPGtP/MpOmAyCi6s4O2jaoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IIy+7+IL;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gySOQCkz;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43984606A320;
-	Wed,  9 Dec 2026 06:11:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43984606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC327606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:12:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC327606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IIy+7+IL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gySOQCkz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796796676; x=1828332676;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=h7Z78kPoO9bGE5Vy+ZItCxjqKkF0cIzWdRIGMmMeyjk=;
-  b=IIy+7+ILpuEMUK1JEZswA2kqYW8DG/JKuBnMl/B5OrS79xG9Nu7wKx5a
-   NNiE3ZVlCk+fYcGGJgMSEKGQ/Rl3q400JGbfSzS0emR47g/TirND0mb8C
-   SNEYdSG/LVBhg/iwwj+jDjLFByV8OuaaJWKov5Sx6TG8cNUlbJCrDAcJN
-   hw+I6wXs6LMFnSxgrC34tnAhDt4+CLEvuFlUkdudoIhBx33JeC1/SpZB7
-   yGuOm3t7IVmOTaI2o1rgbo3Wj6RAHOiXpeC5ctR3a5O25rbyEFYpOl9DI
-   3VXgqeR6aISV/EnC2pBHakwn4T2LK277QEHhe6UZMxXBGqtTlO+nh+uAh
-   g==;
-X-CSE-ConnectionGUID: afokVTu1Q0Gg+GlChECcPA==
-X-CSE-MsgGUID: CLysPbTWTyCNK2VdZxFe5w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5610289"
+  t=1796796726; x=1828332726;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=sAEfZUOC2JXU+I/QDMwuGgjEJ31Iv5vTvvAT9U0CEpg=;
+  b=gySOQCkz/CGg9Kl2np5BxY3AxFNWLMRZjfiqau/0USvWq1tJ9gnBfHAE
+   NPbxSh/l48nwn+a9lrOu3zHmDj+AYfhJJ/OEvefO4NmZNwWp3rvB21I4y
+   NoZXy+snbPWxqHZ+4KdxfQLZ4PYJUD2sYrh0v3u7/6AxUwBgN8WciaTte
+   MZ3grrIRwgoGDE7/S3hxY7jbIoFvNDW86NvmN4Ss6ArI9QKGF4/03up6q
+   nqaOfmTwq2LU5cBN2SBSKVKrEBktlPBuWgpoIT+ZM4DP5jI5rsfCmg0kM
+   hZZ1j68cWvs4CRqlZaYDKIiEJC6ojTcMFZgXDZtW52s7Slb43ERCFy1OW
+   A==;
+X-CSE-ConnectionGUID: VH6ZKzgYTZqgBd01obaR4w==
+X-CSE-MsgGUID: uaDPiD4OQhCpRaHwxMYtog==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5695285"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5610289"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:11:05 -0800
-X-CSE-ConnectionGUID: urG7HlHTT+q7PLtCWOf7AQ==
-X-CSE-MsgGUID: PoCuL6CMT2ib7cPQO5UZxQ==
+   d="scan'208";a="5695285"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:12:05 -0800
+X-CSE-ConnectionGUID: NHZXK5cST/CTz2GvNssWRw==
+X-CSE-MsgGUID: lclvVfRRRDm+KAsfY26VRA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="14959900"
+   d="scan'208";a="15195134"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa008.jf.intel.com with ESMTP; 08 Dec 2026 22:11:04 -0800
+  by orviesa002.jf.intel.com with ESMTP; 08 Dec 2026 22:12:03 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xbAtI-0000000025L-2YJN;
-	Wed, 09 Dec 2026 06:11:00 +0000
-Date: Wed, 9 Dec 2026 14:10:28 +0800
+	id 1xbAuG-0000000025P-2dw4;
+	Wed, 09 Dec 2026 06:12:00 +0000
+Date: Wed, 09 Dec 2026 14:11:05 +0800
 From: kernel test robot <lkp@intel.com>
-To: Vincent Donnefort <vdonnefort@google.com>, rostedt@goodmis.org,
-	mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, mathieu.desnoyers@efficios.com,
-	kernel-team@android.com, linux-kernel@vger.kernel.org,
-	leitao@debian.org, Vincent Donnefort <vdonnefort@google.com>
-Subject: Re: [PATCH v2 2/2] rv: Add rb_head tracing monitor
-Message-ID: <20261209140231.8CZpEHiw-lkp@intel.com>
-References: <20261208154602.828769-3-vdonnefort@google.com>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Ilpo =?utf-8?Q?J=C3=A4rvinen"?= <ilpo.jarvinen@linux.intel.com>
+Subject: dell-wmi-privacy.c:undefined reference to
+ `devm_led_classdev_register_ext'
+Message-ID: <20261209140907.TmmboDVr-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,56 +82,25 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208154602.828769-3-vdonnefort@google.com>
 
-Hi Vincent,
-
-kernel test robot noticed the following build warnings:
-
-[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Vincent-Donnefort/ring-buffer-Let-the-reader-spin-on-head-page-update/20261208-154601
-base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-patch link:    https://lore.kernel.org/r/20261208154602.828769-3-vdonnefort%40google.com
-patch subject: [PATCH v2 2/2] rv: Add rb_head tracing monitor
-config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261209/20261209140231.8CZpEHiw-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209140231.8CZpEHiw-lkp@intel.com/reproduce)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   36727e33dc6a7655d52370afb22696a0b418d70c
+commit: ca9338dbc64759b30741b12017c050b33c94dfa2 platform/x86: dell-privacy: Fix race condition
+date:   5 months ago
+config: i386-buildonly-randconfig-1003-20261208 (https://download.01.org/0day-ci/archive/20261209/20261209140907.TmmboDVr-lkp@intel.com/config)
+compiler: gcc-12 (Debian 12.4.0-5) 12.4.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209140907.TmmboDVr-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
+| Fixes: ca9338dbc647 ("platform/x86: dell-privacy: Fix race condition")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261209140231.8CZpEHiw-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209140907.TmmboDVr-lkp@intel.com/
 
-All warnings (new ones prefixed by >>):
+All errors (new ones prefixed by >>):
 
-   In file included from include/trace/trace_events.h:28,
-                    from include/trace/define_trace.h:132,
-                    from include/trace/events/ring_buffer.h:21,
-                    from kernel/trace/ring_buffer.c:43:
->> include/trace/stages/init.h:2:23: warning: 'str__ring_buffer__trace_system_name' defined but not used [-Wunused-const-variable=]
-       2 | #define __app__(x, y) str__##x##y
-         |                       ^~~~~
-   include/trace/stages/init.h:3:21: note: in expansion of macro '__app__'
-       3 | #define __app(x, y) __app__(x, y)
-         |                     ^~~~~~~
-   include/trace/stages/init.h:5:29: note: in expansion of macro '__app'
-       5 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
-         |                             ^~~~~
-   include/trace/stages/init.h:8:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
-       8 |         static const char TRACE_SYSTEM_STRING[] =       \
-         |                           ^~~~~~~~~~~~~~~~~~~
-   include/trace/stages/init.h:11:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
-      11 | TRACE_MAKE_SYSTEM_STR();
-         | ^~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/str__ring_buffer__trace_system_name +2 include/trace/stages/init.h
-
-af6b9668e85ffd1 Steven Rostedt (Google  2022-03-03 @2) #define __app__(x, y) str__##x##y
-af6b9668e85ffd1 Steven Rostedt (Google  2022-03-03  3) #define __app(x, y) __app__(x, y)
-af6b9668e85ffd1 Steven Rostedt (Google  2022-03-03  4) 
+   ld: drivers/platform/x86/dell/dell-wmi-privacy.o: in function `dell_privacy_wmi_probe':
+>> dell-wmi-privacy.c:(.text+0x5a8): undefined reference to `devm_led_classdev_register_ext'
 
 -- 
 0-DAY CI Kernel Test Service
