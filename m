@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835133;
-	b=EQllQroI0UEcmmNhLQoC2fDEgTH/lsshOcMVYc+F7jqMqOwA3bKUWKtM3QipVgXECvdi
-	 wF4S/3GpMIg2CgsAr4PmnDbpP8mHqbPkzAca+n9Y/5bQhwomYHJRz1ZoeKNKY7nTKfXKU
-	 NDd+HroFr9aT1pTd6RogZfv5QZ9FwW1UAgQZG0S72gWa9JfgERvS/OhJKX7X3ROz1LORY
-	 H/LBKFHo1sbvVfCFQDRGE5KSUPU4uBpDyajpAOrrWgdiLCVby2Smxi4TbtXgwqA+cmNOe
-	 SA5sRSJkcjGdeDtF/9IkptgiSsJ95HtuQ7f7wcaBBHgN+ZBz9WT6r0YV8rrGYGuF7Kw==
+	t=1796835134;
+	b=cDlDuiw+n31ZsMW7nXeEd38ktPYQjW/B7M/6GI+j5tjLfhlZ03qR5LDBsalSXjoJtsqT
+	 HJb3uPrLrfpu3SGOdrDPr+ShKIEQLr7LnVDlqTpYrgxRQq2qcUNKPVFpsk3FgY+W9PZiQ
+	 GynntgARtulwNaKdpJ6AX5t319YsZDbz2HdcrROrJ3xlsEftZGUY+3Jm09nHz7eo5PNgg
+	 JTfvgy6uTamzwBL19wvZ2uJxGD+biDL7YTu6q4vlkciPsoXlrWLpcp4XdW1BSxf3kJg+t
+	 S5B8c6Hh2fTKMCEpmKzC3P9Pm8vEMtdKfCiVwa9Y7bRgKyKAMCTbhi8ntTE3KG+0PJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835133;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=FVXz/sRHbY5O+I51+yM2n8+821hqvjFxEWfK0haBYxY=;
-	b=UYZ61x/acX6aBq0dQnz3vR7lYY3CwJ0fIvqIph030QBVtOj7J9zmJRwltta3r0kJFW7f
-	 aJdjVJugvmepkNgG1XB2P8p/LsoXy8OLyLa99bb03qyMLaImBsW9EOtjnyi/gUPz/0w5Q
-	 FzceLd/V0hmPvUHlwMhcJ10SABQCt67xeMgbCxk0lRWSqjq9vszFj9tZgGvncFnc67Lti
-	 6hDuDMemg3PLdXNF8t6++Cg0z5HWLJRwAlo3tphk1n7YL33gtcwkjDF70CLMAUL7XP4wK
-	 VUZ2jpFCWueLCjCKRRGAtUwu0SZ6JN/BuseiQR12Il+WPU5Ue+5Gz+Zl5+8H2WmagcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796835134;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=w6Mn4B6DR5yKN5VE9YTN6AFv9bRxN+2113mSGNx+ECk=;
+	b=dsrsCOwq8T8s1r3kihMrtYctzgVnqpNHPLDNETjWKwhgmEgq8T46JZl4j34/u4p3Nx22
+	 I1nMTfOh6q3SPGu7DP+qVSlgyFNuBJgleKFCMDKiqvPNxNfpM890k0U1im5GU5Aro7NDF
+	 uo6km6jxxVlZeRylSSC2gZSx9Km3Wb8iQhBeJ1ORDdMfM096LLLjO0y1Im5/tKOQGwNJN
+	 DNTWvsRzDP514WTTdUlhT/uwWwy3sqIHs9C/OdResjwqUMzALvXQAYKgMiVOHH5UBef1H
+	 RY1kN28ezMMr3eh/9M7YXxnCM8gUEPfyMCsdnMOofALbOVxEBJZp6CSGv4eyxp/NHlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TJimbtLB;
-	arc=none smtp.remote-ip=209.85.215.228
-Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D8E606A6A2
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D8E606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaiXZEYN;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1827F606A6B3
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:52:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1827F606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=TJimbtLB
-Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cd69954c755so779903a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:52:12 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835132; x=1797439932;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FVXz/sRHbY5O+I51+yM2n8+821hqvjFxEWfK0haBYxY=;
-        b=V6YFV2Wmos7P65ddOho1Dh7Dcv2+3s57ixkqPUYU0q/HfQdASvrKWtggc9/UZnUvza
-         mpcuS/NAmDK8d6zMYlx11lz5U0u1mF4jrdCWeGzx2t7GUbg8uik3SHk/SOa8y7AHXl2/
-         kqNkHA9P9k2uWQ0G9/cLp4ZZ1AcEC4JQSdOXzNxG66h4yUyZw8Gni9U9VZfu9m2AbLpe
-         gdk7W6tbXo0bfBHEi9TOEQU6djuXJuj+ZKlacOxVg7+ruVlIzVVSD6+AtLxIjwKjTmQ3
-         8mpum+exoLtruZkxn8uRYeWivZB75cwK+iHwaOJNzoRD6RGT5+PjnrVJ5Bu5FBHRiO2J
-         gj0A==
-X-Forwarded-Encrypted: i=1; AL+hErHCMWZeYBSE49t76msBvLkeTn8gyjy4oRfJP/Ps/xKm2rovmoNZxoK29fPtJwfKDpDcuRUD+wCwKeyB/to=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj+EA6uUjbicW1ikhS5quwOlK+VHcW26G8yXQsEkY1DU9ELZAd
-	37GELdZ0+kUtwauM96g8mPemApdF+unrKevFcYipx86HdnX3qAY7vCZPsSp1LsbZYDA4tvXW6YG
-	gULBMHNKit8WopA+5R99PSBD+55DnZAdqqQx46oFq8WNkrE+I54pt6GvMzO3lM2vlv/gR6GlART
-	QfkBeMwlCaj/ACmXTYarozAcwhhycAmEFMnhcB8PLwv+zsSqQxbfw8vgrWEg7vsxZMqE6IXUY/F
-	FLT78hpyHi6+Ba7vJ9m
-X-Gm-Gg: AZFdTZfE4DH7CtqHTR0D2VPPvlAmD+sk6oTPj5ks0xPLmcqRo6IuG8F4YPHbZwLLcpg
-	5qKClbGfRfEJgYmPM4Of7YaDorB5ACLC8fiqmABJfFlToBhEpTLlvhJrlrSz+fH6Sor0TD132iG
-	Bsk+aOimFGcFSFlMCONiHXY3eb6uiODWL1a5tmUGekcefOmo93qrcXHg/tHrsUEvF4NhgP+YdQN
-	k0fEzsgvWmnDHOawixis57nRGoeIe8mLjHxTrmpADaFLtSzLItiYOODK4/w5JSuFS5fJ90JHDN0
-	br5TnW6MiedM4cScHEIDW4SUBrNANIEk0FvW4gXiNkUWy7PKrwDFHjfof8KrzV6qCiSuztkXu5z
-	ul7bPCQCrQrKJ1Prt1UhSBRfcwHeQfn5201SmVjDfXRNLAJ7uvuSpLO2SiH8OyfrQ6kr0spYn9+
-	xphnRzPaIBYyMJWQNFlG2ni44WIdDk+NP4WTGY
-X-Received: by 2002:a17:90b:1843:b0:3b5:dd3e:91a5 with SMTP id 98e67ed59e1d1-3b86f38739emr3599619a91.33.1796835132164;
-        Wed, 09 Dec 2026 08:52:12 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-26.dlp.protect.broadcom.com. [144.49.247.26])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8731c83aesm730200a91.4.2026.12.09.08.52.11
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 09 Dec 2026 08:52:12 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-yx1-f72.google.com with SMTP id 956f58d0204a3-67dcb5f084cso1873360d50.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:52:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796835131; x=1797439931; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FVXz/sRHbY5O+I51+yM2n8+821hqvjFxEWfK0haBYxY=;
-        b=TJimbtLBZ2952dUkFmltkbBD57ZJdVa14UL85NB6y8V16G0+EyxMrh76lXsEkJf0lq
-         3i4XZpYyvOEfw6Y40OgqevHRwpkghS9d0uV9Y8vefMUxHxLb1KXI/p33aZMhEHvBcsku
-         Eu5lFE1vL6ESlvFFV4o/8YBEtgdZHTDG80XSY=
-X-Forwarded-Encrypted: i=1; AL+hErGWW03KaThvrKVElimxfMZAdYctgGwJyrP3OyLwr+LJwOHe/kjGChB+R5zcq3VJB9XPG7oPLADT3PSoi2s=@vger.kernel.org
-X-Received: by 2002:a05:690e:4796:20b0:676:8c05:8426 with SMTP id 956f58d0204a3-6802db68784mr716932d50.130.1796835130722;
-        Wed, 09 Dec 2026 08:52:10 -0800 (PST)
-X-Received: by 2002:a05:690e:4796:20b0:676:8c05:8426 with SMTP id
- 956f58d0204a3-6802db68784mr716913d50.130.1796835130357; Wed, 09 Dec 2026
- 08:52:10 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=UaiXZEYN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 897FA1477;
+	Wed,  9 Dec 2026 08:52:10 -0800 (PST)
+Received: from [10.57.33.5] (unknown [10.57.33.5])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5B7563F7B4;
+	Wed,  9 Dec 2026 08:52:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796835133; bh=87GaXy+DMFj6hpZO9M+ggcBmm+dXoMnHAwthGlWmcXA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=UaiXZEYNyyQ6Q30xr9Sq0nNzvNvxc1qXGe11GTbalBOmZ+pvHG+GMRPDR6LnrPnmU
+	 193v2DW2Sn3WPYjFGwbqTKGbZtghd/3p6qZoB+zKpdaDolIpmCQgi4Mh4FC09p20Oq
+	 /3E4gVXqQZZJToHH2KTOPj6l07Eu5AM8UTRbkBC0=
+Message-ID: <5fd9b23a-2c57-4316-8bf9-693d4c3ccfc5@arm.com>
+Date: Wed, 9 Dec 2026 16:52:06 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,179 +53,198 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209080629.24676-1-wafgo01@gmail.com> <20261209080629.24676-4-wafgo01@gmail.com>
-In-Reply-To: <20261209080629.24676-4-wafgo01@gmail.com>
-From: William Zhang <william.zhang@broadcom.com>
-Date: Wed, 9 Dec 2026 08:51:57 -0800
-X-Gm-Features: Aa3M54o7lxOQ6t7EtPa3kpD1e5n6t-9d3Sta4-43EJBtHuFWU8cYxzVdTBoSobQ
-Message-ID: <CAHi4H7EHJEoXvEALrLZ4u_O8zTR4xXpTD6dDpKmF748qbBGJ3Q@mail.gmail.com>
-Subject: Re: [PATCH v3 3/4] dt-bindings: arm: bcmbca: Add ASUS RT-AX56U
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, Anand Gore <anand.gore@broadcom.com>, 
-	Kursad Oney <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Linus Walleij <linusw@kernel.org>, Jie Feng <hjf3108@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
-	Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
-	Russell King <linux@armlinux.org.uk>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000b67779066236476f"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the
+ job affinity
+To: Young-Jun Hong <young.j.hong@kaist.ac.kr>
+Cc: Boris Brezillon <boris.brezillon@collabora.com>,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Adri=C3=A1n_Larumbe?=
+ <adrian.larumbe@collabora.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Alexey Sheplyakov <asheplyakov@basealt.ru>,
+ "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <gab396278223.0.1795759679613@nirvanahyj.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <gab396278223.0.1795759679613@nirvanahyj.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
---000000000000b67779066236476f
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On 27/11/2026 06:07, Young-Jun Hong wrote:
+> Hi Steve,
 
-Hi Wadim,
-On Wed, Dec 9, 2026 at 12:06=E2=80=AFAM Wadim Mueller <wafgo01@gmail.com> w=
-rote:
->
-> RT-AX56U is based on BCM6755 from the BCM47622 family.
->
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
-> ---
->  .../devicetree/bindings/arm/bcm/brcm,bcmbca.yaml          | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml b=
-/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-> index 354bb1420cdd..10635b056610 100644
-> --- a/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-> +++ b/Documentation/devicetree/bindings/arm/bcm/brcm,bcmbca.yaml
-> @@ -98,6 +98,14 @@ properties:
->            - const: brcm,bcm63178
->            - const: brcm,bcmbca
->
-> +      - description: BCM6755 based boards
-> +        items:
-> +          - enum:
-> +              - asus,rt-ax56u
-> +          - const: brcm,bcm6755
-> +          - const: brcm,bcm47622
-> +          - const: brcm,bcmbca
-> +
-Sorry for the late response but 6755 is the same chip family as 47622,
- I suggest we don't create new entry for 6755 separately.
-Can we update the existing 47622 entry and would the following work?
-          - enum:
-              - asus,rt-ax56u
-              - brcm,bcm947622
-          - enum:
-              - brcm,bcm6755
-              - brcm,bcm47622
-          - const: brcm,bcmbca
+Hi,
 
->        - description: BCM6756 based boards
->          items:
->            - enum:
-> --
-> 2.56.1
->
+Sorry for the slow response - I'm rather snowed under at the moment.
 
---000000000000b67779066236476f
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+> Thanks for looking into this.
+> 
+> Regarding (a), I personally ran those experiments on the hardware and reviewed the results.
 
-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
-PRi27wH/XHTDMdyL0Org+kxniXue6MSNJvcQwaLO/UQrmgTygBlVGa+Qg9ZFfS00xvuqeYH7tImO
-48WiXeu9rgn5KTH0IWP1+R74KIgxJQ+65la+caZvxwC9V3ik5p/LOGA2qS4GEjGuaYF8QKhRTR4h
-/QBSktqZLbzVxpjJXrqFTA2BLlYRp9hPhqNxbn46WuLufpMWhFtjUoQi/8fRRWRsMAY0o1J0f+kB
-6EI8FoxPTOpvuLRonqHIWMHk5YRnDdqJ3G5Oc8zmV+UCAwEAAaOCAd4wggHaMA4GA1UdDwEB/wQE
-AwIFoDAMBgNVHRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDov
-L3NlY3VyZS5nbG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5Bggr
-BgEFBQcwAYYtaHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUG
-A1UdIAReMFwwCQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUF
-BwIBFiZodHRwczovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDag
-NKAyhjBodHRwOi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwJQYD
-VR0RBB4wHIEad2lsbGlhbS56aGFuZ0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQw
-HwYDVR0jBBgwFoAUACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFHjI7pbQZurVKsSRE/a9
-7gUEyVCkMA0GCSqGSIb3DQEBCwUAA4ICAQCFA4fU1GnG8sY7kyUXp5tle+VeWveoWb272jPauU5R
-w+udkhVXmnR0Kg7RgkCD00PLTKHNRyegXXDMArs3N9NhO3s9eSp9KjDh+h3WuQWCJH3QBHLGW0qE
-fyV87wUtBIy/QsHwO4S8OlOZiXECR7V1EGIF6t3s0W+3UzgYeHL+Ttuhda+2wIVY0EbS0eNH9Vob
-4YG17VTBBe7hyobXFpd9d1JGENFzIWncPUshOE0Wv7KlkrRc6aBOpL4p5xO1pHi9h9w8utyHkMoV
-nefXixkn5YVHnuV/jbSF/IM4Mlqt0E+n/TRp2c0eR+1AauZKENV2syNBo4aMa0BkmikBjLSnDjt/
-TYQdwHNWdV495n71idvueWwTFUhUsnudYcnh42eZENopBOYjVu2WhsffyrNz0hsuR85LriqSuBbf
-drd9DMo3DgtfJ7hh4sEAhSw/x/Br86rfLBftZMU02htlnkOI9Tp1QuDsr9+MsqY6AjKeXAy67m7H
-TVAZ9uyO9N20yU0p7igESOWKR1ccL1TPA1jrSHK18Y75ot5199FNWeE/UKoDKSML39iPZho9XPh/
-/RlsfRFiVOPrI5Gwi4YfIfi0jjEWf310/CYEmA5jrp5gUQSdo/+FgfXLKDFiEHCf5b3B1l70r6bR
-WkDCNNacYJWZtSp87i6jmw+l5xx7OkEJ9DGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAX
-BgNVBAoTEEdsb2JhbFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1F
-IENBIDIwMjMCDD2ooFIye/WiO3KgZTANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQg
-0z2deQbZ6zyMZY+fvqczZoiOO11AdTYRkVkYolsS6p4wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEH
-ATAcBgkqhkiG9w0BCQUxDxcNMjYxMjA5MTY1MjExWjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFl
-AwQBKjALBglghkgBZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzAL
-BglghkgBZQMEAgEwDQYJKoZIhvcNAQEBBQAEggEASMk3q4kDDo/Oku2e1BZAkr2/6Hsuiah3zmqn
-ycAJbN3aT7+D63TM8ethgI1896Zzzb+6mxUBuD+r+FoV2QLcyLiMX5J3zjX7QWiaswlxe0HD525U
-vqw67KWzuoR+v8iDvyIeHm7CGVr17F45rpoTW2zg90BDkGU5w0KHYbqJxRLW6+DrG9q7fzTrN+Yl
-bUrpw5jSXJXd05UMBuOQIRra2ivE6WLPzXoLnyHuzqwI7qrexXbwRvpRamWjXoA+KJOdN0Bi2mgr
-U4whEfsn77NlADmbBthpTPbso9S79Dh71ercFronKnX3r1ZLWiwWnGFnIwmi2Ym2o6hXLS7h+OJg
-OA==
---000000000000b67779066236476f--
+My issue was specifically with the third patch - which claims to be
+fixing something, but AFAICT the thing it was fixing wasn't acually
+broken. Combined with the following patch then effectively undoing the
+change I can't see how the patch makes any sense. Each patch in a series
+is meant to stand alone on it's own merits.
+
+> The purpose of the testing was to determine whether the two non-coherent core groups of the Mali-T628 can be used together safely, whether doing so provides a meaningful performance benefit, and whether any correctness issues can be controlled through userspace scheduling rules.
+> 
+> The accuracy and performance comparison was performed on the same board and software stack at 600 MHz under three conditions:
+> 
+>   Control A : job placement equivalent to upstream behaviour, using only core group 0 (4 cores)
+>   Control B : both core groups enabled, with the additional userspace filtering rules disabled
+>   Filtered  : both core groups enabled, with userspace filtering of known-risk jobs
+> 
+> Control A achieved 25.68 GFLOPS. Enabling both core groups increased throughput to 37.67 GFLOPS in Control B and 37.56 GFLOPS in Filtered, corresponding to roughly a 1.46x-1.47x speedup.
+
+Yes - fairly obviously we'd expect a speed up in some benchmarks if we
+allow all the cores to be used.
+
+> However, Control B also reproduced all three previously observed hazard classes:
+> 
+>   - Read-modify-write test (D8): lost updates in 10/10 runs
+>   - TLS spill-related test: incorrect results in 2/5 runs
+>   - CLBlast FP64 replay (P16): 56/56 replayed program executions produced mismatches
+>   - GPU faults: 1
+
+Again, as expected - there isn't coherency between the core groups, so
+extra care is required to make this work.
+
+> With userspace filtering enabled, performance remained essentially unchanged while all observed correctness failures and GPU faults were reduced to zero.
+> 
+> Regarding (d), my measurements are consistent with your explanation that the hardware effectively ANDs the job affinity with the powered shader cores.
+
+What '(d)'?
+
+> With core group 1 powered off, writing an affinity of 0x3f still resulted in only 0x0f of shader cores being active during execution. Performance and output correctness were also unchanged. Based on that result, I agree that patch 3/4 does not provide a practical benefit by itself, and I am withdrawing 3/4.
+
+Thanks.
+
+> Regarding (b), I also agree that 4/4 effectively subsumes the intent of 3/4. If affinity is explicitly programmed on a per-job basis, there is no need for the change proposed in 3/4.
+> 
+> For (c), the measurements suggest that support for the second core group can provide a substantial performance benefit, but a kernel-side opt-in alone is not sufficient.
+
+I'm lost - you seem to be referring to a list other than my two-point list.
+
+> Without additional scheduling rules, D8, TLS and P16 workloads can produce incorrect results and GPU faults. With filtering enabled, the same performance gain is retained while the observed failures disappear.
+> 
+> Therefore, my current view is that a kernel-side opt-in is only meaningful when accompanied by corresponding userspace rules that decide which workloads may be dispatched to both core groups. The userspace side is outside the scope of this kernel series, so I am not proposing such a policy as part of these patches.
+> 
+> If there is interest in supporting this configuration further, I would be happy to share the measurement methodology and observations behind these results.
+
+I'm not against having better support for the T628 - and on the surface
+this series seems like it might help. But as things stand this is
+AI-slop and I don't want to waste my time trying to figure out what's
+valid or not.
+
+My suspicion is that this reply is generated by AI - parts of it make no
+sense. And it's difficult to move things forward when we're not
+communicating effectively.
+
+Regards,
+Steve
+
+> Best Regards,
+> YJ
+> 
+> -- 
+> Young-Jun Hong from Hiworks
+> 
+> 
+> 
+> ------------Original Message------------
+> Subject : Re: [PATCH 3/4] drm/panfrost: only put powered shader cores in the job affinity
+> Date : 2026-11-24 00:38:00
+> From : Steven Price <steven.price@arm.com>
+> To : Young-Jun Hong <nirvanah@nirvanahyj.com>
+> Cc : Boris Brezillon <boris.brezillon@collabora.com>, Rob Herring <robh@kernel.org>, Adrián Larumbe <adrian.larumbe@collabora.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alexey Sheplyakov <asheplyakov@basealt.ru>, "Vadim V. Vlasov" <vadim.vlasov@elpitech.ru>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+> On 06/11/2026 05:41, Young-Jun Hong wrote:
+>>  On GPUs with more than one L2 (core group), panfrost powers only the
+>>  first core group (panfrost_get_core_mask()), but the job affinity is
+>>  written from shader_present, i.e. it also names the cores of the second,
+>>  unpowered group (Mali-T628 MP6 on Exynos 5422: l2_present 0x11, 4+2
+>>  cores, affinity 0x3f while only 0x0f is powered).
+>>  
+>>  Write the affinity from the same mask that was powered, so a job never
+>>  names cores that are off.
+>>  
+>>  Tested on Samsung ARTIK 10 (Exynos 5422), Mali-T628 MP6.
+>>  
+>>  The analysis, the code and this changelog were produced with Claude
+>>  Code (Anthropic), a coding assistant.
+>>  
+>>  Fixes: 6e55d273708b ("drm/panfrost: initial dual core group GPUs support")
+>>  Signed-off-by: Young-Jun Hong <nirvanah@nirvanahyj.com>
+> 
+> So this patch might be a valid fix. But:
+> 
+> a) It's AI generated and I'm not sure whether any human thought has gone
+> into it.
+> 
+> b) The next patch in the series basically undoes the change.
+> 
+> The T628 is an awkward beast because it has these two (non-coherent)
+> core groups. So far there hasn't been much appetite for trying to
+> support it well because it's pretty rare and AFAIK it's the only GPU
+> which has this setup.
+> 
+> My own understanding is that this patch is also irrelevant in that the
+> GPU hardware will effectively AND the affinity with the powered on
+> shaders. Hence I'd want to see an actual user report (not an AI-report)
+> that this "fix" actually helps. Sadly I don't have hardware to test this.
+> 
+> Thanks,
+> Steve
+> 
+>>  ---
+>>  drivers/gpu/drm/panfrost/panfrost_gpu.c | 6 ++++++
+>>  drivers/gpu/drm/panfrost/panfrost_gpu.h | 1 +
+>>  drivers/gpu/drm/panfrost/panfrost_job.c | 2 +-
+>>  3 files changed, 8 insertions(+), 1 deletion(-)
+>>  
+>>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.c b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+>>  index 6081b27829e1..420d224276a5 100644
+>>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.c
+>>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.c
+>>  @@ -452,6 +452,12 @@ static u64 panfrost_get_core_mask(struct panfrost_device *pfdev)
+>>    return core_mask;
+>>  }
+>>  
+>>  +/* cores that panfrost_gpu_power_on() powers */
+>>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev)
+>>  +{
+>>  + return pfdev->features.shader_present & panfrost_get_core_mask(pfdev);
+>>  +}
+>>  +
+>>  void panfrost_gpu_power_on(struct panfrost_device *pfdev)
+>>  {
+>>    int ret;
+>>  diff --git a/drivers/gpu/drm/panfrost/panfrost_gpu.h b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+>>  index b4fef11211d5..78a6270b7fcb 100644
+>>  --- a/drivers/gpu/drm/panfrost/panfrost_gpu.h
+>>  +++ b/drivers/gpu/drm/panfrost/panfrost_gpu.h
+>>  @@ -13,6 +13,7 @@ void panfrost_gpu_fini(struct panfrost_device *pfdev);
+>>  u32 panfrost_gpu_get_latest_flush_id(struct panfrost_device *pfdev);
+>>  
+>>  int panfrost_gpu_soft_reset(struct panfrost_device *pfdev);
+>>  +u64 panfrost_powered_core_mask(struct panfrost_device *pfdev);
+>>  void panfrost_gpu_power_on(struct panfrost_device *pfdev);
+>>  void panfrost_gpu_power_off(struct panfrost_device *pfdev);
+>>  void panfrost_gpu_suspend_irq(struct panfrost_device *pfdev);
+>>  diff --git a/drivers/gpu/drm/panfrost/panfrost_job.c b/drivers/gpu/drm/panfrost/panfrost_job.c
+>>  index 4ddf4b722ddf..33da86587db7 100644
+>>  --- a/drivers/gpu/drm/panfrost/panfrost_job.c
+>>  +++ b/drivers/gpu/drm/panfrost/panfrost_job.c
+>>  @@ -143,7 +143,7 @@ static void panfrost_job_write_affinity(struct panfrost_device *pfdev,
+>>    * Eventually we may need to support tiler only jobs and h/w with
+>>    * multiple (2) coherent core groups
+>>    */
+>>  - affinity = pfdev->features.shader_present;
+>>  + affinity = panfrost_powered_core_mask(pfdev);
+>>  
+>>    job_write(pfdev, JS_AFFINITY_NEXT_LO(js), lower_32_bits(affinity));
+>>    job_write(pfdev, JS_AFFINITY_NEXT_HI(js), upper_32_bits(affinity));
+
