@@ -1,88 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822672;
-	b=R6QgGynO9G8r65HIe0nGE0kC8kthzJzrHs2+Pwq4Ha3h7TRw3lsUBvDXFPpMz4obbCv2
-	 jNHm/ma/WK1bWzDKQtrsPo1xYmco/0HjVC1BNRs4Uwv7sCRE0gmkjkeZFU1XINsAoHmJk
-	 /ek8TAvggjoEkdqvhOTrDU0HvyyEerfu6IaQ/5/qTcW4/W2tvKdn6VIoq2rvAELOv7QHu
-	 5Lmfiq0jOS8IRuq4oqVtvolOBvwHb6AfuzuZKXY3Fl0kAjmY506X3uiyxcJ1Osq0ZX/YO
-	 YX6l6qm3Be0UqNHe/el1jMGD3LBH+6QQP98gMjYFnic9hMb374Tlgu2uyN7/xr1pWOA==
+	t=1796822680;
+	b=EVw36JmP2VuQsj5dtAWlue40elsJ4P2vcGS4qt7L4o4zrrP12xw+oRxToKFzSkqFvQiT
+	 IbyIBZilDKMer5sZ1I/hylM/1+jq39BmI7xay5PFp31Zx1EkDT00LJOol2Pgps5KIn6hM
+	 Grg2R/Bits90AZGe4H8DJYZQLrS85BpMdrHpZfWPoYOmmhPmsgsBa6ncbcJOXeiFjuabS
+	 ejamL5/iABycNrItt5l/b69v3xznNBbBCO3hnu6Z7uS82tgibNgHfk/dbwMFLTHEY58uf
+	 Xjew7qqYEgC0HBDnm3ojlhVVIWzK7wI6Au+P375IS2TNTTm1ctMJ6IgafhADFdWmg5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822672;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PNjPwbAD9Kq7ckDoln/SC25zsjsQp2FNSbp8bKqDqtU=;
-	b=f6teRhyxQ6sxMkTNlfXkPkZ5KKNonZw84dusKFOua1/gqNbM/Jlb7LsTMmVj3l2W4N/7
-	 FJ3p51j3btvPAq6ApuXwvw6oeqBOTqbO2k9nYZ359jtaibNei4LNtii6trD8xhgfy1Igs
-	 fhdxZ+5q6WPEYWmfnfPiLp/+iiHdpeqpNPCerwO3MD3FoAhUeCJaS6nWeoMDn3SKgCEH/
-	 AFvu2LgD45i+mEipd5MFepF4MuzAi79of2beptozPuzz3QDIWY0nlHioebtyoG+dE3wlO
-	 BqKHowyGOuedzG24PcLGjciN0yRHp+lyUL6eZSEb8Bp9KAk4xFNEtPfFa157OogxJ2A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=POjPtsg51dCI4aD2GzSW5cChZNhQSi2zh6/jWGmrbPI=;
+	b=C7jYhucps6tSSyWTCy8LRaJ/SN8weiEMkKJ6/CtrV/NLMYl7ZwApMZ2wdly3DwcED7/2
+	 /+4aE4nQTGFOZUpkiHIR4dmmkVTf6fQfYcqCUoRQo8TFZRQ59/07VjoADYUQMuLDh8xnK
+	 zZeB/WeL6rZG0cCS822GcKgPFwh4JEC2JhoUDlSdKe6RpG66N8NXsw2aTE9U33amtHHpA
+	 QeXHuLPy6aduGRHyM+BjdJ1Oic5SLgYlX5gXMNOLun+/zUTiTpOE6fTi+UpDB5ZAcJdMs
+	 xt47gWC74i0oEC/soZgAGAb9HghYU9LbeBtdtrSY19FcEJ1hme3WgKgDBlvRWtuqsxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTI9PmQ8;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fzjli7Ez;
+	arc=none smtp.remote-ip=74.125.227.192
+Received: from mail-pi2-f0.google.com (mail-pi2-f0.google.com [74.125.227.192])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0F1606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:24:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F0F1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4527606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:24:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4527606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VTI9PmQ8
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso606817b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:24:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fzjli7Ez
+Received: by mail-pi2-f0.google.com with SMTP id 41be03b00d2f7-ce135061a3cso39045a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:24:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796822672; x=1797427472; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PNjPwbAD9Kq7ckDoln/SC25zsjsQp2FNSbp8bKqDqtU=;
-        b=VTI9PmQ8Iz1yKFQRLtrkwECfrtGv2rFYvAnNwcOFa2IO0fwaY0LpDziCSQBXO6OP4s
-         nFPWFVeU458OIWxEUe7g1XjUto9Xo6p8Ni7Za+bSrVbkoToqaiR/UVdInX8ISaXfFaIj
-         2afGu3RfulHZsxTyu82dxq/jUvypwYBce+37bUl5inpPxwkvmNVzA9vBbXa2+cIwCiGk
-         yklGRD/r2YmNNjMIQqY5cs7jI1M7OoPp9sARaV3DIYoO1rLhVkKimvDKlAnlZqZkUJtH
-         ILLVSClNbOG9BKzO7cJCzqYMZG1KPfScPcdGIRx4ZcyibB67bfzFLMk+Bcltj7NuhqP9
-         rt9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822672; x=1797427472;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796822679; x=1797427479; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PNjPwbAD9Kq7ckDoln/SC25zsjsQp2FNSbp8bKqDqtU=;
-        b=ksdVRDyUQ2KqKwJUpiVHEii3wBZG3WHNgBPlqy1KTlf9VMPo7iMigCsduMcWg6xZXf
-         G9ZfJodabaJbOxgSR5eUJQEOOrbOHPKdq3s6/IvV3Tl9Ov0JrM6RB7YLm68mJGUhCx7b
-         nBd6txxVbD0BAncy0PWst+D8UBiAlyo0xM5/Q6vDreqWz9x23paGCeU79hlYrc2dq3Os
-         CAGbjapn1SG0QjPMx6OHDK7X35Wk9m6Ur9kPDmUY9FuXPc5pT6YL/wbCif86LyqITF78
-         r++GOlfGjxkcPaZV3AtqCeYmywxTZ2WNL+qaTofRJuFYXRt/SEPDmcLwSu/beKmLIuNe
-         /MMg==
-X-Forwarded-Encrypted: i=1; AL+hErH5Ys+EEcD7i8Wqnnfe1+dY8PV/3Tj10qSfeH+7bdSdSoByOhBT4sfYuq7SQYQrrB4cfuV/WIY7pv7T+Vs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMX6LMnjB0fw0W0RGe5zTwKV76INHZVeG6T059Rgc3pV4J/zr3
-	OzT9u4/CZ9jl+uRDJbrnyeMeM9j0CP/iH56H5gUMLeuKpEHpnPfb+oUJ
-X-Gm-Gg: AZFdTZdFdqLoDHxCBP++2UgosMAc1sids0dIkvcugoL6nHqXV2+IyjGjuBSBeuFm9Fa
-	5uptYz1EEr9Lc7iiC6fuvHy4sZPerkYY+LmraktyTapZ9kRwCtIxo18J10XuXyIgnl/WyemOjCt
-	pD2SIKxV/DDaqX6EORDWGUVMHU20L0BCIiFqNUgtqSgxMEN3cYGtEualIWbuclyVPXNKt5CwGii
-	0zy09Vf+OeJjHmu5LjxbHWsTLqkrLju10hcH5pUywbLWEeILfQ2EvapuaviiLhShSXAGYMPvKd1
-	RAKGmAl/QSp8r5pY/o+XvydKtynwhGrXGvmrbKKbN9JFDixyBdgUpG/vIU6E1lZF8DPo+Xk0OZU
-	X9OcrULttOvpbOYDc7EKw2UdfET3c5/O0JTEIMVwKGYq+IFZU4b6iMEclMmvitFxg2QsVWrp1FD
-	GLAIhfwc5eAnHnb2OVrYdhMtLDIaC9DtWmqknxqfs22flWdINYFklwXwDfp53lhWcL/reWUo88f
-	Kk6L7f1+zzLPf3CjV+WM06gjTYd8afktPn9sekCBbMGCp2jSafcazj+BC9lZS3LcTWW9NywZCPF
-	NaKgwDo2tE5SdJLCxxTyN0a8xYPVsKPqWlQjs5YMM0I4F5rM
-X-Received: by 2002:a05:6a00:8012:b0:89f:7ac5:9d4f with SMTP id d2e1a72fcca58-8e4fb5bc1e5mr2995595b3a.2.1796822671627;
-        Wed, 09 Dec 2026 05:24:31 -0800 (PST)
-Received: from [100.125.248.95] ([124.70.231.46])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc17c45bsm1759143b3a.35.2026.12.09.05.24.22
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 05:24:31 -0800 (PST)
-Message-ID: <d0da4381-5c92-4017-87dd-d07670db4b0b@gmail.com>
-Date: Wed, 9 Dec 2026 21:24:03 +0800
+        bh=POjPtsg51dCI4aD2GzSW5cChZNhQSi2zh6/jWGmrbPI=;
+        b=Fzjli7Ez6sI4LDd2rnqKlaywOlUiMfz7VtjS7WgUhVEkW7VQz5f1zPaG6sP/Vv82Fb
+         4+FTr+aBFEWxkPczbzSpGklvAZbH9JRKPYHEfFZ9cNz1LlCypeXu0LykMEqzqjTIowsT
+         c9jI+2fHZ2t8Ws4CG73GdI1km16g6xBB4LbZ/44EUoEvXqwZmIDxqTgcIsmBLWcjcJ1R
+         9NDmq4ZoSWNHCswyT9ITIYAZOxFfoAExhTVODGENU+g43tcyopQuTmygqIoCZM0hha18
+         aXCb+/ZogD4vC9cbAuo8eO6ToMweOW+qo/slaiDhajQqQoG1OC4zIAc6bklyjUaBl9Sm
+         ujjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822679; x=1797427479;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=POjPtsg51dCI4aD2GzSW5cChZNhQSi2zh6/jWGmrbPI=;
+        b=SvadAxirVpWctuP2sNrwDGK+ycDEOysBH4JRf80JVYwcOeO59dM4Mz7Tq3UuXfCcyK
+         9LargHMQiZX4LXoL7/RKp47A44udhGNDrXLzLU4eTHeJRFGdXWmTWZioq1oREK/pekc3
+         aPgTfstalVqObkh49qEaBSriXXA4PDJZ7CLSqP1pTjuh6ClMBqO8uvYCH6BZHk+xwQt7
+         pyuP8gzXVMSgP+N0/p6AdFynX14iwwHceETRGCoTDBPnsMoz/jSqWBOOUwopLTr2HHPW
+         gbDtZl0+r7OuOk9FFwpQQoHJr7N7JtgvnLpiLhctbuNrVv3hVOPzdWlZZwZfknyQnS8e
+         COtw==
+X-Forwarded-Encrypted: i=1; AL+hErG/5EThBR1xhL4oPnGs33tbTx+9M5rQ3ON+hZ/pTMaY+d/pF+KXiMic7PuhPMfaCJWpabhwTP07Y37STNQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhnOOJ907fbxbhHhMZJmisfnF3bu1L81utkRQAZaeX20wu54Ki
+	4lQWThdtK1bCKyTYPUNpuK4od2CvgBCvnwgXw6Z8kIh8M7OFMZRyZJZw
+X-Gm-Gg: AZFdTZezg79KSjEsGchwtuUayT234ygqDvUuaBFrR9GPU3zZxNrT83UDXXQGsgcHOUJ
+	flay9WIQSKYHSe51Z+UwcUdrTgCi5cK+xf5ERTuhOc2VvFAUp0/Y2x0F+/9rkBBk56Ogklrp03d
+	H4taLiM9JNfjOlRmO3ybw/7IKYG0M220iA2SbPQ4izbKQLfPXdeiOS/qn/gcWsc/RwdgFGOKEwv
+	e2sHkJZmGFRqDJg1XL6+V+pDVPkpGeIrVaG3igYazAAiPcaQx41vj9AtvbXCPsWe1oNzJ1TLM7B
+	IW0PnaHZEFdnF9yZgzQysYouDrvbO56noBMYqkmRTYFvFquMii2cG9FdYmMbzo8dpBJYf6hF7Lc
+	R8Spx8xDn69dQToQZKW6mSjwZcKNgEGycpqKoHmYzTRnJwfgWu+SNfRysEIlFQmzjs4BksS6vpo
+	0zKHAYuDZoFvDvm2uWjxt3oYO4P+LKkcvPoLYMi1VYCbGhlEdgPapsVrCF/6XQMkvVLn8ckybZM
+	2pOTWW/bapk/nusnhluoEK3oVoCfsuGPJcvIk8z1iH6QUKFRSNyMipeD+Fvy8So8+aXzT1UHc1/
+	Q9avC7vBjVsS1BlVk9itVjP+XhEYD5TGb4KygQXluBftMvcKBLmu0nazY19cgA2xcmS0
+X-Received: by 2002:a05:6a00:1d0f:b0:883:7868:94d7 with SMTP id d2e1a72fcca58-8e4fdf406bfmr2225517b3a.10.1796822678943;
+        Wed, 09 Dec 2026 05:24:38 -0800 (PST)
+Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e624514612sm119038b3a.31.2026.12.09.05.24.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:24:38 -0800 (PST)
+From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Barry Song <baohua@kernel.org>,
+	Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Xueyuan Chen <xueyuan.chen21@gmail.com>,
+	Xueyuan Chen <xueyuan.chen@vivo.com>,
+	Chris Wiseman <chriswiseman@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	Nanzhe Zhao <nzzhao@126.com>
+Subject: Re: [RFC PATCH v4 5/5] zsmalloc: back off deferred compaction on no-op runs
+Date: Wed,  9 Dec 2026 21:24:32 +0800
+Message-ID: <20261209132432.2367261-1-nzzhao.sigma@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209064551.1637354-6-senozhatsky@chromium.org>
+References: <20261209064551.1637354-6-senozhatsky@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,152 +111,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 11/13] ext4: update extent status cache when zeroing
- extents
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhang Yi <yi.zhang@huaweicloud.com>
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-11-4106968e4d15@linux.ibm.com>
- <27dc0f03-f986-4157-aa5f-c26b418255a7@huaweicloud.com>
- <axgoGinO54eEUfeZ@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yizhang089@gmail.com>
-In-Reply-To: <axgoGinO54eEUfeZ@li-dc0c254c-257c-11b2-a85c-98b6c1322444.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/8/2026 11:54 PM, Ojaswin Mujoo wrote:
-> On Thu, Dec 03, 2026 at 05:31:56PM +0800, Zhang Yi wrote:
->> On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
->>> In case of zeroout fallback, make sure to mark the zeroed ranges as written
->>> in the extent status tree. Be careful of only doing so once we are sure the
->>> zeroout has succeeded and we have converted the extent to written.
->>>
->>
->> I don't think this is correct, because it violates the EXT4_EX_NOCACHE
->> rule. In the writeback context, we do not hold i_rwsem or
->> invalidate_lock, so we must not load or insert any extent cache outside
->> the range being mapped or converted. Otherwise, this would resurrect the
->> issue fixed by 402e38e6b71f. The comment in
->> ext4_convert_unwritten_extents() before calling ext4_map_blocks()
->> already explains this.
-> 
-> Yes makes sense, but we need to do something about the ranges we just
-> converted as they might be cached as unwritten while the underlying
-> extent is converted. How about we drop the extent we just converted from
-> the es cache. This way it can be re cached later and should play well
-> with other paths including collapse range etc.
-> 
-> What do you think?
-> 
+Hi Sergey,
 
+> 	pages_to_free = zs_pool_can_compact(pool);
+> 	if ((u64)pages_to_free * 100 < (u64)total_pages * threshold)
+> 		goto out;
 
-Yes, I think that's fine. When zero out succeeds, we drop the entire
-extent cache for the ex range. If it fails, we keep the extent, since
-there may be parallel in-flight DIO in the origin map.
+I retested this on Pixel 6 with a shorter workload than our initial test
+on Chris's standalone shrinker removal patch [2] (using the same workload
+as in my previous v1 email [1]).
 
-Then, in patch 12, ext4_split_extent() only drops the extent entry on
-non-retryable errors (i.e., errors other than ENOMEM, ENOSPC and EQUOT).
-This way, in the non-critical error case we can keep the pending
-entries of other regions, so that keeping them can prevent the zero
-out from being processed. In the critical error case, since the
-filesystem may already be inconsistent and the relevant extents can no
-longer be trusted, we still drop the cache for the whole range to avoid
-stale extent entries. If data is lost as a result, I guess that should
-be acceptable.
+The delay here still quickly climbs to the 80s ceiling. I compared three
+setups across 5 runs each (zram 8G, threshold 5%):
+1. Baseline without this series applied (shrinker intact)
+2. v4 without backoff when below threshold (forcing next_shift = 0, fixed 5s)
+3. v4 default (dynamic delay, 5s-80s)
+
+Wasted memory (mem_used_total - compr_data_size) across 5 runs
+(values are mean with min - max in parentheses):
+
+Metric                                Baseline (shrinker)     v4 (fixed 5s)           v4 default (5s-80s)
+---------------------------------------------------------------------------------------------------------
+Wasted mean (MiB)                     33.1 (28.6 - 39.5)      40.4 (35.9 - 45.7)      72.7 (61.0 - 80.7)
+Wasted P90 (MiB)                      53.0 (44.7 - 59.3)      73.6 (65.1 - 84.1)      195.1 (138.0 - 268.5)
+Wasted P99 (MiB)                      182.7 (104.4 - 259.6)   179.7 (169.6 - 200.6)   339.0 (272.5 - 382.8)
+Time waste > 100 MiB (% of run time)  1.9% (0.1% - 3.7%)      2.9% (2.3% - 4.5%)      19.5% (15.9% - 21.3%)
+Time waste > 100 MiB (seconds)        13.5s (1.1s - 25.7s)    20.7s (16.6s - 31.4s)   139.0s (114.4s - 155.2s)
+
+Once we stop increasing the shift when below the threshold, the tail memory
+waste immediately drops back to the baseline range.
+
+Here I ask the same [1]:
+
+1. Is increasing the delay every time the threshold is not met a bit too
+aggressive?
+
+2. Is it possible to keep a pool-wide atomic_long_t pages_wasted, which tracks
+how many pages compaction could free across all size classes? It would be
+updated in zs_malloc(), zs_free() and zspage free, and zs_free() could then
+check the pool-wide threshold directly, instead of looking only at the class
+being freed. One possible downside is the extra shared atomic access on the
+zs_free() path, which might cause cache-line contention. Any thoughts on this
+direction?
+
+[1] https://lore.kernel.org/linux-mm/20261205085745.12736-1-zhaonanzhe@xiaomi.com/
+[2] https://lore.kernel.org/linux-mm/CAO9r8zMnR=RYVFPgkjN26rd0=EmkrXPZr4WMNueCOBBaK4UUVg@mail.gmail.com/
 
 Thanks,
-Yi.
-
->>
->> In the non-EXT4_EX_NOCACHE case, I think the range inserted by
->> ext4_split_convert_extents() should already cover the zeroed part. As I
->> understand it, there should be no need to insert it separately, right?
-> 
-> Yes right.
-> 
-> Regards,
-> ojaswin
->>
->> Thanks,
->> Yi.
->>
->>> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
->>> ---
->>>   fs/ext4/extents.c | 26 +++++++++++++++++++++++++-
->>>   1 file changed, 25 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
->>> index 0f5d9f3c42a9..e8ebc518e58b 100644
->>> --- a/fs/ext4/extents.c
->>> +++ b/fs/ext4/extents.c
->>> @@ -3341,8 +3341,15 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->>>   	ext4_lblk_t ee_block;
->>>   	uint64_t lblk, pblk, len;
->>>   	int is_unwrit;
->>> -	int err = 0;
->>> +	int err = 0, i, nr_zeroed = 0;
->>>   	loff_t map_end, ex_end;
->>> +	/*
->>> +	 * zeroed[] is used to record ranges successfully zeroed so only these
->>> +	 * can be added to the cache
->>> +	 */
->>> +	struct {
->>> +		uint64_t lblk, len, pblk;
->>> +	} zeroed[2];
->>>   
->>>   	depth = ext_depth(inode);
->>>   	ex = path[depth].p_ext;
->>> @@ -3397,6 +3404,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->>>   			if (err)
->>>   				/* ZEROOUT failed, just return original error */
->>>   				return err;
->>> +
->>> +			zeroed[nr_zeroed].lblk = lblk;
->>> +			zeroed[nr_zeroed].len = len;
->>> +			zeroed[nr_zeroed++].pblk = pblk;
->>>   		}
->>>   
->>>   		/* zeroout right */
->>> @@ -3413,6 +3424,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->>>   			if (err)
->>>   				/* ZEROOUT failed, just return original error */
->>>   				return err;
->>> +
->>> +			zeroed[nr_zeroed].lblk = lblk;
->>> +			zeroed[nr_zeroed].len = len;
->>> +			zeroed[nr_zeroed++].pblk = pblk;
->>>   		}
->>>   	} else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN) {
->>>   		/*
->>> @@ -3435,6 +3450,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->>>   		if (err)
->>>   			/* ZEROOUT failed, just return original error */
->>>   			return err;
->>> +
->>> +		zeroed[nr_zeroed].lblk = lblk;
->>> +		zeroed[nr_zeroed].len = len;
->>> +		zeroed[nr_zeroed++].pblk = pblk;
->>>   	} else {
->>>   		/*
->>>   		 * We no longer perform unwritten to unwritten splits in IO paths.
->>> @@ -3450,6 +3469,11 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->>>   
->>>   	ext4_ext_mark_initialized(ex);
->>>   
->>> +	for (i = 0; i < nr_zeroed; i++)
->>> +		ext4_es_insert_extent(inode, zeroed[i].lblk, zeroed[i].len,
->>> +				      zeroed[i].pblk, EXTENT_STATUS_WRITTEN,
->>> +				      false);
->>> +
->>>   	err = ext4_ext_dirty(handle, inode, path + depth);
->>>   	if (err)
->>>   		return err;
->>>
->>
-> 
-
+Nanzhe
