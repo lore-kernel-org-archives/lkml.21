@@ -1,45 +1,182 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795410;
-	b=vVnSwGKHfsih9i1IAudc3spZ6+FV6K85cNAiq6QVaGXFEx/C4FPGuEPY5Wwy1oCTcgSK
-	 /48rKYhQMsBxdimi65OI5g9k3dgOvLP42DhHWNL8DKDczkHznYZcA9arN+tIpwKhp93j4
-	 v55hSx/UwtTE6ZoXbZEf6K0bw1stAXtgDSUe29m1wrDxoWeK6qdALMXR8ulvD4cNbQckD
-	 oBZNE7tvCi/Z6iNTmTbPr6zehS7aAy3bQf4LSmRYJ4LzcjfvDNnq+JT41ImbmgIMaiV9I
-	 /qp+kF+VF8AZ/1bYQrkafQLORheIO2it5Cgj1LOp1AeEG6iM4QN0hios7ZefUoFRs/g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795410;
-	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:X-B4-Tracking:
-	 X-Change-ID:To:CC:X-Mailer;
-	bh=y8RKVcptxdSQhv2k+Hv0hqT+hKeuxx/NcvSGgmaoljw=;
-	b=kYmC+f/ryrhfi++nLbAu8RxUtw2C5ZottTyjzk6peiWk+91LAigv4N9ABD5QMF0mUB88
-	 nDFtMNDmSIa04cc2T3VIbWby46EnaBIfBeN9Me6sTiIpkBuEP7bSnJ+d3krXJhqPQxI0G
-	 KKRyqpYO5aiVKSFma5nMSomCGDqc9oklEAxywsBWhPbyRrg/aNf5fX4bWNOFK74MnPO3K
-	 mrhF2QvO1k+DZtncUShO5N1/y9btZj7z0tFOA+HL3kAF7A8k8Z4MNCgbwxYi5Qp4R08o0
-	 ikArA7xVCsfvYncbxWdYLlb0OUB41uu3/3CcrUwNC+AY1c4/vfInBRR+9hWq/uiGk5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	arc=none smtp.remote-ip=211.20.114.72
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796795467;
+	b=kDGT5BdKeEYF35rAvhIYrFUqS7KNOCGu8fYCuc9b5ymGT/ZQ40EYYKatXwkiSvM3J8wn
+	 tjAvyVQRv0DYYidHgx58ptLUt/TittQqBdwCduV47k16nozb+9pTS7ZyHWYdPbWLv4TJX
+	 6U/Z9N7RmS+fNKTvzbOSaCj+TtsjE0+uwc1LhzXffu9tsccbN09yC17q2hBJDhxoaUdI5
+	 RanTwHpTmbfiygmIXjJxQZPXusi574A0/mf1Pk8BwLAm4zCJfZopDHai/1pqIvJDdCEai
+	 AA28dNW8t+qAhw46IIDtociVZD90+g6I27EoEIH7AmQDlasFxDMmfEtL75uFIodepOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795467;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=F4+3Qof4y8CGXPZQ+F/4FEWnGIQYn/+KNOPiyQzVNyY=;
+	b=g0kJ0YYD3Wx3SUPV/yd6gmLhBwaOMIdqzL+l4bIpBZ91JiwXFmJQTHf7nnKLECcszpG6
+	 Z8HLVg6dWRTTdQO9fd6jSwdDf8VeyA8CO/2rID8t2OvnNXD1pWvQeacB87DmQBBGi6k09
+	 JRynEgy/JIqIGOjIb+aG9nehNhQmmanwDwJdu0bUaMm4OR1M3M38nY+727NVGR1d0uqxD
+	 zUZHrn+KdsVrw+toxkKZjR929of98eAGzTkIHfXKSRAvZFgI/qWdrS/WI53iLWvN+YcdS
+	 XvLpptDYFJd8CooIWOtALwwZefDo7ONKnupRwweKaNIajCLAGS078vdxCLTW3cy7Suw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X268taSs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C954606A32F;
-	Wed,  9 Dec 2026 05:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C954606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 9 Dec
- 2026 13:50:07 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Wed, 9 Dec 2026 13:50:07 +0800
-From: Cooper Huang <cooper_huang@aspeedtech.com>
-Date: Wed, 9 Dec 2026 13:50:07 +0800
-Subject: [PATCH v2] arm64: dts: aspeed: Enlarge AST2700 EVB kernel
- partition to 12 MiB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A97606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88A97606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=X268taSs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796795468; x=1828331468;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=F4+3Qof4y8CGXPZQ+F/4FEWnGIQYn/+KNOPiyQzVNyY=;
+  b=X268taSs1OPXJMyhQK/iIZ8DRsUPI211Y5GW1weTZDcsOvhrzveZUdO3
+   yaKSJtzjUklD4MUeQOaZJt2rSbPWxssu3FNVfzJK5b7GVC3Ttd2tYDuMI
+   x744Q5TR4gfw4rqtujANbX+9ckPR1Ds/owfrZ2A7cRfEmHsdfojlTZ/zP
+   mdvOQX13NNkBclGeSanaRkaeXoArs/VjfxpizdJq7XOVE1dWJwQY+fwOq
+   INQ8wqQrP/24jNsXH5uCXDrytLb8HhZEWX/G+s+9+PnjfRMNmlj4AlqOO
+   Y6BOwDKWeMn8ww8dPAd12akrzTR4C4fnnZOIrYx1Cqi6LWv7GAltvrXOi
+   w==;
+X-CSE-ConnectionGUID: CvZrDrhhQ7G9tAf14VsTjQ==
+X-CSE-MsgGUID: R8eBxHaBSO2zBwgESxCJRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5761168"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5761168"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:51:07 -0800
+X-CSE-ConnectionGUID: FYwvZ1iTQbOsaZLooWJC2A==
+X-CSE-MsgGUID: I/VifoiXRMC2uAyuKZLRjA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="16920923"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 21:51:07 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 21:51:06 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 8 Dec 2026 21:51:06 -0800
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.51)
+ by edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 8 Dec 2026 21:51:07 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pza3V38vtDQTuY6xBeLEAI7pEKYOsmSr/66YyQ0sbP7uOWsBYHr64Q+ats/CMJwW2RsjMuPBJYuVaezKHJKsXKUCYmRV/JoChYyVVF5V+3fciSi+9Q+TDPdqzbc8ntMAw4xiVmC0CxGy+8tP2zCg82Wnwax3zl7F32rRywMAf8aN3cViJAf9QcRkMbtPaZJbt9StWhccjTlO+yo2rzDnPxEjT0VKE2nCXcng63tl0Sfoz518qzXCcq1/9PYkkhs70JO8a1GLMCdKpMm3X5BdHAnB7tA/HzWSioA+TYaMEOg2IRI/lCunEQPCsTA9jxmR7OcHgUCU1U/+5eGf9sfPow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=F4+3Qof4y8CGXPZQ+F/4FEWnGIQYn/+KNOPiyQzVNyY=;
+ b=KxBd23KRjdwaEN8XDkJnVE07tnlVtM99owKQpTtG5oJLZgucyQGhczziybq9SPMLsXPqiTDcXujgy8L5o2mr2R4GTQHOMRIZpy4E85eLmv3yHuHfPhXHGKwqmBUmuKAfrN2OKEcO8gjipPn0ZrZxpQzoRCHzm2DULZcw5k5dRPDWbevDcfUwfI06Spv5w4uenpGJXTNgaMliQ6RjTT+0aq2jedwaMoR9OxbScrXBxQNPDPydVzF5t+P82CsFnRCE+Sdg9flMlkVxc2wrv1xyYRPE/wiBLjkD3WTRmf9GJuOUyIWQVdSlzvezNWQdlmrZrZVWdaDkAdoTxOLFQ9TTaw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by SJ5PPFED9C9AC99.namprd11.prod.outlook.com (2603:10b6:a0f:fc02::85d) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 9 Dec
+ 2026 05:51:02 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Wed, 9 Dec 2026
+ 05:51:02 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Nicolin Chen <nicolinc@nvidia.com>, Jason Gunthorpe <jgg@nvidia.com>,
+	"joro@8bytes.org" <joro@8bytes.org>, Will Deacon <will@kernel.org>, "Robin
+ Murphy" <robin.murphy@arm.com>, Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "rafael@kernel.org"
+	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>
+CC: Mark Rutland <mark.rutland@arm.com>, Pranjal Shrivastava
+	<praan@google.com>, Mostafa Saleh <smostafa@google.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
+Subject: RE: [PATCH v4 1/6] firmware: arm_rmm: Add VSMMU commands and fields
+Thread-Topic: [PATCH v4 1/6] firmware: arm_rmm: Add VSMMU commands and fields
+Thread-Index: AQHdgWZ6wiqE5/6P8E+WbI86bBNOibdUPu+Q
+Date: Wed, 9 Dec 2026 05:51:02 +0000
+Message-ID: <CO1PR11MB4835AB309250C071D387DBE38C552@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b108c19c8c144eb5e52846f9d4c623f9a53ea85b.1796069375.git.nicolinc@nvidia.com>
+In-Reply-To: <b108c19c8c144eb5e52846f9d4c623f9a53ea85b.1796069375.git.nicolinc@nvidia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|SJ5PPFED9C9AC99:EE_
+x-ms-office365-filtering-correlation-id: 7a7eca95-bbee-43cb-cdcf-08df55b86849
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|18002099003|22082099003|921020|38070700021|56012099006|261021135927099003|10067099003|261009223027099003|11063799006|4143699003;
+x-microsoft-antispam-message-info: 13EMKTJJEUaKnvkivq9QqemV575ys9wMaJHrUFHtM26zyGOuyiOk+ebduWdeUyXSmBsfUfuLeqe4SUVWTnVUT0ipO4agPWA6M5ZLU2h4f4VxpUL3i5RqbUjWqj7nMhiymWGeUC1l9SiG97dPuLzc3lZ+a8jhIi1uPFPIsFfdk2wbD+Ihx1f/u1lO7pGPVN7wKkpxkMWcp4V8QnEeANMBmkZ4ACRUEoXWtI8LUgTssfNfElbRMwi4SrHCXcD+Wq5YGaDdh9jHYaPLHiLZaFMUjeS0cHqumO8I1t3rSl92YqogzhKj2HuiMVzlz/YqIrjbTHQ7Q1WlQyQXvpCWSVzwhq51iWlaWGQ2RG6p9ib4U5+zSaLeGzd/XMgw8hMoH22qWJ9Y7MVDr8jfbTu/CVqV6PDDMZLfGlMq9jAF+guwElK3tUFpGVHEZ3wynxPYSwZNCeyMFY5sSbagG5XU9dgwIDTZlrFDMxNlfcC2VpkjlhAJXZ90LiOydj3cmJVqfZYFmXFyNWOBDM0yG8RXlrfsiGGmr7N4vcv9aRdsL/64h6Fos1hteZw4NVe2IRdYMjDvK8Kaxeim5kHbti/tUXs7M8nl0AwK4BStHGSE4DfsyO3XkLyFwhzS7pnasxDc5ulnIoeDQvl1ltykWQLpYOln4+anUwuQ5wh3GnkuaZ4iQepEbXhB3je7s0PS72CUtEBdaN3JQ39tS5yrOJc7eTML5bRieMkcBRsKU4KT1Lf+AD4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(18002099003)(22082099003)(921020)(38070700021)(56012099006)(261021135927099003)(10067099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?8om7wpr7zxdXpL8AhmprR6kWIaV6CUAHLwg2kc5bQNyVI+H1VKe7DrgckiJd?=
+ =?us-ascii?Q?XvtJLuPb4yAMmDINS/SpMUcDF0qSeEWsPVYK5YC6LhWDxeISn0fLdMs9arGJ?=
+ =?us-ascii?Q?Wd88YkRwTf//kcOgI9zrXyzDrnUGSmtbxYGN9MZviR1H0N9cMJZE+QnwAsR5?=
+ =?us-ascii?Q?5/4WtrELqcT5eQH32BeuCIA3//4Xx+EaMopIsTqjOc8cG321RYjenzTitLO7?=
+ =?us-ascii?Q?kQTcIHR7vOrdFa2bjZZzSm5JWOdxmLvCnKtcPQq9tBOCAy21ION1Is5qNmTv?=
+ =?us-ascii?Q?xvYLjJKwDdQ1ncF7Ucp/n8gDcrRke+owec4wgYEhPPSEPIl6ll+TSzpjs+HI?=
+ =?us-ascii?Q?buGKIc+CGJAE/2UUMtl4rETt+gM5wX2WZz83KwuJ5y9u24SaH9PFJJhBKr+N?=
+ =?us-ascii?Q?03a3w1eeBAK5X0PX9NSFKDqUMr9/Bb9LyhA5D79N/OkCMTmWy3FqK1MsKwRK?=
+ =?us-ascii?Q?7AraRz84lDpbvaXc+oUho545yn/b+Ry4YXjA/oMwm9S5voMpQ439iunXYGsI?=
+ =?us-ascii?Q?cS0XCt64NwzoVkqXLZAYDF3x6Ps3YioNkirGnIr2wcUE47986mL/6rnRFflW?=
+ =?us-ascii?Q?JM0lPfWgGg9dQMEQA4bwDLzERU73UwsCkO4ivDtUk03Y6jKSUOjQHhRV78Gb?=
+ =?us-ascii?Q?5iVKR74PzjeWgMQbN06OKxNcIzbYhYP4PgQ0K6JMRQBs9DHuMG89YM4z7SBR?=
+ =?us-ascii?Q?fIGKoJJ+M4n3xgPZm0kJLJCfOLge63h29LhG2CB//glpTdKICFYIpLg17mJ/?=
+ =?us-ascii?Q?im/fC8YWJkzmclSJHtlZfXPvUWJhvZZ+4C/ht7KPLdwW3ke1NFDvlYeIWYV1?=
+ =?us-ascii?Q?pN7/mVby6pJxnQ0dbd/tEjTz3p56QCd+uXB0AIoxLYDRvf/mDfN/zTcEeIlH?=
+ =?us-ascii?Q?UUaXj3axZqHSRRRH8t/72qrQMvlVyRscFqVqOzerFRbmEJ1uURH0bXZrPAEy?=
+ =?us-ascii?Q?QORyeMU1x4fw6DI6X9P9cXm7yqEQ7kYk5ShQg+mkVBahEzivoSriCT3wW1td?=
+ =?us-ascii?Q?FysKnhbPbSL4ni/lCB6GGuc7EUv8NCF6CgDPvAG8/OlVotBck55Ff7yGxPz8?=
+ =?us-ascii?Q?seIPZ+KyYE2Z44liJQQD4TIoofI+1oo22oQAjHQbMXq2BWtIcpbTwRQ7mt8y?=
+ =?us-ascii?Q?FMFTXL+1DPZ4OWK6kIJQAsHRWVLu/KJCCBsBLZ2sr0ukBrdZ+ZRLfqDlF1Po?=
+ =?us-ascii?Q?0QzvG0Nn5EPjZix6db2QF5OQxAwIomltN2JpM+J39rNdQRh3+Cq98uPwin5L?=
+ =?us-ascii?Q?9wOa50jbtoHHgXnuId1cmParM3L20XJL+CGOi4Sj/N3SjMNb3dyqVxyD3I4Q?=
+ =?us-ascii?Q?OaQxW8uJUm0wVEcjQ8MhtBWvsqMCDe50BUCrR8DVMR3KoLaOXvlf+l82NZU9?=
+ =?us-ascii?Q?ppX6QCIdjyDQ7aQ+1h2VPJSwClNg7x7IoQYF9aB+U65L+MejfM7/pVfIBvVk?=
+ =?us-ascii?Q?DY/kfPAkFtI+JJG8oB00MY9AsrXzR8M+92hhsSI9M11WowpT52FR6o/QA3vG?=
+ =?us-ascii?Q?zXip32MBCCIiRbXZF5ghbVmo3M0f4Dk9LyBofKQo6/22UDRxmeeKxrB1K8GU?=
+ =?us-ascii?Q?LKcAAEuh5rZW+ZBWJyfgltG7/3cE8EVAjOKPEcDvRFY97BKalu8ZLXVmskfw?=
+ =?us-ascii?Q?6k5wKU+c+rOsNJ4rGuv8zAP0f83yQb1KdMZU2ACNlAhkZ/T8KQnYCI/dokdM?=
+ =?us-ascii?Q?Tn9Wa8VsWSDKtockSNHN0flUeZlTrmds0XU/gaifzlUcJSqi?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,106 +186,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261209-ast2700-evb-kernel-part-v2-1-b141c4948ff5@aspeedtech.com>
-X-B4-Tracking: v=1; b=H4sIAA7sGGsC/4WNQQ6CMBQFr0L+2m/aIkVceQ/DopSHNCqQtmk0h
- LtbuYDLmeTNWynAOwS6FCt5JBfcPGVQh4LsaKY72PWZSQmlpVANmxBVLQQjdfyAn/DkxfjIuux
- K2zRnGA3K68VjcO+9fGszjy7E2X/2oyR/9n8zSZYMPVSqPilb1dXVhAXoI+x4tPOL2m3bvtQOe
- fjDAAAA
-X-Change-ID: 20261029-ast2700-evb-kernel-part-63b3c998ea6e
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, "Andrew
- Jeffery" <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>
-CC: Tan Siewert <tan.siewert@9elements.com>, Vince Chang
-	<vince_chang@aspeedtech.com>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-aspeed@lists.ozlabs.org>,
-	<linux-kernel@vger.kernel.org>, Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>,
-	Cooper Huang <cooper_huang@aspeedtech.com>
-X-Mailer: b4 0.14.3
+X-Exchange-RoutingPolicyChecked: LcW4oF/UZrvffavXl49OKIURl74/O9jJ2oPLO6R4PjEm11Ahq9/cvW6TV0sfpxEf7WVOg6agkH7fPM0KmGO8AUoEi1MKdvgbDJIxEx5fJuASGQSR+RPvcCkr7PGZrX1mz4SDFwDD/5LKmPWel60gR2qpqj9tcFp+eIgoXdyP20B8UHERhmKnoZO2IPNAGTPDqw0c5p1X3rAXW5u+wwvRP0DUB63S1pYiXEe0obU07G5j9kuIztAosuG2NVDSDdcpq+dQ7GAKL7yr4VBOOuLEeEXgSTrDaDN0Am2mU7gHNpeXz2/FpwIpxXWTPGh86qMelY6eGgjPH8/UAAv8NOkt8A==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a7eca95-bbee-43cb-cdcf-08df55b86849
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 05:51:02.1861
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 41LWkDqkfSMpxKka3D5VAAw5F267viYAkWTu45bXB/9YSfmmG3/u+qZ8VwHgUNsegbr1L5SQABALSH/0v8RTiQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPFED9C9AC99
+X-OriginatorOrg: intel.com
 
-From: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>
+> From: Nicolin Chen <nicolinc@nvidia.com>
+> Sent: Tuesday, December 1, 2026 3:34 PM
+>=20
+> DEN0137 2.0-bet3 adds the RSI_VSMMU_GET_INFO command and replaces
+> the old
+> RSI_VSMMU_ACTIVATE command with RSI_ARCH_DEV_ACTIVATE.
 
-The 128 MiB flash layout of the AST2700 EVB reserves 9 MiB for the
-kernel FIT image, which is no longer enough. With the LZMA-compressed
-kernel and ast2700-evb.dtb built from mainline at
-v7.4-rc1-132-g05441d697f7f using aspeed_g7_defconfig from ASPEED's
-SDK [1], and the phosphor initramfs from ASPEED's OpenBMC SDK, the
-FIT ranges from 10.8 KiB under 9 MiB to 69.1 KiB over it across
-GCC 13.2, 14.2, 15.3 and 16.2.
+No need to mention the old one which is not referenced in any existing code=
+.
 
-The compressed kernel is about 84% of the FIT and the initramfs about
-15%. The FIT grew by 65-72 KiB from v7.2 to v7.3 and by another
-85-98 KiB up to the build above. Removing glibc libraries that the
-initramfs binaries do not directly link against could save about
-160 KiB, although this has not been validated. Even with that saving,
-only about 90 KiB would remain free in the worst case. The mainline
-builds also lack some drivers enabled by the SDK configuration, so
-further upstream driver support may increase the kernel size.
+> +
+> +/*
+> + * Activate an architectural device.
+> + *
+> + * arg1 =3D=3D Base IPA of the architectural device
+> + * arg2 =3D=3D Architectural device type
+> + * ret0 =3D=3D Status / error
+> + */
+> +#define SMC_RSI_ARCH_DEV_ACTIVATE		SMC_RSI_FID(0x19B)
 
-Grow the kernel partition to 12 MiB, which leaves about 2.9 MiB of
-headroom in the worst case above. Take the 3 MiB from rofs, which now
-starts at 0x1020000 and shrinks from 82.875 MiB to 79.875 MiB; the
-EVB rofs image from ASPEED's SDK is about 38.4 MiB. The end of rofs
-remains at 0x6000000, leaving the u-boot, u-boot-env and rwfs
-partitions unchanged and preserving the location of persistent
-data in rwfs.
+what is the definition of 'architectural' here?=20
 
-The 9 MiB layout matched ASPEED's SDK when it was added in
-commit e77bb5dc5759 ("arm64: dts: aspeed: Add initial AST27xx SoC
-device tree"). The SDK moved to this 12 MiB layout in August 2026
-[2][3], so the device tree again matches the images ASPEED provides
-for the EVB.
-
-Link: https://github.com/AspeedTech-BMC/linux/blob/76457d3afe2bd4022ca82dd9eb8fc48b84f0e9ab/arch/arm64/configs/aspeed_g7_defconfig [1]
-Link: https://github.com/AspeedTech-BMC/openbmc/commit/f6671e0eb6a2c542bf3162df7c69906df7b301b7 [2]
-Link: https://github.com/AspeedTech-BMC/openbmc/blob/438e761ed38644b77ba704c984cb607649bf2724/meta-aspeed-sdk/meta-ast2700-sdk/conf/machine/ast2700-default.conf [3]
-Signed-off-by: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>
-Signed-off-by: Cooper Huang <cooper_huang@aspeedtech.com>
----
-Sizes were measured with aspeed_g7_defconfig plus olddefconfig,
-"make Image.lzma aspeed/ast2700-evb.dtb", and mkimage with the same
-initramfs for every build. Full results:
-https://lore.kernel.org/r/20261116051541.3503805-1-cooper_huang@aspeedtech.com
----
-Changes in v2:
-- Explain why 12 MiB and why the space comes from rofs.
-- Add measured FIT sizes, the kernel/initramfs split and growth to the
-  commit message.
-- Describe the SDK layout history correctly.
-- Rebase onto the current aspeed/arm64/dt branch.
-- Link to v1: https://lore.kernel.org/r/20261029-ast2700-evb-kernel-part-v1-1-e6f52742c575@aspeedtech.com
----
- arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi b/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi
-index b54915f06efd..f54d53077538 100644
---- a/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi
-+++ b/arch/arm64/boot/dts/aspeed/aspeed-evb-flash-layout-128.dtsi
-@@ -16,12 +16,12 @@ u-boot-env@400000 {
- 	};
- 
- 	kernel@420000 {
--		reg = <0x420000 0x900000>; // 9MB
-+		reg = <0x420000 0xc00000>; // 12MB
- 		label = "kernel";
- 	};
- 
--	rofs@d20000 {
--		reg = <0xd20000 0x52E0000>; // 82.875MB
-+	rofs@1020000 {
-+		reg = <0x1020000 0x4fe0000>; // 79.875MB
- 		label = "rofs";
- 	};
- 
-
----
-base-commit: c127302e0cd4e2c063146ecb827472a0f16b8732
-change-id: 20261029-ast2700-evb-kernel-part-63b3c998ea6e
-
-Best regards,
--- 
-Cooper Huang <cooper_huang@aspeedtech.com>
-
+btw this better be patch5 to come together with its user in patch6. Other f=
+our
+patches are core changes so should go first.
