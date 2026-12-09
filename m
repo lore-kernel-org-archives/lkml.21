@@ -1,104 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796778614;
-	b=3kOa4K/BzXfBG0gdwz/e+Vb4Sf/m8NRfdrjQ9Qe980thWnn5QV0F/6IUyYUGj8pPjBSy
-	 SyHNp5BO4QF6xCKYkru7TylvbqxCtVA1AIzBOc723O+PToSridwKUX/1/wnxwW0pyyN1A
-	 WuXdlJJa05tlJmYfJPnan7TtPbihAjwK03jnUHBlNAaor/ZL2+nfJbmIzwHnLS9BeC7dh
-	 z7sDmMuA5pfKIzzCPHb4BnYodVIrf4xlv7WFiyCXifXtN+mpGViRZQ3NkWJt5UQn9B2mr
-	 +45TpPBoogbt8Fh7LjMtjlgv7m/uCz6ikp9OdfTNGiqcG5t71beUkWVAtk3olACVUHw==
+	t=1796778668;
+	b=HzbuaajzkQcEi+Z5wbOG591ygb2Vzze0CoUpRupKbyb9Aq/o+0uxgZV32Xu39Aq52/eC
+	 j/pARBs2gHVnzUqYXQvafM8j2uNQLVE88eA2ClUpD24y68x5Uj3uNXf4m7+wAYoMkWK6M
+	 yTfxasfL3QIOwX7nQrgPj+U29fNaZxzA48UX9u972Lsr8dawKBPN8WaVkPWEj0gbXMfln
+	 fMJiAHTSRtANuxTo/YpW0NnhAPIEArjUkilHRySvlZz7+nFbiIirQPm/2nunQcNhX7VaQ
+	 +VAy0nD6XRbtaQK/nvCWZ6YJ2wTaR7+XA9O2rkt9ONY525cTrN85zZ6eo7qDwdoJbqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796778614;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=nTkGSOKDyYTxp9jqlw2Bw+A0AsyEykVIk3W0aHk2b0I=;
-	b=qTfLD/NcwoNSGyel6qmtQ4sT9qm/DYe5ST63H0mU+L/8XDGwOtRE7wFBm4PoiEZljScg
-	 auG2n6hHyQ2xPYHwM4cdbqazMMI6gBBF5KW9U3hXDIKOjWZQlevQU6fXmvDmy4TNij3XD
-	 y/QwKfs8E10B6tV4lU+Bk6Qg8dF4f1iMQ1ER5icCkYckTM+VzppvPxK8O2cLA4H9NLxj6
-	 qpqLJkvU9ySz6mhxtsz7TUpVqd7ymAbIIGnK3TfM5b5KLgM8vR+hIK0IkJ34xlHrVHnar
-	 nIEbV2B/WHFdkIaTs08m6rm3DWfdxYtdyr7QQJuF1GZu8AtRLtrWXWpKq96JX4fGxrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778668;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=;
+	b=Bc0p5pM8sek7j+t+f0WSixbmTGpZy+QJ4cvGVRAZBSX9OELiHgvKvxnb2xQjVVH/CdoM
+	 l6Goxnek4cGSzHzD5RTbCfc0+nuPBKQOa6Ds5tvWMWHhZXaWFkG2DGiRFaIDoglsW+Yo1
+	 g8CRDVah743Hy06Aq2OCKDj9zKAOdGRSBDLxVxI0SmPiNOVOLgY0fK7D9uCqYy19yQy4E
+	 YKlmGm4IRwg4uZjB1M7II29uJOju1cT0MNyReJcnBUcIcTaabS8O4tmi5llPr7OrCIz8M
+	 IR/6uCKCPCSB3gucGBpbfwBFYE4HkIZlSs7u3Ol+UIZpcaBZ2um7ZSaXH0U6UV1HZsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CFXv7+WL;
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lVr/aReo";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1611606A6AF
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 01:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1611606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368CC606A320;
+	Wed,  9 Dec 2026 01:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 368CC606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CFXv7+WL
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b335eeb340so4236207b3.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 17:10:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796778613; x=1797383413; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nTkGSOKDyYTxp9jqlw2Bw+A0AsyEykVIk3W0aHk2b0I=;
-        b=CFXv7+WLbhnEQzzEvTwIXz5UJU9vAbzL9i6EJOhJ3Iw0PnhKpB/2YPU3hju0d1tuY4
-         msEt65mVfrTadm/qbgIaHdgCHtTdFYZyj+e7rn30c8v35E0gN+6MlLVpyevQ8gk2fT9T
-         s2QKOU0W2neo4RRFv+L6pS22GQh4alnWrAWUs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796778613; x=1797383413;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nTkGSOKDyYTxp9jqlw2Bw+A0AsyEykVIk3W0aHk2b0I=;
-        b=ffLUa0Z6bZwyPfHs0dmSVSAyYnq4MMjvqBoH9qnzEUVYWc9DSj8Koq7ZtBd41NVOTz
-         aV4EVqkU3XTX194F0JQmd861/8CA++OkBagknyqBxcaniZc0YrRhIpg9cS6hkoD66TB0
-         6gHOEjuM27bUVne6aVtyPEkrFM3qLta0HVqwnwhVhdWNTa8tRTW1GZ71AdxMcOqkoNRR
-         CnkdomRIhNixSvdcuz4uPCiiCMMY6Bh+ysmbTkbgNSRRtPmc6/48kDRlqCRj0DexB3AC
-         DEi/yjTqOhx+ClNe4O6IuIS0kUqKn1r56p7OfXe+b0BLZDO0NyGhN9BiWEpb4Mg4J9YT
-         58bA==
-X-Forwarded-Encrypted: i=1; AL+hErGVSg+XZSJzpmXv3B/4pzHoIgG9d3/1yurVfDR4Z76KLBS5t1PefvUzyXi6MmR5TpMLDpEvDADgyqWooL4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFpEfDAHCst2buxzNXO/CYZRJrl4hAkEXIpBD3Vlv0gYwpQ+rs
-	oGe+71Dq+kwNee6Eev32GmES7MqLhtbzUegKVF5SAOqzhqpsv85c+FYZ9esekQsnUNo=
-X-Gm-Gg: AZFdTZcs6XQZZB9RdxUy6n0ifmvwkyNNvp6eBNL77Gx7hikPnMBPqNj9uUDfjcFCwRo
-	6P3HLTqCAqvhFrjxTGNGKfNRL77MJOh+pR52gMsWMOpQRHMw1zxYHWVMjsr6QLpEMpapI94NrPc
-	e/NvrxwMxXh/QCEwiySM6KAgFYx4rj51g6sZG4A0W4A2fgutSOy52HReIyD/gH4kNgo5KbNKWmn
-	RHUar78KZLu6PvvP61w+RMxhCq4fr9QZFjCBclvh33wuJfvI71/Hbl1TH6BsLD8w5rwvMzO+MjU
-	ksc++rUOJWV0KDeyocfyHwL/3QA1XI6iidVt4F0adfyZ9dxxmwzKkhk0MoWYoaVnJIz27P8Asxd
-	4pcVQfQx6jMcjh3bzrEoD6lzuve97Sqea/EdWB5BWtnKES+d7cNO3evQPZ1qc1vBfYShsIr4DqV
-	LkDk4auxkA4oLW0cDqRLHRalU9vPoicJpgSQF2ipr44gW/nceuy0ouaRxN1ualVIjwBUI8wcGYT
-	E7ujwbrlwBeHopjH2AoiNbUoCvCFvgCfx/uXkxUGeyWFRhwRoLT/gucNpL8+NYPh3p18PsYmNK4
-	BxiLP/ITEPC9JeDWcZsmY26Rx8L1GK8vgSbabIlZdIJ+SEQuA/y7mmZ4JusZMMJv6Lv2PZ2jkkc
-	vPPxjTelN8nlTzHbndNOPvsKBgTL5EjYZs77UMQO6cVx6AB5MwUVVzGc0V4UJlTjsV5pKrW0Rvl
-	9uZXHU0+G+UEPKxdgKtnfcHJx+pQlrhmS3ITEE4JwFLq9/YWHRb5cup0FtrT/mSZUngCjVTwIyc
-	ri1jZU24u7jNoj4IpM=
-X-Received: by 2002:a05:690c:e3c5:b0:8b4:c469:bfcc with SMTP id 00721157ae682-8b735b26885mr3593757b3.65.1796778612939;
-        Tue, 08 Dec 2026 17:10:12 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ea58asm3589177b3.37.2026.12.08.17.10.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 17:10:12 -0800 (PST)
-Date: Tue, 08 Dec 2026 20:10:10 -0500
-From: Chris Down <chris@chrisdown.name>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>,
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
- Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>,
- Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
- cgroups@vger.kernel.org, linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>,
- kernel-team@meta.com
-Subject: Re: [PATCH 2/4] memcg: uncharge kmem folios with
- __memcg_kmem_uncharge_page()
-In-Reply-To: <20261208125840.3155944-5-joshua.hahnjy@gmail.com>
-References: <cover.1796670031.git.chris@chrisdown.name>
- <0e52b84e08a4691c9512e09cc0cede1b06484731.1796670031.git.chris@chrisdown.name>
- <20261208125840.3155944-5-joshua.hahnjy@gmail.com>
-Message-ID: <axiqcjNaRWZNe49Z@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVr/aReo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
+	:Reply-To:Content-Type:Content-ID:Content-Description;
+	bh=KtXsILS36vxtTqaMEAJh6WOUpOEvvAfFsOSuKXZgCDI=; b=lVr/aReoiOdAAyteeXlUeqyTNd
+	WxA8Hxfp/pjR72T3evW93PoOipTzVg0CNFooPB9PgshTWON2YOesp/cAT3PeTTf9bLQQ1C8tYxGun
+	n/kPxB5jMUQAZNHhZyozlrSgJNKhIEu2yCR4KgaD3KbPY3dXVY9rk5/3HwzInHsKM0snfQv0emcL0
+	gYvsOk/C93YQ0onKvkCLGKOMgB4xMUVLhHeTYDS9KeVjGNG7hm/lgiFiCcRkhJoc9FnqX4km3Kv93
+	12E+BtH8M7qiPhdkUuxqc4VtZ6O2W7nh2YQAAMM8NYW5/I1w+FrHtanUjnJW2bKrTiG0vVqK6LeXL
+	xm1XX6SQ==;
+Received: from [50.53.43.113] (helo=bombadil.infradead.org)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xb6D5-0000000Af0f-1mnD;
+	Wed, 09 Dec 2026 01:11:07 +0000
+From: Randy Dunlap <rdunlap@infradead.org>
+To: linux-kernel@vger.kernel.org
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org,
+	Doug Gilbert <dgilbert@interlog.com>,
+	linux-scsi@vger.kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>
+Subject: [PATCH 3/4] scsi: sg: add blkpg.h header
+Date: Tue,  8 Dec 2026 17:11:03 -0800
+Message-ID: <20261209011104.2861034-4-rdunlap@infradead.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209011104.2861034-1-rdunlap@infradead.org>
+References: <20261209011104.2861034-1-rdunlap@infradead.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,30 +80,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Hi Joshua,
+In preparation for moving block IO controls from fs.h to blkpg.h,
+add the blkpg.h header file to prevent build errors.
 
-Joshua Hahn writes:
->I also took a look at the history to see why we even had nr_kmem in the
->first place then. It seems like it comes from 5e8d35f849b1 ("mm:
->memcontrol: teach uncharge_list to deal with kmem pages"), and at that
->point page tables were batch-freed throgh release_pages() and could be
->batch uncharged.
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+---
+Cc: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org
+Cc: Doug Gilbert <dgilbert@interlog.com>
+Cc: linux-scsi@vger.kernel.org
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>
+Cc: "Martin K. Petersen" <mkp@kernel.org>
 
-Thanks for digging that up, and for the review!
+ drivers/scsi/sg.c |    1 +
+ 1 file changed, 1 insertion(+)
 
->I left a comment on the Sashiko review, I think this is fine too.
-
-Thanks, I agree with what you wrote there.
-
-(For anyone following along, slab already behaves this way anyway. If I
-free 100000 kmalloc-256 objects after removing the top-level cgroup they
-were charged to, the root's counter keeps their pages, so there's nothing
-new here.)
-
-Thanks again for the review!
-
-Chris
+--- linux-next-20261207.orig/drivers/scsi/sg.c
++++ linux-next-20261207/drivers/scsi/sg.c
+@@ -41,6 +41,7 @@ static int sg_version_num = 30536;	/* 2
+ #include <linux/idr.h>
+ #include <linux/seq_file.h>
+ #include <linux/blkdev.h>
++#include <linux/blkpg.h>
+ #include <linux/delay.h>
+ #include <linux/blktrace_api.h>
+ #include <linux/mutex.h>
