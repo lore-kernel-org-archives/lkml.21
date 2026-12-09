@@ -1,111 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817747;
-	b=ILX0PXviZRTThK4OOn96o+cME17li8SKuksFhHya7j8OopoSzd6OqmSANjsy6ZiuncoC
-	 uPXzIXy1RQHod5kaQ2jjb25luAkl8u2DbIbrZjqoolB2up0VzLWpcduveugro0Mycm9y3
-	 6WFR+wYuwAN94TchYZEeOB7hNvzwuIBQcqIlmZUDerLXXDgHlgSUyI89G3BV6DrfXNyLB
-	 xAqiW4ydGagP2m8HqbkoND73spzB8ezBIbj1FEntTnhCkuslZA73Er1RW5DukTZ0L9IWg
-	 9/xRzKxJGlger1o7eUb/KZCgo3f6Orf0SH5O+z3R2944e6c/C6nnKh5AOVV9RfIcFWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817747;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=yu759H5903Y/VPdElpjg4LBodS9DI87n6fcBvEJahfw=;
-	b=LzFJMT/eoKRY6cp9Bi1r2BspxSYX9IunvNOpQSCb4UGdSArcNI6d/aZTsHCjC7C4Zgwf
-	 7Ib8MBr4A/W94MbtYfYAGPrCa4+tCFy3BMKbhdTd2EW+BC0FWCuLvIOgoffy9X8EEQ15A
-	 2dSWO2xm8zyz8mWdLtGAyR1EY7CCsuZyv8G7QqvfUOV0JriTw+oqa7kPJBghGJDfu3DSZ
-	 1Sa3J9+njSgJtxDM3qbudYUsesllBUzmVlockrf+hX9D1FMx6IZp7JdNlnFoNfAm61V2k
-	 EFRczpULgqUOOAL/lUoC7EFNP90JWZeGq8xPG75i22GFs9oexU68cLnzjtD2HqHX0rQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flygoat.com;
-	spf=pass smtp.mailfrom=flygoat.com;
-	dkim=pass header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=LJuDdiwS;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bv2iZ6kp;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796817798;
+	b=ZxKy5fhoRx3ojjz9i21cEGuOSbZuZhItOdeH+Dg29FuejrckLnrtlROnfUxEvX+f7AYm
+	 HSh53jwnxAGu3ENPEsbJknrydwevu+3oQA70meGsuv6no/V6H18nVRLjTbroOyApvGu9S
+	 et7xkgdWk81Mo1r1wlXuVvYTgyC/ciUnLHSx3bKAu0pslaDZTpuv3bT/ZS5nZlj1elmyX
+	 uSSE/lHQdVFHrtjC0bwapkZboHN99SvLOKj7ABsAK2LC3F9TKYXisYt/p4FvWsAg5X01U
+	 jxSH5flYN/hHK9Q4B3DnQWg3/j1tXSouQ4vZwJ+p1srUME11xd90AFm+J7Gp3ExR1yg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817798;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FuxwrNYseE6WnpG8LmE+k6iJ3yOwFv9G/K1sgapH4OU=;
+	b=XDJunWyND6AlShr/OrEcm7qSO2VO9MHIvTPeRLpbiwvLKByWoLyjxmrxEIxAMUYhZuOL
+	 o7DOMJSP+iqaZJIaKGG6cYFKuqam/cMR96aHAyOP8ZDFc/bUbOq+WalR5RVjw3IX6kHnn
+	 tSg5puIJyqI6pEyshuSERVBoiOSiWcmDkg/7kYqC0MH8mLePVmFsVy1QTTM9DJBIPZlQB
+	 CyARU6Rq1NqpY3vOEEdLRYHlxmFc1dQe57Mo07k6CCDmvb3itH0998wNxtX597+gZigdO
+	 LEDLmTf0wSfEkoOVcTE/ktcoXSGXmaqqQBH+kJLjRL2mEx/R+ld6vMEm/pIs81Eo3iA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b="Pt/g2EUM";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25AE606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:02:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B25AE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=flygoat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flygoat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A4C606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A4C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flygoat.com header.i=@flygoat.com header.a=rsa-sha256 header.s=fm2 header.b=LJuDdiwS;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=bv2iZ6kp
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id B17E2140018A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:02:25 -0500 (EST)
-Received: from ams-imap-19 ([10.64.2.39])
-  by ams-compute-02.internal (MEProxy); Wed, 09 Dec 2026 07:02:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flygoat.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796817742;
-	 x=1796904142; bh=yu759H5903Y/VPdElpjg4LBodS9DI87n6fcBvEJahfw=; b=
-	LJuDdiwSHFero5zcF75MaUFtXnmKNfkbXpK389moUVaCMUi3xwjJhJQd1SSnPvuZ
-	uYNuLHv+bPzHAKgcLX3u9gVb2AJXs1o8Xu/0slcu57J7dLecZIPi47nXExMua8yC
-	h8Yy6avj8N2G84w2i52z/4SQ6ILYDV3EHinHwq/wBofEcIELvTYyFdUnm2It6cm/
-	mfIYQy22K8dueCIA7tlwew+yOL5jrNdYhdfcN8ZkdLvH16cZX8Nk31QO8pPfcB+6
-	92IsBRurFsUOjCtJsEwe1wgNjA0uXDeT/9iNgI6RDnRPAdirmHZ0wWwLO2hficfV
-	TlWZ08e00Q8X5JjTW3bimA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796817742; x=
-	1796904142; bh=yu759H5903Y/VPdElpjg4LBodS9DI87n6fcBvEJahfw=; b=b
-	v2iZ6kp4gLNv4JcohGForZogxmO3mQtftJG92huqkpf3qDoB9ovwnnC9hazlPJRM
-	ehANCkg3saSM5eEAJlBuhZ3b8NBrJUOH3EnPgdlwpjUCCjGS65QE5C1GPZMbnMKh
-	ouLaf1mLEbLfj0kKl7lEXSSsDarK50S202qg9ONL+5wjoaW/wso/nG3WkyPykHv6
-	Z3SpNutaHoyFb8U15tbazDLHUAWunFMiztpA/pVMmFEDgmdtksaCtnH3i7IV8JP8
-	CdOWmkrlpn8Y/ta/nvLSX+oWnV5hUuhG8hyqFWq5Jhz1g24lPyqxODX16tE1JNoQ
-	U6dYmZ+unc7vc7M2VJmJA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flygoat.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796817742; d=flygoat.com;
-	mf=PGppYXh1bi55YW5nQGZseWdvYXQuY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:syin7vbHYYL2I9pThtdJca4WlnPn6muVNzLdCzO6Sx3ZD5H
-	KNxjKbL0JNOZNwP4jVG5JxLyK1YCBZ6D4l291jTVkHl31hDWXXt12ifDSDi3DjVN
-	BG2RkMHY2eTZvaGRBVWsqVVIp2yFM3a8lf5Tm/bFXPfIFOyogvG7XVA10cfNdPVo
-	K5iiauDk4HVoadpNfO24b5yR28FKut9v5RDdbEa4/MIYhPBav0h5Dr5jFc78eoFE
-	Qv2YlvCKIpqJ53SOfeNeGeVzGAVaIwXD0i5TfmZMp48L5sfpjYHDcI6aXZY3G30A
-	knoHMWrHEXc2h4bHhMnqSkiwYObhIVLEU3QpWkQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1fFsDpEAHQUy1xo1KoxCXzvSWCtFbQDbnWjX++efejo=:2YxHYFLX3DnGELOovLEDI98ZRzgNYmPsMykVmERCY0s=;
-X-ME-Sender: <xms:SUMZazLxAZfNSx2XqQhn99tRVjf6WhJrMh81G5dCptel0IX8xV0m5A>
-    <xme:SUMZax9yLZzC8QpN_Kslo0wMg-4VeH2gh0zykEUDDrydRSWCI96rAZthMDaOLWUq_
-    bs7ASJjNQ6kI55czWbgUrNHtJHG3T7_mKlIZP_2k0W48g-Zh_GfAQ>
-X-ME-Proxy-Cause: dmFkZTEYUrPd20Y0+a1yBgs+zeF/bXp8bcRp3pvqf4EAwj+v5CEodLx8ZSwR/QIGEN1C2e
-    UgoZp4zR9jGbJWwYP2PiwMoIcIr+A1Z1OKdDRyp7kGMppm5WoCpUbJDCbIrcuckTwKHTbd
-    ZhHr1aHEsghp3baESp13Vj3es2FE9+4OeOvlqSJHwuKhlcYYBuCKLcEg5dcQ/xwSxBvCzC
-    chfZMTBc3n4io+a5OesezUSJnn9CuqrQdpyaiX/YFixnh8hhGhYN7okaYhXbZq39Cx79ZV
-    6YZSf/clhTXds2NezKRl0ekkgnV5EOxuMj/b+2SscpoTeDKfklp6zStPmy9jX6CiCbDbkF
-    3LGL07LDxjcugGfAHXNUDiIMeYK757Sfw2coxWmT58pUodf9qi+ymXQmtBk04WN6qR/Kfo
-    899n4zfX3s1wlDGbPDdbfSXaFgbf1B6gR3IGLiB61rDrIXQIx5eTIWDIqepLQJ4KDN8hdb
-    VD5Dh8+29eN10wEwPTmqP5rzpIVDgXZEeUGVAHAFwy/3ZDIkpxd/6cllPCKQT6mSdBNize
-    9gBJbkH82/eld981DDspr4wf0zSHElzWaGgIOrdgWsuaQdKHus9G9L3/kIGV1hNypKHN67
-    vlgedh61IIrOh3i0dNc0AVh7bLV0QETgM1amjl7DxTezeITHjqyzLri9QrMg
-X-ME-Proxy: <xmx:S0MZa0uk1TCdiEC2whFFKkGVhSi4Vg3r9V9EAMkkrQT38O2QwWouew>
-    <xmx:S0MZa9UomzLpKSts1PCeOgUxEaPbivYmzBsxRPFPasqpsvMtkTyKUA>
-    <xmx:S0MZa8zb5hysTp1G_F1NpIhNlZgfE7FSQUT0JnT7lzMHQPReBKD-cA>
-    <xmx:S0MZa8FIBv07HmuEo2OcYiKW3fGTgV_hIhxDCsycq7r8SNtRtxZevw>
-    <xmx:TkMZa0lZqeNFDQQzv0cMao5AB0RzD1eBSUxvtii6dsgxCA3ERE4Nvt1O>
-Feedback-ID: ifd894703:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 4C74D2F8005C; Wed,  9 Dec 2026 07:02:17 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=Pt/g2EUM
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso853475a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:03:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796817796; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lUzOqJlfd4NRyEIRIp2TahaxGKwN32QjFqjVS8wLR11CaU5WMYdRAzt8u1Hn0B55Hy
+         HMeYrcBi3areqSzyd2hkztJInMyGbdbRbLhRpG2Qrn5/mmM50NCdD/mLyqzaf409tZ6O
+         4N7M7N9s8U3UUB3ofzzarUYfbbU/cY0Iogxia1iXBTYJZTZxZA0pT2v5Xleu8Yv/jaTd
+         cJ0yyIn9tereqxaHeE53gWCl1mcWcmGOOJ6dDlAGFfQ37gvPQ8fieO2vO7Hk8mo27tx+
+         WhwB0FGLcgJp91iN3rFe4+w5CXoIkQMtjhv7Nzt5bgNeQRWE23jm79r11mPQ9nRbwxsi
+         IM4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FuxwrNYseE6WnpG8LmE+k6iJ3yOwFv9G/K1sgapH4OU=;
+        fh=1e2n6prhdNefjBrMjGnhIENpCXQKvqXR+RtmLKJSkOY=;
+        b=gLijUqek+zVxXCYIm5XoVUW4cE1boENR0MNI7a8rfE2ABe2D44D+wtuk75byt5wQ18
+         8IT5dVjIqVZC9jhPv1Hy+HYTH/zY/8GCheTJvCdYrggdyR6kpJA0/KmBYi3Y0rr+odZa
+         PzrXs/A5/stFJZuqM3IpQSgijPuH+Olk42WPReLA3UpZn5YGOWH9XmMZdCD/lb6pguFL
+         XzAlwAQLwF82gfPy+j9/7kCZpz6sOiryjHfy1u+nL9bOqrhBCVEtlAMhmcO+aYSgPF7w
+         YBhOSs06poqDOaIJWiOqq4WczGJ0qCiG/DVdbffXF9eAPTNjnmHVkf7B1BlQsG84y926
+         dCug==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1796817796; x=1797422596; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FuxwrNYseE6WnpG8LmE+k6iJ3yOwFv9G/K1sgapH4OU=;
+        b=Pt/g2EUM+CFOoFb5XOCL7KOY2fdI1WUfzIyDxoD2klrUufbkfxMPUWVANtwKsvv1F5
+         vPcGhPQKNprkpLPSG7bXBxINwS2a849Gj6IHpqLMDCdEiMdklH2J42dRAaG+1jXIpGSJ
+         bjTKssei1kYVgIRQZhYZ7uwt6KtRBJPjOlSdllwwPzF9EPSwTH2/dlZDAejwO2lQgcYP
+         Ur42TdwOyvpkYujawsygIVRkYMxcX6kA2nWyA7WPea6CBoanwErpAIQkOzRn2eENUcxU
+         +P7AZdlKh6zwtL+lrQGdgW54fNvqJja4U7fHCmO6eJJ1Y8qZ4siv/iSvStmkcPnXnW+C
+         WVYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796817796; x=1797422596;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FuxwrNYseE6WnpG8LmE+k6iJ3yOwFv9G/K1sgapH4OU=;
+        b=kk9JH+C6new7WCIrcrvDe7tosNq7zcbgoL6mEVCOefQQfwshfAha67HdvtNyhZZ+N+
+         58S7RZzh6clG87xG7lkBhMIBJcJ/D8fiOms9q3UyhD6+nIqL7ebsx7Ayiw0yqShPQ5Xs
+         pFFRuOm3b147E1DLcG5/sZdpWTTB0hMwQnvALW5/qfHMvZL6AhaxMto1VL8UzYec+CjO
+         4Sk5+cqy5fJ0S+RfPc6AjbrttrgrQezFUH3TXxJYVHW6eo3VZAF3JnRCJ8c3VHqRnDWl
+         fXTUtOHNYumluaTkyBhh12jt5WYarnW7cSSsF79Y/uR2SDYjfdh10aSvPCjzkL8AibXI
+         Dxsw==
+X-Forwarded-Encrypted: i=1; AL+hErFCC5El7kYfih8ux70jNZ75R2Z3NbF05ZzXtKHUhndpm1X78jS9cRnIjBA6+78DVYuABEDISPCypdeybGg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0u3Awb94hdMEcbGu2yLvaiVvQaqRiv+T8ZZ9k03daDBNg3Je+
+	7Hq+Gx7VRq2VfoKCS5nI1X7qgrcwoHr8VeHNGzxc6zBDql+Ixko7jXADPl/qGp/poe/noellltd
+	6xocha2c399Gx+4m0JBymzw30kxvwq3pH8kRbc37nTw==
+X-Gm-Gg: AZFdTZc2zU9wolcTgaT8OHxp4sna07fsXIvMhNJcvBpEf9hL34SJpdDYxu8/ThJtrCb
+	ePr7bCuXM++Rmvc7iJ3PFAyT5S5TqhgNFhbDX11kKFM+2RMdtpIBqPC0yYIPQk/3MJ3rA+V02TT
+	LQp6bVnoIgOVhwxp8BS7dPq7ywSswmFptNC4+1a9qccpg+VlUlUEQ68IC+KDxoB0uPt6E9O9mDi
+	hvWQeOTim0oiXm6WOaUgPTiugycV0zIdWEcGGGaY55fJxUO75eltElsBfMyFR2kANglFGmzkBrH
+	MA/bq5TpomBy0kfR7YVuLsf2mxN77bDhNFEKC5TNnYZcVa39FUzZctoKd1OdA5ebYemEPx54HW2
+	iBxXheRo0GH51t74QzRlG4YF75EYTVyhCdpVfkTAGGL97PgXlJ6yHTkAHLUmCvoq2nqxNK3fHXr
+	xTYHeXPgaNU2aSBeFfEkCIBn1d9N6pTeavNO/JRv5adPY1j55Hin9OQzcXpsCREpHVPZxM/OZ56
+	UgRnfk=
+X-Received: by 2002:a17:907:96a1:b0:c55:93b8:9de5 with SMTP id
+ a640c23a62f3a-c55961d3cc0mr182454066b.1.1796817795872; Wed, 09 Dec 2026
+ 04:03:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,71 +106,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A4YJHw2J8JRF
-Date: Wed, 09 Dec 2026 12:01:57 +0000
-From: "Jiaxun Yang" <jiaxun.yang@flygoat.com>
-To: "Rong Zhang" <rongrong@oss.cipunited.com>,
- "Thomas Bogendoerfer" <tsbogend@alpha.franken.de>,
- "David Daney" <ddaney@caviumnetworks.com>
-Cc: "Yao Zi" <me@ziyao.cc>, "Icenowy Zheng" <uwu@icenowy.me>,
- "Rong Zhang" <i@rong.moe>,
- "linux-mips@vger.kernel.org" <linux-mips@vger.kernel.org>,
- linux-kernel@vger.kernel.org,
- "stable@vger.kernel.org" <stable@vger.kernel.org>,
- "Mike Yang" <reimu@sudomaker.com>
-Message-Id: <80e8bce8-4cb1-484c-89f4-a28ccc6d3e88@app.fastmail.com>
-In-Reply-To: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
-References: <20261119-mips-kprobes-bp-v1-0-eff03ea13503@oss.cipunited.com>
-Subject: Re: [PATCH 0/2] MIPS: kprobes fixes
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu> <20261208-fix-cpuhp-state-names-v2-3-c358f263e6de@csail.mit.edu>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-3-c358f263e6de@csail.mit.edu>
+From: Anup Patel <anup@brainfault.org>
+Date: Wed, 9 Dec 2026 17:33:00 +0530
+X-Gm-Features: Aa3M54q_KFHDejAGFs26CrKYwgUkrBkfpaV9bwrqftCO7l2wKOkIiTdU_f1Vr0o
+Message-ID: <CAAhSdy0+dtXG8SW57i1bgv13CMzSZPoQvAu5tdRk6z85Kh8m1A@mail.gmail.com>
+Subject: Re: [PATCH v2 03/15] riscv, cpu/hotplug: Update name & callbacks to
+ match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>, 
+	Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
+	Anup Patel <apatel@ventanamicro.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Caleb James DeLisle <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Chris Packham <chris.packham@alliedtelesis.co.nz>, 
+	Markus Stockhausen <markus.stockhausen@gmx.de>, Sander Vanheule <sander@svanheule.net>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Christian Loehle <christian.loehle@arm.com>, Atish Patra <atishp@rivosinc.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>, 
+	Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+	Griffin Kroah-Hartman <griffin@kroah.com>, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Zqiang <qiang.zhang@windriver.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>, 
+	Mete Durlu <meted@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+	linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org, 
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org, 
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org, 
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-
-On Thu, 19 Nov 2026, at 10:38 AM, Rong Zhang wrote:
-> arch_prepare_kprobe() writes the copied instruction and a single-step
-> completion breakpoint into an out-of-line instruction slot, but does not
-> synchronize the instruction cache for it. Due to arch_arm_kprobe() only
-> flushing the probed instruction by calling flush_insn_slot(), the
-> executable slot may remain unflushed when the kprobe is hit. This
-> becomes critical when get_insn_slot() reuses a just-freed slot.
+On Tue, Dec 8, 2026 at 2:00=E2=80=AFPM Srivatsa S. Bhat (Microsoft)
+<srivatsa@csail.mit.edu> wrote:
 >
-> Fix it by calling flush_icache_range() to really finish the preparation.
+> The cpuinfo CPU hotplug callback is registered at CPUHP_AP_ONLINE_DYN,
+> but its state name is "riscv/cpuinfo:starting". This is misleading
+> because the 'starting' suffix denotes the earlier, interrupts-disabled
+> STARTING section, and not the ONLINE section.
 >
-> Additionally, the breakpoint exception handler executes STI, which
-> enables interrupts even when the breakpoint is located in an
-> interrupt-disabled critical section. Such situations usually correlate
-> with kprobes, where breakpoints are used to trap into the handlers and
-> single-step the original instruction.
+> Rename it to "riscv/cpuinfo:online", following the naming convention
+> documented in Documentation/core-api/cpu_hotplug.rst.
 >
-> Fix it by building the breakpoint handler with KMODE to enter kernel
-> mode with interrupts left as they are.
+> Also, rename the registered CPU hotplug startup and teardown callbacks
+> to match the states that they are associated with.
 >
-> Fixes: c1bf207d6ee1 ("MIPS: kprobe: Add support.")
-> Co-developed-by: Mike Yang <reimu@sudomaker.com>
-> Signed-off-by: Mike Yang <reimu@sudomaker.com>
-> Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+>
+> Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 
-Reviewed-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
+LGTM.
 
-Maybe worth stable backport :-)
+Reviewed-by: Anup Patel <anup@brainfault.org>
 
-Thanks
+Regards,
+Anup
 
 > ---
-> Rong Zhang (2):
->       MIPS: kprobes: Flush out-of-line instruction slots before use
->       MIPS: Keep interrupts as they are in breakpoint handler
+>  arch/riscv/kernel/cpu.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 >
->  arch/mips/kernel/genex.S   | 6 +++++-
->  arch/mips/kernel/kprobes.c | 9 +++++++++
->  2 files changed, 14 insertions(+), 1 deletion(-)
-> ---
-> base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
-> change-id: c0497927-mips-kprobes-bp-eb8d4af0a685
+> diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
+> index af84b97af3a1..2eb4bd346f30 100644
+> --- a/arch/riscv/kernel/cpu.c
+> +++ b/arch/riscv/kernel/cpu.c
+> @@ -192,7 +192,7 @@ unsigned long riscv_cached_mimpid(unsigned int cpu_id=
+)
+>  }
+>  EXPORT_SYMBOL(riscv_cached_mimpid);
 >
-> Thanks,
-> Rong
-
--- 
-- Jiaxun
+> -static int riscv_cpuinfo_starting(unsigned int cpu)
+> +static int riscv_cpuinfo_cpu_online(unsigned int cpu)
+>  {
+>         struct riscv_cpuinfo *ci =3D this_cpu_ptr(&riscv_cpuinfo);
+>
+> @@ -221,8 +221,8 @@ static int __init riscv_cpuinfo_init(void)
+>  {
+>         int ret;
+>
+> -       ret =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:sta=
+rting",
+> -                               riscv_cpuinfo_starting, NULL);
+> +       ret =3D cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "riscv/cpuinfo:onl=
+ine",
+> +                               riscv_cpuinfo_cpu_online, NULL);
+>         if (ret < 0) {
+>                 pr_err("cpuinfo: failed to register hotplug callbacks.\n"=
+);
+>                 return ret;
+>
+> --
+> 2.43.0
+>
+>
