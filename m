@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835933;
-	b=034PlepWFiurZvh6rlHsb3kfGmmUHtmgdhnW9UIak92VaZCKueptGaow/n59MbaBtGmu
-	 eFFHMaHyxKoqrURKsgSYz8SQbPL79mKuO048rVfrXsYvu8SNps4VqxNRIWffD5hJT4HSt
-	 4bUwLZvXiLnuR87xIVbDal1Dh3zeNbOaFRDkuRv32KSNKk5on+6yft69zm/hD6uW5HH3c
-	 nq+Jx19GSXkOJUMqJOwGBV1Rgp7a6NMhYjIFIb1+Lm/6uJRVQcZRKavyR+4k0+SI/WW05
-	 xKK1MKKz5XPYiXzWbCbfvYUln8pUuiOyzQPqnTcc+iTO8nmDNV7jZgfwu7IjWojGKDw==
+	t=1796836014;
+	b=soJ4p3g/DgARl/Hek9O9kMVb6TYYZnRUu/ozFIbA8hCxaebKoVK82/LJoiVl3bIcUM9i
+	 Cg9VMYToxAQZgJdpvWW7M09OlcGvICDXvfqxo7/CSZV7iw2bnexWmx0t97T50gzXna7ax
+	 /3JyDnbrV0QoWWlI2u5oqoFAYD55zjObK0T4k/e2R4KpxbMU2Mbs6TRwHRvVeKgn3LbZN
+	 c7k8svnTMVpxNutmBbbjmS4NUGnXNxG3Bp5JKfWHEAcD9D0fKEA3PwjZpTAkZ/0xWVUde
+	 b7PS9KfV+WbAhkfgp30UWGmPdb2kdylGPRaOVpiGMa6cPQiFLQoxDviOhgXBMTjlUTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835933;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=+FScwBQrCYLB2SUfzuxGDT22NvZZtCV7qL3dGJ3xFho=;
-	b=Jd0yO6JCsoadtxlxXmnTQuevR6EsLJMGR+hHWjZJ49yHofBiVMjtBfekk8KL3b6sSSgf
-	 v/vDpxl9SiE4aKkW92XrGicz9ak/7RmRIY1VIbgv/OkVB9S3BIIxwze6QMjKxFQZs0fZk
-	 nReOVCLGzebNYGezZucCk3qM5Mlih57T4lyAsl+r7VyNiL9ce9ecgQHUj4gw+VoBUJ8o1
-	 VuDFsGH5/+ADoOWH0VfIWVrRVTjyMRv+XtikbbezO8PDQ0gXjXwwGINK25x3h3/Ux6e6Q
-	 h7DUWkxefMgayOPAUwEQt46Qc+ZCgnET6XcosVGPCVvTZtSS1L4ViM9VEETfmcCV4gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836014;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=shxCa2CPNR//3z/GL2J8nngIyZmYuJPzojOLDBkDnxI=;
+	b=Hjkst7ddNcJsAsMMIZ2Lie3M8DXDLe7usghvbTU2qf8ZVUVrABycETkGv6rwXSOTQftL
+	 Jr3o/C3etcIyaOJ+3diJKgzTpvjkks+BOfIghjAA3cdY+zPcyFxgF2O7aqncT1J7ZwrF1
+	 z5DVWwaeGx9IkWFaUEUAPc0JQqLyS4OYLfW75a5Sg0qiqHMid3qACdcrhdmrC+4g8nSlR
+	 1BmYjFUNG4nyeLhYdbALbCMQIJz3kv35IKYHwgr55Gr1tEu6Ou7xQPNWOZcN+/SMZJ221
+	 VX9VYWtRRJ7Zzg+yQFyVQCVITx6V451zvDjhEScv7KL9YK+qV15qko/RSCJsA2QnhEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OR7jL8sk;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etqh72dr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34D4C606A33E
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34D4C606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D98606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OR7jL8sk
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so869143f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:05:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796835932; x=1797440732; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+FScwBQrCYLB2SUfzuxGDT22NvZZtCV7qL3dGJ3xFho=;
-        b=OR7jL8skO9ngZDYyzksmhIYVqR5q98jrg4eJzTnF6PEWNj0bvOTWS5Ard/364EzkfW
-         4MwNzwspxMfg4Pn79Cnm+6sJK6hETji63FDv/tPLhXaQ+65FOjO6D/cLGIJaV2DOZtrN
-         VWz3g/Ok/cOdCRWzpQp3HuoEiCW90fX0BInB1x9d6ISggK5nwQ4nE6gOCfhUyvji+8W0
-         E2hfEwXnG6WiXVgTYjDBPJ9HtULwvBUdD9maDEEA1g5QrmVkATpalGti4/aIySK1uXME
-         cV2AFBwVuvwXqtSOw6gEsAcw+n9jUF38wdloVFDD08MXO+mpGI32xEujPZwkSEjzM3zu
-         +O+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835932; x=1797440732;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+FScwBQrCYLB2SUfzuxGDT22NvZZtCV7qL3dGJ3xFho=;
-        b=j7I8NWMyAiob7z01uc1cne0uQ3uZixX+ybTSU2H22VjlRyXI3fvmtbPgsF6e+GHALc
-         Sw04rnc60aS+dgOVj3tkeLGQ0GgeCWdFcbtPEsTJN3femYvBjiPnv7qyBGIh/ZtdBize
-         uymDlvD1kf1A/5YbLhjYW68bTey/JeCP5dPRdVESywkgj5d/g7NGO4yPCZMuUoHQl+8b
-         xREzSHgYoJOuqJQRNvLF157E+/hWx3JJMBgi8GZ/0SZSMRIMiz6STnWc5FyKplnIXZxd
-         hGoMQTeonoUBGWdr1MY/dHrgFt9WUmhHp1D14ok9VcEd2+t5DicS9ltTYmJe85i8w72e
-         McPg==
-X-Forwarded-Encrypted: i=1; AL+hErGqCUYaRPtW3RWhqRru7yib5pgPClOBrXVGUasNOB31IQfbi/ai1JDJBB5qLPx3Wx6Vg0AarILgxD4tQpA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhv3q6TjzdwunAVemeSH1alLYjCmLVIMewkleMEOyUgMUH+bWa
-	i8TqAlM7vuo6zBex0aQUWlVf//TKeMBHlGsmD/ZP4HzqjT4YsFtVrySK
-X-Gm-Gg: AZFdTZf1Tpyuo9EJ2beGKDGRoY2J0Z7M3uiByQ8Ae2WM0TzfoGhfXIdZcOjGm7rMkzM
-	zLoHyfSXVVOdv2SB+kRz9nDqCe9Fp/6WztjkWeGqUCAVV2GHBv82ba3plWa6YyIvdsRol66FsLe
-	UqXlWN985awJkATnvMSf5N5W+CvpmHNY16fvJP8yX0pBnySXlObvBCF6hJDvRmIM9HGVTj6J5lF
-	S+tvsVUkTvAa1zCV41ZsMTTSMdjJ35X9KgiAGL4bCNihlgw+ykqhhhjbt/5YyAlUBq1TCXBsIbB
-	UV0mmkHX30jKXmljhwq8OihjGrQmpXg0LhWlC196GMCuxROKHXQjFM55j2TeuMIRQ/UeQmUWHLK
-	GdCOA8YWUmN5wMShqCF+cXy8CRZhy4+JVseLbBYsVamOzA6S8yx1e+bVVvaeurwV+hWJiTg0DWs
-	xGQEf4EekKDPe0F4YQVQnISApg3FE4dOxNlA5VxD87mCcflwDRl3LgM4X3DCPo7mvi26MKA/Fef
-	JrCrNvlTP8tT0LveYZLUNBogThwYt0mgN8gjN6CuTJmJ457Tjyuh8qJ+e+uU3oGBXxFxFSUEVsP
-	f0x3t8ryUtKNPMcqB/PG7ErUITnOjk4S872kp+T6W7Y30VKmm2LW69L1lLQt5Yc90zLfgPGmiRe
-	2SshxQWTfUiNJdojbjO2P8DrPw4HXn2a2fNaKM8JsWNwLQAaci3y/Ex5tM7Ms
-X-Received: by 2002:a05:6000:2b93:b0:4c7:d3ec:39a2 with SMTP id ffacd0b85a97d-4e03fd8e801mr5217447f8f.7.1796835931554;
-        Wed, 09 Dec 2026 09:05:31 -0800 (PST)
-Received: from [127.0.1.1] ([2001:4bb8:139:e73d:a170:4d18:e357:1e45])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e19604d2e6sm866513f8f.23.2026.12.09.09.05.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:05:31 -0800 (PST)
-From: Javier Carrasco <javier.carrasco.cruz@gmail.com>
-Date: Wed, 09 Dec 2026 18:05:26 +0100
-Subject: [PATCH 2/2] MAINTAINERS: update my email address for touch-overlay
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etqh72dr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A703C1F00A11
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:06:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796836014;
+	bh=shxCa2CPNR//3z/GL2J8nngIyZmYuJPzojOLDBkDnxI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=etqh72drTLBfEx9LEzXfnJZnjdIUpOhBWydrpj+ck9Gi4hAR6ojO1kNIwoXdBtNxn
+	 axzVrN3Pe888LN55TmuShZD2gX5jUL0fT9Db9LkUhLHnIEgtaVVROoBGQuvQhY2bgb
+	 v/6yNmkJKIKqNe1OUPw/IhLDJdSmfGEtq/5NsG9f5zDFjL485Y9RL0uKi3S8QIj8ep
+	 0Rd8PIYkMyZNAIoGkwXm0kHXxTRuyeNEyViRa3LNG+zuiLOR1E+FDt0tN9Zt7L24dW
+	 gyChAjovOIsmqAC8yD9Gui47QvUFmn2IInez/CVsxkRP5cpVHE1l7u3fpkTH00nmkj
+	 ObpNl1RVhuGlQ==
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-93f20b304c0so115525885a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:06:54 -0800 (PST)
+X-Gm-Message-State: APuU4Z+VgRzt+IY2I2X7K96oJg56If8wMwyZdHaxfXH88CwGCvg+vsNP
+	FimlruiTc5+3Uixlnc9ID2NF30xibB3HC1iAc1NjF+rr/6nONtDrCG+XsrCh88EdtewUF1XXt6C
+	V727nJUScRXFIdHCshcmtKGs2HXrZCdI=
+X-Received: by 2002:a05:620a:284b:b0:944:12d5:fd45 with SMTP id
+ af79cd13be357-94ac2f9586amr605144385a.70.1796836013929; Wed, 09 Dec 2026
+ 09:06:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,50 +58,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-update_email-v1-2-129a4db93ee9@gmail.com>
-References: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
-In-Reply-To: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Javier Carrasco <javier.carrasco.cruz@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=651;
- i=javier.carrasco.cruz@gmail.com; s=default; h=from:subject:message-id;
- bh=bJlKhuHruRcQyBlA9b2/tnnamseQ18FNhcVTihry24I=;
- b=owGbwMvMwCVm0N/85L2KVTvjabUkhmzJrvDPWX9f/8zoZGuuuZL4qHgW18R90Vzxqwy+2N1a8
- kubw7ioo5SFQYyLQVZMkaX+rtSDyGPnnn7zOboQZg4rE8gQBi5OAZiIKivDP8OeW4bzJ6XPv6NZ
- fb558U13zkcZR+KXJb7Ney43adtuBwVGhivOHlPDDS03/5XJuG38c646g2PHtKYPt1caPKi74vc
- 3kBMA
-X-Developer-Key: i=javier.carrasco.cruz@gmail.com; a=openpgp;
- fpr=7FDD1AE059C6CEE5F64CC5A1308F83E4EF243A87
+References: <20261208212023.2149318-1-song@kernel.org> <20261208212023.2149318-12-song@kernel.org>
+ <20261209112810.023c2c0c@gandalf.local.home>
+In-Reply-To: <20261209112810.023c2c0c@gandalf.local.home>
+From: Song Liu <song@kernel.org>
+Date: Wed, 9 Dec 2026 09:06:42 -0800
+X-Gmail-Original-Message-ID: <CAPhsuW6mEv7G6Hwb8iPHT3to9hVmAqgFp_RoGsGDOqk15c4F2Q@mail.gmail.com>
+X-Gm-Features: Aa3M54q4OFxjuNsQ_W1fANhtDq7hLp7xsd2kErPIO4MoGYuoeUNAQRHo_YEXuaU
+Message-ID: <CAPhsuW6mEv7G6Hwb8iPHT3to9hVmAqgFp_RoGsGDOqk15c4F2Q@mail.gmail.com>
+Subject: Re: [PATCH v4 11/31] tracepoint: Mark __do_trace_##name() notrace
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
+	mhiramat@kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
+	ojeda@kernel.org, david.laight.linux@gmail.com, kernel-team@meta.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The original email address does not exist anymore, but I still
-maintain the code.
+On Wed, Dec 9, 2026 at 8:28=E2=80=AFAM Steven Rostedt <rostedt@goodmis.org>=
+ wrote:
+[...]
+> >
+> >  #define __DECLARE_TRACE_SYSCALL(name, proto, args, data_proto)        =
+       \
+> >       __DECLARE_TRACE_COMMON(name, PARAMS(proto), PARAMS(args), PARAMS(=
+data_proto)) \
+> > -     static inline void __do_trace_##name(proto)                     \
+> > +     static inline void notrace __do_trace_##name(proto)             \
+>
+> I actually do not think this is needed.
+>
+> There's really nothing wrong if this gets function traced. If the user
+> doesn't want it, they can simply add it to the set_ftrace_notrace filter.
 
-Signed-off-by: Javier Carrasco <javier.carrasco.cruz@gmail.com>
----
- MAINTAINERS | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+We can drop this patch in the next revision, or when we apply this version.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 2f49dfb82fa2..ee361c370283 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -28385,7 +28385,7 @@ S:	Maintained
- F:	drivers/platform/x86/toshiba-wmi.c
- 
- TOUCH OVERLAY
--M:	Javier Carrasco <javier.carrasco@wolfvision.net>
-+M:	Javier Carrasco <javier.carrasco.cruz@gmail.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
- F:	drivers/input/touch-overlay.c
-
--- 
-2.53.0
-
+Thanks,
+Song
