@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796826486;
-	b=nKDgojAOjgcqAOL9LBUPiQk+ogr1N5c2U3euNZLj92pi/zPGL1yAVkQPNBRcD1Uq9f+b
-	 gB635J6cTlj7q/Ek4p54lfRaEgs16HpT2HSMZB1iR0tfWLs6iYDPAathYTfqjeoec/X4M
-	 wre5wp+jmQzOm5n36jp46JFxaFE7sDKTtjwFSCB3YTZF/TjQJ4vkb8vsexP7yyaITns4u
-	 i/uzj1uZ3rV96YKO0uRg7fugp9rB3IS2to975YEeb4T4wMv+RjM8vEChb6OZPHZy1VQ4I
-	 AJnCOoEGTkVUU+BHMlfbRTewIwq7/EWDweRxYQwZA0DjYmHk3BDUmhS4BDYt6ysM/jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826486;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	b=Ey69za3k6+/8T/3HG9O5GfM0nnwLDWXsnB2p4VpXsdZJEiWxOlLW2P6oOi8x5Q0iY5Ub
-	 uWli4qKeWDGB+/TJ00vel2izUrOQko9fjMKzJUdzWz9Jr9rPMBBQ66pL8q8iJZSvrpKvP
-	 F6qa2Dn281Le5eiyM2hEw08Ug0OE7xCwhsziXP7qyNkzovnqsNI1q6N6uBqsX+qatOXxH
-	 5AJwrtBL/+Rpv0q04GLvHlZpXQM3rT7sKOUYE2YsHMzKAJIbiJQkK9Fi3AtMe5SRYsXAZ
-	 4CYDuAjIYaoUkf8W4HSfhBmKnh4JLZRQIxv/e07rvi0Nnn+d2fmJgj/U4N4C9HPdcqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuAzn3hT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796826515;
+	b=KBj9ghnbRyvrGTyeo5qpPPey/znZJU+8ip4ql6wewU39bLSrV+RweDwzeBBOH2gLlNKi
+	 VRBlSMpleEg8MEt2i0zGU5OIR/bqWnCl7htQBzOik7iVeIveAB9uYBSSSMxCNe9NrIf5M
+	 43Ox0w4UFmhihAyDBur/RgPugPb6Obb0c6UxfS7SbE4V6bgURc+JF/Sb4SUiApNG+yn5o
+	 LLQO0VGZ3Gt+oRbQ3TrQS+QxQ7Asbg/idYnpQs1hRBOQl3xJk0CKwSQsAMzTUe+6yfG8x
+	 fPPit/Qxhe4GjeBUBh5LnBLu+JIDGVSDDqEc5tPoDwiZspUGHP7RQHumU85LY6nTSyQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826515;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
+	bh=oUCMfQbpmBxPnBCuladrv6DkIvP8oTMNn19OmuTC9hU=;
+	b=C6fXVb3Hu+fwXLTEq9xl65gWQay3LEpJ5PTx+Ykppgjd8qIGHRNM9/gmlaAY4UvIsRLI
+	 KhfwiFNf/U9DTYrr4KeZr3IRCT0uBsZnHW2Hh1K5LqrP+WWFiDHdO2gFa+Zv6zmY9G5Qv
+	 lNsnxaVVLM0oD5ygjSIw4UOGvBcxJk0c+1yF2JaEuUWzR07sMFF7Jzv2uRYVRk0TVGP5d
+	 qTYhkvxKtI9XF7yhnxnPsbji4pAHqc3PT4/SW7kdktnhrH/fpB4FrSGieVyIVB16bTVUq
+	 oXVUxSppKFu5B8Xd3hAgIC2JalsN8Hk7cB6MYVoj92IUNTdgqOMpLssifRolyBplLGQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hzfDey3f;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43454606A31D;
-	Wed,  9 Dec 2026 14:28:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5C8606A31D;
+	Wed,  9 Dec 2026 14:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5C8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TuAzn3hT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796826485;
-	b=Nci1xv3YGeCpB7n65YiUfkTgnkoEANOLxdm06HwJulU4gHOoQK2OwXgtigmE41BEh4A2
-	 al1SOY2oZiDklc/I1pmogEjVkZGQ5h5RXx05O3V9u8ckzNbZLgefuk/AF5rsO23//Y8eO
-	 7D9DBm6Yh6HkagSGaPJHb0Iq/sLZIQV7Qk/h6zUz2BSIMez4VVuOa2oEzwZvsSkJqtmZi
-	 2hl5qd2HqmiLKQyTzleCJ+GIYE3XEiGMIjLOJIeoUKoB9wqghA8NkvfPAjZqBbOWGsUlP
-	 3FXDSW4LNOPBztNUrmWSr+Lob/C4eErhEklEh4KE3dqMUy5dXCRQIrI3QTCzdcNJv+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796826485;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	b=K3aQuWceGKmyJMjpGSK8dwybWWdQjsRHUPBEoxVRFKBxqHH7hYuj3W2qkw3WBdk6lg+4
-	 9BiBvj516R4OPFfrFTxpdX/q8kLEML9eilPzjUDQ+dpjABP9P8UNXkYGOZBT+j0cIiCAy
-	 WgRUAS4Mpe2EVnm1K8d7pPmAJNLSKL1tzta559Kq3DocNLAyHgbrLuDABSOPzwRHksd9S
-	 PxkdEev8TSo48tjDx27P7o+WE1n7GwtlUKzehjnAvVVHb5PEcxcrKrUpL6UlO0sCbI0Al
-	 Oce500DG+nJ5VuxxeVvbUWU5yGsh+Ic+E2HTtAGZWQJ0KTH4pdBnx/UqRJaOnJRLTXg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 54B4B1F0092B;
-	Wed,  9 Dec 2026 14:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826485;
-	bh=/AIpgd552hXEnkXCTYcYMgePgfwZMfEG9LH0Co0HpSQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TuAzn3hTHir//L23HCkVodqp8mRWv19qENUbo5SwBnbooNLV64UPwAzFHpUzrwF/E
-	 Ja1jk9xXm73LVBAvxbvimdR1zBeVnIlsOJhG/PgotFwF2ZS8wW/oEMBj9HeoQZgLd/
-	 sfqCsyqxbnR+5nKE/aOB654e/OXRRuRjfuIkn4o/3uiygo8BlVwdqfn/YOvshfMcLY
-	 Rt6Q0ak2j9OVLO5pnOz4wvEIz9bkjNWs0hPf5x91TRqrDY3b3eDJ3yObxWQgfbxWOm
-	 4gaknKW4bEaqPmLe9S3ulxLLneTtkByWA/Z8g+OuCBBWC6oCUNgSLM48DxUzsNvU53
-	 54m2GIX3va4Lg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DC4B3519AB;
-	Wed,  9 Dec 2026 14:28:04 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Wed, 09 Dec 2026 14:28:02 +0000
-Subject: [PATCH v2] ceph: bound the split lists in a snap message before
- skipping them
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hzfDey3f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796826516; x=1828362516;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=oUCMfQbpmBxPnBCuladrv6DkIvP8oTMNn19OmuTC9hU=;
+  b=hzfDey3fvPXNxSN0i2ejD3QFlx8nytyFEaxOZcRAFUnjHLe+Wz0yXDPW
+   qAp+oQsOwfYp+M066oBi6/Fon2exJHId1RvcjHxRxsCclNOa/OjUfzICw
+   gt3C4oe1n6od9CXjgOHezhbkzhstUoqfbfV2BCoZ5p6qVicz42FQCJ5+3
+   /0p37aUbqNu8qsL3rcHvHZ4rGkBdbH8qL782Znr8FWZdO39POeet7T19Q
+   teoghXdiA3yORjGWBlqwpfDi1l8oqhPjvRnJ4nBgTD1a8RVK0kpR70OmY
+   JzRTHJ0jNgLXnDYQABOK8Up80YQdFkFHyX9s2z/3w/vO+hTMhZ78Db/Jm
+   Q==;
+X-CSE-ConnectionGUID: aYaoGKo2R3Chs1YqXGwDjw==
+X-CSE-MsgGUID: f6gV8wRqQYG9cnEVdLlPNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5666373"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5666373"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:28:34 -0800
+X-CSE-ConnectionGUID: wNHykXQLT/q7WcFqmrI7Mg==
+X-CSE-MsgGUID: nre4bc2XQyuWpfC4DhwCoA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15296207"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.65])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 06:28:30 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 9 Dec 2026 16:28:26 +0200 (EET)
+To: Bjorn Helgaas <helgaas@kernel.org>
+cc: Maciej Grochowski <Maciej.Grochowski@sony.com>, 
+    Geramy Loveless <gloveless@jqluv.com>, Eric Auger <eauger@redhat.com>, 
+    Alexey Fomenko <alexey.fomenko@intel.com>, 
+    Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+    Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
+    Rob Herring <robh@kernel.org>, 
+    =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
+    Mesih Kilinc <Mesih.Kilinc@sony.com>, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v5 00/14] PCI: Resource placement algorithm fixes
+In-Reply-To: <b36b37f7-7255-bfc8-8fbb-c45e508c3933@linux.intel.com>
+Message-ID: <7c095dfa-a29d-b1ba-2858-e549390e0eca@linux.intel.com>
+References: <20261206224841.GA1280746@bhelgaas> <b36b37f7-7255-bfc8-8fbb-c45e508c3933@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,134 +84,244 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-ceph-snap-split-bound-v2-1-af9b14c7ed23@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNTQ6CMBBGr0JmbUnbBBBX3sOwaMsgRW2bDqCEc
- HcLHsDly/fzViCMFgku2QoRZ0vWuwTylIHplbsjs21ikFyWQvKaGQw9I6cCo/C0I9N+ci3Tnak
- 0FkZzVULahoid/Ry/t+bHNOkBzbif7Y3e0ujjcohnsff+OWbBRIp4q4pzUWusroN6IZF6Lxhz4
- /PpAc22bV/X/Cmc1AAAAA==
-X-Change-ID: 20261209-ceph-snap-split-bound-bfc7be5cb0a6
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
- ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796826484; l=4302;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=4+rGcEKHtA1h1rz6sN0Z0+OBRP5hlNrU9M+QDQxPkiI=;
- b=gARfABHzmAkOWU3KWQpZ7OgimUDKOLcsq6sLi8lFy2K+bn3zMo/ETdUVcZkXRLxpxNoagiWD9
- WdeBplUh5qWAWV8aXzRx49+M7R1gvaGUK3t/+0th0uJfSXbUmcFw5sH
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="8323328-1887253448-1796826506=:1170"
 
-From: James Sawyer <james@jamessawyer.co.uk>
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-ceph_handle_snap() reads num_split_inos and num_split_realms from the
-MDS message into plain ints and moves the decode cursor over both lists
-without checking them against the message:
+--8323328-1887253448-1796826506=:1170
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 
-	split_inos = p;
-	p += sizeof(u64) * num_split_inos;
-	split_realms = p;
-	p += sizeof(u64) * num_split_realms;
-	ceph_decode_need(&p, e, sizeof(*ri), bad);
+On Mon, 7 Dec 2026, Ilpo J=C3=A4rvinen wrote:
 
-(and the same two additions in the non-split branch).
+> On Sun, 6 Dec 2026, Bjorn Helgaas wrote:
+>=20
+> > On Fri, Nov 06, 2026 at 03:43:21PM +0200, Ilpo J=C3=A4rvinen wrote:
+> > > V4 got quite many comments from sashiko, some of them were a bit
+> > > sketchy (bogus scenarios such as IOV BARs on a bridge) but there was
+> > > still good feedback hidden under the clearly flawed facade.
+> > >=20
+> > > There have been major changes so any retesting is appreciated (the
+> > > 4 candidates patch is largely the same so I kept the Tested-by tags b=
+ut
+> > > everything around has been changing so even that is on the borderline
+> > > when it comes to the validity of the existing tags).
+> > >=20
+> > > I ended up dropping the nested window fix which I had anyway realized
+> > > would not be necessary with the current resource code. I had earlier
+> > > planned to change the resource side code to only try start addresses
+> > > that qualify to size+align requirements and had thus kept the nested
+> > > win fix. But it just makes PCI side more complicated requiring extra
+> > > tweaks and checks. With that patch dropped, pci_align_resource() can
+> > > alone decide the placement making the code much simpler.
+> > >=20
+> > > Second major change is rewriting the gap calculation, which required
+> > > including pbus_size_mem() refactoring that I was planning on doing
+> > > anyway.
+> > >=20
+> > > As with v4, the quirk is not included and one approach should still
+> > > be selected to solve the Genoa/Zen4 iomem blackhole but that's not
+> > > likely the one I proposed within my series so I left it out.
+> > >=20
+> > > This series also does not attempt to address cases where user alignme=
+nt
+> > > override does not propagate to window size calculations and thus not
+> > > into the align given to resource placement code (reported by sashiko)=
+=2E
+> > > These are pre-existing issues and while they should be fixed
+> > > eventually, I've no plans on increasing the scope and complexity of
+> > > this series that is focused on solving real regressions caused by the
+> > > commit 9036bd0efcb6 ("PCI: Align head space better").
+> > >=20
+> > > For those who haven't read the previous version intros (no changes
+> > > from v4 in this):
+> > >=20
+> > > This series generalizes the resource placement algorithm. The commit
+> > > 9036bd0efcb6 ("PCI: Align head space better") special cased one
+> > > composite resource remainder case to fix a regression (in a long chai=
+n
+> > > of regression fixes). Unfortunately, it introduced another regression
+> > > (or a few, to be more accurate).
+> > >=20
+> > > Instead of building more special tricks, generalize the PCI resource
+> > > placement algorithm so it returns placement that gives better chances
+> > > for the greedy assignment algorithm to find suitable space for
+> > > subsequent assignments.
+> > >=20
+> > > In short words, the new approach tries to find a placement for the
+> > > current resource that blocks as little of the free space range as
+> > > possible, considering both alignment and continuous free span of the
+> > > remaining free space.
+> > >=20
+> > > In addition, the series corrects composite resource sizing to account
+> > > for gaps that have to be added due to alignment constraints and
+> > > remainder space not fully connecting (filling space all the way to
+> > > the bridge window align).
+> > >=20
+> > > More detailed explanations in the patches themselves.
+> > >=20
+> > > Unfortunately, this also causes yet another regression due to shuffli=
+ng
+> > > resources around. I've left my quirk out of this version as it seems
+> > > the least likely approach to be used to resolve the issue. Some appro=
+ach
+> > > should still be applied but that decision seems largely independent o=
+f
+> > > this series. The main part of the quirk discussion is here:
+> > >=20
+> > >   https://lore.kernel.org/linux-pci/20261013130948.6231-9-ilpo.jarvin=
+en@linux.intel.com/
+> > >=20
+> > > I find it likely that after this series the resources are packed tigh=
+t
+> > > enough to solve also
+> > >   https://bugzilla.kernel.org/show_bug.cgi?id=3D220016
+> > > from more than a year back but that remains to be seen (if we can sti=
+ll
+> > > get the reporter to test it).
+> > >=20
+> > >=20
+> > > I planning on making another series to properly honor
+> > > pci=3Dresource_alignment and improve locking as I realized the curren=
+t
+> > > approach allows parameter change to race with the fitting and
+> > > assignment algorithm.
+> > >=20
+> > > v5:
+> > > - Reordered series, "simple" patches first
+> > > - Added patch to skip resource with IORESOURCE_DISABLED
+> > > - Added patches to fix __ffs*() (__ffs64 & zero handling)
+> > > - Fix 2 more 1UL -> 1ULL, renamed roundup/down funcs to _u64
+> > > - Rework considering user/arch min align, always take it into
+> > >   account during placement if present (sashiko)
+> > > - Rename pci_init_pci_resreq_data() -> pci_init_resreq_data() and mak=
+e
+> > >   it non-inline func
+> > > - Drop nested window fix (unnecessary and w/o complexity is less)
+> > > - Rename .user_align -> .min_align
+> > > - Use struct to store candidate selection parameters
+> > > - Rework candidate selection precedence
+> > > - Calculate odd-multiple starting "2 blocks resource" using both bloc=
+ks
+> > > - Add a tie breaker to candidate selection using alignment of the lef=
+t
+> > >   edge
+> > > - Do not use candidate logic if there's no full block or
+> > >   rr->min_align > align (the latter is due to pre-existing problems
+> > >   elsewhere).
+> > > - If no candidate is possible, return right edge of the empty res
+> > >   (not strictly necessary because one of the candidates is at res->st=
+art
+> > >    and the caller should use large enough align if user align is pres=
+ent
+> > >    but it doesn't hurt either)
+> > > - Refactor pbus_size_mem() to support the new gap calculation
+> > > - Reworked gap calculation entirely
+> > > - Added debug print to sizing function
+> > > - Fix many grammar errors / typos / consistency improvements
+> > >=20
+> > > v4:
+> > > - Drop my own quirk patch (one approach should still be picked!)
+> > > - Use 1ULL to not lose bits in 32-bit case (sashiko)
+> > > - Copy avail flags from full_avail.flags (sashiko)
+> > > - Always return "resize" from pci_specified_resource_alignment() (sas=
+hiko)
+> > >=20
+> > > v3:
+> > > - Add roundup/down_pow_of_two64() (new patch) to avoid problems if
+> > >   resource_size_t is 64-bit and unsigned long is 32-bit + use __ffs64=
+()
+> > >   (multiple potential issues mentioned by sashiko)
+> > > - Do not print res->parent in parisc debug code as the resource is ne=
+ver
+> > >   in the resource tree (found by sashiko).
+> > > - Do not override user-alignment with the remainder moves (sashiko)
+> > > - Consider optional sizes properly when sizing bridge window gaps (sa=
+shiko)
+> > > - Move genoa quirk under arch/x86/
+> > > - Rename quirk's static resource variable
+> > >=20
+> > > v2:
+> > > - Add patch to cleanup parisc debug print (do dyndbg conversion)
+> > > - Add patch to prevent remainder tricks when alignment override is us=
+ed
+> > >   (found by sashiko)
+> > > - Do not use PCIBIOS_MIN_IO/MEM but 1U as min align. The former seem
+> > >   address space lower bounds even if parisc arch code misleadingly
+> > >   uses them for ALIGN() call.
+> > > - Fix res->end + 1 overflow case (found by sashiko)
+> > > - Tweak debug print formatting
+> > > - Reworked the iomem black hole quirk (now based on the bridge)
+> > >=20
+> > >=20
+> > > Ilpo J=C3=A4rvinen (14):
+> > >   resource: Mark free space assigned
+> > >   parisc/PCI: Clean up resource debug print & use dynamic debug
+> > >   PCI: Don't size or assign disabled BARs
+> > >   PCI: Use __ffs64() for resource_size_t typed align
+> > >   PCI: Prevent zero align from reaching __ffs64()
+> > >   linux/log2.h: Add 64-bit roundup/down_pow_of_two_u64() variants
+> > >   PCI: Derive aligns[] array size in a define
+> > >   PCI: Honor alignment overrides
+> >=20
+> > I applied everything above to pci/resource for v7.5.
+>=20
+> Thanks.
+>=20
+> > >   PCI: Place resources to either edge of the window
+> > >   PCI: Separate align/raw size calculation from pbus_size_mem()
+> > >   PCI: Calculate bridge window with optional sizes from scratch
+> > >   PCI: Move size/align calculation fully into __pbus_size_mem()
+> > >   PCI: Fix composite resource sizing
+> > >   PCI: Add debug printing to window sizing
+> >=20
+> > It looks like the following are basically restructuring and low-risk,
+> > so if you want, we could probably apply those too?  (They don't apply
+> > cleanly as is without the others, but probably fixable.)
+> >=20
+> >   PCI: Separate align/raw size calculation from pbus_size_mem()
+> >   PCI: Move size/align calculation fully into __pbus_size_mem()
+>=20
+> I think you'd need to take also (in order):
+>=20
+> PCI: Calculate bridge window with optional sizes from scratch
+>=20
+> While it changes the calculation, to me it feels low risk compared to=20
+> the main fixes in this series (the placement generalization and gap=20
+> calculation). There is an intentioanl functional change but it's not=20
+> intended to cause significant change in the calculation results which are=
+=20
+> the most important thing, not how we ended up with the numbers. There may=
+=20
+> be some rare corner cases where optional alignment is more accurately=20
+> calculated.
 
-A count with the top bit set is negative, so the size_t multiply moves
-p backwards, up to 16 GiB below the message. ceph_decode_need() cannot
-catch that: ceph_has_room() checks "end >= *p && n <= end - *p", which
-holds for any p below end. ceph_update_snap_trace() then reads realm
-info through the wild pointer.
+Hi again,
 
-Opposite-signed counts can also cancel out, leaving p back inside the
-message. The sizeof(*ri) check then passes, and the split loop reads
-split_inos[0..num_split_inos-1] past the end of the front buffer.
+I looked into reversing the order of those two patches but size=20
+calculations just become too ugly for me to bear (effectively duplicating=
+=20
+the calculation in __pbus_size_mem()). So it ain't gonna happen in that=20
+order with my Sign-off on the last line, sorry.
 
-Treat both counts as u32 and check that both lists fit in the message,
-using saturating arithmetic so 32-bit builds cannot wrap, before either
-branch moves p.
-
-Reproduced on a stock 7.0 kernel with a fake MDS. In the non-split
-case (op UPDATE, num_split_inos = 0x80000000) ceph_update_snap_trace()
-faulted with the cursor 0x400000000 below the message. In the split
-case (num_split_inos = N, num_split_realms = -N) the split loop read
-past the front buffer and faulted in ceph_handle_snap(). With this
-patch both messages are rejected with "corrupt snap message from mds0".
-
-This issue was found and the fix written with AI assistance.
-
-Fixes: 963b61eb041e ("ceph: snapshot management")
-Fixes: 4cafd0400bcb ("ceph: force updating the msg pointer in non-split case")
-Reported-by: Michael Bommarito <michael.bommarito@gmail.com>
-Link: https://lore.kernel.org/all/CAJJ9bXzUcYt5hT8ejxbFW0QwwHdQS=N_RmG8ZnU07=E2_L_P1g@mail.gmail.com/
-Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Notes for reviewers (not for the commit):
-- This takes over Michael Bommarito's patch from May, with his agreement
-  (https://lore.kernel.org/all/CAJJ9bXzUcYt5hT8ejxbFW0QwwHdQS=N_RmG8ZnU07=E2_L_P1g@mail.gmail.com/).
-  It follows Slava's suggestion in that thread: one combined size_add()
-  check over both lists, done before either branch moves p.
-- On the points raised on that version: it does not change the loop
-  variable i, and the counts become u32, so a negative value can no
-  longer move p backwards. I have not added a KUnit test. I'm happy to add
-  one in a follow-up if you want it.
-- Found and fixed with AI assistance, per
-  Documentation/process/coding-assistants.rst. The fake-MDS harness and the
-  stock-kernel reproductions are available on request.
----
-Changes in v2:
-- Add the missing Signed-off-by. No code change.
-- Link to v1: https://patch.msgid.link/20261209-ceph-snap-split-bound-v1-1-ce0da5859be7@jamessawyer.co.uk
----
- fs/ceph/snap.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 895968ab6a1f..d9771856fd66 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -1030,7 +1030,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	void *p = msg->front.iov_base;
- 	void *e = p + msg->front.iov_len;
- 	struct ceph_mds_snap_head *h;
--	int num_split_inos, num_split_realms;
-+	u32 num_split_inos, num_split_realms;
- 	__le64 *split_inos = NULL, *split_realms = NULL;
- 	int i;
- 	int locked_rwsem = 0;
-@@ -1051,6 +1051,16 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	trace_len = le32_to_cpu(h->trace_len);
- 	p += sizeof(*h);
- 
-+	/*
-+	 * Both the split and non-split paths below step over the two
-+	 * lists, so make sure they fit in the message before either
-+	 * moves p.
-+	 */
-+	ceph_decode_need(&p, e,
-+			 size_add(array_size(num_split_inos, sizeof(u64)),
-+				  array_size(num_split_realms, sizeof(u64))),
-+			 bad);
-+
- 	doutc(cl, "from mds%d op %s split %llx tracelen %d\n", mds,
- 	      ceph_snap_op_name(op), split, trace_len);
- 
-
----
-base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
-change-id: 20261209-ceph-snap-split-bound-bfc7be5cb0a6
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+--=20
+ i.
 
 
+> These three do cause me some headache as I've some follow up series (so=
+=20
+> many that I've lost count by now) stacked above as they conflict with=20
+> these three somewhere (or one of their deps conflict).
+>=20
+> Trying to prioritize the pending work to get the more important ones sent=
+=20
+> first from those which relate to some only half-real corner cases (mostly=
+)=20
+> sashiko comes up that are nice to fix but not that urgent.
+>=20
+> Thanks again. I was almost there to send you a ping but got the first=20
+> applied mail right at the moment I was already writing the ping.
+>=20
+>=20
+--8323328-1887253448-1796826506=:1170--
