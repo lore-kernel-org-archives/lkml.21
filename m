@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833526;
-	b=UeycCTkDXm+W3XHjTiJExSSd1DLAaQho1ZLte/6cXlHT26svj8sjBM3uaxhF3S22OVNr
-	 Z36bKamUKOjAdGYcZ1eSXxL/HsOBYZ4VX2pSDyGVdgDuqoeENP3VXvBGllaB6jd3xG7uI
-	 zpRhbE31ltjSc4tNORh3xNcBqHNsZK11MM/kdn1kwIEalCmQITM0Y16q2fXVw4AMRBRve
-	 +26YcjuQlnLnEsCOvA5o5VKEQ1BInZShEYsS8Rbc0luy7IVcrUMGxAPybQxEvNWh9X5M2
-	 JEdSTcbcHrtlqByXL6dTO2wo3otMMR9+ECxWp9Gz/Sr7NPgArhkvO8rJa0NtHXFaJMw==
+	t=1796833541;
+	b=mYEUS27Iv7slYpgDN+CVpaACrXA0efjl6tOllOlwrhSkXIgYHqn/BfcvF1D1en2EN+4T
+	 jnnDRJkpih+N0KLQyCv33RcvSVaTfqUQWPyuxum5d8bYZU/0erP0tz98HaWbeEodVN/2k
+	 YeFx9c7Ek2KXWs/iKMkaXTgVO4JB2GGBPFR2tn/RViSSLF5/jH3gL2HriUACH5LRcCkpE
+	 20o1v+UDw5GGCC22FB1Os800zokRRTyyL11fS8I9D9FbEixxvxefpji05HOPzh2MyKjDF
+	 8LXcFo235aEclf4aOFX7wANsJ4aRVeVJt0DtJ/cRcldwoE+FT4fm6if2oK8CGfUj6Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833526;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=y50MyCXj+9wStwzuSji50l0PS7Wk3ph0bNLHUigE0NA=;
-	b=BfAbIuB9ChFfbdBrUsLNrzG8ud1ZTBpVUrtaaLBPc/X24vghm4wQ3Z2DJbQo8pNB5sRn
-	 QyU96XyaihGeN04CnDLPO343N3eVVmrCtumh+/pNTaCKobHLKavaYNstiTrouYS6rXZ40
-	 jR3vn+3iC0PfAc1jjpI0rRMGdkxuCM+RCG2IJKt2w6wR1vUtulsxqqz23H5cmOQXQ0YhZ
-	 S9+3hV+vJcr8pXO8eP2GwXXkKZwJm1JMvhytpuuhyDRh544HDfWfVVHkmKWxDDvbzHod6
-	 gY35mNftoHsPirxNgB93Ukai3F3aHlmzg+IVXjNGmJiasMfL5vYFhywPOIVhcSkYhog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833541;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qZR5Kc69+HBGmmJwGEmypqqGN5dOxnz6WhqS9LE4hSE=;
+	b=3TJIT1mPlce6jAUGwaFnTFJHN3RgiDYc5CCde6hRPvJqd7fF2U0ZbHc7F4Kl6usi6pln
+	 TtUaoQocHJ4+EnUWqW8mWBW9kqcdt9p3oTK/yMzDORBVcrWVMXU6tD/Irj9hmCKZ1fMGd
+	 ArCNXK7u8EqsvF9rQYIg+Su+8AApFRVw+0GYFfbPqCBlmU0xCXrNpVZk9aogjczxHMKvr
+	 SnACZ2beRuZzV7wqEZOnY6nDqJB+79qCGICADHgW/5SS9rQbZqcPtM4a9ldLEFNG1m++o
+	 sqbO02zPhaqKGH2YoUIojjd0zP/FZUTSFm4ESS/TWtyvmImHf5ES62Zo0fJtiqMYHSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qM+aTfAo;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C41F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:25:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C41F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=YhcIDdNk;
+	arc=none smtp.remote-ip=209.85.167.182
+Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AADC606A339
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AADC606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qM+aTfAo
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7BBDF143D;
-	Wed,  9 Dec 2026 08:25:22 -0800 (PST)
-Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E3383F7B4;
-	Wed,  9 Dec 2026 08:25:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796833525; bh=Rd/Nv/N1TS9DVykOkpFTJng8sVwQ7x93EDAS1RgVy0Y=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=qM+aTfAo5XN8bmHff0ovdADxCv1Mg5OuoV1qZBu+D2xCQexAGY5DU+y9H3xvIP9qG
-	 Uy1BpSwAHp5i4VNxdRBX8j+Q6TA44JHgYFNhwQLW0vjTbFFTZim96o4ipLjZb9fu9F
-	 grWmDtwt3rrMnMCsF8iiyfH8fi4R9Ll51/Tz9U5c=
-Message-ID: <b1fd3223-5a6c-43ef-9e90-4078ac506938@arm.com>
-Date: Wed, 9 Dec 2026 16:25:21 +0000
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=YhcIDdNk
+Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-4b190cdc9feso667897b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:25:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796833540; x=1797438340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qZR5Kc69+HBGmmJwGEmypqqGN5dOxnz6WhqS9LE4hSE=;
+        b=YhcIDdNkhEAT8sgoSkgFjqH3XfEIdO6DFlHM00poNEHWUTB2QkxqDO/u/kb9Ut9Djm
+         DMdpyvW2OvOes7qalmVOrbFzrHdwKnt6pMyxTre/Ylw0cZGVwWK9qQ5iKnKKnc/d5uEi
+         79PIOKzlgJu2Uz8rR8lBOlPi9z2pnWgQKplv1SmKIAZfOxnNakDAaA2fGjWf+Keiotn6
+         waF+/htQQMym+yhDv830n1jLf98k3YvzQrZLg2lK7Od/ZJWo4ngx77AlUnDtyCFhJYk7
+         QueAD0bJbFIs1KvfQ0im20tNpeGRXSx5oE2lRlQ+McnLr5P4QvxQ1/ZCRFmvqGHAsuhh
+         3ivQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796833540; x=1797438340;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qZR5Kc69+HBGmmJwGEmypqqGN5dOxnz6WhqS9LE4hSE=;
+        b=Xa7h44XLq/CTXBzA0JK2ZCCL4YK8oIFwklwk3slQWvKnv0C+VfbpZ3EFvADppgBv50
+         OhSR1dngmHkvQF5F8d5BOxeJsNMy8tzTgLr6P1vww3IYUyRTwADyel8bCda9jNyZiJvo
+         SMt+Hn8ovihsRUqDeBI4PXg37TpIocafhbHpCFwN/fGFQaflzVMcYNbVzKOELFvPGjVC
+         uJtc4LNrO7k8W6eWPlbY2nHZHxkE73QMzpgRj3b9sqB4NIanGrNaTMR1FsImyedbm4CF
+         HicdZSmQU/IeKCOdSvL5ZUHdZ7baNf6KcTYuVu/Y1ntPtWEi5TYGIIiMmy/GOHFt6UTx
+         t/kg==
+X-Forwarded-Encrypted: i=1; AL+hErHesQM1vFXuctenld2NhuoCdYB7oMIEEZkf9wQ0x5QYCT5vx9LOu5e0og/cTbVFMcbbqG9QU6rAmEPbK7U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z87b2UGGxuR2JQMlOpPlhCQhNYyLUxgmPoRafRHynRjIM4IFxPf
+	vwdJGE9sempNlk+IjPEBqk7XuB/7a6fQ01+CUfBzm+qJ90/oNdsCDeLhCPAjsZOXA0g=
+X-Gm-Gg: AZFdTZdvcY1O5oScQpQZH8qkIrKsX8b8if/17HYc9fLrMMzhbU10IlwTGmnHJ/2YJ/P
+	4Ur5ia8u2ExuaD2uDoj+weMJX02a0JGyuLmyYq2L7PsyJxYWktxVA3lr8jEzzp+TW8rf9HLt5zN
+	A0ZB1ipvZHDSyIFhhlqyhaXIhldiF7B7tLh2cL0Pbdl0c7WUNIDeh2h0p9AMrBiF+FPPPd59CZv
+	z/xnxLHG3oSSEIDii5FtdqBeABCK7ZVvMObnFf1B18E3WNU+wgtz0Z+N8qgIyJUVW0nTHGGKd8j
+	MCD7PRNF59EpVeU/myETGWAacU1e0daKGVPT/YtgIEBOX6IX7S1CDmJ64UN7dFWzbg81nWiMHKG
+	2Jntriy1qp/Ta7kUsQDTj0VyrHdd8Uttzm4vhaDVdjnAGB+xfBFLg/wthcGDXB62mM2d9ppyu3/
+	qPv7u32dSo5vM95UuDsfDt3QOvevyVj2xfURukg2toH9E1Bi3e5Q4jWUP76YewIY1BZOHzehEES
+	46PgHtGaG9GZv8RddvFWAcyWmXvmBjZak6GXkMz9oZJkv3al6TXUV2ahs3Sqt66lKa7q4IVCF7f
+	2Bpd1JprdilQJgQvnJKmixS1pJVEsxI=
+X-Received: by 2002:a05:6808:4705:b0:572:98b4:9c67 with SMTP id 5614622812f47-57f93f2653cmr2596222b6e.53.1796833540227;
+        Wed, 09 Dec 2026 08:25:40 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f9609542dsm1928570b6e.12.2026.12.09.08.25.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:25:39 -0800 (PST)
+Message-ID: <82563915-b13d-4846-85b7-34ff42833790@riscstar.com>
+Date: Wed, 9 Dec 2026 10:25:38 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,66 +93,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 09/13] irqchip/gic-v5: Clean the allocated linear
- device table size
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Timothy Hayes <timothy.hayes@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jonathan Cameron <jic23@kernel.org>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com>
- <20261125-host_gicv5_fixes-v4-9-0469743c47d8@arm.com>
- <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
-Content-Language: en-GB
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-In-Reply-To: <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
+Subject: Re: [PATCH v4 0/2] PCI: of: update endpoint ranges dynamically
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: bhelgaas@google.com, robh@google.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org, daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261105212412.591931-1-elder@riscstar.com>
+ <axehCAXfsI3j_eNP@debian>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <axehCAXfsI3j_eNP@debian>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 02/12/2026 13:34, Fuad Tabba wrote:
-> Hi Sascha,
-> 
-> On Wed, 25 Nov 2026 14:40:31 +0000, Sascha Bischoff
-> <sascha.bischoff@arm.com> wrote:
->> When the linear device table exceeds the kmalloc limit, the driver
->> caps the DeviceID width before allocation but keeps the original size
->> for cache maintenance. On a noncoherent ITS, this cleans beyond the
->> allocated table.
+On 12/8/26 12:18 AM, Manivannan Sadhasivam wrote:
+> On Thu, Nov 05, 2026 at 03:24:10PM -0600, Alex Elder wrote:
+>> This series fixes a bug in PCI devicetree handling code.
 >>
->> Recalculate the size after capping the DeviceID width.
+>> If a PCI endpoint function is represented in devicetree, and it
+>> implements a PCI endpoint bus, its ranges property must be created
+>> dynamically.  This is because the PCI function's BAR addresses are
+>> assigned during PCI enumeration, and a static ranges property cannot
+>> assume a particular static BAR address matches what was assigned.
 >>
->> Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
->> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
->> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
->> Cc: stable@vger.kernel.org
-> [...]
->> diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
-> [...]
->> @@ -594,14 +594,14 @@ static int gicv5_its_alloc_devtab_linear(struct gicv5_its_chip_data *its,
->>           * kmalloc limits so that the system can chug along with a linear
->>           * device table.
->>           */
->> -        sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
->> -        if (sz > KMALLOC_MAX_SIZE) {
->> -                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE/sizeof(*devtab));
->> +        if (BIT_ULL(device_id_bits) * sizeof(*devtab) > KMALLOC_MAX_SIZE) {
->> +                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE / sizeof(*devtab));
+>> The solution is to dynamically generate a ranges property for PCI
+>> functions defined in devicetree that implement a PCI endpoint bus.
 > 
-> nit: the device_id_cap line only changes whitespace. Better left out
-> of stable fix?
+> Irrespective of the binding comment I made, this series looks good to me.
+> So FWIW,
 
-Done, thanks.
+And irrespective of Rob's comment, I will be updating the
+binding to remove those double-spaces.  I'm going to send
+a new version of this shortly.
 
+If we can agree to defer updating "pci-ep-bus.yaml" (and/or
+another file under Documentation maybe), I hope this series
+is close to acceptable.
+
+Thank you Mani.
+
+					-Alex
+
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 > 
-> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-
-And thank you for your reviews!
-
+> - Mani
 > 
-> Cheers,
-> /fuad
 
-Sascha
