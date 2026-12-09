@@ -1,114 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827066;
-	b=LkN1NEr0PbTs8wrLn70hQaHeBiq8qGAhSQ8fDkCItEYW9HPZiVOBb0Xw1RYWyBWPyQ+p
-	 RnZdkoy1fqhi6qdowjYqPykqUcn0PFmK7Vx7XaJYMwVDZUHRX+yvy/TbbUWbEJJMpmamX
-	 seF7zadTLRZGRpY7yibnozkPv58HflUPzqUa4dqbH6Qqr7S3Dx4u6WeFkSHj68OG/eO16
-	 a906Wb9M3VTfwrKJo04+eVBXySLGl/Pi1Yty8gnh8bApx+JmgXT+mxXvVAsMK3wkB+2Ge
-	 mmn82ED6Jo6AIEst0l0o9hKJvr9ZqqnJXOFYNJvDHHKrAgrochCS8DEXjc4RWCxZINw==
+	t=1796827094;
+	b=xolOOKQFcNkHUjtC1/JssmOiwsT0TkYusXKxet/8yKu+6WDd9xlfRclyr1YtxlTjmj0o
+	 0TU/dk/mJs8+nXSIWJhUhXS2YKBkGOSstWIHuDVIdQHHqB5K2aZMafCZYBiRIm+rl/mI4
+	 UOOXw/G6E/5846XLKB/KN3AmebBaBDED9jAbLhgKM4I7/9ndfkpRn9U1rhwQlVZ7yZqIW
+	 1lBQUjJxw9n8nNB1doKun4SzhI7DWvJv2WHrASglO8F/b8Zcff0ASF6YE36oqQqPvpEAs
+	 ij1HQzsiBlYDLurQuGi146lpyJfeDpuoVzSdz9LYeEn9W1BJ0crUS+z/QgQvHazpZVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827066;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cUUOUmu3SIXAWvJm6qrTJwzIgxi5JtfJ0R8lw6SiuDY=;
-	b=3SPnYnBZfrC3pjp4oBtKgvzg870NpzGW8K2PqsDOMVHOI9tzW/G/EQ03LThEm9eS8IZg
-	 b8SwRvMl+Jf4Zz3L7Qbi5ZHOlGRu5AD/ylCEbdZaZarHVx9U83ZtTB6olw5q8MaBKxTfD
-	 QJFWD6ZWUntBTONhtOvYTb7K/t7IcYABq7g5w6C96ophMVV4q/lpP5tEfupYpXF9ESOcZ
-	 0EgdJQtWJe1EvgjrXkII9rAhNRMXeJc5A1e8jT0CoXyVcUzlkY2fGWVCV1bt+unjO4a6O
-	 XtlO5JZRXGgiGE3iMvppTu6eNbA4cUWSiZlonknrSQuWhYqj7CVqvO2Y+19/EePA0hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827094;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=o3UHEwY3wDaWXb9CVfxJV3uaoAChQWcOv6Eie31Sk2M=;
+	b=mVDOz4fzISpwEgEu2uEsmY+ouu0RCKeXvPwgxOWkKX3maDKoFvOx7F9q1+E9PsGDBE9V
+	 K6e9FLvB1Y6oSmSeLC53L+5ueZkGEAg7y9+1TeEWLR16LPs4LMXRrWfVEyhSpDzkXgIL/
+	 krv+8BN0dEGyilaLwMPvtiZV5lHI1HxcDIf1Age1YWr8hUH3lBc8unijbsdNYKyOifATP
+	 6Vgbslk75c5qNGXam7NDmqK0t68dcX1pL18NzilS4EOAnOdsWlN/Sg6Urwkj6u5FqKMTX
+	 VJoXh8raDXZkenPrt+Lo3dCoVUz0NgWYFqvn6BUxzTd76zSGUY+Sgsu1syP4AJyA8jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b="IWkYB/gx";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="P/3vUC6h";
-	arc=none smtp.remote-ip=202.12.124.157
-Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CCA606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CCA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C49B2606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:38:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C49B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=IWkYB/gx;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=P/3vUC6h
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B56687A0137
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:37:44 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Wed, 09 Dec 2026 09:37:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm2; t=1796827063; x=1796913463; bh=cU
-	UOUmu3SIXAWvJm6qrTJwzIgxi5JtfJ0R8lw6SiuDY=; b=IWkYB/gxpVnay4Suos
-	pBLlZuQRHnLltq3xAaI38+YaHHuUiYKvjG/qd2ffItZewUeP0lc157AUZp3KMTqk
-	9GmS4UhO4bfVkgP0ixj+PBTMpJoNQknAIfFLG84hMqyXkx8S+EGGQjQlH778nbEu
-	I4bNd6JA0zNRDo6eLhgWus2kQBmnfsDY78VAVdFyuTDhiewHUQyupzG6dtfhm3/v
-	8HsSr5rI3wau3Fnr9ki8yCfakHO8maTPNhpBBJx8jLvP3beMErYWTfZwxSSj3IOt
-	LaO21+Q6svsf1H6eDy5uezTjN9uzyaXwPhQQyCGYZV8Hc44Qwv7RT3TiFPhR69/Z
-	5HBg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796827063; x=1796913463; bh=cUUOUmu3SIXAWvJm6qrTJwzIgxi5
-	JtfJ0R8lw6SiuDY=; b=P/3vUC6h0SQkADIFXlLFfg4Wi/32r+QIOh36Po4259sp
-	B2ecMZp5JVfWs9ZYXAtlwj96c3U8FRTAx4FLQLSdFKd7qwLco/YBB+eXEF+PY2KC
-	xXS9aZVKtb8OKR/gZrQ1OF6aSimJ3mt+diSUQ2L1hcTw/XxfnbieQXg2qnyQqu7B
-	qJE+VfMBugnmMdCZporCRTSDoXyHMRk359/Ub7DiJ32ikmml934iKUVksV6jviGE
-	H5H5MxmkHOa9WQVuRZd7FabLADU7gXmDMx9AsgK3j6HFVT7wWLzo3WRU7qTzlG0s
-	z4rAXPUBZDC5MHicwS62E4ckl7pLwidBoM4cO12l0w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796827063; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:UkySsLsXKfxXVvqr8fwvT0mrAa8RjWMIt1V32OC+VNqxhin
-	LaXpeKls9YNU7irw8k26L8BQDFEw98AmO2eWmpT+6jhgSWamG4t/cv+nJBPq78bh
-	+vMU7E6UmqfKu/Yewn0igcK+gOHt5wW7A+ZDNP9CVltar+X/mJSKfoJ7jvLarzsL
-	imWi1erAg0FtChm7O8Koe7feufPygwMKzkPyaRM9QJu5SJ6JitW6yVcR5HcMKLOp
-	D0tfInGLXkonb2EPz4eW+JCNz5bJN05Xnsg895yeZaVo54lGozv9bLLIBQZLrv+M
-	MpiolLukmnLoHOnPZTjb8uID5RGJnbnn6SI8qKQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:Ykk+MmijCaxNcfvLoBabXYiboD9acQKBOGxGvBu/FsA=:dI6CbqRGwhBW9HYDMSidlGa/0e+L7Kq+k8WVgcq19cE=;
-X-ME-Sender: <xms:t2cZay64s0zchnVkglcva6ucA3dk5NIj_DsZdywgfyCZaQ9XSkKybA>
-    <xme:t2cZa9law2GVRo2E9X7r652iX9cPR9i56OFt4UvqGi_G6_EDHVqptUdRRF_4tjnfB
-    GplVci0jYGWHu--j9WlyCtnvIXXO0Fk6zEcwZUPVjrAu82fLeOzLFAl>
-X-ME-Received: <xmr:t2cZa05V1w4XZs9rlACd0_zY_l31dnbKMvpzFgyBP4xXUbITpRgUlX2aIlzGsh_eHcKcXxF_4v7xqMlhtvVzD0I9UzADN_eAhiC2>
-X-ME-Proxy-Cause: dmFkZTEshcILIzVvU44ffYMPaWMqQUgfMfFY1x1VvfNRi94LktNKqafeKkw8CPFlby4Jiz
-    DqNk8GQAsPEtvZfHJSHyCFKGKHlDoz1IOEftY9nQ06TjIbKvWNslC0eka4r62IYppTehZj
-    Eu2vAiv92n7puVSZHS9wJOyP9UqE97sz3kjaDWaik8RYXmwDdLbumvRZAGInDzeYQAFZcw
-    2UnQWJpCV+gGLjdD1KzwYi+ZPE9TUAL+UE/rjVgCAJAOQBAc1EZcYmm0TJIucYRD/A6M5M
-    teg7cTfrbHYGXwlbFnpX5lGPIerT/w239kXfdq7JFhHd3bZe+Km2r07k2NZUB9fPTAgXEq
-    uPXAIA/mhAFNrnoeJXLC0jeZoIQP2Vk2acv3XEqC9hLHKaGCjFwC7t1tAF3z0n906z8fal
-    ZXoUoxl4lAyOdL2fmAa9ZQ+vkOxg7jYzK0z4R6b7kqYGXPwnHRv87TOhVFODnD8OgfvyU2
-    R3s9C6d65NHoSA0aiME/UjCcE6wsrR5Pj7kEjhq2qBTsUBpP10QfYw31iq7c81lTF1F27i
-    +pV2VcYdy7I8XfqVTe3z+mYuMJiVqEwtHCk9O7gJvFP9q7CPUWO9hlT7aiKqmDhi0TJVTz
-    0xrCBFY3nz20K/IH0biqwU0oFQGLTrkjgWeJ4Xhay4k7NhLHaThBZCFhpqww
-X-ME-Proxy: <xmx:t2cZa-9bqmkxd4PMLcdDToT8xfhBFYQyLbK7yovQp6kcNNIvI9o1mw>
-    <xmx:t2cZa8g74hJfmxJy-5G_Awq-K5CSZ-TtaK2zxFK7DYU1TUikjdgCRA>
-    <xmx:t2cZa06jS_lLulqfcBG-cxmyVSaVK4xNgT2yaZWxD-WEWWQZ9e2L1A>
-    <xmx:t2cZaxajrKA6fc8s9QMC6LrnqA6WQFrK9ENdD1OYEqUyDwFNdQ0JUg>
-    <xmx:t2cZaxxCTDU5XeI4qF22jw1iutPTCK2eptsmcxnJWgOiXPMv7Yz_52ri>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 09:37:42 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Date: Wed, 09 Dec 2026 15:37:33 +0100
-Subject: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6B801476;
+	Wed,  9 Dec 2026 06:38:09 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E1CD3F7B4;
+	Wed,  9 Dec 2026 06:38:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796827092; bh=eyJrHOZ2argEQhQLnlPcM4KroSb9Y3b3Cxx+wYQ7PRs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=HV6Bq2+iwSxjWzDukhQeFO5S7fB+B081u0wulRLXmOIaBaWZ9mVFAP8bLjIGJFcfw
+	 lgIjV3ocoIv4ZDoxy24KPjVHVkTMsXmfEERbPFxognR2IIfLKB1gSko57Np0+043wh
+	 gUBUgek141wW9lambsG4LV8UK1uygG2h2NHksDAk=
+Message-ID: <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
+Date: Wed, 9 Dec 2026 14:38:09 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,98 +53,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwA0KuUfFtoMhDWq4wRrIkuP1FaNxTx7
- gPfAd4JTatpgxxOqPqzZotDDtgFGD+DzxpNIAegRD1SesZiLrM687h8fVPhcvC6VZ5sj0iSBnw
- UJRToAqxVJ9vv/fW+rj8/sTM2bQAAAA==
-X-Change-ID: 20261209-bindgen__counted_by_ptr_fix-12d0a13be21d
-To: Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- rust-for-linux@vger.kernel.org, llvm@lists.linux.dev, 
- stable@vger.kernel.org, Janne Grunau <j@jannau.net>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2595; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=dI6CbqRGwhBW9HYDMSidlGa/0e+L7Kq+k8WVgcq19cE=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmzJ9C1yxS2Lror6hjV7zzH9tUxm472nTnHqhTvrrcz2i
- mu2TbzRUcrCIMbFICumyJKk/bKDYXWNYkztgzCYOaxMIEMYuDgFYCL/jzIytPQenqy65nfiNXbx
- Xx3rJZdv6zkdo9B9ZKny0ZInWeVbvRj+cB/d75xmaSjOtNYsyPL3sTvS2kesv069tf/Sm/UfbX9
- 6cAIA
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
+ syncs
+To: Marek Szyprowski <m.szyprowski@samsung.com>,
+ Juanlu Herrero <juanlu@fastmail.com>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
+ <CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
+ <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
+ <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-rust-bindgen fails with "use of undeclared identifier" if the counter
-field is declared after the field annotated with "__counted_by_ptr". This
-became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
-attribute to channels in struct iio_dev") added
-__counted_by_ptr(num_channels). The num_channels declaration follows
-channels and results in following error:
-```
-include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_channels'
-Unable to generate bindings: clang diagnosed error: include/linux/iio/iio.h:663:56:
-    error: use of undeclared identifier 'num_channels'
-```
+On 09/12/2026 8:11 am, Marek Szyprowski wrote:
+> On 05.12.2026 00:07, Juanlu Herrero wrote:
+>> Partial syncs may search many hash buckets. Track a conservative size
+>> bound per bucket and skip those unable to contain the requested range.
+>>
+>> The bound grows on insertion and resets when the bucket empties; ordered
+>> map/sync/unmap lifetimes keep it conservative. Bucket locking orders
+>> updates even when later insertions do not change the bound.
+>>
+>> Use the full lookup for overflowing ranges and retry failed searches
+>> that skipped buckets to preserve diagnostic selection.
+>>
+>> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
+>> ---
+>>   kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
+>>   1 file changed, 47 insertions(+), 9 deletions(-)
+>>
+>> diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
+>> index f5605ac800fbe..e9d72e7dc5e82 100644
+>> --- a/kernel/dma/debug.c
+>> +++ b/kernel/dma/debug.c
+>> @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
+>>   struct hash_bucket {
+>>   	struct list_head list;
+>>   	spinlock_t lock;
+>> +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
+>> +	unsigned long max_entry_size;
+> 
+> This should be u64 probably to match the type of entry->size.
+> 
+> 
+>>   };
+>>   
+>>   /* Hash list to save the allocated dma addresses */
+>> @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
+>>   						   struct dma_debug_entry *ref,
+>>   						   unsigned long *flags)
+>>   {
+>> -
+>>   	struct dma_debug_entry *entry, index = *ref;
+>> +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
+>>   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
+>> +	/*
+>> +	 * Wrapped ranges and misses after skipping buckets need the full
+>> +	 * lookup to preserve diagnostic selection.
+>> +	 */
+>> +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
+>> +	bool skipped = false;
+>> +
+>> +retry:
+>> +	entry = __hash_bucket_find(*bucket, ref, containing_match);
+>> +	if (entry)
+>> +		return entry;
+>> +	put_hash_bucket(*bucket, *flags);
+>>   
+>> -	for (int i = 0; i < limit; i++) {
+>> +	for (int i = 1; i < limit; i++) {
+>> +		unsigned long max_entry_size;
+>> +
+>> +		index.dev_addr -= (1 << HASH_FN_SHIFT);
+>> +		*bucket = &dma_entry_hash[hash_fn(&index)];
+>> +		if (use_bound) {
+>> +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
+>> +			if (max_entry_size < ref->size ||
+>> +			    max_entry_size - ref->size < min_offset) {
+>> +				skipped = true;
+>> +				goto next;
+>> +			}
+>> +		}
+>> +
+>> +		*bucket = get_hash_bucket(&index, flags);
+>>   		entry = __hash_bucket_find(*bucket, ref, containing_match);
+>>   
+>>   		if (entry)
+>>   			return entry;
+>>   
+>> -		/*
+>> -		 * Nothing found, go back a hash bucket
+>> -		 */
+>>   		put_hash_bucket(*bucket, *flags);
+>> -		index.dev_addr -= (1 << HASH_FN_SHIFT);
+>> -		*bucket = get_hash_bucket(&index, flags);
+>> +next:
+>> +		min_offset += 1ULL << HASH_FN_SHIFT;
+>>   	}
+>>   
+>> +	*bucket = get_hash_bucket(ref, flags);
+>> +	if (skipped) {
+>> +		index = *ref;
+> Nit: Can we avoid starting the retry from the same bucket that has been
+> already checked during the first, failed scan here?
 
-This is not the only occurrence of __counted_by_ptr annotations followed
-by the counter field declaration in include/linux/. Work around this by
-expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
-does not seem to make use the attribute.
+Hmm, in fact maybe it's simpler not to view it as a conditional "retry" 
+at all, just an effective reordering of the search - we do one pass 
+scanning just the buckets for which size <= max_entry_size, then a 
+second pass scanning just the buckets for which size > max_entry_size, 
+and in the normal case we simply expect to have found something and 
+returned early before even getting to that second pass.
 
-Reported as bindgen issue in [1].
+Thanks,
+Robin.
 
-Link: https://github.com/rust-lang/rust-bindgen/issues/3570 [1]
-Fixes: 150a04d817d8 ("compiler_types.h: Attributes: Add __counted_by_ptr macro")
-Cc: stable@vger.kernel.org
-Signed-off-by: Janne Grunau <j@jannau.net>
----
-This seems to be the least obtrusive workaround for the bindgen issue.
-If __counted_by_ptr had a #ifndef guard it would be possible to override
-it without source code modifications with `-D'__counted_by_ptr(x)='` in
-bindgen's CFLAGS.
-
-This currently not a problem since the problematic pattern is not used
-in any of the headers bindings are generated for. There are downstream
-drivers which use bindings from linux/iio/iio.h and there have been iio
-related changes submitted to rust-for-linux recently.
----
- include/linux/compiler_types.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-index c5921f139007..99c1c24e03b2 100644
---- a/include/linux/compiler_types.h
-+++ b/include/linux/compiler_types.h
-@@ -388,7 +388,7 @@ struct ftrace_likely_data {
-  *   gcc: https://gcc.gnu.org/pipermail/gcc-patches/2025-April/681727.html
-  * clang: https://clang.llvm.org/docs/AttributeReference.html#counted-by-counted-by-or-null-sized-by-sized-by-or-null
-  */
--#ifdef CONFIG_CC_HAS_COUNTED_BY_PTR
-+#if defined(CONFIG_CC_HAS_COUNTED_BY_PTR) && !defined(__BINDGEN__)
- #define __counted_by_ptr(member)	__attribute__((__counted_by__(member)))
- #else
- #define __counted_by_ptr(member)
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261209-bindgen__counted_by_ptr_fix-12d0a13be21d
-
-Best regards,
--- 
-Janne Grunau <j@jannau.net>
+>> +		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
+>> +		use_bound = false;
+>> +		skipped = false;
+>> +		goto retry;
+>> +	}
+>>   	return NULL;
+>>   }
+>>   
+>> @@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
+>>   			    struct dma_debug_entry *entry)
+>>   {
+>>   	list_add_tail(&entry->list, &bucket->list);
+>> +	if (entry->size > bucket->max_entry_size)
+>> +		WRITE_ONCE(bucket->max_entry_size, entry->size);
+>>   }
+>>   
+>>   /*
+>>    * Remove entry from a hash bucket list
+>>    */
+>> -static void hash_bucket_del(struct dma_debug_entry *entry)
+>> +static void hash_bucket_del(struct hash_bucket *bucket,
+>> +			    struct dma_debug_entry *entry)
+>>   {
+>>   	list_del(&entry->list);
+>> +	if (list_empty(&bucket->list))
+>> +		WRITE_ONCE(bucket->max_entry_size, 0);
+>>   }
+>>   
+>>   /*
+>> @@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
+>>   	}
+>>   #undef DMA_ATTR_UNMAP_VALID
+>>   
+>> -	hash_bucket_del(entry);
+>> +	hash_bucket_del(bucket, entry);
+>>   	put_hash_bucket(bucket, flags);
+>>   
+>>   	/*
+>>
+> Best regards
 
