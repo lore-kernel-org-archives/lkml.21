@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796817441;
-	b=E7LHSs/3NC8IDaN8IZ2wPLiG+9WQrksH4hCRQ7ySf6FIQgGZpQNz/rPPQylMcMO8lddW
-	 JzCt1Vj5Vr+YbmgYK6Pwi9BkF0qmhp+ykER26Nuzin2k6DO4bm6MRHY6PHp+B6SHx2o8x
-	 TnrB6EQ4dVJtqZiwLx2A5lFVvr4cEZDRQymGWmze2e/FOsVfGWJR1c0UyWwAKWGG1HzYx
-	 oGgAfiX0eQrBIyEdHOPWG366pR1E2rR5Pv79X3S6R6O761enXQNct2PkKdLGxg3u7lZLm
-	 8uzJXt4vMe+qpXFClNzh8HxPTL+cdN1Q9JQVrxR9TjXjzXLQp4RfV8fSKG6RNlDPx8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-	b=i5Y+TUiH5wW/deBeckwLFQFEg9zI52Cw5/MW1ajgFzggz1BobBtOD1z+W7YN69VCHkHG
-	 bATw3M6/ZZeqipl/f0hsFNTEiOL14CVWb9lFuGPtjEj7H1HB8D+t3dDDd1vlEnJIQWLYY
-	 GKqxT5vuRSvscyNschBFlDCTPr3LymYInw5iKG7AMvxQmhLE3DjBl7xlPMX4cqDf0uD5p
-	 86Z7Ec0tec/hZGduWUtgA+wDZH3HeJjAnXO+9I9Le31Bj3jZJWuMGQWfM0VHfyCLjIKKq
-	 IGI7hKRxxxJ7xeBxOMriUTFP0bKqjdRhdxGM2Mz2M3OtjRoW8CvAIjL8yR6NKonb5SQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=H3aEZwaW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.47
-Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796817488;
+	b=OFZ/7bNckyiVXNNsm2o5UqvKoHm7SHeUdknpSZ4sx9J+/1Lz7zqmGidyjA1NlD6BCTpO
+	 Qu+DLZGORXvTx6Z7sQObFOoa8wPamoZjBemglVOOqvqrCuqg1bSyYAw2Pba3N9ViNTIwQ
+	 fKcw+1eCBcVCCg95mygxKI/k1cGY11tGn1USG9v6nFkgfauvUDWJFws0DFBib4E5ec6vU
+	 M4BLkPDLb1E3iF3NJVWMmC+9BjO51x86dajs//kQxQdafShcadkgtuyB+rG/A+rgoJ5Gn
+	 wENJoh0WKRAa92GP9c1HfFwiuxfOomI8y5mwFhI+26+C0F9zLdLGfDrBiYkQFaq31Qg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817488;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=eUFSqLVnbLjt/yTd8s5ufiBAZ5Jcnl/D3i2qWA99BTY=;
+	b=YRgzAlTLTOjs4pyrE+b6VrA2SImS4ab54G5rLlbVBPdEWpmd32p0MWOGZtCLRdY14JQj
+	 18ySQD2Co3WhyCSKL5sTCa6Dfgb5aZmJH3l/QEEbYowIxbxHVKUaMI3P+k7QzXXUsQcuK
+	 E9AKZHmX/fXJojKIRknDFvSY98WwMh/yYsB80l0RsczaOoiw/ruyqLsOWzftkIpAWcCWv
+	 uhrmzvbmpgxEzaNmMP1t0CpIQGbyY3iXlZg8T3ZbLjyda1T9NIY7Ie556qo6gQBhU4gH/
+	 2LUhmWQ0T5U+TIHT3q1TsUQYzcfWE2Nr8XOSTjHqvBrVJ1ffTyr1XkmyL3ISEwbawAg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVw7lUzz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C119606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C119606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E84B606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=H3aEZwaW
-Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71ad5f20016so481820eaf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:57:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796817439; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dO4PPyYcxmnbBCqcvTiBamBjdmPTTAv9Pguf+bV2U+XeV8rNEvYiyCQnnyycJ+pcNQ
-         iuGMYD4wmGpU3BHVE5PQM4LJXKgdbGpCtHVJxyDZ/+AMTjHi7EZtZ5KyQQiPwiLrJMxt
-         kZEncGL+cut+pfZSvKht3VAocg+hDMZHm6V3/x87ePRvzKIczLttGQboRtKrmIZpt9oF
-         rnwURAH0uWLP9CmasOJ4Pd8Khli82rxszHTeGe8XtGqB0igAiQEpuyYwhBYDXLedPk/O
-         0HNM0zVIcJYpby/nhaxEXGPHacfYZBBLIW9DKD5AjcyhK72KEM3pMm1Uq4rpQrQm+/p1
-         n2WQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-        fh=z8L8gLqQZAktaMijSNw46ZZHA5qJE6eQM3bCzMLCciY=;
-        b=m6eUp4Dznnkq8AxbLUYX+igWyWEeq5v4sUT3weiCquDqtCaIoHJXuezQpqr5Zp7f4S
-         tWKr0giGz27QEHFVIblKm1AYcbWnAgwfeg74VYvUvBY4x8gwL0mo73pzaLdKeZcwBTZC
-         ZwzPf9fyaC0JdRTmNdAhAXCbqAKf4IPb7SP5meKqbfXQ+Ezc16QnVzprVVsFFsvgkJ57
-         vNn3Ls1NS3vES3KBigrzBrLv8wG28LkPkNuJrni57dM8n0CJK0UCZyTKf6VJA6xr0tNO
-         Ydp4aK878MGA5AhjMBBbJ9U9yF0zfoHs7zs1SKsAEzBoIO+mxb8DGmHL6CGU+fsRud/5
-         8Yqw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796817439; x=1797422239; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-        b=H3aEZwaWUKbJa7yJmqGCYG/4oZFyJWnTjzZG7lHZkMd+esAA5g8LmsohBshOpgzkZE
-         M/I8Pl7WP3OoBZ+z5+9pdOlP3gvoikTe7YpWBE+c+rM0fh6OgqRAYvCDgvJkNviIxDj2
-         uWTrHAODAhCpHj08zsDrc7JTrfdXeoBDvgn6NKViVEww1AoSWaJDKD3ypWwRuABV0/gD
-         x6bGhuLHNMnW/Pi4MOf8fn8LgJMpR85R4iWCsJWSYeHIYJsamH/LhZqAh/+EGHAd5d14
-         BiB2PYG3EmeVwMrbUkF3i2aryp5p6tFlsT+v3buRWDIQRkcF8sfdyrqaAyY6n4Td+qpQ
-         b8nQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796817439; x=1797422239;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vIF2lwIwghGbzuFX5TUgN70pXuev5Fg4j74Z3iBccKM=;
-        b=JChTetrFlt/w5Lf6IwdYSjLyYydMOpQoel3I1dsIdVsDk0YveQ4Z79zfn/tBcTsCv/
-         YtVkMyJgY27v/FUq7GfV4anGOK8onhux843SsZWN9n7/+BXgWgmSG4sbVBMdYJftlCU/
-         pumcMN3uliNi6G9DdUI42mnUrUFx/drUIYYWS386Ct7nDZtT3eDBuwMq4W+qaKdgyC8d
-         uJMhGo1gf8zafDBAnXWnu0lMvCSVGUUZok1sy9I0Uc3gCSvb1pWKjMEQY67vhgvQNzDQ
-         P/4rFoklMkBmv0ZyvF4jMRJ2RbsSHcwuTgA4IVSpQOX/emO61EGGB+NxxTaY5uluOU1N
-         8KWw==
-X-Forwarded-Encrypted: i=1; AL+hErGwZ9LZzmXrfvAjCiApxWgOMF77gHl2AGsGfTIx6iB9CQGTKaJrDS+N+Qx/BZRSRCmhc8rPFiSjv51k7WI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lFRG2bKfZ1He/NL5GEcr/fr0IU9BMR311/yfKE/a+4npzZXuP
-	j0+FBxXcQzYA/KWxcBC+acYcR+VIFXa4i6qu3T3gbIApQ6Je0BEkIed5yn+MTjPA91ZUhEdz5ld
-	W5IHFYGkNukNC50qP8rvaVVZ9pyDJWvE56MQh1PE+7A==
-X-Gm-Gg: AZFdTZc0CWvoKutHKuoScRXW0jkpHt7stHmyBrx8/Oe+d4pZAEsBDU3wZg46M1eoh7A
-	tJAYk9BztRMr4VuzKW2AN/lQN3sK7IAQvCP/vMIZyw6PP9rjPWpjwH0U27OBAdCni6Mxe0623e9
-	kenLWSF/6bfVW8mpwWKJiHYMk2MSVBEz6vDnj++UOY0Frb0xv5aSgao57bvs+9gt1lDoziRalLy
-	G4q7znAify935L79H8K3fFhlZAVA7NpOhkjq+XUkbtUyPgS059txThnvZEV49G5IyMu/olaHGA6
-	Qo0NsrBzIf8QpZ6epDaFwQGIPFoXwbnkpUZg5uvT16E/zaprFq8lq8kYjIBSjmm4Xy7kCaTnrlD
-	0D37s0vP2N1fRgLXhrSp348QOwy3IzJgQlG2wVsdmZXU5SqIgdnv9EP1U9IjT
-X-Received: by 2002:a05:6820:61e:b0:71a:f900:5348 with SMTP id
- 006d021491bc7-71c299e08c8mr1724891eaf.32.1796817439250; Wed, 09 Dec 2026
- 03:57:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVw7lUzz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8AF91F0092B;
+	Wed,  9 Dec 2026 11:58:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796817487;
+	bh=eUFSqLVnbLjt/yTd8s5ufiBAZ5Jcnl/D3i2qWA99BTY=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=jVw7lUzzd4qmBv09ZqTzwolP/srfFLw3V2MHgFDQxk2IUkQuzZWpxwW77HcQiwe69
+	 7zMuuC2AoNQ5fHNg1JyCaZfUBHXluNhqRyF6zTlVzswaCYVa/oPXE8wq8Ht3Kkv4hL
+	 EV9h/AshyGv393fItZ+fWD0TCSELBWzZXuaGaO6Gm0OwFsIooNBtCpEeCw06J4co2U
+	 rxRavwbdxaOZX8cxLe5iUnR32L3Yov01Sm36Eoo28DXHQY8tv4nz5CPHtjCelQRLnS
+	 wLPTspOzkTPEteN8EqeKSif3+cqC95RZ2BzD880EnUivEsx4jQTQANDS6J9lmVY971
+	 tSWfRyOs4CiSQ==
+Message-ID: <c6a54061-f98a-44ac-8240-9d0bec63b192@kernel.org>
+Date: Wed, 9 Dec 2026 19:58:05 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,81 +51,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <20260807-counter_delegation-v9-14-58658104e487@meta.com> <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
-In-Reply-To: <af832d45-c73f-8ccc-45a5-d9e2633ef7da@kernel.org>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Wed, 9 Dec 2026 19:57:07 +0800
-X-Gm-Features: Aa3M54ql2QF5YK8pEuQSQgGpE-MHkRCmDJbsMaX-RCltfi2gVtSn3wbr5PFkGMs
-Message-ID: <CAEEQ3wm7LxfJMXkeGfuLc5u1Ni5a__2wOUV4kJZxCAJ2JGCxHA@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH v9 14/20] RISC-V: perf: Implement
- supervisor counter delegation support
-To: Paul Walmsley <pjw@kernel.org>
-Cc: Atish Patra <atish.patra@linux.dev>, Will Deacon <will@kernel.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
-	Rob Herring <robh@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, James Clark <james.clark@linaro.org>, 
-	Namhyung Kim <namhyung@kernel.org>, linux-riscv@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	devicetree@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, Chen Zhangqi <chenzhangqi@xiaomi.com>,
+ Zhijun Li <lizhijun3@xiaomi.com>
+Subject: Re: [PATCH v2] f2fs: stop checkpoint on pinned segment allocation
+ failure
+To: Zhijun Li <zhijunli.leo@gmail.com>, Jaegeuk Kim <jaegeuk@kernel.org>
+References: <20261022120833.1698722-1-lizhijun3@xiaomi.com>
+ <20261127011231.1564680-1-zhijunli.leo@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261127011231.1564680-1-zhijunli.leo@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Paul,
+On 11/27/26 09:12, Zhijun Li wrote:
+> From: Zhijun Li <lizhijun3@xiaomi.com>
+> 
+> f2fs_allocate_data_block() updates SIT before rotating the current
+> segment, since SSR needs the latest valid block information:
+> 
+> 	update_sit_entry(sbi, *new_blkaddr, 1);
+> 	update_sit_entry(sbi, old_blkaddr, -1);
+> 
+> If the rotation fails, it jumps to out_err without reverting the SIT
+> update. This is fine as long as checkpoint has been stopped by then,
+> because the stale SIT will never be persisted. do_write_page() asserts
+> this with f2fs_bug_on(!CP_ERROR_FLAG), and every failure in the
+> rotation path satisfies it: get_new_segment() stops checkpoint on
+> -ENOSPC and -EFSCORRUPTED, and change_curseg() only fails after
+> f2fs_get_meta_cache_retry() has stopped checkpoint.
+> 
+> Pinned allocation is the exception. Since
+> commit 48ea8b200414 ("f2fs: fix to avoid panic once fallocation fails for pinfile"),
+> get_new_segment() does not stop checkpoint for pinned allocation, and
+> since commit c966d29e01bb ("f2fs: support resizable tail section and unify pinned allocation"),
+> it may also return -EAGAIN for it.
+> 
+> That is intended for f2fs_allocate_pinning_section(), which fails
+> before any SIT update. But when a CURSEG_COLD_DATA_PINNED segment
+> becomes full in the middle of a section, f2fs_allocate_data_block()
+> calls new_curseg() after SIT is updated. If it fails, fallocate()
+> returns an error and the filesystem keeps running, with a block marked
+> valid in SIT that no node refers to, while __allocate_data_block() has
+> already reverted valid_block_count. The next checkpoint persists the
+> SIT, and the next mount fails in build_sit_entries():
+> 
+>   F2FS-fs (vda): SIT is corrupted data# 513 3 vs 515
+>   F2FS-fs (vda): Failed to initialize F2FS segment manager (-117)
+> 
+> fsck.f2fs also reports "SIT valid block bitmap checking [Fail]".
+> 
+> It can be reproduced with CONFIG_F2FS_FAULT_INJECTION:
+> 
+>   mkfs.f2fs -f -s 4 /dev/vda
+>   mount -t f2fs /dev/vda /mnt
+>   touch /mnt/pin; f2fs_io pinfile set /mnt/pin
+>   echo 0x100000 > /sys/fs/f2fs/vda/inject_type   # FAULT_NO_SEGMENT
+>   echo 2 > /sys/fs/f2fs/vda/inject_rate          # fail the 2nd segment
+>   fallocate -l 64M /mnt/pin                       # fails with ENOSPC
 
-On Wed, Dec 9, 2026 at 4:19=E2=80=AFPM Paul Walmsley <pjw@kernel.org> wrote=
-:
->
-> On Fri, 7 Aug 2026, Atish Patra wrote:
->
-> > From: Atish Patra <atishp@rivosinc.com>
-> >
-> > There are few new RISC-V ISA exensions (ssccfg, sscsrind, smcntrpmf) wh=
-ich
-> > allows the hpmcounter/hpmevents to be programmed directly from S-mode. =
-The
-> > implementation detects the ISA extension at runtime and uses them if
-> > available instead of SBI PMU extension. SBI PMU extension will still be
-> > used for firmware counters if the user requests it.
-> >
-> > The current linux driver relies on event encoding defined by SBI PMU
-> > specification for standard perf events. However, there are no standard
-> > event encoding available in the ISA. In the future, we may want to
-> > decouple the counter delegation and SBI PMU completely. In that case,
-> > counter delegation supported platforms must rely on the event encoding
-> > defined in the perf json file or in the pmu driver.
-> >
-> > For firmware events, it will continue to use the SBI PMU encoding as
-> > one can not support firmware event without SBI PMU.
-> >
-> > Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> > Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
-> > Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
->
-> Thanks, queued for v7.5.  As with some of the previous patches, I had to
-> make some changes in order to apply it, so I'd appreciate it if you could
-> take a look at what was applied.
+Oh, alright, in reality, we won't encounter such case, right? failed to
+allocate next free segment in current section for pinned file.
 
-In the applied d03059d268, cinfo is a local union that is never
-initialized, yet cinfo.type is read directly:
+I just want to ask have you hit this in product?
 
-union sbi_pmu_ctr_info cinfo;
-...
-if (ret.error)
-        continue;
+>   echo 0 > /sys/fs/f2fs/vda/inject_rate
+>   umount /mnt
+>   mount -t f2fs /dev/vda /mnt                     # fails with EUCLEAN
+> 
+> Fix it by stopping checkpoint when the rotation fails after SIT has
+> been updated. The early -ENOSPC return for curseg->segno == NULL_SEGNO
+> is not affected: it happens before any SIT update and is the expected
+> path once a pinned section is used up. Pinned allocation failures in
+> f2fs_allocate_pinning_section() still don't stop checkpoint.
+> 
+> Fixes: 48ea8b200414 ("f2fs: fix to avoid panic once fallocation fails for pinfile")
+> Co-developed-by: Chen Zhangqi <chenzhangqi@xiaomi.com>
+> Signed-off-by: Chen Zhangqi <chenzhangqi@xiaomi.com>
+> Signed-off-by: Zhijun Li <lizhijun3@xiaomi.com>
+> ---
+> v2:
+> - Drop the SIT rollback. v1 claimed that change_curseg() may fail with
+>   -ENOMEM without stopping checkpoint, which is wrong: the summary read
+>   retries on allocation failure, and f2fs_get_meta_cache_retry() stops
+>   checkpoint on any error. The only gap is pinned allocation.
+> - Stop checkpoint instead of partially reverting SIT, which also left
+>   ckpt_valid_map, discard_map, mtime and curseg state behind. This
+>   matches the existing assumption in do_write_page().
+> - Fix the Fixes tag, drop Cc: stable.
+> - Add a reproducer. Tested in QEMU on top of f2fs/dev b61a029304bb with
+>   and without this patch: 200 rounds of pinned fallocate with
+>   FAULT_NO_SEGMENT at random rates (1..12) and sizes. Without the patch,
+>   138 rounds left an image that failed to mount; with it, the same 138
+>   rounds stopped checkpoint and the images passed fsck and mounted.
+>   Rounds that failed in f2fs_allocate_pinning_section() did not stop
+>   checkpoint either way. No lockdep/KASAN report with the patch.
+> 
+> Alternatively, we could check that the next segment can be allocated
+> before updating SIT for the pinned curseg, so that fallocate() fails
+> without shutting down the filesystem. I'm fine with either way.
+> 
+> v1: https://lore.kernel.org/linux-f2fs-devel/20261022120833.1698722-1-lizhijun3@xiaomi.com/
+> 
+>  fs/f2fs/segment.c | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/f2fs/segment.c b/fs/f2fs/segment.c
+> index 066b7cf813d7..5499f20d6428 100644
+> --- a/fs/f2fs/segment.c
+> +++ b/fs/f2fs/segment.c
+> @@ -4051,8 +4051,18 @@ int f2fs_allocate_data_block(struct f2fs_sb_info *sbi,
+>  			stat_inc_seg_type(sbi, curseg);
+>  		}
+>  
+> -		if (ret)
+> +		if (ret) {
+> +			/*
+> +			 * SIT has already been updated above, stop checkpoint
+> +			 * so that the inconsistent SIT won't be persisted.
+> +			 * Most failures have stopped checkpoint already,
+> +			 * except pinned allocation failure.
+> +			 */
+> +			if (!f2fs_cp_error(sbi))
+> +				f2fs_stop_checkpoint(sbi, false,
+> +						     STOP_CP_REASON_NO_SEGMENT);
 
-if (cinfo.type =3D=3D SBI_PMU_CTR_TYPE_FW) {
-
-The v9 patch had "cinfo.value =3D ret.value;" before the type check; it
-was dropped when the masks were switched to DECLARE_BITMAP. The
-surrounding code still reads cinfo, so the applied version uses an
-uninitialized local.
+For fallocate() path on pinfile, for enospc case, shouldn't we return error
+number directly? rather than stop checkpoint?
 
 Thanks,
-Yunhui
 
->
->
-> - Paul
->
+>  			goto out_err;
+> +		}
+>  	}
+>  
+>  skip_new_segment:
+
