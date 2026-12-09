@@ -1,81 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824051;
-	b=kUt+pZACn/IVTv7U+cM6t6W2pPAJlOsPd48MGzR/UP8igH0STvthiFwa13hDFhRa045M
-	 AWZ8TLjxWxexjucoHFE5yrZDqC2ckdjiBXTN/ncExXdjSys/z0E/p8Qu3OLu/Z2enp82i
-	 1YVbI2WiQ4l6eZrf3NRiLaHttB8I20PO6HdLXhxcX2JePeJD+7gfRMa5EXEewW70oH75S
-	 6Oej9WWWXupc0ytXo8PrDGJMP/1vcNFKK6gIkLOAIBByywM8dO6rSCpx40hS82Wk5914v
-	 Q0Pusl+2jHOvVati47GxoBVkhLqo1zL9Ry4Mv5T534ZXncDR70ds/ggWW1pQuICIIRw==
+	t=1796824052;
+	b=4f00AFhNN4kVTy5gXUqpgpMuZvc47sQs2eJAaviM4NfL0olZJFq7Ec4y9L3JwQpbqQlr
+	 1d6OGMbRTuqJJFITwTdXYsW9JvOSy3hn3jMsAJXSk8FE4/y0CLH0JS4dvANiUGTH4L+WK
+	 vgdAVfH13IazUMkkxqrqtq/AqB6IwynPNWDexLQHskknUc6XHqHnSf0mmZXJC9ez5baGY
+	 4P0K5C9czJHpeQjV7hxPTRppCGLX3zMuBa3UhHFlrEepkYumNO3F2fQ3iKts0qYTgV0ld
+	 nNd12OqVbI3687+M/GAELutmrRe6q7BJ8S8Y5bJiqai1VIKYe4/vBCpj47nHck5zmFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824051;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824052;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-ADIRuleOP-NewSCL:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=iETUvlDFtq8s9JE/E2ffYmtbAecqZORzHdnJdSGhCqE=;
-	b=cxxikz2MPgeJk61SIg1h+I/vXvyLHGXya0pQp9TOLQnD2aRtACbGNguytJqZ09Gwc0rD
-	 iKdCvvzTf5Ej+pyCxy3QsTWyiZqNGO7Dhd4eaOfFSjC53tqGg75A7ifk0mp916F/kIhrB
-	 t1I+Ie0NBwna/h8DWZHS0ft9dX3uKxkKn+YpqWxVilGOIYms6y8i4/pZgr83nYANrQPhc
-	 DP7ScuzOB6rf0sSaScWR6lciEuvi9PHMvNOtIgv1M/WMQ/FqRwebdN6XapZsfCNHH2vjJ
-	 96kLXuowp436JSxEDRcOH8W/aqrcU0m5HZQcZZJpE1VkfldJye/koJZxIjFMOy5idIg==
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Pk5rTP8bh5yr76rpXl0SfNgmr00TxetjfCynVu6y+Zc=;
+	b=gXb4e/g8ttqRyOMsayjYMxJbiDjPsyRSr74M7jiR9eQdNSy9k2wYSsepViP79skdZcj7
+	 D0e65re7yfND8vdf+MxrtFe76XLijiAnD2d3Vn2Pp3vICNN514uphOph1MuHI8+mBHSCB
+	 k0vaWR0p1CK+42HK5geZpd6FOcI/OAo/N3LhtONCQEObLfuHmjnSTaf1h92o+YUeL40XM
+	 iCZfBeyXsps043C+g+Tmw1pLm02oJKapf8FvZg6DHrQoDy54R617FT6s2fK11gNSmpqU0
+	 qlLuywdzDMEbXnbRAJQ8WbowgH67KG5NuuzDFGbVvqX9d3JLcs91qsMwqsp2Hikid2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jRCV+q5P;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=P53p2uuA;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=FFR7Sgng;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F86606A32D;
-	Wed,  9 Dec 2026 13:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6F86606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821A1606A33C;
+	Wed,  9 Dec 2026 13:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821A1606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jRCV+q5P
-Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AUDkk3645478;
-	Wed, 9 Dec 2026 13:47:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=P53p2uuA;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=FFR7Sgng
+Received: from pps.filterd (m0167089.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ATwab2112125;
+	Wed, 9 Dec 2026 08:47:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=Pk5rTP8bh5yr76rpXl0SfNgmr00TxetjfCynVu6y+Zc=; b=P53p2uu
+	ARlOU5tUyK03XZPb1YZ/DIfc16YigGkc8lYUEbT/VaCtRlagv5HUFqOWFclIshQs
+	A1ahZGHqJWf/BITbFtHfyZCruubTjoke2iF2jcChwYTj96+bHPQnLRvwJKR/QV4i
+	u2lRxMGWUj5m5+mo9BUyXBNdrxE4pnNaYIinJGgBKxBAT8u7IRoFzbUCmJluyte4
+	4PT+k1xz6qjXMFkjGfhfHSa4ylBtcdAIhl1KS7q8XUhtuCBp9gaRAgipYgESRj8x
+	uLUMWsqC7BhLq3AYjtKLIl1mI0LU1HktrcJHzNQ7QTSJM1fsDPgQjDE6YyMozppv
+	3Sq9e9Na80wcKzQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=iETUvl
-	DFtq8s9JE/E2ffYmtbAecqZORzHdnJdSGhCqE=; b=jRCV+q5PQDXcgMWq89DS4V
-	ZMWA30RxGr4zmSAuRlaww+P6eZEnGEU3lYB84Bz07zRUpQEAOy6VvNMAWd2D5XuK
-	b668CPSAXGP7uJOa2qUyyq4iaUxnFglKAKWh7yqE1+r2wGOtVrLERQCVwj+CuIgh
-	VN89pSlOkYIkjKz7NVrJ7lpPbxxQ9rLXyA8MUJWx+lv+SRtnNTkceSxRGqb0PD9j
-	+j/Kw/jwCbRdepyQ8G96m45Rz6NCpeXht5wgTVBzukC0/RoMxFAQzD7OpWe74xUf
-	7ffW06BFmvnjHHbtyJPDsSxslJQPJlxciGXEkMD8OYtOjeKX7ONtbzL4+wQzAoyg
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca43by0v-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:47:29 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9AYCtW656501;
-	Wed, 9 Dec 2026 13:47:28 GMT
-Received: from smtprelay06.dal12v.mail.ibm.com ([172.16.1.8])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j69j54-1
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=Pk5rT
+	P8bh5yr76rpXl0SfNgmr00TxetjfCynVu6y+Zc=; b=FFR7SgngKZ9BNhGauZS+J
+	UHLvjdF9nMQq7QJZhulvAznh23huc/fJNH0DeUcA7mKYFpQmBEyDSpdijFom0dqQ
+	NCRrZ6+YKPmPdt2aOcjsC9MqJXWg7BcarvzScCVzjcW1w87lhFxdGakKuRgHRZxY
+	JrDWICWGLXeY+3STk5D7c3fk/tk6dEmgKb1xn0Hf2rFv8vdZIYQsytKzGwEQB6nH
+	OeMseqYFlihYNxJzpTXmmniQFnvg6Bs1tb1owPPeZB9oEO8GMsuPMVXNBnhm4QlY
+	+CHCf2i/SSuetyx0YVxobTz9GBwSMKekxprDoaCYuaCrkujycjBZ6DObObI8HyJ1
+	w==
+Received: from nwd2mta4.analog.com ([137.71.173.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jeqn6cyu0-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 09 Dec 2026 13:47:28 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay06.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B9DlRbM46334410
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 9 Dec 2026 13:47:27 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6D84C5806C;
-	Wed,  9 Dec 2026 13:47:27 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A826658060;
-	Wed,  9 Dec 2026 13:47:26 +0000 (GMT)
-Received: from [9.61.24.183] (unknown [9.61.24.183])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  9 Dec 2026 13:47:26 +0000 (GMT)
-Message-ID: <99dbab5c-6770-44cc-a3f5-1ae35e93d0da@linux.ibm.com>
-Date: Wed, 9 Dec 2026 08:47:26 -0500
+	Wed, 09 Dec 2026 08:47:20 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6B9DlIPg041315
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 9 Dec 2026 08:47:18 -0500
+Received: from ASHBCASHYB4.ad.analog.com (10.64.17.132) by
+ ASHBMBX9.ad.analog.com (10.64.17.10) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 08:47:18 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by
+ ASHBCASHYB4.ad.analog.com (10.64.17.132) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 9 Dec 2026 08:47:18 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Wed, 9 Dec 2026 08:47:18 -0500
+Received: from HYB-e1y2fvUQ3cx ([10.66.6.190])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6B9Dl4RP028154;
+	Wed, 9 Dec 2026 08:47:06 -0500
+From: Janani Sunil <janani.sunil@analog.com>
+Date: Wed, 9 Dec 2026 14:45:51 +0100
+Subject: [PATCH 3/3] Documentation: ABI: Document AD7768 modulator
+ frequency
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,273 +98,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/7] s390/vfio-ap: Hold a private NIB page reference
- when a reset is unconfirmed
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, borntraeger@linux.ibm.com,
-        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
-        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261208103550.408508-1-jjherne@linux.ibm.com>
- <20261208103550.408508-5-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Anthony Krowiak <akrowiak@linux.ibm.com>
-In-Reply-To: <20261208103550.408508-5-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX4zJItehuM362
- khjgbNYCjcVSggfJmSisqEWDAT8PE7eEAbvO+UJs2LcxcfMW/BUaHE0aZK69upCvf6Hto74Cj95
- vtKjQSH+K8jVu50GUrRGIkZ2vymneBCoT+gCbJMlepBElbB2jYsEelzsSlFv1/cyeHH+M1Yscb7
- WPVP2vVLyITfKkYBNtmHevuE93j0zsHK0kOWB2Zh270fmYHkkxEjJYVieyiQz51+aei1wGp5WVT
- wPx0lgkmVQA4y8n0SNq/0TMUs2l4Jvi7Jy7hGlfAIZ95Bs2WEZJrkdg50G1G3Cde2bUDzj8BFk7
- N+TDeTxHFqVQ4b6KVN4SY5J2AyybgII0vQEpK1vJo4OpAyYThR9wdqGfJJn8BSxUUjr4AWQlAud
- fXCNm0RBLyr6XTrvq3lVgW+cjjnG1zbvjcLgTCMihCmBHMbFuikKGFtUZqggJBNN9n2OtsWMgGP
- KauqKDnf6Ce9MGsNO7A==
-X-Proofpoint-GUID: BZrIT2edSsjneITmr3oh8mgZIaPlIf-g
-X-Proofpoint-ORIG-GUID: BZrIT2edSsjneITmr3oh8mgZIaPlIf-g
-X-Authority-Analysis: v=2.4 cv=fulJ914f c=1 sm=1 tr=0 ts=6b195bf1 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=dzqxYXk-TiCgdiES:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=tLxck8NJIiettA2hbk0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX7qiskAmmvndo
- ZEvQfjfpjNZBwa4uLqxvSNXXZ/exOh7zpJcp0RO2lOVuY7uJn1AFvzRh4DPgViV9TcPFycnc3CO
- p1hjqVLjHiMnvOnoFbHlrd5K6dRz4mg=
+Message-ID: <20261209-ad7768-power-mode-v1-3-0489ab11896d@analog.com>
+References: <20261209-ad7768-power-mode-v1-0-0489ab11896d@analog.com>
+In-Reply-To: <20261209-ad7768-power-mode-v1-0-0489ab11896d@analog.com>
+To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+        Michael Hennerich
+	<Michael.Hennerich@analog.com>,
+        Jonathan Cameron <jic23@kernel.org>,
+        "David
+ Lechner" <dlechner@baylibre.com>,
+        Andy Shevchenko <andy@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>
+CC: <linux@analog.com>, <linux-iio@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        Janani Sunil
+	<jananisunil.dev@gmail.com>,
+        Janani Sunil <janani.sunil@analog.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823962; l=7241;
+ i=janani.sunil@analog.com; s=20261204; h=from:subject:message-id;
+ bh=OCnyB3VL+hKUGVH4LcT5dKH0hPFIkBx6uWCFwtuybDA=;
+ b=H4Xqixut/yN7C14jEZisQ/EsB2Aonv2XmD/5kYZdOlhE+K+l4fG1wu0fKjlHQiDsyByhRXQG0
+ s/I9ibg76yICHRMqjjSsSNeZZzh7g2k5SU/ucyOUMlEikouS8tZq/VQ
+X-Developer-Key: i=janani.sunil@analog.com; a=ed25519;
+ pk=3xjKf3X67DXqV0IvObqiCJeB3fgDQyNgb85YYg50Zec=
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfX5jNvEYs081Lr
+ OT855RTp6CBqb3iz2qBgftSx/TyxHb/nuAQ6pgBuJw9Zi0cf88dvmPScIGYgcDFfui2V603JFYK
+ bsFKJfxuycRWqxRSrGRD1K7jKB53FeRSYKNt4V7Q0w6NUQvjTz7uzuSgcf0U7kya4ThvnU4MBYX
+ c4PiVSwj4bbZNOuQDTLZiyi42UlFYBOuKM/ZrPOc+N+Wo1OUqmaewq+Qrx05SXUxFoFeGYzDM5g
+ MibTqVLh6uq+r29DuD1yl5/upspm4/0BvPanFpykMeZQFQKcC2Bi6Rl8D3J6WWnrJHwagH27hwO
+ cegkTw8IpUZKf+fb4mNECbv5mJwnvyzW92IZG3zdQJ4GGMQnSWLu2lR7X00l1dzUzLW9VMgnLk4
+ bk7h7vztN6aAtbYDaJavcYb/Cig+5+SPARA6YgZEi0qd+UwugMo9SMdHHK5O675XpAPuJ1Tutyl
+ VRT7r+oxCSo8MB54l2A==
+X-Proofpoint-ORIG-GUID: EVjgUYerJn-LjhF-8Kaea_93yCntDnX2
+X-Authority-Analysis: v=2.4 cv=aoQnmiZV c=1 sm=1 tr=0 ts=6b195be8 cx=c_pps
+ a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=0sLvza09kfJOxVLZPwjg:22 a=Z0pTeXoby7EwIRygza74:22 a=gAnH3GRIAAAA:8
+ a=VwQbUJbxAAAA:8 a=b8_oKd7KDwB9DUSJQ2AA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MSBTYWx0ZWRfXymsjxOifXMfs
+ 1vAcjKvuzKVl7VPqKJeO5KFfa5ieX/52+Av+iYslnLDJHO9pZjLokWQ69l8awYUxjflGiYmGEUZ
+ 7xEELUwbbX+YKQaMJ9EiJ/dhE0kDRNb01Y6NBQNC8a/5kR5fCfvs
+X-Proofpoint-GUID: EVjgUYerJn-LjhF-8Kaea_93yCntDnX2
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- clxscore=1015 impostorscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 adultscore=0 lowpriorityscore=0 phishscore=0 spamscore=0
+ malwarescore=0 bulkscore=0 clxscore=1015 priorityscore=1501 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090051
 
+Document the device-wide modulator-frequency controls, their
+relationship to power mode and per-channel sampling frequency, and the
+decimation-preserving update behavior.
 
+Signed-off-by: Janani Sunil <janani.sunil@analog.com>
+---
+ Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 | 22 ++++++++
+ Documentation/iio/ad7768.rst                       | 59 +++++++++++++++-------
+ MAINTAINERS                                        |  1 +
+ 3 files changed, 64 insertions(+), 18 deletions(-)
 
-On 12/8/26 5:35 AM, Jason J. Herne wrote:
-> When a queue reset times out or returns an unrecognized TAPQ or ZAPQ
-> response, the hardware may still write to the NIB. Previous behavior
-> left the NIB pinned in VFIO to protect the page, but VFIO requires
-> drivers to unpin on a DMA unmap callback. The pin is also orphaned when
-> the queue is freed. A later VFIO_IOMMU_UNMAP_DMA of that range then makes
-> type1 loop until BUG_ON(++retries > 10), which panics the host if
-> panic_on_oops is set or hangs the container otherwise.
-> 
-> Take a reference of our own on the NIB page before unpinning it from
-> VFIO, and never drop it. VFIO gets its unpin, and the page cannot be
-> freed and reused while the hardware might still write to it. The cost is a
-> leaked page (the whole folio if the page is part of a large one) per
-> distinct NIB on an unconfirmed reset.
-> 
-> Use this in apq_reset_check() for the timeout and invalid-TAPQ-response
-> cases that previously skipped the free. Also use it in
-> vfio_ap_mdev_reset_queue() for an invalid ZAPQ response. That case queues
-> no reset work and previously left the NIB pinned, so the pin was orphaned
-> when vfio_ap_mdev_remove_queue() freed the queue.
-> 
-> Also use it in vfio_ap_irq_disable() when AQIC still returns BUSY or
-> RESET_IN_PROGRESS after the last retry, but only when called from
-> unmap_iova(). That path used to free the resources, including the unpin,
-> even though interruption may still be enabled, and it cannot return busy
-> because VFIO requires the unpin.
-> 
-> Do not leak when vfio_ap_irq_disable() is called from handle_pqap() for a
-> guest PQAP(AQIC) with IR clear. A guest can issue PQAP(RAPQ) and
-> PQAP(ZAPQ) without interception, so it could keep the queue busy or
-> resetting across the retries and repeat this to leak host memory, since the
-> leak releases the pin and its RLIMIT_MEMLOCK accounting. Instead keep the
-> pin and the saved NIB state and return the busy status so the guest can
-> retry. The resources are released later by the reset, unassign and remove
-> paths, or when the guest enables the interrupt again.
-> 
-> Fixes: ec89b55e3bce ("s390: ap: implement PAPQ AQIC interception in kernel")
-> Cc: stable@vger.kernel.org # 6.6.x
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-> ---
->   drivers/s390/crypto/vfio_ap_ops.c     | 58 ++++++++++++++++++++++-----
->   drivers/s390/crypto/vfio_ap_private.h |  2 +
->   2 files changed, 51 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-> index 39bf15480437..aac457eb5256 100644
-> --- a/drivers/s390/crypto/vfio_ap_ops.c
-> +++ b/drivers/s390/crypto/vfio_ap_ops.c
-> @@ -272,7 +272,7 @@ static void vfio_ap_wait_for_irqclear(int apqn)
->    *
->    * Unregisters the ISC in the GIB when the saved ISC not invalid.
->    * Unpins the guest's page holding the NIB when it exists.
-> - * Resets the saved_iova and saved_isc to invalid values.
-> + * Resets saved_iova, saved_isc, saved_page.
->    */
->   static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->   {
-> @@ -286,12 +286,38 @@ static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->   	if (q->saved_iova && !WARN_ON(!q->matrix_mdev)) {
->   		vfio_unpin_pages(&q->matrix_mdev->vdev, q->saved_iova, 1);
->   		q->saved_iova = 0;
-> +		q->saved_page = NULL;
->   	}
->   }
->   
-> +/**
-> + * vfio_ap_leak_aqic_resources - release the AQIC resources of a queue that may
-> + *				 still be able to store to the NIB
-> + * @q: The vfio_ap_queue
-> + *
-> + * VFIO requires the driver to unpin pages when it is told to invalidate a DMA
-> + * mapping, so the NIB page cannot stay pinned by VFIO. Take a reference of our
-> + * own on the page before it is unpinned and never drop it. The page can then
-> + * not be freed and reused for something else while the queue may still write
-> + * to it. This leaks the page (the whole folio if it is a large one).
-> + */
-> +static void vfio_ap_leak_aqic_resources(struct vfio_ap_queue *q)
-> +{
-> +	if (q->saved_page) {
-> +		pr_warn_ratelimited("vfio_ap: APQN %02x.%04x: leaking NIB page to prevent reuse while the queue may still write to it\n",
-> +				    AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn));
-> +		get_page(q->saved_page);
-> +		q->saved_page = NULL;
-> +	}
-> +	vfio_ap_free_aqic_resources(q);
-> +}
-> +
->   /**
->    * vfio_ap_irq_disable - disables and clears an ap_queue interrupt
->    * @q: The vfio_ap_queue
-> + * @must_unpin: true if the NIB page must be released even if the interrupt
-> + *		could not be disabled (DMA unmap), false if the caller can
-> + *		retry (guest PQAP(AQIC)).
->    *
->    * Uses ap_aqic to disable the interruption and in case of success, reset
->    * in progress or IRQ disable command already proceeded: calls
-> @@ -300,14 +326,19 @@ static void vfio_ap_free_aqic_resources(struct vfio_ap_queue *q)
->    * with the AP interrupt handling.
->    *
->    * In the case the AP is busy, or a reset is in progress,
-> - * retries after 20ms, up to 5 times.
-> + * retries after 20ms, up to 5 times. If the queue is still busy or resetting
-> + * after the last retry, the interrupt may still be enabled. If @must_unpin is
-> + * set, the NIB page is leaked by vfio_ap_leak_aqic_resources() instead of being
-> + * released. Otherwise the resources are kept and the busy status is returned so
-> + * that the guest can retry; this keeps a guest from leaking host memory.
->    *
->    * Returns if ap_aqic function failed with invalid, deconfigured or
->    * checkstopped AP.
->    *
->    * Return: &struct ap_queue_status
->    */
-> -static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
-> +static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q,
-> +						  bool must_unpin)
->   {
->   	union ap_qirq_ctrl aqic_gisa = { .value = 0 };
->   	struct ap_queue_status status;
-> @@ -338,6 +369,9 @@ static struct ap_queue_status vfio_ap_irq_disable(struct vfio_ap_queue *q)
->   
->   	WARN_ONCE(1, "%s: ap_aqic status %d\n", __func__,
->   		  status.response_code);
-> +	if (must_unpin)
-> +		vfio_ap_leak_aqic_resources(q);
-> +	return status;
->   end_free:
->   	vfio_ap_free_aqic_resources(q);
->   	return status;
-> @@ -493,6 +527,7 @@ static struct ap_queue_status vfio_ap_irq_enable(struct vfio_ap_queue *q,
->   		/* See if we did clear older IRQ configuration */
->   		vfio_ap_free_aqic_resources(q);
->   		q->saved_iova = nib;
-> +		q->saved_page = h_page;
->   		q->saved_isc = isc;
->   		break;
->   	case AP_RESPONSE_OTHERWISE_CHANGED:
-> @@ -641,7 +676,7 @@ static int handle_pqap(struct kvm_vcpu *vcpu)
->   	if ((status >> (63 - 16)) & 0x01)
->   		qstatus = vfio_ap_irq_enable(q, status & 0x07, vcpu);
->   	else
-> -		qstatus = vfio_ap_irq_disable(q);
-> +		qstatus = vfio_ap_irq_disable(q, false);
->   
->   out_unlock:
->   	memcpy(&vcpu->run->s.regs.gprs[1], &qstatus, sizeof(qstatus));
-> @@ -1874,7 +1909,7 @@ static void unmap_iova(struct ap_matrix_mdev *matrix_mdev, u64 iova, u64 length)
->   
->   	hash_for_each(qtable->queues, loop_cursor, q, mdev_qnode) {
->   		if (q->saved_iova >= iova && q->saved_iova < iova + length)
-> -			vfio_ap_irq_disable(q);
-> +			vfio_ap_irq_disable(q, true);
->   	}
->   }
->   
-> @@ -1986,15 +2021,17 @@ static void apq_reset_check(struct work_struct *reset_work)
->   		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
->   			/*
->   			 * Reset timed out. The queue could still be active so
-> -			 * leak AQIC resources rather than risk wild DMA write.
-> +			 * leak the NIB page rather than risk a write to memory
-> +			 * that has been reused.
->   			 */
-> -			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
+diff --git a/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768 b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+new file mode 100644
+index 000000000000..272cd4f56d7b
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+@@ -0,0 +1,22 @@
++What:		/sys/bus/iio/devices/iio:deviceX/modulator_frequency
++KernelVersion:	7.4
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Sets the requested device-wide ADC modulator frequency in Hz. The
++		selected frequency and corresponding power mode are applied when
++		buffered capture starts. The available frequencies are derived from
++		the input master clock and the MCLK divider settings supported by the
++		device.
++
++		The output sampling frequency of each channel is the modulator
++		frequency divided by that channel mode's digital filter decimation
++		ratio. Changing the modulator frequency preserves each channel's
++		decimation setting and updates its requested sampling frequency. It
++		also changes the set of available per-channel sampling frequencies.
++
++What:		/sys/bus/iio/devices/iio:deviceX/modulator_frequency_available
++KernelVersion:	7.4
++Contact:	linux-iio@vger.kernel.org
++Description:
++		Reading returns the list of device-wide ADC modulator frequencies
++		available with the current input master clock, in Hz.
+diff --git a/Documentation/iio/ad7768.rst b/Documentation/iio/ad7768.rst
+index 9f5fbcae7173..0c88b6399ddd 100644
+--- a/Documentation/iio/ad7768.rst
++++ b/Documentation/iio/ad7768.rst
+@@ -45,14 +45,13 @@ The AD7768 family supports three power and performance modes:
+ * **Median mode** - Balanced power and performance
+ * **Fast mode** - Highest performance with maximum sampling rates
+ 
+-The driver initializes the device in fast mode and uses the maximum fast-mode
+-output data rate as the default sampling frequency.
++The driver selects the power mode from the device-wide modulator frequency.
++It uses the lowest-power mode whose recommended maximum modulator frequency
++supports the requested operating point. At the overlapping 1.024 MHz and
++4.096 MHz boundaries, this selects low power and median mode, respectively.
+ 
+-When buffered capture starts, the driver selects the lowest-noise mode that can
+-produce the requested output data rates for all enabled channels. Where output
+-data rates overlap, fast mode is preferred over median mode, and median mode is
+-preferred over low power mode. This prioritizes the lower RMS noise and higher
+-dynamic range offered by a faster mode at the same output data rate.
++The device is initialized with the highest supported modulator frequency and
++the maximum output data rate available at that frequency.
+ 
+ Data output configuration
+ -------------------------
+@@ -88,12 +87,13 @@ Channel modes
+ * **Mode B** - Second set of filter and decimation settings
+ 
+ The hardware provides two mode profiles (A and B), each holding one
+-(frequency, filter) combination. When buffered capture is started,
+-enabled channels are grouped by their configured (frequency, filter)
+-pair. Up to two distinct groups are supported; the driver automatically
+-assigns each group to a mode slot and programs the hardware accordingly.
+-If the enabled channels request more than two distinct pairs, buffer setup
+-fails and capture does not start.
++(decimation, filter) combination. When buffered capture is started, enabled
++channels are grouped by their configured (sampling frequency, filter) pair.
++Because all channels share the same modulator frequency, each sampling
++frequency maps to one decimation setting. Up to two distinct groups are
++supported; the driver automatically assigns each group to a mode slot and
++programs the hardware accordingly. If the enabled channels request more than
++two distinct pairs, buffer setup fails and capture does not start.
+ 
+ Precharge and reference buffers
+ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+@@ -157,7 +157,7 @@ GPIO3 remain available in these configurations.
+ Device attributes
+ =================
+ 
+-The following IIO attributes are available for each enabled channel:
++The driver exposes the following per-channel and device-wide IIO attributes:
+ 
+ Voltage scale
+ -------------
+@@ -186,10 +186,29 @@ Sampling frequency
+      - Requested sampling frequency in Hz for channel N. Enabled channels are
+        grouped into up to two profiles at capture time.
+    * - ``in_voltage<N>_sampling_frequency_available``
+-     - Available sampling frequencies in Hz for channel N across all power
+-       modes, based on the master clock frequency. Buffer setup fails if no
+-       single power mode supports the frequencies requested by all enabled
+-       channels.
++     - Available sampling frequencies in Hz for channel N at the currently
++       selected modulator frequency. These correspond to the x32, x64, x128,
++       x256, x512, and x1024 digital-filter decimation settings.
++
++Modulator frequency
++-------------------
++
++.. list-table::
++   :header-rows: 1
++   :widths: 40 60
++
++   * - Attribute
++     - Description
++   * - ``modulator_frequency``
++     - Requested device-wide ADC modulator frequency in Hz. The selected
++       frequency determines the MCLK divider and power mode that are applied
++       when buffered capture starts. Changing it preserves each channel's
++       digital-filter decimation setting and updates the requested channel
++       sampling frequencies accordingly. It can be changed only while buffered
++       capture is disabled.
++   * - ``modulator_frequency_available``
++     - Available modulator frequencies in Hz, calculated from the master clock
++       using the supported MCLK/32, MCLK/8, and MCLK/4 divider settings.
+ 
+ Filter configuration
+ ---------------------
+@@ -249,6 +268,10 @@ Example usage
+ 	# Update sampling frequency for channel 0
+ 	echo 8000 > /sys/bus/iio/devices/iio:device0/in_voltage0_sampling_frequency
+ 
++	# List and select a device-wide modulator frequency
++	cat /sys/bus/iio/devices/iio:device0/modulator_frequency_available
++	echo 4096000 > /sys/bus/iio/devices/iio:device0/modulator_frequency
++
+ 	# Read current filter type for channel 0
+ 	cat /sys/bus/iio/devices/iio:device0/in_voltage0_filter_type
+ 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3a2dfd1a4fd8..6140a5371163 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1675,6 +1675,7 @@ M:	Janani Sunil <janani.sunil@analog.com>
+ L:	linux-iio@vger.kernel.org
+ S:	Supported
+ W:	https://ez.analog.com/linux-software-drivers
++F:	Documentation/ABI/testing/sysfs-bus-iio-adc-ad7768
+ F:	Documentation/devicetree/bindings/iio/adc/adi,ad7768.yaml
+ F:	Documentation/iio/ad7768.rst
+ F:	drivers/iio/adc/ad7768.c
 
-This message was added in patch 3/7, so why not just use the message
-below in that patch rather than changing it here. On the other hand,
-it may be a good thing to notify that the NIB page is being
-deliberately leaked.
-
-> +			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x\n",
->   					    AP_QID_CARD(q->apqn),
->   					    AP_QID_QUEUE(q->apqn));
->   			memcpy(&q->reset_status, &status, sizeof(status));
->   			if (!q->reset_status.response_code)
->   				/* Record BUSY status so queue is not passable. */
->   				q->reset_status.response_code = AP_RESPONSE_BUSY;
-> +			vfio_ap_leak_aqic_resources(q);
->   			return;
->   		}
->   		msleep(AP_RESET_INTERVAL);
-> @@ -2004,11 +2041,12 @@ static void apq_reset_check(struct work_struct *reset_work)
->   		if (ret == -EIO) {
->   			/*
->   			 * Invalid TAPQ response code. It is unknown whether the
-> -			 * queue can still write to the NIB, so leak the AQIC
-> -			 * resources rather than let the NIB page be reused.
-> +			 * queue can still write to the NIB, so leak the NIB page
-> +			 * rather than let it be reused.
->   			 * Record the status so the queue is not passable.
->   			 */
->   			memcpy(&q->reset_status, &status, sizeof(status));
-> +			vfio_ap_leak_aqic_resources(q);
->   			return;
->   		}
->   		if (ret == -ENODEV) {
-> @@ -2068,6 +2106,8 @@ static void vfio_ap_mdev_reset_queue(struct vfio_ap_queue *q)
->   		     "PQAP/ZAPQ for %02x.%04x failed with invalid rc=%u\n",
->   		     AP_QID_CARD(q->apqn), AP_QID_QUEUE(q->apqn),
->   		     status.response_code);
-> +		/* Unknown whether queue was reset, it may still write the NIB */
-> +		vfio_ap_leak_aqic_resources(q);
->   	}
->   }
->   
-> diff --git a/drivers/s390/crypto/vfio_ap_private.h b/drivers/s390/crypto/vfio_ap_private.h
-> index 9bff666b0b35..cd8fc1fba151 100644
-> --- a/drivers/s390/crypto/vfio_ap_private.h
-> +++ b/drivers/s390/crypto/vfio_ap_private.h
-> @@ -132,6 +132,7 @@ struct ap_matrix_mdev {
->    *			  vfio_ap device driver
->    * @matrix_mdev: the matrix mediated device
->    * @saved_iova: the notification indicator byte (nib) address
-> + * @saved_page: the host page holding the nib while it is pinned by VFIO
->    * @apqn: the APQN of the AP queue device
->    * @saved_isc: the guest ISC registered with the GIB interface
->    * @mdev_qnode: allows the vfio_ap_queue struct to be added to a hashtable
-> @@ -143,6 +144,7 @@ struct ap_matrix_mdev {
->   struct vfio_ap_queue {
->   	struct ap_matrix_mdev *matrix_mdev;
->   	dma_addr_t saved_iova;
-> +	struct page *saved_page;
->   	int	apqn;
->   #define VFIO_AP_ISC_INVALID 0xff
->   	unsigned char saved_isc;
+-- 
+2.43.0
 
