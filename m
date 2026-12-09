@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777949;
-	b=MqBorcwhwFAwCZtCBejp80l62XzrR15iZjaU93BOn9KdCKYEIXSQ40C2Irj6JIf9gxt4
-	 NcROS8Zs4CV3OwqwbrMdXeA9ad38YbQITieromD9gVFPkihhNlK4Lu3HhFWUMjVzz7Wr1
-	 rsl4DVWazkHAv20CsQThsxZ/CN2elOXHvS5gNiF/Ip/cCiNkgZRczJjO0ErZyy0jultGf
-	 UgT8FTIWH3wGtlOBwgCxM4HMPoMXuUOGPdsYxi+L8cnPNFwmBtzwAAbtmQpFwAcgr2oyg
-	 AKVrclg7DDLJHHazyjUND0LbU4+VS+MKv+hbZDzCZe9Dm+5TJVbdzODCR2ioNuVzc9w==
+	t=1796777961;
+	b=dO979LGqzdSBXk0g3DcuPUUd5j9PT4lMt6Ca6zWTVPNlgE6Ud66jLSTPJAxsE7avNPI3
+	 yRFZouP7L/Zuzi3Gqa4Y3p6ZMn8XNFJwwOky5j/GgPVAXFGt4AJFMruqSDTH1gwNWfTb3
+	 tWMYWmZ0D2WhjnReHIXbUDmTX7A3Wh1LnfXTww3g4t2y5a9fqRVnYzBfj8mhNi6x0wkK1
+	 ccg1N1+EG5t4yH8Uphy/RE5IXhpF4LGlQl21RWksGGR7mw9SO2ULLuQ2jIgDeFK1jJv6f
+	 T2Qbyaw17wJevLVpCwTT62zJt6MWWqYIABhQNQKYyWIS1H9qqqfwWrOWj344EKim/uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777949;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YLk6WU4KDD8XxSdb9E9kIk/+QE9EZL1D/FinX+LlwAs=;
-	b=HPDk0mYzgZMvrCoaQtMXpFqfBMsmeC1WkgXjbqEzlrLI6QM3k8rgcP5rWxzK/Xria9sP
-	 6MAWh7POjuMjOIafUcO3kb0MSguvONmI+/pvTcUCxP3sKbju49fRBR1ahldRnVMxUNu76
-	 nx66KfuX75xc5HAC5gSH0h+LIxzQaIi9F8Wmpu0mKd22GiBDJcTbETsBSWitc6E8DzC0X
-	 mUMojZjoh/ueKyeR2hh42Yd+7N3PduLF3WUcRVov8OAezAjIYZZaaD9vGVpQlNMBm7fy4
-	 2aBZwMh4sTlg12dfcoGCcnQ1v9/NVtEjmQTjXNflbctbKfo+NFL1YBrtXyVMcCvgu5A==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=B88ItSv9FIlx8EDoNtYuat2qI2RR1LM6LlVBCn3b9Xs=;
+	b=qIq2rmQcQE8W4jj9U+nNGpzPnJnQoeL89D5Tlja2Rpu3uzIoRGQ8EKrCJ/B/Hk5GtAtE
+	 dPk7o05ijll3SePzcuUp7ozX0/lpvoOYeHwouoKMh3LQKMOz8GSuq6jxRjNuk6Uxj8QBv
+	 CFqFYicnKUATBYAhrUy69+bQhoJce5NmQp9NJ3fQ2Z4vhL9ai7c4p7iH/VwOhJUQhNF9R
+	 EXrU5kO7mEEg+0XTG1yz/HWyVO78RfmJAh38yVVRuIOIwjZ1TJd0P4h8/w2+i2oXnQy0B
+	 XetuG6U35NravXKm0+pvyHGA/f1Cya7uo4KnBTycVLjJm5q3lvb8DESrl+76v/BSnSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZDtNQI3/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ou8sT2fJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E632B606A32F;
-	Wed,  9 Dec 2026 00:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C50606BA39;
+	Wed,  9 Dec 2026 00:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDtNQI3/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6834B1F00A06;
-	Wed,  9 Dec 2026 00:59:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ou8sT2fJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2C721F00A18;
+	Wed,  9 Dec 2026 00:59:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777948;
-	bh=YLk6WU4KDD8XxSdb9E9kIk/+QE9EZL1D/FinX+LlwAs=;
-	h=From:To:Cc:Subject:Date;
-	b=ZDtNQI3/NvKeQgYm8pnoxGfZUM69313b+VPmqemzJymc6W9iTxaw3cdqyjSUwzepC
-	 L+KMVOqr6GAImzK1s5w/Xgnb5pOgc7d6wGGShcpg7Ybrf1GVxoiAEUg7B9P0geOoru
-	 /ROn1iDFjjWVifldsuff3kGA3VAHs4Q7P5wo7ZTPDxQv6IWhk89MI+uqDM/+aDUpPY
-	 z9SyGn696Mtu9+or1JbFmXyx/9yQufh/Lqmz2aWJQpZHCCAuLaI9puCkX79EvxGATj
-	 d/zoKsM15WRgA1CPajfWbfHGIXbbmt4ZLqYqTBvrrRT0spgTqQOndWzXSaKqwZ+1OO
-	 7Mrnhps3SFAog==
+	s=k20260515; t=1796777961;
+	bh=B88ItSv9FIlx8EDoNtYuat2qI2RR1LM6LlVBCn3b9Xs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ou8sT2fJJ8aVK7KgHrHdWtp5oZRgkGlHiVQz2lSPKsiEkhcTc2Wfj1QERABfFVlPq
+	 w2GhhvSOFmnYGiMGxXh+1p4ifSTglcCLlmciP8tewE+cenm5Yt1f4fptTqPJ4+zbNR
+	 6XzGaLWDd3tWbaXX3YIihrHZkoS7HrQAchME8xYivQuUkS3d5xUDkOyYMxxnGMHqX9
+	 02ziPOhCHfPMeJzO3PVwWe/tv1gDSv+Lu8Kc1ei5fbTQP0P2YFHE0ITeD7GLfcbnp/
+	 I46ZsEKasSQZ6o0P61gD+5RNAJ1464xO7eeK0g2P12gYA/eWW7xlol2ByUPBeUbDH+
+	 IXPUqlxaO7KcA==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -49,10 +49,12 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH v4 00/27] KVM: nSVM: Optimize nSVM TLB flushes
-Date: Wed,  9 Dec 2026 00:58:35 +0000
-Message-ID: <20261209005902.2515312-1-yosry@kernel.org>
+Subject: [PATCH v4 24/27] KVM: nSVM: Flush L2's ASID when emulating INVLPGA
+Date: Wed,  9 Dec 2026 00:58:59 +0000
+Message-ID: <20261209005902.2515312-25-yosry@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261209005902.2515312-1-yosry@kernel.org>
+References: <20261209005902.2515312-1-yosry@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,140 +66,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series optimizes TLB flushes for nested SVM by using and maintaining
-a separate ASID for L2 for each vCPU (similar to VMX's handling of VPIDs),
-rather than sharing the same ASID and flushing everything on every nested
-transition.
+KVM currently handles INVLPGA in the same way as INVLPG, flushing L1's
+own ASID. This is currently correct because L1 and L2 share an ASID, but
+it doesn't work once they have separate ASIDs.
 
-The series also drops the dynamic ASID allocation scheme and uses a
-static ASID per vCPU (or two if using nested), bringing it closer to how
-VMX handles VPIDs. Modern CPUs (Rome, Milan, Genoa, Turin) advertise 32K
-ASIDs, so there is no need for dynamic allocation.
+If L1 is flushing an address in a different L2 ASID than the one KVM is
+tracking, do nothing, as KVM will flush L2's ASID in hardware (and sync
+the MMU if needed) when L1 switches to the target ASID.
 
-The Hyper-V bits only got build tested. The SEV bits were only tested
-using the SEV selftests.
+If L1 is flushing an address in the tracked L2 ASID, flush the entire
+ASID. Do not use INVLPGA to flush the target address only as INVLPGA has
+an erratum when NPT is enabled.
 
-Otherwise, this series was tested in two ways:
-1. A new selftest:
-  - Tests most basic scenarios where L1 flushes the TLB for L2, as well
-    as when KVM triggers a TLB flush for both L1 and L2.
-  - On AMD, also tests that flushing (or changing) L2's ASID flushes
-    nested NPT translations for all nCR3 roots, not just the current one.
-  - Fails reliably when injecting manual TLB bugs (e.g. commenting out a
-    flush).
-  - Caught an actual bug when I was rebasing the series on top of
-    Paolo's MMU structures rework.
-  - Works for both SVM and VMX.
-  - Was used to repro a separate nVMX TLB bug [1].
+If NPT is disabled, also free L2's roots, as they may have stale
+translations for the flushed address. Do not try to sync the mappings
+for the flushed address as it involves walking L2's shadow page tables
+with L1's MMU context. This is similar to INVVPID handling with nVMX.
 
-2. An AI generated script (now 1300 lines of bash that I still don't dare
-   to read):
-  - Runs 20 L1 VMs, split into two groups:
-    - 10 L1 VMs with vCPUs pinned 1:1 to dedicated host CPUs, each
-      running a single L2 VM with as many vCPUs as L1. This avoids TLB
-      flushes on vCPU migration and L2 ASID switching, which would
-      otherwise hide missed flushes.
-    - 10 L1 VMs with vCPUs confined to half as many host CPUs, each
-      running 4 L2 VMs. This overcommits CPU in both L0 and L1 to
-      exercise TLB flushes on vCPU migration and L2 ASID switching.
-  - Each L2 VM runs a workload that writes to most of its memory and then
-    validates its content from a different vCPU.
-  - L2 VMs overcommit memory in L1, and are periodically recycled to
-    exercise ASID reallocation.
-  - L0 periodically reclaims memory from L1 VMs proactively (exercise
-    L0-induced TLB flushes).
-  - The number of ASIDs is synthetically reduced (using a test-only
-    patch) such that some L1 vCPUs use the fallback ASID for L2.
-  - Runs with NPT enabled/disabled in L0 and L1.
-  - Catches most manually injected TLB bugs, some only semi-reliably.
-  - Caught an actual bug when testing the fallback ASID logic with
-    synthetically reduced number of ASIDs (in v1).
+Note: If L1 is flushing its own ASID, it remains handled the same way as
+INVLPG. Additionally, if INVLPGA is executed by L2 (and not intercepted
+by L1), also handle it like INVLPG. Technically, L2 could be flushing an
+untracked ASID, in which case KVM doesn't need to do anything. However,
+kvm_mmu_free_guest_mode_roots() does not handle being invoked in guest
+mode, so using kvm_mmu_invlpg() in guest mode side-steps this, and
+should not happen with a well-behaved L1 anyway.
 
-Breakdown:
-- Patch 1 is a bug fix that can be taken separately.
-- Patches 2-11 implement the change to use static ASIDs per vCPU for
-  SVM (including SEV-specific handling and fallback ASID optimization),
-  and can also be taken separately if needed.
-- Patches 12-26 add the L2 ASID and proper handling for it, leading to
-  dropping the unconditional flushes on nested transitions.
-- Patch 27 adds the nested TLB flush selftest.
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+---
+ arch/x86/kvm/svm/svm.c | 44 ++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 42 insertions(+), 2 deletions(-)
 
-v3 -> v4:
-- Rebased on top of kvm-x86-next-2026.12.04 (including dropping commit
-  d41766c45065 when switching to static ASIDs).
-- Zero tlb_tags.nr and tlb_tags.start in kvm_destroy_tlb_tags() [Jim].
-- Renamed vmcb_clr_flush_asid() to vmcb_set_no_flush() [Jim].
-- Mark VMCB_ASID dirty in vmcb02 when updating L2's ASID during SEV VM
-  migration [Sashiko].
-- Always clear KVM_REQ_HV_TLB_FLUSH in __kvm_hv_purge_tlb_flush_fifo()
-  even when hv_vcpu is NULL [Sashiko].
-- Dropped the stale comment in svm_flush_tlb_asid() about not flushing
-  both L1 and L2 ASIDs for kvm_flush_remote_tlbs() [Jim].
-- Clear last_asid in svm_set_nested_state() to avoid reusing stale TLB
-  entries when restoring nested state on an existing vCPU [Jim].
-- Always flush L2's entire ASID via vmcb_set_flush_asid() when emulating
-  INVLPGA for L2, instead of using hardware INVLPGA, to avoid the
-  INVLPGA erratum with NPT.
-- Added Fixes tag to patch 1 and collected Reviewed-by tags from Jim.
-- Minor changelog, comment, and typo fixes.
-
-v3: https://lore.kernel.org/kvm/20261012233638.2546339-1-yosry@kernel.org/
-
-[1] https://lore.kernel.org/kvm/20260722230128.1587363-1-yosry@kernel.org/
-
-Yosry Ahmed (27):
-  KVM: nSVM: Flush the TLB after forcefully leaving nested
-  KVM: SVM: Document number of ASIDs CPUID setting
-  KVM: VMX: Generalize VPID allocation to be vendor-neutral
-  KVM: x86/mmu: Support specifying reserved TLB tags
-  KVM: SVM: Add helpers to set/clear ASID flush in VMCB
-  KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
-  KVM: SEV: Do ASID initialization at VMCB initialization
-  KVM: SEV: Expose sev_get_asid() outside of sev.c
-  KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
-  KVM: SVM: Use a static ASID per vCPU
-  KVM: SVM: Only flush the fallback ASID when used by a different vCPU
-  KVM: nSVM: Drop svm->nested.initialized
-  KVM: nSVM: Add a placeholder ASID for L2
-  KVM: x86: hyper-v: Rename kvm_hv_vcpu_purge_flush_tlb()
-  KVM: x86: hyper-v: Allow purging all TLB flush FIFOs
-  KVM: nSVM: Flush both L1 and L2 ASIDs on KVM_REQ_TLB_FLUSH
-  KVM: nSVM: Always switch VMCB before leaving guest mode
-  KVM: nSVM: Split nested_svm_transition_tlb_flush() into entry/exit fns
-  KVM: nSVM: Service local TLB flushes before nested transitions
-  KVM: x86: Add KVM_REQ_MMU_SYNC_ALL_ROOTS
-  KVM: nSVM: Handle nested TLB flush requests through TLB_CONTROL
-  KVM: nSVM: Flush the TLB if L1 changes L2's ASID in vmcb12
-  KVM: nSVM: Do not reset TLB_CONTROL in vmcb02 on nested VM-Enter
-  KVM: nSVM: Flush L2's ASID when emulating INVLPGA
-  KVM: nSVM: Flush the ASID on nested transitions if shared by L1 and L2
-  KVM: nSVM: Use different ASIDs for L1 and L2
-  KVM: selftests: Add a test for nested TLB flushes
-
- Documentation/virt/kvm/api.rst                |  20 +
- arch/x86/include/asm/kvm_host.h               |   1 +
- arch/x86/kvm/cpuid.c                          |   4 +-
- arch/x86/kvm/hyperv.h                         |  33 +-
- arch/x86/kvm/mmu.h                            |  15 +
- arch/x86/kvm/mmu/mmu.c                        |  94 ++++
- arch/x86/kvm/svm/nested.c                     | 158 ++++--
- arch/x86/kvm/svm/sev.c                        |  38 +-
- arch/x86/kvm/svm/svm.c                        | 173 +++---
- arch/x86/kvm/svm/svm.h                        |  55 +-
- arch/x86/kvm/vmx/vmx.c                        |  40 +-
- arch/x86/kvm/vmx/vmx.h                        |  28 +-
- arch/x86/kvm/x86.c                            |  13 +-
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/include/x86/processor.h     |   1 +
- tools/testing/selftests/kvm/include/x86/svm.h |   5 +
- tools/testing/selftests/kvm/include/x86/vmx.h |  21 +
- .../testing/selftests/kvm/lib/x86/processor.c |  36 ++
- .../selftests/kvm/x86/nested_tlb_flush_test.c | 526 ++++++++++++++++++
- 19 files changed, 1084 insertions(+), 178 deletions(-)
- create mode 100644 tools/testing/selftests/kvm/x86/nested_tlb_flush_test.c
-
-
-base-commit: c1b9315f601c33327f94f1bd104b88265432421d
+diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
+index 287bcb1a1edd0..c1941e13788ac 100644
+--- a/arch/x86/kvm/svm/svm.c
++++ b/arch/x86/kvm/svm/svm.c
+@@ -2473,6 +2473,7 @@ static int clgi_interception(struct kvm_vcpu *vcpu)
+ 
+ static int invlpga_interception(struct kvm_vcpu *vcpu)
+ {
++	struct vcpu_svm *svm = to_svm(vcpu);
+ 	/* FIXME: Handle an address size prefix. */
+ 	gva_t gva = kvm_rax_read(vcpu);
+ 	u32 asid = kvm_ecx_read(vcpu);
+@@ -2482,8 +2483,47 @@ static int invlpga_interception(struct kvm_vcpu *vcpu)
+ 
+ 	trace_kvm_invlpga(to_svm(vcpu)->vmcb->save.rip, asid, gva);
+ 
+-	/* Let's treat INVLPGA the same as INVLPG (can be optimized!) */
+-	kvm_mmu_invlpg(vcpu, gva);
++	/*
++	 * INVLPG on a non-canonical address is a NOP according to the SDM,
++	 * assume the same behavior from INVLPGA since the APM doesn't specify.
++	 */
++	if (is_noncanonical_invlpg_address(gva, vcpu))
++		return kvm_skip_emulated_instruction(vcpu);
++
++	/*
++	 * If L1 is flushing its own ASID, handle it like INVLPG. Do the same if
++	 * this is an unintercepted INVLPGA from L2, as
++	 * kvm_mmu_free_guest_mode_roots() does not handle being in guest mode.
++	 */
++	if (!asid || is_guest_mode(vcpu)) {
++		kvm_mmu_invlpg(vcpu, gva);
++		return kvm_skip_emulated_instruction(vcpu);
++	}
++
++	/*
++	 * Do nothing if L1 is flushing a different L2 ASID than the one KVM is
++	 * currently tracking.  KVM tracks a single L2 ASID, and performs a TLB
++	 * flush (and MMU resync if needed) when L1 switches ASIDs anyway.
++	 */
++	if (asid != svm->nested.last_asid)
++		return kvm_skip_emulated_instruction(vcpu);
++
++	/*
++	 * Flush L2's entire ASID rather than using INVLPGA to flush only the
++	 * target address: INVLPGA has errata when NPT is enabled (see
++	 * svm_flush_tlb_gva()), and if NPT is disabled, freeing L2's roots
++	 * below forces a full ASID flush when the new root is loaded anyway.
++	 */
++	vmcb_set_flush_asid(svm->nested.vmcb02.ptr);
++
++	/*
++	 * If NPT is disabled, free L2's shadow roots as they may have stale
++	 * translations for the flushed address. Do not sync the mappings for
++	 * the flushed address, as it involves walking L2 shadow page tables
++	 * with L1's MMU context.
++	 */
++	if (!npt_enabled)
++		kvm_mmu_free_guest_mode_roots(vcpu->kvm, &vcpu->arch.root_mmu);
+ 
+ 	return kvm_skip_emulated_instruction(vcpu);
+ }
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
