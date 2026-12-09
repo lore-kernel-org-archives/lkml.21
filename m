@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796833484;
-	b=STLBsMlaQtp+WugUOw6bUKmU3biNTPJqoomgOBWLj2v7wSH5z36euChGU2huft/TrmUs
-	 aNSEyQRT2Bq2H60WuafiGm+tOE0S8Ir1W/54vKfXkkrF+sXfGaj4OekNVknPMPr1w+paz
-	 mv/Ae/kj7qmAvChnKtq2jla1g3BKoYHC85pWjSmZ82MYsiij2aWelodUVspGUG/QmhzkQ
-	 2Hknhaf2tvLwaCWwq+0W5KBb1QdP85fCA8IoHU2tr/buzLtodjZnjNu+sWZMBc8MEEOfq
-	 0v1tMvUMjyhNy/aGwJMFrd7fqSCUx6Lh4o4OYyaNgHJ+V0yxkBrvKqiTlb+EOy+YovA==
+	t=1796833526;
+	b=UeycCTkDXm+W3XHjTiJExSSd1DLAaQho1ZLte/6cXlHT26svj8sjBM3uaxhF3S22OVNr
+	 Z36bKamUKOjAdGYcZ1eSXxL/HsOBYZ4VX2pSDyGVdgDuqoeENP3VXvBGllaB6jd3xG7uI
+	 zpRhbE31ltjSc4tNORh3xNcBqHNsZK11MM/kdn1kwIEalCmQITM0Y16q2fXVw4AMRBRve
+	 +26YcjuQlnLnEsCOvA5o5VKEQ1BInZShEYsS8Rbc0luy7IVcrUMGxAPybQxEvNWh9X5M2
+	 JEdSTcbcHrtlqByXL6dTO2wo3otMMR9+ECxWp9Gz/Sr7NPgArhkvO8rJa0NtHXFaJMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833484;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=eQxdwgE4T+ttBEwG2mM/WIfLbQEVWbuQy5bYHEEXh/w=;
-	b=G+5JgUSlu3aeZ3Tp2jbdHWZsMdjiSVeYL/82amGLKf69gwld9FzcmRIyIqWo8ybIuR1b
-	 DYO4YGmD5pTV9GtfnXX7av5wUxJVrUjWzkRqGT5Bd2VhqrOlp7ZrkFz4tCq9Y6uUkSLyV
-	 FOvwZVLK2YQLvSd9M7hwQMT7i2BDKSTx8wontJ/KsjsLoAWWjnBQ+Uh8/4CeIvrYf9el+
-	 1icWYr4R4sdGoi487BsYkvgGTN4rQb6qVbBrY2nR/vTJw9iiMxbP8cXVu53US7rE8ZQEJ
-	 uh712prA4Ro6fYs918mJDSncZp+5tYLP8vD+vkq58oTq9anf0jEiXh0pAm/AVZ9CPXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796833526;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=y50MyCXj+9wStwzuSji50l0PS7Wk3ph0bNLHUigE0NA=;
+	b=BfAbIuB9ChFfbdBrUsLNrzG8ud1ZTBpVUrtaaLBPc/X24vghm4wQ3Z2DJbQo8pNB5sRn
+	 QyU96XyaihGeN04CnDLPO343N3eVVmrCtumh+/pNTaCKobHLKavaYNstiTrouYS6rXZ40
+	 jR3vn+3iC0PfAc1jjpI0rRMGdkxuCM+RCG2IJKt2w6wR1vUtulsxqqz23H5cmOQXQ0YhZ
+	 S9+3hV+vJcr8pXO8eP2GwXXkKZwJm1JMvhytpuuhyDRh544HDfWfVVHkmKWxDDvbzHod6
+	 gY35mNftoHsPirxNgB93Ukai3F3aHlmzg+IVXjNGmJiasMfL5vYFhywPOIVhcSkYhog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZ+tBflU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1D1606A31D;
-	Wed,  9 Dec 2026 16:24:44 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qM+aTfAo;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0C41F606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C41F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZ+tBflU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B281D1F00A06;
-	Wed,  9 Dec 2026 16:24:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796833483;
-	bh=eQxdwgE4T+ttBEwG2mM/WIfLbQEVWbuQy5bYHEEXh/w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OZ+tBflUboIwyLv+51QhyWfzzz5mJ8pw8/jK4pg89FwIAXI1UdS0YqKTsgyS0nLyA
-	 HrS0aD5F/U2zfM0/uVaG2l9p9u4uvCu0oXN8LN8PzzOvlTkLYtcM1SCFuBq25Aj+Li
-	 pQyueU0OtzIiCQ5d2WZR+JlL0EzTFicl6R3eeBqrH2BJivlzCbk3K/mz8mzeO08Z1g
-	 RW3TkHyuUOenuHm+1ezF2KVKTpO0CM/W/0S4wCZ7DNrcSHLpdxsaE0bd2YfRLN2LVB
-	 NqHu8skRf9g4eNCgj3d5O1tohNuOA9Q4fay9n5ZkYhpNPL3MivKxULYGniQ15FhW/a
-	 Liac/e4Chpvww==
-Date: Wed, 9 Dec 2026 16:24:40 +0000
-From: Lee Jones <lee@kernel.org>
-To: Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v1 0/6] mfd: max8907: for Lee
-Message-ID: <20261209162440.GQ12361@kernel.org>
-References: <20261127164044.285910-1-clamor95@gmail.com>
- <20261209151852.GL12361@kernel.org>
- <7A07CF6E-2914-4BDB-9B84-9CED991139F7@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qM+aTfAo
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7BBDF143D;
+	Wed,  9 Dec 2026 08:25:22 -0800 (PST)
+Received: from [10.0.136.87] (M0PRX50XMG.cambridge.arm.com [10.0.136.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E3383F7B4;
+	Wed,  9 Dec 2026 08:25:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796833525; bh=Rd/Nv/N1TS9DVykOkpFTJng8sVwQ7x93EDAS1RgVy0Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=qM+aTfAo5XN8bmHff0ovdADxCv1Mg5OuoV1qZBu+D2xCQexAGY5DU+y9H3xvIP9qG
+	 Uy1BpSwAHp5i4VNxdRBX8j+Q6TA44JHgYFNhwQLW0vjTbFFTZim96o4ipLjZb9fu9F
+	 grWmDtwt3rrMnMCsF8iiyfH8fi4R9Ll51/Tz9U5c=
+Message-ID: <b1fd3223-5a6c-43ef-9e90-4078ac506938@arm.com>
+Date: Wed, 9 Dec 2026 16:25:21 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,40 +53,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <7A07CF6E-2914-4BDB-9B84-9CED991139F7@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 09/13] irqchip/gic-v5: Clean the allocated linear
+ device table size
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Timothy Hayes <timothy.hayes@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jonathan Cameron <jic23@kernel.org>,
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com>
+ <20261125-host_gicv5_fixes-v4-9-0469743c47d8@arm.com>
+ <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
+Content-Language: en-GB
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+In-Reply-To: <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 09 Dec 2026, Svyatoslav Ryhel wrote:
-
-> 9 грудня 2026 р. 17:18:52 GMT+02:00, Lee Jones <lee@kernel.org> пише:
-> >On Fri, 27 Nov 2026, Svyatoslav Ryhel wrote:
-> >
-> >> These are all MFD related patches collected from my MAX8907 related
-> >> patchsets.
-> >> 
-> >> Svyatoslav Ryhel (6):
-> >>   mfd: max8907: Remove platform_data based probing
-> >>   mfd: max8907: Switch to resource-managed versions of helpers
-> >>   mfd: max8907: Convert to use device managed poweroff handler
-> >>   mfd: max8907: Add restart handler
-> >>   mfd: max8907: Add ADC client support
-> >>   mfd: max8907: Add ADC cell
-> >> 
-> >>  drivers/mfd/max8907.c                 | 243 +++++++++++++++-----------
-> >>  drivers/regulator/max8907-regulator.c |   8 +-
-> >>  include/linux/mfd/max8907.h           |  57 +++++-
-> >>  3 files changed, 193 insertions(+), 115 deletions(-)
-> >
-> >Contains a Regulator commit and still does not apply to my tree.
-> >
+On 02/12/2026 13:34, Fuad Tabba wrote:
+> Hi Sascha,
 > 
-> "Regulator commit" is a build dependency, hence it cannot be separated and picked independently (if Mark pickes commit removing pdata for regulator after you pick mfd change, missing pdata will cause kernel build to fail).
+> On Wed, 25 Nov 2026 14:40:31 +0000, Sascha Bischoff
+> <sascha.bischoff@arm.com> wrote:
+>> When the linear device table exceeds the kmalloc limit, the driver
+>> caps the DeviceID width before allocation but keeps the original size
+>> for cache maintenance. On a noncoherent ITS, this cleans beyond the
+>> allocated table.
+>>
+>> Recalculate the size after capping the DeviceID width.
+>>
+>> Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
+>> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+>> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+>> Cc: stable@vger.kernel.org
+> [...]
+>> diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
+> [...]
+>> @@ -594,14 +594,14 @@ static int gicv5_its_alloc_devtab_linear(struct gicv5_its_chip_data *its,
+>>           * kmalloc limits so that the system can chug along with a linear
+>>           * device table.
+>>           */
+>> -        sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
+>> -        if (sz > KMALLOC_MAX_SIZE) {
+>> -                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE/sizeof(*devtab));
+>> +        if (BIT_ULL(device_id_bits) * sizeof(*devtab) > KMALLOC_MAX_SIZE) {
+>> +                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE / sizeof(*devtab));
 > 
-> Send a link to the tree you are going to apply, I will rebase and adjust everything to that branch specifically.
+> nit: the device_id_cap line only changes whitespace. Better left out
+> of stable fix?
 
-Next should be fine.
+Done, thanks.
 
--- 
-Lee Jones
+> 
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+
+And thank you for your reviews!
+
+> 
+> Cheers,
+> /fuad
+
+Sascha
