@@ -1,111 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808410;
-	b=mmxlctjjNZ7ujvqTc5jpuF3u3d/luv4wpOiSetsC/51EnJRi8nz3yxEXjmn62l6g1Pkx
-	 hyn7F+msbSSr2EWJn1KcbAlFk+vUAyC/q0f95p8fdsfKVK8t17pi/NaT8Nd1/G0cKzE+S
-	 XCBiNuKOYk0Zp3BDV3K1J3oVWiJcPHRi1DwLHZ+jJp9IDFN3kq8wDzt+gN1I+Z3Kx0ZcD
-	 LCMz++k9H3Kus3gQThnvxOR237aaCMd2xQIU3IhLWXGbqiE43pmFqxvSEhginc1v2s7tc
-	 KLm/mblbgYtnej5nrxyY47Wp/DRWLQx3l3Fhza+QpNFYMW5qIdNL9af+7H/1dKopFVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808410;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=GzeL02bLhTdF6ulo0Iz53lZV9OQ/FGo87rIRhCKJALk=;
-	b=lW5Kl7Xzu7HxvFuqEA3norRQMYeTcCEHMhJFyLq9YQ+oW1v96d9E9lXkh1VBAJXsn/Wa
-	 lQcND1pJz5+WgRQWZZrKx/fX4Ucn5UX1XcZZkw2kSXIOFqxI7dfGFXqfSduptvlZCoVY8
-	 gCMJYY7QJXiLUBFKi9qQ24Iu6nkQvAjgjIOthl6Vv3xlUNiffCLlyecRwDorJucnjw6F+
-	 WZiq3XBX+4q8NyEfI061h6w4GeIuwbhMTnpPSz7I3rnuDoHHqxIzuNLvm6abkDpk7rNd1
-	 dkwtRXkRsTrTbWlLbKtHhPRArTk0BymrkJ1dQKl31P/h5xE7VrJqrx2EMSZYwWQCbCQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rrj3VuCL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JL5bsdfZ;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796808418;
+	b=QyrDbPp3fiGWz3f7EJItE6cBAG7dMvlrl9rR4yqj4SIfEMpT22SQLCed4OSSZBpu2EUd
+	 H9oSgVXY1Z3XdtuvnWSYbt7nZmBVBKfmT+WivBOLAz5iDIMmTCNiwneFiLiNLimMkVTD1
+	 VxhOP1aoQwItcLH3ShLh2iz/xCUOzWzJgS30nvO+/5Fy7Ve75zdVCPh20UC6bfD9SPIFU
+	 ybn+vAzVhMh1VK4YRjDMtGMhCcS+KmsfjpbqGG0W7gubTIe519T3L0IjKCPb94xzII1uy
+	 OCUGymm3anBnPMEz70DbXksJpGAEzwuH1LFoUzUhZmv2aBY/fxBKk/Qk/dk3npyBV0Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808418;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=sijXTWFMt5C6Su1EnV7V3jiWjpgHxg/XZ4zA/EU88KE=;
+	b=FYgGHRT20Q9fhO/dH2z0W7gOTiCaWIZVa/ko1sn8RMfgQtNc+KhAvWsNdcSMvls+jTdc
+	 8YFKcgZuFswmKAHUJu82XFdZBHJr/4pgR4D09mCrZVPs2vR4ZyVh7nzZuuOG7rCVAOCrg
+	 gbZAdIe8p/UZTWWEMgawpKFK4c3nPHdHCUhdKePLYU9HcRT5PbCV0hT25Q4PX8J1ZGFcs
+	 BwkWZs8ThH3K901aZuN7i6XwSmRTJbyE47ebdYel0QC5fmM8ej/eG9d8yPJvJzqsVuTD6
+	 NfHRGCONahhiHlV3KOb5Fvc4Ten0jTY83rAXhXeIyB+q2a3cg5a/lXLY093AF0ahRaQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PKTk4xk2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.27
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013027.outbound.protection.outlook.com [40.107.201.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9733606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9733606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F945606A33C;
+	Wed,  9 Dec 2026 09:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F945606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Rrj3VuCL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JL5bsdfZ
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aJUO568891
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 09:26:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GzeL02bLhTdF6ulo0Iz53lZV9OQ/FGo87rIRhCKJALk=; b=Rrj3VuCL9ml5rCpj
-	pJo1h/yxt7bbsyNW3niUqUIZoNX5oqdnbvGb4R53CRmS4cQW2aHYrJ/fRTRWLBcE
-	iJn6EmBQCepm88FBb4UlEldrYSh2gpTVfCj0+zMAgJrPSnglP9FLrYIfBdyVshtk
-	w4iEt7CQisfloH5VQfqJ3N1wvqHMVSW85wPP082CEcXyOwsq9/TgQ11PChdmq8cw
-	pePa2XDSLwchM3YKvISkBtr7PBltPtFsda41DZSa/BJGT6GhLr+XkWAHn3/VI8KH
-	Oj2Kq1gF0ECWa58TVUnie8IQzCa9j5Ojlyjjn66nG/+jJ306DxAzTmwTi2m2g9Jl
-	3y338A==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerfh2nbv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:26:48 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f052777c7cso12696295ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 01:26:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796808407; x=1797413207; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GzeL02bLhTdF6ulo0Iz53lZV9OQ/FGo87rIRhCKJALk=;
-        b=JL5bsdfZGxXscI30V90G5nNCj9BbQ27wusI5Nd0TEQBjnPmMsEIbIjSDQZff/lplKS
-         JpaefLJRBNVd8AskaipwR2/17LoSc0OGbYdDkz7m/uQ5v/GdHpii2bUZ18TOenzGKFHW
-         R3qC0OT3TS5TcpyWFdVwODig5CNUT+CNTygbmqucJfh4fjX3iTPihMP/QILlEyfMGQbs
-         65kS2oexRZdbeSYnLi/fFkkh3v2xmipj3T2HczAi2PssUABTGYaSJKovF3zmr+kIUvM2
-         VpQoUQADY2q2VVIlFqVh1LlIPbkq02XJyS/oo8LBUJjXQSnZYWn8NyxxzNskclt14j+7
-         OqsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796808407; x=1797413207;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GzeL02bLhTdF6ulo0Iz53lZV9OQ/FGo87rIRhCKJALk=;
-        b=zp8gTmrhQaWvbQCh/wB5Tw/5ZJgAnDclqNM65A8zMLA2t+ozVDz1bUWmUZDItA+e0M
-         44ToSa0VBe5fMEU4AfOnB/kz6WEMb0Mg4ibnBN5ARXaxa3LD31JXow09FrUAd9AKXZMx
-         XyGMN4btOSOLxKdI0vdXFmWezLCutcqIaR6lg4NXmEj50Q754D6+ZayFX2O/mqRLC1Mn
-         1C5VcxMVHMX7hhwinS/j0edRdTcMSa05Ettp5FGvEzHOHQktvPo5iBaJvLVUR7lt/5ue
-         rQ1fXFUfuBt7EMZJhpkIyq5/dfISXR+SfEz7aJUgnwcVH4lFsuU5J683z+Sst27b3GvH
-         /kNg==
-X-Forwarded-Encrypted: i=1; AL+hErHWkbBIfzqOz7be3ZrMIDIRPZHublbLDx1lnixky6y7IjPKE6iolN0tOsgkbtgDp+NRMldgXU4W4w5pXEU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9Cwvi4F7HakL+umixiB/ZsQLZTE5HrwSzTsMsPmH5tuFb9TTR
-	EvsCVGexSzfm9yQtHO8swQzUR1hvp/ROM7ZKmiWnBTVZAuR+BO/QshQMAfnNMCSulHj+SP78P6S
-	4Y5a5KSJBrEUS1lEu6nSe+Ri9sJ82UJko3tApYAsoafN7aPwTciqKw+KTzqNu6SdmgQk=
-X-Gm-Gg: AZFdTZfQVbIhXZdu9e5BH5xDnbmSB8sShoEoEk+pB8S+W3cUOBO3W2AggE+LJzlpcMH
-	Sv34l592Yy+DtZdzO5tPBEbubsvIfZEPvoqrPCSvi7A6nkQV14j6/CysA39aqBnp5s2yP7rFbGO
-	pQfKCrhPWjpzEJ3stFpkAgX/2gnwgiYj/pZ0hD5Sm6lbO2N1ZnNQqlQUwT6nsBgjH5syp39YUJZ
-	7W1GSzstBx5Vd3/5xANd/5WtL3Z47J0lDo/lgbDYgru31FlQwLzkHGNL0usH5oY1dOodydmRtN7
-	oUXHSjiSDjaJk5hNq/XhP6t4eoO1G15ib7U9VXQGsuS0B+mfvFlcYG5BVzNrNbq/brVuQvdUq+x
-	IL7LTqQjL2Dn5km6hh8Vzkf2GLhvYyXV4hO4E51SOVQm3yF9qsih04sqXLGzOEWpV6xQ=
-X-Received: by 2002:a17:903:2f0c:b0:2e9:660a:7944 with SMTP id d9443c01a7336-2f42c5565f4mr22129905ad.58.1796808407419;
-        Wed, 09 Dec 2026 01:26:47 -0800 (PST)
-X-Received: by 2002:a17:903:2f0c:b0:2e9:660a:7944 with SMTP id d9443c01a7336-2f42c5565f4mr22129695ad.58.1796808406917;
-        Wed, 09 Dec 2026 01:26:46 -0800 (PST)
-Received: from [10.64.69.165] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f3b31sm12062455ad.60.2026.12.09.01.26.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 01:26:46 -0800 (PST)
-Message-ID: <d5bf1890-1b43-4008-a9d9-b646b01ca8c9@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 17:26:35 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=PKTk4xk2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=hvfHw+Q9QPrsLXjOApvi+zYCQeilTGn9ohkzxcGZ+RqdUyXqCn1iWjD1QeoV432mbNP2UoA28fSumcwdR/fMB36NmoClzKSoO/wRP/fyxbMkopdHD41IQbuvHog819gInUieRnux91C7ovSt4GI7kCrmeVbNPVUgZpRBEQ7l4yrnO7+RUNn9tdJ9aNqkDezNgX2+z6nCirPQ30jsFco9V3cu9+HgIKlHKxjmDN8AvZg1Iltn4MzCoRJKVpUaYfm2FuwXrSGNlB6nY7j2ExRepSRKNtXm8SCetoA8n1C7HoJBO2lmu0OsLKLm935p5p9z3yIBHzJgHIJZlclI6Oj0oQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=sijXTWFMt5C6Su1EnV7V3jiWjpgHxg/XZ4zA/EU88KE=;
+ b=SUGgOMxndUdBvhSUf0gjQeMDBgi+TiDpJuE9f8xUiE8cO6uyBRwDrru5cH+xMlSHO1LZHo4WH3Kevu5NYRnyRaUTK5+ulA2VQGIBkQC0OC03dBcX6Gv2Y/YuiySbp2ARrIFyX2AMuqzacWIGIsxbd4x+FvRq/vu4XVw2tk5Sxk301ItsO8I9bkRK8HCFJ3Y0lsyLAEvTF2EMRORDUaxT1kvlUg4eDUSPGp007rmJY09ABAS4+VWRQuhfLpDLfTbgMZe8YsXlafW9IqEe5M2YrHtH9lMyJ/EQhJ64wZCWiAt/VW2vTtdiBgcUoulP3geUoNbTUQNPCLxkHaPPIxZXCw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sijXTWFMt5C6Su1EnV7V3jiWjpgHxg/XZ4zA/EU88KE=;
+ b=PKTk4xk2Fx+GiVu+l/Z6nEDVglLvoRbUZS/nidD7NjdYPIWzQ2dJMqPc22bNBJzfRdrVYf59/XdwtRbEUVlD+cYn8pgFBiixdnpDZSAYpixH6HyFc3RNUoNMyIrA5JIsMWkOiLdklUMHz/Hk8X6w+dGCUBlgRvXFpbpXVPZ+79Q=
+Received: from DS7PR12MB9503.namprd12.prod.outlook.com (2603:10b6:8:251::15)
+ by IA3PR12MB836219.namprd12.prod.outlook.com (2603:10b6:208:61f::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 09:26:54 +0000
+Received: from DS7PR12MB9503.namprd12.prod.outlook.com
+ ([fe80::62c0:6aa0:897c:44d9]) by DS7PR12MB9503.namprd12.prod.outlook.com
+ ([fe80::62c0:6aa0:897c:44d9%6]) with mapi id 15.21.0688.011; Wed, 9 Dec 2026
+ 09:26:54 +0000
+From: "Mahapatra, Amit Kumar" <amit.kumar-mahapatra@amd.com>
+To: Jonathan Cameron <jic23@kernel.org>
+CC: "Simek, Michal" <michal.simek@amd.com>, "Potthuri, Sai Krishna"
+	<sai.krishna.potthuri@amd.com>, David Lechner <dlechner@baylibre.com>,
+	=?iso-8859-1?Q?Nuno_S=E1?= <nuno.sa@analog.com>, Andy Shevchenko
+	<andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	"linux-iio@vger.kernel.org" <linux-iio@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "amitrkcian2002@gmail.com"
+	<amitrkcian2002@gmail.com>
+Subject: RE: [PATCH 4/6] iio: adc: versal-sysmon: add over-temperature alarm
+ events
+Thread-Topic: [PATCH 4/6] iio: adc: versal-sysmon: add over-temperature alarm
+ events
+Thread-Index: AQHdasTDCATWDqm4wkmL9KJvnrricrcjTgOAgAzxiPCAJGin8A==
+Date: Wed, 9 Dec 2026 09:26:54 +0000
+Message-ID:
+ <DS7PR12MB9503CFDD92326455EBC0F98EDC552@DS7PR12MB9503.namprd12.prod.outlook.com>
+References: <20261102122112.1723130-1-amit.kumar-mahapatra@amd.com>
+	<20261102122112.1723130-5-amit.kumar-mahapatra@amd.com>
+ <20261107234323.0aef5ae0@jic23-hlaptop>
+ <DS7PR12MB950372357A9D1D0FCE0F6E01DC7C2@DS7PR12MB9503.namprd12.prod.outlook.com>
+In-Reply-To:
+ <DS7PR12MB950372357A9D1D0FCE0F6E01DC7C2@DS7PR12MB9503.namprd12.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+ MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Enabled=True;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_SetDate=2026-11-16T05:22:57.0000000Z;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Name=AMD
+ General
+ v26;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_ContentBits=3;MSIP_Label_198e8dea-a4f3-4850-b16a-fd6d2b1302b4_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DS7PR12MB9503:EE_|IA3PR12MB836219:EE_
+x-ms-office365-filtering-correlation-id: 89bf5571-4691-4689-1928-08df55d69076
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|11063799006|4143699003|6133799003|261021121427099003|261009223027099003|261102123227099003|22082099003|18002099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261022075727099003|38070700021|10067099003;
+x-microsoft-antispam-message-info:
+ h1FrEo0xB0mWTPeohe9IyUA0TDedbEMVMdXLVnthVozJ4AuOBj5bWl6LN2SKx0pZcM0w2tNP0QayQ0+TL5nXya4nkuhfCeD7dMEp7YOYoKYZjzrwNDWenFbVCf8fdS9btT2k3cBKu6zUjKu+tBYKY2LwnbresbaDCc/PfONcAPmhOxRtBT3bsjVY6Yhf2TsqexKJJXCe8dl1rvde+5e6N8FYqqwWwGCG6Sl1VXqF7Va76o8GlYZx6Jx3oq5/+bB81BhSHBIPgzbs4uHg1XpvvgLvNTFblPfdviKvmOKLMqpqzKBTSwcU1tNq2OyX3x3QlJTv3nf7HMrpl5zlJ7Vzu1g1muQlkZKeRbtDvphAgy3KwQ8Sd8aQJu2ijQQw8mx1PFdSXJzlI5LGjgTRIQWjAqSzCPumbmNG1bwVwj2yJjSVG+S4gj8sB21OC8MrUtskE0xF7iaBQfv7IDktrRrGC7jkd0NyHqaczvyUYxN3m5hGr1ZfX0jq5XrNNFsBHjEDqSNPTKpX6X+S5yB8Z63ikqdhsExnHMav+fXuqIyPDUShdpnjAr1G0xHbw/roj4GDR/gbebYIItcgTVGY5EGx7Z+0cx7bhdzJJJry2hRLttjQwvDoSBhV+3+xRBUUsHqRu0ESEuCs8CVkews3KJwGllPULuRHculk/iI6ek1VPwDnHZ4gW5Adl1JHVcSnAqpODPG6yCP2qzF24suhkhQF+KAUwve24YW0CmRAsyGHIzo=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB9503.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261021121427099003)(261009223027099003)(261102123227099003)(22082099003)(18002099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261022075727099003)(38070700021)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?eBGHIFblr5xl1GPsXlZomTsSkNJFQ7GWaxEMkBzLQUmMcyfjoLxL/FtimU?=
+ =?iso-8859-1?Q?HlyMvtRxHB/ecUDC1TW+xDWfUhPgyAHvQAr02up22FZ2zjyUHSMObxm4Yy?=
+ =?iso-8859-1?Q?ZsCZnEbly9NiAeK8tDMe+EVwFLvIVpBAlx1w/BWP/AMXl3SUW6eeYraPEK?=
+ =?iso-8859-1?Q?oRb4MDJ+Nlc3DZO+YkxxXHJUKYzXr+AQZ/QabjkTvkLqyDtCGSDn9ZirSe?=
+ =?iso-8859-1?Q?Qr1M7HWRaplpwVM6vdn/TmtV4wnsd+oS9iDag1RJEVCeZBYTDsEFEovcPQ?=
+ =?iso-8859-1?Q?jCl/OWQ0wW0X8UyItjhi+nquHBAMnr9pXe7P41jgQ+VcN3Xt7hT6TVCyDi?=
+ =?iso-8859-1?Q?EZPUC/fDnZQHaaLqLQjM6uE0BHfmn5yGwHNeWKN0pbl6bmIqHeJOpijiqQ?=
+ =?iso-8859-1?Q?lJQweGuNlF0I7CTEAH1J/Vn39VDL7HQRKQu7uR3gBbGFlRgSdjTxtAG4Ac?=
+ =?iso-8859-1?Q?To9FwFFOFRRE0zAY8mkAhdZ+YgkDrVgmb3QlIR/JTDuxr4jRb5Snr9DVUY?=
+ =?iso-8859-1?Q?h0woxL8Unj3lzvygGE+yiD2i/wRRvbYH9tZa/YQ1q/Eq5XIt2kmHViysk7?=
+ =?iso-8859-1?Q?Q5y3sopN2VHro9E5f9L2ZTvZfEIBYWyVgM3s4O6NVpotfM/ubdy0U2oV0p?=
+ =?iso-8859-1?Q?r+mthPOa6CGan94S428GvbWyMHj7pOjJ8bXSN5KGHo5ThPbTk06xriK2HB?=
+ =?iso-8859-1?Q?UUwwhcEG/UV5ureKKvsEpshU48h4JK65fm9f2SxOEx0AmNO9BlwB8UuRKI?=
+ =?iso-8859-1?Q?YNzSMW51g9JSc+pU/r6HnCe1YJzMjJWDi3fQfUGQaURi2idPY6c4plkI/o?=
+ =?iso-8859-1?Q?8TL8cq+ZdyXehX94vOwlsJMrL2vCx0zkMGLSGASi5m1Qa5L17nbLjrUlDa?=
+ =?iso-8859-1?Q?3A16obIphpHWIcOH6jLAkZsX86ub8UASqiUPbJVBgn7Jk/aEw1vEJy7hIT?=
+ =?iso-8859-1?Q?acH6J53danwZSO5+yMn+CNxdiB21NRP40E51ASQQi7aEZtXeYH7vvYd15Z?=
+ =?iso-8859-1?Q?LrDAoZrNHwzryzV1Mz251fNNdaMhm+/2rNi0PEfCvTTmp/YtMJGSy/zSp+?=
+ =?iso-8859-1?Q?qUWlNcbEBkR/9y/1Owir7wDJdTRU5kLqupXggpqCkwXCgwN8m9jyKVNjIU?=
+ =?iso-8859-1?Q?P+gQ81F+eWL5d+CdQ9mCPW71X3ubNLDcalVaQ3otrioCET0J1bTRr9nfzW?=
+ =?iso-8859-1?Q?R92Dhb1+HsQYQXg34JRnZOCqjrBBthKZHS8jW8Ebzp2ROWggCFV3z6w+XW?=
+ =?iso-8859-1?Q?DHIYLJ1KgDpgkJf8WYV403TyeQB3whYEnbUZMbJao1zo84Di7Uph4H/E4o?=
+ =?iso-8859-1?Q?crv7VSMoyAxfFuRIsveSYmOJz/llaCYmJohLMNMWHAJdDJ8uOz/24VOfAB?=
+ =?iso-8859-1?Q?JN26pBMSHu7ASmAjiSdt9FlfLuiT6Duzqy7UEHh/GMYeulh3qvkuIyyMok?=
+ =?iso-8859-1?Q?3ZuNjyYWxScyt2QgI8TTf04UPBVd6roXF9k67nJHFDPnqQQX21pw4HoXpd?=
+ =?iso-8859-1?Q?Btj94o4pRZ0OAtZ2ACviskIe2vMUczHFOus+eeoc+H1mz5wlbjyiarDCHH?=
+ =?iso-8859-1?Q?hc7Sdz+1GpTLe2Od3/SrEvehr/sVIS7ElrJ0dQINRspC4SN5fTLR7DxAe6?=
+ =?iso-8859-1?Q?AtaJmsUu+2sbo8U5L3IPYaaqk1BHSTEX9nmCzLvUY4n1OWy9N4m8cHo3X9?=
+ =?iso-8859-1?Q?bVNHzt94h2uu5lZ5RT0uDpmXxvRUgSEX4773nXdUn9W2YgRy/EQCLr2/Fo?=
+ =?iso-8859-1?Q?G8RnZBa13wqAPsQCxqQAQIwWTPlqYF1Fcb++37GrFziB45?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,112 +161,230 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/7] arm_mpam: Fix the RIS index range check in
- mpam_ris_create_locked
-To: Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>,
-        Rob Herring <robh@kernel.org>,
-        Shanker Donthineni <sdonthineni@nvidia.com>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Catalin Marinas <catalin.marinas@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Reinette Chatre <reinette.chatre@intel.com>,
-        Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-        Drew Fustini
- <fustini@kernel.org>,
-        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
- <ilpo.jarvinen@linux.intel.com>,
-        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
-        ganapatrao.kulkarni@oss.qualcomm.com,
-        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
-        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
-        stable@vger.kernel.org
-References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
- <20261109-mpam-resctrl-dt-knp-support-v5-1-150335a79381@oss.qualcomm.com>
- <1b7cbefe-9b93-465d-a116-ea91649747ca@arm.com>
-Content-Language: en-US
-From: Yin Li <yin.li@oss.qualcomm.com>
-In-Reply-To: <1b7cbefe-9b93-465d-a116-ea91649747ca@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfXzSV/Q/pyXFwi
- GpgbJmiZEdnL7gV7OyCq0xQBMbHX4both/mOODDIH22KG/2Uuek7YAf5cDkcgnS8g8rvsAIvHzN
- 0SepYhs3bo7fbZjv2UmyfobUOZIWxj6CIA4TyUEPbdnV8d8AiiZXjdTLeRahxXxmUVB/dINTbD8
- 9aHI6lwE0NHqfv6iE6Tf0buUWYPeLgub1uL1ZjBwCbjXE6Pcqt4eB0eVoyc2ifUE3xmWCjUicw9
- dkcWjdGCPMD9jyrill21jVKZCDlvpt0F+jk7n66vCPshSDK6tuROZbJFPr08TNrkWcnnF8+/1Ir
- dvFdhgi+yZVsVHuF3GVxvlA/AszsAB+kgBztxZEpmKD+55ORrdtSIB9hXUwNeNV0W6Jid2ZZG6r
- VQU87VVwxb6wdfHeQedvDmqvIGXjDE5YM3YDZkrjo34BxKe726BCTZwu5vy767n5NMgamEieFi3
- Wh0v97YCWPTj0lkhmtQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzNCBTYWx0ZWRfX109ADY8CAD52
- t0PQVePJ1ldyn4NY//QZmuqXx7zosb/Z+qIve6giz1fuZ+VW1KX0CCjXJOz+OIfjAiGoJ3P2tbq
- md98iVsYX3GyrKEzURgv8gpZ4DB5vRc=
-X-Proofpoint-GUID: SEX8CyqsKfAuzCBV-aSrMj-4g_reLZE3
-X-Proofpoint-ORIG-GUID: SEX8CyqsKfAuzCBV-aSrMj-4g_reLZE3
-X-Authority-Analysis: v=2.4 cv=Wv++otfv c=1 sm=1 tr=0 ts=6b191ed8 cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=7CQSdrXTAAAA:8 a=EUspDBNiAAAA:8 a=-jf5B0n1RJ56b120GPgA:9
- a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 spamscore=0 clxscore=1015 impostorscore=0
- adultscore=0 malwarescore=0 lowpriorityscore=0 priorityscore=1501
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090034
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB9503.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 89bf5571-4691-4689-1928-08df55d69076
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 09:26:54.4557
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: HRwKVhLpjWrla1DaLUkOM4PaMtkw8X6xKDbnKE7ARODs0ETKyOBId2RYMhZgQDJ6f4yFsyDb36DY/wq5L8SLCA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB836219
 
+AMD General
 
+Hello Jonathan,
 
-On 12/9/2026 12:39 AM, Ben Horgan wrote:
-> Hi Yin,
-> 
-> On 09/11/2026 10:05, Yin Li wrote:
->> The RIS selector field is defined as MPAMCFG_PART_SEL_RIS (bits 27:24),
->> which is 4 bits wide and gives valid indices 0..15. MPAM_MSC_MAX_NUM_RIS
->> is defined as 16, so the check should use >= to reject index 16 and
->> above. The previous > check incorrectly accepted index 16 as valid.
->>
->> Fixes: 01fb4b822472 ("arm_mpam: Add the class and component structures for firmware described ris")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
->> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
->> Reviewed-by: Ben Horgan <ben.horgan@arm.com>
->> Reviewed-by: Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>
-> 
-> I've passed this patch on to the arm64 maintainers and asked them to pick it up. [1]
-> 
-> [1] https://lore.kernel.org/linux-arm-kernel/20261208163130.1840164-1-ben.horgan@arm.com/
-> 
+> -----Original Message-----
+> From: Mahapatra, Amit Kumar
+> Sent: Monday, November 16, 2026 11:13 AM
+> To: 'Jonathan Cameron' <jic23@kernel.org>
+> Cc: Simek, Michal <michal.simek@amd.com>; Potthuri, Sai Krishna
+> <sai.krishna.potthuri@amd.com>; David Lechner <dlechner@baylibre.com>; Nu=
+no
+> S=E1 <nuno.sa@analog.com>; Andy Shevchenko <andy@kernel.org>; Rob Herring
+> <robh@kernel.org>; Krzysztof Kozlowski <krzk+dt@kernel.org>; Conor Dooley
+> <conor+dt@kernel.org>; linux-iio@vger.kernel.org; devicetree@vger.kernel.=
+org;
+> linux-arm-kernel@lists.infradead.org; linux-kernel@vger.kernel.org;
+> amitrkcian2002@gmail.com
+> Subject: RE: [PATCH 4/6] iio: adc: versal-sysmon: add over-temperature al=
+arm
+> events
+>
+> Hello Jonathan,
+>
+> > -----Original Message-----
+> > From: Jonathan Cameron <jic23@kernel.org>
+> > Sent: Sunday, November 8, 2026 5:13 AM
+> > To: Mahapatra, Amit Kumar <amit.kumar-mahapatra@amd.com>
+> > Cc: Simek, Michal <michal.simek@amd.com>; Potthuri, Sai Krishna
+> > <sai.krishna.potthuri@amd.com>; David Lechner <dlechner@baylibre.com>;
+> > Nuno S=E1 <nuno.sa@analog.com>; Andy Shevchenko <andy@kernel.org>; Rob
+> > Herring <robh@kernel.org>; Krzysztof Kozlowski <krzk+dt@kernel.org>;
+> > Conor Dooley <conor+dt@kernel.org>; linux-iio@vger.kernel.org;
+> > devicetree@vger.kernel.org; linux-arm-kernel@lists.infradead.org;
+> > linux-kernel@vger.kernel.org; amitrkcian2002@gmail.com
+> > Subject: Re: [PATCH 4/6] iio: adc: versal-sysmon: add over-temperature
+> > alarm events
+> >
+> > On Mon, 2 Nov 2026 17:51:10 +0530
+> > Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com> wrote:
+> >
+> > > The SysMon has two independent temperature comparators. The driver
+> > > exposes only DEVICE_TEMP on interrupt bit 9; the over-temperature
+> > > alarm on bit 8, with its own threshold pair at OT_TEMP_TH_LOWER and
+> > > OT_TEMP_TH_UPPER, is not reported to userspace at all.
+> > >
+> > > The two are structurally identical: an upper threshold, a lower
+> > > threshold acting as the hysteresis floor, and a hysteresis mode bit
+> > > in ALARM_CONFIG, bit 0 for OT and bit 1 for DEVICE_TEMP. Per AM006
+> > > the over-temperature shutdown response is a PMC function configured
+> > > at design time, so the kernel's role here is threshold configuration
+> > > and notification rather than acting on the alarm.
+> > >
+> > > IIO identifies an event by channel, type and direction, and both
+> > > comparators are rising thresholds on the same aggregate temperature,
+> > > so they cannot share a channel. Add an event-only channel labelled "o=
+t"
+> > > carrying the OT thresholds.
+> >
+> > So the reason we don't normally do multiple threshold levels is they
+> > have minimal use for an IIO interface - as you've discovered they've
+> > reported the same on the events interface.
+> >
+> > If this wasn't an existing driver, the support of this is something
+> > that would strongly push in favour of an hwmon driver where the
+> > concept of warn and critical thresholds exists.  That's there precisely=
+ because the
+> critical is often wired to a pmic or similar.
+> >
+> > However, that isn't normally a problem even in an IIO driver because
+> > that threshold should be a design time concern with the
+> > limits coming from firmware.   So why is this even settable by
+> > userspace? Feels like an interface to create the bad type of smoke.
+> >
+> On Versal the split is slightly different. Per the SysMon architecture ma=
+nual (AM006),
+> only the response to the OT alarm is a design-time setting, with a system=
+ reset as
+> the default. The OT thresholds themselves are described as user-defined, =
+and the
+> manual says alarm thresholds may be modified through the register map onc=
+e the
+> design has defined the channels.
+> That said, I agree Linux userspace should not be able to move the shutdow=
+n point.
+> What we do want is for the user to be aware of the OT
+> temperature: to be able to read the threshold at which the device will sh=
+ut down, and
+> to be notified when the alarm fires. Today that information is not visibl=
+e from Linux at
+> all.
+> Would a read-only version be acceptable? The driver would not touch the O=
+T
+> configuration at all. Userspace could read the OT threshold and hysteresi=
+s currently
+> programmed, and optionally enable notification of the alarm, while writes=
+ to the value
+> and hysteresis would be rejected with -EPERM. Since event attributes are =
+always
+> created writable, those files would still show as 0644.
 
-Hi Ben,
+Gentle ping on the over-temperature question above.
 
-Thank you for picking up the two fixes!
-Looking forward to the remaining patches being reviewed.
+To summarize the proposal: the driver would never write the OT configuratio=
+n.
+Userspace could read the OT threshold and hysteresis programmed by the
+design, and enable notification when the alarm fires, while writes to the v=
+alue
+and hysteresis would be rejected with -EPERM.
 
-Thanks,
-Yin
+Would that be acceptable, or would you prefer the OT limit to be exposed
+some other way?
 
-> Thanks,
-> 
-> Ben
-> 
-
--- 
-Thx and BRs,
-Yin
+Regards,
+Amit
+>
+> > We have a few times discussed how we would perhaps add another layer
+> > of indexing to events, but it is hard given the the compact event
+> > codes and I'm not sure I'm seeing a usecase that justifies that complex=
+ity here.
+>
+> Agreed, I'm not asking for that.
+> >
+> > I also can't work out where your new channel turns up. What does the
+> > userspace ABI look like for this and the existing event controls?
+>
+> The existing DEVICE_TEMP alarm is on channel 0:
+>   events/in_temp0_thresh_rising_en
+>   events/in_temp0_thresh_rising_value
+>   events/in_temp0_thresh_rising_hysteresis
+> The OT channel adds:
+>   in_tempN_label                         ("ot")
+>   events/in_tempN_thresh_rising_en
+>   events/in_tempN_thresh_rising_value
+>   events/in_tempN_thresh_rising_hysteresis
+> >
+> > Thanks,
+> >
+> > Jonathan
+> >
+> >
+> > >
+> > > The channel is appended after the device tree derived channels
+> > > because io-channels phandle arguments are raw array positions, and
+> > > placing it earlier would silently repoint existing consumers. It is
+> > > created only when the device has an interrupt, as without one it
+> > > would carry no events.
+> > >
+> > > Signed-off-by: Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>
+> > >
+> > W
+> > > @@ -880,6 +932,9 @@ static int sysmon_parse_fw(struct iio_dev
+> > > *indio_dev, struct device *dev, int ir
+> > >
+> > >   num_static =3D ARRAY_SIZE(temp_channels);
+> > >   num_chan =3D size_add(num_temp, size_add(num_static, num_supply));
+> > > + /* The over-temperature channel exists only when events do */
+> > > + if (irq > 0)
+> > > +         num_chan =3D size_add(num_chan, 1);
+> > >   sysmon_channels =3D devm_kcalloc(dev, num_chan,
+> > sizeof(*sysmon_channels), GFP_KERNEL);
+> > >   if (!sysmon_channels)
+> > >           return -ENOMEM;
+> > > @@ -960,6 +1015,25 @@ static int sysmon_parse_fw(struct iio_dev
+> > > *indio_dev,
+> > struct device *dev, int ir
+> > >           };
+> > >   }
+> > >
+> > > + /*
+> > > +  * Over-temperature alarm. The OT comparator watches the same
+> > > +  * aggregate temperature as channel 0 but against its own threshold
+> > > +  * pair, and IIO cannot express two rising thresholds on one channe=
+l.
+> > > +  * It has no reading of its own, so only event attributes and a lab=
+el
+> > > +  * are exposed. Appended last, because io-channels phandle argument=
+s
+> > > +  * are raw array positions and inserting it earlier would silently
+> > > +  * repoint every existing consumer.
+> > > +  */
+> > > + if (irq > 0)
+> > > +         sysmon_channels[idx++] =3D (struct iio_chan_spec) {
+> > > +                 .type =3D IIO_TEMP,
+> > > +                 .indexed =3D 1,
+> >
+> > indexed without an index? I'm not even sure what this turns up as.
+> > There are already 4 indexed temperature channels so why isn't this
+> > just landing on the index 0 one?
+> The index is assigned afterwards by the per-type numbering loop at the en=
+d of
+> sysmon_parse_fw(), which numbers all temperature channels in array order.=
+ The OT
+> channel comes after the four static and any satellite temperature channel=
+s, so N is 4
+> plus the number of satellite channels in DT (in_temp4 on a board with non=
+e).
+>
+> It can't share index 0, because IIO identifies an event by channel, type =
+and direction,
+> and both comparators are rising thresholds on the same temperature, so th=
+e two
+> alarms would be indistinguishable.
+>
+>
+> Regards,
+> Amit
+> >
+> > > +                 .address =3D SYSMON_OT_TH_UP,
+> > > +                 .event_spec =3D sysmon_temp_events,
+> > > +                 .num_event_specs =3D ARRAY_SIZE(sysmon_temp_events)=
+,
+> > > +                 .datasheet_name =3D "ot",
+> > > +         };
+> > > +
 
