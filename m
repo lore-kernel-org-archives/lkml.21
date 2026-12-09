@@ -1,76 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796788066;
-	b=d92nisKPCfIMR5xxuIQqTGBeFh61TAphWGQudJizZ+1TMvzdHdpPi8JCjWDLLRqt5FrR
-	 b8+hYSxo708jFA3cYxLv1wYQhj0oZF7dmJn+8LpIKueJqjAGV1JoaJGF0yRnoW6cvgBLg
-	 3hrWDj7B9ceyUVlwP+niGGJx0gjeja0KR+TFg2J0NKAayZL6UpAff1IZRFkThxrU7szwQ
-	 LIGQSOhSHULhMUC4H6h0dxH2G5pb4Rpi8hjxnqa6l9u80EsuaHRGx4/qmzAATZBLmV+4b
-	 SceDLf0nFlkiMzdE642wW5wKcR1VcFU8HG+scjuYD4JPJXFLioFD3cwPqKSkP6nwfXQ==
+	t=1796788181;
+	b=LSVndicdVP8QD265Ks45KeopO11R7BSs/Her0NsouEZGgBudn8nVmlX6G/5ondvn3c90
+	 u9mtmPtmY2E2s+X6Gvx+RnszOZtJQWc7uBTS45+JshcM0dE+SK649llkoQq8lx4J3Rg0r
+	 +pX6D6ntQrRZjslTUsVqekH51x+1Psqr8J/on18/tzxRN7QBhGqVxKoOkDhg/faeTatz0
+	 5RYCGas+4EcXsoSrr79K+W5Jpb/NMyUl4ZPNHOnH+xYjOXSq30lgPTB9mPIE2LUfpCJIF
+	 uxrAY1rxjyjvhrQgE8dD0f0+vj11JG6dA6sSl+wkiEIw8XEHXcK1IEkAey5a2OZHr/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796788066;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-	b=XN4Iv7xRxEBoTo06fuEdHrEgnB2R0716rPUZjxmXtZT5oNw5+TY+OyUjUiNCaf87bcbM
-	 4xmZ6Imjm6tJ4EsyGCtyg6rQhp4P4QLhm0SzIMjj9Hg21bV7aGAyCrDVeGiSIXZl4o67t
-	 TwQPsrT2488XnP53yq3jbUywvCeVeUCjVlXe44RTyY2p6zSTpHjsjW41MQEC1xhAzuI8m
-	 R9+xxnwMbbXMsZmM0aHk4f2aMAyTdZMnUCiFkm3d/RCxiCGZgqcf7ore7/I/PXuqbdoqE
-	 DGGXTX+O21T6jOrPNOyrPwjdLpwTYgvWodpaSbur8oYvmAi8LCzjjL+yweQmqkpyMfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788181;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kz1gAxxp6ryF/V4V300jTncNqsNCAY9JqwG3SB6xn+8=;
+	b=HEJMGt2JXnur7SBu3yuS7dRzL0nI+q3wC/xHsrGnNa2IPZgl0RqksLGY0628w37BEiJK
+	 DNQnxFNZVWhuutGTey9MVfZCHS7QosrJt/H4W3gmqzoEzDGidxuR+ohahHNfVLi831M/q
+	 TOJKz0p35tmPGTyyuR1ByVidKl0byjK8SVKnpBhUA6KfoPNIW5x/9bG15KJqPw9pQmJnE
+	 TPsgcNYL5kdWnP6X+TvvlcpED27pOTTkMrrJJbEOihn6XF2SmYTHnseoTooPInBOYSXWG
+	 6y0FNpz2Bs2RL1QiYgII52Hsob3IHon1zvEN3cbZkjNO+eVtwebzYkCbeUW64ylHtTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LwvbzozV;
-	arc=none smtp.remote-ip=209.85.222.199
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4ZsdOm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078F4606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:47:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 078F4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EF7606A31D;
+	Wed,  9 Dec 2026 03:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LwvbzozV
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-949b0d322fbso45138085a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:47:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796788065; x=1797392865; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-        b=LwvbzozVpOTvWpWNsDcgpoX9zbPqcZHCvzh4plyIAMkY0Gu01yTbhxVvi7s8CElXiK
-         LilevwesNQ9mbDie7IxXjgLtl1Lz4o4+ZAqMWEqNGFRo5d+i/Op80OEbZOMdMxkzfwst
-         /lcqmiZNb0cQnEVzIPbzDv4RyEOjEfVYo9ZPVGikvN6TY95A3WDM7qtNVemzrihYdqIe
-         sN2G0Sb+CdrVikzq0Izm9tEIBIpXfKV3xOubHaRWGQ2NuHGooqvJayCzCQWcsQrhmPIl
-         cZSPrZPujzs7CNlxyIppXoYOsWGuOAEMuYapN2LBWXVzjQCsauF6KZwKhTPj156sf7U5
-         zfaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796788065; x=1797392865;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O1Ch9SSfte2giuoxGt6xZeRH9EkOIr14nQfQoA8Yve4=;
-        b=crgE3Tx+vsZN41HDMuV8tsy+xxFq4enmuHz8ZUAqR9CaEqvwpzx4McOeKu2TQa5VHi
-         cjzdhfZ0K7HrtacvaZijk4gpOe4RodwTLAVRqbmXItrjQUEZIG61WHru32wqlgPw7eqA
-         Dmxy+xg9W+IF6Mq28STGgQXYb9PIm+RJVd7Of5cP05ylglN6gJZLC6zeFh8DSE7I1Qz/
-         jh0fqNfHUJWAp81caGgkt2XP61ozg46KHZ8rMIrVdFQzpPCctoWusJ7gWDhd1r90s0Cd
-         9g/EkH4BXuZK6sdLSbEHOcS+Q6ijMq1+5rcuCMTZ7vBeZ4Yx2rRu660STyUCVkdg1tjR
-         Cv7g==
-X-Forwarded-Encrypted: i=1; AL+hErGViznrfagym2FcHsPzrdwL8xSUCoFno9QHSYFD9+pKjALbQrMVCCZ7UrRk/yRpzHUUJjWZ8yklD2TYgCs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DgEohjnrjZWZPCDwIiHcof2xbOul9hj1NAAihFJ2ppFqwN1k/
-	9FkJFKmEYW0NUG0UirEBCec8QuZa66dswhNVMux7toaGbCamrOD2GNGem5jOFUlivuweBsogChF
-	TpEUor2CLGw==
-X-Received: from qknvq9.prod.google.com ([2002:a05:620a:5589:b0:945:c8a5:4543])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:280c:b0:94a:7665:6eac
- with SMTP id af79cd13be357-94ac2e889edmr291587785a.52.1796788064726; Tue, 08
- Dec 2026 19:47:44 -0800 (PST)
-Date: Tue, 08 Dec 2026 22:47:44 -0500
-In-Reply-To: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4ZsdOm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358C31F0092B;
+	Wed,  9 Dec 2026 03:49:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796788180;
+	bh=kz1gAxxp6ryF/V4V300jTncNqsNCAY9JqwG3SB6xn+8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Uk4ZsdOm0tBslR4jhnarhFvObpcR2wrAvrekafnsPxYX4sF5AIA77IanBmVrS/66v
+	 +HdWtWzjANw0W4hz1c1UyXRvt72NbEwkhYYYsfIYG+8vum8v91JITKwA4c9dB93aQ1
+	 zoPF2lN5Vm1n45SFyvx2DOe6zJeOOFd33VmSuzTyTUtnPI3LhL33b04v2ICMcQ2pJH
+	 99n1IilGTd3pBRBrEOCdlh+fDpScVSf6ohIDF9m9tpl/zTa0cccPeE4VHgqqofN/1s
+	 swGcsUxKedwG3+ClheqEsbER7e9Th8SH3qaFmfye3zEFw30vvNgjHQDqg5QGf2xTr8
+	 BSc+M53GHWZuw==
+Date: Tue, 8 Dec 2026 19:49:38 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Martin Belanger <martin.nvme.dev@gmail.com>
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+Message-ID: <20261209034938.GE2380@sol>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,76 +66,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130125658.20292-1-chia-yu.chang@nokia-bell-labs.com>
-Message-ID: <willemb.b3adf29f006d@google.com>
-Subject: Re: [PATCH net-next v5 0/4] TCP Prague preparation series
-From: Willem de Bruijn <willemb@google.com>
-To: chia-yu.chang@nokia-bell-labs.com, emil@etsalapatis.com, 
-	martin.lau@kernel.org, ast@kernel.org, kafai.wan@linux.dev, 
-	bpf@vger.kernel.org, willemb@google.com, horms@kernel.org, 
-	linux-kernel@vger.kernel.org, kuba@kernel.org, netdev@vger.kernel.org, 
-	pabeni@redhat.com, davem@davemloft.net, edumazet@kernel.org, 
-	kuniyu@google.com, ij@kernel.org, ncardwell@google.com, koen0607@gmail.com, 
-	g.white@cablelabs.com, ingemar.s.johansson@ericsson.com, 
-	mirja.kuehlewind@ericsson.com, cheshire@apple.com, rs.ietf@gmx.at, 
-	Jason_Livingood@comcast.com, vidhi_goel@apple.com, Mike_Rudolph@comcast.com, 
-	Jeff_Howe@comcast.com, srichard@netapp.com
-Cc: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
 
-chia-yu.chang@ wrote:
-> From: Chia-Yu Chang <chia-yu.chang@nokia-bell-labs.com>
->=20
-> Hello,
->=20
-> Please find v5 of the TCP Prague preparation series. TCP Prague will
-> be submitted as a follow-up series.
->=20
-> This series includes:
-> (1) Export CE information in rate_sample through acked_sacked_ce;
-> (2) Rename the ECN transmit helper to better reflect its behavior;
-> (3) Add TCP_ECN_SEND_ECT_1 to allow congestion control modules to select
->     ECT(1) after ECN negotiation;
-> (4) Add an MSS ceiling callback to allow congestion control modules to
->     limit tp->mss_cache.
->=20
-> Changes since v4:
-> - Rebased onto the latest net-next tree
-> - Clarified acked_sacked_ce semantics for AccECN and RFC3168 ECN
-> - Added detailed documentation for ECN transmit helpers
-> - Clear TCP_ECN_SEND_ECT_1 when switching congestion control modules
-> - Move mss_ceiling() handling to tcp_sync_mss()
-> - Document mss_ceiling() semantics and add reference material
-> - Add BPF support for mss_ceiling()
->=20
-> Please refer to the changelog in individual patches for further details.
->=20
-> Best regards,
-> Chia-Yu
->=20
-> ---
-> Chia-Yu Chang (3):
->   tcp: rename ECN transmit helper function
->   tcp: add TCP_ECN_SEND_ECT_1 flag for congestion control
->   tcp: add MSS ceiling callback for congestion control
->=20
-> Ilpo J=C3=A4rvinen (1):
->   tcp: export CE count in rate_sample
->=20
->  include/net/tcp.h     | 15 ++++++++++++++
->  include/net/tcp_ecn.h | 47 +++++++++++++++++++++++++++++++++++++++----
->  net/ipv4/bpf_tcp_ca.c |  7 +++++++
->  net/ipv4/tcp_cong.c   | 16 ++++++++++++---
->  net/ipv4/tcp_input.c  | 36 +++++++++++++++------------------
->  net/ipv4/tcp_output.c | 29 +++++++++++++++++++++++++-
->  6 files changed, 122 insertions(+), 28 deletions(-)
->=20
-> --=20
-> 2.34.1
->=20
+On Tue, Dec 08, 2026 at 01:21:02PM +0100, Hannes Reinecke wrote:
+> Hey all,
+> 
+> the current NVMe authentication code is using a hand-crafted key
+> structure; idea was to have the initial implementation with a minimal
+> set of dependencies.
+> (And me not having a good grasp on how to use the kernel keyring :-)
+> That had the drawback that keys always had to be specified on the
+> nvme-cli commandline, which is far from ideal from a security standpoint.
+> 
+> So this patchset switches the authentication code over to use
+> 'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
+> (namely argument to 'nvme connect') remain the same, but the key data
+> is converted into keys which are stored as a new key type 'dhchap' with
+> a random UUID as description in the .nvme keyring.
+> 
+> With this I have updated the dhchap arguments to 'nvme connect' and
+> the configfs interface to either be the keydata (ie the original
+> interface), a key description, _or_ a key serial referring to a
+> pre-populated dhchap key in the kernel keyring. This allows for external
+> provisioning of keys and avoids the security risk from having to specify
+> the key data on the kernel commandline.
+> 
+> The entire patchset can be found at
+> git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
+> branch dhchap-keyring.v8
+> 
+> As usual, comments and reviews are welcome.
+> 
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
 
-Please respond to the medium and higher sashiko findings
+This seems to have left most of the things we discussed on v6
+unaddressed.  The cover letter also omits the real motivation(s).
 
-
+- Eric
