@@ -1,135 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848467;
-	b=WFQgiPqG/8k22lqzo8aTYK/1iRuTMgyySY94Grfa4KccC6nUPiXgHaHwxXLhYhM8eEox
-	 CNqh9bKXdmUyHca5zh2VL7wIaz5Fy399yUGvjM698WIC7riFxPqzQa53ii0MkxMoVMizo
-	 +8egawAWYNpMMs88fjF6h0S6EH6jK6FqLq9SvDOa3i5L9vgp7tfac3uvb0ZJt2aWs75BO
-	 jt/r+ARsrsgDIrNRJet1YTlVvVPpFvIH2oxEyT/HkYt++/C6zAkk58i1lnHZUnXGs9M+/
-	 xplDtQoo1dcwCiJmoxiQ8dw/LLdSrMjP5zI1ncCJAuqe4ne2tKiV4ZBMQxEYsvTY5mQ==
+	t=1796848470;
+	b=NyuCZsB12ZKV1dVvpQAqqd9tXtJwgZ7Q1wrE72843orSH2/AJU5TOn3cfk2RZzNIeY45
+	 JROK0owOUuXM339SpIWrWIGpgEDIu7vUOLCYWMwvya3jZsiDz2Lof5zXSNn7exc+kBXqS
+	 J4rwrLh18OwmgPxitViqmohOTOd75yPnuNPyea698IpjheWKDFQiChXKLyDqzHN2haeEk
+	 VLl92co3IZllusxC4nyGre1VlpYjDICRRP2ZFo+DGzXgVs8PUPU9wmdyc31ryUoIYr2JM
+	 s1uI3Y7f4pR4Fzdz0N3a2AgkbzvmUnJ7BRQQ8Kz0HIqsiJBc35DrQ5jYn5oCZn7xmyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848467;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=tOzAk9RM392vJroKq+fQFqKY6r+8W5frQpBBPN3j9a8=;
-	b=pbFvQoNZIGeucyhxDH5kI7O1dr9Ox5R2OaJWVL+7lmNKTGT4aqaabA5aGLYAupOwP4V6
-	 /ktPL3nP7T7G0e9eFnZwrfpyeQK2K/egit6j3O3RGZSviWMsiHN2DaRmIqKxkjYJdoXfu
-	 ADxUjv16q1p0+cEXTxFh+AT42YTNou1hNwHu1g/tbX/OABegZFZ4Kb3nN6vC5Et8wbWmZ
-	 tLozDMgIdS++sn5Pt17n6XRDNnQC4eACGHQR+4b9IywsdcbhkJq9FsWQlRFcrBUx4Q6uB
-	 e9xNZvLT7PXo+Ka0kc7dI2ZZKwkCJQqiJovGqFY00PoIJsW8/QlOLS0tRW5f6jzTpFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848470;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:Cc:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=5CqdZ4Jy4UqWxpp0FFfb02bjV/KjUG0QzF5ZWmmgPag=;
+	b=azmBv781idQ6F+dAJ3N+IWx6S2Q9wyrMHiKTA2WzWEMTT88yWTYJBpMFeJ1zkqDrFjOw
+	 ifT4O3+RUt9EayYeCdaSA0pw+F6AgWDqvNRlT/k4N/Iwy5QqdYviZqvbBEFxnaFbji6SR
+	 6zPH3zwAkMzzdfjFu1Pl5u+IAwAqZzAwxbIoHYkaVudt1ek1cb9CstZMImrDnOCE94w/E
+	 MiLyFNTLuQ+JCyl90wp+OHjiGT5xXECVRMTt0blClfJ5/R0KkrsN9tis8q4TCnH1AFkx2
+	 ljsd1O6G1w69TnIDHlQb4FcmOZMi0qlX5rjD3YW23e4AoVeqmTl0JQNOlyRJfu5PVJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bxWoxGzS;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=X2PHSyLN;
+	arc=none smtp.remote-ip=212.227.17.11
+Received: from mout.web.de (mout.web.de [212.227.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB46606A69E
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:34:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DB46606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0E3606A689
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0E3606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=bxWoxGzS
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso924867a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:34:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848467; x=1797453267;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tOzAk9RM392vJroKq+fQFqKY6r+8W5frQpBBPN3j9a8=;
-        b=rLHUMjHI1FMQaYRSYDuttMN5aVGrfpvxqSpvfHJLETzXQSNHGemowItEL5AaPS0UzK
-         sN7AOUdZMwBMetvvdybc7wGEFJEPZINdKPPp6G8FdzMTjr/mJ9TpWf7tceDyeuF3m2LE
-         GMDcU1hz0ZIgkLhWU4skCvCGDxxbNhQ8rWSjTO8NUMHrJgIYnUjPUA0ROcVqzTFo2ezs
-         i5P0cbhPTGC+fP1FScGEnT+2rSGLNG514UTdHeP5z/awVxJVb11GoREhZnnvxO/QDqFG
-         Uv8UWHduna3UjxRa5W/Ek7VUcQSexaG1dV0oq9RS+3YzLiaC1WhTm0gTykCSqzOUJMUz
-         EVrQ==
-X-Forwarded-Encrypted: i=1; AL+hErHESjC1NZ+gFAaDFDNClTa0pOUNiS1ANo9iYEIsuDoEpjXNmt9gqO4DJ/wcbpjj00snUlaSY92FSt5YRP4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHI14j8IJbd9yyVh0sCj9kCJFNYQIsPMvK/EUxN695mS46b86UX
-	zPJHf/2IkuIOhJ5glyQK7GuzWXbaUPHM/I6J6ioofS2YDFviTBBFZOZC4MKpuhpRnMX4sa409mY
-	YrKjeaNtM31xmMZ2StWlZApg7gwtqXxUHsX7vl149AQ7GL0wiLfkKmtt73nEbtlIPV40mgHoxCV
-	s6A/Ef5f2tCwiIcYg+G/Pl3V28ZM6DQb4akq6gJ3H8fk1XEqHBchgRSrWXCk0ODs5rdqV7f6ZB4
-	7gdLGpKafb6D0sGcDL+scS/
-X-Gm-Gg: AZFdTZdVBzMsKX6ExCJTy0eg7Q1+HIpR6b2UYXkhP9GppImr0Sk8JsWVsl9HmNy4L/B
-	VrzJcHxK6TCgHVGI290/mxd61GpdyYRwAQIVBOLb5DzJfeNKorv7PM+aeMN6f9lDW7lxUf5KOB5
-	bVqPhbGusW6jvwJ9P7wyMS/lcRDxFlTOc9aEgSThj0nF0E1mMz98lXqhDHFiasGm9bRKlO2BCbB
-	aIA/Q7AbCljzVqlvj4oSui5F2K/VswU3xrD3DeVTrEq7tPJBlx4/cQN80/V4Yoq7P8xypa2UgNj
-	R44/jEfJkByyJfRWcNnQnkBbEduFIQateoXQrRnTp3t0mbqeK5R8kCaFVFUNl6wNRQhrvj5I9Av
-	Rki4meMqQs4xpAxKry+a5UwyYbKLPqbP+2LIo17Jvit3tBAoBl2MX/dGNa6YPwpQMMpwOlVvMBk
-	Hun3vTdbPT75fCHGLSQYm4ShCL+kSAdA7KQVluQ62hzgA=
-X-Received: by 2002:a17:90b:5188:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b86f08fbbcmr4385765a91.0.1796848466915;
-        Wed, 09 Dec 2026 12:34:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-125.dlp.protect.broadcom.com. [144.49.247.125])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8a0502acdsm46435a91.7.2026.12.09.12.34.26
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 09 Dec 2026 12:34:26 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55db3f05536so27621541cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:34:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796848465; x=1797453265; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tOzAk9RM392vJroKq+fQFqKY6r+8W5frQpBBPN3j9a8=;
-        b=bxWoxGzSFeZz2iVwlw0+4HdUItnieMvJqXeMEdwt2rq+kCVLDEfYW2DjnqE+rtZRh2
-         GpdgukPkIi4TeuggILrXQ1YUQ3q7fKeT9sDgd8K6kKolPS8J68yCr8qf6yGrnQjcevs7
-         RyOYUU5i3f3W0z9/hIKNWbLG5gb44vs+3baiw=
-X-Forwarded-Encrypted: i=1; AL+hErHw/KpdSKDlyJwhv4980kCbhqlS6y6GQVIW/9jcJ3+bBtZ/sqXqdKpjum3wwTmPB8nGPDspNlJmyARl4yc=@vger.kernel.org
-X-Received: by 2002:a05:622a:348:b0:53f:8b6e:5380 with SMTP id d75a77b69052e-55e7da697aemr62116101cf.62.1796848465332;
-        Wed, 09 Dec 2026 12:34:25 -0800 (PST)
-X-Received: by 2002:a05:622a:348:b0:53f:8b6e:5380 with SMTP id d75a77b69052e-55e7da697aemr62115681cf.62.1796848464805;
-        Wed, 09 Dec 2026 12:34:24 -0800 (PST)
-Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c90ab2fsm28693041cf.1.2026.12.09.12.34.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:34:24 -0800 (PST)
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-To: netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	andrew+netdev@lunn.ch,
-	conor+dt@kernel.org,
-	davem@davemloft.net,
-	devicetree@vger.kernel.org,
-	edumazet@kernel.org,
-	krzk+dt@kernel.org,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	andrew@lunn.ch,
-	bcm-kernel-feedback-list@broadcom.com,
-	bridge@lists.linux.dev,
-	corbet@lwn.net,
-	coreteam@netfilter.org,
-	fw@strlen.de,
-	horms@kernel.org,
-	idosch@nvidia.com,
-	jonas.gorski@gmail.com,
-	linux-doc@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	olteanv@gmail.com,
-	pablo@netfilter.org,
-	phil@nwl.cc,
-	rafal@milecki.pl,
-	razor@blackwall.org,
-	rdunlap@infradead.org,
-	skhan@linuxfoundation.org
-Subject: [PATCH net-next v3 1/8] dt-bindings: net: describe the Northstar flow accelerator
-Date: Wed,  9 Dec 2026 12:34:04 -0800
-Message-ID: <20261209203411.1103378-2-florian.fainelli@broadcom.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
-References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=X2PHSyLN
+DKIM2-Signature:  i=1; m=1; t=1796848467;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:QxfrJGuO8Oqs7QDrg242jT1qKRDc
+   J6lVJhG2tmyYJiopLYbZetTtXS/g40BGCc8lAZZjQk3McOrE6Xfplqtyy6tp+Mc+Vef7cMv3Uex
+   t5rP0oEhiI34OzIYtpQbDBOoJAabYu5rXHG8B3r+i9tgqjch7l6kgumfgfdRCG4XFIU21Pl/QEp
+   hzciDAIKsDkEpqUBRM6fDtdeZSFjF6L+BlSBPxC5XUBvX2a8c1l6pYbzV5NCnNF3so0qJuvwljq
+   5Lt3Y8pUgA3ojii+sQDhvUlols8D5xE/B5K5S8ICIolJJfFry3oL/c9KGddcUmWdOTBjlsXji7g
+   eJjThsnCVN5Seg==;
+Message-Instance:  m=1;
+ h=sha256:
+   ANJ2GKy1fqhVzXVsri0DEeuJPC7Pku4a4bSpaQBXWHY=:
+   2atUzerI7zlfxcBjLVYm2+0J4QJtP91mQDZFukSaLGA=,
+  sha512:
+   gHobWQrOQ0czY06w/8rMzYdKJtVg9H07HgV+5N2cNS89s2yHfbIZbqBE53mtNBUyeI73AWlGk/KXRoqSzhjl+g==:
+   SrKfPj20R/I5dyetlN8aT0NZ2nBXsUget+o/NOlJgcIfBGLVPQ3TLWSAm3mjBwO/6UyQJaM42kY6Aqxg8REHLg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796848423; x=1797453223; i=markus.elfring@web.de;
+	bh=5CqdZ4Jy4UqWxpp0FFfb02bjV/KjUG0QzF5ZWmmgPag=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:Cc:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=X2PHSyLNqKCryr4lgATQSqle7803WbqmhWDHU+a+g4ZupxQVHYaWRJZy3hLBkRUm
+	 2x99Mbv1mF59iWnPRxU+HhtLxJEbp8bRHVXQz3h6FmYuYtqtgRHq/z/WmM5IjjzbU
+	 HzIm67SdZX6Vd7v2NVKbFSeqoAnxDEdajF9oU1R6RAo4qhnbAS7vVkQvKj7mApBi0
+	 huynUVpf3on7tNldaT8YGGCt3aHZl2GANmDU/sQC6vNWEoGHIkAhTiphGP0ruk1mP
+	 42CS/B3oR3r9zGjYDaFBdbTGMhr1kMOvN+qMpLAQubb9uIdlrwFUXEw3r9Qjwko24
+	 9PCHc5Gb0TLtML1rvg==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb106
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1MNwjS-1xmR030qZE-00TgCN; Wed, 09
+ Dec 2026 21:33:43 +0100
+Message-ID: <1affc1df-a617-494d-9b6d-5b272305107a@web.de>
+Date: Wed, 9 Dec 2026 21:33:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -139,175 +81,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+User-Agent: Mozilla Thunderbird
+Subject: Re: [v2] PCI: xilinx-nwl: Use devm_clk_get_enabled() in
+ nwl_pcie_probe()
+To: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+ sashiko-reviews@lists.linux.dev, linux-pci@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ Bharat Kumar Gogada <bharat.kumar.gogada@xilinx.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>,
+ Julia Lawall <julia.lawall@inria.fr>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Michal Simek <michal.simek@amd.com>, Rob Herring <robh@kernel.org>,
+ Sean Anderson <sean.anderson@linux.dev>
+References: <4d62f3cc-f1da-46ea-aab7-1c69770399b3@web.de>
+ <sashiko-outbox-249989@kernel.org>
+ <179683642954.82809.15500767727734023391.b4-reply@b4>
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+In-Reply-To: <179683642954.82809.15500767727734023391.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:tU8LhcReWlBe5jB2kT2eV6MrfNXrVfdbBaMx74gSXDIa7tQIUKk
+ U0k0bJoV066Uh3nrGG3VppeAVMSXSW8csQfvnVa8/RNBZx6zDaSg50syyQOysjG5xZu6hr4
+ IQFgROVB6wENAUBa83lnGU59v3/REYsADeWRqmIZV8RFGQdUDZSJ9ApIz5ojdWbuHK8D5Iw
+ XvV9bGhSHb05DnWTbU80Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:9tD9Bs/qq2g=;HB/GmDapXlArqciRfaLp2bWwGb9
+ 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
+ 9+eA/8coTHiOTLBn4CM3w=
 
-Describe the BCM4708/BCM53011/BCM53012 accelerator register resource and
-the GMAC2 consumer phandle. The accelerator is inline on switch CPU port
-8 (IMP0); GMAC0 and GMAC1 bypass it. Document the additional port 5
-(IMP1)/GMAC0 CPU connection for exceptions that cannot safely traverse
-the inline lookup. Keep existing boards unchanged unless their topology
-explicitly opts in.
+>> Thank you for your contribution! Sashiko AI review found 3 potential
+>> issues to consider:
+>> - [Low] PCI: xilinx-nwl: commit message lacks rationale and prose
+>>   formatting
+>> - [Low] PCI: xilinx-nwl: unused clk field retained in struct nwl_pcie
+>> - [Low] PCI: xilinx-nwl: dropped error log on clock failure in
+>>   nwl_pcie_probe()
+>=20
+> All are valid comments.
+How should mentioned development concerns be resolved accordingly
+after integrated patch review suggestions?
 
-The accelerator registers belong to the AXI MAC + flow accelerator block
-and sit in the 4 KiB BCMA window of the GMAC3 core, outside of the range
-described for the GMAC3 node. BCMA GMAC nodes have no compatible string,
-so select the controller schema when the FA phandle is present.
-Describe the complete node using the common Ethernet schema, one
-required register range and the optional MDIO child. Reject unknown
-properties and inherit the common Ethernet node-name constraints;
-document GMAC2 eligibility without encoding its unit address.
+1. Will it become helpful to indicate a desire for the avoidance
+   of duplicate source code?
 
-Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
----
-Changes in v3:
-  - Address Rob Herring's review by replacing the FA-only fragment with a
-    complete BCMA GMAC controller schema. Reference the common Ethernet and
-    MDIO schemas, require one register range, and reject unevaluated
-    properties.
-  - Remove the exact ethernet@26000 node-name constraint and use plain
-    descriptions. Keep the GMAC2-only physical connection documented and
-    add a complete GMAC example.
-  - Validate both examples, 176 GMAC nodes from 44 existing Northstar board
-    DTBs, standard MAC/NVMEM/PHY/MDIO properties and malformed cases,
-    including the old unknown-property acceptance reproducer.
+2. Is there a need to explain the view of an =E2=80=9Cunused field=E2=80=
+=9D any further?
+   May such a data structure member be converted to a local variable?
 
- .../bindings/net/brcm,bcm4708-fa.yaml         | 52 ++++++++++++++++++
- .../bindings/net/brcm,bcm5301x-gmac.yaml      | 55 +++++++++++++++++++
- MAINTAINERS                                   |  2 +
- 3 files changed, 109 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
- create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+3. Would you insist on a corresponding error message?
 
-diff --git a/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml b/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
-new file mode 100644
-index 0000000000000..69dcfd060589b
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
-@@ -0,0 +1,52 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/brcm,bcm4708-fa.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Broadcom Northstar BCM4708 and BCM5301X flow accelerator
-+
-+maintainers:
-+  - Florian Fainelli <f.fainelli@gmail.com>
-+
-+description: |
-+  The flow accelerator is part of the AXI MAC + flow accelerator block, which
-+  also contains the four GMAC cores enumerated by BCMA. It is inline between
-+  GMAC2 and switch port 8 (IMP0); GMAC0 and GMAC1 bypass it. The GMAC2 BCMA
-+  Ethernet node references this register block through a
-+  brcm,flow-accelerator phandle. Miss packets carry a prepended accelerator
-+  descriptor in place of the embedded switch tag.
-+
-+  The registers are in the same 4 KiB BCMA window as the GMAC3 core (the
-+  loopback port of the block), above the 0x800 bytes that the GMAC3 node
-+  describes. The accelerator is part of that block and has no clock or reset
-+  input of its own in the device tree.
-+
-+  Switch port 5 (IMP1), connected to GMAC0, provides a second CPU path for
-+  exceptions that must bypass the accelerator, including TCP control,
-+  low-TTL and oversized packets. Describe that CPU port with an ethernet
-+  phandle to GMAC0 and an internal, 1 Gbps full-duplex fixed link in the
-+  switch's ports node. Port 8 remains the data connection to GMAC2.
-+
-+properties:
-+  compatible:
-+    enum:
-+      - brcm,bcm4708-fa
-+      - brcm,bcm53011-fa
-+      - brcm,bcm53012-fa
-+
-+  reg:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    flow-accelerator@18027c00 {
-+        compatible = "brcm,bcm53011-fa";
-+        reg = <0x18027c00 0xc0>;
-+    };
-diff --git a/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml b/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-new file mode 100644
-index 0000000000000..ecdfda56fb51e
---- /dev/null
-+++ b/Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-@@ -0,0 +1,55 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/net/brcm,bcm5301x-gmac.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Broadcom Northstar BCMA Gigabit Ethernet controller
-+
-+maintainers:
-+  - Florian Fainelli <f.fainelli@gmail.com>
-+
-+description:
-+  BCMA enumerates the Northstar GMACs, and their nodes have no compatible
-+  string. This schema is therefore selected by the brcm,flow-accelerator
-+  property. It describes the Ethernet controller, including the optional
-+  inline flow accelerator connection on GMAC2, connected to switch IMP0.
-+
-+allOf:
-+  - $ref: ethernet-controller.yaml#
-+
-+select:
-+  required:
-+    - brcm,flow-accelerator
-+
-+properties:
-+  reg:
-+    maxItems: 1
-+
-+  mdio:
-+    $ref: mdio.yaml#
-+    unevaluatedProperties: false
-+
-+  brcm,flow-accelerator:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Phandle to the BCM4708, BCM53011 or BCM53012 inline flow accelerator.
-+      Only GMAC2 (BCMA Ethernet core unit 2) has this connection.
-+
-+required:
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    ethernet@26000 {
-+        reg = <0x26000 0x800>;
-+        phy-mode = "internal";
-+        brcm,flow-accelerator = <&fa>;
-+
-+        fixed-link {
-+            speed = <1000>;
-+            full-duplex;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 56212dbc9a0d0..dce9a88f4aef4 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5669,6 +5669,8 @@ R:	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
- L:	netdev@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/net/brcm,amac.yaml
-+F:	Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
-+F:	Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
- F:	drivers/net/ethernet/broadcom/bgmac*
- F:	drivers/net/ethernet/broadcom/unimac.h
- 
+
+Regards,
+Markus
