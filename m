@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843452;
-	b=ZYRB0I6q0JD1ToM4r7BBYB3qSWSNhQ+iFH5NEU2hiDEZgsWU/w2qhpyMwTSjNI7sBkY1
-	 yZyiSVDWBMRZIB0Nub4I2WpTBJkr2jOYWipfjGqoCXyZ8kLMliICTq8Wo6I/F9GOPDjPn
-	 Q0zSmiDg60x7J+YDk4/20UEpi2GntLQRvYH427WpdnPO9L4wnMI/uvbbrMD/pUHp1qG3w
-	 A5/wNqJwKwpEbtJg9QNOyCPE/+R+icHI4bpz3XEdCJ86w+Rgd7wBUI+KD18VKfMVko3rX
-	 FBogGbd8sN2LF/h2jAITnhe4+Kh7C/9SWx7ZfpBG46FjpIiTSO0n2nl6ENgNep+0QbA==
+	t=1796843479;
+	b=J4Gf1bSrbL5FWap5gdYrDuNBv9V0QXEL2/nijMjY9lKIEuAybwAXKrhpE5wxW4cAFiNL
+	 FKT96TM1k93f/Lq4Be2tGfx+i++bm5UwTtQXJNhn8qckilpmCRw3m1/Rs7J+VF0yZhTv9
+	 IVXSPO55bgVYzxHZ0GFwKsqWrqCwMcuRKCjGVWFzqJso3sywNf4JPUJPiBnKFFt5PtWdo
+	 4ywytX++q/CjnjN+ifQ0h1v8sVB79QQawTJM62Pmczv8QrZhSb6xgJWi0rkIVrM9hsV4t
+	 12Ok56ukkq0jsh9mSH2+rEoLUOgw/5b8WsaQBuu4vydffaNaZaXx9U5QPqkEKMDIBGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843452;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
-	b=4PjZe0HiZD6Hff/LeZFk3xSjrPX3m9VAObylq9+/MWGqQWckPggMMVEQgMiIyg+cGc8F
-	 /71QL7u+Qp4cF5hMzyeOIep55ERkiRjAII1SuoAw61SdaJxtCv2puwDcaD3UkpL7cWb/w
-	 K3q7nTIa8Q/im2PAnNJuqfyrWm8T5COOFePGcqByx114vbZJc8P/a0Zef8WDdHLu3X5c/
-	 i0nTTkv/uBiP1MnSpvyGiXyUdpd699H2tLDIPDgq0drPOGrXIv9XIe6JISqyyIDlMUlHc
-	 p2eOLj0IasSCeRjyzxaxYDndd39RIHRVUWqp1nzVw+dYNv/CuZW6wNi+HcqHUByG2Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843479;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IkC6VeyH1tRyeq2mOkr1sdPoYYH0ncFbHFtYGL6ByMU=;
+	b=ZivbIpzy7FEGwBPdIISoAeK/S4wGlT0xM3v1Z4bq8qjTMoMGSnSwqZoVZC9epygdIqAP
+	 sCwh87YsmxkW8Yn3K3gAwyLQexE1jut+q0+6nECrzDfxwxRNBkgEo9fLW6BiXHoEXzlNm
+	 G6MiNVhixEjgL3V1V7Iv0Ia3IBUJS3uMosBO+4UiANJ22CTQsRpFJENmVYwq21sxQ5/SR
+	 vJ6XCImvc1u9pZ64/cenaLhRLu8l2M/v0SwTnnmKrSrS3Am7ZLelb/K0yMs5g90J+jwnV
+	 0UomIp0tQbDEbuj61ArxVvGxaNgKgURDvdcYC0DrWj5799k3hAkb9dmjxS/kSg/kYkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z1HFDntq;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD50606A31D;
-	Wed,  9 Dec 2026 19:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F41606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:11:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72F41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVgfYmvN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64621F0092B;
-	Wed,  9 Dec 2026 19:10:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796843452;
-	bh=6fipit0Q3hr2poJdPYWG2pK0zDWSkIB56Mq0Jk0g8W8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kVgfYmvN/wPHdG0VlGTRcioUGTkhniOhtjrYkciM14d61mGtvDjjkTFaoLIexTe7h
-	 TQpROYnzHcVTNJbqrH1rLAmVVi4pL6ATALlcWhxfBy6BWm/Br82JXSWqAjtF9adGyx
-	 j02JAkO4bk9VgW7g9A+F4EQVO9pMkLiL16yWL4Q3oDenqUE760wihd6gEUMir9EO75
-	 Pvy5NA0Y+to8irF7gOuBZ0cryFRZhMqLonNSXPFXViLhsKKWT50IP+yRpjUpO0o8rw
-	 l+bx4mMWPmwdPgRc0C7Dlmgrlga6J6VbRYgMskEGAETBRLHt8CLhiuCPQQzCB/qLiL
-	 n1fwC4HAnDwrQ==
-Date: Wed, 9 Dec 2026 13:10:47 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Alex Elder <elder@riscstar.com>
-Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, p.zabel@pengutronix.de, 
-	konradybcio@kernel.org, abelvesa@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
-	daniel@riscstar.com, mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com, 
-	fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com, marex@nabladev.com, 
-	changhuang.liang@starfivetech.com, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 3/4] clk: toshiba: introduce a TC9564 clock driver
-Message-ID: <axmnPHSb35fUwQDH@zenbook>
-References: <20261209141839.1235590-1-elder@riscstar.com>
- <20261209141839.1235590-4-elder@riscstar.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z1HFDntq
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so1958933a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:11:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796843478; x=1797448278; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IkC6VeyH1tRyeq2mOkr1sdPoYYH0ncFbHFtYGL6ByMU=;
+        b=z1HFDntqinx6qlSaBGqzO15wyxvxwBLtJYavuC8ScEY9BRorGhTIpJumop6lD56IbH
+         io1rnREUJDO+0M8SsYl8hQe2j+pglA7GD18LMPasJPZ6HLr0OpBeGiE9kkhXiC5MM1WR
+         RjtTK9r7UHQ/4LQ9Zq47WIjb32+0gNko99DCyLQtrBilfVdXxt/cwBbPy8SbZ8FvGPYy
+         i6DCm69dRHFWPPUgrM0C6IDn8vqCWhGVp6S8w8NYMT6pz4DEMzlR6cMLS8dOFASIfnHg
+         Zh7Bb3SO14N/22GFgHk3WunQ7cMwRrMSnkim28GSAruRsYfQoXPt2VaJRiqJ8LmhU4gd
+         mCkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843478; x=1797448278;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IkC6VeyH1tRyeq2mOkr1sdPoYYH0ncFbHFtYGL6ByMU=;
+        b=H51k3GUtrKV3p09tzdosUR7D018ix/r/UGk/UAJwb5LjL0nKKV7cKZpa64x+saF9mD
+         91a7oEsWU3B8aie7+n//uC87iqqjaw5whXe2UQ/TV26b9Iysu/v5BLg6w6VWHY4FUGOX
+         ICZuaJ5Vyv47KMtUQWxU26njekb8BPUWC52u9zU5r48TvVhlpVM4HVQkOavvhzptm9KZ
+         L3Cjc47eWwrYTI7cOK1Z1epOEXx3Wg5GpU10SXA1Hn491nYemiQaD35bGuLTlRDVgruE
+         +/zCb39ABnbK8mb8Zya37je+QZke6F7ztzNCBLl6MuVHWhuBeYaDCCrV7+dR/ow4wJbY
+         U3Mg==
+X-Forwarded-Encrypted: i=1; AL+hErH7nqrQ2jBSrNX2AuTK8DuVCcbj7gpFf7hUcN0ws1ndrVDYb7nPSvpK2qn/pDiHcaGIQj8ee1Iv/EPrfzc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEimIN3hQN+cS/0uKb6JcePo8Ja1e8ycTScnvwBVfJFUWxjWAFp
+	zbM0gb5/mVtdTPhKaUsVwC9mIHx+QKGwkFOh9IXKOFTv9FOyzciGJZoZ
+X-Gm-Gg: AZFdTZe9FiNAp7ZIBsshaBAqkYgPlkNDYAZ6tJm9Z1heT27WP6DVDx15GJ+EQgLSsI5
+	NR1xTvelwQYi7eapmpmAFdFOHwnirTsdiCkvRjYCum6uIhdeeUsxHynAdakuBZj37uklfRvtFCv
+	6FlK+l9T5dJzu9qYsWmkowGVWw4LodABz2EZSFS/mRy8/K1RbDwtjz8nmCzb3TU8fG5RDhN4HN+
+	F/kcqdCQl1w0W71+YJNjSZxj0s1sUjiQv1r6K6SQCmaUo2/Z/PbqzwcwXhgbGvcqkUzYzcBNbKM
+	BhtkYPFvdKCy6efvI5YsgDPFl3mCrhfsjMamS+WUKnyod8GJklSoDwcl2/rP/iF8m4VNLo4HAuI
+	pZ6lpApUHt1BkSskNvW/0dNT0HouNvWzMS5U9WYmerk6jcQdR1E+ZMw30HEX2hs1alG/GV2+A3y
+	7rl750Ck6P8LR2dzob/61B2A5Pv03ZqRHPLVx2PMZVQctwYfRnBV0LWSDkgR9n8cmzgat8+LAkK
+	sYCJmKP12dAbRHZzfi55SmgS3QyRk7SU3wBP9g928IFr03/6ZOjb8fCfk57l9qKj2e6IVx0wCGk
+	rs5FS8/uJJCevWv3K7k5/l2DCmR+ZTa6gO2aEWNHvj0k5wqNeOMds38GkA==
+X-Received: by 2002:a05:6402:4598:b0:6bd:817d:a840 with SMTP id 4fb4d7f45d1cf-6be65df1669mr2139056a12.22.1796843477763;
+        Wed, 09 Dec 2026 11:11:17 -0800 (PST)
+Received: from kordpc.lan ([2a13:e746:396c:c60c:2e0:4cff:fe68:4a])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66660a10sm949274a12.26.2026.12.09.11.11.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:11:17 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: netdev@vger.kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	=?utf-8?b?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	bcm-kernel-feedback-list@broadcom.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next 2/2] net: bcm4908_enet: disable BH while open() fills the RX ring
+Date: Wed,  9 Dec 2026 20:11:06 +0100
+Message-ID: <20261209191106.3446637-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <73deb5ae-4254-4caf-8dd9-8adae8409a1f@broadcom.com>
+References: <73deb5ae-4254-4caf-8dd9-8adae8409a1f@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,44 +105,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209141839.1235590-4-elder@riscstar.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 08:18:36AM -0600, Alex Elder wrote:
-[..]
-> +static void reset_adev_id_free(void *data)
-> +{
-> +	unsigned int id = (unsigned int)data;
+> Another option is pass a flag indicating whether we are calling this
+> function from bcm4908_enet_dma_init() or bcm4908_enet_poll_rx() and use
+> netdev_alloc_frag() in the first case and napi_alloc_frag() in the
+> second. This would make the BH disabled section narrower, too.
 
-drivers/clk/clk-tc9564.c:233:27: error: cast from pointer to integer of different size [-Werror=pointer-to-int-cast]
+Thanks, that is better. I'll do it that way in v2.
 
-> +
-> +	ida_free(&reset_ids, id);
-> +}
-> +
-> +/* Create the TC9564 reset auxiliary device; called by probe */
-> +static int tc9564_reset_auxdev_create(struct device *dev, void __iomem *regs)
-> +{
-> +	struct tc9564_aux_data *aux_data;
-> +	struct auxiliary_device *adev;
-> +	int ret;
-> +	int id;
-> +
-> +	aux_data = devm_kzalloc_obj(dev, *aux_data);
-> +	if (!aux_data)
-> +		return -ENOMEM;
-> +	aux_data->regs = regs;
-> +
-> +	id = ida_alloc(&reset_ids, GFP_KERNEL);
-> +	if (id < 0)
-> +		return dev_err_probe(dev, id, "failed to get reset id\n");
-> +
-> +	ret = devm_add_action_or_reset(dev, reset_adev_id_free, (void *)id);
-
-drivers/clk/clk-tc9564.c:255:65: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]
-
-You're looking for "unsigned long" in both cases.
-
-Regards,
-Bjorn
+Kordian
