@@ -1,52 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804170;
-	b=ZRB94Il1J/sN+3iSlpbzcVkY/3f2o9jhn9EVDx6Io9+o5ME8K1pCNAk8TgZRWvU9zY7m
-	 ZvbrLFXL/FFQRfBGKy1SifCm62D14ulZJlmebcPevg6HLvUbFJ+7zu/EjsE12WUG4kS96
-	 +tei8xq0m2YVzD/r7mvEk9GN7L+0jx8am2+9k/yFvltYfrLIj4gZPtC+v0FHT7vE0wrf4
-	 OPFu/l9Oj+xYs0aeO0tXYLt4ycvZ4HPoHdoCtyaCtt/XVzjHE0XzHY4XhUMZtvkdyus0G
-	 Q3+FWs6ujzbME/7hCLRT4wL/1OcNDyUc0KJsXIQNmPuFCzAOoY9O4Dbhp43AtMdI9mg==
+	t=1796804208;
+	b=ZuuEbQifCGdWw6XpbW9wo9jUyqtZ4hfH456kIIEVOkO/HhMM5WHPnwzkD72JfgMcXkub
+	 nWH82P1wGS2uPDETJxDzL4wOGP18hW8LqiomMAJHmDETgn2hqJeDS16K9eeY6xFpOKbae
+	 tbcmlHGiEzuuNuRlXUsLrSHH9vhq41HtbVdX3GRa3khaPELCxV+LJmQmQ6phHz6p/J6Za
+	 xjWhKfw4QnHyfpCCGBeYJ3B3kdvVrvPpr93upQGzK4nX4B8GnN0WTsIZpj5BXHLiblZd7
+	 G9dOuBorsx2lFVWgsGl6AebX57S5HR6RunBP7I2VBxTcpoWkqDkt5KZCWnCotpTdfkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804170;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ClhDGViSv/adUSJa52YCtQwLLUOYBzIKgxW3E8P3ynA=;
-	b=rGFwp6q5ewfaMF7DVEELMetSTezZR3mCbde0PEQD5+BUqW5c/qisjEG550Dh6cJvz6bz
-	 GD+yOouWKkaKRTEeu4URtwakMrtzrwfn3gV7RVsSqsSg8D5hUKk1BMblk7x/wIKD7vIJ0
-	 6htCh5VEKxhwum3siyXKfWtqkeoe1rqRw5eqybFnkGDdl0aDU03tl5kmXy6Ym9i8bBVkT
-	 Lsj/STEIpcz6KMMKHj0DTSDZ1zko80ufZPp5QvVAWLwprV5yO4zIoc1Vv788WmFH9g14z
-	 IAZxsuR1lRRNKynukJEA+mTcEuXRiCuQXIlff0GsIdoIHcfko+oKG6AqSxVj+g8+67g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804208;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=EYR3vSUKkxps9MbQqXnaxlRUnFDN/+uO33EREsTP85o=;
+	b=Dgcic7ZadEwLeJCKrWxvCb/XEuwi8b0DEK19C/HQYENj9hubsBAUuPHqlsVQprhXbpgG
+	 59+YOpPZrb99f1Pq5zLpLGyc3wJ1tTrlYp3MOaxHD1dsq18mYTgYjwzrs94zDoafcvrZX
+	 15HkF2XQKHOrhFTSktL5oyKG4AEKlYje4UQaL8q0flAFQrpCXEhxQjbQ/pEHom9jOyvxP
+	 pzHaYTYoN8mU9R3WwfjWD9aTQ6h5+1zhBk2UN45BvtJ3Sftbi/q4PDWvYusX0PpZmNfJG
+	 FdC9Z5QkxyyTZOsOX82bU5ZPEtWdjazgVOFH8Zi5/2H/utvhfYsCFy1DcOxMy8/xMJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ustc.edu;
-	spf=pass smtp.mailfrom=ustc.edu;
-	dkim=pass header.d=ustc.edu header.i=@ustc.edu header.a=rsa-sha256 header.s=default header.b=Fa5YgCPg;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oJAhdayp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=r5cwgs8W;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D670606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:16:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D670606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ustc.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ustc.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA42606A32D;
+	Wed,  9 Dec 2026 08:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEA42606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ustc.edu header.i=@ustc.edu header.a=rsa-sha256 header.s=default header.b=Fa5YgCPg
-Received: from localhost (unknown [101.226.143.244])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7047ebf9c;
-	Wed, 9 Dec 2026 16:16:03 +0800 (GMT+08:00)
-From: Chunsheng Luo <luochunsheng@ustc.edu>
-To: Hugh Dickins <hughd@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Chunsheng Luo <luffyluo@tencent.com>
-Subject: [PATCH] shmem: avoid materializing holes in private shmem mappings
-Date: Wed,  9 Dec 2026 16:15:55 +0800
-Message-ID: <20261209081555.763924-1-luochunsheng@ustc.edu>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=oJAhdayp;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=r5cwgs8W
+Date: Wed, 9 Dec 2026 09:16:44 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796804205;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EYR3vSUKkxps9MbQqXnaxlRUnFDN/+uO33EREsTP85o=;
+	b=oJAhdaypP+7rUMdU6X6InGi2bRwEFqEeT/0HGd90ekqcmZ3CccVFopg2+zBquwW0Nr2uO7
+	OKurC+aFM11fHOXCyT7NdaBnC1pUsUClTvoDg7pLS0xWdZAFCJSId93f+vwBRitNZ4RLKO
+	yP+Dx2Ua2eWrU4+tKM+VbCyjANazOVQ6RzevXMx3AesLnxwdE9O8TJjkBg3OGhL8AtU490
+	z0PvFOZ5I1TbuC1OZV80q84OQWmBkI/F457V104kjITk+iMIXgkHoP8BvwIrnHTfR7hpaZ
+	nSvNw1YUScIi6q0OhVEuaBf0t7lKrAFXZcNHbs9ge55FrxXo8veYwjmRD0fhBQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796804205;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=EYR3vSUKkxps9MbQqXnaxlRUnFDN/+uO33EREsTP85o=;
+	b=r5cwgs8WvEAeWQKCnY2UlF1mcdflYe4g5rSg+oIN4y5jgaBq+rUW5AaM1OorrwW0LcJf4C
+	XMkze2vVhnXfUgBw==
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
+To: John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+	Anna-Maria Behnsen <anna-maria@linutronix.de>, Frederic Weisbecker <frederic@kernel.org>, 
+	Ingo Molnar <mingo@kernel.org>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>, 
+	Kieran Bingham <kbingham@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 00/40] hrtimer, timekeeping: clock_nanosleep() and
+ hrtimer support for auxiliary clocks
+Message-ID: <20261209091135-15e2ec03-c766-45a8-ac47-ecb31917d5eb@linutronix.de>
+References: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,167 +79,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa259dfb8c503a2kunm76e7aa1337cdd
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHhkfVkNMHkpJGkpPSRhCH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVSUlNVUpPSFVJT09ZV1kWGg8SFR0UWUFZT0tIVUpLSU
-	9PT0hVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=Fa5YgCPgkLrXPSeSnbaxcetJ0Gft59+fGm0+X9NzeWaL9FeU/MM28fi+BqlFwKKsEFioxKxuM4OqOU01J3IxZfbZQrDbQfiZuglbizBwu3VuGvSzYFsFFxVU//GYZ1Z/N9wYqrevHm8WVhaBP3CbUa1igDG2wsERWxm/rj4iR8Y=; c=relaxed/relaxed; s=default; d=ustc.edu; v=1;
-	bh=ClhDGViSv/adUSJa52YCtQwLLUOYBzIKgxW3E8P3ynA=;
-	h=date:mime-version:subject:message-id:from;
+In-Reply-To: <20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de>
 
-From: Chunsheng Luo <luffyluo@tencent.com>
+On Mon, Dec 07, 2026 at 05:10:01PM +0100, Thomas Weißschuh (Schneider Electric) wrote:
+> To use auxiliary clocks in application control loops they need to be
+> supported by clock_nanosleep(). clock_nanosleep() in turn is backed by
+> hrtimers.  Implement CLOCK_AUX support in the hrtimers subsystem and use
+> it to implement clock_nanosleep().
 
-A hole in a private mapping of a tmpfs file is logically all-zeroes. The
-fault path nevertheless allocated a page-cache folio to back it, which
-accounted i_blocks and, on a write fault, was then COW'd into a private
-anonymous page - charging memory twice for zero data.
+FYI: Sashiko found various issues. I am working through those.
 
-This matters for sandbox workloads that keep a sparse VM memory template
-in tmpfs and restore many sandboxes from it with mmap(MAP_PRIVATE): as the
-guest reads and writes its memory, the template's holes are replaced by
-real page-cache folios even though the mapping is private, so the template
-stops being sparse and tmpfs memory usage keeps growing.
+https://sashiko.dev/#/patchset/20261207-auxclock-nanosleep-v1-0-0cd360894879@linutronix.de
 
-Handle the hole directly in shmem_fault():
 
- - read fault: map the shared zero page read-only, mirroring the
-   zero-page path in do_anonymous_page();
-
- - write fault: zero-fill the already preallocated COW page and finish
-   the fault with VM_FAULT_DONE_COW.
-
-Shared mappings and non-hole pages keep using the existing
-shmem_get_folio_gfp() path. The hole handling is skipped when
-mm_forbids_zeropage() is set, the mapping's pgoff is out of the file's
-i_size, or a swap entry is present.
-
-Signed-off-by: Chunsheng Luo <luffyluo@tencent.com>
----
- mm/shmem.c | 98 +++++++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 97 insertions(+), 1 deletion(-)
-
-diff --git a/mm/shmem.c b/mm/shmem.c
-index 3129210eab96..dddf55665b14 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -2715,9 +2715,63 @@ static vm_fault_t shmem_falloc_wait(struct vm_fault *vmf, struct inode *inode)
- 	return ret;
- }
- 
-+/*
-+ * Map the shared zero page read-only for a private read fault on a hole.
-+ * This mirrors the zero-page path in do_anonymous_page(): a hole in a
-+ * private mapping is logically all-zeroes and must not be materialized
-+ * into the page cache.
-+ */
-+static vm_fault_t shmem_fault_zeropage(struct vm_fault *vmf)
-+{
-+	struct vm_area_struct *vma = vmf->vma;
-+	struct mm_struct *mm = vma->vm_mm;
-+	unsigned long addr = vmf->address;
-+	pte_t entry;
-+	vm_fault_t ret = 0;
-+
-+	if (pte_alloc(mm, vmf->pmd))
-+		return VM_FAULT_OOM;
-+
-+	entry = pte_mkspecial(pfn_pte(my_zero_pfn(addr), vma->vm_page_prot));
-+
-+	vmf->pte = pte_offset_map_lock(mm, vmf->pmd, addr, &vmf->ptl);
-+	if (!vmf->pte)
-+		return VM_FAULT_NOPAGE;
-+
-+	if ((vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) ?
-+	    !pte_same(ptep_get(vmf->pte), vmf->orig_pte) :
-+	    !pte_none(ptep_get(vmf->pte))) {
-+		update_mmu_tlb(vma, addr, vmf->pte);
-+		goto unlock;
-+	}
-+
-+	if (unlikely(test_bit(MMF_UNSTABLE, &mm->flags)))
-+		ret = VM_FAULT_SIGBUS;
-+	if (ret)
-+		goto unlock;
-+
-+	if (userfaultfd_missing(vma)) {
-+		pte_unmap_unlock(vmf->pte, vmf->ptl);
-+		return handle_userfault(vmf, VM_UFFD_MISSING);
-+	}
-+
-+	if (userfaultfd_wp(vma) &&
-+	    (vmf->flags & FAULT_FLAG_ORIG_PTE_VALID) &&
-+	    pte_marker_uffd_wp(vmf->orig_pte))
-+		entry = pte_mkuffd_wp(entry);
-+
-+	set_ptes(mm, addr, vmf->pte, entry, 1);
-+	update_mmu_cache_range(vmf, vma, addr, vmf->pte, 1);
-+	ret = VM_FAULT_NOPAGE;
-+unlock:
-+	pte_unmap_unlock(vmf->pte, vmf->ptl);
-+	return ret;
-+}
-+
- static vm_fault_t shmem_fault(struct vm_fault *vmf)
- {
--	struct inode *inode = file_inode(vmf->vma->vm_file);
-+	struct vm_area_struct *vma = vmf->vma;
-+	struct inode *inode = file_inode(vma->vm_file);
- 	gfp_t gfp = mapping_gfp_mask(inode->i_mapping);
- 	struct folio *folio = NULL;
- 	vm_fault_t ret = 0;
-@@ -2734,6 +2788,48 @@ static vm_fault_t shmem_fault(struct vm_fault *vmf)
- 	}
- 
- 	WARN_ON_ONCE(vmf->page != NULL);
-+
-+	/*
-+	 * A hole in a private mapping is logically all-zeroes. Avoid
-+	 * materializing it into the page cache (which would account i_blocks
-+	 * and, on a write fault, still COW into a private anonymous page,
-+	 * costing double memory): map the shared zero page for reads, and
-+	 * zero-fill the COW page for writes.
-+	 */
-+	if (!(vma->vm_flags & VM_SHARED) &&
-+	    vmf->pgoff <= (MAX_LFS_FILESIZE >> PAGE_SHIFT) &&
-+	    ((loff_t)vmf->pgoff << PAGE_SHIFT) < i_size_read(inode)) {
-+		folio = filemap_get_entry(inode->i_mapping, vmf->pgoff);
-+		if (!folio) {
-+			if (unlikely(userfaultfd_missing(vma)))
-+				return handle_userfault(vmf, VM_UFFD_MISSING);
-+
-+			if (vmf->flags & FAULT_FLAG_WRITE) {
-+				/* Private write: zero-fill the COW page. */
-+				if (WARN_ON_ONCE(!vmf->cow_page))
-+					return VM_FAULT_SIGBUS;
-+				clear_user_highpage(vmf->cow_page,
-+						   vmf->address);
-+				__folio_mark_uptodate(
-+					page_folio(vmf->cow_page));
-+				ret = finish_fault(vmf);
-+				if (!ret)
-+					return VM_FAULT_DONE_COW;
-+				/*
-+				 * do_cow_fault() only releases vmf->cow_page
-+				 * if @ret carries VM_FAULT_ERROR.
-+				 */
-+				return ret;
-+			}
-+
-+			/* Private read: map the shared zero page. */
-+			if (!mm_forbids_zeropage(vma->vm_mm))
-+				return shmem_fault_zeropage(vmf);
-+		} else if (!xa_is_value(folio)) {
-+			folio_put(folio);
-+		}
-+	}
-+
- 	err = shmem_get_folio_gfp(inode, vmf->pgoff, 0, &folio, SGP_CACHE,
- 				  gfp, vmf, &ret);
- 	if (err)
--- 
-2.43.7
-
+Thomas
