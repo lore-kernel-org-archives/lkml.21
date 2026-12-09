@@ -1,68 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801532;
-	b=R3vBN9F50GUm5MJ4SZ1Epw5l2aiH4SCINbzCFPHJiabgHdVY8Ruc+3QiGfMhnNR40JyT
-	 EH8kMdWOESH388Mry6FFkCpkj/zXz9N/W4+qzco54ZKWdadFW8+s5QpXBRNcNINTjzqYl
-	 1/mdxhRskK+HKID/YzEVFy9BFdoTmwwPYAhhMVDB2GByMjkRTrZkkJWSIk2Gc0PBS6LhC
-	 DCKdimNXSiptkE+X0U5f2eIXmcei6Ubguc7MqA323Wf5oZIUlHULIxjew63arFb5EmuAs
-	 /dD9PV11QkmM7mjlBIgapCDxx0ezryZbbAHgf0l5vbazhIl2DWO5nhxhVklZyloAYkQ==
+	t=1796801569;
+	b=ItdZQ8ILsF2C/6Qjf9SkhhjelD4TRtm5svWNXARdBs4kzOrW8HMvB1jSoVv0hZLc0r5S
+	 E8HYkvKVvBiWUfo7OiZV2RITIRfywIBxYUDAdWN/ETAMBb+li+kDiXPWWydnZUbzVKYY5
+	 oSRaiHLl8OPPumRL0DEzY0fPSf5musn26Rm4/lW94/EL0Z5/oSiirFOFvSrhqN8DPJV4I
+	 VaMXobzC8GltSvLwHsCBEgAOGwT2SHJB+5AH4DAIukzXhgxOiEScbKoQa1wDwY+Ko96eb
+	 8xGNXQwUrPt4N4yNUH0pTz/gJ8iR4rdHrUTpjJxud3m2WlZlKLQ/k6k1gEBnBI8Xnrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801532;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ddm+KplMtgYwtlwoqXxpbv4LPLcHTh+rSWSO2+clG+8=;
-	b=HWEa1U9Ip09KNv3uzUl/mhGMNZN2zZucC8JyNg0Xusnrs5nvfzpUstI+rQo0k5KyLWop
-	 Jlwv26EMfF1dr3d3qY00IljUG/M21lQIei3giLxOUlPMReB5TPHoEClq2ZpYX8CAs+V3B
-	 DKhfHuRKb43fkRDAKnQNxedkDhoQ11+zvtHnibodJ5p69WW31hgd6y2rukpmkpqMfDixw
-	 uMLtlTUqqp2aU8Zl+P9NUubtfPHGiHxm3tbNlk4f+2YIiFog0QeqWlFkw2u1OEa1e4mrt
-	 ZtyMcq5EjmQIAiQv61/+qmGC1XGSNWTszFnu8o5fPjcsHrIr3+zs5gwtqJ7ocKxApJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801569;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	b=K+h2EInYz6dPlMnEYzAETN17bif4R74aREgLqy+fdBl4ZuIRYUKtKiMlCVlZ9+KWUCS9
+	 aBzY6bVbB4evFnjzQ/QWaYudUq7wgesT54ppyXQZEnRY290pxcxvwPyH8Q74Il96zE2S3
+	 fTYnnhdcMqb0veuQppan3XebvYW8rQ2+T53GfnX7LGshOl6oGRDiQMiKWurKYa9U1Rdin
+	 YClo7K5HWhI4ThAKtetQv4QM9nmlHrGkjWWitsnkyv6t2bV3WJiEqVLVl2UrA6Ff3aPn7
+	 9zm8cHd3G27WSSD2m2LW+u8n3i9YXGT/kShO8pJMssb0b1McOpOjY6wF4iMic89vOuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJqO0A+v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B1A84606A31D;
-	Wed,  9 Dec 2026 07:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B66D606A32D;
+	Wed,  9 Dec 2026 07:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B66D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJqO0A+v
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7C5CE1F0092B;
-	Wed,  9 Dec 2026 07:32:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801532;
-	bh=Ddm+KplMtgYwtlwoqXxpbv4LPLcHTh+rSWSO2+clG+8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bJqO0A+vaatBoNVjZ4FzlLmI2bQvpHGyUS+YHXfHtqDVt2yxy3DY0xwzTCmWhHE7d
-	 SgUbhNd02X7bB6uAiAqR99y+jH6u0lykyNzzrsBiNb0GDURcK/IttLT+lZve1h8CX+
-	 3gOqkq1asyeDjeaxAsfsJfY+UJ3SJaMiB3ybgGelBPtZMA4yDJAuyMpytLiStRLiYf
-	 olPDFuVVwYLNgBJrFKGj5rZelzwsnYzbqJ8aAw9RNqhcsSR1TJTRI14iIe7RTdRvpk
-	 1UMxFI8fLEL4JBndUkJmKtrLeOZv1nAPjZxAAZEq0t4rcbOk6rXd28HmX0fhpSQ/fC
-	 sBp+CcbNG66GQ==
-Date: Wed, 9 Dec 2026 09:32:08 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
-	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 0/9] attestation: Add a common subsystem and TDX
- support
-Message-ID: <axkD-AZkVchr28dT@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <axXPfQwlEwKsXy0-@kernel.org>
- <axat0UH0kEm5JNpL@FV6GYCPJ69>
- <axkDeGQRmONSOvmj@kernel.org>
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 73129206D0;
+	Wed,  9 Dec 2026 08:32:47 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id YTOv3ipm_3il; Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id AAA742053D;
+	Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com AAA742053D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796801566;
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=UqqziRVgQeC0M2eTSn9QbmGnZJFqwbMtM6ZmBjfMIRX/tWqiqtjI167BE0EwNNPAZ
+	 qGed85cA8/rDe7aiMhW1NMudW6XUQ10nferDqMLJx5Ao6zgeBAV8AWoPpxs5BaHhF4
+	 sBOoBTe5Sjdi7sJzRaxE/uskVqsIXA2+v3idUV7BYtaERF+Rk12/a2eSfR1RiTUvcP
+	 Y1rr3O/GNTHqtdH7DunCmpzPNxqwhysFQrpGdYK4EFd5mtFl/QCsH+Xz9lSPDcdJ3L
+	 fsZC04BbLzYQY7Qw9zCW4BBdwJaCAcCaRVdzlxI6sTpdetXU2cBTs35M/rD4DZ5ik2
+	 M4IxeZqXMbmSA==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
+ 2026 08:32:45 +0100
+Received: (nullmailer pid 2786131 invoked by uid 1000);
+	Wed, 09 Dec 2026 07:32:45 -0000
+Date: Wed, 9 Dec 2026 08:32:45 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Andrii Tereshchenko <opensource@andrii.net>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
+	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <security@kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't modify skbs it doesn't own
+ when aggregating
+Message-ID: <axkEHXJ1OrfDnEYK@gauss4>
+References: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,30 +85,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <axkDeGQRmONSOvmj@kernel.org>
+In-Reply-To: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-On Wed, Dec 09, 2026 at 09:30:04AM +0200, Jarkko Sakkinen wrote:
-> On Mon, Dec 07, 2026 at 02:16:09PM +0100, Jiri Pirko wrote:
-> > >Measurement registers
-> > >=====================
-> > >
-> > >Expose PCRs 0 through 23 with their active hash banks, and return -EPERM
-> > >when the current locality is not allowed to extend a register.
-> > 
-> > Did you think about NV indexes measurements (TPM2_NV_Extend and
-> > TPM2_NV_Read)?
+On Thu, Nov 26, 2026 at 07:43:24PM -0800, Andrii Tereshchenko wrote:
+> iptfs_output_queued() aggregates inner packets into the first skb,
+> writing to its shared info and relinking frag_lists. But a first skb
+> can share those with someone else: a clone (the original TCP keeps
+> for retransmission), a frag_list shared without cloning (skb_cow(),
+> pskb_copy()), or a nested frag_list (conntrack). The result is memory
+> corruption, a CPU-hanging list cycle, or leaked skbs:
 > 
-> I thought about this. Yes, but they are an expensive resource.
+>   skbuff: skb_over_panic: ... len:-340 put:-340 ...
+>    skb_copy+0xfc/0x180
+>    esp_output_head+0x38a/0xb40
 > 
-> Side-effects are numerous such as the loss atomicity for doing quotes,
-> evidence bloat and slow as hell roundtrip time ;-)
+> Aggregate only into what IP-TFS owns: unclone the first skb, send a
+> first skb that has a frag_list on its own, and stop at a following
+> skb that has one. Nothing is un-nested any more, so
+> iptfs_rehome_fraglist() goes.
 > 
-> If they are used, I'd have a some kind safety explanation "why this
-> ought to work" somehwere, and write all down.
+> The two frag_list cases were found by an AI code review agent after
+> v1 was posted. The patch was written with an AI coding assistant and
+> reviewed by the submitter.
+> 
+> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+> Link: https://lore.kernel.org/all/179171627713.434549.11629734394381610294@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 
-Quote is TPM2_Quote + n * TPM2_NV_Certify, and this why atomicity
-breaks.
-
-Br, Jarkko
+Applied, thanks a lot Andrii! 
