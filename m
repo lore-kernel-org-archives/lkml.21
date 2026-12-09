@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841975;
-	b=QzSSS4orsBwzkqdWhsLnmSgdi43IhH/j4Uk5pCR/kzueDByKHogtP/dRrHavD0DxORa5
-	 uVa90ZQ7YG4DR5oHOwo2qc+/G2lAZP4b2jQg3dzlybmkf2zoMSZEjkg2ObMrYd2ki+uaU
-	 lonhzsiLh00/kH5gK3xWEoDDFWl2BoU7VBrNTAT+q6JWQx/oERuAKDcr5YngMrAjsjvNi
-	 NIONjdN52AcCmyl46U65soVNr/OQIyiAZr6q2FmGQTdyi7TC2cavpZA7cjsi9M1xKDB4n
-	 PmE6yyVQUjrXVauKoj27RCHdicvV49GV3sVuor53AzcVciWLdQX34M3j7D6VW5uXoBQ==
+	t=1796842120;
+	b=gpcCDJzOx+cm9/0glwRXU7pud1rhJgEmPGHy8zsIZBxb5mKjKaLD3uI5Dys/DjRlVA8N
+	 rf1cdl+TSEAJhh9xG6QVPSTLWwQagOYKNewF8shawuBSF9sfILV1VEjUZe9Je2pPqOOfV
+	 VFppVB9zFgCnfbljmEuB5jYmIJ+ROwgFV13WMMyY5LA+vQQbd0pr9qSPYaRthbVph3rmH
+	 x/jX/ni93vJs1vIo+5z2lw3Xrbjjbii+dzrvPX1h6zi7kAca6lwKpz0SyP6yNCTkkJSBS
+	 MnDX0Il/J7+XQZQPAlJqt9zY4ykJlT3ijKxM36cX0qQeLawWOiIkFSHIOlBfN1bRGaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841975;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
-	b=jRH63+pidOjoqZFqdYilSIOFsP2vMo1rFmAzJjawPSSiz06gApYlBlpQWhMkWsBBIeAy
-	 myjaoBNJK4KoNmBSmb5lwo6w5jicqm8C2bv4ZSrir+vm6TiXovJcexBWari98OiQ46fyp
-	 gg03TVvFB3lbeJ7vr8+RNH1BeYwCUY/1SqEGT9uKtlYIIQFzw2dUN7k2QWgISZ/T0tjbB
-	 9GTAP5qXv+jUvGRioXNtXELf8mcbKu7OVeWCoK1491bT6pzHfHAPEpNslPtGWKZqnXlb5
-	 9kQv9EMlxDxiY1R/mi6ZKCQBvBWasbheWZyFVfsZVY+GjxpKcPlmhxYn/MHT3vtTOIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796842120;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
+	b=CJfsPMTDWbF+k1gM1AJVxAHbvTO3/rdozHfTVfc+klH0oW0jgQL2+b6M5p1wBqtevHEF
+	 pmbP9qQBsZEueZ5XG7ofw3jurxtq/gDfhS+H2iFPuO2kDZ7/UEqMQBkMcjvqKaCbnjGru
+	 yh3du9GPV4C88cHBPchAXLzneSQsMqvKxz1Vq+MiDlO2I7RHmHcxAh92gEYRZQRxD383+
+	 b6vJR8MFGAAQjggy8zpSEuogBTXdFGn+JQ6YnH+jOOqwRBK1rTQnUeRVJGDY6kt4g5phP
+	 aFs9ScpVTRcWIbtifRNvqeh9BJd3BTe0TEZI6QNFvKO5x1zQ/Ehmih44HNJKgblncKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y+bcul9n;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YAYvKCGA;
+	arc=none smtp.remote-ip=209.85.221.70
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3787E606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3787E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120D4606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 120D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y+bcul9n
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f037bc348dso10835785ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:46:14 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841974; x=1797446774;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
-        b=nWmfsxTi0Y0G6T1uydqDLVAu6PSkx7O7MASuQOhPz4Tea9h8f0Vl4YjxzdnNs9Fd49
-         wpd/qES5DtX4nYrJBIcfhp1PHN38XsEf+zjXbImJQYhl77ZapcVRvRf+hlZTG1vju5q2
-         L+J+mPHcmStJ3Lz2OTHSrQ3wRyenZO0iLEy1fcsMr7UsQlwNC+Y8RF5n2XhBmjhoqB10
-         D19PTQHQrtw6xV6gTiM4GzgGB/7dSX+9rjLhu7Yy+pfrWT0vLG/tJDsFKyu77AiB+Low
-         9rZhgghieX1dYMH+oM8Ajtq6H3o5dwoFsiXCi7XSE45DGdDbunHQxiYD+eV/8DywmohI
-         IW+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEibRWyp/bp+FyzdlV6eeyoCShjgvCP6GfUVTSV/PS3KI53v3kE16rXVGXEcmzJB75oLlU9JXl6uNmT2hM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFi09n1WSCUZ+SGBT3EiYVXnJX4Urh9vp2AWpVKSun+XzDZGvip
-	h79aD+mjbf8+w7MkITxONeLb5Meb1Mw7vztXzpzwxy+sb/dgVQy2PQupg+gyW/NljUBqQj572P1
-	H3k61RRiVtwICIW88mHA9wVUVjB1f1ZqJE941U3Bf6/4+EUeyMO6k8fwBTHcEqb4x3IeOWtCGVG
-	mBMOBq/1DFSloq7h2Hg1LcSmwAHA8J50cWc2Jt2L5HDmWAIqUoq+5EzI3cbzZ9uf459AbYTuWO0
-	fCm8Yxb6nXBVqdsPCubJbIt
-X-Gm-Gg: AZFdTZcY9+0xBGTKO7FrOOBqBhuRwSTC9ZZalHazFtiWyOgr0WsCBHP0zfifVs/Pl2r
-	05cuRUKQbLwzy+P/q1Rh5DlMI0ZoIUGiE7G9CHknjuDVrZrqEHQA+9k1yXBnGcnv/sEMLIIHvnm
-	JjFdm2gNPywF8S8BTEZa1D/OjcFIGV/L/D2unVFJhPMf0R26SayX3kJbsgDpuW9xNf4We6ljg0X
-	9wpXmg0wzKucPuQJoXJJHn6m6j6AZv8F3t7zxn4lhnRu5rVwJTmOPOopt2pKNSkEo+9lzmIvAxH
-	Ci56JzpHEcmF+Az8ir2IkKu3mYTQG3Px67Kw90TvSQ0fEQ3apDmZA3CC+WhpiVIV8EA5HyqWRim
-	4/qSrUBCLDhlN55CnVlaaAGVZxqHapqIDyDB1fT8VUIpwjw3CXW27ETBlEc1NpXKI
-X-Received: by 2002:a17:90b:5188:b0:3a4:b0f3:6597 with SMTP id 98e67ed59e1d1-3b86f08fbbcmr4172463a91.0.1796841974191;
-        Wed, 09 Dec 2026 10:46:14 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b89d239d4asm152778a91.1.2026.12.09.10.46.13
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 09 Dec 2026 10:46:14 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-53661e036a2so22440781cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:46:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YAYvKCGA
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4c42d1a8d38so899804f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:48:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796841973; x=1797446773; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796842118; x=1797446918; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
+        b=YAYvKCGA824aZdAvA5G7gbV6e//JPx/lJu1dR7BsqTj31EE3M/otxfbU35Ni6Q1lH5
+         5t/w6y/v98zWGrtxb3o68gIfyZ3k1KJVK5AP100bFET9mkQI5oz7sVNytdn+s87X2R8V
+         6KQ6ZWvzSikKNuKSp/Hgqw+1Zj5TQ9CeSMt09sKYXUtqPA30TLIni9rv3Lmiuk0UDk3q
+         bdNb2OPaOuKsm/KkuR4VXL4DWJmXtaIOh50ksuQ5slWM/b5f6Oe2aEBWB6FIAmuT0q4X
+         UvB+G1i3WKS7zQGpojjQ/lWuMwLfVTkI2B+WCh/HqGwa784yk1Z2Ci/dK5lOVzd4xqBt
+         yL4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796842118; x=1797446918;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=F2Jv+M/OSgakL3xZ8iL9/8yODgYvgYOX0aeBWyDE/HY=;
-        b=Y+bcul9nQbu9YZV1W9PQZMV4oL5xklgKCe2v0NlBDGk3uKTcc9WR9hMYAcqcRr/MA2
-         fU94DDv0qpPGceMDHua1NRiLcWAdphQd3728R2MlZ0embc3tD3aj5vSGsmyVRedE7zsB
-         ONsAb8G5tuWJqpb3s405V7kE0Rto+9u6fggWg=
-X-Forwarded-Encrypted: i=1; AL+hErHG/s+PtmQAvoNSyyHF/JUe/vIkeh4sw74H0ArRkVjs2Lw2RjQJ53iNfa4QrJA+QH7lkm/fUC/ROAEGhNw=@vger.kernel.org
-X-Received: by 2002:a05:622a:4894:b0:55c:fa5a:b233 with SMTP id d75a77b69052e-55e7da31afbmr53459621cf.43.1796841972709;
-        Wed, 09 Dec 2026 10:46:12 -0800 (PST)
-X-Received: by 2002:a05:622a:4894:b0:55c:fa5a:b233 with SMTP id d75a77b69052e-55e7da31afbmr53458961cf.43.1796841972137;
-        Wed, 09 Dec 2026 10:46:12 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c314330asm24143246d6.18.2026.12.09.10.46.09
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 10:46:11 -0800 (PST)
-Message-ID: <816aa34c-68f3-4263-89f6-abc97cdef6cf@broadcom.com>
-Date: Wed, 9 Dec 2026 10:46:08 -0800
+        bh=oGE2JVNB2HZD06RLHARZeDUiV4RCfgo7eW0jAemwAnU=;
+        b=fKI6+1o8xVm669C3pc9uFd12F3Q2G59zujYGpcWtUm+eSOPtFLOR7tmbbFd6Hgo3mt
+         7Cx9xOkWXQDhvI1bTDx26ffCCpFfc/P79bPFhfQxfCddJ3H04XzjQUyHje+6+wH1rjo7
+         EI8lrqCbAHS5e02PZ5EJRlpvvt9O0SrFoYGQPoDafM/MauzkcDdImXS4HPNBKiiNtNP3
+         Y8MZM8RVgdGXuR8690ASYvfBWE30J6WvxZGzOwCuf9GuGYIDmqMgj+9XfefBJJgydhXm
+         tQuHVXAtDqmlwwRm86gJF7Wbaz6mVXXHBLImxZEoSm+saeIrZgOZXq7eyLV0bYTgNJ1+
+         eprg==
+X-Forwarded-Encrypted: i=1; AL+hErEJWua1gZKFcKJ850qjs26h1Gw5kf0m04JechUbOs98kPYTWTUUb60UYgHKNjvdVtVmsmNygjuRbjkz2Ho=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8uumPPPRlbQxl5Udr5XdLE760+SrsEQiDw8+ViOTXaXxN/zi4m
+	nMD2yebEz6ky8h/rvJn1MrjGNVpW10B72vyz+XginNC3DmNr//yNax+BEoAu5OPoTNgassNz6Tf
+	eW2+8+HZaVFYX9w==
+X-Received: from wmbc19.prod.google.com ([2002:a7b:c013:0:b0:4a1:f1e1:c6d6])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:46d0:b0:4bc:8dd:dafc with SMTP id 5b1f17b1804b1-4bc0ed1fb4fmr74630835e9.25.1796842118351;
+ Wed, 09 Dec 2026 10:48:38 -0800 (PST)
+Date: Wed,  9 Dec 2026 18:48:35 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,124 +75,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 4/4] net: dsa: b53: Setup BCM53134 IMP SerDes for
- 2.5G
-To: Wadim Mueller <wafgo01@gmail.com>
-Cc: netdev@vger.kernel.org, Jonas Gorski <jonas.gorski@gmail.com>,
- Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>,
- =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
- bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261207221352.64396-1-wafgo01@gmail.com>
- <20261207221352.64396-5-wafgo01@gmail.com>
- <b92038c4-b688-4734-b26d-ddf20c0ef9f2@broadcom.com>
- <20261209081420.26328-1-wafgo01@gmail.com>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261209081420.26328-1-wafgo01@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209184735.68735-1-jpiecuch@google.com>
+Subject: [PATCH v2 0/2] sched/core: Don't count voluntary idle picks as forced idle
+From: Kuba Piecuch <jpiecuch@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>
+Cc: Kuba Piecuch <jpiecuch@google.com>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Josh Don <joshdon@google.com>, David Vernet <void@manifault.com>, 
+	Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>, 
+	Sashiko <sashiko-bot@kernel.org>, sched-ext@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/9/26 00:14, Wadim Mueller wrote:
-> On 12/7/26 14:36, Florian Fainelli wrote:
->> I think you can use a few more checks here:
->>
->> SGMII_STATUS (page 0xe6, offset 0x40) has PLL_LOCK, SPD_2P5G and
->> LNK_STAT, but the patch never checks them.
-> 
-> Good idea. In v2 I will poll PLL_LOCK after the PLL sequencer start and
-> print a warning if it does not lock, or if SPD_2P5G or LNK_STAT is not
-> set. I don't have the 53134 datasheet, can you tell me the bit positions
-> of these three bits?
+In pick_next_task(), core scheduling increments core_forceidle_count
+whenever a sibling picks idle with rq_i->nr_running > 0. That mistakes a
+voluntary idle pick -- such as a sched_ext task parked on a non-local DSQ
+while pick_task() returns NULL -- for cookie-mismatch forced idle. When all
+siblings voluntarily pick idle, core_forceidle_count > 0 with
+core_forceidle_occupation == 0 triggers the warning in
+__sched_core_account_forceidle(); when another sibling is busy, voluntary
+idle is billed as forced idle and triggers forced-idle-only paths
+(queue_core_balance(), forced_idle_rq(), sched_core_idle_needs_pick()).
 
-Yes certainly:
+Patch 1 moves the core_forceidle_count and core_forceidle_seq increments
+into the !cookie_equals(p, cookie) fallback when sched_core_find() returns
+NULL.
 
-PLL_LOCK is bit 11
-SYM_ALGN is bit 10
-SPD_2P5G is bit 9
-SPD_1G is bit 8
-SPD_100M is bit 7
-SPD_10M is bit 6
-SGMII_MODE is bit 5
-RX_ALGN is bit 4
-RX_SIG_DET is bit 3
-TXP (TX pause is bit 2
-RXP (RX pause) is bit 1
-LNK_STAT is bit 0
+Patch 2 adds a core_forceidle sched_ext selftest covering voluntary idle
+with an idle sibling, voluntary idle with an untagged busy sibling, and a
+sanity check that genuine cookie-mismatch forced idle is still counted.
+Without patch 1, the selftest triggers:
 
-> 
->> 0x14 would be port 4's MII registers
-> 
-> Yes. The 53134 has internal PHYs only on ports 0-3, and the vendor driver
-> (sf2_platform.h, "sequence provided by 53134 AE") programs the IMP
-> SerDes through this page. The writes do reach the SerDes: without them
-> there is no traffic after a switch reset. In v2 I will use
-> B53_PORT_MII_PAGE(4) with a short comment, and the existing defines from
-> b53_serdes.h (B53_SERDES_BLKADDR, B53_SERDES_MII_REG(),
-> SERDES_DIGITAL_BLK, FIBER_MODE_1000X ...) instead of magic values, as
-> Sashiko suggested.
+  WARNING: kernel/sched/core_sched.c:262 at __sched_core_account_forceidle+0x23e/0x260, CPU#0: swapper/0/0
 
-Do you think you could do something like this:
+and fails with:
 
-1. Add a serdes_map_lane for BCM53134, mapping to port 4
-2. Reuse b53_serdes_init(), the PCS ops and link_set.
-3. Add only the chip-specific PLL and 2.5G init as a helper in 
-b53_serdes.c, with a PLL_LOCK check.
+  ERR: core_forceidle.c:472
+  Phase 1: voluntary idle counted as forced idle (obs=1 fi=1 zero_occ=1)
 
-> 
->> The datasheet calls this DETECT2P5_CTRL, a 32-bit register, bits 7:0
->> DETECT2P5_CTRL_VALUE. There is no "SGMII IMP enable" bit. The patch does
->> an 8-bit write of 1, so the macro names are misleading.
-> 
-> OK, I will name it DETECT2P5_CTRL and do a 32-bit read-modify-write of
-> bits 7:0. The vendor driver writes 1 there without a comment. Do you
-> know what the value 1 means?
+This series is based on tip/sched/urgent (ff8007b7c4a1). Patch 2 touches
+tools/testing/selftests/sched_ext/ only; please route through whichever
+tree is more convenient (or take patch 1 via tip and patch 2 via
+sched_ext once patch 1 lands).
 
-We have the following:
+The patches were written with the help of an AI coding assistant. I have
+reviewed the patches and verified the tests run by the tool.
 
-DETECT2P5_CTRL_VALUE are bits 0:7
-DETECT2P5_PD (power down) is bit 8
+Changes in v2:
+- Patch 1: Rebased onto tip/sched/urgent (ff8007b7c4a1) and added Tejun's
+  Acked-by; no code changes.
+- Patch 2: Wake busy_st before unparking parked_st once and letting it
+  re-park on SCX_ENQ_LAST so Phase 2 enters the core-wide pick_next_task()
+  loop with need_sync set and occ == 1, and drop unused busy_running and
+  core_forceidle_stopping() (Sashiko).
 
-I don't know why it is a bitmask TBH
+v1: https://lore.kernel.org/all/20261201120123.3678974-1-jpiecuch@google.com/
+
+Kuba Piecuch (2):
+  sched/core: Don't count voluntary idle picks as forced idle
+  selftests/sched_ext: Add core_forceidle test for voluntary idle picks
+
+ kernel/sched/core.c                           |  15 +-
+ tools/testing/selftests/sched_ext/Makefile    |   1 +
+ .../selftests/sched_ext/core_forceidle.bpf.c  | 204 +++++++
+ .../selftests/sched_ext/core_forceidle.c      | 513 ++++++++++++++++++
+ 4 files changed, 724 insertions(+), 9 deletions(-)
+ create mode 100644 tools/testing/selftests/sched_ext/core_forceidle.bpf.c
+ create mode 100644 tools/testing/selftests/sched_ext/core_forceidle.c
+
+
+base-commit: ff8007b7c4a1c44253b9768ad665192e34254a63
 -- 
-Florian
+2.56.1.987.g2ec0ab4260-goog
+
