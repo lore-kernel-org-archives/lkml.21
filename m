@@ -1,54 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786519;
-	b=I+VQ94kZ4KlLeQT/o3CzZDjkhcP/lnBtSL4Gr1/gSFVGsg6OHCil5uuUXhAZa/7epzUI
-	 YNPWsoAKr63WS98Q5T6LnjuWw4rcWZSJpw/ipTPzaxIppaAqha4BkiKJvhVdAJLjEthl2
-	 fZqYqxBcrsoWmwwJ1+6RbD1khN+XLM+U9W/vauKuv6Qg0a4SdCXOGhnlO00l84Jwd260t
-	 wm7RuigFaaoElDXdbZ3boH5t1q1C4YBjhLvigH2IaQkg2tvZgPTGLnDJPacbJZCTCM611
-	 gIW4rNoBhgK05FOJsjdkgXGFK4iIOKGw69fVl+ypDRmUswZthwR7gQXW6SPN2IV7/1Q==
+	t=1796786521;
+	b=f+lolbHF6ZfBrMNX4kctxJutKsGMICMVidBifSMfL8QjPDqrUV1xHLBPWkLukok9MRJU
+	 Y79VP6Mnm/wNTLmo+19eyZ+rBYpEAQZOZlb3kWZT7CsQkLGfiFjIz2yecxfE9KK+qoeo7
+	 e/kXdeIN9k6iXRklNVeBUPHCUZG96Ofq9ZJN3K6pmF9+CjW/B+MGi9o57/ogKEsYDSxdX
+	 I5IrFyRk9u4ObrkHhImMNICG+oCSLAOJ0SpH1zyafcZfI2vdE3SL0SpFDEB/UPNGRwnU2
+	 7aH2Jqsaowbq2/auNl4tG0uBOPJn//oBFBt+rkecWpgJMRh9eZDR8QgNxEvjXy7wucg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786519;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=sJ7+4VLXTbxpld3QPSB2r2WChgcu/U0Vg6tG57Mrc4U=;
-	b=1kN1C5xIJUgB08rmxYPDjqdAop4hThfAzTtB7Nk8Rc7+g2PIWUJ9oTr171okUXaWTVxx
-	 uQiRtPmFne96PAUGHJxjaFmWSpf4go3KJpFkyLEkzOwvWhoIuYIhxZUMxWC/jova2SLlb
-	 VKWF5J+UPxvj8pbKhGe1a2R9dnqqNuHroV66sBsUXnsZbq4IKAoxLhW68rSqnivicX1F8
-	 S5NvNLB81cahJIr8xlgCEO5g1ePAMoYUthl2iyJ+wMRAKbXwYnvG00P3tZ62ow0+tNWgC
-	 NWV0lPB1mimJspEIC9+rlUu5LhVvkPgXbUg525PV2hQrPw0Mi00L4E2hEBmNaNBjGLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786521;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=tbuoMMFY2XdqZDwE/NwFXYdwf0kW3VTo3NjOIIsFDyE=;
+	b=Z1zSJumvC+Pgbx/3NFwx3ackWkOdPIBcnRiMbcOlno/kVaO3HAqMpb2TQIeck+bI2eKg
+	 zkPmfKO+xeTIMdYBn05yT/rj/YNzz7H3BoVeH+Fdo/DJ6KjLhphd16/xFBL0IXBPYw86G
+	 AAT0ycgNkHrmLOonsMTspqHG0UGdo9jwwQxodZcgtyKQiNasI9S4sn4NT+/cMdvlytbuK
+	 kjIOFE8MGJJTTyO2QXECKuHxcgOvNKBG9/nXtWidP3TuWbd8thXg3aTunReBTAXmSlOIk
+	 hRMTGtO5PQP+sGp6AoONm9bd7yA+rW7esVRGTGc5NeaLYmmGUfL/HzhrGjKiSd80t1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPalPcuU;
-	arc=none smtp.remote-ip=91.218.175.139
-Received: from mta0.migadu.com (out-139.mta0.migadu.com [91.218.175.139])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SaS8lEwX;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5F2606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5F2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B667A606A339
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B667A606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aPalPcuU
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jJaisfy8PKQyCOeaOYJQ9gmn1rUaBWilWiO98B4eafQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796786516; v=1; x=1797391316;
- b=aPalPcuUxBERA8ioeLXcTjoUbB9oTGqZSzfnZQy/D1tQxCfGTeun6d+UaFq5cOqu+0dpuO7p
- BglrwU5mnWngx+bvkjABKTzCFt8ih60cgMTYi3v6Tgr0zsdn9hikdbr874Vk1eeglCEmjpp/Gob
- HObn5v1DpZ3A6nLqZLnX+47s=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4345ba2ea294fc33;
-	Wed, 09 Dec 2026 03:21:56 +0000
-X-Mizu-Trace-ID: 4345ba2ea294fc33
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=SaS8lEwX
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-389abda70cbso585598eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 19:22:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796786520; x=1797391320; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tbuoMMFY2XdqZDwE/NwFXYdwf0kW3VTo3NjOIIsFDyE=;
+        b=SaS8lEwXyakOVHSEesSmyK3XEjV/7q6nWN6ENYVcWaxzeMa0jF9KPsj6rzR1CjdFTr
+         GKDgG3lh/dQvcoGZoVT0U3FkqJJeJ9+a3E1IyVnsKoLP1tC0zFlQ50b5Ow60s1fAWU/I
+         ILEFrMyQZbOdIPc08/QQuAK7JJ/TzNlJ21UeqMqtNPz1KV5L1QOWJfahCtvfPGH+jnb4
+         RVeCv0eRKWR4v2dGchYLMluU2cC1v5eEz7LAXEh2eEdgjyeqtf9sez7KBG59sVF9U8hG
+         zufjW1/8jn6uJDnpWgyOPwDsQTxFsec4diTY8pSLYZJ4WKeFD2fnjS13e1z76Q4a87iR
+         krAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796786520; x=1797391320;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tbuoMMFY2XdqZDwE/NwFXYdwf0kW3VTo3NjOIIsFDyE=;
+        b=fYttROjO66XXQpSLujaW3CxYIciYi8bHq6RF9cVxZa8vGcho6qwkeRwrbR5L5RwoV5
+         hFuERYkllO/D3eGZrZk4HfcnmbsaswAxTi+mD2OmQUDRNpBO4BMweGOPLzT6+ev35Zck
+         EsgwVxks5TgGFbNIAq0zIiTgV7SUPJRqUzjMAXsntO0dJXiMqw1zD6AdcWmAUP481Pfl
+         pa/9McNCicP0N4qU3urAPUgM7YfUroBfJVPtDHy4OopafBqyMVaUJAdKMsFYRdRxj8T1
+         AUlwRVavmfmkwYh1TwlsYy7z11fksytDWmfR08l3zQhyjPkhFRaM0kD0k8MMYglpwnST
+         2Y8Q==
+X-Forwarded-Encrypted: i=1; AL+hErEZkTZlTtKybWHZdgCSEx1rym9iULZARSluyJCPwmdkYTIh3fTNit99okd7FZ0ZaBlRFlLlQBHc022aD2Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE36LHeegLeJvqBAluORsQ02fjcjNSgRwFjeikHbapuDb5RpkE5
+	uycVkNyzDJGNKVmRjGsKC1HBwmdTErUbm0N3y/Qu+dcBcdjKmddVfo4wzrsJSceaqaE=
+X-Gm-Gg: AZFdTZfMu6U3GAlLL2/rDf/SSvksKYcfSjTtZeDsEzS+ZOLleGpEgQabGJHK66Dgjun
+	LbruILuSIxjR8osd8GyifLNuXQkexgsCnGwsapEFbz9vNR2O1SSHVnmwUI4aKSx0DMHqCJK8I5Y
+	Fn9rtgKtqRKyfdiKSRNVMWoa8jmrmpZI2bWgTaSoUV/ShjAM1RIYVJ1rRFR0GuYuKqbFXLo6LmB
+	e5px6/mnlgqEXAyhQb67l/2jz+km+i6ZmmaTKms/YiDZR73kI+0mfC5VFi3zfskeLa64Sl37MKQ
+	eGEVKkhYbFWkMLZfVoNlxXgm5W5qItWu2FF8mzefEogSAQ/YcZrdPKmrvuj53bbSNKzAETeIETZ
+	EbJBloSxQNbuw/2Thq7YSaKlMJgSXp+OtuImBSuCFsFVLyNaRpyMlz+grMb0xxw5db+h/Ch2mZk
+	88mIjyKGMfIZGUTEZEOnuUWn2ZCFIX1PMqY13JD7dD8XIswYQy6u62rnGsiUKsMAsngkTeb76aL
+	7856PwM3xxpk2/9Uu/3luSS6RFvjz+P6SOqEnrEue7IoAWsFHT6UME8pmOuVFHA02QMv3mOwRTm
+	Y2phgmnI9CbWWKkV+M+I5MIm8KNdhg9Fsv/XllopH4Mw8kS0V77GOzGAiPOMQI7h8O+XtWTKtS9
+	Sb/OSUIDSMc+0JC21S+8jXKntjqHThzoqWSG4ot/68eVBNuar
+X-Received: by 2002:a05:7301:6190:10b0:389:9758:295f with SMTP id 5a478bee46e88-389bc61d205mr1239211eec.29.1796786519579;
+        Tue, 08 Dec 2026 19:21:59 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becacae2sm6626247eec.3.2026.12.08.19.21.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 19:21:59 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Bart Van Assche <bvanassche@acm.org>, Tao Cui <cui.tao@linux.dev>
+Cc: hch@lst.de, Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, 
+ cuitao@kylinos.cn, linux-block@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>
+In-Reply-To: <20261208092202.618500-1-cui.tao@linux.dev>
+References: <20261208092202.618500-1-cui.tao@linux.dev>
+Subject: Re: [PATCH v12 0/2] loop: defer the queue limits clear to a
+ workqueue
+Message-Id: <179678651875.15559.10607655893228849950.b4-ty@b4>
+Date: Tue, 08 Dec 2026 20:21:58 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,186 +100,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH 1/3] mm/hugetlb_vmemmap: add arch hooks for live kernel
- page table replacements
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261208133219.1559914-2-hca@linux.ibm.com>
-Date: Wed, 9 Dec 2026 11:21:40 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>,
- David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Luiz Capitulino <luizcap@redhat.com>,
- "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org,
- linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <5BFD3E8B-C3E9-4FBF-B114-628F0CF26FA7@linux.dev>
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <20261208133219.1559914-2-hca@linux.ibm.com>
-To: Heiko Carstens <hca@linux.ibm.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
 
+On Tue, 08 Dec 2026 17:22:00 +0800, Tao Cui wrote:
+> The loop driver clears discard and write zeroes queue limits straight from
+> the workqueue that processes requests: a non-atomic struct assignment
+> to q->limits without freezing the queue, so lockless readers such as
+> bio splitting can observe torn values.  This series fixes the race
+> that the in-tree XXX comment has been warning about.
+> 
+> Patch 1/2 defers the clear to a dynamically allocated work item on a
+> workqueue shared by all loop devices; the work item holds lo->lo_mutex
+> while it updates, so unbind, rebind and removal can not race with it.
+> 
+> [...]
 
-> On Dec 8, 2026, at 21:32, Heiko Carstens <hca@linux.ibm.com> wrote:
->=20
-> The HVO code replaces live kernel (init_mm) page table entries when
-> splitting huge PMDs or remapping/restoring vmemmap PTEs.
->=20
-> Currently this is done via pmd_populate_kernel() and set_pte_at().
-> However, architectures that do not permit direct valid-to-valid page =
-table
-> entry transitions need to perform the replacements differently, e.g. =
-by
-> using special instructions.
->=20
-> Introduce overridable arch_vmemmap_replace_pmd() and
-> arch_vmemmap_replace_pte() macros for this purpose.
-> The default implementations preserve existing behaviour.
->=20
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-> ---
-> include/linux/pgtable.h | 16 ++++++++++++++++
-> mm/hugetlb_vmemmap.c    |  6 +++---
-> 2 files changed, 19 insertions(+), 3 deletions(-)
->=20
-> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-> index 66d369870a74..654486210ad6 100644
-> --- a/include/linux/pgtable.h
-> +++ b/include/linux/pgtable.h
-> @@ -458,6 +458,22 @@ static inline void set_ptes(struct mm_struct *mm, =
-unsigned long addr,
-> #endif
-> #define set_pte_at(mm, addr, ptep, pte) set_ptes(mm, addr, ptep, pte, =
-1)
->=20
-> +/*
-> + * arch_vmemmap_replace_pte() and arch_vmemmap_replace_pmd() are =
-called by
-> + * HugeTLB Vmemmap Optimization (HVO) to replace live kernel page =
-table entries.
-> + *
-> + * Architectures that do not permit direct valid-to-valid page table =
-entry
-> + * transitions (e.g. s390) must override these macros to perform the
-> + * replacement correctly.
-> + */
+Applied, thanks!
 
-I'd like to rewrite those comments to:
+[1/2] loop: defer the queue limits clear to a workqueue
+      commit: f0b1c786ef500e6d9f9a3085ef9850d75a54ea58
+[2/2] loop: report only the first unsupported-fallocate failure of each mode
+      commit: bad44bb1d8f5df8198abeaa054f47ac6b75080fb
 
-  /*
-   * Replace a live vmemmap PTE with another valid entry. The entry may =
-be in
-   * use on other CPUs, so an override must not leave an invalid entry =
-in
-   * between. Architectures that cannot replace a valid entry with a =
-plain
-   * store must override it.
-   */
-
-> +#ifndef arch_vmemmap_replace_pte
-
-I'd like to use the word "update" and drop the "arch" prefix. Like: =
-vmemmap_update_pmd/pte.
-
-> +#define arch_vmemmap_replace_pte(mm, addr, ptep, pte) set_pte_at(mm, =
-addr, ptep, pte)
-
-Generally, we usually use an inline helper. How about:
-
-#ifndef vmemmap_update_pte
-static inline void vmemmap_update_pte(unsigned long addr, pte_t *ptep, =
-pte_t pte)
-{
-	set_pte_at(&init_mm, addr, ptep, pte);
-}
-#endif
-
-> +#endif
-> +
-
-Add a comment for PMD here.
-
-  /*
-   * Replace a leaf vmemmap PMD with a page table mapping the same =
-range. The
-   * PMD may be in use on other CPUs, so an override must not leave an =
-invalid
-   * entry in between. Architectures that cannot replace a valid entry =
-with a
-   * plain store must override it.
-   */
-
-> +#ifndef arch_vmemmap_replace_pmd
-> +#define arch_vmemmap_replace_pmd(mm, addr, pmdp, ptep) =
-pmd_populate_kernel(mm, pmdp, ptep)
-> +#endif
-
-Can we move both definitions to hugetlb_vmemmap.c since there is no =
-users outside of
-this file?
+Best regards,
+-- 
+Jens Axboe
 
 
-> +
-> #ifndef __HAVE_ARCH_PTEP_SET_ACCESS_FLAGS
-> extern int ptep_set_access_flags(struct vm_area_struct *vma,
-> 				 unsigned long address, pte_t *ptep,
-> diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-> index 9aa8af5c8856..8e2b7744f3e9 100644
-> --- a/mm/hugetlb_vmemmap.c
-> +++ b/mm/hugetlb_vmemmap.c
-> @@ -84,7 +84,7 @@ static int vmemmap_split_pmd(pmd_t *pmd, struct page =
-*head, unsigned long start,
->=20
-> 		/* Make pte visible before pmd. See comment in =
-pmd_install(). */
-> 		smp_wmb();
-> -		pmd_populate_kernel(&init_mm, pmd, pgtable);
-> +		arch_vmemmap_replace_pmd(&init_mm, start, pmd, pgtable);
-> 		if (!(walk->flags & VMEMMAP_SPLIT_NO_TLB_FLUSH))
-> 			flush_tlb_kernel_range(start, start + PMD_SIZE);
-> 	} else {
-> @@ -231,7 +231,7 @@ static void vmemmap_remap_pte(pte_t *pte, unsigned =
-long addr,
-> 	}
->=20
-> 	list_add(&page->lru, walk->vmemmap_pages);
-> -	set_pte_at(&init_mm, addr, pte, entry);
-> +	arch_vmemmap_replace_pte(&init_mm, addr, pte, entry);
-
-There is a comment in vmemmap_dup_page_from_list() which need update as =
-well.
-
-/* Ensure updates to @dst page are visible before set_pte_at(). */
-
-Thanks.
-
-> }
->=20
-> static void vmemmap_restore_pte(pte_t *pte, unsigned long addr,
-> @@ -258,7 +258,7 @@ static void vmemmap_restore_pte(pte_t *pte, =
-unsigned long addr,
-> 	 * before the set_pte_at() write.
-> 	 */
-> 	smp_wmb();
-> -	set_pte_at(&init_mm, addr, pte, mk_pte(dst, PAGE_KERNEL));
-> +	arch_vmemmap_replace_pte(&init_mm, addr, pte, mk_pte(dst, =
-PAGE_KERNEL));
-> }
->=20
-> /**
-> --=20
-> 2.53.0
->=20
 
