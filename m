@@ -1,66 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825908;
-	b=dwUxqYTgK2OF/HC+/LZ23ANlb9GP0Zbmw3l5GntI4O/L8YbwSKoasN0T3b8Gh8Z3im1/
-	 DqzB6/3LbcekUO4tzOX1mUBujYy5QdKgiS7Aag+wzd5ivQ5xVG0UCoLcXWDNt0EsEXYHY
-	 d1Hmeq5jVhHaPVfJ8RJf1Vf/vKlw9/nMEOZe01G3TLi2fIHtD++HiX9onazy31qrgnvW4
-	 n2BHAzKfAZn0bgDbBIbYM7acj7Rwmfrkuwg/qzOTILIgHZRbqt8DHBvzteCGug0TioJ5Y
-	 GD5DptVHS0OLlGWpMzYUe60Xt9eZiD/Pq9UY3wxdjV45Nvq+7NvQH+FtfQKOKft5CcQ==
+	t=1796825924;
+	b=lXp83+N8P1lePpH/KnXqaRAb4ITjHRgAq27Ql3b5idzc1mJ2XocEqtdB/s0lFIgXHWbP
+	 mnG5xq3Jxfewd7vHZXDLylyn1dwOyd87o/RbJOTddzxePxCjcHDHl0C/ntA3/ZBElE4Ad
+	 P7x+8N33tWRAWGOQrVgdHxqlLcEpczgJQM06mxOfKJt0Y6lsjro7YB8LYGBkvC9xH0ki+
+	 X+qYX7kaIwZKcZSDSg1ZMIkRv/mtVwq8ncCC4/htWVGXS19l6+9iVk54cbamA66McKK1m
+	 1a9Q/8BBMsCPEM+ZbVzCsXR7LuYzl4tuUdA+EYEuMQqg9HNxQyoiUTVF03dtMhS+ffg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825908;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=tSfVVbgkduBk7yr2ZsZIMkafvXqbkJWgYQjzeaCVNBY=;
-	b=yRWLQ5fD6IkwMRMw0HNF5Z1wS5X1QYQ3xAu/yWQgXct2IwiHn6z/w5j0QdKgBBFSWOpt
-	 4TFtaXDAdXb4Pw+r+VWc3O9NF7TTYGNov66vvsQMFHTmktcT3CS1VPSILaNzzIH4X9NOE
-	 vQJDRVb/8MRhJ5BHixjUknebWEiHo78eZQ162KNstvS+HOFznGHSorMoUSRriqJrSqdSG
-	 Z2qs1PnIVrjreJEySgR8nagyhq0kS/ODmCiORvZWjIXJxm9x+9YhpaLz82YLA7LXyo3Qx
-	 7YKF5s3h3jSMax0y42CmDxhSKIvdPShJJskQs62f8v9k5bn7spxLYoK4rZRKS6zwpjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LItThEHdklS0z1w6n+s1ylXTpQoQWa5P43vOY6Jme78=;
+	b=Em4zpHRstMUrwIGG7gZkFJZLBkfr1HKqDSWYJTZlyUN+nmbltFows4FpdAequt7tLqSx
+	 ZZvbI8SQEdv6kCExg9r57aICf+LhMBalmmcB2L+4PUV0FN6hKR4e41GDmIapYDIzUYTVP
+	 HboM4L5HdhMRP/zaPEHuJ5nfumXfGqgYnMZOffPyGQGw49vFtdYilcw+SgVoJHZQHcLx1
+	 mFJfm/IbDNC4j2+QfWd20KuajDO5oVLvZm1rwAA4voPj9lG1CG7yNNFAY29WUbEtZTett
+	 ffoybRjjds3UX9RgZbx7MUE0bmu6GA5jnUcRV6N1eRbcvNaFZYekdKcNrwsVQKmg0HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eu0o38QV;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=CnpVv2hS;
+	arc=none smtp.remote-ip=209.85.160.46
+Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3949606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3949606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A4E606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A4E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eu0o38QV
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jkyc65FRhz5B7RN;
-	Wed, 09 Dec 2026 22:18:14 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796825894;
-	bh=DzCnMRW2ahN7R+v+L7GduUHlSny1WymEwqMX4INE0uQ=;
-	h=Date:From:To:Cc:Subject;
-	b=eu0o38QVp1JoX/vJ7YXLDGpb7sL11SLDGNA8Iic+juVagKmL4LqFrksUyEXb8XZUi
-	 OCEeLInEOKSDjuAejz5hrGApVGzNlUyeUgJWHPzu9MJo+KiflqeUIb2ToPeVOIhpOi
-	 czZw18s0R3f03W6wi8FQPmvM/F1KF4RREjL/7xqJFF3O5ty6rPQ73qfixHoh4ZfyN6
-	 2P5Kyv61BljZ9PlQiwaRpKrXmsI4Y8jwpEfpRBlE2p2HN+o5GF5Am/dPavnd8PO06V
-	 khA0dBYUyylA6ALBa4053qt4V6+tGnfSHZSV97aS9RKp8XL8Bx9ik1pJpRnO2BWZDU
-	 mBO6r9LGI2oDQ==
-Received: from xaxapp05.zte.com.cn ([10.99.98.109])
-	by mse-fl1.zte.com.cn with SMTP id 6B9EIA6F078118;
-	Wed, 9 Dec 2026 22:18:10 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Wed, 9 Dec 2026 22:18:13 +0800 (CST)
-X-Zmail-TransId: 2afb6b196325c81-c11d9
-X-Mailer: Zmail v1.0
-Message-ID: <20261209221813508XoToKpfkxOEERQV7rRXNq@zte.com.cn>
-Date: Wed, 9 Dec 2026 22:18:13 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=CnpVv2hS
+Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4adea5b7a2fso397186fac.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:18:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796825923; x=1797430723; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LItThEHdklS0z1w6n+s1ylXTpQoQWa5P43vOY6Jme78=;
+        b=CnpVv2hSJ40MI0UoJQiPoUFlCkDNajZdqLC8RwzNn/BA9CJl8R3HVmm/nQGmaXbS0D
+         qGrYXsZZ77bf8Bdr2jc5Z1D2V5t1ZWXlvKFZ5zMdd7vvU43VBuI5C5yaCTcUmnU0H/CO
+         Nmi/m5ClktFLSRQhdRJ1vbkaYVNgn6kVuys9HFbp8ZZ27a9MM1XKEyIYKT8fEiOnf8jl
+         La95tt9L0AMvAUU6dKAp41JSIKRQ0uNrZc2n40meyEHhdEx3wGorpjtBbTjHBCUfEsI9
+         vf6bQfV3SjyKI48vLr7/09wyTxPxEhIrhxUkcdtlQcCxvpBRU+sgA+6RYvMve8fxlm0z
+         FhhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825923; x=1797430723;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LItThEHdklS0z1w6n+s1ylXTpQoQWa5P43vOY6Jme78=;
+        b=IWyiZGz4MkTb07EvUhk91Tgu3tFjT6RhOY0k1N7sZqR5TWmKKoKjIlQNKoo35JOevd
+         rv1o7pWwAzpsKWck/v0Tv6QtY8N3GHF9O/A6ZVz1AfjUQndUJu+EiWBnlTARWNl2gZFZ
+         q6vALbpFxmJdwiRqXvNXKW4F3h1P9EgVj9QHxVczTHW3XViAf9FIJmEv8/B51a6LgzBv
+         fkwjviHCybDnmCr5HEFCMnHmRcWGZ7qRIgmgHJy2K7mgfXELUJsdF5zOfGWoVUyaQE3Y
+         +zMl9jrgWYG2LJFimv4ecSA1FUpi0VKom5jANyW8ifWuYa4Iz2Pfq6yc5Bs8y0eWxHWM
+         DaPw==
+X-Forwarded-Encrypted: i=1; AL+hErHfe0Uemros3uOtbW9+9+kYPRnRBxFWegPVBoJtDf6Na8NMUzBoh89sdtO1pbLDVa6VxEZYhTu3CP8iaWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiO4LF0o5sIU2CM71kBeqNWlChRo1ZIEdsiBBoj2eR16kq630t
+	N62AAVVbM9cFlfnQQ9+yFe3VUCYfNlbB8EW9DBUYsH25Z9VKnA1RoqJZ3WMRlPFJLDs=
+X-Gm-Gg: AZFdTZfB6kZXAKreozw2frdiQpWYk21DAdES9RrkpxIq92AcH5KwJ5tIvvSCbgQ0ocD
+	uNid+JP1abEsSvpH4YqdAoF63xtAnN9xg5lcpXYvBSNNUYcpc8UWXo3nADEEv8RmLCe+8Z7/Tu/
+	m0U17vApv1jxpAS4sMVqvt9yJZe8PSbvYsOnGySSjX43+lB2ABA7nUnQ6mp80KJS9JWx7TwyT/S
+	8KcZE5d0/dKE/4ApTxWv1wAHimm93QL1j0n0Rag0AiPsynQl4q2krAtn08+1vR+Vo8+FpMRNck7
+	RPaFJeE0vHHMDsEpPBPLqTlca2AvIMW9dRJxcHvOZZvOuZkwRxIFOZTrKwQ0/jDM1ViMpqFQ/3i
+	hsabY76uoeaJeBGN0i5qdnQnSnKRvD97gXFEbHxpDO8F7G2dIoGvp+/f1fmmp9ru24DwSyxKgy+
+	pBqi8Gjxmk13uiCmE7VFdAqzFBkg8N3YTjq7kvE7CzxSsaVtCLBvPDXAJxm6CbMI2wlhZ1Cv012
+	oLHJZpitK0jO4iFcmw1MF1lO9rSnbB3a9ECvg+ED/stq3sb8mBaAWpwsQrUOBnpm9BB5l0WqabP
+	iqoJOOp/Lavfj4+4zQwcmtq/zj5gS4nDRgK1OirHwdRsg8UIJdzptAcORg==
+X-Received: by 2002:a05:6870:142b:b0:4a8:5c86:20bd with SMTP id 586e51a60fabf-4f5132be23emr2039751fac.14.1796825923356;
+        Wed, 09 Dec 2026 06:18:43 -0800 (PST)
+Received: from zippy.localdomain ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm2039032fac.12.2026.12.09.06.18.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:18:42 -0800 (PST)
+From: Alex Elder <elder@riscstar.com>
+To: sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	p.zabel@pengutronix.de,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	arnd@arndb.de,
+	gregkh@linuxfoundation.org
+Cc: daniel@riscstar.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com,
+	fabrice.gasnier@foss.st.com,
+	alexandre.torgue@foss.st.com,
+	marex@nabladev.com,
+	changhuang.liang@starfivetech.com,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/4] clk: tc9564: introduce clock and reset drivers
+Date: Wed,  9 Dec 2026 08:18:33 -0600
+Message-ID: <20261209141839.1235590-1-elder@riscstar.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,262 +113,167 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
-        <linux-nvme@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBudm1ldDogcmVqZWN0IGFuIG92ZXJmbG93aW5nIFNMQkEgaW4gdGhlIGJkZXYgSS9PIGNvbW1hbmRz?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B9EIA6F078118
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Wed, 09 Dec 2026 22:18:14 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B196326.000/4jkyc65FRhz5B7RN
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+This series introduces a devicetree binding for a clock and reset
+controller, along with a clock driver and an auxiliary reset driver,
+to support the clock and reset components present within the Toshiba
+TC9564 chip.
 
-nvmet_lba_to_sect() shifts the host supplied LBA into a 512-byte sector
-without checking that the shift fits.  For a 4 KiB block size an LBA of
-2^61 wraps to sector 0, and the read, write, discard, write zeroes, zone
-append and zone management handlers then operate on LBA 0 instead of
-rejecting the command; the block layer sees a valid bio and the command
-completes with NVME_SC_SUCCESS.
+The Toshiba TC9564 is an SoC that attaches to a host system via PCIe.
+It includes a PCIe switch with three downstream ports.  To one of
+these ports an embedded PCIe endpoint is attached, and that implements
+two PCI functions.  BAR 4 for both PCI functions provides access to
+registers controlling blocks within the SoC, including the clock and
+reset controllers supported by this series.
 
-Commit bcd5316e708d ("nvmet: use overflow-safe range checks in the file
-backend") added an overflow-safe range check to the file backend.  The
-bdev backend still converts first, and its read and write path never
-compares the result with the namespace size.
+This version of the series addresses two issues pointed out by Sashiko.
 
-Move that check into nvmet.h, make the byte offset output optional, and
-use it in the bdev read, write, discard, write zeroes, zone append and
-zone management paths before converting.  An overflowing or merely
-out-of-range LBA is now rejected with NVME_SC_LBA_RANGE instead of
-turning into the block layer's generic I/O error; that is the status
-the zone management code already returns.  A multi-range discard still
-reports a failing range through the bio it has already queued.
+					-Alex
 
-The same issue in the file backend was assigned CVE-2026-143511.
+Version 6 is available here:
+  https://lore.kernel.org/all/20261209132001.1163105-1-elder@riscstar.com/
 
-Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
-Cc: stable@kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Tested on next-20261130 (QEMU/TCG guest) with a 4 KiB null_blk namespace
-exported over nvmet-loop.
+Between version 5 and version 6:
+  - No longer leak clock reference if crystal rate is wrong.
+  - Now pass the ID to the "devm" cleanup routine rather than an
+    uninitialized pointer in the clock driver.
 
-The guest writes 4 KiB at SLBA 0x2000000000000000 and then reads LBA 0:
+Version 5 is available here:
+  https://lore.kernel.org/all/20261203200948.1595470-1-elder@riscstar.com/
 
-  unpatched                            patched
-  write status=0x0, LBA 0 = 0xaa       write status=0x4080, LBA 0 = 0x00
+Between version 5 and version 6:
+  Devicetree binding
+  - Dropped a sentence in the devicetree binding that talked about
+    two clocks being critical
+  - Added ">" to the description line in the binding so that lines
+    are folded as desired.
+  - Added Rob's Reviewed-by tag to the binding.
+  
+  Reset driver
+  - The function that updates reset registers now reads back the value
+    it writes, to ensure the write has arrived at its destination before
+    the function returns.
+  - The reset driver no longer provides a name in the driver structure,
+    avoiding duplication in the name that's eventually assigned.
+  
+  Clock driver
+  - Comments have been added in the clock driver to explain more about
+    the fixed and gate clocks, and how their parents are determined.
+  - We now call of_clk_get() on the devicetree-specified parent clock
+    for the PLL, to be sure it's registered by the time we use it.
+  - We now verify that the input clock runs at the assumed 25 MHz rate.
+  - Only the gate clocks are included in the array of clk_hw pointers
+    in the registered clk_onecell_data structure.  As a result, we can
+    register the clock hardware provider using of_clk_hw_onecell_get()
+    rather than a custom function.
+  - The clk_hw pointers for PLL and the fixed clocks are now held in
+    temporary (stack-based) variables.
+  - Initialization loops now assign loop-local variables based on
+    array indexing, rather than advancing pointers.
+  - A memory leak if ida_alloc() fails has been fixed.
+  - A function has been renamed tc9564_reset_auxdev_create(); its old
+    name was too generic-sounding.
+  - The shared data structure allocated when creating the reset
+    auxiliary device is now allocated with devm_kzalloc_obj(), to
+    avoid any possible use-after-free.
+  - Arrangements to call the function that frees the unique ID allocated
+    for the reset auxiliary device are now done earlier, to ensure the
+    ID is not freed prematurely.
+  
+  DTS
+  - No change here, but Sashiko noted that the fixed ranges property
+    on the PCI function devicetree node, which will result in an
+    invalid address translation.  This is addressed by a separate
+    patch series currently out for review:
+      https://lore.kernel.org/lkml/20261105212412.591931-1-elder@riscstar.com/
 
-The unpatched target shifts 2^61 by three bits, wraps to sector 0 and
-reports success; the patched target returns NVME_SC_LBA_RANGE.  The zone
-append and zone management paths share the same helper, but this test
-only exercises the read/write path.
----
- drivers/nvme/target/io-cmd-bdev.c | 24 +++++++++++++++++++++++-
- drivers/nvme/target/io-cmd-file.c | 27 +++++++--------------------
- drivers/nvme/target/nvmet.h       | 21 +++++++++++++++++++++
- drivers/nvme/target/zns.c         | 20 ++++++++++++++++++++
- 4 files changed, 71 insertions(+), 21 deletions(-)
+Version 4 is available here:
+  https://lore.kernel.org/all/20261201160810.2422466-1-elder@riscstar.com/
 
-diff --git a/drivers/nvme/target/io-cmd-bdev.c b/drivers/nvme/target/io-cmd-bdev.c
-index 72618dced191..7d2af8551577 100644
---- a/drivers/nvme/target/io-cmd-bdev.c
-+++ b/drivers/nvme/target/io-cmd-bdev.c
-@@ -271,6 +271,14 @@ static void nvmet_bdev_execute_rw(struct nvmet_req *req)
- 		return;
- 	}
- 
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->rw.slba),
-+				   nvmet_rw_data_len(req), NULL)) {
-+		req->error_slba = le64_to_cpu(req->cmd->rw.slba);
-+		req->error_loc = offsetof(struct nvme_rw_command, slba);
-+		nvmet_req_complete(req, NVME_SC_LBA_RANGE | NVME_STATUS_DNR);
-+		return;
-+	}
-+
- 	if (req->cmd->rw.opcode == nvme_cmd_write) {
- 		opf = REQ_OP_WRITE | REQ_SYNC | REQ_IDLE;
- 		if (req->cmd->rw.control & cpu_to_le16(NVME_RW_FUA))
-@@ -392,6 +400,13 @@ static void nvmet_bdev_execute_discard(struct nvmet_req *req)
- 
- 		nr_sects = (sector_t)le32_to_cpu(range.nlb) <<
- 			   (ns->blksize_shift - 9);
-+		if (!nvmet_check_lba_range(req, le64_to_cpu(range.slba),
-+					   (u64)nr_sects << SECTOR_SHIFT,
-+					   NULL)) {
-+			req->error_slba = le64_to_cpu(range.slba);
-+			status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+			break;
-+		}
- 		__blkdev_issue_discard(ns->bdev,
- 				nvmet_lba_to_sect(ns, range.slba), nr_sects,
- 				GFP_KERNEL, &bio);
-@@ -438,9 +453,16 @@ static void nvmet_bdev_execute_write_zeroes(struct nvmet_req *req)
- 	if (!nvmet_check_transfer_len(req, 0))
- 		return;
- 
--	sector = nvmet_lba_to_sect(req->ns, write_zeroes->slba);
- 	nr_sector = (((sector_t)le16_to_cpu(write_zeroes->length) + 1) <<
- 		(req->ns->blksize_shift - 9));
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
-+				   (u64)nr_sector << SECTOR_SHIFT, NULL)) {
-+		req->error_slba = le64_to_cpu(write_zeroes->slba);
-+		req->error_loc = offsetof(struct nvme_rw_command, slba);
-+		nvmet_req_complete(req, NVME_SC_LBA_RANGE | NVME_STATUS_DNR);
-+		return;
-+	}
-+	sector = nvmet_lba_to_sect(req->ns, write_zeroes->slba);
- 
- 	ret = __blkdev_issue_zeroout(req->ns->bdev, sector, nr_sector,
- 			GFP_KERNEL, &bio, 0);
-diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
-index f3bec4073e13..49b13136876b 100644
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -121,19 +121,6 @@ static void nvmet_file_io_done(struct kiocb *iocb, long ret)
- 	nvmet_req_complete(req, status);
- }
- 
--static bool nvmet_file_check_lba_range(struct nvmet_req *req, u64 slba,
--				       u64 len, loff_t *pos)
--{
--	u64 pos64;
--
--	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
--	    pos64 > req->ns->size || len > req->ns->size - pos64)
--		return false;
--
--	*pos = pos64;
--	return true;
--}
--
- static void nvmet_file_io_complete(struct kiocb *iocb, long ret)
- {
- 	kiocb_end_write_iter(iocb);
-@@ -154,9 +141,9 @@ static bool nvmet_file_execute_io(struct nvmet_req *req, int ki_flags)
- 	if (req->f.mpool_alloc && nr_bvec > NVMET_MAX_MPOOL_BVEC)
- 		is_sync = true;
- 
--	if (unlikely(!nvmet_file_check_lba_range(req,
--						 le64_to_cpu(req->cmd->rw.slba),
--						 req->transfer_len, &pos))) {
-+	if (unlikely(!nvmet_check_lba_range(req,
-+					    le64_to_cpu(req->cmd->rw.slba),
-+					    req->transfer_len, &pos))) {
- 		ret = -ENOSPC;
- 		goto complete;
- 	}
-@@ -315,8 +302,8 @@ static void nvmet_file_execute_discard(struct nvmet_req *req)
- 
- 		if (check_shl_overflow((u64)le32_to_cpu(range.nlb),
- 				       req->ns->blksize_shift, &len64) ||
--		    !nvmet_file_check_lba_range(req, le64_to_cpu(range.slba),
--					len64, &offset)) {
-+		    !nvmet_check_lba_range(req, le64_to_cpu(range.slba),
-+					   len64, &offset)) {
- 			req->error_slba = le64_to_cpu(range.slba);
- 			status = errno_to_nvme_status(req, -ENOSPC);
- 			break;
-@@ -371,8 +358,8 @@ static void nvmet_file_write_zeroes_work(struct work_struct *w)
- 
- 	if (check_shl_overflow((u64)le16_to_cpu(write_zeroes->length) + 1,
- 			       req->ns->blksize_shift, &len64) ||
--	    !nvmet_file_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
--				len64, &offset)) {
-+	    !nvmet_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
-+				   len64, &offset)) {
- 		nvmet_req_complete(req, errno_to_nvme_status(req, -ENOSPC));
- 		return;
- 	}
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index e33884a81efc..4a35ef673fb7 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -16,6 +16,7 @@
- #include <linux/mutex.h>
- #include <linux/uuid.h>
- #include <linux/nvme.h>
-+#include <linux/overflow.h>
- #include <linux/configfs.h>
- #include <linux/rcupdate.h>
- #include <linux/blkdev.h>
-@@ -962,6 +963,26 @@ static inline sector_t nvmet_lba_to_sect(struct nvmet_ns *ns, __le64 lba)
- 	return le64_to_cpu(lba) << (ns->blksize_shift - SECTOR_SHIFT);
- }
- 
-+/*
-+ * Check a host LBA and byte length against the namespace before converting
-+ * the LBA to a byte offset.  The conversion is overflow checked so that a
-+ * large LBA cannot wrap around to a valid offset.  @pos is optional and is
-+ * only filled in on success.
-+ */
-+static inline bool nvmet_check_lba_range(struct nvmet_req *req, u64 slba,
-+					 u64 len, loff_t *pos)
-+{
-+	u64 pos64;
-+
-+	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
-+	    pos64 > req->ns->size || len > req->ns->size - pos64)
-+		return false;
-+
-+	if (pos)
-+		*pos = pos64;
-+	return true;
-+}
-+
- static inline bool nvmet_use_inline_bvec(struct nvmet_req *req)
- {
- 	return req->transfer_len <= NVMET_MAX_INLINE_DATA_LEN &&
-diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
-index 3575047dd0c2..d350d809e6fd 100644
---- a/drivers/nvme/target/zns.c
-+++ b/drivers/nvme/target/zns.c
-@@ -156,6 +156,12 @@ static u16 nvmet_bdev_validate_zone_mgmt_recv(struct nvmet_req *req)
- 	sector_t sect = nvmet_lba_to_sect(req->ns, req->cmd->zmr.slba);
- 	u32 out_bufsize = (le32_to_cpu(req->cmd->zmr.numd) + 1) << 2;
- 
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->zmr.slba), 0,
-+				   NULL)) {
-+		req->error_loc = offsetof(struct nvme_zone_mgmt_recv_cmd, slba);
-+		return NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+	}
-+
- 	if (sect >= get_capacity(req->ns->bdev->bd_disk)) {
- 		req->error_loc = offsetof(struct nvme_zone_mgmt_recv_cmd, slba);
- 		return NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-@@ -516,6 +522,13 @@ static void nvmet_bdev_zmgmt_send_work(struct work_struct *w)
- 		goto out;
- 	}
- 
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->zms.slba),
-+				   (u64)zone_sectors << SECTOR_SHIFT, NULL)) {
-+		req->error_loc = offsetof(struct nvme_zone_mgmt_send_cmd, slba);
-+		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+		goto out;
-+	}
-+
- 	if (sect >= get_capacity(bdev->bd_disk)) {
- 		req->error_loc = offsetof(struct nvme_zone_mgmt_send_cmd, slba);
- 		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-@@ -588,6 +601,13 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 		return;
- 	}
- 
-+	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->rw.slba),
-+				   nvmet_rw_data_len(req), NULL)) {
-+		req->error_loc = offsetof(struct nvme_rw_command, slba);
-+		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
-+		goto out;
-+	}
-+
- 	if (sect >= get_capacity(req->ns->bdev->bd_disk)) {
- 		req->error_loc = offsetof(struct nvme_rw_command, slba);
- 		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
+Between version 4 and version 5:
+  General
+  - The reset driver is included before the clock driver in the series.
+  - A few things have been reworded or renamed.
+
+  Binding
+  - Comments in the header file about the I2C and PCIE clocks being
+    critical have been removed.  (These clocks are still registered
+    with CLK_IS_CRITICAL flag.)
+  - The I2C and PCIE resets no longer have publicly-defined reset IDs.
+
+  Reset driver
+  - Without public reset IDs, the I2C and PCIE resets will never be
+    asserted, and the code that previously warned on any attempt to
+    "get" them has been removed.
+  - The reset driver Kconfig now selects AUXILIARY_BUS.
+  - Philipp's Reviewed-by tag has been added.
+
+  Clock driver
+  - In the previous version, the clock controller driver erroneously
+    added three separate clock hardware providers using a single
+    device.  Instead, a single clock hardware provider is added
+    using a clk_hw_onecell_data structure which now represents the
+    PLL, fixed clocks, and gate clocks.
+  - There is no longer any need to track the clk_hw_onecell_data
+    structure that contains the clk_hw pointers for clocks after
+    initialization.
+  - The mapped memory address used for clock and reset control
+    registers is used during initialization in the clock probe, but
+    is not needed thereafter.
+  - Because various pointers are only needed at initialization time,
+    there is no longer any need for a per-instance structure to be
+    allocated for a probed clock device.
+  - Gate clocks no longer specify their fixed rate parent clock with
+    an ID; they instead indicate the rate they need.  When a gate
+    clock is initialized, the clk_hw pointer for the fixed clock
+    having the desired rate (which will already have been registered)
+    is looked up and used as the parent.
+  - Each fixed rate clock is defined with a name and a divider value.
+    IDs are no longer used for fixed clocks.
+  - The probe function now iterates over fixed rate and gate clocks,
+    calling functions that initialize individual clocks and return a
+    clk_hw pointer.
+  - The clock driver now uses __devm_auxiliary_device_create() to
+    create the reset device, rather than duplicating code.
+  - The clock driver Kconfig now selects AUXILIARY_BUS.
+  - An unneeded include of <linux/reset-controller.h> has been removed
+    from the clock controller driver.
+  - A spinlock that was associated with resets in an earlier version of
+    the code has been removed.
+
+Please refer to version 4 for more information about prior versions
+of this code.
+
+Alex Elder (4):
+  dt-bindings: toshiba: introduce toshiba,tc9564-clock.yaml
+  reset: toshiba: introduce a TC9564 reset driver
+  clk: toshiba: introduce a TC9564 clock driver
+  arm64: dts: qcom: qcs6490-rb3gen2: add TC9564 clock node
+
+ .../bindings/clock/toshiba,tc9564-clock.yaml  |  72 ++++
+ MAINTAINERS                                   |  17 +
+ arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dts  |  15 +
+ drivers/clk/Kconfig                           |  10 +
+ drivers/clk/Makefile                          |   1 +
+ drivers/clk/clk-tc9564.c                      | 343 ++++++++++++++++++
+ drivers/misc/Kconfig                          |   1 +
+ drivers/reset/Kconfig                         |   8 +
+ drivers/reset/Makefile                        |   1 +
+ drivers/reset/reset-tc9564.c                  | 165 +++++++++
+ include/dt-bindings/clock/toshiba,tc9564.h    |  26 ++
+ include/dt-bindings/reset/toshiba,tc9564.h    |  22 ++
+ include/linux/soc/qcom/tc9563.h               |   9 +
+ 13 files changed, 690 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/clock/toshiba,tc9564-clock.yaml
+ create mode 100644 drivers/clk/clk-tc9564.c
+ create mode 100644 drivers/reset/reset-tc9564.c
+ create mode 100644 include/dt-bindings/clock/toshiba,tc9564.h
+ create mode 100644 include/dt-bindings/reset/toshiba,tc9564.h
+
+
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
 -- 
-2.27.0
+2.53.0
+
