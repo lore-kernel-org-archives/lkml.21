@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845255;
-	b=M/GmCB2bap+Ut34baQudQHnw+r+l0Mf5GSxHwaxilQjOkJM4pUbVXZsiBJUMAPRl/PwL
-	 2YhZnntB+Yipd6mgDX+9p8DJg/i9HqnD9CvKISiJX4IjQ+4Ql3gFIh3APs2EXlBNjmzGC
-	 hNraLX4F3HUWdrf1iYLTyzPN5EO64iPhFGynvGVeTCnaV8shioHt8D2TSdD7o5JN6fm1Y
-	 CY/TUUV2XuToR48UQbkUv30cs6moDYuVoZfDxYJNPoz/kIJByzsXdltGVQo2FQd2mifyd
-	 nR2zsv3Sh7yWotZz0GvuNrWppkVkl1aRLK79w3WkKJbuBMUnl5SDhf4Y7t4mewwGvoA==
+	t=1796845274;
+	b=YdKMU2lRBS2HcsD1iSazJ6pFCEBIrDrSjaovVC0HAuKPVt0BOgwJwTJsRPMxRtyslqIw
+	 6lfzYiDASkApggaD73/W+t+XJEvpvgZ8GVcqDnxszAZWLM6nxCFgq/oSmAKtjtkSpHLxR
+	 yQXLboazgucmYMBETttcxPU6za1eDnbB64J3WDXW/lxN0mZAdzcFd1Pj2IBUI9JaCYo+W
+	 3hSr/qD30kDb0uYfgPwyuyjKcBnOtzN1wLXHOePHRKn/J+1BNhI6wXgQN5Wf9bQModpnc
+	 2y0XLMSmeHkpEJGpPK8ggxFlrm63BCFmPH0bz3pMjr2V0ZUvPy5B9H+3cZLH+t2M/5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845255;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PFnBP4cQfLL8kh135e70oHQENkodLd+2v9sB+Oa4Yvk=;
-	b=czQTWloMIEdQY/zpFXu1F4EKQv0+jWvOIbQDau0NXlmeoPMHWBiiAuSWWiQqG4GUJqGd
-	 isrQmzN6wrA4LjfTMoqVS8AzVvqN7J9ctQzlbYnbpJnDj+9nGOElvipPd+hAkTDpJ/4Zq
-	 I4amcjEMr4emvqqJ9pDFSbqt/+58r9lq0MyhXLypNn/e2oHEygY7I3K7Dvd6i7NbXuLVy
-	 bNMFxGITeaIZV//WWhD+fECqMCs1RO49CMxCrqzZEvZBtFzAFQ8bvyqpeBmFiQCi9U1Jy
-	 4RzQCbgym5JHAuipmjq8sugzJFwXm7s0sIkpwP+Nmbt+I2Bf2FcMIxGaDJWg4Z+OXHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845274;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=JKdnsVSfjcusPLQ5SVn1m7e/uT3o1sFZgRMEFFbRm3A=;
+	b=NRGKs5GfRn8HudsG5d0hS32X6VxLv8CrBCX/FhoSiTzdWiuBIM83/wyY9DAZMencaMFU
+	 Q1zPoUbeLL/Ydkxc3bW8cd5SWIqApaat6W+hfPWiQKAPWZcz0QVa3Yr2B4fVsjPW+RAmk
+	 AYPYq8xMqkGVEDRJOEsylRsB4anbCED+AehXeui9I6uZmDBICpRFLot+K8GgIEE5fKAEg
+	 wa374tv0Tr9BQzDXuNofqUuoeoSLVf7a4tOpw6Et1Dnxdp2YlYhvVpiISDNpGBKBmY074
+	 P8N61yaKU0oFpkBGh1Xy1n00wkgoYacQxO7QJeDOF3Bv7RwerE9Ca2iW0Sf0ZsZEplQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cLRl/BoW";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Aslh9EL9;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429A6606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:40:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB3B606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEB3B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLRl/BoW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C560C1F00A10
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:40:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796845254;
-	bh=PFnBP4cQfLL8kh135e70oHQENkodLd+2v9sB+Oa4Yvk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cLRl/BoWiJxH8P4JbRgQbJsioXIWW9tbkMpHhev1H3c7AWJEmcbJ8IK/BxTi4reGq
-	 byInAxaq93pgIi+25Ev04z/qW11IRZCWdkmZTHLuMHZEP+gkHb++slgSBG7UqAxBGA
-	 evYvT+zYJ/QLR8Hnvrc6GAvjYXRLeiISH9qKuAvAVNJgwSc4CIax2uq3kzFcreitsc
-	 TbJI0ATdOIGnkKRkQdwPtuZ3S5Wqft83FiNUOV3JUzqTniqBXyJ1dVIxnuMW+J4xWa
-	 +24+KoMhFSHjGXkatCDAITQjifCzPMnuy/J8g7SfK0HppK4TN9w0+VJmx01Rc8Q7Fj
-	 KidV6U1kgmcPg==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a381c84eso965695e87.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:40:54 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHg1VjpP4/Nws4FsVXgfcuBJwyNtl9rl9wWMV14QhTmRMuIz4T+0Hpu8QbFHrykCovHS8BubGLh6AEVJV4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERlIuUiH5lPR88Iw3Kb3S/jq0hTm2hvJGu91xm9FkbkF949QdN
-	6VAfqSWvTFWD0eCyEGXA1i6ymWSeqoTkG6SCLo3LsD7zgn+MDlk2UeCCHCPe0ePeQQnK2Z94nX7
-	p9rVLuVfj4iV23j5ndmd50YngwYonQMA=
-X-Received: by 2002:a05:6512:ba1:b0:5c3:3e1f:54a4 with SMTP id
- 2adb3069b0e04-5c3b4bbda6dmr1155426e87.27.1796845253220; Wed, 09 Dec 2026
- 11:40:53 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Aslh9EL9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796845273;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JKdnsVSfjcusPLQ5SVn1m7e/uT3o1sFZgRMEFFbRm3A=;
+	b=Aslh9EL9X6DPqEEP53N+38ptyteYavORjqDOqAwhwz7/VnzbF5DNvBlOdlJWAAu3AV5Cha
+	GYU/OKD1GVOIWFxyVyMG0cQsk2PkC9qxA1Clnq5VE5mf5oIAvabNPdBKFhWVSjwC0bQlKR
+	JkEs0fVFlwIW0kQUxftUGW+2ZZirsu0=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-684-g5ntf5gFNtWTKX0iiaJWYw-1; Wed,
+ 9 Dec 2026 19:41:06 +0000
+X-MC-Unique: g5ntf5gFNtWTKX0iiaJWYw-1
+X-Mimecast-MFC-AGG-ID: g5ntf5gFNtWTKX0iiaJWYw_1796845264
+Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CADCB191BF30;
+	Wed,  9 Dec 2026 19:41:03 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id AAD783000D9E;
+	Wed,  9 Dec 2026 19:41:01 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Wed,  9 Dec 2026 20:41:03 +0100 (CET)
+Date: Wed, 9 Dec 2026 20:41:00 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Tejun Heo <tj@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org
+Subject: Re: [PATCH 1/3] rculist: introduce list_next_entry_circular_rcu()
+Message-ID: <axmuzKDjpITTIXh8@redhat.com>
+References: <axlw_LXTGRZynZLK@redhat.com>
+ <8a6a6b63-33a2-48d7-8180-ad8e5fb8a216@paulmck-laptop>
+ <axmihekpNhK4km9t@redhat.com>
+ <700a3e12-9d5b-4bba-9ef1-db84c5d49cf5@paulmck-laptop>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,52 +84,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796839761.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796839761.git.chris@chrisdown.name>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 9 Dec 2026 19:40:15 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
-X-Gm-Features: Aa3M54qb9y1HVv7tGOG3J-2tpkhoEZpexkkMp7YdkEk46mDxnv4b5FSwa9XGAHk
-Message-ID: <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
-Subject: Re: [PATCH 0/2] btrfs: Fix a couple of fsync bugs in directory logging
-To: Chris Down <chris@chrisdown.name>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Filipe Manana <fdmanana@suse.com>, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <700a3e12-9d5b-4bba-9ef1-db84c5d49cf5@paulmck-laptop>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-On Wed, Dec 9, 2026 at 6:14=E2=80=AFPM Chris Down <chris@chrisdown.name> wr=
-ote:
+On 12/09, Paul E. McKenney wrote:
 >
-> These are two directory fsync bugs that lose the removal of entries. Or
-> that is to say, the removed entries come back after a power failure and l=
-og
-> replay. Both need some of the directory's delayed items to be flushed to
-> the subvolume tree before the fsync, which happens once enough delayed
-> items pile up, eg. when removing a lot of files.
+> > > My guess is that you would like this one to go with the other two rather
+> > > than via the RCU path.
+> >
+> > Yes ;) I hope none of the RCU experts will object.
 >
-> Chris Down (2):
->   btrfs: track flushed dir index deletions for fsync
->   btrfs: drop dir index keys with pending deletions from the log
+> No objection here.  Maybe that is my Christmas present to you?  ;-)
 
-I haven't looked at this yet, but Sashiko found some (potential) issues:
+Well... I suppose I can accept that... but only if you add "this is
+the most beautiful patch I've ever seen" to your Reviewed-by.
 
-https://sashiko.dev/#/patchset/cover.1796839761.git.chris%40chrisdown.name
+Oleg.
 
-Also, do you have test cases for fstests? That would speedup my review
-(probably tomorrow).
-Thanks.
-
->
->  fs/btrfs/delayed-inode.c |  64 +++++++++++++-
->  fs/btrfs/delayed-inode.h |  10 +++
->  fs/btrfs/tree-log.c      | 174 +++++++++++++++++++++++++++++++++++++++
->  fs/btrfs/tree-log.h      |   5 ++
->  4 files changed, 252 insertions(+), 1 deletion(-)
->
->
-> base-commit: f6e24e2cbcf16236756705615e22353f8723ad67
-> --
-> 2.56.1
->
->
