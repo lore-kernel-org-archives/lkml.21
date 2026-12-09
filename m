@@ -1,45 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796806717;
-	b=FZuZONLD5ZSExpqjfH4nM69MDxYjFMv6PvEYuuMdfcc2J0lAnrJlqCU/VZDSYt4yQUj4
-	 3yCedk9Ir8hti4Ybwbo4A2VktNV/IzU638MUbF/lGO94+r0QvofUunE4N8Y775f9j3x5v
-	 G6yq0k3wElPpDZU9QFMc76shFlFslp6ZFaJTh9sVqpU1Opw2e/62g0vgcuEiejb6E2BYl
-	 CiWsrzZl9QtWdFcKbkZsr09SnHZpVV+bUnWW08ZIiu9QKpoMr34Ko7Cdd47tcM2ns15LG
-	 XlL46m7+T3r5dBiw+xXy4lkB4Hq6VgHXkPGukk9Qr3Zhe2GSkhP5Q0faqjQsH/oUPnw==
+	t=1796806728;
+	b=zJSjfQOjGBL+v7WrRCXcCkhZ/Kul8sW0gjV/FI0XFSu03J05wbwjPxz/1vCTmROflBl+
+	 PZwVxINCVG/6AKbL7NQ9/dvcWK8gOa7Bvz7SP7qX2dR3vstmQMJRhVv/BPP77Y3ydfkhx
+	 uyD5pDhFroTHtYotAfhr/imqLrgXe6Il5Ogw06+EZFK3X5YPoXv0pCUjQxiTR630IYi3F
+	 1Hz+YqwkZP2otAuwKz9NjQ1BcieE9Ii381WPCyCnaFbakLGrAiyxdhgfKvcSH2u5esRFS
+	 SKiSgfAotwcaqJHQCzUrTd7pCO/Hi5oX3CjY/acQ+MNUetSiZFNt+JS6bmblPtZHSQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796806717;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=+hjKkKhTDkc7JKa0fFmUrEcwGZ19L7v6zXU/1q5Vvtw=;
-	b=Dc8WvJn0nuFITLUZeJUxIJd7Ehfh4AVSi9FQsdx5d7FcrYQxVtBQzRV41Cq48arILbTr
-	 /tstMN7hkbGT132Oc3BCW9KG8bFQZ2i4/Jj2FxIT/DSEbgjrFTaSlyGfzSGDO4WOPwdEa
-	 RZmBt73bBkq9xKEPrF6SP4S7m8cA5crMnHYyA63afmdv4QsiMlewkb/l8oKQov69R8WmO
-	 b7X2yD0aHTCez1W8fJhP+FLAskhmgZEUn5mgWet5Icg7MVS5ADzDCgoUyj93sXBfWT4XI
-	 7G65nLC1mZndUwYFa1GkcpcOcM0tzXBIVWQPm4BGTHjV4x7KyCNL53e/vJnEW75Q/Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796806728;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F5gRfuEui0oQRU/YdLyEiA+9shyiEun+NngGyvucub4=;
+	b=Tt6gJppXS9SqXjzV/tHF3Dve/NQW71YNmjhOR/m3AtZaR2nsiRg63aCr+mW7pdHdgcSV
+	 SREhlooeniGRtk8+yRFp5KWYH2AsOQDDx6AA4FBG3utwY4AlcM2gqMwBQbPrtVdG+owll
+	 J0A0C0u2ajLgQdHCClEWGOVUDvjsdbIVYTvtI6lQL/4ubFUeamgapFUcsgf97qwrZ8XP/
+	 /IFSUIaokn52HGHSBTQweWxpK4ziF12WyxyEPAQ6Eqn/RNzkVfne/U9GDhBVwiZwCaj1o
+	 J5BaoMo6YXz+lbG93fbn+L2ksUggmtrYnDSKmnphnLszowms0c4ZFqDDbafnobYXrrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="DBL+E/mL";
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvrWlN7V;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D7AB606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D7AB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EEB606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 08:58:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48EEB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=DBL+E/mL
-Received: from smtpclient.apple (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7049d1fb4;
-	Wed, 9 Dec 2026 16:58:33 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvrWlN7V
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so361453f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 00:58:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796806727; x=1797411527; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F5gRfuEui0oQRU/YdLyEiA+9shyiEun+NngGyvucub4=;
+        b=EvrWlN7VBlaPBtFv9KsSPnWpoKXtOp0uG+WPzYaiA1pBs0ejrWYisHFi7pa8tq1lPa
+         fKbIlXz0UES32B9ld8BscuUnZkq4ilwSKvne6iem8il9KP5i4mCdmlyq7yCv/2WFnG+0
+         gkDCNlmAHId88+BPCApJwAYAVpZT8kEnwa/fIhyhVCClERqFrarZSdtdKpysV8u2q7NB
+         eZf2dNWvxTvBJEXQTYDT8PPo/BqHNTSwG8yiR2qJurC10pbcN3+zyp4vS1MQjaThX1GS
+         y6H4p9fQVRJb4gUaqYp644sJg9r77dzVQrrcWl8Bl3ah1QbiC5KJb0J4zpm9i3eOI36A
+         TdpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796806727; x=1797411527;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F5gRfuEui0oQRU/YdLyEiA+9shyiEun+NngGyvucub4=;
+        b=h4sXxHfJ6jLR2sj9ZJ0jCHzvwR18+zsTQ7mzpQ3JMymvsLBgHkktwt13Nrv0mfm/Fb
+         mCgS9NSO7QVhPWl0Sz5ypalRpqlFSYqX6mmcKPTnqsEhNmgP+681kz3KGOGSZGcsuCm6
+         +V10UvT6rSINtEngSqx8F+6cwY3HiM16kazdQBexoDWnXhYbLYPCCQw3mHWII8Mr3pPL
+         OcoS5Q4XQjY26O5USyHAHbVuQWM6E7o6iKiWMobF5Mcwt3qtkHp2MV95FScjiHmOb4br
+         Yrv3qbCZ0dMO+zMwafHBwBlj2T/cSxbVGKa4ZQkLmwk/CnLG+DOjL6wbKB6cJ2sc5QZJ
+         7Jng==
+X-Forwarded-Encrypted: i=1; AL+hErGnJ2dUxQk+0ctes+9IRIkoko/8d+/VhuisVg+uwbRNg7KxjzcelGdkg5hunMkdUhdXevz/ldijzOvxqnk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kcR/qGaZDbcTqQKGB8i9EFlwr/IdmEwZQlCOqvZ+JS8NNvN0B
+	ENXVF3kYvO09dkGFVQlFzPZDyu+zTakBoL0CXgZV3DrGWhwKXFzpVvRR
+X-Gm-Gg: AZFdTZe16j3lN97moiUBjjuNCFhASW4F+viBT8lQ6qsdUnGlmj/Od66lik7mj0DJ76D
+	wuSKG5cgbtnkjWMYzutcjqi2VUlQK2fSXMFLzXggNfUQl7tsVeF9WhKo51+B+3m9vUorrF99qsk
+	f0GrFj4zhPJKnDX6JUl91S2LmCtYVtMn3BXp9i0LWGhvMbEcLp7NHmo4uRxJcKeKtFBAPqosr2I
+	EZu3wHG/jG6s0vGFuDVAA5YTblFdAp5r2E8iDEieW5bIeKdQ2l8QWqV0pt5sSEdGrBFEgw+SZ1b
+	8xQGOdI4BGpqQZKg91SehmIKOhJNQtv5XPK78UrHVgDNR+UqEaoPn7l4ReRWkSVfBKI5QZ3rLmL
+	egiXUXOps0uNm74Wno9WivnuWkGqso9sl7mfuSqIhXhzN/AobNoZfnOtF8Sevs/CsZPXNsAGG/0
+	F8N7FRvJ3likjhREjJVsm0ou6JoW36QwQJ6pc8tjX1qizt3HvCZ4idMmFq3ChoWSBg6BX1tlB9U
+	GLSteaPEhCCw6PzIyLXCy31+9UatoW0JModpFNn/V5aYkQv5nQow16H/8YRNysMBPdGKeBVYFFe
+	zzhwAzJjsy+PpOH+iUHfqIKNNWuUcRrTpT2x4jiDV9QErhd9mtzGWQUjl2qKh05SeXuzHwqgfqT
+	L
+X-Received: by 2002:a05:600c:1d28:b0:4bb:e92c:f0ec with SMTP id 5b1f17b1804b1-4bc0ed26b15mr35109515e9.19.1796806726492;
+        Wed, 09 Dec 2026 00:58:46 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d90bb9sm15814415e9.5.2026.12.09.00.58.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 00:58:46 -0800 (PST)
+Message-ID: <eb32df19-c821-49d0-85c4-12c4840d81cf@gmail.com>
+Date: Wed, 9 Dec 2026 09:58:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,108 +92,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] extcon: usb-gpio: disable the cable-detect work in remove()
-Message-Id: <DABB68BF-9ACC-4768-8867-6CAA4B74D57E@stu.pku.edu.cn>
-Date: Wed, 9 Dec 2026 16:58:22 +0800
-Cc: Felipe Balbi <balbi@ti.com>,
- Roger Quadros <rogerq@ti.com>
-To: MyungJoo Ham <myungjoo.ham@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>,
- linux-kernel@vger.kernel.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25a069f3d03a1kunm7eb586a53b57a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUxKVkNJSR8YGh8aGE8dQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DBL+E/mLUoeuPQe/c+kMGKUGqRq532jcCZ1klaThEXFe1Nwc7Kp0t81MFgbZUuPYoV1nGsqmdfRQ+pfCEFBHfaSuVQWuT+QXuX7zKqLFmJFcfyHsXMJqr1vGzqJQsJkHJKgfyk4P3ggWSqWrBfO9jlIvvdBm4EjHKVI+eozPNbg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=+hjKkKhTDkc7JKa0fFmUrEcwGZ19L7v6zXU/1q5Vvtw=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 3/4] mm/slub: copy only the requested size in
+ kvrealloc()
+To: Sang-Heon Jeon <ekffu200098@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>
+Cc: Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>,
+ David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
+References: <20261209-slub-calculate-sizes-dead-return-v2-0-cb6b2be5e5db@gmail.com>
+ <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261209-slub-calculate-sizes-dead-return-v2-3-cb6b2be5e5db@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-usb_extcon_remove() cancels wq_detcable with cancel_delayed_work_sync(),
-which re-enables queueing when it returns.  The interrupt handlers stay
-installed until devres_release_all() runs after remove() has returned, =
-so
-a GPIO edge in that window queues the delayed work again.  The work then
-runs 20 ms later, after the device structure and the extcon device it
-points to have been freed: it reads info->id_gpiod and info->vbus_gpiod
-and calls extcon_set_state_sync() on the released extcon device.  When
-CONFIG_DEBUG_OBJECTS is enabled the kernel suppresses the pending timer
-at free time, which hides the problem on debug kernels.
+On 12/8/26 5:58 PM, Sang-Heon Jeon wrote:
+> If SLAB_STORE_USER is enabled, the requested size is tracked and
+> kzalloc() zeroes only the requested size.
+> 
+> But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
+> the requested size up to ksize(p), which might be non-zero even if
+> __GFP_ZERO is set.
+> 
+> So factor out realloc_orig_size() from __do_krealloc() and use it in
+> kvrealloc(). Since realloc_orig_size() returns the size of big kmalloc
+> objects, remove the zero handling of orig_size as well.
+> 
+> Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
+> Suggested-by: Harry Yoo <harry@kernel.org>
+> Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
 
-KASAN reports use-after-free reads in usb_extcon_detect_cable() and in
-the timer path, followed by a general protection fault in
-extcon_set_state(), when the driver is unbound.  An excerpt is included
-below the --- line.  It was reproduced on 7.4-rc6 with CONFIG_KASAN=3Dy =
-and
-CONFIG_DEBUG_SHIRQ=3Dy, and again without any widening of the window.
+LGTM:
 
-Use disable_delayed_work_sync() instead: it cancels the work and leaves
-queueing disabled, so an edge arriving during the rest of the teardown
-cannot put the work back on a timer.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Fixes: e52817faae35 ("extcon: usb-gpio: Introduce gpio usb extcon =
-driver")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in QEMU on 7.4-rc6 (CONFIG_KASAN=3Dy, CONFIG_DEBUG_SHIRQ=3Dy) =
-with the
-extcon-usb-gpio module built out-of-tree from the 7.4-rc6 source and a
-stub device that generates GPIO edges and fires the two interrupt lines.
-Unbinding the driver gives the reports below in 3 of 3 boots with the
-window widened, and once without any widening; with this patch applied,
-the same unbind produces no warning or KASAN report (1 boot).
-
-A reproducer is available privately on request.
-
-[    8.087688] BUG: KASAN: slab-use-after-free in =
-usb_extcon_detect_cable+0x1b/0x150 [extcon_usb_gpio]
-[    8.087690] Read of size 8 at addr ffff88800b947c48 by task =
-kworker/1:2/63
-[    8.087692]=20
-[    8.087694] CPU: 1 UID: 0 PID: 63 Comm: kworker/1:2 Tainted: G    B   =
-   O        7.4.0-rc6 #2 PREEMPT(lazy)=20
-[    8.087700] Tainted: [B]=3DBAD_PAGE, [O]=3DOOT_MODULE
-[    8.087706] Call Trace:
-[    8.087707]  <TASK>
-[    8.087708]  dump_stack_lvl+0x68/0xa0
-[    8.087710]  print_report+0xcb/0x5f0
-[    8.087713]  ? __virt_addr_valid+0x19b/0x300
-[    8.087717]  ? usb_extcon_detect_cable+0x1b/0x150 [extcon_usb_gpio]
-	...
-[    8.089162] Oops: general protection fault, probably for =
-non-canonical address 0x74200a4c000004b: 0000 [#1] SMP KASAN NOPTI
-[    9.221010] CPU: 1 UID: 0 PID: 63 Comm: kworker/1:2 Tainted: G    B   =
-   O        7.4.0-rc6 #2 PREEMPT(lazy)=20
-[    9.221480] Tainted: [B]=3DBAD_PAGE, [O]=3DOOT_MODULE
-[    9.226875] Call Trace:
-[    9.227001]  <TASK>
-[    9.227113]  extcon_set_state_sync+0x1f/0x50 [extcon_core]
-[    9.227383]  usb_extcon_detect_cable+0x13f/0x150 [extcon_usb_gpio]
-[    9.227679]  process_one_work+0x5a7/0xcf0
-[    9.227880]  ? __pfx_process_one_work+0x10/0x10
----
- drivers/extcon/extcon-usb-gpio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/extcon/extcon-usb-gpio.c =
-b/drivers/extcon/extcon-usb-gpio.c
-index 680e925cc1c6..c8e7ebf26f2e 100644
---- a/drivers/extcon/extcon-usb-gpio.c
-+++ b/drivers/extcon/extcon-usb-gpio.c
-@@ -196,7 +196,7 @@ static void usb_extcon_remove(struct platform_device =
-*pdev)
- {
- 	struct usb_extcon_info *info =3D platform_get_drvdata(pdev);
-=20
--	cancel_delayed_work_sync(&info->wq_detcable);
-+	disable_delayed_work_sync(&info->wq_detcable);
- 	device_init_wakeup(&pdev->dev, false);
- }
-=20
---=20
-2.43.0
-
+-- 
+cheers,
+jose a. p-a
