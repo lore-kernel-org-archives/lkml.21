@@ -1,91 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814222;
-	b=GZsnv9ZWqZCD5MQtr7+Q9S5hEWJASe7yDY55ifT0jwDpCT/0h4hDsBs3yJTgroc6AOMV
-	 +MN1RyEQ+XSiB7dXOFdw3TjXmXmN9NM5feCaxBPydg3S2Igc9yc9tOJo0XnHw408XjQwh
-	 3qlqyLzYdBz4A9dGsAkxLB5zpcB7KC9DP8Q2fBDYx20fuIW356Cjsi8PGiCOA4en28eX1
-	 1ELkRumZffg8hckG6iwspnyTWllK8QJfqjy/FxHcmJlE7NVmws07VXZTeaSWz69dvEekr
-	 jRGslMBvqZ4Q1rau9JY5W8I2CMn9BxJAbWtvkVHjsfp994xdVN98WdYoBUg9cSrlotQ==
+	t=1796814245;
+	b=E4zuIWOhu/Lx4t4z6PEABTD+HWccNAslQbFxChssOMUgr4RhqDEQS30O/THTyxWbnt1/
+	 aRJ1wcaqzIb2Ak8ARsiA8b6Mqz1Dw2q+O/2ETQojzuWLTfi5dAYywMECI/g5veXMP/Oct
+	 1/bkUhMWdEpEeMo9+oroCzRvycO6VNgUAg52jRHLNzqQdL+tjbqDTwhZbjRkdTLEaka/J
+	 Qv2VZQeH/4WbzhuYQf9+R03OAusmWIxh7VbqRIaS6b8y5EOAvptUgpHML+HdPXU8WiIRO
+	 deSx5CioN9QwoIix35ROGo0JyDe/Vs0+PdSY07nCdoi83ByG2OsysLuXK75kcdN/hpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814222;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=WvOt7a2a2vGLz+DL5F5Gxm7SQ7PBuWarVAnzeqe/PH4=;
-	b=nxFWm7PbJjoYyYwZM4MJTyKDFT4g/Ltbm/w9qzCzqcmKpj6F37KwuzghmV/nnYRkULEx
-	 kahSfrGLqIHPcZ/BMXMTeV5nvr5lgVvpj6eM5d2r6VwthUbiuydpq3tSQtp6DUxsoTGj0
-	 UXtHtXKFCBydTWZaKbUlvGp6xINuFEjhM2I9FUUA4bXv1KzEKQhi4uVzjYWru9nbt8nmU
-	 EgTyHE3/bXmav2LGGDoUkCruJDk+Zq+dlREY5bVjNyBo4GDtGEClma4Ny7cHvJTv/Q4zB
-	 MAZIqgwb2OrSJEVPr0jZnPH3VfCliQWkk3477WJhd3YZapKEyyDfNfs1P9ptNWBKznQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814245;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=LDnRgviQ+7pDceCbkIGs2zJAF67FZwJT5j1wnlBMqIc=;
+	b=2b1W5gkbtmb83mvW18unAa/UOjlZTcqhXCLNIy961E7aR/WtPmyE+iloU7jJFA2TJ1i4
+	 lcVH28JFldh8orAcoszckCHXP2qKPTZ6XuMqrDypgQZvtiHS23rgID4PhNSSfm39veaIK
+	 NAVvyEOOedW5gMpHdGqL5flpqJeiliyYoOnbu4k1DF1jI84r9pEjV0k6EBOgaeEtLYJmB
+	 HA2QJaER7LPxHY6G1aJRNoQDvbsePjBe4T2ByMNzIT/cYL/lGQQbzHXasz1ax1InXqHXn
+	 nSYjCe7wznJkWkJAUFq84jrI1gta4/3fX0GNGordTzj97jIVQTLa+71ryzeGuHqOkNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cs5JQJt0;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5AC606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A5AC606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Cs5JQJt0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796814222;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WvOt7a2a2vGLz+DL5F5Gxm7SQ7PBuWarVAnzeqe/PH4=;
-	b=Cs5JQJt00enfk3YNbFTVZ3FtPELUZGpwigVtooej0AMI9uzJyyuuJTIBXjMcNP0GSgHdhM
-	OlycfeHnG9teSobjb9ZDEpgWfKzgf9sDETwCOhhHe/E+UH1g8IcB4PwX0TkKPR2RlbrZUh
-	OQA4vUZ6JVrJKzI5gSsYjwOKMup9nAA=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-669-1T78PAyePw2gQudgLDItIA-1; Wed,
- 9 Dec 2026 11:03:36 +0000
-X-MC-Unique: 1T78PAyePw2gQudgLDItIA-1
-X-Mimecast-MFC-AGG-ID: 1T78PAyePw2gQudgLDItIA_1796814214
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B5BBA18009EB;
-	Wed,  9 Dec 2026 11:03:33 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id F1F4719560AB;
-	Wed,  9 Dec 2026 11:03:27 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: przemyslaw.kitszel@intel.com
-Cc: netdev@vger.kernel.org,
-	anthony.l.nguyen@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	aleksander.lobakin@intel.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	michal.swiatkowski@linux.intel.com,
-	jbrandeb@kernel.org,
-	stephen@networkplumber.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH net v2 00/10] ice: port missing i40e fixes
-Date: Wed,  9 Dec 2026 12:02:44 +0100
-Message-ID: <20261209110246.1130521-6-poros@redhat.com>
-In-Reply-To: <fd5a7211-7fe1-4556-b15c-ac310e476a5c@intel.com>
-References: <20261207102028.1027184-1-poros@redhat.com> <fd5a7211-7fe1-4556-b15c-ac310e476a5c@intel.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87ED3606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:04:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87ED3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xbDrc-000000000MG-22ok;
+	Wed, 09 Dec 2026 11:03:44 +0000
+Date: Wed, 9 Dec 2026 11:03:41 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Sandy Huang <hjc@rock-chips.com>,
+	Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>,
+	Andy Yan <andyshrk@163.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Damon Ding <damon.ding@rock-chips.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Sugar Zhang <sugar.zhang@rock-chips.com>,
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/bridge: dw-hdmi-qp: Skip audio infoframe clear when off
+Message-ID: <0a97c0848f480651ae1cc53ca461f0373d5fa481.1796609448.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,21 +67,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Tue, 08 Dec 2026 15:58:06 +0100, Przemek Kitszel wrote:
-> thank you very much!
-> let us know if sashiko reports are strong enough to pursue next revision
-> or not
+Closing the HDMI PCM after the bridge has been disabled, which PipeWire
+does once the sink idles after DPMS off, reaches
+dw_hdmi_qp_bridge_clear_audio_infoframe() through
+drm_atomic_helper_connector_hdmi_clear_audio_infoframe(). With the PHY
+powered off by atomic_disable, its access to PKTSCHED_PKT_EN takes a
+synchronous external abort on RK3588 and the closing task dies with
+interrupts disabled.
 
-One of them is. Patch 1 has to take rtnl_lock around
-udp_tunnel_nic_reset_ntf(). utn->lock does not cover the lifetime of
-utn, and kernels before v6.17 still have the ASSERT_RTNL() in that
-function. I will send v3 with that, the Safe Mode check in the same
-place and the label rename in patch 3.
+Return early from the clear callback while tmds_char_rate is zero, the
+condition the other audio callbacks already test. The helper still
+drops the stored audio infoframe, so the next atomic_enable starts
+without it.
 
-The other reports of Medium severity and up describe problems that are
-there without the series. I replied to each of them and will send the
-fixes separately.
+Fixes: fd0141d1a8a2 ("drm/bridge: synopsys: Add audio support for dw-hdmi-qp")
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+The abort was captured over netconsole on a Radxa ROCK 5B running
+OpenWrt's 6.18 kernel, where dw_hdmi_qp_audio_disable() and the clear
+callback are the same as in drm-misc-fixes.
 
+Tested on the same board with the equivalent change on OpenWrt's
+6.18.64: with the display in DPMS off, PipeWire held the HDMI PCM open
+while every prepare failed with -ENODEV, and closing it by stopping
+PipeWire went through dw_hdmi_qp_audio_disable() without an abort on
+the console or netconsole. The display came back on wake.
+
+The analysis of the netconsole capture and this patch were drafted
+with an LLM coding assistant. I personally review every line of code
+before submission, and test manually on the hardware, then add my SoB.
+---
+ drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+index b268c93760877..d6d08c09df03d 100644
+--- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
++++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+@@ -693,6 +693,9 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+ {
+ 	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+ 
++	if (!hdmi->tmds_char_rate)
++		return 0;
++
+ 	dw_hdmi_qp_mod(hdmi, 0,
+ 		       PKTSCHED_ACR_TX_EN |
+ 		       PKTSCHED_AUDS_TX_EN |
+
+base-commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
+-- 
+2.56.1
