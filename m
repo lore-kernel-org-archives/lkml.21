@@ -1,61 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796804216;
-	b=ZpBZS/sU/dhJzbsBkQtzMH0X3sEMBwDIGWGlQWFMs5qxvmMQI8Gb5ZCmItdeTrq4661U
-	 Gql8PMTxl1/cR9ri1mEeS/osdUY8LKZcMbNocYbjituJQ3BVpRXU5pMKQC2D3+6o1cRKM
-	 Eqf4DURPmN8aXuLAgsL5v/6ihUuTaVO/yWeiFMtVzZJ5ka/AhP95FLjkkK1MjqT2Nr15R
-	 BqCzt3nqSpVrPdvgrqflbiHmgnMn8PKr5YOd1nF4G1vBeoOQyQIxB3t8QA0BEUL1Nx0PU
-	 fUlaIn6x3Kvh9VWgCrkFbOxbhdpYL62owDOXmv5KJnOgMQ1RXc/wRy2czDwooaD9Y3A==
+	t=1796804219;
+	b=quTXTEazUiZ/26XNg+EdRcDmJPZjS7X+/wLuhnYjKfwm71WhtiBi6RiwNx7+w+k3ircS
+	 tNFWSydb6YWbg7inMczUTtfFmIDS7N2i8rnq8FqDWuUR7ca+FvtUnQruhLXrtHvHL5xC0
+	 E4e9hR1ZzMuEuEUsg6OXYermHKVapQK+5ibV7Chr4FmA0ifQtV4ctnUvLrep5iwqB8c+Q
+	 afW6YlG35dPxINKdh6ai6ie5V0wWMQyYC3pN2hHjYlj8/puaStaNPf/+tpk6AShtb0xb3
+	 ajznXYx54fGRVYCtjztzm7v1JmpB7m2eyv0OAhH3S4rUIINa21qnIr/JUBz266RGR2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796804216;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=W2NAHQo19BMhHQuDLpYtri2l2QsYGk9Ks27/eAoaDRs=;
-	b=IiRxTGgWo1AWV+6KBnJXO9sQfJ/w/BI6ehsht9qR9bY98bIZAePURqK1I3/sLxVaQNCk
-	 CqkAQpHOnJlzRdrIYAQPphUp8k+nUtuKKtGtGvgkpYskClIiYXzOaqyro08+799GJiEqR
-	 1pGSFynIqk4mU+yN1EDQJLvfwlDtQNu+Unc9jJIFui+2Q/BXmA0UY8N58FmmPrMSCzFre
-	 1quZxN4wt7VfunrnAxpX3OkEttmGpqswDM9K1hhUIMcRmw6zHdm5rsPHOx/88yfWjC4JG
-	 ypWWeRxPxNhp+o6IonAkjBR5AnYej+stTNEODXXXhAhhZT/Ryoz0yWY/XefSP08ss5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796804219;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zgzYKaa7NIXEosRadh+fyaICULk80uAXbMO5UmXrUdw=;
+	b=ZLP96mHTZ6B+A0OyHfz6up+0KzAKDETuMGcBYoJG4dOqU/EvFiX28Or7CGiQaKTiQxzP
+	 /c57ZOgv5MN5Uill3t6MqVAgJblfuyRUwRMFpALyYGC+xEHMZjczBlBCwnl01hX+IpyAa
+	 9+/aYM1vsj1f2IUrlEJxE03x2NmV6oYO5nCO+j98umROPwXQ0rMSiQndhVuSOMb2FI/EW
+	 pE2lYted1umzYJKUpdMEdXFQMvPWEf3p48JspdoAKbfh0hPOO3XZBP2P4cdQDQa0SlyTo
+	 w3u37Kxix2sb2/AVCzB+K7oROIGSubHKAxUU5TpqGWYE4oRSd/NLD3eCK4l1ikc4KTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atyFPNZw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pbu1FQqw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E852B606A31D;
-	Wed,  9 Dec 2026 08:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832EA606A32F;
+	Wed,  9 Dec 2026 08:16:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atyFPNZw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856431F00A07;
-	Wed,  9 Dec 2026 08:16:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pbu1FQqw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99EC11F00A06;
+	Wed,  9 Dec 2026 08:16:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796804215;
-	bh=W2NAHQo19BMhHQuDLpYtri2l2QsYGk9Ks27/eAoaDRs=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=atyFPNZwSYlB28bZZ/2OrrfasNVG4Hxz6P4ZaHvHAaVAGhIYYL6fuWB1ZUlLMSP8p
-	 FYc8vcz4CWzOswLiP/VMmLv/wcb/RnPcGeFD/jo7YHbHjMgsYu6Y/lCc6k9UyrlJ2L
-	 z96vuPGIUupASjZdBPvlwdnDFzlG0Mfin2GTBLU/NnppmaL3nfwRj/cvP4+9rxKP1U
-	 NqxS+RcaHfvEDwMme5NWYOP5AR6WDpzhLGXsmLfJZJAxPrvhZTalVs3I2FpjRAKIyh
-	 5oa/ruRfAq11QWyqiV4VPfX1/GyPIHqG/0ZFjMMD7JJOZSMczxX8VeMsC6vAV0QjE3
-	 chXYNrPDJve2g==
-Date: Wed, 9 Dec 2026 01:16:52 -0700 (MST)
-From: Paul Walmsley <pjw@kernel.org>
-To: Atish Patra <atish.patra@linux.dev>
-cc: Will Deacon <will@kernel.org>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
-    Anup Patel <anup@brainfault.org>, Ian Rogers <irogers@google.com>, 
-    Rob Herring <robh@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
-    Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>, 
-    Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-    James Clark <james.clark@linaro.org>, Namhyung Kim <namhyung@kernel.org>, 
-    linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-    Conor Dooley <conor@kernel.org>, linux-kernel@vger.kernel.org, 
-    linux-perf-users@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v9 13/20] RISC-V: perf: Add a mechanism to defined legacy
- event encoding
-In-Reply-To: <20260807-counter_delegation-v9-13-58658104e487@meta.com>
-Message-ID: <408a90ca-9544-1247-0505-180d9dbe6515@kernel.org>
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com> <20260807-counter_delegation-v9-13-58658104e487@meta.com>
+	s=k20260515; t=1796804219;
+	bh=zgzYKaa7NIXEosRadh+fyaICULk80uAXbMO5UmXrUdw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Pbu1FQqwjKIyd1+lFbKWGdEx49U6KTHWjxahT7KeIgXP4BD+LsbDUl8KvhZXSt64U
+	 Lbvlf9AX+rgfeE3FLem9xrigj8eLbolOgM51bZNbM+bU3AlIa9gm34ea9Opl9W9oFL
+	 johoyj35vwWvm/g7/Yg1w5qUit+ftWCfDEdLP3m8w65cl86Z7bh33xYyi1t6ndoB2N
+	 rWrelHuutlk2o3D2yqdWs4xGD/oFUMOnOKB/NjOV5bu9zFU729kzNa5dkUbRhzCnp8
+	 zYlWLyvb/XF0nVCqbS5mAX3ZQC7/4fvr3yxcfiwxvHkFvAixOnSSZYqzynCLQ0lzDZ
+	 zE3oZG0fFWicA==
+Date: Wed, 9 Dec 2026 08:16:52 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andreas Kemnade <andreas@kemnade.info>
+Cc: Vignesh R <vigneshr@ti.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Andi Shyti <andi.shyti@kernel.org>, Imre Deak <imre.deak@nokia.com>,
+	Juha Yrjola <juha.yrjola@solidboot.com>,
+	Syed Khasim <x0khasim@ti.com>, Nishant Menon <nm@ti.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>, Felipe Balbi <balbi@ti.com>,
+	linux-omap@vger.kernel.org, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	"A. Sverdlin" <alexander.sverdlin@siemens.com>
+Subject: Re: [PATCH 04/10] i2c: omap: Check buf_len before buffer accesses in
+ data transfer helpers
+Message-ID: <20261209081652.GD12361@kernel.org>
+References: <20261203183214.1939736-1-lee@kernel.org>
+ <20261203183214.1939736-5-lee@kernel.org>
+ <20261206203737.7b7c0c1b@kemnade.info>
+ <20261207102746.GA12361@kernel.org>
+ <20261209003528.2cdcd7b0@kemnade.info>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,25 +71,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209003528.2cdcd7b0@kemnade.info>
 
-On Fri, 7 Aug 2026, Atish Patra wrote:
+On Wed, 09 Dec 2026, Andreas Kemnade wrote:
 
-> From: Atish Patra <atishp@rivosinc.com>
+> On Mon, 7 Dec 2026 10:27:46 +0000
+> Lee Jones <lee@kernel.org> wrote:
 > 
-> RISC-V ISA doesn't define any standard event encodings or specify
-> any event to counter mapping. Thus, event encoding information
-> and corresponding counter mapping fot those events needs to be
-> provided in the driver for each vendor.
+> > On Sun, 06 Dec 2026, Andreas Kemnade wrote:
+> > 
+> > > On Thu,  3 Dec 2026 18:31:08 +0000
+> > > Lee Jones <lee@kernel.org> wrote:
+> > >   
+> > > > omap_i2c_receive_data() and omap_i2c_transmit_data() dereference
+> > > > omap->buf without checking omap->buf_len.  On controllers with
+> > > > OMAP_I2C_FLAG_16BIT_DATA_REG, any odd-length message reads or writes
+> > > > one byte past msg->buf and underflows omap->buf_len; FIFO counts
+> > > > exceeding omap->buf_len also overflow the message buffer.
+> > > > 
+> > > > Guard all omap->buf accesses and omap->buf_len decrements against a
+> > > > zero remaining length, matching omap_i2c_omap1_isr().
+> > > > 
+> > > > Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
+> > > > Closes: https://sashiko.dev/#/bug/linux-288ca65a-55c7-4651-8d27-2629e158106e
+> > > > Cc: stable@vger.kernel.org
+> > > > Signed-off-by: Lee Jones <lee@kernel.org>  
+> > > 
+> > > I looked again, seems that 
+> > > 
+> > > https://lore.kernel.org/linux-i2c/20261203080245.572992-3-alexander.sverdlin@siemens.com/
+> > > 
+> > > also practically fixes a visible problem the problem and touches the same code.  
+> > 
+> > Are you saying that you'd rather I dropped this patch?
+> > 
+> > I have no problem doing so - I just want you to be explicit.
+> > 
+> I did not look at that series earlier, my main intention was just to
+> raise awarenes.
 > 
-> Add a framework to support that. The individual platform events
-> will be added later.
+> There are some more issues found by Sashiko in that other series. Probably
+> that needs more cooking than your series, but fixes more, but can
+> be easily rebased.
 > 
-> Signed-off-by: Atish Patra <atishp@rivosinc.com>
-> Reviewed-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
-> Tested-by: Charlie Jenkins <thecharlesjenkins@gmail.com>
+> So you should not drop your patch, so that this critical thing
+> can go in more fast-track.
+> 
+> if you need to add a v2 anyways, you can add a comment like "reported after a disturbance on the bus."
 
-Thanks, queued for v7.5.
+Not sure I understand this comment.
 
+These are Sashiko findings.  We did not experience any disturbance.
 
-- Paul
+-- 
+Lee Jones
