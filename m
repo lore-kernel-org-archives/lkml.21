@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824505;
-	b=FMJEcXXLgf4/Q8C9FCNfxylW/YboRBVeXLYTICJcF45Ki57R2Kgep1XAvXWoJKerk75e
-	 cqsA4hbidDcHGGx8akoQhkOC5y/W3dFCEt0oQx1FuH89lDZ3hwbW9HJEJ5ufXee90gzOU
-	 /6YthSw88+fuWX5p9GwPsdrqnKFBWbvnGpr/TpapE3N1CFD7QXONUwbpXTQBv0XJvx6H7
-	 UJcN9Ztk3ia/dFfu3yImdNObYfPWfEtuk4QfNoRRhRrVXz5I5taoh+PCGr0RXHb9AkxFq
-	 PmuDkPjjlKgbGyCQg+/3qqStOHy4UR4bkAkUeE/fed4HZjb8YRy/+lSJfct/YXH4oCQ==
+	t=1796824526;
+	b=C1W7Ie8VDtlFJFmVLrGoysie+AZqRPMNhQpbKHzc7SINdcYzg93YPslOaHBkGlSXow6Q
+	 AYDnb5kEG6bzgph7re4LgpuBGgQgzqhHI7Ika7SzEBQZEI1K5TKmZHBn+eqmBllP3ULRX
+	 JEejgOQlN3rC5GAt7M288AZySOh4HhpGEMsNGUULCYlRPyr0NQinwBnmTksmBelYYU2gP
+	 syBgjBSqcIng2DVI7CQWzTDJBnL9ikJQHz/1sExMp2WhdC3kPLO6eyHv/hUL1p9Rq6jVP
+	 G07MgF9R6oWZ/m+FBovm9FfBXadHmPLcwlAlOKQUDPduG/6Rkl7LQ8mUEJB5YhqYoEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824505;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date;
-	bh=KhB3yFA4gN5/Ko9Kv+mRMX1rdKnNBfrDT1GeYz3b6AA=;
-	b=nQfNuCva5u4kzg8/XvA2Y2Vqlzwz/DCJiGp2YK3BhpA+K9iJWx6kIpJmHwtghXdXQxCO
-	 Y6j/oHRgxDKrHFCCKoahlaNpxkegQQiFdOtNLnD1iNti6M3QvcFvn8hmlDV31js/1p/WM
-	 OiU0zYHOQFjhUd/BjkizXBWzMU6RO9KBoRRuu0kxXUCpdOcOW4mHT/e/205JGK4wlSm2D
-	 om2k6JbmKBsyQ9bL5dLWkLONdeZu03aMmJPad9oLQqeXg7ijVQQQbn0SZYbBC6n1CW2Ie
-	 9g1J1CFq3SZuwM2gLLoNCULDTcSzQhozg5PFAyW9zyu/rTC7Xzv3ykPL2jZXRSKZxWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824526;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=;
+	b=h5I4KoGcphLO3YWDdzurw4bb3Re2g0VncuJq9Cn+Aifo/nCZcr8g/DKiysCaMkc1KkoF
+	 AGvD8NvVWoTB4miqsQZPyDVm7ZJlR6PKsa+4gSMJ8ovgipJHhJ9HGhUv9teItG9m5hBDh
+	 SAWbfpZwG1bJm/8q9B1GWqybWsUberNNS+7STM/NKkjvIPBAlDJbSiPH0r4ciCsYPk4lp
+	 zvZ4/p410cNJRehCEWytxtW+ZqAuhNS4vvJnOwDD2nOzjJguUqLq54b77jNo9D9PR7xMl
+	 E/En9TWkWRFMPJ9ZAkkGfuZUSvXE26GhmIGxzZC9FUE/hOZv7Nowm22rg4yASUdduNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBC1Vlc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DB71E606A330;
-	Wed,  9 Dec 2026 13:55:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C28CA606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C28CA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQBC1Vlc
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 44C5E1F0092B;
-	Wed,  9 Dec 2026 13:55:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796824505;
-	bh=KhB3yFA4gN5/Ko9Kv+mRMX1rdKnNBfrDT1GeYz3b6AA=;
-	h=From:To:Cc:Subject:Date;
-	b=WQBC1Vlckgh+PEOxk4TkrbnJ55CVLBIhpZeSNiDNqCLMRN8x5A8xAu6VufVJTp5sT
-	 CVbhIGAUDrPXmijrzy0Lj9VAszd9sc2T3XmeVFwE6uqqzn78eDBHSCqbezmoWasTe5
-	 ReGvyiVuL8GelZCb3beemAvRF8iOXJdGR5ALefF2XiE8KANLGXJViT2E0ZA3W5bv4H
-	 fjFdygVolkc0jGu12rSszLyLUvaxv2xiqxk4HZo5mkpx1hsXYpskYn2DiodZMTJlOy
-	 HonpLHgKmFPD6FdQa791DOfHpD3zFUyOKfEJoKtWK2Gx6zPPeIn871b8/3fWy3pdoN
-	 ttYQIq5xhE/9A==
-From: "syzbot" <syzbot@kernel.org>
-To: syzkaller-bugs@googlegroups.com, Bart Chronowski <immersa.bartosz.chronowski@gmail.com>, <linux-media@vger.kernel.org>, "Mauro Carvalho Chehab" <mchehab@kernel.org>, "Igor M. Liplianin" <liplianin@me.by>
-Cc: linux-kernel@vger.kernel.org, syzbot@lists.linux.dev
-Subject: [PATCH] media: dvb-usb: reject short SU3000 control messages
-Message-ID: <7bb4083a-73d4-444f-a15b-25b936126de0@mail.kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=I7mTVVM0
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 409444E4192C;
+	Wed,  9 Dec 2026 13:55:24 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 103DF601DE;
+	Wed,  9 Dec 2026 13:55:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B632011ED1862;
+	Wed, 09 Dec 2026 14:55:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796824522; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=GXZuIO54sDHmAR38hPhUKxQcYpHdeFEipzWPrFK3FYY=;
+	b=I7mTVVM0uMZoRq8AOUmdvmtJxSAkz/Q9qzeDQe70MySOYmUgHD+jgrX9tWsq6s0yU7oYu9
+	UzzgOMqk6FAo7/FyLi7amnuLtLe9N6lKP+7Ya50bslXdmycCvIRlWnikjB4Ygd+zm4W7xG
+	35rhChM6bMXQmvuPHno3c8nd6T4HQV0P4hGngV3miSYXQvVCXI2xRGjsohk60GQtAu9qZk
+	Bb9FLQahljKRHLhsAiTCS+r+66eMNb5yNewDZ599vLXo8RNrD3uYYybCmUxaQ75aGa3ef8
+	iWFA0gJkzJfJAdghOH+voGMI7AUrKLCCg4tanPJm9VdCwVimO28UnwEkF9cOkQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
+Date: Wed, 09 Dec 2026 14:55:08 +0100
+Message-Id: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,89 +62,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-Date: Wed,  9 Dec 2026 13:55:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43NTQ7CIBCG4asY1o6BoT/WlfcwLihMLYktDSDRN
+ L27tBvjxrh8v2SemVkgbymw025mnpIN1o055H7HdK/GG4E1uRlyrPhRSJjIBweDkqUR8JhC9KQ
+ GMDFA03SVMISaC83y/eSps8/Nvlxz9zZE51/bqyTW9R81CeDQtijrztRaajy3zsW7HQ/aDWx1E
+ 36shhe/LMyW5JqwLFXBRfdtLcvyBq08F0cQAQAA
+X-Change-ID: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
+To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>, 
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>, 
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org, 
+ openbmc@lists.ozlabs.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+I am in possession of an MA35D1 NuMaker board. The SPI controller has
+been contributed, but:
+1- it lacks a DT description
+2- it does not work with current clock driver
+   [fixed]
+3- it can be improved
+   [done]
 
-When user space issues an I2C_RDWR ioctl on an exposed I2C device
-(/dev/i2c-X) with a zero-length message (msg.len == 0), i2cdev_ioctl_rdwr()
-allocates the message buffer using memdup_user(), which returns
-ZERO_SIZE_PTR (0x10) for a length of 0. When su3000_i2c_transfer()
-subsequently processes the request, it accesses the buffer without checking
-its length, unconditionally dereferencing msg[j].buf[0] for
-SU3000_STREAM_CTRL commands. Dereferencing ZERO_SIZE_PTR leads to a general
-protection fault and KASAN null-ptr-deref report.
+This series is addressing #1.
 
-Oops: general protection fault, probably for non-canonical address
-0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-RIP: 0010:su3000_i2c_transfer+0x1aa/0xfc0
-drivers/media/usb/dvb-usb/dw2102.c:740
-Call Trace:
- <TASK>
- __i2c_transfer+0x7bf/0x1fe0 drivers/i2c/i2c-core-base.c:-1
- i2c_transfer+0x1cb/0x2d0 drivers/i2c/i2c-core-base.c:2350
- i2cdev_ioctl_rdwr+0x460/0x740 drivers/i2c/i2c-dev.c:306
- i2cdev_ioctl+0x6a5/0x880 drivers/i2c/i2c-dev.c:467
- vfs_ioctl fs/ioctl.c:51 [inline]
- __do_sys_ioctl fs/ioctl.c:597 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:583
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x155/0x510 arch/x86/entry/syscall_64.c:84
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
- </TASK>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+---
+Changes in v3:
+- No change, just resending the DT bits alone since the clock bits have
+  been applied.
+- Link to v2: https://lore.kernel.org/r/20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f@bootlin.com
 
-Commit d2ffc447cabb ("[media] dw2102: add support for Geniatech SU3000 USB
-DVB-S2 card") introduced the unvalidated buffer access in
-su3000_i2c_transfer(). Specifically, SU3000_STREAM_CTRL requires msg[j].len
->= 1 to read msg[j].buf[0], and DW2102_RC_QUERY requires msg[j].len >= 2 to
-store the 2-byte query response into msg[j].buf.
-
-Fix this by validating msg[j].len against each command's minimum required
-size in su3000_i2c_transfer() before accessing msg[j].buf, returning
--EOPNOTSUPP on failure.
-
-Fixes: d2ffc447cabb ("[media] dw2102: add support for Geniatech SU3000 USB DVB-S2 card")
-Assisted-by: Gemini:gemini-4-hydrogen Gemini:gemini-4-carbon Gemini:gemini-3.8-flash syzbot
-Reported-by: syzbot+d99f3a288cc7d8ef60fb@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=d99f3a288cc7d8ef60fb
-Link: https://syzkaller.appspot.com/ai_job?id=e7d2daf4-198f-475d-8981-f927ca9f5a56
-Signed-off-by: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
+Changes in v2:
+- Edit the binding file to mention the new compatible.
+- Add a model and a compatible for that board.
+- Link to v1: https://lore.kernel.org/r/20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2@bootlin.com
 
 ---
-diff --git a/drivers/media/usb/dvb-usb/dw2102.c b/drivers/media/usb/dvb-usb/dw2102.c
-index 4fecf2f96..ad9c0374b 100644
---- a/drivers/media/usb/dvb-usb/dw2102.c
-+++ b/drivers/media/usb/dvb-usb/dw2102.c
-@@ -737,6 +737,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
- 	while (j < num) {
- 		switch (msg[j].addr) {
- 		case SU3000_STREAM_CTRL:
-+			if (msg[j].len < 1) {
-+				num = -EOPNOTSUPP;
-+				break;
-+			}
- 			state->data[0] = msg[j].buf[0] + 0x36;
- 			state->data[1] = 3;
- 			state->data[2] = 0;
-@@ -745,6 +749,10 @@ static int su3000_i2c_transfer(struct i2c_adapter *adap, struct i2c_msg msg[],
- 				err("i2c transfer failed.");
- 			break;
- 		case DW2102_RC_QUERY:
-+			if (msg[j].len < 2) {
-+				num = -EOPNOTSUPP;
-+				break;
-+			}
- 			state->data[0] = 0x10;
- 			if (dvb_usb_generic_rw(d, state->data, 1,
- 					       state->data, 2, 0) < 0)
+Miquel Raynal (5):
+      dt-bindings: nuvoton: Add NuMaker compatible
+      arm64: dts: nuvoton: Add QSPI0 node
+      arm64: dts: nuvoton: Add NuMaker board
+      arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
+      arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
 
+ .../bindings/arm/nuvoton/nuvoton,ma35d1.yaml       |  6 +++-
+ arch/arm64/boot/dts/nuvoton/Makefile               |  1 +
+ arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts    |  7 +++-
+ arch/arm64/boot/dts/nuvoton/ma35d1-numaker.dts     | 42 ++++++++++++++++++++++
+ arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts    |  7 +++-
+ arch/arm64/boot/dts/nuvoton/ma35d1.dtsi            | 14 +++++++-
+ 6 files changed, 73 insertions(+), 4 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260813-perso-ma35d1-upstream-dts-99f61de2c01c
 
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+Best regards,
 -- 
-See https://goo.gle/syzbot-ai-patches for information about AI-generated patches.
-The person who has signed off on the patch is responsible for
-addressing comments.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Miquel Raynal <miquel.raynal@bootlin.com>
+
