@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796842538;
-	b=BL2j+6in8kjdBNuEN9JOIkFf0eHTKBc808rnK13FBjoT5dRkUcC6X/REZbka+HLE5Jor
-	 mjEUh4yxWQl5liuB4vtn1hv32zgqe58g27Ha37+V4ehSc6pQNUX+jUtcpm6j79o3hAywY
-	 UwS6moyNyWjBfh3/3E8EUhY7VNqiw6Pl97QyGmnmmGt4Y/26oJG2b2bc2D+UJuv+/FvVj
-	 9wQ7NN+Rsf+fNd9Bh3rMzV8pqcQVGI3OaGrE7ipNejFR/urS3kIykBQg1jAkz/7F24qns
-	 Pbvjce5bhcds8ZhBaTz/0DaEiGRsTg5mQ+bH9GtFMmG++hZ1AEcOklCy301CoballoQ==
+	b=FUFdtYBZaYluInFOeyJA3bhkm5lpHaw/OmcW1vY6NIb7i06hbC6XgIrq3yeWsO/o1MsT
+	 YQZnjamCNBTbOqI0bo7GLnNGYTO3mWSMZmeBpESTQlod4l1ke2fNySn0mgp03lsrDeb6E
+	 tkZAQpDXgyB4S7NroVpU9wgv3YOPGla3X+xyo/cHp/9qUqPOXlgybGyBaHSVQayCXn/vd
+	 oS4ApF6lvSCr2P18XstjYMuWwO3kPhVcsMyACFUvqAUenzRBZHBKZpOhMafZnZvUlIQP4
+	 kOfHs+L/4uwB+DXZOB+5HhqnzCpAdjF85NhmAL8HhYxeG0RnMJ8zG+sKunobYBv0vww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796842538;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=KD2zcUXZ+Q/9BJK6uOzIPAmIiXzsn6lQf37e+DAxYlw=;
-	b=K6TzJbGOJOcbdLTL9cmMFd8KWFyKUvhy0yGT8XbiXxqJAi1mm4VEY6U/v9Egs7+cqLVY
-	 x+jHXjXtCXfGqFPTPsBzQYUb19gnQO8shVtN5eHxVfiQ97149obF934pAGB5/ZKsJszpm
-	 5hwlraZyIa3+9ecYXhvdd5e/ALK85LZphCAJX3dZF2XRn9ff1M1vvFUCTfPHfJLEy8phd
-	 p0GJaq/wZyLerldOZfkuTY0MKmWliD014ayFG//1434a006Idz5I6QRxe+J8gPMu/qjXZ
-	 gQwM6/9SQNnBAkFX9LgKXI+oNqe8Lfmz+5ziV9RVHcK4yCnZRLzVT0cb3Fy3h7s4E5Q==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=PaZ0GeOU0rd9xM7BvC+boKHSQCbL2d4gNJI6xPu8QSuL05GXrhXACPv0CRFjLCd4F46D
+	 Nqo3o61RYeUk8eyYergSOnTDXBwR13YQifjZgMAVUSczjkQPmFhpgdp/hYOhYIdr6ykWW
+	 jOvW7NqYUnL9rGy6vM5ny0+WVxCUlG34CqVgklL6QXY5uALvUPSUKXZ8SQVtlYSaKO9X4
+	 6eFGeBBq4p5w04Zw+er+93m75sFhK4Bpo2/knVRWV4IDTmcsih1z++e4NHNHvF8rQVlez
+	 Jk9pumns4B7t2w9ggUwaqkwHJFpeXmLt4PeNAl3ZqhIv75XOOo0Zr8IemK4rB46bycQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkOAkz08;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T41RX6ac;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A01C606A31A;
-	Wed,  9 Dec 2026 18:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CAE606A327;
+	Wed,  9 Dec 2026 18:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bkOAkz08
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T41RX6ac
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796842537;
-	b=vkRo3RkdtITf+yyupY2K/jzZTWy29tdZACmHWzItNkghFvpcEgVMcHrTQWZ/SjHgjG8a
-	 v+J/OYnNzQ3qQmknK67ez3ipI98YgydnNdGc9J3q5BeBMtaWbwzHSLoZ1docDn1D1wHDc
-	 /JXbxzPbxTsct4lnVsEaFna7pYbqaFfOxGF+1QAw4K1xiPxSB5Ap/bnqHNivDrvQuInQD
-	 3TmXTY5AL6fJSEMUp93NbarGoFyiUBFwYAvxzQPgGzvbUzkpQ9IDuk+dHMGAnsT+GrfpW
-	 +UcsViaYCM9OFAigDzhe8qsrzOimdBCPHwI+/ErSlnWRYh9NZ3oz1SKP0rezd2oN12w==
+	t=1796842538;
+	b=zZX/OGQQmfgIFiiIcUGW4dghbRLD2rXc0Nd6zdLSplKqaH2G/w+vD5tXkyv/8bJVxECX
+	 wlhTKnWBiBWtq2+7IU3CGyikpAusaiypg6WaZDClnnR8XWDzY0hjlgAhofm8QJx/NI0zP
+	 faSwRIiaaBDbKhE9boDkabpCEmWiAl2A/pdbflMbkbotZTZI8XGQQFMPDQoXmmDRJv62m
+	 apIlZCNO6HixDZmOICdlvYN0xThsxMLNTB1chwkgNunkbMzuqittc7Zpe/h6bK7Pp8Jg0
+	 WyE/mS0aBgyUBFtIB9DOlm53x7BzyqbFqF45qbsY1SFMUcJ9sMzBzfyT/EhZltAglog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796842537;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=KD2zcUXZ+Q/9BJK6uOzIPAmIiXzsn6lQf37e+DAxYlw=;
-	b=NkUOjqQG2nNkWGNpcg3HBMIMu6xNOJvqcSgS8eXo9Y0JjuAm788UqMrn+tdd5ehdNtVz
-	 Bwj3Nus+b4SYB27Sej9py2cULvB9UJVVdo3H442fIZQYch4DdRwm8QHuiD5oc3edagDWi
-	 cpbAddxwVDNd/JjUJapAE+GifYLkeDjvQe2+T72c+yfKo8RBgMp1Q/h69Dc1/xhgpgVlV
-	 iUjLieQx8M/kzzzWi9piISt80Xf9l1cg6lirL2xD6yuTAEMmVXPOgIHiYez1TT9fMVLqi
-	 RRSwqBZw7IjdEmpeEDCODCFdeDGhO2IHsdk7RTzPz/OulTsdCrDqQqW1tuMbPYfhtOA==
+	c=relaxed/relaxed; t=1796842538;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	b=MIpeSIfplClmzy3uGoqGpJFs6CGmgprKoT3YPri7XeDDFDrCAmTqr8GppZ19rhNAQ7oO
+	 wJJ79iIid/tx8BQdTyG3Ld7uz9wP34fZbmo9so/ooVBnrNL61iWu7YhtmHW0FVka6Lt6Q
+	 zlJcAcL96gcwn8JJuT/TlWIHH89GG+nCe31UoGmxv1Q37JottJf1AVfiPwZyqPWHUBTrx
+	 HEIk2k9t66Nc41IxluAXa0HV5VDeiIOyV3L3sjRHo2Mjx03a9DckJYijc9grhwTlNVkzx
+	 T91phMENVqw5dRR06KDTZrjk7nKEQoy3skHA3FXaOE0xRHDFf7hqmls2zT9FYZM+lZg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1B9A51F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 823F91F00A06;
 	Wed,  9 Dec 2026 18:55:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796842537;
-	bh=KD2zcUXZ+Q/9BJK6uOzIPAmIiXzsn6lQf37e+DAxYlw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=bkOAkz08/FYosx2gZhG6aw1J/gUI3fufvtggp/6lzsr1UP9TLrVKR96dODoVQVucA
-	 WpS2JSBLkepBQ7GcNcge4RhKv3k5Csjt9cFxa6yeJZGkXnntWhZubRykirTBHzyDxw
-	 lemY+TXp9RtyQlDgzl4pUW0bDCgUWW2Wiw2+EQfZLj+0bzmEW/2ymOYzTRwIrxnk+M
-	 t/9T6n5MzLNFeZoD1Ha1EYdVajwb50B1AfpQla9pPp1rh6dJUqzeH1QG6pJ1kmAb+j
-	 mygeB0aPtbtn2K2o4RkcGNDJa7iUHeqeq7S43StpMh8Rcomss+FaYTb9FSC1rWqV/z
-	 Ufkvwt4pdeHpQ==
+	s=k20260515; t=1796842538;
+	bh=Y64lPsAYEQvm0KKdikw2HJnJXBevEb/sKc6TBl0eXUw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=T41RX6acT8voOw81ufkG1mOHOFt7U2RmBXXVZ4XidOtwIlIMOKsg85E63mc/nIRy4
+	 eVTRt1S25Ry3jSGjHdFuUM57kR8u7cPNlNI5CkqBEZKVZRj/9O8FFA8sBey3LLitqY
+	 dOhINN6OJbhEX2TPLgP4wpMpSu7EoByHS4FjCUjax4tOeyo+DQGWzRk7M4vbeHaIFG
+	 1tjtVPbbFb3/aXl3YjVP/nPUmxg+WWJ0foTSj5WnCklKYRPcadQ69+NjqLZhGYHchP
+	 mV48dwMm99x3JgAtUKGJx3qws+wnBcq9ON3AHLGsAc7eyPANXG4mSCPqxUxXelg+NP
+	 6V81KQBJ/QL6A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A3EDD51B0F;
-	Wed,  9 Dec 2026 18:55:36 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 10BFB51B08;
+	Wed,  9 Dec 2026 18:55:37 +0000 (UTC)
 From: Robert Ijtsma via B4 Relay <devnull+robertijtsma.gmail.com@kernel.org>
-Subject: [PATCH v7 0/2] iio: light: add support for ams OSRAM TCS3430
-Date: Wed, 09 Dec 2026 19:52:40 +0100
-Message-Id: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
+Date: Wed, 09 Dec 2026 19:52:41 +0100
+Subject: [PATCH v7 1/2] dt-bindings: iio: light: add ams OSRAM TCS3430
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,13 +83,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23RwU7DMAwG4FeZciYottM02Yn3QBzc1N2C2IqaU
- oGmvjvpONAWjr/k77cl31SWIUlWx8NNDTKlnPprCfXDQcUzX0+iU1uyQoMOAK1OqddjzGTJaOw
- q8nWosJZWFfE+SJc+723PLz85fzSvEselYpk4pzz2w9d93QTL3P/NE2ijTYdMnh3bCE+nC6e3x
- 9hf1NI84dq6rcViXawIQ4smQNhbWtt6a6lYgQBsDVuWP9aurd9aWyzY1pBYgM7L3la/Fs3u5qp
- YbGomAh+AeG/d2u5udsX68gTbOjENb+w8z9+Oo/XT5AEAAA==
-X-Change-ID: 20261124-iio-tcs3430-2f53879527ed
+Message-Id: <20261209-iio-tcs3430-v7-1-f38e5faac109@gmail.com>
+References: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
+In-Reply-To: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -103,127 +98,107 @@ Cc: Matti Vaittinen <mazziesaccount@gmail.com>, linux-iio@vger.kernel.org,
  Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Robert Ijtsma <robertijtsma@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796842535; l=5765;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796842536; l=2459;
  i=robertijtsma@gmail.com; s=20261122; h=from:subject:message-id;
- bh=V8pPstXfUs4W37ZhcJ7dllYV1SShWvY5W4DuEBsSEzE=;
- b=/yJ+GS2PSV4AKk216KUzNZLMvk1KoKASWibJgwXX1sCmmKWaPqInGvgP1mSmXy3UWqcWppIqD
- NfRIIlqjFmbACW7uw1FtSlPTjl/bYmJQ0zPZqFUH7DKsnDtHJdlxkzg
+ bh=q35jOuAaw6WlLoAipasQOy6RMDi0sHCIbOPMW3iKJuI=;
+ b=QorRO/u6SXGHgM+cbWzy3vDb085OBJk2uN8PlwGN/TWyoEmv677srgsQ3u6xLNv+SQVCjXlI7
+ js8OqV7QZAWCLuyWZ3k74U+GDDMEf8ES7ykjrXPyKuDRtckRoI1dgIC
 X-Developer-Key: i=robertijtsma@gmail.com; a=ed25519;
  pk=qiDyKVqFicxFIR5sB5m+p9SWPKL2/+mMoiQnUx0C9P0=
 X-Endpoint-Received: by B4 Relay for robertijtsma@gmail.com/20261122 with
  auth_id=1604
 X-Original-From: Robert Ijtsma <robertijtsma@gmail.com>
 Reply-To: robertijtsma@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add Devicetree binding documentation and an IIO driver for the ams OSRAM
-TCS3430 ambient light and CIE 1931 XYZ tristimulus color sensor.
+From: Robert Ijtsma <robertijtsma@gmail.com>
 
-Tested on Microsoft Surface Pro X SQ2 (SC8180X), where the sensor is
-connected on I2C at 0x39 and used for ambient light sensing.
+Add Devicetree binding schema for the ams OSRAM TCS3430 ambient light
+and CIE 1931 XYZ tristimulus color sensor.
 
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
 ---
-Changes in v7:
-- Drop the debug message for an out-of-range compensating gain and
-  describe the helper's fallback in a comment instead (Andy Shevchenko,
-  Jonathan Cameron).
-- Use the first channel's gts for integration time handling and explain
-  why one channel is enough for the gain compensation (Matti Vaittinen).
-- Document why the gain and integration time selectors are kept in the
-  driver data (Matti Vaittinen).
-- Add Matti Vaittinen's Reviewed-by from v5.
-- Re-tested on a Surface Pro X SQ2: probe, raw readings, and all
-  integration times and scales including 128x.
-- Sorry for sending v6 while v5 was still being discussed; this version
-  follows where that discussion ended up.
-- Link to v6: https://patch.msgid.link/20261207-iio-tcs3430-v6-0-85274d6e0baa@gmail.com
+ .../devicetree/bindings/iio/light/ams,tcs3430.yaml | 52 ++++++++++++++++++++++
+ MAINTAINERS                                        |  5 +++
+ 2 files changed, 57 insertions(+)
 
-Changes in v6:
-- Replace struct tcs3430_scale_spec with a direct 2D int array and
-  declare loop index 'i' locally in tcs3430_probe() (Andy Shevchenko).
-- Document and clarify the minimum-gain clamping fallback when
-  !gain_in_range in tcs3430_set_itime() (Andy Shevchenko).
-- Drop REGCACHE_MAPLE in favor of explicit rd_table/wr_table and
-  re-run tcs3430_init_hw() on resume so register cache cannot desync on
-  partial multi-write failures.
-- Set AGAIN = 64x before asserting HGAIN (and clear HGAIN before
-  lowering AGAIN) per datasheet CFG2 restrictions, with single-register
-  hardware rollback on second-write failure.
-- Link to v5: https://patch.msgid.link/20261206-iio-tcs3430-v5-0-2b7a3318913a@gmail.com
+diff --git a/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+new file mode 100644
+index 000000000000..085a70e5557b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
+@@ -0,0 +1,52 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/iio/light/ams,tcs3430.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ams OSRAM TCS3430 XYZ Tristimulus Color and Ambient Light Sensor
++
++maintainers:
++  - Robert Ijtsma <robertijtsma@gmail.com>
++
++description: |
++  The ams OSRAM TCS3430 is an I2C ambient light and CIE 1931 XYZ tristimulus
++  color sensor with photopic Y, Z, X, and IR channels.
++
++  Datasheet: https://look.ams-osram.com/m/43d518b4cd81e3f2/original/TCS3430-DS000539.pdf
++
++properties:
++  compatible:
++    const: ams,tcs3430
++
++  reg:
++    maxItems: 1
++
++  vdd-supply: true
++
++  interrupts:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        light-sensor@39 {
++            compatible = "ams,tcs3430";
++            reg = <0x39>;
++            vdd-supply = <&vdd_reg>;
++            interrupts = <24 IRQ_TYPE_LEVEL_LOW>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..ea8ebd8ccd84 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1489,6 +1489,11 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/iio/light/ams,as73211.yaml
+ F:	drivers/iio/light/as73211.c
+ 
++AMS TCS3430 DRIVER
++M:	Robert Ijtsma <robertijtsma@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/iio/light/ams,tcs3430.yaml
++
+ AMT (Automatic Multicast Tunneling)
+ M:	Taehee Yoo <ap420073@gmail.com>
+ L:	netdev@vger.kernel.org
 
-Changes in v5:
-- Split per-channel IIO_CHAN_INFO_SCALE handling using per-channel
-  struct iio_gts instances (Matti Vaittinen) so in_illuminance_scale
-  reports lux/count while in_intensity_{x,y,z}_scale and
-  in_intensity_ir_scale report (nW/m^2)/count per
-  Documentation/ABI/testing/sysfs-bus-iio and datasheet Figure 8 (2700 K
-  warm-white and 730 nm far-red optical characteristics), including the
-  distinct X, Y, and Z filter sensitivities (Jonathan Cameron).
-- Switch illuminance max_scale to the bare-sensor datasheet Figure 8
-  value rather than board cover-glass attenuated CPL.
-- Drop Andy Shevchenko's Reviewed-by from patch 2/2 due to the
-  per-channel GTS changes.
-- Link to v4: https://patch.msgid.link/20261128-iio-tcs3430-v4-0-14d03e411f8e@gmail.com
-
-Changes in v4:
-- Expose IIO_CHAN_INFO_SCALE via info_mask_shared_by_all across both the
-  illuminance and intensity (X, Y, Z, IR1) channels since hardware gain
-  and integration time scale all channels together (Jonathan Cameron).
-- Replace <linux/device.h> with <linux/dev_printk.h> and
-  <linux/device/devres.h>, and add blank lines before final return
-  statements (Jonathan Cameron).
-- Move devm_regulator_get_enable(dev, "vdd") after devm_iio_device_alloc()
-  in tcs3430_probe() so hardware power is not touched on allocation failure
-  (Andy Shevchenko).
-- Pick up Andy Shevchenko's Reviewed-by on patch 2/2.
-- Link to v3: https://patch.msgid.link/20261127-iio-tcs3430-v3-0-e191a40a4ae9@gmail.com
-
-Changes in v3:
-- Import the IIO_GTS_HELPER module namespace via MODULE_IMPORT_NS("IIO_GTS_HELPER")
-  so modular builds (CONFIG_TCS3430=m) pass modpost.
-- Enable REGCACHE_MAPLE with a volatile register table (0x92..0x9b) and
-  regcache_cache_only()/regcache_mark_dirty()/regcache_sync() across
-  suspend/resume (Andy Shevchenko).
-- Align Kconfig tristate prompt, top driver comment, and MODULE_DESCRIPTION(),
-  and keep driver-separation rationale in the commit message rather than
-  Kconfig help (Andy Shevchenko).
-- Simplify tcs3430_set_scale() to drop the keep_time boolean, rename
-  in_range to gain_in_range in tcs3430_set_itime(), use local regmap
-  variables for readability, add blank lines after guard(mutex)(), and
-  keep dev_dbg()/DEFINE_SIMPLE_DEV_PM_OPS() on single lines (Andy Shevchenko).
-- Link to v2: https://lore.kernel.org/r/20261126-iio-tcs3430-v2-0-6c5329d20919@gmail.com
-
-Changes in v2:
-- Replace hardwaregain control with standard IIO _scale and configurable
-  integration time using the IIO GTS helper (Jonathan Cameron).
-- Hold data->lock across the entire IIO_CHAN_INFO_SCALE path in
-  tcs3430_read_raw() (Jonathan Cameron).
-- Convert register I/O to regmap_i2c (Joshua Crofts).
-- Wrap guard(mutex) declarations in tcs3430_read_raw() switch cases in
-  enclosing blocks to fix Clang -Wjump-misses-init / cleanup scoping
-  (kernel test robot, Joshua Crofts).
-- Use switch(mask) in tcs3430_read_avail() and tcs3430_write_raw(), and
-  drop unused linux/mod_devicetable.h include (Joshua Crofts).
-- Drop redundant L: mailing-list line from MAINTAINERS (Joshua Crofts).
-- Pick up Krzysztof Kozlowski's Reviewed-by on dt-bindings.
-- Link to v1: https://patch.msgid.link/20261124-iio-tcs3430-v1-0-0f2a38a6a4c1@gmail.com
-
----
-Robert Ijtsma (2):
-      dt-bindings: iio: light: add ams OSRAM TCS3430
-      iio: light: add ams OSRAM TCS3430 XYZ and ambient light sensor driver
-
- .../devicetree/bindings/iio/light/ams,tcs3430.yaml |  52 ++
- MAINTAINERS                                        |   6 +
- drivers/iio/light/Kconfig                          |  12 +
- drivers/iio/light/Makefile                         |   1 +
- drivers/iio/light/tcs3430.c                        | 637 +++++++++++++++++++++
- 5 files changed, 708 insertions(+)
----
-base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-change-id: 20261124-iio-tcs3430-2f53879527ed
-
-Best regards,
---  
-Robert Ijtsma <robertijtsma@gmail.com>
+-- 
+2.56.1
 
 
