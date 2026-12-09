@@ -1,100 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796856188;
-	b=5C72PNwhWbtOt73odBP8JQKwPkMIRpJLwko/PkGw+DiV7dGKvrQASaxyb+E8DD2Uca3I
-	 T44rFkHwxEGaoGGhcR51uD0Wrupo0jNdIyqgPPtnL7nUQCl1nomocTFJP2kAm76uDdWVV
-	 kl1lhhdJs/VhiiwfOy0b/HgbSj8JPgtHKbEN63M2FFx8aj0qbllsgM7XZt/+4sU7eRHJB
-	 3ez+emjkM5jbiJKrCKloqJkSuU+G/cqxw8wNFELx6hBn7mYR0Octj2JGDJwm+2zG7V7bl
-	 ZKcbsz7OPVxpzpxNJ7/QdyQ4Rr7R9WCJD2PHcW97ZUl/oz9zPzlKsIFlq6OLs+T6SCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856188;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zuzjjqbRp1kKhiq02D8stZ5dEdefzmk1x3SBLK//uVc=;
-	b=DfDk9+wsFK2qPubC+peg5l/40c4UvpJTZJEOmCboe3bmHAndHmhsMqI8wAUJWPpHc+km
-	 SqJW4bY7KKAhPMNq+6olfs9jjsxgCphTCXRTTPld3jnAFnbejvCCiRY8I8YMFP4mvcyxf
-	 MBbOzlSh+DGKxqQlCFQ3VilIwwC3/KMfL0lfY8b2tXMHIu8qNIitJn3cwMOFKDq9G1/bq
-	 tmMxan73Gt/KZOuVhhanBw5VEjv/pfsHXPRCQzKDa30n0iPT3Vd4VXMQI/TVkM3DFfXMW
-	 3bksQpDrdzjGT9CAK8PLj14UtHRtYMF6TLXyRoxitcVGQ28JbxXYAt+VmBWBGdWbVwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PDtSS+RX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
-Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796856324;
+	b=x1rXIDNX69+UnRhVyKmG0S6Ecv16Usje8g0j5adcDRkeIzPgzirYvCOBB6tGwzHDNeUY
+	 4QU5FMQaeV2PXgGPe0ncV3jBabYvi+6W335jkSnS/vtWkCu78MUMMNgjf9OWRGgeJPe5z
+	 TD1bMS2WgOcUHjverYzW9XlPDGFXT9xSWnfH/sh5A0Ud//zi4NG6J+eih+GXafoX0PGVP
+	 ygV5QJMWam9jCAo4z8JL7c6ij+X7zUxLdQmwHx6KoIko+yGpcGxdT3ACgZ5fxM6Hp+GcN
+	 s/0FfQWC4F8YN4jFTXkmmes1yZPI21N+1SqTW9UtafLCzem97oFogCLYHfJvEm4o7WQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856324;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=oBOEDOOvdA5mGIfKm09chvaM6uutdUPJWfMDislpAGg=;
+	b=VT2XH5/uMAyLxDOSF3u3D2uDBpUr8Y6DIAZDEIrqAXi9Pk0gncHxUJYk6v1WgFNZNlsQ
+	 0Uz1kYEVZzCy8+Dbd/Ya3AbpYl5YFYkcMuuNUJs2fI12QzQ3lyQ+XNHnCnKvdkqM5Fdkq
+	 qciZK6z1HfBgTuJzcV61oP6SURPp9+1slkkX1RKqtLUofbR+5o0psqMR81+fZNa7t6fNO
+	 zxVm7FNJppCXyfv8qkffX13VH+9Ajsv928tMeHnVlkLNBVApqnWY2uI4eTA+efJkifnmD
+	 aKqSUYM4h0s9NiZd7PE6tl5Mlci1Z0xvBngmwp59xy9I0gBTRC3TM+VQ3vB4bO+3NnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXU6GVia;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1845F606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1845F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D28B606A31D;
+	Wed,  9 Dec 2026 22:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PDtSS+RX
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67da62357acso1981621d50.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:43:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796856187; cv=none;
-        d=google.com; s=arc-20260327;
-        b=cjgwVRVu2ZG34kzXXyxJO4DzW0tl0TmfaNWRBEqFD8EeTNPdR2X3XGmVeQLPn5jfS1
-         u+6OJvxkF3LXJ8wjMJdxatC4Sjig+25txStljBKKoDvTNMgvrNRkL68bgH3xxsZVpTY5
-         62ToHbL0EIePFhysybYpIufExVPJNOt8BokiBh85xxds29wEXHAzH9BYjEB9GF7usCuv
-         oB8sP4uPl/ZenhF0Kzddi2hnnsaL2H86D25D1EcfN31IfbNtMvgw7KH3T7z5ydV/02SY
-         qgqL4l0WNeB3HQVvdgVrRB3HGHvJGdfGGPTnJGsgORUxp+ZIfwaS3wwHfWmFDk7FYgcF
-         yylg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=zuzjjqbRp1kKhiq02D8stZ5dEdefzmk1x3SBLK//uVc=;
-        fh=Ln0v2+j5aw0ZcpueYHbpmVJ2XubBGg0m0QD+i4j9200=;
-        b=LGEbxTmrpSqB/iMPy7+WuQwDyBqoCBVdJ080trvYcJPLaGozUKyGNgP6EvtTWjO+t/
-         oF5OvqPvmmctTpyu6nQqp7+Ql2uHwieY3IgQLHgzMYNBjhlylsuqqtt8lcNSNDtLq9ri
-         HIZrfM3/qpwfYI1A0IOBHlDDZ03Ql7Q5WGiAY+hUHx8CSqLcBmZX9/AV1Tr2jb5xoRUb
-         kRj2Vubo2vqvMlfv1GoQ4BzzSG6mKLadS2M03NDR1GseSbyLCnhRClbP2aTN7EZ3Qu89
-         CXlIUNG8PiUGVa+8WvHy8dGzbyCDrlct/QoE6MdhRYoRleRhGig/o2syJaRDlpyBGsLv
-         pQzg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796856187; x=1797460987; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zuzjjqbRp1kKhiq02D8stZ5dEdefzmk1x3SBLK//uVc=;
-        b=PDtSS+RXJ6xpZXpyJGgZNBuXEGB1dj5CUjVnySGJULnb8IIHJE6MICN2sq6hHwO7yS
-         klmXcn6BlztHmSTwvND/G5hAa8YO7vW5elP0ikTq1gxYlDEVmtpmYHwWUsoac+33w/80
-         QJ/KSRw3ThbAYlw82SMOhGMO7yZGQlMb16cpxonfNH2dK+W98kdSDIVgEJKmxiE1FNCF
-         QJCiAwUw9e1vsZ4NXxf2u7W11fz/blLzc41elhBHDLOUYS367o4o34VFER1nFOXKZHbr
-         Ps7gRRy1QUiZkeyInHs3fRiPlrKLE0Sx1Ut1UgbcbRBc30jFq3Do+SeeW2BBXfRgFGFq
-         Y2kg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856187; x=1797460987;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zuzjjqbRp1kKhiq02D8stZ5dEdefzmk1x3SBLK//uVc=;
-        b=r+f5LPVzMRueRYBg2Fby/DGfoXiLIHdxKLgaFPqxto+3Z2GzwIzc58pC5y1ZyfNQzz
-         mNplpY4DTZGq34OWX5G5zyWyMWbNRWEU/krTA9tR1rjB5FQOsZzlgQnHvol8nn8iZNYO
-         n7IBRXq9guKLKJfErhsyAXl6duJU9SV1WatKn7Yr5EsGltPoyw8sQzW2I7RVTLb3mp0T
-         yfzU+Yu/KCK/gSuuhoC1d2GfuS05c/rYPOV57YIfbPJnXUUvaGbyJrpHcfdRkkN7kZEh
-         jCO8mPF7HSDlNKBMKOREZDOtfFV6eDCs58AF/8Dq6bFFfqxJN2KAqmp09f5vVTnrV9Cd
-         VcdQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCtB+qoTQhnYOJlVxCw1EPcRhopy4+d86wDRHKQYcjMww+x710XEOp850ILdRg8yzO4eEmCSy6fRAX0rA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Re0sNDSalcdG0AnM6Pe1JCEgkuRZ/2ZFwy4v+pZSNfV93X1z1
-	M5dPRWT7XzCbIGzpZzazQDGuUzAA5/d3hn6kg3iuOBiMqrZaVWJFLxbsyDu6scQJPlTAQpTUVgI
-	bYbeAqS4H6XrqF/p1lYDmNYoOvkAIccY=
-X-Gm-Gg: AZFdTZfcD4rRkFPUjdRsMKu8X/8KwmnR8lUj6SclqT9brwTRCrMwbP7WTuNQyZjx+IW
-	LAReCUwMM2a0bbmWzXaeL1hhq0cMPvZ4ZHPu7i2rMVS4uoxocuUS7yE7c5SR6z7I2zJLgUvia1S
-	MBX7iJy0IW6aYRKeHky4dnzamjQagueJ435iVVlhqO1nZohCW1y0k3nE4Ui1CzY9xnG386tCqM/
-	okcWxgd6UpnIf6MxP3lmY6hfEX/PVSFx6MkFrzG/xpI2oAZHuvoe+nxLahPJ7w+ZdNI+R3cz2Qk
-	/Q4tqcN1FcHIYrxefH+O7rYbEVJvc8WDJnANj2cSJt0hGYYMkWLCxBYHZjsQdw6GE0zNjgeEMUF
-	p6vTH5eKZqQwygq5vZSALSaPgPEmFRa+cOEhOhg==
-X-Received: by 2002:a05:690e:47da:20b0:67c:27cb:b411 with SMTP id
- 956f58d0204a3-6802db1d0c8mr1311798d50.89.1796856187029; Wed, 09 Dec 2026
- 14:43:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXU6GVia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAE31F0092B;
+	Wed,  9 Dec 2026 22:45:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796856324;
+	bh=oBOEDOOvdA5mGIfKm09chvaM6uutdUPJWfMDislpAGg=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=UXU6GVialQ9wWa/SGyjYYV9LlGUgWG/OWhZnPQBtWXhwOFVqxX8IGgjnZdg5nzKOT
+	 XETPeiZ3gSTPyfvSP2hi8gbebfMTEQMMZi6GIOTO2r1rGRYlo9xyqetV6dXTa6OR61
+	 AYpZXOXRReoK4qu9QIfFJUejaobN+cfupDClOeHwMncdf3m4lfQ2ccu59mYByUiA5Q
+	 deUxciCxVaeTOYWY7b1jTGm6W3CYcjvpgd1NHEtg7GR/mnPh98w9YrwEY8X3Nh6BD+
+	 6k5KKhqVoJww1+/yPnlbOZdHwiZIImUf1XwqlteMW5/r5vuqTHVLe8fgg85hzvK7rK
+	 rUraYukMo0WBA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,113 +48,158 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAL57YxZDQFH4cuv+dRbWwN5rv9K-45XbaznSQTQd9xBZLP9Dew@mail.gmail.com>
- <CAL57YxZ5eVuKC6u0uRN96vx7Hr6Pa+2HgE2mLoj4H087ARoOEQ@mail.gmail.com>
- <axPJa1vWTn0MDFPd@google.com> <CAL57YxYkFtsW7adC3WSi5pfLz2FWmsHH4newpmdQ5O-=hwbB9Q@mail.gmail.com>
- <axkBxY4hKwrm6-TQ@google.com>
-In-Reply-To: <axkBxY4hKwrm6-TQ@google.com>
-From: Tabby <nyanpasu256@gmail.com>
-Date: Wed, 9 Dec 2026 14:42:54 -0800
-X-Gm-Features: Aa3M54piiVYzh_WSHKwRvl_Wl47b7kRR-IK7-rjuxDeT9fA8H29IEUEA3-nq99Y
-Message-ID: <CAL57YxYsV+23Fw6vOZ+XXWv34z0c_pgqwGO4x4KD5V41Ma6KPQ@mail.gmail.com>
-Subject: Re: Fwd: Inaccurate unwinding/symbol resolution in `perf report/script`?
-To: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 09 Dec 2026 23:45:21 +0100
+Message-Id: <DNGKEMA8YQWM.ETTABHZLP2JF@kernel.org>
+Subject: Re: [PATCH v8 2/3] rust: spi: add SPI driver abstractions
+Cc: <linux-spi@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Mark
+ Brown" <broonie@kernel.org>, <ojeda@kernel.org>,
+ <linux-kernel@vger.kernel.org>
+To: "Shuai Liu" <847807867@qq.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <tencent_5FBF490F375F4C66A2C8DD421A8E8542FE05@qq.com>
+ <20261114010745.82389-1-847807867@qq.com>
+ <tencent_9EE5F19BC870FDC4DC279ADD67A4B358AC09@qq.com>
+In-Reply-To: <tencent_9EE5F19BC870FDC4DC279ADD67A4B358AC09@qq.com>
 
-On Tue, Dec 8, 2026 at 11:22=E2=80=AFPM Namhyung Kim <namhyung@kernel.org> =
-wrote:
-> I'm just curious why frame-based callchains which are already in the
-> samples are different when you use Samply.  The inlined entries are
-> added by perf report/script using binary's DWARF data.  But other
-> entries should be identical.
->
-> Can you run perf script with --no-inline option?
->
-> Thanks,
-> Namhyung
+On Sat Nov 14, 2026 at 2:07 AM CET, Shuai Liu wrote:
+> +    extern "C" fn remove_callback(sdev: *mut bindings::spi_device) {
+> +        // SAFETY: `sdev` is a valid pointer to a `struct spi_device`.
+> +        let sdev =3D unsafe { &*sdev.cast::<SpiDevice<device::CoreIntern=
+al<'_>>>() };
+> +
+> +        // SAFETY: `remove_callback` is only ever called after a success=
+ful call to
+> +        // `probe_callback`, hence it's guaranteed that `SpiDevice::set_=
+drvdata()` has been called
+> +        // and stored a `Pin<KBox<T::Data<'_>>>`.
+> +        let data =3D unsafe { sdev.as_ref().drvdata_borrow::<T::Data<'_>=
+>() };
+> +
+> +        T::unbind(sdev, data);
 
-Hmm for simplicity I'll just paste the `perf script` text output for
-the `sched:sched_switch` sample (others probably have different
-properties):
+Please drop the unbind() callback, also see [1]. With the you can also drop
+remove_callback() entirely.
 
-(... kernel frames)
-ffffffff8240012f entry_SYSCALL_64_after_hwframe+0x76 ([kernel.kallsyms])
-   7fee6d511730 __poll+0x90 (/usr/lib/libc.so.6)
-   7fee6d8f1da2 [unknown] (/usr/lib/libncursesw.so.6.6)
-   7fee6d8f2a9f wgetch+0x3f (/usr/lib/libncursesw.so.6.6)
-   55d48a475934 ScreenManager_run+0x264 (/usr/bin/htop)
-   55d48a45dada CommandLine_run+0xa4a (/usr/bin/htop)
-   7fee6d427781 __libc_start_call_main+0x81 (/usr/lib/libc.so.6)
-   7fee6d4278b9 __libc_start_main@@GLIBC_2.34+0x89 (/usr/lib/libc.so.6)
-   55d48a453075 _start+0x25 (/usr/bin/htop)
+[1] https://lore.kernel.org/driver-core/20261112005455.1224352-1-dakr@kerne=
+l.org/
 
-- _start -> __libc_start_main@@GLIBC_2.34 -> __libc_start_call_main is
-unchanged. I suspect a system update added the symbol versioning?
+> +    }
+> +
+> +    extern "C" fn shutdown_callback(sdev: *mut bindings::spi_device) {
+> +        // SAFETY: `shutdown_callback` is only ever called for a valid `=
+sdev`
+> +        let sdev =3D unsafe { &*sdev.cast::<SpiDevice<device::CoreIntern=
+al<'_>>>() };
+> +
+> +        // SAFETY: `shutdown_callback` is only ever called after a succe=
+ssful call to
+> +        // `probe_callback`, hence it's guaranteed that `SpiDevice::set_=
+drvdata()` has been called
+> +        // and stored a `Pin<KBox<T::Data<'_>>>`.
+> +        let data =3D unsafe { sdev.as_ref().drvdata_borrow::<T::Data<'_>=
+>() };
+> +
+> +        T::shutdown(sdev, data);
+> +    }
+> +
+> +    /// Returns the driver's private data from the matching entry in the=
+ [`spi::IdTable`], if any.
 
-- CommandLine_run -> ScreenManager_run no longer has stray inlined
-frames in between (but this is just because perf no longer outputs
-them?)
+I'd avoid using "driver's private data" as it usually means the driver's bu=
+s
+device private data.
 
-- wgetch -> [unknown] -> __poll is still retained, missing nc_wgetch
-and similar (in libncursesw.so).
+> +    ///
+> +    /// If this returns `None`, it means there is no match with an entry=
+ in the [`spi::IdTable`].
+> +    fn spi_id_info(dev: &SpiDevice) -> Option<&'static <Self as driver::=
+Adapter>::IdInfo> {
 
-wgetch+0x3f is the return address from calling _nc_wgetch, but the
-next frame is [unknown]:
-   0x00007f536761ea9a <+58>:    call   0x7f536761dbc0 <_nc_wgetch>
-   0x00007f536761ea9f <+63>:    cmp    $0xffffffff,%eax
+If you want this in a separate function, it should take a &SpiDevice<Bound>=
+ even
+though it is private.
 
-----
+> +/// The spi device representation.
+> +///
+> +/// This structure represents the Rust abstraction for a C `struct spi_d=
+evice`. The
+> +/// implementation abstracts the usage of an existing C `struct spi_devi=
+ce` that
+> +/// gets passed from the C side.
+> +///
+> +/// # Invariants
+> +///
+> +/// A [`SpiDevice`] instance represents a valid `struct spi_device` crea=
+ted by the C portion of
+> +/// the kernel.
+> +#[repr(transparent)]
+> +pub struct SpiDevice<Ctx: device::DeviceContext =3D device::Normal>(
+> +    Opaque<bindings::spi_device>,
+> +    PhantomData<Ctx>,
+> +);
 
-I just tried `samply import` and Firefox Profiler, took a closer look
-at the "Call Tree" tab instead of "Stack Chart", and found that Samply
-resolves not only symbols, but *filenames* (eg.
-`/usr/src/debug/ncurses/ncurses/ncurses/../ncurses/./base/lib_getch.c`,
-including the rather messy path operators). I'm not sure how it
-achieves this.
+Since it already gains the Rust module prefix, users can refer to this as
+spi::Device, which is what all other buses do as well.
 
-----
+> +impl<Ctx: device::DeviceContext> SpiDevice<Ctx> {
+> +    fn as_raw(&self) -> *mut bindings::spi_device {
+> +        self.0.get()
+> +    }
+> +}
+> +
+> +/// A single SPI transfer.
+> +///
+> +/// A transfer transmits, receives, or transmits and receives simultaneo=
+usly (full duplex).
+> +/// A sequence of transfers is submitted to the device as a single messa=
+ge with
+> +/// [`SpiDevice::transfer`].
+> +///
+> +/// The buffers don't need to be DMA-safe: the data is copied into DMA-s=
+afe bounce buffers
+> +/// internally, since Rust slices may be located anywhere (e.g. on the s=
+tack).
+> +pub struct Transfer<'buf> {
+> +    tx: Option<&'buf [u8]>,
+> +    rx: Option<&'buf mut [u8]>,
+> +}
+> +
 
-How does gdb resolve the tricky part of the stack?
+I'd suggest to split out the I/O primitives into a separate patch and leave=
+ the
+device, driver and bus abstractions as a separate patch.
 
-#2  __GI___poll (fds=3Dfds@entry=3D0x7fff704df1f0, nfds=3D1,
-timeout=3Dtimeout@entry=3D1000) at ../sysdeps/unix/sysv/linux/poll.c:29
-#3  0x00007f536764d366 in poll (__fds=3D0x7fff704df1f0,
-__nfds=3D<optimized out>, __timeout=3D1000, __fds=3D<optimized out>,
-__nfds=3D<optimized out>, __timeout=3D<optimized out>) at
-/usr/include/bits/poll2.h:44
-#4  _nc_timed_wait (sp=3D0x55dd948a31f0, mode=3D3, milliseconds=3D1000,
-timeleft=3D0x0) at ../ncurses/./tty/lib_twait.c:276
-#5  0x00007f536761dda2 in check_mouse_activity (sp=3D0x55dd948a31f0,
-delay=3D<optimized out>) at ../ncurses/./base/lib_getch.c:171
-#6  _nc_wgetch (win=3D0x55dd9492a6f0,
-result=3Dresult@entry=3D0x7fff704df354, use_meta=3D1) at
-../ncurses/./base/lib_getch.c:510
-#7  0x00007f536761ea9f in wgetch (win=3D0x55dd9492a6f0) at
-../ncurses/./base/lib_getch.c:670
+> +    /// Executes a sequence of [`Transfer`]s as a single SPI message.
+> +    ///
+> +    /// This is the primitive that all I/O methods are built on; it maps=
+ to the C `spi_sync()`
+> +    /// API. The transfers are executed in order with the chip select as=
+serted for the whole
+> +    /// message.
+> +    ///
+> +    /// # Examples
+> +    ///
+> +    /// ```ignore
+> +    /// use kernel::spi::{self, Transfer};
+> +    ///
+> +    /// fn read_register(dev: &spi::SpiDevice<kernel::device::Bound>, re=
+g: u8) -> Result<u8> {
+> +    ///     let cmd =3D [reg];
+> +    ///     let mut val =3D [0u8; 1];
+> +    ///     dev.transfer(&mut [Transfer::write(&cmd), Transfer::read(&mu=
+t val)])?;
+> +    ///     Ok(val[0])
+> +    /// }
+> +    /// ```
 
-- gdb resolves source files properly.
+I suggest to expose this as I/O backend [1], such that SPI can use the comm=
+on
+register!() definition infrastructure [2], projections and views. Primitive=
+ for
+bulk and full duplex transfers can remain separate.
 
-- gdb only prints instruction addresses for wgetch,
-check_mouse_activity, and poll. In reality, the stack frames were
-created by _nc_wgetch (with inlined check_mouse_activity) and
-_nc_timed wait (with inlined poll), as typing `disas` on the inner
-frames returns the outer frames.
-
-  - poll is a wrapper function defined in poll2.h, which invokes
-__glibc_fortify(poll, ...). gdb says the next frame is __GI___poll
-with source code __poll.
-
-- Samply resolves _nc_wgetch and the inlined check_mouse_activity, but
-only resolves a `poll` frame even though it was inlined into
-_nc_timed_wait.
-
-- There are two compiled functions (and likely stack frames) between
-wgetch and __poll: _nc_wgetch and _nc_timed_wait. `perf script` only
-shows one [unknown].
-
-Do I have any conclusions? Not really.
+[1] https://rust.docs.kernel.org/kernel/io/trait.IoCapable.html
+[2] https://rust.docs.kernel.org/kernel/io/register/index.html
