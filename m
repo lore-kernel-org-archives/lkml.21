@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796843223;
-	b=5PzRSLKWcCM73zPQsQy48J6G7gv4dbzO0GNo4zx0wpLHYNrFiz3ES4iaVZcrjF+ihzdV
-	 rNF2NZfLtQWFR1AeoogbGnEWWEzZ6GUFc+PZcEZ7t7GogNxYisyQJxWAbBraUoSEfqlRm
-	 NQZN3aJ5LvjC0uK03+DO4ilkkcQNb7LBN1s1Ti2xk/bm9xLLznT4tNfL8tyaNltfJChwa
-	 7DKIgOa1o8mpXWwNFN58X85kwGhDtozhOiCeYj7I9FFjqKmJC2U31wp78TOxceGsvzgY3
-	 yHnTDI7mJ63DERXVc+F/PuNJUKzPZ2LlSbGLRpyMCK6AEQ6DEVXNya17wEQPPQO/gQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843223;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=nWXUMnXl2bl3hBsgYYXE+GlRi3sEzsSoDWoCLqeEDsc=;
-	b=3QEdq++leVC+RJaYa+VQiuf+2JsV0JXn3KQl7gurjqNTxtGAxDyMcInpIMrTm9TmFGzd
-	 0UVYkVmP1u+8xh0T1rphpS8mmxiwGU4E208EYdUq+comwo/mk8chjk4zoWh/Km84s8BoY
-	 ZMY0oBCkuRaIdQm3RbwjS/rg9mzgDlb9TUfnor4zEkHHos0qXsw3KxORU7Qc2CKceKnlu
-	 GAbVxXdywgyjc1l8FDFFjYk1hvh0YAmTYGToorTdwFnyMUfKaLYkqFaGAyztdMT35J+Ii
-	 lP/3w4Z93A6PpdQ1iPEXRD2EiAWH3i+/ZBRhrWuZAWSYQjDAstZKvaoCBkOs5vN31UA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SvUbjCnG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.5
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012005.outbound.protection.outlook.com [40.107.209.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796843420;
+	b=2cS2XcnxNBswG41fWIANnVWz+GEeXvQXs0p4Yjx7l7SPdV3CeEjMSdxG28rYP8Kr9MGA
+	 ZND6zvVJrL06nvcH5JG6yF+Qu3riBoanMeABSCz2GPHEW+4iqXK8cyW8hfJX4KUtZ15OD
+	 j83Zmrg1xa/wKxjczEFqlRS9pACMeHdnrJWKg9/sH8cn0DnfgQvq0eiHEhZNZ2xxmUKUo
+	 zR3PIiqZhXLe81/D+O97lr56XNdYxsSFWH63ZQxZHIoj8yC8l2YVyerb1ULFtjDGS9HAD
+	 DlhbXi+L0rzTp4DLRSWR0Ut1dJhkFQipwUECD8+EUqY2yVHCgbHdBfSdUbBU2K7ligA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843420;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Os8K+aWLAkGTVxv+BnmgAP1Id4/WxjP6S0igxaeSpxU=;
+	b=cbqraigELB01+RWteS4uawTUfoxqjkDXuwRitX61JaAzlSRKiF3sCYxSPi0hf+NegqSJ
+	 3u2oXhl9z4J07KlcVuQv3peaZ/9aSMm07GylsR/VJcqiWHFppX7Ffnh9UK/i8KwgFvF0n
+	 +1vq5ZJXbFqVEkQEXRsncw5LFp/3VZ5n830G8523psVDTzvicNyFsheH8IujIcDqOEUSx
+	 OLLX0gXkNzL8DhaZjF/ENDofYADIBWDV6RQUeOciEiB0MEtjZFxVQzFBzGX4hzkWMKYsD
+	 wv68kKO0fpUZEN+ITG9E3h9B8jT6UzAJ3HUnWIyIZeiYVfspUdV69YOjurgx8lYpbDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8bOYkMy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18FA6606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18FA6606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E211606A31A;
+	Wed,  9 Dec 2026 19:10:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SvUbjCnG
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ELWDIequIjP7o4msGRX5Fua4l3deoYvGRa/NV3zcpljZ4PR2siCiFETVtbUogvynD0cKkP8HX1aGheZSiA/dHx3HMPqEn1Vkg1cDOua52r7qyiuu3EhmCgIUbhC/lmCh7R3LV4xVyMy9jcGpMwmdGKjvYYaWaj2Cats88zdwoBpmOf4002+lmYOSqJYjjVv49DaiPYmOcBafjnq86amx/G9GgRYiY8HJIrM29c71GcMz2zhSbS+fTbp8U3eXDim58vqzy1uYjTj/xBWuQhcqvWrm/wYXgYyb7EqeMBvmeNSeDC5/ctIJv/Rv4aWzAlFPaxFMIjkgICLwEI6L88EV4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=nWXUMnXl2bl3hBsgYYXE+GlRi3sEzsSoDWoCLqeEDsc=;
- b=Pk97dLUQi4S3ylswUVi15N8cMtZdhKvKJw8PbvROf4mz1ldxHkocXBDklIs/0tKZSakm3GQRc0XWaY7u2omrHGPAqpZZcZEZ27waDYTiLEasa8lqjHEsiOnEMN9mDH15KDpolfbkWVdE6iiWAzACIR95JhVNlb3jVnLPW6NcQOJJ6BfMgeegHqSGFaeer6iuhusfVs+gUFw9Fg2qVDVmwyJ+jFFX+dkkX10Uv9UJ5ZK9XijzAvhv2Yu9OE31KlZJHiWvEzgQ5dnf6Iv18ARp3uarh3fz1cxKNzAlFqeyE5QTfjdMK0HOaoCr93Fd7OCyusGX2DwTkTvNvNK4TFwEmw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=nWXUMnXl2bl3hBsgYYXE+GlRi3sEzsSoDWoCLqeEDsc=;
- b=SvUbjCnGTJOHrN0jF+F4dVuea5x5L4peMN5ztHQ5EFxURIqESzIl7XJV+MpVwmswlgzU0dLSJIAUMGhLr6pKI4uJ9Oqb/lCUBWtlfABboFA2hL2H/bLx94MG/Do/xVQgSu4Fm9FQNWX6LN72BMDSsMtx8dCYeUpEE+talaeujH8=
-Received: from BN0PR07CA0028.namprd07.prod.outlook.com (2603:10b6:408:141::27)
- by PH0PR12MB8125.namprd12.prod.outlook.com (2603:10b6:510:293::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 19:06:57 +0000
-Received: from BN7PEPF00000091.namprd03.prod.outlook.com
- (2603:10b6:408:141:cafe::4) by BN0PR07CA0028.outlook.office365.com
- (2603:10b6:408:141::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed, 9
- Dec 2026 19:06:57 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BN7PEPF00000091.mail.protection.outlook.com (10.167.245.69) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 19:06:57 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:06:57 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 9 Dec
- 2026 13:06:57 -0600
-Received: from [172.19.71.207] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 9 Dec 2026 13:06:56 -0600
-Message-ID: <f1fa2592-c531-9708-c7fe-b48822fc9843@amd.com>
-Date: Wed, 9 Dec 2026 11:06:56 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R8bOYkMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25E01F0092B;
+	Wed,  9 Dec 2026 19:10:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796843419;
+	bh=Os8K+aWLAkGTVxv+BnmgAP1Id4/WxjP6S0igxaeSpxU=;
+	h=From:To:Cc:Subject:Date;
+	b=R8bOYkMytDug3PKOQGfJeZuAUGI490K1dKAeXhc3YBpq6NHGaAAfp6mflkDdZwRIN
+	 iKRb38+lSeX+Io/MmigFzrdd2d+Uunl2TIwYcBMT28GdcxY5SY879hAXogTvJYVRYW
+	 SW0o1kTrF7q4gghLzPa2KKMyMoyLL6D4vrIXhIANK2Ihth+7Zx4Grm2FUFRuOZALyD
+	 RC8xH2uvrC1YqWKGxvI/Kh9Bbr/QPOGDoGJrRps2gS80sOqHrRlabetZhEby1rirDu
+	 IJZINuU33c6Ch/k/ThBD+RKeK1FohqYBhfcbGdcSEfeMIB70RH6wDmiFe5fC4HEL+b
+	 3BIpiobP5QrUg==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>,
+	linux-perf-users@vger.kernel.org
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@kernel.org>
+Subject: [PATCH v7 0/5] perf annotate-data: Cache the per-instruction data type resolution
+Date: Wed,  9 Dec 2026 16:10:07 -0300
+Message-ID: <20261209191012.27403-1-acme@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,93 +64,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.11.0
-Subject: Re: [PATCH RFC 0/2] accel/amdxdna: Limit cross-process queries to
- CAP_PERFMON
-Content-Language: en-US
-To: <shyckless@gmail.com>, <ogabbay@kernel.org>, <mamin506@gmail.com>
-CC: <superm1@kernel.org>, <linux-kernel@vger.kernel.org>, <max.zhen@amd.com>,
-	<dri-devel@lists.freedesktop.org>
-References: <20261209-amdxdna-query-perm-v1-0-1eef72bd1564@gmail.com>
-From: Lizhi Hou <lizhi.hou@amd.com>
-In-Reply-To: <20261209-amdxdna-query-perm-v1-0-1eef72bd1564@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF00000091:EE_|PH0PR12MB8125:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5890e957-cb93-4901-a24a-08df562798c3
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|23010399003|1800799024|36860700016|11063799006|6133799003|261009223027099003|261021121427099003|261021123027099003|18002099003|22082099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	vq7+S4DmUkqunmGd0U9dC2RhwnOZGFAPUfgNmQt56Y+828twUODtuj40g9wGikuK+XSc0mDG0maAqFVyIt2rBWMMJ6HJjMWyszfRODaa5w7aOq39m90OuKB2XoWZ34NyMYUVZsvvCIXYEDm1fq7lG+5DpjVvhSSBQO571azxO90qCyO1SflRGoNMd32dqWkyvHAQdgxhCizCJEGgfEKif4CwVPcy1pzCvDWy6WKY3X4duRkgyOga1yUq4iQa7iB06qrLdllNbZtZ5mLxlEgS0B+6Yb7oQ+BIow28DMdgrh8b/xyiKWbllzIUsSGWcBTS1uujJSKlqkM10mSQh9YG9l3PoX6kYXryuhBR3lBdSm6nUSJRZ4OqQBuu0GGW4RqCguiYoqeXxDVrb97smmNQs4HtliOXII7pJoQ3ffq3/F3QPB+dy6u0Jig9PtrijvIHH7uy1Y/YR+y5UNzxZEdmL8YwtjkEThAbxRAX17beJRg1cBspXzpTRZLHPbXtH/vD9nPyZDj1eVcRfLijznctr20mLRMLaD0WYpCwE11B820JldD8cAWY1c981nKS/M5Wv9hs5E7LgeDRSg0frmpspTdmlTfK1Dg4GPQ0PlOgdG8tP0MpZDVVBcphTt10DE+QqyEEDjJU4aH5OAyn7KWKlATXPBlBfIMfURq7dK/KbtvaSzYoYEhwK2Vc78SzFXzUf3olt1ImVIXeDH5PvT2esA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(23010399003)(1800799024)(36860700016)(11063799006)(6133799003)(261009223027099003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	knV4J4ASW4G7SV1yQ8en/8gLOsKS9rAbOX19dzyH/sVI0j2DxNR0D0hurCZ0fLOY+XQWakdOSGXgP/UjYR3o9IjtpUpLP1C9+uReSVPOFxMB8WkMTGehg/uQB/035sGixBdvg6oVClhzJirmQ3LuARcIXrYwmy7R9XkrzY7mrS2z575kWQQRJPROE+j5PfSBaQVqSeqixneTO4/sgCYyiJf4gVZnlow/5O3HEXs4tTFlpjr5lbRoul6eKCkZSy0o5JWx5dDLTig8eHsn8vE4tkm5/ERkP0jsu79L8YCbXvjxGMgTm9a/c4SjIkVMtop/Ln4JOUeftMsPMagqepwjgno8jlIMwiTeFfnFkhH62gF+D3EeG80cAhhmqCUmVPeVyYOCreGlsWxkrUD+iB2/nhWAGY9h6DKVapF1jLE7nsn8Wacx1CXKXtoPSVnzaLB1
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 19:06:57.6146
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5890e957-cb93-4901-a24a-08df562798c3
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN7PEPF00000091.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8125
+Content-Transfer-Encoding: 8bit
+
+Hi,
+
+Five patches: patch 4 memoizes the per-instruction data type resolution
+in perf report/annotate, keyed on (dso, ip) - the walk is a function of
+the instruction, not of the sample, and the types it returns live in the
+dso's type tree, so every map of that dso can share one entry.
+
+Patches 1-3 have to come first.
+
+Patch 1 skips the standalone lock prefix line llvm-objdump emits, which
+--code-with-type counted as an instruction with unparsable operands.
+
+Patch 2 fixes the code-with-type setup of symbol__annotate_fprintf2():
+an unchecked NULL map and an ignored map_symbol__get_arch() failure.
+
+Patch 3 passes the annotated map_symbol down where the resolution goes
+through &he->ms while the disasm line it is handed belongs to the symbol
+being printed, which is not the same thing in the annotate browser once
+it navigates into a callee.
+
+Patch 5 adds a dtype-cache debug sublevel: --debug dtype-cache prints a
+utilization summary (lookups, hits, replays, entry counts) at session
+end, written to the debug file; =2 adds one line per lookup with the
+event, CPU, (dso, ip) key, sample ip and the verdict reused.
+
+- perf annotate-data: Skip the standalone lock prefix line
+
+- perf annotate: Guard the code-with-type setup in
+  symbol__annotate_fprintf2()
+
+- perf annotate: Pass the annotated map_symbol to the data type
+  resolution
+
+- perf annotate-data: Cache the per-instruction data type resolution
+
+- perf annotate-data: Print the data type cache lookups
+
+What changed from v6
+(https://lore.kernel.org/r/20261209171843.19834-1-acme@kernel.org):
+
+  - Patch 5 only, patches 1-4 unchanged.  sashiko reviewed v6 and found
+    six issues, all in the new debug mode.
+
+  - The summary and the per-lookup lines go to the debug file (stderr by
+    default) instead of pr_info(): in the TUI the helpline swallowed
+    them, --debug-file did not capture them, and a line printed from the
+    browser refresh deadlocked on ui__lock.  The doc is updated.
+
+  - perf annotate prints the summary itself, since its session teardown
+    is skipped in non-debug builds.  A delete with no lookup stays
+    silent, so perf diff's startup sessions no longer print zeros and
+    its files report the combined totals once.
+
+  - The per-lookup lines are off with --debug type-profile and the
+    summary needs a positive level.  The event name now comes from the
+    caller: hists_to_evsel() is invalid for the hists embedded in
+    c2c_hists and block_hist.
+
+On the redis capture (560k samples, perf mem record on i7, userspace and
+kernel types) the per-CPU data type report goes from 20.0s to 7.2s and
+--sort type from 4.8s to 4.0s; on the kernel-only i7 capture 26.9s to
+9.8s and 7.9s to 6.9s.  Reports byte-identical to the uncached build;
+the data type, annotate and TUI tests pass with and without
+REFCNT_CHECKING=1.  v7 only changes the debug output, the measurements
+are unchanged.
+
+Disclosure: this series was developed with an AI coding assistant.  It
+read the resolution hot path and the annotate browser call chain, wrote
+the cache, the stats replay, the map_symbol plumbing and the debug mode,
+fixed the findings of sashiko's v6 review of the debug mode, ran the A/B
+comparisons, the identity checks and the REFCNT_CHECKING=1 build, and
+measured the per-instruction repeat counts.  I reviewed the code and the
+measurements.
+
+Thanks,
+
+Arnaldo
+
+Arnaldo Carvalho de Melo (5):
+  perf annotate-data: Skip the standalone lock prefix line
+  perf annotate: Guard the code-with-type setup in
+    symbol__annotate_fprintf2()
+  perf annotate: Pass the annotated map_symbol to the data type
+    resolution
+  perf annotate-data: Cache the per-instruction data type resolution
+  perf annotate-data: Print the data type cache lookups
+
+ tools/perf/Documentation/perf.txt |   8 +
+ tools/perf/builtin-annotate.c     |   6 +
+ tools/perf/ui/browsers/annotate.c |   1 +
+ tools/perf/util/annotate.c        | 554 ++++++++++++++++++++++++++++--
+ tools/perf/util/annotate.h        |   6 +
+ tools/perf/util/debug.c           |   3 +
+ tools/perf/util/debug.h           |   1 +
+ tools/perf/util/session.c         |   1 +
+ 8 files changed, 553 insertions(+), 27 deletions(-)
+
+-- 
+2.56.0
 
 
-On 12/8/26 22:36, Suyuan Wang via B4 Relay wrote:
-> The hardware context queries and the BO usage query of amdxdna return
-> data about every process that uses the NPU to any user who can open the
-> accel node: PIDs, command counters, PASIDs, heap and BO memory use, QoS
-> settings and firmware error state with program counters.
->
-> These patches limit the data about other processes to callers with
-> CAP_PERFMON or CAP_SYS_ADMIN. Other callers only get the data of their
-> own process. The caller's process is compared through drm_file->pid
-> rather than client->pid, which is fixed at open time and can be wrong
-> for inherited or passed file descriptors and after PID reuse.
-
-Thanks a lot for providing the patches. We already fixed this in out 
-tree driver.
-
-https://github.com/amd/xdna-driver/blob/main/drivers/accel/amdxdna/amdxdna_drv.h#L350
-
-We are working on upstream it.
-
-
-Lizhi
-
->
-> I'm sending this as an RFC because it changes what existing tools see.
-> The XRT SHIM uses these queries for its hardware context and memory
-> usage reports. Unprivileged monitoring processes will no longer see
-> contexts owned by other processes, including those of the same user,
-> and a report may then say that no hardware contexts are running while
-> other processes use the NPU. Privileged queries keep the full device
-> view. If you would rather allow the same user, or keep the queries open
-> and limit only some of the fields, I can change that.
->
-> Found by code inspection. Compile tested on x86_64 (W=1 and sparse, no
-> new warnings); I don't have a Ryzen AI NPU, so this is not tested on
-> hardware.
->
-> ---
-> Suyuan Wang (2):
->        accel/amdxdna: Only show other processes' hardware contexts with CAP_PERFMON
->        accel/amdxdna: Don't report another process's BO usage without CAP_PERFMON
->
->   drivers/accel/amdxdna/aie2_pci.c        | 11 +++++++++++
->   drivers/accel/amdxdna/amdxdna_gem.c     |  9 ++++++++-
->   drivers/accel/amdxdna/amdxdna_pci_drv.c |  4 +++-
->   drivers/accel/amdxdna/amdxdna_pci_drv.h | 14 ++++++++++++++
->   include/uapi/drm/amdxdna_accel.h        |  8 ++++++--
->   5 files changed, 42 insertions(+), 4 deletions(-)
->
->
