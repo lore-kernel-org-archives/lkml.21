@@ -1,115 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796831398;
-	b=XMyOG9ldJTC/Fx9jRUrkB2P2rKahO+EbRss89pncipoCUdsP+/YpSbklLVl7SR/+sZEJ
-	 mkUu3b4eLt7sWBhaFRxEnJRGwqj1z/sGuPnBqk59+yiFWepzUxjaeWQdPeEVm+Z0uOd2M
-	 kbezM2RVJ2FreZSGP6u5nuyMlkx9XgY+2O0zyOU2tuGLjR0G8UG2qWe6WhX9idIuKMUIY
-	 4M+ckuqU6pxK8mxU6ByseIrsx7+ZRZ8ri38F0kt4vnJrXGcvqi90mAia7MTVwtVS1lH+N
-	 91HHDvZqnV8oPoiO3IIRynZovENPjeMQoUuputg+fSw2pAA7xSNkDkpaaiO5nAbMqjA==
+	t=1796831415;
+	b=Qer1u1U3SzN1rPAkIQw5Wgtj/hfysCg3dmxbPG94yFeoB6LemtgBsNTBd8AY7fSGWe+T
+	 KqWPpR9uf7Y2DrKxpM7Ahkce46kWR9Hz6VFHzoMwPqI52YXViJijetJHa71VyGnlESOhi
+	 6KZmygx/ESZa6JiQJTYWjlzlqYWWT5OjeHsk5ZNza+/vGgjRdh6rIQqrpAnnpd2swq+mB
+	 9i0PsS8uVnA6TYk76ZA43jmTIOEZmJa+Wn+Bo0q+VPhdmZydDagmMTYwAhgG22276yF3U
+	 nIRsOpq26eW+iLfBhR5D+0kBNut059wXLhW7pluOfm8Ho/UzpC0X1Xn4XVqLrm53xBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796831398;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=9RjyjXwJ/RwdTNkmW1q1ygVHK0NRVkdXIIPw3Jj5Lmo=;
-	b=CFO5nYRHU6PfaWNVj/UbXkKFzrp2vRkGXaglIWoFNuxZCIKr0hw94DWwjRIs3rFp8r/y
-	 IzC+VDegqiV1wKF9zfAQf3GjkScpfv/0am1V0lTgAEGULUzNaXNWsqkTgT1mTJYQNhaEm
-	 I59xX4kgQ2HoYvngXzY8+4bL+VcZS2tSh93tlPkwr4AgV/abUm7horpNX1F3V/dEEJu7n
-	 EouFhzVHnr9xUUsVjmvAvp6AcdL0hXS+eXhfEubN6UMvFzvakRQe1cP8OlpeeFjOiFdr9
-	 Fa4jYqA8MkxmGF58dwyhC/Hm8C5d1zLsJgLgY83ena+FwDIuYJRzxdhCIardnaP/9ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796831415;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=yxwl5tcTdoWYthNL8rBg9rj3GsyN5uJt4gA2vP3gD9A=;
+	b=0gPs+qeM1dE9U45p+/HjRDGVY/AD7hZ+RroOAgo6+ZWWNETvbXJ4E/HBFiresId0SyxJ
+	 GH+ghDvacL7ow0M85RU6hKnuScVKKzjDY708SEoVVl/pc6TgwvT+/lwbMjPCfMXHEp2Ru
+	 XQxPTvoXLqACwgqsgwC8l/KCr+tMmNYoQ5tCE8az1bA8dX5Ws1u5zUg/anevuCMga5NXe
+	 0Dokwsn2c1CvwMLmSGcheXR0nMMBrigKBIabby4pqBGM96WSE3AoTtUThHPT7Zo3iZ2tk
+	 j+VJT+QX4PGxQtw8Y3xST39uloDRIIvJFaRw+ld5FbuvzXu5Oxv7XknR4chzYY7okmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EXRIMe17;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f2byCi49;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Qjsb+uCb;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nNt+2zQs;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C40606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:49:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C40606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946CB606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946CB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EXRIMe17;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f2byCi49
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FeaYx3665755
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 15:49:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=9RjyjXwJ/RwdTNkmW1q1ygVH
-	K0NRVkdXIIPw3Jj5Lmo=; b=EXRIMe17b5ZUiCcLzStBkr9puJtGaBSNQ83+UZ+X
-	4F7fL6VdmUj5SwwoNedOVNBc2TGcd/RN1SlvFeXwDQaXCrFn70n47IQRU7AhPzbV
-	TifFkrsHV6Sk4AB4kw5VLzZ0rAU7hycYQz5Vp0EC2TiKK473z9accq6zZOVR2e+d
-	4zcWOyonIitCn3uB9960F42kP8UaBFTdfz1xTROgE/TiESRWdBSat/lXJ/N5Tqc+
-	ydPLUSSCLMtWZaFbIo1IQt5Am6lub+xaM0qvRlUmTrsB4WEDzBQBJSX+0O2cwf5H
-	01QAMjMYgN6BNU+QgiLgDLX3EAB83cU753TsJxifoT154A==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jev9abh1k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 15:49:56 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-53639e47be2so18202051cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:49:56 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Qjsb+uCb;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=nNt+2zQs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796831413;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=yxwl5tcTdoWYthNL8rBg9rj3GsyN5uJt4gA2vP3gD9A=;
+	b=Qjsb+uCbAdFywfRnxzLXhyp2Kk9+peLWzXI8mFCYPgN2IT0HpyHsXbjzt+xBrrjVCf2t7d
+	hgEXo1ta8f+oTT4g9XtcXiLIze1I6jlcH2v0f/lShoJghDNPNX/b9aWeE3Ta4SEsPKSqu1
+	LcLHXgUZVGzwD8TipedJE6p859fjxSQ=
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com
+ [209.85.215.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-576-Pg4YFij7M1CloVAQFfoKug-1; Wed, 9 Dec 2026 15:50:07 +0000
+X-MC-Unique: Pg4YFij7M1CloVAQFfoKug-1
+X-Mimecast-MFC-AGG-ID: Pg4YFij7M1CloVAQFfoKug_1796831406
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdd97f89731so580154a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:50:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796831396; x=1797436196; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9RjyjXwJ/RwdTNkmW1q1ygVHK0NRVkdXIIPw3Jj5Lmo=;
-        b=f2byCi49De6AU3IxbLVsG6MJaL99eEpYIFTFoe863e8v3QmvXDltS02MT+iQkBT9RT
-         RnnLA3/PeqWPNJvMZM6G6d/ACeK+00ejSEj9jLQL8SA2RUdDK2AgZEls5EASwjg164By
-         0/UPTPEzlRqRrplpQlbYS8fssA6Tt1nLU+7W77KoLhBjphQntrDX8KcVwaxU67OwsK2q
-         7ktWon8dmCDjcjI6wFxf+I40FGDXgaH/m5A5v3lZt2tn106XiMMb9kaMw+uF2rPoAopM
-         4HtkQqh4uj7qjsSISEnE2gR+FSV0gqQGh8rKO8U84SQx2axETV4HllAAmRUyJakGsvGI
-         MCkg==
+        d=redhat.com; s=google; t=1796831406; x=1797436206; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yxwl5tcTdoWYthNL8rBg9rj3GsyN5uJt4gA2vP3gD9A=;
+        b=nNt+2zQsSbxJWI8bvJZXnOKJRi7yrVgbSYOQeHetyzvBiCT3D4jLiFk9/Zl5O7i07/
+         6Oay1aI1V6CTf0Mv8BW7mJA8u6CCAnRFeT/su6+V3ly2jifth076WgRK/B32pgdFygtG
+         AyOrmC1kFzFCOebalVrFMRrheEnp4ZWmglvFrwxQgILjxbANwN5THeZcWXiaCp02xKRq
+         +zg8VshUryLs7Au+JCb5SOsFqMELbU5CTM/Sv7o/iDmFuJxzSLfDl9421DfCIWS02T9M
+         CQMTjy7q33hb0Rjq6SJjCniwGXg5WJYg2iMYSpy5X7BDAUrg+htXeJenFVdXHsssSTF9
+         tiAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796831396; x=1797436196;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9RjyjXwJ/RwdTNkmW1q1ygVHK0NRVkdXIIPw3Jj5Lmo=;
-        b=MGaViXiCmh2qP8HcT4fIJEXL+vRPYcTXmxOarMCLEMFo9WUBex2X5W8E7O8OrOaD9q
-         XPz+6ZDuuOGf0ThUMvB2MQ9MUtpTp7T20PzuEgem/oNx3qemikYkK13DoaElfon2IHNe
-         K18/50i5Ujmb+V5ZjMpdgqr1gYQyERdr30Te0AML2OsFh/34VyUfKVVP7sgWSEPgxejr
-         eVwt2p2IsgA1ObqGOVoLL1scb+8RcrxVNxQi+euMTAg9FickhTAEt/v2OsbrL3+pDj8v
-         JPAtBdRX4yVtzBBtsckphdt74Fitx+by6QLbcJqeCo5YHr4LUpivIyO1cgpQUXs1IEco
-         3R+w==
-X-Forwarded-Encrypted: i=1; AL+hErHO5EwgFLTVl1+S3xekJTPYAHI9SEPBNhsJWNsrsS+IKmawOTvhGVz+OUIv8As9ErUni2iAp/gIjZe+kIg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJfnsSy5pKBsS6dxC8dPKav2CqrLVfKaiQ9uxH8fON+wCPpCLI
-	ReY15p850AMKz+0fSY7m7Qk4F+zlZTTngeYUKGHOk2tkBB5QwtXUgxdjdbJj5SapMQyNswvcv7G
-	mAgQGahv+F1pxkJHzDW1Y/WS9sbe5KUnrmLv0X7W4wCk60E2+WNRflXt6zc/itHHYaKo=
-X-Gm-Gg: AZFdTZdBq43Gbbam8+bsvgC1CjRxzg5uG2pr0P6Gv3qKU97HSD2KGjtlP038qexORkl
-	dBZVE4ACvvzFGVeFP5FRn2QzaHk6t84lMYEtD6A2EctyCV+wHD9HJNk4Sfjt9+n5QP/T87qDJzn
-	+Z8VQwrodQEbMhvC7andRzwwNqj3a38sq4zdBbTHrcAsURERMTLd3jl9LEqZZPhcK9WV9p/+/oU
-	8RKhY7P83fVwSMqobqLSvW4fjVUMvPINgkGjEK4F0+ZSfHxuqbZIZUXWLOKV/r+btNFoAwBYHYv
-	cUhLMdn5XpzQ4eob8sGFnQiva/bisxTMl0sMpJgOANmOIqo5MkzpIQdVY/CwTUlhj8BE2NvUy+n
-	/EjIvo+Ku3NyQ3uLLxutE+hA0pWBYlZrPWRZY5K3EdmbBlnI0FS8ASWeihRETBA8+O4na
-X-Received: by 2002:a05:622a:4d96:b0:55d:3669:e04e with SMTP id d75a77b69052e-55e7da151d4mr42179931cf.22.1796831396031;
-        Wed, 09 Dec 2026 07:49:56 -0800 (PST)
-X-Received: by 2002:a05:622a:4d96:b0:55d:3669:e04e with SMTP id d75a77b69052e-55e7da151d4mr42179451cf.22.1796831395424;
-        Wed, 09 Dec 2026 07:49:55 -0800 (PST)
-Received: from mai.linaro.org ([2a05:6e02:1041:c10:2e9d:5648:516b:2d75])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d3ee92sm47317555e9.1.2026.12.09.07.49.54
+        d=1e100.net; s=20260707; t=1796831406; x=1797436206;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yxwl5tcTdoWYthNL8rBg9rj3GsyN5uJt4gA2vP3gD9A=;
+        b=ZjilIo1Qr3JUhTSOAoP6baf96jRrpi8FXCu39PDlik1PF7EOBAwgUDKdaHe2cDOKO0
+         z5xsX6I+QFU2qCmgdqepGEci4TrayeAumSvUPT5zcwlgZY7Zn/KiyCl7q4oYcDdFBFEj
+         89kASpYpxL4TTxr/Ts/nqZWv97ZRkg8GNTpuMNPW+QWL7HdrVHVYy0rtbwVh1qds+/NM
+         1LGfzDWHtHjWvHIXim1LzGB+Xo0DtWXaGQbgAG5ak4qu0Ag3kmzfNjAv4ZbLBtFa2xeU
+         RuJStpLAWsvcm+vOHseowCjZH+rGZjJ91c/KHe6eapkBprMAZzUncZR0lA2SR51VzmVC
+         XfSw==
+X-Forwarded-Encrypted: i=1; AL+hErEwjpVgwM9uoNZnn/yWVBiGtT3RcHaffbgt1kGNBXCHVeB9/0BD5tSxLXZJoV4BdLJeOf0c78/0qcJCxq4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHudOAShcDGbqaHSVVfm1uHn0wG9eKaIwtkOAyafY822MGRqlsK
+	Wt/QSWWgFeKMZMciEkanlgCjbf00+Ydim8tqCew1vs8y1fEawtKJ5PKVpOvJWZsMUrN+nbvy6Mo
+	iOBPJ2WjwWpqDApYuqVH4hEnuZfK43fLCEo78r1Uwxyl6rQTMYaRXBE+8tSV+TCE1Dn3h2Z521Q
+	==
+X-Gm-Gg: AZFdTZcE+guitB/3ZqLzKj9wwRhZYQmzqQnQ88cwOVoY/6u2wCDz+HaM2XRaff0vVAr
+	hMIbZx7mf6QaoFvN/MmrgGFz9zvILPMDNyhjwg/MYM36XoMYUA5kNDUH7jrwxoFCMX2eYY+6ErU
+	aDYDJXMNqrF7nK1/YEdXN1tStKeehUt+I/ibi5e+skleamwBwTw6M+D0OaiG5Dl2KSbr8uYyvzR
+	DHaaXReNky/l/3RyQhDT0IZcwr3uteKA7iCnzJPfJAMlFh2k+Df/Pc3P0yG3FlajvCXwFczNfpf
+	dC+P9IKwTnyEDOkMep8HPTv+ITbYx7ah1jjz5LA/CnxAOZz4Uy3r2Uq/pj8FZIJJz6KXHT/f0Dv
+	ua9RR9ZtKD017CfXT/gyaXfJFB4yLnfSDXY8+rKv9lwtAN58F9dluDLJKGiCbtUmtELji1uybHQ
+	==
+X-Received: by 2002:a17:903:1986:b0:2f0:446a:dd3 with SMTP id d9443c01a7336-2f42c58b84amr24669765ad.37.1796831405890;
+        Wed, 09 Dec 2026 07:50:05 -0800 (PST)
+X-Received: by 2002:a17:903:1986:b0:2f0:446a:dd3 with SMTP id d9443c01a7336-2f42c58b84amr24669515ad.37.1796831405190;
+        Wed, 09 Dec 2026 07:50:05 -0800 (PST)
+Received: from [127.0.0.1] ([2401:4900:1cc5:ceb6:4d13:1e36:63b4:36c0])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5867sm19274065ad.18.2026.12.09.07.49.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:49:54 -0800 (PST)
-Date: Wed, 9 Dec 2026 16:49:53 +0100
-From: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: rafael@kernel.org, daniel.lezcano@kernel.org, rui.zhang@intel.com,
-        lukasz.luba@arm.com, miquel.raynal@bootlin.com,
-        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] thermal: armada: select REGMAP_MMIO
-Message-ID: <axl4ocLqwDr_O125@mai.linaro.org>
-References: <20261130130142.78229-1-hppiscas@163.com>
+        Wed, 09 Dec 2026 07:50:04 -0800 (PST)
+From: Mukesh Pilaniya <mpilaniy@redhat.com>
+Subject: [PATCH 0/3] arm64: kexec_file: load EFI zboot images directly
+Date: Wed, 09 Dec 2026 21:19:46 +0530
+Message-Id: <20261209-zboot-loader-v1-0-a2965470b6f1@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,50 +112,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130130142.78229-1-hppiscas@163.com>
-X-Authority-Analysis: v=2.4 cv=aLVlOr9m c=1 sm=1 tr=0 ts=6b1978a4 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=Byx-y9mGAAAA:8
- a=Yhi1oHZ5zbdxLsb3pL0A:9 a=CjuIK1q_8ugA:10 a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-ORIG-GUID: N-qxEkqvGt33YHVm_P5bVmolr9-byOPD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX9WcLNDWIRNFt
- /nqdSDa/YSKFA+TcxTsNc91qY/6BTXMq+5+pS0iKkaz96ZePmIxx8kRL1kMM9thKeN42s6A8+vz
- ok4wqtrIbEXcTkFNqsjyTS78BTSPgfZM/7JMQQDj8TQRwBagHBJPL0E1R5AV92PsJ2Ab9hN2gDc
- xZfIOeBi7WctC5Bn0IDk15ZeIKGhrGDduAMMPWx57kMzx95ZyucX1GReCmA/2iDkU0iXhHWE62s
- Uhy4PEpo+awLjwq8IyaP31YKwFbuCU/eWesXMqx0eek8dgeLeWl634mF6c+OULg+Uu2R5t5U6aB
- 1kv0oozc9vfWrNaBPkQ9ddiOHzVTl5R3hAGFIegh7tv4AlBDesNJooJ/Uk3l7AG8Qu50e2labw7
- m/BykiiSenCc9hb1am0FuoLaV6ysQIuzFFRFRinNOz0MHxuwTuRIgawTfGrm5yeIZgr19zfsmNy
- XtbNl7sovfTUM64i5Rw==
-X-Proofpoint-GUID: N-qxEkqvGt33YHVm_P5bVmolr9-byOPD
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1OCBTYWx0ZWRfX3cqdEX+8Ds1Y
- LriQJyIBsMRja6A+SarjuEG60OYX/Bm0OtroRfbbOpQqTlrHptNaJ4K2rkniJlG2P5eUVtbe6qt
- z/29eRcKzABrGCivYMrzdb31ZN8o7VE=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 clxscore=1015 impostorscore=0 phishscore=0
- bulkscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090058
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ5EMBRG4VeRu54mV4UMryKz0PqZK6LSIkK8u
+ 45ZfotzTgrwgkBVcpLHJkHcFJG+ErLfZuqhpI0mzbpINZfqMM4tanRNC6/AWYn8bQq2TDGZPTr
+ Zn139+TusZoBdfg+6rhsAC+62cAAAAA==
+X-Change-ID: 20261209-zboot-loader-e039e58b60c0
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
+ Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
+ Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ kexec@lists.infradead.org, Mukesh Pilaniya <mpilaniy@redhat.com>
+X-Mailer: b4 0.15.2
 
-On Mon, Nov 30, 2026 at 09:01:42PM +0800, Pengpeng Hou wrote:
-> armada_thermal.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but ARMADA_THERMAL does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
-> 
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 3d4e51844a4e ("thermal: armada: convert driver to syscon register accesses")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
+On arm64 with CONFIG_EFI_ZBOOT, the kernel a distribution installs as
+/boot/vmlinuz is an EFI zboot image: a PE/COFF wrapper around a compressed
+bare Image, with only the outer PE signed for Secure Boot. kexec_file_load()
+has no loader for that format -- arm64 only understands the bare Image -- so a
+zboot kernel is rejected at probe with -ENOEXEC and cannot be loaded. Under
+Secure Boot, where kexec_file_load() is the only interface that verifies the
+signature, this leaves kdump with no crash kernel.
 
-Applied, thanks
+This series adds a kexec_file loader for zboot, following the x86 bzImage
+model: the whole signed file is handed to the kernel, the outer PE signature
+is verified with kexec_kernel_verify_pe_sig(), the payload is decompressed in
+the kernel, and the resulting Image goes through the existing arm64 Image
+loader. Both formats Makefile.zboot can emit are supported: gzip (default)
+and zstd (CONFIG_KERNEL_ZSTD).
+
+  Patch 1 adds the loader and the CONFIG_KEXEC_ZBOOT option (gzip only).
+  Patch 2 registers it in the arm64 kexec_file loader list.
+  Patch 3 adds zstd support.
+
+Testing (QEMU, aarch64):
+  - gzip zboot with signature enforcement (lockdown on): the signed image
+    loads, unsigned and tampered images are rejected, and a crash kernel
+    stages (kexec_crash_loaded=1).
+  - zstd zboot: the image loads and a crash kernel stages; the signature
+    path is shared with gzip and unchanged.
+
+Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+---
+Mukesh Pilaniya (3):
+      arm64: kexec_file: add EFI zboot image loader
+      arm64: kexec_file: register the EFI zboot loader
+      arm64: kexec_file: support zstd zboot images
+
+ arch/arm64/Kconfig                     |   3 +
+ arch/arm64/include/asm/kexec.h         |   3 +
+ arch/arm64/kernel/Makefile             |   1 +
+ arch/arm64/kernel/kexec_zboot.c        | 300 +++++++++++++++++++++++++++++++++
+ arch/arm64/kernel/machine_kexec_file.c |   3 +
+ kernel/Kconfig.kexec                   |  16 ++
+ 6 files changed, 326 insertions(+)
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261209-zboot-loader-e039e58b60c0
+
+Best regards,
+--  
+Mukesh Pilaniya <mpilaniy@redhat.com>
+
