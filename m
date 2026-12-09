@@ -1,81 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811326;
-	b=R9xIlE+ARjzc5DV+DMeXS9semW62P1LwSIbTqBPWoMHg9qHzGhjGtP74U/krLRg1t/iQ
-	 Nlc6jr63Xt5KopWcMGqaGRBur7UOMEyflhje9zWJkYupVGn4iSSJfH4Ja1T5bP/Qp4dvM
-	 XgVLCoCdIcmIq7kqERgTUWEIGqQBXxjtj3MEacy0iKM+G/1HDXXNTFZUZvjIbLZ+qAAHX
-	 4bwuOARbHzLRShrA2GTqgtAsxxz8FS5e3CXybRQ3amQm/XzV0hGdXX//As3/pyM89INhv
-	 Z4grUbpT5ZaAk51R7xOnLBD8mP1bKR2QXw2HxTCSBIAtq8lHP60A6ab4514cYRWSLag==
+	t=1796811349;
+	b=x8QpPvyFJp9a8EfBNk5bZm39ZigSe4bUQmXmod95znRZSwFkEKDW8/OVOs4QsVt3ITnf
+	 /qoO0PKGj0M8jSvzHntosJuPNsyg9lPxcHkc82uIwcLeF11fCvvkEcraXyCy/SkAzOezO
+	 /9beirKBpsk9E+nOjwYvLXx4gEY/NNjtwKU7DIZYOM5CmFL/2cxPmPKVZALx6B05hGpu+
+	 zfsCZCGNegZpkg8xuWus96zDddbHL3wTBGo3Ei1ODrjmQlZ4ST1xIATUkYr4+GOPm2PY+
+	 Ewz8mmefpZ5y4TIOu0VPikrev6yNWZE7xQsTlWghL2On60yOO5i0XG07pZDtXcBveRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811326;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=DYGvS4y8AMpSQNO4dW9qQ79akCfmSztfpMTNMRkEhjQ=;
-	b=VOCG5N/1Ac8dEW3juwSNM0aJCXB6PuIzNZgYKe6fk4aTWwJoNLK9liSrQ3IHwsvWFOgS
-	 YykSO6H5cNuPCwbY3gQqbzfSRh/cqEpnHu0d83stdRRI9HGp3x9q7mNH8t57op4g8NyHq
-	 qbSscuPwpar0yQfNCvBJPuWZdr6wCFelXD0U+CYrTFriOndMcxuoPDq6uD4JJGikoiAJM
-	 a3cCrDF9wB7C4lMrHGDv+YAAsri0ZN35nNg/bas4P/0pwbeGQC9s/iwqq7m89TdUWOl5y
-	 ao7IGLRj1Luns0oaedA7OKQTXivsHhskwlvUWyeI3mKEt8LPhNIr/LVsGWTkukH8wvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811349;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=aL+oUQ8vL+bDPWySTc9jpMa/jCp9vv3TxIvBy84h7pQ=;
+	b=Eb4oADOpt3wRsz6N5ftaGW4+lbTY2W2SLX1VunGEBoE4fKDAMNSr774I/qpmbZ5CMkGQ
+	 eughy3zf3OcdV0rWsmJBVjPxk8Q7pn+yd7IqkGa4BIL3dbYWA7vgddBwhdmSF0vT9CAIO
+	 jM9RA/ZWJ/Cer4Z4FGkOsTJ13kkwIIZZqqt4kskCm4FMcWYHBwKFJLgpCjWdtUC8vZTrm
+	 u4wWzg2BYlKZcpRmRZWA2Fs2HFaqW5H5qVo5xB27FNJ3B5qZS9cJ1IqT6M5XJv+HyhHA3
+	 D2peWHeAnu3YY96BtkUFAd2vTV+8hTIZOlNev93r7SkvxM/4dPRrQzqxf1i95jJkxXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=dIZ8U8Mx;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RHaWBrA0;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DD9F606A339;
-	Wed,  9 Dec 2026 10:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DD9F606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B385606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:15:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B385606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=dIZ8U8Mx
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 34E42207B2;
-	Wed,  9 Dec 2026 11:15:23 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id 5zh9xJ1EW_Z0; Wed,  9 Dec 2026 11:15:22 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 98EAA20754;
-	Wed,  9 Dec 2026 11:15:22 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 98EAA20754
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796811322;
-	bh=DYGvS4y8AMpSQNO4dW9qQ79akCfmSztfpMTNMRkEhjQ=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=dIZ8U8MxjSK5MhvCc7QwgkvMXT+xrGiwJVouOE/HJc7yOQpP6e/hmy0n4czEu9mvT
-	 UpaB2PBmCdpUkCS4adxmGV2E8Zhbalg9/9i6DPuvxwgkidLnMlMKQGyOXutEK1Mhr7
-	 fB6RR595vCuY8LYCFy80TlyN5/gap25J6xbtDbNFuuu1Kl5b99PKTZMXDuioP2Jj+E
-	 Mh+aOimN2LUfarl2puBhS4nOdSY0FVt/Kp/q1aGk2MGCfpysXlIB0IMchlJUlTBtLD
-	 T+fWVb0oBKb2nZx0zHxytU4D2V9HfnPFVHpxpDpe3zBlvax17aRBWS/jO5swE9DYy7
-	 FhwXv2WOMfs9w==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
- 2026 11:15:21 +0100
-Received: (nullmailer pid 3144532 invoked by uid 1000);
-	Wed, 09 Dec 2026 10:15:21 -0000
-Date: Wed, 9 Dec 2026 11:15:20 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Andrii Tereshchenko <opensource@andrii.net>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemdebruijn.kernel@gmail.com>, Simon Horman <horms@kernel.org>, Christian
- Hopps <chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec 2/2] selftests: net: test the truesize of IP-TFS
- inner packets
-Message-ID: <axkqOPPpBt__wtZ2@gauss4>
-References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
- <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RHaWBrA0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=aL
+	+oUQ8vL+bDPWySTc9jpMa/jCp9vv3TxIvBy84h7pQ=; b=RHaWBrA0u6B1hV8BYK
+	ZsRCqr4zJC+Kd3W4o/pbosL4V9wyGtbj6WQnXfmdEyc6qxCBhpKuaJP5FmtZiI6C
+	/nQNlg+E/ujaKnTF937vQyHcRvjKFLcRVBSi8xQDGiguy2OgrxOkXG0iCn4/U+WT
+	RqbXbeSZQrNeGbiirSSwtdghw=
+Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDX_0suKhlryhSBOQ--.38084S2;
+	Wed, 09 Dec 2026 18:15:10 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: Harry Wentland <harry.wentland@amd.com>,
+	Leo Li <sunpeng.li@amd.com>,
+	Rodrigo Siqueira <siqueira@igalia.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/amd/display: Free ILR write buffer on early returns
+Date: Wed,  9 Dec 2026 18:15:10 +0800
+Message-ID: <20261209101510.402-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,38 +70,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDX_0suKhlryhSBOQ--.38084S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr4kCw4ktFyDur4Dur1fXrb_yoW5WF1xp3
+	95Kry3Cr9rAr1Iq3yDCa1fWa4jk34kXF4UKrZ8Cw1a93W5JFn5GFWFkay29ayUuFZrKa1a
+	qFy5AFW7Zr1qyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jF_M3UUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9A+2pGsZKi9Y2QAA3f
 
-On Sat, Nov 28, 2026 at 07:00:44PM -0700, Andrii Tereshchenko wrote:
-> No selftest covers IP-TFS, and ip(8) cannot configure it yet. Add
-> xfrm_iptfs_truesize.sh and a helper that adds the SAs over xfrm netlink.
-> A sender namespace only sends packets, which reach the receiver through a
-> tap device, as tun builds skbs with a page fragment head:
-> 
->   frags  3000-byte IPv6 and 3500-byte IPv4 datagrams, which the sender
->          fragments; their reassembly must not warn
->   queue  datagrams for a socket that does not read them; it must be
->          charged at least the bytes it holds
-> 
-> Both fail without the fix.
-> 
-> Made with an AI coding assistant, reviewed by the submitter.
-> 
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
-> ---
->  MAINTAINERS                                   |   1 +
->  tools/testing/selftests/net/.gitignore        |   1 +
->  tools/testing/selftests/net/Makefile          |   2 +
->  tools/testing/selftests/net/config            |   2 +
->  .../selftests/net/xfrm_iptfs_truesize.c       | 297 ++++++++++++++++++
->  .../selftests/net/xfrm_iptfs_truesize.sh      | 135 ++++++++
->  6 files changed, 438 insertions(+)
->  create mode 100644 tools/testing/selftests/net/xfrm_iptfs_truesize.c
->  create mode 100755 tools/testing/selftests/net/xfrm_iptfs_truesize.sh
+From: Yi Lu <amatri@whu.edu.cn>
 
-Do we really need this just for a truesize check? I don't mind
-having a IPTFS selftest, but it should cover more than this then.
+edp_ilr_write() allocates a 40-byte heap buffer (wr_buf) solely to parse
+userspace input via parse_write_buffer_into_params(). Commit e121ccca8a4a
+("drm/amd/display: Fix IGT ILR link training failure on Replay panel")
+added two early return paths after parsing (when reading DPCD fails, and
+when the sink has a DPCD revision below 1.3 or reports a zero link rate
+entry) without freeing wr_buf, leaking 40 bytes per write on those paths.
+
+Since wr_buf is not used after parse_write_buffer_into_params(), free it
+immediately after parsing (matching trigger_hotplug() in the same file)
+and drop the now-redundant later kfree(wr_buf) calls so all return paths
+are covered in one place.
+
+Found by static analysis and compile-tested with CONFIG_DRM_AMDGPU=m,
+CONFIG_DRM_AMD_DC=y, and CONFIG_DEBUG_FS=y.
+
+Fixes: e121ccca8a4a ("drm/amd/display: Fix IGT ILR link training failure on Replay panel")
+Cc: stable@vger.kernel.org
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+v2:
+  - Update Fixes: tag to commit e121ccca8a4a ("drm/amd/display: Fix IGT
+    ILR link training failure on Replay panel"), which introduced the
+    two leaking early returns.
+  - Free wr_buf once immediately after parse_write_buffer_into_params()
+    and remove the redundant later kfree(wr_buf) calls.
+
+v1: https://lore.kernel.org/r/20261209032913.424-1-cod2643377464@163.com
+
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+index 36f32ed..87cbb56 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_debugfs.c
+@@ -3849,11 +3849,10 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 		kfree(wr_buf);
+ 		return -EINVAL;
+ 	}
++	kfree(wr_buf);
+ 
+-	if (param_nums <= 0) {
+-		kfree(wr_buf);
++	if (param_nums <= 0)
+ 		return -EINVAL;
+-	}
+ 
+ 	switch (param[0]) {
+ 	case LANE_COUNT_ONE:
+@@ -3869,7 +3868,6 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 		valid_input = false;
+ 
+ 	if (!valid_input) {
+-		kfree(wr_buf);
+ 		DRM_DEBUG_DRIVER("Invalid Input value. No HW will be programmed\n");
+ 		prefer_link_settings.use_link_rate_set = false;
+ 		mutex_lock(&adev->dm.dc_lock);
+@@ -3906,7 +3904,6 @@ static ssize_t edp_ilr_write(struct file *f, const char __user *buf,
+ 						NULL, link, false);
+ 	mutex_unlock(&adev->dm.dc_lock);
+ 
+-	kfree(wr_buf);
+ 	return size;
+ }
+ 
+-- 
+2.43.0
+
