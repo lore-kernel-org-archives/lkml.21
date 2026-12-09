@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796817586;
-	b=AnHAJNS+t9hRCON26GSNmKCuU9vU2vmJQb/ZmK25JcSLb/RB4G6LK0wdvUbMHfOc3Wui
-	 Ug1JTUhv3KNv0qB0UFyIhMzR+Vrm0bZFyuKGlVeu2e6ks4xrNpkmqq1BE6pAKOmS6OkGb
-	 tCqPI0UT5DF+YdBzlA/ENoXkPq2bBOIrWCAfVuW0bYQNbhM5vU8HOUReS2PIWZJgQMbO2
-	 OPItGhdzKXgwU36CX2UXcHpxI1P0Nd47LZQOA6+i5k+YAOjXqFJMR5M0/63nYj83aWyqX
-	 VBBkC85IRuYRfvb7r3RibFiAxBw2Xf5xlu9IjDMVCqsXNUqyW5yA6RrlIY2crkaxM1Q==
+	t=1796817589;
+	b=phveRBvW9G4IT6nsxED3CIp1s1t74BGb5shD+vecYmDiWD+Ih9DJyx0bKLxLMRSbTDZN
+	 hSeSNhSLm9DMACv2B0gRnDoUGZdN/xw4nNgO3dZWUAkihgbmRMorEA+dK3m3Uqrh72qI0
+	 d/bjsKuUnG4og1/0NqXsnk58ePIs407khJfFFLB6eVDbJ6i6yDAioV14sTAaMeKRE/Kxs
+	 TNeXPCyecn7+H+YdYbU4KfyF16rGAoDiPSrjJnOtk9MWLjUeIK6jceT407SPx8RpcOuPX
+	 kdmfliHMfMMUctihXWkKtOmZeX5+j2wOoOotasI/Hp5kaE1Ufo2SD5VYczElJB09pGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796817586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796817589;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=grlB71XZKQjQOfWLQw5uI7AhXiG90z0WCAWSoNrjuI4=;
-	b=J466G+Sy6UVVvsmrVT2TiiMS/Psh+7rbIcFf1w9wHzAHWOZ9U5Z3hq7eTamVsoizGXcy
-	 4Y0jSqr/Wswd4IjRbYD+p4XtzDqEK2sCCh0M3oNz+LQ9ttFI8yhGp+bAlk1VyuZiZ9jl7
-	 UEFlwK1QXH8XCi/gQdc6ucFT56Obm+tZW9CFrLl0USiFnb0V7b9zqvCDcZO6xjmmzaS6i
-	 BCFhDjoj6mIJNLY3jSg1Orl/w4NmZRHKsTs4+XWSmJiZW2gIK6YupvC7RnRAvtERGZcC8
-	 t98pbP5IWkDSLTHkYWvhHuka7OnnzR/KORTZpC+42ZrzHAUHscs0/wC5XGNgBL9v9GA==
+	bh=/rD5UL4abyBIyn+xtZgxEvZeWhfI/ujUKjH6qPFU3xg=;
+	b=Dat2bNMCaAelawJe8qVNyY30FwBk5llPpYD156rfzfsvOxUOKK2n9ldJId4SZ2HlZzDF
+	 pGMDfBpzR2jdt7kWxdeeHR0RtUnOOOzyNDVgUmPoU5K0Td5CgAVvYreZYCaTuV1KBtLuR
+	 8u4g8nuevCwlGxv3Q8SX6+eP3JqurYdiNXL6VLnkyc1kQ5VlbQSoDPx4iJ9ShICQ/vhC5
+	 s5kJ29WVNT2JxfH6qLN82aF2QBVf9eojEsXDHw5blJ45MmJgLy3YcRDHTKIYylwrP2eY5
+	 fT9KzVwmKolli8WOxK7SEh+PmV2GCOLrMAo7oWjEc8qSiyeX2aAMBWVpmStGQ7+GVAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UBmRRlYP;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=obbZicbH;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y3f2eiQF;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3P3dOtzq;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A61C606A32D;
-	Wed,  9 Dec 2026 11:59:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A61C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CCE606A696;
+	Wed,  9 Dec 2026 11:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4CCE606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UBmRRlYP;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=obbZicbH
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y3f2eiQF;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=3P3dOtzq
 From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796817583;
+	s=2020; t=1796817586;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=grlB71XZKQjQOfWLQw5uI7AhXiG90z0WCAWSoNrjuI4=;
-	b=UBmRRlYPOJIYLlTjC+P573pEMBJ+UPkgqdfxyTysFwe0AlNFMbcDwOCbQFsflGYCrwcLul
-	fV9ksoVSElsUJqCqtIT5yZQ/LhJK0iwXSeMcpx7VSuEPmjfF6x97WMrYkMOssAo5HEoWfD
-	KGe1xAxbQwucZXVukEC/hZ2nGEcuEtZo2IpX2/cTmWFldEN74USkCbP6f5Ik9ZaMiYmkBt
-	cGgF4m+6FbR6CmzSS5eTTR6h522kHWQFRKoXXgGT91KXP4Wbo8kO3FUAocrXOWnmkl3MQp
-	nvkxOhFzYcd6AEMLBL/Pq21TX2ntHeMdNjWjnA4ambBT4sZVL5NdEJiJvJltTg==
+	bh=/rD5UL4abyBIyn+xtZgxEvZeWhfI/ujUKjH6qPFU3xg=;
+	b=Y3f2eiQFJqmMlNypGtxnprBMcpznG4jViEgO1PpVj4wXrfrhhkPy6oeGi9xFdWBjaKafpT
+	hFoFWR/Zf97cP6d4YLxxVARUkNRFsQF4POvxwj0NC964in+GZ2+e+TjDunEkKGjCYyEmmL
+	14+s5U48uCkXPbAWq/US57lDcLqDPR2+ref/EkXu+VE1vqVldu2N9Dc01pZuA9hg72Dz8O
+	9tHgIkY3RPUcUMARbC6+ydIEoT7iCYVX9bf3lMpl1CkI79KLpRNQqe2oIx/t4ujPVgvj7x
+	LMKYnS3foWrrlbajemzWww/2gYwPlJTeMRKQ3ABKbAwXFfBu6OuWbkN3U3CXYQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796817583;
+	s=2020e; t=1796817586;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=grlB71XZKQjQOfWLQw5uI7AhXiG90z0WCAWSoNrjuI4=;
-	b=obbZicbHYdMslVMdwXkRK/nd1tSNA4Ht3egx1l77dPn0YyRGnC6U/SXwbtf+acFFyBRzI+
-	3d7sM+Aur2xXifAw==
+	bh=/rD5UL4abyBIyn+xtZgxEvZeWhfI/ujUKjH6qPFU3xg=;
+	b=3P3dOtzq9OKlChFYkXKa16bfaIp/2XzQcFOJ+kQJV5z0rZO7t9WLddTXVvFQ4F8fFimfWv
+	dMmcggi5wke4cvCA==
 To: linux-kernel@vger.kernel.org,
 	cgroups@vger.kernel.org,
 	rcu@vger.kernel.org,
@@ -94,9 +94,9 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
 	Qais Yousef <qyousef@layalina.io>,
 	John Ogness <john.ogness@linutronix.de>
-Subject: [PATCH v5 1/7] sched: Mark RT_GROUP_SCHED broken
-Date: Wed,  9 Dec 2026 12:59:32 +0100
-Message-ID: <20261209-sched_dl-v5-1-2a3fa8558f35@linutronix.de>
+Subject: [PATCH v5 4/7] sched: Issue a warning for sysctl sched_rt_{period|runtime}_us on !RT_GROUP_SCHED
+Date: Wed,  9 Dec 2026 12:59:35 +0100
+Message-ID: <20261209-sched_dl-v5-4-2a3fa8558f35@linutronix.de>
 In-Reply-To: <20261209-sched_dl-v5-0-2a3fa8558f35@linutronix.de>
 References: <20261209-sched_dl-v5-0-2a3fa8558f35@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -111,187 +111,66 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-The RT_GROUP_SCHED is broken beyond repair and it is best to not enable
-it during compile. If enabled it is recommended to disable it at boot
-time with the rt_group_sched=3D option.
-With it enabled it is not possible to set the policy of a task to
-SCHED_{FIFO|RR} because its cgroup has no runtime assigned. The runtime
-can not be assigned with cgroup v2. The root group has however all the
-runtime assigned meaning the global sysctl runtime parameter
-(sched_rt_runtime_us) can no be reduced because the new bandwidth will
-be less than what is current available.
-It is possible to schedule SCHED_DEADLINE tasks but the admission
-control is stuck can only be disabled via -1 (same sysctl parameter).
+The admission control for SCHED_DL has been moved to sysfs and updates
+via proc are mirrored to the sysfs interface. The sysctl knob controls
+RT throttling within a RT group if RT_GROUP_SCHED is enabled. Without
+RT_GROUP_SCHED it serves no further purpose.
 
-As a result all major distors (Debian, Open Suse, Fedora, Archlinux)
-have it disabled.
-
-There is work on Hierarchical constant bandwidth server (HCBS) which aim
-to group multiple real-time tasks within one deadline configuration.
-
-Mark CONFIG_RT_GROUP_SCHED broken. Move code which is not under
-RT_GROUP_SCHED but only used by it within its IFDEF section. This
-includes also RT_RUNTIME_SHARE.
-Update the documentation, to state that it is not related to real-time
-tasks in general but only to RT-group scheduling. While at it, also
-update the current defaults.
+Add a warning in the !RT_GROUP_SCHED case to encourage people to move to
+the new interface.
 
 Signed-off-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
 ---
- Documentation/scheduler/sched-rt-group.rst |  7 ++++++-
- init/Kconfig                               |  2 +-
- kernel/sched/features.h                    |  2 ++
- kernel/sched/rt.c                          |  6 ------
- kernel/sched/sched.h                       | 19 +++++++++++--------
- 5 files changed, 20 insertions(+), 16 deletions(-)
+ kernel/sched/rt.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/Documentation/scheduler/sched-rt-group.rst b/Documentation/sch=
-eduler/sched-rt-group.rst
-index ab464335d3204..cd69c93baeb6a 100644
---- a/Documentation/scheduler/sched-rt-group.rst
-+++ b/Documentation/scheduler/sched-rt-group.rst
-@@ -18,6 +18,11 @@ Real-Time group scheduling
- 0. WARNING
- =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-=20
-+ This document applies to RT group scheduling provided by CONFIG_RT_GROUP_=
-SCHED.
-+ If you don't use RT-group scheduling, schedule real-time tasks and experi=
-ence
-+ throttling issues please look into Documentation/scheduler/sched-deadline=
-.rst
-+ for the fair_server.
-+
-  Fiddling with these settings can result in an unstable system, the knobs =
-are
-  root only and assumes root knows what he is doing.
-=20
-@@ -111,7 +116,7 @@ lack an EDF scheduler to make non-uniform periods usabl=
-e.
- ---------------------
-=20
- The default values for sched_rt_period_us (1000000 or 1s) and
--sched_rt_runtime_us (950000 or 0.95s).  This gives 0.05s to be used by
-+sched_rt_runtime_us (1000000 or 1s).  This gives 0s to be used by
- SCHED_OTHER (non-RT tasks). These defaults were chosen so that a run-away
- real-time tasks will not lock up the machine but leave a little time to re=
-cover
- it.  By setting runtime to -1 you'd get the old behaviour back.
-diff --git a/init/Kconfig b/init/Kconfig
-index c8a7cfa60a6ea..4c00c02aa1c14 100644
---- a/init/Kconfig
-+++ b/init/Kconfig
-@@ -981,7 +981,7 @@ config CFS_BANDWIDTH
-=20
- config RT_GROUP_SCHED
- 	bool "Group scheduling for SCHED_RR/FIFO"
--	depends on CGROUP_SCHED
-+	depends on CGROUP_SCHED && BROKEN
- 	default n
- 	help
- 	  This feature lets you explicitly allocate real CPU bandwidth
-diff --git a/kernel/sched/features.h b/kernel/sched/features.h
-index 8f0dee8fc4755..acc1c3fdfe2a2 100644
---- a/kernel/sched/features.h
-+++ b/kernel/sched/features.h
-@@ -122,7 +122,9 @@ SCHED_FEAT(RT_PUSH_IPI, false)
- # endif
- #endif
-=20
-+#ifdef CONFIG_RT_GROUP_SCHED
- SCHED_FEAT(RT_RUNTIME_SHARE, false)
-+#endif
- SCHED_FEAT(LB_MIN, false)
- SCHED_FEAT(ATTACH_AGE_LOAD, true)
-=20
 diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-index 81a71aa5f094a..6320d095e0c38 100644
+index fa6d3de170b2c..af172ef82df7b 100644
 --- a/kernel/sched/rt.c
 +++ b/kernel/sched/rt.c
-@@ -950,12 +950,6 @@ static inline const struct cpumask *sched_rt_period_ma=
-sk(void)
- 	return cpu_online_mask;
+@@ -2855,6 +2855,18 @@ static int sched_rt_global_validate(void)
+ 	return 0;
  }
 =20
--static inline
--struct rt_rq *sched_rt_period_rt_rq(struct rt_bandwidth *rt_b, int cpu)
--{
--	return &cpu_rq(cpu)->rt;
--}
--
- static void __enable_runtime(struct rq *rq) { }
- static void __disable_runtime(struct rq *rq) { }
-=20
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index c6337416d03d7..8503dcf25cb99 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -313,6 +313,7 @@ struct rt_prio_array {
- 	struct list_head queue[MAX_RT_PRIO];
- };
-=20
-+#ifdef CONFIG_RT_GROUP_SCHED
- struct rt_bandwidth {
- 	/* nests inside the rq lock: */
- 	raw_spinlock_t		rt_runtime_lock;
-@@ -321,6 +322,7 @@ struct rt_bandwidth {
- 	struct hrtimer		rt_period_timer;
- 	unsigned int		rt_period_active;
- };
-+#endif
-=20
- static inline int dl_bandwidth_enabled(void)
- {
-@@ -581,6 +583,7 @@ extern void start_cfs_bandwidth(struct cfs_bandwidth *c=
-fs_b);
- extern void unthrottle_cfs_rq(struct cfs_rq *cfs_rq);
- extern bool cfs_task_bw_constrained(struct task_struct *p);
-=20
-+#ifdef CONFIG_RT_GROUP_SCHED
- extern void init_tg_rt_entry(struct task_group *tg, struct rt_rq *rt_rq,
- 		struct sched_rt_entity *rt_se, int cpu,
- 		struct sched_rt_entity *parent);
-@@ -589,6 +592,14 @@ extern int sched_group_set_rt_period(struct task_group=
- *tg, u64 rt_period_us);
- extern long sched_group_rt_runtime(struct task_group *tg);
- extern long sched_group_rt_period(struct task_group *tg);
- extern int sched_rt_can_attach(struct task_group *tg, struct task_struct *=
-tsk);
-+extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 r=
-untime);
-+extern bool sched_rt_bandwidth_account(struct rt_rq *rt_rq);
-+
-+static inline int rt_bandwidth_enabled(void)
++static void sched_rt_proc_warning(void)
 +{
-+	return sysctl_sched_rt_runtime >=3D 0;
++	const char *msg =3D
++		"sched_rt_{period,runtime}_us only control SCHED_DEADLINE admission cont=
+rol,\n"
++		"now also available in /sys/kernel/sched/dl_{period,runtime}_us.\n"
++		"RT throttling is done by the fair server, see /sys/kernel/sched/cpuX/fa=
+ir_server_{period,runtime}\n";
++
++	if (IS_ENABLED(CONFIG_RT_GROUP_SCHED))
++		return;
++	pr_warn_once("%s", msg);
 +}
-+#endif
++
+ static int sched_rt_period_handler(const struct ctl_table *table, int writ=
+e,
+ 				   void *buffer, size_t *lenp, loff_t *ppos)
+ {
+@@ -2883,6 +2895,8 @@ static int sched_rt_period_handler(const struct ctl_t=
+able *table, int write,
+ 	if (val <=3D 0)
+ 		return -EINVAL;
 =20
- extern struct task_group *sched_create_group(struct task_group *parent);
- extern void sched_online_group(struct task_group *tg,
-@@ -889,11 +900,6 @@ struct scx_rq {
- };
- #endif /* CONFIG_SCHED_CLASS_EXT */
++	sched_rt_proc_warning();
++
+ 	old_val =3D val64;
+ 	ret =3D sched_dl_try_boundary(0, val);
+ 	if (ret)
+@@ -2931,6 +2945,9 @@ static int sched_rt_runtime_handler(const struct ctl_=
+table *table, int write,
 =20
--static inline int rt_bandwidth_enabled(void)
--{
--	return sysctl_sched_rt_runtime >=3D 0;
--}
--
- /* RT IPI pull logic requires IRQ_WORK */
- #if defined(CONFIG_IRQ_WORK) && defined(CONFIG_SMP)
- # define HAVE_RT_PUSH_IPI
-@@ -3107,9 +3113,6 @@ extern void resched_curr(struct rq *rq);
- extern void resched_curr_lazy(struct rq *rq);
- extern void resched_cpu(int cpu);
-=20
--extern void init_rt_bandwidth(struct rt_bandwidth *rt_b, u64 period, u64 r=
-untime);
--extern bool sched_rt_bandwidth_account(struct rt_rq *rt_rq);
--
- extern void init_dl_entity(struct sched_dl_entity *dl_se);
-=20
- extern void init_cfs_throttle_work(struct task_struct *p);
+ 	if (!(val =3D=3D -1 || val > 0))
+ 		return -EINVAL;
++
++	sched_rt_proc_warning();
++
+ 	old_val =3D val;
+ 	ret =3D sched_dl_try_boundary(val, 0);
+ 	if (ret)
 
 --=20
 2.55.0
