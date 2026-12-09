@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834489;
-	b=3TlsAvD1eC+4gQh9HcsYQVf3kRUiiDV5ve/QkOdUM3OE9qMypbLEOeaBeqNV5sJde3R5
-	 j16vJvEy26cHsNIxqRj285tB0fkY3Sf8JJrTHJ9H9BtFdminIZ2TY0YT9X8rNSq5budKv
-	 iotv11SJXuFilu6xXG7HckYqnAo1QB8DG/28NmYGDs62E7r5I3emygdz98pJwERr8fhDn
-	 3ytEe33zRd1UtTnZNHadg1y12fLzSHrtj96McQnhmToAf+TIeYDv7fP+PJmeuTDKZ/Mr1
-	 2mNndGGsVhtdD685ASI/3EEWFaDLPdE9whyE7eLVmkMngCfebAn133NMwzDxS0YPjnA==
+	t=1796834494;
+	b=lGMoLYawOPBUishI6ER0qwmZ+nAUBHotzVIu++xKwxXV8GTms6box+MUjWy2S7xje429
+	 6+Xn1E2mSYr5F9xVX2P+4Is2P0U7OTnTOIfVMmsATh+WCfE/X8fDKS4VJGeZd+msJ6aXW
+	 ssNgCpW2bpm0Gg2zIuFaqPUJS4V5hIpoiogXAniaPSafNE1ZyavTKx/os6L/rWPQpRs9U
+	 BNI26IbpK4j83V6+gHPD4UZdgxEQKRixGGt1V+0xCH6FuLjCYzmqK3ddUXtHfgwgoMD4z
+	 vZyOZQ2xDwkT8RbsMkEhdg797CGLNWHAvSmo/Ld9sF+CK0XgE2N4XDcZMSBwqXsFYMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834489;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qXWixBRXbDaFujgjf0szSWjaJXicb+PmlhI0J/z0Cpw=;
-	b=Y/MLVvWn2Legg3wiApAr7RhqJAmtw77hcrH0ZmNWb1GWXEQxdsZgiwjmj0KcWtuGaua0
-	 /M2loGW95JmAXi00PNPJsRiXgeoU2zwrD3rWdCZb5KRx666CO7Ew/2dNjQkB5RO0PPoK+
-	 qzKsD6T3W7DZbRoFm7DPaNga9YmMNvUM0iqf+hEt7VmAHNJwrag6njs3kHcXxSLoa1DtO
-	 6ahZQh4Gw3/euWaVjy3UCAqPo+C8k5JPLkNnUReC/K9yvfQ15mx4YU0m9mIl+pocGrL6Q
-	 y5HBczIdOMAlmhGdonUX6dDHFrUPJjtR+V2OrNq64wOF88oRXZ1s8yM6JhAHScPpp7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834494;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=VT9LkqhzOHQFN1iDCtpH+zfPydJuyCt/H8xiuwTa2l4=;
+	b=qj9Z23tPhqKUEiEn7g68scBl5Xjf7dsWMjJ7BYqH07B1T8+FPoRlLH8Rns7lZVttUYAE
+	 2zh7rqD2cwvUmWyVMVfs/TZ4PIszxPvynox2P4B/VrONCr6LHJoVDOVkpqaVZ0E/NXl1r
+	 0ckG9U3x68/nDJVmYyC6WRHv79v4nI9bUx1m+aDUihkmrN725aGttBX5qxJmfNDePxpWs
+	 JaP8A9HRKPdnMgzh6OtweDXkiystKDX8ekO/27dU9H7KMp2ZcugB6Ru98InDo3mnzCrZo
+	 QjKNW0w5jINIKFc7EBC8pcB8Co7pfhNsQNvOy8hv6rL87l9SpvfFfeUnXjrjMBUEnWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9xpWsSn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE8D60A3832
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:29 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="U/WPvAic";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B92460A6F44
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B92460A6F44
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9xpWsSn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37D271F00AD9
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796834489;
-	bh=qXWixBRXbDaFujgjf0szSWjaJXicb+PmlhI0J/z0Cpw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=c9xpWsSnp9acF98Wr1QvSmo6RoGYZZfQr9exYQK6/B5SsB+fJH7HIwhkZz0UQLGdd
-	 OSswjcSOHmumqa9HRPbTk9CmUakeQ6g+e1Jv9RrLJWOSwFAiP8Wh2rzoxmma46Wzya
-	 SY5E6BbQhk2Sq1YQpdbTVcQWfCSNzVk/0xojRJVQiRQkYfk1ZGEySpPX2Tdqxe+EdH
-	 hMi02fn+2Pg8pe82DLJwzm9wO1hbzYUyxDoi0M13zWhF+1TdhEbeEt/ZS/TH4JVKH6
-	 Nh8aUopqgCG9dF5LKbQlDrTCudZLrqnyFe45sPh34OPYtzHnPK1Z3YVS1zLWgx1IRT
-	 YQ//7UY4jvlXQ==
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so1458686a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:41:29 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHwik0/8wK3BRjucyvq3aAxEyTR5ksodibwVXjnMpvpGCsftWYOzySZW1omU9bprUeTsNLdcmv+qmEWh8E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFnpLR2K3yI6I8q5WZbPft06W7VggjBAIKxB5LGtrqbQa+25Wm
-	sdgqX4p41VMvzRESftQtK6Ve95HCDqjV8ut24d34fzxqr6B62xLYZB2PQWneBoW/TLjvkVgE5C4
-	/DIHXGBQQip5C9CuDnwylOsgHpa1vEw==
-X-Received: by 2002:a05:6402:c4c6:20b0:6bc:9242:fa69 with SMTP id
- 4fb4d7f45d1cf-6be65f95e74mr1490904a12.31.1796834487838; Wed, 09 Dec 2026
- 08:41:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U/WPvAic
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CC4691691;
+	Wed,  9 Dec 2026 08:41:30 -0800 (PST)
+Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D725A3F7B4;
+	Wed,  9 Dec 2026 08:41:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796834493; bh=LmRLuNdc3fqPSsO8HRh9mu6qoDE7vVRq+38FFP+zYgw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=U/WPvAic2/3+q2wC0DLXl5agJFjdn73yTgk3bIGHdw9eZgVOucluEtrORsqyV1tBn
+	 gwcw7hrOXDaTrUoKad80TSlD9A1rEVY5vqPPK/vNq5UOYVIf2PuiENJ2vc9fqKADkb
+	 GUoOFy6mpB7wKuPT5zGu0THNnrdD8788AXWa8qR0=
+From: Sascha Bischoff <sascha.bischoff@arm.com>
+Date: Wed, 09 Dec 2026 16:41:01 +0000
+Subject: [PATCH v5 08/13] irqchip/gic-v5: Clean the allocated linear device
+ table size
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,65 +55,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
- <20261209-8300_8775_refgen_1208-v3-1-5ec36ece6dc6@oss.qualcomm.com> <20261209163901.GA3115511-robh@kernel.org>
-In-Reply-To: <20261209163901.GA3115511-robh@kernel.org>
-From: Rob Herring <robh@kernel.org>
-Date: Wed, 9 Dec 2026 10:41:15 -0600
-X-Gmail-Original-Message-ID: <CAL_JsqJOWY2WtVDu6G9QAfKHcMj=KzFfp9jwOdS3LbABzhp3pA@mail.gmail.com>
-X-Gm-Features: Aa3M54qD95medveaPUjGFwO6PFiVB8iUvZzV_xQk8PQSuxMX7ObfhBMtjs6nr4Q
-Message-ID: <CAL_JsqJOWY2WtVDu6G9QAfKHcMj=KzFfp9jwOdS3LbABzhp3pA@mail.gmail.com>
-Subject: Re: [PATCH v3 1/5] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add
- vdda-refgen and refgen supply properties
-To: Qiang Yu <qiang.yu@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
-	Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
-	Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-host_gicv5_fixes-v5-8-1adf97b363aa@arm.com>
+References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+In-Reply-To: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
+To: Marc Zyngier <maz@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Timothy Hayes <timothy.hayes@arm.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, 
+ Jonathan Cameron <jic23@kernel.org>, 
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Fuad Tabba <fuad.tabba@linux.dev>, 
+ Sascha Bischoff <sascha.bischoff@arm.com>
+X-Mailer: b4 0.15.2
 
-On Wed, Dec 9, 2026 at 10:39=E2=80=AFAM Rob Herring <robh@kernel.org> wrote=
-:
->
-> On Wed, Dec 09, 2026 at 03:28:34AM -0800, Qiang Yu wrote:
-> > From: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
-> >
-> > QCS8300 and SA8775p PCIe PHYs require dedicated vdda-refgen0p9,
-> > vdda-refgen1p2 supplies for PHY and refgen supplies for QREF to provide=
- a
-> > stable reference clock. Without these supplies, the PCIe PHYs cannot wo=
-rk
-> > properly. Mark them as required for the affected compatibles even thoug=
-h
-> > it breaks ABI.
-> >
-> > vdda-refgen*-supply is required for all three QCS8300 and SA8775p PHY
-> > compatibles. refgen-supply is required for QCS8300 only, as a workaroun=
-d
-> > for a hardware issue where QREF actually depends on refgen3 rather than
-> > refgen2 as documented, so the PHY driver votes for refgen3 directly via
-> > this supply.
-> >
-> > Signed-off-by: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
-> > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
-> > ---
-> > This patch depends on
-> > [PATCH v3 1/6] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add qcs830=
-0 16 GT/s PHY
-> > https://lore.kernel.org/all/20261114-monaco_ep-v3-1-7fe227cdfac0@oss.qu=
-alcomm.com/
->
-> Also, please ensure this patch is either merged with the .dts changes or
-> after the .dts changes are in next. Otherwise, transcient warnings.
+When the linear device table exceeds the kmalloc limit, the driver
+caps the DeviceID width before allocation but keeps the original size
+for cache maintenance. On a noncoherent ITS, this cleans beyond the
+allocated table.
 
-Actually, merging together is the only thing that works because it's
-new properties added too.
+Recalculate the size after capping the DeviceID width.
 
-Rob
+Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
+Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Cc: stable@vger.kernel.org
+---
+ drivers/irqchip/irq-gic-v5-its.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
+index dce5bfd1a78dd..819eb55092a3b 100644
+--- a/drivers/irqchip/irq-gic-v5-its.c
++++ b/drivers/irqchip/irq-gic-v5-its.c
+@@ -594,14 +594,14 @@ static int gicv5_its_alloc_devtab_linear(struct gicv5_its_chip_data *its,
+ 	 * kmalloc limits so that the system can chug along with a linear
+ 	 * device table.
+ 	 */
+-	sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
+-	if (sz > KMALLOC_MAX_SIZE) {
++	if (BIT_ULL(device_id_bits) * sizeof(*devtab) > KMALLOC_MAX_SIZE) {
+ 		u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE/sizeof(*devtab));
+ 
+ 		pr_warn("Limiting device ID bits from %u to %u\n",
+ 			device_id_bits, device_id_cap);
+ 		device_id_bits = device_id_cap;
+ 	}
++	sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
+ 
+ 	devtab = kzalloc_objs(*devtab, BIT(device_id_bits));
+ 	if (!devtab)
+
+-- 
+2.34.1
+
