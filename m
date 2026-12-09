@@ -1,62 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796795386;
-	b=VatcJUsRTA9meALL2KCF6TSIvDdwoQuNn7vExmNGTcbWG7kQXVmouGBc/ynL1PcPunly
-	 tRxDsiTy/DT/2qZHtJ95KDzZYooT8wM2ca6emEBNbshyFaru8+FTfCOcG+zEN+tPZ1Uqp
-	 g3sQwE/Pqwgy0wig/wF8VRrOp+6YZ7NLirkBD/oe4h9ZKBjM8XOTcorXXei9xcQbGELoD
-	 5olabg0iphgkq2IW1iok4I27mmDmjgcShIx5w4a/Gey8rRIdkD7GqHSlwKqS5ZAS67GJE
-	 UFEqvnqUyo4CTqWs1z0E4YCN7ZZJzMIzs9VkvYBs9Ak4O2ZGaQw6ghivhA6Z4YwJ+vQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795386;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=E7pgaX49MVZ4ygcu83+GAzj7PCndmah8zUL2utBlRHQ=;
-	b=gjxDKGMtmlFbvzUBFgYw+NAdaIw69n0wp9iTXGZEn0wZtbYgZeIkIrxdSnuPB0+HvoxA
-	 e3hPJMPtch1IvFdqiiApUdiHn+Y5on20DA8okL9A5Hnr4MlLdczrS58+3/JZdHtdQ6BhI
-	 ESGIAafX4mf/WcZPuxCWerAznIkov74qM1vwOcHqvq0HSHeFODT+idk3fAEvWzGp/ETcF
-	 nCsp9m4/XbLaluxPFHUanAQnzjyeD9YgbCoIv+YAO8TGKr6CU5JVdd+ecVHNPm72K3dYH
-	 tw0L9r7w0IAdom4ovir70dQ3ndaXrnB11j4HTUymYMP/ooAT6gGC7jP3B+XojlD6zTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myTfcEpR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796795391;
+	b=LRx7sYUC04yXUiHNzPLjjm6sdkYOlcOaXX5bYG3CLHNAvzLlqUrO+tZCL24fjQ8o/aTe
+	 SqEfyVMHxyt5Gc5W/MXuH1KhPQF3Sks69fJPPwJ2Zp/E4wcBv1SKdLro3dfo21Auzxo5Y
+	 RpAv8dyimA/JFHamfwkGHaAKdJkmJygqY1DWvr054xRZUbkrgE3yH0Mx7gbYHxEKWijtD
+	 /YU9vgOVVnovsKNIp7BJXDeUobDTIPaxLBM5iMkyY5J/Gc1MoGX8OOOlzs2x8Kfu/8qav
+	 sfgrXL2N2vme9LcJ2AdB4bDshk6RSIJzrp0Z17eAa0O/zG542MsXMsxw41nMtlzzKtw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795391;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cyHNkWpEQ6APyD0OxukKB3jLZyLisyC1mzDNWwDgKeY=;
+	b=abuZSknldV3ejpULBK+IGvP2qP7MSZmreNWftjGrK9M+M17zr1ixAMgGr1ApMMI7GY6O
+	 h/0Z+LCpWMW/G60GHxg4xJL3DQGh0AghUGLPQTcgMC8m7MF7ao6O2sS8Y3Xq06gMS7cGz
+	 cmffm1+B/s6k52MB/bKmktXwxiWwzjhT9H5HVJQIqnA3RYYYc3YAjOm0TqSuJGjnOEIS2
+	 pAerc8MsMbhxxvMr/sfBlOO0cMMvidMUeZulSE/wFsJyxKlz6VpC3rumsAO7I/GBOQyhe
+	 /oDfsZ+Ym+VkCpix4K6xv3u1TQ9kiawX1rPePHUOclivUOASmKAT3dnfRDPPErv08qA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zqtDogvT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.24
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012024.outbound.protection.outlook.com [40.93.195.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C799606A31D;
-	Wed,  9 Dec 2026 05:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42133606A333;
+	Wed,  9 Dec 2026 05:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42133606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myTfcEpR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF5041F0092B;
-	Wed,  9 Dec 2026 05:49:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796795386;
-	bh=E7pgaX49MVZ4ygcu83+GAzj7PCndmah8zUL2utBlRHQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=myTfcEpROgEfn3bDwGIg4e7bsrwNnO5aad4CgK9RQgs4A5H3oI63LpJ3dUUfMzuzT
-	 3sj43eOJLSnFY6G3x42MZUAIX0dLz5HZS8GGLUAc1IvXF1s5cdNqTBafRdPwk/waTF
-	 rFUMF+Gh09N8ikYQezBAuTDkEpcYY8GdyEV/rWXBuqnHIQRYJQJdVKI96LrvRouj34
-	 TAjkBRXBxGW7FN+BiCK/hq02iuE/qgFzPeGo5msrSnghvwM0KQxiGtVxabMHCihzSn
-	 Z0RvakLKxkPpY+TDhKiuObs7XWzmu4epPWG/hddI6LtyWCHuGIvEIHceErMcIZNaQ7
-	 v9oIBfzEeRSLQ==
-Subject: Re: [PATCH net-next v4 1/2] tcp: prefer a device-bound listener over
- an unbound SO_REUSEPORT one
-From: netdev-bot+sashiko@kernel.org
-To: kalash@nexthop.ai
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, dsahern@kernel.org,
- idosch@nvidia.com, ncardwell@google.com, kuniyu@google.com, shuah@kernel.org,
- netdev@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Date: Wed, 09 Dec 2026 05:49:44 +0000
-Message-ID: <179679538438.3148.7858949740198402960@kernel.org>
-In-Reply-To: <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
-References: <20261204-tcp-l3mdev-exempt-ports-v4-1-b2d4465a937c@nexthop.ai>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zqtDogvT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=o7km2ULw90ZmcM5V+LOjbN825coNDPlAzZw6LiH2r27I5s/kuI6zYyBXbb1rgZg6dotq528ankLmEkiR7x1xwMrkGK1eid1jpvHhdHMrxpOxSyR7EjAl50No7TkQiRbjgLp1XeQNEwFJVJfEML9jfjvkzDNoQUL/6LSJOP9w4alXLTfqWiKteOCdRsXNV2Q+AhZf01uKbKVIMJpseTCk8x9BWXRXngKUpAEXAjy6HIqnW8/d4/64kE+uE7uFc7hJDEjf/HuqZ8wvd5VLhlXLZI4k0BaZIs+1j9d9Cmd/IASD1OJ8uW2RmRHqcTcZP81iSYEsjIhZVza0nR1a5JIiZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cyHNkWpEQ6APyD0OxukKB3jLZyLisyC1mzDNWwDgKeY=;
+ b=mhmJBqFPOmgjIMSsmx7Tx3fOaumSt7/a/BMNF32apyX5lM4mCBLHyywbuoUbg9zogly/IK1JBEbxNAU1UmgSYfTK5tGu8FxBLmqZiqXSDF4bJ+9/lStJJbFn4+hsTPyM4Fkt1rKVTaKkJucsUv77GqsP/MyrQuTp8yLg606abDMci8Q9oCBKvJOojTbLGHx0bxhhYbKFEjsNpUrtquHA1hbWMEuPmcz/eefYRN1nYIpxTpJbnu/oSwwOh3dPFlMQ9l3Z9OAL6V8vWDF1Z0RFenyndG9oKESD4uA+SSKQZi3zHts0me0BPXNgnXoPiyP7QqdWS7ZScZKzmuOZrUeYdw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cyHNkWpEQ6APyD0OxukKB3jLZyLisyC1mzDNWwDgKeY=;
+ b=zqtDogvTjyoMx/GwdPkNsCSQUCA9+Y944BgS+lJUmcIekn1Lvn3YpE/5VyxeAIqg8cVskVK47hDpdaStNMhNJwITKYbtoh6mZGPxL+DvbCLb5ghT/5iZf+kIFs20dMITNf6Z0Dg/0vMqQtIrP/dn/J+hFX21zKnrBYkiWGMNU0g=
+Received: from PH7P221CA0090.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:328::25)
+ by IA0PPFD78AA37BB.namprd12.prod.outlook.com (2603:10b6:20f:fc04::be6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 05:49:45 +0000
+Received: from PH5PEPF0000002E.namprd04.prod.outlook.com
+ (2603:10b6:510:328:cafe::91) by PH7P221CA0090.outlook.office365.com
+ (2603:10b6:510:328::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 05:49:44 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ PH5PEPF0000002E.mail.protection.outlook.com (10.167.243.8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 05:49:44 +0000
+Received: from airavat.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
+ 2026 23:49:40 -0600
+From: Sarath Babu Naidu Gaddam <SarathBabuNaidu.Gaddam@amd.com>
+To: <netdev@vger.kernel.org>
+CC: Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>, "Eric
+ Dumazet" <edumazet@kernel.org>, "David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>, <linux-kernel@vger.kernel.org>,
+	<prashanthkumar.k.r@amd.com>, Ajit Kumar <Ajit.Kumar@amd.com>, "Sarath Babu
+ Naidu Gaddam" <SarathBabuNaidu.Gaddam@amd.com>
+Subject: [PATCH net] net: amd-xgbe: wire up MII ioctl support via phylib
+Date: Wed, 9 Dec 2026 11:19:27 +0530
+Message-ID: <20261209054927.969649-1-SarathBabuNaidu.Gaddam@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,325 +107,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 · Medium: 2 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] When a listener changes device after listen(), the patch keeps
-  it in a reuseport group whose other members have a different device…
-- [Medium] A cgroup BPF program can write sk_bound_dev_if directly and
-  bypass the new ilb2->bound accounting.
-- [Medium] tcp: bucket-wide ilb2->bound check defeats O(1) SO_REUSEPORT
-  lookup
-- [Low] When a bucket has any device-bound listener (ilb2->bound != 0),
-  inet_lhash2_lookup()/inet6_lhash2_lookup() still call…
-- [Low] The new lockless listener lookup reads sk->sk_bound_dev_if with a
-  plain load: `bool bound = sk->sk_bound_dev_if;`…
-- [Low] The commit fixes a user-visible listener-selection defect but has
-  no Fixes: tag and does not say which tree it targets.
-
---
-
-tcp: prefer a device-bound listener over an unbound SO_REUSEPORT one
-
-With this commit, inet_lhash2_lookup() and inet6_lhash2_lookup() always
-prefer a matching device-bound listener over an unbound one, including
-when the unbound one is part of a SO_REUSEPORT group. To keep the fast
-reuseport return, each lhash2 bucket counts its device-bound listeners,
-and the lookup only keeps scanning past an unbound reuseport pick when
-that count is non-zero. Documentation/networking/vrf.rst is updated to
-describe the new selection.
-
-> compute_score() scores a listener bound to a device higher than an
-> unbound one, but inet_lhash2_lookup() and inet6_lhash2_lookup() return
-> the SO_REUSEPORT pick of the first socket that beats the current best
-> score.
-
-[Severity: Low]
-
-This fixes a listener selection problem that users can see, and the
-commit message gives a TCP-MD5/VRF example. There is no Fixes: tag, and
-the message does not say which tree the patch is for. The plain
-SO_BINDTODEVICE + SO_REUSEPORT case never depended on the "unspecified"
-wording in vrf.rst.
-
-Could a Fixes: tag be added for the commit that introduced the early
-return of the reuseport pick in the lhash2 lookup? Or could the message
-say that this is meant as a net-next behaviour change? Either would let
-stable maintainers tell which trees need it.
-
-[ ... ]
-
-> diff --git a/net/ipv4/inet_hashtables.c b/net/ipv4/inet_hashtables.c
-> index 860145d810ed4..86c58dcc16ead 100644
-> --- a/net/ipv4/inet_hashtables.c
-> +++ b/net/ipv4/inet_hashtables.c
-> @@ -421,18 +421,33 @@ static struct sock *inet_lhash2_lookup(const struct net *net,
->  				const int dif, const int sdif)
->  {
->  	struct sock *sk, *result = NULL;
-> +	bool result_bound = false, unbound_reuse = false;
->  	struct hlist_nulls_node *node;
->  	int score, hiscore = 0;
->  
->  	sk_nulls_for_each_rcu(sk, node, &ilb2->nulls_head) {
-> +		bool bound = sk->sk_bound_dev_if;
-
-[Severity: Low]
-
-Should this be a READ_ONCE()?
-
-This is a plain load of sk->sk_bound_dev_if, done under rcu_read_lock()
-only. The patch expects the field to change on a hashed listener through
-sock_bindtoindex_locked(), which writes it like this:
-
-	/* Paired with all READ_ONCE() done locklessly. */
-	WRITE_ONCE(sk->sk_bound_dev_if, ifindex);
-
-The local bound drives the skip check, the
-"score > 0 && bound && !result_bound" test, the early return and
-result_bound. compute_score() also reads the field again with its own
-plain loads.
-
-Without READ_ONCE() the compiler may reload the field. A concurrent
-SO_BINDTODEVICE could then make one iteration treat the socket as bound
-in one check and unbound in another, and KCSAN would report the race.
-
-Would taking one READ_ONCE() snapshot and passing it into
-compute_score() keep these decisions consistent? inet6_lhash2_lookup()
-has the same read.
-
-> +
-> +		/* A matching device-bound socket is always preferred over an
-> +		 * unbound one.
-> +		 */
-> +		if (!bound && (result_bound || unbound_reuse))
-> +			continue;
-> +
->  		score = compute_score(sk, net, hnum, daddr, dif, sdif);
-> -		if (score > hiscore) {
-> +		if (score > hiscore || (score > 0 && bound && !result_bound)) {
->  			result = inet_lookup_reuseport(net, sk, skb, doff,
->  						       saddr, sport, daddr, hnum, inet_ehashfn);
-> -			if (result)
-> +			/* Without device-bound listeners in the bucket, the
-> +			 * pick of the first matching reuseport group is final.
-> +			 */
-> +			if (result && (bound || !READ_ONCE(ilb2->bound)))
->  				return result;
-
-[Severity: Medium]
-When ilb2->bound is non-zero and the first match belongs to an unbound
-reuseport group, the lookup no longer returns the reuseport pick. It
-sets unbound_reuse and walks the rest of ilb2->nulls_head. For every
-remaining socket it loads sk_bound_dev_if and the next pointer, and then
-skips the socket.
-
-TCP servers often run per-CPU SO_REUSEPORT groups of 64 to 256 sockets.
-With such a group, each SYN now walks the whole group instead of
-stopping at the first member. On 64-bit with CONFIG_IPV6,
-skc_bound_dev_if and skc_nulls_node are in different cachelines of
-struct sock_common. That is about two cacheline loads per skipped socket
-on the SYN path, which also matters under a SYN flood.
-inet6_lhash2_lookup() has the same gate.
-
-The count is kept per lhash2 bucket, not per port or per reuseport
-group. tcp_init() sizes lhash2 at one slot per 2 MB of memory, capped at
-64K buckets. inet_pernet_hashinfo_alloc() only gives each namespace its
-own ehash, so lhash2 is shared by all namespaces.
-
-So a device-bound listener on an unrelated address or port, or in
-another namespace, only has to land in the same bucket. That turns off
-the fast return for an unbound group that has no device-bound peer at
-all. SO_BINDTODEVICE on an unbound socket does not need CAP_NET_RAW, so
-an unprivileged process in a container can create such a listener.
-
-The intended case is affected too: a single VRF-bound listener next to a
-large unbound group. Bound and unbound listeners share one nulls_head,
-so every default VRF SYN now scans all N unbound sockets.
-
-The commit message says the count keeps the fast reuseport return for
-everyone else, and compares this to commit acdcecc61285. That commit
-keeps has_conns in struct sock_reuseport, so only the affected group
-pays for the fallback.
-
-Could the state be scoped more narrowly here, for example to listeners
-with the same net, port and address? Alternatively, could device-bound
-listeners be placed so the lookup sees them before the unbound group,
-and the walk can stop at the first unbound pick? That would have to
-keep the AF_INET6 reuseport tail ordering intact. Were any numbers taken
-with a large reuseport group sharing a bucket with a device-bound
-listener?
-
-[Severity: High]
-
-Here bound describes the scanned socket sk, not the socket that
-reuseport_select_sock() returned. Can the two differ?
-
-The commit message says:
-
-  An unbound and a device-bound listener are never in the same
-  reuseport group
-
-That is true when a socket is hashed, because inet_reuseport_add_sock()
-compares the binding once, at that point:
-
-net/ipv4/inet_hashtables.c:inet_reuseport_add_sock() {
-    ...
-		    sk2->sk_bound_dev_if == sk->sk_bound_dev_if &&
-    ...
-}
-
-However, this patch supports changing the device of a hashed listener,
-and sock_bindtoindex_locked() only adjusts the counter:
-
-	if (IS_ENABLED(CONFIG_INET) && sk_is_tcp(sk) &&
-	    !sk->sk_bound_dev_if != !ifindex)
-		inet_listen_bound_change(sk, ifindex ? 1 : -1);
-
-TCP has no ->rehash and sk_reuseport_cb is left unchanged, so the socket
-stays in its old group.
-
-For example, unbound SO_REUSEPORT listeners A and B share a group. A
-then calls SO_BINDTODEVICE(vrf). That needs no CAP_NET_RAW because A was
-unbound. With tcp_l3mdev_accept=1, a VRF connection reaches A with
-bound == true and score > 0:
-
-inet_lhash2_lookup()
-  inet_lookup_reuseport(A)
-    reuseport_select_sock()   <- can return the unbound B by hash
-  if (result && (bound || ...))
-    return result;            <- B is returned as final
-
-If B is scanned first, its pick is kept. A is scanned afterwards, and
-the pick from the same group can again be B.
-
-Doesn't this let the unbound listener accept VRF connections when the
-VRF has its own listener? That contradicts the new vrf.rst text:
-
-  the unbound socket only accepts connections from VRFs that have
-  no listening socket of their own.
-
-The reverse case looks possible too. For default VRF traffic, the pick
-from B's group can be the VRF-bound A. A is then returned even though
-compute_score(A) would be -1.
-
-The companion selftest ("selftests: net: add tcp_bound_dev_listener
-test") seems to avoid this case on purpose. Its listener is "bound
-before the unbound listener starts, so that the two are not in the same
-reuseport group".
-
-Should a device change move the socket to a new group? Or should the
-lookup check the binding of the picked socket, or the limitation be
-documented? inet6_lhash2_lookup() has the same check.
-
->  
-> -			result = sk;
-> +			unbound_reuse = !!result;
-
-[Severity: Low]
-
-When ilb2->bound is non-zero, inet_lookup_reuseport() has already run
-the unbound group's SK_REUSEPORT or classic BPF program through
-reuseport_select_sock(). Its result is now only kept for the moment, and
-a later matching device-bound listener replaces it.
-
-That includes an SK_DROP verdict, which bpf_run_sk_reuseport() returns
-as ERR_PTR(-ECONNREFUSED). Is it intended that a later device-bound
-listener silently overrides it?
-
-Whether the program runs at all for a connection it will not get also
-depends on bucket order. AF_INET listeners and non-reuseport AF_INET6
-listeners are added at the head, and AF_INET6 reuseport listeners at the
-tail. Programs with side effects, such as per-selection counters or map
-state used for load balancing, would then see selections that never
-take effect.
-
-The UDP connected-socket fallback from commit acdcecc61285 also discards
-reuseport picks after rescoring, so this has precedent. Could the commit
-message mention this behaviour change?
-
-> +			if (!result)
-> +				result = sk;
-> +			result_bound = bound;
->  			hiscore = score;
->  		}
->  	}
-
-[ ... ]
-
-> @@ -853,6 +870,8 @@ void inet_unhash(struct sock *sk)
->  			reuseport_stop_listen_sock(sk);
->  
->  		__sk_nulls_del_node_init_rcu(sk);
-> +		if (sk->sk_bound_dev_if)
-> +			WRITE_ONCE(ilb2->bound, ilb2->bound - 1);
-
-[Severity: Medium]
-
-This decrement uses the current sk_bound_dev_if, not whether the socket
-was counted in inet_hash(). Can sk_bound_dev_if change without going
-through sock_bindtoindex_locked()?
-
-__sock_filter_check_attach_type() gives BPF_CGROUP_INET_SOCK_RELEASE
-programs write access to bpf_sock->bound_dev_if:
-
-net/core/filter.c:__sock_filter_check_attach_type() {
-    ...
-	case offsetof(struct bpf_sock, bound_dev_if):
-	case offsetof(struct bpf_sock, mark):
-	case offsetof(struct bpf_sock, priority):
-		switch (attach_type) {
-		case BPF_CGROUP_INET_SOCK_CREATE:
-		case BPF_CGROUP_INET_SOCK_RELEASE:
-			goto full_access;
-    ...
-}
-
-sock_filter_convert_ctx_access() turns that write into a direct store to
-sk->sk_bound_dev_if.
-
-inet_release() runs the release program while the listener is still
-hashed:
-
-inet_release()
-  BPF_CGROUP_RUN_PROG_INET_SOCK_RELEASE(sk)   <- may rewrite
-                                                 sk_bound_dev_if
-  sk->sk_prot->close()
-    __tcp_close()
-      tcp_set_state(TCP_CLOSE)
-        sk_prot->unhash()
-          inet_unhash()   <- still TCP_LISTEN, uses the new value
-
-If the program changes the value from 0 to non-zero, ilb2->bound is
-decremented with no matching increment. It then either wraps to UINT_MAX
-or ends up one below the real number of bound listeners. If the program
-changes it from non-zero to 0, the count stays raised for good.
-
-If the count is too low, a bucket that holds a real device-bound
-listener can read bound == 0. The lookup then takes the fast path and
-returns the unbound reuseport pick again.
-
-All namespaces share lhash2, because inet_pernet_hashinfo_alloc() only
-replaces ehash. Other namespaces that hash to the same bucket would be
-affected too.
-
-Does this break the "Number of listeners in nulls_head bound to a
-device" invariant documented on struct inet_listen_hashbucket?
-
->  		sock_prot_inuse_add(sock_net(sk), sk->sk_prot, -1);
->  		spin_unlock(&ilb2->lock);
->  	} else {
-
-[ ... ]
-
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH5PEPF0000002E:EE_|IA0PPFD78AA37BB:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3e387b6a-1086-4201-4c07-08df55b839f5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|376014|1800799024|82310400026|10067099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|18002099003|11063799006|56012099006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	k6iUpZ7uTpe/sZ1sy/sPZyQXYvlrMge/VpW4RcD9IEbft9wJBpVWyhu48OaplITbDluTDwAKFGAsDiP5QUohQYuepHMLpiM8iC9U+c3mk1gsXLHsnd7QufHd7liPaQ3nr6K9KHDmLPbWPpyjZjpUNErdbN/27PDMb0ku6NmGyv1+U/1VsPEP8UB7UOGAMyeWIjVnnMQJsn1g6bzKKPSq6NyAvOi8UshRCv+AFQSce9KHQHxDdZ7yOmogc2Isl0GfWkfjRspcjzLP+AsozegaMpbPP89aaHMfVDUN2+YRhW8Z/8nwboyIRG+tZ6uvzhLvClYe5SMSIDsZXWYNIrQNPz8gQv5S6DXakMmWEJ5rx+3D7kcFzHLsHsixhlzIh3K9DHPD7E9RO0mZkfkN8RBpYivKxMe/DqNZc/mXouHHs1nF8/ydEaPk+/Kb6sUm23ahTHf6pbwSMzWbZC8pCq2pvXd/RMr855nkwDCCA/wSFUiB7KRm5tjHYLvXxINUPsWk2JfQRrqR5dgCSouIJKhHT8x00xuFyp0eVElH0s0M2gQG/+IMsZ16hF5Gu0vJ5YMWeEqC2iEDhvOmrq1AlM3qwU52NrPJdrxIKB3JvFEfcDWkMfBsE5DawQ6Uf1ix6eNhyorqnKdH4gFS/0fDmOiqFBFOhFUVX1/jsaxIZbuMV19LC08RiFdb+5Nx+pcgKUZpc/QPuFoVGfChBTuv83PfiQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(376014)(1800799024)(82310400026)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(18002099003)(11063799006)(56012099006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	B8LpMY2S3g6oorQ88y8IGho2vgGVk56M1u+RmlC2ddK93CzIZmRkCvvSYGN9lHwZMgoCs8lIsy84S5twALYHburmVVh8y77CnOfylpLdLCjkOZhAjQms91RC0PLCr5dzN/nQ8632akdITKGgSZYLSwZm0+eyveCSUq8C22EU0GNwieU8nhgm4RUbSCN+nI+JLCiVRyuZa+t50I7uL/NUIImK+aE4Rr4HN/Ako4DV97Jk0+yLCAqqpvxfD0thvC32WU6/T+SfkJN77glaQi5x85JeCp1stoTIY4+35Z3MfQK8CUz09GfNSHETE17GHM0t0CXawRyD1zYGmaIqBgA14d/X3K6Fpi98FHs+oh7FO+n+OprmA7sn5Xuv7sYKzFFME9ILPHGNZ69vN+wRosf4anvkktEPYlHnlV3or5ealqVKfNQ3f6FrYEjVrpA/K4Vt
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 05:49:44.3399
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3e387b6a-1086-4201-4c07-08df55b839f5
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH5PEPF0000002E.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPFD78AA37BB
+
+From: Ajit Kumar <Ajit.Kumar@amd.com>
+
+amd-xgbe does not implement ndo_eth_ioctl, so userspace tools that use
+the standard MII ioctls (SIOCGMIIPHY/SIOCGMIIREG/SIOCSMIIREG), such as
+mii-tool and phytool, fail with -EOPNOTSUPP:
+
+  # mii-tool -v enp226s0f3
+  SIOCGMIIPHY on 'enp226s0f3' failed: Operation not supported
+
+When an external PHY is used (xgbe-phy-v2.c), it is attached through
+phy_attach_direct(), which already sets netdev->phydev. Point
+ndo_eth_ioctl at phy_do_ioctl_running() so the MII ioctls are passed to
+that PHY through phy_mii_ioctl(). No new driver state is needed.
+
+Interfaces without a phylib-managed PHY, such as those using the
+internal PCS/PMA, have no phy_device attached, so the ioctls now fail
+with -ENODEV instead of -EOPNOTSUPP.
+
+Tested with mii-tool on an interface with an external PHY:
+
+  # mii-tool -v enp226s0f3
+  enp226s0f3: negotiated 100baseTx-FD, link ok
+    product info: vendor 00:0a:c2 or 00:50:43, model 29 rev 1
+    basic mode:   autonegotiation enabled
+    basic status: autonegotiation complete, link ok
+
+Signed-off-by: Ajit Kumar <Ajit.Kumar@amd.com>
+Signed-off-by: Sarath Babu Naidu Gaddam <SarathBabuNaidu.Gaddam@amd.com>
+---
+ drivers/net/ethernet/amd/xgbe/xgbe-drv.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+index 2d6d00e3689b..281ab5be2c76 100644
+--- a/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
++++ b/drivers/net/ethernet/amd/xgbe/xgbe-drv.c
+@@ -2053,6 +2053,7 @@ static const struct net_device_ops xgbe_netdev_ops = {
+ 	.ndo_fix_features	= xgbe_fix_features,
+ 	.ndo_set_features	= xgbe_set_features,
+ 	.ndo_features_check	= xgbe_features_check,
++	.ndo_eth_ioctl		= phy_do_ioctl_running,
+ 	.ndo_hwtstamp_get	= xgbe_get_hwtstamp_settings,
+ 	.ndo_hwtstamp_set	= xgbe_set_hwtstamp_settings,
+ };
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c%40nexthop.ai
+2.34.1
+
