@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800744;
-	b=aHbKXshVpfHeAz2UaKCP92hVWwxVnokwiQu6NRH3SQPJbjr0XBShsgo1SRn4OSgcWgI5
-	 d7RH/H/5KVhM97P/z+oF+nVOC6OhY6dy3tG87Vnlbz7lGziG0rPjzDeaEK7Kg5U0h1Lku
-	 hlsL6eHvGkm5ff9ECpCnk6sDifBavAtA4r2aNB1P6itYzeGuVVIOiIs/b/6Pg5XwYDhzE
-	 gBjwrIiouG6sbHgwFW8N6FRJKckRHuJXGPczWQ8grVkWup+OmloeXxKZRj9K+dytyNm7H
-	 3LEX6jthN3Kx3d4tDNTexUKGKcDvLiVaQxpCxICFPtCko9azKS2/CAAHQcRnZ91jrRg==
+	t=1796800878;
+	b=GQfyxiqUlRZrXIwKxjN4gPX99kTEr2An1k3tN7A2ujooTrLaCKyeA6+DoVnvH4IE2RAO
+	 4dF9LxDYQe3iQudfmD/I+x/yfGAof+/66TblCot/ODBO4fhHMgOs1gASAoPrGvaayBgc6
+	 a/xTKFHyy2U0c9+Q/Mdt+mdDRKgpHsDYSp2EsSdEHp92UxDROQhUpOoPzv44TCPfyggst
+	 LXKtnxPxgUvyACUS5gzax1bm0jBXQVj+dpj64Yms6SJABNbPLF6SFCfjUq7Js1kxd8Cr5
+	 24eg5RoJ9h/6raTjYlgHPtc3p1xrVJ+kcaKw+Aw9SwM0tLwAHzgJQ/WiaoPUuHwsK6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800744;
-	h=DMARC-Filter:DKIM-Signature:Date:Content-Transfer-Encoding:
-	 References:User-Agent:X-Lms-Return-Path:Message-Id:Mime-Version:
-	 In-Reply-To:Cc:From:Content-Type:To:Subject:X-Original-From;
-	bh=lG256HXNMZsibgZJmnRAHw78AqftA5ouyIz8UJrysrk=;
-	b=RBw+LwBMofYkTqXUl/e+vCSVbTnijkTGEMoEny+5TkWDGOH/QMVF3qLeMF+v6hz6qOGq
-	 nNbZ1OqdKd/2IB9xS1o5L0r+XGLeH0nzKuPuR9qdc1mRJRjbaCH6dnT5AFAlTNL7Iaulg
-	 7XJ8nIvyQpOq1gyH/gl9n+0JlOj1ZJNyBQtzMl8nKJIpdlCjwJaDh138n3sr9QKNnYZ0n
-	 5MogA8txLqnkSO/r3kRmYGQP28RIuHDDxljo68SlAiVN4tE5/MDb0cigdWGdOgD34kB6V
-	 NJDrA5CknjlAlC8xhfwG5rGzx8OlWyoEyukdMdXRzyk8gqlZ75SKohi0RFoC2BJbeng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800878;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ttW2QwNfFx1kaPzuvLSIDjaniBW2Q0n1JSFHuWULA5k=;
+	b=4MRyTpmV3hUm5uuk+YmelxsuOxVuE4yhAMAY+0gyQUQaEcpLHbn1bCddeHsHnlcZcgwc
+	 bCiRHBLGxTqdnH5EryWU/ICy7U4iMpS2h056zjPSKHrAf3I8dItemdC1c9+0DqqfScEAs
+	 H56WtffiIKxn2Wx57H9gZ5j+IHKA3HnbfSY93so5tzT0HgvkQjZIFYqj8Uta/9qAyNaKJ
+	 R85VS/09kqOWSPCxAbDbd+NFyHhQy/nIHmnhwNXb3ujN2i4pNm4upAIG687fswhenhyjm
+	 uRdWIVucJjU30PfUBCtOcs6feY5CXUgZh6Dc7UgPquuvAyuTb00ElopUAdTBmz1jezQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=lI+WjEhB;
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=5Iv03hTQ;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E476B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E476B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1487606A31D;
+	Wed,  9 Dec 2026 07:21:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1487606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=lI+WjEhB
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=5Iv03hTQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796800733; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=lG256HXNMZsibgZJmnRAHw78AqftA5ouyIz8UJrysrk=;
- b=lI+WjEhBrxV0yNP964g9nwexZobpHoZfHVcA6hHlzyanqoh1rpHxp2WhX5edRo7skgkQHh
- iG9G2vUHyqE+2HTJh3xNayN/xsieHe/MoyLvD3qc0u6UV2MQ/Ps7L65aCchdKBmAmXXxQx
- 8zLLTBVzztesYPkHwfBCVC4GYQ6cxjNvH8wpPXr+1UkUMF8hAQhRN8aCl41/f467XUBwjH
- jANBxCp5JMsqbngaF4txN3e3YkQGXScTLAwRhyxHs3vOHkVCmHm/HGMOYQzKKxHRphZAHC
- +OEDKPidS3wkBxwbDz3ZkFjvZemdrKTdnW8puCl/3meT+ktG7NXnzsHpw/rgqw==
-Date: Wed, 9 Dec 2026 15:18:37 +0800
-Content-Transfer-Encoding: quoted-printable
-References: <20261207215220.2842115-1-kbusch@meta.com> <147571f2-7194-4390-9f1a-2fe78900fe30@bytedance.com> <axgmCxYxjTkTOa62@kbusch-mbp>
-User-Agent: Mozilla Thunderbird
-X-Lms-Return-Path: <lba+26b1900db+835b74+vger.kernel.org+changfengnan@bytedance.com>
-Message-Id: <ad25df5d-cb29-4a2d-a6df-b10e8820476b@bytedance.com>
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=ttW2QwNfFx1kaPzuvLSIDjaniBW2Q0n1JSFHuWULA5k=; t=1796800877; x=1798010477; 
+	b=5Iv03hTQmN/G9TGnfbFw8Zr48bbED/l/2yPlXAR5EWacTpAcxhl5EUCE0vKYv7396/nISHxmksS
+	UjCyMBqoTmc+K5KJhhkW5vWQfC/h8MrJvKaNq6e2r0+TsgaYyR0fqkyOJW9XvHOcCILWWGvv6YhVX
+	y0G5u+UAmSxyuh49VJe8aOv/phiNNWs2lWFlPsPKxQzuFAASex32e5ts/tLbDicUagppUbFfASTTi
+	qTfFlJwTHBZDbhJMMoy5hjm50tW7LCszyTQZt/e3Of94hJnjLz4ZoAVZ/VZvpjTcrvEFZFe5/w1EN
+	/mf0l1QoBM44IDAcIV8Y81EeX7Vkbinr0KbQ==;
+Date: Wed, 9 Dec 2026 08:19:58 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
+ Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ imx@lists.linux.dev, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux@yoavmoshe.com
+Subject: Re: [PATCH v2 2/3] timer-imx-gpt: Allow 32K clock to be used as a
+ clock source
+Message-ID: <20261209081958.06897036@kemnade.info>
+In-Reply-To: <axgdDs6cxojUyuM2@SMW015318>
+References: <20261126-imx6-idlestop-v2-0-c6987e7a392f@kemnade.info>
+	<20261126-imx6-idlestop-v2-2-c6987e7a392f@kemnade.info>
+	<awhkwx0O9MPwJxdt@SMW015318>
+	<20261208111558.76b93876@kemnade.info>
+	<axgdDs6cxojUyuM2@SMW015318>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,84 +71,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-In-Reply-To: <axgmCxYxjTkTOa62@kbusch-mbp>
-Cc: "Keith Busch" <kbusch@meta.com>, <linux-nvme@lists.infradead.org>, 
-	<linux-kernel@vger.kernel.org>, <hch@lst.de>, <tglx@kernel.org>
-From: "Fengnan" <changfengnan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-To: "Keith Busch" <kbusch@kernel.org>
-Subject: Re: [PATCH 0/4] timer driven interrupt polling
-X-Original-From: Fengnan <changfengnan@bytedance.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-=E5=9C=A8 08/12/26 23:45, Keith Busch =E5=86=99=E9=81=93:
-> On Tue, Dec 08, 2026 at 03:44:15PM +0800, Fengnan wrote:
->> I'd like to refine the policy on top of this series and run a full
->> head-to-head comparison against your current version. Before doing
->> that, could you share your thinking behind two of the policy changes
->> in patch 4?
->>
->>     1. Dynamic period (66% * outstanding * irq_ns, 10us..1ms) and the
->>        post-drain period check in nvme_adaptive_poll():
->>        Was the main goal to save CPU at higher QDs and filter out low-QD=
- /
->>        rate-limited workloads?=20
->=20
-> No, CPU savings wasn't the goal.
->=20
-> I couldn't arrive at a universally better period even on just one drive
-> under different workloads, so the period is derived rather than a set
-> value.
+On Tue, 8 Dec 2026 09:06:54 -0600
+Frank Li <Frank.li@oss.nxp.com> wrote:
 
-Oh, I see.
-Here=E2=80=99s what I=E2=80=99m thinking:=20
-I=E2=80=99ll test your strategy on my machine, covering about 10 different =
-types of
-drives, including Gen3, Gen4, QLC, and TLC. I=E2=80=99ll share as detailed =
-data as
-possible so you can use it to optimize your strategy.
-At the same time, I=E2=80=99m also testing a new strategy I=E2=80=99ve deve=
-loped based on
-the irq_poll_timer architecture.
-I=E2=80=99ll share the test data for my strategy, along with the reasoning =
-and
-trade-offs behind it.
-These tests should take about 3=E2=80=934 days to complete.
-We can review them together once they=E2=80=99re done.
+> On Tue, Dec 08, 2026 at 11:15:58AM +0100, Andreas Kemnade wrote:
+> > On Thu, 26 Nov 2026 10:56:35 -0600
+> > Frank Li <Frank.li@oss.nxp.com> wrote:
+> >  
+> > > On Thu, Nov 26, 2026 at 12:00:55PM +0100, Andreas Kemnade wrote:  
+> > > > To avoid depending on PLL infrastructure for timekeeping, prepare for
+> > > > using the 32K clock by configuring the clock source accordingly.
+> > > >
+> > > > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+> > > > ---
+> > > >  drivers/clocksource/timer-imx-gpt.c | 17 ++++++++++++-----
+> > > >  1 file changed, 12 insertions(+), 5 deletions(-)
+> > > >
+> > > > diff --git a/drivers/clocksource/timer-imx-gpt.c b/drivers/clocksource/timer-imx-gpt.c
+> > > > index 8335bd7f8c6ce..85fd36fe1c760 100644
+> > > > --- a/drivers/clocksource/timer-imx-gpt.c
+> > > > +++ b/drivers/clocksource/timer-imx-gpt.c
+> > > > @@ -50,8 +50,10 @@ enum imx_gpt_type {
+> > > >
+> > > >  /* MX31, MX35, MX25, MX5, MX6 */
+> > > >  #define V2_TCTL_WAITEN		(1 << 3) /* Wait enable mode */
+> > > > +#define V2_TCTL_STOPEN		(1 << 5) /* Stop enable mode */
+> > > >  #define V2_TCTL_CLK_IPG		(1 << 6)
+> > > >  #define V2_TCTL_CLK_PER		(2 << 6)
+> > > > +#define V2_TCTL_CLK_32K		(4 << 6)
+> > > >  #define V2_TCTL_CLK_OSC_DIV8	(5 << 6)
+> > > >  #define V2_TCTL_FRR		(1 << 9)
+> > > >  #define V2_TCTL_24MEN		(1 << 10)
+> > > > @@ -271,6 +273,7 @@ static irqreturn_t mxc_timer_interrupt(int irq, void *dev_id)
+> > > >  static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+> > > >  {
+> > > >  	struct clock_event_device *ced = &imxtm->ced;
+> > > > +	unsigned long rate = clk_get_rate(imxtm->clk_per);
+> > > >
+> > > >  	ced->name = "mxc_timer1";
+> > > >  	ced->features = CLOCK_EVT_FEAT_ONESHOT | CLOCK_EVT_FEAT_DYNIRQ;
+> > > > @@ -281,8 +284,7 @@ static int __init mxc_clockevent_init(struct imx_timer *imxtm)
+> > > >  	ced->rating = 200;
+> > > >  	ced->cpumask = cpumask_of(0);
+> > > >  	ced->irq = imxtm->irq;
+> > > > -	clockevents_config_and_register(ced, clk_get_rate(imxtm->clk_per),
+> > > > -					0xff, 0xfffffffe);
+> > > > +	clockevents_config_and_register(ced, rate, rate == 32768 ? 3 : 0xff, 0xfffffffe);  
+> > >
+> > > Check 32768 is not good enough, in case board use 32000 osc. Add optional
+> > > clock osc? Or check clk_per is NULL?  OSC clk should always existing.
+> > >  
+> > set GPT_CR to 0x768. led triggered by timer stops blinking upon
+> > entering that new deep idle. I will first send a verison using both 32000
+> > and 1<<15. Probably this DIV8 thing here also needs some brush.  
+> 
+> My means it is not good to check if it is osc by frequency. Need other
+> explicit method, such as clock-names in dts.
+> 
+ok, so you mean extending the list by allowing more names besides per in the binding
+doc. and then do things like of_clk_get_by_name(np, "32k") and depeding on that
+set TCTL?
+Sounds sane.
 
->=20
-> I only had one model of drive to experiment with, so the resulting
-> policy here may have overfit that setup. Thanks for sending your data
-> over. I'll try to incorporate this information into a better policy.
->=20
->>        On single-drive qd256 we saw CPU drop from
->>        99.9% to 68.5%, which is great for CPU efficiency, but the long
->>        ~280us period left most of the throughput gain on the table (+3.4=
-%).
->>        And on qd64 writes / 12-drive qd128, re-checking period after
->>        draining the CQ seems to either prevent entry or kick queues back=
- to
->>        IRQs early (as Sashiko also noted).
->=20
-> The post-drain check is a leftover from when the period was recomputed
-> on every poll, and I agree it ends polling too early. I'll fix that.
->>
->>     2. Re-introducing periodic revalidation every 64 poll windows
->>        (NVME_ADAPTIVE_REVALIDATE):
->>        We had dropped periodic re-sampling earlier because on multi-driv=
-e
->>        workloads, a single queue returning to IRQ mode while other queue=
-s
->>        keep polling tends to measure an uncontended (faster) IRQ baselin=
-e
->>        and then fail its next trial. Was there a specific workload shift
->>        case where you found periodic revalidation necessary?
->=20
-> It exists to refresh irq_ns, which the period is built from. It's also
-> where backoff gets reset. Without it, a long workload that occasionally
-> fails POLL will ratchet up the backoff, then only reset after an idle
-> gap, even if polling wins most of the time. No specific workload shift
-> motivated it, though, and your point about measuring an uncontended
-> baseline is a good one. If dropping revalidation works better, backoff
-> just needs another way to decay, like after some number of successful
-> poll samples.
+Regards,
+Andreas
