@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796786967;
-	b=pKUdCtJ23KJ6CLm0YmdUIuv7vgfPnzHUgLZuXdLkkssCrENhXkJKlq9kIBXX6fTrSWeT
-	 iu9i/A19mmgeQkWdhxgj1IOH7xwaMcaVhTD7IpHBiocMFbQoBNM+Or0fAJNyNRAEmeizB
-	 gsF6TnbsHvrhpi7VzPXONNFidYzcgVPTJA4VmbHxb4xN2WZMUcSM2U00EPl8ur8srzGm4
-	 zUedUE+bk9Z2QY8gpG1qguDTjNTUypAk8XTJ9RQofqZEZBQYSg2oGY6dGe3NmWVG5JMZf
-	 5ooz9WOHGH7T/P6PCfen9PmZYRt/M6OMmtUbcmNq68BZfsm/C8PVgvGngZGiElIrOlg==
+	t=1796786975;
+	b=cHfyqCyGttjyYIc8SrGSe8zzO4eMeirzoKWT28y/P527e9ceVe0suBkDnR6+OZseIb4+
+	 4P8Cwb3SQsWwlEvHJZtFnfzr9eGVCCtZmA7WR4hm3pKwVwmdYCQ6/yc1gbMwi4Vtv7mun
+	 UqYO6gxADHShLZ+74lgRCAIXcci3Jd8ZXjRaPqnvq8pBl7qrlPrSoGVWVHjVz205LazO+
+	 mFJ+kyrbDHrSqYQKe6X1CRKse7kBzieYyUkPIe/CMNny1j12QdD3FPvMoUzFdIVV4xh9A
+	 ONUwF3BVcaS8BKQHdsA9+W1d6Pd0ba2t59gHmMAM5SRNxmEcNpWPo9SwIzwQMRj06Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796786967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796786975;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=D++wdbaG8/7nIn0jg/gl90G0elIKVifBg6KXD+bpN2A=;
-	b=5ORG8H99hCZlloNOK4FqHUZJ6qpZXeuhwIz8qBmDv+AHqFAbNMRpjM82bXRhlB4mlNG4
-	 Cv/dyNIq5novcE+psXj7KdeyJiVUGzntjoj2pd3VZ+QKHk771cqfzdrhsmygKyobr6JRf
-	 CgsNRd1GixQVNsDE39VapMYZyvlCADs2y13yceSIjFk6E7dCMo5CzSmqCbgW26AzOwe7d
-	 n3rU+gOM4vHYHaQ7hYpLcBLTx+YOll2xC16ZuCmbMW32PAL/v4e8lJIVTXOMwjlWu2JQy
-	 LTimOD1MGUUDb0/ziM/kQnXca9F6qG8pzix3DivxJLksVHv79pTJHobw1l3QwDpwkrg==
+	bh=kgBRpPGz5onxC/nl06buiwfINn+TDq5OWfiqwocvUxk=;
+	b=mpMiHb3aeT4f5FXhzZ8N9sUGbMzCQWPgw3w4aWj+6EApDBCOJ2xwlE7OLcb9mSgXguQC
+	 8AYIw9hI68e/r2jvyKN5js7xfFw/nXnQVnDOFNFp4sC4T6SRzQTYc20abMLq71xFfX78p
+	 lrcA5Zw+1dY6ZQK3W493yofb26UXqKVtyfhky4BVVuI/UNtBu4zNaP+9qsvv28w0bZEcq
+	 Ew6bXktf4dAYq4MNk4OjdHamDm5ki7lDI52kuJtwqsDenqeYIElFXSTLbnIoRiY6JWCy7
+	 6am4XduHvrdeBqGhNtnIuo80Ks9IGUIhQgUvABGA9iXc3hIKlDNsiakrFaK21Eb0qnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=S5rG1kmR;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ec7Gsr7j;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A95606A320
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:29:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A95606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C25606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 03:29:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C25606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=S5rG1kmR
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ec7Gsr7j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=D+
-	+wdbaG8/7nIn0jg/gl90G0elIKVifBg6KXD+bpN2A=; b=S5rG1kmRIaxrYtv9fA
-	32xQFHMnEzS7epycwghkJ9Ps7cN3r75ZycSc41r76zbFSYFhLst5/ljlwc4+6Ui6
-	SPJhnJVOEnlxqSR0ESIlXicakcSLMePqJKuxff4uN4LUb+P9/4iKQxfLNZ/Q7zR+
-	7hONNXLHp6WHPB+rVVsgs+P3I=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=kg
+	BRpPGz5onxC/nl06buiwfINn+TDq5OWfiqwocvUxk=; b=Ec7Gsr7jGSyblQetvn
+	fL38vSVM5osy8VG3zG686C6ygpKYZ1quqbU0smfeJUCWnRBIF6QD0HqUAyc7XTw7
+	kVBEdsUXK320Dhf0zflIrTh4n3NMIC/E54WbsDU4m+Cis+YW+4CQyw8QsMT8o9/F
+	WkuPyBVmDQEa8/KG0ncWJBddQ=
 Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3X6IAyxhrezd8Ng--.15215S2;
-	Wed, 09 Dec 2026 11:29:05 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnVxISyxhr0sCVNg--.32154S2;
+	Wed, 09 Dec 2026 11:29:22 +0800 (CST)
 From: Yi Lu <cod2643377464@163.com>
-To: Dan Williams <djbw@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>
+To: Dave Penkler <dpenkler@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Yi Lu <amatri@whu.edu.cn>,
 	Jing Chen <chenjing@whu.edu.cn>,
 	Cong Wu <cnacwu@whu.edu.cn>,
 	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	Ira Weiny <iweiny@kernel.org>,
-	nvdimm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] nvdimm: Free cpumask event attribute on PMU teardown
-Date: Wed,  9 Dec 2026 11:29:04 +0800
-Message-ID: <20261209032904.411-1-cod2643377464@163.com>
+Subject: [PATCH] gpib: eastwood: Unmap MMIO regions in fluke_detach()
+Date: Wed,  9 Dec 2026 11:29:22 +0800
+Message-ID: <20261209032922.437-1-cod2643377464@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -68,70 +64,54 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X6IAyxhrezd8Ng--.15215S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxury5Xr1kGry8trW3AF1kXwb_yoW5GrW8pa
-	yDGryY93y5G3WxW397G34093WrW340kFWq9ry2y34fZF13G3WxZry8GFWYvr4FkFykGw17
-	t3yqyry293y3CFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8Ma8UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0QHTwWsYywFqAgAA3T
+X-CM-TRANSID:_____wDnVxISyxhr0sCVNg--.32154S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrWkuF1xCry8Ary3XF1UJrb_yoW8Aw4Dp3
+	yxGryFyryUAr4IvrZxGr12qFWrZa15Gry2grZ3KwsxZF4Dta45Cry0g3Waya42yrWfuw4a
+	9Fyjkr18uF4Fv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UtR67UUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0RLXxWsYyxJsCAAA3f
 
 From: Yi Lu <amatri@whu.edu.cn>
 
-create_cpumask_attr_group() dynamically allocates three objects: a
-struct perf_pmu_events_attr for the "cpumask" attribute (stored only via
-attrs_group[0]), the attribute pointer array, and the attribute_group.
-However, nvdimm_pmu_free_hotplug_memory() only frees the pointer array
-and the attribute_group, leaking the struct perf_pmu_events_attr on
-every NVDIMM PMU unregistration and on perf_pmu_register() failure.
+fluke_attach_impl() maps two MMIO windows with ioremap(): the NEC7210
+register region (nec_priv->mmiobase) and the write transfer counter
+(e_priv->write_transfer_counter). However, fluke_detach() releases the
+underlying physical memory regions via release_mem_region() without ever
+calling iounmap() on either virtual mapping, leaking both mappings on
+every detach or attach failure unwind.
 
-Recover the struct perf_pmu_events_attr pointer from attrs[0] via
-container_of() (matching nvdimm_events_sysfs_show()) and free it during
-teardown. Both callers invoke nvdimm_pmu_free_hotplug_memory() only
-after create_cpumask_attr_group() has succeeded, so attrs[0] is always
-valid when cpumask_group is non-NULL.
+Unmap both MMIO regions in fluke_detach() after freeing the IRQ and
+before releasing the memory regions, matching the cleanup in the sibling
+driver's fmh_gpib_detach().
 
-Found by static analysis and compile-tested with CONFIG_LIBNVDIMM=y and
-CONFIG_PERF_EVENTS=y.
+Found by static analysis and compile-tested with CONFIG_GPIB=m and
+CONFIG_GPIB_FLUKE=m.
 
-Fixes: 0fab1ba6ad6b ("drivers/nvdimm: Add perf interface to expose nvdimm performance stats")
+Fixes: 55936779f496 ("staging: gpib: Add Fluke cda based cards GPIB driver")
 Cc: stable@vger.kernel.org
 Reported-by: Jing Chen <chenjing@whu.edu.cn>
 Reported-by: Cong Wu <cnacwu@whu.edu.cn>
 Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
 Signed-off-by: Yi Lu <amatri@whu.edu.cn>
 ---
- drivers/nvdimm/nd_perf.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ drivers/gpib/eastwood/fluke_gpib.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/nvdimm/nd_perf.c b/drivers/nvdimm/nd_perf.c
-index 9e497ca..e3a986e 100644
---- a/drivers/nvdimm/nd_perf.c
-+++ b/drivers/nvdimm/nd_perf.c
-@@ -262,12 +262,21 @@ static int nvdimm_pmu_cpu_hotplug_init(struct nvdimm_pmu *nd_pmu)
- 
- static void nvdimm_pmu_free_hotplug_memory(struct nvdimm_pmu *nd_pmu)
- {
-+	const struct attribute_group *cpumask_group;
-+	struct perf_pmu_events_attr *pmu_events_attr;
-+
- 	cpuhp_state_remove_instance_nocalls(nd_pmu->cpuhp_state, &nd_pmu->node);
- 	cpuhp_remove_multi_state(nd_pmu->cpuhp_state);
- 
--	if (nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR])
--		kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]->attrs);
--	kfree(nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR]);
-+	cpumask_group = nd_pmu->pmu.attr_groups[NVDIMM_PMU_CPUMASK_ATTR];
-+	if (cpumask_group) {
-+		pmu_events_attr = container_of(cpumask_group->attrs[0],
-+					       struct perf_pmu_events_attr,
-+					       attr.attr);
-+		kfree(pmu_events_attr);
-+		kfree(cpumask_group->attrs);
-+	}
-+	kfree(cpumask_group);
- }
- 
- int register_nvdimm_pmu(struct nvdimm_pmu *nd_pmu, struct platform_device *pdev)
+diff --git a/drivers/gpib/eastwood/fluke_gpib.c b/drivers/gpib/eastwood/fluke_gpib.c
+index 1363f0a..e0d33f0 100644
+--- a/drivers/gpib/eastwood/fluke_gpib.c
++++ b/drivers/gpib/eastwood/fluke_gpib.c
+@@ -1091,6 +1091,10 @@ void fluke_detach(struct gpib_board *board)
+ 		}
+ 		if (e_priv->irq)
+ 			free_irq(e_priv->irq, board);
++		if (nec_priv->mmiobase)
++			iounmap(nec_priv->mmiobase);
++		if (e_priv->write_transfer_counter)
++			iounmap(e_priv->write_transfer_counter);
+ 		if (e_priv->write_transfer_counter_res) {
+ 			release_mem_region(e_priv->write_transfer_counter_res->start,
+ 					   resource_size(e_priv->write_transfer_counter_res));
 -- 
 2.43.0
 
