@@ -1,97 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796781788;
-	b=DZfa/gaCFbAr1gvA23iFeL5W7Gl2HxQxEZJWkjWrhGJWYSQ/0lmbXPJtI6r4ggeFsbPw
-	 9zVLyYW84uxZLKoDJ3pRl0v1j3D0bIzF0fPpE6AFnK6YOs/HuZIqQFP8zPmRoox6eqpku
-	 nsJUqX12GKrjMTm+a+rJOOEC2za/0XGC0xMy635YbBc9BzaWh6Vq4ORIr1ziSzvuTW2MG
-	 b8Fth6dw0xckPdBE7U0QsKzieSHnLW11szbUVgvIMRq8oncixmf/vH+ueX1aRvykfjW5V
-	 no5Kx4JzACIlDc/Pd+zBYOxoaFLgVqFYWZV9Il4N0MqsZk8M2wys9K56SxP82qsPlag==
+	t=1796781858;
+	b=VrRkycZeWnE2E4uGIaCzXgdzlSA/uIjvGLzFhMVyKD6qKQSDi+VQHJz0yVqy8W3kEtOt
+	 7WSiVIHWwperP1eeUCoAxm4zrzvVDXmHpyWHy6PJeZfjZVNPoxsApxpp7yNp3HmdmaqyK
+	 UYLv+vRKdybCGBpbXSlG2OPu5tB7D0hthHL/ISZ+v6PdeZkPmY/GNGW6ipExSH5Mal4Ef
+	 K/3w2lDFUohwl1P55ekW8UnPg1zQT/D3BOXmgATlFa9XYknp4AN8fSj0iuKQ3kF1znECv
+	 TNUE2rOU5Oe5/50HmN0JyNjKG7GCNg3GKoghMDcMqI+Y1ytDNR+jGZCwkwpmHwyGmxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796781788;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=dSxTuosV+rhOsczANEK3iLG2vtpAPg+MiyP/kHxk1WY=;
-	b=noRQzJJ/MqYTnfLHvdvtXsS/SKWq9jY+d81mtoBXyizlIKQBKdMXcnuNoZYROeuS3B+K
-	 xFD0VBhn9k5Zg79bmOzmpoQV1T9bLDqybUdYrHVlZOIkTIgDt38b4lep0yAf1L2HpB9GJ
-	 Uoaucfy8OdOmvidLbOLSrhDbr01w/IhvN8chyd2FnCiTOSp66sxolrZDG60LX3jItrIwM
-	 zojTbKeHox+1vKt/J60TdcAkLCfiJtyV5zQ22s58Uayd9bXnDrH3ZsulbNPUOX5whPmZ4
-	 q8wpav4DFKNstD3f3FpL8mpqQdAf6pAWMLupgclESsQNlb9FB6z5c+etcaAzY3OLvtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796781858;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=paR2Y1nmRWjWjCdIRbv26gvIDl2BC7UPKVT4Nf8cJaA=;
+	b=Iwect41pmPMWST+EFep9dpDyWOf8VDc9Sy1mP6oYGFdBUuy20HnWH1j39UpCYToVOAFA
+	 B5pthx4Ef8+WHzIvf2Q9oDIIIFo6RWaQPoWcqRs1GNtkT0dXjBlyKF5b7NnOxDuA+D8RL
+	 U1GBWJ1DZo5s/wjajnTfmarU2IX+HjVUzOoeOQpuaPnagR/+6nXFfbZ1IXDX3kBWcSFDA
+	 thwKnJMvqR6IdKBiN4YU5+UGLQDW1Di0cE30CekzJ7rTP0CzsMdstDIvkSjwKPWv9fMFC
+	 cJ2IuPsFadjLnj7A5lY63otsK4EZRPAgbqUTXS5QDDFnaUW+gozquN3n50hJTUWEdoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QjUojPNy;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mjLgC8EL;
+	arc=none smtp.remote-ip=91.218.175.41
+Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAA7606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:03:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBAA7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D41A606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 02:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D41A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=QjUojPNy
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0481b35c9so3100375ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 18:03:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796781787; x=1797386587; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dSxTuosV+rhOsczANEK3iLG2vtpAPg+MiyP/kHxk1WY=;
-        b=QjUojPNyuTUaql88ZdUL5ruJ9md2Wv3NCHSz8Fz7htLm0oQLaBz622mOtIZ4DmdQe3
-         oxnAfiTGTcig5vLXjcMsr7A0umXgYEIwEoTSdLHvw5J9Qvn1y9SqjzUlBj2RGxhe+ohf
-         sHnGGePSZ/dug0CKd+ciGp7a//mf/3IDd82q8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796781787; x=1797386587;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dSxTuosV+rhOsczANEK3iLG2vtpAPg+MiyP/kHxk1WY=;
-        b=kdfuznZtS8R5f48ecq6IBq15xVu0ASuHBR9zZXpUJImH60TqzWxE9C3H/SIuDOKYb/
-         iWYEavCuqF2eVdqURRW4WVZ4BhgmEa16OGEGOi4KN3wdIiEXnAherm1gTJCms2ozW23W
-         sAEAGUWR7ttOGmOmrDyNQ4Uv1xdtulZVCJCSfFZ5sBmlXGIfg4CFs4LPW3Op5radlohG
-         s2tjmOrQs4lOU+cKMd/kMFsCZzMKLY67b8SRHVegPbeSeYG4l8LMft6psffo+DSAl9Rp
-         ukJw5RV75+omT7oDBk8o/6y3DJUKn0jPRHauXk5SsB33FJ8LCtN5dAc8vhFvMbokM7zE
-         ctpw==
-X-Forwarded-Encrypted: i=1; AL+hErF+ujJBL6qyKZ1735YWZrhcl0CszX1JUmA5Y0XHCRgQZLdUznEXh7VGQhVuArpFTu27hYYvngNzI7a/8hQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmOaEjbsz+5TySoZTQH3Xx+ywgM9s43co0lURog+MPuIDsnvKa
-	PZJQWmwfjNPklQmrf+FxL1EevAnKZ7eaxYSlpAOOHnSVhojciTrfqd+lIdJb8jCP4w==
-X-Gm-Gg: AZFdTZc/Mjwnz0kRiavkS2qsUMo2CbcJ1aZ4kWXlYg44DgzqOX3QOFMlwIg5DI3vQH5
-	m+66m0nMpWT2uIDm5GYiqIZ446dAkkzbgZvgKiobbI40PuZbQf7Rk3p0YgMvqW9lEYR8eYHyYzg
-	jBYB5Z+tdKTbON4nncsEI78PbxGl9yXVEMyDgogTjxxofbNt4aqeKoarISvy5aUe7xUuObfroWU
-	b1NlFbjoXbKDLSOCVk9+JVzrstg+9uH1lvuW5XPdH3JWgeFScUEZw4ftZsXpeLmu5LX8tdKzgAy
-	hu2IbC0e5rkDmJsCJAnMLKgjVfFT7ac19ZXca+cnq9PjetvbNhpE7HqrTtjq7ShCPu63e9PxEIM
-	hrMbMIHfSZ+wQ+VMVXdn23z13GEPj0gNL99jVfnF8WQNW2kwC6kRd8keo4v1JgoG4R+8bjXtG6f
-	vknI4l7Ieie1w6BmzBRjNkLJAVEFK37TmomQPGJo/YYE749psYmSKTe9+sFV0jkdd19Q+fQPS/H
-	jyvnKfo/hv6mJJ3sJeEiQ7p7DjHHA5EpFIr7eo5hd7TLQb6AlnkvZZJYtWO9eU0JAw8nrGhhjfu
-	C74VkPaEe8D0TXDtUKwgiHjsklCoBx9rPIv1UQHiJ3V4k0I9Hd6UMDaCmCyGta5UmoPkHWOTYx2
-	zWK94x3PZIlQk
-X-Received: by 2002:a17:902:e54e:b0:2e2:d834:a40f with SMTP id d9443c01a7336-2f42c34b574mr13239755ad.9.1796781787105;
-        Tue, 08 Dec 2026 18:03:07 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:12cc:5172:e86:7603])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3dde73sm5172455ad.46.2026.12.08.18.03.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 18:03:06 -0800 (PST)
-Date: Wed, 9 Dec 2026 11:03:00 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, Barry Song <baohua@kernel.org>, 
-	Brian Geffon <bgeffon@google.com>, Minchan Kim <minchan@kernel.org>, 
-	Richard Chang <richardycc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Nanzhe Zhao <nzzhao@126.com>, linux-kernel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-mm@kvack.org
-Subject: Re: [RFC PATCH v3 0/5] zsmalloc: replace shrinker with deferred
- compaction
-Message-ID: <axi2jKUf0NQkPjeR@google.com>
-References: <20261207115852.49249-1-senozhatsky@chromium.org>
- <axiIkDkzZaxRyK8-@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mjLgC8EL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=W2YFb/hBE8xSYVJHcfITfOr2IpS+C1BUM0XFQzVfves=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796781855; v=1; x=1797386655;
+ b=mjLgC8EL5A2LGz4XleNjQ9xnPT54NsVrCGx/ffDruI+MdyjMxMy8rR53nNUBey4ChZUDtLgV
+ yEMvVkmBXlTyOhspj78utebkRvAEmEyZB0TqX2cfN0She8pCjcfvJYSZErFEedgugNzxcRoe/12
+ eiBLLD7LJYRxZmvNXWrNmi1E=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id baaf88e60cbb2de9;
+	Wed, 09 Dec 2026 02:04:15 +0000
+X-Mizu-Trace-ID: baaf88e60cbb2de9
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 10:04:02 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Mike Rapoport <rppt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-doc@vger.kernel.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/3] x86/crash: Reserve crashkernel=size@offset at
+ 1M-aligned offsets again
+Message-ID: <axi3EnKv1hFL4aIt@fedora>
+References: <cover.1796675686.git.chris@chrisdown.name>
+ <6bb98c3aebf7c7fe676f688283f05a595ee3ebea.1796675686.git.chris@chrisdown.name>
+ <axddnIkRAqLNROH-@fedora>
+ <axh4x0v09kkbZT4C@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,29 +79,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axiIkDkzZaxRyK8-@google.com>
+In-Reply-To: <axh4x0v09kkbZT4C@chrisdown.name>
 
-On (26/12/08 22:47), Yosry Ahmed wrote:
-> On Mon, Dec 07, 2026 at 08:58:37PM +0900, Sergey Senozhatsky wrote:
-> > This is a follow-up to Chris's shrinker removal patch [1] and Barry's
-> > Pixel 6 fragmentation numbers [2].
-> > 
-> > Removing the shrinker avoids mid-swap compaction stalls, but without
-> > any automatic compaction we risk regressing memory footprint on systems
-> > that do not run a userspace compaction daemon, and on systems that do
-> > proactive swap-out without hitting memory pressure (no shrinker
-> > triggers).
-> > 
-> > Replace shrinker callbacks (now removed) with deferred threshold-based
-> > compaction in zsmalloc (plus a runtime-tunable zram sysfs knob to
-> > configure or disable it).
+On 12/08/26 at 04:38pm, Chris Down wrote:
+> Hi Baoquan,
 > 
-> It's unfortunate that we don't have sysfs knobs for zsmalloc to set this
-> tunable there instead of doing it in zram/zswap.
+> Baoquan He writes:
+> >Wondering if above paragraph should be put into cover letter or
+> >somewhere else.
+> 
+> Sure, I'll move it to the cover letter in v3.
+> 
+> >The patch is good though, it adds back a corner case of the fixed base
+> >behaviour. I am also thinking if only patch 2 is good enough to unify
+> >the behaviour on all ARCH-es, but not specialize one on x86_64. Anyway,
+> >I don't oppose patch 1, and will see if there's convincing reason added
+> >to make it necessary.
+> 
+> The main reason is that it's a regression for x86 users. Up to v6.6,
+> x86's reserve_crashkernel() asked memblock for 1M alignment when given an
+> offset, and only used CRASH_ALIGN when it searched for a region itself.
+> So a command line like crashkernel=256M@1000M that worked for years stops
+> reserving anything once the machine moves past v6.6. With only patch 2
+> they would at least be told why, but they'd still have to go and change
+> their config.
 
-Yeah I also agree that zswap should have sysfs knobs, just like
-zram does :)
+OK, I remember I intended to make the change because I wanted to unify
+the bahaviour on all ARCH-es, further to simplify code. As you can see
+there are a lot of cases handling mixed with different arch specific
+handling about crashkernel reserving and kernel loading.
 
-> Should this be the first one? :)
+I am fine if people complain about it and change it back. It makes more
+sense if it's met in practice because several years has passed,
+I haven't heard any complaint about it until now. Anyway, I will ack
+your v3 becasue the change seems few.
 
-Let's think about it :)
+> 
+> arm64, riscv and loongarch already used their CRASH_ALIGN for an explicit
+> offset before they moved to the generic code, so x86 is the only one
+> where the conversion changed which offsets are accepted. In that sense
+> patch 1 keeps each architecture where it was, rather than giving x86
+> something special. As far as I can see the 16M for an explicit offset
+> wasn't discussed when x86 was converted, but please do tell me if there's
+> context I'm missing here.
+> 
+> I'll put this in the commit message for v3.
+> 
+> Thanks!
+> 
+> Chris
