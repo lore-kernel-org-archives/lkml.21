@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796841194;
-	b=T2uRxwFsqz/uPmc9g23fFHfy2/f1GHj+4gDNHdoNV+jpF481XROEkQgofMVh6xpwquGX
-	 k+WWxwL4jXoi3ru+bpyE7hADDc7DOCKe6hDHVa4uAhZikux3r7D15spd8OgIE4NSQUpdu
-	 PS048QQICncw5iDb3Jt7GZFB7vyf1qvlmBtxgaAe5rpPYQQryDw1goKUk51H7e9QRIzjT
-	 ZjJgyDH5unUWjylz5dNXMkgsb8zD2Oyz2RWQ7GRrX7gIPodkmv32UslZi1x09twtg1Icc
-	 L40isk4hbeKtvNY+ZA0AYDAtVQyyo/jpDrwVnT/KtffyKBSKTMxfQuBmqYnNYSWIpAg==
+	t=1796841189;
+	b=zo7HiLbvrrPiBaLOEzA2+CBoRSfRDndvp9lxWt/ru6M6s0lMEUv8CPUkT0GwZ9UlqmrX
+	 7IL5sgrCblLqSQCz24OuOuJZY8dimLmpG6dWxHYl4GZ2qIpHm8HpLP2xqcZWGUHmEloeF
+	 d1iyFg5izGPlOZNvmYFdXKWADe0sVlxC5h6Iq/NyW28NMvpxpcdkO+MTu0+KJz49+ULG2
+	 eEhHWRTS1hC1eYvqVYxDhRqigVzV4hnCWekrUu3lWc9Up1XGOebbpClJ5EHbFEAOjt7Nu
+	 EOIDRmuHKmJTKAqXJomSx7CH9YP9yRTRBYTMzalqEQIFGHyVsVoEr7InW1v6d50Nr/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796841194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841189;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=V5unu95jh0Qzf2PkRhrEjUznlMWQ6oiD+dOeZ0BV+oU=;
-	b=UIzbsAy9+nJY9dP1ZsNL3n9coQtNKTROCXmBUiseMDG0AdB6E6FlsZR7iPLWR2Qf1VBI
-	 JQweMLlg3eHUKO1x9NtcKOdRlR4pb7flsEqIfWqTfdmZKDG2TT07eUS4EP0yLuzHN3I93
-	 nQRkdxTdG1Lw6KBvOOWhY4AmFvuD5UMwWZIsQJq0VJbLtIeDbKYy+n90vTaUFVQn8iM3k
-	 xth4QLv2cKaUOGy+1f6J7Kvj578Bl/SNh20USN+r09QXGjtjaN4XRM148U0sBL40ulXtz
-	 ZAQDh6C9Rr0wPARGy7yX1Bv3MbVintes7IIZfotVUN+RYY49o33n4JyHv5dR1WitmCA==
+	bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+	b=jBW4oWH/aGxl/eYUiLfNCQwjM5KNYRUmS3AeNb6ZXoD7CpLj6IGuOFye9TcHUNlOjB/0
+	 gqdKydba0bsEI1JMXnlwcP9TdOgADVV1cuofbmrQTKKW9RIfL5Ioun98MtVBHjp5M8uyY
+	 /gLOYeBCpU4Zozxpcfd2rBInkSAiAzgoppikjXyjdmemaYYu1wcjfyGXGL323znynHQO5
+	 96P5ZN+Tx0NZSv/c4r6LfqZ4q2fVL7koJoYqGndjT5oTXcflQCtuBOwxdJQncEMp7vKYI
+	 JBIqqsh3D/gmzJ0mcp7f0+N6bOF8GUqYd39BPbo8HLl21JS4AIQpLmMJkJgTSsdPFrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S6PBKFft;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="XTNtlf/c";
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFA5606A6B9
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AFA5606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 450AA606A68C
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 18:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 450AA606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S6PBKFft
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ab8b4887d4so775888b6e.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:33:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=XTNtlf/c
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86441c37a0bso873298a34.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:33:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796841193; x=1797445993; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796841188; x=1797445988; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=V5unu95jh0Qzf2PkRhrEjUznlMWQ6oiD+dOeZ0BV+oU=;
-        b=S6PBKFftytjHByPjzTXrRDK0Wa+yl/ZLeMFQa0z/4YyEFMYB3H+wZ41nXNhr/CPCd/
-         4A/VPIeI0Ws1++CV72Ul5ZgjkdBEovOayJ4haqZlMEVHwgtunCPJcpcyWye8dnD916Xb
-         xE/cj5DvYfxLdXV4f9MBl/GNMZV+VYRS5HnYU1zNqVvcPfmOXrp7Ge9WotEY6ovHJ/EE
-         PbAboLcSZi0K2ooZq1wZBGKvEidbzDZB4iw7wociwcVU0HPn88JRxB1A56x9rF9eXUr4
-         xkRtpwJeArPFRvbqSjvRBk1r8RVjwQGTa4dWkzBYJ6wdE5fGeSNOC85+vKwmrA5ZfOyG
-         MGMw==
+        bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+        b=XTNtlf/cvdChMPV5anWctlUZQpVVi+KyUmxzHAkqf9zBe+pLCpCoisO5yyUlInoVPN
+         XdtB4EfjjdLiXtiuCgafnYnq/23LrEsjgihbG38ZVaabps1mZxmqekD+n+eY4MPJANLk
+         a/IRut7Z3KWvMpHJ8/py2fvcORsoYR3cvLWADvJAIrOARelphyKR0AT2lOvuvmkCQG/V
+         Ms2AAtj0X+FzqZDogDqWb81PJTwkwIEZneXgy764Mzx94zdih7ktnl8ccpkhbxp5AAOf
+         lfFKeJGBdmx2jSEWdUJGmI3HFBLJOD3rINZknnaHAZ8H92nwZorx7TKICTl6+sEdBmHm
+         ea5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796841193; x=1797445993;
+        d=1e100.net; s=20260707; t=1796841188; x=1797445988;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V5unu95jh0Qzf2PkRhrEjUznlMWQ6oiD+dOeZ0BV+oU=;
-        b=f7YbxCpMtFtwhbvFsyTcRu4ndB+zHIKCxZ4zxxUhO+NEsz5jGS3Criu+PU2OX6KdF3
-         Eafj849+56vc7GupMNEn2+T8cP2coGdDskCKRf8OgIYL5bzF/OTKZjgBb1dLQ/66wJiH
-         +D9HsoF+HVCP4Gni6uKeicBtbMjYdsL8TgHdNJGLAM+bl6IxReQC4gpkhakggN+B4rcO
-         WXtzTK8Y5pL4/qeWkcLmT5R+6kgpmHgwsJqOfyjzugSXgTxyrOrt1AgqPiUhDPdkjOU0
-         1kWcRaPAJE8wy6wY+FS2i/6T+D2OmhSHEiA/5rwyeLy5axAOvxBdNTsB7fLI7ujnc4Cv
-         sIBg==
-X-Forwarded-Encrypted: i=1; AL+hErFvYgia3ATiioNfpm6Dhl6RQjMa2KxU3MAkgFIIf/7JXCEOhJuXAvQaowc5/Os+P2Keza2o5U3iLBv8ags=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5PH3ucWpsP4bTx+nJ7/EeovaCQSEXkJq9Ni3v7BIpgATOtUJk
-	vunyNbSq88yLdLvY1CSsX6EFZrwGmyUJhgVzmsOM3XG/LO46TeS8CCCWYU4mKPPFX7J2kdOPmPk
-	C/wKhY3vajA==
-X-Received: from jaqa20.prod.google.com ([2002:a05:6638:194:b0:624:49dc:558f])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:50aa:b0:4d6:90f3:74b4
- with SMTP id 5614622812f47-57f93f63461mr3350033b6e.52.1796841192731; Wed, 09
- Dec 2026 10:33:12 -0800 (PST)
-Date: Wed,  9 Dec 2026 10:32:30 -0800
+        bh=rHREN12NdLu7y3M0B/zEedQOwnbaQd91CIexXxL9/Pc=;
+        b=Z+zVcFEGkGMYTaonathQXNk54ebiJXQ8I6ebGCNkpbRR4UWr1khYOmp+Mz+i90C6nl
+         SwxJ21s1OJ8Pq08yIBSm2bYgH/EN0BY6pG6/x+F2jZpV4s0UlOib+uOAKvb6F/oJ2AwV
+         OU41r1AZNK2ti/GIX/S42+b6Nr9MHSFclavkPoWHV//7+RsYZurRquFcT9VXdrREviqh
+         9RcBVlQwCqsOCihtvRBAuhf8E6JMdH0z+lbLRfsdiS1CMZ0Z772JfgsV/xMvGNVh/UAr
+         kZ5RuuEmp48MaUPRiRapd/DL2HHSySvOVbw1alFIUEz+ckqfHVJtus1nKQkPVB1mGqXt
+         lpPw==
+X-Forwarded-Encrypted: i=1; AL+hErEh4L4y7u5EnG/6L0I9pjUSNJJhqZU3+qYIXdxmCOQzYQBne7nNTZuIWkIf7uvyawZ/9yMrXD34WVRJRw0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8KJnrpQ8YIA9fms+7+gJZq0IWi2d7j6aauzePr9qYSPN+rsT0d
+	IF4zjcFSK+K4gXV9Q4p71LgltyvH50DQXRqE2FmuWHrJTCBgGPZXYonrgoujit3u0M3xSuYj8KY
+	qwGG1RVMEtQ==
+X-Received: from iobgz1.prod.google.com ([2002:a05:6602:6701:b0:9ea:224b:fb62])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1984:b0:4c4:d8a0:2773
+ with SMTP id 5614622812f47-57f93de89d1mr3320765b6e.32.1796841187954; Wed, 09
+ Dec 2026 10:33:07 -0800 (PST)
+Date: Wed,  9 Dec 2026 10:32:26 -0800
 In-Reply-To: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261209183232.2129429-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209183232.2129429-12-bgardon@google.com>
-Subject: [PATCH bpf-next v5 11/13] bpf, preload: add bpf_preload_oomd loader
- and bpffs pinning
+Message-ID: <20261209183232.2129429-8-bgardon@google.com>
+Subject: [PATCH bpf-next v5 07/13] selftests/bpf: Add verifier negative tests
+ for BPF OOM ops
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -101,445 +101,122 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add CONFIG_BPF_PRELOAD_OOMD (tristate, default n) under BPF_PRELOAD to
-load the precompiled systemd-oomd style BPF OOM policy into vmlinux (or
-as a module):
+Add verifier negative tests verifying BPF OOM safety boundaries:
+- bpf_oom_kill_process() is rejected from SEC("syscall"),
+- non-allowlisted sleepable kfuncs (bpf_copy_from_user_task_str()) and
+  dual-mode sleepable kfuncs (bpf_dynptr_from_file()) are rejected from
+  bpf_oom_ops handle_out_of_memory callbacks.
 
-- Disabled and unloaded by default (enabled=0), imposing zero boot-time
-  BPF verification or map overhead when unused.
-- Lazy-loads and attaches to the root cgroup at boot via
-  bpf_preload_oomd.enabled=1 or at runtime via
-  /sys/module/bpf_preload_oomd/parameters/enabled.
-- Registers oomd_policies and oomd_decisions for pinning into bpffs
-  once loaded.
-- User-loaded bpf_oom_ops policies attached to descendant cgroups or to
-  root with BPF_F_PREORDER automatically run ahead of the built-in
-  policy.
-
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
-v4 -> v5:
-- New patch adding the kernel loader (bpf_preload_oomd) and bpffs map
-  pinning for the precompiled BPF OOM policy.
----
- kernel/bpf/inode.c                            |  61 ++++-
- kernel/bpf/preload/Kconfig                    |  13 +
- kernel/bpf/preload/Makefile                   |   4 +
- kernel/bpf/preload/bpf_preload.h              |  16 ++
- .../bpf_preload_reactive_systemd_oomd.c       | 244 ++++++++++++++++++
- 5 files changed, 336 insertions(+), 2 deletions(-)
- create mode 100644 kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
+ .../selftests/bpf/prog_tests/test_oom_neg.c   | 12 ++++++++++
+ .../bpf/progs/test_oom_fail_ops_dual_mode.c   | 23 ++++++++++++++++++
+ .../bpf/progs/test_oom_fail_ops_sleepable.c   | 24 +++++++++++++++++++
+ .../bpf/progs/test_oom_fail_syscall.c         | 15 ++++++++++++
+ 4 files changed, 74 insertions(+)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
 
-diff --git a/kernel/bpf/inode.c b/kernel/bpf/inode.c
-index 42292b699070..84b48a5a812b 100644
---- a/kernel/bpf/inode.c
-+++ b/kernel/bpf/inode.c
-@@ -493,6 +493,22 @@ static int bpf_iter_link_pin_kernel(struct dentry *parent,
- 	return ret;
- }
- 
-+/* pin map into bpffs */
-+static int bpf_map_pin_kernel(struct dentry *parent,
-+			      const char *name, struct bpf_map *map)
-+{
-+	umode_t mode = S_IFREG | S_IRUSR | S_IWUSR;
-+	struct dentry *dentry;
-+	int ret;
-+
-+	dentry = simple_start_creating(parent, name);
-+	if (IS_ERR(dentry))
-+		return PTR_ERR(dentry);
-+	ret = bpf_mkmap(dentry, mode, map);
-+	simple_done_creating(dentry);
-+	return ret;
-+}
-+
- static int bpf_obj_do_pin(int path_fd, const char __user *pathname, void *raw,
- 			  enum bpf_type type)
- {
-@@ -1126,6 +1142,25 @@ static int bpf_parse_param(struct fs_context *fc, struct fs_parameter *param)
- struct bpf_preload_ops *bpf_preload_ops;
- EXPORT_SYMBOL_GPL(bpf_preload_ops);
- 
-+static struct bpf_preload_oomd_ops *bpf_preload_oomd_ops;
-+static DEFINE_MUTEX(bpf_preload_lock);
-+
-+void bpf_preload_oomd_register(struct bpf_preload_oomd_ops *ops)
-+{
-+	mutex_lock(&bpf_preload_lock);
-+	bpf_preload_oomd_ops = ops;
-+	mutex_unlock(&bpf_preload_lock);
-+}
-+EXPORT_SYMBOL_GPL(bpf_preload_oomd_register);
-+
-+void bpf_preload_oomd_unregister(void)
-+{
-+	mutex_lock(&bpf_preload_lock);
-+	bpf_preload_oomd_ops = NULL;
-+	mutex_unlock(&bpf_preload_lock);
-+}
-+EXPORT_SYMBOL_GPL(bpf_preload_oomd_unregister);
-+
- static bool bpf_preload_mod_get(void)
- {
- 	/* If bpf_preload.ko wasn't loaded earlier then load it now.
-@@ -1154,8 +1189,6 @@ static void bpf_preload_mod_put(void)
- 		module_put(bpf_preload_ops->owner);
- }
- 
--static DEFINE_MUTEX(bpf_preload_lock);
--
- static int populate_bpffs(struct dentry *parent)
- {
- 	struct bpf_preload_info objs[BPF_PRELOAD_LINKS] = {};
-@@ -1185,6 +1218,30 @@ static int populate_bpffs(struct dentry *parent)
- out_put:
- 	bpf_preload_mod_put();
- out:
-+	if (parent->d_sb->s_user_ns == &init_user_ns &&
-+	    bpf_preload_oomd_ops) {
-+		struct module *owner = bpf_preload_oomd_ops->owner;
-+
-+		if (try_module_get(owner)) {
-+			struct bpf_preload_map_info maps[BPF_PRELOAD_OOMD_MAPS] = {};
-+			int oomd_err;
-+
-+			oomd_err = bpf_preload_oomd_ops->preload(maps);
-+			for (i = 0; !oomd_err && i < BPF_PRELOAD_OOMD_MAPS; i++) {
-+				if (!maps[i].map)
-+					continue;
-+				bpf_map_inc_with_uref(maps[i].map);
-+				oomd_err = bpf_map_pin_kernel(parent,
-+							      maps[i].map_name,
-+							      maps[i].map);
-+				if (oomd_err)
-+					bpf_map_put_with_uref(maps[i].map);
-+			}
-+			module_put(owner);
-+			if (!err)
-+				err = oomd_err;
-+		}
-+	}
- 	mutex_unlock(&bpf_preload_lock);
- 	return err;
- }
-diff --git a/kernel/bpf/preload/Kconfig b/kernel/bpf/preload/Kconfig
-index aef7b0bc96d6..51dec800a87f 100644
---- a/kernel/bpf/preload/Kconfig
-+++ b/kernel/bpf/preload/Kconfig
-@@ -18,4 +18,17 @@ config BPF_PRELOAD_UMD
- 	help
- 	  This builds bpf_preload kernel module with embedded BPF programs for
- 	  introspection in bpffs.
-+
-+config BPF_PRELOAD_OOMD
-+	tristate "Built-in systemd-oomd style BPF OOM policy"
-+	depends on CGROUP_BPF && MEMCG && BPF_JIT && DEBUG_INFO_BTF
-+	default n
-+	help
-+	  This builds an embedded systemd-oomd style BPF OOM policy (using a
-+	  precompiled light skeleton) that can be enabled without clang or
-+	  kernel sources via bpf_preload_oomd.enabled=1 or
-+	  /sys/module/bpf_preload_oomd/parameters/enabled.
-+
-+	  Its configuration (oomd_policies) and status (oomd_decisions) maps
-+	  are pinned into bpffs when mounted.
- endif
-diff --git a/kernel/bpf/preload/Makefile b/kernel/bpf/preload/Makefile
-index 20f89cc0a0a6..d46dd89ab6a2 100644
---- a/kernel/bpf/preload/Makefile
-+++ b/kernel/bpf/preload/Makefile
-@@ -5,3 +5,7 @@ LIBBPF_INCLUDE = $(srctree)/tools/lib
- obj-$(CONFIG_BPF_PRELOAD_UMD) += bpf_preload.o
- CFLAGS_bpf_preload_kern.o += -I$(LIBBPF_INCLUDE)
- bpf_preload-objs += bpf_preload_kern.o
-+
-+obj-$(CONFIG_BPF_PRELOAD_OOMD) += bpf_preload_oomd.o
-+CFLAGS_bpf_preload_reactive_systemd_oomd.o += -I$(LIBBPF_INCLUDE)
-+bpf_preload_oomd-objs += bpf_preload_reactive_systemd_oomd.o
-diff --git a/kernel/bpf/preload/bpf_preload.h b/kernel/bpf/preload/bpf_preload.h
-index f065c91213a0..5b154c8a628a 100644
---- a/kernel/bpf/preload/bpf_preload.h
-+++ b/kernel/bpf/preload/bpf_preload.h
-@@ -2,6 +2,9 @@
- #ifndef _BPF_PRELOAD_H
- #define _BPF_PRELOAD_H
- 
-+struct bpf_link;
-+struct bpf_map;
-+
- struct bpf_preload_info {
- 	char link_name[16];
- 	struct bpf_link *link;
-@@ -13,4 +16,17 @@ struct bpf_preload_ops {
- };
- extern struct bpf_preload_ops *bpf_preload_ops;
- #define BPF_PRELOAD_LINKS 2
-+
-+struct bpf_preload_map_info {
-+	char map_name[32];
-+	struct bpf_map *map;
-+};
-+
-+struct bpf_preload_oomd_ops {
-+	int (*preload)(struct bpf_preload_map_info *);
-+	struct module *owner;
-+};
-+void bpf_preload_oomd_register(struct bpf_preload_oomd_ops *ops);
-+void bpf_preload_oomd_unregister(void);
-+#define BPF_PRELOAD_OOMD_MAPS 2
- #endif
-diff --git a/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c b/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
+diff --git a/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
 new file mode 100644
-index 000000000000..ba31e8ce4cab
+index 000000000000..779c4dd0aa4d
 --- /dev/null
-+++ b/kernel/bpf/preload/bpf_preload_reactive_systemd_oomd.c
-@@ -0,0 +1,244 @@
++++ b/tools/testing/selftests/bpf/prog_tests/test_oom_neg.c
+@@ -0,0 +1,12 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <test_progs.h>
++#include "test_oom_fail_syscall.skel.h"
++#include "test_oom_fail_ops_sleepable.skel.h"
++#include "test_oom_fail_ops_dual_mode.skel.h"
++
++void test_oom_neg(void)
++{
++	RUN_TESTS(test_oom_fail_syscall);
++	RUN_TESTS(test_oom_fail_ops_sleepable);
++	RUN_TESTS(test_oom_fail_ops_dual_mode);
++}
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+new file mode 100644
+index 000000000000..8b927595f428
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_dual_mode.c
+@@ -0,0 +1,23 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-+#include <linux/bpf.h>
-+#include <linux/bpf-cgroup.h>
-+#include <linux/cgroup.h>
-+#include <linux/fdtable.h>
-+#include <linux/init.h>
-+#include <linux/module.h>
-+#include <linux/moduleparam.h>
-+#include <linux/mutex.h>
-+#include "bpf_preload.h"
-+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
-+#include "oom/reactive-systemd-oomd/oomd.lskel-little-endian.h"
-+#else
-+#include "oom/reactive-systemd-oomd/oomd.lskel-big-endian.h"
-+#endif
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
 +
-+static DEFINE_MUTEX(oomd_lock);
-+static bool enabled;
-+static bool init_done;
-+static bool exiting;
-+static bool maps_registered;
-+static struct bpf_map *oomd_ops_map;
-+static struct bpf_map *oomd_policies_map;
-+static struct bpf_map *oomd_decisions_map;
-+static struct bpf_link *oomd_link;
++char _license[] SEC("license") = "GPL";
 +
-+static int oomd_preload_maps(struct bpf_preload_map_info *maps)
++SEC("struct_ops.s/handle_out_of_memory")
++__failure __msg("calling kernel function bpf_dynptr_from_file is not allowed")
++int BPF_PROG(ops_call_dynptr_from_file, struct oom_control *oc,
++	     struct cgroup *cgrp)
 +{
-+	strscpy(maps[0].map_name, "oomd_policies", sizeof(maps[0].map_name));
-+	maps[0].map = oomd_policies_map;
-+	strscpy(maps[1].map_name, "oomd_decisions", sizeof(maps[1].map_name));
-+	maps[1].map = oomd_decisions_map;
-+	return 0;
++	struct bpf_dynptr ptr;
++
++	return bpf_dynptr_from_file(NULL, 0, &ptr);
 +}
 +
-+static struct bpf_preload_oomd_ops oomd_preload_ops = {
-+	.preload = oomd_preload_maps,
-+	.owner = THIS_MODULE,
++SEC(".struct_ops.link")
++struct bpf_oom_ops fail_oom_ops_dual_mode = {
++	.name = "fail_ops_dual_mode",
++	.handle_out_of_memory = (void *)ops_call_dynptr_from_file,
 +};
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+new file mode 100644
+index 000000000000..e7bde123e01b
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_ops_sleepable.c
+@@ -0,0 +1,24 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include <bpf/bpf_tracing.h>
++#include "bpf_misc.h"
 +
-+static int oomd_attach_locked(void)
++char _license[] SEC("license") = "GPL";
++
++SEC("struct_ops.s/handle_out_of_memory")
++__failure __msg("calling kernel function bpf_copy_from_user_task_str is not allowed")
++int BPF_PROG(ops_call_copy_from_user_task_str, struct oom_control *oc,
++	     struct cgroup *cgrp)
 +{
-+	struct bpf_link *link;
++	struct task_struct *task = bpf_get_current_task_btf();
++	char buf[16];
 +
-+	if (oomd_link)
-+		return 0;
-+
-+	link = cgroup_bpf_struct_ops_attach_cgroup(oomd_ops_map,
-+						   &cgrp_dfl_root.cgrp, 0);
-+	if (IS_ERR(link))
-+		return PTR_ERR(link);
-+
-+	oomd_link = link;
-+	return 0;
++	return bpf_copy_from_user_task_str(buf, sizeof(buf), NULL, task, 0);
 +}
 +
-+static void oomd_detach_locked(void)
-+{
-+	if (!oomd_link)
-+		return;
-+
-+	bpf_link_put(oomd_link);
-+	oomd_link = NULL;
-+}
-+
-+static void close_and_clear_fd(int *fd)
-+{
-+	if (*fd >= 0) {
-+		close_fd(*fd);
-+		*fd = 0;
-+	}
-+}
-+
-+static void free_maps(void)
-+{
-+	if (oomd_ops_map) {
-+		bpf_map_put(oomd_ops_map);
-+		oomd_ops_map = NULL;
-+	}
-+	if (oomd_policies_map) {
-+		bpf_map_put(oomd_policies_map);
-+		oomd_policies_map = NULL;
-+	}
-+	if (oomd_decisions_map) {
-+		bpf_map_put(oomd_decisions_map);
-+		oomd_decisions_map = NULL;
-+	}
-+}
-+
-+static int load_oomd_skel(void)
-+{
-+	struct oomd_bpf *skel;
-+	struct bpf_map *map;
-+	int err;
-+
-+	skel = oomd_bpf__open_and_load();
-+	if (!skel)
-+		return -EINVAL;
-+
-+	map = bpf_map_get(skel->maps.bpf_oomd_ops.map_fd);
-+	if (IS_ERR(map)) {
-+		err = PTR_ERR(map);
-+		goto out_close;
-+	}
-+	oomd_ops_map = map;
-+
-+	map = bpf_map_get(skel->maps.oomd_policies.map_fd);
-+	if (IS_ERR(map)) {
-+		err = PTR_ERR(map);
-+		goto out_close;
-+	}
-+	oomd_policies_map = map;
-+
-+	map = bpf_map_get(skel->maps.oomd_decisions.map_fd);
-+	if (IS_ERR(map)) {
-+		err = PTR_ERR(map);
-+		goto out_close;
-+	}
-+	oomd_decisions_map = map;
-+	err = 0;
-+
-+out_close:
-+	/*
-+	 * Close all temporary fds including fd 0 so the caller (init or
-+	 * userspace) does not keep BPF fds open.
-+	 */
-+	close_and_clear_fd(&skel->progs.oomd_out_of_memory.prog_fd);
-+	close_and_clear_fd(&skel->maps.oomd_policies.map_fd);
-+	close_and_clear_fd(&skel->maps.oomd_decisions.map_fd);
-+	close_and_clear_fd(&skel->maps.oomd_pgscan_state.map_fd);
-+	close_and_clear_fd(&skel->maps.rodata_str1_1.map_fd);
-+	close_and_clear_fd(&skel->maps.bpf_oomd_ops.map_fd);
-+	oomd_bpf__destroy(skel);
-+
-+	if (err)
-+		free_maps();
-+	return err;
-+}
-+
-+static int oomd_enable_locked(void)
-+{
-+	bool just_loaded = false;
-+	int err;
-+
-+	if (!oomd_ops_map) {
-+		err = load_oomd_skel();
-+		if (err) {
-+			pr_warn("failed to load built-in BPF OOM policy: %d\n", err);
-+			return err;
-+		}
-+		just_loaded = true;
-+	}
-+
-+	err = oomd_attach_locked();
-+	if (err) {
-+		pr_warn("failed to attach built-in BPF OOM policy: %d\n", err);
-+		if (just_loaded)
-+			free_maps();
-+		return err;
-+	}
-+
-+	if (!maps_registered) {
-+		bpf_preload_oomd_register(&oomd_preload_ops);
-+		maps_registered = true;
-+	}
-+
-+	return 0;
-+}
-+
-+static int oomd_enabled_set(const char *val, const struct kernel_param *kp)
-+{
-+	bool new_val;
-+	int err = 0;
-+
-+	err = kstrtobool(val, &new_val);
-+	if (err)
-+		return err;
-+
-+	mutex_lock(&oomd_lock);
-+	if (exiting) {
-+		mutex_unlock(&oomd_lock);
-+		return -ENODEV;
-+	}
-+	if (!init_done) {
-+		/* Early boot parameter before late_initcall_sync() */
-+		enabled = new_val;
-+		mutex_unlock(&oomd_lock);
-+		return 0;
-+	}
-+
-+	if (new_val)
-+		err = oomd_enable_locked();
-+	else
-+		oomd_detach_locked();
-+
-+	if (!err)
-+		enabled = new_val;
-+	mutex_unlock(&oomd_lock);
-+	return err;
-+}
-+
-+static const struct kernel_param_ops oomd_enabled_param_ops = {
-+	.set = oomd_enabled_set,
-+	.get = param_get_bool,
++SEC(".struct_ops.link")
++struct bpf_oom_ops fail_oom_ops = {
++	.name = "fail_ops_sleepable",
++	.handle_out_of_memory = (void *)ops_call_copy_from_user_task_str,
 +};
+diff --git a/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+new file mode 100644
+index 000000000000..e6aa7017f500
+--- /dev/null
++++ b/tools/testing/selftests/bpf/progs/test_oom_fail_syscall.c
+@@ -0,0 +1,15 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include "vmlinux.h"
++#include <bpf/bpf_helpers.h>
++#include "bpf_misc.h"
 +
-+module_param_cb(enabled, &oomd_enabled_param_ops, &enabled, 0644);
-+MODULE_PARM_DESC(enabled, "Load and attach built-in systemd-oomd style BPF OOM policy to root cgroup (default: 0)");
++char _license[] SEC("license") = "GPL";
 +
-+static int __init bpf_preload_oomd_init(void)
++SEC("syscall")
++__failure __msg("calling kernel function bpf_oom_kill_process is not allowed")
++int syscall_call_oom_kill_process(void *ctx)
 +{
-+	int err = 0;
++	struct task_struct *task = bpf_get_current_task_btf();
 +
-+	mutex_lock(&oomd_lock);
-+	if (enabled) {
-+		err = oomd_enable_locked();
-+		if (err)
-+			enabled = false;
-+	}
-+	if (!err)
-+		init_done = true;
-+	mutex_unlock(&oomd_lock);
-+	return err;
++	return bpf_oom_kill_process(NULL, task, "disallowed");
 +}
-+
-+static void __exit bpf_preload_oomd_fini(void)
-+{
-+	mutex_lock(&oomd_lock);
-+	exiting = true;
-+	if (maps_registered) {
-+		bpf_preload_oomd_unregister();
-+		maps_registered = false;
-+	}
-+	oomd_detach_locked();
-+	free_maps();
-+	mutex_unlock(&oomd_lock);
-+}
-+
-+late_initcall_sync(bpf_preload_oomd_init);
-+module_exit(bpf_preload_oomd_fini);
-+MODULE_IMPORT_NS("BPF_INTERNAL");
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("Built-in systemd-oomd style BPF OOM policy");
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
