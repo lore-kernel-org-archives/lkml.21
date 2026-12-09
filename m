@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796844877;
-	b=RsjxOboyuIGyMX9hPuGgD9+pRVbJj2+zY0KyrzFnSUOBQiPngzEGAkh/9IkQgKLUQF5h
-	 5H9mA07xN4nxhuPs8ErwhYOZWH3Xe53eXynWAvahvDBDPlbO7tir6ENhzdQKPb21vNY9e
-	 XaUJ3pFk1QKeIwROnKuUPpAfndcuMnGwtcqoNaVNHRVQG/XMJ/ggTeI5EMMc1GhFMWlYD
-	 xwnm8Y75SBomjxiCXl3aFXxGwvzegMxL9HKsn3pvrtIQXZ6Pc/xoC0TLakH0Nm/Xb841N
-	 7kwYHy3ktR/sjT/brpWMUjCUJRiVBcdVNsMSh63qNnI+gLtdVo2eJ3c3Zo+gGhQbqug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844877;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=28llDEWCiqvcmcqwJAnXJMlQDk+IfaX5uqxSLOzlwzA=;
-	b=vV9Z0VjhiDJxIxs99esR2x4lvhQPc161tHztIjEuIPjLX4MfuOlg5n2eV7sazzzpsbjm
-	 pB6XWYZkLPoJcliXJWusxv6/zl5pa+Y6kCfCAeudNE1M+RD5eRw+HdwhTd5BKO0GGptTl
-	 K7j7cNpykKRnVVBuTNsFaGk2OUsVPFruLgnwp9bIjsuekPmGmmC7idc0F5jVHlOegFzwa
-	 IGkqP6/sOWH+LTPbfonEmBdKltMY+1aO470TF+YQfFJ1qDGM/YasBS2au5mV3OLTgE+y8
-	 UkwxZBjzI5ywcSBoy98m0pzoCn6K3UP+ObH64tugdmrsXpoiWr/tkLmylPDnpYblW8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGtO8ndW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796844885;
+	b=SLEAIwoP0VAA1Ej9wkEegPiE211E4sV33praA8u8LbpT80VxwuaNuaxbQJRedM/j28zX
+	 8fnUt5UYbflBYloKJvbn/cxG7NevYSJBRUU6xOuYBZlBEW37XZQ4y4bUibOm5wh8P/gfB
+	 ty+KRqpTKORBvgwNE5xZtkVbudnz0SiWwHfeXjHq+gOQ//nbT7SU7KO9zTiK1sOZvVb4I
+	 FF9sjmwHg97DT+jwDuxP9ZKa+zExZGSKmzx4pV2g2MgefTesokS1tdSU9RgA3ft7OPQ5I
+	 2uocsJv8rQzkPY2ntI5Jk9QKfjVzjyMgnr7rTXfOnC3aXy7YCH7VdE9awww3s1t9dKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844885;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0VJ2f/JTmtp+wo8rRwQZMx/9TSZXeX1Jdv3rWlU80Gk=;
+	b=4I/YFX72DIumdMznj9bpfqY+wYelJdxItRAh+PAf/2/VynyxADKHN1bVTLBkMT2EJExE
+	 K5uT8NN7ryF82o/ABGniVyMqNoGfazzt2qgwtTN76dEcCGVT1MX2pAu26uGc64dwvIXIN
+	 u4L26ew94uP4i99It586oPgfW7btUXG0F3THLMQBi75bV5A96r0zFMr7nJ2k6Mkft4QPw
+	 /26jpYgn14KktX3HX6oKEqvj2NDtQylmTJNp+X9Nzk0VqP/eVmcjZrs4uoXUWZ4gGfpvl
+	 gva0pJfNV2KpulMrSOrx2lHEUI2HspFh/tFeJK/CsdKXF9yLoo1XziQNVthF6E+3aNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6dpdx0;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7304606A686;
-	Wed,  9 Dec 2026 19:34:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E1860A3809;
+	Wed,  9 Dec 2026 19:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGtO8ndW
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796844877;
-	b=AYBsvwdA2i2oZQlvd/BK99MtjHZ9XCJQMgq0gfro6qegV5vyBI7PRJLFeAhhD5d9b5j/
-	 zHLz5DUEQCqf/R60rSnxFGHBl3k1WHsSazdVJwN2htRnYPErRK+cW7b5HPVL5ZDFr8Dk+
-	 uFHDtbQTsm5Metdph6Mn1TBSwIchbwOn0o3jo9UGn5eqqe6lZfc/gZDlVLVQ8x3oKffhy
-	 nQ20FV63s6OvsFQLOrhDow2LUb6J/Fcs/XFsU735Cy2WA/Xsu27EQNOjnoZ6cIAQiUFP3
-	 x4aUoKJbSsVb3KUdeBuxCcHaMAGQTG7DfiMkLs40k4Ok8/PlEIFZj3j70QQ2KxzTFJA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796844877;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=28llDEWCiqvcmcqwJAnXJMlQDk+IfaX5uqxSLOzlwzA=;
-	b=iUMHeXRXTHu8/G4DFE+QE1hsAx7ACuRQXUo8iRjlz2OwWyiV/NsRs9WIRjSr7nrkeDz9
-	 VRMiogo7BhTXAwYbNnG8tWYamqwC9yXJ4tTsR3imKDOw+Dvp+mas2VJd6dUtJxd2aHd/g
-	 Sc4S15t5rPnuKtsNFj5yuWLraC1l1tbSt5j3LUyh4sLOcXvrMMMuSjjsxnzfHzPe2AIXg
-	 tW2U67qQaRzXnIc/TKRro5d/2zrAufEvYJ53n+bvTb0SK9TMDBTHcTQ40Gg5bNF5B0xZ/
-	 kvxZuBabrrWnIl9dS7RrQw0H+nLowi6gvZB3gPNGp+SJWd+qPUwkAIVvDFYyo2w4IKw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA6491F00936;
-	Wed,  9 Dec 2026 19:34:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6dpdx0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2EC1F00A14;
+	Wed,  9 Dec 2026 19:34:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844877;
-	bh=28llDEWCiqvcmcqwJAnXJMlQDk+IfaX5uqxSLOzlwzA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NGtO8ndWpsAaXQCPNn1Q1Ge+ryOs0bM/txCIDv17AAe+fN2yACeW7nwbJF7bYurnQ
-	 0sBPce8x7iJi6JWiS4/KPRaZZ6+FhpJiynSeXcotCMBOOuRl1q47g3bLzI8HWp1Bgl
-	 GtqhiUXfRTpXSTvUqROExvVOkEssD962KWt+M750EpDKDmr6jOEQZbrmrLlPKpDXed
-	 MlD66ajU5+s7rtepamfWPZ485IZTFcFuP2YHAkCRz7ntBN/qxKXrJjc1TPBCVHtnCc
-	 Rd5WRZFUmTofkgF1iZsq16lyqgrfirQ39gDomuvunsNUGnNp9iRxjFjFUnfbl3tNDE
-	 yCLTxyeBtsipw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 49F7F51B43;
-	Wed,  9 Dec 2026 19:34:36 +0000 (UTC)
-From: Nizat Mikayilli via B4 Relay <devnull+nacht.dxdmail.cc@kernel.org>
-Date: Wed, 09 Dec 2026 20:34:34 +0100
-Subject: [PATCH v2 3/6] arm64: dts: qcom: sm8550-samsung-gts9wifi: Add rear
- flash LED
+	s=k20260515; t=1796844884;
+	bh=0VJ2f/JTmtp+wo8rRwQZMx/9TSZXeX1Jdv3rWlU80Gk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=dv6dpdx0su6rZif3rFqABsfNErYNkZSHe7++TIeNfG8yKNGfuWJbiF+/Zke4mcCak
+	 o3gvaamofc09xxhX3WR+qd1bsl5r4EqUMeHWbcQh7yGaZLpArloQSkmoZFTvm9C1Yd
+	 rJ9yx/aX878Rj6rUKk0DfFfMtJCj1bkXAMqWeFVffTqkRA2iGtQa1YmvlwcosPW6tM
+	 Rd0uvpTqdAXcJX+h2IMpGFEwMf8RDh3UWaENWCFrynFETPjNllJHpTGrnlbZtjy3IA
+	 M8cqZjJwzvyhGrx4AD5qXlqxS0iPAIbyGa+doiG9JQMYZH36bktvrU1QZDdVLPK/Cu
+	 5O3AqiZ3Oec4w==
+From: Mark Brown <broonie@kernel.org>
+To: Andre Przywara <andre.przywara@arm.com>, Lee Jones <lee@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-sunxi@lists.linux.dev, 
+ Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
+In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+Subject: Re: (subset) [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC
+ support
+Message-Id: <179683598611.65207.14430309972182087223.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:06:26 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,77 +65,55 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-b4-gts9wifi-followups-v2-3-c40f0d970149@dxdmail.cc>
-References: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
-In-Reply-To: <20261209-b4-gts9wifi-followups-v2-0-c40f0d970149@dxdmail.cc>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Nizat Mikayilli <nacht@dxdmail.cc>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796844874; l=1587;
- i=nacht@dxdmail.cc; s=20261004; h=from:subject:message-id;
- bh=V3w6HVtf8wzq1TsBFJwbLhPU3uhRljifqBobJpdwHRk=;
- b=xVQjJJ3SYqrax7YuVrWxf3N4Us7YKM0llugtw6wN+MV+G9rZEGoF7T5kTLD5dtWbMuulh9rKJ
- QMb0IhwpxGJDInIiBMRGDDew+8aty8x5alKAznaszhI7/xsT2z1L9vZ
-X-Developer-Key: i=nacht@dxdmail.cc; a=ed25519;
- pk=Kay3P3pOJq5klUD+0/I8QX8JGOh0CeQXEwRVv7CMm4k=
-X-Endpoint-Received: by B4 Relay for nacht@dxdmail.cc/20261004 with
- auth_id=1111
-X-Original-From: Nizat Mikayilli <nacht@dxdmail.cc>
-Reply-To: nacht@dxdmail.cc
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1485; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Gj2aFTJkNPp3JA3QVHHZu5iGRWhi7gM+f2/ogDt8nvw=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl1/ovuzzrqobj92ec/Mbvi3uPxz5x7YvaOeve9YKzJ
+ ydHr/So6ihlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEwtsZ/hn/OHRQKr+o5f8R
+ pvs38vKYA9fNuOLacrev6XZLV9xqlm0Mf0WnX9+jfoHNcs3H2/M2HD2icHFzwjOJ27mbsjeFdS3
+ qN2QDAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-From: Nizat Mikayilli <nacht@dxdmail.cc>
+On Fri, 27 Nov 2026 11:37:34 +0100, Jerome Brunet wrote:
+> regulator: Add X-Powers AXP318W PMIC support
+> 
+> This patch series adds support for the X-Powers AXP318W PMIC, which is
+> used recently on new boards with Allwinner SoCs (the A733).
+> 
+> The PMIC features 9 DCDC buck converters and 28 LDOs, plus the usual ADC,
+> interrupts, and power key components.
+> A datasheet can be found linked in this Wiki table:
+> https://linux-sunxi.org/AXP_PMICs
+> 
+> [...]
 
-The rear flash is a white LED driven by the first two channels of the
-PM8550 flash module. The highest torch level in the vendor kernel is
-125 mA, and with two channels the current is set in 10 mA steps, so
-limit the torch current to 120 mA. In flash mode the vendor device
-tree allows 1.5 A per channel with a 1.28 s timeout. Use that timeout
-and 2 A, the most the binding allows for two channels.
+Applied to
 
-Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
----
- arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-index 3832ea0deb46..2027abfaba75 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-samsung-gts9wifi.dts
-@@ -11,6 +11,7 @@
- #include <dt-bindings/gpio/gpio.h>
- #include <dt-bindings/input/input.h>
- #include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/leds/common.h>
- #include <dt-bindings/pinctrl/qcom,pmic-gpio.h>
- #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
- #include "sm8550.dtsi"
-@@ -641,6 +642,19 @@ wifi@0 {
- 	};
- };
- 
-+&pm8550_flash {
-+	status = "okay";
-+
-+	led-0 {
-+		function = LED_FUNCTION_FLASH;
-+		color = <LED_COLOR_ID_WHITE>;
-+		led-sources = <1>, <2>;
-+		led-max-microamp = <120000>;
-+		flash-max-microamp = <2000000>;
-+		flash-max-timeout-us = <1280000>;
-+	};
-+};
-+
- &pm8550_gpios {
- 	sdc2_card_det_n: sdc2-card-det-state {
- 		pins = "gpio12";
+Thanks!
 
--- 
-2.56.1
+[5/5] regulator: axp20x: add support for the AXP318W
+      https://git.kernel.org/broonie/regulator/c/d0ba303a2bb4
 
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
