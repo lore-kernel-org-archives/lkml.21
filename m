@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825247;
-	b=tCE4YPfgKb91Ve/lZjE2zV0Mcc+hUSh7oedrsDP1ujDU4xIQfbJCDJwKRP9GyqAA8gAU
-	 G50TNGx9FB2ythjLvhlE0IxoVdww7xIICMFz6l4/81/o2kLkWhSuKbH5XBxlFjSC6kqbE
-	 HCi2lDd8T5ITI81alHmyxJc93FnP7JqjxT4cq8OqAHogSgyjwz1T2imglX2+HovWjRWhj
-	 I1uVxNS/M5w/jMBd/SDgY4DOC5D8fHUAFRhPB90DYqTa+gla+RsHN124r2WmksrBALkca
-	 NczN0H1fCFDSALbvMvk/Xs3V88TVbEuQzbl5wFduzrlFRyIRjKIaGDzVK57wtHEYyXQ==
+	t=1796825243;
+	b=mKA40NWrXmORIooDSpmR8ZZ/eTS0Oa7E3wwsu8JTbcHOsZ/kQupdL9JIbOkBVWn1z10o
+	 2rrJhuYzboQC65UyID7/adalm6v1jsVjmEoSpWtKtTLGdvayOb19XpE3j6WBdsdubSBRA
+	 AvBfjvihx9TW5bkf/veE+iaJPplRh36CjweTaPJ0R7/5b5s/hDbWh6o6YqYZ3FFS9yzzG
+	 9V1eM/CRJXjZN63vQ10oZwHP3Nvni3pH0gqp4yWoDVojLh6UQM4V2ZEDOYAmCBHm/aqFd
+	 07/Dxzv2y89RpwrZ6wEAAiOqg2oEGOj3oiFVtReIIBMGQWFRz1o6TttWXGMQGNFwSjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vzOTfGw/W3Ab2RFX1EsoUMxj6K0FUN+11uhJqw2yYo4=;
-	b=BlgWqWktFLSjq5HxTxma4ExRVXF2Vh/p7GqaS9esjmJp+20B+JGTS13JYp1lAlJEmuEl
-	 Ce3VsjUTYPyww6sIujp7JUshgqYQ5QtN/VaqI2ha12AMM/YtPW3K9oPCuaRgFFW2praUY
-	 4VEZszSW4O6kgDKd0Cx8W8WDbS7L7pjB3XzitLiYHTGHDjSqA2tlmws3LJ85LRcsAfIvl
-	 gZ0PiWiQf5N3FEF8TZk64JW9kfXpEjSiiIH5UsPNa+12/liEXeY+6lzofrPKSlw6URroV
-	 6a40TqfMmY1+VZ+Y6J+MAnLmb5Mng4WcXT5rkxoTul/B8cMWSdxVkBMT7L9wgzZ37dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825243;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	b=EtWLOWyBJSy/EEqznfqfjnSkS61LLYY019KkMA0Gayqa0FnuTKjo9rASG8A4fXcssTgX
+	 wCUzbl1b9aGkj21E7Jht75vk0+XRmUyC5mxuP/sfeteidI0B/Zcf+01+4+NtY3/O98NnF
+	 kQCy/MHS9AOZJ2JPOOEQV0b+GaDYtMEeaCnp2cLwBDGiPvIq9oMDZx6vdtZKcNyPIqT5k
+	 YPfmzVdWflN1lsBgsCkmLBBlrUjNIJcAKtloAFT5HTdQxhETRI9+Gew7osMlnRvoF4kOR
+	 d4RUVGUdV8s8/LPazoAmPkjg75LOXOQB0qgAHOJ9+XXMQ+uIUU08ZOvfHqgs3S3pnHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SzBRhfRO;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaDwyxtV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B43A606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B43A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0332D606A32D;
+	Wed,  9 Dec 2026 14:07:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SzBRhfRO
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so7181655e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:07:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796825245; x=1797430045; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vzOTfGw/W3Ab2RFX1EsoUMxj6K0FUN+11uhJqw2yYo4=;
-        b=SzBRhfRO9ypscAxC+gqRbyfZYIAPerEgXwnFbrkNX8/Xv8/gSLPSY92LgGn6NDenPs
-         PNCqCjFfstWxcceg1UtvqyYaePwnr+aA+QsGmym8z2oVdF57R4lLhFcFd/M0C1lLeCcB
-         mWyElcnwaOGHBYWw4bjubqG0uAALuxHIn72voWxqsCKaX+SqxMisM3lFx483ZUhfIjFx
-         exxrSdFXsFC1nbVn3Rw/UTqmFIqebnK0HkIHgmVafqtT/R6+we7Wj+34fCSlG10K6JMt
-         uprkwd05gXsINYJrLx2qkoR+76AyaWyP0EV0bl5Z7trVmAROB2ShGV8eQq5FSC8l0WSk
-         82cQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825245; x=1797430045;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vzOTfGw/W3Ab2RFX1EsoUMxj6K0FUN+11uhJqw2yYo4=;
-        b=1/YxMc5neapf76RmjKFs5HIKN8mXK1PBPVengnmS4pE7ZjhbPj4HN1MWn7qlc/SyaM
-         iirYSMmKs4NTwfSezz81rjchRNLb/jlhTgDDproKkik1QiCeSLlMnI6khUVXdqfcMef7
-         GsLmvUVxEBKQsel1kytHXpkinDMOlmE02eHZ62dfZMBQKOcBbrKpqPQbG2oPqGiMGAHG
-         2Xv8/9TzJg/R96B55O/VMcd8fGxIFpJkPMO65gX9Vud+exH4j8Ls0O8cvCQSscoC6V3F
-         tItocW1nQUGn4Xycmy6r8q04NC7fk8n71gJ2AmXDbNkpgmlcQlbWD0vSA+0d7q1GTujj
-         YlWA==
-X-Forwarded-Encrypted: i=1; AL+hErHDa7VspzaFA5jNaZY31WTDnNIL9w/bXhquckEJmUKCck3k66om3WgOwyCBv+oodM8Sf6a3Rr0uwbjzJtk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kGIzzL+bsvY2DK7MFXajA6XjBcvrthvhGExc2QUouumiPluT6
-	VHv04vlYbApyEEkOoHTQc2oo4JGnxYeYJmxB1fa5fsIuIeq/odtVsfLpvaO3nA==
-X-Gm-Gg: AZFdTZdc82gsePIc+LANzNtPQJS1ED9DyH3ayyQTjGy0CmF1DrzJBeKe4+z+03h+d9G
-	Vdeec7XVqjILqnEr+4uzi8OVwUtqUVneI0gTQgg2Gg8KfAHUcm7he1pDQkBkUgrEgbDNMV141oP
-	XVhct296ZwRK30bEE6QK2yYM3dxeZHIVEkrkwJE19TdULg8sH/TMgEYYG8WQCFbRhm4Iqpyrx5b
-	5Es/PPnVUZDUTLFfjNj/+a+a1F+mN8Us2J5DFCN4zfinTu10E90CruQVF7fzi/w7OZGtGvtcikK
-	s1dWCkJt9pMwxQGEiH50Csw7EdTLQwZ6obmcNGAiMfQow9OZaWt1JEvzLtq0m1ynvkoRbbe29a2
-	z2UrNLlQvsn58yLOpc9y+xPYV+C5Br5tRmQuYHVIXLVHIKrtxXcgx4QuvAnIAfsrcpKiw1nvaGn
-	Pwys4FoIcFGSFzd08sChiJ8Qjki5taMwX9gYdhJ+aIqxS0z9DUrU+l1W979k3H1Z+q8bchQs8Df
-	Yn5HWrtKip6Po6vmoip1bH+NpjPGFYH1CwsUU9sO04QMhP7Xuq+vEMfysYOOKzPA70m4DwdtBbK
-	FDykTBoDB2zejByZCd4rXEVWqLeR1oxoegTzffvoufMbW4QOdTgPCiEsAToVUHw5knQj+IR88+g
-	6uykS/WKw65Vgiweu854MPeNY48Bx1ElPMV+a8E+ZOKKGvh/KpQdU
-X-Received: by 2002:a05:600d:3:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bc155dbf70mr121205e9.26.1796825244915;
-        Wed, 09 Dec 2026 06:07:24 -0800 (PST)
-Received: from [172.24.138.145] (ipservice-092-208-244-106.092.208.pools.vodafone-ip.de. [92.208.244.106])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a521b70sm6933287f8f.58.2026.12.09.06.07.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 06:07:24 -0800 (PST)
-Message-ID: <01ec2ff1-bc47-4310-9c98-5bc6403aa2ce@gmail.com>
-Date: Wed, 9 Dec 2026 15:07:23 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZaDwyxtV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D37521F00A04;
+	Wed,  9 Dec 2026 14:07:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796825242;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZaDwyxtVN0Evdaba7D1SKXddp4c4Sm+qlKPGr528WlbMEw1CB9EG2FJIwZFq73xpd
+	 bT6ydJ+cHLMop8MLwZTj4YPo0SjonMn/KwLN9a9W2HQW5gGL6szITxgvu6xptv6464
+	 gyD2imiXo387o/yMYlTJmyMrDaErFwtvMQ8ePoei5popiSGlVFE4JFn04qtxPD5J+f
+	 4qdfsuqmewikIeXNSKK6vo3Fep3EquQc2CMSl2o49F112rcAw4ocgo4YEJvpuchDhZ
+	 Dgx8T+MG7UCMBhU2Swo/TJ+IfcW02igJLsYctb7BwLori7z8ELZkJNeY/dIBpF3yo0
+	 O8q1d2clE9phw==
+From: netdev-bot+sinfo@kernel.org
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH iwl-net] ice: fix 200G ethtool speed to AQ link speed mapping
+Date: Wed, 09 Dec 2026 14:07:21 +0000
+Message-ID: <179682524135.3307.16053977307174046577@kernel.org>
+In-Reply-To: <179682498295.1750510.6111917676203606469@gmail.com>
+References: <179682498295.1750510.6111917676203606469@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,93 +66,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 01/18] dt-bindings: iio: adc: ad4170-4: Restrict AD4170-4
- only properties
-To: Conor Dooley <conor@kernel.org>, Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Michael Hennerich <Michael.Hennerich@analog.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Ana-Maria Cusco <ana-maria.cusco@analog.com>,
- Conor Dooley <conor.dooley@microchip.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-1-18578ab50524@analog.com>
- <20261204-yiddish-gauntlet-64a38b6b68d6@spud>
-Content-Language: en-US
-From: Janani Sunil <jananisunil.dev@gmail.com>
-In-Reply-To: <20261204-yiddish-gauntlet-64a38b6b68d6@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Hi!
 
-On 12/4/26 18:46, Conor Dooley wrote:
-> On Thu, Dec 03, 2026 at 04:19:41PM +0100, Janani Sunil wrote:
->> The binding also covers AD4190-4 and AD4195-4, which lack the integrated
->> DAC, the XTAL1/XTAL2 pins and the third and fourth excitation current
->> sources of AD4170-4. Gate all three on the compatible so only AD4170-4
->> can select them.
->>
->> AD4190-4 and AD4195-4 also cannot AC excite a bridge through their GPIO
->> outputs, their CHOP_ADC AC excitation codes being reserved. Require both
->> excitation pins and both nonzero excitation currents for AC excited
->> bridges on those devices, so that chopping of the IOUT0 and IOUT1
->> excitation currents remains the only AC excitation mode.
->>
->> Fixes: 1b3cee41235b ("dt-bindings: iio: adc: Add AD4170-4")
->> Signed-off-by: Janani Sunil <janani.sunil@analog.com>
->> ---
->>   .../devicetree/bindings/iio/adc/adi,ad4170-4.yaml  | 81 ++++++++++++++++++++--
->>   1 file changed, 75 insertions(+), 6 deletions(-)
->>
->> diff --git a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
->> index da93213d12d4..ef5ca2ed8210 100644
->> --- a/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
->> +++ b/Documentation/devicetree/bindings/iio/adc/adi,ad4170-4.yaml
->> @@ -134,17 +134,86 @@ properties:
->>         maximum: 8
->>   
->>   allOf:
->> -  # Some devices don't have integrated DAC
->> +  # Only AD4170-4 has an integrated DAC. On the other devices, the DAC output is
->> +  # not routed to the multiplexer either, making mux input number 20 reserved.
->>     - if:
->>         properties:
->>           compatible:
->> -          contains:
->> -            enum:
->> -              - adi,ad4190-4
->> -              - adi,ad4195-4
->> +          not:
->> +            contains:
->> +              const: adi,ad4170-4
->>       then:
->>         properties:
->>           ldac-gpios: false
->> +      patternProperties:
->> +        "^channel@[0-9a-f]$":
->> +          properties:
->> +            diff-channels:
->> +              items:
->> +                anyOf:
->> +                  - maximum: 19
->> +                  - minimum: 21
->> +
->> +  # Only AD4170-4 can be clocked by an external crystal. The other devices
->> +  # have no XTAL1 and XTAL2 pins.
->> +  - if:
->> +      properties:
->> +        compatible:
->> +          not:
->> +            contains:
->> +              const: adi,ad4170-4
->> +    then:
->> +      properties:
->> +        clock-names:
->> +          const: ext-clk
-> huh, doesn't this say implement the opposite of the comment?
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-ext-clk and xtal correspond to two different clock select settings. The restriction is to allow only the ad4170-4 to choose ext-clk.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
