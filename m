@@ -1,89 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825277;
-	b=LaQ3Rc/1mM8Idg32ywpK7rMZ06LAqU+onHuxR4RPgflAy0SKFOA7bGdBnrpqhpeoy/ni
-	 +sE5u3UQDjhC8j7lX9GvLj79MKsN4eMoItymCCTg2IHIna2D1NLvx/MQDazByjIZyIybU
-	 CT6RpzVag6ilWAzQ/mPbXttVyioEcumAo17ZPH6+v8abGtNjVVDc9fvCij+s1wt9sYo3J
-	 sdiULE0FAHGEoVYz/V4YbYT3/sDPk694LYU4AlEruasy7T0/ZLCa+KqM4Ym2Te8J2HdR3
-	 Sjw03WlVxn8zLtL9N6nIS/wBldlhQ8C1NglYYpZzObSZ82PjNDo/zsJiklKGsstTGdA==
+	t=1796825300;
+	b=1K7vU61c1RowK12jUCzNA0+ABAH7qDXw3phqF+al6MP/T0icogkTVjwl7f9bbDcUR0UJ
+	 yxymc/hz7x1Vu3aWueh7RmuFfRLyuHI7DrigXXEDaK4vMN72zm9x7dP1dM+zA9QDUPh5c
+	 j6yX3j9WVmL/FyiY30Y/SP9M7tdymK/U7hTezFaZELRrW6d0oILF6ecRTf+aSCSFDFwCV
+	 XVEAkSA/s6fcKpedMHtAbv+wQZCBMKYtndJITPuLuTZpxui1lKt5/dSm+e6Zpx1ymFrRB
+	 yiMgmmFxLgfks+mC0AciNna66GUesDSgWpxw8WYFjs9xktW0rhUdUMr7/9OSRm0FIaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825277;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=psxSxJtc7kpTdOxf6m5b4vdRINbmS3rih7jKTXxSXe0=;
-	b=jXjUlFjQB+6sgOY23B4DWkK453A/ZP2WlyBrAuwj/dcqZ5fOzNkOD0M/ljpgPv6sDBkD
-	 yYqyK4ufy5FJD3d4IhZytkUdlA05UIqJMQ7b7lIEp5ypzImtwZa8xQUr8VXUMvh8RK/YL
-	 mEkjkpIv09sgb8cbtvipt/ng/rptOh8Te23sjBm8EaczCc3RmphH0EXKEP1TNK05bwAw/
-	 Ty1i0J+HUlCRIozDTWG5uTOi4QEPJUp+IOmxI8rHpgVro/+2k8dwDhEi6y5W9m3rwaKYC
-	 V/BCUZ97nzgtk4PbWGqlSALVL6NjIbEDKeE2gQBFKb8CSzzB7UJoyrCi/FkLv3jdOLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825300;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Sak33KsFPkBVDj4vxC2YA4FH2C6VWERnjJnB93Kgv1w=;
+	b=yVNYq20vO+PKkI6lnuo4O8N2T/a76GJSUvQz0Gfmm/5nJHTNw3iUUi/qn3DuyTVBPrwA
+	 XvdrS4F2gtMP0b3m1xdcDSF+kgOhuniDm6M4f0IVhxVFwa1foAXhD786ncDtkSysyV4UL
+	 u4JMYImRYyrOHxxPJiR1lzMYXajjDUPMXwoJn2/btorMu53kLqqyZGsKX4gk0X/FNOM/f
+	 xwVqeUR1SI1zYrK0z/GgJBKzttHjAyIJKXLLDI0CeFLzTDvY/2zEOV8obn4plB10Z5qjM
+	 qolUF7CkFzNsdgpgFeoNKczofbO2/WmDS9NhLiF9rueVXrSoIGfFr/9rZonTFEhSSNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Zo7Om9qH;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ASoAk4yu;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD87606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:07:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD87606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC4F606A31D;
+	Wed,  9 Dec 2026 14:08:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC4F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Zo7Om9qH
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb5e3cbf45so1301605e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:07:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796825275; x=1797430075; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=psxSxJtc7kpTdOxf6m5b4vdRINbmS3rih7jKTXxSXe0=;
-        b=Zo7Om9qHirh340g2Px2bs4D5kU10IwRokT0XbRRssaBEV2W10zXiyBI97iLCUx3cGF
-         ukihYKx1ugWUICpF7WsynCqRaMoZjJwQjWn6uWpSCPpezPcboUltFq4xIanHdUaajV1z
-         cFEcbF7OWtL0vjx7FZ8TZUFpV+VcxcED79YZubXWl/0ESZSm/B9Qwvg5oq59h4VUYrWQ
-         oRXLlmsaswTgCM2n1utEX969CYe8J4QzmJRtAYfrMowJnwkKaISdB0ORCd+rGDlH48FH
-         Hnac2/b7eiQE5D/Z5+TOLpBfZKthxtELC1gqoBMomcMKfSZ2OYoWdSZkSM/4ImMkCE/n
-         7xvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825275; x=1797430075;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=psxSxJtc7kpTdOxf6m5b4vdRINbmS3rih7jKTXxSXe0=;
-        b=QQSoi28qy1xzUzYmtfJ5sb7hrGsvjprgm3BpdiAN/LZBdE4skeHRZXce1kq3VjOJcW
-         uZJTPBDnEPIS5/CoKmGAaBD0JRM8/Wjo8jHt5cLlLA05DjivD1D+NWAElnmD88IAKQeR
-         BONS1OEaB+/+NHtb9Qk9AVXeFf2dfO2XkZ+lL4vsnwynyoy6vTvwlEzCHVuDuyU1Dr/d
-         v6U3p1axMVyYiPW7YKixkPjXqh8EEOXTd6KiQHPXuViJIsiYs82nXy42x7498pdWYFF3
-         /YVVn4q7HG19OGrCelrAP/YhR16zRk7JKqvrGzCMIup0m1UvIPDdygtBAER4Raj3/jZs
-         5noQ==
-X-Forwarded-Encrypted: i=1; AL+hErGO2nln+JinwUqEiWNDFNqUhUk3YtZDKq4HFpPHOcTCHpWtTqWT8RU4o5l1AiidaZo8hMl9OkIVjMx5auQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+iTG1IE3mJfh6GVRfElle/hyEZ3npGIfTKOLR47/9NIhAxvvmt
-	dxedB2y1EXdHBjnscVy4ASWsVDw0Oz0LpKnk86X+2Sa4RVjj2jbWgB/JJE1t9lEhgiM=
-X-Gm-Gg: AZFdTZeuV5qt3deb/KotiXbz2i569kcG5i/FIXRCC/0iKq8Jx+mo1b82Yo7VCD/FxiD
-	0wIheW2FuqrE4dkWNmhN1WM2A6T8KA3CUbPd29cf/9fiAKK5zsmiUWsUEcocDrgldpsyPbaxsgt
-	Mu8nV71xl6BTqRwlx7n4uZRJ6ObVHSoTXafO5/ZKSpOPiWx8MniU01tM7fJXA1De5zOnm7C+2Mk
-	AgrNVybEzA73exPnzAQoM2FmiMkkSGxGE531MvWBWC/oci9TPQ+0F/mGTdbe2N6e5UqPkS2QaRK
-	oReA/8K1g+dEwmYdEyjcHB3w45r9wD5Yi9KyP+wP1Y3IKiw5K7GQZ0AVNVnrSsFwdJQD0ZvnEOP
-	+GxmuvGUeCTazZog/qSOIcBsKSoez7hR+VQpbBtUDKN4Hs/Yb0bM8au58IQm7Ma2GGjgIzcNKeD
-	VbLV3AZLuIRbqVTTmhR/uitoD7agvbncKnktA59TX2lFeRtOVq+Tfd9qqzNDoEwhOqwM/ijMpjF
-	KEXPkOD6pDqt+dyLNHVDrCT9vTpEprsdu189kZXj0QkXG8OEZ7bFelxQgmU9jjb5nYITkxOxmtE
-	20aKWN1vHUQhc00EAwznfYIjLmC7AHOnnvd8Bc+k7+WhDqP5G3RR+RzHrtpjlUBGb5uUbIemAOc
-	slkeN
-X-Received: by 2002:a05:600c:6c87:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bc11f003dfmr19514225e9.2.1796825275113;
-        Wed, 09 Dec 2026 06:07:55 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d05415sm38719235e9.12.2026.12.09.06.07.54
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 06:07:54 -0800 (PST)
-Message-ID: <946158c9-fa70-4806-8034-497c37468d46@6wind.com>
-Date: Wed, 9 Dec 2026 15:07:53 +0100
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=ASoAk4yu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=Sak33KsFPkBVDj4vxC2YA4FH2C6VWERnjJnB93Kgv1w=; b=ASoAk4yu8BITbmx16RtiwSdRd2
+	LeZASqntvyNXqJkqj9KlZ3cn1OCuBx9xtuPPzy/qyCpdl4akypJ63+kE7E2Or085bLc+XiwMKyCv+
+	3hu51y+JI5nVGTN2Y02xT0Zj94l0rvOXppGlCVz+2lfceaRXGBFvJXo5HiRh4oE1YikQSwv/VxU6y
+	d/q/9TZ28efOqSTEEVTRRmYyEjY3IM8FYGrDNlYgVq9A8oDZEbtrSUDrYfd0vMtNHiocRGUs2b/jF
+	/RmXGbsdEZuEdAH9TWR52afy2sL21ErNCEST7Bcz2jbBL5o8T7bW8+OSUBVMCKhFpJJ+Aow7e+gJx
+	CYDb2SowEuCAcktNpbmB4uZt+cDO+cHasD/7GzogmlzZwUP67mXFAhcux8CRRTdr3zL03dxgwxiM2
+	wLfakTRKZ82C4a1b3M/uHF/cXwD4BB1N2vLq4ZKfvwjghQmEUNp2wo7r1rYPb0YmfxM8iqt0MaS+N
+	Qu52MJpw1Wsfb0vQErUE49YL;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xbILA-00000001bbp-0TTg;
+	Wed, 09 Dec 2026 14:08:16 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] MAINTAINERS: add the trees of the SMBDIRECT entry
+Date: Wed,  9 Dec 2026 15:07:36 +0100
+Message-ID: <20261209140737.3261698-1-metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,52 +68,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
- policies are removed
-To: Ralf Lici <ralf@mandelbit.com>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
- Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Antonio Quartulli <antonio@mandelbit.com>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Le 09/12/2026 à 11:37, Ralf Lici a écrit :> Only xfrm_policy_insert and
-xfrm_set_default advance the IPv4 and IPv6
-> route generations. Deleting, flushing or expiring a policy does not, so
-> a route that a socket cached while an allow policy without templates
-> matched its flow keeps validating after that policy is removed, and the
-> socket keeps sending in plaintext although a policy requiring IPsec now
-> matches. xfrm_policy_insert also advances the generation before
-> unlinking the policy that the new one replaces, which can still be
-> matched until then, since the new policy can be linked behind it.
-> 
-> Advance the generation once a policy is unlinked by a delete, once after
-> all policies are unlinked by a flush, and after the replaced policy is
-> unlinked by an insert. xfrm_policy_delete also runs from the policy
-> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
-> run once for each expiring policy, so leave it to a work item, which
-> coalesces the expiries into one walk in process context. Until the work
-> runs, an IPv6 socket can still send through a route cached while the
-> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
-> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
-> atomic_inc, so order the unlink before it. Socket policies
-> only apply to their own socket and are left out.
-> 
-> Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
-> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+The SMBDIRECT entry has no T: line, so neither contributors nor tools
+that pick a base tree from MAINTAINERS know which tree the patches for
+fs/smb/smbdirect/, fs/smb/client/smbdirect.* and the smbdirect headers
+go through. E.g. Sashiko only tries cifs-next and linux-next for a
+series that touches the smbdirect code next to the client.
 
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+The smbdirect patches go through ksmbd-for-next, client side changes
+sometimes through cifs-next, so list both trees, ksmbd-for-next first.
+
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+Paulo, could you take this with your fixes for 7.4-rc7? It only
+changes MAINTAINERS, and Sashiko reads it from mainline, so the
+smbdirect series would get reviewed against ksmbd-for-next earlier.
+
+This patch was developed with the help of Claude (Anthropic), which
+was used for code analysis, writing parts of the code and the commit
+message. I reviewed the change and take full responsibility for it.
+---
+ MAINTAINERS | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..12628e75fb89 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -25919,6 +25919,8 @@ R:	Tom Talpey <tom@talpey.com>
+ L:	linux-cifs@vger.kernel.org
+ L:	samba-technical@lists.samba.org (moderated for non-subscribers)
+ S:	Maintained
++T:	git git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/smb.git ksmbd-for-next
++T:	git https://git.manguebit.org/linux.git cifs-next
+ F:	fs/smb/client/smbdirect.*
+ F:	fs/smb/smbdirect/
+ F:	fs/smb/server/transport_rdma.*
+-- 
+2.43.0
+
