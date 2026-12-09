@@ -1,67 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796853629;
-	b=PX49VzNTLLTKgfLI3Bb3XBu856UozUer9hrTy8VUZSqIVMz0l0UGifY6Mo70f0rNxaSb
-	 STuOCdNbjx3PFZ+Y/T8OhyTiYXFciCabhHHJQEoCGWRmyxGgK+NB6oZOtGXu6eO/VadVT
-	 ll5wVaZedYP43lw8d9+H7LA9GXaMH5JkaANp+otYSvFQU/HtMdcJ4gC7jmacOMn5/qVBT
-	 6rTBcDWkv01nGYRmS+DyixnTBiFGopwbecze27+8juFEBclX6vTTS0PnGLQ4iXu+WqXNL
-	 m6+IBLrN6YUv/t8SvmD6cdFxMgGA77Zh3jZIYjuOfbR1wyrYm/2T+ytG8OBaaLwkA5A==
+	t=1796853636;
+	b=sNZs/oquU1AFzRpOguposW5euRpV4kfFhga8fe36YGjFlYlZ4IOWyQy0XbsqwmGAtX11
+	 9GPfFmCKQcr50aUbCeQYngkefpkCnZOb9l7QTkuFN1PexysvMabFPnxnfC85bHrJaYZCB
+	 XKJM0fRmrzC/fGuz98KOxiaTnIMFDAPO+7LHdtDvH3AH+9cZvYNV3mtmXSq1Xh3YtCP9y
+	 vzH+O6Ry81zTMfpQCQzccf9pRGGb6FlMNDo686HBZLq1OJhhkDxWTV6fvIrDJaL1Z9L0s
+	 1bAwidmDbrk/seg6LKj5HfC8I+/qy2tQ+LG79HKDISSG+L0nAxk++yotxmdeHeNTCIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796853629;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZywLw9tVZ79ONETaFO0FdlhWUxzJVMPcT3cIIAhiFQY=;
-	b=4hNHVSREc+F3cjrlevObjYz2BDFiZ7VlMQNhWyDWK4tr52xyFS8I77pcOsO/E1FHYTHP
-	 YJG7rhxZPJJFacIavtKMlJlZhX4wJu0xLzpqMvR+dLmCdtVd1jxu87W9TSEqQH1Yus700
-	 oWiyx9JpSM5R7VEZL0qARPgwSy1NAgftSNLvn6MZM94DIbnT8e5du0jPLOQ8vdkRGTRnq
-	 8baj6/0cD0led1jW9I6it+67rJWm/pwhtUUIRWqoHlnvp8K6lq6RtvCRpYdTRSHbiSzBi
-	 cX3PZnER6IDx1ZGDsGQ/3PVnSs5uKt6ShoiVx39WCTmwSMaCtRYnS0Xc5l4BZdM+NZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853636;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
+	b=CmQNGASh+bBKvPa41lklLrrnGo7108gUwlkQ3qjGtrrsS/cD8CSvOWQd8Creou+BgJX1
+	 m8O6A911X/XFYnMYuNVgqII2k9rA1/o6tTMr39k1/fLUYMZnVBhw75T2vSKjFAK4yo058
+	 rA097SKmr55pEHPeQZWfW5w4n4gRF82ak8NqSjwxHkpwRu6UDyRU0gbEti9vFbMQG8u/1
+	 AdWMXnMWj661jr+yP9SxC0aC/qG35W0Awdxg5GO4/SSHqBR48fOuVOqjNpXYqBowuLks+
+	 hTi1XtJUbLOnuBGRIJfAFnUK9yTHuNVi17o/17mKjkNMM11+fp6RUSVLGIztB2fDwpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="FFdA/WTx";
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhxqcNub;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55457606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:00:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55457606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449AA606A323;
+	Wed,  9 Dec 2026 22:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=FFdA/WTx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=ZywL
-	w9tVZ79ONETaFO0FdlhWUxzJVMPcT3cIIAhiFQY=; b=FFdA/WTxxWUAwYp5BAia
-	13ZWZ45ZJ4w4Vu9IqQh2OwLTlxtvQ/Myu17rDKDw7Srx8fCBBVYqsovP3fdlBUtl
-	C2UYf+9XmZmiSpTmVySuiAqjrVsAyf89vdPwLFR6R8Kaz77WGoTWQX8wSiXvkAIe
-	CfabnIh1lv5rTaHhc8YO3SfpOYvRmYEfCqXWNp5dl0tbJ9Aw6cOkDLO/y8U38OXl
-	47Qa3iQvOL5/MzBEAzX1xqg4NtNAvpjnzwSK7OYIwNCEdeFUYIlM6detDQhX63un
-	3/d5dW/XzHybjMKmkRtEYYlStHHybEwCHXS9KLx/povvneGGyL3EkUrL8jJ9jdPN
-	TA==
-Received: (qmail 452510 invoked from network); 9 Dec 2026 23:00:22 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 9 Dec 2026 23:00:22 +0100
-X-UD-Smtp-Session: l3s3148p1@vKfllTpimN0ujnuP
-Date: Wed, 9 Dec 2026 23:00:19 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Rob Herring <robh@kernel.org>
-Cc: Arun Iyengar <aiyengar1990@gmail.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	=?utf-8?B?QmrDtnJuIEFyZMO2?= <bjorn.ardo@axis.com>,
-	linux-i2c@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: i2c: Add the slave EEPROM backend
-Message-ID: <axnPbupnqBZCJ5eR@shikoro>
-References: <20261120-i2c-slave-eeprom-of-match-v2-0-0444790a0b76@gmail.com>
- <20261120-i2c-slave-eeprom-of-match-v2-1-0444790a0b76@gmail.com>
- <20261201203808.GA3762312-robh@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhxqcNub
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C321F00A04;
+	Wed,  9 Dec 2026 22:00:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796853635;
+	bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
+	h=Date:From:To:Cc:Subject;
+	b=fhxqcNubyPGLdSVfLloUmQFDDDgg8I8XvrrbrpKHmkoC89Gq6RnzkWdgOecpct00C
+	 4NTBW7zI4bssTHLSumhC2ROAQCUwSJEXtJx07j19lmUMoBMutYKqadYDE5g/ZGOFBA
+	 t/n/9ptQkCit2juweinYIgcVco8LlFq1plW1pkYjUNG/1BAPGhKd039hvdv6Xn6VuQ
+	 5a2RZ8eKadt/GvTVqzSwVWc7aywIYFY1rdyQzsISwfgM21RsStR78E3b2MIQrh4oOq
+	 UjmHmJvrmQI0AyWRHWFK6Hl996mtLaNcczJ6PO0QyhMxMUWMxq0UqcDEtatpn+udru
+	 iYExsP2e8R3sw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id BA285780043;
+	Wed,  9 Dec 2026 17:00:34 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 17:00:34 -0500
+X-ME-Sender: <xms:gs8Za1-LEIPiV_KlNlQgPfy-SUTv3ViJ_0qj9g_i9IdpkS6KsiVIgQ>
+    <xme:gs8Za0iFZWQmltvl8RUIYmccgrIk54veBe808svL7NQAkZIaHliRFgJRqfPz5-Sey
+    CKESUigVps2zB5kpqaMak_wzWhuDCCpr_7T8YfQI1YeefCYwISSATKa>
+X-ME-Proxy-Cause: dmFkZTExS02TUr/3uDCkJKNIalRADLLJR8com41Mr1tTuk04ZTi/YkIcpK7MLGT3l801ad
+    Jm0wPeFIWvYFMU2pFrhwIJiQvPT5qyFQvm8wvqP4yol0nbd22HEB07iYKF/jTnCZraYx7Q
+    mk80qTlqzJwMwQwUDetV/oty6cvqfVWSlpD8b21nPEZmcxZ+Akla+0W6sCzBKIZA3TaduD
+    MwJTpmcBa73Hvdf64yEqqEuWLnIcDtkuMDbA5QRmBT8lb0jXPM93hTdYIRGVhrcjwTXr2M
+    fZzBREoLOsxkk0Y9xW/R4Ifzq2xu0SOmGz65RcbYSJ2O5/bTDc+tySla4NP1GeAPSq95i1
+    7kCKUqgpl/dXu45hmJQ3t5LuIaimYp4yG91fiYzaNzLDfIYMK/XSreYnf4+CMWjbJHRZHh
+    cpDEsRhdXeZ2Uwu7oHPM1Vj75nZG5zRjiyP0uKgLQmelFMmrUkgaVv0Jfa2z7C50t0Kodi
+    izJP4q5z+Q+hDGYo9evRS6xudLnWv9AaCs667vCpqPPB95FSgWRDPU1pYtLI7kbztct71A
+    KGS3EtnhYkZm0l6KmBM5f0/1I+5dHr5zKzTfJYojHBPAIhJ488SdYsR5s7PwIc7GCW/+Gr
+    WN3cD/b+1MFnU92Dkifa4/abFHR2T4CO3tQuzVbTppqBJRyNGIWkUKZZ2OAQ
+X-ME-Proxy: <xmx:gs8Za3hFYet3xqAI7fuYyEUBwiKoW8LXATjAMjWvuh2nPz7N1xivFQ>
+    <xmx:gs8Za82gNMJrdgz0v7PKCr0SEbRsvHMEEKPs0c8WUYG9zbW-xrplYw>
+    <xmx:gs8Za9btRY8u4iurSURLr5_4srq9Vony6QhuFgskKVrIQVsOGY7G6g>
+    <xmx:gs8Za679SJvEwZoZereg3sNP8hdcJ9mrjdW6B_HVe8AQsUDCDYwg2w>
+    <xmx:gs8ZazL4YtEj7wl1SLonju77TNUqy9yT2DIVqaCE2rXVj-89n-KD8uK0>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 72748F60088; Wed,  9 Dec 2026 17:00:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,130 +77,242 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7QQ5yOXoNpRi5Hxd"
-Content-Disposition: inline
-In-Reply-To: <20261201203808.GA3762312-robh@kernel.org>
+X-ThreadId: AKe_6UP43yc7
+Date: Wed, 09 Dec 2026 17:00:14 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
+ linux-mm@kvack.org
+Cc: liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
+ mhocko@suse.com, jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
+ oleg@redhat.com, kees@kernel.org, peterz@infradead.org, mingo@redhat.com,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org,
+ tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261209214808.21440-1-mason@kernel.org>
+Subject: [PATCH] mm: make mm_count an atomic_long_t
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
---7QQ5yOXoNpRi5Hxd
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Once an mm_struct has more than 2^32 references, mmdrop() frees it
+while it's still in use.
 
-Hi Rob, Arun,
+mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
+Files like /proc/<pid>/mem hold a reference to the mm while open:
 
-On Tue, Dec 01, 2026 at 02:38:08PM -0600, Rob Herring wrote:
-> On Fri, Nov 20, 2026 at 04:32:17AM +0000, Arun Iyengar wrote:
-> > A node with one of the i2c-slave-eeprom names as compatible and
-> > I2C_OWN_SLAVE_ADDRESS in reg already binds to the backend, because the
-> > I2C core names the client after the compatible and matches the I2C id.
-> > The driver also reads firmware-name. None of this is documented.
-> >=20
-> > Document the names without a vendor prefix, as the driver and
-> > Documentation/i2c spell them (ipmb-dev and mctp-i2c-controller are
-> > unprefixed too).
+    open 2^32 such files
+      proc_mem_open()
+        mmgrab()               /* mm_count wraps back to 1 */
+    close one of them
+      mem_release()
+        mmdrop()               /* mm_count drops to 0 */
+          __mmdrop()           /* frees the mm while it's in use */
 
-Just some context: so far, we have been not sure if setting up an I2C
-target interface is 'configuration' or 'hw description'.  But while
-reviewing this patchset, I found that we have been overrun by reality
-and upstream DTS files contain a lot of target interfaces meanwhile. So,
-maybe it is time to just document it.
+The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
 
-> > Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> > ---
-> >  .../devicetree/bindings/i2c/slave-eeprom.yaml      | 59 ++++++++++++++=
-++++++++
-> >  1 file changed, 59 insertions(+)
-> >=20
-> > diff --git a/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml b/=
-Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
-> > new file mode 100644
-> > index 000000000000..b7a6e6653a64
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/i2c/slave-eeprom.yaml
-> > @@ -0,0 +1,59 @@
-> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> > +%YAML 1.2
-> > +---
-> > +$id: http://devicetree.org/schemas/i2c/slave-eeprom.yaml#
-> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> > +
-> > +title: I2C target EEPROM backend
-> > +
-> > +maintainers:
-> > +  - Arun Iyengar <aiyengar1990@gmail.com>
-> > +
-> > +description:
-> > +  The I2C controller answers on its own address as a target and behaves
-> > +  like a 24Cxx EEPROM towards the other controllers on the bus. The
-> > +  compatible selects the EEPROM type that is simulated. The "ro" varia=
-nts
-> > +  ignore writes from the bus.
-> > +
-> > +properties:
-> > +  compatible:
-> > +    enum:
-> > +      - slave-24c02
-> > +      - slave-24c02ro
-> > +      - slave-24c32
-> > +      - slave-24c32ro
-> > +      - slave-24c64
-> > +      - slave-24c64ro
-> > +      - slave-24c512
-> > +      - slave-24c512ro
->=20
-> Please avoid further uses of 'slave'.
+Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix, on top of v7.4-rc6.
 
-Yes, "target" is the apropriate name.
+ arch/x86/kernel/tboot.c    | 2 +-
+ drivers/firmware/efi/efi.c | 2 +-
+ fs/proc/task_nommu.c       | 4 ++--
+ include/linux/mm_types.h   | 5 ++++-
+ include/linux/sched/mm.h   | 8 ++++----
+ kernel/fork.c              | 2 +-
+ mm/debug.c                 | 4 ++--
+ mm/init-mm.c               | 2 +-
+ mm/mmap_lock.c             | 2 +-
+ mm/mmu_notifier.c          | 4 ++--
+ 10 files changed, 19 insertions(+), 16 deletions(-)
 
-> For the actual devices, we have 'read-only' property IIRC. Perhaps a=20
-> separate property is better here.
+diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+index 46b8f1f16676e..f60bf3a606c70 100644
+--- a/arch/x86/kernel/tboot.c
++++ b/arch/x86/kernel/tboot.c
+@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
+ 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
+ 	.pgd            = swapper_pg_dir,
+ 	.mm_users       = ATOMIC_INIT(2),
+-	.mm_count       = ATOMIC_INIT(1),
++	.mm_count       = ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+index 355d4cb0404e6..40c4df39a28be 100644
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -62,7 +62,7 @@ extern unsigned long primary_display_table;
+ struct mm_struct efi_mm = {
+ 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
+ 	.mm_users		= ATOMIC_INIT(2),
+-	.mm_count		= ATOMIC_INIT(1),
++	.mm_count		= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(efi_mm)
+ 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
+diff --git a/fs/proc/task_nommu.c b/fs/proc/task_nommu.c
+index d362919f4f688..6873040da5bac 100644
+--- a/fs/proc/task_nommu.c
++++ b/fs/proc/task_nommu.c
+@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+ 			size = vma->vm_end - vma->vm_start;
+ 		}
+ 
+-		if (atomic_read(&mm->mm_count) > 1 ||
++		if (atomic_long_read(&mm->mm_count) > 1 ||
+ 		    is_nommu_shared_mapping(vma->vm_flags)) {
+ 			sbytes += size;
+ 		} else {
+@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+ 		}
+ 	}
+ 
+-	if (atomic_read(&mm->mm_count) > 1)
++	if (atomic_long_read(&mm->mm_count) > 1)
+ 		sbytes += kobjsize(mm);
+ 	else
+ 		bytes += kobjsize(mm);
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 1ed35d258d2e3..8bed6e47bd1dc 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1224,8 +1224,11 @@ struct mm_struct {
+ 			 *
+ 			 * Use mmgrab()/mmdrop() to modify. When this drops to
+ 			 * 0, the &struct mm_struct is freed.
++			 *
++			 * User space can take more references than fit in an
++			 * int, for example by opening files in /proc/<pid>/.
+ 			 */
+-			atomic_t mm_count;
++			atomic_long_t mm_count;
+ 		} ____cacheline_aligned_in_smp;
+ 
+ 		struct maple_tree mm_mt;
+diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+index d7c6a942aa7e0..2e5ca2b4d61b4 100644
+--- a/include/linux/sched/mm.h
++++ b/include/linux/sched/mm.h
+@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
+  */
+ static inline void mmgrab(struct mm_struct *mm)
+ {
+-	atomic_inc(&mm->mm_count);
++	atomic_long_inc(&mm->mm_count);
+ }
+ 
+ static inline void smp_mb__after_mmgrab(void)
+@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *mm);
+ static inline void mmdrop(struct mm_struct *mm)
+ {
+ 	/*
+-	 * The implicit full barrier implied by atomic_dec_and_test() is
++	 * The implicit full barrier implied by atomic_long_dec_and_test() is
+ 	 * required by the membarrier system call before returning to
+ 	 * user-space, after storing to rq->curr.
+ 	 */
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
+ 		__mmdrop(mm);
+ }
+ 
+@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(struct rcu_head *rhp)
+ static inline void mmdrop_sched(struct mm_struct *mm)
+ {
+ 	/* Provides a full memory barrier. See mmdrop() */
+-	if (atomic_dec_and_test(&mm->mm_count))
++	if (atomic_long_dec_and_test(&mm->mm_count))
+ 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
+ }
+ #else
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f26117..e49df08f2d133 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
+ 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
+ 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
+ 	atomic_set(&mm->mm_users, 1);
+-	atomic_set(&mm->mm_count, 1);
++	atomic_long_set(&mm->mm_count, 1);
+ 	seqcount_init(&mm->write_protect_seq);
+ 	mmap_init_lock(mm);
+ 	INIT_LIST_HEAD(&mm->mmlist);
+diff --git a/mm/debug.c b/mm/debug.c
+index 655e6bcc0e8d9..d000878154fec 100644
+--- a/mm/debug.c
++++ b/mm/debug.c
+@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
+ {
+ 	pr_emerg("mm %px task_size %lu\n"
+ 		"mmap_base %lu mmap_legacy_base %lu\n"
+-		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
++		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
+ 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
+ 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
+ 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
+@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
+ 		mm, mm->task_size,
+ 		mm->mmap_base, mm->mmap_legacy_base,
+ 		mm->pgd, atomic_read(&mm->mm_users),
+-		atomic_read(&mm->mm_count),
++		atomic_long_read(&mm->mm_count),
+ 		mm_pgtables_bytes(mm),
+ 		mm->map_count,
+ 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
+diff --git a/mm/init-mm.c b/mm/init-mm.c
+index a1bb2c2d0284a..c48d3b1b0af65 100644
+--- a/mm/init-mm.c
++++ b/mm/init-mm.c
+@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
+ 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
+ 	.pgd		= swapper_pg_dir,
+ 	.mm_users	= ATOMIC_INIT(2),
+-	.mm_count	= ATOMIC_INIT(1),
++	.mm_count	= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index 9f2c66df0a896..e569dfa2f8f21 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_struct *work)
+ 
+ void mmdrop_async(struct mm_struct *mm)
+ {
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
+ 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+ 		schedule_work(&mm->async_put_work);
+ 	}
+diff --git a/mm/mmu_notifier.c b/mm/mmu_notifier.c
+index a7bae5de5fedc..dbd179630bc86 100644
+--- a/mm/mmu_notifier.c
++++ b/mm/mmu_notifier.c
+@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destroy(struct mm_struct *mm)
+ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+ 			     struct mm_struct *mm)
+ {
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	if (!hlist_unhashed(&subscription->hlist)) {
+ 		/*
+@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+ 	 */
+ 	synchronize_srcu(&srcu);
+ 
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	mmdrop(mm);
+ }
 
-Yes, we should use "read-only" in DT.
-
-> > +
-> > +  reg:
-> > +    maxItems: 1
-> > +    description:
-> > +      Own address of the controller on the bus. The I2C_OWN_SLAVE_ADDR=
-ESS
-> > +      flag must be set.
->=20
-> The flag can be expressed with constraints on entry.
-
-Yes.
-
-> > +            reg =3D <(0x64 | I2C_OWN_SLAVE_ADDRESS)>;
-
-Rob, to support inclusive language, shall I add
-
-#define I2C_OWN_TARGET_ADDRESS I2C_OWN_SLAVE_ADDRESS
-
-in the header and update the upstream DTs? What do you think?
-
-Happy hacking, everyone,
-
-   Wolfram
-
-
---7QQ5yOXoNpRi5Hxd
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsZz24ACgkQFA3kzBSg
-Kbb1fA//SSTVmX5e5rLcYhJROMOEs4NJsXGNp2GO1I2GqGNn/r85jtC0MSuT6M0u
-6LdoMpVGMITiKrpZ2QYh9h9s4NQmAB8k8JYy4GbZ0VrSGaBh/DZ447MKjvM7m2l/
-96QpXJ9oEH6oeSkquKYOEhFO6pvErhfpU/Men4dCB0aWAp6Dlbr9U6z6Wo3Sw9G0
-8YvFckE4F+hTTIkK6RO2wNoSmkM0Vruy/ylLtTy3zH+jQrVg6zzQPvs3cowNcEQP
-MX709/TJTq/ftE7Vr1xV58aJs/7IuPgdbjEtPBWBtSA5GtZrjzLjNv7QLdCjk6eR
-YqML4vtqYiPdmpRgbTrGW/B1IugEpNjaCRMcOy/249l4EgBHaXMluXf6IOM5ta3N
-2IfTU8A0XXfI2XKRvyh6Clpzy1YmsLfWQOLB/ASJROFo+DwtAgi5/codPKKleg1L
-ekMPuODnmMNr/hXW+J8LaR3L6quj0GszpTggI7f3uHaY84n3OV2Wtbk19QKLr+M4
-1RKpUQK+eKuQ5smomoqVBApLrVi/b1LHs2iqV5hvzAZJhjVvzY+2vYB7XYbCjf3v
-sll6T/5TgQRavJMeABwPH5ZWBICljgggfu90jhZrhS/km+Z3yUlvRIodJaE7JGQN
-3GHr52NV+MqvZrIkXw2dx03lgqcKxnfGso4sh693QoOcpdwef7M=
-=7JlC
------END PGP SIGNATURE-----
-
---7QQ5yOXoNpRi5Hxd--
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
