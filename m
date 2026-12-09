@@ -1,87 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796797318;
-	b=I8a1yhiud7058X4plSN0T735Jr0WG49R3bkBNwugkxWbh1e/0ceGCtQgIjy95W0Rb362
-	 tseDwU1tOKGnQDuKskgmVbs0zX/3Qtgw3D/Lb3yTPqSXu4K0KOuPr2Y18v9j0puwpjYnn
-	 hk6kEVZtVs6F26W8Ly9YCtlS+Wl8r0hgQROBJEd2LjyCfMYBbMELIdg1HGVcWNtf7lzj+
-	 viFgpPPll1Bx7qWAvnAbEitstsC0u+DCXZqckmxMvsy1O5mfKa6VhnbQO79a+hmvw0BjP
-	 p4mNyAhB3w4hCLwY95HX6MZRCDNl4/z6OVzUP/mZoDV4rg0kKKzNJ2KRas8HHgcdv6Q==
+	t=1796797402;
+	b=0q+34aUD8N0PvU75vQDPwFqHz41FTdHww4/xWRa82QB/ZO6IaNKHjCWiZh1/K2xz2oPI
+	 7Fa5xSVmpKO+M6DudUKimcNIaUYZWQXj6iFPIWAYU8TIhyBJQRQcx4KP7T2qnFUDgs8KR
+	 wOMnGlyQDMRZz9OrGrOfYPCvEGV1DY8HAHue8AkIivUjvy8/hZQepvWY2v0I/5qy6pDFT
+	 bQfb6YiNKyvnZQYdp778lClc5FPfmVFgvgoLsg2rBAl14ml4LC7q3AFQ7tPbPp3ygoLY/
+	 oG/rdpXZDTvOgtL8slB5OvlHMG9yLyoaCfe9vFyVi3OeS/EP+iKDGUcW4D+CEoHFsnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796797318;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=oXH1eVS4rYTZmJ7BmVLMCezNjQeN8AeXrHmCun0Fjfo=;
-	b=mlMCNBZlvqA/fbybYVyAAOBXJJh5Yht3YgkzJcL1kRWc2sirsfyX1+YUSMAINrmRjhyZ
-	 hZy8GSxQ0D1UpWD0p4Q9B0OqR2VsRbu9Z+P4FbTXWI5hbugGYM39Nlf59ITQRBvUhp9I9
-	 7kEOcmbEjcLesOBK09XAo8QFd44RYxAQWBQHWkULI2bH2IHUonY5VFmn5mPJPPdloZqkL
-	 Kqd6ODVZpuoANGz357G/RgK68aKhlpQziQcoBAy8hrzACZN8OtxXD1b9kgAQuLIaI92zf
-	 IhAj0B0es125CWGFBXGba+F7YXtEvs36LycmmJZkuRK/1919YWpRmlguWFZMARPIjRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796797402;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=/V1MTVa3DDqbQtRLtGzZ1fZYgd1LiwOTMhcmSV28FH8=;
+	b=eSlDl0WrM7/lpoRxm93p5/38cIjt8Md0PkBi+DlPWj66WprdLKagm+6Lx+XaqDMRCtL3
+	 rt/j+2nvumEVNMT7Kd8tMEvs9P1fjKm3cplDjQAvg0ObAAz28zdyGNhLlmwn98m5KrGSD
+	 A2lUpGHHZ/xLdrHvFt4rYfAcxEa+go4StWl+0YDFMXdFecJuluNzLdjJ14eyl/65R6c7A
+	 pbAoJHA0Jh0ELTd6O6oQrBJ7rgeP7CGNOkGNorwewong5ZY+I1ljJeT9KU2x2xUBHdmCw
+	 xomnTilLKBH5KvMl3JvzjlNXDlWJgOzCoCMjJN+8L59hwzwFxqMp5KzSFfLs3LffrCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3RpJIln;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7kz2kG+;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9AA606A31D;
-	Wed,  9 Dec 2026 06:21:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD9AA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE73606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE73606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--powenkao.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e3RpJIln
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7kz2kG+
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb8e8bccdeso349166a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 22:23:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796797318; x=1828333318;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=oXH1eVS4rYTZmJ7BmVLMCezNjQeN8AeXrHmCun0Fjfo=;
-  b=e3RpJIlnyzzuuKC7Uih7lSPHTy8ajXKacEvKxIzo2bJNLiFh8zZ0EfhF
-   9QfL4eL0FiOM2Ek5P/XV0dDfF9XQnZIZyK7snAd94OXZQKX2LXV1EcJRY
-   2TZH3gPt4xylXzDTG3Eri2fwiLFtSCpGsldX8JOEv8Z+EcvBbZfpWdffM
-   nqn6bus+hLMu89pduFk9b0sU/DGm9++yOkrrSEAzXlYuUCZgDY1sF/Q1f
-   icJDe/GGGH+MGZdQycHXT7Uy7WlQgCmURcy6op38vJq9Ldh0vlC/EgQR9
-   XFIFBdNxn3HAG9GNNi4eK74dH82KrFc+FTO7XbTrTQgcF1RJV9qm7oImY
-   w==;
-X-CSE-ConnectionGUID: 3enkhGfVT4u/tKASDcuUmQ==
-X-CSE-MsgGUID: t+qnMqSISMuF2Ri2vKE5FA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5611020"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5611020"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:21:57 -0800
-X-CSE-ConnectionGUID: aVlw1Ym5TgWxTCO+moiblA==
-X-CSE-MsgGUID: I3DLhxXAQ1mBNLNrgjCjiQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15285003"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa003.fm.intel.com with ESMTP; 08 Dec 2026 22:21:55 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id F0BD599; Wed, 09 Dec 2026 07:21:53 +0100 (CET)
-Date: Wed, 9 Dec 2026 07:21:53 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Sven Peter <sven@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v4 14/14] thunderbolt: Drop WARN_ON() in
- tb_disconnect_pci()
-Message-ID: <20261209062153.GE210128@black.igk.intel.com>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
+        d=google.com; s=20260707; t=1796797401; x=1797402201; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/V1MTVa3DDqbQtRLtGzZ1fZYgd1LiwOTMhcmSV28FH8=;
+        b=f7kz2kG+2qieOuB9qtz6xOEKfd+uRauUjUmk2Z/x8vZkyGSS3XRFcFHzQjRgpZZV0r
+         JiknbSCsenSNI4pMnOwhrkkPn7d2VsfY1uhEZmHiPitemM+RGG98pifmQ7QETcHSzdtt
+         zQZP3nUH/cprm4jGobGn+lp5uX0LNpvXGink8MCPi1XAqmCRWFN8jBdDmj9a7EFFjfL/
+         e6ZFHsfcvdrAMhCjawx3wwHec65XQxJ9KvDx8wd2bh3eRWrXR3qOSiIoR6Oo49CnyhO7
+         XIqQktSYReXvKdAO3MdpoqX0L6lJgnz+t2iZpT7jl5z1KfLE1QvQQ4BGmJR8xpBGa3vp
+         zE1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796797401; x=1797402201;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/V1MTVa3DDqbQtRLtGzZ1fZYgd1LiwOTMhcmSV28FH8=;
+        b=cnaO8CnabsVY178MsGyOxcTZ8WMxvTIcbhtxHBcSBDyD8FHYZKBhXq6Rgew6QZE2CD
+         KL10j6X/z7kCh8GCZNDxKvBR2TCiSoxkz8O/XAgSGm1Cws4Eob1PykpMydA4BcxHFnX2
+         4W8mtv+IC9MWt+E3rhBTnNWrMElwb7ti26ttmFCG5uwYAuoKaFb8iC2sbZEmg/glvq/V
+         HcWxLKAXzGHMJw1iXGZQCKwYGOCwiTOLBxeZIQWwCOs/sKQOD7AzImh2Ja1mcDMxGZz/
+         D6lkEgBaQKzOcissriINXrO1H5kmHZeMEULLJopwnbkvOOgdcLwkoDi206G7cXvFsCKR
+         f8oQ==
+X-Forwarded-Encrypted: i=1; AL+hErFO2E2a8exl88yt3lkeQqSeIiQscBJBROzyOPrvaobsU/StykDJvSlgctqub9Y+MU8Fh+CXoypJ5IAnhcY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8LU3+aAMQrffRXazsma4Z9yYjTmmx1naqRhZd0ju+1SerYcEq0
+	jHO7DfRU5sziJL1e4EREo0EBWvvzcsUa5xTeRbTDOK7zv80qD7yqG36ypbISZLLSxwiRAj/voyb
+	qNeMR7WsyZmHH2A==
+X-Received: from pfo24.prod.google.com ([2002:a05:6a00:2f8:b0:8e2:9228:9d48])
+ (user=powenkao job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:4b54:b0:8e2:1c28:59c2 with SMTP id d2e1a72fcca58-8e4ff1f5457mr2100774b3a.30.1796797400805;
+ Tue, 08 Dec 2026 22:23:20 -0800 (PST)
+Date: Wed,  9 Dec 2026 14:22:54 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,74 +75,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261205083342.4009278-15-chunfeng.yun@mediatek.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261209062318.3749399-1-powenkao@google.com>
+Subject: [PATCH v3 0/2] scsi: ufs: core: Support multi-run FOM averaging
+ during TX EQTR
+From: Po-Wen Kao <powenkao@google.com>
+To: linux-scsi@vger.kernel.org
+Cc: Konstantin Vyshetsky <vkon@google.com>, Randall Huang <huangrandall@google.com>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>, 
+	Bean Huo <beanhuo@micron.com>, Bean Huo <beanhuo@iokpp.de>, 
+	Stanley Jhu <stanleyjhu@google.com>, 
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+	"Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>, 
+	Peter Wang <peter.wang@mediatek.com>, Kees Cook <kees+treewide@kernel.org>, 
+	linux-kernel@vger.kernel.org, Brian Kao <powenkao@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 05, 2026 at 04:33:39PM +0800, Chunfeng Yun wrote:
-> tb_disconnect_pci() uses WARN_ON() if the upstream PCIe adapter port
-> or the associated PCIe tunnel cannot be found. This triggers a full
-> kernel stack trace in dmesg.
-> 
-> However, tb_disconnect_pci() is invoked when userspace deauthorizes
-> a router via sysfs (writing 0 to 'authorized'). Under dynamic runtime
-> conditions, an upstream port or active tunnel may not exist.
-> For example:
-> - If a USB4 router fails to resume or is unplugged during system/link
->   sleep, the disconnect flow may tear down and free the PCIe tunnel
->   before userspace deauthorization runs.
-> - If PCIe tunnel activation previously failed (e.g., due to link
->   training or Type-C handshake hiccups), the tunnel was never
->   established in the first place.
-> 
-> it seems unnecessary due to it does not indicate a kernel bug.
-> Furthermore, it causes unnecessary kernel panics on systems
-> booted with panic_on_warn.
-> 
-> Since -ENODEV is already returned to notify callers, simply drop the
-> WARN_ON() checks while keeping the -ENODEV return.
-> 
-> Fixes: 3da88be24997 ("thunderbolt: Add support for de-authorizing devices")
-> 
+From: Brian Kao <powenkao@google.com>
 
-I saw this in some other patch but Fixes: should not be separated with an
-empty line. So:
+Single-shot RX FOM measurements during UFS TX EQTR can exhibit
+run-to-run jitter, causing suboptimal TX EQ setting selection when
+nearby settings have similar eye margins. This series adds configurable
+multi-run FOM averaging and full-precision FOM sum ranking to TX EQTR.
 
-Fixes: 3da88be24997 ("thunderbolt: Add support for de-authorizing devices")
-Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+Patch 1 factors TX EQTR steps 3-5 (applying settings, triggering UIC TX
+EQTR, and reading RX_FOM) out of __ufshcd_tx_eqtr() into
+ufshcd_measure_tx_eqtr_fom() with no functional change.
 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> ---
-> v4: Add Fixes in commit message
-> 
-> v3:
-> * Modify commit message.
-> * Reworked sw->is_unplugged checks to directly drop the WARN_ON(!up)
->   and WARN_ON(!tunnel) checks in tb_disconnect_pci()
-> 
-> v2: no changes
-> ---
->  drivers/thunderbolt/tb.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-> index 57c11ba13459..5f674c305d43 100644
-> --- a/drivers/thunderbolt/tb.c
-> +++ b/drivers/thunderbolt/tb.c
-> @@ -2267,11 +2267,11 @@ static int tb_disconnect_pci(struct tb *tb, struct tb_switch *sw)
->  	struct tb_port *up;
->  
->  	up = tb_switch_find_port(sw, TB_TYPE_PCIE_UP);
-> -	if (WARN_ON(!up))
-> +	if (!up)
->  		return -ENODEV;
->  
->  	tunnel = tb_find_tunnel(tb, TB_TUNNEL_PCI, NULL, up);
-> -	if (WARN_ON(!tunnel))
-> +	if (!tunnel)
->  		return -ENODEV;
->  
->  	tb_switch_xhci_disconnect(sw);
-> -- 
-> 2.45.2
+Patch 2 adds the txeq_meas_loops module parameter (default: 1, range:
+1-100), repeats steps 3-5 per TX EQ setting with full-precision FOM sum
+ranking (tracking best sums in struct ufshcd_tx_eqtr_data) and any-run
+pre-coding, counts failed RX_FOM reads as 0 against the fixed meas_loops
+divisor while storing the rounded average RX_FOM byte via
+DIV_ROUND_CLOSEST() for debugfs, and leaves TX EQ setting selection
+unchanged at the default txeq_meas_loops=1.
+
+Changes in v3:
+- Patch 1: Pass preshoot and deemphasis directly to
+  ufshcd_measure_tx_eqtr_fom() instead of deriving them from
+  h_iter/d_iter via is_updated (Peter).
+- Patch 1: Use "Return:" and "non-zero error code" in kernel-doc (Bart).
+- Patch 2: Add kernel-doc for ufshcd_accumulate_tx_eqtr_fom() and
+  ufshcd_finalize_tx_eqtr_fom() (Peter).
+- Patch 2: Change MODULE_PARM_DESC wording from "per preset" to
+  "per TX EQ setting", move best_{host,device}_fom_sum into
+  struct ufshcd_tx_eqtr_data so the per-setting accumulator is passed
+  const to ufshcd_evaluate_tx_eqtr_fom(), make @iter const in
+  ufshcd_accumulate_tx_eqtr_fom(), and round avg_fom with
+  DIV_ROUND_CLOSEST() (Bart).
+
+Changes in v2:
+- Patch 1: Keep "Steps 3-5" comment at the __ufshcd_tx_eqtr() call site
+  and drop "Step N" prefixes inside ufshcd_measure_tx_eqtr_fom() (Bean).
+- Patch 2: Enable pre-coding if RX_FOM[7] is set in any run instead of
+  majority vote, and drop redundant RX_FOM_VALUE_MASK on avg_fom (Bean).
+
+Link: https://lore.kernel.org/linux-scsi/20261208023330.1546554-1-powenkao@google.com/ # v2
+Link: https://lore.kernel.org/linux-scsi/20261204114249.2115343-1-powenkao@google.com/ # v1
+
+Brian Kao (2):
+  scsi: ufs: core: Factor out TX EQTR FOM measurement helper
+  scsi: ufs: core: Support multi-run FOM averaging during TX EQTR
+
+ drivers/ufs/core/ufs-txeq.c | 220 ++++++++++++++++++++++++++++++------
+ include/ufs/ufshcd.h        |   4 +
+ 2 files changed, 189 insertions(+), 35 deletions(-)
+
+
+base-commit: 60a37fefc2cf68f68b03a02f3e49d0b4a08e5e8e
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
