@@ -1,109 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796825029;
-	b=Ww9IGJtwwqIXrst0UOxnFG1OEC6d2GWk+sYCAH29Zghu9rfKlINtdULS/njfSkRWiDMD
-	 cWEmj/XVB0t5gshRkTpeItwTtERW5+JhtZdvp7dYDacfkigPh8nY8JfErSu4liR791Wao
-	 ZjW02cvrF19Uytny/I9FCLkXR450yrNILz71m09wVNDeAgJMn9v2T7FjmueBPcdqHFb+x
-	 UMzPdKy0vYOP8LWJbdNbkrMbRH3nE8hLeqsZeINutCg84EChrkpAz9Mmlpfa3L19nIMeS
-	 MtB+FXVLRziSgHHb0JlozsE4MFodfL6EdmjAO1kLMjd0c9L07pqhoRBEIVYkwqXH+ng==
+	t=1796825043;
+	b=UuLdh7yQp8h5cgs3EdKBXh0l9wbjna+pGt6H5yoU+w9NrVhU0uur7tYwaIOJ6kjSyCyc
+	 wMOTK9kJWlNpbK+5feVgKCmdWIL0niExFv64h/pE4Zbur6IZnifBpuA8zSjferorw1MQP
+	 NPiXtsPaDFAEGdByiJsRZLJ7oVQk/mzBqcslZUGbHYmKSPC38HhbzElJZib/iwLkWllYN
+	 wFMosKriRlc5LXoZGMH6QpSJt6kxwEsl4xiVvFs2hXzF2nrz8W8jYc1KrevBgFXtdOz/D
+	 O6bREEaDF2s+n/ur5q+vUimbMyRQqo17Ovhb2kJvNWoM+gQRivOw1njyljUvfCJw6mA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825029;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1ME5FOVIhlYK7UIWMtXoX7TGWC3Z89wwzE/XcdAqTn0=;
-	b=olZesNmk/U1XjlLSDdabgyGtEN7IA4SRNBh9Eyj6Aao09H7N2P9qZpnTOAGDXh/vnEao
-	 272QyxQv9IdRw/1ws4eypaiAvHrmCa5oZc3hfkWGem/29nh93MkmEipkVi82wWvIEqlEB
-	 TqIMUKXXWgUsnJEtxnfxg8JGnvJpRJBjRcuH3Cn5DauL5WuIi4BzVJqqjU9+HQ7zG0yvk
-	 kdAIlDvqZ8XrFuQsuzZE41iOXUUUWZqRdLyPr98wkKIIjmzU6I3SJRSqbP7Av6MjwrEJC
-	 8lakYV0aucdjpISVMzDfKqgqtK1l+kIPPPftODRiyeZ5STwXwCZJ+tjdkCrd3TiMHKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+	b=5rKXN7GC1HMg//AKry7tKYlZ3iSxGB80N8MzynjlEl9qR5lwuHNsv6L8Wh+iYmppF9Gq
+	 O7Ye7JaKsiYeNxAhIKoPu+rcXRu1IP/G1r1TrQ92jm1EnQC+N1PSGXbfq/cUEjQClmG5j
+	 cavdmIxdBKYXiS9eHhwFzl0UnWCGLA1b9ha02InGMeEDYLdDvwRynh6hj8N8LuMIN1MEq
+	 itd8s08fxJjofttVR4F+vdUY89FnwpCFPlhVzLqei0UxZyYSiQQ1iXZgw7IuPJ2igspo/
+	 2Xs/SFLRZ3i6WGyo8okYWC0CZgWw9Xms0K/knmAmbZsP7fu6fq67UR69gn/Kw2lfJvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gwqOezEe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.32
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012032.outbound.protection.outlook.com [40.93.195.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SsPV4GI2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81933606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:03:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81933606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33C0606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:04:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A33C0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gwqOezEe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tRqXaPVOzxiImfvdA/iAx0ZUCCeM1f5R5eDY7nxFRpBirCZz0FSU4VkPPCtK4Y3za8WlRcNFWUMCnURQ25eohdWGDA8Wz6K7LBFTCofPIu61qGov/9PLD1DkJh/fI1wy5Vv4A+3qDaVFRkjrXOb/czaGEkZbGJfUxELdOrkHYUaQAsI+w/7In9KSUj9uBpxQGTW36dlxMWgpXAOiZWV1AIgSL2Nzd1qlrUZIenZb56KLLHioRlPgGYV8KpjoGhIAL7ZRhnsm9PgZDfR1b1Y4Y+rpUZfoaaSPfQDBQPEqTlSYkZKS/oJd1G4+caBsPiHZI6/OMoEDNTtoFoZNSWHgMQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1ME5FOVIhlYK7UIWMtXoX7TGWC3Z89wwzE/XcdAqTn0=;
- b=bm/ZzhIVmufnYglolTByEWrPHf9+PpWH6Twlr2mYMIc3aS7G1sAzxdVeyxnF9U/G7WvFbu7V62mGt3N3S+NXowK2mddrDPF1stY/B9CM1lHSCk00Z5Zl/BOXPqGOckJqDu8F+QmSOFlhqHh+Z89eRDtne9EtgFxymaa0yvlZRFeN8alVPu1Pgoi889sLNtbz0YzHWVrLsXYoSIc2GGJqDUHj9RQJpPN8uPCQkNjoq04ajq+VlLHsPorxvIYEqrn0UIqZosg+2sOa/t/ag/rNTKuplGZFJAZiYzJQXGCs2FJDCR4JTeAnQh1kz+fZJefPN5lRaMR8ENA9PRdo0+enzA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1ME5FOVIhlYK7UIWMtXoX7TGWC3Z89wwzE/XcdAqTn0=;
- b=gwqOezEeaB6U2l+CgOaZn61RgImeBX4++ClVlyYsUokaWjdu2lsoVG4LjzR0g9hwAKYmgNRpn9YD51SM8crQRCdIBsgqli8Q9t3pvzQ9SgY9M3lddhqCMePimmllnR+RXbZ/7Vux7QdvMSgypDovSFCKpufLwg6aS9uWZh4Z9el9txjmNnhyxu5LwUtQYikHcPmEyihVeQ6uxVvdQ6dgtz840t/ARmgQi02kGcjOcCNBzl1CwR99JbkD2bki1uEX5HnHN//fbHy7r7NWrnD3036IHv18pOS5rbig/QIY++aEZpYQSJKejTb37YMdk0HAfgridhAe3WiFKqRUuOxnBg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by DS0PR12MB7876.namprd12.prod.outlook.com
- (2603:10b6:8:148::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 14:03:29 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Wed, 9 Dec 2026
- 14:03:29 +0000
-Date: Wed, 9 Dec 2026 10:03:28 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Nicolin Chen <nicolinc@nvidia.com>, "joro@8bytes.org" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"rafael@kernel.org" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	"aneesh.kumar@kernel.org" <aneesh.kumar@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	Mostafa Saleh <smostafa@google.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
-	Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	"shameerali.kolothum.thodi@huawei.com" <shameerali.kolothum.thodi@huawei.com>
-Subject: Re: [PATCH v4 2/6] dma-mapping: Let a device declare that it reaches
- private memory
-Message-ID: <20261209140328.GP139675@nvidia.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <53daeafc85d0476b3add7cbaf897db1e935b658a.1796069375.git.nicolinc@nvidia.com>
- <CO1PR11MB483500FCCBAA5A8C6EA103F48C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CO1PR11MB483500FCCBAA5A8C6EA103F48C552@CO1PR11MB4835.namprd11.prod.outlook.com>
-X-ClientProxiedBy: YT4P288CA0069.CANP288.PROD.OUTLOOK.COM
- (2603:10b6:b01:d2::24) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SsPV4GI2
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b0ca1ebc8bso9197917b3.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:04:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796825041; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o6mz69HIELuSiFJzbzr1KrQAnFbGoRwMnmR2RUMXrtPcliLWWXvvvTb3d0wWR884U0
+         GAEn7NQhXRMT/LCNos7tjC5uRaQwUZlNuM54Wa+OuY51nlu0oXPifLuSpWOX9tNQX2fm
+         HM2dVQrzAXbrJv6GkgMEdJXY74CBh74+2FYOnXusXmAe0GDBmN2P6QbakmzRX2cIFdEK
+         8soHEHjXf1bsGGAIoVMhDfq202qCXEL8h7fgusop/8qbZVNv/T0mE12Sw238Mi5DbtOr
+         DnUE7Uw189HgzO5ESJdQdjRS2X9k03PffHbK/pbqoSEWyo89BOfOGzvSB1cV4ZYFg+nY
+         bIXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+        fh=F5d8UnKUKqP8kawmOSByHcLwZCkj8G3GGYFNh1qbZb8=;
+        b=X2yfV16+R6tg2KR8ZG4O+BX1HJXjf6dOR8M1FWEj17fYP0oY4Gm1TFEAj9bovCHUzV
+         RbRj2eXLblhnqO7ofbNVm5r36Fpl7Iszmlu/VS6AjyElzQyyNVPy/QhhhUq5dPotJ3+K
+         ZYjqmdcECUp9UF89cUjBLk4WzItjWxVlcvJbr0ZBSiQECgW0FYcq+1PjJI+bBwD+XfSy
+         2CLExY5VCHSoIZRyj3//x5HNVJm0cykwFsmjnCvPYnQT3RL4GdJF3bkKb8wJYGHKgvG2
+         FRrTWFf4ImlzT76ev6Hh8r6ZRdOny4VFF6wZ4+XxHoWQn5vE/nAofhP27tIKOHCy+Vks
+         kUEA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796825041; x=1797429841; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+        b=SsPV4GI2uqjhBwEZSIpqx4VeSPsHGLfrP1S1fsg90Pii04FfS7pnZtYE0bXm9zUD6X
+         7Z59vxsjWlgxVUP7bbw5js7CdY2+wVesAEMIONQiZQ3mnnsW4b59Kcog2jrc5H+jLMJY
+         njQJj/kH6jVgqVBPurvwkzhrZ+7Hs9+ImNOcRC4MqzGzAYOEuWgcFC/clZUoP2hkPFyD
+         hM+7/JKjhJ500h6tTujpHOETQatS8pEWislcOfrzZwHLeUCu2SCZ8uTk1cRnvsGQkgAn
+         efNkeikhtExN92tJJsiYEIw8k1cKk9Um91DNPWjfuZ89q83SXwxr5ILOOCo45hBuSIKm
+         2XEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796825041; x=1797429841;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fwYfzNhoU1iB38o3dADwHxOdKCvYrecUUlQfKCmkJzI=;
+        b=tqZX3sot+b/NeflfB+Ta/bUZleCocUeiWN9gomc+LnW8iIJJnfPDgnNx9cD8H2mkvy
+         T5geEg1jtiAK0jzMlCMGl/AZiUCvOfGCmN7tWmUNbfDRtNs8O1Wsx3Lo2ZbNu0scvneG
+         GwI7ZyDcJ+wgJEUBHirhMX62qAR21YZHFCp7gtrOo/kpSPZXv74qxdkeprYBeVZ6vMtp
+         eJ+O5aMru5wGvhWqjqS+QdTYppa2seyg344+1MpShSY4gDZFsuC4heB+rVUtmiOwFnp2
+         iZDPbwp9vtQufSm2BvzF2sBIH0hjGhAnre+N3PBVBG5tM7YHYMRXYygsK/JXGPVsN4yG
+         64uw==
+X-Forwarded-Encrypted: i=1; AL+hErF1YP3r1xE97ujLKRYHUp+o5+nmmrdpgC3Ck9urRgvW+420R5DbpZad21nhB9UrQ4GNTx0hagpuz1RZLWA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+AP9REqauCC3lOyUhvSsh0FMS1IVca4XzV+6dFa9UQXWEk+2Mn
+	7djoUBtt385BpT4sT6UVgX17Rj8c8LNvAIkwLDIq8aqqHCsUM8YLFc+Fs082u8OLT0IPXiAig1Y
+	vHw4Ba188fU3Q2azlsTb/CLfr9lYMNzA=
+X-Gm-Gg: AZFdTZcmB/WfLyE4MbcyUEHExc34Ua8E9kAFSutRgw12H8xGNBpyGNGOBNidwR/HZ0x
+	SJY76w3sJPyS57MC8p0EY3WJWmS2Mlsz2c20HnjG7a0/0TXAewpFdHQJjVSNYJjqlb0hFutTc7n
+	ro9E+Pn9c8CjrJNjkKVhnO+EA1ilwAGztmmFmpmSubYzRPr5uQl0eu6QBReuh7SrbjRXptzxEr/
+	eN9Tepsv7YH4Rinq+mowDIbaKHG3z1Ttzw/jm7y4Sh0cEi9hZXHckVjC9WHD/if29sQjK9b7X9X
+	UIgVvDqcacRy4SL931w42Cu8uboOW8c57g1DWxvDiq7rWdvKMhtFlYnHmnp0ddn1Tpy18wppGCF
+	zqYEivukOwdqSb62TgjSFjyPRmKJ6XF4sFzSDVSFghegRcbzDyKdhb+Cq/W/S1haWnxDysmATBk
+	HfR+GpFyz5PBTI+hpShLx53nmgLJYj5M/NFPG9QSpfWGniLngVEQT7v+c56g==
+X-Received: by 2002:a05:690e:4504:10b0:67b:e862:e228 with SMTP id
+ 956f58d0204a3-6802db47b44mr738034d50.86.1796825041061; Wed, 09 Dec 2026
+ 06:04:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,79 +105,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS0PR12MB7876:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3ca110ba-6b0a-445a-1fa1-08df55fd33ee
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|7416014|1800799024|4143699003|11063799006|261009223027099003|261021121427099003|18002099003|22082099003|56012099006|261102123227099003|261026140227099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	z3Iy6f2lUKzZcJRv/txZmm1FXxDZTQ7A+2IExMgzwzIR6rfsXHOqkvdfEoYNa9PaJvsDNfCs7aGjnkP4LqDjezBPzR5MIE6Dru7Tap4SN73yDjUO2PkA0X7SLBRz5oCDUdyGpCs364szLgY8ExNxOTuE03H9hLWtZiHx87VcLe9cdG6ZoYHsTsAy2831xzoz4RtvHDpRw1dAqCqXQ5eH1EkvwYnoxhzsiurnSXz1oINkXiXwJOSnX+lGv+SYiSXU0lfWtBGdh/nfNRsEb4KuA/ipCFUNNk6q8RPvMNEO7jkPl0A950PD6DGgVhBFh9Sba2iKu+ppILy/E4/5Ds9R5emaN6kjFUvBRTG40zXN+WcEykj1meNDp/f50506mBFvkQOg+gla30uzzjAvLsOtm5YylcVxCRymijnTj1XXxrFwFTQOSuFiqJ/XuKBGThK9urdKOEKgYXuO7z9nBJxJ+yBCzPhcCkQso6SG0P5Nfglufw4h1RdzvamFCCt1Jhxa080IW4dprVfRB6lRENZNmRqxJrSPs/wHWbY8uhK0C43HzJ0SvBHdFSsqYgX2u+KYGMndx0BWqD5WFoab3XV5I4YSy/ns+VunMQ4UOGXC1WtMxZZ2tTJZ63t3zYVQXIlxyqzuEVFPE62f2TbP8TF7I6X/AKU+GuOAbFyxH2NjXcQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(7416014)(1800799024)(4143699003)(11063799006)(261009223027099003)(261021121427099003)(18002099003)(22082099003)(56012099006)(261102123227099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?llrT1z8mUWhSv8DP5DhlDu1WvPlcLqvg1dE2UfEED55cQ/OyCFxba/7bP99M?=
- =?us-ascii?Q?dJyqNUsy1c4sDfHea3ldZw8lsZluwWepc3WCrQZu5ky7NevWnF2mGPmgYttL?=
- =?us-ascii?Q?5VMizDeGIMgvKgm4f+C3Wy+vO0o0JmvrlbH72c1w6QpNhYzZ5ik7dRQ0b53z?=
- =?us-ascii?Q?MhWVFVpm+wTiitENJsr+gBxYJWZEqRm/AI2gls3MU616kLhKH184xe1EIHOT?=
- =?us-ascii?Q?3I4wX6PxNFupGXyCzKz0NOgXkO4zKMSzXyRD0DrDWkJtiOIPvzIIWMQsZVjC?=
- =?us-ascii?Q?9s6KuUtJt03pbyg7CDhqRxJsOwv/8tJj/3qKhUiFShp9sV6tb3ef0c4/SUs1?=
- =?us-ascii?Q?zQOkV/0Mi3YYvJ9C/BQyJfwww96FHqTwYHDYxFjwpvTmksYkXPgbRb3yQZiV?=
- =?us-ascii?Q?ZyD1t6ME/qQ2FC08g6/ZpOCdi+65nkXBnHe7U1jfGu/JL9jjYkd42drG9XW5?=
- =?us-ascii?Q?zPQ2psWQ8SAEdYir+xQBq/2MF/XZImsHYQNLsCzExpzcd4z1GuFmbd1aQ1re?=
- =?us-ascii?Q?JZ3XvMp8cZkEajCkkxa+L63HjmGzFiXRLuu8G80ztRZE32ciQJIXkDXyunbY?=
- =?us-ascii?Q?52RCfcjFFo9xIOdlvNjRRBlRXZaDeC/bZXAdvve33pum8FpxZwZFlDDWe6H2?=
- =?us-ascii?Q?f3b8mI+9++LWjW6VfPUZZ1EacCLomDkvKPcX+62A4j10Ntx1BDmZ26Ps/XyS?=
- =?us-ascii?Q?59vDbDvGvy0vFCcQjsJtLKdDlZNgqnzAXmuia2606rDHDK8sckkG08sDWMLy?=
- =?us-ascii?Q?zd47uXCTkEFyC6vPfdMoqwBlqHh3jsxJP9IGAjNDOLwWdCKvgmV+9ofzUmlQ?=
- =?us-ascii?Q?yamYSe8krgZD7snQ9DRzhevUMyH8lCc3hps0I7U038v7zvKN+kCheph8dYpl?=
- =?us-ascii?Q?IDs0wyB5lmFjqEoKjcyOdaGWEDjBWcNo1l2exzwb1z9vkV+ooso/0TgWKvvv?=
- =?us-ascii?Q?4fONGtpJhO5aVg9UEmc/PNgUcMLS23UVhw4ULmzaydxFVFdz3/eEpBU97iGp?=
- =?us-ascii?Q?PoBeHxv9wVOzlERLn4G2BB2u71NRed2ri/ZBr6wmMAZ0I01J5BwsQzvukZDr?=
- =?us-ascii?Q?f4PgGD11f9aWp5zBWtSHzHB15iGLXbz9tdt4c/Yp5Jg7Q3BPZKI0iR14HKCB?=
- =?us-ascii?Q?ofn2ilso0xu4CEMDRJbkOYNIq3aM0u3HWtclbBMHkFHbquw/bIZDBtzgseg+?=
- =?us-ascii?Q?bxEVYI74YwQlaFtYtZCqVSJYDj0IdhHtUfUZsg2rR6KVS4isvCRiyDj/jLe/?=
- =?us-ascii?Q?DqC+5K+e1TFYR8pX2LfbedZmjkyGpZQqlTRErlwU8IxJbCqL5E+ShUB3/J55?=
- =?us-ascii?Q?zjWvDvV8mCJAdE7AEncR+s4ynynDHKBQMC92sKNLtTaALv2dH0zNHRFuSQKU?=
- =?us-ascii?Q?rGpO9gdDsjagmedHc2CAAu3jgLyxH3ozk4PKlqq+/oCpdPZ4FGqZ3OqccDeQ?=
- =?us-ascii?Q?sURUz1U+2DMmBIKAjHKkx5zJKnh/7/65rgSto60Fg8h38VCJqcGxaGt01p8s?=
- =?us-ascii?Q?aCimsw05vNzjC+lG2nIBr8RWQKx0+QvQMy3rrT1i+R6DS613UcGWUYueBOOP?=
- =?us-ascii?Q?tyYTbcL4R2ip0ErLgrQahqQuDv5BpyVJYKH86/6/2wvi6veKhKkzqmGVfkAi?=
- =?us-ascii?Q?rhwTmSBag9UeFgk4q4Er7bwL0rVXLQ+/mPcW1wwiYgj6h6zhPsUI3x7BLm/b?=
- =?us-ascii?Q?60iph6ZXnzeLb5O2E17F8xw6tk6sfywUS94PoICcjGIPgv7T?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3ca110ba-6b0a-445a-1fa1-08df55fd33ee
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 14:03:29.7421
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v+psokt+sLcP12kqFQR1pNPTgMTFBXCzZXRBrM4WPmmMCCGF+cVH+wbiHtgWzFCg
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7876
+References: <20261209-selinux-isec-igrab-v1-1-05173c1bbc4e@jamessawyer.co.uk>
+In-Reply-To: <20261209-selinux-isec-igrab-v1-1-05173c1bbc4e@jamessawyer.co.uk>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Wed, 9 Dec 2026 09:03:49 -0500
+X-Gm-Features: Aa3M54rq3LNuh1lfhxOGthMI69Bz_lBlhJw1DyikWWCxBnqViNKYVVI02-9Xgog
+Message-ID: <CAEjxPJ5MDgYLxtzz3FF-4F2vfubCvXot218Xc9hP=a1J3Cs+EA@mail.gmail.com>
+Subject: Re: [PATCH] selinux: take the inode reference before unlisting it in sb_finish_set_opts()
+To: james@jamessawyer.co.uk
+Cc: Paul Moore <paul@paul-moore.com>, Ondrej Mosnacek <omosnacek@gmail.com>, selinux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Al Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 09, 2026 at 06:00:21AM +0000, Tian, Kevin wrote:
+On Wed, Dec 9, 2026 at 6:37=E2=80=AFAM James Sawyer via B4 Relay
+<devnull+james.jamessawyer.co.uk@kernel.org> wrote:
+>
+> From: James Sawyer <james@jamessawyer.co.uk>
+>
+> sb_finish_set_opts() walks the superblock's list of inodes whose labellin=
+g
+> was deferred. For each one it removes the isec from the list, drops
+> isec_lock and only then calls igrab() on the inode, which it holds no
+> reference to.
+>
+> inode_free_security() only takes isec_lock when the isec is still on the
+> list. Once the loop has unlisted it, a concurrent eviction skips the lock
+> and the inode can be freed before igrab() runs, so igrab() reads freed
+> memory.
+>
+> Call igrab() before list_del_init(), while isec_lock is held and the isec
+> is still listed. An eviction that has reached inode_free_security() then
+> waits for isec_lock, so the inode stays allocated, and igrab() returns
+> NULL for an inode that is already being freed. The lock order this adds,
+> isec_lock then inode->i_lock, matches the existing callers: the
+> security_d_instantiate() path takes isec_lock before the dcache takes
+> i_lock, and nothing takes isec_lock under i_lock.
+>
+> btrfs had the same pattern in btrfs_destroy_delalloc_inodes(), which
+> syzbot reported as a slab-use-after-free in igrab().
+>
+> Reproduced on 7.4-rc6 (arm64, QEMU, KASAN + PROVE_LOCKING) with a
+> diagnostic-only msleep() after the spin_unlock() and a tmpfs file
+> unlinked inside that window during the first policy load:
+>
+>   BUG: KASAN: slab-use-after-free in igrab+0x24/0x250
+>   Write of size 4 at addr ... by task cat
+>    igrab
+>    sb_finish_set_opts
+>    selinux_set_mnt_opts
+>    delayed_superblock_init
+>    iterate_supers
+>    selinux_complete_init
+>    selinux_policy_commit
+>    sel_write_load
+>   Freed by task 0:
+>    kmem_cache_free
+>    shmem_free_in_core_inode
+>    i_callback
+>    rcu_core
+>
+> With this change and the same delay, 40 of 40 in-window unlinks gave
+> no KASAN report and no lockdep splat. Without the injected delay the
+> window is a few instructions wide, and it is only open while a policy
+> is first loaded or a superblock is first initialised.
+>
+> This issue was found and the fix written with AI assistance.
+>
+> Fixes: c9180a57a9ab ("Security: add get, set, and cloning of superblock s=
+ecurity information")
 
-> > @@ -604,6 +604,8 @@ struct device_physical_location {
-> >   *		ancestor device.
-> >   * @DEV_FLAG_OFFLINE_DISABLED: If set, the device is permanently online.
-> >   * @DEV_FLAG_OFFLINE: Set after successful invocation of bus
-> > type's .offline().
-> > + * @DEV_FLAG_DMA_CC_PRIVATE: The device is able to access private
-> > (encrypted)
-> > + *		memory, no shared memory bouncing is required from the
-> > DMA API.
-> 
-> is having both CC and private redundant? or just using private may cause
-> confusion on other usages?
+I might be wrong, but the above-cited commit just moved the
+already-buggy code which seemingly dates back to the initial git
+import.
+Missing Signed-off-by: line, which is required for patches to be merged.
+See sashiko feedback in
+https://lore.kernel.org/selinux/sashiko-outbox-258632@kernel.org/ .
+I added vfs maintainers to the cc because I thought the original logic
+here was given to me verbatim by viro but possibly I broke it and/or
+someone else did later.
 
-Maybe we can call this DMA_IOVA_CC, DMA_IOVA_CC_FULL, DMA_IOVA_CC_T1
-or something like that to use the language I suggested in the cover
-letter?
-
-I think CC is helpful to indicate this a CC related feature..
-
-Jason
+> ---
+> Notes for reviewers (not for the commit):
+> - Reachability: the window only exists while a superblock's deferred
+>   inode list is walked, which is the first policy load or the first
+>   initialisation of a superblock. Both need privilege, so I am treating
+>   this as an ordinary bug fix, not a security report.
+> - The reproducer needs a diagnostic msleep() after the spin_unlock() to
+>   hit the window on demand; without it I have not seen it trigger. The
+>   diagnostic patch and the initramfs script are available on request.
+> - The new nesting is isec_lock -> inode->i_lock. I found no path that
+>   takes isec_lock under i_lock (every security_d_instantiate() caller in
+>   fs/dcache.c runs before the dcache takes i_lock), and the patched run
+>   under PROVE_LOCKING was clean.
+> - Found and fixed with AI assistance, per
+>   Documentation/process/coding-assistants.rst.
+> ---
+>  security/selinux/hooks.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+>
+> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+> index 5f6a81868341..3aed44c76e33 100644
+> --- a/security/selinux/hooks.c
+> +++ b/security/selinux/hooks.c
+> @@ -601,10 +601,16 @@ static int sb_finish_set_opts(struct super_block *s=
+b)
+>                 struct inode_security_struct *isec =3D
+>                                 list_first_entry(&sbsec->isec_head,
+>                                            struct inode_security_struct, =
+list);
+> -               struct inode *inode =3D isec->inode;
+> +               struct inode *inode;
+> +
+> +               /*
+> +                * Take the reference while isec is still listed: once it=
+ is
+> +                * off the list, inode_free_security() no longer waits fo=
+r
+> +                * isec_lock and the inode can be freed under us.
+> +                */
+> +               inode =3D igrab(isec->inode);
+>                 list_del_init(&isec->list);
+>                 spin_unlock(&sbsec->isec_lock);
+> -               inode =3D igrab(inode);
+>                 if (inode) {
+>                         if (!IS_PRIVATE(inode))
+>                                 inode_doinit_with_dentry(inode, NULL);
+>
+> ---
+> base-commit: b83b037f934ea2bca81cc159e11e6814bb435ac7
+> change-id: 20261209-selinux-isec-igrab-39227db91816
+>
+> Best regards,
+> --
+> James Sawyer <james@jamessawyer.co.uk>
+>
+>
