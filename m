@@ -1,114 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796854270;
-	b=Fh6kGZH47c4fQTJCYi710eSLxenqvzDSsWuUD1ADjMZYX8dYBVwJhBnyhQHRTWdp0CBf
-	 5DzuTsAeRHlBUhUiEkZb0xRWZ4OB3XTEQL6MadQhbC1OM2yjZ25heR4x162Dt98t4mbEB
-	 jzpaXEnX/9h9yQjZKAOfTqcrUpHaeim2SkLiPL+A7Xzat3LXSFCm/wrFnuYcZIpGcvnUJ
-	 xUzv/ADGpL3lkKaNPFKyPDj0ZIpEfarY885JCL8DdVsIMRudDBe+xcfGEguwiH8EfcrWQ
-	 yqCUQstcQ1KDeB7uaXSd1JPOFiXjNQw6s4C/Sc7atoqcZrjNzFU5B7HtaiG0NDfCMcw==
+	t=1796854313;
+	b=njogvNAPRF1cF3CU5k4R6bn9hbhkkomWGngf3MTzE3s3i234+tIpVRqMxUXNxeWOhRd8
+	 WSwMstBpVroTWNy+TjHwj6SzNCWU4IqZtbVJ29kaamKdPKXPmBTHlZKPavKWNPclOOb2p
+	 jyUaB9/BbGkK/pMaD98KpLkQvnV7sCkl5AsfRDtD63LMNhYySGupTN9lP4ONICmrPJ4u5
+	 YK5d2TmEh1Jj5+aIRzKwU40x7FJ7N/GakYCmSvqS/KwpvOojDKQ8KsEjO9Yl4rZg9UiXU
+	 1jv5LuaJRIOD5za6uyC4W4NybRUPlTpp4Zq7tSH+zyMcvUDnHoEQrcH0CnshsMwtP4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796854270;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Content-Type:Content-Transfer-Encoding:MIME-Version:From:To:
-	 Cc:Subject:In-reply-to:References:Date:Message-id:Reply-To;
-	bh=0pvlqalICO6AbSnIcCAe9tVq1lQKyclNemz96UZHIbU=;
-	b=bBb9zeA6SuTd0KIMbGVMSXC5XsJs+MkvTfx0J4oJWu5OWTmp3LD5LUxTuGCSyl/al+Q+
-	 x6xuXdqUM7ZfKqWnftrLlhi9lEYYIyDeDfLxqkiYBKbKVv611pyYu02YcqHobPGgVRFvr
-	 gCDOlCCM4D4OKGXJuZHZ4CSrHWF2vUsRi3KVdOoZ8mvZr1MPtTDtxmH5802rmPxf8NMen
-	 db548Xx2OoGZlwb9gBZMDQQX48mQW874r4BCu7BXTBHcmulvuKmY/umCZzz3Qkre6qZWy
-	 Ox/9WlkLyEIlFSq9aFCjrkKVGQXoP2LV/7vPqE1/TXXloXYVW3XjqkLiRe80OdjI4cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796854313;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=a8cdoH6DPvJMkGd2c2ofLupzFDQ8ByCbxoea3MWwWlk=;
+	b=FieXOaGhef3IkA7idc0YU9xLhkOdI/ZkA5GBDcmXljC05rX/Pe82Hl9hkIdjRx/hgKtw
+	 vBLZ+FGnabLLctuxPTBLvzdPZeoEYE9KSJoS91BqWLK7OZRDOBM5EH2bkHn6x5i4zk4lb
+	 3zbveEp6HmeCgn957qhRcT9x7ZJIWMQLLmbM6tivH4ooZUfUP3mckjnWzHd7U7fYVodj+
+	 K9t6iNLke8zM8cyJIUooerD0rrQSNXp20V2E/uz54srxmG1/FSlo14mRR6lN2Duu3RHER
+	 /RqlN5QLQeyejId7d3Dn5A76AxlIX+pGZdSEfz3K0n9nBFZW3j7UKfBCeu2y83XYUIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ownmail.net;
-	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=HZ+vtB0l;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kefNKMvL;
-	arc=none smtp.remote-ip=103.168.172.138
-Received: from flow-a3-smtp.messagingengine.com (flow-a3-smtp.messagingengine.com [103.168.172.138])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+N2AYIl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E767606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:11:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E767606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9BEAC606A31A;
+	Wed,  9 Dec 2026 22:11:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=HZ+vtB0l;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kefNKMvL
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailflow.phl.internal (Postfix) with ESMTP id 58C4A1381B9F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:11:08 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-10.internal (MEProxy); Wed, 09 Dec 2026 17:11:08 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:reply-to:subject:subject:to:to; s=fm1; t=
-	1796854268; x=1796861468; bh=0pvlqalICO6AbSnIcCAe9tVq1lQKyclNemz
-	96UZHIbU=; b=HZ+vtB0lJOtzJ+hdO1bZj5CIDbLEZgmhswjjPSU6O8XCfbc+rFq
-	+6GyQCTPa+oTEC30dfQs93tGJsMAG4yAhpbGjNS3kypT00NMeXmrYanxBV6P7+th
-	pXd0BSy8K4EZHM0gVUngZbmWShysiLSaJP99jIzDZ0cAaPzAf+NFrQgcOS1IlAhT
-	dwLvWMEXZPtIm9O9LMc0AV95nN+wW7eH8m3YMZA+LUbL1dfAvMQk8TM3h1IXxk7S
-	9gO/xQft9mVYO2KC5PuVyXSWHAV75gidHENEajulsSsy06C7thspX5I8A8+llDD7
-	FpbCY5PZheIdfDU6f/zipLTMtDxgvjZfTew==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796854268; x=
-	1796861468; bh=0pvlqalICO6AbSnIcCAe9tVq1lQKyclNemz96UZHIbU=; b=k
-	efNKMvLQlsMJ8nJ4hfKlYv2I9R3YNpv9nsjY49ahffBg5RKir13wYgLH54wRBjYV
-	JbtMtqvJhLQXCBiCiwAoghMzbOTxl27hwv+ZBVG8JVMgd5uiAJjXaJmwqtrYS8XI
-	jdHyphVhUPF6X2OsUyUC7UwbCFwKW6EgkwArbFvVBqaN0Ww2phoLOme4JwqObnKK
-	km/eY1U4h4K9tjufW4icmown0kFk2BmXBO191guVs/SxWWZHaJU8ZDPAZkJlfKFV
-	FZhdwTJcOZ2D9FnRxlbhSvSOeUy7ad1zB0F5YkxFgNacASSrsrqlWwtRHOo5kxaS
-	WyPBauPLOC2iiQDaNTlrw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796854268; d=ownmail.net;
-	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:GMO6q1RfG9gOf0JzzExPeieaGqQlmHAPYOak2DeJSsM54BW
-	MyWefE6O20fnwG35z9eacBWpgFap9qVs+GAFqFiWtdRfdo5pduAJYAX5ug7fXcVE
-	GmI6asLViUixBy5TbFapoYvIZULJPuQchUUGDw6OvnPtstsLpHWiHvs9KVfe3h2a
-	hs4cnCOylkb82akrOc0kpvCvJHk0NZZT90ygctc1vyIJJN1Il1+eFsixLnH0+UrN
-	z+uXBQpLL18w6ldjIXSVlPuEqCftirYlb88o3PCsVeu6PJKyDPkekG0iy20kicpL
-	pM4a9o8pF74Oyz110M9UeonmTWPCk4fpw5vQFWA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,reply-to,
-	subject,to;
-Message-Instance: m=1; h=sha256:2Dd74wVo9q9x2ELBCBtqlrfeM6OazinjlMu0BF9wdJ4=:iE/rl6fFSJrP22gofp3HmMT/Kk4Vt/Udv1t1OwQfePA=;
-X-ME-Sender: <xms:-9EZawQLR4AEP9oHs7y1h2PY7C4CYAQ4ESIguVJMLyTm2SdlHDfY5Q>
-    <xme:-9EZa_ZPnidowMI0SumTtN5Px_T4eza4wZWD5UVs0kor0Ng5DsYPQqURsvtYKpBAe
-    RDOn1KRvgax-igv8_U7jCkDszMgXXenrv-ppA3zfK--WziP6Ep6>
-X-ME-Received: <xmr:-9EZax71yIsM19ci9Ifm1qMifUs80r0UweZwtUfj9pT9uHhpUHly7L4Hedxy6j1pyCzm0rPEJn5yWLoMBr73bgNIMdu1mf8>
-X-ME-Proxy-Cause: dmFkZTFMMN55Cx6RQJnCIqEUyDGqSHZb5C8rtQcBMhopXg3f8hoeXV/W+O8KMhmuIuu2jE
-    krS1FCpGn/k2qX+hTmj++mKatQPBEnVfIXSDEeqYvL4PENUvG3z13dutgsqFu+NVW7De4i
-    ZzyFuwCWlDbG5efCAci1Nxk6PyhEyqiQ5MwoyyJIEWxzpwKAUa1atYrF6p4s7ReBkCsduL
-    5tw1FHCKHo89dSubnGBj+v8k7CeaghGhKaI2BjoAaxQoDPKrHhQRnVTVxneaHD/fCqlKWh
-    Ie8G21txsk2lMb7RaChiMJ3SXcpevP4ox0L7icOFuuFCKAf/ECgmXSQdt0uU3Dlq89fgL0
-    srKMfI0Qu5k3fpRRy2X8RFZGwTwl5rd6YkR8yuhOvAu7WR307IH/8ER8uZOGSbziXCCsiq
-    HmuS0RvVn2DW+pGOu74KK6HCoxSerfYYZhKazOUgJD7PC0adpyinEjiCMJrBixdYXg0JZR
-    X6nx1RZgiFVAW3cr/9JOSODiWa59/daN1nxJPEhGKaiMZR85C17rcJtEuVGn+s7LpipoHE
-    V6lCU4qAVfmj+D3/1TRPD/eZiyBwRi3a5i/zZtlcF6szSIgAqJ/MNXxUKFkyh0c1UB/Dfu
-    Z5sAOq3PRphtqB/xZ2XXFVCcouACrZc/sPuCPinm4S3uXznJEsE5AJw4azfg
-X-ME-Proxy: <xmx:-9EZa6f4gtJkZl7lBt37xVy5Ro3yyuctnyNPnHS3OsTJnVz1PJaG7w>
-    <xmx:-9EZa4eFGCc3oRG_KFkRJjdnE3pmxLzWxHXWsKh6qNj1doqb2MzWzw>
-    <xmx:-9EZa_EXLdqTxnFH-z4kxmi0jjRBPdGOsA49eac31RkbPLHRHyglrQ>
-    <xmx:-9EZa3HIDdFM96ewzuT-h9tMcbuppdDr2duObvTBc8ItPgLfZCme8g>
-    <xmx:_NEZawrGvtu-xtMPuwvlzY_mJkDo3BAz_kqV6Bq_uyYlAHZTZQs3d4Ji>
-Feedback-ID: i9d664b8f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 9 Dec 2026 17:11:01 -0500 (EST)
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+N2AYIl
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A7E241F0092B;
+	Wed,  9 Dec 2026 22:11:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796854313;
+	bh=a8cdoH6DPvJMkGd2c2ofLupzFDQ8ByCbxoea3MWwWlk=;
+	h=From:To:Cc:Subject:Date;
+	b=P+N2AYIlRC0ZBZQ3Di3THVWYnfoz6Qfl0TQ9F4xmsAE9NS14l1gjvjcFN0GsoJJUW
+	 u+y5gFHXiwXsaC+3pDEClK0SDRBPu9c8l7R7AKd6AbGJdaQ0Nodd8434ZUWzaNGhq3
+	 4xG/eU0FbhojMyWZv2OXnTVbbn7s2Eei0tBstOujfkOlLDtkbFONNmASVOV3go1xh2
+	 frRFOsweXeVW5Adf1fRfqNZ5fi+/dcBT9KhN4gnVJJWeq3NT+zC3LGA7d0CfoHUOvb
+	 p2XvQrdYnjjL7UiLewbO78MS5c/iDfFeUSzzrdgJF6jkOpcH3ZmijHEo/8dOXxwRYR
+	 Mo9ytbkEOJbWg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Andy Lutomirski <luto@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Andrei Vagin <avagin@gmail.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Dmitry Safonov <0x7f454c46@gmail.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	stable@vger.kernel.org
+Subject: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar initialization
+Date: Thu, 10 Dec 2026 00:11:45 +0200
+Message-ID: <20261209221145.1259129-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,105 +64,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: NeilBrown <neilb@ownmail.net>
-To: "Herbert Xu" <herbert@gondor.apana.org.au>
-Cc: mt4022@columbia.edu, "Alexei Starovoitov" <ast@kernel.org>,
- "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Mykyta Yatsenko" <yatsenko@meta.com>,
- "Andrew Morton" <akpm@linux-foundation.org>, "Shuah Khan" <shuah@kernel.org>,
- "Thomas Graf" <tgraf@suug.ch>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "Emil Tsalapatis" <emil@etsalapatis.com>,
- "Ihor Solodrai" <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
- linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, tz2294@columbia.edu
-Subject: Re: [PATCH bpf v2 2/4] rhashtable: Don't retry trylock_irqsoff
- lookups with IRQs disabled
-In-reply-to: <axkYSTrGDgppjQvU@gondor.apana.org.au>
-References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
-  <20261122-bpf-rhtab-irqs-disabled-v2-2-207aedcc2215@columbia.edu>
-  <axjtnx02H2-ZAZ_6@gondor.apana.org.au>
-  <axkYSTrGDgppjQvU@gondor.apana.org.au>
-Date: Thu, 10 Dec 2026 09:10:59 +1100
-Message-id: <179685425972.34864.4806585427097722225@noble.neil.brown.name>
-Reply-To: NeilBrown <neil@brown.name>
+Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026, Herbert Xu wrote:
-> On Wed, Dec 09, 2026 at 01:56:47PM +0800, Herbert Xu wrote:
-> >
-> > > diff --git a/include/linux/rhashtable.h b/include/linux/rhashtable.h
-> > > index e5f5b9385cc3..746d62978215 100644
-> > > --- a/include/linux/rhashtable.h
-> > > +++ b/include/linux/rhashtable.h
-> > > @@ -638,6 +638,15 @@ static __always_inline int rhashtable_compare(stru=
-ct rhashtable_compare_arg *arg
-> > >  		      params.key_len ? : ht->p.key_len);
-> > >  }
-> > > =20
-> > > +/*
-> > > + * A caller with irqs disabled may have interrupted the rehash on this=
- cpu, so
-> > > + * its retry would never end. It finds the moved entries in the future=
- table.
-> > > + */
-> > > +static __always_inline bool rht_lookup_retry(const struct rhashtable_p=
-arams params)
-> > > +{
-> > > +	return !params.trylock_irqsoff || !irqs_disabled();
-> > > +}
-> > > +
-> > >  /* Internal function, do not use. */
-> > >  static __always_inline struct rhash_head *__rhashtable_lookup(
-> > >  	struct rhashtable *ht, const void *key,
-> > > @@ -670,7 +679,7 @@ static __always_inline struct rhash_head *__rhashta=
-ble_lookup(
-> > >  		/* An object might have been moved to a different hash chain,
-> > >  		 * while we walk along it - better check and retry.
-> > >  		 */
-> > > -	} while (he !=3D RHT_NULLS_MARKER(bkt));
-> > > +	} while (he !=3D RHT_NULLS_MARKER(bkt) && rht_lookup_retry(params));
-> > > =20
-> > >  	/* Ensure we see any new tables. */
-> > >  	smp_rmb();
-> >=20
-> > This appears to be unsafe.  The reason for the retry is when an
-> > entry is removed from one rhashtable and re-inserted into a
-> > completely different rhashtable.  It is not due to rehashing,
-> > which is already handled by the future_tbl lookup.
->=20
-> Question for Neil:
->=20
-> Did this stuff actually end up getting used in the kernel? IOW do
-> we have a concrete rhashtable user that moves entries from one table
-> to another without going through an RCU grace period?
+Concurrent time threads can see frozen_offsets before vvar_page is
+published. Synchronize the froze_offset update with smp_load_acquire()
+and smp_store_release().
 
-My memory is that there was already code in rhashtable to handle NULLS
-pointers but it wasn't used properly and so I fixed it up.  I vaguely
-recall that someone said that some code wanted to do this but I don't
-know any specifics.
+Cc: Andrei Vagin <avagin@gmail.com>
+Cc: Andy Lutomirski <luto@kernel.org>
+Cc: Anna-Maria Behnsen <anna-maria@linutronix.de>
+Cc: Dmitry Safonov <0x7f454c46@gmail.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: stable@vger.kernel.org # v5.10+
+Fixes: afaa7b5ac7c8 ("time: Allocate per-timens vvar page")
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+I found this while working on multi-threaded stategraph driven randomized
+and artificial container runs for runfd's kselftests. There was no failing
+case but out of interest I recorded syscall graphs, and was skimming the
+functions around the near proximity of CLONE_INTO_RUNFD, and spotted
+this.
 
-I don't know of any code that actually uses this functionality.  We would
-need to audit users.
+It's alien code to me i.e., false positive risk is high. I merely
+putting this out as "just in case". Be free to nack.
+ kernel/time/namespace_vdso.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
->=20
-> Because this extra logic is now causing trouble with these NMI users
-> and potentially creating more complexity.  If it turns out that it
-> isn't used then we can get rid of all this complexity.
+diff --git a/kernel/time/namespace_vdso.c b/kernel/time/namespace_vdso.c
+index 5ac7b6a6d3a8..a61e5cb63e41 100644
+--- a/kernel/time/namespace_vdso.c
++++ b/kernel/time/namespace_vdso.c
+@@ -93,8 +93,8 @@ static void timens_set_vvar_page(struct task_struct *task,
+ 	if (ns == &init_time_ns)
+ 		return;
 
-As I suggested in a previous email, I think we can remove that trouble
-without affecting the functionality.  But if no-one is using it, then
-removing it is certainly an option.
+-	/* Fast-path, taken by every task in namespace except the first. */
+-	if (likely(ns->frozen_offsets))
++	/* Pairs with the release store below. */
++	if (likely(smp_load_acquire(&ns->frozen_offsets)))
+ 		return;
 
-Thanks,
-NeilBrown
+ 	guard(mutex)(&timens_offset_lock);
+@@ -102,7 +102,6 @@ static void timens_set_vvar_page(struct task_struct *task,
+ 	if (ns->frozen_offsets)
+ 		return;
 
->=20
-> Thanks,
-> --=20
-> Email: Herbert Xu <herbert@gondor.apana.org.au>
-> Home Page: http://gondor.apana.org.au/~herbert/
-> PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
->=20
+-	ns->frozen_offsets = true;
+ 	vdata = page_address(ns->vvar_page);
+ 	vc = vdata->clock_data;
+
+@@ -113,6 +112,9 @@ static void timens_set_vvar_page(struct task_struct *task,
+ 		for (i = 0; i < ARRAY_SIZE(vdata->aux_clock_data); i++)
+ 			timens_setup_vdso_clock_data(&vdata->aux_clock_data[i], ns);
+ 	}
++
++	/* Publish the initialized vvar page to fast-path readers. */
++	smp_store_release(&ns->frozen_offsets, true);
+ }
+
+ /*
+--
+2.47.3
 
