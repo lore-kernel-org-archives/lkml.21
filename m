@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796814205;
-	b=G2iowH2zDFV80WMcJkgISrmjUDpVXXMxCH02jy98Dth+go5lhL9InDenKvutBc4u9D/f
-	 oZXfxpJqkhur8563wGrM4mh4Ri14qUPqMv7EFbXU28GnX0NU5PNL1qQWtxlIikJrb+c/e
-	 1JKc83EM9WA83gXc4VHlGKa6U2JOMs+U9PD3wc5THb4yq//YmXkKriAB+zcHftcCzvf1A
-	 HAStrFh4p2/Pxbt9FpSH50CrTYR8/51GEIjMHxa2CX8fe9C/pKANJZEr5by7n2UxervLC
-	 PXEp9pjesooZwlwL1N03KyKmDqH7iiZOz0Z06FtM6D7Ix68eoyUC9rhh0ZEbkYiskAQ==
+	t=1796814209;
+	b=dR4lshDwUoBrcjuHCbN+X67sBIierFKTU2ypu7xY1K5SEAL3mtsB2YFvAHUTyfnQfzkA
+	 hsoCp2NWyUxzU6ENDeyp2rGAVrNSX9U+QRwPp7Nsn67mP/qy2t/b9z7c6GqDRsx8T7Qxz
+	 FxReZrGgxX0KCDZe66KJj3Rq+Wc8pDMI3Xtt2vDI+sIaukOc/QfRuCh+31lk6QQIndLez
+	 hA9noovQBxY3itKUVye/ovspXbh71j9Mpoz0dt1tO5fk5UjyDBAwn4mB/nyecqxTNO8RJ
+	 +jQUUJYBk97lDX4EROsaUw8bKr8uKo8HcMO2IEop9ODwzSDRzhZv5389EtnwV8I9Uwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796814205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814209;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=eihUeYAb/XooLTjNDfaKLPjTdLMk9O+8QltpdfMlMRQ=;
-	b=TJyymKKT3x5x22LnzFhqdEuej7RkDqljkMDRPTduM46lpxZxerpajbJg/KOFdhxjWbIo
-	 Afn4xVQ5yOlMrZyY9df6RzIoIGsWqTl/mPD4T5rtoV5f+5eJfLOo51NGqDVEeJCaeEgUH
-	 /xLRdSHbN8KjbyqhcPaE/6n9TIdxTPThOMe2kACRMrSPoPk9dh+cd5cylmrC4Q5eWq0kz
-	 2PjT3UFAdDa66mAjBws3nB9Bw8nktTPZNOH8PCnBuFGqq5q89Q4iEPOaW29HXJXHv0nDX
-	 PF1sksUnr3tsCaYEHZ7TSDVtV1gUb/eTkA5K7l+R68/HeCsyi16tGfdCnRWirlmMIJQ==
+	bh=QsZmiLmqbKZv/7J8o9J+qnsE9c0xaIC0xoALyJ2gsNE=;
+	b=3n6gqzUNXek/FhWdn2mPHU1bBTgVrdDu7Pc7koobyfymPpxRI7aUZJLLCzVNLpje1RgO
+	 DILSw0uRUHVCrPrkc5DN+kYYF3sA23WwFIOqmKdqoUb0CIimmDRuYIfYAjWQ3eLvkKcyF
+	 LRDpRrPdtMfn9NN6XyhREDO0uGSmbXbfzq/rMMhS6voT4cyRAgBAXkAQb7BiYxa8f4mZx
+	 aAVRGLtMO+jNrJNGUxvhgs8DEFciar1XxLmqgSjcUgMJlKFxbFekTF26OaWMGroSZr1Ks
+	 3NqZguxeyeoVZ1kpBrBH2YUN5ttgjgFSgwC27kwhA1eDdCDxSvlQ1fjIMKaCe28bwTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NxX0u3g4;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MYBT9bKM;
 	arc=none smtp.remote-ip=170.10.133.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822FF606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 822FF606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F2A606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F2A606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NxX0u3g4
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MYBT9bKM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796814204;
+	s=mimecast20190719; t=1796814208;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=eihUeYAb/XooLTjNDfaKLPjTdLMk9O+8QltpdfMlMRQ=;
-	b=NxX0u3g4PF5s0pNdgJPF5XyeMR6E+7P0UnuORJJzzxwJU3uoDpkvZGXHrtFWQ/efLsxoQ2
-	NsDuXXLlWwOjWEpGEDBRhJpCvIjOUNt6DsuxjYDbqu5nCBW3FC4K6oBWxCpEwthorYagcs
-	1MccDby6ZsHxGzaqkPF10gdPf24NKao=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+	bh=QsZmiLmqbKZv/7J8o9J+qnsE9c0xaIC0xoALyJ2gsNE=;
+	b=MYBT9bKMFLmplaMzhcYTmQJfpRvOKURhSRDfKerZkkBimXHhjGBr1RSUcxaSq5C5/s8SOU
+	el9LkuuLCRlP1St5ToX2cNA5mnodvJN+zyGkBOAs2wfD9Ke3Dxzrbg7bkumsHk7oUAlGNS
+	lySmQYOcZnAxT2CBNa2C1O9wcKCqHO4=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
  relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-654-bQGRFDKaM5mjO5PNvyw_4Q-1; Wed,
- 9 Dec 2026 11:03:16 +0000
-X-MC-Unique: bQGRFDKaM5mjO5PNvyw_4Q-1
-X-Mimecast-MFC-AGG-ID: bQGRFDKaM5mjO5PNvyw_4Q_1796814193
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-96-vofIqwlfPNuVSgAjj7Vl6A-1; Wed,
+ 9 Dec 2026 11:03:23 +0000
+X-MC-Unique: vofIqwlfPNuVSgAjj7Vl6A-1
+X-Mimecast-MFC-AGG-ID: vofIqwlfPNuVSgAjj7Vl6A_1796814200
 Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id D5F271913F23;
-	Wed,  9 Dec 2026 11:03:12 +0000 (UTC)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1F7DD1831375;
+	Wed,  9 Dec 2026 11:03:20 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 027B119560B0;
-	Wed,  9 Dec 2026 11:03:05 +0000 (UTC)
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 4253019560AB;
+	Wed,  9 Dec 2026 11:03:13 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org,
@@ -90,11 +90,11 @@ Cc: netdev@vger.kernel.org,
 	alexander.nowlin@intel.com,
 	aleksandr.loktionov@intel.com,
 	ivecera@redhat.com
-Subject: Re: [PATCH net v2 04/10] ice: restore the default XPS map after a netdev TC change
-Date: Wed,  9 Dec 2026 12:02:41 +0100
-Message-ID: <20261209110246.1130521-3-poros@redhat.com>
-In-Reply-To: <179676856117.3148.11295217091039416316@kernel.org>
-References: <20261207102028.1027184-5-poros@redhat.com> <179676856117.3148.11295217091039416316@kernel.org>
+Subject: Re: [PATCH net v2 07/10] ice: take the switch rule AQ error from the response descriptor
+Date: Wed,  9 Dec 2026 12:02:42 +0100
+Message-ID: <20261209110246.1130521-4-poros@redhat.com>
+In-Reply-To: <179676856339.3148.1381572734609643423@kernel.org>
+References: <20261207102028.1027184-8-poros@redhat.com> <179676856339.3148.1381572734609643423@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,20 +107,26 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Tue, 08 Dec 2026 22:22:41 +0000, netdev-bot+sashiko@kernel.org wrote:
+On Tue, 08 Dec 2026 22:22:43 +0000, netdev-bot+sashiko@kernel.org wrote:
 > [Severity: High]
-> Clearing the bit only helps if a Tx queue config runs afterwards. Is there
-> still a path where ice_vsi_cfg_tc() resets the netdev TCs on a VSI that is
-> already open, so the XPS map ends up empty anyway?
+> With this change, a firmware ENOSPC now reliably reaches the overflow
+> branch in ice_vsi_sync_fltr(). Does that branch actually put the VSI into
+> promiscuous mode?
 
-Yes, ice_rebuild_channels() after a PF reset with ADQ active resets the
-netdev TCs on an open VSI. On E810 the map is empty after such a reset
-with the series and comes back with the next down and up. Without the
-patch it is empty after every open, so that path is no worse off than
-before. The patch fixes the open path.
+No. It did not when the branch was added in e94d44786693 either,
+promisc_forced_on leads into a block that only looks at IFF_PROMISC.
+With the table full on E810 the netdev stays without IFF_PROMISC and a
+frame to an address that was never added is not received, on the parent
+kernel and with the series alike. This patch only stops
+ice_aq_sw_rules() and the overflow check from reading sq_last_status
+after the fact. The i40e overflow handling is left out of the series on
+purpose. As the cover letter says, a full switch table on E810 leaves no
+room for the promiscuous rule either.
 
-> Would it make sense to reprogram XPS after the netdev TC reset when the VSI
-> is already open, rather than relying on a later Tx queue config?
+> [Severity: High]
+> This isn't a bug introduced by this patch, but it is on the MAC add path
+> whose return code ice_vsi_sync_fltr() now depends on.
 
-That is the fix for the ADQ rebuild. I will send it as a follow-up.
+Agreed that it predates the patch. I will look at the locking in
+ice_add_rule_internal() separately.
 
