@@ -1,49 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790325;
-	b=2pLPeeMyblXjzAWZC6OJ0SAb6Yxab4i+XaX96p5iQz1R2M3BAxsVkWKwbKKVRPoyCefb
-	 tOGrAjWe0tmr01qxBbLRPf+fHJuIcOOPwUHt5/t5yWn4i5i3AGCfyEYX9fWbofgXw638p
-	 vnJ00s3RwP8iwBqrT/3/P67iEeuS3dnk8YWYj+42A/kwny7OaMInBa2cauRbo7IW4yawB
-	 t4erCerRpA+cB3aN+f9m54CmcJ4pRgLJ/yluDbg+WQDI61Uao8qT1krYa8R4R2zMwYkbq
-	 9/MVwCWGuvDkDFWpVZnfsK0uoDrPprvSYw02qpGMqCKfREPzhqlSW90e6+R2ILZJBhg==
+	t=1796790431;
+	b=duLOZrQW0WTLRalT9V5lK0Ab5nvrMMsL32aLZCZiF+G8KWK6WoASKwv6VnmYD9Lc6jBn
+	 +wlziAviunr8md2vKiNqqpOPIAqS5FLo5tHUIrrgTHB6K0LQoIXzVtcU43T/O6DWep8pG
+	 d///gE911qIr99TJwKPmF0/pOPCdArmwlJAj6bRttkaexOOMeJiA45BO49wy632PLrrtD
+	 0wniGGwZbdFZLQSiOzf3LRpXGHogAvMn+lBSQga6ceUz7VPHgD1W+gmhapH+LtPBGTE1Z
+	 xwBECBIAX9UlWQ7f6gZ7u9ZhqWb/poj6b/YNAzuSmw4L2JOO+DiyahL/+0e+SqrtwwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790325;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WaJ21rpgl40yO5c3YTAf4j+Xc7CH4Y637NvbNMDMl0g=;
-	b=HpaxyqTQt7xZyP9tknBBiPV2CUdb1tl1H/y5E/W5Ox6Oh46nwFUwYvQOKWEAkZd1TLDC
-	 6+wCLenZA1d5xUAiRdCaiPnvtQoaQxYi15gkGD+hXmXLZEyptuv/4yKuYBFYkuTeU84ET
-	 KQS33gHYcgtsZu/LwC5kSHTYAYClkV8Ijuqp8v0JoKJFJEdejWIogpkqD99ljeKXM9h0C
-	 hRRHY5U4x/tH/8jHEOQNXVFxJmPHnTq3AT944XldTANQp1x2d3m4QlTAINUdw2m5nYdNx
-	 sjkRer4X/q13UBThnTqt//8ebYnRhOE65tSNuMJGmIi+Rvxq0rQKaw2NS/SeKQQ+hlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796790431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tTMisofFeOSGh8RspERi6trxjGZq/rFSJdG33v2y2cw=;
+	b=jpfLKWWYMETqxjAkorH5HqqSqtV7JQndN/9pvB3FfkQC+qnFhYrYfB8T+T4yaq3FJYzM
+	 Zz4AEPs8miKBRSgTN8W/j9Hpk3SJFvbTrjMP90pvvWuXoi2DXIJEvZySITfbtCc5/vuZz
+	 4x9iCNDvbepzgUaiHK1CkClWAoY24xIw9Wh4M79C/hddEPXOXpld7MaNdpHQr6CJ8ODKM
+	 7fNtSqFy3WiQYwUYuaHhTUT8p3TS7hZBybHp9tUCP4ZZbg35LS5yZBtoKPnjN8dTLnMz6
+	 GTeujm1nQ9NYOaJHYzfyuiYVfC8NlI3qVvJxjgnORVDRxh/X5DiG7O7SD9FVRynZIKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fm378XrI;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73BE2606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:25:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BE2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOvg0gFz;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF99606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 04:27:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF99606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Fm378XrI
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AF4AF1476;
-	Tue,  8 Dec 2026 20:25:20 -0800 (PST)
-Received: from [10.164.148.68] (MacBook-Pro-3.blr.arm.com [10.164.148.68])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 37F363F7B4;
-	Tue,  8 Dec 2026 20:25:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796790323; bh=iiDEYAI3RHtmrDvWbQbnWK8l8DLjs519n2auGEMtIIU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Fm378XrI6o8H50TAwSPI1a+7tZ4plvPnsfh4Li6Z8okAronwibCu/JXiArm3CS61d
-	 DKZ8PgtLA9iLHQiQGtJOhMuiKuiLkjYI7uwk2Ee6IrgT6e+Os7WzQESJX6ar1rvhgH
-	 XVm8MQvjchugBsx+ACE/aPugCV2l/84ihjoc7EBQ=
-Message-ID: <d03c2f8f-a74e-4cec-843d-83b83725d6c2@arm.com>
-Date: Wed, 9 Dec 2026 09:55:11 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JOvg0gFz
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38747f42472so662957eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 20:27:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796790430; x=1797395230; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tTMisofFeOSGh8RspERi6trxjGZq/rFSJdG33v2y2cw=;
+        b=JOvg0gFzUb4vo/JKSs2kcReNlukGTXSDwF2I0OWIJIhH0xZxIMTTEeoWheSPJ0IBxI
+         3+SxdiPuKhmTGt8rlV7g/gr0yOg6s0Zi5OJhGTQyhGZImnk3/2NIRuw9eUiLHCpXlUun
+         8UWCayQmh34vSPMJBDqC7UH/ejmlQE4wm3kUMBwslsMiHiamW9CNQXy6Uh1Ek7PsqBkK
+         cFcEg2pSBCQG7WIbFxX23slQDG2nxDVm+pDagpGKao+tiLOA7ggJofR13WzXySAu00Yx
+         ZSfma/VVhHzgrMSbpBqzalTKESh3CEMDYcNMBPiXqLlDPCTuAr71ppiDd+XcW76WV0Tr
+         P9qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796790430; x=1797395230;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tTMisofFeOSGh8RspERi6trxjGZq/rFSJdG33v2y2cw=;
+        b=Qceh/fpWfWsUC/kGI9ty0P1hvIYXbhUszzATz48iSCNHldKnKlxK2OwOd7p8mYHnB5
+         o9aDbieotcY01ZRVQZ43Nw+oYE2RcQtV6NIhcl0q7sdcB/0bZ4PnQx9e4AI7PlHnp3ZL
+         D9otxSeNCUjmheH61SCH0k3jENUsHw9Q0PO114Ocv68AlPpneY6S3BD3r9iSQHmdsg+S
+         rrSEHklcmRuJ+MJKTj2tuCxgbfHZZiJGA8D6GQ4Hgf78jNKDln7gegdX1QF5CkaXm67/
+         qfPAwTbysDaGjzbPeKEEgLxinKHBflghiXbK0l9ZUK7KTfzTUOnlNIT5bi+rSar8jj18
+         jsSw==
+X-Forwarded-Encrypted: i=1; AL+hErFGDfrIk5fXDg3928TFNUlVoDqWcC4HOn1Sx/Mt9LO5feaU6Unnz/3mJ9QtINowX9d/3Bh1JmZ7zdjWmy8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+N4XzkWP/12dCkp1KprPWfq06o9rXobvZQROm0ED0EKzsSkpn5
+	KAre4dncFog48sOe0pXUxvIOHBuKqgr4tXnnsjK9uJum7typ3RJDrt0s
+X-Gm-Gg: AZFdTZf1dPsbwxa0vwZJHfJbZwKiPBOyeWuU/pwi9/Qv/Z7wFjT71h1F+2bInnFriwF
+	q6knbCF9PYoxxjILgdwUdtHGFeJv/Ziy3ZeeJhqXA1jDG4Yf54Az7bHNkAUkD70D38+SZhNTtTF
+	0c4GGE88n4rDgoSM+a665d81vvVQE6I/T5mXxkJtqdBEulY6yiqYsTAdPr5kYWyhGbOrHRH+UlA
+	IN7LcbSq8pBUJxe7SzE6pnkp1Vg+yO/V55L600bEUjAyEvbxvXzLJdKy55PLogd98sogRwN7k3a
+	QSL6JtEb+6a7j2xeX7L1wT2zEZLz89DDQgr11gyPBto5FR9+l3m9k69uLYRFXcg3Q424tEHEC5P
+	5ZmEk7rGVb5PgsAY4oTNDIGUwSNN0ZFiYTNAb7BZ6JVk/661UYGESdRRHOIcM39MMb7cgLnSVYU
+	w8aa+CPKiNn2xQZpmOz/8ERSMHTcbLWwc+JQDfUbwmTxN/rmW0MyJTo2pcETBx7uf4S2R4/uz7t
+	KMfSX1o/JDfsj3/htJDStUCsRxATZnz0a8Es04spBgtofTw6OxF402hjt6AauQJ+Y7z/rBiSI4R
+	WCpnIW/d2kUrWE34WvuyXHJK/4JA9mtpcsJDKNd7IOzXae+IzhVNqUd+ziwoF9ET4UCBQTo7vwz
+	brTbCSwKq/IkE
+X-Received: by 2002:a05:7022:b1cc:10b0:1b5:43f6:74ee with SMTP id a92af1059eb24-1b5fe760080mr991788c88.1.1796790429764;
+        Tue, 08 Dec 2026 20:27:09 -0800 (PST)
+Received: from ChanningdeMacBook-Pro (M027083068142.v4.enabler.ne.jp. [27.83.68.142])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe693ea6sm3751751c88.11.2026.12.08.20.27.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:27:09 -0800 (PST)
+From: Chengyuan He <channing1ne@gmail.com>
+To: kbusch@kernel.org
+Cc: hch@lst.de,
+	sagi@grimberg.me,
+	axboe@kernel.dk,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] nvme-pci: add NO_NS_DESC_LIST quirk for SSSTC CL1 SSDs
+Date: Wed,  9 Dec 2026 13:26:58 +0900
+Message-ID: <20261209042658.99544-1-channing1ne@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261107014305.16442-1-channing1ne@gmail.com>
+References: <20261107014305.16442-1-channing1ne@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,137 +101,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: page_alloc: add no_partial_pageblock_steal()
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
- Zi Yan <ziy@nvidia.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com
-References: <20261208222127.3297234-1-kas@kernel.org>
-Content-Language: en-US
-From: Dev Jain <dev.jain@arm.com>
-In-Reply-To: <20261208222127.3297234-1-kas@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi Keith,
 
+Gentle ping on this one. As mentioned below, please use
+channing1ne@gmail.com as the author. If it's easier, I can send a v2
+with the author fixed and Christoph's Reviewed-by included.
 
-On 09/12/26 3:51 am, Kiryl Shutsemau (Meta) wrote:
-> __rmqueue_claim(), compaction_capture(), __compact_finished() and the
-> two watermark checks all open-code the same test:
-> 
->     (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order
-> 
-> It is one rule: under ALLOC_NOFRAGMENT, a request may not take part of
-> another migratetype's pageblock.  Give it a name and document it in one
-> place.
-> 
-> No functional change.
-> 
-> Suggested-by: Zi Yan <ziy@nvidia.com>
-> Reviewed-by: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-> ---
-
-Reviewed-by: Dev Jain <dev.jain@arm.com>
-
-
-> Zi suggested the helper and its name in the review of [1]; Vlastimil
-> asked for it as a separate patch.
-> 
-> [1] https://lore.kernel.org/all/20261207182441.2810512-3-kas@kernel.org/
-> 
->  mm/compaction.c |  3 +--
->  mm/page_alloc.c | 14 +++++++-------
->  mm/page_alloc.h | 12 ++++++++++++
->  3 files changed, 20 insertions(+), 9 deletions(-)
-> 
-> diff --git a/mm/compaction.c b/mm/compaction.c
-> index 7312f7515c53..aba9f274d847 100644
-> --- a/mm/compaction.c
-> +++ b/mm/compaction.c
-> @@ -2366,8 +2366,7 @@ static enum compact_result __compact_finished(struct compact_control *cc)
->  			return COMPACT_SUCCESS;
->  #endif
->  		/* An ALLOC_NOFRAGMENT request may only claim a whole block */
-> -		if ((cc->alloc_flags & ALLOC_NOFRAGMENT) &&
-> -		    order < pageblock_order)
-> +		if (no_partial_pageblock_steal(cc->alloc_flags, order))
->  			continue;
->  
->  		/*
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index cd2c80343778..0598f66cfc22 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -755,8 +755,8 @@ compaction_capture(struct capture_control *capc, struct page *page,
->  	 * pageblock_order only its own migratetype, or a whole block to
->  	 * claim. Do not hand out what they would refuse.
->  	 */
-> -	if ((capc->alloc_flags & ALLOC_NOFRAGMENT) &&
-> -	    order < pageblock_order && migratetype != capc->migratetype)
-> +	if (migratetype != capc->migratetype &&
-> +	    no_partial_pageblock_steal(capc->alloc_flags, order))
->  		return false;
->  
->  	/*
-> @@ -2415,7 +2415,7 @@ __rmqueue_claim(struct zone *zone, int order, int start_migratetype,
->  	 * i.e. orders < pageblock_order. If there are no local zones free,
->  	 * the zonelists will be reiterated without ALLOC_NOFRAGMENT.
->  	 */
-> -	if (order < pageblock_order && alloc_flags & ALLOC_NOFRAGMENT)
-> +	if (no_partial_pageblock_steal(alloc_flags, order))
->  		min_order = pageblock_order;
->  
->  	/*
-> @@ -3694,8 +3694,8 @@ bool __zone_watermark_ok_mt(struct zone *z, unsigned int order,
->  			continue;
->  
->  		for (mt = 0; mt < MIGRATE_PCPTYPES; mt++) {
-> -			if ((alloc_flags & ALLOC_NOFRAGMENT) &&
-> -			    mt != migratetype && o < pageblock_order)
-> +			if (mt != migratetype &&
-> +			    no_partial_pageblock_steal(alloc_flags, o))
->  				continue;
->  			if (!free_area_empty(area, mt))
->  				return true;
-> @@ -3726,8 +3726,8 @@ bool __zone_watermark_ok(struct zone *z, unsigned int order, unsigned long mark,
->  			 long free_pages)
->  {
->  	/* Serving an ALLOC_NOFRAGMENT request needs __zone_watermark_ok_mt() */
-> -	VM_WARN_ON_ONCE(order && order < pageblock_order &&
-> -			(alloc_flags & ALLOC_NOFRAGMENT));
-> +	VM_WARN_ON_ONCE(order &&
-> +			no_partial_pageblock_steal(alloc_flags, order));
->  	return __zone_watermark_ok_mt(z, order, mark, highest_zoneidx,
->  				      alloc_flags & ~ALLOC_NOFRAGMENT,
->  				      free_pages, MIGRATE_MOVABLE);
-> diff --git a/mm/page_alloc.h b/mm/page_alloc.h
-> index 58386512ea03..3ea75a1225c6 100644
-> --- a/mm/page_alloc.h
-> +++ b/mm/page_alloc.h
-> @@ -63,6 +63,18 @@
->  /* Flags that mean GFP_ATOMIC */
->  #define ALLOC_MASK_ATOMIC (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE)
->  
-> +/*
-> + * Under ALLOC_NOFRAGMENT, a request may not take part of another
-> + * migratetype's pageblock: that would mix types in the block.  It may
-> + * take another migratetype's free page only by claiming a whole free
-> + * block, i.e. at pageblock_order or above.
-> + */
-> +static inline bool no_partial_pageblock_steal(unsigned int alloc_flags,
-> +					      unsigned int order)
-> +{
-> +	return (alloc_flags & ALLOC_NOFRAGMENT) && order < pageblock_order;
-> +}
-> +
->  /*
->   * Structure for holding the mostly immutable allocation parameters passed
->   * between functions involved in allocations, including the alloc_pages*
-> 
-> base-commit: ec6c8a0ab68ef39ba62c8965c25571f34380797a
-
+Thanks,
+Chengyuan
