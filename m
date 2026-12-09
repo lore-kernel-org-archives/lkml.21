@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837615;
-	b=VxCiKACPZP/47ncUIbinI4VIgD3Yqu7nurKS2yYIwYWMv/C+qEj7Fw6tvha5zBp/pIGz
-	 PgJcw8Sw7cXAtZJcebQHel4CcbR/EvHQhMSjV5OZnoHYWO6LbMGZBNCRvMa3ppw4S2uql
-	 eWdZSqweE9Fnthml364Kq8QupQH918rpL0X4+vk2uUmDJBhh+24zL7YyB823eyTw8fciQ
-	 pzPsmOkBADEojmJxyFoGoC4REYjiFVIyo8FpW+cZV2lKfx1HWuOZr3qVh7Muc9h6FCjl+
-	 GzMsGRj+844kgAGK3GKECGOp7h2IUV6+oR3sJms2DTDuIr5Dx4uYELIleAioAAINDAA==
+	t=1796837644;
+	b=ptdgtfTaFXHUpnzXj8OudXMDep6U7uAoA9kGk1uy/sEa0kidrwElDknpPOfMrdsOGeJ6
+	 V5+BEvZzewBC8uQz7GJo0nu8kbXXJd/VGPxKbSj58Fovq9ygK18RtH2uLmF0+Nh17bkyL
+	 SGPqmScbzpVK5EY7MvkL+oSPmVNMTrln9kf9ZXSQEPbheWAEHO/DZByR7ehOJ7RWwS2Wf
+	 IjosbWGPRuNAriBa7K1zf86FB9LYsssMuAczTt2kzlvC/AjTFu1pH3Jb1hE1blN/6zcep
+	 bIx0PRnuRJ2NNI9q4l/i9yowRkgAj/mceg/YWGhrdpXdmEsPUwwG4pLeAWDPIlAAmqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837644;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
-	b=wCxSZxNs2N72QBF71duykiplvosdrkuOvHu+DbE7TCvOpUg3Pn1+TdOPlx60827a9VcS
-	 M6UsWzKm5gKooEoNM2mLMy3ESwXaoYRn/Vac8OlBHOR33B/A1iwQembCUfIvV9dp7DK91
-	 rHhF93jO8flTa0UvvdV9GokQ++HCWt1iOU8l2H6AbVG4Tx9cKU+fkUA4uX5XwjQ7Y00gi
-	 nExNDz3b3SkWoQBRr6Zq1i8t3l8no+SbbM2EZnOUp/M4vpfGk2g9k3YAIq/zp5cp7uJpm
-	 20dcxwyhaFlMeo3/sQs6CPEE3pIDT+0QrO+c2rTgL7Tm0ir0pX0p8k31SlzPdq+NQJw==
+	bh=rDgLjd6BWCayp8xeDrsTcVNqTGE/+37hgtifXd5ofyw=;
+	b=dPPE8ulW/PJNtsi/VWGx+lWiD+zwiCeBu7zvt0RjKjOi2zvO2wocnIAufvOxmYOTqJeQ
+	 lb1jx+WeurVfWhrnPjsbY1KHT04mnheQH5CEmAO1nOZ73IcbS8pqv/TqEZN3nipCJ91ZO
+	 d6piT0S9gaiKKHC/3R9yYImiCglGWoQpftzDzuT110T6fpJdd07jBa6FirQAhp9wfaVL/
+	 SuadpiyKSqvN5hkTjk0YCsu5vtG8HdkiXzfb2r15tiUc82olf++UtfcCffataDgY+edNq
+	 jpr0fp6L8JIslFgZOj1/Eke5f/lqtdBrasQZ1KbOSU8eGIQBWNLmdcsYUAj23DpgfNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xu/O04zV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7LMS5Eo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5C4606A69B;
-	Wed,  9 Dec 2026 17:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77ED8606A685;
+	Wed,  9 Dec 2026 17:34:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu/O04zV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB5F1F00A04;
-	Wed,  9 Dec 2026 17:33:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7LMS5Eo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AAA31F00A04;
+	Wed,  9 Dec 2026 17:33:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837614;
-	bh=WTJ0ApbprO/S2KFiKFSVuGQAYcnyfbGeT3y+V1/+UFY=;
+	s=k20260515; t=1796837644;
+	bh=rDgLjd6BWCayp8xeDrsTcVNqTGE/+37hgtifXd5ofyw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Xu/O04zVAs7zBelsVjdzqipEESfHlcRx2D8FPGPyClp1PtkWEZpmAjVdFcREQLUSE
-	 oOUK08NbzjAYCjKFDVMHbTRw5j0lT6c29Pdel4SA0KyBDl9oEsTSetzVjwNlzm7UxP
-	 fzDAAcLZh22xijFSVykM2JQaQrNaTd46Ig/BBS6hZ4ayf6ZYdLDOc2ZTC0yas8cj6d
-	 pZ5RPBJsilkJ7Ih6s1iHBmUgP4M1D2DcIz19zV2R9x09F8sKRzJzHrPEZglLk/wwO2
-	 crwtwTrqLGjp2Y2oWYt6ROFkJtEWJjDGG0A05ISaCcX8exhAu6c5u41Kx3I2V2Sx3Z
-	 w7sDdhegJ1lFA==
+	b=Q7LMS5Eo0u06WMkkkG+VHAIirO/T462BSUH/ui9CL5gfqXmu3QZaVcTDMHeYe/xx9
+	 oVi5m4gJkrq7QCZ8wQSYIs0Tbwos8Cq8d9XbYZpV8JgJqlBuEGabpftq6ipnuKeqoN
+	 dZKnhtGIotdKGEff4wqx+Az7PlXYTp8PcA2iF8jSazRhCP5kQwhBDQASnXNx4XFQJt
+	 4JoCkAWom8nKlQig2esg2PrP/7U16KsusPiXql7/RHBxHC7qOSB5hHP7T56ZOlbRGE
+	 PBmJFP9JGiWXsidr0RIfPWSGmh3q0LN92KLLSzS3B3Ok+o6H91z9xlrrwcRRKpLZIr
+	 lHVcTF8Ug6XYQ==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: linux-pci@vger.kernel.org, Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Richard Zhu <hongxing.zhu@nxp.com>, 
- Lucas Stach <l.stach@pengutronix.de>, 
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
  Lorenzo Pieralisi <lpieralisi@kernel.org>, 
  =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Sahil Malhotra <sahil.malhotra@nxp.com>
-In-Reply-To: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-References: <20261124131432.695946-1-stefan.ghetu@nxp.com>
-Subject: Re: [PATCH] PCI: imx6: Fix kernel oops on user-mode external
- aborts
-Message-Id: <179683760899.687900.13689136123313269106.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:03:28 +0530
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Yige Jiang <yigejiang86@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ stable@vger.kernel.org
+In-Reply-To: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+References: <179630907465.68028.13430770028885227002.mt7621-v2@gmail.com>
+Subject: Re: [PATCH v2] PCI: mt7621: Release port reset controls on host
+ registration failure
+Message-Id: <179683763905.688077.195214579613918021.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:03:59 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,20 +72,22 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Tue, 24 Nov 2026 15:14:32 +0200, Stefan Ghetu wrote:
-> When a user-space process (e.g., memtool) accesses an OP-TEE protected
-> memory region, the SoC raises an external abort (FSR code 8). The
-> imx6q_pcie_abort_handler() registered for this fault code attempts to
-> decode the faulting instruction by directly dereferencing the saved PC:
+On Thu, 03 Dec 2026 22:51:20 +0800, Yige Jiang wrote:
+> mt7621_pcie_parse_port() takes an exclusive reset control for each
+> root port. If pci_host_probe() fails, mt7621_pcie_probe() returns the
+> error from mt7621_pcie_register_host() without releasing the reset
+> controls for the ports on pcie->ports. A subsequent probe can then
+> fail to acquire those controls.
 > 
->     unsigned long instr = *(unsigned long *)pc;
+> Use the existing remove_resets path on host registration failure to
+> release the controls and return the original error.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] PCI: imx6: Fix kernel oops on user-mode external aborts
-      commit: 7d85a7415b7b98dfc50eca7dfdfdd35fdec0e725
+[1/1] PCI: mt7621: Release port reset controls on host registration failure
+      commit: 2f8af638116192b9f5f0924f6ff472036195ddfb
 
 Best regards,
 -- 
