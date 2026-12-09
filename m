@@ -1,58 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822462;
-	b=fN4KVaRFiRgDDey9/7sREC/NkVYgspuuSU98w110AMFvU9s3yLULgzUW2AJKvOKNaKwj
-	 JBEFyM/Dcvu5ycTZy7J2Tj+nnAaZEirsP/DD/Y/b6dW3BC21RVUz0AHwqQw1nXk3hxfhp
-	 KY57m6SjBL+kyzAQDG8o0Itr8OfPwQp4ciQcY6MEJ/1TFjKL4cQWIR4orY2dtsIkdY4EO
-	 UPAuxh9R13kLIGnV+8assTVekaOduLO/BAwXLUccg25/gTYJGSmSvF2XZNPDQYRXh3TpC
-	 LFqlJd+Tkqo18VuvHvg1c4HmGCZ9fOqaiYNHsF7VmNQYPouNBxfen+UfTdoXjRe90NQ==
+	t=1796822504;
+	b=12DkVz7tWpdmmC3Z0TyuAVix9ks9+8BDN5OvxK/t54NtX8VbeA3C6SlEUmiO5daPyydd
+	 HQheh+r4F91gFwJc8EQe9/HAgyDsedGTHFDBjZDdfhwjGUicIXeqUHqh2fzEXN/PywMNQ
+	 Yp20pLWIdX4K/43BfhCDbWLNDwHk2Iqx9w2L6FBTd0/vmE8zUTfgmg609vKEKU97W2NDt
+	 fFEY3P64szesle8STfvSN8UP2CDDHCWuMCTxEmmPEBdALBALU8TcnDPHrdA7NuxOPhs11
+	 rLq1Gup/w1XjRPefp+m2W35fc2eioxj3PqNyhR7E3Tv5cKqeIK/xb6NYVYku84eLdDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822462;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=OAmgYCeaw6y0O25GGvzRuZdzgN8/OaeEfv3Y5p/sG6o=;
-	b=FS8Uu7oR+Wd9cLcljwvUpmQspES9bKzSE6zKVpfbO8/tZzI2Yjbtd7aZh9T/UsRWUrog
-	 QVGC0GGaDoERra8tL2mtAgVA5lj3ldyOJlaXxtsmMhvUO4nZsH88mHpXgjznrteW/bUBx
-	 X6Q7BlzkRV8KrHfqyvTIPnXSFK9xi/S5NGaaS7eoQLZmx2QoNLhiDsP9o+qJBShtJbJ92
-	 LL/mrnIBhwB/835lYDvBm6NfsSfpJRPosg9RFr/W4hQUkTcgqZfX1lPBMob4rakdAo2jH
-	 wM6UVhz3r2dZajLRsDKQWMMSbN2L6d3a7Iqs8k9D8S/3egIWa2KLeusEUhqR41dLZqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822504;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	b=HjKv4r1QgaIN9ewTof/ap/U7WUJnCCL3xaaxMeX3skZf0XvAzJDqyN1EKf2UeG2q5G4m
+	 uczg4slYvWx+ImM6CDaUDfiRqAyjAvbaSAPz/cCoX6Ywpuhq+yDOjkBX0EuZgRWHvSN8O
+	 lQbgECt9gUHNa7jPd4Fdag/ko5zON/1bxJqCrTFSgU1gf5vD2sQjp6arS/2fkEczQFZGg
+	 EkrZ1/9g45we7GGs68Pq8yY0DV1EspUcQsOZgiPjZsFkXPRKfNh5JEdqx2lyx7Hl+0+in
+	 tVLvBNKm2whtQndGKS+PTkEPoFT88ozf/QYuFYRoHaLGjx27BBylWvO6g2Xm8flwN/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="aN2DcoX/";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B4X8lJ/t";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53340606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:21:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53340606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD51606A31D;
+	Wed,  9 Dec 2026 13:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aN2DcoX/
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id BE2B01A19C9;
-	Wed,  9 Dec 2026 13:21:00 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 85B22601DE;
-	Wed,  9 Dec 2026 13:21:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9FEDC11ED1555;
-	Wed, 09 Dec 2026 14:20:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796822459; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=OAmgYCeaw6y0O25GGvzRuZdzgN8/OaeEfv3Y5p/sG6o=;
-	b=aN2DcoX/50R/h+12UPAL0U6c6ffHnbiWz1wq7YymYQELiwaPTuO4Wk9lNil2AgijKBTUAo
-	4Es/W+tbG4ckUNmiZvhzDnnxV8PCz1r67I8V3XsaMXQk613Q5O098jPVudKerhU4Qvmqwh
-	OnBjZpjlzi44MvbUxW0fw3gvhuUFrEuo0cpQHhDO4+V3DmbGVorhFreudfaqu8I2aYj1qD
-	kTtVb6rQgBf1hnnMerae1bola69ZIa4qvTK8v3WVSnC2LTU/FKEti+YIhtH8OOBn6nA0M9
-	j3F2eo4sNDS1hWkMYgqiVi8aUMoQ9kb8WZhnS6rGlch/Z6GK5TWOXmLK6cXIHw==
-Message-ID: <1eab8ca2-d010-4312-bcf3-b5b674e669bf@bootlin.com>
-Date: Wed, 9 Dec 2026 14:20:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4X8lJ/t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E29F11F0092B;
+	Wed,  9 Dec 2026 13:21:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796822504;
+	bh=/pb7gCJxFQiCYoB4EF74FZ/aTxbFu3Wluz9Fn2iLTAs=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=B4X8lJ/tjpagycjvn8W7w3QBFxLP5iTbuHD9RdBiHq84JnbbbQ7/VU6nktEro8zuE
+	 e/tY0upcgZuyonKimV64fdYgV/+FhKts5bLnVfNZNyXmCGgY+p0khmmbGlgeTA1ZbR
+	 1LMXjL2BcBH9WdXyBDcKaOzD3FoDqbHegmATvPhVoWb68enMMU/lcfMJ0MAV4VYebR
+	 21KG0IHoAcnsiMXQ5riPcHp2oyha2PiYlIxmnjZa4q9pj3tE0CedkBdoGEDS4vOiFX
+	 p+nnsm6vFK5T3JYjEIKi98AYyXMxsh8x9tnNmSSeFHDpBBg1j+OulW5jbtKDvK0873
+	 DAjIbLI12+nbg==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Markus Probst <markus.probst@posteo.de>, Danilo Krummrich
+ <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, Vlastimil Babka
+ <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Uladzislau
+ Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng
+ <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, =?utf-8?Q?Bj=C3=B6rn?=
+ Roy Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein
+ <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, Onur
+ =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>, Lyude Paul <lyude@redhat.com>,
+ Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Christian Brauner
+ <brauner@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Dave Ertman
+ <david.m.ertman@intel.com>, Leon
+ Romanovsky <leon@kernel.org>, Paul Moore <paul@paul-moore.com>, Serge
+ Hallyn <sergeh@kernel.org>, David Airlie <airlied@gmail.com>, Simona
+ Vetter <simona@ffwll.ch>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
+ Kara <jack@suse.cz>, Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar
+ <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>, Stephen Boyd
+ <sboyd@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
+ =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Pavel Tikhomirov
+ <ptikhomirov@virtuozzo.com>, Michal Wilczynski <m.wilczynski@samsung.com>,
+ Ira Weiny <iweiny@kernel.org>, Matthew Brost <matthew.brost@intel.com>,
+ Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, Johan
+ Hovold
+ <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian
+ =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Dave Jiang
+ <dave.jiang@intel.com>, Jason
+ Gunthorpe <jgg@ziepe.ca>, Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang
+ <zhiw@nvidia.com>, Jonathan Cameron <jic23@kernel.org>
+Cc: Philipp Stanner <phasta@kernel.org>, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ driver-core@lists.linux.dev, linux-block@vger.kernel.org,
+ linux-security-module@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-pwm@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, linux-serial@vger.kernel.org, Oliver
+ Mangold <oliver.mangold@pm.me>, Viresh Kumar <viresh.kumar@linaro.org>, Uwe
+ =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Subject: Re: [PATCH v22 4/5] rust: rename `AlwaysRefCounted` to `RefCounted`
+In-Reply-To: <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+References: <20261116-unique-ref-v22-0-12029383206d@kernel.org>
+ <20261116-unique-ref-v22-4-12029383206d@kernel.org>
+ <e4c77581b1c09f8e0c8be570283f653a2a7e2147.camel@posteo.de>
+Date: Wed, 09 Dec 2026 14:21:23 +0100
+Message-ID: <87tskm4mjw.fsf@t14s.mail-host-address-is-not-set>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,119 +96,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/8] net: stmmac: Add support for the dcbnl
- interface
-To: Daniel Thompson <daniel@riscstar.com>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
- <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, James Hilliard <james.hilliard1@gmail.com>,
- Russell King <linux@armlinux.org.uk>,
- Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>,
- Jakub Raczynski <j.raczynski@samsung.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Alex Elder <elder@kernel.org>
-References: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261209-stmmac-xgmac3-dcbnl-v1-0-f3b1ba984b65@riscstar.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Daniel,
+Markus Probst <markus.probst@posteo.de> writes:
 
-+ Sagar and Jakub R.
+> On Mon, 2026-11-16 at 15:21 +0100, Andreas Hindborg wrote:
+>> From: Oliver Mangold <oliver.mangold@pm.me>
+>>=20
+>> There are types where it may both be reference counted in some cases and
+>> owned in others. For such types, obtaining an `ARef<T>` from a `&T` may =
+be
+>> unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
+>>=20
+>> Therefore, we split `AlwaysRefCounted` into `RefCounted` (which `ARef<T>`
+>> would require) and a marker trait to indicate that the `&T` -> `ARef<T>`
+>> conversion is sound for the type. A type that implements `Ownable` may
+>> only implement the marker trait if it allows an `ARef<T>` to exist
+>> together with an `Owned<T>`.
+>>=20
+>> - Rename `AlwaysRefCounted` to `RefCounted`.
+>> - Add a new unsafe trait `AlwaysRefCounted`.
+>> - Implement the new trait `AlwaysRefCounted` for the newly renamed
+>>   `RefCounted` implementations. This leaves functionality of existing
+>>   implementers of `AlwaysRefCounted` intact.
+>>=20
+>> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+>> Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
+>> [ Andreas: Updated commit message, rebased on v7.4-rc2, converted new
+>>   implementers, relaxed the `ForeignOwnable` bound for `ARef<T>`, updated
+>>   safety comments. ]
+>> Acked-by: Igor Korotin <igor.korotin.linux@gmail.com>
+>> Acked-by: Danilo Krummrich <dakr@kernel.org>
+>> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+>> Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
+>> Acked-by: Uwe Kleine-K=C3=B6nig <ukleinek@kernel.org> # for pwm.rs
+>
+> I haven't unterstood yet what use case this has, so I am trusting the
+> other ACKs here. Maybe a precise example would help?
 
-On 12/9/26 13:18, Daniel Thompson wrote:
-> This series provides support for the dcbnl interface. It is motivated
-> by PFC. However since the PFC interfaces are not standalone a lot of
-> additional infrastructure had to be added.
-> 
-> As a result this patchset is larger than I'd like but I've arrange
-> it to introduce things gradually. In fact I think it could be partially
-> applied anywhere in the patchset and still offer some improvements
-> (especially patch #1 which is bug fix for something queued for the next
-> kernel).
-> 
-> The first three patches are foundational fixes, although admitedly
-> these fixes also make it easier to add dcbnl support on top. For
-> these patches I hope the individual commit messages are sufficient
-> to justify each change even if it was not laying foundations for
-> the dcbnl code.
+There are types that may be both reference counted in some cases and
+owned in others. For such types, obtaining an `ARef<T>` from a `&T` may
+be unsound, as it allows creation of an `ARef<T>` from a `&Owned<T>`.
 
-Thanks for this work :)
+For instance, in block we want to have both `Owned<Request<_>>` and
+`ARef<Request<_>>`. The `Owned<_>` variant represents unique ownership
+in this case, so it should not co-exist with the `ARef<_>` kind.
 
-It seems some of it conflicts a bit with Sagar's ongoing work on
-multi-queue support :
+Before applying this patch, it is always possible to obtain an `ARef<T>`
+when holding `&T`. As `Owned<T>` derefs to `&T`, without this change it
+would be possible to obtain an `ARef<Request<_>>` while holding an
+`Owned<Request<_>>` via the deref on the latter.
 
-https://lore.kernel.org/r/20261124000415.4067701-1-sagar.cheluvegowda@oss.qualcomm.com
+So we split up the trait to allow types that opt in on the `&Foo` ->
+`ARef<Foo>` conversion, and types that do not. To do this, we rename
+`AlwaysRefCounted` to `RefCounted` and add a new trait
+`AlwaysRefCounted`. We then keep `impl<T: AlwaysRefCounted> From<&T> for
+ARef<T>` for the new trait so that only types that implement both the
+traits get the conversion.
 
-Mainly it seems your series has assumptions on the 1:1 mapping between
-the queues and TCs, but it also will likely conflict a lot.
+Does that make sense?
 
-Sagar, do you plan to send a new iteration soon so that Daniel can base
-his work on ? Or maybe Daniel you can pick these up ?
+Best regards,
+Andreas Hindborg
 
-The rest looks quite good :)
-
-Maxime
-
-> 
-> The final five patches fill out the dcbnl interface:
-> 
-> 4. Is a minimal implementation of dcbnl::ieee_set/get_ets that limits
->    support to strictly prioritized traffic only. Whilst not especially
->    useful on its own is a minimal way to show how dcbnl ops interact
->    with the rest of the system. On that basis #7 is the most important
->    patch to understand how I have integrated dcbnl ops.
-> 5. Adds support for ETS
-> 6. Adds support for mixed ETS/strict-priority traffic. This is
->    separated from patch #8 because it is XGMAC specific and supporting
->    it requires changes to the hwif. It also marks the point in the
->    series where we start adding capabilities that we could not emulate
->    with offloaded qdiscs.
-> 7. Adds PFC support (yay)
-> 8. Adds stats counters that can (and have) been used to verify the PFC
->     packets are being issued for the right priorities when the RX
->     queues are overwhelmed.
-> 
-> All testing has been on XGMAC 3.01a cell found on the Toshiba TC9564
-> (which Alex Elder has been sending patches for separately). However
-> this series is independent of the device support code. Other than
-> providing a test platform there should be no other dependencies on the
-> Toshiba hardware.
-> 
-> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
-> ---
-> Daniel Thompson (8):
->       net: stmmac: reset priority when a VLAN flow is deleted
->       net: stmmac: reapply the VLAN flow filters during open
->       net: stmmac: refuse to reinit queues when taprio is offloaded
->       net: stmmac: add strict priority dcbnl support
->       net: stmmac: add TSA ETS support to dcbnl
->       net: stmmac: add support for mixing strict and ETS in dcbnl
->       net: stmmac: add support for PFC in dcbnl ops
->       net: stmmac: add PFC per-priority counter reporting
-> 
->  drivers/net/ethernet/stmicro/stmmac/Makefile       |   2 +
->  drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   7 +
->  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |   1 +
->  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |  66 ++++-
->  drivers/net/ethernet/stmicro/stmmac/hwif.h         |  17 ++
->  drivers/net/ethernet/stmicro/stmmac/mmc.h          |  11 +
->  drivers/net/ethernet/stmicro/stmmac/mmc_core.c     |  27 ++
->  drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  35 ++-
->  drivers/net/ethernet/stmicro/stmmac/stmmac_dcb.c   | 294 +++++++++++++++++++++
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 192 +++++++++++---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_tc.c    |  49 +---
->  11 files changed, 612 insertions(+), 89 deletions(-)
-> ---
-> base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
-> change-id: 20261208-stmmac-xgmac3-dcbnl-41d7a50241a0
-> 
-> Best regards,
 
