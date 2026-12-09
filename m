@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796838027;
-	b=R5s2HzlbE2hVM59mjuT6gEJIcr1W5FWGBTMjpPtLphAuZOsHft5otvPePJKbtKODtAZL
-	 JQTNzU2Ffb/0k+aoZ8TtaXM6oZC2q8ZABiNn6/uTa0e7MX/wjmLFr39QDGTdI8kmkJS5l
-	 Ctk8sIBAJWXHk6hsZWFsFbmhPnJ8SYCbA0W1YXNxJxDlG87c1Y+GHSTTSdDIE6pXk7jvN
-	 8vXHjXrf+MiDfXFVZ+gr7i75PutRs966780dsQFznBO/Jddmb3A3J+f/2/e1Nwy95Zgag
-	 L1+ttvMoiw0GAzsIx6ByP7v61WZ5PdzyL/UFovZRUcbV3F2POaVJUWQRyUE1QKNz8Ag==
+	t=1796838039;
+	b=lROjomTZOf6PBzi7FRHVYlqBm5VMMqIZB6l+Jiu1kDCKsTYSQ+YEJRUaaEYckS4fB6Pa
+	 6XQ6knVc6M3rwMyGldu1PfAE/aThev1II4jDuPsxumozpMBK56YHqJ9343yNKww62n+Hv
+	 KDmk9PDbfzQKBEFwA5tK1ali0Z6tXM2a/lCZ/QOLxVQR5aBFQT2zbT1Q6r7VwCoNn1/B9
+	 Dg6gjsaDytFdjiBChpIdiB5aiOxoTKSRNNd5ZqBQr2FfqXeQElfDhGL0u/0pof8F1uXWI
+	 ZAfqmXy8R/nK9yksezk/ZgNsy3N05enJQ6UR8dquPpShxpsM4QTQtB97dGEdG5/c8qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796838027;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=tHuPYJGfjYOwg9H6XOu1C047ktAyC46FBQxb+mPAQdM=;
-	b=b/RIKU6MgrRIE+DHBRbPnSyjnxAwRpKMWZ6xNVCH3gvYqQQbYW1HoU5iQ3z6vby+dkVM
-	 j/uCUlJHNeiDvA9Ea50VaPQW2BArA3j3GPM3ag+PuslDIm1QXi1Bdx7JtQgAgwUNdYaKG
-	 JmbDdrWOJyyAm4iK63eQpXKvNQ8b5ssDANeLgNrXtihu8glsaNHCgkhZ9toWAJM7Q5AN9
-	 RtCCWodm+5cLAYz3znzLnK3GGpGYPqF+KNjeG1O+P+cdq7mR7F2TpbOB+Kbiig5fR8OsA
-	 L+6wIwM6YzRnohxWGWv0m/hzaLT627gEHDY0+S8a3Bhnlb5Qs33BJ6agEAEKTODMdaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838039;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7wRI3FuE8xdow4xCfssu/alvLe1lMgGQ8FQNMN9n3GY=;
+	b=AyvphYWyHGTxFibHgsJ8VwXQWocRPGqEJOaWkI1iERg3jFfADq4o+N36ivUp5Zo88B5m
+	 010sb5HXPTtztg9jCkwieogTjDixtVY7krobDUQVCxHYJznK9I9bWC9KBr8/ucHrb9PbW
+	 QBtEdLLJVmaZACKhbcsJdi6OWVknvWWWEtcGciZcD0DJ7R7K7zHDK9GceE37Aa31cZPCR
+	 8qsROxbhdwNKRtf+MyUzLbkeYQezVEHU4DCWkq9F6Cu/MQWGogyadGqMiCNd2xnW7JC+A
+	 I+sJ0c2MvBzCvWS0S54eTy/cbJ5+iRtL0pdTBwGp5kUaBqQLDt/zijE2d/ghGY4HNgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loW0sEjU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=YVo+wdtP;
+	arc=none smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FE0606A686;
-	Wed,  9 Dec 2026 17:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DC606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 17:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA0DC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loW0sEjU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC4D1F0092B;
-	Wed,  9 Dec 2026 17:40:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796838027;
-	bh=tHuPYJGfjYOwg9H6XOu1C047ktAyC46FBQxb+mPAQdM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=loW0sEjUF6HFPZiyjaSOd3ltcS8Tt0QI1X+lmqAaEwIGpFHyCuyU6PwTteALys9Co
-	 0jEH3H3ZqceQm7Q1INXr/GrdaaWFa3E0QEs5KFMQ/4X+/La5YE6RNFExQnSIkFCLtt
-	 5dVXchwrh7kyliNilu1Oz0YqTif9U9sKzWx+UBY9vemn+/4HnBpN6aeAiK1M3q2jgc
-	 qHGXs8wAfo+ntXanSx37dGAl4WViAtNrqhwXlKFmhC7iVHQffSa1f6BeyeZgm96TDO
-	 NMCzD70w1qX8xZyuHWOQVOOZdkYxAJf1qfo7eEOwY269CMfYQO9rlbLwfnfU+Wv6hr
-	 r9IqNKeN7kg9A==
-Message-ID: <sashiko-outbox-259305@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 5/8] selftests/futex: Test priority inheritance on PI
- futexes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
-References: <20261209165638.570115-1-mathieu.desnoyers@efficios.com>
- <20261209165638.570115-6-mathieu.desnoyers@efficios.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=YVo+wdtP
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-6df5e315bd1so1093722eaf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 09:40:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=riscstar.com; s=google; t=1796838038; x=1797442838; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7wRI3FuE8xdow4xCfssu/alvLe1lMgGQ8FQNMN9n3GY=;
+        b=YVo+wdtPxfS3MbhS2pbF0KpdIY46TpPzn/G7x+oDSI+YB8UiaKVMntf3BesUErSNfY
+         Qxe8i+Z5so9ZIq/2Tow6P6I4kqraBp8l56jRR2SaqnhYLwNq95BFVtiGJ5vkvgn53wA0
+         u4XeKs5+B6WhdLNXLi86VQvfODZ1aezEB2FchGzPzncrUPBS8hMg+badr0xG0FA7WknI
+         UKoKErTls8Am6Ih+u9c3ArLd/0ZN7o4Y9ZAe4CShaWos3if2MI2e7+5jbUr+sKXE43Dg
+         NPeS5deZmJC4iaSI0rAIqwwana0CD2LmSSsasigtpSf9IUKKayKpF6ZiWkoy7W6SY74W
+         JR4A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796838038; x=1797442838;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7wRI3FuE8xdow4xCfssu/alvLe1lMgGQ8FQNMN9n3GY=;
+        b=hBHTrIscbKSp78BIUlAbIqq8o0av9m0zSJRgNGKD+hEz4sWl0ihmv0GS/G3bJP6SGL
+         mlhcihT6idxLgASfei4OeyjgyqLi5aIoZKMtPaMiU7Cs8+ylBVIoaRrLqlFi3KikxFHw
+         xjBPJ9QyhTW8IpGZtxwFz7hnsb/9iKltNT4bv1avsBRycdsT+aPcRGepe2/iyWWN+13z
+         zGSTvkGl+9RsfwLxEODDMITilpHKg2/Pfx1ORjdTfHlcTLg4/0C5uWm4fVd4gKJKXVOA
+         aJnEkRk7S+QX6GnxS2a+LrcSHgA01g+tQozY5LFeMrTE77ivc+M6DBhxX/js7W2sTq0X
+         TN0w==
+X-Forwarded-Encrypted: i=1; AL+hErEl4N1z/41rje8868ZrZFwtJ7EjIJQDsKIxg+psdpkJ960WzhSKnXkyImKvRMy0rscwropqjs/BxohcKm4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+oDy/GuOrUc0uEmlg69R9N42y3TBMVQkMtA6EXoBGsfrQsXZCK
+	1NhF/HMJzV4QuuoZUaUVpli42DvjEZ5EyP0lrInHgCb9vLQyUc5RN0ZOYLocZwcbCII=
+X-Gm-Gg: AZFdTZcA/EMe+N1SlQGfsswO4hxP8Tkm8NioIXx81ZkLlEtowkCDyNOotKxK08xYu0S
+	b7hWBiowjqvLjfCMhiyfbRqYtf+Sn41JOsal+0bc08Lc3OPMdTbqwAjOlXjdfV6byGzQQtTJ625
+	CPtbJZ8oJ4Df2U2iJqHAAhpyysOkJSHCFcolxFkg/QBeqCXphp93fDMr5IFnPmfPa5BDOfYoYtV
+	8xjGSqY2xi/dFL2UnQd/2WAsWpm4SgRNThXLULpoZOEdklpDoZfPTrOXi93O6baZ89uK/fID4ZD
+	VzGjt4dRaacm0Q+3I49B1fTngXFSeLo4cOt5GFhcc8JNT0Re8cfk0I4IgTNAI7DWkjCbJlkG7Y8
+	JstF3/3BxVNkhmxd+E4xEM6ap+6IxlNlYqbjvZMTUD0DHFqAvrw/sUrYbxQWaXqdQsRwT6jsUqF
+	XK6E7r4+77ZqRLAKglAyMhKvhh1NEwhCjbthhoa7d6jd26mZPRLYfSE3zQsHvUcdFV03JcrPpxo
+	w4aQF+zmbj8CKN5hKZu2Kwu7zZcnMMHc/U7wC1vjzGlAe64aqzErSn1YZ6l2+4juJUu+2xAFFjr
+	HFshWTfyGWX8336BrCJ2n1rxPUm01Hs=
+X-Received: by 2002:a05:6820:7087:20b0:71a:f583:67e2 with SMTP id 006d021491bc7-71c299b7506mr1878149eaf.18.1796838037899;
+        Wed, 09 Dec 2026 09:40:37 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c1038851sm2383534fac.12.2026.12.09.09.40.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 09:40:37 -0800 (PST)
+Message-ID: <810a0313-3f93-406f-b4e2-8a34294e95d7@riscstar.com>
+Date: Wed, 9 Dec 2026 11:40:36 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,193 +92,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 17:40:26 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/2] PCI: of: introduce
+ of_pci_update_endpoint_node_ranges()
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, bhelgaas@google.com,
+ krzk+dt@kernel.org, conor+dt@kernel.org, daniel@riscstar.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Andrea della Porta <andrea.porta@suse.com>,
+ Rob Herring <robh@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>
+References: <20261209172420.GA1662172@bhelgaas>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <20261209172420.GA1662172@bhelgaas>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issues to consider:
-- [Medium] selftests/futex: 64-bit atomic handled_ns breaks 32-bit link
-  and signal safety
-- [Low] selftests/futex: hardcoded PRIO_OTHER fails under non-zero nice
-  value
-- [Low] selftests/futex: signal race underflows latency in
-  signal_owner_running()
-- [Low] selftests/futex: fail instead of skip on ENOSYS without
-  CONFIG_FUTEX_PI
-- [Low] selftests/futex: unchecked 64 KiB stack size in
-  start_pi_thread()
-- [Low] selftests/futex: trailing newline in SKIP() breaks TAP in
-  max_lock_depth()
-- [Low] selftests/futex: fixed cpu_set_t in pick_cpus() fails on
-  >1024-CPU systems
---
+On 12/9/26 11:24 AM, Bjorn Helgaas wrote:
+>> But maybe that can be addressed whenever the need actually
+>> presents itself?
+> OK by me.
 
-commit 2c8778a35c7b519737a2a66fa659d661c1ecc138
-Author: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Great!
 
-selftests/futex: Test priority inheritance on PI futexes
+I'm working on sending one more update on this series (today).
+The main things I'm revising is the descriptions, including
+the subject lines (as you requested).  For now I am not
+planning to revise the pci-ep-bus binding.
 
-This commit adds the futex_lock_pi_inherit selftest to check priority
-inheritance across single owners and lock chains, deadlock and lock depth
-detection, and timeout or signal wakeup latency behind a spinning owner.
+Thank you.
 
-> diff --git a/tools/testing/selftests/futex/functional/futex_lock_pi_inher=
-it.c b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-> new file mode 100644
-> index 0000000000000..a604674af4422
-> --- /dev/null
-> +++ b/tools/testing/selftests/futex/functional/futex_lock_pi_inherit.c
-
-[ ... ]
-
-> +#define PRIO_OTHER	20
-> +#define PRIO_FIFO(n)	(-1 - (n))
-
-[Severity: Low]
-Will hardcoding PRIO_OTHER to 20 cause false failures when the test runs
-under a non-zero nice value?
-
-sched_setscheduler() in can_fifo() preserves the existing nice value when
-switching back to SCHED_OTHER, and child threads inherit it.  Since /proc
-reports 20 + nice, unboosted owners fail the PRIO_OTHER checks in the four
-priority tests.
-
-Calling setpriority(PRIO_PROCESS, 0, 0) in can_fifo() or reading the
-baseline priority dynamically would avoid this.
-
-[ ... ]
-
-> +	/* max_lock_depth starts over a thousand threads: keep stacks small. */
-> +	pthread_attr_init(&attr);
-> +	pthread_attr_setstacksize(&attr, 64 * 1024);
-> +	err =3D pthread_create(&t->thread, &attr, pi_thread_fn, t);
-
-[Severity: Low]
-Can pthread_attr_setstacksize() silently fail with EINVAL here on systems
-where PTHREAD_STACK_MIN exceeds 64 KiB (such as 64K-page arm64 or ppc64le)?
-
-When it fails, attr keeps the default 8 MiB stack size, so max_lock_depth
-allocates over 8 GiB of stacks for 1026 threads and can hit ENOMEM under
-constrained virtual memory limits.  Clamping the requested size to at least
-sysconf(_SC_THREAD_STACK_MIN) would keep stacks small on those targets.
-
-[ ... ]
-
-> +	release_word =3D 0;
-> +	pi_thread_init(&a, &l1, NULL, &l2, 0, 2 * NSEC_PER_SEC);
-> +	ASSERT_EQ(futex_lock_pi(&l2, NULL, 0, FUTEX_PRIVATE_FLAG), 0);
-> +	ASSERT_TRUE(start_pi_thread(&a));
-
-[Severity: Low]
-Should this test, and the other seven tests besides max_lock_depth, skip
-when futex_lock_pi() fails with ENOSYS?
-
-On kernels built without CONFIG_FUTEX_PI, futex_lock_pi() returns -ENOSYS,
-so these tests fail their assertions instead of skipping with a reason
-string as kselftest expects for missing kernel config prerequisites.
-
-[ ... ]
-
-> +	fd =3D open("/proc/sys/kernel/max_lock_depth", O_RDONLY);
-> +	len =3D fd < 0 ? -1 : read(fd, buf, sizeof(buf) - 1);
-> +	if (fd >=3D 0)
-> +		close(fd);
-> +	if (len > 0)
-> +		depth =3D atoi(buf);
-> +	if (depth <=3D 0 || depth > MAX_DEPTH)
-> +		SKIP(return, "max_lock_depth %s not in 1 to %d", buf, MAX_DEPTH);
-
-[Severity: Low]
-Does the trailing newline read from /proc/sys/kernel/max_lock_depth break
-TAP output in SKIP()?
-
-kselftest_harness prints the skip reason inline on a single TAP line, so
-an unstripped newline in buf splits the result onto an unprefixed second
-line whenever max_lock_depth is outside 1 to MAX_DEPTH.  Stripping the
-trailing newline from buf (or printing depth with %d) keeps TAP valid.
-
-[ ... ]
-
-> +static bool pick_cpus(int *cpu, int n)
-> +{
-> +	cpu_set_t set;
-> +	int c, i =3D 0;
-> +
-> +	if (sched_getaffinity(0, sizeof(set), &set))
-> +		return false;
-> +	for (c =3D 0; c < CPU_SETSIZE && i < n; c++)
-> +		if (CPU_ISSET(c, &set))
-> +			cpu[i++] =3D c;
-> +	return i =3D=3D n;
-> +}
-
-[Severity: Low]
-Will passing a fixed cpu_set_t to sched_getaffinity() cause pick_cpus() to
-fail with EINVAL on systems with nr_cpu_ids > 1024?
-
-sys_sched_getaffinity() returns -EINVAL whenever the mask is smaller than
-nr_cpu_ids bits, so timeout_owner_running and signal_owner_running skip
-claiming too few CPUs.  pin() has the same 1024-CPU limit; allocating the
-masks with CPU_ALLOC() would handle larger systems.
-
-[ ... ]
-
-> +static _Atomic uint64_t handled_ns;
-> +static atomic_int waiter_tid, waiter_ret;
-> +
-> +static void running_handler(int sig)
-> +{
-> +	atomic_store(&handled_ns, now_ns());
-> +}
-
-[Severity: Medium]
-Will using a 64-bit _Atomic uint64_t for handled_ns break linking on
-32-bit targets without lock-free 8-byte atomics, and violate async-signal
-safety inside running_handler()?
-
-The futex Makefile does not link -latomic, so 32-bit targets like RV32 or
-MIPS32 will fail to link with undefined references to __atomic_store_8 and
-__atomic_load_8.  Even with -latomic, non-lock-free 64-bit atomics use
-internal locks and are not async-signal-safe in a signal handler.
-
-Storing the timestamp in a plain static uint64_t published with a 32-bit
-atomic_int flag (like chain_buf and chain_read in chain_handler()) avoids
-both issues.
-
-[ ... ]
-
-> +		atomic_store(&handled_ns, 0);
-> +		t =3D now_ns();
-> +		EXPECT_EQ(pthread_kill(w, SIGUSR1), 0);
-> +		end =3D t + 2 * NSEC_PER_SEC;
-> +		while (!atomic_load(&handled_ns) && now_ns() < end)
-> +			usleep(50);
-> +		total +=3D (atomic_load(&handled_ns) ? atomic_load(&handled_ns) : end)=
- - t;
-
-[Severity: Low]
-Can a delayed SIGUSR1 from a timed-out iteration race with clearing
-handled_ns and underflow the unsigned subtraction in total?
-
-If an iteration hits the 2s timeout, its SIGUSR1 remains pending on w:
-
-main (CPU2)                       waiter w (CPU1)
-  /* iter i times out, SIGUSR1 still pending */
-  atomic_store(&handled_ns, 0)
-                                  running_handler()  /* iter i signal */
-                                    atomic_store(&handled_ns, now_ns())
-  t =3D now_ns()
-  pthread_kill(w, SIGUSR1)
-  total +=3D handled_ns - t  <-- unsigned underflow
-
-The stale timestamp is smaller than t, so handled_ns - t wraps modulo 2^64
-and corrupts the average latency while leaving the new SIGUSR1 pending for
-the next iteration.  Also, the total +=3D expression loads handled_ns twice
-instead of once into a local variable.
-
-Breaking out of the loop on a 2s timeout (which already exceeds the 5ms
-average threshold) or sampling t before clearing handled_ns avoids the
-race and underflow.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209165638.5701=
-15-1-mathieu.desnoyers@efficios.com?part=3D5
+					-Alex
