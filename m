@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815727;
-	b=FYw8YdY7M55G2xXv+egYnfOhfIUl15nZC8Q8a0O43wXbGN6Zs1VszjzI75NsET5SF6tI
-	 RhEqAF6utUSTmMxqCojVkwfSm/W6oTQb0+i1Z/r2X+9jaomYliXeRgCucWMswj5zf57J+
-	 qc1YzobD/+bzQ7u7yQXy1Y5Q8DObXbQC3XKLjJCdgxryuxV+Opydjo9KWAG8uxhAXZuiv
-	 i3VuP7qF6u1l16NzLFCZlDQ10N479baPs8b4+BYIuGjKYBcotvY3ZfZThzgOBGaD8ivJY
-	 TENvfCJiljBs1xZbabUd2DbXW9lInQ8so3sAPcn7YfYaFYwzt3XD3+x/l4TYW/s+lBA==
+	t=1796815728;
+	b=dYQgm6A/EtNlWjr6fSa1of+Gm81ebWCQHFe9vakAXLiVVEC+ImswgaGAYjYR59RyxUzG
+	 6tzi5HBWKbmHYqK/YM4RvmY3fD0JP/az5W57y3lkqEExFRsYCOXNXIQtw8v0YUOLFUzHb
+	 aK/Gf7FnNGmSU6dEjTkNvgS4PUT/BHoYL5/1PZlSXWMnRLBSaC6jjb12Tkmx4kP4BzZG+
+	 oAjW1bSffG1g1Z8aTXKuZgrfMhvQvEdweExoyk7ai087kh+WMk5db+vZIOdI4DoB5jOdD
+	 5un2gd8fyBQU0vi2yW2hOT3q2BeWPfLnLPpf7kI8v8B3VMdSyjqUikt1pmNmtcLb2Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815728;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
@@ -17,97 +17,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=GBgwcC5YppidpL4bT84sCmVYSbIDXX4poihOPWx9BE4=;
-	b=CW+CCvD8sxCxGbVdSYP9zlOTKbbIiaPuXbYb58tCdskd7xUqpgnOGqbeWdw8qUy1VKBV
-	 SGrtjBesrSCwO5jnyHcCh1IYETnsfgsKuzsKdsg+i2mMHfoPqR3O0khSV6cabnAj8+dPe
-	 YHRoyf91G+Nx2yXk0yV9Xlsfetm5BsWGmYNb3pNixC89XQxf//7TvrLN49ltWZVU9y6Gd
-	 GkFGLG6FU/wOf8oZ833SCBUPdQKLgFpI4nalH9i4y0mga8tvysIAe/wQeYWyy+sVB2YaY
-	 tkQfewnU41YZc+hg2uoJE4x31CYcmwDBfH6ne4rVnSpspcLpJw16c3TIeNF5KxP9qyQ==
+	bh=imUuFdj127w7OeC4IgTBIBkZLHtWYA8k26qAA5IjUKA=;
+	b=Udwn+KinJ/TluoKLLOayMguVNWVnjOZvIxYgtbNXvq+BBiomg3n3BMlbuXgreXNIEtgJ
+	 91x2b04fuiYF3vnzcJx+h0HR4gEH03lwBdEspQtyT7E9zRhnq69EixkhGI00N0MGbzES1
+	 2EUH84NyFRle5MfLyPNZmFeeiu6GPT4zRTorrUXYkRnNpZYM0HEmxo5grC9WGx4eR2Vsb
+	 Xg93Eeexp5hs7VpUhgXxGxmJ66adYkauMJdHElS5VKTEJjOx2HTLKia0315a9S2Ku0iUS
+	 JVVaT2BtuJn/ksb0N/LrnX4mRIXan4intHPh3oGfwJCb/3YN3IsCy0XDkqwo4Fcnd6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gVHLukF7;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PSx7jluG;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h1tE3Xtu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZUHMpLuy;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB347606A33F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:28:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB347606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C30606A69C
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:28:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C30606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=gVHLukF7;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PSx7jluG
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=h1tE3Xtu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZUHMpLuy
 Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASWDh3721494
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 11:28:46 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASWdH3721511
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 11:28:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	GBgwcC5YppidpL4bT84sCmVYSbIDXX4poihOPWx9BE4=; b=gVHLukF7JNpZxnsc
-	iK5QwKD93pn+4B7CY0T/H8TSiYfHgFAdTY12Zx5UA05RvIovKHWaBPat2eQmZpTU
-	anU1ARkEiAdVfper4XwSb3bl/EmNIG/dcrZ2bSkSMVg+tsSynJRv59VkniGnpFsn
-	v9DlVCawyw1jbJoNt8g+f7VzFS7l71rY4Uxot9Zusljvw9f7rrVDQ+FHBON/weKa
-	AJiMpvT7ZsqaSPejMaB2Sg/r5lV5KhT6hrw84VqxU/vXJwElVvZabmHHo7XjgvRI
-	E4fQgB408oaZ7nXBTGFRmUiLukiZMBEIBER0LkumjwF719Aebu41i5QQuTEXfNmH
-	RpPgKA==
+	imUuFdj127w7OeC4IgTBIBkZLHtWYA8k26qAA5IjUKA=; b=h1tE3XtuOdehxsV7
+	GWmwgEn9nLNjt+iP5Bm2AgvVUHMN5/8W6Uzsnr1aPtDZ4fYt9ihU7ellAPZUeqBQ
+	W8wq8XoMGZ1IbzobL1HOrQPvkl+hJWJBXBNwKizZAGzFLiQRXET13+lonm7+QfwG
+	ODHmKslddplVY7Eza2IheI3eH+iRhc1gnyj+G7Dy/384MTVCfo8sBe9CNtS5vRU0
+	7iomG83hliJe3c780LfygMz9Fe5ebcIClNz6IHgYulkmFnIxXvx4bfAfLFFVGaq/
+	e+hP1nPivTa8+J0ShlFfLgt/9dKJA7GpsQT4wXaSLo6NUEbDGyXENF+J5ukEAI7P
+	1CL8EA==
 Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerf234xj-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerf234xu-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:28:45 +0000 (GMT)
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4cc89e86e9eso1017020b6e.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:28:45 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:28:47 +0000 (GMT)
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4f8281066c4so771896b6e.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:28:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796815725; x=1797420525; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796815727; x=1797420527; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GBgwcC5YppidpL4bT84sCmVYSbIDXX4poihOPWx9BE4=;
-        b=PSx7jluGScexTR20V7O3kyDqzzG5+hQ0h7WK8fUnLqJAqadeAaU8xtmywkDUApwnwP
-         MXvYJvteJXWCq6H+pSQZ4HgHyVu9Zzsmw1YmdO2/NnXlFpl8w1f96Tnpi9QwPUrb31bt
-         XtJRRhhfmN54bIfR5LkvcBnzP2/GGqv2jq8Uift2v7v9m/T+m1Riddshs64OIB6p6iqw
-         tx3KN1BCfHr+G4KzIfyzw9EBoozxw846U6c9KLGzB540bxv2S4TdOPjw4kM92kAZ0IW9
-         J39MMy1I3OtFxQanQZMnsyDwxI61iD5YrQHBp5eXKbtnQKEYTfo/pWu+Txi4gkPfF/Ui
-         21Tw==
+        bh=imUuFdj127w7OeC4IgTBIBkZLHtWYA8k26qAA5IjUKA=;
+        b=ZUHMpLuy766uR0GHbmuqMW2ZsP+xsJBMLAABV4uXrcO9wk+bD6S4vo6AvFIGG8q0xt
+         1bk8z1Gw1Oeskb1IRQ4chsdboQT2LUzgwOwd5C/uJLhOmuRSTpQ1OS8rVpSSpT/UcaKl
+         CY/tad8TrSxWia7vF8I6IYxRRzGTtWISnJIvE32YU27CY3v/BlKgVIIEAk/ABXbLdOyp
+         uWJRr09jUud8GGqAnNUVxb9m69tPIBNoHmj4KLeDOfT7Tg4MlsXvYJwiPiUH73Yr/t4X
+         Gmd26v8PjGvAtElHl0ilDOm2tFLnjEmscpq8CDIcQ79hsLCf+FUIjF43GI2tNxXhhaej
+         1rvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815725; x=1797420525;
+        d=1e100.net; s=20260707; t=1796815727; x=1797420527;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GBgwcC5YppidpL4bT84sCmVYSbIDXX4poihOPWx9BE4=;
-        b=VhEmIQxIKMC0CmDK818ThuVs1IEaIAphkorVX2HRwnOOHW9BbsKYVkxPgBnwm/4oEN
-         2TOFk32qmUv0J5zClIxdeLBAZ02l7t9c01EzTip9U2P/NKHMRIwi0lGvd1UfqMxNU8JM
-         S9DU5ozQp4nYgX4+QYzuPM1zGnX41K9pDKXzosSe3kYG6QWIs6ZfYJtQ3KxJi8ik1RAV
-         SLjhoE+mFFHrHS8mFVftqkHHSISVjOrTnu5mm14ffNys9WV+Rv8N6pC4mTqjnWxph7rb
-         3Ht8H2rMVGjmQWEmkwBEP0Bak+nIGdqe9b0snNGE0KMlD8S7CR2IBgbr5g8bg+sHj8F6
-         wpSw==
-X-Forwarded-Encrypted: i=1; AL+hErHJiwJXYwOVEow7e+cCB3278/vB3a/VdcKBFb50rE61BCgHyN48Q2/T4Jvwz7y75kFBwte5V/1c21UhV4I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3wC654uF6l1DOm6ENN6K0L/m4yqAPttW9fN7MQquIYYLqBsy8
-	wUsqT9nGkTS1eUGN6Sk8t+gFbA+daWrY31pap4hBI8mVm8mBK9HdQxqNWHtyPJyYZv/ha8iPSOQ
-	6EPAOtPfIeFXAcMGAw6+AEd3o3W97p+0skzDpchuRQhZcinouHf+Z13YXOVNhYHq1Wvs=
-X-Gm-Gg: AZFdTZcgHQ5E8AMxIZG5tYnlQV+K8hcdr19yYuOk4QbTIIrNHiQDBSZ93dlHa84O4Ae
-	QxPeSnfPjNFvtsc+qewkgwCvwOia7vB/Oqo5GnDyZvQBHGmoGTDobrw5JL9sWwFQkMv4G36pjlg
-	O4nvsl8hfG5Bn267c2T+G8V/FZQxOkXzquioobPL0l6k9n4Ozz2FCYfYyE1jrDB+NLfoETIZ3jt
-	yp1+CtBfW5uXMED+Dy8OPZflI7jOJxC798yRE5gfDkW7uQYAcc776QnHiTzG+2G2C200jH1j9jk
-	ZVTOB7pJeLAO5NdyHBsbo9j+jh09li6c548+VaHWuq2CtA1z/BszeZ0+nEeIApXsCKjikvm1dWp
-	ZQTO/gKbhx62H5KP+It9eNIehF1zSdAEjixbWcat7wvLQj1FgK95B11CrIZGl+DAn0Dddyhz+Yp
-	BzTTmSbSqNmrjT/dVXUT51
-X-Received: by 2002:a05:6808:e90:b0:567:e971:200c with SMTP id 5614622812f47-57f93eb698cmr1734439b6e.41.1796815725010;
-        Wed, 09 Dec 2026 03:28:45 -0800 (PST)
-X-Received: by 2002:a05:6808:e90:b0:567:e971:200c with SMTP id 5614622812f47-57f93eb698cmr1734424b6e.41.1796815724644;
-        Wed, 09 Dec 2026 03:28:44 -0800 (PST)
+        bh=imUuFdj127w7OeC4IgTBIBkZLHtWYA8k26qAA5IjUKA=;
+        b=fLTJP2D9qwAacayvTOcvMUml/UzXrGLqO255I35ySKa88I1fRebl9IzSw+iUOS9wIG
+         8UGYURIj5y8rLi/eTg3tMT/KhHT4oDHWnmjkTkgPo8VqpJ+xWFSuVfH48lDqjzW2YjfR
+         5BC3dEVJ32J2jZRHawr/jOne4DQ8VibDAHyhcWx+IO0UfqyrfhGd2OBRXzLaoDkHaT3/
+         vr6Ohp3RUT9Fta1bd8+NjgUV0B1FDZl4LxQdpPr8ppofrhcUL0/FUMhWinonQtfVleWg
+         05XHZH8MDnV+C7w6niQY/AaiwW1Y4O+rXmkRHuJD06H/kwm+VP/qDUgqMdsQbVovoFXF
+         WfTA==
+X-Forwarded-Encrypted: i=1; AL+hErGkHnoRJURAUTx6FTGz0pb7UabvQBdx0sC6hh26E2mK6F/YixwREI5IC812s7LYilv44sPmxmjm6Xdbee0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8NDm0vTcxnq7YeqG4mhPXT4PSJsUUddO7fw6aHh1gx0tv+oaAL
+	CGgDQ7MhC6wpPbyn8VsGxsaVq+1RMWNebbftIJpv6C55HSD5nW7FO4ADhjhYMAzNJ4UtjLI/vAi
+	WHJgKmRZmaEmcmQKs2INDpUbFRcsx+NHDlxgPzY/4u6DHX5y2+XHTnv3o6U0N0HgvrOk=
+X-Gm-Gg: AZFdTZfGgLJML9HwHL57dmYrjPiTCR5JfRtSCF2ikYEg0qxxlq+b6SiD8u9YM3OSLTZ
+	xGkxlBOMkFd6NBjoR01Ih/F5IXvm2EATfDqzyX6QojLmhqi4tUJ1zybsyQ2UF8JNGgb1jlmvAGb
+	TbXgkRQ8lzJFLvX8PItKBI2QWZfOnL6+Fw22OtJsiP7yed4u7jGLfmCxrEegKm1zdHctLN9Zneb
+	kaRpZ3qUVArs2r/MOAqWEX8K6v6s+1zglyhvdVVlfA+Dc9TvIrxRSYWfqRtZG9v7lnNctxOhNXi
+	9ajXcK+1DjgmdTLDANNU3dA5c/BFWO8aGbvrYNo4AXySxp3UjNu8immmDGCUoh52PKb2gETOYS3
+	PElmBCiQoB4Mj4m9LhOiCKWAHbNX7uGOykCzILKJo40VPQg/DzUN41Tk2EY4iMyrZ5bxvzRy7ZE
+	7xA0bXGkXW97kmt1qM36MR
+X-Received: by 2002:a05:6808:4f09:b0:574:524d:f242 with SMTP id 5614622812f47-57f93eb0600mr1548769b6e.26.1796815726711;
+        Wed, 09 Dec 2026 03:28:46 -0800 (PST)
+X-Received: by 2002:a05:6808:4f09:b0:574:524d:f242 with SMTP id 5614622812f47-57f93eb0600mr1548755b6e.26.1796815726324;
+        Wed, 09 Dec 2026 03:28:46 -0800 (PST)
 Received: from hu-qianyu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f95dc28c3sm1412365b6e.1.2026.12.09.03.28.43
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f95dc28c3sm1412365b6e.1.2026.12.09.03.28.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:28:44 -0800 (PST)
+        Wed, 09 Dec 2026 03:28:46 -0800 (PST)
 From: Qiang Yu <qiang.yu@oss.qualcomm.com>
-Date: Wed, 09 Dec 2026 03:28:34 -0800
-Subject: [PATCH v3 1/5] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add
- vdda-refgen and refgen supply properties
+Date: Wed, 09 Dec 2026 03:28:35 -0800
+Subject: [PATCH v3 2/5] phy: qcom: qmp-pcie: Add qref and refgen regulator
+ vote for QCS8300 and SA8775p PHY
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-8300_8775_refgen_1208-v3-1-5ec36ece6dc6@oss.qualcomm.com>
+Message-Id: <20261209-8300_8775_refgen_1208-v3-2-5ec36ece6dc6@oss.qualcomm.com>
 References: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
 In-Reply-To: <20261209-8300_8775_refgen_1208-v3-0-5ec36ece6dc6@oss.qualcomm.com>
 To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
@@ -135,34 +135,34 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
         linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
         Qiang Yu <qiang.yu@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796815721; l=2617;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796815721; l=3951;
  i=qiang.yu@oss.qualcomm.com; s=20250513; h=from:subject:message-id;
- bh=tC+DhWy5GrKKQFg66yj3ykUmTaSicdmdOwBoFPrCQgg=;
- b=efyrsW//rPseL4CoSD1xBk7JWcIVDWc8WdkZDaphtkr8BBxIvLrLObifkxKmbcht4GMoISIXO
- zjjhuYffnMrD9e4edULAbwT35Rx3TQSQbm8sbx+pDX5vFZb8iWuGpev
+ bh=Q/ee8sqbswNbHuTDt2l0AlUcY+T3GuhnOs26W6J1Y5U=;
+ b=/S7NhpAh9kKpKaYtMUf2Uo95KtemGSuIlL2o+CZoPyz+xSoyE/V/H6QXdjk5uTZbi961D3YJR
+ AVfGaJUfl0nBgkTtqDb8T9YJm8fHtZT5A/QVGkNcufXjkjtuqRUAQtm
 X-Developer-Key: i=qiang.yu@oss.qualcomm.com; a=ed25519;
  pk=Rr94t+fykoieF1ngg/bXxEfr5KoQxeXPtYxM8fBQTAI=
-X-Proofpoint-GUID: 5YKJNZZaIzu2F3imDSf3mqUBOa6c0kOG
-X-Authority-Analysis: v=2.4 cv=CdOdd7rl c=1 sm=1 tr=0 ts=6b193b6d cx=c_pps
+X-Proofpoint-GUID: EfyG433OX4XThpS7F5KFXMxQECoY1zcv
+X-Authority-Analysis: v=2.4 cv=CdOdd7rl c=1 sm=1 tr=0 ts=6b193b6f cx=c_pps
  a=AKZTfHrQPB8q3CcvmcIuDA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=j8SX0d8mYuXCbLkEM1wA:9 a=QEXdDO2ut3YA:10
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=YIk--k_AxM7rg4eFQkcA:9 a=QEXdDO2ut3YA:10
  a=pF_qn-MSjDawc0seGVz6:22
-X-Proofpoint-ORIG-GUID: 5YKJNZZaIzu2F3imDSf3mqUBOa6c0kOG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX0EEWGvldGmi6
- ZlEf/gERvJS4BhxY2FeLV0e3hO0KyN5kR7fmkl3CwDVmy1SUJZkRsZ+b79XYKo9z9a9sLwBOvPW
- mK41yNSAGQJa8NZiE6kUZMJe/yfamStgRJll1HVLuQhG5bBDPIdpaad0+WATUO/6NCOeU2rmIa/
- umf48faYlGK39AY6HgEDEinVetozYTpo6mAPi4cko08Xs48ICmW8prOaYAfPNeKEdF+/NJJ2nRa
- stfdSTN0cYaCTxA+OdH+Yj1prNYBs3kdVpxpxabJTUiEJUQlWKkybZrzGmes872SKyBXkYhLEm9
- VDNJIcbsM6gW3YoR9kyJwW1hDi8Uvs54YeWmqBYolAbhMV/wziUkDkDBNUh6cKvoApJab0gX6yt
- m4xBUQ9pCwvcrN4GN2bs9P4rWHDEw5eXD+CbkWWqrGWHZr2RhO00bgIfmHStgZTqOfQxx4kcUBi
- 2EeAdLADufreqaLF5pQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX6oFIOafdWccw
- AH6RbQ7a/TQDz1UrbSywD/AuA6c2I1XscWDJCWBnSGcXeiPAjmaQ9AkcBxRN1y/r9fdy9r4ugUb
- S7Virx9mVHBS8BKzAoToUgDtulTe4YI=
+X-Proofpoint-ORIG-GUID: EfyG433OX4XThpS7F5KFXMxQECoY1zcv
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX8FQew9u3Zz9z
+ cQKA5B/pWcoafAlAxd8UceuV8hQJYk2d42GcUNP+XXIdzlcy53hVvauNBaG7l0com3yIgGBuNNZ
+ wtd8xBaYxJsO67pQJqxhIbWC9qBOuT6qgiz2BQQ26dQG6nNr9UVDUCD73pE6x38RHPn4j9KHGKU
+ mv27E64+b+5rbdg94S+P/JAootukm5/nKwIDE9i0/AkulS0pUshC2C5FdfbQA4zwN3pMaRNxIyG
+ Ra1Mi1V6W16ENFoEhU2a2Yu0LUz0Tg1xAHDUkwUxXJwK7vsRATby1+E7Uuv/cHKcK0p4sF2tA/y
+ jSvroVkrDA5hQAb+K/9z/122HhSIjgVYjuyN1uEL0aXrnh0zuimVOCTdVzjw6w25esJRkhh3txh
+ 7ZGWKV5OlUEdzZ4xg73qeNyRia3jPbxK3n8sNr9rWJA9SgRcdKPan9LZk7CL1ldbJtA4ol44OCB
+ i+qyJpnS8j6aP3yXhsA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MiBTYWx0ZWRfX9p5jMTyN1vV/
+ Af8W2PvCFHouf6w4Uz1yuUAK3UZ9ht9JERbzDddJAVImdY+hW7GLcBnVd4zxz/IxY15tKpddL99
+ x2Ct6Y73CYB+idpyRLaHDf1I7K6oyOU=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
@@ -174,78 +174,95 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
 
 From: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
 
-QCS8300 and SA8775p PCIe PHYs require dedicated vdda-refgen0p9,
-vdda-refgen1p2 supplies for PHY and refgen supplies for QREF to provide a
-stable reference clock. Without these supplies, the PCIe PHYs cannot work
-properly. Mark them as required for the affected compatibles even though
-it breaks ABI.
+Add the vdda-refgen0p9, vdda-refgen1p2 and refgen supplies to
+sm8550_qmp_phy_vreg_l, and use this list for the QCS8300 and SA8775p
+PCIe PHY configurations. SM8550 and SM8650 share the same list but do
+not describe the new supplies in DT, where they resolve to dummy
+regulators and keep working as before.
 
-vdda-refgen*-supply is required for all three QCS8300 and SA8775p PHY
-compatibles. refgen-supply is required for QCS8300 only, as a workaround
-for a hardware issue where QREF actually depends on refgen3 rather than
-refgen2 as documented, so the PHY driver votes for refgen3 directly via
-this supply.
+These supplies were missing from the original driver, which was found
+to be the root cause of occasional system crashes observed on QCS8300
+and SA8775p platforms. Without voting for these supplies, the PCIe PHY
+lacks stable reference clock and voltage, so the PHY never becomes
+ready and initialization times out:
 
+  [    7.303119] qcom-qmp-pcie-phy 1c04000.phy: phy initialization timed-out
+  [    7.309948] phy phy-1c04000.phy.0: phy poweron failed --> -110
+
+Note that due to a hardware issue, QREF actually depends on refgen3
+rather than refgen2 as documented; refgen3 is therefore voted manually
+via the refgen supply as a workaround.
+
+Fixes: a05b6d5135ec ("phy: qcom-qmp-pcie: add support for sa8775p")
+Fixes: ebf198f17b5a ("phy: qcom-qmp-pcie: add dual lane PHY support for QCS8300")
 Signed-off-by: Ziyue Zhang <ziyue.zhang@oss.qualcomm.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Signed-off-by: Qiang Yu <qiang.yu@oss.qualcomm.com>
 ---
 This patch depends on
-[PATCH v3 1/6] dt-bindings: phy: qcom,sc8280xp-qmp-pcie-phy: Add qcs8300 16 GT/s PHY
-https://lore.kernel.org/all/20261114-monaco_ep-v3-1-7fe227cdfac0@oss.qualcomm.com/
+[PATCH v3 3/6] phy: qcom: qmp-pcie: Add endpoint PHY configuration for QCS8300
+https://lore.kernel.org/all/20261114-monaco_ep-v3-3-7fe227cdfac0@oss.qualcomm.com/
 ---
- .../bindings/phy/qcom,sc8280xp-qmp-pcie-phy.yaml   | 31 ++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+ drivers/phy/qualcomm/phy-qcom-qmp-pcie.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-pcie-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-pcie-phy.yaml
-index 8d0924fa928d..bfce4152e089 100644
---- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-pcie-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-pcie-phy.yaml
-@@ -108,6 +108,13 @@ properties:
+diff --git a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+index b712164982c1..110ae782b249 100644
+--- a/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
++++ b/drivers/phy/qualcomm/phy-qcom-qmp-pcie.c
+@@ -4155,7 +4155,7 @@ static const char * const ipq9650_qmp_phy_vreg_l[] = {
+ };
  
-   vdda-qref-supply: true
+ static const char * const sm8550_qmp_phy_vreg_l[] = {
+-	"vdda-phy", "vdda-pll", "vdda-qref",
++	"vdda-phy", "vdda-pll", "vdda-qref", "vdda-refgen0p9", "vdda-refgen1p2", "refgen",
+ };
  
-+  vdda-refgen0p9-supply: true
-+
-+  vdda-refgen1p2-supply: true
-+
-+  # Only required on platforms where the hardware voting doesn't work properly
-+  refgen-supply: true
-+
-   qcom,4ln-config-sel:
-     description: PCIe 4-lane configuration
-     $ref: /schemas/types.yaml#/definitions/phandle-array
-@@ -284,6 +291,30 @@ allOf:
-         "#clock-cells":
-           const: 0
+ /* list of resets */
+@@ -4658,8 +4658,8 @@ static const struct qmp_phy_cfg qcs8300_qmp_gen4x2_pciephy_cfg = {
  
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,qcs8300-qmp-gen4x2-pcie-phy
-+              - qcom,sa8775p-qmp-gen4x2-pcie-phy
-+              - qcom,sa8775p-qmp-gen4x4-pcie-phy
-+    then:
-+      required:
-+        - vdda-refgen0p9-supply
-+        - vdda-refgen1p2-supply
-+
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - qcom,qcs8300-qmp-gen4x2-pcie-phy
-+              - qcom,qcs8300-qmp-gen4x4-pcie-phy
-+    then:
-+      required:
-+        - refgen-supply
-+
- examples:
-   - |
-     #include <dt-bindings/clock/qcom,gcc-sc8280xp.h>
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+@@ -4699,8 +4699,8 @@ static const struct qmp_phy_cfg qcs8300_qmp_gen4x4_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+@@ -5464,8 +5464,8 @@ static const struct qmp_phy_cfg sa8775p_qmp_gen4x2_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
+@@ -5505,8 +5505,8 @@ static const struct qmp_phy_cfg sa8775p_qmp_gen4x4_pciephy_cfg = {
+ 
+ 	.reset_list		= sdm845_pciephy_reset_l,
+ 	.num_resets		= ARRAY_SIZE(sdm845_pciephy_reset_l),
+-	.vreg_list		= qmp_phy_vreg_l,
+-	.num_vregs		= ARRAY_SIZE(qmp_phy_vreg_l),
++	.vreg_list		= sm8550_qmp_phy_vreg_l,
++	.num_vregs		= ARRAY_SIZE(sm8550_qmp_phy_vreg_l),
+ 	.regs			= pciephy_v5_regs_layout,
+ 
+ 	.pwrdn_ctrl		= SW_PWRDN | REFCLK_DRV_DSBL,
 
 -- 
 2.34.1
