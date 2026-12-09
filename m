@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809283;
-	b=RSQT64oXBcv4rW+Y0HLMVl7sSnWhdcdK3/rAYhtROuX1hFeewdVPPpxI+kDqNSO+TBP5
-	 uHbZ5xG/R2tyramvliQqzgVThX3OGjd97OQ3QU+04Q4zoyd8wl9FUVQJ2ZHTchBoPjEgV
-	 zk2gJkdyn19w3qAQBDjl0BOjeGbN8FePpD3aTW5UMBOPwSP00jT883amEsCCo506LXjGl
-	 ie14SeDazWuB9nUBbEys8MZfjZgqU/o3+mhNFbW+7byEXE7oo32hErq7/YP17qGSRNJDK
-	 CgbGV4M7AeoiyJ69ILetMgvsFhyYuMb3r46hrlbeP85ZxAkBN0n9XXZpU/MspVxN5Eg==
+	t=1796809285;
+	b=aW0V63EyWP265SRYulQl2igbhhoZNit8AN2wdI5iqe3cAEw9tmnq7kgEhv5yPf9mghre
+	 f5Od015gAqCspWu4u/SfzX3LNmJJgbjSs2XYBZ8CPdZMp8qk290Gin7ZUhEEXI9RRE5Ic
+	 peI07W7ACpkpIF3sKuiCAhh9zyiJgMTcEVosDVjOJTk/TTGFwt6ybTtJP5gxOWbVy/SC0
+	 wCnJ98RNd/wNYSP0zaiahVh1UizVtB6FFuSAz+QNUIC3c9bniuvAkaKSgLCFweVylETKZ
+	 ofkPbQwLhJhs447wHm3fJTsZdFZUiQJJt8qCP7LSjtTgi8NK2AHIC/lhKUADHShmpFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809283;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=4k1CFFvivWwqcpfmq2FGoJy9VYjvmhpX1Cz0V8D/EUI=;
-	b=SWrPWOpIv3mvuDzjtACB5Dx8VKHOtb/XOFk2x4pMKlWNFrxmq2N8SctOQPkQr4+k8Q7X
-	 EoEEoOIszcOzx9MyODbXGNnOSpo8zin8yKB0HxAw8cLb0zFIrrPXk8uOcO65a29cU9II/
-	 L4SypIQRF6iexbQTo57ve9xX5wclmAXOi85Pjg2QQHCqFaupKLc2fTSp1DvcyolV3xscH
-	 XpfWXu04TVK6sNRE/eCokFHHtvLiVKV3GbrcTOxYO0lejU3MI3j4v7dKnSw7k8A2l7Ow6
-	 3AmAkYtbkvtChgve9fgYSGtbwnoHCjkgC/Tn3Ije9zv59E6Tx451Sqy/4kWBbAO3Q+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796809285;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
+	b=vL46mjS6e1NEK9Yq/3ylgTRLnHu9DrYtT5e/pE7612VzXxicvZIOIkUu1bcg7UW9Pv+z
+	 pRlh7uo4to2NTmFTjcgCZ1SrI93/Sg/IRVzBM9NWkkPmymTFFbr9PzrZWJsVQpn5oB7VM
+	 fpbLmY8PejonC55+xvSiN+SicpNYPdT0nuu+TzGv/IQkQZRg5eGkugA3j6teTO/Q1m3oa
+	 csGd6piscj0KyX43RBAAoPDi4IZj2taTmgHKpF3jXoHq9JlD1vIChtPCqPAhxALoqI0Vh
+	 vD528bu6yWuvS0OmkBPlmVi2pTFJrAl24pE8O7LOE0ZujY/03esumOm7GW4f7v7xeZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="fA5oc/rY";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="GeVUclc/";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="GeVUclc/";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB0C606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 09:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB0C606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D28C606A33B;
+	Wed,  9 Dec 2026 09:41:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D28C606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fA5oc/rY
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C2BE8C08C91;
-	Wed,  9 Dec 2026 09:41:34 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B7210601DE;
-	Wed,  9 Dec 2026 09:41:20 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 323DD11ED065E;
-	Wed, 09 Dec 2026 10:41:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796809279; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=4k1CFFvivWwqcpfmq2FGoJy9VYjvmhpX1Cz0V8D/EUI=;
-	b=fA5oc/rYGOkzqoqcr6oBbfFbquUK5QCthBEvB/cVMLrEV1T1tmq3MoOgiPcv02/KxhNAR1
-	953kt0yiQeG3ys4x4G0+gpkycHAr/HhVwBiGNfAIn9eU2ARfj8P+TJZuRST6AkBs9aels9
-	xm6JLni8iyEoduJ5IDaTeUsHZDVL4i+5fobGFvOkV3rhRpfEEPKavtJVZABYRBBclog19X
-	OXs+iUmO9ff7uMkRBBLl5h/q+dPX/F+KBB+6N7be7orRrygwXmydt8f7UdaaezrOY86dMY
-	/zrRlkUfSag79esT4S4Rar2YqIaiQxfojMcMoWDQfm/GxZf0j+HzfvfUkPAwbA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Cheng Ming Lin <linchengming884@gmail.com>
-Cc: Michael Walle <mwalle@kernel.org>,  Nuno =?utf-8?Q?S=C3=A1?=
- <nuno.sa@analog.com>,
-  Pratyush Yadav <pratyush@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  regressions@lists.linux.dev, Paul Cercueil
- <paul.cercueil@bootlin.com>
-Subject: Re: [PATCH v2 1/2] mtd: spi-nor: sfdp: get the 1-1-8 and 1-8-8 page
- programs from 4BAIT
-In-Reply-To: <20261209090009.267177-1-chengminglin@mxic.com.tw> (Cheng Ming
-	Lin's message of "Wed, 9 Dec 2026 17:00:09 +0800")
-References: <20260914-mtd-spi-nor-new-issi-chip-v2-0-3cd4d7e434b2@analog.com>
-	<20260914-mtd-spi-nor-new-issi-chip-v2-1-3cd4d7e434b2@analog.com>
-	<20261209014028.233661-1-chengminglin@mxic.com.tw>
-	<DNG2FF2ZHP5I.52HUJ443ZV14@kernel.org>
-	<20261209090009.267177-1-chengminglin@mxic.com.tw>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 09 Dec 2026 10:41:14 +0100
-Message-ID: <871p7q6bb9.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GeVUclc/;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=GeVUclc/;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9JJmCpGd
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id E146A226C9;
+	Wed,  9 Dec 2026 09:41:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796809282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
+	b=GeVUclc/evQV3xG38v2XFr/yRwtrpt7Hd7KUamxcoSqVyyb6Dv54IDlm1BcIEXEcLZPD1V
+	e/9GDY9E66RIKv38E2BFglbThiKPm3bnw7LvlbGOI1q9A7VZ6X7z77sANuF09vWHSpUMsM
+	xAuw22FKgiHK2FiAj8r9hjJckhr8drg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796809282;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
+	b=9JJmCpGd3fm5pjDdSuVg/1izeEsByz94vYn4aKZzasf5MJio64kjDVWW1GkseeV/YrX9+0
+	VDPtvL4TnFElxKAg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796809282; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
+	b=GeVUclc/evQV3xG38v2XFr/yRwtrpt7Hd7KUamxcoSqVyyb6Dv54IDlm1BcIEXEcLZPD1V
+	e/9GDY9E66RIKv38E2BFglbThiKPm3bnw7LvlbGOI1q9A7VZ6X7z77sANuF09vWHSpUMsM
+	xAuw22FKgiHK2FiAj8r9hjJckhr8drg=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796809282;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=+gEOYYBqk/Ny0HEv86/Nun4SgKrG+FNO2ZGUmJOfQRM=;
+	b=9JJmCpGd3fm5pjDdSuVg/1izeEsByz94vYn4aKZzasf5MJio64kjDVWW1GkseeV/YrX9+0
+	VDPtvL4TnFElxKAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6D457134C6;
+	Wed,  9 Dec 2026 09:41:21 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id q34yBkEiGWvmWgAAD6G6ig
+	(envelope-from <tzimmermann@suse.de>); Wed, 09 Dec 2026 09:41:21 +0000
+Message-ID: <09f87f93-ed1d-415b-a18f-6eb74e5db63c@suse.de>
+Date: Wed, 9 Dec 2026 10:41:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,39 +106,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] dt-bindings: display: simple-framebuffer: Document
+ mono format
+To: Sebastian Raase <basti@sraa.de>
+Cc: Sebastian Raase <linux@sraa.de>, Hans de Goede <hansg@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Helge Deller <deller@gmx.de>
+References: <cover.1793758480.git.linux@sraa.de>
+ <258a1228601ab9b5dbb8f077dacf61121b641f15.1793758480.git.linux@sraa.de>
+ <8a697d14-18c3-454c-979b-7042f16c66ba@suse.de>
+ <20261116030028.32753ba3@ryzen>
+Content-Language: en-US
+From: Thomas Zimmermann <tzimmermann@suse.de>
+Autocrypt: addr=tzimmermann@suse.de; keydata=
+ xsBNBFs50uABCADEHPidWt974CaxBVbrIBwqcq/WURinJ3+2WlIrKWspiP83vfZKaXhFYsdg
+ XH47fDVbPPj+d6tQrw5lPQCyqjwrCPYnq3WlIBnGPJ4/jreTL6V+qfKRDlGLWFjZcsrPJGE0
+ BeB5BbqP5erN1qylK9i3gPoQjXGhpBpQYwRrEyQyjuvk+Ev0K1Jc5tVDeJAuau3TGNgah4Yc
+ hdHm3bkPjz9EErV85RwvImQ1dptvx6s7xzwXTgGAsaYZsL8WCwDaTuqFa1d1jjlaxg6+tZsB
+ 9GluwvIhSezPgnEmimZDkGnZRRSFiGP8yjqTjjWuf0bSj5rUnTGiyLyRZRNGcXmu6hjlABEB
+ AAHNJ1Rob21hcyBaaW1tZXJtYW5uIDx0emltbWVybWFubkBzdXNlLmRlPsLAjgQTAQgAOAIb
+ AwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftODH
+ AAoJEGgNwR1TC3ojx1wH/0hKGWugiqDgLNXLRD/4TfHBEKmxIrmfu9Z5t7vwUKfwhFL6hqvo
+ lXPJJKQpQ2z8+X2vZm/slsLn7J1yjrOsoJhKABDi+3QWWSGkaGwRJAdPVVyJMfJRNNNIKwVb
+ U6B1BkX2XDKDGffF4TxlOpSQzdtNI/9gleOoUA8+jy8knnDYzjBNOZqLG2FuTdicBXblz0Mf
+ vg41gd9kCwYXDnD91rJU8tzylXv03E75NCaTxTM+FBXPmsAVYQ4GYhhgFt8S2UWMoaaABLDe
+ 7l5FdnLdDEcbmd8uLU2CaG4W2cLrUaI4jz2XbkcPQkqTQ3EB67hYkjiEE6Zy3ggOitiQGcqp
+ j//OwE0EWznS4AEIAMYmP4M/V+T5RY5at/g7rUdNsLhWv1APYrh9RQefODYHrNRHUE9eosYb
+ T6XMryR9hT8XlGOYRwKWwiQBoWSDiTMo/Xi29jUnn4BXfI2px2DTXwc22LKtLAgTRjP+qbU6
+ 3Y0xnQN29UGDbYgyyK51DW3H0If2a3JNsheAAK+Xc9baj0LGIc8T9uiEWHBnCH+RdhgATnWW
+ GKdDegUR5BkDfDg5O/FISymJBHx2Dyoklv5g4BzkgqTqwmaYzsl8UxZKvbaxq0zbehDda8lv
+ hFXodNFMAgTLJlLuDYOGLK2AwbrS3Sp0AEbkpdJBb44qVlGm5bApZouHeJ/+n+7r12+lqdsA
+ EQEAAcLAdgQYAQgAIAIbDBYhBHIX+6yM6c9jRKFo5WgNwR1TC3ojBQJftOH6AAoJEGgNwR1T
+ C3ojVSkIALpAPkIJPQoURPb1VWjh34l0HlglmYHvZszJWTXYwavHR8+k6Baa6H7ufXNQtThR
+ yIxJrQLW6rV5lm7TjhffEhxVCn37+cg0zZ3j7zIsSS0rx/aMwi6VhFJA5hfn3T0TtrijKP4A
+ SAQO9xD1Zk9/61JWk8OysuIh7MXkl0fxbRKWE93XeQBhIJHQfnc+YBLprdnxR446Sh8Wn/2D
+ Ya8cavuWf2zrB6cZurs048xe0UbSW5AOSo4V9M0jzYI4nZqTmPxYyXbm30Kvmz0rYVRaitYJ
+ 4kyYYMhuULvrJDMjZRvaNe52tkKAvMevcGdt38H4KSVXAylqyQOW5zvPc4/sq9c=
+In-Reply-To: <20261116030028.32753ba3@ryzen>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TAGGED_RCPT(0.00)[dt];
+	RCPT_COUNT_TWELVE(0.00)[15];
+	RCVD_TLS_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,gmx.de];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[sraa.de,kernel.org,linux.intel.com,gmail.com,ffwll.ch,vger.kernel.org,lists.freedesktop.org,gmx.de];
+	MID_RHS_MATCH_FROM(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -11.79
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On 09/12/2026 at 17:00:09 +08, Cheng Ming Lin <linchengming884@gmail.com> w=
-rote:
+Hi
 
-> Hi Michael,
->
-> On Wed Dec 9, 2026 at 9:40 AM CET, Michael Walle wrote:
->> There is also the param header version for the 4BAIT table. Would
->> that work, too? Unfortunately, I don't have access to an older
->> JESD216B. But I guess, it should have been updated.
->
-> I'm afraid not. The 4BAIT parameter header still says 1.0 on newer
-> parts. Here are two Macronix flashes, the one in this report and a
-> newer octal one whose SFDP dump is in commit f0a499acb4b6:
->
->   flash          SFDP  BFPT              4BAIT  4BAIT DWORD1
->   MX25U51245G    1.6   1.6, 16 DWORDs    1.0    0xffff8f7f
->   MX25UW51245G   1.8   1.7, 20 DWORDs    1.0    0x000f0643
->
-> So the 4BAIT header is the same on the JESD216B part and on the newer
-> one. Only the BFPT revision and length tell them apart.
->
-> Unless you see a problem with it, I'll send a patch that ignores the
-> 4BAIT bits that were reserved in JESD216B when the BFPT is JESD216B
-> or older.
+Am 15.11.26 um 20:00 schrieb Sebastian Raase:
+[...]
+> If I send a v2 patch, should that be a follow-up of this email thread,
+> or a completely new thread?
 
-Isn't this already covered by the patch from my colleague Paul?
+What's the status here?  We're getting closer to the merge window. 
+Either we make the change now, or remove v1 from the fbdev tree.
 
-Link: https://lore.kernel.org/linux-mtd/20261203154644.144198-1-paul.cercue=
-il@bootlin.com/
+Another question is which bit order the new format has. DRM puts the 
+first pixel on the MSB, but fbdev occationally does otherwise.
 
-Thanks,
-Miqu=C3=A8l
+Best regards
+Thomas
+
+
+-- 
+--
+Thomas Zimmermann
+Graphics Driver Developer
+SUSE Software Solutions Germany GmbH
+Frankenstr. 146, 90461 Nürnberg, Germany, www.suse.com
+GF: Stefan Gaiser, Jochen Jaser, Abhinav Puri, (HRB 36809, AG Nürnberg)
+
+
