@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796443;
-	b=Uczeo9BWsnQYiRo/fjZb3j4xHbGBArJHTsGDwPhQyIL/5mChFJOZdmRS0GhxqRb3kQx1
-	 W6umRfk4XIaUykX4sgkwGOoMGrPDYKDPp62wAw8twpha/H3TM4HdQ/jS3Wjviq4EJ1GG8
-	 evQNSAIyHlTfGXtgZjir7bPZi38fOd6iv8frdV/UEBaTuD0x2sZtdy2Bfr5aInnNXhQ6t
-	 VRdeS8GIDDTTMXfMPkmVNISpaIR/pTJbUUvjVf4UXmp+B7PJD64up8SctGpivEojqfr1W
-	 T94B1UkLhbhj0+dXmQPjoJ6PgIHpOnfS3zimxiUwPeGUOJiHcovtr1E86z3IjBQFbFg==
+	t=1796796442;
+	b=MSf2BHSb3ongGIEYcfXmoNCidKh1ZRf7S6PZ+a9S40DeZE5fgyl/hBG8yUZviQ3IxY5q
+	 j1TL0Z1C015pEnGDIsYQib1TAG2PBTkRXrDp3ZjHdSVfa+3xFtY75zR2DNkR1h11G4QVt
+	 qjz4tKOUMR9cR8Pe9z2YdR2nRD6QdJJJZqfeluFi2UaJG/SjPBd6JRcjIM/GhF++b/K7U
+	 yTFaKFHxEz3GBacPdTftVr5ZuYPvDyOvRvvvTVe2N6nm2qgI541w9rPMI0s/D7D03aEtI
+	 4grAh5kYeosQ39obI2lW4dFO/uLex+lt91Fzch7DrCZWEwVpQEZyBgD8wD8SeVaLCYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796443;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rlSAQRF1I9iyRwAtQxaEP+xiRj9gFZXv/aDmQfa3uDY=;
-	b=2Afi8b5t1m+Mi389kp/fhi+MjraKrwQbR+xekivVFXLETwHVJsIzn5C0oXLLxJpRceWe
-	 69U8PtU8pwOOn2/WeKpn47+s/5lo/d6elofDKDHV9DNDzU6J6h6ngShGy077zToYV33dk
-	 lT5zvGQNZzLMwfxf3WPWJxMFoFtnqomgUr+pAY/XZeMqI7koInhqLvycQQmVmz1QcVzv8
-	 oN0qXbjkSjuOOHs1TsrXROR6USTaBlFVsBPnqIgwEVDIa9deDgesnF05ff7K6uNRi9lNS
-	 ykNpW8YHWCnqK8Me2gSnTFNP088lHZTAGvcxHugsjb9wKyu0CanSCjW7bS+kOiRjTvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796442;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=pMcTyNXPbYsvHnn3sr8lnhzf+7Bol7b2ztFsrubbL18=;
+	b=n9QstlV55eTcG+g0AxJEakI5vCPuxaBu3UrWRzovrqZashvS71y4Mw6t7BtLTWVlZ6Nh
+	 +yHHKZsV6NGaY4kFh666UiZI8JDQgfqRZVMBtjgmMJIfX5e1raUXkm36G+D4XbhZt7VDa
+	 6nDuOLR4OEQirAoZOnbOsGavSRshle52pYMEZ7vg8ulUXF2wj8rLjdDMJXyE1tK0+iZPh
+	 HINNeLrMQEuRRYIzuSIWyOfHGST2p5/zT5x8z4TlzQjWv2lGVwYvr2Tw4XVNvEjFXxhrX
+	 R4X5zmaaR4JlGsTESRVN5y30U/TRzAjulqOa+GDKAxgZ9516a6hwRqLBa1ZEhLcJ80w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=OdWpYAH3;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332B3606A320;
-	Wed,  9 Dec 2026 06:07:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 332B3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lyHnh9PH;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA3D1606A31D;
+	Wed,  9 Dec 2026 06:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA3D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=OdWpYAH3
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=lyHnh9PH
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796796434;
-	bh=rlSAQRF1I9iyRwAtQxaEP+xiRj9gFZXv/aDmQfa3uDY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OdWpYAH3WEGaMoMvG9cwQ1PoBrma5ob+YWrndJDqANeJgh3j+00+HGeGbta8Zp92T
-	 /HUSr7yZfVR11dQSvOiWdZlkbBM3QXcMY9qBMfgDD1kaStMGbOo5Xf+foCleHd/Uqo
-	 kz3zQRPQCTzOAPAIk3V6o4yEv/HbEkblTjvzY8xMlaQsIkGESAVowQhGd+gdobHSSq
-	 ox6R4nzBJhhcUge95frzOR4vlWEAvzmW6s70KPMk6EfouORJ3EEe8nHynW8dxiror2
-	 Qy1zMXj5gPfQBjnZl8Wsg0z4IsYKGZvoHutjDqfuEMOHx/iwXLzm573IV8xpPYUnLe
-	 6tYeuBV7feDoA==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id B9F876151A;
-	Wed,  9 Dec 2026 14:07:13 +0800 (AWST)
-Message-ID: <9fe2ff47493be9b2f15f3d9f1bd8e6afb116d58e.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v3 0/4] ARM: dts: aspeed: bletchley: Cleanups and second
- source devices
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Cosmo Chou <chou.cosmo@gmail.com>, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, joel@jms.id.au
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	cosmo.chou@quantatw.com
-Date: Wed, 09 Dec 2026 16:37:12 +1030
-In-Reply-To: <20260930111813.52396-1-chou.cosmo@gmail.com>
-References: <20260930111813.52396-1-chou.cosmo@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=pMcTyNXPbYsvHnn3sr8lnhzf+7Bol7b2ztFsrubbL18=;
+	b=lyHnh9PH0c9VxwAallgwpkYMPr68BDDMELN0NEj8CZh9oyDNdi42EcLIsucBVl
+	sHJECEKvUhTQmCRmWsj2gsc8PABxdbVveVbc2NHe5ncT1++m1VmOre0tlYV8JKv+
+	fw8sR7Dqzmo8/wWj7Akh8kvq7IM9CsncSva5LkFEkzNss=
+Received: from [127.0.1.1] (unknown [114.214.183.134])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDXQygQ8BhrYVRCAQ--.445S2;
+	Wed, 09 Dec 2026 14:07:12 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Zeknes <zeknes0202@163.com>
+Cc: Joonhoe Kim <26rote@gmail.com>,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Griffin Kroah-Hartman <griffin.kroah@fairphone.com>,
+ linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: aw86927 - handle the AW8693X play and boost
+ register layout
+Date: Wed, 09 Dec 2026 14:07:12 +0800
+Message-ID: <179679643272.105148.13923061759014878370@mail.ustc.edu.cn>
+In-Reply-To: <179661800997.426268.14973275805120373288@163.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,35 +62,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-CM-TRANSID:3pYKCgDXQygQ8BhrYVRCAQ--.445S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrury7CF1xKr18Jr43XFW8WFg_yoWxCFXE9w
+	10y348Ga10qFsrtr1UKanavFn7Ga95GFy2gw4kJr13A3s5uF4xJrW8Krnaq34fGw48XFsr
+	tFs5tF4fZ347ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb28YjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k2
+	0xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2
+	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07j0v38UUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sXQaNxMABBsG
 
-On Wed, 2026-09-30 at 19:18 +0800, Cosmo Chou wrote:
-> This series resolves dt-check-style warnings, sorts I2C nodes,
-> and adds second-source RTC/LED support for the Bletchley.
->=20
-> Changes in v3:
-> - memory@80000000: keep "device_type" first, per dts-coding-style.rst.
-> - Link to v2: https://lore.kernel.org/all/20260729114312.3947300-1-chou.c=
-osmo@gmail.com/
->=20
-> Changes in v2:
-> - Added patches to sort I2C nodes and fix DTS coding style issues.
-> - Carried over the second-source RTC and LED patches from v1.
-> - Link to v1: https://lore.kernel.org/all/20260714120816.1504058-1-chou.c=
-osmo@gmail.com/
->=20
-> Cosmo Chou (4):
-> =C2=A0 ARM: dts: aspeed: bletchley: Sort i2c device nodes by address
-> =C2=A0 ARM: dts: aspeed: bletchley: Fix style warnings
-> =C2=A0 ARM: dts: aspeed: bletchley: Add second source PCA9532 LED control=
-lers
-> =C2=A0 ARM: dts: aspeed: bletchley: Add second source ISL1208 RTC
->=20
-> =C2=A0.../aspeed/aspeed-bmc-facebook-bletchley.dts=C2=A0 | 1315 +++++++++=
-++------
-> =C2=A01 file changed, 902 insertions(+), 413 deletions(-)
+You are right on both counts. The bad bits came from 5/6 itself, so folding the
+fix into it beats sending a follow-up that leaves a known-wrong 5/6 on the list.
 
-I've applied these after resolving some minor conflicts from other patches.
+v5 5/6 programs AUTO_BST at bit 4 for every model, clears BRK_BST_MD (bit 2) on the
+AW8693x parts and uses the software tracked VBAT mode everywhere; the AW86927 path is
+unchanged. The cover letter quotes your register table and timings, and 5/6 carries
+Joonhoe's Tested-by. Zeknes: for a Tested-by on the two TB323FU units, send the exact
+tag line and I will add it.
 
-Please check.
+This message was prepared with the help of an LLM coding assistant; I reviewed every
+line and take responsibility for the content.
 
-Andrew
+Thanks,
+Qianhui
+
