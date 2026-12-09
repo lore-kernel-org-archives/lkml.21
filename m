@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799298;
-	b=Af7/C2Kv/W/gMU28rnCY0kDq4Q7lrWf8OmbM3spfqA7WMtOPy4VEikTMxNdiAbrkRlUe
-	 /mB5KO73O9AxnW49L+9ar3CKbZdaS2rMGdcqlVap7qiRd6Y7C35AlDqOb4DTltchfviuv
-	 KPxQOz5VXdCzcAbO6oB9pgQvzwNtA1UwJbRrHINlWvI/l5UpnFWcw36fj/BQO/2da6cTy
-	 P1kWyJUrFpgg/aWIYHic5fCRFDrV3FJxO6GbnJk85yUzp/5IVQRJGE9RTVTY8+44PJygC
-	 0y9rYD5XgVHUTHskpeIWhgno6JvhQosMjbCj7PheKrT3/I4TAa6O3weHIe7u7Bf4/dg==
+	t=1796799301;
+	b=rDqVIbuqUm2mkjUskDmtCagtJ5DAPFUqOON8KdY3E4/k80JRSFGvOeD5+Pv94D624ZGl
+	 lKaZ8y9Z3Ww+c0Xij9WYXbePSh/LYX1bFqwsQ9x7XcablKcoFCq5FhGB6PETWYiT1LMkA
+	 ZHVAXFaZ7Ux1FtowARkYvRedsxqIf4BgS8O4UHw5bAcr86Md0P8It86FdOVKyAFIticSD
+	 LA10F4H5n3EVTUppVQR4feU0CsVqnbqQpC+T+64KjYAZjENPNXjUSgvr3GDd9e32IelKu
+	 gatAk9HZ8d0+dUwmXRSrCH2faDnLvxCmbaT3EP3XsY9kBUCwE/02919L7mMG7c22TiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799298;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=iWVcR/+rzpXGLDxNiIE7nCr58Wtw4bsxfg4wy50Z0Jc=;
-	b=Ai+aEv6G3JqWVA0CDkvL0yO41AaBHtIVv8WbTJt3wEqpWagcz4yc4dwUcHoyUglPQADW
-	 upvAVMyLwaKlZI/fG1G3VG7BWF0QvC29E5r9bjkM4V6EIuIp+qyClzD6d72WUCGmnqlW2
-	 YsJ9MhfFqy582x9WkAtLMGtIeoXMnxSMPqAa8YvOd5MbxYBeMT664BM9xzYie/1Ej8im1
-	 BVx/Ul3WkPDEQYePjUA14MOxcFwi8Gl5czZdH3ZOVLzYQBsrhx3qHV2c80Q1QyRFgKGKK
-	 8x2jUHf3nItf+DCy8LSnqTNBb4WwRnRxU2nTSLbFrNr1lYdJKl7A8z8vMJdTNLOx6vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799301;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+	b=AhgsJ4Fpz2uqelvelqaR+Y65HLgY0YiNAszvJcaQlkkzkxvTRg1ik5piI6JIGCdoZ9OF
+	 WacZX4ALBUtisZNsVQAKk6INLUFrQYTP7nm8eTbcybtaq/1aUOvmH4jFsHLbhN/iJ2M7i
+	 nDrmNORVea2/UHCRP2Bp+xttOVduF1gDqpvZMgWJiucYGLnJRuN/CqEnku8+EMMFIipSW
+	 g+6o7r+i+4BncmC1O5B6H/XsFFqwHwZZeMVbasHf9+GRfgSrSzlaLQj2i33S11pV227/f
+	 evdEJvMuer+5ggE0gjhZhvKSgW0/ad/XZURRLokZZlMwtorL2+eBlEC83ua2HkmlciQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcbVyo3F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvAeNxEl;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76EF606A31D;
-	Wed,  9 Dec 2026 06:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B7C606A685
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:55:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B7C606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VcbVyo3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 768931F0092B;
-	Wed,  9 Dec 2026 06:54:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799298;
-	bh=iWVcR/+rzpXGLDxNiIE7nCr58Wtw4bsxfg4wy50Z0Jc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VcbVyo3F6bnWMpaNiRaDFik/4wIpLB3500508J8S1rxJHyF9TBLdAM6wdrdhWt7x5
-	 0TEbCSr4Q1e3W+yBsH4OQsaSU+jDtiHzA4N/VZAo9RdCK2g7afQTjm8PH0NVHvv8+5
-	 BM0atUtkuk0zi6F9Pzol1EyXQuKEYZyJ0YoeDKThLz7DNJhw+WeBdiSVl/7cznIQzV
-	 8chYWVYzztNmLgzFk3Zrd/E9JTlmqDz2oKqLZV2/ezi4GonRm+WZVCJeHspU8qEC8p
-	 XwbV5sKIlbck8FeI3T3QsHq4RcS+Ox5iuGhA1UQsgQJwjsVk1u1qDYRPiYqVrGIvYO
-	 c3QrxIkXdpkxg==
-Message-ID: <c649bd74-06eb-43bf-a704-1d5f23bd3bee@kernel.org>
-Date: Wed, 9 Dec 2026 07:54:51 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvAeNxEl
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso388073a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 22:55:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796799301; x=1797404101; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+        b=NvAeNxElqV8z7+WkHfpGxvcC4QVSlFORtTS9ls6gL0HDBl0JmQDnq6A+EB9LT6WJ2x
+         OJ/4R61XXpJ9ChwnP17pwu6BxksJG+MPnuDYTuK45VBafbXarSYp8VSaMRrpGc+siyvE
+         hTgp+Hi83CRbetAnWCZm3jiE0xQSAhL7ECkf5lEC+WtAi8atSGolR5bZoUiZkK12kt6P
+         u0k1z9XXjKeu0U/oo4iooD1qkVeJk7rUq0KfRDoa1EGmD75aLZz+9KnCqdQVd69hj9sk
+         hefQkspB717yye0Frx4s6ob5R0/rO6rPc1NoZiccQ/i25a6kYXWsLCnlQ45qvRMMnjr/
+         fQvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796799301; x=1797404101;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z6DmzZD7VJrSmfKm5dNi5/gwPGMhYfYTeBsOfho2394=;
+        b=jaxyS9FF5ea31TN3Z0jeyG1LI4gBwR9QbaSes0578Yc7TQqJW150sVdvfMnnS4TRzK
+         GDH4k7wkxazBRWvluEgN+mVdtuil92X0Qr1JiL47lALYSwUje4A6Ny7gEeXyU0e5AYl2
+         lsxocBWuoJpkQ9vH+ZLFso/qf3wcdoc9WTEbCIy7dd8mbZ48AtwYYkqfgj0NN5w8fI3y
+         iS4ZJ7pVFZ0pl3NW5zkpjV4nZVCQjriZA/Zyce9X2DOyk8AwmiewaotFJVQom2kdDDzL
+         KWKB+3K8RGzWchVJbgsfGDrlLbP1aIos8dpwL15cHpHooAupidSHuEQXdGhLAl4bxFhc
+         JA0g==
+X-Forwarded-Encrypted: i=1; AL+hErH1jrhIzkGF8RKaTm5QSZy4wquVrR5GXkQjlSgn5YkVqq96SKkt81Ce5Gg+lLQhLxIOUPSE98+HaM+Qe6c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqyIagKdiA6imQwIILwDcDlW01KlD3vsdb6zRK/CfgLciRT9oA
+	CpD3Ei8Bw+76lURTIFatZIP3O1WrDjlpifdHQJ9JilNd8u2ZDpg6K+Yn
+X-Gm-Gg: AZFdTZdswk1zzRGyawLXBxyfvD+A3Yyd6HtPULxT4nd5ID/GteL4TnoarRMI259G6Ur
+	yj/QRCeGxLVJvKu4drZ5c18f+SZX/tuxfYjY2cJBXQjjB5bXvRXdAIhmfeIxwn6PsyZRtEiHdLu
+	Bu6FybbxfhVaOr0aERYIY1j2OuBwk7F/UwJ30cwvtB1eVJzlCc1cO1XqwHTo4qd5sCzYuy0GXw4
+	F8BjOKvaXmbfG1IM8zVq4894aVoUooyjH6NHtd9IFtYNPHrYDWYgPHGdm2mQv7ivCNdSQLj0dzH
+	4HvtJC0y9BpDtmGKICaPdmCYATQ1pWbYWgO0Xf8rLK2KK3fJZTo1sezw9Pb+KMC5LEdDCFcyIyY
+	6sApB7G3QtNacixw5Ytxh3SMtstsL38MHkQhFEUwxyvLaqBUCHr4p7x7H/JzvV4cttZCSh4WlJ5
+	7ikVsRlk8aK+1ibMLc6QmisBfxsKful0pocTrJUZ1GUuu2VtOzlNsRQQBKDQrPxLDwdnheXPyVm
+	zUdxIM4fPyORsdz3xjfhrAy9CjcNcjMfn17F1GpEfI4T3EAv+PR+p6rrLF7+LeafYdTcd+eNPkR
+	ty6m1AAk6+fNUUG10cA8RjtKBcovqg+L8QgKD4v/XA==
+X-Received: by 2002:a17:90a:c2c8:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b86f3613f5mr2269784a91.18.1796799300855;
+        Tue, 08 Dec 2026 22:55:00 -0800 (PST)
+Received: from rigel ([202.142.44.21])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b873219314sm816726a91.4.2026.12.08.22.54.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 22:55:00 -0800 (PST)
+Date: Wed, 9 Dec 2026 14:54:53 +0800
+From: Kent Gibson <warthog618@gmail.com>
+To: l1za0.sec@gmail.com
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
+Message-ID: <20261209065453.GA62898@rigel>
+References: <20260922-gpio-cdev-stack-leak-fixes-v3-1-7a0c7a4299d5@oss.qualcomm.com>
+ <20261126124751.3184158-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,85 +98,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/4] dt-bindings: soc: rockchip: grf: Add RV1106
- compatibles
-To: Weihong Guan <weihong.guan@gmail.com>, Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Simon Glass <sjg@chromium.org>,
- Jonas Karlman <jonas@kwiboo.se>, Vladislav Leonov <vlad@zlab.su>,
- Angelo Compagnucci <angelo.compagnucci@gmail.com>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-References: <20261208165948.1280063-1-weihong.guan@gmail.com>
- <20261208165948.1280063-2-weihong.guan@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261208165948.1280063-2-weihong.guan@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126124751.3184158-1-l1za0.sec@gmail.com>
 
-On 08/12/2026 17:59, Weihong Guan wrote:
-> From: Simon Glass <sjg@chromium.org>
+On Thu, Nov 26, 2026 at 08:47:51PM +0800, l1za0.sec@gmail.com wrote:
+> From: Haocheng Yu <l1za0.sec@gmail.com>
 > 
-> Add the compatibles for the general register files of the Rockchip
-> RV1106: the main GRF, and the per-bank GPIO IOC blocks used by the pin
-> controller.
+> Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
+> user-space in error path") made gpio_desc_to_lineinfo() return an error
+> when the GPIO chip guard cannot be acquired, introducing a new error
+> path in lineinfo_changed_notify().
 > 
-> Signed-off-by: Simon Glass <sjg@chromium.org>
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Tested-by: Vladislav Leonov <vlad@zlab.su>
 
-Please drop the tag, this did not happen. In the future, please add only
-applicable tags. Otherwise share how this code was executed and tested
-on the actual hardware (make process, like building code, is obviously
-not testing).
+Resend this patch as its own thread, rather than in-reply-to the patch
+you are fixing.
 
-
-
-Best regards,
-Krzysztof
+Cheers,
+Kent.
