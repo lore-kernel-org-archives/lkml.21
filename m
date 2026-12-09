@@ -1,82 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812697;
-	b=MJzcQeH6sFLc9RvTe4coBmvrUSJb5JXXTNRbtJa23hz1YiN9ECjZ2kNkxFniPwemp1Bc
-	 7fCSnxmF8ImSoA2RT0kJlROfym4eLhqC/MsREgqoHF/wD9+XxL3j3kmTJysf594dvYnZ5
-	 QKeE8D8cPypLu6b/43nxyHghfVJrVsI1uvK24mnP1F//9iY/mgdn8u+mpncaG4wvuuYHy
-	 MhniAOMX6fWeCyrSqZI78rl90Wt5mGXkIyucgVtb4az90JEqzhobsKF8wC4vdFOCdUvfE
-	 a9c99QJfPBxsnj9OHUE4hgN3kgO130BzvzQSUVJytTc4zjQ1uo6mN9EgCvtbV0sbcVQ==
+	t=1796812760;
+	b=sKe4aZcDclgp73Q73CILmRdnttiFfGTsY1IgqUys0ASskExKHpwXL1+m4pUuUDmtEMNn
+	 ZFDUqbaWrN10pILBs1M+FLlRAdAJ3MeXCb2Pw03OPY4odtcgOqCenbGJw2v9gpnfYMy2R
+	 4Hp77GM+YrzP/diVtKGcAWruXIMfkTke3szn/agmCzIFYeEhBTAl2lynCKAAicUGRwQTQ
+	 p6Ec94oB0Aa8AWkn5TQRkWw0LHfsOGU3ElWx2YXZmdsoAC+byieb8cPqalr7J/p3IWa7B
+	 xAXzKxJf45IPntuzPk6iOYHmIulgmMAgMX7Q0/eUvCZe6alTSVUGvqSNPDTy5F18fkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812697;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=hqtt0pq8vgmS5JHtLBKjaEiHBSiJmQLRV0+3xfwjc1E=;
-	b=wp4zNo3zNkqavuLbiW8j9vqDzNd0XK7KDSJAq0A8IeMCh42aOWERoziYSYxuStitRagh
-	 S9vDi0dcszRAr1gsGBndoVPxECUqcZu645gzW6iGnY7+340FS25Xoz96ak1UAF7Etv2Nw
-	 u7UCPVRR5cYbmtrvu87pNYv0bEAHpBiHKDJKJkqXfxI/XfIc95tm///YnrobPuQ3nd9D2
-	 KTpa2M/9Uo2N1gV7HcfpPPjeOFWPy21tR2eGsS5uZBcfgxBr0tOyALdQkcniMkiZM0nEA
-	 TU16EMM8Pb9LK/Tzp1oJGkociNAtU0uGlPnbDH1kBXNdEPImhFruUg4WZB1y4GIHAGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812760;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=;
+	b=JNOE2EO31bmZKfiMNvWMXnBnH6dvIEVkDUOBo8psgEPSyMfxzQOFT3meNBK8J5+06hqC
+	 2ZgGVCaLiR8xp4B4cdaI0Zs7ij2cJtlwy9U6z/JMMp5yIH+stG6l32LRkmhtV3iJkVOfT
+	 1HmuR0IzIIp83lijjwBVUrEKyy+mQtDNl9K215iNDidZzf5FYeDFAx/w7CApQKjRqv4OM
+	 mf/xliCfrWsKSknlIRFl/iLKaPJMvAKQ6uPslMCQOG/A3j5sBdTNFN+oWd08B8iW9ls7U
+	 pgJTS2RKJhGXnni9YNvN6FeSNK4mvn37VVm6+uh+xMeU5xgVNilJknoaAxCJtuHK8mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=bggoCWYg;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="UbYuKM/M";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hqTo4z6w;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90FE606A330;
-	Wed,  9 Dec 2026 10:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90FE606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF31606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 10:39:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF31606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=bggoCWYg
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jkskF02bwzby;
-	Wed, 09 Dec 2026 11:38:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796812693;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=hqtt0pq8vgmS5JHtLBKjaEiHBSiJmQLRV0+3xfwjc1E=;
-	b=bggoCWYgE5rUMT5E6BfpcvF/FO+RA9hFWZDNGKlpzQk4AT+2wvVNNMIA85ZLVj49i9cgZM
-	uLzMFZqWZ2eKfqfcRpq5Q/0fSVIdtId0rSwLraOZDF2sxEgWmnQZSqqBBzxvCW84ykYJ7Q
-	+kIgpqCcLTOJ5PqHvcpF4fGz3MJJNZUygJfx4AsXg7aPTvj3BA8MIsJ2WQUxVRRlr9zP3U
-	OpaZguq8QBT4fa3r/fHeLytfpIHOOBrGUvxDnfhhVkAnIJz/VLMjkniPJa9dG2Nyeyevo/
-	WaNA728dOce0eWrpighks5C7kZxrp+X1eVZ2FyGq4qX1qUl0/NL/Y+euowNktw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
-Date: Wed,  9 Dec 2026 11:37:53 +0100
-Message-ID: <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796810617.git.ralf@mandelbit.com>
-References: <cover.1796810617.git.ralf@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UbYuKM/M;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hqTo4z6w
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASdN61407404
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 10:39:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=; b=UbYuKM/MfgFqrvkY
+	UN8q3VYF9YGdN9ZyEiNFNqJ2+E4jKLcpLFyGKCq7INCg4s3kiXfZpcS4J5RFKpr4
+	o0a+YuASoUGtpHWKSrx2eetOlcYcTIElSwwRGvzeGmfjqba2KcINwIuw+7Qka98f
+	VPiq9gVUZe/VSdTUA1gzthZ3+mn5H8+UpSZo0sis7AW5vvV49UNyC7zGTbgooEsA
+	JeZMZu8oQq7nBm+tyVZmgNWt9bJGhwskw1pVjy24U7ahx6qn5X+m+KisyM0Nci7Q
+	TEgQtwE4jB14gzpREqSRw2QK+eKhKwv5ZWQnL+d88dBnrUzwV0u9RFrmfdGgxyWz
+	heb2zA==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeresb08k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 10:39:19 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9495e11a684so9259785a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 02:39:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796812759; x=1797417559; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=;
+        b=hqTo4z6w5L/VEryn8Yn7v+mB3vfMxBE3D4GW70iWV+nEEPdddiGCC7/SE3zaOAAVss
+         E92Yv7JEJYme1g+3IpF8R4EpCObJweroBBYdVRjTu+4o2Gku5HHth1oxNmDXUtc1xoYb
+         OlNADAt7Rh4EoV13r+Pp2no+GaHx2jobPYYg85tmkfdGIQvA+onpMcebYbWMpuPbHwmQ
+         Vv0V3kh7p9gmwOzS+yLBT3n2aaMyePnFLkOkagHSMPDIqWmI6uJWceL7KjrkwgPPI7Ej
+         59b6zfMf7cFWdoMpfBmHZhzqyVBqJRnOXDPAX1Wy8uUL08DeqwKiME+4o/NKJdO7CjPx
+         91PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796812759; x=1797417559;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qEVyzaLmtFXq1vAC9zsH70QvHWl1R/EUKa1imniSmMs=;
+        b=Re/sPCqIdsq7+fwvAewZZ0SIH8JgtNa0thfNBNAF0Aq4vpUY6/uD/ElVJUuFhcSayU
+         SZ9D2tZ06O9kGi61CmHofb5yyN+jGkti6wuAloPPkyIg+7lggARouqscS105WZ3jNeQr
+         M+GyoaRmwUBWAMm1enPki705RXHqudyMd5FfsXoyIqRJ6QXw/oBpDv9qgbGrJnW60GCN
+         C+rucIegujrmKcAaOXt8+WFvnwzMv3canzDR/4IQfjsqPkI1PVq6QtDx/WbERVQJooZw
+         +OzhbBJCmga+wIX2zNf0Vra69HoP+sGQF0omXFzrSYKnEd2w99pJ4gs/BpISnbBjVt5d
+         Fm6A==
+X-Forwarded-Encrypted: i=1; AL+hErGDFHrzBmMeXTYe3m+TjyW68G0xCHoZrJH1S10K/Eaf5qO+8a+5ZD2D7v4YpgWql6qN8KtKT4rruWZ6CxM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zZTdlo0QFeaM1+K4EPCjcAIJpjfc5Zp9PShgJuMkVnEsY2wAD
+	Tt26tf0LL8FXutS4sI4E0uVaKDKO2kWt3PAAlspOYJCRQ/syLCxHJqO7rEtLowb+AgrVd1HAdVl
+	BpyeuaJIJoh2+WY1fa3bG4GPPQNl9fGXgjqCTUxLE23LodjQlqVn1Slzg7vKD0k88v4E=
+X-Gm-Gg: AZFdTZcjPy75LRroKVn2XMLjO+QJkV+iagtyKHIJC46iqQZ+rxg1MkJMg6y0YySUNxO
+	yo07mZGAY0y55y2a8rvho5PFVgaR2Dg+yEQX+b5ERIYIFXEniIkSnUybqnJnH8a73ntRlKH7108
+	pV1ntj3h28jdbnmox2rag43xfW0i0pTVj2wG4zhUND5OjpI+eDxoYknczmk6hzynbRTNcaG1tZx
+	zmWmwSS0/2gVLqCrMoEuGnxs0rMqYAFv/nifE8ummrg7s7olK2orSjUtC0TD3BQbASUDPHvBuX7
+	wrBQU7A8EEzX1Bv76LbA/9+ZPemie892djT5AKZjcPZDUgmJsCvBmHzWAGQ8kx7h0KKoopw7fhQ
+	7a/Ig7JLMqiU65OiDImFKtiET0qF7+xMksfYER2yQipGHwk1h+0SvDlp5YOtulB6t23IFew==
+X-Received: by 2002:a05:620a:8b04:b0:949:821d:98 with SMTP id af79cd13be357-94ac9481d78mr128996385a.4.1796812758689;
+        Wed, 09 Dec 2026 02:39:18 -0800 (PST)
+X-Received: by 2002:a05:620a:8b04:b0:949:821d:98 with SMTP id af79cd13be357-94ac9481d78mr128992985a.4.1796812758222;
+        Wed, 09 Dec 2026 02:39:18 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66671583sm570189a12.32.2026.12.09.02.39.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 02:39:16 -0800 (PST)
+Message-ID: <189b1f6b-f07b-4abb-bdcc-7f071b88e017@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 11:39:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,288 +115,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 00/31] drm/msm/dp: Add MST support for MSM chipsets
+To: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov
+ <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Jessica Zhang <jesszhan0024@gmail.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        Joonhoe Kim <26rote@gmail.com>, stable@vger.kernel.org,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Abhinav Kumar <quic_abhinavk@quicinc.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261208-msm-dp-mst-v10-0-22c4606f51ac@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jkskF02bwzby
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX8+1rqh8rA725
+ se+6x1tKnRJDCL4jFh3SZ0vAL6TufHdZ0e3vqV6BY6sv053N7Rh8MTpRY+zcyoVc990rig0ulQC
+ XWN+nbhio3x+IBtHvVuRjKmUBKFNsIQ=
+X-Proofpoint-ORIG-GUID: 71mT2OvmyGEJBoKGm37cr4OQV63V6EuS
+X-Authority-Analysis: v=2.4 cv=brvZl0ai c=1 sm=1 tr=0 ts=6b192fd7 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=fp1PWjoqImtvLkb4UGsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAzOSBTYWx0ZWRfX9roDGXe6008z
+ P8T+bRcVo6ikIh6s/qlDQ7puHoGB9sZXCOsENN0HYR+26Zn76hpBtTJQEvgmmSJn0hQ9cEeXc0r
+ Gu1vjY+xzNfklxtO7+FD4yi/TnJwhv0ONLbkzmEGx2QdqQEuVWqex6B41jrmcOTf/GQvYfb2ZEV
+ 2Xh+c8P8XESHztsfM8GZhyyan7qxfjTAf6+fpannyD1RcgQKQ4JMEefhFKUNjaWTuaHbdm7UECg
+ u+mX7hEuFyMU+dLP7ko8lDW/v9wnICPmdCe0EeK2sczJ4XQc2oYHz+A63LdciNA/daxuD5AxdMt
+ aTIW7RILFnA22f+LHvBJLwm9gMdOK8ZyOdErdb+cuBFW9fOMiVMVwxVpSZGO0V0DHa0KSeKYIl4
+ ezEhuGfGmAZIp74SdQLIE4xgaHVg0+x3Y0kcwWM9V63lf1BZnWrKHj1SePJoXYt26JrFMlgk4sb
+ 9VLsAwSzAfCy0TuuBiA==
+X-Proofpoint-GUID: 71mT2OvmyGEJBoKGm37cr4OQV63V6EuS
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 phishscore=0 priorityscore=1501
+ lowpriorityscore=0 bulkscore=0 impostorscore=0 adultscore=0 spamscore=0
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090039
 
-Check that a connected UDP socket that cached its route through an allow
-policy stops sending in plaintext once that policy is deleted, deleted
-by index, expires or is flushed.
+On 12/8/26 12:05 PM, Yongxing Mou wrote:
+> Add support for Multi-stream transport for MSM chipsets that allow
+> a single instance of DP controller to send multiple streams.
+> 
+> This series has been validated on sa8775p ride platform using multiple
+> MST dongles and also daisy chain method on both DP0 and DP1 upto 1080P.
+> 
+> With 4x4K monitors, due to lack of layer mixers that combination will not
+> work but this can be supported as well after some rework on the DPU side.
+> 
+> In addition, SST was re-validated with all these changes to ensure there
+> were no regressions.
+> 
+> This series depends on Dmitry's "drm: handle IRQ_HPD events correctly"
+> series [1], which adds the IRQ_HPD propagation infrastructure required
+> for Type-C MST support.
+> 
+> Overall, the patch series has been organized in the following way:
+> 
+> 1) MST controller support (patches 01-07): low-level additions for
+> multi-stream operation — ACT/VCPF packet transmission, payload slot
+> allocation, and mainlink MST mode.
+> 2) Driver refactors (patches 08-11): replace the power_on flag with a
+> per-stream bitmask, factor out panel-accepting bridge helpers, and
+> introduce link_ready for explicit link-level state tracking.
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
-Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
----
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/config            |   1 +
- .../selftests/net/xfrm_policy_removal.sh      | 236 ++++++++++++++++++
- 3 files changed, 238 insertions(+)
- create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.sh
+Patches 1-10 seem to be in msm-next now, good progress!
 
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 875ce0443814..5e369d02d8ff 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -139,6 +139,7 @@ TEST_PROGS := \
- 	vrf_route_leaking.sh \
- 	vrf_strict_mode_test.sh \
- 	xfrm_policy.sh \
-+	xfrm_policy_removal.sh \
- 	xfrm_state.sh \
- # end of TEST_PROGS
- 
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index 3e7ce41bd64d..d7e135046de2 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -18,6 +18,7 @@ CONFIG_DUMMY=y
- CONFIG_GENEVE=m
- CONFIG_GTP=m
- CONFIG_IFB=y
-+CONFIG_INET6_ESP=y
- CONFIG_INET_DIAG=y
- CONFIG_INET_ESP=y
- CONFIG_INET_ESP_OFFLOAD=y
-diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
-new file mode 100755
-index 000000000000..bbd8e67d57ff
---- /dev/null
-+++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
-@@ -0,0 +1,236 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Test that removing an xfrm policy invalidates the routes that sockets
-+# cached while it was in place.
-+#
-+# An allow policy without templates exempts UDP to one port from an ESP
-+# policy with a lower priority. A connected UDP socket sends a datagram
-+# through the allow policy, caching a plain route, then the allow policy is
-+# deleted, deleted by index, expires or is flushed, and the socket sends
-+# again. The datagrams sent after the removal must be encrypted, as counted
-+# by the SA. For the flush, the output default is block instead of the ESP
-+# policy, so these sends must fail.
-+
-+source lib.sh
-+
-+NS=""
-+SRC=""
-+DST=""
-+PORT=5002
-+COUNT=10
-+KEY=0x0102030405060708090a0b0c0d0e0f1011121314
-+
-+cleanup() {
-+	stop_sender
-+	cleanup_all_ns
-+}
-+
-+trap cleanup EXIT
-+
-+# setup creates the namespace, a dummy device with the IPv$1 sender
-+# address and the state and policies for removal $2. It returns
-+# $ksft_skip if the system lacks something the test needs, and fails if
-+# a policy is rejected.
-+setup() {
-+	local family=$1
-+	local mode=$2
-+	local addr=(10.0.0.1/24)
-+	local limit=()
-+
-+	SRC=10.0.0.1
-+	DST=10.0.0.2
-+	if [ "$family" = 6 ]; then
-+		SRC=2001:db8::1
-+		DST=2001:db8::2
-+		addr=(2001:db8::1/64 nodad)
-+	fi
-+
-+	setup_ns NS || return "$ksft_skip"
-+	# The datagrams only need to leave the sender: a dummy device drops
-+	# them and needs no neighbour resolution for the peer.
-+	ip -n "$NS" link add dummy0 type dummy || return "$ksft_skip"
-+	# No link-local address: adding its routes would advance the route
-+	# generation and hide a missing invalidation.
-+	ip -n "$NS" link set dummy0 addrgenmode none
-+	ip -n "$NS" link set dummy0 up
-+	ip -n "$NS" addr add "${addr[@]}" dev dummy0
-+
-+	# The SA that the ESP policy requires. Its packet counter tells
-+	# which datagrams were encrypted.
-+	ip -n "$NS" xfrm state add src "$SRC" dst "$DST" proto esp spi 0x1000 \
-+		reqid 1 mode transport aead 'rfc4106(gcm(aes))' "$KEY" 128 ||
-+		return "$ksft_skip"
-+	if [ "$mode" = flush ]; then
-+		# A flush also removes the ESP policy, so rely on the output
-+		# default instead.
-+		ip -n "$NS" xfrm policy setdefault in accept fwd accept \
-+			out block || return "$ksft_skip"
-+	else
-+		ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" dir out \
-+			priority 100 tmpl src "$SRC" dst "$DST" proto esp \
-+			reqid 1 mode transport || return 1
-+	fi
-+	# The allow policy, which takes precedence for the test port.
-+	if [ "$mode" = expire ]; then
-+		limit=(limit time-hard 3)
-+	fi
-+	ip -n "$NS" xfrm policy add src "$SRC" dst "$DST" proto udp \
-+		dport "$PORT" dir out priority 10 action allow "${limit[@]}" ||
-+		return 1
-+}
-+
-+# sender runs in the namespace and keeps one UDP socket connected to
-+# $1 port $2, so that the route it caches survives across the removal.
-+# For each count it reads, it sends that many datagrams and prints how
-+# many sends failed.
-+# shellcheck disable=SC2329 # run in the namespace through declare -f
-+sender() {
-+	local fails
-+	local n
-+	local i
-+
-+	exec 3>"/dev/udp/$1/$2" || exit 1
-+	while read -r n; do
-+		fails=0
-+		for ((i = 0; i < n; i++)); do
-+			echo >&3 2>/dev/null || fails=$((fails + 1))
-+		done
-+		echo "$fails"
-+	done
-+}
-+
-+start_sender() {
-+	coproc SENDER {
-+		ip netns exec "$NS" bash -c \
-+			"$(declare -f sender); sender $DST $PORT"
-+	}
-+}
-+
-+stop_sender() {
-+	if [ -n "$SENDER_PID" ]; then
-+		kill "$SENDER_PID" 2>/dev/null
-+		wait "$SENDER_PID" 2>/dev/null
-+	fi
-+}
-+
-+send_datagrams() {
-+	local fails
-+
-+	# Ask the sender for $1 datagrams
-+	echo "$1" >&"${SENDER[1]}" || return 1
-+	# and print how many of its sends failed.
-+	read -r -t 5 fails <&"${SENDER[0]}" || return 1
-+	echo "$fails"
-+}
-+
-+# sa_packets prints the number of packets that the SA has encrypted.
-+sa_packets() {
-+	ip -n "$NS" -s xfrm state |
-+		sed -nE 's/^\s*[0-9]+\(bytes\), ([0-9]+)\(packets\)$/\1/p'
-+}
-+
-+# sent_encrypted sends one datagram and succeeds if the SA encrypted it.
-+# shellcheck disable=SC2329 # called through slowwait
-+sent_encrypted() {
-+	local esp
-+
-+	esp=$(sa_packets)
-+	send_datagrams 1 >/dev/null
-+	[ "$(sa_packets)" -gt "$esp" ]
-+}
-+
-+# allow_policy_gone succeeds once the allow policy is no longer installed.
-+allow_policy_gone() {
-+	! ip -n "$NS" xfrm policy list dir out | grep -q "dport $PORT"
-+}
-+
-+remove_allow_policy() {
-+	local mode=$1
-+	local index
-+
-+	case $mode in
-+	delete)
-+		ip -n "$NS" xfrm policy delete src "$SRC" dst "$DST" \
-+			proto udp dport "$PORT" dir out
-+		;;
-+	index)
-+		index=$(ip -n "$NS" -s xfrm policy list dir out |
-+			grep -A1 "dport $PORT" |
-+			sed -nE 's/.* index ([0-9]+) .*/\1/p')
-+		ip -n "$NS" xfrm policy delete dir out index "$index"
-+		;;
-+	expire)
-+		slowwait 10 allow_policy_gone
-+		;;
-+	flush)
-+		ip -n "$NS" xfrm policy flush
-+		;;
-+	esac
-+	allow_policy_gone
-+}
-+
-+run_test() {
-+	local family=$1
-+	local mode=$2
-+	local name="IPv$family: send after $3"
-+	local plain
-+	local fails
-+	local sent
-+	local esp
-+	local ret
-+
-+	RET=0
-+
-+	setup "$family" "$mode"
-+	ret=$?
-+	if [ "$ret" = "$ksft_skip" ]; then
-+		log_test_skip "$name"
-+		cleanup_all_ns
-+		return
-+	elif [ "$ret" != 0 ]; then
-+		check_err 1 "a policy was rejected"
-+		log_test "$name"
-+		cleanup_all_ns
-+		return
-+	fi
-+
-+	start_sender
-+	fails=$(send_datagrams 1)
-+	check_err $? "the sender did not answer"
-+	check_err "$fails" "the datagram through the allow policy failed"
-+	esp=$(sa_packets)
-+	check_err "$esp" "the allow policy did not apply"
-+
-+	remove_allow_policy "$mode"
-+	check_err $? "the allow policy was not removed"
-+	if [ "$mode" = expire ]; then
-+		# An IPv6 expiry invalidates the routes from a work item
-+		slowwait 5 sent_encrypted
-+		esp=$(sa_packets)
-+	fi
-+
-+	fails=$(send_datagrams "$COUNT")
-+	check_err $? "the sender did not answer"
-+	if [ "$mode" = flush ]; then
-+		sent=$((COUNT - fails))
-+		check_err "$sent" "$sent of $COUNT datagrams not blocked"
-+	else
-+		plain=$((COUNT - fails - $(sa_packets) + esp))
-+		check_err "$fails" "$fails of $COUNT sends failed"
-+		check_err "$plain" \
-+			"$plain of $COUNT datagrams sent in plaintext"
-+	fi
-+
-+	log_test "$name"
-+	cleanup
-+}
-+
-+for family in 4 6; do
-+	run_test "$family" delete "policy deletion"
-+	run_test "$family" index "policy deletion by index"
-+	run_test "$family" expire "policy expiry"
-+	run_test "$family" flush "policy flush"
-+done
-+
-+exit "$EXIT_STATUS"
--- 
-2.56.1
-
+Konrad
