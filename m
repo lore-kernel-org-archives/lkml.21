@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.16.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816842;
-	b=e9cpMvPlEq+aHuXjesJmE7AtMGBYIvoZXORU5SuhVm7w6Li6K00jQZJCC3rIGEuJAjFH
-	 Aa0Z/BJQ12+87MHm8oHxzvlK3hgw0+GO7bdktwoCYyWziyl25JHidoxgxMvgPmS5Vb5Dc
-	 daxhQa1DLy4A4K65E0q63+YpapwcI32IODO6//A/9MekFF9CsvDoDj4HfDcrDQO4Aa3HQ
-	 FboUTPmEz7tDTO+I9c9t3V1aKHqfHG5Rh25bRiznsc4jCHJZrjyDZqVUBANlmD3hUbr0U
-	 ssqX2C7M3IKfY+iEdx2XTMuZ/4QIdefQtkm0CyTp398OwlRqGSDl3J2MtF/D5v20pyA==
+	t=1796816849;
+	b=E9ng6IzBknzPrbP4XTb+39Hc/XJcSzuI3nMjbriJDMwzqi7xlAMmQUSJLg0HaSEaOKfU
+	 egYgJI2O4UGQGbZmqk44pO5zD0/SZ33cnVmAsikd8P6UBPPp98Q9wUq31meTCb/fXt32j
+	 RQCX+osAXdBgMjV6EXsrnT61aUhn1tulkc3hhyZ2UT9MQgQqG80jZE1waukezswifYaHC
+	 Cis8KOS8XldLBZKXpyvMzKJr6l35cB5LiH63TgejQFL7Am/1ueboFnxvT962munYQtXWi
+	 59Q60e6wiAs1FC2UFDTEV976IKMhsu8JxuJtdbxQPnltc+MJpQksmtdzXs7SwxuNcyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816842;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 X-PGP-Key:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=OgbYUR0g2/GqFKs2SJPI/i+Mjkm6068GjLiflTGNn0k=;
-	b=Sfd1jWIpeACgQ2e87hjY+NS0y2PgrOMqDcrR/MtkWEJFiPzPpihxGW+WmHlqvAJWmmIr
-	 NmImRhe0PtPqOo+xuaoyXv/2ekBAszLKDbRAYbcWpoks5trJOZkOND93TqWguuS+MtVlV
-	 d1dq9P0d8zbx+PzYLNhAOEXaF0USkYl/F/+9ziHG4vtf/s3BjD3a9bpokjDmcdqcDsLlB
-	 2eum1vN1oWdzOO4w90W/6MhsbrkffMbEy8HkI7D9C1OKF66BHsVgLYLMCQ7lObdRQWKwD
-	 vTlUdGV1k8TTIF2BeOe4+uE8qFD2kc8EIvxGYxhnzek4JGcidPgFhJU4PQd48W+Lnuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816849;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uCww1AXDrpmD/1pp5JCMN7zozrFE1EFXmu1MHyJSc5I=;
+	b=eHfqT37e6IVTjHp6pIzmji5hVnvyLW6XutMG8UN26074iCfhHVmtPwQeC+YUP/Wk65QC
+	 QedWW6OS5ZI5BofTd5+C+iJ8EMFBPgUkVpNJkEsfvsCQ2GOKrWkrlNdqp7hFfm4sfIZEJ
+	 zB2QzDw+zo4CHljuuTgutngvLTClXZ+m0aXzRzBmdmEty+wtGOi+v7sBTf6VII5o8pxqE
+	 qnkJhf136SxYwlBvmiGOfZY2ADWy73VYoNfahKjFT7QAAIIsBlgtmDjgBVLTO1gkgyL8P
+	 NZYu4QuNjrxy52C91Zx0YYj05N1jZT2L5oTYYBr3FukWI6fNFXdxak+mY5asmSeTm1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vbuFTEME;
-	arc=none smtp.remote-ip=91.218.175.80
-Received: from mta0.migadu.com (out-80.mta0.migadu.com [91.218.175.80])
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=SADQiT1I;
+	dkim=pass header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=LaLSTOWu;
+	arc=none smtp.remote-ip=104.30.16.76
+Received: from bg-hg.cloudflare-smtp.net (bg-hg.cloudflare-smtp.net [104.30.16.76])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67426606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:47:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67426606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB281606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB281606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vbuFTEME
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=1kogEVhsU4lIoOWM9te6L7dUqlDRrswuhzHwq0wJLhE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796816839; v=1; x=1797421639;
- b=vbuFTEMEtcjonsoS5dxfaHg376SE/R5CR33/HI6rn4LRaITt9UgUbzv0llLWjpdsRS18gsGU
- pD297TFkAMRpq3nRE2cPNY9wYGVJy/K5NMyJQZZa9J3oJMs5o3hLZ80FwJo00vYLX4q2bs3/oTk
- KCanjkfOdfhvQqMqPmU9fHAU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e960cdb693228a1c;
-	Wed, 09 Dec 2026 11:47:19 +0000
-X-Mizu-Trace-ID: e960cdb693228a1c
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 9 Dec 2026 17:17:12 +0530
-From: Jai Luthra <jai.luthra@linux.dev>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mattijs Korpershoek <mkorpershoek@kernel.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Yemike Abhilash Chandra <y-abhilashchandra@ti.com>, Pratyush Yadav <p.yadav@ti.com>, 
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, Rishikesh Donadkar <r-donadkar@ti.com>, 
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: ti: j721e-csi2rx: Stop DMA on failure in
- sd_enable_streams()
-Message-ID: <axk_hvHr7LwgxW9o@freya>
-X-PGP-Key: http://jailuthra.in/files/public-key.asc
-References: <20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org>
- <xhkdbzeuezsgo.fsf@mkorpers-koolstof.csb>
- <axk8wCmvNs-W7B6o@freya>
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=SADQiT1I;
+	dkim=pass (2048-bit key) header.d=cloudflare-smtp.net header.i=@cloudflare-smtp.net header.a=rsa-sha256 header.s=cf2024-1 header.b=LaLSTOWu
+DKIM2-Signature: i=1; m=1; t=1796816848; d=talkjune.com; mf=PGIxYXVqNGll
+	ZWF4cGJtamliYWR4Z2JvNnp0YXpxc3ZlaHJpdGtrbnBmcG5ybG51cmNvaHFAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:NrOdZ9AkI2fEGMawW06f+MWAV+cxY3FsSphjJk8dcvg9v094BjKL
+	5RyZ2o7HmGolio+9g20fF9vTqy50K6lMcaHIffY5FlxngM80kB6vnp+do6zqDTsHxSMw1CNV
+	mOJ065Gvjs5nX5WpSsHGdjK4pLy65zJLDk6ccsSW7A2NSlNBgs6O2K85eUl7qZVT4J90Q4oZ
+	lbfhXBEIye2AIUFlaBfOR5B8UHfx1p5KxEX53/A0ReRE/P08jHtE7qB/AjWly+/oWtWDx+ML
+	Uy+UsD7Mf3/OBvvci8osRm/Hhq+/6DBKoJurDFF1wWmkIRmUt6qjKtH7Zx613MoJfCirwSR9
+	/Q==;
+Message-Instance: m=1; h=sha256:v24/fylt0Tfl74dYrNuclkE5vtlbYx4mtI1DZXv/
+	y7U=:K5MMuoT5QEgOu9+DUtw2fuJpEmWO92L7JJwzU5sYpnk=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796816848; x=1797421648; bh=
+	uCww1AXDrpmD/1pp5JCMN7zozrFE1EFXmu1MHyJSc5I=; b=SADQiT1IN66AC8sqh7OoA6pdY/a
+	19N/48lbb5lti7im783MfyUOOh69R1a1fjhQYTe948sv0duh7T/Ot93zX1cVS97YrJasOt3elKj
+	jompdaveHU15NSFY4Xl4nHlPW/sqMbCETWE+C69l2/5toYvScpBtaCYPvreiZDlojdmsKiOoOif
+	BLqw+kqQcHr/Fzz2zOmZJ2BI0SEnEeY/mmJEeEeXc+e7SIkry7p0MPD3nj++ZsbJXSGweileC7c
+	wjc2vfU8GWeKy/SNXBzlWHtdMcwinr6n6cQInJ5AS3pAza2Aqzzi8Py8FldeQg4U/CUL6IJXHFD
+	Npkigjm798GkPcA==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-smtp.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796816848; x=1797421648; bh=
+	uCww1AXDrpmD/1pp5JCMN7zozrFE1EFXmu1MHyJSc5I=; b=LaLSTOWuJaaRB1SgOvPxc2NBtbR
+	u44Jzr1D0/6+Y9W5V8BDPcQwHFvX91rpGIWZlmKzFizw98zytejuzclHQPaaSmOfyMiFFWjrWFx
+	620iaExi90WuLBPeAVbE/joRo1wttrNQeLbkUGOjSWJeCBKtK4Gjp2w3mWBw+Olb43kWYZseYta
+	HxpWCtiDT+a+7ifaMFmgH2TZiPTpKKHAy/Acm2XIFzH9HMDcART4iG2DD18dvKhnwEuSYGeMRv2
+	EIdb4fokm9/dU7ZOPdVNpUnsVwq1cZyrIixx2IJlv0Pj/6p9jNoE32zJArbXy4LsRdF9MvSZK+8
+	mknmZMhIS0SKAiQ==;
+Feedback-ID: talkjune.com:5:5:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <DxEeQKDWrzNCkaCZiHwuriIndO4KvFQlKqnb@talkjune.com>
+Date: Wed, 09 Dec 2026 11:47:19 +0000
+Subject: [PATCH v2 0/2] dlm: check the lengths of recovery status messages
+To: "Alexander Aring" <aahringo@redhat.com>, "David Teigland" <teigland@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,171 +83,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6pwyt4ofqtfsndjk"
-Content-Disposition: inline
-In-Reply-To: <axk8wCmvNs-W7B6o@freya>
-
-
---6pwyt4ofqtfsndjk
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] media: ti: j721e-csi2rx: Stop DMA on failure in
- sd_enable_streams()
-MIME-Version: 1.0
 
-Hi Sakari, Mattijs,
+Two length checks in the DLM recovery code, for the status messages the
+nodes exchange when a lockspace is recovered.
 
-On Wed, Dec 09, 2026 at 05:06:12PM +0530, Jai Luthra wrote:
-> Hi Mattijs,
->=20
-> On Wed, Dec 09, 2026 at 10:57:59AM +0100, Mattijs Korpershoek wrote:
-> > Hi Jai,
-> >=20
-> > On Wed, Nov 04, 2026 at 16:24, Mattijs Korpershoek <mkorpershoek@kernel=
-=2Eorg> wrote:
-> >=20
-> > > ti_csi2rx_sd_enable_streams() configures some hardware
-> > > resources (PIX_RST and shim). It also marks the DMA as active.
-> > >
-> > > When v4l2_subdev_enable_streams() fails in that function, an early
-> > > return is done without cleaning up these resources.
-> > > This crashes the kernel when the buffer gets unmapped later:
-> > >
-> > > Unable to start streaming: Link has been severed (67).
-> > > [ 4492.749621] Unable to handle kernel paging request at virtual addr=
-ess fffffdffd829c388
-> > > [ 4492.762081] Mem abort info:
-> > > [ 4492.764862]   ESR =3D 0x0000000096000006
-> > > [ 4492.768606]   EC =3D 0x25: DABT (current EL), IL =3D 32 bits
-> > > [ 4492.773913]   SET =3D 0, FnV =3D 0
-> > > [ 4492.776956]   EA =3D 0, S1PTW =3D 0
-> > > [ 4492.780090]   FSC =3D 0x06: level 2 translation fault
-> > > [ 4492.784959] Data abort info:
-> > > [ 4492.787835]   ISV =3D 0, ISS =3D 0x00000006, ISS2 =3D 0x00000000
-> > > [ 4492.793311]   CM =3D 0, WnR =3D 0, TnD =3D 0, TagAccess =3D 0
-> > > [ 4492.798359]   GCS =3D 0, Overlay =3D 0, DirtyBit =3D 0, Xs =3D 0
-> > > [ 4492.803663] swapper pgtable: 4k pages, 48-bit VAs, pgdp=3D0000000c=
-58227000
-> > > [ 4492.810358] [fffffdffd829c388] pgd=3D0000000000000000, p4d=3D10000=
-00ffbf4f403, pud=3D1000000ffbf4e403, pmd=3D0000000000000000
-> > > [ 4492.820959] Internal error: Oops: 0000000096000006 [#1]  SMP
-> > > [ 4492.826602] Modules linked in: imx219 v4l2_cci ds90ub953 mux_gpio =
-j721e_csi2rx ds90ub960 cdns_csi2rx wave5 videobuf2_dma_contig videobuf2_mem=
-ops v4l2_fwnode v4l2_mem2mem videobuf2_v4l2 videobuf2_common v4l2_async at2=
-4 m_can_platform videodev k3_j72xx_bandgap ti_k3_dsp_remoteproc mc m_can ca=
-n_dev mc_evbase i2c_atr
-> > > onboard_usb_dev fuse zram zsmalloc rpmsg_ctrl rpmsg_char cdns display=
-_connector omap_hwspinlock ti_k3_r5_remoteproc phy_can_transceiver tidss ti=
-_k3_common omap_mailbox drm_client_lib drm_dma_helper cdns_mhdp8546 ti_tfp4=
-10 drm_display_helper drm_kms_helper cec sa2ul cdns_dphy_rx drm cdns3_ti rt=
-i_wdt drm_panel_orientat
-> > > ion_quirks backlight dm_mirror dm_region_hash dm_log dm_mod
-> > > [ 4492.887132] CPU: 3 UID: 0 PID: 1457 Comm: yavta Not tainted 7.2.0-=
-rc1-00371-g40ef2669cb4a #86 PREEMPT
-> > > [ 4492.896417] Hardware name: ti Texas Instruments AM69 SK/Texas Inst=
-ruments AM69 SK, BIOS 2027.01-rc1-00132-gee9fc27f2a2a 01/01/2027
-> > > [ 4492.908128] pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT -SSBS =
-BTYPE=3D--)
-> > > [ 4492.915071] pc : __zap_vma_range+0x5c8/0x1500
-> > > [ 4492.919427] lr : __zap_vma_range+0x5bc/0x1500
-> > > [ 4492.923770] sp : ffff800087c438e0
-> > > [ 4492.927070] x29: ffff800087c439e0 x28: ffff800087c43aa8 x27: 0000f=
-fffb720c000
-> > > [ 4492.934189] x26: ffff00080dfd2060 x25: fffffdffd829c380 x24: ffff0=
-0080dfd2060
-> > > [ 4492.941307] x23: 000000068a70efc3 x22: 0000ffffb720c000 x21: 00000=
-00000000000
-> > > [ 4492.948427] x20: ffff800087c43a58 x19: 0000ffffb72f9000 x18: 00000=
-00000000000
-> > > [ 4492.955545] x17: 0000000000000000 x16: 0000000000000000 x15: 0000f=
-fffb72f9000
-> > > [ 4492.962663] x14: 0000000000000000 x13: 0000ffffb7eacfff x12: 0000f=
-fffb70fe000
-> > > [ 4492.969781] x11: 0000ffffb7ea1fff x10: 0000ffffb7e9ffff x9 : 0000f=
-fffb7ed9fff
-> > > [ 4492.976899] x8 : ffff800087c43b28 x7 : 0000000000000000 x6 : ffff0=
-0080a621dc8
-> > > [ 4492.984018] x5 : 0000ffffb720c000 x4 : 0000000000ffffff x3 : 00000=
-000000000ed
-> > > [ 4492.991137] x2 : 000000068a70efc3 x1 : ffffc1ffc0000000 x0 : fffff=
-dffd829c380
-> > > [ 4492.998255] Call trace:
-> > > [ 4493.000690]  __zap_vma_range+0x5c8/0x1500 (P)
-> > > [ 4493.005035]  unmap_vmas+0x54/0x11c
-> > > [ 4493.008426]  unmap_region+0x84/0xe0
-> > > [ 4493.011903]  vms_complete_munmap_vmas+0xec/0x1e0
-> > > [ 4493.016506]  do_vmi_align_munmap+0x164/0x1a0
-> > > [ 4493.020761]  do_vmi_munmap+0xa8/0x160
-> > > [ 4493.024411]  __vm_munmap+0xa8/0x130
-> > > [ 4493.027887]  __arm64_sys_munmap+0x20/0x3c
-> > > [ 4493.031883]  invoke_syscall.constprop.0+0x40/0x108
-> > > [ 4493.036662]  el0_svc_common.constprop.0+0x38/0xd8
-> > > [ 4493.041351]  do_el0_svc+0x1c/0x28
-> > > [ 4493.044653]  el0_svc+0x20/0x78
-> > > [ 4493.047700]  el0t_64_sync_handler+0xa0/0xe4
-> > > [ 4493.051870]  el0t_64_sync+0x198/0x19c
-> > > [ 4493.055522] Code: 97fffe63 b94013e3 aa0003f9 b4002d40 (f9400400)
-> > > [ 4493.061597] ---[ end trace 0000000000000000 ]---
-> > > [ 4493.066226] note: yavta[1457] exited with preempt_count 1
-> > > [ 4493.071790] ------------[ cut here ]------------
-> > >
-> > > Implement proper clean-up on error handling to avoid this crash.
-> > > Also fix the error handling for media_entity_remote_source_pad_unique=
-().
-> > >
-> > > Fixes: 3ed9c0a1fdba ("media: ti: j721e-csi2rx: add multistream suppor=
-t")
-> > > Signed-off-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
-> >=20
-> > As you are listed as a maintainer for this driver, do you have any
-> > feedback on this patch?
-> >=20
-> > I understand that times are busy.
-> >=20
->=20
-> Sorry, this got lost in my inbox, the fix LGTM.
->=20
-> Reviewed-by: Jai Luthra <jai.luthra@linux.dev>
->=20
+Patch 1: the DLM_RCOM_STATUS_REPLY of the low nodeid carries rf_num_slots,
+a 16-bit count, and dlm_slots_copy_in() walks that many entries without
+comparing the count to the length of the message. The reply is copied
+into ls_recover_buf (4096 bytes, room for 251 slots), so a reply that
+claims more slots than it carries reads past the message, and one that
+claims more than 251 reads past the buffer, up to about 1 MiB with
+65535. If an entry there holds a member's nodeid, the 16 bits after it
+become that member's slot. In addition, dlm_slots_copy_in() previously
+read rf_generation and updated ls->ls_generation before checking that
+h_length covers struct rcom_config or validating num_slots and the slot
+array length. The patch checks h_length against struct dlm_rcom + struct
+rcom_config before reading rf fields, and validates num_slots and the
+slot-array length before updating ls->ls_generation or walking the slots.
 
-The logs are a bit too verbose for a commit message, but I guess the bug and
-fix are easy to understand without the log.
+Patch 2: receive_rcom_status() reads rs_flags of a DLM_RCOM_STATUS
+request from a node with slot support without checking that the request
+carries the 16-byte struct rcom_status, which is four bytes past a
+48-byte message. This one is minor: on a node the bytes are whatever
+follows the message in the receive buffer, and they only decide whether
+the reply carries slots. It is in the series because it is the same kind
+of check.
 
-Sakari, could you drop those lines when applying, or should Mattijs repost a
-trimmed version?
+Both need a message from a cluster node, patch 1 from the low nodeid.
 
-> > Thank you for your time.
-> >=20
-> > Regards
-> > Mattijs
-> >=20
->=20
-> Thanks,
->     Jai
+Tested with KUnit tests on UML with KASAN (mainline 007722b8211f; member.c
+and rcom.c are the same on dlm/next). The tests build status messages
+the way a peer sends them, in buffers of exactly h_length bytes, pass
+them to dlm_receive_rcom() and then call dlm_slots_copy_in() as
+dlm_recover_members_wait() does. Without the series a reply that claims
+252 slots gives a KASAN slab-out-of-bounds read at offset 4096 of
+ls_recover_buf, a reply that claims one slot more than it carries is
+accepted, and a 48-byte status request from a node with slot support
+gives a KASAN report in receive_rcom_status(). With the series these are
+rejected, as are replies truncated before struct rcom_config and replies
+with zero slots, leaving ls->ls_generation unchanged; replies that carry
+their slots (up to the 251 that fill the buffer), 64-byte status requests
+and 48-byte requests from nodes without slot support behave as before. I
+have not tested on a running cluster, or with gfs2. The tests are not
+part of the series; I can send them.
 
-Thanks,
-    Jai
+xuehaolin's "[PATCH v3] dlm: fix out-of-bounds read triggered by short
+rcom messages"
+(https://lore.kernel.org/gfs2/20261207020409.1423117-1-xuehaolin@uniontech.=
+com/)
+rejects rcom messages shorter than struct dlm_rcom (48 bytes). Patch 2
+is about the 48 to 63 byte status requests that check lets through, and
+patch 1 is in a different place; both apply on top of that v3.
 
---6pwyt4ofqtfsndjk
-Content-Type: application/pgp-signature; name="signature.asc"
+Changes in v2:
+- Patch 1: check that h_length covers struct dlm_rcom + struct rcom_config
+  before reading rf fields, and validate num_slots and the full slot-array
+  length before updating ls->ls_generation, so rejected or truncated
+  replies do not mutate lockspace state (pointed out by Sashiko AI review).
+- Patch 2: no changes.
 
------BEGIN PGP SIGNATURE-----
+Link to v1: https://lore.kernel.org/gfs2/Alq1u0x0JkKRdSo2A6gzNMd0RPQozVJCBL=
+3X@talkjune.com
 
-iQIzBAABCgAdFiEETeDYGOXVdejUWq/FQ96R+SSacUUFAmsZP78ACgkQQ96R+SSa
-cUV4uA/+PR5k7jpugpa99ufymvu1rm3YJKFK/xsj9Shx5nkjzB7KkH2FNKpLjRJc
-SphUYE2pby5pKpIevyPwo03F/qXmq3afFuyW5+bZtEeaA0Y+xGOSk4St9hjzTIVL
-za2aqq9A37wyWkPfceRfy2/j3i3/608gGZSiyGSYotZJ4t4kAp5ZRnuyxmj5SMzD
-o3Q+gcIPcNgscBoLj17hbPn+VUUu/CokmSgEvXx+4yCGPReZEiIUI63ZZhV8QSvQ
-ODkshIkWrzhVbeby1sGm2bFjCHHA5D9KyalRj+rXSIGcxvspSkr+833AbLJJ5glE
-ElLb5HprWswUT/DUkznRUYeZ1el+/y1liiqRuDpKZPegdY2fFJQ6m4XvBl9loUCO
-vyEKQH0JmccuOf43cTqG1Yyx/y89CTl+ZN1hL4g/EU+6rQTTdkKAtMtxCK8hLkpB
-jtLYQgkderiz6UMlxsJNuZJjVBuUxu9fb+37eYMc4kfGKwoO7gYdeyom7xUmLtnp
-58PryCggJOj270Uc1iRdNQ8CS6PfmU5GsrdDAeJSis3/cTZKpEaU44cehnw6bUnN
-mEMQ1JDlX7e9IZZp5VpAO6jFGGft3pXSbX2O/Wl+mUlouLSfrgruZGgRPYGVLOdU
-ZmomdMnW6YYO0NsAhnP2duXjyNQ2enkxZr50rgFSbGn+44OiFTU=
-=4uOB
------END PGP SIGNATURE-----
+Found and written with an LLM coding assistant.
 
---6pwyt4ofqtfsndjk--
+Mar Dominguez (2):
+  dlm: check the slot count of a status reply against its length
+  dlm: check the length of a status request before reading its flags
+
+ fs/dlm/member.c | 27 +++++++++++++++++++++++----
+ fs/dlm/rcom.c   |  6 ++++++
+ 2 files changed, 29 insertions(+), 4 deletions(-)
+
+
+base-commit: 2096d60cea2b494e82e5cdace108b61392307ff9
+--=20
+2.53.0
+
+
