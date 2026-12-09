@@ -1,55 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796822700;
-	b=nBKZQJZk/NvoHQtdestx7bqvl7ExPaxPdgDThdMhVhnU/TJvDR/fT4rEq5f+P+IGZcEG
-	 p2IWt35lh0A1YmHpihqDNUnjb11MkVnkAyaFsC9fmhDiCJmtXk9XqK1WHvxQutEUyeSwN
-	 8beOFMS1xaQCdpoaLYkZvQNFQrgJJFLv4JmC5+63SB1Pgrtng2Ry8ev0l/L6OzC7CgHo/
-	 5IBkdnUXJHjKyKQUtLVyLTjKfDFc8X6oQraqFMxpFZ7VnpdudSsHt4pt3d7/HorlQnMZQ
-	 UGHsxNIUjkw90A6SAqjLM61uRiG3uMRbgwzz0s2veTGr3vgmEpdqrn4MJHg//fLSv8A==
+	t=1796822744;
+	b=pj1yravTOZ8ACwblUAl2WLfpQBpOiaPOIZag+yMCHl51WkMtf2NJRPwSfvKbFuWV4xDj
+	 4vCr1N9a7C0kX+KSI9FGs6JV1A7hOZwcKBFtpIbPWFoHdUu3Wd1eQyh2b3dII4mt97BUW
+	 lN2B0wEHsP3xaSMiqmErjanHqfHl9TMKT0MhnlTCdVapJlmcJQ0dewCSU//nHR7GyuHIn
+	 9fxZHT/ZpmeE34PyfznS+CKivPlSj9t0qkSOnm3BnlvGFkuUrrfdiEPYC/st5J/XY0F6I
+	 8NNUt522HOvKT873yrfP8i8FCV+zeuTyx45YdVQoQgJdmihnD+2dfC07miE178AhlIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796822700;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=V8i+sigocVfbemB8QzAO5/bY0FqBMjuR7Thovt8fdEw=;
-	b=IXm9iRnhU63VesvufenG2jpOybp9BO4ywDBkfx7e9Vi3jBCbla8svDU4xw4wRCBxbaL3
-	 m+KMG6sBu9Y1kSk4F7Sf1BGEuxQSJg9T39qJhN2jVnueDrIiqNkQC7zDoKCSRisCRA2H2
-	 VBWjAz0ZWYqpfccbe4LvsEq8rzIpu34AOtC4pU3phWlWmTY0jmculSaufpzXXZIeOZ19n
-	 Ua4jFoj5PXYHSqtgGCP4vbLmo302vmNmMFC9CdG/pjAycocHKYY01bbYNbfnWeSiY2ya4
-	 74mapEDHbltQ3ojx8xR2ov+eJlVmlScHHBuqWIQvFngOpTGm1HsaQDvC8IrmiqeVZVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796822744;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak0OU2rTdM=;
+	b=LkjAkOruDQbLw5NCoKuN0WV/h3capngDIvFqXhJlNpWvA2MCv/un+yPTOBHllpViG652
+	 h1u+OmdaewtrkYUOFxSvVzcDgpmiCGBsXnXwu2SsJ5g7F+sNeBU+hJwYS7ppUwgiT8cu4
+	 Y5Pftn3CsjR9V9xbpnNDxKlCl1rsiCuc3ugvF9+TVwl9qvMmYg2MExiU4Cg1+nEtKcv/1
+	 SWmLsZU/FsLLzJbFrsuneKifW/zZim73K/fE0NxEtbL//71Cj0Y3eZXEURQcXlknS7iUK
+	 K3bubPhG4KDqMTU0AHPwzWGRLyGY6O7hWScz8ZsQjplnMPF0DXkFLvVB2iH7zUvyMZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh+kRhDG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SMcbvUEr;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAVC2DeI;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A67606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31662606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31662606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jh+kRhDG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807F91F00A07
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:24:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796822699;
-	bh=V8i+sigocVfbemB8QzAO5/bY0FqBMjuR7Thovt8fdEw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jh+kRhDGIyXhqGQZr2e+Y7+qozNLS4Spd1SSpLP6Dri5t0UwRVt8kkwJMoyrjRQ5y
-	 CZ1U40LdCjPqsqYOfSxZi/uA8Yt1/Zb6Bg3BVqpEN4pc0FwKQXYUhJI/eNA8oefqHW
-	 BDV3M7yct84w15sG4Atm87NbWZCGOtzSHXz6Mj5YJaZ8424U4ko2GRGK8UE3BtcBdw
-	 iuPqqxwGZlr4pp7t6oiHdMsxyvWYMYnE9Ske161CS6hL4ac5BiA7CwRHG3X5fPyAdS
-	 /iTJM1/r5SqGN1g7PU+sjPh6Z2G9nxKVlWDAmmqkfM2klxg9AMDJFqNE9mdugXxciV
-	 9QqvKlSPak/NQ==
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c3a7a72f4fso578089e87.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:24:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEYheRC5cF51r+0N5prML9vmlhIobXBJBfmDwANvY73FFsiWxixQykTXOyiXsnLeHFh7MeuQ8hPdiEorpA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF8hi4GzOX9o4b37LUFCywxLomz3lTVEuDQN/3SoPXRAZtrORT
-	35DedP3bWkmvSFGJu3ptNBa8zN4hWhtKr4iM+xnb+K5BlFtsrrOvjfyCBQim2COV4uN+yDxu2lM
-	nLyGg2MqnxFwdEGyXqi4zbUn6xymb+bA=
-X-Received: by 2002:a05:6512:308e:b0:5c3:a38e:cb03 with SMTP id
- 2adb3069b0e04-5c3b4bb2d5bmr701445e87.18.1796822697953; Wed, 09 Dec 2026
- 05:24:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SMcbvUEr;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fAVC2DeI
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASGHD2324392
+	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 13:25:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak
+	0OU2rTdM=; b=SMcbvUErDAc37/QA/2RKIup7brQP2EtyQhNIHJXlE4euZ7iZ+68
+	X7d4gay1a4TzNiDwGZDsMVLD/sE6xMKlnZcrtc5Aa2EmRE7BpdyVyV8IGNMZbHK2
+	THZFIsQDLIjYIKH4T4cTfh+0lahwp5CULk/JPqVSaIynqPVYFNpS5wJrGZOo3WZ0
+	uBimwJMpyYtLu9MfOpoItBwfaMtW0ziF7DJDMUbLMNuL4UnXV1AHIG2QiOWnPjpc
+	tQWfItJnR3n/69kOewBtk0eUKQdu938EkECKYPBWL4bcQbX85+2zE/BS47SXpb4b
+	v+k+rGbMKOnPLXfDc1DPA8Pb/kGx15rHiYA==
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf2amhf46-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:25:43 +0000 (GMT)
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-921e4a71d6cso17233126d6.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:25:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796822742; x=1797427542; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak0OU2rTdM=;
+        b=fAVC2DeICO1oYxdXWuesfx2nZ7ydtawTHVhkXXOu3nB4THWoDMvOtdvAM5d3HLzDJq
+         AoRzBMoH8n0m0OZnd0aRCBf4wFY1P9U+zz9sj4VI4whtniS6OsPNBibwm0uB7NrKx86B
+         8pKnVDrQ1mSecIjbIYyqhmUam08fCKclt6oyFQMVGVmzc/DLnpn0vsldIVG69i0UobFC
+         P3bgwUz1kYgTQzZDUkFlwsES6nX66XT6ebkA+sTRh2gM3PRm0jF9zwQ8patnK25GKUyZ
+         ByTlOjWoIGnsF3ev8qaYQl+J1d8xmZfmd3lQs90sp/NkmW1da818Ca0C/p3tG3Xt+aV+
+         FlaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796822742; x=1797427542;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7AE/hwX9Rpjwsm6l8TCr+ZEGFFx0SRSuaak0OU2rTdM=;
+        b=EY6j8zosnazJoq50keQBZUXfQ4iazclXOcosc9gO3iAPdH6iJhBr6nn5XDFaTRP3/B
+         XBHbyuLYVYbfB7+EEqUzyEz1uEdVsjDxmTgqa6NIxlK0dtMZLf+2nI8C+cBlXJcRkVVJ
+         URudJJkR8sJWu4+wp4Dey/UfADm7ogGgUGJEOBO5KWyxy6vbPJisB9+doACCKP0TmDIb
+         kcELSuAzB4LeqIFst/PpkXlRUSoghryD815omC+xJu+B4RQkns8H8RzKbaI0C97GJ+5G
+         qEjCo6ymDnQqresJTb3dBYj5IcUYLUBMVWCQeEA7vCFY5ms/5fHwmxf9rGps0sxxNfAy
+         83gw==
+X-Forwarded-Encrypted: i=1; AL+hErGcPjJAiN99vg2hsmIETiglsDeqF4HHu+5KCyE4Q1xGWnlVsBEW7COoo7gSiRf9b62mhR3fOyp02+cAKRA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ibrCEw8XzAlGOhcyT9z62QzWvkqLs3gsujWGmX2BOq3WsGyw0
+	OPwGOV6x4MEPBMIkoahE142Af0fJjHt6gaiYFE8dUyPlqIakYS8UmIIYxs0e5pae0hKJ5YD+m4B
+	gWinRxDV8+X6+3uCqnOUHYmC8g7zWprERU6a2f9G6qb4WMk6JhIW8qvCs0ddRBTUPXJgaqV2k/9
+	I=
+X-Gm-Gg: AZFdTZcCNZDx5iqfVBQOCIH5RclaLbtEHet+ihIUmTP7vqvlseEVgrcuIdWyWF60A9k
+	JYyMoGnvzNe3Fg2PwSSenqE1vH4/W038zGlXvk2strqPgQnkw3z5FjPPDMbeSSV9djufgljEeUm
+	RosQBCPn+KbGUDUK3ccOTNA9AlZaE7iFFnk9krVqGjdRDCunY7PMgCzz1LqSdHrN05nZvwdZXea
+	GVAO9Rm9fAXImJETXK7VwH8VKu6OllJXHh+FQMm5TfjoJDZPuRy63+pjkKae5eIVZMtxpM9Q7es
+	Oj6z3gd2h88rdkv+vwvnvwOf+2/SoFAi+b1lWVLQRLpsCDaXokDsO7rB88xV0te0exlFwxkNti0
+	3JuA0MFiXdrGN2nithHqo1l6SLPK+3F6LPEpNgZoafshc6JBEjG2oToIp9vbSp/khMI2HWv+BKE
+	CI3iAYYzeSPGwqQTfxpq5ZUda9+cwJkLk=
+X-Received: by 2002:a05:622a:258d:b0:535:84e7:59c9 with SMTP id d75a77b69052e-55e7d6dc859mr32860981cf.0.1796822742245;
+        Wed, 09 Dec 2026 05:25:42 -0800 (PST)
+X-Received: by 2002:a05:622a:258d:b0:535:84e7:59c9 with SMTP id d75a77b69052e-55e7d6dc859mr32860631cf.0.1796822741698;
+        Wed, 09 Dec 2026 05:25:41 -0800 (PST)
+Received: from uffe-tuxpro14.. (h-178-174-189-39.A498.priv.bahnhof.se. [178.174.189.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66630454sm678873a12.7.2026.12.09.05.25.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 05:25:40 -0800 (PST)
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+To: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev
+Cc: Geert Uytterhoeven <geert@kernel.org>, Brian Masney <bmasney@redhat.com>,
+        Ulf Hansson <ulf.hansson@oss.qualcomm.com>, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
+Date: Wed,  9 Dec 2026 14:25:23 +0100
+Message-ID: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,114 +123,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208195732424zyGzfhOMSB4-jQm4y2Ac2@zte.com.cn> <20261208195746503ELuv9mAP0O4BIZSHwMmVi@zte.com.cn>
-In-Reply-To: <20261208195746503ELuv9mAP0O4BIZSHwMmVi@zte.com.cn>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 9 Dec 2026 13:24:21 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4c-+=rSWdZCw9pyCA2QZojYLykvSijX1_e9-Dhf6xmbQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qrWLW7j3Q-8abInQ1SbbZhCow5FO635_TTV0LYrSlhNZG3hnlKvmhoBeo
-Message-ID: <CAL3q7H4c-+=rSWdZCw9pyCA2QZojYLykvSijX1_e9-Dhf6xmbQ@mail.gmail.com>
-Subject: Re: [PATCH 4/4] btrfs: return success when the waited subvolume is gone
-To: shao.mingyin@zte.com.cn
-Cc: dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, neelx@suse.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: kygrH9-9wA19cYVInyPY7tInvdhv8XVd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX7KH5OyP519P1
+ A/qx/1ZTGQgpUA3uLUahfZgVihS+S1ytbMH33tpwYAwUrxMeuRCAD86yyxSMSBr2W1W+JEhAl/W
+ n/6ZVe91gYX9L81BKm0unJtoNdkG5ljhr42ZQflTI12yi5qSMPpwLTSwh+ynxMKHrwzrWP5DMVB
+ XORNY95v0reF/MnvAHDHAQENnn8XjF3tkfBN+0/sJpou0ZJjkcjmYkSjU+qA7LahtfnoOP0zVY8
+ Nz/8PW4sQdcpQtIIZbgK/qaGXVriXuemA8BRgt//eVJgMHt6r8aYYWg6QSvvT52A9T78M6t6kyR
+ lT24GJH+6IgCIPnawpK8gOc+d0Fp4CtVZSLhZ7QCAWGQBmKA5/cJYowxM2vj6GYBbA63VJjRkUZ
+ tKiLwI07HWkC0Jfcbst1sYVfTSX/aNoKEMnicWd1yyewsBsG2IHCInZeysb0hcCoDOhsM0VHWZ4
+ Ey9P00q0lDJMdzrusxA==
+X-Authority-Analysis: v=2.4 cv=QYTzLcbv c=1 sm=1 tr=0 ts=6b1956d7 cx=c_pps
+ a=wEM5vcRIz55oU/E2lInRtA==:117 a=h7aNHqOhPKB91FvYUefsSA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=ewWVJuhxEyt0jBo2YUoA:9
+ a=OIgjcC2v60KrkQgK7BGD:22
+X-Proofpoint-GUID: kygrH9-9wA19cYVInyPY7tInvdhv8XVd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX2dNYXzYIK3Ym
+ h5g2tO7kPgC3i5kRKA8j8rcZL9oV98vUx7JgxiDE7L7VjK5EZuISODN06nY4b4OhI75ONGPCizM
+ gqjeryRHVs5kXk9+FsPXmzwy4xjcj/g=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 impostorscore=0 spamscore=0 clxscore=1015
+ priorityscore=1501 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090050
 
-On Tue, Dec 8, 2026 at 11:57=E2=80=AFAM <shao.mingyin@zte.com.cn> wrote:
->
-> From: Shao Mingyin <shao.mingyin@zte.com.cn>
->
-> BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE is meant
-> to block until the cleaner drops the deleted subvolume and then report
-> success, with the waited subvolume id copied back to user space.  The
-> branch that does that checks `wait_for_deletion && refs =3D=3D -1`, which
-> can never be true: `refs` is initialized to -1 and only set when the
-> root is found in fs_roots_radix, and the `!root` case returns -ENOENT
-> before the check is reached.  When the root is found, `refs` holds the
-> value from btrfs_root_refs() and a subvolume queued for cleaning has
-> refs =3D=3D 0, never -1.
->
-> As a result the ioctl returns -ENOENT after the cleaner is done, which
-> is indistinguishable from a subvolume id that never existed.  This
-> breaks the main use case of the ioctl: backup applications delete a
-> subvolume, wait for the cleaning to finish and check the freed space;
-> they get an error instead of success and cannot tell a completed wait
-> from an invalid id.
->
-> Return success when the waited subvolume is gone, and keep returning
-> -ENOENT for an id that does not exist when no wait was started.
->
-> Fixes: 6c83d153ed86 ("btrfs: add new ioctl to wait for cleaned subvolumes=
-")
-> Cc: stable@vger.kernel.org # 6.13+
-> Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+While working on fine grained sync_state support for genpd I stumbled over a
+couple of related problems around how the driver core manages the devices and
+the corresponding lists for sync_state. This series addresses there problems.
 
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
+More details are available in the commit messages.
 
-I will push this to the for-next branch soon, thanks.
+Kind regards
+Ulf Hansson
 
-> ---
-> Tested on QEMU x86_64 (TCG, 1 GiB, 2 vCPU, panic=3D-1) with a 2 GiB btrfs
-> image created by mkfs.btrfs 5.4.1, using a static init as PID 1 that
-> creates a subvolume, fills it with 8000 small files so that the cleaner
-> has work to do, deletes the subvolume and immediately calls
-> BTRFS_IOC_SUBVOL_SYNC_WAIT with BTRFS_SUBVOL_SYNC_WAIT_FOR_ONE:
->
->   base:  waited 32.7 s for the cleaner, then ret=3D-1 errno=3DENOENT
->   fixed: waited 31.7 s for the cleaner, then ret=3D0
->
-> The elapsed time is spent inside the ioctl (1 s poll interval), so both
-> runs did reach the waited-then-gone path; the subvolume id and the payloa=
-d
-> were identical in both runs, each run used a fresh image created the same
-> way.
->
->  fs/btrfs/ioctl.c | 21 ++++++++++++---------
->  1 file changed, 12 insertions(+), 9 deletions(-)
->
-> diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-> index 570f794..8f2a32d 100644
-> --- a/fs/btrfs/ioctl.c
-> +++ b/fs/btrfs/ioctl.c
-> @@ -5177,20 +5177,23 @@ static int btrfs_ioctl_subvol_sync(struct btrfs_f=
-s_info *fs_info, void __user *a
->                 up_read(&fs_info->subvol_sem);
->
->                 /* Subvolume does not exist. */
-> -               if (!root)
-> -                       return -ENOENT;
-> -
-> -               /* Subvolume not deleted at all. */
-> -               if (refs > 0)
-> -                       return -EEXIST;
-> -               /* We've waited and now the subvolume is gone. */
-> -               if (wait_for_deletion && refs =3D=3D -1) {
-> -                       /* Return the one we waited for as the last one. =
-*/
-> +               if (!root) {
-> +                       if (!wait_for_deletion)
-> +                               return -ENOENT;
-> +                       /*
-> +                        * We've waited for the cleaner and the subvolume=
- is
-> +                        * gone now.  Return the one we waited for as the=
- last
-> +                        * one.
-> +                        */
->                         if (copy_to_user(argp, &args, sizeof(args)))
->                                 return -EFAULT;
->                         return 0;
->                 }
->
-> +               /* Subvolume not deleted at all. */
-> +               if (refs > 0)
-> +                       return -EEXIST;
-> +
->                 /* Subvolume not found on the first try (deleted or never=
- existed). */
->                 if (refs =3D=3D -1)
->                         return -ENOENT;
-> --
-> 2.27.0
->
+
+Ulf Hansson (2):
+  driver core: Fix race between sync_list flush and driver cleanup
+  driver core: Fix use-after-free for devs in the deferred_sync list
+
+ drivers/base/core.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+-- 
+2.43.0
