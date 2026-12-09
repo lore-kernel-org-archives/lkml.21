@@ -1,47 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.91
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796799398;
-	b=BS/TCaFIs3Bkq6WqnQ+y3+7Yka2lRPtJXiXHJCxgSp/ygqECtVXPTFdX3nz88vhkrWps
-	 FixlEVpbE+l3PhKqrEP4VdDd/ZxCozju/E/5PxjTtOs0k5jtHaTUKM2IbANMmbrLnXO71
-	 6QWK3RjWOixCDTXloy+gqjdnz+STtTPzBnc7swe81kjcbhZ6ooLo9Q3QNX0EqfR8K8vD7
-	 CDmXA32r7WQvVMe48XsXKjE5uuA2mv9GcPJtQ52ERU7y27n6W1pZwmAixB+4YrRm6MLYK
-	 1Jr4rttYMZYnTFgvB3o2tTKSRoP2bQpiaoOKsSnhfLjUe8OF+ho+rlP8NC4Gcx0l+Nw==
+	t=1796799400;
+	b=O24NRSmP3sVD4xO9uwn5Vc+hUq3PUfWAD7ap7YoykIrcnBbj6ONlxEpabTv6kUEyShQt
+	 7O1KlOdB0O4oXBMvV3MRDNw1fBoOCjvCGoPanjAu2XYHZlcTdSRN89rsJuW41fHc9kpX+
+	 E3lY0nEQy/VKFziuwkpDnYk2Mp4gAnLHR5Bk2PyKncBN5QVCu2kOIYM+CgLY5OhAJIP8U
+	 rMSnFlcyY5vTiVA/qUlH5W1pLtwDpVRFB/0gwsQs5NhTQLckPX33eQxIW0iAz/xq3oURT
+	 pu6Ck7caRamK3ShJbSdfOt1cfsS2jNui6XyRh5tr3f5qkjZyCdLxlVYwbETb24qFlzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796799398;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HXlcznH6lMwKcXSAti+7uG5wiFRd042GQb42BK2uxrM=;
-	b=evi8RbB0zk8KbIK/0xPvUir9/5ddeTqpwA1RuN+JO8Ns1pk3n9Zoi7zdSC/UtOjitTjB
-	 nbOckzEEXS9TKe3KVpPbsJXF4OMFou6fbY5Pjv46m3nCuXodaCucYHt8DwvB9OwZULKVJ
-	 6+fnQjVbb4Cyd+oynadBsskKXrRSIHXy5bltqHxUbXQGURQvZzEsyki24McIfKSrH13mr
-	 npmA4a5DReneIopopVofwM6AJFMZzje7Q32Bw67dCcmnhnTl8ggADYZn5dxadoDX3ZlNb
-	 u8WZfSqqSstoKR3p9oXhjTDaq7VMAbyDs/WVETsY5o7vEveJX5CkNF/l744CULErWwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796799400;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=ws02ioiaJ4ADY+JWy5NUnVSxHYNqfBzDNc3ectoFT4Y=;
+	b=oNZcDDit0ofpxJAanZMHN58arrPPSZT2+s62aHWgiMEwTutzJYkppZ1UX+WptR8r16hr
+	 ztnYo8IOOiQYygbYj35cnwoDSDQBMJ146RY5MsqxWofznGe5bfEyvGVmRvDh8YpZVx2tC
+	 N7RaQ/5Q8jt4kSExAShQTh91U7dUp3Hl+wMPsGiDeyIbMyLYZpfMRCLUeXJ5ckBazWSn9
+	 IfxzeZg79JOO6hNbM42WU3QrqwnNUeoGI6/z9u+QhbFxqhCeKCcYWuFYD+WqsnW8B/lIG
+	 BYgwbUVkM3gmwEwPsZ0Xb2JKsEpt/xPbXkPGWFicyGwrGy63ZE5vtbDn67PMY0s0oow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEDSdZep;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=chrispinetinega.com;
+	spf=pass smtp.mailfrom=chrispinetinega.com;
+	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=TR5p0Id5;
+	arc=none smtp.remote-ip=198.54.127.91
+Received: from out-zbxj-a91.jellyfish.systems (out-zbxj-a91.jellyfish.systems [198.54.127.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71AEC606A31D;
-	Wed,  9 Dec 2026 06:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9486606A680
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9486606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEDSdZep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6FD1F0092B;
-	Wed,  9 Dec 2026 06:56:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796799398;
-	bh=HXlcznH6lMwKcXSAti+7uG5wiFRd042GQb42BK2uxrM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VEDSdZepKShClOJLiSymUd2XvnrTq5RAR0ox/iVCrhIYJU3zIPhUFO8gIOX+mKQ7I
-	 hNmrSHw3IdXiRp9h0bGAzgY254D0NC7dSVLf+OfseFdBd0EUjNjufxczkluVwcYNu5
-	 PjenHJKQMO046vevQz/um08qZ38CHUsZqZPIrqJhQHfFEwXRT4dGN7PlBLui8S6lC9
-	 5873YHT2xr2VHD88xm4wEekZA+sl8rcTi8ydpq2Nl/CXXKNDzXTLF8SLDrB6IGEsra
-	 5meAzEoypK2HQqgUYbuYhsUrHkpiXgcM0hFnHKSjpg6nfqfLMLcoV2H4YWhl2/73r3
-	 QGQvmoWhb8wRA==
-Message-ID: <1a4a36df-034e-4212-8d51-fdfc71a55383@kernel.org>
-Date: Wed, 9 Dec 2026 07:56:33 +0100
+	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=TR5p0Id5
+Received: from mail.privateemail.com (unknown [62.8.90.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.privateemail.com (Postfix) with ESMTPSA id 4jkmpG1gtrz8sWQ;
+	Wed, 09 Dec 2026 06:56:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
+	s=default; t=1796799384;
+	bh=ws02ioiaJ4ADY+JWy5NUnVSxHYNqfBzDNc3ectoFT4Y=;
+	h=From:To:Cc:Subject:Date:From;
+	b=TR5p0Id5nDeVkXfFzGpwsj3A1u58DkK6Hqc3+I7pp7U2jVRRgvZtB9fZxQj+w456r
+	 fCorZMgYIXm8gnGoohtufZj4ay6Ux7C5NrNMIKYkgSq1Rq1JXworUR6NTP3JLIAJ0E
+	 cta5YCZykMYGLS8H4vy9wwdg1EBJdzkQMUsZeXe9RfgR0buWEfh0JpwEkyPZAiKBuL
+	 H4NJrbZpf/4TgHtMLEKbWUfS4iTUhZATrJ26uXY0VCu/3k2eQ2ivPURujTyojGiPPQ
+	 CL2Ccb2Iowz9CfGFuyoxTKTdqY2CDnfM40x5QRbe3aUELwLM1j+F0kZZ86RjJaVNxR
+	 Oe3cLPg9XECpw==
+From: Chrispine Tinega <dev@chrispinetinega.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-remoteproc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chrispine Tinega <dev@chrispinetinega.com>
+Subject: [PATCH v3] rpmsg: char: Drop messages that arrive while the device is closed
+Date: Wed,  9 Dec 2026 09:55:51 +0300
+Message-ID: <20261209065551.1292545-1-dev@chrispinetinega.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,76 +68,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: defconfig: Enable PCM1681 and ADAU1977-I2C drivers
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-References: <20261209025642.233148-1-shengchao.guo@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261209025642.233148-1-shengchao.guo@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: dev@chrispinetinega.com
 
-On 09/12/2026 03:56, Shawn Guo wrote:
-> From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-> 
-> Qualcomm Nord RIDE and RRD boards use the PCM1681 audio codec for
-> playback and the ADAU1977 codec for Capture. Enable both drivers
-> as modules in arm64_defconfig.
-> 
-> Signed-off-by: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
+A char device bound to an rpmsg channel reuses the channel's default
+endpoint, and that endpoint stays bound when the last file is closed.
+rpmsg_ept_cb() keeps running and appends an skb to eptdev->queue for
+every message, with no limit. The queue is purged only on release, so
+nothing frees it while the device stays closed.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+An endpoint created through RPMSG_CREATE_EPT_IOCTL does not have this
+problem: it is destroyed on release, and messages sent to it while the
+device is closed are dropped by the bus.
 
-Best regards,
-Krzysztof
+On a TI AM62x whose M4F core sends about four 64-byte messages a
+second, kernel memory that cannot be reclaimed grew by 2.2 MB in the
+10 minutes the reading process was stopped, about 850 bytes a message.
+At that rate a reader that is down for a day holds about 320 MB.
+
+Drop messages while eptdev->ept is NULL, as the bus already does for an
+endpoint that does not exist. This also drops a message that a
+transport delivers from inside rpmsg_create_ept(), before
+rpmsg_eptdev_open() sets eptdev->ept, which was queued until now. The
+device is not open yet at that point.
+
+Hold eptdev->queue_lock (irqsave) around the check and enqueue in
+rpmsg_ept_cb() and around updates to eptdev->ept, and purge the queue
+in rpmsg_eptdev_release() before releasing eptdev->ept_lock. This
+prevents an in-flight callback from enqueuing an skb after release has
+purged the queue, and prevents a concurrent open from racing with the
+purge. Release already discards whatever the last reader left unread,
+so delivery across a close is not something a reader can depend on
+today.
+
+Fixes: bc69d1066569 ("rpmsg: char: Introduce the "rpmsg-raw" channel")
+Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
+---
+Changes in v3:
+- Drop the eptdev->default_ept condition, as Mathieu asked: check
+  eptdev->ept alone. A message that a transport delivers from inside
+  rpmsg_create_ept(), before rpmsg_eptdev_open() sets eptdev->ept, is
+  now dropped on a non-default endpoint too, where v2 still queued it.
+- Reword the comment in rpmsg_ept_cb() and the commit message to match.
+
+v2: https://lore.kernel.org/all/20261123191453.1172967-1-dev@chrispinetinega.com/
+v1: https://lore.kernel.org/all/20261115110040.363306-1-dev@chrispinetinega.com/
+
+ drivers/rpmsg/rpmsg_char.c | 32 +++++++++++++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/rpmsg/rpmsg_char.c b/drivers/rpmsg/rpmsg_char.c
+index d8868faacdc3..fb03adac5fd8 100644
+--- a/drivers/rpmsg/rpmsg_char.c
++++ b/drivers/rpmsg/rpmsg_char.c
+@@ -77,6 +77,7 @@ struct rpmsg_eptdev {
+ int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
+ {
+ 	struct rpmsg_eptdev *eptdev = dev_to_eptdev(dev);
++	unsigned long flags;
+ 
+ 	mutex_lock(&eptdev->ept_lock);
+ 	if (!eptdev->rpdev) {
+@@ -89,7 +90,9 @@ int rpmsg_chrdev_eptdev_destroy(struct device *dev, void *data)
+ 		/* The default endpoint is released by the rpmsg core */
+ 		if (!eptdev->default_ept)
+ 			rpmsg_destroy_ept(eptdev->ept);
++		spin_lock_irqsave(&eptdev->queue_lock, flags);
+ 		eptdev->ept = NULL;
++		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+ 	}
+ 	mutex_unlock(&eptdev->ept_lock);
+ 
+@@ -108,19 +111,32 @@ static int rpmsg_ept_cb(struct rpmsg_device *rpdev, void *buf, int len,
+ {
+ 	struct rpmsg_eptdev *eptdev = priv;
+ 	struct sk_buff *skb;
++	unsigned long flags;
+ 
+ 	if (!eptdev)
+ 		return 0;
+ 
++	spin_lock_irqsave(&eptdev->queue_lock, flags);
++	/*
++	 * No file has the endpoint open. A channel's default endpoint stays
++	 * bound while the device is closed, so this callback keeps running,
++	 * and queuing now would grow the queue without limit until the device
++	 * is opened again. Drop the message.
++	 */
++	if (!eptdev->ept) {
++		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
++		return 0;
++	}
++
+ 	skb = alloc_skb(len, GFP_ATOMIC);
+-	if (!skb)
++	if (!skb) {
++		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+ 		return -ENOMEM;
++	}
+ 
+ 	skb_put_data(skb, buf, len);
+-
+-	spin_lock(&eptdev->queue_lock);
+ 	skb_queue_tail(&eptdev->queue, skb);
+-	spin_unlock(&eptdev->queue_lock);
++	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+ 
+ 	/* wake up any blocking processes, waiting for new data */
+ 	wake_up_interruptible(&eptdev->readq);
+@@ -149,6 +165,7 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
+ 	struct rpmsg_endpoint *ept;
+ 	struct rpmsg_device *rpdev = eptdev->rpdev;
+ 	struct device *dev = &eptdev->dev;
++	unsigned long flags;
+ 
+ 	mutex_lock(&eptdev->ept_lock);
+ 	if (eptdev->ept) {
+@@ -180,7 +197,9 @@ static int rpmsg_eptdev_open(struct inode *inode, struct file *filp)
+ 	}
+ 
+ 	ept->flow_cb = rpmsg_ept_flow_cb;
++	spin_lock_irqsave(&eptdev->queue_lock, flags);
+ 	eptdev->ept = ept;
++	spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+ 	filp->private_data = eptdev;
+ 	mutex_unlock(&eptdev->ept_lock);
+ 
+@@ -191,19 +210,22 @@ static int rpmsg_eptdev_release(struct inode *inode, struct file *filp)
+ {
+ 	struct rpmsg_eptdev *eptdev = cdev_to_eptdev(inode->i_cdev);
+ 	struct device *dev = &eptdev->dev;
++	unsigned long flags;
+ 
+ 	/* Close the endpoint, if it's not already destroyed by the parent */
+ 	mutex_lock(&eptdev->ept_lock);
+ 	if (eptdev->ept) {
+ 		if (!eptdev->default_ept)
+ 			rpmsg_destroy_ept(eptdev->ept);
++		spin_lock_irqsave(&eptdev->queue_lock, flags);
+ 		eptdev->ept = NULL;
++		spin_unlock_irqrestore(&eptdev->queue_lock, flags);
+ 	}
+-	mutex_unlock(&eptdev->ept_lock);
+ 	eptdev->remote_flow_updated = false;
+ 
+ 	/* Discard all SKBs */
+ 	skb_queue_purge(&eptdev->queue);
++	mutex_unlock(&eptdev->ept_lock);
+ 
+ 	put_device(dev);
+ 
+
+base-commit: 965089d20d55154ccb9949dc6a8dc0e40ced067e
+-- 
+2.53.0
+
