@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829344;
-	b=axIOOfFO9FtpXKOAsBNwpaP12LICDUbo4hSOK3QuUN3AyZp3O/JUyViRJHIrI7E4I/Jd
-	 bjbipxIeIN7mchppBikj2QLRqV3H7SVTdG0jsRBnXgo8ofSMNkIHsKstcb3wu7kbU7tNI
-	 ya5s02NY/jZmBkarN98v2eszsBV4wetoD92qebNo7ncz/7g6qlo6N7DFLO+gJJaVJlQw6
-	 V4LeM24v5YGJmERVzNTq3t581ckZOd4iljBgZZ0VJTuEGlfkWw5sUhfGSdJponE1fwWay
-	 oE8ZDiMCLKkhItw0njZep5wjXlX3Eg2zhJor6yGuTR6RLQWV9VqEw8/D/Oy2LGSzHeg==
+	t=1796829353;
+	b=rDbB8KcSEqm0E6gdwvwpWT3eo6pAqN7kSd04tZx505o323xDdiNZDVvp10bOgmvQ/+jb
+	 JeI1Zc89tp49E7g9wD9JE1bzRtDuMC9Mp5huAYX6dolMm7JzJgqLu/N71i2YW0ZQuZzCI
+	 BlBy1MnKwEc3aLzUGQjSyrGQbCFOMAoMwsmnXHyN/mfU9QmUXD9zUCUyB3yMPzCXsMCIQ
+	 BaLdxmN2wyVVKeveerZ1CeKmM7hjdxHBLU6xtu1K1kP4JIIADNKcwiJrbKLE8lRfPPBaG
+	 cOM77lzMOZu9d4zc4gkL4LfPyboZ1OWIVVT3rX2Ga+Ht6F1D//thTkvSe3/TgsNYZOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829353;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=KDTz/Yrj5xenon9f7PQoumivBaGcn7SQ0Cra6AKkEos=;
-	b=L7yCwkzFw2SQ8d63quqwtldiRP94uUc55jlicyxzPFf5RXwwNa47ikeueDTOhVx7jX8c
-	 G/lT6rh7+eIiVlhUgIqGkBn/TjduUHzQZFQ0aRYHrsnJjEIrdDEoWW/u5CSTgNA5Q4bp8
-	 o6psw7g1vXH8VVeQ43/4qavUYwo1vBSoFfYpVn5z5OET/7lsj1TSOU2rwEgHMLfY7HkxH
-	 nfQHDtMcSVFRpcVhMkec17mLl9Xs53okavajCM0uPK+/ARMUlCzxunbaZa2gJxW+8fcvC
-	 7TkbRCEb7Q1HXU2akMa6UywxNk8YG1iYkAPH5I3+7anyzaWuHmmE3GtC5kNIRM5f73Q==
+	bh=ajyuUPn4IBcpzYEzfo5aJxc/7es6GWTAbJOzNOCnrPE=;
+	b=Nf9bkvRMbUq8agGf/4HTgj794A0IKUG8RvUcvlDgV6MnYcNlHQ90UFnU5G3H7ijzquU3
+	 UUuCuMGI+74sZq92EQRxjh8HyQ/jl7jCOAQC4030P4RmCtWLb1wg/EMsCzY+yxEWDNmE4
+	 WBcU6SqUk4BzlrXvMUPkikxMqzChpE6lJ/PNrOsUqxMjS333vuQLWNd9+ImV1LwawZh7Q
+	 7myi2KAkqqWYHl108FIN4ZFou2h5oBxR9hMJIDcEdolsnN+Zqbu4KQVIMkXVGCTr2ruA3
+	 B0Nj9X1H0X7UhAzA6bJr5bpsAV4nzqeaBQMXPA9/wyhF2Olg/r2YtbCWXfneSaxiJHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3KRXHs+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk1ApHMF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC95606A32D;
-	Wed,  9 Dec 2026 15:15:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D2E606A32D;
+	Wed,  9 Dec 2026 15:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3KRXHs+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47F391F00936;
-	Wed,  9 Dec 2026 15:15:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk1ApHMF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8E511F00A11;
+	Wed,  9 Dec 2026 15:15:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796829343;
-	bh=KDTz/Yrj5xenon9f7PQoumivBaGcn7SQ0Cra6AKkEos=;
+	s=k20260515; t=1796829353;
+	bh=ajyuUPn4IBcpzYEzfo5aJxc/7es6GWTAbJOzNOCnrPE=;
 	h=Date:From:To:Cc:Subject;
-	b=M3KRXHs+kAmmt/ii5x5uJgpTgsNf2nDolITDkijo5SCS8QWQ2S5KSpMWCt24WKJRE
-	 VEEtOpKoj67iT8wm2h3j3RG4snQ1Y2DPNbDojxR7XvbZ+S1fHs6u/9+g7zDBAgBeI9
-	 dpYTAgTYafB58lxDmpjYEVeEgph3+378087aa7MA7GWneyf91pT5y6yjRPPVf/KBUl
-	 m+YV1x8Gf9oBd09mGhoXZPkpe9zCsiZNKe0xSlYA0JhXTXRPkDXvygrWrmGnUXS7lp
-	 5LGXHKBhW/YJj6HYTGQ7kgv70WNvpeun1CYJpb4HgEiAqcL3vtubXc+S+YhiT5W6kP
-	 ojO1J3n7DTvnw==
-Date: Wed, 9 Dec 2026 15:15:39 +0000
+	b=Bk1ApHMFWN6VUH8SiFok3UC7/bRtJxw/0N36VnAojMB7B9iFC8DSFTPtxw0Gxzd0J
+	 OBdNdo0BepJP7SMFL6j3fDF/hZfRSOdZ3caUGA1yoQpzQGY00F0rc9V/Qmv5Y552ak
+	 pugX12aRnuaRiq6Mb6AT7kmi+CFsNqGg/iIcV+Qa+udt54fRv7b1mPEeQjoUaEezVx
+	 LjsbonXtLKYxwC+Qfk/d2ZUOHJOxmS/I6wi0QjRAL/97c9ALF1HmIpA/nBQycYp4xR
+	 wOA6Wgr99XJNU2GJhpb41VSFvz+IMXRk+0s04TkqwufFczRLpUI1wgQ/AYBj2SFKVo
+	 HW1SyZS/oAMmw==
+Date: Wed, 9 Dec 2026 15:15:49 +0000
 From: Mark Brown <broonie@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
-	Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
+To: Greg KH <greg@kroah.com>
+Cc: KBuild Mailing List <linux-kbuild@vger.kernel.org>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the mfd tree with the origin tree
-Message-ID: <axlwm5WJ47ZPNQiy@sirena.org.uk>
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>
+Subject: linux-next: manual merge of the tty tree with the kbuild tree
+Message-ID: <axlwpcOWZ7Hc0CUL@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,31 +60,32 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="NlsEBAQHKkyepxGJ"
+	protocol="application/pgp-signature"; boundary="QRbdtOUoKcLR7SKY"
 Content-Disposition: inline
 
 
---NlsEBAQHKkyepxGJ
+--QRbdtOUoKcLR7SKY
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hi all,
 
-Today's linux-next merge of the mfd tree got a conflict in:
+Today's linux-next merge of the tty tree got a conflict in:
 
-  drivers/mfd/rz-mtu3.c
+  scripts/mod/devicetable-offsets.c
 
 between commit:
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+  3727d0f61858b ("devicetable-offsets: Include the needed device-id headers=
+ instead of the catch-all")
 
-=66rom the origin tree and commit:
+=66rom the kbuild tree and commit:
 
-  a88a65e357333 ("mfd: rz-mtu3: Do not use struct rz_mtu3_channel::dev")
+  011c25a116568 ("devicetable-offsets: Include the needed device-id headers=
+ instead of the catch-all")
 
-=66rom the mfd tree.
+=66rom the tty tree.
 
 I fixed it up (see below) and can carry the fix as necessary. This
 is now fixed as far as linux-next is concerned, but any non trivial
@@ -91,223 +94,331 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --combined drivers/mfd/rz-mtu3.c
-index 7e1313a57abc0,fac53ba9c917c..0000000000000
---- a/drivers/mfd/rz-mtu3.c
-+++ b/drivers/mfd/rz-mtu3.c
-@@@ -13,6 -13,7 +13,7 @@@
-  #include <linux/mfd/rz-mtu3.h>
-  #include <linux/module.h>
-  #include <linux/platform_device.h>
-+ #include <linux/pm_runtime.h>
-  #include <linux/reset.h>
-  #include <linux/spinlock.h>
- =20
-@@@ -62,8 -63,7 +63,7 @@@ static bool rz_mtu3_is_16bit_shared_reg
- =20
-  u16 rz_mtu3_shared_reg_read(struct rz_mtu3_channel *ch, u16 offset)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
- =20
-  	if (rz_mtu3_is_16bit_shared_reg(offset))
-  		return readw(priv->mmio + offset);
-@@@ -74,8 -74,7 +74,7 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_shared_reg_re
- =20
-  u8 rz_mtu3_8bit_ch_read(struct rz_mtu3_channel *ch, u16 offset)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-  	u16 ch_offs;
- =20
-  	ch_offs =3D rz_mtu3_8bit_ch_reg_offs[ch->channel_number][offset];
-@@@ -86,8 -85,7 +85,7 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_8bit_ch_read)
- =20
-  u16 rz_mtu3_16bit_ch_read(struct rz_mtu3_channel *ch, u16 offset)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-  	u16 ch_offs;
- =20
-  	/* MTU8 doesn't have 16-bit registers */
-@@@ -102,8 -100,7 +100,7 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_16bit_ch_read
- =20
-  u32 rz_mtu3_32bit_ch_read(struct rz_mtu3_channel *ch, u16 offset)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-  	u16 ch_offs;
- =20
-  	if (ch->channel_number !=3D RZ_MTU3_CHAN_1 && ch->channel_number !=3D RZ=
-_MTU3_CHAN_8)
-@@@ -117,8 -114,7 +114,7 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_32bit_ch_read
- =20
-  void rz_mtu3_8bit_ch_write(struct rz_mtu3_channel *ch, u16 offset, u8 val)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-  	u16 ch_offs;
- =20
-  	ch_offs =3D rz_mtu3_8bit_ch_reg_offs[ch->channel_number][offset];
-@@@ -128,8 -124,7 +124,7 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_8bit_ch_write
- =20
-  void rz_mtu3_16bit_ch_write(struct rz_mtu3_channel *ch, u16 offset, u16 v=
-al)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-  	u16 ch_offs;
- =20
-  	/* MTU8 doesn't have 16-bit registers */
-@@@ -143,8 -138,7 +138,7 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_16bit_ch_writ
- =20
-  void rz_mtu3_32bit_ch_write(struct rz_mtu3_channel *ch, u16 offset, u32 v=
-al)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-  	u16 ch_offs;
- =20
-  	if (ch->channel_number !=3D RZ_MTU3_CHAN_1 && ch->channel_number !=3D RZ=
-_MTU3_CHAN_8)
-@@@ -157,8 -151,7 +151,7 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_32bit_ch_writ
- =20
-  void rz_mtu3_shared_reg_write(struct rz_mtu3_channel *ch, u16 offset, u16=
- value)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
- =20
-  	if (rz_mtu3_is_16bit_shared_reg(offset))
-  		writew(value, priv->mmio + offset);
-@@@ -170,14 -163,13 +163,13 @@@ EXPORT_SYMBOL_GPL(rz_mtu3_shared_reg_wr
-  void rz_mtu3_shared_reg_update_bit(struct rz_mtu3_channel *ch, u16 offset,
-  				   u16 pos, u8 val)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-- 	unsigned long tmdr, flags;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-+ 	unsigned long reg_val, flags;
- =20
-  	spin_lock_irqsave(&priv->lock, flags);
-- 	tmdr =3D rz_mtu3_shared_reg_read(ch, offset);
-- 	__assign_bit(pos, &tmdr, !!val);
-- 	rz_mtu3_shared_reg_write(ch, offset, tmdr);
-+ 	reg_val =3D rz_mtu3_shared_reg_read(ch, offset);
-+ 	__assign_bit(pos, &reg_val, !!val);
-+ 	rz_mtu3_shared_reg_write(ch, offset, reg_val);
-  	spin_unlock_irqrestore(&priv->lock, flags);
-  }
-  EXPORT_SYMBOL_GPL(rz_mtu3_shared_reg_update_bit);
-@@@ -196,7 -188,7 +188,7 @@@ static u16 rz_mtu3_get_tstr_offset(stru
-  		offset =3D RZ_MTU3_TSTRA;
-  		break;
-  	case RZ_MTU3_CHAN_5:
-- 		offset =3D RZ_MTU3_TSTR;
-+ 		offset =3D rz_mtu3_8bit_ch_reg_offs[RZ_MTU3_CHAN_5][RZ_MTU3_TSTR];
-  		break;
-  	case RZ_MTU3_CHAN_6:
-  	case RZ_MTU3_CHAN_7:
-@@@ -244,29 -236,13 +236,13 @@@ static u8 rz_mtu3_get_tstr_bit_pos(stru
- =20
-  static void rz_mtu3_start_stop_ch(struct rz_mtu3_channel *ch, bool start)
-  {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-- 	unsigned long flags, tstr;
-- 	u16 offset;
-- 	u8 bitpos;
--=20
-- 	offset =3D rz_mtu3_get_tstr_offset(ch);
-- 	bitpos =3D rz_mtu3_get_tstr_bit_pos(ch);
--=20
-- 	/* start stop register shared by multiple timer channels */
-- 	spin_lock_irqsave(&priv->lock, flags);
--=20
-- 	tstr =3D rz_mtu3_shared_reg_read(ch, offset);
-- 	__assign_bit(bitpos, &tstr, start);
-- 	rz_mtu3_shared_reg_write(ch, offset, tstr);
--=20
-- 	spin_unlock_irqrestore(&priv->lock, flags);
-+ 	rz_mtu3_shared_reg_update_bit(ch, rz_mtu3_get_tstr_offset(ch),
-+ 				      rz_mtu3_get_tstr_bit_pos(ch), start);
+diff --combined arch/riscv/kvm/mmu.c
+index a0df19e924d9e,c2a1519741665..0000000000000
+--- a/arch/riscv/kvm/mmu.c
++++ b/arch/riscv/kvm/mmu.c
+@@@ -85,20 -85,22 +85,22 @@@ out
+  	return ret;
   }
  =20
-  bool rz_mtu3_is_enabled(struct rz_mtu3_channel *ch)
++ static void riscv_mmu_resched_rwlock_write(struct kvm *kvm)
++ {
++ 	cond_resched_rwlock_write(&kvm->mmu_lock);
++ }
++=20
+  void kvm_riscv_mmu_iounmap(struct kvm *kvm, gpa_t gpa, unsigned long size)
   {
-- 	struct rz_mtu3 *mtu =3D dev_get_drvdata(ch->dev->parent);
-- 	struct rz_mtu3_priv *priv =3D mtu->priv_data;
-+ 	struct rz_mtu3_priv *priv =3D ch->priv;
-  	unsigned long flags, tstr;
-  	u16 offset;
-  	u8 bitpos;
-@@@ -315,17 -291,16 +291,16 @@@ static int rz_mtu3_probe(struct platfor
-  	struct rz_mtu3 *ddata;
-  	struct reset_control *rstc;
-  	unsigned int i;
-+ 	int ret;
+  	struct kvm_gstage gstage;
+- 	bool flush;
  =20
- -	ddata =3D devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
- +	ddata =3D devm_kzalloc_obj(dev, *ddata);
-  	if (!ddata)
-  		return -ENOMEM;
+  	kvm_riscv_gstage_init(&gstage, kvm);
++ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
++ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
  =20
-- 	ddata->priv_data =3D devm_kzalloc_obj(dev, *priv);
-- 	if (!ddata->priv_data)
-+ 	priv =3D devm_kzalloc_obj(dev, *priv);
-+ 	if (!priv)
-  		return -ENOMEM;
- =20
-- 	priv =3D ddata->priv_data;
+  	write_lock(&kvm->mmu_lock);
+- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
++ 	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+  	write_unlock(&kvm->mmu_lock);
 -=20
-  	priv->mmio =3D devm_platform_ioremap_resource(pdev, 0);
-  	if (IS_ERR(priv->mmio))
-  		return PTR_ERR(priv->mmio);
-@@@ -344,15 -319,20 +319,20 @@@
-  	for (i =3D 0; i < RZ_MTU_NUM_CHANNELS; i++) {
-  		ddata->channels[i].channel_number =3D i;
-  		ddata->channels[i].is_busy =3D false;
-+ 		ddata->channels[i].priv =3D priv;
-  		mutex_init(&ddata->channels[i].lock);
+- 	if (flush)
+- 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+- 					    size >> PAGE_SHIFT);
+  }
+ =20
+  static bool need_topup_split_caches_or_resched(struct kvm *kvm, int count)
+@@@ -205,15 -207,13 +207,13 @@@ void kvm_arch_flush_shadow_memslot(stru
+  	gpa_t gpa =3D slot->base_gfn << PAGE_SHIFT;
+  	phys_addr_t size =3D slot->npages << PAGE_SHIFT;
+  	struct kvm_gstage gstage;
+- 	bool flush;
+ =20
+  	kvm_riscv_gstage_init(&gstage, kvm);
++ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
++ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
+ =20
+  	write_lock(&kvm->mmu_lock);
+- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+- 	if (flush)
+- 		kvm_flush_remote_tlbs_range(kvm, gpa >> PAGE_SHIFT,
+- 					    size >> PAGE_SHIFT);
++ 	kvm_riscv_gstage_unmap_range(&gstage, gpa, size, false);
+  	write_unlock(&kvm->mmu_lock);
+  }
+ =20
+@@@ -332,7 -332,6 +332,6 @@@ out
+  bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+  {
+  	struct kvm_gstage gstage;
+- 	bool flush;
+ =20
+  	if (!kvm->arch.pgd)
+  		return false;
+@@@ -340,53 -339,38 +339,38 @@@
+  	lockdep_assert_held_write(&kvm->mmu_lock);
+ =20
+  	kvm_riscv_gstage_init(&gstage, kvm);
+- 	flush =3D kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHI=
+FT,
+- 					     (range->end - range->start) << PAGE_SHIFT,
+- 					     range->may_block);
+- 	if (flush)
+- 		kvm_flush_remote_tlbs_range(kvm, range->start,
+- 					    range->end - range->start);
++ 	gstage.flush_tlbs_range =3D kvm_flush_remote_tlbs_range;
++ 	gstage.yield =3D riscv_mmu_resched_rwlock_write;
++ 	kvm_riscv_gstage_unmap_range(&gstage, range->start << PAGE_SHIFT,
++ 				     (range->end - range->start) << PAGE_SHIFT,
++ 				     range->may_block);
+  	return false;
+  }
+ =20
++ static bool kvm_riscv_age_gfn(struct kvm *kvm, struct kvm_gfn_range *rang=
+e,
++ 			      bool test_only)
++ {
++ 	struct kvm_gstage gstage;
++=20
++ 	guard(rcu)();
++ 	lockdep_assert_not_held(&kvm->mmu_lock);
++=20
++ 	kvm_riscv_gstage_init(&gstage, kvm);
++ 	if (!gstage.pgd)
++ 		return false;
++=20
++ 	return kvm_riscv_gstage_age_range(&gstage, range->start << PAGE_SHIFT,
++ 					  range->end << PAGE_SHIFT, test_only);
++ }
++=20
+  bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+  {
+- 	pte_t *ptep;
+- 	u32 ptep_level =3D 0;
+- 	u64 size =3D (range->end - range->start) << PAGE_SHIFT;
+- 	struct kvm_gstage gstage;
+-=20
+- 	if (!kvm->arch.pgd)
+- 		return false;
+-=20
+- 	WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PUD_SIZE);
+-=20
+- 	kvm_riscv_gstage_init(&gstage, kvm);
+- 	if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIFT,
+- 				       &ptep, &ptep_level))
+- 		return false;
+-=20
+- 	return ptep_test_and_clear_young(NULL, 0, ptep);
++ 	return kvm_riscv_age_gfn(kvm, range, false);
+  }
+ =20
+  bool kvm_test_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
+  {
+- 	pte_t *ptep;
+- 	u32 ptep_level =3D 0;
+- 	u64 size =3D (range->end - range->start) << PAGE_SHIFT;
+- 	struct kvm_gstage gstage;
+-=20
+- 	if (!kvm->arch.pgd)
+- 		return false;
+-=20
+- 	WARN_ON(size !=3D PAGE_SIZE && size !=3D PMD_SIZE && size !=3D PUD_SIZE);
+-=20
+- 	kvm_riscv_gstage_init(&gstage, kvm);
+- 	if (!kvm_riscv_gstage_get_leaf(&gstage, range->start << PAGE_SHIFT,
+- 				       &ptep, &ptep_level))
+- 		return false;
+-=20
+- 	return pte_young(ptep_get(ptep));
++ 	return kvm_riscv_age_gfn(kvm, range, true);
+  }
+ =20
+  static bool fault_supports_gstage_huge_mapping(struct kvm_memory_slot *me=
+mslot,
+@@@ -450,10 -434,10 +434,10 @@@ static int get_hva_mapping_size(struct=20
+  {
+  	int size =3D PAGE_SIZE;
+  	unsigned long flags;
+ -	pgd_t pgd;
+ -	p4d_t p4d;
+ -	pud_t pud;
+ -	pmd_t pmd;
+ +	pgd_t *pgdp, pgd;
+ +	p4d_t *p4dp, p4d;
+ +	pud_t *pudp, pud;
+ +	pmd_t *pmdp, pmd;
+ =20
+  	/*
+  	 * Disable IRQs to prevent concurrent tear down of host page tables,
+@@@ -469,18 -453,15 +453,18 @@@
+  	 * value) and then p*d_offset() walks into the target huge page instead
+  	 * of the old page table (sees the new value).
+  	 */
+ -	pgd =3D pgdp_get(pgd_offset(kvm->mm, hva));
+ +	pgdp =3D pgd_offset(kvm->mm, hva);
+ +	pgd =3D pgdp_get(pgdp);
+  	if (pgd_none(pgd))
+  		goto out;
+ =20
+ -	p4d =3D p4dp_get(p4d_offset(&pgd, hva));
+ +	p4dp =3D p4d_offset_lockless(pgdp, pgd, hva);
+ +	p4d =3D p4dp_get(p4dp);
+  	if (p4d_none(p4d) || !p4d_present(p4d))
+  		goto out;
+ =20
+ -	pud =3D pudp_get(pud_offset(&p4d, hva));
+ +	pudp =3D pud_offset_lockless(p4dp, p4d, hva);
+ +	pud =3D pudp_get(pudp);
+  	if (pud_none(pud) || !pud_present(pud))
+  		goto out;
+ =20
+@@@ -489,8 -470,7 +473,8 @@@
+  		goto out;
   	}
  =20
-+ 	ret =3D devm_pm_runtime_enable(dev);
-+ 	if (ret)
-+ 		return ret;
+ -	pmd =3D pmdp_get(pmd_offset(&pud, hva));
+ +	pmdp =3D pmd_offset_lockless(pudp, pud, hva);
+ +	pmd =3D pmdp_get(pmdp);
+  	if (pmd_none(pmd) || !pmd_present(pmd))
+  		goto out;
+ =20
+@@@ -590,6 -570,12 +574,12 @@@ static bool kvm_riscv_mmu_dirty_log_wri
+  			break;
+  		}
+ =20
++ 		/* Let the slow path handle host-side write protection and CoW. */
++ 		if (!(pte_val(old_pte) & KVM_GSTAGE_PTE_HOST_WRITABLE)) {
++ 			ret =3D false;
++ 			break;
++ 		}
 +=20
-  	return devm_mfd_add_devices(dev, 0, rz_mtu3_devs,
-  				    ARRAY_SIZE(rz_mtu3_devs), NULL, 0, NULL);
+  		if (!dirty_marked) {
+  			mark_page_dirty_in_slot(kvm, memslot, gfn);
+  			dirty_marked =3D true;
+@@@ -634,6 -620,7 +624,7 @@@ int kvm_riscv_mmu_map(struct kvm_vcpu *
+  	bool is_hugetlb;
+  	bool unused =3D false;
+  	bool writable;
++ 	bool host_writable;
+  	unsigned int vma_pageshift;
+  	gfn_t gfn =3D gpa >> PAGE_SHIFT;
+  	struct vm_area_struct *vma;
+@@@ -718,6 -705,8 +709,8 @@@
+  	if (is_error_noslot_pfn(hfn))
+  		return -EFAULT;
+ =20
++ 	host_writable =3D writable;
++=20
+  	/*
+  	 * If logging is active then we allow writable pages only
+  	 * for write faults.
+@@@ -743,10 -732,12 +736,12 @@@
+  	if (writable) {
+  		mark_page_dirty_in_slot(kvm, memslot, gfn);
+  		ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, hfn << PAGE_SHI=
+FT,
+- 						vma_pagesize, false, true, out_map);
++ 						vma_pagesize, false, true, host_writable,
++ 						out_map);
+  	} else {
+  		ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, hfn << PAGE_SHI=
+FT,
+- 						vma_pagesize, true, true, out_map);
++ 						vma_pagesize, true, true, host_writable,
++ 						out_map);
+  	}
+ =20
+  	if (ret)
+@@@ -754,7 -745,7 +749,7 @@@
+ =20
+  out_unlock:
+  	kvm_release_faultin_page(kvm, page,
+- 				 unused || (ret && ret !=3D -EEXIST), writable);
++ 				 unused || (ret && ret !=3D -EEXIST), host_writable);
+  	write_unlock(&kvm->mmu_lock);
+  	return ret;
+  }
+@@@ -809,17 -800,18 +804,18 @@@ long kvm_arch_vcpu_pre_fault_memory(str
+  int kvm_riscv_mmu_alloc_pgd(struct kvm *kvm)
+  {
+  	struct page *pgd_page;
++ 	int order =3D get_order(kvm_riscv_gstage_pgd_size);
+ =20
+  	if (kvm->arch.pgd !=3D NULL) {
+  		kvm_err("kvm_arch already initialized?\n");
+  		return -EINVAL;
+  	}
+ =20
+- 	pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO,
+- 			       get_order(kvm_riscv_gstage_pgd_size));
++ 	pgd_page =3D alloc_pages(GFP_KERNEL_ACCOUNT | __GFP_ZERO, order);
+  	if (!pgd_page)
+  		return -ENOMEM;
+  	kvm->arch.pgd =3D page_to_virt(pgd_page);
++ 	kvm_account_pgtable_pages(kvm->arch.pgd, 1 << order);
+  	kvm->arch.pgd_phys =3D page_to_phys(pgd_page);
+  	kvm->arch.pgd_levels =3D kvm_riscv_gstage_max_pgd_levels;
+  	kvm->arch.pgd_split_page_cache.gfp_zero =3D __GFP_ZERO;
+@@@ -827,28 -819,38 +823,38 @@@
+  	return 0;
   }
  =20
-  static const struct of_device_id rz_mtu3_of_match[] =3D {
-- 	{ .compatible =3D "renesas,rz-mtu3", },
-+ 	{ .compatible =3D "renesas,rz-mtu3" },
-  	{ /* sentinel */ }
-  };
-  MODULE_DEVICE_TABLE(of, rz_mtu3_of_match);
++ static void kvm_riscv_mmu_free_pgd_rcu(struct rcu_head *head)
++ {
++ 	struct page *page =3D container_of(head, struct page, rcu_head);
++ 	int order =3D get_order(kvm_riscv_gstage_pgd_size);
++=20
++ 	kvm_account_pgtable_pages(page_to_virt(page), -(1 << order));
++ 	__free_pages(page, order);
++ }
++=20
+  void kvm_riscv_mmu_free_pgd(struct kvm *kvm)
+  {
+  	struct kvm_gstage gstage;
+  	void *pgd =3D NULL;
+- 	bool flush =3D false;
+ =20
+  	write_lock(&kvm->mmu_lock);
+  	if (kvm->arch.pgd) {
+  		kvm_riscv_gstage_init(&gstage, kvm);
+- 		flush =3D kvm_riscv_gstage_unmap_all(&gstage);
++ 		gstage.flush_tlbs =3D kvm_flush_remote_tlbs;
++ 		gstage.yield =3D riscv_mmu_resched_rwlock_write;
+  		pgd =3D READ_ONCE(kvm->arch.pgd);
+- 		kvm->arch.pgd =3D NULL;
++ 		/*
++ 		 * Keep pgd_levels unchanged for lockless walkers that already
++ 		 * observed the old root.
++ 		 */
++ 		WRITE_ONCE(kvm->arch.pgd, NULL);
+  		kvm->arch.pgd_phys =3D 0;
+- 		kvm->arch.pgd_levels =3D 0;
++ 		kvm_riscv_gstage_unmap_all(&gstage, true);
+  	}
+  	write_unlock(&kvm->mmu_lock);
+ =20
+- 	if (flush)
+- 		kvm_flush_remote_tlbs(kvm);
+-=20
+  	if (pgd)
+- 		free_pages((unsigned long)pgd, get_order(kvm_riscv_gstage_pgd_size));
++ 		call_rcu(&virt_to_page(pgd)->rcu_head, kvm_riscv_mmu_free_pgd_rcu);
+  }
+ =20
+  void kvm_riscv_mmu_update_hgatp(struct kvm_vcpu *vcpu)
 
---NlsEBAQHKkyepxGJ
+--QRbdtOUoKcLR7SKY
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZcJsACgkQJNaLcl1U
-h9BA0ggAhsIkFSN5cAx+/UYQulZc3/Z3a95/33kiYrwIBNUOnipk8UPd6HQquSyN
-rCbEE7JdoWbx1CMyvQofHty36CBxIFtoQmatulRE0i+I/HefSdWF09IdsqhT8xz0
-nX8tKWH4f0QovaAupZJ6uWbPD9PY3g4GhtrYUGICqojq0Omg/tlFI0SZEOAn4Db9
-tYm0D59tFvhSS0rbgK3yCbw5YCyXrRSkwglbgXwgmGk+DYIf3iB+ZlikPPirbnU3
-WUyU4o85WbJjb90U2ZMTIS3n16s0d2q9U2WZ1YUC+hHK+W7FmQutD36g5Qc2Sw2Z
-vkCpiF1CE+HOhFs0azVUuJDzkAQaCw==
-=iacZ
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsZcKQACgkQJNaLcl1U
+h9DB0Qf/eVROuMPwHZB+AJ3Mq2FZq9PvhP/jW7MZdxvTD6uI+nn+AS20rWm+Uxi+
+8NEN1F5+YnlLdNo7ncu5nqF99owm1HYRzXsaeD5yEUSydvGH0K79NP2EHHE+ka1i
+Hpg+RnVSk63z2q5OwrOFEDltyOAiyciugRN3JC6DGejcrXdb2gXPsdC6J+nmxouk
+aECoG5SrUFgSWeH/vEr7WzI1Lu9iTrXLEv0Pewk+zER31EddnZg+fTiOTkElv1zA
+ve5CC+RWTK1TqKG0zdEZz04Oscxa0bosV85xmjM1Mdy8kpXgIht9vbpTZ/cN0Jx5
+E60+Ejc0Kn8yYkP2Tw62Ay4Huw+NXw==
+=8Oyo
 -----END PGP SIGNATURE-----
 
---NlsEBAQHKkyepxGJ--
+--QRbdtOUoKcLR7SKY--
