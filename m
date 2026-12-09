@@ -1,65 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849948;
-	b=Tu2kFhLQBupYxcFJyGRdzhc3xYcYkRzecVO51zT508PQZMOLco9yOtWPWxyeNb45Zqbu
-	 0ipYFj/LTyGBmTciEfgOr3I7wtkYl6DjgRMiFlgKeh0vQLlIijxlKYVsBNpbRYv3OZsti
-	 Iedwnd+BawnpzwtV9rOO19AdgyELKhoB6hIrcYFe2JY4R7wdetRwNbZ2510q7lPNEKBNO
-	 lg6A0NDIXYU6N0v+eMJ0cFM0/C3b+ePdR+lnazXS7MXU7w97RFywbMq/LfUirlqpvg1EE
-	 R43niFybDPjSYOzRdnlXYB6B9Zk0qYgvqFkBsiN9JbNgVanW/Ca9OPI9PeiIgAOzXPQ==
+	t=1796849965;
+	b=0bn2FrdEYsddHYho/s2ZK15ggL8jtkUytqRbwBezBRElaOGnKaqJxFlE9ozh60zo1neP
+	 06ennTtT8XjorjPZNAFVkqiPglYZ1oKetXY79Ez4AsRDZ7LZKGyy2FPafo7kZE7U/Y1x3
+	 lO100ObV9mTlcQobixHwj4OJzDeKFHQbvkDODCJ+dYY4nJjKEuEe4LIc67AAtGO34suQY
+	 Oz+JAIuEq4VT7YEMw1FgO9FowTr/tDTeK5vUZ7iqo1G8XGV+3JCGwQyXLSBj8HFBNt2Xd
+	 u3y9a0vIvQVDc9f8ZnzIUMm6e2RBQFw3sk1CxzGM8fkOArlZCLD/EM3DOUTuq+vdA8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849965;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=3c5pTjAClfsoeBzEGQW/TR08Yc8vtjg9AYXbCzXH80U=;
-	b=cphtTozsPINE280OMscmuUJTGh4sdDGl0nQQNsqjTBgYdMcR+XWAnbXhvBam8MyQotq2
-	 ziNVgkSSsa4u4hncDcyCa7C9f4mc+Ap66oFDh/sBuncw8ADbUUeTFJAmrJCQSbTFS8o9G
-	 d/Z9JKbCCH7+NYt9w4J9iLqSnZCvfyIFlsF6Y5dXns6oun3XOZ9YtYzsxASYF5x4b9tX5
-	 cHTZCyafFT5OCan6mBIkJzLAUcI12egXoEIBuuUDWAGJtVaC3KmcEMDa7J7SfrSU+tivb
-	 Vg//hLyNNmbNGPQYoQwTZnz3j63HOApMOmH1ClSW1WbV0UIS78DjXsSpci4p4zWHa8w==
+	bh=Qoj9SY/UaX0xVjobQer+84edlY7/1P6p2NAxfDA1RYc=;
+	b=uKO1YJHMAEzLPie/L6nuLefWLnF2qUuM3+vQX1byzC/FGXZmRnqang9WEiTmfNYIqkWO
+	 0+8rTpnFdOgvO4BxSUe8vs1hdhNMgV95mkW8FxpiaZfk527+RMSa5P9rRwuPBi0fUZFW4
+	 Bo/si5KFpLGuMKdfA5xTWrxPslXZmx2UYD7BhWZvhSkv4hPMEcR6qrHYQkeoGc+efJ80P
+	 JR82MWA9cx7d5mTo08BSjKjRLDZwk3fKten9QrBiYQ+SSLXCREi19GFvICOUqWyDg3WTe
+	 1aPy5lEGHEjTm7zZNpgPHqPjfz5N1kTqL0VvbSQj9xJoT4ovNrqtlXVC55WEguPNMOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQeexX6W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWaN4DK9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E02D606A31A;
-	Wed,  9 Dec 2026 20:59:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9A9A606A323;
+	Wed,  9 Dec 2026 20:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQeexX6W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90E581F0092B;
-	Wed,  9 Dec 2026 20:59:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZWaN4DK9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E52B1F0092B;
+	Wed,  9 Dec 2026 20:59:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849947;
-	bh=3c5pTjAClfsoeBzEGQW/TR08Yc8vtjg9AYXbCzXH80U=;
+	s=k20260515; t=1796849965;
+	bh=Qoj9SY/UaX0xVjobQer+84edlY7/1P6p2NAxfDA1RYc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=DQeexX6WtVm2cct9rdC3lZouNrbaWYMNSWNVPZyPRjk/jsHVqJxxBZ25/Cw4xklce
-	 5Uy3xgeqR+a8Oi5y24SX2nmJmQxgU4Pkxj6UD3j+ORdbmtCrEb9M8LmROeiC1rCt+u
-	 +sdKChEFfcAPOZ4z/R1F1qIz9pBPBf1aZY0n1kzp27KrVaqbUh63kqY7SFaadLdWoX
-	 p0fvHZrfmKvtNFK1vu/sbaChF9RIsA/RFIGxi87jBCHTAUj5o6Q/toAh2iRzw1VLbG
-	 2wf64mobJzy+bPMp6gX580eFeGkWMTf9NMCAbAiS465p9sBiooHqIoQolmIrRFnx31
-	 6V1jU5wOrArzA==
+	b=ZWaN4DK9XI0RPNV7mKnJoXn0xwa36IRnRcu/366VSxDoweOzGN09I0Kml+ZlxbHiO
+	 NUkmHnBhHAgUtt+41vtse+97ZKd1tYUTx0zipYQ6x9fSBz9EUENfGGUXT2PIgVlEqR
+	 h+aVYn/K79F6UbIgBdo92I7sSM7WxbySsZDaMhFgw2ZaU9biqHxOOglS6Fk4+Css8O
+	 CkPAXkjuPBiGpyqfn/tKS4rNNpQwpjQ7xyJB9Hy2Ola4Wx+rNXGf2aEhfF60KX2wgD
+	 MHNHzURGyQyYPNcoNL5Y15uY5txvbRszznBSsmoy9Tu1cDNlq5r3RVQesyHq2gmeGo
+	 qd7zPMLKruBlQ==
 From: Mark Brown <broonie@kernel.org>
-To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
- Jaroslav Kysela <perex@perex.cz>, Liam Girdwood <lgirdwood@gmail.com>, 
- Sugar Zhang <sugar.zhang@rock-chips.com>, Takashi Iwai <tiwai@suse.com>, 
- Markus Elfring <Markus.Elfring@web.de>
-Cc: sashiko-reviews@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>, 
- kernel-janitors@vger.kernel.org, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>, 
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>, 
- Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>, 
- Michal Simek <michal.simek@amd.com>
-In-Reply-To: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
-References: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
-Subject: Re: [PATCH v3] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
- rockchip_pdm_probe()
-Message-Id: <179683884670.65207.9312921433740578437.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:54:06 +0000
+To: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Javier Carrasco <javier.carrasco.cruz@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
+References: <20261209-update_email-v1-0-129a4db93ee9@gmail.com>
+Subject: Re: [PATCH 0/2] Update email address in MAINTAINERS and one DT
+ binding
+Message-Id: <179683684008.65207.6550699555319077629.b4-ty@b4>
+Date: Wed, 09 Dec 2026 17:20:40 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,17 +65,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1162; i=broonie@kernel.org;
- h=from:subject:message-id; bh=QJNLP0Ck1qtVw5YX3HSQmCaNNc01L6sHq5LS6COnq1A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlD4r5TW8O6xf3/f7z9ckr9yev1uO9l/bwWNG/ri1/b
- V23X5ZR6ihlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEUpoZ/kd0TutfZ+C6QOK3
- taaEerL5qTyBCb7xxhdYr0nFNL5q2sfIcI1voo7XwVmaMhvf3i//29cx+ff+xI1y8zuVXriXu9r
- c5QAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1379; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ghDcCrnYAfYIsaZnr7VkdXI/FAOM58aOgmpgO+LJm8I=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIlD2qV31o6wz30ybQnutryrtrVysEvJlwxcpTc4/BlZ
+ 79d4k2vjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExkgznDP4PSp/ahK+o5Ug7s
+ /33e/QCfSbpVyZIV6/Zn3btpJOTG4sLIsFIua861jX5HXb+F7lnD3NoyL0xUb2VF8tWr7yYbiXp
+ M4AQA
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 09 Dec 2026 12:23:30 +0100, Markus Elfring wrote:
-> ASoC: rockchip: pdm: Use devm_clk_get_enabled() in rockchip_pdm_probe()
+On Wed, 09 Dec 2026 18:05:24 +0100, Javier Carrasco wrote:
+> Update email address in MAINTAINERS and one DT binding
+> 
+> The listed address does not exist anymore, but I still maintain
+> touch-overlay and the affected DT binding.
 
 Applied to
 
@@ -90,8 +86,10 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in rockchip_pdm_probe()
-      https://git.kernel.org/broonie/sound/c/9997ab0cb9fa
+[1/2] ASoC: dt-bindings: xmos,xvf3500: update maintainer's email address
+      https://git.kernel.org/broonie/sound/c/0d5690b669d0
+[2/2] MAINTAINERS: update my email address for touch-overlay
+      https://git.kernel.org/broonie/sound/c/f73788074366
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
