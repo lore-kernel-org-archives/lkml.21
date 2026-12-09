@@ -1,87 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796465;
-	b=WTnXYb9BF85a3RgnVnblhne160bIOPE0M+Qpv1B9Viat+rIuMOgymlJzc9KRD4fWryZC
-	 +i3jbVNBrfA7RcO/Cz/iBww6Qgr/dTpKEyzHJECoFjfZTPo69jJNc5ayd4aksrCnFTj05
-	 Ml1kGWtHtNFOcd4rfZC4mca8AWeZrO407faWZzgNtgjheD3mnTLdygpFoTFu1TZvUQjqq
-	 wN8cvvXnP63hCLqeXgv2Fu+u8YB3Xq2x4vSM0Q/ZIwMNfjSw3qnFk+2WPkXdkkv0gbVRp
-	 3rmKGjK5lnSdFXwv4PJvVVY/oAWpjtEKozDsPLruTe1iT9yX7DUcogIWI/J+qpdR/pA==
+	t=1796796676;
+	b=EPw0pyAxPnVP2ML3bbaCYFe3u9AUrVJcYjOWRUzRkfI4ADSpISB/2UOrXMcU4qhvSyBL
+	 YEVU2W12XYsWi5mZxIzpHzpdF8Q6ACleFlh+KpjZZecq39nERMeha1vI5OkmiY/gPGouy
+	 3s2FuCZ/WTUx10YEqe6cdn5FqwjMGuv65uVli4hFte0E79EVyrGRp9dHsSFvE1fdy4jDC
+	 /lBuyF0KkNlOfvDHam5EbOI2WUiJq90JbJeBfs5MtsUscord3laQ4z0H5aFv8LS358UWk
+	 DUdYFQY/Zdy3l6hSeTAUc7EwLJ/wX39rCTvt9qj3QfmjHsk7n9W7XVPJbVKnZgJ8BAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796676;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=tRKfC6VOg8iwN8uclZXX/KDoOG4zFGHVbSiMzQtY+wA=;
-	b=Iky72tPc+GZ3sYQSnrzzz2TskrHsmtR36R3Zt3kIjxTqGDpp31M+qoDjE3RpVrZvAsPK
-	 PK5Y7+agoG3EIafgiyOCFVM3TwxZCey13nFTAC/1H2FSLxFqx3+UIdueWezV3iTQ7zBo8
-	 mVCZUFa+rEd443vfRMzcoLzhALZih1+STE26sYoaLjTPA41oNNxuz9cbKglwwVgEfwdfu
-	 pBzjuoQ0i/X2axXsT8MTZ6twtlvf2qrf9PXy8EymElHDvt1FC1J8+L3JHyTO9uriHlkCF
-	 WkCrUk5cDl61joUJtUhRJoQoJE+1fE/V7ecdzX9EbctoZSunvlE7mbDKJQEVrqL7Avw==
+	bh=h7Z78kPoO9bGE5Vy+ZItCxjqKkF0cIzWdRIGMmMeyjk=;
+	b=rZ7WP3ZWg8D0r5DK2YWyt20XsNi7Y0e9NVveSfS9Iy7xKitWwTJleezU1XDVn7mbcC1Q
+	 8BsdYD4oE6vBkqdEYpfrzu+thVGK3P4wx1ZRnRVWMQfAB5NwjDX4+XsuEtmEExlti2jxr
+	 hqxg86hIUqqi/cwxB7LE9H708iweWuWxx6/YMFrPnxgYzlakBtL2mxoG/O5aeaRI7nsTe
+	 auq2wt1/KwI45XyF3KQpo6v7oqtr2bMPKxkzvgCFnCYbIe3tgHtELsqV1dDfZJiGqrMUM
+	 HjA4h2BH+EGHBenjxywrSvQFpPyI1HaFv40sQ4ED7+c55MoRYSraZwJsx3C8T3Tr2mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mh9eBoGJ;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IIy+7+IL;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C61606A320;
-	Wed,  9 Dec 2026 06:07:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88C61606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43984606A320;
+	Wed,  9 Dec 2026 06:11:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43984606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mh9eBoGJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IIy+7+IL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796796464; x=1828332464;
+  t=1796796676; x=1828332676;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=tRKfC6VOg8iwN8uclZXX/KDoOG4zFGHVbSiMzQtY+wA=;
-  b=mh9eBoGJf0KGbNWl27BATPfeoZtpf2yAzuWw4TBWdAzZaTLsxk7ofB45
-   hxWKpzoYuZB7HJ3U45Ht+sCoOVzGx+v1EekOdWqtfE7rOZJB4l1AE2YnS
-   fhQkLidyZf4XT9Kl6HradOUFIBZi2qcg4XlgjbUs1PMOvDHZ59ofQGc+Y
-   LLZMob//Z8J+7dAIg8kPENeHtb/5yUZybIMHV4tFujTBoc9FdLQHLMNpz
-   qN4GxqGN0WSnGGIWrGFT7D5eLzXjVCn4Bj7dyEJOD+NkpVrn3HIEE+afL
-   MiZ73h4/49vGYI+TKGDZ/gyXIZ9oPfmXl7znHeBIj9scQ3bjVkT4525uU
-   Q==;
-X-CSE-ConnectionGUID: paNmzwa5RC+xACx3DD0Olg==
-X-CSE-MsgGUID: OJ9zCDSxQ9maMBGzpJxgmQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5863216"
+  bh=h7Z78kPoO9bGE5Vy+ZItCxjqKkF0cIzWdRIGMmMeyjk=;
+  b=IIy+7+ILpuEMUK1JEZswA2kqYW8DG/JKuBnMl/B5OrS79xG9Nu7wKx5a
+   NNiE3ZVlCk+fYcGGJgMSEKGQ/Rl3q400JGbfSzS0emR47g/TirND0mb8C
+   SNEYdSG/LVBhg/iwwj+jDjLFByV8OuaaJWKov5Sx6TG8cNUlbJCrDAcJN
+   hw+I6wXs6LMFnSxgrC34tnAhDt4+CLEvuFlUkdudoIhBx33JeC1/SpZB7
+   yGuOm3t7IVmOTaI2o1rgbo3Wj6RAHOiXpeC5ctR3a5O25rbyEFYpOl9DI
+   3VXgqeR6aISV/EnC2pBHakwn4T2LK277QEHhe6UZMxXBGqtTlO+nh+uAh
+   g==;
+X-CSE-ConnectionGUID: afokVTu1Q0Gg+GlChECcPA==
+X-CSE-MsgGUID: CLysPbTWTyCNK2VdZxFe5w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5610289"
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5863216"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:07:44 -0800
-X-CSE-ConnectionGUID: 6j+VUqE1QbCjka423lpmiw==
-X-CSE-MsgGUID: kgBHyd2vTUSU0DjrfGV+/A==
+   d="scan'208";a="5610289"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:11:05 -0800
+X-CSE-ConnectionGUID: urG7HlHTT+q7PLtCWOf7AQ==
+X-CSE-MsgGUID: PoCuL6CMT2ib7cPQO5UZxQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="6681708"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa010.jf.intel.com with ESMTP; 08 Dec 2026 22:07:41 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 2A34D99; Wed, 09 Dec 2026 07:07:40 +0100 (CET)
-Date: Wed, 9 Dec 2026 07:07:40 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Sven Peter <sven@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v4 05/14] thunderbolt: Move rpm_complete bus walk to
- domain.c
-Message-ID: <20261209060740.GB210128@black.igk.intel.com>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-6-chunfeng.yun@mediatek.com>
+   d="scan'208";a="14959900"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa008.jf.intel.com with ESMTP; 08 Dec 2026 22:11:04 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbAtI-0000000025L-2YJN;
+	Wed, 09 Dec 2026 06:11:00 +0000
+Date: Wed, 9 Dec 2026 14:10:28 +0800
+From: kernel test robot <lkp@intel.com>
+To: Vincent Donnefort <vdonnefort@google.com>, rostedt@goodmis.org,
+	mhiramat@kernel.org, linux-trace-kernel@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, mathieu.desnoyers@efficios.com,
+	kernel-team@android.com, linux-kernel@vger.kernel.org,
+	leitao@debian.org, Vincent Donnefort <vdonnefort@google.com>
+Subject: Re: [PATCH v2 2/2] rv: Add rb_head tracing monitor
+Message-ID: <20261209140231.8CZpEHiw-lkp@intel.com>
+References: <20261208154602.828769-3-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,119 +84,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261205083342.4009278-6-chunfeng.yun@mediatek.com>
+In-Reply-To: <20261208154602.828769-3-vdonnefort@google.com>
 
-Hi,
+Hi Vincent,
 
-On Sat, Dec 05, 2026 at 04:33:30PM +0800, Chunfeng Yun wrote:
-> Currently, remove_unplugged_switch() in icm.c traverses all devices on
-> the bus using bus_for_each_dev(&tb_bus_type, ...) to signal rpm_complete
-> before calling tb_switch_remove().
-> 
-> This creates a direct dependency on the internal struct bus_type
-> tb_bus_type in icm.c. When icm.c is modularized, this would require
-> exporting tb_bus_type to other modules, leaking subsystem core internals.
-> 
-> Encapsulate this bus traversal inside domain.c as tb_domain_complete_rpm().
-> This keeps tb_bus_type private to domain.c and eliminates the need to
-> export the bus structure.
-> 
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> ---
-> new patch
-> ---
->  drivers/thunderbolt/domain.c | 24 ++++++++++++++++++++++++
->  drivers/thunderbolt/icm.c    | 17 +----------------
->  drivers/thunderbolt/tb.h     |  1 +
->  3 files changed, 26 insertions(+), 16 deletions(-)
-> 
-> diff --git a/drivers/thunderbolt/domain.c b/drivers/thunderbolt/domain.c
-> index 24611f05b3cd..075e0f8af1e8 100644
-> --- a/drivers/thunderbolt/domain.c
-> +++ b/drivers/thunderbolt/domain.c
-> @@ -881,6 +881,30 @@ int tb_domain_unregister_unplugged_xdomains(struct tb *tb)
->  	return ctx.n;
->  }
->  
-> +static int complete_rpm(struct device *dev, void *data)
-> +{
-> +	struct tb_switch *sw = tb_to_switch(dev);
-> +
-> +	if (sw && sw->tb == data)
-> +		complete(&sw->rpm_complete);
-> +
-> +	return 0;
-> +}
-> +
-> +/**
-> + * tb_domain_complete_rpm() - Signal runtime resume completion for router and below
+kernel test robot noticed the following build warnings:
 
-Since it is now exported we should name it better. Perhaps
-tb_domain_pm_runtime_complete_switch() (or if you can figure shorter name
-that's even better). Something that follows the naming for PM core as well.
+[auto build test WARNING on b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f]
 
-> + * @tb: Domain the router belongs to
-> + * @sw: Router to complete runtime resume
-> + *
-> + * Signal @sw and routers below for rpm_complete because
-> + * tb_switch_remove() calls pm_runtime_get_sync() that then waits for it.
-> + */
-> +void tb_domain_complete_rpm(struct tb *tb, struct tb_switch *sw)
-> +{
-> +	complete_rpm(&sw->dev, tb);
-> +	bus_for_each_dev(&tb_bus_type, &sw->dev, tb, complete_rpm);
-> +}
-> +
->  int tb_domain_init(void)
->  {
->  	int ret;
-> diff --git a/drivers/thunderbolt/icm.c b/drivers/thunderbolt/icm.c
-> index a295a5e6cc9c..f2c387d226f0 100644
-> --- a/drivers/thunderbolt/icm.c
-> +++ b/drivers/thunderbolt/icm.c
-> @@ -2068,28 +2068,13 @@ static void icm_unplug_children(struct tb_switch *sw)
->  	}
->  }
->  
-> -static int complete_rpm(struct device *dev, void *data)
-> -{
-> -	struct tb_switch *sw = tb_to_switch(dev);
-> -
-> -	if (sw && sw->tb == data)
-> -		complete(&sw->rpm_complete);
-> -	return 0;
-> -}
-> -
->  static void remove_unplugged_switch(struct tb_switch *sw)
->  {
->  	struct device *parent = get_device(sw->dev.parent);
->  
->  	pm_runtime_get_sync(parent);
->  
-> -	/*
-> -	 * Signal this and switches below for rpm_complete because
-> -	 * tb_switch_remove() calls pm_runtime_get_sync() that then waits
-> -	 * for it.
-> -	 */
-> -	complete_rpm(&sw->dev, sw->tb);
-> -	bus_for_each_dev(&tb_bus_type, &sw->dev, sw->tb, complete_rpm);
-> +	tb_domain_complete_rpm(sw->tb, sw);
->  	tb_switch_remove(sw);
->  
->  	pm_runtime_mark_last_busy(parent);
-> diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-> index 9158b8f3580f..d6c188922ca1 100644
-> --- a/drivers/thunderbolt/tb.h
-> +++ b/drivers/thunderbolt/tb.h
-> @@ -797,6 +797,7 @@ int tb_domain_disconnect_xdomain_paths(struct tb *tb, struct tb_xdomain *xd,
->  				       int receive_path, int receive_ring);
->  int tb_domain_disconnect_all_paths(struct tb *tb);
->  int tb_domain_unregister_unplugged_xdomains(struct tb *tb);
-> +void tb_domain_complete_rpm(struct tb *tb, struct tb_switch *sw);
->  
->  static inline struct tb *tb_domain_get(struct tb *tb)
->  {
-> -- 
-> 2.45.2
+url:    https://github.com/intel-lab-lkp/linux/commits/Vincent-Donnefort/ring-buffer-Let-the-reader-spin-on-head-page-update/20261208-154601
+base:   b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+patch link:    https://lore.kernel.org/r/20261208154602.828769-3-vdonnefort%40google.com
+patch subject: [PATCH v2 2/2] rv: Add rb_head tracing monitor
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261209/20261209140231.8CZpEHiw-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261209/20261209140231.8CZpEHiw-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261209140231.8CZpEHiw-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+   In file included from include/trace/trace_events.h:28,
+                    from include/trace/define_trace.h:132,
+                    from include/trace/events/ring_buffer.h:21,
+                    from kernel/trace/ring_buffer.c:43:
+>> include/trace/stages/init.h:2:23: warning: 'str__ring_buffer__trace_system_name' defined but not used [-Wunused-const-variable=]
+       2 | #define __app__(x, y) str__##x##y
+         |                       ^~~~~
+   include/trace/stages/init.h:3:21: note: in expansion of macro '__app__'
+       3 | #define __app(x, y) __app__(x, y)
+         |                     ^~~~~~~
+   include/trace/stages/init.h:5:29: note: in expansion of macro '__app'
+       5 | #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+         |                             ^~~~~
+   include/trace/stages/init.h:8:27: note: in expansion of macro 'TRACE_SYSTEM_STRING'
+       8 |         static const char TRACE_SYSTEM_STRING[] =       \
+         |                           ^~~~~~~~~~~~~~~~~~~
+   include/trace/stages/init.h:11:1: note: in expansion of macro 'TRACE_MAKE_SYSTEM_STR'
+      11 | TRACE_MAKE_SYSTEM_STR();
+         | ^~~~~~~~~~~~~~~~~~~~~
+
+
+vim +/str__ring_buffer__trace_system_name +2 include/trace/stages/init.h
+
+af6b9668e85ffd1 Steven Rostedt (Google  2022-03-03 @2) #define __app__(x, y) str__##x##y
+af6b9668e85ffd1 Steven Rostedt (Google  2022-03-03  3) #define __app(x, y) __app__(x, y)
+af6b9668e85ffd1 Steven Rostedt (Google  2022-03-03  4) 
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
