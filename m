@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796816061;
-	b=k7zsV/mt1gDVhzPiZOY9b4Odkr0+n2WEgQ3Wm0VjzTP3kThCjkw3y3ay8rZAPGzM8T+U
-	 yKW1Fmc7gZ/usULP46MHjZrNi09JZSVwenVVF79tDdnKMrkZXnGZBkDF1TaitrefC22l5
-	 K5o6HK/z6qdEExot9vwDg7NUB8KUI9cUfZuVs9Gj6gW7D+a8ZDwlq/BZ9pd58XltlrW+3
-	 95QBaqrik6mGCxg5l7/sgDCMmhsGr0l9V8qYqRHV1fVkSVcnFIvzFznHrxzRsRXIRsgUB
-	 TXv86PdTHxoLIbLTqnPoMJiADzts34It4IFjNTcgPeW0EbCD7J3StZxuAvMUcg9dSTA==
+	t=1796816060;
+	b=cd5FEP265pLQAe8Vw+6ld+CpTzGwqya5h8n2NlV4xVbIPzYk+7w7QZDzntVf2MMiFda4
+	 6B6xhAQVYco0uqtC9H4nINrVRPG3nQ/mFQ8NaWBu7I+rlkdtBgAogLDLsE3JPKom6akWz
+	 IjKz4C/3fqw6R0sbfy0ZlouRBGFsepustGdgUycIER3ft5FiEtLGEa4v8X+fmgwFXEfkR
+	 OLwt66eqHYph+CXQOVFcsyp9kDGStlSE07bYvKj+TkkwxoGgNRAT4tcXgIeLQwjlLFjU4
+	 BTBzdyJ2WF24+MuUMEj//Rpg4Q8kTDdeUwYUZGKKqsGmatJBdWaxi7f2YlRKeuDfJ8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816061;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ENdD2VZp9xI0IPOgRGNSoEiemnaV1T7IPkpa8L1XnCk=;
-	b=1Oij289K4SWOUMrpuvY98wODZuycrGbOK42LSs/hWRStCy+kNQLY2z6Fx5h6dMuWM1d/
-	 klVROCMlZOgdwk+PghcZzQbUx3bEnQCtesj1aY3ULqoyn/yawnSJ1b/6ipOaei/P2TP9L
-	 tkqFbRjIfiw7E+D7chChTE8yMpW7j0Fmq1AqdwsbQ8dXFq4iL5K1vXrAtLuck1vbU9jZC
-	 jcqHZ1iodl6DBHSx9TmVmnzn1T8DCtlEU/+XsfZH1Ij047XcH3NQYnvmKoVn//H/niJB9
-	 jw2TeGZOxzq1T+mmjFXKYG8gdblyt49jaBoXNIYRA8X8MLQbOy6xe81xMuJ+Mb4yKQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816060;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=xxt5h+LI4nlrktON/Hm6x5E0OfYUVoj6oIOhr1po0w4=;
+	b=YCO+5EKtoLmRrfzFSb6LJ8Q8HlXVi4LMKBbFhdb7jTJlOjXfvCQEiyhmSK83al/5Z/kv
+	 gX5e6pdppxYuVxp44ty+hsOKfHxq3PbtOqSepuckCTtxf9xQDK5d6xcwCqLL1Ep6kLf7k
+	 d2eCYp9sqcvJXE3ipvQtNE0Es+a6NBOa78hNnTSkaYMBgo5FYPneZq3wUlkJ2fJyyd/OV
+	 /9m6Fn9ZDua1FmL5dWkrnAh1Rw4gky8yyFLpKxpumwipLV9+HGkUXhIrQxoHmUX4J1mXH
+	 OCqpTNDLw6vwngyWcl2JteLaAkT5ZnhiK93wwghkbsC64JYFDB6wPKL4bxRJyeswV3Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dUk1/d0j";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RA4C4+5F;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22F8606A33C;
-	Wed,  9 Dec 2026 11:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC281606A335;
+	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUk1/d0j
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RA4C4+5F
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796816061;
-	b=WhkFkbw8LsIWaXd8aAJMh5JIySDmgwyIcykx+KI70GKdMv/l1gs/x1ywa9+JEGyTy/nY
-	 6EQezM5YHBMuvhOLonHHjlibLWfv9BaX+YxZyS+/zjQL7PAZ8u4jfYMI0NBUXgPIKMVS1
-	 YDliSan5kCEdsMVCk2hmvXQXhdZRKfj+h60Jns7Q/lBZPe1WmEzJywFKJ7a2WEzFFKR3o
-	 TCOiUJnK8jS4qqewoKOyNnjV5/WK7BdBIg3bv92Mwvrmv2iuKxMkHHf3HVeug6/xqTiti
-	 YF9esmeEJissaiTI/SzuUoQx2nK+1jx7lvTZSKubY3zxAN23gTqNGNZFkdgoUFeB5kg==
+	t=1796816060;
+	b=eYdNxC5nkgvcTHLzYoq4EZDcAq9ec6Wz4Svc3iOieO320oDbrYc1be2GV3UIg2qaApXP
+	 tHSLZBRnNjbzphkgJ/nRBRql3DGTfk0Uq/kbeLXt21A2gNvn9q2hLaOeUA3HoycSwGye6
+	 xE9oafNo2LvnzKbUfG1VceHicHYXEPADwQ4I3OPfegAdJRmAeEehmyHbOeSyqOD20S8ou
+	 1vRyHDtYtTCdkRcSeAs/nEawsrZDCJjhZh4NhuFn7lCz7VLGWR9BGdD6MR2V+Lor6ZOlc
+	 UQ+NYNcaTn4BnbV9iHmdq9Fb7hY8qaDp3aySsTYsFXnSug7zQGdHhNGbATt3sN1Vz4w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796816061;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ENdD2VZp9xI0IPOgRGNSoEiemnaV1T7IPkpa8L1XnCk=;
-	b=iPBcXFk1dXbnL5+ffKANu/lNEpXL6qvLkVen4Go/rSe58IUI91c3ESto4xoZI+KU2dMK
-	 vgKbjBsvZRR50SXhxVlPtzba7gb2wwMfKsrPHUr2ovNwHuPo7KwYFAQU0WZB9h8s/PDh9
-	 fgl4RXMfP9koUT4d8tkGQsqTYDvy1iJtOOZj7vjbLlBAtXJeJmzZXHD723Tm5ZlVxiKsv
-	 5tFegfjtr4wk1Gayn6T1r1kLog0NpGcQlfqypx9kx2yGM2TvW7/JB7/JynadXa4A+iKc8
-	 sd+/h3ZkCSdx7Gx2SeofsQEY6aJrhk62NS3rLmGwF4aeFtgeFrDsDPiNNF7iuz+Om3Q==
+	c=relaxed/relaxed; t=1796816060;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=xxt5h+LI4nlrktON/Hm6x5E0OfYUVoj6oIOhr1po0w4=;
+	b=M+Qrs2S8qGkIwoTrB5PMmb1r5rWPYw4dVFQ2WtjAZSgKtsBBMMYm0ubWIivAVscvjtPj
+	 F+yU6GSby65DEwrxyvH6S3xbhFnZZYhEKF+b1kSRjoQd0KRYCWtJvBypZFrpxaYwOoHtQ
+	 6HCQy73DOQz26rkZHG6OXYigCixmpr6006VAIjujyXvjmR1Or3yfOGYSKphZ7O1cYBq5a
+	 RY95T4RJfHyDZLifGPp1rjuai1XKchdY0l1NXXLrSylEGDwuE3tFQmkqoV7mD6B2mj8k+
+	 zecGQUTGPZV3jFwe2/uUfUxrBsB6uMNiI20x0gOT0rpHf2KxoHpd3fHBXgm4qukfbXQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AF5D01F00A11;
-	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CD0961F0092B;
+	Wed,  9 Dec 2026 11:34:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796816061;
-	bh=ENdD2VZp9xI0IPOgRGNSoEiemnaV1T7IPkpa8L1XnCk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dUk1/d0j6FiW/S5txHZIPToRd01ncqAAxbOV7RYXn6gnZQIhPaUDtZtGr1G/VmmQp
-	 sxEZt02BGy6ly6GNaLKGlqB020r4XplYoQXTG9m/YZ58RYk5jGACR4rdbk2ShhvCkU
-	 3iLg0CldbruuQRNWLUP43HiGk/dzaR+IJbxV+MFzmgNdER0PpMO9sUBjyKiSLIbktK
-	 lmK32wYfnq6CbszhaLMO2x/feUqaZ70koVJIU1yhXSY8yHmhYySHuNKsQpJ7CTbwAP
-	 21NHSvYz7DVz8mgG67kiapIxfRblnAcd0kC2HAS6JuFWOgLZRz5GzRe4tov/HbQFRf
-	 VdS6eDSzcp4HA==
+	s=k20260515; t=1796816060;
+	bh=xxt5h+LI4nlrktON/Hm6x5E0OfYUVoj6oIOhr1po0w4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=RA4C4+5FP5aZMi0abrTh0OUYREbBKiaE22IDyN5V7xu30BFQYFQyySScfpHzyoVm5
+	 kFgXEc34c6aNLUECmiI9h7kc4CMGl7YKAhhSOjv7yPcVBa70TV+zRUzM4hV80wmovG
+	 Gkn8ZcLQJF3xD+eajmzTVf0+fDW1I+cJKbQysiBiY3Z9ZJXpknSrA09CGduDTmcT++
+	 ljy8m7Ql/cpxA1qya+/37DPPPo2UmGodHaKOtrlElMPK+HK5p20F9Ys883dIYZU44U
+	 PZXC+uYTEpyqVI/1eehz0mrcR8vgCH8m/3Sd2du6eH62hRwc3Q0GpW9JlmD5ToN0Jd
+	 /J1FrnptZR5GQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3FD7C5189A;
-	Wed,  9 Dec 2026 11:34:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5C17751896;
+	Wed,  9 Dec 2026 11:34:19 +0000 (UTC)
 From: Shunsuke Nagashima via B4 Relay <devnull+shunsuke.nagashi.ma@kernel.org>
-Date: Wed, 09 Dec 2026 20:34:06 +0900
-Subject: [PATCH ath-next v2 2/2] wifi: ath10k: bring down a station vdev
- that never came up
+Subject: [PATCH ath-next v2 0/2] wifi: ath10k: WCN3990 station fixes for
+ failed connections
+Date: Wed, 09 Dec 2026 20:34:04 +0900
+Message-Id: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-ath10k-series-v1-send-v2-2-d46cc978b62e@nagashi.ma>
-References: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
-In-Reply-To: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WOTQ6CMBCFr0JmbU1/oAVX3sOwKLTS0VhMWwmGc
+ HcLHMDVvJeZ771ZINqANsKlWCDYCSOOPht+KqB32g+WoMkeOOWSUSaJTo7RJzkwMrGsvCFKSca
+ bshbCGMjsO9g7znvuDTJCvJ0TtMcmfrqH7dMWu906jGkM3/2Fie3En7Y8KenrUslGdaKq6qvXg
+ 44Ozy8N7bquPxiDiOPXAAAA
+X-Change-ID: 20261016-ath10k-series-v1-send-7761294833dd
 To: Jeff Johnson <jjohnson@kernel.org>, 
  Loic Poulain <loic.poulain@oss.qualcomm.com>
 Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
@@ -96,218 +100,80 @@ Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
  Fabricio Akio <fabricioakio@gmail.com>, Orel Fichman <orelmz@gmail.com>, 
  Shunsuke Nagashima <shunsuke@nagashi.ma>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816058; l=9634;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816058; l=3185;
  i=shunsuke@nagashi.ma; s=20260927; h=from:subject:message-id;
- bh=dHk9kSE3HpDaYMOWJqYL1HJBbZucU+tHYtxBDH31gF4=;
- b=ZTLXhbAZ7Z0HETw4H4LB84l9K8LqwNJyBeD6iC96hBmqcTIcYsxMM+P05Uu2fhu8G6Nwyzvcm
- sWEElBklVfaDecdDaqO6ezfqTtX1zkPiA5a/Blso+rEMIdFrcf1VN7u
+ bh=Em4vJs1b7KrnUypbgQd7f+dyl3eFqze9p59vOUIuIYk=;
+ b=a0uRZpTzqcrgEW+ED3Y3cpNZ4qNimQLCkgjFlTMbYJTwhQi8WTSnhLBpUlSu9BPKrzJK9yDXZ
+ F+OsYUdhjndD1FTp4dKlWu7djKBTxZM5NpuHfLWHPCjC9XrZCu6hCuC
 X-Developer-Key: i=shunsuke@nagashi.ma; a=ed25519;
  pk=5WP8Bzifiy3DFoCeQ1lLy2osPmlNAkq71Un7ly9lbpk=
 X-Endpoint-Received: by B4 Relay for shunsuke@nagashi.ma/20260927 with
  auth_id=1069
 X-Original-From: Shunsuke Nagashima <shunsuke@nagashi.ma>
 Reply-To: shunsuke@nagashi.ma
-Content-Transfer-Encoding: 7bit
 
-From: Shunsuke Nagashima <shunsuke@nagashi.ma>
+These two patches fix the station vdev teardown after a connection
+attempt that failed before the vdev came up. ath10k stops the vdev but
+does not bring it down, and WCN3990 firmware WLAN.HL.2.0.c10-00459 then
+holds the Auth frames of the next attempt on that vdev for about 20 s.
+Patch 2 sends the down after the stop. Patch 1 makes
+ath10k_bss_disassoc() skip its down for a vdev that is not up, so that
+the down is not sent while the peer still exists.
 
-When a connection attempt fails before the station vdev is brought up
-(authentication timeout, SAE failure, association rejected, or an Auth
-burst the AP never acknowledged), mac80211 removes the AP station and
-unassigns the channel context. ath10k deletes the peer and sends
-WMI_VDEV_STOP, but no WMI_VDEV_DOWN: for a station vdev that never came
-up, the down would only come from ath10k_bss_disassoc(), which a failed
-connection attempt never reaches.
-
-On WCN3990 firmware WLAN.HL.2.0.c10-00459 and c10-00236, the Auth frames
-of the next attempt on the same vdev are then not transmitted
-(management tx completion status "discard") until about 20 s after the
-first Auth frame of the failed attempt. In sniffer captures, 241 such
-holds ended 19.94-20.03 s after that frame. Some lasted longer (in one
-overnight run, 29 of 226 had not ended when the cycle ended), for
-example when user space gave up on the attempt during the hold. Probe
-requests still go out. The state belongs to the vdev: an attempt to
-another network (another BSS on the same AP) on the same vdev was held
-too (2 of 2), and re-creating the vdev cleared it (2 of 2). This happens
-on WPA2 networks as well as WPA3. An older firmware build,
-WLAN.HL.2.0-01387, did not hold the frames (0 of 7 reconnects after
-status 30).
-
-With the stock driver in its production configuration, a reconnect after
-an association rejection with status 30 took 24.3 and 24.4 s (2 of 2).
-In an overnight run of PMF connections on the stock driver, using a
-local firmware-5.bin with the MFP feature bit set (so that ath10k sets
-the PMF peer flag), 142 of 6946 connection cycles failed, and every one
-of the 142 failures included such a hold.
-
-Until commit 077efc8c42e8 ("ath10k: clean up sta auth/assoc code")
-ath10k_bss_disassoc() ran on every AP station removal and sent
-VDEV_STOP followed by VDEV_DOWN, with the comment "If we don't call
-VDEV-DOWN after VDEV-STOP FW will remain active". That commit moved
-the stop to the station removal (today the channel context
-unassignment) and kept the down only for the disassociation, so a
-station vdev that never came up has been stopped without a down ever
-since. ath12k_mac_station_remove() still sends the down on every
-station removal of a station vdev, whether or not it came up.
-
-Remember whether the vdev has been brought up since it was last
-started and, in ath10k_mac_op_unassign_vif_chanctx(), send
-WMI_VDEV_DOWN after WMI_VDEV_STOP for a station vdev that never came
-up. Checking is_up alone would not do: ath10k_bss_disassoc() clears
-it after sending its own down, so every normal disconnect would get a
-second down. Normal disconnects, where the vdev was up, are not changed.
-The order matters: the down has to follow the peer deletion and the
-stop, because on this firmware a down while the peer still exists
-makes the firmware assert. AP, IBSS and monitor vdevs are not touched.
-Nothing in the change is specific to WCN3990, but only WCN3990 was
-tested.
-
-With this patch alone in the production configuration (no ath10k
-debug), 6 of 6 reconnects after an association rejection with status 30
-took 6.8-9.2 s. Sniffer captures showed every Auth frame of the next
-attempt on the air at once, with none held. All 105 WPA3 cycles (103
-with a status-30 rejection first) and all 50 WPA2 cycles connected,
-with no kernel WARN. Link loss during a pending association (3 of 3),
-rfkill, AP mode, and an SAE password mismatch with a firmware file
-having the MFP feature bit also worked. A further 480 cycles, half
-WPA3 and half WPA2, all connected.
-
-With this patch, the previous one and an earlier form of a separate
-driver change that set the PMF peer flag, in the production
-configuration, the next correct connection after an SAE password
-mismatch on the same vdev sent its first Auth 0.18-0.23 s after the
-failed attempt ended and connected (4 of 4; with the final version of
-these three changes, 4 of 4 connected in 0.76-0.85 s). In
-7,100 cycles over about 10 hours (WPA3, WPA2/WPA3 transition and WPA2),
-no Auth was held in the first 8 hours, which were checked on the air:
-all 13,511 Auth transmissions that mac80211 logged there were seen on
-the air.
-
-With a CONFIG_ATH10K_DEBUG build of this patch together with the
-previous patch, a normal disconnect sent exactly one VDEV_DOWN, from
-ath10k_bss_disassoc(), and a failed attempt one VDEV_DOWN after
-VDEV_STOP (5 WPA3 cycles, 4 of them with status 30 first, and 5 WPA2
-cycles).
-
-Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c10-00459-QCAHLSWMTPLZ-1
-
-Tested-by: Michael Auer <mick@yoxcu.de> # OnePlus 6 (WCN3990)
-Signed-off-by: Shunsuke Nagashima <shunsuke@nagashi.ma>
----
-Notes:
-
-- I tested only WCN3990 (hw1.0 SNOC, WLAN.HL.2.0.c10-00459). Michael
-  Auer tested v1 of this patch and the previous one on a OnePlus 6
-  (WCN3990, WLAN.HL.2.0.c8-00050) with a 7.1-rc1 based kernel. TDLS,
-  P2P client and multiple vifs were not tested.
-
-- v2: no code change. The commit message no longer calls the PMF peer
-  flag change "the first patch of this series"; no numbers changed.
-  The device results above are from v1 on the test kernel below. v2 was
-  only build-tested.
-
-- An earlier revision with the same WMI command order ran 4603 cycles
-  overnight with 2229 failed attempts; the next attempt's first Auth
-  went out at once after every one of them.
-
-- A separate, rare problem: right after an association, all host data is
-  dropped (HTT tx completion status 5) for about 45-59 s. On the air,
-  after EAPOL M4 the station sends no data, no ADDBA and gets no Block
-  Ack from the AP; it only sends QoS Null frames, and the protected
-  Deauth at the end carries PN 0. On one AP, I saw it 3 times in 14,937
-  PMF associations on three earlier test builds (an earlier revision of
-  this patch alone; this patch and the previous one in a debug build;
-  these two patches with an earlier form of the PMF peer flag patch of
-  v1). Two of these three builds did not set the PMF peer flag (no PMF
-  peer flag patch, and the stock firmware file). On a different AP (a
-  WPA3-only mobile router), with a firmware file having the MFP feature
-  bit, it happened 2 times in 27,360 SAE/PMF connection cycles over
-  about 42 hours with a debug build without the two patches of this
-  series (whose vdev down and disassociation code is the stock code),
-  and once in about 36,800 SAE/PMF connection cycles with the final
-  version of v1 (all three patches). So no patch of this series is
-  needed for it to happen. These counts come from different setups and
-  are not a controlled comparison. The cause is not known.
-
-- Test kernel: a v7.2-based kernel on a comma four (SDM845) that also
-  carries three out-of-tree ath10k patches (MAC address, in-order rx
-  A-MSDU, SET_KEY wait).
+My results come from device runs of v1 on a comma four (SDM845, WCN3990
+hw1.0 SNOC, WLAN.HL.2.0.c10-00459), on a v7.2-based kernel that also
+carries three out-of-tree ath10k patches (MAC address, in-order rx
+A-MSDU, SET_KEY wait). Michael Auer tested v1 of both patches on a
+OnePlus 6 (WCN3990, WLAN.HL.2.0.c8-00050). v2 has not run on a device:
+it is rebased on current ath-next and only build-tested.
 
 AI-assistance disclosure:
 
 I worked on this with Claude (mainly claude-opus-5-5 and
 claude-fable-5-1) and Codex (gpt-6-astra). They helped go through the
 logs and sniffer captures, draft the code changes and the debug builds,
-and write the English of the commit messages. I reviewed the code. All
-device tests ran on my own comma four, and the results above come from
-those runs. For v2, Claude (claude-opus-5-5) also did the rebase onto
-ath-next and the build checks.
+and write the English of the commit messages and this letter. For v2,
+Claude (claude-opus-5-5) also did the rebase onto ath-next and the
+build checks. I reviewed the code. All device tests ran on my own comma
+four, and the results come from those runs.
+
 ---
+Changes in v2:
+- Dropped v1 patch 1 ("wifi: ath10k: set the PMF peer flag on
+  WCN3990"). As Loic suggested, the MFP capability belongs in
+  firmware-5.bin, so I sent a qcm2290 firmware-5.bin with the
+  mfp-support bit to the ath10k list instead [1]. The other two patches
+  do not depend on it. v1 patches 2 and 3 are now patches 1 and 2.
+- Rebased on ath-next after commit 0517d60096ee ("wifi: ath10k: reset
+  TXBF before taking the vdev down on disassoc"). In patch 1 the TXBF
+  reset now comes before the down, as that commit put it, and the down
+  is still skipped for a vdev that is not up. The lines the patch adds
+  and removes are the same as in v1. Patch 2's code applied unchanged.
+- Patch 2: no code change. The commit message no longer calls the PMF
+  peer flag change "the first patch of this series". No numbers
+  changed.
+- Added Michael Auer's Tested-by (given on v1) to both patches. Their
+  code is unchanged; patch 1 only got new context.
+- Removed the Assisted-by trailers. The AI note is now only in this
+  letter and below the "---" line of each patch.
+- Link to v1: https://patch.msgid.link/20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma
+
+[1] https://lists.infradead.org/pipermail/ath10k/2026-November/017492.html
+
+---
+Shunsuke Nagashima (2):
+      wifi: ath10k: skip disassociation down for a station vdev that is not up
+      wifi: ath10k: bring down a station vdev that never came up
+
  drivers/net/wireless/ath/ath10k/core.h |  2 ++
- drivers/net/wireless/ath/ath10k/mac.c  | 21 +++++++++++++++++++++
- 2 files changed, 23 insertions(+)
+ drivers/net/wireless/ath/ath10k/mac.c  | 40 ++++++++++++++++++++++++++++++----
+ 2 files changed, 38 insertions(+), 4 deletions(-)
+---
+base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
+change-id: 20261016-ath10k-series-v1-send-7761294833dd
 
-diff --git a/drivers/net/wireless/ath/ath10k/core.h b/drivers/net/wireless/ath/ath10k/core.h
-index dfee432615eb..373b84082128 100644
---- a/drivers/net/wireless/ath/ath10k/core.h
-+++ b/drivers/net/wireless/ath/ath10k/core.h
-@@ -605,6 +605,8 @@ struct ath10k_vif {
- 	union {
- 		struct {
- 			u32 uapsd;
-+			/* vdev was brought up since it was last started */
-+			bool was_up;
- 		} sta;
- 		struct {
- 			/* 512 stations */
-diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
-index c10587b1a377..53c3551ec5f0 100644
---- a/drivers/net/wireless/ath/ath10k/mac.c
-+++ b/drivers/net/wireless/ath/ath10k/mac.c
-@@ -3169,6 +3169,7 @@ static void ath10k_bss_assoc(struct ieee80211_hw *hw,
- 	}
- 
- 	arvif->is_up = true;
-+	arvif->u.sta.was_up = true;
- 
- 	ath10k_mac_set_sar_power(ar);
- 
-@@ -9020,6 +9021,9 @@ ath10k_mac_op_assign_vif_chanctx(struct ieee80211_hw *hw,
- 
- 	arvif->is_started = true;
- 
-+	if (arvif->vdev_type == WMI_VDEV_TYPE_STA)
-+		arvif->u.sta.was_up = false;
-+
- 	ret = ath10k_mac_vif_setup_ps(arvif);
- 	if (ret) {
- 		ath10k_warn(ar, "failed to update vdev %i ps: %d\n",
-@@ -9103,6 +9107,23 @@ ath10k_mac_op_unassign_vif_chanctx(struct ieee80211_hw *hw,
- 		ath10k_warn(ar, "failed to stop vdev %i: %d\n",
- 			    arvif->vdev_id, ret);
- 
-+	/* A connection attempt that fails before the vdev is up never reaches
-+	 * ath10k_bss_disassoc(), so the station vdev would be stopped without
-+	 * ever being brought down. At least WCN3990 firmware then holds the
-+	 * Auth frames of the next attempt for about 20 seconds. Bring it down
-+	 * here, after the peer is gone and the vdev is stopped: a down while
-+	 * the peer still exists asserts the firmware.
-+	 */
-+	if (arvif->vdev_type == WMI_VDEV_TYPE_STA && !arvif->u.sta.was_up) {
-+		ath10k_dbg(ar, ATH10K_DBG_MAC, "mac vdev %i down (never up)\n",
-+			   arvif->vdev_id);
-+
-+		ret = ath10k_wmi_vdev_down(ar, arvif->vdev_id);
-+		if (ret)
-+			ath10k_warn(ar, "failed to down vdev %i after stop: %d\n",
-+				    arvif->vdev_id, ret);
-+	}
-+
- 	arvif->is_started = false;
- 
- 	mutex_unlock(&ar->conf_mutex);
-
--- 
-Git-157)
+Best regards,
+--  
+Shunsuke Nagashima <shunsuke@nagashi.ma>
 
 
