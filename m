@@ -1,93 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851995;
-	b=ouAwS2kXc0VGcAuczZyjYeHZRCdIod/nQ/fC3qr0RROZdnz8oFCg6H4HCWHsS4bongyP
-	 qmU447YwxCKSuP8+L4/Tek9aLKpnJMjj/qhqZzNz7PEZye1eGI1pU4QraCPPV1joI0Zw0
-	 nZMwY+88FZ2vdWs4Rj788I77FLhufcL8kxhGuC6lnZb4vRu8mB0ax0NfGrk52E8x/Ve/2
-	 oBHzlCMeGcOIdkfLhwRCtGw9B7a3JIyEUfZm/80yn4Ek5a9BeTsVMqdsIND7wZlVnOCKG
-	 E4D6Lm4L3iLF+3bHbEO/vZLeU6Iv7qfmKRyN/olgpjsXyL3iOIIslcsFbj1xBXwLxCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851995;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dU/1kwN6SJpo35gm6xSiP2ESsFJLV59+djiGMbGpAKA=;
-	b=d5evIp3dHiHpkrRtfKzZggvkBXHa+gcxB4wtb4LRhmyU1jrG/bkgY/7u0Usde3xtALYc
-	 5l6GtmtZ84f/GXMY/1hFGzUrgaFG905mgSYDwDm90Ds1KnpHjv9/9v0D2HpGNPMrCpa6U
-	 zEZ3+BpyZrgh4e4k4pDSCVWunCDo/pP3cRxfp0EkD1XxA9dTECA6ZCqT1iku89V8RGXtf
-	 j1+87oPCA8zjH0kWIuTMeaqaJ0reJL/AKjCJ/BFSrmHAOV71Q2eP4QJ2eeFL0Y4Ix9zVq
-	 4zrmjQmuYsSPg34WKtF9sG6Dk+G8JLLo64XwTfTMplyRu8sSOo2Z6e0KpP2rVNwKoUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPxIBHvQ;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796852112;
+	b=4Z9sE7iTX59jeHD9TYF63FvJ2SLzXHPH3ADm/rkjTz4lrtSdyWDGKlJI/Z8twf/j478d
+	 vCUV58OquKqahEMKAk4pjCXCrfMZJsq/kVc1yNl1txZTMQ1+Kj8Zx8n/5zbjavWRqPfDI
+	 L5HPH/kp6t1hdhEDn3R+0R8UNjedYcZdsw91hV3WAqpxrobZheWuhGRL/YSl63jQCJUcc
+	 ObyI2dJOYEx31Ft/RjSv8riZO+wlQGKl6n/yOHYMTMuZaJxtMVcfr1F8KGSzmEE+XTyn3
+	 7cT5+inj1KVAbiTK6aPzKs3d4JOluIRRcfExyJ/PLb22Ip6NXfsyBBO5buubhVY1+eQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852112;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=NrI9DVrzIT8eamnnJOq6hwxHZvHh31/L6wcmVKgyzss=;
+	b=Z9gIKy5nTuNsfw58kcueYpogjim3QFhlvxpmDm1a+SHGOIkJtbEsaBRmz/9a0a3IpfN1
+	 cjPKXilUF8YQ5rNkp4BqMcPgsl8qAOXNwJcTxfC/HTI6kv0FXKYrixpqHpfLdCD8l5fto
+	 OHVIEzNttc0fhIhgLsSasqqlYb5R11ynJSgoz2F/jG59pr7JChe/ohvmkomezyxm+zNhm
+	 biCRviPpTwlrQ7Lfwuxh/ZAwkpnRWDQSstotafM9r1zhgSrrwa89tvQLDd28Vp4BvJ3uc
+	 vJj/x4ZU+NouWqxp3njxZHl9QCIBBgaO7ZTAOswOML23H8SFl+rxWKCimqb1598xv8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NwaiGUZ6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69E8606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 21:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A69E8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54C08606A31A;
+	Wed,  9 Dec 2026 21:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54C08606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPxIBHvQ
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso1243292e87.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 13:33:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NwaiGUZ6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796851993; x=1797456793; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dU/1kwN6SJpo35gm6xSiP2ESsFJLV59+djiGMbGpAKA=;
-        b=vPxIBHvQ5ymO0oA95vbayK45CyhlYSHTZr2L+scJC2LySU3A9XkcEEwz89Wxr9e1pL
-         nIXHGR0BjOvO81jJYKDGglBinBsGubrZL43nA+SwlDJ+H1SCIJL3phUmd/is66sEZdLs
-         R5+p7KDeKreLD3UyT4TrblIQmpfcmYf6SWw5cjR8oS/iBMeCoZ+eOSdklZdT0J7aBYw2
-         lDOWXi59snlkYWFhgrF6wAO8ZouMW43+pjVlGewc7kQuvrJz45/FpNw4so2ZKyYw2Yl4
-         sodLN+8G1lIWQCbAcYMhGpUOhDESVzbYhl4e/f3K4cPyBYhfrVrzLpq5xn+BmZmORc51
-         6XVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796851993; x=1797456793;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dU/1kwN6SJpo35gm6xSiP2ESsFJLV59+djiGMbGpAKA=;
-        b=LTVFxPmuPGgeeMJy8foKyHHu2fAkcx+NPQmSua/Wt4bGzUi4ZhExRBOQM+DtDqa5uf
-         JWPGuhmhNifTWkBKRaXkInYcB2fYgHVp/lwVdz6d5bCG4JOe8M3JSNM66tH2eWHuBgGR
-         XbmmoAN46ssQIpo35U3sv2BJ9guGpe7xG025kZpyg9vUUZUVJd2AqKsJ4ieKXbq0y5cm
-         X04rPT3KIzjb6r+G60IOgp4HsJsnf65ChFv6Vz9+szU43kx3AkBgnW2Uum9gjajbz+4s
-         J9yHdOyXKVQLD41KeZLWRVrKN4ykPH/L7tUclD0/Yedu8itSwlBtPAfxJ7ncdEoatHee
-         lm0Q==
-X-Forwarded-Encrypted: i=1; AL+hErE62/jEGAWEg/fV44/o1Hvo6Z+qB0Mz5tWdH3T2yz1KMaMe/fGWKjv4Y6z8pi87INwE89rr9Z2dCbP7twc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNCoF0gEyuKogft8oTD8qw9+cWraELZpORLPizoKXGleHM5fgI
-	7ukLLjl9yfh0FNwB67Jr2yevy/+wCvH7nrHAyO64JiybMBjKI4xymF6Hu/ajV1mCn5YLsxkq
-X-Gm-Gg: AZFdTZdQ6AXJBtPqHap3BLQGyu2ULnJxhVinyLu6tj2G/gD8Kr60UHk5Kghda38ha9S
-	M+85FS3+WQ1r+MQ82HW8UAjY7BqR7a3tghto+1YnSomGfJoCnzrBZTEy4AVjNNEf2DE6cLiiWy+
-	ncslgw03vCwS6bUU2BO1tH9AVejio/gvcvda14HMEIXajRftM5rmyfxxBMjBlmEQRUzs83Kdj9Y
-	YWAiqJhO9zUlT/w2Y78oqynblDimuZXrVrOn/y/rpR5hoQYmv5ON748zvj3WgFr5VljLnBagPLb
-	wsZCR0TIYqh/FcX4ZpW+VZoMVeQnENXX+/CnmKtB3QYm70zfmChbqS6M/gxne4Pqw923XAO1Mz0
-	94jwTNSaGelCWxjhErvaLRR2QsKGnFyhGKYptYxjWjWPD/z3Fn7/lWhlnMkt0g91kt6uPhUaAkn
-	OkjltqBUSMpnIwW5+GXf4clORe3JtQcBA2ZKQ1EqhL5zPkJ85aJ+Mbd4vJdDaVH16Q8kmq83tDa
-	Q8eJ+ITe15gD6TzMCqXvV5sIx+yba2Rs5MqX+kDGDv1lWktiSJENGkrOc5W2GAEWOw6vn7J3jgm
-	Fxdt68FSPnEfSIcFcKJm5V3fN3PSb9saiYibR5+XPXxu0pc=
-X-Received: by 2002:a05:6512:220b:b0:5bf:aee8:7b4f with SMTP id 2adb3069b0e04-5c3b4b5c8e1mr1088445e87.27.1796851992587;
-        Wed, 09 Dec 2026 13:33:12 -0800 (PST)
-Received: from pc ([91.223.70.239])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b461863fsm778317e87.62.2026.12.09.13.33.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 13:33:10 -0800 (PST)
-From: Egor Shalashnov <shalasheg@gmail.com>
-To: linux-mm@kvack.org
-Cc: akpm@linux-foundation.org,
-	linux-kernel@vger.kernel.org,
-	dennis@kernel.org,
-	tj@kernel.org,
-	cl@gentwo.org
-Subject: [PATCH v2] percpu_ref: replace the global switch waitqueue with hashed waitqueues
-Date: Thu, 10 Dec 2026 00:30:08 +0300
-Message-ID: <20261209213008.695939-1-shalasheg@gmail.com>
-X-Mailer: git-send-email 2.54.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796852112; x=1828388112;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=NrI9DVrzIT8eamnnJOq6hwxHZvHh31/L6wcmVKgyzss=;
+  b=NwaiGUZ6goiTzIxEv3Gszrfem3xSn2ttehLUzwjiS56Kt9E57ZVmt0i8
+   UQsRduu/9sqwJm0qLQ0Hbj+B2WK7dL8gNxMY/d2/uvhwdFw3H5ZeXHHW/
+   W8fLq8nB1qDW3vC9ReitjERvpMtbaVAe7iaBeHnGNAXsgej75qn+rUIfy
+   O614xdN9sFCrdQ8w7xjZrw9Dp3bB57X7uy0gAsE6L7ST0yMcrdCBAQBxo
+   L0M8pd0x9Gk1qq0QaqBvffHE5v3AAlnUoKZTRF0Mdh4vthNZCw/9nsAGf
+   RnmBBb6VPlNFyuvscgptNkFS7GcCR8vGKCDpNKOq8z7AHpHIp8eKzBo/L
+   A==;
+X-CSE-ConnectionGUID: caKipLfEQiCqwJilg2SzCg==
+X-CSE-MsgGUID: bgo5fjD3TnmhrzmOugHmHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5864108"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5864108"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 13:35:11 -0800
+X-CSE-ConnectionGUID: /C9w+zHGT+y4kN7NvsNx/w==
+X-CSE-MsgGUID: HCx37M6sRfaebigLY5TFAg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15356793"
+Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
+  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 13:35:12 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 13:35:11 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 9 Dec 2026 13:35:11 -0800
+Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.18) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 9 Dec 2026 13:35:10 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Oc04ZkHP7la0gJSvGywRpxTvHnbRDbeTTa7pWgo8PDRS7VD4SQpYiB5RxTZq1DdPwXiGVGBYwfnCAoD4a2kS1hRn6rCQOrMEmT1/vl7CGcRcoS97XbzvepUE8loALKsEk7EzfFeHorLAWST4HQMaH/c+yU/+ziJDfK05rP0aswGGaRDynhwLE76GkXQb6j2Gy15LhPR9yDXUCWZldI+tXxS1vDFW8vinY8QeRBS8TKnrOZoXf8KHxkE/t6JkxwdLBtDz8Fr2bsmAKqHAfI+IurrDeMGyWVt95jBUIKe/5HzkUd1E4zBMuXnbPeI5zhCNi30gnfxatquVd8tZILjqgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NrI9DVrzIT8eamnnJOq6hwxHZvHh31/L6wcmVKgyzss=;
+ b=nWZSDgJaXwBaJ3vcH9qT9woxeP/d3mXsJmlq2znqCKWLGEJqbLzl4u7BTFAwY+uNelVvk3yjkqwpXOrauRT0dgUibszbxW5wdt5b6kqDj2xzs+QW1irexKeozSeTrwKmYNznqGjnxWRoATUgZ4FnDpyxKqNxUgDWytZyqyn4tqpekKlmd7BSYEO96E/OlmKy4mMlA6JPmlpcdeL7N4Mk/qAGuuFEsOGcD8RTw07hbONLNrSl+JWJAlDUWDQX0GaeOYgetjoVEeTW5EsIsPXO1Oq0we+zIpXITjHWELmia2lXLHdv04uDGuRrkK4fOUETxTYLgf06B9Xdapl1dqZw9Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
+ by PH0PR11MB5949.namprd11.prod.outlook.com (2603:10b6:510:144::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
+ 2026 21:35:02 +0000
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 21:35:02 +0000
+Message-ID: <808db408-42a5-4f95-ba9d-7e58ebf570b8@intel.com>
+Date: Wed, 9 Dec 2026 13:34:58 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 0/2] ice: DPLL init fixes for E810 timing boards
+To: Petr Oros <poros@redhat.com>, Przemek Kitszel
+	<przemyslaw.kitszel@intel.com>
+CC: <netdev@vger.kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>, Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	<intel-wired-lan@lists.osuosl.org>, <linux-kernel@vger.kernel.org>, "Ivan
+ Vecera" <ivecera@redhat.com>
+References: <20261202211046.3007751-1-poros@redhat.com>
+ <20261209101832.1108578-1-poros@redhat.com>
+Content-Language: en-US
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+In-Reply-To: <20261209101832.1108578-1-poros@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MW4PR03CA0355.namprd03.prod.outlook.com
+ (2603:10b6:303:dc::30) To PH0PR11MB7710.namprd11.prod.outlook.com
+ (2603:10b6:510:298::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,208 +141,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|PH0PR11MB5949:EE_
+X-MS-Office365-Filtering-Correlation-Id: 65171735-e358-4f82-7701-08df563c4811
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|7416014|18002099003|22082099003|10067099003|56012099006|261026121527099003|261028144727099003|261026140227099003|261022105027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: nZ5Uv0C513NQF8+sgecnvIcxuqOHp+EFUOWHwYTcxaLXhJZlmXQ2rd6/U/k/IKerCn7vBe0UYOOJ0cgap8/8PEWkdlHiBbEBOpw+cs9chPIDBqauuKHGx6LVfbvwVqqOdQ1QfvGusi7NLp2fkD6wJuwHplr0r2yWznV6unMYB93AwzJz+cfBZntePsYjyy8QFT1NrNBWGagANcym7tTVBN9JK0kAC5iSokHJS6dfHYJMMpVEvAC2zdducc4TpXXwlI3Xtu/RGbSMj1IbtVJdJP+Hr6ZcYsI/Dr+xQ9I6uim2/mwlojOWXBZAo+gTsA9fr2m7etAER9CdNAGrB1RxsBILthVoQslRH6oe1I8vOiW4p58qTMULoAygtI4x6I+FBGxPgNog35DKFqQoTHjHVCwv9js7fOHAmvFRu6MZWsSeW4ss//AReo+uwE80FWD5MUALj6tTWNU0crAxYicntG+uZdsTggce7UaXZQSfWX7SyJUexpzGj90L0XHlPiNw1Cd85XVShKMYuhzcZj8bTdu6HlhNPd7ZTKWJA0AUHFMP8QGIfhEza6rj0wyCCHPjJGqqnqEET+XK0mLbFdEIKxg6faJ5Btph0O+Qc930tDPU5oTG/DX+Ef+1RN2/zu+T
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261028144727099003)(261026140227099003)(261022105027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bnJDc0FiaWdNRTB3RmttVU1XNWR6WnZoVDZaekpFVnhOT3ZWaW8yVlZrcndK?=
+ =?utf-8?B?dHhNQjNHd0RaZ3FIKzdPOWJtNGhnMWQxQlpJZjA0Q3UwSU41Q25GTllRbS92?=
+ =?utf-8?B?cDloVE41UTJXNENHM0s0Qy9JQTJhVkd5aXRRZjFBaUw2bGZJc2x2azV3NExz?=
+ =?utf-8?B?azZhT0ZnVmp1L0JON245elBLbTFEWnN5UUl1WUI5MWVVY1NxelVKTWx0b25w?=
+ =?utf-8?B?dE9vcEt6QnNIU2tnM21qMjlDSzJLWUFuSFk1V3QwZWNFenpWTmQ0YUlObXJD?=
+ =?utf-8?B?cXFOUVJDcVl3dFc4aFdRUVZueHZab1UrT3lqZWY4aDd3bGtXZkNNaHpZTlBQ?=
+ =?utf-8?B?RWYvNE9sV2dIRDlVeHZ5U3dPOXQyViszOXlvVWpjZnZEeEY5QWFHeTRqUjRs?=
+ =?utf-8?B?cWRud21nS0Y3YUViRmcxalBDZmxINmIyeWdhdGprdGNRWUU2QWM3b1dPaFFP?=
+ =?utf-8?B?SUZEUGk1cTM4emJQN09DMkRzZm9QMGNyZnV1N0VFVmhGeXhqendLTkxnL1Iy?=
+ =?utf-8?B?YVI2cnNzZCs3bUJGRW9vRXNYbVhic0laQXJnMm0zQnQwMVU3ZVpCZ2dLUVR2?=
+ =?utf-8?B?L3RRVFZ2RmdwNlQ5V2FYR1NLdkJkMS9INUxBZVgwbGtlN0xadTQreDE0cTgv?=
+ =?utf-8?B?SkF3c0ZTdVpvMmd4TzV3Y3ppdmI1bzk0N3hOSWFUZ09hQ2dxaXRGdHVTQ2Fs?=
+ =?utf-8?B?VGJGRmtjU0JnSlk5LzZYWC9uNFpLYzF6d2pTYm5TZDRpeDlaZTJzK0M1dkZl?=
+ =?utf-8?B?Mkt0Q2MwVnh2cFhSaTFSb2RJNnFFd3RHV2RYL3g4QU9QZE5vZ2FVM3p0NnR1?=
+ =?utf-8?B?RHZ5THlFdnQrY1E2ZVFXWW9TZmFWTlhSWnBHTytEYS9lZmo1ODVGaU9la3Nv?=
+ =?utf-8?B?S2t6YlR2bzRJa2pBWDVFNXUyZHV4TkoybXAwZDR1VWFmMVQ4STRHWWxhR1V6?=
+ =?utf-8?B?aFJ3R1RRMzNuUWhvU3VCZjZvTXVYc2R4dHQ2ZUxCWEtGSzV5d00yRjRmUGRC?=
+ =?utf-8?B?cVYzRC9id2FLTkRGeFBIaFBERGdieEpLQkF0dnhmZ1RyRVd1ZFB6b05ON25L?=
+ =?utf-8?B?ZFVONzE5Rnp1WFhaR25MSU9zWklBNS9RS3FaNjU5V0ZhSWd5NWk5RXJFcEo2?=
+ =?utf-8?B?M0dOeUxCWWtTOElSNVdubFZCMjRHTTFDS0pZdFkxZGhuUS9mSWF5cDQxOHhR?=
+ =?utf-8?B?d01FZDdCKzN3ZjlEKzhjQS8zUmRPQkNJV2FTYjh3WGhEQTVJQzBNV1AyTk8v?=
+ =?utf-8?B?N1V6d1JjQlgraXdSd2t2cnByYlBKS1JSNW9nYlNpR2V4MTg2S1ZveXk5VmEv?=
+ =?utf-8?B?bXdsTmR4R1NzRFlQZFhsV3ZBMGR2MEIvRlB6M1kvVmt6S3NRWHlIV2VkY0Vo?=
+ =?utf-8?B?VGVYdjBvSUd2a0Z4ZmNyT2Z0eFNVdndPWXM0Mmhwc1Voa1drQVNZVHEyWS9O?=
+ =?utf-8?B?RFE5RFR1S3lzSGIxTERoR1BuU0hOdkhSVHEvSm5DcXlHSzYwdStZbE9hVDVm?=
+ =?utf-8?B?SkwrcXRyQTdjYnpScE1Pby9yUmlIS0lsZXNLcGRuWGh2NTJ2UWJUWlplYjVG?=
+ =?utf-8?B?ckt3ZWxyZ2s2TTRYSUdSYVBERWtMSVdNNjdjNjdqM1doR0RyOUVTbkhQUkQv?=
+ =?utf-8?B?VmUzZ2dITHQ5c0hZQ2hxTWFyM051bFo5c2NpOW1ua0N3eSsyalI3MXhqTE01?=
+ =?utf-8?B?ZXFXczExYW9QR0xQNFE3aThkem02QXc2L01Ca0VyN25CanZ4eXhqcUdGQnc2?=
+ =?utf-8?B?TFA5U1BuOE9wQzdPWUVuZkpxZ24wdjlSSGY3ME9MK2F1aGNiVUVmZDA0bTA4?=
+ =?utf-8?B?NkxuMGV5MTdNWGhTVlhQUXo0NUlrRi9NaTdIRHBuOW91M2tNVnZUUk9WWE04?=
+ =?utf-8?B?SHBoYjNhWUxSQmIxOWp2ZjVIZjhTb0kwSTdFOUxEQ1pjaEtONExXTFIzcnNB?=
+ =?utf-8?B?ZW5CZytEZ05lcEZEWWVHbXZUalVrTTM4eFRML0YrVnB5VTE5ZnkrOUFPV2xU?=
+ =?utf-8?B?WUVOdHZvTnBpbVZzQkZ3dzNDNFRjOGtldGZwYklXUDMxUUI4MjMwQW1SOFc3?=
+ =?utf-8?B?RzFIaUsreTZ4dnZ3NFZFY2I2eXUxcnRHTVhaYTRQSThTdTJCVmxOdTIxdUNU?=
+ =?utf-8?B?bE92T2EwNFJlaDZIa0pUdVJXaXR1SkpROXVTZHpiM0p3eWttem9KaEVmcjNI?=
+ =?utf-8?B?OWt0djFTYzNXbzdhRzRjM0tuUjI0a29vd2tGUEE5Sk80RmNWSHhKaXhxdUNl?=
+ =?utf-8?B?N3AvM3hlaDZLaUtTSGFVYjRLaHBlMm00WDc0dWFaTFByZ0VpWmx3SkNFaUl4?=
+ =?utf-8?B?OUlrODg2RGVlOU5iQlVRMmVYbFB1SE5QNUNvMUppalZrclZkaGt0dUVXRTEw?=
+ =?utf-8?Q?1Foe1+q2OQoYZBtw=3D?=
+X-Exchange-RoutingPolicyChecked: D3R1jXas11xpqwIGQVbO5492LyiBXF2XfrW0jvQpyb39QDDIKJftjSDGZBSlSeOCzj00ckAucZaIJcfuC6ui9i09kKQV54QS6VdqB1wpV8PdkxbRqi3UBplAYbkbKj91USKPG1oroMGnEjkB0TlY2Ynhj8/LLngDp9j4lIErgPXW09KHt8nxap8/iv5Z4fc9xi8u80E0GQGBmsGPozjM12xkXqbr+gmGonSE7NQ6lKEdb/hfo5jWgwGN9Nd+YQepbmy/pYFU/ns/g2a0yYPZ1H2mr+UI7QNwXr+84oEbKtMGSBZ1rMO0HmFVR2tUDOmgSt3WE8lp5/BQ5d+DnraZ6Q==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 65171735-e358-4f82-7701-08df563c4811
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 21:35:01.9426
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0+hyhzmcFcPf335AMK9xx+Le1d0ciHUAmDlAOFhvOsiOjXrfX6POzUicWoWq/vCiHH9OTzg/5CCm+5NEQ1+b5xwIOrNoKryZS/AbSzNwDrg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR11MB5949
+X-OriginatorOrg: intel.com
 
-Currently, percpu_ref uses the global percpu_ref_switch_waitq to
-wait for mode-switch completion. Concurrent transitions of
-independent references contend on the waitqueue's internal
-spinlock. Completing one transition also wakes tasks waiting for
-unrelated transitions, causing them to recheck their conditions
-and go back to sleep.
 
-This patch introduces a separate hashed array of 64 cacheline-separated
-waitqueues to reduce both lock contention and unrelated wakeups
-without introducing a separate waitqueue for each percpu_ref.
 
-Initialize the waitqueues before cgroup_init_early() from a single
-init_waitqueue_head() call site so their locks share a lockdep class.
-Use wq_has_sleeper() to avoid locking empty waitqueues.
-Publish the confirmation callback's updates with release/acquire ordering.
+On 12/9/2026 2:18 AM, Petr Oros wrote:
+> Hi Przemek, Tony,
+> 
+> this series is marked Awaiting Upstream in the netdev patchwork and so
+> is v7 of "ice: fix DFLT Rx rule handling for promisc and switchdev"
+> [1], so neither is in the netdev queue any more.
+> 
+> Arkadiusz reviewed v1 of this one and Alexander tested it on
+> intel-wired-lan, and v2 only extends a kernel-doc comment. Ivan
+> reviewed all four patches of [1].
+> 
+> Could one of you ack them so they can go to net directly? If you are
+> fine with a series, please add a "pw-bot: under-review" line to the
+> ack in its thread, I cannot move the series back myself.
 
-The issue was noticed while investigating full-volume discard
-performance in a thin-provisioning implementation in an out-of-tree
-module. Logical regions are processed concurrently, each requiring
-its reference to be killed, drained, and reinitialized after
-processing discard. Each percpu-to-atomic transition completes with
-an RCU callback that calls wake_up_all() on the shared waitqueue,
-even when no task is waiting for that reference.
+Series LGTM. Not sure that I can change it but I'll give it a shot.
 
-In module-local fio discard benchmarks with 128 jobs, one pinned
-to each logical CPU, the earlier 64-lock results and the new
-64-lock/64-waitqueue results gave the following completion times
-in seconds:
+Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
 
-Volume (TB)    Locks64    Locks64+WQ64    Speedup
-          1      0.722           0.116      6.24x
-          2      1.399           0.207      6.77x
-          4      1.471           0.390      3.77x
-          8      2.834           0.668      4.24x
-         16      4.997           1.312      3.81x
-         32      9.467           2.354      4.02x
-         64     20.311           4.946      4.11x
-        128     40.135           9.532      4.21x
-        256     83.590          19.501      4.29x
+Thanks,
+Tony
 
-Signed-off-by: Egor Shalashnov <shalasheg@gmail.com>
----
-Changes in v2:
-- Replace static waitqueue initialization with early boot
-  initialization using init_waitqueue_head() from one call site,
-  giving equivalent waitqueue locks a shared lockdep class.
-- Initialize the array before cgroup_init_early(), and thus before
-  cgroup_init().
-- Avoid acquiring the waitqueue lock when the queue is empty using
-  wq_has_sleeper().
-- Use smp_store_release()/smp_load_acquire() for the switch completion
-  condition.
+pw-bot: under-review
 
-v1:
-https://lore.kernel.org/linux-mm/20261207001028.523644-1-shalasheg@gmail.com/
-
-Based on the hashed-lock patch in mm-nonmm-unstable commit 906858fe031c
-("percpu_ref: replace the global switch lock with hashed locks").
-
- include/linux/percpu-refcount.h |  2 ++
- init/main.c                     |  2 ++
- lib/percpu-refcount.c           | 39 ++++++++++++++++++++++++++++-----
- 3 files changed, 37 insertions(+), 6 deletions(-)
-
-diff --git a/include/linux/percpu-refcount.h b/include/linux/percpu-refcount.h
-index 1e3212e2c827..bff67527c7a2 100644
---- a/include/linux/percpu-refcount.h
-+++ b/include/linux/percpu-refcount.h
-@@ -51,6 +51,7 @@
- #define _LINUX_PERCPU_REFCOUNT_H
- 
- #include <linux/atomic.h>
-+#include <linux/init.h>
- #include <linux/percpu.h>
- #include <linux/rcupdate.h>
- #include <linux/types.h>
-@@ -118,6 +119,7 @@ struct percpu_ref {
- 	struct percpu_ref_data  *data;
- };
- 
-+void __init percpu_ref_initialize(void);
- int __must_check percpu_ref_init(struct percpu_ref *ref,
- 				 percpu_ref_func_t *release, unsigned int flags,
- 				 gfp_t gfp);
-diff --git a/init/main.c b/init/main.c
-index f14780345051..08330274e561 100644
---- a/init/main.c
-+++ b/init/main.c
-@@ -33,6 +33,7 @@
- #include <linux/console.h>
- #include <linux/nmi.h>
- #include <linux/percpu.h>
-+#include <linux/percpu-refcount.h>
- #include <linux/kmod.h>
- #include <linux/kprobes.h>
- #include <linux/kmsan.h>
-@@ -1064,6 +1065,7 @@ void start_kernel(void)
- 	debug_objects_early_init();
- 	init_vmlinux_build_id();
- 
-+	percpu_ref_initialize();
- 	cgroup_init_early();
- 
- 	local_irq_disable();
-diff --git a/lib/percpu-refcount.c b/lib/percpu-refcount.c
-index 58089913fda7..1fca0740accb 100644
---- a/lib/percpu-refcount.c
-+++ b/lib/percpu-refcount.c
-@@ -41,8 +41,10 @@
- 
- #ifdef CONFIG_SMP
- #define NR_LOCKS	64
-+#define NR_WAITQS	64
- #else
- #define NR_LOCKS	1
-+#define NR_WAITQS	1
- #endif
- 
- /*
-@@ -57,19 +59,39 @@ static struct {
- 	},
- };
- 
-+static struct {
-+	wait_queue_head_t waitq;
-+} ____cacheline_aligned_in_smp percpu_switch_waitq[NR_WAITQS];
-+
-+void __init percpu_ref_initialize(void)
-+{
-+	int i;
-+
-+	for (i = 0; i < NR_WAITQS; i++)
-+		init_waitqueue_head(&percpu_switch_waitq[i].waitq);
-+}
-+
- #ifdef CONFIG_SMP
- static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
- {
- 	return &percpu_switch_lock[hash_ptr(ref, ilog2(NR_LOCKS))].lock;
- }
-+
-+static inline wait_queue_head_t *waitq_addr(const struct percpu_ref *ref)
-+{
-+	return &percpu_switch_waitq[hash_ptr(ref, ilog2(NR_WAITQS))].waitq;
-+}
- #else
- static inline spinlock_t *lock_addr(const struct percpu_ref *ref)
- {
- 	return &percpu_switch_lock[0].lock;
- }
--#endif /* CONFIG_SMP */
- 
--static DECLARE_WAIT_QUEUE_HEAD(percpu_ref_switch_waitq);
-+static inline wait_queue_head_t *waitq_addr(const struct percpu_ref *ref)
-+{
-+	return &percpu_switch_waitq[0].waitq;
-+}
-+#endif /* CONFIG_SMP */
- 
- static unsigned long __percpu *percpu_count_ptr(struct percpu_ref *ref)
- {
-@@ -185,10 +207,13 @@ static void percpu_ref_call_confirm_rcu(struct rcu_head *rcu)
- 	struct percpu_ref_data *data = container_of(rcu,
- 			struct percpu_ref_data, rcu);
- 	struct percpu_ref *ref = data->ref;
-+	wait_queue_head_t *wq = waitq_addr(ref);
- 
- 	data->confirm_switch(ref);
--	data->confirm_switch = NULL;
--	wake_up_all(&percpu_ref_switch_waitq);
-+	/* Publish the confirmation callback's updates to both waiting paths. */
-+	smp_store_release(&data->confirm_switch, NULL);
-+	if (wq_has_sleeper(wq))
-+		wake_up_all(wq);
- 
- 	if (!data->allow_reinit)
- 		__percpu_ref_exit(ref);
-@@ -308,7 +333,8 @@ static void __percpu_ref_switch_mode(struct percpu_ref *ref,
- 	 * its completion.  If the caller ensures that ATOMIC switching
- 	 * isn't in progress, this function can be called from any context.
- 	 */
--	wait_event_lock_irq(percpu_ref_switch_waitq, !data->confirm_switch,
-+	/* Pairs with the release in percpu_ref_call_confirm_rcu(). */
-+	wait_event_lock_irq(*waitq_addr(ref), !smp_load_acquire(&data->confirm_switch),
- 			    *lock);
- 
- 	if (data->force_atomic || percpu_ref_is_dying(ref))
-@@ -363,7 +389,8 @@ EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic);
- void percpu_ref_switch_to_atomic_sync(struct percpu_ref *ref)
- {
- 	percpu_ref_switch_to_atomic(ref, NULL);
--	wait_event(percpu_ref_switch_waitq, !ref->data->confirm_switch);
-+	/* Pairs with the release in percpu_ref_call_confirm_rcu(). */
-+	wait_event(*waitq_addr(ref), !smp_load_acquire(&ref->data->confirm_switch));
- }
- EXPORT_SYMBOL_GPL(percpu_ref_switch_to_atomic_sync);
- 
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
-prerequisite-patch-id: 91acb1631a06aa1593751d3423448a8eadf1c10e
--- 
-2.54.0
+> Thanks,
+> Petr
+> 
+> [1] https://lore.kernel.org/all/20261202071642.2527605-1-poros@redhat.com/
 
