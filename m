@@ -1,73 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820450;
-	b=aePQHoEB8o7LvRkoTryv3BDZ/nodHwhoJ/LXL4XXrg5F5nv5QmcA2RNdtyEHt5O7NU9N
-	 jzokQQhwgddobS0gE7xMAjy86FoCfRSTKA7GY5SR9QHveZai5lqEOvteKAedb1vfSfJ9z
-	 zj4Dz47uW65MyuAy3iKnyIqGbcflysGSUvjIjxGh2O3VdJKK1nWs+XXDXKnzHAYTCpoCn
-	 3Vaywc+BQUwDU3gH7z5VKrm9QMHNzroAsTcfss5/fggsLa20O/N8ACllPNXDfjUh3YJNy
-	 0y8s15hpUuQ9TmppkdXwEcPxbK+yd7as2A58zyBw2lZSQZn9yWutaCCqTxv4krsgXHA==
+	t=1796820464;
+	b=JCnuCJlT+S+KKEdXw/uEEwkFUIe8GcWiYAQILoqKgCmy+uhMowgm075xMEPsVEF+kU2Y
+	 NYGVw+FEpxy8Cwyv66b0BY57D5eyTFxAC2ngQ5/G8eUzopJcOVCGEPrD9vvWRF5bUTFR9
+	 ldBrTJIjPxgFYHzqiLDDfRQYuLe7i/fmao0Uat8M00txKbYP5c575TNIeUqSdlbJhd1Or
+	 h20y6yafgVOmiQdYf02sFu6u72PzVIsuLROa+Z9jTHLB9B/0khI8nvapHOJDmkwQxeeDD
+	 QSeA9/8+A/36e5Sy7a0njj3gyygeqjjR8t5F6U9j8n0yClGdKakS8jzgm5g4PJP4TNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820450;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
-	b=LaoHkmOqozZl9rh0tlK5badLZAw5uP3/pSmXOoBHbIZXGfxEhjUsbwGJ1HCN+tOs4lWy
-	 BBs0vUvdarlSceYDiXax7Ypk4Q8eahTgS/6Gs6CXpRUzeFTjahQbP2ysom6RywCGrOCe6
-	 /YzjKxUp+lRDFi7K/N6EcX5F38PxIU+0Xvj+NmDRMAJYZpuMEYdSsCi8w3rNuPd39QZeH
-	 6bxTtzUciRGixw1oSFNGrE7/QFgskCUbE9SZxwyGSUEFmITfKsx3cUmh4qZQgXOHKLG9g
-	 H74UrP9B0CF2JMJZc/GLvm6u13s8eshj3LqDbYYJPkgCzPEMSKZwXuuEkdNqWERyNMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820464;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ioJAjaLt1pkfhobzuD+Al4yZGxVpa1GuV61K+usVwdE=;
+	b=PNY7ol7ArThhv1LZ+OrLg+AXYliAl46EZm/QaFm01TD5ckpTLXaBY6HyoxRackfkb0xy
+	 L2U81AI2Y2Euf23psvH1BExbMxpwuSmKjbZpO54tIAqydvHFiuR580IdL4qTf52Kujsvv
+	 9/6ynvFlpVfi2uxUSQeJ0yBXMZg9Qol4eqppjBRgQELzDZ2YYX5HYFAJ5xeCPhN1y9FC3
+	 pr1Ht4JiY7Q05XF+ZdRxfHy7lSSZXoFscnNk0yv7fkEO27oMFcLYEVIwRLtYaT6zA6uMk
+	 HAXSD0a9qvA+XG8bkSG3bIUhbi/NV5MnNcWYhij+V3W4lzP6I1jwLw2D5Modk4nBtbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RN1YtS95;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vyqElf9z;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BE6606A6AC
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BE6606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9A3606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B9A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RN1YtS95
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796820448;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=M2iKzWhcRRk7FOevEI0fPLpJdMfcAqBAkXjI3VPsxjw=;
-	b=RN1YtS9570cD3l3vzTGootMlVCmNw2p6BGWFfbXLzVtxz+kd8ibgDoa/hVk9urDhnZo62/
-	Saug1DTv06tlSqYPDCPr+HUgrAWPa6BN8KgIk8zneKRurcQnYgPWaJdav0R72CAZsSJyTt
-	ZHnVTCa4bsR4n1uuIuDACMjafCd+n0U=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-333-xPggWU9XMcu3b05gn3zDPw-1; Wed,
- 9 Dec 2026 12:47:21 +0000
-X-MC-Unique: xPggWU9XMcu3b05gn3zDPw-1
-X-Mimecast-MFC-AGG-ID: xPggWU9XMcu3b05gn3zDPw_1796820440
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 928A2184552F;
-	Wed,  9 Dec 2026 12:47:19 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 3386C19560B1;
-	Wed,  9 Dec 2026 12:47:15 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
-Cc: Sean Christopherson <seanjc@google.com>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Kai Huang <kai.huang@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH stable] KVM: x86/mmu: Reload MMU on *every* page pre-fault attempt/iteration
-Date: Wed,  9 Dec 2026 13:47:14 +0100
-Message-ID: <20261209124714.200120-1-pbonzini@redhat.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vyqElf9z
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796820460; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=ioJAjaLt1pkfhobzuD+Al4yZGxVpa1GuV61K+usVwdE=;
+	b=vyqElf9zT1o8SLFLBDMbKBjq5slvPpZZzc7tljEFpFLqcwYJTzmAzaeoZlnEmfmXjQ5OQzqpMsUAHG5IQ3j7FqizM928jb/SPR8PLnzrMxg8duBlyLhbnpxIzJSXH7FRLAb4uOw1DY3Itjaa6E3MRujIe58FXXgqt15cRboZsuo=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R371e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGtlWbA_1796820459;
+Received: from 30.221.145.119(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGtlWbA_1796820459 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 20:47:39 +0800
+Message-ID: <a34932db-9c30-443d-8c47-0a55ed79f4d7@linux.alibaba.com>
+Date: Wed, 9 Dec 2026 20:47:39 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,100 +53,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 10/12] ocfs2: copy all xattr names and values when
+ converting a block
+To: Siddh Raman Pant <siddh.raman.pant@oracle.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <cover.1796639284.git.siddh.raman.pant@oracle.com>
+ <8237025e761a0c860ecf49574c6ec743352a34a5.1796639284.git.siddh.raman.pant@oracle.com>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <8237025e761a0c860ecf49574c6ec743352a34a5.1796639284.git.siddh.raman.pant@oracle.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 355323a4dc945d0176f54c324aa44943820f932f ]
 
-Reload the MMU (which is a nop if the MMU doesn't need to be reloaded) on
-every attempt to pre-fault a guest page, i.e. when the page fault path
-signals that the caller should retry.  If the synchronize_srcu_expedited()
-in kvm_invalidate_memslot() completes before kvm_vcpu_pre_fault_memory()
-grabs SRCU, but kvm_mmu_reload() in the pre-fault path completes before
-kvm_invalidate_memslot() triggers x86's "fast zap all", then the pre-fault
-task will reach kvm_tdp_page_prefault() with an invalid root.
+On 12/7/26 6:28 PM, Siddh Raman Pant wrote:
+> ocfs2_cp_xattr_block_to_bucket() starts copying names and values at
+> the offset in the last entry. Resizing an earlier xattr can move its
+> name and value to a lower offset without changing its position in the
+> entry array. If the block then fills up, conversion skips those bytes
+> and the resized attribute can no longer be found.
+> 
+> Find the lowest name offset across all entries, as the block allocator
+> already does, and copy from there to the end of the block.
+> 
+> Fixes: 012255961c9e ("ocfs2: Enable xattr set in index btree")
+> Signed-off-by: Siddh Raman Pant <siddh.raman.pant@oracle.com>
 
-Attempting to fault-in memory with an invalid root ultimately puts
-kvm_tdp_page_prefault() into an infinite (breakable) retry loop, which
-manifests most obviously as a hang in the pre_fault_memory_test selftest,
-but also eventually causes RCU (SRCU?) to complain.
+Looks fine.
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-  INFO: rcu_tasks detected stalls on tasks:
-  000000000cda47bd: .. nvcsw: 6/6 holdout: 1 idle_cpu: -1/25
-  task:pre_fault_memor state:R  running task     stack:12696
-  pid:95588 tgid:95588 ppid:95584  task_flags:0x400000 flags:0x00080801
-  Call Trace:
-   <TASK>
-   lock_release+0x4e/0x320
-   __get_user_pages+0x546/0xcd0
-   up_read+0x1b/0x30
-   get_user_pages_unlocked+0xee/0x350
-   hva_to_pfn+0xd3/0x3d0 [kvm]
-   lock_release+0x4e/0x320
-   xa_load+0x5c/0x170
-   xa_load+0x14c/0x170
-   __kvm_faultin_pfn+0xd9/0x130 [kvm]
-   lock_acquire+0x65/0x2b0
-   lock_release+0x4e/0x320
-   kvm_mmu_faultin_pfn+0x1e1/0x690 [kvm]
-   gup_fast_fallback+0x63e/0xdf0
-   kvm_tdp_page_fault+0xeb/0x140 [kvm]
-   kvm_mmu_do_page_fault+0x12e/0x200 [kvm]
-   kvm_arch_vcpu_pre_fault_memory+0x16e/0x200 [kvm]
-   kvm_vcpu_pre_fault_memory+0xc1/0x1f0 [kvm]
-   kvm_vcpu_pre_fault_memory+0x116/0x1f0 [kvm]
-   kvm_vcpu_ioctl+0x3a4/0x6b0 [kvm]
-   clockevents_program_event+0x5d/0x170
-   __se_sys_ioctl+0x6d/0xb0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   do_syscall_64+0x10a/0x480
-   __irq_exit_rcu+0x8e/0x140
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-   </TASK>
-
-Fixes: 6e01b7601dfe ("KVM: x86: Implement kvm_arch_vcpu_pre_fault_memory()")
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Kai Huang <kai.huang@intel.com>
-Link: https://patch.msgid.link/20260826164214.756512-2-seanjc@google.com
-Cc: stable@vger.kernel.org # 6.11.x
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
----
- arch/x86/kvm/mmu/mmu.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
-
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 87518f238e5e..786ddbc30dd5 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -5061,6 +5061,10 @@ static int kvm_tdp_page_prefault(struct kvm_vcpu *vcpu, gpa_t gpa,
- 		if (kvm_check_request(KVM_REQ_VM_DEAD, vcpu))
- 			return -EIO;
- 
-+		r = kvm_mmu_reload(vcpu);
-+		if (r)
-+			return r;
-+
- 		cond_resched();
- 		r = kvm_mmu_do_page_fault(vcpu, gpa, error_code, true, NULL, level);
- 	} while (r == RET_PF_RETRY);
-@@ -5101,14 +5105,6 @@ long kvm_arch_vcpu_pre_fault_memory(struct kvm_vcpu *vcpu,
- 	if (kvm_is_gfn_alias(vcpu->kvm, gpa_to_gfn(range->gpa)))
- 		return -EINVAL;
- 
--	/*
--	 * reload is efficient when called repeatedly, so we can do it on
--	 * every iteration.
--	 */
--	r = kvm_mmu_reload(vcpu);
--	if (r)
--		return r;
--
- 	direct_bits = 0;
- 	if (kvm_arch_has_private_mem(vcpu->kvm) &&
- 	    kvm_mem_is_private(vcpu->kvm, gpa_to_gfn(range->gpa)))
--- 
-2.56.1
+> ---
+>  fs/ocfs2/xattr.c | 27 +++++++++++++--------------
+>  1 file changed, 13 insertions(+), 14 deletions(-)
+> 
+> diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
+> index a1c8f56240c0..912b9d7cbc1f 100644
+> --- a/fs/ocfs2/xattr.c
+> +++ b/fs/ocfs2/xattr.c
+> @@ -2072,11 +2072,10 @@ static int ocfs2_xa_block_can_reuse(struct ocfs2_xa_loc *loc,
+>  		namevalue_size_xi(xi);
+>  }
+>  
+> -static int ocfs2_xa_block_get_free_start(struct ocfs2_xa_loc *loc)
+> +static int ocfs2_xattr_min_offset(struct ocfs2_xattr_header *xh, int free_start)
+>  {
+> -	struct ocfs2_xattr_header *xh = loc->xl_header;
+>  	int i, count = le16_to_cpu(xh->xh_count);
+> -	int offset, free_start = loc->xl_size;
+> +	int offset;
+>  
+>  	for (i = 0; i < count; i++) {
+>  		offset = le16_to_cpu(xh->xh_entries[i].xe_name_offset);
+> @@ -2087,6 +2086,11 @@ static int ocfs2_xa_block_get_free_start(struct ocfs2_xa_loc *loc)
+>  	return free_start;
+>  }
+>  
+> +static int ocfs2_xa_block_get_free_start(struct ocfs2_xa_loc *loc)
+> +{
+> +	return ocfs2_xattr_min_offset(loc->xl_header, loc->xl_size);
+> +}
+> +
+>  static int ocfs2_xa_block_check_space(struct ocfs2_xa_loc *loc,
+>  				      struct ocfs2_xattr_info *xi)
+>  {
+> @@ -4799,7 +4803,6 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
+>  	int i, blocksize = inode->i_sb->s_blocksize;
+>  	int blks = ocfs2_blocks_per_xattr_bucket(inode->i_sb);
+>  	u16 offset, size, off_change;
+> -	struct ocfs2_xattr_entry *xe;
+>  	struct ocfs2_xattr_block *xb =
+>  				(struct ocfs2_xattr_block *)xb_bh->b_data;
+>  	struct ocfs2_xattr_header *xb_xh = &xb->xb_attrs.xb_header;
+> @@ -4816,11 +4819,8 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
+>  		memset(bucket_block(bucket, i), 0, blocksize);
+>  
+>  	/*
+> -	 * An empty block has no names or values to carry over, and the
+> -	 * xh_entries[count - 1] below would be xh_entries[-1].  Leave the
+> -	 * bucket empty, but carry over the hash ocfs2_xa_remove_entry() left
+> -	 * in the block's xh_entries[0] so that the bucket still holds the key
+> -	 * it is looked up by.
+> +	 * An empty bucket still needs the hash ocfs2_xa_remove_entry()
+> +	 * left in the block's first entry.
+>  	 */
+>  	if (!count) {
+>  		xh->xh_num_buckets = cpu_to_le16(1);
+> @@ -4831,13 +4831,12 @@ static void ocfs2_cp_xattr_block_to_bucket(struct inode *inode,
+>  	}
+>  
+>  	/*
+> -	 * Since the xe_name_offset is based on ocfs2_xattr_header,
+> -	 * there is a offset change corresponding to the change of
+> -	 * ocfs2_xattr_header's position.
+> +	 * Resizing an xattr can move its name/value pair below the last
+> +	 * entry's pair. Copy from the lowest name offset in the block.
+>  	 */
+>  	off_change = offsetof(struct ocfs2_xattr_block, xb_attrs.xb_header);
+> -	xe = &xb_xh->xh_entries[count - 1];
+> -	offset = le16_to_cpu(xe->xe_name_offset) + off_change;
+> +	offset = ocfs2_xattr_min_offset(xb_xh, blocksize - off_change);
+> +	offset += off_change;
+>  	size = blocksize - offset;
+>  
+>  	/* copy all the names and values. */
 
