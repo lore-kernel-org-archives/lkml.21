@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849436;
-	b=ShNONSbMpLhpbZhoUnWCLqCRD0CZF3FU4cDNZWmMMqwzETnRaRa2I+5GNM9wVqUPKDHH
-	 +fRKbApoVc2jk7mrURp9k+YkwqAoDn3znqyTyADDe+ySz5OcOQKQjHLHp+6K0fVH6TcJg
-	 BaXOOlFI3pS6Y4nPHkHb0G5sl9tQuTJYMb/nN3LBSgIuDG74la9/IyjVtf8YRhC5v88LG
-	 PrZpHAXiYWkMKu1yZxHU3QPquSLBOX0cLqHK1lcn1qvw8UkIJx719HEQZeuKrVuIQV2UV
-	 RkJKgLzC7QXsIAa63kCHuCI4pyIrioG3kOUFwvf/Tyorhi3innlvwOZxTBe/E2/UQfQ==
+	t=1796849463;
+	b=vKUvV4xVDol4VX6e36ilgIDHovexO8mhW91kUj6Py8wH9tcVVCNj4psc2Q4iSkRDGXxK
+	 /2ExgqjJnAqOtipXQ/t50tq23/RQ7jqQXgvPWqAgDH4+HBQ9v8Nyi3zOoSj6fBvOOfGIv
+	 TiKVmGaMyGA2HxuX2ZIfq1qulXdT1O4/9MvqijGtXHs0Z/pZpxARdSmbiWgCswEwFbkFB
+	 H5Mk68MginiTp9j+CW2axf7fIMRnunPJE/wP287ThbjyTZ5xtHqYvCdn59mxumrH3YmQx
+	 VVCP2Qxo34UgSYoMU8md/DjIgrwx3gRhXUT8vmcjurF2xfB05PEjHVwUGyX17AEhl2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849436;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=9HJQkGKemef8OH5A2CN5NRkn+4Na4KeSxYfYZTHaqDY=;
-	b=TZxk1UmLCLCqnrxVVr4fCIVD/aQZkPJ6i7mwhuCmeOtSqdghWguD0RDHvECdRmB4sm8g
-	 fwGwD++PxgvIa42KZQx28RiwdvsY7I0HFYnmsN5xEiF/ZTH91AN0czbLoCMsXoSdBla+I
-	 tPlveRafzLKzWwkSJw58CgsktC+EmvVC/kPVKA/6OeuymVM9z1FOVdTkTM9stKgxC9vxK
-	 IT292o4qFfxy5M/xDBZN1Z6bWOqLhppLgy3k9eZNnzcSTNVAVa692ShCc1EmO7GXTmf6p
-	 c0zBLwFpd552KtIfIdjQGZfry/f8oXzHvxKegkMg/9DB9Hz0B1L+Dtdn7JR44Wymu0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849463;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=A3N4aJGR2BYpByQIqeVVMCkgbSs1/muQ1r6lfrThqO4=;
+	b=zI6TrxAPhefep1Tnmnil60bU/V15jFTL6ruX6i9AQhI2gHD0M5GpQDQTRgWnme2beDfs
+	 A58v0uHhSsreTtW7u3hDVjEkv8c93cgILgWf7e9X33DPACdFvCEOKy3hRrZDH43x3v+co
+	 IswU7BE8jk8exm4R2onNBLdEes8App1tKcZ6XpqddiRWxMMh2Rem1tSL0FNbIkV4J1nQy
+	 87AmLKYgYf5f4fTKtFrsW8+sWxWPpx8e200Q9fhdc04pGyWSCjkUpPalaBcWNONMUfUEz
+	 A3v3m3unevvf2r3e50IL++xL7x+hYKMrbL7OI55yG/Qz7FoURiwux/Tyqcm5y+PDZpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiozImAK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB88606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB88606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4cc89e86e4dso1810141b6e.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:50:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849435; x=1797454235;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9HJQkGKemef8OH5A2CN5NRkn+4Na4KeSxYfYZTHaqDY=;
-        b=mQNotcfq8cJwhbAspX1kfzNmc/uDagJTQ0gIh9alxUnGkyqngBEYMWTHhNndVkz6Mc
-         FQajxfDQcJfBiEYdaSV9VK0meH9Ot4p0AQZpl5bl43YHt+hxvr2FuM40C8PY4eOyFv6K
-         xtdOr4u+dOVaL9drRoNAtgeiT1ePx7gLIwnTI+atbkqoPfALRBpSc1CRz3m7xB81meIp
-         l5E1W5AaOHIXNpXDybx24cVxQZq8IpU0OzMr8Craqph4yBK17Ygo6m+Upakyq4FbEpvC
-         mMAnmjGGmHHg3HSIDLCgGyp1yW43Ao89xKTthvoLMb/CGgOMM2LwuFmUUaZoYtjNfhl3
-         0a6Q==
-X-Forwarded-Encrypted: i=1; AL+hErERo4tXAyCXX3MQ5nI+AD6ezWGhyu+MouSmJMlEojxqu7FQ4c7lAMKleQoikxChX3Kfk71mcm4KHulLW54=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9GJFbEfWdNNhjqjV6Xh4BYQkzyfo8hR//9iLBgf0yTDDjHJFsh
-	FNjq0hl1zBfD2HOUiRJgzNzqfKmsGLIavoUyRZluVh0ZT7bvC4nGS5/WxvRTsk08R1BllqZrRqN
-	urOE0fj67pm+T2OwNu/gERQ+2t1DIWXERomU9NFmTOT1YzF2vAkDsWqJu1kg=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C18606A323;
+	Wed,  9 Dec 2026 20:51:03 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiozImAK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298BB1F00936;
+	Wed,  9 Dec 2026 20:51:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796849463;
+	bh=A3N4aJGR2BYpByQIqeVVMCkgbSs1/muQ1r6lfrThqO4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RiozImAKByXQNpqUgE4+YZ8psfumkulUGeggX64Hf+vmbXlQRmTiTEqSydciSZBAk
+	 MX5z7f3dEWHizrliY3XUEsrIbLLysiQixeEgebQMpPqmOpGRIcvK9mB3ELH+byDrnu
+	 DCf45+4FAtmbT+gFt5f0TxLMkndIdvuR+6DBAapXqyTdyLZLC6q+cW4z2163+WRzr7
+	 SIayWOggK568+yXOmQuGuvAT3IUJypbD9TrjFKKZ3PJwrjQrQWwZe3Ts8y5FjtAzH+
+	 EHtfhS+7mfIkuCIx814BHyuY7x6AUxvUUncijJKE3mzPp+/4WorAsZlEZIDZNK8nXq
+	 VI6tDpz2JqNuQ==
+Date: Wed, 9 Dec 2026 13:50:58 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Fuad Tabba <fuad.tabba@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
+ compat vDSO
+Message-ID: <20261209205058.GA535184@ax162>
+References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
+ <CAKwvOdnfxExr5EAuy6Hc7hoodUBY30w3SyYKJ8oJd==ZiEB9wg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,217 +66,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:120c:b0:4d6:92b3:c1b7 with SMTP id
- 5614622812f47-57f93f45e04mr3303109b6e.58.1796849435220; Wed, 09 Dec 2026
- 12:50:35 -0800 (PST)
-Date: Wed, 09 Dec 2026 12:50:35 -0800
-In-Reply-To: <20261209205031.1057158-1-linuxsatellite@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b19bf1b.032c4f57.1554a0.0006.GAE@google.com>
-Subject: Re: WARNING in get_probe_ref
-From: syzbot <syzbot+8672dcb9d10011c0a160@syzkaller.appspotmail.com>
-To: linuxsatellite@gmail.com
-Cc: linuxsatellite@gmail.com, syzkaller-bugs@googlegroups.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKwvOdnfxExr5EAuy6Hc7hoodUBY30w3SyYKJ8oJd==ZiEB9wg@mail.gmail.com>
 
-> #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux.git for-7.5/block
+On Wed, Dec 09, 2026 at 09:41:49AM -0800, Nick Desaulniers wrote:
+> On Wed, Dec 9, 2026 at 1:27 AM Fuad Tabba <fuad.tabba@linux.dev> wrote:
+> >
+> > Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
+> > __ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
+> > that take operands with the "rZ" constraint. The compat vDSO includes
+> > that header and is built as AArch32 code, for which clang rejects the
+> > constraint:
+> >
+> >   ./arch/arm64/include/asm/barrier.h:118:16: error: invalid input constraint 'rZ' in asm
+> 
+> Ack, Mark _did_ report this to us. Would be helpful to have this in
+> the commit message.
+> 
+> Link: https://github.com/ClangBuiltLinux/linux/issues/2127
+> Link: https://github.com/llvm/llvm-project/issues/162567
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+Not quite the same issue. Those issues are that clang targeting aarch64
+accepts "rZ" in the frontend but does nothing with it in the backend,
+IIUC. Maybe Bill's "rm" work could help with that?
 
->
-> diff --git a/kernel/trace/blktrace.c b/kernel/trace/blktrace.c
-> index c779263d2937..277b56097933 100644
-> --- a/kernel/trace/blktrace.c
-> +++ b/kernel/trace/blktrace.c
-> @@ -62,7 +62,7 @@ static struct tracer_flags blk_tracer_flags = {
->  static DEFINE_MUTEX(blk_probe_mutex);
->  static int blk_probes_ref;
->  
-> -static void blk_register_tracepoints(void);
-> +static int blk_register_tracepoints(void);
->  static void blk_unregister_tracepoints(void);
->  
->  static void record_blktrace_event(struct blk_io_trace *t, pid_t pid, int cpu,
-> @@ -502,12 +502,18 @@ static void blk_trace_free(struct request_queue *q, struct blk_trace *bt)
->  	kfree(bt);
->  }
->  
-> -static void get_probe_ref(void)
-> +static int get_probe_ref(void)
->  {
-> +	int ret = 0;
-> +
->  	mutex_lock(&blk_probe_mutex);
-> -	if (++blk_probes_ref == 1)
-> -		blk_register_tracepoints();
-> +	if (++blk_probes_ref == 1) {
-> +		ret = blk_register_tracepoints();
-> +		if (ret)
-> +			blk_probes_ref--;
-> +	}
->  	mutex_unlock(&blk_probe_mutex);
-> +	return ret;
->  }
->  
->  static void put_probe_ref(void)
-> @@ -736,6 +742,10 @@ static struct blk_trace *blk_trace_setup_prepare(struct request_queue *q,
->  
->  	blk_trace_setup_lba(bt, bdev);
->  
-> +	ret = get_probe_ref();
-> +	if (ret)
-> +		goto err;
-> +
->  	return bt;
->  
->  err:
-> @@ -774,7 +784,6 @@ static void blk_trace_setup_finalize(struct request_queue *q,
->  	bt->flags = buts->flags;
->  
->  	rcu_assign_pointer(q->blk_trace, bt);
-> -	get_probe_ref();
->  }
->  
->  int blk_trace_setup(struct request_queue *q, char *name, dev_t dev,
-> @@ -1348,49 +1357,106 @@ void blk_add_driver_data(struct request *rq, void *data, size_t len)
->  }
->  EXPORT_SYMBOL_GPL(blk_add_driver_data);
->  
-> -static void blk_register_tracepoints(void)
-> +static int blk_register_tracepoints(void)
->  {
->  	int ret;
->  
->  	ret = register_trace_block_rq_insert(blk_add_trace_rq_insert, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		return ret;
->  	ret = register_trace_block_rq_issue(blk_add_trace_rq_issue, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_rq_insert;
->  	ret = register_trace_block_rq_merge(blk_add_trace_rq_merge, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_rq_issue;
->  	ret = register_trace_block_rq_requeue(blk_add_trace_rq_requeue, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_rq_merge;
->  	ret = register_trace_block_rq_complete(blk_add_trace_rq_complete, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_rq_requeue;
->  	ret = register_trace_block_bio_complete(blk_add_trace_bio_complete, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_rq_complete;
->  	ret = register_trace_block_bio_backmerge(blk_add_trace_bio_backmerge, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_bio_complete;
->  	ret = register_trace_block_bio_frontmerge(blk_add_trace_bio_frontmerge, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_bio_backmerge;
->  	ret = register_trace_block_bio_queue(blk_add_trace_bio_queue, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_bio_frontmerge;
->  	ret = register_trace_block_getrq(blk_add_trace_getrq, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_bio_queue;
->  	ret = register_trace_blk_zone_append_update_request_bio(
->  		blk_add_trace_zone_update_request, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_getrq;
->  	ret = register_trace_disk_zone_wplug_add_bio(blk_add_trace_zone_plug,
->  						     NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_blk_zone_append_update_request_bio;
->  	ret = register_trace_blk_zone_wplug_bio(blk_add_trace_zone_unplug,
->  						NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_disk_zone_wplug_add_bio;
->  	ret = register_trace_block_plug(blk_add_trace_plug, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_blk_zone_wplug_bio;
->  	ret = register_trace_block_unplug(blk_add_trace_unplug, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_plug;
->  	ret = register_trace_block_split(blk_add_trace_split, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_unplug;
->  	ret = register_trace_block_bio_remap(blk_add_trace_bio_remap, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_split;
->  	ret = register_trace_block_rq_remap(blk_add_trace_rq_remap, NULL);
-> -	WARN_ON(ret);
-> +	if (ret)
-> +		goto unreg_block_bio_remap;
-> +	return 0;
-> +
-> +unreg_block_bio_remap:
-> +	unregister_trace_block_bio_remap(blk_add_trace_bio_remap, NULL);
-> +unreg_block_split:
-> +	unregister_trace_block_split(blk_add_trace_split, NULL);
-> +unreg_block_unplug:
-> +	unregister_trace_block_unplug(blk_add_trace_unplug, NULL);
-> +unreg_block_plug:
-> +	unregister_trace_block_plug(blk_add_trace_plug, NULL);
-> +unreg_blk_zone_wplug_bio:
-> +	unregister_trace_blk_zone_wplug_bio(blk_add_trace_zone_unplug, NULL);
-> +unreg_disk_zone_wplug_add_bio:
-> +	unregister_trace_disk_zone_wplug_add_bio(blk_add_trace_zone_plug, NULL);
-> +unreg_blk_zone_append_update_request_bio:
-> +	unregister_trace_blk_zone_append_update_request_bio(
-> +		blk_add_trace_zone_update_request, NULL);
-> +unreg_block_getrq:
-> +	unregister_trace_block_getrq(blk_add_trace_getrq, NULL);
-> +unreg_block_bio_queue:
-> +	unregister_trace_block_bio_queue(blk_add_trace_bio_queue, NULL);
-> +unreg_block_bio_frontmerge:
-> +	unregister_trace_block_bio_frontmerge(blk_add_trace_bio_frontmerge, NULL);
-> +unreg_block_bio_backmerge:
-> +	unregister_trace_block_bio_backmerge(blk_add_trace_bio_backmerge, NULL);
-> +unreg_block_bio_complete:
-> +	unregister_trace_block_bio_complete(blk_add_trace_bio_complete, NULL);
-> +unreg_block_rq_complete:
-> +	unregister_trace_block_rq_complete(blk_add_trace_rq_complete, NULL);
-> +unreg_block_rq_requeue:
-> +	unregister_trace_block_rq_requeue(blk_add_trace_rq_requeue, NULL);
-> +unreg_block_rq_merge:
-> +	unregister_trace_block_rq_merge(blk_add_trace_rq_merge, NULL);
-> +unreg_block_rq_issue:
-> +	unregister_trace_block_rq_issue(blk_add_trace_rq_issue, NULL);
-> +unreg_block_rq_insert:
-> +	unregister_trace_block_rq_insert(blk_add_trace_rq_insert, NULL);
-> +	tracepoint_synchronize_unregister();
-> +	return ret;
->  }
->  
->  static void blk_unregister_tracepoints(void)
-> @@ -1981,8 +2047,11 @@ static int blk_trace_setup_queue(struct request_queue *q,
->  
->  	blk_trace_setup_lba(bt, bdev);
->  
-> +	ret = get_probe_ref();
-> +	if (ret)
-> +		goto free_bt;
-> +
->  	rcu_assign_pointer(q->blk_trace, bt);
-> -	get_probe_ref();
->  	return 0;
->  
->  free_bt:
+This current thread is basically about '--target=arm-linux-gnueabi' not
+supporting "rZ" (since that is the target for the compat vDSO code),
+which seems expected since I don't see it as an option in GCC's docs?
+As a result, this code cannot be shared between both vDSOs in its
+current form.
+
+-- 
+Cheers,
+Nathan
