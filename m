@@ -1,95 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830043;
-	b=G/FkOEq2ag/gCu4YEqKzvzY/NhXoEH8ymoj+afNdl+PBUryZX2eeE1qyWaxqav6HQOtk
-	 SQ4PNjh1ryoHx4nj3asfQiKBmd1YIlRGkRArvk4z/ucw4ShdYachDL8rDmSq2KTNPDMRZ
-	 WdZ3dT5qePB+Izk4XTEB02YKoaDULBHzzRpupu7hWNBKlWWwv3X5ut82OTx+wT+XjsmDH
-	 DQCwepr00KmYxrl3S6yz17FoD23vVAZug5clacqugYm9nuwXEvJsLE3LWb071DpyrqWss
-	 Ej/oeFpPYI2FJ+6qfLJWySRBjcJrY2p+pc5J1sexrEZAhEjtP/d461Jcg/Fup0UD0bQ==
+	t=1796830053;
+	b=4S3jyetYhqBIEz6292XDOgfjjX9Rb0HAfYQ5lERbNDqN50pw6GUUUo4q24IAwkhEi2Ly
+	 fB1lZW0h8d0HaXydDeA/A0A9dxidFxJ3z1BJBCGyw0n1Tp6bdxaUP82ladx9hDteqqu4v
+	 8zH+SekdLDDzQK1/HeA+j/wzsQ2rXQBOCCKAACXwjxJokNVqU2zPE9oXmnP/ziXD/cnTP
+	 B8EntSU0SwN6GHPF4lTb8qTC0PFWfu0+2qBnstydoJdZPQKPVMuWTNoL3O1UhmnisX5kD
+	 BKgGCjKu+NpZg5lTJDI27udRTGtSrsGtk0X4b9EMUu/QU9zQfsaYhgtA41XfF3H3MEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830043;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=CgKrJsb/ZHlVzH/WlvLvh4rXM/BAQuPKOYf0Txql4AE=;
-	b=x4ov2mWTjbbtw/YGz/MGLsh9fcqpcgfJZBxnJI/ZmwAG74WnYyXPQj3Tjz/yWdGdaygl
-	 H03OyztTmevDVWYJKyLjx1znbsS/RVwnxv/kL9mVtkxVJi4avYag0p1aeN8PaVSVPhX3x
-	 rjjGivfEQntV5wH0E2LjJ5UgIcTxdKiPg3K+ydutBMuUY8IZW2KLxwx+RBESiI/3B56Rg
-	 z8GbLX5Nh2m4xV3viLgtj5LOdATOF5nuYYsx8HjaTb20HXbW6HjurUy4r6mu/azQIXNe+
-	 9WKYi7W2Pig8d4FUGmwL5IidX64HjQVfciHNtWhXO/cl1CHWSmU+EpcwIdI987mMI+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830053;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/3ladjGosBlVhz5Rc6CYWifNHsTUvMyf1RkGJVYH8oE=;
+	b=p4+K20xPJUdObsFMUuvlZlT+tCrYYPrkrck72qGhsU3/yHPaI36NZ18pcOsDW1/NJroq
+	 SmegK51GUHwAkYBVc5SBHap+j1jxV91EOIdV1Ewk1epLj7jSmSYTKlitGQXD8jSy8RhwJ
+	 xkDSaCAcq4jJeswKf3sc1aQ52Hpu58OOXbXTI+18zS5uZLFp4K3GEblrP9LHAt/zVJQNZ
+	 ghCmp7k7w9g+6p4D7ljgd2QDwhnCGkUOnxS07kDxN0CEVqZwxXkeiYZgNLcV/ZaoVentn
+	 kSUIoFfBbxpGyc81vak6sk+9ttlqD8y8RC0prsRILODKpGQWVHsj7ntv81nrkHeHijQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=PKrO4CT4;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAYzCgMu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBFB606A692
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:27:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBFB606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F122606A698;
+	Wed,  9 Dec 2026 15:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=PKrO4CT4
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1128181c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:27:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1796830037; x=1797434837; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CgKrJsb/ZHlVzH/WlvLvh4rXM/BAQuPKOYf0Txql4AE=;
-        b=PKrO4CT4D+J+9guhp/et4kOL9JroglNn+dsAAY/MoY7TZGNGlqZD/BlB0qmMtNor5J
-         btn37T1Gu3BYYmht1swiyDxSC8Op0KmnUr1tNSd/3P3DkUsrXsQqAbGmxwMYJxEMdRAN
-         KiMQGk8LYxHtVJEQxEmtj7hXTSlQnLJFvWiVTKQIToYebcbxU4UFxME8wtLZ+bwAV5fg
-         lTQ88wphu5Yb85hP3137qdHg4bQG5jyscN8iAl4GGn/oY8/w90BdKr9AU7/W0X7Ysxoj
-         dIprkM34p0coM1F+BF3lbHENsPsjkFRlyQsP0nHsNuoOnR9BwpNEZCwD7rmUvxSm38jj
-         PSdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796830037; x=1797434837;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CgKrJsb/ZHlVzH/WlvLvh4rXM/BAQuPKOYf0Txql4AE=;
-        b=H3Xcyat0DdPM4/NLGHpZwIil00WlEXBpmucR+SSm6X01Hild5TopKwxuzJtAI6a99s
-         PTZ3dMnjAD8Y2Rmmwe8jwU8UFlgtW0eqCEcWvzCMw2dKruu8t3ZrCSaS0BfV/GqunL55
-         LbBcm3uMhlLX82pROQ9XZTIBm+lGu5vbIGx/4UCH/usWwGDZ0VNORqpImmqR1x2abwCB
-         lMa4Uk3pve4iiG+JxUe7n+vMh7yu2cd8Y0txbpfa3HSsEyCL1eM3xpPiRTeLILMNYZN1
-         C0q2SVFk08/NXZkis0Lyd89T9AnJxoHLj1+L2kVPk0n8rJ1cgDSynwI/4VQ3vU5dTQ8Q
-         +khw==
-X-Forwarded-Encrypted: i=1; AL+hErF39t3pkq2Hm4cBP7D9CjR9ysldw384hv3yiHl4dfGpRQYOhEMVHgtQi92u/aGrWdIyKw5tOtug/K5F1lI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/T/59M3e0XKekf0SVA+zewdaYJeCM7nqDyrFAAJ288M9ZdSG0p
-	/nRysAbHG5FIdAZkXjZXfKePqZEOChwmCXxZ0INYNRMu9MOEg2lsxlHcKklMCsS7oi0=
-X-Gm-Gg: AZFdTZfLjutcHgsBD/uUdC9bgYoyBB73gyFQlGoGrXIq84cftVO3JMn1pxubMXsY4ZO
-	GS6C7sPiQi/jz5ywse6DhWKBxJ9piMiR67x1oG3eU6xu6EtCnvmh8nF3tCeIhXr6we0F0Bl21o1
-	uZMyE4w5swmxLFyQWgRr9JbnsDt1f+oJstebUDfq+HbW+LgPt2U1cDfaKKKsrQ3uF0aggqNnDC4
-	TwNhQUbg6ld3Z/EsI769sNkkTqy4RZz2PhyO6zXdLWvbZdVk/OW9rc7/mc4S+nyBp5p46HgSvmS
-	B6j7Fh2qWgKnWnnJLd6ITRhvo/Gmv1VAsqG2slOxYPI1geuRCVT87u29DJBbJXteBr37c8wC6kj
-	zILv54cKM/LmuSzYUnBcXk9VU1xS+KJmLLSBNW2btIfIgor2lI/GOrD7O3pGVCA94KN35AG3CW8
-	lU0nIV7Q3fi53Z9o84bjIejjMnW9wKziN2SIw70rFnXeynJpYp4kKtU+sQa4tuGmY//ednVQOxa
-	eutr1F/fEJMDOcawLfpozP8Q8qWsJAcLH7OUl/p2KbVyaVwerjW/6+2tQKX8Qu+JVdRpJguYkPX
-	+ao/ps5CMB8Bz/ZsjYRVSmycjoYeXrecWK6XuXx+xbmwdnntTUFhF5+Fx/v9mM6GFhxZTFyem89
-	FzzXyCUFDMHUGHjYV+pgMyGdqmDdtmRZtbpYBXLMZx8x0rW0N
-X-Received: by 2002:a05:701a:ca01:b0:1a3:8d5f:6f93 with SMTP id a92af1059eb24-1b5fe88865cmr2651587c88.17.1796830036631;
-        Wed, 09 Dec 2026 07:27:16 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe66c8ffsm8855956c88.6.2026.12.09.07.27.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:27:16 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Pavel Begunkov <asml.silence@gmail.com>, io-uring@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <tencent_7E0A0621177867B4CA1680D37BF741DDE607@qq.com>
-References: <tencent_7E0A0621177867B4CA1680D37BF741DDE607@qq.com>
-Subject: Re: [PATCH] io_uring/napi: use ktime_get() to avoid 32-bit
- overflow in busy polling
-Message-Id: <179683003452.12440.11125551482098684014.b4-ty@b4>
-Date: Wed, 09 Dec 2026 08:27:14 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fAYzCgMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EC0B1F00936;
+	Wed,  9 Dec 2026 15:27:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796830052;
+	bh=/3ladjGosBlVhz5Rc6CYWifNHsTUvMyf1RkGJVYH8oE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fAYzCgMuApF0BhVjkLwhlhYsO904qEbFBHRAEtPUQIlg1VH9GGJobgiTER3kPfvUc
+	 H/pcKPVLzmbiG68zUEnyoxdfhbAKizpzHmysDVWzNAUIwjTnSWZqaHzDyGGhEul2Tv
+	 3WCzs7hoKH5rhmOMwcdo9nINbvdfe3YFWfBqTaMPCbHvR5Mm4/bccDkApBJ9BzFFYt
+	 q/HGqytSi2m9RfkZVHHZfohsj5IpTjdOPnOtHo6df1/+dc/TNPo/EwydXFZhuZxdQf
+	 vSpQhp1vNn8O6A8PiFtu7ciJuMP9euAK6Kvaq+HxzCqoglgRjR6qspTU4fuxLmAWmR
+	 xJ0o/XLV3O4vQ==
+Message-ID: <d3dd0725-fffd-4274-8f23-cc57d990e2f1@kernel.org>
+Date: Wed, 9 Dec 2026 16:27:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,32 +51,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] page allocator sashiko fixes
+Content-Language: en-US
+To: Alexander Lobakin <alobakin@pm.me>,
+ Mel Gorman <mgorman@techsingularity.net>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ David Rientjes <rientjes@google.com>, Gregory Price <gourry@gourry.net>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Usama Arif <usamaarif642@gmail.com>
+Cc: "Harry Yoo (Meta)" <harry@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>,
+ Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <20261208-page_alloc-sashiko-fixes-v1-0-ee7f3bb197d4@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-
-On Wed, 09 Dec 2026 20:55:21 +0800, Jingyi Sun wrote:
-> In io_uring/napi.c, net_to_ktime() converts the unsigned long value
-> returned by busy_loop_current_time() back into a ktime_t via:
+On 12/8/26 19:12, Vlastimil Babka (SUSE) wrote:
+> This fixes a bunch of sashiko-flagged bugs. The first one is actually
+> not a real bug, but worth doing anyway.
 > 
->     return ns_to_ktime(t << 10);
+> The last is a RFC because hugetlb (and longerm pins) isn't my expertise.
+> The changelog mostly paraphrases claude output and while it looks
+> plausible to me, I can be missing some basic knowledge like "yeah we
+> don't pin gigantic hugetlbfs folios anyway because xyz".
 > 
-> On 32-bit architectures, unsigned long is 32 bits wide, so `t << 10`
-> truncates the top 10 bits of `t` and wraps back to 0 every 2^32 ns
-> (~4.29 seconds). Meanwhile, io_napi_blocking_busy_loop() computes the
-> absolute 64-bit deadline:
+> I'm including it in the series because it relies on the previous fix.
 > 
-> [...]
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
+> Vlastimil Babka (SUSE) (4):
+>       mm, page_alloc: use ac.highest_zoneidx in bulk alloc watermark check
+>       mm, page_alloc: honour defrag_mode in the bulk allocation
+>       mm, page_alloc: honour PF_MEMALLOC_PIN in alloc_contig_frozen_pages()
 
-Applied, thanks!
+Applied all to page_alloc/for-7.5/defrag_mode
+(some technically are not related to defrag, but /misc has older base and
+there would be conflicts)
 
-[1/1] io_uring/napi: use ktime_get() to avoid 32-bit overflow in busy polling
-      commit: b81ab8976999e0a3f5e6cedf533be42327c733c9
+>       [RFC] mm, hugetlb: prevent allocating hugetlb_cma folio when pinning
 
-Best regards,
--- 
-Jens Axboe
+Dropped as unnecessary.
 
-
+>  mm/hugetlb.c    |  9 ++++++---
+>  mm/page_alloc.c | 11 ++++++-----
+>  2 files changed, 12 insertions(+), 8 deletions(-)
+> ---
+> base-commit: 3806131a4d9532557d7c57c8e5368967f07bbf22
+> change-id: 20261208-page_alloc-sashiko-fixes-a37e7763df5d
+> 
 
