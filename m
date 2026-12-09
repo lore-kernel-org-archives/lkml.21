@@ -1,161 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796782903;
-	b=EYVdlUnWL6H7Z9WkPVpL2zkYgElS71eKG+UitHfeDGfWq7yMBoZdciytVTdNvG7XjYmy
-	 GX0Dg/Cz6jXMuxKlENnm9nN0ieeMnxKjsTQvwbib8vdfmrF7MwzZXFOlGD4E7lQ4G+JZu
-	 akIClPVsDdne+NuFDnP6ZsnZHZUDVKk8AL0mt92n9ZOq/XgWoER2KBqB3qlj4ZrvbBv9v
-	 NwBM35tsGSctic+xooZAvuhm3hpAwsbXipUWCB/uUV8jarML9Gz1ZtEnwK7cZF1V7R0ye
-	 h9XuJUS/YJ59NtHOIy324RUuriUgeJlbf72EsSyQw0rz8ZW/VSR7ge2eVjVS1lNSCbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782903;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7N646dpRwemuJqFZwfGipDpni8vAEZHIUih7R8Mdmf8=;
-	b=ojT33b2HsGZ65iQpuKbTUAzo+OrX1n+8zwDUz3b5kNnDlcN46ptLg12H8j4vNcXwgv/j
-	 Z0StF4nVMeQ/yt0/c/e6cGmS1AuXQRXMkJOHOAbjjAUkTUfMAPMHbXvJkwCy+mVIMFYKp
-	 jwoS+Ar6OZIGksqpxIx5lm+QlVpNfZLJVR0r84c2bq83ynGwDoHzsGey8g8IagUWQ8HER
-	 piqQHT7VFnlAPkXt7kIOHp6EK8kaOlN3xkFBaGDCEf8PZwoCh0V5XYEZOHPrVU3SjH2YB
-	 GevcH6QZDovQzPrm+ANwmXKTAgvOsCg4oEfgzc0SMzegUgEdlNx5uY3ZEizT/k/Dk0w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aspeedtech.com;
-	spf=pass smtp.mailfrom=aspeedtech.com;
-	dkim=pass header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=GcCqQF1Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.131
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023131.outbound.protection.outlook.com [52.101.127.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796783101;
+	b=InJ/bbwRRGNckKzZ/sQGdX+iu7t+09b5SodwFL7VCLCtc4SM6XuMJ0cuiEe+SOKgwkDJ
+	 LWCIoid5FptiZK/Yt/RMssAkRsQBmTg8L1qv5DcilImxLEUAdFOL1hrjwaVgC9+lCeep9
+	 s+XNFKDMSlZGJt6JnMU3dliXZXs4jQ+0/UOrRpD4txn0pX+N+viDG99BRs9HZhaBm9s7X
+	 1IA2txWXgBn0tbAD9A2E16ZUZJuUgq0lmUQfZ0ltxLG1r9iQX9qSaFlzWamICIVAYhDcQ
+	 Jh/xiGBD4/XQa19vd9pVmZQF8C1pscDNetz+RKwfhZGChxaZ4MyBCgAdzPazRA82Vwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796783101;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:Subject:To:Cc:References:
+	 From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OufBsyJJe+YuYcMCMSPBGRPNDz6xeKBISOBLfhlI/6U=;
+	b=0wHDz3AN6d5UpX1I9HPiZFB5NliEb80s5fbqDuqsbdAUqCHNN2huho2mkWqz6g3SyWw8
+	 LvScc56CK539155ODKIRNyVoPEaQdF+gBcrlSsbOu2iXor817ognvghJJy7tRKwamdlWx
+	 uiZfMdfhZAfh75B5ehgjsSVHkM5Ol+rOsXwZUlvxW+yfHEuUDVLPBllHC9m+6tEM9JRZ1
+	 0ir5jELxgW06G+/cLQ8ND/7+LetYQnl9ebx6L+OayFKXsxbavAPP5YXJTbiqg2xJlPxJg
+	 Ddz6xUYUa7Pr589c1WMvHSiBI9YlpCfKJqzIbcF877aSG8KYsRAHKhC9IOCoIzV69kA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=open-hieco.net;
+	spf=pass smtp.mailfrom=open-hieco.net;
+	arc=none smtp.remote-ip=115.124.28.196
+Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A661606A333;
-	Wed,  9 Dec 2026 02:21:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A661606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=GcCqQF1Z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Sy/rDTu4XDcG54UIauXbxRT6/cGBgwANmfb22rrxhkfOG3F9JaOqkdObhtRRjt6sTkVlQ/LOCuvkyyUWMg+NvRhoHzOB/EWD1vDFe6cumRuYTAjtw4XmZTmbaib+rFSlySXvIqjANyw2F7dofDxQd5no80+e7/e1PGsFSYOr26vPqm612MLjeth7/fFm6GAybZM7+tNLt3n6F0N9aDchkj6vXTJborsZ3/WK9/zhW5mIVjb+PZK8dQ2vzQ/WPxN8svJ0EW/HFqJO3xWj674lHgyCXgel9dK+OgtxLhAE6/PH6L19iyJNbQ6Cvdv2+q/Z15dwOk89s+JCttFpJT73Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7N646dpRwemuJqFZwfGipDpni8vAEZHIUih7R8Mdmf8=;
- b=m2jjh0ClntCCrv/dij5Ly5xIrCa+ks4koaH07gj7TlArOPPfp3zj7l4qkobR1AKLijQzrOsHy4wxY76/A0Vk8kjMVNyCnb01tHEtJk2z7cQOAZjU0Tm/sdiXSRbevX06tF1aItmIPYKLMetVC79zWRq/V7rUSjlLiOi8mJHJ19BDWF9mahGaVrXBP09AN+LpDC4wS1YyxVXFiRQpMLUszb8emMhNA6BXozjygeVaFXs8bedOcnTTDVBDnZR2a6vCmCgmqk4UdryqYVY4iMfq5ZnffXGaj3ngvDdLZRH/RhZM5W+gJgm65J4lS7PpZNDz9wE8hlb7lCwXmoO8qrQ1Iw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
- header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7N646dpRwemuJqFZwfGipDpni8vAEZHIUih7R8Mdmf8=;
- b=GcCqQF1Z5KovJG42mnakjG+zQ2CoosChJIz83Xv6On16paEtY/smO8saa/knMC/hyRuty9ojLY/WxcKZvg2848+zW2yaZZU9C13/qwcfUOvbGZCDg9Bbt2wxZMFofTnnJDbTKezDuImy5FIjVxRb2eq99DD4njJg41U27oF6nnRQp8jUolg0RiftztOdiLbnFX66QNwpI1y746dsKxNLfPRYUDXo8Ekmr2Br4Ge2NG6ocGCqYxHsagRJiiakzwThtBhTICDz83jJSwU916Y4S01TNDeWDRhjirlSgvU33DrVsw4LwAVKJzbIv9oYn3akrBXcygYXpB3Z7XlNVM1FHQ==
-Received: from TYZPR06MB7920.apcprd06.prod.outlook.com (2603:1096:405:24::8)
- by OSNPR06MB8811.apcprd06.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
- 02:21:38 +0000
-Received: from TYZPR06MB7920.apcprd06.prod.outlook.com
- ([fe80::f787:b04e:6ef9:c0d9]) by TYZPR06MB7920.apcprd06.prod.outlook.com
- ([fe80::f787:b04e:6ef9:c0d9%5]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
- 02:21:38 +0000
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-To: Borislav Petkov <bp@alien8.de>
-CC: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Tony Luck <tony.luck@intel.com>, Billy Tsai <billy_tsai@aspeedtech.com>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
-	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-edac@vger.kernel.org"
-	<linux-edac@vger.kernel.org>
-Subject: RE: [PATCH v8 06/10] EDAC/aspeed: Allow reporting an error without an
- address
-Thread-Topic: [PATCH v8 06/10] EDAC/aspeed: Allow reporting an error without
- an address
-Thread-Index: AQHdhFMTWDb14JmUO0a9a1MqzovZfbdQcg+AgAONJSA=
-Date: Wed, 9 Dec 2026 02:21:38 +0000
-Message-ID:
- <TYZPR06MB792039B2F6A3AED7493B6E90F2552@TYZPR06MB7920.apcprd06.prod.outlook.com>
-References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
- <20261205-edac-v8-6-8a27981a6053@aspeedtech.com>
- <20261206200701.GCaxXAZcRS625bMHbj@fat_crate.local>
-In-Reply-To: <20261206200701.GCaxXAZcRS625bMHbj@fat_crate.local>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=aspeedtech.com;
-x-ms-traffictypediagnostic: TYZPR06MB7920:EE_|OSNPR06MB8811:EE_
-x-ms-publictraffictype: Email
-client-request-id: 040b1f4b-dbb9-479f-8fca-8dc65f3fbdf1
-request-id: c83ee209-0ab3-46ac-c440-08df559b2784
-x-ms-office365-filtering-correlation-id: c83ee209-0ab3-46ac-c440-08df559b2784
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|7416014|366016|376014|1800799024|4143699003|261009223027099003|38070700021|18002099003|22082099003|10067099003|261102123227099003|56012099006|261026121527099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261021123027099003;
-x-microsoft-antispam-message-info:
- KbrG+kl383jXpWTfQNjOA57LhdwUZcvmAz6nnaBBndSQKVJQg1O+SIya5SnU/AqpTd7dQmLkAp8FbWUaQbHyirk4XgioQ+KGOtnh/ObHrXFxYjK9FmSOen+mjiAIX3cs5lc3lIY9JmKh5B1c3yrBmG/Z3ryU+SSYE1oq88+r8L8Ib+RvXbi1JMjcoxv5hug4B52UeWGBVN6haDmenPQFOf1xlCvAkeUP+5BxCeJgCPa41+0vOA6Ij4KDo4LA8/vVO+cFbN+30m0bBmF9RmgbQ7tY7j1bWr+wan/aTJkuOIpYtWsQP44Mh5S2+qp1QzBWURio/bt8RlmSxvvehyiQD7Ht7/qnElHBNil3YBxE3aYAT9LGutSe5Sm/f4sOCmhd9O/j4ma4F1moq3nox2tTE3ZQYzrMcVv/dSSsxDxU07Djcgq9b9pLxqzojLuf6Q+fZ2zcWHgK9JsPfu/NjVzeq1HPs9LfEdbeIQl6lLMS95fAmBMVbWvj7zwxiIj6S/iRg8+QFaeMwN5Ay0O3p0wGylYw4yMN48N/5mMF/nnHmuO9t0OLxxRSJml9XYEBlGp4DyMsKEvv4zrWqpw8Yw7ddlNd1Upi+EDjsU1jcI6VJnnZsQm74+XIP8VM0wggrnKSmirqTye6o7Bm3EVB4CdVpQqIyrTrqrLYyPFFiA8KyOM=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(366016)(376014)(1800799024)(4143699003)(261009223027099003)(38070700021)(18002099003)(22082099003)(10067099003)(261102123227099003)(56012099006)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?YnBhMk0xR28vVFR3cWVKL2pvQkltWTFvVUt4Z2pRU3dVUzdORUkyZS9MK1BU?=
- =?utf-8?B?VXRlYXBWQkRNMm5QcDBHbE5iQkhabGZyL0g3UTNLbkJ0ZGlNZmpvOVJGYXo3?=
- =?utf-8?B?ZEpvbVhzc3IreHBKNmZBM2NpdjJ4Nmg3blhBU1o4SFlWczRld2YyRHRzam13?=
- =?utf-8?B?V1QzdHI5YXBReU1UMGRKQjY0YzlkekNVTTJ3STZRRVZQRVVDZXEwQzgzRHlC?=
- =?utf-8?B?dHQvbm1RRHQvSkl4emFlUkRQQVFJRUxwQTdFMGROeXZhdTRnYlR5dkg1cDFG?=
- =?utf-8?B?U3poLzU5YTRLS01aclRXWmlqSmtaMUcyV1orQjcyTEZWS2dDaWxkVjJkalUv?=
- =?utf-8?B?cHNrMjNUaHhVMzlRZjJSYzNmSjA5UHF0Uk5oL3puSnBXVWsxaEFPSXAzMWIx?=
- =?utf-8?B?ZW9aSTltVFRxUWJUWDFISzZUSjFwTEtBMTIrNXp5Y1UzejJkNTB3ZjhZczds?=
- =?utf-8?B?VVFRb20rVWQ2VXpmWFpIY3lxcWhZUU9DUTlXMzlka1VRWEhUKzRRbDRVMUIv?=
- =?utf-8?B?SXpuNGtYdngwYi9UUm1iVGRwUm50WTVuYVp6T0dSeFdKZGxqcUxHMk5ZWTE1?=
- =?utf-8?B?Z2xNd1prQ2hXTm1VaFlZL2wrUUFhSmVGZ1hDZjRBcC8vODJ2T1JVbitXZUJM?=
- =?utf-8?B?SU1vL0pFWnRjYWVXZE4waVpoS0J6SXRCVTZOd0p4blZURkU4WjVrQWk3UUZD?=
- =?utf-8?B?bllnN1JwNi9jbGc4WlEyNDErWE91UlVPR0FvOEFMYVRVbytrWGo4azhlZkZ2?=
- =?utf-8?B?NWFBTmUzTThjb3ZzQ1N4UWc4OEU3MUUxSWF5Z2tzanhIQXZUM2Q5YjNBT0da?=
- =?utf-8?B?eUNTZ1RIbmFSV215b3dOWVkvSzB4SnQraytwUTV4akZ1TzRnenNUUmVvcUVI?=
- =?utf-8?B?ellWdUE1ZitsdWVqaUZTcnhNYXg0ZlQ0Rmcxb0JMZXZhTFVGQ0VJeUhESFhZ?=
- =?utf-8?B?QTdZNkpQZUgyZGlmMkZTL09QN1JEckRCMkRpaW1kVFhyVXBzWVAveWZrRzFY?=
- =?utf-8?B?Rms2M3pid1dNUEpHM1B5dWZuSmc0N25CYnIydlk0bHhvT2FUM1NyV0J2alcv?=
- =?utf-8?B?VEJzUUVCQUtTcFNBczZpb2V0ejVjYW5kTkNvaHppWjBITEh2aDlyV1Rza01O?=
- =?utf-8?B?V1d5am5ZQmZaaldLVU1HTzZFNTVEZXJibzdLVWZZVXFmMDMyTTg2UGRJUVBV?=
- =?utf-8?B?c1NRZTh2Z2lTaFFwTEk1dk9SQlpyUGNSei9mSnJMZzZzRTR4MFNGY0ZPREoz?=
- =?utf-8?B?MVc0OWdOTlFVdzBUMXZpNnorZnB0VWNRWFFCbGJ6M0RvZmlzMzJ4d3E2S3lN?=
- =?utf-8?B?QWFBZ1g1K2RyUmdFY0lMNzZZV1liQWh1cVhkS0VEMUw5YVhBWnBSaHQ4eDFi?=
- =?utf-8?B?NFZmSys2U0dKQUZxN3V0U2ZMeDRrTHpOMDNXT1dKSHl5ZDJETnpOcVNQZzZM?=
- =?utf-8?B?RWowRlZEQ1pCTGR3UUhTOU5QYmFmam9nclpBOE5SakdQUEFPL2lBVUJaTjRn?=
- =?utf-8?B?RExTdnB3TVZ2YW1QV0tQaWE1U1RZNjBycnVsWW1ZdkRpTy9iV1NDRGVZK256?=
- =?utf-8?B?NFNJMVNHR01yaXh1Vy9jZFpQeUVCdngyK2pQVlRMY1VGWFdzemx0WXd6cVdp?=
- =?utf-8?B?VGhLaDMvZ3UrWkFCdVRxOXNweDFpdERONGdVYXNnQkhZcW0wZ1hkWWVyWW1H?=
- =?utf-8?B?MmQzQnozY1o1ZmdvN0N3Y3R2eWovRUFJSy9uR3B2YklORUw3SGl1Z1preS9o?=
- =?utf-8?B?cm9OaEs3a21WVTZHSmJLOUpYQmNVUDZBN3doOUxKVmJOdVpxWHdSSkJ2Zkth?=
- =?utf-8?B?UFJRY0xGSmRGWFhoVCtCMURVQVpjcHMxQkZrVFJPNUZ1dG90Mkt0L0JnUTdI?=
- =?utf-8?B?RTFSdGMva2pNZ2w2ZjlIV0tETFEzQWxvempzeW83RFFvd0g0SWcyZVdoVkJs?=
- =?utf-8?B?T2lRdWVFNC9GSzVQQnlvdnZETW5YUkwvZGJaeW9qeVhMaUtWZUVmcGVlZ3Fl?=
- =?utf-8?B?bnlNaGE4aWJMWmZTMGVvZzV1VkVGcXZBalFsdjVvWGN5UEdjK0cxaEI3b2xi?=
- =?utf-8?B?V2dqRG1UQno2akFvNUhLRSsxcW1Tbnd4N1poVVBJdmRrSE5YbG4vdHpBWVh4?=
- =?utf-8?B?V2FpRHUybkxXSXVvZXI1UHlVQURyNXFUVmkyTHRGVi92cjFkTzljWWhuaHFM?=
- =?utf-8?B?VVV0VG9uODFGOW1pc2NSV3V4aElUTFpEekxUaTlVZ0dDM0VjblNNQWI3Qk1H?=
- =?utf-8?B?MmV5UXpJNXVZSHVuRDg0T25DSERRY21ZQm56WVlnWDBLVkJkT2hKWjBIVkE2?=
- =?utf-8?B?S3dHT0dTcXFXemlxOSttZnoyTUE2MTcxa1pERmJQRWhmYjBPNHh6Zz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767B2606A31D;
+	Wed,  9 Dec 2026 02:24:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.109131-0.00374534-0.887124;FP=17001384744794002411|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=likunyu@open-hieco.net;NM=1;PH=DS;RN=19;RT=19;SR=0;TI=SMTPD_---.kJhDYch_1796783087;
+Received: from 172.18.25.145(mailfrom:likunyu@open-hieco.net fp:SMTPD_---.kJhDYch_1796783087 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 09 Dec 2026 10:24:49 +0800
+Subject: Re: [PATCH v4 01/31] x86/paravirt: Make the native pv_ops helpers
+ __always_inline
+To: Song Liu <song@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org,
+ live-patching@vger.kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
+ peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com,
+ kernel-team@meta.com, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ x86@kernel.org, Juergen Gross <jgross@suse.com>
+References: <20261208212023.2149318-1-song@kernel.org>
+ <20261208212023.2149318-2-song@kernel.org>
+From: Li kunyu <likunyu@open-hieco.net>
+Message-ID: <84625155-2e70-c8d0-0a33-d39655f3d89d@open-hieco.net>
+Date: Wed, 9 Dec 2026 10:24:54 +0800
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:78.0) Gecko/20100101
+ Thunderbird/78.14.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -165,108 +61,290 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: aspeedtech.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR06MB7920.apcprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c83ee209-0ab3-46ac-c440-08df559b2784
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 02:21:38.1089
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: dM26LVjKZ6dls2zIdk1uH1Sj39LgmpnJlYhGhcgK0KG3HjFqv/00frxGQFbZui4YrCs3DUdGfXioqn4BoEvnlC8iH6DKY6ETQn/+3AeXCPg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OSNPR06MB8811
+In-Reply-To: <20261208212023.2149318-2-song@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 
-PiBTdWJqZWN0OiBSZTogW1BBVENIIHY4IDA2LzEwXSBFREFDL2FzcGVlZDogQWxsb3cgcmVwb3J0
-aW5nIGFuIGVycm9yIHdpdGhvdXQNCj4gYW4gYWRkcmVzcw0KPiANCj4gT24gU2F0LCBEZWMgMDUs
-IDIwMjYgYXQgMDg6NTM6MzhBTSArMDgwMCwgUnlhbiBDaGVuIHdyb3RlOg0KPiA+IFByZXBhcmUg
-Zm9yIHRoZSBBU1QyNzAwLCB3aGljaCBoYXMgb25seSBvbmUgZmFpbHVyZSBhZGRyZXNzIHJlZ2lz
-dGVyDQo+ID4gZm9yIGJvdGggY29ycmVjdGVkIGFuZCB1bmNvcnJlY3RlZCBlcnJvcnMuIFdoZW4g
-Ym90aCBoYXBwZW4gYXQgb25jZSwNCj4gPiBvbmUgb2YgdGhlbSBoYXMgdG8gYmUgcmVwb3J0ZWQg
-d2l0aG91dCBhbiBhZGRyZXNzLg0KPiA+DQo+ID4gU2lnbmVkLW9mZi1ieTogUnlhbiBDaGVuIDxy
-eWFuX2NoZW5AYXNwZWVkdGVjaC5jb20+DQo+ID4gLS0tDQo+ID4gIGRyaXZlcnMvZWRhYy9hc3Bl
-ZWRfZWRhYy5jIHwgMzgNCj4gPiArKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLS0tLS0t
-LQ0KPiA+ICAxIGZpbGUgY2hhbmdlZCwgMjMgaW5zZXJ0aW9ucygrKSwgMTUgZGVsZXRpb25zKC0p
-DQo+IA0KPiBEb2VzIHRoYXQgd29yayB0b28/DQo+IA0KDQpUaGF0IHdvdWxkIGRyb3AgdGhlIGFk
-ZHJlc3Mgb24gdGhlIEFTVDI3MDAgZXZlcnkgdGltZSwgYnV0DQp0aGUgYWRkcmVzcyBpcyBvbmx5
-IGFtYmlndW91cyB3aGVuIGEgY29ycmVjdGVkIGFuZCBhbiB1bmNvcnJlY3RlZA0KZXJyb3IgYXJl
-IHBlbmRpbmcgaW4gdGhlIHNhbWUgaW50ZXJydXB0LiBXaGVuIG9ubHkgb25lIGtpbmQgaXMNCnBl
-bmRpbmcsIHdoaWNoIGlzIHRoZSB1c3VhbCBjYXNlLCB0aGUgYWRkcmVzcyBiZWxvbmdzIHRvIGl0
-IGFuZCBjYW4NCmJlIHJlcG9ydGVkLiBPbmx5IHRoZSBpbnRlcnJ1cHQgaGFuZGxlciBrbm93cyB3
-aGljaCBjYXNlIGl0IGlzLCBzbyBhDQpwZXItY2hpcCBmbGFnIGNhbid0IGRlY2lkZSBpdC4NCg0K
-SG93IGFib3V0IGRyb3BwaW5nIHRoaXMgcGF0Y2ggaW5zdGVhZCwgYW5kIGxldHRpbmcgdGhlIEFT
-VDI3MDAgaGFuZGxlcg0KcmVwb3J0IHRoZSBjb3JyZWN0ZWQgZXJyb3JzIHdpdGhvdXQgYW4gYWRk
-cmVzcyBpdHNlbGYgaW4gdGhhdCBvbmUgY2FzZToNCg0KCWlmICh1bl9yZWNfY250KSB7DQoJCWNv
-dW50X3VuX3JlYyhtY2ksIHVuX3JlY19jbnQsIGFkZHIpOw0KCQlpZiAocmVjX2NudCkNCgkJCWVk
-YWNfbWNfaGFuZGxlX2Vycm9yKEhXX0VWRU5UX0VSUl9DT1JSRUNURUQsIG1jaSwNCgkJCQkJICAg
-ICByZWNfY250LCAwLCAwLCAwLCAwLCAwLCAtMSwNCgkJCQkJICAgICAiYWRkcmVzcyhlcykgbm90
-IGF2YWlsYWJsZSIsICIiKTsNCgl9IGVsc2UgaWYgKHJlY19jbnQpIHsNCgkJY291bnRfcmVjKG1j
-aSwgcmVjX2NudCwgYWRkcik7DQoJfQ0KDQpUaGVuIGNvdW50X3JlYygpIGFuZCBjb3VudF91bl9y
-ZWMoKSBzdGF5IGFzIHRoZXkgYXJlLg0KDQpSeWFuDQoNCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMv
-ZWRhYy9hc3BlZWRfZWRhYy5jIGIvZHJpdmVycy9lZGFjL2FzcGVlZF9lZGFjLmMgaW5kZXgNCj4g
-YmM1ZjRiMjJmMmZkLi4yNTdkOWQ1MGNkZjYgMTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvZWRhYy9h
-c3BlZWRfZWRhYy5jDQo+ICsrKyBiL2RyaXZlcnMvZWRhYy9hc3BlZWRfZWRhYy5jDQo+IEBAIC0z
-OSw2ICszOSwxMiBAQCBzdHJ1Y3QgYXNwZWVkX21jIHsNCj4gIAllbnVtIG1lbV90eXBlIGRyYW1f
-dHlwZVsyXTsNCj4gIAl1bnNpZ25lZCBsb25nIG10eXBlX2NhcDsNCj4gIAlib29sIHVubG9ja19u
-ZWVkZWQ7DQo+ICsNCj4gKwkvKg0KPiArCSAqIENoaXAgaGFzIGEgc2luZ2xlIGVycm9yIGFkZHJl
-c3MgcmVnaXN0ZXIgc28gb24gbXVsdGlwbGUtZXJyb3INCj4gKwkgKiByZXBvcnRzIG9ubHkgb25l
-IGFkZHJlc3MgY2FuIGJlIHJlcG9ydGVkLg0KPiArCSAqLw0KPiArCWJvb2wgc2luZ2xlX2FkZHJf
-cmVnOw0KPiAgCWlycXJldHVybl90ICgqaXJxX2hhbmRsZXIpKGludCBpcnEsIHZvaWQgKmFyZyk7
-DQo+ICAJdm9pZCAoKnNldF9pcnEpKHN0cnVjdCBkcml2ZXJfcHJpdiAqcHJpdiwgYm9vbCBlbmFi
-bGUpOyAgfTsgQEAgLTc4LDYgKzg0LDgNCj4gQEAgc3RhdGljIHZvaWQgbWNyX3VwZGF0ZV9iaXRz
-KHN0cnVjdCBkcml2ZXJfcHJpdiAqcHJpdiwgdTMyIHJlZywgdTMyIG1hc2ssDQo+IHN0YXRpYyB2
-b2lkIGNvdW50X3JlYyhzdHJ1Y3QgbWVtX2N0bF9pbmZvICptY2ksIHU4IHJlY19jbnQsIHUzMiBy
-ZWNfYWRkcikgIHsNCj4gIAlzdHJ1Y3QgY3Nyb3dfaW5mbyAqY3Nyb3cgPSBtY2ktPmNzcm93c1sw
-XTsNCj4gKwlzdHJ1Y3QgZHJpdmVyX3ByaXYgKnByaXYgPSBtY2ktPnB2dF9pbmZvOw0KPiArCWNv
-bnN0IHN0cnVjdCBhc3BlZWRfbWMgKm1jID0gcHJpdi0+bWM7DQo+ICAJdTMyIHBhZ2UsIG9mZnNl
-dCwgc3luZHJvbWU7DQo+IA0KPiAgCWlmICghcmVjX2NudCkNCj4gQEAgLTg1LDE2ICs5MywyMCBA
-QCBzdGF0aWMgdm9pZCBjb3VudF9yZWMoc3RydWN0IG1lbV9jdGxfaW5mbyAqbWNpLCB1OA0KPiBy
-ZWNfY250LCB1MzIgcmVjX2FkZHIpDQo+IA0KPiAgCS8qIHJlcG9ydCBmaXJzdCBmZXcgZXJyb3Jz
-IChpZiB0aGVyZSBhcmUpICovDQo+ICAJLyogbm90ZTogbm8gYWRkcmVzc2VzIGFyZSByZWNvcmRl
-ZCAqLw0KPiAtCWlmIChyZWNfY250ID4gMSkgew0KPiArCWlmIChyZWNfY250ID4gMSB8fCBtYy0+
-c2luZ2xlX2FkZHJfcmVnKSB7DQo+ICAJCS8qIHBhZ2UsIG9mZnNldCBhbmQgc3luZHJvbWUgYXJl
-IG5vdCBhdmFpbGFibGUgKi8NCj4gIAkJcGFnZSA9IDA7DQo+ICAJCW9mZnNldCA9IDA7DQo+ICAJ
-CXN5bmRyb21lID0gMDsNCj4gLQkJZWRhY19tY19oYW5kbGVfZXJyb3IoSFdfRVZFTlRfRVJSX0NP
-UlJFQ1RFRCwgbWNpLA0KPiByZWNfY250LTEsDQo+ICsJCWVkYWNfbWNfaGFuZGxlX2Vycm9yKEhX
-X0VWRU5UX0VSUl9DT1JSRUNURUQsIG1jaSwNCj4gKwkJCQkgICAgICFtYy0+c2luZ2xlX2FkZHJf
-cmVnID8gcmVjX2NudCAtIDEgOiByZWNfY250LA0KPiAgCQkJCSAgICAgcGFnZSwgb2Zmc2V0LCBz
-eW5kcm9tZSwgMCwgMCwgLTEsDQo+ICAJCQkJICAgICAiYWRkcmVzcyhlcykgbm90IGF2YWlsYWJs
-ZSIsICIiKTsNCj4gIAl9DQo+IA0KPiArCWlmIChtYy0+c2luZ2xlX2FkZHJfcmVnKQ0KPiArCQly
-ZXR1cm47DQo+ICsNCj4gIAkvKiByZXBvcnQgbGFzdCBlcnJvciAqLw0KPiAgCS8qIG5vdGU6IHJl
-Y19hZGRyIGlzIHRoZSBsYXN0IHJlY292ZXJhYmxlIGVycm9yIGFkZHIgKi8NCj4gIAlwYWdlID0g
-cmVjX2FkZHIgPj4gUEFHRV9TSElGVDsNCj4gQEAgLTEwNiwxMCArMTE4LDExIEBAIHN0YXRpYyB2
-b2lkIGNvdW50X3JlYyhzdHJ1Y3QgbWVtX2N0bF9pbmZvICptY2ksIHU4DQo+IHJlY19jbnQsIHUz
-MiByZWNfYWRkcikNCj4gIAkJCSAgICAgMCwgMCwgLTEsICIiLCAiIik7DQo+ICB9DQo+IA0KPiAt
-c3RhdGljIHZvaWQgY291bnRfdW5fcmVjKHN0cnVjdCBtZW1fY3RsX2luZm8gKm1jaSwgdTggdW5f
-cmVjX2NudCwNCj4gLQkJCSB1MzIgdW5fcmVjX2FkZHIpDQo+ICtzdGF0aWMgdm9pZCBjb3VudF91
-bl9yZWMoc3RydWN0IG1lbV9jdGxfaW5mbyAqbWNpLCB1OCB1bl9yZWNfY250LCB1MzINCj4gK3Vu
-X3JlY19hZGRyKQ0KPiAgew0KPiAgCXN0cnVjdCBjc3Jvd19pbmZvICpjc3JvdyA9IG1jaS0+Y3Ny
-b3dzWzBdOw0KPiArCXN0cnVjdCBkcml2ZXJfcHJpdiAqcHJpdiA9IG1jaS0+cHZ0X2luZm87DQo+
-ICsJY29uc3Qgc3RydWN0IGFzcGVlZF9tYyAqbWMgPSBwcml2LT5tYzsNCj4gIAl1MzIgcGFnZSwg
-b2Zmc2V0LCBzeW5kcm9tZTsNCj4gDQo+ICAJaWYgKCF1bl9yZWNfY250KQ0KPiBAQCAtMTE3LDIy
-ICsxMzAsMjUgQEAgc3RhdGljIHZvaWQgY291bnRfdW5fcmVjKHN0cnVjdCBtZW1fY3RsX2luZm8g
-Km1jaSwNCj4gdTggdW5fcmVjX2NudCwNCj4gDQo+ICAJLyogcmVwb3J0IDEuIGVycm9yICovDQo+
-ICAJLyogbm90ZTogdW5fcmVjX2FkZHIgaXMgdGhlIGZpcnN0IHVucmVjb3ZlcmFibGUgZXJyb3Ig
-YWRkciAqLw0KPiAtCXBhZ2UgPSB1bl9yZWNfYWRkciA+PiBQQUdFX1NISUZUOw0KPiAtCW9mZnNl
-dCA9IHVuX3JlY19hZGRyICYgflBBR0VfTUFTSzsNCj4gLQkvKiBzeW5kcm9tZSBpcyBub3QgYXZh
-aWxhYmxlICovDQo+IC0Jc3luZHJvbWUgPSAwOw0KPiAtCWVkYWNfbWNfaGFuZGxlX2Vycm9yKEhX
-X0VWRU5UX0VSUl9VTkNPUlJFQ1RFRCwgbWNpLCAxLA0KPiAtCQkJICAgICBjc3Jvdy0+Zmlyc3Rf
-cGFnZSArIHBhZ2UsIG9mZnNldCwgc3luZHJvbWUsDQo+IC0JCQkgICAgIDAsIDAsIC0xLCAiIiwg
-IiIpOw0KPiArCWlmICghbWMtPnNpbmdsZV9hZGRyX3JlZykgew0KPiArCQlwYWdlID0gdW5fcmVj
-X2FkZHIgPj4gUEFHRV9TSElGVDsNCj4gKwkJb2Zmc2V0ID0gdW5fcmVjX2FkZHIgJiB+UEFHRV9N
-QVNLOw0KPiArCQkvKiBzeW5kcm9tZSBpcyBub3QgYXZhaWxhYmxlICovDQo+ICsJCXN5bmRyb21l
-ID0gMDsNCj4gKwkJZWRhY19tY19oYW5kbGVfZXJyb3IoSFdfRVZFTlRfRVJSX1VOQ09SUkVDVEVE
-LCBtY2ksIDEsDQo+ICsJCQkJICAgICBjc3Jvdy0+Zmlyc3RfcGFnZSArIHBhZ2UsIG9mZnNldCwg
-c3luZHJvbWUsDQo+ICsJCQkJICAgICAwLCAwLCAtMSwgIiIsICIiKTsNCj4gKwl9DQo+IA0KPiAg
-CS8qIHJlcG9ydCBmdXJ0aGVyIGVycm9ycyAoaWYgdGhlcmUgYXJlKSAqLw0KPiAgCS8qIG5vdGU6
-IG5vIGFkZHJlc3NlcyBhcmUgcmVjb3JkZWQgKi8NCj4gLQlpZiAodW5fcmVjX2NudCA+IDEpIHsN
-Cj4gKwlpZiAodW5fcmVjX2NudCA+IDEgfHwgbWMtPnNpbmdsZV9hZGRyX3JlZykgew0KPiAgCQkv
-KiBwYWdlLCBvZmZzZXQgYW5kIHN5bmRyb21lIGFyZSBub3QgYXZhaWxhYmxlICovDQo+ICAJCXBh
-Z2UgPSAwOw0KPiAgCQlvZmZzZXQgPSAwOw0KPiAgCQlzeW5kcm9tZSA9IDA7DQo+IC0JCWVkYWNf
-bWNfaGFuZGxlX2Vycm9yKEhXX0VWRU5UX0VSUl9VTkNPUlJFQ1RFRCwgbWNpLA0KPiB1bl9yZWNf
-Y250LTEsDQo+ICsJCWVkYWNfbWNfaGFuZGxlX2Vycm9yKEhXX0VWRU5UX0VSUl9VTkNPUlJFQ1RF
-RCwgbWNpLA0KPiArCQkJCSAgICAgIW1jLT5zaW5nbGVfYWRkcl9yZWcgPyB1bl9yZWNfY250IC0g
-MSA6IHVuX3JlY19jbnQsDQo+ICAJCQkJICAgICBwYWdlLCBvZmZzZXQsIHN5bmRyb21lLCAwLCAw
-LCAtMSwNCj4gIAkJCQkgICAgICJhZGRyZXNzKGVzKSBub3QgYXZhaWxhYmxlIiwgIiIpOw0KPiAg
-CX0NCj4gDQo+IC0tDQo+IFJlZ2FyZHMvR3J1c3MsDQo+ICAgICBCb3Jpcy4NCj4gDQo+IGh0dHBz
-Oi8vcGVvcGxlLmtlcm5lbC5vcmcvdGdseC9ub3Rlcy1hYm91dC1uZXRpcXVldHRlDQo=
+Hi Song,
+
+On 2026/12/9 5:19, Song Liu wrote:
+> The native implementations of several pv_ops are static inline functions
+> in headers. pv_ops stores their address, so with CONFIG_PARAVIRT_XXL the
+> compiler emits an out-of-line copy of each one, and pv_ops calls go to
+> that copy. Today these copies are not traced only because the inline
+> macro implies notrace.
+> 
+> Some callers of these helpers must not be traced:
+> restore_processor_state() is notrace and runs during resume,
+> __switch_to() is __notrace_funcgraph, and arch/x86/kernel/cpu/common.c
+> and arch/x86/kernel/tsc.c, which call several of them, are built
+> without -pg.
+> 
+> Make these helpers __always_inline, like native_load_idt(),
+> native_write_cr3() and the other native helpers that are already
+> __always_inline. Direct calls are then always inlined, and the
+> out-of-line copy that pv_ops points to stays untraced because
+> __always_inline implies notrace.
+
+I have carefully reviewed both the description and the code changes, and I agree
+that this approach is reasonable. I would therefore be happy to add:
+
+Reviewed-by: Li kunyu <likunyu@open-hieco.net>
+
+> Cc: Thomas Gleixner <tglx@kernel.org>
+> Cc: Ingo Molnar <mingo@redhat.com>
+> Cc: Borislav Petkov <bp@alien8.de>
+> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+> Cc: "H. Peter Anvin" <hpa@zytor.com>
+> Cc: x86@kernel.org
+> Cc: Juergen Gross <jgross@suse.com>
+> Assisted-by: Claude:claude-opus-5
+> Signed-off-by: Song Liu <song@kernel.org>
+> ---
+>  arch/x86/include/asm/cpuid/api.h     |  4 ++--
+>  arch/x86/include/asm/desc.h          | 17 +++++++++--------
+>  arch/x86/include/asm/gsseg.h         |  2 +-
+>  arch/x86/include/asm/io_bitmap.h     |  2 +-
+>  arch/x86/include/asm/msr.h           |  6 +++---
+>  arch/x86/include/asm/pgalloc.h       |  2 +-
+>  arch/x86/include/asm/pgtable_64.h    | 10 +++++-----
+>  arch/x86/include/asm/processor.h     |  2 +-
+>  arch/x86/include/asm/special_insns.h |  2 +-
+>  9 files changed, 24 insertions(+), 23 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/cpuid/api.h b/arch/x86/include/asm/cpuid/api.h
+> index 759b12d94bbf..547bb5dd6220 100644
+> --- a/arch/x86/include/asm/cpuid/api.h
+> +++ b/arch/x86/include/asm/cpuid/api.h
+> @@ -23,8 +23,8 @@ static inline bool cpuid_feature(void)
+>  }
+>  #endif
+>  
+> -static inline void native_cpuid(u32 *eax, u32 *ebx,
+> -				u32 *ecx, u32 *edx)
+> +static __always_inline void native_cpuid(u32 *eax, u32 *ebx,
+> +					 u32 *ecx, u32 *edx)
+>  {
+>  	/* ecx is often an input as well as an output. */
+>  	asm volatile("cpuid"
+> diff --git a/arch/x86/include/asm/desc.h b/arch/x86/include/asm/desc.h
+> index 00aeae843529..f2510475b0d3 100644
+> --- a/arch/x86/include/asm/desc.h
+> +++ b/arch/x86/include/asm/desc.h
+> @@ -134,17 +134,18 @@ static inline void paravirt_free_ldt(struct desc_struct *ldt, unsigned entries)
+>  
+>  #define store_ldt(ldt) asm("sldt %0" : "=m"(ldt))
+>  
+> -static inline void native_write_idt_entry(gate_desc *idt, int entry, const gate_desc *gate)
+> +static __always_inline void native_write_idt_entry(gate_desc *idt, int entry, const gate_desc *gate)
+>  {
+>  	memcpy(&idt[entry], gate, sizeof(*gate));
+>  }
+>  
+> -static inline void native_write_ldt_entry(struct desc_struct *ldt, int entry, const void *desc)
+> +static __always_inline void
+> +native_write_ldt_entry(struct desc_struct *ldt, int entry, const void *desc)
+>  {
+>  	memcpy(&ldt[entry], desc, 8);
+>  }
+>  
+> -static inline void
+> +static __always_inline void
+>  native_write_gdt_entry(struct desc_struct *gdt, int entry, const void *desc, int type)
+>  {
+>  	unsigned int size;
+> @@ -189,7 +190,7 @@ static inline void __set_tss_desc(unsigned cpu, unsigned int entry, struct x86_h
+>  
+>  #define set_tss_desc(cpu, addr) __set_tss_desc(cpu, GDT_ENTRY_TSS, addr)
+>  
+> -static inline void native_set_ldt(const void *addr, unsigned int entries)
+> +static __always_inline void native_set_ldt(const void *addr, unsigned int entries)
+>  {
+>  	if (likely(entries == 0))
+>  		asm volatile("lldt %w0"::"q" (0));
+> @@ -205,7 +206,7 @@ static inline void native_set_ldt(const void *addr, unsigned int entries)
+>  	}
+>  }
+>  
+> -static inline void native_load_gdt(const struct desc_ptr *dtr)
+> +static __always_inline void native_load_gdt(const struct desc_ptr *dtr)
+>  {
+>  	asm volatile("lgdt %0"::"m" (*dtr));
+>  }
+> @@ -251,7 +252,7 @@ static inline void native_idt_invalidate(void)
+>   * original writeable version when needed.
+>   */
+>  #ifdef CONFIG_X86_64
+> -static inline void native_load_tr_desc(void)
+> +static __always_inline void native_load_tr_desc(void)
+>  {
+>  	struct desc_ptr gdt;
+>  	int cpu = raw_smp_processor_id();
+> @@ -280,7 +281,7 @@ static inline void native_load_tr_desc(void)
+>  }
+>  #endif
+>  
+> -static inline unsigned long native_store_tr(void)
+> +static __always_inline unsigned long native_store_tr(void)
+>  {
+>  	unsigned long tr;
+>  
+> @@ -289,7 +290,7 @@ static inline unsigned long native_store_tr(void)
+>  	return tr;
+>  }
+>  
+> -static inline void native_load_tls(struct thread_struct *t, unsigned int cpu)
+> +static __always_inline void native_load_tls(struct thread_struct *t, unsigned int cpu)
+>  {
+>  	struct desc_struct *gdt = get_cpu_gdt_rw(cpu);
+>  	unsigned int i;
+> diff --git a/arch/x86/include/asm/gsseg.h b/arch/x86/include/asm/gsseg.h
+> index ab6a595cea70..bf645b7759da 100644
+> --- a/arch/x86/include/asm/gsseg.h
+> +++ b/arch/x86/include/asm/gsseg.h
+> @@ -25,7 +25,7 @@ static inline void native_lkgs(unsigned int selector)
+>  			    : [sel] "+D" (sel));
+>  }
+>  
+> -static inline void native_load_gs_index(unsigned int selector)
+> +static __always_inline void native_load_gs_index(unsigned int selector)
+>  {
+>  	if (cpu_feature_enabled(X86_FEATURE_LKGS)) {
+>  		native_lkgs(selector);
+> diff --git a/arch/x86/include/asm/io_bitmap.h b/arch/x86/include/asm/io_bitmap.h
+> index 7f080f5c7def..f617da134790 100644
+> --- a/arch/x86/include/asm/io_bitmap.h
+> +++ b/arch/x86/include/asm/io_bitmap.h
+> @@ -19,7 +19,7 @@ struct task_struct;
+>  void io_bitmap_share(struct task_struct *tsk);
+>  void io_bitmap_exit(struct task_struct *tsk);
+>  
+> -static inline void native_tss_invalidate_io_bitmap(void)
+> +static __always_inline void native_tss_invalidate_io_bitmap(void)
+>  {
+>  	/*
+>  	 * Invalidate the I/O bitmap by moving io_bitmap_base outside the
+> diff --git a/arch/x86/include/asm/msr.h b/arch/x86/include/asm/msr.h
+> index 2f41a9289d79..ce4dfde39014 100644
+> --- a/arch/x86/include/asm/msr.h
+> +++ b/arch/x86/include/asm/msr.h
+> @@ -101,7 +101,7 @@ static __always_inline u64 native_rdmsrq(u32 msr)
+>  #define native_wrmsrq(msr, val)				\
+>  	__wrmsrq((msr), (val))
+>  
+> -static inline u64 native_read_msr(u32 msr)
+> +static __always_inline u64 native_read_msr(u32 msr)
+>  {
+>  	u64 val;
+>  
+> @@ -113,7 +113,7 @@ static inline u64 native_read_msr(u32 msr)
+>  	return val;
+>  }
+>  
+> -static inline int native_read_msr_safe(u32 msr, u64 *p)
+> +static __always_inline int native_read_msr_safe(u32 msr, u64 *p)
+>  {
+>  	int err;
+>  	EAX_EDX_DECLARE_ARGS(val, low, high);
+> @@ -159,7 +159,7 @@ static inline int notrace native_write_msr_safe(u32 msr, u64 val)
+>  extern int rdmsr_safe_regs(u32 regs[8]);
+>  extern int wrmsr_safe_regs(u32 regs[8]);
+>  
+> -static inline u64 native_read_pmc(int counter)
+> +static __always_inline u64 native_read_pmc(int counter)
+>  {
+>  	EAX_EDX_DECLARE_ARGS(val, low, high);
+>  
+> diff --git a/arch/x86/include/asm/pgalloc.h b/arch/x86/include/asm/pgalloc.h
+> index c88691b15f3c..c06c95bcc5ac 100644
+> --- a/arch/x86/include/asm/pgalloc.h
+> +++ b/arch/x86/include/asm/pgalloc.h
+> @@ -12,7 +12,7 @@
+>  #define __HAVE_ARCH_PGD_FREE
+>  #include <asm-generic/pgalloc.h>
+>  
+> -static inline int  __paravirt_pgd_alloc(struct mm_struct *mm) { return 0; }
+> +static __always_inline int __paravirt_pgd_alloc(struct mm_struct *mm) { return 0; }
+>  
+>  #ifdef CONFIG_PARAVIRT_XXL
+>  #include <asm/paravirt.h>
+> diff --git a/arch/x86/include/asm/pgtable_64.h b/arch/x86/include/asm/pgtable_64.h
+> index c861f3832bed..bf843fde2d00 100644
+> --- a/arch/x86/include/asm/pgtable_64.h
+> +++ b/arch/x86/include/asm/pgtable_64.h
+> @@ -40,7 +40,7 @@ static inline bool mm_p4d_folded(struct mm_struct *mm)
+>  void set_pte_vaddr_p4d(p4d_t *p4d_page, unsigned long vaddr, pte_t new_pte);
+>  void set_pte_vaddr_pud(pud_t *pud_page, unsigned long vaddr, pte_t new_pte);
+>  
+> -static inline void native_set_pte(pte_t *ptep, pte_t pte)
+> +static __always_inline void native_set_pte(pte_t *ptep, pte_t pte)
+>  {
+>  	WRITE_ONCE(*ptep, pte);
+>  }
+> @@ -56,7 +56,7 @@ static inline void native_set_pte_atomic(pte_t *ptep, pte_t pte)
+>  	native_set_pte(ptep, pte);
+>  }
+>  
+> -static inline void native_set_pmd(pmd_t *pmdp, pmd_t pmd)
+> +static __always_inline void native_set_pmd(pmd_t *pmdp, pmd_t pmd)
+>  {
+>  	WRITE_ONCE(*pmdp, pmd);
+>  }
+> @@ -92,7 +92,7 @@ static inline pmd_t native_pmdp_get_and_clear(pmd_t *xp)
+>  #endif
+>  }
+>  
+> -static inline void native_set_pud(pud_t *pudp, pud_t pud)
+> +static __always_inline void native_set_pud(pud_t *pudp, pud_t pud)
+>  {
+>  	WRITE_ONCE(*pudp, pud);
+>  }
+> @@ -117,7 +117,7 @@ static inline pud_t native_pudp_get_and_clear(pud_t *xp)
+>  #endif
+>  }
+>  
+> -static inline void native_set_p4d(p4d_t *p4dp, p4d_t p4d)
+> +static __always_inline void native_set_p4d(p4d_t *p4dp, p4d_t p4d)
+>  {
+>  	pgd_t pgd;
+>  
+> @@ -137,7 +137,7 @@ static inline void native_p4d_clear(p4d_t *p4d)
+>  	native_set_p4d(p4d, native_make_p4d(0));
+>  }
+>  
+> -static inline void native_set_pgd(pgd_t *pgdp, pgd_t pgd)
+> +static __always_inline void native_set_pgd(pgd_t *pgdp, pgd_t pgd)
+>  {
+>  	WRITE_ONCE(*pgdp, pti_set_user_pgtbl(pgdp, pgd));
+>  }
+> diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
+> index 77488ff5eb8c..68e784c14ce1 100644
+> --- a/arch/x86/include/asm/processor.h
+> +++ b/arch/x86/include/asm/processor.h
+> @@ -548,7 +548,7 @@ static inline void arch_thread_struct_whitelist(unsigned long *offset,
+>  	fpu_thread_struct_whitelist(offset, size);
+>  }
+>  
+> -static inline void
+> +static __always_inline void
+>  native_load_sp0(unsigned long sp0)
+>  {
+>  	this_cpu_write(cpu_tss_rw.x86_tss.sp0, sp0);
+> diff --git a/arch/x86/include/asm/special_insns.h b/arch/x86/include/asm/special_insns.h
+> index 6c80f69cf62b..6d341707dc14 100644
+> --- a/arch/x86/include/asm/special_insns.h
+> +++ b/arch/x86/include/asm/special_insns.h
+> @@ -12,7 +12,7 @@
+>  
+>  void native_write_cr0(unsigned long val);
+>  
+> -static inline unsigned long native_read_cr0(void)
+> +static __always_inline unsigned long native_read_cr0(void)
+>  {
+>  	unsigned long val;
+>  	asm volatile("mov %%cr0,%0" : "=r" (val));
+> 
+
+-- 
+thanks,
+kunyu
