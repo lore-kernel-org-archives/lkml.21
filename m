@@ -1,116 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.152.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815921;
-	b=eksszA8qtCPgXGnl3mOUUP3lgEJtsCnLSh4idgVPuwAa1B2YqU9vMK/mFPZv+Abz9B/r
-	 zEmu0Ng02/pNTQXCbR969igWMegEaolC5q1kGAmWiPYBTEEBqBgewPMcl2wCIYHMocnpA
-	 Xnr4mXNvkODshizam4+DTRPSrNDNfZn2rL9Se30nQ1zZEjbXHKbudMbrOkJ1L2drJngo5
-	 +tyMdi66Lw3vzGsFwo6iIG0EK7KaG13hX9Fs/l+iNDWZskuzwEWYCLzJ2Nd7GewM9dbo4
-	 pdSGZHY1IuZtLJMy5fNLkD09mfTSEsZS/9oaYgX8r/hwYSkZlgtzMdSj7rHB895Yh1A==
+	t=1796815927;
+	b=yEx/U7SJQLW3Y2gCoFoL2zrQy0s9+dIxVYcuPxB3PEB2K26rpmiUK5zbvVrmjfv/aXjr
+	 Xx5YKlWtHYpFbpcefarKh77O989rcnNxAnCuRY6LSFr1S5C5eu3svFutD7o7zCtS407xR
+	 3eRDIyTboMdb+pw3j3EGsdvTZVtptnhs3u+a6MAV3CfxXbcU2Pe0BaVSm0MWD/sMtzQ0Y
+	 54HsaARSRXwU29PHtnBH7P1iahL02kASTMyeUS2AWUNCZlJwGpoWPW46BK41I/qKRSw6A
+	 phJJvs1NPMKIwpeM1Gz+3LMDxBGN4pczFpU3u94oYcjL3kzeizSXeC4oQ3lVbs6SUrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815921;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815927;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=J8CmH/RndsrPx2RS/KXvIOqnuA954FY8Uwi+Q5beYCY=;
-	b=OND7QtdsjdOw0jNzTyoEuyFcGZD0lW3VnhSlS6kl73wCmgxbMHrOYFoYSh++JA6ZqUGa
-	 AAb8mWfQP83Cj/mzRj/D9TJP8UFADCgO7IxHhSUjr2WADW/+qsvt5u2PwzHrLbQSJfOpn
-	 vg0fgmaSqTs9EGN4GW6uKNw1tfJlXINj3ej63+TYq2tb/zi+OltLzo2psoopfhUZI5TSz
-	 MCNnXYcTSQwtMg81quv7BRoxxGz6YFD4b1H32c/GKDF5yKg6A5MUfw/LuQZPrfxDoSfo1
-	 lvUSQsBClWE/qSw27bt6jQJ1ujV3Xi0RXvDKeCf5K5KNfgPQ0oSx3pRIC+SCLtRoGiQ==
+	bh=YaJHyXFuqWVsUtFVKXTUSTpEEokNcx3b7ZX+vODtqu8=;
+	b=qOMnAsUUHn3CNsonrwoy6v1msk0r+ID2dsNBImtHWKeHAQTvQuzRvnhqp1NUAd5+qGNt
+	 +HzJWgGXQy/5QxYpIwfafaEFLWCiz1FrSsJrT4rymkBKiSQ0fUguvMlHW/RBzK1sqc1xS
+	 8rqhv23HQZVHFg45FbUtSyBoCB//RXr5HMLnM3f4Hhh5bSOltP1lusk8vizxBVaHdXkm4
+	 vdcZclY6vZP8KAWedcmNUSdKMhvu5l+H3lMNDqyQFcXVKOZnk5y4DCq3DizQETtVhskDu
+	 PNU2BgmRorkeKK0lGG7vydg9Eyk8h5PkXGyg9Z49BVL3JjYrjbBGSyMJPrfv3RZfdkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=damsy.net;
-	spf=pass smtp.mailfrom=damsy.net;
-	dkim=pass header.d=damsy.net header.i=@damsy.net header.a=ed25519-sha256 header.s=v1-ed25519-20261120 header.b=fJ0GixVa;
-	dkim=pass header.d=damsy.net header.i=@damsy.net header.a=rsa-sha256 header.s=v1-rsa-20261120 header.b=hLqvLSPx;
-	arc=none smtp.remote-ip=51.159.152.102
-Received: from jeth.damsy.net (jeth.damsy.net [51.159.152.102])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHsBSrgD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508B9606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 508B9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=damsy.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damsy.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 520AD606A31D;
+	Wed,  9 Dec 2026 11:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=damsy.net header.i=@damsy.net header.a=ed25519-sha256 header.s=v1-ed25519-20261120 header.b=fJ0GixVa;
-	dkim=pass (2048-bit key, unprotected) header.d=damsy.net header.i=@damsy.net header.a=rsa-sha256 header.s=v1-rsa-20261120 header.b=hLqvLSPx
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261120; d=damsy.net; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796815912; bh=J8CmH/RndsrPx2RS/KXvIOq
-	nuA954FY8Uwi+Q5beYCY=; b=fJ0GixVaNjhaf1sBbe6edrXJQseGYT4brBqZ4Jvl0Ni7LwSHsK
-	rMuKb67Ph4KHYgvr6zP2TEFtTuWrRqDiXpCQ==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261120; d=damsy.net; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1796815912; bh=J8CmH/RndsrPx2RS/KXvIOq
-	nuA954FY8Uwi+Q5beYCY=; b=hLqvLSPxLNyrqN2hTKa4u/cJzBkEv9nKsdHSZcQf6EAegpVvQH
-	hDt5lDRtGfnDge3aI2xPHZtvHe20H6/RY7fwBM+IHQJFt3+3kDkg2T/1dqwDII7ueO63EnjLL/7
-	lTYB3FRRwZykEK1nbFqlq//ys8kuCEDJlXh2yFRQORHZp+k1E1Q9T/L9+e0DT4Ywk5ZxHsLNLmG
-	mbVaH8DLTxOKmaJdVizw6VECRLSX1MVpAbZdNKJ+BKwc2/EeSmxnKZej+2++BHDfy8JiMT/9z6W
-	Mjkk+EpX/roc6Qg6+x7mnXMViAQX723zfpQ3rxI1v/juVh8MFxhAXRWO7FQOOzAliFw==;
-Message-Instance: m=1; h=sha256:neukXp3NFdHPJRnoxcACQ6OvkuqCZj4oXcp4VgVB
-	b50=:+5IIh7k/6eWvXl+NYab+Vklak3P1lub7KfW5p0XBHqI=;
-DKIM2-Signature: i=1; m=1; t=1796815912; d=damsy.net; mf=PHBpZXJyZS1lcmlj
-	QGRhbXN5Lm5ldD4=; rt=PGFsZXhhbmRlci5kZXVjaGVyQGFtZC5jb20+,PGNocmlzdGlhbi5r
-	b2VuaWdAYW1kLmNvbT4=,PGxlLm1hQGFtZC5jb20+,PGxpam8ubGF6YXJAYW1kLmNvbT4=,PHBp
-	ZXJyZS1lcmljLnBlbGxvdXgtcHJheWVyQGFtZC5jb20+,PHNpbW9uYUBmZndsbC5jaD4=,PGFp
-	cmxpZWRAZ21haWwuY29tPg==,PG1hdHRzdDg4QGdtYWlsLmNvbT4=,PGFtZC1nZnhAbGlzdHMu
-	ZnJlZWRlc2t0b3Aub3JnPg==,PGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmc+,PGdw
-	ZWFuQG5ldGZsaXguY29tPg==,PGprYXRhcmlhQG5ldGZsaXguY29tPg==,PGxpbnV4LWtlcm5l
-	bEB2Z2VyLmtlcm5lbC5vcmc+; s=v2-mldsa44-20261103:mldsa44:4ifwE+fuHmDwCiFV
-	vnQnUgZWUCrVvt/ssvO+Lvc6i+eB+HayGO2A3diAVOX/PZ3wypotcoMlI/3HVQm7+ipCkwna
-	on7n+Iy8z4AoLhD62fVi4dE7r7Wjq5EvnXxKmc5z80Oxg7Dj7CI1rHWK01slM8EffyT0pu0m
-	I16vGmesEW4rlKu2KoHbeGEOsF4PELJ33W2Qs6LAURHV7ha4SQ9ybtipbvMAGv1H+31EbkOS
-	HKUXpdhdQk+ZTZEHCbD8AowmvGzJi1qp6ga3+nSd0ff0o4PIJ2GlNIuPOWa28Hrd6VRBdipY
-	9veCWd3x8lU8s4+WG2p24o9CQ0QeprsCgx58Y0jiR6B49PNEcjpxd5UplpzkGBQ7HM6JrJJl
-	8FA0tIR6vi24WLfIx2CR6/YMAthQlM9a6xvg6T6gYGBv+1agWzKPka6E7gnuMA1qrS38Gzix
-	TUIf2Hmf2+DC2dAvAzg7y9hYyF2OB0nQSfLSFsLmOvLmRTNUsWpU+I77hT+RxBzRp4NVJBPX
-	GxcsMDD1DOrqidp4aG7Be08/3THEdgNE5c8jrkZEdF+bwOXW4K2a2JcXOatkCAeEUCgSJqWN
-	PClPRcy/gVMmqy7BzH4j5J8/EY32EW5D/k63ErI/0VLrNdmXoJF7rypxHp+fVWQeJ1PIexx2
-	/AT0+mQo2tEM0EeOGpF3ITUQ6CKGty7IWAb87abJYimKbHj9i4koOfNMA5FFwd4AvXl1ZQ+u
-	V+hukUyW9awjdOnwjoSz6FcP4GfPBseYcEtW6LRZzNcm9nFURJ90uBSb+kqRPvWLQBCjZBjb
-	I4bh+amxLGV+BGUxhr/zxUdh9tUtUhy+xuluLGw6ib9SRMTN5On+bfVtMP3XLZ+MmSiVMLFP
-	UnQ0HEF6IAy3MzPhQS5I257wWptbMiA2+uMgTwEuCzG10IoafH8Vn0Au/NwXlzrnNVwxqwlO
-	buesUYMkgPASTldMPP4M/bMAVvrOzuXF2Sa+vQuZzUVbBJjxCTZH9BgZqmj8aBW3pLXSUMXY
-	WmEdTlQwWMZVTEF1ho55covgbeFfU9r7dtKcLgje7GWpJ6daJ7hXfFeL+nygzeU/zcz3Q4dH
-	obrVMGAZgX18xB9NFp+VNyQgJM9YTbp3MdRS4rt74BSrWkLQyo0BZxAT8IKVL0jaRJS08DYO
-	6cgnQnCd/6RDiKvZleShBNtd3Ex9ny7TRLbcWU4EelEseTNqMv6C8dUdYe+bpLXv8+YENKzE
-	jRGinuYhIQzEsqKLQwSRMHh21UW2dkxlibcThuvrVxdKh+b8o87WXpMVCK0RuB7lu6+vAC4A
-	MB8IBw1gb7oBiZgozR/x6oQRvLAzu3dLka+sBwdMNDPjfcFkCFZnQLqqX5HppAybJgxdl7FM
-	hVqcNEcnsAHWhdk5AuPl7EsfekkjxPzZUdj1tg6PQ0T3M4jE3TE4ZSc96cXDit/4vm2LCNUv
-	f3sn2xxpdzI1hYPZK5DEerPKpRILLpO86N+u1zrF+rhmes9xepoVDJjtEpNfs0CNKY1Xdo3h
-	aOf2EvklgmFkFIz1hfKrwrVt89xVYQ5h1eCjaAK4rvgs2Q4xmEtfQyPyX0o561ffetBHeWnJ
-	WeLqt40mNcLrrUnYRIV6FCIfgc7yu+zsA1srODbBDzLpAKfIcMvdZx0Yef6XPopGZZZI/jBe
-	ZiHma41/urw3xIHrxK/RQ1i3A4WBa12vuFOm+w54A9vTl0CbRFFKmav++AXSuvP7Ed9yzen0
-	OP0npgx9SqJetJ9OGJPH3X5ywZeuo5pa3JGAD70WEraWzYkPy/5acKs3pep38YPDdK/3NvSy
-	9javlV6uy/lYCibYpihzuvd8ONCyOSPSW0F2T9dYlCfRtDoLBuMikQ9iqipUqxD225dfu5yV
-	+8s+yy/lBX3znqqvrL/LTgxgfLrtCpF182I1Xk2IoD3rz2mf5rStV6pS2wMwC45/Zftesp+9
-	suTNzQjI2BlgapoFqCxXXOB4gBqd3WyVXsshVBJ9M2s/PA5fHE4TuAitCHnMz4CoaF+cglM/
-	UANabnXUfCjNWSVVLDcFcMV1Kd3d7KRSpIblO/wTJVkilGkJYW7f2hvQRG47jYzDRJpMCJPm
-	J8wTmsrW1wrw+XgIsUb7BBFdtx15HSLxL/Uv0U8V9YO9v3Faw+YL66rXnsF+RaznRzIwzu5e
-	2gQYCiY1wK4/kYcpjdGWZsgUm/jqf5Olqzs0FbURguMMH7P1fUKzT3SM4wjnQAsruTgdPNjL
-	QtmGwz7tvwrSugsBiLTHqQV8BR/4MlZQz94/ssjGG/qziGe9SWdTdnxGHsBLqxv5K2q5voiL
-	XPqr5y+h/g6UFBL45v6vLGQ4YX+wSLA3Ot3TCRsuIVj642Spe+iKYmfSJ1359TchbxKjAaXM
-	JnsJGhNiHpwxMG4XWXwEbTRRgSkWweqOPHOJ/6ejwyfLdE+ue+z16AF8FPoojWZ/gqc1jdyM
-	OXcGZIl6fsGCREqn3v6l2l2AZn9yWVMnyXWO6e3DFhspGPCll2DpWV0F/FAFlbnAPmw4hFiz
-	A+EAT8f0Kn+A1lsxcbzk5p5sFK90tYfHa8Yj8eh7z5ZjglDzQSOjjzMPLOnE7suIfmq79tOO
-	fXFa+12zfpkwu6OKiSiTWOLdNzHnggZX/+5vaER9eTpISi5EDUpcTgBuDvT7FQjyQN5ksvsn
-	wrCeQHU0kWcTLB8KUsAePJN2Ly/7LNd0GCmh9c1r+0xZtX0Qd+Dq69FmTAny03gFIRvIZhWK
-	ojeHvLljweX3Rq0CYjTftmg8XmcwuaMB+vYY3vy4hT3tSHsjvlqu3rTiDucUv9RIXAdAF6Ki
-	q6iUuY00v8IMn/3e8xIlhEieiLIJtS2EbZSIVEJM08cFr6o2bDU0rpKCTctLZhuXqRWcPwPP
-	JU9azoIHn3+OxnFwEj0u/WVUwlocji2yWn2S1uRH6M6nqSYf/VI8A4vo/SI5/b5/tR/rqTS6
-	9/41tAdgcdw9Z1VPUOvWIK4oEhR2kzCPrgzKeInjKkVFv4pbn1kASdXbIAer1lIv5q3lkHUw
-	pY56lS7L6i1bvYBzQCr0c9J22FdF/r3P3f3n103WTf81eY9m1CEKSvkGsgiwrFWIUjgteUFq
-	nDgxNT1UVWBwen6CiKmqwvX/PmpxlZigqbrV19jyERMZMEBESUxea3+qrdja3+TsARMUIzEy
-	OTpDRkdNjr7c8/wAAAAAAAAAAAAAAAAAAAAAABAcLj8=|v2-ed25519-20261120:
-	ed25519-sha256:FnIpWZQTKrRZhph57NgxKCgSECK6CIqWtXUM6bNtr3cFNv/lRk4Ne32RrQdU
-	GfIWd86XOQvr3zqhLapgfZNUBQ==|v2-rsa-20261120:rsa-sha256:hLdllna8Et1AZQYP
-	0LLOqjQlXU0gbEcQR24OaougSPAn88v0IWxJSAO0CxeqA8/K6fCP1E8seFunZtaBBRF7m+px
-	z5LXkNnDsEmxu97qs+diQBjyDdL+2xrQKNqBvY2XS4UMVKXMqrsDSCGHYHRyKIQUj82WZZdQ
-	12EQKjkD6mJOtylkDPELWgBLvnhgotJXInkce3aY4M4nvC3M3PVh0piVj8sECobYQ6dFrBvp
-	vA0vGZSVDd4Llqd3ym059ckXzM0ARdcNUigAF0+e8Pxk66wOQdlgq/VuL/naqqAfHYzxhGGq
-	8TzOkdWGDFi92UglVbEIHSNAX+xf2ddsNVBB1w==;
-Message-ID: <ea8cdb14-21f7-4379-9ca1-620e4b946b18@damsy.net>
-Date: Wed, 9 Dec 2026 12:31:51 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHsBSrgD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE681F00A06;
+	Wed,  9 Dec 2026 11:32:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796815926;
+	bh=YaJHyXFuqWVsUtFVKXTUSTpEEokNcx3b7ZX+vODtqu8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oHsBSrgD4xxNNd1SFZIRlSseCbjOR1bKl6ayQQM095QSXmQY/vRJ5fTzDWJamERCl
+	 rU7bFK/J77m5ih/Np+eUoAh8h9dFkRar0Ox6txjKY5QXi/T4TlCqM69GjzZz67whjj
+	 K6P18U5KFE66iRH++b0IAWOW1T2OVkRoJtdyNUljqcW1oCQ515MSEY0/Mv9I2iULrO
+	 +YTY/Itk3Nozrh2T1yf87R3l7bLj4E/qFhXUr4z5iy/4KwKZ6PDwb6IpWGm2FalCXH
+	 CZXINc61Ca6ZYb9OTiZOqBVdJCfW0qz+mXFkdlE5sCpEZsdJR5MZnch8uBRD/cizZL
+	 6L4hyHgB/sPXQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, Steven Rostedt <rostedt@goodmis.org>, "x86@kernel.org" <x86@kernel.org>, "H . Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on panic
+Date: Wed, 09 Dec 2026 20:32:02 +0900
+Message-ID: <undine-1796815922042592171-9557d4a3b32d7df3@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261209035445.GFaxjRBWDwYsGojzTo@fat_crate.local>
+References: <20261202053440.2609843-1-mhiramat@kernel.org> <20261202085057.5a08a448@gandalf.local.home> <undine-1796263658300348744-a6c3a632da02b14f@undined.local> <20261202211047.6c222287@robin> <undine-1796781421606786540-f1c561f2690c9853@undined.local> <ceb2a93e-6c75-47a1-bc6c-84abd744185f@efficios.com> <20261209035445.GFaxjRBWDwYsGojzTo@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,67 +58,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] drm/amdgpu: devcoredump and reset fixes
-To: Matt Turner <mattst88@gmail.com>, Alex Deucher
- <alexander.deucher@amd.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
- Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, Gregoire Pean <gpean@netflix.com>,
- Jatin Kataria <jkataria@netflix.com>
-References: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
-Content-Language: fr
-From: Pierre-Eric Pelloux-Prayer <pierre-eric@damsy.net>
-In-Reply-To: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-Le 02/12/2026 à 23:34, Matt Turner a écrit :
-> Three small fixes found while working on the amdgpu devcoredump.
+On Tue, 8 Dec 2026 19:54:45 -0800, Borislav Petkov <bp@alien8.de> wrote:
+> On Tue, Dec 08, 2026 at 10:27:06PM -0500, Mathieu Desnoyers wrote:
+> > On 2026-12-08 20:57, Masami Hiramatsu (Google) wrote:
+> > > Hi x87 maintainers,
+> > 
+> > Are we so specialized that we have maintainers for the
+> > math co-processor now ?
 > 
-> Patch 1 fixes reading the IB contents into the devcoredump: a NULL
-> dereference for PRT mappings and purged BOs, a wrong offset for
-> mappings that don't start at the beginning of their BO, no bounds
-> check of the IB against its mapping, and clobbering abo->kmap.
-> 
-> Patch 2 clears the JPEG and VCN1 IP dump pointers after freeing them,
-> as the other VCN versions already do.
-> 
-> Patch 3 skips the MES legacy queue unmap during a GPU reset, as the
-> KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
-> queue to recovery.
+> That's the wrong job title - it is XSTATE maintainers now.
 
-The series is 'Acked-by: Pierre-Eric Pelloux-Prayer 
-<pierre-eric.pelloux-prayer@amd.com'.
+Oops, sorry, it was my typo. Of course "x86" maintainers...
 
-Thanks!
-
-Pierre-Eric
-
+Thanks,
 
 > 
-> Signed-off-by: Matt Turner <mattst88@gmail.com>
-> ---
-> Matt Turner (3):
->        drm/amdgpu: fix IB content read in the devcoredump
->        drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
->        drm/amdgpu: don't unmap legacy queues through MES during reset
+> FPU got fat and bloated.
 > 
->   drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 ++++++++++++++++--------
->   drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |  8 +++
->   drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c         |  1 +
->   drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  1 +
->   4 files changed, 56 insertions(+), 21 deletions(-)
-> ---
-> base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
-> change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+> :-P
 > 
-> Best regards,
-> --
-> Matt Turner <mattst88@gmail.com>
+> -- 
+> Regards/Gruss,
+>     Boris.
+> 
+> https://people.kernel.org/tglx/notes-about-netiquette
+>
 
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
