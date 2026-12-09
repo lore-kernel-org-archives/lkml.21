@@ -1,60 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796845589;
-	b=genWM58f/RtHNrCFxYhnpOCbQyqPJlBfX2LVIl3XIWGJJklhYmvTpP78gbu0WW7bwEo5
-	 osero05vvf53yvG0Nn6MJHYOPP89+pNVATwx+jjYCPy9OWYjqDQAHmAvQukXs9UYo4anR
-	 FxXldUpY7wxCEpWwG2ZYitJEM5MAFZXFh4mHeNvH9omYRiv78jnxgYjRoY9o3KNwVPKbX
-	 CPRt2rI3JO4+/6e6dMLFCNss/NSmIrgNfK/gzOXDdD7kqx8fnVHgl/COg2WOcwebembSD
-	 4z7hrQVtbFqJxnoPXLqfxloy6HJGYxMFJ2h8pR3SGp6WlXKZhKndRDsZgLlykzQxLYg==
+	t=1796845607;
+	b=uqc0n9ZHG7hN3N2LJhAx+EAhboIy4OkNcI6liwNxwfz7eRj3dNN3szvWLH7fjFnuZq62
+	 CiJFm5IhoZzG0Bb0Dyij/3rOE9zvePsM4ive7KHmAW0CDdthoa8bFzsXPbEMKjHc5HDsA
+	 ZZTbfrLG3CtZQlEyNp9/C/nrbWYBf+0btWgsV6RfDwS1VUSPm98xCOlNb+bk+EhmjDDsZ
+	 raTQE3OcadHDrFgYjZeNzONjSMp2P3rGCtAAyx6cy6/8ZcTFtmmxtj+yGXNLQjHw9A/Nm
+	 LZfjldHJ2D3d6uhw6F9k4D0j6Vkv1wqQE4ld6SErGzxqvvzDa/tosAw7c4PalJrZqOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796845589;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=1RN8bKIrZ3RpNFwkRXwnBuBFV1b6u2uEOrmIY4RzpG4=;
-	b=OBwTNNbE1KMhyB7f5Xt1eXS1O9ToLxweWo6h24jL4bjR0TY3JrfIGbx6e0+3NHmM7+mT
-	 Zfn4NaYNTLtT8+LzDDeVQ3J9bUKN6/k0yZ7edtHS2r6jdDp5wBckj/gfTHTx841SWKLeN
-	 zNVlN9mVotIlKxdlg+q32xWggQlRnjKLtSAr8Py8YwbJCH20JTrh4QOtqRP6oLInIFEJD
-	 F5nvxKKDH5IvaN3cHDFrUu5Iz1c2aSUs6CKKYiYWyd4oOjP2zpsoe4Jtl9a8C8d4dRKLz
-	 jHYoC3loD1XO6QAJJXa0pOO31nscAZYspO1C5Ox69rZ4r8h0YEX2mC/2h7Bvs33Y7Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796845607;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cKR5imV69Cg1klhj91lWQgaUByV3nmYNS6/Qu7mMlNY=;
+	b=mONg4LDgnaOAl+cpaR+tLr2uJQENQbYdA1Og5YAH4CLfnmi4xLAtP40Gzwuwa/pQIANT
+	 huFCIdXSRscPu486iVgH1mqaISOZI9n+jVFYk5IDASWyFPpG5oF/6IqqgfSJ+kYgiKwGo
+	 LMu57dC0RUe5/851W3V/Lc6/cKogsYC2HtBb2xT3yWK+oZpOWjL1KnGy9Gfckjz2214Il
+	 1/Nf7YC1WqZeGQYkcyCBtGKyoFvZWSWqfzDEAHwbdE3KAnOpayGQEj4lQBVDs6z45Qnis
+	 cETH+U/E309PNSYWv2frrMCZ3fXue8dDiMHTjMg7+QhPCNMmExARHLsZMLrBwlvMi+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UOI8VDjT;
-	arc=none smtp.remote-ip=109.224.244.26
-Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe;
+	arc=none smtp.remote-ip=95.215.58.89
+Received: from mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F556606A31D;
-	Wed,  9 Dec 2026 19:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F556606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98401606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:46:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98401606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=UOI8VDjT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1796845577; x=1797104777;
-	bh=1RN8bKIrZ3RpNFwkRXwnBuBFV1b6u2uEOrmIY4RzpG4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=UOI8VDjTMqFtRZ1FfpUlAo2LX2j6fLTsXDgaXkLJ4J8npuuHrgDSun1vQLQidlfrT
-	 2GaLzEfQ0IUZNFZ3cglSNsbsU54XrzQ2BnXb21mn3lUNgS+dgIgaft/6R1MIbpHUAF
-	 QJR1C4Aa31DIQGcwDVQKY7nWtWCrsnXZZkHbdFufINyHA1THOl5J7X/g3SD7qP7SHz
-	 OFPj5nqKzN6Nu+nQ5mfxqoHCbH1n0E0Wx8sS8ebamtjHMPlitVdaJcXE8SzRMq7F3m
-	 zNAFI+7KkjCU/6b/c1Td69WSNkPkyczsLoG1CIBhr021Vb52zTVa+ACSEds8a2HVS5
-	 kTuj5BjD/edug==
-Date: Wed, 09 Dec 2026 19:46:11 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v7 04/17] ntfs: do not consume delalloc reservations when filling holes
-Message-ID: <179684556256.270457.3022257297714866613.b4-reply@b4>
-In-Reply-To: <d9e5e344-a073-4c1b-b73d-2f2aaecf4066@163.com>
-References: <20261208-b4-ntfs-delalloc-fixes-v7-0-10746df5a0fa@proton.me> <20261208-b4-ntfs-delalloc-fixes-v7-4-10746df5a0fa@proton.me> <d9e5e344-a073-4c1b-b73d-2f2aaecf4066@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: a68c13823b18008ff7ec7fcdc103779974d800cb
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FZkmZgAe
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5VtXS6I5Pnd/eAxPXa3snsEX+EUcTzK7HZP9twJP36g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796845603; v=1; x=1797450403;
+ b=FZkmZgAeW9AOvBFy0KZoxXzauyzduBiknsGNE0Zfv6ZvzGWzTgEU+kbxKrbPCcaRoSNH7yUb
+ 3GWdEjw1nV2AqBIZ6OcaMdf3mU6FarsgUNjgIWoYlVFWAJxJGzhODDtJUReyfXQMbog0o11swLS
+ QyTi+GTUD2Rzua99BZ66SIPo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1de6d014ffe7a236;
+	Wed, 09 Dec 2026 19:46:43 +0000
+X-Mizu-Trace-ID: 1de6d014ffe7a236
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 9 Dec 2026 11:46:42 -0800
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Chris Down <chris@chrisdown.name>
+Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	Tejun Heo <tj@kernel.org>, Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Muchun Song <muchun.song@linux.dev>, Harry Yoo <harry@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Vlastimil Babka <vbabka@kernel.org>, kernel-team@meta.com, 
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 1/4] selftests/cgroup: wait for removed cgroups in
+ test_kmem_memcg_deletion
+Message-ID: <axmwDW83KU1bYhbz@linux.dev>
+References: <cover.1796765403.git.chris@chrisdown.name>
+ <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,28 +71,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1472e6e838629cf2cb1241095d895e772c01fe54.1796765403.git.chris@chrisdown.name>
 
-Hi Baolin,
+On Tue, Dec 08, 2026 at 08:10:04PM -0500, Chris Down wrote:
+> test_kmem_memcg_deletion removes 100 child cgroups and then expects
+> memory.current of their parent to be within 64 pages per CPU of what
+> memory.stat adds up to. That allows for the charge that each CPU caches
+> for one cgroup. But rmdir() doesn't wait for a cgroup to go offline,
+> which is when the charge cached for it is given back, and the last
+> children go offline after the test has looked. In a guest with 2 CPUs I
+> saw this leave more than 128 pages in multiple runs:
+> 
+>     not ok 2 test_kmem_memcg_deletion
+> 
+> With the rest of this series kmem pages no longer use up the charge that
+> the charge stock holds for a cgroup, so even more of it is still there
+> when the cgroup is removed. Then it failed quite regularly.
+> 
+> To fix this let's look again for up to 3 seconds before failing.
+> 
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Thanks, you are right. The race was there before this series. With
-8 processes, half writing and half calling fallocate(), on a volume with
-32 free clusters, they got 33 clusters within 25 rounds, and fsync()
-of one file then failed with ENOSPC.
-
-I did not take lcnbmp_lock for the reservation, because fsync() holds
-it while it writes $Bitmap, and buffered writes into holes would wait
-for that. Instead, a new spinlock covers every change of free_clusters
-and dirty_clusters, and ntfs_reserve_clusters() checks and reserves
-under it, before the runlist changes. Allocations outside delayed
-allocation, in ntfs_cluster_alloc() and in the mft bitmap extension,
-reserve their clusters the same way. The delalloc check
-in ntfs_cluster_alloc() now reads free_clusters after taking
-lcnbmp_lock, which every allocation holds.
-
-This will be patch 18 of v8, with your Reported-by.
-
-Thanks,
-Ernest
-
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
