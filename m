@@ -1,108 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796832539;
-	b=fQJNKt8G+q60TcC7HjeV7ql+hvRqRntkzsOn2nsJz3c/NanOfY2UqTaz7Q2vyi805Jtq
-	 dHTfU5//sz5ltGlbDlFadSjY//KUjHnPFcORuImuOtCwrq2xwJgLoj0ssBQv2afWn8gpi
-	 tT0D/QENU4zQxDJZjuPaKpzIHkOQliLK2lvDpX4uF0oQaVlgPbFh83f2FZ/I3fgV3HmwJ
-	 Y1oJBoPpVup9gJloR/b5hEj3vN0t2axuMluJR2jPymSJ2qEN4rqIe06pbw6Mn30/UG4iT
-	 twRfSwBKEDXO0dD6UJAG827GPW8qT1GB/5gmtbbGrTbyeAs5NoxYB3SgUke4LHrdjTQ==
+	t=1796832641;
+	b=c2lf/C4vD1vy/jKTJMip0W/RLuxGu6IuVoYi91Cd5j0V2IlVN5XR1kD4zMCysWMQesLT
+	 empWtk1PUjVHTYW0VwY1jXH5r+BRb0A/yTxdMWO3TnSQwUmUFnbK0F+P6UXv5pkIW2RQn
+	 rVE0nYnzrdRdFKMWNxJLMIEE+arwJ/RnxMM5ub0mKVaOIkAOmioS3eYQjYWwFnvr5Er8v
+	 rY6pMDillAGWawDAoeKjMwnDCHr2zGbafJLYWggyZnjXu+Aq6oojJiR0VBdtozfyiMeHR
+	 Ql955zcgCcvxsJ0riD46H3YiM1ara/aGmTJ6asn1S2UoausQlLjZW8C2zokzhbhT+8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796832539;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=0gp7s6UgPbCQ7CoWjzoKJyicQW253dMQPS2hK034w2U=;
-	b=4hlaE9KfAuEWDo1PTZSOrYCq6NKCJZZPDmCy9otP/37hhvGgUWn97hymnLeZ1UmplOy4
-	 jBdRwY1s5uTqgOGbtBXM44m7iF3SJzEOjUQ0V8XYNbwcGjmZG9V+Xa9h0j32XWKli+CjY
-	 U3a7ZQbn8++fPIzM7i/t0XUww6H6oI92gpVCaFzq4vAe/f+DieMU4zIgb0iToTOsQCn9s
-	 kWPHOXy8rBAuw/zxifhBuAz5nGaeK0pzRkzhq9Z4czYhgTGkWWa2gi1EDe4+rROm/3Nbb
-	 RsjgVStnFZkJWa/KNsa28pDumsdwu7SkclsqyUmFEiFFQOwNRjTF66YINzWcAqcyZiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796832641;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Z2z3Pfkv3I755cmjUCMic4FcIW3gSJX0QC0RsWFvW/0=;
+	b=D+s7+7i6jP5h5gjox56uHCT1V/gciLmi6UdIkl0cCi6BuC4TeejKSxKk9bPdTWzObn5F
+	 6VuYI+WeLLuhfhMm6MkQIcks67iGUfAFXQJ+BVU9po7MsTPnH0JbtxX0f7jz8TLQ/7/4x
+	 LRwePgK4OfRymgP6FaNJQ9rKIlGnNMKAuLE+7kFvxxTxmPsNk9WNkFzvD5fwrR1eihG8u
+	 eizeqv4Xlvcq7uyU2Dww5cW4MVERDLQSt3MoaNtm6lS40kyL/J5i43q9BrzNDRj4ngcwZ
+	 D7WrFdFZzD/ofIgnXym4y1prG2U5sUHrIO9rYEm58MEJBMINxf29xeHbYPkEJoeGBBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tJbQ/AZ6";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOzIuWS5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93D4606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:08:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93D4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585BF606A32D;
+	Wed,  9 Dec 2026 16:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJbQ/AZ6
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so8746415e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 08:08:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796832537; x=1797437337; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0gp7s6UgPbCQ7CoWjzoKJyicQW253dMQPS2hK034w2U=;
-        b=tJbQ/AZ6/qhfVtkxu0ZF3xM2wa4i4VZNVT1ckOu9oySEm+751G/G23xvPmO+Ejols2
-         UF+2tYVTf91FIG7UXRasx3mNjrZWLy+cnSHJid85MsqpqsWckG37GGcH6XmrUG1CUJDZ
-         rGkQoPOO57Vubar1jxk/K1dxb0hs3LPAGfTQfZG1KiKGse/v9/DHjF/sOsnebp0Ne/Fx
-         H1j7DrJhtOvDF0sEr3BT3DQwjsvZ1xNq/Y1uh3dES8pelUUUuawvGASe7K1zTRflXAWQ
-         fOKPiF9K6AJaa1mXvPVTxOzi3DYlhmsYKTSjVnc1W3a20su90DyQvbCOu/yYdh38lldc
-         HekQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796832537; x=1797437337;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0gp7s6UgPbCQ7CoWjzoKJyicQW253dMQPS2hK034w2U=;
-        b=TF9+htLv87NxJ5N3YJnqQAattD94mkskDufJTgjwvgPKzs+4mf96SNhDL1S5ZHKnnj
-         A4rNzx3lO3Yy8pg3E1qTwUyV3xKCEut3XQpEDe5zfbpdqmt8zrSzD3oigMyNJ9HEczFE
-         kPDGcZTHeKcybvgr/I8RztfbBrfF+sfDHT3p1aozyVN7DdY2Tv9wvGvKHJZzUZD91Mvb
-         rSWYRXpwgXpbOK+nZ+A9AUbbVCsboPqNAuYazLnDRUmMwPoVf0CfLoH+Sxyd/vLh2/Bk
-         aYE24bm6bworJ3WYrpaMR2N7BGHetqYYhjjQdwNIBO9lfrcXClPrGPjh+E281cslOWNt
-         aLjA==
-X-Forwarded-Encrypted: i=1; AL+hErE9SuWmH3DSRTCQmtPFxXjr2eqqgvaOlJ36dxybVsp6HNNI8Ja7zEkiiWTfsVJI6IhPTmbOzsQ761uaATs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/5/TdzIli3CjtXlXLSHwXoff4zAStbV9SNkk+AX2kLfaPruphJ
-	a1dVLweacEOW826KS7rr0NvFwXCZnqV9770JU7af3vFFPGfPGJY21nw7
-X-Gm-Gg: AZFdTZfbBg2C2fWmtP4UG2KhHUBVvJ9fAxpURmdChuNzro6Ye5IuLVPSSFbx7dtlF74
-	3IYRfPoLixe28y1oiWodJEOqSUc+UuWYLZF0/mkwLWJVK7oBoIkHHD8UcfpSbIw14jU+FfXjwNd
-	lPQywzFJhYC9yirR6QJqfdjQHOkX3MX41yQ/y3WgnWPXM41o7Z+amUT0wbtsg94NiVvYauaCGTX
-	4nkWnEA3VtBB3Q53rhUOM3233zKg08QDD0DOPUcx3A1vgTHFcPnj2R3CtdyXBZeRzT1MQuvdrny
-	e9/rakae7c1o6BG4zPAEaAVgjezlPH/rdD/xh3t78huv4jx3dAV/MM9ykStk8fx34x1hN8gP1zV
-	YLgHsPV4JRp1yCIIH6LEoDxHNBkCMupd8uAEFD+OnfUn6RdKN2X4ZWOyAeVWgL09OPBu5AufEmn
-	L1w4sZFj19z97yVbLuNRxjxrA/DG6nuvvPcmUj3Kqt3MAkPhIhLdSDkP4N7YB3nLDFMMJXy4oi8
-	7Cy88JUIn1gnoykk2WqDTDfwOK7RhgGQGaxDYYC0IWwvbyANcCDRN3afWC2HolaIkmYcAKXxX3P
-	9C3g9V8vt2quu99Kazf3odBapYFYrIs=
-X-Received: by 2002:a05:600c:a20d:b0:4a1:811c:8078 with SMTP id 5b1f17b1804b1-4bc0ed39bcbmr41719365e9.26.1796832536948;
-        Wed, 09 Dec 2026 08:08:56 -0800 (PST)
-Received: from ArchOarora ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11da44e0sm46801985e9.10.2026.12.09.08.08.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:08:56 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	=?utf-8?B?TWHDrXJh?= Canal <mairacanal@riseup.net>,
-	Harry Wentland <harry.wentland@amd.com>,
-	Pekka Paalanen <pekka.paalanen@collabora.com>,
-	Arthur Grillo <arthurgrillo@riseup.net>,
-	Helen Koike <helen.fornazier@gmail.com>,
-	Vignesh Raman <vignesh.raman@collabora.com>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/4] drm/vkms: add a KUnit test for the precomputed LUT table
-Date: Wed,  9 Dec 2026 17:08:49 +0100
-Message-ID: <axl9CHPtTQtVtSJl@Oarora>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOzIuWS5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1383A1F0092B;
+	Wed,  9 Dec 2026 16:10:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796832640;
+	bh=Z2z3Pfkv3I755cmjUCMic4FcIW3gSJX0QC0RsWFvW/0=;
+	h=From:To:Cc:Subject:Date;
+	b=WOzIuWS55eSYwXMwoYHuxK+dpdPJP6VaEXysmu9fS1QChoiVcGJDU4MD4b0TADD0u
+	 dI1QBK8MuwpKBC0nZ0t66QIl/ZW7BC29Joloj3wLs3z1yvP4LDxSf7gPg/yYr55PyC
+	 AVhzkP0uKO7Whzjv4LyWLqHb1gRLvjMtbS/DFPileA+6uShASgQuKLLEXsGoUtR9bK
+	 mC/5RZmSZ3rdVTcdKdvP1gHlLiXfDIs3haTWmAsoesD5Fa1sZd8aF/fesX7mYCbWWr
+	 5aH5U6f/CdyjNcZ0lp4AhOMAvQs2hvIIba1hHVsPoRZ9/M7JaoESKWphMxq62TxrEu
+	 F/rv7S9OkWOrg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: dakr@kernel.org,
+	aliceryhl@google.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	daniel.almeida@collabora.com,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	tmgross@umich.edu,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	alvin.sun@linux.dev
+Cc: nova-gpu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org
+Subject: [PATCH] rust: drm: expose pinned registration data
+Date: Wed,  9 Dec 2026 17:10:17 +0100
+Message-ID: <20261209161032.1613851-1-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209-lut-v2-3-2011a8ad0c5f@gmail.com>
-References: <20261209-lut-v2-0-2011a8ad0c5f@gmail.com> <20261209-lut-v2-3-2011a8ad0c5f@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,110 +73,147 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 08:21:04AM +0100, Oarora Etimis wrote:
-> build_lut_table() turns a per-pixel interpolation into a table lookup, so
-> a wrong entry changes the composed output with no other symptom.
-> 
-> Compare every entry against apply_lut_to_channel_value() for the same
-> channel and value, for a 4-entry uniform LUT whose channels differ and
-> for the non-uniform sRGB LUT. The check stops at the first mismatch and
-> prints its channel, value and both results.
-> 
-> The tables are built with apply_lut_to_channel_value(), so this proves the
-> lookup matches the interpolation, not that the LUT arithmetic is right;
-> vkms_color_srgb_inv_srgb() covers the latter.
-> 
-> Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
-> ---
->  drivers/gpu/drm/vkms/tests/vkms_color_test.c | 54 ++++++++++++++++++++++++++++
->  1 file changed, 54 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/vkms/tests/vkms_color_test.c b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-> index c3c61037cb71..b2151b92b278 100644
-> --- a/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-> +++ b/drivers/gpu/drm/vkms/tests/vkms_color_test.c
-> @@ -86,6 +86,21 @@ static const struct vkms_color_lut test_linear_lut = {
->  	.channel_value2index_ratio = 0xf000fll
->  };
->  
-> +/* Channels differ, so a table built with the wrong channel does not match. */
-> +static struct drm_color_lut test_distinct_array[] = {
-> +	{ 0x0000, 0x0000, 0x0000, 0 },
-> +	{ 0x1000, 0x6000, 0xb000, 0 },
-> +	{ 0x2000, 0x4000, 0x9000, 0 },
-> +	{ 0xffff, 0xffff, 0xffff, 0 },
-> +};
-> +
-> +static const struct vkms_color_lut test_distinct_lut = {
-> +	.y = test_distinct_array,
-> +	.lut_length = ARRAY_SIZE(test_distinct_array),
-> +	/* drm_fixp_div(drm_int2fixp(lut_length - 1), drm_int2fixp(0xffff)) */
-> +	.channel_value2index_ratio = 0x30003ll
-> +};
-> +
->  static void vkms_color_test_get_uniform_lut_index(struct kunit *test)
->  {
->  	s64 lut_index;
-> @@ -381,6 +396,44 @@ static void vkms_color_ctm_3x4_bt709(struct kunit *test)
->  	KUNIT_EXPECT_LT(test, out.b, 0x100);
->  }
->  
-> +static void vkms_color_test_check_lut_table(struct kunit *test,
-> +					    const struct vkms_color_lut *lut,
-> +					    const u16 *table)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < LUT_RESERVED * LUT_TABLE_ENTRIES; i++) {
-> +		enum lut_channel channel = i / LUT_TABLE_ENTRIES;
-> +		u16 value = i % LUT_TABLE_ENTRIES;
-> +		u16 expected = apply_lut_to_channel_value(lut, value, channel);
-> +
-> +		if (table[i] != expected) {
-> +			KUNIT_FAIL(test, "channel %d, value %#06x: 0x%04x != 0x%04x",
-> +				   channel, value, table[i], expected);
-> +			return;
-> +		}
-> +	}
-> +}
-> +
-> +static void vkms_color_test_build_lut_table(struct kunit *test)
-> +{
-> +	const struct vkms_color_lut *luts[] = {
-> +		&test_distinct_lut,
-> +		&srgb_eotf,
-> +	};
-> +	u16 *table;
-> +	int l;
-> +
-> +	table = kunit_kzalloc(test, LUT_RESERVED * LUT_TABLE_ENTRIES * sizeof(*table),
-> +			      GFP_KERNEL);
-> +	KUNIT_ASSERT_NOT_NULL(test, table);
-> +
-> +	for (l = 0; l < ARRAY_SIZE(luts); l++) {
-> +		build_lut_table(luts[l], table);
-> +		vkms_color_test_check_lut_table(test, luts[l], table);
-> +	}
-> +}
-> +
->  static struct kunit_case vkms_color_test_cases[] = {
->  	KUNIT_CASE(vkms_color_test_get_uniform_lut_index),
->  	KUNIT_CASE(vkms_color_test_lerp),
-> @@ -388,6 +441,7 @@ static struct kunit_case vkms_color_test_cases[] = {
->  	KUNIT_CASE(vkms_color_srgb_inv_srgb),
->  	KUNIT_CASE(vkms_color_ctm_3x4_50_desat),
->  	KUNIT_CASE(vkms_color_ctm_3x4_bt709),
-> +	KUNIT_CASE(vkms_color_test_build_lut_table),
->  	{}
->  };
->  
-> 
-> -- 
-> 2.56.1
-> 
+DriverFile::open() receives an ordinary shared reference to registration
+data, so drivers cannot use pin-init's with_project_ref() to project
+self-referential fields together and preserve their lifetime
+relationships.
 
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
+Registration structurally pins its data from initialization until the
+data is dropped. Expose this guarantee by passing Pin<&RegistrationData>
+through registration_data_with() and DriverFile::open().
+
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+---
+ drivers/gpu/drm/nova/file.rs |  2 +-
+ drivers/gpu/drm/tyr/file.rs  |  2 +-
+ rust/kernel/drm/device.rs    | 18 +++++++++++++-----
+ rust/kernel/drm/file.rs      |  2 +-
+ rust/kernel/drm/gem/shmem.rs |  2 +-
+ rust/kernel/drm/ioctl.rs     |  2 +-
+ 6 files changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/gpu/drm/nova/file.rs b/drivers/gpu/drm/nova/file.rs
+index 8b800f821e2c..ec8c2b4f7559 100644
+--- a/drivers/gpu/drm/nova/file.rs
++++ b/drivers/gpu/drm/nova/file.rs
+@@ -104,7 +104,7 @@ impl drm::file::DriverFile<'_> for File {
+ 
+     fn open(
+         _device: &NovaDevice<Registered>,
+-        _reg_data: &DrmRegData<'_>,
++        _reg_data: Pin<&DrmRegData<'_>>,
+     ) -> impl PinInit<Self, Error> {
+         Ok(Self)
+     }
+diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
+index 78c2147328e1..54a3fc836ee3 100644
+--- a/drivers/gpu/drm/tyr/file.rs
++++ b/drivers/gpu/drm/tyr/file.rs
+@@ -63,7 +63,7 @@ impl drm::file::DriverFile<'_> for TyrDrmFileData {
+ 
+     fn open(
+         _device: &TyrDrmDevice<Registered>,
+-        _reg_data: &TyrDrmRegistrationData<'_>,
++        _reg_data: Pin<&TyrDrmRegistrationData<'_>>,
+     ) -> impl PinInit<Self, Error> {
+         Ok(Self {})
+     }
+diff --git a/rust/kernel/drm/device.rs b/rust/kernel/drm/device.rs
+index c460ba3706bf..f23b23292eef 100644
+--- a/rust/kernel/drm/device.rs
++++ b/rust/kernel/drm/device.rs
+@@ -450,7 +450,7 @@ pub struct RegistrationGuard<'a, T: drm::Driver> {
+ }
+ 
+ impl<T: drm::Driver> Device<T, Registered> {
+-    /// Returns a reference to the registration data with lifetime shortened from `'static`.
++    /// Returns a pinned reference to the registration data with lifetime shortened from `'static`.
+     ///
+     /// # Safety
+     ///
+@@ -458,27 +458,35 @@ impl<T: drm::Driver> Device<T, Registered> {
+     /// it, as that would be unsound for types that are invariant over their lifetime parameter
+     /// (e.g. it must be passed through an HRTB-bounded closure).
+     #[inline]
+-    unsafe fn registration_data_unchecked(&self) -> &T::RegistrationData<'_> {
++    unsafe fn registration_data_unchecked(&self) -> Pin<&T::RegistrationData<'_>> {
+         // SAFETY:
+         // - `Registered` guarantees the parent bus device is bound, hence the pointer is valid.
+         // - The pointer cast from `Of<'static>` to `Of<'_>` is layout-compatible since lifetimes
+         //   are erased at runtime.
+         // - Caller guarantees the reference is only used behind an HRTB, making the lifetime
+         //   shortening sound regardless of variance.
+-        unsafe { (*self.registration_data.get()).cast::<_>().as_ref() }
++        let data = unsafe { (*self.registration_data.get()).cast::<_>().as_ref() };
++
++        // SAFETY: `Registration::data` is structurally pinned and remains in place until dropped.
++        unsafe { Pin::new_unchecked(data) }
+     }
+ 
+-    /// Access the registration data through a closure, with the lifetime tied to the closure
++    /// Access pinned registration data through a closure, with the lifetime tied to the closure
+     /// scope.
+     ///
+     /// The data is owned by [`Registration`](drm::Registration) and is guaranteed to remain valid
+     /// as long as the device is registered, since [`Registration`](drm::Registration)'s `drop`
+     /// calls `drm_dev_unplug()` which waits for all `drm_dev_enter()` critical sections to
+     /// complete.
++    ///
++    /// The data is structurally pinned, allowing `with_project_ref` to project self-referential
++    /// fields together and preserve their lifetime relationships.
++    ///
++    /// Callers that only need a shared reference can use [`Pin::get_ref`].
+     #[inline]
+     pub fn registration_data_with<R, F>(&self, f: F) -> R
+     where
+-        F: for<'a> FnOnce(&'a T::RegistrationData<'a>) -> R,
++        F: for<'a> FnOnce(Pin<&'a T::RegistrationData<'a>>) -> R,
+     {
+         // SAFETY: `Registered` guarantees the device is registered and the parent bus device is
+         // bound. The closure's HRTB `for<'a>` prevents the caller from smuggling in references
+diff --git a/rust/kernel/drm/file.rs b/rust/kernel/drm/file.rs
+index c77b082a12b5..a780c96b3f4b 100644
+--- a/rust/kernel/drm/file.rs
++++ b/rust/kernel/drm/file.rs
+@@ -30,7 +30,7 @@ pub trait DriverFile<'a>: Sized + Send + Sync {
+     /// `reg_data` with lifetime `'a`.
+     fn open(
+         device: &drm::Device<Self::Driver, drm::Registered>,
+-        reg_data: &'a <Self::Driver as drm::Driver>::RegistrationData<'a>,
++        reg_data: Pin<&'a <Self::Driver as drm::Driver>::RegistrationData<'a>>,
+     ) -> impl PinInit<Self, Error>;
+ }
+ 
+diff --git a/rust/kernel/drm/gem/shmem.rs b/rust/kernel/drm/gem/shmem.rs
+index 2a07990ef366..a4b5c91366af 100644
+--- a/rust/kernel/drm/gem/shmem.rs
++++ b/rust/kernel/drm/gem/shmem.rs
+@@ -605,7 +605,7 @@ impl drm::file::DriverFile<'_> for KunitFile {
+ 
+         fn open(
+             _device: &drm::Device<KunitDriver, drm::Registered>,
+-            _reg_data: &(),
++            _reg_data: Pin<&()>,
+         ) -> impl PinInit<Self, Error> {
+             Ok(Self)
+         }
+diff --git a/rust/kernel/drm/ioctl.rs b/rust/kernel/drm/ioctl.rs
+index 0ed7dfaac851..627608c68e1f 100644
+--- a/rust/kernel/drm/ioctl.rs
++++ b/rust/kernel/drm/ioctl.rs
+@@ -198,7 +198,7 @@ macro_rules! declare_drm_ioctls {
+                             let file = unsafe { $crate::drm::File::from_raw(raw_file) };
+ 
+                             match guard.registration_data_with(|reg_data| {
+-                                $func(&*guard, reg_data, data, file)
++                                $func(&*guard, reg_data.get_ref(), data, file)
+                             }) {
+                                 Err(e) => e.to_errno(),
+                                 Ok(i) => i.try_into()
+
+base-commit: a4c8dd96fdb1fce27ca86bbf060b4f0706393be4
+-- 
+2.56.1
+
