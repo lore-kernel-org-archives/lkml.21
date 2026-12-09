@@ -1,49 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796827094;
-	b=xolOOKQFcNkHUjtC1/JssmOiwsT0TkYusXKxet/8yKu+6WDd9xlfRclyr1YtxlTjmj0o
-	 0TU/dk/mJs8+nXSIWJhUhXS2YKBkGOSstWIHuDVIdQHHqB5K2aZMafCZYBiRIm+rl/mI4
-	 UOOXw/G6E/5846XLKB/KN3AmebBaBDED9jAbLhgKM4I7/9ndfkpRn9U1rhwQlVZ7yZqIW
-	 1lBQUjJxw9n8nNB1doKun4SzhI7DWvJv2WHrASglO8F/b8Zcff0ASF6YE36oqQqPvpEAs
-	 ij1HQzsiBlYDLurQuGi146lpyJfeDpuoVzSdz9LYeEn9W1BJ0crUS+z/QgQvHazpZVw==
+	t=1796827115;
+	b=2F3h3a2PGwig9LT+tPKNJ5yWyEobQWqAMG3/hADxo10ZezL1Ez77jJmmvLVYzEYPAAmi
+	 Iu6cFLtotShosPTNCLjJzJlVlxhmGEfaG8oJ+8lO79S4fHJu+dH7NiHWcpcciEd/mUZE7
+	 tK9+64OSEPIDura4K+ixX+1nFNbKYy3RD3SeVie02Gg8S8IukV07GO7ZMuAy7Tl2wliDk
+	 qdwVmloYyuikp2fW0etZ3dYi/l/oWd3hc1C9KjytaV7Qp1Ztos5NLYKcN8/6tVM2t0dUm
+	 KXMlMKnyUatwhFbqKvbmv6R+OeVYLf7I/xlW2nNdBmcKubx5ZNAOMXQ7auSNGN4MQUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796827094;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=o3UHEwY3wDaWXb9CVfxJV3uaoAChQWcOv6Eie31Sk2M=;
-	b=mVDOz4fzISpwEgEu2uEsmY+ouu0RCKeXvPwgxOWkKX3maDKoFvOx7F9q1+E9PsGDBE9V
-	 K6e9FLvB1Y6oSmSeLC53L+5ueZkGEAg7y9+1TeEWLR16LPs4LMXRrWfVEyhSpDzkXgIL/
-	 krv+8BN0dEGyilaLwMPvtiZV5lHI1HxcDIf1Age1YWr8hUH3lBc8unijbsdNYKyOifATP
-	 6Vgbslk75c5qNGXam7NDmqK0t68dcX1pL18NzilS4EOAnOdsWlN/Sg6Urwkj6u5FqKMTX
-	 VJoXh8raDXZkenPrt+Lo3dCoVUz0NgWYFqvn6BUxzTd76zSGUY+Sgsu1syP4AJyA8jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827115;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=K5a1lsTbhsBcYUrlutcs91D21zXEqW5ZpmtxTcR+NEg=;
+	b=HfyhkVauunvDQ7rPYQ5/D493EUman/3dRkcEXO6Dm5nhqOFrmZuzaAHe8t5ZTmpA3vlj
+	 hBpHORU2DJWL7u6UbMed/4/9gTKzo16oIwV8znhL759s44AmX5572O2uwiLrrEyIVzIEA
+	 +1HvPkvGa5p8rGMzL7oT9vXK8040bBxEM1m6HzkKpGTsmNxX6idYvsrI23I15PEurjRbw
+	 zrDUJ7oDH1c5turUZsDP1M4ImkeVWT5hrVT1v08iMrDdEhRzyRxZKCMkyeyCF4Xpm7aen
+	 ZwDIyBagAsv4ciFIpYcrHBGjPBRhgzM4H7LZt6cKFbE/FLni9qUl6ta/eso92K5W+6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C49B2606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C49B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=iYH7aHkW;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7998A606A31D;
+	Wed,  9 Dec 2026 14:38:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7998A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HV6Bq2+i
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6B801476;
-	Wed,  9 Dec 2026 06:38:09 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E1CD3F7B4;
-	Wed,  9 Dec 2026 06:38:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796827092; bh=eyJrHOZ2argEQhQLnlPcM4KroSb9Y3b3Cxx+wYQ7PRs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=HV6Bq2+iwSxjWzDukhQeFO5S7fB+B081u0wulRLXmOIaBaWZ9mVFAP8bLjIGJFcfw
-	 lgIjV3ocoIv4ZDoxy24KPjVHVkTMsXmfEERbPFxognR2IIfLKB1gSko57Np0+043wh
-	 gUBUgek141wW9lambsG4LV8UK1uygG2h2NHksDAk=
-Message-ID: <6d3e2fbb-e2c1-426c-83d8-f24f9024a00f@arm.com>
-Date: Wed, 9 Dec 2026 14:38:09 +0000
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=iYH7aHkW
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=K5a1lsTbhsBcYUrlutcs91D21zXEqW5ZpmtxTcR+NEg=; b=iYH7aHkWpySgblw99ARmDez1HI
+	y5CZ104jGC6SzTNMEW9qfGmNzkAghYzvD3Po/DVqbwypleJ6W+FoQHQiVCP/nn3G6lhBov4SBvYrx
+	VdpmdXWfOSlL7Sxzsd9F0ttvjgrHKzkAgxl2uQQ8IiTmegjs7vF1j49bIFnQ9QVC35uuwmRa6DAmT
+	SnzHo5kCeRaUd5mKRygcmcaFXe1eGionLZnSTZTo4Ke0q4WpUn5fz+YVcCS8VoenzAJlxpiPXzGhV
+	x7O75e53+e18I+yhuqv35Ex3GDFndApRpVAKFbrHNgV3XMx55NMkpcujyzhSotIANp5Tt2fVXFN2j
+	TfZMq83A==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: linux-sound@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, Jaroslav Kysela <perex@perex.cz>,
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Sugar Zhang <sugar.zhang@rock-chips.com>, Takashi Iwai <tiwai@suse.com>,
+ Markus Elfring <Markus.Elfring@web.de>
+Cc: sashiko-reviews@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>,
+ kernel-janitors@vger.kernel.org,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>,
+ Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
+ Florian Fainelli <f.fainelli@gmail.com>, Frank Li <Frank.Li@kernel.org>,
+ Michal Simek <michal.simek@amd.com>
+Subject:
+ Re: [PATCH v3] ASoC: rockchip: pdm: Use devm_clk_get_enabled() in
+ rockchip_pdm_probe()
+Date: Wed, 09 Dec 2026 15:38:23 +0100
+Message-ID: <ub90ZbzySlSSnoEV56hZsQ@sntech.de>
+In-Reply-To: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
+References: <920dbb55-2d41-4e12-b5a5-da3bef89020e@web.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,162 +71,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dma-debug: skip irrelevant buckets for partial
- syncs
-To: Marek Szyprowski <m.szyprowski@samsung.com>,
- Juanlu Herrero <juanlu@fastmail.com>
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261204-zcrx-dma-debug-registration-v2-0-d1233d41a58e@fastmail.com>
- <CGME20261204230736eucas1p282d77d8ae9dbcf38ba8deea3114dfc59@eucas1p2.samsung.com>
- <20261204-zcrx-dma-debug-registration-v2-1-d1233d41a58e@fastmail.com>
- <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <1dd8a279-da6a-43f9-b4f5-3e82d60c8e6e@samsung.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On 09/12/2026 8:11 am, Marek Szyprowski wrote:
-> On 05.12.2026 00:07, Juanlu Herrero wrote:
->> Partial syncs may search many hash buckets. Track a conservative size
->> bound per bucket and skip those unable to contain the requested range.
->>
->> The bound grows on insertion and resets when the bucket empties; ordered
->> map/sync/unmap lifetimes keep it conservative. Bucket locking orders
->> updates even when later insertions do not change the bound.
->>
->> Use the full lookup for overflowing ranges and retry failed searches
->> that skipped buckets to preserve diagnostic selection.
->>
->> Signed-off-by: Juanlu Herrero <juanlu@fastmail.com>
->> ---
->>   kernel/dma/debug.c | 56 +++++++++++++++++++++++++++++++++++++++++++++---------
->>   1 file changed, 47 insertions(+), 9 deletions(-)
->>
->> diff --git a/kernel/dma/debug.c b/kernel/dma/debug.c
->> index f5605ac800fbe..e9d72e7dc5e82 100644
->> --- a/kernel/dma/debug.c
->> +++ b/kernel/dma/debug.c
->> @@ -90,6 +90,8 @@ typedef bool (*match_fn)(struct dma_debug_entry *, struct dma_debug_entry *);
->>   struct hash_bucket {
->>   	struct list_head list;
->>   	spinlock_t lock;
->> +	/* Upper bound on live mapping sizes; reset when the bucket empties. */
->> +	unsigned long max_entry_size;
-> 
-> This should be u64 probably to match the type of entry->size.
-> 
-> 
->>   };
->>   
->>   /* Hash list to save the allocated dma addresses */
->> @@ -354,24 +356,55 @@ static struct dma_debug_entry *bucket_find_contain(struct hash_bucket **bucket,
->>   						   struct dma_debug_entry *ref,
->>   						   unsigned long *flags)
->>   {
->> -
->>   	struct dma_debug_entry *entry, index = *ref;
->> +	u64 min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
->>   	int limit = min(HASH_SIZE, (index.dev_addr >> HASH_FN_SHIFT) + 1);
->> +	/*
->> +	 * Wrapped ranges and misses after skipping buckets need the full
->> +	 * lookup to preserve diagnostic selection.
->> +	 */
->> +	bool use_bound = ref->size <= U64_MAX - ref->dev_addr;
->> +	bool skipped = false;
->> +
->> +retry:
->> +	entry = __hash_bucket_find(*bucket, ref, containing_match);
->> +	if (entry)
->> +		return entry;
->> +	put_hash_bucket(*bucket, *flags);
->>   
->> -	for (int i = 0; i < limit; i++) {
->> +	for (int i = 1; i < limit; i++) {
->> +		unsigned long max_entry_size;
->> +
->> +		index.dev_addr -= (1 << HASH_FN_SHIFT);
->> +		*bucket = &dma_entry_hash[hash_fn(&index)];
->> +		if (use_bound) {
->> +			max_entry_size = READ_ONCE((*bucket)->max_entry_size);
->> +			if (max_entry_size < ref->size ||
->> +			    max_entry_size - ref->size < min_offset) {
->> +				skipped = true;
->> +				goto next;
->> +			}
->> +		}
->> +
->> +		*bucket = get_hash_bucket(&index, flags);
->>   		entry = __hash_bucket_find(*bucket, ref, containing_match);
->>   
->>   		if (entry)
->>   			return entry;
->>   
->> -		/*
->> -		 * Nothing found, go back a hash bucket
->> -		 */
->>   		put_hash_bucket(*bucket, *flags);
->> -		index.dev_addr -= (1 << HASH_FN_SHIFT);
->> -		*bucket = get_hash_bucket(&index, flags);
->> +next:
->> +		min_offset += 1ULL << HASH_FN_SHIFT;
->>   	}
->>   
->> +	*bucket = get_hash_bucket(ref, flags);
->> +	if (skipped) {
->> +		index = *ref;
-> Nit: Can we avoid starting the retry from the same bucket that has been
-> already checked during the first, failed scan here?
+Am Mittwoch, 9. Dezember 2026, 12:23:30 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Markus Elfring:
+> From: Markus Elfring <elfring@users.sourceforge.net>
+> Date: Wed, 9 Dec 2026 12:10:31 +0100
+>=20
+> Use a devm_clk_get_enabled() call once more instead of keeping duplicate
+> source code.
+>=20
+> Delete a clk_disable_unprepare() call on an error handling path
+> and in the implementation of the function =E2=80=9Crockchip_pdm_remove=E2=
+=80=9D.
+>=20
+> The source code was transformed by using the Coccinelle software.
+>=20
+> Signed-off-by: Markus Elfring <elfring@users.sourceforge.net>
 
-Hmm, in fact maybe it's simpler not to view it as a conditional "retry" 
-at all, just an effective reordering of the search - we do one pass 
-scanning just the buckets for which size <= max_entry_size, then a 
-second pass scanning just the buckets for which size > max_entry_size, 
-and in the normal case we simply expect to have found something and 
-returned early before even getting to that second pass.
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 
-Thanks,
-Robin.
-
->> +		min_offset = (index.dev_addr & ((1ULL << HASH_FN_SHIFT) - 1)) + 1;
->> +		use_bound = false;
->> +		skipped = false;
->> +		goto retry;
->> +	}
->>   	return NULL;
->>   }
->>   
->> @@ -382,14 +415,19 @@ static void hash_bucket_add(struct hash_bucket *bucket,
->>   			    struct dma_debug_entry *entry)
->>   {
->>   	list_add_tail(&entry->list, &bucket->list);
->> +	if (entry->size > bucket->max_entry_size)
->> +		WRITE_ONCE(bucket->max_entry_size, entry->size);
->>   }
->>   
->>   /*
->>    * Remove entry from a hash bucket list
->>    */
->> -static void hash_bucket_del(struct dma_debug_entry *entry)
->> +static void hash_bucket_del(struct hash_bucket *bucket,
->> +			    struct dma_debug_entry *entry)
->>   {
->>   	list_del(&entry->list);
->> +	if (list_empty(&bucket->list))
->> +		WRITE_ONCE(bucket->max_entry_size, 0);
->>   }
->>   
->>   /*
->> @@ -1072,7 +1110,7 @@ static void check_unmap(struct dma_debug_entry *ref)
->>   	}
->>   #undef DMA_ATTR_UNMAP_VALID
->>   
->> -	hash_bucket_del(entry);
->> +	hash_bucket_del(bucket, entry);
->>   	put_hash_bucket(bucket, flags);
->>   
->>   	/*
->>
-> Best regards
 
