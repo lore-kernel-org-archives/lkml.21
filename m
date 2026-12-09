@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834498;
-	b=u9Ihix/hiCLmBsY7eQ5qkelrQzK14mjP7AtVIXMyMDeUNG2gmb5orqwVAXGbL2T0p6Mu
-	 ABlmY7aayk9B46cc5Omd4uHGHxIsg1hHM7PJoRal3le+FsqZly9TBNe2/x6Nkb4lv6N6J
-	 gOO2YBSUlJUTQQIyflx6nI9iVIsedSzCrmrfh0aSEfAbDF8tHRHPIWCc+UWsVo+8DJe+c
-	 pRINdhtrtbfzu3szkkDhgjXm1XpKLq471yQI/YnNCEj8/FTzi+dW2bRB0RA1Jog4xLPat
-	 w2MQaa6/vf76rhjST87fQToQKxwG9rW9tTnK04YyFHo5eNx/6dcUwcOHCm1ovWz6ZUA==
+	t=1796834500;
+	b=hc2uw7k+Vl6jVvUYU4oiR02UBnuQoC4KpNZbIMAgrQHWStIdfT3wI1HD5w3fIIizClUR
+	 GiLDpOrS1JTtOaZg2nvl+3Kw0+Dq8EvJoL1GDI5atJ6rv7V7qbXBa8HyGuc4cvYa1tJvV
+	 vL26phwOFOoj2mtZqiobb0pAPmsj+5xgbfkc/i0V12sQnV5f6o1/BwhQqOg784vBZWrDp
+	 Fsi/zXcGOZggOiLOgbn4mo/G1AiyWBPkj5JXznlTpWpiXhceUU+rdW4N/PH1qTH4pSjQt
+	 o56CI7Hq52xaiWA4FIy55xjva1K4fxoX5foiZJzWxFQPKFi5RFV75TqghuJmZSk6kWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834500;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=KG3gl+1NqDmRXz9BFTPlU7aFxOwXNY6v7AJ7czQfzDc=;
-	b=5mpk5A9rlvZ9NzfKcR2hhrEasDQ1xHfonZV6pLmVaXxEBk5B7KgSfBLNq3zmu753/WVr
-	 7+1ZEEJRlPvorVIkRo3mT4qfoBKuKyDwyrWXeHVpn6nY768TSnhSBwvCblhxiWryXysgG
-	 pshGKZ+MgksyY3s4rd+GqtqptT3kcroxvQiTVKNgeWpBgsxN45uPGEm0xpPKBCdr0lIdL
-	 T38sFFLoQH8ixZPkRJYf1/v54yF5Y+YY4h/xtqUtwI/u6WygaiKOKXIoqD6Lbq4Cug91T
-	 3nnkrp2iuHKXHs0lbNHMzn+zBdkpExvQAggw1h/4jndS9RPmo+VRPmzoaIqggpu6MqA==
+	bh=iNoTqzDKw64R6fPWNtmP+/I7biPqR+qT38Af2rSUtpw=;
+	b=lXs80dLmdL2m/7IbB1LLCI/MDlhwbXkALwUvamflX6ZN9Kst8hMPiQ4ksM/eC2wz20R1
+	 UW1mHrd5J6mUF0SMAt1unfEaVV1UI1TVSz2n7sWJcZpDAgYGowuge3fxfyYeBKP6FeFGH
+	 IrJlvuW65pHuE3LMVOQ/b4lp94lene5GUIQG9ZMSl9ezbR3fSWQ1OBcTXN1AJAIgP2jlg
+	 6CylPCVGqik62FKFuDi9gdRBA7Tk5cCSTfXBoQdiJH8a8jQ9fklhy3qRNDYYe5eJcXiu9
+	 5G0fZLM8jOZUAMSY149uitPbjbc+UM0Cs3+g0QKTLbBTnuILXfn9r9iK9sESlOBoaPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gw57cW7r;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HLWXQE8M;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0E1F060A260F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E1F060A260F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4DDD460A6F64
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 16:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DDD460A6F64
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=gw57cW7r
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HLWXQE8M
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DDAF51477;
-	Wed,  9 Dec 2026 08:41:34 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E3D061691;
+	Wed,  9 Dec 2026 08:41:36 -0800 (PST)
 Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E4FE63F7B4;
-	Wed,  9 Dec 2026 08:41:35 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EBCAA3F7B4;
+	Wed,  9 Dec 2026 08:41:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796834497; bh=/ALJg7c3kNyfznmfClt9133Rbgu4RE5uqJKSuv6+uV0=;
+	t=1796834499; bh=C8CcUWU8pU6Up0wfGwDluugDCobiblF3ImcmE9V1gAY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=gw57cW7rebDgO9TvF2RBRS7SBXoqh2wsSzQDRFHE/hND+936zZ81h7l/udZ6sTnKA
-	 T8y4YYrcUvsKwE45UC2p3jhlr3a8TqIeQB4038bKRJ1iM+1J3byrKovB2pRMq86k/L
-	 rxCK01guQ8xVXS3WBGsDNp/iN67X1OeC9x5ZgxYE=
+	b=HLWXQE8MGhhw4dQJzDyAEkHzFkXQ8bK2IkQoiF2GvLIuK0ynJKna+WdBVlXu+TjNM
+	 yB0iFxFEJck5gUUA5PCNLODhV7pPwUA0JIcR8xzwfHHGPAzCRBGvsFf16xRjarpZvY
+	 Vm5KrW+5BsQKyBoeFW6VW4J18TDEbWjAZT4VVpEk=
 From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Wed, 09 Dec 2026 16:41:03 +0000
-Subject: [PATCH v5 10/13] irqchip/gic-v5: Retain the ITT when device
- invalidation times out
+Date: Wed, 09 Dec 2026 16:41:04 +0000
+Subject: [PATCH v5 11/13] irqchip/gic-v5: Clean a level 2 device table
+ before making it valid
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,7 +57,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-host_gicv5_fixes-v5-10-1adf97b363aa@arm.com>
+Message-Id: <20261209-host_gicv5_fixes-v5-11-1adf97b363aa@arm.com>
 References: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
 In-Reply-To: <20261209-host_gicv5_fixes-v5-0-1adf97b363aa@arm.com>
 To: Marc Zyngier <maz@kernel.org>, 
@@ -72,98 +72,39 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  Sascha Bischoff <sascha.bischoff@arm.com>
 X-Mailer: b4 0.15.2
 
-Device registration publishes a DTE pointing to the new ITT before
-invalidating the ITS device cache. If invalidation times out, clearing
-the DTE in memory does not guarantee that the ITS has discarded a
-cached reference to the ITT, and hence the hardware could still try
-and access the memory. Freeing the ITT on that path can therefore
-leave the ITS accessing memory that has been reallocated.
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-Device teardown has the same problem: it frees the ITT even when the
-invalidation issued after clearing the DTE fails to complete in the
-specified timeout.
+gicv5_its_alloc_l2_devtab() allocates a zeroed level 2 device table and
+writes the level 1 DTE that points to it with VALID set. Unlike the
+other ITS tables, the new table isn't cleaned to the PoC first. On a
+non-coherent ITS, the zeroes can still sit in the CPU caches when the
+ITS reads the table, so it can take stale memory as a valid level 2 DTE
+for a DeviceID that nothing has registered.
 
-Retain the ITT on either failure path. Continue returning the
-invalidation error, and free the ITT during teardown only after
-successful completion. This deliberately retains memory on hardware
-failure because a timeout does not cancel the operation or establish
-that cached references are gone.
+Clean the table before the level 1 DTE is written.
 
 Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
-Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261112145814.853424-1-fuad.tabba@linux.dev
 ---
- drivers/irqchip/irq-gic-v5-its.c | 29 +++++++++++++++++++++++++++--
- 1 file changed, 27 insertions(+), 2 deletions(-)
+ drivers/irqchip/irq-gic-v5-its.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
-index 596e5e313d9b9..229713b3fd4da 100644
+index 229713b3fd4da..d2fb2835c164f 100644
 --- a/drivers/irqchip/irq-gic-v5-its.c
 +++ b/drivers/irqchip/irq-gic-v5-its.c
-@@ -11,6 +11,7 @@
- #include <linux/iommu.h>
- #include <linux/init.h>
- #include <linux/kernel.h>
-+#include <linux/kmemleak.h>
- #include <linux/msi.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-@@ -165,6 +166,23 @@ static void gicv5_its_free_itt(struct gicv5_its_dev *its_dev)
- 		gicv5_its_free_itt_two_level(its_dev);
- }
+@@ -433,6 +433,8 @@ static int gicv5_its_alloc_l2_devtab(struct gicv5_its_chip_data *its,
+ 	if (!l2devtab)
+ 		return -ENOMEM;
  
-+/* The ITS may still reference these allocations after its_dev is freed. */
-+static void gicv5_its_itt_not_leak(struct gicv5_its_dev *its_dev)
-+{
-+	unsigned int i;
++	gicv5_its_dcache_clean(its, l2devtab, BIT(span) * sizeof(*l2devtab));
 +
-+	if (!its_dev->itt_cfg.l2itt) {
-+		kmemleak_not_leak(its_dev->itt_cfg.linear.itt);
-+		return;
-+	}
-+
-+	for (i = 0; i < its_dev->itt_cfg.l2.num_l1_ents; i++)
-+		kmemleak_not_leak(its_dev->itt_cfg.l2.l2ptrs[i]);
-+
-+	kmemleak_not_leak(its_dev->itt_cfg.l2.l2ptrs);
-+	kmemleak_not_leak(its_dev->itt_cfg.l2.l1itt);
-+}
-+
- static int gicv5_its_create_itt_linear(struct gicv5_its_chip_data *its,
- 				       struct gicv5_its_dev *its_dev,
- 				       unsigned int event_id_bits)
-@@ -540,8 +558,9 @@ static int gicv5_its_device_register(struct gicv5_its_chip_data *its,
+ 	its->devtab_cfgr.l2.l2ptrs[l1_index] = l2devtab;
  
- 	ret = gicv5_its_device_cache_inv(its, its_dev);
- 	if (ret) {
-+		/* The ITS may still have a cached reference to the ITT. */
- 		its_write_table_entry(its, dte, 0);
--		gicv5_its_free_itt(its_dev);
-+		gicv5_its_itt_not_leak(its_dev);
- 		return ret;
- 	}
- 
-@@ -570,9 +589,15 @@ static int gicv5_its_device_unregister(struct gicv5_its_chip_data *its,
- 	its_write_table_entry(its, dte, 0);
- 
- 	ret = gicv5_its_device_cache_inv(its, its_dev);
-+	if (ret) {
-+		gicv5_its_itt_not_leak(its_dev);
-+		return ret;
-+	}
-+
-+	/* Only release the ITT once the ITS has discarded its references. */
- 	gicv5_its_free_itt(its_dev);
- 
--	return ret;
-+	return 0;
- }
- 
- /*
+ 	l1dte = FIELD_PREP(GICV5_DTL1E_SPAN, span)			|
 
 -- 
 2.34.1
