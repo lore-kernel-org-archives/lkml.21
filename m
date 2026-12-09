@@ -1,111 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825867;
-	b=Osn1iErTOP8U/iKhQv4vbg4Em804PQKhRa+rRhB+NvDcEpdExnUq1XWMbQVeB0qcqS5J
-	 I2W6xvDcaxW93JqkwPGTIAvKCDkVOp4oTLmGAqTraLsdpW4mL2sPD3tIYlSmpYutXrjpA
-	 cEQzG22smzi5OdvaGWzGXWqoZdf/qFonxNHGxEhagSYRroaqPTPCJreW9tSE4yOVeazQ9
-	 xoI2d/NI6hS/GkOp0/jpqJ7pw1+mKQqNfd9L3wkDjPJwRHCSLWVydO6LIFsUQEhEOwIof
-	 jA4MhYin4D8sNwEkuc4x+l3DFwZ4sxnutLd9Qx62C/5zDRvL/XPZRcTzun2157pADKw==
+	t=1796825908;
+	b=dwUxqYTgK2OF/HC+/LZ23ANlb9GP0Zbmw3l5GntI4O/L8YbwSKoasN0T3b8Gh8Z3im1/
+	 DqzB6/3LbcekUO4tzOX1mUBujYy5QdKgiS7Aag+wzd5ivQ5xVG0UCoLcXWDNt0EsEXYHY
+	 d1Hmeq5jVhHaPVfJ8RJf1Vf/vKlw9/nMEOZe01G3TLi2fIHtD++HiX9onazy31qrgnvW4
+	 n2BHAzKfAZn0bgDbBIbYM7acj7Rwmfrkuwg/qzOTILIgHZRbqt8DHBvzteCGug0TioJ5Y
+	 GD5DptVHS0OLlGWpMzYUe60Xt9eZiD/Pq9UY3wxdjV45Nvq+7NvQH+FtfQKOKft5CcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825908;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
-	b=kCSZJB5nR0bvHCP1uCaDhWyApj6/tU4dRDiL8GMlIOq64WgYbyR8nvcmMRU7Inkv1Lpw
-	 O9E/8fSbg5TiVdeZa38MIj5G9iSTDUefK/FZHHgm9QivxmkskSEE5s0dLBm8qndUUEsVm
-	 cNMjBtvF3HYTrg+T/J3lqILKt2ehiFBOa2gTZ7CvDaqSISSw2vmCcNf6surmn+M/JdoDU
-	 mpWoXKj7vnyR8aitYuDZRoLxjNV3EgnjJFiIHlUETDO6JfJq0sWD9O/wNcVJF6/sxHWP6
-	 fGOXdKhGgD7NzPMkDq7g5krZ9CF8gwyyCPRX/TT96NVtCqPs+0BIR8CMidOmAxrqP4A==
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=tSfVVbgkduBk7yr2ZsZIMkafvXqbkJWgYQjzeaCVNBY=;
+	b=yRWLQ5fD6IkwMRMw0HNF5Z1wS5X1QYQ3xAu/yWQgXct2IwiHn6z/w5j0QdKgBBFSWOpt
+	 4TFtaXDAdXb4Pw+r+VWc3O9NF7TTYGNov66vvsQMFHTmktcT3CS1VPSILaNzzIH4X9NOE
+	 vQJDRVb/8MRhJ5BHixjUknebWEiHo78eZQ162KNstvS+HOFznGHSorMoUSRriqJrSqdSG
+	 Z2qs1PnIVrjreJEySgR8nagyhq0kS/ODmCiORvZWjIXJxm9x+9YhpaLz82YLA7LXyo3Qx
+	 7YKF5s3h3jSMax0y42CmDxhSKIvdPShJJskQs62f8v9k5bn7spxLYoK4rZRKS6zwpjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XreYaFUo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkB45cax;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eu0o38QV;
+	arc=none smtp.remote-ip=183.62.165.209
+Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1385B606A688
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1385B606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3949606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3949606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XreYaFUo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkB45cax
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASmEe3088611
-	for <linux-kernel@vger.kernel.org>; Wed, 9 Dec 2026 14:17:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=; b=XreYaFUoZo2nTUE2
-	X6CQhW3Na7l42QQBltiyUlmLJP1lsnfoJyHeGTmkgo4Aw6KPAyNZ5hjJY/cxyL4S
-	zSWPo/tvl2DddmRInwBb2ELOTO3N+525GRjTthxlAYKDwm7FE0zu84IPa/VDrh2a
-	KDoewPdrwY69BtX+d/vyCvew0WD7L5665nLBHfn32WDV9IvoApIPgSWjJPMV6pFu
-	NJVwf9lgi/WakASlyW+lhq0vxyqAl9mw4+mQKyA76mN7nWR5hNqDN0cu6nRsHvi4
-	4ke6vv3GWco2v3qR7k5AQy5BLLd+C+y2mbFJE6eeYA80KJJVTDJd00D6VKJMzeUc
-	IVkH9w==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173sy59-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:17:44 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a82728c30so22584985a.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:17:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796825864; x=1797430664; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
-        b=PkB45caxPY+bALIZ3uEALEqWyexUPjg5dkF1zVJZ7DZJE29PJ+EOhBg+QXYEV+CLoM
-         XAC9JmjrT7+opjXE27jHZIjUQkxQSymfcA1DyecUz/exyJAwaVgSn8+1+eOABqI4AG8Y
-         7pdR3DPVQ98bxqeSmmQOLkaq1B3TLI5hAx/xywYnBI9SwtC/mcxlV3tMbWwmeP0sNfsW
-         wHJIiBbiLKVDbXN6A8S2Lr6e+1ZkK/AffEZr6cGSq5wgDNLHnYLcVwaLixg11GblvMe1
-         CQWnnABeGj2qd0Pb9dKmS/XVahfK7coVNs4xsZ7x2CAxNoWp48FoWQVS31kHJGn1xf7c
-         PzYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825864; x=1797430664;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I0eaJqcY3ubCo/qYO0vy7/ScK6V+VTKfNWd0KrCBbSE=;
-        b=p6MLI0h4Bp+1VNn+a7aE8zvjwAOtPFzoGQ2n3SSOWDC7jkVywxgOWYFYvreilLIA7W
-         tnLVcKrWrEnFAYoehL45c1cnbBkPtc1geIcFcpleO7SINqkL0Kf9wK3l+1i9nV4mLK5N
-         GTAut6C5bHPKNsj5uwDNHmpj2tAtezFXZrPrmooQwOAwK/5G1zZTO4DpsKs9CtBel9aZ
-         C5iFnPAFBWlOUxLEEzAooQQu0vkw9r4NYSdeQsCdQyEW2DcGujnDl10QMpTLFNJXyibF
-         7Uc6oAa1vQH+dBkntdNiMXSAUOeYaT8H25ySg2xITbbnSUw95wC3ioeK7Z9+EPK00xhH
-         QaxA==
-X-Forwarded-Encrypted: i=1; AL+hErGwQpkXy7nIlkTaT17ZqzrKu3ZCJ3ZNq9OoQJQRRloBZAAOKDOLvuZm/981iTNVS5tCXTjsg3+qx3uFK0E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yEtmwibGDHSla9JSEgr98a4VgGYKifHFVbuDHjuCbyFHwYe39
-	v7UT12WoXJA2bnh3XWeFCjRCpo+tYEXhMU6/fPGONe8ibNZZ+HxbIHGfc2De8+KaRBWR+3OohC3
-	zcrmQoY/OJD+4hZRG6DHYv57qF3P0Dhc4t3WZZoL378GZAk+eDsa051vgt0qeRl2IMxE=
-X-Gm-Gg: AZFdTZc5Af3ZKbUjfFkoEoE970DNoNQKy/bgLsbL/86z8z7GqVLyawtVlNUB3I7zVnT
-	HKfNGS4DiXbGR9xi4cUfM+B71yUoVim6m92wj2UvZgpetKI20A//CHCwIToG0gqykWaVwgasXtz
-	Afpv7PTKjoobMBrke1mDGS0LN9x6KhjOBljP/mlLw0unK+3GuCLSZnRrYi7hz96i4QVrGmfErgk
-	fyf6Fw4avaQ5gDQqvxL33WxJ/OXw2WF+cyhlGinwG87JTCMwiKFPh72c9s0Al5Y3ebcfvW4+AYn
-	MlGGWHPDw797Zj9uulExiWmCASoGMK16VNTdDcYEbY3nhCIUMxTeIfIVwZVO2YerF9GBksKRsS0
-	w3Qz6J4VcIf9XYpyvZm3GYTRiNOjgjdLhJl4ubRKNqM8iG6hibvp9IzBlFJAhlnQh+4a0bg==
-X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr213751985a.2.1796825863751;
-        Wed, 09 Dec 2026 06:17:43 -0800 (PST)
-X-Received: by 2002:a05:620a:a7d5:20b0:949:afe9:5539 with SMTP id af79cd13be357-94ac9346b2bmr213741085a.2.1796825863013;
-        Wed, 09 Dec 2026 06:17:43 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66643cb3sm753076a12.19.2026.12.09.06.17.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 06:17:42 -0800 (PST)
-Message-ID: <c582ba72-ba2d-42ff-b490-14307bf7ef9b@oss.qualcomm.com>
-Date: Wed, 9 Dec 2026 15:17:37 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=eu0o38QV
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jkyc65FRhz5B7RN;
+	Wed, 09 Dec 2026 22:18:14 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796825894;
+	bh=DzCnMRW2ahN7R+v+L7GduUHlSny1WymEwqMX4INE0uQ=;
+	h=Date:From:To:Cc:Subject;
+	b=eu0o38QVp1JoX/vJ7YXLDGpb7sL11SLDGNA8Iic+juVagKmL4LqFrksUyEXb8XZUi
+	 OCEeLInEOKSDjuAejz5hrGApVGzNlUyeUgJWHPzu9MJo+KiflqeUIb2ToPeVOIhpOi
+	 czZw18s0R3f03W6wi8FQPmvM/F1KF4RREjL/7xqJFF3O5ty6rPQ73qfixHoh4ZfyN6
+	 2P5Kyv61BljZ9PlQiwaRpKrXmsI4Y8jwpEfpRBlE2p2HN+o5GF5Am/dPavnd8PO06V
+	 khA0dBYUyylA6ALBa4053qt4V6+tGnfSHZSV97aS9RKp8XL8Bx9ik1pJpRnO2BWZDU
+	 mBO6r9LGI2oDQ==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl1.zte.com.cn with SMTP id 6B9EIA6F078118;
+	Wed, 9 Dec 2026 22:18:10 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Wed, 9 Dec 2026 22:18:13 +0800 (CST)
+X-Zmail-TransId: 2afb6b196325c81-c11d9
+X-Mailer: Zmail v1.0
+Message-ID: <20261209221813508XoToKpfkxOEERQV7rRXNq@zte.com.cn>
+Date: Wed, 9 Dec 2026 22:18:13 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,116 +69,262 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 12/12] arm64: dts: qcom: Add Samsung Galaxy XR
-To: Stanislav Aleksandrov <lightofmysoul@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Alim Akhtar <alim.akhtar@samsung.com>,
-        Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-        Stanley Jhu <stanleyjhu@google.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Georgi Djakov <djakov@kernel.org>,
-        Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-        Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        iommu@lists.linux.dev, linux-usb@vger.kernel.org,
-        linux-phy@lists.infradead.org, linux-scsi@vger.kernel.org,
-        linux-crypto@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261130-halliday-dts-v4-0-8bd36ef89b74@gmail.com>
- <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130-halliday-dts-v4-12-8bd36ef89b74@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: vop1lQNWuYnQuogikAweaKY2u6E0KO2d
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b196308 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=G_JuVXCT-qYIM7piWUEA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX4knHLvNhV9Nh
- QcakLBMB4VnOTNmjBDMT7/OMJ5BhpPhES9Q02KN10O0SqtdHuUCU/2aIkLixXXPJ93rmwfZzB8D
- CVSatbHXQo4gxO7awOGFmZFfthqRB0k=
-X-Proofpoint-ORIG-GUID: vop1lQNWuYnQuogikAweaKY2u6E0KO2d
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MyBTYWx0ZWRfX+pCZJGfzbF/x
- x8XO4xN3RpceafEeETN/nXT9dNdye3bSukI0on57s4v9jxMem3dNjnJdXEbxjm3Q3RlRravLHqX
- e29uu+y3BDFPdvBZ4fDp1tzJHMrMJJlg70L5AQ5CGi4v9O008NrSBFoSZM0fSS8IeLCLNPjqmCe
- 1HHlOlZxKUOWb9Gd/cl/kjdlVUOIn1NstoDRTWJ0Ud6Irs0eu4mwzHzoLS6+nXTYhkY75HW8LGX
- y4isrk4nbM1Dz1VxOSIHCkvjTrYHRDUWJEakovBagnZjlc70MdTOuzjtohib0HevoU5oFG8W93K
- V8+0kc7RXsNg4OWo/F6UvGo2bAKNLeW8kWqNn0zNKJ/7rg5awpIDeIZbSM2SkrWw/yLTckSRfNn
- A+W7auoKcxio23lw9EhlXoGnAv3doggUkmkCJcOkzrj4JIEvSkKzPmYrfefixCG07R95jTfIgcB
- 8V3cemTsVNmVqj8Ybgg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
- malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090053
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBudm1ldDogcmVqZWN0IGFuIG92ZXJmbG93aW5nIFNMQkEgaW4gdGhlIGJkZXYgSS9PIGNvbW1hbmRz?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6B9EIA6F078118
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Wed, 09 Dec 2026 22:18:14 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B196326.000/4jkyc65FRhz5B7RN
 
-On 11/30/26 2:46 PM, Stanislav Aleksandrov wrote:
-> Add the device tree for the Samsung Galaxy XR headset, which is based on
-> the Qualcomm Halliday SoC (SXR2250P).
-> 
-> Supported so far: the PMICs and their regulators, the power and volume
-> down keys, USB in high-speed peripheral mode and UFS storage.
-> 
-> The vendor firmware has separate device trees for rev22 and rev25.
-> They differ in hardware that is not described here yet: the display
-> panels, their supplies and the DMIC drive strength. So the two .dts
-> files only set the compatible for now, and the rest is in
-> halliday-samsung-xrvst2.dtsi.
-> 
-> Tested on a headset with board id 24, which gets rev22. The rev25 one
-> is not tested on hardware.
-> 
-> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-> ---
-> +++ b/arch/arm64/boot/dts/qcom/halliday-samsung-xrvst2-rev22.dts
-> @@ -0,0 +1,12 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) 2026, Stanislav Aleksandrov <lightofmysoul@gmail.com>
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "halliday-samsung-xrvst2.dtsi"
-> +
-> +/ {
-> +	compatible = "samsung,xrvst2-rev22", "samsung,xrvst2", "qcom,halliday";
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-In case you need to resend for other reasons, 'model' is usually
-kept together with compatible in the ultimate .dts file, as a
-convention. Perhaps sticking a "(rev 22)" at the end could be
-useful, up to you
+nvmet_lba_to_sect() shifts the host supplied LBA into a 512-byte sector
+without checking that the shift fits.  For a 4 KiB block size an LBA of
+2^61 wraps to sector 0, and the read, write, discard, write zeroes, zone
+append and zone management handlers then operate on LBA 0 instead of
+rejecting the command; the block layer sees a valid bio and the command
+completes with NVME_SC_SUCCESS.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Commit bcd5316e708d ("nvmet: use overflow-safe range checks in the file
+backend") added an overflow-safe range check to the file backend.  The
+bdev backend still converts first, and its read and write path never
+compares the result with the namespace size.
 
-Konrad
+Move that check into nvmet.h, make the byte offset output optional, and
+use it in the bdev read, write, discard, write zeroes, zone append and
+zone management paths before converting.  An overflowing or merely
+out-of-range LBA is now rejected with NVME_SC_LBA_RANGE instead of
+turning into the block layer's generic I/O error; that is the status
+the zone management code already returns.  A multi-range discard still
+reports a failing range through the bio it has already queued.
+
+The same issue in the file backend was assigned CVE-2026-143511.
+
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Cc: stable@kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Tested on next-20261130 (QEMU/TCG guest) with a 4 KiB null_blk namespace
+exported over nvmet-loop.
+
+The guest writes 4 KiB at SLBA 0x2000000000000000 and then reads LBA 0:
+
+  unpatched                            patched
+  write status=0x0, LBA 0 = 0xaa       write status=0x4080, LBA 0 = 0x00
+
+The unpatched target shifts 2^61 by three bits, wraps to sector 0 and
+reports success; the patched target returns NVME_SC_LBA_RANGE.  The zone
+append and zone management paths share the same helper, but this test
+only exercises the read/write path.
+---
+ drivers/nvme/target/io-cmd-bdev.c | 24 +++++++++++++++++++++++-
+ drivers/nvme/target/io-cmd-file.c | 27 +++++++--------------------
+ drivers/nvme/target/nvmet.h       | 21 +++++++++++++++++++++
+ drivers/nvme/target/zns.c         | 20 ++++++++++++++++++++
+ 4 files changed, 71 insertions(+), 21 deletions(-)
+
+diff --git a/drivers/nvme/target/io-cmd-bdev.c b/drivers/nvme/target/io-cmd-bdev.c
+index 72618dced191..7d2af8551577 100644
+--- a/drivers/nvme/target/io-cmd-bdev.c
++++ b/drivers/nvme/target/io-cmd-bdev.c
+@@ -271,6 +271,14 @@ static void nvmet_bdev_execute_rw(struct nvmet_req *req)
+ 		return;
+ 	}
+ 
++	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->rw.slba),
++				   nvmet_rw_data_len(req), NULL)) {
++		req->error_slba = le64_to_cpu(req->cmd->rw.slba);
++		req->error_loc = offsetof(struct nvme_rw_command, slba);
++		nvmet_req_complete(req, NVME_SC_LBA_RANGE | NVME_STATUS_DNR);
++		return;
++	}
++
+ 	if (req->cmd->rw.opcode == nvme_cmd_write) {
+ 		opf = REQ_OP_WRITE | REQ_SYNC | REQ_IDLE;
+ 		if (req->cmd->rw.control & cpu_to_le16(NVME_RW_FUA))
+@@ -392,6 +400,13 @@ static void nvmet_bdev_execute_discard(struct nvmet_req *req)
+ 
+ 		nr_sects = (sector_t)le32_to_cpu(range.nlb) <<
+ 			   (ns->blksize_shift - 9);
++		if (!nvmet_check_lba_range(req, le64_to_cpu(range.slba),
++					   (u64)nr_sects << SECTOR_SHIFT,
++					   NULL)) {
++			req->error_slba = le64_to_cpu(range.slba);
++			status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
++			break;
++		}
+ 		__blkdev_issue_discard(ns->bdev,
+ 				nvmet_lba_to_sect(ns, range.slba), nr_sects,
+ 				GFP_KERNEL, &bio);
+@@ -438,9 +453,16 @@ static void nvmet_bdev_execute_write_zeroes(struct nvmet_req *req)
+ 	if (!nvmet_check_transfer_len(req, 0))
+ 		return;
+ 
+-	sector = nvmet_lba_to_sect(req->ns, write_zeroes->slba);
+ 	nr_sector = (((sector_t)le16_to_cpu(write_zeroes->length) + 1) <<
+ 		(req->ns->blksize_shift - 9));
++	if (!nvmet_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
++				   (u64)nr_sector << SECTOR_SHIFT, NULL)) {
++		req->error_slba = le64_to_cpu(write_zeroes->slba);
++		req->error_loc = offsetof(struct nvme_rw_command, slba);
++		nvmet_req_complete(req, NVME_SC_LBA_RANGE | NVME_STATUS_DNR);
++		return;
++	}
++	sector = nvmet_lba_to_sect(req->ns, write_zeroes->slba);
+ 
+ 	ret = __blkdev_issue_zeroout(req->ns->bdev, sector, nr_sector,
+ 			GFP_KERNEL, &bio, 0);
+diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
+index f3bec4073e13..49b13136876b 100644
+--- a/drivers/nvme/target/io-cmd-file.c
++++ b/drivers/nvme/target/io-cmd-file.c
+@@ -121,19 +121,6 @@ static void nvmet_file_io_done(struct kiocb *iocb, long ret)
+ 	nvmet_req_complete(req, status);
+ }
+ 
+-static bool nvmet_file_check_lba_range(struct nvmet_req *req, u64 slba,
+-				       u64 len, loff_t *pos)
+-{
+-	u64 pos64;
+-
+-	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
+-	    pos64 > req->ns->size || len > req->ns->size - pos64)
+-		return false;
+-
+-	*pos = pos64;
+-	return true;
+-}
+-
+ static void nvmet_file_io_complete(struct kiocb *iocb, long ret)
+ {
+ 	kiocb_end_write_iter(iocb);
+@@ -154,9 +141,9 @@ static bool nvmet_file_execute_io(struct nvmet_req *req, int ki_flags)
+ 	if (req->f.mpool_alloc && nr_bvec > NVMET_MAX_MPOOL_BVEC)
+ 		is_sync = true;
+ 
+-	if (unlikely(!nvmet_file_check_lba_range(req,
+-						 le64_to_cpu(req->cmd->rw.slba),
+-						 req->transfer_len, &pos))) {
++	if (unlikely(!nvmet_check_lba_range(req,
++					    le64_to_cpu(req->cmd->rw.slba),
++					    req->transfer_len, &pos))) {
+ 		ret = -ENOSPC;
+ 		goto complete;
+ 	}
+@@ -315,8 +302,8 @@ static void nvmet_file_execute_discard(struct nvmet_req *req)
+ 
+ 		if (check_shl_overflow((u64)le32_to_cpu(range.nlb),
+ 				       req->ns->blksize_shift, &len64) ||
+-		    !nvmet_file_check_lba_range(req, le64_to_cpu(range.slba),
+-					len64, &offset)) {
++		    !nvmet_check_lba_range(req, le64_to_cpu(range.slba),
++					   len64, &offset)) {
+ 			req->error_slba = le64_to_cpu(range.slba);
+ 			status = errno_to_nvme_status(req, -ENOSPC);
+ 			break;
+@@ -371,8 +358,8 @@ static void nvmet_file_write_zeroes_work(struct work_struct *w)
+ 
+ 	if (check_shl_overflow((u64)le16_to_cpu(write_zeroes->length) + 1,
+ 			       req->ns->blksize_shift, &len64) ||
+-	    !nvmet_file_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
+-				len64, &offset)) {
++	    !nvmet_check_lba_range(req, le64_to_cpu(write_zeroes->slba),
++				   len64, &offset)) {
+ 		nvmet_req_complete(req, errno_to_nvme_status(req, -ENOSPC));
+ 		return;
+ 	}
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index e33884a81efc..4a35ef673fb7 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -16,6 +16,7 @@
+ #include <linux/mutex.h>
+ #include <linux/uuid.h>
+ #include <linux/nvme.h>
++#include <linux/overflow.h>
+ #include <linux/configfs.h>
+ #include <linux/rcupdate.h>
+ #include <linux/blkdev.h>
+@@ -962,6 +963,26 @@ static inline sector_t nvmet_lba_to_sect(struct nvmet_ns *ns, __le64 lba)
+ 	return le64_to_cpu(lba) << (ns->blksize_shift - SECTOR_SHIFT);
+ }
+ 
++/*
++ * Check a host LBA and byte length against the namespace before converting
++ * the LBA to a byte offset.  The conversion is overflow checked so that a
++ * large LBA cannot wrap around to a valid offset.  @pos is optional and is
++ * only filled in on success.
++ */
++static inline bool nvmet_check_lba_range(struct nvmet_req *req, u64 slba,
++					 u64 len, loff_t *pos)
++{
++	u64 pos64;
++
++	if (check_shl_overflow(slba, req->ns->blksize_shift, &pos64) ||
++	    pos64 > req->ns->size || len > req->ns->size - pos64)
++		return false;
++
++	if (pos)
++		*pos = pos64;
++	return true;
++}
++
+ static inline bool nvmet_use_inline_bvec(struct nvmet_req *req)
+ {
+ 	return req->transfer_len <= NVMET_MAX_INLINE_DATA_LEN &&
+diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
+index 3575047dd0c2..d350d809e6fd 100644
+--- a/drivers/nvme/target/zns.c
++++ b/drivers/nvme/target/zns.c
+@@ -156,6 +156,12 @@ static u16 nvmet_bdev_validate_zone_mgmt_recv(struct nvmet_req *req)
+ 	sector_t sect = nvmet_lba_to_sect(req->ns, req->cmd->zmr.slba);
+ 	u32 out_bufsize = (le32_to_cpu(req->cmd->zmr.numd) + 1) << 2;
+ 
++	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->zmr.slba), 0,
++				   NULL)) {
++		req->error_loc = offsetof(struct nvme_zone_mgmt_recv_cmd, slba);
++		return NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
++	}
++
+ 	if (sect >= get_capacity(req->ns->bdev->bd_disk)) {
+ 		req->error_loc = offsetof(struct nvme_zone_mgmt_recv_cmd, slba);
+ 		return NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
+@@ -516,6 +522,13 @@ static void nvmet_bdev_zmgmt_send_work(struct work_struct *w)
+ 		goto out;
+ 	}
+ 
++	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->zms.slba),
++				   (u64)zone_sectors << SECTOR_SHIFT, NULL)) {
++		req->error_loc = offsetof(struct nvme_zone_mgmt_send_cmd, slba);
++		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
++		goto out;
++	}
++
+ 	if (sect >= get_capacity(bdev->bd_disk)) {
+ 		req->error_loc = offsetof(struct nvme_zone_mgmt_send_cmd, slba);
+ 		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
+@@ -588,6 +601,13 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
+ 		return;
+ 	}
+ 
++	if (!nvmet_check_lba_range(req, le64_to_cpu(req->cmd->rw.slba),
++				   nvmet_rw_data_len(req), NULL)) {
++		req->error_loc = offsetof(struct nvme_rw_command, slba);
++		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
++		goto out;
++	}
++
+ 	if (sect >= get_capacity(req->ns->bdev->bd_disk)) {
+ 		req->error_loc = offsetof(struct nvme_rw_command, slba);
+ 		status = NVME_SC_LBA_RANGE | NVME_STATUS_DNR;
+-- 
+2.27.0
