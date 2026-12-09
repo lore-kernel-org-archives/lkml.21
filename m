@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821159;
-	b=BNe97jjVVrCtvk9w9d2AsSXKL+d+oi6nHNjUWga2Lv4LuT2hpo0hQqjIYllVRBrTyiaB
-	 MP90VPcNgXSU3INKh5AbhxT9OfqS7FzpB5nQTj3/k5dOKD5BCRMy+/CTyCtFXnPee3sad
-	 TEtJomT1ijIQBrcXqzwMUtXe6mudm3SQ95dhxm0Jb2yM0EG19k5IHZh1np2NQvASPh2f/
-	 aL8tZtGkFZjwqlBabOoiOAT02BEXDxMX6TSh/CTh0mqg3GGJ2hi6DB/PwbKsfSCupO9g3
-	 ijuGOtpsGbtg3Nb01LYeiPaMYpmxyIxD1zQ5KALTiyU3ACw2XEwpaGzfarVAsSXwKvg==
+	t=1796821161;
+	b=4rGoEVlIkr/MkhSafg+Mb8qpzqZyyQaS2uu+bRqxEVn3RqN63Tt2XdCcH/kF4I0PGVoB
+	 l8c4mlsUUwJFS3ljZAN0uIxxvCDtdxPc4j/R1digLAyTl+eKwyFRKo4gD0uVefaHx0Gsa
+	 8CQOzaK34zp8/JdTNTPbZdsHm+DfQZdS7jjPidrH0IiK5YL05t3lzz8X++veDGw+NToRr
+	 Zh83pt+ybz5QXAX3+2Mo7LN89mqtEGVT9EX6dKWzQSr+V5cvih+tejdCipSnifCD1YLCr
+	 7zWwdmQcJp2lRvj8JosvSbQDh5RiY2HSyKEq/HCX+ARCe28kL30YDPgxv6iIVsAvgCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821161;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
-	b=RYROEXYl0MZiDXfPPdz2CtBVxXLKyjGo17Q85Dkd1+9rxWoflUzsmC39vid9zekF2TBV
-	 YWh6fzPn1gpzMrYEjQtAHGeE/6EbuHtftJdXHu5gG3liHVkcWw8p0z11iaARNVBXkOmCy
-	 AtGbz5J3DL6mSYssKqmIUJnQHYIir5xq9DW5NFCntnJuaTbL3Jej5HWunQTgOpDYp3mRx
-	 IPX5kpgP6JIsSx7CCSBMS9wLKm2ac+tw7zG8+6uPUJtv2l/4eM5VzTymJZVELQFiX+16Q
-	 Tx9k9oJbAcgPqHurAttoADEA5C87XhMAGsu5UHE0Zw0S70w2DZh+2SldaoBRL9xkRoQ==
+	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
+	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=kndwIWgr/cCgjqe+zxK+iuKrNlsXE3YuYuE4ZKdKTXY=;
+	b=2raK0kT93XMARiLTEO00tgHKXh9fvzW1Q5YLObCr+UF4UIHMGPopHpZU9wNV4MrjMerY
+	 nenP2tds0mWY5Bmgzz1a0n0Ex97btPl8UZ3BWSAh7QBx5q6oyeDbsv0eSq1C5xmBINBY+
+	 KJsVYAWXfH809km+ShJr0K5gZrgngXDIkEq7Gi2isziQCsU42RB23MGau65we0mmix/GL
+	 WYuboW3Janyz3/ObJ6xK3oQrpWt2ZKY5QY2c3d2aLxkc82gGOvfgHSYwuMgTHJjKXuOVs
+	 nRQ2rx37+vBvgmLtC19pnOa9EEVEylGdfh/vX9eHm7bEYRKjg2zIeFv3ogFdwf//1nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pLwKNZGi;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PCT4Dl79;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CBA8606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:59:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CBA8606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B44E606A33A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 12:59:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B44E606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pLwKNZGi
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bbe929886dso5819455e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:59:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PCT4Dl79
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso7554585e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 04:59:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796821158; x=1797425958; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
-        b=pLwKNZGiUS+vpjAnBJPtC1FuSr/sSuV7HIo83YOyhItW6HRzF8yY2G9+6aPZQ67ISQ
-         DNie02UOk8ukp8WXdzqa0f0K9CYRhOtiQParwWFfR5g+t9tnzQNT6jziFBNJtMTzMx6l
-         tqFR2e/z32T5l/VX+abcf7Yi2mzodQHHVZVchhjvvpnLVWILn3Fy7g+VSeoY9Av+Y20o
-         ZHFrq7t6dcMfjLaqe+KGRVxJQaa7qe86uGlt48ESxFu4f9Q7Be/wI18CstXS1ZoiHVqn
-         z75UkgthbXLw+UslC4CQaOjodxxDjhh54xMzD7aCEZ62yY9E7aErTs6z15nevh/WTEv8
-         azvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796821158; x=1797425958;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796821159; x=1797425959; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hd4yRWgLRwEPrSoSeFWrDRRfyOGavUrSOy8Jt3jOkJQ=;
-        b=G3S3FJQ8zdOPlTzo2lkZNOFtdMU8H2wHwSrotFBkNiOhtSs6dvMde+T1Oz10CxN5yW
-         I/YDPToomjiuKV5rjvyk/MHi5V0GvVC/bca0lJWDyaXbL792Y9I+iJnfBzpBHm1lQ2ii
-         2FmLCdQ3sNFYB3z2HZhtjjIvCMKNOSeYvUC8feaPiySoYZn/dQRyfYzXlgRG60ni9hxp
-         5/kJlMUVh+HDcqjw29MQag0BaJ7KCAbuDz2yQziixOaiP2LLac84l0AYgFGGD+D3ZimQ
-         0dc+S2j5kcGLpFPKoeR5GRZAFmZwZsqs4Ytc6yLw299HWJblBk7Zl3OUn4XyEmYjE2vS
-         u2Fg==
-X-Gm-Message-State: APuU4Z8VshTx/fpJgrlfNyzjlOt7MgoJRmigooJUEXrQZmgiMI8GBXMK
-	MyKNBmflDh78j5lJBKO+65Y3p+Cw+c7JbEADFopkaOVswL81JWrTOMsxPKtGsVByPHVCY6k05hm
-	MLgStzXsrRA2NRg2r0io+ZKABHsQx1Da/1urRFhvpI+MVQPyT+VfHlzwyMxYeYX5m6vItowcqmY
-	G2eIYDXYRs/MBhz0eeoqMbRt0ArZPXlPxXdHcyJiV9JckEEycNpLdPhYo=
-X-Received: from wmql22.prod.google.com ([2002:a05:600c:4f16:b0:4b2:3c81:ca])
+        bh=kndwIWgr/cCgjqe+zxK+iuKrNlsXE3YuYuE4ZKdKTXY=;
+        b=PCT4Dl79xOVzUVVJoIbiw0Y5L8DliTD5Ayhuo13LROkI6Voh8bQVsHP0LNCARaNhgt
+         zwaXaNscJw3iYjDv8jnIBuERUNsBCNnpmXOyetO3JUTCFYDz+IDc6CtoxTOIV2NoMVQg
+         QxFhXqH9XZZDF17DH5aYZjUGfVOGnu10EB8c3oYeZg6hPsR5wME/Im3U3vaDsJ1VMjGy
+         Vs8OFHm5HTsG18yG7T8dlMp77j3x0BiplcGdXJoUPqLcUBpFP7IhLS/Mk8t1LCzzAnug
+         L3YQ5vND9HOrPYo0ITRiV0f/s+QfPHl9nSikedx03t6n/8odVc50BTVJO23FNOgsxo69
+         YIJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796821159; x=1797425959;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kndwIWgr/cCgjqe+zxK+iuKrNlsXE3YuYuE4ZKdKTXY=;
+        b=xLQ7DRTcDgio9NK60Oy/WBGQlmGb1/kFlNTA6ZeiR07NwzeaqDb/W/x+zHDtAUNHoc
+         VRk1P4/aEznx2voc7p3x8+mcsLTs461DePbb9yVWI+9c2wvvbBcg4mREA3XPMUrUFWUQ
+         KhJfD5/eJo0O/N46z5hkLgsym8NiDPlsGcag8ZXY9ffxQXoBtANFXcniHf5BNQBNQMkx
+         O6N0VVd1qqplPnSnsBncbHrzaDIovw8ZaiRayK9MT0yi2wSTm0NOqjdWTAQXOg/S0Wx0
+         9RGKXU5bPF6sN6qV7jcxihRW6jnx9IbSsvLQK1E8i+y8srwJ8QDdMlG8AHEPn1WqkDcQ
+         LJSw==
+X-Gm-Message-State: APuU4Z97wOBIUFHV6meJK9iCuc/A4Ys6cMyXVfiBKzB6ToGWpglm19Fn
+	LcxWdKCc+8TafcO788uy1EEYd1b+KcpsZ/1hNgBOnMRtEW6t5pBr0XRvRi/Dq/xwgdr9+4ejlVN
+	Mz2Kj546MOMRtpRkcU0oHtyteGp2Rb/VtlPuDU1ZchNN47GbZ7MtZN2TJzgkX/kZDmt9aR6ExCM
+	mv6h2U1ktn/fHsSwf2yjrlEjAsDobGDFuVmMk7wQEhCkvbCfVRc/Od9Vg=
+X-Received: from wmwb7-n1.prod.google.com ([2002:a05:600d:4447:10b0:4a1:d0e3:1e1c])
  (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:871a:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bc0ed5b4edmr45424105e9.30.1796821157491;
- Wed, 09 Dec 2026 04:59:17 -0800 (PST)
-Date: Wed,  9 Dec 2026 12:58:37 +0000
+ 2002:a05:600c:46d0:b0:4bb:c9f8:adc with SMTP id 5b1f17b1804b1-4bc0ecc56efmr57880905e9.1.1796821158513;
+ Wed, 09 Dec 2026 04:59:18 -0800 (PST)
+Date: Wed,  9 Dec 2026 12:58:38 +0000
+In-Reply-To: <20261209125839.203681-1-smostafa@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,45 +78,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261209125839.203681-1-smostafa@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261209125839.203681-1-smostafa@google.com>
-Subject: [PATCH RESEND v3 0/2] dmaengine: qcom: bam_dma: Fixes for unbind
+Message-ID: <20261209125839.203681-2-smostafa@google.com>
+Subject: [PATCH RESEND v3 1/2] dmaengine: qcom: bam_dma: Take a PM ref at remove()
 From: Mostafa Saleh <smostafa@google.com>
 To: linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
 Cc: linux-arm-msm@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, 
-	bartosz.golaszewski@oss.qualcomm.com, Mostafa Saleh <smostafa@google.com>
+	bartosz.golaszewski@oss.qualcomm.com, Mostafa Saleh <smostafa@google.com>, 
+	Frank Li <Frank.Li@nxp.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On Lenovo Mini-x Gen 10 (X1P42100 based) I am using VFIO-platform [1]
-to assign the QCE/BAM to VMs.
+bam_dma_remove() calls pm_runtime_dont_use_autosuspend() and
+pm_runtime_force_suspend(), which on a BAM with its own clock disables
+bam_clk, and only then writes BAM_IRQ_SRCS_MSK_EE and terminates the
+channels, touching registers of a block whose clock has just been
+removed, causing the board to reset.
 
-During unbind:
-echo 1dc4000.dma-controller > /sys/bus/platform/drivers/bam-dma-engine/unbind
-echo 1dfa000.crypto > /sys/bus/platform/drivers/qcrypto/unbind
+Sashiko(Locally) also reports, it then calls clk_disable_unprepare()
+on a clock that runtime suspend already disabled, which can trigger
+"already disabled" warning in clk_core_disable().
 
-I see a system reset quite often, looking more into this,
-that seems to be related to runtime PM, with those fixes I don't
-see that anymore.
+Hold a runtime PM reference across the register accesses and the
+channel teardown. Once the hardware is quiet, disable runtime PM with
+the device still active and drop the clock exactly once, balancing the
+clk_prepare_enable() in probe.
 
-[1] https://lore.kernel.org/all/20261024161902.2093581-1-smostafa@google.com/
+Fixes: 7d2545599f5b ("dmaengine: qcom-bam-dma: Add pm_runtime support")
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Mostafa Saleh <smostafa@google.com>
+---
+ drivers/dma/qcom/bam_dma.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Changes in v3:
-v2: https://lore.kernel.org/all/20261023101536.3965344-1-smostafa@google.com/
-- Rebase on 7.4-rc1
-- Collect Bartosz Rb
-
-Changes in v2:
-v1: https://lore.kernel.org/all/20261020180804.140766-1-smostafa@google.com/
-- Collect Frank Rb
-- Drop call to pm_runtime_dont_use_autosuspend()
-
-Mostafa Saleh (2):
-  dmaengine: qcom: bam_dma: Take a PM ref at remove()
-  dmaengine: qcom: bam_dma: Do not touch remote BAM in remove()
-
- drivers/dma/qcom/bam_dma.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index e62e411dc8f8..a500e518e149 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -1403,12 +1403,10 @@ static void bam_dma_remove(struct platform_device *pdev)
+ 	struct bam_device *bdev = platform_get_drvdata(pdev);
+ 	u32 i;
+ 
+-	pm_runtime_dont_use_autosuspend(&pdev->dev);
+-	pm_runtime_force_suspend(&pdev->dev);
+-
+ 	of_dma_controller_free(pdev->dev.of_node);
+ 	dma_async_device_unregister(&bdev->common);
+ 
++	pm_runtime_get_sync(&pdev->dev);
+ 	/* mask all interrupts for this execution environment */
+ 	writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
+ 
+@@ -1428,6 +1426,8 @@ static void bam_dma_remove(struct platform_device *pdev)
+ 
+ 	tasklet_kill(&bdev->task);
+ 
++	pm_runtime_disable(&pdev->dev);
++	pm_runtime_put_noidle(&pdev->dev);
+ 	clk_disable_unprepare(bdev->bamclk);
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
