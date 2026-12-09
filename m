@@ -1,66 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829685;
-	b=XMNd7Fs+hUhe/uVtPL0AUNd0qAekyy1Bv1RaVaeBN73FWqZw5dPiwQrOpBd09tu872sy
-	 nej5rtmo8giCVDlqicCdw/0si2gDZKMKLyiVswNrFdTllxEfy+b4ad1LKRprlM4T0wkG7
-	 PFOaAppoucG4KiOAikUuUTnRbcnaq9P6aQzhiBxyqvCLoHPV9gWDL1z0tinO3oECk5XRV
-	 NyuHQeDtCHYKUy0h2QcOWQIi/f4QQQEvJ9OjZtIrVztFi92ZEbfLbRwzdaaPf/jmzVmB7
-	 1x+C9jv3Ke9u+XnPdGjro3v9B76HO2YtoPK6EEFhGXp5FU49sC03YiEdY+VLJ/Uo2yg==
+	t=1796829690;
+	b=KAebtknoNnK3w1Q6D/v6m+7tnp5XwLljnuET1f88+N8gjpl7dyYdN+pUg1sq/pJfwSOE
+	 SbwDa8BmrOkyiB/mUcvu5fxudJJnzu2B//9vo+hpzGlhkRFlX9iR4WLDS7qzBhwZXNf/6
+	 Wbe0DcWVWJk70ek4kMZ3gRW3tQjexWNmsop0PcFo8IwU9chWqrcMwkxyJCW9FUaHikJZS
+	 pun7TroeZpXocKUUqtWkBybGc+ARCj3WotM/GPOkAVPNi7vltRl7BNUlPBwXnBz0rj7ho
+	 vTZ0IJnNrsqarUsSWzl17tSmWb4wBmQ6oYFP4QIKqe13GCP5Cfx5bAjMpT64781xPZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829685;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wlgL2YEy1cEPhnb/vX8qniQy00PIREZhCZmW3FgJYw8=;
-	b=f04khefJvx5S80yIn09JSIVM1hc3oW+5UYhTJsfhYcbq1PZPgdp8i66peUsIV5RQCiYz
-	 Aq1CM1IwjHNoq8jL5rMLNlR6zSN3xglDyYdhnOboqy0vjOmnEKqAmOwww1Yhc0EVpYctz
-	 FhSgCtUNJt6fmOz1vPsFQTqMAkk5kVfz1/fsB9BX2kLZGp1/VcMR3unbYjK38AVXVeROa
-	 R5xJY4/JeYmqrGCb7fq1bC5QNtX0Zx3z+ZRfYc43OttK5l9KvoE1zhXPmAE+ZGChSY/S6
-	 zQXi95WUIeb2HkVdcfAa6Rw0kQ54wVHVios06fJAGFIK28QLO85VVqNMNBKMmiRnRAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829690;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=8OAVyKWO8WqC5Fo9E4c6okGn1D41ZwRSix5nOX3w1YE=;
+	b=t6O2f/jnjHPZEGNc3na6BB3rgMZYKjk6lF87E26HpB90lcHNW5doWuVy/UYB49uQ6lco
+	 BJLYm1fYWJlxa45/RRMqtGWO042EL6e3QxD/VHRoUEINRE0s4MGTG+5M0zJmTsGiNY7yx
+	 OHfTwm7UKq38BwW9X6SLMKFIsDzdgPnISpVb8KLaeTt1xKUKHPC2FGOHkopaSz7ZNRPLj
+	 54dxvtqytwXhRUHOghhySjULRYOGtwS5ZtZbZAE7xMDMXz/EXhYArqnujGdG6SGb7c+XR
+	 6urT3O4T9GfZZCUmN23bMlLcMdCCvc16LW9wTlsV8ITVQQn+3hpNwN9YrZliCCQmCGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=4LTAIzSX;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciosgHYa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95ABD606A33B;
-	Wed,  9 Dec 2026 15:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95ABD606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F1EE606A31D;
+	Wed,  9 Dec 2026 15:21:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=4LTAIzSX
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jl00t2lHWz1XMG49;
-	Wed,  9 Dec 2026 15:21:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796829675; x=1799421676; bh=wlgL2YEy1cEPhnb/vX8qniQy
-	00PIREZhCZmW3FgJYw8=; b=4LTAIzSXtd1Y8OGyAhAldwDc2DFZBMw2WQfMfXlt
-	V8Kh90PQ6865rR6HPet2jCWBTJOiVZoaKg4R2aQFpmx/U4LPRi3csyVXOBEKQEMI
-	amNs5CTX6NW6D0ykSBeMh9m3pOAT5yG6pAWrwgSwz/q3/fd8KUdrbDHkYAdghUZK
-	TLv3aiIyaPr00gznokgUIhK/I6DomDHH+PXzCcDvd6kqTcCkpJ/jasTvvt18YHW0
-	bxC3gnl49kr6P/zGZi62ca0Am2yXErXLW+a7QLnP8gzVI2lXsRfN0l11pdtxt5wZ
-	Uk1X5qlb1mqlbzxeqN6uWvEiU0bQXEp37yk2MC5W250X1A==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id ScS2JkPmJOoo; Wed,  9 Dec 2026 15:21:15 +0000 (UTC)
-Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jl00p5vpjz1XMFwj;
-	Wed,  9 Dec 2026 15:21:14 +0000 (UTC)
-Message-ID: <ebed8090-0d80-472c-a848-dd09e2ef1727@acm.org>
-Date: Wed, 9 Dec 2026 07:21:12 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ciosgHYa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB7861F00A1A;
+	Wed,  9 Dec 2026 15:21:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796829689;
+	bh=8OAVyKWO8WqC5Fo9E4c6okGn1D41ZwRSix5nOX3w1YE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ciosgHYai1306sZGEaOpPSOO7vEHJMTZi2za1vkB+AhjnofH1NeSobLGVsvR72zyN
+	 icSnmw+VHNQ2awPkBdfUUQjp+kpOuOdaZZ6c2tIklNN3Z/7YDvB+suCSrT2yIF1Fh/
+	 ZikRAPTKkLjcIT/CPi94qK7jJXjfXFA/sTdk4QYn2yqU7rkK7hB96/ianA3T4+stUM
+	 7fqWSJKM5E8dsDyNfEuMwasRpbXW9wxcbIJpG/fmnguRtoOIFbfZ1rEhMnxCHzUcz0
+	 OWgs19qpKfy1DJR2UCHBCeXQTGcfyTk7JJW+8mCCHpKugovOY0n5nT3Gvgj3KloO2s
+	 ZvdVQ8w6AETsw==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Birk Skyum <birk.skyum@pm.me>
+Cc: Rob Herring <robh@kernel.org>, Jingoo Han <jingoohan1@gmail.com>, 
+ linux-pci@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <179181074907.22199.10556821368232442334@pm.me>
+References: <179181074907.22199.10556821368232442334@pm.me>
+Subject: Re: [PATCH v2] PCI: qcom: Power the controller down when
+ hibernating
+Message-Id: <179682968636.651080.18341563160762614720.b4-ty@b4>
+Date: Wed, 09 Dec 2026 20:51:26 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,30 +63,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] scsi: ufs: core: Support multi-run FOM averaging
- during TX EQTR
-To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>,
- Randall Huang <huangrandall@google.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Bean Huo <beanhuo@iokpp.de>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, Can Guo <can.guo@oss.qualcomm.com>,
- Peter Wang <peter.wang@mediatek.com>, Kees Cook <kees+treewide@kernel.org>,
- linux-kernel@vger.kernel.org
-References: <20261209062318.3749399-1-powenkao@google.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261209062318.3749399-1-powenkao@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On 12/8/26 10:22 PM, Po-Wen Kao wrote:
-> Single-shot RX FOM measurements during UFS TX EQTR can exhibit
-> run-to-run jitter, causing suboptimal TX EQ setting selection when
-> nearby settings have similar eye margins. This series adds configurable
-> multi-run FOM averaging and full-precision FOM sum ranking to TX EQTR.
-For the series:
 
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+On Mon, 12 Oct 2026 13:12:31 +0000, Birk Skyum wrote:
+> qcom_pcie_suspend_noirq() leaves the controller powered when a device
+> below it cannot go to D3cold, and qcom_pcie_resume_noirq() then carries
+> on with the controller as it was.
+> 
+> That is fine for suspend. The same two functions also run as
+> freeze_noirq and restore_noirq for hibernation. Devices are normally
+> still in D0 at freeze, so a controller with a device behind it is left
+> powered and the image records it as running. That image is resumed
+> after a power cycle, by a kernel that may never have brought the
+> controller up.
+> 
+> [...]
+
+Applied, thanks!
+
+[1/1] PCI: qcom: Power the controller down when hibernating
+      (no commit info)
+
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
+
+
