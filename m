@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796796080;
-	b=zuOv0ItXfeNy3eIdDtFTc9+agGw+ji5W4uDhhFXs0dPidp+E7jSTQa59/UCmplW2Pw/C
-	 yJh/1M895Yu2ZJSaDmgOoiIPQs/FP7N6n4YfdmD3uywby/1PdFt+yeTBwt6u7smJzQ0jV
-	 akXPGb7SMMuouXA/UOqdhaoel72RQf3DHbYLyt0jMN2HUm7Yt82Kfw/W9QzRbXqPeP1DD
-	 ehHw0N1aJruEaRg5H02WejXKg+0/ok9F5+4HgsP3cpHGIL83LC9wTEaWw01fHyICeyxte
-	 gc96Omnpo0TvaM+cdu0hW9jMGOksgOYYHBoO3FPw6pfqK9z+og6ajch/Vf9hca945Eg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796080;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=fuBUjd9HwvN2ddomYxjJQL/MN/K32q005Al2dTWFpkU=;
-	b=hK7fsumNibidRAXH01tsWLBnMeKXpTBXP93H2iFWRROUp3JIkyztLewW4cakiCIsflIT
-	 GDspeY30mJLrK7huAY00H40UUwZNHQvyxDrU3peI1dFq1LAveIalcTI0Vn+U4v6vqhhwZ
-	 6+sxSMpoXsgWpzWinZNTt3fcb8fHDhoJg/nEP9dXPmVR39jAufc2L+T/vDjav6bbjRTPG
-	 +KS+8/u+UoKb9F18vff5kcmT/dyyEiF+X2gjdthNrW42OCZw/qaT2Cu6N19CbHltQkzho
-	 oxDOYoZq2pUb4MxIGhJeQd8GCWwR46bw6+EK2hb6pGo00LGbspeG0XWvMkePtjnRpIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUpOjgiT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796796226;
+	b=yxKfI7MmPpH205ihOvnU4+BWfb343VtQpfDJXhKbgsmIDMhPGJPebI/kl+7kJjnnzFCe
+	 8Xe2sj04Q7uBlwmeKv0EW8x8we7w19tz5s82ovePyX5rdoNPgDK7WzOogL75efr79iW6J
+	 Vffz+67kBM98/L7LpJW0l8C+tnsm0Bv1deGg1qqM2Ca1zlnX1PRIP6Kifv0Gx4lbp4U7N
+	 QBL0mNyZuAoU9DfdnTP3BejSCa07MyWm+3ibtLBuhK6E6ELPTiFVySahFhgAOYqp8HGDJ
+	 q+zRmQv2dy7ifrDpEv/0jFxm66bMigbnGA2DcKDsQFh6YnY+IDg2Bx/zWXI6Um5eGOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796226;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cY/evqMf9U7gDOXtmfx49m9A8OCS3bxISqbnScarhaQ=;
+	b=z6ygWm4mcrDbNhj6gz/8iquZtwytTFn+4ix11ahurGB5LlGRh+KsaUpp0ooSxgTkP52R
+	 a2ZdQXvOw6z7F7rf4mTM7KvfiW8fiHIhzoplHavfSk7zetfBKvO2txIE2EKLgulDOidcq
+	 TqJ4QjjBWgAcr12vzrNflpcNVoWcC77598eJ5Qd5wP3XHnpoqbR/8FCcMZLAcmmqUDNg9
+	 5Cumtdzq5MnG8Mdln4ZnVqfiDo6WLlvMpyVPLU0mrn+JLOqKRP95K3b7DWii1PIwIiFBE
+	 RAWFQaf5LFsuwvjOgKjZ7GjtR476WqyI2PDF44TzRJEFL+9xiAB1JZrKvHv4clWvYFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fbDaD2ws;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9B19606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:01:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E977606A31D;
+	Wed,  9 Dec 2026 06:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E977606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUpOjgiT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796796080;
-	b=An9aNbJKfKRcpLnlvHMFUGv0xLVLPOpKV6VppsEGnuLBsN7h39IZaXb07+je/HTE3lRd
-	 PviE6eeFPs0STax/eZQ/kUhROHdQ3oWp30L6yxnMUOA+Qtk8fbH32MLljjTbjCXnAU3Cs
-	 iS9NNu8yECjzJeb4ujoRv3hZqdTJs/LOvLXjBrpw5CkwpRGp2r3UFVAzN7ts+dtgJbAqX
-	 fLhFPmgK2gMJmTvcpzT4ElmdZMiNY24CNyoUOzdLBMZgPWs0r8tQ4o3JEenJRTqRqGgjW
-	 Ic4Z+LuY8A7ptQPZKjvM8VkA/YFq2KS03C7M9or18JHqqST0jaCZRtBkdCE8ymSYz+w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796796080;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=fuBUjd9HwvN2ddomYxjJQL/MN/K32q005Al2dTWFpkU=;
-	b=2VwrqaVlVMWBdPphTKwIFbkNKpXhYcoeefY4Cxpxr6wULZdVYMRVRtrxN69j23YjGAyO
-	 4HE2eBOnHiY5WqChoMQY+jxdfy5XjEZjXpFfYDkX/QmlbO0VES3u/aLnS6FrED/1BV4qi
-	 eTE0kkWYuC9rJZ6eUc9U13BreDjVD7Rb0aSVTYVIbO3/ZsG6vpxb1+nWGkqxHboWVqAew
-	 0jFFWbez0w6EinmNI/QeTnDGjWHnCOWAYtfByy9z+vonYdGIrAVybd4uBpglnPz+74wBV
-	 /aUh7FGzp02DBgNE0DdoJ3rXwHqh8Sw9PUwICTSvcbUaH0kSp8tMdbX6OqaqXAzDvYw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B8F9C1F0092B;
-	Wed,  9 Dec 2026 06:01:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796796080;
-	bh=fuBUjd9HwvN2ddomYxjJQL/MN/K32q005Al2dTWFpkU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nUpOjgiTNQV+mlXClPHFpfSXeoO+fdWSsvaUFcb5OoG/JTTxsB1TmU9X71i3sAKBr
-	 8yh4Q9L/+h1bNoZn2ADT8rMXvo1Dq0ZNXZcd9AKoSjJiSKYNa+jHQABu3N8W+Q6zf3
-	 YhP3xu8EiNB0SGzHByD7iujZyfWW0k7PQuo6tV1QNEA/IkvLBN6Xi2HOqA37puIuiv
-	 +JgIw8ZdHhEGMioJgDGG19gpjByNogQ36xd0bsCEkykks4pSBA1PTKGrjojQhV/3qh
-	 jFL8T643OlfUPCHEufGu4UaV3x6QumYde2cEyA0QMMPHLMkw9aULA8MH4NYl2slfDk
-	 nBAwX8nlttxBg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 14E1F51744;
-	Wed,  9 Dec 2026 06:01:19 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Wed, 09 Dec 2026 06:01:17 +0000
-Subject: [PATCH] extcon: ptn5150: Put the orientation switch if getting the
- role switch fails
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fbDaD2ws
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796796226; x=1828332226;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cY/evqMf9U7gDOXtmfx49m9A8OCS3bxISqbnScarhaQ=;
+  b=fbDaD2wsGZVF3OZDKaU71qAVj+NFzRS4COVPAITZJIXcBrbiyqQNOgyx
+   ZyI5gH/jPs0b359iPHO+dgdEb1d71Ey+pH6a8ER+z92tJMIblY/fBxAnp
+   gKPYqLhv5x29VMF1MSFKoqikiAddmnnHmbspAMb5JbRDB97T/ACpbPV5x
+   OlW3et+8RsaVl9eJC8Fz2r5Ee9E0t2inMyQRwFLgv0vGnvXJJay0t6PIu
+   JS9FPSZ14XQ2gB0+4GTIn7CX91TQnltbo2itoPWNDdI9oSms60hBFyUPR
+   SGjvjOZIF0LOenv37MNNruXJccxTiTjub9rezRJorhlHEM0hqbrOs5PST
+   A==;
+X-CSE-ConnectionGUID: LLpf7W8gTk+6rvPpJN0BDg==
+X-CSE-MsgGUID: 48gABqIATM6keLDyzk6g3Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5663244"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5663244"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:03:46 -0800
+X-CSE-ConnectionGUID: WAAMz7LnRBG/g7U1yXxiYQ==
+X-CSE-MsgGUID: 4lFLkoxLQrqwcnDt1f53aA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15781631"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa010.fm.intel.com with ESMTP; 08 Dec 2026 22:03:42 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 476B599; Wed, 09 Dec 2026 07:03:41 +0100 (CET)
+Date: Wed, 9 Dec 2026 07:03:41 +0100
+From: Mika Westerberg <mika.westerberg@linux.intel.com>
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>
+Cc: Mika Westerberg <westeri@kernel.org>,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Sven Peter <sven@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH v4 04/14] thunderbolt: Encapsulate router device type
+ checks in switch.c
+Message-ID: <20261209060341.GA210128@black.igk.intel.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,92 +91,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-ptn5150-v1-1-c29577c25468@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAK3uGGsC/yXMQQqAIBCF4avIrBPUUqirRAuzqaaFiVYE0d2zW
- n7wv3dBwkiYoGEXRDwo0eozZMHAzdZPyGnIBiWUkUrUPGxeSy24NlWF1rhBixJyHSKOdH5Pbfc
- 77f2CbnvncN8P/u34/GsAAAA=
-X-Change-ID: 20261209-ptn5150-5644ea6cd503
-To: cw00.choi@samsung.com, krzk@kernel.org, myungjoo.ham@samsung.com
-Cc: linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796796077; l=2477;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=HGoX0okpfKqJHP39NnJFvrrxv+VdKyBo/O8YqJOVSHY=;
- b=7lrUaKROUXOyPHNVBh66N1Y3N2n4hvBSJB1CHGfGMi4Oyl3FfFrnmkPq+CTa2tKSmkmOj5aFr
- MRwlUZ5ySn6BnVQUZj4EdWOjIKbYkpJgIBq6+N7H7UF6z2IqYtaKpVJ
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi,
 
-ptn5150_i2c_probe() gets the Type-C orientation switch first and the
-USB role switch after it. Both are released by
-ptn5150_work_sync_and_put(), but that devm action is only added after
-both lookups:
+On Sat, Dec 05, 2026 at 04:33:29PM +0800, Chunfeng Yun wrote:
+> Currently, tb_is_switch() and tb_to_switch() are inline functions in
+> tb.h that directly inspect dev->type == &tb_switch_type. In addition,
+> pci.c has an open-coded child router lookup in
+> icl_nhi_is_device_connected() that calls tb_is_switch().
+> 
+> This directly exposes the internal struct device_type tb_switch_type to
+> outside files. In preparation for modularizing PCIe NHI and ICM support
+> into a separate module, this would require exporting the internal
+> tb_switch_type structure to avoid modpost undefined symbol errors.
+> 
+> Encapsulate router type inspection entirely within switch.c:
+> - Move tb_to_switch() out-of-line into switch.c.
+> - Move the child router check from pci.c to switch.c as
+>   tb_switch_has_children().
+> 
+> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
 
-	info->orient_sw = fwnode_typec_switch_get(connector);
-	...
-	info->role_sw = usb_role_switch_get(info->dev);
-	...
-	if (IS_ERR(info->role_sw))
-		return dev_err_probe(...);
+This is great stuff. Few minor comments below.
 
-	ret = devm_add_action_or_reset(dev, ptn5150_work_sync_and_put, info);
+> ---
+> new patch
+> ---
+>  drivers/thunderbolt/pci.c    | 17 +----------------
+>  drivers/thunderbolt/switch.c | 33 +++++++++++++++++++++++++++++++++
+>  drivers/thunderbolt/tb.h     |  9 ++-------
+>  3 files changed, 36 insertions(+), 23 deletions(-)
+> 
+> diff --git a/drivers/thunderbolt/pci.c b/drivers/thunderbolt/pci.c
+> index 11543bcb5634..c1f9ed93c364 100644
+> --- a/drivers/thunderbolt/pci.c
+> +++ b/drivers/thunderbolt/pci.c
+> @@ -324,21 +324,6 @@ static const struct tb_nhi_ops pci_nhi_default_ops = {
+>  
+>  #define ICL_LC_MAILBOX_TIMEOUT	500 /* ms */
+>  
+> -static int check_for_device(struct device *dev, void *data)
+> -{
+> -	return tb_is_switch(dev);
+> -}
+> -
+> -static bool icl_nhi_is_device_connected(struct tb_nhi *nhi)
+> -{
+> -	struct tb *tb = dev_get_drvdata(nhi->dev);
+> -	int ret;
+> -
+> -	ret = device_for_each_child(&tb->root_switch->dev, NULL,
+> -				    check_for_device);
+> -	return ret > 0;
+> -}
+> -
+>  static int icl_nhi_force_power(struct tb_nhi *nhi, bool power)
+>  {
+>  	struct pci_dev *pdev = to_pci_dev(nhi->dev);
+> @@ -435,7 +420,7 @@ static int icl_nhi_suspend(struct tb_nhi *nhi)
+>  	struct tb *tb = dev_get_drvdata(nhi->dev);
+>  	int ret;
+>  
+> -	if (icl_nhi_is_device_connected(nhi))
+> +	if (tb_switch_has_children(tb->root_switch))
+>  		return 0;
+>  
+>  	if (tb_switch_is_icm(tb->root_switch)) {
+> diff --git a/drivers/thunderbolt/switch.c b/drivers/thunderbolt/switch.c
+> index d22d8db8f890..0388c20c574a 100644
+> --- a/drivers/thunderbolt/switch.c
+> +++ b/drivers/thunderbolt/switch.c
+> @@ -2397,6 +2397,20 @@ const struct device_type tb_switch_type = {
+>  	.pm = &tb_switch_pm_ops,
+>  };
+>  
+> +/**
+> + * tb_to_switch() - Return a router pointer from a device
+> + * @dev: Device to check
+> + *
+> + * Return: Pointer to &struct tb_switch if @dev is a router, %NULL otherwise.
+> + */
+> +struct tb_switch *tb_to_switch(const struct device *dev)
 
-If the role switch lookup fails, the reference to the orientation switch
-(device and module references) is never dropped. If the orientation
-switch is available but the role switch is not registered yet, the role
-switch lookup returns -EPROBE_DEFER, and each retry can leak another
-orientation switch reference.
+This should be without const because we return non-const pointer.
 
-Put the orientation switch on this error path.
+> +{
+> +	if (tb_is_switch(dev))
+> +		return container_of(dev, struct tb_switch, dev);
+> +
 
-Backporting this fix requires commit c5cc8c44b7ae ("extcon: ptn5150:
-Avoid IRQ vs probe race and drop mutex"), or equivalent IRQ ordering,
-so that no IRQ work can use the orientation switch on this error path.
+Drop the empty line as it was originally.
 
-Found with a static analysis tool and checked by hand.
+> +	return NULL;
+> +}
+> +
+>  static int tb_switch_get_generation(struct tb_switch *sw)
+>  {
+>  	if (tb_switch_is_usb4(sw))
+> @@ -3904,6 +3918,25 @@ struct tb_port *tb_switch_find_port(struct tb_switch *sw,
+>  	return NULL;
+>  }
+>  
+> +static int check_for_device(struct device *dev, void *data)
+> +{
+> +	return tb_is_switch(dev);
 
-Fixes: 842546c56345 ("extcon: ptn5150: Add Type-C orientation switch support")
-Cc: stable@vger.kernel.org # needs the IRQ ordering commit named above
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Based on extcon-next, where the IRQ is requested after the switch
-lookups and the cleanup action, so no IRQ work can use the orientation
-switch on this error path.
+Should we also count for XDomains, does that matter?
 
-Compile tested on x86_64 (W=1, no new warnings). I don't have the
-hardware.
----
- drivers/extcon/extcon-ptn5150.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> +}
+> +
+> +/**
+> + * tb_switch_has_children() - Check if router has any child routers connected
+> + * @sw: Router to check
+> + *
+> + * Return: %true if there is at least one child router connected to @sw.
+> + */
+> +bool tb_switch_has_children(struct tb_switch *sw)
+> +{
+> +	int ret;
+> +
+> +	ret = device_for_each_child(&sw->dev, NULL, check_for_device);
+> +	return ret > 0;
 
-diff --git a/drivers/extcon/extcon-ptn5150.c b/drivers/extcon/extcon-ptn5150.c
-index ef8daebd7bb8..5958cedf5b88 100644
---- a/drivers/extcon/extcon-ptn5150.c
-+++ b/drivers/extcon/extcon-ptn5150.c
-@@ -331,9 +331,11 @@ static int ptn5150_i2c_probe(struct i2c_client *i2c)
- 	info->role_sw = usb_role_switch_get(info->dev);
- 	if (!info->role_sw && connector)
- 		info->role_sw = fwnode_usb_role_switch_get(connector);
--	if (IS_ERR(info->role_sw))
-+	if (IS_ERR(info->role_sw)) {
-+		typec_switch_put(info->orient_sw);
- 		return dev_err_probe(info->dev, PTR_ERR(info->role_sw),
- 				     "failed to get role switch\n");
-+	}
- 
- 	ret = devm_add_action_or_reset(dev, ptn5150_work_sync_and_put, info);
- 	if (ret)
+You can get rid of ret:
 
+	return device_for_each_child(&sw->dev, NULL, check_for_device) > 0;
 
-
-
+> +}
+> +
+>  /*
+>   * Can be used for read/write a specified PCIe bridge for any Thunderbolt 3
+>   * device. For now used only for Titan Ridge.
+> diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
+> index e86845762e22..9158b8f3580f 100644
+> --- a/drivers/thunderbolt/tb.h
+> +++ b/drivers/thunderbolt/tb.h
+> @@ -862,10 +862,12 @@ int tb_switch_wait_for_bit(struct tb_switch *sw, u32 offset, u32 bit,
+>  void tb_sw_set_unplugged(struct tb_switch *sw);
+>  struct tb_port *tb_switch_find_port(struct tb_switch *sw,
+>  				    enum tb_port_type type);
+> +bool tb_switch_has_children(struct tb_switch *sw);
+>  struct tb_switch *tb_switch_find_by_link_depth(struct tb *tb, u8 link,
+>  					       u8 depth);
+>  struct tb_switch *tb_switch_find_by_uuid(struct tb *tb, const uuid_t *uuid);
+>  struct tb_switch *tb_switch_find_by_route(struct tb *tb, u64 route);
+> +struct tb_switch *tb_to_switch(const struct device *dev);
+>  
+>  /**
+>   * tb_switch_for_each_port() - Iterate over each switch port
+> @@ -895,13 +897,6 @@ static inline bool tb_is_switch(const struct device *dev)
+>  	return dev->type == &tb_switch_type;
+>  }
+>  
+> -static inline struct tb_switch *tb_to_switch(const struct device *dev)
+> -{
+> -	if (tb_is_switch(dev))
+> -		return container_of(dev, struct tb_switch, dev);
+> -	return NULL;
+> -}
+> -
+>  static inline struct tb_switch *tb_switch_parent(struct tb_switch *sw)
+>  {
+>  	return tb_to_switch(sw->dev.parent);
+> -- 
+> 2.45.2
