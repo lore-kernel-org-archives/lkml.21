@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796846718;
-	b=p7Ug9UoPVDcRlxxR6HyyY0Yb2FrHahPT9cGlGM0/gd6giVGC2KGps5L6JRzHfAQWX7ei
-	 79dHWSSp0W2L7vJRK50+Jd6tUbBuB8urmWjZ23NOvXDHJYIpsGVXPyAwDOaGHvZshMMDL
-	 H4dL6VBNP6s+qrBeo6VJYVVXH/57c/UgFfZSBjIZEz87YxBN1qP5QN+te4/RZGwd+Lmyp
-	 jKaephuOFA6vNqbjrEMqdWMIQ+jcT7peoy4+ED4VMGZcfGxUvIrwiTfApoAetFWP/0tcp
-	 7JOIx74HHj8wutg0wo3eqbYMIO+TZcLI/GR4QUPI5pkU2ArmbadUFKGvqhGDHm2ExLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796846718;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796846774;
+	b=EyjfHP566DMssuTTJXg2NWxYKliCWF2ah7DwPdqOuGBCzKzkKVne5FhBr5MHO1xATSDS
+	 GP+g+IXE6VbJ2dTWY05CmBsod4W5y46mwm+xqKMGFBF63fTXG+Yk7xtT49+HXpTRk455q
+	 EOp+ngGjx5v9M4sI9a+O0YKYQ30iiO+fBalmtiUObNBvqnNuQOtZQGvyYQbNACQtXgON+
+	 YlrVO+UpT1J954ZXQ8qa4NNnIlGw1ivcWeMej6PGkmxQzbjf3+3Xl9KS/JbkCezR9txp7
+	 NbW4HqnrhHQzxbCsVADiLSVnrUxozVNUhDzlNRXFYYV4iW71XXprTWOeSFz8iYbc4gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796846774;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LCYkQWN2QeFVXSqecv6GegpT+6JDCaaUYQ9Dv5bzdkU=;
-	b=mSsY5F9rmH6Qj1EVQ05FbZYajE3BrHgbWHlNIh0SYRDIUXaNTbouPUjUl1znir1vK9Ji
-	 VT8V0SOD+gLF6FpYLzp+d0525K4t1kJoZ6PCKb4GxUc7/h0R1SitdRwICesoPFcVOygaD
-	 PUACecGoNrG5Jat5jRJsxq/tDBN5LrDSfuaKQftZM3xnl8hlgCZul7ywwdwKnC6PL3X6F
-	 aaT8jD7GCMLkMcYudYTVPiqdbMAEImG1OkpDZNQlQsDSdlEp8+IrnTecct1hx+ad0QXz5
-	 C43QFHNLmqsPVAjKijgR8AbVHajtKpCPlwVH32T/N/giXqrXGCU7v7q5+pxZL22YZpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bolyki.eu;
-	spf=pass smtp.mailfrom=bolyki.eu;
-	dkim=pass header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=TuNi1QoI;
-	arc=fail smtp.remote-ip=209.85.128.176
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=L/jHpyCsQLXGRCxrF3S24OcfwBQ8lDD6cgCesdX6xEY=;
+	b=5ntuHLdXAjNoB44dtni4HwiRAnXFQ5j+N7FAf2UNE8C/lzGpYjjTlN5DsY4EL7+aKlSC
+	 KmzvQgiw3RPrrgHE9Np6PHaawgQHPdWX3k9TPPDoN1BOLKMOaApoQaTo6viYReRfgiXpX
+	 USB3dIWOEPyo+bI84mNWg2TppadVbUdf6mp7ZB0lBHyxh9GNlEbhY/WBf3+yTZ/zJeNGE
+	 ONb2bPvNzSzrh84ucUlo/45S/uuTbrokQ5cbLYVOiNtwUHnSSHkJIwyshGrnQeMSsswLh
+	 5U5BuafrynYY4Yjm4CybuqS5JsSTWKBM+52WOjOJn7PrenO1/zhoJPOtMhZG9/6fIbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tRfeYUI9;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA43606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA43606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bolyki.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bolyki.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25C1606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:06:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bolyki.eu header.i=@bolyki.eu header.a=rsa-sha256 header.s=google header.b=TuNi1QoI
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4e18369c8so8378877b3.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:05:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796846717; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NO7XdwuLv4D2byApAbxmaEN6B6P+8xboG4hsVKT98XnaHnw/9v6zuu7pWdV9R2ZCM+
-         q+jVur23uK0CxQbhVhBVX6hHxL3cY9MqBPWQl2J8W+v6wQEnjbalPoCipzP6dwfc7b0n
-         dNdt2jzsv9DoS4HcUWZ6vQzKD8QSqWGAoJ6Iy8QCa0yfIZnQS9PTXqKpJa6iFbhufyI4
-         4Klmzl+nFRYmIYRzYW+TiqR7bjr/JIECmBF3tBSKXlvrNplpYBzLvvem8k13wLWCmTv/
-         lHRrdWIGEhPeH2lf7qRUEaBwCtG3flqP+si1csFkHyhlKm7izj+vTNzFqPjTxbdQahCt
-         Kjog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=LCYkQWN2QeFVXSqecv6GegpT+6JDCaaUYQ9Dv5bzdkU=;
-        fh=87SvYzLXxIw9eaqT2qk/rl12XWyoL84TwBc2TG6MtoM=;
-        b=C8zUrYl6W7d3Wc8vyshDyOFvGZyQ1Stz0l1dVoE27+VHF+n8fyepE5W6tjPqycpsa+
-         Pgg9jwse0oF5GZA0LGkeMArYddCoOGq8rXfHPgh7Us09PBOCt7+F63qu5KC4Cv3DbKr8
-         ZsSYw+ABvzikwyTl/y0spNBSbw+m7k0wkOWqPltItvuVVKhOgMq7RSjJjunYWs4IwzcF
-         CQ9zW4jd4YmVaEzABRJsaLn/Phyct0lAlLD6aOTe4gzW/IZ9N8XtXio0t4qFXyzqSUlT
-         CdcmPBgJaKfwmBBQ/nKfxYxyv5BbVbyaQHla4v90xF4qF/bARlaslA89xPznFKC04TWA
-         Z8dA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tRfeYUI9
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b049886bb1so8179501fa.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:06:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bolyki.eu; s=google; t=1796846717; x=1797451517; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LCYkQWN2QeFVXSqecv6GegpT+6JDCaaUYQ9Dv5bzdkU=;
-        b=TuNi1QoIfFr7yoE6YBdHT+Roy5X6P0tyR8WopdA3tdqMdU6feYOylm7zvMKEKevBg0
-         G1r+I/yeuT8gQja4qFsPoqjNLMdUyeymBUMucNXKcSCE9SFWoXlP5hD98XFE9uHkbHV5
-         e8vTibaPj03vsp4bjDwNaGax2cGtFSfjGuRbWDTPCJ+Hz2Z9o3yeEQTyDE1c5GKHYzzo
-         J0BHSwmJym/+Tuv48FzVf4aDTtLoGWRnOiH9RrFeqLOLL/tK7SjmwqW+zzjORHVnigb0
-         HapZ108NSgYO3i85i/qV+ievUi1dPvkYgtGXd1ef47HQwO+GSrHPikrqJyM4/QBtRHpG
-         G5mw==
+        d=gmail.com; s=20260707; t=1796846772; x=1797451572; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L/jHpyCsQLXGRCxrF3S24OcfwBQ8lDD6cgCesdX6xEY=;
+        b=tRfeYUI9+Vo+kMqbMYLPxGGYLGvWqrs2frwL/zK5jsrdOtH2n4kAcvVvAJd07KPK/M
+         p5ltTuzGbxWjzIS798LnllvXbUaoBVexE4YxIcd9Ibx6jQIn1RtuvH9oX7tuY1ixHdPW
+         qMOmewTAnyrFZH818QmAaNNgkSoPcq+hFXgDWwyUG5DSGw9cK8N1w7iC/waGV5T1yFVO
+         sH5+VvDyoNyVn1sV8suf2ypO6NjWSWdGw5i/1bsqKVxAdefiDvzvJVbe7gzu2LwCMdpA
+         cYDN0HavQGLrCnqqaPgvRNHRuV9XhELte1yaW8ZgWx7AAdI8D37owGNTc5Wo13d8UZW3
+         cOrA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796846717; x=1797451517;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LCYkQWN2QeFVXSqecv6GegpT+6JDCaaUYQ9Dv5bzdkU=;
-        b=FsSg/lbn2SYq8hmLP3XU7s4fh9rgQLPVuVkjYaF6XI2RrJvvhJl8WFim66lQHRVeDn
-         dwYSW8lGjyKkJY8rGp7GQNoctKzbP3YdOKLukA57N2ANXCR5yHJjqnmeSomwTIj2Hwrr
-         LJpJZgOU9Ge5bYp/X3w0/G7XaJvudacfBVMykgJjS9gXEnuT6Qy6YGCpA10QyXqZ0jI2
-         tIH9yTO7Ioq71fp25JJRVrzgv86RTiGra5GfWm+Vw3RN+ocvh5npWX77GkzKQRqO9FVd
-         5pgGWDxx3cbL5OjfpmendFBREvwYqzVdT7pqE+nzCclukrk9fBhC/xQ5Z0jxtJXKzevH
-         xnpQ==
-X-Forwarded-Encrypted: i=1; AL+hErELar0qAEr/mRq1cVdIRGzbHLMOWoUPgc3DKpJytP32Wh+i/VrLiaU35sXrnu8wGuOUzWWE6t2iZRXH4S4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/eKn7Fs9lANno5mRU/uE6jgCQPJwldP6prtui+8DqIY1rvKTkT
-	LEZ3iDhDvhJOEAwZM/s3SIkwIxc2UNGvXvxh6ln7ZpXUH6a9rzBBBKGecxG3K4QeP8KpdPO+bhv
-	fswGp4E2SdvMDOmXP5gCq15QpJ3oeYZxabNbxOwz2qKA=
-X-Gm-Gg: AZFdTZfQTM6Pb7WATk/3zk0ywLrO0VfWrI9JSU9qRndX+0ykqgIdXTvwk4VunH/HFmi
-	nTJJuI5WQcPQ4hshxmbpQ6ov1Q+ICY01XOjcH345J2QBVyirYsHHhFQ8Fg7te2eRQojRkcHV6qR
-	861GvrB1eCy2JQCdXjbglTMieJyCCIk2E/xnskTzxX0sTNyw+cuYr8aGK3CTpJjBkSVuTz+49gx
-	EX9dyrD8c7+ebPG0wJJCyCqw4uTI/qvXwvpdSq9oaAVrUW9Tb5H/pdrE1iOVbniLwBXaOsaupKe
-	Epgma/NuaewzvuWMAtYx0ASFI2T2hTLheALx2LvELySm4RcEWpm1pNLKI+Fm/VaGmovREyjH1jl
-	0Gu96jXWthJZKWbTtq3g419wdl2+se3PkXBW5nt/Rh9NJRvpra70+ny2Bu7T/9rx6ewvkb+uLDB
-	JhP8u0p60eiwpD/6bf9I0yPZe3wKp1110bYkuAow==
-X-Received: by 2002:a05:690c:288:b0:8b5:5da1:618e with SMTP id
- 00721157ae682-8b735a95d41mr14553707b3.30.1796846716752; Wed, 09 Dec 2026
- 12:05:16 -0800 (PST)
-Received: from 726680399651 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 9 Dec 2026 12:05:15 -0800
-From: =?UTF-8?Q?Gy=C3=B6rgy_Bolyki?= <bolyki@bolyki.eu>
-In-Reply-To: <20261209111108.136545-1-ampr.mhd@gmail.com>
-References: <20261106200423.37769-1-ampr.mhd@gmail.com> <20261209111108.136545-1-ampr.mhd@gmail.com>
+        d=1e100.net; s=20260707; t=1796846772; x=1797451572;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L/jHpyCsQLXGRCxrF3S24OcfwBQ8lDD6cgCesdX6xEY=;
+        b=QMfm3YfjKWRabR3CtuPm2qLMDjvgtMVq2NLT7HyJg5UjztyO9fye5bvou4eWkfc1r3
+         E7Nmf/Yf9287TwcGks/M+5aAz/YjY+/yjwY6dUlbbUd1szF5YjpwGrHHvakv157WKARl
+         5/OUNMQ3AoPgktSb3pXghEXwUmkW6bSOwnvxIxfmS44MCMOyTSwg52SZfS0r4LICbkQI
+         JGAuPytR6oh87swrTXhspUDqV9UfhcJg/AVy5uSj73ZwoZxpr5b98VORkgLpFvbPEjsg
+         gmEWT+DAZeIMQGZ4crIv9PMG8SLuL2Rz2qF//hRFJ+Nr6Qfb0IbFwpY+sOc8T/QtMc0w
+         +DkA==
+X-Forwarded-Encrypted: i=1; AL+hErHg9qlZrvpL4wbTqnLODRYZHruYD4xvtRSkRho0lArFOp/Ct++wMJ8tguIdGHvbmmWaO/w/vEtUqfU5hbs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTX7obZw2XCK3Ij5Qxf0eUx5t0wBF+iefERcYflAwA8MQ1k8PD
+	8TIXSW2q2JBhe8p4ZA0oe1XBv96wAX54CwEXyE/JAeJR8/XgxzaEqTPdbCoCT8lG
+X-Gm-Gg: AZFdTZc7KKO22/JT6xRIwabfY+HHoqSEnENnz83mFvS/GV85Jr0SuLxC5aJPBRWnKQ/
+	ODRHXCvHmJnq0JcbAV7Jlaq9Nr5ur/PEdU313ei22b5tehbNsyyvEUFZJ1KJObGBZvOQ8inPbLE
+	tfz8PXch23c6RZ8lR6aqsLysGmUr9BP5xik5IqNsZdEXxX2oP6S/sw0kXPp6KAe4BYBT9OwbC4F
+	rR8zoe0kRuszl+3WS4MniTNB1TK6sSIalZuJb9uwyzNoP3eMLghRi4/IPVPJB/usu3PeIJhxRBP
+	TTXB6JrdNsNiUDXZvrPdTgETYY1vSCmRrqtR1wY5s8aYoltgm4vjvVUQn4509kEJO0B2D7AGH4P
+	NbxeopmOJkDMv3OmyIjknsiQLM8MRgD0ml1tChdfDEftFy1X+hUah5LntNeifv+nnoeeFlIk3jm
+	hiXn2LBKLSgZci92odUajbdE1+tTtQPbfJqkHgOYd4Rtvoz26H4pJDDYTAgc84GCNKUgnH2/ATq
+	Laz6kPgb276deBotlhQEEgbCC0FgUA4IYwZLURYln7ik4zT1in0+CJNNWoo3DuZL/p3j6nU3r8O
+	LjBp3ieP4C32BvTrnpurfvGiDHO2WT0w9qUGPCmOpXH7esd/DNHuFpb7vm/AD71QKkOqi1myMxm
+	E0y1rZKH0uY4dw0hWztgI3qke47cd/CO5EAGWNr3mrXih5HtWwIPcFpeCFSH7aNiwjkRU8+JhiH
+	Iq2E5pluaTbdZW64owVxZev53I5En3IT4=
+X-Received: by 2002:a2e:b88a:0:b0:3ac:e4cd:d824 with SMTP id 38308e7fff4ca-3b044a76773mr8805681fa.25.1796846771662;
+        Wed, 09 Dec 2026 12:06:11 -0800 (PST)
+Received: from kompukter-Systems ([193.25.177.41])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b045851822sm6073271fa.19.2026.12.09.12.06.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:06:11 -0800 (PST)
+From: Andrey Derkach <gabin278@gmail.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] misc: fastrpc: Keep compute-cb devices across channel removal
+Date: Wed,  9 Dec 2026 22:05:35 +0200
+Message-ID: <20261209200535.4083406-1-gabin278@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com>
+References: <20261201084430.398721-1-shengchao.guo@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,25 +105,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 9 Dec 2026 12:05:15 -0800
-X-Gm-Features: Aa3M54pa8EvnNUPZa-in3KO1Bhti9Pg7DwHpDIpKpGgIToPZ6mK_T5LCsGUZLzk
-Message-ID: <CADaX-_aM_ExC6WH_0qvhet_W0jKn_4zO2mrP=BPOeMCxYB=jXA@mail.gmail.com>
-Subject: Re: [PATCH v2] pkcs7: Return -EOPNOTSUPP for data-taking algorithms
- in pkcs7_get_digest()
-To: ampr.mhd@gmail.com
-Cc: dhowells@redhat.com, linux-integrity@vger.kernel.org, 
-	keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Muhammad,
+On Tue, Dec 01, 2026 at 04:44:30PM +0800, Shawn Guo wrote:
+> The memory of an exported dma-buf, of an invoke context and of the init,
+> map and mmap buffers of a fastrpc_user is allocated against a compute-cb
+> device. Userspace may release it only after the channel has been removed,
+> e.g. when a fastrpc daemon closes its dma-bufs in response to the remote
+> processor crashing, but fastrpc_rpmsg_remove() destroys the compute-cb
+> devices right away.
 
-Thanks for reproducing it independently. Agreed on attribution: your
-v2 found the
-digest handling problem, my report covered the stack overflow it causes in
-ima_eventdigest_init_common(). Reported-by for both of us on the final
-fix is fine
-by me, and I'm happy to test whichever version David picks.
+I hit the same on an SDM712 phone (Xiaomi Mi 9 SE), without an exported
+dma-buf. With "misc: fastrpc: drop the DSP-response reference on channel
+removal" (5cb8f2410bee in linux-next, Cc stable), an invoke that is in
+flight when the channel goes away no longer leaks its context, so the
+context and then its fastrpc_user are freed after the compute-cb devices
+are gone. Stopping the ADSP while a FastCV client waits in an invoke
+with dma-buf (system heap) arguments:
 
-Gy=C3=B6rgy
+  cma: 151 pages are still in use, not freeing CMA region!
+  cma: 1024 pages are still in use, not freeing CMA region!
+  Unable to handle kernel paging request at virtual address fffeffff7fffffc0
+  Internal error: Oops: 0000000096000144 [#1]  SMP
+  CPU: 1 UID: 0 PID: 8249 Comm: fastcv-test Tainted: G           O        7.3.7-sdm670-gb65b5a2fdccf #9 PREEMPT
+  Hardware name: Xiaomi Mi 9 SE (DT)
+  pc : dcache_inval_poc_nosync+0x28/0x54
+  lr : arch_sync_dma_for_cpu+0x2c/0x38
+  Call trace:
+   dcache_inval_poc_nosync+0x28/0x54 (P)
+   dma_direct_unmap_sg+0x100/0x228
+   dma_unmap_sg_attrs+0x28/0x58
+   fastrpc_unmap_dma_buf+0x2c/0x38 [fastrpc]
+   dma_buf_unmap_attachment_unlocked+0x5c/0xb0
+   fastrpc_map_put+0xa8/0x190 [fastrpc]
+   fastrpc_user_put+0xd8/0x224 [fastrpc]
+   fastrpc_device_release+0x134/0x174 [fastrpc]
+   __fput+0xf8/0x2dc
+   ____fput+0x14/0x20
+   task_work_run+0xa8/0xc8
+   do_exit+0x1f4/0x7d8
+   do_group_exit+0x70/0x98
+   get_signal+0x524/0x558
+   arch_do_signal_or_restart+0xa4/0x13e4
+   exit_to_user_mode_loop+0x78/0x14c
+   el0_svc+0x78/0x94
+   el0t_64_sync_handler+0x68/0xdc
+   el0t_64_sync+0x198/0x19c
+
+The same test without that patch doesn't oops: the context keeps its
+reference, and the user and its maps leak instead.
+
+This was on 7.3.7 with the five fixes from "misc: fastrpc: fixes for
+v7.4" (all but 6/6) and "misc: fastrpc: make put_work scheduling
+lock-free" backported. I couldn't test your patch, as that tree doesn't
+have the fastrpc_cb_devices_create() rework it is based on.
+
+As the channel removal patch is going to stable, it looks like this one
+has to go there with it.
+
+Thanks,
+Andrey
