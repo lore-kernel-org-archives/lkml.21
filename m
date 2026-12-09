@@ -1,90 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810699;
-	b=CtbrTDAtnGM7ul6SxOdDRte2Kjssk6K1MvRVdKY3qrC3aoqy5QQ1VLUEuZ678OO9aJvG
-	 jSS72siSk/hzt5A7qbCE8tOuF/oUKzpMididdE58/Cc/uABLhpUcvvT6Ly8w3dsv4xBZm
-	 929GtW57MoXCHy8diNQC9cI0EunbG5BaOzmPVXuBJqZiO3ChaHZXtXp4WIzkY+HoShEeB
-	 JK0THu+1dOBdzK6DT9U6rpjUgBNLEkvIkkRVMupvAwHX1rDbV4iKaNDot8UyyCPVsF7kJ
-	 adPVXUbGmGIM+yZ9V1yQ13SiLtRGQDN4qEvynf66gb0EmK//U2nLHX0QtTSkqLXueVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810699;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
-	bh=e9RDEW+ZOEzG2p6n3af8kVU+pDu2J4dmymGLSUG2+Kg=;
-	b=tLOuFJ5bk33JJiQVDQmofNjkRq0wC6odQppIFwVgHaKJvFi2o7Hf8El/TciB4dF3yH83
-	 Mb3NupSYqUmMSsj4Lbgmz2pnmLlBuvg2aCQrajcvhRJu2qwMuR1FhNPrhJHP+DT5SZ82s
-	 +dJx+/GlKqFtMKWIV3eBebIUv6OU7iyx6utHcxKPRmeVDrG7WP9J7vi5zS7yqQoaXEITH
-	 BH1ZFZeBVyZOF1/ErEBD9mr6ArbvRoUiQ4D4Z/VASbyIDLs6a1M+gPTN2y75MMAIQCVV6
-	 8ZDepO7wG4bvWr+FP3BHZyAuJbBeYG4fKKGkof2AhzseRuw4AFtIDbkm9c/qVW1B0pQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ubqNml1;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796810747;
+	b=YdVxFbNQWYEPqUwx9wIAATr5RwOZ2ZedJpLATmlS9EbIzkhvC0bfP39h/7Z8dGYWpiRY
+	 aBJUpyO2xxgiKYNb4mapDYs/yYqHbtSf7jsSlgWQ6DKgFkJ4oyY4tXRJI6xB6fdaFcmmH
+	 jaFpSRhoTtOKuk8m5aSIcAloUyDQ6Umy2nP4weZQLNqXojWFazLosV+NaPbJu7b/Ci28R
+	 pFsbg3/xzVRrI90wKtrmf0lL2oj6/kdxowwY+2rry2JI6kV9IWaAZbX29Y1snfXF0N6uj
+	 1m9Zo/krTe8wQJ65GLqEsBzeMhvzfrA2rPpdalMJZmTi19bSrpO/tr1KIplCceVkxFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810747;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
+	b=CqDz6ft0aPkgZVfyIij8/oHxDBwGA/iw5WyBp4Vz3zNKKXQAd7EvdJIGgg0XT3Z/PJVa
+	 yjXfdRK9uXpTE5Jit44c4Dq21KJP41KpQZvomu2Lvjq0unN/yCwjp34EMBYHetpqvYXgy
+	 hKXy7lrXY6epH65xqVYSVaJkSaOufxNHOnJgbw3m1Ss1ktQ9TpUHxk39KpscmBHPmNmYa
+	 OgEpG6hNYdz7DihnYqGdpNWwOqPEOpYYhRltT9e6B0mn0NtlibX5miggTEBu6iTU37/qv
+	 gWrDKK/HH0Ad4T+NfUGgc4AMi7CSgtG9VpLBGbla6srFDfWG3o7a/pSjIcshlsx5fYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mUs/iSs1";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EFB0606A681;
+	Wed,  9 Dec 2026 10:05:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUs/iSs1
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796810746;
+	b=2AuLv++4+FyhyIuLrCIqnUSZPWxI6bQRBI4C1Bh8HnSYnoyCWckgj82qxizNu56r7IA4
+	 kSmPjhm/E8NbiRged1hW5R6x1atjyCfiuCg2xkS17zLQeOJQkjl8RlSdR4DSsqJ+uap8+
+	 vTenoD51E8a620Wr+nGm2iYlaYvZoVh1x5eq7XdHk6nNiDwLHUPYWaKQSqkN88Qhp+qWH
+	 jbDPpTMZnmb5lRQKqbYds3Ppr+D/7WmC1SZr2ws+4xhL88FtaW/v/4xMVRrG3n66ojzMJ
+	 Rwa+2za75BYzh/m/0t0UkrjQX5YProDqI66Okb5Q1NljF5xTNKSQ/tEBoJj3E8IQ3rg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796810746;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
+	b=jbQCNyLqYY2WXRIXHoqIp8w39Y2N+VWHUsCpEYKZZZ9tLh0qBlx0IQWLNySbG7FWm3nr
+	 X0JgHw6OecbVzdSwqhYsfmu4BDqUd3804LNBJF8SieMOSTcruFAtUOBB5BrqU4f1MO1g8
+	 RPOCzRy4BMhl4XKZeWnw6Ty1pIMbJnspzP9NMIMPfFherrobGILOPOGsJ+MzhAJgUjJet
+	 MyL9MkYlu3mUlSgPyIhRKZaT81TWey3KxOgo0z3BknhUovCaRuM7wOYINBqGrjyluD/jT
+	 hGWxYccEeoPk2c9JooWsY+s/sO1zeCPtq1AcrYQ60pJpPWJHwhsNTMCn0AFFjtlv03A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFAE3606A31D;
-	Wed,  9 Dec 2026 10:04:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFAE3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1ubqNml1
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 118F61A19E7;
-	Wed,  9 Dec 2026 10:04:57 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CEB53601DE;
-	Wed,  9 Dec 2026 10:04:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5263311ED091F;
-	Wed, 09 Dec 2026 11:04:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796810695; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=e9RDEW+ZOEzG2p6n3af8kVU+pDu2J4dmymGLSUG2+Kg=;
-	b=1ubqNml17J0Ee7srz3TXnRcA0NYEnKN/gWTRcKJO7wDDPCLfJmBV4zuvEHOVU7iy9Df0pI
-	xu0G4PGUS0vr9pGP3C710ijBoX82PT6Ti8k1Q7FRFWstI1BZQsU/RlyF09iwCP1GNA64Eq
-	SJODRz7/q43zTTLdve2F93YXjxVvucRejNH1T/gD27OGr7OF2iiWlfY1cGlZaJyIH9yFjy
-	ujUnU3Y75nCzu/eDxKR/CZeYrgCmQQWPrKwEqKvnUzyd4XGMtGJo1T47s6XZ54LcTNqBXv
-	/e0fF3ioQmlIRxbEfnJP+6KINF4bGIyLDuvxL/4yAe9qnhB+hKuhkdONZBqeJg==
-From: Benjamin Robin <benjamin.robin@bootlin.com>
-To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
- Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Siddharth Vadapalli <s-vadapalli@ti.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>,
- Philipp Zabel <p.zabel@pengutronix.de>, Andrew Davis <afd@ti.com>
-Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
- Abhash Kumar Jha <a-kumar2@ti.com>,
- Thomas Richard <thomas.richard@bootlin.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?B?VGjDqW8=?= Lebrun <theo.lebrun@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-phy@lists.infradead.org
-Subject:
- Re: [PATCH v2 08/22] phy: cadence-torrent: replace regmap with readw/writew
-Date: Wed, 09 Dec 2026 11:04:44 +0100
-Message-ID: <TJ9YXe4GQTmYiJkPA9bYMw@bootlin.com>
-In-Reply-To: <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
-References:
- <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-8-0b493387347b@bootlin.com>
- <919e5c25-2075-4f42-8796-18eb0807dfa2@ti.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 55BD21F00A04;
+	Wed,  9 Dec 2026 10:05:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796810746;
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mUs/iSs1olqv2YUzDLObmjVCRNT5Moen403kdch/TYIBpdAmOxQqY51XZe0sk90td
+	 3JK4BPqZAilHXiDhaN1CCsurL/VwVH4vcaolS5LOwYGgHM4A1q/uNHXQ3UAFNmySGE
+	 pflpFgC0qVIyNEmqU2+UKCuz+rpD9iabcLk9aLnvO50ngsvdJrUtD1H+zJ/8LQsyRr
+	 oU35lbzUm+l1p8nh6AaTnJT3PFKk3iRX6yG6Q7IzXHnTUa4OF8WHEFJvWrHK8Gc4Ie
+	 wX+d8NIw+8vBvM+kHjWwIjIfweHBLcJL3q0w6R8qcp+O7zghLrFhykVcBysY2JSw0a
+	 1QfzcpPQiLagw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D585A5182A;
+	Wed,  9 Dec 2026 10:05:42 +0000 (UTC)
+From: Jack Wu via B4 Relay <devnull+jackbb_wu.compal.com@kernel.org>
+Date: Wed, 09 Dec 2026 17:25:01 +0800
+Subject: [PATCH net-next v15 2/6] net: wwan: t9xx: Add control plane
+ transaction layer framework
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,103 +83,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-Last-TLS-Session-Version: TLSv1.3
+Message-Id: <20261209-t9xx_driver_v1-v15-2-14d1ca382e75@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Jack Wu <jackbb_wu@compal.com>, 
+ Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, 
+ Shi-Wei Yeh <shi-wei.yeh@mediatek.com>, 
+ Minano Tseng <Minano.tseng@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, Robert Yu <robert_yu@compal.com>, 
+ Jeff Chang <Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>, 
+ Eric Dumazet <edumazet@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-doc@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796810740; l=4384;
+ i=jackbb_wu@compal.com; s=20260526; h=from:subject:message-id;
+ bh=shY3kDnZtaEvc4BMt0zSFQSsD5CeUMBH2ILvOLLuGwo=;
+ b=3ig2Z4w1EQX6TTaFzgtIYIllWnjg14dHQiHk+Ojz8ol/B1D9VZx9+InG8VCWY2C9c3hh7kymb
+ 9L1Rnc71WRgBo+Us1M0H/BEWzWITWUPbD0GAbYBgfnrgtBiuAERVsZO
+X-Developer-Key: i=jackbb_wu@compal.com; a=ed25519;
+ pk=VH1prTWixNl8OEUPPSfII3p46MzJpQN8J3+ecE1tZXg=
+X-Endpoint-Received: by B4 Relay for jackbb_wu@compal.com/20260526 with
+ auth_id=793
+X-Original-From: Jack Wu <jackbb_wu@compal.com>
+Reply-To: jackbb_wu@compal.com
+Content-Transfer-Encoding: 7bit
 
-On Tuesday, December 8, 2026 at 7:11=E2=80=AFPM, Andrew Davis wrote:
-> On 12/2/26 9:08 AM, Benjamin Robin wrote:
-> > Drop the regmap and regmap_field abstractions in favour of direct
-> > memory-mapped access to the PHY registers. The 16-bit CDB register
-> > blocks and the 32-bit DisplayPort PHY registers are all placed at fixed
-> > offsets (initialized from compatible configuration), so the regmap laye=
-r,
-> > its configuration tables and the custom read/write callbacks only add
-> > unnecessary indirection.
-> >=20
->=20
-> While I welcome a good philosophical debate on the line between
-> "useful abstraction" and "unnecessary indirection", regmap is well
-> established to be in the former.
->=20
-> You may save a few lines by re-implementing all the same helpers
-> and doing raw read/writes directly, but you lose standardization.
-> Regmap can handle the fixed offsets you mention just the same.
+From: Jack Wu <jackbb_wu@compal.com>
 
-Hello,
-I agree that regmap provides a standard interface; however, it is really
-not convenient to use in this case, for the following reasons:
- - regmap_read() returns an unsigned int by value, whereas in our case
-   we want a u16. So we cannot use directly the regmap api to assign the
-   read value to an u16, a wrapper is necessary.
- - We need to allocate the regmap structures, which adds unnecessary
-   allocations (roughly 632 bytes by regmap) and complexity behind the
-   scene.
+Introduce the control plane and transaction layer framework
+for the T9XX WWAN driver. This patch adds the core data
+structures (mtk_ctrl_blk, mtk_ctrl_trans) and initialization
+entry points that subsequent patches build upon.
 
-So, to solve the first "issue", we would still need a utility
-function that wraps the regmap read, as was already the case in the
-original driver.
+The control plane block (ctrl_blk) starts out with only the
+device back-pointer and an opaque pointer to the transport
+context; later patches add the port layer and FSM hooks to
+it. The actual DMA engine and TX/RX service
+implementations are added in subsequent patches, and
+mtk_ctrl_init() and mtk_ctrl_exit() get their first callers
+there, in pcie/mtk_trans_ctrl.c.
 
-The old driver already has the following wrappers: cdns_torrent_phy_write,
-cdns_torrent_phy_read, cdns_torrent_dp_write, and cdns_torrent_dp_read.
+Signed-off-by: Jack Wu <jackbb_wu@compal.com>
+---
+v14:
+  - No change
+---
+ drivers/net/wwan/t9xx/Makefile              |  1 +
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.c      | 45 +++++++++++++++++++++++++++++
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.h      | 19 ++++++++++++
+ drivers/net/wwan/t9xx/mtk_dev.h             |  3 ++
+ drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h | 15 ++++++++++
+ 5 files changed, 83 insertions(+)
 
-=46or example, the cdns_torrent_phy_read() function when called execute:
+diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makefile
+index 0eb5fb1be0e2..65b3c1f70c36 100644
+--- a/drivers/net/wwan/t9xx/Makefile
++++ b/drivers/net/wwan/t9xx/Makefile
+@@ -3,4 +3,5 @@
+ obj-$(CONFIG_MTK_T9XX) += mtk_t9xx.o
+ 
+ mtk_t9xx-y := \
++	mtk_ctrl_plane.o \
+ 	pcie/mtk_pci.o
+diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+new file mode 100644
+index 000000000000..b755b6f03a72
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+@@ -0,0 +1,45 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2022, MediaTek Inc.
++ */
++
++#include <linux/device.h>
++
++#include "mtk_ctrl_plane.h"
++
++/**
++ * mtk_ctrl_init() - Initialize the control plane block.
++ * @mdev: Pointer to the MTK modem device.
++ *
++ * Allocates and initializes the control plane block
++ * associated with @mdev.  Runs once per bind; the allocation is
++ * devres managed and is released at unbind, not by
++ * mtk_ctrl_exit().
++ *
++ * Return: 0 on success, -ENOMEM on allocation failure.
++ */
++int mtk_ctrl_init(struct mtk_md_dev *mdev)
++{
++	struct mtk_ctrl_blk *ctrl_blk;
++
++	ctrl_blk = devm_kzalloc_obj(mdev->dev, *ctrl_blk);
++	if (!ctrl_blk)
++		return -ENOMEM;
++
++	ctrl_blk->mdev = mdev;
++	mdev->ctrl_blk = ctrl_blk;
++
++	return 0;
++}
++
++/**
++ * mtk_ctrl_exit() - Clean up the control plane block.
++ * @mdev: Pointer to the MTK modem device.
++ *
++ * Clears the control plane block pointer. The allocation
++ * itself is managed by devres and freed on driver detach.
++ */
++void mtk_ctrl_exit(struct mtk_md_dev *mdev)
++{
++	mdev->ctrl_blk = NULL;
++}
+diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+new file mode 100644
+index 000000000000..16b60eeb0aaf
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (c) 2022, MediaTek Inc.
++ */
++
++#ifndef __MTK_CTRL_PLANE_H__
++#define __MTK_CTRL_PLANE_H__
++
++#include "mtk_dev.h"
++
++struct mtk_ctrl_blk {
++	struct mtk_md_dev *mdev;
++	void *ctrl_hw_priv;
++};
++
++int mtk_ctrl_init(struct mtk_md_dev *mdev);
++void mtk_ctrl_exit(struct mtk_md_dev *mdev);
++
++#endif /* __MTK_CTRL_PLANE_H__ */
+diff --git a/drivers/net/wwan/t9xx/mtk_dev.h b/drivers/net/wwan/t9xx/mtk_dev.h
+index d969a04d4413..fe2cd8c95719 100644
+--- a/drivers/net/wwan/t9xx/mtk_dev.h
++++ b/drivers/net/wwan/t9xx/mtk_dev.h
+@@ -26,11 +26,14 @@ enum mtk_dev_evt_d2h {
+ 	DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD	= BIT(6),
+ };
+ 
++struct mtk_ctrl_blk;
++
+ /* mtk_md_dev defines the structure of MTK modem device */
+ struct mtk_md_dev {
+ 	struct device *dev;
+ 	void *hw_priv;
+ 	u32 hw_ver;
++	struct mtk_ctrl_blk *ctrl_blk;
+ };
+ 
+ #endif /* __MTK_DEV_H__ */
+diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+new file mode 100644
+index 000000000000..1827cb1d4959
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (c) 2022, MediaTek Inc.
++ */
++
++#ifndef __MTK_TRANS_CTRL_H__
++#define __MTK_TRANS_CTRL_H__
++
++#include "../mtk_dev.h"
++
++struct mtk_ctrl_trans {
++	struct mtk_md_dev *mdev;
++};
++
++#endif
 
-cdns_torrent_phy_read()
- \-- regmap_read()
-     \-- _regmap_read() with lock taken
-         \-- ...
-             \-- cdns_regmap_read()
-                 \-- readw()
-
-This was simplified to:
-
-cdns_torrent_phy_read()
- \-- readw()
-
-Note: In our case we don't need to take a lock for each access since
-there is already a lock taken at device and phy level.
-
-Because of the various indirection with regmap, it was harder for my point
-of view to read and understand what was the driver doing.
-
-Overall, from my point of view, the usage of regmap does not simplify the
-driver. A simple readw() or readl() is far simpler and easier to understand.
-And as you said it also save a few lines of code.
-=20
-> > Introduce two helpers to describe the register map:
-> >=20
-> > - struct tp_reg_base, describing a register block (its __iomem base,
-> >    the register-offset shift and the block offset), used for whole
-> >    register accesses;
-> > - struct tp_reg_field, describing a single register bit-field (its
-> >    address and mask), used for the read-modify-write field accesses.
-> >=20
-> > Add the matching low-level helpers tp_reg_read()/tp_reg_write(),
-> > tp_reg_set_bits()/tp_reg_clear_bits(), tp_reg_field_read()/
-> > tp_reg_field_write() and tp_reg_dptx_read()/tp_reg_dptx_write(), which
-> > use readl()/writel() for the 32-bit DisplayPort registers. Regmap-based
-> > polling (regmap_field_read_poll_timeout) is replaced by
-> > readl_poll_timeout().
-> >=20
-> > Each access is traced with dev_dbg to aid validation of the driver.
-> >=20
-> > Set up the blocks and fields in tp_reg_bases_init() and
-> > tp_reg_fields_init(), replacing the previous devm_regmap_* and
-> > regmap_field_alloc() calls. The refclk clock structures are now embedded
-> > in struct tp_data, removing the need to allocate regmap structures.
-> >=20
-> > No functional change intended.
-> >=20
-> > Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
-> > ---
->=20
-
-
-=2D-=20
-Benjamin Robin, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+-- 
+2.34.1
 
 
