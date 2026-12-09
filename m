@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796819943;
-	b=pSPWgOzpvTDW2VsFdpjlz7Cf4ApUcd8ivO+5RnpiN4Ealw2Imdhb3YMFE+hK26R9xFOv
-	 EvvOf9QsI/xXzfo/4c63YazpJbNi3oNrdjeTWbadbDbVsTnZZY52mu16Bd4xescT9RuuQ
-	 M265hwjipqdrhxUL9aTYok1U4TmSW4SUDO/94bgiau2LCrK8ThXynpw0ddOcdX9xowQy2
-	 SWqvBEp+MYydaWppCwor9YFTVZylC6+X1jnR6XR8+AORuLr8xZq8vM7ijfk2qmvHL/r+d
-	 vDAZxHhPHHQpafePN1ivjye3J870otgxMJDLonKPluA5wKFuNKGTJBAVBEOgZRuREfA==
+	t=1796819945;
+	b=bEQKmbhS3O0Glgd+VGfCV1IllNqZ+rJApzkjxsvqbneTN2Zv4z2+FPfAWpEaVenHgOrA
+	 Lqi65Kvp/SQ6pWb0eahrzxD/QOS7zPWQ1gilAUsk17L6JPRecT6riGy29RIuhI5DX7kLn
+	 di3GVhvBvCHJIHpsTcMg7tx8f8QzF+1H2XCUMbV4fUk9/+sPbJwVARtg8UAIJRDJcPbPr
+	 zuDLuzArcUJAWOgKbknNyzgUVFvVfuWsM/wK4t61lFL1Bs6XDw0I51+XPYouzKfttRPPh
+	 eK+O1pdVrf3+UEzXvpwBgKsKZ325VJ8cSwfeBRjDD5E5YRCY7gHEGmapsN+U2EBIW/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796819943;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796819945;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=u5BfUx/jMPmB3pTDcy5fK5uc02ZWDDBrFmnW6nm8ii0=;
-	b=mJOx4UDsoxkofE1aYe/kc8PGGFmWL2HWGq9+DIbhhzyBNf4r1G7kOvToon3xMz6CL7LM
-	 3bqLsu4t8Ov2EuB1ULEpZICPmAmfdlqgTTzo3K7PJQhwADbh6ffwuoaFp9lvAgoyXCJnU
-	 br2AiGxmsDULNlqt2KP/fcaWVEPQ9KWAE6cwvvTIPrZL9ZMjr2YNNvaJARWEpOAiyjSus
-	 tq4U33Bg09o3drB39Rghg18rQkekhf5BVjKZKGdhMNo8/PYSYHugBJhhaX6nOYVvN7Lsr
-	 izNh5aLUZS6nIssaGiCci/FcDb+7WxA/YcVU6ckC5vCO1w+2gd+q32tP18+bTAvIZ3g==
+	bh=8Mbtt5SrDEcf5UaJSJdAgPNh9QdpCocj2U8j4mFBndQ=;
+	b=Hp1oV/bMDowedJwqvlp7XLUgH6Jte9T9bz4nvo62xs6JylDn/diN0WC0BvO4i8f8g6v3
+	 mVuA4D6ykdOQAAjhnBHJqrjljBg4X39zAemPpGJdG1y8vmyBXm4s0eP9mh2AtqqQnSOVW
+	 WzODN14ZH1w/r5XX29ErvaoJUIA8p8Ytj1CabzKQyO2MeU6RHv6tZ33VtdQsnSUbgo0IX
+	 42WPalvJ9GiTO6WGE3ZpNiESu/eJTglq0G1+LCP7xJSB+RHHeypK46JAFxFQQ+uORqUNW
+	 KwPM+NKYghWp6CbHafqHIw9yUVMMECuzzyQgqwqYL5l5pELcN7xMtNjHWyDfGXTcqIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+EfJH0S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1S2zN51;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1301606A32F;
-	Wed,  9 Dec 2026 12:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F3F606A685;
+	Wed,  9 Dec 2026 12:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+EfJH0S
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o1S2zN51
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796819943;
-	b=vG2thQGv0R4PMIhFaUF43uMi0I4U+m7fmFS6iJ4w99q3JNNRUnvDdvIJ/SPiReLgT7+Q
-	 Zbe425QOryk3t4duC4sdGZ3h+KK1+MTzV488PePS1DWVWtVCTMMEuemIOQvXDHWnMSHxA
-	 pqqlDje+i+PrkdlzKWsK8KFQXtONrK81C1tOnldPkH6zdza1d8QIkdK1LjRad/68qph3R
-	 PDt74rOrsGFc1FJfE792rMuSxjshAV3yH7PENcQhheiUzEbLfdJQRkYQBBkOY1jbgvlMI
-	 8fRc4qcUARizi9+Vxz9oSolTFwxNy6yS1efjJ5slCp++aqFKi7wJFdvwPOOkmQlQOeQ==
+	t=1796819944;
+	b=aQxCv+c8mRsPQ7wgQprL2S6A83fUHazJOoj8Q+Dw+O+KtX3dRr8M/24p7plH/Zgdtge/
+	 0h2a0VfdM1wBduey8lsQ51vGoEsGlYR6028ELEUhVkXFaFFsJo0VM8oycb/bZYXasfNId
+	 B0GaPXYfpkhfzkQEwUgDWrWu/ReBoWy9jrVbl/fglxYHuGZEaD55flBKKEbfpfyAmMvii
+	 9y+EErQLcl/QH60CvdIpusA6WNB1zcMsXhIyR8qIYtjHGFqq4zzyEGS8P7u7ncF8MFRf2
+	 OA9Fn/eA4W7m2IkodiwjRko3jj7eDGghhnRkRWFG3p3GejPMGubxZLxGUxLz23t+EVg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796819943;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1796819944;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=u5BfUx/jMPmB3pTDcy5fK5uc02ZWDDBrFmnW6nm8ii0=;
-	b=2PJyZmoNF7X/cLa9WcbO9KSDacZEln5+wfmu1JAdvc5Jr44acMAUV+FngFmqmWe7MXxM
-	 TrKBxsiBiInxtoE5PA2end11++fwPGPWrGtuVVzhlHDNAV4JJecBZhHX3+XqtVlbl58Hw
-	 e7KrCK/vz0dlW6rSeyw3p1Rc9Gz46eg9OylT+IjZrcItjHpmL9aGgjDxfwraU6WIHGu0Z
-	 S01FX2MG6iiyJxpmoWOHjSIzbhFs5V35QaJLa9ZaJ50+nu88Tw/ygFl6OS11hkBAD+F4Q
-	 G0nqT5L2e7dzRqh0SqB0TlogJrQQTwjfhSB6u8lDfAzaS2boIFGeosYTgTsdqGS9l9w==
+	bh=8Mbtt5SrDEcf5UaJSJdAgPNh9QdpCocj2U8j4mFBndQ=;
+	b=rxlUnki6auntM8sEd+TE39vLZ/BwnnZ4yYrzlrpE6mvAUnxkXOyl/d1Omb5MxUyBDucQ
+	 7iDGUDgamkvEmQubiZdNgjNQv8ho9+TZ69n1Rr8+G2xoM0is4BM7XOsXtVqdjG/9M4tEN
+	 wCu3MzQN1X9uvspdqnuCL2dn4t5NsZQfIiTcUAkVgWbRXL/nZwgJEsQav1DycyczX6cmW
+	 la5IhEbT1P2USM/G7hRz8Je3/BUT1xT9PDOoFwVGKFNEoBzqYQ9xkA3udO7TXSCDaMsZ+
+	 J+N7S+5JhG4aKaj9PpmPrjPgUm35SLGqlxfNh99Do1mQS1QcW8Rv7tq41K/hEvg4Qng==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C09EE1F00936;
-	Wed,  9 Dec 2026 12:39:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6E9A01F00A12;
+	Wed,  9 Dec 2026 12:39:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796819943;
-	bh=u5BfUx/jMPmB3pTDcy5fK5uc02ZWDDBrFmnW6nm8ii0=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=l+EfJH0SYHj5FhBzx/2F2iMQymAMuSd6mc0exGZf2frPQEXCPScIS7x/2VQAwytLb
-	 1SmE8qRkFx8md4qbtUrQXWrxUeW+mdvv4AZ74QAuloXocgyl5JTRwuUErEuQt0rY/b
-	 VlIKDpchF+WA/HoqdeOdQYMej7XokM7He4jrkNVDfZLjY9pEGme5WZJlHd+AIylKqe
-	 JQ7SnlrL0v8L6RDV+Fwhlcu3V3fTcf7WOUoGGXp9bh5zYTheCw4X1ssiZmX5yx8Nyg
-	 xgPxDaczF4atXngl1Z6m5bHFEM7NonaJhdHgCkeq1cGvXnIGo/y9petdwHP13HdRp8
-	 UeEKdBqKLNYdg==
+	s=k20260515; t=1796819944;
+	bh=8Mbtt5SrDEcf5UaJSJdAgPNh9QdpCocj2U8j4mFBndQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=o1S2zN513kpUWvFLwFpJjLsG3i4+3kx5nVggBty0rncqtkxdWr3wIhleuZIpciHvU
+	 qpmdHYeNlVg8UL2NzfQnDmTsv85x52izr9S1ZcrNgMiWdl1HICh7WJykvhCMTLV4T8
+	 pSjnyLZ5MDaHjnnjR1t7hbNnTVhYaokchH1TPUEDBvLt2m6TlDQi7tHukGxE/nNlAM
+	 C14VzeOHCfD5ywXN//cG98Iwb3Hmv29jT5ZNcMM+X906dWDYd+dOP0yXvYdDl7AVK2
+	 4xTRIZtRbPqlpBqWzNP+kUfQqe97lHH2eWpFQ514sYX9eDWnjj0cIx9tTbxmKrlVo6
+	 967QUllNoPGfA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4166751906;
+	by lkml.kernel.org (Postfix) with ESMTP id EFDFD51929;
 	Wed,  9 Dec 2026 12:39:02 +0000 (UTC)
 From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Subject: [PATCH v2 0/5] ASoC: Intel: Disable jack detection on exit in
- BYT/CHT boards
-Date: Wed, 09 Dec 2026 12:38:59 +0000
-Message-Id: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
+Date: Wed, 09 Dec 2026 12:39:03 +0000
+Subject: [PATCH v2 4/5] ASoC: rt5651: Don't disable the IRQ twice when
+ disabling jack detection
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,10 +85,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAONLGWsC/yXMQQqDMBBG4avIrDvgJCDVq5QubPxtx0qUJBZBv
- LupLr/FextFBEWkptgo4KdRJ59hbgW5T+vfYO2yyZSmElPWrD5h5KF1X8aqia1UUtsed7FCuZo
- Del3P4+N5OS6vAS79N7TvB6f6CL5zAAAA
-X-Change-ID: 20261209-intel-jack-exit-316193fe8131
+Message-Id: <20261209-intel-jack-exit-v2-4-cb56a8ceec71@gmail.com>
+References: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
+In-Reply-To: <20261209-intel-jack-exit-v2-0-cb56a8ceec71@gmail.com>
 To: lgirdwood@gmail.com, broonie@kernel.org
 Cc: liam.r.girdwood@linux.intel.com, yung-chuan.liao@linux.intel.com, 
  hansg@kernel.org, linux-kernel@vger.kernel.org, cezary.rojewski@intel.com, 
@@ -97,11 +95,11 @@ Cc: liam.r.girdwood@linux.intel.com, yung-chuan.liao@linux.intel.com,
  kai.vehmanen@linux.intel.com, linux-sound@vger.kernel.org, 
  oder_chiou@realtek.com, perex@perex.cz, peter.ujfalusi@linux.intel.com
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796819940; l=2542;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796819940; l=1802;
  i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=bM09DcdjZ8qaAu5x+2CaGWPZ28sqdUc2bKQXIqmYQcw=;
- b=4cxML5T8Z5yo19ui0Wkj/m84kH/WNQZaRYDa3Fme1aAMaFl0mWXqjE6CV716NCA6KbdIr+qvO
- XSedo6T2kpxCLq55xPY8HlaakJIqd2++IMVJl6tl93Sx01zw3+Awuuq
+ bh=irrijEh4SIY8Ac6OgSKJYxjFTzao8ChRu9LdSKal4H0=;
+ b=vmPkiOTMBFKD9v/+0dBjL5jGfDB/feeZhi5x5wQXWBBe4qFlcyG0XdvHPloAjFGJq88DaX1QA
+ EXiBYOP/RWKCkKtceTTThi6X9N0A4GA+uXXFnKeHLCV5Ry47Isp78qx
 X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
  pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
 X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
@@ -109,54 +107,53 @@ X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
 X-Original-From: Suyuan Wang <shyckless@gmail.com>
 Reply-To: shyckless@gmail.com
 
-These machine drivers enable jack detection with
-snd_soc_component_set_jack() in their dai_link init callback, but never
-clear the jack on teardown. bytcht_es8316, bytcr_rt5640 and
-bytcr_rt5651 only clear it on suspend. The ASoC core did this for them
-until commit 7db53c21b1c3 ("ASoC: core: Remove invalid
-snd_soc_component_set_jack call"). Since then the codec can keep
-reporting jack events to a jack that was freed with the card.
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Add the missing set_jack(NULL) calls to the exit callbacks, as the avs
-board drivers already do. Hans found the first three while reviewing the
-same fix for bytcr_wm5102:
-https://lore.kernel.org/all/04a48b59-07e3-41e5-8070-71b5e3f12acb@kernel.org/
-bytcr_rt5651 has the same problem, so 5/5 fixes it too. 4/5 is needed
-for that one, see below.
+The rt5651 IRQ is requested with IRQF_NO_AUTOEN and is enabled only by
+rt5651_enable_jack_detect(), once a jack-detect source has been set up.
+rt5651_disable_jack_detect() calls disable_irq() unconditionally, so a
+set_jack(NULL) while jack detection is already off leaves the IRQ with
+an extra disable depth. The next enable_irq() then doesn't enable it and
+jack detection stays dead until the driver is reloaded.
 
-Based on next-20261207. Compile tested on x86_64 (W=1, no new
-warnings). I don't have hardware with these codecs.
+This happens with bytcr_rt5651 when the card is unbound after a system
+suspend, before the deferred resume work has re-enabled jack detection:
+the suspend_pre callback has already called set_jack(NULL), and the
+exit callback added by the next patch calls it again.
 
-Changes in v2:
-- New 4/5: rt5651_disable_jack_detect() calls disable_irq() even when
-  jack detection is already off. With the new exit callback that
-  happens if the card is unbound after a suspend, before the deferred
-  resume has run, and leaves the IRQ disabled for good. Return early
-  in that case, like rt5640 and es8316 already do (Sashiko).
-- 5/5 (was 4/4): commit message updated for the above. Code unchanged.
-- 3/5: clear the jack after freeing the jack GPIOs, in the reverse
-  order of init (Cezary).
-- 1/5, 2/5, 3/5, 5/5: add Cezary's Acked-by.
-- 1/5, 2/5, 5/5: add Hans's Reviewed-by.
-- 1/5: otherwise unchanged. Sashiko's comments on it are about
-  cx2072x_set_jack(NULL), which only disables jack detection in the
-  codec and keeps the jack GPIO it added until the codec is unbound.
-  That isn't new with this patch and needs a separate cx2072x fix.
+rt5651->hp_jack is only set when the IRQ gets enabled, so return early
+if it is NULL, like rt5640 and es8316 do.
 
-v1: https://lore.kernel.org/all/20261208111717.1433-1-shyckless@gmail.com/
+Sashiko pointed this out while reviewing the bytcr_rt5651 patch.
+
+Fixes: 34c906ddacd2 ("ASoC: rt5651: Allow disabling jack-detect by calling set_jack(NULL)")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 ---
-Suyuan Wang (5):
-      ASoC: Intel: bytcht_cx2072x: Disable jack detection on exit
-      ASoC: Intel: bytcht_es8316: Disable jack detection on exit
-      ASoC: Intel: bytcr_rt5640: Disable jack detection on exit
-      ASoC: rt5651: Don't disable the IRQ twice when disabling jack detection
-      ASoC: Intel: bytcr_rt5651: Disable jack detection on exit
+Compile tested on x86_64 (W=1, no new warnings). I don't have hardware
+with these codecs.
+---
+ sound/soc/codecs/rt5651.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- sound/soc/codecs/rt5651.c               |  3 +++
- sound/soc/intel/boards/bytcht_cx2072x.c |  8 ++++++++
- sound/soc/intel/boards/bytcht_es8316.c  |  2 ++
- sound/soc/intel/boards/bytcr_rt5640.c   |  4 ++++
- sound/soc/intel/boards/bytcr_rt5651.c   | 10 ++++++++++
- 5 files changed, 27 insertions(+)
+diff --git a/sound/soc/codecs/rt5651.c b/sound/soc/codecs/rt5651.c
+index 1115a1b14d1d..9983d81806cb 100644
+--- a/sound/soc/codecs/rt5651.c
++++ b/sound/soc/codecs/rt5651.c
+@@ -1971,6 +1971,9 @@ static void rt5651_disable_jack_detect(struct snd_soc_component *component)
+ {
+ 	struct rt5651_priv *rt5651 = snd_soc_component_get_drvdata(component);
+ 
++	if (!rt5651->hp_jack)
++		return;
++
+ 	disable_irq(rt5651->irq);
+ 	rt5651_cancel_work(rt5651);
+ 
+
+-- 
+2.34.1
 
 
