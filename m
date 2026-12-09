@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796855562;
-	b=l5zQ+xlVXqgwQXklINGvIx4a4RBijOA26CUb9at3M0HkHtBJUBs793uoxCebOk63s1wv
-	 npLZqkJfvjNfH+//VMK9WYHFyP119pMYqS3yoW/0yJs2eaZJfjJQUFPh0Q898NSSEM0Xh
-	 MQBNSwm4mTp9TYDIS4pxW7/rAYYultLZ8+2vOcmLisqHO4HOOGdMWWi/tUXikJPY37lyO
-	 jv5EmRR8mhtQhXR4iVcc4AVX8cg8kcjkDe++zKQk0u++luAOuigdiul1Itifd5NZT1bwD
-	 eWpENu6Mnh0X+OqitUSj1uq7zD82M9kjq8plXDLCbyRQqZLOOeuktLfHGrLMCQCRylw==
+	t=1796855565;
+	b=rtPxYsmpBKmv6ZZGbaOCWgmqXpoM3pwOA8OatsFf0ZXUG8ANoug7IpVxuRoNY3Vu8inB
+	 SYWrB9bierF8UewsHjCT8aMs/hN9DqAI0zYEuWEaNhEHRDuqN2D19HVNL0goWI9YmP3p5
+	 HtptZyXnHDIOMOrcmVEKsr7PyRZe5022g/uPsdJ9F29LPJYqhnQ0IYBl6WaO0Yrbqd9rF
+	 3u4+EAk8IFEHsEKPUJXpYxxVpfWL/NCEEo9eHZnYEo/xZSF+dmore9kVEIXR1tsTSX41b
+	 HUD/v0faqiPHf1CKOQJ2WjyPOF28cEytTmBvrhG9c1rb+E/kZzIibqARhL5lKn12TBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796855562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796855565;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=yd5AIFW1YSczWwcTE23g2MYNiMPWUUNVpVEhTMWP/Jk=;
-	b=VZ/AE+OP6m1MTH/LiUHhFLap0TUb6YrQJxiy225L1JzERbfgaNSIH8Jpp++6v7hwdflk
-	 h0BYRx0rOpkIbjGW3qz8z2Puo8rfp5NQ6tD3OTyR+Hdehl0C6lQb9cCNVLG5H8QxdRaHM
-	 8a53ZIc+nJVjZKPXrIue/hFu5ce+iL5ofJerg0+DJ9gPIII6+qMlLro5aU6egI2UYk1pJ
-	 6ZNADswzD5qPXqnyPbsecbRDAhm7QwsXSKZK5JqcZ6oh46Y2PQImtuSWVkfNDLjL0YKN6
-	 Q8nR7eAT3Pu7ToPvytrZ2m/d+ep/yfNI038TOjG4UpCIf9ayEElyhNYTNzzxmfdnwgA==
+	bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
+	b=okrgJX1iGkiP/H0AbpHlEQp7gYhd4ZJXZ7oLySydltS/5ps6BO9lsOmrYjLnIBS7+Jts
+	 +YEbsAOofzWPMewdsWArh8Qnv4js6K4rn47cJErXymxviQM+g3rexYCAk18CTpDw5/ANV
+	 CamWTemduCln2QHbdMxVR8/0GuSBGkQIfbAgrE8nn1dJ80Lbve9msGkVQYm6shhR9PBDL
+	 BLtC5GDEObTbv0dNgP64GAZqnU6ll/r425zuqVyEx2Y54pNLLHErNMY2uiuFscWfH9kEP
+	 /B2y5rsP1uX3Bpu+k9+9tQFFR4QPi5R/qAfNarsV6FfzvyAiWpGP39cAPA6QsK03wjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajMP1d7r;
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGd9yPDb;
+	arc=none smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5D78606A331
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5D78606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489B1606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:32:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 489B1606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ajMP1d7r
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3aff917a861so12925891fa.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:32:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jGd9yPDb
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so1811656e87.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:32:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796855560; x=1797460360; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796855562; x=1797460362; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yd5AIFW1YSczWwcTE23g2MYNiMPWUUNVpVEhTMWP/Jk=;
-        b=ajMP1d7rWIOk6fhFUb9jGwyyFN96/Ne97y52CLLEez3MHv2g8JkGOYdE028TLhgdJC
-         7fwp5MdhWagTlX5T2MwK+/wyMkFEgk5M1OWtrAbINrfEMv/2jbUbb6klePkr2Y8rO5LD
-         k9EI9wCc25e+Plal7/VSXezpp6vry764YeiDlWw/xH7rqVJR2gcZJkRAfVyoVcfowogv
-         kLeAGf6K3x3tKQL3CqrXG5kaM+kYuhf9At+cHdiGPD+RXHNTzhOlMyu+VaRk4xby+c8W
-         DrdmdP55jIPEBTQzObXpbXiNjcXWTXJFV6TIQJpaskeV1WenNpmT2K8Yu5I+93jgD3DE
-         mlPQ==
+        bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
+        b=jGd9yPDbd9gvqJtmqn6ij4BYAPhnNUukGjy09kin6POA3Q3Z9lHigZgLudKRI4b1HU
+         +0SBiYZCewdZ92WSGyof5FGPvyF8DRhl+r2aUrXLqzl9Mn5zv+XLdKF6X7BJlm+p4ewt
+         k0oD46ZOYFlGODwxVnEMNcX0Q6ADb0hnMEGABPRj3iIKYbCM5NMLk51rI12uZq6H67ve
+         XeiXbJvQeG9xtyVeuQHsZYwiyHYcy+5PJxZuIS7hYw2YQwFdExlEXQu0Cj59sb6xTeK0
+         kRmso7cvYz56yWg7f0ZOUJwKbpDOd3pTCABnPWEWtsnW4jH2HCr0QVQ1dTaI6f386p4l
+         FpBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796855560; x=1797460360;
+        d=1e100.net; s=20260707; t=1796855562; x=1797460362;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yd5AIFW1YSczWwcTE23g2MYNiMPWUUNVpVEhTMWP/Jk=;
-        b=c4l4xsPjD2PbNvxBCrdd9unnv/HFGP+lNXieyFeBGJXHR1fYGlbC2gGPYHGmuZEjhp
-         lIRxs5IuVwdHLZ7RwQTOCRFjUrWlvsIp+WY3/aYVXIphRPz+SBwYq5qVHuvfPiOzN3vm
-         tfwlVlE4/fq6bZwWFQgrd01pGk566o64+4AotkrzLnofktFrw++kPisakvelGuyInTe+
-         H5G75qiUv1BfHM+pm1s8HOdgx7oV8XlGjjdk+tWJuEDMkjhUPY9/2HzWWnAKlDy8j+l6
-         5YL7JiqWvTCvofvsNfqE9IYcWX+pFNb+yHV6VAkKBi8EQAayUqk/9oFo+gdT4aRrGoTC
-         Xr7Q==
-X-Forwarded-Encrypted: i=1; AL+hErFQztRLp4w5lDCWIk+ivo98KR3QzvErLWcWUJR35bO/PBMpq/w0ssfiE2ZCMCVcCs55GVaMogkLoQL3GxQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXEKVmPVnpLhgnjnLVCA5hgnyjoM905WL38ycPs7wv6a79DwVt
-	b1ugSro9GuCHh2+6I4epZy3SKzMJ0SqnxPdrbbHDrBuARLHK+QN5141OC7JX3aI=
-X-Gm-Gg: AZFdTZcuMs+IjZrf0MBnTZkiivFpC2On6MSPnhXsM0y8k1m6njxuQijivc9VXW2nkCj
-	c9q0WQS3odCw3M7EgKpmLBkHEmEyxp8F1QEsPTx4iQmDaVgDfUL+OGfgB6l2BgfYAMpBtw6LWeW
-	Ogppxrzt17/wzEHfR6RFNLep0n+VeJ0Vd97sFis4EBfaB8MPDNRmomxx6a5c3QNlBqcwtDQfl0v
-	B8FtNbbGRF2LiFJBa08JT5r6yI+kVMRP42GepwIVkzynG43qpujaCvJm2Wx73Wd846PWrxgO0tI
-	3tS0U85YYkH7ttlRuM8727qQnJbq57bxXhQR7ShSoKWmGpkpMCNw5yiwSawRihsbT4Xvab3Exjz
-	S8bI8pLBkmrz6/TnjlfXPm7E2tTEECC9OEYbYpPX2Kdmlaw1xdgUiXJYLmhm7RqHDIE8OtPhQNv
-	slPEFWMpObVOqON5m3/b5U8rFVqsS8ecMwoFdjVXVEp/CzDqSULdf5M1kaSTACpQ2rfQ90C56/k
-	j6d2MIMRABMS2pZMgqXxn3Gpb9dn3JW7LJC/sT4ifYhW5lpRgeOq8stcabb+y9Hcw4bJPRQhyKs
-	/etNaSp9rUGdvMfd7xT+anVkRAkTRyuq
-X-Received: by 2002:a05:6512:2353:b0:5bf:e540:85e6 with SMTP id 2adb3069b0e04-5c3b4b5c8d6mr1048552e87.24.1796855559977;
-        Wed, 09 Dec 2026 14:32:39 -0800 (PST)
+        bh=FM4XvmWDf9cCE3Nqbs5N7k40SUXT/TdrNH+SW/ZmVyc=;
+        b=UENGMqsskVzJyDQ2EtYvUMn3oKz/b5c+l23r1rm6yA5IUvb2i3RiM1fvFGbD8/+FAJ
+         Dnp7HY5e2Mb15bhcF2zbnMjxNC7jM0KFNmgTrLmUdtDa35aUOiRyX8AqtV9QgZLhH8hC
+         GHcYDKQaDV10UKTBK8y0tuVJSXTQFulXRJEOvgCFuZVAskuTRrFT/k9oyzXZE8Wxb3/i
+         LJPez4+lwfV//8abTg3SKPxIzNCscN0vIAl6pBAR8ai0Ejzk3uz+F3LSHs5IQBqOKvQN
+         vIPzZBrS7PeOoQwYbgBa+3rWqUkxnGljLkJbnVrYgSUwi/GjJCAJm9x/rYyBgdEbVt+z
+         gzqA==
+X-Forwarded-Encrypted: i=1; AL+hErGkauSG5AH/qFDxEkP6H3lXCu4TPws8qZhjc+a+o5N/ecMjSQwGDjzD/PjdlhamqlIed7wHJjGKhefGp44=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGew5TmLdb+bQoF3B57p7HredDf0ou5LT7HlRFa0BTzPaHcUEpc
+	D/87rP2RElnsVf8MK3hn7mrsomHNZpaFu7ePCX9V/xG7v7R23TIVWH6Wa4e+CgU=
+X-Gm-Gg: AZFdTZcdoGmMT8QHqI4xt7xJnNGOGxA8lUiLs1CCMZY+isR1pASPo6ucjLpgJmWwcOR
+	kfvrM8cGkT5X+3VP/6Jq5UVqaJfxHBDo5HEWwho80bQIA19gfgsW/aJdtTDYtztRiClcY2HkEDT
+	kR2/lXGnq11O061N7wmP8r7iRtILsVHWIsVVrw9+ecFUct9qOqxQMjN9oDrPnW6g03FbmYxsZRf
+	7phskn5r8e0zqDRC9QDiYrbUb1tNwnG6NmhhIEXVNafCvLQhdrMdqart0nxfoADsSSCPMJ/ZiPy
+	BlDByo0h1fpFwmTyIVMOA0i+g5YXK+C+y39R5kOEiNgIUe3EOBruIASbFjdJ3MWLJMx+6flSUZk
+	bRG+9JxiHD3lDvC7NWDEH6z5Qn4Jw0pHMom2YZb0z+JH+tpYEu/H1k8G6qo3h0en5WAx/WIejxm
+	aEd+vh6xaPxcXNj6bq80V9FzeCa6aTYF/kGrmoZnDJjxO7a1zX1F1XxrWO2fIEasTxpkJyNOCh1
+	/xc/4JVvPU50a91O8J6gI3agIIBDt+SrDXboaPxyTma80TXst38dJO2f0SHMErQYnL6BfQmbfpf
+	6TVQLonslTm1fCRbVYSXkQkJr+Z6pKl+zrdSuPzUAAczeRkfeeovCA==
+X-Received: by 2002:a05:6512:304a:b0:5c1:4a42:fb17 with SMTP id 2adb3069b0e04-5c3b4c1b405mr963272e87.59.1796855562452;
+        Wed, 09 Dec 2026 14:32:42 -0800 (PST)
 Received: from [127.0.1.1] ([185.159.163.49])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45e2865sm816593e87.56.2026.12.09.14.32.36
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45e2865sm816593e87.56.2026.12.09.14.32.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:32:38 -0800 (PST)
+        Wed, 09 Dec 2026 14:32:40 -0800 (PST)
 From: Asdlerto Korry <korryasdlerto@gmail.com>
-Date: Thu, 10 Dec 2026 00:32:17 +0200
-Subject: [PATCH net-next v4 1/2] dt-bindings: net: nfc: samsung,s3fwrn5:
- Add supply properties
+Date: Thu, 10 Dec 2026 00:32:18 +0200
+Subject: [PATCH net-next v4 2/2] nfc: s3fwrn5: i2c: Enable the supplies
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-m52xq-nfc-netdev-v4-1-b757b24adcca@gmail.com>
+Message-Id: <20261210-m52xq-nfc-netdev-v4-2-b757b24adcca@gmail.com>
 References: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
 In-Reply-To: <20261210-m52xq-nfc-netdev-v4-0-b757b24adcca@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>, David Heidelberg <david@ixit.cz>, 
@@ -107,61 +106,60 @@ Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
  Asdlerto Korry <korryasdlerto@gmail.com>
 X-Mailer: b4 0.16.0
 
-The S3FWRN5 has several power supply pins: AVDD, DVDD, PLLVDD, PVDD,
-TVDD and VBAT. On some boards, like the Samsung Galaxy M52 5G, the
-PVDD supply is switched by a SoC GPIO, so it has to be powered before
-the chip is enabled. Document all of the supplies, so that boards can
-describe them and the regulators can be handed to the driver instead
-of being kept always on.
+Get and enable the optional supplies before the enable GPIO is
+driven. Boards that switch one of these supplies from the SoC, like
+the PVDD supply on the Samsung Galaxy M52 5G, no longer have to mark
+the regulator always-on.
 
 Signed-off-by: Asdlerto Korry <korryasdlerto@gmail.com>
 ---
- .../bindings/net/nfc/samsung,s3fwrn5.yaml          | 25 ++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ drivers/nfc/s3fwrn5/i2c.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml b/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
-index 12baee457..280509dbd 100644
---- a/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
-+++ b/Documentation/devicetree/bindings/net/nfc/samsung,s3fwrn5.yaml
-@@ -34,6 +34,30 @@ properties:
-     description:
-       Output GPIO pin used to enter firmware mode and sleep/wakeup control
+diff --git a/drivers/nfc/s3fwrn5/i2c.c b/drivers/nfc/s3fwrn5/i2c.c
+index 783c87425..c13cfab8b 100644
+--- a/drivers/nfc/s3fwrn5/i2c.c
++++ b/drivers/nfc/s3fwrn5/i2c.c
+@@ -11,6 +11,7 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/delay.h>
+ #include <linux/module.h>
++#include <linux/regulator/consumer.h>
  
-+  avdd-supply:
-+    description:
-+      Power supply of the AVDD pin
-+
-+  dvdd-supply:
-+    description:
-+      Power supply of the DVDD pin
-+
-+  pllvdd-supply:
-+    description:
-+      Power supply of the PLLVDD pin
-+
-+  pvdd-supply:
-+    description:
-+      Power supply of the PVDD pin
-+
-+  tvdd-supply:
-+    description:
-+      Power supply of the TVDD pin
-+
-+  vbat-supply:
-+    description:
-+      Power supply of the VBAT pin
-+
-   s3fwrn5,en-gpios:
-     maxItems: 1
-     deprecated: true
-@@ -84,6 +108,7 @@ examples:
-             wake-gpios = <&gpj0 2 GPIO_ACTIVE_HIGH>;
+ #include <net/nfc/nfc.h>
  
-             clocks = <&rpmcc 20>;
-+            pvdd-supply = <&nfc_pvdd>;
-         };
-     };
-   # UART example on Raspberry Pi
+@@ -144,9 +145,14 @@ static irqreturn_t s3fwrn5_i2c_irq_thread_fn(int irq, void *phy_id)
+ 	return IRQ_HANDLED;
+ }
+ 
++static const char * const s3fwrn5_i2c_supplies[] = {
++	"vbat", "pvdd", "avdd", "dvdd", "pllvdd", "tvdd",
++};
++
+ static int s3fwrn5_i2c_probe(struct i2c_client *client)
+ {
+ 	struct s3fwrn5_i2c_phy *phy;
++	unsigned int i;
+ 	int ret;
+ 
+ 	phy = devm_kzalloc_obj(&client->dev, *phy);
+@@ -160,6 +166,16 @@ static int s3fwrn5_i2c_probe(struct i2c_client *client)
+ 	phy->i2c_dev = client;
+ 	i2c_set_clientdata(client, phy);
+ 
++	/* The chip has to be powered before EN is driven */
++	for (i = 0; i < ARRAY_SIZE(s3fwrn5_i2c_supplies); i++) {
++		ret = devm_regulator_get_enable_optional(&client->dev,
++							 s3fwrn5_i2c_supplies[i]);
++		if (ret && ret != -ENODEV)
++			return dev_err_probe(&client->dev, ret,
++					     "failed to enable %s supply\n",
++					     s3fwrn5_i2c_supplies[i]);
++	}
++
+ 	phy->common.gpio_en = devm_gpiod_get(&client->dev, "en", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(phy->common.gpio_en))
+ 		return PTR_ERR(phy->common.gpio_en);
 
 -- 
 2.53.0
