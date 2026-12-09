@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849010;
-	b=vCHP+TGM5LAFbdL5B3/lorJBTSMY4VPnE5hemITK159kG1OLU9iAh3xb1hjjy+KCrBuI
-	 hHhoZf27WcJQ3IBV26K5ABEcEuddPxzzGJ94VrumnCtVcpQevYOiSSC1eb5hYz6S9t6e1
-	 ni6bOAAiq7dH4yyOF9Saqi652gz6qbFSfULGBv8DN01Nyc6wuTV9BoiCNfBeJ+c8zPqGO
-	 Hf60tUK0dKTiASxDPMtsdOzXqiRA75QGDZPUTcltcwqNp5vrVQMz5I7xB4bNySFVggKuJ
-	 mUe+CCRmY/rlBlQDVe2JJWlYxC7E7XcoUY48DMElxiKe1znSR/xxQiy2dKMKEnKqrTA==
+	t=1796849012;
+	b=WFNfHdpl/I+pE5YIi65a6D/VN+uREHs/1ufJqZahV0i31b4U01OHWk/Nv5OrB/RayOgV
+	 eQF5JerLbGOBaZVZMgZyAUgzmOxXR8T5zH3MS4NriQhLxLCWaiwZ2S4pZyYySQ4ssmCBm
+	 HnEIN9WR1os9myxF2qbU5nV9suMLZZ/Pd4Nf2Ujt/3xkH7ihiJ1kEmloK9B3P02DUrI7v
+	 GTLo045C6GtUkGTGoIC31pF68se36YgonBxpFJYJ0aAC3GHfzduUet0oZYHwawvBC0m2j
+	 qrxRvrLFHI/Q5nQyJrmJsA4KAqNMhMJvAwCTYNCrOeQV61cEhLUXakw2kdC/XD0VNxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849010;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=;
-	b=yekzmOidPiCh5yD7AOT0LaQvS1U9f1+hD667dID519W92wcBeMATPiHtlrmiP4cJBuL9
-	 WE6OetkfA3Ym7FWeX0cCwzbCk2fA+l2QuZ7LzdEKQD/xVvkhbqXrOylQpqhxpWIPHtfdF
-	 IuK8oJ4cBhkFtjQA/X/LKB+RptYJwvji3JGGmzS+tV7rLSQK9QWXSNkQH3HRYe/fKmlkr
-	 tM3v5BoYSRp6rIS52w+N+ZWP8p8VgbaDisSzGZNtVtME2YORwx2XFGIaT29CKCYamJsS2
-	 zxQ/NMG8Mn6+hGvb3gfGi9llcvZYL8Ga5h/oYvjfuGGPvrZIMmimG6zT7jd5zbbtUCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849012;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=iHFmdVruC1/qcYJJtKG2lJq4tgyLxHxwmUPzEvTN0zg=;
+	b=SrZQNTbhx5U/C3QtqI+s8JERXc4a/tQjaXKuKJhbiusPvZ5yB1s9Y1w47ghFUZnWtFlZ
+	 fx8OpOE+cT+54YTM8B2B2d1ufPmWAUa9W6qeRkH0U8hIB4VhuLVlajWbKi/fIqf9OBNYv
+	 JSkyY2e5DIg3Dbwk/4YFxFfH0LKxDKz14eFdfiHa6Xk5aRjABLw25breV0bSRvmiK3Hwi
+	 YgARCY85F0/Nl/odjb78Ub+5jq+IR+MDrRdeaA6o2Vd2vVOCIZG8w6Xw5Lz8C6P/l9nAM
+	 2dGcktgS8yEgPxQLFNjyQ/wM1V0aa9OG04eFeTyzfLK2uLmzA7eWkhKq6iaTRbPSrKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UoxoKoMD;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AncaG+dJ;
+	arc=none smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE484606A68B;
-	Wed,  9 Dec 2026 20:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE484606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4581606A68A
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:43:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4581606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=UoxoKoMD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AncaG+dJ
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67921b515a7so1364243d50.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:43:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1796849009; x=1828385009;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=P2FpFL+742i/tkvb8G96IA8U2UcOzdUcvgeh8Hl4XoM=;
-  b=UoxoKoMDPyB59fFUeGkC3itVKaplE/ExUIho7PS3Ltc4WEj+mZxqD5y3
-   BTcvl0rzZ+QYj/YtNyfjmlrPR5pz5ZIrPvHTUFcoDJ89jvCWdT5niPpdq
-   9ucsvtTLp06is7zkjmBHFdWQtrPrIwwsXSemdwWnim3oTtdEhVW4QkbJA
-   8i2yxxUk7FmSROzej90MjQ9/ZAOP/Umbi95dGR53VbFfBaWEUhA3Z0ApN
-   Z7DaXuBfqx6FDIgy4GwuZk83QhyoJE8rqt3+uTYeA48oe2bGOZk8/VJ2Q
-   OVfZjCij2DZ+Yxtkr+XHFTCEFCr2GP7RFpp5u8M6rAWe3X9zU9VaWZfAq
-   g==;
-X-CSE-ConnectionGUID: lderrE97QjCHoKE1kHkLNw==
-X-CSE-MsgGUID: 2qSxY3ZNRmmmSZiM6ogriQ==
-X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
-   d="scan'208";a="36430393"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:43:29 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:19360]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.41.20:2525] with esmtp (Farcaster)
- id a2de7ff0-f156-43c7-ab29-96294efa0709; Wed, 9 Dec 2026 20:43:29 +0000 (UTC)
-X-Farcaster-Flow-ID: a2de7ff0-f156-43c7-ab29-96294efa0709
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 20:43:29 +0000
-Received: from u34cccd802f2d52.amazon.com (10.106.239.16) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 9 Dec 2026 20:43:26 +0000
-From: Haris Okanovic <harisokn@amazon.com>
-To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
- Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
- Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-CC: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa
-	<jolsa@kernel.org>, Ian Rogers <irogers@google.com>, Adrian Hunter
-	<adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-perf-users@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <harisokn@amazon.com>
-Subject: [PATCH v4 3/3] perf/arm-cmn: Convert to PERF_PMU_SCOPE_DEVICE
-Date: Wed, 9 Dec 2026 14:42:23 -0600
-Message-ID: <20261209204223.2830795-4-harisokn@amazon.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209204223.2830795-1-harisokn@amazon.com>
-References: <20261209204223.2830795-1-harisokn@amazon.com>
+        d=gmail.com; s=20260707; t=1796849011; x=1797453811; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iHFmdVruC1/qcYJJtKG2lJq4tgyLxHxwmUPzEvTN0zg=;
+        b=AncaG+dJS760m0FD4NYpF7hDlV8O4vY+MhbPnmbYfEE5SSjG9ynj8uJZ0fuY+gHlGP
+         faQ15RcnSQc4RFxmygH7qJ19wxhZoXLIi5wu8Gaq2J4sUb7EjAnIqHrbccmtgdjsXvN5
+         gLB1URUzDFRlxMmZkVlFoHRvlV4ZiSyIDBSyeKx7Eb0ml7DP7B5G0415cVroL3lo49a7
+         t21aeS3EDIq2xRi2eC1OcsY6Uw6CXx7AHwC2a4KXzE3MgTa2JyitelGgxc5brmvaaC5C
+         FUil1cqSucSUh9cBng2c7FSMbl9XD8jKiI4l7yaAPzADJ0UjkSbQzoJbzj3DO/TT2VDQ
+         0nIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796849011; x=1797453811;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iHFmdVruC1/qcYJJtKG2lJq4tgyLxHxwmUPzEvTN0zg=;
+        b=u7YzxAoG3LU6QdliCgjZLCYIazf/MSjq5xsd9RMdH51wEIRlYq3PZ7HHS8MTCtDmDQ
+         Om6cNUoK/XUQA3LjilmmeBXalpZbz65I8ixblPNmztsC/uiBKDizWN8dWRh87Q4nLIYt
+         +R32AANTxmF0kXjbg6enY9MPu2TNGIgSgukWYRsJgnexBw8mZLGImQ7pLuSLuZMUKAmC
+         ohRspxPDwx2mQDCKz0gMlsCBnpaJd12jFg1PF8IGoBHWjCwyc7tiFyRhg8YvDG6AJa2V
+         o7ePjYPDFbaw0bUF740tCsfZ3yCxaXtzl0tmfxv7wRPTu/ww3OBoBj2d4/2R3IykOM0z
+         6BCg==
+X-Gm-Message-State: APuU4Z8NM2knTdOTnRdj/6s7KKZ+VWZiiAWuU61M0j9jbNGnzyJOT3F7
+	bouVl4Y1v58XlU5j29brenx8cxroy5lK4pIap6gdycwocqekiVP3ldRh
+X-Gm-Gg: AZFdTZdMG5yNXH19z4rojIQS+UQiHU8d6Q6U48A20DvM1UolbCCou0ResTOFwYd1Ylv
+	uCp3R+du/8fAZU0W1QVhPmGqpHQCEqJH5kgLMgD9QQ8PO27GNWKOdKJ22YeQBVhcgmDk5apMk7d
+	guaSCKWk63qfMSNPJ/exPtwkxf7jb0DPmirL0t5lVGXL5wf/UvCV068PjEM7E9LLxVFy7WdQ+Ov
+	oU3Ev6ff4UqIWjWuNSbXETy/eknoAqegNRqc+cFVWKiHEIhL7g8y+Aymu4w7Q9hJ//oWl4FI/RB
+	quC9CULN4csM5/BJXAkEoZH3iP3/7rBl51Kep7KhZIoOcQSXDfJzdjAHWwhAtx2xfX1tvv+dJk4
+	eLI+EqAXCZFwSS7n7UfLVB6YAiwdqewN1RQ4MpHjMSj3vUM4DXPeCHKxG6KZLo5yBWNYM3xv3LF
+	gyrlrjpNmFD0seI+YMUoK9IG/Jsm3B7urbHAE8dUEmLyn38tafGip4FUSONP1y7DXtKJDdEBxqn
+	iA0bA5v/vqBQN9CiXn+cTvrjHufwh469XWHsG8z3NKMmmAJnqNquNue1pxiwMzpaU9R+deIA/zB
+	LVDrXxYlI/u9Q+khLcHrydksqcc=
+X-Received: by 2002:a53:d005:0:b0:67c:6a94:f104 with SMTP id 956f58d0204a3-6802db30935mr1461666d50.61.1796849010770;
+        Wed, 09 Dec 2026 12:43:30 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:74::])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadd53esm1826316d50.13.2026.12.09.12.43.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 12:43:30 -0800 (PST)
+From: Daniel Zahka <daniel.zahka@gmail.com>
+Date: Wed, 09 Dec 2026 12:43:19 -0800
+Subject: [PATCH net-next 2/4] eth: mpnic: report per-skb Rx hashes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,252 +90,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-mpnic-rss-v1-2-76f5baa71327@gmail.com>
+References: <20261209-mpnic-rss-v1-0-76f5baa71327@gmail.com>
+In-Reply-To: <20261209-mpnic-rss-v1-0-76f5baa71327@gmail.com>
+To: Alexander Duyck <alexanderduyck@fb.com>, 
+ Jakub Kicinski <kuba@kernel.org>, kernel-team@meta.com, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, 
+ Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, 
+ Mohsin Bashir <mohsin.bashr@gmail.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ bpf@vger.kernel.org, Dimitri Daskalakis <daskald@meta.com>, 
+ Mohsin Bashir <hmohsin@meta.com>
+X-Mailer: b4 0.13.0
 
-Set pmu::scope to PERF_PMU_SCOPE_DEVICE and remove the driver-tracked cpu,
-hotplug hooks, and the 'cpumask' attribute, since perf core does this
-for device scope PMUs.
+From: Dimitri Daskalakis <daskald@meta.com>
 
-Define a filter_allowed_cpus() callback to keep preference for CPUs local
-to the interconnect's NUMA node, and a migrate_cpu() callback to update
-DTC interrupt affinity on migration.
+Populate skb hash fields per NETIF_F_RXHASH. The device reports a 32b
+RSS hash and 4b packet type for every frame.
 
-migrate_cpu() also waits for any handler still running on the CPU being
-left, since DTC registers and counters are serialized by only being
-touched from pmu::cpu with interrupts off. perf core calls it with the
-events stopped, so the wait covers the window where the interrupt and
-the counters would otherwise be on different CPUs.
+To minimize the amount of logic needed to determine the type of the
+hash, we keep a bitmap of packet types that use PKT_HASH_TYPE_L4. The
+reason we can't check the packet type directly is because a future
+change allows reconfiguring the hash fields used per flow type e.g, hash
+TCP6 only on L3 addresses.
 
-Signed-off-by: Haris Okanovic <harisokn@amazon.com>
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Co-developed-by: Mohsin Bashir <hmohsin@meta.com>
+Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
+Signed-off-by: Daniel Zahka <daniel.zahka@gmail.com>
 ---
- drivers/perf/arm-cmn.c | 106 ++++++++++-------------------------------
- 1 file changed, 24 insertions(+), 82 deletions(-)
+ drivers/net/ethernet/meta/mpnic/mpnic_csr.h    | 18 ++++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.c |  1 +
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.h |  1 +
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.c    | 16 ++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c   | 16 ++++++++++++++++
+ 5 files changed, 52 insertions(+)
 
-diff --git a/drivers/perf/arm-cmn.c b/drivers/perf/arm-cmn.c
-index 68a096c1fe6b0..5f27fe03c25a8 100644
---- a/drivers/perf/arm-cmn.c
-+++ b/drivers/perf/arm-cmn.c
-@@ -388,17 +388,12 @@ struct arm_cmn {
- 	struct arm_cmn_dtc *dtc;
- 	unsigned int num_dtcs;
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_csr.h b/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
+index e71fea55d00a..d7e874e07c46 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_csr.h
+@@ -80,7 +80,25 @@ enum {
+ #define MPNIC_RCD_AL_PAGE_FIN		DESC_BIT(53)
  
--	int cpu;
--	struct hlist_node cpuhp_node;
--
- 	struct pmu pmu;
- 	struct dentry *debug;
- };
- 
- #define to_cmn(p)	container_of(p, struct arm_cmn, pmu)
- 
--static int arm_cmn_hp_state;
--
- struct arm_cmn_nodeid {
- 	u8 port;
- 	u8 dev;
-@@ -1511,17 +1506,6 @@ static const struct attribute_group arm_cmn_format_attrs_group = {
- 	.attrs = arm_cmn_format_attrs,
- };
- 
--static ssize_t arm_cmn_cpumask_show(struct device *dev,
--				    struct device_attribute *attr, char *buf)
--{
--	struct arm_cmn *cmn = to_cmn(dev_get_drvdata(dev));
--
--	return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(cmn->cpu)));
--}
--
--static struct device_attribute arm_cmn_cpumask_attr =
--		__ATTR(cpumask, 0444, arm_cmn_cpumask_show, NULL);
--
- static ssize_t arm_cmn_identifier_show(struct device *dev,
- 				       struct device_attribute *attr, char *buf)
- {
-@@ -1534,7 +1518,6 @@ static struct device_attribute arm_cmn_identifier_attr =
- 		__ATTR(identifier, 0444, arm_cmn_identifier_show, NULL);
- 
- static struct attribute *arm_cmn_other_attrs[] = {
--	&arm_cmn_cpumask_attr.attr,
- 	&arm_cmn_identifier_attr.attr,
- 	NULL,
- };
-@@ -1981,11 +1964,7 @@ static int arm_cmn_event_init(struct perf_event *event)
- 	if (event->attr.type != event->pmu->type)
- 		return -ENOENT;
- 
--	if (is_sampling_event(event) || event->attach_state & PERF_ATTACH_TASK)
--		return -EINVAL;
--
--	event->cpu = cmn->cpu;
--	if (event->cpu < 0)
-+	if (is_sampling_event(event))
- 		return -EINVAL;
- 
- 	type = CMN_EVENT_TYPE(event);
-@@ -2243,48 +2222,28 @@ static int arm_cmn_commit_txn(struct pmu *pmu)
- 	return 0;
- }
- 
--static void arm_cmn_migrate(struct arm_cmn *cmn, unsigned int cpu)
-+static int arm_cmn_filter_allowed_cpus(struct pmu *pmu, struct cpumask *allowed_cpus)
- {
--	unsigned int i;
--
--	perf_pmu_migrate_context(&cmn->pmu, cmn->cpu, cpu);
--	for (i = 0; i < cmn->num_dtcs; i++)
--		irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu));
--	cmn->cpu = cpu;
--}
-+	struct arm_cmn *cmn = to_cmn(pmu);
-+	int node = dev_to_node(cmn->dev);
- 
--static int arm_cmn_pmu_online_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
--{
--	struct arm_cmn *cmn;
--	int node;
-+	/* Any CPU can drive the CMN, but prefer local ones */
-+	if (node != NUMA_NO_NODE &&
-+	    cpumask_intersects(allowed_cpus, cpumask_of_node(node)))
-+		cpumask_and(allowed_cpus, allowed_cpus, cpumask_of_node(node));
- 
--	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
--	node = dev_to_node(cmn->dev);
--	if (cpu_to_node(cmn->cpu) != node && cpu_to_node(cpu) == node)
--		arm_cmn_migrate(cmn, cpu);
--	return 0;
-+	return cpumask_empty(allowed_cpus) ? -ENODEV : 0;
- }
- 
--static int arm_cmn_pmu_offline_cpu(unsigned int cpu, struct hlist_node *cpuhp_node)
-+static void arm_cmn_migrate_cpu(struct pmu *pmu, unsigned int cpu)
- {
--	struct arm_cmn *cmn;
--	unsigned int target;
--	int node;
--
--	cmn = hlist_entry_safe(cpuhp_node, struct arm_cmn, cpuhp_node);
--	if (cpu != cmn->cpu)
--		return 0;
--
--	node = dev_to_node(cmn->dev);
--
--	target = cpumask_any_and_but(cpumask_of_node(node), cpu_online_mask, cpu);
--	if (target >= nr_cpu_ids)
--		target = cpumask_any_but(cpu_online_mask, cpu);
--
--	if (target < nr_cpu_ids)
--		arm_cmn_migrate(cmn, target);
-+	struct arm_cmn *cmn = to_cmn(pmu);
-+	unsigned int i;
- 
--	return 0;
-+	for (i = 0; i < cmn->num_dtcs; i++) {
-+		WARN_ON_ONCE(irq_set_affinity(cmn->dtc[i].irq, cpumask_of(cpu)));
-+		synchronize_irq(cmn->dtc[i].irq);
-+	}
- }
- 
- static irqreturn_t arm_cmn_handle_irq(int irq, void *dev_id)
-@@ -2341,10 +2300,6 @@ static int arm_cmn_init_irqs(struct arm_cmn *cmn)
- 				       dev_name(cmn->dev), &cmn->dtc[i]);
- 		if (err)
- 			return err;
--
--		err = irq_set_affinity(irq, cpumask_of(cmn->cpu));
--		if (err)
--			return err;
- 	next:
- 		; /* isn't C great? */
- 	}
-@@ -2842,7 +2797,6 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 
- 	cmn->dev = &pdev->dev;
- 	cmn->part = (unsigned long)device_get_match_data(cmn->dev);
--	cmn->cpu = cpumask_local_spread(0, dev_to_node(cmn->dev));
- 	platform_set_drvdata(pdev, cmn);
- 
- 	cfg = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -2876,6 +2830,7 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 		.attr_groups = arm_cmn_attr_groups,
- 		.capabilities = PERF_PMU_CAP_NO_EXCLUDE,
- 		.task_ctx_nr = perf_invalid_context,
-+		.scope = PERF_PMU_SCOPE_DEVICE,
- 		.pmu_enable = arm_cmn_pmu_enable,
- 		.pmu_disable = arm_cmn_pmu_disable,
- 		.event_init = arm_cmn_event_init,
-@@ -2887,6 +2842,8 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 		.start_txn = arm_cmn_start_txn,
- 		.commit_txn = arm_cmn_commit_txn,
- 		.cancel_txn = arm_cmn_end_txn,
-+		.filter_allowed_cpus = arm_cmn_filter_allowed_cpus,
-+		.migrate_cpu = arm_cmn_migrate_cpu,
- 	};
- 
- 	this_id = atomic_fetch_inc(&id);
-@@ -2894,17 +2851,13 @@ static int arm_cmn_probe(struct platform_device *pdev)
- 	if (!name)
- 		return -ENOMEM;
- 
--	err = cpuhp_state_add_instance(arm_cmn_hp_state, &cmn->cpuhp_node);
-+	err = perf_pmu_register(&cmn->pmu, name, -1);
- 	if (err)
- 		return err;
- 
--	err = perf_pmu_register(&cmn->pmu, name, -1);
--	if (err)
--		cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
--	else
--		arm_cmn_debugfs_init(cmn, this_id);
-+	arm_cmn_debugfs_init(cmn, this_id);
- 
--	return err;
-+	return 0;
- }
- 
- static void arm_cmn_remove(struct platform_device *pdev)
-@@ -2914,7 +2867,6 @@ static void arm_cmn_remove(struct platform_device *pdev)
- 	writel_relaxed(0, cmn->dtc[0].base + CMN_DT_DTC_CTL);
- 
- 	perf_pmu_unregister(&cmn->pmu);
--	cpuhp_state_remove_instance_nocalls(arm_cmn_hp_state, &cmn->cpuhp_node);
- 	debugfs_remove(cmn->debug);
- }
- 
-@@ -2957,28 +2909,18 @@ static int __init arm_cmn_init(void)
- {
- 	int ret;
- 
--	ret = cpuhp_setup_state_multi(CPUHP_AP_ONLINE_DYN,
--				      "perf/arm/cmn:online",
--				      arm_cmn_pmu_online_cpu,
--				      arm_cmn_pmu_offline_cpu);
--	if (ret < 0)
--		return ret;
--
--	arm_cmn_hp_state = ret;
- 	arm_cmn_debugfs = debugfs_create_dir("arm-cmn", NULL);
- 
- 	ret = platform_driver_register(&arm_cmn_driver);
--	if (ret) {
--		cpuhp_remove_multi_state(arm_cmn_hp_state);
-+	if (ret)
- 		debugfs_remove(arm_cmn_debugfs);
--	}
+ /* Metadata Completion Descriptors */
++#define MPNIC_RCD_META_RSS_HASH			DESC_GENMASK(31, 0)
+ #define MPNIC_RCD_META_L2_CSUM			DESC_GENMASK(47, 32)
++#define MPNIC_RCD_META_PKT_TYPE			DESC_GENMASK(51, 48)
++enum {
++	MPNIC_RCD_META_PKT_TYPE_OTHER		= 0,
++	MPNIC_RCD_META_PKT_TYPE_IPV4		= 1,
++	MPNIC_RCD_META_PKT_TYPE_IPV6		= 2,
++	MPNIC_RCD_META_PKT_TYPE_V6V4		= 5,
++	MPNIC_RCD_META_PKT_TYPE_V6V6		= 6,
++	MPNIC_RCD_META_PKT_TYPE_IPV4_TCP	= 8,
++	MPNIC_RCD_META_PKT_TYPE_IPV4_UDP	= 9,
++	MPNIC_RCD_META_PKT_TYPE_IPV6_TCP	= 10,
++	MPNIC_RCD_META_PKT_TYPE_IPV6_UDP	= 11,
++	MPNIC_RCD_META_PKT_TYPE_V6V4_TCP	= 12,
++	MPNIC_RCD_META_PKT_TYPE_V6V4_UDP	= 13,
++	MPNIC_RCD_META_PKT_TYPE_V6V6_TCP	= 14,
++	MPNIC_RCD_META_PKT_TYPE_V6V6_UDP	= 15,
++};
 +
- 	return ret;
- }
+ #define MPNIC_RCD_META_L4_CSUM_UNNECESSARY	DESC_BIT(52)
+ #define MPNIC_RCD_META_ERR_MAC_EOP		DESC_BIT(53)
+ #define MPNIC_RCD_META_ERR_TRUNCATED_FRAME	DESC_BIT(54)
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c
+index 8e011db85b63..634d8c8006e1 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.c
+@@ -452,6 +452,7 @@ struct net_device *mpnic_netdev_alloc(struct mpnic_dev *mpd)
+ 	netdev->features |=
+ 		netdev->gso_partial_features |
+ 		NETIF_F_GSO_IPXIP6 |
++		NETIF_F_RXHASH |
+ 		NETIF_F_SG |
+ 		NETIF_F_HW_CSUM |
+ 		NETIF_F_RXCSUM |
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h
+index 2423dc97edc7..cbc397dabfc1 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_netdev.h
+@@ -66,6 +66,7 @@ struct mpnic_net {
  
- static void __exit arm_cmn_exit(void)
+ 	u32 rss_indir[MPNIC_RSS_TBL_MAX];
+ 	u32 rss_flow_hash[MPNIC_NUM_HASH_OPT];
++	u32 rss_l4_hash_mask;
+ 	u8 rss_key[MPNIC_RSS_KEY_BYTES];
+ };
+ 
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
+index 8626df6bd4b0..8f47188eff89 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_rpc.c
+@@ -211,10 +211,23 @@ static const u8 mpnic_pkt_hash_opt[MPNIC_PKT_IDX_DEFAULT + 1] = {
+ 	[MPNIC_PKT_IDX_DEFAULT] = MPNIC_ETHER_HASH_OPT,
+ };
+ 
++static const u16 mpnic_l4_pkt_types[MPNIC_NUM_HASH_OPT] = {
++	[MPNIC_TCP4_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV4_TCP) |
++				BIT(MPNIC_RCD_META_PKT_TYPE_V6V4_TCP),
++	[MPNIC_TCP6_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV6_TCP) |
++				BIT(MPNIC_RCD_META_PKT_TYPE_V6V6_TCP),
++	[MPNIC_UDP4_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV4_UDP) |
++				BIT(MPNIC_RCD_META_PKT_TYPE_V6V4_UDP),
++	[MPNIC_UDP6_HASH_OPT] = BIT(MPNIC_RCD_META_PKT_TYPE_IPV6_UDP) |
++				BIT(MPNIC_RCD_META_PKT_TYPE_V6V6_UDP),
++};
++
+ void mpnic_rss_write(struct mpnic_net *mpn)
  {
- 	platform_driver_unregister(&arm_cmn_driver);
--	cpuhp_remove_multi_state(arm_cmn_hp_state);
- 	debugfs_remove(arm_cmn_debugfs);
++	u32 l4_fields = RXH_IP_SRC | RXH_IP_DST | RXH_L4_B_0_1 | RXH_L4_B_2_3;
+ 	u32 size = mpnic_rss_indir_size(mpn->num_rx_queues);
+ 	struct mpnic_dev *mpd = mpn->mpd;
++	u32 l4_mask = 0;
+ 	u64 key;
+ 
+ 	/* RSS parameters for each packet are set by the device's Rx action
+@@ -229,7 +242,10 @@ void mpnic_rss_write(struct mpnic_net *mpn)
+ 
+ 		mpnic_wr64(mpd, MPNIC_RSS_HASH_ENABLES(i),
+ 			   mpnic_flow_hash_to_rss_en(flow_hash));
++		if (flow_hash == l4_fields)
++			l4_mask |= mpnic_l4_pkt_types[i];
+ 	}
++	WRITE_ONCE(mpn->rss_l4_hash_mask, l4_mask);
+ 
+ 	for (int i = 0; i < ARRAY_SIZE(mpnic_pkt_hash_opt); i++) {
+ 		mpnic_wr64(mpd, MPNIC_ACT_STG_PKT(i, 0),
+diff --git a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+index 90bb37fab8ca..c5b606e39090 100644
+--- a/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
++++ b/drivers/net/ethernet/meta/mpnic/mpnic_txrx.c
+@@ -831,6 +831,21 @@ static void mpnic_rx_csum(u64 rcd, struct sk_buff *skb,
+ 	}
  }
  
++static void mpnic_rx_hash(u64 rcd, struct sk_buff *skb)
++{
++	unsigned int pkt_type = FIELD_GET(MPNIC_RCD_META_PKT_TYPE, rcd);
++	struct mpnic_net *mpn = netdev_priv(skb->dev);
++	enum pkt_hash_types type = PKT_HASH_TYPE_NONE;
++
++	if (unlikely(!(skb->dev->features & NETIF_F_RXHASH)))
++		return;
++
++	if (READ_ONCE(mpn->rss_l4_hash_mask) & BIT(pkt_type))
++		type = PKT_HASH_TYPE_L4;
++
++	skb_set_hash(skb, FIELD_GET(MPNIC_RCD_META_RSS_HASH, rcd), type);
++}
++
+ static int mpnic_clean_rcq(struct mpnic_napi_vector *nv,
+ 			   struct mpnic_q_triad *qt, int budget)
+ {
+@@ -879,6 +894,7 @@ static int mpnic_clean_rcq(struct mpnic_napi_vector *nv,
+ 			if (likely(skb)) {
+ 				mpnic_rx_csum(rcd, skb, &csum_complete,
+ 					      &csum_unnecessary, &csum_none);
++				mpnic_rx_hash(rcd, skb);
+ 				napi_gro_receive(&nv->napi, skb);
+ 			} else {
+ 				mpnic_put_pkt_buff(&state->pkt, true);
+
 -- 
-Haris Okanovic
-AWS Graviton
+2.52.1
 
