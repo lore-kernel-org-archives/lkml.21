@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796815450;
-	b=isaO7VL3WLYU/ffLxf3ihfvviuYn6p4GBRw0pHmg1HtAox0qKxQTcIJtuWvzDgvDLlYN
-	 LD6TNGEPCr8UsjWqG/jTber0CgzgLMa/MDQ6c446iguU8EVdXUOUbVm+utF1NvBXuZ9mA
-	 OQClvwVqgOixz2NsoEAqtvP9R88EhxUCtxHkUjGoVHhscVJPrDK5TeSIb6qtuXzjlmg5C
-	 FoLLp0nkAx1P6CkWpVQ+Av5e0idYO5phOA7788h293zUxUpqqHyo0EY+4zehygOrPMEYD
-	 UiKiVUVDZY1wv6Bx/mkz851LAu1pilZzl2oD49Ei2pVpu5nwjS084P9FN/OCKSFL2Zg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815450;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796815539;
+	b=5dzDWQwORGgJh347/AN9yCJJCvQuO65bemm7fzEBJ0Ioeyj63XrdSv6Q2JQ7HQIKgzkK
+	 SWmm8ssLsQYRAQw6Khnw7duyMmbFYwFInkhhAZt4G3+aECDp9nwOjoLaUIj+IHKPToDnw
+	 Ch/e7rXxVFG0aXkye4A/WPMfEShw5JFr43LLeH99nvfuyojUVA4xrDYMJmSjVowZuZ0jC
+	 ArMI5dbhtAmMBECs0lzy8z7qqTRJ6CggKz+DQM6i3pFSRd3xhfW8c6QVnPyd1mBReBy0l
+	 0bg2NVcOFKFTI4s85Tnast/x+48D3laAvECmj+PEdnjRyBJ+U5nNksYUsEPpSUyk1Og==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815539;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=;
-	b=wu6P4+WduslwveuGKJuAjlZR28ZdvUs2ijaNf0p7ydmuv3V3/p4Pzle1w+AEzFgr3zSh
-	 31zAkkAyoTDMWyWmBD3GIUAEvplsKwZRGkHD4nXb8TcLcovZW3fVd/iCMRW2Zr/9gKwcW
-	 6SGDQuc0DkaHkbObTmji8/h1q7DMzO/5W+Dr6RZblPuTY35QdjQpua+8UOIhlVg+4Z8HN
-	 XEVpYSoDZhHEYcMV170TnNXqS3Vh0RoWnbdidOIJisBMS0/1iC3m1cWYUDrP1CnJnubgP
-	 Vcr9XQ0HBpulEOTTz4khxlqas2d5b6qu3TmWbq1o1xDni2b9XDmb1yeasIhpvKDXMlg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nagashi.ma;
-	spf=pass smtp.mailfrom=nagashi.ma;
-	dkim=pass header.d=nagashi.ma header.i=@nagashi.ma header.a=rsa-sha256 header.s=ggle-ngsma header.b=IzMUBfkB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+	b=1U7OFmv7SyVbA65Q51/lhejD7WwBsppwCRwdNQZiG+XhpqqcAUHAByjK5Jn14+htptgq
+	 FpMBdEGJpWtKOWWKj+Zz8g2sIum1b2GzsULZlz5hMVigJ7j0SRpfsTz/DKADF/4FJ5Xjj
+	 yE0Lp6a6Dc+Bq/t9Y8Y599aSNiz3jARkgbnE5fVkzyvu8ROauseUtaauuuAe+bFujBuUR
+	 8SP9jzPwTOtmxslkZLMrolgAZfE0mJGSkncBYy7gXUzJ/mGThYHtjeFtw3td+RD/ixV0M
+	 GQrHoQAizCMmylSSfCnUUQFZfDKGjbT83vYpoGhLsu65BQsdK0t3lF6TsNyddyA8/4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985EF606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 985EF606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nagashi.ma
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nagashi.ma
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF01606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:25:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF01606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nagashi.ma header.i=@nagashi.ma header.a=rsa-sha256 header.s=ggle-ngsma header.b=IzMUBfkB
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5552751333so112369466b.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:24:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796815448; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Bf+P7TtR1VpYUFY9odDKosMEdV/Vr5y5g7H8+4Mx2DFqPhEU0Yy3Ea3wouuIBsxqpt
-         r7O3ReG3sToyAqFVs3dvg8BytxpuyqvHlf67zF44C+U6d3sRdzY0TTLgffxofZzuH0Z+
-         w+i4msZoVHAdrpzsy41wKvSY3Q3UMoctGNqrng5TkHqdNNTGWNRaEiYGa3XEK3AuDRMS
-         14r8JsEAMmUWk4iMeaqJsFIC1pa6giYWWcN1dQyhuqbl6OEM8Kq8+deyEltC77LIzWs4
-         64DJwkY8HkC6I0NeFbUsE23sDAxrpahIbcEUd5/75DomKeRW/QYGKu9WTC5SMoWrjcyu
-         djHg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=;
-        fh=aMGc/yr1fZwXKJqDJEA0on8eQqAleW2PJH2Hzv16TVI=;
-        b=ZcX09LezQCa9Kop8MO/ULFpuYvosUP8If/31xxabEqlnnk5GK2j1iBHnopKRcCRz8e
-         5dO6dFxpadFAQJ3o45avIQO/RJb+lD67R27TbuIteyiyxZalgIEO2O5aUCFXz0Dg0C3V
-         4gwIqlqbgs3qOdCoS9HEBf/qb0mHkTIAchwVhxvWawJ1WIb6LKrplHORvybnirKrFXFm
-         Jyz6Pwyg5LF8KeEBCHigsmp/0Lx6SOtWZZwdXhWerXmV2+rmGRPpi1wwO1X3VXYTaZtF
-         JWjtVTOQ5OmpGojltytBGRiSyuQHJ487/xDC/sTcVeoLTP1GSGe1B59eDMBqxnpuahB/
-         eJrg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVeuMUBT
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so555295f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:25:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nagashi.ma; s=ggle-ngsma; t=1796815448; x=1797420248; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=;
-        b=IzMUBfkBkmIS6/7z2X7Yafz8jR5zXyGMgr2GPEYFSBGkT6/iN+TU2aHC4HbgD48Bxm
-         dyGTQm0DzihiyfCv6+SaQdepY6LA2TJf4saXHEg4jWitR71ja/Z/CtsTls4t4N2tYoUp
-         DgGOrsAwLA8lMQ76iYySTAEACAiIHEOQPufo4SRn4/SXBGKgEoer1PeTCHEc6xKwz0Nf
-         iuSqfRcw9fkzPyDySInZdXgYJneC+J4jF56OzyNc0r5hu81ABx0mry1B815MicmRFGEE
-         e9be00g2reEmQVeqV+WCg4R7sUDEiY2VMEFzeB+HjFSRKATpYB+k5MnaJ9qaQ1fHTaNj
-         IpXg==
+        d=gmail.com; s=20260707; t=1796815537; x=1797420337; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=kVeuMUBTk8fmLKA0Eef+2E+36f8Wfx3gSU0IvnG+7dFO2LANWYRhOfqcL16oCCu5ns
+         qGYfaYTR4evOOqum4lyMgn7ENszYEwi7+TSKxa3TldineCzkjhwhUcAbJGNiZca9UJF8
+         OJTvd7poEfBstdhfWrV9ctE1OgplYKMDUkQPANmvAYeWiZCMvAVkGSuIzJOm7ft78S8O
+         JNDPp/KwF7cgVat/jUDsacUXHX4b2m/iTos3de7U2Yalvb1VDvQ/5aAHvH0dsGmGO6wC
+         qGyXDdlIClgop3MA33p/kef+5CbV2p6SeM8993F0ADtVPfJlf4M+p8duZ6s1B9vv2Lul
+         V8Sw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815448; x=1797420248;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=cQ5y+Y58EMz8g9wxh21KuZ2YbEgwLhyz3lDu/ihXVoU=;
-        b=Na2kdAIZfdsv52OVbm/zvoL+zQoWzCoqQxlKlDnZnPWBcCCSE0P4lOjlQEBI4LmyEB
-         uR93zuQ/zZNnCVVWgXyIu5SMQbwQf/Yjw4nVFANlmlDRpbN6j32jI9AaoA6TzgOuukvJ
-         a0VUMfdZn8ZrFOxZN5F17DXjoEa4dF0fGOPJl7WwM7I3HGjgO+PUK4pj9lZATdJaNh3L
-         eA9q1C2GSEWecEyj419gV/g3Vrlwniiqi9U6Og3FLjxzvtOMhExbrRRtS72MLALSI04o
-         t9amcTqctYKBCet1l+e/VvtdXdWNWCOf/LR0DKl530W3oqq9w5/gFj4e0iB3isepxu1J
-         xZzA==
-X-Forwarded-Encrypted: i=1; AL+hErFYsOwl99SsVO+RLdHmKR88xUqeghVdbuofuCO/KnsLtfAH9kMemMkJkgtTretULHjUbVnpGq6TgaXj3IE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEyEx5wXs+5ilj2y1Oh9O9GklTwVVorSR1cwQOCdmSu3g8Tgnub
-	YyTfHxM5lUsvd8Xr/6U9SU4cFuzVAgJKHCEbMLQ9C+1Q4Obb6zlZouIE5hDChb90jsXxVM4qpGL
-	rb4+b1qent8ctja/WLMwFBCsIfmWQua2iZ4OHj5hy
-X-Gm-Gg: AZFdTZfJoVfIzk53DIsFRANTcUBH3i/wtrrtthy2qIuxmxKsk1t5Ta+4XymhUC1LOK1
-	EKPpcIe7hePkz8/H3/C6nSbEwcI8fjdJBuzs23sSKQ6oGYR9gMhAcb6nMGE9GNq7mIQAiB69Hsn
-	/psWUYqOJRWTTulY862WUp0aQDAB21dbBB+2+DlZYk0m6K2Ku6/dVpkXNVzlSuPvLXgzMAmA0Hs
-	k5V1UIjyJKlYW+07Gq7gwcnXr4hTU6TDTrgVMjIuohfIKX17i2P+ayfC8ekY9iOnVtVQ0o9puTT
-	ITzGp2Q1pYrEjrVqPxZVOvLYpnMSUTNdHv8ZPSo8iK2jCRIyoQ0gFsE68tnq6nRCwgEVSuP9mkN
-	kLKZtNV30+HrNVnNMMkNu4KPVbAMHlXcGLbujE/Qsrzpb8+r3mGvV+mDaQxIgWzFI+4RXnWwkM3
-	GyC8wE74QnrvdsM13ddxlbUz3MDQvb29urMqk7CwYr157SOXtcWdDadA==
-X-Received: by 2002:a17:906:9949:b0:c55:53cc:a873 with SMTP id
- a640c23a62f3a-c55965f799emr138285366b.38.1796815447707; Wed, 09 Dec 2026
- 03:24:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796815537; x=1797420337;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xgSMfyXFDPxtZbj/hFkfxGX2vF5BIUw/D0ICJWqQzvc=;
+        b=a2iFUxxD8f9nZkni3+CucaiV3o5Rf9hkPcWZGvET1z3AxcMKliPlNzz/znR1tWjNLV
+         t66jfeT8oBNBPRrTV7/m/Z0E2LmyloxhTBexY30mrldCBPeNFMZFY67O9c08WRu3/5Q+
+         RB9pMbr0LwQ2PfRUnpiMJnf7NBqf+HxN3nvh5eDZdoCdYNs54ZFbRo7Ldcy0y791ixYE
+         +82jXNgsZWGBijKdUerQsMsCyyMC84SXTBIa0haBa3je6frfUuKGwpZjhGoKYxBRKwgR
+         NoDd5WAQQsbiFOJYomUo8Lg87fkiBnS9V27+b2BxsR/GcAeWKpCfj4i9yFaXprKT+5AM
+         WXeg==
+X-Forwarded-Encrypted: i=1; AL+hErGfBOA2JphLUxfbtdvjY8KnHF6UjdSd1VYnMPzgMpbuEfqB7X7RkLrDC9UEMb4hAZhLQzVj4odBY3bekx4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SClYqr6+DYeJzXJ2TrVNyE5OMOxEVXW1qp+gptyv+f4Ayz3Gg
+	SCCzIgJkrPQvSrFX5JiJizElDiEUA4Qwu5bKW1qa+4l9kPnOqmcggbUV
+X-Gm-Gg: AZFdTZd7bbFjThW2ScUCQTLyuNjz9xyN+aS5OxPbLJnIC85cw25RCY8U4g9qZwR7Xpn
+	AL7nxIRPwWYfDDrikiiMZ7Dg/p0zLWRWSOdUo646BHly/qfQeslcIeug+9nkM04RUKeRzSOmfA6
+	X5xcK15LONknAIN/2Z4GG7BNlhtet3wk2DnohTUuOkmEmKGH4+Vt8UcJ1WiN1k/tS+pP+P9L5D6
+	5xt2V4GJdL1FhHIVAK3o1MYakqRILGVnx7X9mpkT2tMzXL5OVWr58z0/a6CyjmRaRUKBZdLm6nP
+	TziY2OqhhK6KhfIwDsIw9q1ydgbpk65aJtNRv1Vhqjp/nEy1mTXn0YH0WPkpjnBhPh5z4I2oRhp
+	Hpc178oTNUKreFk7yoI3QTAXJgjef/iC1Ak5ojF6WN2ptkFHOvgicGVpBoZU156hOFk76dKLZAo
+	TV/0n1zHrxLSB8KlYm+Y9pnRf4qgqho8XzxqwHdFJPEInkCXsfJFtVeoMuSWSMeOul8Im/PRHTE
+	p4YNC8XzJUZI/xYpZ1YuEUMrIxRPc8nAlr+GT5XXObFMZsuk2g8cb8NVYNdkgB79jmO0ZyZrS17
+	y1vgYTaIrVdrakZzYUv+gAcXMVI41KicLRKpUveCv80TU7awwt5vby6OTADvOZws
+X-Received: by 2002:a05:600c:8b17:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bc0ed2ef02mr46137895e9.22.1796815536984;
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e031b150adsm5448295f8f.21.2026.12.09.03.25.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:25:36 -0800 (PST)
+Date: Wed, 9 Dec 2026 11:25:35 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
+ size
+Message-ID: <20261209112535.1abd1229@pumpkin>
+In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-3-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,78 +108,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
- <20261016-ath10k-series-v1-send-v1-1-c847697b3558@nagashi.ma>
- <CAFEp6-2xY_gM=FRUp3R30TZ-NgT=-eYnyz_BPE0vxEenv+202w@mail.gmail.com>
- <CACB3TCKq--tdL6j+uGR_dxGdy-gHxQhY8p0h6xxqi_4Fd3VEOQ@mail.gmail.com>
- <c45bdcae-63da-4552-9e35-59ec6a71621a@gmail.com> <CAFEp6-36Fc15uDWSR=v+xCMhERbkhggZOBoEFTF7pAcRLz_vFw@mail.gmail.com>
- <CACB3TC+NVYPbNKeOu9aAnRaCUTTon4PAO+kp_QbLqL6qd37aeA@mail.gmail.com>
- <CAFEp6-0AJ3uGn0pR7y7+PLhjf6AMYb2aBvPpq9J3QFRk9XJv1Q@mail.gmail.com>
- <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com> <07b8af3b-53f5-4ad1-a9c8-f87ae90ac188@ixit.cz>
-In-Reply-To: <07b8af3b-53f5-4ad1-a9c8-f87ae90ac188@ixit.cz>
-From: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>
-Date: Wed, 9 Dec 2026 20:23:39 +0900
-X-Gm-Features: Aa3M54qBhFDtUF56hTUDCkbIL5-IBZpZ7-L9JJVNj4cZTIyaUQkhIqkGDM-PuG0
-Message-ID: <CACB3TCJJUMYsy=npEtv6ZHb43YpwRtSWVUVesDHN91ZK3GJXtQ@mail.gmail.com>
-Subject: Re: [PATCH ath-next 1/3] wifi: ath10k: set the PMF peer flag on WCN3990
-To: David Heidelberg <david@ixit.cz>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, "Conn O'Griofa" <connogriofa@gmail.com>, 
-	Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org, 
-	ath10k@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Fabricio Akio <fabricioakio@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi David,
+On Tue,  8 Dec 2026 14:23:33 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
 
-On Tue, Dec 8, 2026 at 6:13 PM David Heidelberg wrote:
-> Your patchset is applied on sdm845-next [1], in meantime I tested
-> Pixel 3, SHIFT 6MQ, OnePlus 6 / 6T. I guess we can assume it's safe
-> to enable across the sdm845 grade HW.
->
-> [1] https://codeberg.org/sdm845/linux
+> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
+> that doesn't fit makes seq_read_iter() free it and try again with twice
+> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
+> smaller buffer it forces that overflow until the buffer has grown to
+> PAGE_SIZE.
+> 
+> Let the opener set the size of the first buffer and have sysfs ask for
+> PAGE_SIZE, so that the default can shrink without every sysfs read on
+> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> seq_preallocate(), the buffer is still allocated by the first read or
+> seek, so sysfs files that are opened only for writing, or never read,
+> don't pay for it.
+> 
+> Since the first allocation now uses m->size when it is set, clear it when
+> growing the buffer fails.  Otherwise the next read would retry the size
+> that just failed, even for a record that fits the default buffer, and
+> fail again where it used to start over at PAGE_SIZE.
 
-Thank you for testing on all four phones.
+If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+code can go away for readers.
+That would let a whole lot of 'slightly dubious' duplicated code
+be deleted.
 
-As in [2], I withdrew this patch (1/3): as Loic suggested, the PMF fix
-goes into firmware-5.bin as the mfp-support bit instead, and the
-qcm2290 file is on the ath10k list [3]. v2 of 2/3 and 3/3 will not
-include 1/3, so once sdm845-next moves to v2, PMF needs the bit.
+Once the buffer is allocated (by open for pre-alloc, or the first read
+otherwise) it isn't freed until close - so it doesn't really make much
+difference to the amount of kernel memory a user process can keep allocated.
 
-For the shared hw1.0 firmware-5.bin, Loic asked for a test with
-WLAN.HL.2.0-01387, the wlanmdsp linux-firmware ships with it [4].
-So, a few questions:
+David
 
-- Which WLAN.HL firmware does each phone run? dmesg shows it in the
-  "qmi fw_version ... fw_build_id QC_IMAGE_VERSION_STRING=WLAN.HL..."
-  line.
-- sdm845-next carries 1/3, so I guess PMF was on through the driver
-  flag. Or did the phones also load a firmware-5.bin with the bit
-  ("mfp" in the dmesg features line)?
-- WHENCE links the SHIFT axolotl wlanmdsp to 01387. If your SHIFT 6MQ
-  runs it, could you test the shared file with the bit, on a kernel
-  without 1/3? Steps 1, 3 and 4 of my test procedure [5] apply, with
-  ath10k/WCN3990/hw1.0/firmware-5.bin in place of the qcm2290 file.
-  The file is your 4 November change with the stock timestamp kept:
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  fs/seq_file.c            | 32 ++++++++++++++++++++------------
+>  fs/sysfs/file.c          | 10 ++++++++++
+>  include/linux/seq_file.h | 15 +++++++++++++++
+>  3 files changed, 45 insertions(+), 12 deletions(-)
+> 
+> diff --git a/fs/seq_file.c b/fs/seq_file.c
+> index a4644cdda7e646..f4acbb8f9f2d35 100644
+> --- a/fs/seq_file.c
+> +++ b/fs/seq_file.c
+> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
+>  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
+>  }
+>  
+> +static char *seq_alloc_first_buf(struct seq_file *m)
+> +{
+> +	if (!m->size)
+> +		m->size = PAGE_SIZE;
+> +	m->buf = seq_buf_alloc(m->size);
+> +	return m->buf;
+> +}
+> +
+>  /**
+>   *	seq_open -	initialize sequential file
+>   *	@file: file we initialize
+> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	if (!offset)
+>  		return 0;
+>  
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			return -ENOMEM;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		return -ENOMEM;
+>  	p = m->op->start(m, &m->index);
+>  	while (p) {
+>  		error = PTR_ERR(p);
+> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
+>  	kvfree(m->buf);
+>  	m->count = 0;
+>  	m->buf = seq_buf_alloc(m->size <<= 1);
+> -	return !m->buf ? -ENOMEM : -EAGAIN;
+> +	if (!m->buf) {
+> +		m->size = 0;
+> +		return -ENOMEM;
+> +	}
+> +	return -EAGAIN;
+>  }
+>  
+>  /**
+> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  	}
+>  
+>  	/* grab buffer if we didn't have one */
+> -	if (!m->buf) {
+> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
+> -		if (!m->buf)
+> -			goto Enomem;
+> -	}
+> +	if (!m->buf && !seq_alloc_first_buf(m))
+> +		goto Enomem;
+>  	// something left in the buffer - copy it out first
+>  	if (m->count) {
+>  		n = copy_to_iter(m->buf + m->from, m->count, iter);
+> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+>  		kvfree(m->buf);
+>  		m->count = 0;
+>  		m->buf = seq_buf_alloc(m->size <<= 1);
+> -		if (!m->buf)
+> +		if (!m->buf) {
+> +			m->size = 0;
+>  			goto Enomem;
+> +		}
+>  		p = m->op->start(m, &m->index);
+>  	}
+>  	// EOF or an error
+> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
+> index 02b98c109bbd1b..52be3f93e02b40 100644
+> --- a/fs/sysfs/file.c
+> +++ b/fs/sysfs/file.c
+> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
+>  	return 0;
+>  }
+>  
+> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
+> +{
+> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
+> +	return 0;
+> +}
+> +
+>  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
+>  				 size_t count, loff_t pos)
+>  {
+> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  };
+>  
+> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_file_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  };
+> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.no_splice	= true,
+>  };
+> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
+>  };
+>  
+>  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
+> +	.open		= sysfs_kf_seq_open,
+>  	.seq_show	= sysfs_kf_seq_show,
+>  	.write		= sysfs_kf_write,
+>  	.no_splice	= true,
+> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
+> index 834daff48b7da9..a74415e75214af 100644
+> --- a/include/linux/seq_file.h
+> +++ b/include/linux/seq_file.h
+> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
+>  	}
+>  }
+>  
+> +/**
+> + * seq_set_initial_size - set the size of the first buffer
+> + * @m: the seq_file handle
+> + * @size: buffer size in bytes
+> + *
+> + * For ->show() methods that want at least @size bytes of buffer from the
+> + * start.  Call it from ->open().  The buffer is still allocated by the
+> + * first read or seek.  No effect once the buffer has been allocated.
+> + */
+> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
+> +{
+> +	if (!m->buf)
+> +		m->size = size;
+> +}
+> +
+>  /**
+>   * seq_setwidth - set padding width
+>   * @m: the seq_file handle
 
-    ath10k-fwencoder --modify --timestamp=1539237028 \
-        --features=wowlan,mgmt-tx-by-ref,non-bmi,mfp-support \
-        firmware-5.bin
-
-  md5sum 7218bcced78fedb354472ea6c6510539. With the stock file, dmesg
-  shows (crc32 b3d4b790):
-
-    features wowlan,mgmt-tx-by-reference,non-bmi
-
-  and with this file (crc32 eda01cc5):
-
-    features wowlan,mfp,mgmt-tx-by-reference,non-bmi
-
-[2] https://lists.infradead.org/pipermail/ath10k/2026-November/017439.html
-[3] https://lists.infradead.org/pipermail/ath10k/2026-November/017492.html
-[4] https://lists.infradead.org/pipermail/ath10k/2026-November/017445.html
-[5] https://lists.infradead.org/pipermail/ath10k/2026-November/017446.html
-
-I worked this out with Claude (AI), and AI helped me write the English.
-
-Thanks,
-Shunsuke Nagashima
