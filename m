@@ -1,69 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796824949;
-	b=Gg0U6HOngTrOQC4SOnSQsYodtklqveQpsLTHisfv6nt3o07Rj8jT3ILYlvRbaV8I8hNm
-	 /0cd1q1B6V5+M5IdBW+ca+foHGEITZpVA155HwgJ75Gstoom0ZOlNPta5OO9GG5n6otDp
-	 gHoRWzJbkTNuJDmBMkhpM2mkBewQJpxjD+X5gcQ2szbZazRYrCHQwzDCxCkg58ehhIW1z
-	 TZtw6dethKrBmtBuWOMYuC7k3XMMTd8jkzrqtY+ZpRedabhyRCkBsRWPhrP2eZRwUelVu
-	 1UbCde3l0XB7QEy2Vga5f0uvZ2YMlZSLweTFeoAYbY6G3Bgm5iYWKbUd0sb+j0b096g==
+	t=1796824975;
+	b=5m728chxOX4BiHkAfc+aqotcvMCK1bYeTh/Wp9lSU/D71t3CtC3B5jY3kjjzUohb5G7n
+	 dDkcoWcPdFwCvNeThmqfRpXnh+u2zKZNfnz9uwCAbSckY///3F1tfb2XoaCmfhxldcPuN
+	 13WqTaVW+Ol1Eb5datfF9LMkhB/7EvLzVvVU2EHEEqO7LYul8Aaa+hHFRAjLp7a1W+aEx
+	 j5f/6vbMvpLGCuadfX3405mwkXD6mid7pc3x6wel0VH23OAp7lTVYkXVtAUWpiGP9uh+9
+	 KYN5Z5MOylXYRbMCMnenoJXQ6p/MpiQCn0hYoPeg5R6ZBtzL6daji945NTKhj7KzcEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796824949;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=CXum57UwW5HdLnhz+oUDtmO+Xwz/zDN3iK8WX+Qdt+Y=;
-	b=eX+i7qwFg5gSPwsEg2yFaArS0pcEf+dctT4odOd6ZegsLBMADVny2B2OtByg454JKeuG
-	 ga2oOezg6jl9frf+e5G2gzTcZQqVFxGkMOKcW1hQh5Y4w1X6eCJdnb0YGYsD071rpKDsG
-	 zcLulAglrHFVVufSgji7fLlM9G0Z5IYt6qosaxlVTMnY9/y5IF7JGHCmqe5FgauIQy4GX
-	 yXE+1KUGh97wXBQ5dk17VOl8RWdCjsRaZiXgak/njhjTVRSbeAFTl3VknbTn/cnEPYMLw
-	 TqA70LwC2yqq0XZHdx0F/4+5rn03kHs9dd88AJovbXfcdilANjEGITDer/HDIiqUl5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796824975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+	b=uk14NG+Wt7mJHqEFehNGoILlnsBmoi65MPT0dMTznuXdOMbK+MxtIaoBOjOYDeqpmHq/
+	 Hv1jok7xMDyv4nqoxO1ZjEHOlrYCc9Ba4P4zFouXn8UYt49eBDg6V7kPfNf6+RofM/qkT
+	 xlf5mg+NjXT8II/ZrCHPhiOn9Wgdr0KVoM6Gb9Z4x5OraHiCtJ63XMHU8syvfiPhNFoTb
+	 ohAr5Ljy0NUDT/QcQN1EDxKm8PnrFjVdh7r7oTyZVl+gaZzqabRSexUkEmoZ4kqhVy17s
+	 1JD1MtGGbL5C6RBba6QJJ+aODGCgMlUAyvqlrbwEdMmBD5MXFvskjJXIkT0THyAPuPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJaJKO8+;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="gGmIz/Ts";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D7F5606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:02:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D7F5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A42606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A42606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JJaJKO8+
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B14F91A19E3;
-	Wed,  9 Dec 2026 14:02:27 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 85945601DE;
-	Wed,  9 Dec 2026 14:02:27 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 987BD11ED18BB;
-	Wed, 09 Dec 2026 15:02:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796824946; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=CXum57UwW5HdLnhz+oUDtmO+Xwz/zDN3iK8WX+Qdt+Y=;
-	b=JJaJKO8+2l3X3zQLSCQ6VMKpNf4WaYwWmv1gj2JG4sSDa6Pmv/OO7C38GQUeE51q1eTFpP
-	2WfNz+pFaxcpH9fkDAU6xvOrmFErcB6RrvefnOtAymvpyT4eH/Fk5OJyLgu4DHacHBSfe9
-	r2wIp7cE/rQ6He+lSuY64ixSAkJIKZ17RbeA6nA9tCcKKUTcJhwUKEjc371dPbzM9djXrd
-	L0odEXphNclu0dCyaDR3qJkY6H3lf9nnrDcStj55ZqCvD0d96R1Ofmdfmh94QEGPT8Kts4
-	iiq9HHzV/ZwfHD6DOe0tFZpGVwdSEZuWGdH9aYx19sMhFv7iHv36UQRsBrVbXw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jacky Huang <ychuang3@nuvoton.com>
-Cc: Shan-Chun Hung <schung@nuvoton.com>,  Mark Brown <broonie@kernel.org>,
-  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,  Steam Lin
- <stlin2@winbond.com>,  linux-spi@vger.kernel.org,
-  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/3] spi: ma35d1-qspi: Fix continuous reads
-In-Reply-To: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
-	(Miquel Raynal's message of "Wed, 18 Nov 2026 14:54:54 +0100")
-References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 09 Dec 2026 15:02:24 +0100
-Message-ID: <87ik123633.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gGmIz/Ts
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso18701965e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 06:02:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796824973; x=1797429773; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+        b=gGmIz/TsnipU7Db7oD305jtjL9bC0utg+4cUjHkTbgD4coD6gDP0L/0TMMEptJZH9P
+         WELLGd3n7raEcHvmus/NlPG1b5Dogb14ilkq2xI7Pst0shadSbHI2Is0AcU2JTAXxAdE
+         lNGhmFUTxTMz9iCXPsDUn5mBA0M9RYpm4AkrBUVbKk4/vc/UOFj/Gy8nGIXHux+6VKTQ
+         6FKTBccDPDZi/VJ4E0lQi5cfGBfL+JaqG6rZNQX6PtPZo5ZEEAzn9etcXS4bjRbYyF1T
+         H6LZhj2Zv7upXaRqhppcQZ6P2ObI0wqvJyWDSZbvKzuvQGPdmo5IzG5wMPVUZ3hwKxpu
+         7byQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796824973; x=1797429773;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+        b=kL6r8aGwzkeLMigQSsbB/8zfAmniapbfXNuF51p2Pfuu7/4Z8UD0V/B6Qt5a9yOFjM
+         Bp8almaO9l6nj+qBCA9s4+mxPXayDonkCptdLLQc+tKwsB3BE6PEuPAvUToEge63c9Be
+         3hGPKlSwjLIMXethy77SPNtWwB1lycQYItWrBNcGhVwIco44FkGpI0XdWVHDnzdrO7eC
+         heqaptH92nNVEZYrwRh/74rFg0CkJAlSHXjz8QOiRL9ykkh9JdpRALTW1nYGWQxWv33H
+         N1yWoCGyBSMgWIeXsuRY0p+gffMR/kr1eC99TUFK8yn9EJECY+4TNAdlsgJwqAQws3Nb
+         g/2A==
+X-Forwarded-Encrypted: i=1; AL+hErGPcb9xi1dPcapvRLj5omI75IhC3wNWLYAyzdLE6NeYnbTEWaxvBzh0blhy/yYNueChotswdCL6WWy88qw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tZuTTBz0Yh8EMqq4V56vJTJy20sPmJOxD7T9rQyMNLCRr/S2g
+	zLa291rJEVmd77NE/QhiguMsNxWj4pDrDcOVFz9MPp4TsjNLTRrtHIlFNehP1SIeH5M=
+X-Gm-Gg: AZFdTZfMmn2LYHXtC+77n5v0S3kWOnvIj9nwaQ3tQWjz2l9xPVxwZNU6qXKL3aKIw5N
+	qjVn63++zS6hFjnQ06zrH5u6qLfAZSzF4bnfMH1KkTpZlCgXzRrFuaGk3l6RssPX8LUVFd0UXc+
+	i+dhy/5l0cfmxSim0McMO3XBtV8h1sMIHBj9GYftPQStfAzNF1NWn+1JW94Rkdh8XOEcG406fVM
+	9CQMkyWe9ls9P+fLB+qW0aL7xeP3ezThMVkaId5OYwsOs182YbflJBK3F8qTGba06w2Yi0eHi5t
+	AypGaqHDvqIYT9IszQKD87gyYVz36UUqYrF252kCKgbBPRkpLnKYlGHCKVVmfI+5Htlle1/Yuad
+	es/DmPYHN2FESRgUU92qMGIeUNpVbLjoPSRaU5J01qXr0W56RvBMjcz9DqA/SxUHYFRAspnGIp0
+	e+pdRs6XbtwlfaWv7QO6kyT8bVuqxCi4KeZJcOuUbQzkHtiW/z45CksPDNyNLuI3huTA9fzBVys
+	VUBVusXqTschleogHHqYWZqKGUxU5N5BWfJMxv/DDP5HxDtnihT7pfoa8t2NTPOJNrqYyjShT/Y
+	df11YC5nObbX/hDYIBSmf9CTuoMjYbuwWnUUxpdAZF3c83SBmUoSTpdbBVAa42mewzbmbg==
+X-Received: by 2002:a05:600c:674d:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bc0ec6f8f4mr48685785e9.0.1796824972777;
+        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f16bae3sm37551875e9.2.2026.12.09.06.02.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,23 +89,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH RFC RFT v3 04/13] clk: meson: axg: Model the PLL
+ pre-divider as a divider clock
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
+ <179631186463.3767986.3442138496590879190.b4-review@b4>
+ <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
+Date: Wed, 09 Dec 2026 15:02:43 +0100
+Message-Id: <179682496330.3916230.5528377883562741468.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=658; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=2/ZkQ0fZ9BzTsIZFDnSAEUhAd6JZ8Dvthv5yMA3ViPU=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmS8c1sUx/8XvKKYeVHb0G2iJOLnjz+v+V4puPn7ypn+
+ rN/74370lHKwiDGxSArpshSw10t/k5S68us6Tq3YeawMoEMYeDiFICJtE9lZHh58O7W+Z0cH4+d
+ 79DQbj97PnL15Y/TD5QHFPU6Sri2rlNlZJglNOtcbgrL37PzNmVL/F6n9pj/2KbdvVeV5rzkcfv
+ /xpEBAA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-Hi,
+On 2026-12-07 20:04 +0800, Jian Hu wrote:
+> 
+> On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+> >> The pre-divider is currently described by a dedicated n parameter,
+> >> although it is a plain divider between the input clock and the DCO.
+> >>
+> >> Model it as a regular divider clock and make it the parent of the DCO.
+> >>
+> >> The GP1 PLL table lists contiguous multipliers, describe it with a
+> >> pll_mult_range instead of a table.
+> > Fix the description
+> 
+> 
+> Ok, I will fix GP1 to GP0 in v4.
+>
 
-On 18/11/2026 at 14:54:54 +01, Miquel Raynal <miquel.raynal@bootlin.com> wr=
-ote:
+Hey, If it is just say that you will do it, please don't send a reply.
+Just do it. Reply if you need to discuss soemthing.
 
-> The controller is arbitrarily limiting the size of the SPI
-> accesses. Patch 1 drops that limitation, which makes it suitable for
-> flash continuous reads.
+-- 
+Jerome
 
-Jacky, Shan-Chun, would you mind having a look at this series? There is
-nothing big here, but at this time, any user of this controller with a
-continuous read capable chip will get corrupted data on reads greater
-than a few kiB.
-
-Thanks,
-Miqu=C3=A8l
