@@ -1,100 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796795330;
-	b=KDv61ysoN6emF/0qbWS/JOn7KMbC3yWtR71ea9dDLRXMTMpaek00bXh7dYUdZJlJ6yZb
-	 m7bIzUNwyesfsfYaDlJRDa3zd53jrQizW8GyBijtzTJKQ9sw7vqzHIQ+CZGAkwnP03Bub
-	 YGvnDaWHRDUEu0H91C/raub5LSGwGbxjOEI5RmqCC+09PXu8xqMZq5/DVGZ+Bwk3fWg5c
-	 Qtrp9+Mf9uAMtHORaMWTHq5jhy/v+ut4SkcAhMY55lfrShZXKBgHm98CTfI37EIMwXeng
-	 qQi+3VPYvwpYVSM68Za1gbygXhTpqYn4+wNBGn+gjwqqUuZ40oc/qtatDSOqCZ0mTnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796795330;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ln/NIY/lwaONwIskLTxUuFnNLVH4kAjL5i49Xx9LcMo=;
-	b=sO4FHRd2xbdBhTAw/HB1dUR3C1cNJ5UWQrMbTtcXn9IeobrZWp9C6oha4FJaDJ7QMm34
-	 5ZOKYCJscvrqoLFhRogbJ4tr8M6YRm/+JQ1ujaMytuUqDtFyTLz/nnuaEn5L6OFKliEnx
-	 4azXcL2gYj9NVWd2LdlpfuBwMjFdhlQ7kC06Fo8/AQmncpc9WUAPmBcg7iyHiQ1eYo6rU
-	 HUlT34Zad5UA57XSkjUbB9+JCDuS/RPt0W2A9jFHOxTRL3CO0/QCxVfQ3sHDsYR8G7RAT
-	 vMCkKj1pXUTYtlswuvAf60+v39gWleU0JFN9WGPvjctv8IFUP9GwB3ElgE4NN6osetA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="d4pMN/lI";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796795388;
+	b=SjyWvYkKxrvEiCqsa1t39aTk4FSuDDJihM5Rxa3MX6a56hl4Gl7xhjy8MfzflFTatb/s
+	 xBy/O+IvsmJZX3vkl4XxC8x+/nEsWrYgTsn/bawmpKXJW/nnMkSU5oLH2+jatFwSob2lA
+	 WR+6rzCydqrHIm5cGfesu4wifpCDDO00RBwHjfgXqbN0sISt951Guhpg/SEaUUvRUDOQI
+	 HOIM1RXwMK59Jp4C/CP1L9JhvwG7+MkMzDDXJ+MbhtkLhADPUfV+O0Ic+i0vYH8R/f4hk
+	 dthBifKpSYnfEef+cHI1fXs/2yBieGAUL0VHFcBCFhvr2B9v+wBRBUg8yAjR2TBsK5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796795388;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=K3BycrueOXqscIEPkOlvCOzOuJTIf7VL7jaLCQTDQBM=;
+	b=ZqvE1ghDy5sP3kVOUm+nm6UfnDzbxpQIfr7fxMc8etixydXy/YNnEvOrJJ4mzpgVI6s4
+	 pT0NkG8rv9xWEMjdAukMIDo1qpKvIshbxGO/Eu+1QyHnGEO34t8CDGqfVlgFzdbEN9E9T
+	 t94KeGguUTC5GjiginzAd3x8lmmarYhLvUzNad/QSTZQcGcpACoIlDgu40i06fXcrgulc
+	 qvZayBID1adV1dH2ric6be80qftLDCHVBGiQjp0tBBT0Hwug430SjPw5FXFIE9QjDkkAV
+	 L+TnS6Khgybb0TxTRz1XTzytXqmOIueXUa50ohqDSYjwuCA5tsGnV0MJoxViujoWODA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e76ZACwS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9150D606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 05:48:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9150D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A912606A334;
+	Wed,  9 Dec 2026 05:49:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d4pMN/lI
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b5c0d8a835so6525457b3.2
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 21:48:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796795328; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fgr843YzS17CrWBbwdB0k215cKKiWaLdoNaHsuqf7gb5UqoUKZt1ju6Hv0Mrm4ZrM8
-         iE+spPw+vXaEahmzwo4qNP3lxyr0hLckBEig58RSu6O4i5XbfcoJILCFyumFelTWvMMK
-         fm8wqNaJ0lemNwhpsOCyO4THWkUHUwjvJLdm8vUqT4j086wQHJiQoDGz9LCNKDIeNhew
-         RVGfe0k/qGLKEmcsK7zf4AEqwBzMzpsTSzCpwVUQoDAq4MfdySD7X03tr5IrRp9vH5Y2
-         prBjEW/Cs4XY9RqERumOOfbYJm+45bNnkmF9o7wBqdtSEUzYUOeuIkOC3+p7WBk8AuUS
-         eNRg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ln/NIY/lwaONwIskLTxUuFnNLVH4kAjL5i49Xx9LcMo=;
-        fh=apOfn4pAbONYbRrooYCNZ92rGgWtudKvOimgWUN4Z4w=;
-        b=oM73a8hrGcBOpooxql9kVbeWR81BUQBM2Zcq/Z6uinxJXj+5IYpmF3GzHY+Uo7I04Z
-         N8ZQs5Aa/SziZh3aTu/FD8tNmFtzalPH42VVrTShr3SiJm5wguJD7jZ7TusJsl8zvuJm
-         PD7Sh25kAXgAcQhfpe9gz2gS79lH5sb1/jdIXxDXE8IuE+THHvDwwlXv81IL9Ys+ckWM
-         sYoP62O/6ylQx4HhYhc4kMorKXZ3qsFpNZ1XOdgtZgxCV+nTxaoZ8xE3I3+2WBuh0ef/
-         YaCDsDlUk6e/5poqrNA4m2I7blfxPIAWkiH6u8hstdtgpL7BDN0pqjREp7CGyFDcn7gM
-         Tl7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796795328; x=1797400128; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ln/NIY/lwaONwIskLTxUuFnNLVH4kAjL5i49Xx9LcMo=;
-        b=d4pMN/lIwS+xBCUWwWKGmy+YX5NkZ4aG12jqsbNSK739Oj/yVRAKUHOs59kAe3/SrM
-         DA6zU0NjsS6EokqP4xS6X367ERm4MFMCf3llhecrQ8nyIkXR0w4tXpr0LVIWaaP+nOMX
-         JCCTFsRK872j+YiiNTbBJ6SFdS0bi+zoylbvTPdwLaUQUlaD7fw8rqw7ZAOGbRUI0Vbp
-         daslZVnEI8tvk4YRhSa+6QjxLFNcQ8CVSW9cBIyJHAcpSB0rrIBaL8mZU0j1xKimRid2
-         WCAhcpS8Lo0qc+ngakUprSoB4TP/tyPjWY0YZZHtUERV+W6Yquxu+sg6T3hptmnKTnyM
-         XBJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796795328; x=1797400128;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ln/NIY/lwaONwIskLTxUuFnNLVH4kAjL5i49Xx9LcMo=;
-        b=rlScGu2dWOPTuKCI61ETjTjZ06T5ZDgPm+fphPkpDj7TO0b+WWZHakQDdWOJxyK4eT
-         zxDiO9qf/YckaAyuJoDc331+Uy2cpLZ3RT9gsU6vqL8OUmUlCd95xJWFZaqOmwBshBnZ
-         aGdk2Gz1aXjDhjvb3WHLR8U14GMBDLcA60Ing0vCw5CsKGkdtYKJO5wBQHdBRB8WQQ4Q
-         PoCRulobVgZ+P09Q2dWWwk8aRVoKVCNkiYcfkQdRELz9k/viLosltOtwJrrKTRUt4v7y
-         5VtvQTtsaNoaer7TE4IOYuE/m/dfCfWtlXhoSi+gp1pcn0l+UczyzV2wvUyW6nY/f/ON
-         Yc7A==
-X-Forwarded-Encrypted: i=1; AL+hErGvPQWITfLOM4t6yaH4TQDhzr4OEyQHmrMCl2ojQ0OLuJ4qOWsLrw+AB04bZeqm5rsncnnVtVm4NjP+gBk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SFi0jLa98PFLICoVVz+ixK7LfATT0vpo/QTqvVhKYljg6ceJp
-	fabekIvFXcHMJr0gMoLAuLIm5Xxys/JTtZwWREm3Y1d2XFqBsnyGOU9aztE1yUo9Pt+370iJwfZ
-	YncBoGEZRN9LMk2LXaXj2TGNeHSB/lJA=
-X-Gm-Gg: AZFdTZeKAcz8vDCoMNh8+cR6Hfh5DNZBOGE/RkLO9i0Sz9Z4WnarVrH3qujV92QsZ3A
-	+FFGVR5mQqMcEGJO5ElZ4d+wX8DYSiSN93ks/FKB+s3BCE+VqZEO0E9yhCPZnwI+ZSWXJLov1vs
-	U9fTcJrHYX1IU6/+pzo1rnVyuhvCBBr1YSurUvks7JzjQDi3E07qQhzQ0EvsT89yBKZTl3d2jvI
-	ffhjfwRTPZRU6j7DmDyvqihSdq1qunxuhN+6H0F+ROpOSBK/tUKn5g5eHegFiSLnNS54i2rc0ol
-	SNIAeRL+Q8cSU+8TvrdQEjnCgVEMWLEilsbGxp7FeLEf4o8+0ARVwgrkEs4JAamMCtbCXWBQZCr
-	e2+ldOi3pjr5dOfr50x3/YsvPG1HCgen1qQjNorSMxvQhOVVHy9FgzKaTbofCkLnQZr/r4g==
-X-Received: by 2002:a05:690c:c509:b0:8b5:bc99:860b with SMTP id
- 00721157ae682-8b735a6a261mr7745357b3.30.1796795328337; Tue, 08 Dec 2026
- 21:48:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e76ZACwS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A710C1F0092B;
+	Wed,  9 Dec 2026 05:49:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796795387;
+	bh=K3BycrueOXqscIEPkOlvCOzOuJTIf7VL7jaLCQTDQBM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=e76ZACwSIOR6poUvygLBqhRPEutTc6aO2V6MsYVt2iCAkKDjrt+s4QinRtzfJatw+
+	 BWjcXLJDBxwAThsa21CLEeUkfMveODKoFS2toHQ2p6sZjCGUKmldQoG7gfaD6QAE6Z
+	 qehKLu3ckEW5fRjAm+wlujfXAphPMcopRL/Ch6UKDAXY5o3YOHHF54tXIQNHOluWAD
+	 3DHLNR164G+EHeDWbXC0R4WvzbPQ1IRmKsn70TmBBiVTUk3DBqaTyDz3mWvCSu2YNf
+	 9iLGKqqI/WLS6OLkUCDsdc0nrN6/4KKU1aLpKwZfyCHbOP487xC+vDkjbYUDKs4mP1
+	 mfi1FlVlzye2A==
+Subject:
+ Re: [PATCH net-next v4 2/2] selftests: net: add tcp_bound_dev_listener test
+From: netdev-bot+sashiko@kernel.org
+To: kalash@nexthop.ai
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, dsahern@kernel.org,
+ idosch@nvidia.com, ncardwell@google.com, kuniyu@google.com, shuah@kernel.org,
+ netdev@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Date: Wed, 09 Dec 2026 05:49:46 +0000
+Message-ID: <179679538619.3148.10152594232175462800@kernel.org>
+In-Reply-To: <20261204-tcp-l3mdev-exempt-ports-v4-2-b2d4465a937c@nexthop.ai>
+References: <20261204-tcp-l3mdev-exempt-ports-v4-2-b2d4465a937c@nexthop.ai>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,51 +66,218 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207175806.82385-1-kanishkasolanki456s@gmail.com> <axgcEs7KZ0QZhwve@thinkstation>
-In-Reply-To: <axgcEs7KZ0QZhwve@thinkstation>
-From: Kanishka Solanki <kanishkasolanki456s@gmail.com>
-Date: Wed, 9 Dec 2026 11:18:37 +0530
-X-Gm-Features: Aa3M54oAb_NrKbSt_4-3W666jT2k58VTIu_dQyjCiFRlXZ4Ooru3jrDSZA_VCPc
-Message-ID: <CA+khhQv3Q8Zef4kE2MMAPhQa_rVBLw4HNW26twC7_KqiYRkR0Q@mail.gmail.com>
-Subject: Re: [PATCH] mm/page_owner: use per-CPU buffer for saving stack traces
-To: Harry Yoo <harry@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 8:45=E2=80=AFPM Harry Yoo <harry@kernel.org> wrote:
->
-> On Mon, Dec 07, 2026 at 11:28:06PM +0530, Kanishka Solanki wrote:
-> > Currently, save_stack() allocates an entries[PAGE_OWNER_STACK_DEPTH]
-> > array (128 bytes) on the kernel stack on every page allocation and
-> > free when page_owner is enabled, increasing stack pressure in deep
-> > allocation paths.
->
-> I'm not sure it's worth the complexity.
->
-> with the fallback it doesn't reduce stack usage in the worst case
-> anyway?
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Fair point, it makes the worst case scenario slightly deeper too.
-Thanks for taking a look, let's drop this patch.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-Thanks,
-Kanishka
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> > Allocate a per-CPU struct page_owner_stack buffer via alloc_percpu()
-> > during init_page_owner() and synchronize access with an atomic in_use
-> > flag. When page_owner_stack is not yet initialized or the current
-> > CPU's buffer is already in use (such as when a task holding it was
-> > preempted), fall back to a stack-allocated array via
-> > save_stack_fallback() and adjust skipnr so captured stack frames
-> > remain aligned.
-> >
-> > Signed-off-by: Kanishka Solanki  <kanishkasolanki456s@gmail.com>
-> > ---
->
-> --
-> Cheers,
-> Harry / Hyeonggon
+- [Medium] The commit message and the vrf_bound_after_listen() test in
+  tools/testing/selftests/net/tcp_bound_dev_listener.sh claim more…
+- [Low] The IPv6 run of vrf_bound_after_listen() in
+  tools/testing/selftests/net/tcp_bound_dev_listener.sh does not…
+- [Low] The new nettest usage text says '--bind-after-listen: bind the
+  server socket to the -I device after listen() instead of before…
+
+--
+
+selftests: net: add tcp_bound_dev_listener test
+
+This adds a selftest that checks a TCP listener bound to a VRF, a VRF
+slave or an ingress device takes the connections ahead of an unbound
+SO_REUSEPORT listener on the same port, for IPv4 and IPv6. It also adds a
+--bind-after-listen option to nettest, which binds the listener to the
+device with SO_BINDTODEVICE after listen().
+
+> diff --git a/tools/testing/selftests/net/nettest.c b/tools/testing/selftests/net/nettest.c
+> index 1f5227f3d64d6..a3145d0679990 100644
+> --- a/tools/testing/selftests/net/nettest.c
+> +++ b/tools/testing/selftests/net/nettest.c
+
+[ ... ]
+
+> @@ -1507,7 +1508,8 @@ static int lsock_init(struct sock_args *args)
+>  	if (args->server_dontroute && set_dontroute(sd) != 0)
+>  		goto err;
+>  
+> -	if (args->dev && bind_to_device(sd, args->dev) != 0)
+> +	if (args->dev && !args->bind_after_listen &&
+> +	    bind_to_device(sd, args->dev) != 0)
+>  		goto err;
+>  	else if (args->use_setsockopt &&
+>  		 set_unicast_if(sd, args->ifindex, args->version))
+> @@ -1527,6 +1529,10 @@ static int lsock_init(struct sock_args *args)
+>  		goto err;
+>  	}
+>  
+> +	if (args->dev && args->bind_after_listen &&
+> +	    bind_to_device(sd, args->dev) != 0)
+> +		goto err;
+> +
+
+[Severity: Low]
+Does -b together with --bind-after-listen leave the socket with no device
+binding at all? lsock_init() now skips the SO_BINDTODEVICE before bind(),
+and the bind-test-only exit comes before this new call:
+
+	if (args->bind_test_only)
+		goto out;
+
+So "-b -I dev --bind-after-listen" ends up acting like "-b" without -I,
+and nettest gives no warning.
+
+The new usage text says "bind the server socket to the -I device after
+listen() instead of before bind()". That is also not true for two other
+combinations.
+
+With -D, a datagram server never calls listen(), so this call simply runs
+after bind().
+
+With -g, do_server() goes to msock_server() instead. msock_server() binds
+the device before bind() and never reads bind_after_listen:
+
+	if (args->dev && bind_to_device(sd, args->dev) != 0)
+		goto out_err;
+
+None of the new tests use these combinations. Could nettest reject them,
+or could the help text say where the option applies?
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/tcp_bound_dev_listener.sh b/tools/testing/selftests/net/tcp_bound_dev_listener.sh
+> new file mode 100755
+> index 0000000000000..3d155109e3a97
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/tcp_bound_dev_listener.sh
+
+[ ... ]
+
+> +# A listener that is bound to the VRF only after listen() must be preferred
+> +# too. It is started first, and bound before the unbound listener starts,
+> +# so that the two are not in the same reuseport group.
+> +vrf_bound_after_listen()
+> +{
+> +	local ver pid_bound pid_unbound
+> +
+> +	for ver in 4 6; do
+> +		RET=0
+> +
+> +		pid_unbound=
+> +		start_server "$ver" "$VRF" --bind-after-listen
+> +		pid_bound=$!
+> +		if slowwait 2 listener_bound_to "$VRF"; then
+> +			start_server "$ver" unbound
+> +			pid_unbound=$!
+> +		fi
+
+[Severity: Medium]
+The commit message says the test covers "both listener creation orders,
+for IPv4 and IPv6". It then says, with no qualification, that "a listener
+bound to the VRF with SO_BINDTODEVICE only after listen() also wins".
+
+vrf_bound_after_listen() only tests one order: the late-bound listener
+starts first. The comment above explains that this keeps the two sockets
+out of the same reuseport group.
+
+What happens in the other order? Say the unbound listener U is already
+listening. A second listener B then calls listen() while its
+sk_bound_dev_if is still 0, so inet_reuseport_add_sock() puts B in U's
+group:
+
+net/ipv4/inet_hashtables.c:inet_reuseport_add_sock() {
+    ...
+		    sk2->sk_bound_dev_if == sk->sk_bound_dev_if &&
+    ...
+}
+
+When B later calls SO_BINDTODEVICE, sock_bindtoindex_locked() only
+changes the bound count:
+
+net/core/sock.c:sock_bindtoindex_locked() {
+    ...
+	if (IS_ENABLED(CONFIG_INET) && sk_is_tcp(sk) &&
+	    !sk->sk_bound_dev_if != !ifindex)
+		inet_listen_bound_change(sk, ifindex ? 1 : -1);
+    ...
+}
+
+B is never detached from the reuseport group, and TCP has no
+sk_prot->rehash. The lookup then returns the reuseport pick from the
+mixed {U, B} group:
+
+net/ipv4/inet_hashtables.c:inet_lhash2_lookup() {
+    ...
+			if (result && (bound || !READ_ONCE(ilb2->bound)))
+				return result;
+    ...
+}
+
+For a VRF connection, in either bucket order, U can get the connection.
+
+For a default-VRF connection with the IPv4 bucket order [B, U], B scores
+-1 and U scores higher. U's reuseport pick over {U, B} can be B. Because
+ilb2->bound is non-zero the loop keeps scanning, finds nothing better and
+returns B. The VRF-bound socket then accepts a default-VRF connection.
+
+That would contradict "one bound to the VRF never does" in this commit
+message. It would also contradict the vrf.rst text added in this series,
+which says the VRF-bound socket is selected "also when the sockets use
+SO_REUSEPORT". The parent commit "tcp: prefer a device-bound listener over
+an unbound SO_REUSEPORT one" says "An unbound and a device-bound listener
+are never in the same reuseport group", and that does not hold once
+SO_BINDTODEVICE is used after listen().
+
+Could the commit message mention this ordering limit? Alternatively,
+should the kernel side handle a listener whose device binding changes
+while it is in a reuseport group?
+
+[Severity: Low]
+Is the IPv6 run of this subtest actually testing the bind-after-listen
+bound count update?
+
+inet_hash() adds AF_INET6 reuseport listeners at the tail of the bucket:
+
+net/ipv4/inet_hashtables.c:inet_hash() {
+    ...
+	if (IS_ENABLED(CONFIG_IPV6) && sk->sk_reuseport &&
+		sk->sk_family == AF_INET6)
+		__sk_nulls_add_node_tail_rcu(sk, &ilb2->nulls_head);
+	else
+		__sk_nulls_add_node_rcu(sk, &ilb2->nulls_head);
+    ...
+}
+
+The --bind-after-listen listener B always starts first, so for ver=6 the
+bucket order is [B, U]. inet6_lhash2_lookup() visits B first. B is bound
+and matches through sdif. Its single-socket reuseport group returns B,
+and this check returns before ilb2->bound is ever read:
+
+	if (result && (bound || !READ_ONCE(ilb2->bound)))
+		return result;
+
+So the IPv6 subtest would still pass if inet_listen_bound_change() never
+updated the count. It would also pass on a kernel without the parent fix,
+because the old code returned the first matching group, which is B.
+
+Only the IPv4 run, with head insertion giving [U, B], checks that
+bookkeeping. Would it help to also run the IPv6 case with the unbound
+listener started first, or to change the subtest label for IPv6?
+
+> +		if [ -z "$pid_unbound" ] || ! wait_listeners 2; then
+> +			check_err 1 "listeners did not start"
+> +			stop_server "$pid_bound"
+> +			[ -n "$pid_unbound" ] && stop_server "$pid_unbound"
+> +			log_test "IPv$ver: VRF conn, $VRF bound after listen"
+> +			continue
+> +		fi
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261204-tcp-l3mdev-exempt-ports-v4-0-b2d4465a937c%40nexthop.ai
