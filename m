@@ -1,100 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800216;
-	b=G5ZpJYuBBPsl1eH5EwFafxQZcADnwRS0PvKMTru/5zkCgjSs0FVQi638VhuGnCVWRW18
-	 g4gBppD9R5f/1gUWrInZ52VgAZLMfx3C3NjSebXc7cUSV+1qWzQo8EYF/AlB49FVweGkF
-	 SBCP+o9TUt8GPhrTR3MG1u2YStaVaeKRd2Zw0h9TVgCkInHnotiJLietyXxVju6q2WS28
-	 OtADNmNLmmlL9ecaA+xuQ+T3XWoUw21VolvgtgsSCEBWL/j+ts6NNxTNRwhzhM18nuH7v
-	 UYSAfueh/XqET2atILHaBFOTvfyGzO318yEB6botf/HOnGgZGJ78g/mRjOJCUO0ZDUw==
+	t=1796800245;
+	b=sf5Madu654LEBNlIckdIx/TbBL9iErv1sdBENiX3oSx7B66Mtgb89zXk6AhbX7iDn/Vk
+	 PaUnfsCL2rSnNaT4PcDZu3Wa5FMQkmSfuJJmzvIadMwQN2q0l5j9QnCz4b+VioozfYaZ/
+	 H8NjMXJ2e9Z9fU6QaM07eLLOH3cK+Hipq17P9mAqQLjrtjKaBjT48fLJkwsci/3L1j/w4
+	 ZEE0FHASCAfM9j6BgZMamfVLTw9RfBZx5XoCstAMACQpjJHW3QaUdIabVIBhk06CGJZwv
+	 /ZRy2GH/EP979IRVtW8lZhfYpnqRzkHs0bEhDpf7mtFKS8Zkwnsp3QQBOefF0toxixQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800216;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=8v8Ik9vpFxawwQNQnaOUNipK6P6tb7n9/rNhXdi8jHk=;
-	b=0kGUkkLTiaVnA7hha/+1pJiXLVP0oHaGuF4HgjTaKTjO7ppMr6ucSwfJvY+Fx/Z7gWRQ
-	 UCk/bDLGV7YJ5yjkzAIfmrSTeJlY37ikXESb/r4ZOLhQNBUDWTBiJSRQdNURkgM24w7Zc
-	 Q7oZmkKCpTImfLtMuzejdW+RuKhwznPwPG/AziVhEAQxVIVdLG4w3UNP1npKFaW1YxuBk
-	 fmBLHwmK75pGPP/OeKr97Gagsna4HAVL97DiDRkrG4SEHB12fw/tdqVwbxCJO5XLFPn4B
-	 qcq+7yTmDXcwDrCxAW2V95sNNoCgZbcRJ2KWXt3tkDBWkZHGQI3BoK9F6Af+WyFqt3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800245;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=362LXoAmzX3ofgBLZsKNzLmOYhO5Nq0yvLVieXsD1/g=;
+	b=drq4JBUJTeWv6EfLayYHl8BJZC3qatHfqqz4PQbdehidSdgA4MrdO+1UrVCmq3zbjug9
+	 gL1WHSoVQ/J9AIFARskquoW3B7MiWpA49cV0bAP7Ylk3BKvs/fw7/hfEZT7/OopHKoxyD
+	 IUwn8vjEq9tMvb7rCfX9exn4vE8ji8YQP4kC6RhO5seXm7TWRSSyOsMmdgITwfOfL57eV
+	 Bj8j9JdzpH9R9fPkJcnRogDnT+OlmxlUcFhTb0fDzEv0yUMlK+3ApiJ1L42769GFyNZzZ
+	 5qMhJhaylit2/bKwmnikv5kTzzKwK4SntypNdUAViR6F42YlfTNnDC43VEBbCW1O6TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=KhIdvFHF;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D29606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 07:10:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D29606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=A+T1yuUv;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B165606A31D;
+	Wed,  9 Dec 2026 07:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B165606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=KhIdvFHF
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b3402105b9so5257037b3.0
-        for <linux-kernel@vger.kernel.org>; Tue, 08 Dec 2026 23:10:16 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=A+T1yuUv
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796800215; x=1797405015; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8v8Ik9vpFxawwQNQnaOUNipK6P6tb7n9/rNhXdi8jHk=;
-        b=KhIdvFHFoFHkc3Qxhddhba0chYSMNfRpvvKaADP5vDVSl6iFjXSjeie+tewrxKKYbN
-         +tGzNIWme5IZcmXfNza+6S74sTR5RjBcnkzBZdSbKDS8EwSZSAdXF/lYeYu0k3rZ0T6W
-         HZjzRy7dHb+pX5HkUkxVZAb+aXeB8by9IrgOY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796800215; x=1797405015;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=8v8Ik9vpFxawwQNQnaOUNipK6P6tb7n9/rNhXdi8jHk=;
-        b=KbG/J9MyMQIKdGc///JLbC7HJYxrHXIcpPtAGgd3TNuDGfKA5vajJNO0769HWBZ8GB
-         RPXVVAUN+Jy69KFqeOPpvlBjwO7KlMtBlnK74FGbFh7FMznTrWhXSUkhKjrNaknM1CkC
-         xXa6AFEXv6oXQlj5UWIwiSA11jOMp/0WNbjGPtDPWFrY6Qku3ULMcO6niVnYhZaWwx+l
-         2qiIfGcYr35uilsDKexd6eI5L/B4anyhMBjoU3BSUcvmyJqPksf+wzsclxWnup/DPeyz
-         KMLqBmIpPY21hk4wT7DRNXxm0K4HPerACehoetQ6qLw8uE51yOj1WMxx8qWFrHCYd0xL
-         DYkw==
-X-Forwarded-Encrypted: i=1; AL+hErFbXodrA512LBF0KYuc1dgAE+SdWjuNw3Mo45trGZYJgJIQAxUXajEdbbrsING+jvBGcMuwvhKVz4E2rZ4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/78RBFmi50cT7eeyH47WN6gAIeGH22BbM0XEpPy9BzxyaMQmVJ
-	bnkOaEaD1LbHdg73P+vaT5CCfAhxwRS/F3TxTjA1flTDiRayg4VGfmvEAEcHUhN+TdE=
-X-Gm-Gg: AZFdTZclt719jbGRLtQLVCUgQr4EUH0P5/vk5dsEWFHFMYHexv/eYAeej41y6AByrH+
-	2XFqTMYFUt4dk4Pu7bjGN/bovr99dAC3jKIM2LXbYavVayFWVT4MrvCZVdriu44AUUvbPXiG+bD
-	dKVWWynOXor45UgocTROy6IirDsvPPz4tK+vTVkEqWmlhlvoVDv8oAr0vM/0DisLVE3VThd+jGq
-	Sjux6ROdIWc8lfVxL9o+31w3TXk6OCz0k1wZN8LB4EdNwjYOBCBBjns46gdGsO/vrM05ZVtusb0
-	8HhmHqqiYBw+6oeqky8wr6tAHomkCvkbKq3LGeVaMsMUUyjr+TB5mmFeGS1ptTx2r28y+7bC1ws
-	2GcFx1DrhHbrZcWVWQH3uYrfaptBZ6k0ZsLMByKtHFF+eIarHeX9AKoDbZwB4qlL9SZRpXLDGN8
-	f5NHgIT64y1ZZ1A4XCVPpFGCUvEGW8YWvqo9+UMNR8d4Okqm5swc1haz+sVpnmPl4jTzflCKhQC
-	7cigoMEGVVfcTfxgvSVzG6M5To2bEq//DoiDeLUctma7xQ2v8/casx3ZPYPxGy/U/QMemeJH+yU
-	xGyxfcaWKvu7yeaqrBkYwV+ezRGohSJd5RuL/VcFRZlakYuCkt5hohRGFnP+I0c2lNJb/umpeqK
-	tBt4YyhHMEKwSQ2OjHm2P/7puepoLdxv9oDCJdVF+lxmgfGFhzLPV8C+lzA3HVXa3MwrO1R0Wmz
-	ukpxR8E6vnjVSFMga10MZ+iWyf4jwjVaQQhw2zvA6L3kB9vZAhUv9jik4rGjTMtEs2uEAtnEsEu
-	yamvPjX7bGyoiGQKCaO
-X-Received: by 2002:a05:690c:d83:b0:8b4:d5b4:a80 with SMTP id 00721157ae682-8b735aa13bemr6847037b3.21.1796800215229;
-        Tue, 08 Dec 2026 23:10:15 -0800 (PST)
-Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73665a1d1sm6421247b3.9.2026.12.08.23.10.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:10:14 -0800 (PST)
-Date: Wed, 09 Dec 2026 02:10:11 -0500
-Message-ID: <82aad498df79af288947b49d4f4d4a99ae1dd3a7.1796800197.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] kexec: avoid losing kdump when panicking during a kexec
- reboot
-To: Baoquan He <baoquan.he@linux.dev>,
-    Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-    Pasha Tatashin <pasha.tatashin@soleen.com>,
-    Pratyush Yadav <pratyush@kernel.org>,
-    Dave Young <ruirui.yang@linux.dev>,
-    kexec@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    vschneid@redhat.com,
-    sourabhjain@linux.ibm.com,
-    srikar@linux.ibm.com,
-    kernel-team@meta.com
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=A+T1yuUv4Ed51uE5Bx8YLVylfmSkC7j/LQsFJZ/3DF/ET3iQUCuhxQPRUrrtPkM/cihpwN5ZOBrLr
+	 bKuYKzxp0E9iFYJ2pH5iAcEad9ihZKl7gWny6PeKjVZiBHIlKkjCCzcDWdDLUd42IrIs2vGbS1j2Xk
+	 bcMLQQtO36G1tqU4=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b18feeace7-cf9b9;
+	Wed, 09 Dec 2026 15:10:34 +0800 (CST)
+X-RM-TRANSID:2ee76b18feeace7-cf9b9
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
+	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b18fee83ad-4c51f;
+	Wed, 09 Dec 2026 15:10:34 +0800 (CST)
+X-RM-TRANSID:2ee16b18fee83ad-4c51f
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+To: amit@kernel.org
+Cc: mst@redhat.com,
+	arnd@arndb.de,
+	gregkh@linuxfoundation.org,
+	rusty@rustcorp.com.au,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Subject: [PATCH] virtio_console: don't leave dangling virtqueues after a failed restore
+Date: Wed,  9 Dec 2026 15:10:29 +0800
+Message-ID: <20261209071029.1626-1-zhaimingbing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,232 +73,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-kernel_kexec() holds kexec_lock for the whole of a kexec reboot, from
-the reboot notifiers and device_shutdown() through to machine_kexec().
-__crash_kexec() trylocks the same lock so that kexec_load() can't
-replace the crash kernel under a panic, and if that fails, it simply...
-does nothing. :-)
+virtcons_freeze() tears down the virtqueues with remove_vqs(), but the
+ports and the portdev keep their queue pointers.  When
+virtcons_restore() then fails in init_vqs(), the driver stays bound and
+the pointers keep referencing the freed queues: closing a port sends a
+control message through portdev->c_ovq, unbinding the device drains the
+queues again through get_inbuf() and reclaim_consumed_buffers(), and
+remove_vqs() itself is called a second time, freeing portdev->in_vqs and
+portdev->out_vqs again.
 
-So the upshot of this is that any panic during a kexec reboot will skip
-kdump, even though a crash kernel is loaded and kernel_kexec() doesn't
-even touch it.
+Clear the queue pointers along with the teardown, make remove_vqs() a
+no-op once the queues are gone, and let the buffer paths return empty
+instead of touching a freed queue.
 
-Shutdown is a relatively common place for things to go wrong, such as a
-driver oopsing in ->shutdown() with panic_on_oops set, or
-device_shutdown() hanging long enough to trip hung_task_panic. This
-issue means that, compared to a plain reboot, those that are upgraded by
-kexec lose the dump in all of these cases.
-
-To reproduce this one can have usermodehelper_disable() sit out its 5
-second timeout and let the hung task detector panic in the meantime:
-
-  # cmdline=$(sed 's/crashkernel=[^ ]*//' /proc/cmdline)
-  # kexec -p -s bzImage --append="$cmdline nr_cpus=1 irqpoll reset_devices"
-  # kexec -l -s bzImage --append="$cmdline"
-  # printf '#!/bin/sh\nsleep 60\n' > /tmp/slow-modprobe
-  # chmod +x /tmp/slow-modprobe
-  # echo /tmp/slow-modprobe > /proc/sys/kernel/modprobe
-  # ip link add name kh0 type nosuchkind &
-  # sysctl -w kernel.hung_task_timeout_secs=1 kernel.hung_task_panic=1
-  # kexec -e
-
-  INFO: task kexec:101 blocked for more than 1 seconds.
-  [...]
-   __usermodehelper_disable+0xd5/0x1b0
-   kernel_restart_prepare+0x31/0x40
-   kernel_kexec+0x78/0xc0
-  [...]
-  Kernel panic - not syncing: hung_task: blocked tasks
-  CPU: 1 UID: 0 PID: 33 Comm: khungtaskd Kdump: loaded Not tainted [...]
-  [...]
-  Rebooting in 5 seconds..
-
-Note that, with "reboot -ff" instead, the same panic will boot the
-capture kernel, which is much better.
-
-This goes back to commit 3ab835213782 ("kexec jump"), when
-kernel_kexec() started taking kexec_lock rather than xchg()ing the image
-out.
-
-To fix this, let's give the crash image a lock of its own,
-kexec_crash_lock, another NMI-safe atomic.
-
-With this applied the reproducer boots the capture kernel and
-/proc/vmcore is readable. Before v6.9 __crash_kexec() was in
-kernel/kexec_core.c, so backports to 6.6 and older need doing by hand.
-
-Fixes: 3ab835213782 ("kexec jump")
-Cc: stable@vger.kernel.org # see patch description, needs adjustments for <= 6.6
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 ---
- kernel/crash_core.c     | 12 +++++++++---
- kernel/kexec.c          |  8 ++++++++
- kernel/kexec_core.c     |  1 +
- kernel/kexec_file.c     |  8 ++++++++
- kernel/kexec_internal.h | 22 +++++++++++++++++-----
- 5 files changed, 43 insertions(+), 8 deletions(-)
+ drivers/char/virtio_console.c | 32 +++++++++++++++++++++++++++-----
+ 1 file changed, 27 insertions(+), 5 deletions(-)
 
-diff --git a/kernel/crash_core.c b/kernel/crash_core.c
-index d0bd2d0cf899..dcc5e7acac88 100644
---- a/kernel/crash_core.c
-+++ b/kernel/crash_core.c
-@@ -126,7 +126,7 @@ static void crash_cma_clear_pending_dma(void)
-  */
- void __noclone __crash_kexec(struct pt_regs *regs)
- {
--	/* Take the kexec_lock here to prevent sys_kexec_load
-+	/* Take the kexec_crash_lock here to prevent sys_kexec_load
- 	 * running on one cpu from replacing the crash kernel
- 	 * we are using after a panic on a different cpu.
- 	 *
-@@ -134,7 +134,7 @@ void __noclone __crash_kexec(struct pt_regs *regs)
- 	 * of memory the xchg(&kexec_crash_image) would be
- 	 * sufficient.  But since I reuse the memory...
- 	 */
--	if (kexec_trylock()) {
-+	if (kexec_crash_trylock()) {
- 		if (kexec_crash_image) {
- 			struct pt_regs fixed_regs;
+diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+index b1b1aaf43e07e..4c3aba0b82b3b 100644
+--- a/drivers/char/virtio_console.c
++++ b/drivers/char/virtio_console.c
+@@ -478,6 +478,8 @@ static struct port_buffer *get_inbuf(struct port *port)
+ 	if (port->inbuf)
+ 		return port->inbuf;
  
-@@ -144,7 +144,7 @@ void __noclone __crash_kexec(struct pt_regs *regs)
- 			crash_cma_clear_pending_dma();
- 			machine_kexec(kexec_crash_image);
- 		}
--		kexec_unlock();
-+		kexec_crash_unlock();
- 	}
- }
- STACK_FRAME_NON_STANDARD(__crash_kexec);
-@@ -665,6 +665,10 @@ static void crash_handle_hotplug_event(unsigned int hp_action, unsigned int cpu,
++	if (!port->in_vq)
++		return NULL;
+ 	buf = virtqueue_get_buf(port->in_vq, &len);
+ 	if (buf) {
+ 		buf->len = min_t(size_t, len, buf->size);
+@@ -559,6 +561,9 @@ static ssize_t __send_control_msg(struct ports_device *portdev, u32 port_id,
+ 	if (!use_multiport(portdev))
+ 		return 0;
+ 
++	if (!portdev->c_ovq)
++		return 0;
++
+ 	vq = portdev->c_ovq;
+ 
+ 	spin_lock(&portdev->c_ovq_lock);
+@@ -600,6 +605,8 @@ static void reclaim_consumed_buffers(struct port *port)
+ 		/* Device has been unplugged.  vqs are already gone. */
  		return;
  	}
++	if (!port->out_vq)
++		return;
+ 	while ((buf = virtqueue_get_buf(port->out_vq, &len))) {
+ 		free_buf(buf, false);
+ 		port->outvq_full = false;
+@@ -1193,7 +1200,8 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size_t count)
+ 		return -EPIPE;
  
-+	/* Keep a panic from using the image while it is being updated */
-+	if (!kexec_crash_trylock())
-+		goto out_kexec;
-+
- 	/* Check kdump is not loaded */
- 	if (!kexec_crash_image)
- 		goto out;
-@@ -727,6 +731,8 @@ static void crash_handle_hotplug_event(unsigned int hp_action, unsigned int cpu,
- 	/* Errors in the callback is not a reason to rollback state */
- out:
- 	/* Release lock now that update complete */
-+	kexec_crash_unlock();
-+out_kexec:
- 	kexec_unlock();
- 	crash_hotplug_unlock();
+ 	/* If we don't have an input queue yet, we can't get input. */
+-	BUG_ON(!port->in_vq);
++	if (!port->in_vq)
++		return -EPIPE;
+ 
+ 	return fill_readbuf(port, (__force u8 __user *)buf, count, false);
  }
-diff --git a/kernel/kexec.c b/kernel/kexec.c
-index 90756dc6339b..152c0c88e43c 100644
---- a/kernel/kexec.c
-+++ b/kernel/kexec.c
-@@ -103,6 +103,12 @@ static int do_kexec_load(unsigned long entry, unsigned long nr_segments,
- 	if (!kexec_trylock())
- 		return -EBUSY;
+@@ -1955,6 +1963,9 @@ static void remove_vqs(struct ports_device *portdev)
+ 	struct virtqueue *vq;
+ 	bool multiport = use_multiport(portdev);
  
-+	/* Keep a panic from using the crash image while it is replaced */
-+	if ((flags & KEXEC_ON_CRASH) && !kexec_crash_trylock()) {
-+		kexec_unlock();
-+		return -EBUSY;
++	if (!portdev->in_vqs)
++		return;
++
+ 	virtio_device_for_each_vq(portdev->vdev, vq) {
+ 		struct port_buffer *buf;
+ 		unsigned int len;
+@@ -1980,6 +1991,8 @@ static void remove_vqs(struct ports_device *portdev)
+ 	portdev->vdev->config->del_vqs(portdev->vdev);
+ 	kfree(portdev->in_vqs);
+ 	kfree(portdev->out_vqs);
++	portdev->in_vqs = NULL;
++	portdev->out_vqs = NULL;
+ }
+ 
+ static void virtcons_remove(struct virtio_device *vdev)
+@@ -2203,7 +2216,7 @@ static int virtcons_freeze(struct virtio_device *vdev)
+ 
+ 	virtio_reset_device(vdev);
+ 
+-	if (use_multiport(portdev))
++	if (portdev->c_ivq && use_multiport(portdev))
+ 		virtqueue_disable_cb(portdev->c_ivq);
+ 	cancel_work_sync(&portdev->control_work);
+ 	cancel_work_sync(&portdev->config_work);
+@@ -2211,12 +2224,14 @@ static int virtcons_freeze(struct virtio_device *vdev)
+ 	 * Once more: if control_work_handler() was running, it would
+ 	 * enable the cb as the last step.
+ 	 */
+-	if (use_multiport(portdev))
++	if (portdev->c_ivq && use_multiport(portdev))
+ 		virtqueue_disable_cb(portdev->c_ivq);
+ 
+ 	list_for_each_entry(port, &portdev->ports, list) {
+-		virtqueue_disable_cb(port->in_vq);
+-		virtqueue_disable_cb(port->out_vq);
++		if (port->in_vq) {
++			virtqueue_disable_cb(port->in_vq);
++			virtqueue_disable_cb(port->out_vq);
++		}
+ 		/*
+ 		 * We'll ask the host later if the new invocation has
+ 		 * the port opened or closed.
+@@ -2226,6 +2241,13 @@ static int virtcons_freeze(struct virtio_device *vdev)
+ 	}
+ 	remove_vqs(portdev);
+ 
++	list_for_each_entry(port, &portdev->ports, list) {
++		port->in_vq = NULL;
++		port->out_vq = NULL;
 +	}
++	portdev->c_ivq = NULL;
++	portdev->c_ovq = NULL;
 +
- #ifdef CONFIG_CRASH_DUMP
- 	if (flags & KEXEC_ON_CRASH) {
- 		dest_image = &kexec_crash_image;
-@@ -174,6 +180,8 @@ out:
- 
- 	kimage_free(image);
- out_unlock:
-+	if (flags & KEXEC_ON_CRASH)
-+		kexec_crash_unlock();
- 	kexec_unlock();
- 	return ret;
- }
-diff --git a/kernel/kexec_core.c b/kernel/kexec_core.c
-index 9b1193099463..96c128580ff4 100644
---- a/kernel/kexec_core.c
-+++ b/kernel/kexec_core.c
-@@ -51,6 +51,7 @@
- #include "kexec_internal.h"
- 
- atomic_t __kexec_lock = ATOMIC_INIT(0);
-+atomic_t __kexec_crash_lock = ATOMIC_INIT(0);
- 
- /* Flag to indicate we are going to kexec a new kernel */
- bool kexec_in_progress = false;
-diff --git a/kernel/kexec_file.c b/kernel/kexec_file.c
-index 23300bc4d475..5077621bdb51 100644
---- a/kernel/kexec_file.c
-+++ b/kernel/kexec_file.c
-@@ -386,6 +386,12 @@ SYSCALL_DEFINE5(kexec_file_load, int, kernel_fd, int, initrd_fd,
- 	if (!kexec_trylock())
- 		return -EBUSY;
- 
-+	/* Keep a panic from using the crash image while it is replaced */
-+	if (image_type == KEXEC_TYPE_CRASH && !kexec_crash_trylock()) {
-+		kexec_unlock();
-+		return -EBUSY;
-+	}
-+
- #ifdef CONFIG_CRASH_DUMP
- 	if (image_type == KEXEC_TYPE_CRASH) {
- 		dest_image = &kexec_crash_image;
-@@ -467,6 +473,8 @@ out:
- 		arch_kexec_protect_crashkres();
- #endif
- 
-+	if (image_type == KEXEC_TYPE_CRASH)
-+		kexec_crash_unlock();
- 	kexec_unlock();
- 	kimage_free(image);
- 	return ret;
-diff --git a/kernel/kexec_internal.h b/kernel/kexec_internal.h
-index 228bb88c018b..6dcbebe8a47f 100644
---- a/kernel/kexec_internal.h
-+++ b/kernel/kexec_internal.h
-@@ -15,11 +15,6 @@ void kimage_terminate(struct kimage *image);
- int kimage_is_destination_range(struct kimage *image,
- 				unsigned long start, unsigned long end);
- 
--/*
-- * Whatever is used to serialize accesses to the kexec_crash_image needs to be
-- * NMI safe, as __crash_kexec() can happen during nmi_panic(), so here we use a
-- * "simple" atomic variable that is acquired with a cmpxchg().
-- */
- extern atomic_t __kexec_lock;
- static inline bool kexec_trylock(void)
- {
-@@ -31,6 +26,23 @@ static inline void kexec_unlock(void)
- 	atomic_set_release(&__kexec_lock, 0);
+ 	return 0;
  }
  
-+/*
-+ * Whatever is used to serialize accesses to the kexec_crash_image needs to be
-+ * NMI safe, as __crash_kexec() can happen during nmi_panic().
-+ */
-+extern atomic_t __kexec_crash_lock;
-+static inline bool kexec_crash_trylock(void)
-+{
-+	int old = 0;
-+
-+	return atomic_try_cmpxchg_acquire(&__kexec_crash_lock, &old, 1);
-+}
-+
-+static inline void kexec_crash_unlock(void)
-+{
-+	atomic_set_release(&__kexec_crash_lock, 0);
-+}
-+
- #ifdef CONFIG_KEXEC_FILE
- #include <linux/purgatory.h>
- void kimage_file_post_load_cleanup(struct kimage *image);
-
-base-commit: f37797b0fc77d9813bf935495bd5d9c025f54b9f
 -- 
-2.56.1
+2.43.0
+
+
 
