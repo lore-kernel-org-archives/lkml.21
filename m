@@ -1,65 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796777027;
-	b=w3eHkZAohCHidJ+Ddg4RuSpystgsIGn8dtbYPGUSgNtcy3kfRpwx/BhzbaVnfF0ZdshV
-	 ydHgWc6ICASr8eCuR48aZSzoNsB2VD97Jddnb/F1d2l7TEE1ePHefMOrW5AyAfrMh8sy0
-	 lSb8HdUNrKIc20gotZap2xuY02jeruL8QbZadbpHBg8/2ReLf5Vm4PhuXlGTjrzleYpbR
-	 VKihgKagP/Zyl6fV+lVoN/IgUveIiRStvbHDLe87TK8XCgaJx1VUVfHj5GPWodKNCyPBo
-	 35tRLy/gxa5dSWktBWF1/qq3QtcqZ1gQKoPVmvUEDNzx1CDhrbMSEudKBAZrBlaTB1g==
+	t=1796777059;
+	b=VKlDErfYXZfslHHW0LTlz2QO5ukk+MlFU24nGK6cnvqDrclYWAWi12FdRwK15XVsbxk4
+	 B/70F1jh07oEcebYRszd/Bh3cqy9TeUO41ncAfYa7gr8xuYbdfylWMWqJjRNBEZbS2kpN
+	 tr8t1nkaMMioOGnJCtrzAYHeSJ1mmEPjBk2mdxiYexZWygPBNEY5roFGXJIQIC8khuEPj
+	 Qh2L4xqS7hWjaIUVq+1QA5Bglq9T++/QoknYesuuf1hzIUsMnjxkrmb2LicRVG2pgfXR2
+	 AYM8ZmduouX1Gc0OvC/31kUBvJQ463aisgBOdcaGV/lLMBbwP9U4p2JkxF4HzxQIFxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796777027;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+Jvw5D372ZjcStk+8ZHWQPhjovla20ollDD//u9agVk=;
-	b=E4duilQF+yr0jOvRYQwMHpA6wDA8/ln9g0CZJW50YgZp2ZcaErU/80N7a3tBtVJvWm6j
-	 1Txp0Oz2bMN3G56WvBKOjbizpYgZ/gqO7ViL3uSzsObpCQ82Ow88f9ZoA7mOzwOCUFysl
-	 5uYbb766VX7ZMuKeCitCRqTqi6HfTvcaoSlBmeZ2QiIWCkyGJDCbaeN2cccbFDEBQYF25
-	 i2XGwie42QSTLwmOvLJ84Bmlhn4qHje0ELCADAPa83nQ+o6syVl1WXJEO3Zet4YUT2Jbq
-	 IM+FTR2QCAe34ladTsZ8+PkMP6ZOC27EBiFDQ/T61eDJyGCZal1tTeWlUTIrBJ28rnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796777059;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=Y1qSQAuaezTzRDyX6ApxihaBFic94VUbRaQHH5NnaD8=;
+	b=E5SGr7LzaE7TldB4oeElqhBXWDUhra1E5P0Ork8r67D7hy27dKuPDgBD99hYI6LrR53D
+	 MOHtPJ6Ao5HgA6CXQYpFvqpuN23V6cNg9V76YuY1HUeahjPCaKxkKnm5R2ULsuwPjIR8O
+	 jJP8SkeI1J7DD5h+YG4/8nUi/M+F7C5YG7yI0dQLuWVKcCkZRfL7SacxkgJ1a/FOSwlAN
+	 74oFV8rpGUDP7Bn9C603AvgOOrq9/Vr28LxOYB3JvoWK4k8HhLbz+03kbX+xyDFXvchjU
+	 dxXUi0UVbuKn6TTTTCENuYxAhh9aMBeW2EtZuczfPH9kF3xMd9RYjNKisDR5gKZ5hXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2XJUhG1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF307606A31D;
-	Wed,  9 Dec 2026 00:43:47 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IzxMvX2D;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F44D606A31D;
+	Wed,  9 Dec 2026 00:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F44D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2XJUhG1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F2631F0092B;
-	Wed,  9 Dec 2026 00:43:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796777027;
-	bh=+Jvw5D372ZjcStk+8ZHWQPhjovla20ollDD//u9agVk=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=R2XJUhG1K0K9w12IRDh3bKoRyS8frgdlC6Kqy2j82VkYTagxbI5ay1OHYA2TaRGUZ
-	 CbwRikg5eV5pwPZjjQZhB3xT8/7LV5IDNqS3p17lze9OfsIue5+8Ktv871oNNPXiqK
-	 nX0/P+84LhjaV03p6Omjzsmv8YMoBSndoPc5bhOXQpxHfU9nd3RY6aNzUXoKBhrS8M
-	 4igdQ4m7vM+vWHt/2ULKt0CX7JqxNi+D9piWECYcBSoKvstJQpopSRR9acLpGAiX3F
-	 HVrFTZNK7R5ONi0mN+WH5j+CByumhE7W0iN67XMZjQPa2NQGJmlfu2/NYpbdVrfMTB
-	 ge8dAQtKhZo+Q==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 14FE9CE0503; Tue,  8 Dec 2026 16:43:47 -0800 (PST)
-Date: Tue, 8 Dec 2026 16:43:47 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: KunWu Chan <kunwu.chan@gmail.com>
-Cc: rcu@vger.kernel.org, dwmw2@infradead.org, jiangshanlai@gmail.com,
-	josh@joshtriplett.org, work@onurozkan.dev, rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com, dave@stgolabs.net, jfern@kernel.org,
-	frederic@kernel.org, neeraj.upadhyay@kernel.org, boqun@kernel.org,
-	urezki@gmail.com, qiang.zhang@linux.dev, puranjay@kernel.org,
-	shuah@kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 11/17] rcutorture: Add consecutive expedited waits per
- writer iteration
-Message-ID: <9667be50-a523-486b-bc77-b053d8dd6d80@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261201161815.1637481-1-kunwu.chan@gmail.com>
- <20261201161815.1637481-12-kunwu.chan@gmail.com>
- <74127970-f09f-4ec1-928c-299191ebc56a@paulmck-laptop>
- <CAN_Opa9=PsAZ0Di5DtJKFsGZieD-H05FdPGwuNmWSqi40NsvkQ@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=IzxMvX2D
+Received: from [192.168.0.88] (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 7AE6C20B717A;
+	Tue,  8 Dec 2026 16:44:15 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7AE6C20B717A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796777055;
+	bh=Y1qSQAuaezTzRDyX6ApxihaBFic94VUbRaQHH5NnaD8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IzxMvX2DKo+eltb4f1qrWBq91vSxRu8NCD0/YziOuRdf3W/bSERmALPGxrU/WfA+E
+	 5nBYpUMFOwFo4OhvXv/CdK0y16KGLu0x1AIDzr1ingMYgiOJvLKe1gggzj4tS7j/zF
+	 W5SKgg/hMUfwP9WeRV18NjMmxvKf8z8pZwXlTxss=
+Message-ID: <d49e7782-148e-2333-42e5-e86f1ff68ed3@linux.microsoft.com>
+Date: Tue, 8 Dec 2026 16:44:17 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,137 +53,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAN_Opa9=PsAZ0Di5DtJKFsGZieD-H05FdPGwuNmWSqi40NsvkQ@mail.gmail.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.13.1
+Subject: Re: [PATCH] mshv: Do not map mmio in map user memory ioctl
+Content-Language: en-US
+To: Michael Kelley <mhklinux@outlook.com>,
+ "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Cc: "haiyangz@microsoft.com" <haiyangz@microsoft.com>,
+ "wei.liu@kernel.org" <wei.liu@kernel.org>,
+ "decui@microsoft.com" <decui@microsoft.com>
+References: <20261113031343.896489-1-mrathor@linux.microsoft.com>
+ <MN2PR02MB6863AD86B89C4055793E6724D4452@MN2PR02MB6863.namprd02.prod.outlook.com>
+ <e66367e8-b6d0-b9f2-6e0a-691790c99d27@linux.microsoft.com>
+ <MN2PR02MB68632163465175C59D280B2ED4562@MN2PR02MB6863.namprd02.prod.outlook.com>
+From: Mukesh R <mrathor@linux.microsoft.com>
+In-Reply-To: <MN2PR02MB68632163465175C59D280B2ED4562@MN2PR02MB6863.namprd02.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 03:20:40PM +0800, KunWu Chan wrote:
-> On Tue, Dec 8, 2026 at 2:55 AM Paul E. McKenney <paulmck@kernel.org> wrote:
-> >
-> > On Wed, Dec 02, 2026 at 12:18:09AM +0800, Kunwu Chan wrote:
-> > > The writer normally delays and publishes a new object between
-> > > expedited waits. Allow multiple waits per iteration, defaulting to
-> > > one. Advance the retired-object pipeline after every wait.
-> >
-> > This looks like it does what it says, but the commit log doesn't tell
-> > use *why* it is doing what it says.  My guess it that you are looking
-> > to get better test coverage on your new SRCU fastpath, but the commit
-> > log should explicitly state this.  Especially if my guess is wrong!  ;-)
-> >
-> > Even if my guess is correct, I am missing how this completely tests
-> > the interactions between the grace periods and the readers, given that
-> > the readers get the benefit of more than one grace period, which makes
-> > it less likely that a too-short-grace-period bug in the new fastpath
-> > would be detected.
-> >
-> > Or am I missing something subtle here?
-> >
+On 12/8/26 10:29, Michael Kelley wrote:
+> From: Mukesh R <mrathor@linux.microsoft.com> Sent: Monday, November 23, 2026 5:14 PM
+>>
+>> On 11/22/26 20:42, Michael Kelley wrote:
+>>> From: Mukesh R <mrathor@linux.microsoft.com> Sent: Thursday, November 12, 2026 7:14 PM
+>>>>
+>>>> Currently, mshv_map_user_memory() snoops into vma to get the mmio
+>>>> pfn via vm_pgoff. The mmio pfn is no longer stored there and will
+>>>
+>>> Did you identify a specific commit that changed how the mmio pfn
+>>> is stored? Given that the issue fixed by this patch causes a system
+>>> crash, it seems like this patch should have a Fixes: tag so it can
+>>> be backported.
+>>
+>> No, because that didn't break it, it was never supposed to be that
+>> way. vfio folks strongly rejected anyone outside the vfio driver
+>> snooping into it, but the code to do that here un-intentionally got in
+>> via initial big driver checkin. The change in vfio happened somewhere
+>> after 6.6, but like i said, our lookup was illegit to begin with.
 > 
-> I had the idle SRCU fastpath in mind. You're right about the extra
-> waits. After the first wait returns, the writer advances the object it
-> just retired, so a reader still holding it can see its pipe count reach
-> 2. The extra waits don't retire another object.
-> 
-> If we keep one object replacement per burst, I'd use the following
-> commit log in v2.
-> 
->     Exercise the idle SRCU expedited fastpath with back-to-back waits
->     from the same torture writer. Add gp_exp_burst so the writer can
->     issue these waits without the usual delay and object replacement
->     between calls. Keep the default at one wait per iteration.
-> 
->     Advance the retired-object pipeline after each wait. The current
->     object's pipe count stays at zero throughout the burst. If an extra
->     wait returns too early for a reader already holding that object,
->     the reader can exit during a later wait without the pipe-count
->     check detecting the short GP.
-> 
-> Would you prefer that I publish a new object before each wait in the
-> burst and skip only the usual writer delays? That would give each wait
-> a freshly retired object for readers to check.
+> Apologies for the late follow-up. Your commit message says
+> that the issue "will cause the system to crash." Does that not
+> warrant a Fixes: tag for the initial big driver checkin so that
+> this patch will be backported? Or are the circumstances such
+> that the crash doesn't happen in practice (maybe because the
+> VMM never maps MMIO using this ioctl)? Some explanation
+> for dealing with (or not dealing with) the crash seems warranted.
 
-Or randomly choose the burst size, ranging from zero to the specified
-size, which would permit one run to test both extremes.
+No worries, thanks for the follow up.
 
-							Thanx, Paul
+No issue adding Fixes: tag for the initial big driver. I
+wasn't sure if that would be ok since it was the big initial
+checkin. Will send V1 with Fixes: tag.
 
-> Thanks,
-> Kunwu
+Thanks,
+-Mukesh
+
+
+> Michael
 > 
-> >                                                         Thanx, Paul
-> >
-> > > Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > > ---
-> > >  Documentation/admin-guide/kernel-parameters.txt |  5 +++++
-> > >  kernel/rcu/rcutorture.c                         | 14 ++++++++++----
-> > >  2 files changed, 15 insertions(+), 4 deletions(-)
-> > >
-> > > diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> > > index a49523c52c75..b30a473a35a6 100644
-> > > --- a/Documentation/admin-guide/kernel-parameters.txt
-> > > +++ b/Documentation/admin-guide/kernel-parameters.txt
-> > > @@ -6148,6 +6148,11 @@ Kernel parameters
-> > >       rcutorture.gp_exp= [KNL]
-> > >                       Use expedited update-side primitives, if available.
-> > >
-> > > +     rcutorture.gp_exp_burst= [KNL]
-> > > +                     Number of consecutive synchronous expedited waits
-> > > +                     per writer iteration.  Defaults to one; values below
-> > > +                     one also perform one update.
-> > > +
-> > >       rcutorture.gp_normal= [KNL]
-> > >                       Use normal (non-expedited) asynchronous
-> > >                       update-side primitives, if available.
-> > > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> > > index 3b01c2e5bb5a..8905abe8725e 100644
-> > > --- a/kernel/rcu/rcutorture.c
-> > > +++ b/kernel/rcu/rcutorture.c
-> > > @@ -102,6 +102,7 @@ torture_param(int, gp_cond_wi, 16 * USEC_PER_SEC / HZ,
-> > >  torture_param(int, gp_cond_wi_exp, 128,
-> > >                  "Wait interval for expedited conditional grace periods, us (default 128 us)");
-> > >  torture_param(bool, gp_exp, false, "Use expedited GP wait primitives");
-> > > +torture_param(int, gp_exp_burst, 1, "Number of consecutive expedited waits (minimum 1)");
-> > >  torture_param(bool, gp_normal, false, "Use normal (non-expedited) GP wait primitives");
-> > >  torture_param(bool, gp_poll, false, "Use polling GP wait primitives");
-> > >  torture_param(bool, gp_poll_exp, false, "Use polling expedited GP wait primitives");
-> > > @@ -1963,8 +1964,14 @@ rcu_torture_writer(void *arg)
-> > >                               break;
-> > >                       case RTWS_EXP_SYNC:
-> > >                               rcu_torture_writer_state = RTWS_EXP_SYNC;
-> > > +                             /* Retire the old object even at shutdown. */
-> > >                               do_rtws_sync(&rand, cur_ops->exp_sync);
-> > >                               rcu_torture_pipe_update(old_rp);
-> > > +                             for (i = 1; i < gp_exp_burst && !torture_must_stop(); i++) {
-> > > +                                     cond_resched();
-> > > +                                     do_rtws_sync(&rand, cur_ops->exp_sync);
-> > > +                                     rcu_torture_pipe_update(NULL);
-> > > +                             }
-> > >                               break;
-> > >                       case RTWS_COND_GET:
-> > >                               rcu_torture_writer_state = RTWS_COND_GET;
-> > > @@ -3531,8 +3538,7 @@ static void rcu_torture_mem_dump_obj(void)
-> > >  static void
-> > >  rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, const char *tag)
-> > >  {
-> > > -     pr_alert("%s" TORTURE_FLAG
-> > > -              "--- %s: nreaders=%d nwriters=%d nfakewriters=%d "
-> > > +     pr_alert("%s%s--- %s: nreaders=%d nwriters=%d nfakewriters=%d gp_exp_burst=%d "
-> > >                "stat_interval=%d verbose=%d test_no_idle_hz=%d "
-> > >                "shuffle_interval=%d stutter=%d irqreader=%d "
-> > >                "fqs_duration=%d fqs_holdoff=%d fqs_stutter=%d "
-> > > @@ -3547,8 +3553,8 @@ rcu_torture_print_module_parms(struct rcu_torture_ops *cur_ops, const char *tag)
-> > >                "nocbs_nthreads=%d nocbs_toggle=%d "
-> > >                "test_nmis=%d nmi_calls=%d "
-> > >                "preempt_duration=%d preempt_interval=%d n_up_down=%d\n",
-> > > -              torture_type, tag, nrealreaders, nwriters, nrealfakewriters,
-> > > -              stat_interval, verbose, test_no_idle_hz, shuffle_interval,
-> > > +              torture_type, TORTURE_FLAG, tag, nrealreaders, nwriters, nrealfakewriters,
-> > > +              gp_exp_burst, stat_interval, verbose, test_no_idle_hz, shuffle_interval,
-> > >                stutter, irqreader, fqs_duration, fqs_holdoff, fqs_stutter,
-> > >                test_boost, cur_ops->can_boost,
-> > >                test_boost_interval, test_boost_duration, test_boost_holdoff, shutdown_secs,
-> > > --
-> > > 2.43.0
-> > >
-> 
+>>
+>>> Is the mmio pfn now stored someplace else that is accessible?
+>>> I'm wondering if this patch is a temporary band-aid to prevent the
+>>> crash, with upfront mapping of MMIO space coming back again
+>>> later via a more complex/more complete fix.
+>>
+>> It is stored differently, but the patch to make the lookup vfio
+>> function public was rejected. Instead, i suppose we will do what
+>> kvm does which is look up via user address. That will all be
+>> part of upcoming "guest pci-passthru using iommufd" patches....
+>>
+>>>> cause the system to crash. Moreover, it is not legit to obtain
+>>>> mmio pfn via that method. So, remove upfront mmio mappings, just
+>>>> create region and do basic checks. The mmio entries will be populated
+>>>> on demand during intercepts in future.
+>>>>
+>>>> Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+>>>> ---
+>>>>    drivers/hv/mshv_root.h         |  1 -
+>>>>    drivers/hv/mshv_root_hv_call.c | 15 ---------------
+>>>>    drivers/hv/mshv_root_main.c    | 28 +++++++++++-----------------
+>>>>    3 files changed, 11 insertions(+), 33 deletions(-)
+>>>>
+
