@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823647;
-	b=lc+l1I88zyHIz5FhZNMt3pmzTnHE7zKMCwPE9x4gbmBXfeN/tn/aV2OARNgBHnCFkx+a
-	 BgsszmMXPOHORMSvjRCGpjGRSNrc2GBDLauQIOMXRVMbACmmOTLxVRWdz/WQrGnAlw9P3
-	 BgCbrhfQ7HRClBn1Ceub5vIMaNrQF/C3ah23vVkpPx/moCOG1Ht0B2uA2XzABQI6n8sLp
-	 KDVPYWM+bJlAAl0RLmOJ2kPlwPSWRLkXe6invCVkWkUz6+pXF0pgxvCIB6C/Z2MmnYhjG
-	 0SHqDXeJZmCV2FiHqkyzN2TP+yaDcfW/S7y7t1InJ3sYy0rT9zkeswbPWV/THQ95jSA==
+	t=1796823656;
+	b=emPlLhDELecKxwwFUpBdofN8UvR9abMsnHiP1DAHGCsuNcwHCFS5bA/YTD9TUc4miQZo
+	 XdEhOhRm+qtf8iNTksHtPXVOh3nZ6iC/4gaeXUcMphSmJoOvACcNHcGQPxpCBSiVmGLjj
+	 lvUmPdDwHdSXW6mcdVv2ZQVkL6zxMStnLtoDkvvct4kQ25BcFXoJMe0LOrz7XMINXzQF4
+	 yy6iMG5LmrBm/H6YQ4g4JUtfF0TbBD1yAoY+nSXzA03MWn4ownYHtDtQ6Ts8pQGJsIcn0
+	 7I0NSAcVlXcbYZbDcNzjQV+M5cpxYmeJaZiqHs5KwFNH6mcTectXUFg5593NTJcFclg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823656;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JRI7PBduOdBBGATM2vIxoSG11EYpGJbkcQ5i+EEH+F8=;
-	b=A11NnVKO3AO/J3VZKpxwTBh1kAm7RTuehhr1el31qyG5qQhIHOj91KJ823BiQZYK+E7b
-	 bEJp89DpMVPme3wVkZn+8zmj4SmeukBmrsVLTDaMhGdS4FaFkf06eaXH5xmw5Lq+DEXsO
-	 DVNKsO99Bz3+syvf0eXOzqBBe0aNVIhMSMBaSsIP1Lwg55DwW7p4qGdWorspWihIE3EsX
-	 IkAXhAAUaYw4Cy8Wjt75+ysToeA+KQLOzHzXQJhzuxriOEf0RC9F+uuKi9u0rDUXEvdmh
-	 x9HrEAg8y9UDgbda8qJLHNl+ZhEuEVHLGVLhcIl1MWO3YnHbqnMjWk0IhkPPoRdZzJg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gr0PTjAMu6P4Y3Eo+Ul7BlazGhzywRDyPmks4J3MB6c=;
+	b=oXKj7syft0Tp7B4v4GrYc7nQLugzlNucWt5f1sRSYJijHf/6EWV216iZTBbFg9oxKQ39
+	 ZfFvfQhFKN3/h2BXI66nVvlpFYalHUl2I9zHUFdFUS6iormriEoo4o349+7ipiW40Noq2
+	 urOrtdyj0W/nzY6TGvvXXjfhmGPhXpKUqdUsCxh3E8YgAvNlASvoy8vA8fw2TRPWx01bK
+	 Yy76Q62MImcyPn2VhW5ge4fSPFp/4F/aP2cq83Sm2SFDWsVMpt6vZ+BBQ8o6zWxUyV5LN
+	 vINVJyVoN5DBtRedzDXQWeE6nZLPzZtbs53VZJaSYo9jT9XaxnWON/sCxZsqEni1oIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yp8KVDdh;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1RQQd5v;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17084606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17084606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6CC606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 13:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6CC606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yp8KVDdh
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so1759324eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:40:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H1RQQd5v
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so2096355eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 05:40:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796823645; x=1797428445; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JRI7PBduOdBBGATM2vIxoSG11EYpGJbkcQ5i+EEH+F8=;
-        b=Yp8KVDdhdtVSqBCumv2oZXAhiAoKMOPIKhef7c4XNFwbwszRLT+Rq0EFyAnqy9nhuA
-         uX84cz9hcuqFj1y8VdZbDEfYV35yh1tVQlXj72v+oOGfomUt1dq3Z0jk2+2ozMrkZjst
-         4y5XDF/bvRGGbH1agKjxwBAGXn7nCu8SLNMRGScfhn3+7+WLyE0VRMtpWGplDgDlYaGd
-         Cp+IMsyLqS840T0MaL29QPDIvMzW3H82XNA2uEqwiNO4rk9Fsgbarj4pbbD+KXRwmsic
-         wMjJFwhhbqTnQ+vJDb+3VKa229T2ZOrMWmeZDAyexGT9mqDjA5NKuohdHnqmGk7dNMNX
-         r38Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796823645; x=1797428445;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796823656; x=1797428456; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JRI7PBduOdBBGATM2vIxoSG11EYpGJbkcQ5i+EEH+F8=;
-        b=UlZB0S6/qESj6bRGC9ZUEQYD1aG3my10/zI2rkb3wDefEndCw7J9N4eiLU6EYCB9dp
-         q0+5jTDF1GwhpILgDZVmKlzGDkSexM4NyByETmIVQKcRBISEVPE95yrgikkW6grXhPmp
-         ZNk8uE1fld3UNnZJFz72Ibk6YbEQcW+kJsgCi1u3cs7+7Ruyn6z5GJVRltx1yvHsQGM+
-         vJO7GRHdBY9+6ovb0ol7Q8+RI+S6/RbPh9SsgnOflr5aPnGgps/VnfiloSHHV9JqbhRx
-         BWMImUWrQUWnMkRHg8R3IzUQaipC4dq+DplU1diRl7wavPyRJwfNYtRWTkYFFnNpl41o
-         iBdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGX54iHJKf7iz4rwsT4g911fFMfPH42U23pmjTENSH9DUmeCcaDWXhtIrjz5NM/yYwQ1iPbeuKQ2GQFsL8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/LmtWdZlxr23OUwPjRPgLXj9ihpa+6CQ8g2RFN/ca8C7eUsvG
-	qLZfmwZwBvATI/1RHKYYPf5mTj5Gt25k0vo+sPvQ2zHeqiyL2OhWogMS
-X-Gm-Gg: AZFdTZcbK5CRs5QKeF/MstnjSQrhvXjaKLaGMSs8muTPHJIPMVCxOFemgvMJfiWI6Mn
-	vYs4F7ogI5qXcOwV6L2TFkwtZovJs14/8COgf1/Srj47IolAqd45pG0XgjDo6a250tRFIn9hkMn
-	EDg3bXBikWWPjvxm6JjcELeDwkJz5S2uh/eKK4L2AD43rrvSnRPdHxuZteAYALQb/Gm1uWjzfb4
-	7OHEu3K1qXGIFypgm69HYRhAPMM78B3gP3EwygpgmmoffMX63XottT+6xONTdkAvci/OSHJrHBQ
-	L210hbPREOddBj9gM8F+1tfL2Cp5CBGah0ZfX9b/0Iaz9rEmug5T0JJkcELxMHhArKIRjOU5HL3
-	jHybmCgMxD0pa40WGn1ptzZRTdZ1DoDLReNpYieK3x4IYTRBsxKzW6f+ejP/1zLnJoSNDpZTS0V
-	FyBYdNnvVwWP7o7CLerVI23oBR6KY2N4ZgVhsgweqvKr3wGDnNmLo+eBiroNKX0Hh+LXbQyx5+U
-	fxEoiVwWHQBNOhDd46hTwdWlwQITRikGopJlxVVZUllx1YZLnvmBXSqcwraqC0hS3NpqAQqHZmy
-	XI3aqGVCg8Hr92vC9khZX168lTnO7G8A0tnW/R1Dn4cDkz8e2wj9hP2RMXKfl4FAScDP2I/mBt1
-	852xcLLMm1JVYrqgv3qSXLMiHmEihVaQvOxazce8Mv4mAHnpvY6AOopBgN6iBL9fL5YUqmHwGe9
-	7+
-X-Received: by 2002:a05:7300:d20f:b0:36c:a321:9fbc with SMTP id 5a478bee46e88-389bc42a0f5mr2529590eec.1.1796823644910;
-        Wed, 09 Dec 2026 05:40:44 -0800 (PST)
+        bh=gr0PTjAMu6P4Y3Eo+Ul7BlazGhzywRDyPmks4J3MB6c=;
+        b=H1RQQd5vTpKs+xwBFcrZ2q9i5pgfxerrJUXGG6hJxRWM5weATAPMuNCFyxEKShvXfo
+         1+0ajc49M74yXfeXtVF8mrSEmmKCJrfHD+k3iU17oA+VyUCp/RPESiQaCiZljczv5uvQ
+         bt0A3sAr7BdMW8lJbzHjX2fNKSfIxHk6+OrfHN8IaNQ94i6e9zNiBVXJoGuOKytJVOAO
+         BUJAxAzNh/KOb5tMTlzhKDZRrDcgRtPgj5jNMWidVETvb5H/La+zBvGfolA3OoLAobkQ
+         o6FJEUAQlHmBuuTAJbGuZHmOgIJMbH5mLdcbLMftfvn2fdbv+96ZCeaF/wWo4cM7D+P8
+         uRGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796823656; x=1797428456;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gr0PTjAMu6P4Y3Eo+Ul7BlazGhzywRDyPmks4J3MB6c=;
+        b=yuSGLX6m17ANzrbSBq7G02gh8eJmqkId4ES7tzNWC/YZpFkTX3s8Uor6HmbhJKA2if
+         W5MWu6sAa4nCC3UYpJM4i55OSKe9VyrZczFjTr0lQK82j99WtxcZgGhrmm37dNKYRl26
+         cZB7SbnFjrywgwR2nCh/eDZUCiomktQoxUrbkpEkjcw5CRDcgaSRD668+iDBnpzaMrXM
+         aL/zuzu9DQRFWV9epiexhN52vfLr1o0YFpJNySOsQzHE+T1TiFimmchr14jzvz+AHlFh
+         KFR284gCQpIUAY90S2/bBfyJ0KXwUL6V/67jaSq8cp2RLdyNCFQhw7ekT0POHS17YxEA
+         TUxA==
+X-Forwarded-Encrypted: i=1; AL+hErHVyD7aT32VbBwrV6e0gBIFXW2V6j2/0PyFk/HiZVrzC+GfizymPGJU+Ei2RN1m54jc9mhloeE7CIhsl3E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEOpqzk5SJxstvC0ZGAMoYYGYlfDD78C3qgJI/zBna7pCdRJS/o
+	eOyEB/f9J78T4ZinCG6u8J/8oVDPMOvWygfVi42/caAVaC9gGNwji0KQ
+X-Gm-Gg: AZFdTZcK0uH6HLcB1dPnzP7LiuQtbeLByUuGcEOhJDRPX/5t+lz8vftx9+nCISsksSN
+	C+QC0ZqTDPwLzerL6RmNqh7KXCLF6il9BHs6Au/ZKXJfprqDdeGLvPMUPdCTejD+kai+GBhmVib
+	0HfGEoOYScqxxZBHNaTrfcAq/vQ7RYOqJx+8tQ65Zl0QSjENEU+VvomE3cyA8nbMKa2iyv3Fmgr
+	AX2Lq6vwswRgX7+yta+w9qHzJFUBJgxlHd81ISobQbOsgGD1NGHHBlZgCA0kiEz6jKUovF1T+Jm
+	iuTkkDIag/ZQtomRkgK+2rUIsPd0ii4AnJE1J4tfi8WLLADUNVXruZyB5E9NubwB8EMD6BvSSVH
+	0e2ol0SECiXISMBy8Wcs8Svz5CBoPHEKpKQIEqHJQq06X57ceGGWizjokxbal1oIWxm/wITpf1M
+	U1DR3VEz+uDGKG7AMg+xXwTcvQILnZ1KKhqRkouqXxC5C4Ml96P4aD157eweyENAUbbQmuvdLZh
+	3EN5IOA4rvM5teXyQhmlHL36QxtI7Fe5HhobU5t7ZNICbaqNRNGGo3NEY5olS8bhDEsJuNmACxL
+	G88awDbDpEQe+1CfXmHWz0BKeaqFxKRPnmrNM/4r9FBSTjrCH8jOD7kQglghmzesK4UDRX9eBre
+	T7EtgLgA4UhTLAH4ZslmJ/XUKNZpLAhGtC4IN3gYx4VviM/QZt7jMAbB1dvFF9mDVROzXEdoB5P
+	/0
+X-Received: by 2002:a05:693c:87cc:20b0:369:21a:dcca with SMTP id 5a478bee46e88-389bc319597mr2404435eec.10.1796823655681;
+        Wed, 09 Dec 2026 05:40:55 -0800 (PST)
 Received: from localhost.localdomain ([2001:ee0:8204:a678:ac50:3303:1047:e03c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm8341897eec.25.2026.12.09.05.40.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm8341897eec.25.2026.12.09.05.40.47
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 05:40:44 -0800 (PST)
+        Wed, 09 Dec 2026 05:40:55 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Oder Chiou <oder_chiou@realtek.com>,
@@ -108,10 +109,12 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH v3 0/4] ASoC: codecs: Use devm_pm_runtime_enable() for I2C codecs
-Date: Wed,  9 Dec 2026 20:40:21 +0700
-Message-Id: <20261209134025.1269-1-phucduc.bui@gmail.com>
+Subject: [PATCH v3 1/4] ASoC: codecs: wm8994: Use devm_pm_runtime_enable()
+Date: Wed,  9 Dec 2026 20:40:22 +0700
+Message-Id: <20261209134025.1269-2-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
+In-Reply-To: <20261209134025.1269-1-phucduc.bui@gmail.com>
+References: <20261209134025.1269-1-phucduc.bui@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,44 +128,53 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-Hi all,
+Replace pm_runtime_enable() with devm_pm_runtime_enable()
+and remove the redundant remove callback.
 
-Use devm_pm_runtime_enable() in I2C codec drivers to
-automatically disable runtime PM when the devices are removed.
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
+ sound/soc/codecs/wm8994.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-This allows removing their remove callbacks.
-
-Link v2: 
-https://lore.kernel.org/all/20261208111315.58981-1-phucduc.bui@gmail.com/
-Changes since v2:
- - Check the return value of pm_runtime_set_active() and 
-   disable the regulators if it fails.
-
-Link v1:
-https://lore.kernel.org/all/20261207113926.491450-1-phucduc.bui@gmail.com/
-Changes since v1:
- - Added Charles Keepax's Reviewed-by tag.
- - Updated the da7213_power_off() handling based on Sashiko's review.
- - Dropped the wm8962 patch from this series, as its refactoring may 
-   require more review iterations.
-
-Compile-tested only.
-
-Best regards,
-Phuc
-
-bui duc phuc (4):
-  ASoC: codecs: wm8994: Use devm_pm_runtime_enable()
-  ASoC: codecs: cx2072x: Use devm_pm_runtime_enable()
-  ASoC: codecs: da7213: Use devm_pm_runtime_enable()
-  ASoC: codecs: rt5670: Use devm_pm_runtime_enable()
-
- sound/soc/codecs/cx2072x.c | 22 +++++++---------------
- sound/soc/codecs/da7213.c  | 36 +++++++++++++++++-------------------
- sound/soc/codecs/rt5670.c  | 23 +++++------------------
- sound/soc/codecs/wm8994.c  | 18 +++++-------------
- 4 files changed, 34 insertions(+), 65 deletions(-)
-
+diff --git a/sound/soc/codecs/wm8994.c b/sound/soc/codecs/wm8994.c
+index 8134be7277f6..77bff17147c2 100644
+--- a/sound/soc/codecs/wm8994.c
++++ b/sound/soc/codecs/wm8994.c
+@@ -4738,20 +4738,13 @@ static int wm8994_probe(struct platform_device *pdev)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	pm_runtime_enable(&pdev->dev);
++	ret = devm_pm_runtime_enable(&pdev->dev);
++	if (ret)
++		return ret;
+ 	pm_runtime_idle(&pdev->dev);
+ 
+-	ret = devm_snd_soc_register_component(&pdev->dev, &soc_component_dev_wm8994,
+-			wm8994_dai, ARRAY_SIZE(wm8994_dai));
+-	if (ret < 0)
+-		pm_runtime_disable(&pdev->dev);
+-
+-	return ret;
+-}
+-
+-static void wm8994_remove(struct platform_device *pdev)
+-{
+-	pm_runtime_disable(&pdev->dev);
++	return devm_snd_soc_register_component(&pdev->dev, &soc_component_dev_wm8994,
++					       wm8994_dai, ARRAY_SIZE(wm8994_dai));
+ }
+ 
+ static int wm8994_suspend(struct device *dev)
+@@ -4789,7 +4782,6 @@ static struct platform_driver wm8994_codec_driver = {
+ 		.pm = pm_ptr(&wm8994_pm_ops),
+ 	},
+ 	.probe = wm8994_probe,
+-	.remove = wm8994_remove,
+ };
+ 
+ module_platform_driver(wm8994_codec_driver);
 -- 
 2.43.0
 
