@@ -1,111 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849577;
-	b=bpO6T78YE/EMdnF1zj6zAiiETkNqYkp51zP9b7xE/Zyj54VDrMhK1YlAVZfZA3hNYFmA
-	 /nIBv/nS+bX24D43PD2lhu/T9cKBZHlyDA+5s1qIL4fvtgZcFex/GL7kNLjX1Q3PBT9v3
-	 NuTAMzjmVaJ/KWm/6ZbrDVnvNPhxZ1loqy9g4xFHQw8Zkpa25f8+GzYQPqXlL4eogiiLL
-	 g38hFKKdS6MSgRcpBem6R0E0MWhaDvFBdVVvd7pWLLVGNn1OCtRUj20IukjXZNT/7kZOq
-	 H0e8LBhaOB/FQNVvp9InswPFnty83AFdC1CCtDIruc6u5Cdv+uasJaWOJ3mQjxxxXWg==
+	t=1796849614;
+	b=0MD5LaGP9TsNMzpfCKSgQu6C8L9M+QzBrBSw77RzqUryC973Nx1yBWHklrAdsFUEnCL6
+	 fCU0ALdsHur7k0oyjGH16iDLRhcpm8bm9hm0wONGZXAOzXddZQUETQQlks0bKiEoCvb/Y
+	 nyW1U2iluAlIlpVt/l3iQ0PHPEs9ECftuErj9dib9KRCplWLNxR3WImftfDA3e4uwWtj7
+	 0YQG0qcRThdXi7ud1aaV2M9Mc36Ryl4aneCnH7IW+PbNgrVyJ3IDrrEfSaOzARQBDn7Hn
+	 mY7/4DclDF35AttWc4vz6WPIjgxK0/ipO4V180ALzDLItgW2EiGJqas7XCPDpfuC02w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-	b=qyHOli/f9hINrTOsHkydGHc8p/xOZKnq/R2D5v4rWz4tnC/xc8P2QbfeOz2qrjhiApxJ
-	 QZpcyaT1RalerSuHLdF+sDYJP1ip9KATKYZz8+bmmA5nzoK5q8YOma6OsuyqQ1Hsg9S8D
-	 S60KU4jjnldBRhSdXuWC8tNOdJ3qcZ8/bNzvXoM/Tm7I56719BHCC0jK29ug9F86Py/Po
-	 +KP+qPMlbCKTsnqB/L0/CgERo91jYmx5OIIA4JNjfTPBuVianOrrVXI6o6UX4kdGF+YgH
-	 gM+wVtF4gCz0/9SSg5wdcs/g+fzN+uGFoB5XJsZ3MugXoMRnUlZUZrhkmDgZiSBlUDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849614;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oGqJDr9MyPfWjJt3iNwM+fprNMw9q9ikiG9aciCZhzk=;
+	b=TCiSBAIlXYb4AOhq4yNoswxLREh3fxTwMqUd131Mbifr3AL1LHtfup1goLKEFD2a7YaJ
+	 uL3X8kpwY3dmMhIeDow9seDaJP94C8qWTrBrlfavtC6plXxIP7cY4XF+UBFzy1mA6UjoE
+	 xMGKDA2jqTMHnUbem5emzFXBKa8PpTWHVq2Cx3b5Ye43vBU2t1FkCnuaQUdorrzl9sRHL
+	 Aw3QBwlPClpGb/f8QCf1mFRn2vHuU5Y6jLQABjMhVRBElBbv3jvqtELV26wG1ikqWQ9t7
+	 9N6sA19IYvoKOCSyxY7esI7QihSrVYRoGmIdRezhIrZQWaG0DXHhlvcTmpXu68kzDUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te;
-	arc=none smtp.remote-ip=209.85.217.50
-Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M0Q4k/9P";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3187606A687
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 20:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3187606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F93606A33E;
+	Wed,  9 Dec 2026 20:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ei6VN6te
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7db23484485so475984137.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 12:52:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796849576; x=1797454376; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-        b=ei6VN6teZqQzEGmRL21VlQjZT6EM8MswN1/YwmurYP2U8+xR8qDFKzftrZngAcVvmI
-         3tnvLkCKKdY+aAI0vUg6+ojzdvGpjwROzQDQ4vtPhP2n+Qv5+5a8q+ek/jKragwDvgSj
-         8nOrPVe00+7p9cC9wCI4mRhd1LNrKo377ncVOmEK5i3XoNb59j1svtqzFyAYlydDMoj3
-         smek+KCDGqrUYvPFhrUeqR5BwY6bAqMCMLEB/Xxhskha0OKbVjcUs5biZ6RDUko4PpUR
-         apNnWpRPsubXzXiuZbW1QpN0OgphzevUB3fVLjuvC5bI77qlyB7qoJvlhhHoaYViUPYO
-         Aovw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796849576; x=1797454376;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GO44iWqbjXeCx3BskxEARv0DNMUEJQW/EIpoji7BWoY=;
-        b=nDl+kTgZnPhTMqOG+4WJyyfokrsie3Xu3iZEVJXxkufw7smPFk/3QpVy3UC8NrLXQM
-         KMZOSnxf7L+Rey2XJ2ocRVdFRxIek2LBuykopvdLWSLGlFKDeWU4msbhgNKaF9/8sgon
-         /6aWVVZEniFOa1R/c6tyJ3pxH5ncFvE3NhdZVPrHp1p6Ya9TGwl4wH5FF5RITvZsZcWa
-         sJFIMO4055VdZICLLcXp93ieNoUmJQNlLqwv8tkVQS8ojaz639qIM8EDq3vfgetfOD3D
-         FdP+X1o1QF0PeefgzanI30cHNTbiLJfk2NrpcShDhDF0AU40AHXGhoIoeY80b42TmNa3
-         y7rg==
-X-Forwarded-Encrypted: i=1; AL+hErGWJ4L6NBngJmXmkj7ZzydBF9grqrO87lNHe46rBWnKBk0vk+0PCQrS5VwtrL6JYVxQV6FlA4uFJGtIlVg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4uxNT9NzIt2jgKwc4I3vKtxcsCZ3U0Kz9GBReqTn/OCOnP6Lt
-	LqfRsJd6sND+JRAsJE1gY6dYwozMunSZjo8+z5BToa0ZVy2KdAdTqICu
-X-Gm-Gg: AZFdTZcx8P5Yrlz9cYsfsT8LstS+gSEUw4xrFgIK/vEo4QCddpX7RSB8uq3D5JAV8Cp
-	hQ90RgHD//wlWQ4YUAOvnV+zfaBvoORj8EnyL/UKPdsy1oKWz6P96gvoWQsoyReKsjH95nHXVe9
-	COKky8Fa4Vy7nxuPPp9H8GgdpoV3lunFNbPf93iqK6K7tyAnpBdqfctyGrG9IQPtJm1aWw3U0Cm
-	IElQCp845S9Z7Kr5P7GkGfW9RRPwbhQBH1BBnGpyTnabd0ZLrX37Bo8M9pZJ9ZCx6XcxRQiexuj
-	zy/izrhA2nv5rYXaLLItK7ZJXb7xE+t68GBi42lbltfGUC40uugtdeXvC2YqGrovZanO3RwWY/y
-	UKqX/7MhrwePTvdgF1u+v6RzfMAO2lmr8Bu+D7OOsmyqXLwwHPc6LkIQRk1d1cxipp8/5Ss+HEV
-	3Rg6UU18z5Z5aCcVBgYL9OAuxa5uQwnkw28orOpsV2OxDCi3zo7VBJJ7iwVKwYiK1k02B2mnHY6
-	lqGSIIbx/crRLt18O0V/qq1we5ppX91D516dfzFLIXqrf/rYTKgllXCIOrtNxZlMKDqDnzv0eyS
-	2e5DysOqoVDUM9/9gRp7fKWqN4L/nwvLNpWsHdbYQwbUPNzb/1l9WYGo3QhQuFbdNlDHBCg1uIV
-	ANbTkHrWKy3yGkQZmMg8O1f3wIWgeNbE2Ng==
-X-Received: by 2002:a05:6102:390a:b0:7cc:b162:ea33 with SMTP id ada2fe7eead31-7db48f7e0e3mr1788188137.27.1796849575691;
-        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db4851d5f6sm1290768137.7.2026.12.09.12.52.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:52:55 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 12:52:52 -0800
-Message-Id: <DNGI0HTHQOYH.126408EK6MJP9@gmail.com>
-Cc: <akpm@linux-foundation.org>, <viro@zeniv.linux.org.uk>, <arnd@arndb.de>,
- <seanjc@google.com>, <pbonzini@redhat.com>, <jmattson@google.com>,
- <axboe@kernel.dk>, <chleroy@kernel.org>, <david.laight.linux@gmail.com>,
- <david@kernel.org>, <chris@zankel.net>, <jcmvbkbc@gmail.com>,
- <dinguyen@kernel.org>, <schuster.simon@siemens-energy.com>,
- <dsterba@suse.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
- <eddyz87@gmail.com>, <memxor@gmail.com>, <kpsingh@kernel.org>,
- <matt@bobrowski.net>, <peterz@infradead.org>, <mingo@redhat.com>,
- <acme@kernel.org>, <namhyung@kernel.org>, <rostedt@goodmis.org>,
- <mhiramat@kernel.org>, <linux-mm@kvack.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-block@vger.kernel.org>,
- <linux-btrfs@vger.kernel.org>, <bpf@vger.kernel.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-perf-users@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <kvm@vger.kernel.org>,
- <io-uring@vger.kernel.org>, <stable@vger.kernel.org>,
- <martin.lau@kernel.org>, <yonghong.song@linux.dev>, <mason@kernel.org>,
- <ihor.solodrai@linux.dev>
-Subject: Re: [PATCH v3 3/9] bpf: Fail sleepable user copy helpers when
- current->mm is NULL
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "James Houghton" <jthoughton@google.com>, <bot+bpf-ci@kernel.org>
-In-Reply-To: <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
-References: <20261209163830.476066-4-jthoughton@google.com> <bebae30ad1c86873b94ff81f011ae4da1a01773077e26f3f6c1389be73d16dac@mail.kernel.org> <CADrL8HXptMk8uP4CBD2fjOuMXxNxQBx0+9vQ_WuUC1X=UkaAuw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Q4k/9P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7A21F00936;
+	Wed,  9 Dec 2026 20:53:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796849613;
+	bh=oGqJDr9MyPfWjJt3iNwM+fprNMw9q9ikiG9aciCZhzk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=M0Q4k/9Pdtl67jjfkIXcFmEG5ucidDpruGg+UzFwLTqU/0T0GJb/EOIzdsvHcMQeH
+	 ZH8rI4IsRCl9jFq1xmcDBr3/jVMr7+yHH6GVHoA37qCLceTbhTqwGx0keynaawf1GK
+	 vjZvaQtmiR0qMhkxzcn7Nj9nEWGzJBDaLF1ld/MWuOwW93nBPiJ5CmLPBhAP0PT/RX
+	 6vh2fBjlSvZdsKSHIgr77sqsBzQAcynn4al2Ev12a5a7/jPic5S5/5zNYe+lqJ4G9l
+	 Y1TA+8H07LA+iQvNxhLjzp5sNpXXQ3u0zxdGeJa9GnVUUU4VaVvzw71oHyYOYNrWoT
+	 PtxuI2UN+3gBA==
+Subject:
+ Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9 support
+From: netdev-bot+sashiko@kernel.org
+To: zelong.dong@amlogic.com
+Cc: neil.armstrong@linaro.org, khilman@baylibre.com, robh@kernel.org,
+ martin.blumenstingl@googlemail.com, jbrunet@baylibre.com, mkl@pengutronix.de,
+ mailhol@kernel.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
+Date: Wed, 09 Dec 2026 20:53:32 +0000
+Message-ID: <179684961255.3144.12169718382793411362@kernel.org>
+In-Reply-To: <20261208064513.857997-2-zelong.dong@amlogic.com>
+References: <20261208064513.857997-2-zelong.dong@amlogic.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -117,10 +66,117 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Wed, Dec 09, 2026 at 11:02 AM James Houghton <jthoughton@google.com> wrote:
-> Thanks, yeah this is a good catch. I'm not sure if changing the return
-> value in this edge case is a genuine problem, but I'll add `size == 0`
-> checks (two of them) in v4 anyway, unless someone tells me not to.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Pls stop acting over every bot comment :(
--EFAULT is fine.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] For amlogic,a9-flexcan the binding requires three clocks named
+  "core", "ipg" and "per", but describes none of them.
+- [Low] Concern (judged a false positive): the binding adds the
+  standalone compatible "amlogic,a9-flexcan" and, for it only, requires…
+
+--
+
+dt-bindings: net: can: flexcan: add amlogic a9 support
+
+This commit adds the amlogic,a9-flexcan compatible to the flexcan binding.
+That compatible allows a second reg region for the Amlogic top-level
+registers and a third "core" clock. A new allOf if/then/else block limits
+reg, clocks and clock-names per compatible, and a new A9 example is added.
+
+> diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+> index f81d56f7c12a5..7149d6d1b2b6a 100644
+> --- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+> +++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+
+[ ... ]
+
+> @@ -152,6 +154,39 @@ required:
+>
+>  allOf:
+>    - $ref: can-controller.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: amlogic,a9-flexcan
+
+[Severity: Low]
+At this commit, flexcan_of_match[] in drivers/net/can/flexcan/flexcan-core.c
+has no entry for amlogic,a9-flexcan. Also, flexcan_probe() only gets the
+"ipg" and "per" clocks and only maps reg[0]. Would a DT node written against
+this binding probe at this point in the series?
+
+The later patch "can: flexcan: add support for Amlogic A9 SoC" seems to
+close this gap:
+
+- it adds the amlogic,a9-flexcan entry to flexcan_of_match[]
+- it gets the core clock with devm_clk_get(&pdev->dev, "core")
+- it maps reg[1] with devm_platform_ioremap_resource(pdev, 1)
+
+So the binding and the driver agree by the end of the series, and this is
+probably fine as it stands. I'm only noting the ordering.
+
+> +    then:
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: FlexCAN controller registers
+> +            - description:
+> +                Amlogic top-level registers (version, timestamp, DMA and
+> +                glitch filter control)
+> +        clocks:
+> +          minItems: 3
+> +        clock-names:
+> +          items:
+> +            - const: core
+> +            - const: ipg
+> +            - const: per
+
+[Severity: Medium]
+The A9 branch requires three clocks named core, ipg and per, but none of
+them has a description. What does the new core clock drive? And which input
+feeds the CAN protocol engine for each fsl,clk-source value?
+
+The driver takes the bit timing reference only from the per clock:
+
+drivers/net/can/flexcan/flexcan-core.c:flexcan_probe() {
+    ...
+    clock_freq = clk_get_rate(clk_per);
+    ...
+}
+
+The A9 node added later in the series by "arm64: dts: amlogic: a9: add CAN
+controller" maps them like this:
+
+    clocks = <&clkc_periphs CLKID_SYS_CAN0>,
+             <&clkc_periphs CLKID_CAN0_PE>,
+             <&clkc_periphs CLKID_CAN0_FILTER>;
+    clock-names = "core", "ipg", "per";
+    assigned-clock-rates = <80000000> , <80000000>;
+
+That node also uses fsl,clk-source = 0, the same value as the example in
+this binding.
+
+In that node, the clock named as the PE clock is bound to ipg. The driver
+then computes bit timing from the filter clock, which is bound to per. The
+bitrates only come out right because both clocks are set to 80 MHz.
+
+Suppose a board DT sets different rates for these two clocks, or maps the
+A9 clocks differently from this undocumented layout. Wouldn't flexcan then
+compute the prescalers from the wrong frequency and program a wrong bitrate?
+
+I couldn't confirm from the tree which input CLKSRC=0 selects on A9. Could
+the binding describe each clock, so the mapping to the hardware is clear?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208064513.857997-1-zelong.dong%40amlogic.com
