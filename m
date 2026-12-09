@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826231;
-	b=wdY5c1v61BxdIrSMN7y+WO7NV5mrxxFCE+9S9oRAwiojtYxxebtWSIX2Y9Yck6lPU0PU
-	 3NZKDvGvQehEzRS7N6c2hFeAnwNBKYjZ5ZIzAK+KGP3bmhfmOjKY6cpyJLYFhy3NyhBJ1
-	 Ym7/M8JvL+/u+C7MH2W0nfZSRKyEZTPFIl2j1l6/Z8YnSTrXvgPZiWe3KQhBg0mgGpL2M
-	 /341FEgznQdllXO0DDF08I3KXZAdGpYFJWaEeWWNbEHZ7PKhIJsjbb0c8P2A2VpILwUMC
-	 6wJLXJ1cgsW1GlRqovB0PhVRelcpHgC+RBnXxpyR9RhPRg3uN9kWoHz4Z6tYPphESww==
+	t=1796826247;
+	b=3btuvkCvngImYpV8Gvo+UnLVdkK95psajFUK8MPMTeYfHHt5tYFF9gpW981H4eOgK7iq
+	 REETmmBxGNevXDxP2IemLk+3LEzmaRJpib+aSzsoNGqLj4HtL0HCkCLO5SLNS+NUTn+H2
+	 xng+EKSbNzR4oyxm8461HRwHMNaAcCcVIe7aQ+AtOmoe5lla9Ax0Hx6ApkHRQQ9U5Lcrg
+	 s7VHG7rPe3GjA+xEJUYiX/muaH0onC7m6nRMipnne+NxHhR9KNNaSvntCNPrOHpuomI5o
+	 ORWPraAPGlhZkmFPASl/gi7j3n9N7aHCoAaY+iMzOuILI1CY90pRMn93haGsv+82JCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826231;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-RootMTR:X-EPHeader:X-CMS-RootMailID:References;
-	bh=v0K38ZznNYSLQdigKMa4s/cgQI2s5r5+NZlF/aTX2Ro=;
-	b=n0OBJ2nfj2Oa3xurCVtR+g+hxoHIRsuO6BAb6KAIpoMGHk3Ml/Q20qviVUwGiA2jEPYb
-	 tnkODnFl1NrsH4CCfkySvyl4WNsHtb1lz8QJ2s1f9NQ/NqMl9Jyo44z+4P7zSxH6IL3oV
-	 tHNkjdgwxPfoNa7em0Bh6ZyPWl9B9nbtR1GwSx4AaiwWkLodgXhQtNsdO2duP2Tq7Clbs
-	 S+yF3qJeXc5UP+MVz8wdBaFvd4mIHBiV+YiIJo9sdmS1VEqv2GWA/3gYVyUy0IIjqxcgE
-	 1gzr6gi4r82XVgZOZX9H9BzlIVEeqN2K1QzWnxkklp1DdULaBhXheWrEDz4vZ5yll8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826247;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XK/uU1QSwoPomxmgrGZ/A5uRnIUAaXp79U50VEWMXy4=;
+	b=mfyFr9t+9py+LVdoqC0rhF6i5Ku/iOjsrYhtRVzvqJIC5hBOWYzGcC/TJbWBRnUazYLK
+	 l+z23DS24okthcNv6+tM34OJuYeFlfYTRSFM8M8EZP3Axhnh3iDZDkroYvE8t8BGoKYb7
+	 aS0YObdT271K9iSJMQQ8ksSg2IVgmpwfDXk2KJzH121CDKgzfUWFzTqv8mwt+95YXqJXK
+	 qEKObIS1gXK4Rj4cRQMnzqQNu3lf10j/v8gAeb3sQe7iVIXelXOAUFfC4/yxI08KbWy2d
+	 7r3oyOlfe8S9vqMg2me3SWNg4bVluY6XvrWoFnOm130Po4frrSN73QL028Rc3fyJ5mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FjlY85AH;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrLlB7kV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0AE606A31D
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E0AE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D6CFE606A330;
+	Wed,  9 Dec 2026 14:24:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=FjlY85AH
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261209142348euoutp0138842e4d42c36a7542695d4e620b3a10~vm_8337FM0039400394euoutp01m
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 14:23:48 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261209142348euoutp0138842e4d42c36a7542695d4e620b3a10~vm_8337FM0039400394euoutp01m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796826228;
-	bh=v0K38ZznNYSLQdigKMa4s/cgQI2s5r5+NZlF/aTX2Ro=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=FjlY85AHLueLxRQPT3Cp4FZrhaWBRsNgK4g6tNnnN/xNVtehisBHHfEKaMo7csACd
-	 L6pwCg68Pt0pYUpT1FQP0VdZpVoXX72am0QRRofSEV3Co9YwsNlB+Ex01L7TXjD4pH
-	 Gb6XFsu+gPOUpd7wl7O+mp0N6+DTuvotSLY2dIuM=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261209142347eucas1p125881a158ff485d0ae2de081d5a58bd5~vm_8mNEiR1687116871eucas1p1Y;
-	Wed,  9 Dec 2026 14:23:47 +0000 (GMT)
-Received: from AMDC4653.digital.local (unknown [106.120.51.32]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261209142347eusmtip270550b121d2a72e2bc27d989741e3000~vm_8MuzPr1081610816eusmtip2f;
-	Wed,  9 Dec 2026 14:23:47 +0000 (GMT)
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-To: linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, Krzysztof Kozlowski
-	<krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar
-	<alim.akhtar@samsung.com>, Russell King <linux@armlinux.org.uk>
-Subject: [PATCH 0/5] ARM: Exynos: Don't instrument the power down code
-Date: Wed,  9 Dec 2026 15:23:06 +0100
-Message-ID: <20261209142316.2669067-1-m.szyprowski@samsung.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrLlB7kV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C89AC1F00936;
+	Wed,  9 Dec 2026 14:24:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796826247;
+	bh=XK/uU1QSwoPomxmgrGZ/A5uRnIUAaXp79U50VEWMXy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DrLlB7kV1lTtm7eZDrnfE4Js5ED9aFFaOhiRwTfuTUwku0dCW8gZUuNsZRynwFm1G
+	 qfGMTE5sAmWiaX6RZqzTQFRDZQujJEnWATskyX/17c8X95PT2Q3Cd5OtiVEPalNEbD
+	 zc3C1uLn+xFMD77778d3/Wjqq+KOuW869ig6XQZkdy89lIjVTIf6ggyBRR1AAN8Agu
+	 nXPpiKy+iLt/B73IwR5mIkRUNTHK+sbhxxRhKYgTKLt75Y2pQV+i7oUV1EXMASIabT
+	 WUfggHS59G7VqLXdAAk7hiaZXvQqvEyARu/OiAF/vCiTV2xlvGw5znTLaiOEPOmXs/
+	 2UveXyfFaZChA==
+Date: Wed, 9 Dec 2026 16:24:03 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org, jgg@ziepe.ca, david.quigley@intel.com,
+	lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com,
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com,
+	James.Bottomley@hansenpartnership.com, aik@amd.com,
+	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
+	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, dave.jiang@intel.com,
+	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 11/15] ctlv: Add operation dispatch
+Message-ID: <axlkg64Cb-F3f8Ow@kernel.org>
+References: <20261113155515.2510194-1-jiri@resnulli.us>
+ <20261113155515.2510194-12-jiri@resnulli.us>
+ <yq5azeul19kx.fsf@kernel.org>
+ <axlgcvMTqd0ozw0H@FV6GYCPJ69>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,73 +71,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261209142347eucas1p125881a158ff485d0ae2de081d5a58bd5
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261209142347eucas1p125881a158ff485d0ae2de081d5a58bd5
-X-EPHeader: CA
-X-CMS-RootMailID: 20261209142347eucas1p125881a158ff485d0ae2de081d5a58bd5
-References: <CGME20261209142347eucas1p125881a158ff485d0ae2de081d5a58bd5@eucas1p1.samsung.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axlgcvMTqd0ozw0H@FV6GYCPJ69>
 
-Hi All,
+On Wed, Dec 09, 2026 at 03:07:00PM +0100, Jiri Pirko wrote:
+> Fri, Dec 04, 2026 at 02:03:58PM +0100, aneesh.kumar@kernel.org wrote:
+> >Jiri Pirko <jiri@resnulli.us> writes:
+> >
+> >> From: Jiri Pirko <jiri@nvidia.com>
+> >
+> > [ ... 1027 lines skipped ... ] 
+> >
+> >> +/**
+> >> + * ctlv_ext_fill - Delegate an extension-point output record.
+> >> + * @ctx: operation context
+> >> + * @request: validated request root
+> >> + * @record: output record selected by the generated helper
+> >> + *
+> >> + * Return: filling callback result, or 0 for an unfilled point.
+> >> + */
+> >> +int ctlv_ext_fill(struct ctlv_op_ctx *ctx, const struct ctlv_cursor *request,
+> >> +		  struct ctlv_cursor *record)
+> >> +{
+> >> +	const struct ctlv_schema_tree *tree;
+> >> +	u32 index;
 
-Code that powers down a CPU with the data cache disabled and the SMP
-coherency switched off (the Exynos coupled AFTR, CPU hotplug and MCPM
-power down paths) must not do any memory access that is not intended
-there. The compiler instrumentation is free to add some: calls to
-__sanitizer_cov_trace_pc() with KCOV, profile counters updated with
-exclusive load/stores with GCOV and calls to mcount with the function
-tracer. Such accesses bypass the caches, so they can read stale data, get
-lost or even hang on the exclusive access.
-
-Instrumenting only individual functions is not enough, as the code uses
-static inline helpers (MMIO accessors, cache maintenance), which get
-instrumented too, and the __cpuidle annotation doesn't disable KCOV with
-GCC older than 12. So these patches disable the instrumentation for the
-whole objects, like it is already done for the function tracer in
-mcpm_entry.o:
-
-Patch #1 fixes exynos_wfi_finisher() (pm.o), used by the coupled AFTR
-mode. It is based on the "Fix long-standing issues in legacy
-exynos-cpuidle driver" series.
-
-Patch #2 fixes exynos_cpu_die() (platsmp.o), used for CPU hotplug.
-
-Patch #3 fixes the Exynos MCPM cache disable callbacks (mcpm-exynos.o).
-
-Patch #4 fixes the common MCPM power down code (mcpm_entry.o).
-
-Patch #5 fixes the CCI port control code (arm-cci.o), which is called by
-the Exynos MCPM callback after the cache is disabled.
-
-Note: these patches have been developed with the help of an LLM-based
-coding assistant under author's supervision. They have been tested only
-by building with KCOV_INSTRUMENT_ALL, GCOV_PROFILE_ALL and the function
-tracer enabled using GCC 13 and clang and checking the disassembly of
-the affected functions for instrumentation after the data cache is
-disabled.
+nit: just bothered why this is not just "unsigned int", or "int"?
 
 
-Best regards
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+> >> +
+> >> +	if (WARN_ON_ONCE(!record->tree))
+> >> +		return -EINVAL;
+> >> +	tree = record->tree;
+> >> +
+> >> +	for (index = 0; index < tree->ext_schemas_count; index++) {
 
+Also, giving a proper name for index looks weird but cannot complain
+about it ;-)
 
-Patch summary:
+> >> +		const struct ctlv_ext_schema *ext_schema = &tree->ext_schemas[index];
+> >> +		const struct ctlv_cursor *filled_request = request;
+> >> +		const struct ctlv_ext_fill_schema *fill_schema;
+> >> +		const struct ctlv_ext_ops *ext_ops;
+> >> +		struct ctlv_cursor filled;
+> >> +		int ret;
+> >> +
+> >> +		if (ext_schema->node != record->node)
+> >> +			continue;
+> >> +		ext_ops = ctlv_ext_ops_find(ctx->ctlv, ext_schema);
+> >> +		if (!ext_ops || !ext_ops->fill)
+> >> +			continue;
+> >> +
+> >> +		if (request) {
+> >> +			fill_schema = ctlv_schema_fill(ctx->family, ext_schema->family_id,
+> >> +						       ext_schema->ext_id);
+> >> +			if (WARN_ON_ONCE(!fill_schema))
+> >> +				return -EINVAL;
+> >> +			filled = *request;
+> >> +			if (ctlv_message_input_rebind(&filled, &fill_schema->members, 0))
+> >> +				filled_request = &filled;
+> >> +			else
+> >> +				filled_request = NULL;
+> >> +		}
+> >> +
+> >> +		ret = ext_ops->fill(ctx->ctlv, ctx, filled_request, record);
+> >> +		if (ret)
+> >> +			return ret;
+> >> +	}
+> >> +	return 0;
+> >> +}
+> >> +EXPORT_SYMBOL_NS_GPL(ctlv_ext_fill, "CTLV");
+> >> +
+> >
+> >Could we also add a helper here to select the child family's schema when
+> >decoding a request extension record?
+> >
+> >I am using this for the SPDM changes, which extend the common
+> >evidence-get request with device-session-id fields.
+> >
+> >  evidence-get:
+> >    type: action
+> >    request:
+> >    .....
+> >      # Optional family-specific collection parameters.
+> >      parameters?: extension evidence-parameters
+> >    reply:
+> >      # Optional family-specific evidence result metadata.
+> >      details?: extension evidence-details
+> >
+> >and in ctlv-attestation-spdm.yaml
+> >
+> >  evidence-parameters:
+> >    # Connection or lock device session ID this collection belongs to.
+> >    device-session-id: uint
+> >    # Identity slot; captured host evidence requires the selected identity.
+> >    slot?: uint(..7)
+> >
+> >  # Fills the common evidence-details reply extension after bundle delivery.
+> >  evidence-details:
+> >    # Connection or lock device session ID of the delivered bundle.
+> >    device-session-id: uint
+> >
+> >When evidence-get selects the parameters record, its cursor still uses
+> >the common attestation schema. That schema does not define the SPDM
+> >fields inside the record.
+> >
+> >Reading those fields therefore triggers WARN_ON_ONCE() in
+> >ctlv_message_input_slot()
+> 
+> Ugh, will fix. Thanks!
 
-Marek Szyprowski (5):
-  ARM: exynos: Don't instrument the AFTR power down code
-  ARM: exynos: Don't instrument the CPU hotplug code
-  ARM: exynos: Don't instrument the MCPM cache disable code
-  ARM: mcpm: Don't instrument the power down code
-  bus: arm-cci: Don't instrument the port control code
-
- arch/arm/common/Makefile      |  8 ++++++++
- arch/arm/mach-exynos/Makefile | 31 +++++++++++++++++++++++++++++++
- drivers/bus/Makefile          |  9 +++++++++
- 3 files changed, 48 insertions(+)
-
--- 
-2.43.0
-
+Br, Jarkko
