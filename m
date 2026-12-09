@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=143.255.12.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849463;
-	b=vKUvV4xVDol4VX6e36ilgIDHovexO8mhW91kUj6Py8wH9tcVVCNj4psc2Q4iSkRDGXxK
-	 /2ExgqjJnAqOtipXQ/t50tq23/RQ7jqQXgvPWqAgDH4+HBQ9v8Nyi3zOoSj6fBvOOfGIv
-	 TiKVmGaMyGA2HxuX2ZIfq1qulXdT1O4/9MvqijGtXHs0Z/pZpxARdSmbiWgCswEwFbkFB
-	 H5Mk68MginiTp9j+CW2axf7fIMRnunPJE/wP287ThbjyTZ5xtHqYvCdn59mxumrH3YmQx
-	 VVCP2Qxo34UgSYoMU8md/DjIgrwx3gRhXUT8vmcjurF2xfB05PEjHVwUGyX17AEhl2g==
+	t=1796849481;
+	b=sEoXGgd9H9yadKS75Wq0lhq4G394RS4c5CET7zO1cJNhcA2cgv1joXoi3BdG+kp7H1rk
+	 OcJbVjcEle8Gu9Ft+xuyzCQ/4wb75RCgwep4fujPIfKMZDGrsO5CjHY2+rFhRz3KNFBli
+	 uLlZ9pDKhr+l7IlzS2/S9iqmkpz6I+d87hHKC3biQGGbRuQi5wY96XAK06yGLHqpOwzJe
+	 5P+w25Fcht9NBRAQIf2ruIuKHjnRBRWMTkKRVROurQEyXbupaj33VTlojXWbZy85BPAhi
+	 e8rZLI4PMfV/mbY3C+3cOW15xdv7YZmnVo+wsV51uJ45ixAceAcY5t1px/GoxcSwtOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849463;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=A3N4aJGR2BYpByQIqeVVMCkgbSs1/muQ1r6lfrThqO4=;
-	b=zI6TrxAPhefep1Tnmnil60bU/V15jFTL6ruX6i9AQhI2gHD0M5GpQDQTRgWnme2beDfs
-	 A58v0uHhSsreTtW7u3hDVjEkv8c93cgILgWf7e9X33DPACdFvCEOKy3hRrZDH43x3v+co
-	 IswU7BE8jk8exm4R2onNBLdEes8App1tKcZ6XpqddiRWxMMh2Rem1tSL0FNbIkV4J1nQy
-	 87AmLKYgYf5f4fTKtFrsW8+sWxWPpx8e200Q9fhdc04pGyWSCjkUpPalaBcWNONMUfUEz
-	 A3v3m3unevvf2r3e50IL++xL7x+hYKMrbL7OI55yG/Qz7FoURiwux/Tyqcm5y+PDZpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849481;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:MIME-Version:Content-Type;
+	bh=IOSt6XsJHmHY3YTnbExHtdSEaz15JrKywEGV/lHDzTM=;
+	b=cbDfafH8SY3UzuZ2Re0PYvo81b/V7S5tK/YyB+HayQJ/eh21IE1WztufLvv9aoOKL3Uh
+	 kEJkiBpbhRRjOG2JfuDMWYCn0IWUeXV8hjozeTOa1cO7a8PR70NVGBUXTUhQ5vYF5BBES
+	 q/jb38ddDx83b6SaA0P7m1a7xndNO5Fh3Z/0bUb3NNktPSTKvssaPXiubQd9CMjhVaB9L
+	 sSpgBQHL7UmN9N8PCWpIQ5YNx4S65JDPNi4+AsAp1eR1wHXaN71lGmjmGfnVLPONqb0rm
+	 /82kgO87J+yjYXe28l+/zU5yPbuRj9uOu2VBfDB8mHttMWvVZfVutX/YnJ7kDMCU7EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiozImAK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=manguebit.org;
+	spf=pass smtp.mailfrom=manguebit.org;
+	dkim=pass header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=fEmMO6Ev;
+	arc=none smtp.remote-ip=143.255.12.172
+Received: from mx1.manguebit.org (mx1.manguebit.org [143.255.12.172])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C18606A323;
-	Wed,  9 Dec 2026 20:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36FA2606A31A;
+	Wed,  9 Dec 2026 20:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36FA2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=manguebit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=manguebit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RiozImAK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298BB1F00936;
-	Wed,  9 Dec 2026 20:51:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849463;
-	bh=A3N4aJGR2BYpByQIqeVVMCkgbSs1/muQ1r6lfrThqO4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RiozImAKByXQNpqUgE4+YZ8psfumkulUGeggX64Hf+vmbXlQRmTiTEqSydciSZBAk
-	 MX5z7f3dEWHizrliY3XUEsrIbLLysiQixeEgebQMpPqmOpGRIcvK9mB3ELH+byDrnu
-	 DCf45+4FAtmbT+gFt5f0TxLMkndIdvuR+6DBAapXqyTdyLZLC6q+cW4z2163+WRzr7
-	 SIayWOggK568+yXOmQuGuvAT3IUJypbD9TrjFKKZ3PJwrjQrQWwZe3Ts8y5FjtAzH+
-	 EHtfhS+7mfIkuCIx814BHyuY7x6AUxvUUncijJKE3mzPp+/4WorAsZlEZIDZNK8nXq
-	 VI6tDpz2JqNuQ==
-Date: Wed, 9 Dec 2026 13:50:58 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>
-Subject: Re: [PATCH] arm64: barrier: Hide the ternary nospec helpers from the
- compat vDSO
-Message-ID: <20261209205058.GA535184@ax162>
-References: <20261209092740.1055831-1-fuad.tabba@linux.dev>
- <CAKwvOdnfxExr5EAuy6Hc7hoodUBY30w3SyYKJ8oJd==ZiEB9wg@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=manguebit.org header.i=@manguebit.org header.a=rsa-sha256 header.s=dkim header.b=fEmMO6Ev
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=manguebit.org; s=dkim; h=Content-Type:MIME-Version:Date:References:
+	In-Reply-To:Subject:Cc:To:From:Message-ID:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=IOSt6XsJHmHY3YTnbExHtdSEaz15JrKywEGV/lHDzTM=; b=fEmMO6Ev+if+KawQfovbFBYA2N
+	3kJNdaV+7ZaUCxW20Xd7LPHkWvLxRo/0vkiGhGkTVpTrKK+HVI6D0v6EtQbhL5DpIastQHQJKLGnz
+	crEN12FnHXs3L351AT9G3uKuYvyqow7AaPaZRGa7vvY+x0iQQ4EoligSs5fURePM84EIcYbHdmuWV
+	6r26R+FeQcWfegr1k3DzDRHmVWvTNDSJMW0/98nxceGZaIZ+uUXwXYgys5hcFiXJLQbpcKygmzZOR
+	f4pX+MtQHoYfizJ82v/KHTRp+Gzd1mg81++qa+53BaedqEyHVe2zgH9pXvmmc1KDPUCAxAXn1cKM8
+	NPf8HdSQ==;
+Received: from pc by mx1.manguebit.org with local (Exim 4.100.1)
+	id 1xbOd3-000000005Bc-0eQ8;
+	Wed, 09 Dec 2026 17:51:09 -0300
+Message-ID: <7035825505d625368819e8238d6aa678@manguebit.org>
+From: Paulo Alcantara <pc@manguebit.org>
+To: Stefan Metzmacher <metze@samba.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>, Shyam Prasad N
+ <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, Bharath SM
+ <bharathsm@microsoft.com>, Eduard Zateev <hackerowskiy@gmail.com>,
+ Aurelien Aptel <aaptel@nvidia.com>, linux-cifs@vger.kernel.org,
+ samba-technical@lists.samba.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v4 0/14] smb: client: don't sleep through reconnects and
+ umount
+In-Reply-To: <bc0442a9-b9f5-432f-ad5f-6145ad2280de@samba.org>
+References: <cover.1796819475.git.metze@samba.org>
+ <bc0442a9-b9f5-432f-ad5f-6145ad2280de@samba.org>
+Date: Wed, 09 Dec 2026 17:51:08 -0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,38 +69,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKwvOdnfxExr5EAuy6Hc7hoodUBY30w3SyYKJ8oJd==ZiEB9wg@mail.gmail.com>
+Content-Type: text/plain
 
-On Wed, Dec 09, 2026 at 09:41:49AM -0800, Nick Desaulniers wrote:
-> On Wed, Dec 9, 2026 at 1:27 AM Fuad Tabba <fuad.tabba@linux.dev> wrote:
-> >
-> > Commit 41503c80bfc1 ("arm64/nospec: implement __ternary_nospec() and
-> > __ternary_nospec_eq()") added two inline asm helpers to asm/barrier.h
-> > that take operands with the "rZ" constraint. The compat vDSO includes
-> > that header and is built as AArch32 code, for which clang rejects the
-> > constraint:
-> >
-> >   ./arch/arm64/include/asm/barrier.h:118:16: error: invalid input constraint 'rZ' in asm
-> 
-> Ack, Mark _did_ report this to us. Would be helpful to have this in
-> the commit message.
-> 
-> Link: https://github.com/ClangBuiltLinux/linux/issues/2127
-> Link: https://github.com/llvm/llvm-project/issues/162567
+Hi metze,
 
-Not quite the same issue. Those issues are that clang targeting aarch64
-accepts "rZ" in the frontend but does nothing with it in the backend,
-IIUC. Maybe Bill's "rm" work could help with that?
+Stefan Metzmacher <metze@samba.org> writes:
 
-This current thread is basically about '--target=arm-linux-gnueabi' not
-supporting "rZ" (since that is the target for the compat vDSO code),
-which seems expected since I don't see it as an option in GCC's docs?
-As a result, this code cannot be shared between both vDSOs in its
-current form.
+> This series needs smbdirect_socket_set_status() from ksmbd-for-next
+> and is based on the client fixes from cifs-fixes-7.4-rc6.
+>
+> ksmbd-for-next is still based on v7.4-rc4, so there's currently no
+> public tree the series applies to completely: on ksmbd-for-next only
+> patches 1-12 apply, patch 13 conflicts in SMB2_open() with
+>
+>    d07b26fe7c1c ("smb: client: fix -EACCES when creating read-only file without O_EXCL")
+>
+> That's also the reason Sashiko is not able to apply the patches,
+> so there's no Sashiko review of this series yet.
+>
+> The following smbdirect series depend on the same combination, so
+> having ksmbd-for-next on v7.4-rc6 would help for them as well.
 
--- 
-Cheers,
-Nathan
+I don't think you need any of that.  linux-next already has all the
+commits you need for this series to work.
+
+You probably want to use the 'base-commit: ...' tags to tell sashiko
+where to apply your series on top and then perform the reviews.  AFAICT,
+it should work.
+
+Additionally, this series should go through #cifs-next with reviews from
+Namjae on the smbdirect patches.
