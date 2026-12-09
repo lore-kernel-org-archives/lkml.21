@@ -1,104 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796843938;
-	b=p1Vg04goqXWQ6HJyNx57swEU5nykRHystKHh3QRR33BWWUCGfZpvVs9M3eBQUm/WzdB1
-	 qKQVSOX0WjXAzrgdaKeUhxX9TqBftgdxHo+TdfvYojem7TXcRyBZLipA0l2IGJjJ0Kci6
-	 r9sDuMEufq+teNYz33Da3beSHZriN+8qw54cSiL3Tyd3G4ulH4naKrHCmwm7xVFrmPYgP
-	 A+LQtjB6+Xgs3QWfJoTtarnBg1IDpWcB0medjmsBttTry7oNwZealQ9xxugf3S1jqydQc
-	 Qzv0Zp51IXIniLI2BNXAGMh/u/qygeoO0ZtdFwQIyLojHTQFcmUSvk69nYCYcOfcHWQ==
+	t=1796843939;
+	b=ZqdhbeIN7kS9N7CMhtOvpK5gyPgDoVjpysi0uRkOko0gzfontUDGQ/hNexvsnEH55cem
+	 SI7BRUEYbhYLxraYep6gvnQQaYPB+YIw9ZXDQvKtlLhVpnRcN617f1nATdYaOOSj/RbLy
+	 4soqrHwHf7UbPCSaetXLETSkeioh/CCQxt2liFL4dC9Y9yM4w1U/aQgxT6rf72lu7PXTs
+	 MJnjF0WvAGrAJR2C0I0bbENv6YbRWX1ya8eVBtaku3G0fUV2sK7OBJ4ikP3j/OQK7spID
+	 Jj2suXXN1wU5tXq8c1po4X1+5XkGKoM47suAcaQUQmrKQLxPdLfL8zfktIa8VYquTIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796843938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796843939;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Date:Subject:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=5KnIiKUBA7V0aNLdHz6+7AdgT/f+8ptS4jHecmPmY/g=;
-	b=zba+CBgB+02DecgnoysuG7QCgX8M03+++U0E3EWfgdnh4zwTdWrLJMA+brXpo2/LyZxp
-	 yix9rbfORk/n7ed6xWybPMME3cpl/GNWoX1gYejtaBWwiqCyAad4No+DLbJB3t+X2MK57
-	 Imom914iuZr12E0zM3r+xhPz55Yc6sKNDHaXdnGY6WLll9TGdVE5wtV6PMwmazzWS6oPi
-	 yShGoyxKTrXyq/3vOZBAB2dkcg9eYLAjoV4MMGdqFOJTIQinN6CxVL3+vab5htfeb9m3d
-	 ehld7WeSv3ZEFcDUd4KFfHoteQb3GWQdI8sgTZRqq9YXHIOkWuZQOi4NhRqtunNgZbw==
+	 From:To:Cc:Date:Subject:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=7E8e6gCr4OMx9XWopO24lntNl30QQR6Npu4a2I4fPSg=;
+	b=XPP+ZJBgm+PzRbzeITSISf9xvkQo9d698rt/r/L0V+bRf03YXnJcBEuN1/hSSOcdF6/A
+	 jNbJDoWKCjyRPBGRVf6BFKmi/9IG6Vk4xNvTXZwu1S0MYs5LXdsp8vLgSmmWl4Oi5iaMw
+	 Ta7341XBYYSH0JlKQhx0ypujcZquGu4NYOC5SCox6WkC0mV9BhJcRln9+M3PhBJZ7yDyP
+	 1O4flKtBMqqQ8g9XSDCSdt8ey/YUvDqSC0h3EqdJdebDqXOmVSvWiv4PufMEyGY+bTITF
+	 XPq6ITvRZ3y7Q20R+D9Bs25t9Ijp2nLqa8biJaq2h4B8jgenZ9vVyW9M6Z94+rihEGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rpsfz07v;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTEK01Iy;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B37C606A687
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B37C606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45ADE606A6B7
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45ADE606A6B7
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rpsfz07v
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so13317671fa.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:18:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wTEK01Iy
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b049886bb1so7769611fa.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 11:18:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796843936; x=1797448736; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:date:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5KnIiKUBA7V0aNLdHz6+7AdgT/f+8ptS4jHecmPmY/g=;
-        b=Rpsfz07vRuhoGvhvst+KJnc9Ly4wsxRn1YwKZtY5n3QufgrJaxgk+mS+Hbb01VuJg6
-         oUE7X78wwJ8rPNLR6uWsBaob9McHx7OwOzubT3TSGh20gwsqxr3c9QLOhfVcZnxKRkG8
-         K+JlbDDk+yCAYto0nhWe9lF9Wb2FzLKd7yoWrn6Wz0pjA6TRPF0DoL+yWN6yLE4QG8QB
-         b5wTP9qmqdDhuNfRc5e9PnYdIaxEAirltqbE9RRWC6kTBy1ZwYZ8O1CS8ocLNY9ZPkzy
-         Yzgmvevva4Gy9wFIaUn5e7ZYzIof+Ju8GzMN7yuTrev9KmoJ+Dy9W1lJN/b9vIwtXfEA
-         EssA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796843936; x=1797448736;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:subject:date:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796843937; x=1797448737; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :subject:date:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5KnIiKUBA7V0aNLdHz6+7AdgT/f+8ptS4jHecmPmY/g=;
-        b=kRFp1f7aZ1KbrG/cDY4k/e9oesExqw0sIl6moLGD3NPkgCBMGCMtk7pQO3xxNr5JXI
-         7D7Cl0EX6htPiekn6gxpzSqRNI+MqChnknAVUwHQGM7iFWeVXhQdjh+/OMail36AdRyV
-         JonYAX1tFoSjYlqkjPJ7bK7F9brHZ+MWQTtATRp459MqDsHidRVI1a1AdXcJ4fx6tKL6
-         YJMebPqTW8xxAmBQzWQU8c+YiaZqGMMWlZeAOuM2Za+50apghWd7HwP5cDRI0Siv3g25
-         G7cHo/iH8eQgcbmHczr3BGzYyvZ/MAhMYjyTFJwpAv5HDSAB0Zp//JjgBghmALHkqvln
-         njRA==
-X-Forwarded-Encrypted: i=1; AL+hErHo5T3GxV0wRdzOaHuIYWcGNOjLRayBM8mE1cFmrL2lEw7uwlaZkmmiYuI0Z4KI+F03IE2vAn2r/X5ltAY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIfNT78tne5NskPtTPO3Qcj3FfoyXbQc0SAV3u7HJsx8YsATnW
-	siQks1JDS4tqJie99RMkecSiK2f7NICOjtPoR4TT4J/S6qexKnc7N2AC
-X-Gm-Gg: AZFdTZfSN4Veql4Mumy9in78h8Zcun/CbsGmoMxVJpoh9BQVrW1PFgU59v522lg0LNz
-	/zHyTsqwOaTWZHScyx7DjVax1Zwn18vJsxlTL3T2n+wN+qmQDly2n3Uozg7B8813Hn/eBPM50nB
-	X8Up1ts5KKwhjeBD/+XgkI2czyxDfhrtf3SQVRA95/b0z4edRd4dOGkaH3H6jyC7rZxNJkayJ4c
-	ypIHo4tQav6V3BCDp94sRxClPhjLIo1Jgr4rLhIIEGQLs6HZMACoIUWWDC9Lamxoj3XoE8WQGx1
-	iU6PSk4V2tjS/mdyakTbil+xqwojUffG+FSRZxxMbPw+7ANoV+FbB4xHesv2kOAQZAvlpstzn0i
-	D4iDMYtcqLLmNgmc2Q8Wob5P5/Mu8kfOOMJh4Wrgz3RjN8EN0GKnRQXl1c4JwnzLB1LP0/SErWl
-	pDKMkQhWfimx4EV5rg138YpmNEo6C2veDHZDQVBlq318PiYVOvG0RD5jWkChvocAU3Fe3Fd5K/r
-	MTwambm2dX9qiK/dFjkS38NKvAEnX06sCh4yzZY1D7LSd0lZkoVh2oZ7ZEMrGsotJx17vdsVrwy
-	yarOeOnWrFgVGzHkKdHRSkQsWFRwSaZNd7jXvzRzCKhxNf95JBJYl205
-X-Received: by 2002:a05:6512:31ce:b0:5c3:a6fa:4f27 with SMTP id 2adb3069b0e04-5c3b49f4f60mr965517e87.8.1796843935752;
-        Wed, 09 Dec 2026 11:18:55 -0800 (PST)
+        bh=7E8e6gCr4OMx9XWopO24lntNl30QQR6Npu4a2I4fPSg=;
+        b=wTEK01IySOtN2D1yd2fqAKzIevJpPgVbGA/oZtmKE9S6F/NNI9NoM3RjiXj/Lr8zMI
+         Uj5mVapAHZSzVBG1/YIWDKW79ACzsOiaB0cJoDpYvr0zDjmhy1Za45y3or/VRkndisc8
+         AnA/mvfOi0BS+iHrhPQsAcl2ZTPEIFe3c8IjOuVPtf3Iw50K3+t3d9n3PhnpZZsw90hR
+         S+MnlZDMViCE9DVXDcVNa6Wwlz6vB6/3joamMjREZjjgLDf6mNtVFRS5JoavHNNOgstV
+         NXBg6Y+T6Y/46EgLnpnDECjrqGNTh4DKu5EkKY8NH/MFlK0pM2JeQ189GesBU/rE4F1V
+         vLEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796843937; x=1797448737;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :subject:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7E8e6gCr4OMx9XWopO24lntNl30QQR6Npu4a2I4fPSg=;
+        b=WIjURYmDlhVpyqrb/U8H3iZBz9e600p54XfiRWE5CB1uCZUVRfn3J/yvy90uxFZeM3
+         quhZ+8o3q/PseCxEgnj32GqsidZSzcjOlDF+EiQUo8w7776KU0rbp9s7jWh+vq3UaxZy
+         v6+AwEJLcvSNLqPtldVyl/TUrFdWkOxHh7n2V7U/qSsRraOHZ8tSVD6EfMv7zyCB+HxS
+         GuyaUiIGIPLjEX+VVjpzsiwHzdV6nx/zv7+OlBJDFuRwhuuZmwJpy35CwK3XL4s23E4D
+         kTwC+UGa8vExCyf93vSitXnFrXXm7YXkeYis4wG9Fc8VhPTCM/lqRsTgR4wbqAOz6Hxx
+         jVKg==
+X-Forwarded-Encrypted: i=1; AL+hErF3wxU2gi0XeCozkv16pZXtwbsnfEzoUjGRUjwouMQoSUuwrDFkcEk/FNHUpBrFYU39lInNZe2Yp9w0FsI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2TIjfcjED4N21f1b6iLYE6yvjQQPgveGU2vQDv2wINMSnt/lI
+	dZIiZrHnRiYAhMUtz3iqQ2lFjkqoEkVco0E51mdap1XnSif28Q4i5T+2
+X-Gm-Gg: AZFdTZfeDFBz4r2DXa4mbGq9EBDZKCSf3MA5LNJ7xm00eMGI/Yol+TBgll2egRyEmbG
+	pBnp2FqpioMiXWZeXjaZ9nyh0Tx9ljJFOgtnBF4nnq1rouDIkuZ8DOMrzHWAasGRe8BD31mSgqa
+	7W6m2arnrHgeumnCTnWNi3F7nGS1/4zRrcWL5IKuXt6rc4TNnBckU0GePffx04eio5bDdNK3nG8
+	zsS3sH43fYIC5pv6tXk5RqVBHrvrGWB23qrHCk68COq4ab5+AgDeJDwIbQ83ALmt5bCpm7XNsMM
+	9hHqtTrM3aoiGgP5tbJSy3ZaZ7vw62y3Ahh3WuxjJFoEmV35l9NZNfPzmwM/cmteRDrdqAxrhiW
+	oxu8CAhCcyZ3Mo9SGfdYmTWNdSSCfQKq2tbt2JjUJ1/7zhZg9t97l71wJoxrFUoylqPo0LWMMS/
+	R3fdjQNdKpUcRQ7TmraXoFkub5ZSqEdV4LW7jGzs4utcpNrfqWNmntuT45+b4KybJQcrtNq/Elk
+	ZvnAYoUTgNym0IM7dfxncmPwYDNe9PcGqUc2b6gZgen2+a0Axs567VM8ip1rw9PeL32qU6k1Uc7
+	mMpEtnLRlemy7u1tt2gNZ9J4vtvKHHbdv1WH+uYmhbtbgT1hKAq0ea6G
+X-Received: by 2002:a05:6512:6ca:b0:5bf:f5a3:9a1d with SMTP id 2adb3069b0e04-5c3b4a208b3mr942417e87.7.1796843937401;
+        Wed, 09 Dec 2026 11:18:57 -0800 (PST)
 Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04583c8desm6093041fa.10.2026.12.09.11.18.53
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b04583a0a5sm6765541fa.12.2026.12.09.11.18.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:18:55 -0800 (PST)
+        Wed, 09 Dec 2026 11:18:57 -0800 (PST)
 From: Fil Dunsky <filipp.dunsky@gmail.com>
-To: Arnd Bergmann <arnd@arndb.de>, Linus Walleij <linusw@kernel.org>,
- Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Drew Fustini <fustini@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
- Jason Li <jason.li@cortina-access.com>,
- Conor Dooley <conor.dooley@microchip.com>,
- Fil Dunsky <filipp.dunsky@gmail.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+To: Olivia Mackall <olivia@selenic.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+Cc: Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ linux-crypto@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 Date: Wed, 09 Dec 2026 22:16:11 +0300
-Subject: [PATCH v10 10/10] MAINTAINERS: Add entry for Cortina Systems CS75xx
-Message-ID: <20261209-cs75xx-platform-v10-10-157c730d7a41@gmail.com>
-In-Reply-To: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
-References: <20261209-cs75xx-platform-v10-0-157c730d7a41@gmail.com>
+Subject: [PATCH v3 0/3] hwrng: Add Cortina Systems CS7542 TRNG support
+Message-ID: <20261209-cs75xx-trng-v3-0-e53888ee6ed0@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -111,34 +100,38 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Add an entry covering the Cortina Systems CS75xx platform code, device
-trees, bindings and UART driver.
+The CS7542 A1 has an Elliptic random number generator that returns four
+words per request. This series describes the block in DT and registers a
+polling driver with the hwrng core.
 
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Since v2 the driver acknowledges DONE only after observing it. If a
+blocking read times out, the next caller can complete the outstanding
+request. A read that already copied a block returns that byte count. The
+binding is unchanged and carries Rob Herring's Reviewed-by.
+
+A register model exercised blocking and nonblocking reads, a completion
+arriving immediately after the final poll, and a partial read. The
+driver compiled for ARM in the Linux and OpenWrt 6.18.66 environments.
+The timing tests used a model of status and write-one-to-clear behavior.
+Codex assisted with the review, fix and tests.
+
+Based on Linux v7.4-rc4. The series applies independently of the CS75xx
+platform and clock patches.
+
+Previous revision: https://lore.kernel.org/all/20261124-b4-cs7542-trng-v2-0-0192937b44be@gmail.com/
+
 ---
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Fil Dunsky (3):
+      dt-bindings: rng: Add Cortina Systems CS7542 TRNG
+      hwrng: Add Cortina Systems CS7542 TRNG driver
+      MAINTAINERS: Add Cortina Systems CS7542 TRNG support
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..83d0a528d425 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2949,6 +2949,17 @@ F:	tools/perf/tests/shell/coresight/*
- F:	tools/perf/util/cs-etm-decoder/*
- F:	tools/perf/util/cs-etm.*
- 
-+ARM/CORTINA SYSTEMS CS75XX ARM ARCHITECTURE
-+M:	Fil Dunsky <filipp.dunsky@gmail.com>
-+L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/arm/cortina.yaml
-+F:	Documentation/devicetree/bindings/serial/cortina,cs7542-uart.yaml
-+F:	arch/arm/boot/dts/cortina/
-+F:	arch/arm/include/debug/cs75xx.S
-+F:	arch/arm/mach-goldengate/
-+F:	drivers/tty/serial/cortina-uart.c
-+
- ARM/CORTINA SYSTEMS GEMINI ARM ARCHITECTURE
- M:	Hans Ulli Kroll <ulli.kroll@googlemail.com>
- M:	Linus Walleij <linusw@kernel.org>
+ .../bindings/rng/cortina,cs7542-trng.yaml          |  43 +++++
+ MAINTAINERS                                        |   7 +
+ drivers/char/hw_random/Kconfig                     |  11 ++
+ drivers/char/hw_random/Makefile                    |   1 +
+ drivers/char/hw_random/cs75xx-trng.c               | 188 +++++++++++++++++++++
+ 5 files changed, 250 insertions(+)
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261123-b4-cs7542-trng-1a1b9f1cd392
