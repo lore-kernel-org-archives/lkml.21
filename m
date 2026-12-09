@@ -1,45 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856324;
-	b=x1rXIDNX69+UnRhVyKmG0S6Ecv16Usje8g0j5adcDRkeIzPgzirYvCOBB6tGwzHDNeUY
-	 4QU5FMQaeV2PXgGPe0ncV3jBabYvi+6W335jkSnS/vtWkCu78MUMMNgjf9OWRGgeJPe5z
-	 TD1bMS2WgOcUHjverYzW9XlPDGFXT9xSWnfH/sh5A0Ud//zi4NG6J+eih+GXafoX0PGVP
-	 ygV5QJMWam9jCAo4z8JL7c6ij+X7zUxLdQmwHx6KoIko+yGpcGxdT3ACgZ5fxM6Hp+GcN
-	 s/0FfQWC4F8YN4jFTXkmmes1yZPI21N+1SqTW9UtafLCzem97oFogCLYHfJvEm4o7WQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856324;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
-	 In-Reply-To;
-	bh=oBOEDOOvdA5mGIfKm09chvaM6uutdUPJWfMDislpAGg=;
-	b=VT2XH5/uMAyLxDOSF3u3D2uDBpUr8Y6DIAZDEIrqAXi9Pk0gncHxUJYk6v1WgFNZNlsQ
-	 0Uz1kYEVZzCy8+Dbd/Ya3AbpYl5YFYkcMuuNUJs2fI12QzQ3lyQ+XNHnCnKvdkqM5Fdkq
-	 qciZK6z1HfBgTuJzcV61oP6SURPp9+1slkkX1RKqtLUofbR+5o0psqMR81+fZNa7t6fNO
-	 zxVm7FNJppCXyfv8qkffX13VH+9Ajsv928tMeHnVlkLNBVApqnWY2uI4eTA+efJkifnmD
-	 aKqSUYM4h0s9NiZd7PE6tl5Mlci1Z0xvBngmwp59xy9I0gBTRC3TM+VQ3vB4bO+3NnA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXU6GVia;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796856336;
+	b=zosybBuQzoPXGrxHErB0zs8rnv9Tghe2mVLA0FWEOMUD/HJ7zgU+ClKDVBvUuUyS21UL
+	 8pDnhOFhg8vAS59jWVd8AByuivt0gYz6KTtS9vxjD9KbJltBfFBM7TUR5IiSpYe50HFlr
+	 6+CHG0V1lz+jfEZ7mX/WgJmuOut1fPLJ6bPkJGBmTyEWtPBe2K3Jxmd3eXK4CtQJEnvRv
+	 ZaizSMqmS8bz0u64Tt6D1QQLfqH9BXhU3BEmU3TiRm1j1Qg+2Q8nPEmg44DpGonZ9EEaS
+	 82fuAqlNTc8CXWhBVOrI0qSBq+w2GMcUPVVoiB6dbAXlfgWgLFj1FMk/iTYRNxbq2eA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796856336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tXjMG4oWJqZk3ysWWcyzh7c3Hng/Ica4q3LXDYM3OzE=;
+	b=IDBrQzI6DE0ZD82ayD49GC08G6t/+/Hy0lEee9Mk4TG8pra8zAWYexlrS+zXBsr8sreu
+	 EB4rroS+DqSD+xe1bMGMi7pcJUnHKCxaa6IynQyzl0EMDqrk9qQZZbYnwsI3wB4K9f5ZA
+	 JtTsFbY5P1D+71D4wMjZo1Fsq9lCtRBWapgpvZbrRAth891WrelHA0BpuxHxr7YWBV0Qk
+	 duZJLTV9ezcb3juvzUIWuGX+xEpktZxYLprikDGbPk1CyU9SsNzOf1kkGP1ziXNYLsJu3
+	 VncKQqSkcRuDXhy8BkJ2NcfEjuNSunFjVi3ecc2lsqjiEq2W/4e9pp2AUnBQ99W2kgQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4S3qmhj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D28B606A31D;
-	Wed,  9 Dec 2026 22:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C680A606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 22:45:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C680A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXU6GVia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAE31F0092B;
-	Wed,  9 Dec 2026 22:45:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796856324;
-	bh=oBOEDOOvdA5mGIfKm09chvaM6uutdUPJWfMDislpAGg=;
-	h=Date:Subject:Cc:To:From:References:In-Reply-To;
-	b=UXU6GVialQ9wWa/SGyjYYV9LlGUgWG/OWhZnPQBtWXhwOFVqxX8IGgjnZdg5nzKOT
-	 XETPeiZ3gSTPyfvSP2hi8gbebfMTEQMMZi6GIOTO2r1rGRYlo9xyqetV6dXTa6OR61
-	 AYpZXOXRReoK4qu9QIfFJUejaobN+cfupDClOeHwMncdf3m4lfQ2ccu59mYByUiA5Q
-	 deUxciCxVaeTOYWY7b1jTGm6W3CYcjvpgd1NHEtg7GR/mnPh98w9YrwEY8X3Nh6BD+
-	 6k5KKhqVoJww1+/yPnlbOZdHwiZIImUf1XwqlteMW5/r5vuqTHVLe8fgg85hzvK7rK
-	 rUraYukMo0WBA==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4S3qmhj
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c1fd5bfso509495e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 14:45:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796856334; cv=none;
+        d=google.com; s=arc-20260327;
+        b=k1CkXhYgDyeRSNeCshq+BBTDR2WgrOad7R9awf4PgeHVz2BdTE0ppwzH8skND3gL2Y
+         Ny9HCzdLTgAGdkn2ZgKu+/vxYiVULxRH0xwe8WNTHdshb90IClJ3YOUWxn3XARrY8RA6
+         CLEItwb6jvGmuGlxHi1eO0q/CO0XXAIirclLi/aVzI5yI6dr7rqByBVX+LDLGqgQwv7i
+         F2aok1HKM/V9KAkThW2/ezueT0jopiHNAwF66x8inx+jWj27KRJh2mVWGqY2hwmihyex
+         040FA5AIpYwLSCCv/OEF3knJm5VqNESXUWCFApJlYzMIoKWNmbzy/liCA+AA4OGn6vOl
+         ZWQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tXjMG4oWJqZk3ysWWcyzh7c3Hng/Ica4q3LXDYM3OzE=;
+        fh=G0yvwbQKesZ6FdNMA4zGxpuY1+fG7IJZhG7VtpvSswU=;
+        b=qfsR4pIK5XPRS76YTdvclqVx1dUjsRT++sIeegCwILBU5Q+k79MJFpWra1AGettjYb
+         89jAnZjS4lkAHm6rsCrQ3qdnxBYzC3XJgcrpwxGUyc45AQwekG8QB9EbYpgLL4sNm2Tz
+         pr0se3QhTL4V0CksL0dlqyyTJsti8kR8+SQNNs4/TnzEkKjhEArGGkiclT55xwSjCsfF
+         9hrJXpUc5lGdyLIn3+QwZ5MkssTy5QXDltyG4geEPv2PwD2eEveUNOQiPlXPkG8JRXcV
+         7bO44p3yK+M6GervsPsqPxxD3/+xfAeme2hf1iLxGP+QQ/xbR7AxV3ArQFi/zOXy94iW
+         JpcA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796856334; x=1797461134; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tXjMG4oWJqZk3ysWWcyzh7c3Hng/Ica4q3LXDYM3OzE=;
+        b=p4S3qmhj6OsRJ3bZGht5RFHJhkmV3By+fm0DfAMxl/y6dh5skPbWXsEZJ667GU/Ium
+         xFgBfsg0z/5P0dKSAchbnNQ8KTGhbwNKmVgoWbvJOmxRjXJNUjaUwYJxqe76eT4dpxR7
+         wJmacVgdf9HbGiKGaB9x3sd7jl70hUIh+VBV985LrfYGLYawrCaV9slenqwAWslDE1IN
+         xo+Dj3tFGOmJQ3TJYB2W2Xbsp6UdwzC1jK55Ric/7idvJjIvIlk2v+qHHWgWTiTJ+DzC
+         H6si1HFKsAfpXFqLDMuZwThQqgWb9h+NS1m/anCW6IlzEiw9mCVUY2KLpdhTX2IvIJEZ
+         Q1Yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796856334; x=1797461134;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tXjMG4oWJqZk3ysWWcyzh7c3Hng/Ica4q3LXDYM3OzE=;
+        b=rc2T+S68roP9YEV1oTgUKHYm0XjOoQhnehOytuBhA/b88qtmIj5NV71QFfbich2AYY
+         8gO8AMwDtUw0lVshyhlWQdJQ4HwHBc4axTESWAZSxUpWZRHi6KW9WYpXZe/GA8lEWtuR
+         yyqpWv1UxIPQGJ2eg/AiANA7oyFYXhyl4P57bmEPEkn4RdSKWbR+/adiIOEEBT+xdsjz
+         YuXGd8cEu2eIuzbaNV+3ukfMqlUwmm0wMbpFU3Z9OGhEFCGIh6VJhL47mXbcUdExFibE
+         yyNIXD1aBsT/0JQ2X4aPvZFpDDMBVLnqrzkjtN0sJW77SPdZr3QTCC4MZ/fGu/AFaEhN
+         dq5Q==
+X-Forwarded-Encrypted: i=1; AL+hErEmlLqukwbB6v0NdKvHyYEXuaHy/JHh9D7GgUrZVwG5No1G0hPcfnvmMPrfPe6aUo1iOKixmUCbPFQaGt0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YvhEbySa/+sdFhB9KmmTevzbZmQt9k5czBPTLqo6O/+woEzRX
+	NjGRwTj+wJyRYW+5/+gQbcTFhCvKc9MOR61CeZh6OWLYtQO8X6NalVN1cYX3G+Xi9PcgIL1UF9x
+	QjqT+IglBSz81Ff9PfVrykw3PIKEUlxM=
+X-Gm-Gg: AZFdTZdGINIohG5nCvqddJiXuQrCAE8AAnfBdzB2MnFHwISszipOUZfZQBNwOtpxlGd
+	lxNpGZEVDd0qvffjH3Y7QloMdZdtIP6IB8HZxYuEUOyU/LPtnA7oH61EdZ0b4qZpVwe9+h79sFF
+	T08UTVvEcx7SMKZI/5E2S6OR/39w63Wb5AiuZJn2l+veYY+BD8LyHvY4Xc28PulPlWWlGN43Dj0
+	jYPdOlCB+T651tPwUxvd8Hx1i0JONnl8+73GaoQWSGeAZMfSOsBXpcYjQzKgwdfCNirokAAvl+2
+	3P4IVjkD66KKiBm23l5SQOQPl20lutUM73pGL0Zl+gSdzCO7lzrsbMhJwIFzblPiBlpCykteJwQ
+	HMXuP74MBR0bMVx4tFBrZJkYJ6Fh68Eq4JLiijzs0Z54w/pjyxRqtv9ka2CPLe7ySIFn/LAVinW
+	hD3rvIuyGcELAXgfRWXGc64X6mOkVOBkxRxBQiFTI=
+X-Received: by 2002:a05:600c:cf:b0:4bb:6c71:b269 with SMTP id
+ 5b1f17b1804b1-4bc0ed3a190mr59093215e9.28.1796856333832; Wed, 09 Dec 2026
+ 14:45:33 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,158 +104,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <20261124224811.16134-1-ihor.solodrai@linux.dev>
+ <20261124224811.16134-4-ihor.solodrai@linux.dev> <a5ece3a1e01d2557b4b39fc89670df677e4f3b0f.camel@gmail.com>
+ <fe08250b-fd33-4bca-91de-f5307da63e01@linux.dev> <040361ba259c6910bcb6c5d598e88bfd7433d874.camel@gmail.com>
+In-Reply-To: <040361ba259c6910bcb6c5d598e88bfd7433d874.camel@gmail.com>
+From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Date: Wed, 9 Dec 2026 14:45:21 -0800
+X-Gm-Features: Aa3M54rlQiTG4ijw8EEQyVqUo3hLwlX6G2qi6SFwnNG3ZqAWYh8UE_8P7kOM7fM
+Message-ID: <CAEf4BzZL+uGuvnEvHXLGW0=Nscknc9YH046_EV_Udu__P-gnag@mail.gmail.com>
+Subject: Re: [PATCH bpf-next v3 3/6] libbpf: Resolve kfunc variants by prototype
+To: Eduard Zingerman <eddyz87@gmail.com>
+Cc: Ihor Solodrai <ihor.solodrai@linux.dev>, Alexei Starovoitov <ast@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Alan Maguire <alan.maguire@oracle.com>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, 
+	Tejun Heo <tj@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Dec 2026 23:45:21 +0100
-Message-Id: <DNGKEMA8YQWM.ETTABHZLP2JF@kernel.org>
-Subject: Re: [PATCH v8 2/3] rust: spi: add SPI driver abstractions
-Cc: <linux-spi@vger.kernel.org>, <rust-for-linux@vger.kernel.org>, "Mark
- Brown" <broonie@kernel.org>, <ojeda@kernel.org>,
- <linux-kernel@vger.kernel.org>
-To: "Shuai Liu" <847807867@qq.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-References: <tencent_5FBF490F375F4C66A2C8DD421A8E8542FE05@qq.com>
- <20261114010745.82389-1-847807867@qq.com>
- <tencent_9EE5F19BC870FDC4DC279ADD67A4B358AC09@qq.com>
-In-Reply-To: <tencent_9EE5F19BC870FDC4DC279ADD67A4B358AC09@qq.com>
 
-On Sat Nov 14, 2026 at 2:07 AM CET, Shuai Liu wrote:
-> +    extern "C" fn remove_callback(sdev: *mut bindings::spi_device) {
-> +        // SAFETY: `sdev` is a valid pointer to a `struct spi_device`.
-> +        let sdev =3D unsafe { &*sdev.cast::<SpiDevice<device::CoreIntern=
-al<'_>>>() };
-> +
-> +        // SAFETY: `remove_callback` is only ever called after a success=
-ful call to
-> +        // `probe_callback`, hence it's guaranteed that `SpiDevice::set_=
-drvdata()` has been called
-> +        // and stored a `Pin<KBox<T::Data<'_>>>`.
-> +        let data =3D unsafe { sdev.as_ref().drvdata_borrow::<T::Data<'_>=
->() };
-> +
-> +        T::unbind(sdev, data);
+On Wed, Dec 9, 2026 at 8:53=E2=80=AFAM Eduard Zingerman <eddyz87@gmail.com>=
+ wrote:
+>
+> On Thu, 2026-12-03 at 21:51 -0700, Ihor Solodrai wrote:
+>
+> ...
+>
+> >                                           kfuncs  objects  kernels
+> >    kernel types before v6.11                  15       43  v6.1-v6.10
+> >      BPF selftests                            15       39
+> >      bpfjailer, libbpf-rs, bpf-tutorial        5        4
+> >    stacked ___v2___compat names                3       46  v7.2, bpf-ne=
+xt
+> >      tools/ and selftests/sched_ext            2       28
+> >      scx repo                                  3       18
+> >    bpf_cpumask_populate()                      1        3  v6.18, v7.2
+> >      BPF selftests                             1        3
+>
+> Selftests are irrelevant in this context, the question is about
+> programs in a wild. With selftests filtered out:
+>
+>                                            kfuncs  objects  kernels
+>     kernel types before v6.11                   5        4  v6.1-v6.10
+>       bpfjailer, libbpf-rs, bpf-tutorial        5        4
+>     stacked ___v2___compat names                3       46  v7.2, bpf-nex=
+t
+>       tools/ and selftests/sched_ext            2       28
+>       scx repo                                  3       18
+>
+> 6.11 was released two years ago. We can follow-up with bpfjailer
+> internally, I don't think there are many external users.
+> The scx breakage was agreed upon with scx folks.
+>
+> My preference would be to avoid accumulating name resolution rules if
+> that can be avoided.
+>
+> Alexei, Andrii, what do you think about statistics above?
 
-Please drop the unbind() callback, also see [1]. With the you can also drop
-remove_callback() entirely.
+yep, scx change was expected and agreed upon with Tejun back when we
+were discussing this feature, I don't think we should be working
+around scx.
 
-[1] https://lore.kernel.org/driver-core/20261112005455.1224352-1-dakr@kerne=
-l.org/
+Generally speaking, we expect to have valid definitions of kfuncs
+coming from recent enough vmlinux.h, so I think we should keep it
+simple and not do any extra backwards-compat work arounds.
 
-> +    }
-> +
-> +    extern "C" fn shutdown_callback(sdev: *mut bindings::spi_device) {
-> +        // SAFETY: `shutdown_callback` is only ever called for a valid `=
-sdev`
-> +        let sdev =3D unsafe { &*sdev.cast::<SpiDevice<device::CoreIntern=
-al<'_>>>() };
-> +
-> +        // SAFETY: `shutdown_callback` is only ever called after a succe=
-ssful call to
-> +        // `probe_callback`, hence it's guaranteed that `SpiDevice::set_=
-drvdata()` has been called
-> +        // and stored a `Pin<KBox<T::Data<'_>>>`.
-> +        let data =3D unsafe { sdev.as_ref().drvdata_borrow::<T::Data<'_>=
->() };
-> +
-> +        T::shutdown(sdev, data);
-> +    }
-> +
-> +    /// Returns the driver's private data from the matching entry in the=
- [`spi::IdTable`], if any.
-
-I'd avoid using "driver's private data" as it usually means the driver's bu=
-s
-device private data.
-
-> +    ///
-> +    /// If this returns `None`, it means there is no match with an entry=
- in the [`spi::IdTable`].
-> +    fn spi_id_info(dev: &SpiDevice) -> Option<&'static <Self as driver::=
-Adapter>::IdInfo> {
-
-If you want this in a separate function, it should take a &SpiDevice<Bound>=
- even
-though it is private.
-
-> +/// The spi device representation.
-> +///
-> +/// This structure represents the Rust abstraction for a C `struct spi_d=
-evice`. The
-> +/// implementation abstracts the usage of an existing C `struct spi_devi=
-ce` that
-> +/// gets passed from the C side.
-> +///
-> +/// # Invariants
-> +///
-> +/// A [`SpiDevice`] instance represents a valid `struct spi_device` crea=
-ted by the C portion of
-> +/// the kernel.
-> +#[repr(transparent)]
-> +pub struct SpiDevice<Ctx: device::DeviceContext =3D device::Normal>(
-> +    Opaque<bindings::spi_device>,
-> +    PhantomData<Ctx>,
-> +);
-
-Since it already gains the Rust module prefix, users can refer to this as
-spi::Device, which is what all other buses do as well.
-
-> +impl<Ctx: device::DeviceContext> SpiDevice<Ctx> {
-> +    fn as_raw(&self) -> *mut bindings::spi_device {
-> +        self.0.get()
-> +    }
-> +}
-> +
-> +/// A single SPI transfer.
-> +///
-> +/// A transfer transmits, receives, or transmits and receives simultaneo=
-usly (full duplex).
-> +/// A sequence of transfers is submitted to the device as a single messa=
-ge with
-> +/// [`SpiDevice::transfer`].
-> +///
-> +/// The buffers don't need to be DMA-safe: the data is copied into DMA-s=
-afe bounce buffers
-> +/// internally, since Rust slices may be located anywhere (e.g. on the s=
-tack).
-> +pub struct Transfer<'buf> {
-> +    tx: Option<&'buf [u8]>,
-> +    rx: Option<&'buf mut [u8]>,
-> +}
-> +
-
-I'd suggest to split out the I/O primitives into a separate patch and leave=
- the
-device, driver and bus abstractions as a separate patch.
-
-> +    /// Executes a sequence of [`Transfer`]s as a single SPI message.
-> +    ///
-> +    /// This is the primitive that all I/O methods are built on; it maps=
- to the C `spi_sync()`
-> +    /// API. The transfers are executed in order with the chip select as=
-serted for the whole
-> +    /// message.
-> +    ///
-> +    /// # Examples
-> +    ///
-> +    /// ```ignore
-> +    /// use kernel::spi::{self, Transfer};
-> +    ///
-> +    /// fn read_register(dev: &spi::SpiDevice<kernel::device::Bound>, re=
-g: u8) -> Result<u8> {
-> +    ///     let cmd =3D [reg];
-> +    ///     let mut val =3D [0u8; 1];
-> +    ///     dev.transfer(&mut [Transfer::write(&cmd), Transfer::read(&mu=
-t val)])?;
-> +    ///     Ok(val[0])
-> +    /// }
-> +    /// ```
-
-I suggest to expose this as I/O backend [1], such that SPI can use the comm=
-on
-register!() definition infrastructure [2], projections and views. Primitive=
- for
-bulk and full duplex transfers can remain separate.
-
-[1] https://rust.docs.kernel.org/kernel/io/trait.IoCapable.html
-[2] https://rust.docs.kernel.org/kernel/io/register/index.html
+I'd go with the proposal as is, and fix bpfjailer and others with
+pre-6.11 kfunc definitions
