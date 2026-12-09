@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.19.78.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796802734;
-	b=YKY3Q1rlcXxUbklA3RWYtJs4jLTd7z2djIcmhqzWtMicSXq40ACcjy1qAOYPYaDN+RHF
-	 KLKzWMh3bRwMEspTTQ6dWYv7OqUx+lWGvT3eD2PSkvh/cbP/4RIFSLBiq0ktuf2S9QoSH
-	 8Jbs1z6Hz1PHrnb/NqTy6RK7sVZspmulxt6Y3wmqOF0J3iRZAwB4+ztu+PuYvB/ez1tlG
-	 zr38fWnXqFLUce4YJ0LWNZQZHskQ1IG25FTTYKiGoEp8UbIBgw8P0B7ZM3U5BqQdR7rsl
-	 6SGculyvQYB41wGwsFc/m7OmatYo1qgIkcgkNHbJapuDGk3oWWglDz8Mlm6xhwUPg1g==
+	t=1796802749;
+	b=WMDshPTqTCsR+Q1qZImH84U8da2esizZhpDz08krKJQ5NMu8KxgVm84QN+puoEs0X7Wt
+	 393uOJtBrGJGVV2lfsUCbS+FC5gIDll0xhXeImM1ZYkMN2TF3PpZ2UaqtSgPcGdzJmP6v
+	 dycu/ympy8O+CcChsIaFEM+9kxGb4XbsclzmQfP2CaWJG3kNiiUMQU8ephU9UOB+wT1mr
+	 kkhRlLmQGaYyydPpBzSuak5aK+U5AoFECe55D/bovynO7eS0k3AiBhhC9sLRosl6YosKd
+	 WsqvVRtggI+ASWBGhkVWsv+F96AuTj9frv1oVBuilrKE7D+h5TjMyEOfgLLnPyLtvIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796802734;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=lKQpI66uXMP4stp2wO5/w54EMKQWISZvv5E6BjOKBQ8=;
-	b=m4sbJjzybPYL3iL+ZO2WhafNygt1jPw6QqV/u70Rkur44VjJOghCxtXk6zWaRlK6SneS
-	 aAr7sXemrrzGIxzjtKwdkXo0r1SWF7qVva8QyxGOG3XJa8b+px7gU4v4G5949LEd8ulzX
-	 he0tpDC+WTBigVmJqY3h9plKI5B+wjBzgkV6II1eMswvbzD0qcpWIRbBAEYckYssgID+1
-	 5Zton4GJptJn4x2KhZaK0U9rtsftfO4tXQUnUWSXwSF1qnjm5AvMWbPqF6HFPxS2BChsA
-	 RNd1OBV+k4ZYC/tf+NTJa4Qa/ov8md6KYW0dGbnrOs1V1d1LkPhlBTYw1zpKBPR8Jmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796802749;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam;
+	bh=+cP6oT0+RfTYX1i0cn9yeKqReZmNEoJxk4gsMJSJSQk=;
+	b=tjxm74SVbuwSEfdSSxsKv4IZ3FKfXk5macD0w3WkG6EjqPHQfTS6f0heVHTEmq8g8j+4
+	 y3lAgUiurbfBpwF0gmwKhZd9uQ6Sa9osLRcaFzzmgqWXk9pjAIgKhVHnZoFadnqr2Psl1
+	 yiLDcT1Z7Em0zz5inU+1MnwdvJ4L+q51D+MjLMy4fWONyZo0Fp0WuHandLFOTz82uxe24
+	 14iTgVwEUaPgTJyfQno/49WU6W5RTKVIY29hKjkvN4sAYf6CrZX4wIKoHGmsz6ypPJsDM
+	 rSZuay7ixVk25bwssAXpMxAqdKqKB8IgWPk1utSoJOtljm+5cX1p7z4x1aLXyVGXWmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUlnO1yK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=rambler.ru;
+	spf=pass smtp.mailfrom=rambler.ru;
+	dkim=pass header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=FkJ19YC5;
+	arc=none smtp.remote-ip=81.19.78.119
+Received: from carlos8.mail.rambler.ru (carlos8.mail.rambler.ru [81.19.78.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8315606A336;
-	Wed,  9 Dec 2026 07:52:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A04FF606A31D;
+	Wed,  9 Dec 2026 07:52:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A04FF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rambler.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rambler.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUlnO1yK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4B181F00A07;
-	Wed,  9 Dec 2026 07:52:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796802733;
-	bh=lKQpI66uXMP4stp2wO5/w54EMKQWISZvv5E6BjOKBQ8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kUlnO1yKTwtm3cn+j1vFXRTSE3SfeMxMOO8cV2iWN/4LUtZatx0da1jVL11ySLTcK
-	 U8EPFR94BHFhWu4G3hYJz2pjsFWZH/TEF6ZN/NmTULsMzBKG2mtb5haLpFwagd/C+E
-	 aCb6dJSnKgNmD2gyol3q9CZ1PXD3a7AsKaKoJb7bzkT8+TGitSiEJYuUBhISM6ltYU
-	 JiIqcWvKW/AL9ESOoa4q9trw84HeYKnThkO20mNmhsNV2HEYCJf6GrV2OuwbcSsacy
-	 9PKS7hD7kbaIp/JevX5Qiuo7ZExH2QjN7kfc/qCUcSAyWend3D2Q0j8QhRVx+EWkgX
-	 lQ2z5IDG7533g==
-Date: Wed, 9 Dec 2026 08:52:09 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Alexander Dahl <ada@thorsis.com>
-Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>, 
-	Ryan Wanner <ryan.wanner@microchip.com>, Srinivas Kandagatla <srini@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, 
-	"moderated list:MICROCHIP OTPC DRIVER" <linux-arm-kernel@lists.infradead.org>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, open list <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v5 07/16] dt-bindings: nvmem: microchip-otpc: Add
- required clocks
-Message-ID: <20261209-literate-majestic-oryx-f0ee0c@quoll>
-References: <20261207091603.37152-1-ada@thorsis.com>
- <20261207091603.37152-8-ada@thorsis.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=FkJ19YC5
+Received: from localhost (localhost [127.0.0.1])
+	(Authenticated sender: minimumlaw@rambler.ru)
+	by carlos8.mail.rambler.ru (Postfix) with ESMTPA id A90C331C9966;
+	Wed,  9 Dec 2026 10:52:20 +0300 (MSK)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
+	t=1796802740; bh=+cP6oT0+RfTYX1i0cn9yeKqReZmNEoJxk4gsMJSJSQk=;
+	h=From:To:Cc:Subject:Date;
+	b=FkJ19YC5wpVEky3WqRPz1nS/8hpOAgbYhp4yZzjErZlA41ePEJ5ltWyU5ExODvBHs
+	 KTDNcJB3Bp7CUT7FYVRoLdYrZswMQneMeKLc5ie7MsIty951pZUKR8YtYJtqS3KCxz
+	 OHj3k3L/1gLJ2NTMpaFAElM47eI1VQv0RQzQVM3Q=
+From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+To: Mehdi Djait <mehdi.djait@linux.intel.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	"Alex A. Mihaylov" <minimumlaw@rambler.ru>
+Subject: [PATCH 0/2] media: rockchip: rkcif: fix MIPI stream stop deadlock and RAW8 16-bit width
+Date: Wed,  9 Dec 2026 10:52:08 +0300
+Message-ID: <20261209075211.77450-1-minimumlaw@rambler.ru>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,37 +64,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261207091603.37152-8-ada@thorsis.com>
+Content-Transfer-Encoding: 8bit
+X-Spam: yes
 
-On Mon, Dec 07, 2026 at 10:15:33AM +0100, Alexander Dahl wrote:
-> The OTPC requires both the peripheral clock through PMC and the main RC
-> oscillator.  Seemed to work without explicitly enabling those clocks on
-> sama7g5 before, but did not on sam9x60.
-> 
-> Older datasheets were not clear and explicit about this, but recent are,
-> e.g. SAMA7G5 series datasheet (DS60001765B),
-> section 30.4.1 Power Management:
-> 
-> > The OTPC is clocked through the Power Management Controller (PMC).
-> > The user must power on the main RC oscillator and enable the
-> > peripheral clock of the OTPC prior to reading or writing the OTP
-> > memory.
-> 
-> Confirmed by Microchip based on vendor internal documentation (see link).
-> 
-> Since these properties become required for the already-documented
-> microchip,sama7g5-otpc compatible, this is an ABI break for any
-> devicetree using this binding without specifying them.
-> 
-> Link: https://lore.kernel.org/linux-clk/ec34efc2-2051-4b8a-b5d8-6e2fd5e08c28@microchip.com/T/#u
-> Signed-off-by: Alexander Dahl <ada@thorsis.com>
-> ---
-> 
+This short series fixes two issues found when capturing packed YUV422
+(UYVY) video over MIPI CSI-2 on RK3568 (using dw-mipi-csi2rx and an
+ADV7280-M decoder):
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+1. Remove an unused v4l2_subdev_lock_and_get_active_state() call in
+   rkcif_mipi_stop_streaming(). Since rkcif_mipi_stop_streaming() is
+   invoked directly from the hard IRQ handler rkcif_mipi_isr(), taking
+   a mutex there causes a deadlock on stream stop.
 
-Best regards,
-Krzysztof
+2. Scale the capture crop width in RKCIF_MIPI_CTRL1 by (depth / 8) for
+   RKCIF_MIPI_TYPE_RAW8 formats. Packed YUV422 formats use RAW8 mode
+   where VICAP counts line width in bytes rather than pixels, which
+   previously truncated the right half of every captured line.
 
+Tested on an RK3568 board at 720x576p50 (UYVY).
+
+Alex A. Mihaylov (2):
+  media: rockchip: rkcif: remove unused subdev state lock in
+    rkcif_mipi_stop_streaming()
+  media: rockchip: rkcif: fix capture width for 16-bit RAW8 MIPI formats
+
+ .../media/platform/rockchip/rkcif/rkcif-capture-mipi.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+--
+2.56.1
