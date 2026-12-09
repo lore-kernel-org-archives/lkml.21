@@ -1,86 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796786;
-	b=zUZY5Rp11SFj+UdqE4zk/yafxnD96EGIyl82IEidO8JwZvFRAeAxLBAJdyi+dI/sp8a8
-	 Iaa+zG4GgAXcon3wMcoTWNhx7TmPOKAjWzR8OUkU17IeV0jmso1jfzx+tvMqXVi0AsbpV
-	 3uUgMU+4rCwrSF2HTOLSIL+h1mIWJu0W+upc9Svhm+wr0E89g+B7PGFcNdW7uuRXnStkn
-	 B6yc0ZcK1S2rERm6wqVn7okTDDLEsFSjKOozfwKEcVbjye8z0AHLXuTDhsVzeYC3yX4fv
-	 dHpabcC01+DNAV/Dygs2pG/v4ycCCQfYBAj+dkRXHUKSmKFlIvCA0VkYpNumpzIOf3Q==
+	t=1796796800;
+	b=3+Z1BhxFjB24whcogKqVQzhtasSGiXW/3kHrCijpAdtIS3BQz46Oz2F5BszHDWSalgvv
+	 d7qJlJHnG1NwO5y2/A5y7mWlhnITkxXfwSPTv/2p4Eip8wAGmrCIlaYq8dZBj5Ej6JlKH
+	 3wy7uZSal8kdsHvFmmKXQu0UxQqHDd8h7JnukJFlL0GN4k+JoNGPluLoT4+fygSnGbGcn
+	 5+YlnpZU20K7JmRfGpmG8XwtCiEK0iT47XJPyJMORV6FHsGP/WBF3PZvBWL5JBjeA403d
+	 vOZZ9wQC6O/Bj1GvG5gXgstil6lF0+CgGSoQXWeCDVVI4f02gaI/y8XmcdV+/aoTuRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796786;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=INmlyvuGCeDsT+CMSal5vtuWBlJBKvzXItl0ySYJLGY=;
-	b=kIK0Wm784s71JmmRYNRbU27zXAhwSpx+BLIPXfYOUMn80pih4qTNAZXWqkUoEGkvhmSt
-	 9XKAWAH1EdtdXRyE/oz8dkTrOyUr8O5+85FlYQlGSUyska23O/0CFo91Om6gGb59cb76P
-	 9K7izDtJITr3H++rwQs4o76iTkcJjFH0gFDW8lgZLjBS+EcukL5SJqWwd/9C6p7uz6SFJ
-	 2gItShus8v/DqGhY6np9Ndf8rwOpak18FIXlz7gItt9Qfd+JvwMGvvuESQgJpC7CLrmxE
-	 +zNYxakOxJmrNSKHhf4K5DUM1IRR7UJOoL8PGuDPHpnSTSRAz5Y74oSpILVtMULZKWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796800;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=3t8q0NsBVG/b89XC3NYbpvbDXaDW62B5CGoiQ9g3XX8=;
+	b=QVWs2aWP6ituLc9Jpi86ivDcGWeY59sSFVhSOU90o7REpcFlkzxR1+++LbhCgNfDEp3o
+	 UgaIP0MPwQx4v2MiJyuV2cOxXC1ranyzzth2MSbMZ97skYebqBu0p3poI9WFDN0/4vrWn
+	 JhaZhXQbnOhiNe/hktu+m3LnYmeKj0bYTgfFwOr2Q4ldPQ+3Kas5lpkN67we/XD7inozJ
+	 LtXhN25euZFJE1eOfuFM2Iha9jBNKuFJWr/bKdvc16bzDcqdOqXNClTWqp7Kwi+nbjNzS
+	 s0ReFJF83TCeEnpG681EN9RYZF7D26yKYlZutVjsKxND+nEk82VWtIRxm+QLF5RjrtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a8iUwRGc;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EBxj+41L;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0121D606A31D;
-	Wed,  9 Dec 2026 06:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0121D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 724F7606A31D
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 06:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 724F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=a8iUwRGc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796796786; x=1828332786;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=ZNBZHAstFMqg3crsXhjobCd1xZfroqj/U6hOc3lOfbY=;
-  b=a8iUwRGcRQJTkJpzBtm2C8HERQ4dqsMIB3fSqtgfb/jbmnNaF8ENCke+
-   ZQY0xmpIs827royNBAP/gqUdinZmpkUPvXtYiidfKI+tRv0GoWBDRWfgh
-   MF3KRI8fvm565OV8sbH4+aaKr8I0Eb4RS/kINkhVibmdsgZLFF23FxwPI
-   q5oXewsvchMPr3ZyYb2gqeJ6BjKxDE2ji/EHu0ZdfLtR4kD6hEjaT75Ng
-   5qaVbWA+mrSuQpIy5qmFlb20nxTMSDhR/PTUUwYd8NEFzdYs94bDVI8FD
-   HC1fpiOlYGNh+39N29yjs3tM9Pc6MnQY8ZlS3crC8l5Ljo6uXOMT6Ix0o
-   Q==;
-X-CSE-ConnectionGUID: szLHVS9hSLq0B+FxQVzHHQ==
-X-CSE-MsgGUID: oqPs2lXsTyu1MAsm0q3BtQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="74812"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="74812"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 22:13:05 -0800
-X-CSE-ConnectionGUID: ryaJghteSyOEkhZBa1TLrQ==
-X-CSE-MsgGUID: m6KkL6hlRTau9ySNNY4vEQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15323655"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa009.fm.intel.com with ESMTP; 08 Dec 2026 22:13:00 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id E962B99; Wed, 09 Dec 2026 07:12:58 +0100 (CET)
-Date: Wed, 9 Dec 2026 07:12:58 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andreas Noever <andreas.noever@gmail.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Sven Peter <sven@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v4 09/14] thunderbolt: Make PCIe NHI support opt-in
-Message-ID: <20261209061258.GC210128@black.igk.intel.com>
-References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
- <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EBxj+41L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=3t
+	8q0NsBVG/b89XC3NYbpvbDXaDW62B5CGoiQ9g3XX8=; b=EBxj+41LdMIjYYhVU/
+	Y40L/w9EoDoxej2pabLWYDmLs71gwwNzBh4R9ZUqoqqFjrD8GkQyNyv+oWp8XWbV
+	jJDryfvzWmhwplZ5Nx3/8ALpSjaK8/VnilPjup3Tsya/Ug6N1jb9KkDUSbNjLAme
+	m9Pqy9gSh8AD4ueqy9j6etWIA=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCHjxNs8RhrJD3BNQ--.20814S2;
+	Wed, 09 Dec 2026 14:13:01 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: brauner@kernel.org
+Cc: jack@suse.cz,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] minix: validate V2/V3 maximum file size
+Date: Wed,  9 Dec 2026 06:13:00 +0000
+Message-Id: <20261209061300.3590504-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,151 +59,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205083342.4009278-10-chunfeng.yun@mediatek.com>
+X-CM-TRANSID:_____wCHjxNs8RhrJD3BNQ--.20814S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr1kCrWfJF45ZryDJrWfGrg_yoW8tr18pr
+	Wakry3GrWkuFWxW3ZF9a1UZw1Sqr4fAry5Gr48Zr1UAr9I9F1avr9Fka4YvFW8tF4fZF4F
+	qF45JFWxuryUKaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UrfHbUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Q14hmsY8W00kAAA3J
 
-Hi,
+minix_check_superblock() checks the mapping limit only for V1 filesystems.
+The assumption that V2/V3 have enough indirect pointers to exceed U32_MAX
+does not hold with 512-byte blocks, where the mapping tree cannot represent
+every size allowed by a 32-bit s_max_size field.
 
-On Sat, Dec 05, 2026 at 04:33:34PM +0800, Chunfeng Yun wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> 
-> Currently, the USB4/Thunderbolt subsystem directly depends on PCI,
-> tightly bundling the core framework with the PCIe-attached Native Host
-> Interface (NHI) driver (pci.c) and the Intel Connection Manager (icm.c)
-> into a single module (thunderbolt.o).
-> 
-> With support for platform/SoC-attached USB4 host controllers coming in
-> (such as on ARM64 systems), the core USB4 framework should no longer
-> have a hard dependency on PCI. Furthermore, embedded or SoC systems
-> without PCIe-attached host routers should be able to omit PCIe NHI
-> support to reduce kernel footprint.
-> 
-> Decouple the PCIe NHI and ICM drivers from the core framework:
-> 
-> 1. Kconfig & Makefile:
->    - Remove "depends on PCI" from CONFIG_USB4.
->    - Introduce CONFIG_USB4_PCI to build PCIe NHI and ICM support as
->      a separate module (thunderbolt_pci.ko).
-> 
-> 2. Driver Registration:
->    - Make the core thunderbolt module standalone by converting
->      tb_domain_init/exit() to postcore_initcall() and module_exit().
->    - Register the PCIe driver in thunderbolt_pci via module_pci_driver().
-> 
-> 3. Symbol Exports:
->    - Export necessary APIs required by pci and platform drivers.
-> 
-> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-> ---
-> v4:
-> * split .select_cm() change into new patch 08/14 in the series
-> * drop tb_bus_type, tb_switch_type, tb_domain_remove and nhi_shutdown exports
-> * add tb_domain_complete_rpm, tb_to_switch, tb_switch_has_children and tb_nhi_remove exports
-> 
-> v3:
-> Added 'default USB4' to CONFIG_USB4_PCI in Kconfig;
-> Exported tb_xdomain_remove symbol immediately after its definition;
-> 
-> v2:
-> cherry-pick the patch of Konrad to fix the issues of this series, and
-> also do some changes:
-> 
-> * Renamed CONFIG_USB4_PCIE and thunderbolt_pcie.ko to CONFIG_USB4_PCI
->   and thunderbolt_pci.ko.
-> * Updated exported NHI symbols to standard tb_ / tb_ring_ prefixes
->   (e.g., ring_msix → tb_ring_msix, nhi_msi → tb_nhi_isr).
-> * Eliminated exports for nhi_mailbox_* and nhi_interrupt_work by
->   keeping them internal/static (handled by preparatory patches in v2).
-> * Added missing trailing semicolon to module_pci_driver(nhi_driver);.
-> * Expanded the commit message;
-> * Fix cherry-pick conflict caused by .reset_interface();
-> ---
->  drivers/thunderbolt/Kconfig   | 12 +++++++++++-
->  drivers/thunderbolt/Makefile  |  7 +++++--
->  drivers/thunderbolt/ctl.c     |  6 +++++-
->  drivers/thunderbolt/domain.c  | 13 +++++++++++--
->  drivers/thunderbolt/nhi.c     |  4 ++++
->  drivers/thunderbolt/pci.c     | 27 ++-------------------------
->  drivers/thunderbolt/switch.c  | 10 ++++++++++
->  drivers/thunderbolt/tb.h      |  2 --
->  drivers/thunderbolt/tunnel.c  |  1 +
->  drivers/thunderbolt/xdomain.c |  5 +++++
->  10 files changed, 54 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/thunderbolt/Kconfig b/drivers/thunderbolt/Kconfig
-> index 294b3227a545..80960555a364 100644
-> --- a/drivers/thunderbolt/Kconfig
-> +++ b/drivers/thunderbolt/Kconfig
-> @@ -1,7 +1,6 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  menuconfig USB4
->  	tristate "Unified support for USB4 and Thunderbolt"
-> -	depends on PCI
->  	select APPLE_PROPERTIES if EFI_STUB && X86
->  	select CRC32
->  	select CRYPTO_LIB_SHA256
-> @@ -18,6 +17,17 @@ menuconfig USB4
->  
->  if USB4
->  
-> +config USB4_PCI
-> +	tristate "Support for PCIe-attached USB4 and Thunderbolt controllers"
-> +	depends on PCI
-> +	default USB4
-> +	help
-> +	  Say Y here to add support for the USB4 and Thunderbolt host
-> +	  routers attached over the PCIe bus, commonly found on x86 PCs.
-> +
-> +	  To compile this driver a module, choose M here. The module will be
-> +	  called thunderbolt_pci.
-> +
->  config USB4_CONFIGFS
->  	def_tristate USB4
->  	depends on CONFIGFS_FS && !(USB4=y && CONFIGFS_FS=m)
-> diff --git a/drivers/thunderbolt/Makefile b/drivers/thunderbolt/Makefile
-> index beb054c3126b..a563bf2b0345 100644
-> --- a/drivers/thunderbolt/Makefile
-> +++ b/drivers/thunderbolt/Makefile
-> @@ -1,10 +1,13 @@
->  # SPDX-License-Identifier: GPL-2.0-only
->  ccflags-y := -I$(src)
->  obj-${CONFIG_USB4} := thunderbolt.o
-> -thunderbolt-objs := nhi.o ctl.o tb.o switch.o cap.o pci.o path.o tunnel.o eeprom.o
-> -thunderbolt-objs += domain.o dma_port.o icm.o property.o xdomain.o lc.o tmu.o usb4.o
-> +thunderbolt-objs := nhi.o ctl.o tb.o switch.o cap.o path.o tunnel.o eeprom.o
-> +thunderbolt-objs += domain.o dma_port.o property.o xdomain.o lc.o tmu.o usb4.o
->  thunderbolt-objs += usb4_port.o nvm.o retimer.o quirks.o clx.o
->  
-> +obj-${CONFIG_USB4_PCI} += thunderbolt_pci.o
-> +thunderbolt_pci-y := pci.o icm.o
-> +
->  thunderbolt-${CONFIG_ACPI} += acpi.o
->  thunderbolt-$(CONFIG_DEBUG_FS) += debugfs.o
->  thunderbolt-$(CONFIG_USB4_CONFIGFS) += configfs.o
-> diff --git a/drivers/thunderbolt/ctl.c b/drivers/thunderbolt/ctl.c
-> index 965988b18608..96717a0a94b1 100644
-> --- a/drivers/thunderbolt/ctl.c
-> +++ b/drivers/thunderbolt/ctl.c
-> @@ -9,7 +9,6 @@
->  #include <linux/crc32.h>
->  #include <linux/delay.h>
->  #include <linux/slab.h>
-> -#include <linux/pci.h>
->  #include <linux/dmapool.h>
->  #include <linux/workqueue.h>
->  
-> @@ -96,6 +95,7 @@ struct tb_cfg_request *tb_cfg_request_alloc(void)
->  
->  	return req;
->  }
-> +EXPORT_SYMBOL_GPL(tb_cfg_request_alloc);
+An oversized value can let a write index past the triple-indirect block and
+corrupt adjacent filesystem metadata.
 
-I think I commented this last time but we should not need to expose these
-to the glue code at all.
+For V2/V3, compare the number of blocks implied by s_maxbytes with the
+capacity of the direct and indirect pointers. Compute the required block
+count without multiplying the mapping capacity by the block size.
 
-Please ask your local LLM to drop all unnecessary exports - it should be
-minimal set that is absolutely needed. Everything else is kept outside of
-glue code to access.
+Fixes: 270ef41094e9 ("fs/minix: reject too-large maximum file size")
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+---
+Tested on b83b037f934e: with the MINIX change omitted, the crafted write
+modified the adjacent bitmap word. With the patch, mount returned EINVAL;
+the valid-size control passed and left the adjacent word unchanged.
+Reproducer: available privately to maintainers.
+Patch Gist: https://gist.github.com/shaos26/645fd4098ff6e0652eb7831ffa4c7da0
+
+Thanks,
+Shawn
+
+ fs/minix/inode.c |   16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/fs/minix/inode.c b/fs/minix/inode.c
+index 9fb938ec5..14721feaf 100644
+--- a/fs/minix/inode.c
++++ b/fs/minix/inode.c
+@@ -207,14 +207,20 @@ static bool minix_check_superblock(struct super_block *sb)
+ 		return false;
+ 	}
+ 
+-	/*
+-	 * s_max_size must not exceed the block mapping limitation.  This check
+-	 * is only needed for V1 filesystems, since V2/V3 support an extra level
+-	 * of indirect blocks which places the limit well above U32_MAX.
+-	 */
++	/* s_max_size must not exceed the block mapping limitation. */
+ 	if (sbi->s_version == MINIX_V1 &&
+ 	    sb->s_maxbytes > (7 + 512 + 512*512) * BLOCK_SIZE)
+ 		return false;
++	if (sbi->s_version != MINIX_V1) {
++		u64 indirect = 1ULL << (sb->s_blocksize_bits - 2);
++		u64 max_blocks = 7 + indirect + indirect * indirect +
++				 indirect * indirect * indirect;
++
++		/* V2/V3 use 32-bit block pointers. */
++		if (DIV_ROUND_UP_ULL(sb->s_maxbytes, sb->s_blocksize) >
++		    max_blocks)
++			return false;
++	}
+ 
+ 	return true;
+ }
+
+-- 
+2.34.1
+
