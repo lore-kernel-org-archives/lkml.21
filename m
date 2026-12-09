@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796837559;
-	b=bYoCS4Bwn0p3svqoL/tzniAFy22gaFXfip7ntF0V3X+KmHvqP6L6/EFsyCOj2c0af4cz
-	 VF5/GRZW5nHv7wl70EkvLrSXWg60z1s1S/f8FJdI0UjB+esvodKEgzLs/wiNxAMv8SJNO
-	 QJY2Q4K0LUjox4I5ZupKJDmrty1HICBi8zs1vdKl+mzyCdaxIrTPeK61WejBDSP8r2AQn
-	 +U/2fyd/GeZ5y74QD7X/SCbW6fxKi7CQsepgeBrVihxAIFFCE7+Ut+eQLCRflImwps8Co
-	 yKRDzCuo8mq6cs2qf+FvnWlpOhATXvQ0zIQwZtv7LA/ec/lsjU/wQsBXqQ+S0qfCTgA==
+	t=1796837562;
+	b=UmfiN9l5UeJVKbyM3zqqZmONnCMC9I/y8svdslBhvPC8q8IkpIvTrPaN7vEiyfRHqy5r
+	 JcqXJyZC9RRrqKM9OAqUdMLIz8iRa9zUPLrwlfzR5j7wv/eVfGE4G1JkKJbViHJ7d2q2B
+	 jvq/iUK5lUKrSnu1p+qmZj+uPCOxYQ5VI/4ORIkF19DefcfWGgFWLySBjn+Q8zTjYyHI8
+	 X3CZE3u4guTBKNTOiLE2pmrHM51vsheuzQeplmiepLQknAGX17GLRYpzh9WU/U2PUng2E
+	 LvhkVz2DWN6uUZIa9NNMwktQniLc1kYEp6A6ajaiG8zks0Qn70O8mufNXlS9JQYtWEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796837559;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=u77XbIiUQjyyNtEhTINnOcoB+N2AxbUHEnFCtnbEF7o=;
-	b=KvBuCzJCz9K1v23AtlTYk75QvPSNJtU7kyk0zWVVzFMkufi/aKAqGK132GECUck+RGS+
-	 R7fg/PqzMIUidPwfTtv3MMgeuYKRSiGk8mMdkY0f041Q+jCBP64QEQv4vwsdymXJ9gO9u
-	 U1RLNKqSI8NUrO3c1W8KMpu6sGYR+jslCCQgCujW9CN1fNKYkcyqCLzyfd75KA7zjTzGv
-	 Qow2f9sk/CNhwoCh/zWUUn98K0FbAsm46FrWDDbCZ1J2X9SlPxHG59ocPaRt1TadTfpXk
-	 AnCvMeYeKy3koq87n8959rKgjoXCTQ11hTR1YGtDG8IqCAWW4HargiHAa7MxlbbqfGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796837562;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=GGdYArSoOia2HhoF7xdM7n44tKKDLJfO1vgE0JIow54=;
+	b=L5253HBiD6KMOfpomFnobbXHvRieorMoxIgKRFjMv01IybcyL9/p6cd0k/9jy9643CQs
+	 cR7RDOyYYiU7B7aROl1TmMtwDG3R161miQdBXSQhbBnIGm/u6jRZV0myCYL7i+kiiYw1g
+	 n1lauMVaWBL6qQnSV1AJOjuAwKOrO2lYQspTj0SawEoRoGYqu6GyJbRmx0Uj+sR4qpXX0
+	 WE+6hFApQvlsIqZl3eP3bM4DxPZKAQo0ugdsMInG+OeO1Pmw3HXPWfKD8VdaCEhgisC0d
+	 j4zSEws/Cs4Y8cLIctPYf1YJ8lXyCCLoHg2x2fNGMIoGQjevs7Gx+wbED+lo3fvj64g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpYFDQsP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfZ3I8ci;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EA9606A685;
-	Wed,  9 Dec 2026 17:32:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA9A606A32D;
+	Wed,  9 Dec 2026 17:32:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpYFDQsP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAD551F00936;
-	Wed,  9 Dec 2026 17:32:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jfZ3I8ci
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CDA21F00A10;
+	Wed,  9 Dec 2026 17:32:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796837558;
-	bh=u77XbIiUQjyyNtEhTINnOcoB+N2AxbUHEnFCtnbEF7o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DpYFDQsPe+aFtTljBfIjcFxHAGfzgO+7hjCzW45rxaoFkVwniYbLeEsBVyVbGqXOM
-	 ZGS6whtp9z4/uVufmOP139H32CCvkERnyfHOyMA3cY+DWtx4b4HePG7eyY4sKrZZBv
-	 +o/Rv2l3cRO/EAWVJbcbfVo7ylEo9OhhU7zAIw+eNb0umyMTqOTJNA7GZxUn+elrOn
-	 9anHVaXx1lQpeiAvEtC+O5a+MzOfH0GlnAdGQPZs/GYNSfbKIAFjZ8pm7BHcTAHa8P
-	 5WwgDAxiNYZkUknaH/0eIfhX+xbdIzdgs6gx+ho5llaaobqEgUalEvHETMJ3F1XehS
-	 OF1dSu8YvaOSQ==
-Date: Wed, 9 Dec 2026 17:32:33 +0000
-From: Lee Jones <lee@kernel.org>
-To: aiyengar1990@gmail.com
-Cc: Mark Brown <broonie@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	driver-core@lists.linux.dev, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 2/2] mfd: syscon: Give each syscon its own lockdep
- class
-Message-ID: <20261209173233.GW12361@kernel.org>
-References: <20261128-syscon-lockdep-v3-0-2c786aa075bf@gmail.com>
- <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
+	s=k20260515; t=1796837562;
+	bh=GGdYArSoOia2HhoF7xdM7n44tKKDLJfO1vgE0JIow54=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=jfZ3I8cik8bJNDV7+AhQr7QZyUI561+cgZ+a1zs65WZ2goDxBEOSPxbO3M+F0i+Sn
+	 oB2m5KhMG3Z6GK8iftXOjv8SyA2v2vaOtLngboYdWpiWcNNLBiK+z16ZP+biQadxXL
+	 fTK1tWkrwy1BbyztkFQJi5d6wWL/Cht9NxhvDzMSIHyggi3nZ18BFRC9fBGJe4Ac9Q
+	 Y35Lt3y23G6Y34deLpwkJ5pObwhiqmi+LIwXD8rzdhxd2fREIWOGVt/l409F5pb1P2
+	 tNO2PUdxYWmk3aNOOjWrZrAYV0HO4r1NmKsvcF5JcpEWv7r7cyqNo1xA3BSnNyH32V
+	 Thpd7D/w6GrrA==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Conor Dooley <conor.dooley@microchip.com>, 
+ Daire McNamara <daire.mcnamara@microchip.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Jiawen Liu <1298662399@qq.com>
+Cc: Rob Herring <robh@kernel.org>, linux-riscv@lists.infradead.org, 
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
+References: <tencent_06BA22104833DD66A70640855FE04AFC7A07@qq.com>
+Subject: Re: [PATCH] PCI: microchip: handle clock cleanup registration
+ failures
+Message-Id: <179683755889.687621.12116087758634708741.b4-ty@b4>
+Date: Wed, 09 Dec 2026 23:02:38 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,71 +63,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128-syscon-lockdep-v3-2-2c786aa075bf@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-Arnd,
 
-Any thoughts?
+On Sun, 29 Nov 2026 17:44:54 +0400, Jiawen Liu wrote:
+> mc_pcie_init_clk() enables a FIC clock and registers a devres action to
+> disable it. If registering that action fails, the reset helper disables
+> the clock immediately, but the ignored error makes mc_pcie_init_clk()
+> return a valid clock pointer. Probe can then continue without retaining
+> the required clock enable.
+> 
+> Return the registration error before proceeding with PCI host setup.
+> 
+> [...]
 
-> From: Arun Iyengar <aiyengar1990@gmail.com>
-> 
-> All syscon regmaps share the lockdep class of the regmap_init_mmio() call
-> site. On RK3588 the VO1 GRF calls clk_enable() under its regmap lock, while
-> the CRU's GRF gates take the SYS GRF regmap lock under enable_lock. Lockdep
-> reports a circular dependency and turns itself off.
-> 
-> Give each syscon its own class.
-> 
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-> ---
->  drivers/mfd/syscon.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/mfd/syscon.c b/drivers/mfd/syscon.c
-> index 21a7fcdd2737..e0d5558b3382 100644
-> --- a/drivers/mfd/syscon.c
-> +++ b/drivers/mfd/syscon.c
-> @@ -13,6 +13,7 @@
->  #include <linux/err.h>
->  #include <linux/hwspinlock.h>
->  #include <linux/list.h>
-> +#include <linux/lockdep.h>
->  #include <linux/mutex.h>
->  #include <linux/of.h>
->  #include <linux/of_address.h>
-> @@ -29,6 +30,7 @@ struct syscon {
->  	struct regmap *regmap;
->  	struct reset_control *reset;
->  	struct list_head list;
-> +	struct lock_class_key lock_key;
->  };
->  
->  static const struct regmap_config syscon_regmap_config = {
-> @@ -62,6 +64,9 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
->  	if (!base)
->  		return ERR_PTR(-ENOMEM);
->  
-> +	lockdep_register_key(&syscon->lock_key);
-> +	syscon_config.lock_key = &syscon->lock_key;
-> +
->  	/* Parse the device's DT node for an endianness specification */
->  	if (of_property_read_bool(np, "big-endian"))
->  		syscon_config.val_format_endian = REGMAP_ENDIAN_BIG;
-> @@ -162,6 +167,7 @@ static struct syscon *of_syscon_register(struct device_node *np, bool check_res)
->  	regmap_exit(regmap);
->  err_regmap:
->  	iounmap(base);
-> +	lockdep_unregister_key(&syscon->lock_key);
->  	return ERR_PTR(ret);
->  }
->  
-> 
-> -- 
-> 2.55.0
-> 
-> 
+Applied, thanks!
 
+[1/1] PCI: microchip: handle clock cleanup registration failures
+      commit: b92d6c701dfb87a723b674c06b3da93f2a77706d
+
+Best regards,
 -- 
-Lee Jones
+மணிவண்ணன் சதாசிவம்
+
+
