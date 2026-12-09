@@ -1,101 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796829908;
-	b=LPVLwXhGsQ3t1w4hpDDZx0218aBiFRp9IcMWsjNOuR634E2jMeXF5nzQpOmTr7hx8vmm
-	 ISCYtGIK9deYDiofMdnP7KZlFwRxu0eLcnaSoJaJTupENp1L/GpRTDQONtxKjHj1pw4KH
-	 I5t94q/zJGiuhLpzM22yQVKssp9SeA6idg2cNuTUyWM+stDRj3LSteoB6o6TGPYcWwJ4M
-	 3ofQDKlBBlI9CvgGFSxQXYsXXiYplF15q78XOO3y589n+3KCMaZXTDYNKq6TKOm+xdNWC
-	 hK8Jmk8GcsBJzA7f4QOd5ndnNjjFJEV+tvNXcud0LI49xS49FLuKCjC6AaG/PBUOl+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829908;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
-	b=D2A6w5ocaD4445B98yGo8ptDNadBz5yhsKKZ2JYw3iQWu9yXnnUQFKm9MpV08VNRrzvd
-	 juqJSUxCWA4Z4Agc8PwpZ7CVAqscm9WxW3arAPEfpCW0vi2zIidRzSr4njk5lXnnRwvjQ
-	 HI8ejc7UVeIezBa46HVnsVx1K/HfT5FerA4mBlrWs4fgjQgRRf/CvAIQLDn5v3ZqqSpN5
-	 PR8NiZyCFt/jx/zOX/yR47xID9zepGlKMF9npqZVYo3bEiWi2J5JmiEJ6of63beBZiq5x
-	 tRwJE7H5gBIK0stpUu5GVq5FOpVjCVotlCgvsQFulc0y6xOXBRyQCrbIcUKHbvLRaxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxCOlPev;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796829959;
+	b=JQxZqusKZM5saw6wvaki7r2+e8JG4NxBPm7WrEbLbkkiZyDblUq7RklmXnP058ME8CFt
+	 PAgUvJZBitbMHGrIa0PMs1wwwxYuZh31um2QMbRtCxpLTwtTn3ZkjE/rEeW2QGbpUL/BP
+	 HVpHTu5apOyHh2oq7gpRxfjN6KtCmWQiKq1lC10Lq1T26YXGHBwl/+TyQjbXhDnCNTsh6
+	 C5gGjXnK6ZCGbi0mbLYzWeF6jZLMA7Ocyap2RhKG5zMSkA3Jf/onVIKMI5tt44FYW68vU
+	 dRfYSZ8dslJyP44n8J1xktV4K25PpMJQqvOxhfqlFNRltrSquP9rS49dDy2mSQYNpiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796829959;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4che91ItMzU/QSMue8CIxswMJy0uGDJiA2KTSRqsSC8=;
+	b=TjZGy5iXtovkE/Qz0pqp/y3HijZzNPUemwKY2a0k+3V+zn8nuvoLrHIApOZJIvaGtUKm
+	 Z32lh8YwwqSAlaj0+z/6Q/nWppshXd1BUllwXciQLLvo9o9gRLry8H3Nemtx7pairn/5g
+	 pLXsZlYIKTx/J16SleWkVd3618s8Prkie3+3vElLNP55897IDRJJF3AOHhASNcdDDfmCG
+	 xHUZpZy/D4ZJt4LEE3+R8yhq5GSjEWXwKDCI3tQfznohF/5EijNE1jEUQHPuHMaFjL+0K
+	 4t3Yh13z1Z4gKj9Rb/+E6a7HIy/h7wmF2mdCkstqgl5HS3f4ERuSR3coPooZVQUerAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LWOOaiPc;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92068606A6BE
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:25:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92068606A6BE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9042606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 15:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9042606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HxCOlPev
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b5e346b658so11703907b3.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 07:25:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796829904; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kDId+qk8YHn16z6YnUqOR4hkjPHS/Y2JMVl/JLBC4nrmWN8/xm9BTO3OFFM80P4nWD
-         dpvJZDQO/0APfwNtHBuUdGWcCuBcJLY0JllTIRz2M5c/v14LI9NBkdMeM9v/1UjAi8sw
-         5Si3A1xEaUoNJ+/yUTAR/L8ElvU0yMEyuqwklrhWQQnc4SRfov5redNJXavLZVUnyBfr
-         3725bOUaIELQnt1u8yESiPWLruR2LctgWRgri/YPwUFlIz5udxaLPlB//Q2e8phsMcDF
-         umn4Mn+QDitSL1XAGe+gOty+cvmkq+65javuBXE3LZZjfQS1cBRW8vBghiCe3E8XINJg
-         1dUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
-        fh=r7wxnqYVm7i6xud5J6JcwOM5cZHnvrDnsZS9PcZk73c=;
-        b=A4nH/Xfd+HMnWn1V1KwzLCkb6Z2Q72a5YwOUcVymooP5kaacSxp5FqQyl4JtNmm83k
-         BvJemZPZZWN4Iu7xOzddCw5dS7BDuTqUztZmxJdVjJZXkXOyxm4b8e46KjX2gZQTnWU1
-         ImrvzeOrS4ThU/4nTy19BVLQs+YimVvdGOGMPaAcRv0p3fdER73o1NfjFnmHqQr6XeKb
-         vpPfHFH5BjUiy0rJpaCYhg5KF4j9AxnYv5D+Aa+4wTSuST9o+uoN14w/JWfLHFJAULgo
-         mWeyzDxXxYxaqAlFJSMn+av4Dmaij884c1TcIY2F58KaHGrMTlZKFtWqemKVi/gpl733
-         Ygbg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LWOOaiPc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796829904; x=1797434704; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
-        b=HxCOlPev1Ll0iYnWE6B8Z1d7sC+Q01OB8p7vTUwW0REdgZRyb0cG/g8dizr89uBy8x
-         cHx+cFMKZgJKSmTjCjx6TVzSKI6d1eawTuDyc1EB5vCe5nE5eEM7N9c2yQ3nePLBATUJ
-         RTluK72HZ/SucX/AkixFnxqLPscgCdqBPY2+7yCoTuIM74/oK3O3nZMUFhD53o0ulznv
-         DmmfsS+oqexKMvzIu1VQ0yHIH77sDbFmWrxlbPGFrLxZ1Rl31W2QUoI8a+7fsFPBqztk
-         duh/QXCJvZQff3d2qq8nGoLwX/tNeAX92hmUHKq7xsAPV6DIigfCwYW5zGJpOedb+5hf
-         sMAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796829904; x=1797434704;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eYGAehBfI+kXgmK6OV0Hg/4m1fyQEgfFep67CWkL5bw=;
-        b=ce7RcskUb3dDYEjPlXbr/J0oILP8jSWH8wFPMOwFKUf/d/d7e/j4VQ22nr4Py68hFn
-         R14v+L4BU27f65BeP/m62ZLwVGjhewDCGszgG7hmCiWDPIBNoe/44Et4QtnrseE97jVO
-         u5I0ll11E7yJQUo4aqQQp+cL7ce6wZKVZRhxUJtDoF7UCTAmpfVMwLCus6PkqnfqFkUZ
-         fmGyjX3d2lVXANe5eSeTPb5/TBIW5uQzLKG4iF5/TfQ4VjGV+IpuS9izeV+p0OtsnQtc
-         BN9UHkArN+rRx96piBAQJjz41SBNMCNRLwYOElNMk4hiDyTS3lmkTcXHzTKlz57SDet9
-         HH+A==
-X-Forwarded-Encrypted: i=1; AL+hErHa3ntoZhtIFVIjihz0Rv9QUN6tHqm0TjGiG+GxOGQeFnrCsbh8caFhf1+1eUc/XaHBWvM7DpsbyURHVnw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Uj3yYDyXly6uvlHogux6BGPT8odHd8xmI7acRDER8Cax7Cvrr
-	irroVsln454rjJ4QAwQlkZ5zJy4Txncdl2AIeDPd3Sn1NWL3IYBQlN4YYQbYHTsUN3C0sPjwVEw
-	HgTUvC0ZPlbZtuOKoQoK4VGrlCCurVMU=
-X-Gm-Gg: AZFdTZfR5DEqURG5bA8eQDxw0QfZVF7dFL2LCULRBYL6BQDobshA5LyjdgwY4PgTsSo
-	XUlWyIckedQ5ysHHLHepoZjxcSK0iqGL+jOO5L+onwy3ak/GnJznvV/oEvMMxgxi2RpACLWxclt
-	NT5hjxkCd7na6qLQthbx31hcNLCmuEjR02NBNPmdc8LwV9fl/7kX4sxnZsg9MHE4w79WHOnxNIj
-	p9L6NeleAS/bLyEJFqnnqzvZCdC33o0qudj6G9F6f+QJR3qnH79eoYIJQ9ntbZqfg8i1ddIfCPT
-	a9yQmKDgXwI2pe86yq3NFanoWkGl43qNALQigswIt/BYBrLVSV2YkOl3MxmIGMIdLXlCv+IVPch
-	ag8B9pFR1hVme2kTdwKFHxiKhmnFFXwPwvkFPJt56ZYHT4h16pmQfn8o4EDMX2QkVO3/5gqs5Pt
-	eJDQ3YI71J2ZEX7IpizD9pQ3qwGg==
-X-Received: by 2002:a05:690e:4849:b0:67d:a102:b8f5 with SMTP id
- 956f58d0204a3-6802dbb148dmr862726d50.104.1796829904277; Wed, 09 Dec 2026
- 07:25:04 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796829955; x=1828365955;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=4che91ItMzU/QSMue8CIxswMJy0uGDJiA2KTSRqsSC8=;
+  b=LWOOaiPcrblELRiirfoksIf93rqR77LSioirtjlr88PKUyf8pvmQVHCE
+   GChbrzxqpkHsmiB9BWtqIYMy18NaD28MN2Ei4mQXV780xr5jVAWRhh9mx
+   JaxRhp5x7jVeyfd034bS8eJuiALdT99nA+ViP9M5leAv//WPRT4wnxSnw
+   cC4mvALXitYffdC1oi/MfDizolDt5hTZ8XOnaK9wuOxBN+BZXPHeKeZeL
+   2YNohSTCCwDKexugWk4VspMkGoyrrQLgnntxznO6VVQf6kZFqzzN8cCUZ
+   Wf42+swZv2zHM1obruo5/gMF444nth7/Xq3PosXaAWsth7mlmgN/zrsRx
+   g==;
+X-CSE-ConnectionGUID: fFQvxYkjRkCo3dFqpdvG9w==
+X-CSE-MsgGUID: 5rGTZIyER9msYV4iKdx4eQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5727587"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5727587"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:25:54 -0800
+X-CSE-ConnectionGUID: FdU0YfSjRmO/lGJFY32Ahg==
+X-CSE-MsgGUID: ZmiOB3TzS7WXkTuYJSytYg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15102810"
+Received: from ssimmeri-mobl2.amr.corp.intel.com (HELO [10.125.108.244]) ([10.125.108.244])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:25:53 -0800
+Message-ID: <568ddfeb-b22d-45ae-a9df-85ffd68ac44c@intel.com>
+Date: Wed, 9 Dec 2026 08:25:52 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,186 +72,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-rtl8251b-v2-2-754bb4264ad0@gmail.com> <179681861561.3148.9665875618930669110@kernel.org>
-In-Reply-To: <179681861561.3148.9665875618930669110@kernel.org>
-From: John-Michael Mulesa <jmulesa@gmail.com>
-Date: Wed, 9 Dec 2026 10:24:52 -0500
-X-Gm-Features: Aa3M54paYora58XjWMFwdXCvOEONJ6gwjC2JAE3zdcEQe5GZL4v-9MTrCiwFln8
-Message-ID: <CAHTGGXOxk7VApRE7EF5mdV3UxEP7Kf9xhgii-8kana72Y4Qr+w@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 2/2] net: phy: realtek: add support for the
- RTL8251B 5Gbps PHY
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	daniel@makrotopia.org, markus.stockhausen@gmx.de, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/3] NTB: ntb_transport: Lost link-up after a late
+ link cleanup
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>, Jon Mason <jdmason@kudzu.us>,
+ Allen Hubbe <allenbh@gmail.com>, Logan Gunthorpe <logang@deltatee.com>,
+ Frank Li <Frank.Li@kernel.org>, ntb@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261206070959.8519-1-kaynak.oguzhan0@gmail.com>
+ <axa_BkalxhmrR1nb@z790sl> <41bfe971-aed9-4147-be1d-22c33b8c9f82@intel.com>
+ <aximxIOHIYGYMAWw@z790sl>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <aximxIOHIYGYMAWw@z790sl>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> [Severity: Medium]
->
-> Is it safe to assume a fixed host interface for every RTL8251B?
 
-The v1 review asked the same question, and the v2 changelog states the
-limit: the driver leaves the host SerDes in the mode it comes up in.
 
-On the SR-S5G3008, the only board with this PHY I can test, that mode is
-USXGMII (10G-SXGMII). It carries every speed, so phydev->interface
-doesn't need to follow the link, and the link passed ping traffic at 5,
-2.5 and 1 Gbit/s.
+On 12/8/26 8:17 PM, Koichiro Den wrote:
+> On Mon, Dec 07, 2026 at 05:52:34PM -0700, Dave Jiang wrote:
+>>
+>>
+>> On 12/7/26 7:25 AM, Koichiro Den wrote:
+>>> On Sun, Dec 06, 2026 at 10:09:56AM +0300, Oguzhan KAYNAK wrote:
+>>>> ntb_transport can stay link-down after both sides have loaded it. The
+>>>> event at probe time sees the link down and queues link_cleanup; the
+>>>> peer's link-up queues link_work; if the cleanup runs after that, it
+>>>> either cancels link_work, or tears the new link down, or clears the
+>>>> scratchpads while the peer writes them. In each case nothing sets the
+>>>> link up again until the next link event.
+>>>>
+>>>> 1/3 orders the two works: link_work does nothing while a link-down's
+>>>> cleanup is pending, and the cleanup queues link_work when it is done.
+>>>> 2/3 retries link setup on a zero peer MW size instead of giving up.
+>>>> 3/3 keeps the scratchpads (except QP_LINKS) in a cleanup before the
+>>>> first link-up, so it does not clear what the peer is already writing
+>>>> for this link.
+>>>>
+>>>> What this does not cover, and why it is an RFC: after the link has been
+>>>> up, a cleanup still clears all scratchpads and can do so while the peer
+>>>> rewrites them on a real bounce. The peer keeps retrying until it reads
+>>>> ours, so with 1/3 and 2/3 it normally writes them again, but a clear
+>>>> between its last write and its read would leave us with an incomplete
+>>>> set; and a clear between the high and low halves of an MW size gives a
+>>>> wrong non-zero size for windows of 4 GiB or more, which 2/3 does not
+>>>> catch. I did not see either in testing. Also, 3/3 assumes the
+>>>> scratchpads hold nothing from an earlier link at probe time, normally
+>>>> true after our ntb_transport_free() or a device reset but not after a
+>>>> crash or kexec. A clear at probe while the link is still down would
+>>>> cover that, unless the peer can write them then. Closing all of this
+>>>> seems to need a change to the handshake (a generation number, or
+>>>> clearing on the link-down event itself); I would like to hear which
+>>>> direction you prefer.
+>>>
+>>> FWIW, ideally I'd go with the generation number approach, but I suspect that
+>>> would take a fair bit of rework around ntb_transport_link_work(). I wonder
+>>> how much of v1 would carry over in that case.
+>>> Anyhow I'd be interested to hear from Jon, Dave or Allen on this too.
+>>
+>> Thanks Oguzhan for digging into this, and for qemu-ntb. It made it
+>> easy to try a few alternatives.
+> 
+> I've tried qemu-ntb locally after my last reply, too.
+> It's really nice that we can turn every odd case into regression tests as they
+> turn up. Thank you, Oguzhan!
+> 
+>>
+>> I think the root issue is that link-down and link-up go to two separate
+>> work items that can run in either order. Rather than ordering them with
+>> a flag, how about one link work that handles both?
+> 
+> I also wonderred about a single worker but never got as far as a patch.
+> https://lore.kernel.org/r/i3b4kyeuwyjssav2kne5uhxmltwl2bmug2weyfaujxtrwlkuox@ms6ozb55tmz5/
+> 
+> 053af2b3c6a1 looks good at first glance. Thanks for sharing the PoC :)
+> https://git.kernel.org/pub/scm/linux/kernel/git/djiang/linux.git/commit/?h=ntb-linkup-poc&id=053af2b3c6a1
 
-I don't have documentation for the RTL8251B's SerDes mode registers.
-rtl822xb_update_interface() reads the RTL822x SERDES_CTRL3 register and
-only knows 2500BASE-X and SGMII, so using it here would rest on a guess
-that the register layout matches, and it couldn't report a 5 Gbit/s mode
-anyway. Filling possible_interfaces would be the same kind of guess. As
-the review notes, the generic C45 driver that bound before didn't track
-the interface either. Support for another strapping can be added once
-there's hardware that uses it.
+Thanks Koichiro for looking at this!
 
-> [Severity: Low]
->
-> This entry has no .set_loopback.
+Oguzhan, if you agree with this direction, feel free to take the concept or patches and continue with it to upstream. Thanks!
 
-Right. The RTL8224 and RTL8261x entries and the generic C45 driver have
-the same gap, and I haven't checked whether genphy_c45_loopback() works
-on this PHY, so I've left loopback out of this patch.
+DJ
 
-On Wed, Dec 9, 2026 at 7:17=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wrot=
-e:
->
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The new RTL8251B driver matches every C45-probed PHY with ID
->   0x001cc86a (rtl8251b_c45_match_phy_device ->=E2=80=A6
-> - [Low] The new RTL8251B entry in realtek_drvs[]
->   (drivers/net/phy/realtek/realtek_main.c, lines 3430-3438) does not set=
-=E2=80=A6
->
-> --
->
-> net: phy: realtek: add support for the RTL8251B 5Gbps PHY
->
-> This adds a Clause 45 driver entry for the mass production RTL8251B
-> (PHY ID 0x001cc86a). It reuses the RTL8224 C45 helpers. Its probe clears
-> devices-in-package bit 0 so that phylib restarts autonegotiation through
-> MMD 7 on Clause 45 only MDIO buses.
->
-> > diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/r=
-ealtek/realtek_main.c
-> > index ece327d3cfc37..460184e1e6d56 100644
-> > --- a/drivers/net/phy/realtek/realtek_main.c
-> > +++ b/drivers/net/phy/realtek/realtek_main.c
->
-> [ ... ]
->
-> > @@ -3409,6 +3427,15 @@ static struct phy_driver realtek_drvs[] =3D {
-> >               .resume         =3D rtlgen_resume,
-> >               .read_page      =3D rtl821x_read_page,
-> >               .write_page     =3D rtl821x_write_page,
-> > +     }, {
-> > +             .match_phy_device =3D rtl8251b_c45_match_phy_device,
-> > +             .name           =3D "RTL8251B 5Gbps PHY",
-> > +             .probe          =3D rtl8251b_c45_probe,
-> > +             .get_features   =3D rtl822x_c45_get_features,
-> > +             .config_aneg    =3D rtl822x_c45_config_aneg,
-> > +             .read_status    =3D rtl822x_c45_read_status,
->
-> [Severity: Medium]
->
-> Is it safe to assume a fixed host interface for every RTL8251B?
->
-> rtl8251b_c45_match_phy_device() matches on the PHY ID alone. This entry
-> has no .config_init, .get_rate_matching or .inband_caps, and it never
-> fills phydev->possible_interfaces.
->
-> rtl822x_c45_read_status() only decodes copper speed and duplex from
-> RTL_PHYSR. The RTL8221B and RTL8226 entries use rtl822xb_c45_read_status(=
-)
-> instead, which also keeps phydev->interface in step with the SerDes mode.
->
-> The commit message says:
->
->   The driver doesn't configure the host SerDes. On this board it comes up
->   in USXGMII mode, which doesn't change with the link speed.
->
-> Some boards may strap the RTL8251B to a SerDes mode that changes with
-> speed, for example switching between 5GBASE-R, 2500BASE-X and SGMII.
-> Others may use a mode that needs rate matching. On those boards
-> phydev->interface would keep the value it had at attach time.
->
-> Would phylink then leave the MAC/PCS in the wrong mode? That would show
-> link up but pass no traffic, and give no warning.
->
-> This depends on whether other boards strap the PHY differently. The
-> generic C45 driver that bound before this patch did not track the
-> interface either.
->
-> Could the driver at least read and check the SerDes mode, for example
-> in a config_init, or fill in possible_interfaces?
->
-> > +             .suspend        =3D genphy_c45_pma_suspend,
-> > +             .resume         =3D rtlgen_c45_resume,
->
-> [Severity: Low]
->
-> This entry has no .set_loopback. What happens when loopback is requested
-> on the Clause 45 only bus described in the commit message?
->
-> phy_loopback() falls back to the Clause 22 helper:
->
-> drivers/net/phy/phy.c:phy_loopback() {
->     ...
->         if (phydev->drv->set_loopback)
->                 ret =3D phydev->drv->set_loopback(phydev, enable, speed);
->         else
->                 ret =3D genphy_loopback(phydev, enable, speed);
->     ...
-> }
->
-> genphy_loopback() then accesses MII_BMCR and MII_BMSR directly:
->
-> drivers/net/phy/phy_device.c:genphy_loopback() {
->     ...
->         phy_modify(phydev, MII_BMCR, ~0, ctl);
->
->         ret =3D phy_read_poll_timeout(phydev, MII_BMSR, val,
->                                     val & BMSR_LSTATUS,
->                                     5000, 500000, true);
->     ...
-> }
->
-> Clearing MDIO_DEVS_C22PRESENT in rtl8251b_c45_probe() only changes the
-> paths taken by phy_restart_aneg() and phy_config_aneg(). phy_loopback()
-> does not check devices_in_package.
->
-> For example, ethtool -t on a DSA user port takes this path:
->
-> dsa_user_net_selftest()->net_selftest()->net_test_phy_loopback_enable()
->   ->phy_loopback()->genphy_loopback()
->
-> The C22 accesses fail on this bus, because otto_emdio_run_cmd() returns
-> -ENXIO. The PHY loopback selftest then returns an error.
->
-> The generic C45 driver that bound before this patch has the same gap,
-> and so do the RTL8224 and RTL8261x entries. It is also not certain that
-> genphy_c45_loopback() would work on this PHY.
->
-> Is a C45 loopback implementation worth adding here?
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261206-rtl8251b-v2-0-754bb4264ad0%40gmail.com
+
