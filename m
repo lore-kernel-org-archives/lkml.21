@@ -1,90 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796816259;
-	b=aD2pW01lAgqWyrTlwsjD01RjjaGIWkCPXrqEbZ9xRGZ5iZEI3UiGzKk9z+ok95Dyp4sk
-	 GSjpGxLjrplAb7zA4OtHZsG/AfbFyjjzVW3D1wjNkSe/59aUk12bbW8F0LNhf1InvnhBs
-	 CGdlYZspJgz2a1isWlzvO0suVDb02ZibStOprAeXiyraplFbJ41XP3l/GBQMuAQleYVSr
-	 vunypBGc9dVMMaB6RiWDeQX8yzYNgt3MUC0ogaTpjVjKRznnmdWrgkFbj5OIXxdeXSGrh
-	 uMJAM0pk8elM1lr6QRhDiHGhyESCY8FabtvK7OvWT4s5krhfoZgxsoRSGzQggmgJoRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796816259;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.33
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796816260;
+	b=pKx/iNUj+StyrzCffTuftel+YBWH14JFL9SRNs5X/BqiCqElnkbe4GpBlmTWBYXEpn2h
+	 S1Q4NV37dvZ4SRJjdAvB17c/3qz9y1ENTdi2JPFmJUoNIy7GLQHqJMiMUrj3MR4kR+DJC
+	 zbnD4cV+kKcnANgM0T7NWjsTBefsU/ahz3GuYNqWjm018AtQs+pJukqehyBRKfw1+ogHj
+	 a6P+xFqHCQueSR1eVhBiOHB8MHYOQWBLVUeoAftSaN/HjT7DSPiw7+9lyFvfZj/k4TEdy
+	 s8Lg+JISWKUO34+I82kII81P0pxMB/WfuUBlsJmWNWNc7XzIiukd5drMGYNK7PCTNrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796816260;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=lOwGhJ7vR/apC8YY+FajoLqpK51/tXwIbFpl/YCzCf0=;
-	b=LKH+bRYjD9ayJuPdpzoOIqfD9g0J7bvmdZs01US2ONS7arkEIv1AuFVJVeeKMPkiQVBg
-	 VXoba4JKEEvFt+VaoVlPncbrMip/krKuokOpLc3O4TJj+lX1nWIVIZ4dlhuA06uAP8AXl
-	 /HT1MyIjbmKaO9Q4VwZ8qVFQHdEVf7ZDdFwA5T6w5C9hu+ftXRzYQlrx0RuV0S/MkAYgW
-	 pijzhdnVimEZt7FKjuyn7dTZDgO9dQaJrBGt44PedUVFjXf5qHDmazUKXiHOivwoIbrgo
-	 nrLKfYkWu+tNY0AfukIwirH8PBTHBZwqiGr7bYTqmZT/Br5K3x8jPb4khKs0FZixeqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=OBSNLZlX;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/o99lyCX1JdLwPxm9Kvs8x7wZQZ3UQZ+HF3UloA2/QU=;
+	b=Mh242aNblaucdvDJeMScVP4i2e2fA61UVLhAIfy7S7GVmNgZ1oldsanxW74OVvlacBTJ
+	 CJJZWVYihAXVdFxdMm+zK1o9wUB9C6sHqUG0BfSRNCa9li/WkEusWoA7w9fvhrlUUHVyL
+	 y5p0GXw1BwB6Zf7uFswzA2m39z8eawobV8I9bnAYXZx21AUUTw7YyAyAFoqa2EJppGP/j
+	 v9pxcSJE0Pv14pduBVGWq2l1fUJJHyJcAqxCjqaQYNqgAtWJScCYhhDDn8gMKmedRobaH
+	 8JjXjwe7RKBzgh2MTLmJFy5Z6FUTo+/KcfKeWGRvn2dwdZ3J76kvF8rdgwCtQEkhaEA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=renesas.com;
+	spf=pass smtp.mailfrom=renesas.com;
+	dkim=pass header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=CyGWUjoh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.33
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11011033.outbound.protection.outlook.com [40.107.74.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C76606A684
-	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 11:37:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0C76606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA04606A68D;
+	Wed,  9 Dec 2026 11:37:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA04606A68D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=renesas.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=renesas.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=OBSNLZlX
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so6720705e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 03:37:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796816257; x=1797421057; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lOwGhJ7vR/apC8YY+FajoLqpK51/tXwIbFpl/YCzCf0=;
-        b=OBSNLZlX7scEPXnRxKlya4CiXyu3UjMdoU7gQKe9TubunjzGN+PpyJ+QdOe3tTOBKy
-         tYex68cAU7R1RIbldHXOWn0C51NuxUFHwYrQw4YtyJbZCBgDbtdUd6YYCzT9RbHe2sAd
-         ZSpalCjqurffhc8nSBzTqnceqfmcx69WubBXL/URigqYO6t1ksqbsuF65v5CKUqSyXNg
-         fMw9pU48iHPe82t3cLKKdn8iuW3W+nT8LoZFxEQLd3zhwW8I79U8AexejkDy6zdCzQeN
-         KrzjBbY3YVrgCTITtom/W4Ko/uuevSqGUEZ+Spi1Ds6ARtqQZ9l19wcwKP7ijzIg4D15
-         OwdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796816257; x=1797421057;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lOwGhJ7vR/apC8YY+FajoLqpK51/tXwIbFpl/YCzCf0=;
-        b=ybeEbCqPYmqk5aFfYP0LljKDCf/TTrGNWvMRSnO1VIL0gaULSlxq8mD6oF8H1LeGGq
-         +9xBfQXsmj2p/8EJQe3AII/4K0LiixAZdpy4oCwC1hS6D7C8/DT9iXGik2ZqL98Tq+6Z
-         MxEZ83Scg4bfSbhu5Pa7hdzrTEhPAvMMqqPQgJ3eC1UsUmi1H0HKkmhcKn5v0OSWGSMH
-         HYrtOC1Jtr0TuouM6bQbsPNqtMq0JQjAVu9zwCXY5+kkltYcQ8pH1OomdL+h9MV11pfN
-         Eob6Bkxkd96SRnxG/6GFmZZGH7ZT2UM5NrVUF7nfkRvqoVCNk5mdLNCMKUslLZhMZTWY
-         vdMw==
-X-Forwarded-Encrypted: i=1; AL+hErELNzAQoXvqiXhfIKuyBbzXqsrp0d/0oOBtc/tG3ybv2ksyIXw2GorWzpo24hP+hts7Vco+Sape56+gw3I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RknchAJ7+yWJpT5lDlYnGXM2nBIsA1tV9qbV1JJgkNygSFai+
-	s+USfkeflCThr9X3KiWDCcFjiKTZFwo+C2HD2DtA/EgHZnj+MTKJQM0NOXmIfSWnSfk=
-X-Gm-Gg: AZFdTZf7XBoiHzRYTqW43PiPIyA9dQF93bg61zOq/QsEQSNpzg9Vp2P19sxwbBw+WkW
-	7pzXAOKl/zJiDLa55IIKgYtryfDJ+KC1kKHr6lC/s6rBEGr/iGhvSozor1PwN4yoXS1GR72ZLF7
-	MlNZCX4VrImSbxdA7IjQ5GIltp53rAE7yHRzUbKfrjDArVskl72eop5mTALyMqGT0zd6TObsJNT
-	5C+5LNlu8xjnihRPO7bqBA8sPslxUtn2hbtSwtqhbveAuRN8RT4kVTuR172Y5TH5F11oY9tSbFp
-	BMLxQT67XX3swrSOwocbhWkNuH94REubi9+jFg04Dzjq9bnJy8Wxam/WGk5Bi20lIbgIk0DmkDQ
-	Bs8NC/tOGGrfaIbhN+sgvt4zW1Qg0dLYISF6zVOvVMZV7bKtbBAluNQrsMcvy2dy2szebWPjaCn
-	xT1EPQ7Mo8fU+A1JdtARZHbRgHtDESdYbuF+PJ0fF1vFi50QDIbV3d7R9q+EMk3xl1Lw4gdW9Sw
-	cj2q9Lhbi1X/dwe3l17xAsXs07nmBZDCzdT1g6Or1qTg7YdktTKA+EAN7tDB0rKeYXFalqpK39V
-	hys2CT6z4FYAuH3Nn1WqOvC8R3V1L7QhJyR7XmX9eG2o38EDc1B+j/lDk6Z++L0f4TngjuuZDvI
-	BX+iGperKZQ==
-X-Received: by 2002:a05:600c:5394:b0:4a7:7f3f:6f8e with SMTP id 5b1f17b1804b1-4bc0ec6f393mr49865105e9.0.1796816256901;
-        Wed, 09 Dec 2026 03:37:36 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11db9284sm26981825e9.15.2026.12.09.03.37.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:37:36 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Wed, 09 Dec 2026 15:37:09 +0400
-Subject: [PATCH v2 2/2] gpio: pca953x: Re-check level-triggered lines that
- stay active
+	dkim=pass (1024-bit key, unprotected) header.d=renesas.com header.i=@renesas.com header.a=rsa-sha256 header.s=selector1 header.b=CyGWUjoh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ZR9JdvBBbknINKAf8ZqYSV/REEtYnbhu/zxXI3TnDD719iuPK9WbPDxVtogKQKnt+qIj+PBNLL3yTaH+P3IfstTRujQM7ObQ/LhrjEDvj68THEI4QKawgjebNYx1c80VbLcqVec7DsGnVYAOe3nkSLK7U3DzvOqy8VvGKnDs0yhekCLtnzOe7R1G58T9OhcPA7h1YWX013LaIaz0G02v/xBytqlkq7KDvmCe7ETtUkCgvVHYCeLGNBzJ2NyAAQ38jOHNXohpkrYwCVjR0oKVxeUcGcSqdxeTQdcmzigal858noc/1ZvjgvcYYEHiXZlo+i4So0Ok0m4l7Leb2jLGsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/o99lyCX1JdLwPxm9Kvs8x7wZQZ3UQZ+HF3UloA2/QU=;
+ b=v5weh4PQw5w7huF69maNX+pMLvGxQW2BvPJpxlw5eOZqV++lcV1cSCdG2nNP1evHYJ2+3DdftLecHQrHXgZX2oRS3MKL2vNvvq+AZIX+U9RwC4qg+nHF3gL46ndvz9E6DkTVF4pVNgwwxe6pEQCmC/3c4ZKfSHgqgG8KM/kMs1VXRm5kr2nr1R8sw0VvIZvth5Tzbp9sDWd4K2xhnd4KAqkg9ovd1OOC2legNeP7yjXJx1K5nrBgUG3ivUZHbm1OdD9NeU38svz7Zt/22i4oi3NIIDY+rOSX3aQN1cr++GrGuQTWB49Dc36TdSVIAGXX1qWFNvs9pXqA3HaDepzkAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 8.62.32.50) smtp.rcpttodomain=baylibre.com smtp.mailfrom=renesas.com;
+ dmarc=pass (p=none sp=none pct=100) action=none header.from=renesas.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=renesas.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/o99lyCX1JdLwPxm9Kvs8x7wZQZ3UQZ+HF3UloA2/QU=;
+ b=CyGWUjohJNKdSHR2obyMuEpwj8HZVwFs19mXOsWp3gK7VEjKMsAHPrSQpEngHuRJyp69p+vzlieAfK1mXRZIND67gU2VEk3M2hfY/GwjseUiLUhP0nC5IQPfQtqj5aHKQUzjjUeUxfAXNM8TPKuePbW2j60m0nlFumjw0I1wQxc=
+Received: from OS3PR01CA0068.jpnprd01.prod.outlook.com (2603:1096:604:de::19)
+ by TYYPR01MB12963.jpnprd01.prod.outlook.com (2603:1096:405:15b::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 9 Dec 2026
+ 11:37:36 +0000
+Received: from OS3PEPF0000003C.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:604:de:cafe::c) by OS3PR01CA0068.outlook.office365.com
+ (2603:1096:604:de::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Wed, 9
+ Dec 2026 11:37:36 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 8.62.32.50) smtp.mailfrom=renesas.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=renesas.com;
+Received-SPF: Pass (protection.outlook.com: domain of renesas.com designates
+ 8.62.32.50 as permitted sender) receiver=protection.outlook.com;
+ client-ip=8.62.32.50; helo=ejcrelay004p.adwin.renesas.com; pr=E
+Received: from ejcrelay004p.adwin.renesas.com (8.62.32.50) by
+ OS3PEPF0000003C.mail.protection.outlook.com (10.167.240.5) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
+ via Frontend Transport; Wed, 9 Dec 2026 11:37:35 +0000
+Received: from [192.168.1.82] (DEU-5CG6192QFB.adwin.renesas.com [10.226.92.71])
+	by ejcrelay004p.adwin.renesas.com (Postfix) with ESMTP id A574E3000224;
+	Wed,  9 Dec 2026 20:37:26 +0900 (JST)
+From: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Date: Wed, 09 Dec 2026 11:37:00 +0000
+Subject: [PATCH v4 2/6] i3c: renesas: Drop comma after OF match table
+ sentinel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,265 +103,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-pca953x-level-reenable-v2-2-cc0431b9484c@flipper.net>
-References: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
-In-Reply-To: <20261209-pca953x-level-reenable-v2-0-cc0431b9484c@flipper.net>
-To: Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, Potin Lai <potin.lai.pt@gmail.com>
-Cc: Emanuele Ghidoli <emanuele.ghidoli@toradex.com>, 
- bui duc phuc <phucduc.bui@gmail.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8882; i=alchark@flipper.net;
- h=from:subject:message-id; bh=bePTt6vODU3F4zu/uwVkFMhmhjwoJJOFFF8CEAL+a6w=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRL2pbzm5/5bir/K2ejhVM4o9SVeTfvakmprhVvPvY7p
- H5/qkF5x0QWBjEuBksxRZa535bYTjXim7XLw+MrzBxWJpAh0iINDEDAwsCXm5hXaqRjpGeqbahn
- aKRjrGPEwMUpALe1lpFhzqSE8rvRwbnSsU5v4z1Zz1/kPMVz7hXffL3UFadWad/WZmR4/n7VBCc
- 1oXuqXmX1HAVZzRYFU95LrJ8hF56wV3OpYTAHAA==
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+Message-Id: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-2-6e3098ede5b7@renesas.com>
+References: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+In-Reply-To: <20261209-divo-ssgrlpcsrc-2966-i3c-v4-0-6e3098ede5b7@renesas.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ Diogo Ivo <diogo.ivo.sx@renesas.com>, 
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796816225; l=1034;
+ i=diogo.ivo.sx@renesas.com; s=20240529; h=from:subject:message-id;
+ bh=ATAH+vQdCxnq7LdGTCbbNvUka4h7G87AK1RFIAXwxgM=;
+ b=ntY4w7svJPG1hQ0aKSYEwsHw53mb+aNNOrKg7Mxi/IY4aYu1iS9pxs8+Izx2FdB8pRkQeQWML
+ djEPBmKQ3JPAQo8iJMh+qtJTHmF8LsrZTFIh281MeqEq8DawkfqPeIp
+X-Developer-Key: i=diogo.ivo.sx@renesas.com; a=ed25519;
+ pk=BRGXhMh1q5KDlZ9y2B8SodFFY8FGupal+NMtJPwRpUQ=
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: OS3PEPF0000003C:EE_|TYYPR01MB12963:EE_
+X-MS-Office365-Filtering-Correlation-Id: fc9e9618-f028-4b42-752d-08df55e8d222
+X-LD-Processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|1800799024|376014|7416014|56012099006|11063799006|22082099003|18002099003|921020|10067099003|261022075727099003|261021121427099003|261021123027099003|261009221227099003|261009223027099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	+uo7tnM34Lto/VBk/KDg8oLdT9IlcwVh+KGO0jORerjXrY49bqBVfVN+uJ6+Nm1eVNjsknQtCFQyR28TdqOjexL+2IwiuR1i0eTNHtrX3MCWxwxshonn47VgsbYNgbdLsJ1dE7fca56haVV/Kfh6/CzhHMFDb7f/UQJywTYPkPUgyGZr/25BwPgMduApcMPc7uuLDtnOAkqqTq3O5WcZA/9Sq7FYpaiKdeOe8WvfUqeTx67c9YYffsGDCyzI3ZG4hH5utAiGt3/f0ANdYUHDhJ3R42k+wjLUJtmnFjjctWJfO+r6vOGk1zGun/mu2xY5dNKexm/kS0fr+UQkykxgqTjLNKTFBdhQ7En06kNxMOyA1XBrgOSE81jezbsIOaST4+TNQWT87VCzhNYfwRryXpEQRxiDg2W52JKLBH8j7s88fDfhy6ReSbqCrRQV+Dt+V80b/N+ZwlwIKCmCu/sgunGimCWpVpPW5Jy3fPCc8BucZ0cEg5LeA+iYk2BjDYCU4xWO48Ecg6J6Nz+QNZBB9VDfEMvRyU4wnFpkcHNKM0B/bjaYnHjX6qxWm5JvJiCgCO3NZWxklNPiLckS8ZhkTBWB8JD3g6/orO/OuUFkB1RzWqqeUeTLk3jS0/fQgVHpdeH5nzBNwRVd+jAtI/9sdIt1IrXLG4nfy/6m84W8fAdtk4u7WbebkqYMY8FUs08dHelhrScvgaT4w+Zl3YWJWQx4mLIWNFz7yK9STb8h4K0VRGLXfDZpCmhPst/EEcSb
+X-Forefront-Antispam-Report:
+	CIP:8.62.32.50;CTRY:JP;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ejcrelay004p.adwin.renesas.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(22082099003)(18002099003)(921020)(10067099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009221227099003)(261009223027099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	duq1L4ZP10r616tme0UWoCcG2iBz6NO9rrpOQNUpeWzdr4APNUEzIxXGFxwMiXwlBIEJCx580xFHgNPrUMKYPC1Wtr5MA9GqsBjd7rsRf5IjWodURvRv8twAxpGk7zNg8g9kZBItNxIeJvEKakRJM7THY9JqBTitwqBPe8DX3vtPKGTmJ7qWUJJZjjV7HKXSgCbulPwqWE9JZbvqoDXjVTYYcZnVAASHFHWtHi0VQkr0zFVf0WoeJcjP3Aj7d0EnwW+eUejOGYRttpvRbLbT47JVOjSWYPY7dBK5X68uMHgRnobmzgyBIsoOezy0oGHEXyKFyHmMmciqB/LGazli+Zy2nzW3xTSCY5uTebXo5AF1yAV+m4fuuh3dkOh2aGaFIrjV74q5XnKjygSM/6yvA/fryWYUDpau/J03WvuBNttSCdgefHGweR3SYgGjPtLa
+X-OriginatorOrg: renesas.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:37:35.5508
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc9e9618-f028-4b42-752d-08df55e8d222
+X-MS-Exchange-CrossTenant-Id: 53d82571-da19-47e4-9cb4-625a166a4a2a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=53d82571-da19-47e4-9cb4-625a166a4a2a;Ip=[8.62.32.50];Helo=[ejcrelay004p.adwin.renesas.com]
+X-MS-Exchange-CrossTenant-AuthSource: OS3PEPF0000003C.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYYPR01MB12963
 
-The expanders only interrupt when an input changes from the value last
-read, so they cannot express a level that is still active once its
-handler has run, or once its consumer re-enables the interrupt. That is
-the case whenever a new event comes in before the handler, or the
-deferred work of a consumer that disables its interrupt meanwhile, has
-cleared the last one. No input changes, the expander stays quiet, and the
-event sits unnoticed until an unrelated line on the same expander happens
-to change.
+Drop the unnecessary terminator comma on the compatible table.
+No functional changes intended.
 
-On a board with a FUSB302 behind a TCA6416 this loses the source's Accept
-in most USB PD negotiations, so the sink keeps timing out and issuing hard
-resets for tens of seconds before it gets a contract. A FUSB302 driver
-that handles its interrupt in the IRQ thread rather than in deferred work
-stops getting interrupts within seconds of a burst of USB PD messages
-instead: its RX FIFO fills up and the chip stops acknowledging them.
-
-Read the inputs again once a level-triggered interrupt has been handled,
-as a level-sensitive interrupt controller would raise it again while it
-is active. Do that in the handler itself, as an expander nested behind
-another one has no thread to run again. Leave out interrupts the consumer
-keeps disabled, which would only spin, and stop once the expander's own
-interrupt is disabled, as disable_irq() waits for the handler. A level
-left active then raises no new interrupt, so re-check it on resume, and
-abort the suspend if it is a wakeup source, as a level-sensitive wakeup
-interrupt would.
-
-Have the interrupt thread do the same when a level-triggered interrupt is
-enabled, so that nested handlers stay serialized and never run under the
-locks of whoever enabled it, except while the expander's own interrupt is
-disabled and its registers are cache-only: resuming the expander does it
-then, which also covers the lines resume enables before it. Hook
-.irq_enable rather than .irq_unmask, as the core disables interrupts
-lazily without masking them, so re-enabling one does not unmask it. An
-expander nested behind another one only re-checks after its handler, as
-it has no thread to wake.
-
-Fixes: 417b0f8d08f8 ("gpio: pca953x: Add support for level-triggered interrupts")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 ---
- drivers/gpio/gpio-pca953x.c | 108 ++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 100 insertions(+), 8 deletions(-)
+Changes in v2:
+ - Picked up R-b from Wolfram Sang and Frank Li
+---
+ drivers/i3c/master/renesas-i3c.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-pca953x.c b/drivers/gpio/gpio-pca953x.c
-index 4b75de984352..6b78559bb1f9 100644
---- a/drivers/gpio/gpio-pca953x.c
-+++ b/drivers/gpio/gpio-pca953x.c
-@@ -24,6 +24,7 @@
- #include <linux/regulator/consumer.h>
- #include <linux/seq_file.h>
- #include <linux/slab.h>
-+#include <linux/suspend.h>
+diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
+index c92d6fb4a6fb..6eaff56139c6 100644
+--- a/drivers/i3c/master/renesas-i3c.c
++++ b/drivers/i3c/master/renesas-i3c.c
+@@ -1626,7 +1626,7 @@ static const struct dev_pm_ops renesas_i3c_pm_ops = {
+ static const struct of_device_id renesas_i3c_of_ids[] = {
+ 	{ .compatible = "renesas,r9a08g045-i3c" },
+ 	{ .compatible = "renesas,r9a09g047-i3c" },
+-	{ /* sentinel */ },
++	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, renesas_i3c_of_ids);
  
- #include <linux/gpio/consumer.h>
- #include <linux/gpio/driver.h>
-@@ -232,6 +233,8 @@ struct pca953x_chip {
- 	DECLARE_BITMAP(irq_trig_fall, MAX_LINE);
- 	DECLARE_BITMAP(irq_trig_level_high, MAX_LINE);
- 	DECLARE_BITMAP(irq_trig_level_low, MAX_LINE);
-+	bool irq_level_recheck;
-+	DECLARE_BITMAP(irq_level_active, MAX_LINE);
- #endif
- 	atomic_t wakeup_path;
- 
-@@ -834,6 +837,19 @@ static void pca953x_irq_unmask(struct irq_data *d)
- 	set_bit(hwirq, chip->irq_mask);
- }
- 
-+static void pca953x_irq_enable(struct irq_data *d)
-+{
-+	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
-+	struct pca953x_chip *chip = gpiochip_get_data(gc);
-+	irq_hw_number_t hwirq = irqd_to_hwirq(d);
-+
-+	pca953x_irq_unmask(d);
-+
-+	if (test_bit(hwirq, chip->irq_trig_level_low) ||
-+	    test_bit(hwirq, chip->irq_trig_level_high))
-+		chip->irq_level_recheck = true;
-+}
-+
- static int pca953x_irq_set_wake(struct irq_data *d, unsigned int on)
- {
- 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
-@@ -852,6 +868,21 @@ static int pca953x_irq_set_wake(struct irq_data *d, unsigned int on)
- 	return 0;
- }
- 
-+/*
-+ * The chip only interrupts on input changes: scan for levels already active.
-+ * Left to resume while the expander's own IRQ is disabled.
-+ */
-+static void pca953x_irq_level_recheck(struct pca953x_chip *chip)
-+	__must_hold(&chip->irq_lock)
-+{
-+	if (!chip->irq_level_recheck ||
-+	    irqd_irq_disabled(irq_get_irq_data(chip->client->irq)))
-+		return;
-+
-+	chip->irq_level_recheck = false;
-+	irq_wake_thread(chip->client->irq, chip);
-+}
-+
- static void pca953x_irq_bus_lock(struct irq_data *d)
- {
- 	struct gpio_chip *gc = irq_data_get_irq_chip_data(d);
-@@ -899,6 +930,8 @@ static void pca953x_irq_bus_sync_unlock(struct irq_data *d)
- 		pca953x_gpio_direction_input_unlocked(&chip->gpio_chip, level);
- 
- out:
-+	pca953x_irq_level_recheck(chip);
-+
- 	mutex_unlock(&chip->irq_lock);
- }
- 
-@@ -919,6 +952,10 @@ static int pca953x_irq_set_type(struct irq_data *d, unsigned int type)
- 	assign_bit(hwirq, chip->irq_trig_level_low, type & IRQ_TYPE_LEVEL_LOW);
- 	assign_bit(hwirq, chip->irq_trig_level_high, type & IRQ_TYPE_LEVEL_HIGH);
- 
-+	/* A disabled line is re-checked on enable */
-+	if ((type & IRQ_TYPE_LEVEL_MASK) && !irqd_irq_disabled(d))
-+		chip->irq_level_recheck = true;
-+
- 	return 0;
- }
- 
-@@ -946,6 +983,7 @@ static void pca953x_irq_print_chip(struct irq_data *data, struct seq_file *p)
- static const struct irq_chip pca953x_irq_chip = {
- 	.irq_mask		= pca953x_irq_mask,
- 	.irq_unmask		= pca953x_irq_unmask,
-+	.irq_enable		= pca953x_irq_enable,
- 	.irq_set_wake		= pca953x_irq_set_wake,
- 	.irq_bus_lock		= pca953x_irq_bus_lock,
- 	.irq_bus_sync_unlock	= pca953x_irq_bus_sync_unlock,
-@@ -1035,15 +1073,24 @@ static irqreturn_t pca953x_irq_handler(int irq, void *devid)
- 	struct pca953x_chip *chip = devid;
- 	struct gpio_chip *gc = &chip->gpio_chip;
- 	DECLARE_BITMAP(pending, MAX_LINE);
-+	DECLARE_BITMAP(active, MAX_LINE);
-+	bool handled = false;
- 	int level;
- 	bool ret;
- 
--	bitmap_zero(pending, MAX_LINE);
-+	/*
-+	 * The chip only interrupts on input changes: rescan while handled
-+	 * levels stay active and enabled. Stop once the expander's own IRQ is
-+	 * disabled, as disable_irq() waits for this handler.
-+	 */
-+	do {
-+		bitmap_zero(active, MAX_LINE);
-+		bitmap_zero(pending, MAX_LINE);
- 
--	scoped_guard(mutex, &chip->i2c_lock)
--		ret = pca953x_irq_pending(chip, pending);
--	if (ret) {
--		ret = 0;
-+		scoped_guard(mutex, &chip->i2c_lock)
-+			ret = pca953x_irq_pending(chip, pending);
-+		if (!ret)
-+			break;
- 
- 		for_each_set_bit(level, pending, gc->ngpio) {
- 			int nested_irq = irq_find_mapping(gc->irq.domain, level);
-@@ -1054,11 +1101,23 @@ static irqreturn_t pca953x_irq_handler(int irq, void *devid)
- 			}
- 
- 			handle_nested_irq(nested_irq);
--			ret = 1;
-+			handled = true;
-+
-+			if ((test_bit(level, chip->irq_trig_level_low) ||
-+			     test_bit(level, chip->irq_trig_level_high)) &&
-+			    !irqd_irq_disabled(irq_get_irq_data(nested_irq)))
-+				__set_bit(level, active);
- 		}
-+	} while (!bitmap_empty(active, gc->ngpio) &&
-+		 !irqd_irq_disabled(irq_get_irq_data(irq)));
-+
-+	/* Stopped for suspend: re-check on resume, or wake up for them */
-+	if (!bitmap_empty(active, gc->ngpio)) {
-+		bitmap_copy(chip->irq_level_active, active, gc->ngpio);
-+		chip->irq_level_recheck = true;
- 	}
- 
--	return IRQ_RETVAL(ret);
-+	return IRQ_RETVAL(handled);
- }
- 
- static int pca953x_irq_setup(struct pca953x_chip *chip, int irq_base)
-@@ -1402,6 +1461,16 @@ static int pca953x_restore_context(struct pca953x_chip *chip)
- 	if (ret && chip->client->irq > 0)
- 		disable_irq(chip->client->irq);
- 
-+#ifdef CONFIG_GPIO_PCA953X_IRQ
-+	bitmap_zero(chip->irq_level_active, MAX_LINE);
-+
-+	/* Lines enabled or left active over suspend; set by the irqchip only */
-+	if (!ret && chip->irq_level_recheck) {
-+		scoped_guard(mutex, &chip->irq_lock)
-+			pca953x_irq_level_recheck(chip);
-+	}
-+#endif
-+
- 	return ret;
- }
- 
-@@ -1450,7 +1519,30 @@ static int pca953x_resume(struct device *dev)
- 	return ret;
- }
- 
--static DEFINE_SIMPLE_DEV_PM_OPS(pca953x_pm_ops, pca953x_suspend, pca953x_resume);
-+static int pca953x_suspend_noirq(struct device *dev)
-+{
-+#ifdef CONFIG_GPIO_PCA953X_IRQ
-+	struct pca953x_chip *chip = dev_get_drvdata(dev);
-+	struct gpio_chip *gc = &chip->gpio_chip;
-+	int level;
-+
-+	/* An active level raises no new interrupt: wake up for it right away */
-+	for_each_set_bit(level, chip->irq_level_active, gc->ngpio) {
-+		int irq = irq_find_mapping(gc->irq.domain, level);
-+
-+		if (irq > 0 && irqd_is_wakeup_set(irq_get_irq_data(irq))) {
-+			pm_system_wakeup();
-+			break;
-+		}
-+	}
-+#endif
-+	return 0;
-+}
-+
-+static const struct dev_pm_ops pca953x_pm_ops = {
-+	SYSTEM_SLEEP_PM_OPS(pca953x_suspend, pca953x_resume)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(pca953x_suspend_noirq, NULL)
-+};
- 
- /* convenience to stop overlong match-table lines */
- #define OF_653X(__nrgpio, __int) ((void *)(__nrgpio | PCAL653X_TYPE | __int))
 
 -- 
 2.56.1
