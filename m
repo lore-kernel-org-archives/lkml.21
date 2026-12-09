@@ -1,86 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796836458;
-	b=Qk9OnvsjdPThFclGzO7mSKK4ihoOQZ8sj8EOogBhBZeFQ6LU3kyQuKyUvlo9pD9R6/yE
-	 tWTh5CCw/Rp1HJeuJjphBlhaMBQLnOWtj1WLhacFq++7wvbjhX33TctZYhZDgvEB5k6gr
-	 F6k3/nRlESzMY9YQlltksDn9YIT73t4okmYA6m6xDVMkangQXMYLtI//XNDu8dnRnE1+Z
-	 XeU6lVYe0QOy3XPf5KLiTV02IfIH9+GGgfbRn2id1//RkPX0tndI40TKJFVWFtw4MJuiR
-	 +HECI0ZqFC/67kHL3G/JpTiTZJEvELbWhgFAHFMqgRnAKfponjg71+tIaQ8vsscv37w==
+	t=1796836480;
+	b=kBmF4VgJdxW4iBgCF7D98Xt98fioUTCv6uKwjwXkkSWUvW7lGJnQaQthhR6z7ltMrgX7
+	 imoYswC4r1xpptYFlNoJ68/KEYUY1Ql5R1ox4t5O17Puw+St5d5ypN/i9bl+2EgQLH8k3
+	 wO5Rjti5nkx7okPbaY3kNAUO/bW0X1Eu+U2JaiynCu20fM/gxJFelJt12qzC4IXR9pUDR
+	 g/26kUhNqcPkQvy2FdJ44zJybeyg70FTKB0p0ZM66h0CWvgO1eKGqXZlux9Y0NKBrG65X
+	 u38UinqHSvtxVZJD/HGleEGA6scxs6dCaEB7GdKFoRUirmeT/+uA4/CoHGjZR88po7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796836458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836480;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=FbflQq4jEt1xICGBmw/WAdkX7CFmkpVo4WGsM6kzfMI=;
-	b=bCnOVj/jqTHbYiMuxxA34kenqeDe6OzRilSsLLQJvHnlk9QzgjVK0TOurP/2JA4w7Fr/
-	 iW8hgLMoKnUZsnZBJW0Immm7jnOi8Gi0s2NBMciox9W5Dn7rsvMQz+JdWnSgIUSmmM74O
-	 /QJCSsOlL55l0r5koG/3B8dKZk/rfeOVeyi7igwP5dU0QGxJZkSltA2Wfljqdi+HZAgb3
-	 nlPdjZ2yLYpKrTpwBEZ0DK5GKYv/R28qIXUAS0hvhZLAr14NIHT5VV+OsO/F2Ah6QhU7h
-	 NupEwpzapyWaBhqBhx1t1Fbn3wcUgvb4ALpseojocqyKUxlKVwICZ4HssXIRVJRxyRA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XemxwWd5t9RdQUHJ7NEDVjDpqpZV4t8cCriYAgARuS8=;
+	b=NzRk4k3wMtDoQXrGEIYZudG0OfoQbfby+R5vz0crjwZIg+BpEdp7EYB8ImlRHL8HGgo2
+	 H/nxiaY9jZqBtqPmI3ryxqj2F6IWEqJxLTF7OHQ8mWGwNbCLxkQsxhtvm20gTwnPtbQVr
+	 I9ulrO/7/NLLTOxAkLCvvT19NDBwpFqhSUggoJNN+8dVSUq6EluNPjEp8Th4tJDNn6xR5
+	 S3w5mB/rQ1WLUFvOIGcY9wWpud15icra0y6a91bKNxWEd1//u58vnOfEGjeQVbQUFL1fs
+	 v3FNr9Ebwerhxlb56DD7CZ4EK1zi09cpYBR1RF4GjT7dNHbF+Fv6XAfDB8DQsK/XzgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxMbM1SQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQeglOyS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC5C606A334;
-	Wed,  9 Dec 2026 17:14:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D72606A32D;
+	Wed,  9 Dec 2026 17:14:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CxMbM1SQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645A71F00A07;
-	Wed,  9 Dec 2026 17:14:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQeglOyS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7B41F00A06;
+	Wed,  9 Dec 2026 17:14:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796836458;
-	bh=FbflQq4jEt1xICGBmw/WAdkX7CFmkpVo4WGsM6kzfMI=;
+	s=k20260515; t=1796836480;
+	bh=XemxwWd5t9RdQUHJ7NEDVjDpqpZV4t8cCriYAgARuS8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CxMbM1SQcTVEbg7y1OwrwXQ/zZKEk2Z8jiZSg+O7N1YvUp53fanEyhWFL7wRAasxy
-	 G58R188vo6JP+ALxiwQTEWaEdeTb9UHIohb6KQyx9gGcyGyHf996V1UZ8TwwkWSzgU
-	 JmzjlH4bB5JdT/hCg6arv+ChHOpSTEsCX9Ksdw0wecHPk+6GgB09evCOrkOYrak78U
-	 eoheXneOhYPFZvaqiRJ3diqH+Ujg4FeuLBJ+cHyygJmpIyZQ3J36OaGrb9bImdYcLX
-	 zSK/yyED9+lEY8cn/ynDR0iZT7j2xeGFAFex3p5mAxyh/bj2C11NftvToq8kUipcMF
-	 Uq156nHJTRU1Q==
-Date: Wed, 9 Dec 2026 11:14:12 -0600
-From: Rob Herring <robh@kernel.org>
-To: Benjamin Robin <benjamin.robin@bootlin.com>
-Cc: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>,
-	Tero Kristo <kristo@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Vinod Koul <vkoul@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Swapnil Jakhade <sjakhade@cadence.com>,
-	Yuti Amonkar <yamonkar@cadence.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>,
-	Abhash Kumar Jha <a-kumar2@ti.com>,
-	Thomas Richard <thomas.richard@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linux-phy@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 03/22] dt-bindings: phy: cadence-torrent: make
- cdns,num-lanes optional again
-Message-ID: <20261209171412.GC2241606-robh@kernel.org>
-References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
- <20261202-phy-cadence-torrent-ng-v2-3-0b493387347b@bootlin.com>
- <20261208171801.GA972052-robh@kernel.org>
- <vu8NViMlRySeCKjr0_25CQ@bootlin.com>
+	b=iQeglOySxG3nROghixgo/Of7927XI0Q52lTZXRqO6ArVe9R9hT3KSQkOun5n1XtXx
+	 ByEyFKZgewLc/uY3YYF729GBRRmF53FpxUZ/4ekPKtJcpoRhbVenT79+kA3HJMYvQY
+	 0iiQvrX7PmcKjhvV/X9cLNdzbCEbDZt/94+GpO7LrLk0+zrHy24Jg/k4B1r9EimFpv
+	 krOt3gBa/CKJe9l6FTI8bnDaJg/Wh14DGjFyoMOTMJfwqcQbthiApMjU/pQM3msu7v
+	 avXtTOGSUShU8PWfXePFd+WuEJCntSwO7ST2oL9WXoC7CwWs1Xee0mTDaQ2Tol+enj
+	 VmHkd21LVl9vQ==
+Date: Wed, 9 Dec 2026 14:14:37 -0300
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>, Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>
+Subject: Re: [PATCH v5 4/4] perf annotate-data: Cache the per-instruction
+ data type resolution
+Message-ID: <axmMfUUIcYE1zwgE@phoenix2>
+References: <20261208042054.31225-1-acme@kernel.org>
+ <20261208042054.31225-5-acme@kernel.org>
+ <axewbbaLf-4FC4lr@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,27 +64,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <vu8NViMlRySeCKjr0_25CQ@bootlin.com>
+In-Reply-To: <axewbbaLf-4FC4lr@google.com>
 
-On Wed, Dec 09, 2026 at 09:37:55AM +0100, Benjamin Robin wrote:
-> On Tuesday, December 8, 2026 at 6:18 PM, Rob Herring wrote:
-> > On Wed, Dec 02, 2026 at 04:08:48PM +0100, Benjamin Robin wrote:
-> > > Make the cdns,num-lanes property optional again by defaulting to 4 lanes
-> > > when it is absent from the PHY node, restoring the behavior before it
-> > > was made mandatory in a previous commit.
+On Mon, Dec 07, 2026 at 11:23:25PM -0800, Namhyung Kim wrote:
+> On Tue, Dec 08, 2026 at 01:20:54AM -0300, Arnaldo Carvalho de Melo wrote:
+> > Resolving the data type behind a sampled memory operand parses the
+> > instruction and then looks for the CU, the CFA, the scopes and the
+> > variable in DWARF, all of it a function of the instruction rather than
+> > of the sample: a 560k-sample redis capture touches only 3,700 distinct
+> > instructions across the redis and kernel DSOs, so the walk is redone for
+> > every sample of an instruction.
 > > 
-> > Why?
+> > Memoize the result on (dso, ip): ip is sym->start plus the offset in its
+> > disasm line, already dso-relative, and the types it yields live in the
+> > dso's type tree, so the key holds a dso reference and every map of that
+> > dso shares the entry.  On a capture of six instances of one program that
+> > is a fifth of the keys a per-process key needs, with the peak RSS 6 MB
+> > below it.  A saved stats delta is replayed on a hit, so that 'perf
+> > report --sort cpu,type' and 'perf annotate --data-type --type-stat' come
+> > out byte-identical to the uncached build on the multi-process captures,
+> > the kernel-only i7 capture and the redis one.
+> > 
+> > The lookup runs before the debuginfo reload and the disasm scan, so a
+> > hit skips them; a final no-memory verdict and the lock-prefix alias are
+> > cached at the sample ip so those hits skip them too.  On the redis
+> > capture - userspace and kernel samples, perf mem record on i7 - the
+> > per-CPU data type report goes from 20.0s to 7.2s and --sort type from
+> > 4.8s to 4.0s.  The data type profiling tests pass with and without
+> > REFCNT_CHECKING=1.
 > 
-> I am confused. Because you clearly confirmed to go that way:
-> https://lore.kernel.org/all/20261201205904.GA3870511-robh@kernel.org/
+> I'm curious where this speedup comes from.  What is per-CPU data type
+> report exactly?  I thought (dso, ip) is checked only once, so I didn't
+> add a cache for the results.  But if you have multiple events and they
+> have samples in the same location, then it'd hit.
 
-That was hundreds of emails ago, do you expect me to remember?
+Right, that is one of the cases, but then there is skid, there are cases
+that end up not generating a hist_entry and then the negative result
+keeps being performed over and over, I updated the series with an extra
+patch that adds a debug mode to show the cache misses and hits to help
+explain the work the cache saves from being performed more than once,
+and here is a more detailed AI assisted response from a lot of back and
+forth with me (I wouldn't be so patient to test that many possibilities
+by hand, so yeah, thanks AI for helping me with that), that maybe helps:
 
-> Or do you mean that the commit message should be improved?
+The per-CPU data type report is `perf report --sort cpu,type`, that is
+where the 20.0s -> 7.2s comes from.
 
-Yes, commit msgs should answer why, not what.
+A hist entry is one row of the report: samples fold into it following
+the --sort keys, and each event has its own hists.  The type is resolved
+when that row is first sorted/formatted and memoized in he->mem_type, so
+each entry walks at most once.  The point is that the entry is not per
+instruction:
 
-Rob
+- the type sort entry compares by address (sort__type_cmp() is
+  sort__addr_cmp()), so `type` puts the instruction address in the hist
+  key;
+- `cpu` adds the CPU to that key: one entry per (cpu, instruction);
+- each event has its own hists, so multiply by the number of events;
+- the key is the sample IP, not the instruction start: skid puts several
+  sample IPs in the same disasm line, and the resolver maps them to the
+  same instruction.
+
+So "checked only once" would need one hist entry per instruction, which
+these reports do not build.  The cache keys on the instruction start the
+disasm line gives, so it collapses all of those entries into one walk.
+
+On the 560k-sample redis capture (perf.data.i7-us), uncached build:
+
+                                 hist entries  walks  insns  repeats
+  --sort type                        16,738  14,750  9,618  5,132 (35%)
+  --sort cpu,type                    97,149  86,557  9,618 76,939 (89%)
+
+The hist entries are the rows of the same sort with `addr` in place of
+`type` (the type key is the address), so each one calls the resolver
+once; the walks are the entries that get past the debuginfo and disasm
+checks and reach DWARF, and `insns` is the number of different
+instructions those walks resolved, i.e. the cache key.  The 3.9M-sample
+kernel capture (perf.data.i7) is 32,446 / 26,306 / 19,104 / 7,202 (27%)
+and 184,265 / 148,501 / 19,104 / 129,397 (87%), 7.9 -> 6.9s and 26.9 ->
+9.8s.
+
+The "3,700 distinct instructions" in v5's patch 4 log came from `--sort
+dso,ip`, which perf parses as `dso,ipc` (prefix match), so it counted
+IPC buckets.  The real number is 9,618; the "a fifth of the keys"
+sentence in that log is the same trap, v6 drops it and keeps the 6 MB
+RSS difference, which was measured directly.
+
+To see it instead of taking my word, v6 adds a debug mode as 5/5 and
+carries the five patches with the numbers above corrected:
+
+  perf --debug dtype-cache report -i perf.data.i7-us \
+      --vmlinux vmlinux.i7-us --sort cpu,type --stdio
+
+one line per lookup, with the event, CPU and command, the (dso, ip) key,
+the sample ip and the reused verdict.  The lock prefix and the event/CPU
+repeats for qspinlock:
+
+  dtype-cache: sample MISS event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7932 sample=0x6c7932
+  dtype-cache: insn MISS event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7933 sample=0x6c7932
+  dtype-cache: alias HIT  event=cpu_atom/mem-loads,ldlat=30/P cpu=16 comm=redis-benchmark key=[kernel.kallsyms]:0x6c7933 sample=0x6c7932 -> MEM struct qspinlock +0
+  dtype-cache: sample HIT  event=cpu_atom/mem-stores/P cpu=26 comm=io_thd_2 key=[kernel.kallsyms]:0x6c7932 sample=0x6c7932 -> MEM struct qspinlock +0
+
+0x6c7932 is the standalone lock line llvm-objdump prints, 0x6c7933 the
+operand line; the alias copies the verdict back to the sample ip, so the
+next event's lookup at 0x6c7932 is a hit.  A skidded or fused sample
+shows the same with the insn key below the sample ip; its repeats hit
+too, since 4/5 caches the final sample verdict in an entry of its own,
+keyed by a kind byte that keeps it apart from the instruction's entry.
+MISS lines are printed too, so the first resolution and the alias are
+visible.
+
+The hit still replays the stats and updates the per-type histogram, so
+89% fewer walks is 2.8x and not 9x.  `--sort type` alone still repeats
+27-35% (events and skid) and goes 4.8 -> 4.0s / 7.9 -> 6.9s, so it is
+not only the per-CPU case.
+
+-----
+
+I'm resubmitting it now with the debug patch at the end.
+
+- Arnaldo
