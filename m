@@ -1,68 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898477;
-	b=xVK02LSQvi0FTNKt4Mp2SEBjUVoGq+Nf0frJvrZzETp85pLtUvVNakK/O0m1iNiyHBjs
-	 CHoMV1PHrG3ZQbXHy42+C+aa31N8kRbReo5Or/sM8URnMZS0O2ZonZF3xT4m3URWnw3u0
-	 GrGlA1e0ReoNeG0DydbauSTMxmODrUec6obHuPIkqf1TJbUiBwxRO3mp9ATVOi2WpXS9c
-	 dK3+AjnNOYCousxCo/5lqU43DQdlaAyBMBvBEXtPDuexoF+QymSLtO+sB85BLkuyZqL30
-	 gx4JbGg72UnaJMY00VpGCocFqQiOodXNz6d4iuHR6M4h5Wf0CAwiOQnQ5ar2JO5FyDw==
+	t=1796898538;
+	b=ciC8+GwiZS/GT5Bi7hryf2WqdLa8ik/o//94b6lnfzJRHsTdFXMxaTHdx49KXc5eU1D+
+	 EJWyeSeFUQ4d30Y6oaU6llxoGOgI/AqN9nDLxCr1wQUnCCrE5mbm8hIpWclp0ijEEVgrX
+	 hRG7kpw1KnEnes+4loUXCOPYseVDP2/8Mwa00wn5FcsJQHXMSe9XWd5HJaqeHE9nNHZZu
+	 I9AxkloKbuzr0oo8aruv0i4ZMRO5XYNHMjPBT/2sITsG7TXHYbtR9J2Qu1VcdsnCyEslM
+	 HMn2kQnQeAxYRfj9uektqiAHq46mJmkBmfZFc38e0IkX12QTZ9a7Pt4siPVZdWQGjWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898477;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=MAGuNmIGBSAXBuw8Y7TN0jdJF7cFI43q9U1voENAgFc=;
-	b=vViFa4asYaf5VqbuQMfAEYcVVg1OI6KS1VzICYOklPSsJ5490n6/qQMV2T2wUjJexhzO
-	 GSjuTASQ0PKCpFtOOpeNK5PDrLFgUBbUMxo+b/6iWzmREipvbuhoRTZtHSKf6dg3CKzeM
-	 H4/Bc9D/HQkncxzPgAK4pEB6jTLPMVCcuKoz8qOkSAtlPI7S/1/74nZQh8x8RFDErmq0U
-	 qT4LBnmgq6ASM9ufdfm21d0PTvFLgQJ98FmuUwNrg50g9UAJkgZYRR7EOlgACNMyLFnS4
-	 nFLCwZd69TIZUldmEViYKPOLNR8GNIQV/Nbh1b6C+zauk67J9PbauaNsH7r0c0s/UYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898538;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=bs8UdvzQKQb5IrCIccW6jJwIQKa3BzeEnD2TDBINqts=;
+	b=suMLfdFtPFr/3eEPUOLMcUgDlG/7D4ve8HpHmz4XWMPqOwVhj/wpPP6tj9amgrmLnCaL
+	 R5pLRRwxbJ/5h08siZgqvM9zhR9TYQoM74eOx1sZrSgJQDBZYPj3lxAS0Owsqw1lrd0Rl
+	 lW2cgEd95HN/CvRAoFpQXnKHJ46uAuWdnBeI/qeBhySFEKbcxWbmjzPUIIW9Mx8kwL+4k
+	 ER9yzMnu58Z4IF6b9qWPK9IJkgHghhEImIASENLRdAPcE57moVpjYbuO4faXv/cghH7c/
+	 /fwQ2YQJGb3GYkUlvsvAQex+5jsM0Bu53teKEt0cqhBRGvk+RNHwt3eElVQwQDcFK2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUBloiYg;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=5baVLjr3;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="IARr/eUh";
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42409606A31D;
-	Thu, 10 Dec 2026 10:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42409606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE548606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE548606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UUBloiYg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796898477; x=1828434477;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=MAGuNmIGBSAXBuw8Y7TN0jdJF7cFI43q9U1voENAgFc=;
-  b=UUBloiYg+i2NOWtKOoG2g5A6U3S/8x6anaZ43e8Z5rQ8gHfKi7daSgHa
-   jQvP7esSTYpePoudF/OPllb2jdZwyVdeq5M/TxryWsi29HFFKYDdnKF6z
-   88jEXKDwEiug8Cp9qDfrDvJNn4+nvNLwloc0TLjYVq7S8uUQ/ou3/vYir
-   yYWvMqSU0tuifDRefDXjiH6nRVSu0eAM/MJfynKwjUWAJSMe1S9VSetJ0
-   e4hfR60XGH7eaZ16WMG/Je2uBo5pTjJIIY3eeNbOPL+s1KirgeCwEOhTX
-   1cuxHkHxRL3+u68+L8eb5ZsIg1FWjGbDkgQbuGjK9hXSR8IhtbTBg9H55
-   Q==;
-X-CSE-ConnectionGUID: P0bVMO+HT0qT3l+RrqkwJg==
-X-CSE-MsgGUID: 9bVmFriUSZ+LQ/NMrxE70A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5764018"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5764018"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:27:56 -0800
-X-CSE-ConnectionGUID: uZNEc6P9RSaRywrhI2VeiA==
-X-CSE-MsgGUID: lVbHfq/aRgWzoPs7Rm8o3Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="17284250"
-Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:27:52 -0800
-Message-ID: <698e7497-e265-4350-8a10-f4b3332a1e01@intel.com>
-Date: Thu, 10 Dec 2026 18:27:48 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=5baVLjr3;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=IARr/eUh
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id E7B3FEC04BC
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:28:51 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Thu, 10 Dec 2026 05:28:51 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796898531;
+	 x=1796984931; bh=bs8UdvzQKQb5IrCIccW6jJwIQKa3BzeEnD2TDBINqts=; b=
+	5baVLjr3kThX7Hk7hpQvBmtd/cQmL2HIHzYQ8PWhI/f9h+pROcL4bepShIuACcD8
+	VCNTwbUJz85s/GS0zfFaZADTfRf7bjHN5yzxp2UngZKYVkciHcN//WFKQ7UxN1ij
+	llZP9YBT2WOMZs8BB1ly9PUPJr800GtkQeXawFf/S42eAzTZgfk17BNXLP0V/2ne
+	dEl3b/s4DN2GBE6DBxoV86A3OlsXFiblMP99imYSGPMdAEUwBMEmRpgafvdw+S+D
+	SgeqnFIqU3yvP5hrr52V5B99GKoF+0/+yMYy/eLCBmKwAgong6tPM6PuDMimzXFA
+	T5/7qopAE/zk+wJyGs5cjw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796898531; x=
+	1796984931; bh=bs8UdvzQKQb5IrCIccW6jJwIQKa3BzeEnD2TDBINqts=; b=I
+	ARr/eUhVqC/8SyjwxzQpmgiMZ1KdpTt+rEScKuiSE960xAAn81IRvXjc+0xpWPIg
+	mF/lgG2WphC3w6KiuCTN0d0qopBp8Brk01W+oqv/InAsQ4daQ/5Y61ThfrthkvDR
+	c9OTjwnD+zt36B1ra6/I4BKWFuHC1uWALDwOZb+3pUoJgBAPAOvCMjjzTkY0hkm2
+	XXHjuUEuSxFMCjA5o6BU1wqT8YwqUUTbV3xBw0fmR5/AKvZncqGp2i6GNLFALs3V
+	qbahsgoxk8UfI8HZHzbduYzod5MLDd4DRRAf0vh/fgJtdA/EqT6v8s6wVLs3FhrQ
+	WJvyYxntxrzMqSdpCFTIQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796898531; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:b2kLKlqniawBOpRDWWQUlkDwetFlgj7XWBcRmTHoL+tZzCR
+	3sTbwnlCjgyJuHIOrCg6FellTqlz/HtWSZ1iZY23ooMsztJLVbzOVspjwlK910je
+	UiBNq4Up2wEIxa/tDXi3VXcoV1YmGIUBQhCGx/MsinDZ6Fz7e3ACSRfZjv0/3mbV
+	7MAyKJp5EGMIU1Eqzr9HchKhn+bhwmgRC0JvffveDCGOx8TPlRzEi2rxgDnPiSJY
+	+P451KdnFwEmrCBX5L7KuxZhKK9Ad4Fq0vekYXieGuDEMqrRaFVHxJncLQrLbchv
+	xOXje6Vhc6cR4E610zJ501sikv0+M3C/up5z8TQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:M6VM/FldsFryYz6Bqwn3oa96JEyNirFnWFHS3K412dY=:LEcEqan/lTAH4hMTqOdx+pJ9+kVPCKgHVypFT5C2hIQ=;
+X-ME-Sender: <xms:434aa-FUXh2qAso47P1ywQjzJkaoASW14Z4QuzDp-qOsNrDo-MlDgA>
+    <xme:434aa6VatBDvd_4ie4D7_gOrCdxaEnavR1MvsUFVPWKJXnrMvvVJNXNRp0wi6fy4f
+    07-9nySwwZS_T6T1R103KnNzOMyyswsKrYdTCLNFcC40JAcXBuLrg>
+X-ME-Received: <xmr:434aa-woH5vMhOrwVHxfLXYTyTtdQj-99qQAg-TIti4QcE7QEq2L3P_HNZBWQUn4pyDYtj8Mf8f4M5x93XQaUUukhqngHYl32w>
+X-ME-Proxy-Cause: dmFkZTEnu37HSGlvF2O1C+X6V3YWNXJepu3817jBwntYJ6GB+2WBCC0TG0cGDDlszK3Tew
+    VHhUdmZI1TnWvswc56uIo1GNlPzln4siOMvCTuiGBozWkkufQ03LuLzwQHB9F+WyNgSqnU
+    HUvlQaAGCxOgGZuQJah0nPOrtVstDKSBprufVy0vOoV9JAQp1/gawLX+0cF6ERRielZVBL
+    MNOaE/COs9AnpHgjQlolBo8e/PHswYS4hyK9yRlW9CuiNO6RzOMy2U3LKYqAwZJIR1gZ3q
+    KaRw34U7dqPES75OD43hz5xKjHKZr5bt1EkWkW3k+8W2MN+5Y28JmXUnjs263+kz8x+hB2
+    woZYs30Nzk8TxvU2zPDymYcfwGXqq0L5HLLhJIsEUy9GRjAfxWsJ2J3cch/1UL+miMMUQ4
+    wMwf+L3RXejwtKuc4t3IVYmpBcMkmZdSFJkZLEhEakk4dlhn1hiQ9vA9sSxArcyVcfldev
+    tQi94al+CF0MP6yFAfe0v5sfNWnTqtUDDAB591kYaX4ZX2S3pXGhDKYmy1SvyzWpkbbG4k
+    bvq5caZvuFbbijjJuTk+1A+389dPqz7VSjZYX7uQZUPKskWkAN8WLyQ9B+udBGKzjCOQqR
+    jgmKKIR3VVPgMwtKWVESDBiuzSss5LYZ7fyKfx9MLAYUvSRUesGrytTAY5Iw
+X-ME-Proxy: <xmx:434aa1uG4WsStzw8AZXf_HNeXAa3dhri2KXpgc6fcvhMQ9aAPPvNPw>
+    <xmx:434aa_AckaPeT6m3FawVHXOtBgvgJj8gQbAwxeHljxEQaDmT0NKmEA>
+    <xmx:434aaxohqypqFoUirO2LITQrkWEDISdWfx08dKCKVyal0SyJ4s7nFA>
+    <xmx:434aa2bA3CKN4YykZOQikuVZr8ICuZlh0cmiUAtPwDi-IXiHiRUeig>
+    <xmx:434aa5-b9Dj2Ca4GGr5LZV4Dg_V4XAH_QFo8RUnFlT9wknhzeCEMfzEZ>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 10 Dec 2026 05:28:50 -0500 (EST)
+Date: Thu, 10 Dec 2026 11:28:48 +0100
+From: Janne Grunau <j@jannau.net>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>, Kees Cook <kees@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
+Message-ID: <20261210102848.GD998229@robin.jannau.net>
+References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
+ <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
+ <20261209205805.GA795583@ax162>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,57 +142,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/6] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
- a wrapper
-To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
-Cc: Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
- kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
- adrian.hunter@intel.com, kishen.maloor@intel.com,
- tony.lindgren@linux.intel.com, peter.fang@intel.com,
- baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
- artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
-References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
- <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
-Content-Language: en-US
-From: Xiaoyao Li <xiaoyao.li@intel.com>
-In-Reply-To: <20261202-tdx-module-ext-v6-1-f6d8510fe498@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261209205805.GA795583@ax162>
 
-On 12/2/2026 12:43 PM, Xu Yilun wrote:
-> TDH.SYS.CONFIG is currently not wrapped in a SEAMCALL wrapper because it
-> is not exposed to external callers (such as KVM), also because the
-> level of TDX ABI details needed to perform the call is low enough to
-> flow well with the calling code.
+On Wed, Dec 09, 2026 at 01:58:05PM -0700, Nathan Chancellor wrote:
+> On Wed, Dec 09, 2026 at 09:54:58AM -0800, Nick Desaulniers wrote:
+> > On Wed, Dec 9, 2026 at 6:37 AM Janne Grunau <j@jannau.net> wrote:
+> > >
+> > > rust-bindgen fails with "use of undeclared identifier" if the counter
+> > > field is declared after the field annotated with "__counted_by_ptr". This
+> > > became apparent after commit a1b818879100 ("iio: add __counted_by_ptr
+> > > attribute to channels in struct iio_dev") added
+> > > __counted_by_ptr(num_channels). The num_channels declaration follows
+> > > channels and results in following error:
+> > > ```
+> > > include/linux/iio/iio.h:663:56: error: use of undeclared identifier 'num_channels'
+> > > Unable to generate bindings: clang diagnosed error: include/linux/iio/iio.h:663:56:
+> > >     error: use of undeclared identifier 'num_channels'
+> > > ```
+> > >
+> > > This is not the only occurrence of __counted_by_ptr annotations followed
+> > > by the counter field declaration in include/linux/. Work around this by
+> > > expanding __counted_by_ptr only when __BINDGEN__ is not defined. Bindgen
+> > > does not seem to make use the attribute.
+> > >
+> > > Reported as bindgen issue in [1].
 > 
-> But as more configurations are being added to this SEAMCALL leaf, more
-> ABI details are leaked into the surrounding caller code, which decreases
-> the readability of the caller logic. The first case is that the Dynamic
-> PAMT (DPAMT) change [1] tweaks the R8 argument based on whether DPAMT is
-> supported by the loaded TDX module.
-> 
-> A follow-up case comes as the TDX architecture has introduced a new
-> variant of TDH.SYS.CONFIG by adding a new leaf version for it. 
+> Yeah, it seems like bindgen would need to implement the equivalent of
+> '-fexperimental-late-parse-attributes' to make this work?
 
-> The host
-> must select the version to call based on what new features are supported
-> by the loaded TDX module.
+Passing '-fexperimental-late-parse-attributes' in bindgen's CFLAGS fixes
+the error already. 
 
-I think this statement is incorrect. The leaf version is selected based on what
-features the kernel wants to enable not what new features are supported by the
-TDX module.
+This has the potential problem that CONFIG_CC_HAS_COUNTED_BY_PTR is
+based on the gcc/clang version but bindgen could use libclang < 22.1
+which doesn't support this.
 
-Otherwise, the patch looks good to me.
+For clang it's an non-issue as rust_is_available.sh ensures the version
+matches. For gcc we could add a check which requires bindgen using
+libclang 22.1 or later with gcc 16 and later but I'm not sure if that is
+too limiting.
 
-Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+Alternative would be to get bindgen's libclang version into Kconfig and
+make the CC_HAS_COUNTED_BY_PTR check for gcc + rust builds take it into
+account.
 
-> Before the version selection makes the caller logic even messier, move
-> the register ABI operations into a wrapper.
-> 
-> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
-> Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
-> Link: https://lore.kernel.org/all/20260904215841.303070-10-rick.p.edgecombe@intel.com/ # [1]
+In any case rust/Makefile needs to add
+'-fexperimental-late-parse-attributes' to bindgen's CFLAGS when using
+gcc-16.
+
+I'll see what I come up with for v2.
+
+I closed the bindgen issue as this is a kernel build system issue.
+
+Janne
