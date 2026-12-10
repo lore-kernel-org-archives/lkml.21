@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916855;
-	b=nxNp7EosLXi1Bjb5JdVOffOjykqkNtstmKhgi5XC0BVzVWZZucdgb2/TFK9SjdJXFmyr
-	 Pm9Zxp7TMWVmbVCngywoKib1XaBtBa/RjahZgJNSDA63HiMBpNamGwufqQREqwKAYEigb
-	 ijnONToX3idcR7t5rl7a48WKpbHba1PGlzjXDF0EBU0KuVaHW2GDuYrsgZYKFoD87BuPq
-	 xMAHH0eWD79Y5xwPu9phduzvQvhQyZe0xD85WEjJkQqfLtKkiEn0NMkwjBJVx91QnFqQC
-	 IQl0ON/gc/N553zTe4GGv+lASDx2gvWtItvXncCTa2ywA6HB8i43firh5W880bgHHPQ==
+	t=1796916885;
+	b=dDxVVtTSz2hDXyuzH/c8qH8KtejE3UrwWAx1Y41bZQDEI36Ch+CQP2SRGFGih9ANOsrK
+	 n1U8zrtp+dQ3IuOopEbPMeiyRAJT6ROC0d9XaB92JCFF/P3OjlIQEVohfgPt+loGpwc66
+	 kni3SPxwePYHn7ZlalGLLV248CFu1L3DhaH1GX42KUrF2RI2OnEP5mgKPVM/kQiveMU2A
+	 rwxmBJoM4n2xX2VXsAqt3iJwI8bIfTtrW+c1p/4qe+QD6JzteP3xVo3LM2fyuLLTcMWG1
+	 xnPMzQgD1zvIIeueteK02lTJ2Z9b8cGW6+gcKHvvazy0OB5x0RgT34jz+06WxvuSO9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916855;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
-	b=0HYbxcHoYIO04S2GF9zAxyGDzkME94LBz5rtRDU8UAnScM6Qft0rcBYw/6Nzl62pOc+2
-	 a1cyid/uWOWHzU4MsR29nGqt7BpNhsPTCGjYlDwOiWrHzXZQbAk3nopLh05SzRq9iwjes
-	 brm2JkwjeCJsbfvrvRRlDYVEKuKXw3J6h/PTHOlu5bqzKoK/bA+NireXILLO59SPnvhN7
-	 Wb9EhrpBKPPEY8iUO9FwX2rbeWgrIh82SDDTdfkwLvBzWfMUxEiKIFIg3clUz1J1bOSVV
-	 uLx3Zm7JiyLIKZW00sTyweLirQerUPZCwvtRM+BYkjOyuL53RJmFdBBgCFY+hHDuesQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916885;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=aYCaVkIHnr5Sj0CtpJ0otnlHR7Kl/QsDEEoLEMRk5OY=;
+	b=nXA2kxpKUpTz9cUmDoQnWV+Bxaig1QRTkGyuHSg29J8a6YbR0f5+fKA+geDsL0YZMSPQ
+	 kTdIRAr5HRJnpp+KXIf+GuVcgjuIo1cM3tDicg0ThAihsKqcgihFGGUF95VMEmibq2FYv
+	 BZ1PzV+EwGVeqYC85mmJeoxjDqIJLkBGy1fsF7DQlQxojWjYq3l318DNT+H0Vp0nvZLnq
+	 xKVP4RSeEfJ8FFi9ulwN231VQctNKSPS4GimcyyKQRARaS7Yr/zusIWJ5dvshVN8oQBhn
+	 0xLlQ/CAUwlOYV0pztFXloQIPZfpKZX3rX/eQuQ4OEbirZ/btPVXRp+9WUpVcgLtq9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD;
-	arc=none smtp.remote-ip=195.10.208.61
-Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ayH5dCoY;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A45A8606A32F;
-	Thu, 10 Dec 2026 15:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A45A8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D44606A325;
+	Thu, 10 Dec 2026 15:34:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54D44606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=PkxFqsTD
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jlcF909nvzLlTh;
-	Thu, 10 Dec 2026 16:34:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796916845;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TFTmR8HLdOFwtdY7PvhYhyFPjs/+GBtPE2+CLybOwFQ=;
-	b=PkxFqsTDeqAzU268X8D70bmyKdeMV9Wass9CYEKNLrD+WwDN7kzCQqloJJpB4tH7kDdhG/
-	p43Na2XuS5KGEqdZ13/2pfoc6IT/AA3PXG2kqBJ+K9P5ox3vDPbBKVChPQAjWXG91N63mz
-	TIat6o9zTh2iT679W6ir2LTz285lbsWEzKV5qbd/lmAZYayE6irPskkeUU/0i0ZwbeQMxZ
-	R5OejVhCx4N28GfcrtFxGis4hKqCYTI2RD8Z7ER4Ga9nzhFJckPqCKQTcDGZflmSB+zUNF
-	5Yk5/M91TPykVJQsGUX3GGc+MJjSP4ZOAlw4eatLMZcJtcYl6ZjT4jScBs2weQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	anthony.l.nguyen@intel.com,
-	przemyslaw.kitszel@intel.com,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	janislacis06@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	hawk@kernel.org,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	sriram.yagnaraman@ericsson.com,
-	kurt@linutronix.de,
-	maciej.fijalkowski@intel.com,
-	hkallweit1@gmail.com,
-	joe@dama.to,
-	rafael@kernel.org,
-	sven.auhagen@voleatech.de,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v7 3/7] igb: fix RTNL assertion when resuming from runtime suspend
-Date: Thu, 10 Dec 2026 16:33:51 +0100
-Message-ID: <20261210153355.1911412-3-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179625985176.3146.14979962176226526203@kernel.org>
-References: <20261202002317.3140591-4-antonio@mandelbit.com> <179625985176.3146.14979962176226526203@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ayH5dCoY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796916885; x=1828452885;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=5KQcdb7biJhGUG5p8YVtS1H3tGtYc7J6OKBKgV/f+/c=;
+  b=ayH5dCoYBmH964BxnrrYTs1jkKnI1Wc4SSZLvvVQdpdgso9t1YB1EEzR
+   tlrWZH1vg8Mec74eygQ0kFqwQOPpwXEP/C4eiLFVnIRI/pdOsTZfNJ3N4
+   +g2BTP1M8fVZUouF53zkhtzCorrZE5W+O4fQTEYy5Z4/UNG1Xvc5V2Ln6
+   eXTeAVAB6o6Jzc/VPb7zSb5Mc8ZeDbYPHZzOSMtlQz1SAOuE4FB+ShC5+
+   OoAhrQTHi/SSFPAiKdZZCUb7cmz9N8OkjTzSEiYyiZdyDnegtX0Yxicot
+   tx2r7B8eTlrfgizBJO7+UrKueqrXtQw+VZZ50fh0V+5/qVS4pzzCduD/d
+   g==;
+X-CSE-ConnectionGUID: +uf0wu4hSz+htBOiOfnUqQ==
+X-CSE-MsgGUID: memUQb+qSN6XPABoM3IzDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="379991"
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="379991"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:34:44 -0800
+X-CSE-ConnectionGUID: HmLboMnHSx+Og4IKHWoUBA==
+X-CSE-MsgGUID: hqLoJnWqQ/OqwmfSYjQPJg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
+   d="scan'208";a="15629400"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:34:41 -0800
+Date: Thu, 10 Dec 2026 17:34:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Jaakko Koivisto <jmatko@utu.fi>
+Cc: Andreas Klinger <ak@it-klinger.de>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/6] iio: chemical: sgp40: Add missing header files
+Message-ID: <axrGj-KY5gzgPfJJ@ashevche-desk.local>
+References: <20261210133756.1122466-1-jmatko@utu.fi>
+ <20261210133756.1122466-3-jmatko@utu.fi>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,23 +82,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jlcF909nvzLlTh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210133756.1122466-3-jmatko@utu.fi>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-> This isn't a bug introduced by this patch, but the commit message relies
-> on the MSI-X to MSI fallback in igb_request_irq(). Is that fallback safe
-> for the hardware queues that igb_configure() has already enabled?
+On Thu, Dec 10, 2026 at 03:37:52PM +0200, Jaakko Koivisto wrote:
+> Include missing header files to conform with include what you use
+> (IWYU) principle, and sort includes in alphabetic order. Missing
+> headers identified with the help of iwyu-tool.
 
-Pre-existing and not related to runtime PM; it will be fixed
-separately.
+Terve! Should be two separate patches.
 
-> Does this fully cover the RTNL assertion on runtime resume? A few lines
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Merged with "igb: link queues to NAPIs under RTNL after runtime resume"
-in v8.
 
-> This isn't a bug introduced by this patch, but this check uses >=, while
-> igb_save_cbs_params() and igb_save_txtime_params() use >:
-
-Right, pre-existing and not related to runtime PM; I'll send a separate
-fix for igb_save_cbs_params() and igb_save_txtime_params().
