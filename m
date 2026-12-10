@@ -1,85 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901870;
-	b=SyIT7SOplL/O4z6IgSnHFgcHJjb43vCGjGu9q7+t4U2yW/+Gwee05hdSVYpSlmvA5aKN
-	 5bUkDYdORrG13OEbWR80kghPo/FbGLY4kYNiIHTwpNEYVIFtQ8p4k+v9fECZnEv3gLCpo
-	 FQGNsfs5mjMRnnCuJW6p/RI+HKAUDXqOytAYK2WRaihN7Hw93riireF4CGZ1yrtm8rB+Z
-	 yU6xRZHxJUelImRIapTOb3vfJauj3MJQlS3rYHmc2ZF83BExt78HdITPyu5mzaT/mdG6H
-	 7O1NcT4mZ3lYAFFq6aFLHTRADi3rsl1/4t/gImDao3B2KbHKlFxXmTSoyZD0aRzRJig==
+	t=1796901894;
+	b=rb6BJqbvI34V0G4cH/QT1utg9y0KIWzbbeZjogKEUludlkGKMMrpBTCH/0y3dNzxIbui
+	 1clQz1c9rWfahfZKRS1AQ0WTE+Klt7g/SN0y/I06Qgc3Mrc92w3phjgUQf26NgSjfgEO5
+	 Wrw9jJElvhC1rGbt9A5tnmsE9+glehg5P3GRLCCG45SNkjAwiTxTXS8zm6lr6EG+hWfAp
+	 Jr2INc2a1MZcdu+1bw4DsBGm+mSYubzzdgX1pWWSsW5x3B0wNQaBcD1WlvkvPST66p/Wu
+	 RD/IOMm7AQNpdPDwhgAvzBHPW0Zh0wHMX7i1ADDNRRz5Z+CxXMF8Cp5dhU8CWaLuHuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901870;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U7KwchTsmN8vbPtk6FJO5WqoGeHzSLitN6iPsiTrDjc=;
-	b=OiFUoor5t53w8ho5W0SZ0HLCEXzqGRrXJZHbcP/al4eQj9xE0ObBa/ue+eVz6a1y543z
-	 Jy8TzL/sKDrwfFHnE4DPOH2N2gPyLqQJNF2X0XoasdivT1m7gXcXJFnWBTXn98pnH/PWn
-	 a75RLcyiYlBSTwubQByOKXcVV2ZOf0twPaeK8ZkXuHSKFJjmjMZF5Sp6dHa5H30Xo/EG1
-	 nOaqLKGMnyOt7sFx63+4jv5NrbH+XxgTiAkkL0DT0mkCieo0FjJXjRl3b/iaTIBva1slo
-	 8XVWmniGostJEJnpoMktfwnhHXkjBvatIKC1yCFaUfsXRwo9nZGEAQ2BfNATdrh0fFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901894;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=azZmDsH5RVCSu71H1cg5Xi8E5KNJUS1LBecpLXXCjM4=;
+	b=BGXYHPnLNo4CuKb2gIf2V4x+UDkVij/2AkFJmMdsdI0glRdk19CYuDDgbb6HHzYKdELd
+	 cuZl8JGYSVQtSfGSdeVssq45UQ9a979MUDQYnnOr5eG1DfF06BrtISCJaRIOSrPJjresr
+	 mB7LOpZyihT43MVVokR9bQH2cCE7J9UErkTyreLH+mfDh1n0/yrCg7a4Gc/EiHHVmChVC
+	 Ujh8lkKVjR4v2GfwrcXYll8DNwamCMmNN0RE+KBumYezv0lfUeVKZXG0clPb6nOpMHrrX
+	 5CZss5klOV8dpmyLjnlpv1icIjFRNjOOt9Mm0Jy9Qq+3rZHyvoRCeNKuY1WTuN4fyyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BAE790UV;
-	arc=none smtp.remote-ip=203.205.221.173
-Received: from out203-205-221-173.mail.qq.com (out203-205-221-173.mail.qq.com [203.205.221.173])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="g/hChw1P";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C7C606A31A;
-	Thu, 10 Dec 2026 11:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1C7C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF152606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:24:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF152606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BAE790UV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796901866; bh=U7KwchTsmN8vbPtk6FJO5WqoGeHzSLitN6iPsiTrDjc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BAE790UVBc3QPfZByD2Va/ZNeP+5pFapO+SzdhAbjIdDOaI1bsk/+GVvr91CUdM2R
-	 3pDsSHo2daZEfe+oelF3pC+P0EzGi5aJ2kAl5PMwEpqa9AUStdTyAWi3BGLOyIdmsB
-	 GqBjXRlMG3WlEEC6mLqzrpRrT5RAXiax1uBK2al4=
-Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 61184ED1; Thu, 10 Dec 2026 19:24:17 +0800
-X-QQ-mid: xmsmtpt1796901857tpmy5hh0k
-Message-ID: <tencent_1ADCB575312AB284DCE0E3D0FC5A624F4309@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5tU7izyEjsvLUrDVgTJDTW13dLAMq+LTnKeM83q/AbteGdaw5AX
-	 0GySKrvfRbFKK8wncwEMebYV1QKkhtLlXSTIZIF+VM1tbbgR+gIeN60NuhkvycCMFGxXj4mWP3K7
-	 pzEwBv8x2t53laxcFV5Oc5AI5i/yWNUVjxVwl6QGeQwypjHVFBqIPoGmVCM8z3F2slQnP0JGT7V5
-	 /NH2zRpugGgQkzJwpWoviKA86dx/EEUy5RMQLlAm3AXcyZZHs/yAlHb3W5VzDA/xnhqzp7J4ISm3
-	 MM1FGsm+jKSjqtCsvRTHwho6M5NI4rRZq8O7pEtkp4gDFk913Q8JhZeGyK0HMUa1hOf1FIOy2ZI+
-	 QkWGKO5Jb7YQ4/FR0ixf3ke5L+CiK2h3cwc2DWISrq5yeIFAFiPMj7ibapQv/k/loRJdMzeepkDs
-	 8L0YMRKuuUHCstG1DVx37Nu4W70GobyzGFt5UMbyHoGwukxKjH98RQ0czy9Mf95ZP7vrEjC8dx3O
-	 2Gwo1bqMHBagwAV4qANf992m9/CNlFeDfWwfkDgGqY+4IHb9D3WNyrSsP9EQRbRPtNk3546kGMA/
-	 jmcRVzq9hJ4xOaSHiW0yuElwIRNQTzZVP7ERBrlwZzYboJOLWIGCc7lgkaDDi5DgHtV0G4iJ5FFM
-	 j3P7SkzbVbBQCSqC8qyaoVVIU/Rw6+u7RglXYjrrT45714GWpRs8/tDSmuHevICrEr/vtk+Bri1F
-	 Bi2xqdjQ4tAiPyRz4YOv4PSU089QPDwP+UTDPJNXyGwPWl1b7RbnsFuOfDDvpaec3Mt5tS1Ecz5d
-	 VMchWNHmOdsfC6iWoPZ7dCkECYqGDURN6lXmo70cSHz1igS5TsGl1qu758ejiQPiq6PeSzEpzjj+
-	 Mv1iUMw/TiHu2AwTJJWYDApM7k8NZJfZrmHKPf09VM9pY8ba742e7fpiJiZaDkvmcrAyZ2jjloCy
-	 xaHVqHY9/2RlvRw/X06JbfjYp+hLnBVu9MP93HlkvJRYFqEarstxyvWMuwOw/c/MYbAzaEEWvnqw
-	 VEkbu6mmeK+I3gaE2/S7PH4Se1QWGXC52QUUAiadRBc/NnMqFK5GHZnANELFs=
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Jingyi Sun <1045704958@qq.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Horatiu Vultur <horatiu.vultur@microchip.com>,
-	Richard Cochran <richardcochran@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: micrel: avoid 32-bit truncation in lan8841_rxtstamp()
-Date: Thu, 10 Dec 2026 19:24:16 +0800
-X-OQ-MSGID: <20261210112416.432-1-1045704958@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208160845.4ecfb8d9@pumpkin>
-References: <20261208160845.4ecfb8d9@pumpkin>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=g/hChw1P
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA65kN84145438;
+	Thu, 10 Dec 2026 11:24:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=azZmDs
+	H5RVCSu71H1cg5Xi8E5KNJUS1LBecpLXXCjM4=; b=g/hChw1PVxK0HS7c19aLdN
+	hNT/HYLqV2YhShn0zq72EkdL4mzy9Bys1zAh3/dcCjckTYizhUO1cpOif4EUBtzS
+	O9uTANCG+T53VjxEKYUXsuovoNsG/BzdjOG4v/XSwdDVSbiX2CTNucB3qjKsWW1U
+	BVg4HZbR6QJ5L2S8JIf2QvutZJPxyGXNaJCVL6CE1uG8Hj/oMNjr9xWypb6NPdtM
+	VqNtSUi9w0VhC9zXnRCBexlqVZYAe3bVceHsaYGdutN9njl5YYyDBb1ZrHSkdV/J
+	lbT1BZIOdMWBCe9A2cWq0rDPCB1kvkRLZ9H6MA3zvaDCV1OHW9WtvMXa2Qpy4+/A
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jcab48u6p-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:24:32 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAnhaB2877009;
+	Thu, 10 Dec 2026 11:24:31 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxg2y0-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:24:31 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABOUUs62062972
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 11:24:31 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C639C58056;
+	Thu, 10 Dec 2026 11:24:30 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 540385804E;
+	Thu, 10 Dec 2026 11:24:28 +0000 (GMT)
+Received: from [9.123.7.57] (unknown [9.123.7.57])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 11:24:27 +0000 (GMT)
+Message-ID: <99f517d3-d853-4383-a055-ef2af1f27ae3@linux.ibm.com>
+Date: Thu, 10 Dec 2026 16:54:25 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,35 +86,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] nvmet: fix passthru reference lifecycle and locking
+ races
+To: luob87709@gmail.com, Christoph Hellwig <hch@lst.de>,
+        Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>
+Cc: Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+References: <20261210073525.486-1-luob87709@gmail.com>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261210073525.486-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX4KAlcjPvrGlj
+ T/EWGf65g6TvMJIY9PpWOMr4pp9F8lWwaAh2phJWNSQ/ULTAdKCJqqyyzHxRLISEXT+t2d57tJw
+ wl7xIrNbLBJfPHrKsO9SNLtqb+xMSEtWv/nr5m8eE+ZXj2pkT7+QhgCykZeoVVQ5vtnbJDT1NzP
+ mudqaRFVnz4QtYQJC8NNoaQ65Qn8oFJgHSbP1dwM3d3YC/mxx+ayTk0Rmd7guub51fP7USEtpfl
+ 49165kExTQ3u8LxNC+8emcaZR2VwNi8fUm9Im1NYf2VyjJBMRds3Tp2qd4JdmyqVOYcuj1+JSRk
+ p3s+hoo6q/EO3qSjHqrBwybFO9QDEia9/pk0TJbfP1c7tOfHtAVzdUexW2h1ynB0VFKi+RjOGCn
+ EYDi4IuFcL9sbSV63LfdZAq9FNy5gqoG+7lUnTTDkbswntvg2+IVVzV2YwhUSNQ0uR+JSqiDEJi
+ tB0a/4WeM1zwAWKVOnA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0MyBTYWx0ZWRfX/gNK8dB6eBQs
+ latxF1kkxJ48KJiLGIRJ8KVBQt4mLS5Rcqq2ck0x2a97UhoWrlt/3+Cw15+ZlAUdrJ1F7u286Ja
+ RSuhGl9h8UCzFwnkJnZ6Mcxd+eTiMeM=
+X-Proofpoint-GUID: 9mS4FqZ-sd4QUsQ_bj0epRfPdZHUFHhC
+X-Authority-Analysis: v=2.4 cv=IsKL47/g c=1 sm=1 tr=0 ts=6b1a8bf0 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=BUMb52gePN_KOZIqIyoA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: dzZJGtxqWLcbnT9V_yx_KmTlS9xVeUvU
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
+ adultscore=0 phishscore=0 suspectscore=0 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100043
 
-Hi David,
+On 12/10/26 1:05 PM, Bin Luo via B4 Relay wrote:
+> @@ -817,39 +817,61 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req);
+>   u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req);
+>   static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
+>   {
+> -	return subsys->passthru &&
+> -		test_bit(NVMET_PASSTHRU_ENABLED, &subsys->passthru->flags);
+> +	struct nvmet_passthru *passthru = READ_ONCE(subsys->passthru);
+> +
 
-On Tue, 8 Dec 2026 16:08:45 +0000, David Laight wrote:
-> On Tue,  8 Dec 2026 20:24:43 +0800
-> Jingyi Sun <1045704958@qq.com> wrote:
-> > Observed on QEMU ARM32 by invoking lan8841_rxtstamp() on a PTPv2 L2
-> > frame: ptp_priv->seconds = 0x100000004 with ts_header >> 30 == 1
-> > produced tv_sec = 5 instead of 4294967301, and ptp_priv->seconds = 0
-> > with ts_header >> 30 == 3 produced tv_sec = 4294967295 instead of -1.
->
-> What date had you got the system time set to?
-> I think it has to be some time after 2100 :-)
->
-> Hopefully no one will be running that code at all well before then.
+As subsys->passthru is now published using smp_store_release(),
+I think, we should pair the above subsys->passthru read using
+smp_load_acquire() to make the publication contract explicit
+and consistent.
 
-Good catch -- I did not hit this with a real post-2106 wall clock. This
-was found by a research static analysis scan for 32-bit ~(GENMASK(...))
-truncation on 64-bit values, and reproduced in QEMU ARM32 by injecting
-test values into lan8841_rxtstamp().
+[...]
 
-That said, the second case does not require a post-2106 date: if the
-hardware LTC is still at 0 seconds (e.g. before userspace sets the PTP
-clock) and a frame arrives with ts_header >> 30 == 3, the wrap-around
-adjustment subtracts 4 to ts.tv_sec == -4, and ~(GENMASK(1, 0)) clears
-the upper 32 bits, turning -1 into 0xffffffff. Switching to
-GENMASK_ULL(1, 0) fixes both with a one-line change.
+>   
+>   static inline bool nvmet_get_passthru_ref(struct nvmet_req *req)
+>   {
+> -	if (!percpu_ref_tryget_live(&nvmet_req_subsys(req)->passthru->ref))
+> -		return false;
+> -
+> -	req->p.ref_held = true;
+> -	return true;
+> +	struct nvmet_passthru *passthru;
+> +	bool ret = false;
+> +
+> +	rcu_read_lock();
+> +	passthru = READ_ONCE(nvmet_req_subsys(req)->passthru);
+
+I think here as well, should we should use smp_load_acquire() while
+accessing susbys->passtrhu?
+
+Otherwise, changes look good to me.
 
 Thanks,
-Jingyi
-
+--Nilay
