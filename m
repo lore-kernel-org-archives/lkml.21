@@ -1,65 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914325;
-	b=4DVNzk4FAWM3WH1XK+UqFG6wCcDccNmb0WABZBMUdnr7RTnObG5LiKnJCrCm6Rht3ly8
-	 COKt4ai2kFLl8iPaAx2s9lBD8Wj/te7T2p/8jjsn5EwQvkNZ52/nzVzBjqCChj9dtugta
-	 xX1DAcmngjbK5wcqZ2NMlApxZvdy0tVzmptn+Lk00g/bfirVrzA8U9aVILTYoUW0GuWuk
-	 xN2SZlbwTeq2qHqEnh7hFNcrVpRG0rhf6MEGNHkhAdz4dofGzGYQGUAOWGtXKAoV8JJG7
-	 1OpoyETPKPQH5dJEiNPY1pdBxnly85l3DUOZc6eWiROJXKuWBgqfm1aCZioFRQ8D4RQ==
+	t=1796914344;
+	b=HRzZjx9xmleBCjyRUF4xP8RoHdzvxik8Q0ksTYkXzEhtcA/CF7Ya6fxHFgzaJhCj1NP3
+	 qf+no2GoYiGRmPiV07HEhEyHheIV7rNpIJ841zVys6D4Mys0hFOM2azCmYl5WuQSozZtQ
+	 Bx7SdunaXI/dUPp7BlF1XPA5i8eImK49+WaSCpU8SOIkyxYkmPcvQQZI3Kj8dmIDnsV81
+	 a32l1O8ae6CEBAqB//ugPKcYScOcfU1OQIOXzl7bsAKE8xuRwrol7ofjYnkG5KyahknAi
+	 K5rZz/D8YsVsu3fyeAZV3pf0C8yAHDWJPRR9l5csayMES6z0JNq8bKQcFqy5oOKtxLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914325;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=YYt5KKrGJ9uDgQpqdRxI9WvUpV7KEDsezzke4F8Ah7A=;
-	b=LOKPDRpXUHijnL+xZomLstbqfvPH2xlJYQ78PR7d16FTNF9T39cQKIov5XC7wCM/c/Ce
-	 hUGhs02HALENg7vZnX05xD7lB7zANLSdLLVcXPfNZBFKmwZUlw/fYHopXCU+0KXEAIaRD
-	 LpBNWzq7uDNZiyg6mx6JtdLLvwU25vId1XJUdoZCAspD/xaAWERnKf9aud11hT9fzfAV+
-	 9feabxiDqFtXfSXJ0W52DdlSPa7fs5dx3Ed7pMRGJlDckA+BmVrsUdFBBfa/DCcyAgnTu
-	 JWmbx6doqaML+Uz66kPfBVJOpPIJpKJKAJMfBnAdn4Hr2v7QLLAiqvNsaMpg5h6lDEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914344;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=lgiNwGg35gQhafiT6hAqBZclySl9R5AKsKQEcAHjNZ8=;
+	b=01pJr0SEuF2hr2pnufhlSTPwrBdofFAxYS3/9nMAh46GVCJdIg56gkfLSCrbXLEfL9lY
+	 7Yf01ZnCB4D766RQZbDjk1K7MXKitsZSxQvZFXVFcs55C8T7HGzX9Ji/+eEbP2phLQ8XC
+	 t9PJ3hyNHhOLmyLLLC1JjMuHp5aadmpYvolbH50rzfeRiZHma0owkkVciuFNWqXRcx+7o
+	 Wlvc9vfXXF5DyXW0rd/uSauI5hCLeVvFDSg/EqqpKYowCHEhI+vrBq0M73w5yWfdjygAD
+	 ipDz0Qv7UwL01M3LoCt4/xzkQZmRkQ484Cc5pYrTNtIoGR+fDqYks8e5+zStXePyxPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=huPGFtLN;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oV0SrszU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059BC606A327;
-	Thu, 10 Dec 2026 14:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 059BC606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47831606A31A;
+	Thu, 10 Dec 2026 14:52:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=huPGFtLN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=YYt5KKrGJ9uDgQpqdRxI9WvUpV7KEDsezzke4F8Ah7A=; b=huPGFtLNpFjoBK6hXYQkRiKdR6
-	9DzJXoFzJ2y8uzAqxVYDKNoNca3k9WjInoUR0D/+BPCKOowqdPmvW3sP3Scx3Pcsq61WzIUxziyRo
-	O0eFLcclihpXDZHZ1GRX/AkTXGrLzd4nR8lfnqp85cGU3DLg49EJCX0LUjn3jX0XC8hY=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xbfUn-004PEG-UM; Thu, 10 Dec 2026 15:51:45 +0100
-Date: Thu, 10 Dec 2026 15:51:45 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Chukun Pan <amadeus@jmu.edu.cn>
-Cc: SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Qingfang Deng <dqfext@gmail.com>, Paolo Abeni <pabeni@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH net] net: phy: mtk-2p5ge: silent LED error in no pinctrl
-Message-ID: <2e6d45c3-7d5b-4f89-a69d-a1238e9ab733@lunn.ch>
-References: <20261210100000.332060-1-amadeus@jmu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oV0SrszU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CFAF1F0092B;
+	Thu, 10 Dec 2026 14:52:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796914344;
+	bh=lgiNwGg35gQhafiT6hAqBZclySl9R5AKsKQEcAHjNZ8=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=oV0SrszUR3gMhxJPtDQzPMLCQaRZzvJtgjDfBZoFxqRWWsOtuhD2vYeednD2zGx+d
+	 aoGSY6rKzWUcqkrzrOjQi5czCGtbnaDvsKfNbWOzi9T5HIHDambpLlbSEvvL7Cxdp0
+	 yQH6ab3c8fkOqJgzGrgMDdDD3p9WJD8NmBbs1vn9ZmsKlgup23qjIzHJLtZzDvPKks
+	 3wabZwJInarKTe0RrGtcC/lAt5vYOMjQOty8lYCnW8Rxfx9SL5Kf2bXFAsYoUFVIBh
+	 zfEOWgAPqI0LXb1vUKOrwJkZxn1oWWeMLahkW5/DHnjUOi9vX1NnsEl2P3uUwXj3c0
+	 m0LLkM+zS/ZBw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Jelly Jia <Jelly.Jia@cixtech.com>
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
+ sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ joakim.zhang@cixtech.com, radu@rendec.net
+Subject: Re: [PATCH v5 2/6] irqchip: Add the Sky1 AUDSS auxiliary interrupt
+ controller
+In-Reply-To: <87h5guoey9.ffs@fw13>
+References: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
+ <20261120053529.371923-3-Jelly.Jia@cixtech.com> <87ecc0q2im.ffs@fw13>
+ <axAQ8Yw7TW0U7p9r@ubuntu> <87h5guoey9.ffs@fw13>
+Date: Thu, 10 Dec 2026 15:52:21 +0100
+Message-ID: <878q1xi3x6.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,16 +65,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210100000.332060-1-amadeus@jmu.edu.cn>
+Content-Type: text/plain
 
-On Thu, Dec 10, 2026 at 06:00:00PM +0800, Chukun Pan wrote:
-> Some devices do not connect the LED to the PHY, therefore the
-> LED's pinctrl does not exist. Ignore error logs in such cases.
+On Thu, Dec 03 2026 at 11:07, Thomas Gleixner wrote:
+> On Wed, Dec 02 2026 at 20:37, Jelly Jia wrote:
+>> My understanding is that this waits until the resource accesses have
+>> finished before suspend or teardown continues. This relies on GICv3's
+>> ACTIVE-state support.
+>
+> So it works by chance and not by design.
 
-Doesn't this mean the DT blob is broken, declaring an LED without
-matching pinctl. So we do want the error, so that the broken DT blob
-gets fixed.
+I just figured out that it does not work at all. See:
 
-     Andrew
+  https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
+
