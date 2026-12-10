@@ -1,95 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894446;
-	b=o0TwBBNL2HoDfHuoce376xZ9wn66mj28BbJvk6Dfhg9CH+CxAN9ju0CUeqO2DJRsShUC
-	 0ik7/vy7eTuzSWvMr4P+pg/B7/FMaJbYzvq4yAdVGjccddcqwvwiLLvXaPLxEWXdU0Ldk
-	 gk+kMnYB5rCVCx1fCb7CpzkvClDm+WVVC4i6wHkIElvciU7N0CtRaK+D3brDxyKx5UEeU
-	 OAWNhQ4Zy6+mXZST+9Crh1p9jKonhV6x0dfcRWsJZMvCxF7rTER3mm0Vug6KceYAydsbR
-	 gg8nV/9Kn+qavxYZSR/GwgDzp/DvhzA7hOkUvQPpmKCyJ735ZKwRvVnGcr+k6wojPlg==
+	t=1796894476;
+	b=ePrcG4NVsXNU3Oy31CuuRL9xhIn1RRbv/89sQwUfOjw3KokLsKgeRT3iZmmFaxs2nCo6
+	 u3ue9fOAVS9o/cWSPpfbz9pBKsPEeHnlDkrC4EZ9KNP7fcg6qAuU6WxmHVIcqC5e18JAH
+	 Igw+wk2ot+l8Pv1qHXfbzJo7kRp/PBnaHjARX2pQIhXSJUQz+3ED6PkO4o1m8YVUMvRmz
+	 QAYy60OpaRAzYM9bpFMtnEKD1Pqpb83b+lif+oYR8cNzVb8dw8gbOIG7e8IWKwvFfaM/Y
+	 f3dQgtExXj4IfYHU5anc5ERU8MzYzhcXALdpa5WCOfibs+/yXyzCclVh5B5EU67Om0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894446;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YawO0U9DA1pcMqQD6FkqjZdsOz0EoBTVEXEUOJntcDQ=;
-	b=jeyfWpzdsDB3XgiqlUXmZ0PcxHaUWpEIwJX2ov7dZpBEFIZ6gB0etUfF8zM5+nQw3RkS
-	 2oX9lxT7b1C0DKSK84eWwl6Je8D2X+aB1bqyaidqX/8Llmr4aCHA1J6Uh68R5GmNtcTnB
-	 Q1u26MnwN6YKQwkxJODo4jIVkq7fcqL1K+nvdUtZLbbZl6XikzgRE1Vz2nrbRKKTV+EQL
-	 EaVHJ20o6sa6Cjm5bDJ9xVN6mkm9YDK5AcKJsKQeA3EH7IbEPOddKinrzQBZutjKF51ZT
-	 PZm4JPcE7uPVCLF+3BpaNMddY4hewhSdnuM7MRifAsUzd/u7wnsn2SqYOBRdQjn7shg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894476;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=wJs2jCFWFrFxGq/oURxzsfw2gn3U0VGOUF8dk8kRr2Q=;
+	b=s/+e8erWOu51ChV5UcJo1KX7+52HgOaSfE8xq7/PmgPQUio5L6za6SWUpAE6NodlJX9P
+	 l0t/KbBk7yBzc342NbUOZ/HfLkJVyawX4+mxFg4L+A8dud1AvDCt15enRvE3W9IMkAFwv
+	 p+EIPbqc0btOn964olpyKzyrLgvlNwUUKgiS/WAWHstNhFHYG1O5gSVQFbuTmJ0oftB0c
+	 2gLygEehj9bJv+//HXgY3K2Rcsc6NMZb5B068R95jpUEAOv8W+JpE25zLKo5CN60rIdtl
+	 RhZmZPtJEbl1R9PfASN8x6Q98T5q6t/a0swIpVOotUEluoagR8wFu3CPOerwnHE1Dqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aE86HMT3;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=qf1+hAwN;
+	arc=none smtp.remote-ip=217.72.192.78
+Received: from mout.web.de (mout.web.de [217.72.192.78])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52116606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52116606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BF44606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BF44606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aE86HMT3
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e18dfa8957so1622020b3a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:20:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894446; x=1797499246; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YawO0U9DA1pcMqQD6FkqjZdsOz0EoBTVEXEUOJntcDQ=;
-        b=aE86HMT3hJqKLaXBzwkCuJ2BV7X6+xA9ZKPKTvgbo5IIhnTG+oWywFHCCmh1Sw7lCk
-         VgbzJ17eUWuQa9aXj+Pu9JX0mhTBopewBzUwgS96SVqja3ni/6CyLn0+f0n85ETtdYWU
-         7NrPrqLneHwB3XKNjyG/v/bFFhylpubjr673AWoWy3Q/VBDQOS95WFpHkjjoUTFVHpds
-         tk+s6u3n2o9AFSIa09MltnBv0f1UOz5x1uqruR6YjsTguDajFPy5XwBylEIK9V9+vkwP
-         j/UZDq3hYPVMbZ5t9f48scYq+l9uz0qVMmSFFCV5xANKJAXNssP+9JZPwGtxcG7mRKWG
-         y8Cg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894446; x=1797499246;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YawO0U9DA1pcMqQD6FkqjZdsOz0EoBTVEXEUOJntcDQ=;
-        b=y0T3oRDLNUenON72MHYYEUANhq1PmNNMtFERNMmzLA4egjcZfpms83+HiarCqj2d8y
-         FVLh7fhhPsgDl+z51DFINRLpelzJANXdsGEqonQgKxJUgZBRZfhRpkywWx7/rsT/BvcS
-         1bJvS/X4A5bo/4QVEKeIcXfPjpkHCdoTGjSFrkzoknmzLjHAV1YhUI7a4xxbcSV7/f8t
-         7GBc/WRfX4AUAKIoanFDXx5SSDpAp1wKga6cOo+JD39PVEe2EnaSLSaF2WcTMcsJc9th
-         MQbYIsq2woETBqMHpYjHRfh49Wr9AB9ls39Vqg4j02GU9IF4GCX1SC/UAHi+zkdCViLy
-         E9mA==
-X-Forwarded-Encrypted: i=1; AL+hErFfoObMcVsnRUVv0VO3hOuw229kwxhup+4EWg4P9+s6i55VV0c8zMaj07xO86M8it/JLkEsb9DtN6MUVEk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGV8L5P0mSUHvHI995oSip3j2oyuTSeD9wVBQyw6lZxCUvgHlpd
-	cN8MhvgpMhIIWakrk8F3mHojahx+mSYsqZt56ROXY8OoPkAqzV4HkCpa
-X-Gm-Gg: AZFdTZfDKWb0ygf18S+MGWQ/ApbBmHxfH9Q1XYSQPLUibNCHTw4pA7rLUEHnV5dlkvp
-	bilWdj72bhWqpBs6NWzjbc6mcjCFFd5rVC7tO7usRmk3xEWsSMHqkcXfCDIEMk5S4gEzSm1sidA
-	lwOK9QbDR8sye6d5hp0dSRgUSbVARO90a0hl1YVJhBorsKISolawAiXXNzlzCvdrE+e4eFtklJX
-	TKinC61HMfCnrZ0K2xITWZxVoyhbKhavzz0Hvw3NwxAKjWO7r6JsRo0x+Rx1ACIrPRyGgrMiNue
-	zLHhac6jTtdfpGlYiroHQKw7tDHAvXNl79LFZF/BzITIOqRsReVy0slL8wELPV6hs0AATNiSZoV
-	nAClOYm8n/LpGkXhwFVqkQN2Rpu0wvOBa7mC/KyfoRiHeAAvC4N9Hmxgt6f/vmJYwSXSfK6T4JX
-	HgXvu4UafvHoRZo6IopF9b+BgGqVr8BvcB87wnLY7kMPEFP9yVe14xWKAqa3V+5xn3tcJcFPOOV
-	EcCFLyzULw0KxKmriGynWb/nhy7j/IzsZIzTyZbgYa9GYufxUkmQgbUndm6J7i01V3NGTPmQ1Fu
-	Y13JhP8D5pPIOyn14AUSyFu12kqbhXXwkhoQNRBCM0Hoetm533h1D2xQbz2GrJ22bdfTzWM=
-X-Received: by 2002:a05:6a00:84e:b0:899:21db:3f6c with SMTP id d2e1a72fcca58-8e4fa61f1e1mr5615055b3a.1.1796894445015;
-        Thu, 10 Dec 2026 01:20:45 -0800 (PST)
-Received: from hcdev-d520mt2.. (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fcb5d2bdsm3367425b3a.54.2026.12.10.01.20.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:20:44 -0800 (PST)
-From: a0282524688@gmail.com
-To: Lee Jones <lee@kernel.org>,
-	Ming Yu <tmyu0@nuvoton.com>
-Cc: Ming Yu <a0282524688@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH v11 13/13] mfd: nct6694: Add Host Interface (HIF) eSPI transport driver
-Date: Thu, 10 Dec 2026 17:18:13 +0800
-Message-Id: <20261210091813.2572606-14-a0282524688@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210091813.2572606-1-a0282524688@gmail.com>
-References: <20261210091813.2572606-1-a0282524688@gmail.com>
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=qf1+hAwN
+DKIM2-Signature:  i=1; m=1; t=1796894474;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:fGgNl7pvdF2ZeDkmqk1keQ2KOcH5
+   n/v2ZxYTGkqftTVnep+osWJiSnaMwqSL+IWm+4S/ITZjdA/PoK06PX4TEKuAOWw6zukSTeZCNa3
+   /4ov2BF4uwsBymD8Dcy2kape6xwv2Yqn+QgJL1N+WX4buxwarDnNkoSUkruofKQR1v0GgA6Ib32
+   qsxnUuBdmHZMX5R128qfu9+ucrfdvT+exgxQpu5CRDmAVcgVtejIVHB0NPTBZ4uinpnVPk69ssL
+   OaO/MTS79DKy8hVYjqDUW2jABniDrmOn8HVcCx8D1qmw6zIEYDMmZT/d8FaCLMKzQsVrXPwt7FW
+   OpvOXi8m6SRDlA==;
+Message-Instance:  m=1;
+ h=sha256:
+   V9Xmuf346+5QdHiHSwoCyFcPTOpIz41ekrArHWMGej4=:
+   bcsm/6op0DkTdVq4QITSsfuuRbOqlI6w8HIt8/Xn13c=,
+  sha512:
+   wih/IX3MnqaGaIaU3cu8u44FmA5joda9wFFST44S3/s3+OPb/XOYnrIgMXaJryF8km1kzmdhqr20OWwDLq/m1g==:
+   JHApb7YuFQsEzKmwaxR+8hprkA0oHVlqxa+wlNT9PFTQedhS6JT/+PMHgogIWk1cJGSvDsJKeKvsHWmyZhgJaQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796894423; x=1797499223; i=markus.elfring@web.de;
+	bh=wJs2jCFWFrFxGq/oURxzsfw2gn3U0VGOUF8dk8kRr2Q=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=qf1+hAwN9qKXjkqbnSyFCeSRDqXdJmZ2l2KqqOjeI+DVOdlc3uO5QVfp8ojCybHS
+	 cF3l8vOEiPQA1A8+MIxCX11VBDJ3+ajv4pW8yGHz9zV8lFCMGPIpm626QrbzsPGUO
+	 qUCTTILYGX5oayRFN2JfnGrnFPhs+UBDays/w02Gu/6QFvom1G6v7Uv8wLmDgB8c7
+	 zOS4gqKDZyVyC0o8cXcOev5qiGPiT9zO9q2IfzUFvma2Czdj7rZbViK6SYhH6fGdd
+	 ucxCABjf0YWSg9TbF6NW2CAEFlS2/BDGKKvTyR4JjHx0ttIqVYm5jTqzoJ0J+DuIy
+	 dT/lLz8s3pWycZlSkA==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1N6sFx-1yVRXM0jgV-00uum1; Thu, 10
+ Dec 2026 10:20:23 +0100
+Message-ID: <795c41c6-03a1-4cf8-9de7-4caffe07ea33@web.de>
+Date: Thu, 10 Dec 2026 10:20:20 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,693 +79,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+To: Shan-Chun Hung <shanchun1218@gmail.com>, dmaengine@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
+ Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
+Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
+References: <20261210000342.1841100-3-shanchun1218@gmail.com>
+Subject: Re: [PATCH v4 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261210000342.1841100-3-shanchun1218@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:0BrN4fws292LESqotc/OIR2hySWkqImK+58cVJsE2xkZl5rTkst
+ QoBYUKYUp67DZ2valjw2+pPO8MuONNcC6EaiU0H1NHMme7K8HtiURmBSq/lK4Lgjh0sFNJz
+ iPcYYRm5I3p7AaYgKLQfOO6Kl7hPRXVnT2+MOVEeCM7EkbLjFWCVOQLIG1PHP1C6fK9ADlg
+ ZroCcQxeFZDUmFqz2+9pw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:PgThJUk8pfA=;GQ771eSCqSo5JMQbmWAP1bnSUzi
+ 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
 
-From: Ming Yu <a0282524688@gmail.com>
+=E2=80=A6
+> +++ b/drivers/dma/ma35d1-pdma.c
+> @@ -0,0 +1,685 @@
+=E2=80=A6
+> +/* PDMA registers */
+> +#define PDMA_DSCT_CTL		0x000
+> +#define PDMA_DSCT_SA		0x004
+> +#define PDMA_DSCT_DA		0x008
+> +#define PDMA_DSCT_NEXT		0x00c
+=E2=80=A6
 
-Add support for the Host Interface (HIF) transport over eSPI for the
-Nuvoton NCT6694.
+Would any enumerations become helpful for such constant values?
 
-The driver locates the Super-I/O to configure the shared memory base
-address and SIRQ, and implements a regmap_bus that exchanges firmware
-commands through the shared memory window. Report accesses are served
-from a separate MMIO regmap.
-
-Signed-off-by: Ming Yu <a0282524688@gmail.com>
----
-Changes in v11:
-- Used the driver name in place instead of the DRVNAME macro.
-- Turned the single-line block comments into one-line comments and
-  dropped the comment above the Super-I/O helpers.
-- Removed the chip name table, the chip enum and the debug print.
-- Moved the Super-I/O address loop into nct6694_sio_find() and declared
-  the loop counter in the for statement.
-
-Changes in v10:
-- Commented that a read of a SET register passes val_buf as the
-  write-then-read request.
-- Allocated sio_data and hif_data with devm_kzalloc_obj().
-
-Changes in v9:
-- Rejected transfers larger than NCT6694_MAX_DATA_LEN in the regmap bus
-  callbacks.
-
-Changes in v8:
-- Embedded struct nct6694 in nct6694_hif_data and dropped the priv
-  pointer; renamed hdata to hif_data and the transfer buffers and
-  lengths consistently with the USB transport.
-- Adapted to nct6694_device_{init,exit}() and register the MFD cells
-  from the transport.
-- Request the interrupt after the core is set up, so that it is freed
-  before the IRQ domain is removed.
-- Dropped the max_raw_read/max_raw_write settings, which are ignored
-  with a regmap_bus.
-
-Changes in v7:
-- Zero the tail of the caller buffer when the firmware answers with
-  fewer bytes than requested, and split the transfer helper into
-  separate @tx/@rx buffers instead of a shared scratch buffer.
-- Request the interrupt before registering the core, so devres frees it
-  after the sub-devices are removed. Mask the interrupt and clear a
-  stale status in nct6694_hif_irq_init() so the handler cannot run
-  before the IRQ domain exists.
-- Return IRQ_HANDLED once the interrupt status has been cleared.
-- Skip hardware interrupts that have no mapping instead of dispatching
-  virq 0.
-- Bail out with -ENODEV if the BIOS left the shared memory base address
-  unconfigured.
-- Program the SIRQ register with the hardware interrupt number rather
-  than the Linux virq.
-
-Changes in v6:
-- Reworked the transport to implement a regmap_bus instead of the v5
-  read_msg/write_msg function pointers.
-
-Changes in v5:
-- Split from the monolithic v4 patch.
-- Adapted to re-use the newly introduced nct6694_core_probe() and
-  abstracted I/O APIs.
-
-Changes since version 3:
-- Remove redundant module type macro definitions from sub-device drivers
-  that are now provided by the shared header <linux/mfd/nct6694.h>,
-  fixing -Wmacro-redefined warnings.
-
-Changes since version 2:
-- Restore per-device IDA and mfd_add_hotplug_devices()/PLATFORM_DEVID_AUTO
-  to avoid child device ID conflicts with multiple NCT6694 chips.
-- Validate irq_find_mapping() return value before dispatching IRQs.
-- Check superio_enter() return value in nct6694_irq_init().
-
-Changes since version 1:
-- Drop function pointers from Super-I/O access and use static inline
-  helpers with proper types.
-
- drivers/mfd/Kconfig         |  13 +
- drivers/mfd/Makefile        |   1 +
- drivers/mfd/nct6694-hif.c   | 543 ++++++++++++++++++++++++++++++++++++
- include/linux/mfd/nct6694.h |   2 +-
- 4 files changed, 558 insertions(+), 1 deletion(-)
- create mode 100644 drivers/mfd/nct6694-hif.c
-
-diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-index 8b969dc37312..82ba54d74319 100644
---- a/drivers/mfd/Kconfig
-+++ b/drivers/mfd/Kconfig
-@@ -1194,6 +1194,19 @@ config MFD_NCT6694
- 	  Additional drivers must be enabled to utilize the specific
- 	  functionalities of the device.
- 
-+config MFD_NCT6694_HIF
-+	tristate "Nuvoton NCT6694 HIF (eSPI) interface support"
-+	depends on MFD_NCT6694 && HAS_IOPORT && ACPI
-+	select REGMAP_MMIO
-+	help
-+	  This enables support for the Nuvoton NCT6694 connected through
-+	  the Host Interface (HIF) over eSPI. The driver uses the Super-I/O
-+	  configuration and the shared memory window to send commands to
-+	  the device firmware.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called nct6694-hif.
-+
- config MFD_NCT6694_USB
- 	tristate "Nuvoton NCT6694 USB interface support"
- 	depends on MFD_NCT6694 && USB
-diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-index 2efffab949c9..545aa62ecec8 100644
---- a/drivers/mfd/Makefile
-+++ b/drivers/mfd/Makefile
-@@ -125,6 +125,7 @@ obj-$(CONFIG_MFD_MC13XXX_I2C)	+= mc13xxx-i2c.o
- obj-$(CONFIG_MFD_PF1550)	+= pf1550.o
- 
- obj-$(CONFIG_MFD_NCT6694)	+= nct6694-core.o
-+obj-$(CONFIG_MFD_NCT6694_HIF)	+= nct6694-hif.o
- obj-$(CONFIG_MFD_NCT6694_USB)	+= nct6694-usb.o
- 
- obj-$(CONFIG_MFD_CORE)		+= mfd-core.o
-diff --git a/drivers/mfd/nct6694-hif.c b/drivers/mfd/nct6694-hif.c
-new file mode 100644
-index 000000000000..9e07cf3442f4
---- /dev/null
-+++ b/drivers/mfd/nct6694-hif.c
-@@ -0,0 +1,543 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Nuvoton Technology Corp.
-+ *
-+ * Nuvoton NCT6694 host-interface (eSPI) transport driver.
-+ */
-+
-+#include <linux/acpi.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/irq.h>
-+#include <linux/kernel.h>
-+#include <linux/mfd/core.h>
-+#include <linux/mfd/nct6694.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/regmap.h>
-+#include <linux/unaligned.h>
-+
-+#define NCT6694_POLL_INTERVAL_US	10
-+#define NCT6694_POLL_TIMEOUT_US		10000
-+
-+/* Super-I/O registers */
-+#define SIO_REG_LDSEL		0x07	/* Logical device select */
-+#define SIO_REG_DEVID		0x20	/* Device ID (2 bytes) */
-+#define SIO_REG_LD_SHM		0x0F	/* Logical device shared memory control */
-+
-+#define SIO_REG_SHM_ENABLE	0x30	/* Enable shared memory */
-+#define SIO_REG_SHM_BASE_ADDR	0x60	/* Shared memory base address (2 bytes) */
-+#define SIO_REG_SHM_IRQ_NR	0x70	/* Shared memory interrupt number */
-+#define SIO_SHM_IRQ_NR_MAX	15	/* Highest ISA interrupt line */
-+
-+#define SIO_REG_UNLOCK_KEY	0x87	/* Key to enable Super-I/O */
-+#define SIO_REG_LOCK_KEY	0xAA	/* Key to disable Super-I/O */
-+
-+#define SIO_NCT6694B_ID		0xD029
-+#define SIO_NCT6694D_ID		0x5832
-+
-+/* Super-I/O Shared Memory Logical Device registers */
-+#define NCT6694_SHM_COFS_STS			0x2E
-+#define NCT6694_SHM_COFS_STS_COFS4W		BIT(7)
-+
-+#define NCT6694_SHM_COFS_CTL2			0x3B
-+#define NCT6694_SHM_COFS_CTL2_COFS4W_IE		BIT(3)
-+
-+/* COFS register block [STS..CTL2] is the only SHM range driven via inb/outb */
-+#define NCT6694_SHM_COFS_LEN			\
-+	(NCT6694_SHM_COFS_CTL2 - NCT6694_SHM_COFS_STS + 1)
-+
-+#define NCT6694_SHM_INTR_STATUS			0x9C	/* Interrupt status register (4 bytes) */
-+
-+struct __packed nct6694_hif_msg {
-+	struct nct6694_cmd_header cmd_header;
-+	struct nct6694_response_header response_header;
-+	unsigned char data[];
-+};
-+
-+struct nct6694_sio_data {
-+	int sioreg;	/* Super-I/O index port */
-+};
-+
-+struct nct6694_hif_data {
-+	struct nct6694 core;
-+	struct regmap *rpt_regmap;
-+	struct nct6694_sio_data *sio_data;
-+	void __iomem *msg_base;
-+	unsigned int shm_base;
-+};
-+
-+static struct nct6694_hif_data *to_nct6694_hif_data(struct nct6694 *ddata)
-+{
-+	return container_of(ddata, struct nct6694_hif_data, core);
-+}
-+
-+static inline int superio_enter(struct nct6694_sio_data *sio_data)
-+{
-+	int ioreg = sio_data->sioreg;
-+
-+	/* Try to reserve <ioreg> and <ioreg + 1> for exclusive access */
-+	if (!request_muxed_region(ioreg, 2, "nct6694-hif"))
-+		return -EBUSY;
-+
-+	outb(SIO_REG_UNLOCK_KEY, ioreg);
-+	outb(SIO_REG_UNLOCK_KEY, ioreg);
-+
-+	return 0;
-+}
-+
-+static inline void superio_exit(struct nct6694_sio_data *sio_data)
-+{
-+	int ioreg = sio_data->sioreg;
-+
-+	outb(SIO_REG_LOCK_KEY, ioreg);
-+
-+	release_region(ioreg, 2);
-+}
-+
-+static inline void superio_select(struct nct6694_sio_data *sio_data, int ld)
-+{
-+	int ioreg = sio_data->sioreg;
-+
-+	outb(SIO_REG_LDSEL, ioreg);
-+	outb(ld, ioreg + 1);
-+}
-+
-+static inline int superio_inb(struct nct6694_sio_data *sio_data, int reg)
-+{
-+	int ioreg = sio_data->sioreg;
-+
-+	outb(reg, ioreg);
-+	return inb(ioreg + 1);
-+}
-+
-+static inline int superio_inw(struct nct6694_sio_data *sio_data, int reg)
-+{
-+	int ioreg = sio_data->sioreg;
-+	int val;
-+
-+	outb(reg++, ioreg);
-+	val = inb(ioreg + 1) << 8;
-+	outb(reg, ioreg);
-+	val |= inb(ioreg + 1);
-+
-+	return val;
-+}
-+
-+static inline void superio_outb(struct nct6694_sio_data *sio_data, int reg, u8 val)
-+{
-+	int ioreg = sio_data->sioreg;
-+
-+	outb(reg, ioreg);
-+	outb(val, ioreg + 1);
-+}
-+
-+static const u8 sio_addrs[] = { 0x2e, 0x4e };
-+
-+static int nct6694_sio_find(struct nct6694_sio_data *sio_data)
-+{
-+	for (int i = 0; i < ARRAY_SIZE(sio_addrs); i++) {
-+		u16 devid;
-+
-+		sio_data->sioreg = sio_addrs[i];
-+
-+		if (superio_enter(sio_data))
-+			continue;
-+
-+		devid = superio_inw(sio_data, SIO_REG_DEVID);
-+
-+		superio_exit(sio_data);
-+
-+		if (devid == SIO_NCT6694B_ID || devid == SIO_NCT6694D_ID)
-+			return 0;
-+	}
-+
-+	return -ENODEV;
-+}
-+
-+static const struct mfd_cell nct6694_hif_devs[] = {
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+	MFD_CELL_NAME("nct6694-gpio"),
-+
-+	MFD_CELL_NAME("nct6694-i2c"),
-+	MFD_CELL_NAME("nct6694-i2c"),
-+	MFD_CELL_NAME("nct6694-i2c"),
-+	MFD_CELL_NAME("nct6694-i2c"),
-+	MFD_CELL_NAME("nct6694-i2c"),
-+	MFD_CELL_NAME("nct6694-i2c"),
-+
-+	MFD_CELL_NAME("nct6694-canfd"),
-+	MFD_CELL_NAME("nct6694-canfd"),
-+};
-+
-+static int nct6694_hif_err_handling(struct nct6694 *ddata, unsigned char err_status)
-+{
-+	switch (err_status) {
-+	case NCT6694_NO_ERROR:
-+		return 0;
-+	case NCT6694_NOT_SUPPORT_ERROR:
-+		dev_err(ddata->dev, "Command is not supported!\n");
-+		break;
-+	case NCT6694_NO_RESPONSE_ERROR:
-+		dev_warn(ddata->dev, "Command received no response!\n");
-+		break;
-+	case NCT6694_TIMEOUT_ERROR:
-+		dev_warn(ddata->dev, "Command timed out!\n");
-+		break;
-+	case NCT6694_PENDING:
-+		dev_err(ddata->dev, "Command is pending!\n");
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return -EIO;
-+}
-+
-+/* @tx_buf is NULL for GET, @rx_buf is NULL if the reply is not needed */
-+static int nct6694_hif_xfer_msg(struct nct6694 *ddata,
-+				const struct nct6694_cmd_header *cmd_hd,
-+				u8 hctrl, const void *tx_buf, void *rx_buf)
-+{
-+	struct nct6694_hif_data *hif_data = to_nct6694_hif_data(ddata);
-+	void __iomem *hdr = hif_data->msg_base + offsetof(struct nct6694_hif_msg, cmd_header);
-+	void __iomem *data = hif_data->msg_base + offsetof(struct nct6694_hif_msg, data);
-+	struct nct6694_cmd_header cmd = *cmd_hd;
-+	struct nct6694_response_header resp;
-+	u16 data_len = le16_to_cpu(cmd.len);
-+	u16 resp_len;
-+	u8 status;
-+	int ret;
-+
-+	if (data_len > NCT6694_MAX_DATA_LEN)
-+		return -EINVAL;
-+
-+	/* Wait until the previous command is completed */
-+	ret = readb_poll_timeout(hdr + offsetof(struct nct6694_cmd_header, hctrl),
-+				 status, status == 0, NCT6694_POLL_INTERVAL_US,
-+				 NCT6694_POLL_TIMEOUT_US);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Write cmd header fields, but skip hctrl - writing to it triggers
-+	 * firmware command processing and must be deferred until data is ready.
-+	 */
-+	memcpy_toio(hdr, &cmd, offsetof(struct nct6694_cmd_header, hctrl));
-+	memcpy_toio(hdr + offsetof(struct nct6694_cmd_header, rsv2), &cmd.rsv2,
-+		    sizeof(cmd) - offsetof(struct nct6694_cmd_header, rsv2));
-+
-+	if (tx_buf)
-+		memcpy_toio(data, tx_buf, data_len);
-+
-+	/* Write hctrl last to trigger command processing */
-+	writeb(hctrl, hdr + offsetof(struct nct6694_cmd_header, hctrl));
-+
-+	ret = readb_poll_timeout(hdr + offsetof(struct nct6694_cmd_header, hctrl),
-+				 status, status == 0, NCT6694_POLL_INTERVAL_US,
-+				 NCT6694_POLL_TIMEOUT_US);
-+	if (ret)
-+		return ret;
-+
-+	memcpy_fromio(&resp, hif_data->msg_base + offsetof(struct nct6694_hif_msg, response_header),
-+		      sizeof(resp));
-+
-+	ret = nct6694_hif_err_handling(ddata, resp.sts);
-+	if (ret)
-+		return ret;
-+
-+	if (!rx_buf)
-+		return 0;
-+
-+	/* The firmware may answer with fewer bytes than requested */
-+	resp_len = min(data_len, le16_to_cpu(resp.len));
-+	memcpy_fromio(rx_buf, data, resp_len);
-+	memset(rx_buf + resp_len, 0, data_len - resp_len);
-+
-+	return 0;
-+}
-+
-+static int nct6694_hif_regmap_read(void *context, const void *reg_buf,
-+				   size_t reg_size, void *val_buf,
-+				   size_t val_size)
-+{
-+	struct nct6694 *ddata = context;
-+	struct nct6694_hif_data *hif_data = to_nct6694_hif_data(ddata);
-+	u32 reg = get_unaligned_be32(reg_buf);
-+	u8 hctrl = FIELD_GET(NCT6694_REG_HCTRL, reg);
-+	const struct nct6694_cmd_header cmd_hd = {
-+		.mod = FIELD_GET(NCT6694_REG_MOD, reg),
-+		.offset = cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg)),
-+		.len = cpu_to_le16(val_size),
-+	};
-+
-+	if (val_size > NCT6694_MAX_DATA_LEN)
-+		return -EINVAL;
-+
-+	if (cmd_hd.mod == NCT6694_RPT_MOD)
-+		return regmap_bulk_read(hif_data->rpt_regmap,
-+					FIELD_GET(NCT6694_REG_OFFSET, reg),
-+					val_buf, val_size);
-+
-+	/* A SET read is a write-then-read command: val_buf holds the request */
-+	return nct6694_hif_xfer_msg(ddata, &cmd_hd, hctrl,
-+				    hctrl == NCT6694_HCTRL_SET ? val_buf : NULL,
-+				    val_buf);
-+}
-+
-+static int nct6694_hif_regmap_write(void *context, const void *data,
-+				    size_t count)
-+{
-+	struct nct6694 *ddata = context;
-+	struct nct6694_hif_data *hif_data = to_nct6694_hif_data(ddata);
-+	u32 reg = get_unaligned_be32(data);
-+	size_t data_len = count - sizeof(reg);
-+	const struct nct6694_cmd_header cmd_hd = {
-+		.mod = FIELD_GET(NCT6694_REG_MOD, reg),
-+		.offset = cpu_to_le16(FIELD_GET(NCT6694_REG_OFFSET, reg)),
-+		.len = cpu_to_le16(data_len),
-+	};
-+
-+	if (data_len > NCT6694_MAX_DATA_LEN)
-+		return -EINVAL;
-+
-+	if (cmd_hd.mod == NCT6694_RPT_MOD)
-+		return regmap_bulk_write(hif_data->rpt_regmap,
-+					 FIELD_GET(NCT6694_REG_OFFSET, reg),
-+					 data + sizeof(reg), data_len);
-+
-+	return nct6694_hif_xfer_msg(ddata, &cmd_hd, NCT6694_HCTRL_SET,
-+				    data + sizeof(reg), NULL);
-+}
-+
-+static const struct regmap_bus nct6694_hif_regmap_bus = {
-+	.read = nct6694_hif_regmap_read,
-+	.write = nct6694_hif_regmap_write,
-+};
-+
-+static const struct regmap_config nct6694_hif_msg_regmap_config = {
-+	.name = "msg",
-+	.reg_bits = 32,
-+	.val_bits = 8,
-+};
-+
-+static const struct regmap_config nct6694_hif_rpt_regmap_config = {
-+	.name = "rpt",
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+};
-+
-+static irqreturn_t nct6694_hif_irq_handler(int irq, void *data)
-+{
-+	struct nct6694_hif_data *hif_data = data;
-+	u8 reg_data[4];
-+	u32 intr_status;
-+	int ret;
-+
-+	if (!(inb(hif_data->shm_base + NCT6694_SHM_COFS_STS) & NCT6694_SHM_COFS_STS_COFS4W))
-+		return IRQ_NONE;
-+
-+	outb(NCT6694_SHM_COFS_STS_COFS4W, hif_data->shm_base + NCT6694_SHM_COFS_STS);
-+
-+	ret = regmap_bulk_read(hif_data->rpt_regmap, NCT6694_SHM_INTR_STATUS,
-+			       reg_data, ARRAY_SIZE(reg_data));
-+	if (ret)
-+		return IRQ_HANDLED;
-+
-+	intr_status = get_unaligned_le32(reg_data);
-+
-+	while (intr_status) {
-+		int hwirq = __ffs(intr_status);
-+
-+		generic_handle_domain_irq_safe(hif_data->core.domain, hwirq);
-+		intr_status &= ~BIT(hwirq);
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static void nct6694_hif_irq_disable(void *data)
-+{
-+	struct nct6694_hif_data *hif_data = data;
-+	u8 cofs_ctl2;
-+
-+	cofs_ctl2 = inb(hif_data->shm_base + NCT6694_SHM_COFS_CTL2);
-+	cofs_ctl2 &= ~NCT6694_SHM_COFS_CTL2_COFS4W_IE;
-+	outb(cofs_ctl2, hif_data->shm_base + NCT6694_SHM_COFS_CTL2);
-+}
-+
-+static void nct6694_hif_irq_enable(struct nct6694_hif_data *hif_data)
-+{
-+	u8 cofs_ctl2;
-+
-+	cofs_ctl2 = inb(hif_data->shm_base + NCT6694_SHM_COFS_CTL2);
-+	cofs_ctl2 |= NCT6694_SHM_COFS_CTL2_COFS4W_IE;
-+	outb(cofs_ctl2, hif_data->shm_base + NCT6694_SHM_COFS_CTL2);
-+}
-+
-+static int nct6694_hif_irq_init(struct nct6694_hif_data *hif_data, int irq)
-+{
-+	struct nct6694_sio_data *sio_data = hif_data->sio_data;
-+	struct irq_data *irq_data;
-+	irq_hw_number_t hwirq;
-+	int ret;
-+
-+	/* The chip is programmed with the SIRQ line, not the Linux irq number */
-+	irq_data = irq_get_irq_data(irq);
-+	if (!irq_data)
-+		return -EINVAL;
-+
-+	hwirq = irqd_to_hwirq(irq_data);
-+	if (hwirq > SIO_SHM_IRQ_NR_MAX)
-+		return -ERANGE;
-+
-+	ret = superio_enter(sio_data);
-+	if (ret)
-+		return ret;
-+
-+	superio_select(sio_data, SIO_REG_LD_SHM);
-+
-+	if (!superio_inb(sio_data, SIO_REG_SHM_ENABLE)) {
-+		superio_exit(sio_data);
-+		return -EIO;
-+	}
-+
-+	hif_data->shm_base = superio_inw(sio_data, SIO_REG_SHM_BASE_ADDR);
-+	if (!hif_data->shm_base) {
-+		superio_exit(sio_data);
-+		return -ENODEV;
-+	}
-+
-+	superio_outb(sio_data, SIO_REG_SHM_IRQ_NR, hwirq);
-+
-+	superio_exit(sio_data);
-+
-+	if (!devm_request_region(hif_data->core.dev,
-+				 hif_data->shm_base + NCT6694_SHM_COFS_STS,
-+				 NCT6694_SHM_COFS_LEN, "nct6694-hif"))
-+		return -EBUSY;
-+
-+	/* Keep the device quiet until the IRQ domain is ready */
-+	nct6694_hif_irq_disable(hif_data);
-+	outb(NCT6694_SHM_COFS_STS_COFS4W, hif_data->shm_base + NCT6694_SHM_COFS_STS);
-+
-+	return 0;
-+}
-+
-+static void nct6694_hif_device_exit(void *dev)
-+{
-+	nct6694_device_exit(dev);
-+}
-+
-+static int nct6694_hif_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct nct6694_sio_data *sio_data;
-+	struct nct6694_hif_data *hif_data;
-+	void __iomem *rpt_base, *msg_base;
-+	struct nct6694 *ddata;
-+	int ret, irq;
-+
-+	rpt_base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(rpt_base))
-+		return PTR_ERR(rpt_base);
-+
-+	msg_base = devm_platform_ioremap_resource(pdev, 1);
-+	if (IS_ERR(msg_base))
-+		return PTR_ERR(msg_base);
-+
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq < 0)
-+		return irq;
-+
-+	sio_data = devm_kzalloc_obj(dev, *sio_data);
-+	if (!sio_data)
-+		return -ENOMEM;
-+
-+	ret = nct6694_sio_find(sio_data);
-+	if (ret)
-+		return ret;
-+
-+	hif_data = devm_kzalloc_obj(dev, *hif_data);
-+	if (!hif_data)
-+		return -ENOMEM;
-+
-+	hif_data->sio_data = sio_data;
-+	hif_data->msg_base = msg_base;
-+	hif_data->rpt_regmap = devm_regmap_init_mmio(dev, rpt_base,
-+						     &nct6694_hif_rpt_regmap_config);
-+	if (IS_ERR(hif_data->rpt_regmap))
-+		return PTR_ERR(hif_data->rpt_regmap);
-+
-+	ddata = &hif_data->core;
-+	ddata->dev = dev;
-+	ddata->regmap = devm_regmap_init(dev, &nct6694_hif_regmap_bus, ddata,
-+					 &nct6694_hif_msg_regmap_config);
-+	if (IS_ERR(ddata->regmap))
-+		return PTR_ERR(ddata->regmap);
-+
-+	ret = nct6694_hif_irq_init(hif_data, irq);
-+	if (ret)
-+		return ret;
-+
-+	platform_set_drvdata(pdev, ddata);
-+
-+	ret = nct6694_device_init(dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_add_action_or_reset(dev, nct6694_hif_device_exit, dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_request_threaded_irq(dev, irq, NULL, nct6694_hif_irq_handler,
-+					IRQF_ONESHOT | IRQF_SHARED,
-+					dev_name(dev), hif_data);
-+	if (ret)
-+		return ret;
-+
-+	nct6694_hif_irq_enable(hif_data);
-+
-+	ret = devm_add_action_or_reset(dev, nct6694_hif_irq_disable, hif_data);
-+	if (ret)
-+		return ret;
-+
-+	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, nct6694_hif_devs,
-+				    ARRAY_SIZE(nct6694_hif_devs), NULL, 0, NULL);
-+}
-+
-+static const struct acpi_device_id nct6694_hif_acpi_ids[] = {
-+	{ "NTN0538", 0 },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(acpi, nct6694_hif_acpi_ids);
-+
-+static struct platform_driver nct6694_hif_driver = {
-+	.driver = {
-+		.name = "nct6694-hif",
-+		.acpi_match_table = nct6694_hif_acpi_ids,
-+	},
-+	.probe	= nct6694_hif_probe,
-+};
-+module_platform_driver(nct6694_hif_driver);
-+
-+MODULE_DESCRIPTION("Nuvoton NCT6694 host-interface transport driver");
-+MODULE_AUTHOR("Ming Yu <tmyu0@nuvoton.com>");
-+MODULE_LICENSE("GPL");
-diff --git a/include/linux/mfd/nct6694.h b/include/linux/mfd/nct6694.h
-index 92949f182e2f..7ddbde6d986e 100644
---- a/include/linux/mfd/nct6694.h
-+++ b/include/linux/mfd/nct6694.h
-@@ -2,7 +2,7 @@
- /*
-  * Copyright (C) 2025 Nuvoton Technology Corp.
-  *
-- * Nuvoton NCT6694 core definitions shared by the transport driver
-+ * Nuvoton NCT6694 core definitions shared by the transport drivers
-  * and the sub-device drivers.
-  */
- 
--- 
-2.34.1
-
+Regards,
+Markus
