@@ -1,117 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922230;
-	b=eB949SN3lPvH3IGnhTK5Ix8p1qDuqwPkNSmNkCx7NuWqIy5PYQ/r6fPbsfZ6k4c7YGJ+
-	 2JHz3HKnVIIeA+7MkFzw/Ach+YTcKTPk7firFJdSmcCJrmdkU6PSrruSSnlTrITlFxVEN
-	 kpzAHBaR+JU6ksaDOh44rQU5slaJlYtG24ILjTk/G25xq6+F4ZcFYC87hkkRldnt/k6Qd
-	 mXKKCauSVc4iqkcKryA1xCuKgybP9lz6GLbcUmK/skNOC41hy8a8gzGetpmGhdDZg3ain
-	 FNZsPs5JywZUIfWT3vppVsmP/XM4OKzw4Gz29u6U6xEJZaoGuAaez3YAt2jHdIpowlQ==
+	t=1796922258;
+	b=ugAKxAhSUmcweE/WH5kjRf0rZskYFvpwiB/Zp9nY43Xp63WtgWZX3FHRvTutgHY8pYbH
+	 mcE/NCisxgJiB7ffEjS5+VNcAMtKbabdc7xaIP5FZswjUUaY3UCY5Be/lYCWJPSzlb3Z+
+	 9wM4W93Ycy2WuvBDYGVHWLX2wSXRNwyiCHHcEUqLGaWLANSrkvIfEHZdipAvPvvaaX/Cp
+	 Bcq9nP5y9xuY/SHQ8MC2uG5cegNsfWBepa9mMGVh2+r4ZmAd/5dzuKf1roHAgwZMUI7+k
+	 eB+C77IhS1qtpkbPzTBEyxVwTRWUkZ8fql6cbnLQHTUBTH0Xcc6UdfbtPshJcXV4w7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922230;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:In-Reply-To:References:Date:
-	 Message-ID:MIME-Version:Content-Type;
-	bh=OdQ1Xp+XK6rbr/lx04AUF8F6R6NenNswawd9YwosYvc=;
-	b=bxSwmlCCPx1rk4pDnnvCiw7BiBGaV50+5hi3D0CqF08/FTwhzInondgMqm4RcaaZLBLI
-	 TWvWXFIFFSCe1B9uxncRh3aBQSEhH5drDk8bee2no4yUh6+mcVcCzgcj90pa4OgMhQjMG
-	 8+sxsQzACq1TmgfwRgYcrUNxZbNW9H5QjN0bC4TFf5pH1YIBayTQ5k/BBL/MoJgCu2yH8
-	 M9nfhUt5aBis+YK7mGFise263DQkTr8n4t3Dn8RmJB41RDB5zUw/xe9thRd1T1iO5HmAD
-	 fouxr6XMYZRHFlyOCE43FtgS7W1RvWqTEw4XebM7GFY+FlgXwAJusqtkqKoFHMUH4vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922258;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Content-Type:
+	 Content-Transfer-Encoding:From:Mime-Version:Subject:Date:Message-Id:
+	 References:Cc:In-Reply-To:To:X-Mailer:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:X-JNJ;
+	bh=o2O3mA6kDzwQL8po57eaJcVzBT+CywLtDI5LHfnKmQU=;
+	b=lKCGp7cdbLQc+5Ci02Ln8VtqKBLpV9RkAMSj9poGHmyJwjWs+OI6bobVMP8nzSdniquS
+	 0kQ/rI/AC1BGujddbhuhecbKrTcvCyA3LZO3uboj0b5pF6KEG63up5BAz3W44tyRWHonW
+	 MiOWCtk8YF3r4uqaLaXfjspEUkuw57Idnu/lwG96XVXY+kH8RSZCPjXvFqgSopcV5bNWU
+	 PMhKJdWzkj5/xkw8E0+2Ja4burtCplT5Yg6DhWQo+vqUcWrS7FNtlX6BI9CKjon146Oeu
+	 EcA9ZBWocnLWWUJ7bM4ZsB48IAg5/fEBG8Yb1sbWHDZV6rMEN1gJiaoej5oBdzsNK2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AJONm+DY;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cS+FG4l5;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=damex.org;
+	spf=pass smtp.mailfrom=damex.org;
+	dkim=pass header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=XVRot4QK;
+	arc=none smtp.remote-ip=57.103.91.201
+Received: from outbound.ci.icloud.com (ci-2003g-snip4-11.eps.apple.com [57.103.91.201])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC0F606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC0F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8902D606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8902D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=damex.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=damex.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AJONm+DY;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cS+FG4l5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796922228;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OdQ1Xp+XK6rbr/lx04AUF8F6R6NenNswawd9YwosYvc=;
-	b=AJONm+DYn27LpqIdzWeRBX7LBMp5I20t8vyCN4hEkt/heMOXdRmFUdgeYBiwpbHh7DpM2r
-	61G4FyoIVzbyE8D6p1nhghg/36dbpTgKu84rTokAov9GDf32vCPX7YxgYBkYNW7Roe6EcY
-	DPUX9KORt1uqe1JICBSk0T4gboHzeBE=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-410-NYwqbj4WNgWQG3zF_soxVg-1; Thu, 10 Dec 2026 17:03:44 +0000
-X-MC-Unique: NYwqbj4WNgWQG3zF_soxVg-1
-X-Mimecast-MFC-AGG-ID: NYwqbj4WNgWQG3zF_soxVg_1796922223
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4e1fecfe012so810643f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:03:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796922223; x=1797527023; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OdQ1Xp+XK6rbr/lx04AUF8F6R6NenNswawd9YwosYvc=;
-        b=cS+FG4l5ndsvS1aQTSLg+6Yp28Y9WfLnxEHDsr5uEVX2i1liuv6+zWfn4yeTt9rZBs
-         N/9/4Gsv/loLJvL2CC6vr4k2p7gWJAinpuEAvaiR0A1OQphRK009OA+MmYvKKg+QzSN4
-         nnOFfnQ1aFd+vG1CJHdSEjNoot5VeJ9Ex9C7nF5v6C5Vr0Uq1gpIT5NiSNyhUEhwOu7r
-         npgjmmMhD9qUubg5K8m+SuYu63HwoYZGFsnm0bzUaQMsdc1w/p9mdipFtrTGqCZiDoT9
-         zCP6k2fO8rcAqvUO1QwxMv7Qkwn6cq0QXRNW1A3XZC9l05uaItJI/CLAVRUDmkfAtg3h
-         hT8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922223; x=1797527023;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OdQ1Xp+XK6rbr/lx04AUF8F6R6NenNswawd9YwosYvc=;
-        b=lDEp9H5A4Wb1HLZPmkKRGTx7AQeqhwovVVWF6VQNNjiPwfOGIGQ9ehP5FKNoEdZORY
-         WLGsVb/hRH3GCyLUU0PAGXv7eAtLra694yKbc1zYdCGtgPFxBmLPh+8tKvcZcuVi0Gh6
-         qOKdwWq48sHlB7lRBjYj79R3j05LPYBjyID+80oiypCP3SuGIwQKxNbvsJLVg4niiRcz
-         M6ViLalpS51uFS8/9/inPhFnubE2Rz86EvCvoeYUYjVM7xsWi5JoJR76GLrLmhnQRlid
-         J63JsGGxnCVRV5KdIHUkupI3Rzrc0ZLpz5/WarjmqUzEzXeVpKNuBJqHWdRpDaYLAKWC
-         9h8A==
-X-Forwarded-Encrypted: i=1; AL+hErHcpOb4DnJI34AEEkrp/EvtMKIuepvTiHqI/yqTgiBSCENHBZBaSQwInUJf+1fAb2Y1Y1tglRMAadin89w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WV5jGpHwZtY7MFBNginWCB5dfag8gY4EUDSulE/zUw/5sBBHX
-	HabVUmPuwgLLzRlbRRKe6XDVUAI3gnuOY4F8iz4Gf+IMNFx3XRiYw5SrHmgY8bM5jlAMWH4dRWT
-	OkLU3aKL2mENNSP1QSNaIuxyzsFM82KX6DlT+oWpl3VZK3gBDEsTM9u/PxoXu0XGo2g==
-X-Gm-Gg: AZFdTZfehyw4avX7J0nv420xLDcfFp/7sx3l5yM3yYCZsVjZFYRVGov4UcdQYVnNaTE
-	Eps4pC6BZ+Hq9lGOjirKb3TXfUs6RirIxj1O/U6VNKtEpoeqOPm1NnuZjBpjHsYZMGfZGqiFe5O
-	tY9e3EF0ryfnWmUw3qX1U+Varpqx+VY6mJttjnGFfYQUIjmY2hAHMGYbjYk9sr72jt/NiOY3YR9
-	wuVW5EH5rtcxKtvGGjOTRqZuZqdDUpeC8dhkgUuW8XQjHMsYPnIsM6RZ5mBfnpRQ6xyyzshC+eH
-	TFp8BSt9zd99jLFCdWgUSfrRVjTnnaUcnpJ5ICGJDDiXPsigDWtScld2ahl6KCR3XYsuOkJGipl
-	iZD4PhjVHZAHCX7RK8JzMy0khkto8RRNVqwXaKoAfT6oghN4HVId1zX2dMCCfaZlZzqBBl9Zf9I
-	vEapUEleUg/qVh+q5Gl8EnEcLLxN1MfPjhNA==
-X-Received: by 2002:a05:600c:870c:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bc19d9d881mr61474735e9.14.1796922223343;
-        Thu, 10 Dec 2026 09:03:43 -0800 (PST)
-X-Received: by 2002:a05:600c:870c:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bc19d9d881mr61474215e9.14.1796922222997;
-        Thu, 10 Dec 2026 09:03:42 -0800 (PST)
-Received: from vschneid-thinkpadt14sgen2i.remote.csb (213-44-135-146.abo.bbox.fr. [213.44.135.146])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2728498dsm2184355e9.15.2026.12.10.09.03.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:03:42 -0800 (PST)
-From: Valentin Schneider <vschneid@redhat.com>
-To: Keisuke Nishimura <keisuke.nishimura@inria.fr>, Ingo Molnar
- <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli
- <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
- <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman
- <mgorman@suse.de>, K Prateek Nayak <kprateek.nayak@amd.com>,
- linux-kernel@vger.kernel.org
-Cc: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-Subject: Re: [PATCH 1/2] sched/topology: Preserve shared claims for
- single-CPU domains
-In-Reply-To: <20261203125235.180354-1-keisuke.nishimura@inria.fr>
-References: <20261203125235.180354-1-keisuke.nishimura@inria.fr>
-Date: Thu, 10 Dec 2026 18:03:41 +0100
-Message-ID: <xhsmhfqw5nk42.mognet@vschneid-thinkpadt14sgen2i.remote.csb>
+	dkim=pass (2048-bit key, unprotected) header.d=damex.org header.i=@damex.org header.a=rsa-sha256 header.s=sig1 header.b=XVRot4QK
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPS id 984FF1801789;
+	Thu, 10 Dec 2026 17:04:12 +0000 (UTC)
+X-ICL-RepId: 01a260e9-9ce7-7d84-ab1b-8058872a0e01
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=damex.org; s=sig1; t=1796922256; x=1828458256; bh=o2O3mA6kDzwQL8po57eaJcVzBT+CywLtDI5LHfnKmQU=; h=Content-Type:From:Mime-Version:Subject:Date:Message-Id:To:x-icloud-hme; b=XVRot4QKhMrFGiIFlTt6xfCPnIY9Kc5dUDBJ0dyR1wunFulNQ0ORP4GpY6kZshpFiVVLRgn12M6+0n+a+L9C3+m4sdnRIAQkzkC9pjCMHt480GONNPq3/5BYP32i9O+w/S0kKh3deXGqyRjCE1DJnWcyEIGLXPQI//s/ZEeXx47EELEBX+IKKSATotBMLyXtAGth+ffxYJq1TV2ZYDSxpnoOlZACrfpf0HpW+YlMTmJi9LbtHDVTRs9Fo09f/m7Xwjp2sn299Z9rbzDXJIEDWu32UeU4iOVHgt/Hwlgi3CGSc5TPGPQkk1gegnl04NE+bPV0cVLy1WArW1SxC5asGA==
+mail-alias-created-date: 1762459955661
+Received: from smtpclient.apple (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-10 (Postfix) with ESMTPSA id 940D61800E2A;
+	Thu, 10 Dec 2026 17:04:11 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Roman Kuzmitskii <roman@damex.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,50 +56,137 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH net-next v2 2/8] net: pse-pd: Add helpers to convert between mW and uA
+Date: Fri, 11 Dec 2026 00:03:57 +0700
+Message-Id: <0654487A-D8CC-4CCF-A018-104BD84E6D3E@damex.org>
+References: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
+Cc: netdev-bot+sashiko@kernel.org, o.rempel@pengutronix.de,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, maxime.chevallier@bootlin.com,
+ thomas.petazzoni@bootlin.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com,
+ devicetree@vger.kernel.org
+In-Reply-To: <11b112a8-eb8f-4e6e-a1c0-ca4cafc2297d@bootlin.com>
+To: Kory Maincent <kory.maincent@bootlin.com>
+X-Mailer: iPhone Mail (24B156)
+X-Proofpoint-GUID: DOf31jHtCTADmpn3Ch_C40JgInhf09nL
+X-Authority-Info-Out: v=2.4 cv=G/WJgNk5 c=1 sm=1 tr=0 ts=6b1adb8f
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=_Rz6fQ0WGzhFMRq6gyht:22
+ a=P-IC7800AAAA:8 a=VwQbUJbxAAAA:8 a=Hr6m9Eq17M1ek7nxyT0A:9 a=QEXdDO2ut3YA:10
+ a=d3PnA9EDa4IxuAV0gXij:22
+X-Proofpoint-ORIG-GUID: DOf31jHtCTADmpn3Ch_C40JgInhf09nL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2OCBTYWx0ZWRfX8D69QSqswLzC
+ 7TcNd4JWJTwhXeyBsGELqSb6Yk+NqlYVzfmexlc8hxUXTpl1TMsf+J2EBmVNHLls17IeGL7bNxS
+ LWzLIrWRo+OM5Uhi49IGJ/mUIWM/vML3Z5wKUaPpblK4m2o3zqD2v1mYBaC2+CiJRhfBim9yCuN
+ 7EZkIeXMpBIbgqAsm9FXNNTI636adtBveZsE7pFNu4uy3wvp6N8bC3ZszDBQcUberTMz0QrkE9g
+ axoLBjd6ldV1hhNW6dq1jEPIOoTeI5/pTd2ViM4wbjDY6X6PvHDh3/utrAbdKU7c1icSY284fKS
+ TJuHJmIeQ+9PPsoBCEtO3CQ5PL8vhqWy/2R/tW13N/Bq+hoDOLUPyCDmP5qHXQ=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2OCBTYWx0ZWRfXzwqw3We/udVr
+ d0TYc7mR5fFNjm0neGnkukowKNXZuSJDJmnNVCbycSx99UrCprbfVRu324qqYO567aZe1V6iMRA
+ 6l2FOxlGs7vGZcDR9DHl8r84yy1IgmE=
+X-JNJ: AAAAAAABRRz/C/Ii8OOaoghF8FEgKnG8p30/aZyN1EAJ8VjSPzITrQ5A8+Z3Bvk9UkhtXZ
+ 2QJ9GarC4ds8Hrxk6zbuyiRbklyBplgfwD9V/lxEBGxNo5B215PPYmnp67ta+AJdtOf6c5
+ 5mXYWlosXRe+rvBOXzi+pQ8rbYxG8BiZ5Np6hRuPWybSztT4HEJKKnaNEATvJqfcJ/CMp6
+ hGZVhd7c1/vK1bfl0cUTiyhh1050FZrw6UHGSNBVYT4a7al0bo6qlvKqZB7qazlDzAWrwv
+ Y3CEhS8YEKJFPTeQf6MhGnKaZiqmAtX9DrNuwsswnglLFTvcA1IHaK7alPf0x0FOsNZX71
+ Llk5+4ynuMd4zveYnYj9VDO2kNmHTjL6e4bue4TS/319AIoi4FdF/01WF5DMvUkfvmQGtM
+ kpUF+sNRbTbTN0k9mQ1tG8JQLf+EIibOQccE9aATLLFdU8W1DZebVIVUKAwiFkAbncOQgY
+ xkRBykMK2/ZLTYaIgYZKH5WtlHmOKJvvrTQkRfcpVfr24B/hDq3QB986USogTkl0T1ejNV
+ xCkzyol3PD+3wke8xzJAIgQvGftVf1uefdVtcXbVQzVS+wlJfhMm/pzUzInvNnWwW6sqyE
+ xOrRFdTHShYTNDjHGjAc5pTnvyNaiSP3MZGoG1Wrpu4Ti9kdakfmvqTj63tQ+KBg1Q085J
+ 9+TbCtTdChEN7qI3N6gIRZeO038JcRCeQqHOtKnsDwT0ybV6fePo0i08DvobURvkWt4wJP
+ kd8lPsH1xRQs8Hjj+9xqLB2waWSj8q+XSVLNRoQIPFImoAGP4Fh/MpzHzVVX3HFBePBx1w
+ ABtcyNJ7IUS+YwYOfg6eQEt6px/kXEzhEVS1dslszqx0a3X1cFI3wohEnsHcAvOUZVAbim
+ 2YfXP90WnR7jj0PdYeREXYIKwNY6grQk9MGf1YZ+cqeBqi0cSgqPHhuE+EttLGYiaPXIE8
+ 4wdpokG/rZ/LwfREY9oFFu42ZXElokLrdBjNrQJkJGlIovV7mB9PeqvzNC40gjeKOZ2ZrK
+ /+qq8GOSU50cj+KrL2PySCgAbGkEY7XcLmCY4IU9i5L0+GcTILVG4vVi/4xnfmQVP+S5WY
+ PYYbd8NP6IWM90ZM52a2euwPYDNo5xOr1Ko8pT4ylWH6WclD1nxxHOVi/6i+jzuAYo1Ppf
+ Mr3rVyY3z0bDNA2JWs1mzH/exS+w8sXUrVxbbq5SuScSrtUpkEj/GK4yYL6t4IH2xW+xFH
+ 4n6hClDW1saHO4cohgb9Dvrm7ZuzfbgVgl2nTuvnGMBH9cLwYSkJHNsYqR+oV+h1Y/Vb+5
+ qUdexE3lkIogcJUeLet5aTZiGpZFX+dN5vY93OkkelXev5jexc0OPhWT7hydcZ0QcSb416
+ fsX2Tl3gw1dmpTLV34lQ99fseX2ucFxU1ufje600EzK6Ni1lKNJMGevUpYStwPgcqotQ5q
+ LnIxy2YpY9HuaSvwLPuKbI4htBdTfzOEHXw/S4Q7aut7CR1dW7C3PsuA==
 
-On 03/12/26 13:52, Keisuke Nishimura wrote:
-> A single-CPU domain may temporarily use an already claimed
-> sched_domain_shared object because the domain degenerates later. If it
-> overwrites alloc_flags, subsequent CPUs in the span of the original
-> domain can skip that object and claim a second one for the same span.
->
-> Keep the existing claim when a single-CPU domain temporarily uses a
-> sched_domain_shared object.
->
+Hi,
 
-I thought this was just a renumbering scheme but AIIUC this fixes some
-actual topologies (I think only through hotplug but maybe some cases exist
-out there). Showcasing one such topology in the changelog would be helpful.
+Many devices can function at 44v or lower
 
-> Fixes: 9e005ed21152 ("sched/topology: Allow multiple domains to claim sched_domain_shared")
-> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
-> ---
->  kernel/sched/topology.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
->
-> diff --git a/kernel/sched/topology.c b/kernel/sched/topology.c
-> index 528897a58aff..c9f91da1462b 100644
-> --- a/kernel/sched/topology.c
-> +++ b/kernel/sched/topology.c
-> @@ -2977,12 +2977,16 @@ init_sched_domain_shared(struct s_data *d, struct sched_domain *sd, int flags)
->  		sds = *per_cpu_ptr(d->sds, cpu);
->  
->  		if (!sds->alloc_flags ||
-> -		    sd->span_weight == 1 ||
->  		    sds->alloc_flags == flags) {
->  			sds->alloc_flags = flags;
->  			sd->shared = sds;
->  			break;
->  		}
-> +
-> +		if (sd->span_weight == 1) {
-> +			sd->shared = sds;
-> +			break;
-> +		}
->  	}
->  
->  	/*
-> -- 
-> 2.34.1
+There are also 24v devices
+
+> On Dec 10, 2026, at 21:14, Kory Maincent <kory.maincent@bootlin.com> wrote=
+:
+>=20
+> =EF=BB=BF
+>=20
+>> On 12/10/26 02:11, netdev-bot+sashiko@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found more severe
+>> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+>> you want to address the nit picks below when you respin.
+>> Low priority / nit picks for your consideration:
+>> - [Low] The commit message names helpers that are not in the patch.
+>> - [Low] Baseline decision: false positive, resolved later in the series.
+>> Pre-existing issues:
+>> - [Medium] Baseline decision: false (pre-existing, speculative, not
+>>   introduced by this patch).
+>> --
+>> net: pse-pd: Add helpers to convert between mW and uA
+>> This commit adds two inline helpers to include/linux/pse-pd/pse.h:
+>> pse_uA_to_mW() and pse_mW_to_uA(). The open-coded mW/uA conversions in
+>> pse_pi_get_current_limit(), pse_pi_set_current_limit() and
+>> pse_ethtool_set_pw_limit() now use these helpers.
+>>> The conversion between power in mW and current in uA for a given
+>>> voltage in uV is done several times in the PSE core and drivers.
+>> [Severity: Low]
+>> This isn't a bug, but this patch only converts pse_core.c.
+>> The driver sites in si3474_pi_get_actual_pw() and
+>> tps23881_pi_get_actual_pw() are converted by later patches in this
+>> series:
+>>   net: pse-pd: si3474: Use new mW/uA conversion helpers
+>>   net: pse-pd: tps23881: Use new mW/uA conversion helpers
+>> By the end of the series no open-coded conversion is left in
+>> drivers/net/pse-pd/. Would it help to say in the commit message that the
+>> drivers are converted in follow-up patches?
+>>> Add pse_to_mW() and pse_to_uA() helpers to avoid duplicating the
+>>> conversion code.
+>> [Severity: Low]
+>> This isn't a bug, but the patch actually adds pse_uA_to_mW() and
+>> pse_mW_to_uA(), not pse_to_mW() and pse_to_uA(). The commit message seems=
+
+>> to still use the names from before the v2 "Rename helpers" change. Could
+>> it be updated to match?
+>=20
+> Yes will fix it.
+>=20
+>>> -    tmp_64 =3D pw_limit;
+>>> -    tmp_64 *=3D 1000000000ull;
+>>> -    /* uA =3D mW * 1000000000 / uV */
+>>> -    uA =3D DIV_ROUND_CLOSEST_ULL(tmp_64, uV);
+>>> +    uA =3D pse_mW_to_uA(pw_limit, ret);
+>> [Severity: Medium]
+>> This is a pre-existing issue, and this patch didn't introduce it. Can the=
+
+>> result of pse_mW_to_uA() overflow the int uA here?
+>> pw_limit can be as large as MAX_PI_PW (99900 mW). The only voltages
+>> rejected above are 0 and negative values. If the voltage is non-zero but
+>> below about 46.5 mV, pw_limit * 1000000000 / uV doesn't fit in an int,
+>> and the truncated value can be negative.
+>> For example, tps23881_pi_get_voltage() reports voltage in steps of
+>> TPS23881_UV_STEP (3662 uV), so raw readings from 1 to 12 fall in that
+>> range.
+>=20
+> The voltage can't be lower than 44V according to the standard. If it's low=
+er than that it shouldn't be able to function properly.
+> I will add a check on the voltage read by the pi_get_voltage ops in the co=
+re to prevent such overflow case. I thinks this a theoretical bug.
+>=20
+> Regards,
+> --
+> K=C3=B6ry Maincent, Bootlin
+> Embedded Linux and kernel engineering
+> https://bootlin.com
+>=20
