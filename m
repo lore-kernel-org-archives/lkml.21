@@ -1,90 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796938606;
-	b=17ns711dHiQXxCkvvEpQXNlDJLJeJjXDWd12pMwGjhcOjRKMv59ts9Df6JPikfz+F0gD
-	 PgcIHmagQej4wDcXdZ6m5zsVICXayFbgQszJGFMbK/SNRDsMfdAyVgGTB1rnzjG5CcwdR
-	 XuGL99W5Ag5Vu8VYpHaeRiUqwsKi3udU9Zbyq/oYDH5QghH6XSV8R9BXeuEIeWzaLdniy
-	 Z+yP5rbk6IPp6MCAWhk2bQZKXVYxHzhwXGT9uQ5w/xIiSp4WSFqNZNdvGEJSdfShByRJp
-	 SONzVYKijL++NfVeIyKc6xwsRUuwb+LaTRoHBHAK3u8bsRpwA+KnRaG7pnbt1YR4nWQ==
+	t=1796938629;
+	b=YbF0Rr1ZfL7IEFSltTaeIx/WTglBOLWAqO1LVU2jjv+0efzlIJf9NCIJ1mRpypEQdvHE
+	 YfOJjX+DWx6dFe5LJrKsP3C5jWLyYCl6pF6derecGmTKU7UqARQQo+w6nHLT32twYun8H
+	 ALL606jB+J13HGHr7FQclUqnPTPKT7l4GJ+M4YfVwGIcG949IO7U/enUcXbSlWX/l4uCb
+	 +LUDetE19cf+US3zTWyNPPhimbqXC13wEeU8dnS7Czv31K4HoHeuDF7IxnbKvUqbwR3kt
+	 m1xBmdXPO7vHzVclv/JqvRNAn8+FL3x3EMJtc09xVBd3u97rAyg88GfMEJJuN4eJ1Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796938629;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
-	b=HI4MrYH5D6bol5VNLB9NotKtwOglJN/UJO014DwWCBmNHUXwQSoZmMu1w7yEoRHdfaRV
-	 WpiGI5Taz1e1gjFqKNu0kJ5fk1UEUPeWmupHH+GleEe1FCB2iDZRcu1SApMVY4VxYxYq/
-	 Fv5jquJWYGiOJUjsk26wgo8Ct9vcCFgnnVdLkO0KBKBiKlCFYaca9wwYdnTYf8nA9t9zU
-	 KYkqHh7Q+VUPa/fCSCKSBLK4JJ31f5ssbpFf++r43X4Ok/0kBJXR+l4H5oDE5IQcD9Lzx
-	 acxkVqemeuw+9mmbkddLaGNukuCoHzkE82J4/xNvwQP//CW0Vy0AI0oNEA2+ZsnKwjA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:From:To:Cc:Subject:References:In-Reply-To;
+	bh=gYjX5i+yHsR41pmpIH4rICMVH6r5sVGZJ0nxOD7Pqs0=;
+	b=4b6SykQNUo8tr7W+YqrcqSrBVuIAYuDYk/CzIlyH3yPsxOx4MyLDXUOO7v6fDAV6c97R
+	 odx4LeaeFLmoz9KHsL5W0vbiEkejXJBzN3gdwC+qx4VExVis6Oox0sjeE57FQ7/bgEsF4
+	 5xukfMaYpWNDL4Swq+rJYr3qQ1K0N+2xzrPha35MdXWkYta4hTszno2N7rmR1WsoqBnaB
+	 3Z6vTUcjAJhEIPHN9cU15jZ9RQoaxy7/VGX5td9AcvlNHklkoXcZOMjciY/XSg7aogNOr
+	 9qda5uUc5ZnktcCYjFP/f1+M+l/e2S0qtlXfr/MGGTKv7IFrRl5AsaqsjuGLm20bGOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6CWi11S;
-	arc=none smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=C5W76bQn;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 880B9606A69A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:36:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 880B9606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6ADE606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6ADE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t6CWi11S
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-70059e4dab6so31531eaf.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:36:45 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=C5W76bQn
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92125687442so2672186d6.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:37:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796938604; x=1797543404; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=paul-moore.com; s=google; t=1796938628; x=1797543428; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
-        b=t6CWi11SOqyRkZgYgB7AhULd/hbLfQyN1EWz6zXbuCS0azoQyc5P/VaCPJP4zc+IA9
-         WtKD1oLQEq/oyiV9WN+gVdJbvLWlI2VJsQW92TMpgsTePMuthq9SO4eZI93IvtzUOvba
-         e9KFhLFoFQIxM76yoVlUQaQol/+ytnmxs4mJYtGezVq42I/O2Ar047XXb6g+lcYfTvi9
-         YWjH+FkTOyCaQShz3bVSvcedfZ2wvPSJgvZHXSI3eCr0WlFUmxPxi2Llr7uu/ymLnRC3
-         5tVlU6LJbS+2Ga9e9xXx8EqHYXV/PoydBY7hTxRaxE1iN3rdfKljztqlqqYY7qUrkWjs
-         Cejw==
+        bh=gYjX5i+yHsR41pmpIH4rICMVH6r5sVGZJ0nxOD7Pqs0=;
+        b=C5W76bQnxNmGdw4amY4IREmjLzOVFRWyo7JHrIA+EywznY7iD+8xMSVBhHWQIpRQRv
+         a1KXVOLB1ibIKlg0VLFVJ3BITfwu3ofmCIRIqjGeCuJzvLmyPddgF5a8rfiv00uhh7Ym
+         UEDpAW8+szNo4BxGCfYDD6dUr1WM0siKs8kJ4DK5j4FNDTm9ihga5hDmA8Ip4edsRO6/
+         VqNhu5WpzFbrmGktjBtrCRb11arlIOT3UnXDuBbPZoa1AgJ0lX1XhqCBcIOBZ3NeID79
+         lVLH4BGDUqbWxYJYvDXO+wEjMNQV/vSuQmS8yRHm4DTV1OHku09r1XIR3+coVCmPSUT9
+         ZnrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796938604; x=1797543404;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796938628; x=1797543428;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nw9e4hHwVhnyhyZLM6SKdDaDG2omeQG2+SSukzHZygI=;
-        b=ZSsLzWuyKT2dJbuRW7oN8CcmDcQoqJSwF3fZ6DKm2szpj/hN6iYRJ497zoIMBGgIDF
-         0AhIO95C2qGWB+bSFgVk8TIMNceYt9Pgn+gzDFDSlh98IZjCK3Vm9yzvb1sqkmiG/I/q
-         zdX8TWhvEwDHjVzbyTomjNFiIo3GSnZCq3x8+uladB2yLSDole+oM6mYTUYCdRTFV/di
-         U7I+4q+J6YFDeNEflsprkMDjhFkkZexUQHWFreztWCjfalBcokqQn9jQFX66uFsfviCc
-         KQ/7FlVd6t5AUaMsSobzygckFLgNNoLjfvvRx6aIh9QAHN/UAJzkckR3waa7A+t0dFPA
-         Xgiw==
-X-Gm-Message-State: APuU4Z8uR4NRFzjavje3C4OcwEkbTyrtPIIVx/gjBjBgwIvB5O55Uyks
-	AgwDzOq4FSJ68e+W+tvZSqZ14SILSC+8gA6+3HsvKmOcR84wZMTy5cvT
-X-Gm-Gg: AZFdTZcl2poUxlfAHarD/5fWqkvdjcO1ZbrJdJHbiIOgIcp14ixzdM3u6JzXerhhPDN
-	DQWz+QWhsTBUlDguh5jIqo2WbfhwA8KQOv/BZ/wTGTVj7WyqJO60jUCJlSnWlw6uOi6fW/lByNu
-	QYYrMShayDBtxlciNxvQwVapu3OclsLxAN7yOBOnSW2iTOGyiG2dFtJHtGxN0K8wZC004TrkfNy
-	q3DnKHRMuNSWu/t6GtURzu96Pc/fw5kJnjIwXOcY9uV3l5BtNRalSEVg5Eo9SBdmP2Hu4mFfB3A
-	N4vLGqMgPN+TDPZGBc1250NQHx3gF9hptBm+E53yVXQN3DEkFvJo43jrjordORZpwFSef7fEIYn
-	rOMWhvNcgW6pNhsXp4s3qOClBJQ5AdIE21esFmfCW/dns29bFPz97hW8TMaguf1j9cTCiwmlrA0
-	iZVB4NqsKtrZarlGXRdBuQH/YjHihQXO2NMikjnT6oulZOJ42Q/WBKkQkco7fmyrQhHUq/OYZQx
-	3jFDkOGVhA4MASZzYh4LM9HBIPGUKQf1VyPfXeT2H9+AW65aBv9aaNxI8zvf6YMjuxxWqpZ+imc
-	7FBgx0aLSz/+rxx4fN8WXaxgZjLiv+g0syZopd+TB0W0rA8WgST/RSZ8sIeoZgYCeOf3WLxn5GC
-	kbHoYcH4jG79RTYanHBXZXHv/50bq6OQmyMbiAvQDlduJeHRLeXwd+FcGzhitTJTvzWVW2PK2Y6
-	5xiUuGfRfVxHC4od6NFJhxi/d7MZdfenrj2g5UidgRDLyccoWs+eLK/iZbhLGgPTBNaYuOcsLIv
-	2zG
-X-Received: by 2002:a05:6820:1889:b0:71b:7a02:9597 with SMTP id 006d021491bc7-71c4cf62d7emr297355eaf.50.1796938604425;
-        Thu, 10 Dec 2026 13:36:44 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c4d400549sm173286eaf.1.2026.12.10.13.36.43
+        bh=gYjX5i+yHsR41pmpIH4rICMVH6r5sVGZJ0nxOD7Pqs0=;
+        b=NbFv8VRoskOTTPIgrjIXgwGTf8MpcVyHCMtHmoVnhH765ZXfrIIr5LwQhlpBWBsVDn
+         Hcw90No4TzszqesFEHk63D9PtXclhDjEw8VcBjmgnIjI+Vgq42RMpMzG0vPb2u0680xr
+         BAySJsoGg5Dl9yW+7NDGncx29JY6DC9MZQAvBuFQxiUHTk+lhkRL924kwfW1jdUwokmD
+         gKZf3lZPTvZAF0+34uny3S1hINkztT4rlqRyyzplx+5cU+hA8EzVWXUVCNRoSY9qmvZa
+         HiafX1fQ47aUgTMexXC+TsCZwEEtwTnjsRhons5OhBnnoZ3U62gw5tMEZuRTNHj2wCRl
+         BAyg==
+X-Forwarded-Encrypted: i=1; AL+hErGZqtwm1ebF3dhOEZ0gyQHsXhRBhp0PVz2cyge3OujRIZOmWn5MRGUTf/zofvPR8dvtPyDien3VViWpdek=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF48VEy0chNn9zmHXkB0B7ZPyFQFUQmawRdTQL0vvsuoc9o6X3P
+	U7eDN7z/s9QoQv607q4zaryNkOQ+DxTjN1EgE2rWw+NzuSxHNgHjv9JZHGy7eB2G0w==
+X-Gm-Gg: AZFdTZffZb9ADMFn4LitiIreyjfmvQwphOY9+aoEL2I6GH6Q0C2cfbtLxYZJ95aHelg
+	s+0gHozDaFvFmlqdhd2pJJJX/ZLv9HZx6hLQRFfsRQZb7sq8RmcCCn/cnF+8LIXyn8+pUw2+pXE
+	CE/D5MuVylC59Z4ulRVXA+JsDCIRtpGbhcxVHQXSOogyJ4vM3a4Wu44g/hQTqHyE44Dk4LK4qnK
+	mWhDua0/ek+8zlRVwjFkFvIHr+MQjkAegsIalGAV3R+pqtLxoe8q3K/5CTRVDCxePWQqkIeKy9L
+	8vY1O0TNqwzJ6mY5Tkv2VBpu1zQa7JWJ4+xBnBJ3UzzlDBdVaNF8MQqw1TuKXizndO0c4odKTwV
+	zTIFsVSVCRu1TXKrXK586iXr48KWFILw908Z+wnv4XQqFp4erQQ1ETqQ7Q3DTuhlo1HDuWSNPdi
+	Srm/WzrnDhAaty/3tZTKj3pbN8JO+vpkmb9qsQiPHuCJaPcrDxkAW73wayVFSRBJl4H3t/Btc3K
+	7HvJNijHZdR1jXTcN/Zbx8WnJhl1DnpfO0FaPKwRbUiOR8iQj60UT26w7SDVCCk4R74UybufVPq
+	vMlEHr4WNgvitiZeP1bg87w+oZiNxxL1h7/nQSTkyfRwmpTw/0nkHSNkMJt15cjTZfQh/S4yl/9
+	sl3O20LbDxgwKZAVHH794QStWTepsGQ==
+X-Received: by 2002:a05:6214:ac3:b0:921:18e2:4c2 with SMTP id 6a1803df08f44-923e5704e34mr6771356d6.36.1796938627613;
+        Thu, 10 Dec 2026 13:37:07 -0800 (PST)
+Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923e3f1198bsm4581756d6.38.2026.12.10.13.37.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 13:36:43 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 14:36:31 -0700
-Subject: [PATCH v16 8/8] serial: 8250: retain DMA resources when
- termination fails
+        Thu, 10 Dec 2026 13:37:06 -0800 (PST)
+Date: Thu, 10 Dec 2026 16:37:05 -0500
+Message-ID: <c33bee8b712a08f8fc1c294f949d312e@paul-moore.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,149 +90,44 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-serial-8250-dma-cancel-v1-v16-8-1c9fbfa68c5e@gmail.com>
-References: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
-In-Reply-To: <20261210-submit-serial-8250-dma-cancel-v1-v16-0-1c9fbfa68c5e@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Timur Tabi <timur@kernel.org>, Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+MIME-Version: 1.0 
+Content-Type: text/plain; charset=UTF-8 
+Content-Transfer-Encoding: 8bit 
+X-Mailer: pstg-pwork:20261209_2027/pstg-lib:20261209_1724/pstg-pwork:20261209_2027
+From: Paul Moore <paul@paul-moore.com>
+To: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>, =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>, Ada Smith <adasmithgt@gmail.com>, Hungyu Lin <dennylin0707@gmail.com>, James Morris <jmorris@namei.org>, Josef Bacik <josef@toxicpanda.com>, Serge Hallyn <serge@hallyn.com>, Serge Hallyn <sergeh@kernel.org>, kernel-team@cloudflare.com, linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org
+Subject: Re: [PATCH v3 1/6] landlock: Factor out capability denial checks
+References: <20261118145217.2551053-2-mic@digikod.net>
+In-Reply-To: <20261118145217.2551053-2-mic@digikod.net>
 
-serial8250_release_dma() ignores the return from dmaengine_terminate_sync()
-before freeing the coherent RX buffer, unmapping the TX FIFO and releasing
-the channels. If the provider fails to stop a channel, the DMAengine
-wrapper returns the error without synchronizing its callbacks. Hardware
-or a detached callback can then access the released storage and state.
+On Nov 18, 2026 =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net> wrote:
+> 
+> commoncap also makes capability decisions from LSM hooks other than
+> capable, and the following commits add Landlock counterparts for them.
+> Move the check and its denial logging from hook_capable() into
+> check_cap() so that these hooks share it.
+> 
+> No functional change.
+> 
+> Cc: Günther Noack <gnoack@google.com>
+> Acked-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+> Reviewed-by: Günther Noack <gnoack@google.com>
+> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> ---
+> Changes since v2:
+> https://patch.msgid.link/20261117101157.2520463-2-mic@digikod.net
+> - Shorten the commit message.
+> - Add Günther Noack's Reviewed-by.
+> 
+> Changes since v1:
+> https://patch.msgid.link/20261110202436.2408244-2-mic@digikod.net
+> - Add Serge Hallyn's Acked-by.
+> ---
+>  security/landlock/cap.c | 36 +++++++++++++++++++++++++++---------
+>  1 file changed, 27 insertions(+), 9 deletions(-)
 
-Checking the error and returning early would not preserve their lifetime:
-serial core frees the TX FIFO after the driver's shutdown callback returns,
-and port removal can then release the callback context as well.
+Reviewed-by: Paul Moore <paul@paul-moore.com>
 
-Require successful synchronous termination of both channels before
-releasing any DMA resources. Retry failed channels after a sleep outside
-the port lock, leaving channels that have already stopped and drained
-alone. Keep the shutdown gate and storage reservation in place throughout
-the retries.
-
-Start retries with a 1 ms sleep and double it up to one second. This
-makes short-lived failures responsive while bounding sustained retry
-activity; neither delay is a hardware timeout. Report the initial failure
-and ongoing failures with the elapsed time and current RX/TX error codes.
-Track the five-second progress-report interval separately for each
-teardown, so failures on different ports are reported independently.
-Report recovery once both channels have stopped and drained.
-
-A channel that never stops can block close, hangup or system suspend. If
-this happens during unregister, the caller also holds the serial port
-registration mutex, so unrelated UART registrations can block. Returning
-after a timeout would let the caller free the TX FIFO, power down the UART
-or reuse the port before DMA and its callbacks are finished.
-
-Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
-Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dma.c | 48 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index 768193845734..bad7a0a3e5c7 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -577,6 +577,51 @@ int serial8250_request_dma(struct uart_8250_port *p)
- }
- EXPORT_SYMBOL_GPL(serial8250_request_dma);
- 
-+static void serial8250_terminate_dma(struct uart_8250_port *p)
-+{
-+	struct uart_8250_dma *dma = p->dma;
-+	unsigned int delay_us = 1 * USEC_PER_MSEC;
-+	ktime_t start = 0, last_report = 0;
-+	bool first = true;
-+	int rx_ret = 0, tx_ret = 0;
-+
-+	/*
-+	 * Shutdown cannot return while DMA owns storage or callback state:
-+	 * close can free the TX FIFO and removal can release port-private data.
-+	 * Retry outside the port lock. A permanent failure can block system
-+	 * suspend or, during unregister, other serial port registrations.
-+	 */
-+	do {
-+		if (first || rx_ret)
-+			rx_ret = dmaengine_terminate_sync(dma->rxchan);
-+		if (first || tx_ret)
-+			tx_ret = dmaengine_terminate_sync(dma->txchan);
-+		if (rx_ret || tx_ret) {
-+			ktime_t now = ktime_get();
-+
-+			if (first) {
-+				start = now;
-+				last_report = now;
-+				first = false;
-+				dev_err(p->port.dev,
-+					"DMA termination failed: RX %d, TX %d; teardown blocked\n",
-+					rx_ret, tx_ret);
-+			} else if (ktime_ms_delta(now, last_report) >= 5 * MSEC_PER_SEC) {
-+				dev_err(p->port.dev,
-+					"DMA termination still failing after %lld ms: RX %d, TX %d\n",
-+					ktime_ms_delta(now, start), rx_ret, tx_ret);
-+				last_report = now;
-+			}
-+			fsleep(delay_us);
-+			/* Retry promptly at first, then limit sustained retry activity. */
-+			delay_us = min(delay_us * 2, 1 * USEC_PER_SEC);
-+		}
-+	} while (rx_ret || tx_ret);
-+	if (!first)
-+		dev_info(p->port.dev, "DMA termination recovered after %lld ms\n",
-+			 ktime_ms_delta(ktime_get(), start));
-+}
-+
- void serial8250_release_dma(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma *dma = p->dma;
-@@ -586,9 +631,9 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 
- 	cancel_work_sync(&dma->tx_flush_work);
- 	cancel_work_sync(&dma->rx_flush_work);
-+	serial8250_terminate_dma(p);
- 
- 	/* Release RX resources */
--	dmaengine_terminate_sync(dma->rxchan);
- 	scoped_guard(uart_port_lock_irqsave, &p->port) {
- 		dma->rx_running = 0;
- 		dma->rx_terminating = false;
-@@ -600,7 +645,6 @@ void serial8250_release_dma(struct uart_8250_port *p)
- 	dma->rxchan = NULL;
- 
- 	/* Release TX resources */
--	dmaengine_terminate_sync(dma->txchan);
- 	dma_unmap_single(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 			 UART_XMIT_SIZE, DMA_TO_DEVICE);
- 	dma_release_channel(dma->txchan);
-
--- 
-2.53.0
-
+--
+paul-moore.com
