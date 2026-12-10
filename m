@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796888965;
-	b=lHdDXqSP466tuxS93BNf5MHYPMPZ1bOkemCC+LRLI6jW4iNXbvHEtyaZ3KI3tDK8jSJL
-	 cDNbBeNKheVk5yt9OtmwvTTT7EqRqVXClj60JvWV+72AGxn+wTLexhEoW7WRFkE/zx+2H
-	 yqkKryBasIixJ8Pg6UkBe2+vfU9SIH45lkosUhnrDFQaltf7aT8XYi9v4wyxqO2RgVAxX
-	 +mn1i4onMeSIbvAJDaCOG/lmuqpZC6NTuNnJO4G2L+lYUNrv3oriWBSvQ9H3Uud0vzcqC
-	 dC2Rz+SlVJlYXtnuB3HfwgNk4cT45N5oy/bPyNj8L9RgeuvDyTC9JAEm207v1Y32V0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888965;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lx5eUd1hoD3sAf6Nx4FXzoq/7dYWALUQfrCzPPLB2DI=;
-	b=oe2YkDSuGBohVYU3qDo2XRk1ePRDkkexoEjwa0N677t9H1nTk8hFqsd+FOEGNgdqzkdO
-	 xxOEGFWMM1QEnqxGHMgnkxFfRU6gcRXBEqpTsiu7zNcwujsac0AHTktxboj2KlYfCdJv5
-	 N8LJt+yoyFtc4u6gFTnXSD3WveeAd9wxfId9dLAOuOxfkT0u3H+bDGdPc9jTsJ6ogJkWq
-	 cWyOsHOuVZTM0cbFTHyXJ/rxop0Ut/OHJHURStVYz/jEhwQFHeI0X5uL6BH7InUMOENpQ
-	 efQetPExxRXURSwgR6MsDaW3HS3J6qjmLV/WsnwQa8VChCyfimZTYQLsOKCwJ35ZzMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTI7VMM8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796888968;
+	b=arhFnyd+kpj+QdaOqmV+P+yj2PsxAwZ0zoUvCOLrm0I02NDHwF9hXe5zn50BkGCfwNF8
+	 OPj4sP2IN2RqLtFg9EynzqX3JV8aA6U9ub+ju4HZ7MlvskxUmJ0Bsku3EgmqN+v/zW8dR
+	 +xBXjV+Aj2i/5W4HodzxG2B4DMcMqjFpLUpj0EP65G0rzbbicefekyyufcRj+Oq0rlewY
+	 PCX1r3e1aMXie2b6wiRjYT0YdykzhmfTVt2C9ARYjD6aLMTcI4/KG4cA02nGNqp8z2BCN
+	 pNGbaCk5rpBipSkmoul2rnLP/TL2s/TsFkSRWepycCPBwTUi7k6QhrjsVzGOVbOwpzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888968;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CYOKry6bfP+VRZ+T7zaRy9Q9vAgKLgJCNFCu1XnBZa8=;
+	b=E7l/MtqU0dqyGs8oQrti9Q9IRHwUOI5rZXe9XTRS7WwA2ACCCe88jNlbmSuA1k/sWFYp
+	 v4da9EgPyHsOhiqqJYkXXKTGat0eg5SyroI6T4IIHiGM6H07UcPcViVFwGSN5D6FaOAAp
+	 mtucGagKgp0fdN4WwZKleqGrPGsNjcjDC7edI2j/l1s00I7LIcQRTHYCHubVeIa9Y7/7I
+	 yxOppUp9h1mIN+VMS7JcmMd7hAj67uMcUufNAjRSgKbcOiK0CzMvqnJDU/yFSXdgKVUsz
+	 TJQ/qzu0Jvs7z4RYp0k4DrNzGoLPVmKgrwRTOkB8TIsBSa464mtp6ATYCpm9sFC1teQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0VDkK00;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27205606A32E;
-	Thu, 10 Dec 2026 07:49:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D42606A33A;
+	Thu, 10 Dec 2026 07:49:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTI7VMM8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796888964;
-	b=s9+xNzw1j4Tx13xVicbCVyt3Db81FPfCCzu47/zKVjHtJs9jqckxupGkYkY3fWHrIzsE
-	 b28SUZkFq3b5uUXMPq5EWPJ+htAZuevzpk3JTvYTR0wKBgpD9uqUaz6hiWycs1tiWtQDy
-	 q8I0vz249YcvSUSv+pqvV7W1zc7XO8mlahzx1xKGuOEfOxnH2Vf/HG/6wwa6Yi+ZIz8M/
-	 vct9I4a2kcfa0BK4wqTsPdmAnurLixs4cJ/i+Nal7O52aYa5yjm/bvd3Q/G2WuZCp/ZKK
-	 XpMgcl/kJWTWubBq1ZvhbXkLLPiXXI4ZUeJ2qIjVkjlN2mVb293yrmi+j5OlKWfbWjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796888964;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=lx5eUd1hoD3sAf6Nx4FXzoq/7dYWALUQfrCzPPLB2DI=;
-	b=wUbVepOw0OvAKenIA8hXZ161LMnS1SXfsF0dFj0J9uwr7xVJc2vp4YWlGJzBortT7SRV
-	 iTeNEAL9krc46XPQZLzYvIG/CbhQrPFGTa0qp6TiYO+viwAQXznX1uzOe4K/pE6w5ewqY
-	 p8LynE7JblU7vsvCTgNxGZR2rq88TOATVO4ak3zuGkMmLJaH2bayqQj7Gf7yozVb2Lz58
-	 pCfszZnDF47+cVhPZxxyhR7ZTRQ+EeFOHnSKBnOpmZllP2b4Lt5mvarcvELpfVxis0Ziu
-	 pc3S2/BMl2MEcUHltTiMtyep/nP5M0n6PrpH8GfY+IAEKDfMlpTSX6+UsaPy6pg7xBg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 130711F00936;
-	Thu, 10 Dec 2026 07:49:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C0VDkK00
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7F01F00A10;
+	Thu, 10 Dec 2026 07:49:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888964;
-	bh=lx5eUd1hoD3sAf6Nx4FXzoq/7dYWALUQfrCzPPLB2DI=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=dTI7VMM8n+3qTk9yeiIR/zHr69n2ZKqSEXUNvI6/aCCRRBpDjLwEVqFjpI2WT5WZ5
-	 zjZ6xzttlWrt5cQnbsCUI2qfc3Wg0Q+sXcULeVFQlFrN+/rYx9k9vankCjD0hmqYMV
-	 c+5HkqDIIA6wXs8w4Upap0zy3h9fhzGTNcdKxSiDQScbj6LEzJp5XFk367x6A6/jvO
-	 gQGZwQYPQCGK+dVoPtS2GsOQem/A9a/VR9dAdSsJSIkQpl9uDzmbqd17BvZNAxnYkq
-	 j9jO8xOxv3QpAhkiBgNlUb5cOeRQOIY3uwWaeA5Gbhm+ieLKf1w542KGpgtVwoNcFU
-	 X52XrHnna4DBA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 941AD51E54;
-	Thu, 10 Dec 2026 07:49:23 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Josef Bacik <josef@toxicpanda.com>, Jens Axboe <axboe@kernel.dk>
-Cc: Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org, 
- nbd@other.debian.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] nbd: serialize nbd_start_device() across config_lock
- unlock
-Date: Thu, 10 Dec 2026 15:49:22 +0800
-Message-ID: <20261210074922.526-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796888967;
+	bh=CYOKry6bfP+VRZ+T7zaRy9Q9vAgKLgJCNFCu1XnBZa8=;
+	h=From:To:Cc:Subject:Date;
+	b=C0VDkK00mP4Gy9VZ+87yvXF+17FkduXkzzCHVTTqBrEfYzX0F9dZeGjIRhdERCQIV
+	 RE7DxD0C07UsYQpbXJC0rFDXc/GxU1vXYVH0HG3tDTbvhez234sIgfcZlv+gt24r4s
+	 Uys2F7neSQR1USJh89A9LMsKrI7SIqAIcJhqKCahH6PGkB4fAHBmmXotxouobuoUQj
+	 2D4EARrmENQcTxajtbmlr1Ug9fZSxi0SA4PMQNZ+maN4eFtyd0wSI6QsvcQAhKFNy2
+	 nEcQA/SJLsm2xZIEIlvy56DQ5RSDd19OkDiUX6sZRY/DVn24mbj4EgsHyj6YbFAGVN
+	 rqlS1WcR2hKyw==
+From: Namhyung Kim <namhyung@kernel.org>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	linux-perf-users@vger.kernel.org,
+	Alireza Haghdoost <haghdoost@uber.com>
+Subject: [PATCH v2 00/26] perf dso: Per-binary-type DSO data cache for lazy symbols
+Date: Wed,  9 Dec 2026 23:49:00 -0800
+Message-ID: <20261210074926.84472-1-namhyung@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,135 +63,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796888962; l=4761;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=edafk9QFro5W8Uik2CeX5aZGQ1J0zETAAgViH7yat9g=;
- b=FOLRtTdE3QDhBWseq0p3TJKVeNAljepXVZCYGHoXI8rye0howvcEJZ5sHvLRt/rmnBsKm51oC
- ZxpdjWM8nybDi+RS1kj0MfcnKUEN1kyKfYtw2cQt4SIg9pEM/lYJGpo
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+Hello,
 
-Commit 8b428f42f3ed ("nbd: fix lockdep deadlock warning") started
-releasing nbd->config_lock around blk_mq_update_nr_hw_queues() inside
-nbd_start_device() to avoid a lockdep dependency with disk->open_mutex.
-However, none of the preconditions validated before dropping config_lock
-are protected or re-checked once config_lock is re-acquired:
+The DSO data cache currently keeps a single file descriptor, page cache,
+file size, and error state per DSO, assuming all reads target the same
+binary type.  In practice, a DSO may need cached access to more than one
+backing file -- for example, the runtime binary for annotation or trace
+decoding alongside a separate debuginfo/symtab file for lazy symbol name
+loading.
 
-1. Two concurrent NBD_DO_IT ioctls both observe nbd->pid == 0 before
-   dropping config_lock.  After the first caller sets nbd->pid, creates
-   the sysfs pid attribute, and spawns recv_work, the second caller
-   re-acquires config_lock, overwrites nbd->pid with its own PID, and
-   calls device_create_file(&pid_attr), triggering a sysfs_warn_dup()
-   warning ("sysfs: cannot create duplicate filename '.../nbd0/pid'")
-   and returning -EEXIST with nbd->pid corrupted (or spawning duplicate
-   recv_work workers when CONFIG_SYSFS=n).
+To avoid interfering with the cached runtime binary, lazy symbol loading
+previously reopened, read, and closed the symbol table file on every
+lookup.
 
-2. While config_lock is dropped, concurrent NBD_SET_SOCK (after
-   NBD_CLEAR_SOCK resets task_setup) or NBD_SET_FLAGS can change
-   num_connections or clear NBD_FLAG_CAN_MULTI_CONN, bypassing the
-   multi-connection validation check.
+This series generalizes the DSO data cache to track independent state
+per binary type and switches lazy symbol loading to use it:
 
-3. For netlink-created devices (nbd_genl_connect()), a concurrent
-   disconnect while config_lock is dropped can clear NBD_RT_BOUND and
-   shut down the sockets, yet nbd_start_device() still succeeds and
-   nbd_genl_connect() sets NBD_RT_HAS_CONFIG_REF and leaks a config
-   reference.
+1. Lockless type lookup and lighter cache locking (patches 1-4):
+   Make binary-type lookups lockless once resolved, switch DSO data
+   locking to a reader-writer lock that avoids locking overhead in
+   single-threaded runs, and include related prep fixes.
 
-Introduce NBD_RT_STARTING in config->runtime_flags and set it while
-config_lock is released in nbd_start_device().  Reject concurrent
-nbd_start_device() and nbd_add_socket() calls with -EBUSY while
-NBD_RT_STARTING is set, so num_connections cannot change across the
-unlock window and the retry loop is no longer needed.  After
-re-acquiring config_lock, re-check NBD_FLAG_CAN_MULTI_CONN and abort
-with -ESHUTDOWN if a netlink-bound device was disconnected in the
-meantime.  Also clear nbd->pid on device_create_file() failure.
+2. Clean interfaces and post-load type resolution (patches 5-9):
+   Encapsulate DSO data state behind helpers and defer binary-type
+   resolution until after map loading so types are not guessed too
+   early.
 
-Fixes: 8b428f42f3ed ("nbd: fix lockdep deadlock warning")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/block/nbd.c | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+3. Per-binary-type data cache (patches 10-18):
+   Split cached descriptors, pages, sizes, and error states by binary
+   type, thread the type through the data cache APIs, and add tests for
+   multi-type caching and eviction.
 
-diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index b2b27f90a7ed..433bc5115647 100644
---- a/drivers/block/nbd.c
-+++ b/drivers/block/nbd.c
-@@ -85,6 +85,7 @@ struct link_dead_args {
- #define NBD_RT_BOUND			5
- #define NBD_RT_DISCONNECT_ON_CLOSE	6
- #define NBD_RT_HAS_BACKEND_FILE		7
-+#define NBD_RT_STARTING			8
- 
- #define NBD_DESTROY_ON_DISCONNECT	0
- #define NBD_DISCONNECT_REQUESTED	1
-@@ -1287,7 +1288,7 @@ static int nbd_add_socket(struct nbd_device *nbd, unsigned long arg,
- 	if (arg > INT_MAX)
- 		return -EINVAL;
- 
--	if (nbd->pid) {
-+	if (nbd->pid || test_bit(NBD_RT_STARTING, &config->runtime_flags)) {
- 		dev_err(disk_to_dev(nbd->disk),
- 			"Cannot add socket to a running device\n");
- 		return -EBUSY;
-@@ -1514,27 +1515,34 @@ static int nbd_start_device(struct nbd_device *nbd)
- {
- 	struct nbd_config *config = nbd->config;
- 	int num_connections = config->num_connections;
-+	bool bound = test_bit(NBD_RT_BOUND, &config->runtime_flags);
- 	int error = 0, i;
- 
--	if (nbd->pid)
-+	if (nbd->pid || test_bit(NBD_RT_STARTING, &config->runtime_flags))
- 		return -EBUSY;
- 	if (!config->socks)
- 		return -EINVAL;
- 	if (num_connections > 1 &&
- 	    !(config->flags & NBD_FLAG_CAN_MULTI_CONN)) {
--		dev_err(disk_to_dev(nbd->disk), "server does not support multiple connections per device.\n");
-+		dev_err(disk_to_dev(nbd->disk),
-+			"server does not support multiple connections per device.\n");
- 		return -EINVAL;
- 	}
- 
--retry:
-+	set_bit(NBD_RT_STARTING, &config->runtime_flags);
- 	mutex_unlock(&nbd->config_lock);
- 	blk_mq_update_nr_hw_queues(&nbd->tag_set, num_connections);
- 	mutex_lock(&nbd->config_lock);
-+	clear_bit(NBD_RT_STARTING, &config->runtime_flags);
- 
--	/* if another code path updated nr_hw_queues, retry until succeed */
--	if (num_connections != config->num_connections) {
--		num_connections = config->num_connections;
--		goto retry;
-+	if (bound && (!test_bit(NBD_RT_BOUND, &config->runtime_flags) ||
-+		      nbd_disconnected(config)))
-+		return -ESHUTDOWN;
-+	if (num_connections > 1 &&
-+	    !(config->flags & NBD_FLAG_CAN_MULTI_CONN)) {
-+		dev_err(disk_to_dev(nbd->disk),
-+			"server does not support multiple connections per device.\n");
-+		return -EINVAL;
- 	}
- 
- 	nbd->pid = task_pid_nr(current);
-@@ -1544,6 +1552,7 @@ retry:
- 	error = device_create_file(disk_to_dev(nbd->disk), &pid_attr);
- 	if (error) {
- 		dev_err(disk_to_dev(nbd->disk), "device_create_file failed for pid!\n");
-+		nbd->pid = 0;
- 		return error;
- 	}
- 	set_bit(NBD_RT_HAS_PID_FILE, &config->runtime_flags);
+4. Lazy symbol loading over the DSO data cache (patches 19-26):
+   Handle standalone DSOs and transient fd exhaustion cleanly, establish
+   a single lock order between the DSO lock and the global open-file
+   lock (avoiding an extra per-DSO mutex), reuse the cached symbol table
+   file for lazy lookups, release its cached pages once all names are
+   loaded, and add corresponding tests.
+
+Changes in v2:
+* Addressed Sashiko v1 feedback by adding a lockless binary-type lookup
+  path, moving DSO data locking to a reader-writer lock, resolving
+  binary types after map loading, fixing fd self-eviction and errno
+  handling, avoiding 64-bit atomics, and tightening the new tests.
+* Addressed mailing list feedback from Ian Rogers and Alireza Haghdoost
+  by removing the extra per-DSO lazy lock via consistent lock ordering,
+  reading the symtab type once per batch, and freeing cached symtab
+  pages after full name loading.
+
+v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
+
+Testing:
+* checkpatch.pl: 0 errors (only two pre-existing conditional-indent
+  warnings around HAVE_LIBBPF_SUPPORT in dso.c).
+* Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc, and NO_LIBELF=1
+  (gcc and NO_LIBELF=1 ran before the final test-only update in
+  patch 26).
+* perf test: "DSO data", "lazy", "Namespace", and "dwarf unwind" passed
+  (patch 26 re-verified with "Lazy symbol loading").
+
+AI assistance disclosure:
+Developed and revised with Gemini under my direction (refactoring,
+addressing v1 review comments, updating tests, and drafting commit
+messages and this cover letter).  I reviewed the changes and ran the
+builds and tests above.
+
+Thanks,
+Namhyung
+
+
+Namhyung Kim (26):
+  perf dso: Add lockless fast path in dso__find_binary_type()
+  perf intel-pt: Defer auxtrace cache allocation until cache add
+  perf dso: Save errno before pr_debug() in do_open()
+  perf dso: Use rw_semaphore for dso_data locking
+  perf dso: Add dso__data_status() helper
+  perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
+  perf dso: Make dso__data_file_size() static
+  perf dso: Add dso__data_set_file_size() helper
+  perf dso: Add dso__data_is_open() helper
+  perf dso: Pass binary type to internal dso data helpers
+  perf dso: Maintain separate fd and cache per binary type
+  perf dso: Pass binary type to dso__data_get_fd()
+  perf dso: Pass binary type to dso__data_size()
+  perf dso: Pass binary type to dso__data_read_offset()
+  perf dso: Pass binary type to dso__data_read_addr()
+  perf dso: Pass binary type to dso__data_write_cache_*()
+  perf test: Add tests for multiple binary types in DSO data cache
+  perf dso: Reuse resolved binary_type in unwind and intel-pt
+  perf dso: Allow standalone DSOs in dso__list_add()
+  perf dso: Do not mark permanent error on EMFILE
+  perf dso: Order dso__lock() before dso__data_open_lock
+  perf dso: Add locked variants of dso__data_size() and
+    dso__data_read_offset()
+  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
+    test
+  perf symbols: Use dso data cache in dso__load_symbol_names()
+  perf dso: Free symtab data cache in dso__named_symbols()
+  perf test: Add lazy symbol DSO data cache test
+
+ tools/perf/builtin-script.c        |   6 +-
+ tools/perf/tests/code-reading.c    |   1 +
+ tools/perf/tests/dso-data.c        | 439 +++++++++++++-
+ tools/perf/tests/namespaces.c      |   3 +-
+ tools/perf/tests/symbol-lazy.c     | 120 +++-
+ tools/perf/util/auxtrace.c         |   6 +-
+ tools/perf/util/cs-etm.c           |   5 +-
+ tools/perf/util/disasm.c           |   7 +-
+ tools/perf/util/dlfilter.c         |   4 +-
+ tools/perf/util/dso.c              | 888 +++++++++++++++++++++--------
+ tools/perf/util/dso.h              |  61 +-
+ tools/perf/util/intel-pt.c         |  40 +-
+ tools/perf/util/machine.c          |   4 +-
+ tools/perf/util/symbol-elf.c       |  79 ++-
+ tools/perf/util/symbol.c           |   1 +
+ tools/perf/util/thread.c           |   7 +-
+ tools/perf/util/unwind-libdw.c     |   4 +-
+ tools/perf/util/unwind-libunwind.c |  30 +-
+ 18 files changed, 1347 insertions(+), 358 deletions(-)
+
 -- 
-2.43.0
-
-
+2.56.1.987.g2ec0ab4260-goog
 
