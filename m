@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904297;
-	b=hUZWTnW61jmklzv6jw/JNgAkapZOQ8kLnF1QdDRurjDKZ7OKNjS9yMrvXh6LvqjnA00t
-	 nBJ6Z8rywBqtz44Sb0jkjBxmTnZeLMbDCP3oHFz87gQHFtY6qdTZQOx/G+0/+p0aLjqNB
-	 z7O9rKjHvX0TxYVPFyAfiSv54HftR+dSJCHY04g865lB62Raegq1CVxs8rX0GQzF138pf
-	 fXlLk/SzjM6msNdjrSQSE7fLZVMI79tJnTnxLbyPQXYGIyMP/s3TzTvskIlvNxFWrpHih
-	 H36aFny/uZ3vvPZ1IVNJusSSYqilUZeErzPRIOhGp3QGvvS61oNleE4b69mgPERyfEQ==
+	t=1796904302;
+	b=nTZw+NWP7I8l1Q3LZ9BVzY3byFmb04v3IRFgJCDRvX/c+c8NcfpuRZJ58RjXFhjadW1m
+	 Tic6BSRqCoi9iDkTvbCgpWcRgNL9jAzkeD2eNb9ir5Gb3xVIEN5LpO1YlC6hFEEjOxe22
+	 x/vIfVSrtC5RcMveyZlvVhc2e3cUCLXjjeDLx9wNWDOQ0FEFSmIAgXsUf6wphU7Ey32kF
+	 bCNJPVJAmeovVJRirtODhvegcpB6qLO+SaScRi8D9QL+5+jntcAYRP7Sv7Oldwh5Ic23b
+	 SeGbM7dnfVG9k+ju/WjlT2KH6yMxCUYab08OPApG1781TtPV+Lz8ImDBFcRY9cBmYpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904297;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/FuniZrtfUtUbA45Sc52L3tIJVfhj9YCeQMM6qdpzFI=;
-	b=QF7vxMIJfLpTyTp+NA50tQNUcBmmez1Pwvz9mn2lAaFp8VCPIUy6uy2uTRPrXIJHwoGI
-	 HnSe6t2eH2gtZlyHgosMUngHJ/fBFjs26JSMyG1cqA+WdpzS4MyEK8BWqDeUPNsuzzNfe
-	 hc8MptyipAIhMUImAb5IPWh1ZHq2nvVfJsnGbkZpYv94x/GBHT5kA0l/I+wL3fh8iKgho
-	 dSkAQqXV195SE3vdwN6u62LsvYp1i3BPLBjL8bq4EdSpQIAjEbtUjvhmIEAtxm9WhsYHh
-	 RI5p3LLqEfYzQFOGf1ksJi2JYwzLQ4b24e4L1k9AfDztXlYwK8i/cKX8Vfa0wCKsMhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796904302;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=m7PMuLLbPGjTuaSkMn0kHcrpon5cOnr7k3YKExnwCaM=;
+	b=OPzJtX77Mzd2qGTY/JxNpvj+AGBEOtvW+NlfsUrd9q1gPpe0zyS//dsn61OsgIiFyYxb
+	 MWPBpaj5fAY7ezKaYE4LIAwrbXs7DfyLcCw2lfgR5rT61PH4t0L08LiDiGcoEFOu8/dvR
+	 MxY7MyAWONets1UdF7yybUvYNKhFVtEeK7aPYLi4w0lTndWcC0fnYvLO3vhI/P7XaAeeq
+	 zoHmdjsOzpcF3cd3lVIHC7yk2pz0QkbFvHNF7eoyZaxE3m5KzlAp3EwDjlOTBiPpSbt5h
+	 BekmEcD/z51n/Md9tEy4EOmUw3dMLCsIgeevk2r75uP1/aNcY5EzvlLTPTYIrdiLy8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvsaRREi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=cqZkJ5VV;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8692606A31A;
-	Thu, 10 Dec 2026 12:04:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A05F606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A05F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IvsaRREi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E1AD1F00A1B;
-	Thu, 10 Dec 2026 12:04:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796904297;
-	bh=/FuniZrtfUtUbA45Sc52L3tIJVfhj9YCeQMM6qdpzFI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IvsaRREid6axt3fpzS6cDkSygzgPQaUgPDAQJMmM/G4JN8SWJD2hzd9iIglLB7Rpp
-	 ZzS59/uvvaR2EHm/zNOhnr5qHnuS7zcslh9EZ3PTzejjadgU6n/sY0QZi58wl4mUWw
-	 +X2U0+5ANoppLOyCa2CISIqCvArLdbEPX44Jta0+aVcCUc2LmNw0YSQGfVMiyVJvJC
-	 ieMs+07RJFjZj3aWwXO59Vwdc2H7LNXIHtxVClo8Ed8KpuEBft8WEiZEHXGVZin67C
-	 vgpTcr7w2kNMIQdJY73Ob5tqEJhdAjO/n4rueJiaoCw6C7FbZ0F9N6Lo68PaPI3tJP
-	 aczvXqV6ho7Eg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Archit Taneja <architt@codeaurora.org>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Brian Norris <computersforpeace@gmail.com>,
-	Andy Gross <agross@codeaurora.org>,
-	Stephen Boyd <sboyd@codeaurora.org>,
-	linux-mtd@lists.infradead.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 05/10] mtd: rawnand: qcom: Propagate read errors in qcom_nandc_block_bad()
-Date: Thu, 10 Dec 2026 12:03:29 +0000
-Message-ID: <20261210120417.2190495-6-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210120417.2190495-1-lee@kernel.org>
-References: <20261210120417.2190495-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=cqZkJ5VV
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jlWbv2PCfz5B0sp;
+	Thu, 10 Dec 2026 20:04:59 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796904299;
+	bh=TVsV0SIC6+yPUcYj5yjIn7i2evQCOGVI1U2WDdf8YGI=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=cqZkJ5VVixXKAOkDIC5aXtXQp1S9+hyZ7HZWGAHdVJtCfy4KWnMgskoNDyTTpVq8W
+	 ZCYPyzEWbXLWyYUJki6+A8jw9oMjJqcgS+Kb57EkxpNz1C0OwLkaMK1qeK3hmRJtwD
+	 pj3nSOfuuyW9eQsIJGMiPMjDuyLMcUOjhwN0rXVjdEL6MkMDr8ehNnQodOA5SH0o4a
+	 aO35ZrrLcrHtuNKTNrGeDhWUR6EAoVxUV6yypUIcx28gntsFVrXpbotiH1ufYaN1CQ
+	 YnTVsZUbDRotnMx0YnowWZ/nc277YYRLUy/vGPZjb9IfJm60WYfDPwwhgYZaIP0kWn
+	 yoVvn5V6VLbnA==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl2.zte.com.cn with SMTP id 6BAC4pIH084479;
+	Thu, 10 Dec 2026 20:04:51 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Thu, 10 Dec 2026 20:04:53 +0800 (CST)
+X-Zmail-TransId: 2af96b1a9565897-3e679
+X-Mailer: Zmail v1.0
+Message-ID: <20261210200453902y8qtWwzwhuGZMgJhLgjdl@zte.com.cn>
+In-Reply-To: <2026121020045001645aP2E9TMDXIRBK7EzwvE@zte.com.cn>
+References: 2026121020045001645aP2E9TMDXIRBK7EzwvE@zte.com.cn
+Date: Thu, 10 Dec 2026 20:04:53 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,62 +72,86 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYyIDIvMl0gbnZtZXQ6IGJvdW5kIHRoZSByZXNlcnZhdGlvbiByZXBvcnQgdG8gdGhlIGhvc3QgdHJhbnNmZXIgbGVuZ3Ro?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BAC4pIH084479
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Thu, 10 Dec 2026 20:04:59 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B1A956B.000/4jlWbv2PCfz5B0sp
 
-When copy_last_cw() or qcom_nandc_check_flash_errors() fails in
-qcom_nandc_block_bad(), the error path jumps to err and returns bad
-(initialised to 0), silently masking I/O failures and reporting
-unreadable blocks as good.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Return the error code directly from both failure paths.
+nvmet_execute_pr_report() takes the number of dwords from the command
+(cdw10) and allocates that many bytes without comparing it to the
+length of the buffer the host provided:
 
-Fixes: c76b78d8ec05 ("mtd: nand: Qualcomm NAND controller driver")
-Closes: https://sashiko.dev/#/bug/linux-5c98cd9b-9ee0-4378-82b8-df32f8eeaf66
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+	data = kzalloc(num_bytes, GFP_KERNEL);
+
+A host can ask for 0xFFFFFFFC bytes with a 64-byte buffer.  The
+allocation either fails after the page allocator warns about the
+allocation size and the command completes with NVME_SC_INTERNAL, or it
+succeeds and nvmet_copy_to_sgl() fails with
+NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR.  Either way the command
+fails only after the allocation is attempted.
+
+Use nvmet_check_data_len_lte() so the computed report size must not
+exceed the host transfer length.  The helper returns SGL_INVALID_DATA
+for SGL commands and INVALID_FIELD for PRP commands, with error_loc at
+dptr.  A host buffer larger than the report remains valid: 781066
+("nvmet: zero the reservation report tail beyond NUMD") handles that
+case and zeroes the tail, so only a report larger than the buffer must
+be rejected.
+
+Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- drivers/mtd/nand/raw/qcom_nandc.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/qcom_nandc.c b/drivers/mtd/nand/raw/qcom_nandc.c
-index cc8ceb2ed1d9..21c8479fb910 100644
---- a/drivers/mtd/nand/raw/qcom_nandc.c
-+++ b/drivers/mtd/nand/raw/qcom_nandc.c
-@@ -1032,7 +1032,7 @@ static int qcom_nandc_block_bad(struct nand_chip *chip, loff_t ofs)
- 	struct qcom_nand_host *host = to_qcom_nand_host(chip);
- 	struct qcom_nand_controller *nandc = get_qcom_nand_controller(chip);
- 	struct nand_ecc_ctrl *ecc = &chip->ecc;
--	int page, ret, bbpos, bad = 0;
-+	int page, ret, bbpos, bad;
- 
- 	page = (int)(ofs >> chip->page_shift) & chip->pagemask;
- 
-@@ -1047,11 +1047,12 @@ static int qcom_nandc_block_bad(struct nand_chip *chip, loff_t ofs)
- 	qcom_clear_bam_transaction(nandc);
- 	ret = copy_last_cw(host, page);
- 	if (ret)
--		goto err;
-+		return ret;
- 
--	if (qcom_nandc_check_flash_errors(nandc, 1)) {
-+	ret = qcom_nandc_check_flash_errors(nandc, 1);
-+	if (ret) {
- 		dev_warn(nandc->dev, "error when trying to read BBM\n");
--		goto err;
-+		return ret;
+Tested on 7.4.0-rc5-next-20261204 (QEMU/TCG guest on ubuntu01,
+10.57.165.8, gcc 10.5.0) with a 4 KiB file-backed namespace exported
+over nvmet-loop with resv_enable=1.
+
+The guest sends a Reservation Report (I/O opcode 0x0e) with a 64-byte
+buffer and NUMD 0x3ffffffe (4 GiB - 4 bytes), with a 4096-byte buffer
+and NUMD 15 (64-byte report), and with a 64-byte buffer and NUMD 15:
+
+  unpatched                            patched
+  4GiB NUMD: status=0x6;               4GiB NUMD: status=0x600f
+  WARNING at ___kmalloc_large_node
+  4096B buffer: 0x0, tail zero         4096B buffer: 0x0, tail zero
+  64B buffer: 0x0                      64B buffer: 0x0
+
+The 4096-byte case exercises the tail zeroing added by 781066
+("nvmet: zero the reservation report tail beyond NUMD"); this series
+keeps that behavior.  A NUMD whose 32-bit byte count wraps may still
+match the transfer length; when it does, the wrapped size is allocated
+and copied, so the allocation bound still holds.
+
+ drivers/nvme/target/pr.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/nvme/target/pr.c b/drivers/nvme/target/pr.c
+index 0dd9d7e3ba7c..fb0b9dc77037 100644
+--- a/drivers/nvme/target/pr.c
++++ b/drivers/nvme/target/pr.c
+@@ -864,6 +864,9 @@ static void nvmet_execute_pr_report(struct nvmet_req *req)
+ 		goto out;
  	}
  
- 	bbpos = mtd->writesize - host->cw_size * (ecc->steps - 1);
-@@ -1060,7 +1061,7 @@ static int qcom_nandc_block_bad(struct nand_chip *chip, loff_t ofs)
- 
- 	if (chip->options & NAND_BUSWIDTH_16)
- 		bad = bad || (nandc->data_buffer[bbpos + 1] != 0xff);
--err:
++	if (!nvmet_check_data_len_lte(req, num_bytes))
++		return;
 +
- 	return bad;
- }
- 
+ 	data = kzalloc(num_bytes, GFP_KERNEL);
+ 	if (!data) {
+ 		status = NVME_SC_INTERNAL;
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.56.1.987.g2ec0ab4260-goog
-
+2.27.0
