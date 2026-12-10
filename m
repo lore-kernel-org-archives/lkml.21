@@ -1,62 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.208
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917096;
-	b=f7M48IgyWkusfoSG9i+MH/RWZO+ZjDiGr3hWj5WAZe6R/lA2KoCAg57NuOTdtKOkjn+1
-	 3YO2nhmLvuoQQ5BMBl1s+VfkIqLHUEAJlFq/NJlGZFGh9SLEpQmZJ9I5j6gNOkqd+sms2
-	 FRAoluOkU7AJjT90qFXnC413XYXIeqrPN5zPn+pI8QTAwWKen7gsIzKAxUlhwx+uvQKwv
-	 7OsHvyGYrtBJrq3DzQQcghWa0Rj1YXFHd3NNuwHMDpSRbfE9Oi2ajXF0HvREiMZvvDrEN
-	 ijFTXlwXV1dr+sHKdaNkXM5f3BlPE1zovPUaA2tBNl+F+1wYntgTB9YQRtBTM+M7gSA==
+	t=1796917118;
+	b=2ZldIK1Pl/+GKA9dd8wu1ACTIFKptkAV0JPigcOh4f/2k3V3CPyZ0f3bSQ7Z+XetGSXe
+	 JgOFdA2494JXvVX7sJoY54JvaOzWGIVbl/jIcoFBtP/m7gN2C87VcNoSMw50y5K6KD65e
+	 7rtITppjpeuYNCERZU4AOdTW94IUb715H/4vNU2SeNeMPbLGfUAU6Ihf6JKNg2ymV98qE
+	 PDgjwm4ws4K/dhnKzUFl/e/QJOOZom+agQrc+oZ/rI6HWAKDf3s8xX7WATF+L4zjIyhUh
+	 t51dci5Oykn6MI1Y05TcD95ToxxAabqDIXxLJ0Qj/mm10oSGBPaLGl/liDHhv5ZZDYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917096;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=ps2EKE9dr6anmWEvbvgLkatjIfKu5MZ98nF6+z/h6ds=;
-	b=Wn1Y9AHNpZEVj+3LKT1+x05ii+8Pln5mts6AaWUK6cbSuw+/z3FgyPcOqPhgSpb64el8
-	 3RDcl1YC+o6A4pTL5zmlbvBAWNpAwuewMQJCPMnis160HaeOHwK2CQoM8TO9kY54J7Dvw
-	 dxrmsy3dS5BHGYr+N7WmuTL8zET5kj7lrM9WdVnNBp6TFhxzS7l0mgCRkFi0fnhQGWFeF
-	 lK0VgyUVGSHsQYjtqGl5OcV1iL8dOTufXiHWYYwIHVd/5WcVzXBnPPAOPzbS11Aobgt7o
-	 9tv/+KHRF5kHps0kBUl7PR9gEZFURlFtTHGS6/GA2vMi6MD2m38TlZkCqPDg3kz3KWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917118;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=cbyTgNssBBTlaKBHDF5GYpn5q2BhHkTZpx5COiHF46M=;
+	b=1SoHAOvjNBkU8DyZ4lSaGZ4W/waAeypEVsruKRzEnMAyaOoucdHSuWpduWJH7mwHvUqX
+	 wFtsXSaQ8s0GAUirkoV9/xoHT/bZEubIJm0OZs1gZcvxsmnEYZZZVRoVeocMkGWRKwvu+
+	 l6W/RKry5uGYXyTE4D63Cf47hiRRfrppsGFrgvaxLjy2zskb+HXSTckatuQa1kn1mXiqj
+	 hjxURQmplaP1pzUx833a+CYwb6ErPLvtbK0ofM+3GlI4aZiI4D7fWbqt5ZI60YgtIw7/l
+	 juQgJXjS8hJPiPJnGhp4/hKqzanb/866q36N44NvdRtQ2KK9FvJepEZ573hzwtQ8New==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mOT6UK5d;
-	arc=none smtp.remote-ip=95.215.58.208
-Received: from mta1.migadu.com (out-208.mta1.migadu.com [95.215.58.208])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtRNnr05;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89053606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89053606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9056C606A31A;
+	Thu, 10 Dec 2026 15:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mOT6UK5d
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=lmxu63FWp3XPAHXwXGVodKkeBBNWXr3e8+BiSZ9o540=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796917093; v=1; x=1797521893;
- b=mOT6UK5dxJRfuDyIloNlrDugdkv74T4Yu4sqFrKgLk/2/IBQZw8unLN5jY3l9mgIUD7XRKtD
- OGycxHigO9P3l9Cez3062DD6eXuPF/YWo2pMJD2RVAe9PaGwDglv9zXBBkz6aRAufnr7JygjdEA
- I4sRCi6uBnIsSfPOZf9ls/HI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 928b330ad3aba0ec;
-	Thu, 10 Dec 2026 15:38:13 +0000
-X-Mizu-Trace-ID: 928b330ad3aba0ec
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c00d7ac49dso8591e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:38:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFADH4fPeAf8wuNMeUhoBtLDfiGqo8821h3o1nBGaYHn8xaY75TulCD/+Cl4XiWm2WqiKCMMxtGGxhFnss=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj2Fmuvr95ZB2ydxDrDLLfMLZ9BFGd7I0kUlYhyItm/UHhGnvu
-	bL85ywJOM1AilYYoaGUQRtCxmq0J63z+cRgccMWAHVm+3H8Mb7b+eF0o4S+LxlfPgBVoSJLTyYE
-	ULnte8ob2tnzv1VdaFlMOfr2UamBaZ+0iuLurBxS+
-X-Received: by 2002:a05:6512:a8a:b0:5c3:858a:6fcc with SMTP id
- 2adb3069b0e04-5c4e997f034mr95003e87.29.1796917088767; Thu, 10 Dec 2026
- 07:38:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MtRNnr05
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39CE01F00936;
+	Thu, 10 Dec 2026 15:38:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917118;
+	bh=cbyTgNssBBTlaKBHDF5GYpn5q2BhHkTZpx5COiHF46M=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=MtRNnr05EPD/2xYHl6p99j0dMi8sv4+MmMwZP4hvc1OufKqGFJMDcPKbr6VQIyqfo
+	 UDpU5ZPmPdmvKqjZIiNSddQ+Dy9XPoz5dxW2JggsQXdZqZgXWSUrcxCGYQMMVTrx2L
+	 KNMPAG/RnvbLrNsAi83sHUqs9Ro+OMJAFh9WPdrCTPEJ2fHwarM3ccX9Q5keN+Jw/F
+	 Gj0xLXijUMKkp59RyxxBntBvSRtz9QU2/99T8e6dqXYPwYLaQ3h3M/yG0bxbwso8zB
+	 YJBq7VyoTszW2vVu1Iz+xrVy19xa88e4Vxt7PLNJI8I5UIOJcCZph6VSciTxD7YWP5
+	 CcWx9Oo3ih1ow==
+From: Mark Brown <broonie@kernel.org>
+To: Marco Giunta <marco_giunta@outlook.it>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <SN6PR19MB2303BE99A9E0E7C4F64B516CFC422@SN6PR19MB2303.namprd19.prod.outlook.com>
+References: <SN6PR19MB2303BE99A9E0E7C4F64B516CFC422@SN6PR19MB2303.namprd19.prod.outlook.com>
+Subject: Re: [PATCH 1/6] ASoC: aw88166: fix RE value accumulating bits
+ across profile updates
+Message-Id: <179691360272.176092.1879387004590295868.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:40:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,48 +60,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207142851.3709151-1-justin.he@arm.com> <20261207142851.3709151-4-justin.he@arm.com>
-In-Reply-To: <20261207142851.3709151-4-justin.he@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Thu, 10 Dec 2026 15:37:32 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTxV0WpkBaaTCQ1Smbhx=m31Eu=dhQ1pVJhCFY0vnXPRmg@mail.gmail.com>
-X-Gm-Features: Aa3M54peUTKjEVvCo3OOdci8NIObjUJo_GVUAUCRWpEjbfRLEKKRhyva5oWVVPk
-Message-ID: <CA+EHjTxV0WpkBaaTCQ1Smbhx=m31Eu=dhQ1pVJhCFY0vnXPRmg@mail.gmail.com>
-Subject: Re: [PATCH v4 3/3] KVM: selftests: arm64: Test pre-first-run
- KVM_PRE_FAULT_MEMORY and KVM_SET_VCPU_EVENTS
-To: Jia He <justin.he@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, nd@arm.com, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>, 
-	Sascha Bischoff <Sascha.Bischoff@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, Dan Carpenter <dan@pereq.eu>, 
-	Yao Yuan <yaoyuan@linux.alibaba.com>, Wei-Lin Chang <weilin.chang@arm.com>, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1788; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=KF2pep39KvjRaD6tkttyqpc3x0IClqjVFFHiY1TZSNk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKljlf/fntB5OvdHBNPmV4deaVdmX0+Lyravr9t6+C8t
+ G5S/wm7jlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwkIovhf/av1PKH6jz+GQ5T
+ v12ylJYRm+x07MRRUVcPLc7nXPvqhRj+Sv8Wn2665rF+qLT+Z560j44vuA4LebEopN1XL9zOfHA
+ hKwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Jia,
+On Thu, 26 Nov 2026 22:28:43 +0100, Marco Giunta wrote:
+> ASoC: aw88166: fix RE value accumulating bits across profile updates
 
-On Mon, 07 Dec 2026 14:28:51 +0000, Jia He <justin.he@arm.com> wrote:
-[...]
-> 2. Pre-first-run KVM_SET_VCPU_EVENTS: all-zero events do not trigger
->    early init, while SEA injection with NV_frac=0 and RAS hidden masks
->    HCR_EL2.{NV,TEA} RES0, commits the SEA to EL1, and runs the EL1
->    handler on the first KVM_RUN.
+Applied to
 
-With the change suggested for patch 1, could you also add a case that
-injects an SEA into a 32-bit EL1 vCPU before its first run?
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Maybe you could also add a case that calls KVM_PRE_FAULT_MEMORY with a
-signal pending, for the -EINTR path from patch 2? pre_fault() retries on
-EINTR today.
+Thanks!
 
-Both could come as a follow-up...
+[1/6] ASoC: aw88166: fix RE value accumulating bits across profile updates
+      https://git.kernel.org/broonie/sound/c/3b65a2449b44
+[2/6] ASoC: aw88399: fix error checks in aw_dev_fw_crc_check()
+      https://git.kernel.org/broonie/sound/c/1d4dae94d044
+[3/6] ASoC: aw88166: fix error checks in aw_dev_fw_crc_check()
+      https://git.kernel.org/broonie/sound/c/76c9887bd942
+[4/6] ASoC: aw88166: check chip ID at probe
+      https://git.kernel.org/broonie/sound/c/68d4a9000082
+[5/6] ASoC: aw88399: fix the expected value printed in aw_dev_check_sysst() error
+      https://git.kernel.org/broonie/sound/c/037586f110ad
+[6/6] ASoC: aw88166: fix the expected value printed in aw_dev_check_sysst() error
+      https://git.kernel.org/broonie/sound/c/eaf40249449c
 
-As mentioned, I tested this patch with that change, and it passes.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Cheers,
-/fuad
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
