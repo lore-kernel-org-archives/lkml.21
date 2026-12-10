@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.101.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934338;
-	b=PnzIyvg2iNm9v+NZoMPLoVGrJA71lrs4vOuv87DFySx39h4a2zMC8gnzrx3cXF4AQKFV
-	 vW686+qAyghe4cG3g5C0tLuu+TdHk+f17AGEUi7iZTKS8JAQB1bea4rmIsJ/oaMrLVP2j
-	 YgHKOssTHj1HXCF8w1111pBXpJN4Xzj4ClWQNU/xCKDgrIN0aeMq6oor5UeYWjc1y6r6v
-	 L043o0x1zeqS6qDPeyqdz9Pfx07lgpKMrjNJi/ldcOgpD486Ct9ixB2k/oAyaAdbTljoZ
-	 NduMUB+BOSjLBs4mtdjLFwDMnb9239avKkfU3bgsizDTQlS/hCZuhQ5a6fcllxmHGdA==
+	t=1796934424;
+	b=3TheNT3xkf7c5qHrrIAgEO5lWCo0owfeqgk1M80Vxca0+VfD+GgPugERCVWs7a5jqVQZ
+	 tGCjB4KyIJc9rpZ5znlwL7jw0lXz7tPxmNjldzRdsvGjyUujaddI2HfUoJhF/HRZqKv5j
+	 KHXcFc1p8QiPsmNQj3nrlUSE3Rs1BtL8Nm6nD6GV+0zTqmu+BLSd1bUOc/bVED90Q48Y3
+	 FudLzaIkiuKOjmxSR9+TEPXecXY3ad18XFTmSOqvvTLy9pXSHpGcmg1ch6A2RXKflVNaK
+	 ryf7nFV6AdMwOjyJvZunr5HONSrayW+lOcm3OH05IFkb1cP0qjsygYyJoJiu4Lglqtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934338;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=wEnQUAf6xxO0ih1H0vE7PzaBraG2UBSM9d6hneUmN5w=;
-	b=EqR0pKnzOY7e5QpLMeiQwPO0m/hpnI0g99RYPdLVWJd8yr/pIMxb+s8fL9LT+aFWVjrV
-	 dKSsMFyz2nw/nTHEwQHx3ihdBpsdc9h7KxIz7WUU6lCi94V9qJOJ3eKQq9IUdJjQBhZMx
-	 PE2MOGllODX4AWuveyE+mYiPhcgcjMDfJYmjKu4n8LoR3C9GutfD8vS7WqeGIVmZTDD9V
-	 YoD9iMFXGkv73lFSpiGx+bVZ5BeyXgsuJLPiZ5CxOrZwDXhFjD26RUsXPGoxXTAnWN/VC
-	 h6VDsS/Ff3++VG/TgUjXsZ8xwoqmHJEmnXZYATuj7NiGxrkU38dxKkbcNlrNYg3kyAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934424;
+	h=DMARC-Filter:Received:Received:X-Spam-Checker-Version:X-Spam-Level:
+	 X-Spam-Status:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cfWm/noBKkZZyAPFhVrret3gqe3JrH46EG1N0bhj0a0=;
+	b=ds+4Gv0suqEJ8xC/3KOz1rKKR9fCzC7vhtFTHY2kvA5ZdCRuUNJ4cHO7RL+lcBikbC9o
+	 MMLEi163mXZECKS2+Dfum0P8HR2m0dAHtOY2g9yr+gIGXgJ4rmyam1IwxW+WDCvO3V6UV
+	 tTUy5gOFXfBSXfGZ68r5fXDf0ST17MPY2x0d0ybv5W7M3W+AxRBhTzf0kNvrY63+ci5DN
+	 gjB/Wu5avEz0+3FzsJ9hZCCsIcVSCIcETpXN/CzJo1PY6aWY0Z+S3sS+XJpW5ELb4Zmvs
+	 yyXq+3tQZyzHJyTzajRVI/zdbiha8TQ9fM79w4YASzuInwCGq7GDyQNuOZOh1Mv5yrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnubXSM9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=sys-base.io;
+	spf=pass smtp.mailfrom=sys-base.io;
+	arc=none smtp.remote-ip=185.233.101.22
+Received: from leonov.paulk.fr (leonov.paulk.fr [185.233.101.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3FA606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:25:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XnubXSM9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21D6A1F0092B;
-	Thu, 10 Dec 2026 20:25:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934338;
-	bh=wEnQUAf6xxO0ih1H0vE7PzaBraG2UBSM9d6hneUmN5w=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=XnubXSM9ePvZ8ieBhu+IMhqszwLwfCSfEG022DnzHAPiGyRI+fhvPAzcqvcLIqpuf
-	 AEs1ocCCLqmUFRr74HHlg6+pwQvVw1Qw2RSjj1jNeBs2U2CDxjJ1Msjtfn8zz2xoUe
-	 IRhWqY1d36ukTW+QntHJZaCSv6NMCO3xTFemiQVr6q5q9PeZAfKyXkkk+iImfFMwbK
-	 /k48PkYck3qKmcPot32Yk56br2opJR04H37Qor3G/K6tFGC9BUvmikImujlQGDI+9k
-	 ARNKPnmKtROnNaRSPVPElwr+N7LxEkVe8eKzR6O7FqcYxUN995AAYvUsU93eY21x9d
-	 9zM/qB5DgjTdg==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 83C92780043;
-	Thu, 10 Dec 2026 15:25:37 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 15:25:37 -0500
-X-ME-Sender: <xms:wQoba3xlvWTOIWWkHMw1loOduzpKTS2zVT_bsw3QT03NWArYYuFD_Q>
-    <xme:wQoba6FxsP9rPi9wMTURe7z9xqwfVUzIAo88Gi4WOQfYflMtdk09Euvipl5AIso1K
-    _AUH3ltZR1VVOHkQ-pQaIWm5dRCPFEVd0Stqc8-EWNTaAebkbH5O5B3>
-X-ME-Proxy-Cause: dmFkZTEmO+Etn6zLIP3gnUtbHU8SHMNTFtJh30N7Cp7Kgs7Arhz3B+JY2lJJ/e/e8MewDp
-    rrSqlgz6W8kM3KVA5sudPeO/Q1befRBqyxLom2ZSyr46bbrdUmiyDXCDMCzs27tVWcU1Bs
-    uJcXKBb5gQDxCv2hHcpOUSQC9Q8V0Df15EcMKiQuzPU7nxsO/mXfPep1dxhLn65BaPNK+l
-    lBi3QPhYGBZtZ4ERDuc6MzxrfnMmq9EOq9jwjwIctogPF1m4TKMbb6ORQyYSQEcUpTHDHT
-    30pqk4Kq48eRLpLH62xjXqG/gY+wcl7fRcAuiOT6WLYChpO3gwDPjbJkow2aejvp67bpIR
-    EUcZRldQXpf3DvfqGtoQwjUZpZU5a9UED+bhK3g78jxcFUM/qfsEubdYTFIIBjvpkPOcQD
-    dcwblxlETBbnZbj2jRCbmB+MBhldBkYn64D0jxxji3wAz9GwafKLwAPUEUM1zXeDxY5z80
-    tOldW0VltsM2qD93kpBSGWuoL0LeQzU8hvw9677vZ9P/78iPsIWkFiFRvS31wuvWfyz8mf
-    dXmnqerHFpSbIhR7KNi3zTH7dZvl2lsKYqnMSesodAura8PyHHGtoMKjaqd1rDlhUzwMSu
-    pPzxNORstTKd7Tcb43BZHRQPWeie6FXqLQaLhFMOU7H+AKWMFbmRPgJiM/Zw
-X-ME-Proxy: <xmx:wQobazfrEUV00vN-2hwV-L4_pJtKtAothBr6yjp-JoFfZbYZkGMonw>
-    <xmx:wQoba_MHq-Pk_Ubuqbp2h3SvHSnxzn45A15IJoFexfqgNODEZw8DrQ>
-    <xmx:wQoba3Uduzodp77-hVHIg6RuiiCYV3uva2vewx-7NOQgyvAI10D2pQ>
-    <xmx:wQoba3y5cH7ZH4jhohp-gxsTEZGDrc-goVSwi8C7bp0pXRz3EJVlwQ>
-    <xmx:wQoba-8jbyweXbZ6p0KRTkdidb-5fAkXA-lHMl5qMi9S43NvK1-79jxC>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 48313F6008B; Thu, 10 Dec 2026 15:25:37 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910E4606A31A;
+	Thu, 10 Dec 2026 20:27:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 910E4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sys-base.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sys-base.io
+Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
+	by leonov.paulk.fr (Postfix) with ESMTPS id 7EFAB3700F74;
+	Thu, 10 Dec 2026 20:26:57 +0000 (UTC)
+Received: by laika.paulk.fr (Postfix, from userid 65534)
+	id C6DABB8ADD6; Thu, 10 Dec 2026 20:26:55 +0000 (UTC)
+X-Spam-Level: 
+Received: from shepard (unknown [192.168.1.1])
+	by laika.paulk.fr (Postfix) with ESMTPSA id 83484B8ADD6;
+	Thu, 10 Dec 2026 20:26:54 +0000 (UTC)
+Date: Thu, 10 Dec 2026 21:26:52 +0100
+From: Paul Kocialkowski <paulk@sys-base.io>
+To: Lee Jones <lee@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v2 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during
+ channel shutdown
+Message-ID: <axsLDCcI4i5oijLs@shepard>
+References: <20261210142101.2525555-1-lee@kernel.org>
+ <20261210142101.2525555-8-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,45 +62,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AhJsTuRoKwKR
-Date: Thu, 10 Dec 2026 15:25:17 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Mario Limonciello" <mario.limonciello@amd.com>
-Cc: "Joerg Roedel" <joro@8bytes.org>, "Vasant Hegde" <vasant.hegde@amd.com>,
- iommu@lists.linux.dev,
- "Suravee Suthikulpanit" <suravee.suthikulpanit@amd.com>,
- "Alex Deucher" <alexander.deucher@amd.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
- "Will Deacon" <will@kernel.org>, "Robin Murphy" <robin.murphy@arm.com>,
- linux-kernel@vger.kernel.org
-Message-Id: <1796933048.1.46616.0@kernel.org>
-In-Reply-To: <63e39c22-8bdf-4923-8dac-0bb6833456b9@amd.com>
-References: <20261210190452.31717-1-mason@kernel.org>
- <63e39c22-8bdf-4923-8dac-0bb6833456b9@amd.com>
-Subject: Re: [PATCH] iommu/amd: Keep PerfOpt off while an iGPU is assigned
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="oX4dUAHHlpVTGZpQ"
+Content-Disposition: inline
+In-Reply-To: <20261210142101.2525555-8-lee@kernel.org>
 
-On Thu, Dec 10, 2026, at 2:43 PM, Mario Limonciello wrote:
->> +static bool is_apu_gpu(struct pci_dev *pdev)
->> +{
->> +	switch (pdev->device) {
->> +	case 0x3000 ... 0x743f:
->> +	case 0x9400 ... 0x95ff:
->
-> Where did this range come from?  Even if it's true today (I'm not sure),
-> I would worry it might not be true in the future.
+--oX4dUAHHlpVTGZpQ
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-It's from the PCI ID tables in radeon and amdgpu, but your ROM BAR
-check is better.
+Hi Lee,
 
-The bots couldn't find a real card without a ROM BAR, but the
-FirePro S7150 does have virtual functions (1002:692f), and a VF has no
-ROM BAR?  It looks like this would cover them in your patch:
+On Thu 10 Dec 26, 14:20, Lee Jones wrote:
+> sun6i_msgbox_shutdown() disables the channel receive interrupt and
+> immediately flushes the receive FIFO and returns to mbox_free_channel()
+> without waiting for an already-executing sun6i_msgbox_irq() on another
+> CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
+> the FIFO, and the ISR can invoke mbox_chan_received_data() after the
+> client is torn down.
+>=20
+> Read back LOCAL_IRQ_EN_REG to flush the posted write and call
+> synchronize_irq(mbox->irq) after disabling the channel receive
+> interrupt and before flushing the FIFO.
+>=20
+> Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
+> Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd=
+2f9
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>=20
+> v1 =3D> v2:
+>  - Read back LOCAL_IRQ_EN_REG after masking interrupts to flush the posted
+>    MMIO write before calling synchronize_irq()
 
--	if (gpu_has_rom_bar(pdev))
-+	if (pdev->is_virtfn || gpu_has_rom_bar(pdev))
- 		return false;
+Maybe this would deserve a quick comment in the code, the corner case of
+synchronize_irq being called before the write is flushed due to
+reordering seems legit but not particularly obvious.
 
-That's untested, but hopefully it makes sense.
+All the best,
 
--chris
+Paul
+
+>  - Drop Chen-Yu Tsai's v1 Reviewed-by tag following the code change
+>  drivers/mailbox/sun6i-msgbox.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>=20
+> diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbo=
+x.c
+> index 4c5669035420..3d88b779d59f 100644
+> --- a/drivers/mailbox/sun6i-msgbox.c
+> +++ b/drivers/mailbox/sun6i-msgbox.c
+> @@ -146,8 +146,12 @@ static void sun6i_msgbox_shutdown(struct mbox_chan *=
+chan)
+>  		spin_lock(&mbox->lock);
+>  		writel(readl(mbox->regs + LOCAL_IRQ_EN_REG) & ~RX_IRQ(n),
+>  		       mbox->regs + LOCAL_IRQ_EN_REG);
+> +		readl(mbox->regs + LOCAL_IRQ_EN_REG);
+>  		spin_unlock(&mbox->lock);
+> =20
+> +		/* Wait for any in-flight ISR to finish before flushing. */
+> +		synchronize_irq(mbox->irq);
+> +
+>  		/* Attempt to flush the FIFO until the IRQ is cleared. */
+>  		do {
+>  			while (sun6i_msgbox_peek_data(chan))
+> --=20
+> 2.56.1.987.g2ec0ab4260-goog
+>=20
+>=20
+
+--=20
+Paul Kocialkowski,
+
+Independent contractor - sys-base - https://www.sys-base.io/
+Free software developer - https://www.paulk.fr/
+
+Expert in multimedia, graphics and embedded hardware support with Linux.
+
+--oX4dUAHHlpVTGZpQ
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmsbCwwACgkQhP3B6o/u
+lQxq+A/+IvhwWx1EXBEkfmWMewx3vvqqkethAich4Qk+7rzlmzveUEFvNZtX8s0B
+waCzQ6z6TzgOCXiaGO4VOEki3+EnKqiM0XKTLf4iyLH5AyseZfcZ9SCxvtgNWCMu
+PP7GLJbWxUuBetNLAa/v+PSWsloMKLnGNbXafiuVByXctPQoTVidSZVoaFWhgUOo
+X/6OxqKvjl5AvrT5vVz/Oymxxv4upi9E3dG6ZeqWtVtDQBA88chHSeiX6xHVw+WG
+8C6o09a8nCM55GuRpip9kfl5PxglnOHuVe+5XLJP9NXUy8jE1VAp0QSnSFjHH+tF
+LtlT1pH9gjp7jU+tTRSUJEzM3rOtRLGd3lvyS92HqusRi4QRLPDZpBS+B/Gtbmn9
+aymdgTnZ4tlltwg7Wgla32au+gqwWZhfz+n3GXYPLyNO2PTwn3gzW/upXNsie6eU
+2T3mPImmDHyaOQa/RgwuX6KCbMDIb8JWs+mvtCIYNzm5KTbZjoKnXcCTFzH1YjcC
+l8azrWvTy5XiLv6edozARAScocifnDO/oaeo+hJpe4aKiq9K5IZ3vGEpv+m4udKg
+H7tLMp5wDjukrpOKPp7kAWS5gvU6XuP4IsFeqmwujsQXPYqO6GcjWZG+x3SLEOSW
+WgzLP09MvMnD2JtIQKNellQEttfTT8OORslbX4OVBWt4FVEh3WI=
+=68It
+-----END PGP SIGNATURE-----
+
+--oX4dUAHHlpVTGZpQ--
