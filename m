@@ -1,131 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912665;
-	b=zdTNOag3/s24fQlFAhLTfwuWqu7OwmFl3eKDCxkN69KEye0Iy4VWghMkM4c86iLdehu4
-	 JFf7Cg1iDQnxvZlWcUbiXiVKpHKmvlLb3cIOFQtHa8+80aFAoUeL+PA0cvMzbPdOlITMs
-	 hLSnhM+ydqDlRFZkTNqgFYjjc8Tj6VMHMaoeDTpag5cf0+ii8LesBnx7N53fsvQxfLaRW
-	 fhcHGXceBFnU6wVe0POCRAodGJqhZYafyDU1U6PlqDSa3g6vU+qdljwtgo0hvecOjH/S5
-	 7P5P1f1i/TtY4U03pWaFN0Dac9F5VJoTrFifz0BCQ5ijPz/3RIXGYlbpJLGO6LCg0iw==
+	t=1796912683;
+	b=LfGwg//DmGqx2eF/NTXpMXikxmVaqTvJTlIEUc0wCaDv5B8URenErD/G8d3xWFIxmv1s
+	 XMvbhhLqIUbb7lRCgWlMFcwWA716S/hmqUE8pzp7HV6bV6Jgn2PgLHXeaUgUAeX4J7bfW
+	 ihyoH34fHeeHjLOZTJh/tQ8ObIVgiQmS+UuoF9A8sNcCLBtiy0bpddEidyni3mFjA20+f
+	 9Squ6fsCwoQj4zufVYWtb74+XM+spqobaio5NqDAACeqywOwxHdFdYYN/oQGz+YCDj2Kd
+	 WU5GygR0Yhnxj+1eTmKHixlPXtgJYubNcyfvDhZ19snF7MHVU1EHcfa/Qp3EoxxJelg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912665;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version;
-	bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-	b=YwNDCAWgBg6HRalLu1IhVor3ZWLleJQ8j5zoNlfkK2wUXhfKy7MuoL7D0oCP0ZM4xPab
-	 EgrXaXvTQytvTdNFs9ub48PNYlpWcI8epxJJadvB17Q0prI6DOaLhOtqHGGCZ/j0pLwQJ
-	 ycrAPjelXvUV0Eu6ySyIUq9Leo5N7KYJBWpHy3i2S6Zd+hrhEWSlvwLpexUlO50P6ovmM
-	 Qn2PEx5GmuF6S0TScaV1cDo/yniPmIhrt01qybgL7e23f5DTyCNzRmXWico/AclpVZgAU
-	 tFMlAcRoE/jmtl+ee5RHTUz/xHxZ5G3OqLdTf/cSpUI09D2olVeBStlpo5+39M0+mow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912683;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VeR/3Xez7S7k5PhNwWJlEaOvPRMHEvqxz3Z9quRx4oA=;
+	b=2z+8pe5OcmbZS86bm73YWMyIaiLo8RL0XSJeVPxqGBByd4hhG4acUJc63RBTSl+eDpHj
+	 +/1yOOqXXEkRnNhFgOFX98OGruoPsXkbhEBdALlGWOB+S/kVeizLg8p4lMnOQlkfC/Y41
+	 pg4LA5pNm/WkT/Lxxt6pY/HG78sRbe5UK9VlvnsAyOe5KiOCpLQyuYyHnjIAyGw6P4ei5
+	 1vSrrQDryqMmhplPP5zfE5hjHJFXJwpeDl0hCjtBQfcQRoFvOglVZI6KBOFabtcYnV3ws
+	 TPj3lhSTSjm14vtHAPpw4nxT1aO5VXLzn/J6aW4maGR6eVfAMypUr7mlBlQVvc802vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cGCYvGrr;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bEXlDNnT;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2JdexXa9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293A2606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:24:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 293A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E859606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cGCYvGrr;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bEXlDNnT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796912663;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-	b=cGCYvGrrm4oFTDGcqODRgb0SGZlQiRSCRwvQ3ZvMvrdh6AIeyZx8jXx/Aw+EPvFbAEXHDX
-	Uf2qk/jD71fF1q3rXVceeSb23L3OObmgzqhY97V1YSLHrCPhbXF0nsCybkDjyde0I3xM35
-	kg1rNarO3jvQ1SyMWe4cmkBKs/3I5k0=
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
- [209.85.160.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-632-t9yYEHacPYKfM7aH4hZTLg-1; Thu, 10 Dec 2026 14:24:20 +0000
-X-MC-Unique: t9yYEHacPYKfM7aH4hZTLg-1
-X-Mimecast-MFC-AGG-ID: t9yYEHacPYKfM7aH4hZTLg_1796912659
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55db3f05536so44492701cf.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:24:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796912659; x=1797517459; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-        b=bEXlDNnTwVvb6LAia5SKeTfnkKo+PgissrlbiNMm77mU7x21se0POPyQiERYbI0Ggd
-         0B2X3dlq1J4K5nYUIUim/5yA5kgTfzYiAmAP2vzwpvXEU8NN+zdHtqJUqAFLy/LtL/Iz
-         6TBQ23oErG40AxO56zda1oZOlsDOaSIYeGpIw36l8frrFm/gSDkhxCX7Gbsk4jl3N6YI
-         fShDlQ2KjAwLLpwQJE8Xfzw10FGHmMjtd3ynAug1kQ2s3qfh9IB+CasizjHWjjo/l9AM
-         99/vUKVvMW+eCpS0vPV0s3AHjGnIeRpBFWMGiG19xu0H2tvKnxK2ZMnM0TiOI3l/i/pz
-         UvEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796912659; x=1797517459;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Xn1MOU5Z6FqvfmU785OPNI6NrgiMTS1MwzmHBahp2t4=;
-        b=BXDYFrirxhUzwczxI60OGJzCVWgnc9f/6oY1kG955mz742Tf6Q+jOkeekQr2gnmHRH
-         k2wUhahx5WIBX0j3tHE12OcTj18vdUZgkeNCMhhI3c/EsD7ZSjVAgFidDSY1PViH84Pd
-         m2Sm7MR4ry243rvDE2ibkT9buxE1Fxbiu0s0aIYYTgFXJmDk2+8FMv/NtdYDER9orPta
-         ZYVsixtBwdRyGT6y5qM3fWnrcoz+M15Ye9Ta8uBVxw3vYrz8j/dNVC6Xuqag/hmOJZlq
-         hFlOryTWSknhHWc9js2ngQ90NvU/LLbAKTKnFir+HGDiPiI8Yg7as5ShM2cYngBEWf8y
-         gFfQ==
-X-Forwarded-Encrypted: i=1; AL+hErG88ly5BZ0hKGsO+Xw14c8pMM+C2A74uFLU7PvIB0sXEsIw/79X/xyDSW03KhmeAnLa8rqUYy+bIvtAczQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cNWtSeheiaVnkdb2Yh0RKwMtW0C/Rc+QFNreRIJ6JDxLyaY1l
-	1N9gq7k1KSKuX8UfSC6KvBOwxm9n131U1NTVEvLfkxZrg8PBWqdpZIu69JSobUVUjj1q1+ecrGK
-	z0hQOjczKbCgmWMKXzCfkGKdQjuk8/5C/SW0C6vbinc+CotDlrqW5lk2Jk4N1/5kF1A==
-X-Gm-Gg: AZFdTZcUz1oh6GsDjAkLH09spYpkZInP59hIp8C6DGOHmjmRCY+jS7wqvM1aZkmhCvR
-	GCI+yhYXAQ2UAxkApejulmSbVjHCFFhJBc1bvDuzmc3ga9zg2zxGGhsvAraCX/NDH0cQikyFyNm
-	5SsCkygx9rytAw20PR1uLHCEnOL+TkAKpbfL/hyBZKw0rzptoCQtIJ/X9H4lZ6Unj/wzb25kLOn
-	dSmelma7TSIJXz8Qy18q+v0/NaMdqUP+JUABtYWyO1Rtr4+OjZHgGaws1NRKoVzmE78CyBdJAVL
-	1aL2Qz6zXqNiDVBlMk34ZKO9CSYldO5v0lySmM279b+TwGPunIrI9uYi2pgOYB4RVtzFO9gDSv2
-	uL6cYBDTQHqDCPw8+xDlK63TPx0LTBoazqlj8P0GNxH3PFRPuNaokyTFwAekWbtI2x+LEA0qqwP
-	iftgXrm1FsWJGLXBJHfBu8vVW4/SoplJWYniSfT5M+4ShtrHxzfB+hseC3YzlCWZQKuP2ASQ4=
-X-Received: by 2002:a05:622a:4d93:b0:54d:812b:ac2 with SMTP id d75a77b69052e-55e7da2e746mr98043871cf.28.1796912659096;
-        Thu, 10 Dec 2026 06:24:19 -0800 (PST)
-X-Received: by 2002:a05:622a:4d93:b0:54d:812b:ac2 with SMTP id d75a77b69052e-55e7da2e746mr98042971cf.28.1796912658453;
-        Thu, 10 Dec 2026 06:24:18 -0800 (PST)
-Received: from loberman-thinkpadp16gen3.rmtusma.csb ([2600:6c65:2440:d8c:aa2b:ddff:fe88:da74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c4b5725sm48274421cf.27.2026.12.10.06.24.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:24:17 -0800 (PST)
-Message-ID: <3d51f157ee18023bc3ac79a0496bae027fcac35f.camel@redhat.com>
-Subject: Re: [PATCH v2] iommu/vt-d: Disable superpages on Haswell when
- integrated graphics is enabled
-From: Laurence Oberman <loberman@redhat.com>
-To: Tobias Laas <tobias.laas@posteo.de>
-Cc: linux-block@vger.kernel.org, linux-ide@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	sashiko-reviews@lists.linux.dev, Johnathan Chan
- <johnathanc@novasilicon.dev>,  =?UTF-8?Q?=C5=A0imon_Posp=C3=ADchal?=	
- <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, Baolu
- Lu	 <baolu.lu@linux.dev>, Bart Van Assche <bvanassche@acm.org>, Lu Baolu	
- <baolu.lu@linux.intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel	
- <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>, Jens Axboe	
- <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>, Will Deacon	
- <will@kernel.org>, Niklas Cassel <cassel@kernel.org>, Aigeus
- <info@aigeus.net>, 	regressions@lists.linux.dev
-Date: Thu, 10 Dec 2026 09:24:16 -0500
-In-Reply-To: <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
-References: <5AF52F95-D2CC-4D90-85FD-5EAA3096ADEA@posteo.de>
-	 <sashiko-outbox-256317@kernel.org>
-	 <E4121B91-F16A-4673-9017-1981FA49ABEC@posteo.de>
-	 <7832a248e041987a7138fabe16713cc94cef6d6c.camel@redhat.com>
-	 <F054EC73-3287-47BA-A4D9-5B77FFE62834@posteo.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2JdexXa9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F66D1F0092B;
+	Thu, 10 Dec 2026 14:24:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796912683;
+	bh=VeR/3Xez7S7k5PhNwWJlEaOvPRMHEvqxz3Z9quRx4oA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=2JdexXa9ZgWG5uyhUuSHTEUd4oI9WP6lNPVkkBI1xqHEfR5ihXIdzO7s0vYdc6cIA
+	 O20U3hwDD6l7tkLavWiIRrY/9OOqCwPBxW/kl2OHycqIyZS/B9XTfK64YNZi7zfxkr
+	 fKsfRnGGXksYUpOZ9qnJeihGKNS91Td1jb7kkwT0=
+Date: Thu, 10 Dec 2026 15:15:20 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: chanwoo@kernel.org
+Cc: Chanwoo Choi <cw00.choi@samsung.com>,
+	open list <linux-kernel@vger.kernel.org>
+Subject: Re: [GIT PULL] extcon next for 7.5
+Message-ID: <2026121010-roast-juggling-510e@gregkh>
+References: <a8c6da3b-3bf1-4510-a322-a79e53347138@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,41 +53,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a8c6da3b-3bf1-4510-a322-a79e53347138@gmail.com>
 
-On Thu, 2026-12-10 at 12:23 +0000, Tobias Laas wrote:
-> Am 09.12.2026 18:25 schrieb Laurence Oberman:
-> > Hi Tobias,
-> >=20
-> > Reviewed-by: Laurence Oberman <loberman@redhat.com>
-> >=20
-> > Nice simplification using INTEL_HSW_IDS.
-> Dear Laurence, dear all,
->=20
-> thanks. The Sashiko AI review is really cool. It suggested me to
-> double check whether this many PCI fixups were needed, because they
-> were expensive. Knowing this simplification, I can see how some of
-> the other quirks could have been implemented differently, although
-> they may have been in place for a long time.
->=20
-> In any case V4 has passed the Sahiko AI review. Do we still need
-> someone else to test the patch and add their Tested-by tag?
->=20
-> Best regards,=20
-> Tobias Laas
-> > Regards,
-> > Laurence
+On Thu, Dec 10, 2026 at 09:38:10PM +0900, Chanwoo Choi wrote:
+> Dear Greg,
+> 
+> This is extcon-next pull request for v7.5. I add detailed description of
+> this pull request on below. Please pull extcon with following updates.
+> 
+> Best Regards,
+> Chanwoo Choi
+> 
+> 
+> The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
+> 
+>   Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/chanwoo/extcon.git tags/extcon-next-for-7.5
 
-Hi Tobias,
+Pulled and pushed out, thanks.
 
-My Reviewed-by still stands for v4; the v3 change to only call
-risky_device() on a match looks good.
-
-An additional Tested-by is not strictly required, since your testing
-on the affected Haswell system is documented in the commit message.
-It would still be valuable if Johnathan, =C5=A0imon or Aigeus could confirm
-v4 on their systems, particularly the GPU passthrough case, as that is
-a different path from AHCI. Beyond that it is up to Lu and Joerg to
-pick it up as a fix for stable.
-
-Regards,
-Laurence
+greg k-h
