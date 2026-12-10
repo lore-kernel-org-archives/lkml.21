@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925577;
-	b=3lt/+gBJ4Vd4S+BRAq7NHrwi71hHRknBCmWxu0iurY2b4pFo5/vNBa9LNQUgbc+QGId0
-	 vDsuZXBcoNW8xDx2s/NTiqDfg1nizSCRH4wE+gTjsVSrmu0bLgHyqK/uRYauJMUjP3rTq
-	 ccC2WWuAQFUF3r+NCPxUA8frzKe6M0pBGzztFWNOqN4uTctsQlnUvXkfhOxSijFFZFkL1
-	 dU/Cqkudjem/mxX5GBCHj3T69A7VffilTf21i3u+f7gefkZghgpiENDkgBmtwjKk7gQ0W
-	 JO/yOu7W0248P3K28FGi1eK1URYKf6kMZ/7kmstEMj6JBnlc5XTP+cQY0YobPn2e0vw==
+	t=1796925583;
+	b=IPcv/UDVshg9+xtxjH/d7lYU8slQMuDGyNnK5fTihu+oLb6UlVJAMVoAIDyyKmRPkm++
+	 vCBM5S60mOY4PAkI/nbAhcnYEAiAeIaEplUNiZEUQsTpXBV0ZKvr+4XpWKH38dlSe98AZ
+	 Rgw1ASxBkfSRIDkISLtlzPq848NJRKoJyxO+c74BLWCHLxN2EEH4ShwMTJG4jzxNx5MrF
+	 kt0cyUxG6hmuNfE3LIB9DbzR0WxjweIqEt4qPwz4za+MKLJDjEcdE04hGYrzG+yn+mDFD
+	 S22OWG3E3xT8G5Zr/9bdhfCffq4+TuRYzTOHvYH5PGXE3YlmAdq38FNWT98AKEW/law==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925583;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8zuMYehbjqzAFgu0rzOWmuKndR/HEMj/BjwaYejvWlk=;
-	b=lhN5ERTayMLuFpNCYJcQx4wJyvlaDBnxWOvFZovOZ69yua4K+TBpMkpJGtTVUpSFKZPT
-	 QYN9t23mMRFZdhkp4+B8nCIOHHntiW5fNw/G1b/nP8r7wNXxy9LS9Td++yD6M1Skn8mjW
-	 zLfDUCCrVpjBg1azCu9zFN8rL/NlTfaYFVCX/WRbEKUplQy9ARVZl4Cgra7t50HlV48DZ
-	 fRmfqnXl+m6LhAZrr+crzf5m0HnzMEzYwA9glJhrDAbhj+ZdtAc2xCClfi9GX+6xTNuhn
-	 BkS78nh9/KjA0NU/VUdsEff2S7/G7B+sFNt1xnx/yCrdunw8TeQBTjdlLSO8msZZLtw==
+	bh=yxoMrKbKH7YVc3CrHG+TrYt+W5V46Kaq+CIpYKgMCQ8=;
+	b=YIIzDdXOA+MsKeD9xdHXqAwXeP6pnVXKehXa5OpTuDfzTj+VbNmD331kRUfhbOQxQ4NJ
+	 5nshtRF20uTh9nVuAhm/BFa+hZ3Fxrs76MrdToOC9tNY5g8rX/JCnp+41NoD1exf/5OSs
+	 6VwQfJavxYtjSTROCO1KibSXWIL/wg8yUPjdYb5hhoWyKpsR4xpzfciP51Xz5rTEZIwAh
+	 +kOY9H8bukcyWFoYnNU+ucezQoPsYaMa3LL8jQeBHov1d+1UW03P7IWX5McL11xddj7CY
+	 vUQcei338W/2ZJHWxHjLhf4fagw/wPyItII1cO2VP3HAA++4jb4akl9RXktIhsNBmzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="dg/DChfo";
-	arc=none smtp.remote-ip=91.218.175.153
-Received: from mta0.migadu.com (out-153.mta0.migadu.com [91.218.175.153])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Nz8sx/RX";
+	arc=none smtp.remote-ip=95.215.58.252
+Received: from mta1.migadu.com (out-252.mta1.migadu.com [95.215.58.252])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D0760A2616
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D0760A2616
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C63F606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:59:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C63F606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dg/DChfo
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nz8sx/RX
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=9U/SS+MeS9+5nx0EalH8fXkcxfZc06Nxt7O6Oa0jkKI=;
+DKIM-Signature: a=rsa-sha256; bh=JVbJR+hKKO7YHNVFBu17lXCcgksqd/hdnQK2zpk5CGs=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796925574; v=1; x=1797530374;
- b=dg/DChfoRbbyxN/8ypSgaoGF0jahPSmg20XAOjT/lEgzhTQps4bftydEQmZemNFCyKXVjZp4
- oFF2H91+5vygrheybGuGb+7vp/Pn8EqbeTlsA/bKkvudLxyOP42kae0XxC2k+nhem3ByzfN921y
- sx3kd22H7ywg08t9YUjDxTZc=
+ t=1796925580; v=1; x=1797530380;
+ b=Nz8sx/RXFqNG/8IJpLcHshFdnCyJNvoKRseFo6TxNNMGoOYHAWOPv0PPmrO/K+NXn0B4bCMp
+ MrLQaD1YLXPZkZ5qmLtvtxftxoZDKJE8ONasofKxVVG0Nv3YCnAx1kUsl9qXN9N7i99iHfDev8c
+ /QKzDsgpRnSkGw1T7FMxL/0U=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c5f591c42d66a60e;
-	Thu, 10 Dec 2026 17:59:21 +0000
-X-Mizu-Trace-ID: c5f591c42d66a60e
+Received: by smtp.migadu.com with ESMTPS id e5f99336760d9e9d;
+	Thu, 10 Dec 2026 17:59:24 +0000
+X-Mizu-Trace-ID: e5f99336760d9e9d
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v17 15/19] HID: asus: expose XG Mobile identity and firmware information
-Date: Thu, 10 Dec 2026 17:58:54 +0000
-Message-ID: <20261210175858.68422-16-denis.benato@linux.dev>
+Subject: [PATCH v17 18/19] platform/x86: asus-armoury: pick the eGPU activation from the reported GPU
+Date: Thu, 10 Dec 2026 17:58:57 +0000
+Message-ID: <20261210175858.68422-19-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210175858.68422-1-denis.benato@linux.dev>
 References: <20261210175858.68422-1-denis.benato@linux.dev>
@@ -85,276 +85,316 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The identity query also reports the mainboard part number, the serial
-number and the part number of the station, and the 0xCE 0x03 query
-answers with an 8-byte binary blob followed by "tag, length, data"
-fields where GEN holds the station generation and VER the firmware
-version.
+The egpu_enable attribute used to take four values. The WMI method
+returned 1 for every one of them, so that return never said which
+activation had been used. The extra values stayed while the right
+choice was still unknown. It is known now: 0x0001 is NVIDIA, 0x0101
+is AMD and 0x0201 is Intel, and a wrong value must not be sent. The
+tools that drive this attribute only write 1, so the AMD and Intel
+values were unused unless someone requested them by hand.
 
-Collect this information at probe time and expose it read-only on the
-HID device:
+Writing 0 turns the eGPU off and writing 1 turns it on. The value
+sent for 1 is the one that matches the GPU vendor of the connected
+station, or NVIDIA when no vendor has been reported.
 
-  /sys/bus/hid/devices/<bus>:<addr>.<intf>/xgm_model             (PRO)
-  .../xgm_serial                                              (SN)
-  .../xgm_mainboard                                           (MB)
-  .../xgm_part_number                                         (PNUM)
-  .../xgm_firmware_version                                    (VER)
-  .../xgm_generation                                          (GEN)
+hid-asus reads that vendor from the station version query and reports
+it through asus-wmi. Removing the station stores 0, which restores
+the default. One mutex serializes the report. The connector is
+proprietary, so only one XG Mobile can be attached, and one vendor
+word is the whole state. The armoury store reads it while holding
+egpu_mutex, in the same section as the WMI call.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/hid-asus.c | 188 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 186 insertions(+), 2 deletions(-)
+ drivers/hid/hid-asus.c                     | 38 +++++++++++++-
+ drivers/platform/asus/asus-armoury.c       | 58 +++++++++++++---------
+ drivers/platform/asus/asus-wmi.c           | 43 ++++++++++++++++
+ include/linux/platform_data/x86/asus-wmi.h | 11 ++++
+ 4 files changed, 125 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index f88b166e788c..c282c4bd6aa7 100644
+index c282c4bd6aa7..f50b44ad5967 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -75,6 +75,7 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- /* XG Mobile station protocol on FEATURE_KBD_LED_REPORT_ID2. */
- #define ASUS_XGM_CMD_QUERY 0xce
- #define ASUS_XGM_QUERY_IDENTITY 0x01
-+#define ASUS_XGM_QUERY_VERSION 0x03
- #define ASUS_XGM_INFO_LEN 32
+@@ -90,6 +90,20 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define ASUS_XGM_TLV_TAG_LEN	3
+ #define ASUS_XGM_TLV_HDR_LEN	(ASUS_XGM_TLV_TAG_LEN + 1)
  
- /* Identity string fields, each "TAG:value;" inside the query answer. */
-@@ -82,6 +83,12 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- #define ASUS_XGM_TAG_SERIAL	"SN:"
- #define ASUS_XGM_TAG_MODEL	"PRO:"
- #define ASUS_XGM_TAG_PART	"PNUM:"
-+#define ASUS_XGM_TAG_GENERATION	"GEN"
-+#define ASUS_XGM_TAG_FIRMWARE	"VER"
++/*
++ * Four PCI IDs at the start of the version payload, high byte first:
++ * vendor, device, then the two subsystem IDs.
++ */
++enum {
++	ASUS_XGM_PCI_VENDOR,
++	ASUS_XGM_PCI_DEVICE,
++	ASUS_XGM_PCI_SUBSYS0,
++	ASUS_XGM_PCI_SUBSYS1,
++	ASUS_XGM_PCI_ID_COUNT,
++};
 +
-+/* A version field is a 3-character tag, one length byte, then the data. */
-+#define ASUS_XGM_TLV_TAG_LEN	3
-+#define ASUS_XGM_TLV_HDR_LEN	(ASUS_XGM_TLV_TAG_LEN + 1)
- 
++#define ASUS_XGM_PCI_ID_LEN	(ASUS_XGM_PCI_ID_COUNT * sizeof(u16))
++
  /*
   * Every station answer echoes the report id, the opcode and the
-@@ -249,6 +256,8 @@ struct asus_xgm_info {
- 	char serial[ASUS_XGM_INFO_LEN];
- 	char model[ASUS_XGM_INFO_LEN];
+  * subcommand, then the payload.
+@@ -258,6 +272,7 @@ struct asus_xgm_info {
  	char part_number[ASUS_XGM_INFO_LEN];
-+	char firmware_version[ASUS_XGM_INFO_LEN];
-+	char generation[ASUS_XGM_INFO_LEN];
+ 	char firmware_version[ASUS_XGM_INFO_LEN];
+ 	char generation[ASUS_XGM_INFO_LEN];
++	u16 pci_id[ASUS_XGM_PCI_ID_COUNT];
  };
  
  struct asus_touchpad_info {
-@@ -5193,6 +5202,153 @@ static bool asus_xgm_is_supported_model(const struct asus_xgm_info *info)
- 	return false;
+@@ -5279,6 +5294,18 @@ static int asus_xgm_get_version(struct hid_device *hdev,
+ 	asus_xgm_tlv_str(info->firmware_version, sizeof(info->firmware_version),
+ 			 buf, len, ASUS_XGM_TAG_FIRMWARE);
+ 
++	/*
++	 * The IDs are stored high byte first. On a captured GC33Y the
++	 * payload begins 10 de 27 17 21 fb 10 43: NVIDIA 0x10de, device
++	 * 0x2717, 0x21fb and ASUS 0x1043.
++	 */
++	if (len < ASUS_XGM_RESP_PAYLOAD + ASUS_XGM_PCI_ID_LEN)
++		return -ENODATA;
++
++	for (int i = 0; i < ASUS_XGM_PCI_ID_COUNT; i++)
++		info->pci_id[i] = get_unaligned_be16(buf + ASUS_XGM_RESP_PAYLOAD +
++						     i * sizeof(u16));
++
+ 	return 0;
  }
  
-+/**
-+ * asus_xgm_tlv_str() - Extract a "tag, length, data" field
-+ * @dst: destination buffer
-+ * @dst_len: size of @dst, including the trailing NUL
-+ * @buf: answer of a version query
-+ * @len: size of @buf
-+ * @tag: three-character tag to look for
-+ *
-+ * Return: 0 on success, -ENOENT if @tag is missing or its data does not
-+ * fit in @dst.
-+ */
-+static int asus_xgm_tlv_str(char *dst, size_t dst_len, const u8 *buf,
-+			    size_t len, const char *tag)
-+{
-+	const u8 *p = buf + ASUS_XGM_RESP_PAYLOAD;
-+	const u8 *end = buf + len;
-+	u8 n;
-+
-+	/*
-+	 * The payload starts with a binary prefix and then the fields.
-+	 * The station pads between fields with 0xff, so the tag is sought
-+	 * at every byte rather than walked as a packed list.
-+	 */
-+	while (p + ASUS_XGM_TLV_HDR_LEN <= end) {
-+		if (!memcmp(p, tag, ASUS_XGM_TLV_TAG_LEN)) {
-+			n = p[ASUS_XGM_TLV_TAG_LEN];
-+
-+			if (n >= dst_len ||
-+			    end - (p + ASUS_XGM_TLV_HDR_LEN) < n)
-+				return -ENOENT;
-+
-+			memcpy(dst, p + ASUS_XGM_TLV_HDR_LEN, n);
-+			dst[n] = '\0';
-+			return 0;
-+		}
-+
-+		p++;
-+	}
-+
-+	return -ENOENT;
-+}
-+
-+/**
-+ * asus_xgm_get_version() - Query the firmware version of a station
-+ * @hdev: HID device
-+ * @info: identity structure whose generation and firmware_version fields
-+ * get filled in
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int asus_xgm_get_version(struct hid_device *hdev,
-+				struct asus_xgm_info *info)
-+{
-+	size_t len = asus_report_len(hdev, FEATURE_KBD_LED_REPORT_ID2);
-+	int ret;
-+
-+	if (!len)
-+		return -EINVAL;
-+
-+	u8 *buf __free(kfree) = kzalloc(len, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	ret = asus_xgm_query(hdev, ASUS_XGM_QUERY_VERSION, buf, len);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (len <= ASUS_XGM_RESP_HDR_LEN ||
-+	    buf[ASUS_XGM_RESP_OPCODE] != ASUS_XGM_CMD_QUERY ||
-+	    buf[ASUS_XGM_RESP_SUBCMD] != ASUS_XGM_QUERY_VERSION)
-+		return -ENODEV;
-+
-+	asus_xgm_tlv_str(info->generation, sizeof(info->generation),
-+			 buf, len, ASUS_XGM_TAG_GENERATION);
-+	asus_xgm_tlv_str(info->firmware_version, sizeof(info->firmware_version),
-+			 buf, len, ASUS_XGM_TAG_FIRMWARE);
-+
-+	return 0;
-+}
-+
-+/**
-+ * asus_xgm_drvdata() - Get the drvdata behind an XG Mobile attribute
-+ * @dev: HID device the attribute is attached to
-+ *
-+ * Return: the asus_drvdata of @dev.
-+ */
-+static struct asus_drvdata *asus_xgm_drvdata(struct device *dev)
-+{
-+	return hid_get_drvdata(to_hid_device(dev));
-+}
-+
-+static ssize_t xgm_model_show(struct device *dev,
-+			      struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->model);
-+}
-+static DEVICE_ATTR_RO(xgm_model);
-+
-+static ssize_t xgm_serial_show(struct device *dev,
-+			       struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->serial);
-+}
-+static DEVICE_ATTR_RO(xgm_serial);
-+
-+static ssize_t xgm_mainboard_show(struct device *dev,
-+				  struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->mainboard);
-+}
-+static DEVICE_ATTR_RO(xgm_mainboard);
-+
-+static ssize_t xgm_part_number_show(struct device *dev,
-+				    struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->part_number);
-+}
-+static DEVICE_ATTR_RO(xgm_part_number);
-+
-+static ssize_t xgm_firmware_version_show(struct device *dev,
-+					 struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->firmware_version);
-+}
-+static DEVICE_ATTR_RO(xgm_firmware_version);
-+
-+static ssize_t xgm_generation_show(struct device *dev,
-+				   struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->generation);
-+}
-+static DEVICE_ATTR_RO(xgm_generation);
-+
-+static struct attribute *asus_xgm_attrs[] = {
-+	&dev_attr_xgm_model.attr,
-+	&dev_attr_xgm_serial.attr,
-+	&dev_attr_xgm_mainboard.attr,
-+	&dev_attr_xgm_part_number.attr,
-+	&dev_attr_xgm_firmware_version.attr,
-+	&dev_attr_xgm_generation.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group asus_xgm_attr_group = {
-+	.attrs = asus_xgm_attrs,
-+};
-+
- static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness value)
- {
- 	const u8 buf[] = { FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00 };
-@@ -5500,9 +5656,29 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
+@@ -5663,6 +5690,8 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
+ 		hid_info(hdev, "XG Mobile: firmware %s, generation %s\n",
+ 			 info->firmware_version, info->generation);
  
- 	drvdata->xgm_info = info;
- 
-+	ret = asus_xgm_get_version(hdev, info);
-+	if (ret < 0)
-+		hid_warn(hdev, "Failed to query XG Mobile version: %d\n", ret);
-+	else
-+		hid_info(hdev, "XG Mobile: firmware %s, generation %s\n",
-+			 info->firmware_version, info->generation);
++	asus_wmi_egpu_set_vendor(info->pci_id[ASUS_XGM_PCI_VENDOR]);
 +
-+	/*
-+	 * The attribute group is not devm-managed: a creation failure is
-+	 * fatal and unwound through asus_xgm_init_err, while on the unbind
-+	 * path the removal is gated on xgm_info exactly like the creation.
-+	 */
-+	ret = sysfs_create_group(&hdev->dev.kobj, &asus_xgm_attr_group);
-+	if (ret) {
-+		hid_err(hdev, "Failed to create XG Mobile attributes: %d\n", ret);
-+		goto asus_xgm_init_err;
-+	}
-+
- 	drvdata->xgm_led = devm_kzalloc_obj(&hdev->dev, *drvdata->xgm_led);
--	if (drvdata->xgm_led == NULL)
--		return -ENOMEM;
-+	if (!drvdata->xgm_led) {
-+		ret = -ENOMEM;
-+		goto asus_xgm_init_err;
-+	}
- 
- 	name = devm_kasprintf(&hdev->dev, GFP_KERNEL, "asus:xgm-%s-%s:led",
- 			      info->model,
-@@ -5535,6 +5711,8 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
+ 	/*
+ 	 * The attribute group is not devm-managed: a creation failure is
+ 	 * fatal and unwound through asus_xgm_init_err, while on the unbind
+@@ -5711,6 +5740,7 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
  
  	return 0;
  asus_xgm_init_err:
-+	sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
-+	drvdata->xgm_info = NULL;
++	asus_wmi_egpu_set_vendor(0);
+ 	sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
+ 	drvdata->xgm_info = NULL;
  	drvdata->xgm_led = NULL;
- 	return ret;
+@@ -5953,8 +5983,10 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 	if (drvdata->listener.brightness_set)
+ 		asus_hid_unregister_listener(&drvdata->listener);
+ 
+-	if (drvdata->xgm_info)
++	if (drvdata->xgm_info) {
++		asus_wmi_egpu_set_vendor(0);
+ 		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
++	}
+ 
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+@@ -5980,8 +6012,10 @@ static void asus_remove(struct hid_device *hdev)
+ 	if (drvdata->listener.brightness_set)
+ 		asus_hid_unregister_listener(&drvdata->listener);
+ 
+-	if (drvdata->xgm_info)
++	if (drvdata->xgm_info) {
++		asus_wmi_egpu_set_vendor(0);
+ 		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
++	}
+ 
+ 	if (drvdata->xgm_led)
+ 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
+diff --git a/drivers/platform/asus/asus-armoury.c b/drivers/platform/asus/asus-armoury.c
+index a9926c94eea4..544426f2f4d5 100644
+--- a/drivers/platform/asus/asus-armoury.c
++++ b/drivers/platform/asus/asus-armoury.c
+@@ -86,6 +86,8 @@ struct asus_armoury_priv {
+ 	 * sequences and dGPU connection status:
+ 	 * do not allow concurrent changes or changes
+ 	 * before a reboot if dGPU got disabled.
++	 * The activation section reads the reported GPU vendor here.
++	 * That word is covered by egpu_vendor_lock in asus-wmi.
+ 	 */
+ 	struct mutex egpu_mutex;
+ 
+@@ -565,13 +567,28 @@ static bool dgpu_disable_group_visible(struct kobject *kobj)
+ ASUS_WMI_SHOW_INT(dgpu_disable_current_value, asus_armoury.dgpu_disable_dev_id);
+ ASUS_ATTR_GROUP_BOOL(dgpu_disable, "dgpu_disable", "Disable the dGPU");
+ 
+-/* Values map for eGPU activation requests. */
+-static u32 egpu_status_map[] = {
+-	[0] = 0x00000000U,
+-	[1] = 0x00000001U,
+-	[2] = 0x00000101U,
+-	[3] = 0x00000201U,
+-};
++/*
++ * egpu_default_enable_value() - Activation value for the connected station
++ *
++ * The eGPU switch activation value selects the vendor of the external
++ * GPU: 0x0001 activates NVIDIA, 0x0101 AMD and 0x0201 Intel. Pick the
++ * value matching the GPU vendor reported for the connected station,
++ * and fall back to NVIDIA when no vendor has been reported. The caller
++ * holds egpu_mutex. asus_wmi_egpu_vendor() takes egpu_vendor_lock.
++ *
++ * Return: the activation value for the reported GPU vendor
++ */
++static u32 egpu_default_enable_value(void)
++{
++	switch (asus_wmi_egpu_vendor()) {
++	case PCI_VENDOR_ID_ATI:
++		return 0x0101;
++	case PCI_VENDOR_ID_INTEL:
++		return 0x0201;
++	default:
++		return 0x0001;
++	}
++}
+ 
+ /*
+  * armoury_pci_rescan() - Performs a PCI rescan
+@@ -605,11 +622,17 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
+ 	if (err)
+ 		return err;
+ 
+-	if (requested >= ARRAY_SIZE(egpu_status_map))
++	if (requested > 1)
+ 		return -EINVAL;
+-	enable = egpu_status_map[requested];
+ 
+ 	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
++		/*
++		 * 0 deactivates the eGPU. 1 activates it with the value for
++		 * the GPU reported for the connected station. Read that
++		 * vendor in this section.
++		 */
++		enable = requested ? egpu_default_enable_value() : 0;
++
+ 		/* Ensure the eGPU is connected before attempting to activate it. */
+ 		if (enable) {
+ 			err = armoury_get_devstate(NULL, &result, ASUS_WMI_DEVID_EGPU_CONNECTED);
+@@ -688,7 +711,7 @@ static ssize_t egpu_enable_current_value_store(struct kobject *kobj, struct kobj
+ static ssize_t egpu_enable_current_value_show(struct kobject *kobj, struct kobj_attribute *attr,
+ 						char *buf)
+ {
+-	int i, err;
++	int err;
+ 	u32 status;
+ 
+ 	scoped_guard(mutex, &asus_armoury.egpu_mutex) {
+@@ -697,18 +720,7 @@ static ssize_t egpu_enable_current_value_show(struct kobject *kobj, struct kobj_
+ 			return err;
+ 	}
+ 
+-	for (i = 0; i < ARRAY_SIZE(egpu_status_map); i++) {
+-		if (egpu_status_map[i] == status)
+-			return sysfs_emit(buf, "%u\n", i);
+-	}
+-
+-	return -EIO;
+-}
+-
+-static ssize_t egpu_enable_possible_values_show(struct kobject *kobj, struct kobj_attribute *attr,
+-						char *buf)
+-{
+-	return armoury_attr_enum_list(buf, ARRAY_SIZE(egpu_status_map));
++	return sysfs_emit(buf, "%u\n", status != 0);
  }
-@@ -5775,6 +5953,9 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	if (drvdata->listener.brightness_set)
- 		asus_hid_unregister_listener(&drvdata->listener);
  
-+	if (drvdata->xgm_info)
-+		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
+ static bool egpu_enable_group_visible(struct kobject *kobj)
+@@ -716,7 +728,7 @@ static bool egpu_enable_group_visible(struct kobject *kobj)
+ 	return armoury_has_devstate(ASUS_WMI_DEVID_EGPU);
+ }
+ 
+-ASUS_ATTR_GROUP_ENUM(egpu_enable, "egpu_enable", "Enable the eGPU (also disables dGPU)");
++ASUS_ATTR_GROUP_BOOL(egpu_enable, "egpu_enable", "Enable the eGPU (also disables dGPU)");
+ 
+ /* Device memory available to APU */
+ 
+diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
+index 4e860ea98e65..f67380f38a3c 100644
+--- a/drivers/platform/asus/asus-wmi.c
++++ b/drivers/platform/asus/asus-wmi.c
+@@ -893,6 +893,49 @@ static DEVICE_ATTR_RW(dgpu_disable);
+ #endif /* IS_ENABLED(CONFIG_ASUS_WMI_DEPRECATED_ATTRS) */
+ 
+ /* eGPU ********************************************************************/
 +
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
- 
-@@ -5799,6 +5980,9 @@ static void asus_remove(struct hid_device *hdev)
- 	if (drvdata->listener.brightness_set)
- 		asus_hid_unregister_listener(&drvdata->listener);
- 
-+	if (drvdata->xgm_info)
-+		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
++/*
++ * One XG Mobile can be attached: the connector is proprietary, so
++ * this word is the whole report. 0 means the station is gone and
++ * the next activation uses the default value. egpu_vendor_lock
++ * covers the word. The armoury store holds egpu_mutex and then
++ * calls the getter, which takes this lock. The setter does not
++ * take egpu_mutex.
++ */
++static DEFINE_MUTEX(egpu_vendor_lock);
++static u16 egpu_gpu_vendor;
 +
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
++/**
++ * asus_wmi_egpu_set_vendor() - Report the vendor of the external GPU
++ * @vendor: PCI vendor ID, or 0 when the station is removed
++ *
++ * Pass 0 when the station is removed. That restores the default
++ * activation value. egpu_vendor_lock serializes this with
++ * asus_wmi_egpu_vendor().
++ */
++void asus_wmi_egpu_set_vendor(u16 vendor)
++{
++	guard(mutex)(&egpu_vendor_lock);
++	egpu_gpu_vendor = vendor;
++}
++EXPORT_SYMBOL_NS_GPL(asus_wmi_egpu_set_vendor, "ASUS_WMI");
++
++/**
++ * asus_wmi_egpu_vendor() - Vendor of the external GPU
++ *
++ * Takes egpu_vendor_lock for the copy and releases it before
++ * returning. The armoury store calls this while holding egpu_mutex.
++ *
++ * Return: the PCI vendor ID last reported with
++ * asus_wmi_egpu_set_vendor(), or 0 when no station is known.
++ */
++u16 asus_wmi_egpu_vendor(void)
++{
++	guard(mutex)(&egpu_vendor_lock);
++	return egpu_gpu_vendor;
++}
++EXPORT_SYMBOL_NS_GPL(asus_wmi_egpu_vendor, "ASUS_WMI");
++
+ #if IS_ENABLED(CONFIG_ASUS_WMI_DEPRECATED_ATTRS)
+ static ssize_t egpu_enable_show(struct device *dev,
+ 				   struct device_attribute *attr, char *buf)
+diff --git a/include/linux/platform_data/x86/asus-wmi.h b/include/linux/platform_data/x86/asus-wmi.h
+index c4eec69db787..95378b99fccb 100644
+--- a/include/linux/platform_data/x86/asus-wmi.h
++++ b/include/linux/platform_data/x86/asus-wmi.h
+@@ -210,6 +210,8 @@ int asus_hid_register_listener(struct asus_hid_listener *cdev);
+ void asus_hid_unregister_listener(struct asus_hid_listener *cdev);
+ int asus_hid_event(enum asus_hid_event event);
+ bool asus_wmi_custom_fan_curve_is_enabled(void);
++void asus_wmi_egpu_set_vendor(u16 vendor);
++u16 asus_wmi_egpu_vendor(void);
+ #else
+ static inline void set_ally_mcu_hack(enum asus_ally_mcu_hack status)
+ {
+@@ -245,6 +247,15 @@ static inline bool asus_wmi_custom_fan_curve_is_enabled(void)
+ {
+ 	return false;
+ }
++
++static inline void asus_wmi_egpu_set_vendor(u16 vendor)
++{
++}
++
++static inline u16 asus_wmi_egpu_vendor(void)
++{
++	return 0;
++}
+ #endif
  
+ #endif	/* __PLATFORM_DATA_X86_ASUS_WMI_H */
 -- 
 2.47.3
 
