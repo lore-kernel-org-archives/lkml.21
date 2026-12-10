@@ -1,100 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796899629;
-	b=I9g9QT7HSqiXC4Nd/EmIOp7mUHfU0bzolFrGYcamHGizkR0lANPyCCkkTtcvfTXyZVtk
-	 xtk5uVEMl2UpawbXRlvwf8hB4gsomLAfwau6y0ctxbVxv3wqnXiQ+b3jY9v4z7w4r6dfn
-	 2zm1K8eN0N8SyEwaynfmJtkqP1hT61bZwSqEbKECdJZG8wjI3YCabbxOWBHNVqHgne1v7
-	 JQ9mRWGDNFcPhK8PYmIMt6Ol6vmrY7TF3QxMzyJTh4lAI2DmBoB7rbhep5t/+Q72GcjJE
-	 EO8XqA8VMy3e7Az739qUY3/eDU6Viwq+VMrFA/z5wnYBx99hjOZyQukKFKG0T8J9bIA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=EuGyxrO326zQgj7dajXgD72lqC1nD/djKCObrHMzRKk=;
-	b=xOFoowvePOV7COiEvkO+UTn/ZB04qj1Ar99W6IavpGzkVXwjHrcqabCm8V7+9i0HgmYL
-	 oP6ief4dfiDd4Irx4sWbtgmZ/kwNTET01PiQS0msqSt0X9RSUHo0GP/NNjCpnKDQM0e1b
-	 0Zg+eUxo3AUF34v3ok+dTPCSYYZpNg6qAL6LQsu54XTvlgM63q/PzFJnzvjBN2egQfq3o
-	 YxfxoU0cm2uP07Qfnr8wL2m8RHOoPC7x6wnU8zAJkXWMdI3MzB7v4iaQ2BSyTV8vOu3RM
-	 tBfkOrY559+zQuIthQS4t02HmeVuq3c66Jf583zYu+a/C6ZHLvesuXlOnpJjXG01JiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N82m9c8T;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
-Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796899643;
+	b=gW8thV1D4/xmMD/knZcWpTYYfwHeZJcSpZsDsmDFj/Uh4eHj2y6G85/NrutpCDTHZLGw
+	 WXIb61IBVuAoC46ZIEcc0o3K3OUWepghySnvsvXTQS8qIUr+IzObS0URrZ7/4TyVbE2HX
+	 rprrT7iUsU/bWMfcRhAF/kXuxzesQmJjhQDI5fGULHGjVqkVy+uUVW3jUkEs8Vu/aUZZE
+	 VeE0vkgB5LI1BKgkFzEILK1+n1SGIwT33h6TlUVa3UH/a+IvrMAqvaRuB3qyG3zTOWpIb
+	 YYRwIB4Cf1EcisXgs7NHJLsu1G0CJg2f+lv8asmwQIZVg4lhQRBHYciw+X9FfynFpnQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899643;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=45PX/Yur1U6LGBU03ydM0ngvzIIztVaLqNdLcOF6p8Y=;
+	b=RaDr3U0Nn2Ykt2Q0AqLkehxdP8E4uEFHh2Y7cjCBEtcR37P9mWyOASudsRWObn7O7DQN
+	 aIFXXEcVl8j7UHOhbKtAAcjvV6d2Fl2LOFRLrBoK1Exe/sCOCzXoE06BKnX8nawX7A1F7
+	 GrQO58SR9jvt5uKAob+abkIRDqOthe77bGrDoURU4yU7FYR2yEyjSjzv8WyPE2cUrk++l
+	 UNehLzVncuRPalUtb8smf4r7dzY48+HV73l2JxPHZib4xzcMnSOiJUivGioPFx4MDtxfV
+	 vZV0J8dP1lpS1F4IG1UXFq28NL8+nz31nOzBNtY1NlBMjCtcoZ706qno+VrEuucy4cA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=FmcyD5y3;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756F2606A335
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:47:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756F2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0188606A335;
+	Thu, 10 Dec 2026 10:47:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0188606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=N82m9c8T
-Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-677bc4704cbso1931953d50.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:47:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796899628; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jUYOGmrLrTQKK8ZkTCQS0cXPuh5pWTeKZ0zFeWX6Fu9CUZy8Pd+UydIXAf4vwq/7xS
-         t26vg7syGPZg6o0zZPaPzkrM2t14V9cM1Ra8HzddJ7qgYOg+KaqAVXXRe0bzPVyrCW++
-         DQVmBMRmQD1/zJSHjGWtyc3ApQuaCgLUGp+7c4nU2QYnTTmLy90qJt8nrjwXaVs5RFfS
-         /q+w/r9Sb6fSeTobM/MqjI7Z/GqHrlm0YD2YTgn0hAxVkVuvV/zcXV9f868611apUJSG
-         BNXERhcidX/o9FjbR6dboHcBK3tyqmLfp5hcxkdRSgfZbZhC4crNHN1ZBQa7dqe6Ckfc
-         2giA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=EuGyxrO326zQgj7dajXgD72lqC1nD/djKCObrHMzRKk=;
-        fh=6dCvR2jEjshuDUXtxVNEKwHGadtrMYbZF/fMi4rS1NM=;
-        b=lnnimuZ1DxkFdwaXVvIgf8G+VJxYr3FKkw+xeodoIrXcfxfReqjqbOnuma8VVDoiOX
-         UN2jwaHKGj0yhV00H5VSgTpuTRXF6lOfMuMWojC/7ug0wcEnug9XmKb2hX4b+VMAs8Xs
-         krfznsoz+0G5s872nS8zRWPb5hhx4Al4rseRzjcvRPXU28DOlYB2cnPx1VVbP646k03B
-         GF0XKhpr15gZv2oNOdKCK16dhQD1zAMo3ziShZ6BWNH0rqCIs0Fffl+fCLyN2qYn+IIt
-         R+hyiXcy6Tbg3bU4INWJvIQls5FYF2xetxXlLQkY1TFWV3oM1aULtfejTzWxOnx2Tll1
-         1b2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796899628; x=1797504428; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EuGyxrO326zQgj7dajXgD72lqC1nD/djKCObrHMzRKk=;
-        b=N82m9c8TyBqsG14YMdQvMMp1VXOrR2G5yx7bJnihQ0UzhO3EleaUzU4vYWnAkyDRIh
-         lfDcVRuZ+qxR298H9vRY4UNSdOO4+j/YQgTl5VXvSd++RK6C469ZzATLXMXfGYskpVhV
-         vokJSN8GXzm8KzzzDNrX4vpnwMWJ2R6YSG3fYEtBa9YoUFGw8WxfglChKZjZ31i6Fm7P
-         MRx2ZJYyTYA1YLHgxSU8Odrk78E9SQNt3NKg3v3aIGLF3peAN6kZVWRjIHAq+JF5yCTV
-         PFS/bQ/fT1STwWv1CtdforAbO5pc0Ba6rxTX5aOMA+SWVu3Ve58Oz10OqYhYiKkmFYgA
-         DSMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796899628; x=1797504428;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EuGyxrO326zQgj7dajXgD72lqC1nD/djKCObrHMzRKk=;
-        b=HrUXuM3RAOw8fSZ5T8IERy64kRTbDJyvjzgc625hG7Wgccyzy/xEb4m5n7h8YolkZW
-         j3vsur5jxw2s3e4uzCiEN7v/Y9owbFxbG7qQVTTNYjXY4E+4KvVnrMwbyN8Cr4EMgpaK
-         mAkYl+uahM7S93dq51AmUzN4YJ26pMNm/N78+dGxRkZWfKxk6yatVMR5XMzpwjAJTGGo
-         nR9hRVlZThlrnW5gfAQjdcFPlMGrTiDxpJ+GRMKpoU09ENm4vBB/xjfWKaxaI0nbpNih
-         M4BABKFBY5+U40GPhIeuPiUM1sgFcacXJz1oMEFE6FNOeWbMaJB4MUb8q8AiHI9MFscp
-         iVNA==
-X-Forwarded-Encrypted: i=1; AL+hErHt7N2d105mIR+USMnlLMQyb996bNn5pugJNKkvv4Vb6kEpaigzbLs0+k8F67P2uz58CaKl2L99lqoWh3I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dWzhX7jXZp8yF7WYWROCXbuMgY8iMd5CAp4e2Rvr71sY7LZyx
-	ieHO1Q6JLMfXt3+NCQDDYFGjDyKL2D/xUVRovYBbhzyC6+CQmbn7CDNGvB+4iH71/JwOuKZOSfC
-	0xISdjfiFXwOBlwgEJWF4voCiTr8tVkiTEaWd3kUF
-X-Gm-Gg: AZFdTZfYEEA/QE0h5Qb6hvVarKvsLox1Semjxg2nxh8jKtA94vrTJcMKMXOvW1lhCu2
-	OjSQ4d8uzXEwHiHnBqNkupaAD5V2fhJqnQB2wFHi64Y0E74dYxrfRLSiLlB/T8TaRdkpQdBbddk
-	fp4g4oSKKpBOgBC9bu0RLynU3oEJXm2Do2attyp9zcjN2EkCXGioY15TJwFGS+djMJZNeGNMY9r
-	3l4WlqHHn3E5ZVtlW23miSCC+U7kTZx99D4bG4tq5tJv1Vknm6+Kxd/xWvGu4emIV1iC/5NcztB
-	zQGeW8UDKFF7ojppN7nlpeILdDatECur3AGz/UeLMrp42Jt0wJ9jzDDy+f6mW5/HFT1XPvRrWIE
-	gsqn/UJHLs/M4FTaf56Ik/JydHAN+xBFxzRdpENVz+iNO1i0WvA4/nEfF65g8XEZW++m2J6x9Oy
-	MfRxBHy+pOA2rh
-X-Received: by 2002:a05:690e:c88:b0:67d:aba0:65be with SMTP id
- 956f58d0204a3-6802db0e4a2mr2065765d50.39.1796899627919; Thu, 10 Dec 2026
- 02:47:07 -0800 (PST)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=FmcyD5y3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=45PX/Yur1U6LGBU03ydM0ngvzIIztVaLqNdLcOF6p8Y=; b=FmcyD5y3oWAP2Xvg2rTWFAVyFE
+	zyoNGa8ToosgW+4dU+03QxOtbB4NPo/5Ji6ru8pGUxN9p7N2Fj3ZmOZ052h7aHdqbsBltWclQ3KKe
+	nA85rGtVTZcOB8sn5jiongvC/PS9GEyQJENe3wdCQ3IYLvLvVxnCxOAy6gWJTdS5dBuUmdASDnMgq
+	z1DXFjlCCfFP/DiegjXfzAGfCj0W+56NMSkzjb9v4SK9HUwdVPgHdQRjniHHVs9ud37ONzRTlSs3i
+	X2uA/FJbVqGQ+z9daQeeG7hjEUz3AKk3iyrMOrOk4z5IQ68W/KpcR3bu8J/SYEyVgQ2L9eB6fbp66
+	oxk7qvTHBuEdk4gn5nhxCJfkaY+qteDet3UCKumG5RiJkIjrNe4FE7g3Wx66sAxVaCwGDHoIT1Rma
+	pl61ZuHcfPTxzkBGwXAU38Nc5IYWvQuugH6aGXFhzV0cmllRHKsh5VMvhwn6w0mb/Ki8x63BxrvrV
+	um0uLnKise144m12iWEv2Cr4;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xbbgD-00000001qHe-2pNg;
+	Thu, 10 Dec 2026 10:47:17 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>
+Cc: metze@samba.org,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Eduard Zateev <hackerowskiy@gmail.com>,
+	Aurelien Aptel <aaptel@nvidia.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v5 0/14] smb: client: don't sleep through reconnects and umount
+Date: Thu, 10 Dec 2026 11:46:58 +0100
+Message-ID: <cover.1796897634.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,76 +74,308 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796421357.git.bvanassche@acm.org> <191260628fd9444b1e3ed202cdd1ef52eefe4ec5.1796421357.git.bvanassche@acm.org>
-In-Reply-To: <191260628fd9444b1e3ed202cdd1ef52eefe4ec5.1796421357.git.bvanassche@acm.org>
-From: Marco Elver <elver@google.com>
-Date: Thu, 10 Dec 2026 11:46:29 +0100
-X-Gm-Features: Aa3M54pV_ucPPf6ONh_QQJjKd6gTdpok27s9EHSXO7DwH2AAw8ds-FH-4okHxjc
-Message-ID: <CANpmjNPEiQrANcfb5Tjjnj8Rv2hCUKQ1XzRi3EO490WRofxKMg@mail.gmail.com>
-Subject: Re: [PATCH 2/2] locking/rwlock: Report lock acquisition in non-debug do_raw_*_trylock()
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>, 
-	linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, 4 Dec 2026 at 22:58, Bart Van Assche <bvanassche@acm.org> wrote:
->
-> Report lock acquisition explicitly in the !CONFIG_DEBUG_SPINLOCK
+Hi Paulo, hi Namjae,
 
-"Report"? What I see below is a no-op acquire. I'd say s/Report lock
-acquisition/Fake acquire/ or such.
+these remove fixed sleeps from the client's reconnect and shutdown
+paths, which delayed e.g. an umount after the server or the local
+address went away.
 
-> definitions of do_raw_{read,write}_trylock() instead of using
-> __no_context_analysis. This allows the compiler to verify that the
-> function bodies match their __cond_acquires*() annotations and matches
-> do_raw_spin_trylock() in include/linux/spinlock.h.
+The first five patches fix the lifetime of struct TCP_Server_Info,
+which the rest relies on: since commit 482c117c6dbe ("smb: client:
+hold server info until cifsd exits") only the session side and the
+cifsd thread hold references, so cifsd frees the struct at the end
+of clean_demultiplex_info() while in-flight requests may still use
+it, which the 46 second sleep only made unlikely:
 
-It doesn't buy all that much, given __acquire* is not saying anything
-about the runtime state; it's slightly better than
-__no_context_analysis, and consistent with the other stuff.
+  - Don't add a decrypted mid back to pending_mid_q while the server
+    is exiting, clean_demultiplex_info() may already have completed
+    the pending mids, so nobody would complete it.
 
-> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+  - Convert the references to a kref with get/put helpers.
 
-Anyway, it's a little cleaner, so:
+  - Let every mid hold a server reference, and compound_send_recv()
+    and cifs_call_async() one across the whole request.
 
-Reviewed-by: Marco Elver <elver@google.com>
+  - Let the decrypt offload work hold one, it uses the server before
+    it owns a mid.
 
-> ---
->  include/linux/rwlock.h | 16 ++++++++++++----
->  1 file changed, 12 insertions(+), 4 deletions(-)
->
-> diff --git a/include/linux/rwlock.h b/include/linux/rwlock.h
-> index 396eb022bbd1..beae43c4655c 100644
-> --- a/include/linux/rwlock.h
-> +++ b/include/linux/rwlock.h
-> @@ -39,17 +39,25 @@ extern int do_raw_write_trylock(rwlock_t *lock) __cond_acquires(true, lock);
->  # define do_raw_read_lock(rwlock)      do {__acquire_shared(rwlock); arch_read_lock(&(rwlock)->raw_lock); } while (0)
->  static inline int do_raw_read_trylock(rwlock_t *rwlock)
->         __cond_acquires_shared(true, rwlock)
-> -       __no_context_analysis
->  {
-> -       return arch_read_trylock(&(rwlock)->raw_lock);
-> +       int ret = arch_read_trylock(&(rwlock)->raw_lock);
-> +
-> +       if (ret)
-> +               __acquire_shared(rwlock);
-> +
-> +       return ret;
->  }
->  # define do_raw_read_unlock(rwlock)    do {arch_read_unlock(&(rwlock)->raw_lock); __release_shared(rwlock); } while (0)
->  # define do_raw_write_lock(rwlock)     do {__acquire(rwlock); arch_write_lock(&(rwlock)->raw_lock); } while (0)
->  static inline int do_raw_write_trylock(rwlock_t *rwlock)
->         __cond_acquires(true, rwlock)
-> -       __no_context_analysis
->  {
-> -       return arch_write_trylock(&(rwlock)->raw_lock);
-> +       int ret = arch_write_trylock(&(rwlock)->raw_lock);
-> +
-> +       if (ret)
-> +               __acquire(rwlock);
-> +
-> +       return ret;
->  }
->  # define do_raw_write_unlock(rwlock)   do {arch_write_unlock(&(rwlock)->raw_lock); __release(rwlock); } while (0)
->  #endif
+  - Let a channel hold a reference of its primary server struct.
+
+Eduard: these build on your commit, which is already in mainline and
+stable, the session side and cifsd remain holders as before.
+
+The rest:
+
+  - The reconnect loops slept 3 seconds between attempts, also when
+    the server was already exiting; wait on server->response_q
+    instead.
+
+  - clean_demultiplex_info() slept 46 seconds if mids were still
+    pending; wait until they are gone instead (with the same maximum).
+
+  - Add cifs_server_wait_for_exit_ms() and use it for the retry and
+    RFC 1002 sleeps in the demultiplex thread. The two 125 ms sleeps
+    in clean_demultiplex_info() stay.
+
+  - cifs_pick_channel() returns the channel server with a reference,
+    which the callers drop when they are done with it, netfs read and
+    write subrequests when they are freed. Before, nothing but the
+    srv_count of the session held the channel server, so a channel
+    removed during a request could be freed while the request still
+    used it.
+
+  - The replay back-off uses cifs_server_wait_for_exit_ms() on that
+    referenced server instead of msleep(), so it ends once the server
+    is exiting.
+
+  - SMB Direct connections ignored the srcaddr= mount option, bind
+    the smbdirect socket to it like the TCP connect does, and let
+    smbdirect fail a connect from an address of another family with
+    -EAFNOSUPPORT like TCP. A srcaddr= without an RDMA device now
+    fails with -ENODEV instead of being ignored. As the bound cm_id is
+    attached to an RDMA device before the connect, the initial
+    rdma_cm handler of smbdirect must not let the rdma_cm free it on
+    a device removal anymore.
+
+  - Soft mounts give up waiting for the reconnect once the next
+    reconnect attempt failed with a local error (e.g. the address was
+    removed: -ENETDOWN, -ENODEV, -EAFNOSUPPORT, -EPERM, or
+    -EADDRNOTAVAIL, -ENETUNREACH, -EHOSTUNREACH, -EACCES if there is
+    no usable route to the server) instead of 10 seconds per target;
+    short outages like a server restart or ICMP errors from a router
+    on the way still keep waiting.
+
+The long fixed sleeps in the reconnect, exit and replay paths are gone
+for all transports. Giving up early on local errors doesn't depend on
+the transport either: the classification only looks at the error of
+the failed reconnect attempt and at the local routing table for the
+server's IP address, and smbdirect passes the rdma_cm status of a
+failed connect through like the TCP connect does. For SMB Direct the
+route check is only an approximation, it uses the inputs of the TCP
+connect, iWARP uses port 5445 instead.
+
+Not addressed here, possible follow-ups:
+
+  - Since every mid and request holds a server reference,
+    clean_demultiplex_info() wouldn't need to wait for pending_mid_q
+    to drain at all anymore, which would also remove the wakeup and
+    barrier on every mid removal. I kept the wait, it still gives
+    in-flight requests the chance to complete normally.
+
+  - Each request now does at least 4 atomic operations on the shared
+    server reference count (2 + 2 per mid of a compound), which could
+    matter for many CPUs doing small I/O to one server. The reference
+    count is in the cacheline that is written for each request anyway
+    (credits, in_flight, req_lock), but taking the mid reference only
+    when a mid is handed off (cancelled or async) or a percpu_ref
+    would reduce the number of atomic operations. Together with that,
+    __cacheline_group_begin()/__cacheline_group_end() around the
+    read-mostly fields and the fields written for each request, with
+    CACHELINE_ASSERT_GROUP_MEMBER() checks, could keep that layout from
+    being broken by later changes.
+
+  - The replay back-off is still open-coded at about 25 places,
+    like the msleep() it replaces, just calling
+    cifs_server_wait_for_exit_ms() now. Folding it into
+    smb2_should_replay() would be a cleanup on its own.
+
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Testing: on our RDMA test setup (TCP and SMB Direct over rxe, mlx5 and
+irdma with RoCEv2, and siw, cxgb4 and irdma with iWARP, against ksmbd)
+soft mounts give up after the next failed reconnect for an unreachable
+or prohibit route and a cgroup BPF program denying the connect (IPv4
+and IPv6), and keep waiting about 10 seconds for a stopped ksmbd, ICMP
+errors from the server and a local firewall REJECT. Mounts with
+srcaddr= work over SMB Direct and fail for an address without RDMA
+device, removing the address or setting the link down lets an umount
+finish after the reconnect failed, killing the processes with pending
+mounts and reconnects works, and ksmbd restarts under I/O reconnect as
+before. xfstests show no new failures over any of them. With siw the
+cases with a removed address, a down link or a blocked route need
+"RDMA/siw: abort the connection if data stays unacknowledged for 4
+seconds", a siw fix for linux-rdma, which isn't posted yet, otherwise
+siw only notices the broken connection after about 2 minutes. The DFS
+part of patch 12 wasn't tested, there's no DFS setup there. v4 passed
+the same tests again on the base below, v5 only restructures patch 4.
+
+Changes in v5:
+
+  - Patch 4: the decrypt offload work drops its server reference in a
+    new wrapper work function smb2_decrypt_offload_work() instead of
+    at the end of smb2_decrypt_offload(), so that the patch also
+    applies with the switch of cifs to a bvecq in linux-next. The
+    behavior doesn't change.
+  - Rebased on the smbdirect patches of ksmbd-for-next, which are now
+    based on v7.4-rc6.
+
+Changes in v4:
+
+  - Patch 9: smbdirect_connect() and smbdirect_socket_listen() now
+    check the error and the status, change the status and replace the
+    initial rdma_cm handler under the handler lock, which closes the
+    remaining window v3 left for a separate change. An event that
+    arrives after the handler was replaced is recorded by the new
+    handler, smbdirect_connect_resolve_addr() and
+    smbdirect_socket_listen() return that error instead of -EINVAL or
+    success. This needs smbdirect_socket_set_status() from
+    ksmbd-for-next, so v4 is based on it.
+  - Patch 13: the __free() variables are declared in the if blocks
+    where they get their value, as include/linux/cleanup.h recommends.
+
+Changes in v3 (thanks to the review by Sashiko):
+
+  - Patch 2: move obj_refs out of the read-mostly cacheline with
+    tcpStatus, ops and vals, which cifsd reads for every received
+    PDU, into the 4 byte hole after req_lock, next to credits and
+    in_flight, which are written for each request anyway. The size of
+    struct TCP_Server_Info doesn't change.
+  - Patches 6, 7 and 8: the Fixes tags point to the 2005 commits that
+    replaced the interruptible sleeps of Linux-2.6.12-rc2, which the
+    SIGKILL of cifsd ended, with msleep(), instead of Linux-2.6.12-rc2.
+  - New patch 9: the initial rdma_cm handler of smbdirect cleared the
+    cm_id and returned -ESTALE, which lets the rdma_cm free it. With
+    the bind of patch 11 a device removal can arrive before the
+    connect, so keep the cm_id and record the error instead.
+  - Patch 10: Fixes: d1f187656797, which added smbdirect_connect().
+  - Patch 12: a native IPv6 srcaddr with an IPv4-mapped server address
+    counts as missing route, and a link-local srcaddr is checked on
+    the device of its scope id, which is also the output interface.
+  - New patch 13: v2 waited in the replay back-off on the channel
+    server from cifs_pick_channel(), which had no reference, so a
+    channel torn down at the same time could be freed while waiting on
+    its response_q. cifs_pick_channel() now returns it with a
+    reference, which also covers all other users of the channel
+    server.
+  - Patch 14 (was patch 9 in v2): unchanged apart from the commit
+    message, moved on top of patch 13, which it needs.
+
+Changes in v2 (thanks to the reviews by Sashiko and Claude):
+
+  - New patch 1: a decrypted mid added back while the server exits
+    was never completed.
+  - New patches 2-5: the wakeup in "smb: client: wait for pending
+    mids instead of sleeping 46 seconds" (now patch 7) let cifsd free
+    the server while the waking request still used it. The race
+    already existed with the 46 second sleep, the new patches fix it.
+  - Patch 6: the wait between reconnect attempts is a helper used by
+    both reconnect loops.
+  - Patch 7: add a barrier between removing the mid and checking for
+    CifsExiting, so that cifsd can't miss the wakeup, and also wake up
+    cifsd when __smb2_find_mid() removes the last mid, e.g. from
+    smb2_decrypt_offload().
+  - Patch 8 ("smb: client: add cifs_server_wait_for_exit_ms()"): also
+    Fixes: 665e18794804, which added the sleep after a negative
+    RFC 1002 session response, and a note why it carries the Fixes tag
+    of the replay back-off patch. The reconnect loops keep the wait
+    of patch 6, which also ends when another reconnect succeeded.
+  - Patch 9: only record the shared back-off of a write retry pass if
+    it wasn't ended early because the server of the subrequest is
+    exiting, and let the reopen retry back off on the primary server
+    of the session, not on the channel of the subrequest.
+  - New patches 10 and 11: let SMB Direct connections use srcaddr=,
+    so that the route check of patch 12 looks at the address actually
+    used, smbdirect returns -EAFNOSUPPORT for a srcaddr= of another
+    family.
+  - Patch 12: -EADDRNOTAVAIL, -ENETUNREACH, -EHOSTUNREACH and -EACCES
+    only count as a local error if a route lookup to the server fails,
+    with the same inputs as the TCP connect, as they also come from
+    ICMP errors of a router on the way. A removed IPv6 srcaddr is
+    checked explicitly, as the IPv6 route lookup doesn't. The counter
+    is an atomic_t, as SMB1 also reconnects from a request. IPC tcons,
+    e.g. the one used for DFS referrals, keep waiting as before.
+    -EAFNOSUPPORT (e.g. IPv6 disabled) and -EPERM (a cgroup BPF
+    program denied the connect or bind) are local errors as well. For
+    DFS a reconnect attempt only counts as failed locally if all
+    targets failed locally.
+
+v4: https://lore.kernel.org/linux-cifs/cover.1796819475.git.metze@samba.org/
+v3: https://lore.kernel.org/linux-cifs/cover.1796592506.git.metze@samba.org/
+v2: https://lore.kernel.org/linux-cifs/cover.1796391093.git.metze@samba.org/
+v1: https://lore.kernel.org/linux-cifs/cover.1796142565.git.metze@samba.org/
+
+As discussed for v4, the series should go through cifs-next, Namjae,
+please review the smbdirect patches 9 and 10. Patch 9, and with it
+patch 11, needs smbdirect_socket_set_status() and 869dfd99deef ("smb:
+smbdirect: don't let the connection setup overwrite a teardown status")
+from ksmbd-for-next, which Namjae will send upstream with the other
+smbdirect patches, so cifs-next needs them before this series.
+
+Base: the smbdirect patches of ksmbd-for-next up to 0d62f9f0148d
+("smb: smbdirect: don't warn if a teardown races with the connection
+setup") on top of e844957d87c0 ("Merge tag 'nfsd-7.4-3' of
+git://git.kernel.org/pub/scm/linux/kernel/git/cel/linux") in mainline,
+listed as prerequisite-patch-id below.
+
+Stefan Metzmacher (14):
+  smb: client: don't add a decrypted mid back to an exiting server
+  smb: client: use kref for the TCP_Server_Info object references
+  smb: client: let in-flight requests hold a TCP_Server_Info reference
+  smb: client: let the decrypt offload work hold a TCP_Server_Info
+    reference
+  smb: client: let channels hold a reference of the primary server
+    struct
+  smb: client: stop waiting between reconnect attempts once the server
+    exits
+  smb: client: wait for pending mids instead of sleeping 46 seconds
+  smb: client: add cifs_server_wait_for_exit_ms()
+  smb: smbdirect: don't let the initial rdma_cm handler free the cm_id
+  smb: smbdirect: fail a connect from another address family
+  smb: client: let SMB Direct connections use the srcaddr= mount option
+  smb: client: soft mounts only wait until a reconnect attempt failed
+    locally
+  smb: client: let cifs_pick_channel() return the channel server with a
+    reference
+  smb: client: use cifs_server_wait_for_exit_ms() for the replay
+    back-off
+
+ fs/smb/client/cached_dir.c    |   6 +-
+ fs/smb/client/cifsglob.h      |  14 +-
+ fs/smb/client/cifsproto.h     |  25 +++
+ fs/smb/client/connect.c       | 317 ++++++++++++++++++++++++++++++++--
+ fs/smb/client/file.c          |  46 +++--
+ fs/smb/client/link.c          |   6 +-
+ fs/smb/client/misc.c          |  48 ++++-
+ fs/smb/client/smb1transport.c |   2 +
+ fs/smb/client/smb2inode.c     |  17 +-
+ fs/smb/client/smb2ops.c       |  57 ++++--
+ fs/smb/client/smb2pdu.c       | 147 ++++++++++------
+ fs/smb/client/smb2transport.c |   2 +
+ fs/smb/client/smbdirect.c     |  16 ++
+ fs/smb/client/transport.c     | 116 +++++++++++--
+ fs/smb/smbdirect/accept.c     |  10 +-
+ fs/smb/smbdirect/connect.c    |  57 ++++--
+ fs/smb/smbdirect/listen.c     |  24 ++-
+ fs/smb/smbdirect/socket.c     |  33 +++-
+ 18 files changed, 779 insertions(+), 164 deletions(-)
+
+
+base-commit: e844957d87c06463e4a63eae5a2544b9fec88b31
+prerequisite-patch-id: 445a4a9adb6fc3c8da8f5359aff6f229d03cca48
+prerequisite-patch-id: b09d3f31f684b5c0460b9ba5bd9e0dd9ec33e2da
+prerequisite-patch-id: e417f3740cb627be9a8d66debe45ee8c7c7d2534
+prerequisite-patch-id: aef6fd4a58bb032ae6ef86bebe238a1183638edb
+prerequisite-patch-id: 24c20e00c7eab467aef640211e01323e3fcc45e6
+prerequisite-patch-id: ca6ee9fb098f213ae9aa82855ec8887c7457b4e1
+prerequisite-patch-id: 45194aa8ab16b9a9d5de901f6849c8c6805ea9e5
+prerequisite-patch-id: c18954df75b224b8aa82617dd6488df9a4f4f193
+prerequisite-patch-id: 9007904ce10ae447358836f94183531296b41431
+prerequisite-patch-id: f8df51aba36024fa177d7e3ad88bbbc87b63708f
+prerequisite-patch-id: 68eb5882490c284b402e9594809282dd8eba0268
+prerequisite-patch-id: 1299a811431976c46ffe86da1be2682068bc627f
+prerequisite-patch-id: 697b1b76668d72c6172573d25701ce9e430148c0
+prerequisite-patch-id: 61084c768ae8413b0bba3c0c9ab2c5768c75dc81
+prerequisite-patch-id: 25e8c03dc1f34039902ad058c5e11bea0004655c
+prerequisite-patch-id: 43c1bff6145d75a22235c475a6eebcddfd8f1c99
+prerequisite-patch-id: aa751c2daf2e1221221b8eda8ddedde412c5b2fc
+prerequisite-patch-id: 11afbe62fc47b8232e73970dddeaf9f5bdb661bb
+prerequisite-patch-id: 42a00bac184e5dec978d3c60383de0dfb94f8431
+prerequisite-patch-id: 9f53514ecddf0f346f5fdc37a4dff0e63e09335d
+-- 
+2.43.0
+
