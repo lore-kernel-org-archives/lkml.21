@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918804;
-	b=MFF4yuq32qyPGE3xXFzLdfHZERe0wkHk+bU+SuXJvd6BMkya6y2OEqKOTdtPchLz4gsZ
-	 DJ+RhV6OjXz2zLloMMNDsfsWEsY0v2AMgRHqQGD3OZFtA2VPIPpvBqb4GgGVXGwH6fjZ+
-	 nYnsuAEemIGd6JTcnKYS+X+iVupIX2T7srHeOvZ18LZyvEg8SouvEm/EbPOyIJEKHZW3y
-	 VV5gFTbi9RRpa73SF2IYhJwreEJ+xyTGWJyT8d5QzSVhmNUTBQRLBajKQ9JktIrscpd3I
-	 Wi+AVPQlfss0rWu94sg5MyDJilG1pQowtB9JWooQGbnLCqeNc+jyhM3WvqCJsBwxQHA==
+	t=1796918803;
+	b=FYOWFRHSpmQwCKqNbP3XG853qTu9Qgzhz2L5QmOyoa2KVWhsIRoLuERy4gvR91ZVu55M
+	 dodcn5g4cWsEp6MEJj9rXgien66OxBqD7P7nMLa9RknS+N8/5Td1lQbVC+JMhJuTPvoVL
+	 7U/shKUi7jsqV5sw4mM+Qo6qlKgMGj3CTzcRdWBzu9RGxuJ0LHxKmQxJexM+vN+NSGHrg
+	 c/ZxT8IQxNbglyq+ZCxUXPJn1txH0ST2RL8WjbxGlUxIsJPy/NUJkGxcBSL7H6FZet0Jp
+	 lOkpF2HGHlGRME0rgBaVDR78kBPRVlC+83+3UAkcRmOTck6QPfYFfW7foDJ0JFmOdyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918803;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=tf+ZInD6K7feCilltjNEg5ydRgLJLFjxGJl2WnPv/sQ=;
-	b=JsXsq5hCfuXiSCatFKZT4RUMr31zRLYkr0Q4Z4m6U6ScyFSEfO1fQ1DMfS0L6nnmucNX
-	 Obox+rDsiDxSoeXMaLVHGwlzGVKncBYjI1g0cBlmrFGKF+axOo55jh3asyrvqSYDhDBfn
-	 RJOYFyFnhBJMJ0gWn9FRKCB9A4k1n6pmka2D4Rp08YpVoExtTDNJllS2tkbhkzV7ibQwo
-	 FooRZC/3apB5YnYs7+vq5Dh7e1j0o5MSnRRNzqTUc+WehQKTQ72hbqN2J7EoYsQBHA8ku
-	 c/BiHagO8aLua2966Mg9qErZ2gxB+nWE/cyD/aUhx3wsGvS0iN88rD3wmqdeVm/4sHA==
+	bh=pCkuwMcbNbLoaIN40IA6q+sEbr6PRl3w1fuemWN7ETw=;
+	b=BrFEayv3a+W6MF8R3qWZuLheQ+ArhQHjdNH2JQ2qrqZ5yuhe1dDhRz6D1YUZLbyzpHbD
+	 OxZxxup+BchWU/IjV2gCoIk2RhZ3D3o12jQ81V7wgU8wAplgsRg0RheA8PZK664Zv4u79
+	 rWHHqKejDENWfSetn71ymq9RPujGRt3s3nai+XKQVRV/Kvu3C99Zv7Vu/JswXkvaLTl7f
+	 JruJKbEyQ3JMJRyLMF9t0TLhnTA61c9cfV0bnBwjW89/C4m0+oc3zs6rjTVf76UIFdETS
+	 w0agzVsT5Ms1WHEI8gNrguOxORdzRJx+TbyO/3OzuqnaZQxcRqKbOi0ku27Hc8PmVHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPxrx0mm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTfb7hnu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC367606A31D;
-	Thu, 10 Dec 2026 16:06:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lPxrx0mm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCC031F0092B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67D46606A31A;
 	Thu, 10 Dec 2026 16:06:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nTfb7hnu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ACAB1F00936;
+	Thu, 10 Dec 2026 16:06:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918804;
-	bh=tf+ZInD6K7feCilltjNEg5ydRgLJLFjxGJl2WnPv/sQ=;
+	s=k20260515; t=1796918803;
+	bh=pCkuwMcbNbLoaIN40IA6q+sEbr6PRl3w1fuemWN7ETw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lPxrx0mmak1aANhRNBtA7jc+RYe5FFz+37L/8Ke4C8zZkrdXOpoTomoSMCywhB6nR
-	 S0PJCwuPvQsqLONWcFNhgTJOhZEIh+pnmVl2ef7j/7usstF/TiwfGh+u5Z6nZZngrO
-	 DlKsxo5LiD3pQIJ8WSNQXuQWN5x3PCq3s0o0S68/+0AF+qoUYCrq5pptFs3MFrfLtD
-	 aBkq/VguF59mnTvHHMCmRnMF1nlL3FIVC5wl9aoVDSsvrp1DHuWbrgjXNVTmF9PAA6
-	 Va2LxzWiiAQsxYRINsNNr49nIZ/TE2ZwKXGPnpJ22sDqOJYxu8d05q/RycEuWbPeZs
-	 vLbPi2QOTDwHA==
-Subject: Re: [PATCH net v6 09/10] net: au1000: keep the MAC stopped until the
- PHY link is ready
+	b=nTfb7hnuuB+j51QRR+FkihXQ/ALTRZTKNE+LBLUTPGg0Btf2aJD6P/JlNQbNwHtN0
+	 iw0wQfhh5C7OmJyba6N1CQP7Ee8o9lKq49oDjrjobAcpFYMfffCii7naYUHcBcscxX
+	 3irwlD04MMJ2ZdwA7CYwNVr+ER9nWpKWuxgOl5hrQF6e4t7ws7PiWiFQNeZ5JoUYgr
+	 0e/64Pd+krte3hGVN2GAJx1uaJ4MmEjB1CnM5JwpyYe9qcnM6JSoyt0jG9Pk8+FGGw
+	 TQZWBilExhdHRYUSzNHamFFdC83qmTxu4AB0xx4MmabIia3mhEVYo2hC50HBwm07hH
+	 ss8YVmLukZkBA==
+Subject: Re: [PATCH net v6 07/10] net: au1000: restore RX buffer addresses
+ when restarting the MAC
 From: netdev-bot+sashiko@kernel.org
 To: f.fainelli@gmail.com
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  runyu.xiao@seu.edu.cn, mmyangfl@gmail.com, hvr@gnu.org,
  danny.kukawka@bisect.de, mugunthanvnm@ti.com, sebastian.hesselbarth@gmail.com,
  linux-kernel@vger.kernel.org, manuel.lauss@gmail.com
-Date: Thu, 10 Dec 2026 16:06:43 +0000
-Message-ID: <179691880335.3148.188934591645161063@kernel.org>
-In-Reply-To: <20261208010448.2916600-10-f.fainelli@gmail.com>
-References: <20261208010448.2916600-10-f.fainelli@gmail.com>
-X-sashiko-severity: High
+Date: Thu, 10 Dec 2026 16:06:41 +0000
+Message-ID: <179691880169.3148.9312202079797695739@kernel.org>
+In-Reply-To: <20261208010448.2916600-8-f.fainelli@gmail.com>
+References: <20261208010448.2916600-8-f.fainelli@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,196 +67,81 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Self-deadlock in au1000_suspend_failed_phy()
-  (drivers/net/ethernet/amd/au1000_eth.c:935-948).
-- [Medium] au1000_suspend() and au1000_resume() each sample
-  netif_running() in a separate rtnl_lock() section and assume it has…
-- [Low] net: au1000: direct mutation of internal phydev->suspended field
+- [Low] In au1000_init() (drivers/net/ethernet/amd/au1000_eth.c, lines
+  726-728), the new RX descriptor reload passes…
 
 --
 
-net: au1000: keep the MAC stopped until the PHY link is ready
+net: au1000: restore RX buffer addresses when restarting the MAC
 
-This patch keeps the au1000 MAC RX/TX disabled until phylib reports
-link-up. It also resumes the PHY synchronously in au1000_open() before the
-MAC is initialized. Finally, it adds system sleep callbacks that manage PHY
-power from the MAC driver, marks every PHY on the MDIO bus as MAC-managed,
-and adds recovery for failed PHY initialization or resume.
+This commit changes au1000_init() to reload each RX descriptor's buffer
+address from rx_db_inuse before setting RX_DMA_ENABLE. Without it, the
+address left behind by the MAC DMA engine is reused after a close and
+reopen. That can make a receive start partway through its buffer and
+overwrite memory past the allocation.
 
 > diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-> index ec28ed33bf698..8e769e469fd1a 100644
+> index ea2766343d518..ec28ed33bf698 100644
 > --- a/drivers/net/ethernet/amd/au1000_eth.c
 > +++ b/drivers/net/ethernet/amd/au1000_eth.c
-
-[ ... ]
-
-> @@ -916,8 +932,24 @@ static irqreturn_t au1000_interrupt(int irq, void *dev_id)
->  	return IRQ_RETVAL(1);
->  }
+> @@ -724,7 +724,8 @@ static int au1000_init(struct net_device *dev)
 >  
-> +static void au1000_suspend_failed_phy(struct net_device *dev)
-> +{
-> +	struct phy_device *phydev = dev->phydev;
-> +	int ret;
-> +
-> +	/* Initialization or resume may have powered up the PHY before failing. */
-> +	mutex_lock(&phydev->lock);
-> +	phydev->suspended = false;
-> +	ret = phy_suspend(phydev);
-> +	mutex_unlock(&phydev->lock);
+>  
+>  	for (i = 0; i < NUM_RX_DMA; i++)
+> -		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
+> +		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
+> +		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
 
 [Severity: Low]
-This helper writes phydev->suspended directly from the MAC driver.
-As far as I can tell, no other Ethernet MAC driver does that. The
-field is only updated inside phylib, by phy_init_hw(), phy_suspend(),
-__phy_resume() and genphy_soft_reset().
+This isn't a bug, but should this be a plain store rather than writel()?
 
-Forcing the flag to false only to defeat the early return in
-phy_suspend() ties au1000 to phylib's internal suspend bookkeeping
-and to its locking rules. That coupling is also why the helper takes
-phydev->lock around phy_suspend() above. If phylib later changes how
-it tracks suspended, for example on a failed phy_init_hw() or
-__phy_resume(), this driver will silently go out of sync.
+The rx_dma_ring[] pointers are declared without __iomem in
+au1000_eth.h:
 
-The rest of the series does not change this code.
+    struct rx_dma *rx_dma_ring[NUM_RX_DMA];
 
-A failed phy_init_hw() or phy_resume() can leave the PHY powered
-while phydev->suspended still says it is powered down. Isn't that a
-phylib problem that every MAC driver could hit? Would it be better to
-fix the bookkeeping in those phylib error paths, or add a phylib
-helper for this case, rather than open-coding it here?
+au1000_setup_hw_rings() also casts the __iomem away from the ioremap()ed
+macdma base when it fills them in:
 
-[Severity: High]
-Can this deadlock on phydev->lock?
+    aup->rx_dma_ring[i] = (struct rx_dma *)
+        (tx_base + 0x100 + sizeof(struct rx_dma) * i);
 
-Once suspended is cleared, phy_suspend() goes on to call phy_may_wakeup().
-If the PHY does not use driver-model wakeup, that path takes the same
-mutex again:
+So &aup->rx_dma_ring[i]->buff_stat is a plain u32 *. The MIPS writel()
+takes a volatile void __iomem *, which means make C=1 will report a new
+"different address spaces" warning on this line.
 
-au1000_suspend_failed_phy()
-  mutex_lock(&phydev->lock)
-  phy_suspend()
-    phy_may_wakeup()
-      phy_drv_wol_enabled()
-        phy_ethtool_get_wol()
-            if (phydev->drv && phydev->drv->get_wol) {
-                mutex_lock(&phydev->lock);
+Every other access to the RX buff_stat register uses a plain dereference.
+That includes the rx_head read a few lines above in au1000_init(), the
+&= ~0xf in au1000_reset_mac_unlocked(), and the initial load in
+au1000_probe(). It also includes the au1000_rx() reload that the commit
+message says this change matches:
 
-For example, the SMSC LAN874x entries in drivers/net/phy/smsc.c set
-.get_wol = lan874x_get_wol and never call device_set_wakeup_capable().
-The LAN83C183 driver used in the MTX-1 testing has no .get_wol, so this
-would not show up on that board.
+    prxd->buff_stat = lower_32_bits(pDB->dma_addr) | RX_DMA_ENABLE;
 
-This helper runs from the err_reset paths in au1000_open(), which holds
-RTNL via ndo_open, and in au1000_resume(), after rtnl_lock(). If
-phy_init_hw() or phy_resume() fails, the task would hang with RTNL held.
-In the resume case, system resume would also never complete.
+The rest of the series keeps this writel(), so at the end of the series it
+is still the only accessor-based access to rx_dma_ring.
 
-The rest of the series does not change this code.
+On Alchemy, writel() works out to a native 32-bit store plus a barrier.
+The value written is correct on both endiannesses, so there is no runtime
+effect.
 
-phylib calls phy_suspend() without holding phydev->lock, for example in
-_phy_state_machine_post_work(). Could this helper hold the lock only around
-the suspended bookkeeping and call phy_suspend() after unlocking?
+Would it be more consistent to write this the same way as au1000_rx()?
 
-> +	if (ret)
-> +		netdev_warn(dev, "failed to suspend PHY after setup error: %d\n",
-> +			    ret);
-> +}
+    aup->rx_dma_ring[i]->buff_stat =
+        lower_32_bits(aup->rx_db_inuse[i]->dma_addr) | RX_DMA_ENABLE;
 
-[ ... ]
+The other option would be to mark the ring pointers __iomem and use
+readl()/writel() for every access.
 
-> @@ -969,9 +1018,91 @@ static int au1000_close(struct net_device *dev)
-
-[ ... ]
-
-> +static int au1000_suspend(struct device *device)
-> +{
-> +	struct net_device *dev = dev_get_drvdata(device);
-> +	struct au1000_private *aup = netdev_priv(dev);
-> +	unsigned long flags;
-> +	int ret = 0;
-> +
-> +	rtnl_lock();
-> +	if (netif_running(dev)) {
-
-[ ... ]
-
-> +	} else if (dev->phydev) {
-> +		ret = phy_suspend(dev->phydev);
-> +	}
-> +
-> +	/* The final PHY MDIO access may have enabled the MAC clock. */
-> +	au1000_reset_mac(dev);
-> +out:
-> +	rtnl_unlock();
-> +	return ret;
-> +}
-> +
-> +static int au1000_resume(struct device *device)
-> +{
-> +	struct net_device *dev = dev_get_drvdata(device);
-> +	struct au1000_private *aup = netdev_priv(dev);
-> +	unsigned long flags;
-> +	int ret = 0;
-> +
-> +	rtnl_lock();
-> +	if (!netif_running(dev)) {
-> +		/* Open will restore PHY configuration before starting the MAC. */
-> +		netif_device_attach(dev);
-> +		goto out;
-> +	}
-
-[ ... ]
-
-> +	au1000_init(dev);
-> +	enable_irq(dev->irq);
-> +	if (dev->phydev)
-> +		phy_start(dev->phydev);
-
-[Severity: Medium]
-Can au1000_resume() safely assume that netif_running() still matches what
-au1000_suspend() saw?
-
-The two callbacks take rtnl_lock() separately. When the interface is down,
-au1000_suspend() does not call netif_device_detach(), so
-__LINK_STATE_PRESENT stays set.
-
-Something could open the interface while the system is asleep. That could
-be userspace with CONFIG_SUSPEND_FREEZER=n, or a non-freezable kernel
-context calling dev_open(). The netif_device_present() check in
-__dev_open() would not block the open. au1000_open() would then request
-the IRQ, run au1000_init() and leave the PHY in PHY_UP.
-
-au1000_resume() would then take the running branch over a live interface:
-
-au1000_resume()
-  phy_init_hw()    <- PHY soft reset under a running state machine
-  au1000_init()    <- MAC reset and ring re-init
-  enable_irq()     <- no matching disable_irq(), unbalanced enable WARN
-  phy_start()      <- state is not READY/HALTED, "called from state" WARN
-
-The running branch copes with a close during sleep through the PHY_HALTED
-check and netif_device_attach() in au1000_close(). The down branch does
-not seem to have an equivalent guard.
-
-Would detaching the netdev in the down branch as well, or recording which
-path au1000_suspend() took, close this window?
-
-> +	netif_device_attach(dev);
-> +	goto out;
-
-[ ... ]
+>  
+>  	wmb(); /* drain writebuffer */
+>
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208010448.2916600-1-f.fainelli%40gmail.com
