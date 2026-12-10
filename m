@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796896920;
-	b=nl1oQ992S2rDhywmcU548Zs7MfsfVZsOm/kjUHwhJgY2WE+NLAjEwVOMFzRmagxI4xz4
-	 8Gfna1i+fuNvRG+tMvNdpp6FHgvTB5VCmpjjjPjRPpd2/o4U2i8uB/DnhhOt1cM40Pz4c
-	 aP33zUn3v+Y8E1h0QnS4z80k1w0mXqbTcWtGvRzutErWildHVZSzzdbwKs23MfTDrg7SK
-	 jrUf7jMA+2G5VixG34KC9OORBgL9yMuar8zD1WGPn5vRoHL4199/pWexLFt3lGKTZ9+GV
-	 oDSPnZrPR5ZBxbZLyQq26+Qevf5a8oHIy4AezeAYa2KSLZYRWr7Scq95pcsPqIAIhZQ==
+	b=paiYb4APvh0r4LWU4C2cVngRZLfzTSnMA8rhgNkZOP+LS/Y8t6fLQmzUvB1WV3qFTakJ
+	 FTUmgVYTI4RqacrcX9fKB3jo1NTwZfxuS34yuBzl35UConMLCJ8zkuH0nf82zjiURhI9F
+	 2xDqLJeeLTfsTu7kQdN2hGViUIvhgmA0zGOgpqY50f/PQBipdlz62q+nN3kXEei5zE1xp
+	 eyrkijMqU9JZqNCP9aZ8EdyRs7pXyfk+7jsMeo6FOnFtUTDc+tEuQvALBs1B8wHyLPXQQ
+	 a/1+gkWX+FMSwz3HM2ypR5HpLP0wH2yBvl6W3rysGxw8FF8wUKQaQ4gO/CQFBvoos4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796896920;
 	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=9T8bTGiYqGQNgvkvfWinoXmuAlyZPzvVZZpUuEUEnWA=;
-	b=cYt1XJ7YnBnl3cM4DpgjlHC3xj+h98nCX7M5MDkM772rPIkKzYiNAjOr4qXODTRx+cYo
-	 Xt3kC5Zywcg2OxZGqLB0R/f0+sBu4Hmhwo8qDLyot2+BhhES7jEPS8uBjDcpijUr6vGcw
-	 Z9kLVqceN0FtJ52Bj9oCWpct7T8CqquigZan4OW1lBZrCCQQKIAueK3hr5EMM58qU3mQX
-	 kdpNXVMdtctMAg80G3H93WqhpLGyDLYw5AUNZZYOIU4cm9iUU9YLoprhG73wznzNqmozr
-	 wbJy4hk8sykpJk9xSe3ZrBHGZgTWmkcjISWFkdNKwbcVfEUZ+kRzhJiksxOqc7928lA==
+	bh=0RCasDK3oweCUHxXlZWJq7plMCNTIcKISny7caYRhwQ=;
+	b=UBUa1xo+YR7K+u8cpi9faLcHiN1m3BWOngrCnoIjOXEti/utbhK4WtVcbMUcwxFInuve
+	 8o0K6/PbnOTKTH7rjqB0Rmhzt7Ule53QtoaGvgSwgd4mj9ldjtV7vwtyLK1ye4o2wWALb
+	 XL+efpUzQ1oNwOWrkADBgXjUV5NZK+1eYroPsQZ/MO+FvBI9RLBLpKOv2oX5gyvt0FeRC
+	 nr5XyQLPYv8TuWxIkQ8du4ju5BV6cWBmHPELVPmRgLhgxhWnhrbQELS/xWIsDKdCHnDSj
+	 OtMiqKWNI7wRa7xETkrZLAywudLIsENCa5tcy6C5RC6rmhdEzfatv88H3IaLq0hstpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andestech.com;
 	spf=pass smtp.mailfrom=andestech.com;
@@ -26,24 +26,24 @@ Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32144606A33B;
-	Thu, 10 Dec 2026 10:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32144606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009E460A2618;
+	Thu, 10 Dec 2026 10:01:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 009E460A2618
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs54.andestech.com [10.0.1.154])
-	by Atcsqr.andestech.com with ESMTPS id 6BAA0evj065766
+Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
+	by Atcsqr.andestech.com with ESMTPS id 6BAA0ec1065763
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
 	Thu, 10 Dec 2026 18:00:40 +0800 (+08)
 	(envelope-from randolph@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs54.andestech.com
- (10.0.1.154) with Microsoft SMTP Server (version=TLS1_2,
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
+ (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Thu, 10 Dec
  2026 18:00:40 +0800
 Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
  (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Thu, 10 Dec
- 2026 18:00:40 +0800
+ 2026 18:00:39 +0800
 From: Randolph Lin <randolph@andestech.com>
 To: Conor Dooley <conor@kernel.org>
 CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -61,9 +61,9 @@ CC: Jonathan Cameron <jic23@kernel.org>, Rob Herring <robh@kernel.org>,
         <linux-renesas-soc@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
         Mina Hui-Min Chou <minachou@andestech.com>,
         Randolph Lin <randolph@andestech.com>
-Subject: [PATCH v3 08/16] cache: andes_llcache: use u32 and fix the cache-line-size error message
-Date: Thu, 10 Dec 2026 18:00:00 +0800
-Message-ID: <20261210100008.3628967-9-randolph@andestech.com>
+Subject: [PATCH v3 04/16] cache: ax45mp_cache: add shared header for Andes CSRs
+Date: Thu, 10 Dec 2026 17:59:56 +0800
+Message-ID: <20261210100008.3628967-5-randolph@andestech.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210100008.3628967-1-randolph@andestech.com>
 References: <20261210100008.3628967-1-randolph@andestech.com>
@@ -80,51 +80,83 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
  ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs54.andestech.com; dkim=none;
+X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
 X-DNSRBL: 
 X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6BAA0evj065766
+X-MAIL:Atcsqr.andestech.com 6BAA0ec1065763
 
 From: Mina Hui-Min Chou <minachou@andestech.com>
 
-andes_cpu_llc_get_cctl_status() returns uint32_t, while the rest of the
-driver uses u32. Use u32 there as well.
+Add linux/soc/andes/csr.h as a central place for Andes vendor-specific
+CSR definitions, and update the cache driver to use
+ANDES_CSR_UCCTLBEGINADDR and ANDES_CSR_UCCTLCOMMAND from the new header
+instead of local definitions. More Andes CSR definitions will be added
+here as needed.
 
-When the cache-line-size property cannot be read, the error message
-says the driver defaults to 64 bytes, but the driver returns the error
-and does not register its cache ops. Drop the misleading part of the
-message.
-
-No functional change intended.
+The ANDES_CSR_ prefix follows linux/soc/andes/irq.h and keeps these
+names apart from the standard CSR_ names in asm/csr.h.
 
 Signed-off-by: Mina Hui-Min Chou <minachou@andestech.com>
+[randolph@andestech.com: use the ANDES_CSR_ prefix]
+Co-developed-by: Randolph Lin <randolph@andestech.com>
 Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- drivers/cache/andes_llcache.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/cache/ax45mp_cache.c  |  8 +++-----
+ include/linux/soc/andes/csr.h | 12 ++++++++++++
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+ create mode 100644 include/linux/soc/andes/csr.h
 
-diff --git a/drivers/cache/andes_llcache.c b/drivers/cache/andes_llcache.c
-index 42c544ed8b4f..003c7e5ef2ec 100644
---- a/drivers/cache/andes_llcache.c
-+++ b/drivers/cache/andes_llcache.c
-@@ -54,7 +54,7 @@ struct andes_priv {
- static struct andes_priv andes_priv;
+diff --git a/drivers/cache/ax45mp_cache.c b/drivers/cache/ax45mp_cache.c
+index 0ee8218d5a82..abd571cc438f 100644
+--- a/drivers/cache/ax45mp_cache.c
++++ b/drivers/cache/ax45mp_cache.c
+@@ -10,6 +10,7 @@
+ #include <linux/dma-direction.h>
+ #include <linux/of_address.h>
+ #include <linux/of_platform.h>
++#include <linux/soc/andes/csr.h>
  
- /* LLC operations */
--static inline uint32_t andes_cpu_llc_get_cctl_status(void)
-+static inline u32 andes_cpu_llc_get_cctl_status(void)
- {
- 	return readl(andes_priv.llc_base + ANDES_LLC_REG_CCTL_STATUS_OFFSET_C0);
- }
-@@ -145,7 +145,7 @@ static int andes_get_llc_line_size(struct device_node *np)
+ #include <asm/dma-noncoherent.h>
  
- 	ret = of_property_read_u32(np, "cache-line-size", &andes_priv.andes_cache_line_size);
- 	if (ret) {
--		pr_err("Failed to get cache-line-size, defaulting to 64 bytes\n");
-+		pr_err("Failed to get cache-line-size\n");
- 		return ret;
- 	}
+@@ -44,9 +45,6 @@
+ #define ANDES_CCTL_LLC_STATUS_CN_MASK(n)	\
+ 	(ANDES_CCTL_LLC_STATUS_C0_MASK << ((n) * ANDES_CCTL_LLC_STATUS_PER_CORE_OFFSET))
  
+-#define ANDES_CCTL_REG_UCCTLBEGINADDR_NUM	0x80b
+-#define ANDES_CCTL_REG_UCCTLCOMMAND_NUM	0x80c
+-
+ #define ANDES_CACHE_LINE_SIZE			64
+ 
+ struct andes_priv {
+@@ -71,8 +69,8 @@ static void andes_cpu_cache_operation(unsigned long start, unsigned long end,
+ 	unsigned long pa;
+ 
+ 	while (end > start) {
+-		csr_write(ANDES_CCTL_REG_UCCTLBEGINADDR_NUM, start);
+-		csr_write(ANDES_CCTL_REG_UCCTLCOMMAND_NUM, l1_op);
++		csr_write(ANDES_CSR_UCCTLBEGINADDR, start);
++		csr_write(ANDES_CSR_UCCTLCOMMAND, l1_op);
+ 
+ 		pa = virt_to_phys((void *)start);
+ 		writel(pa, base + ANDES_LLC_REG_CN_ACC_OFFSET(mhartid));
+diff --git a/include/linux/soc/andes/csr.h b/include/linux/soc/andes/csr.h
+new file mode 100644
+index 000000000000..93c95db1656e
+--- /dev/null
++++ b/include/linux/soc/andes/csr.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (C) 2026 Andes Technology Corporation.
++ */
++#ifndef __LINUX_SOC_ANDES_CSR_H
++#define __LINUX_SOC_ANDES_CSR_H
++
++/* User mode control registers */
++#define ANDES_CSR_UCCTLBEGINADDR	0x80b
++#define ANDES_CSR_UCCTLCOMMAND		0x80c
++
++#endif /* !__LINUX_SOC_ANDES_CSR_H */
 -- 
 2.34.1
 
