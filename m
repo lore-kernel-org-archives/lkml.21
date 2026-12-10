@@ -1,58 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796875700;
-	b=EQqERBOT57Bsr4YX2UEz0CzpJTeSRBlq0ofqmCbYrlffPb9fiO9qfpKiqsv+iuxpsVWp
-	 ZUc9TILCFRt2nyB3pKoKV5p4BBLNTZlZSy8oXdVedVYuo+Vn0t/0OIlNHD8+K6JO+8EGR
-	 QC2r2gZuaDOa52eS2H0SY35WwNR6DYrOemmt0ho6X+8h8Rddq4pkUZpjShPo7JXUsoiqq
-	 9yY5gE5DJ/i7g8y+9zLj54xwPUy/0eYGNOPP728PYPRb9Zua9A83qUZByFWUiusFMkb56
-	 G1+q1HSf9POgTJ6ALM7vXPWbdxXDJn9W4nFaEBRICkQl+uf1dZspn3HfoKkXiW1vXWw==
+	t=1796875789;
+	b=kv72ACPh8eJlgaYPo2dyZ9wjvCqlNFv6gUNagXZ3IKVaXzcl+sugYDzGeovuAiSBqJBd
+	 yS6cQruPL52Fd3UNFHQuBsJNZqgH6V6z+sxJ/PM8QqYDxWoVZl30R/l34dUDoquOm9wI8
+	 7kewtzzPHF66gpJwHWags0bu0tiQegTFgPkE5xGxQI8iKiqXj+JRWVGMMmK8ksnXzbGAB
+	 btCbWrms4AwUkUjH5EAp5TnM1cOGQz7oN4JowTFamNT6/hJX1qKNTUbxQ9g83hGK62UcX
+	 FSCv/7nt33gY4w5Jt77CgXm9mQVQVE+uyvWQPsKrDnOrZh6gqkgkUXvQ1tToF1iOBww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796875700;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4/I3cBMKYBafygsmyxsxErMbKMGgJ6QHvIHcqEHfKz4=;
-	b=AQ9ytMAVASeMjoYL+BVjYzRFvgK7LvIV1loZ0znewxQGnDUgnG1KIKk3unAMIn2YMibA
-	 1Nd9fMpt8l8X3xJIypb7VvuDC6RntDCySraM0LtXvMvAKbGvmJieVrZjTbIJYSTFMxfC2
-	 AeMerjeEAV1I7M6ixMqEHZqJsH7mpA4C9D9jtt7KnLPQfHllw2Wqb6ymEEat0KAidd4Y9
-	 4caWir4aOVEfAj+F/qPUbDpH4IyHd9qyPwhbgyXi51Xl14ZKsEb+RyHsfoIixo5FvQpWY
-	 MJVod2In+yKFlAcy/6Mt94HntfwQbS108RlxJzxTl7nOH5Tb6RKW7H9nxE7n6UfWoEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875789;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=a0KeomAoaXz03uNT7N0J1rW//jhgLSBdexpLoRXX0kI=;
+	b=HI85VTziIk5oIv5afF5wG3EsxRZ6QGAOW8DYPiUl6M0MVTVFEJdbu2cpH4OWOEH/qBz6
+	 waHdTuqW4sjsULGFcdDpuJmxe3Ov2z4Lp9KXJkAMXNh/1ZbEorad7TjUEgYUL9mZeco6b
+	 amXlb7K2LrwKPLeqXlb4j8YtP8qgXSpuGJZ9b2dP0ebL1LSiAjiukJG3cNdqZ9UYWUu50
+	 NVBc5sKZhBAPzYO9NgVDftVplSITRKxaIw4AJUbKjXZLv6VWU6hBavOF6apUkwep93Jj8
+	 MXlnmnl8p8U/SxToNMf1uC9ig3VF7D5iX1CXisLf4QWIjYzHD7SHQg9zkUehFzGhxjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyMInShq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FT0c9WXx;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3E9606A31A;
-	Thu, 10 Dec 2026 04:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A21606A323;
+	Thu, 10 Dec 2026 04:09:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A21606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyMInShq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58BD31F00936;
-	Thu, 10 Dec 2026 04:08:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796875699;
-	bh=4/I3cBMKYBafygsmyxsxErMbKMGgJ6QHvIHcqEHfKz4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HyMInShq1f9yObr3ZuxqMMas/uUQDk+qCQHb7rxeuXDbi5/RmPNZNUww+8glE23wn
-	 f/Tx1/2fpKRk46Zlc4fH1OekIa1VZHU0i/+49mG1+OrL6nl5rjUT/UVUPDmQPtPaH9
-	 tlX0JPSpU0KGl+sKqNWNreqNLv0G9/uaNhLD8qs2SKktOUzJwBcPt1+m2Imjk2uNjv
-	 u1o9ClNaauik63XdphoIU8f1k+kNAr5YMX77Cha4SnSd6Pidwu6uJm1kzegzJS/px/
-	 nLKLAzEo6YCy+fj2a8FCI0M6GY2BqIaPtgttaR0a6u1eZGJzcNktEB7Kk1yxURaw0y
-	 tMqXzzyH1XPjA==
-Date: Wed, 9 Dec 2026 20:08:18 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 10/11] perf build: Depend on lib*-headers instead of
- archives in prepare
-Message-ID: <axolstSTkMS_ZGAH@google.com>
-References: <20261208204900.2063768-1-irogers@google.com>
- <20261208204900.2063768-11-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FT0c9WXx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796875788; x=1828411788;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=a0KeomAoaXz03uNT7N0J1rW//jhgLSBdexpLoRXX0kI=;
+  b=FT0c9WXxi/FTguKEkgFF96wO/HWqb4mh6a4c5daEcw5gDtkGivOberoY
+   ZrVXtORkHiwHn2JVWGvIj+A5x5Io4wS/QDsSaNeNyJDVkhDlAPcd4ywSw
+   50CAN2IHMN9RBL3TG20OnVKlZXjXlcQTbqqvmuHWs+N/CCYZv0EkDYx7E
+   5lkNJGdb5+ldDL3qdY8vcallz2M65wFxRMe9oIYMW563b7oTR6bYy5eJi
+   eoTOg1v8nMeazPjKJJKHLPAuXcx8sBCApvfetJv0l8E6gKjS3+uccp8KM
+   PvhUs8Sn7WnW9ZyI353KfL7rpOWChjrsoG9p55+D8Gc6upipVbldROUUm
+   A==;
+X-CSE-ConnectionGUID: ES9PUaOlRlWMnhNVKC1WUQ==
+X-CSE-MsgGUID: Ht1WYw6DSeG0GaaGzfoYFg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5769567"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5769567"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:09:48 -0800
+X-CSE-ConnectionGUID: WIaF0S6fRcC2cHLfuHXkXw==
+X-CSE-MsgGUID: 4K550eirQ7GiTQTEgHfGOQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15657412"
+Received: from ygaur-x299-aorus-gaming-3-pro.iind.intel.com ([10.223.75.72])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 20:09:46 -0800
+From: Yogesh Gaur <yogesh.gaur@intel.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: Xi Pardee <xi.pardee@linux.intel.com>,
+	Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+	"David E . Box" <david.e.box@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/5] platform/x86/intel/pmc/mtl: Put devices in D3 during suspend
+Date: Thu, 10 Dec 2026 09:39:25 +0530
+Message-ID: <20261210040929.1016763-2-yogesh.gaur@intel.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210040929.1016763-1-yogesh.gaur@intel.com>
+References: <20261209053109.981058-1-yogesh.gaur@intel.com>
+ <20261210040929.1016763-1-yogesh.gaur@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,70 +86,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208204900.2063768-11-irogers@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 12:48:59PM -0800, Ian Rogers wrote:
-> All five internal tools/lib libraries (libapi, libbpf, libperf,
-> libsubcmd, and libsymbol) expose standalone install_headers targets that
-> install (and for libbpf, generate bpf_helper_defs.h) headers without
-> compiling any C objects. Previously, tools/perf/Makefile.perf made the
-> prepare target depend on the full $(LIBAPI), $(LIBPERF), $(LIBSUBCMD),
-> and $(LIBBPF) archives, made $(LIBPMU_EVENTS_IN) depend on $(LIBPERF),
-> and made $(LIBPERF_UTIL_IN) and $(LIBPERF_BENCH_IN) depend on
-> $(LIBSYMBOL) (since commit 96e808e5671d ("perf build: Move libsymbol
-> dependency out of prepare step")), serializing compilation of perf's
-> objects and pmu-events behind library compilation even though
-> compilation only needs headers.
-> 
-> Split out phony libapi-headers, libbpf-headers, libperf-headers,
-> libsubcmd-headers, and libsymbol-headers targets that run only
-> install_headers, and have each $(LIB*) archive target depend on its
-> corresponding lib*-headers target (removing install_headers from the
-> archive recipe so headers are installed once without racing):
-> - Make prepare depend on libapi-headers, libperf-headers,
->   libsubcmd-headers, libsymbol-headers, and (under LIBBPF_STATIC)
->   libbpf-headers.
-> - Make $(LIBPMU_EVENTS_IN) depend on libperf-headers instead of
->   $(LIBPERF) so pmu-events generation and compilation start immediately
->   in parallel with libperf and bpf-skel-prepare.
-> - Remove $(LIBSYMBOL) from $(LIBPERF_BENCH_IN) and $(LIBPERF_UTIL_IN)
->   now that prepare provides libsymbol-headers (which also fixes
->   single-object builds like util/symbol.o from a clean output dir).
-> - Update tools/perf/bpf_skel.mak so BPF object compilation depends on
->   $(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h (when $(LIBBPF) is set)
->   instead of $(LIBBPF), since $(LIBBPF) is no longer built before
->   util/Build and bench/Build run.
-> 
-> All link targets ($(OUTPUT)perf, libperf-gtk.so, perf-%, and the Python
-> extension) already depend on $(PERFLIBS) / $(PERFLIBS_PY), which still
-> depend on all full library archives.
-> 
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
-[SNIP]
-> diff --git a/tools/perf/bpf_skel.mak b/tools/perf/bpf_skel.mak
-> index 7b7edf506509..e19ba8a49ee3 100644
-> --- a/tools/perf/bpf_skel.mak
-> +++ b/tools/perf/bpf_skel.mak
-> @@ -95,7 +95,7 @@ else
->  endif
->  
->  # Consolidated Pattern rule for $(dir)/bpf_skel/
-> -$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(LIBBPF) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
-> +$(SKEL_TMP_OUT)/%.bpf.o: $(srctree)/tools/perf/$(dir)/bpf_skel/%.bpf.c $(if $(LIBBPF),$(LIBBPF_INCLUDE)/bpf/bpf_helper_defs.h) $(VMLINUX_H) $(OUTPUT)PERF-VERSION-FILE util/bpf_skel/perf_version.h
+The driverless GNA, IPU and VPU devices are put in D3hot only at init
+and on resume. A runtime resume, for example writing "on" to
+power/control as TLP does on AC power, brings them back to D0. The PCI
+core does not lower the power state of unbound devices on runtime or
+system suspend, so they stay in D0, and the next s2idle cycle misses
+PC10 and S0ix.
 
-Is it ok to depend on the bpf_helper_defs.h only?  I'm curious how it
-detects one of other BPF headers used by skeletons are changed.
+Put them in D3hot from the suspend callback as well.
 
-Thanks,
-Namhyung
+Fixes: 336ba968d3e3 ("platform/x86/intel/pmc/mtl: Put GNA/IPU/VPU devices in D3")
+Cc: stable@vger.kernel.org
+Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2173730
+Reviewed-by: Xi Pardee <xi.pardee@linux.intel.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yogesh Gaur <yogesh.gaur@intel.com>
+---
+v2: Assisted-by in the documented format.
 
+ drivers/platform/x86/intel/pmc/mtl.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
->  	$(call rule_mkdir)
->  	$(QUIET_BPF_CC)
->  	$(Q)$(BPF_CC) -g -O2 \
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
+diff --git a/drivers/platform/x86/intel/pmc/mtl.c b/drivers/platform/x86/intel/pmc/mtl.c
+index 9abeabd3dbe2..41019d6f9345 100644
+--- a/drivers/platform/x86/intel/pmc/mtl.c
++++ b/drivers/platform/x86/intel/pmc/mtl.c
+@@ -981,6 +981,16 @@ static void mtl_d3_fixup(void)
+ 	pmc_core_set_device_d3(MTL_VPU_PCI_DEV);
+ }
+ 
++static void mtl_suspend(struct pmc_dev *pmcdev)
++{
++	/*
++	 * A runtime resume of a driverless device leaves it in D0, so put
++	 * the devices back in D3 before entering s2idle.
++	 */
++	mtl_d3_fixup();
++	cnl_suspend(pmcdev);
++}
++
+ static int mtl_resume(struct pmc_dev *pmcdev)
+ {
+ 	mtl_d3_fixup();
+@@ -1002,7 +1012,7 @@ struct pmc_dev_info mtl_pmc_dev = {
+ 	.regmap_list = mtl_pmc_info_list,
+ 	.map = &mtl_socm_reg_map,
+ 	.sub_req_show = &pmc_core_substate_req_regs_fops,
+-	.suspend = cnl_suspend,
++	.suspend = mtl_suspend,
+ 	.resume = mtl_resume,
+ 	.init = mtl_core_init,
+ 	.sub_req = pmc_core_pmt_get_lpm_req,
+-- 
+2.53.0
+
