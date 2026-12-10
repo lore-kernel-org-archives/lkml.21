@@ -1,45 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946303;
-	b=whYox2Vct9Eb3pnKrcZQ4URwtyQ4y0qW8Sz7chqg5TmoqVSriAQ9kBJFdp6rOKhVa9Az
-	 tmFAeSlSExzi7oh1XKtNtcgfavyFnOPgCnHN0Dob/VE3KCZPrWL2N4LJJ9CFAKEw3qM0K
-	 qGIJLHQTPriwdSxJposNPDkyqT3E87zgGACaX6IwOHvs60xA8t5aEJk3kikH2MVbOxvKw
-	 z2rpeu0DyHtRIaa0WI+oEbSW19XekIZIgPf3rMfwTaLd1QbXWMM9biM0bCjIoevoSmXW0
-	 CxmRG3TZbNcIv3szlobVOEsST4EAbPaBRPTl3lSEbUQOJhjmCyPZfZfPmQxnp/eRPYA==
+	t=1796946402;
+	b=n4E5VutH6sYqhuKy0vxe4l1w9QCfcPcxRhVgHYZ07ExKIXjvlBYEize7TFkkwPAlMTEV
+	 gE1MYQNHAfeP+5ZEexQpktRsFH7hYfz6vJKqv1YUtYtSAMbp0gO22gu9pLPe3CNej+CJY
+	 ezBI0Jgr8r3BGhgMotzAkOys/SGlPq6FhpAZQeXw2tjfBsDwxdYK1MU6h95FjdBVinJif
+	 kWApDJ3cMxRJOFrK/VXYehSlFKDst1BJyMiMD4/O2YE7c0oDlgKgzNMp0VO/XezF8rW1k
+	 i7UvkRstpzF0iDdC3aOHEraC0JciMIJySYjMkKvDAhnKp0+HuFNJSi6MrZ9LWV2jfhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946303;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	b=jp95rQOx/OViR9CwTYdkKzXoNEp7nqhBimm0O/L8zP3A5LhglFn8EKfu3ASkjut5iwH7
-	 qK09o5zbyp6wzmgU7o9vKVWdIqngJy3byQG8gBT5eSfx92Rt0tt+sc1UIyZiD/PU9f/LL
-	 KOwKRZh2ZW3+l2tovXbcKX3dVzorqofvrne371sSL3O59BlyIz3JpZ3mBrFWHixyudGUI
-	 76ifXDGvNNQdAr5CjiBECeeYEZabqioyjmiXexB+X5IfpNu0JQiGawmPcl9/Nt5MKoNMr
-	 O9Wv0e7XQIEUjHCGCguA8ZZuVHH1YX5kPdgyGpqyRmolNbg7Ba6yXX72uJC1dzPoDXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946402;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:X-Mimecast-Spam-Score:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=u+RerZv3NDaeyZe+HvGigQMBfvrjTGftOilPwHul8Oc=;
+	b=YUDgdfRDwBn2/dkmP0ADq5W5c4qdWl0lbJHKSRmM5sCqAjbjTBWz4uQK2pgRMVjOxCKM
+	 qK6mVOPRm7ICQ8PT+bYXx78HEaJqLZwi8aARfipZyX+I468slyrvzpNeJkXGTiWGv8/FI
+	 pfzQCdeATqfNY9qkR1pLVZReNyYkRltqxiM/RGzjjkI6oOiWW+xE9Nv5qTGn8BttCP1SS
+	 2XrYOo6aGAS+/ah1gjsoWVeOt9wrP3yl6y71ZUurVmORvZoQMNez9+tCTUCEDyHY5zDW8
+	 my8K2u5eOu42tqgoh4I6C/tkRSD6KNdjOfFabBpZpkYQTxX5VYa6lS8SDxz/b+CFjxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hp.com;
+	spf=pass smtp.mailfrom=hp.com;
+	dkim=pass header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=PtUlGRx+;
+	arc=none smtp.remote-ip=170.10.129.162
+Received: from us-smtp-delivery-162.mimecast.com (us-smtp-delivery-162.mimecast.com [170.10.129.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15847606A31A;
-	Thu, 10 Dec 2026 23:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38948606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:46:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38948606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N95gm+5c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD8531F0092B;
-	Thu, 10 Dec 2026 23:44:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946302;
-	bh=nRWTd2INAKZ5ZLTve5+ylXcCaThaaVMnkNlT8p0cyLE=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=N95gm+5c7er1HmCjbYVcJLFmVrxDV2FOroUPWkU23bnuoqxSMwPsTtJpTM+B32juY
-	 M2fb+MN11Gq5r19I0jlY8QMe0dpy94ZZXh0WhgHBb+3bKB+55UB2TFSE0NctP60j0S
-	 W0jLJ+VVaWB6tLg9yp2cy7uZn52YmNEKerCLTj21Mb7PMpczkWvtcD1Hxoo8/ik1ft
-	 EZZco2kNTlEPWrz1+TCf4k/nQU6EDs1SrMa8UhHEt214uk/uDMINFGbrE95wbvcsHe
-	 bEqgLrHW241RunoYHjGo3G1eF6flgsf2hjJy90guUsi9I9KbpKPn9Fg3kdIWAN0Hw9
-	 eizMtvnQbFrzA==
+	dkim=pass (2048-bit key) header.d=hp.com header.i=@hp.com header.a=rsa-sha256 header.s=mimecast20250822 header.b=PtUlGRx+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hp.com; s=mimecast20250822;
+	t=1796946401;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=u+RerZv3NDaeyZe+HvGigQMBfvrjTGftOilPwHul8Oc=;
+	b=PtUlGRx+FOZK/dB4+RI6b+5vFa2geEGYWnZVFn3JY3HpvgeDa7nJJY8y0cd5OM71JFOy+g
+	gpRcuujV952A7RhBwFOaDUR37eRLIIu/nP98Ad21YxL96qbsbYrn4GMQfpfTHtOJMfZOao
+	pJcWr5csFv3IkCg5NxsbKVfqUQHgZqNKmynRYjxc8sTweSbJ183u3XAPjFil0N75GmlC2n
+	yNfp0DioLSQxnlk3RXEcQj37letzr+c4s8LzOsUZFJl60ROd5ISOitqxV/RbRq+FvdZ73j
+	ir071Tio+47VS3qQy5e/JWMp5F7lpYVP5icFuKzdPUF5qwd1WHTgcKsPAoYmxg==
+X-MC-Rep: binary re single
+Received: from g8t13017g.inc.hp.com (hpifallback.mail.core.hp.com
+ [15.72.64.135]) by relay.mimecast.com with ESMTP with STARTTLS with
+ 8BITMIME (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-221-dMq4zHwkP-O5clk4s7s_Bg-1; Thu, 10 Dec 2026 23:46:36 +0000
+X-MC-Unique: dMq4zHwkP-O5clk4s7s_Bg-1
+X-Mimecast-MFC-AGG-ID: dMq4zHwkP-O5clk4s7s_Bg_1796946395
+Received: from g7t16459g.inc.hpicorp.net (g7t16459g.inc.hpicorp.net [15.63.18.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits))
+	(No client certificate requested)
+	by g8t13017g.inc.hp.com (Postfix) with ESMTPS id 5C82B6004D77;
+	Thu, 10 Dec 2026 23:46:34 +0000 (UTC)
+Received: from HP-1H95300STY (g7a11059g.inc.hpicorp.net [15.63.26.134])
+	by g7t16459g.inc.hpicorp.net (Postfix) with ESMTP id CCEF160000A2;
+	Thu, 10 Dec 2026 23:46:24 +0000 (UTC)
+From: Gagniuc <alexandru.gagniuc@hp.com>
+To: alexandru.gagniuc@hp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org
+Cc: sashal@kernel.org,
+	gregkh@linuxfoundation.org,
+	zhangheng@kylinos.cn,
+	wse@tuxedocomputers.com,
+	qin.wan@hp.com,
+	damien.dagorn29@gmail.com,
+	sean@starlabs.systems,
+	kailang@realtek.com,
+	dnaim@cachyos.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: hda/realtek: Add micmute LED quirk for HP EliteBook 6 G2a
+Date: Thu, 10 Dec 2026 17:46:23 -0600
+Message-ID: <20261210234623.708-1-alexandru.gagniuc@hp.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,86 +89,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: CCqCqqB9aWwWvofigEscVFb-24-WQcamiG7RdgahwIA_1796946395
+X-Mimecast-Originator: hp.com
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 00:44:53 +0100
-Message-Id: <DNHGAQY4DNC5.3160IK87MIZDJ@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 7/7] rust: vfio: pci: add Operations::bar_len()
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-8-xinmengs@nvidia.com>
-In-Reply-To: <20261210154611.2648364-8-xinmengs@nvidia.com>
+Content-Type: text/plain; charset=WINDOWS-1252; x-default=true
 
-On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> +    #[optional]
-> +    fn bar_len<'res>(
-> +        _reg_data: &Self::RegistrationData<'res>,
-> +        _open_data: Pin<&Self::OpenData<'_, 'res>>,
-> +        _bar: u32,
+From: James Fu <james.fu@hp.com>
 
-IIUC, this is already guaranteed to be < PCI_STD_NUM_BARS, so it would be n=
-ice
-to capture this invariant with a new type, maybe pci::StandardBarIndex in
-pci/io.rs with a re-export from pci.rs.  It can have both an unsafe constru=
-ctor
-and a fallible safe constructor that checks the range.
+The HP EliteBook 6 G2a laptops use several subsystem IDs, all of which
+require the ALC236_FIXUP_HP_MUTE_LED_MICMUTE_VREF.
 
-> +/// Returns the size of BAR `bar` as userspace sees it: the size from [`=
-Operations::bar_len`],
-> +/// capped at the size of the PCI resource, or else the size of the reso=
-urce.
-> +///
-> +/// # Safety
-> +///
-> +/// `vdev` must belong to a registered `Device<T>` whose open data exist=
-s and is not destroyed
-> +/// before return, and `bar` must be the index of a standard BAR.
-> +unsafe fn presented_bar_len<T: Operations>(
-> +    vdev: *mut bindings::vfio_pci_core_device,
-> +    bar: c_int,
-> +) -> bindings::resource_size_t {
+ID's 0x8f14 and 0x8f19 are also used on the SODIMM variants, while
+103c:8f9a and 103c:8f9b are used on the LPDDR5 variants.
 
-I think the function can be safe, consider this signature.
+Add the missing IDs.
 
-	impl<T: Operations> Device<T, DataQuery> {
-	    fn presented_bar_len(&self, bar: pci::StandardBarIndex) -> ResourceSiz=
-e {}
-	}
+CC: stable@vger.kernel.org
+Signed-off-by: James Fu <james.fu@hp.com>
+Signed-off-by: Qin Wan <qin.wan@hp.com>
+Signed-off-by: Alexandru Gagniuc <alexandru.gagniuc@hp.com>
+---
+ sound/hda/codecs/realtek/alc269.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-> +    // SAFETY: `vdev` is a live `vfio_pci_core_device`, whose `pdev` is =
-the device bound to
-> +    // this driver, and `bar` is one of its standard BARs.
-> +    let physical =3D unsafe { bindings::pci_resource_len((*vdev).pdev, b=
-ar) };
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/a=
+lc269.c
+index 5c3b383bb618..ca879ffd7ab0 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8169,6 +8169,8 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
+{
+ =09SND_PCI_QUIRK(0x103c, 0x8f07, "HP OmniBook 7 Laptop 14-hg0xxx", ALC287_=
+FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
+ =09SND_PCI_QUIRK(0x103c, 0x8f0c, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPI=
+O_LED),
+ =09SND_PCI_QUIRK(0x103c, 0x8f0e, "HP ZBook X G2i 16W", ALC236_FIXUP_HP_GPI=
+O_LED),
++=09SND_PCI_QUIRK(0x103c, 0x8f14, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_=
+MUTE_LED_MICMUTE_VREF),
++=09SND_PCI_QUIRK(0x103c, 0x8f19, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_=
+MUTE_LED_MICMUTE_VREF),
+ =09SND_PCI_QUIRK(0x103c, 0x8f2d, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_=
+2),
+ =09SND_PCI_QUIRK(0x103c, 0x8f2e, "HP Auster 14", ALC287_FIXUP_CS35L41_I2C_=
+2),
+ =09SND_PCI_QUIRK(0x103c, 0x8f37, "HP EliteBook 6 G2i", ALC236_FIXUP_HP_GPI=
+O_LED),
+@@ -8185,6 +8187,8 @@ static const struct hda_quirk alc269_fixup_tbl[] =3D =
+{
+ =09SND_PCI_QUIRK(0x103c, 0x8f7e, "HP Messi", ALC245_FIXUP_HP_TAS2781_I2C_M=
+UTE_LED),
+ =09SND_PCI_QUIRK(0x103c, 0x8f94, "HP ZBook 8 G2a 14", ALC245_FIXUP_HP_TAS2=
+781_I2C_MUTE_LED_INVERTED),
+ =09SND_PCI_QUIRK(0x103c, 0x8f95, "HP ZBook 8 G2a 16", ALC245_FIXUP_HP_TAS2=
+781_I2C_MUTE_LED_INVERTED),
++=09SND_PCI_QUIRK(0x103c, 0x8f9a, "HP EliteBook 6 G2a 14", ALC236_FIXUP_HP_=
+MUTE_LED_MICMUTE_VREF),
++=09SND_PCI_QUIRK(0x103c, 0x8f9b, "HP EliteBook 6 G2a 16", ALC236_FIXUP_HP_=
+MUTE_LED_MICMUTE_VREF),
+ =09SND_PCI_QUIRK(0x1043, 0x1024, "ASUS Zephyrus G14 2025", ALC285_FIXUP_AS=
+US_GA403U_HEADSET_MIC),
+ =09SND_PCI_QUIRK(0x1043, 0x1032, "ASUS VivoBook X513EA", ALC256_FIXUP_ASUS=
+_MIC_NO_PRESENCE),
+ =09SND_PCI_QUIRK(0x1043, 0x1034, "ASUS GU605C", ALC285_FIXUP_ASUS_GU605_SP=
+I_SPEAKER2_TO_DAC1),
+--=20
+2.56.0
 
-If we add
-
-	impl<T: Operations, Ctx: DeviceContext> Device<T, Ctx> {
-	    fn pci_device(&self) -> &pci::Device {}
-	}
-
-this just becomes
-
-	vdev.pci_device().resource_len()
-
-Thanks,
-Danilo
