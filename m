@@ -1,45 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943810;
-	b=kbU0KVzgqUSA+URwZgNL5A/ZEwFvE70R8LpFhz1L3oFlpUf4vhTrUWQ61/lpj6fMnsLA
-	 R0T3M1hHUTvf6qCk2/5b1M/9bEW0HhdRFSn4ZOM75cE1w5sxUHIvD5s420HBg/WNd+4cu
-	 Vpim1qbA8RnRhOFyJbtWfJ1Ob4fFMfmLi8v4B2VEIxQxV6mJ8EL+aZ9Ht7VnctnJANQRp
-	 vzSDkjZKoGco1+sHSG48uwnSuJ/TzoxjdIF7SOYhHKS+EyPOdKrgwzI+kVzYBVk3U9mR9
-	 4afjTeiaD+yLT3AFn0p99U9SzCxbw+gTnu1m+5AFaaH8tek1zwJQWXde5yRfuceRW/Q==
+	t=1796943869;
+	b=K5OkAUg+Zfd9ibjdJRZ7C5mPFU6vC8UVu5+mkQsm85BaSv77KUyfxBj+exb80cW59M3k
+	 6nvfH7GSTBOwSS8/4flqvz3e4jkRLZJMMnx3TN4qI+TLvv4/XADJClRKWvFRY/OHiGChh
+	 T8cmfWfLTBGDfOOTUfrvaPMy+ucgzND6xHFccJo3qXxICVZhWgXxUDm3oGEUEZZ1cX+Oo
+	 B9sTNgKelp3O5m7dFbAtvcxRTDA9wULf6IlZyiteG7/BP41NfoE5Zcefx54q18vaCoBp+
+	 GlTr7srb7LAxRbHNBAuhvDVdfuquuPFuWuLNNvgrFC6RPicJXy8KMyIjz/T+igtLJxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943810;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
-	 In-Reply-To;
-	bh=vo3JZJSvfW5a84jgo20jrtHrDLWkmrdEo9TOP1O7w1A=;
-	b=jdaxyXJSWrvh+ehaJOU1J6ABEiiI+/tyijtbwz2MaNNipEDzeyfamYBJfD45KP2Ac9zu
-	 tULPYItoE7qYfsrQbeTuH4OUH9ryaKJUt4MQ+TDkY0kfGzxTmPMNys3LY+P1rdZ4wGuEr
-	 8KYS3KUKMkUjz8eFmrcsqLG0loOVaUORMbWJnj0sxZjSX7gNVNqNCywY6ijp5XM8cRJ6p
-	 Xk2OQk6ETdhTYpdeFdtM7XlXP1MdmTBAjF6Kz6J3RA1xdzdeyZ3dD9ZbpgRwaY8/Tt4Pa
-	 XMEerc9T/l6XbpgLw/oh3Ll2sATievKQfAPYjmHi/LkxhJVMWXEDD+GVFzGBIZrRQzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943869;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TQZpB5Orff0/fQS67EFHdWNio9V6YFDlP1VJmyVutQ4=;
+	b=tVQsjFe37yCminjYJQuEf6SR5+x54GSwJpE4gAV17OgvqYsk0IFaPzVCoxxm9XRdPnjr
+	 tupQDtuMiu1wMEk7zIqCyXpakAAxEP4WMvXAKbWWzVDQ2XD6egyfeOanSb1CCL0phjcOw
+	 3OHkxjHylWczaJKTjheh/FnoXCCiRoj+PgJCPDNN+metCyftvTkYDV6ImegxwV1AZoILX
+	 COrZO/iKjLcQ92gGqeylWJ6WWJAvgqudaiV12BvBoHd1lvNH+DxnVu6nAzC7EYa3PitR2
+	 BTtNg3b3KGFLuQVcD6J4jLe9o5BIPQ+K8gIEVldXgd2B/qbyMDwGrpsrtO5b50s7JMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SXg/LKv3";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv1mVXvz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2335B606A31D;
-	Thu, 10 Dec 2026 23:03:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAAE606A31A;
+	Thu, 10 Dec 2026 23:04:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXg/LKv3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0D571F00A04;
-	Thu, 10 Dec 2026 23:03:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv1mVXvz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B2E1F0092B;
+	Thu, 10 Dec 2026 23:04:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943810;
-	bh=vo3JZJSvfW5a84jgo20jrtHrDLWkmrdEo9TOP1O7w1A=;
-	h=Date:Cc:To:From:Subject:References:In-Reply-To;
-	b=SXg/LKv3AtW5vLwFVfe5fkiH2B3UavLtFhclnVeq4XOOnD3HfRpYf1+ripiQvjGbX
-	 oCLb7lbrpVtWdp1aoz0vzpZv6ethFIPcoLIgwxrM8rTVscl75TxZND17TC4rw4lqwa
-	 mOrJkB+W+lmY6NDS3uKaJFZdF/lo1Jv9YaXvQy6GFjOX80cN8l5I93z3hwBFiH8810
-	 9bGMwm1uL/Wtvny/kqh5XKbOKVJj3bhKncPPwzs09mPgSToV8e4hDkz9Nnn1P90SUi
-	 FWBs0ZbBwcoYh8IPsXqHhLjdecTxbq+hVM68fJ7nMCGBMZvGc5g33FMcahFFmsCuCP
-	 CG9NBBLvBjJbA==
+	s=k20260515; t=1796943868;
+	bh=TQZpB5Orff0/fQS67EFHdWNio9V6YFDlP1VJmyVutQ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mv1mVXvzqOrDcimuPkl0JLB1RPmCHphkPQMwj0amvWbTfc0fcYuO7MiBQwNKPMMoY
+	 jKrO/6XZHIBz2u+xh5vXpq6liQiPbs5NfOcTIp+4SGcfjJySMJ1WqL1lV13TNlQ5K5
+	 Y9N4KJtUbzLLKJzMvvXXvhAZEFXAkiHywINoqSASPi+vmMTnWfsLBCKlBc9uo6w3pw
+	 BUGgtZi/ydm3aWNu9smIPJo7vL8/tU21UmHuszUR8U8ol3CPa5f/eQi307T6GdWFOJ
+	 XKaoXfsketiOUySEvHR8Qf9fWrpqgkGu4g1rl7uQX/AcLnPGX5jJpo50tYRVnyWwy4
+	 cPUaTZI+r/BHQ==
+Date: Thu, 10 Dec 2026 23:04:26 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	linux-crypto@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>, linux-modules@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>, linux-kernel@vger.kernel.org,
+	ssengar@microsoft.com, srivatsa@csail.mit.edu,
+	jloeser@linux.microsoft.com
+Subject: Re: [RFC PATCH] lib/crypto, lib/crc: Select optimized code before
+ SMP bringup on x86
+Message-ID: <20261210230426.GB1957487@google.com>
+References: <20261210163806.1246348-2-ssengar@linux.microsoft.com>
+ <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,45 +71,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 00:03:20 +0100
-Message-Id: <DNHFEXQRDFEZ.2SSQB383PJ3VY@kernel.org>
-Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
- <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
-To: "Simon Song" <xinmengs@nvidia.com>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v6 5/7] rust: pci: add checks on the driver bound to a
- device
-References: <20261210154611.2648364-1-xinmengs@nvidia.com>
- <20261210154611.2648364-6-xinmengs@nvidia.com>
-In-Reply-To: <20261210154611.2648364-6-xinmengs@nvidia.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210205228.GCaxsRDNMBTiH0nrga@fat_crate.local>
 
-On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
-> The Rust VFIO PCI abstraction has to refuse a device whose bound PCI
-> driver does not manage DMA ownership by itself, or provides an SR-IOV
-> configuration callback, which the abstraction does not support.
->
-> Add Device::driver_has_managed_dma() and
-> Device::driver_has_sriov_configure() for a bound PCI device.
->
-> Suggested-by: Danilo Krummrich <dakr@kernel.org>
-> Signed-off-by: Simon Song <xinmengs@nvidia.com>
+On Thu, Dec 10, 2026 at 12:52:28PM -0800, Borislav Petkov wrote:
+> On Thu, Dec 10, 2026 at 08:38:07AM -0800, Saurabh Sengar wrote:
+> > With this change the library initcalls take less than 2ms, and all
+> > initcalls are done 263ms earlier.
+> 
+> So let's hack in a weird cpu_feature initcall which probably doesn't even make
+> any sense outside of x86 just to shave off some msecs for our use case. This
+> looks like a patch you should keep in your trees.
 
-Acked-by: Danilo Krummrich <dakr@kernel.org>
+Speeding up boot is valuable, even if it's only by a little bit (and
+mainly affecting systems with huge number of CPUs).
+
+But yes, the complexity of having these initcall levels be a per-arch
+thing (instead of just always subsys_initcall as it currently is) isn't
+great.  And the picture of whether these initcalls can be early_initcall
+indeed seems to be mixed.  It looks like it would work on:
+
+    * loongarch
+    * mips
+    * powerpc
+    * riscv
+    * sparc
+    * x86
+
+But not on:
+
+    * arm (vfp_init() hasn't run yet, HWCAP_NEON not set yet)
+    * arm64 (setup_system_features() hasn't run yet, elf_hwcap is 0)
+    * s390 (setup_hwcaps() hasn't run yet)
+
+- Eric
