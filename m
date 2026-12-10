@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907038;
-	b=0w1JCTMKGvs2i0r8c5lV7dBu3yVAwG8jnFskiIWmThWyk5OeCE3p9y+0XoukBxfXa0Ke
-	 EQHUxuFuX0Ovu0/2/iG44UXtKVa+S83HIMhvmjMj3CUqJsmSLAyYbcaubQFcW1doshCAY
-	 W4j1bpOWUQE4o0Yfw5YRwYHkLj3orR28x9O6UGQxF4rfsxZ7BGHqf23DnMz2AuK12ID0y
-	 /rMVfZMWrJKojw0UlpOKy/snytUdoLfc7Q57qxVjmIyTIgQyYJ2Fbtkfh9CsLGagEBEOQ
-	 YjV/FbucHenAJauCMiggmzXNr/WYYNVdaptIEgr3Z7EoXdKAZ+2AS5DW0UrPIKiNkCQ==
+	t=1796907040;
+	b=0CYsy+8Domakvtn3rbwJKi9NIePKFUoxMsRSSr0DIsldEH7eDFFhzz9h+PY36caUtOhl
+	 DqeZqq34VOdynyXpmrKYaKkLva9aL9gQt+sy5l2xh/LWhW0o9DJP7lV4Pv0sWS9LLRnre
+	 Bz3KGDGEq0JlX7mQNmZzZNXSER/c5rC9Asm/w0zqYzRXpdVrvS/++VBoqLvxzv9NC51V2
+	 qUWi2o5j+tgRwiktEpWzbbKfGeT/U5nVMosrJ+xVPBy7ag8OqCadVMUc6hXJpZEYBgkzh
+	 JWBA8Nk1EYONxWDJBJiYI0zJtHIdLLH4heq4j1QBeKkQJ+yJhbDG+N0/r1Pa0LqsksA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907038;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=CAaV9NvUolrJzmp5ZMAqrim3+f1uZwuh86YFRqO+tt4=;
-	b=BlFQRhHmznXNeVG2EBQgDC+s2RSGnNZa9dZJx8Drl+YMkQe6Pk8mdrjwc9as5dAR7Vqf
-	 oCttYa8u20GUFTWXvMAaRy2zAS/K69UKCDQReTqrA/QFBlpRnio8gZiUwmQCvGtO3PFF9
-	 2vbHVp5NBIZwB8nV0UVYTtCOTFQfQqqXLseOSnKMam3TFKS/t4SEShmv2lDXe4Mpd0VrG
-	 BKAlEhN9EdLaW+RNfPl1hwmG3cZBFQ8H9qh0Qc6xYCX3JCTcEsb3n7eiNUZ+4FCq8iiRp
-	 VrZXpKQ0i4tRyoq3WpYaQqonYlRCIX/YvacNxDHwOa0B0ic/mLJadVPp4G5SGchieXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907040;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Debian-User;
+	bh=4KgZD3SCU5hCwZ2oucxbIPxBbWX7+UZ5TfX/AyuQ3k0=;
+	b=sdBg4ZiV+atf5UOJYPK7/akoj5L1cKoylCJtmhmlBRu+5Vewan0Hq7bhpKv/Mrwdr6VE
+	 W3PqSJtLk6NWQBTuo/2SmysO+OvjovHfDikEH4OUX66bkE8md4Og7x48UfVh/N5FANMfF
+	 ogGJu02VXX/k9dDIciCgqDcQEng/dTSL+p/fHkwToRUd3nZbOnKbS6igl15qM09hF8Ktc
+	 FrBQQVETSZ0qW5AkJQuw8obrih5g/2LmyK+oKTddAHPqDeIqzr0JPqELUVnzVpZkQJwOb
+	 uNe2yRBP4qkNk3QGRW9a2C+L9doV6BPoqFN6zzYL2zxD+FlUMIhXF4jc+wYZCrDb0PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq8SIIPC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=PBkKmcum;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D4B5606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB8C606A32F;
+	Thu, 10 Dec 2026 12:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB8C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq8SIIPC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 627751F00A1D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:50:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796907038;
-	bh=CAaV9NvUolrJzmp5ZMAqrim3+f1uZwuh86YFRqO+tt4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Sq8SIIPCKjjxnkWiBhVmKL2ztB+OH1u4gJ/Xo3GienA2nHjqvLT94WpKkpqpRfxiz
-	 SMkHilE60WZSPYkO5wVt3hdFBgiccW6pRTZB3cnR5tc+p23BqN1yXNCf5edoNCyKdX
-	 T5pfmnyDLTPewpRtPhPJMEj5yt1NXYvKhbnH1t/OqXEkDJJr86J0aruDA6aETZi/Qr
-	 qqVJpTap3BSHyKAYOY8KFGasLQejHZNdNj+nZkiRBbRRwmWpz8NtXNGDDhJoNduM3O
-	 iQXkKn7QdSBPBqVDzcJNIS4NzHIrgtNR7fpxtWlxHhvXY21wAtYhLux2LZS+vy/atH
-	 uVZgfeIBw6RZw==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so6934911fa.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:50:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGNiRsBmRVVdxGNHii99t2NMnAZHKoX1KE5Jn2BZ3O1rMY0XAncZV5bQCXKC5gD37j34XkNaEZakZ1L7YU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELNEwZGe9yHjuKLyUJi8oVoIWEtmNKcksrnnBN0ZMF7HRTZC4+
-	duXIWhJSwQ73+5JjQu7d3QCrMywIQHPbalATjG2C5p5HqhNcfplzhnwoRcCu4+4yCG5Zy8mWB2J
-	4wW44OLQqSvRJUPrdJ5bkuXer7T2r7TM=
-X-Received: by 2002:a05:6512:3a87:b0:5c3:a767:375a with SMTP id
- 2adb3069b0e04-5c3b4bbf542mr1714716e87.42.1796907037176; Thu, 10 Dec 2026
- 04:50:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=PBkKmcum
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=4KgZD3SCU5hCwZ2oucxbIPxBbWX7+UZ5TfX/AyuQ3k0=; b=PBkKmcum0OxQDNAGLMGgmGbBj0
+	bCS5DZYz3w3PouvbgRHWEiSZM46/UN3zxqbEc+HF53o6sOfcsc8Jq2RDjetKFsW4XSQzZw0PHVnOy
+	eneKwW9QxCJBANnb0v6u8mMyaUgMtPwR7gF0PNuXzRUa8cWuTiL7SPGMvSEIDNFREmwtXyXxmd+R2
+	oKUOQVWCQsdWDG878fcLQadZqw5TRVpLfllA8r1fwzbXtWwi4HENo72hQLIUPSdC6Jz496MSK0+ib
+	Gk8S7J9wIRWIs0qcQHxCI0yQkl/ZkpUUM1R1EqN+6xeKWL+JW2uQ43AiZm1yZMVzu64M0rJtZuJ4M
+	2blflF3A==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbdbW-000XdB-31;
+	Thu, 10 Dec 2026 12:50:35 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Daniel Palmer <daniel@thingy.jp>
+Cc: Romain Perier <romain.perier@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 3/4] arm64: dts: mstar: add the M7642 SoC
+Date: Thu, 10 Dec 2026 20:49:59 +0800
+Message-ID: <20261210125000.7-4-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261210125000.7-1-emfox@debian.org>
+References: <20261210125000.7-1-emfox@debian.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,96 +76,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204140732.31223-1-jszhang@kernel.org> <20261204140732.31223-4-jszhang@kernel.org>
-In-Reply-To: <20261204140732.31223-4-jszhang@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 13:50:23 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnbvh4aLxcMOb6OGE7QBTOkGSipDE-PwkD20=C49JTx2A@mail.gmail.com>
-X-Gm-Features: Aa3M54o0JMqyUNNXhgr_0GSKI7mY_kj7A_F0hAYBaIduv4HMA235MWpCAbfKhuo
-Message-ID: <CAD++jLnbvh4aLxcMOb6OGE7QBTOkGSipDE-PwkD20=C49JTx2A@mail.gmail.com>
-Subject: Re: [PATCH v4 03/13] pinctrl: berlin: enable module build support
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Lee Jones <lee@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, mfd@lists.linux.dev, 
-	Richard GENOUD <richard.genoud@posteo.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-Hi Jisheng,
+The m7642 is a TV SoC that MediaTek markets as the MT9652: four
+Cortex-A73 cores, a GIC-400, the ARMv8 architected timer and an 8250
+UART with an eight-byte register stride, plus the 12 MHz crystal, the
+eMMC PLL and the watchdog, whose drivers are on the list separately.
 
-On Fri, Dec 4, 2026 at 3:28=E2=80=AFPM Jisheng Zhang <jszhang@kernel.org> w=
-rote:
+Signed-off-by: Emfox Zhou <emfox@debian.org>
+---
+ MAINTAINERS                          |   6 ++
+ arch/arm64/Kconfig.platforms         |  12 +++
+ arch/arm64/boot/dts/Makefile         |   1 +
+ arch/arm64/boot/dts/mstar/Makefile   |   1 +
+ arch/arm64/boot/dts/mstar/m7642.dtsi | 109 +++++++++++++++++++++++++++
+ 5 files changed, 129 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/mstar/Makefile
+ create mode 100644 arch/arm64/boot/dts/mstar/m7642.dtsi
 
-> For Android GKI + vendor_dlkm deployments, where vendor-specific
-> drivers must be kept separate from the GKI vmlinux and loaded as
-> modules from the vendor partition, we need to enable module build
-> support for berlin pinctrl drivers.
->
-> To acchive this goal:
->
-> 1.Use devm_* APIs to alloc memory, so that we don't need to care free whe=
-n
-> unloading.
->
-> 2.Export two symbols which will be used by SoC pinctrl drivers.
->
-> 3.Add MODULE_LICENSE and MODULE_DESCRIPTION
->
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-
-Okay
-
-> diff --git a/drivers/pinctrl/berlin/berlin.h b/drivers/pinctrl/berlin/ber=
-lin.h
-> index 7e7096842eda..8ff70d682593 100644
-> --- a/drivers/pinctrl/berlin/berlin.h
-> +++ b/drivers/pinctrl/berlin/berlin.h
-> @@ -20,6 +20,8 @@ struct berlin_desc_group {
->         u16                             offset;
->         u8                              bit_width;
->         u8                              lsb;
-> +       u16                             conf_offset;
-> +       u8                              conf_bits;
->         struct berlin_desc_function     *functions;
->  };
->
-> @@ -28,6 +30,19 @@ struct berlin_pinctrl_desc {
->         unsigned                        ngroups;
->  };
->
-> +#define BERLIN_PINCTRLCONF_GROUP(_name, _offset, _width, _lsb,         \
-> +               _conf_offset, _conf_bits, ...)                          \
-> +       {                                                               \
-> +               .name =3D _name,                                         =
- \
-> +               .offset =3D _offset,                                     =
- \
-> +               .bit_width =3D _width,                                   =
- \
-> +               .lsb =3D _lsb,                                           =
- \
-> +               .conf_offset =3D _conf_offset,                           =
- \
-> +               .conf_bits =3D _conf_bits,                               =
- \
-> +               .functions =3D (struct berlin_desc_function[]){          =
- \
-> +                       __VA_ARGS__, { } },                             \
-> +       }
-
-What does this change have to do with the patch topic?
-
-It should be a separate patch or merged into another patch
-I think.
-
-Also look into Sashiko's comments but seems to me to
-be fixed later in the series.
-
-Yours,
-Linus Walleij
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb82fa2..68e610d6d262 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -3340,6 +3340,12 @@ F:	drivers/watchdog/msc313e_wdt.c
+ F:	include/dt-bindings/clock/mstar-*
+ F:	include/dt-bindings/gpio/msc313-gpio.h
+ 
++ARM/MSTAR ARM64 TV SoC SUPPORT
++M:	Emfox Zhou <emfox@debian.org>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++S:	Maintained
++F:	arch/arm64/boot/dts/mstar/
++
+ ARM/NOMADIK/Ux500 ARCHITECTURES
+ M:	Linus Walleij <linusw@kernel.org>
+ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index 49dcd7be82ce..8c7fda8c7586 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -308,6 +308,18 @@ config ARCH_MA35
+ 	help
+ 	  This enables support for the ARMv8 based Nuvoton MA35 series SoCs.
+ 
++config ARCH_MSTAR
++	bool "MStar TV SoCs"
++	help
++	  This enables support for MStar TV SoCs, now part of MediaTek.
++
++	  These are arm64 television SoCs with Cortex-A73 cores and the usual
++	  ARM peripherals: a GIC-400, the architected timer and 8250 UARTs
++	  behind a register window with an eight-byte stride.
++
++	  Currently covers the m7642, which MediaTek markets as the MT9652,
++	  and the boards built on it.
++
+ config ARCH_NPCM
+ 	bool "Nuvoton NPCM Architecture"
+ 	select PINCTRL
+diff --git a/arch/arm64/boot/dts/Makefile b/arch/arm64/boot/dts/Makefile
+index f2d7cd6eb569..249fa47789f1 100644
+--- a/arch/arm64/boot/dts/Makefile
++++ b/arch/arm64/boot/dts/Makefile
+@@ -26,6 +26,7 @@ subdir-y += lg
+ subdir-y += marvell
+ subdir-y += mediatek
+ subdir-y += microchip
++subdir-y += mstar
+ subdir-y += nuvoton
+ subdir-y += nvidia
+ subdir-y += qcom
+diff --git a/arch/arm64/boot/dts/mstar/Makefile b/arch/arm64/boot/dts/mstar/Makefile
+new file mode 100644
+index 000000000000..f66554cd5c45
+--- /dev/null
++++ b/arch/arm64/boot/dts/mstar/Makefile
+@@ -0,0 +1 @@
++# SPDX-License-Identifier: GPL-2.0
+diff --git a/arch/arm64/boot/dts/mstar/m7642.dtsi b/arch/arm64/boot/dts/mstar/m7642.dtsi
+new file mode 100644
+index 000000000000..8901e5712cb8
+--- /dev/null
++++ b/arch/arm64/boot/dts/mstar/m7642.dtsi
+@@ -0,0 +1,109 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * MStar m7642, marketed by MediaTek as the MT9652.
++ *
++ * The UARTs on this SoC have an eight-byte register stride, which reg-shift
++ * describes below.
++ */
++
++#include <dt-bindings/interrupt-controller/arm-gic.h>
++
++/ {
++	compatible = "mstar,m7642";
++	#address-cells = <2>;
++	#size-cells = <2>;
++	interrupt-parent = <&gic>;
++
++	psci {
++		compatible = "arm,psci-0.2";
++		method = "smc";
++	};
++
++	cpus {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		cpu0: cpu@0 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a73";
++			reg = <0x0>;
++			enable-method = "psci";
++		};
++
++		cpu1: cpu@1 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a73";
++			reg = <0x1>;
++			enable-method = "psci";
++		};
++
++		cpu2: cpu@2 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a73";
++			reg = <0x2>;
++			enable-method = "psci";
++		};
++
++		cpu3: cpu@3 {
++			device_type = "cpu";
++			compatible = "arm,cortex-a73";
++			reg = <0x3>;
++			enable-method = "psci";
++		};
++	};
++
++	gic: interrupt-controller@16001000 {
++		compatible = "arm,gic-400";
++		reg = <0x0 0x16001000 0x0 0x1000>,	/* GICD */
++		      <0x0 0x16002000 0x0 0x2000>;	/* GICC */
++		interrupt-controller;
++		#interrupt-cells = <3>;
++	};
++
++	timer {
++		compatible = "arm,armv8-timer";
++		clocks = <&xtal>;
++		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>,
++			     <GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(4) | IRQ_TYPE_LEVEL_LOW)>;
++	};
++
++	/* The 12 MHz crystal the PLL and the watchdog count. */
++	xtal: oscillator {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <12000000>;
++		clock-output-names = "xtal";
++	};
++
++	watchdog: watchdog@1f006000 {
++		compatible = "mstar,m7642-wdt";
++		reg = <0x0 0x1f006000 0x0 0x40>;
++		clocks = <&xtal>;
++	};
++
++	/*
++	 * Programmed from a table of 16 enumerated settings, so only those rates
++	 * are available; the gate lives in CLKGEN0, hence the second range.
++	 */
++	emmc_pll: emmc-pll@1f247e00 {
++		compatible = "mstar,m7642-emmc-pll";
++		reg = <0x0 0x1f247e00 0x0 0x100>,
++		      <0x0 0x1f201790 0x0 0x4>;
++		reg-names = "pll", "gate";
++		clocks = <&xtal>;
++		clock-names = "ref";
++		#clock-cells = <0>;
++	};
++
++	uart0: serial@1f201300 {
++		compatible = "ns16550a";
++		reg = <0x0 0x1f201300 0x0 0x100>;
++		clock-frequency = <123000000>;
++		reg-shift = <3>;
++		reg-io-width = <4>;
++		interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
++		status = "disabled";
++	};
++};
