@@ -1,103 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916608;
-	b=3r93Ok9ecKdwo5tMsegA8cibjjXbgjdLtuW48Kh6RN6BOm7tfZN0wEZ4YFspzNY18EoY
-	 NaeM5dKN2jl704Zx1tN8TsLiyaqK/mMJapYeMF0AZDXvyNJ4k8aCHDpg1JqrCqgu7mTCj
-	 ZOAZZfVhwT1DdPHxaLul6wb6irh+/FD2PWqBIuiljMsGXcjO5AHidKtDAvZIvEbzavMUn
-	 xh/cNGldfYlGSUKybbgKrYWAw1/Uoa7omupRzkPT3/gBUkG1bTY0RW4dFp4vAm5eJSaFh
-	 Vo6JKuLtzRbf75g1kBIQnGqJJjYzzvTPuNXXHuKU2licvG6VMAm2SsHCK3FtQjTZx0w==
+	t=1796916623;
+	b=KZbXMnMiez/dM440n2w43Tsj/jNH1Ta7H8y4VYunWr43Tzaxui/vCU+xeTyULUlakze0
+	 VYfwngjDoKwWhdtH53Bqp9g2iMpw39JqVVggLBmkOCn/s/uwGFPfUjmwjpwyQh2owpkTc
+	 mrhk5q+1sPu1CRc3B0qcOmpkVd05GHhhbik2Is6R/h9yVd9B7RfsD9ilhHtjO8gYV65tD
+	 3nNJK0cWEw/BMXILbc8u93X2d89hKlbbOE8IEJzOSYyFH+GK3Ee9sNB8wsUzdMKLX3v0T
+	 p3pE20HuXfcpcQObHCgk4QM7riZyTYxdecL3xCX9K5dxIRFS/erieYkl1zkeYQeZ1EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916608;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=/1Zfkcy9VbvevQMIxN5S3PMMjMgbZUqfbwfLAe2myrg=;
-	b=oQh6G3+KHfOXl7Fd/5KSxGmGOWSrHE9xxZ4nIexm19F8MfBRVod0lK0xbgrxCcCElKon
-	 uVUcY3unOS30sy2YEvySbevEKNaPI9oRQBjKUPhLVt3GxnzMBHOFVQCat3DeHqrYsxrsk
-	 Bi9l4RanBR0RIbrq1E7WSz5B9t3KulhmdC/L+dJGx4+7kAyItoU/DCMiBksaif/hca2D4
-	 dMy9714zIzoiC46KZ8zfofAV8IWp9lRoPbixDmzxhUNr0B9baBeEO+DMthfbuSxfCAdJr
-	 lwY3RH1yDeMkTwqj/1dnBbsh4omNJ9Bhyt+orcDl9HykedLVzFhfkGDwMLfkPgfoJ/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916623;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
+	b=dlN3N2bEAdD9sENo5yyYiWq8/97+8U5sUQ3h2sC0QBEEsYyvTCol0CDwy87BMMHIyL4s
+	 A0vaWJwoToNfMEqeSP0VzknJZPJTkO/HsnJBd0UC/VOoD6Wx0HNJyp8rN7BEAO8JbijG1
+	 pF62BXtrRcdz2sC9hcFLFRbI6y251R1kRazkPc1TIpp1wJ5qr7vsp4Jcv2eJnCfBf73Eq
+	 CfEURQfvVQQgyrtnGhbzunbNfFhIyxGVKQZSB8+BY6JadtZgq6ob+ryjjJmghdCFzukGZ
+	 QfyJJHBfJ2Bcr21Vpk0tV+BJJd5g2lle/824YH7oNdqQ2u/ahZ/lEdFEgDftlxyuXgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NmsZwheX;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 721A9606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 721A9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F183606A32F;
+	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=NmsZwheX
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-491846221ffso2129512f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:30:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796916606; x=1797521406; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/1Zfkcy9VbvevQMIxN5S3PMMjMgbZUqfbwfLAe2myrg=;
-        b=NmsZwheX+aFIp42hMrOz8d4wSE2jWhWOZfKQpTbqEPFuFtHH7oA4IIYzE051RDX1TR
-         L27NBKXdOAP0B9o4JO0Db+S1QZhlHoXEgd2lWgU7RM6E1h6DC5VXtllDAvqe0ndikKBN
-         tLmt6Z+mKQHiH+KgjHUyQcG7afl6QM9DPif011Qx2+F7gwxqJPh1m2AuornSAiJYwxDv
-         NeVaP8IvD060yp/2gCtHWeCts6u1PApybdrpRI/Pw5FyPRiOwLAN7mh8avGz3cgxrX2X
-         fCOG5p7VyYivlEf7MlCYX/QtR4Ngs+jBIedxMawmXEN93y8R/mQVwBg9qalwiPYCAA6X
-         oQJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916606; x=1797521406;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/1Zfkcy9VbvevQMIxN5S3PMMjMgbZUqfbwfLAe2myrg=;
-        b=CyjWlA+8pJOeFmU4rE5NV21NjPqeRBbx8NPKFpRdY5FfkyiU7EOCvVGafchNlnB1XT
-         aluQj86v8S23coPSLuc/kcDownlgqXKds8csSRm7Rua7UTzAETgIlrAVjDiWSqZbxEV/
-         0zDZ7sAjhbODD+KWMQYYCxMe1JFhKLmBh+OKTXYXkpf8ek7/yQZpwj6nKT8QqSRuERNj
-         jRpJ7sWOCSW10sipb6iwOCcck27V8w7TBg7hYUaaA8dqjYjevbV+hn8LjMDwAN3cDaMK
-         IvBYwbfSwoXd6NKut+LYUbVuFL4s7DIn3BJAqY29/iBmPoDRU68T6u78aNwPvPUx9yVp
-         D0kw==
-X-Forwarded-Encrypted: i=1; AL+hErGHSU3I/cXUaOi2S6lHIj0DvbL/fKcoFeCNf88a4qwll9dFf5uXGKEMCjxxKqWMMMHOZA6X5diV2uj5JLI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEX5BjTbyvUTnDJIBzrdDjClIf2OPxLLP1ZwmCpG2EQ0nqN3CoA
-	YOvWBQOUWO95Z6/De0Zx9UUhRViZ5JIvx3N6U7BlXQkQdngNOSv5ni6xGOiLZv0HQ+E=
-X-Gm-Gg: AZFdTZfWI+H9wCRsdo9CEsiOed5zX+uHwnrSzzAX6R2hlaK3NdugkTxjaFTVyz323tZ
-	JDYFkC5n8VOfQMVcVopVoNF3E23tUh6nKGqnurOz5lNyu+30ZwuqPTBQFj2ZOSG/pAzJunwFTWq
-	w05mf3c07TOnCe71tatBo1Chkd6Y8BKttEdcMIjwfJR1atqnf9kBfqCgnCNcKjDYFOtu2PLzuN+
-	ntLapCOgUI470UzEhuypth+Yoq0GdJ9PPQ71PzZ7CuHn9eTYa7/nvuHyCTLI9uxJroS6cMVou2f
-	mlGuMl+al0cswv49SyhCprjaYhf9yPXSJiqI5mLh/2Awdr1CFEw+2+WpO/Voj3UVgdodoMjuc8X
-	fDzDD8hY6qD96MZ6L1t2p943BEClDM+TxwN8+/DhWQROcnOwFS3eQl4bIsqe8BHttXoiWzQl8NR
-	//fX9Wl4qWErLewjzgPAlUjDlIe8kUdYSX8QkFALJ758DVLTmRX67wfkLwLYcvGAVJUdur9d7g3
-	qysW3IjGdIVO8+7wXeh72bnvTKpUsvBopFu/g6dv7618HNcsxV7KtPxGM2KIOJchUFQOYUdsd1F
-	sjvLpMyzmknjS13XngbOfMbU25tromboF1MWrMYW+NDbl/E+MLifoyMUvdc8GXqu
-X-Received: by 2002:a05:6000:2999:10b0:4b7:8363:682 with SMTP id ffacd0b85a97d-4e04adeb2a8mr8545692f8f.16.1796916605734;
-        Thu, 10 Dec 2026 07:30:05 -0800 (PST)
-Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be63ddsm11204943f8f.19.2026.12.10.07.30.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:30:05 -0800 (PST)
-Date: Thu, 10 Dec 2026 16:30:04 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Chris Mason <mason@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
-	linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org,
-	rppt@kernel.org, surenb@google.com, jannh@google.com,
-	pfalcato@suse.de, shakeel.butt@linux.dev, oleg@redhat.com,
-	kees@kernel.org, peterz@infradead.org, mingo@redhat.com,
-	juri.lelli@redhat.com, vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com,
-	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org,
-	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net,
-	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <axrFfMK91_KV0HZm@tiehlicka>
-References: <20261209214808.21440-1-mason@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
+	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916623;
+	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
+	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
+	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
+	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
+	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
+	 iW0MK8YJpvIhA==
+Date: Thu, 10 Dec 2026 15:30:00 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axq_lF4hftlq50IK@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,232 +87,137 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
+In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
 
-On Wed 09-12-26 17:00:14, Chris Mason wrote:
-> Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> while it's still in use.
-> 
-> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> Files like /proc/<pid>/mem hold a reference to the mm while open:
-> 
->     open 2^32 such files
->       proc_mem_open()
->         mmgrab()               /* mm_count wraps back to 1 */
->     close one of them
->       mem_release()
->         mmdrop()               /* mm_count drops to 0 */
->           __mmdrop()           /* frees the mm while it's in use */
-> 
-> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
-> 
-> Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
-> Signed-off-by: Chris Mason <mason@kernel.org>
+TL;DR - (IMO...) Boris is right. Steven is confused.
 
-Acked-by: Michal Hocko <mhocko@suse.com>
+On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> On Wed, 9 Dec 2026 17:59:21 -0800
+> Borislav Petkov <bp@alien8.de> wrote:
+>
+> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
+> > yeah, it does find a lot of sh*t but sometimes it is just way off.
+>
+> Yep. But it does help in the review workload for me. When I see sashiko
+> responses to new patches, I'll read them before reading the patch to make
+> sure that sashiko's reviews are not bogus, and let the author know if they
+> are. But if sashiko's reviews are fine, I just wait for another version
+> before even looking at the patches. I'll read the change log to see if the
+> work is useful or not, so the author doesn't do too much work fixing
+> sashiko issues when I'll nak it anyway ;-)
 
-> ---
-> This is an AI generated fix, on top of v7.4-rc6.
-> 
->  arch/x86/kernel/tboot.c    | 2 +-
->  drivers/firmware/efi/efi.c | 2 +-
->  fs/proc/task_nommu.c       | 4 ++--
->  include/linux/mm_types.h   | 5 ++++-
->  include/linux/sched/mm.h   | 8 ++++----
->  kernel/fork.c              | 2 +-
->  mm/debug.c                 | 4 ++--
->  mm/init-mm.c               | 2 +-
->  mm/mmap_lock.c             | 2 +-
->  mm/mmu_notifier.c          | 4 ++--
->  10 files changed, 19 insertions(+), 16 deletions(-)
-> 
-> diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
-> index 46b8f1f16676e..f60bf3a606c70 100644
-> --- a/arch/x86/kernel/tboot.c
-> +++ b/arch/x86/kernel/tboot.c
-> @@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
->  	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
->  	.pgd            = swapper_pg_dir,
->  	.mm_users       = ATOMIC_INIT(2),
-> -	.mm_count       = ATOMIC_INIT(1),
-> +	.mm_count       = ATOMIC_LONG_INIT(1),
->  	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
->  	MMAP_LOCK_INITIALIZER(init_mm)
->  	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
-> diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-> index 355d4cb0404e6..40c4df39a28be 100644
-> --- a/drivers/firmware/efi/efi.c
-> +++ b/drivers/firmware/efi/efi.c
-> @@ -62,7 +62,7 @@ extern unsigned long primary_display_table;
->  struct mm_struct efi_mm = {
->  	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
->  	.mm_users		= ATOMIC_INIT(2),
-> -	.mm_count		= ATOMIC_INIT(1),
-> +	.mm_count		= ATOMIC_LONG_INIT(1),
->  	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
->  	MMAP_LOCK_INITIALIZER(efi_mm)
->  	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
-> diff --git a/fs/proc/task_nommu.c b/fs/proc/task_nommu.c
-> index d362919f4f688..6873040da5bac 100644
-> --- a/fs/proc/task_nommu.c
-> +++ b/fs/proc/task_nommu.c
-> @@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
->  			size = vma->vm_end - vma->vm_start;
->  		}
->  
-> -		if (atomic_read(&mm->mm_count) > 1 ||
-> +		if (atomic_long_read(&mm->mm_count) > 1 ||
->  		    is_nommu_shared_mapping(vma->vm_flags)) {
->  			sbytes += size;
->  		} else {
-> @@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
->  		}
->  	}
->  
-> -	if (atomic_read(&mm->mm_count) > 1)
-> +	if (atomic_long_read(&mm->mm_count) > 1)
->  		sbytes += kobjsize(mm);
->  	else
->  		bytes += kobjsize(mm);
-> diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-> index 1ed35d258d2e3..8bed6e47bd1dc 100644
-> --- a/include/linux/mm_types.h
-> +++ b/include/linux/mm_types.h
-> @@ -1224,8 +1224,11 @@ struct mm_struct {
->  			 *
->  			 * Use mmgrab()/mmdrop() to modify. When this drops to
->  			 * 0, the &struct mm_struct is freed.
-> +			 *
-> +			 * User space can take more references than fit in an
-> +			 * int, for example by opening files in /proc/<pid>/.
->  			 */
-> -			atomic_t mm_count;
-> +			atomic_long_t mm_count;
->  		} ____cacheline_aligned_in_smp;
->  
->  		struct maple_tree mm_mt;
-> diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
-> index d7c6a942aa7e0..2e5ca2b4d61b4 100644
-> --- a/include/linux/sched/mm.h
-> +++ b/include/linux/sched/mm.h
-> @@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
->   */
->  static inline void mmgrab(struct mm_struct *mm)
->  {
-> -	atomic_inc(&mm->mm_count);
-> +	atomic_long_inc(&mm->mm_count);
->  }
->  
->  static inline void smp_mb__after_mmgrab(void)
-> @@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *mm);
->  static inline void mmdrop(struct mm_struct *mm)
->  {
->  	/*
-> -	 * The implicit full barrier implied by atomic_dec_and_test() is
-> +	 * The implicit full barrier implied by atomic_long_dec_and_test() is
->  	 * required by the membarrier system call before returning to
->  	 * user-space, after storing to rq->curr.
->  	 */
-> -	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
-> +	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
->  		__mmdrop(mm);
->  }
->  
-> @@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(struct rcu_head *rhp)
->  static inline void mmdrop_sched(struct mm_struct *mm)
->  {
->  	/* Provides a full memory barrier. See mmdrop() */
-> -	if (atomic_dec_and_test(&mm->mm_count))
-> +	if (atomic_long_dec_and_test(&mm->mm_count))
->  		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
->  }
->  #else
-> diff --git a/kernel/fork.c b/kernel/fork.c
-> index 6d7ca36f26117..e49df08f2d133 100644
-> --- a/kernel/fork.c
-> +++ b/kernel/fork.c
-> @@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
->  	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
->  	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
->  	atomic_set(&mm->mm_users, 1);
-> -	atomic_set(&mm->mm_count, 1);
-> +	atomic_long_set(&mm->mm_count, 1);
->  	seqcount_init(&mm->write_protect_seq);
->  	mmap_init_lock(mm);
->  	INIT_LIST_HEAD(&mm->mmlist);
-> diff --git a/mm/debug.c b/mm/debug.c
-> index 655e6bcc0e8d9..d000878154fec 100644
-> --- a/mm/debug.c
-> +++ b/mm/debug.c
-> @@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
->  {
->  	pr_emerg("mm %px task_size %lu\n"
->  		"mmap_base %lu mmap_legacy_base %lu\n"
-> -		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
-> +		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
->  		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
->  		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
->  		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
-> @@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
->  		mm, mm->task_size,
->  		mm->mmap_base, mm->mmap_legacy_base,
->  		mm->pgd, atomic_read(&mm->mm_users),
-> -		atomic_read(&mm->mm_count),
-> +		atomic_long_read(&mm->mm_count),
->  		mm_pgtables_bytes(mm),
->  		mm->map_count,
->  		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
-> diff --git a/mm/init-mm.c b/mm/init-mm.c
-> index a1bb2c2d0284a..c48d3b1b0af65 100644
-> --- a/mm/init-mm.c
-> +++ b/mm/init-mm.c
-> @@ -33,7 +33,7 @@ struct mm_struct init_mm = {
->  	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
->  	.pgd		= swapper_pg_dir,
->  	.mm_users	= ATOMIC_INIT(2),
-> -	.mm_count	= ATOMIC_INIT(1),
-> +	.mm_count	= ATOMIC_LONG_INIT(1),
->  	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
->  	MMAP_LOCK_INITIALIZER(init_mm)
->  	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 9f2c66df0a896..e569dfa2f8f21 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-> @@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_struct *work)
->  
->  void mmdrop_async(struct mm_struct *mm)
->  {
-> -	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-> +	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
->  		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
->  		schedule_work(&mm->async_put_work);
->  	}
-> diff --git a/mm/mmu_notifier.c b/mm/mmu_notifier.c
-> index a7bae5de5fedc..dbd179630bc86 100644
-> --- a/mm/mmu_notifier.c
-> +++ b/mm/mmu_notifier.c
-> @@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destroy(struct mm_struct *mm)
->  void mmu_notifier_unregister(struct mmu_notifier *subscription,
->  			     struct mm_struct *mm)
->  {
-> -	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-> +	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
->  
->  	if (!hlist_unhashed(&subscription->hlist)) {
->  		/*
-> @@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_notifier *subscription,
->  	 */
->  	synchronize_srcu(&srcu);
->  
-> -	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-> +	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
->  
->  	mmdrop(mm);
->  }
-> 
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+Since we're chatting on a series I'm maintainer for, let me be clear - no
+to this concept :)
 
--- 
-Michal Hocko
-SUSE Labs
+Based on my experience (and I'm getting exasperated trying to talk on AI threads
+based on actual experience to what feels like a brick wall) this isn't the case.
+
+People send total crap we don't want. They get a sashiko report. They respin
+it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
+gets stuff right, they respin it using a crap solution.
+
+And that can go on FOREVER by the way. And don't get me started on the 'not this
+patch but' stuff.
+
+Now you have 10x the amount of mail to get through/mark read/figure out,
+the code has expanded significantly and the whole thing is total nonsense
+anyway.
+
+Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
+
+>
+> >
+> > No matter what, the only thing that holds true is that a human needs to look
+> > over. So yeah, it sure does help with review but at the end, one needs to
+> > review the review. I am sorry but this is the experience I'm making in recent
+> > months.
+>
+> Agreed, but I've been of the mind set that the human looks at the code
+> *after* AI has finished the review. A human should look at the AI comments
+> to make sure they are not bogus, but when the AI has comments, that patch
+> falls to the bottom of my priority list until those comments are addressed.
+
+I mean I'm glad that works for you, as above absolutely the complete opposite in
+my experience.
+
+You end up with MORE to review, MORE volume, and I find the people are more
+difficult to deal with because they just respan 7 times (or more likely
+their LLM did) for sashiko.
+
+My inbox is already a disaster and I dropped all my reviewerships over this
+AI flood (I simply don't have the bandwidth or sanity for that), and yet
+there is more and more.
+
+>
+> >
+> > Because even if it says "all good", it still doesn't have the creative
+> > thinking to actually even question a patch and say: why are you even doing
+> > this?!? This is a totally stupid thing to do, you should do it this way
+> > instead, or, no, don't bother doing this at all, this is not going to happen.
+>
+> Agreed. But I have stopped having to tell people to fix the stupid things,
+> which AI has been good at telling them about. But at the end, it is a human
+> that makes the final decision.
+
+Honestly, your recent posts sound like you just woke up yesterday and
+noticed the AI slop problem.
+
+I would suggest listening to those of us who've been dealing with this for
+months and months and are somewhat at the end of our tether with it.
+
+And again, I'm glad that somehow works for you, but all my experience of
+this is the complete, diametric opposite.
+
+Sashiko is good at finding the bugs people don't notice. It serves a
+purpose. But that comes AFTER we decide whether or not we want the thing.
+
+We explicitly have an embargo in mm because of this.
+
+>
+> >
+> > Unless we decide to relinquish control and we all can go shopping and let AI
+> > do everything. I pity the humans who would do that...
+>
+> One thing I've started noticing is the AI code tends to be harder to
+> maintain. One specific thing it loves to do is to duplicate code all over
+> the place. I guess it could be taught not to do that, but for AI, duplicate
+> code is not an issue. But for us humans, if we make a change, we need to
+> know where those duplicates are. Having helper functions is much better.
+
+It's so much more than it is duplicative, in general it _can't write kernel
+code to save its life_.
+
+Not unless it's _entirely_ mechanical.
+
+BTW I don't know why you write this in a tone like you're trying to save
+the LLM's feelings though? 'But for us humans'? What?
+
+Either kernel code is upstreamable or it's not, end of discussion.
+
+>
+> That is just one example. I'm sure there's more where AI's code generation
+> is great for the current environment, but it may not be best for adapting
+> for later changes (unless a human tells it to).
+
+Absolutely ludicrous. Whose feelings are you trying to save here Steven,
+it's an algorithm??
+
+'It may not be best for adapting for later changes' IT ISN'T
+UPSTREAMABLE. It's crap.
+
+The human pass is critical, a human brain is critical.
+
+	AI + SKEPTICAL expert = force multiplier.
+	AI + anything else = complete f-ing disaster.
+
+I deal day-to-day with this crap, banging my head against the wall
+wondering why I'm having to put up with it.
+
+Then I try to give input to AI threads where I have to SHOUT to even be
+heard while people pontificate about AI this and AI that.
+
+And then I come to a thread on something I maintain here
+and... yeah. Really looking forward to some time off quite honestly.
+
+--
+Cheers, Lorenzo
