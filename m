@@ -1,99 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796945801;
-	b=zzYZvjHgO8WyyjwiHMxt96DmNGC29I5/WHwpVXl+HOJ+4Pyn1OoMzblGfqZt+4oBd6IK
-	 KolNIYMsxQo2WlccR1pK0NLt5dNvrTQlBxOUgZPPD8XCzyt5h3+IdmRP7fCT0k7L8ptHW
-	 LCEkR+BEPFNR75O0KG9oEdDon2YT9HuRx0KRa4Hlk/JnJSlN1daIT0NwjiYGGDYRDThiB
-	 swXz9qrS/4s0L6mDNLsQ1dcfIV4fXac49jQgGLjRhHuXKNBHSdAefPQ7roXYz78K91rht
-	 jkAdqhitE7YqgrhlqXudDfdn6svHmMar05LkiTZY7Yxg6WWsub6clQ0DdXJkHHP01UA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945801;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ieSDUVBwGtK8DvAQKHXkAbVLVF/1Tfm3i1LlUm2POy4=;
-	b=w5kkdC/hZ4T2tWEVAnfXOVQ06EzfLxbLYLwetWAZxvypB+WKWFSPFCP1oQ4FNqomvBIl
-	 z11iCkJ8jjqj/3V+QaAxV5prFunppOo48KfoNd/kgBuvlN8wEvQzryZZF4Bwa5ygcAY8O
-	 5nZ23d71ti1yHS57bONRm799XmSDGuB7mLHAFdJu56XQNzBhBNirSE74DYSavx9AH3Apw
-	 Q8M9MtQwzl8ae5q64woETuZG6SwOYS94CTUTip8DM2SuMkEQ+0gbo65itXEAbRpKyoiNO
-	 1z7bPpCk9mHCc4NZksxiPv5ZPyRldYZekfxCDlyu70TRbvlz8f7CEkDZbmWglkPtZbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hlStVsT6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.46
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010046.outbound.protection.outlook.com [52.101.85.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796945996;
+	b=GOfg4mTXJnSvJXPfyecd8lc6TPDSArmY4Q+xukJBm7dC4YTUolk9Jv1XY9ITTeJFZiGg
+	 8B7qWFb9cgVY/cb4IKIxbFgpIhWj2gScET6j+05GrDrT5shqkWJlHLYZzCEawKBFOn3wl
+	 CZn8YN0v5JmdYDaiAe9HbxKwRqdsnVku7UZbRcvRFtpRwpTYEnp4I/LyPliwXn2yGi+//
+	 htZwKrsLY5A1hKg8DMSnnCS+6G/7FOFYx/7tII1WjxJY1Vy//GoorO9Lgm9vgdX1keekn
+	 nJzYHRhA/AGTBcbY01wsfMMIm5hwhBQICnMyR7xO5g2WPEhrI4SkkilRRtoRqSSbr+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945996;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=qC4YL6DZWttE9dGN+ps0KmBnyLz9zc4pG3MODAjQE0I=;
+	b=P42eoToiXSQen54q+WQnHBmdGs4Uzn8Vm3zwUBhQBq/mjjHvtXzbfpnX+o6Z3aXTYt4o
+	 pu6ZzMdLca2IpLR7kx/NI+31keoeXDUbClF4mKwg8oBShD9F7Hnhx8GZO7t8tVFf8WsT6
+	 hm38lQ1EY63CnyRm+Xih7K6F/+RxLisFVSLRRkWhZfXwSoF8skr9AMn0pIqW5mu8SLkM9
+	 mykGhPfcwd/qBOq1OWakEHxhUW1KLLlJuoFPls/OaILbs8boEkFA1phWMg6KJEIusKgor
+	 D2SSBANL5G3/sW6QCg6HUoHcsKK1N7tp6VmUtCgyZLtEumwRDqVleewT7AL4BILFSqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcJ4YJe9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12437606A338;
-	Thu, 10 Dec 2026 23:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12437606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A64606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=hlStVsT6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=reURmPog+0iZnz4eyrZbacxKnE1u8ye7QkynwkLMebPIJtOi0EAJgnqQ6hSxz4j0j45ZtRWxwwaRbRLvwXCLv721YSBxUos1yL7ol5Jox6z8ykLX6fQzUZSlPHq7hIb/0K1PSogT4oUYHZgi21mBWvDKMrBxBY1Q3u4X7+zuF7OEuGg2LqTTmKbadnUvvqGGNcU28zUlxrSCeKF6X+zehi7wKx1Zn/l3NQTWDUeMa0vLKr/MO0+X0ysZ0VCRmDGvzxpRx/BVpxemEBOgW9xmqe/K97cguF8TDibtJlKvn43BZgsdvtOCR6QezJsOoHON2sYJPRsUTB9Nt269JwzS8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ieSDUVBwGtK8DvAQKHXkAbVLVF/1Tfm3i1LlUm2POy4=;
- b=Kr6QpCS2LTzyGzOGmbnQ/PBbR1Ww8Z8++Kwi18GlXV8Eb1t02Kgd3pvflhLCSNAEYTSPr7nzgMGIwx7svZoQlm7O35MnMHwTRdLokC+Vwk8ES+XW2Yq4d04quuM8aEwtedid/M2rgFsiB7hqPp9LtqHEhWw7w63euQLEBSxcr4TJeWWs7cHHrszw5udxjNZljGNbR+f9fb0sTiqfjXRHcXfpMSatcMbaR6AA6xth2jWrLV1pyStdc33W677cWGyP9k98I88sMI/KmSsr1I1AOy9nSW06P24R3hOwMuf/9qpRq+g5ekHdad6U/+/JDreidVtTLpwIpeBko6wmITrxbQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ieSDUVBwGtK8DvAQKHXkAbVLVF/1Tfm3i1LlUm2POy4=;
- b=hlStVsT6JvHHVxgO5ZGFo67KiYD+ic/xrib3DdSi6DW7qHiad4gcusFFuY3SKFTf1JO4BT+5NGSmc3IPufPI2pWMfr3MiQNz/SGAbUhB4/Z6KuFRKdkR3OiVmrj9PDnfzRhyweXMyBhufecZ8Ggzsi59TLXcGf7YO6R3KIBV5oW/h+4tIVBF3n+gQmbs8pL45F2+tzBsxYmBwv4pSOaHSBFxf3/kBeDUDWhgh8Xw3lNOl9bhdjrtCgPg+++wXSI9uPiO2Vo99VAWdNz9GsxNp0M/4++bPyDmWirr9webmohMBWZVRL471KXCAlNCBO3gz85YD+BKYjaN3CgeUflkxw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by IA0PR12MB7698.namprd12.prod.outlook.com (2603:10b6:208:432::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 23:36:37 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Thu, 10 Dec 2026
- 23:36:37 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: Kees Cook <kees@kernel.org>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	WeiXiong Liao <gmpy.liaowx@gmail.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/3] mtd: mtdpstore: Do not detach from an MTD device that was never attached
-Date: Fri, 11 Dec 2026 00:36:22 +0100
-Message-ID: <20261210233619.1830090-7-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210233619.1830090-5-aambrozewicz@nvidia.com>
-References: <20261210233619.1830090-5-aambrozewicz@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL0P290CA0002.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:5::10) To PH7PR12MB5974.namprd12.prod.outlook.com
- (2603:10b6:510:1d9::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcJ4YJe9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2878B1F00936;
+	Thu, 10 Dec 2026 23:39:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796945995;
+	bh=qC4YL6DZWttE9dGN+ps0KmBnyLz9zc4pG3MODAjQE0I=;
+	h=Date:From:To:Cc:Subject;
+	b=IcJ4YJe90KDN3X3vG1DphDYLWei+5nSHHpzVuWwhEwyDOP/M6M1E1JZlU47X98Xp+
+	 LB9kWmTuh3k6NWAQx/ZzQ/4YZQQ4Adi9/x6yTThfvmV4gBGoHa+TPeWMAvEyD+w8TX
+	 49PXGryfCwsXSDejwatBcqlmQukI98Acq9MPPIlQXmfsJoNIx206hGcSKcLttvLOux
+	 2Y5rW0hWTlrCLtA0YFEFGnXsdJR4PnPWPJOwOtM7jEp0OUbxeGzJcRD+xHx/NYlZQT
+	 9BH8xP0v2oPqDP2Q+iblI0/qCGozTObOCkabcsLklkCJPWDy25WTvjctdEmZlBEzhI
+	 xS9hKLq/zsmjg==
+Date: Thu, 10 Dec 2026 23:39:52 +0000
+From: Conor Dooley <conor@kernel.org>
+To: arnd@arndb.de, soc@kernel.org
+Cc: conor@kernel.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, soc@kernel.org
+Subject: [GIT PULL 4/4] RISC-V devicetrees for v7.5
+Message-ID: <20261210-earthy-zookeeper-69b72fb56ad2@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,124 +55,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|IA0PR12MB7698:EE_
-X-MS-Office365-Filtering-Correlation-Id: 661a7a9b-e4d2-4d67-12f3-08df57166ee2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261022075727099003|261028144727099003|261021123027099003|261021121427099003|261009223027099003|5023799004|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	FU2lBP12dhCffVLm4YLqEDCpXMrUhQgfL04QKp5eW5wBnC0BXHIh275xprSZMeC66Z44HONSguqMDoMjisj6TQUFqGekD40FMmqOzi9r+Aq8SUQagihsj6wu26SO8Sl3Vktp/FWlkdYPkYF4S5CirANz6M5QSqKMSrTiIwMw9Hy/QKP8a15R8ZuSMMe4vHcBMqNiT/TTU57Ig/77hcg5xVKTayDDefYCR/Ln8XLCxO6bdiNtEbSmTkfhcA8mimUIurfXEA1P49M/s86hJUUVZxwzLxPv6FX7T2C8oaqpPoOYsI5oj+qzOtkV7SswDEjzGLwzyzb/RPwJAKf/W9ZpTsMMZFEkacs4Fc33wNlrpJ7cN4fOxEBgvJ2CJMGgfy2ccoYs0tWk6bwe3cFfXrZjNZS2uDy12WriPv9lB7HQb9QiK3Fu9nh8ydlWMu45zOVvTq9czSPM3Pe60aM7lFjogEgMNZsg/hCGI+wF5i71yAO4Jk04Nj2BgjZ+7wvkweA6jEaqjGwY47+sXeyTqgMQFTNbPZSZsqeFAyqfKIz0REDHKJ/zr3xJDWZLWXOSqo3FsMTBmCDBQMWRMTtfawFFeL54X1UVVHVyFSlom/r5VNRl0fC9jT7HODm8kN/S/7cVA+tXAxHzS0/OhEL61fmASkeLv0KToTuoHCgpkONnbKs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021123027099003)(261021121427099003)(261009223027099003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?5PO0ikKlVpQQ4R0arRxbCtHUn4RGtffdO8IyojXxAke2TPQBpZrPSGKDWuOd?=
- =?us-ascii?Q?ntxmpzw1eHpjVmw5gikU9myt299XCvl5M0r/7yC0m0K6hg3hNuSpkR0ADs9f?=
- =?us-ascii?Q?Cqg9bBWmJ5nUs4sWiTG3Cbj0xsdlBn3MbT6xUuGT31JxQXmAiRD2pyos9JnL?=
- =?us-ascii?Q?vevosYTy8v9Q2f5AnXzKCg67koNGs6WRLgP5t2HN1mreFr2u2Cbz6ZRHH5Xs?=
- =?us-ascii?Q?Hm0defnvHqFSBg/XoR8nBxWT4gy0k6dJa1B3Ie0rn4+7MFndI1PUSU7JO5sM?=
- =?us-ascii?Q?zZkw0eY5Ia9V0sNA6FUR43W0IFlFejH/mdEbSvNwWPOd6NlJqgHVKYDjclrb?=
- =?us-ascii?Q?TzCs2d+fWIj009m4ux6Wo6CisK3JqN1t/8AZxa/QUKMPQIrDg6xNjydq5aFB?=
- =?us-ascii?Q?jpSpd705ht6V2qaoXZx1PkLrcSW7/9akocmRdyxVT/Ppqb9W/9/I8YK/e7Lx?=
- =?us-ascii?Q?zhHaFOxz6y7F+0K+NOqhlSUwnUAl+c6mJbENOXDhFvdl7UiWBp21v25ixtuQ?=
- =?us-ascii?Q?Cf1liYZCmcezkojwjgbC9A8vEVnvuzwYOv/fQrVfIicIFGxU5TZU4wyXHhxY?=
- =?us-ascii?Q?anDyMAnZCbaYF4Y1rdaPG6eavvY58F9kBQWxfpOBs3qedEUK49k+DOhe0P/o?=
- =?us-ascii?Q?xFbQRzC+NPo7RpriNAD8wFeywf7+3WX4TyTTeAxua/UAQPxFioqmyz65m2Co?=
- =?us-ascii?Q?vI3LCA9tjH2dHrsiKpPi/WupABIb/RsB9HV0Av5GbZdqdlv4stYCPCb7hiFD?=
- =?us-ascii?Q?VQu7I4iwZ7PEcAYWuBSeV1rq1QHree4h5iPg54ZVtAldZ5/HocpeopLqho7H?=
- =?us-ascii?Q?1y/f7hIoO6CSYwm1VYIgWHbT24/qvzd792ihlf94v0CZZc2PzXt5bYzWQ70P?=
- =?us-ascii?Q?mkm7Yu314MOU4lDkafb1HO1TG2/PhH00R42QcF3KOCgivc9ys2IfYN3bgGg+?=
- =?us-ascii?Q?5eP5R3JSaGOnvuX12P4ICT3WBnhOGR2WJ15FwrAQchgOax5gmzw4zTvu7Ni4?=
- =?us-ascii?Q?sFZsTwUehteyvdPBDr/xJLFOv4UCnbHDIBGl9tP6yeSgNtH+8WRjWJCz+aYY?=
- =?us-ascii?Q?xW7syp++d4uoHyO3nDslDSVfRSDxBWZVq3dJEmCIKE3boDfTUjFzCDGUpnYO?=
- =?us-ascii?Q?i65ETrPaKgnDpAkHg1+6zQZXBgwVNsNvaZ2HAPI+4wE5Y2CE/8qgCfHfiZWZ?=
- =?us-ascii?Q?VraQ+IPW4gQlA4TrEmibRE+jpu3ooLrj+lMWJramqOLwW+X1Rm0B1w+Y7HRW?=
- =?us-ascii?Q?EbWiuLkHkCRTBTf52tC+QCyHbxvhGClEwpmlqHxfuzm2M+3jqHFA4J7cwlxr?=
- =?us-ascii?Q?BaME9mJsVFDe9I6sjw3jbpk0di/yaa//OtscQaQhG3RkM+6yvEgYp5jQLEXb?=
- =?us-ascii?Q?sIoIPld9Bm+UmAIhkc5rfnNnnOGDnCkGk4/+U6Fp1/rh0pqDzlSmM49YTYLS?=
- =?us-ascii?Q?R5vDTCykunghcAjnw/v9ab75ZwjcmM24EAvY4ZJfk4bQYnTgLnmCQfh59Qxt?=
- =?us-ascii?Q?Zb1DqkgDEQNYydUqkQvV4pQipXMBUbBn3ubwrcbXdA/27SUxS8xuYh0LU84L?=
- =?us-ascii?Q?KB/MMeLRQ1/P/IQTzN7OyWcntiOwkjUoKrqvJGrzldUNkRhx+YaFPcSd2GyV?=
- =?us-ascii?Q?J1OFVS5uOEP94aWOUtpyZtxNKoV8GZ2ziIqY3oqUZIN/K2IQgyu1Ecp+u2Da?=
- =?us-ascii?Q?U2y2+1wdO777TpqX7y6XvKRxR341jwCYYCDuVWhyuwYfrLYsI8zJkIOv39Bn?=
- =?us-ascii?Q?tFCdaGWN/A=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 661a7a9b-e4d2-4d67-12f3-08df57166ee2
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 23:36:37.3549
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7TX/Qu6UFBtqsbZNSG6Zr8RDlUJf017Y/X5ZAF3T7e2wYoWXk19aywzWfV66aoeMFY7NQxNK/O+FrgE3DXDw3w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7698
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kzwxs5uYRY9ChvX5"
+Content-Disposition: inline
 
-mtdpstore_notify_add() records the index of an MTD device whose name
-matches pstore_blk.blkdev before checking its size, erase size and write
-size, allocating its maps and registering it with pstore/blk. If one of
-these steps fails, cxt->index stays set and cxt->mtd stays NULL, as for
-a device that blkdev selects by its index. Removing that device, or
-unloading mtdpstore, then matches the index in mtdpstore_notify_remove()
-and mtdpstore_flush_removed() dereferences the NULL cxt->mtd:
+--kzwxs5uYRY9ChvX5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  RIP: 0010:mtdpstore_notify_remove [mtdpstore]
-  Call Trace:
-   del_mtd_device [mtd]
-   del_mtd_partitions.cold [mtd]
-   mtd_device_unregister [mtd]
-   cleanup_mtdram [mtdram]
+Hey folks,
 
-Act on removal only for the attached device. On a name match, clear the
-index instead of recording it: a recorded index would outlive a rejected
-device and select a later device given that index.
+Last patch here I only applied today, so hasn't seen linux-next although
+I assume it will have by the time that this gets pulled.
 
-Reproduced with mtdram under QEMU and KASAN; with this change the
-removal is quiet and a later matching device that passes the checks
-attaches.
+Two new platforms and relatively little outside of that. The jhb100 stuff
+misses again this time (still no clock drivers landed to my knowledge) but
+the ultrarisc stuff that missed last time has arrived.
 
-This patch depends on patch 1 of this series, without which removing a
-second matching device first leaves the attached one on freed maps.
+k210 is deprecated (marked BROKEN) as discussed at LPC, but I'm curious when
+I should actually delete it. ASAP or give it a while for persons unknown to
+realise that you can't build it?
 
-The bug was found and reproduced with an AI coding assistant (Claude Code).
+Cheers,
+Conor.
 
-Fixes: 78c08247b9d3 ("mtd: Support kmsg dumper based on pstore/blk")
-Cc: stable@vger.kernel.org
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
----
- drivers/mtd/mtdpstore.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-diff --git a/drivers/mtd/mtdpstore.c b/drivers/mtd/mtdpstore.c
-index 55b5b8a9bc0d..4e09dc83711a 100644
---- a/drivers/mtd/mtdpstore.c
-+++ b/drivers/mtd/mtdpstore.c
-@@ -388,10 +388,10 @@ static void mtdpstore_notify_add(struct mtd_info *mtd)
- 	if (cxt->mtd)
- 		return;
- 
-+	/* blkdev names a device: stop matching it as an index */
- 	if (!strcmp(mtd->name, info->device))
--		cxt->index = mtd->index;
--
--	if (mtd->index != cxt->index || cxt->index < 0)
-+		cxt->index = -1;
-+	else if (mtd->index != cxt->index || cxt->index < 0)
- 		return;
- 
- 	dev_dbg(&mtd->dev, "found matching MTD device %s\n", mtd->name);
-@@ -527,7 +527,7 @@ static void mtdpstore_notify_remove(struct mtd_info *mtd)
- {
- 	struct mtdpstore_context *cxt = &oops_cxt;
- 
--	if (mtd->index != cxt->index || cxt->index < 0)
-+	if (mtd != cxt->mtd)
- 		return;
- 
- 	mtdpstore_flush_removed(cxt);
--- 
-2.43.0
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/conor/linux.git/ riscv-dt-for-v7.5
+
+for you to fetch changes up to 8b4d5df4ece5b689989327aac3b809e29525b033:
+
+  riscv: dts: microchip: add beagle qspi pinctrl configuration (2026-12-10 15:56:57 +0000)
+
+----------------------------------------------------------------
+RISC-V devicetrees for v7.5
+
+Microchip:
+Low priority fixes and minor updates, such as whitespace or adding
+pinctrl configuration.
+
+Canaan:
+Deprecate the k210. I was speaking to Jesse Taube who intends actually
+trying to maintain nommu so perhaps there's some legs - but the boards
+for this device can't really even boot any more and what did exist was
+arguably not even functional as a toy so any nommu support on an ongoing
+basis is gonna have to use a different device anyway.
+
+OpenHW Group:
+Another string in my bow it seems.. The expectation is that this will be
+a low volume platform, so I don't mind being the applicator of patches
+for it. Either this, or the RISC-V MIPS Boston development platform, will
+be the first FPGA based thing on RISC-V - both meet the minimum standard
+we have set for entertaining such things of having clear and versioned
+images/releases. There's two devicetrees added, for 32- and 64-bit
+versions of their reference implementation and bindings for the generic
+RISC-V bits that all platforms reuse.
+
+Ultrarisc:
+Another new platform for me, although this should be on a transitional
+basis (IOW it's gonna be permanent isn't it?) as the original submitter
+left the company and their replacement on the upstream support wasn't
+ready to handle things yet. I hope that ultrarisc will take over for
+this platform next time around!
+For now, there's two devicetrees added for Milk-V and Shenzhen Rongda
+boards along with bindings for the generic bits that all platforms
+reuse.
+
+Misc.:
+Reorder some maintainers entries, add an Andes compatible, add clocks
+for the anlogic dr1v90 and add the clint for the SiFive fu750 to match
+what's in U-Boot etc.
+
+Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
+
+----------------------------------------------------------------
+Conor Dooley (4):
+      RISCV: canaan: Deprecate (oficially) the K210
+      MAINTAINERS: Add openhwgroup to RISC-V MISC SOC entry
+      MAINTAINERS: merge ANLOGIC SOCs into RISC-V MISC SOC entry
+      riscv: dts: microchip: add beagle qspi pinctrl configuration
+
+Han Gao (2):
+      dt-bindings: timer: add the FU740 CLINT
+      riscv: dts: sifive: describe the FU740 CLINT
+
+Jamie Gibbons (1):
+      riscv: dts: microchip: update SEV kit memory map
+
+Jia Wang (7):
+      dt-bindings: vendor-prefixes: Add shenrongda
+      dt-bindings: riscv: cpus: Add UltraRISC CP100 compatible
+      dt-bindings: riscv: Add UltraRISC DP1000 board compatibles
+      dt-bindings: timer: Add UltraRISC DP1000 CLINT
+      riscv: dts: ultrarisc: Add initial device tree for UltraRISC DP1000
+      riscv: dts: ultrarisc: Add Shenzhen Rongda M0 board device tree
+      riscv: dts: ultrarisc: Add Milk-V Titan board device tree
+
+Junhui Liu (1):
+      riscv: dts: anlogic: add clocks and CRU for DR1V90
+
+Krzysztof Kozlowski (1):
+      riscv: dts: microchip: Correct missing space
+
+Marouene Boubakri (7):
+      dt-bindings: vendor-prefixes: add OpenHW Group
+      dt-bindings: riscv: cpus: add OpenHW Group CVA6 compatibles
+      dt-bindings: timer: sifive,clint: add OpenHW Group CVA6 APU
+      dt-bindings: interrupt-controller: sifive,plic: add OpenHW Group CVA6 APU
+      dt-bindings: riscv: add OpenHW Group CVA6 APU boards
+      riscv: add ARCH_OPENHWGROUP Kconfig option
+      riscv: dts: openhwgroup: add CVA6 APU on Digilent Genesys 2
+
+Mina Hui-Min Chou (1):
+      dt-bindings: riscv: add Andes A27L2 CPU compatible
+
+ .../interrupt-controller/sifive,plic-1.0.0.yaml    |   1 +
+ Documentation/devicetree/bindings/riscv/cpus.yaml  |   4 +
+ .../devicetree/bindings/riscv/openhwgroup.yaml     |  33 +
+ .../devicetree/bindings/riscv/ultrarisc.yaml       |  27 +
+ .../devicetree/bindings/timer/sifive,clint.yaml    |   3 +
+ .../devicetree/bindings/vendor-prefixes.yaml       |   4 +
+ MAINTAINERS                                        |  27 +-
+ arch/riscv/Kconfig.socs                            |   6 +
+ arch/riscv/boot/dts/Makefile                       |   2 +
+ arch/riscv/boot/dts/anlogic/dr1v90-mlkpai-fs01.dts |   4 +
+ arch/riscv/boot/dts/anlogic/dr1v90.dtsi            |  28 +-
+ .../riscv/boot/dts/microchip/mpfs-beaglev-fire.dts |   7 +-
+ arch/riscv/boot/dts/microchip/mpfs-pinctrl.dtsi    |  20 +
+ arch/riscv/boot/dts/microchip/mpfs-sev-kit.dts     |  31 +-
+ .../boot/dts/microchip/pic64gx-curiosity-kit.dts   |   6 +-
+ arch/riscv/boot/dts/openhwgroup/Makefile           |   2 +
+ .../riscv/boot/dts/openhwgroup/cv32a6-genesys2.dts |  30 +
+ .../riscv/boot/dts/openhwgroup/cv64a6-genesys2.dts |  32 +
+ arch/riscv/boot/dts/openhwgroup/cva6-genesys2.dtsi | 134 ++++
+ arch/riscv/boot/dts/sifive/fu740-c000.dtsi         |  11 +
+ arch/riscv/boot/dts/ultrarisc/Makefile             |   3 +
+ .../dts/ultrarisc/dp1000-milkv-titan-pinctrl.dtsi  | 108 +++
+ .../boot/dts/ultrarisc/dp1000-milkv-titan.dts      | 201 +++++
+ arch/riscv/boot/dts/ultrarisc/dp1000-pinctrl.h     |  63 ++
+ .../ultrarisc/dp1000-shenrongda-m0-pinctrl.dtsi    |  79 ++
+ .../boot/dts/ultrarisc/dp1000-shenrongda-m0.dts    | 113 +++
+ arch/riscv/boot/dts/ultrarisc/dp1000.dtsi          | 865 +++++++++++++++++++++
+ 27 files changed, 1809 insertions(+), 35 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/riscv/openhwgroup.yaml
+ create mode 100644 Documentation/devicetree/bindings/riscv/ultrarisc.yaml
+ create mode 100644 arch/riscv/boot/dts/openhwgroup/Makefile
+ create mode 100644 arch/riscv/boot/dts/openhwgroup/cv32a6-genesys2.dts
+ create mode 100644 arch/riscv/boot/dts/openhwgroup/cv64a6-genesys2.dts
+ create mode 100644 arch/riscv/boot/dts/openhwgroup/cva6-genesys2.dtsi
+ create mode 100644 arch/riscv/boot/dts/ultrarisc/Makefile
+ create mode 100644 arch/riscv/boot/dts/ultrarisc/dp1000-milkv-titan-pinctrl.dtsi
+ create mode 100644 arch/riscv/boot/dts/ultrarisc/dp1000-milkv-titan.dts
+ create mode 100644 arch/riscv/boot/dts/ultrarisc/dp1000-pinctrl.h
+ create mode 100644 arch/riscv/boot/dts/ultrarisc/dp1000-shenrongda-m0-pinctrl.dtsi
+ create mode 100644 arch/riscv/boot/dts/ultrarisc/dp1000-shenrongda-m0.dts
+ create mode 100644 arch/riscv/boot/dts/ultrarisc/dp1000.dtsi
+
+--kzwxs5uYRY9ChvX5
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxs4SAAKCRB4tDGHoIJi
+0rqzAP9mu/cmBqwZZHW5bSvPBfhBOowBRyZCcN6Z5jQFbEI+7AD/RAwB+FMM3K6a
+30sprEu6jg375xXohoXdPF6GMj19OAA=
+=L/Fc
+-----END PGP SIGNATURE-----
+
+--kzwxs5uYRY9ChvX5--
