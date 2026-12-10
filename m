@@ -1,47 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912424;
-	b=TdJEzGNflFk8i2UbH3+VLSsp66D7x9rq0RtPgHMICeXvs2lSLQGg9vC1Q7eGMkwYNwc2
-	 aThUpupi2iR9GL1ODoE79Qp6i1CCDSBjLuNQd7tdusE3CmCt9AXIjOgGElwg7bsl+Ui74
-	 UNv9a0T8xIX8fkobdlbUwzZf7fbVnQnZHhgUw4J0WwhdM/YITSBc2iuEmbsCmGU5G4kEl
-	 1BydmzJ9JwRAUI1A4OGpcDarDsgoniLIApw2BdVHhCDiMXxEdVcSnWUsnNF1gcslP8Li+
-	 7bgjfaR1J6CY4FIRFulEd8wZ+isjaYTrORmbHV/xQSRz00svPfPwf4/cy4kaHcVM03A==
+	t=1796912434;
+	b=RGtvALCUCxRmVFSvauyf5ODwvrOIoyP5FxpkPKRptxzTpsqYxy4Y/2KIkf/bFvFFYYsU
+	 vgtHi9XY4R424oHZByMbvgWfnFAT6g9lqyaXpHve6QWu5qTLxw/cOHfMQoozmJ7ykLrHX
+	 8+ab9XXf5UfWHQHcu4Y2VlKISuZHnSvximYpy2R+UKnJWRDh9ZH6moW04dHX2BsFDmYEy
+	 1nNP1AjahxFEFBHCsJAwxBv+gaahaypQt3LZJOuKwHD4dD+UbNRGA/43KinGbX4efpEgL
+	 eu9k+R4EUewcqZf0QHVoU4Gqd80/O44InF0stfsJ1KBn7lWhHjtmq/LnY3N7OIUEgzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912424;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
-	b=pyzpflBtMxGhGb/ogr9uT3AcxKB1h3i8a2Neyp/hVCbnD2a7rpE8OYLEJyHE0KzYw81t
-	 aYh1RQLCxiYn8YGO+9PUTAQKd5tsXL7XKKUsxk8lRTil8V+G6WJDgyAKelEWpKUKPYLmO
-	 CVSO8RodFgooF5WN3Hts46UDWsHMeq445nt5I3wTlkPIZ62YBwT6vhVzkhGYH14ra1uqF
-	 qPtSJq13BdFvoOJ9XDVByvWnkdy08DhQFNi5LPdBUrhJmmsrwEgvSYWPE3lFx3nasdV6P
-	 1uhFkbdccRwZJGNYaPGs7wKisKJun2MJgpmLZvAJSgmmB1yEwoKyEhzX1DkvhofD0rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912434;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=a5DnIeLKXgFr5VNpl7ucG2kajh7LzFwmwFsfo5QV8Mo=;
+	b=G/ldSONEplqbWx9Vi0c7bjT2uZDMxBcQ4NNoPReh8P2PGszEPGVlgYbJs3S38XXob/WP
+	 VC/wYybXnCuCbQm6QgZxsnWajwffVftup2xZL1bB76Ta+j+3tQb9TGG7TfInhLmVsdMCU
+	 y4xo74zRbOSeOVBr5B7i7NMtb0vYS0tAmlWWwhZIKwZdaj20r1VUXylp5pfe0T1QK2iYw
+	 fEFOFmyzsRWOqUTmMFYBtD0GrtslSJxaMEBoehgZdiZ1S+Zu4x7qnAlSqxA46/jTLK1ed
+	 2FZmYL/pyVX+yJUADRc6tlCtX9q5NQuGoAML+XZ4gPHRqfJJtwc+616pgpxVTHRj1JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Eldd0V4f;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC0C4606A687;
-	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5AD606A32F;
+	Thu, 10 Dec 2026 14:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5AD606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6xBap2r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 283ED1F00A1D;
-	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912424;
-	bh=HYvD0l27dHHO6l3b7pqE37zpW4FB6YeCH0b+ojcJO9o=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=k6xBap2rUjnHQVKKLB2NZJ/zgfrMSZwdkgq6JcwT0byZaUEqv2Iknlq8734u/JcnK
-	 l25Yhj8KNKtQiIut+gLXrdPJY7JS84eFkt+omeqq0sQdK86f19U1xTdbRXb2Xlvcco
-	 eBRnMEx8xxL4cC/V+H82fxhMdO2gZU5wCA50valU7SI49Td26+cr7qBeIG9nmiSl1B
-	 pXJSeNAhKmuoEE658L+nzdSjdGid1kziqTWr2iadzGoy9jwKOFUSgFo59dh7oLvY1m
-	 RDo1EkC1tjAPJiBemNFyi9m2AYSllCqRQCxsPmHsO3ka6tM3N5FuCbkqVtB1SmE5ge
-	 U2r7Uu8YeqpIQ==
-Date: Thu, 10 Dec 2026 08:20:23 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Eldd0V4f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796912432;
+	bh=bGPP/O9eTXiqG3LxxJ1Q9Dco6Q8fNmLphaDUPsSh4N0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=Eldd0V4fcPR53UCmLe5b/yaBreeIE8BiftHD2iJN+AQX7ASrkDAZEPP8A7MXYd7wS
+	 FwV/AbHyAkTVr9eGoJm02hYi+az/m4e0V1woZTT44WCFII6Za3Ks9IKYISw1AxVWQ2
+	 Hn7L86Zj+VsF+G6W1nxnwQg8aiaIwvqx5EgUlMFwYR+tRc6nMWv7UDlFhq/vG5uN/X
+	 qL8+Z9GhjBXPVl6aQ7Ca9eRBhtJvXhAOQ8sxaMFoY2Uz6TOi0peaJr66Y8RRCvreGs
+	 0kpWZKEJAJwXdKotQpEF8F7NWH2PmwjpCjoP+BVuPUkMV/hAAc/R7NUKjAeKw9nvoQ
+	 bBCTKwfuSQirA==
+Received: from fedora-25.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id CF26817E0564;
+	Thu, 10 Dec 2026 15:20:31 +0100 (CET)
+Date: Thu, 10 Dec 2026 15:20:24 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Christian Gmeiner <christian.gmeiner@gmail.com>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, Lukas
+ Zapolskas <lukas.zapolskas@arm.com>, Paul Toadere <paul.toadere@arm.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, Christian Gmeiner <cgmeiner@igalia.com>
+Subject: Re: [PATCH v2 2/3] drm/panthor: Report the CS fatal errors through
+ GROUP_GET_STATE
+Message-ID: <20261210152024.381df1e3@fedora-25.home>
+In-Reply-To: <CAH9NwWeEACOzj8De8P3+MtT9W46QqG7aWtiBo-1S5nLftkbWTA@mail.gmail.com>
+References: <20261104-panthor-fault-info-v2-v2-0-673b31f3840c@igalia.com>
+	<20261104-panthor-fault-info-v2-v2-2-673b31f3840c@igalia.com>
+	<20261119094846.5cc0f99a@fedora1.home>
+	<CAH9NwWeEACOzj8De8P3+MtT9W46QqG7aWtiBo-1S5nLftkbWTA@mail.gmail.com>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,113 +80,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, 
- Detlev Casanova <detlev.casanova@collabora.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Michael Riesch <michael.riesch@collabora.com>, 
- Amin Gattout <amin.gattout@gmail.com>, linux-rockchip@lists.infradead.org, 
- linux-pwm@vger.kernel.org, 
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
- Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, 
- William Breathitt Gray <wbg@kernel.org>, 
- Alexey Charkov <alchark@flipper.net>, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
- Heiko Stuebner <heiko@sntech.de>, mfd@lists.linux.dev, 
- Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-iio@vger.kernel.org, 
- Chaoyi Chen <chaoyi.chen@rock-chips.com>, linux-kernel@vger.kernel.org
-To: Damon Ding <damon.ding@rock-chips.com>
-In-Reply-To: <20261210100131.2726134-2-damon.ding@rock-chips.com>
-References: <20261210100131.2726134-1-damon.ding@rock-chips.com>
- <20261210100131.2726134-2-damon.ding@rock-chips.com>
-Message-Id: <179691238994.3053604.12460640284617696113.robh@kernel.org>
-Subject: Re: [PATCH v7 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Thu, 10 Dec 2026 14:09:40 +0100
+Christian Gmeiner <christian.gmeiner@gmail.com> wrote:
 
-On Thu, 10 Dec 2026 18:01:27 +0800, Damon Ding wrote:
-> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> several new features, and consequently differs in its bindings.
+> > > @@ -1412,10 +1421,20 @@ cs_slot_process_fatal_event_locked(struct panthor_device *ptdev,
+> > >       info = cs_iface->output->fatal_info;
+> > >
+> > >       if (group) {
+> > > +             struct panthor_queue *queue = cs_id < group->queue_count ?
+> > > +                                           group->queues[cs_id] : NULL;
+> > > +
+> > >               drm_warn(&ptdev->base, "CS_FATAL: pid=%d, comm=%s\n",
+> > >                        group->task_info.pid, group->task_info.comm);
+> > >
+> > >               atomic_or(BIT(cs_id), &group->fatal_queues);  
+> >
+> > We also update fatal_queues in the tiler OOM path if we get passed
+> > inconsistent properties. Dunno if we should set execption=OUT_OF_MEMORY
+> > in that case. fatal_queues is also forced "all-set" if the FW becomes
+> > unresponsive in the tick update path, which could qualify as
+> > FIRMWARE_INTERNAL_ERROR. My point being that, for any bit set in
+> > fatal_queues, we should probably have a valid queue->fatal.exception
+> > value set, even if it's not necessarily the HW telling us what went
+> > wrong, so the UMD doesn't have to guess.
+> >  
 > 
-> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> and other functions share the same register range, clocks and
-> interrupt. Model the shared resources in the controller node; only one
-> function may be active per channel at a time, selected by the
-> "rockchip,pwm-mode" property.
+> Agreed. Besides the real CS_FATAL, two paths set bits:
 > 
-> The controller can use the "pwm", "osc" or "rc" clock as its working
-> clock. And the interrupt is used to signal events of the individual
-> functions, such as the end of a capture.
+> - group_process_tiler_oom(), when growing the heap fails with
+>   something other than -ENOMEM. I would report
+>   DRM_PANTHOR_EXCEPTION_OOM there, as you suggest.
 > 
-> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
-> takes over maintainership of the existing pwm-rockchip driver and its
-> binding.
+> - tick_ctx_init(), which flags all queues. This is not the FW hang
+>   case. It runs when the VM has an unhandled fault and no CS_FATAL
+>   was reported.
 > 
-> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+> For the second one I would not make up an exception. Lukas proposed a
+> group state flag, so I plan to add DRM_PANTHOR_GROUP_STATE_VM_FAULT
+> and leave the exception at zero. Userspace then reads the details
+> from VM_GET_STATE.
 > 
-> ---
-> 
-> Changes in v6:
-> - Model the PWMv4 block as a multi-function controller node with
->   function child nodes instead of a single PWM controller node.
-> - Add child bindings for the PWM generation and capture functions.
-> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->   "ROCKCHIP PWM".
-> - Describe the clocks as controller working clocks, and select the
->   source statically via "rockchip,clk-src".
-> - Drop the Reviewed-by tags, as the binding was substantially reworked.
-> 
-> Changes in v7:
-> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->   the channel function out of the six hardware functions (default PWM
->   generation). "#pwm-cells" is tied to the PWM mode in the schema.
-> - Drop the now unnecessary #address-cells and #size-cells properties.
->   (Sashiko)
-> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->   the channel node carries the pinctrl of the active function.
->   (Sashiko)
-> - Move rockchip,clk-src after the standard properties. (Sashiko)
-> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->   remaining files to it together with the patches introducing them.
->   (Sashiko)
-> - Drop Nicolas from the maintainers of the new binding and the
->   MAINTAINERS entry; he is welcome to be added back if he wants to
->   continue maintaining Rockchip PWM.
-> ---
->  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 147 ++++++++++++++++++
->  MAINTAINERS                                   |  10 ++
->  2 files changed, 157 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> 
+> Would that work for you?
 
-My bot found errors running 'make dt_binding_check' on your patch:
-
-yamllint warnings/errors:
-./Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml:91:31: [warning] too few spaces after comma (commas)
-
-dtschema/dtc warnings/errors:
-Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.example.dtb: pwm@2add0000 (rockchip,rk3576-pwm): "#pwm-cells" is a required property
-	from schema $id: http://devicetree.org/schemas/pwm/rockchip,rk3576-pwm.yaml
-
-doc reference errors (make refcheckdocs):
-
-See https://patchwork.kernel.org/project/devicetree/patch/20261210100131.2726134-2-damon.ding@rock-chips.com
-
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
-
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
-
+Yep, that works too.
