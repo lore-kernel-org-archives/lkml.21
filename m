@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916204;
-	b=sGkXr+YNz8zsR7rHc04U51KDkc8YCd5d5VPl+/ZIv7/VC/23bzBzvF9F+i0eqgcisihp
-	 XG2MH0rBjwBoo38CJAMp6zZ5uciCj5HwCa2dDeEe0jmjUQfSi7DTgwPMpbGp1/hJwqhGH
-	 DI9uhX+K7dgJL61PSkCu2LJMEsZ5wrTZDZScDB7918yhepUpQmiJbUrXbgXX+xMTVkhU7
-	 vRG2qwo3bthAE/pfKb32DBsFIiQ6pEqZpt0zo6/YCrRm4waQ5R/nUq4cCvdgtuXIfmCXW
-	 HjWgS4WYEy/HLxFOe+afT2kVbE8bcGj3+LLRTP92l0fylaYFubLWFx62cWaVBF3L0Vg==
+	t=1796916214;
+	b=pSoN3bEKI0X+BCRzkcv7lua01u2If/dwPGjqfj1TRWiGX1Bi1VB759NORyFGNqSvO1x/
+	 +ynUf0OlXymDyUAJE8Kq2m32o5dGQI/8uIPBc7X2OWeBA8iH5bD0gRvkRP7IA9IIm548h
+	 1qKeAvE6sgZSeLeM81KQ+BRuc8g/hBZ2rR2DcYpNilRGGOeMVWVVdRBfoS51lLjNaapCj
+	 FWUHfZ7FWuY/0+6jX3GxgB25ElPSe7durX7DFYwO875ynQZHvVXInu6/J09JM2KtZLu7g
+	 CX3Lcq4yuHwmds6KrOuQLp7OkJpsYNvOe5n0XMKaiBhXkN5EUNauoFBWQUrX1KqlrIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916214;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
-	b=aO0Fb5yUeqkNo1ZKbXA3wQCT0ugXD+Nb6ZHONFV+s9YZ/JeIJsQNVRrxChCeh1YNRCmv
-	 5F/HXN1/HNlegfYvuZfVc0271xgxZM7DMWpAFqLWJp5BJ8VirRxWspimwcJsaugucbc6S
-	 3wLZ9dTKvybuqoBfh141fEEEU57N2fQhkxyo8W51ZctsW5UH2XVmBqGQBFRudhN6hQ1wC
-	 gjy4Xya+TVXUMQR6GepOK3YrQ4sYUP7HaP6Rjp4A8PzMasxWjrzUBJinemzX7W/IUw1U0
-	 3DOrbtzxo6YB5z7S/yjHL3S+XhMTpXrj357SwyE3H56XUlvuoHDHyKKjl+4QmGmvGMw==
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
+	b=BuHWwpBwNSRU9qWKNkkTRsUq7N0jDZXcYdrHge4SXmHUs5Hrep/AhIyPsOpLepvfrhYC
+	 RsfVovOD39xUB6uKn2+2nnysQNlO0byTUONdyB48olqJTcjN8c2o6+H62kdfSxZdFt9Uc
+	 fl54qRThB8J0qJn79BoTu8SwtuZssRYAC0k6VKQU6HS6cAgQNHij5TxG8gTJykYKLR26x
+	 FIQ32rx0gsgWSD92pk0bR6jcW5jbrvBogIFWeXIVyJLNHfMISOcTZuuKJnqJPWOZj61n2
+	 2pOKD9RVpwWzzSrUPyk8gAaZ6VvsC2R+A/st1xIlnhnHcDcVb1qUYCX4uYAsKKM5e3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgxZNNg3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmGpDVOk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF48606A31D;
-	Thu, 10 Dec 2026 15:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD362606A325;
+	Thu, 10 Dec 2026 15:23:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgxZNNg3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E9A61F0092B;
-	Thu, 10 Dec 2026 15:23:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OmGpDVOk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C40611F0092B;
+	Thu, 10 Dec 2026 15:23:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796916204;
-	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	s=k20260515; t=1796916214;
+	bh=CzegLbUsquqVtpOAinxNanyANEg0qEw7szKZZfc7AyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hgxZNNg3kdhL0loWMBStdAyLOqspUEo2oegXL+FxxuVf/oD2FvsE2bhu/ArMwJw2W
-	 DeNV0tKA/fKz81lqNBGwRieeE9kwMVX+HFvm9mchM1aT2WoTpIND0n2bKRUsRPv+17
-	 tUHPw7a216tBZ4nbHNvkJ8dDKWflTTaOihy2S/B7PHuu8sgiX85lVb+KHGdqRw6NLN
-	 uWwTNTJTHp9TaSRYlh0AIBjaC88KTDkY4VxeKONOWsot7iVIoArImJ1qBkc4RDnCU2
-	 hfhE2AjdzDAL3RPXFjhCFI/FYeh6R+oVy15vqRUpM7nDXx6LmW7kxNCONBNzHze0el
-	 TMT0UPJo9Q7ng==
+	b=OmGpDVOkiTgGsQr8W6f8YtFn/+TBTIObrrKRX6CgXGxDrjEsAp3caAKc1e1CEyJGA
+	 fh4VSE7zK/oxm2FSO3dGNRYBJ14ZD6tiUsCAaBbgNpRqe1ArNxsKXXmRyLEClLfZtQ
+	 wEsI3JGDYUAhh+cdOy4Br4qYlaj1uXKfWFJdXhAA8b4B94Zam6VRAfzX2p41KwSo8h
+	 czr+/S6t1S985yAgQFDcPuTCFqoRBKlaDPIKCP7SaMMm+adRG4MgzLa6lbfijmZww9
+	 eh4qVEm7i/rj2x63WVdFs9GshbJWC4E+/38h19//wQ3ftEGZ6az8yC/EMcHvOMvJ4X
+	 B5bCRdSGW+fvQ==
 From: netdev-bot+sinfo@kernel.org
 To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, alice.michael@intel.com,
- piotr.marczak@intel.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: 
- Re: [PATCH net] i40e: Fix potential VSI array leak during recovery setup
-Date: Thu, 10 Dec 2026 15:23:23 +0000
-Message-ID: <179691620306.3307.8227071228187050775@kernel.org>
-In-Reply-To: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
+Cc: sgoutham@marvell.com, rkannoth@marvell.com, gakula@marvell.com,
+ sbhatta@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, jerinj@marvell.com,
+ george.cherian@marvell.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: octeontx2-af: Fix potential NULL access during
+ reporter cleanup
+Date: Thu, 10 Dec 2026 15:23:33 +0000
+Message-ID: <179691621335.3307.1394058022378807545@kernel.org>
+In-Reply-To: <20261210151734.429482-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210151734.429482-1-liguangshuo@mail.sdu.edu.cn>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -70,6 +70,10 @@ Hi!
 
 This is an automated message. This series looks like a fix, but its
 commit messages seem to be missing some information:
+
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
  - What hardware the change was tested on. For driver fixes please
    mention the device (and if relevant firmware version) used for
