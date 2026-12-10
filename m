@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908656;
-	b=HjdP7OVVeV94+IuucQOxnw2QPDTm3NBJ2Y44DKwQ+lQvEqxhn4aRNH/MyN9HIcGKaOHy
-	 50/gBHC17HQMw84a/YlICtWm1GBtHhhF6xwji5lvULMcJav6iORRgNyjTD99Sh769B7zF
-	 iSBc38cCZazqI1UtUlz/e0tuJPai14jWH6e3uk62AkGzmZZshPBZq1Wt/zc8sehDFMFQs
-	 01vQmDX9n9b6QnUB0z1eZ4TRbu5PFWA5BiqCtne0g93eTNQKcf6t8b7R8QR7AhddeTZ1d
-	 Ke23pM8//xXG3hbJJaFM3xtCokfPVLD8aGFTXaGVDQCFU3qRJzLICpPtdH4D9p7LCbw==
+	t=1796908685;
+	b=arB6pkoDUi/WpoA8EgP+7kTSdmwANAxxUDPiM4SjDZ5799RH41zRkG8PkKKd5XTVHXnN
+	 y6eJiBOSOXj0EUi/kZEis+tFGaUVyVwmHjzn5jelojpmwzt9c9avMENuyn7bG8BLCCFqu
+	 8yWPJFT3GXPeiThHiIEN999Mer2LWla6ObhFH1p5H2Sb1LA4L3tJvzt399sqMNRvVQ5Jk
+	 kGL5vYnQUvucBr+qX/3rqlCfiANYhHloOP7BhJ3IvhyzLpMyR9PTlXEtefMviimLmVpJT
+	 brVPo85P5L6W2f9B1ak/fFMYS5v6SLb+HVO8xlx8U/DxUYPHK10vBlNm8Vuna3Ivj2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908656;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=j8oEjyN1Biz0AE5gqk77ubUOdVdagJ2ZREtEliSo1ms=;
-	b=P7BoSu0AW5tl9e/m+ARjj93aMaXYilRgzGaqyhIVtulUdLNinQpKNs7RwHQOVCGQ9HaH
-	 nar9/gCdd+zSlbUilZn/p/iyF6u6YMLp7nHqnprPCw0oyj7B9wpTqT9rARfbHlTnTisYi
-	 dv7RmrkRC3zv3coa5wy0HqqbFrtOQW7Qqi6J2OA0FOKZhTvqWuMzjKR6h+sgjAysZJPSH
-	 f4g627IwgDBm7pqJiQFnG38C7sDck/99x4bLPwOtYSGtWh0hnVGX8T9yBjkR+tliSf/IS
-	 aBxl0RhWsSODjXtYmg5vZ2xjJGoQCCzS2s76gRfuxoerapQhhiEAPM5HM+ECIUmTHqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908685;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ezi1UImVMve3ejsJnrgmeir5WNK18qNwKzfhd45T52U=;
+	b=rFFmPzTQ8TfzFfxlEOGoglnGfUWWFAVk41kBVgIX25WDUCcohdCsRrE8l4EkW8shwdc2
+	 xQ9xCd1cAv5G06kcZwJANAueTm2kutyZnVMCqFKBM6PdcH2RwbPBcLUmosv4s0pne8J22
+	 kaHZYU6fm8WoPpJlMGglVWOdYKKmkltsexz3gX0xwzcf+bhJCuKrfmGKpfdi23HKtu3i+
+	 nox4QK9hCvVVXOISIEh372pQt0IYtuoE/L2kKffx1P9lWIKeDRkkqFBpiYas5nlo1P+Gy
+	 7a5aLCfw9L7s5P8WvbvxpaX90j5KHyryuWi+HsRAMwNLmyad6WWhZVRq1/lZLQOznGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpPMH03Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=b1x6FV0g;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A008A606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEFBD606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:18:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEFBD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpPMH03Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA3D1F00A10
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:17:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908656;
-	bh=j8oEjyN1Biz0AE5gqk77ubUOdVdagJ2ZREtEliSo1ms=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OpPMH03ZArjmlJp1E0/F8sERpxDna6XFnRYRLPGeuk/TaBuTS4R5kx5meX4cim8Zu
-	 bEY7bkVKv0ikC2CAg7YDGndJcL5VCR9PmRBr+lk7DDrstDP6nFj1WV2S2iyqrq4+bm
-	 zyM+yRcRlqLccVc+plEt5nAOUQ06mX9xLqmS4lB0wyShSMStNa304pZv1nL+C9K/Kb
-	 woRgnWu9fVTthQOWFQlLClxE1V9p/+7mcOPrn4bSRm9AvPOFClGetoRHx9dFRDLmCa
-	 x+G88hs5kPpc0t36KCzl5K3GA0nnki30mAnq77OxijbGC2DSPs/4bVodrKuB2MEzZt
-	 9vUGFwk9TvQTQ==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so1277121e87.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:17:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGzesSEUAWVc+wfiFEhZ3EwR0wdeTi0PpII/AV2IULiJoORpdBpvfafgMSQx8Q8jvi3D1kcwOHb707/KfU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/Rx0wq7Pg56U5eeywV8Ct+7EMRMrod0kp4WvNoJDCdAw0+H+K
-	DXqJDPRRy8hNZ0tx1RTVltgIzMxmj6TgXxTdiA8EVyaS+TmEru9Tlm3piyIPDuEEH1Rfz84jPRQ
-	QGBekfe4XLsYzHw03NhINRW20BW0wo8w=
-X-Received: by 2002:a05:6512:1103:b0:5c3:9bae:198e with SMTP id
- 2adb3069b0e04-5c3b4c1a817mr1477627e87.29.1796908655178; Thu, 10 Dec 2026
- 05:17:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=b1x6FV0g
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a32576da88so1303348f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:18:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796908683; x=1797513483; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Ezi1UImVMve3ejsJnrgmeir5WNK18qNwKzfhd45T52U=;
+        b=b1x6FV0gEHjkGIpbTaL2eLXsb4zEr9NLKfNgnoOtt/tAfXDgHOeVRbexr3SVsQp+CG
+         9HfX9CLavLujmVJTJo2uIk/s3PVkpLp8Wjgzw+fU3OxtzC1OploFEhIwRQ+EI0Qh7pSi
+         V0OU+czu5OXQMV8f5MG9bW2gVfdE4UOFnhdH9unhpjU2XT60F2eqdEY4GNStOMI/AccX
+         f4ce3+nqQOqaYyl90tiB6UzgCgiF6pkQ2YYG1ymaStM8VDVW/dYEe1VmnqNuk3Vf7mMq
+         WXwDOvMTPV9duWhCRKzfzxN2BU9Rvm0eOemU9+2ayK6KP26YlISpUW+yjCNd92+Wf4JG
+         8xUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796908683; x=1797513483;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ezi1UImVMve3ejsJnrgmeir5WNK18qNwKzfhd45T52U=;
+        b=sy6TK8zYKCoJA5gncnMPXSHlGCPj6oIku/wXgmR7MeZUmNQUnqYjSOPGJrbAZPQUtI
+         T45u6hw41r8t0pXC7sUFRqeEofNLBB3emBPKZs+4Hxh3dWJXMzhMA5LYqxpm/lt/z8Bi
+         SZ9j0UlNN99IbKFHuKSY/Sg3apvwCDBYvXP9UJYQbniK4KQ7iEAMjAdTiKjROe/33eZs
+         eYmS1P1W1SYUU4Pxx2kVgcuIqosSEY6AO2jBd0ew5IRocFlcNdKAtpabdbLFcF2Jqo1D
+         QZcQktwyyhXKa6WICDnwlWx9ox57xsGEdriJg5Ms/B6MkXaocyFOSo19wHDgbdmcIrw5
+         FH3g==
+X-Forwarded-Encrypted: i=1; AL+hErHQtgc2pMSTHxaiJ/ly/QcE7T7D60syWVuQZhv8F7vx7PCFWSuNP+ZMScFCRjJaUsN3zS0N8uhWITApm5Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEv81LRcy5nU1+ozRU14naLyJjwGf/D4c2kh+oiUgJMW7LV0Fge
+	fpAwaPKGcRhYwKuT0DlufLa0bcleUHZQZNKHdYTkaPh/hi6UukuTYRC7mXrjkFGHFn8=
+X-Gm-Gg: AZFdTZeLdqFq9p0TYvF+z5SVSY3oXcIQ4YXP63W8Wy09Ga3bp0Jrab+6e8WzmV3GSbN
+	X0iGqlXUmbMd/pqiW5a8+DncB3BVzaESignYqtJ7mXTnB5PXrne1+CPCPKJoVLDy+JxXQqgecN1
+	Y/CttAOzoCQMQwitSXnAlqWLz73IngeCYw6VqqBlPrJq8S/U5xQny7gSkYJXvmPGnKkFyVLXMHz
+	JSkQ5DuaIBRWLIkNiOnnVZBiwZhRyMyAruYZmpigKR2HXe83KmpwBbPgT+QWY6Lhm8J8wW8J9f9
+	pAmja4yGE1CGI8Ld3t92C1cCmllJpln8KuzDymNg4khNdDwQroi4AOPHaNUD/AtOnRg0QpOwaaJ
+	LS40ufDK3ugXIsp4RQfq5G3oB9LRO4vZCLHUXDa3nY/7U5ueU6nAxIWkvdXJzHFU2kkIdE0mcvx
+	qYL28Z/BTwacliOod3M+jG/HKf2exI14Ai+n7CX4U0Q2Rb32suxhxUWEUkCoX6t06KJ/Iws6TF6
+	p8Tn+B8E4sMheFF36HdsXp8/pQGfKWj76GJEOl7BiVGGcnHBu3e+Y3z5vxwXQccOglHQ9iuqN/E
+	gL91gzY1Xnvv+Q8oxRMb7wRm3n0tAKgQ5eP9K/aC8e0=
+X-Received: by 2002:a05:6000:188e:b0:4a8:b60c:e129 with SMTP id ffacd0b85a97d-4e046db9a4cmr11952583f8f.11.1796908683252;
+        Thu, 10 Dec 2026 05:18:03 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029006a91sm12276251f8f.35.2026.12.10.05.18.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 05:18:02 -0800 (PST)
+Date: Thu, 10 Dec 2026 14:18:01 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: SJ Park <sj@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Roman Gushchin <guroan@gmail.com>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] mm, memcg: memcg is tracking changes through a
+ dedictated git tree
+Message-ID: <axqmiapQMdRk-zYn@tiehlicka>
+References: <20261207140755.25489-1-mhocko@kernel.org>
+ <20261208013953.94048-1-sj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,65 +102,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119065249.2425224-1-praagarwal@nvidia.com>
-In-Reply-To: <20261119065249.2425224-1-praagarwal@nvidia.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:17:22 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn4xM0C3FdkRzXHWWGk8eKU5XR9npwb0eBgAG0Kx4mvhQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pgZUIf3eQxd_EnuKD64-RjlsD1ldGP9pWyukK7psewj2DktWgvGf0wYyQ
-Message-ID: <CAD++jLn4xM0C3FdkRzXHWWGk8eKU5XR9npwb0eBgAG0Kx4mvhQ@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] Add Tegra268 pinmux support
-To: Prateek Agarwal <praagarwal@nvidia.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thierry Reding <thierry.reding@kernel.org>, 
-	Jon Hunter <jonathanh@nvidia.com>, Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208013953.94048-1-sj@kernel.org>
 
-Hi Prateek,
+On Mon 07-12-26 17:39:52, SJ Park wrote:
+> On Mon,  7 Dec 2026 15:07:55 +0100 Michal Hocko <mhocko@kernel.org> wrote:
+> 
+> > From: Michal Hocko <mhocko@suse.com>
+> > 
+> > memcg related changes (those that are covered by "CONTROL GROUP - MEMORY
+> > RESOURCE CONTROLLER (MEMCG)" MAINTAINERS entries) are maintained through
+> > a dedicated git (git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git)
+> > tree. PRs will then be routed through David's mm tree.
+> > 
+> > This is effective since 7.4 release cycle concludes.
+> > 
+> > Signed-off-by: Michal Hocko <mhocko@suse.com>
+> > ---
+> >  MAINTAINERS | 1 +
+> >  1 file changed, 1 insertion(+)
+> > 
+> > diff --git a/MAINTAINERS b/MAINTAINERS
+> > index 9b112419e48b..87fd8c40cad4 100644
+> > --- a/MAINTAINERS
+> > +++ b/MAINTAINERS
+> > @@ -6870,6 +6870,7 @@ R:	Muchun Song <muchun.song@linux.dev>
+> >  R:	Harry Yoo <harry@kernel.org>
+> >  L:	cgroups@vger.kernel.org
+> >  L:	linux-mm@kvack.org
+> > +T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mm/memcg.git
+> 
+> FWIW, I found most other mm component sections have branch names, too.  Would
+> it makes sense to add the suggested patch baseline branch here?
 
-On Thu, Nov 19, 2026 at 7:53=E2=80=AFAM Prateek Agarwal <praagarwal@nvidia.=
-com> wrote:
+Thos are mostly auto-generated branches for linux next. They can be
+rebased so I do not see a particular need to mention them. Most of the
+development should be either based on the last upstream release or
+on top of other changes if there are dependencies.
 
-> This series adds pinctrl support for the three pin controllers (MAIN, UPH=
-Y
-> and AON) found on Tegra268. The pin, function and pin group data is
-> self-contained in the new driver.
->
-> Patch 1 adds the ARCH_TEGRA_268_SOC Kconfig symbol. This symbol gates the
-> Tegra268 specific support code, and PINCTRL_TEGRA268 in patch 3 uses it a=
-s
-> its default. It is kept as a separate patch because drivers/soc/tegra is
-> merged through the Tegra tree rather than the pinctrl tree.
->
-> Patch 2 documents the three compatible strings and describes the pins and
-> functions they provide. Patch 3 adds the driver and the PINCTRL_TEGRA268
-> Kconfig symbol.
->
-> Patches 2 and 3 build without patch 1. PINCTRL_TEGRA268 only references
-> ARCH_TEGRA_268_SOC in a "default m if" expression, and Kconfig treats an
-> unknown symbol in that position as false, so the driver simply defaults t=
-o
-> off if patch 1 is not present. Patches 2 and 3 can therefore be applied t=
-o
-> the pinctrl tree independently of patch 1, and no temporary build break
-> occurs if the trees are merged in either order.
->
-> There is no Tegra268 device tree in the tree yet. The device tree nodes f=
-or
-> these controllers will be posted together with the Tegra268 device tree
-> once that work is ready. If it is preferred that the bindings land
-> alongside their first consumer instead, patch 2 can be held back and
-> reposted with the device tree.
->
-> Changes in v3:
-
-The v3 patch set applied!
-
-Sashiko have some moanings on the last patch. Look into this
-and if there is something to it, follow-up with additional patches.
-
-Yours,
-Linus Walleij
+-- 
+Michal Hocko
+SUSE Labs
