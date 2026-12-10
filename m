@@ -1,72 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.209.137.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796929433;
-	b=ni8XZlncoS62YfVMBf8NmUSWWsnA+CgXTCcxNhBLtCBY7sOUl6Fp0WeF0sBnAKwpWw2y
-	 /rAjJA2qf3Ah2OlUyXnihbnyDXLQnGavbwa5QB4jPyNffIF8rP3OucLKdZIF4E8emo37R
-	 Q7TZB+WoYWRqGa1MRnXQwmQOC6j2/X3YXlYBdueBDHjvMM1PRvyagOccE9PyCKkUtJJ9I
-	 pfI5uSCCoCUpXpqAcvxCBrnJ9bnpg7Hf9K8SOk9/i+jPEStjbyvxKs6+wxSMUklzvtJB+
-	 +Jc+J/aUUcxDUe/gx1XLU003FupOG/hLooDvqns7U1VxbVh85o5e1T/kgcwGsTQil3g==
+	t=1796929440;
+	b=xKkRmL0eKfBAiQs3tbEFs3I++jVi+N5TwJ4yfzKgBCQjhJhh9aleMkgbaNR5lOCUaQxS
+	 OUimHG9Y0QhISHzKNGhRbZsRFojmD7JWeCVkrNeVbxByFngA8BlXrZcY8MqUQVnc2UJ1w
+	 GlkUpJ03+LTyqf3vG7zVWxIakt+ufMQ5v/HcwJhlchHcbwdOAwf90tPwkYAWjaA7Sq8Ts
+	 cztqx/zozKOk8Ogun9b2GwaFcpJ6lH8yxE/Gm/Abk4gHc67lAvKTlneTlH/NpQxa74ox/
+	 KkWXTnkBWUCckHhBNFXQj3Bfjv/W5LR85TOD0vCN3bQUFYEewJa+lUnntd4s3pJMZ4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796929433;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Filter:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:Content-Transfer-Encoding;
-	bh=ozYszzLZzWa3qh/AzG2vx/Chhgys50NiUr/fesjkIT8=;
-	b=L8alZ0K2guKfavsaMWKqiMwavVpmLcAkyzqYXynFMcqp9uy+hlr2xsQvb9Z+WfrFEx4X
-	 orVG6NhfBEZf8AgvJOt0MM4+I4nNx+eTjqaquMoWDI72Qayew18AGPSdNZ9SydDXFr7IY
-	 GFbYM1nwoOGkEVr3WQR0AD326Z8CI0hrTZ11AcZ2o3pRJ75HApmC++7c0ir0Eo6tTLEKY
-	 NSc6HayC5+WqLqSqdHExoF1RgwWIauIltJOBirf5iSsiklRC68454goMlFwpk3bp7HdWb
-	 kGrq7KTAsSAyOCKJT0Ubzx6BnkVStnRio2g3fhmtoBCtkFjHKIWDHlyBaH+aPcVgPjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796929440;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=DiF7NFGHIztKbc71fQsc4PQkrxDX/eoDPmcx/21YBZU=;
+	b=SVPvttkCdl8thzyR7akk3aM1Da3CDPPgzupJCEpNInb6GPoCxoL5YPTrt+WfLUpwR5BY
+	 rnyHIVY+QFk7cqe6M6Q0CdUdEuvOQbKLA/nqkXi3DIl+npOTU05B6Ppr4As+U2l+42Py1
+	 nkUDpk+y4nGX/PjgHkrMA7f7pG2Q83Pmi+hWv/5pAS+6GB3eEPcJsgoZtd4prEgnalyIJ
+	 PvfRekx8lj4O7+wEfrg+kYweLeeGksL+e04CWCnCudIaAkCHPwgQkFf5r5Z4N+tlfFWtM
+	 Coj0audWeE/AUwIZV4EYPtPGd075l27hKpKduVINFL6fPmDU3CYZPy/VRH1/brMMDng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vivaldi.net;
-	spf=pass smtp.mailfrom=vivaldi.net;
-	dkim=pass header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=H1luhUNW;
-	arc=none smtp.remote-ip=31.209.137.12
-Received: from smtp.vivaldi.net (smtp.vivaldi.net [31.209.137.12])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljJUojoh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E012606A31A;
-	Thu, 10 Dec 2026 19:03:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E012606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vivaldi.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vivaldi.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54CA606A338;
+	Thu, 10 Dec 2026 19:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vivaldi.net header.i=@vivaldi.net header.a=rsa-sha256 header.s=default header.b=H1luhUNW
-Received: from localhost (localhost [127.0.0.1])
-	by smtp.vivaldi.net (Postfix) with ESMTP id 04631FCE1C;
-	Thu, 10 Dec 2026 19:03:51 +0000 (UTC)
-X-Virus-Scanned: Debian amavis at smtp.vivaldi.net
-Received: from smtp.vivaldi.net ([127.0.0.1])
- by localhost (mxo-1.viv.dc01 [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 25tcse37WpWl; Thu, 10 Dec 2026 19:03:48 +0000 (UTC)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.vivaldi.net CBB50FCE11
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vivaldi.net;
-	s=default; t=1796929428;
-	bh=ozYszzLZzWa3qh/AzG2vx/Chhgys50NiUr/fesjkIT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=H1luhUNWoKpYpZX8j/6GHfgThyxw7tROR+lDA+cU42FUJLG85cRWRXD13INkgbByd
-	 8bQRdxIeDsIuPSHTR/75Y+wYlv/MovGk2b1zE6CxHxHOokY5KfothKpSbhXU5q4TYt
-	 9Tn+MOsC3Y9R8IzKKNHTd8UR2ck8ORJD/Q3zlUvkbAfMC2dlPtzewl+jjXmbQZnNe5
-	 B7Cac+Z8xfOu9aHDjkveER9GK1SOcXU4rYrAGPs6G0+nIMOyq95iwAvusjD4KoOZ2K
-	 PKytD7WtgKw9FcTuOwf0DByhNIkTB3wbMDV2/oEY4MhdXDOv3seh8U4Y1FgjchoHaE
-	 4/LI5Rpfkq5cA==
-From: Denis Yakovlev <mfthesun@vivaldi.net>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH 5/5] platform/x86: huawei-wmi: add platform_profile support
-Date: Thu, 10 Dec 2026 21:57:41 +0300
-Message-ID: <20261210185741.22939-3-mfthesun@vivaldi.net>
-In-Reply-To: <20261210185741.22939-1-mfthesun@vivaldi.net>
-References: <20261210184549.20798-1-mfthesun@vivaldi.net>
- <20261210185741.22939-1-mfthesun@vivaldi.net>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljJUojoh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728EA1F0092B;
+	Thu, 10 Dec 2026 19:03:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796929440;
+	bh=DiF7NFGHIztKbc71fQsc4PQkrxDX/eoDPmcx/21YBZU=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=ljJUojohYazBQeii484l9rwnlowTrz8yper04e2kwsej33dfxDK0zhPsTEBzZtwDV
+	 yTpMp6bmwqXEQLuCgXSdSBmqpTNkBqDMOxdwg5V6zIOUKkmioPafsENVamy99HX8W+
+	 hccFUoPsdtZaiggGeb9dO7JqoiDjsd80dWk6ERotRxOdWcE+ITCRo0+DTMECq7qs9C
+	 ZLkVH3R8KWe3frc5YB3wAQBerTrGDM4VrbjthGyOLnAmgwyl/zsLU7Fc3O5oXSbb0l
+	 DnwTuCY7Wc9QGF6//v9+2RYZztHAaNiicLr9RAYvcMT77CL45ABE7KhKY+yMlv0ZcP
+	 Rbp2nR+4qKkZg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,181 +48,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1] ASoC: sdw_utils: limit tac5xx2 speaker volume to 0
+ dBFS
+From: Mark Brown <broonie@kernel.org>
+To: Niranjan H Y <niranjan.hy@ti.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ broonie@kernel.org, ckeepax@opensource.cirrus.com, lgirdwood@gmail.com, 
+ perex@perex.cz, tiwai@suse.com, cezary.rojewski@intel.com, 
+ peter.ujfalusi@linux.intel.com, yung-chuan.liao@linux.intel.com, 
+ kai.vehmanen@linux.intel.com, pierre-louis.bossart@linux.dev, 
+ baojun.xu@ti.com, shenghao-ding@ti.com, sandeepk@ti.com, v-hampiholi@ti.com
+In-Reply-To: <20261210073311.3628-1-niranjan.hy@ti.com>
+References: <20261210073311.3628-1-niranjan.hy@ti.com>
+Date: Thu, 10 Dec 2026 19:03:55 +0000
+Message-Id: <179692943508.176092.3930249947870449306.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=310; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=7svaT6tpTepNKZQNPHl5lpe5cgnbh6n/kfvktuF379k=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKlvs9mmrfzimzW7X1nHlSWPJ0v3hE+/1BVyVHjF8XGh
+ 3+q5KyY0lHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJaIUz/PeXCznKZPmHjffI
+ rKW367/yV/pryVe+1fryX+TUDZNrmpoM/yN7sgWeb+68/epr5JfUuwqrdi/ZJZlRvo3vrtlDo5d
+ TN/IAAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On HONOR MagicBook laptops that expose ACPI \STUB and support HWMI
-commands 0x0E04 (get) and 0x0F04 (set), the embedded controller manages
-Smart (0), Performance (1), and Hunter (3) thermal/power profiles.
+>   tac5xx2 driver exposes the max speaker volume to 6dBFS
+> via mixer control "tac<partid> Speaker Volume".
+> Cap the max volume to 0dB to avoid clipping issues.
 
-Register a platform_profile handler ("huawei-wmi") supporting
-balanced (0) and performance (1, also reading 3 as performance) when
-\STUB is present and 0x0E04 returns a recognized mode. Also handle
-Fn+P EC events 0x2a0 (Smart) and 0x2a1 (Performance) via
-platform_profile_notify().
+Sashiko suggests you need a change in q78_write() to actually enforce
+this, that looks valid to me.
 
-Tested on HONOR MagicBook Pro 16 DRA-XX.
-
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/Kconfig      |  1 +
- drivers/platform/x86/huawei-wmi.c | 91 +++++++++++++++++++++++++++++++
- 2 files changed, 92 insertions(+)
-
-diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
-index 4e563c4be..b961d3f99 100644
---- a/drivers/platform/x86/Kconfig
-+++ b/drivers/platform/x86/Kconfig
-@@ -26,6 +26,7 @@ config HUAWEI_WMI
- 	select INPUT_SPARSEKMAP
- 	select LEDS_CLASS
- 	select NEW_LEDS
-+	select ACPI_PLATFORM_PROFILE
- 	help
- 	  This driver provides support for Huawei WMI hotkeys, battery charge
- 	  control, fn-lock, mic-mute LED, and other extra features.
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 20a3b8d1e..cfd03e9b6 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -17,6 +17,7 @@
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/platform_device.h>
-+#include <linux/platform_profile.h>
- #include <linux/power_supply.h>
- #include <linux/sysfs.h>
- #include <linux/wmi.h>
-@@ -41,6 +42,8 @@ enum {
- 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
- 	FAN_SPEED_GET			= 0x00000802, /* \GFNS */
- 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
-+	PERF_MODE_GET			= 0x00000e04, /* \STUB */
-+	PERF_MODE_SET			= 0x00000f04, /* \STUB */
- 	KBDLIGHT_TIMEOUT_SET		= 0x00001106, /* \SKBT */
- 	KBDLIGHT_TIMEOUT_GET		= 0x00001206, /* \GKBT */
- 	KBDLIGHT_MODE_GET		= 0x00001306, /* \GKBM */
-@@ -74,6 +77,7 @@ struct huawei_wmi {
- 	struct led_classdev kbd_cdev;
- 	bool kbd_available;
- 	struct device *dev;
-+	struct device *pp_dev;
- 
- 	struct mutex wmi_lock;
- };
-@@ -100,6 +104,9 @@ static const struct key_entry huawei_wmi_keymap[] = {
- 	{ KE_IGNORE, 0x293, { KEY_KBDILLUMTOGGLE } },
- 	{ KE_IGNORE, 0x294, { KEY_KBDILLUMUP } },
- 	{ KE_IGNORE, 0x295, { KEY_KBDILLUMUP } },
-+	/* Performance mode changed by the EC (Fn+P): smart/performance */
-+	{ KE_IGNORE, 0x2a0, { KEY_RESERVED } },
-+	{ KE_IGNORE, 0x2a1, { KEY_RESERVED } },
- 	/* Touchpad disabled by the EC, see 0x283 */
- 	{ KE_KEY,    0x2a3, { KEY_TOUCHPAD_OFF } },
- 	{ KE_KEY,    0x2a7, { KEY_REFRESH_RATE_TOGGLE } },
-@@ -1035,6 +1042,8 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
- 
- 	if (code >= 0x2b1 && code <= 0x2b4)
- 		huawei_wmi_kbd_led_notify(code);
-+	if ((code == 0x2a0 || code == 0x2a1) && huawei_wmi->pp_dev)
-+		platform_profile_notify(huawei_wmi->pp_dev);
- 
- 	key = sparse_keymap_entry_from_scancode(idev, code);
- 	if (!key) {
-@@ -1177,6 +1186,87 @@ static void huawei_wmi_hwmon_setup(struct device *dev)
- 			 PTR_ERR(hwmon));
- }
- 
-+/* Platform profile (\STUB / 0x0E04 get, 0x0F04 set) */
-+
-+static int huawei_wmi_pp_probe(void *drvdata, unsigned long *choices)
-+{
-+	set_bit(PLATFORM_PROFILE_BALANCED, choices);
-+	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
-+	return 0;
-+}
-+
-+static int huawei_wmi_pp_get(struct device *dev,
-+			     enum platform_profile_option *profile)
-+{
-+	u8 ret[0x100] = { 0 };
-+	int err;
-+
-+	err = huawei_wmi_cmd(PERF_MODE_GET, ret, sizeof(ret));
-+	if (err)
-+		return err;
-+
-+	switch (ret[1]) {
-+	case 0:
-+		*profile = PLATFORM_PROFILE_BALANCED;
-+		break;
-+	case 1:
-+	case 3:
-+		*profile = PLATFORM_PROFILE_PERFORMANCE;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int huawei_wmi_pp_set(struct device *dev,
-+			     enum platform_profile_option profile)
-+{
-+	u64 mode;
-+
-+	switch (profile) {
-+	case PLATFORM_PROFILE_BALANCED:
-+		mode = 0;
-+		break;
-+	case PLATFORM_PROFILE_PERFORMANCE:
-+		mode = 1;
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	return huawei_wmi_cmd(PERF_MODE_SET | (mode << 16), NULL, 0);
-+}
-+
-+static const struct platform_profile_ops huawei_wmi_pp_ops = {
-+	.probe = huawei_wmi_pp_probe,
-+	.profile_get = huawei_wmi_pp_get,
-+	.profile_set = huawei_wmi_pp_set,
-+};
-+
-+static void huawei_wmi_pp_setup(struct device *dev)
-+{
-+	u8 ret[0x100] = { 0 };
-+	struct device *pp;
-+	int err;
-+
-+	if (!acpi_has_method(NULL, "\\STUB"))
-+		return;
-+
-+	err = huawei_wmi_cmd(PERF_MODE_GET, ret, sizeof(ret));
-+	if (err || (ret[1] != 0 && ret[1] != 1 && ret[1] != 3))
-+		return;
-+
-+	pp = devm_platform_profile_register(dev, "huawei-wmi", huawei_wmi,
-+					    &huawei_wmi_pp_ops);
-+	if (IS_ERR(pp))
-+		dev_warn(dev, "Failed to register platform_profile: %ld\n",
-+			 PTR_ERR(pp));
-+	else
-+		huawei_wmi->pp_dev = pp;
-+}
-+
- /* Huawei driver */
- 
- static const struct wmi_device_id huawei_wmi_events_id_table[] = {
-@@ -1212,6 +1302,7 @@ static int huawei_wmi_probe(struct platform_device *pdev)
- 		huawei_wmi_fn_lock_setup(&pdev->dev);
- 		huawei_wmi_battery_setup(&pdev->dev);
- 		huawei_wmi_hwmon_setup(&pdev->dev);
-+		huawei_wmi_pp_setup(&pdev->dev);
- 		huawei_wmi_debugfs_setup(&pdev->dev);
- 	}
- 
 -- 
-2.53.0
-
+Mark Brown <broonie@kernel.org>
