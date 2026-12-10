@@ -1,72 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926814;
-	b=xERrOSWx8q+x4/oC9LFtyR+zJAva6f27M4BVYLipVJRPAuyFYDnLvseQlrVvjwO1TK29
-	 WAaDI+9uN/ku7FnBoaeoB3eX2V2pMTiRl0BDzSRTs6Zg0m/rgXbeZE0PAzZSDVstxADVq
-	 dla1hgUY9A2OBLxE7/xS9zmXeKVLIqu/Zr1s5Vz/JmLeEbsmyKrC8q2dK6SFNDBbvtTHd
-	 bFSPX7WcwqEQ74Ep+PZhrqL49Lm1bGTmGqa61+/koCpumdjFkWxX9mixz8EpduP7ADRw/
-	 RvBcgSBd+TUsktoFwZ7PH7CSmHDHKAWqKFFw5YuZoWhXFODpPjoR5YmNgAJKYg5FaHg==
+	t=1796926821;
+	b=MgMriaDK87yn4gddllm9eedkvZ88ETyjAaTWLIAnFiIyr+vDnhdh1SZseEoH6ZqQ3fSM
+	 +0iiyFgrNzNpBN/AESfPDagDmWwKTkK8QEsW8ped/4C6IFU+dfBBgviysWZBTEX7Bk/BQ
+	 5xqyvg6ZF42nyKmX7KSVG1JelpnF2PlyR9TlJNKEwkc2auTdblH7Kba786W313v744wG0
+	 01PAi0sUP9jkJXVAhnxTY5TXuoBY2mjvMFueSDktCJVQJty6YwRgW0gdHYYffz76QYL3N
+	 nkkmyfFGsndzv3f8cb3+HQqz3PJGUFzC26QxIAP+i+IOPS5MyE/AvqdaTF6Gry7Lw6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926814;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ZMkZNGnXVML/RbpoEP7usJdKiQDQodCBFVc8vPK+PPA=;
-	b=hag1YqA/i9EJopMDdouvyflkhQ5nlLrH8FgcfBr3JAwdt/xD6L4sSZBuKsXACprnXgJj
-	 YPIQ+XhPYNiYsJOvc8J68/T7+Ocsbvg+WEb4LL6gpfsYwyOK6T9wg5ivRWXQDfpnwLdSt
-	 zyLqwH1A4zyFfolKc/ffM6G0KJI9O97Ocs51861pyGPl9Tgf7X40MYyy80syS+LqH3YGa
-	 gJVDqpbhJ7iEcQZHq8O6AypsQ479jrF+DJEljFB3m62+NBV9HMrayEZVy8bRYnW5paa63
-	 kHVQSKej6xg6kt3zelTEzAY5H6AO+qzmhyIdn2WXXaYBhj+eI7jxC3oW6QlwJLoduKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926821;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=OMO5XHPe5HfDnWCJqf0hq+jSQvEWrF+5tFkV6h8629g=;
+	b=XQHKDi+gN/5OpTdrYvJJFrMynz37zeDjxERNrcIEy2ETNtojl7MDQSVpvzLTNbNWGBzS
+	 DCwPZUF0obCzhSUEtN0x4H6b6dVzoKRM76vAvqfNJlZCZqcEyn/vhwn7Hy2JwjUp1DEET
+	 8oqC8siDpOYEqy8Kih0cl65R8yo0acS5z5bERGhGOOQlE3mg1YQyOccrYs4L/MoGzfK8T
+	 ltK1kF5Y151YM8EueBSedWyotaxGD+JfcoY7TTV6lXdl3BOmOzn9Tg5Y9l7akOkX1VNU0
+	 WLNsAZK8JhjTGGodCxpVwwXg14MIKviVXrlo1smxtX9ddlWK6dW1RVjJG3nnSQxe15w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B89gUtvk;
-	arc=none smtp.remote-ip=74.125.82.72
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=job04Zea;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E778606A33E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:20:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E778606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--weihsu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F1A606A331;
+	Thu, 10 Dec 2026 18:20:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F1A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=B89gUtvk
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b588e4bd7fso159540c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:20:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796926812; x=1797531612; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZMkZNGnXVML/RbpoEP7usJdKiQDQodCBFVc8vPK+PPA=;
-        b=B89gUtvklJ/sG3XmAVj9eCx2bWKSfLgijsFfRRf52N33B5JJC6T8RMJzdEKV1+0yuz
-         Yc530sLFdWG37vxjmTt82Fl9kEaIl3rcjnwlF0Q90Yr9g7w2kmKPR+zY0DNdzpmu8vjO
-         CtV/EhPAitu3bKsLxUliX4qIUFnxfMVIg4gv1jzTCiR3FmEmOf9G6LSU8FVWCnRPg1g0
-         FYjiFbPF4gOE3jfm3PTuyILE5WEFrH3uZLZmpclSYFjBTmrObp4zFbglJlCxWZ9/Fh/d
-         gK4tHL0jJ2XNqMAC88otd9oUCkCWZXY9+DRQB0qdnqYDhUMBYzXIdQK5GrEEfxyeeQMI
-         6oTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926812; x=1797531612;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZMkZNGnXVML/RbpoEP7usJdKiQDQodCBFVc8vPK+PPA=;
-        b=bL1cNK4Y/j9W5FdbLo4KtLW0W/Hz1qeGZdsQsOx50d3uMCTnIfNpNEe0JGXJ4ESgSM
-         IK/runiZUw1ZFfVd5kjbBSs1Yjg5x1hk52m4ZU7DuGOAnuhPh8CAvNgYjO+Q4QN1wwYe
-         RcAGdxxzO08fgSc32KIuAek6yWB/r/BS1pX7NMNQtEFMRf+5wAJeuawo59O8BHq9ZetT
-         LwBsua8BwpXzhGxlKOA6xyay84F9P/m8hUvbvOzefAYiIeCs1Q5XPvgQPPS7pZE+0Yu1
-         l7fHdyVcqRmA71bCpkmWRIL+TcsBilPTLCWtm1C31WSTGXKMxZSvtavHxpbyAcA4O/NK
-         6ahQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWJOOEnYSYfJtO0zNBJ07Gzek25XrV5QezYcJ6hRaKkPisPJ4vfRa5Zma2I+ZLnJAi+5a78Z6OqbHmoII=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/q8Vx5Xxso5R/2gbxMUQqcJ+5LqgKJDXzwH1bpZEIxkt8KqGob
-	8UonMBpVxPDZEN2CgxkviruydiSKgJS1BOMP9DD76k7iFHGs0VZZ8CZvjhhhIo6f1VS0/VZJQjH
-	+Kg3Mhg==
-X-Received: from dlep2-n1.prod.google.com ([2002:a05:701b:4582:10b0:1b2:5271:f03b])
- (user=weihsu job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:7f0d:b0:1b5:227:7d1f
- with SMTP id a92af1059eb24-1b614d7613bmr321653c88.11.1796926811294; Thu, 10
- Dec 2026 10:20:11 -0800 (PST)
-Date: Thu, 10 Dec 2026 18:20:07 +0000
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=job04Zea
+Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAHnnJn1639333;
+	Thu, 10 Dec 2026 10:19:51 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=OMO5XHPe5Hf
+	DnWCJqf0hq+jSQvEWrF+5tFkV6h8629g=; b=job04Zea5vllSVk5XjwxNGzwecs
+	s1WA6CmvKFOejQ1JLUjEvqMwbYkHHppAJ23QkRzAZoIHjGB5af5b8c1zteUxiTUI
+	Pvfy/+8v65xmIJ3oAF7WoaiS6zjgKkLGWjZ91ZRVM2a/v7xKC7z3EXwwxhTcrWXT
+	hy7rwwhnzP08DysNDy7ZQkYXMFieEar9dq8FJF0jdW36cdnIBXCpeVdQLeGiJoEV
+	oCV1a2oycQjc13lTlLm/OVdsTi8NnbF6SsRd8pYEDDsC4Y32i41d39ANe47bNMVM
+	r853l3B3/snTiUjiT4amP2T7XY15xYqNHv3aBu22jpAxGTd2E7ZOZ4258dQ==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jfxk1smwu-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Thu, 10 Dec 2026 10:19:51 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Thu, 10 Dec
+ 2026 18:19:50 +0000
+Date: Thu, 10 Dec 2026 10:19:50 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Michal Luczaj <mhal@rbox.co>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>,
+        Simon Horman <horms@kernel.org>, Jonathan Corbet
+	<corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Stefan Hajnoczi
+	<stefanha@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        Eugenio
+ =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+        Shuah Khan
+	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+        Donald Hunter
+	<donald.hunter@gmail.com>,
+        Eric Dumazet <edumazet@kernel.org>,
+        George Zhang
+	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+        Dmitry Torokhov
+	<dtor@vmware.com>,
+        Willem de Bruijn <willemb@google.com>,
+        <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
+        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+        <sargun@sargun.me>, <jlinbox@meta.com>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+Message-ID: <axrtRr/Z92Kq3XNO@devvm29614.prn0.facebook.com>
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+ <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+ <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,84 +105,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210182007.537914-1-weihsu@google.com>
-Subject: [PATCH bpf-next v4] bpf, btf: allow pointer-sized ctx loads for
- bpf_iter on 32-bit kernels
-From: Wei-chung Hsu <weihsu@google.com>
-To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, weihsu@google.com
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfX5FxDX//aYcSM
+ SFt4nAiw+Z2FD+fdfE6VggS3Z5JwDPx0zWrDVPJtAFU1dqC/me23BDtMZbSloKKb7JWGrZ9oO1Y
+ cImVEC8OHHZjCE5V2KFSeh6JvuzVbQI=
+X-Proofpoint-ORIG-GUID: 6yTXp28M07sqdWo6J2sJE2v_yXZBl-TR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfXzAYMDU3OSh16
+ XjWGzCi8+uIvPWjVnYjpF+3q6wdMTV9IJQUt89jE3K8yLRnqspeJL+P3Uww8YSMNXy4fJa/lZ3L
+ XuXeqYxYddAGYC8QHykECLoNeAg+wAyDv3SYbcjwczZXCTnTnLmykzjp3VAYQDK0hsPnggxuSMm
+ suZQaEYVIj7eCNKYT8s8agiLNaRMls+imWummyaQIxp6lpAClr9qQ4U454HUwN9EB9GdQlAO3CW
+ oqihrcowS6vFmEBGCOqSCD2THRmEh+5Qz2L6Pyc2uAwjyAx0OImO02VnsPurf5QIPzaIx+BvDdS
+ kR6/5o30LIhcmV/fa1Ls8n2r77aVm2wBrW9MhY4JQ1jSE5rDu1/YvfT3uJQBOrX/q57+qRF3Z0I
+ 6ji01C+PKCeWaxz154UPYtZMyl4t5XTDH9i4L0qgdI6f2x/7oQZ9QVEzHD+V3EIuXzXqwAiDIUr
+ OK6J0oHPoABqhD9i+gg==
+X-Proofpoint-GUID: 6yTXp28M07sqdWo6J2sJE2v_yXZBl-TR
+X-Authority-Analysis: v=2.4 cv=DvrDa2/+ c=1 sm=1 tr=0 ts=6b1aed47 cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22 a=hs_87ohvKiGXc1efYU0A:9
+ a=CjuIK1q_8ugA:10
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 
-BPF iterator context structs (struct bpf_iter__*) wrap pointer fields with
-__bpf_md_ptr(), an 8-byte-aligned union placing the native pointer at
-offset 0. When a 64-bit CO-RE BPF iterator program is relocated against a
-32-bit kernel's vmlinux BTF (4-byte pointers), libbpf rewrites context
-pointer loads from 8 bytes (BPF_DW) to 4 bytes (BPF_W).
+On Wed, Dec 02, 2026 at 08:26:01PM +0100, Michal Luczaj wrote:
+> On 12/1/26 22:05, Bobby Eshleman wrote:
+> > On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+> >> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+> >> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+> >> fix all those lockless transport resets. With this version, instead, we're
+> >> introducing more lockless socket state writes.
+> >>
+> >> thanks,
+> >> Michal
+> > 
+> > I definitely agree with that goal. But since the lockless resets are a
+> > broader vsock issue (virtio_vsock_reset_sock(),
+> > vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+> > to treat them as pre-existing for this series and fix socket state
+> > handling across vsock in follow-up patches.
+> > 
+> > Long term I agree with using lock_sock(), but in this series AFAICT it
+> > mostly just prevents an inconsistent state that doesn't affect the user
+> > much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+> > ECONNRESET). I'm just not sure I see a big enough win to justify the
+> > extra complexity of iterator functions, the extra mutex, etc...
+> > (additional ~75 lines of code) for this series in particular.
+> 
+> Ah, ok. I get your point. Let me know if you'll be following up on this
+> locklessness or I should give it a try. I just hope my questions were not
+> taken as an attempt to put more work on you.
+> 
+> Thanks,
+> Michal
 
-btf_ctx_access() currently rejects any pointer-argument load whose size is
-not sizeof(u64), failing with "func 'bpf_iter_dmabuf' size 4 must be 8" on
-32-bit kernels even though btf_struct_walk() already validates struct
-pointer accesses against sizeof(void *) (via __btf_resolve_size()) and
-BPF_LDX_MEM(BPF_W) zero-extends cleanly into the 64-bit BPF register.
+Hey Michal,
 
-Permit sizeof(void *) non-sign-extending loads for BPF_PROG_TYPE_TRACING /
-BPF_TRACE_ITER pointer arguments in btf_ctx_access(), leaving 64-bit
-kernels, BPF_PROG_TYPE_STRUCT_OPS, and all non-iterator program types
-unchanged.
+Sorry for the late reply. If you are interested in taking it up, then
+definitely feel free to do so! If not, I do have a queue of issues
+locally that I plan on addressing eventually and this is one of them.
+I'd bet you'll be faster than me though in getting to it. 
 
-Verified on 32-bit ARM (armv7l) running both iter/dmabuf and iter/bpf_map
-BPF iterator programs.
+WRT to putting more work on me, no not at all. Those are real concerns
+and worth bringing up. Similarly, I hope my responses are not too much
+of kicking the can down the road.
 
-Signed-off-by: Wei-chung Hsu <weihsu@google.com>
----
-Changes in v4:
-- Drop Fixes: tag and target bpf-next so older kernels predating commit
-  7ce090afbf72 ("bpf: Infer zext_dst based on static register liveness
-  analysis") do not backport this change without verifier zext.
-- Shorten the inline comment in btf_ctx_access() to two lines.
-- Link to v3: https://lore.kernel.org/all/20261209234851.4015095-1-weihsu@google.com/
-
-Changes in v3:
-- Fix commit message wording: btf_struct_walk() validates struct pointer
-  accesses against sizeof(void *) via __btf_resolve_size(), not btf->ptr_sz.
-- Link to v2: https://lore.kernel.org/all/20261209230556.3989384-1-weihsu@google.com/
-
-Changes in v2:
-- Check prog->type == BPF_PROG_TYPE_TRACING in addition to
-  prog->expected_attach_type == BPF_TRACE_ITER so BPF_PROG_TYPE_STRUCT_OPS
-  callbacks at member index 28 cannot match.
-- Link to v1: https://lore.kernel.org/all/20261209223740.3960875-1-weihsu@google.com/
-
- kernel/bpf/btf.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index a57e303a2..f5710c129 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -7010,7 +7010,14 @@ bool btf_ctx_access(int off, int size, enum bpf_access_type type,
- 		return false;
- 	}
- 
--	if (size != sizeof(u64)) {
-+	/*
-+	 * CO-RE relocates __bpf_md_ptr() iter ctx loads to sizeof(void *) on
-+	 * 32-bit kernels; non-sign-extending loads zero-extend cleanly.
-+	 */
-+	if (size != sizeof(u64) &&
-+	    !(prog->type == BPF_PROG_TYPE_TRACING &&
-+	      prog->expected_attach_type == BPF_TRACE_ITER &&
-+	      size == sizeof(void *) && !info->is_ldsx)) {
- 		bpf_log(log, "func '%s' size %d must be 8\n",
- 			tname, size);
- 		return false;
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Best,
+Bobby
