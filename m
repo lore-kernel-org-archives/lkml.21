@@ -1,69 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=183.62.165.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890703;
-	b=olIwM1qJSyxB4wtnb3sAsZPq/K1YP5RkKnSnOio3WzysYMJlIAX83WLt4BxVSl3qQRer
-	 hJS3tB5qkUtaiDv5gdkr08Uat2jDLQT93GhhobnpI0Ehes3PM+pN3fAAWSQhi/BGXwoDp
-	 iKSc8WpX7OyhzEZr+LaJklVc3FpU9JWlnOEVrWeE7hB5OEK8jFpvx6q3IvdtYHEgO8jyP
-	 2pkeO10jeV42T/n4a4iEQhGwqCxTJXs4pxBdfXzLQ92Csbn2xKOwJZ5G0uPtTjsKGZg7n
-	 S99JsqQYK7LBo0loZuHZA/sAe4rqQO494BLpWsX7qYs0PdzEBeuZasXoYQ6sUiTilHQ==
+	t=1796890706;
+	b=0g+xZNE5qyyNlKQ7v2dLVv2/bqjUEQagcjiUs976DFMSDnNeG5X3xUi5FApTl+BgxAdk
+	 Ig7rUDTf04ssR2Z+i36DrLRGJvRUJnwb4BzR5KHRPZ3OOxjjqVLL7B6ah4kmxYiN2JzwU
+	 liMtEhYb/VKm+2CiEFJBk8sM10I3b4DYwsKuD3n0WB8A0uACyAFWs9Fym1j2XmDZ77YFZ
+	 6qvu8L99DC/Jgog6HrFfZ7oO2ggUUs1BcY2P8KXEJy54DXqy0bPugAjlcQSxqVM7U8i7r
+	 BAyaQVF/qbxXAZAMPZpNZiURg/FwyfeCVCYRI7h1YE9vlVnLEwgQveq179vXl8LC5iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890703;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=ZRY0t2mtdHIexsEwdnsb+xqT2UGddiyBTC1rTMm7LEg=;
-	b=u/XLnbaYTawn9mZM/W9C4LpzN5sLcGlGDemdyipROru/LZ7u7BajpnqbFEMYA4WYfkg/
-	 pk5UGVNTaV/IgVNGNJq+GwYiKM146aD7Qhzr+ubuUxMvy5tYESOPLtJx/7GBFpvgysx7k
-	 Np6yF/GCsaYwpNv3cT51BtFOaRzbC+xCaBNIFCBfdf2znCvfRMDrYGsVwxAfs5ynTYcJ8
-	 XrP8UK6knJZofic0IskZKqOY2qNYgUc3kKve0z9cunE7tZFj7/pScJt6ld3Yyanj73q16
-	 DZHn+N2PpWGvMCwb9FM6vKD7sJuAl9+3QmzrgNM6ReXeVQf5nXCktzICJoxEVIkrXTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890706;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TCgigwUaENSB4EF3IfxvEdXjuDAHuyf3G9frmqj586E=;
+	b=xKZS/eGxU0iniZ20Ff1ZwuiMJVyMaBPti/tgMZhrRvsWhxRqkulEXzcAxQa+7X97ra6F
+	 pSBBKoA0LT4Yy+Y4uWob3KLLWzz1+Zg5O/wqYfyT1lLQKDWFpdvml6Sr3nNaKZChq0cZH
+	 mYTJW/72ePh+ODdVKqCQTY3KiyK9+yTpxFZXATmKXo+FZoMPMwczWNIjRkj1pJca/wtIl
+	 4YPoC2bXvvP/t7uf4W5juv93FERzGsTGAvNiuwM1nxtvS5v3PVNxzrAjUvdlKSsXedOeX
+	 ccDrGsVmuzOk1z674EvQuNiH2vd+eVps0fYdfj4dfWpGUAcHew7OUT7HQ4HwN9XpxVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=HqtTvFPB;
-	arc=none smtp.remote-ip=183.62.165.209
-Received: from mxct.zte.com.cn (mxct.zte.com.cn [183.62.165.209])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUccpEO5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 460E5606A329;
-	Thu, 10 Dec 2026 08:18:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 460E5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F6E606A323;
+	Thu, 10 Dec 2026 08:18:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=HqtTvFPB
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jlQZJ2LmHz5B7RB;
-	Thu, 10 Dec 2026 16:18:16 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796890696;
-	bh=ZRY0t2mtdHIexsEwdnsb+xqT2UGddiyBTC1rTMm7LEg=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=HqtTvFPBpTZtLI93r+XyNcfKluC4wmVywamZC0tWvA5OMcgEM+fukZPazmItOQZWh
-	 0RhyS8RIJV8bF7wmBeIo2of88ob229XAiAY5v5LX+lpvl8n1ppcX9R9toif7AYISMs
-	 Y3QStKkOLTV4+OPEA/YTf2WvyemcpNjiCfsojFpqZwkYu8XZGQPA/fiuIP1Jo9LNfv
-	 1Fl8yKcvn81rIqtoSYpVTFFkNV7KNd3DzHylhOhDu3/LfQhtSz29xRk6Vn4zMODb2o
-	 gUBdCR+ZRlXAMHmO0k2nhbREXB7CHiYT+fA1QthEWRo+8aVQTO0QK6RuRs3DFASOUZ
-	 F5OdVCIHQ01TQ==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6BA8ICih017249;
-	Thu, 10 Dec 2026 16:18:12 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 10 Dec 2026 16:18:14 +0800 (CST)
-X-Zmail-TransId: 2afa6b1a6046b9c-a4b16
-X-Mailer: Zmail v1.0
-Message-ID: <20261210161814912HQ4inLah5W2gbv43xPF6J@zte.com.cn>
-In-Reply-To: <20261208191514.GC12361@kernel.org>
-References: 20261127121734430rp7P_HaHukJyZYs7OMQjx@zte.com.cn,20261127121741073W2BoV0DVn2BMW3wTrqImO@zte.com.cn,20261208191514.GC12361@kernel.org
-Date: Thu, 10 Dec 2026 16:18:14 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SUccpEO5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EAFE1F00A04;
+	Thu, 10 Dec 2026 08:18:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890706;
+	bh=TCgigwUaENSB4EF3IfxvEdXjuDAHuyf3G9frmqj586E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SUccpEO5wQhWq8hkiK3IvadoQ+nj0nLOwCZbqABSVrYicn29fqUqWZQbYcNPacP/f
+	 APIbQqnxm3mpJT3f9jXE3b7QC8u75oPEH/Gwf6OkGBFlu1cgGYQjFF/CYUV8g3nhJB
+	 tsRZcwxI0GcZV30mfJEppPSlRdtxBvzxpB26r70Z+oeu9upReKTU51qxuggZ1JD7eu
+	 JBoFNtWl1H73pGBZqYvFXbHCfkeObtbB39aTSkZpu1aoAjmZ7RnR3MuqehL8FIJImc
+	 HNCu6EE6BFiAZkAqIVOAyx4ED6sk7enw6k+JQhFfE9FLxkhL+4DzXjvsXndTBFDeUn
+	 SyX7YX47/4X1w==
+Date: Thu, 10 Dec 2026 09:18:22 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+	Alastair D'Silva <alastair@d-silva.org>, devicetree@vger.kernel.org, linux-phy@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: phy: document Allwinner A733 USB-2.0
+ PHY
+Message-ID: <20261210-gleeful-cockatrice-from-sirius-cc326a@quoll>
+References: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
+ <20261209104025.84201-2-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,31 +62,26 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <lee@kernel.org>
-Cc: <mfd@lists.linux.dev>, <tony@atomide.com>, <linux-omap@vger.kernel.org>,
-        <support.opensource@diasemi.com>, <patches@opensource.cirrus.com>,
-        <ckeepax@opensource.cirrus.com>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSCB2MiAzLzNdIG1mZDogZGE5MDUyOiBCYWxhbmNlIHRoZSBwYXJlbnQgSVJRIHdha2UgcmVmZXJlbmNl?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6BA8ICih017249
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Thu, 10 Dec 2026 16:18:16 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B1A6048.001/4jlQZJ2LmHz5B7RB
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209104025.84201-2-vinicius.eduardo.pedrosa@gmail.com>
 
-Hi Lee,
+On Wed, Dec 09, 2026 at 07:40:23AM -0300, Vinicius Pedrosa wrote:
+> The Allwinner A733 USB 2.0 PHY uses the same configuration as the D1,
+> so add its compatible with the D1 fallback. The A733-specific
+> compatible lets the driver clear SIDDQ before releasing the PHY reset,
+> without changing the PHY configuration.
+> 
+> The PHY control registers (phy_ctrl) are in the USB0 (OTG) register
+> block. With the OTG bus gate off they read as zero and writes are
+> dropped. Add that gate as a third, "bus" clock, required on the A733.
+> The other SoCs keep their two clocks.
 
-> Suggest da9052->irq_wake_enabled = !enable_irq_wake(da9052->chip_irq);
-> With a supporting comment perhaps.
-> -NOSQUISH - pop a new line here please.
+So are they compatible or not? Does the device work correctly, when
+bound by d1 fallback compatible?
 
-Agreed; v3 will fold the assignment into one line with a short comment,
-and add the blank line before regmap_del_irq_chip().
 
-Thanks,
-Shao
+Best regards,
+Krzysztof
+
