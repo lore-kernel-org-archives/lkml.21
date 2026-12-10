@@ -1,115 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897202;
-	b=tCr83b1g+nfTzmqqW10GT8/czT+ILTeZCvi+T55rMlI41wXpQE8Ls0/Hy4RBPdeD8f2A
-	 OqJKzsXpoLc0ST/vXl0pHRbaToB41GQQBbTJpfHmAUN7gOuW19Hj+mcV5NWJE+6z3hXh6
-	 3eF2Gq69V2S/GpkL/r8cBRtJqv0DcjK21Kg2JEQbKb20zkLSSqsnJmF9zJxlVOxUo0vTn
-	 765PADqTTWWgonyExBzoR6VTw0eMxcs+b4Z9al386O3bA9Fv5JHNvYTM3g+9OPLwl/Vkr
-	 uB9yNuSFtWulEml+V0FkGCsO2zegdILFi6CFYBD25h3cT+SF4uHaotpZjsVW7cqmZ0g==
+	t=1796897210;
+	b=SSYlp4XSiqKSeWI8/eX/o7KkNa7NqUayTM6dvhgl2fb6goauGPH7EkHrCidVF7E5ffom
+	 Mc7rWdKg1gopslSiLe2LiIg+5U7M1AQG0Cns89EHudb9A27fDP8yWe73U13h0HgIFc+vi
+	 BAiyFEI3sD818jY7xRR6LeJGxUZNwQcS3XsgV3+EYhdWChU2kp8sj39SRukimrNUaSrnt
+	 NVuPwg3Usk3PMe0IOtG9sx4nDNcUbCQHHyrgydCBq3fBZjjIFcXtnH6Rl8cApztEalu/b
+	 zViJgGY60U9EAswOshNRSBnpK72qvaPcdbIHnHdQnvXc90dNBOOoxRX8AQZuWN8Zlkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897202;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hmKEUNDPTdb1EieAkWxGv9jOoTA8mK8sIlOZbtuRmPM=;
-	b=cFssgAN67TSFVlbW0b/I8w7I0kwBoBaOlKt91U0tMBimUTVyAldsINwgfXh1LXSxWHRM
-	 QU41axnHZTS85A8muo0IKDAwqYtFYJPUHIL7ZwCtmqpO95OTHaI0vqLeCRenCgiPA+Yxf
-	 IA/p+KqJYdxh53B4deDVfHfGC5/HqvCguFjR65RjR1kdy+M//82hws/1s8nC4ZS75G1P9
-	 zGCU6W/MbuSVjsiORBMkNSOfB7TjIfpI2OzXGvWvu+ZnLPCLnIji28CO7RZjhGve6S+0O
-	 klmpPNkCGlT2K0ioOHD5ydHPn4Jw50LgDisEsy32QzaZ0w++QbU4yF/xcBV6pZlW6CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897210;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cvHLiV7ucqAqao0o0cIy9LVkn4vxmxTd51ZwxgNLSGo=;
+	b=Mo/kEQR2wKNrqa9Zcz8dYfaoZh/G/U7OKrtcmn0O3Vlerv19bjegKyJmwOob3yWPMLLt
+	 M4vgYN9dP8jWaRHyLu9MUDZ/qmyefyeCwoBPxU7tApK4R3yWSNKknT9OGh1zY/3i+q0SD
+	 5MP5v/QY/FMOphNkTXaZadb5EMdG/Y+qkxuEmXeFcGTXtBgGCfsP0NnyWE86Vhr4mQBXl
+	 K4PMeLF7vWtXTU8uCml4KLzUkv/mQeIgG+2bBTgqXalwB8E0wf0lcz7WCS21h3EldzN+u
+	 l5E3qFOs62i4IkihvRyRxXPOcYFkGTj7HentfLU0A+9dvv9VpZnEu2M9pxZU6dc9NaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0G9dX7d1;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=WpE1jhhn;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 108A5606A692
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:06:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 108A5606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90F38606A693
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:06:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90F38606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0G9dX7d1
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so15848975e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:06:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796897198; x=1797501998; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hmKEUNDPTdb1EieAkWxGv9jOoTA8mK8sIlOZbtuRmPM=;
-        b=0G9dX7d1xHJ50xgWYLVfNK7Jb2Eb6LcivkmZGRbpAsMQq6RlzsJP8h8im7fJOPWeVM
-         GVVgUhcZH183r3dbqFWHFYgHBIfywJYxMUUBpTFu+JpNE0yMPjX1nkwueN75oTd7j2Zt
-         SumFEMQsiVDy5vWdkJRHf4To4FLP8EydhAS130+fLzlTV91P0mg/5Y973A2g4lNSSAZk
-         Aju7PfDiGeLGE8K7XhN35K0c8cmX9n/nLbowejizBYAczAfZVscF1jmBYrtCtdDFHH5z
-         jRX7fTSXDrQgQ4Kqb+xi+0E2oxUoKwfoA9DmuvIolFAT0CZ2lDhMB46HjqcY4NVmZdB4
-         23mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796897198; x=1797501998;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hmKEUNDPTdb1EieAkWxGv9jOoTA8mK8sIlOZbtuRmPM=;
-        b=KJW97w3chw53MT5UqESiL/uSs9oGV1bqWj/vdt0zyvm+sqG0K06oeYv7a2sEuKcw6z
-         S/tx3q4zo5+9zvsrJ4fmQHjElgXRAcrZdHa9GvJ9g5XW7cZEJxqtP/v32G5sQuWrfgrY
-         6uCf0QzrLl9mtwBAQof1HIXfUn1hmSdinxPbvDIXSYtVJtRiqM4MUVBYcEfuPzMtlTMP
-         owrYfcSN8eyjZ1i25HSXHoictzDPj70/AvR2aqqKMqgOFvCTufZmu7oyr23kgqV+Xseo
-         DOHP5nNa3gpWuk1huI8nrmrz7SI6Es7JnerxFH41AcBzlH/9wMMMgBkBXo4i7Gm16K63
-         DqKg==
-X-Forwarded-Encrypted: i=1; AL+hErGFdfpddJJa/+aO7P/KKMQBfvXfoU7VRAA8ShWJKA+c3TXVlJ/xqq1dWWMPLlrRlYF+Lx/XF/o13OUCaOY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+tiTch/N1auIMBSvK/mBGPztROL/lXMzNCCR9FkxNiFaBJBP0i
-	x5jMJfRdZGSIQHDLfufYJe3alVXC1b1ru30A3+2erMWFymKt6cd2lwJcSkwT6ae8
-X-Gm-Gg: AZFdTZdFKRaN+ULagBaZPLy1N4lQ3hSBCkyEB023JNwf0JmHVYHRulucYoJ6TeRS939
-	aCYNs9QSLYv17dZ7vg89GvmAGo/nBKv0YaM7r8rb40wOSsLdzX5L2A7qDfrNeISzR0c60xn6KUe
-	83AUQFPRFnEcqr3HoKfGsVnzpWF8BrlV6r0ZNGk9KwGyR5EHD8THJoy6z7YviVxNfRMRRVwR6kQ
-	+Clcs2m9MGag1UxDTLtljfgTBqIW67EyFX+Q3SWwVrfIsnsPmTmDNNtxF6o6q655CVUQsJ3P753
-	UQbHJE6xqfOYPWCsS9vAaOGRGKHEt375FfOMpzaIxeziZfgcIcwQyrssor2fkA6h9mSb7QrXwZI
-	hhg+qK9N+hMoasf5U+9ZvY4ogjR4e8SKmfu/HoIVhXQj+ObshUUYJU4etwH7jPJXcYTPV9Su6DD
-	gmlJUHc5HOQ1w30JpanQQg1w2MUNyuDsKBR/oYvaXVUaqd+QoCELthIakIKtxkAY+Wxd2+9exRV
-	ANUWl4z14WFuJjRdw/OdoxlqlYOyXZdRVxQl7lWIIg65UaqiTunBhKGer3Fiy4Xsr6e9pzVl/Cb
-	wtg9ZJFHkDqevjDD9ZSAYaa9+TY7OLwWcPhJCcqSUSh4RVubxt+beHj3jFepMwzcAjtz5gHW/Wu
-	6UMrmdrqECuk=
-X-Received: by 2002:a05:600c:1d28:b0:4bb:e92c:f0ec with SMTP id 5b1f17b1804b1-4bc0ed26b15mr91429975e9.19.1796897198166;
-        Thu, 10 Dec 2026 02:06:38 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4d5569sm40366895e9.13.2026.12.10.02.06.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:06:37 -0800 (PST)
-Date: Thu, 10 Dec 2026 10:06:36 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: James Houghton <jthoughton@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, David Hildenbrand
- <david@kernel.org>, Chris Zankel <chris@zankel.net>, Max Filippov
- <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v3 7/9] uaccess: Refuse and warn on user copies when
- current->mm is NULL
-Message-ID: <20261210100636.08ecfdc4@pumpkin>
-In-Reply-To: <20261209163830.476066-8-jthoughton@google.com>
-References: <20261209163830.476066-1-jthoughton@google.com>
-	<20261209163830.476066-8-jthoughton@google.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=WpE1jhhn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=cvHLiV7ucqAqao0o0cIy9LVkn4vxmxTd51ZwxgNLSGo=; b=WpE1jhhnb2BpT8j5uv1gurkDIw
+	qppy/6x3PPoM/tnmhtjtGWbO5e+WCMPorQKgmO8oVKmWJFKOQnuvnwBcl8KE01Qs1KlDw1HBhXaXT
+	tRTs3MAWQMNB67Lwxkk2RO9iiD7uqWtzN6SxO1IG++bgiqLgpz65V/MkGwUmccgG6BC2tTNfs0q95
+	U90M7btpoQXp+hfZuyQwLyUidApzrZ6cygBi/VXbAC4qk8emgjUokys6cV5xXuENwSTdiCiqWCUc3
+	QuGic5hWCP3w3woVYI0spVelr6zyNKvr1Z9m/Xn1O4Vdw/e5VhZy1Uef6yAiY0cQVT9Ox8gC/WQsg
+	+4E0z1Uw==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbb2s-000000040Cu-0uTw;
+	Thu, 10 Dec 2026 10:06:38 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 1635E300756; Thu, 10 Dec 2026 11:06:37 +0100 (CET)
+Date: Thu, 10 Dec 2026 11:06:37 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: John Stultz <jstultz@google.com>, LKML <linux-kernel@vger.kernel.org>,
+	Yu-Ting Tseng <yutingtseng@google.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Suleiman Souhlal <suleiman@google.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Metin Kaya <Metin.Kaya@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Zimuzo Ezeozue <zezeozue@google.com>,
+	Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	Xuewen Yan <xuewen.yan94@gmail.com>,
+	kuyo chang <kuyo.chang@mediatek.com>, hupu <hupu.gm@gmail.com>,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	"zhidao su (Xiaomi)" <soolaugust@gmail.com>,
+	Hui Su <sh_def@163.com>,
+	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>,
+	kernel-team@android.com
+Subject: Re: [PATCH v34 08/14] sched/proxy: Invoke migrate_task_rq() on
+ proxy-migration
+Message-ID: <20261210100637.GI2668564@noisy.programming.kicks-ass.net>
+References: <20261202035248.1210026-1-jstultz@google.com>
+ <20261202035248.1210026-9-jstultz@google.com>
+ <40553a43-a60a-45c0-bc36-68f6df72d33a@amd.com>
+ <CANDhNCrWGoHwkhqv7nqD-i04mksJzJFscbV1uaKuh-3=tOd5kg@mail.gmail.com>
+ <CANDhNCpRW3YVa3r3ZiBO0wMZ+7ahkYsLNzMhLi-JSp8b34dW-w@mail.gmail.com>
+ <26d5ca8a-be9f-490f-a109-5039a1c90dd6@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,202 +95,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <26d5ca8a-be9f-490f-a109-5039a1c90dd6@amd.com>
 
-On Wed,  9 Dec 2026 16:38:27 +0000
-James Houghton <jthoughton@google.com> wrote:
+On Thu, Dec 03, 2026 at 08:52:11AM +0530, K Prateek Nayak wrote:
+> Hello John,
+> 
+> On 12/3/2026 3:21 AM, John Stultz wrote:
+> >> Hrm. I guess my worry there was the trace event might not be wanted on
+> >> proxy migrations, as existing tooling may not understand it,
+> >> especially all the sleeping owner activations potentially bouncing
+> >> things around.
+> 
+> I do think it would be nice to trace it honestly to know if the waiters
+> are following the owners or not.
 
-> Accessing user memory from a task that has no mm is always a bug. This
-> can happen from a kernel thread that is not using kthread_use_mm(), or
-> from a task that has already gone through exit_mm() (e.g. when the last
-> reference to a file is dropped from task_work at exit). KVM has had
-> bugs of exactly this kind, and other drivers may have them too.
-> 
-> Such an access does not reliably fail. The user portion of the address
-> space belongs to whatever mm happens to be lazily loaded, if any. If
-> the access faults, the fault handler refuses to handle it and the copy
-> fails, but if the page is already mapped, the copy silently reads or
-> writes another task's memory.
-> 
-> Add uaccess_without_mm(), which warns and returns true when current->mm
-> is NULL, and uaccess_should_fail(), which combines it with the existing
-> should_fail_usercopy() fault injection check. Use uaccess_should_fail()
-> in place of every should_fail_usercopy() call in the user copy helpers.
-> The copy is then refused as if it had failed, so no access to user
-> memory takes place.
-> 
-> This covers copy_{to,from}_user() on all architectures, including with
-> masked user access, the user-backed iov_iter copies and
-> strncpy_from_user(). It also covers the unchecked
-> __copy_{to,from}_user() and __copy_to_user_inatomic(), which rely on an
-> access_ok() done beforehand, possibly from a different context: e.g.
-> KVM checks a guest's memory slots when they are set up, and then
-> accesses them from whichever task happens to run the vCPU, or to tear
-> down the VM.
-
-These look like hot paths that really don't want all the extra memory
-accesses and conditionals.
-Remember should_fail_usercopy() is almost always compiled out so
-can be ignored.
-
-I'm sure you can do static analysis to locate all the places where
-copies can be done that aren't always in the context of expected
-user process.
-
-David
-
-> 
-> __copy_from_user_inatomic() never called should_fail_usercopy(), so only
-> add the NULL mm check there, rather than start injecting failures that
-> some of its callers don't expect, e.g. __wp_page_copy_user() warns if
-> the copy fails twice.
-> 
-> These checks are only added where a whole copy is done anyway, so they
-> don't affect the cost of access_ok(), get_user()/put_user() or masked
-> user accesses.
-> 
-> The user nofault helpers fail quietly without an mm (see the previous
-> patch), before getting to these checks, and the generic user stack
-> unwinding entry points (perf_callchain(), get_perf_callchain() and
-> stack_trace_save_user()) only unwind the user stack of a user task with
-> an mm, so neither is affected. copy_to_user_iter_nofault() keeps calling
-> should_fail_usercopy() for the same reason.
-> 
-> Signed-off-by: James Houghton <jthoughton@google.com>
-> ---
->  include/linux/uaccess.h | 41 ++++++++++++++++++++++++++++++++++++-----
->  lib/iov_iter.c          |  4 ++--
->  lib/strncpy_from_user.c |  2 +-
->  3 files changed, 39 insertions(+), 8 deletions(-)
-> 
-> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-> index 67cdb0a4f583..067f919e4732 100644
-> --- a/include/linux/uaccess.h
-> +++ b/include/linux/uaccess.h
-> @@ -9,6 +9,35 @@
->  #include <linux/nospec.h>
->  #include <linux/sched.h>
->  #include <linux/ucopysize.h>
-> +/*
-> + * Return true, and warn, if the current task has no mm, in which case user
-> + * memory must not be accessed.
-> + *
-> + * Accessing user memory without an mm (e.g. from a kernel thread that is not
-> + * using kthread_use_mm(), or from a task that has already gone through
-> + * exit_mm()) is always a bug: the user portion of the address space belongs to
-> + * whatever mm happens to be lazily loaded, if any, so the access could
-> + * silently hit another task's memory.
-> + *
-> + * Note that this only catches a missing mm. It cannot catch a valid mm that
-> + * isn't the one the caller expects, e.g. when a file's release or ioctl
-> + * handlers run in a different process than the one that created it. Code
-> + * that keeps user addresses belonging to a specific mm must check
-> + * current->mm against that mm itself (see e.g. KVM's kvm->mm checks).
-> + */
-> +static __always_inline bool uaccess_without_mm(void)
-> +{
-> +	return WARN_ON_ONCE(!current->mm);
-> +}
-> +
-> +/*
-> + * Return true if a user copy must not be attempted, either because the
-> + * current task has no mm, or because a failure is being injected.
-> + */
-> +static __always_inline bool uaccess_should_fail(void)
-> +{
-> +	return uaccess_without_mm() || should_fail_usercopy();
-> +}
->  
->  #include <asm/uaccess.h>
->  
-> @@ -100,6 +129,8 @@ __copy_from_user_inatomic(void *to, const void __user *from, unsigned long n)
->  {
->  	unsigned long res;
->  
-> +	if (uaccess_without_mm())
-> +		return n;
->  	instrument_copy_from_user_before(to, from, n);
->  	check_object_size(to, n, false);
->  	res = raw_copy_from_user(to, from, n);
-> @@ -114,7 +145,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
->  
->  	might_fault();
->  	instrument_copy_from_user_before(to, from, n);
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		return n;
->  	check_object_size(to, n, false);
->  	res = raw_copy_from_user(to, from, n);
-> @@ -138,7 +169,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
->  static __always_inline __must_check unsigned long
->  __copy_to_user_inatomic(void __user *to, const void *from, unsigned long n)
->  {
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		return n;
->  	instrument_copy_to_user(to, from, n);
->  	check_object_size(from, n, true);
-> @@ -149,7 +180,7 @@ static __always_inline __must_check unsigned long
->  __copy_to_user(void __user *to, const void *from, unsigned long n)
->  {
->  	might_fault();
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		return n;
->  	instrument_copy_to_user(to, from, n);
->  	check_object_size(from, n, true);
-> @@ -167,7 +198,7 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
->  {
->  	unsigned long res = n;
->  	might_fault();
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		goto fail;
->  	if (can_do_masked_user_access())
->  		from = mask_user_address(from);
-> @@ -195,7 +226,7 @@ static inline __must_check unsigned long
->  _inline_copy_to_user(void __user *to, const void *from, unsigned long n)
->  {
->  	might_fault();
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		return n;
->  	if (access_ok(to, n)) {
->  		instrument_copy_to_user(to, from, n);
-> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-> index af005ef5cb82..61055cce3f42 100644
-> --- a/lib/iov_iter.c
-> +++ b/lib/iov_iter.c
-> @@ -17,7 +17,7 @@ static __always_inline
->  size_t copy_to_user_iter(void __user *iter_to, size_t progress,
->  			 size_t len, void *from, void *priv2)
->  {
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		return len;
->  	if (access_ok(iter_to, len)) {
->  		from += progress;
-> @@ -47,7 +47,7 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
->  {
->  	size_t res = len;
->  
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		return len;
->  	if (can_do_masked_user_access()) {
->  		iter_from = mask_user_address(iter_from);
-> diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
-> index 5bb752ff7c61..565b3125e752 100644
-> --- a/lib/strncpy_from_user.c
-> +++ b/lib/strncpy_from_user.c
-> @@ -115,7 +115,7 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
->  	unsigned long max_addr, src_addr;
->  
->  	might_fault();
-> -	if (should_fail_usercopy())
-> +	if (uaccess_should_fail())
->  		return -EFAULT;
->  	if (unlikely(count <= 0))
->  		return 0;
-
+You can always probe proxy_set_task_cpu(), or slap a trace_printk() in
+there.
