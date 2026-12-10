@@ -1,50 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918756;
-	b=3htBRkG1t8pIUOT1C5a7J4q93ey1rXp+yMCphFEC8mO+S6kwiJ9VJf7jDyaD6EV7Z9mY
-	 fIm1tgFPqsTc5xauPBchhYsY+Y2Q9ZN6269APHbnEVGpRw3qF9Yqib26qQEaVQC1D7axT
-	 eL8ibWemWzY4GHE7vFGteaJD4T6oS7iIKok9/1gjaUgU15ElORuXnJ0sEpUv3jBBltI8L
-	 XL+usnbG3XbrLhINBQKkBoiSYgIE2RPNzo7lUun9GOgaLo6fQIEQpbY+2JTCx7wQTdycR
-	 lv9sw26pBnTomsIduEwYZj9MX+/RGLSM/HovWbmYwCKiLk/ZUCtGD6OaBjsERuCY5gw==
+	t=1796918758;
+	b=WUZTnJ4r1ji6T6ZqsiWqhpPNgnSVyZYkV6q6NzoqRxLGzbH4uq8EijoXgbHwuXqJkIlz
+	 xAIyNquBrKpgMZXSWxx8NDZbFWHroZdHZihV9LAMu8Sx6XIEY0YFwg9PwPUzVeZ1yfYpO
+	 tiNhUbJnxJZsLLv1x/1bb6PNfLVb8e/BmlGOrPNWwvF46BzNnEfSZKyZ7WqSV8HegSziK
+	 2bq3hm9mGdO5YoDmwJx0GmbuUr8NvK+1S4p6gYOwISltPclAgqgtFbYRdBQpOAoTZzFSY
+	 N8EQqYAcmcmSKxyNqr8Fj28voxvUTrrJ4weZiKMLGGMfNMX39x/uXglYCy6/5IhC49Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918756;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
-	 X-QQ-RECHKSPAM;
-	bh=e69Ppa9ww8nhl+i2NG6RnySegSZc6mTwbHpmeJdb2vY=;
-	b=e162+m13sZOTuHOy0vvTFHGDIYSfjLaJ2+IH6VqwblG48zCJZlHnsBZ8Cuw7faAi5mic
-	 ltw5ZBLAf15nPxfeV2LAOK52hVCSacfB3sO67/7phllpY8/oYvvciRv+WjoYlaF0d/Cms
-	 uPSIf2ZD2htNm+G2azSnhBozEojAw1dJ1X+WgQwY/7nQA1iy4TJTy6TiSk7l0gGU+TOkj
-	 TPsFtDyU1s+o8v1T5j8Yyd9Pj46zgyQXi9Lg5YE4CocmXrFuMnE6WLgavN4uVncyCsmQJ
-	 mwhcD/MRnDVFoI6MXSMZj+jvMTwUbnAyld0LEzW9wAAkYQnYGvSSICcJLwmfIsoj3AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918758;
+	h=DMARC-Filter:DKIM-Signature:From:X-Original-From:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:To:Cc:Subject:X-Mailer:Date:Message-Id:
+	 Mime-Version:Content-Type;
+	bh=eX1jzwcNvxEK+Zr8EqvB+avtdkIakNMFm6hoUzBN2eM=;
+	b=t0Tf4CJ75Pj0ok4YbXmVunWmsQ/1nzXouvuvzO0UAAPP1ZOOOgTnivYqmvm7m6W432bt
+	 tMmz1GCq5YpxQr9oyyI6xbY5wpNFNUxFDGy/jlzkk30WicK4PVtWnUa4EkhS5xy6/w7eo
+	 a9BXL47emJrsh2LzsmWJQL1ylh79OGVwYPmfje/AGv2MrdJiqtjSG1Ov66IFX+yV3n6DD
+	 uD6bMEImINFj75foeh4re6Mc2rAFqA7ZNaK+eGkrnzN/DaSsQcNAW9xM5xyOWk51/k4I2
+	 f27sZkDz7edXoT7urVC0HTUDxXPat5+YSiw+Fok4mAO3i+o7kBlJ4XyYbeSA3phrCFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=radxa.com;
-	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Mrl2YoRE;
+	arc=none smtp.remote-ip=209.127.230.114
+Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE74606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAE74606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip2t1796918737t02a56823
-X-QQ-Originating-IP: 1udz6OltT/MWGN0UuOv+URHMzkSW9MkIB6b9NwvlXoo=
-Received: from [192.168.30.244] ( [localhost])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Fri, 11 Dec 2026 00:05:35 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6723373052771824454
-EX-QQ-RecipientCnt: 14
-From: Xilin Wu <sophon@radxa.com>
-Date: Fri, 11 Dec 2026 00:05:14 +0800
-Subject: [PATCH v2 08/10] arm64: dts: qcom: qcs6490-radxa-dragon-q6a:
- Correct GPIO_27 label
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3924606A682
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3924606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Mrl2YoRE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796918752; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=eX1jzwcNvxEK+Zr8EqvB+avtdkIakNMFm6hoUzBN2eM=;
+ b=Mrl2YoREuI6Q4lkOxO2qpGfbTKOmbT3XeFla3GodSFqrWLksoAWirLguH5aiQiu8F6/vTJ
+ Hw8v1AGQChDcEmzBENrRyqqFvxvraP7Zt1NvX733Q8UqtILi/SfaIcpYEio/GBtH81Y6V2
+ qDQwYzcnJGfaIKYq1ZeIa9uu9bTliRO+JygiKwYyzJ7z6xfOtihRjKO9iQhT3soPKgGJ3x
+ UTy99I8cKV+CjLjF1VJcb79WoOWgnBbMZtKdwaBa1Cn2fmhZ6QwjMF+UOjhkXXy+h7HTIO
+ Wd3hrWTD+sYnYjYHTFgK+e5aXx3Xs8QSze4TNCYgMHIe3oqmoqaybjRDkUU6ng==
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b1acdde+799504+vger.kernel.org+zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+To: <axboe@kernel.dk>
+Cc: <io-uring@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	"Zhao Gongyi" <zhaogongyi@bytedance.com>
+Subject: [PATCH 0/2] io_uring: address SQPOLL teardown lock waits
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Date: Fri, 11 Dec 2026 00:05:33 +0800
+Message-Id: <20261210160535.54513-1-zhaogongyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,79 +62,39 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-dragon-q6a-feat-fixes-v2-8-213d08b9c7df@radxa.com>
-References: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
-In-Reply-To: <20261211-dragon-q6a-feat-fixes-v2-0-213d08b9c7df@radxa.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- dragon@radxa.com, Xilin Wu <sophon@radxa.com>, 
- Stephen Chen <stephen@radxa.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=995; i=sophon@radxa.com;
- h=from:subject:message-id; bh=83/FPp5sBcEk0ow9LGcbWNJTuTLI+j+Ez8Em1Jq5YF0=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNlSZ3cpz/jzVXd/klpofH78/6tZb+bN/TolN8nmXxgn/
- wR/h4c6HaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbSvJqR4TijqYpBrY38lfWX
- m/1unHpxmWEBf33Q2T8vRGRy1vw7xMLwP/xr16R5FRHxglv50n6vvLJR1qnQvsKsKTjJ/xDbNo5
- X3AA=
-X-Developer-Key: i=sophon@radxa.com; a=openpgp;
- fpr=205F009D07796DD6E516752E32C31567AD9E324E
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MdEqvkd2kWCgs8JhaeJcPqoIb8mHeUDa0xJL0tK4gKnhh0+ezfBRFGXb
-	5grIxdO6xV8nOkR1sIQfYXqRSpsWEnGCu6hnAIetDSFtlTv0Ura5mWn+6ISg/sCvbDES+s+
-	IlF1Uwv6LWasUK4noB/tJ+pX+ksugu3ZcQNl/uqUdENID3cF68kjZoMIO+Jd6vThTXOG743
-	kF0m7cn8gIA0px1plJCmjXllmh6XkTRal40xFCw3W4aH4qrdYqqRUHUn0zrLfDtd2rfc6Zq
-	t9iFNWrPA07e12S9gwkOh3iIVw+CGBkOswd0cF1vDWd8vr7ZwQl57lESZ7jyIdMiE2rDPwK
-	kSYAf0ItZzjTMzT+3LpCc7st+70hMmy2/ngpMYzEtfWi9XcX42mdV4e3jIceerMwG34xKNr
-	iB/fVFUiBZ3w4t612T/0PDxStq0HeX1qGgTkqBl5jztm1UGpLZZpWEXaAB6Ax2FWnVW8Lxh
-	jRLTQSSiRdrfYxnbsvsws3f5+4hMlk6ZDPcwLNjuhgfxYnsALQcZw8tr9A1UoxxWiMucYn5
-	vLB2LCofck8dFicHl0gkf85yFh2w2XyfE7sH5mE/3DwQCvIOiUOtD/FV9fobxF3kLaqxSXR
-	NnqefRY12vU7muFKRkMEfDZ0nWpIblQ76YD3+bQWP1W8bTtdrHdBJoBYiYt0vz6LjH5h+i3
-	AG8bqpusABYoIQQcC8Y3STSmmOIsujqTHYXnBcR0jqGbxuPUsKDhORbW80qqRd/npx12WKa
-	0c+KGlOom/N+pa2gcz3e8Jywi5kzYNTjHULXIstYLSROUPwNUtfpGbd7WZNQ61vDwNWe0Jw
-	D0+TPfjsrb0a/PvKMut3RvYJWFkDZIB7d0WXBubE5rAkvIswz/rejy4P8yNzksIYIBKL0/1
-	bUOk91IrKIf2u5tFdimjAx8N6372rUI5ldFjsV2RJ/PiNCRs0AKDUv2dbPHlOw1PUb4H3rv
-	9+HUR5twF0Rxo0Vh5AwJUZzwuYeatoZQrXKmkfZu5lHnNWEkdUb1lHY8eKEngBjOwMDvf1Z
-	wsFZMFFmQGrgaJcf+6+wiIGAqgSj77t/8nlWdZwuCSE3bp19qn+8hzgXA/3bQeFqr4yCnzi
-	j24aKZUTcE5KA+0E2KTvxc=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 
-From: Stephen Chen <stephen@radxa.com>
+Two teardown paths can wait for ->uring_lock while SQPOLL holds it during
+SQE submission. The first patch stops new SQEs before taking the lock,
+while keeping ref killing under the lock and IOPOLL completion polling
+in the SQPOLL thread. The second patch avoids a group-exit timeout scan
+of SQPOLL rings, whose requests are handled by that thread.
 
-The label of GPIO_27 is wrong. Fix it.
+The original reproducer was run four times per variant on 7.4-rc6 in
+x86 QEMU, with a 90-second observation window per run:
 
-Fixes: ef254b12ec60 ("arm64: dts: qcom: qcs6490: Introduce Radxa Dragon Q6A")
-Signed-off-by: Stephen Chen <stephen@radxa.com>
-Signed-off-by: Xilin Wu <sophon@radxa.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+                  HIT  NO_HIT  wait stack when hit
+  baseline          4       0  close and group exit
+  1/2 only          1       3  io_timeouts_armed
+  2/2 only          4       0  io_ring_ctx_wait_and_kill
+  both              0       4  -
 
-diff --git a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-index a31daac54c6a..2b7b1a5282a8 100644
---- a/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-+++ b/arch/arm64/boot/dts/qcom/qcs6490-radxa-dragon-q6a.dts
-@@ -920,7 +920,7 @@ &tlmm {
- 		/* GPIO_20 ~ GPIO_23 */
- 		"", "", "PIN_8", "PIN_10",
- 		/* GPIO_24 ~ GPIO_27 */
--		"PIN_3", "PIN_5", "PIN_16", "PIN_27",
-+		"PIN_3", "PIN_5", "PIN_16", "PIN_18",
- 		/* GPIO_28 ~ GPIO_31 */
- 		"PIN_31", "PIN_11", "PIN_32", "PIN_29",
- 		/* GPIO_32 ~ GPIO_35 */
+HIT means a target hung-task report; NO_HIT means none was reported in
+that window. The SQPOLL|IOPOLL close overlap has only been checked by
+control-flow review, not exercised at runtime.
 
+Zhao Gongyi (2):
+  io_uring/sqpoll: stop SQE submission during teardown
+  io_uring/cancel: skip SQPOLL in group-exit scan
+
+ include/linux/io_uring_types.h | 3 +++
+ io_uring/cancel.c              | 3 +++
+ io_uring/io_uring.c            | 5 +++++
+ io_uring/sqpoll.c              | 4 ++++
+ 4 files changed, 15 insertions(+)
+
+
+base-commit: 9ba31d002f5ff411bc6cb167c319bebd63f6c1fd
 -- 
-2.56.1
-
+2.39.5 (Apple Git-154)
