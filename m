@@ -1,76 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908427;
-	b=GmxW3VEKnR4Q/X5uCBeFcEZCwhRi7RDaX1a0a7IzkAo2RogRkZ0RMJucgSUmmya8BdYY
-	 TGmFEMiT/gsmPGKY0GvfprEazO6BKrpZzswCL/82fY4el08mGYhXrz8WLYOU53Tzduy6T
-	 D6sJ3Abv/pR574Cc6F5DSf0u2Cuyd74Mqs5fLzUDsGCrOIFTsYfgslosro79zSIWvYVlj
-	 UUIqa8MPEq8Kz6eUMpWR2tkduHAZI3abDv2rO7OzX/qnudHr0RsTIiuDpV9q8b8B2Uglb
-	 6cwFFURIBdwn4R1v2WI2YS+Sxu0vDd+fUqz7tAHK4X748TvOakA1CcoI469cW3Uc7Yw==
+	t=1796908435;
+	b=mpwms+0idNXheaBSiFqNldwPWCfP9CDajXVwG1sAEu2Oed4RXosALm6b96LTqSiG+sEI
+	 T6m1RT2aRGVco3WaNtWFXp5INMgzQVjHZ2SNf3ddRA3oDUlsyZyKW4LT5e8NM6DZ7iJYu
+	 uyqqEdwZvrGZpAb9nL9fitAnpf0YR0+2RgvMscikFAW6VCAoDiTWRR1ntr2IXPD9FyhyX
+	 f00qb3p3tadYayQL1M+8aeh+zRBsnPtLs32aetHAodw7kG8zYBkl1nLJbW56yxmeQFWz6
+	 WSrf7KX0+04cGaRYyjcx1NXIldC+nDJ6aiocOQRtOd/tupItWNpA1Svj5Pdn2+oU9pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908427;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=Idgm3wgTIhlDP+bwROWHhg7TOydAFNcMIK85QRV28+Q=;
-	b=Dk78a4JOGAfUv5LDxCsUDMMN/8kSZgII4N8ki7KUkbGUubIGsQev8Mnpch33Q+lI6Inp
-	 q2ZaFfCEr7DiSbBI3IAUmiiif8nNkzlxUanl5ETJRKepGnuqtLBLUB+UPu9rYOIhrJpAp
-	 IDKJvjC2XxwkbPZwyfjSJtcqr3ZIfdPUu9WEYpC5LKsCyOI8o56JvVV0l7zfrKQEnO0rr
-	 I15fWbA0zvo+DrAVomQKJCA9jmwn2gWpmmy7noaZ0ke3jZ+/iJ33P3DpqmEpDgDBWIZQv
-	 6OhAOD0UVP1O9gNVLt71ktfA43vAY/IZGn0zUfF4Rtx87r2Wk3F01uM8ngD/sJLJR4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908435;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qYozLNiBmwb3gYGAZirNtgQkkSbdAiro/7E52hbrbBU=;
+	b=pGVYZ1K8mMu5prjQyKwt8wqd4xjLhw0LcSa8ECwZ4MrbKOta0FfaWTTp7SzbKN5DabkF
+	 8+l92OsEl3Rc99lFAaQUE6yY7I7VMoEfOJQb+snmBsCuYVZHChmyAJ8kAauhgyDpJF7R7
+	 Pf92jHqHalm6YGeqyxJ5iiTjKg9oTahUlL7HZMlTDdw3W382Dr73HjHNtZjn5a/bApIxT
+	 RfMwFs3BSrX7erF+WBsFOf6lNCgLhl9zj3naG5DhyMdkLUl23nZ8G0TDBuiG9VGBit3sz
+	 swXYLGt7ZKq+S2tOuE2LGPhR+0IQQkn6+XUJPUEbCBD/VjDko/1NEiMJTmMKmJsX7Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dX75ZWYu;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtmPXCEk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C0B606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C0B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC31606A336;
+	Thu, 10 Dec 2026 13:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dX75ZWYu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796908426;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Idgm3wgTIhlDP+bwROWHhg7TOydAFNcMIK85QRV28+Q=;
-	b=dX75ZWYuu9jxhFTh6DbE8cOanqvYvS9OKg+00+LSOhlRsa8JVrdANqxyM6FmZWhxBMqK3W
-	H0qnw47EWxOomnilfGklMOyHvufNBROHb7hfj1OweowJUPjG9J5CpGQXWh/VsioekDSS/N
-	fxoJvYZyV8glAx3qHT1YGzArIL8/TgM=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-607-12gF708VNpOpfTg1YwizCA-1; Thu,
- 10 Dec 2026 13:13:41 +0000
-X-MC-Unique: 12gF708VNpOpfTg1YwizCA-1
-X-Mimecast-MFC-AGG-ID: 12gF708VNpOpfTg1YwizCA_1796908419
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 682601889A6A;
-	Thu, 10 Dec 2026 13:13:39 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id B11E13001450;
-	Thu, 10 Dec 2026 13:13:36 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FtmPXCEk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 040C41F00A04;
+	Thu, 10 Dec 2026 13:13:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796908435;
+	bh=qYozLNiBmwb3gYGAZirNtgQkkSbdAiro/7E52hbrbBU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FtmPXCEkD0ZfeHm1s2Exa53agAKeup9iaYDjo3QHxiPxaF6Kw7Ek3VG0Bhp+1c6TK
+	 jYcpb3WcKClCBxZWtLWPhg8qRhV+C/8V1//DXX9S1BIiCHtr1PuOhkHuyNGLiwmt+a
+	 7JD5695yL4DkW7AwktALWBSnTx7yXAZitCcVSYlaCsJ8jmIFXzwIejaWtYcWzwCyJ9
+	 Km6/IwIKrerRSytADIgpWsR3IIQnc0Y9vwZn3oIUwOyaJj6jJohDfw050Zzq9BL7Vw
+	 SC8oZHz09yIIzMZaii+FlRLJ5g94mf30SFmS7ASWLzClyJ+arWJiPWDA1kSCFxs/UE
+	 Df0Qbhf5JFmKQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Chandra Seetharaman <sekharan@us.ibm.com>,
+	James Bottomley <JBottomley@Parallels.com>,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: linux-trace-kernel@vger.kernel.org,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Chaosheng Qu <chaosheng.qu.linux@gmail.com>,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	Heath Sanchez <heath@mathgraph.org>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Tobias Schaffner <tobias.schaffner@siemens.com>
-Subject: [GIT PULL] rv changes for v7.5 (for-next)
-Date: Thu, 10 Dec 2026 14:12:20 +0100
-Message-ID: <20261210131219.187752-2-gmonaco@redhat.com>
+Cc: stable@vger.kernel.org
+Subject: [PATCH v2 11/12] scsi: scsi_dh_rdac: Validate array_uniq_id_len against UNIQUE_ID_LEN
+Date: Thu, 10 Dec 2026 13:11:20 +0000
+Message-ID: <20261210131226.2354828-12-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210131226.2354828-1-lee@kernel.org>
+References: <20261210131226.2354828-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,117 +65,37 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
 
-Steve,
+get_lun_info() copies inqp->array_uniq_id_len bytes from VPD page 0xC8
+into the caller's UNIQUE_ID_LEN-byte array_id stack buffer without
+checking the device-supplied length.  A target returning a length larger
+than UNIQUE_ID_LEN causes an out-of-bounds read and stack buffer
+overflow.
 
-The following changes since commit b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f:
+Reject VPD page 0xC8 responses whose array_uniq_id_len exceeds
+UNIQUE_ID_LEN.
 
-  Linux 7.4-rc4 (2026-11-22 14:57:40 -0800)
+Fixes: a53becc9a9db ("[SCSI] dh_rdac: Use WWID from C8 page instead of Subsystem id from C4 page to identify storage")
+Closes: https://sashiko.dev/#/bug/linux-6da16e95-579c-43ab-b361-5e48e5ce5c18
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/scsi/device_handler/scsi_dh_rdac.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/gmonaco/linux.git rv-7.5-next
-
-for you to fetch changes up to 11d406533d439a176c38ac64714b06e3d8c8939f:
-
-  tools/rv: Skip empty pid error in selftest if command failed (2026-12-10 12:07:45 +0100)
-
-----------------------------------------------------------------
-rv changes for v7.5 (for-next)
-
-Summary of changes:
-
-- Add per-edge dwell-time statistics
-
-  Gather per-cpu monitor statistics of how long instances spent in each
-  state and group them by event (i.e. each edge in the state machine).
-  When enabled, this functionality is available in all active per-cpu
-  DA/HA monitors via a special stats file. Since this is cpu-local, it
-  requires no locking or IPIs, it requires however a native 64-bit
-  cmpxchg.
-  Fix some headers inclusion issues to prepare for these changes.
-
-- Various fixes for monitor logic, build and nested monitors
-
-  Treat IRQ state in opid as a boolean to avoid failures where a true
-  value is different from 1.
-  Fix NULL pointer dereference if the kernel is built with an empty
-  container monitor last in the list.
-  Fix build in some configuration (UP with X86_LOCAL_APIC and only
-  wakeup as enabled LTL monitor).
-
-- Improve model and arguments validation in rvgen
-
-  Reject automata that are not deterministic, that is where the same
-  event can lead to different next states from the same current state.
-  Also reject invalid monitor type in the command line. Add selftests
-  for both cases.
-
-- Reporting improvement in rv tool selftests
-
-  The rv tool selftests may require the process pid and emit an error if
-  that cannot be found. In case the process exits prematurely it may
-  finish before saving the pid, so the missing pid is reported instead
-  of the error that terminated the process.
-  Report the appropriate error if the exit code doesn't match.
-
-----------------------------------------------------------------
-Avi Weiss (1):
-      rv: Fix empty tail container detection
-
-Chaosheng Qu (2):
-      verification/rvgen: Validate the monitor type
-      verification/rvgen: Cover an invalid monitor type
-
-Gabriele Monaco (2):
-      rv: Fix BTF confusion in rv.h
-      tools/rv: Skip empty pid error in selftest if command failed
-
-Heath Sanchez (1):
-      verification/rvgen: Reject ambiguous state/event transitions
-
-Karl Mehltretter (3):
-      rv: Normalize opid IRQ state to a boolean
-      rv: Select RV_LTL_MONITOR for all LTL monitors
-      rv: Fix UP build with CONFIG_X86_LOCAL_APIC in sts and nrp
-
-Tobias Schaffner (4):
-      rv: Guard rv.h against double inclusion
-      rv: Add per-edge dwell-time statistics
-      rv: Collect per-edge dwell time for per-cpu DA/HA monitors
-      selftests/verification: Test per-edge dwell-time statistics
-
- Documentation/trace/rv/runtime-verification.rst    |  30 +++
- include/linux/rv.h                                 |   9 +-
- include/rv/da_monitor.h                            |  40 +++-
- include/rv/edge_stat.h                             | 214 +++++++++++++++++++++
- include/rv/ha_monitor.h                            |   2 +-
- kernel/trace/rv/Kconfig                            |  13 ++
- kernel/trace/rv/monitors/nrp/nrp.c                 |  30 +--
- kernel/trace/rv/monitors/opid/opid.c               |   2 +-
- kernel/trace/rv/monitors/opid/opid_kunit.c         |   6 +
- kernel/trace/rv/monitors/sts/sts.c                 |  30 +--
- kernel/trace/rv/monitors/sts/sts_kunit.c           |   1 +
- kernel/trace/rv/rv.c                               |   3 +-
- kernel/trace/rv/rv.h                               |  11 +-
- tools/testing/selftests/verification/config        |   3 +
- .../selftests/verification/test.d/rv_edge_stats.tc |  37 ++++
- tools/verification/rvgen/__main__.py               |   1 +
- tools/verification/rvgen/rvgen/automata.py         |   7 +
- tools/verification/rvgen/tests/rvgen_monitor.t     |   8 +
- .../rvgen/tests/specs/test_nondeterministic_da.dot |  16 ++
- tools/verification/tests/engine.sh                 |   5 +-
- 20 files changed, 424 insertions(+), 44 deletions(-)
- create mode 100644 include/rv/edge_stat.h
- create mode 100644 tools/testing/selftests/verification/test.d/rv_edge_stats.tc
- create mode 100644 tools/verification/rvgen/tests/specs/test_nondeterministic_da.dot
-
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Avi Weiss <thnkslprpt@gmail.com>
-Cc: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-Cc: Gabriele Monaco <gmonaco@redhat.com>
-Cc: Heath Sanchez <heath@mathgraph.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Tobias Schaffner <tobias.schaffner@siemens.com>
+diff --git a/drivers/scsi/device_handler/scsi_dh_rdac.c b/drivers/scsi/device_handler/scsi_dh_rdac.c
+index 0986a6e2a6ae..7537862c211b 100644
+--- a/drivers/scsi/device_handler/scsi_dh_rdac.c
++++ b/drivers/scsi/device_handler/scsi_dh_rdac.c
+@@ -372,6 +372,8 @@ static int get_lun_info(struct scsi_device *sdev, struct rdac_dh_data *h,
+ 		if (inqp->page_id[0] != 'e' || inqp->page_id[1] != 'd' ||
+ 		    inqp->page_id[2] != 'i' || inqp->page_id[3] != 'd')
+ 			return SCSI_DH_NOSYS;
++		if (inqp->array_uniq_id_len > UNIQUE_ID_LEN)
++			return SCSI_DH_NOSYS;
+ 		h->lun = inqp->lun[7]; /* Uses only the last byte */
+ 
+ 		for(i=0; i<ARRAY_LABEL_LEN-1; ++i)
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
