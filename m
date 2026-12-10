@@ -1,61 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890529;
-	b=aM9fBFiDoSLOeg5MVc2euz5W78YySBvNvmZNytmCOOZhDP55+9s2B7CTVdGNve/WdRc0
-	 1SICcPR2RvRBbfrLXeKks/ZUNN2EO0G2qmz68F/PhcqPvKejbnQaoF4rHLSXzUPw/c1am
-	 6YsdwhruMVVu2d8iyQgyUbf1PVYfK4CXG/WbzKcReFRVcBBv3Tdc/pqiVuNElAiLzlk55
-	 yM9Th6wMGIvJnkLNTEXmnRLWEq1Yd/3xuBaPdCcxFFMTk6BGLied6lYM6xppWuEBueixU
-	 mX99VmymDX7q3SQBDEBfcCCKULuukSeGmBHV3THmoYN1K/ResawZgvQdq6SOXJCeClA==
+	t=1796890546;
+	b=JaKptk876TBAXkeY2X/Hu74M+/JGtBC0qFZtzM+KTKiRaYbOVERC4pBB6thyNkFreefr
+	 q/NRDmi0zm3gZ4yGAjFpgIAx3L97O/GIchVDwf5k7XygsFpzvyn70PB4Phzt63+EcSs0D
+	 BUljdpX12q14aRbmWf3sbTU3N2n/qxx0/7UR4ol71xYWbV/dwj/rOm3dX4p87rQYNFu3f
+	 7pzOQyjMELLkU3HtCPDl/6Gcd1Mp0YDjsOeH0ThxwHEKzb1GiWSi5oVhUgXm1bnDrPnUv
+	 mXphibGZHke8gXQYYAhg+kwvWnMTxMMO7+p+zuopuvKOEjtddJGQizc0ui+c9boUHIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890529;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dZGEPuyakvWDe7wMZ938t9DbcI9w8MMSYRQeQ04hjks=;
-	b=U6rzWmiM9LTjBkYokpQn73jydCX9nKwflrqObwKQ8LnAkwdCH2s+Wc6wi616gt0XEiqw
-	 N0p6k+TkyX4G69KFrauLFNbTvkHzk4mWgs26IJ1jXiTkXJ1nVhLEGrsBWJ96Mb8HK+HeA
-	 n05nBwjDFL3RFv4RJ+dZyEZlS859x5I/ih4mx0+rJj1HLvsMe7cYgRlXzODqiB7sJg6Gr
-	 Sq1HHeJBoF78xFZvyce6oYmx6AWMeGe4aRNtbZrhYXoOpRxf9bzV1yXLCol34q3j5jJd+
-	 1a36BcA48xRrlySs0zOdSup5wLQSGjlg/VbIF6Ne635814ZpdV2IKYrI8V9xCO43xDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890546;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uVWYR0sN5DPODkCicG29JS74ivjggjXTuLBFANtCMJY=;
+	b=GmMz7iuPEXlzTqhuaGmZA7ZzQQk/BEQv9dTa/WHeB6OCtrQQyb0Fe4VZuS5Ilxb4TsCu
+	 nzWEolVXUU9uJCBtKo4iuEtFn2MW71OCh8JNLQc2eqNKK3sCIhQPSv+irfn0HdSnG0oHa
+	 fQKRikOz5vMlhHl6efhB15VCE9l8udlQRweBDm4DFewJwISBV9SbOKHY7ZqRI48PElW45
+	 CTEOuePPCPGutUrRqJU83TdCZVtE1bMQdbeIRh0ynGDYLGCMdXvx/NC+gqJjU0gURA/Mh
+	 YqsyRpYy/XnV9/WGRPl2krg7TESO6Yrd+FKhSpr/2oAz60vu3yvkTeaTMMJLCz+HcBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzJa5M1h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=s.okayama-u.ac.jp;
+	spf=pass smtp.mailfrom=s.okayama-u.ac.jp;
+	dkim=pass header.d=s.okayama-u.ac.jp header.i=@s.okayama-u.ac.jp header.a=rsa-sha256 header.s=google header.b=ILq7A7Ke;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173D5606A31A;
-	Thu, 10 Dec 2026 08:15:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D24A606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:15:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D24A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=s.okayama-u.ac.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=s.okayama-u.ac.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzJa5M1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260411F0092B;
-	Thu, 10 Dec 2026 08:15:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890528;
-	bh=dZGEPuyakvWDe7wMZ938t9DbcI9w8MMSYRQeQ04hjks=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XzJa5M1hvbCOqUeKNKYw07XHtyXZKf5JOHLMcBqFEnSY0IWTQDOj0wxnhOmBRIGQR
-	 Qq+7PXZBJ7Dd2Fm2WNzvriIwfFUScp6xgeyaNiVrOBoGTi/tV+SCv0Y2Ml+EoXM2S/
-	 N+0d8Lv0/j40tieoqGJA/NjEjWNimmjT1j43Ctcz+7lL0/loy2n3msTUlUg4IQR5cb
-	 zekyEIqHj+C01+WKbkk/lDerSzO2DYkfzpOpfxWGeQf4OA3FhedwtKiAI6et40K2B/
-	 lHJA58kK8UazZiFucq+pP6NSAWQKfVV19DkFhbZSS0zEv7dFor3r5HwBLclY4ImSxZ
-	 h/4MHFpgIzyCg==
-Date: Thu, 10 Dec 2026 09:15:26 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-fixes v1 1/9] wifi: mt76: mt76x02: keep frames with
- a bad FCS away from the station
-Message-ID: <axpfntEUnHoayqIA@lore-desk>
-References: <20261210001619.110708-1-rosenp@gmail.com>
- <20261210001619.110708-2-rosenp@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=s.okayama-u.ac.jp header.i=@s.okayama-u.ac.jp header.a=rsa-sha256 header.s=google header.b=ILq7A7Ke
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f052ae3c86so10971325ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:15:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=s.okayama-u.ac.jp; s=google; t=1796890545; x=1797495345; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uVWYR0sN5DPODkCicG29JS74ivjggjXTuLBFANtCMJY=;
+        b=ILq7A7KeohO1ktqVVXh8GyG83JVicehGBH2jFpL+OcXC7AWs2PumVGFY2wrC9JwT3T
+         efijPhn/r3IepI7Hhr9hn0gbFbdGKTD3YPuIkDU/unZMa9C6kAxeIcDcIzzlfjTXw/qx
+         YkB2xzpzQeKwo1zT4gRmwn0UbposJWWEo8r24=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796890545; x=1797495345;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:from:content-language:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uVWYR0sN5DPODkCicG29JS74ivjggjXTuLBFANtCMJY=;
+        b=DEDQ4bHw/6NtnU3mGOqaEZfh7wSqhiqit9ZN/0K4Mp5FQ7hw/kfHOkCi68UmfS96xw
+         5jFX6R2uPxIsiPkyzA1XJZ6FoXwvW4Yn6m5eLDYHvWlqZKqeOmT6pmxc4oPMDHChUVjc
+         98BVrF7F0knTpBugoHdu5FeXnhoLA0LjW4rnkzEQ+2VRyuhz5qUbSwIb/LYQ8OGeTu+X
+         T5atudVRp/M/sbn7fZyGu8naUKxClp1BDMyoiPY6hCLuUCa3AbGWyAxfZ5tPbg6p21a1
+         XBCwIiiQhRu4x+ywvhNOdkhRq8QlIWBctWP+L9mX//npk7iB6vX2L5d0ZF8OTEBC1Bad
+         tEWg==
+X-Forwarded-Encrypted: i=1; AL+hErHFTq3UKN0NkaN7AbVszSffWh83UUQn1lftGTr9l0CLnHzi/GfkvjLw6X3+J7n/LEkvkOjFg2CvLx29fdE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHs9l5FosbJj6nvMmPioYqmx4Teg/3N+BDd7kCHs/sJMfV9ARMT
+	fl8fIB4MpUThwlw3WSD5tCOVWCXxm8S+phLKMDjoiMt3XGXEizORdxKW2zhVHFJItcM=
+X-Gm-Gg: AZFdTZdvyszHjpJjXo20niQFQE0n9cTAPM6BlzghTyhclYVfRS4QkiUYLgwPU8FOGrY
+	jGJWvj5e5q9Ra/wA++hGjv3MJUOF+bSIRkKld7Qv6sDNQJa+V3tfP3ogdd1kIp35P4KkqrOpzRK
+	14/B04FPPHCQF6VBpoNO0zAK8Hf93OPyfGaKi9fRsYvGGvpo/hbvnYaRn4qWu+9juW2yAEgBCTY
+	jsYfchwxZ2z/yrFtNgLgidyVCcv6LK2J3CVjCPo6XJ8Zpy5d6ocWBFclR5r8QqQHUI7V1y65WcC
+	7cqVM2GMjdlN8Xv2UzbRsGYAQtzmnUlalnULRL05InfDKv0Sgy4psMgkThGmNpDW1hIxZjaqL63
+	hzaOz62ZEyDK8crW2QTKbyLxLK1iteBULzQOZ2gAnPWZoUO7Evh3UIdylpVr7HmnZzj8SEbZcIE
+	zSe5RnyJLEzRjIMvPRTNqtLHm7KRw4A+NSHtvrQyXUcSAIz91PJsgL9FSpFFrbGi0ZJhi5XT0oK
+	1HUonLroI+PB/p2DJ7+R/cFev/7cG5Gen0ipeQXbB8C5Um5zqxfYfAGcNnK8KnxmD2HYWbXZq0y
+	1JdP5NInMiexY/3C+sbjRi0DCOmeocq6io/f0AG/gVmXHuwNB9WYzTI=
+X-Received: by 2002:a17:902:d511:b0:2e2:d09f:d770 with SMTP id d9443c01a7336-2f42c577045mr58625315ad.26.1796890544784;
+        Thu, 10 Dec 2026 00:15:44 -0800 (PST)
+Received: from [192.168.1.85] ([150.46.201.39])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3f9584sm33707715ad.62.2026.12.10.00.15.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 00:15:43 -0800 (PST)
+Message-ID: <82172ce3-325f-4c21-bd00-7511ad337729@s.okayama-u.ac.jp>
+Date: Thu, 10 Dec 2026 17:15:26 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,95 +89,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="keKqiefmRF5hxnrL"
-Content-Disposition: inline
-In-Reply-To: <20261210001619.110708-2-rosenp@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] x86/tsc: Require a deviating refined calibration to be
+ reproduced
+To: Alexander Warth <alexander.warth@mailbox.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org
+Cc: "H. Peter Anvin" <hpa@zytor.com>, "Paul E. McKenney"
+ <paulmck@kernel.org>, John Stultz <jstultz@google.com>,
+ Stephen Boyd <sboyd@kernel.org>, NvD Ss <nvd210@gmail.com>,
+ linux-kernel@vger.kernel.org
+References: <20261208082825.2965621-1-alexander.warth@mailbox.org>
+Content-Language: en-US
+From: Ruka Yoshida <p5cn97m7@s.okayama-u.ac.jp>
+Autocrypt: addr=p5cn97m7@s.okayama-u.ac.jp; keydata=
+ xjMEawD+NRYJKwYBBAHaRw8BAQdAmBxQKfVnxLsVNlFl/awgcaJZhGewIruvUBYHSeUYyOTN
+ KVJ1a2EgWW9zaGlkYSA8cDVjbjk3bTdAcy5va2F5YW1hLXUuYWMuanA+wrUEExYKAF0WIQR6
+ 47DyYGg68Isa9ODJg+5N1SUP0gUCawD+NRsUgAAAAAAEAA5tYW51MiwyLjUrMS4xMiwwLDMC
+ GwMFCQWjmoAFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQyYPuTdUlD9KctgEAyww4
+ qfeJARdWLH+8hYKjwxHsfYAtejUt1BPN0Aqvq4YBAIzsGLyhNHxQI37F6uUYUgW21QcSVzms
+ Z2SWOM0FtiEPzjgEawD+NRIKKwYBBAGXVQEFAQEHQK7j6fDGeLtow+6TLQ/WoqCTzerblBEZ
+ /DOiSoOXbPdOAwEIB8KUBBgWCgA8FiEEeuOw8mBoOvCLGvTgyYPuTdUlD9IFAmsA/jUbFIAA
+ AAAABAAObWFudTIsMi41KzEuMTIsMCwzAhsMAAoJEMmD7k3VJQ/S7+IA/3iUq9vghOAB+KoD
+ CizxBcZCES6/BXUCbe0sd5gLxjjtAPsEMzJAjajBdSFjmF/gQoD01lj7wZ6HemIfp8sXOo6J Cg==
+Organization: Okayama University, Japan
+In-Reply-To: <20261208082825.2965621-1-alexander.warth@mailbox.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
---keKqiefmRF5hxnrL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Tue, 8 Dec 2026, Alexander Warth wrote:
+ > In code v2 differs from v1 only by the new log line; Ruka offered to
+ > test v2.
 
-> Frames with a bad FCS are only received while a monitor interface asks
-> for them (FIF_FCSFAIL). mt76x02_mac_process_rx() flags them with
-> RX_FLAG_FAILED_FCS_CRC, but it still assigns them to the station of
-> their WCID and marks them for block ack reordering. mt76 reorders them
-> before mac80211 sees the flag, so a sequence number from a corrupted
-> frame moves the reorder window and makes the good frames after it look
-> old.
->=20
-> Don't look up the station for frames with a bad FCS, and don't mark
-> frames without a station for reordering.
->=20
-> On an MT7612U AP at 5 GHz with an Intel AC 3168 client, adding a monitor
-> interface with "flags fcsfail" made the AP lose 3.3% of the pings from
-> the client (about 30% at 2.4 GHz with a b43 client). With this, no pings
-> are lost. With a b43 client sending 40 Mbit/s of UDP at 2.4 GHz, 0.7 to
-> 3.3% of the UDP packets were lost, and none with this, while the monitor
-> still received about 3000 frames with the bad-FCS flag in every run.
->=20
-> Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-> Fixes: 7bc04215a66b ("mt76: add driver code for MT76x2e")
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Hi Alexander,
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Thank you for posting v2 and for clarifying the remaining watchdog
+failure case in your follow-up.
 
-> ---
->  .../net/wireless/mediatek/mt76/mt76x02_mac.c    | 17 +++++++++++++----
->  1 file changed, 13 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/n=
-et/wireless/mediatek/mt76/mt76x02_mac.c
-> index 158aa356b710..2a9b51c8e251 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-> @@ -809,9 +809,17 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, =
-struct sk_buff *skb,
->  		status->flag |=3D RX_FLAG_IV_STRIPPED;
->  	}
-> =20
-> -	wcid =3D FIELD_GET(MT_RXWI_CTL_WCID, ctl);
-> -	sta =3D mt76x02_rx_get_sta(&dev->mt76, wcid);
-> -	status->wcid =3D mt76x02_rx_get_sta_wcid(sta, unicast);
-> +	/*
-> +	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
-> +	 * interfaces. Keep them away from the station and its block ack
-> +	 * reordering: a sequence number from a corrupted frame moves the
-> +	 * reorder window and makes the good frames after it look old.
-> +	 */
-> +	if (!(rxinfo & MT_RXINFO_CRCERR)) {
-> +		wcid =3D FIELD_GET(MT_RXWI_CTL_WCID, ctl);
-> +		sta =3D mt76x02_rx_get_sta(&dev->mt76, wcid);
-> +		status->wcid =3D mt76x02_rx_get_sta_wcid(sta, unicast);
-> +	}
-> =20
->  	len =3D FIELD_GET(MT_RXWI_CTL_MPDU_LEN, ctl);
->  	pn_len =3D FIELD_GET(MT_RXINFO_PN_LEN, rxinfo);
-> @@ -847,7 +855,8 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, s=
-truct sk_buff *skb,
-> =20
->  	mt76x02_remove_hdr_pad(skb, pad_len);
-> =20
-> -	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL))
-> +	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL) &&
-> +	    status->wcid)
->  		status->aggr =3D true;
-> =20
->  	if (rxinfo & MT_RXINFO_AMPDU) {
-> --=20
-> 2.56.1
->=20
+I have completed testing v2 on my Ryzen 9 5900HS system.
 
---keKqiefmRF5hxnrL
-Content-Type: application/pgp-signature; name=signature.asc
+Test conditions:
 
------BEGIN PGP SIGNATURE-----
+     CPU: AMD Ryzen 9 5900HS (Zen 3, Cezanne)
+     System: ASUS ROG Zephyrus G15 (GA503QR)
+     BIOS: 418
+     Microcode: 0xa500012
+     Kernel: Ubuntu 7.0.14-based (7.0.0-44.44~24.04.1)
+     CPUIdle driver: acpi_idle
+     processor.max_cstate: 8 (default)
+     ACPI C3: enabled
+     HPET: enabled
+     Clocksource watchdog: enabled
+     Secure Boot: enabled
+     Boot target: multi-user.target
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxpfngAKCRA6cBh0uS2t
-rOj7AQCeXc01LbzIuCUcQUsQ7syRISpIrQ8m7BEJMTqFnzPpWAD9Fru4WAZKVk7H
-nBQ1x+jEdgj5NfW4dLQn6awVXuu7Fgk=
-=2pgD
------END PGP SIGNATURE-----
+I performed 15 consecutive warm reboots using sudo reboot on
+December 10, 2026.
 
---keKqiefmRF5hxnrL--
+For consistency, I excluded the earlier successful test on
+December 9 (v2-01) from the following results, since it belonged
+to a separate test session. Only v2-02 through v2-16 are included.
+
+All 15 boots discarded the first refined calibration sample,
+accepted the second sample, and retained the TSC as the active
+clocksource.
+
+Summary, including the previously reported v1 A/B tests:
+
+     Unpatched:  0/5  boots retained TSC
+     v1:         5/5  boots retained TSC
+     v2:        15/15 boots retained TSC
+
+Detailed results for the 15 v2 warm reboots:
+
+     First refined sample discarded: 15/15
+     Second refined sample accepted: 15/15
+     Rejected frequency: 3299.129-3299.476 MHz
+     Accepted frequency: 3293.811-3293.814 MHz
+     Mean accepted frequency: 3293.8123 MHz
+     Mean retry interval: 1.024211 s
+     TSC instability messages: 0/15
+     Refinement give-up messages: 0/15
+
+A representative log from v2-02:
+
+     [0.000000] tsc: Detected 3293.895 MHz processor
+     [1.519539] tsc: Refined TSC calibration 3299.251 MHz not confirmed, 
+repeating measurement
+     [2.543289] tsc: Refined TSC clocksource calibration: 3293.813 MHz
+     [2.543323] clocksource: Switched to clocksource tsc
+
+The new log message directly confirms that the first refined
+sample is discarded and another measurement is performed.
+
+I did not observe the post-calibration watchdog failure described
+in your follow-up during these 15 warm reboots. The current
+clocksource was checked after at least 60 seconds of uptime
+for each boot.
+
+The complete timestamped logs and test conditions for all
+15 warm reboots are available at:
+
+https://gist.github.com/mimoex/78b09e2b2c7c0b3269f0cb95d6ba5c91
+
+These results confirm that v2 addresses the observed refined
+calibration failure on my Zen 3 system under the tested
+conditions.
+
+As in the previous test series, I used a shell script generated
+by ChatGPT to collect the logs. I performed all reboot tests
+and ran the script myself on my own hardware.
+
+Thank you for your work on this patch.
+
+Tested-by: Ruka Yoshida <p5cn97m7@s.okayama-u.ac.jp>
+
+Best regards,
+Ruka Yoshida
