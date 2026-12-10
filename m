@@ -1,86 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=166.125.252.92
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796876546;
-	b=NBRR05GoUEjHMMTaGSDwVuBoqV5qLfpm+sLQ7Msp1Za2MdQkP7GETWhm843iQgbscHHO
-	 lOseSY4nLwyo7mFE3OxJ+g22CEDCmaVJHQnSbsG8qAi3GMYAyssabnaink3hfTZDAXiZI
-	 F885gYqjftGvL/Vwzs7dd8h3p3181qU8Pg/BVF6XoaKb010D75doLe/aO7yXUDIfuci1U
-	 jJykHzhEcKqqD0lmDGf+W0AJEtGc+BGvUazln8kuCbCruNckuKle97uuH0t1Nkj2ROSln
-	 /Dq0MyyDjnM+omZpqZK27u3ORVnxq/CKezyrJljdZ8uvQpYI04HZhYcS+lviwspb+VA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796876546;
-	h=DMARC-Filter:DKIM-Signature:X-AuditID:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:X-Brightmail-Tracker:X-Brightmail-Tracker:
-	 X-CFilter-Loop;
-	bh=Muhm8zVUDCpCo1rHJF+o6csOgoPiVkasRxhdT1wql58=;
-	b=RblBoJ1FqjcyktYhY6J5WTwYMgvYcHR5BbrhHzelncHe0jUaRYUcsP5EenAsh/GxjscL
-	 1Ww4h6zn7xY1sFYCvsZNsKPx9SFznspqbJ4dIy5QWKZMjWIDJwv898uuRRNBDDsVyp4lV
-	 0UEYDfGdyoiEOTTko33Qp2oQcNAMjfpBd0l/vU7W45RqeCx8ogRnSxp/Hdx5cR0oyYZD1
-	 +mkFe4rGbKLStA2YuRQFtmhKzPD1knRuLrkBkdnzlyp6+01fBGWFOmrnjDlo+zkDCFK7V
-	 NCYwanssU5Qpwm3e6PFRcywdahnz9Sru1eMgm9Ov8s4dRuEOpa+0BYYPP6aLe2OWSfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sk.com;
-	spf=pass smtp.mailfrom=sk.com;
-	dkim=pass header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b="M/NUEodH";
-	arc=none smtp.remote-ip=166.125.252.92
-Received: from invmail4.hynix.com (exvmail4.hynix.com [166.125.252.92])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FC6F606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:22:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC6F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sk.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sk.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796876572;
+	b=zJxkzNiqnYP58QgcEc9uBD/dHkFunkpxrOh7O5oTAYjdw6Vn3VcVoU4t7Q/GDVC2WY2E
+	 azT+pmLELFUHWlmUpDUS6ei1YxGkWFXpL3WLsEkrcbfWVy3F+QJStTRw314KcyMTklf7V
+	 inzkLXNJvbLtjzLSnB0a5LeVvYNsxDzdc85k0rDdwQITq3qwXOEL0jFAEba4UfHcxr0wt
+	 ADrAfvEIWkinIQtWE1eZtzHm07ot9y+kPlFwY0s/L2+0rExj1qsxPIxVeqiGyv+q2wu+e
+	 CVErD4mH0MrRIhxscOZ3VG0y+N0IS73BnturU0FqIIxwyn4qEkLL3jsyRzK48T+q/VA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796876572;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BhEeROClMnoijsI5kXvO1nMYHsooUiLUEv5YyInjiO0=;
+	b=SpvL8EZh/rMMmd6IWfSpZ3NayMJMEPv2y0sM/VlHMo8+mmHoaV2+I+Bg+whnSwrwvLE6
+	 83zKHEscGWfwO4JkbK9LC3CLTOG754/HzvgxlgERksY/2alMi1fx7hgg9P27ke89ZD8LK
+	 fJUIPSjz7h2HS0fSs4Ha/nAH1q6pRVRuiuREyhGe7BrbGnnjGJ/kuJvddKcqhLGacr90u
+	 MLsKhvEKJ1ADTiboqCYxUgddEDE7iMS7bbLIACaXdGfWgp4JneltD6MrcEFUufLNKe5fx
+	 RIq8uB9R/j31q574Y5eNeBWtBd3bBS/pXUBspafdy4KPnWMI3/ubTquFYnDIq5GahlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZFCXOlI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D8C606A31A;
+	Thu, 10 Dec 2026 04:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sk.com header.i=@sk.com header.a=rsa-sha256 header.s=skhy1 header.b=M/NUEodH
-DKIM-Signature: v=1; a=rsa-sha256; d=sk.com; s=skhy1; c=relaxed/relaxed;
-	q=dns/txt; i=@sk.com; t=1796876533; x=1799468533;
-	h=From:Sender:Reply-To:Subject:Date:Message-Id:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Muhm8zVUDCpCo1rHJF+o6csOgoPiVkasRxhdT1wql58=;
-	b=M/NUEodHbCYz3MP44+EpWH6vcD1hPLsgeZGiZGe5uBZAQXWcMWNKoy2XLOy93DOL
-	O3TQREWaaakG7u37590zSHclypaS7o/HGe4R2TajFvZHkuwVWIR9pl0fkow5aX8C
-	xGTQV7RBA2FmnIpCNYwaOwgZvxiHtOarnJyKr9jaAigqaueISgPFqUhM4htXGOLF
-	zKswghEk35swewacAOFN9lP+3Ccjlm/u2Gz9N2FurPdQlMlMybH4U7/2Bs+8vELE
-	guFRQ+TqItg2R2Wkym1dn/aAowpRI93pc1PaObNwmB/sDfCTOQ+g3ULibFNire8F
-	wOOFz77PLsX+9RWCkJvBBg==;
-X-AuditID: a67dfc5b-3ebff70000009fae-bf-6b1a28f1ff3a
-From: Byungchul Park <byungchul@sk.com>
-To: peterz@infradead.org,
-	mingo@redhat.com,
-	will@kernel.org,
-	boqun@kernel.org,
-	longman@redhat.com
-Cc: max.byungchul.park@gmail.com,
-	ysk@kzalloc.com,
-	yeoreum.yun@arm.com,
-	kernel_team@skhynix.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] locking/lockdep: prevent various lockdep assertions when lockdep_off()'ed
-Date: Thu, 10 Dec 2026 13:22:09 +0900
-Message-Id: <20261210042209.61301-1-byungchul@sk.com>
-X-Mailer: git-send-email 2.17.1
-X-Brightmail-Tracker: H4sIAAAAAAAAA+NgFmpnluLIzCtJLcpLzFFi42LhesuzSPerhlS2waoLVhYrNu5ktLi8aw6b
-	xeljJ1gsLkzsZbW4dGABk8Xx3gNMFi13TC3mfjG0+LJ6FZsDp8eaeWsYPXbOusvusXmFlsem
-	VZ1sHgt/v2D2eL/vKpvH501yAexRXDYpqTmZZalF+nYJXBm/F3eyFdwUrGjZbNDAuIy/i5GT
-	Q0LARGLOrMdMMPaJt2/BbDYBdYkbN34yg9giApkSz45dYuxi5OJgFmhllLjecoIFJCEsECWx
-	etUNIJuDg0VAVaLtswNImFfAVOLW7nWMEDPlJVZvOMAMYX9llTjylR3ClpQ4uOIGywRG7gWM
-	DKsYhTLzynITM3NM9DIq8zIr9JLzczcxAoNnWe2f6B2Mny4EH2IU4GBU4uG9MeVXlhBrYllx
-	Ze4hRgkOZiURXjNe8Wwh3pTEyqrUovz4otKc1OJDjNIcLErivEbfylOEBNITS1KzU1MLUotg
-	skwcnFINjOVR7EKxq1tSdk3PSLT8tepUyumvuxc85jofsSt16eeKm8Eu00JfLPqydTLDN6fg
-	M3kxOo7r5dasr+g6eMXvyInyhC+ZjVF7fyX+zFvG9j3r7cc/vdN8X51qLJfXF8qelHFf5ULL
-	yaDssq97m3P1DwbUhXhsWLjxqmCJ+IrrT55qZ77UttE/cUuJpTgj0VCLuag4EQCwVBcxGgIA
-	AA==
-X-Brightmail-Tracker: H4sIAAAAAAAAA+NgFnrPJMWRmVeSWpSXmKPExsXC5WfdrPtRQyrb4MZNU4sVG3cyWhyee5LV
-	4vKuOWwWp4+dYLG4MLGX1eLSgQVMFsd7DzBZtNwxtZj7xdDiy+pVbA5cHmvmrWH02DnrLrvH
-	5hVaHptWdbJ5LPz9gtnj/b6rbB6LX3xg8vi8SS6AI4rLJiU1J7MstUjfLoEr4/fiTraCm4IV
-	LZsNGhiX8XcxcnJICJhInHj7lgnEZhNQl7hx4ycziC0ikCnx7Nglxi5GLg5mgVZGiestJ1hA
-	EsICURKrV90Asjk4WARUJdo+O4CEeQVMJW7tXscIMVNeYvWGA8wTGDkWMDKsYhTJzCvLTczM
-	MdUrzs6ozMus0EvOz93ECAyGZbV/Ju5g/HLZ/RCjAAejEg+vg59othBrYllxZe4hRgkOZiUR
-	XjNe8Wwh3pTEyqrUovz4otKc1OJDjNIcLErivHNK/2UJCaQnlqRmp6YWpBbBZJk4OKUaGLv/
-	ZC+0KbPNufgvS0It5GS+gYzoIZUFO/lNqsXnhH7fF+2ybd2lJ++camxNDy348bn+5p97wvJ+
-	2ezVvIL37QvsU5usPieZnw5fu+rIRhNXqarZG/dxVN81uNEryhH2qeX9x971J8MPF/1u/ejv
-	5jwvUm7H/3V3/5rWvEg2UzdevHhT2v44FiWW4oxEQy3mouJEAAnfbmsCAgAA
-X-CFilter-Loop: Reflected
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZFCXOlI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796876572;
+	b=nGjGznwmVe7DG3wzdem4wqXXVOX9WwCvAW2fwBdn+8KD66FHS2ZSQTZDdLJsL52gPq4L
+	 IeVLQCRa8fUJgP6IO05YLWx1bBjDbE8gNp0r/JqNwWSaCx2wghc+raZZDq5JVOsYYHVgX
+	 NQPIJjBl4suLI3xSevlXgL6O7+NmaQ5aQPAx5xARx1hi7vwn7L9GqTqH7Mn//DsHHZi6w
+	 mJPSFoSyFbGUZolv6sLuf6umu3iGfR4it/kG5uQwzOmR7j+OACc9UiLEmbjIepKrX3hYb
+	 J5xCJmqBcSFIStegw9kQBvD1mI4q4A0kaIC2gWv9yk952ikf80kfabnEUG+iR3X6Vrg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796876572;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=BhEeROClMnoijsI5kXvO1nMYHsooUiLUEv5YyInjiO0=;
+	b=fTzKZ/LSriY/DATZ+NTYUFbGl2Rx0cCk/Ltd/Nt7QpHwjM/Lkjsg1b+b98S35pNMrQqO
+	 pEjcCFkpVbDgk09e3Fwjj2vQ8rsmX8Vk7N/Vzc5aXIXm7MjNY2BJviiREbDfa01zngB6Z
+	 jS2pLI//hTaVPlb+Uz+b8DgQO4jD/4ElDFD+Tj/BWo27op8MNxL7l5o6kZWN4oCTWJIPi
+	 qOOEke/cKKTbOWa3bckLSVipjvvDtexXJoSYqSZw0H0nsLAz/lf5BaJU42ExcHP4yCEFI
+	 ciUDZiWEJ3OTuBnMYOIW/00SOGKIysS2ozFXpreN5oSLdP9RkB1Z5bUTcVHsTtnA85Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 650AC1F0092B;
+	Thu, 10 Dec 2026 04:22:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796876572;
+	bh=BhEeROClMnoijsI5kXvO1nMYHsooUiLUEv5YyInjiO0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KZFCXOlI+ENXvT+Z1oe38WV+kwekldlMMJwe1hSeY+WriDZGYpBPsrjkAVNlq46wr
+	 qck2sW7BIhbHGmo1wYqOpliHJg6zWU2+L22CU8deGUkfLrN8Tos4MbisyLNPJul55O
+	 A6kWjSD1eTS+JVoNy/5u1Kg+gFornV3LBWhhaxWCRZl5QmVa17+UI8dl63bWiYbaNp
+	 JtkNU7x2d6BOZA3EyOpdsDdCfglxfhRLzyv/LIOzCuStV218KYI3QEATmkcP0ict6F
+	 nb0XbDXZYnjNzG76L3hPcqj2woZDBeYY1CAKezBFWsshXTGb8CjtRH3vuBQ+vBjT79
+	 C1xKvpkWUR4Dw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BD02D51D8E;
+	Thu, 10 Dec 2026 04:22:50 +0000 (UTC)
+From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
+Date: Thu, 10 Dec 2026 11:22:50 +0700
+Subject: [PATCH v2] ceph: do not copy unset bytes into snapshot file
+ handles
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,61 +82,141 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261210-kbug-l033-v2-1-e3d4fa4c8310@gmail.com>
+X-B4-Tracking: v=1; b=H4sIABkpGmsC/22Nyw6CMBAAf4Xs2Zq2SDGe+A/DgaULrPIwLRAN6
+ b9b8OpxksnMBp4ck4dbsoGjlT1PYwR9SqDuqrElwTYyaKmN0tKIJy6t6GWaCnnB/Koxa1KNEP2
+ Xo4bfR+te/tgv+KB63gO70bGfJ/c5ZqvavX/dVQklpMoJDZrG2qxoh4r7cz0NUIYQvlvO0rK0A
+ AAA
+X-Change-ID: 20261206-kbug-l033-04b782b5f32b
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>
+Cc: Viacheslav Dubeyko <slava@dubeyko.com>, "Yan, Zheng" <zyan@redhat.com>, 
+ ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796876570; l=4175;
+ i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
+ bh=MBzo2wcXreZrZzMclAih3KDwaRg5Ofw9EEcNwbP3UcI=;
+ b=DJ/KIDxRcjbWt5P62i9hlSSjq2r+xQqjQffP+6FJ8VhL0/Wsm1xdhBr1jozIeR6eN+hDJbNZF
+ 0IDq1+CZ8h/BneMMI/fsU4Pi5l/LGtjMJhDOXOt11sZpLpJFujf3Dlr
+X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
+ pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
+X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
+ auth_id=1820
+X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Reply-To: anhnh.4work@gmail.com
+Content-Transfer-Encoding: 7bit
 
-lockdep provides APIs for assertion only if lockdep is enabled at the
-moment asserting to avoid unnecessary confusion, using the following
-condition, debug_locks && !this_cpu_read(lockdep_recursion).
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-However, lockdep_{off,on}() are also used for disabling and enabling
-lockdep for a simular purpose.  Add !lockdep_recursing(current) that is
-updated by lockdep_{off,on}() to the condition so that the assertions
-are aware of !__lockdep_enabled if lockdep_off()'ed.
+ceph_encode_snapfh() has no parent to store for the .snap directory
+and for a snapshot's top directory. In that case it does
 
-Signed-off-by: Byungchul Park <byungchul@sk.com>
+	sfh->parent_ino = sfh->ino;
+
+but sfh->ino is only set a few lines later. So parent_ino gets
+whatever was in the caller's buffer.
+
+fanotify allocates its buffer for this 28-byte handle with kmalloc()
+and does not clear it. A FAN_REPORT_FID event for such a directory
+then carries 8 bytes of old kernel memory in parent_ino and copies
+them to user space. An unprivileged user can read them with an inode
+mark on a directory they can open. The handle in the event also does
+not match the one name_to_handle_at() returns for the same directory.
+
+Clear the whole handle after the length check and set only the
+fields that apply, so parent_ino and hash are 0 when there is no
+parent. name_to_handle_at(), overlayfs, NFSv3 LOOKUP and NFSv4
+READDIR encode into a zeroed buffer, so they have always got 0
+here. overlayfs keeps such handles on disk and compares them byte
+for byte.
+
+This changes the handle that NFSv4 LOOKUP returns for these two
+directories. nfsd builds that handle over the parent's, which
+starts with the same inode number, so parent_ino held the
+directory's own inode number there. After a server update, a Linux
+client gets a different handle from its next LOOKUP, drops the
+dentry and detaches any mount on it, once. No value avoids this
+for every caller. Clients also see both values already: READDIR on
+.snap returns 0 for a snapshot's top directory, so "ls -l" there
+detaches a mount on that directory today. With 0 from both calls
+that stops.
+
+The decoder is not changed. It does not use parent_ino for the
+.snap directory. For a snapshot's top directory it sends the same
+lookup to the MDS for 0 and for the directory's own inode number.
+
+Found by an automated code-checking tool.
+
+Fixes: 570df4e9c23f ("ceph: snapshot nfs re-export")
+Cc: stable@vger.kernel.org
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 ---
- include/linux/lockdep.h  |  3 ++-
- kernel/locking/lockdep.c | 10 ++++++++++
- 2 files changed, 12 insertions(+), 1 deletion(-)
+Changes in v2:
+- Zero the whole handle after the length check and describe the NFSv4 handle change (Alex Markuze); test over NFS
+- v1: https://lore.kernel.org/all/20261206-kbug-l033-v1-1-017eb6b6fdd5@gmail.com/
 
-diff --git a/include/linux/lockdep.h b/include/linux/lockdep.h
-index 621566345406..446c8537182d 100644
---- a/include/linux/lockdep.h
-+++ b/include/linux/lockdep.h
-@@ -300,6 +300,7 @@ extern void lock_unpin_lock(struct lockdep_map *lock, struct pin_cookie);
- 	lockdep_assert_once(!current->lockdep_depth)
+Tested on ceph-client master (a407f9961902) with and without this
+patch (x86_64, QEMU), CephFS from a one-node Ceph 19.2.3 cluster,
+exported by nfsd in the same VM.
+Without the patch: FAN_REPORT_FID events for d/.snap and d/.snap/s1
+carry leftover heap bytes in parent_ino, also for uid 1000 with an
+inode mark on d/.snap. An NFSv4.2 client gets parent_ino == ino
+from LOOKUP for both, and 0 for d/.snap/s1 after READDIR on d/.snap.
+"ls -l d/.snap" then detaches a bind mount on d/.snap/s1. NFSv3
+LOOKUP returns 0.
+With the patch: parent_ino is 0 in all of these, the fanotify
+handle equals the one from name_to_handle_at(), and the bind mount
+stays.
+A client that stays mounted across a server update was not tested.
+
+This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1): fs/ceph/export.o; no new
+  warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ fs/ceph/export.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/fs/ceph/export.c b/fs/ceph/export.c
+index 1466c46f0691..7f0099280b43 100644
+--- a/fs/ceph/export.c
++++ b/fs/ceph/export.c
+@@ -57,6 +57,8 @@ static int ceph_encode_snapfh(struct inode *inode, u32 *rawfh, int *max_len,
+ 		goto out;
+ 	}
  
- #define lockdep_recursing(tsk)	((tsk)->lockdep_recursion)
-+extern bool lockdep_recursing_current(void);
- 
- #define lockdep_pin_lock(l)	lock_pin_lock(&(l)->dep_map)
- #define lockdep_repin_lock(l,c)	lock_repin_lock(&(l)->dep_map, (c))
-@@ -570,7 +571,7 @@ DECLARE_PER_CPU(int, hardirqs_enabled);
- DECLARE_PER_CPU(int, hardirq_context);
- DECLARE_PER_CPU(unsigned int, lockdep_recursion);
- 
--#define __lockdep_enabled	(debug_locks && !this_cpu_read(lockdep_recursion))
-+#define __lockdep_enabled	(debug_locks && !this_cpu_read(lockdep_recursion) && !lockdep_recursing_current())
- 
- #define lockdep_assert_irqs_enabled()					\
- do {									\
-diff --git a/kernel/locking/lockdep.c b/kernel/locking/lockdep.c
-index 2d4c5bab5af8..de6d23e1e942 100644
---- a/kernel/locking/lockdep.c
-+++ b/kernel/locking/lockdep.c
-@@ -6878,3 +6878,13 @@ void lockdep_rcu_suspicious(const char *file, const int line, const char *s)
- 	warn_rcu_exit(rcu);
- }
- EXPORT_SYMBOL_GPL(lockdep_rcu_suspicious);
++	memset(sfh, 0, sizeof(*sfh));
 +
-+/*
-+ * For avoiding header dependency when using (struct task_struct *)current
-+ * and lockdep_recursing() at the same time.
-+ */
-+noinstr bool lockdep_recursing_current(void)
-+{
-+	return lockdep_recursing(current);
-+}
-+EXPORT_SYMBOL_GPL(lockdep_recursing_current);
--- 
-2.17.1
+ 	ret =  -EINVAL;
+ 	if (snapid != CEPH_SNAPDIR) {
+ 		struct inode *dir;
+@@ -75,12 +77,8 @@ static int ceph_encode_snapfh(struct inode *inode, u32 *rawfh, int *max_len,
+ 		dput(dentry);
+ 	}
+ 
+-	if (no_parent) {
+-		if (!S_ISDIR(inode->i_mode))
+-			goto out;
+-		sfh->parent_ino = sfh->ino;
+-		sfh->hash = 0;
+-	}
++	if (no_parent && !S_ISDIR(inode->i_mode))
++		goto out;
+ 	sfh->ino = ceph_ino(inode);
+ 	sfh->snapid = snapid;
+ 
+
+---
+base-commit: a407f99619029b76548774af1006319f810bb345
+change-id: 20261206-kbug-l033-04b782b5f32b
+
+Best regards,
+--  
+Anh Nguyen Hoang <anhnh.4work@gmail.com>
+
 
