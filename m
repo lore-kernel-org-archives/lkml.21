@@ -1,55 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796945579;
-	b=kzgmJUkmp1s0IioCfiedjjdmje/NSEL4ZCTPi1xgw0mKAj/wjlWbYypTVYtYwgu8bIhd
-	 Vo0kJF9n6MXQ2HK8E/MLf0wYj3YsmDLbVZ4LYLA6tm8w5B9ptNrkyr9fdQsyD14jvxtof
-	 7wZAQc398v22gcUYLG0jNG4L/KjfFjse4i9wuzYj+7kUTkZCrvRbtSf3gxODq6YdqJxIT
-	 iFPtUYjbEDeqq+vyjEl6HZ0Qq3uCUtPhDgo23M9QJD5iAii6P1Ng4BWxtNzQ45gulaTXX
-	 oq6w+/nUa2pUOoCsUI36wVt7rgpeeDaPQjaELx/Ou01VS3G9OAJjW4glWTUZ+OVBBPw==
+	t=1796945593;
+	b=z9001C0f3o0FTFP3eHhC/hudxMM9l1DvCXen8j+UqHDkhNtqOrI8KnQYpXQCqAsPQcy1
+	 StotzYlQtlaKPLbVpc+5RvGriXYH9B/u9ShnKGhhe70wZzdS8tlVkkW/ef8E5EhDjeW0e
+	 ZnbgtKdBwChT7aV6iSJc5s+IoRVAU1InA3xFgPyve+nD91ogGL8mM1DziEv5ZnCnFZhSl
+	 eKTlaJKulLKgLbBk7l2oKnZQTJt3ALZ/HSoVmkei/kl/GTtd5nQ/JxQWz+F0ykwiLo+GO
+	 qMFsQwHH2mqAwyqbArcK7pCZBU3iOcWXBseCnu3V8NdUN3rVdRitJdfjEQrQyhqV+zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796945579;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=OyXQGVWex5HrAYOo3ej8Yktj3hLZB3cfKjtc9A8OhvI=;
-	b=dqcWkusD0+LkXCAgNF+RcGcLHQtMafZVCMZgRszka5xAZlARRkxo4mWq/OSsfOZY+/om
-	 Dyt15SQS8AWPEX9xN1uerxsgKkixPkBL8KXWHh4P1pY0/6wVXHu1ZGzodl2ycMlz8ypkc
-	 hVvh48Y7mtmnyXhG0s42J6buofGdcT3BioVczwHx6s2KwNIvY4etHJKEfIe6CX3rEUMZY
-	 hcARvdjCOzeQ2VqcrSziWZaIAqeM0e6UifrjICQmI4/IOWaj96VwQRUqXOI2/eOFVSV6U
-	 ZqvFDv2Ueg9oioW7deu1jBwdArgbGovw1RdwxDwm4Mtq3Tl0jUf0lUJwVHAYPszyaQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945593;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:X-Rvlab-Draft:Date:
+	 Message-ID:MIME-Version:Content-Type;
+	bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
+	b=QDHtLsSNsOqpdBWq9evSRtMZPEk1wyr1ehximuE9tgueMH6nMfvWYc8jPvcmTQvE2aRQ
+	 3HdBlp2crL7y/5a9qEVJ2JIEwK7nC9ALWY1sg5laIcjalDqtxI5Vic1DrnLEdjktvKmOH
+	 4sVwSvzDki/Q5f9DBQjyLvQ/+tPtxklFji5zshHZZV782i2i3JM/koG1nErrJVOB4+3om
+	 2v8lv4hgkVKYvkRxas7XJtMYY4aLYic49wA3htTO1bvqRPtZ48CkxLFn7tOauhWgt64RP
+	 NSATEkwua2QYuTBHlrAF+fzfjJ9sb6bl5cF1bzBVtEuieA/pOQiZCesUgIFSRdozrtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3bOGevf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KTDon32E;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842C3606A31A;
-	Thu, 10 Dec 2026 23:32:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DA2606A33E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DA2606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n3bOGevf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAB7A1F0092B;
-	Thu, 10 Dec 2026 23:32:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796945579;
-	bh=OyXQGVWex5HrAYOo3ej8Yktj3hLZB3cfKjtc9A8OhvI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=n3bOGevfalt+5f+tEwQJ9P0Y1SknCvkCA+YXqQ3k3GSTCazQp5uc7nOOaT6oSAKJC
-	 Fa5W1efgih7/7rq+sqi3Qw+3jMxu2xBaHj/jQyXSwxtXviUCgoZoodhyFeud8PJEUo
-	 Af9qJaVAnloq8eXX78+7yg43CDLwbma0q5ZjymP/PrTtIkSsniNMkkwo8tr1N9vBbs
-	 Fj4VTin3LJ49ibfQRrTC5wVa1qUCCtu6MnZ7Zs0tWsnRPwh+kSFK5lgOnH/JvrcMS7
-	 kh7B5Kiib56QTRXomAPkgiF8jfq76HT6HecQS8h8xZ6ETvuSkXRRDqRclRuX2LJ64c
-	 PWxVCznuqzATg==
-From: Christian Brauner <brauner@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>
-Cc: driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
-References: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
-Subject: Re: [PATCH 0/2] kernfs: fix two races in __kernfs_new_node()
-Message-Id: <20261211-kakadu-tumult-luftig-04f2064714e1@brauner>
-Date: Fri, 11 Dec 2026 00:32:55 +0100
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KTDon32E
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso395085ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:33:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796945592; x=1797550392; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
+        b=KTDon32Ex8iT+/TbmZWSHwY4lZ47u3nlM2G+y4hgSUwc1BMVR5x5BPcLILBXj3eCyX
+         LjZkRD/KWZHw29I1A+PdV+dIoVdB3u8dspURsUEhjGxW+2DV/tAPQkm1zIJQkTYEYyNX
+         1tKLYXVCXRtiSUhasFdWkGsdoeNhW4FrPaFKbgio42DIN4YXbxIncx39LvIlNlQbgwmA
+         qsJgVqrrlwJuPoCtCKHhhswodXHmE16slRzs9SzEEWVpyK5DgB6DEeVnDZAGChLMTig7
+         P/u+hZGk+GP70MXbFyVPpRJghIGXz6Aw3AoV1I9EhNAsIUsed6Prz4PFTi8hF5ggiV6V
+         hk7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796945592; x=1797550392;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TK6FJNaKnDMNq+kHUuJ5XH1e+Y5U2O4Oho45x7m8Qv4=;
+        b=ifsMoYrsxAHSHu1kJ32ioGwaGaDIKPnSVrf4r3yf2r1JaUriVzTwkzh81rLgmGak6l
+         EF0E7UkZF8hXWu+e+qMRNhpvFRNVEp5Aj+gOODCyi/e6WAXOUDHiAPnyWkVzAaJjZg4i
+         oqwuOzK7K4qE2v4tcV5f6omYkbe7qZbijDynuyFuOPt22zqR28To5WdJB4+FOzlLtdlE
+         Z4mzjoqOBw2MN0i0RH6ytKNtiqSel3IJv2OgM7nylsFQsNULAWvklypJbj/4QiGMmOk/
+         HxqJxR7ssH8uwVlBDCbASPvEsLAKQKtI/HQBixs/9O2A4NRT17Y3DG/0HMUHEv4mhpqO
+         WKRQ==
+X-Forwarded-Encrypted: i=1; AL+hErGo+AKWb8DhpAEa+Sx03w14P1bKZ6CvW78IjhiUzvHagUuQtU39HRlxnB1gpUzqKJFt6t4zdMHCh5c9qnI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdm4QjJBvb3FPWBBwwA/0GIaWnW9Qc2s2WjFUQcWUZoGQEq38S
+	C3yYvs6fykUwW521cxPdifrhLgpT98W/FRugVJR7zGf7rYCTzUMpxK5u/48NCVA9Hg8=
+X-Gm-Gg: AZFdTZczaRNJI6Kq1N2jW6yIEU//v+E7707Zq2ys4AShr0JVNYfCImVSRjmLd4mAF1t
+	hp0E3yxj9k7rUs0JjAh47YsxH39QQGzBh2Xfpe20niyet1Asmmtk5t/NSP7KivLOMj0Sgn9VXuu
+	2/Ipw0tplUPiJH41aXrNs+Kp4LNl8GejcpoglQwppJ+9ZZzYZsmkBL9f0zklwXKj9YKDYU1B05Z
+	UvdK0775/PEclcYQey+FXiuAGQk3hq+GKjKOmBGq5dyefbCGadAOq51ULmBMR5TQEYzsRPwg3nK
+	Sy8JVBNYezTHp2oEVPdKmDEGc04AiesHj98PQMzS4yACHyahh/Cu/OAfm/1dFJc3be4rzaJ5ArN
+	snh4c3vZz3X1zSY9BzzEbtSSUQL5vMpVf/4BBcXW56NdMhchdQ8u4Nn4GrlsGe/s+NB2b8uBfLB
+	QOuhyieUbmplInzi7P64mC8tHuLXzN98LrFJxNPx/xCnwKlyP668T7VDApFC7sihb7spPA9txfs
+	QrDzaSHorPhob/qu5WDAdJyVetS3rm2ADxa+D4M1pvqMfhthvbGpQFKGCe2zV7MgYL/0qKK45lI
+	CPu57k28OyXoljsu0GyAkd+f1A==
+X-Received: by 2002:a17:903:3504:b0:2e9:95b9:4bcb with SMTP id d9443c01a7336-2f47d36a88dmr4079415ad.14.1796945591773;
+        Thu, 10 Dec 2026 15:33:11 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f47d9b8413sm2766425ad.75.2026.12.10.15.33.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 15:33:10 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Yixun Lan <dlan@kernel.org>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Avri Altman <avri.altman@sandisk.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Bean Huo <beanhuo@micron.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Aurelien Jarno <aurelien@aurel32.net>,
+	Jennifer Berringer <jberring@redhat.com>,
+	Trevor Gamblin <tgamblin@baylibre.com>,
+	linux-scsi@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Yixun Lan <dlan@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
+In-Reply-To: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+X-Rvlab-Draft: True
+Date: Thu, 10 Dec 2026 15:33:10 -0800
+Message-ID: <7hecbon22x.fsf@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,41 +121,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+Content-Type: text/plain
 
-On Wed, 02 Dec 2026 16:45:13 +0000, Josef Bacik wrote:
-> kernfs_find_and_get_node_by_id() can find a node in the idr while
-> __kernfs_new_node() is still setting it up, and after its error path has
-> freed it.  Patch 1 sets the deactivated bias before the node goes into
-> the idr, and patch 2 frees the node with kernfs_free_rcu() on that error
-> path.
-> 
-> Each bug reproduced in QEMU with KASAN, lockdep and kmemleak only with
-> added delays, plus a forced failure for patch 2, and the same runs are
-> clean with both patches.  kernfs_test and the cgroup test_core,
-> test_kill, test_pids and test_freezer selftests pass.
-> 
-> [...]
+Yixun Lan <dlan@kernel.org> writes:
 
-Applied to the vfs.fixes branch of the vfs/vfs.git tree.
-Patches in the vfs.fixes branch should appear in linux-next soon.
+[...]
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+> The DTS patch has been set in this series [2], Please grab and apply
+> if want to test.
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+[...]
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+> Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs.fixes
+Tested this series with the v6 DTS patch [2] on a K3 Pico-ITX: the
+controller probes, the link comes up at HS-Gear 3 x2, and reads work
+fine (~550 MiB/s).
 
-[1/2] kernfs: deactivate a new node before publishing its id
-      https://git.kernel.org/vfs/vfs/c/8046bf58e389
-[2/2] kernfs: RCU free a new node that was already in the idr
-      https://git.kernel.org/vfs/vfs/c/712fb68bfca4
-
+Tested-by: Kevin Hilman <khilman@baylibre.com>
