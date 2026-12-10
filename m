@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891406;
-	b=Zus9TNRqplu2zbhB73K+M8OWgi4io9qX38CHbXh9FuYxY7HW011ZZ2tQSNlgtF7Czfhx
-	 2GFRs7cRk+PkQe4hxrF+3/9pTkZPcmAknVr7PN/h8TK5iCCqKi2a1TKxiMAkwEGsLWbTU
-	 l5BsDuduNB50lkfrZizyoFeNXu4/YdaAJBlJ0iWXGbqm7JrO7iwyFlUpfbbzI7KcT9bB2
-	 wlmOPQJiS2r2BxfwLELIFMYktjhq9Q37GG+H/vUZiyabNWmkiHu5nnIk0pnpt6HuSj6eG
-	 MV6MQnkl8gCOgF0HjJoti7NdSuW5Aq3CVKRUIIWjYs8GcGs0bUDt/UO+8BwH7o5CyKA==
+	t=1796891421;
+	b=skkIhnoMEc801HWQpt7DjF44orbJ1v+g6HpBt6li/F3i2eqNTVQ8unqzsqM83q/C7msB
+	 mbpfp/ycC0nly0xW6azqkKm313tntirwnSHOPFpetFtOtvc1fZe4mpwWY+5F6mfUWcf+q
+	 5NOQdwCcI6IHQZEw8dCIjfRsCYUFL/U1n+wbn0v37IXByxg/yaPYEkrsRG1R3ADFLuBvg
+	 RCr+kpKYINb/Oz/JFv3Hj0BSCQw6Sn7GMfGVMVG3TFtjkII/Q85WmFFDC9vSO/jNPMDil
+	 nm9plETd+mmVr9uMGayCqg/SZqopyh0eXCkiUAbrSgm90pwH2UlyrkeUKJXWMjz7xqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891406;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bQXK1zU/FLJtWr9GQt73Sl3FAHIIZTDu/iYXOUFuJcw=;
-	b=opvXQEAuGUncMrARLsC6+w/ucvbwjmrcW9nHt3bK1mtYupa+Usul55Hijhs+LqDRsVqJ
-	 xvkDPyjonPb91ALu5BTN3K57UDOWqX8ZhQ/BE752SvgguKpmiWd11UoNTYuXidrnTLqmu
-	 8W1JRz6vmqIlfI3r+kJp1fxQhIWab+41KRkwPbihbSeXEn0jqqpT4TClD3j3df//CSCqE
-	 yPJTKEMfssCFxyU2TxltGuAvw2Rn5yR8jyWr0qHQG4jnzjMJPlt7aX4K1VxyQiY5Ae8ix
-	 6Vl5Ad61HBe5WFMUE9V15Du6MO3rQMI9ZqSGj5rfJWYPDBYEjJszqH3WbLYqMcd125g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891421;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xlZ2k40wKOvHFh7HzyhunMALPe3kg5n6F4qscu6kTV4=;
+	b=gjXYJTU426R48e/nAtuScyLxH0DfknrIPHtErF0JMuB9uKyZ58KjY+ILJ+5Z17SMoacu
+	 /vjuZmODlqdatwVeZj6IFa7yFL69q6uhvi1G/ra3CWmQpBQ7Tmky9SZRy3WYQRemqrznL
+	 ifrk4blNOLx83pnVRl7plZyZ0q9gK3lNlNOgkGAbtocWD7ro6ljKdW84dSIj1j9jL4noV
+	 zmkhK6z3zCJiFNuT7EUWtJ4jum54xMwML1KIOHSt3zWMOFLgC2osLzLTt19Vsa4hhcHRg
+	 lL1DOM96NQljT95X+3Cio8dZJfeL+EAa2wIWU+hhvMSRcppbKeWplseQkA10Mb6Myaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=D1CWLK8t;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KO6/DXQl";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B798606A338
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B798606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB376606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=D1CWLK8t
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a358881793so1182730f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:30:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796891403; x=1797496203; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bQXK1zU/FLJtWr9GQt73Sl3FAHIIZTDu/iYXOUFuJcw=;
-        b=D1CWLK8tmBupj9g+5RyG1OvbvSGFThRzstVZE39hEaOka1cEinPk29YZXVXqbTo/ZE
-         0+/XUzbYxab3cMAamoic+PqRf17bFm0dCfWjqp4nVUbc6rX/LLM+YRjm1bQj9n3ve8gU
-         SBg7vBEpEot1FYFlenTuEXyy0mzxy1ToNseZnJ+Z3REj/AJWRloVJ/zz4i0XN1HFR8A2
-         Z5l6gy4SZWr37S/u2tEblV7BAD0QptIRajuSdrelw359w9YnOu1sXkXF8Bq7SaFF7Sr1
-         /hWgNxvsIL7a2w2oHcsaH1tZNgso9E3rhfkLYsAiGpt7hNMGsRjXj0hZQiS1G4XwuRUM
-         uAWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796891403; x=1797496203;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bQXK1zU/FLJtWr9GQt73Sl3FAHIIZTDu/iYXOUFuJcw=;
-        b=IAIwzzCA0WulYhSKdEpn0b9+QDMB7UgitIK9xuKDxnD3/yerFgWxQNA/H+VbSlj/ia
-         2B5kiVOxGEnGZWQMHnqyGKQHzDxzXdbI9KEfD1fdJSCUCZoIXDjFyIk421uGfhVFIkHP
-         MOcROw1bzTfVbqgyTgEyAWSUC8g5TLePWgFLjMIO20onAhrrsa1HD08qgqRiqTRXiwcs
-         mOwTJNdtwn0ZUs4gLmPnMMeOyVOoCQpyPx7WlhWpY/Y5WoK6TD97eOnAvyYy9StF94Xb
-         bnyFOzB4r9vvkhQhQB9RmC/iw+Tiqmx3hVdomuGO65pBJ+0j0WHgwI6EO5vEjLFIMX3T
-         DNNg==
-X-Forwarded-Encrypted: i=1; AL+hErH+N0ulKnsN1fA/QFy43I4Qllujy8XM4D9DCwbtD6htHayU6MMgJOv+lD7Nb/dWDQhc2SFwibskAix3x+k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgjswz/W2Cehs9gN3C/MTLaWJfjFyMS4Je6werbmDZIQeMfzDr
-	8fkk3Pk0YAHgeHf/0llxFsaY0BxEH+F78pyaDjv/msyqo+IDzS7P5Dq5baNMUdm79qc=
-X-Gm-Gg: AZFdTZfHxZMo/+wVTh4wWlC/4jiVWdttbF6beJ0LHTze38VaESG63UdTVjj4YaAGFi+
-	SnSXTEOSeHyS9b5VpZDxm4gWDaEoS/JKZj0daX97R8DQcgBwvb5aHJE8OL4zu7LxBioaHGwl7HN
-	YP2eCRFBwjkRdKpV0kBjAv5rGpJ+pJWMp/yPIXs2ruUoUSoGoPUdm8Gj14yLdflLrcZzo7wXhZ4
-	a+gFiE0Hzkzkr4rHeyVKhhyYtI2XIXnNeVZGWJt6EdT/mw0k8Bv+RdCTKFq8TWFXLMD+oaTZons
-	MYje7yRVR/pVfw+4btEPcWcXCV+WurYZqCMGN7JjzmmkQqEZLTpt6dWxJwt7z7A0T2PppEJGqaP
-	e1xwC3VoDtR/Z3kh9l1J8HRnJyKH7NcCxNt5pCtuDKc5fr0HO1z5+VVdMD7YV46BVPHMBE5zVB2
-	CiHBn26BsE3G4ws4rTEgNuiKHj6jafTuXrfk62QEk6aqvagOFCcTbPE9vd+Z3/v87odFgGMHlgu
-	aLc8ur8FDAg2h6JDD/3GYgoIW/VS3IlqVLiSqzk6kAIGbqU6bylg+alSHlHMCWCnIYPm0HqqcuR
-	ZrJdIT0eaG4ZXxP/gNEKZoiZynin5AU8L/UNXhB4EndL3WuKLAOe+nIcCi8yOKivJix3Fz/0bJf
-	1PjjREYYYWP72RUOgKDTapDMM3vmMXa5anSQv6ZAyUwE8wkdFqo75+II=
-X-Received: by 2002:adf:e008:0:20b0:4a7:a7d2:eb45 with SMTP id ffacd0b85a97d-4e04cf72869mr6533906f8f.44.1796891402178;
-        Thu, 10 Dec 2026 00:30:02 -0800 (PST)
-Received: from ?IPV6:2a02:842a:9e22:101:46df:f92:fbe9:3a2? (2a02-842a-9e22-0101-46df-0f92-fbe9-03a2.rev.sfr.net. [2a02:842a:9e22:101:46df:f92:fbe9:3a2])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm3864025f8f.24.2026.12.10.00.30.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 00:30:01 -0800 (PST)
-Message-ID: <9f41ac88-96b5-45fd-8e79-1831d8fcaad9@baylibre.com>
-Date: Thu, 10 Dec 2026 09:30:00 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KO6/DXQl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31D301F00936;
+	Thu, 10 Dec 2026 08:30:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891421;
+	bh=xlZ2k40wKOvHFh7HzyhunMALPe3kg5n6F4qscu6kTV4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=KO6/DXQlYv381foiNNf7IRJ7pSpog/KdX2CXG9cLYMHULByO1HFoJeH0wxS66N7Ik
+	 LOwboJnwHL3MdrZhWWxk7Hfeg5ayYuWoR1pOaiLuStWiki+4OWUFB7Y/V2lUy3xnRx
+	 DuCGi4A/6kC7cAgMsAgbwXXB90QQd4mnbm36gycgKjNFq0F++vhzJdYvaAKRxh+J+h
+	 e7cNZ6z/ZreuqdR/hQ4kabXbrETgAacBmXCvQYsDgZJkrajZqzUr6oy1Wy2jLbBYm5
+	 JX4GcNNFmtu73bZ0gVBDr1QGrZ/Sq/mWy3200r8pffEpARRKWLR3HkYobUZDclk99U
+	 vRdk9kIaInlag==
+Message-ID: <d93d3bd5-187b-4872-be5c-8f36e2254ec4@kernel.org>
+Date: Thu, 10 Dec 2026 09:30:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,53 +52,168 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] dmaengine: ti: cppi41: Fix suspend/resume issues
-To: "Markus Schneider-Pargmann (TI)" <msp@baylibre.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Tony Lindgren <tony@atomide.com>, Daniel Mack <zonque@gmail.com>
-Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
- "Mendez, Judith" <jm@ti.com>, "Francis, Sebin" <sebin.francis@ti.com>,
- stable@vger.kernel.org
-References: <20261103-v7-3-topic-am335lpm-cppi41-v1-0-d7213446c5f5@baylibre.com>
+Subject: Re: [PATCH] mm/slab: do not check the cpuset if !allow_spin in
+ get_from_any_partial()
 Content-Language: en-US
-From: Julien Panis <jpanis@baylibre.com>
-In-Reply-To: <20261103-v7-3-topic-am335lpm-cppi41-v1-0-d7213446c5f5@baylibre.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: "Harry Yoo (Meta)" <harry@kernel.org>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+ Roman Gushchin <roman.gushchin@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Alexei Starovoitov <ast@kernel.org>
+Cc: kernel-team@meta.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <20261208-cpuset-nolock-fix-v1-1-673f4c4d1e2f@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/3/26 20:37, Markus Schneider-Pargmann (TI) wrote:
-> Hi,
->
-> there are some issues with cppi41 regarding suspend/resume. This series
-> fixes suspend/resume when the device is currently runtime suspended. It
-> also fixes an incomplete restore of QMGR_MEMCTRL during resume. To make
-> the restore on resume more reliable the last patch unifies the register
-> writes for init and resume.
->
-> I tested this series with am335x-evm
->
-> Best,
-> Markus
->
-> Signed-off-by: Markus Schneider-Pargmann (TI) <msp@baylibre.com>
-> ---
-> Markus Schneider-Pargmann (TI) (4):
->        dmaengine: ti: cppi41: Use td_queue to restore DMA_TDFDQ
->        dmaengine: ti: cppi41: Fix register access in suspend_late
->        dmaengine: ti: cppi41: Restore QMGR_MEMCTRL in resume
->        dmaengine: ti: cppi41: Share register setup with resume
->
->   drivers/dma/ti/cppi41.c | 74 ++++++++++++++++++++++++++++---------------------
->   1 file changed, 43 insertions(+), 31 deletions(-)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261030-v7-3-topic-am335lpm-cppi41-b180a2d62987
->
-> Best regards,
-> --
-> Markus Schneider-Pargmann (TI) <msp@baylibre.com>
+On 12/8/26 23:36, Harry Yoo (Meta) wrote:
+> kmalloc_nolock() allocations may acquire a spinlock (callback_lock)
+> when checking whether a NUMA node is allowed in the cpuset:
+> 
+>   kmalloc_nolock()
+>   -> ___slab_alloc()
+>   -> get_from_any_partial()
+>   -> cpuset_zone_allowed()
+>   -> cpuset_current_node_allowed()
+>   -> spin_lock_irqsave(&callback_lock, flags)
+> 
+> Calling kmalloc_nolock() in the critical section protected by
+> callback_lock produces a lockdep warning:
+> 
+>   WARNING: possible recursive locking detected
+>   bash/125 is trying to acquire lock:
+>   (callback_lock){....}-{3:3}, at: cpuset_current_node_allowed+0x8b/0x1c0
+> 
+>   but task is already holding lock:
+>   (callback_lock){....}-{3:3}, at: arch_rethook_trampoline+0x0/0x60
+>   [...]
+>   Call Trace:
+>    _raw_spin_lock_irqsave+0x3f/0x70
+>    cpuset_current_node_allowed+0x8b/0x1c0
+>    ___slab_alloc+0x334/0x750
+> 
+> Fix this by not calling cpuset_zone_allowed() in get_from_any_partial()
+> when spinning is not allowed. kmalloc_nolock() is mostly called by BPF
+> and it does not have much to do with the task like interrupt handlers.
+> 
+> While at it, restructure the loop to avoid complicating the if
+> condition further.
+> 
+> kmalloc_nolock() can now take partial slabs from nodes outside the
+> cpuset of the current task.
+> 
+> Link: https://lore.kernel.org/linux-mm/aw7BfOwVJ0ghUIHT@minisforum
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://sashiko.dev/#/bug/linux-8c5a158f-912b-470d-aec0-8abe8a5d329d
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 
-Hello all,
-Will you (maintainers) have any chance to look at it over the next weeks ?
-Julien
+Applied to slab/for-7.5/kmalloc-nolock
+
+> ---
+>  mm/slub.c | 37 ++++++++++++++++++++-----------------
+>  1 file changed, 20 insertions(+), 17 deletions(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index c0068a7e4739..300c5053241a 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -4075,26 +4075,29 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
+>  		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
+>  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
+>  			struct kmem_cache_node *n;
+> +			void *object;
+>  
+>  			n = get_node(s, zone_to_nid(zone));
+> +			if (!n)
+> +				continue;
+>  
+> -			if (n && cpuset_zone_allowed(zone, gfp_flags) &&
+> -					n->nr_partial > s->min_partial) {
+> -
+> -				void *object = get_from_partial_node(s, n,
+> -								gfp_flags, ac);
+> -
+> -				if (object) {
+> -					/*
+> -					 * Don't check read_mems_allowed_retry()
+> -					 * here - if mems_allowed was updated in
+> -					 * parallel, that was a harmless race
+> -					 * between allocation and the cpuset
+> -					 * update
+> -					 */
+> -					return object;
+> -				}
+> -			}
+> +			/* Avoid acquiring callback_lock in kmalloc_nolock() */
+> +			if (allow_spin && !cpuset_zone_allowed(zone, gfp_flags))
+> +				continue;
+> +
+> +			if (n->nr_partial <= s->min_partial)
+> +				continue;
+> +
+> +			object = get_from_partial_node(s, n, gfp_flags, ac);
+> +			if (object)
+> +				/*
+> +				 * Don't check read_mems_allowed_retry()
+> +				 * here - if mems_allowed was updated in
+> +				 * parallel, that was a harmless race
+> +				 * between allocation and the cpuset
+> +				 * update.
+> +				 */
+> +				return object;
+>  		}
+>  	} while (allow_spin && read_mems_allowed_retry(cpuset_mems_cookie));
+>  #endif	/* CONFIG_NUMA */
+> 
+> ---
+> base-commit: 57b34986b6968a1c8b76361e83f4586dbe586b18
+> change-id: 20261208-cpuset-nolock-fix-0e8795cccaaf
+> 
+> Best regards,
+> --  
+> Cheers,
+> Harry / Hyeonggon
+> 
 
