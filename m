@@ -1,57 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796887836;
-	b=j4F76jsSBLUCQe/KlvqxMbARekIDF7DjzjzreCkguDGgQdlDb+pzsnz5gFClNdIrd7cB
-	 BD8TzwNVOUeKYCNYgGLNtCaEE7GhSqa181jM/KSa8sWQRhuzUxIZDUy2rf9XETEmL1L8A
-	 4jGulI+OsgcH0r5ZRLVREccrvEns8SGo/Zh8DET2zj7stALsWcYUzfOTVHqZ4Ub6/LnJL
-	 5Uj0VzkFRRTIO0KKfLp3CMG2ppMoK7uDjqTRWS1hJgR4vKC48KyVtSTp1z5uZYAIzQUG9
-	 fxO3fRhdIqNBFl7XNmlL7mROg/COEFPhibuLntLf74cG4P+IAII3VGmuzQKGJY6lu2A==
+	t=1796887919;
+	b=1RwXecBJYFUxtt9atXXpXaBLwZi7DtECPgVAEVCs6a1ffgpekD1YUWZFMK0auT0D5LnL
+	 L+LvzG7Vyb8epkklkUHEDGUtKK5xU/dlgl/kpZXL8sqr5SXGGSvbJERcN2udkjuUPXQhZ
+	 0injLEPMjSceCtd32Tzcg9L23Lj5hjT/2CtO+dxpiKrPTCrvV/fiN6RB8z22LZQs1E3gd
+	 +g3pXl+lkfdek3adEtqvYfGAmqsVIfs888esKFobBLvKRl5qci/ca+Q1mc0/+AHPYMKQe
+	 ggAsYblc7SpNkVdF5SxEyKo6AeYpx0TT4uC6yztYXKPknNvYV6hhFQPyB6ZEwvDt/pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796887836;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ExqUpUZjmtOsq1qJjczpcsdJaaoSLGq/6WvVJvuHc2k=;
-	b=Sdkq+T1B8XCWrmPgaVofBrovGyvp5cvhCUplIBhKwnUKyFq9MGlBQCjEwAsB5mvw7wDA
-	 M1xHZFfWcYxkk3U2rjDwfgC9RiZRzduYA0QFnAM93AU3ZzkniyAARsQ22MWQknr2QPmqD
-	 S6RE+yVZl1ciQc44g8zHMspGmHyzpcNpOFQMBnSIiibKLxxS03+/VbYo18T+BvrJLWcoG
-	 Lf9zBKmh39arIi0CLpzoR9vVwbtYm7GlwV5ltbbp+uhwGenp1cPPsRDqeVtP9GSTDl00j
-	 a2P3PE+W8dDWVUlUXdx1NDvpAEdP0BFFPTrDscMzkF9yMZf4hZE4kkUySBxTP+oeteg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796887919;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=7dqM0zQCpSFN0ZmwgGZip/StXoQ8SSuyYDXTcX5NBuI=;
+	b=YIrSAj1K9KEaCF5bqrxb9NMbBqCFADPS/SADFUETqFoSoW9gxIcC3EAOBF0mRpysURVy
+	 M/PKZRMNKabMoQkkWY/RDyODc4Grdi6p3kbv/52qhvLp+pdO746gDnv233Th4RcP69nKj
+	 gCJ46fpDveCE9stV/bYsiMiIGoOHCWWnvyjotnKQvwlWaxmtd9t4kHvpdE57d1oIPyRIR
+	 6I9W+D0z1n5vhmiUx8dFF+4D/VJhKoVqz+g8c3ZoGu5tMu/xAiUlgbnp0Kd/wjuYvc5R9
+	 oUbid8yZzki7LE0ER+tM7SCzqdqZvG2qZQ24qKw88i/a6smEZZmQLvmpa1e3bFsdjkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jn0TABAK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+DbWxFo;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6E2606A684;
-	Thu, 10 Dec 2026 07:30:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672E3606A323;
+	Thu, 10 Dec 2026 07:31:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 672E3606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jn0TABAK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0080A1F00936;
-	Thu, 10 Dec 2026 07:30:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796887836;
-	bh=ExqUpUZjmtOsq1qJjczpcsdJaaoSLGq/6WvVJvuHc2k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jn0TABAKYOMi18ACM7x7eFu+Aw2s24Pemv932PgwN1+PRuIEwxQJLbXtsxvvh3Dzv
-	 ShVi8VkfaEvlAIyz955ft/MdM/jJkdUI7kZyxUFuZgQB6hxiuJBZdjkrOnMYrHRfV3
-	 EA7+4rtbuj9q+Z0rCps6m7H6YGdkdhfAsjE7KKySX7ktgFYXEFUnOnMZK489OZ/pn0
-	 DW7Hm6c4mMolr09fBhxj+ylUzFIQ4RZ/b5GmAT/HKf4VVyLCvB52XLhkHQzeFQ2YSt
-	 jUHwldOkuStkaTwDM1Ze7W4Ew4xhizgW4FBY2+cxdz+Nadip1CiRGEH9+saKVMPmJJ
-	 cLuYm+cs2LE3w==
-Message-ID: <sashiko-outbox-260407@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] irqchip/ingenic-tcu: Use direct MMIO access in IRQ
- path
-Reply-To: sashiko-reviews@lists.linux.dev
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261210071417.370348-1-shanshanzhang711@gmail.com>
-References: <87ecbqi0cl.ffs@fw13>
- <20261210071417.370348-1-shanshanzhang711@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M+DbWxFo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796887919; x=1828423919;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=7dqM0zQCpSFN0ZmwgGZip/StXoQ8SSuyYDXTcX5NBuI=;
+  b=M+DbWxFo46N8PbMWGFiRzxpUjmtt5mXWQpZzANxn371dzlG61JG2iNuD
+   5VBE32uepoki920VZzbwuN9NEmUHwX+TncTLKW3wks+1+HPVFq4RjgPO9
+   1M51Mfvvcd0vb7vuCsFh+XoGAFlz3G/ZRRuH8mkZKST8gD0itm//ZJfos
+   67N/Wnqy914NMe2Bm2PQs18/NY5N8C57JRRA6n4N9AgK4wKULTPpFOaA/
+   v/G5fcVZFJmQ8uu+tBNrr1WD/KQUm9DSrh9pKFzaK6iawkgB/parlK72/
+   GvlSTFILdXo8fzjHNAEmOgo1Im+WvEkXyeASTU4N7MiB8vc8uYS6nTJ6y
+   Q==;
+X-CSE-ConnectionGUID: SrqhSxqVRcipNuUWMyeL9A==
+X-CSE-MsgGUID: 7hS5XCNGSw6zgOVt6h1pjg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5953176"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5953176"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 23:31:58 -0800
+X-CSE-ConnectionGUID: nPM6CRb+Spqq1Z0kW6x0Cw==
+X-CSE-MsgGUID: q7qIJzmZSKCfzJvu4ogUIw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15331923"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa005.jf.intel.com with ESMTP; 09 Dec 2026 23:31:55 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1001)
+	id 01F3A99; Thu, 10 Dec 2026 08:31:53 +0100 (CET)
+Date: Thu, 10 Dec 2026 08:31:53 +0100
+From: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>
+To: Chunfeng Yun =?utf-8?B?KOS6keaYpeWzsCk=?= <Chunfeng.Yun@mediatek.com>
+Cc: "konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	"westeri@kernel.org" <westeri@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"YehezkelShB@gmail.com" <YehezkelShB@gmail.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"andreas.noever@gmail.com" <andreas.noever@gmail.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 04/14] thunderbolt: Encapsulate router device type
+ checks in switch.c
+Message-ID: <20261210073153.GP210128@black.igk.intel.com>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-5-chunfeng.yun@mediatek.com>
+ <20261209060341.GA210128@black.igk.intel.com>
+ <bd64cbecfe17d1db8440445426681edc36fd9310.camel@mediatek.com>
+ <20261209083054.GJ210128@black.igk.intel.com>
+ <bc1ab802ab6ef1d9a6f394cc1f7c189d21dbcd3e.camel@mediatek.com>
+ <20261210072849.GO210128@black.igk.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,113 +97,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:30:35 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210072849.GO210128@black.igk.intel.com>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] irqchip/ingenic-tcu: duplicate of irq_gc_mask_disable_reg()
-- [Low] irqchip/ingenic-tcu: obsolete select MFD_SYSCON in Kconfig
-- [Low] irqchip/ingenic-tcu: stale regmap claim in ingenic-tcu.rst
-- [Low] irqchip/ingenic-tcu: commit message misstates cascade handler
-  lock context
---
+On Thu, Dec 10, 2026 at 08:28:49AM +0100, mika.westerberg@linux.intel.com wrote:
+> On Thu, Dec 10, 2026 at 07:21:31AM +0000, Chunfeng Yun (云春峰) wrote:
+> > On 三, 2026-12-09 at 09:30 +0100, mika.westerberg@linux.intel.com wrote:
+> > > On Wed, Dec 09, 2026 at 08:11:52AM +0000, Chunfeng Yun (云春峰) wrote:
+> > > > Hi,
+> > > > 
+> > > > On 三, 2026-12-09 at 07:03 +0100, Mika Westerberg wrote:
+> > > > > > 
+> > > > > > 
+> > > > > > --- a/drivers/thunderbolt/switch.c
+> > > > > > +++ b/drivers/thunderbolt/switch.c
+> > > > > > @@ -2397,6 +2397,20 @@ const struct device_type tb_switch_type
+> > > > > > = {
+> > > > > >  	.pm = &tb_switch_pm_ops,
+> > > > > >  };
+> > > > > >  
+> > > > > > +/**
+> > > > > > + * tb_to_switch() - Return a router pointer from a device
+> > > > > > + * @dev: Device to check
+> > > > > > + *
+> > > > > > + * Return: Pointer to &struct tb_switch if @dev is a router,
+> > > > > > %NULL
+> > > > > > otherwise.
+> > > > > > + */
+> > > > > > +struct tb_switch *tb_to_switch(const struct device *dev)
+> > > > > 
+> > > > > This should be without const because we return non-const pointer.
+> > > > 
+> > > > There is build warning when remove const:
+> > > > 
+> > > > switch.c: In function 'tb_switch_uevent':
+> > > > switch.c:2331:45: warning: passing argument 1 of 'tb_to_switch'
+> > > > discards 'const' qualifier from pointer target type [-Wdiscarded-
+> > > > qualifiers]
+> > > >  2331 |         struct tb_switch *sw = tb_to_switch(dev);
+> > > >       |                                             ^~~
+> > > > 
+> > > > will leave it unchanged.
+> > > 
+> > > Or I would prefer to do the change and then in this single place use
+> > > container_of_const()?
+> > Seems itself also causes build warning:
+> > 
+> > drivers/thunderbolt/switch.c: In function 'tb_to_switch':
+> > include/linux/container_of.h:36:42: warning: return discards 'const'
+> > qualifier from pointer target type [-Wdiscarded-qualifiers]
+> >    36 |                 const typeof(*(ptr)) *: ((const type
+> > *)container_of(ptr, type, member)),\
+> >       |                                        
+> > ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> > drivers/thunderbolt/switch.c:2416:24: note: in expansion of macro
+> > 'container_of_const'
+> >  2416 |                 return container_of_const(dev, struct
+> > tb_switch, dev);
+> >       |                        ^~~~~~~~~~~~~~~~~~
+> 
+> I mean do the container_of_const() in tb_switch_uevent(), don't call
+> tb_to_switch_there() then make tb_to_switch() take non-const pointer. Make
+> sense?
 
-commit 0a6a02898817b0a72e257e4d5f17c69f27c92a7f
-Author: ShanShanZhang <shanshanzhang711@gmail.com>
-
-irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
-
-This commit replaces regmap access in the Ingenic TCU IRQ driver with
-direct MMIO mappings via of_iomap() and generic irqchip MMIO accessors
-to avoid taking a sleeping syscon regmap spinlock on PREEMPT_RT.
-
-> The TCU IRQ cascade handler runs under the parent IRQ descriptor lock,
-> and the generic irq_chip callbacks run under the generic chip raw
-> spinlock.
-
-[Severity: Low]
-Does ingenic_tcu_intc_cascade() actually run under the parent IRQ
-descriptor lock?
-
-It is installed as a chained flow handler via
-irq_set_chained_handler_and_data() and invoked directly through
-handle_percpu_irq() -> intc_cascade() -> generic_handle_domain_irq() ->
-handle_irq_desc() without holding desc->lock.  The regmap spinlock is
-unsafe there on PREEMPT_RT because the chained handler runs in hardirq
-context with local interrupts disabled.
-
-> diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-inge=
-nic-tcu.c
-> index eebfdf107bd92..e9ab234486de2 100644
-> --- a/drivers/irqchip/irq-ingenic-tcu.c
-> +++ b/drivers/irqchip/irq-ingenic-tcu.c
-> @@ -9,12 +9,10 @@
->  #include <linux/irqchip.h>
->  #include <linux/irqchip/chained_irq.h>
->  #include <linux/mfd/ingenic-tcu.h>
-> -#include <linux/mfd/syscon.h>
-> +#include <linux/of_address.h>
->  #include <linux/of_irq.h>
-> -#include <linux/regmap.h>
-
-[Severity: Low]
-Can "select MFD_SYSCON" now be dropped from INGENIC_TCU_IRQ in
-drivers/irqchip/Kconfig?
-
-With syscon and regmap removed from this driver, the selection is unused
-and forces MFD_SYSCON (which depends on HAS_IOMEM) to be selected under
-COMPILE_TEST builds without HAS_IOMEM.  The other Ingenic TCU drivers
-already select MFD_SYSCON on their own.
-
-[ ... ]
-
-> @@ -62,11 +58,10 @@ static void ingenic_tcu_gc_mask_disable_reg(struct ir=
-q_data *d)
->  {
->  	struct irq_chip_generic *gc =3D irq_data_get_irq_chip_data(d);
->  	struct irq_chip_type *ct =3D irq_data_get_chip_type(d);
-> -	struct regmap *map =3D gc->private;
->  	u32 mask =3D d->mask;
-> =20
->  	guard(raw_spinlock)(&gc->lock);
-> -	regmap_write(map, ct->regs.disable, mask);
-> +	irq_reg_writel(gc, mask, ct->regs.disable);
->  	*ct->mask_cache &=3D ~mask;
->  }
-
-[Severity: Low]
-Could ingenic_tcu_gc_mask_disable_reg() be dropped and ct->chip.irq_mask
-assigned irq_gc_mask_disable_reg directly?
-
-After switching to irq_reg_writel(), this callback is identical to
-irq_gc_mask_disable_reg() in kernel/irq/generic-chip.c.
-
-[ ... ]
-
-> @@ -88,19 +82,19 @@ static int __init ingenic_tcu_irq_init(struct device_=
-node *np,
->  	struct irq_chip_generic *gc;
->  	struct irq_chip_type *ct;
->  	struct ingenic_tcu *tcu;
-> -	struct regmap *map;
-> +	void __iomem *base;
->  	unsigned int i;
->  	int ret, irqs;
-> =20
-> -	map =3D device_node_to_regmap(np);
-> -	if (IS_ERR(map))
-> -		return PTR_ERR(map);
-> +	base =3D of_iomap(np, 0);
-> +	if (!base)
-> +		return -ENOMEM;
-
-[Severity: Low]
-Should Documentation/arch/mips/ingenic-tcu.rst also be updated to reflect
-direct MMIO access here?
-
-It lists drivers/irqchip/irq-ingenic-tcu.c and states that all of the
-listed TCU drivers access their registers through the same regmap.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210071417.3703=
-48-1-shanshanzhang711@gmail.com?part=3D1
+I mean tb_to_switch() there..
