@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872463;
-	b=tWf5VNVI6XSpybU06u0pNMLBMx3oL+FSiw1qjoS1xpe8Ebt6Bxlb+xw2zHKo6PB7e5vu
-	 fQl5ZHcC+kzRs27Lx6BqDzHT7SJfA8trOK1sDb/V+NTtcaYn56i+UW0Hb1ju2ciihPQ55
-	 2SK5/aVk8iiBXK2csvTKXV6kAO7OinxbWd8RnhoZlv15L03S29aaUS/Wx4S97pR8KUoXo
-	 5ArinKxBuMfXuqsbap9PcVRE9WjCpQtbjVZMrg1U1tk8q7nhUsDRhiJnnqaDMMTRdOoVk
-	 zgXQlsHnJwM/e0N2ABjyyzuRj81nrVCG+lhrdyE3rV94YutOBLPGgZDerAUzf6tvXVA==
+	t=1796872458;
+	b=o00UKHAg7R9fGMVutcz8xeUzmchdD941XkMyOUT4VPVXLB4VzFdEdWGJPC+cUCQtgZZJ
+	 94boULSgb8ttnJpuwEatfVhXU4vk0z0YIuu5we1x8VNSzWv6Upr846eJJIYwhA9BZqGSg
+	 uy/iAY5U8RJ3pdGd4ENL4bm++ayEKYgBeX5cktxzSQA6T/S8oCH8MggiCGgQw7pHA3y3d
+	 c4yt/bMnbFmDwSoV0TiD5mVfVspXuO0pfEmRLderW7foxWFaYgLykK4NSgIzNRjY0iMAQ
+	 pav2wj1utMxkVCc74TLU4AEjxGtDvY5ySydaJoPgDX9YPiqmZpKPjbs5vBsSCfjJ7+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872463;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872458;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EdJb19rj9AU7Y5AJC0JHtHYBuu+ujETPSo/+Np++qaI=;
-	b=aXdj32xma8s/6W/FbRtGmP6yW6FBlTbBWVVifl155UshObsL5VYHE22lWRVpdAqysXAa
-	 9+uJy6rzd7R37APHrYcd2BH0ovor2OXqyKobY6+oSpsO49kPFBqlBstSJUXOM/t3FSXBI
-	 Cxe6Lz7hd8Fbk8RUcdrDftx8TsUeIxa4ziktof6cCQGpfRIe8xx5+dr0nV2eNbGXBpqCP
-	 4mFqS+emoJ7jKHPJ5TfKELlbSyfsBLSyrlKMczLjXm+M97R5eTc581IFpp4G/6Bi+/nE7
-	 Lfm61WKNzRWmqI4+05fd4JU+g+mSBtxH6pTFcv+TJxSEADdTCHVZ3iwhm5YAc26Iyyw==
+	bh=JtB8ci967TOlgT33lkJjRb32xTyOYq/4p8XoDsa1o4U=;
+	b=SP1FXfw4wIAvAT9BZ8Hdwqc5ALreWtGlUGQuN2aVEAHc8jJfJnHjVataw1Jl3gEs8uZv
+	 XQKEOP/5ssAbc4utZQfWdGFTaGkL68AWVNzUj2M6u9bE7hMPlPHrZJ4icLrR8G6HIp9IB
+	 FRSET3mWwmMB+igYmdg4NsA1cqEfaRjc2PNEGCk+s2+JY7tfpSfO8EcYqdkXhXsBWYUcG
+	 EUWlTIXDhEMINu1zFo3MfRMykjNSPF0wpUEKME1ACUrozw0d4RXnOL47RWQL9VWcPCni6
+	 pIT8WlME6/7gdWtBfLvR8URa7JFCHpNGsJud9SVNW2+VkwSd72qI48cf7qHw9EKvgDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=outJgVtj;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=gyvLzyZB;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F6B1606A697
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:14:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F6B1606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7E2D606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:14:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7E2D606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=outJgVtj
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55d2f5f1e26so1916121cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:14:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=gyvLzyZB
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55d2d380f6aso15592261cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:14:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796872461; x=1797477261; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796872457; x=1797477257; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EdJb19rj9AU7Y5AJC0JHtHYBuu+ujETPSo/+Np++qaI=;
-        b=outJgVtjkKBiN4PudDRsbmA9LBHxQA1Vuvhgl2ruiajAwTRD96rBsA2WtZNVFwoo1G
-         WLI14vVXa9FoYFtalX8QmsjPUSw6d9o8ZSWg7UQccXT6mI/6qQyRCOmgaBmkc4k2rpuH
-         /jYt498h4+Wm2REu7xDkZCRYCJHAvoPxP60Ga4V31chnik+ZN6f26w/NQ8b6WUHXXRgE
-         zn0mMc8IC0nd6s00q84c9MQwK1sHesNr2kDwrrvGaFMhJNFJlfOWZfyE8RHpOvqnVVcS
-         jEAkBZccTXl2t+aqiWngzs4VWXz+GnVyjq8jc0swaxRlCGiO/KKnegK9kW0D91CYZy9Z
-         Md9Q==
+        bh=JtB8ci967TOlgT33lkJjRb32xTyOYq/4p8XoDsa1o4U=;
+        b=gyvLzyZBDiQ5EULpGceGa8xoX54UXi8e1HWP2KuzkFxbbSn4opIv9Nd6gYf57IPyGE
+         OyW08W+ZLXjPw/YD7FZw/l5xsVWdAT6V+dHrs/dWoZ+9FslZ2Xbk0wLnM7tSwl7tajNe
+         zncId6gUtQHrQqYDDADZCpPAH4CfAe6biW2yMbxg+6XUoX4mcH8/fA9Yv/mX1rAs6Xs3
+         HfF1wP1Jt8HMXP11DzWp9W6fqUTAwJuxOBrXUHSPiwRukvO9XSJBqSJJvUYT6Fppx6Cu
+         pvwe8HExVyo8FQrEch76XC+j0sW6EFrGJjnJLu7F3pxJjyb94+gT6ehtTtvR6IHXIost
+         5MYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796872461; x=1797477261;
+        d=1e100.net; s=20260707; t=1796872457; x=1797477257;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EdJb19rj9AU7Y5AJC0JHtHYBuu+ujETPSo/+Np++qaI=;
-        b=cpkLSRp6Y+IOtRotUw9vvyedUQOYACsu2Ez0HYNrt6O2NRPrmLKzUxBq0m2CQODl80
-         0GUIPI0CWX13DSuSFizfoBFCg8DGRMEVsPzy5+QdvuPGxZtpYh2M15sQxRKxjz9Cd7n1
-         AWJWHP8SLHPtuxabefup72Fq8BeeG9Q0w+Y512vgCNFNUBEw5LOfBxGJ7IbCh/fchNvY
-         eZbPEa+iTu4J7fC99vcrdeR8t8IrMECe1wGevgUSRfnbzsfsxEMPVagTfvFpOHeVKJtJ
-         KQJMUyG6xmKbcvt8YB5o/AgClMNlhPU91NmYaZMhmwYENC2UGwMJz8rnN1PwYwSIfDrR
-         rxzQ==
-X-Gm-Message-State: APuU4Z/Jvsm9PkIAZ2QT46q8EdnefMrAWOVbGtuNwJ6wzaYiapjhLw0k
-	ipkCD9Cx1RJtFpzVGFml19km0DisaKQiaRw0jGbgvkBYQOuJu16Lyy+txOqp1KCCYZE=
-X-Gm-Gg: AZFdTZcwPhsYDe6vUY2I6+VDFqqc7ZY4egF36Yw2wnsCpeJrEa6mADfdU6ZQcE3svgQ
-	Ji9gHz4HSCk+KMjvx/hzLM4q/l0dnPgBaLe0FiLouLeD5zR+0Erf8TFAJxUOsdAkbspbk4Vu74Y
-	QoOPkmqaej3R5tYp/j99J2asGp04Ss1sJrEVmkfvQKEPTojY6N1CF4Ty6cwgxfyJVBzyo/mgN4k
-	PQKoakaa9zeGT90A8d3HIc5Fp+ZGgbv+E3mvI6nKqwU/zX128bGVMJcD21OCse2xklvjP62azRm
-	9vnu7U1OFW6rq+q3I/ur0xNzIBJgZ0kh4KldN64dAJF7sbb3WIaNT/d6Tl/PKgE4kb27kkeBApA
-	pLlG0QSHF8cNvSmSBdTpG0ky3R/M1JkJ1n7/4gTsSOPa1doiwW8TT9jKxaxUuuvktjKu8VTxv/g
-	My1/HuEsnCt5ByKO2Zuk/4N+TZTMlOSTRATsQ9bA2DkirOgnUSvaKTZ73BtLt2n3NhRKt1yqw5S
-	Z+RRIgngLOChkaR0LGTPlYvmZfPsAS3QA6aNH/MJvb1sP9/YvRxruMhNoyJID02L6kJZZgip9R5
-	8IE+UbY/Rt9Xs/UkfxKl/VsopLuZ6OA6xZKsBqBwiH0Kv7Fx/mlT+5KOgf5eXJtCBVwFSA/Jhyz
-	PK4Q77BaSX82fb5QstmQfTwgGh830
-X-Received: by 2002:a05:622a:6114:b0:536:64fd:7b5c with SMTP id d75a77b69052e-55e7da75151mr75572921cf.58.1796872461529;
-        Wed, 09 Dec 2026 19:14:21 -0800 (PST)
+        bh=JtB8ci967TOlgT33lkJjRb32xTyOYq/4p8XoDsa1o4U=;
+        b=tR1bIHG3w4QTkK2hk9v1pAet8EmUs8OEoJTROOtWMoq/wo+tyrQawcEEXRPNf9FyyC
+         k4znTJkJewOeGtw70TPAYRRovqJUjzYcDfCIqrIaBRp9qOiwyJb4nVMf+hzC1IabrHD7
+         PLPYwR+RAfrUIgHmiTzuIr4WD7ofP/IGPLWZjCKmQ6tTkl2uefD+5WjpzEmNM0ZvC1Dk
+         enF33OjrJciNab8V2mxSqzRvKu3AzDTN21mRTP1wENMVsQuQyv7DDXT5L1JDa2Ufls9w
+         PcEVC2jv+dK3v80vEATcuekIlr6L5WL72ozQqsgdg4kv0UPXKo6x2cPZPDdn2t5oOoVA
+         D1Ow==
+X-Gm-Message-State: APuU4Z/8rcwOa4cAfqCG40hBMuyNebMd4u/3+NQoLCNM7kH3dUotFHV0
+	13JkJgTDp6yBlDAJDIQvJ93u3YEfpjOs3C8ym2+7aGhXAMU/VvvDsrq14VvTrfUhwBA=
+X-Gm-Gg: AZFdTZfAn6RycnoKCdJ20o6k/QFpMiT5+seZofWuQnqy0pcCynzbGmhrt9hlVpegdhQ
+	nyfyiCR5XTGl2x0OKnrVPmsB+qfehjcp5iJbs+YbgTDA57AyS02n04rHUAdI3dmGkXFcn7Gccf0
+	Nr9s4vfVpMGRj0JaRienlEnM10Ewi5Hy3cKpJ9UyCO/5m4rUW95HRqsJX72uE3OejZWhtME2NPa
+	3oie2dN+p9jEAEqsLedOQbITOU/NVAC+3GE4xc33zftUyZ/0OjutReynJH6ROsOzGYHKIEud/bZ
+	PQGSqU9tBJLW9IJe7m+jJP6EGRHEgJhWSm2Nz6keE609RT4JeDqSsAYAM4pYd1RbFKVoQ/LRyaE
+	sBp6OlkySuH1ZdrQP8g3xiqzVlOdCgahny7pWf3IcMu5Zyq09nFIPgHfA3uNYQ+UFAHPutWbVbj
+	IIzUMp/8Ro6vXSr+XiN3UIqQo2qmfaV3awKkymUnD73bKSer3+j91H57HZpRSE+bhi6j2M8T1Ns
+	4iP/ZK6WdjuNyghErpFXcPgWCZnPGDsa43h63pbuzPAJYoC2VMmtOXiH/6hI4XTWFLsQBmgNOMi
+	QUF0ruWNleeHY4ElsypooAI6YtICTDQpY4xAfQhZJMLcjfkAmjiAefdgBrhanG8fyCoCik4yTUt
+	tCKQZjttiHDtTXhp+nnn8zf96+REo
+X-Received: by 2002:a05:622a:580a:b0:533:370c:7600 with SMTP id d75a77b69052e-55e7da42f1bmr68031451cf.27.1796872456770;
+        Wed, 09 Dec 2026 19:14:16 -0800 (PST)
 Received: from gourry-fedora-PF4VCD3F.home.arpa (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45c701sm36947781cf.17.2026.12.09.19.14.21
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c45c701sm36947781cf.17.2026.12.09.19.14.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:14:21 -0800 (PST)
+        Wed, 09 Dec 2026 19:14:16 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: linux-mm@kvack.org
 Cc: linux-kernel@vger.kernel.org,
@@ -91,9 +91,9 @@ Cc: linux-kernel@vger.kernel.org,
 	david@kernel.org,
 	jannh@google.com,
 	akpm@linux-foundation.org
-Subject: [PATCH v3 10/10] mm/madvise: share cold and pageout walk setup
-Date: Wed,  9 Dec 2026 22:14:03 -0500
-Message-ID: <20261210031403.3567263-11-gourry@gourry.net>
+Subject: [PATCH v3 06/10] mm/madvise: separate huge PMDs from the PTE walk
+Date: Wed,  9 Dec 2026 22:13:59 -0500
+Message-ID: <20261210031403.3567263-7-gourry@gourry.net>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210031403.3567263-1-gourry@gourry.net>
 References: <20261210031403.3567263-1-gourry@gourry.net>
@@ -108,109 +108,142 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-madvise_cold() and madvise_pageout() each open-code the same mmu_gather
-and page-walk sequence, differing only in the pageout flag they pass to
-the walk.
+madvise_lru_pmd_entry() still handles a huge PMD inline, and jumps
+into its PTE walk with a goto when the huge-PMD folio was split.
 
-Move that sequence into madvise_lru_vma_range(), which takes the flag.
+The PMD lock, the split and the reclaim of the advised folio all
+share a function with the PTE-table loop.
 
-The walk now gathers into madv_behavior->tlb instead of an mmu_gather
-on each caller's stack.
+Move the huge-PMD path into madvise_lru_huge_pmd(), which takes the
+PMD lock, advises or splits the folio and reclaims, and returns false
+only when the caller must walk the new PTEs.
 
-madvise_init_tlb() and madvise_finish_tlb() leave that mmu_gather
-untouched for both behaviors, since neither batches TLB flushes
-across VMAs.
+It uses the end address passed by walk_pmd_range(), which is already
+clamped to the PMD boundary, instead of recomputing it.
 
 No functional change intended.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/madvise.c | 37 +++++++++----------------------------
- 1 file changed, 9 insertions(+), 28 deletions(-)
+ mm/madvise.c | 97 +++++++++++++++++++++++++++++++---------------------
+ 1 file changed, 58 insertions(+), 39 deletions(-)
 
 diff --git a/mm/madvise.c b/mm/madvise.c
-index 27e2ab72b312..96c3397cab3b 100644
+index 37612ce7fba6..66c69d2b020f 100644
 --- a/mm/madvise.c
 +++ b/mm/madvise.c
-@@ -689,21 +689,23 @@ static const struct mm_walk_ops cold_walk_ops = {
- 	.walk_lock = PGWALK_RDLOCK,
- };
- 
--static void madvise_cold_page_range(struct mmu_gather *tlb,
--		struct madvise_behavior *madv_behavior)
--
-+static void madvise_lru_vma_range(struct madvise_behavior *madv_behavior,
-+		bool pageout)
- {
- 	struct vm_area_struct *vma = madv_behavior->vma;
- 	struct madvise_behavior_range *range = &madv_behavior->range;
-+	struct mmu_gather *tlb = madv_behavior->tlb;
- 	struct madvise_walk_private walk_private = {
--		.pageout = false,
-+		.pageout = pageout,
- 		.tlb = tlb,
- 	};
- 
-+	tlb_gather_mmu(tlb, madv_behavior->mm);
- 	tlb_start_vma(tlb, vma);
- 	walk_page_range_vma(vma, range->start, range->end, &cold_walk_ops,
--			&walk_private);
-+			    &walk_private);
- 	tlb_end_vma(tlb, vma);
-+	tlb_finish_mmu(tlb);
+@@ -469,6 +469,62 @@ static struct folio *madvise_lru_huge_pmd_folio(struct vm_area_struct *vma,
+ 		return NULL;
+ 	return folio;
  }
++
++/*
++ * Return false only when the folio was split and the caller must walk the
++ * new PTEs.
++ */
++static bool madvise_lru_huge_pmd(pmd_t *pmd, unsigned long addr,
++		unsigned long next, struct mm_walk *walk,
++		bool pageout_anon_only)
++{
++	const struct madvise_walk_private *private = walk->private;
++	const bool spans_pmd = next - addr == HPAGE_PMD_SIZE;
++	struct mmu_gather *tlb = private->tlb;
++	struct vm_area_struct *vma = walk->vma;
++	bool pageout = private->pageout;
++	LIST_HEAD(folio_list);
++	struct folio *folio;
++	spinlock_t *ptl;
++	pmd_t orig_pmd;
++
++	tlb_change_page_size(tlb, HPAGE_PMD_SIZE);
++	ptl = pmd_trans_huge_lock(pmd, vma);
++	if (!ptl)
++		return true;
++
++	orig_pmd = *pmd;
++	folio = madvise_lru_huge_pmd_folio(vma, addr, orig_pmd,
++			pageout_anon_only);
++	if (!folio)
++		goto unlock;
++
++	if (!spans_pmd) {
++		if (!folio_trylock(folio))
++			goto unlock;
++		folio_get(folio);
++		spin_unlock(ptl);
++		return madvise_lru_split_folio(folio) != 0;
++	}
++
++	if (!pageout)
++		madvise_cold_pmd(tlb, vma, pmd, addr, orig_pmd);
++	madvise_lru_folio(folio, pageout, &folio_list);
++unlock:
++	spin_unlock(ptl);
++	if (pageout)
++		reclaim_pages(&folio_list);
++	cond_resched();
++	return true;
++}
++#else
++/* pmd_trans_huge() is always false without THP, so this is never called. */
++static bool madvise_lru_huge_pmd(pmd_t *pmd, unsigned long addr,
++		unsigned long next, struct mm_walk *walk,
++		bool pageout_anon_only)
++{
++	return false;
++}
+ #endif
  
- static inline bool can_madv_lru_vma(struct vm_area_struct *vma)
-@@ -715,37 +717,18 @@ static inline bool can_madv_lru_vma(struct vm_area_struct *vma)
- static long madvise_cold(struct madvise_behavior *madv_behavior)
- {
- 	struct vm_area_struct *vma = madv_behavior->vma;
--	struct mmu_gather tlb;
+ static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
+@@ -492,46 +548,9 @@ static int madvise_lru_pmd_entry(pmd_t *pmd, unsigned long addr,
+ 	pageout_anon_only = pageout && !vma_is_anonymous(vma) &&
+ 			    !can_do_file_pageout(vma);
  
- 	if (!can_madv_lru_vma(vma))
- 		return -EINVAL;
- 
- 	lru_add_drain();
--	tlb_gather_mmu(&tlb, madv_behavior->mm);
--	madvise_cold_page_range(&tlb, madv_behavior);
--	tlb_finish_mmu(&tlb);
-+	madvise_lru_vma_range(madv_behavior, false);
- 
- 	return 0;
- }
- 
--static void madvise_pageout_page_range(struct mmu_gather *tlb,
--		struct vm_area_struct *vma,
--		struct madvise_behavior_range *range)
--{
--	struct madvise_walk_private walk_private = {
--		.pageout = true,
--		.tlb = tlb,
--	};
+-#ifdef CONFIG_TRANSPARENT_HUGEPAGE
+-	if (pmd_trans_huge(*pmd)) {
+-		pmd_t orig_pmd;
+-		unsigned long next = pmd_addr_end(addr, end);
+-		const bool spans_pmd = next - addr == HPAGE_PMD_SIZE;
 -
--	tlb_start_vma(tlb, vma);
--	walk_page_range_vma(vma, range->start, range->end, &cold_walk_ops,
--			    &walk_private);
--	tlb_end_vma(tlb, vma);
--}
+-		tlb_change_page_size(tlb, HPAGE_PMD_SIZE);
+-		ptl = pmd_trans_huge_lock(pmd, vma);
+-		if (!ptl)
+-			return 0;
 -
- static long madvise_pageout(struct madvise_behavior *madv_behavior)
- {
--	struct mmu_gather tlb;
- 	struct vm_area_struct *vma = madv_behavior->vma;
- 
- 	if (!can_madv_lru_vma(vma))
-@@ -762,9 +745,7 @@ static long madvise_pageout(struct madvise_behavior *madv_behavior)
+-		orig_pmd = *pmd;
+-		folio = madvise_lru_huge_pmd_folio(vma, addr, orig_pmd,
+-				pageout_anon_only);
+-		if (!folio)
+-			goto huge_unlock;
+-
+-		if (!spans_pmd) {
+-			if (!folio_trylock(folio))
+-				goto huge_unlock;
+-			folio_get(folio);
+-			spin_unlock(ptl);
+-			if (!madvise_lru_split_folio(folio))
+-				goto regular_folio;
+-			return 0;
+-		}
+-
+-		if (!pageout)
+-			madvise_cold_pmd(tlb, vma, pmd, addr, orig_pmd);
+-		madvise_lru_folio(folio, pageout, &folio_list);
+-huge_unlock:
+-		spin_unlock(ptl);
+-		if (pageout)
+-			reclaim_pages(&folio_list);
+-		cond_resched();
++	if (pmd_trans_huge(*pmd) &&
++	    madvise_lru_huge_pmd(pmd, addr, end, walk, pageout_anon_only))
  		return 0;
- 
- 	lru_add_drain();
--	tlb_gather_mmu(&tlb, madv_behavior->mm);
--	madvise_pageout_page_range(&tlb, vma, &madv_behavior->range);
--	tlb_finish_mmu(&tlb);
-+	madvise_lru_vma_range(madv_behavior, true);
- 
- 	return 0;
- }
+-	}
+-
+-regular_folio:
+-#endif
+ 	tlb_change_page_size(tlb, PAGE_SIZE);
+ restart:
+ 	start_pte = pte = pte_offset_map_lock(vma->vm_mm, pmd, addr, &ptl);
 -- 
 2.56.1
 
