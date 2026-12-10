@@ -1,112 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931412;
-	b=SgmLHaQw4qjLl7X+uJ5Kud8OFGjgmaL/JjGK77K21auWD7NjX3QP0je8E0AerLMdT+na
-	 92TshHdRrW5Otbm84tdFC07EVreOM6QUfcsHfceTWAEaDoN+SVQRee/+UddpzyUAgn2R2
-	 2VbDyv0aRy/W0ujtCTkhfPQD2ssVIfDatIL3GjDGpBlCIwaUYznUw+MPLHVjqY37QcYTi
-	 rvVM/1lqAkWjbixLIAgNa9ZSYBAcngd9QKkvJHDbg1HngULh5edgeDuedO62SbA7/XIbC
-	 xq/IBYR8BaIzHdpTAylcikGdyz8RMgDeFoSHjV3MnB14T0R+x0xlTOD24g3bIZYlgBg==
+	t=1796931481;
+	b=vTo78KdMVFvkqmNNSfsQSQ+cbeGmFWV2Ho0F5pqpKPkm9+OsPFshaC3S6xdU9CHU+c9A
+	 GeNB4UbiQPlrijMfHjenu9ut75zi50rDLn9biyu9ai3RZZdX8xchNLtmTrwWH8pqf2UdH
+	 HCacASqKTefS6Hc7W5g6G1+dguDMRvSq1U9uTtWmbOm7svbBgkXkZVU24SI522czEFKD0
+	 IMZNi3E1GzYwuDeeCYt5DpLO36CaXkX8DuIzUl1Dsn1Fpq+DP3S7d8WhzFgFPwQ3xR7yt
+	 43g9dD6LdsJd6ph6EIGGaRuwhXc7ClQePi9N6/44ufTht1RK6yrTy41ZAIxiMX8yyfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931412;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
-	b=rGxfSaquxXdDTvbtZrgR0NWViGa7Ak4tw4QuCfxRCn7E/FpaE4DvsJyiyE3ZN5jqhnSz
-	 BeZtfqLgNJm//pXMRlgzu6IUZ2uBGczJ4X1HqQI6WK/TaDXD+eW98WswA/QwM0rKuXMUB
-	 GrPyVYe/Uyi3Jthy/uW/MZAqn3+H53k+0d77ksfp6jJV3I+GRqyEo/Tcx6UGiMUeWJkfw
-	 Vu3BZcJbEOKNZHv6KqAHUjzc48kGAmsD39ndcVNVpw4LD0SfHk6GyLWPkmkLXamAgocLp
-	 lZFFX9SsEmAiSQ7w6aWglkyCB9x39IOhg0MDbbJcLrADerjs0RbpH7HDHHGb7aNfJQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931481;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=vXYrcdupSzHym0FOj6gVnwXjnArDu/Vdz29BJKMlnmI=;
+	b=MoP5POJAvT1TQtNXK6CCYqwUCBKdExArk76ksEjrkTg/fSBIyOebWnIJDJqFGh2KHc2+
+	 cGozR4gr+9X+p6yTexy96gOU2X5bCcMfDG6l2nqPxFsGP3x70gYc1kPfcBgUpHDcGgHRE
+	 1RhRgDJmSV2mGtq1Kpx08gMl4Z1kHnHKGKdby0bP2YukTsK75sA5eQ2HflEmCw9YFToCg
+	 y73VZLGZWIfF6gihtQ8ocNCXHjh3chAQQozXuRf3FmQky4zhw+j9gUNluhga434FNR6H+
+	 076NkcX9VZd4HBkjs9DKctP9vxfjeiQ0mAZUyRFsody1DYRZs21HIRAhkZSWBvdNlhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ArCt4VRX;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzgh8IsG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31A8606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:36:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31A8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88DA606A31D;
+	Thu, 10 Dec 2026 19:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ArCt4VRX
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1082so1297475e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:36:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796931410; x=1797536210; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
-        b=ArCt4VRXIKAgP6XlZLCpxjbunhb/dWXSwvD/YbQW1kocU70UEEJtRpdB74XQQRmVdj
-         3cJu+paT3Lz3gtD89dqsCoXjzQ6H5htN6A9fQwrzc17WAn0/L1EZBkgtHwe4LnAx4cf6
-         nQn4luwsqzEIr8PY33r7GsvdezLtvmW6XukQJDBoJF4Mf1DWLhn9x4lVnBviV3pWB/pz
-         sJqo96t6K1ul4uURZI85TRW5ydMO0g28Rr9bCkMDEsJqBEFbI5Fh3w/EVi0HG6hebEVf
-         dQ42al+rLhkD6GIGLAHmkyRDcBp7Mn9aOEyF5n35gTN0XLEhzaCPvuLkAgJeny6Gzuf4
-         EAeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931410; x=1797536210;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2st7xJvgiGLxP8lao1E6WqNmp47hc+AgOA+eeR6YKK0=;
-        b=u2IbQMvPdEgw+F+wwFVeprv3yTNfBVD43vd4zewI/nPQqdiOYZKQ0OzPk4fSDeR33N
-         3u8YvUDZRwQbLivlbA36Ya0p6Jq/65cmD8JRF5Wzt66WwenRGrM5qpqEUD1wkBq4ZQRD
-         GLdR7oe7TZsl3K8CU18QFlm36ZOuFXOEIS9Zr5SQpRTOhrj5I/gLUSsq5UZfXOzKFuA5
-         5i3PdsKrCD6YcqJOwwPOo2bADr9yoi+PgWaj4gced5UbMRdoJ/+eidXMHo5RBg8JzfvO
-         L8Xl/BWwUYop9Dgoxqihv3jCin+AxDr62vhbYs24ys1Cv8iSpuA8eUMUgMLLAi6hPEcX
-         CLNA==
-X-Forwarded-Encrypted: i=1; AL+hErFrY6CaN/WOl+2ljtJLtoHJq3iKsj1g/bqjjC/bia14hTL6QFgC4QaN5vT6pGjIc+LRQDhAPfEO1tQIAGo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/08rve07i/K9z/wCT3Ao2lTeTbrhaaG/JgF7b3AL/68oUPJB5a
-	t79pdH+xJSS3CqKDuaIlApOZxXdGEfKSBRHFNLoiMFxMBr8IFIxoOpfH
-X-Gm-Gg: AZFdTZcpVFY/lzLFTCIZKQuwDmP3P0fK5rd12/5C0R1uuaxb2s2uqK1SihAW7BFmd26
-	Z/DZHjxC80+GI78z9YTVFl1co1qapdpFc0aTOqge6pi4SLgh53R5uTNeRXn5Yu7BSwkCWFbHp6j
-	TmA76Gj5YzRKE1WYU4r2SqN5zgCyUlK11m0556ht0vSjmnyIcbCXR4dz5ixDupctKtCix0kcplv
-	phouXSwXjH/IeR+G+u8JHIK/QeouEenhKXJ6VAMBGIz9sVV2Ga2sdSi3PZ7U6CpDnNyhCZAg71n
-	vEsIYJeHKwA+JyocBV6HQo2ViZaH0e3SJBpCPsmA+THVQjTjabAFZ2Oh5bMugbkwOYIdcferYVK
-	W4JdujEDMJav8WULr7ykTOvcObXkfNMtM6cw7UDRtvuo1dOignfZQAjMvMiFZa0aTErFmg7cz7i
-	cUA5WChwawK0/BcjqCGkKZdu6sYG6e/x5O6vycHxsY8JbbmLSiTHboGwrZahGTZvQwr0p6AYW+4
-	brV/VprPlKItTY6AsHL8zzoyYrWPZD2HzUpuG0yrgXuK3cHEh1wEq8roogaXcdVzn++IZB5ngp7
-	CrepU/Vck0JHYg8qwEUCWrwo+3l4ByvvSoXtRbO8m32rkt8YXJPCdyzchUK1KdXBoQUepPIQ4Dj
-	lGvDkgsczkqLUk/29/ZSFFNdIbzA79VL8afjcWqCriHXZk6aTPE6Gt2BBNjgo/f/eMbY39dbPu4
-	WR05NP2thwkoJkzd1Whn75Gyph5Pkyzd3+uL24OMXfE7xnisSiR9QfAbd9YAaNNFhfyrJ5e5THI
-	2lNx8wS+Gb5Yg47baecsYUXsNcRU87yCSzZsOBl/wU5GPRCuSksQTs2AZGSzSzkVg==
-X-Received: by 2002:a05:600c:8715:b0:4a2:e0c:2b0a with SMTP id 5b1f17b1804b1-4bc27a152f5mr7136875e9.16.1796931409916;
-        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
-Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27f2b355sm5177855e9.9.2026.12.10.11.36.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:36:49 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?= <kwilczynski@kernel.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Vinod Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
- Alastair D'Silva <alastair@d-silva.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-phy@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org,
- Alastair D'Silva <alastair@d-silva.org>
-Subject:
- Re: [PATCH v2 4/9] PCI: sunxi: Add Allwinner A733 DesignWare PCIe host
- controller driver
-Date: Thu, 10 Dec 2026 20:36:48 +0100
-Message-ID: <nXbeYcJ3QgSiJr27JuaJKg@gmail.com>
-In-Reply-To: <20261130052450.177136-5-alastair@d-silva.org>
-References:
- <20261130052450.177136-1-alastair@d-silva.org>
- <20261130052450.177136-5-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gzgh8IsG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0AA01F00A04;
+	Thu, 10 Dec 2026 19:38:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796931481;
+	bh=vXYrcdupSzHym0FOj6gVnwXjnArDu/Vdz29BJKMlnmI=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Gzgh8IsGR+ghB9rLuMFhROFzQOy7jMHkAVhXzzKbVzBBp1RFsDwV3SfTUxPdkO7il
+	 Hlc15iyZ5rUoKbX+ZZlYz9JwKgvjHp+Lp4VBAgCX5wlo8gxQ7kPWIVBsBAsKvDmtU6
+	 TJ/XVPUJVFEAODROav4mvyRaRMPVcBn+Eb/itTpTd065/TSx/u3CaoJsNS60HzDlQh
+	 VzglMP2+2U2kIROp0hbDEA/2CVYj9wCCY+QoRVwQwReOIABL4i0E0esAiJs9mS4Y/a
+	 kpGd+qU5Ou6GsDSXKpFGP750/StplXX2QdVrsME3c0K58gFW6+l22susBxUej8woLn
+	 BggQIMIQXvSNg==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 68B91780043;
+	Thu, 10 Dec 2026 14:38:00 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Thu, 10 Dec 2026 14:38:00 -0500
+X-ME-Sender: <xms:mP8aazzhX39bHJAUbnrVrDaLcuogkuy9zsv9Fw9PMtHJdKI2lUn8dg>
+    <xme:mP8aa2GiDec4Lz9uUVUxzCcRvCf26qAAOLrSBS3eZUA4Ble0XE42sMyKwCVoBTtWv
+    COrZPYIVPmphWqD5l17wrayOTOTSXAlyXFUUvv2s5DZAln22w_nU-NX>
+X-ME-Proxy-Cause: dmFkZTEIxZsKMVSw/syZmW6698GQtuD61FAaHANj2tZ+gVWC1VxiFTqKDYdrpczIBl4WBH
+    0xkxzZF7l2lurTq158RU73fRRvQQerf09B4xU2mILqQwVXT0vVp8DIBEJlUq7D5A6VKH8V
+    j+hiFR38Tj/QSEoHfxbmY8yPZj5qOKDV/5NzDoXQzWIWhwQfy3x6wUbUGtGvRle/YURafg
+    UezQaiHDP02c10qiVVBz691c0KE36ykiy/J/X67/9EGLY+yqtmBYhsMErr/cSXKi3NLryR
+    qh3+8U1RdCDSMYViO48kQDu4o7J2FKa2vCeJSfv2pHUuJ+fuvZs3ReTy90rA+HEcWBONGL
+    NNqW+HOowwVrXqCAP1svtoclZl4GB/lHrgfa02z3W2TkL4ASDr8q8L7MzIHJHKBeIPfDkP
+    m/FvnK3ttRN0laaEdVqSFgPKlZsRAU5ZEQKiqH2M1OgR4jS2CKROKoSWvLIl3KXQzkNJ50
+    /EFgYXog8q55TQJ0w8v83dt/qNNY4jXMxckU1pKiUmgFFnFCptxyNVQpTZu+MDvxa3OAZc
+    mO2R6ZQUfxpaDR5FRK0Hv3aPjDX/V7MbynfQyJYGijALs/HWYZvEAk4VWNkagoyDOYWxF5
+    fAAL3FjsziMhpB422ICYaG3G7BNnYmGvwmYbc6UPi2nVvXxD+wODW6Dtk5wg
+X-ME-Proxy: <xmx:mP8aa_fsA3Swmzusjayhr29O4MJprKonsD8ldAWIxR_lstPegJCaBw>
+    <xmx:mP8aa7NGSGv2dLPcWWiUJQXmsxP913hkYfukBGmcJs-lj7UxGK9qWQ>
+    <xmx:mP8aazVVD5iGbAlVoB1Q_c0DtplIZijVcmZob8IUpTRtpAFjRIx8hw>
+    <xmx:mP8aazz2YsqHnjjZyFUi1SJrL7nuENd-CpFysY_qrMgXLAp2jO0rpg>
+    <xmx:mP8aa6-BJ6YcOKfipiOrm4z-NDTVZouLnvnvacSeZHkEbX0ZFzm7Plgd>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 18763F60088; Thu, 10 Dec 2026 14:38:00 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,111 +77,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AhJsTuRoKwKR
+Date: Thu, 10 Dec 2026 14:37:38 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: "Mario Limonciello" <mario.limonciello@amd.com>,
+ "Joerg Roedel" <joro@8bytes.org>, "Vasant Hegde" <vasant.hegde@amd.com>,
+ iommu@lists.linux.dev
+Cc: "Suravee Suthikulpanit" <suravee.suthikulpanit@amd.com>,
+ "Alex Deucher" <alexander.deucher@amd.com>, "Jason Gunthorpe" <jgg@ziepe.ca>,
+ "Will Deacon" <will@kernel.org>, "Robin Murphy" <robin.murphy@arm.com>,
+ linux-kernel@vger.kernel.org
+Message-Id: <53c0ba9e-0299-40a5-9e33-87255ab16cc1@app.fastmail.com>
+In-Reply-To: <c76272b9-49bc-4d0d-b212-8536f7e46cf8@amd.com>
+References: <20261210190452.31717-1-mason@kernel.org>
+ <c76272b9-49bc-4d0d-b212-8536f7e46cf8@amd.com>
+Subject: Re: [PATCH] iommu/amd: Keep PerfOpt off while an iGPU is assigned
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hi Alastair,
+On Thu, Dec 10, 2026, at 2:26 PM, Mario Limonciello wrote:
+> On 12/10/26 13:21, Chris Mason wrote:
+>> The driver turns off translation for a guest's integrated GPU when an
+>> older discrete AMD GPU is returned to the host.
+>> 
+>> set_device_perfopt() assumes that only the integrated GPU toggles
+>> PerfOpt, a per-IOMMU bit that lets this GPU bypass translation. But the
+>> driver misidentifies older discrete GPUs as integrated, so they toggle
+>> it too:
+>> 
+>>      integrated GPU is assigned to a guest
+>>        blocked_domain_attach_device()    /* PerfOpt off */
+>>      discrete GPU is returned to the host
+>>        amd_iommu_identity_attach()       /* PerfOpt on again */
+>> 
+>> The fix used here is to keep PerfOpt off unless every GPU that might be
+>> integrated is in the identity domain. The discrete GPUs that radeon and
+>> amdgpu list are recognized by device ID, and no longer turn PerfOpt on
+>> or off.
+>> 
+>> Fixes: b32ecac779bb ("iommu/amd: Enable PerfOpt automatically for integrated GPUs")
+>> Signed-off-by: Chris Mason <mason@kernel.org>
+>> ---
+>> This is an AI generated fix for a regression in v7.4-rc2.  It was only
+>> tested in QEMU with an emulated PerfOpt bit, not on real hardware.
+>> 
+>> Mario's "iommu/amd: Don't force identity mode for dGPUs with a ROM BAR"
+>> also avoids the bug for cards that have a ROM BAR, but it looks like it
+>> misses cards without one, and virtual functions.  The two patches don't
+>> conflict.
+>> 
+>
+> Hi,
+>
+> This was raised to me separatlely by Krzysztof too.
+>
+> Can you try this patch instead?
+>
+> https://lore.kernel.org/linux-iommu/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
+>
+> Thanks,
+>
+>> https://lore.kernel.org/all/20261204-superm1-iommu-apu-rom-v1-1-f6c40e4b16a7@amd.com/
 
-On Mon, Nov 30, 2026 at 04:24:45PM +1100, Alastair D'Silva wrote:
-> Add a DesignWare PCIe Root Complex glue driver for Allwinner A733
-> (sun60i) SoCs using dw_pcie_host_init().
+Claude mentioned your patch in the notes above.  It's concerned:
 
-a few comments on top of what Bjorn and Rob already said. With the
-SerDes node from my reply to 2/9, the syscon goes away from this driver
-too.
+"avoids the bug for cards that have a ROM BAR,  but it looks like it misses
+cards without one, and virtual functions."
 
-> +config PCIE_SUNXI
-> +	tristate "Allwinner A733 (sun60i) PCIe host controller"
+I don't have the hardware to test, but happy to drop my version.
 
-The driver provides an INTx irqchip, which can't be safely removed.
-Other DWC drivers with one (pcie-dw-rockchip, pcie-uniphier) are bool
-and use builtin_platform_driver() without .remove.
-
-> +#define SERDES_PCIE_ITS_TAGT_DEFAULT	0x00000345
-
-This is the reset value, and MSIs work without writing it, so it can
-go.
-
-> +#define PCIE_APP_CLK_CTRL		0x0800
-
-The BSP never writes this register. Where do these bits come from?
-
-> +#define PCIE_DEVICE_TYPE_RC		BIT(6)
-
-I'd write the whole register in the init callback, with the device
-type set to Root Port and LTSSM disabled, so the link can't start
-training before the host is set up.
-
-> +enum sunxi_pcie_clk_id {
-> +	CLK_ID_AUX,
-> +	CLK_ID_SLV,
-> +	CLK_ID_MSTR,
-
-These are the ITS clock and reset. They are needed: without the clock,
-every read an endpoint does times out. The DWC binding doesn't allow
-"its" as a name, so I used "pcie_inbound_axi" for the clock (like
-i.MX6SX) and "mstr" for the reset.
-
-> +static void sunxi_pcie_app_irq_handler(struct irq_desc *desc)
-
-The INTx bits in SII_INT_STAS0 latch the Assert_INTx and Deassert_INTx
-messages, they don't show whether the INTx is still asserted. If it
-stays asserted, no new message comes and the interrupt is lost. The
-driver has to track the level from both messages and retrigger the
-interrupt on unmask while the INTx is still asserted.
-
-The Root Port's own events (AER, PME, link bandwidth) come on the same
-interrupt. The Root Port has no MSI capability with the DWC MSI
-controller, so the port services use INTA, and these events need to be
-handled as INTA too.
-
-> +	irq_set_chained_handler_and_data(irq, sunxi_pcie_app_irq_handler,
-> +					 sunxi);
-
-Please install the handler in .init and remove it in .deinit.
-
-The BSP DT also lists the eDMA interrupts (SPI 136-143). Without them
-dw_pcie_host_init() prints "Invalid eDMA IRQs found", so please add them
-to the binding as "dma0" to "dma7".
-
-> +	/* Enable AXI completion timeout response and clear coherency regs */
-
-The BSP doesn't do this. If it's needed, please explain why in the
-commit message.
-
-The Root Port also has a VPD capability with nothing behind it, so
-"lspci -vv" makes the kernel print "VPD access failed". Calling
-dw_pcie_remove_capability(pci, PCI_CAP_ID_VPD) in .init fixes that.
-
-> +static bool sunxi_pcie_link_up(struct dw_pcie *pci)
-
-The manual marks these bits as write 1 to clear, so they probably stay
-set after the link goes down. The default dw_pcie_link_up() is fine,
-please drop this.
-
-> +static int sunxi_pcie_start_link(struct dw_pcie *pci)
-[...]
-> +		gpiod_set_value_cansleep(sunxi->rst_gpio, 0);
-> +		msleep(PCIE_RESET_CONFIG_WAIT_MS);
-
-PERST# doesn't belong in .start_link(), and dw_pcie_wait_for_link()
-already waits PCIE_RESET_CONFIG_WAIT_MS.
-
-As Rob said, PERST#, the PHY and the slot supply belong in the Root
-Port node. I'd move the whole power up sequence (supply, clocks,
-resets, PHY, PERST#) into .init and the power down into .deinit. Then
-the core handles the error paths, and suspend/resume only needs
-dw_pcie_suspend_noirq() and dw_pcie_resume_noirq(). Note that the PHY
-needs the power-up reset deasserted and the aux clock on before
-phy_power_on().
-
-> +	dma-ranges = <0x03000000 0x0 0x40000000 0x0 0x40000000 0x3 0xc0000000>;
-
-(from 5/9) The BSP has no dma-ranges here. Where does this come from?
-My version runs fine without it.
-
-Best regards,
-Jernej
-
-
-
+-chris
