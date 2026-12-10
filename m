@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939512;
-	b=HfEyl7nyql68/ZiKxRicmbAqgXrUfDPd+DxifVZVkMCIKo19+6cni3XTKVeA41bWIcvq
-	 DVP0Pm1LykByRjUqWxi4LLJX+oDtZo51XmsQ/Oi8Ro+AnInlthX+gKmXNEhhFq1D2vV0v
-	 y1LiIiHa2PyqWT5M+qeB0SgpzyRbHM/HNE8C0QFSz2FSw1jiKooepxNcj1e03oiP3GWhI
-	 Yw/gLgfdp0M0RdYNCEShnEASFeJXsWmVlHxsCR2ZICEfoWat4zhsvtacAlIZLrQN2ZVy6
-	 1w2Xvfj1Uh8+oVFBNswp3+mTnMUp64JAQY48byS2mYBTxz/0UUUt2lnVZw3W7fXmMcg==
+	t=1796939590;
+	b=fQAkeqriPPV1uD8xOYXHClFSUa/UTXxwVh6AgpDQFxHUC6I0T/1o4l0XD5OwopjeIhCD
+	 qQaDG4KN9eMlJFEJ1Rdbc5olYr7aFAtv1FMxp7aZhihQb0HCWzhlVQNacyDNcw55E8xR0
+	 Dey21G9jVSW20Yx7K1KKB/2K864ZlzQvYNbjKX6/9Ofzrkqe57fpYhLtsZWpFtd+2Zo45
+	 bVT9AwHBNpFXBy24gygyTRbrhe+EoS5Q5WEjqivyfIbEfb7H6rCWkUmLTidrTqvf7yYks
+	 eSJ9z4XXHCDDOHtXa3y8Cw3kC9QPm0WjIpIfEZrkvwbk68yuEycCPsPBEsLo7XSbOfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939512;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7BLq+iO+7sGMj6X9rAmAk5S2TmMVY4T6+24dUBHePVw=;
-	b=P8uaoiuQD4075/6d2fTl1TZA0/mhztt/7SQ39gkjS+ommKNgG07J6olaZg+AnTC2rJbo
-	 6IwaEaYZg1Clt7V0lfWCqC5oflt26FLqaMMvZ+ihf9g0awEOk3lV1etdp607cPVyL2A6S
-	 byFfhyTxvbLOUiA4TnHCC7kLfEzDLifrjY+0ubd6eNUO/YfKB+ysYvjUMqkN+J5L8jDhb
-	 c0dvYQG2PGUFBBrgh7pkHX5EpgU8CfAdgMcL9LZxF50llzKj9aUkbmkzs/SQ6UWq0DbMy
-	 BDgE5NnkT6HDBPsKndAQX38eHDlN0fMA/jD0CPqGtXANEe/kVxpHjoYWfhIcWYJ502Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939590;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=aNEGyt5ab1tYkTerMO4/IWCrN5s5GoB0i7/TDEJmOK0=;
+	b=SpHp038ZWA1x+dSbfJKmEuNB4GvSSe5zgpwTz+JxvW+TIMbe8dg6wwbuAMktA6kA4xqn
+	 ACxQ3LQO9k4ESTWCwEzyII2AtJvcFK2G7tPqMgDskhnhDGDSkeNQ4QpOJmheC2Srqoa+S
+	 iK0N2f98ytfpWBd2/ms13cAI0cIiSXBPer0XNVYO9pDqvTSLt7sQ4LEjSFxT6o39h0JLu
+	 Dn+QcGPNKtM8tn3k6E8vIKqdFv8SUBhtrEF3UM7Fv2/eM2E4HqyWmtGBPpjovNH6zM1gv
+	 vk6PPU0FKEsq6kONO14UlbP95dOQUgqRv2jYg0PO9ZpBstuQ4kZUL8QivlGzco/TYvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.154
-Received: from frasgout12.his.huawei.com (frasgout12.his.huawei.com [14.137.139.154])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=7idajx2m3fhnxgi2uia6xb3q5y.protonmail2 header.b=AZ6WDbuZ;
+	arc=none smtp.remote-ip=79.135.106.29
+Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5D0606A31A;
-	Thu, 10 Dec 2026 21:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.235])
-	by frasgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jlmbr1cdhztTn2;
-	Fri, 11 Dec 2026 05:50:48 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id 9A7D14055C;
-	Fri, 11 Dec 2026 05:51:47 +0800 (CST)
-Received: from [10.81.204.128] (unknown [10.81.204.128])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0C2U2PaHhtr6EUMAA--.5193S2;
-	Thu, 10 Dec 2026 22:51:46 +0100 (CET)
-Message-ID: <0c2eedd4-3c06-4679-a732-a483514694e6@huaweicloud.com>
-Date: Thu, 10 Dec 2026 22:51:19 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45AC606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:53:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45AC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=7idajx2m3fhnxgi2uia6xb3q5y.protonmail2 header.b=AZ6WDbuZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=7idajx2m3fhnxgi2uia6xb3q5y.protonmail2; t=1796939586;
+	x=1797198786; bh=aNEGyt5ab1tYkTerMO4/IWCrN5s5GoB0i7/TDEJmOK0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=AZ6WDbuZ+CF46XVd50GiJkKNrKRySKEsHOIM3zkYptzeIGrj32skPhxsjb32haRmx
+	 1+K7knKPhTbQ07Vl4mxcYKa7PVapbbS2iG9WTLXGxkpN2ug5dyhJi37T+taDRujPI2
+	 o/o9zsJmszo9Bwuf4ZUKBEEgmNe3K6ShxeDPk6yh0fuQ1+HRcWJSQ54iG/8bhwUcVW
+	 0cRmQB0HHQ4k44dqo2G9pTs2BlVh4yqPGHt1LpRewDtH4HKk8QmAH+WomIaL4kzZ8p
+	 Kb5XxZbTQ43uLWJk1W1aZdUTCbpy+r6IxLQ1EEmgJR7bK6rcMTLwzxGze5H2u9KAOB
+	 dal3xredsmQEw==
+Date: Thu, 10 Dec 2026 21:52:58 +0000
+To: linux-bluetooth@vger.kernel.org
+From: Kyle Pepper <cochcoder@proton.me>
+Cc: luiz.dentz@gmail.com, marcel@holtmann.org, linux-kernel@vger.kernel.org, artu72@gmail.com, Kyle Pepper <cochcoder@proton.me>
+Subject: [RFC PATCH v6 0/2] Bluetooth: Load LE connection event length hints
+Message-ID: <20261210215230.929887-1-cochcoder@proton.me>
+Feedback-ID: 97716137:user:proton
+X-Pm-Message-ID: 34b581eb157c271a0c039d4e2247c60d1533ba9a
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,104 +61,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 01/20] lib: Add TLV parser
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz,
- mcgrof@kernel.org, petr.pavlu@suse.com, da.gomez@kernel.org,
- samitolvanen@google.com, atomlin@atomlin.com, akpm@linux-foundation.org,
- wufan@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
- stephen.smalley.work@gmail.com, omosnacek@gmail.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-api@vger.kernel.org,
- linux-modules@vger.kernel.org, linux-security-module@vger.kernel.org,
- selinux@vger.kernel.org, linux-kselftest@vger.kernel.org,
- bpf@vger.kernel.org, zohar@linux.ibm.com, dmitry.kasatkin@gmail.com,
- eric.snowberg@oracle.com, linux-integrity@vger.kernel.org,
- pbrobinson@gmail.com, zbyszek@in.waw.pl, hch@lst.de, mjg59@srcf.ucam.org,
- pmatilai@redhat.com, jannh@google.com, dhowells@redhat.com,
- jikos@kernel.org, mkoutny@suse.com, petr.vorel@gmail.com,
- lennart@poettering.net, kgold@linux.ibm.com, linux@weissschuh.net,
- Roberto Sassu <roberto.sassu@huawei.com>
-References: <20261207144609.401439-1-roberto.sassu@huaweicloud.com>
- <20261207144609.401439-2-roberto.sassu@huaweicloud.com>
- <20261209025829.GB2380@sol>
-Content-Language: en-US
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-In-Reply-To: <20261209025829.GB2380@sol>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:2hC2B0C2U2PaHhtr6EUMAA--.5193S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ary8Jr1fKFyDKrWDXr1kXwb_yoW8Kr18pa
-	yq9Fs8Kr4vkF1Ivr4xua1xXF4rKrZ8Kr47Xr1rXr90kr98Cr10v3WIkr45uFWj9r4UKFyI
-	qr4aqryakw4DJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvFb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
-	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
-	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS
-	14v26rWY6Fy7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
-	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWrXVW8
-	Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
-	CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
-	6r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
-	xUVZ2-UUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAgAJDWsaHmt5ZgABsc
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/9/2026 3:58 AM, Eric Biggers wrote:
-> On Mon, Dec 07, 2026 at 03:45:41PM +0100, Roberto Sassu wrote:
->> From: Roberto Sassu <roberto.sassu@huawei.com>
->>
->> Add a parser of a generic Type-Length-Value (TLV) format:
-> 
-> Will this be another case like lib/digsig.c where something pretends to
-> be generic library code when it's actually specific to IMA / EVM?
+This RFC lets userspace load per-peer LE connection event length hints
+before the first central connection or parameter update. Loading a hint
+does not schedule an extra HCI update or report that the controller has
+changed its schedule. Userspace can load or clear a hint while connected;
+the next ordinary command that carries the hint will use the new value.
 
-The TLV parser in lib/ is generic enough to be used by other kernel 
-components, since it is the user of the parser that decides, via a 
-callback, how the parsed fields and data should be handled.
+Andrea measured two Cochlear processors on an Intel AX210 at a 20 ms
+interval. With zero hints, one link often delivered about 25 packets/s
+instead of 50. A 3.75 ms hint on both links brought both to 50 packets/s
+in that setup. Applying it only in a second update cost 10=E2=80=9330 packe=
+ts at
+stream start. When a processor rejoined a running stream, the joining
+hint alone did not prevent overlap. Reapplying the existing link's
+parameters from userspace restored its rate.
 
-If the concern is maintenance, I already added myself to the MAINTAINERS 
-file for it, and I will handle any bug report.
+For ASHA, Andrea estimates that one encrypted audio exchange takes about
+1.7=E2=80=932.0 ms at LE 1M or about 1 ms at LE 2M, given his packet size a=
+nd
+link conditions. That gives userspace a starting point when choosing a
+hint from the interval, PHY, packet size, set size and expected retries.
+Android's 7.5 ms hint for a 20 ms interval is another example. Neither
+value is a kernel default or a guaranteed controller reservation.
 
-Yes, you are right, for now its only user is the Integrity Digest Cache 
-(patch 10). If the recommendation is to move it to fs/digest_cache/, I'm 
-fine doing that.
+To address Luiz's portability concern, the interface exposes the hint
+without choosing it or retrying links in the kernel. Compare per-handle
+Number Of Completed Packets over steady playback, then check startup and
+rejoin separately. Completed packets can reveal a sustained throughput
+drop; they do not directly show the controller's event placement or
+when sound reaches the listener. Reapplying parameters to an existing
+member remains a separate userspace policy decision.
 
-> The format also doesn't seem like a good choice for a security critical
-> digest list.  A simple flat format would likely be much better.
+Changes since the sent v5:
+- Make Load a store operation, and use it in existing HCI commands.
+- Keep peer parameter replies on the ordinary HCI command queue and
+  leave existing asynchronous HCI request matching unchanged.
+- Match stored hints by identity, echo the MGMT address, and keep the
+  hint separate from ordinary timing and auto-connect configuration.
+- Handle opcode-zero credit-only events independently of completion.
+  This correction is also applicable without the MGMT change.
 
-Could you please explain why the TLV format is not a good choice for a 
-security critical digest list?
+Bluetooth W=3D1 subsystem builds pass with LE enabled and disabled.
+Source-based GCC and Clang ASan/UBSan fixtures pass 24 checks each, with
+five expected failures among 20 checks for the base credit handlers. This R=
+FC
+has not been run on vhci or hearing hardware. The earlier BlueZ CE
+RFC is separate; it does not validate the revised Load semantics.
 
-A flat format is what I implemented first, in the IMA Digest Lists patch 
-set, as the compact digest list [1]. It has a header containing the 
-attributes of the digests (digest type, flags like immutability), and 
-all the digests are concatenated together in the data block. Multiple 
-header+data blocks are possible.
+Previous v5 cover (Message-ID from the sender; archive not found at
+preparation time):
+https://lore.kernel.org/linux-bluetooth/20261210190849.254178-1-cochcoder@p=
+roton.me/
 
-It turned out that while this format is very efficient to store digests, 
-it is much less efficient in carrying other information, such as the 
-file path (used to apply the trusted.digest_cache.list xattr to the 
-files to verify), or file metadata (which will be needed for using the 
-Integrity Digest Cache with EVM).
+Codex prepared the revised implementation, review text and tests from
+the v6 re-review and the supplied maintainer discussion. The earlier
+CE source design also received assistance from gpt-6.1-sol.
 
-Actually, I got the opposite recommendation from Jani Nikula in v5 [2]. 
-The strength of TLV is that everything can be arranged in the same fixed 
-structure type/length/value. The parser in lib/ only checks that each 
-entry header and value fit in the remaining buffer, and leaves the 
-interpretation of each field to the caller (the tlv digest list parser 
-in patch 10).
+AI assistance: gpt-6.2-sol
 
-Thanks
-
-Roberto
-
-[1] 
-https://lore.kernel.org/linux-security-module/20190614175513.27097-7-roberto.sassu@huawei.com/
-[2] https://lore.kernel.org/linux-security-module/87ikvaovnf.fsf@intel.com/
+base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
 
