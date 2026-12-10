@@ -1,74 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902963;
-	b=O97Xh6muWtQ81Hge1E11jG7AdzijUQ4AB2FwuCmg/yNDnmsnzlorQjjWLyKfr4vnTzL1
-	 gVFDz11M6KaPByfPfG0H6OMZ43ICXHcMRZj5eULgf/MhWK1aqiRrTdrIsGztKjLzXvCIY
-	 awIPfBsLqXv82tvN4rxlKr8xOnLCEfCl0D0yvMeWqgmiIkmYCvJZKZlt+X+DfhdjdZEn7
-	 BXFm6ZZy4usozusux0qdybuWBrUOgY4NwP2NKA5lA5jWIBRrz6Fy44nWekbZVjvRV6xwu
-	 7/laBJRAnYXkWQF+bvXFSAC4JHh6IQ+TKAY7T5ArwVOgErEO/bn0maoGNiiP0ZlJzEg==
+	t=1796902972;
+	b=g+DwxGW7CCKBadWBkWENGLwHa+cbj0Zjr2lEmVuw08ydXEh51naCFX+Y+h9t/b0dJ+F2
+	 hzSBu5ps8+d3TOfWrFHd2rNbwxpXoFrBjfrkbOTEy204Ag3BWXv1aJuz1kp14xsZxuUtx
+	 A41YkZETsa76G3eXE1DzP8Em7IC8pwO2V7tZEvwaCzmnDI0HvgSZoEHfkBxbPUkp8Qbf9
+	 3u6v+KPuuhzlHIlCcmhpbZIHdBaGCMrunD+4LxLo3+Q3cydVqJ/3UvkZl5+ErQW6SGN4n
+	 qT551SyQlRrWuIr1EpsaPWzc2bhTlnV5f4tKAyonVRAgYh/Itv/KIRya7ik+QffJW7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902963;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=qVPSXIc1itZpEB76ZbRQBvQ0rmV6lx9blaSDW/h5XRk=;
-	b=emc53ShkT8sjBEKkR9u9AdBcJTJzdXxr3aM6ViTP687NA1SoY3YXiR9V3GXK0f27icVB
-	 GrRoe/kQ1W7cVjgkj9xuNxHlVXWDGFiiWB+nC0gyMMYbWeh8aSSirK66qK8cC3AaVqzaq
-	 hvpBMqprTUZdNHkyp4eDdMyqenmTWUOi0oI3OlsYtb7Z5f+7sawMxOyBAiaCnLb2pyHdI
-	 hK41Z5GUBm5+ERI/9IfU8sqTWU5Dc4l017nb8URBAsi1EAMeh/5KVE5wlJubvATQYxPjD
-	 S14REyuOrVJW/jhm6Do/uVVwL+ResKH8yODCjsWgthqZYhv5dwmOBAeQ2R3PGEcQlRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902972;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ie1KJxiX/GNhMhTH9TZaABX+qte73ZSv3vQQ4AkzIOw=;
+	b=RoBeo4OfNSNQdtq7RxSufi9X3xHgXIjpHz0TnDDZejKnSaBUmtBJbZ0A4JNOFBtwnM7X
+	 czPSbwvAsBePuiWVmNks5RPm/MyJjYRe+TmRBLxN/un1k9aAb9Epxw8v3nLtouTJcbDWU
+	 oLaF86ARXYfVMZVcudocTAsm2rBUmkdPKicKc6BodrwQLdQ+MvZWfLDoU0yuXLHscAYKO
+	 /e9vbV99tkRvXsh3/gFnUlR+vECYZYvo7IflMGUwuR9D3a49LD2xRnyVSh2cqt1/bDo4Q
+	 BuAtd9noahhgsPjJ7By+xM55YOCcuOv7hRsda3Pw2e90EZ8CCVsn/7C2sRPZTTogX/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="N6W/lxfm";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BbIZ02wj;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7DF606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A7DF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFF68606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFF68606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=N6W/lxfm
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 78085C08CBA;
-	Thu, 10 Dec 2026 11:42:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C219C604ED;
-	Thu, 10 Dec 2026 11:42:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E992911ED07F6;
-	Thu, 10 Dec 2026 12:42:35 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796902959; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=qVPSXIc1itZpEB76ZbRQBvQ0rmV6lx9blaSDW/h5XRk=;
-	b=N6W/lxfmRS6v2Bsoyqsr+EPWJnSFDNEk3FOTHV5OQ2XIKCzITZWKuL2LdtdIAxPMGCeI4R
-	l0uDZLJrpArQ9W5rNJI1EUsEd/DVpH+YjK1Kxvbed5DJlC0P/Z9emdTGNcZklMxmTnniZY
-	GOGYWb8UHFnCkw2gaPRD/cQdE6Mc+HwkpXR/7oPnzkpmytGytwVhblIFeC2QcdMrSEQ2vD
-	XmvqnsbAYCLjUTijs0U+Rk3/vPdFu4AXuJ7c6N+OX2pJolvoRfX7n1n2YV1c19IRznxBPM
-	zOr4UKrEtGCFqaB3YvzQrqRq4sRlKzDYpk3kpUD+n8pjc1MluUGUP/SpQ4GDVw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Kyungmin Park <kyungmin.park@samsung.com>,  Richard Weinberger
- <richard@nod.at>,  Vignesh Raghavendra <vigneshr@ti.com>,  Thomas Gleixner
- <tglx@kernel.org>,  Thomas Gleixner <tglx@cruncher.tec.linutronix.de>,
-  linux-mtd@lists.infradead.org,  linux-kernel@vger.kernel.org,
-  stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] mtd: onenand: fix OOB transfer lengths and offsets
-In-Reply-To: <CADvTj4oAjDujsQOPdudwNpphkFdFrmArsoVvtst12Dz2x=nTOw@mail.gmail.com>
-	(James Hilliard's message of "Thu, 10 Dec 2026 03:51:33 -0700")
-References: <20261204-submit-onenand-oob-fixes-v1-v1-0-6c68634d239b@gmail.com>
-	<875wx24tc9.fsf@bootlin.com>
-	<CADvTj4or00hPNhWjqSELJ0OMW9aMw1tquey5XYPNMTA6sMDjgw@mail.gmail.com>
-	<878q1x1lfe.fsf@bootlin.com>
-	<CADvTj4oAjDujsQOPdudwNpphkFdFrmArsoVvtst12Dz2x=nTOw@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 10 Dec 2026 12:42:34 +0100
-Message-ID: <87o6atz7it.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BbIZ02wj
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LCDH23495353;
+	Thu, 10 Dec 2026 11:42:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=ie1KJx
+	iX/GNhMhTH9TZaABX+qte73ZSv3vQQ4AkzIOw=; b=BbIZ02wjBM1jEksq4+iaoP
+	bG+J3aw1esqsBirTz84g3yWAwmR7791vne9+bGa9w9uGgDzvGxrfadgfJ29AzyZN
+	Hpd2zAamfOaez8Z3AzfcEdDnXqTy8QdG5SaxXz+QCcXKpKTjKKAqHALK8WGhIT3K
+	IGmTQB16trVCRXOvAvZQk8AdPxWMdQEuGXkeqBPOC7YSP/45rBBV2XcHfognA0n2
+	uzHImVJvBJSkuRoHN775wqOkwX1gBbXOkEQYl2OimOx2u9tyOb3GdvXwUJAG2OKn
+	GQF0hECL6UISUsc3eggQgL/iwcUMX0MfKbRtq7RFFCArU9HUVoUAvxWj86k4FSeg
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78umyhg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:42:44 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAnYpN2876903;
+	Thu, 10 Dec 2026 11:42:44 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxg4nm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:42:44 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABghsX57344504
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 11:42:43 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 811B758054;
+	Thu, 10 Dec 2026 11:42:43 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0A37358060;
+	Thu, 10 Dec 2026 11:42:40 +0000 (GMT)
+Received: from [9.123.7.57] (unknown [9.123.7.57])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 11:42:39 +0000 (GMT)
+Message-ID: <d27629ce-f7d8-4421-9323-39e0f6024fab@linux.ibm.com>
+Date: Thu, 10 Dec 2026 17:12:37 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,81 +86,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] list: Document hlist_move_list() behavior for non-empty
+ new
+To: Ziran Zhang <zhangcoder@yeah.net>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        "Paul E . McKenney" <paulmck@kernel.org>,
+        David Howells
+ <dhowells@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
+        Jordan R Abrahams-Whitehead <ajordanr@google.com>,
+        Marco Elver <elver@google.com>, Edward Cree <ecree.xilinx@gmail.com>,
+        Simona Vetter <simona.vetter@ffwll.ch>
+Cc: linux-kernel@vger.kernel.org
+References: <20261210034055.14468-1-zhangcoder@yeah.net>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261210034055.14468-1-zhangcoder@yeah.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX7n+TEFachPVe
+ dMH5KjBcxs0tHszc72GRV3XAjpHyyZirGsIwOhK6v0XgEpqwpAo/3gL2cSWq7YAPSm1o2fXLfAm
+ 0rMEipYTeehabLuLC56z2yNxb6bgnZUuh/Znde2k/SpTuKGckkdLw6TEy7wxKXO+UBDyIURkVJ6
+ iPxI4tjKn6CBXGctMtgPw5c8Inc25qEG0WrKsCB8nSJ/I9gn6kH5fY8y6Tfyxu7SJeNIjds2bPd
+ i0LwhxQhuQ7a4xX9MSKzncXP2dz1CXpenY5oDwDjZ5B6Q7cDFdh52hygOMxWA73PGXQ4ObOtxo6
+ 1xa/QMCRTIOO5k44h7NgMRP3KcY4K9wjAEepnkgH9/0odF05fw/tK+zG9YIwHcJqHnD9/Km36Ky
+ EfmK3VcrJnWmOqzbFAHuC97Ll/as2/GOKpmsNAh7CnYIKfKgubjlBc0tOttODPrVepJ2I/d3xcJ
+ YxfcpLB1rZSVdqNTMJw==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1a9035 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=KtC3Zy30AAAA:8
+ a=yAMZlXNelS8LkSo2AcMA:9 a=QEXdDO2ut3YA:10 a=ZiCp3jveahJobFVY1DVN:22
+X-Proofpoint-GUID: SaZjSTQw6CZP03VVr9Ulurf1ZD7coAsq
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX7aDCHanhRChP
+ vr1fFV+uy5dH5JW+Rabax4F3t6aMKZ2s3z5bJh6VpavG7ISdCAleiXKr8EMRTi1WEdsZPqdJ20r
+ QooWAQIyroBWw59GeCIsOV5rdn8meQQ=
+X-Proofpoint-ORIG-GUID: DYQFXFMLGUB5KF01oMERXkJ0ZwdwkP_W
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100045
 
-On 10/12/2026 at 03:51:33 -07, James Hilliard <james.hilliard1@gmail.com> w=
-rote:
+On 12/10/26 9:10 AM, Ziran Zhang wrote:
+> hlist_move_list() overwrites new->first without checking whether new
+> already contains entries. If new is not empty, its original entries
+> are silently discarded.
+> 
+> Document this in the kernel-doc comment to warn callers.
+> 
+> Signed-off-by: Ziran Zhang <zhangcoder@yeah.net>
+> ---
+>   include/linux/list.h | 3 +++
+>   1 file changed, 3 insertions(+)
+> 
+> diff --git a/include/linux/list.h b/include/linux/list.h
+> index e3753695e..a453dd19c 100644
+> --- a/include/linux/list.h
+> +++ b/include/linux/list.h
+> @@ -1166,6 +1166,9 @@ hlist_is_singular_node(struct hlist_node *n, struct hlist_head *h)
+>    *
+>    * Move a list from one list head to another. Fixup the pprev
+>    * reference of the first entry if it exists.
+> + *
+> + * Note: any existing entries on @new are silently discarded.
+> + * This function does not free them.
+>    */
+>   static inline void hlist_move_list(struct hlist_head *old,
+>   				   struct hlist_head *new)
 
-> On Thu, Dec 10, 2026 at 3:26=E2=80=AFAM Miquel Raynal <miquel.raynal@boot=
-lin.com> wrote:
->>
->> On 10/12/2026 at 02:44:47 -07, James Hilliard <james.hilliard1@gmail.com=
-> wrote:
->>
->> > On Wed, Dec 9, 2026 at 3:54=E2=80=AFAM Miquel Raynal <miquel.raynal@bo=
-otlin.com> wrote:
->> >>
->> >> On 04/12/2026 at 23:53:32 -07, James Hilliard <james.hilliard1@gmail.=
-com> wrote:
->> >>
->> >> > A spare-only read that ends partway through its last page can copy =
-more
->> >> > bytes than requested. Separately, OneNAND uses low bits of the main
->> >> > data address to select spare bytes, so a read or write can start at=
- the
->> >> > wrong position within the spare area.
->> >> >
->> >> > Limit the last read to the bytes still requested. Take the spare
->> >> > offset from the OOB request and have the bad-block marker writer pa=
-ss
->> >> > its offset there as well.
->> >> >
->> >> > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
->> >> >
->> >> > ---
->> >> > James Hilliard (2):
->> >> >       mtd: onenand: limit the last spare-area read to the remaining=
- bytes
->> >> >       mtd: onenand: take the spare-area column from the OOB request
->> >> >
->> >> >  drivers/mtd/nand/onenand/onenand_base.c | 130 ++++++++++----------=
-------------
->> >> >  1 file changed, 40 insertions(+), 90 deletions(-)
->> >> > ---
->> >> > base-commit: 4e5457fcbc14d21e7c004c3159e78fc63838029e
->> >> > base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.=
-git mtd/next
->> >> > change-id: 20261204-submit-onenand-oob-fixes-v1-10db347cf4bc
->> >>
->> >> Prerequisites are not relevant. The onenand patch set should be
->> >> independent. Please base all your series on nand/next or mtd/next, not
->> >> on your other series. Otherwise when I apply them it creates an absol=
-ute
->> >> mess and a lot of conflicts. Order and pace the submissions if needed.
->> >
->> > I based these two OneNAND patches directly on 4e5457fcbc14, which was
->> > the tip of mtd/next when I posted them. Neither patch depends on the
->> > mtdchar series or any other series.
->> >
->> > I rechecked both patches from lore. They apply cleanly, in order, to
->> > nand/next at 91d67e9cb907 and to mtd/next at 921ae7b784ed, with no
->> > other patches needed first.
->>
->> I don't know, they pulled many of you other patches. The dependencies
->> need fixing. You can maybe retry since I updated the tip. You probably
->> don't need deps at all in this case actually.
->
-> I'm confused, none of the metadata specifies any prerequisites in
-> this series at all. I double checked this applies, the metadata format
-> is slightly different here since I'm using a pre-release b4 but none
-> of what is specified here is a dependency and should work fine in
-> older b4 versions.
->
-> When specifying a dependency in b4 you would see tags like these:
-> prerequisite-change-id
-> prerequisite-message-id
-> prerequisite-patch-id
+Makes sense! However I'd suggest a slightly stronger wording
+like below:
 
-I use 0.14.3. No idea why it pulled those other patches.
+"The caller must ensure @new is empty; otherwise entries already
+  linked to @new become unreachable from that list head."
+
+Thanks,
+--Nilay
+
