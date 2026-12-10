@@ -1,105 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796920164;
-	b=2MXu2mZxWaDjTvG+atN9Vuh/ci+wbzFUdpi/n/U6a5dhBvq+pUST1e2Ef/30+Z+l8mZm
-	 BszSqlrV/7Mer3u4j5sB86OSOWI4GY+kbeVj6NmzArBYEhHLG7lHW/lG0AzY/cKHXvG3X
-	 CtJJAN/VfspeOStRfbpAY3ikfPfwJjVE7Mrsjm1QV8OGvXszGTRleCaZIV+V4MxTwx5hN
-	 zM5M8nTYy5Ic9+2GyBOegR3eSOqgDv3Ur3SsfpLwAHifmN3fdVsP5xkeKTEz8C3a2pS0b
-	 PFCsr8P4xo6GvM+g2+OStHV0IN8uu0jLfiHJUYHAYkeTd7IxcWopIFhvrR2S/ErXt+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796920164;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Xumv8a2sVKrjOOmjAD8wqJUp42KhpD/89vrcw9k555o=;
-	b=k0h6DvuGGXZe7HiLpaTBxdiLWssutiJryYSw0PlMJzu4JHo22vFh3ruZDutWpJ5/FI23
-	 VaFi6EKD0xyT2JJEv5Hmib6rUqiNWLEF5VOyQaX/huM0swXbovJH3jxhd2DF9uZmQBitG
-	 QupyJmXf1RabkxI5DmPdIMdSnLtkh7CdaUPqqHVqZZ6hFiFbWAhonGprg1pHMj+P9mK/Y
-	 f2+tnL4mqQX6auMk2iZJwnWjuHPuKW0Vnm+YW38UnwaAKUYv2JKNG1AO/wu4Ol6yKEhBO
-	 pppoOcfb7ZqQhr+mHIMupDBrBh66MN0lInsjRqmvpRT1MS9QpZnnpZVjj4dQsn9fNXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OWDbTl2s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.28
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010028.outbound.protection.outlook.com [52.101.56.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796920245;
+	b=WfohrV80fwqWxx9Y0jY3QtTYZ5f0b2NxIxSoNXmK6rTjAr0i/bRc/I4l5wwLjQYZe2bT
+	 0CtefrH3ZI8NmcaHX3RSTxV22aKmQKNTuayOgZsW/4XVqMj6ymkGbnPEjZvxXMGwEgiWM
+	 +HbT6MkOHeKEsuF+Ti/0X8OphVLSDSNerN5nNKLH4ja7Lw02kWQYI/VdKiMO5Hjru8Uh/
+	 iT0BvRnG197q80vF0KCD3/dtUDegZahQYWpPK3Kca5r95QY9X13RDqBsVcNO4T9nsoVUA
+	 QbHveosyeU+nQjkf2Ajt21ToPnBIe4ddoCns02udSbKEomYWQbiblAMUCjNUgNgDciA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920245;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
+	b=x7PIj/F2tio/I+r2IUFlqqcppdR7mH3reE8XbC3rJrVABYD3oTDYWds6HnnhxngvJr6d
+	 9qbrrhpl9nlsLPBS37hVPaYtmm1ukIf8/LhjEBPwMkoe6girwraHOp64ZUG2wzFQ4WFH1
+	 cofxYk+uglP2qFkqJiXK2Q59CQcwpK1G3ERABKCxq0A2o4/oP8ke8kQ5VLR/iVj7bqNeM
+	 lR69qu0Cg32T3LmkSSwwEj+TBwmQVM12vcOX0pR/Scvc2ItKvoo8HNljdobpwn+dAR4Kc
+	 Ci7ew4gfZ/2GdM/VvqTw66vC6RDal2xZLkgGA8P1Nrhnm5G/2/okXCq3LNVOSHmzwYg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0ss+nX1;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D87C606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D87C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CBA606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:30:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86CBA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=OWDbTl2s
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nXihfJxS8Yjn9WHWyOhX+y4EHD3104IadbwJCLOeP9EhATMZEPH5EvEHi1MSKOSrRkt6wJaLDZ4YOUoNORkjP60QtzS1pA5i36exG4bt+sS3Q1C7Etf5blHwIChwILiFOwBPDVLAOuYYfTOsE+J1XvSWy9Na9PeYtQNi2gb8ULWTUILyQXDnxncotJBEHGZvXSPycp1EKG+I4mdyXaurWi8/s5y+jzvTnLw/QDXmZT7U5+fUiJ++Vo0/sNQ89NoYKu1gtAdIVacrXZX/ZpgQF5zq+FHlyZmaF/lT/RY9NjyCvbMyVq3oDGJ3NYyKp/vIM6kpeu36/4ramUdjNTWmpQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Xumv8a2sVKrjOOmjAD8wqJUp42KhpD/89vrcw9k555o=;
- b=duW/M6y2sU25bZYipSkp+v5n0Ngu6UOJnIKjBle1e7Hcmfkiry6CKJ9G49PBxYU3JhXj4WDh3NuLSYnl8avvZiocdsOVe8UCQPnNVE921v8tgee9u9ZDp0l9ih/CyLxaQ4drP4xmRilKaVy6okKzvfLW/v8dqH2xTNp6pUzVJWG8wpQhwIz3GnIj26BjLhrDaRmrhPqE6JFhHUeVp7/N0JDhUTTfw+kuZnbZbGk0M84A1aBke2v1WE5qh1P+IOYuLhHxOp+nHTd4+//4tm6cTfX/DdYRTZUrtcP4zPt/k4gRjQQeT0lLwoTDifdlkqwQRmu3RmUFdXPV6bcmcqPvqQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Xumv8a2sVKrjOOmjAD8wqJUp42KhpD/89vrcw9k555o=;
- b=OWDbTl2sVBwa4S4JXEaVql1FC8pdYo79LO1f1s9DazYIupLEuW/DxyM9Ze8yERSlqzTm/0IRU+0OIDiHYQCv7KoM/rKVlwP/XbyeDqXjBUgnaWX/wrwbtE9rE0L7E5+fBeOmTs/E7U8EkgADKbKhGuPtPqGCszM65tmq8o0aJEg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by PH0PR12MB8774.namprd12.prod.outlook.com (2603:10b6:510:28e::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 16:29:18 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 16:29:17 +0000
-Message-ID: <4b7db855-8292-4d51-b160-3812289d44c1@amd.com>
-Date: Thu, 10 Dec 2026 10:29:15 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC v3] arm,x86,fs/resctrl: Generic schema description Proof of
- Concept
-To: Reinette Chatre <reinette.chatre@intel.com>,
- Babu Moger <babu.moger@amd.com>, Tony Luck <tony.luck@intel.com>,
- Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>,
- Dave Martin <Dave.Martin@arm.com>, Drew Fustini <fustini@kernel.org>,
- Fenghua Yu <fenghuay@nvidia.com>, Chen Yu <yu.c.chen@intel.com>,
- Jinjie Ruan <ruanjinjie@huawei.com>
-Cc: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@linutronix.de>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- Peter Newman <peternewman@google.com>, "x86@kernel.org" <x86@kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
- <b63d0868-68ad-4635-acdf-7a80adfc1346@amd.com>
- <e7888a66-6f8a-4688-8060-dcfdb4e892a3@amd.com>
- <4fae6b67-1bab-4c22-af5b-e251e2d40fda@intel.com>
- <849ea1c6-3371-4dce-b8ed-b4383ee7d1a0@amd.com>
- <c7fab4fa-dc17-4cc6-a3b2-eec259e1327f@intel.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <c7fab4fa-dc17-4cc6-a3b2-eec259e1327f@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: DS2PEPF00004556.namprd21.prod.outlook.com
- (2603:10b6:f:fc00::510) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N0ss+nX1
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so10030515e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:30:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796920243; x=1797525043; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
+        b=N0ss+nX1Uy7kwSrVSGKjthzE6pZswPlwN4DcwIOCPiMs8H2YzxL9IKBIRDy1ljYvqJ
+         4I3fZyigac5qJbhmlHeWJZO1HXBmjCiYoCzlfzliEO2PUV3/y9ZAuGvZZCiWRo4prqCm
+         Z1mWkEbMPsAxRIkXBg76jweHQpIy5LLGQ5GcIedRN20Lhv2PvG/eBq1WaUmuxpBTIqtA
+         ipvoY4spm2Lw44xVzqlBNNy+ZGy/T5baRxQpLdEH5Yn2pm/IqVEVgd7ipwhVfucs9yWF
+         FQEafjxrQe/L0ZAHJhtZtOwHAfqV2EbLcK1SxKHQZM5xK+VaL/4jwT33br1CnEKNQ02V
+         2XQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796920243; x=1797525043;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5vj2SUtubFUFlu8NVG2trrW+zhdtg4wWFvS6Y/FiRwg=;
+        b=yVbyJ/rorMo/0uN9J9GkR8tDZpAZ+GWcwhHqNWOgPKsLkC3/ImVsmGOkHBLfPttXbx
+         Ta5JfTSAyGSj32X5+Vb+25EVduUvdzcvtn4zC5sadDBjJqzOf1kEvmXFlghLdMRVmjm8
+         f/z9xlrgHbghf6elNSvNBxJBV3OY2DgtdHBopGS+YrHFFX80vWNEYtTEXAY0Ba49tlLH
+         sGLHduaSxnUWph2UdgiizDPUffc6+0on42CvATMP7fainAc8dNzt8jlKwG3GpWbAID7X
+         QslmvEjAWkLBQdPrJu5UQbVZHvjtWrwv6fk3h6UvMuC2DYtBWeN28sqL9XNzlmmJ9LMS
+         XuYA==
+X-Gm-Message-State: APuU4Z95MtR6ooWBTCANxLw8T//PNEZKwuQehOUOjIC/rgqQKKELtT9D
+	gsRe3zFFVFEjlNjJDMoiWFJ5bbLTQo17L5S3ZP+YP+hOvvLo2rihruYf
+X-Gm-Gg: AZFdTZdn+Y/+LtWpbI7VqkEYp2CDoJ90jDVud1sHx8f/h5W14VVaku3crt19ouXeat0
+	q2WXqptZF2k3c8ZLOqqXAO5f5As54YsNlqreJ8GbfbwQ81IOFnjWpcTNk3B+2UtllWwdvUO5+2T
+	bibceF3au72PbY/hNjdqh+5jF7dTz1O2d7NLuQqmmtPIHdNWVJKvKSUPhTUTVZR7XEGWeJmf0D2
+	BMAJzvT4pwQZ3JzJ2X2KI3C2+E99mb0JQBGghXrUWm+oDzcuZTU4tavWjtuZV7fukFbVLOO5HSf
+	yd4Qz0rvy+Scq0rjGLt85CH74TyYGjsOjIjEbhNI+CW0iXV8tQCjMx2G982iL4/83Ob9yIMVWzr
+	yZbRacRf0/r4qKa/aOLn7Memfj9J6rLRdkoZV7C5Ryr0UA/5GBwsQOM1q8vHqWlNB/Ez7XjeqXw
+	bHqTDiNLnDdMGjtCP8b3DkggcKp4sP+LibmuT3sLOgH1e7Df5DLoEEUB6w8vAabJrh9t1EYzXBR
+	48uEOd60L32afHBApaZDy/XNF4CwvzdVtIDQkf5TKZGnkAyO7I6eVPwuq3JtnExzB+qNp4KYUkK
+	otrY0w5iZLRJuIvBNz4B0GAoY5Mmb3IqBcyJgaupyYoQpmzFA5FDx6kDTGfQ/bcezkZuRqBMiXy
+	CoB9vHMA3U0OKYIgrKsRWMUgXuqnVyK8KSd/hxxchsxm+
+X-Received: by 2002:a05:600c:3b07:b0:4bb:a5e1:720a with SMTP id 5b1f17b1804b1-4bc0ed1901emr124115885e9.15.1796920242487;
+        Thu, 10 Dec 2026 08:30:42 -0800 (PST)
+Received: from ?IPv6:2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab? ([2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e029c80c54sm15083297f8f.46.2026.12.10.08.30.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:30:42 -0800 (PST)
+Message-ID: <282a1c09a1cf5f426d5bda333b39b3a1c3fc207b.camel@gmail.com>
+Subject: Re: [PATCH v5 1/1] Bluetooth: btusb: support larger LE packets on
+ TP-Link UB500
+From: Andrea Mastellone <artu72@gmail.com>
+To: Kyle Pepper <cochcoder@proton.me>, linux-bluetooth@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, luiz.dentz@gmail.com, marcel@holtmann.org
+Date: Thu, 10 Dec 2026 17:30:41 +0100
+In-Reply-To: <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
+References: <20261013032742.497402-1-cochcoder@proton.me>
+	 <20261029023235.1280321-1-cochcoder@proton.me>
+	 <20261029023235.1280321-2-cochcoder@proton.me>
+	 <7136cfd8f427b90d6d931a836e93dad5ea6164a0.1793296023.git.cochcoder@proton.me>
+	 <5a7311d6f4cc94931fd753e5fe0d54a2a65f631a.1793315289.git.cochcoder@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,196 +104,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|PH0PR12MB8774:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5cc16b50-6f73-4179-82f4-08df56dabc8a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|11063799006|4143699003|261009223027099003|261021121427099003|3023799007|921020|22082099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261102123227099003|18002099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	ZcKiM4Ub9ZtKFKn475sA0o3IHVrveNY2bMG0sE+A3yJJ6YkM4eDm4mP1w9waCuHwcmLhSFXZl00dNsBhkvF8xa0wkb7g+TnCE2/Ziy4oyIuZ9m47YRsND8CfYEtBg6DUjNBLDQBB683cOpC4kB+Wt0BHUZ3PSRo7gB0AoZzrHkUDFEOBIACTTxu0D+EhtSIgFz5p94KDRKtL5o3F/SQ0K4FEBRuebPJjMCQ3x/3j7JdBOPh46Z5U7yBRODSBXOY4sKkfcTquaT14Xht3B8MPE/LfCKFdC56ikyH2SGU3xNPWaKT2eqBGgTKpL1Q8fO5V72+EgEJmFHUIJUJmcjIHWqAYI2UwxnJ6fIobH4PiEUoyuJ+OPolTsGGeVoTfBdLO/I3VaQozudimWO8ikpX+m3w9psrSWA1A5YYYPe0CBM/zmjdreFr3lDsX0fxdvP44kuegOcC4RSQxAfTWFSNfkbHQKbfMRHJHX7Dol2Ys64M+aBodlcvLi/7gClk+gNoJHLMT8nk1YOhIWF+7bUHTGGjzD+r7ym70ifzbeUgF2shEJCcYaLupLGfTf6X7sVeB5z59x+521Zj/SP7iGC1SfEKhkxql1R9YijyASidlGw6i/8cApmaCAjejUuGCopOszn3W+h7KXlyhVx4BWsKD7YtcKRINZkxWLs5sxNNggbk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(261009223027099003)(261021121427099003)(3023799007)(921020)(22082099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(18002099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bFZlZGJrVVF1RFBPVk5LSzc1ZnFQa1BmTTZJaXNmVHdyaXRGUElqMTVpaXdX?=
- =?utf-8?B?UHdwZGJrcXBBbHMwZlpQSkFKYmhNWGIrdFhTTEZ3ZkpRclhZMHhPRUhGVVhO?=
- =?utf-8?B?ZlJXZzU1WnkrTytHWGorNlFmMHM1Q3hzUnYyRDFSOEk0SDZrdHVWYjFMVjRK?=
- =?utf-8?B?dmo4MDdWUTFpU0tod2JDVjUwb1dWbk1BclFBVHpEc0cwS3dUOXJjd0VKbG1i?=
- =?utf-8?B?aDFQZ1pkcTRoSFdkZjFrRnJQZW9mUmRlM0kvck0xU2dXaE02UFNaZFhLSitD?=
- =?utf-8?B?SDIrZWtNcFh5dUtqRk00MGhjdTMyb0xqYTNsbHF1UkNtODhYZ3BpMGNQZTE0?=
- =?utf-8?B?VVZpNm4zL0htb3lHRkdPcEhVaVBPRi9nREorTHBUb3gxL2t4aUc4NkZBdHhW?=
- =?utf-8?B?UEVnZ2UwVllGS1dzUGw0bTRvWFZTdDRuNlV1RG9wU2RFU3g2RDgrUGFjRjBk?=
- =?utf-8?B?aGNEREtKbWdtQ2xWOGgwQTIyQVFHRWQ0ZmN4VU5OSHRLME1rakxiT1NSTVpy?=
- =?utf-8?B?ZXBvZ0Y5MXFVbDhEdnhtSFFYeU8rZkwvaU84Mms4dW1XRm9zdXUrU1FSUStI?=
- =?utf-8?B?YTdWN3QvQW5kU3FOc2k4YjRRRmxOWWNRcGdjZnd2b0ViN2xpVzFwSlhLNGlV?=
- =?utf-8?B?a2l3ZkhKZVdHaDRYcXl6Q1JDcDYxVUVGcFFIbUdsQkRPOUZvWUI2UXBUZmlU?=
- =?utf-8?B?YUJFazV4eHZFSE1vcUovTmJZdUtDemU4bFdhYno5L0lpWVJlYmhJVWZpZVYx?=
- =?utf-8?B?OHBqemY2SWJCbXdCS0NnS3huNVoxRGtrZlV6amhqSm13YWFrb0FpNUY0R092?=
- =?utf-8?B?blg0TjZBVWQ1M3dPeEt6Um1zdXRFYlhXVlIvVVdJNmtKZFFpN1ZHeHovYlZE?=
- =?utf-8?B?WEdRSW5HZm93ZWJKVXhOa0Ixdm0vRXNmN1FMUVBDNUFLTHZrcWJsZ0JYWlZ5?=
- =?utf-8?B?RmJya2Y4OHN1SDF5NTlnNUF0RVJrWjZmcHZMd3oveHU4VEJ6VzZzNERmRzFv?=
- =?utf-8?B?TWF5a20wVmdWdTRIM3RFenRlOFpqQjBiU0ZUdks3eHRpSWJ0UlFhcXZ2dHRM?=
- =?utf-8?B?djdrdkNxMVVJZG1pMW9WdjBqemNid1pWc3FjOFBtT0hJS2xqdm5iSC84WlE4?=
- =?utf-8?B?cmNEVmlDSVJ4UmZpZU9hN1RvY1c1R1ZHc0dId2hldUJaalpKeVIrSTROcFl3?=
- =?utf-8?B?RnpheVp3WVE0d1lhTFVnUFR4b21zRG1GNnIxUzRzQkx4L24xQXBHY1FmU1ZE?=
- =?utf-8?B?VzRsNlNEQmQ1b1cwMGQvWWw3eFhjc0Z5M2tnR3NuKzhSZTBxVklaYnpsWS9o?=
- =?utf-8?B?WEFvZGhMdTljUkxTN3IzVjY4cjEvRUxrQWpHYkI4WElWWHU5eDRLZjN3RFVY?=
- =?utf-8?B?WUNEM0czTklaM3cyNFdBUFQ2aEprSzVPclAvOTl0RmFrK042SlZiU0VHdG9x?=
- =?utf-8?B?MC8rUUljNENMcVBrNGdkS0ttOUhYK3FFTFJRUmtFTUZ0RnErZk5CV3BwL1Ux?=
- =?utf-8?B?TE1jVU16d1dtcjhKQmxiUWdIMENaMzRVVHZ2QlNFd2R1UXJ6MlpUZnd2STJp?=
- =?utf-8?B?R1ltZjYyL0NEMUgyUU5MRHdCOWdjaFVFaHBlaUNuNXJURC82MUJKaTRSUmVv?=
- =?utf-8?B?WDZndldjaFNIWUpCeEI5TlVPQS9aR1FJMXFFYXNJaEkzY3FqM2RrcmJSWVZS?=
- =?utf-8?B?N2FnWEJGdFpoZ2JTMVFCSzBHUXZPQmFlYmI0U0p1SWVocDIrVG0vaE1DVVp6?=
- =?utf-8?B?bVErbXZlY2JhM2ZzR256aGxwUnd1cGU0dzV4c0Y3anRqU3JzVHNnRW1tOTJh?=
- =?utf-8?B?Vk9FYkNMeXIvN1Y1Sk9jYytscjl2SkVkS3JTSkJMZTFOZEdWbU55NFJYdGtS?=
- =?utf-8?B?TGxsVlZRS3IvRVdWOU4rTitKSVo5WktSQlVmYmFLNHF2UDVMQXMreVdDemVF?=
- =?utf-8?B?MUVzUTZuTTFZeHVKUC84MzZzSC9WY3czY28rVHk5dTRzbzdRRE14aVE5RSs2?=
- =?utf-8?B?UW83cCtLdHVEb3MzU0VYU25ZWk9EQmozKzI5YjFYK0lDT0c1UUlkcGVxQmRK?=
- =?utf-8?B?VGVDbHhXTWhLQUZDQkViVXhnK0IrbURGNVhaaWhQajJJREJZb2g4ZVpkZkVp?=
- =?utf-8?B?R3Y4cGxQS0JHN1BjdWxoUytYREpWd24xWHorUndZd3pJaWV6Y0sreUZ1dzZX?=
- =?utf-8?B?K05YeXpaR2tUMEpJeVlpSFU4SGZ3dlpVc3M4bCtxMGhGclc0VWFiMzVSbmg2?=
- =?utf-8?B?SytBOERmb1dTQ0c3SDc0RG9BSTNjTVpMcFRJTUpPUXdtMmNmOG9SOGJYcnpC?=
- =?utf-8?Q?i/s9byksJ6h9wa5Z7x?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5cc16b50-6f73-4179-82f4-08df56dabc8a
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 16:29:17.8057
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: o1RZGxTtK4VtvOxhHOKQzJmsk2HgJqRF2JSyuOqFlqkl7k76uqT7+cbaZ8/mCHXX
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8774
 
-Hi Reinette,
+On Thu, 2026-10-29 at 23:08 +0000, Kyle Pepper wrote:
+> The TP-Link UB500 (2357:0604) reports a 27-byte LE ACL packet length
+> and
+> eight LE packets, although its reported maximum LE TX data length is
+> 251 bytes. The small HCI packet length fragments ASHA audio packets.
+> Direct controller testing received 251-byte LE HCI packets intact.
+>=20
+> Set the host LE ACL MTU to the reported maximum after initialization
+> for
+> the observed 27/eight/eight-available/251 reports. Skip other reports
+> without failing controller initialization.
+>=20
+> Keep the controller-reported packet count and available credits
+> unchanged
+> so transfers can use all eight credits. Leave BR/EDR accounting
+> unchanged.
+>=20
+> Assisted-by: LLM
+> Signed-off-by: Kyle Pepper <cochcoder@proton.me>
+> ---
+> v5:
+> - Keep the reported eight LE packet credits instead of reducing them
+> to
+> =C2=A0 one, addressing Luiz's throughput concern.
+> - Keep automatic MTU selection and nonfatal handling of mismatched
+> reports.
+>=20
+> Matched 60-second single-N8 playback tests on the UB500 passed at
+> host MTU
+> 167/eight and 251/eight, with CLEAR listening and verified stock
+> restoration
+> between tests. The control had 3,236 complete audio SDUs and
+> 3,262/3,262 HCI
+> completions; the 251-byte setting had 3,234 SDUs and 3,260/3,260
+> completions.
+> Both used whole 167-byte HCI audio packets, reached three outstanding
+> packets,
+> returned all credits and had no socket EAGAIN or disconnection.
+> PipeWire's
+> actual SO_SNDBUF stayed 4608. Tests used the exact callback ported to
+> the
+> Arch-based ASHA 7.2.9 kernel; fresh upstream object builds run before
+> sending.
+>=20
+> An earlier 251/eight trial sounded clear but stalled after about 40
+> seconds
+> of audio transmission and ended with HCI Connection Timeout (0x08),
+> with seven
+> completions pending. Restoration succeeded. Its cause remains
+> unexplained;
+> the successful comparison does not erase that failure.
+>=20
+> These are normal single-CI playback results. They do not establish
+> eight
+> physical 251-byte slots, mixed BR/EDR+LE capacity, bilateral
+> recovery,
+> exceptional congestion behavior, other firmware or long-duration
+> reliability.
+>=20
+> =C2=A0drivers/bluetooth/btusb_main.c | 16 ++++++++++++++++
+> =C2=A01 file changed, 16 insertions(+)
+>=20
+>=20
+> base-commit: 1081a6ef8f1e0661fd52eb3f878691b0b96cdff9
+>=20
+> diff --git a/drivers/bluetooth/btusb_main.c
+> b/drivers/bluetooth/btusb_main.c
+> index 92a78a7e6..9cc3dd240 100644
+> --- a/drivers/bluetooth/btusb_main.c
+> +++ b/drivers/bluetooth/btusb_main.c
+> @@ -2972,6 +2972,19 @@ static int btusb_setup_realtek(struct hci_dev
+> *hdev)
+> =C2=A0=09return ret;
+> =C2=A0}
+> =C2=A0
+> +static int btusb_ub500_post_init(struct hci_dev *hdev)
+> +{
+> +=09if (hdev->le_mtu !=3D 27 ||
+> +=09=C2=A0=C2=A0=C2=A0 hdev->le_pkts !=3D 8 || hdev->le_cnt !=3D 8 ||
+> +=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len !=3D 251)
+> +=09=09return 0;
+> +
+> +=09bt_dev_info(hdev, "LE ACL MTU 27 -> %u; LE packets 8
+> unchanged",
+> +=09=09=C2=A0=C2=A0=C2=A0 hdev->le_max_tx_len);
+> +=09hdev->le_mtu =3D hdev->le_max_tx_len;
+> +=09return 0;
+> +}
+> +
+> =C2=A0static int btusb_recv_event_realtek(struct hci_dev *hdev, struct
+> sk_buff *skb)
+> =C2=A0{
+> =C2=A0=09if (skb->len >=3D HCI_EVENT_HDR_SIZE + 1 &&
+> @@ -4715,6 +4728,9 @@ static int btusb_probe(struct usb_interface
+> *intf,
+> =C2=A0=09=C2=A0=C2=A0=C2=A0 (id->driver_info & BTUSB_REALTEK)) {
+> =C2=A0=09=09btrtl_set_driver_name(hdev, btusb_driver.name);
+> =C2=A0=09=09hdev->setup =3D btusb_setup_realtek;
+> +=09=09if (le16_to_cpu(data->udev->descriptor.idVendor) =3D=3D
+> 0x2357 &&
+> +=09=09=C2=A0=C2=A0=C2=A0 le16_to_cpu(data->udev->descriptor.idProduct) =
+=3D=3D
+> 0x0604)
+> +=09=09=09hdev->post_init =3D btusb_ub500_post_init;
+> =C2=A0=09=09hdev->shutdown =3D btrtl_shutdown_realtek;
+> =C2=A0=09=09hdev->reset =3D btusb_rtl_reset;
+> =C2=A0=09=09hdev->hw_error =3D btusb_rtl_hw_error;
 
-On 12/9/2026 5:08 PM, Reinette Chatre wrote:
-> Hi Babu,
-> 
-> On 12/9/26 10:06 AM, Babu Moger wrote:
->> On 12/7/26 21:47, Reinette Chatre wrote:
->>> On 12/2/26 9:14 AM, Babu Moger wrote:
->>>> On 12/2/26 09:31, Babu Moger wrote:
->>>>> On 11/19/26 23:04, Reinette Chatre wrote:
-> ...
->>>>>
->>>>> Also, I was expecting the x86 msr_update implementation to be converted into a generic handler, as we discussed earlier:
->>>>>
->>>>> https://lore.kernel.org/lkml/6e440b7f-66db-4c4e-a6ac-2cb418739bad@amd.com/
->>>>>
->>>>> Do you have any plans to address that in this series?
->>>
->>> oh - that feedback did not land as intended. I intended my feedback to be a suggestion
->>> how to solve the problem you presented, not an offer to do that for you.
->>>
->>> You and Chenyu may want to compare notes here since based on one of his
->>> fixups sent in response to RFC v2 he clearly is planning changes in this area
->>> (notice the "hw_update" instead of "msr_update" in support of the MMIO requirements)
->>>
->>>      https://lore.kernel.org/lkml/aoSCMZs-gwu2LTdc@three-body/
->>
->> Yes. I see that.
->>
->> https://lore.kernel.org/lkml/698e1e2d342df6e726cd5b5952923cecbd94c805.1785680802.git.yu.c.chen@intel.com/
->>
->> It appears to rename the handler and follow the rdt_ctrl_update() flow.
->>
->> My case is a bit different, as I need to modify the entire flow.
->>
->> https://lore.kernel.org/lkml/a2a06bd290e68f902be9e7cc3ad35f0a2211b950.1776980182.git.babu.moger@amd.com/
-> 
-> I did not imply that you can copy Chenyu's code but instead that there is
-> already similar work in progress where a single architecture needs to support
-> different mechanisms to interact with the hardware. Chenyu is adding an MMIO
-> mechanism and you will add another.
+Hi Kyle,
 
-Sounds good.
+I tested v5 on a UB500 with a binaural pair (Cochlear Nucleus 7 left,
+Nucleus 8 right). On the host side the patch does what it says, but
+with this unit the audio did not come through clean, so I cannot give
+a Tested-by. Details below in case they help.
 
->>>>> I haven't ported my GLBE code on top of this series yet. I'll let you know if I encounter any issues, but from what I've seen so far, the porting effort looks fairly straightforward looking at the sample code.
->>>>
->>>> I ported the patches on to of your series.
->>>>
->>>> One question about the naming:
->>>>
->>>> User interacts with the supported controls via the schemata file. The schema name of a control is constructed as:
->>>> <resource>_<resource_scope><control_scope>_<control name>,
->>>> <control_scope> is dropped when resource_scope == control_scope.
->>>>
->>>> For GLBE, the naming would be something like:
->>>>
->>>> MB_L3NODE_GLOBAL if the control scope is NODE
->>>> MB_L3SYSTEM_GLOBAL if the control scope is SYSTEM
->>>>
->>>> Is that the expected naming convention?
->>>>
->>>
->>> What does the "GLOBAL" signify? It looks like a scope? Since the control name already
->>> contains "L3" and NODE/SYSTEM scope that makes it clear what the resource and control scope is
->>> ... what does the third "global" scope signify?
->>
->> "GLOBAL" is the control name here, just like "MIN" or "MAX".
->>
->> I chose  "GLOBAL" because the feature is called Global Bandwidth Enforcement (GLBE).
-> 
-> This sounds like the AMD marketing name as opposed to reflecting a property of the
-> resource self? What if another architecture comes along with the same feature and calls it
-> "Universal Bandwidth Enforcement"? resctrl fs is not a place for architecture specific
-> terms but instead aims to provide terms that reflects what the control _actually_ does.
-> What does "global" signify? Could you also please consider my question above?
-> Since the control name already contains _two_ scopes (L3 + NODE/SYSTEM), "global" reads
-> as a third scope that I find unnecessary and confusing.
+Setup: Fedora 45, Linux 7.3.8 with btusb rebuilt with v5 (and my
+bluetooth.ko with the ident-0 fix and a CE length of 3.75 ms), BlueZ
+5.88, PipeWire 1.6.12 with the ASHA code of master and !3234. The
+UB500 was on a USB extension cable about 30 cm from my head, RSSI
+-50..-56 dBm. The internal AX210 was powered off. The same devices on
+the AX210 run at 50 packets/s per side with clean audio.
 
-AMD's MB control has traditionally operated at L3 scope. However, 
-customers sometimes run workloads at NODE scope and other times at 
-system scope. Managing bandwidth controls at the L3 scope for these 
-workloads can be cumbersome. Therefore, users requested controls at a 
-higher scope to better align with their workloads. That is why it is 
-call it "Global" here (meaning either NODE or system wide scope).
+Controller: RTL8761BU, fw 0xdfc6d922. LE Read Buffer Size returned
+27 x 8 and LE Read Maximum Data Length 251/251, so the patch applied:
+"hci1: LE ACL MTU 27 -> 251; LE packets 8 unchanged".
 
-We are fine with using either MB_L3NODE or MB_L3SYSTEM, depending on how 
-MB is configured on the system.
+Results (btmon, bpftrace on the L2CAP credits, listening):
 
-Now, I am wondering what changes I need to make to my code in [1] to 
-have the control appear as MB_L3NODE.
+1. N7 + N8: every audio packet went out as one 167-byte ACL packet,
+   so no fragmentation any more. The N8 dropped with 0x08 one second
+   after the stream started. It was still on LE 1M, the same case as
+   the first-stream failure I described in PipeWire !3234, so not
+   related to this patch. The N7 ran at 50 packets/s with 50
+   completions and 50 credits returned per second, but I heard only
+   noise on that side.
 
-[1] 
-https://lore.kernel.org/lkml/849ea1c6-3371-4dce-b8ed-b4383ee7d1a0@amd.com/
+2. N7 alone (1M, it has no 2M): 50/50/50 for the whole test, no
+   expired packets, no EAGAIN. Speech was audible but very metallic.
 
-> 
-> I understand "GLBE" to control _exactly_ the same resource as the existing MB control
-> with the only change being that the user sets control values on a collection of
-> L3 QoS domains.
-> 
->>> I expected the controls to just be named "MB_L3NODE" and "MB_L3SYSTEM" as
->>> highlighted on slide 5 of
->>> https://lpc.events/event/20/contributions/2368/attachments/2066/4625/resctrl_2026_combined.pdf
->>>
->>> I understood from your message
->>>
->>>      https://lore.kernel.org/lkml/9f5c1a72-90cf-44e4-a269-7bdbd0c923b8@amd.com/
->>>
->>> that you agreed to this?
->>
->>
->> Yes, that's right. I may have missed something while porting GLBE on top of your series.
-> 
-> There indeed seems to be a misunderstanding. From your answer I understood that
-> you agreed to MB_L3NODE and MB_L3SYSTEM. Do controls with such names encounter issues?
+3. N8 alone, moved to 2M by hand with LE Set PHY before playing: no
+   disconnection, but only 30-34 packets/s were sent and completed
+   (every third packet expired in PipeWire), and the N8 returned 45-51
+   credits per second, about 1.5 credits per packet sent. On the AX210
+   credits always equal packets. Audio: a little noise, then silence.
 
-There is no issue with the naming itself. The only requirement is that 
-the control name and the schemata name must match.
+Also, with the UB500 the second LE connection did not come up while
+the first was active: the N8 stayed in LE Create Connection
+indefinitely while the N7 was connected, and connected as soon as I
+blocked the N7.
 
-$cat schemata
-             SMBA:0=8192;1=8192;2=8192;3=8192
-               MB:0=8192;1=8192;2=8192;3=8192
-MB_L3NODE_GLOBAL:0=4096;1=4096
-               L3:0=ffff;1=ffff;2=ffff;3=ffff
+So the link layer looks healthy and the host no longer fragments, but
+what reaches the devices seems damaged, and the N8 counts more L2CAP
+PDUs than were sent. This would fit the firmware still using 27-byte
+LE buffers for host data. I cannot see the air side, so that is only a
+guess. With more than one packet in flight, consecutive packets would
+then overwrite each other, which could explain why two devices were
+worse than one. Your single-N8 runs sounded clear, so firmware version
+or the number of packets in flight might make the difference. Your
+earlier 40-second stall may be the same thing.
 
+Differences from your setup that could matter: my host sets a channel
+classification (14 data channels) and a CE length of 3.75 ms, and my
+BlueZ does not request 2M. I can repeat the tests without these, or
+with a debug build if you have one, and I can share the captures.
 
-Thanks
-Babu
+Thanks,
 
-
+Andrea
