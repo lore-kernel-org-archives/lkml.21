@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927141;
-	b=po1C2/H+uhzTwDbV6+SajzAUbEDxopCcFiXBR9DJB0sim+5MkcuX3KlGjWpJnqqhCpxS
-	 SeELES8dTWQYbG1rUwOBWPC6h8DJKlUXsP8ivazOSOYINxMtMJ1OL88cWZGbiBZYW5vAH
-	 nvKqn8XNpfLPj5tAjb2kuCIfCKRCj+YgDWCV23Semiy5opE2KQsi/EIgw3w9l76/pVBeF
-	 KZkEkg+2WHUcPhptUSXYmyoKfTZczMwhJQHtVa0Wl+SE2t20UdNwwaxprHtQ/mxm+wXmz
-	 mFLx+3I3RJMalHSPg6B7/lcHNjA0qd4tniQf7FtpHUDm6PDhDyHQ/dklW/iuFfZPI1Q==
+	t=1796927143;
+	b=KV9xNoUupTkXjGkE/3py8sC3nexr0brIyYo11YqLOxQGFo7yTCFaeyRPJOWzEheA3tEh
+	 whhBV4aGQ3IAnvZQm7qnFeJM0a8FI1VEeUcyvMj7uNnF0EtejUNeQ+bKPfSFzRUZZLR+u
+	 3iH33F+I9h668EumtweodErS0G5/hhry9W8UlpSz3LHpMHEOyc0Sy3kG78c4MWxcuOnPb
+	 KsmPxT5APJc6ACSxFmpm+ZmqIN307z+71Kky3SsdmdW/BfU5effcNItx7aHK/ITeokddB
+	 8pgo4A2c6hwu8L6PIzG/kVEnW41/69IJidDi84z2gStcdbUtK43p37sUCoctBGRHqeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927143;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=TKZPW8cNNwDAgTHaStY+QU9r3fTZR/2Glf5GZrsgTdQ=;
-	b=kcjT4y9fiRzatqd8RwB6QfUzdTJGLH5MdvOWiOTDArLXjqsaapqJsEkM6yXq1V6WCWDT
-	 h1RkeUiRfmigUkNJgekopbWDownC4Fpdg9CL0vKh1ay0D8iKIzZsf04TuSLR+VpYs0sUV
-	 O3WIfv6v+nxQKKeFnbAy7i+U3MOmVXdvrVwlVjAqh/ziBvGxnBnm9f/glnuWOk17MZxiA
-	 WaQbdViLdoB8MMA0MSP5+LMTgMsKScRrBFHjsGegtKoXNw1QSZ4m2lGHNrzzDcVY3UJqM
-	 DG3mdNkqzZBHC99p6yR0GsB43Z8eaJfxQEYxoiTffgfaOsRGd4wpyL5Cy7TFwHVaA/Q==
+	bh=Ie80mRMlO9p/R10g5g1Wp28ylLshQkFFBwfEgZQX6Jo=;
+	b=dsmMFHPujvV+0Dab4XUiVLpnofBKMmCW4d050s967e/+/N9Q8pVceavSbxt+yo+RA9+R
+	 ZL6JTnYXrowwYYppGe5xcnxROCeI7cQaNhvk8DurGM0wsSiHZ0J9esuu9Knzk2UJI7oj1
+	 wdl5mAwwpxh5XaqPT8ut5NFyAHO3U02eLKlzhEqKpyC8Jg2YhLMWDqXXq1cYHV5MwnVec
+	 vwFHN3WtETbwxj1iSOyiAWc2sOpaN2KWUmp3vgqdEtgg1CwTMvfsU1zARoJFKKwV1sYHU
+	 1r2Hr4n/Kr90+qoAVCBLv8OYfskUrTbAkwHzAqkSektKEN9Y7fV5IQmSgrmGShIAM2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRgRCJaP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbzQFtQx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C91DB606A33E;
-	Thu, 10 Dec 2026 18:25:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CB0606A33F;
+	Thu, 10 Dec 2026 18:25:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRgRCJaP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1553C1F00A15;
-	Thu, 10 Dec 2026 18:25:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lbzQFtQx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EDE1F00A10;
+	Thu, 10 Dec 2026 18:25:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796927141;
-	bh=TKZPW8cNNwDAgTHaStY+QU9r3fTZR/2Glf5GZrsgTdQ=;
+	s=k20260515; t=1796927143;
+	bh=Ie80mRMlO9p/R10g5g1Wp28ylLshQkFFBwfEgZQX6Jo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=kRgRCJaP4mHhm1SpnCR+kO/7aVmc2DofYfZwdmWnHa00Y0GrQXQhywei1vM39/d0C
-	 j3ufEThixOqWtO4xfXZ6Bw4bg8rIZErrDWHibxsxo8FmQLsHcCqtIIIIj2vf1twJnD
-	 SrdI4Em8pJ0RAN/JxxH308ZfN0RcMFwRFqmX2oAqmq86f3+RtJjeYeyRiQI+2N3PpV
-	 BUhAd76KjA+AsjGtob7btMjM/8HoRh7tJaQfYvalMQYL3znxIKTA7FW1h4rAiOKn2i
-	 Hd8BB8dHon4essVUlBvE9kq9m/bFTnn/PiSnyfc8LrhRm6nu8NHpnGtp3CaCdlpftJ
-	 qvvhloDYsyhpA==
+	b=lbzQFtQxuey7s/4MWf7iWIx7lIzjgMwcLweaSZW/L3Smiwy304SSnrpbLC3q8NLj0
+	 1Eo9UwMhyysk0TluHGKWX8pmpGI9YWUfG3eQb3HurDPJBQhtr1a0sOHvHf66B+dBLE
+	 TacQXrEeOw8QCRX1cRqF2eV8b/2kWwBIYTl7ZASQLTxQMPpCyuPp7gVelNZPUftbz0
+	 OJza32v3VCSvrkoVpqNj00ptXFih2JxKuiUBn6SbVEo/olz9MxAt8mn4vwj0dQq8Q1
+	 b4TmFrmrY5roQF2M/2+ckjWQFeMG7c0FN2+6KcwL1MSTc6ATHFamYIFgfFVpAlq3Ih
+	 i4A2tK7Spx3FQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,62 +51,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 5/9] regulator: tps65910: Fix OOB read and bit shift
- in external sleep config
+Subject: Re: [PATCH v2 8/9] regulator: of: Guard against NULL device_node
+ in of_regulator_bulk_get_all()
 From: Mark Brown <broonie@kernel.org>
 To: Lee Jones <lee@kernel.org>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Graeme Gregory <gg@slimlogic.co.uk>, 
- Eduardo Candelaria <jedu@slimlogic.co.uk>, 
- Markus Schneider-Pargmann <msp@baylibre.com>, linux-omap@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261210145513.2606807-6-lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Alexey Charkov <alchark@flipper.net>, Rajendra Nayak <rnayak@ti.com>, 
+ Corentin Labbe <clabbe@baylibre.com>, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261210145513.2606807-9-lee@kernel.org>
 References: <20261210145513.2606807-1-lee@kernel.org>
- <20261210145513.2606807-6-lee@kernel.org>
+ <20261210145513.2606807-9-lee@kernel.org>
 Date: Thu, 10 Dec 2026 18:25:25 +0000
-Message-Id: <179692712518.176092.5527357974438801090.b4-review@b4>
+Message-Id: <179692712518.176092.10770941563448119902.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1383; i=broonie@kernel.org;
- h=from:subject:message-id; bh=SksoJWWkKKmKSAeGZO7wxz4OGFy8A/MOgCvgZqzrzKE=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKl3k17Pa9jd37z6WMc+0VfHJHVOZUSmSkUbFK5oPl3m
- 1xVD49NRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACailsnIsPn6San7UzfO3Ww5
- p/a0sUkJd/n1pd2Zr87bP54f1mTH3c7wv/jSwT6D8o1nrG8u/aq94ODLPRGfs35xXdqsu/WPya4
- 1eTwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1238; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=B05k62LqJtln44xthZ2v17mvSEbuOBzBQvNsD/b7JaM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKl3k1boSX+Jk3IfqvGzmBZrhi2E22B387WzH5X7/xnt
+ tp6WWvljlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEykrZ7hrxyX/tFjkZcV5R90
+ T0o53y5YUi28PZ73xdGmeyvWibpxWTMyLCtyVLFU/Gyl0TmfJ+aiivcs34sn2/7cv/+BjeM3Y8p
+ BJgA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-> tps65910_regs contains 14 regulators including VBB at index 13, whereas
-> tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
-> and tps65910_shutdown() iterate up to pmic->num_regulators and index
-> pmic->ext_sleep_control[id] out of bounds for VBB.
+> of_regulator_bulk_get_all() passes np straight into
+> for_each_property_of_node(), which dereferences np->properties without
+> checking for NULL.  Callers passing dev_of_node(dev) on non-DT devices
+> therefore crash with a NULL pointer dereference.
 > 
-> In addition, unsupported rails such as VRTC use 0, which collides with
-> VMMC and LDO6 (offset 0, bit 0), and computing
-> (1 << pmic->ext_sleep_control[id] & 0xFF) shifts by more than 31 bits
-> whenever regs_offs is non-zero because << binds tighter than &.
+> Return 0 immediately when np is NULL, matching the !CONFIG_OF stub and
+> the empty-supply case.
 > 
-> Introduce EXT_CONTROL_REG_NONE as a distinct sentinel for rails without
-> external sleep control (VRTC and VBB), add BUILD_BUG_ON() array-size
-> checks, return early in tps65910_set_ext_sleep_config() for unsupported
-> rails, and use BIT(pmic->ext_sleep_control[id] & 0xFF) for bit_pos.
-
-> @@ -822,10 +824,16 @@ static int tps65910_set_ext_sleep_config(struct tps65910_reg *pmic,
->  		int id, int ext_sleep_config)
->  {
->  	struct tps65910 *mfd = pmic->mfd;
-> -	u8 regoffs = (pmic->ext_sleep_control[id] >> 8) & 0xFF;
-> -	u8 bit_pos = (1 << pmic->ext_sleep_control[id] & 0xFF);
-> +	u8 regoffs;
-> +	u8 bit_pos;
->  	int ret;
+> Fixes: 27b9ecc7a9ba ("regulator: Add of_regulator_bulk_get_all")
+> Closes: https://sashiko.dev/#/bug/linux-626e95b1-6ae0-438b-95b4-b7a96b2fd27e
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/regulator/of_regulator.c | 3 +++
+>  1 file changed, 3 insertions(+)
+>
+> diff --git a/drivers/regulator/of_regulator.c b/drivers/regulator/of_regulator.c
+> index 81d4f8b6458b..0a316ccefaa9 100644
+> --- a/drivers/regulator/of_regulator.c
+> +++ b/drivers/regulator/of_regulator.c
+> @@ -947,6 +947,9 @@ int of_regulator_bulk_get_all(struct device *dev, struct device_node *np,
+>  	char *names;
+>  	int i, n = 0, ret;
 >  
-> +	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE)
+> +	if (!np)
 > +		return 0;
 
-This silently accepts invalid DTs rather than complaining about them.
+We need to initialise np, on success the consumer owns it and should
+free it but with this change it's just an uninitialised value.
 
 -- 
 Mark Brown <broonie@kernel.org>
