@@ -1,52 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796902157;
-	b=cmujAE7yXZUfH9fsvkRhKGG1P9PAMmbUpLUHLG/+3sH7FcyGhEXe+taSsoqqrsPXHCT/
-	 k65vX9aJ2dpyHKFFZTlFc2vJWDtW4nquvhwFpRe6CBIKezK1im31MXOxNGhkxP5FLngfd
-	 am6XKslauv1EhZr9iaHSYeU/UtCYXFZzsg3nxt2RSnfmroyb2bsvQcb7hKK8gPP37jDVH
-	 QXlHcRCpU775kDgL/wK2nE9WQKY5BkbBtj9JbYCCGvvBhX20st/TRJRrOwgeYW7psdH18
-	 Sick3Ml+/69SR41OC/xoRLzC3jYRuEadBJUYha3kJeXd3Z875iPj69D/b95oa7xBmNA==
+	t=1796902205;
+	b=NAMQNnP04ttBMr0bERxKW5ztR3DlAvD5arHJTT7/PF8/K67qDF4LSqS+2XWrMviqeTwx
+	 uM8qUaSPivctrr6zOnaahgYk7R4dlDxVv0qNgAZX0HxNCn3eXtQ9qhWUhPhdZbLiuUuIN
+	 k8eVw1SrX7b5nA9uLZFpjiDqCzZkxTitWu/peROdgx8fxlurhpOQ+gR1AM3mYgsM4vOK6
+	 qMQRoGCcPOn7zozcU9CnfzSWMgbbFhdJCCxif2Fupw2M6QWNdlg9MBavPuESGBwTkREOA
+	 hisKk/6vC+/wlX2OtZw++iutGK9sBdQOtQQeWPsmCVo5PUC57Nl8vH0a7G7+PSNyw7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902157;
-	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:Subject:Date:
-	 Message-Id:Mime-Version:To:Cc:From:X-Lms-Return-Path:X-Mailer:
-	 X-Original-From:Content-Type;
-	bh=TucbHqr/CWefoM7huDlGG8uuBwFzdRfj++M895Hfnig=;
-	b=kncWDsdNKjJgSnAIsDaatjOw1jLRCVIRnTU1m6HZsFC+ivy8NJiZ+Vk+d0NsT2N9JDzN
-	 3HWgPHbwZXpTa1auI2wVlspvpblqNXf30ProP37HGk0Yd9YgPLwKHVnpedm+gMh2ddwJH
-	 RRWb/LWaveVB6UUNgAYNSzYkNn2cg/FXcvSwCY6QJAnlWH2eIdJyyY+27D7S/8Cw327BE
-	 AFWbcBFwByoTOEbRKAOmTBlmjbts9CCTwqQjYlJcwf2C9mQn7lM3VbW2gBK9aEf5Acs7C
-	 uYeE02GNV5ZW8ejiDbVp2uwZSHq7r9XwGEPYAmhsKcRUVuwxLWmG8WwFoYkbG7TjkSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902205;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
+	b=pt0AvGrMBHioSSsrBDdMc8E7JApXdvznB/4oIDAeprcbKk9vjlMsc4GT54hCVzsH4auO
+	 vjOuAx/13jXXklttFN/laMTgH59MT08FhQnVCHb0oZxn/qXJLSSe7+lGeWegD/DW6U3hH
+	 XOk4Kl+sZ3hln6FmKzhTEa4aU7GLYQA40tA0HRb+2lhcHyl3SE2ruVoCb5/5LlC/3nNex
+	 uy0PdqJ2ljCkmXhnkEizLvRmUu06Zdfkdvzk5FCU7DBVe08RyYCVEfy7WtOrNmO52TVLt
+	 BCZx5FEnF647+615MqQEig3fRMlFD++B+DKK4XHld9ceamyiV8ao/RRxFrZdsuKhIoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jaQGbESD;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ACDC606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ACDC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5093A606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:30:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5093A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=jaQGbESD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796902150; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=TucbHqr/CWefoM7huDlGG8uuBwFzdRfj++M895Hfnig=;
- b=jaQGbESDxIk12MYhfUwY/ozxKbm/f2/MW4kfLNE3IFEpmkpYfpl/H2gTL3JbTtnrWcfJ2n
- 0/BS9xUniwPQsAq024zXsbzMXFfLQJ5wVGKDM0o+kSY0igSd7DwkroW+g7lUkQHM3K9TL+
- IaMtg1pmmF5pYmABeZA3wCIIClbYPl++EIs81WBS3bekUQKXHilCIt1d1u/kg7dm0JlEIA
- FWORAwSO2jP75WMJ6/H91sbx4SyYTDgAV2EgOxe7RYNHjisvZZFnWcA01EllgcpAEs7NJ4
- RLCwzkCqFvIlfqqD9wmomqwQj5DR9XuYGy3Q2shmMNsmLeN138qzvQkvtrEilA==
-Content-Transfer-Encoding: 7bit
-Subject: [PATCH] scsi: scsi_debug: check device type for leaf commands
-Date: Thu, 10 Dec 2026 19:28:30 +0800
-Message-Id: <20261210112830.87485-1-zhaogongyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PXkHX5Zs
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 9BFAB1A1A10;
+	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6599A604ED;
+	Thu, 10 Dec 2026 11:30:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 428B811ED1A1E;
+	Thu, 10 Dec 2026 12:29:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796902195; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=zCTL3IAiIEPSUZ8h0ypLRxyTXpwZgODrfN2U5uhsg10=;
+	b=PXkHX5ZsYyIZjDHSDPxy/eeS4RjM3n3/oIkrbJt0GDA+sosrGlOgv9pQQp5tHqN6pLUaE1
+	r/LgVhADhDWO3Za/j8iFQrDUMKIkW+2yFMR1rFkW/0lFsUKUDg2SzNmDSMLNa+94AF7j/1
+	Dn0KnOz8ojV2kF5dYR0MM9vjvxrzy6lJm33rga1N73G5dCIbqido74gBzmSAxTcWp0efw1
+	OBIESRVY/HVQmPm6tlAOS2FiqWiQ5HdLPCJHZlMO5AzrUyLK8AZ3OL8QTSbi+zQ9gzjt3V
+	0IkLHw5OBZC5cQXs2uvdP+Mvny2N8HONqQ/FNtPZLsl+X3bI0vcKv/3OxJq6mg==
+Date: Thu, 10 Dec 2026 12:29:40 +0100
+From: Herve Codina <herve.codina@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>, Rob Herring <robh@kernel.org>, Saravana
+ Kannan <saravanak@kernel.org>, Geert Uytterhoeven
+ <geert+renesas@glider.be>, Kalle Niemi <kaleposti@gmail.com>, Matti
+ Vaittinen <mazziesaccount@gmail.com>, Aaro Koskinen <aaro.koskinen@iki.fi>,
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman
+ <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, Tony Lindgren
+ <tony@atomide.com>, Russell King <linux@armlinux.org.uk>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+ <johan@kernel.org>
+Cc: linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ driver-core@lists.linux.dev, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Allan Nielsen <allan.nielsen@microchip.com>,
+ Horatiu Vultur <horatiu.vultur@microchip.com>, Daniel Machon
+ <daniel.machon@microchip.com>, Steen Hegelund
+ <steen.hegelund@microchip.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v11 0/5] lan966x pci device: Add support for SFPs,
+ simple-bus part
+Message-ID: <20261210122940.270dd2c3@bootlin.com>
+In-Reply-To: <20261119113758.603074-1-herve.codina@bootlin.com>
+References: <20261119113758.603074-1-herve.codina@bootlin.com>
+Organization: Bootlin
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,51 +85,137 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-To: <James.Bottomley@HansenPartnership.com>, <mkp@kernel.org>
-Cc: <linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<Kai.Makisara@kolumbus.fi>, <jmeneghi@redhat.com>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b1a8d05+59b420+vger.kernel.org+zhaogongyi@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-scsi_debug_queuecommand() checks the device-type mask for opcodes with
-attached definitions, but skips it for leaf entries. A FORMAT MEDIUM
-command sent to a disk therefore reaches partition_tape() with a NULL
-tape_blocks[0] pointer:
+Hi Rob, Saravana, Rafael, Danilo, Johan, Greg,
 
-  scsi_debug_queuecommand() -> resp_format_medium() -> partition_tape()
+I didn't receive any feedback on this patch.
 
-Check the mask for leaf entries and return INVALID OPCODE when it does
-not match the device type. This also covers other device-specific leaf
-commands.
+Is there anything I can do to move forward?
 
-Fixes: 23f4e82bb9eb ("scsi: scsi_debug: Add support for partitioning the tape")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
- drivers/scsi/scsi_debug.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Best regards,
+Hervé
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index c5c4312e23aac..d1108f82ea97f 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -9749,7 +9749,10 @@ static enum scsi_qc_status scsi_debug_queuecommand(struct Scsi_Host *shost,
- 				mk_sense_invalid_opcode(scp);
- 			goto check_cond;
- 		}
--	}	/* else (when na==0) we assume the oip is a match */
-+	} else if ((devsel & oip->devsel) == 0) {
-+		mk_sense_invalid_opcode(scp);
-+		goto check_cond;
-+	}
- 	flags = oip->flags;
- 	if (unlikely(F_INV_OP & flags)) {
- 		mk_sense_invalid_opcode(scp);
+On Thu, 19 Nov 2026 12:37:51 +0100
+Herve Codina <herve.codina@bootlin.com> wrote:
 
-base-commit: aa4c3f7f1c683cbe2da332774e439376d651faa0
+> Hi,
+> 
+> Previously, I sent a big picture series adding support for SFP ports
+> available on the LAN966x PCI device [0].
+> 
+> In this series patches touch several parts and sub-system in the kernel.
+> Reviews have be done and it makes sense to split the series and send
+> parts separately.
+> 
+> This current series is the extraction of patches related to the
+> simple-bus driver. It has to be seen as a continuation of the big
+> picture series but related to this specific simple-bus part.
+> 
+> Patch 1 fixes an already existing issue reported by Sashiko.
+> Patch 2 removes the no more useful remove() function.
+> 
+> Patch 3 depopulates devices populated at probe() when the driver is
+> unbound.
+> 
+> Patch 4 prepares TI OMAP bus-only devices to be populated by the
+> simple-pm-bus probe().
+> 
+> Patch 5 makes the simple-bus driver compatible with fw_devlink
+> expectation consisting in creating its child devices at probe.
+> 
+> [0] https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> 
+> Best regards,
+> Hervé
+> 
+> Changes:
+> 
+> v10 -> v11
+>   v10: https://lore.kernel.org/all/20261119110014.582363-6-herve.codina@bootlin.com/
+> 
+>   - Patches 1..4
+>     No change
+> 
+>   - Patch 5
+>     Fix commit mentioned in Fixes tag.
+> 
+> v9 -> v10
+>   v9: https://lore.kernel.org/all/20261109140916.90625-1-herve.codina@bootlin.com/
+> 
+>   - Patches 1..3
+>     No change
+> 
+>   - Patch 4 (new patch in v10)
+>     Prepares TI OMAP bus-only devices to be populated by the
+>     simple-pm-bus probe(). This fixes an issue reported by Sashiko
+>     related auxdata lookup table dropped in simple_pm_bus_probe().
+> 
+>   - Patch 5 (patch 4 in v9)
+>     Use of_platform_default_populate() instead of of_platform_populate()
+>     for bus-only devices to fix the 'unpopulated grandchildren in
+>     simple_pm_bus_populate()' issue reported by Sashiko.
+>     Add Fixes tag.
+> 
+> v8 -> v9
+>   v8: https://lore.kernel.org/all/20260630102717.413501-1-herve.codina@bootlin.com/
+> 
+>   Rebase on top of v7.4-rc1
+> 
+>   - Patch 1 (new patch in v9)
+>     Fix an issue reported by Sashiko related to possible inconsistencies
+>     between operations done at probe() and the ones done at remove().
+> 
+>   - Patch 2 (new patch in v9)
+>     Fully remove the remove() function.
+> 
+>   - Patch 3
+>     Changed the way depopulate is performed and use devres feature.
+>     Took into account a pm_runtime possible issue (reported by Sashiko)
+>     related to async pm_request_idle() triggered when all child devices
+>     are removed from the bus.
+> 
+>   - Patch 4
+>     Use devres feature.
+> 
+> v7 -> v8
+>   v7: https://lore.kernel.org/all/20260511155902.34534-1-herve.codina@bootlin.com/
+> 
+>   Rebase on top of v7.2-rc1
+>   No nother changes
+> 
+> v6 -> v7
+> 
+>   Rebase on top of v7.1-rc1
+> 
+>   - Patch 1
+>     No changes
+> 
+>   - Patch 2
+>     Fix conflict due to device_has_driver_override() introduction.
+> 
+> Older iterations:
+>   Patches 4 and 5 in the big picture series
+>   https://lore.kernel.org/all/20260325143555.451852-1-herve.codina@bootlin.com/
+> 
+> Herve Codina (5):
+>   bus: simple-pm-bus: Avoid inconsistencies between probe() and remove()
+>   bus: simple-pm-bus: Remove the remove() function
+>   bus: simple-pm-bus: Remove child devices when the bus is unbound
+>   ARM: OMAP2+: pdata-quirks: Pass auxdata for simple-bus devices
+>   bus: simple-pm-bus: Populate child nodes at probe
+> 
+>  arch/arm/mach-omap2/pdata-quirks.c |  1 +
+>  drivers/bus/simple-pm-bus.c        | 92 ++++++++++++++++++++++--------
+>  2 files changed, 70 insertions(+), 23 deletions(-)
+> 
+
+
+
 -- 
-2.39.5 (Apple Git-154)
+Hervé Codina, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
