@@ -1,55 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796943651;
-	b=2qnEpRvBn8vqs278IIK2UvdzX6Jj4Epb0VQWx9ej02xTxSash8mTPbIXD4ik1HvM/fgn
-	 gnDLEgGou4UVSTa2h89UJ85JXx2Hfo8Ea7RkjXGlocbMdPiLApSvJeX9c0QyOeaWnwdbZ
-	 A3sp7WOBxb2RVjIsczTjXA9htvbPm64mZDbaVcuf4RwTtdAEeGEu9fIXQ5raqUhbwAcbv
-	 anQDfme7iSZszqvPlLSpXrHHKg4UJe0ruWUCeaY6qSXY/JAEVegCU3C8PEJi9HpI6VPfV
-	 NtwEWxOUk7OH7MrhZK4dp9/aCvtrFtp0Pk3ZbQxktzoKxgMAlMpk0QRmDG60AnPVhgw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943651;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=esKJDKFXnb9aM1qcITHRV7qrENCHYQh/f4Il7/mnjsY=;
-	b=TSlzn9tMcrXsdR13iNdhGlWiqqATtGeOI5OVofPYSIbXCtKjhzZAuMDNQPetVX70sMLk
-	 gdqhvrAyXgXp9QIE51YuZMN0cY1YQwdN8Q0gGehz98svSP63DYJf+67ipFw8WRq7try7I
-	 2bmgNCQaE5egZUlIPaTCuITAVzmwx8VyRXFYAb0JqUxE3QmPJWami+W93hI7P2hv2vvG2
-	 VfzsEBXhNIDUkzi1MjqzQzmvNFjkVU0WCwuMyFK7kEktUFC3gBmmJpz+IuWdtokRhCnLq
-	 6S6F2lCcJM3k2S+MkqT7p9g4T+wJKlukCqzeIZCNNL2n+S4m/w3ppCondupGDWal0lg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6nypmdh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796943667;
+	b=nt5o2T9NnPM9NWKb1uKYRSMJ7Rzte2USqGnSEKZ5pFKoA5gtNVyG/OterM18m/QPTyud
+	 pJJBMGG3XgHra96JjP3IFxXamjGVmUx3yRma81kAkY4EwSyNCG+GC2YB1tjYjzi2viXHH
+	 ZgrHPXgeylU7fh2tTrQSOes3kPiwyd9eMGQ9LLyNS0I79qjUlzDotJP1Y8HOBXBpZt4N/
+	 hlNXMTWS/YVrreF/Ywh/dzaC+WPFNnn36ihMJweK72YJG5ZTrPfZuIqlFvVbjQc8PCcwr
+	 PD+5BKkx+CodTCFG/CA/CW14XVEUuSez+v3eqmREyxUbnWMWKkQF/h/AIZH9CwJftFg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943667;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
+	b=hkEfE2od9PZHQIWtxckAcY54e1X/Bqpy3skuJPDnsMB1sUwl4Gu275jaGwSUZEO6ISN/
+	 jrMbIcQ4xPH1ov571S6EDNCgcOTUytaGc6sxoz5e9vvzkM8ap7ZDhZIwX/mFwaLwA1oY5
+	 FsYliCujeVWaRign/UjdRDbl4rCvkeZBKQbgZgsM5cg0Itu70gc/Ee03s17JZoTTRCSZc
+	 eFV0/bmGMy/p7g4AeFwffga0oTffJNQ9aTOAYIWZE5l1v3cb/hLmqy/cSpNocRG8DXD2w
+	 fVFrySKBNmscIJR4jHWyaHUMx+xG7o0S0GcCLdErWrh/O3acUDbZVLQiV8EEGz0Aw3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gV+dhdiO;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QvofWVZO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B79606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5C1606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:01:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B5C1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6nypmdh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD6241F00A17
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:00:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796943650;
-	bh=esKJDKFXnb9aM1qcITHRV7qrENCHYQh/f4Il7/mnjsY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=W6nypmdhy9rPSeTf+v7fVW2Sh5iFHYq/spQoiByfduVgWtZ4ySOyEM8liDRNAeBL0
-	 05mOLgdXyTcvm4ekhp8k8kEZnWxc4SR7b6XVEAaVFwHj1rxHX3HJHJYf7xy/CiiDgz
-	 H5l//nfU59W/qg5p2aEFGLQCvMSORliL7hUDrQ0fRWL/8njnqWmHdmAR3mlPdIhFF8
-	 DFLPfkggUuj6XKG4RWCGFXrEREaWYscZyEQ3aayCr9jE7iOAwhDq908G+zrPqQ91Fz
-	 Hdszk2gAg/O8C730rqOsaCDAAgGbHH8g03cRBFAaU6eQp/XbKAF9VziqNWO1N6AO4T
-	 I/73O/Eg4F01A==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c37939f91fso8151e87.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:00:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGt+AAVXA70UsqGlf9zbNDb23kFQA6gCkKNHE+DwgRjcxYb0sMgk7vRt66dzBVSiTojWpexti8YEHUc2jU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpohcj2xc2KZFqywC0sDHI7rC3FXXKD620jicwOUQ7pE6pusPG
-	yHhw5G3iHKqcko4DJsoJpXqsgqbA7nwo4s6jMpAb301/nAJ2ngKodmNOqIuoOMDbxGKkA66Jkwt
-	uvvkQcOokIi3Mcws0bcbrdZjgrXj6HFU=
-X-Received: by 2002:a05:6512:3f1f:b0:5c3:2502:b504 with SMTP id
- 2adb3069b0e04-5c506d15ca2mr27187e87.9.1796943649565; Thu, 10 Dec 2026
- 15:00:49 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gV+dhdiO;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QvofWVZO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796943665;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
+	b=gV+dhdiOHNjZpjfDY2EUj5JqR3t66BIRQz/iShmjD+lHA59jWcRNBd2OQXPR/hSDeuRLUw
+	x+ET3Hv5ogd12/qCZyOYEsgZg8eDtgajeD6/t8SFrTZKbtd9C0Mv2AkQACDkomREfq945D
+	xTN0C44uS1ErEXNwe0FbnG+887qbda4=
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com
+ [209.85.221.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-417-BoNuLLuVNf-ATm-Z09VanA-1; Thu, 10 Dec 2026 23:01:03 +0000
+X-MC-Unique: BoNuLLuVNf-ATm-Z09VanA-1
+X-Mimecast-MFC-AGG-ID: BoNuLLuVNf-ATm-Z09VanA_1796943663
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f046bf6c42so328281e0c.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:01:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796943663; cv=none;
+        d=google.com; s=arc-20260327;
+        b=evh+7tEk/HSKnSneJg+TWaii3kwIzn4KmmNwL2OYrerqdXQYPUaWTMtsihTdjMcRVU
+         dQO1S4w8B1TcBUPygsFTpSiwhBUrlzejkJdpSLQWR3ThQloCI8fHBurqmwdeYoSQVMCX
+         2rnHhn+W4m8rHAVei3Ce15CVpAK041gr12n0fOn28ttCvh1QggdN34lSSqIG8PqWIApC
+         IsVI+RwwIF4MXPrV6xgZzmXHYmNmGSeck+e+W2I505sChl32Mbv/NYN+MoJQqAVCvUoN
+         bh6gJZYGvLMjWfDlMxlZCd0TCXpEMj0SJs0laV245U4TWtt+YRCYEbPfA4Gydxs7ScPK
+         oK/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
+        fh=PEPG3Sf1llBuf0je4q0zMwrOZifGLnuCEl7tSwCBUa0=;
+        b=PupQGKeTDr6pVZzgN8Se7n805VJwdJhgB8S1h6VVaYBJu8887Cnto6dZz/UB27Az4L
+         A2ORQz1VQdpOol/gAt5uKT7HOCcZfs1PqcfWHvHZ0oCOPVyO5HxaAn5ZF7XQZlXPjfXe
+         9Fq8xD7deqPc2knQOAvsS1FXuxss84oB6DaH6WjDzYqjO5X7EgoXfjl9or4NpDvHMjpF
+         xuFrxDEQvhElHMG3Pr1Jk7zRslAOc7qrU84Ecv1shPXrraWK99X5I0SOTEjilhkHS1gr
+         2nl56oWKwyczKzZKQEbfQseqF7rMzGbUZe4ANWirDFq6L3UjS61Jk57uRwn4OYj27nj9
+         4t7Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796943663; x=1797548463; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
+        b=QvofWVZOFYuFBf7OgJLPBByXYG/YCmguwaK655sQklERQPPoIrWaBU1zqMmOy4U0jU
+         t69RisXhVgQx4olTmDl2+9atd+imj9pT7VLQylcrskAyVgTBBE28I4UFmq0IUHZO/ZTX
+         aarAFjYmbpdhkUL0Kd6Aw0h6rbGKLqK6GrDJYA4LYb7gZb5mNrHNHzYxXyar011rPguc
+         nJyF67N4JfXu0OeCMttoY0ZqlUVkXWdFmeQTVwyyWSjsEt9bdlR0aUItl1VGb5t/MiHF
+         wJWiJxzj2Uiu9E+3P669N71JGq5xYnqWldbspYDIhPey6vd/ZW79qwrrRawpE+87KOxf
+         Bnzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796943663; x=1797548463;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
+        b=e/B5GqivwkdFR0y+CajYwBi8aTrGLIuTy+Ey4fEzifCM/kKQw0XjXZ0mjaguqo2hdI
+         2nPkSW77tb0IO26ZPgZZ7MXcAkg8cFSxiVEgiCP4ii8dYJeqS+eiTQME53nOHixjBHdK
+         iyY++DRNXUBcBWS7tl+DmcwxfCC5W16NJLKVkSalPBVrFGifTMjSbLqM2yvybOwK64ub
+         Pjw57Fa4B+A528UmQ515VQZWem5SY3XN/s7tzK0lg3ejboMOMl07qpvEVKGjbr2dsdrH
+         59QYTpn3AY54rU9Qh7Cja5RxAT+5nfMdu1tucK7QJs1aVUesK13wLBPdPg0xeazGO2Yh
+         AVZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEFKRVQG6kwIUWB9g8dDMcZ0gV1L5vmqolkgo03K2nqiVtwru2ZAJsLfV3+2BE5EQMYjqnX/QNOEFqJ1F4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDGDPAXBn0RtmVVnPRD0vF5lrvmkbm5wu0nLsgkzyfPaiCe95g
+	j8c7uVNDhUnq5bsFM1swYLBuNtiu/FiTYvW804+JSmbJL+bpPV3uIN2Edakt5X2qngJNWWzq/YM
+	pNTUL+B3r6iAWBu46ftn6kUlrRrgsm0Q011XOzOAZvnU2lfe1IErPuMiQmKiWjclQ+FdGaRSCad
+	mbrzG79EyQyzdkigCsDNRBOOdMuq7Wcl3XR+SUho2o
+X-Gm-Gg: AZFdTZfo613XA/wvg0gNnzilZ1RUsPWNp9jsbzrcWmV7ypJo7YPZW7gD2HPsOK5XhFm
+	t6BXhbhwrX9YLg0WkEFzaJMFn+S1wAq9l50mF7PFTLt/Jf64X+yeTvkhjTQbWk8FtwpnnYaRj/a
+	lpyHqMUkzqIsEsBVP2HDAXj9ttL7J6em4C5rhlIf1FEWCyQVIMuTXJAH6C
+X-Received: by 2002:a05:6122:328a:b0:5f0:31ba:8f39 with SMTP id 71dfb90a1353d-5f06764c067mr927227e0c.17.1796943662671;
+        Thu, 10 Dec 2026 15:01:02 -0800 (PST)
+X-Received: by 2002:a05:6122:328a:b0:5f0:31ba:8f39 with SMTP id
+ 71dfb90a1353d-5f06764c067mr927189e0c.17.1796943662093; Thu, 10 Dec 2026
+ 15:01:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,37 +124,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209-stm32mp21-sdmmc-remap-v2-0-590a8679074c@foss.st.com> <20261209-stm32mp21-sdmmc-remap-v2-4-590a8679074c@foss.st.com>
-In-Reply-To: <20261209-stm32mp21-sdmmc-remap-v2-4-590a8679074c@foss.st.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 11 Dec 2026 00:00:37 +0100
-X-Gmail-Original-Message-ID: <CAD++jLk7LFEqnoUaYwv26kq8MhjUt=zzwvcL8tdSbzU9KZsOhQ@mail.gmail.com>
-X-Gm-Features: Aa3M54op5NCizewZsruI7ZBT3r1tFMNfgNOos3i4eUkcPHxpfhZGSr0O04c25sc
-Message-ID: <CAD++jLk7LFEqnoUaYwv26kq8MhjUt=zzwvcL8tdSbzU9KZsOhQ@mail.gmail.com>
-Subject: Re: [PATCH v2 4/6] mmc: mmci: allow variant init to return an error
-To: Christophe Kerello <christophe.kerello@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Russell King <linux@armlinux.org.uk>, linux-mmc@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, 
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org
+References: <a2d7e7b2-5a4c-48bc-b567-61e3cbd17786@intel.com>
+ <20260410092057.GG3126523@noisy.programming.kicks-ass.net>
+ <CAE4VaGAZavgRWDf=ukaj_EJvOO52hTpAYKPe1JEtUE3E2q0y0w@mail.gmail.com>
+ <13d982ce42116f876f01a77bae7f02d3800f08fc.camel@linux.intel.com>
+ <avqYbuJPHo4zLDOd@three-body> <CAE4VaGAL5FPGUrG76pzf=9pJTaMWa60pbkLv-ZXCFjr5H2JpDg@mail.gmail.com>
+ <879c23213859f24b12a23530d6ae849bbe504b6b.camel@linux.intel.com>
+ <avxDmPs4rs39NC9O@three-body> <avxGoEVvohbK0nUS@three-body>
+ <CAE4VaGD2idBi35zDQWCY2ybB0spz+tKEX5=59O5U5tBbjGuYAw@mail.gmail.com>
+ <av2tdXOhCjMgLHsq@chenyu-dev> <CAE4VaGBf__ktY48MbL3FkG4TvQaAQDUdhRKphjivPuou_MmhRA@mail.gmail.com>
+ <CAE4VaGBTfpHyZcFoL=2SvFf9-9tRxqkKUv4zJT_ae-f_SgxkXQ@mail.gmail.com> <7179817428fb6bb18878601ac9c6d51c1bbfc7d4.camel@linux.intel.com>
+In-Reply-To: <7179817428fb6bb18878601ac9c6d51c1bbfc7d4.camel@linux.intel.com>
+From: Jirka Hladky <jhladky@redhat.com>
+Date: Fri, 11 Dec 2026 00:00:50 +0100
+X-Gm-Features: Aa3M54qXSljSFDfapQzCPAkCbSc8FlLEzA20K_3dVwenN_K_IqnnQp5Qq9ocAVY
+Message-ID: <CAE4VaGBScmAPG73wJjC_X_aXpNM9Uub1CDmkxpCov890tN1SUQ@mail.gmail.com>
+Subject: Re: [Patch v4 17/22] sched/cache: Avoid cache-aware scheduling for
+ memory-heavy processes
+To: Tim Chen <tim.c.chen@linux.intel.com>
+Cc: Chen Yu <yu.c.chen@intel.com>, Chen Yu <chen.yu@linux.dev>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	K Prateek Nayak <kprateek.nayak@amd.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, Madadi Vineeth Reddy <vineethr@linux.ibm.com>, 
+	Hillf Danton <hdanton@sina.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Jianyong Wu <jianyong.wu@outlook.com>, Yangyu Chen <cyy@cyyself.name>, 
+	Tingyin Duan <tingyin.duan@gmail.com>, Vern Hao <vernhao@tencent.com>, 
+	Vern Hao <haoxing990@gmail.com>, Len Brown <len.brown@intel.com>, 
+	Aubrey Li <aubrey.li@intel.com>, Zhao Liu <zhao1.liu@intel.com>, 
+	Chen Yu <yu.chen.surf@gmail.com>, Aaron Lu <ziqianlu@bytedance.com>, 
+	Tim Chen <tim.c.chen@intel.com>, Josh Don <joshdon@google.com>, 
+	Gavin Guo <gavinguo@igalia.com>, Qais Yousef <qyousef@layalina.io>, 
+	Libo Chen <libchen@purestorage.com>, linux-kernel@vger.kernel.org, 
+	"Luck, Tony" <tony.luck@intel.com>, Reinette Chatre <reinette.chatre@intel.com>, 
+	Philip Auld <pauld@redhat.com>, Joe Mario <jmario@redhat.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 9, 2026 at 5:42=E2=80=AFPM Christophe Kerello
-<christophe.kerello@foss.st.com> wrote:
+Hi Tim,
 
-> The variant init callback can't report any error, so a variant has no way
-> to abort the probe when a resource it can't work without is missing.
+Thank you for the update, and for keeping us in the loop on the series,
+much appreciated!
+
+Good to hear that the RSS bound will be grouped with the other
+footprint-estimation fixes in one series, that lets us test the full
+picture in one run. We will do it promptly once it is posted.
+
+Thanks again,
+Jirka
+
+On Thu, Dec 10, 2026 at 7:01=E2=80=AFPM Tim Chen <tim.c.chen@linux.intel.co=
+m> wrote:
+
+> We're working on a cleaned up version of the patches.  Will be grouping t=
+his
+> fix along with other fixes for footprint estimation in a series.
 >
-> Make it return an error code, and abort the probe when it fails. All the
-> variant init functions return 0 for now, so no functional change.
+> Will cc you when we post the series.
 >
-> Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
-
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-
-Yours,
-Linus Walleij
+> Tim
