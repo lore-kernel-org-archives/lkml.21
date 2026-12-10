@@ -1,72 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893511;
-	b=xUYGvthyjMTKW8MXhj09RVcaQ6Y7VEarQX1RljVNpxilxJRsreib9kbYVJjZuaVRiZlG
-	 jtOlzcPklsBX4qtrKep7JU1yP+DTjkWlYIzfSavJq/SnFBwLrRVXiVQPoSGEfMuxBoy81
-	 O+bf3b8tGRtfOxAPebqRgkHIFezpykgGQcqc4HTc1ujZ5LIX4APQga1cbrt3yyOut1eE+
-	 jCnmAW5ji/YLmM6SVGaxPwAKhQsmpC6tmROpB4ASXfONVfv7h5PUdUJ8nicqj39SMej3s
-	 PacUoSpMvAKJ0TbMtvxekg6NUyufcT4CFFk/d3xjKHkxE8daj5VP1R72AXxebH3DnLw==
+	t=1796893512;
+	b=UYIdGrA1uiPu6nK/rNFqLxHjIk2E40r5+dDj1aX8qh9VFlHVSCUvnIYm6CCqyv1bKUXh
+	 kbMovZ6Z8+MZwlx3YNPMZmprVH2pZUy30wRsLYP1DSpbuS8SBPQ5s9h0ROFjsMSojaj8p
+	 OxgOt3aE1lQQc41KWsGUiyNjebTeE8AfsV5srlf38A/46abM/Ur3fdlF0LTIMrH0zgyK9
+	 sERBE9+V8C4L3sZXC5BzwcLnTj95LNYCHbdW+FKO0TROjZaIbQDa4L3d+7rUE0OxHB4rW
+	 WET1vp4mRTng7buPG/KnX11JYquJ+QzXdkiybs5TPSKxqSZfVwo5G2elxAtepa1XZ9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893511;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3UNIU7PmwwklAlM4dGL5dpprVgVEoCVCwFnuqIm3A70=;
-	b=C2EjA3DgpeTAZzfBXhDG3pISrQMS5BSHS9nDF9KwaqkvJ1lnC1EenfSXHtLYB4JB65kl
-	 qph0xzkAVQlTLdeDTnz9gPwAkzFJDe+0ORNpMEIqNdp/JquFUV0cnfK7ElCGandSms6jE
-	 GfZBsC8St0eqiJ2jfQzEhl+r1/7UOpW8II5FjB0+8Wgl7Wqh+St+FywA5ZI2OokkelIYI
-	 aLH+KyG6iwRRtwFaXNkgKeFh2rRbxopwKXk7fNFk1ztLvXeaPf/6Mm9ep+2+XPkSU+IjG
-	 UzdV7wHbwxfsi+ubUY8GTtcm3VfMOJ5pJoyq9AuS/Ejeniy/iglILuUk5ODYigfLekw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893512;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yzrYeNPhZOnk9tq3bmdUq7WTB62pnuWAaWQCkr8bPrc=;
+	b=foAnnFD/+TCtKzf96zdR2T1lw7MH8CNYgK1GYBFGEwnzJ814Lm90weMS4HcqvoHwB3u0
+	 LwWXHe/E88q8PNu2vS4gvaJQofl/vmcFpKHwI7Na1lfL2G1HcZfxAf0Dos7XLbzde37bY
+	 8xcrUo59KqbL+12/9QrwbBhHH2Zat300sdPP/LGkTtoFsuqU8OdU36bPL5tyB1zh8Znlx
+	 +fnLzzOcXXrCNNzl7XRZJslVmkmtGHz28AI40/STICfs9+K2vj26dsyKpu5/s/sTE9juV
+	 ZBpgZL4QdacZ+oe4TgEKJama71EZA//cK1qZ5mQkcGiJKhcn7tz8cZylaPlxcZ+vKbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7PRRBJa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C43606A31A;
-	Thu, 10 Dec 2026 09:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41C43606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: c9710e06f47811f19a56ed5b684f684d-20261210
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:462f3a81-2934-4147-a82e-3108476db700,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:3baa9ca942014b254d7d79a3570e2b83,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: c9710e06f47811f19a56ed5b684f684d-20261210
-X-User: wangyibo@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <wangyibo@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 363330830; Thu, 10 Dec 2026 17:05:03 +0800
-From: Wang Yibo <wangyibo@kylinos.cn>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	David Gow <david@davidgow.net>,
-	Keith Teeple <keithrteeple@gmail.com>,
-	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] lib/sbitmap: test that free() clears alloc_hint and ws
-Date: Thu, 10 Dec 2026 17:05:01 +0800
-Message-Id: <20261210090501.241825-1-wangyibo@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261207010704.283431-1-wangyibo@kylinos.cn>
-References: <20261207010704.283431-1-wangyibo@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9AE606A33C;
+	Thu, 10 Dec 2026 09:05:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7PRRBJa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A91F1F00A06;
+	Thu, 10 Dec 2026 09:05:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796893512;
+	bh=yzrYeNPhZOnk9tq3bmdUq7WTB62pnuWAaWQCkr8bPrc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y7PRRBJaWZ+EXc8xjFclf8KKXrL6LkL7h/b4n07vzVcaosR9qdEMrD+ofMNTLdJ/y
+	 Sqwo7eE4rFIqLtxMBAxUrogUElx/DijTFNMxdD8JaYaqPvH9JxPoyPPclI+qS3f10v
+	 rwop+zmJW6P01t6S9BcEy2qW3t8zIcyKrwcU3A3N+XeIITMpYDIeCHyaOzAZJdO1Q8
+	 3lSyz3S+YlISWBo0wo2q80p5vaK4bPyP+k2sXIyS6qSt8ov/81IvQqLvaV3dvO/SMl
+	 yPQHuF9qH9GrXOjB4p158RJ0vYqaaa5lJczqCGIcOioKzxyZGVLe5V5uW2Sh2piyZ7
+	 bJsDzy1P4TZmQ==
+Date: Thu, 10 Dec 2026 10:05:08 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bhargav Joshi <j.bhargav.u@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
+	Tony Lindgren <tony@atomide.com>, Mark Jackson <mpfj@newflow.co.uk>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org
+Subject: Re: [PATCH v2 3/8] dt-bindings: arm: omap: document missing AM33xx
+ boards and SoMs
+Message-ID: <20261210-positive-cyan-macaque-ae9f0e@quoll>
+References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
+ <20261210-ti-omap-dts-fix-v2-3-4b0904c4688b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,158 +62,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210-ti-omap-dts-fix-v2-3-4b0904c4688b@gmail.com>
 
-sbitmap_free() and sbitmap_queue_free() clear the pointers they free,
-making repeated teardown safe.  Andrew Morton asked for the sbitmap
-KUnit suite to be updated to cover this.
+On Thu, Dec 10, 2026 at 02:45:10AM +0530, Bhargav Joshi wrote:
+> Several AM33xx devicetrees trigger dtbs_check warnings because their
+> compatibles are missing from omap.yaml.
+> 
+> Document the missing AM33xx compatibles (Bosch Guardian, Gumstix Pepper,
+> Moxa UC-2101, TCL SL50, BeagleBone Blue, AM335x EVM-SK, and VScom
+> OnRISC), and for boards based on the MYiR MYC-AM335X and Grinn ChiliSOM
+> modules.
+> 
+> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/arm/ti/omap.yaml | 21 +++++++++++++++++++++
+>  1 file changed, 21 insertions(+)
 
-Extend the suite to check that sbitmap_free() clears alloc_hint and that
-sbitmap_queue_free() clears ws, including a second free of each object.
-Also check the embedded sbitmap that sbitmap_free() is called on from
-sbitmap_queue_free(), and add a zero-depth case that poisons the struct
-before initialization to verify map and alloc_hint are cleared.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Use KUNIT_ASSERT_*() before each second free so that a regression stops
-the test instead of passing a stale pointer to free_percpu(), kfree() or
-kvfree().
-
-Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
-Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
----
-v4:
-- Describe the SCSI error path accurately: it frees once and relies on
-  sbitmap_init_node() clearing alloc_hint on its failure path.
-- Remove the dependency note with its bare commit hash from the commit
-  message; state that the assertions guard against double-free instead.
-- Add a changelog below the --- line.
-- Check sb.map, sbq.sb.alloc_hint and sbq.sb.map around the second free.
-- Use KUNIT_EXPECT_NOT_NULL() for sbq.ws, which is a normal pointer.
-- Add a zero-depth test that poisons the struct before initialization.
-v3:
-- Remove the hardcoded commit hash from the code comment.
-v2:
-- Use KUNIT_ASSERT_*() before the second free of each object.
----
- lib/tests/sbitmap_kunit.c | 75 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
-
-diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-index 284dcb5..e12cf00 100644
---- a/lib/tests/sbitmap_kunit.c
-+++ b/lib/tests/sbitmap_kunit.c
-@@ -12,6 +12,7 @@
- #include <linux/bitmap.h>
- #include <linux/gfp.h>
- #include <linux/sbitmap.h>
-+#include <linux/string.h>
- 
- #include <kunit/test.h>
- 
-@@ -45,6 +46,7 @@ static void sbitmap_test_init(struct kunit *test)
- 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
- 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
- 	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
- 
- 	/* An explicitly requested shift is honoured. */
- 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
-@@ -68,6 +70,24 @@ static void sbitmap_test_init(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
- }
- 
-+/*
-+ * A zero depth takes an early return in sbitmap_init_node().  Poison the
-+ * struct first so that leftover pointers are caught: both map and
-+ * alloc_hint must be cleared before the return makes a later free safe.
-+ */
-+static void sbitmap_test_init_zero_depth(struct kunit *test)
-+{
-+	struct sbitmap sb;
-+
-+	memset(&sb, 0x5a, sizeof(sb));
-+	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, 0, -1, GFP_KERNEL,
-+						NUMA_NO_NODE, false, true), 0);
-+	KUNIT_ASSERT_NULL(test, sb.map);
-+	/* alloc_hint is __percpu: test it as a boolean, as above. */
-+	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
-+	sbitmap_free(&sb);
-+}
-+
- static void sbitmap_test_calculate_shift(struct kunit *test)
- {
- 	/* Maps too small to spread over several words keep the default. */
-@@ -285,8 +305,61 @@ static void sbitmap_test_iterate_set(struct kunit *test)
- 	sbitmap_free(&sb);
- }
- 
-+static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
-+{
-+	struct sbitmap sb;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
-+						GFP_KERNEL, NUMA_NO_NODE,
-+						false, true), 0);
-+	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
-+	KUNIT_EXPECT_NOT_NULL(test, sb.map);
-+
-+	sbitmap_free(&sb);
-+
-+	/*
-+	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
-+	 * sbitmap_test_init().  Use ASSERT before freeing again so that a
-+	 * failure stops the test instead of passing a stale pointer to
-+	 * free_percpu() or kvfree().
-+	 */
-+	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
-+	KUNIT_ASSERT_NULL(test, sb.map);
-+	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
-+	KUNIT_EXPECT_NULL(test, sb.map);
-+}
-+
-+static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
-+{
-+	struct sbitmap_queue sbq;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
-+						      false, GFP_KERNEL,
-+						      NUMA_NO_NODE), 0);
-+	KUNIT_EXPECT_NOT_NULL(test, sbq.ws);
-+	KUNIT_EXPECT_TRUE(test, sbq.sb.alloc_hint);
-+	KUNIT_EXPECT_NOT_NULL(test, sbq.sb.map);
-+
-+	sbitmap_queue_free(&sbq);
-+
-+	/*
-+	 * sbitmap_queue_free() also calls sbitmap_free() on the embedded
-+	 * sbitmap.  Assert before freeing again so no stale pointer reaches
-+	 * kfree(), free_percpu() or kvfree().
-+	 */
-+	KUNIT_ASSERT_NULL(test, sbq.ws);
-+	KUNIT_ASSERT_FALSE(test, sbq.sb.alloc_hint);
-+	KUNIT_ASSERT_NULL(test, sbq.sb.map);
-+	sbitmap_queue_free(&sbq);
-+	KUNIT_EXPECT_NULL(test, sbq.ws);
-+	KUNIT_EXPECT_FALSE(test, sbq.sb.alloc_hint);
-+	KUNIT_EXPECT_NULL(test, sbq.sb.map);
-+}
-+
- static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_init),
-+	KUNIT_CASE(sbitmap_test_init_zero_depth),
- 	KUNIT_CASE(sbitmap_test_calculate_shift),
- 	KUNIT_CASE(sbitmap_test_get_exhaust),
- 	KUNIT_CASE(sbitmap_test_put_reuse),
-@@ -294,6 +367,8 @@ static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_resize),
- 	KUNIT_CASE(sbitmap_test_set_clear_bit),
- 	KUNIT_CASE(sbitmap_test_iterate_set),
-+	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
-+	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
- 	{}
- };
- 
--- 
-2.25.1
+Best regards,
+Krzysztof
 
