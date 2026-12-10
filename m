@@ -1,86 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866035;
-	b=sSP+Z9n3/1hOz1VgCpZUmsWcQddXWzUwUfnQi+vrsq/IcjFZ2im3a5qxzORgSJ9wFJzW
-	 EuguL8BB/XKIGMbC5UDuFC6QrpYtOJL13O8lRb44QCDRiG8ycw56c7DA2DyUX02fHHiqU
-	 xAeMeAVoMzMxkHznRI6FEhRuLY36jTpmuDSYaChLxx4R0KYz4eng2QOgyi3ORQ74qmZoL
-	 rUFN0fNe+wl59Yb278rmXoBYVta531NZfjHQ+D1nUKfVAS84ohJA0GmJ8gN7DdIOQMfGE
-	 eBYg49khvC+qm40q9idQ4JI31vLg8+41yUt/a2YC4WM3MUtltiw8TGLsoTK+S1PchJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866035;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796866133;
+	b=QkKNSElT/QtDYvPFaf4UwrVXUZwcLzmItCjx9eTHxTHBOafKQL1YKxmWK3jep+ZO8Nov
+	 tr+JMZ+f15ABRjmHPZ2uMfix5MlhrObLdXJfjneS2Z1H9fNyxrgMRRtLb587maXaa9dcv
+	 XbcfeRMYXO657jjc0QxSG9gxYdXzsMoXZXcFt/knXbAlMfC9YgXWqvGITcsIQRvTMmOFD
+	 1eQPOdYHScEx6HnENjlRIEC86QL8VDUymN13uDpsf9KCKQagUhxlkeXeBzWaCVD02e2/t
+	 rkffB59LebO87K4j+Axe1h4pBh8BGCDAsBB1gePQLabYvi6XQeAv5bP6BpDrxVhzGiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866133;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:From:To:
-	 Cc:Subject:References:In-Reply-To;
-	bh=jMbaAPspLGfMOqXB8QGbfepLr1UIhxHj6cRC+3eXx0E=;
-	b=tm9yHmLl2QM/lYuUvtIKHl/zr9uTUZH9haWKfkrFJKLxi6V4UTOf99p0aE4fOcEWiCoE
-	 F3r6u3+LpNKJdNzUNoonvZ8irvFG+uf4dwHRy2eTk2vV+RTYBObJeU2IQ2sESLZ+y4QHR
-	 i+dB8BJX7JwherTsPoV9KihLJsJcAsjmUpp2jDK3q8EgRAnY55FWREfPbprcDU6fxywZQ
-	 S1xU1zZ30Mu9/Q0m22AA5nXOTObE4apj6rMbMY5tgtCw+/FIN+7F6PrFpq6Z3C/SNjHyT
-	 eFyT67X2J/Wb1sLD8xN/Ra1UzPj/qOC0LR11hm9vp6Dc+ti5ev81YpFlJ7aVpQmzE0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=PzPs1hnd;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=DCocD4Q3teYdZ3ZYUeq1S1c0T9+aePsz9CoRYeyCQ8I=;
+	b=j+FlftyiSUMVy8fqS2UazHUwIhd8PAKmjx0614v/Zt+9AQRSzS/RB6z2hXGM8l1IY4KM
+	 5kfsObTdBPF5pYnQaU0p/KAmMrui2pIn+UHqByWkZuRit+HTwJmODdTitLbjilhCuQhEX
+	 1zTxvYnTWYdnXQsJDAdXW0qPCQwCj82ELCYDdmXYkvJITKzgnbEtPsfwLq37cSdxVSajg
+	 s0mj+COXScXbxMf/pT4koLThuQWWBSPztM+SQoPgoVLTIv4iM7Kiw4swetZRGNi7KzfiI
+	 7W6vFuVHma1h1dCOPS/RaPqTpGDiNf7JRqNfBEULtmoLSw5vNzIRcW+Z5Qmx1xqhZGA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hTs9i8Pu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB6E606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:27:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FB6E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC64606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC64606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=PzPs1hnd
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-53644ab1f7bso12754981cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:27:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hTs9i8Pu
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1214392f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:28:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796866131; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JEp0Ls8gibUbLtwaBViiogTCVDarYRcrOo69K4rMWyspyEHZOjvIfOSlMnt48gdG0e
+         vrlOOEldLmmjku47cx7UHFwPeze8HHDXVsMjUu9xHJgXF6FQgGdp4bHSVKJS8cQV07TK
+         M86PLQOLJ8nigay38SeLyyPqCk4F3Qdy0AVJQUtPgq6x7K3Aq1QBV2TUDEZ6TBfsGtUH
+         IPeJ4vBHCQsupNPnp1HKJwNeXTtcoVjK/BAEl4nFSGx9V6z7YVD3gaSNdGkIAOIJSA76
+         dFRfanNURDpy9KwL/keoaaEn5rLD/yoqL4tBT1X5tOLqdN+W6H9husdEoRKjetUt03mU
+         oyiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=DCocD4Q3teYdZ3ZYUeq1S1c0T9+aePsz9CoRYeyCQ8I=;
+        fh=7Pv5csSVYjU83uxZSX1dM7paYSptQRxFzpjYsdOla9A=;
+        b=n3UKjMlEUHPmwTweor0n1WxIE6WFV52zyKCcjpAyZ3Glw405CA7yPj6mK81q5OVpsY
+         UPAGDi7S0SWuY+eEpDWZogS0sBnJMDs4pZ5NM6vNV2cKcP38suIJdM5iFJuM471xaW/1
+         LnO1OnZK6xGJJqw+GTdAFaBDgxJK9QfvxpeG1StPoUf7aiAeB6x++fhvPknvK1H3yB84
+         HkXBYAns7HGd8vtlQBujA1SuOgbJ+T0TIDEUex8F16r4qh/67VePDJuQqXW2oyBvPYxX
+         BS9I/vQgDZ1cL7h+yDk5WghOpJDwClkFqi96xRH/CZVHwmXyNq6oH6OKpbuYuR7cPtv7
+         0QZw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796866034; x=1797470834; darn=vger.kernel.org;
-        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
-         :content-type:mime-version:message-id:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jMbaAPspLGfMOqXB8QGbfepLr1UIhxHj6cRC+3eXx0E=;
-        b=PzPs1hnde3O30i/7t7GFtGK7jYmGV4y8rVvc7TOoyKLgZEY70mFVgGnbqXpvXDEdDu
-         LF2tGg7i1PSIDVvj0eiJAQ+y5D1lOQB8wYfaDrsbTPCJe7TfAOUARG0FJd6bdz+20pDJ
-         Y1bx3PfnzepEnF7j1QOjNDAg+LWi+2F+GCj//o019RrarDhaJd4916MRDt07Ftdw2cVR
-         bTh4PUp0dWhST+LiGylsx6pjbZ52EMI9O26XJkKzsWMNH+ICyMwQjsKDMX8iPpIR7qEo
-         SSfVi2aD8GnQnRWPJVmmQl6yYf3PKV9astCRr/uW603h/Za5p6+oKTD7dXClbURSoZBl
-         5NZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796866034; x=1797470834;
-        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
-         :content-type:mime-version:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796866131; x=1797470931; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jMbaAPspLGfMOqXB8QGbfepLr1UIhxHj6cRC+3eXx0E=;
-        b=G7TwdmHa+FUOkHVB02PrmMuUHckTBKpQ5p29l4n4/tCVJiGXYsFEt6XWlITVNZSCMs
-         XVUt00D9hkysvo2sptQXFeYYQ/8wxC01dzcg3zo7a6KEgYDW3115kNi4vhDwRQTRkmDj
-         SvztAUmUH1ZurD97/ZJWEqExRrWYbTGRWLAlk6qAaHpYrlwf2LLiF6VChs4GJ/zMyilm
-         uRlVuHtccgUKMo6mbZRd4nnWLfmspp2YTg8PnBDCoyfOJ3nZwkcrxe7w04LpkcwCahoM
-         jhkDNWo8ki8XTz9QqVHEIcbcvTlbVXUwKDTaqsyEt3vicV+0wdHZbzX5+odlXNbXiHE8
-         03tQ==
-X-Gm-Message-State: APuU4Z9YeCaIOhRdpNLFXvJmCgPpsNPDibYL8wCB7tSyZxbdhV/+v98S
-	0KGBhtu9a8k2RW0jAPrNG6Tv32mtZALgzeBBYGS9TTJEFskBn1u4P8iOvHKLS1lUcQ==
-X-Gm-Gg: AZFdTZcxjXXaut0KHC+s5370MxobnHpgV3QJIKgQQxDxuEyQ6X1uX2SA74hJBcgmUhY
-	3qvOtvCbWq93luU67kDqWPnJRwosThuZ2pcnhXyaZSNpBl0wKLed5+V0V5gYqc3Mha47UGsqxV4
-	ZiSRM2Y1c/kWJdGVGzoSoCARadAWGnbOkI2qR+I2wa/WGb6gPqnK4lwg4hFVs9g1nA0QF4jk8EL
-	22z1HXhDXLGnDGKfaW72Z7TFXwonOw9tG1gdVoxLihl2llIIpoZrhnh7OvFiMnE+9HIkhRqJW+J
-	ULdDz/a8OXwn/YP2GDJnEhQOl+Xk2K2dtgeObS005tq4fkBOxgXNrg3FsJZPl/jEC5J+EyTmAtM
-	ttQ9FTmjlZ2YYXgAiKbp0sT8RRe0OaEYrqNYfvrD0wsUpzPrOF8NtXv5p6VZNqPcUW/mIsTQSls
-	LVoVGT+ZfCe9ek1rlVB46/gx61XE86/cpjep67g7mVd5OgiaeKOr3BGZX0eig0sefnvppMOeAOO
-	gHCuBFGA6v8FuE5gtM6goX+y8SFgGvAhnTlPiAgzQirDn32x7V/bsO5hnGFNwFlvOn0eZ94t/Mq
-	nZl9HSjEnEQZgp3IuLUDjbZ6PRxVBrYTydBgU4IlyuGZaE/SgpDqZtlWBszSVr5fSNBWD4YI/kO
-	WHLvk2jIbdFBRlCof2SKSyq36N8+Jkw==
-X-Received: by 2002:a05:622a:2a12:b0:54b:8145:dd3f with SMTP id d75a77b69052e-55e7d9bb8e5mr63618561cf.17.1796866034104;
-        Wed, 09 Dec 2026 17:27:14 -0800 (PST)
-Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c41f1c1sm35085111cf.9.2026.12.09.17.27.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 17:27:13 -0800 (PST)
-Date: Wed, 09 Dec 2026 20:27:12 -0500
-Message-ID: <2cbf5103ef61858be287b4320a02dd15@paul-moore.com>
+        bh=DCocD4Q3teYdZ3ZYUeq1S1c0T9+aePsz9CoRYeyCQ8I=;
+        b=hTs9i8PuN2rHXHdi1VfYPu3VWpAuq45aAYXf814OdO/na5pWO2ees47IxicArw/WFy
+         ldekTWiZkgWU7a23BqJOrM6okim4UYzniGzSY+axDEfwCoX1gAHp771agAsEcPun0BSa
+         yG2+5mFOINkeeGExt76Hems3MVq4qHMt+7w/ZEMK2NoPzK2nIjyCXuJHU3z6YAmOy36U
+         Us8X9zx02mWuBdAeebHeP3eESM8d960xNxTSpaznm7+NwHXPLGaGO+l+tIQPywOKxwcM
+         2nZoXXQ96y6L/DdDEhJe8riMzp8Ry6Zxd6fRTyK9L0owY51hu3vl1/eq9xrS56g9CknX
+         ni8Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796866131; x=1797470931;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=DCocD4Q3teYdZ3ZYUeq1S1c0T9+aePsz9CoRYeyCQ8I=;
+        b=rvGpFyCq1FILFDArN4F9FafqB1lr4K/D9zTmT2GbKUFgXu/1+6FrmpxyDBzyeTXO7J
+         VMpf3xA8jSqn3dYHXsOUB3jYBWGdHn3kJAsOxOZGMvvnU/SGF5UwGbKz9toUx1pXhAdJ
+         VRZ+XNXkcOF5p733LGQ1C0+3ivWnFxT+kK+9j2eWFAX35TN3bFCKbsu1vdLwXtxYjuzg
+         ZoYD6o95yW9I5sN4Aof3faD2Ca56e391v2HeYDou+ctjN3dtXQPUp7cFt4qqo2jY8UPK
+         MEqOHSsuqfEghomzNTQSZjYflJ7pR08nGM6CaiQExoYwVGZXaDM1ofvgvdne2SuhaxcH
+         IyPg==
+X-Forwarded-Encrypted: i=1; AL+hErGmT1IuBmvBZy6VWjHtfNZf3vj5nwJYYd7G4JG6WyEgZ12NIWrURdS6gv4ZKEpfPm5UByvnzduT+Kyn41U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqhoG3R66Tnek7Tdm6x+xjk8JjoSYEcvPpZUi4Yh72rDmcieyA
+	aO1rw5K4rPlHNANgPqAPjMbS1ZdU8AVnNvn7yEWIiPwIlCDHSUcLlh852Q5EcSwgHQDkIGe8nAe
+	aXEH4uA/Nh8FQPt2uyD1mj7CTL/RH2zqnD0j/Gx5a
+X-Gm-Gg: AZFdTZf15MC4GfXu4snr7rs2J46I/FV0xzTdMvnWomhjq1TfQlWioJiPTTsKUNZqkv8
+	tWLB+tyrNgNfMkiT5G7zvjT71f+4D+6VTnJd5BtY9IJ4mQ2lNAwvd1Nd4Lss5wdVvUZmBO+lCKk
+	INE2RXZg4o5A+h3j4AQ2bQN1YrpFlKXPQwgYpPq81fh1WdJnLErQ6IBXhoftfe45Vz4+LfEUkoX
+	7HFjlWioW0G/TkVF73+y0Oad7IYQNWXVEHFsncy4HOZ3wSzWnC0Fd0+8/i25m63h9bpN0FuPRAd
+	wC8KMcs/UUJ7inNCIoITX2b1gfQwxhsjAKjfLSkYQWY5l+RnmvSgmQVa9lcf4qqJsiwD6EzVrTD
+	oMZTIojYxIbwf7bnTmdSIR1b7bZQpl+rT9e93ZcZnIUpCGTvfeh+Vham9m8iLKLm1Zyxb1GFpk6
+	lmQ9chTYKS+/ZjP+vn8Q==
+X-Received: by 2002:a05:6000:1848:b0:48e:412:3813 with SMTP id
+ ffacd0b85a97d-4e048b6df6amr8466424f8f.20.1796866131058; Wed, 09 Dec 2026
+ 17:28:51 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,180 +103,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 
-Content-Type: text/plain; charset=UTF-8 
-Content-Transfer-Encoding: 8bit 
-X-Mailer: pstg-pwork:20261209_2027/pstg-lib:20261209_1724/pstg-pwork:20261209_2027
-From: Paul Moore <paul@paul-moore.com>
-To: Casey Schaufler <casey@schaufler-ca.com>, casey@schaufler-ca.com, linux-security-module@vger.kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc
-Cc: linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, jmorris@namei.org, serge@hallyn.com, keescook@chromium.org, john.johansen@canonical.com, penguin-kernel@i-love.sakura.ne.jp, stephen.smalley.work@gmail.com, selinux@vger.kernel.org
-Subject: Re: [PATCH v2 0/7] Change skb secmarks to x-array indexes
-References: <20260902220150.18586-1-casey@schaufler-ca.com>
-In-Reply-To: <20260902220150.18586-1-casey@schaufler-ca.com>
+MIME-Version: 1.0
+References: <20261204012637.2469388-1-jthies@google.com> <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
+In-Reply-To: <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
+From: Jameson Thies <jthies@google.com>
+Date: Wed, 9 Dec 2026 17:28:38 -0800
+X-Gm-Features: Aa3M54oGfofxLgs_EApsM0kRynHETEveZWS3xQTWKiwov7U5dnAmOQFJreZOl0Q
+Message-ID: <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com>
+Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
+ registering connectors
+To: Andrei Kuchynski <akuchynski@chromium.org>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Benson Leung <bleung@chromium.org>, mitltlatltl@gmail.com, 
+	yzddmr6@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Sep  2, 2026 Casey Schaufler <casey@schaufler-ca.com> wrote:
-> 
-> When security secmarks were added to the Linux network stack there was
-> only one Linux Security Module (LSM), SELinux.  SELinux already used the
-> concept of a security ID (secid) as the representation of the security
-> information about a system subject (active entity) or object (passive
-> entity). Adding a container for a secid, the secmark, to the sk_buff
-> structure allowed for efficient transmission of the SELinux secid for
-> socket based access controls.
-> 
-> Subsequent LSMs have chosen to represent security information more
-> directly. Smack and AppArmor use pointers to structures containing
-> relevant information. Alas, these pointers do not fit in the u32 secmark
-> on most modern architectures. These LSMs are required to provide a secid
-> mapping to use secmarks.
-> 
-> Even with all LSMs that use secmarks having a secid to reference the
-> security information the mechanism is imperfect. A system that wants
-> to use multiple LSMs that use secmarks is constrained by the size
-> of the secmark. There is no rational way to fit multiple secids in a
-> secmark. While it would be possible to allow one LSM to use the secmark
-> and any others to be told it is unavailable, this has been deemed an
-> unacceptable limitation.
-> 
-> There is a lsm_prop structure available that contains security information
-> for any LSM that maintains it. The secmark cannot, unfortunately,
-> contain one. Instead, an x-array of lsm_prop structures is maintained,
-> and the index (secxa) is used in the secmark instead of the single LSM
-> restricted secid.
-> 
-> Uses of security_secctx_to_secid() have been changed to
-> security_secctx_to_lsmprop() in the netfilter and iptables code.
-> The security_secmark_relabel_packet() function has been updated to accept
-> an lsm_prop pointer rather than a secid.
-> To support multiple LSMs using a secmark it is necessary to re-evaluate
-> which lsm_prop structure represents the current security information
-> at each step where the secmark can be set. Smack sets the secmark for
-> every packet.  Netfilter, used by SELinux, Smack and AppArmor, will set
-> the secmark on selected packets at a later time. If Smack and AppArmor
-> are active on a system Smack will set the secmark initially, and AppArmor
-> may reset it by netfilter rule.
-> 
-> v2: Address issues raised by Sashiko
->  - Configuration option insufficiencies
->  - Locking issues
-> 
-> https://github.com/cschaufler/lsm-stacking#secmark-xa-7.2-rc7-v2
-> 
-> Casey Schaufler (7):
->   net, smack: Create a function to set secmarks
->   LSM: Implement x array functions for secmarks
->   LSM: Two hooks for manipulating struct lsm_prop
->   SELinux: hooks for secctx_to_lsmprop and update_lsmprop
->   Smack: hooks for secctx_to_lsmprop and update_lsmprop
->   Apparmor: hooks for secctx_to_lsmprop and update_lsmprop
->   net, lsm: Change skb secmarks to x-array indexes
-> 
->  include/linux/lsm_hook_defs.h     |   6 +-
->  include/linux/lsm_secxa.h         |  33 ++++++++
->  include/linux/security.h          |  20 ++++-
->  net/netfilter/nfnetlink_queue.c   |  12 ++-
->  net/netfilter/nft_meta.c          |  20 +++--
->  net/netfilter/xt_CONNSECMARK.c    |   3 +-
->  net/netfilter/xt_SECMARK.c        |  19 +++--
->  security/Makefile                 |   1 +
->  security/apparmor/include/secid.h |   4 +
->  security/apparmor/lsm.c           |   2 +
->  security/apparmor/net.c           |   8 +-
->  security/apparmor/secid.c         |  21 +++++
->  security/lsm_secxa.c              | 127 ++++++++++++++++++++++++++++++
->  security/security.c               |  38 ++++++++-
->  security/selinux/hooks.c          |  87 +++++++++++++++++---
->  security/smack/smack_lsm.c        |  43 +++++++++-
->  security/smack/smack_netfilter.c  |  11 ++-
->  17 files changed, 417 insertions(+), 38 deletions(-)
->  create mode 100644 include/linux/lsm_secxa.h
->  create mode 100644 security/lsm_secxa.c
-> 
-> -- 
-> 2.54.0
+Hi Andrei,
+thanks for taking a look.
 
-I probably did a poor job explaining myself when we've talked about this
-in the past, but I've always envisioned this as a more generic mechanism
-rather than something dedicated to just secmarks.  As we all know, the
-netdev folks are very strongly against adding a security blob pointer to
-the sk_buff struct, which bring a number of challenges not only for LSM
-stacking, but even traditional single-LSM use cases that rely heavily on
-explicit packet labeling.  My thinking was that we could allocate and
-manage a security blob for packets, just as we do for other kernel
-entities, but instead of linking it directly to the sk_buff via a void
-pointer, we would like to the sk_buff via an xarray index that we would
-store in the existing secmark field.  Those LSMs which support secmarks
-today would simply place their secmarks in their new skb security blob
-as opposed to directly in the sk_buff itself.
+> But it seems to me that here we can simply assign to ucsi->connector
+> without using any additional memory barriers.
 
-I'm sure there are a lot of tricky bits, mostly around properly matching
-up with the sk_buff's lifecycle, but I'm somewhat hopeful we could follow
-in the skb_ext footsteps as I believe both behave similarly.  In fact,
-it may be worth checking to see if netdev is now open to the idea of
-using a skb_ext entry as a security blob; they haven't been willing to
-do that in the past, but it has been a few years, maybe things are
-different now?  We may be able to sweeten the deal by offering to hand
-the secmark's 32-bits back over to them in trade (assuming we are able
-to make secmarks work inside the new skb_ext security blob idea).
+I think we may get into an ordering issue there.
+ucsi_connector_change() reads ucsi->connector from the notifier path
+without taking any lock, then schedules con->work. A weakly ordered
+CPU could see the new pointer before the connector setup in
+ucsi_register_port() is visible.
 
-I don't think the LSM framework code would be too awful.  I imagine one
-would need a security/lsm_skb.c file implementing these four basic
-functions (and probably some additional fluff):
+Responding to the Sashiko AI review [1]:
 
-/**
- * security_skb_alloc_blob - allocate a packet's security blob
- * @skb: the packet
- * @gfp: allocation flags
- *
- * Ensure that @skb has a security blob allocated and assigned to it,
- * if a blob has already been assigned to the packet it will remain
- * unchanged.
- *
- * Return: Returns 0 if successful or a blob was already assigned,
- *         otherwise a negative error code is returned.
- */
-int security_skb_alloc_blob(struct sk_buff *skb, gfp_t gfp);
+- UAF on re-registration: this is pre-existing, since
+ucsi_unregister() never cleared ucsi->connector or ucsi->ntfy. [2]
+sets ucsi->connector to NULL in ucsi_unregister(), which closes it
+with this change. I've left that out of this patch to avoid a merge
+conflict.
+- Gaokun EC IRQ stalls: [3] moves the two-second wait in
+gaokun_ucsi_notify() to delayed work, which should avoid this.
+- smp_mb() before read_cci(): this ordering hasn't changed recently
+and a full fix needs barriers in the glue drivers too, so I'd rather
+keep it out of this patch.
 
-/**
- * security_skb_free_blob - free a packet's security blob
- * @skb: the packet
- *
- * Free a packet's security blob and release any associated LSM state.
- */
-void security_skb_free_blob(struct sk_buff *skb)
+[1] https://sashiko.dev/#/patchset/20261204012637.2469388-1-jthies@google.com
+[2] https://lore.kernel.org/all/20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com/
+[3] https://lore.kernel.org/r/20261205002923.1370-1-getfeus@gmail.com/
 
-/**
- * security_skb_clone_blob - clone a packet's security blob
- * @dst: destination packet
- * @src: source packet
- * @gfp: allocation flags
- *
- * Clone the security blob in @src to @dst.
- *
- * Return: Returns 0 if successful, otherwise a negative error code is
- *         returned.
- */
-int security_skb_clone_blob(struct sk_buff *dst, struct sk_buff *src,
-                            gfp_t gfp);
-
-/**
- * security_skb_get_blob - get a LSM's share of a packet's security blob
- * @skb: the packet
- * @lsm_id: the LSM
- *
- * Looks up the security blob associated with @skb and return a pointer
- * to the start of the buffer assigned to the LSM specified by @lsm_id.
- *
- * Return: Pointer to the security blob buffer assigned to @lsm_id, NULL
- *         on error.
- */
-void *security_skb_get_blob(struct sk_buff *skb, int lsm_id);
-
-... beyond that, I would expect that individual LSMs would interoperate
-with the new skb security blobs similar to how they interoperate with
-other security blobs today.  The only significant difference is that
-instead of fetching the blob via adding an offset to a void security
-pointer, they would fetch the blob via a call to security_skb_get_blob().
-
---
-paul-moore.com
+- Jameson
