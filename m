@@ -1,95 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796899807;
-	b=KVkBTSKs/UIv3GLLnIjLWXniMgNRiakNbQT3fDTW/oi1jSEdG4hqPHnoyO5E2R/LeLSk
-	 CpckO2/ep31yg2LHcyZfes9jBNIGa9bUjrzm8ND292yrLv/bRN3t7dh6EC0JOrzLvMhOp
-	 xIwtycdEEqwZMQQ0T/jmkp0C82PpYjsli29SCAStUPqGnkjSQaorg9a8wUb4PkHVgryOX
-	 93M3UmV1jAnNnNILO5O6zARFxdF8q5A+G4Sef5rtdVYgzDK9HEySv9VOtpRABO9BqEF0v
-	 olIsOFuKnHF6kp/jtqNiZFyMMka4d1k6CmrlGF4/UY6Mz06qY0rdGUScXQEMO7UvR3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899807;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=u8ExhsiY2askC4uo+UR52RqyX5r9VcC83fDifYa0MuA=;
-	b=sNJEOsmnhCnd781faKY71tUt8UCneJFvuyaYmKqMBufNUNSwhaHW3leoTs/XRMxk3fkL
-	 VpCrmP48vSbCkjzGE4T5m+8itcoGI3RGKCtUydfh+MTqBXpzAqUEX5WI8gliv52onKIxw
-	 AIUc9Y1uZZk9Uw+Cbkrff34lteEWSQKIpGrEVqFCz04ED824G/G4Jz3QZmdoGFHwQjAmT
-	 0IwryFpIgdd4C2Y3AXPYK5OdFakvZDN0rHmdVLxp0eEmqgNl9/KPm3KvM42kMMgmYiv1w
-	 2qNtNqLSDY1MY1ZlUup6xeyGYM0WpybXIiXm8EqlH+2V2gGy0BuHfiwv1+LZR8lH7tQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z37U63FV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.18
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010018.outbound.protection.outlook.com [52.101.56.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796899811;
+	b=oTB6AcW4142BISHo01aPj3c7T81o2c21BGzOkMRAu3WpQAOvNG3FywYb2I54Cn+xtLw9
+	 dMhodVTEVOFk3SAR86TNQ9rvoB4/iSvSlLKbpvCvWpDA6CHi6LjPaGxR95trASjlWU5JV
+	 E/nXW/JFegkG54dFimStsLFlvLoiwQpzwx8U3Ryk7rv/kMO2jTKKSgb/Pouvcgg0kozcN
+	 goCf6dUh/RkuWlyX6r/HC+woCYNCGqF8h44oKjdu6Miv9b/qm99+4jYrn3OqB6JUJDlwx
+	 EOCATWfT2pvPyKdfQPr1zcLhmWWwwYl4G2sNeZ1oMzwxbNHf1++etRW3qJb1K9qImrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899811;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
+	b=E43tBB2Vv+05Nk2HNcpbyv/LfnlRZPXhNxZULoFzEgNR/yFJ0+jRV6dvaGrS7NjyQGAS
+	 iBFcGB5oITmxZW/TyZ7+ngiCAMUuU80LaKfREUOwZcFMKFTQiUAp5aliSRLZjBoEisDF6
+	 wH2eoau1WgNyrYAxhQSLXPZg6N8Ww9cS6aqQQ2q7+7aAKPl1qjBwPAEFEhws31KRZLNPD
+	 iTBHMlrl5s3GRKqyHoNV7b8cTtFErL4Yfc920qDwItbrPwwoFOfH631qv06acC5LQPIyT
+	 ivMDlV/tuY17heqd1j8tXSKK5sX+/OFT/r22ZCSanLeMY7XEAfl8WQknL1do49uezWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B9D606A31A;
-	Thu, 10 Dec 2026 10:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B9D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15E8E606A331;
+	Thu, 10 Dec 2026 10:50:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15E8E606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Z37U63FV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wHovKjM+oqw789oG0EiX+AkfpVtjP6wHyCxTF/JXGAgjoa2p89970UQxXB7ZGjXVIJpcXpFXNcc/Dj8EsxhPv3UmaCjeVylBS7gSb+t3gqdl5hyg5++wmMx+vsHXpB6kC9S3gyEhvivz3WcX+fVxfXxdo/N8Gi5RFSe1iDLB0Z7+8oCeiGJwJmK215iMwqgKrfyTzb2QJSVMGkN1q/olEpSlj9J6ZitiRwviPfpH2dVqG4kPP3tK/TGyAPmDbCMqMsgtX3gnEhnK1RJ2pHvGkrihwz7sg32+FfFyHw+0NQ15GDlRypPA/p7PHLq/aq1StPTuxLCPBnLhKmb3ctBQlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=u8ExhsiY2askC4uo+UR52RqyX5r9VcC83fDifYa0MuA=;
- b=La3i3JklpGdW0wOfRA2p1MMHQwqMppcFBc0znfO+8Nt4OzPHh1iBPnB2XSk1aeR+3Ier4yg4bE1G0R2X9MKCKSHCNv1DYonRg8CXZ7+yIP3um3kP8CiZLzllw8IATbsEiJ/J+nJsSkX+6PkLzWAxuqQ+TvyXzCJVyRrDJhN8/f5Exb62e8+n6EZr1loZ6E+vkyZu5gAWu+zjqtDDW7vjSp2yv/57RgBuBPclmLrcJyi+dXB/IcDlOZTWGZbPsIJfBdL4fSO3ILtoswXXaV/t666XxNHKWztnlT4dJQDp+S9/kdDXObRo8oEx3cfJaVCNALCQgS2B5W+l+WY7HCu+Gw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=u8ExhsiY2askC4uo+UR52RqyX5r9VcC83fDifYa0MuA=;
- b=Z37U63FVCoXIEgCpJ7aowbUraSyqYlzL1P0GzQJ+f5K45huLHjPmVFwNqoK7vTXIxCTkLzSJVwwNtlbyynG0ST8GsceKRpK6jHJnKlgqaylMRA70qla0nXrx+gQdp4kJC2tfJ1QdApkyXit70q1QkrfC25Z8NHyXtn7uqLNSaaE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SJ0PR12MB5673.namprd12.prod.outlook.com (2603:10b6:a03:42b::13)
- by IA1PR12MB8080.namprd12.prod.outlook.com (2603:10b6:208:3fd::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 10:50:04 +0000
-Received: from SJ0PR12MB5673.namprd12.prod.outlook.com
- ([fe80::c3e5:48f8:beb6:ea68]) by SJ0PR12MB5673.namprd12.prod.outlook.com
- ([fe80::c3e5:48f8:beb6:ea68%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 10:50:04 +0000
-Message-ID: <a859d3dd-ec00-498c-846f-0b4fc885e6b4@amd.com>
-Date: Thu, 10 Dec 2026 11:49:59 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/gem: Add some cleanup
-To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
-Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, open list <linux-kernel@vger.kernel.org>
-References: <20261209222850.1572823-1-robin.clark@oss.qualcomm.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261209222850.1572823-1-robin.clark@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: BLAPR03CA0137.namprd03.prod.outlook.com
- (2603:10b6:208:32e::22) To SJ0PR12MB5673.namprd12.prod.outlook.com
- (2603:10b6:a03:42b::13)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZCuVnjVi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796899810; x=1828435810;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=LkZ39BHptsWUdqK45TeQjfuSigB77cQ5ZNuIYULMQZE=;
+  b=ZCuVnjViVWl2UEA74iS/Ve/mMhqEHUCMQpWV9+a7AdPJnof7OTLxBdYA
+   pl/s3i86Qf1OWBIdmCqAokPjlbyD0ttnxZ1A0P0r3Jk028XYDu3zVVV6t
+   qqJ0ztbZG2LZ7YIQleMbpyQa4TVv2k0iLIB/YOWS+BvuDPWHkjnawC2TG
+   owpAqcv0Z9tI8At9Kv/9BygguG01IMzI60+UGHf2/hVXaYyn3UKiaxriK
+   EcJs6C+WA0qSOPE0GBT7pmefrFcZtPipKEHQRrcD9cMNcpOfup7+J6qQs
+   VBd0/TpS6Vu5u3qfYnOL3xrva0rEK6d4YWgTtNdTdFPRssIl6HSTqXBo6
+   Q==;
+X-CSE-ConnectionGUID: QrW2SljIT8mIK74imuk+4A==
+X-CSE-MsgGUID: tx6q0Fg8Ri6eFl3V7IbwRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5969514"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5969514"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:09 -0800
+X-CSE-ConnectionGUID: 0RDzO0raSk6KqdpD+Vzx+g==
+X-CSE-MsgGUID: 0VubSjOsQt2+MydKNz89JQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="17287552"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 02:50:05 -0800
+Message-ID: <f907a639-904b-4d72-b603-2925f5ac8bd9@intel.com>
+Date: Thu, 10 Dec 2026 18:50:02 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,116 +72,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR12MB5673:EE_|IA1PR12MB8080:EE_
-X-MS-Office365-Filtering-Correlation-Id: 511479ba-c1a0-4a59-35d4-08df56ab58cb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|22082099003|18002099003|10067099003|261102123227099003|56012099006|261022115727099003|261026121527099003|261021121427099003|261021135927099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	K6YDr+MssPV/ePlkzmGi1dCPY+0JYTLqfrMAdpCX0NcofnyyvWJ5Oz3UQVkYzHA1fOqW3DgodfUFsiupq/AAeEggn00sUQmzWOzMFpAojRdExNPW5PK5wcF3tnFgoUelWfgfrfuJokISB0Zo1zkFO7o5zpv9T2XdOKw8696nFQElfQI/Lo5V8CpK5uPilkQ9I7wozpcVU8QAqK6c9oRmmdNiNFCs4Ph25ZQgYfP8AJyv4R7iv0baY+bjKoPJVKLG4IITQE/KLiYWdFv9gcIiqtSSNvEy8Jn3fRkCiDewIGdmTxtFXzRZZRPHnx287vzY0y21x42nWUsKXiF/2G6pW9gJ/eZH4VFmORAGxWy5KKLL1wSzISXnQ0/WcXsU6lwZnrhnU86BLYHGlFZ7+1k8NL2n6kLo3wC46wqDFHrZXNld9mKEMs3VpvATbGXivLO0tqmxJiOiaPgUFodTk1I2+pZvbdWmRRoiuGb4WRih7Yr4vJ7RF7ZIdaF7+UBgq8BVWQw+0dyWduOj24d/JnqZU4tMjZrMnidCqPhUMWx9omFIZS/UEil43bprdSZPMDGrTjQkFgPhbgNLciIuBR4E5QZPDjELhvQ5Sce3/cll7l1ra23TGVSwM1uqHJ0lGjZX9qs1VbxVag0V3z5daqDswOPGWcHR3mxHqo+3XR4K6Cc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR12MB5673.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022115727099003)(261026121527099003)(261021121427099003)(261021135927099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?bFZxNVdyQUJJaWVZaDdkcG53SzltMS9pb1M1WFhSdnZnQ1U4RWpndkpvYm5I?=
- =?utf-8?B?RzJDMkg3QWk5UjR2dkNpUXpvZHhKaTJhMlJPZC9pZmN1MTllSkFyWTZVbzZI?=
- =?utf-8?B?TEhrRmFVUnd5cUZ0R3YwUHdrRThQcGZNNnhpRUZCQi9hbG9GTEZiV3ZTMkNU?=
- =?utf-8?B?OE1IbWdBMC9OU2ZTYllVa01sNGdDWDdqbUxJRzVwcENwYU4xRk92UHlTc1ll?=
- =?utf-8?B?WE1pSGtYYW1pRnlFZHJoQ3ZnQlpRMlZvTVE3VEZaMVBvNmh6NDM0SUFwT0M5?=
- =?utf-8?B?NjZwR3pPNTNEWE9wUEQxSXdBd2RCd0k1bDhISGNIUWJCZGQvdVpOSFJObytm?=
- =?utf-8?B?dDRXVTZmOEpyczZLT0Vzc0lsWVoySVNIWEptUnUweXlKK1dneDZTRFllV0J0?=
- =?utf-8?B?ci9Hd3JSZGNCcFRxMEl5eEk3K2RkL3Y3dlJsbHcwTlVPNml0U09qVE5HK1JH?=
- =?utf-8?B?dEFLVSs1cTIzeGdWZnZkU2dxWnk5TTBsWXFOMGxrbm1vaXM3RGtXUTEvWDVP?=
- =?utf-8?B?VlFWRUphUU93WThPc2pXY25Sc0ZUcTNzTWNXQ3RiVE9TYlFFamFjTHJNMUNZ?=
- =?utf-8?B?bnk1VUpORFFYYUxFU2w0Mkk4a3U0Mk00VzlPaE9pQnZrb3V4bjUvNnlsK3E4?=
- =?utf-8?B?NDJGRkh4QlU4ZzlZNGpLdlpIdjFUTjJxajdmT3h1QmZ2cU1na0xxL3ZyQnpZ?=
- =?utf-8?B?OWliZXlTRWhXU0lWM2VVcmdDSU9aQ3FOU252VC9ROEowVVJuOEFaMTNNcURL?=
- =?utf-8?B?czZVblc1VWh4WXJicGVOTk9vT2REYXQvS0JRaHpZSWRBRGt2eUhNRGJoenlo?=
- =?utf-8?B?d1hWdmpsbnZKclNNVERJMHdqL2d0NTVaUjZKV3oxVGVIMUd0THVuNjkvQzhL?=
- =?utf-8?B?cGpZbndMSXZlSnk4SDNJaVlXQWR2cDJqTjQ2d1h5MFVEZTBmSHR3TWNmaU4v?=
- =?utf-8?B?ck5CMmoxZERTcVowUk1PYUJDazNiVi8vWGpsbHJlbGFVemswS3k1elExQ29x?=
- =?utf-8?B?Q0M3cUI4M0E2TXRvSDR2ZjJKVndDUXFUb3FKWnkrSWQyZFhRdmIxUjVZVmtl?=
- =?utf-8?B?bkFRUE5CSTB2K3ZpWUNsb1FYbUNlVkZpR0pZS1ZhKzJLTmU2QjkrUDVJVWYz?=
- =?utf-8?B?WWFEdU0rK2RqSkNrVnRJaGdRRVB6YTZRMUF1dGYyWEZZY01DK2N0b2pZOXlD?=
- =?utf-8?B?TUZUNzdaVm5Oc3ZNRkwyTk9KRVBHdTdjSTExZHVzQ1VjTnlMYXNSWnhoNEpK?=
- =?utf-8?B?ajY3WkYrbkNEWUVHZ1h1Q2dwOEFkZUhWUFF3TmZzcWVjQzNTYUI4MnU1UDR2?=
- =?utf-8?B?UUFKT1Q3OGRuVEE1bWk5cTVEY2l1UW5hOG16S3hIci9udWtsb1QrWG53NEVn?=
- =?utf-8?B?SjBJS3BiMjBmU2pFRmRNREVja2hJcmdaNGx6OXRJOEwvNjNYL3E0WGRTN2o4?=
- =?utf-8?B?QWNhYW9xeUJnZnVEK3g2L2xid2pXMEhGQlY4RGk3YkRwaWIzNUZKcGVOa3ZT?=
- =?utf-8?B?c0ErYXJBZUlGdlJtNmE3bGFhVlBsYWkzeXdob29jK1daQml4eGRDTDhuU2h2?=
- =?utf-8?B?YVREZ29yclhTK3NDekxtMk5FcUFnT2JWbCs5dUVuV2ZvSGkxcWhNUTd2bnJE?=
- =?utf-8?B?UGZZZVVYMXgyWHRyQk1uT093THNVMzIwOU9MRVZ3bHZ6M1BkNWFzdHFUSnUx?=
- =?utf-8?B?MXdYV1Vvb2hBSjhXRTdqMnhYb1lyZXAwVHJKRG9tWmMwSno2a1U4cTk4Nks3?=
- =?utf-8?B?K3NVSDRhWXVGWDBpS1dseDNpUlhEeExDS3BtUFVoY3VMOWhyelkvaGwyTnRp?=
- =?utf-8?B?NnZsRG14dk1yZ0UwYWdzZ09Vem1xbmEreXdrTzRFQU4yRHdRQWNHOW9Ra3E1?=
- =?utf-8?B?aXc3eDl1bC9ZNm9oWVRheE1SVHNjRkJKaXBTRmlYdEtqdUxYL1ppQnN6S3M0?=
- =?utf-8?B?SG1yTC9qS29FTmdHUjVXVzRXQWhGenIxZDkzUnlTOGdIeDNqZnFmZ0trb3Zi?=
- =?utf-8?B?TkdNZis5d0EvNHV6TWFtdjJMSHQ1TW11U2VFeGFNMlpzTldFQjF6Q1RkVy9T?=
- =?utf-8?B?d0VBdUxsdzYwK0xBUFRBOHVENmdpV01YdnYvTTZPV2xrdEM1cStkbUZrWVov?=
- =?utf-8?B?c0N1SHBFN0JvMlQ5WjJqZ1NYUGZTNjFLYjVubnlaanBmRkE5KzRNWU0yNUZK?=
- =?utf-8?B?cnoxTU4yaGZSTlVFaFduaERsYzdCSkJJaEtsZlFXVGk3YURiZUdFdDBRMWZL?=
- =?utf-8?B?bStkeUFDOXFhYWRhL3FEcS9JQ2lRSVZ4Ty9MWXo4SDd5NFJNdWVlV2ZHdXpo?=
- =?utf-8?Q?RfgczyhVStLyToLifP?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 511479ba-c1a0-4a59-35d4-08df56ab58cb
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR12MB5673.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:50:04.0837
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: DPNTP7lcsCxqZlVkDtVTWslUEas63pbk2zYQ2ohFVlJ4y4Emb7vS6TdR+cLsSCe1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8080
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 3/6] x86/virt/tdx: Add extra memory to TDX module for
+ the extensions
+To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+ kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
+ adrian.hunter@intel.com, kishen.maloor@intel.com,
+ tony.lindgren@linux.intel.com, peter.fang@intel.com,
+ baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
+ artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
+Content-Language: en-US
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20261202-tdx-module-ext-v6-3-f6d8510fe498@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/9/26 23:28, Rob Clark wrote:
-> This lets you do things like:
+On 12/2/2026 12:43 PM, Xu Yilun wrote:
+> The TDX module needs memory to build the extensions. The TDX
+> architecture implements the extensions in such a way that they use the
+> memory outside of SEAM range, so the kernel should add the memory
+> upfront at initialization time.
 > 
-> 	struct drm_gem_object *obj __free(gem_put) =
-> 		drm_gem_object_lookup(file, handle);
+> Introduce a new memory adding process backed by a new SEAMCALL leaf
+> TDH.EXT.MEM.ADD. The kernel queries TDX module how much memory needed,
+> allocates it, adds it to the module, and never gets it back. Note that
+> the initial implementation can't work with DPAMT. A subsequent patch
+> ensures these 2 features can't be enabled simultaneously. This doesn't
+> break bisectability because the extensions remain inactive until some
+> subsequent kernel change enables an feature that uses them.
 > 
-> or:
+> The TDX module accepts the memory in the form of an HPA array. This
+> array is passed via a single 64-bit SEAMCALL leaf parameter, which
+> encodes two values: the PFN of the container page holding the array, and
+> the number of entries in the array. Create a helper to encode this
+> format and name it after the TDX module term: HPA_LIST_INFO.
 > 
-> 	guard(gem_ref)(obj);
+> TDX module extensions consume tens of megabytes memory that will never
+> be returned to the host. Use contiguous page allocation to isolate these
+> large blocks entirely. This is a simple way to avoid permanent memory
+> fragmentation: requiring the full size to be contiguous is more
+> expensive than needed but should be good during the boot time. Print the
+> allocation amount on TDX module extensions initialization for
+> visibility.
 > 
-> And get automagic drm_gem_object_put()s, to simplify error unwinding,
-> and such.
-> 
-> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-> ---
->  include/drm/drm_gem.h | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/include/drm/drm_gem.h b/include/drm/drm_gem.h
-> index ed329408acbe..93da7144d158 100644
-> --- a/include/drm/drm_gem.h
-> +++ b/include/drm/drm_gem.h
-> @@ -34,6 +34,7 @@
->   * OTHER DEALINGS IN THE SOFTWARE.
->   */
->  
-> +#include <linux/cleanup.h>
->  #include <linux/kref.h>
->  #include <linux/dma-buf.h>
->  #include <linux/dma-resv.h>
-> @@ -586,6 +587,9 @@ drm_gem_object_put(struct drm_gem_object *obj)
->  		__drm_gem_object_put(obj);
->  }
->  
-> +DEFINE_FREE(gem_put, struct drm_gem_object *, if (_T) drm_gem_object_put(_T))
+> The TDX module provides a metadata field "required_pages" to indicate
+> the required memory size. This metadata is meaningful only after the
+> add-on feature configuration. Don't read and cache the metadata in
+> tdx_sysinfo. Instead read it right before allocating memory for the
+> extensions, when it is guaranteed to be valid.
 
-The if (_T) is unnecessary I think, drm_gem_object_put() is NULL save.
+It doesn't explain why the extensions needs to be enabled. It's for add-on
+features right? If so, ...
 
-Apart from that a few uses in the DRM subsystem code base together with the next macros would be nice to have I think.
+> +static __init int init_tdx_module_extensions(void)
+> +{
+> +	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
+> +		return 0;
 
-Regards,
-Christian.
+... seems we can add a check like below?
 
-> +DEFINE_LOCK_GUARD_1(gem_ref, struct drm_gem_object, drm_gem_object_get(_T->lock), drm_gem_object_put(_T->lock))
+if (!get_tdx_usable_addon_features0())
+	return 0
+
+> +	return tdx_ext_mem_setup();
+> +}
 > +
->  int drm_gem_handle_create(struct drm_file *file_priv,
->  			  struct drm_gem_object *obj,
->  			  u32 *handlep);
-
