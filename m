@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908733;
-	b=W9zA7EdzgTU3TQd+0sk3h2GNnv42QQBDm1CBINIdgqVjWWCm1B4yRa0XR0CQcMqMqgYH
-	 r0aWnuC0ayi2rAv9+EIyqDYxuR+JZzx2kKeEDe50UerCrYUvkh5JWsci1HTp+BknMSitR
-	 V/xfzZS+OUqJUPpu4XFQ8XIg7TT4g7usyFC/pthbG5NBiDYP+UnCOvjxcrubWjqdbzC8W
-	 2Ga9WyrabJJ4EIGko+qfO2n01LDWTdbQl6sC8B5kYuGsB+OgWQEXvHj3V3jtZyMVRZL0a
-	 jvwZgkaXYh+9lAI+4VgpHOqn+AML8q2dTbFic2g2FQI2XLT1dTfodKt0MoGNkwOk72w==
+	t=1796908734;
+	b=uVZQHgjkUdEuiTVDL0aeNZWqUnc8KucipGd9vkbYlhuLE7+4txmiqKd7+9G0f7PDO4yt
+	 mH8pnz8ga8sDeqvOGGJwcRG4mCLeSV4n+XJaV5osv6VStHQxwx2mHGolHixWjkzg8bzy3
+	 lMaWkr1yp6ADkWjUtQQSYcXj6JeaCJKEha0TIlm5Ri8an/R94+7salE+SNr6GuwPbXjuK
+	 r2JDMiJHFRLVB1jbhDSdrvRzL5gFzUVcA+FruZCYH3rvKryu1s2yx/t+rSu5AWvzI2n7p
+	 2OIRoAx82NKMqzV1Gr3PeoojBrT8klBw03aIbynx6pNy60445OCrwc4pcd87O73okpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796908734;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=/N8/R+HKBPafzFeKydE5aBF77YE4d1lZm8gYFWc5WAk=;
-	b=W+9UEZ8WbfU8j2bgIvYa3nBSPKus0R6n+0HAncp9A51+GdcvtCCLBIb8kBbDVNg42MAf
-	 Cp+eybr8J40HGZYm9esdlmkZkmNSztJ+sr90w1HLOkE4u/m6rXHKpEREDyuH2ne0CMDg3
-	 nTLJl3oSnVK3n2WM11ZJ0deS9hN9FXjSLjUMUR+0M+dYOy3CNM9KTUDI2wPmMw2dQlstv
-	 C0l8KezI+UD1G8Wxmw7lLuRp2AbsupyAzzABuY6mx+00S7efBF5I+py1SBzHvXbdaWy9P
-	 eCQZ8I6JPCSxfNxzyhK+Sw9mvcAhRSmMn45fDz8S27wsBJlbU7vx0rqAJ3U8SNI1NuA==
+	bh=4flRb9Ov9QLuBoI4di824KuztzWYEvA9sIVIK+zlPZk=;
+	b=46wTg4/Jqkb9nWuMJiFObARsv9AfhS88hA1j4SJvyldVtFFy7BSR/LCyj/ckHTqrCmQb
+	 V4WA5op3H+MoYnGkU+p0u/HyFU//oM+LqseHsV+UffqEeJuzZeBO+gfzxfCWt9tTwE6UJ
+	 kUEOdKJgSVJuDXQqwQYwcrOVMfEYW1l2+tnJHfkZ08DAEunWg0dWh3o8FjFEvepyxcpdu
+	 2g/lMw2A6owdPBhZIjn3Z5g6JCUXUezqEHxNAhzbOuoeW6Eb2iODx9SEJcp6E7dvX6kLJ
+	 0BYvcox20yc+TLW+rpjbmVXZl9yA0vSWFp540FiBH0zHgFbFd8Yi9a/PoHP+j18KHZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ST/gFaoa";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e41ITXaX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6CA606A338;
-	Thu, 10 Dec 2026 13:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95426606A33A;
+	Thu, 10 Dec 2026 13:18:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ST/gFaoa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 063651F00A10;
-	Thu, 10 Dec 2026 13:18:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e41ITXaX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79ECC1F00A13;
+	Thu, 10 Dec 2026 13:18:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908732;
-	bh=/N8/R+HKBPafzFeKydE5aBF77YE4d1lZm8gYFWc5WAk=;
+	s=k20260515; t=1796908734;
+	bh=4flRb9Ov9QLuBoI4di824KuztzWYEvA9sIVIK+zlPZk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ST/gFaoanEJCo9EHsQKBk7mSCX+1I3IdkFCuIfJZdj2Rl9aFCBDso45KQA547LCwY
-	 B2emabwIutknmF7JXrMV3mwOCNJ+14Z03B7wo0wik6h6e4ybPEEi+0mDYnILW4P40j
-	 x92zu77F+ham4W8dz0XJsH6mJTNSz5G9JyHrQ/XDB0A1v6GfUB06dAuv0BRMEtmAQ3
-	 9p0W6l30Wb6YMMKEHkda1LEt781KVYosSII7IMfadEzbC7bdtGdgz0TajSf9obt6d5
-	 QCngMWsQX1BxgucurHZCPWlmdF2lf/kH9R1VpoxfNAW4voozOAtGrmsxUSD4MLwomn
-	 Rz0/7FEhYxKCg==
+	b=e41ITXaXkmBQpPC3rrcuQQjVs7QyE8pUeFtGB0K/DHuYcwzHKpRpbbHa6uMwNs+Al
+	 v4WrxGZEgrTQN+mTMo9a+dDAY1PUKYJX2TldrjyFT3GNz0hZRYm/VRpggt2fXX6BpB
+	 wxgKaAAztoGpjFiwezenFovf0fSChutT5GZs3IgbG6owyXX7Nmr96jM17XDvqxzl/u
+	 nd6wI3Vft1EvMtiQnjfPW4N41wzPggKQy1i2pE91Px5jEciuk+kllj1GB6nmRGAt1b
+	 Bs2O2lEcno4c7WRPMXFsRsyyGn/w8QmXTgJuN0v9T9vDCR804vQ+3Vq/GAqJ2ZhNI0
+	 l9Ba3MMVsGpDA==
 Subject:
- Re: [PATCH net-next 2/4] net: dsa: b53: Get reset GPIO from device tree
+ Re: [PATCH net-next 3/4] net: dsa: b53: Allow 2.5G on BCM53134 IMP port
 From: netdev-bot+sashiko@kernel.org
 To: wafgo01@gmail.com
 Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, florian.fainelli@broadcom.com,
  linux@armlinux.org.uk, rafal@milecki.pl,
  bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 13:18:51 +0000
-Message-ID: <179690873160.3148.6541400233279268252@kernel.org>
-In-Reply-To: <20261207221352.64396-3-wafgo01@gmail.com>
-References: <20261207221352.64396-3-wafgo01@gmail.com>
+Date: Thu, 10 Dec 2026 13:18:53 +0000
+Message-ID: <179690873307.3148.12507655476899464146@kernel.org>
+In-Reply-To: <20261207221352.64396-4-wafgo01@gmail.com>
+References: <20261207221352.64396-4-wafgo01@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,10 +68,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -79,155 +79,170 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The DT reset GPIO is requested and deasserted too late in
-  probe.
-- [Medium] b53_switch_reset_gpio() in drivers/net/dsa/b53/b53_common.c
-  still drives the reset line with the non-sleeping gpiod_set_value()…
-- [Medium] On the new DT path, failures to get the GPIO are silently
-  swallowed.
-- [Low] In-tree boards change behaviour and the commit message does not
-  say so.
-- [Low] The comment in b53_switch_reset_gpio()
-  (drivers/net/dsa/b53/b53_common.c:1026) still reads "Reset sequence:…
+- [Medium] b53_phylink_get_caps() now advertises
+  PHY_INTERFACE_MODE_2500BASEX/MAC_2500FD on BCM53134 port 8.
+- [Low] The subject and body ('Allow 2.5G on BCM53134 IMP port') say the
+  change only affects the BCM53134 IMP port.
+- [Low] The new comment in b53_phylink_get_caps() says "BCM53134 IMP
+  port: 2.5G SGMII to the SoC", but the code adds only…
+- [Low] The patch maps SPEED_2500 to PORT_OVERRIDE_SPEED_1000M |
+  speed2000 in b53_force_port_config().
 
 --
 
-net: dsa: b53: Get reset GPIO from device tree
+net: dsa: b53: Allow 2.5G on BCM53134 IMP port
 
-On non-BCM47xx platforms, this patch makes the b53 driver read the switch
-reset GPIO from the "reset-gpios" device tree property. The reset sequence
-now uses logical GPIO values, so DT can set the polarity. The BCM47xx NVRAM
-GPIO is marked active low to keep its old behaviour.
+This commit advertises PHY_INTERFACE_MODE_2500BASEX and MAC_2500FD on the
+BCM53134 IMP port. It also makes b53_force_port_config() treat SPEED_2500
+like the existing 2000 case, so it sets the 1000M speed bits plus the
+2000M speed-up bit.
 
 > diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index ee2d27732c0c8..8db0251952187 100644
+> index 8db0251952187..2a18a63931031 100644
 > --- a/drivers/net/dsa/b53/b53_common.c
 > +++ b/drivers/net/dsa/b53/b53_common.c
-> @@ -1020,15 +1020,15 @@ static void b53_switch_reset_gpio(struct b53_device *dev)
->  {
->  	struct gpio_desc *gpio = dev->reset_gpio;
+> @@ -1458,6 +1458,7 @@ static void b53_force_port_config(struct b53_device *dev, int port,
+>  		reg &= ~speed2000;
 >  
-> -	if (IS_ERR(gpio))
-> +	if (IS_ERR_OR_NULL(gpio))
->  		return;
-
-[Severity: Medium]
-b53_switch_init() only passes -EPROBE_DEFER up from
-b53_switch_get_reset_gpio():
-
-	dev->reset_gpio = b53_switch_get_reset_gpio(dev);
-
-	if (PTR_ERR(dev->reset_gpio) == -EPROBE_DEFER)
-		return -EPROBE_DEFER;
-
-	return 0;
-
-With devm_gpiod_get_optional(), NULL means the property is absent. An
-ERR_PTR means reset-gpios exists but the line could not be obtained, for
-example -EBUSY if the line is already claimed or -EINVAL for a bad
-specifier.
-
-Should those errors fail the probe? As written, the ERR_PTR is stored and
-probe succeeds. This IS_ERR_OR_NULL() check then skips the reset on every
-b53_setup() without logging anything.
-
->  
->  	/* Reset sequence: RESET low(50ms)->high(20ms)
->  	 */
+>  	switch (speed) {
+> +	case SPEED_2500:
+>  	case 2000:
+>  		if (is5301x(dev) || is58xx(dev))
+>  			reg |= speed2000;
 
 [Severity: Low]
-This isn't a bug, but the comment still describes physical levels, and the
-code now writes logical values. With a reset-gpios flagged
-GPIO_ACTIVE_HIGH, the line goes high for 50ms and then low.
+The subject says this only affects the BCM53134 IMP port. Doesn't this new
+case apply to every b53 variant and port that calls
+b53_force_port_config() with speed == 2500?
 
-Could the comment say assert(50ms)->deassert(20ms) instead?
+Before this patch, such a call printed "unknown speed: 2500" and returned
+without writing the override register. Now it writes
+PORT_OVERRIDE_SPEED_1000M. On any is5301x() or is58xx() chip it also sets
+speed2000, which is PORT_OVERRIDE_SPEED_2000M on the IMP port and
+GMII_PO_SPEED_2000M on other ports.
 
-> -	gpiod_set_value(gpio, 0);
-> +	gpiod_set_value(gpio, 1);
->  	mdelay(50);
->  
-> -	gpiod_set_value(gpio, 1);
-> +	gpiod_set_value(gpio, 0);
->  	mdelay(20);
+Other chips can already reach this path. On SRAB-attached switches,
+b53_serdes_phylink_get_caps() advertises 2500BASEX for lane 0:
 
-[Severity: Medium]
-The descriptor can now come from any DT GPIO provider. What happens if
-reset-gpios points at a sleeping controller, such as an I2C or SPI GPIO
-expander?
+drivers/net/dsa/b53/b53_serdes.c:b53_serdes_phylink_get_caps() {
+    ...
+	case 0:
+		/* It appears lane 0 supports 2500base-X and 1000base-X */
+		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
+			  config->supported_interfaces);
+		config->mac_capabilities |= MAC_2500FD;
+    ...
+}
 
-gpiod_set_value() in drivers/gpio/gpiolib.c does:
+b53_srab_serdes_map_lane() maps port 5 in SGMII mux mode to lane 0.
+b53_phylink_mac_link_up() only forces the speed to 2000 for CPU ports on
+5301x and BCM58XX:
 
-	/* Should be using gpiod_set_value_cansleep() */
-	WARN_ON(desc->gdev->can_sleep);
+		if ((is5301x(dev) || dev->chip_id == BCM58XX_DEVICE_ID) &&
+		    dsa_is_cpu_port(ds, port)) {
+			tx_pause = true;
+			rx_pause = true;
+			speed = 2000;
+		}
 
-Such a board would hit this WARN on every switch setup, and would crash
-with panic_on_warn.
+Take a fixed-link 2500 on SRAB port 5 that is not one of those CPU ports.
+It used to take the error path. Now it gets 1000M plus
+GMII_PO_SPEED_2000M written to B53_GMII_PORT_OVERRIDE_CTRL(5).
 
-The only call chain is
-b53_setup()->b53_reset_switch()->b53_switch_reset()->b53_switch_reset_gpio(),
-and it runs in sleepable process context. Would gpiod_set_value_cansleep()
-with msleep() or fsleep() fit better here? That would also avoid a 70ms
-busy-wait.
-
->  
->  	dev->current_page = 0xff;
-> diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-> index df00a5ae46c9d..c407f1ce5f878 100644
-> --- a/drivers/net/dsa/b53/b53_priv.h
-> +++ b/drivers/net/dsa/b53/b53_priv.h
-
-[ ... ]
-
->  #else
->  static inline struct gpio_desc *b53_switch_get_reset_gpio(struct b53_device *dev)
->  {
-> -	return ERR_PTR(-ENODEV);
-> +	return devm_gpiod_get_optional(dev->dev, "reset", GPIOD_OUT_LOW);
->  }
->  #endif
-
-[Severity: Medium]
-Is the reset line released early enough for a switch that is held in reset
-at boot?
-
-devm_gpiod_get_optional(..., GPIOD_OUT_LOW) is the first point where the
-line is driven to its deasserted level. It is only reached from
-b53_switch_init(), and the switch registers have already been accessed by
-then:
-
-b53_mdio_probe()
-    mdiobus_read(mdiodev->bus, 0, 2) / mdiobus_read(mdiodev->bus, 0, 3)
-    -> returns -ENODEV if the OUI does not match
-b53_switch_register()
-    if (!dev->chip_id && b53_switch_detect(dev))
-        return -EINVAL;
-    ret = b53_switch_init(dev);
-        dev->reset_gpio = b53_switch_get_reset_gpio(dev);
-
-The MDIO core doesn't release the reset here either. mdiobus_register_device()
-only handles reset GPIOs when MDIO_DEVICE_FLAG_PHY is set, and the switch
-node is not a PHY.
-
-If a pull resistor or the bootloader keeps the switch in reset, wouldn't
-probe fail in b53_mdio_probe() or b53_switch_detect()? In that case the GPIO
-from DT is never requested.
+Should this case be limited to BCM53134? If not, could the commit message
+describe the change for the other chips?
 
 [Severity: Low]
-This also changes behaviour on an existing in-tree board. The brcm,bcm53125
-switch node in arch/arm/boot/dts/broadcom/bcm47094-linksys-panamera.dts
-already has:
+Does the 2000M bit really select 2.5G operation on BCM53134? In the tree,
+the bit is only ever described as a 2000M setting for BCM5301X:
 
-	reset-gpios = <&chipcommon 10 GPIO_ACTIVE_LOW>;
+drivers/net/dsa/b53/b53_regs.h:
+#define   PORT_OVERRIDE_SPEED_2000M	BIT(6) /* BCM5301X only, requires setting 1000M */
+...
+#define   GMII_PO_SPEED_2000M		BIT(7) /* BCM5301X only, requires setting 1000M */
 
-BCM47094 is ARM, and CONFIG_BCM47XX is MIPS only. This board used to get
-ERR_PTR(-ENODEV), so the property was ignored.
+Its only existing user, in b53_phylink_mac_link_up(), has the comment
+"Force flow control and 2Gbits/sec on BCM5301x and NSP CPU ports".
 
-With this patch, the driver claims chipcommon GPIO 10 at probe. It pulses a
-50ms + 20ms hardware reset on each b53_setup()->b53_reset_switch(). Probe
-can also defer on the GPIO provider now.
+If the bit means 2 Gb/s on this chip, phylink and ethtool would report
+2500 while the MAC runs at 2000. The BCM6755 sends at the 2500base-x line
+rate, so it could overrun the IMP port under load.
 
-The polarity matches the new sequence, so this may be fine. Should the
-commit message mention that existing DTs like this one are now honoured?
+The only reason given is "like the vendor driver does". If the hardware
+does use this bit for 2500, could the register definitions be updated to
+say so?
+
+> @@ -1636,6 +1637,13 @@ static void b53_phylink_get_caps(struct dsa_switch *ds, int port,
+>  	if (!(is5325(dev) || is5365(dev)))
+>  		config->mac_capabilities |= MAC_1000;
+>  
+> +	/* BCM53134 IMP port: 2.5G SGMII to the SoC */
+
+[Severity: Low]
+This isn't a bug, but the comment says SGMII while the code below only
+adds PHY_INTERFACE_MODE_2500BASEX. Phylink treats SGMII and 2500base-x as
+separate interface modes, so the comment could lead someone to use
+phy-mode = "sgmii" in DT.
+
+Also, b53_regs.h still says PORT_OVERRIDE_SPEED_2000M and
+GMII_PO_SPEED_2000M are "BCM5301X only". is58xx() includes
+BCM53134_DEVICE_ID, so the new SPEED_2500 case in b53_force_port_config()
+is the first path that sets this bit on BCM53134. Should those register
+comments be updated as well?
+
+> +	if (dev->chip_id == BCM53134_DEVICE_ID && port == B53_CPU_PORT) {
+> +		__set_bit(PHY_INTERFACE_MODE_2500BASEX,
+> +			  config->supported_interfaces);
+> +		config->mac_capabilities |= MAC_2500FD;
+> +	}
+
+[Severity: Medium]
+What happens if port 8 is described with phy-mode = "2500base-x" and
+managed = "in-band-status"?
+
+BCM53134 is only probed through b53_mdio ("brcm,bcm53134"). The b53_mdio
+ops set neither phylink_mac_select_pcs nor serdes_link_set. Only
+b53_srab_ops sets them:
+
+drivers/net/dsa/b53/b53_srab.c:b53_srab_ops = {
+    ...
+	.phylink_mac_select_pcs = b53_serdes_phylink_mac_select_pcs,
+	.serdes_map_lane = b53_srab_serdes_map_lane,
+	.serdes_link_set = b53_serdes_link_set,
+    ...
+};
+
+That leaves this port without a PCS. Phylink stays in MLO_AN_INBAND, and
+phylink_mac_pcs_get_state() does:
+
+	pcs = pl->pcs;
+	if (pcs)
+		pcs->ops->pcs_get_state(pcs, pl->pcs_neg_mode, state);
+	else
+		state->link = 0;
+
+So the link never comes up and b53_phylink_mac_link_up() is never called.
+Even if it were called, its in-band path only does this:
+
+	if (phy_interface_mode_is_8023z(interface) &&
+	    dev->ops->serdes_link_set)
+		dev->ops->serdes_link_set(dev, port, mode, interface, true);
+
+and serdes_link_set is NULL for b53_mdio. b53_force_port_config() is only
+called from the MLO_AN_FIXED branch, so B53_PORT_OVERRIDE_CTRL is never
+written. b53_phylink_mac_config() does no IMP setup for this mode either.
+
+The later patch in this series, "net: dsa: b53: Setup BCM53134 IMP SerDes
+for 2.5G", adds b53_adjust_53134_serdes() only inside the
+mode == MLO_AN_FIXED block of b53_phylink_mac_config(). The in-band case
+is still unhandled at the end of the series.
+
+Before this patch, 2500base-x on port 8 failed phylink validation. Now an
+in-band configuration passes validation, but the link stays down and the
+IMP port is left at its strap/reset settings.
+
+Should in-band mode be rejected for this port, or documented as
+unsupported if fixed-link is the only intended setup?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207221352.64396-1-wafgo01%40gmail.com
