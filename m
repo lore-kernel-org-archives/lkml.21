@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890369;
-	b=Rhkjv6roc3T6MO0xoT6djkqhgTYyDMPOZaYxdK8nuCeY9MhGqr/bjS/SAALUTfGZW7F8
-	 qejJjSys479j7phFhpB5kLHUS7yDSyoLDNXkX02i3wUiBTtgw+FfPIgqQd+hGapO9XOPC
-	 jn8e+fGJdXwR0qlj4ioamM+B6jYmlAbta7M1TdjsM9/2QusIxHCwUN5E6DOfbjzow3pM5
-	 XtvRrG7vKy52TLOINCETrRk1OSpkczBxskq+QzTOGUXb6M4+OYV5vevUhB7wbvb93Nk1V
-	 v+hSSSHPmkfNs4SXmhUi2XV9X/3LmpkdO3Yk6brZcO3dZdB6SYVSnamMOQlugc8l80g==
+	t=1796890382;
+	b=JXiysD7l3sKO2D60twEeNoRsRYGbcv+phlT74KxCeKuDf/FlzGdKJgrDDKXda2ESWmka
+	 hK4SpjhbDR2BPsUKbsCsFKWzDBlQuxa3ZC45OebZcEZkex6CpytvC+749Bc+OpGMa0WO+
+	 WWnjDL/KLU/p5fJRLvHN/zISpaBHBR1FZG3+p9ToMDvwP54l1VPoJL1tW+CK6XzeCHtwu
+	 ifWlazfnwvTqtlcEKfEMZfrqTGXQsrMGnKrv8tlDESZMAgBBo8DYCwmbA7CU45mbi8AGw
+	 OZsPtF+Etpu9mlfEZ1DiRg57/9VhHn6KPFqMkE+ym22XKYtndmsg/RKEy/Hyk9Q9Rnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890382;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
-	b=UbIDVyBRtRkD4+QhK2SDLo+UF98IV1yY1OAt4lYbddtw5IHtO1UIavh9OG8CBym6Fzfs
-	 DfcbwIHjf7Rrj0K2I/f1wSFLrhV6ndDpCol1H4jm4jfh85pmZxtx22AZGjseZSl9Kj8I+
-	 MSBXC9dkKO6J/iN7ANl5Cwm5TEaHotDJC0gqtdgSr+5u5b3VjAiQUkc7ns2Z1tc/z2cWn
-	 /eo0lFRxFJvtoGI2nPMYiNAkADNE+OtdTZU+QjRIP6AK89N6sWHacsbNlWwqju0lfKJzw
-	 9eg0IAu+LLgdTcTNTe3waGZJE8Qy3+WyO5NOxaUJ8mzoIXiStuZqwQ8d/5oRoFl1Olw==
+	bh=4RqGv1Oxv4n6X/F9vm5zUmVU6DXzmuo+O6fTj/REX1E=;
+	b=2NGOvjcfuJQ5CT38J/Fs62NKXZV4UjnxWy3dGU2RZDEMtpZmjDq3rrw1Z+e8RNlaLv6r
+	 Z/6fAGQSQF2w65R0QtHFQnU4Gc7qbYkGM6u3MtK0wn/NcSHsMgpfoIf8HW6ZUCT8sgCuZ
+	 A5DlyrWDX2nkbNOoMpDue3YET6OvGHvgGgQ8Ada1rAT0uPCJ29vwtBAWpOOWWcD6FNsJ9
+	 YXq+8yRYJIJIILLFRbzEzLRn1ndPWFHOu/0zwMOs3vEOXbFQXpQXh6nhK17Q/VpNKZF+y
+	 IA7OjvoP4ccGw7/zLpUnJbjYkdcOpULlmFtTfBEzhitmS/Ji5yxnOBOmQMvGS8t1Rjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzhsfZja;
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNoQC4F9;
+	arc=none smtp.remote-ip=74.125.227.200
+Received: from mail-pi2-f8.google.com (mail-pi2-f8.google.com [74.125.227.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBDF606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBDF606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C4A606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C4A606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jzhsfZja
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b4e2ec4b42so2022617b3.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:12:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNoQC4F9
+Received: by mail-pi2-f8.google.com with SMTP id 41be03b00d2f7-ce16907a7f3so133691a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:13:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796890367; x=1797495167; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796890381; x=1797495181; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
-        b=jzhsfZjaX8w4y/8QPtEP+wAXGfI7AnyeUCYgaV7e3tXu2X9/p77OgMvNzLdbmFo/9i
-         E0aG5uMxePlPrsU9O+epihWbcHMuQO0SV7hFblIkBAMeWaAatl71OBKcWGpcCdQnQklW
-         YHBbHCYxc4yEFpV22ByXPKGD7IiVdikasHXivhHy18HXIewzh2kVy91YXONK7iLB2PYe
-         fQbNoJBzAvTVqAWE+PuPFahw+El8OQcl6lgqO74w9CcxJB+UbWeotufauz9U6XBQSLgM
-         IlacL04A4NoKFqBANmlCNP/WSFkG+we/EjNyhe9cMM1iN6VjRSdOlgFxjcJYzTLFsCrJ
-         xTtQ==
+        bh=4RqGv1Oxv4n6X/F9vm5zUmVU6DXzmuo+O6fTj/REX1E=;
+        b=tNoQC4F9zqh/DWdf7pn97DAzqyHi6Xaa4NoeRA41m1J8i7r1cRPnpzlFmuAnNL84+b
+         ulcZ0jqA3VDklWQx2Q6TUorjW0ZDiBYk55hOQM+PjwikRSmvudYOib1N39lGz9Lio3Fm
+         FUM7g8133s5cxu/8+Xw1CMcsENh8ANsTeXKdPxSY72JBFYtEVqlc4fSlZGwYqE1cgSUR
+         znxD5mGcYyrCuIOjjN/JJ3b0B50Tkfow7I1D19+cPe8/fcgnKI+muCaWywBGGP5aV0Wq
+         IKODLTh8omYgXgkK78tWVkCdIC0QIDpGjTsrHb+1DRALI2O+cFSTeJYxAhQou5KAyk+M
+         GxOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890367; x=1797495167;
+        d=1e100.net; s=20260707; t=1796890381; x=1797495181;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
-        b=FeOnXL2n+TqXTSE+KxD0eRb3U3mHDefwmL4+uGgnebub5uzBV0AuSapy4esKsaSqk8
-         bTmsvcD6Kj/Bj0rBMxtQ4HKb+adqLrLPfwvi7+TLwvp32HSXmpCkYdsq49qra98Esklt
-         nvgoJegCaQaKq28oA9JppMd6HnWT12CYx3xAFBPOJjJIim6VaTTNYKabPbwJ0+8ZSy8U
-         2q4baf34bJFUlVG4QtpksNLf0g7DSDCr45KUoh8NnMyyukxPblbEH9s2aN2Qp5S1dc9x
-         ElJ73FmGnpE9UeR9LQkHrz2F7JuJNp1YkrRh5UUF02eoDognmk1s8PmQ/FoZWg2M3GjL
-         UjwA==
-X-Forwarded-Encrypted: i=1; AL+hErGcs0ghKIPtoJ7wLeLNUGljwz4Na+YBb0iar8MVu0TTuS44SF/Qk+gmIhKIqCVcB0UK3MK61aLaUv0GW9A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z83F6sHa64aSWVaRdQrSXIZD+1/icjMRN8FidV3Svbxv8MzoOQL
-	5zrOSMCkBqkslnthnzpMDzGliXZLTsYEWqy032SvZxdKk5006RIurWj5
-X-Gm-Gg: AZFdTZfJvZbLaJ2Nt9xBMSs/7BIMtxINJsAb90+SgVz1kwS1KKvx2RPo0FYLvzqcGLH
-	RGutK5FMokOQYp5Z4+FA8HIts0ExOgX7FLC1qT37LcBB8HQ/48nbdutuZOYU/ME3iLy3z1X2bys
-	+4wjDokK8JZVCNHEcHssmPRkQ5yJiphie2teLx0wfyXxQ0IYZAyCMdjUssd7W9FBpLnK81dibyX
-	orC2wBPL/r7Z+E1dNZM73RZJwKx9jJeODK6WDgiBrVtzVF72AE3EjjGlUfJFCJNESUaDSi9sSBY
-	5PlCOfVtJkG/i1AwnfrHd+7sua+X/JlKbmqRXS3hLOCtk6TuKZOek2SWLktvLiqtN/rkAPYiETo
-	pUpoGwrNNfAPeyS7hIOzcG7ii4Cn1xjPK4IEdyzBbs8DQfYpi1GgALb5vi7IdwxVxdfdlIrmJKs
-	0wxR0rEVamxwr1tFYi+IiIR5QNaZlUfQz5CLtoJd2sfGtXYhWWMahOUXc/ebKK5VIrIDG52eYuz
-	A07zq4mSPe7z83/GkWi9NvAUPuR8ufcNYtW+hhpntI2+vl3xIaqjjiRyGz+P16DCSvL5IsE9ued
-	WPdxAQD3CxdY8KVhxBBXK+vL3F6lKzHUNkl6bGzJBqFkfZjzRRyTfkazYWidVkRzA0+jpFqZBZH
-	QGqIfYGzkmbcUbE1Hlyb1O9exOTWWQ8o+fh8QPaJuJ+/O2lm2CjiXDZJSD9t2UI5NMToYWWYvOi
-	YkT/Km2LbowCOGGiMsihJOyxmhLfwpzhGk3banEytuIdMdiWB3EpjtLMNUXJIq3bfkSE0YT4u5z
-	g0ulHPTi75LWmG6lORiFtXxFoXv3RxcdMzLRg==
-X-Received: by 2002:a05:690c:6991:b0:8b3:90df:3952 with SMTP id 00721157ae682-8b735af2540mr22984027b3.30.1796890367215;
-        Thu, 10 Dec 2026 00:12:47 -0800 (PST)
-Received: from tokyo ([2601:c2:b00:663::c746])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73664d889sm21281797b3.8.2026.12.10.00.12.45
+        bh=4RqGv1Oxv4n6X/F9vm5zUmVU6DXzmuo+O6fTj/REX1E=;
+        b=iV5rg+Pezo0i/AwUQONiA/hF7ZMH514vUwEnEN6w1X0tUFQ2cQAw82AdfUKANvOGKW
+         mn26opL36izl3pDpFAaQUjejluXHOwDEk8pgvcT3d5YvU3jTyxcLo4dzsgq1YFaaJBLm
+         fcEqWtBgfLsR+uiLK9OlNHPHjBihPJ36VOjwfCQyLTFqI4aLsBxkrMa4RFU5nYy+QuvC
+         gAg1XQfbRxWGA8pNCn27eoGQi1RJlSwh6lkzMnK7r1WaJy9A0LA42rfj7GWgQmHVbyXi
+         Q2n7ivOR/g0WR8mI4DsgYvew/X4TX6o2w42CjVZjETMqmEM0yv/Ygu4sTsMhnwwBFBMB
+         1K8g==
+X-Forwarded-Encrypted: i=1; AL+hErF0bI4EpCeVYychCWTGiatyjWSB9/F+RMyHwrjxVt2Rp6sBO/7ttymGz0n95n73Mz3EWZKRfLN11hbkNQI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWnt0yxLIzpIMmPCdZxnvVt8TpyHBKmMSSmrKazaRHF/oU2NRZ
+	Xke6t5mViT/FYoUMvzzWr24x6iyDQba6YhkBBk5I0uKjP1ldujea9gME
+X-Gm-Gg: AZFdTZcFI/jUG1iQ9YPUojFEuZvn9u+oai1llzvnXXH5uS1MW77YaVQjLVZLA1Mgezr
+	F7L6WImd3/bGbEjylNh1Wv2yoXhExkFY9xwQEWlirmcvMBP+etVE0uD7eqcn0qB2q6erqQ8sVs+
+	+gPxk7na1wne0A6nKoO9pinlQf8Lgk5yAYdHcizhVqJxaDqb35F+csFPA5aKaZTyHrQQH/ys/mW
+	Rm+C++jAWvy1Pw3fIdSg137c9iEmBniyN4iCdTXZ5g02udJLUdiqw1eX2xVoYLRMUvx+y/ZMTN/
+	wO7H7yZ4Cbs14UF254sLfFjWjPFEAQBs2r6EqUs3Fychc3oDWOFqM8VHlYt32CymIIKkcPOw6Qg
+	hhh7azTcTrXm7GdHBaQqrX1gwcW3LGqhM1Bw5NKWmP165x2jJwh4HNBz38w53IQTsSnXNCb+67F
+	CIoKLQlf1eL2taCx/yiWQwebyYiKwW7/dhHRocPUE6wYks+nIqCPQBPXF/jUuX4d8zWYhwkZBdz
+	YLPPsqslBgygOOpGO5GzpgSL/kNw1C/3bUUINhUH/LI69YsZ6oFBG96JN4PYLLm8zOZnxTBFatA
+	8XppDOZrXqSsG14y9fnSvZf5hmDSavDAucxpHtp6y1ZLRf4OAWSmqMrVm7hmvIOrVfh5TOGsG7u
+	QHA==
+X-Received: by 2002:a05:6a00:b41:b0:8e0:d480:816 with SMTP id d2e1a72fcca58-8e4fa14762cmr5217059b3a.37.1796890381210;
+        Thu, 10 Dec 2026 00:13:01 -0800 (PST)
+Received: from lima-ubuntu.hz.ali.com ([47.246.98.222])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fb1d3ad2sm3312487b3a.15.2026.12.10.00.12.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:12:46 -0800 (PST)
-From: Atharva Vartak <atharva.a.vartak@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
+        Thu, 10 Dec 2026 00:13:00 -0800 (PST)
+From: Qing Wang <wangqing7171@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>,
+	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Atharva Vartak <atharva.a.vartak@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
-Date: Thu, 10 Dec 2026 03:12:07 -0500
-Message-ID: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	Qing Wang <wangqing7171@gmail.com>
+Subject: [PATCH] perf/core: Only account newly allocated mmap buffers
+Date: Thu, 10 Dec 2026 16:12:49 +0800
+Message-Id: <20261210081249.3533899-1-wangqing7171@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,112 +108,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When ESP encryption completes asynchronously, esp_output_done()
-calls xfrm_dev_resume() which accesses skb->dev to pick a TX
-queue and transmit.  No reference is held on the device while the
-packet waits in the crypto layer, so if the device is unregistered
-and freed before the crypto completion fires, xfrm_dev_resume()
-uses a freed net_device.
+Reusing the existing ring or AUX buffer must take another mapping
+reference, but it should not charge user's perf mlock account again.
+Beacause no new buffer pages are allocated and the charge is removed
+only when the last mapping reference is dropped.
 
-This is reachable from an unprivileged user+net namespace using
-software ESP states with asynchronous crypto (cryptd).  No offload
-hardware is involved.
+Fix this by removing the redundant accounting from the buffer reuse
+paths.
 
-Fix this by taking a device reference with dev_hold() in
-validate_xmit_xfrm() before calling the offload xmit that may go
-async, and releasing it with dev_put() in xfrm_dev_resume() once
-the device is no longer needed.  On synchronous completion or
-error in validate_xmit_xfrm(), the reference is released
-immediately.  On the error path in esp_output_done() (both IPv4
-and IPv6) that frees the skb without calling xfrm_dev_resume(),
-the reference is released before kfree_skb().  When
-xfrm_dev_resume() re-queues the packet to xfrm_backlog because
-the TX queue is busy, the reference is kept until the backlog
-retry successfully transmits.
+Before commit 0c8a4e4139ad ("perf/core: Further simplify perf_mmap()"),
+the buffer reuse paths also ran the accounting code, but user_extra
+was zero, so no pages were charged. That commit moved
+`user_extra = nr_pages` ahead of the reuse checks, causing those paths
+to charge the buffer again.
 
-The receive side already handles this correctly: xfrm_input()
-takes dev_hold() before the async decrypt call.
-
-Fixes: f53c723902d1 ("net: Add asynchronous callbacks for xfrm on layer 2.")
-Fixes: 95bff4b580e7 ("xfrm: Allow to use the layer2 IPsec GSO codepath for software crypto.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
+Fixes: 0c8a4e4139ad ("perf/core: Further simplify perf_mmap()")
+Signed-off-by: Qing Wang <wangqing7171@gmail.com>
 ---
- net/ipv4/esp4.c        | 1 +
- net/ipv6/esp6.c        | 1 +
- net/xfrm/xfrm_device.c | 8 ++++++++
- 3 files changed, 10 insertions(+)
+ kernel/events/core.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index ae701561d9f1..e3b1dc584b1f 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -229,6 +229,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index e870f12c3ad8..a3f64f938943 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -7344,7 +7344,6 @@ static int perf_mmap_rb(struct vm_area_struct *vma, struct perf_event *event,
+ 			 * Success -- managed to mmap() the same buffer
+ 			 * multiple times.
+ 			 */
+-			perf_mmap_account(vma, user_extra, extra);
+ 			refcount_inc(&event->mmap_count);
+ 			return 0;
  		}
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index d654f0f44238..ea31eed136a2 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -266,6 +266,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
- 		}
-diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-index f153bf695b9d..bc33fdba7561 100644
---- a/net/xfrm/xfrm_device.c
-+++ b/net/xfrm/xfrm_device.c
-@@ -179,15 +179,18 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+@@ -7453,9 +7452,9 @@ static int perf_mmap_aux(struct vm_area_struct *vma, struct perf_event *event,
  
- 		xo->flags |= XFRM_DEV_RESUME;
- 
-+		dev_hold(dev);
- 		err = x->type_offload->xmit(x, skb, esp_features);
- 		if (err) {
- 			if (err == -EINPROGRESS)
- 				return ERR_PTR(-EINPROGRESS);
- 
-+			dev_put(dev);
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
- 			kfree_skb(skb);
- 			return NULL;
- 		}
-+		dev_put(dev);
- 
- 		skb_push(skb, skb->data - skb_mac_header(skb));
- 
-@@ -203,10 +206,13 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
- 
- 		xfrm_outer_mode_prep(x, skb2);
- 
-+		dev_hold(dev);
- 		err = x->type_offload->xmit(x, skb2, esp_features);
- 		if (!err) {
-+			dev_put(dev);
- 			skb2->next = nskb;
- 		} else if (err != -EINPROGRESS) {
-+			dev_put(dev);
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
- 			skb2->next = nskb;
- 			kfree_skb_list(skb2);
-@@ -495,6 +501,8 @@ void xfrm_dev_resume(struct sk_buff *skb)
- 		skb_queue_tail(&sd->xfrm_backlog, skb);
- 		raise_softirq_irqoff(NET_TX_SOFTIRQ);
- 		local_irq_restore(flags);
-+	} else {
-+		dev_put(dev);
+ 		refcount_set(&rb->aux_mmap_count, 1);
+ 		rb->aux_mmap_locked = extra;
++		perf_mmap_account(vma, user_extra, extra);
  	}
- 	rcu_read_unlock();
- }
+ 
+-	perf_mmap_account(vma, user_extra, extra);
+ 	refcount_inc(&event->mmap_count);
+ 
+ 	return 0;
 -- 
-2.56.1
+2.34.1
 
