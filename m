@@ -1,120 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796943667;
-	b=nt5o2T9NnPM9NWKb1uKYRSMJ7Rzte2USqGnSEKZ5pFKoA5gtNVyG/OterM18m/QPTyud
-	 pJJBMGG3XgHra96JjP3IFxXamjGVmUx3yRma81kAkY4EwSyNCG+GC2YB1tjYjzi2viXHH
-	 ZgrHPXgeylU7fh2tTrQSOes3kPiwyd9eMGQ9LLyNS0I79qjUlzDotJP1Y8HOBXBpZt4N/
-	 hlNXMTWS/YVrreF/Ywh/dzaC+WPFNnn36ihMJweK72YJG5ZTrPfZuIqlFvVbjQc8PCcwr
-	 PD+5BKkx+CodTCFG/CA/CW14XVEUuSez+v3eqmREyxUbnWMWKkQF/h/AIZH9CwJftFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796943667;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
-	b=hkEfE2od9PZHQIWtxckAcY54e1X/Bqpy3skuJPDnsMB1sUwl4Gu275jaGwSUZEO6ISN/
-	 jrMbIcQ4xPH1ov571S6EDNCgcOTUytaGc6sxoz5e9vvzkM8ap7ZDhZIwX/mFwaLwA1oY5
-	 FsYliCujeVWaRign/UjdRDbl4rCvkeZBKQbgZgsM5cg0Itu70gc/Ee03s17JZoTTRCSZc
-	 eFV0/bmGMy/p7g4AeFwffga0oTffJNQ9aTOAYIWZE5l1v3cb/hLmqy/cSpNocRG8DXD2w
-	 fVFrySKBNmscIJR4jHWyaHUMx+xG7o0S0GcCLdErWrh/O3acUDbZVLQiV8EEGz0Aw3A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gV+dhdiO;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QvofWVZO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796943692;
+	b=v40mZX+VvQ6jJBG1P78ighvCRxl6zboc14p8chdwmlL1BYG0NixNR0F8UghaagSb7ZYF
+	 PQMSUbelrNKAOxAMaCLaNzW33QrLra9k0XGYNUPzNJ2ULUl9YcHQF64MNNDBod49d/CYo
+	 ed+teBmVuy/9sVVZFAmJHQlLXdFS1qI7xxKGkMO0YkCdhOoctS9/ROUzWns++DKRbq5ki
+	 0wtXF6ZakUCjkO72qkoQFE1v0dNe5kAaYXp/NmFQJqjdfbKjU6xWEvpCpaBC1Uy/8brog
+	 TQ7MO6pbSTkNgEX5f6C7VVw4aP4815qA/uUcFlhK8JdgEzIUP0TURqzUo/tcnw8trPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796943692;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=egDrYaT9eKOwFAYV6hrYohc8Edsq9qir9RlAH6bHE3Q=;
+	b=AeJCKTuKCbX0zCKvVQ1T+1JL/KjeISSWJEdFRCYq1pQPt8j7wNyJ4RZiRkQkLOU+lGQ8
+	 ao1IJhznSOFZ6rRJQJfVnhWjm/RBWq8TemXsasGgICR5sR47zK3CepfyPhvtuS4tcXZyk
+	 JvCMtTbj/+qWjHpdASTlF1R8FrBRbF/8TGN4ikSwxRV4kPDylUWLXKhkpgdiUYLMALR3Y
+	 U0bt9DoQQwZgGv3wVuMfWR3qDXCREN8nzHgQgn/WAFa55cWmJ21OieAUluhsCniIu3Rs0
+	 5PguaInB+WtBWg7fiIyInlm6ubQFSPSrGGt28OB29aglVvokOXHWlJ82FlZEoBOe03w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTtvLnXH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B5C1606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:01:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B5C1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE87606A31A;
+	Thu, 10 Dec 2026 23:01:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=gV+dhdiO;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=QvofWVZO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796943665;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
-	b=gV+dhdiOHNjZpjfDY2EUj5JqR3t66BIRQz/iShmjD+lHA59jWcRNBd2OQXPR/hSDeuRLUw
-	x+ET3Hv5ogd12/qCZyOYEsgZg8eDtgajeD6/t8SFrTZKbtd9C0Mv2AkQACDkomREfq945D
-	xTN0C44uS1ErEXNwe0FbnG+887qbda4=
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com
- [209.85.221.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-417-BoNuLLuVNf-ATm-Z09VanA-1; Thu, 10 Dec 2026 23:01:03 +0000
-X-MC-Unique: BoNuLLuVNf-ATm-Z09VanA-1
-X-Mimecast-MFC-AGG-ID: BoNuLLuVNf-ATm-Z09VanA_1796943663
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f046bf6c42so328281e0c.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:01:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796943663; cv=none;
-        d=google.com; s=arc-20260327;
-        b=evh+7tEk/HSKnSneJg+TWaii3kwIzn4KmmNwL2OYrerqdXQYPUaWTMtsihTdjMcRVU
-         dQO1S4w8B1TcBUPygsFTpSiwhBUrlzejkJdpSLQWR3ThQloCI8fHBurqmwdeYoSQVMCX
-         2rnHhn+W4m8rHAVei3Ce15CVpAK041gr12n0fOn28ttCvh1QggdN34lSSqIG8PqWIApC
-         IsVI+RwwIF4MXPrV6xgZzmXHYmNmGSeck+e+W2I505sChl32Mbv/NYN+MoJQqAVCvUoN
-         bh6gJZYGvLMjWfDlMxlZCd0TCXpEMj0SJs0laV245U4TWtt+YRCYEbPfA4Gydxs7ScPK
-         oK/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
-        fh=PEPG3Sf1llBuf0je4q0zMwrOZifGLnuCEl7tSwCBUa0=;
-        b=PupQGKeTDr6pVZzgN8Se7n805VJwdJhgB8S1h6VVaYBJu8887Cnto6dZz/UB27Az4L
-         A2ORQz1VQdpOol/gAt5uKT7HOCcZfs1PqcfWHvHZ0oCOPVyO5HxaAn5ZF7XQZlXPjfXe
-         9Fq8xD7deqPc2knQOAvsS1FXuxss84oB6DaH6WjDzYqjO5X7EgoXfjl9or4NpDvHMjpF
-         xuFrxDEQvhElHMG3Pr1Jk7zRslAOc7qrU84Ecv1shPXrraWK99X5I0SOTEjilhkHS1gr
-         2nl56oWKwyczKzZKQEbfQseqF7rMzGbUZe4ANWirDFq6L3UjS61Jk57uRwn4OYj27nj9
-         4t7Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796943663; x=1797548463; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
-        b=QvofWVZOFYuFBf7OgJLPBByXYG/YCmguwaK655sQklERQPPoIrWaBU1zqMmOy4U0jU
-         t69RisXhVgQx4olTmDl2+9atd+imj9pT7VLQylcrskAyVgTBBE28I4UFmq0IUHZO/ZTX
-         aarAFjYmbpdhkUL0Kd6Aw0h6rbGKLqK6GrDJYA4LYb7gZb5mNrHNHzYxXyar011rPguc
-         nJyF67N4JfXu0OeCMttoY0ZqlUVkXWdFmeQTVwyyWSjsEt9bdlR0aUItl1VGb5t/MiHF
-         wJWiJxzj2Uiu9E+3P669N71JGq5xYnqWldbspYDIhPey6vd/ZW79qwrrRawpE+87KOxf
-         Bnzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796943663; x=1797548463;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NBn/EbIVLAM1Uj1ocAT9aGk6huLCeTvGR4zNWq+u2fw=;
-        b=e/B5GqivwkdFR0y+CajYwBi8aTrGLIuTy+Ey4fEzifCM/kKQw0XjXZ0mjaguqo2hdI
-         2nPkSW77tb0IO26ZPgZZ7MXcAkg8cFSxiVEgiCP4ii8dYJeqS+eiTQME53nOHixjBHdK
-         iyY++DRNXUBcBWS7tl+DmcwxfCC5W16NJLKVkSalPBVrFGifTMjSbLqM2yvybOwK64ub
-         Pjw57Fa4B+A528UmQ515VQZWem5SY3XN/s7tzK0lg3ejboMOMl07qpvEVKGjbr2dsdrH
-         59QYTpn3AY54rU9Qh7Cja5RxAT+5nfMdu1tucK7QJs1aVUesK13wLBPdPg0xeazGO2Yh
-         AVZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFKRVQG6kwIUWB9g8dDMcZ0gV1L5vmqolkgo03K2nqiVtwru2ZAJsLfV3+2BE5EQMYjqnX/QNOEFqJ1F4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDGDPAXBn0RtmVVnPRD0vF5lrvmkbm5wu0nLsgkzyfPaiCe95g
-	j8c7uVNDhUnq5bsFM1swYLBuNtiu/FiTYvW804+JSmbJL+bpPV3uIN2Edakt5X2qngJNWWzq/YM
-	pNTUL+B3r6iAWBu46ftn6kUlrRrgsm0Q011XOzOAZvnU2lfe1IErPuMiQmKiWjclQ+FdGaRSCad
-	mbrzG79EyQyzdkigCsDNRBOOdMuq7Wcl3XR+SUho2o
-X-Gm-Gg: AZFdTZfo613XA/wvg0gNnzilZ1RUsPWNp9jsbzrcWmV7ypJo7YPZW7gD2HPsOK5XhFm
-	t6BXhbhwrX9YLg0WkEFzaJMFn+S1wAq9l50mF7PFTLt/Jf64X+yeTvkhjTQbWk8FtwpnnYaRj/a
-	lpyHqMUkzqIsEsBVP2HDAXj9ttL7J6em4C5rhlIf1FEWCyQVIMuTXJAH6C
-X-Received: by 2002:a05:6122:328a:b0:5f0:31ba:8f39 with SMTP id 71dfb90a1353d-5f06764c067mr927227e0c.17.1796943662671;
-        Thu, 10 Dec 2026 15:01:02 -0800 (PST)
-X-Received: by 2002:a05:6122:328a:b0:5f0:31ba:8f39 with SMTP id
- 71dfb90a1353d-5f06764c067mr927189e0c.17.1796943662093; Thu, 10 Dec 2026
- 15:01:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TTtvLnXH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841F41F0092B;
+	Thu, 10 Dec 2026 23:01:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796943692;
+	bh=egDrYaT9eKOwFAYV6hrYohc8Edsq9qir9RlAH6bHE3Q=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=TTtvLnXHPT/L6hLVMTaAuSCMcxw9BBs2piNSpTKD9RR8peSsaCbMpIG9ok0N9wdBM
+	 SwxOE2l4gIiQOxQX6R/vDSMqTdqWlt5J9RzZWwpAevD26RwctIdV8EpK55p6RD3UDC
+	 nNTrhXNNICuM27OTfjL3LtnZoO8gF8KoGp/UDxe0RAM+YyBpNcqAKxxJfXayFoiMmA
+	 p0kZVXKl74UCFtWBXw22XZ3Oz6aTY0FGWmoHXiPDD8L9NHooLBYqVXr9clGPuarUFU
+	 uAB24VgQyD3UpXSonf3Bggj1+P0OLzmiDaCSP4AIUHWx9bX25gEeqHj9aGF0Y+wPUe
+	 QPpN+xiyN2lsQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,64 +48,127 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <a2d7e7b2-5a4c-48bc-b567-61e3cbd17786@intel.com>
- <20260410092057.GG3126523@noisy.programming.kicks-ass.net>
- <CAE4VaGAZavgRWDf=ukaj_EJvOO52hTpAYKPe1JEtUE3E2q0y0w@mail.gmail.com>
- <13d982ce42116f876f01a77bae7f02d3800f08fc.camel@linux.intel.com>
- <avqYbuJPHo4zLDOd@three-body> <CAE4VaGAL5FPGUrG76pzf=9pJTaMWa60pbkLv-ZXCFjr5H2JpDg@mail.gmail.com>
- <879c23213859f24b12a23530d6ae849bbe504b6b.camel@linux.intel.com>
- <avxDmPs4rs39NC9O@three-body> <avxGoEVvohbK0nUS@three-body>
- <CAE4VaGD2idBi35zDQWCY2ybB0spz+tKEX5=59O5U5tBbjGuYAw@mail.gmail.com>
- <av2tdXOhCjMgLHsq@chenyu-dev> <CAE4VaGBf__ktY48MbL3FkG4TvQaAQDUdhRKphjivPuou_MmhRA@mail.gmail.com>
- <CAE4VaGBTfpHyZcFoL=2SvFf9-9tRxqkKUv4zJT_ae-f_SgxkXQ@mail.gmail.com> <7179817428fb6bb18878601ac9c6d51c1bbfc7d4.camel@linux.intel.com>
-In-Reply-To: <7179817428fb6bb18878601ac9c6d51c1bbfc7d4.camel@linux.intel.com>
-From: Jirka Hladky <jhladky@redhat.com>
-Date: Fri, 11 Dec 2026 00:00:50 +0100
-X-Gm-Features: Aa3M54qXSljSFDfapQzCPAkCbSc8FlLEzA20K_3dVwenN_K_IqnnQp5Qq9ocAVY
-Message-ID: <CAE4VaGBScmAPG73wJjC_X_aXpNM9Uub1CDmkxpCov890tN1SUQ@mail.gmail.com>
-Subject: Re: [Patch v4 17/22] sched/cache: Avoid cache-aware scheduling for
- memory-heavy processes
-To: Tim Chen <tim.c.chen@linux.intel.com>
-Cc: Chen Yu <yu.c.chen@intel.com>, Chen Yu <chen.yu@linux.dev>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	K Prateek Nayak <kprateek.nayak@amd.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, Madadi Vineeth Reddy <vineethr@linux.ibm.com>, 
-	Hillf Danton <hdanton@sina.com>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
-	Jianyong Wu <jianyong.wu@outlook.com>, Yangyu Chen <cyy@cyyself.name>, 
-	Tingyin Duan <tingyin.duan@gmail.com>, Vern Hao <vernhao@tencent.com>, 
-	Vern Hao <haoxing990@gmail.com>, Len Brown <len.brown@intel.com>, 
-	Aubrey Li <aubrey.li@intel.com>, Zhao Liu <zhao1.liu@intel.com>, 
-	Chen Yu <yu.chen.surf@gmail.com>, Aaron Lu <ziqianlu@bytedance.com>, 
-	Tim Chen <tim.c.chen@intel.com>, Josh Don <joshdon@google.com>, 
-	Gavin Guo <gavinguo@igalia.com>, Qais Yousef <qyousef@layalina.io>, 
-	Libo Chen <libchen@purestorage.com>, linux-kernel@vger.kernel.org, 
-	"Luck, Tony" <tony.luck@intel.com>, Reinette Chatre <reinette.chatre@intel.com>, 
-	Philip Auld <pauld@redhat.com>, Joe Mario <jmario@redhat.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 11 Dec 2026 00:01:22 +0100
+Message-Id: <DNHFDFAPNFQ3.A06BYZA8L3S4@kernel.org>
+Subject: Re: [PATCH v6 6/7] rust: vfio: add PCI variant driver abstractions
+Cc: <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+To: "Simon Song" <xinmengs@nvidia.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261210154611.2648364-1-xinmengs@nvidia.com>
+ <20261210154611.2648364-7-xinmengs@nvidia.com>
+In-Reply-To: <20261210154611.2648364-7-xinmengs@nvidia.com>
 
-Hi Tim,
+On Thu Dec 10, 2026 at 4:46 PM CET, Simon Song wrote:
+> +impl<'a, T: Operations> Registration<'a, T> {
+> +    /// Allocate a VFIO PCI device for `pdev` and register it with its c=
+allback data.
+> +    ///
+> +    /// Initialization fails with [`EINVAL`] if the PCI driver bound to =
+`pdev` does not manage
+> +    /// DMA ownership, or if it provides an SR-IOV configuration callbac=
+k, which this abstraction
+> +    /// does not support.
+> +    ///
+> +    /// # Safety
+> +    ///
+> +    /// The returned initializer must be run with `pdev`'s device lock h=
+eld on the current
 
-Thank you for the update, and for keeping us in the loop on the series,
-much appreciated!
+We can avoid this safety requirement, see below.
 
-Good to hear that the RSS bound will be grouped with the other
-footprint-estimation fixes in one series, that lets us test the full
-picture in one run. We will do it promptly once it is posted.
+> +    /// thread. If initialization succeeds, the `Registration` must rema=
+in in the bus device
+> +    /// private data of the driver bound to `pdev` and be dropped with t=
+hat lock held, during
+> +    /// unbind or probe failure. It must not be leaked. Discarding the i=
+nitializer without
+> +    /// running it is permitted.
 
-Thanks again,
-Jirka
+Please drop " Discarding the initializer without running it is permitted.",=
+ it
+is not a safety requirement.
 
-On Thu, Dec 10, 2026 at 7:01=E2=80=AFPM Tim Chen <tim.c.chen@linux.intel.co=
-m> wrote:
+> +    pub unsafe fn new<E>(
+> +        pdev: &'a pci::Device<device::Core<'_>>,
 
-> We're working on a cleaned up version of the patches.  Will be grouping t=
-his
-> fix along with other fixes for footprint estimation in a series.
->
-> Will cc you when we post the series.
->
-> Tim
+If we name this lifetime we can use it to constrain the initializer.
+
+> +        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
+> +    ) -> impl PinInit<Self, Error>
+> +    where
+> +        Error: From<E>,
+> +    {
+> +        // Capture the bound reference without retaining `Core`'s callba=
+ck brand. Running the
+> +        // initializer still requires the lock stated in the safety cont=
+ract.
+> +        let pdev: &'a pci::Device<device::Bound> =3D pdev;
+
+This is not needed, as we can capture the pci::Device<Core<'_>> in the
+initializer.
+
+With the diff below applied, this looks good to me!
+
+diff --git a/rust/kernel/vfio/pci.rs b/rust/kernel/vfio/pci.rs
+index 9da50b191a83..1915a482a3d2 100644
+--- a/rust/kernel/vfio/pci.rs
++++ b/rust/kernel/vfio/pci.rs
+@@ -853,22 +853,17 @@ impl<'a, T: Operations> Registration<'a, T> {
+     ///
+     /// # Safety
+     ///
+-    /// The returned initializer must be run with `pdev`'s device lock hel=
+d on the current
+-    /// thread. If initialization succeeds, the `Registration` must remain=
+ in the bus device
+-    /// private data of the driver bound to `pdev` and be dropped with tha=
+t lock held, during
+-    /// unbind or probe failure. It must not be leaked. Discarding the ini=
+tializer without
+-    /// running it is permitted.
+-    pub unsafe fn new<E>(
+-        pdev: &'a pci::Device<device::Core<'_>>,
+-        reg_data: impl PinInit<T::RegistrationData<'a>, E>,
+-    ) -> impl PinInit<Self, Error>
++    /// If initialization succeeds, the `Registration` must remain in the =
+bus device private data of
++    /// the driver bound to `pdev` and be dropped with that lock held, dur=
+ing unbind or probe
++    /// failure. It must not be leaked.
++    pub unsafe fn new<'core, E, I>(
++        pdev: &'a pci::Device<device::Core<'core>>,
++        reg_data: I,
++    ) -> impl PinInit<Self, Error> + use<'a, 'core, E, I, T>
+     where
++        I: PinInit<T::RegistrationData<'a>, E>,
+         Error: From<E>,
+     {
+-        // Capture the bound reference without retaining `Core`'s callback=
+ brand. Running the
+-        // initializer still requires the lock stated in the safety contra=
+ct.
+-        let pdev: &'a pci::Device<device::Bound> =3D pdev;
+-
+         try_pin_init!(Self {
+             dev: {
+                 if !pdev.driver_has_managed_dma() || pdev.driver_has_sriov=
+_configure() {
