@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924496;
-	b=yV/wb+tE1wAySrhzwpBtQeAVnwbnYnZVBhm5YWBFPzFE/M2WdzvQK3PBhdIzjNEA35Wj
-	 1EK/QJ47oKXlmoHSGaSuETMu5Nq6pnxMqA7CBFP4UsFCBURwIlQrq8+krGcg+mBZ3w0G/
-	 iVQ3TBayAag1hMChaXMffkNBiB8mD//PfXmAG7F+N7+IjeRTXR14I8J8MDE8ZgN/Ns6Xe
-	 9Sw0LlI+xdc3hf6AYvz0TOnjJJaxqIT36Cq1ZXWX1RdVUJ+paurIYPq4FXcSlKZE1SK0w
-	 9MlbxHYmo3nqau9WuZYVVvqo+Hvl5lKnS3fqxgdVWGn11txKwcjpGbzOaDOBWKAXNOQ==
+	t=1796924505;
+	b=bUtGekvqgfRaeRXsHvmnIJ8DG6nIV/+MnT1RCrsmom3bhfiH6cEunN4H/qfLVN49nDKN
+	 4If2SHaWFaR2MzoPcvpMcgybCGk3uOfUA2db9ib5tt1H9KOSvgJ2KpC/t+RIKWkOYKab7
+	 B3aH6IzyljlXbqxdtkxlUZLer8H9nxnAylmqdRFPqmJu2k8NySDKGGTaokAn1h2/3L8mC
+	 Yg0rCostwt8gnH1aXt5ijc3NyYEjrJtHhoQaSMjsyz2OhX00r/GQStaNmBA+aiSN1BCpz
+	 7gTH92cldGiyHrYWXj70cMHBg4YqGBujfJ8iT6enKMTouQLoMdhBxawef7Id9SPVmPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924496;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4GN2NjoUctxblUXPoG785/QR7v7He6l/la/VsAFii1g=;
-	b=ORWlIqLmBlVTI3I9ULP3N3PbIXcY1kX8Sw6pl+cKG7tloKU4qHsH21UIo+EwbnhY/+zc
-	 HNofQw8XZDWGilm5YvWNadJqsoXkeLX1HobUoXiu5VSbmuEO12yFyvoinAJX31wUj13GQ
-	 o0lb/yZc8cHtknyfo1yLWGTxLW9zKcWOYF8cI9anJrRy2dt6RSEODBn6mILfvF4qVbQam
-	 otETCaY9lvv0yXHAtp9i3oPlKopmdNQ5QlTAJHKmIgRzpfUM9FWkV0E/vTHjMrXGzmTbJ
-	 2VOUDYi9EjKxRek8NXCSkkrJMFWwwenw+vpS75iVViG/zrKVvQLdnqU4vA8/zmH5NTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924505;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=gMQALmJC6ayQ6m2rK+5M7EJ3ibDwd9+AdUKxpuMfXe0=;
+	b=nS/ctzpR/NQ4aHzfUgSatRQTAS2lu2FwuBdSRaxIx8/B9HnXXy9fVgI/V5wNPqn9rF9S
+	 y6sMYH/uXrj+fjdK5QPXRBqdPjhA4RKO8eumD1bn6x9pC3FKl5ssxKND9MYGb4MuUrrEz
+	 eg7YQvChPUZYV+me6WGMMS29tXbgOrW92b4b3K1QqW/KfLfON24J/4ZhUPJbfaLV1neJb
+	 UEf3Tlnne4pM/njWvyxW+HoKn6y7+FxsyBkuhhSlaDBaVlIGEZT1J99WfiD2G+KFic6yc
+	 MeFPL248CpYMOkLM1zrueznZ/4cqFhgb4a4oA3pJtCpemGMsrh7rKMcZrbft6hOmvKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=YbXz+QYU;
-	arc=none smtp.remote-ip=178.154.239.72
-Received: from forwardcorp1a.mail.yandex.net (forwardcorp1a.mail.yandex.net [178.154.239.72])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=e6sxDK18;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TpbkssFk;
+	arc=none smtp.remote-ip=202.12.124.148
+Received: from fout-b5-smtp.messagingengine.com (fout-b5-smtp.messagingengine.com [202.12.124.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC2C606A6A1;
-	Thu, 10 Dec 2026 17:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC2C606A6A1
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D2F606A685
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28D2F606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=YbXz+QYU
-Received: from mail-nwsmtp-smtp-corp-main-66 (mail-nwsmtp-smtp-corp-main-66.yp-c.yandex.net)
-	by forwardcorp1a.mail.yandex.net (postfix) with ESMTPS id B2D7EC0166;
-	Thu, 10 Dec 2026 20:41:26 +0300 (MSK)
-Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-66 with ESMTPSA id JfXLnW1Xva60-9Evj3N00;
-	Thu, 10 Dec 2026 20:41:25 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1796924485;
-	bh=4GN2NjoUctxblUXPoG785/QR7v7He6l/la/VsAFii1g=;
-	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
-	b=YbXz+QYU6DcpnAtISBx6J5ABaAXHAAZppDboR9MvnhVcQoRa4S3dWcIy7oKh3kiNj
-	 /jtzTXBUu1Weh5+jXld41gGyuAoL2yI2fUzuHEcrP/RbMRm+wW4vNZk2gZEvzytSuZ
-	 xWAusqIP7EDG4Z4pIjCA9/By7znZoxr+z5iZWrbE=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-66; dkim=pass header.i=@yandex-team.ru
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Thu, 10 Dec 2026 20:41:11 +0300
-Subject: [PATCH v3 2/3] video: acquire firmware framebuffer apertures
- before mapping
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=e6sxDK18;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=TpbkssFk
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 5D6D11D000B5
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:41:44 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 12:41:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796924494;
+	 x=1797010894; bh=gMQALmJC6ayQ6m2rK+5M7EJ3ibDwd9+AdUKxpuMfXe0=; b=
+	e6sxDK18K+fQlkl9KfMQcDEppBWOqFvaAi2O3kkwOTkXjyeoJvYEcRY3tlzW2R22
+	pXk8hBPBnYkOh82++W0kPTceHgXsXUM4tGm6RCM1jzjA7EMJbQeCnvs6GMGfWCQK
+	DAZBJyuCaG/oy20LRnZkFu4EC0iWbR6M4kl7wRuMWnv7eQE+6lts8l6LP80DGort
+	Ygh3HmK4sJLPGt8qvDOTbZVGXK++4AMySZEwFz9kHEFwknZsDWmY/kb8OzKrUIT/
+	zu/RfRr7OMRUgbbbrvBjsWkwBmpHjen1rVpCo9+eClDgQyr28Sf1EaiO0PHEL6Yb
+	+rxCKO5MDry/aEOh+Z01bw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796924494; x=
+	1797010894; bh=gMQALmJC6ayQ6m2rK+5M7EJ3ibDwd9+AdUKxpuMfXe0=; b=T
+	pbkssFk8m6hxWQVqB7xwiXqqQwUZYvl78mRGw0/m8+FOzP+Cjn/eaPdiVlMv+EVC
+	mncN8oE1uf/LPNCfQ/aw9lGL/90RF+QJWQwsazMapnjdgbrxsnP7qccqqW7T8HZ6
+	yCfXXJj7J08OXvksaQUsEr04ed834R+I3hVV3L/F2UKrBDnlA/X6XdqlZI0ddIQ0
+	7F59X4tkfyHSO3SpVCT5AtUsaZpoIcsga777dyZKNOPy+cXa7SgvU33vlD3wmUzz
+	9gjmKMvMTyAoOgJb73Po8JhY3u1PE+CIv+uph0Tzwf1O6UNrL844AG5RzzwQ2p3o
+	n99gOeMUByLOCi2f15jTw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796924494; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:oGGMFpzQvbVylLqC1YbPz8nTwUMQhO1dk6xT9zyJVX7198T
+	d2tHXJIXAB1amJmiOEJRjKxOxKkBOeZYvZpSeG8bDO5r57HbjIvvnz/mJDC+fvKn
+	YOFzMXwJqjW9hK944BSISxbIEuklmQKW9vOQSaKbbyjWP4mM3GzQzGr9hF1l2gG5
+	PrNsaO6oRAsisAFGIuUPqOLL6CgtiHAolp2ahU/EnsLKZAYuEZE+dBgRAjCWaOKa
+	r+8CyL/DOAa/0j855KDrnpFrK9ZPtTLqyWa8pMrV7P8YLOJIaz3A38dd+ydMk35R
+	fS9M17hPsjUmjNRl1uF9W4M2PhXIyF4+49atVGA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:n7wOwGq41KvuJei9x0mJ0+MLyzqDkhbwgdinrB+DuKY=:OJA+HmLxFtXFO11L4a43Om4FMtjyL9qmNPyla35O4LI=;
+X-ME-Sender: <xms:SeQaa8rOnMsaGNeK8BP6hBIvkkxAC5ynvZA7nizS53ygLtu3oEw7BQ>
+    <xme:SeQaa9dbVD2l6xOSCn2Wy9PLWSzxW__2bxgpABD2t4HWwCEziSx8IoFuhQVzGnLZI
+    nzpcQyx-PGTk1yi9aJYzwz23unb8XxGw8f8ZbfPMvXy8euhm_dcB-68>
+X-ME-Proxy-Cause: dmFkZTGR6kZ7v1YOTNd3i+VJoZ1bewD/OVk/y6h+zADjDEpYJEYqW7mjjGismmiImkurTS
+    GDavRvoCYC/NyicnGyvTDzJNbSFhzWIN0Qe+mjzGquovsvnRGGFwF72TVZ7hhph+Ei5PhZ
+    xxIKU06Gn3u3uABcO/8tk3wC1caNTr3xXPi5agCTHRhA91MhT4f/3WBZ7YcASsAWXhgNQl
+    0fB0/esLDNyKB/n9u2q4es54ThIa32X/ezGCWaF9H8+1irGMsjE3AwfQz4XX5HUfHHTB1S
+    1CS7j1i8kZtuWQw6Bbq5wULUWB+amGyEmfwKSVXTrgGw1M4Nul+HmybkJiUvz3mBFVAQHH
+    gOsV573l0PXXEF5J179cGTo4/hTwyiE3id93imweL0t4GGUrw8Z0kvpsNUpslf2GjOCb9Y
+    8BYdzIeQllLmpdHjnLzEiHjj4YthCKHEAssuPiFCk+L9juwSJGBUR6bb4XeHBm/l9s2K3u
+    BNNm9Mdz8XCygBTW3e4BaLJjJqib1rWre6SmaSikAZjE8J1W6+6wxCGIuWkLg9UzCRRRwk
+    nqS/XxYlDxB5wmz9SLJglS6F3ZSeeGWB4HPwVc10HwLjWosI0utMfQF3JY7ubIt6iD+1/R
+    VPIosvTrMNgPwVNl/e3gIycwvGDv/brrD7xH1G8v2Rr6KITte+CfPhiTq8VQ
+X-ME-Proxy: <xmx:TOQaa3BLpzfjIT5bA1qKCpocLrKYhmEMOq_Js_bRwglAzARz_ufcXA>
+    <xmx:TOQaa4OX583tIEzyXTAaCt-7v9tCldzdbTlmiaVOUhF4BnUO1OBE0A>
+    <xmx:TOQaa5PnPhGwBhg6ZhkFCvJiJl769kocBIXxKm_5Or7Sp7_RiEfGsw>
+    <xmx:TOQaa0tHg24gfwzSoN578zefZjFz8YnhRFqhXjYRSzzzuBjw1CNA7Q>
+    <xmx:TuQaax9TqKKQoW-D-MCqUwIh4aiSxWznTO7eTK5JvTmwXKIxwwZgD390>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C351C32A009C; Thu, 10 Dec 2026 12:41:29 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,160 +115,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+X-ThreadId: AxCIM4loqCzg
+Date: Thu, 10 Dec 2026 18:40:08 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Robin Murphy" <robin.murphy@arm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Hendrik Brueckner" <brueckner@linux.ibm.com>,
+ "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+Message-Id: <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
+In-Reply-To: <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-4-svens@linux.ibm.com>
+ <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
+Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator driver
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-efi-earlycon-v3-2-126a3425417c@yandex-team.ru>
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
-In-Reply-To: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
-To: Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, 
- Helge Deller <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-fbdev@vger.kernel.org, 
- linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
-X-Mailer: b4 0.15.2
 
-efifb and simplefb acquire their framebuffer apertures after mapping the
-framebuffer. Move acquisition ahead of mapping, so each driver claims
-the range before accessing it.
+On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
+> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>
+> As far as the rest of the driver goes, the lack of any kind of 
+> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going 
+> out-of-context while the accelerator is... accelerating? Certainly not 
+> SVA, that's for sure.
 
-Also check the framebuffer size against the memory resource before
-simpledrm acquires the aperture.
+The st64bv0 instruction in this case is safe because it is executed
+synchronously and there are no background memory accesses once the
+instruction is completed.
 
-Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
----
- drivers/gpu/drm/sysfb/simpledrm.c | 28 ++++++++++++++--------------
- drivers/video/fbdev/efifb.c       | 12 +++++++-----
- drivers/video/fbdev/simplefb.c    | 11 ++++++-----
- 3 files changed, 27 insertions(+), 24 deletions(-)
+It is SVA in the sense that there is actual hardware using the
+process page table to access its memory transparently, but it is
+different from PCI SVA in the way it gets there, in particular
+not using ATS or SMMU.
 
-diff --git a/drivers/gpu/drm/sysfb/simpledrm.c b/drivers/gpu/drm/sysfb/simpledrm.c
-index 21ddf4502ecc8..af4ce286fd6c8 100644
---- a/drivers/gpu/drm/sysfb/simpledrm.c
-+++ b/drivers/gpu/drm/sysfb/simpledrm.c
-@@ -747,6 +747,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 	if (mem) {
- 		void *screen_base;
- 
-+		if (size > resource_size(mem)) {
-+			drm_err(dev,
-+				"framebuffer size of %llu exceeds memory range %pr\n",
-+				size, mem);
-+			return ERR_PTR(-EINVAL);
-+		}
-+
- 		ret = devm_aperture_acquire_for_platform_device(pdev, mem->start,
- 								resource_size(mem));
- 		if (ret) {
-@@ -756,13 +763,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 
- 		drm_dbg(dev, "using system memory framebuffer at %pr\n", mem);
- 
--		if (size > resource_size(mem)) {
--			drm_err(dev,
--				"framebuffer size of %llu exceeds memory range %pr\n",
--				size, mem);
--			return ERR_PTR(-EINVAL);
--		}
--
- 		screen_base = devm_memremap(dev->dev, mem->start, resource_size(mem), MEMREMAP_WC);
- 		if (IS_ERR(screen_base))
- 			return screen_base;
-@@ -775,6 +775,13 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 		if (!res)
- 			return ERR_PTR(-EINVAL);
- 
-+		if (size > resource_size(res)) {
-+			drm_err(dev,
-+				"framebuffer size of %llu exceeds memory range %pr\n",
-+				size, res);
-+			return ERR_PTR(-EINVAL);
-+		}
-+
- 		ret = devm_aperture_acquire_for_platform_device(pdev, res->start,
- 								resource_size(res));
- 		if (ret) {
-@@ -796,13 +803,6 @@ static struct simpledrm_device *simpledrm_device_create(struct drm_driver *drv,
- 			mem = res;
- 		}
- 
--		if (size > resource_size(mem)) {
--			drm_err(dev,
--				"framebuffer size of %llu exceeds memory range %pr\n",
--				size, mem);
--			return ERR_PTR(-EINVAL);
--		}
--
- 		screen_base = devm_ioremap_wc(&pdev->dev, mem->start, resource_size(mem));
- 		if (!screen_base)
- 			return ERR_PTR(-ENOMEM);
-diff --git a/drivers/video/fbdev/efifb.c b/drivers/video/fbdev/efifb.c
-index 6361861b3ccf3..28295829932b1 100644
---- a/drivers/video/fbdev/efifb.c
-+++ b/drivers/video/fbdev/efifb.c
-@@ -478,6 +478,13 @@ static int efifb_probe(struct platform_device *dev)
- 			mem_flags &= md.attribute;
- 		}
- 	}
-+
-+	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
-+	if (err) {
-+		pr_err("efifb: cannot acquire aperture\n");
-+		goto err_release_fb;
-+	}
-+
- 	if (mem_flags & EFI_MEMORY_WC)
- 		info->screen_base = ioremap_wc(efifb_fix.smem_start,
- 					       efifb_fix.smem_len);
-@@ -569,11 +576,6 @@ static int efifb_probe(struct platform_device *dev)
- 		goto err_unmap;
- 	}
- 
--	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
--	if (err) {
--		pr_err("efifb: cannot acquire aperture\n");
--		goto err_fb_dealloc_cmap;
--	}
- 	err = devm_register_framebuffer(&dev->dev, info);
- 	if (err < 0) {
- 		pr_err("efifb: cannot register framebuffer\n");
-diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
-index 60e5dcec201ff..f682ead384bf6 100644
---- a/drivers/video/fbdev/simplefb.c
-+++ b/drivers/video/fbdev/simplefb.c
-@@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pdev)
- 	par->size = info->fix.smem_len;
- 
- 	info->fbops = &simplefb_ops;
-+	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
-+	if (ret) {
-+		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
-+		goto error_fb_release;
-+	}
-+
- 	info->screen_base = ioremap_wc(info->fix.smem_start,
- 				       info->fix.smem_len);
- 	if (!info->screen_base) {
-@@ -632,11 +638,6 @@ static int simplefb_probe(struct platform_device *pdev)
- 	if (mem != res)
- 		par->mem = mem; /* release in clean-up handler */
- 
--	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
--	if (ret) {
--		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
--		goto error_genpds;
--	}
- 	ret = register_framebuffer(info);
- 	if (ret < 0) {
- 		dev_err(&pdev->dev, "Unable to register simplefb: %d\n", ret);
-
--- 
-2.56.1
-
+      Arnd
