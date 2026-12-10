@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796907367;
-	b=KxDz1VPr9PErDfVFi+wB0Tq2/WQHxEHWtfGCdaU7jcgFVVC+GKwMf6ijvhuQGH92Y6Qc
-	 kkG57/S/G/6a98sNnHZoyqjoSw524XVYzxkZ1nMLolrzK5QrkZLbTvJbt6rtMKt0dI9Xb
-	 +jiVhUcN3Ilwtdd9fvHkt7hEQQvecNMVLz7XdiYylX2VipbbsLundGHHs4zcjBfbKBwHn
-	 vDKOy+FjjGv/2M00R/DqR9ov8i9UzkC691M7M3FCYX8VJl4VsB2IZnlYO2Lomu1kZe3ru
-	 flMNgIModgF73nBhOXwclgEiIJOlSAjc12Z3w4qWz6MxFbb/MzGBL/FbABjBG03KOsg==
+	t=1796907405;
+	b=zRpzfzYVrKWB1KwPqaBI7Kym/kXRCXSyHnO/2cjk6qvsnMsVxRhtEP7+t3zWPoms3xPu
+	 9wh24PBgcb8T7XAbYYHiL5X1f4qFks2vuDoGcDAanYKfiwvKQxo/u0r3m/Z3op6CX4DN4
+	 qH5Vbsh7hl7Yp+jTNqoSlqVBBOhXoyPC/Xmz4oFBXaobdMbJKwNNtx5622DHE6HwYvNCd
+	 S+eHeVtBub6l7vtYcGSMauZkteL6yZtq2LaCLXEo38yxKZ38m+1Fm1iOR13O9xQOVN2CG
+	 nZrZZAAD7FkqcepK2PmKoM0gKLRmG2bVHz8jvf679wIkwgPMqjgHTlwmukjO1E1rnbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907367;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=xhKpp5VmstqPF+ui4IP6+NJabKXlBlPlHhHcLHw9xlo=;
-	b=HX3mHy+fBQY2FXOk03q5GeUSG1AhKuqcsjM7XpvEJJ63HCzfOph+Gzm0ObNWyx6LArlq
-	 Wmkw+thdg8RyOpADiOoaUzaCYfXsmsa/aHvOIUWpoykg3b287wXwDC+2mn/isA/iyfzhp
-	 tfoxHoujSqBd11YAI+cr4z+F4q4C3Rix3at7LVMtDXUWhPqF4LOQy9OSIVnWPc5a/y0ZR
-	 FeZUKlTWWqrk4ewTFgNaiS6MJv6h7QyKXSLnhpUPkeEUra95+DO1o1YZuPzOibwhp/0YA
-	 Iv+wA8PPHX+rgWJXsva0XEkNvmWse9bK1FWm+BPpG+DGJ1Xtbm7qcugu6tjEgwFE4gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907405;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qsg3p6ZH6RqoiP8bPlxn31KYs0db8zg25du5RvWTVBg=;
+	b=ykjQ166XksalbwlpVrY6B60wUIn3q18nNoaPj5SbjrSboAbZ7U9qocGkYfV7FN+35yb1
+	 J5ROWnGTmybJp08KxbOvMEN4sIMP3VxYi970TDT6uYmll/+erXDsMAHK4rYnVyzDNIdG3
+	 6yxa4nn1xkLkYjPG6+OqrYOm6y/oaljEReweNQFlfTsVysrbdVyON6sysPw+5wJS4uHa9
+	 VhRCX0+RriG7KHjGZoeLAbhjDaLSbt3lEEKbuJfXvdLXGGukuG+6mfOPnluZAPVsl+jEu
+	 7LH9lu/c6ciks6wSZhxe6Mo3EaRWDUVSqNDpmhy0Lx7TK1PG7uM4yXQiIUNQU0How/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X3o8VjIf;
-	arc=none smtp.remote-ip=91.218.175.10
-Received: from mta0.migadu.com (out-10.mta0.migadu.com [91.218.175.10])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gL3Jhih;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A40606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:56:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A40606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C393C606A31A;
+	Thu, 10 Dec 2026 12:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X3o8VjIf
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xhKpp5VmstqPF+ui4IP6+NJabKXlBlPlHhHcLHw9xlo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796907364; v=1; x=1797512164;
- b=X3o8VjIf4Q2t84ezdNackVhOy5QaijbiFaq+WiNd3PaTcpjyXS5yDn6KI9pUPjJOdhTfyGpM
- WhQY/XGFClj4epIRHOJFlagmM7FjGa06q4pTFOl+KVZ+L+nmxp2YDyXV3paoOUcBrgYiOXp640z
- NwBmCRpNUUYWMgINUlRI5q9s=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 373cd1eceb29a845;
-	Thu, 10 Dec 2026 12:56:04 +0000
-X-Mizu-Trace-ID: 373cd1eceb29a845
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Muchun Song <muchun.song@linux.dev>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gL3Jhih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C215D1F0092B;
+	Thu, 10 Dec 2026 12:56:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796907405;
+	bh=Qsg3p6ZH6RqoiP8bPlxn31KYs0db8zg25du5RvWTVBg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=2gL3JhihILsrmthhK3YdBv6oIhfFmxmZFg5F6RStZ+01krJbRDvP6lXRfZ1Z/7tbs
+	 q2cyjFgFYHur8bLT4PbwASHlqJrPxSVeP49cyfKpMLNxB3rJD7PVKNEDnefcLZk6Br
+	 ur6rjS0WlZBakcK/jFuJWw9m95i9PdSqEoXp3CeY=
+Date: Thu, 10 Dec 2026 13:56:42 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>
+Cc: Chandana Priya Salva <salvachandanapriya91@gmail.com>,
+	Vaibhav Agarwal <vaibhav.sr@gmail.com>,
+	Mark Greer <mgreer@animalcreek.com>,
+	Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>,
+	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] staging: greybus: audio_manager_module: add trailing
+ newline to sysfs_emit output
+Message-ID: <2026121011-legged-reverend-a393@gregkh>
+References: <20261207-first-fix-v1-1-1c4c61683355@gmail.com>
+ <20261210104056.3921088-1-ajay.nandam@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,44 +58,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH v2 7/7] s390: Re-enable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP
-Date: Thu, 10 Dec 2026 20:55:38 +0800
-Message-Id: <6DC78405-5D2C-46F4-881C-A0F5090FF784@linux.dev>
-References: <20261210115613.2684136-8-hca@linux.ibm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Oscar Salvador <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Luiz Capitulino <luizcap@redhat.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
- kasan-dev@googlegroups.com, linux-mm@kvack.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261210115613.2684136-8-hca@linux.ibm.com>
-To: Heiko Carstens <hca@linux.ibm.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210104056.3921088-1-ajay.nandam@oss.qualcomm.com>
 
+On Thu, Dec 10, 2026 at 04:10:56PM +0530, Ajay Kumar Nandam wrote:
+> This exact change has already been rejected a few times before.
 
+<snip>
 
-> On Dec 10, 2026, at 19:57, Heiko Carstens <hca@linux.ibm.com> wrote:
->=20
-> =EF=BB=BFCommit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VM=
-EMMAP")
-> disabled HVO on s390 because the HVO code performed direct valid-to-valid
-> kernel page table updates via plain stores, violating s390 architecture
-> rules.
->=20
-> Now that generic HVO provides vmemmap_update_pte() and
-> vmemmap_update_pmd(), implement them using the existing
-> ptep_replace_kernel() and pmdp_replace_kernel() helpers.
->=20
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Please do not let a LLM drive git-send-email to send out patch reviews
+as you lost all context by doing so :(
 
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks=
