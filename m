@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894687;
-	b=R2QkiFTB9KLRg/78cschRa9MTSVA8FqeZPgCQM8ELlbTWCAb9r7BbdVE14m/YtnEwuFZ
-	 hwnh5vWryf9ieR+LvOY6ZsxXyqkm7fx6kfELiTu30eb3vkPZy+mZetuqbEejRnPC/Tno+
-	 NoN/MWSVyQc0nqx8ZoGvErBmqO+PTF3FwS/g2ltkswY0eviYFd1EspWddss1S3BPr8QLI
-	 thTorttpsN2pMZiWw2+ooqYfnAT6swd81AZA6ztAPJ3FvdMvzu0mTnGuc4xLDPj0VzjrG
-	 JO0tBva0VG8LJuEJULdsGylcKIfCAs/sU1gGmcPEFQQwWylp5Quu5ASDOddwSRdCYZA==
+	t=1796894755;
+	b=U2kZV9eXRTzOmp1TUodVvbSWHEfOD2OcZ+BKdIuiZY7KZB4GX4v9kJB42fZNdprT5VRJ
+	 DQ8ZqNVG2uJbzOtgLSZNh4TTOT89rcxXgjxdUx4uOSYalOZBh+EZwQtEb7t4T/UGXid4k
+	 Ffk0Fx00fmx2I0c0R4erZI9zlmf7WWSEop8urQLv+uk7se9b7rlpS4/icqyVePfwd5xdk
+	 mVY0XwEQMjOKfpkjTWsFOxMHDAxpjtHwumYurBaL3cihmnRFjxwW/Y3ZBE5okFah3JCYW
+	 /nIJruO+kK11S87zwNy2BgVgpRKL3tTLtnXaKGwVJsE3yvGUF7JjARctuzvcN6932Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894687;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=EDTdTjEURx1g5UPGN85pRTqhs8afC4/YXIVkWncFJOQ=;
-	b=ldtt7Eufp6ALOoehMgv7Nkwuq3ih9248R6TCHHIfwvNnVqvhe3EFGS8GHFH9pchWyh2X
-	 ZSh1zWDsgYOd+whXPL3zSbQzwmvcli6ry0kP35tqHTEEmhumpuVL4+TGgypBvNdBl3618
-	 xj21EvAb0aRYjV6nvQlFssTkTIMRujgsgmfV2w0dnNLMym1hx2xY9MYWjl8PvaQiKqhz9
-	 cA2nlsaN++z9rkMy6wJ0aMrAw+xGRZNEaivQPP6jkXEA8DqC2Uo1W1Bw3FL7nXVuMeDWO
-	 Y8Dgt8nuznC/m9wWIBV6oi7ZUMz7TqbW5yEt01rwhzBw7DhYSoZMw1cgi2+0MpOpYsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894755;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=bpMMny1Y96INd4oe3X0HaHcb79yLhbSS4RIBG7Kmfzo=;
+	b=vcGKtPWMliSLwSMb3Ebv+2lNkRIVVeHZpcSS/F3wncgAnHw/AUA5emoCEZLtjSZ/jfvB
+	 FJbtnWlVcHTui/Uty2V7iJbxkQaKZa3LNDFSU1pEet4PXgxNX+1w/C6voUlB1D6P7Fpwj
+	 bDVnq1RfNPOpOZUZClOz8uO4b6oD62c9XkLRh7+faLaeFa2QXVSnZCAWq93wr+ocM6tVQ
+	 JPbU3151N5X3IDsh9fwQgTtdInzqGoUDX10kv6LLmgt38cglTDZib7hmWuImmq7C0UrOW
+	 hqUWWdfruiGqUp6Fpx9VFcamrH0rwsT5xijxqEBz0WGwh6eouB1HFH/uKmTgvLp0RlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FFPdqxJc;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB868606A31D;
-	Thu, 10 Dec 2026 09:24:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB868606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jlS2H4YqYz1rqYp;
-	Thu, 10 Dec 2026 17:24:07 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id BE1044056F;
-	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
-Received: from [10.174.178.164] (unknown [10.174.178.164])
-	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpXTbxproJITAg--.22339S3;
-	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
-Message-ID: <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
-Date: Thu, 10 Dec 2026 17:24:34 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5678F606A31A;
+	Thu, 10 Dec 2026 09:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5678F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=FFPdqxJc
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jlS3T1WSBz4VZs;
+	Thu, 10 Dec 2026 10:25:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796894709;
+	bh=Kgny97FH5fCamUEwdSMvKZuil3II5ri2w6GBJRI9KL4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=FFPdqxJcVOu0F4bmrQS18FzQEb9L0AQ2yVyCTvz5aUnAaKSQ6a1MK9GNAQ8YOtg37
+	 B6exPpHCRBLw2HjfoG9wmID+S0HKXpM/CflF+r2KPh3GzgOlZS6erwUfn0uZgVWV+O
+	 xFZ4YP0agDx4o6RWQwPVyN5zwwok9NCm+Rraq7jHnr5FHNrizYvIGXlyWiv5dniiWd
+	 r7PscCjG/tsq1b9UqzBorEtFma4kQbGkEgNDbCw1JRGVnHgPbwt40LjRdSUi+YDihE
+	 CTwvdzL0dszF5zVLzrYRP1WTYjwlklClTlmqwNPD6Px2o3LUJjcod9FHyKZWy+0MAH
+	 yEjFY11EXh5vA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jlS3T0mZNz4VYQ;
+	Thu, 10 Dec 2026 10:25:09 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jlS3T15pDz8v1w;
+	Thu, 10 Dec 2026 10:25:08 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id EB98C5F9EF;
+	Thu, 10 Dec 2026 10:24:57 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <c6316630-b3be-462e-9ac0-293b0be99dcd@leemhuis.info>
+Date: Thu, 10 Dec 2026 10:24:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,172 +80,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
-To: Carlos Maiolino <cem@kernel.org>, Zizhi Wo <wozizhi@huaweicloud.com>
-Cc: brauner@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org,
- hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com,
- houtao1@huawei.com, yi.zhang@huawei.com, arsenova@a7snv.com
-References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
- <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
-From: Zizhi Wo <wozizhi@huaweicloud.com>
-In-Reply-To: <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDnzpXTbxproJITAg--.22339S3
-X-Coremail-Antispam: 1UD129KBjvJXoW3XrWxXw4kCFykWr4UCr4fuFg_yoW7Cw43pF
-	Z8Ka4SkrnYgry7Gr1xZF48Aa4S9w4rJF1UXryrWry5uws8JF1SgFy8KF90vay8Gr1kCa1Y
-	qFsYga4xGr1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvC14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
-	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
-	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
-	1lF7xvr2IY64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY
-	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
-	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
-	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
-	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
-	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
-	nxnUUI43ZEXa7VUbGQ6JUUUUU==
-X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
+Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
+ platforms"
+To: Bartosz Golaszewski <brgl@kernel.org>, James Clark <jjc@jclark.com>
+Cc: Arnd Bergmann <arnd@arndb.de>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+ Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>,
+ Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev
+References: <20261202103853.3885406-1-jjc@jclark.com>
+ <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
+ <axFXhmo9SIPVT_F0@arm.com> <20261209080241.628879-1-jjc@jclark.com>
+ <2d4fdbbe-39dd-4a4d-b19a-08b6d8ece81a@leemhuis.info>
+ <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: <pfnvfic3dxtcldlfmlmiatnutnmwcx2ghydbyxsdrfuiwqokb6@dmcssndl4qau>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: 
+ <179689469861.2079576.11471522050079232197@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: EB98C5F9EF
+X-NC-CID: lEx8TIWGGA/sWb7jeEdnBm7VChwQrxNBTiY93eGKtxBNMtG0fQ8=
 
 
 
-在 2026/12/10 16:09, Carlos Maiolino 写道:
-> On Sat, Dec 05, 2026 at 09:11:50AM +0800, Zizhi Wo wrote:
->> From: Zizhi Wo <wozizhi@huawei.com>
+On 12/9/26 15:15, Bartosz Golaszewski wrote:
+> On Wed, Dec 09, 2026 at 10:10:35AM +0100, Thorsten Leemhuis wrote:
+>> On 12/9/26 09:02, James Clark wrote:
+>>> On Thu, Dec 03, 2026 at 11:50:30AM +0000, Catalin Marinas wrote:
+>>>> I agree. Before this commit, HAVE_SHARED_GPIOS was already selected by
+>>>> ARCH_QCOM and ARCH_APPLE, both enabled in the arm64 defconfig (and
+>>>> likely in most distro kernels). So I'd expect the BeagleY-AI to hit the
+>>>> same problem with a 7.3 defconfig kernel.
+>>>
+>>> That is true of defconfig, but not of kernels built without ARCH_QCOM
+>>> and ARCH_APPLE: a 7.3 kernel built without them boots fine on the
+>>> BeagleY-AI, and a 7.4 one does not. For those kernels this is a
+>>> regression in 7.4.
+>>>
+>>> Where the onboard_usb_dev fix [1] stands: Alan acked 1/2 and was OK
+>>> with the basic approach; 2/2 does what Johan suggested, dropping
+>>> generic_subclass so that the driver's probe can defer before the
+>>> device is configured; Sashiko found no issues; I have been running it
+>>> for several weeks; and it is in BeagleBoard's 7.4 kernels. But 2/2 has
+>>> not been reviewed by a USB developer, and USB is not my area of
+>>> expertise.
+>>>
+>>> Bartosz and Catalin would rather not revert, Arnd has not commented,
+>>> and Greg offered, as a fallback, to take the onboard_usb_dev fix for
+>>> -final. But nothing is queued yet, neither the revert nor the fix.
+>>> Thorsten, could you help get a decision?
 >>
->> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
->> that crosses EOF keeps its full length, so the bytes past i_size are
->> still processed, and a hole among them is zero-filled into the caller's
->> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
->> never returned.
+>> Please go with the revert at the start of the thread. This afaics is the
+>> safest option at this point of the cycle. And I might be mistaken, but
+>> I'm pretty sure that it is what Linus would prefer (among other from
+>> what is quoted in [1]). And he will be unhappy with all of us if we do
+>> not fix this for -rc7 given that we are way past the target time-frame
+>> to fix regressions he mentioned on [1].
 >>
->> The extra work also costs performance for every iterator. For a
->> user-backed iterator it can also fail: if the pages past i_size are not
->> writable, the read returns -EFAULT instead of the bytes it did read.
+>> [1]
+>> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-how-quickly-regressions-should-be-fixed
 >>
->> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
->> iomap_length() bounds every extent operation by iomi.len, so nothing
->> past the last block is read or zero-filled.
+>> Direct links:
+>> https://lore.kernel.org/all/CAHk-=wheQNiW_WtHGO7bKkT7Uib-p+ai2JP9M+z+FYcZ6CAxYA@mail.gmail.com/
+>> https://lore.kernel.org/all/CAHk-%3Dwi86AosXs66-yi54%2BmpQjPu0upxB8ZAfG%2BLsMyJmcuMSA@mail.gmail.com/
 >>
->> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
+>> And sure, the real problem is in another subsystem. But the developers
+>> there didn't get around yet to review and merge the fix -- an applying
+>> it now is likely more dangerous then this revert (or is there a bigger
+>> risk?), which just brings us to the established base (which Linus
+>> usually prefers afaics[2]).
 >>
->>               0           4K           8K          12K
->>               |            |            |            |
->>    file:      [============|============]
->>    request:                [============|============]
->>    returned:               [============]
->>    old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
->>    new:                    [= 4K data ==]
+>> [2]
+>> https://www.kernel.org/doc/html/latest/process/handling-regressions.html#on-back-and-forth
 >>
->> Use i_blocksize() and not the device logical block size. With
->> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
->> Without it the unit is the bdev logical block size, which is only
->> known inside iomap_begin and can differ between mappings (xfs rtdev,
->> btrfs multi-device). Rounding up to i_blocksize() is still correct:
->> those filesystems reject a block size smaller than the device logical
->> block size, and both are powers of two, so the rounded length is a
->> multiple of it.
+>> Ciao, Thorsten
 >>
->> Truncating the caller's iterator would give the same bound but is not
->> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
->> between attempts, so the part beyond i_size must stay in it. Capping
->> iomi.len leaves the iterator untouched.
->>
->> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+>>> [1] https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/
 > 
-> This looks good, but I'm really interested on how this has been
-> identified?!
-> 
-> For the patch:
-> Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
+> If a revert is what happens: can I ask whomever will take care of
+> getting the actual fix upstream to Cc me on any discussions and
+> preferably include a patch re-reverting the defconfig change in their
+> series?
 
-Thanks for the review!
+Sure. Can you maybe quickly mention which "defconfig change" you mean
+exactly, I looked and was not totally sure which one your meant. Or
+James: do you known which one Bart meant exactly? Then it would likely
+be good if you could submit a v2 that with a second patch that reverts
+said defconfig change for now.
 
-We found this while working on P2PDMA support for AI workloads on our
-platform — similar in spirit to NVIDIA's GDS: letting NVMe DMA directly
-to/from GPU HBM and bypassing DRAM. HBM pages are exposed as PCI P2PDMA
-memory and plumbed through as bvecs, and nvme_queue_rq() does the bus-
-address translation to issue the peer-to-peer transfer.
-
-The key constraint is that *P2PDMA pages are device memory and must not
-be touched by the CPU*. So we have a patch that makes the generic
-iterator helpers refuse to copy/zero into such pages: iterate_bvec()
-breaks out and returns a short count the moment it sees a P2PDMA page.
-The check applies to every P2PDMA provider unconditionally.
-
-Normal DIO never exercises this, since userspace doesn't hand the kernel
-a P2PDMA-backed iter directly. To cover the in-kernel submission path we
-wrote a small .ko that builds a bio with a P2PDMA bvec and submits it
-through DIO. Most cases worked, but one didn't: a read whose length
-extended past i_size returned -EFAULT instead of a short read of the
-valid bytes. Tracing it, iomap was zero-filling the tail past EOF via
-iov_iter_zero() (bytes it then discards after the loop anyway), our
-P2PDMA break fired on the first byte of that tail, and the whole DIO
-read came back as -EFAULT.
-
-Interestingly, the dma-buf DIO series ran into essentially the same EOF
-edge case and dealt with it in iomap_dio_hole_iter() as well — Yun Wang
-reported that reads straddling EOF into a registered dma-buf failed as a
-whole, and fixed it by detecting iter->pos >= dio->i_size in
-iomap_dio_hole_iter() and stepping over the tail hole instead of calling
-iov_iter_zero():
-
-https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
-
-That said, I think the real root cause is that iomap is doing
-unnecessary hole processing past EOF in the first place, which is what
-this patch addresses.
-
-For a normal userspace read this never shows up: the buffer is almost
-always a plain writable mapping (malloc'd memory, a regular writable
-mmap, etc.), so the "wasted" zero-fill past EOF just silently succeeds
-and the extra bytes get discarded afterwards. You'd only see it on
-exotic buffers — a read-only mmap, an unmapped tail page, etc. — which
-is why the extra work has gone unnoticed. P2PDMA made it visible because
-for us that step is required to fail.
-
-Finding it was honestly accidental, but the fix is correct independent
-of P2PDMA :)
-
-Thanks,
-Zizhi Wo
-
-> 
->> ---
->>   fs/iomap/direct-io.c | 10 ++++++++++
->>   1 file changed, 10 insertions(+)
->>
->> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
->> index f00b0841fdd0..b1a6583b57fb 100644
->> --- a/fs/iomap/direct-io.c
->> +++ b/fs/iomap/direct-io.c
->> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
->>   
->>   	if (iov_iter_rw(iter) == READ) {
->>   		if (iomi.pos >= dio->i_size)
->>   			goto out_free_dio;
->>   
->> +		/*
->> +		 * Reading or zero-filling past the last block of the file is
->> +		 * pointless, and the zero-fill can fail with -EFAULT on an
->> +		 * otherwise valid short read. Cap this call at the end of
->> +		 * that block.
->> +		 */
->> +		iomi.len = min_t(u64, iomi.len,
->> +				 round_up(dio->i_size, i_blocksize(inode)) -
->> +				 iomi.pos);
->> +
->>   		if (user_backed_iter(iter))
->>   			dio->flags |= IOMAP_DIO_USER_BACKED;
->>   
->>   		ret = kiocb_write_and_wait(iocb, iomi.len);
->>   		if (ret)
->> -- 
->> 2.52.0
->>
-> 
+Ciao, Thorten
 
