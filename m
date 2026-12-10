@@ -1,89 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918236;
-	b=XRDJH12OadQFLDVmmYvEv4lCZIsb3Zy/ikt36/CQVz49MFc4ywymtgDbwQikdd7M1Tqr
-	 HxIR7Tt0ibQG3J6hLYX7VngfTQg7ERbQ/Xf0/H2AsOw/HtNSHacKSKR5kTJOhST9OmA6G
-	 84PIA+1qfKSzKYIw2CN1aCeqEcykyswjQHGgp5aT29+QH2YXeXHU6OaAgD9cyeGk0Iyid
-	 HXZ3u8T/KSZIpFy5M9ODIBwIjwqDHmAHUCD/NEBKQIctIIxq4iOa/6ogURED1li+FN7Y4
-	 BkJbhwyk215p6X9GtNttUWQMJlt5ZF+zY5m6CQfHae0qlY99ay6l/rC/8dbsbqkyidA==
+	t=1796918232;
+	b=S/sq1bHrdKvAp3M8YUX2uoKndTXbLfkLDJmkAfq0gCGqNEl4z0DCTx3E/J2ECSWqidZa
+	 BnwQkOCR4BFwCv7ErOjaAP4hOFBdCVGWS0sM6i9F7REPQhq2nGADIwiTvIXP+fL5o2RWi
+	 1MUVmXGRayveB9KKlchKSpcdlsO1zdEr1JAY7lH9+0SIXCyYu4m9E/Ht96WvDVrFIYPYG
+	 yNqT/cTgQLRMwpmIRITBiyEUQ9gsykz5GXOTBg50cWxuBuwx7ldVRU3nx3nHhczu/aj7P
+	 WP635JPFMUwjsfkRa6LdcB+/NO1VFQdXVFG8/3pA0+F8lLRZ6LMJRIj8r+eWFAct2tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918236;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=JkPGnkKNbj8lwvTbzFvfCppkeCLTIUu3Jrjz0aX4O+4=;
-	b=lltfvKwOaymiJAG8f2aDWFdxZ4jjPB2i7aPOGQ6LzlJzcw+Ty5Ax50yPH1vH2XgNCFzH
-	 hA7YwYNN4wYZ7SKifWfmcQiu46fJgkWUeRHYuMvqiPdcM+HmpXF540y5v8acc9511n+n0
-	 wKoiUViIMc6w8n9TOCWqQ+rs2rkzdzsum9+UgnOxyDJlZj0GhDcKWRUXm+lw1DMIVwos6
-	 HWL+Z9SLQ4Z/FkvK5TWxw7u5kFJBcjtyMmvY4VbcjDzkL7+0Nl2KeGNVSqjJouiHAm/F/
-	 OVgrrHngZfBZOZxAeoG77xlrWkdporFDnwOnSZDOuIf7Hv9qm0FY2HDtbEGIYyYp7bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918232;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
+	b=SzEPskzVBMPUV1wvI3K1/hp7l252FP3ROTr8fh8RSfRv+Rr2X499FtK0tRVkq1fa2kHS
+	 25mEY7bkYUyXeL2JcqF6f2vjGfAsWBoEeNa2RFyYIgmY2DRlzskLkq9aInhCXpKkt5pig
+	 RUilYRit+XsuhIrM1ijZWEmeSdRCvAlVBRgLBpvYW4Vza0b73KRXOgET79XWWEq5b5DO3
+	 5vFjYzJARPF7aQYZ+Dd9gNeLpcFM6x+E4dAgZO+LcDWyqym8CbgrGOHc2bWDYTLSEUTjq
+	 6eBsXYtlt2UN3+e8CQnmcqSK4plAUDbDsEpQfCQcjMTWLQJ1cQiZGkaWmYwglYwyvhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EEXapJDK;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFDA606A331
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AFDA606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FB8606A31A;
+	Thu, 10 Dec 2026 15:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FB8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EEXapJDK
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48e09aa5264so477463f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:57:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796918234; x=1797523034; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JkPGnkKNbj8lwvTbzFvfCppkeCLTIUu3Jrjz0aX4O+4=;
-        b=EEXapJDKyUS+zltN1yE1NoCuOt+s+G2iJ8ZGDsxE+R2e0341R5qeSeo0kRGAtfkEtp
-         zMHNXghA0hzvuzuqV6aEr9OWRxYKZFWqy0J1HoTRT64LejcMzGb3gLxMp2aMi48TqBW6
-         EeBEOkkcpFbZkvJw7wbV+VFewgGnsrPMCKroiZ6oW3k9k2UGdb8Kgu1GpwtazAkdP74O
-         UeJB4X+9S2DyQ1culpOesO8wK7ZXmpE5Ye07tzhDHWRL58atodBqG6e8AyUHhOl0Wz9w
-         6DMpe71LOeLDBs+7n5CLkMLwPQkIlxKMnH32kov6bvxO8LSnLSP5P/hSMDQUbitDT1+/
-         xnXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918234; x=1797523034;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JkPGnkKNbj8lwvTbzFvfCppkeCLTIUu3Jrjz0aX4O+4=;
-        b=CDhbTgytHnXqGbLWHLlVxVGENI3YOf0nc924N41fYDweo/eyBWj/97/W5kjBtVZ1NL
-         ldFW41+Uzk1W+i/TodTBJkXjcWMSbXMF40ineDKQmyHaMbN5sFDnYmM5FUbaeeshl+YV
-         Wg2/HGGpNCT6uLja/cclelHY9zdC18LKVeiap4G1UrqIM4gL1rrPqB0znnUZMjjwNizr
-         XTguAPn8PVw118l+XG+7Nwf9MoctvZq9EVB+b7wxL7DAwPP/KNnHWiX9J2RVBD3Vy5lS
-         tvmRADD0OcbZdfOtLcQ1IRScKfFr2dUr1XV6/HxBCoG584ivrrWDGAsmhRbacKnWWYdi
-         FDOw==
-X-Forwarded-Encrypted: i=1; AL+hErE5wZlR78XJAIubNcOAIJdNh0tGnjgnRmj+gtnHw3FmzqQsbJQEHFoJtkp5bHl7xkq9XOHC7qB2AuPXpss=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF0/0JoPzrLm9mUAofVx57Fk0fYrsGJXpoYpFCNMwasyplTux0
-	deOpAYzTfZfR1L9EUxzSEn2YuSZC2cnzRa93DDC/aLKg1+qfYXB/168krtMcn4I2hA8=
-X-Gm-Gg: AZFdTZeCQDgZsRKLmzyUJrS5YEhc+UP5kLg8B3Pd4rrJR/773wI8cEQaw1M7V7gp3mR
-	IUeNQqcnmubtsxREw8KBT0voNtsUhFnoE9lHLk/laTPc2WqRDszzTj2XZwckJU1s9G1vd68PYK+
-	gjw6UTukkO3FJAZSJfZzG06Zl8Fhe4FF86PSHiZ1oa/nrfnSts0uiyqgp8q4AJXzTb1WGlZsJyG
-	35JSTsQKqrivg6GM09p1sABsEKWHf/Fu1RPnnGoCQ36gWrwUcWuOf1HpTZExXYTxJNFhMN11VEj
-	Jcv3veBq6cfAkrhV8qUEDFwpsRBYAFWzkUfz5J4ZQsErrg3gN08oYP7q6OP7sdhqRZ8P+Na5OrA
-	l31I+WEisHcjqp8QdySxvAqA7n7aWsNcSRFnPK09iGyg6lVOUFk67FKw2L/dWb4++6Yf/0dVHOJ
-	CR9atknPxHtw5XKfvwVZSRQILXkWDUj2gZohApiDlQMU8p+G/vGvH+uXkBLTBOGEq12UwqpvvOL
-	P3iWAjP/5wzlIScrVW9Aa1vLvBTBx9XFhD0OVDRAMau2imn4rVK12Fjwdot8D4xQKPNLCi6zdDQ
-	nLpgtDmuYwd/E+z0iCPSd5tuYkQF3AKYtt/I62dR0W2Ibnyqr4Y0dB4Xzz1i70i5A/dtBhxQb3X
-	L36XjZVQm
-X-Received: by 2002:a05:6000:40c8:b0:498:1a65:50ce with SMTP id ffacd0b85a97d-4e0466ffd73mr11896460f8f.22.1796918234342;
-        Thu, 10 Dec 2026 07:57:14 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:89c4:c895:3c9d:1268? ([2a01:e0a:106d:1080:89c4:c895:3c9d:1268])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028671642sm13216490f8f.26.2026.12.10.07.57.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 07:57:13 -0800 (PST)
-Message-ID: <992b2937-3f50-44aa-b2af-0948c0d091e1@linaro.org>
-Date: Thu, 10 Dec 2026 16:57:12 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=u5y5e4i3
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5770B4E4194F;
+	Thu, 10 Dec 2026 15:57:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 2394160861;
+	Thu, 10 Dec 2026 15:57:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1DB4E11ED130C;
+	Thu, 10 Dec 2026 16:57:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796918224; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=9jxvH5bEHMlQn/xl/kJG7YfEkvtIm5TGpk+I4jlUB1I=;
+	b=u5y5e4i3s86IJRRDviThZFIz1SMhjXN9E0liSlJ1fIF/Vin7V/NO+jqvdKSKslCwtKsFA3
+	YmslRpOs8OUXDB/nypinDrgJJsfrOPrrUf+QXW0QrHtaaOb67dBtaV+byGtLjOKot61BTx
+	qi/UJVOARzGNKoJ/ra7IhyRgNdAFadKLnenYN+u9u61hZNnsF+qvJAbWCtaCmmI78z/UCT
+	Z43yr9hSxA2A4c+1ctf9pe82AD/LK57tno3ekD1wJ1qnlim0s5Wsp8nMOCopyAmp6hL0jl
+	GyMLurXDbo0DT3XNLdZxl+YkJJmdUWMCftNhaEfJPOfYGOulnviJk3w2gygvIQ==
+From: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>
+To: Andrew Lunn <andrew@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	davem@davemloft.net,
+	Willem de Bruijn <willemb@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	thomas.petazzoni@bootlin.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: [PATCH net-next 2/2] selftests: drv-net: Introduce a selftest for ethtool EEE
+Date: Thu, 10 Dec 2026 16:56:29 +0100
+Message-ID: <20261210155631.149671-3-maxime.chevallier@bootlin.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,84 +85,595 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 1/2] arm64: dts: qcom: sm8650-valve-deckard: Add the
- MAX34417 nodes
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261210-topic-sm8650-deckard-iio-max34417-v1-0-602e53b62f57@linaro.org>
- <20261210-topic-sm8650-deckard-iio-max34417-v1-1-602e53b62f57@linaro.org>
- <9b172276-d2a6-45a8-b187-95fc7ef2d6f5@oss.qualcomm.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <9b172276-d2a6-45a8-b187-95fc7ef2d6f5@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/10/26 16:56, Konrad Dybcio wrote:
-> On 12/10/26 3:56 PM, Neil Armstrong wrote:
->> Add the 3 MAX34417 Power Accumulator used to monitor the major
->> power lanes of the Deckard headset.
-> 
-> Are they present on all hw revisions? Usually vendors shed them
-> in MP
+Implement EEE kselftests to validate driver's EEE behaviour. It
+validates how they report their EEE settings, react to configuration,
+and that the HW negotiates and advertises EEE as expected and documented
+in 802.3 C78.
 
-Yes in all revisions
+No traffic tests are implemented, we only validate the ethtool behaviour
+and not that we actually enter LPI.
 
-> 
-> [...]
-> 
->> +	sensor@10 {
->> +		compatible = "adi,max34417";
->> +		reg = <0x10>;
->> +
->> +		#address-cells = <1>;
->> +		#size-cells = <0>;
->> +
->> +		vdd-supply = <&vreg_l2b_3p0>;
->> +		vio-supply = <&vreg_l15b_1p8>;
-> 
-> nit: please put the cells propertes after the supplies
-> 
-> and please order the sensor nodes by i2c address (so above the
-> eeprom) lgtm otherwise
+Signed-off-by: Maxime Chevallier (Netdev Foundation) <maxime.chevallier@bootlin.com>
+---
+ .../testing/selftests/drivers/net/hw/Makefile |   1 +
+ tools/testing/selftests/drivers/net/hw/eee.py | 553 ++++++++++++++++++
+ 2 files changed, 554 insertions(+)
+ create mode 100755 tools/testing/selftests/drivers/net/hw/eee.py
 
-Ack
-
-Thanks,
-Neil
-
-> 
-> Konrad
+diff --git a/tools/testing/selftests/drivers/net/hw/Makefile b/tools/testing/selftests/drivers/net/hw/Makefile
+index 429cb545a4f0..dc777efed82d 100644
+--- a/tools/testing/selftests/drivers/net/hw/Makefile
++++ b/tools/testing/selftests/drivers/net/hw/Makefile
+@@ -23,6 +23,7 @@ TEST_PROGS = \
+ 	devlink_rate_cross_esw.py \
+ 	devlink_rate_tc_bw.py \
+ 	devmem.py \
++	eee.py \
+ 	ethtool.sh \
+ 	ethtool_extended_state.sh \
+ 	ethtool_mm.sh \
+diff --git a/tools/testing/selftests/drivers/net/hw/eee.py b/tools/testing/selftests/drivers/net/hw/eee.py
+new file mode 100755
+index 000000000000..4aad43b8ffb0
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/hw/eee.py
+@@ -0,0 +1,553 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
++
++"""
++Driver-related behavior tests for Energy Efficient Ethernet (EEE).
++"""
++
++import errno
++
++from lib.py import KsftFailEx, KsftNamedVariant, KsftSkipEx
++from lib.py import NetDrvEpEnv
++from lib.py import cmd, defer, ethtool, ip
++from lib.py import ksft_disruptive, ksft_variants, ksft_run
++from lib.py import ksft_eq, ksft_exit, ksft_pr
++from lib.py import ethtool_ret, forced_link_settings, onoff
++from lib.py import peer_carrier_changes, wait_for_peer_link_change
++from lib.py import require_controllable_lp, require_link_autoneg
++from lib.py import wait_for_aneg, wait_for_link
++
++def _get_eee(ifname, host=None):
++    """ get eee : ethtool --show-eee """
++    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
++    if ret != 0:
++        return ret, None
++
++    status = data.get("status", "not supported")
++    return 0, {
++        "supported": set(data.get("supported-eee-link-modes", [])),
++        "advertised": set(data.get("advertised-eee-link-modes", [])),
++        "enabled": status in ("active", "inactive"),
++        "active": status == "active",
++        # ethtool only shows the tx timer when tx-lpi is enabled
++        "tx_lpi": "tx-lpi" in data,
++        "tx_timer": data.get("tx-lpi"),
++    }
++
++def _get_eee_lp_advertising(ifname, host=None):
++    """ Return the errcode and the EEE lp_advertised linkmodes, if any. """
++    ret, link = ethtool_ret(f"{ifname}", host=host)
++    if ret != 0:
++        raise KsftFailEx(f"ethtool {ifname} failed: {errno.errorcode.get(ret, ret)}")
++
++    if "link-partner-advertised-link-modes" not in link:
++        ksft_pr(f"Warning: {ifname} does not report the LP's advertising")
++        return errno.EOPNOTSUPP, None
++
++    ret, data = ethtool_ret(f"--show-eee {ifname}", host=host)
++    if ret != 0:
++        return ret, None
++
++    return 0, set(data.get("link-partner-advertised-eee-link-modes", []))
++
++def get_local_eee_lp_advertising(cfg):
++    """ Return the errcode and the local EEE lp_advertised linkmodes, if any. """
++    return _get_eee_lp_advertising(cfg.ifname)
++
++def get_peer_eee_lp_advertising(cfg):
++    """ Return the errcode and the peer EEE lp_advertised linkmodes, if any. """
++    return _get_eee_lp_advertising(cfg.remote_ifname, host=cfg.remote)
++
++def get_local_eee(cfg):
++    """ get eee on the local device """
++    return _get_eee(cfg.ifname)
++
++def get_peer_eee(cfg):
++    """ get eee on peer """
++    return _get_eee(cfg.remote_ifname, host=cfg.remote)
++
++def set_local_eee(cfg, eee=None, tx_lpi=None, advertise=None):
++    """ set eee : ethtool --set-eee """
++    params = ""
++    if eee is not None:
++        params += f" eee {onoff(eee)}"
++    if tx_lpi is not None:
++        params += f" tx-lpi {onoff(tx_lpi)}"
++    if advertise is not None:
++        # The modes we don't want have to be turned off explicitly
++        _, cur = get_local_eee(cfg)
++        modes = sorted(cur["supported"] | advertise)
++        params += " advertise " + " ".join(f"{m} {onoff(m in advertise)}"
++                                           for m in modes)
++
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    ret, _ = ethtool_ret(f"--set-eee {cfg.ifname}{params}", is_get=False)
++    if ret not in (0, errno.EOPNOTSUPP, errno.EINVAL):
++        raise KsftFailEx(f"EEE set on {cfg.ifname} failed: {ret}")
++
++    return ret
++
++def set_peer_eee(cfg, eee):
++    """ set eee on peer : ethtool --set-eee """
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    ret, _ = ethtool_ret(f"--set-eee {cfg.remote_ifname} eee {onoff(eee)}",
++                         is_get=False, host=cfg.remote)
++    if ret != 0:
++        raise KsftSkipEx(f"Can't set eee {onoff(eee)} on peer: "
++                         f"{errno.errorcode.get(ret, ret)}")
++
++def wait_for_eee_aneg(cfg):
++    """ Wait for a renegotiation to complete, on both ends """
++    wait_for_aneg(cfg)
++
++    # An EEE change doesn't always renegotiate the link, so it's fine if the
++    # peer doesn't see a link change.
++    wait_for_peer_link_change(cfg, cfg.lp_carrier_changes)
++    wait_for_link(cfg)
++
++def eee_modes_in_use(cfg, modes):
++    """ Return the modes that match the current speed, on a full-duplex link """
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++    if "speed" not in link or link.get("duplex", "Full") != "Full":
++        return set()
++
++    return {m for m in modes
++            if m.endswith("/Full") and m.startswith(f"{link['speed']}base")}
++
++def require_eee_in_use(cfg, eee, peer):
++    """ Skip if both ends can't do EEE at the current link speed """
++    if not eee_modes_in_use(cfg, eee["supported"] & peer["supported"]):
++        raise KsftSkipEx("No common EEE mode at the current link speed")
++
++def check_local_eee_config(cfg, expected, note):
++    """ Check that the local EEE configuration is the passed one """
++    _, eee = get_local_eee(cfg)
++    for param in ("enabled", "tx_lpi", "tx_timer", "advertised"):
++        ksft_eq(eee[param], expected[param], f"{param}, {note}")
++
++def restore_local_eee(cfg, eee):
++    """ Restore the local EEE configuration """
++    if eee["advertised"]:
++        set_local_eee(cfg, eee=True, advertise=eee["advertised"])
++    set_local_eee(cfg, eee=eee["enabled"], tx_lpi=eee["tx_lpi"])
++    try:
++        wait_for_aneg(cfg)
++    except TimeoutError:
++        pass
++
++def restore_peer_eee(cfg, eee):
++    """ Restore the peer's EEE configuration """
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    cmd(f"ethtool --set-eee {cfg.remote_ifname} eee {onoff(eee)}",
++        host=cfg.remote, fail=False)
++    try:
++        wait_for_eee_aneg(cfg)
++    except TimeoutError:
++        pass
++
++def link_setup(cfg):
++    """ Local interface admin up, link aneg on, carrier on """
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++    if "auto-negotiation" not in link:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't report its link modes")
++
++    ip(f"link set {cfg.ifname} up")
++    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
++        ethtool(f"-s {cfg.ifname} autoneg on")
++        if "speed" in link and "duplex" in link:
++            defer(cmd, f"ethtool -s {cfg.ifname} autoneg off speed {link['speed']} "
++                       f"duplex {link['duplex'].lower()}")
++
++    wait_for_link(cfg)
++
++def peer_link_setup(cfg):
++    """ Remote interface admin up, link aneg on, carrier on """
++    link = ethtool(f"{cfg.remote_ifname}", json=True, host=cfg.remote)[0]
++    if "auto-negotiation" not in link:
++        raise KsftSkipEx(f"{cfg.remote_ifname} doesn't report its link modes")
++
++    ip(f"link set {cfg.remote_ifname} up", host=cfg.remote)
++    if link["supports-auto-negotiation"] and not link["auto-negotiation"]:
++        ethtool(f"-s {cfg.remote_ifname} autoneg on", host=cfg.remote)
++        if "speed" in link and "duplex" in link:
++            defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg off "
++                       f"speed {link['speed']} duplex {link['duplex'].lower()}",
++                       host=cfg.remote)
++
++    wait_for_link(cfg)
++
++def eee_setup(cfg):
++    """ The starting conditions every test counts on, restored on exit:
++        - local device supports EEE
++        - local port admin up, link autoneg on if supported
++        - carrier on
++
++    Returns the local EEE parameters
++    """
++    ret, eee = get_local_eee(cfg)
++    if ret == errno.EOPNOTSUPP:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't allow getting EEE")
++    if ret != 0:
++        raise KsftFailEx(f"EEE get on {cfg.ifname} failed: {ret}")
++    if not eee["supported"]:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't support EEE")
++
++    defer(restore_local_eee, cfg, eee)
++    link_setup(cfg)
++
++    return eee
++
++def eee_peer_setup(cfg):
++    """ For the tests that need the link partner, restored on exit:
++        - peer is directly connected, link autoneg on both ends
++        - peer supports EEE, and has it enabled
++
++    Returns the peer's EEE parameters
++    """
++    peer_link_setup(cfg)
++    require_controllable_lp(cfg)
++    require_link_autoneg(cfg)
++
++    ret, peer = get_peer_eee(cfg)
++    if ret != 0 or not peer["supported"]:
++        raise KsftSkipEx(f"Remote {cfg.remote_ifname} doesn't support EEE")
++
++    defer(restore_peer_eee, cfg, peer["enabled"])
++    if not peer["enabled"]:
++        set_peer_eee(cfg, True)
++        wait_for_eee_aneg(cfg)
++        _, peer = get_peer_eee(cfg)
++
++    return peer
++
++def eee_test_supported(cfg):
++    """ Validate that the supported EEE modes are consistent.
++
++    The supported EEE modes are a subset of the supported linkmodes.
++
++    Failing this test can happen if the MAC driver fills the supported EEE
++    modes on its own, with the wrong linkmodes.
++    """
++
++    eee = eee_setup(cfg)
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++
++    ksft_eq(eee["supported"] - set(link.get("supported-link-modes", [])), set(),
++            "unsupported linkmodes in supported EEE modes")
++
++def eee_test_advertised(cfg):
++    """ Validate that the advertised EEE modes are consistent.
++
++    The local device can only advertise EEE for the modes it supports.
++
++    Failing this test can happen if the MAC driver fills the advertised EEE
++    modes on its own, with the wrong linkmodes.
++    """
++
++    eee = eee_setup(cfg)
++
++    ksft_eq(eee["advertised"] - eee["supported"], set(),
++            "unsupported EEE modes in advertised EEE modes")
++
++def eee_test_active(cfg):
++    """ Validate that the EEE status matches what both ends advertise.
++
++    EEE is reported as active only when it's enabled, and when both the local
++    device and the peer advertise it for the speed the link runs at.
++
++    Failing this test can happen if the MAC driver reports EEE as active
++    without looking at the negotiation result.
++    """
++
++    eee = eee_setup(cfg)
++    link = ethtool(f"{cfg.ifname}", json=True)[0]
++
++    ret, lp_adv = get_local_eee_lp_advertising(cfg)
++    if ret != 0:
++        raise KsftSkipEx(f"{cfg.ifname} doesn't report the LP's advertising")
++
++    common = eee["advertised"] & lp_adv
++    active = eee["enabled"] and link.get("auto-negotiation") and \
++             eee_modes_in_use(cfg, common)
++    ksft_eq(eee["active"], bool(active), "EEE active")
++
++@ksft_variants([
++    KsftNamedVariant("eee off tx-lpi off", {"eee": False, "tx_lpi": False}),
++    KsftNamedVariant("eee off tx-lpi on", {"eee": False, "tx_lpi": True}),
++    KsftNamedVariant("eee on tx-lpi off", {"eee": True, "tx_lpi": False}),
++    KsftNamedVariant("eee on tx-lpi on", {"eee": True, "tx_lpi": True}),
++])
++@ksft_disruptive
++def eee_test_set_param(cfg, settings):
++    """ Validate that the 'eee' and 'tx-lpi' parameters can be configured
++        independently.
++
++    'eee' controls whether we advertise EEE to the link partner, while 'tx-lpi'
++    controls whether the MAC asserts LPI on its TX path once EEE is negotiated.
++
++    Both are the user intent : we must read back what was configured, even if
++    EEE doesn't end up being active on the link.
++
++    phylib and phylink keep track of these parameters. MAC drivers are expected
++    to call phy_ethtool_set_eee() or phylink_ethtool_set_eee() in their
++    .set_eee() ops, and to only enable LPI when told to, through
++    phydev->enable_tx_lpi or phylink's .mac_enable_tx_lpi().
++
++    Failing this test can happen if :
++     - The MAC driver keeps its own copy of the EEE configuration
++     - The MAC driver reports the negotiated EEE status in .get_eee() instead
++       of the configured parameters
++     - The MAC driver uses the same control bit for both 'eee' and 'tx-lpi'
++    """
++
++    before = eee_setup(cfg)
++
++    # Set 'eee', then 'tx-lpi'
++    if set_local_eee(cfg, eee=settings["eee"]) != 0:
++        raise KsftSkipEx(f"eee {onoff(settings['eee'])} not supported")
++    wait_for_aneg(cfg)
++
++    if set_local_eee(cfg, tx_lpi=settings["tx_lpi"]) != 0:
++        raise KsftSkipEx(f"tx-lpi {onoff(settings['tx_lpi'])} not supported")
++    wait_for_aneg(cfg)
++
++    # We must read back what we configured
++    _, eee = get_local_eee(cfg)
++    ksft_eq(eee["enabled"], settings["eee"], "eee")
++    ksft_eq(eee["tx_lpi"], settings["tx_lpi"], "tx-lpi")
++
++    # The other parameters must not change
++    if eee["tx_lpi"] and before["tx_lpi"]:
++        ksft_eq(eee["tx_timer"], before["tx_timer"], "tx-timer")
++    if before["advertised"]:
++        ksft_eq(eee["advertised"], before["advertised"],
++                "advertised EEE modes")
++
++    # EEE can't be active when disabled
++    if not settings["eee"]:
++        ksft_eq(eee["active"], False, "EEE active")
++
++    # Setting the same parameters again must work, and change nothing
++    ksft_eq(set_local_eee(cfg, eee=settings["eee"], tx_lpi=settings["tx_lpi"]), 0)
++    check_local_eee_config(cfg, eee, "same params set again")
++
++def check_eee_advertising(cfg):
++    """ Check that each end sees the EEE modes the other one advertises """
++    _, local = get_local_eee(cfg)
++    _, peer = get_peer_eee(cfg)
++    adv = local["advertised"]
++
++    # check lp_adv on remote
++    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
++    if ret == 0:
++        ksft_eq(lp_adv - adv, set(),
++                "EEE modes seen by the LP, not advertised")
++        ksft_eq((adv & peer["supported"]) - lp_adv, set(),
++                "EEE modes advertised, not seen by the LP")
++
++    # check lp_adv if available
++    if not peer["advertised"]:
++        ksft_pr(f"Warning: {cfg.remote_ifname} does not report its EEE advertising")
++        return
++
++    ret, lp_adv = get_local_eee_lp_advertising(cfg)
++    if ret == 0:
++        ksft_eq(lp_adv & local["supported"],
++                peer["advertised"] & local["supported"],
++                "link partner advertised EEE modes")
++
++@ksft_disruptive
++def eee_test_advertise(cfg):
++    """ Validate that the peer sees the EEE modes advertised by the local
++        device, and vice versa.
++
++    We advertise one EEE mode at a time. The LP must report that mode, and no
++    other, in its lp_advertised modes. On our side, lp_advertised must show
++    what the LP advertises.
++
++    Failing this test can happen if :
++     - The driver ignores the requested modes, and advertises all it supports
++     - There's a bug in the PHY driver's configuration of the advertised EEE
++       modes.
++    """
++
++    eee = eee_setup(cfg)
++    eee_peer_setup(cfg)
++
++    for mode in eee["supported"]:
++        # Advertise that EEE mode only
++        ksft_eq(set_local_eee(cfg, eee=True, advertise={mode}), 0)
++        wait_for_eee_aneg(cfg)
++
++        _, cur = get_local_eee(cfg)
++        ksft_eq(cur["advertised"], {mode}, "advertised EEE modes")
++        check_eee_advertising(cfg)
++
++@ksft_disruptive
++def eee_test_advertise_disabled(cfg):
++    """ Validate that we don't advertise EEE when it's disabled.
++
++    This runs with 'eee off', or as-is on devices that don't support EEE at
++    all. In both cases the LP must not see any EEE mode from us.
++
++    Some PHYs advertise EEE out of reset. phylib clears the advertisement when
++    EEE is disabled, which is also the case when the MAC driver never called
++    phy_support_eee().
++
++    Failing this test likely means that the PHY keeps advertising EEE on its
++    own, either because nothing clears its advertisement, or because the PHY
++    driver uses the wrong register for it.
++    """
++
++    ret, eee = get_local_eee(cfg)
++    has_eee = ret == 0 and bool(eee["supported"])
++    if has_eee:
++        eee_setup(cfg)
++    else:
++        link_setup(cfg)
++    eee_peer_setup(cfg)
++
++    # Disable EEE, if we have it
++    if has_eee:
++        ksft_eq(set_local_eee(cfg, eee=False), 0)
++        wait_for_eee_aneg(cfg)
++
++    # check lp_adv on remote
++    ret, lp_adv = get_peer_eee_lp_advertising(cfg)
++    if ret != 0:
++        raise KsftSkipEx("Remote device doesn't report the LP's advertising")
++    ksft_eq(lp_adv, set(), "EEE modes seen by the LP")
++
++@ksft_disruptive
++def eee_test_autoneg_resolution(cfg):
++    """ Validate that the EEE status follows what the LP advertises.
++
++    EEE can't work without negociation, so when the peer stops advertising it,
++    EEE can't be active on our side anymore, and it must be active again once
++    the peer re-enables it.
++    In the meantime, the local device must save the user intent and must not
++    change.
++
++    phylib re-evaluates the EEE status every time the link comes up, and tells
++    the MAC whether to use LPI through phydev->enable_tx_lpi, or through
++    phylink's .mac_enable_tx_lpi() and .mac_disable_tx_lpi().
++
++    Failing this test can happen if :
++     - The MAC driver only sets EEE up once, e.g. at open time
++     - The MAC driver overwrites the user configuration with the negotiation
++       result
++    """
++
++    eee = eee_setup(cfg)
++    peer = eee_peer_setup(cfg)
++    require_eee_in_use(cfg, eee, peer)
++
++    # Enable EEE and advertise all the supported EEE modes
++    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
++        raise KsftSkipEx("eee on tx-lpi on not supported")
++    wait_for_eee_aneg(cfg)
++
++    _, config = get_local_eee(cfg)
++    ksft_eq(config["active"], True, "EEE active")
++
++    # Disable EEE on the LP
++    set_peer_eee(cfg, False)
++    wait_for_eee_aneg(cfg)
++
++    # EEE isn't active anymore, and our configuration is still the same
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], False, "EEE active, LP eee off")
++    ret, lp_adv = get_local_eee_lp_advertising(cfg)
++    if ret == 0:
++        ksft_eq(lp_adv, set(), "link partner advertised EEE modes")
++    check_local_eee_config(cfg, config, "LP eee off")
++
++    # Re-enable EEE on the LP
++    set_peer_eee(cfg, True)
++    wait_for_eee_aneg(cfg)
++
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], True, "EEE active, LP eee on")
++
++@ksft_disruptive
++def eee_test_forced_link(cfg):
++    """ Validate that EEE isn't active when the link isn't negotiated.
++
++    The EEE abilities are exchanged during the link autonegotiation (802.3
++    Clause 78.3). With link autoneg off we don't know what the LP supports, so
++    EEE can't be active, even if both ends are configured for it. Our
++    configuration is the user intent and must not change, and EEE must be
++    active again when link autoneg is re-enabled.
++
++    Failing this test can happen if :
++     - The EEE status isn't re-evaluated when the link comes up without autoneg
++     - The EEE status relies on what the LP advertised before autoneg was
++       disabled
++    """
++
++    eee = eee_setup(cfg)
++    peer = eee_peer_setup(cfg)
++    require_eee_in_use(cfg, eee, peer)
++
++    # Enable EEE and advertise all the supported EEE modes
++    if set_local_eee(cfg, eee=True, tx_lpi=True, advertise=eee["supported"]) != 0:
++        raise KsftSkipEx("eee on tx-lpi on not supported")
++    wait_for_eee_aneg(cfg)
++
++    _, config = get_local_eee(cfg)
++    ksft_eq(config["active"], True, "EEE active")
++
++    # Disable link autoneg, at the speed and duplex the link runs at
++    forced = forced_link_settings(cfg)
++    if not forced:
++        raise KsftSkipEx("Can't tell what to force the link at")
++
++    ret, _ = ethtool_ret(f"-s {cfg.remote_ifname} autoneg off {forced}",
++                         is_get=False, host=cfg.remote)
++    if ret != 0:
++        raise KsftSkipEx(f"Can't force the peer's link at {forced}")
++    remote_restore = defer(cmd, f"ethtool -s {cfg.remote_ifname} autoneg on",
++                           host=cfg.remote)
++
++    ret, _ = ethtool_ret(f"-s {cfg.ifname} autoneg off {forced}",
++                         is_get=False)
++    if ret != 0:
++        raise KsftSkipEx(f"Can't force the link at {forced}")
++    local_restore = defer(cmd, f"ethtool -s {cfg.ifname} autoneg on")
++
++    try:
++        wait_for_aneg(cfg)
++    except TimeoutError as e:
++        raise KsftSkipEx(f"No link when forced at {forced}") from e
++
++    # EEE isn't active anymore, and our configuration is still the same
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], False, "EEE active, link autoneg off")
++    check_local_eee_config(cfg, config, "link autoneg off")
++
++    # Re-enable autoneg
++    cfg.lp_carrier_changes = peer_carrier_changes(cfg)
++    remote_restore.exec()
++    local_restore.exec()
++    wait_for_eee_aneg(cfg)
++
++    _, cur = get_local_eee(cfg)
++    ksft_eq(cur["active"], True, "EEE active, link autoneg on")
++
++def main():
++    """ Entry point """
++    with NetDrvEpEnv(__file__, sw_test=False) as cfg:
++        ksft_run([eee_test_supported,
++                  eee_test_advertised,
++                  eee_test_active,
++                  eee_test_set_param,
++                  eee_test_advertise,
++                  eee_test_advertise_disabled,
++                  eee_test_autoneg_resolution,
++                  eee_test_forced_link,
++                  ],
++                 args=(cfg, ))
++    ksft_exit()
++
++if __name__ == "__main__":
++    main()
+-- 
+2.56.1
 
