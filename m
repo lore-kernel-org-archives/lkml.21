@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903089;
-	b=ba9/yu2+pijKMrVkV5xiGloojekEt4HVhivEpU1Qg7L/SqpoBPqNawndgzDMhgMsk7sG
-	 TDO81HFL0V/RLETWt2xTtWKIbEREPR8xsQyzEMepM1jb2zYkOHNvtN+BzIevrt6tQd+aG
-	 MJP4xajhU4I1qwtJ3DOfPdr/quc9GT9OMne68eeFJ7TLHO6xC4yEpD+16M/QDcvKgGJwS
-	 aOblD7zE5vf5JBby/yCV75vK8KvulSrZs3hWTt2GZXbYKOlQuGSUo8ji7w9te7ZWJaGLJ
-	 1HZvAQUWMpqHfC6c2l5TlcUNQfFgwOLiLh6PLR8SSfnaVT74DfcoK2UckG3tJ2sEpzg==
+	t=1796903113;
+	b=00gR14LXZZT7HlvKDw937BuiEraq64e6ip/fRwYc+3gtLm26dCy03KT9dd3KlcX8iR5t
+	 GdP+h004oNaMOfv8OklYHLB4lhuYwpMaiq3fqOGWYCChF/Vp9PeUS7Asbvkdl8VlW8C77
+	 6I4HKnEIOiJWtnKRtOtwTdmoCVX2AjP0euL6WpgKq5QT9cwQ3Tfmza5fnY3xOu4bkt5wn
+	 1JcXqswDiGm1zw8eArmylLsmiIMYHG6JBOhLPdgQbRxCMc3uBsLXhdqS/wn8QmKRmOUNk
+	 lfYFMJFor8yWbafUsjNc8OIfNC5ABvOofLxlkueytyQ1XWRgjZEY6iYPQQqldFMTOsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903089;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YgbWc6gJY1IwgD78nPkpcYgnCD51CWHUKYUze8XiCqw=;
-	b=WVGWNF7Mqn8RpBRggLzJkJCLJLflXn6gKoRWWNM6cBXBjFXvKhedzzkFDT/T7WIeegwB
-	 W72FIh8YRTIctXo8HBOulaj+XHeuZqu/yB2hHAioT6KExKn8rZVkcEjUG5KBA2h1Nqa0E
-	 RiTfdXm/ytOhFDalsB0Py2UwB8WBdWAA9ybpNXGeUgPchAPKtmZZfx/sLnJ+fLnePVGMv
-	 +J9Uwy3eHR4z/Ib7oH7A82XKzOy635UOOWyeQUNSultZaK0olYP38FGpwBmeKC2g1fOxP
-	 HS0aeD3FC9dq6HlXG9urdy6hegMQ/ZwkGwNnF7U88N8QTuf+4RxdVViE5yrhlFYavvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903113;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Message-ID:Date:
+	 MIME-Version:User-Agent:Reply-To:Subject:To:Cc:References:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=DZ5OKnZyO3bwnvdmyMWcpacfqDyQMb0VuwtEeCK/moo=;
+	b=Jx7AGsJ7lGtZ02oIr26HcNw0uMP3ijzlkJA4iWMwD6mNGDdU5w39JEewTCGbwVPNF+OV
+	 C7g4iJvhSuEJJ+OV8994eKbifpU5dLOhXjLWgYAeir+lqReKYto26QOCFbGOKuRbGBbMJ
+	 LKB8rpr0i5okuaI6VV/rAM/5cUGhmnrLbvLgbo2yVPOrcWBCAPHeEMJk43VBSoWFhvyob
+	 vCYGPBOux1v214+Kom+UNBPhlJnH1kiaNKlQJKT7eV/lS0NTvWD486jm5UJrXWSw4Zywg
+	 RUAWTkf8S3cdyYHcltBle7SADG+KnZ93FZ8YRb2JyfkescN3CTL1/a+S0o9DF5H0mkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnEZNnmU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.254.200.92
+Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE95606A31A;
-	Thu, 10 Dec 2026 11:44:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnEZNnmU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46F501F00936;
-	Thu, 10 Dec 2026 11:44:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903089;
-	bh=YgbWc6gJY1IwgD78nPkpcYgnCD51CWHUKYUze8XiCqw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cnEZNnmUjfKHoY+270JYHTtO9TEyP7GCrB0pMeu+7ky6d/XOiSyO3taNKyEij9SbR
-	 45Zs0G4P42qTalhf5NkQc9HBN8YsxYcnQWV90U87it13FWC2RgGY+4geFOb/l+mMre
-	 8kvz5SMhgxwY8z03RR7R/7Ol+AOTljtWzTaq7qDLfL33nhlMD6J2IM6PArg5dn+DCG
-	 bfNjHclctnJINQbjtYd9+M9NVg2wzaey1R+a71BuOLXGux50kSIWfG/zyZU+qCQhaV
-	 4xqI9+ODxphbk4p7hiYtA0/yjBD/3AdPI9xd/422/HZaTyWfzMYBtc5oZCrG7Fp4Ll
-	 JrTowoNPVyppA==
-Date: Thu, 10 Dec 2026 13:44:38 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Avi Kivity <avi@lists.scylladb.com>
-Cc: linux-mm@kvack.org, kexec@lists.infradead.org,
-	Alexander Graf <graf@amazon.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Zi Yan <ziy@nvidia.com>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Avi Kivity <avi@scylladb.com>
-Subject: Re: [PATCH v3 0/2] kho: allow disabling at runtime
-Message-ID: <axqQpqETfz0db_qO@kernel.org>
-References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0F3606A31A;
+	Thu, 10 Dec 2026 11:45:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C0F3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: esmtpsz10t1796903017t7d9287ce
+X-QQ-Originating-IP: UWBdos/nlNJSXvl2wSnkfkTTEDaWQrJ/m3x4/Z1hayQ=
+Received: from [127.0.0.1] ( [180.159.160.209])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 10 Dec 2026 19:43:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 13464666976083004731
+EX-QQ-RecipientCnt: 32
+Message-ID: <33BEAC2641A440DC+ecaacc1f-d13f-4fea-b6b5-2bbc79135190@radxa.com>
+Date: Thu, 10 Dec 2026 19:43:32 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,28 +51,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
+User-Agent: Mozilla Thunderbird
+Reply-To: sophon@radxa.com
+Subject: Re: [PATCH v4 3/4] arm64: dts: qcom: sc8280xp: add Radxa Dragon Q8B
+To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Bartosz Golaszewski
+ <brgl@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, Stephen Chen <stephen@radxa.com>,
+ Junhao Xie <bigfoot@radxa.com>, dragon@radxa.com,
+ Daniele Briguglio <hello@superkali.me>
+References: <20261029-q8b-dts-v4-0-e8e7438f5545@radxa.com>
+ <20261029-q8b-dts-v4-3-e8e7438f5545@radxa.com>
+ <179581156894.3905807.15541615145912093878.b4-review@b4>
+From: Xilin Wu <sophon@radxa.com>
+Organization: Radxa Computer (Shenzhen) Co., Ltd
+In-Reply-To: <179581156894.3905807.15541615145912093878.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MGJGmSOirBlJzFzu0ArF+s1Nec6QfQJXNR6/sxFZQvj9q6hSKSGu/soB
+	QXiR7hQzVaVCbnApLbpFO4UD6nMbc+fsbuI9Qkp50Vh30Ue3tkdoYtCJ+EkXJ4jBLgjqMzg
+	nx8yvGiLvANkagXfseIsHsEYA79we4sUKTShPB/R+trwwC4oNW3RqX6wDXmSDx1+A18ySOI
+	UpjAXaBv/jMfyP3imb1EbNqeOBxw6SKtuR2qEUPj7uphsfxEfNCgMl88ev6YcQ04QWy+3TQ
+	SglgYiQOkD95rKHnEtCGjF3bsjoWHOYKsz1YXX9vsM7w/x6osKRNC42+AwF7rJoWWikZLWJ
+	tRi38FPLwAhU8IO2SwHrCwnK25CYb8yvNI6kuuXCBEWTWpBol8qZAyxTXqC5AIXWXEwfmlW
+	7ghZTCTQe82G8B6OvYSDsWu6/d+HDe5gC2Zr6mDuz0PTozIRIQx0QJN+qV6CXVzw1uWJwKv
+	xixFM1JOvTxxOQyWpwyr851SHPbRjGk0forN4E7ZRG3HKK5Wy2QN4+tuLVe16y+WMV3XMe4
+	R4A3D/ZqHRiZtHKfT7RJQUr6fTtqxQvkHGLrz42oN0LzTe0f021xDRWRKDftTLYM5f6nvuc
+	jDhzCUmcQKO/xrj3UC6OhYthZyhllWIpYxYXw/zXeXgF0tilQ4TnaVD10cR1TCoA8Tc9v4k
+	Q/FusEjw/IPUfEf7ESxH2DBhYeI6gGJzgPrn+PdbFxLAKBglaWGiC185o4CwTjWEcjXmKxA
+	yVXQ97ukMiDJvtgFjuuBhyVVoTuRXmpzKLlo4JLvnXJTljpH2e73P4JLTJPgwUy3keCLNaF
+	0X+brFnBTK3UsBVLz2cUddtKPjVWb34hGQk4D54j3rTzIIh6r2FIx9OZ5VFOAfZb1UIZXcR
+	7IWTU8iKPCl3Tm1MBtFB/IaRB/l0HqaPB+QXFBsv0hV7NKigvZeI075vjC5hza3PXxzjZ0I
+	hWIq6cheSMDGP6NviQxY2tuvkIs/KHRBgbHjbv1vDMCpZoExJ4HPmtqoQQsSZmmQ6+EX4NB
+	sT2dWJwXw/rx/CwRMpDLb1MEngy1A=
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-Hi Avi,
-
-On Thu, Dec 10, 2026 at 12:33:56PM +0200, Avi Kivity wrote:
-> KHO requires a bunch of memory to be migrateable. This conflicts with
-> applications that preallocate and mlock the majority of system memory;
-> they may start, but any reserve they leave for the kernel will be
-> shared with this reserved movable memory, and OOM will not be far away.
+On 11/28/2026 4:32 AM, Christopher Obbard wrote:
+>> Add initial device tree support for the Radxa Dragon Q8B,
+>> a single-board computer based on the Qualcomm Snapdragon 8cx Gen 3
+>> SC8280XP platform.
+>>
+>> Describe the following hardware:
+>>
+>> - UFS and microSD storage
+>> - Two M.2 M-key PCIe connectors
+>> - An M.2 E-key connector for Wi-Fi and Bluetooth
+>> - The TC9563 (QPS615) PCIe switch and its downstream topology
+>> - Two USB-C ports with DisplayPort alternate mode
+>> - USB Type-A ports
+>> - HDMI 2.1 output through the Chrontel CH7218A bridge
+>> - WCD9385 headset audio
+>> - GPU, video, ADSP and CDSP remote processors
+>> - RTC, EEPROM, thermal sensors and the 40-pin expansion header
+>>
+>> Co-developed-by: Stephen Chen <stephen@radxa.com>
+>> Signed-off-by: Stephen Chen <stephen@radxa.com>
+>> Co-developed-by: Junhao Xie <bigfoot@radxa.com>
+>> Signed-off-by: Junhao Xie <bigfoot@radxa.com>
+>> Tested-by: Daniele Briguglio <hello@superkali.me>
+>> Signed-off-by: Xilin Wu <sophon@radxa.com>
+>>
+>> diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+>> index 88230c4e00ea9..cab70c36e420b 100644
+>> --- a/arch/arm64/boot/dts/qcom/Makefile
+>> +++ b/arch/arm64/boot/dts/qcom/Makefile
+>> @@ -335,6 +335,8 @@ sc8280xp-microsoft-arcata-el2-dtbs	:= sc8280xp-microsoft-arcata.dtb sc8280xp-el2
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-arcata.dtb sc8280xp-microsoft-arcata-el2.dtb
+>>   sc8280xp-microsoft-blackrock-el2-dtbs	:= sc8280xp-microsoft-blackrock.dtb sc8280xp-el2.dtbo
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-microsoft-blackrock.dtb sc8280xp-microsoft-blackrock-el2.dtb
+>> +sc8280xp-radxa-dragon-q8b-el2-dtbs	:= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-el2.dtbo
+>> +dtb-$(CONFIG_ARCH_QCOM)	+= sc8280xp-radxa-dragon-q8b.dtb sc8280xp-radxa-dragon-q8b-el2.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sda660-inforce-ifc6560.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-lenovo-tbx605f.dtb
+>>   dtb-$(CONFIG_ARCH_QCOM)	+= sdm450-motorola-ali.dtb
+>> diff --git a/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
+>> new file mode 100644
+>> index 0000000000000..e0fae337ab667
+>> --- /dev/null
+>> +++ b/arch/arm64/boot/dts/qcom/sc8280xp-radxa-dragon-q8b.dts
+>> @@ -0,0 +1,2053 @@
+>> +// SPDX-License-Identifier: BSD-3-Clause
+>> +/*
+>> + * Copyright (c) 2026 Radxa Computer (Shenzhen) Co., Ltd.
+>> + */
+>> +
+>> +/dts-v1/;
+>> +
+>> +#include <dt-bindings/gpio/gpio.h>
+>> +#include <dt-bindings/leds/common.h>
+>> +#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+>> +
+>> +#include "sc8280xp.dtsi"
+>> +#include "sc8280xp-pmics.dtsi"
+>> +
+>> +/delete-node/ &pil_video_mem;
+>> +/delete-node/ &pil_nsp1_mem;
+>> +/delete-node/ &remoteproc_nsp1;
+>> +
+>> +/ {
+>> +	model = "Radxa Dragon Q8B";
+>> +	compatible = "radxa,dragon-q8b", "qcom,sc8280xp";
+>> +	chassis-type = "embedded";
+>> +
+>> +	aliases {
+>> +		serial0 = &uart17;
+>> +		serial1 = &uart2;
+>> +	};
 > 
-> Since distributions are moving to default KHO to enabled, add a way
-> to back off without resorting to a lengthy system restart.
+> It would be good to include stdout-path so that userspace knows the
+> default serial console.
+> 
 
-They really shouldn't. 
-Which distros do that?
- 
-> Best regards,
-> -- 
-> Avi Kivity <avi@scylladb.com>
+I believe that would slow down the boot process even when the serial 
+console is not needed.
 
 -- 
-Sincerely yours,
-Mike.
+Best regards,
+Xilin Wu <sophon@radxa.com>
