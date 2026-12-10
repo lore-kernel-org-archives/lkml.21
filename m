@@ -1,64 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.217.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893337;
-	b=ufl5yGLU4/AEshusdZuO8zY4IBiU76W8USp7Fs1A/6rCieUXo0XxPG3s2TXpYqdw4JB3
-	 2XoIjboq3sRLpU8wYKCUfYAo/o7pUI3+kGJkuAiOzPKNY0VyKy5TGS38x4572zDye+sN6
-	 1yuUiR1Rx3KMV/8OSIAI4KL0sFfSx3MLGPUizOp5P7rXUXgFsGbJ5Hes0BNuOwgAs4nsK
-	 3vm0RwHo5ZDvFXr5tohqtnme5Uimmh0MWNwq2amsRKl4rux0G6XYVPl/9qNLSQ5sDJsjG
-	 F2ct2tnC4pAvS+ofQ+PSDrujt33LWheRjx/noPatfVknLPfFAiCxfgneieAtCetFZIw==
+	t=1796893353;
+	b=RwcoRvEbulwVYPHux908q2w80xofGRU1J6DdqcK0dqW22naRs7YNoHmlRgleIon2PCnt
+	 F2KbyKeUUSAVe9OrJt9KByXAZebvFr8PSlsclOfmGfV68ImjfzIZYvWtgoZ3G2XvMuvGS
+	 uP5ZT5jwemr+Hi1gX2QgMQ4dALvC8Q5c0DjfCcyo5NWYU99TQWq2HDh6NkQ9Vf59CfhvS
+	 HYPGdAN8eTx4hmC5BtN7NlfpnNL/MK+oMBuaLjDkZtxPGeCNO1u4Rercxsf+xwWyWaYAO
+	 T7HzfsJMQ7u8RiG2Yz5qHvASJuIfSd1Llap6S+4w2UcfNEKe65SuvK3tzf4dT/ynZBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893337;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xPVxVFqDq8PA4kgYTAZwS0rMDxl/HUYQq8vvmtezmfc=;
-	b=yEAj0KaA9MbwhThVMGUmq9nBRxom8kHM5YUCKNUflNd1B92H+sCyyxfHO8ybV+oce4Un
-	 QB+rCh2/r1zxQrdgZLLvXeZtz7PUCFg6QsX9ssfeQNLVCyDirLwUKo2KeLxpm+7N9jrXL
-	 4C+8l0uK5pxjlG1lOlsTPq5EJiOUSbKfOWx0z8Q02MWHI1NVnnp+K5wDm3hENwHcAsPyQ
-	 79SQp5h/yTJcc0KQcpmtHKSMxqU1IZzrmMUYU8yhjRhkShmealiquGL4nVO76rrWQ3cqU
-	 WSRUJkgzGzG4+p9uvirNnGadZJTR7erQ2Ba27EuvHzevNd4T54hfOe4OtqmCZMIy0pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893353;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RtABKnXzL2g5gk6eARACN+K5L3NlmbUOxzWMsgfzMBc=;
+	b=Pr3r1doTUZKS73Ssc/slPJh3D4d23jgTxnDiErYJEpw+EDR08SuPmYCSDTL1lc2vzFs3
+	 TqbWMEr0JR5yThf686cMnej6Z3ph9yBdCfAPp/ifhMArNwnT74tWFvfX/neR/AFqV12Hx
+	 fz9sKQL0XORdah9nnx0qnYPRDm0bpV52kO+wIaZn+9u8ccabJ1eqttcjkoXiklpZHhKYD
+	 lyHWr6T/gM8NRIr1koU3EMS42YipUD4b7u1lY4x3XdltwNi1n6gFBMqX/Xp3vUAJI61nk
+	 cvTGYNTPEsqoPSS8n+TXcn+R38D1qRJ0kk5MFUIpOPCDFWkULhVJYdyr7X+aFKbbylw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=true.cz;
-	spf=pass smtp.mailfrom=true.cz;
-	arc=none smtp.remote-ip=178.217.244.18
-Received: from smtp-out.xnet.cz (smtp-out.xnet.cz [178.217.244.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=8bytes.org;
+	spf=pass smtp.mailfrom=8bytes.org;
+	arc=none smtp.remote-ip=85.214.250.239
+Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17A36606A32E;
+	Thu, 10 Dec 2026 09:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A36606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
+Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CEA1606A31A;
-	Thu, 10 Dec 2026 09:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CEA1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=true.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=true.cz
-Received: from meh.true.cz (meh.true.cz [108.61.167.218])
-	(Authenticated sender: petr@true.cz)
-	by smtp-out.xnet.cz (Postfix) with ESMTPSA id 301D93124;
-	Thu, 10 Dec 2026 10:02:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=true.cz; s=xnet;
-	t=1796893333; bh=xPVxVFqDq8PA4kgYTAZwS0rMDxl/HUYQq8vvmtezmfc=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=KKEsQ6CBBfxZcF/zOpVoaKUQme/gx1iC4oWInRFK+Hx2q9zze7Ak9IKz8uk2ARekO
-	 v79o9FJOLflSV4c6QutkSpSqsFYoSlmXszNfZT1SO6DSbWeCPuYP/C3rOMYRYootSH
-	 Mh1r599D54fSe78mc4vwoywlv76FAjRow6AGCp6I=
-Received: 
-	by meh.true.cz (OpenSMTPD) with SMTP id 871f754c;
-	Thu, 10 Dec 2026 09:44:54 +0100 (CET)
-Date: Thu, 10 Dec 2026 10:02:11 +0100
-From: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Petr =?utf-8?Q?=C5=A0tetiar?= <petr.stetiar@prplfoundation.org>
-Subject: Re: [PATCH v2 0/2] iio: pressure: add InvenSense ICP-20100 driver
-Message-ID: <axpqk19YkqpbsWm-@meh.true.cz>
-Reply-To: Petr =?utf-8?Q?=C5=A0tetiar?= <ynezz@true.cz>
-References: <20261209165318.3819642-1-ynezz@true.cz>
- <20261210082543.654036-1-ynezz@true.cz>
- <fcfb726d-c1ab-4436-af66-8d1803e5daa2@kernel.org>
+	by mail.8bytes.org (Postfix) with ESMTPSA id D779C24282A;
+	Thu, 10 Dec 2026 10:02:30 +0100 (CET)
+Date: Thu, 10 Dec 2026 10:02:29 +0100
+From: Joerg Roedel <joro@8bytes.org>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Ashish Kalra <Ashish.Kalra@amd.com>, 
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Vasant Hegde <vasant.hegde@amd.com>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"David S . Miller" <davem@davemloft.net>, Tom Lendacky <thomas.lendacky@amd.com>, 
+	Michael Roth <michael.roth@amd.com>, Borislav Petkov <bp@alien8.de>, linux-coco@lists.linux.dev, 
+	iommu@lists.linux.dev, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] crypto/ccp: Complete SNP shutdown cleanup if IOMMU
+ reclaim fails
+Message-ID: <axpqiYm5H-K3xFID@8bytes.org>
+References: <cover.1796672218.git.ashish.kalra@amd.com>
+ <a36b36be7c5a26cf681d68a7b03e8e56be7af508.1796672218.git.ashish.kalra@amd.com>
+ <axpn1Mz5h9Jzn24g@gondor.apana.org.au>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,18 +58,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <fcfb726d-c1ab-4436-af66-8d1803e5daa2@kernel.org>
+In-Reply-To: <axpn1Mz5h9Jzn24g@gondor.apana.org.au>
 
-Joshua Crofts <crofts@kernel.org> [2026-12-10 09:45:01]:
+On Thu, Dec 10, 2026 at 04:50:28PM +0800, Herbert Xu wrote:
+> Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 
-Hi,
-
-> Please don't send a new version as a reply to a previous version, it
-> can break tooling like b4.
-
-ok, sorry about that, I'm an occasional contributor so my tooling is a bit
-rusty. I will use b4 from now on.
-
-Cheers,
-
-Petr
+Thanks, Herbert. Applied this one as well.
