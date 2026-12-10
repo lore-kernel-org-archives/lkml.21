@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796894639;
-	b=0kt9ders72i6E6LH60LoLfzmxosTS4f0jUCeEqrHBMGiVhNSCN+xdeDYqH9gkzdIEuLU
-	 UD+s+QOGuQ0x4CaFqGStjtJ697vJMDjHBTtzZJDrMvMF7NYXH0JdBOnT+2U345QzDaqu2
-	 jdivjsqqGzk9nHqfnAUXNCQyAAj3IzEPqrOlIIMYdx2i2kwsMNI8BQQv3a6knF0BvZkD/
-	 c2eYByAhDZLBDw8mCp0Ct1/8ZvkLza7RUXSGwqIjLFkCTT3wh1D5eKJLx4yzu4pwAu6EM
-	 C5CYp6w0WgW2LGwXQtAQ0VCWDWWsreDhdFUFj6A6XdvzTcB8vNHuRowI+8vOiRIdasA==
+	t=1796894687;
+	b=R2QkiFTB9KLRg/78cschRa9MTSVA8FqeZPgCQM8ELlbTWCAb9r7BbdVE14m/YtnEwuFZ
+	 hwnh5vWryf9ieR+LvOY6ZsxXyqkm7fx6kfELiTu30eb3vkPZy+mZetuqbEejRnPC/Tno+
+	 NoN/MWSVyQc0nqx8ZoGvErBmqO+PTF3FwS/g2ltkswY0eviYFd1EspWddss1S3BPr8QLI
+	 thTorttpsN2pMZiWw2+ooqYfnAT6swd81AZA6ztAPJ3FvdMvzu0mTnGuc4xLDPj0VzjrG
+	 JO0tBva0VG8LJuEJULdsGylcKIfCAs/sU1gGmcPEFQQwWylp5Quu5ASDOddwSRdCYZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796894639;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=C+yA1xc79K64Iu8Mjf0JA3NyUdz7xtrTW/xPFhqYemo=;
-	b=4rDNDrcVfegG4bOtWOCUnblxn4hiyRV6OgCW3EfUoQi5vjrqNZKEtkUsQHZGmss+UayN
-	 Slc2ERdI56tzfl4599jwXpCndunzdeSNFC6FnErvPom3O//rRNMQ7dsjJ2fAbOCtjlyov
-	 LQD6oVGzZXnbuJKaqUsJ2cvwan4NfOvh+9I+UhpAvqdbKZYpDlP6H3pA2zUOy/ULCWzY9
-	 lSLmAfiGB6rNJR52gPjIxVeIoek6fP73W0PDPhWZUchIJtCnmLZ3SFwGWCXgfvev5Xp4E
-	 X6DkzIzrAcKmdCWWjkmSnIVu3+yaJ85ss+Ww8aVIkYUQP/+06Vc90ohiu9P1TCcz2gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894687;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=EDTdTjEURx1g5UPGN85pRTqhs8afC4/YXIVkWncFJOQ=;
+	b=ldtt7Eufp6ALOoehMgv7Nkwuq3ih9248R6TCHHIfwvNnVqvhe3EFGS8GHFH9pchWyh2X
+	 ZSh1zWDsgYOd+whXPL3zSbQzwmvcli6ry0kP35tqHTEEmhumpuVL4+TGgypBvNdBl3618
+	 xj21EvAb0aRYjV6nvQlFssTkTIMRujgsgmfV2w0dnNLMym1hx2xY9MYWjl8PvaQiKqhz9
+	 cA2nlsaN++z9rkMy6wJ0aMrAw+xGRZNEaivQPP6jkXEA8DqC2Uo1W1Bw3FL7nXVuMeDWO
+	 Y8Dgt8nuznC/m9wWIBV6oi7ZUMz7TqbW5yEt01rwhzBw7DhYSoZMw1cgi2+0MpOpYsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dwcc0UG/";
-	arc=none smtp.remote-ip=209.85.161.46
-Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F86606A6BD
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F86606A6BD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dwcc0UG/
-Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-70b875f6f13so1916230eaf.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:23:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796894637; x=1797499437; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C+yA1xc79K64Iu8Mjf0JA3NyUdz7xtrTW/xPFhqYemo=;
-        b=dwcc0UG/h6t2mjEsCCDsLeGhH2R8p5wzX/VVxcC6F4LLzNGV6HZViyr4SFUQlMnc65
-         +9ZjiW6eMv9GZ5t2+TzbEA9kbiJOnRHcqquK4uv3Skce4dd34pFqWqCKYh2Ip2z1fWhH
-         VWAvWgUX3qEv1IvErSXu60yKDHfiZ/mjdxDnj7IyS/LF8CIP7egx6EXaIVoYKZ/afmL+
-         EcqRwKdEq+jn+r24RU8CD8zltecaTGj7VSgNWU5CjbvUXf4Hq5lMXvIhtGNWxuV0ebgh
-         UXQRGfIW4nvadPY89EVk9lzZQg3j4M96kTxSVjxEVu31Ecupsifg9gyxnKm/WYma9WCX
-         4TBQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796894637; x=1797499437;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C+yA1xc79K64Iu8Mjf0JA3NyUdz7xtrTW/xPFhqYemo=;
-        b=TvL1j80DpFVKrL2HK+wNAwzPygANtgX4tCAjf5SvmAr/WmJDlMKtKGI5f4Xf5d5JNC
-         6dq9axK8ZP6TOiVfxDE1SlEzja6iOraYicV8aO6pg3tPkvAby5prIbFz7DWnLR+sZHZl
-         BQQRgYqoF56ywDJ6gVOvMaP2dbUcZDBnFUz8R4uL0AfiCewj3CvXA1/QpP3g0Y3EJGEJ
-         1xk+YLZ4/5k924NqqevOdJm/Icw1/ITBDDz0yk+BngDMt9p57jyBTqXMYFDfyvAGR9F7
-         yNgQPnPRKn7O902/wizbmT6TnlbDEZI8+DYC+NE+CwnR3kZqyvLiiUeq3rWsRp3yGbxx
-         v+MQ==
-X-Gm-Message-State: APuU4Z9tO97Cxw6Sxv0lMt54jb+IgElm7H6aeVoeYIb9HYVqLDBDCCe2
-	g1ns5oUKQfO9pvmvyiHeMvde6kKtZcK0wasHjSPi9/JhYID/mXDqVBZ6
-X-Gm-Gg: AZFdTZeLky6lh4MWhcYaR0aZNH6HQYxym+d8k7S4QkxKCa2Oi85P/zBF7PKeKyDhNqT
-	Qhp9etZj5fAy5TL8nzJjsAC4/GJw5atJm6M1medUG3lNTjRUJBOqqt4stzhFnc1gG9htk5aEDzf
-	dunAgfLLy5q6bj85TYf5kd7EWYQ3CNIsISAI3tbP1XwMdHL1SqSVq5hNc++Rhj34itOFLZe39lz
-	bqmXvnPRMqUr4lEUQ4ADIsWCeLNVvEBcllYIpOCSHofKFwfDklknWsAReNO37ggIDfzSt71MtGd
-	kBJtvy+TJKRqGoSPsGwaBkBoNJln2ZRB0ceEmDoOhCR5Kaz1L3/BCMSPwqrKatVn/hti38I1tPr
-	TJfh+vT/uGKfhx54fUvj2xysBhRuXtP+WbtsOujiq48JuYX+L4LiS7AYA1vaNqDzWqrFHyODrd0
-	TmbXGeOPCurgGUMt+K/m0sKv7q89tnQzO73S4/3hu9rVwgruGI1SWOuzMH/WHOSWbXskgy3SJMh
-	JN3PAPjcIpKKRLfYyvgZsvqnNuJOeru1ijIxdQTOWgxWMzJu78ccZ6rFTLJOZCBe0y8VqJ7U79Q
-	c19JHIG8hYlCo9CQPz5SbY/IiWvGb3PE6mLoVmtfxEfBmqSwLlyi8h2MB7zw9wWOwCH+tt3xPdk
-	L50CWU7IdFKWG2zsbnrdRoLKWUdL8VDpPFvTqU7E3YctFWoYU2CUR6CUxc7t2IEf7t5TimLfAX1
-	3C1K95Nk5uXakCNxSz5xzE7AgwlIQsMU9kiZoWmxxM9CXQlFaxLkWWfeMslyUQ1hA7dHU83Gjcg
-	yrPV5zpaQW4Jv4o5Tuui8Ur
-X-Received: by 2002:a05:6820:859a:10b0:71b:3f51:48 with SMTP id 006d021491bc7-71c2954dc63mr3168341eaf.3.1796894637025;
-        Thu, 10 Dec 2026 01:23:57 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8643d55c418sm4588915a34.3.2026.12.10.01.23.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:23:56 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 02:23:05 -0700
-Subject: [PATCH v11 06/11] serial: 8250_dw: derive RX trigger thresholds
- from the FIFO depth
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB868606A31D;
+	Thu, 10 Dec 2026 09:24:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB868606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jlS2H4YqYz1rqYp;
+	Thu, 10 Dec 2026 17:24:07 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id BE1044056F;
+	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
+Received: from [10.174.178.164] (unknown [10.174.178.164])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgDnzpXTbxproJITAg--.22339S3;
+	Thu, 10 Dec 2026 17:24:37 +0800 (CST)
+Message-ID: <cda28297-1e40-4c25-b41b-acbda5562058@huaweicloud.com>
+Date: Thu, 10 Dec 2026 17:24:34 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,233 +51,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-h616-uart-fifo-v1-v11-6-fe3dc3b3570c@gmail.com>
-References: <20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com>
-In-Reply-To: <20261210-submit-h616-uart-fifo-v1-v11-0-fe3dc3b3570c@gmail.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iomap: cap DIO reads at the last block of the file
+To: Carlos Maiolino <cem@kernel.org>, Zizhi Wo <wozizhi@huaweicloud.com>
+Cc: brauner@kernel.org, dgc@kernel.org, jack@suse.com, djwong@kernel.org,
+ hch@lst.de, linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, yangerkun@huawei.com, chengzhihao1@huawei.com,
+ houtao1@huawei.com, yi.zhang@huawei.com, arsenova@a7snv.com
+References: <20261205011151.3117141-1-wozizhi@huaweicloud.com>
+ <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
+From: Zizhi Wo <wozizhi@huaweicloud.com>
+In-Reply-To: <axpeL7ftRbqG0GzY@cronus.toxiclabs.cc>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDnzpXTbxproJITAg--.22339S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3XrWxXw4kCFykWr4UCr4fuFg_yoW7Cw43pF
+	Z8Ka4SkrnYgry7Gr1xZF48Aa4S9w4rJF1UXryrWry5uws8JF1SgFy8KF90vay8Gr1kCa1Y
+	qFsYga4xGr1UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvC14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s
+	0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xII
+	jxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr
+	1lF7xvr2IY64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kf
+	nxnUUI43ZEXa7VUbGQ6JUUUUU==
+X-CM-SenderInfo: pzr2x6tkl6x35dzhxuhorxvhhfrp/
 
-DW_apb_uart uses receive thresholds of one byte, one quarter full,
-one half full and two bytes below full. The generic 16550A table describes
-these encodings only for a 16-byte FIFO. For example, the half-full setting
-on a 64-byte DW FIFO is reported as eight bytes instead of 32, and a sysfs
-request for 32 bytes selects the 62-byte encoding.
 
-Build a per-port threshold table from the discovered FIFO depth in dwlib
-and install receive-trigger callbacks for CPR-described FIFOs, including
-LPSS ports. Keep the setup helper available to integrations which obtain
-the depth without probing the optional DW registers. Validate that each
-threshold is positive and representable before constructing the table.
 
-Serialize FCR updates with termios and the port lock, acquire a runtime PM
-reference before accessing the device, and propagate resume errors without
-changing the shadow or hardware. Update only the trigger field so changing
-the threshold preserves the FIFO contents.
+在 2026/12/10 16:09, Carlos Maiolino 写道:
+> On Sat, Dec 05, 2026 at 09:11:50AM +0800, Zizhi Wo wrote:
+>> From: Zizhi Wo <wozizhi@huawei.com>
+>>
+>> __iomap_dio_rw() only rejects reads that start at or past EOF. A read
+>> that crosses EOF keeps its full length, so the bytes past i_size are
+>> still processed, and a hole among them is zero-filled into the caller's
+>> buffer with iov_iter_zero(). Those bytes are reverted after the loop and
+>> never returned.
+>>
+>> The extra work also costs performance for every iterator. For a
+>> user-backed iterator it can also fail: if the pages past i_size are not
+>> writable, the read returns -EFAULT instead of the bytes it did read.
+>>
+>> Cap iomi.len at round_up(dio->i_size, i_blocksize(inode)) - iomi.pos.
+>> iomap_length() bounds every extent operation by iomi.len, so nothing
+>> past the last block is read or zero-filled.
+>>
+>> i_size = 8K, block size = 4K, read at offset 4K with length 8K:
+>>
+>>               0           4K           8K          12K
+>>               |            |            |            |
+>>    file:      [============|============]
+>>    request:                [============|============]
+>>    returned:               [============]
+>>    old:                    [= 4K data ==|= 4K zero ==]   <- extra zero-fill
+>>    new:                    [= 4K data ==]
+>>
+>> Use i_blocksize() and not the device logical block size. With
+>> IOMAP_DIO_FSBLOCK_ALIGNED, i_blocksize() is the unit iomap checks.
+>> Without it the unit is the bdev logical block size, which is only
+>> known inside iomap_begin and can differ between mappings (xfs rtdev,
+>> btrfs multi-device). Rounding up to i_blocksize() is still correct:
+>> those filesystems reject a block size smaller than the device logical
+>> block size, and both are powers of two, so the rounded length is a
+>> multiple of it.
+>>
+>> Truncating the caller's iterator would give the same bound but is not
+>> safe: btrfs and gfs2 reuse it after a partial read and i_size may grow
+>> between attempts, so the part beyond i_size must stay in it. Capping
+>> iomi.len leaves the iterator untouched.
+>>
+>> Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+> 
+> This looks good, but I'm really interested on how this has been
+> identified?!
+> 
+> For the patch:
+> Reviewed-by: Carlos Maiolino <cmaiolino@redhat.com>
 
-Enable runtime PM before registering the platform port: registration
-publishes rx_trig_bytes, and its first write must be able to acquire a
-reference even before probe returns. Hold the UART active throughout
-registration and disable runtime PM again if registration fails.
+Thanks for the review!
 
-The FCR mapping is documented in the DW_apb_uart databook, section 6,
-FIFO Control Register. The existing default FCR encoding is unchanged.
+We found this while working on P2PDMA support for AI workloads on our
+platform — similar in spirit to NVIDIA's GDS: letting NVMe DMA directly
+to/from GPU HBM and bypassing DRAM. HBM pages are exposed as PCI P2PDMA
+memory and plumbed through as bvecs, and nvme_queue_rq() does the bus-
+address translation to issue the peer-to-peer transfer.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250_dw.c    | 12 ++---
- drivers/tty/serial/8250/8250_dwlib.c | 87 ++++++++++++++++++++++++++++++++++++
- drivers/tty/serial/8250/8250_dwlib.h |  2 +
- 3 files changed, 96 insertions(+), 5 deletions(-)
+The key constraint is that *P2PDMA pages are device memory and must not
+be touched by the CPU*. So we have a patch that makes the generic
+iterator helpers refuse to copy/zero into such pages: iterate_bvec()
+breaks out and returns a short count the moment it sees a P2PDMA page.
+The check applies to every P2PDMA provider unconditionally.
 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index a20adb38e046..8ff10063c7ca 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -801,15 +801,17 @@ static int dw8250_probe(struct platform_device *pdev)
- 	/* Use the BUSY-safe sequence for both integer and fractional divisors. */
- 	p->set_divisor = dw8250_set_divisor;
- 
--	data->data.uport = serial8250_register_8250_port(up);
--	if (IS_ERR(data->data.uport))
--		return PTR_ERR(data->data.uport);
--
- 	platform_set_drvdata(pdev, data);
- 
-+	/* Keep the port active while registration publishes its attributes. */
-+	guard(pm_runtime_noresume)(dev);
- 	pm_runtime_enable(dev);
- 
--	return 0;
-+	data->data.uport = serial8250_register_8250_port(up);
-+	if (IS_ERR(data->data.uport))
-+		pm_runtime_disable(dev);
-+
-+	return PTR_ERR_OR_ZERO(data->data.uport);
- }
- 
- static void dw8250_remove(struct platform_device *pdev)
-diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/8250/8250_dwlib.c
-index 4a06dec6e263..6cfb7674ac11 100644
---- a/drivers/tty/serial/8250/8250_dwlib.c
-+++ b/drivers/tty/serial/8250/8250_dwlib.c
-@@ -1,18 +1,27 @@
- // SPDX-License-Identifier: GPL-2.0+
- /* Synopsys DesignWare 8250 library. */
- 
-+#include <linux/array_size.h>
- #include <linux/bitops.h>
- #include <linux/bitfield.h>
- #include <linux/delay.h>
- #include <linux/device.h>
- #include <linux/kernel.h>
-+#include <linux/limits.h>
- #include <linux/math.h>
-+#include <linux/mutex.h>
-+#include <linux/pm_runtime.h>
- #include <linux/property.h>
- #include <linux/serial_8250.h>
- #include <linux/serial_core.h>
- 
- #include "8250_dwlib.h"
- 
-+/* DesignWare FIFO-relative receive thresholds */
-+#define DW_UART_RXTRIG_QUARTER_DIV	4
-+#define DW_UART_RXTRIG_HALF_DIV		2
-+#define DW_UART_RXTRIG_FULL_MARGIN	2
-+
- /*
-  * divisor = div(I) + div(F)
-  * "I" means integer, "F" means fractional
-@@ -208,11 +217,85 @@ static const struct serial_rs485 dw8250_rs485_supported = {
- 		 SER_RS485_ADDR_DEST,
- };
- 
-+/* The trigger is the masked FCR receive trigger field, in register position */
-+static unsigned int dw8250_rxtrig_bytes(struct uart_port *p, unsigned int trigger)
-+{
-+	switch (trigger) {
-+	case UART_FCR_TRIGGER_1:
-+		return 1;
-+	case UART_FCR_TRIGGER_4:
-+		return p->fifosize / DW_UART_RXTRIG_QUARTER_DIV;
-+	case UART_FCR_TRIGGER_8:
-+		return p->fifosize / DW_UART_RXTRIG_HALF_DIV;
-+	default:
-+		return p->fifosize - DW_UART_RXTRIG_FULL_MARGIN;
-+	}
-+}
-+
-+static int dw8250_get_rxtrig(struct uart_port *p)
-+{
-+	struct dw8250_port_data *pd = p->private_data;
-+	struct uart_8250_port *up = up_to_u8250p(p);
-+
-+	guard(uart_port_lock_irqsave)(p);
-+
-+	return pd->rxtrig_bytes[UART_FCR_R_TRIG_BITS(up->fcr)];
-+}
-+
-+static int dw8250_set_rxtrig(struct uart_port *p, u16 bytes)
-+{
-+	struct dw8250_port_data *pd = p->private_data;
-+	struct uart_8250_port *up = up_to_u8250p(p);
-+	int fcr, ret;
-+
-+	fcr = serial8250_bytes_to_fcr(pd->rxtrig_bytes, bytes);
-+	if (fcr < 0)
-+		return fcr;
-+
-+	guard(mutex)(&p->state->port.mutex);
-+
-+	PM_RUNTIME_ACQUIRE_IF_ENABLED(p->dev, pm);
-+	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
-+	if (ret)
-+		return ret;
-+
-+	guard(uart_port_lock_irqsave)(p);
-+
-+	FIELD_MODIFY(UART_FCR_TRIGGER_MASK, &up->fcr, UART_FCR_R_TRIG_BITS(fcr));
-+	/* Changing the trigger alone preserves the FIFO contents */
-+	serial_port_out(p, UART_FCR, up->fcr);
-+
-+	return 0;
-+}
-+
-+int dw8250_setup_rxtrig(struct uart_port *p)
-+{
-+	struct dw8250_port_data *pd = p->private_data;
-+
-+	/* Each FIFO-relative threshold must be positive and fit in the table */
-+	if (p->fifosize < DW_UART_RXTRIG_QUARTER_DIV ||
-+	    p->fifosize - DW_UART_RXTRIG_FULL_MARGIN > U16_MAX)
-+		return dev_err_probe(p->dev, -EINVAL,
-+				     "invalid FIFO size %u\n", p->fifosize);
-+
-+	for (unsigned int i = 0; i < ARRAY_SIZE(pd->rxtrig_bytes); i++) {
-+		unsigned int trigger = FIELD_PREP(UART_FCR_TRIGGER_MASK, i);
-+
-+		pd->rxtrig_bytes[i] = dw8250_rxtrig_bytes(p, trigger);
-+	}
-+	p->get_rxtrig = dw8250_get_rxtrig;
-+	p->set_rxtrig = dw8250_set_rxtrig;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(dw8250_setup_rxtrig, "SERIAL_8250");
-+
- int dw8250_setup_port(struct uart_port *p)
- {
- 	struct dw8250_port_data *pd = p->private_data;
- 	struct uart_8250_port *up = up_to_u8250p(p);
- 	u32 reg, old_dlf;
-+	int ret;
- 
- 	pd->hw_rs485_support = dw8250_detect_rs485_hw(p);
- 	if (pd->hw_rs485_support) {
-@@ -258,6 +341,10 @@ int dw8250_setup_port(struct uart_port *p)
- 		p->flags |= UPF_FIXED_TYPE;
- 		p->fifosize = DW_UART_CPR_FIFO_SIZE(reg);
- 		up->capabilities = UART_CAP_FIFO | UART_CAP_NOTEMT;
-+
-+		ret = dw8250_setup_rxtrig(p);
-+		if (ret)
-+			return ret;
- 	}
- 
- 	if (reg & DW_UART_CPR_AFCE_MODE)
-diff --git a/drivers/tty/serial/8250/8250_dwlib.h b/drivers/tty/serial/8250/8250_dwlib.h
-index 4d32651956ab..b896dd9bebb7 100644
---- a/drivers/tty/serial/8250/8250_dwlib.h
-+++ b/drivers/tty/serial/8250/8250_dwlib.h
-@@ -86,6 +86,7 @@ struct dw8250_port_data {
- 	struct uart_8250_dma	dma;
- 
- 	/* Hardware configuration */
-+	u16			rxtrig_bytes[UART_FCR_R_TRIG_MAX_STATE];
- 	u32			cpr_value;
- 	u8			dlf_size;
- 
-@@ -100,6 +101,7 @@ struct dw8250_port_data {
- unsigned int dw8250_get_divisor_dlf(struct uart_port *p, unsigned int baud, unsigned int *frac);
- void dw8250_set_divisor_dlf(struct uart_port *p, unsigned int quot_frac);
- void dw8250_do_set_termios(struct uart_port *p, struct ktermios *termios, const struct ktermios *old);
-+int dw8250_setup_rxtrig(struct uart_port *p);
- int dw8250_setup_port(struct uart_port *p);
- 
- static inline u32 dw8250_readl_ext(struct uart_port *p, int offset)
+Normal DIO never exercises this, since userspace doesn't hand the kernel
+a P2PDMA-backed iter directly. To cover the in-kernel submission path we
+wrote a small .ko that builds a bio with a P2PDMA bvec and submits it
+through DIO. Most cases worked, but one didn't: a read whose length
+extended past i_size returned -EFAULT instead of a short read of the
+valid bytes. Tracing it, iomap was zero-filling the tail past EOF via
+iov_iter_zero() (bytes it then discards after the loop anyway), our
+P2PDMA break fired on the first byte of that tail, and the whole DIO
+read came back as -EFAULT.
 
--- 
-2.53.0
+Interestingly, the dma-buf DIO series ran into essentially the same EOF
+edge case and dealt with it in iomap_dio_hole_iter() as well — Yun Wang
+reported that reads straddling EOF into a registered dma-buf failed as a
+whole, and fixed it by detecting iter->pos >= dio->i_size in
+iomap_dio_hole_iter() and stepping over the tail hole instead of calling
+iov_iter_zero():
+
+https://lore.kernel.org/all/20261125171600.4053585-1-arsenova@a7snv.com/
+
+That said, I think the real root cause is that iomap is doing
+unnecessary hole processing past EOF in the first place, which is what
+this patch addresses.
+
+For a normal userspace read this never shows up: the buffer is almost
+always a plain writable mapping (malloc'd memory, a regular writable
+mmap, etc.), so the "wasted" zero-fill past EOF just silently succeeds
+and the extra bytes get discarded afterwards. You'd only see it on
+exotic buffers — a read-only mmap, an unmapped tail page, etc. — which
+is why the extra work has gone unnoticed. P2PDMA made it visible because
+for us that step is required to fail.
+
+Finding it was honestly accidental, but the fix is correct independent
+of P2PDMA :)
+
+Thanks,
+Zizhi Wo
+
+> 
+>> ---
+>>   fs/iomap/direct-io.c | 10 ++++++++++
+>>   1 file changed, 10 insertions(+)
+>>
+>> diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+>> index f00b0841fdd0..b1a6583b57fb 100644
+>> --- a/fs/iomap/direct-io.c
+>> +++ b/fs/iomap/direct-io.c
+>> @@ -738,10 +738,20 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+>>   
+>>   	if (iov_iter_rw(iter) == READ) {
+>>   		if (iomi.pos >= dio->i_size)
+>>   			goto out_free_dio;
+>>   
+>> +		/*
+>> +		 * Reading or zero-filling past the last block of the file is
+>> +		 * pointless, and the zero-fill can fail with -EFAULT on an
+>> +		 * otherwise valid short read. Cap this call at the end of
+>> +		 * that block.
+>> +		 */
+>> +		iomi.len = min_t(u64, iomi.len,
+>> +				 round_up(dio->i_size, i_blocksize(inode)) -
+>> +				 iomi.pos);
+>> +
+>>   		if (user_backed_iter(iter))
+>>   			dio->flags |= IOMAP_DIO_USER_BACKED;
+>>   
+>>   		ret = kiocb_write_and_wait(iocb, iomi.len);
+>>   		if (ret)
+>> -- 
+>> 2.52.0
+>>
+> 
 
