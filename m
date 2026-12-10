@@ -1,47 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892307;
-	b=TYiL//+kTOOmEeBs8cNwrSU5bCFQ+PKe9svzjBNdLUfwv62hX5ssuucJCxsDu05ZAJjE
-	 jiJKmMgfQw4wch0uBwNc6k/iV0oHGPpy6ATfOcPN2HtTDjlIYAg78LY8iAFLR+qRQ8l86
-	 G5YnaCxy56hNbyrF39gnPELKbdfoNVIlHWQ2AAT2wHMgt7ocmURJQp8QQjH2TMIKkVQpm
-	 nnQcL/fWpOxm/mHi9DPGoeG6i20saY5FmArBXF5izn1AJRaQxxWviipwMcb+/lO8COKHl
-	 2hSXTNq8dYoQb+ZyqMeATKoGVyliNgIkwDjKw6GhOtHnFW9LD09c2PuOgvZJaw3yNMw==
+	t=1796892335;
+	b=rwyVlybi56Ze24+3BKZibmrrSUAJnGyfQuj7QVc8u2QAEXglXyrEfBKDilmIH7+b5RLN
+	 60fUz5FYIXkWQFRfkAc8ZQdpa2ffI2sOYGu9hhyhR8JBJ4OvSXudkvCQKX5tI/TGanLXL
+	 pt6LCE72aJTmJCWcki0d37W76Qq7o1L1KRYl6xIMrggn6ffmNSmKc8Q70iDUi6FqLWWOe
+	 ArN62yIJhHTPbHL0CneW4hLMyRHLpwNEeVIY6u5Fv2thy7Brvft1KYh+2jk9aaASendmP
+	 Y+8i+k5l3CnPdqGTsTWQw49NA/nbPLS89oq996B1uccabKmLNFdRBTCffy0eiAwSwnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892307;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=muYHwRzBDCjC7i1Z/2xeMxzck6GFD1uk2tK24rZuc78=;
-	b=5NjsKu3KLkYNf1iF+hCJ+IFS+5IT9wiXOQWrEwIsTt5WKAeQYLjWIjQrMpXVS7fzfLJx
-	 8BR5SiOh8z7rovxeJYFGy9CC3PLaEltIfushnHggGItcdx7jM3skxer9Pz/dSPdrXz+D1
-	 eMrmYL6Yj+QePuyK085byxkA/3ZGAYuJpo3Q6/IxYqF72S53UcAe9kTx07KjzSvAy3kkc
-	 mEccFcnwqNAEzIjC1cX+vtpRtAwLIrrgvkAzJJc6zA6KTypYeJlRhqmscUvme4C6gR1Y9
-	 hsspQPY1ShlF0grJYujKa5KdjhVxlXd9eBp/CH3tjQTjxWP2yTJZFB6ZAo9StzCgbYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892335;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
+	b=Z3oywoz8G6/nVTtyhDc9eAeKvziaagmgPuE9GNJB7v0j13JcS5dNvrAh+Sc4wrT2tqc6
+	 4kbiWPnlb8ZS2+qh3Vc5FkCw9IhQhjtkP3edNXq5N2YH4o0h3PsIo2/dGZNzRJdOAc3Sf
+	 3UPkzKlI/KjYgOT5vOVLen/L8M2HV7LXKAWyBTRr/wIMAzSB7wCdB2RBwEpLYBEKIcqzS
+	 SM0MtjDuvdheKFDTG0Lvyozzr1satUNXkO9VimmuZE/KjrCZXrIL5D2Z6rjZ0GbULqWVD
+	 0Jff7niARzcEYgwVjjFFEFS5bdQaG/F2Xx856AV9KI/skFlRFGgvSjxyEdXnOHR7Nnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZCYYUXh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=znji9n2r;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jDSaUop6;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bFlXJyCX;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RLsarbCa;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BD6606A327;
-	Thu, 10 Dec 2026 08:45:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13468606A31D;
+	Thu, 10 Dec 2026 08:45:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13468606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZCYYUXh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B1141F00A04;
-	Thu, 10 Dec 2026 08:45:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892306;
-	bh=muYHwRzBDCjC7i1Z/2xeMxzck6GFD1uk2tK24rZuc78=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OZCYYUXhTue8D0gRsUTEFSLexvjeHHvQrQo1E04o+MkrizdZbAKpbXS0LPCHNZlEO
-	 FA0QwoVwiuf/d6dD6R9TACTNDttZwl7rMgHSI4dKJeWizPizR6satRT2XtQxFUrohU
-	 ADjy1JRbi+bkBdW2fiuxu+hY6qwkEnsjGAnsD4UYk2uoWVAvSnp4g90GHlsjiRgPhO
-	 vkyc/+84d0Tb4TLcSfnvCvIjBbRazCIK+N0oappOBuWF2pKkUDqYj66/WpixT4iNyq
-	 TGDjuVyU7yLNP1A/PIwhpyDfZwF/c395XLh9K/evOaP0trWAFu9JzCZf5o3KRUswYK
-	 aiCy5lZSmXddg==
-Message-ID: <fcfb726d-c1ab-4436-af66-8d1803e5daa2@kernel.org>
-Date: Thu, 10 Dec 2026 09:45:01 +0100
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=znji9n2r;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jDSaUop6;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=bFlXJyCX;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=RLsarbCa
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id CD1711F750;
+	Thu, 10 Dec 2026 08:45:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796892333; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
+	b=znji9n2rnYllwRSauyepP0wO4Fl7ZMTer73aXfGUR8UiDJtF3gZX74x3dOkAT8wl96yMb8
+	HG27Dhpt2u+04m/dMwzdbn5qm/k5NaMMAnJCXx58Z5Ym1FyDMKZkvFeS6+sA3RhGYRPGRx
+	X2Wj1PoT/U0zmWhFSYXfzDBvlnEDAWw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796892333;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
+	b=jDSaUop61iLkq1KrKq5z7kLngHq1DrwKCahW+n0Tl8EGI+6bn6WAm/80vxC+ZzCGzzQpD9
+	29yXoSTvnOWlpeAA==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=bFlXJyCX;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=RLsarbCa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796892332; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
+	b=bFlXJyCXjmgSPLuBG2RiXAhcqmf+QV9fk7r+u6SSddyyx4j3vhIBCjhg9U01eLHyIbYKS5
+	OFSz4TJxvcvRgQAHsinAwtEEmfzvhuNzP2UwfJ4SRiUlfEPOJX2ctx2rRaDqrni8qVFQgc
+	UE8NARdk98OEVpBcmS7JGeYXLexw36I=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796892332;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wPPawhi/IUFR6wvdfyA5tRIPdyZyCC8npCO7BlfOVIQ=;
+	b=RLsarbCalvVyhNUEDuLgkOO8qZJWgUY19vLmLXgvSaQJrVAUlo/7BUstQ2+cwg3rQ8KpJ3
+	QPePlFvxGognWvDQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7CCAF13527;
+	Thu, 10 Dec 2026 08:45:32 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id ca+CFaxmGmsGdgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Thu, 10 Dec 2026 08:45:32 +0000
+Date: Thu, 10 Dec 2026 09:45:32 +0100
+Message-ID: <87tskl8qxf.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: =?ISO-8859-1?Q?Isma=EFl?= Bahloul <ismail@ismailbahloul.com>
+Cc: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index bits
+In-Reply-To: <20261209160813.28623-1-ismail@ismailbahloul.com>
+References: <87o6b51pc4.wl-tiwai@suse.de>
+	<20261209160813.28623-1-ismail@ismailbahloul.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,65 +119,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Subject: Re: [PATCH v2 0/2] iio: pressure: add InvenSense ICP-20100 driver
-To: =?UTF-8?Q?Petr_=C5=A0tetiar?= <ynezz@true.cz>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, =?UTF-8?Q?Petr_=C5=A0tetiar?=
- <petr.stetiar@prplfoundation.org>
-References: <20261209165318.3819642-1-ynezz@true.cz>
- <20261210082543.654036-1-ynezz@true.cz>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261210082543.654036-1-ynezz@true.cz>
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: CD1711F750
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim];
+	DKIM_TRACE(0.00)[suse.de:+]
+X-Spam-Score: -12.51
 
-On 10-Dec-26 9:25, Petr Štetiar wrote:
-> From: Petr Štetiar <petr.stetiar@prplfoundation.org>
+On Wed, 09 Dec 2026 17:08:13 +0100,
+Isma�l Bahloul wrote:
 > 
-> This series adds Device Tree bindings and an IIO driver for the TDK
-> InvenSense ICP-20100 barometric pressure and temperature sensor over I2C.
+> The Babyface Pro mixer controls keep their register index and their
+> value in private_value as idx | (val << SND_BBFPRO_MIXER_VAL_SHIFT).
+> Commit e9606148a671 added the main outs at index 992 and widened
+> SND_BBFPRO_MIXER_IDX_MASK from 0x1ff to 0x3ff, but left the value
+> shifted by 9, so bit 0 of the value now lands on bit 9 of the index.
 > 
-> The driver exposes direct single-shot pressure and temperature reads
-> (raw, scale, and offset) using forced Mode 4 conversions.
+> Writing an odd value to a crosspoint (index below 512) therefore sets
+> bit 9 of its index: every later write to that control goes to register
+> idx + 512 instead, and the control reads back as value | 1, until the
+> module is reloaded. alsactl restore of a saved odd value does this at
+> every boot. The main outs already have bit 9 set, so they always read
+> back odd (an unwritten one reads 1) but keep their register.
 > 
-> Tested on a MikroE MIKROE-5153 (Pressure 20 Click, Rev B) against
-> jic23/iio testing with KASAN, lockdep, and UBSAN enabled, as well as on
-> a MaxLinear MXL25641-HDK-6 (OSPv2) board (Linux 5.15 backport with
-> Device Tree). The Rev A OTP boot path was exercised via out-of-tree
-> KUnit tests rather than Rev A silicon.
+> Shift the value by 10 bits. The 18-bit value still fits.
 > 
-> Changes in v2:
-> - Resend with the intended hardware-tested revision (v1 was sent by
->   mistake from an older snapshot of the branch).
-> - dt-bindings: document supported buses (I2C, I3C, SPI) and INT pin
->   electrical properties (open-drain, active-low); drop Conor's v1
->   Acked-by due to these description changes.
-> - iio: pressure: icp20100:
->   - Drop unneeded <linux/mod_devicetable.h> include (Uwe Kleine-König).
->   - Retry the wake-up write up to 5 times regardless of error code
->     (addresses Sashiko AI review remark on -EIO wake-up NACK).
->   - Defensively wait for MODE_SYNC_STATUS after switching to Mode 4
->     standby before flushing the FIFO (per Sashiko AI review; likely not
->     strictly required on the normal post-probe standby path, but cheap
->     and guards error recovery while the 8 kHz clock domain syncs).
->   - Mark FIFO data registers (0xfa..0xff) as precious, mask and clear
->     interrupts at init, enter standby at init exit, log unexpected
->     DEVICE_ID/VERSION, and wait 5 ms after enabling supplies.
+> Seen on a Babyface Pro FS in class-compliant mode, on 7.3.6, writing 1
+> then 32768 to "PCM-AN1-ADAT3 Playback Volume" (index 168). Without
+> this patch the second write goes out with wIndex 0x02a8 (index 680)
+> and reads back 32769. With it, every write goes to index 168 and
+> reads back exactly.
 > 
-> Petr Štetiar (2):
->   dt-bindings: iio: pressure: add InvenSense ICP-20100
->   iio: pressure: add driver for InvenSense ICP-20100
+> Note for users: a state saved by alsactl on an affected kernel holds
+> 1 for any main out that was never written. The old kernel skipped
+> restoring it, since the control already read 1. With this fix the
+> write goes through and sets that main out to 1/65536 (about -96 dB),
+> so those outputs come up nearly silent until the level is set again.
+> 
+> Fixes: e9606148a671 ("ALSA: usb-audio: Add input gain and master output mixer elements for RME Babyface Pro")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Isma�l Bahloul <ismail@ismailbahloul.com>
 
-Please don't send a new version as a reply to a previous version, it
-can break tooling like b4.
+Applied now.  Thanks.
 
--- 
-Kind regards,
-Joshua Crofts
 
+Takashi
