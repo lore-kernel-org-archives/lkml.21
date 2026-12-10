@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888782;
-	b=REEehNRnnf7pOcF9f+/kyCWUmyAK0mOs0c9Yk4cfo13T+vs3QLfyHpeLBBgdAscRpynW
-	 RQf/MulGzy0UJ2O2LNZ3ooDClWC4dGDMnFtptrgiV/w4wEzcZssq0y8q5ArR/m0bFp9qm
-	 CIuduebs8TwzsU129W3ZQPKYV/0kHrrqKN2Y9WisB5WTONkMViIjcQiI89RitxM3NKjxs
-	 Mr3gebBqE/+hSf1zEOm4MK8XteWekoyVZzW1UqY90Tfv7lqg/OAHMNmExIDpGnHctpzTu
-	 pZ3ZxqKFn4g2Fa56m2USjz8fmGaKt3AmpOBZTlSNdDPuuIswjMLuGNqamURpgPkXy1Q==
+	t=1796888858;
+	b=kJdKJebXCsyXppqR6KLoVa6sM0iEvhHJoR+9QRqotZ9jzDoZCx1csi3N3cMXzec+idZj
+	 wdm2yxDE+SS49Fk7iAC1HKUx2d17Z2ORWlO5m5KRfbDHbjaR2gql5G8Drel8cXverPzPa
+	 lOsXY1Ps2NzmQqqsTnEkyuZxhgNqFk63xPFfFTYpQuseX8jvYD+D7SKkfHMFSn8NPVFP/
+	 0A97slA6ZR7oTShp+BHPTCLBUL9jO8KHIgU3jwqP4YozIWNwnIizndofcc5B5PfIrWFNu
+	 w/Rk4n0Mo5+bkCNEOLr4tFPtrQjnclP9UuWcX/sitQlUrTO6iD6w0UgdLphgBS33nBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888782;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=si8EjTbbD8BOfyoX7wYDXR3Utz9tJTxswO2nLb99260=;
-	b=SfoG0M9gPSShhYyYeUAN8FVyymVwAHfqmky0h1MnW8xN4+rGieFCPI++u3tlvnXsFNt8
-	 Ib1dJSUjxRKkVdKhR2beAzZiaIJIEbtBUhtMtGSxeWjz6l8mY9ZU4v8qhauS8qZliC2RS
-	 YRuQsxFqHar5EhzzWLEwahvThxZ2M8rSM8gNxdyz5/7mNqlLdQwsKgpjl57ndR/M6gXPc
-	 jhl9jp0pXtxP1mqrBWfBMOafdKO45HnuCk7s5l5WK9Ptwtx+Ubm2VR5BWUrhVijqkduP7
-	 zQTGa3pmvZ8ibO53vrvvD2zGdxfB2XHLaWl162rkPgoPzki3Gg7y1RgHVynb/pkVrJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888858;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=o+45KVjGYiQbJC+xckun7k1hJvVOKbSU1ieSGg1rRgs=;
+	b=xQreFp+3TB2Rr2NNP5ESI3NhpBdZZTtBIOFCQ1MbwDq455rIzEuK/JdmEA6HJHjYQ7Md
+	 7R8UGOJiPUxX7LOqAIyP0uIbiH7Ku7luCPqhf9AFttBOpNdVMO7mgn8JETYaUfj/Z7QyL
+	 X68eQZAOosMmRQh6VpPHQ7jZUoHh8PSw481jZpryjuLjAIPYJhAsuc2piNBfuQ4Icqs+F
+	 q8Lv5OfeLJslO8sKw4cNUN5rYfMOf7wNLQqZj5qL2VBkOHT6fw8Rh29/gxaOXZKO8kt3j
+	 PqxOiF0aq5PTxRoxeRPpTK5OLyNDSNUu97KLEVPeu9jVyv3jFJZFDGHLQzdChZUGb5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="PsZs/HYM";
-	arc=none smtp.remote-ip=209.85.221.70
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com [209.85.221.70])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YbJZJuqV;
+	arc=none smtp.remote-ip=91.218.175.41
+Received: from mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0257C606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:46:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0257C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7137F606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:47:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7137F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PsZs/HYM
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so1645165f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 23:46:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796888780; x=1797493580; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=si8EjTbbD8BOfyoX7wYDXR3Utz9tJTxswO2nLb99260=;
-        b=PsZs/HYMj4L/NPCZrF3B1ai7QqL5vafxZbr7ERlfnPk3iQZENJDjU374wVApLTzPwd
-         WnfeSpwNJKxrud4dngdCSotJTRFzBRc4PjMMT+LgNtt07Dr30xGbjK2k/ooqX1BDkdvI
-         KZBHsgd4vtzOrWVoGLf8T47+9umlENXn9EI9vsQixJsrCYNvcdDb16uP70SRkO9wPGHm
-         YPJlZXfA8zVduO91DtRxVloeGYqW+zRMnx/Z6N5mWyYOXdNaeKAa/dsA1ok71LY9lVwj
-         /SLTcFKY7ZTSQt88OTOgulMfvyV7dl0JPvp/MXrypTKHdImnOz9sIDPaWd4812FnkHGw
-         K1sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796888780; x=1797493580;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=si8EjTbbD8BOfyoX7wYDXR3Utz9tJTxswO2nLb99260=;
-        b=sNQQf899Hz2I1HZ6FHKVZVRqW1S3bsC6S+b67usyKRFgM4LLq6dCWEO02tW5rW8ZgO
-         Zu7zwMO6IZWg37sEgu1UxUY68vn8DfKBjXbJFAoPNL0xNMGGxG81rDhoGSSvsul4dzA/
-         zd+jjJUMA66iuQbQnFq1u0nFn54c9iNWywiShMvNlL4E9GqRJL/tzqMmmNXqjOd5DPfn
-         /6ENN7sK8tY9TKklYWsIoFtTzV8IZ9xUqvuEHbQn3cbBuhEcRkmvHqoIv5gnn3m/UayZ
-         Dy6bBfIWZwIeRolU5KGgHouXqkF4bRXvLOdSuXmh5lctNt0FtsAioE45NwfDlcjKig/5
-         9xlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFnsV5B6sSMgJinGIbybL5rL5sGLucTUpOszP8s0/VzQcNJ+Q2DATHbNvoNYrv3g0mHwX2chd25PdZq2+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZD/LLZ6RZet68pMX8PJTV8Benvb3sv6I+aPL+tGRBABtQVTQ5
-	kHXBGGNHCpNqQFpZb+xwcSllqMzkb9CWqF2+I7Tr4pa61bUFK5oCZkxB3Se4wZH72McwoNqnmdC
-	Zu4rybWCh5kpospiWQQ==
-X-Received: from wroh3.prod.google.com ([2002:adf:f183:0:b0:4a4:9532:3736])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6000:4205:b0:4de:e73b:d356 with SMTP id ffacd0b85a97d-4e04b781e39mr8670573f8f.26.1796888779991;
- Wed, 09 Dec 2026 23:46:19 -0800 (PST)
-Date: Thu, 10 Dec 2026 07:46:17 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YbJZJuqV
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=h70q/nkKVldd16I+owgYV8RgnG1QfiuR4E1BmGzvVuc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796888855; v=1; x=1797493655;
+ b=YbJZJuqVEyLA1PEw2eQwEeC0dtILN6f+7TGz5W0UDwy7KyEFFU+LZqOtvJz4sTJ1ZQo/7aMA
+ Dkm4N2StzhKIsqP7JhqBQIHNsQ2Vhx13I0Aw9yppFKR40cA+El5W2nbyGhmEOxafEWYMtdDQe0c
+ Vj/mIWruhnFQXept1/MajrhY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 18548cb6874a091a;
+	Thu, 10 Dec 2026 07:47:35 +0000
+X-Mizu-Trace-ID: 18548cb6874a091a
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,63 +57,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210074617.442306-1-tarunsahu@google.com>
-Subject: [PATCH] mm/memfd_luo: avoid invoking OOM killer when migrating folios
- out of CMA
-From: Tarun Sahu <tarunsahu@google.com>
-To: Pasha Tatashin <pasha.tatashin@soleen.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, Mike Rapoport <rppt@kernel.org>
-Cc: kexec@lists.infradead.org, chris@chrisdown.name, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Tarun Sahu <tarunsahu@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 0/4] s390/vmemmap: Use the generic vmemmap population
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261210074221.8558A66-hca@linux.ibm.com>
+Date: Thu, 10 Dec 2026 15:47:15 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Luiz Capitulino <luizcap@redhat.com>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org,
+ linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <B09E8492-158C-4252-B3C0-6AD079E272C8@linux.dev>
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
+ <20261210055409.21985-1-songmuchun@bytedance.com>
+ <20261210074221.8558A66-hca@linux.ibm.com>
+To: Heiko Carstens <hca@linux.ibm.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-memfd_luo_migrate_folio() migrates existing folios out of ZONE_MOVABLE
-and MIGRATE_CMA (including KHO bootmem) before preservation using
-GFP_USER | __GFP_NOWARN.
 
-Because neither __GFP_RETRY_MAYFAIL nor __GFP_NORETRY is set, an order-0
-migration target allocation (including order-0 folios produced after
-splitting a large folio) can enter __alloc_pages_may_oom() and invoke
-the global OOM killer when non-CMA ZONE_NORMAL has no reclaimable pages
-left.
 
-Preservation is a recoverable control-plane operation. If non-CMA memory
-cannot be freed through direct reclaim and compaction, failing
-preservation with -ENOMEM allows userspace to handle the failure
-gracefully instead of killing unrelated tasks.
+> On Dec 10, 2026, at 15:42, Heiko Carstens <hca@linux.ibm.com> wrote:
+>=20
+> On Thu, Dec 10, 2026 at 01:54:05PM +0800, Muchun Song wrote:
+>> Hi,
+>>=20
+>> Patches 1-3 make the generic early page-table paths honor
+>> architecture-specific allocation orders and initialization. Patch 4
+>> then converts s390 to the generic vmemmap population path.
+>>=20
+>> This series is based on mm/mm-new at 74c1390e0574, which includes its
+>> prerequisite, "mm: Generalize HVO vmemmap population" [1].
+>>=20
+>> Heiko's HVO series needs to be rebased onto this series before =
+testing.
+>> Luiz, could you then retest the boot-time case with:
+>>=20
+>> 	hugetlb_free_vmemmap=3Don hugepagesz=3D2G hugepages=3D1
+>>=20
+>> [1] =
+https://lore.kernel.org/all/20261205032627.4745-1-songmuchun@bytedance.com=
+/
+>=20
+> I'll send the rebased series later, and test that as well, of course.
 
-Add __GFP_RETRY_MAYFAIL to mtc.gfp_mask so the allocator still attempts
-full direct reclaim, compaction, and retries, but skips the OOM killer
-and returns -ENOMEM to the caller.
+Please fold this series into yours, thanks.
 
-Fixes: db8da4fd667e ("mm/memfd_luo: don't use memfd_pin_folios()")
-Signed-off-by: Tarun Sahu <tarunsahu@google.com>
----
- mm/memfd_luo.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
-index b8b995f65e8c..91aa938299b8 100644
---- a/mm/memfd_luo.c
-+++ b/mm/memfd_luo.c
-@@ -138,8 +138,12 @@ static int memfd_luo_migrate_folio(struct folio *folio)
- {
- 	struct migration_target_control mtc = {
- 		.nid = NUMA_NO_NODE,
--		/* Not movable, so the target is neither in ZONE_MOVABLE nor CMA. */
--		.gfp_mask = GFP_USER | __GFP_NOWARN,
-+		/*
-+		 * Not movable, so the target is neither in ZONE_MOVABLE nor
-+		 * CMA. Exhaust reclaim and compaction, but fail with -ENOMEM
-+		 * instead of invoking the OOM killer.
-+		 */
-+		.gfp_mask = GFP_USER | __GFP_NOWARN | __GFP_RETRY_MAYFAIL,
- 		.reason = MR_LONGTERM_PIN,
- 	};
- 	LIST_HEAD(source);
--- 
-2.56.1.915.g69d5ec7298-goog
+>=20
+> Thanks for providing this series!
 
