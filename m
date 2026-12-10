@@ -1,67 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.29.241.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796871891;
-	b=VqjlqsUFLdHhtitAOexIE487wuxKFKaGJdPFFApjXFk03JCBNlta8wHWJG9qUzdccVTM
-	 4d/FhK7bmj3jHd/FeS6Ifze1CJrWGM8f9VV03fRw1S8V+dS+skoohJ0ZKr/xDSoCXJvZR
-	 lzg505lS/P2KoEhz0JJnQ1omJPwmEsRCqlMLupndJoVCnL85n1yEpcabMUizJieIYbrdL
-	 iZAE8xu5zlaxCB5AgKt7pYgXXFhgQlE2NeP99ZZVeW3l5HbllpwWTEZ7Hwz3K36LiWoMM
-	 dBWjPHT5xZh9/M60Aax3Lvz325iy2CHZS3SffWqx5PBLQ8bIc1TZziNd7iqKMQf151Q==
+	t=1796871928;
+	b=GSRyjQ2Ql/aaS6EIKRktzr/sUnrCuTFfMEtIET3GUuUCf40/4qixbvrazXlX9q6iTp1E
+	 89NvMF2dzPWoTACQ+fsx6Isqd39eTiydtDIwNoCVOU3wDMC2b2F3EFugg+efzSQaTIrW3
+	 9eUlEeGx3CxtO8f2lvk4Nw5K0e2EMccXA/3LFrJrhpZtLabvStQvJqbXqa5s9H1UA8UuU
+	 KePGgToE3TpPVISwf51QUssI81uiE0CrKhUgOI0B+qgnRKxM+1bkwVRX9fbKEebM9Uk0i
+	 j4lKz5/GekashwEwATo3NZ1XK844H8nNWXrs0ajYWDffUgHbnjWavYP12+P+qH19jog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796871891;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=8FFFyWGWBBBbesHvv7EFn0KMXB5rB3J+TL+DWLkGLv0=;
-	b=hSkfj4wSW0r2VYeZMZsMcTGYcrmbh7yNedfeyNo/13jbOfsb1BMQXxcwf+1dXkh+FUEH
-	 ii7bpMn3Rp7RLB6+Q7LXtiQSLmOb7jPnYPWnToM3LI2ig5fRdXcFy7OF2Xstuuyl/oGqr
-	 LZBgCLGb7qjH8yTBkLMieIYuK92uX0itXijzuRFHMxZcNmInTlD1hBpl6WBr8Ydsl9Q++
-	 qBnEZPFNbetmP71uCLss9MdD1ZPXzTteFss4IBPttzSyjXM+7eiLiKsDCrw9SPXaZgKiE
-	 Og9wB+2Cvi7u/zRXwvlSWGdKCBIaAeNihzg8KoMeYuARgrQ+wdK21N1YqU2iRwj2xpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871928;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
+	b=Uc4R8JnjkJKtmh/5CssnLn3muZ5jUwrkj//szmDweIy2hECV9xDXORQfIZ24PQQYsV+g
+	 XRKm91RV82RWhf1RLEo5PAGgWHVniEjkusPI504EWMLpLgwRCCf36fFDCeD22LnzoLUW+
+	 0hn0closxtz+Um+GrQSAdCme1P5pvO1fzb3iiQqNq5DWo4SgEvSosoMft+ikb0UxrPzXA
+	 s6ar6BipODlSKrjThQ854Ck1oP6yndg0WSRdNGbqdHOUEDmz9HyHeVtt4ApQg0ZYnXz7w
+	 WlWhaJ3jf+0oY/Qq+eXRB1FvAAg6iEc4pgLdMxH+Aoe0NxkqTDhDFEo0N00YxxPI44g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=codeconstruct.com.au;
-	spf=pass smtp.mailfrom=codeconstruct.com.au;
-	dkim=pass header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=YnhEKwfu;
-	arc=none smtp.remote-ip=203.29.241.158
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+lQZSe8;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED558606A31D;
-	Thu, 10 Dec 2026 03:04:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED558606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=codeconstruct.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B6D6606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B6D6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=YnhEKwfu
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+lQZSe8
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f04e3bf46dso1800675ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 19:05:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796871887;
-	bh=8FFFyWGWBBBbesHvv7EFn0KMXB5rB3J+TL+DWLkGLv0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YnhEKwfurDd9WYGNF1DXhuneaauVZIQWRMSnctKbli/JFPifGA1j3I6cXcA1ExlrW
-	 plF16i+4zoU4ON2j+1R2hDlB+3YgJJsuQHaDThRtQznjaPFEJPuVFjmqeBtiOgqdHl
-	 8Dq6p37CRgc70Jhtvw1O4QT28usjElVsVrljcxux2/apIdZrbNhTiYoaeUxJj8zc3b
-	 OJeNP241AaN+5ybHqxrhFyLxPC+OcVINjF/9Bt8Wlc1eD8vhjMxlSCSMkv1uIJGK3S
-	 /3YfBPEGxMv7mBAv00Ih1EJrerh/0Lkh8VztlHVXli2ga9TEQ4C1lLrMtrENDdUczZ
-	 SGA0wjP+dFmDg==
-Received: from [192.168.12.105] (unknown [159.196.139.42])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 562D76029E;
-	Thu, 10 Dec 2026 11:04:46 +0800 (AWST)
-Message-ID: <90760d10a763b3223ba82f42ecf0c80f5a272d52.camel@codeconstruct.com.au>
-Subject: Re: [PATCH net] net: mctp: Reject duplicate wildcard-peer binds
-From: Matt Johnston <matt@codeconstruct.com.au>
-To: Jeremy Kerr <jk@codeconstruct.com.au>, Andrew Stellman
-	 <bugs@stellman-greene.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet
- <edumazet@kernel.org>,  Jakub Kicinski	 <kuba@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman	 <horms@kernel.org>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 11:04:46 +0800
-In-Reply-To: <0a30ef2b2f3058175f7ae8300af91d6a773bed26.camel@codeconstruct.com.au>
-References: <20261202165000.49967-1-bugs@stellman-greene.com>
-	 <0a30ef2b2f3058175f7ae8300af91d6a773bed26.camel@codeconstruct.com.au>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        d=gmail.com; s=20260707; t=1796871927; x=1797476727; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
+        b=e+lQZSe8h6a1Xvm+cJTKoH9TgluXQfwr9bzfLj0DEo4OLwAJ1VLFfF724GVEcP+9v4
+         sKNI6/Ps6mKN1RGPqu5q5qpkGuoQFk11Wy1QentFywlIraAGIep17uImqva8iGsKEne8
+         5Wm65N6+SqOz5dsdGzkpYwK7l2zu9MTDxRCvqkL11+dYpHIrH3aXq/SMBw6oTeJXCmaj
+         +6T6/OwvXYw5sINPaCWnZQmsaJJoZt5YvU6bmVPcQgiStdhmhate6BbBI0q1kTuxnl7I
+         tOsEDcriwRmPjC5mp4vOIo8vBfVvQpGMAPp/ZRoC3eIyeqQUKmZ3VE7Qn1li0dd9l8dD
+         JDhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796871927; x=1797476727;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oKC0CDqr2IdmCMPLl19Gd8irpramoChpFP+cjlmqr2g=;
+        b=x1Kn65WWBsWApmW+NfaMpiNZNXJqmx9N52Pm+0oCGUwkHAXJWri9b9MBO/N1N3Gl10
+         /dvwVCTpwW78vZM6qD8UM3CfVWSERua89BKxDJdiSn1v/3DhNBJAWbJyrDJT3uUcvYK2
+         L58tJ6Kr1fcGbFG8WNngG3zvMUXERYMkQBalfsjjt4vC8uMREzhBeF8Dn59JLji6R9Ni
+         FUgMhOWV/CEQSYxP6bHs+O3hLgvq6+kSnJCENxgeJJ3zXH9fNWohDJr5xtJU3UjU5GQ0
+         f6LV2P2Ao6n7rXEmPbuTHiKnKf0oCVF/bI6eZ2OL5/AGS8bEx/vYsNOB727tbI9BaqdK
+         axtA==
+X-Forwarded-Encrypted: i=1; AL+hErE2S1f93Mj8+FLn5hzT8Efa48HP/I8H2yUlJB3cI46ZUu2qs4CEBVi7sdRq3Tt8YHldT4QvY7UvLEPb8Bc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECyQW2c++dUb5dYW1dhxrXL8xQOmfq28+ed/JJm0qusuAYRKqn
+	tK0rj6nKvAga79vWTAb9DGzDWi6nRIQ53RJiRMfo6Lqq35Scl+60Y07h
+X-Gm-Gg: AZFdTZedT1PhHlX+YrPJL/XPDHuGXfrLGGH4pvJHpTlXRjJ89HOx0OJSgSz672SVt/j
+	CeGg9+B23zD1k997kpwiPmahvKXVuXr15KwO1TyiB7/bFynjXr/lWKkshFlri7SatLphokIks5z
+	uVRxZjEAgo1ZPPPJBsLovHr+RGHtF8ZrCt7UTQxwpeHKcxIKVmfh2jMYLAzhVKAesd2NEaj1gCi
+	vYi1Lguj95SlZLebox0kvR5sX6nHUHSjzhwo8CD9TQYK5m8bHiW7iCPzHshkv+o7qidPe6X1Ifv
+	qBi6L41XHfSFTwyFJ5DjNPuL/OkPGq5BtVhvC9l4AmdAgF3s9Ywgido5XjPHB6EA2vnHGjuh9b3
+	PfhsguWal3BQc3Cm0bJIuOCr0otYK0OhsWHKE76aAsdxmx95GXQLLBnDRt9yBbqQhUhUyC+g1nz
+	pnmSNzDWLwIr4aS2Ws8mkQqzd3f5Pbq7P4Ah6VFqGZGCzqeCB2K76UQZwmK7GnPUCKDYB8bweHu
+	+ZvHGlZcMxnRUuDJGPgBpMKybDfyS1U9sR75iEboXq7DVZQ35Gy3FWVHJcpdZcMpp6KGcTiSWp+
+	idAm10Y/Cha37DKJybIgT61ROQGY7NPZwV9Cv6rpxn2ze9+C0kzqFK3rX8CuiBWQBRTU/oB3diO
+	YY6nwwrqxXBgq5NYuq9HEeV0Ex1rKRQYAaQ==
+X-Received: by 2002:a17:903:190d:b0:2ed:ebc:460f with SMTP id d9443c01a7336-2f42c42ad0emr54399495ad.33.1796871927337;
+        Wed, 09 Dec 2026 19:05:27 -0800 (PST)
+Received: from localhost ([153.61.198.250])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3c555bsm28371365ad.28.2026.12.09.19.05.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 19:05:26 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 10 Dec 2026 03:05:26 +0000
+Message-Id: <DNGPXR3AYFTK.2L9X9P3QCSQC7@gmail.com>
+Subject: Re: [PATCH bpf-next v4 0/7] bpf, fork: fix use-after-frees on task
+ pointers
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Chris Mason" <mason@kernel.org>, <brauner@kernel.org>,
+ <oleg@redhat.com>, <daniel@iogearbox.net>, <andrii@kernel.org>,
+ <bpf@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Cc: "Felix Kuehling" <Felix.Kuehling@amd.com>, "Rik van Riel"
+ <riel@surriel.com>, <amd-gfx@lists.freedesktop.org>,
+ <akpm@linux-foundation.org>, <peterz@infradead.org>, <mingo@redhat.com>,
+ <kees@kernel.org>, <tj@kernel.org>, <bsingharora@gmail.com>,
+ <eddyz87@gmail.com>, <memxor@gmail.com>, <yonghong.song@linux.dev>,
+ <martin.lau@linux.dev>, <song@kernel.org>, <jolsa@kernel.org>,
+ <emil@etsalapatis.com>, <ihor.solodrai@linux.dev>,
+ <jason.wessel@windriver.com>, <danielt@kernel.org>,
+ <dianders@chromium.org>, <kgdb-bugreport@lists.sourceforge.net>,
+ <sched-ext@lists.linux.dev>, <linux-mm@kvack.org>
+In-Reply-To: <20261208195337.14861-1-mason@kernel.org>
+References: <20261208195337.14861-1-mason@kernel.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,87 +112,13 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hi Andrew,
+On Tue, Dec 08, 2026 at 01:27 PM Chris Mason <mason@kernel.org> wrote:
+> - Patch 1: BPF thread walks.
+> - Patch 2: idle tasks, which never get a new parent.
+> - Patches 3-5: taskstats, amdkfd and kdb.  Patch 4 isn't tested on hardware.
+> - Patch 6: bpf_task_real_parent().  For idle tasks, it needs patch 2.
+> - Patch 7: a selftest for patch 6.
 
-On Fri, 2026-12-04 at 19:00 +0800, Jeremy Kerr wrote:
-> Hi Andrew,
->=20
-> > mctp_sk_hash() hashes an unconnected socket and one connected to
-> > MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
-> > matches both against any source EID. The duplicate check treats them
-> > as different peers, so a second bind() with the same net, local EID
-> > and type succeeds when only one socket is connected to ANY.
->=20
-> OK, good find. connect(MCTP_ADDR_ANY) is a bit odd, perhaps we should
-> disallow that entirely...
+Applied patches 1, 6 and 7 to bpf-next.
+No idea who can land the rest.
 
-I'd be inclined to disallow it.=C2=A0It doesn't have any use, and wouldn't =
-have
-had reliable behaviour, as you've reported here.
-
-Andrew would you be able to make that change instead?
-
-Cheers,
-Matt
-
->=20
-> > diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
-> > index aa22c0860712..39e966996c54 100644
-> > --- a/net/mctp/af_mctp.c
-> > +++ b/net/mctp/af_mctp.c
-> > @@ -729,9 +729,8 @@ static int mctp_sk_hash(struct sock *sk)
-> > =C2=A0		struct mctp_sock *mex =3D
-> > =C2=A0			container_of(existing, struct mctp_sock, sk);
-> > =C2=A0
-> > -		bool same_peer =3D (mex->bind_peer_set && msk->bind_peer_set &&
-> > -				=C2=A0 mex->bind_peer_addr =3D=3D msk->bind_peer_addr) ||
-> > -				 (!mex->bind_peer_set && !msk->bind_peer_set);
-> > +		bool same_peer =3D (mex->bind_peer_set ? mex->bind_peer_addr :
-> > +				=C2=A0 MCTP_ADDR_ANY) =3D=3D remote;
->=20
-> I think the logic of the change is sound, but might benefit from
-> breaking it up so that we're not hiding the semantics of setting `remote`=
-.
->=20
-> How about something like:
->=20
->     mctp_eid_t ex_remote =3D mex->bind_peer_set ? mex->bind_peer_addr :
->                             MCTP_ADDR_ANY;
->=20
->     bool same_peer =3D ex_remote =3D=3D remote;
->=20
-> Which then might make more sense to drop same_peer entirely:
->=20
-> diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
-> index 209a963112e3..145b8fb66f68 100644
-> --- a/net/mctp/af_mctp.c
-> +++ b/net/mctp/af_mctp.c
-> @@ -728,13 +728,13 @@ static int mctp_sk_hash(struct sock *sk)
->         sk_for_each(existing, &net->mctp.binds[hash]) {
->                 struct mctp_sock *mex =3D
->                         container_of(existing, struct mctp_sock, sk);
-> +               mctp_eid_t ex_remote =3D mex->bind_peer_set ?
-> +                       mex->bind_peer_addr : MCTP_ADDR_ANY;
-> =20
-> -               bool same_peer =3D (mex->bind_peer_set && msk->bind_peer_=
-set &&
-> -                                 mex->bind_peer_addr =3D=3D msk->bind_pe=
-er_addr) ||
-> -                                (!mex->bind_peer_set && !msk->bind_peer_=
-set);
-> =20
->                 if (mex->bind_type =3D=3D msk->bind_type &&
-> -                   mex->bind_local_addr =3D=3D msk->bind_local_addr && s=
-ame_peer &&
-> +                   mex->bind_local_addr =3D=3D msk->bind_local_addr &&
-> +                   remote =3D=3D ex_remote &&
->                     mex->bind_net =3D=3D msk->bind_net) {
->                         rc =3D -EADDRINUSE;
->                         goto out;
->=20
-> If that makes it any more clear?
->=20
-> Cheers,
->=20
->=20
-> Jeremy
