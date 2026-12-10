@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796889777;
-	b=vUYLhBr88pQ2qMHaYYHL+lqNHfFfuvLHYhYUUOgw4WnC1PO0gwg3UYzwVRK9TZisaULT
-	 wA41gbBXtKxI0IxNIEUAZHP50erm9cbKRZy6gyI1Vi45DvvjLyAcg393dzcBpgyM5etBD
-	 YoiqTCH4M8B6c2gcyx2vum2KY/jrVEv7993CKu+F0Fw9lVCK9LyBK/zQTAQoygl7MmPti
-	 cr8B/Xx1GhX9yuXGGPmLnf5U6AnS0lXNxYdljdgaK30EcwCkhrBq0rGjzPtFaQjL9HUCN
-	 lJXg+kxYRjk9DqBMW48xNFQDK24DZjpJr6BEY0sN6FvmVqJsbAHZzQFrNWA+D3J0zmg==
+	t=1796889799;
+	b=P7vcNNdfTfuxr5HO+DxAnPXsxrud4sZk842YcDJH+9EUBGXYHf0TfntycEHZMt038XHq
+	 q8pYB+09NI+UfRVg4AwlE5puEdBj4G6SayNI7WMPnGlfYag8gC4sS5J1P0Nyvr99Q8vAG
+	 Yq3QA7Mvz0PXDDxtXfNxyeObvxHGu53WlaaJmM+6K/r8p8cEAudBJZfG+hTrt87PwY+0+
+	 8ElTVPWR3bRYRjYenI2rtRzXfxOvzuoB00kUTRcdfA/aMfEp4ZE3sa6aEw4ybU8cqcZHX
+	 qX4p5nY0PbYgm88JxT8U6a//rwYC+taB5N2cXAUE0+JCQu3hXo48avgTSTF+HfpznDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796889777;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=tG+nF2HTVDUaNFI0u9HO+t5JFJKAVWlfvtAHzeOmtwE=;
-	b=KGRFXsnbPzHWzXa0HLDhcv36pH4LaPlMdN8QBoA42tJb91z/GfRs5yvXuL1znyskauRK
-	 6FJ0/l2X53pSeG9XlOBR2VS2V+X9fFlPsm/EnVCEkTbnD/ZRcLB0xmdGYsieYR2VHjhcE
-	 kXGo1mo+/Bdrx+KAXiDdry28qXrCplvBbBEhhm8DOTR2NqCRuhYU0M6jXDOd305Gu15tN
-	 6FTN7o69sk8eJpY8wi+4AcgAZeWF77ydIFumeAXvdcKnR9qwwPXvMSya7qGEasj8zob0T
-	 yBYB+eAYy5wFRK7BBI13sktMgFMZiWvWFnohz2sK3xywu7CQeDbUl47Okm26+FAbovQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889799;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=GAPWHbGchSi1st3mfeC4vP9OkMmO/1tkArOAd6067Ig=;
+	b=t5mt3/ua5oxiW7mn5+iOyhe/bZsGOIXjmE9yks2QW3VTCHizajjUraXqYUP8N74X6r97
+	 Achv6qYsnLpdLox/xwwtiUQvKx8M7gLsSOm96Sl7VomodYo+Ggt7WRIJj/TeEal6d4suC
+	 srfdXNavHALxT8KPbt6b7NtAolnXfN8xUnHQAHoigH0PlzbDqd7Y87wW4LCBNrBK6MD0F
+	 P8TmYesi9LrpiUnfG1ihjxF8dQPCSqfcW0GebrKvK2fh0Z425d8XewUOfsME5HsblB/zT
+	 2uOElHG8GtBB341EHUdydyIbZ5grZ1YFzdk3/VNhccVgpaA3f966SdS4g/nLAC228UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tRPuD1Tg;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Wp1xoaVc;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F0E606A330;
-	Thu, 10 Dec 2026 08:02:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7F0E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B26606A327;
+	Thu, 10 Dec 2026 08:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B26606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tRPuD1Tg
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 5FF2DC08CB4;
-	Thu, 10 Dec 2026 08:03:07 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E82E5604ED;
-	Thu, 10 Dec 2026 08:02:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 69A5B11ED06E7;
-	Thu, 10 Dec 2026 09:02:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796889771; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=tG+nF2HTVDUaNFI0u9HO+t5JFJKAVWlfvtAHzeOmtwE=;
-	b=tRPuD1TgK3mjCt5jFO9U+RQDxyFwszfsHwWrpDga7Mrg/YBGWZJoKa5bmnh42rE6P+LJoo
-	g9ue/H08jtYYswngRUQ4YIhAm0CEy4Z3n73Mrp+vJaif9df7WhUKBrISCbaZdqCiTrNYy/
-	s6uN4B+MlufH3j7GZSFZFmWZM7uzMThigNtl/IpVaZfwGCNovpJZVAlRZLeyB4KEy8PXJu
-	s5OsB6uhK85xK93HaWkvbrXW7JSxri+6O+66HcyU05WbdRm5fCupjvo93eT5z2N0G4QnJZ
-	uSZc5Fozj/rWgTr8OVlqGkmpvZv1GCRgPTvJvyrVGMluhNYyx6g0jb9vVAOHMQ==
-Message-ID: <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
-Date: Thu, 10 Dec 2026 09:02:37 +0100
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Wp1xoaVc
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 706d4aee0;
+	Thu, 10 Dec 2026 16:03:15 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: David Rhodes <david.rhodes@cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	patches@opensource.cirrus.com
+Cc: linux-kernel@vger.kernel.org,
+	Charles Keepax <ckeepax@opensource.cirrus.com>
+Subject: [PATCH] ASoC: cs42l43: Cancel jack works after the interrupts are freed
+Date: Thu, 10 Dec 2026 16:03:12 +0800
+Message-ID: <20261210080313.1650-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,300 +60,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
- port multiplexer
-To: Andrew Lunn <andrew@lunn.ch>, =?UTF-8?Q?Marek_Beh=C3=BAn?=
- <kabel@kernel.org>
-Cc: davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>,
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>,
- Russell King <linux@armlinux.org.uk>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Gregory Clement <gregory.clement@bootlin.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>,
- Christophe Leroy <christophe.leroy@csgroup.eu>,
- Herve Codina <herve.codina@bootlin.com>,
- Florian Fainelli <f.fainelli@gmail.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- =?UTF-8?Q?K=C3=B6ry_Maincent?= <kory.maincent@bootlin.com>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- =?UTF-8?Q?Nicol=C3=B2_Veronese?= <nicveronese@gmail.com>,
- Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com,
- Daniel Golle <daniel@makrotopia.org>,
- Dimitri Fedrau <dimitri.fedrau@liebherr.com>,
- Frank Wunderlich <frank.wunderlich@linux.dev>,
- Pietro Ameruoso <p.ameruoso@live.it>, Aleksei Sviridkin <f@lex.la>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
- <axk2gdWw1w_WudUN@solitude> <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-HM-Tid: 0aa25efa5a5d03a1kunm4842c7d483211
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTUsYVh9PTENJShhLSU9IS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=Wp1xoaVczgrPOG+jAhOK91bw9YUuH3kuuq05FUVJJBBbzvOv0qaTGAq461dGAcDq0fsbvgn3VXHZK/bWIASt7Ze2JZPqg3jSKzoRxCHt9LvKyp4PUmBBOrE7UAQaz4t8sKRQvZMOv7F/8ejIowm/KveKbtg5NY3UOhgCE2fk/Ww=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=GAPWHbGchSi1st3mfeC4vP9OkMmO/1tkArOAd6067Ig=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi folks,
+cs42l43_codec_probe() registers its devm threaded interrupts,
+including two handled by cs42l43_tip_sense(), before it registers the
+component with devm_snd_soc_register_component(). On unbind the devres
+list is released in LIFO order, so cs42l43_component_remove() runs
+first, the interrupts are freed afterwards, and priv is freed last.
 
-On 12/10/26 00:06, Andrew Lunn wrote:
-> On Wed, Dec 09, 2026 at 12:14:14PM +0100, Marek Behún wrote:
->> Hi Maxime, thank you! This looks very good. One question below.
->>
->> On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
->>
->> ...
->>
->>> +	wan_mux: mii-mux {
->>> +		compatible = "mii-mux-auto";
->>> +		#address-cells = <1>;
->>> +		#size-cells = <0>;
->>> +
->>> +		port@0 {
->>> +			reg = <0>;
->>> +			sfp = <&sfp>;
->>> +			takes-precedence;
->>> +		};
->>
->> SFP port takes precedence unconditionally on Omnia revisions < 32.
->> On 32+, it takes precedence by default, but this behavior can be
->> changed. I am thinking what would be the most practical solution here
->> after PHY mux supports changing the port from userspace:
->>
->> - keep the `takes-precedence` property in the device-tree, and on boards
->>   revision 32+:
->>   - remove the property
->>   - add descriptions to the GPIO pins that configure the precedence
->>
->> - add custom `mii-mux-turris-omnia` driver that takes care of the
->>   revision on Turris Omnia
+cs42l43_component_remove() drains the tip sense, bias sense timeout
+and hp ilimit clear delayed works with cancel_delayed_work_sync(), but
+cancel does not stop later requeueing: cs42l43_tip_sense() does not
+check priv->component and unconditionally calls queue_delayed_work()
+on priv->tip_sense_work (sound/soc/codecs/cs42l43-jack.c:798). A tip
+sense interrupt arriving after cs42l43_component_remove() has returned
+re-arms the work on an object that devres is about to free; on
+hardware only an interrupt already in flight when remove disables jack
+detection can do so. The work stays pending across kfree(priv): its
+timer then runs against freed memory and the work body reads freed
+memory again when it executes, which triggers KASAN
+slab-use-after-free reports. The path is an unbind through
+unbind_store -> devres_release_all.
 
-What's the GPIO behaviour on newer revisions ? Do you directly select
-the mux output ?
+The problem exists since the driver was added; the
+cancel_delayed_work_sync() calls later added to
+cs42l43_component_remove() narrow the window but cannot stop a
+requeue.
 
-If so, there's a GPIO mux coming up in the next series.
+Register a devm action, cs42l43_quiesce_works(), with
+devm_add_action_or_reset() in cs42l43_codec_probe() before the
+interrupts are requested. Devres releases in LIFO order, so the action
+runs after every interrupt has been freed and before priv is freed, at
+which point no requeue can arrive. Being plain cancels it is not
+sticky: after a card unbind and re-register, or a codec re-probe, the
+works still queue and run. cs42l43_component_remove() is unchanged.
 
->>
->> What are your thought about this?
->>
->> Thank you again for working on this!
-> 
-> I've not looked at this series....
-> 
-> What i do know is that the Marvell switches have the ability to
-> connect some ports to either in internal PHY, or an external SERDES,
-> which could be connected to an SFP cage. The mux will select which
-> ever interface first gets link.
-> 
-> So there needs to be a reasonable degree of flexibility here to
-> describe different devices behaviour.
+Fixes: fc918cbe874e ("ASoC: cs42l43: Add support for the cs42l43")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Tested on Linux 7.4-rc6 (292ac9b693fa) under QEMU with a debug kernel
+(KASAN, lockdep); debug objects are disabled on the command line
+(no_debug_objects) and kasan_multi_shot is set. The driver was built
+unmodified as a module. As no cs42l43 hardware is present, a stub
+module provides a fake MFD parent, regmap, IRQ domain and ASoC card so
+that probe and component probe succeed, a software-node property
+cirrus,tip-debounce-ms=5000 sets the debounce delay, and the stub
+injects tip sense interrupts directly, bypassing the chip's jack
+detection gating; a kprobe_widen module delays teardown by 3000 ms
+after snd_soc_component_remove() to widen the window. The test unbinds
+the codec while those interrupts arrive. Before the patch, 3 of 3 runs
+hit KASAN slab-use-after-free in cs42l43_tip_sense_work (one run
+excerpted below). With only the patched module swapped in and
+everything else unchanged, the same run produces no WARNING, BUG,
+ODEBUG or KASAN output and reaches a clean shutdown. A separate run
+unregisters and re-registers the card and confirms the tip sense work
+still queues and executes after the remove/re-probe cycle. The patched
+module builds with no warnings and checkpatch.pl --strict is clean.
 
-Yes, I have such a switch (6390X with 4 combo ports) :)
+A reproducer is available privately on request.
 
-The HW I have for testing this is :
+[   13.475610] BUG: KASAN: slab-use-after-free in cs42l43_tip_sense_work+0x8a/0x570 [snd_soc_cs42l43]
+[   13.475620] Read of size 8 at addr ffff8880091b3040 by task kworker/u8:3/52
+[   13.475628] Workqueue: events_dfl_long cs42l43_tip_sense_work [snd_soc_cs42l43]
+[   13.475636] Call Trace:
+[   13.475674]  cs42l43_tip_sense_work+0x8a/0x570 [snd_soc_cs42l43]
+[   13.475703]  process_one_work+0x5a7/0xcf0
+[   13.475723]  worker_thread+0x30f/0x5b0
+	...
+[   13.475826] Freed by task 114:
+[   13.475835]  kfree+0x324/0x510
+[   13.475837]  release_nodes+0x72/0x90
+[   13.475839]  devres_release_all+0xec/0x140
+[   13.475842]  device_unbind_cleanup+0x4d/0x120
+[   13.475844]  device_release_driver_internal+0x25a/0x2f0
+[   13.475846]  unbind_store+0xb1/0xc0
+[   13.475887] The buggy address belongs to the object at ffff8880091b3000
+[   13.475887]  which belongs to the cache kmalloc-2k of size 2048
+---
+ sound/soc/codecs/cs42l43.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Turris Omnia (old one):
------------------------
-
-      +-------
-      |      |
-      v /---SFP
-MAC - MUX
-        \--- PHY - RJ45
-
-External mux, driven by SFP presence. DT looks like this:
-
-  wan_mux: mii-mux { 
-          compatible = "mii-mux-auto";
-          #address-cells = <1>;
-          #size-cells = <0>;
-    
-          port@0 {
-                  reg = <0>;
-                  sfp = <&sfp>;
-                  takes-precedence;
-          };
-    
-          port@1 {
-                  reg = <1>;
-                  phy-handle = <&phy1>;
-                  phy-mode = "sgmii";
-          };
-  };
-
-
-Macchiatobin:
--------------
-
-        /--- RJ45
-MAC - PHY
-        \--- SFP
-
-Mux inside the PHY, not represented in DT. DT looks like this:
-
-&cp0_xmdio {
-        phy0: ethernet-phy@0 {
-                compatible = "ethernet-phy-ieee802.3-c45";
-                reg = <0>; 
-                sfp = <&sfp_eth0>;
-        };
-};
-
-6390X-based board
------------------
-
-            +------------+
-            |          /-|---SFP
-            |         P4-|---RJ45
-     RXAUI  |            |
-MAC --------| Switch  P5-|---SFP
-            |          \-|---RJ45
-            |            |
-            | P6/P7: same|
-            +------------+
-
-Basically, same idea as the MCBin, the mux is on the
-PHY/SERDES blocks of the DSA switch. I'm not quite
-sure how the DT would look like, I think we model the
-PHY in DT and use the same model as 88x3310
-
-Custom Board #1
----------------
-
-  + --+
-  |   v /--- PHY1 - RJ45
-MAC - MUX
-        \--- PHY2 - RJ45
-
-The MUX is driven through a GPIO controlled by the Linux host
-
- mii_mux: mii-mux { 
-         compatible = "mii-mux-gpio";
-         mux-gpios = <&gpio0 12 GPIO_ACTIVE_HIGH>;
-         #address-cells = <1>;
-         #size-cells = <0>;
-   
-         port@0 {
-                 reg = <0>;
-                 phy-handle = <&phy0>;
-                 phy-mode = "sgmii";
-         };
-   
-         port@1 {
-                 reg = <1>; 
-                 phy-handle = <&phy1>;
-                 phy-mode = "sgmii";
-         };
- };
-
-Custom Board #2
----------------
-
-     RMII
-       /--- PHY1
-MAC ---+
-       \--- PHY2
-
-No Mux at all, we put one PHY in isolation when it's not used.
-
- mii_mux: mii-mux { 
-         compatible = "mii-mux-simple";
-         #address-cells = <1>;
-         #size-cells = <0>;
-   
-         port@0 {
-                 reg = <0>;
-                 phy-handle = <&phy0>;
-                 phy-mode = "sgmii";
-         };
-   
-         port@1 {
-                 reg = <1>; 
-                 phy-handle = <&phy1>;
-                 phy-mode = "sgmii";
-         };
- };
-
-Custom Board #3
----------------
-
-      /--- PHY1
-MAC---+
-      \--- PHY2
-
-Same as before, but these PHY cannot isolate (it's broken), so we
-powerdown the unused PHY:
-
-
- mii_mux: mii-mux { 
-         compatible = "mii-mux-simple";
-         #address-cells = <1>;
-         #size-cells = <0>;
-   
-         port@0 {
-                 reg = <0>;
-                 phy-handle = <&phy0>;
-                 phy-mode = "sgmii";
-         };
-   
-         port@1 {
-                 reg = <1>; 
-                 phy-handle = <&phy1>;
-                 phy-mode = "sgmii";
-         };
- };
-
-Same exact representation as the previous one, the logic depends on
-what the PHY support (isolate or no isolate)
-
-
-What I'd like to support but don't have the board to test:
-----------------------------------------------------------
-        
-        /--- SFP 
-MAC - MUX
-      ^ \--- PHY - RJ45
-      |
-MMIO -+
-
-This seems to be the case on bananapi R4.
-
-
- mii_mux: mii-mux { 
-         compatible = "vendor,device";
-	 reg = <0xaddress>;
-         #address-cells = <1>;
-         #size-cells = <0>;
-   
-         port@0 {
-                 reg = <0>;
-                 phy-handle = <&phy0>;
-                 phy-mode = "sgmii";
-         };
-   
-         port@1 {
-                 reg = <1>; 
-                 phy-handle = <&phy1>;
-                 phy-mode = "sgmii";
-         };
- };
-
-Custom driver, through MMIO or a syscon.
-
+diff --git a/sound/soc/codecs/cs42l43.c b/sound/soc/codecs/cs42l43.c
+index 52f9dd4c906d..d1281a42fe7a 100644
+--- a/sound/soc/codecs/cs42l43.c
++++ b/sound/soc/codecs/cs42l43.c
+@@ -2724,6 +2724,15 @@ static int cs42l43_request_irq(struct cs42l43_codec *priv,
+ 	return 0;
+ }
+ 
++static void cs42l43_quiesce_works(void *data)
++{
++	struct cs42l43_codec *priv = data;
++
++	cancel_delayed_work_sync(&priv->bias_sense_timeout);
++	cancel_delayed_work_sync(&priv->tip_sense_work);
++	cancel_delayed_work_sync(&priv->hp_ilimit_clear_work);
++}
++
+ static void cs42l43_disable_irq(struct cs42l43_codec *priv, unsigned int irq)
+ {
+ 	int ret;
+@@ -2822,6 +2831,10 @@ static int cs42l43_codec_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_pm;
+ 
++	ret = devm_add_action_or_reset(priv->dev, cs42l43_quiesce_works, priv);
++	if (ret)
++		goto err_pm;
++
+ 	for (i = 0; i < ARRAY_SIZE(cs42l43_irqs); i++) {
+ 		ret = cs42l43_request_irq(priv, cs42l43_irqs[i].name,
+ 					  cs42l43_irqs[i].irq,
 -- 
+2.43.0
 
-The Phy-driven mux doesnt' have a mux node in DT, as we don't
-have specific HW for the muxing, it's embedded directly in the
-PHY/Switch.
-
-I've been wondering if the mux node is actually needed when we
-have a MAC-side mux, maybe we can discuss that.
-
-The current design is to only have a mux in devicetree when we mux
-the MII interface directly (so, out the MAC, before the PHY).
-
-Maxime
