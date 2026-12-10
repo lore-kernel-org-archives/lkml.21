@@ -1,140 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796899349;
-	b=RZXDQOi+AqOH93lyIc2RhU8kGS8pLidOASqACE5DgvwfLqIa7n8izWtmPjFioktDbjSN
-	 DnLegbEEBDXogQy5zPvR7gtTY4J0pCdRLmHeM3J1+onIhDUwir/I4hZdSSy0RX5xvHHXM
-	 gZxi38xrErmARJrGiItt4raFKHTq2/uGvhMD1o7r3D9KaDfZyF9QbK4H0DErME2O7nNlw
-	 TLqDFxfcLqd6AEkRJGnK6Ndn/7P/VkOcWrUx+Xsu8m3e3iyPZVRzgR5X1p/wqKpKUMSnw
-	 Wjfyl3Pt65y68sOav6E38aYGtiHzUTYJkaHc2ZRadJHlY6MnZRStIGtpo5Mj3U8CWxA==
+	t=1796899360;
+	b=OJcRxEpXAHz9PG2NRAFHn00MGlYMQg7H7JjfDm51vnRjIyjysW4xj/tMf9GW/jizTnXW
+	 eMPG+QN/D2CzdNqMQTWN96VPNaLtSBp76gcPtVVffmrDJNLkbltw8YGk0WE9X7XG87TTq
+	 /qiGULo3Wv0dhFE137ZGBrr6643OXAqPBswwjB5+sFnhr0Alz99sfe5t+AKtX+mwKFXlT
+	 rAcvOxdE9oW0Jt5HuGm7cF78nv6DNfn6U4vaMXq5B3vIY7swWPA4C/sLOtG1fqX7ey5kk
+	 3Wn2e6j2fRzuPVpBmdzLFmWXBpOIQEl2V82YO7bqqcngJ5/h5uSI7CZ8DuRuKzj6x1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796899349;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=YjwGlUYC5aL5M9siGgtZAVnSAmzKf8YnpA3jEw1pLGA=;
-	b=vbpZBrCwUHHfYUJ4hzc6z+5RcKxZrxxvurPQpMYOfGq86slE5e/w4nfJN1mE2JP2ls2D
-	 Ka7tdoO9SvAPVyR78Af8XWg0WC5NnDX1FEc9fM0Veo6nZl60844MRwu6DFot0Q8RY9tfq
-	 V6XbXQxpRvEcj59VuPJ2T50ZTfzAwvK/bQZeWYAZO60lsxh8AhxMqdQexIE9HPKx6uK1G
-	 4NIO7J9lTfN0ae5Km7Z6PkwS7IOM2ldibHh5Jdr/OlOwmBhnvSC6+vgH9qwxk1nF0zaVp
-	 QoeaRasflQeMg5QI7aqHzv8dOwUNUo51I+mcCgbLylAX2U8Tm29OHRT67QXlQ2jet6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899360;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=ipbwVbsjiPuyEYD4SggmRAFKFXs91voZQ44UJCO9Eus=;
+	b=Jm6/kwqdzxyB9VXCXA1sWEIg6h/LquyQLRt2yFsF21JNogdwwvOu7AYYtGGDEsjHT5Xm
+	 5FdbG1QbOukNuFUpoThoERgkQSWJyBZrYgzBN0xtOiVWaKa51/ueLAiaGX9PZWjAJWHy0
+	 7S0UrQXIByJRj+RETdhppUjWdk82fOOAPM5T/txNcNnCx0GpVU5Is2YjsKr6NmgiZQ/bB
+	 Lgc4wRTRycnE61p5O9orABh0XthOEeSpB7E21wZJEV6uNFxz4hKBDqc3A3UgjoLCXkXRY
+	 OmG2gzb5IcW1cOJhP0xaWdtje1rddUgitAmXX6fxxYokGS1DhwD5A2FzexYsztvCH6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=AKGUp6N4;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jGz64vV1;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmmS55oB;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580FF606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:42:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 580FF606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4982E606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4982E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=AKGUp6N4;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=jGz64vV1
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.phl.internal (Postfix) with ESMTP id 92FBCEC0420
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:42:28 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-10.internal (MEProxy); Thu, 10 Dec 2026 05:42:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1796899348;
-	 x=1796985748; bh=YjwGlUYC5aL5M9siGgtZAVnSAmzKf8YnpA3jEw1pLGA=; b=
-	AKGUp6N4qMganuSU3E007sNtBJz2zhYgqvbr+JkP7ZBd9IQcdawFBOw9bWESlWbi
-	uhu+vplWRisaVpA6ghYSjY5JAI8+RZ5z7fLxdgBlOw7y9HNQg//KTzaRPtzU5Vcq
-	J4JPXgwOhOf5Hx1FL5hk5gQ6LdTRX2HEI6LeAxNMs81Vkx6VuNJwoWuCOO2SZUtp
-	7Bi/fYGLbjNMKxFdF84UzJoBO3Y+NhBZ58UPM1rDTR6PecPsMPNrIeU/9j8bFL5L
-	DRrIZYgGf5MgxjyHHGvoer4nj3rOrm27rMFRlc8of1IW4UtMC9s4cjS3rMx3O0MC
-	kSQYsxTxDclnEa9XEUXF3w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796899348; x=
-	1796985748; bh=YjwGlUYC5aL5M9siGgtZAVnSAmzKf8YnpA3jEw1pLGA=; b=j
-	Gz64vV1JecfyR2Naf00ZKMvlNSOcWV4bBZe0q5EyzR4KDCocmQoGdrR5mngc3dOT
-	WGTaEyIgso4rjbWotNufxa+WJ7gBT+Xgjkz+iHtBKLEBTFGVo5QbQk9AVHoFHQ7a
-	NsuvGktuykFKE3DJXERxcVytMwz6uMKs7Xn8QGR030zYhHUom5oD+cqjaVk5dOGW
-	xP6C8Ldo4s5rLWzl/luYEYKg4PwsJoMFFWwe1hld1IdCrvJNMWpJLp4AawU2COW1
-	YHJXp08LgS0YCHN8L4fAPRun3kamlY4aUzgk/Hxr1CxMjLSF67hwNJfUx0fL6GRl
-	vs5DPgJb5/R39HhJeAqtg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796899348; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:c+yNjye4HBkcd5PvVAhMObQMciAtmNsOhd+q8A01QIxkRdT
-	yNpqWw23YKrB5nqDaXR5CHJD0MGXS5G9ugTXvt+Sb6NIFWQwUut+yGP10d9Njsuz
-	DOaD5dJAkELBRgrRI9Swb/5ThaxbTkC5eq+Nk0b2DlKasKdpyikIjRkoG57JMA3U
-	ixNcPKJlWRJNQgU/6ic3WUMCRkTW7ySNzxPz4Af6uxEgGVNsoQ9MK2DUHpVh7bNV
-	p4/Rjl/Y3KTXSg2q0JsRKM0H0x6sbEUxzUHUQHnMEocUudVEjqzYJA3ZQVY2YkuR
-	RwvPawWyvN7wtRPQKlMrMARNNM5gmjy9cJmP95w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:QpsULtERqHRSdZ1ZF/jMfaC9Vemfqw9GNf+vEUYfov4=:wFaZCRfTMICI0ySjXpOWNvyDKXxfSDMfQe0dbzS5Va4=;
-X-ME-Sender: <xms:E4Iaa0jiaYCSG9CVzqpQy2dCo2KrgJQQuvWdcXhbweBoJXNfqFb08g>
-    <xme:E4Iaa-ujHmzCzUtq59bresG_Ue39w6LNULIJm5lfOh_vbE91RzvYri62oPhXK1_wI
-    UWZhuTKOpHxJP8krWctwI2uDPg6OqLyB0fkczPDA6A6rvCK4tijr3tQ>
-X-ME-Received: <xmr:E4Iaa_id83OsE6urLru3RFxdGJZSV1DxgQRFptJW5p2m1j4KUTUpGhiUY_PJIySDpvWXNaG-9qC4fsC8iLFGf-83ajP_mS_kHA>
-X-ME-Proxy-Cause: dmFkZTFfYBX/Yj5lM7AvRRaG3MPy8KVTkrDHgmUSLoBYrZQVBsTFukHyhYdmmiFh+G4d3K
-    25vYFQasuv+YJvZVL826Gq5O8Hfw28sGCfRnZAN3gN9Ci0YS0F5FLSXVQ5IjTkduX5ua7v
-    xJ31woSyQEEbbYF/yGypQ9bbPRzb1ywBoGKHDSc7fsk0GMnKPMKbImnVn4GTLhWCySeJcD
-    We/nz42EL2IcieI3NEywwX1FwLQuAryUxgOmvAOLUo4j4/P6AcSxJQiOHVnlD9O+VCJqqY
-    HmrTy9pQAqvZa/aC7N2JWKlolXeTBHjvkLjMCIlKBU/0H5Ape74eHVbgfmRnkeSkLefosD
-    MxEieBK7FDoP1yGOKGSYq9tmRmPcGjw1LNUqzav/2LlIRxc7qC55ffR2FLiXE+8JP4T+IJ
-    LWvCuLpF1Rv0nKvx3Mp4UVZkbWKViMmnlO3G02lS5GChHlZ7uYlAdJkydMEqhv2x3cv7Qw
-    Nv6ess3HMV8F9DlUKXVP8uNf/xER5ibuEEFHpyb1VA+qZzeKAdrOhkBxB7fvuO9FW4DIfn
-    orySrrfx6mbD2n0ABnxKxLPZi8p1XJ70ow26l05NxCt4XWLR0Q1bfwNirGxihbxNpT+9rl
-    Ttkzqaqr4mCg/dyrMNMx8ikHJgF6RmfmWPCxACcvnVBcVJxy07pp2OVVTaPQ
-X-ME-Proxy: <xmx:E4Iaa1EItkjx_Q9xgpnOtUhT-BvCLJZN6j1AiLZnxivsSgELVMtYOg>
-    <xmx:E4Iaa4KtEm40Y8kSW9mUVmnVochiA4mYwAoADUJrQybVB0R_wTmrFw>
-    <xmx:E4Iaa4ArkXYwxW-WiSO6N0pFurJyBviP9kq2GLzkl_04MT2GjsyBog>
-    <xmx:E4Iaa2CMvFmxjpPjVVeYLvQ-mlUYB1Rxz3E_kyIERWea-9azGTbZOw>
-    <xmx:FIIaa3kQ9tkb2YKRimE5p7MfPXIwHF5bXaCfMref6hMD7Qa18oy95D29>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 10 Dec 2026 05:42:26 -0500 (EST)
-Date: Thu, 10 Dec 2026 11:42:25 +0100
-From: Janne Grunau <j@jannau.net>
-To: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Cc: Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Kees Cook <kees@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>, linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] compiler_types: Disable __counted_by_ptr for bindgen
-Message-ID: <20261210104225.GE998229@robin.jannau.net>
-References: <20261209-bindgen__counted_by_ptr_fix-v1-1-28c9b78d6773@jannau.net>
- <CAKwvOdkdfKomtSU-m_fbtAx=Cx2CsUJ1OTXoeyxffAKB0k9jyA@mail.gmail.com>
- <20261209205805.GA795583@ax162>
- <CANiq72kotKAMxXH7bMZpDvxerZXDw=jYFJ0=QF4sDVA7ViE2xw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmmS55oB
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71c03f0e077so856543eaf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:42:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796899359; x=1797504159; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ipbwVbsjiPuyEYD4SggmRAFKFXs91voZQ44UJCO9Eus=;
+        b=cmmS55oBk1rPGte9foa0FK2sNWjg4OC38AT08t21rwR5Xmcly5LaUht+zbFLKxabZq
+         ahO6YFCEb15TzHMk/AaZIPb9Ugko8tkxj/ieuku8NQ10Vtn/uT8UZa1KV7YJ48svgjsC
+         XnFu8iH8hHitD82AxWHGF/zk2vN8O+nc3MWuNfAad4IWupany5jPVo+Efhj5moKLtyML
+         HxzODosfaE/evJsmn72k2NMJVSYdfviE0hbeqNc6pcq/mCyCrj+L5MDy20quPBut0AUT
+         BZ/Yt6gjFfM+Qutv5EsJnCjcPTfe/UFoCjKrDw5TU3mI8S8aGE/wkjZ01pqeAbG/QeZk
+         PuzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796899359; x=1797504159;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ipbwVbsjiPuyEYD4SggmRAFKFXs91voZQ44UJCO9Eus=;
+        b=z+16rEDaF/uhw3tFn15giG3ZqN5vqDVoVwdMTLP+dAGbcq8v8jjcMTvgR2lyNnQ/kI
+         SXW3b047OUCL5PQWJ1NI7ia9EY1sd4MbhcWENMr1ZBJTdJBVzfXkIzrLMezFHjW53wR3
+         iPhhlzfnYtMW9mhE6aNUMYUIPiCgax/4o4bVh3zFWxjzgbKKGYsnhmRmymE0lH4o8GIQ
+         MPicATMOgYDAd02UUoLfK1+f2q3PFcB6GUDdh6G8mKAS4JsBO4+kl0rf+5/iRgUPh1Ws
+         J6p4sGSbhH42rNp+z+2eDNXac6qc+l/wUeEqN0YUa6UQ1LdeG8kyazo8KcQt/Ji5K6q/
+         VUQA==
+X-Forwarded-Encrypted: i=1; AL+hErGgT6TVKEXrDqwIrlvC2/ICO1IyO9K9kKu3fpQfMBD/UUc8+11uEmwylnhXot72ssinY8wNWOU2N1e0+/0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zROLG0AwCYQYru/aylzX+RpUOxCtRn3AM3PsP9k/M3xzjgEBu
+	20cYZBfDUIqVkuYNG50Pr27xfidQ4oq4cT7oihvvjXC19C3Cv1WzG3D7
+X-Gm-Gg: AZFdTZcfR36t77rBzt8jZPl2am246vX4zNXrZayIUwy2XlR2tPnkflm54zGwwcqeFCB
+	+1CJr5M5S0veU3c3zwU5TNEFPQ027s3tye1MLat3cYS//fJT9X6X4bcrGVo2LPKM3Qa99YuJsJZ
+	8+U+xgheoCxjpDxbPxR7FyVxg7n8QFjfthDdtX6tQaCKvrnFoT+ZqHFZ7LaGcaYARfez1BpSbpX
+	aXOlbS3VMzWfaOBU+AVe5I++QT+SgNygCsUHF6Cpu61OqdYX+ScW/6+AEZJDejiskhsb4pBrrFY
+	fSYg6K/Tn8ecQaH6vuKang+7b6MseOsgqd4Fnt0FlDz+buta391Z94tJR9AKZlNRBCVHxKxTPmk
+	9b0OYRj8cuUIOtq2zvm45zDFVCR/ePz8q+0yU1Pviqm/fx3eM8dK3Skc+gpaxljhWTiAiFSlSof
+	ZLA6HMNTXCErleqe3sA6X87j6my1T8nMP3i/8GA0SRYINSFeKC+xD1lYqv/olYlAhRYET8oEOE7
+	mQqI+PSu/0F2atauGZRwfYg9rrqLPDLjw+84sw8T6gTh4mBe1/Nftg98EowsarsCDAmxC6EH3im
+	HPVKme5WJsUl3zUR3TC8eTe51kPHF/uIT8XdgsE9HPk79pjmU6UqWRMu8Xrknr3muF3cQe9E95I
+	mhHQPQQD8L/1e5D+mZoegoC0kjoqh0cTAyOjHQCXjy2afBzNWx7XzN+upapTEoYa4uNtAB1lwmR
+	9/7Lhz6lNi4SbEbMopQlZZ6zk6WJfOZlfRwecwpR6QVnXldwRRmWz6agdGNO+eUt8A5xzA5vexr
+	h+7bNwoXfKlms7r0v5hNftPvQ==
+X-Received: by 2002:a05:6820:c450:10b0:71a:f167:1cc5 with SMTP id 006d021491bc7-71c299e59dfmr3127723eaf.38.1796899359111;
+        Thu, 10 Dec 2026 02:42:39 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2aa1a577sm5171139eaf.0.2026.12.10.02.42.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 02:42:37 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v2 0/2] clk: send abort notifications when a parent change
+ is vetoed
+Date: Thu, 10 Dec 2026 03:42:30 -0700
+Message-Id: <20261210-submit-clk-parent-abort-v1-v2-0-5f2e80614941@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -144,22 +95,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CANiq72kotKAMxXH7bMZpDvxerZXDw=jYFJ0=QF4sDVA7ViE2xw@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OQQ6CMBBFr0K6dtQZEgKuvIdh0ZYBqlBIWwmGc
+ HdbvIDJbN78mZe/Cc/OsBe3bBOOF+PNZCPQKRO6l7ZjME1kQVcq8EoI/q1GE0APL5ilYxtAqsk
+ FWBBURTlJXeZNgyIKZsetWQ/5o/5x/H6yDsmYLpT0DMpJq/u0itJLElteQ4p748PkPke5BZPmr
+ x5xEKjKCyyxJGr1vRulGc56GkW97/sXvTGbovUAAAA=
+X-Change-ID: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Thomas Gleixner <tglx@kernel.org>, 
+ Arnd Bergmann <arnd@arndb.de>
+Cc: Brian Masney <masneyb@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-On Thu, Dec 10, 2026 at 11:19:41AM +0100, Miguel Ojeda wrote:
-> On Wed, Dec 9, 2026 at 9:58 PM Nathan Chancellor <nathan@kernel.org> wrote:
-> >
-> > Yeah, it seems like bindgen would need to implement the equivalent of
-> > '-fexperimental-late-parse-attributes' to make this work?
-> 
-> I see Janne tried to pass it to `bindgen` and it seems to work, so that is nice.
+When a clock notifier vetoes a parent change, clk_set_parent() returns
+without sending ABORT_RATE_CHANGE, so notifiers that accepted the
+change are never told that it was cancelled. The caller also gets the
+positive notifier return value instead of an errno.
 
-Yes, see my other reply. It explain why nobody has reported it before.
-The LLVM=1 build adds the flag to KBUILD_CFLAGS and it is passed on to
-bindgen. The build error only triggers for gcc + rust builds which
-misses the flag.
+The first patch handles a vetoed parent change the way clk_set_rate()
+handles a vetoed rate change: the whole subtree is told about the
+proposed change and then that it was aborted, with the same rates, and
+the caller gets -EBUSY. The second patch adds KUnit tests for a mux
+notifier that vetoes the change itself, one that accepts it before
+another notifier vetoes it, and a notifier on a child of the mux.
 
-Janne
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v2:
+- Notify the whole subtree with PRE_RATE_CHANGE before checking for a
+  veto, then send ABORT_RATE_CHANGE to the same subtree with the same
+  rates, as clk_set_rate() does. v1 sent ABORT_RATE_CHANGE through
+  __clk_recalc_rates(), which also reached notifiers that never saw
+  PRE_RATE_CHANGE, reported the current rate as both the old and new
+  rate, and overwrote req_rate (Brian)
+- Move the tests to their own patch, use clk_hw_get_clk_kunit() and
+  check the rates in the notifications (Brian)
+- Add a test for a notifier on a child of the mux
+- Drop Konrad's Acked-by since the fix has changed
+- Rebase on clk-next
+- Link to v1: https://patch.msgid.link/20261021-submit-clk-parent-abort-v1-v1-1-2936181822fc@gmail.com
+
+---
+James Hilliard (2):
+      clk: send abort notifications when a parent change is vetoed
+      clk: tests: Add tests for vetoed parent changes
+
+ drivers/clk/clk.c      |  38 +++++++-----
+ drivers/clk/clk_test.c | 165 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 187 insertions(+), 16 deletions(-)
+---
+base-commit: c3c3f8335c27dbba9bdd330ff30250380f67fac1
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux.git clk-next
+change-id: 20261021-submit-clk-parent-abort-v1-b9232ac83dd1
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
