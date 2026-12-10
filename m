@@ -1,52 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.250.239
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893353;
-	b=RwcoRvEbulwVYPHux908q2w80xofGRU1J6DdqcK0dqW22naRs7YNoHmlRgleIon2PCnt
-	 F2KbyKeUUSAVe9OrJt9KByXAZebvFr8PSlsclOfmGfV68ImjfzIZYvWtgoZ3G2XvMuvGS
-	 uP5ZT5jwemr+Hi1gX2QgMQ4dALvC8Q5c0DjfCcyo5NWYU99TQWq2HDh6NkQ9Vf59CfhvS
-	 HYPGdAN8eTx4hmC5BtN7NlfpnNL/MK+oMBuaLjDkZtxPGeCNO1u4Rercxsf+xwWyWaYAO
-	 T7HzfsJMQ7u8RiG2Yz5qHvASJuIfSd1Llap6S+4w2UcfNEKe65SuvK3tzf4dT/ynZBA==
+	t=1796893354;
+	b=WayeKwJeJYEm3G1yYrQVvBogQnQniAFMpXKeA9L1G3gD+uEG6NZR/MbbqGILu80sPcpU
+	 p7x2LsZFnbq6zqtSyzHXRRsDoHCeG/P6CDef/2fXrG4EXNOzhZ9YZywwoGuX9NUZGlKXj
+	 +uAb9YBJ/D3FACtURevH+M9gpORQ52TyLGvB92GMXEjoboVCd3+yI8voaH9EgsP44QI61
+	 1ajsUV7tAsIksS7ga2xT8HPTkhY3IjTFeYEaUpJS6w1No9gZAey5v/9xkek/56tMJcMqN
+	 AiDIZXgOh8SIoLE6NSnKZVwGkzUi+VXHa7MPZg3EbJTw5lO9B+UAsSpn3gRiwZB7QZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893353;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RtABKnXzL2g5gk6eARACN+K5L3NlmbUOxzWMsgfzMBc=;
-	b=Pr3r1doTUZKS73Ssc/slPJh3D4d23jgTxnDiErYJEpw+EDR08SuPmYCSDTL1lc2vzFs3
-	 TqbWMEr0JR5yThf686cMnej6Z3ph9yBdCfAPp/ifhMArNwnT74tWFvfX/neR/AFqV12Hx
-	 fz9sKQL0XORdah9nnx0qnYPRDm0bpV52kO+wIaZn+9u8ccabJ1eqttcjkoXiklpZHhKYD
-	 lyHWr6T/gM8NRIr1koU3EMS42YipUD4b7u1lY4x3XdltwNi1n6gFBMqX/Xp3vUAJI61nk
-	 cvTGYNTPEsqoPSS8n+TXcn+R38D1qRJ0kk5MFUIpOPCDFWkULhVJYdyr7X+aFKbbylw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893354;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hHUHiKDTiGyBQavEBul7IP4L5dsKTui9SB6bW8Oqm9k=;
+	b=APBX6sbF8b38F6qt5tgECsJZ1ruJfiW7ZWo9fTx7X43D0gMt8O6UpY0haUr2gsECBvvG
+	 fFlB3l+kQ/a/ve+Wnflhas7y4tD2D59PYPeAB89ASFI7hkXs9LDc8sWpKO8EUKR6EtnzT
+	 tAdje7eibCumFGYJ0+PLm75hmEeqAyn24uCUaZb6mW4MX1VFebwPr9iRfKgaM8l8pwqT0
+	 WahrbOPvEYPpw+Hn+g8t2QPwqqyhuzia5HUCFpFB3+BFa0Pzb9616gRFhjQZlejJ8kl2g
+	 LRrKyxoLrQlR15nq10tvnwdOWWbRMYOPWAOGNDwR/cRB+2R7z+uMhbuDap7p2cH1WnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=8bytes.org;
-	spf=pass smtp.mailfrom=8bytes.org;
-	arc=none smtp.remote-ip=85.214.250.239
-Received: from mail.8bytes.org (mail.8bytes.org [85.214.250.239])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 17A36606A32E;
-	Thu, 10 Dec 2026 09:02:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A36606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=8bytes.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=8bytes.org
-Received: from 8bytes.org (p549216fa.dip0.t-ipconnect.de [84.146.22.250])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVDlJOVz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by mail.8bytes.org (Postfix) with ESMTPSA id D779C24282A;
-	Thu, 10 Dec 2026 10:02:30 +0100 (CET)
-Date: Thu, 10 Dec 2026 10:02:29 +0100
-From: Joerg Roedel <joro@8bytes.org>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: Ashish Kalra <Ashish.Kalra@amd.com>, 
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Vasant Hegde <vasant.hegde@amd.com>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	"David S . Miller" <davem@davemloft.net>, Tom Lendacky <thomas.lendacky@amd.com>, 
-	Michael Roth <michael.roth@amd.com>, Borislav Petkov <bp@alien8.de>, linux-coco@lists.linux.dev, 
-	iommu@lists.linux.dev, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] crypto/ccp: Complete SNP shutdown cleanup if IOMMU
- reclaim fails
-Message-ID: <axpqiYm5H-K3xFID@8bytes.org>
-References: <cover.1796672218.git.ashish.kalra@amd.com>
- <a36b36be7c5a26cf681d68a7b03e8e56be7af508.1796672218.git.ashish.kalra@amd.com>
- <axpn1Mz5h9Jzn24g@gondor.apana.org.au>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C55606A680;
+	Thu, 10 Dec 2026 09:02:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iVDlJOVz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 699AC1F00A1A;
+	Thu, 10 Dec 2026 09:02:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796893354;
+	bh=hHUHiKDTiGyBQavEBul7IP4L5dsKTui9SB6bW8Oqm9k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iVDlJOVzn4vZS7B3EmbxFs9PSsxRt5wf/jW+AuLawJ1n8IUmowwBtUSy8yo78fHgt
+	 aBieZaznr22xC2IuP43PEpANdEn8WdHd4OMl25uKDYtsmuU8rBj78rfi13muoNPxaY
+	 RTvMfMYjF1WFFmR8zeTlPZMJj7J3hSIhGYASaizr3bq6YQbdHvPyRuc/92voPN7Tvs
+	 eH4Lp4ivEc8YdFkGdAQ0VM0D4IPkOwMfC61dvGjjJQ7ogO9YsfMXwvCg4gqqv1s6tg
+	 1FMKPojL2TWyctHpg2QyL9Vh6bHc0jPZwG5hHQ0Aa1/3ydV7OzA8EkoLhAl2TpACbD
+	 DaF/t4oyHO+3Q==
+Date: Thu, 10 Dec 2026 10:02:30 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bhargav Joshi <j.bhargav.u@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Andreas Kemnade <andreas@kemnade.info>, 
+	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
+	Tony Lindgren <tony@atomide.com>, Mark Jackson <mpfj@newflow.co.uk>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org
+Subject: Re: [PATCH v2 1/8] dt-bindings: vendor-prefixes: add eets and newflow
+Message-ID: <20261210-favorite-liberal-scallop-77c52c@quoll>
+References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
+ <20261210-ti-omap-dts-fix-v2-1-4b0904c4688b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,11 +61,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axpn1Mz5h9Jzn24g@gondor.apana.org.au>
+In-Reply-To: <20261210-ti-omap-dts-fix-v2-1-4b0904c4688b@gmail.com>
 
-On Thu, Dec 10, 2026 at 04:50:28PM +0800, Herbert Xu wrote:
-> Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
+On Thu, Dec 10, 2026 at 02:45:08AM +0530, Bhargav Joshi wrote:
+> Add vendor prefixes for EETS GmbH ("eets") and Newflow Ltd ("newflow").
+> Both vendors have boards in tree but neither has a board specific
+> compatible only a SoC fallback. These prefixes are needed to document
+> the compatibles for the in-tree AM335x PDU001 and AM335x NanoBone
+> boards.
+> 
+> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-Thanks, Herbert. Applied this one as well.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
