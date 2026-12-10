@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939367;
-	b=dUI95J6neS5wRAcfbRmOnonO25adtLW3jNCW96nP/G3ymXpRYFGS2uO50fqp0SsLFjZU
-	 9qX3ifS+O/EUk+d0oxAJbdiSLcJ6GLHfYhp/xBgH4O6+BS/BCQagGZ49z8GZLY/vwzOQ5
-	 LEy5/ducNZ8poMpD7yV95uYw1FhXdwt6AcmFHE3rG7Lrv05ylI7qSnt+PyW1OFlvUBfuG
-	 w4SwZU4Mg9k8oxjTpyqE6maQjH9HF7FjCp15lJdB+R8zfBUpbWBquwH893JP+zuH7upo9
-	 s8RucNO+Q6VIomamLUz6mV5KtcK4ZfkFlHv0E6WRygJjh8+2l4nVZBCdUbI+ZcfWEZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939367;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=Z+5cZq4i8YvjHcE5QIP9ibWAc0JX/e89Pi3SIFORTog=;
-	b=fxDIE1mAouUsU1mnIdJQKpRbwWN+4Vy0blxhWLfHTetpXBkdcktXFkizUiOdK/C7+sWy
-	 0EN0aJwiWfnvG+hP9rf4zJk2BMOG4hc6m0n9x+oWp5aIKxFzM4pTEKKCl6H9OfjD6OiAi
-	 v19NP8kdhbypXjQ5L/iFSh4aZLuIpM2NbBliu+F1c9ZGRM/PogqsLj6JJ9m8JM9zWmOo6
-	 bcBJ8CDCzSUxPg6NYvFhYp0Dqh8y57Hy+svuK2h3hexTiRq2pQVZWnof51a7c4UrWnbsD
-	 T6aGiedHPLpqkS2YyI3K1t/u9prZU8fk58WEXjzz+fb151NUjLUbfPknRmeyr3J2cKg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qJvHvhGV;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796939448;
+	b=bpby1+/cVtwxGD4KXRdkpRpz/3Gq1MJKgBkJ079vC3nuoMm98BpHaX4NkdbOjQ1qlAQL
+	 3PhzS8FJcVhJ6m0H8MMSk+J9yc+uzxTPCyrORgoCS4zrEXQFOPRuZo6LLaxdilQoMLXRP
+	 RkLD+ZJ8gB+hY0Elo9S6BSQttE7yKigNE9EXHEwkJXhr/3FG7XKANZVqSlArjWDl4drHw
+	 0Q7/r6wxo9HHKpo2hfU5HYkftGbkTrXVR1ny8Ky14IkLkOzd06uUi9E3Ix6ohsIHzv0BZ
+	 XtUAeUZ8VOz1tMPupxu3r6bKV0iIcxl2T42MsO+ozLcRAg7VbdGsAXDDkPLl1fJ8r1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
+	b=jNVkLGR0XEtz2HaJVQQkg3qEs/qm/e0FMCtT51dpLO2k5qggEm9zPuxwBwbDoBPlO/vV
+	 MehFYHw0OzMp6aaQnilFfwk85Bi4g7YMbqTp9dFw3qQGNlZ6G0yVERPtdwsgUw8FY2xo4
+	 JcJel0riJZNYCfuaSHzoDlQVKbibYs3zebFYTlwl1h8E6McpgUFK8rFMtUWJbeLWVj8NA
+	 FJrJ8cINQecQS7DYY0umXsvi0h18MtXrPpxbOHAvjBIcqGlS7pahF5hB0N7kQAbHeNmq2
+	 4V77dnN+o3/iNDqt6tr4iffH4Lf6zIR2JblEZ+oecq+MIC2S2PdaPm5zUCKvuvzZWZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CL0poLki;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40D5606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E40D5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB08606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 21:50:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB08606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qJvHvhGV
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 9AB72C026E8;
-	Thu, 10 Dec 2026 21:49:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id EBA7660861;
-	Thu, 10 Dec 2026 21:49:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3051011ED1379;
-	Thu, 10 Dec 2026 22:49:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796939359; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Z+5cZq4i8YvjHcE5QIP9ibWAc0JX/e89Pi3SIFORTog=;
-	b=qJvHvhGVte9BpjbD6frJ9hoBxd8gIuX8I8Dkz2F+dZhu2x/9QnGjo36B4v1sK7fnI0SgoG
-	FgZN6IDCJAWW7oL19X0G0fYh5u2HU7jl5U3EcBFp7DZ/CnKCYZWO0Jt/1SeZsRr7/30JrP
-	5aLvDOnma4LkB5/KtsrOCm9+Js0LXwbf05NJzLI4GhiBu+BdjoxE6V0Bc9LeSLObQmm79z
-	rm1c6cJ3SyZ3VY7ixhENh3sNwX6XcuKW4fxreGF4eY5QfVbriv2g4siqlMi5+6RuJmDZb3
-	r+ZxUrGQFddYB/AfME7a5uKSs/v2AT1VDuk40ZMWggA5ELbcox3m6FMNBa7zIw==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 10 Dec 2026 22:48:34 +0100
-Subject: [PATCH v3 4/4] drm/bridge: ite-it66121: make successful probe
- quiet
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CL0poLki
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so816930c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:50:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796939447; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rxsjNInDQ6egDPWvdvOGZEl2Kghhy1SUZ4xIblijO0Xw4aUAc6pT0Cqx1XP6iffIr5
+         xjRjK2o9CPo7lwL0krb2IYzYa4k+T8NznxUHgjxN3nKtdMBMmqpXAOy3Dr1AIwjbNB6y
+         AXbc5H18PlOAO60EQm9ZExrZq39y/YCmmTkznSRy+/huX94QL1bvA2I7bX937Jg5chxm
+         XTycxXgS7O83g64wR2JTx+JQ7uQGAwuS4zTggNtkBtODNp67f8+WVu+xit3PxlM6FFT5
+         wSVIbRz0nLyWikO4vwiunNvo/W6GotzQlljvGEW43ctDqB1QYAE457PY3fIpadzCjkcI
+         SmJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
+        fh=qz00yBMAKUCgTqW9r+uRtlVnaFR/5kBv6P5QsAPmBkE=;
+        b=KUt3TmlYDSwx2Pjx3MWN2MACbNe6G74hTEciHy56RfCdraSglH+Dd/88Z48Lc3QzK1
+         R7IlfCjGrlauiXl1vTrTMIx8ISChR9sxCpltkYWpNg3dRLYxrxQeez8k+wVFoBu1LF7i
+         RyJo25ZRTybZ/wkbGnTmtDYLNdJ5gaBFkIOWs1VYnK689rFlA6lIhfOm/aFy/3mBXrow
+         ztENts8kE2jbqeS+2MFpMRExBpU0rcDNeNnwL4AFy7hY7DbmajCTMjtNyX+OADyZ60fa
+         jokYrDOFKypdFv1xDW4vq8spQ5yMIUB5xwJk/UFqrxjK4uIso0pmiWIvWgiJ+GZXfY9e
+         Koqw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796939447; x=1797544247; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
+        b=CL0poLkil5MDOkvRZNjA4HDVQt61w+Y1OVt8aB8mnol350DHQO7VFswW0v8DkF6QVj
+         9qFyy8aKCF8EsP0VJFsuS3wc1G23rr9axG+fefbqJftxe3GkTlb+QZ/nr9hq25h0BX2K
+         x4FE4C17s2qxnVtUvUYbehw9IVLeFj9Ko8M6t/CbIsFA1IZCFAbXh5kbmahhwGGJVg96
+         7cLac09k3IveVyHgl3YrzbNdhLGa+tdHXYaRvPxSzoRSQijrAXYxDqe80ssZGkjfymNF
+         treeVrDHMSo2no1bqkG6LhEvi4441R4UVoluKhsO90dL2t2dyVylzgxv6oJRkcX4LSNi
+         Z98g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796939447; x=1797544247;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Iakmu8iJvEeKK6mjZ14ViEOO+AYQyEHW+RYXYtPL2f0=;
+        b=0bw/weNV7wZa4sybVMVzcx/BhHqTsvyleb+BHpNQdY0yGKViXBXeSSHwpsCcl5b9FI
+         V6rxokO+3mY6mpTniEszPUBRd0D6dgUMAg6fAEWsq91SxZol/E1lTRAeNEjNJ0TvXnnM
+         5uoWFTzqFhqzve3S9encaIWr6JKehto/ZQDMXTmUhn9TZ9YN0iXUqF5ZsyOUKEIQbEcq
+         xop9R2wq8i1kUZY1fYjZvhOQPN0ENAEuK8PgmoPap0awNSH+nbRnXWkHCvy+s+TQ76Fz
+         zTrPYHdpu6RDIYph07Oggt8TJtueenY9pilUHFrEo0Gc1x/+/qa+iK6bAr2BxREW9XCv
+         c1+A==
+X-Forwarded-Encrypted: i=1; AL+hErH1FFQkxbMCLmbv0sY98BCD5jVDmXKSbA4ZoXtYTEeJz85GLtje/SVSlPOZB10hStgrmUj1kB2e8c00jV0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFw/0bbHzlNRM8oPk1BtuGrRZ+LLxVblOMdP/Azij0jQXntUPql
+	x+ww5BeSzg+hml/Ci+VMHbmvQUfWsLI3fDKhMiO6CtTLML1tXY/4OORUNqygUyfAZuNtnWcPwhU
+	1TbCT+lwDE0z5MiiVKPebnq3i8zndmyM=
+X-Gm-Gg: AZFdTZfXAp5lzbHEXXTvhw6GkvWEm2iwkgDLGeWWaw4X6CVKgUA6vpL07LyBowo2Iyi
+	DZ2qkibPPxazDlqbVG0+71jGVZnI4u3ms6O5FKmyOIjOMFIRD4iRt+avv9y3YO+YOVSNOQlEM3U
+	ZvATsUOiVvYgTm7Ml/T+1UKdkgtmXZmaRjtD6RS1mDRQNqXU1fUzEra+umIaRb8DqLfC/kD0xix
+	mGuXFRFPWij6Nv6UTs84LHFj8n6og2H+l2R3VoyyN+b7AiVkNqIfdBbcgPEramGsKcVJ3re80cD
+	5qGC1DOwolKp7b5Pb6HuQWjWulLtuwTK9iLkOxCMFxBSNGXLh/q6Dte3aSvba4LD9CMjnhiY2ZS
+	XwqjGcDErmCuVS0OSY9d6KZLpOCBKKe3Kmg12l8wa1jHjwWU24afDuUTm3NLK7LkETY/ZAQ==
+X-Received: by 2002:a05:7300:4306:b0:387:7d6:a91e with SMTP id
+ 5a478bee46e88-389e35a7231mr500788eec.6.1796939447124; Thu, 10 Dec 2026
+ 13:50:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,60 +103,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-drm-ite-it66121-log-probe-errors-v3-4-aa52866e5416@bootlin.com>
-References: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
-In-Reply-To: <20261210-drm-ite-it66121-log-probe-errors-v3-0-aa52866e5416@bootlin.com>
-To: Phong LE <ple@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Julien Chauveau <chauveau.julien@gmail.com>
-Cc: Paul Cercueil <paul.cercueil@bootlin.com>, Nishanth Menon <nm@ti.com>, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261208-etnaviv-rpm-reset-v2-1-fb986c0c611a@baylibre.com>
+In-Reply-To: <20261208-etnaviv-rpm-reset-v2-1-fb986c0c611a@baylibre.com>
+From: Christian Gmeiner <christian.gmeiner@gmail.com>
+Date: Thu, 10 Dec 2026 22:50:34 +0100
+X-Gm-Features: Aa3M54rWsYB2yLcruBED0p57vn88fhLzxneG4_SYYBKkDKIZrVmLxhL3Gz89v5k
+Message-ID: <CAH9NwWc1o+dDsrVRHi8RyYyzJ1Dap9CxFt+tMefG6wAc9CR-Tg@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/etnaviv: hold the core in reset while runtime suspended
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Lucas Stach <l.stach@pengutronix.de>, Russell King <linux+etnaviv@armlinux.org.uk>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Simon Lenain <simon.lenain@thalesgroup.com>, 
+	LECOINTRE Philippe <philippe.lecointre@thalesgroup.com>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
+	etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, Kevin Hilman <khilman@baylibre.com>
+Content-Type: text/plain; charset="UTF-8"
 
-When drivers are working properly they should be quiet. Turn the
-dev_info()s into a dev_dbg()s.
+Hi
 
-While there, also make the chip message more informative by logging the
-vendor and device IDs.
+> The reset is asserted at probe and released once, in etnaviv_gpu_init(),
+> and is never asserted again. Runtime suspend only stops the clocks, and the
+> power domain may then cut power to the core. On the next runtime resume,
+> the domain powers the core up again while the reset is still deasserted.
+>
+> On the Amlogic A311D NPU, the power domain lifts isolation on a core that
+> is out of reset, which locks up the SoC on the first runtime resume after
+> a runtime suspend. Toggling the reset again solves the problem.
+>
+> From an existing comment in the driver, the reset must be deasserted with
+> the clock running, so handle it together with the clocks. This way the
+> reset is properly handled whether or not CONFIG_PM is enabled.
+>
+> Fixes: 6bde14ba5f7e ("drm/etnaviv: add optional reset support")
+> Tested-by: Kevin Hilman <khilman@baylibre.com>
+> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+> ---
+> This was found while running the MobileNetV1 demo with Teflon on the
+> Khadas VIM3 (Amlogic A311D).
+> ---
+> Changes in v2:
+> - Drop the _rst rename of the clock helpers and keep
+>   etnaviv_gpu_reset_deassert() as suggested by Christian
+> - rebased on drm-misc-next
+> - Link to v1: https://patch.msgid.link/20261030-etnaviv-rpm-reset-v1-1-f45761846329@baylibre.com
+> ---
+>  drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 15 +++++++++------
+>  1 file changed, 9 insertions(+), 6 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> index 2744a2b6e74e..9faf52889922 100644
+> --- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> +++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+> @@ -842,12 +842,6 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
+>                 goto pm_put;
+>         }
+>
+> -       ret = etnaviv_gpu_reset_deassert(gpu);
+> -       if (ret) {
+> -               dev_err(gpu->dev, "GPU reset deassert failed\n");
+> -               goto fail;
+> -       }
+> -
+>         etnaviv_hw_identify(gpu);
+>
+>         if (gpu->identity.model == 0) {
+> @@ -1669,8 +1663,14 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
+>         if (ret)
+>                 goto disable_clk_core;
+>
+> +       ret = etnaviv_gpu_reset_deassert(gpu);
+> +       if (ret)
+> +               goto disable_clk_shader;
+> +
+>         return 0;
+>
+> +disable_clk_shader:
+> +       clk_disable_unprepare(gpu->clk_shader);
+>  disable_clk_core:
+>         clk_disable_unprepare(gpu->clk_core);
+>  disable_clk_bus:
+> @@ -1683,6 +1683,9 @@ static int etnaviv_gpu_clk_enable(struct etnaviv_gpu *gpu)
+>
+>  static int etnaviv_gpu_clk_disable(struct etnaviv_gpu *gpu)
+>  {
+> +       /* The core may lose power: keep it in reset until it is clocked again */
+> +       reset_control_assert(gpu->rst);
+> +
+>         clk_disable_unprepare(gpu->clk_shader);
+>         clk_disable_unprepare(gpu->clk_core);
+>         clk_disable_unprepare(gpu->clk_bus);
+>
+> ---
+> base-commit: 1fc19b0580073a577dd996939b57365958ce7354
+> base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+> change-id: 20261023-etnaviv-rpm-reset-4259b2c517c4
+>
+> Best regards,
+> --
+> Jerome
+>
 
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
----
- drivers/gpu/drm/bridge/ite-it66121.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/bridge/ite-it66121.c b/drivers/gpu/drm/bridge/ite-it66121.c
-index 727efca3b593..ec67c676a371 100644
---- a/drivers/gpu/drm/bridge/ite-it66121.c
-+++ b/drivers/gpu/drm/bridge/ite-it66121.c
-@@ -1691,12 +1691,13 @@ static int it66121_probe(struct i2c_client *client)
- 		/* of-graph not supported, phandle match only */
- 		ctx->bridge.hdmi_audio_dai_port = -1;
- 	} else {
--		dev_info(dev, "No \"#sound-dai-cells\", no audio\n");
-+		dev_dbg(dev, "No \"#sound-dai-cells\", no audio\n");
- 	}
- 
- 	drm_bridge_add(&ctx->bridge);
- 
--	dev_info(ctx->dev, "IT66121 revision %d probed\n", revision_id);
-+	dev_dbg(ctx->dev, "IT66121 vendor %04x device %04x revision %d probed\n",
-+		vendor_id, device_id, revision_id);
- 
- 	return 0;
- }
+Pushed to drm-misc-fixes.
 
 -- 
-2.56.1
+greets
+--
+Christian Gmeiner, MSc
 
+https://christian-gmeiner.info/privacypolicy
