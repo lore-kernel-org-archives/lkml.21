@@ -1,55 +1,157 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925940;
-	b=2Njoxn7DdJWS8Y8P4W7Hs4c/yFYagOiH0JLEgMyft1sJbyRezdULTGb09vKsqL6WJqsh
-	 U/X0pCL40uiWa10YccABCClpZKwjp+0pxitc2gFpdzzHUNyW3WKb5LT/GUT5JcHkv1Exw
-	 5itlq1Q4OjDB2pzOsQvVQuyT8nzn8cEM17nFhps8ZnDhXEZaFlfFEzTks27DgsUG35N+u
-	 9QglpizOMrIktI8V6+noV6kWVE8Gs/3Xs0I+YNA02xEbMdK2DT1xrW0zefXmZj1KUjuNp
-	 4ru4cT7N9MY3kqeWUtTngyR5gwZU396NMdSvtqGtjTtUJK3DznvCep+mP9ggcNEcUWQ==
+	t=1796925951;
+	b=LKZmZqh+O6AMDkN81aDgQHSanWeRDD4S/w3c9pMs0CrPJAlr5lb3fp30vLxT1KRDjhWQ
+	 Vr3XzYJqCiXURt+gmC7zb3o98UDn9cmdkKYDRETxtG66zo4t0Rl/KWJCjgXULVKLE4s/r
+	 fATKqt0IV/XPjKxuyYJjO8dnM6MIVtHVTF6YElrJA3MrG8V8NKVDkWcCDr+sIEXp3guZf
+	 FxyvE6wQ+v7iISUHRJjeaNO0VazyPaugXBeJox8O+MRI2u3Gd/TFzz+nVFHVe0HeVQ9WT
+	 TdOWQwmlSz4taN+GJySQLpZNOtzZLPGLm9pyEgh8a4GfSLplfucM3IpwV9w8AE7xPoQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925940;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=naMGwJticLjlZgf4sHMTxnXIwLLlWsgkHGPTFOeacRc=;
-	b=30bndU03YYmUA1R0seFJU6uekeEslzfom2dxjcnSz4+JhIE/VoTiBoeC88IN6YFGHuC1
-	 QGtX0bVqQ49S6KxgNvHktDD45I/OCPwpMwX/TvCh1qNfPjLKNtn8gsEzg/5MEip+EbJo+
-	 lBpbjYy+DVQYYgdi3ZNE3oVPzD8UgNln14IMQd1hwWFHL9SRY1Aalfyk/Zdv55RJYNc73
-	 g2JLzkv/Hk5aZ248J5CY34houO14c8cg8m72y3prUKWFHtSqKbcWlvYozqtq21WsqUoD+
-	 +a1Q0qFuNq7UbMr+k9Cek88odDPkhQf+LOOkaN/nk1K2lvI14fcqLrQOlzUaz3KwDLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925951;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc;
+	bh=Nl4fcI83dHKnqyrZU305N+UbaArHqdmUOEAcZD3OPoc=;
+	b=zxuvAMyqRVjrWt8SJ7FbuXqV1OqUaIC31GMJrDVQ6XO0CEetQqJApwqWkMscEcCK9Pb3
+	 2HggJbMlARkM0wJ64JFnbiIRFF+F0Ex7jshKV8TalSfqOt4Gxe2LQ9zl8JzP0+7Xjegrx
+	 dNvWCwQe4S6z0eK0j6yLDhalH4FUTi7/IIrOGj92cb0LZZlk/NLZhyQtHUSpEyeGb02dV
+	 uK2XPiK6ywo1hJfoks/YIhLxU9tl/ENczJUXQ8Zda/gj3Y7XUTK8aZy5eP/JBAz5bA4cC
+	 yYbc3oOPn780rX8xQRk+EpU75QvrrBZhJp21lt4Su1BA0IsuG2Wqj0RrinKkHgvJYzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=lw1kIrY4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=CsCvNsm5;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=TEFRq7y4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598F4606A31A;
-	Thu, 10 Dec 2026 18:05:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 598F4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27138606A31D;
+	Thu, 10 Dec 2026 18:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27138606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=lw1kIrY4
-ARC-Seal: i=1; a=rsa-sha256; t=1796925858; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=KM8K1MIfBIArDKDEmdCvNhORKwp7kkMJMde6XR+E6ImvdUsRJP3VBujOrX6vRStQONWfbGr4PFl61UrPKIwZg1I0uX30E9CIikRFBtCZqj9lPU0osD9Kw56MwhgZ7UgHoknPGMlduPYha1HiAeCopCpjQURRrJ2R4YInsapfl1w=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796925858; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=naMGwJticLjlZgf4sHMTxnXIwLLlWsgkHGPTFOeacRc=; 
-	b=MUXukHcfqVPIn61Q/IEqV2zh9geZAt7EqswCXRs08GB9v4RFT3e+PxXSM3AXK6RjV82xAa8VwRTLq0dIemKOLQzHZFKYSp8Uv01rZGqKC/z5Xe7MJyxpUlHNcciIzLzX1IiruhQn56W60UGhNDLKSrMJJQAISa/NggyVfIEkM7Y=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=lw1kIrY4MR42jIXnkjJhiYeFVPG3yo6WC6XP9e2YXDYaOlCw9VKCxDknV1J0WdwrvzlzVraQP/t+136Faqu4ZwMHWfW3CoIgz3Er+XY/JsE+AgqHngR5YBVgSNKysPCG/N0wCg3NbTXfJkCkTPUz8UWqq6kH160dU8hyFgk8+5+zmu7kTzEV1+I5I7h/TnrkW2eiI76EX3E4WavXwrupt8XJcz48mHcf6rNvu43XyGNwzWqni5JFuo7xjhdzXHcwrZBdkuFcjkptq7QvOjWGp1LME4aKtgA5XVJpVXZEYCkWuZEGSeu56rUs7xmJapSrwPBmdMjzQk2VVDryN4xwQw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=naMGwJticLjlZgf4sHMTxnXIwLLlWsgkHGPTFOeacRc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179692584146780.22604769514976;
-	Thu, 10 Dec 2026 10:04:01 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Fri, 11 Dec 2026 02:01:17 +0800
-Subject: [PATCH v8 07/15] HID: haptic: Convert to a loadable plugin module
+	dkim=pass (2048-bit key, unprotected) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=CsCvNsm5;
+	dkim=pass (1024-bit key, unprotected) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=TEFRq7y4
+Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAFa4eI270878;
+	Thu, 10 Dec 2026 18:05:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=corp-2026-11-19; bh=Nl4fcI83dHKnqyrZU3
+	05N+UbaArHqdmUOEAcZD3OPoc=; b=CsCvNsm5FsdxrGMOoU8RUgLVRVjEBAjbhZ
+	y8KsUcIBaF+KslOPllBDXxqGu8/oQC19SHr6AW72KIWiXkmSHBBn9hXvCtZdx6Vz
+	X1eLGSC51/RXebLCXHO/H3KVNmdx3DnVhNbtBAA9MwBt9H66OtqYCu92wen4r2fr
+	BRpZYVYNyzsj03PhmETJTc0lSmz/rJNkKckV7gqmD6HOhfblUMyLieO+TL/eA9Lw
+	nf9DxJAf6YSyM9dHvUKKmqmbiPsSlrC4LIdYCycnRuAPGoOPQmVSb0WNBGOZzv26
+	QM9kyLU1UQe09Wd0b/+l9Y4chVwYI7L5FbueRB04r/ODvwIdifSw==
+Received: from phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (phxpaimrmta03.appoci.oracle.com [138.1.37.129])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jcanas765-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 18:05:01 +0000 (GMT)
+Received: from pps.filterd (phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com [127.0.0.1])
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGa8le490382;
+	Thu, 10 Dec 2026 18:05:00 GMT
+Received: from ch5pr02cu005.outbound.protection.outlook.com (mail-northcentralusazon11012070.outbound.protection.outlook.com [40.107.200.70])
+	by phxpaimrmta03.imrmtpd1.prodappphxaev1.oraclevcn.com (PPS) with ESMTPS id 4jfyrbb7yb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+	Thu, 10 Dec 2026 18:05:00 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Y39Jr0KHDJVDg8dsnrze650qfAMJ/jIzMxf2bMlLloLY/Z+/8rmDzX0zwpTsENzAQI7khigw4KKPgL07oalXSBID3T1mdy81dh4rEr7zJq/RjJeEy9zcLgShCzhqYbP0xn94/whtbwCb3VN7iROQCs9J5G3/zeYsSUUTXbAAiynDw+/wLzLMoxmijl9pCqpUqm8XTvtvo8fMQuqbu+SnJRg/4CfICpbPz+bC1NDNkaJFhPYRLQc6JUty9B+O4t/+BRZc6Pl5DKyFP+t/8ziEa0GnwScWRTW324NDuFg0WYCQh+AFRGfC7xyZSh837efwEcGAoO+EMDy8YxcoqI8hXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Nl4fcI83dHKnqyrZU305N+UbaArHqdmUOEAcZD3OPoc=;
+ b=jZQZlEdn3VvG7i6d48GfY9tVKrlA3N0z6Vf9CFujc5aPLxJ2mWES9TQI1D40vWc0pLrZ4F+vgbahDndWcKk6XVKUR6UKIbTdA0/EkXXkfveEvgpFqI6XIr0VXgk2KLhoe+2c8A4+aW6z0il/e9qkniqqbrB2UEQiu6tjSBsFcpC2Ks5BSqqK+4nUHDu0iqEdi0l2TWx0RTFgxfwj5VDsB87rS4TxOSMctr9FjvDpmo1cpgipYjPgu2esO4+GHM/Q89JFqMnstCSfhYn7pfzlG9QTyRqhSbjJMqhCN0fw0QGG3LjBj0+HyLtV2zZoGsKo79yGnN9lRYZUfG70QFof0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Nl4fcI83dHKnqyrZU305N+UbaArHqdmUOEAcZD3OPoc=;
+ b=TEFRq7y4NzB6Y5t89LOoX9N6PSNw4KpH5RYsnmjGn6pU/23A5iaaCWKEA7BFcBrndcN5vG8SRoCwlfsK9xG8jvfV8B+B/WImLAhBkcARXyjPp/U8I+ty9AphkdzCEmScI2/TsxOWMf7THeSuCIQ+E0SR5vN7B3/XTdp5D+ImeNQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+Received: from SN6PR10MB2557.namprd10.prod.outlook.com (2603:10b6:805:3f::22)
+ by LY0PR10MB861881.namprd10.prod.outlook.com (2603:10b6:404:20b::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 18:04:58 +0000
+Received: from SN6PR10MB2557.namprd10.prod.outlook.com
+ ([fe80::fbe3:8d9e:af79:5c73]) by SN6PR10MB2557.namprd10.prod.outlook.com
+ ([fe80::fbe3:8d9e:af79:5c73%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 18:04:57 +0000
+From: Stephen Brennan <stephen.s.brennan@oracle.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+        Andrii Nakryiko
+ <andrii.nakryiko@gmail.com>
+Cc: bpf@vger.kernel.org, linux-arch@vger.kernel.org,
+        linux-debuggers@vger.kernel.org, linux-doc@vger.kernel.org,
+        linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-kselftest@vger.kernel.org, linux-modules@vger.kernel.org,
+        Aaron
+ Tomlin <atomlin@atomlin.com>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Daniel
+ Borkmann <daniel@iogearbox.net>,
+        Daniel Gomez <da.gomez@kernel.org>,
+        Eduard
+ Zingerman <eddyz87@gmail.com>,
+        Emil Tsalapatis <emil@etsalapatis.com>,
+        Ihor
+ Solodrai <ihor.solodrai@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+        Jonathan
+ Corbet <corbet@lwn.net>,
+        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+        Luis
+ Chamberlain <mcgrof@kernel.org>,
+        Martin KaFai
+ Lau <martin.lau@linux.dev>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nicolas
+ Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+        Randy Dunlap
+ <rdunlap@infradead.org>,
+        Sami Tolvanen <samitolvanen@google.com>,
+        Shuah
+ Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>,
+        Song Liu
+ <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
+ module BTF
+In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+ <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Date: Thu, 10 Dec 2026 10:04:54 -0800
+Message-ID: <87bj6t3tbt.fsf@oracle.com>
+Content-Type: text/plain
+X-ClientProxiedBy: PH7PR03CA0019.namprd03.prod.outlook.com
+ (2603:10b6:510:339::22) To SN6PR10MB2557.namprd10.prod.outlook.com
+ (2603:10b6:805:3f::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,781 +161,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-hid-haptic-kmod-v8-7-5cdd4ade6c42@rong.moe>
-References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
-In-Reply-To: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR10MB2557:EE_|LY0PR10MB861881:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7d820e9a-974e-4f50-5f62-08df56e819b2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|4143699003|5023799004|261021121427099003|261026121527099003|261022105027099003|261022075727099003|6133799003|18002099003|22082099003|56012099006|261026140227099003|261028144727099003|261102124527099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	sitjhFFQuBBg5/f6ucl8MIDdcrXF/2254WrDhaHRvBbC5FH6oYSlbsXoGAjlEKcpPOZM1roKcv+ieOXgernNbK9bfYEBswvgDofU/E+IlP95hC2760y7jntvDRD4qvx7K3DjvvWAKjaOu395m2bNPAHfJQ50xSelP8mnyAOUTAWQjX8Z8xT5qC/JyptXJcJ9eWa/2yLPYrCjg9RPueDiD0m/HzyiTGHFi3jRdLrAuqtlXs9pcIT5b96MVMfmXU0gvP3wM7a4oRJnZjA3+mz2rpiOMPSUn7oeRGN1hSmmFBqnTGEFB2Oe8r/bzgMrwv+05RABmlnk5zl6PTZHlWkJ3a1SsOEDQs7tHsFMiorVGKm2WSwAoXRPoR+iUD5cbsMe1DMu3TKfCKVLUrA1yLl+Pha8iqmUBqnUsCNmkv9AkvAp9xmtwWuCD1/Bn02IBsSX+8vDl2OrZ23MhGnObIJDIWkXPYhoYPpoXzx07tGB/5pc8mPAynY38b8KNeI7Cai4Tpc+Lm2ht6ykI9mz8ulkgZ625SoIm+gRPEYCQqZ97oBdHhH6GD2IrDGXENZDCwhz9BhME/qw7bUnWRlj0SOixN32DQBQN/70CdTt1En54RbQLDB41KRl6/klK77Z+XBjz7Jge0DfJ3Fq5sKxooKlTgnDnKIGcKCxqWk9a3W8irU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR10MB2557.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(4143699003)(5023799004)(261021121427099003)(261026121527099003)(261022105027099003)(261022075727099003)(6133799003)(18002099003)(22082099003)(56012099006)(261026140227099003)(261028144727099003)(261102124527099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?LszJ9cR4/w7rNVSD3pbIdBipCVZyTP9oBR4drtjRtjHOyUZSi2o1nlModQGu?=
+ =?us-ascii?Q?Upbhyi+PLce3wCH2/hOAZABmRn+hcKUvFs9U4/oEQEwCBZvYlYTrQLmV2ggS?=
+ =?us-ascii?Q?ujMBjTVmTr7S9jjie0uzoUGitdJDxawxE2kh7OVCy9euRvWuLQq2R5yveZN5?=
+ =?us-ascii?Q?HVHy5+YDDSOtm3vabKFy8ZFkZBVEnJ0q/9y342iFB4nRWL7MYddjJQH4Y4qn?=
+ =?us-ascii?Q?VNgFb94vPbEfbPzvo3biHzyODFW/Kr/1emoUqVVrXcZ0ieOv69zwHN29wVZv?=
+ =?us-ascii?Q?4+sGTfyW7fN/192TTIku2l/0hPdEssAqrnEBlropD+to1/CTNyen807JKAIk?=
+ =?us-ascii?Q?s2/47C2RG4cI6pKPX9Dbcm87X6yT0uYmTq7ih+lKM5L9Zwdq4Ajp9CbSlCkU?=
+ =?us-ascii?Q?Ag37U2kFZD2yJ3AtnvWXuLRXnyqx8PBcA4FzwJcJkeMG6yqZ0l5ZOop+mVV4?=
+ =?us-ascii?Q?57fGiWCLjsowPuocrZ5vlVlVVJqwaZHSR9R0p1xg0dnqs8dlIMMIiyIZUgqE?=
+ =?us-ascii?Q?XKS3idXCi6hL82D8ZoWLMHXuOrnCOovnrxsqeAP3mhAG0IQb6n9B53XHHhyh?=
+ =?us-ascii?Q?t8IkuPQUAIMZ0cwZ2DSQ2iOiAt2ATpz2PoCoJH2oD7qZRT+DOHwsd8KpC7nt?=
+ =?us-ascii?Q?DlYriA1qJx59MNINkeTGb74DVF9pd/lSKgyqCBKW5yYlWuU22yaWa1GVPexX?=
+ =?us-ascii?Q?lMkqXF6ob0VsXcO9pnRSz7prUBfHV3sKzFsw1/DDYjBoo/vzQaXAamGVGdt1?=
+ =?us-ascii?Q?9uRLeMBNWa7pZqf8/F3gdZTyo+NsoqsP5DnzJluSFr73Vpqwgq/E2c0n33Pl?=
+ =?us-ascii?Q?n8uROkYUNUUyZIxKE3FjJ+AJi9Z9o/4GQGwDHfO2n3AENLXbEvmjUi9iAoNM?=
+ =?us-ascii?Q?cApLkKx55GLyht+lGrGgCfuValUybH2Yetn9qRpL304nHUT9pdl7kZ5MdULj?=
+ =?us-ascii?Q?nhylOQYmJ+ujDxpVPikJck+SeSu87GWDVCsWxGE4rd8MAoH7olN6CfMwqxiB?=
+ =?us-ascii?Q?sJVBXxCzaujB1zjC84oVJKbXsb7Cbht8Kf17umCbqvpQ2tJo7JlqXDK/YcA2?=
+ =?us-ascii?Q?1fetRkBpTjCN4ofJErp9eSIIYbPL+Py+8ZWk2jx67xQYohLQ9keaxLfMGRrj?=
+ =?us-ascii?Q?yC1rW+/NOvtm1mdomfqM3jIFqfz7vYdpiFZORP5MkRkfFIT0eGQ10iqwg6Hx?=
+ =?us-ascii?Q?QVaMvD6H5t7YGthnijwQCVTl591joayL0yNJCwmGkha1b2hhgi25fqf6sld8?=
+ =?us-ascii?Q?7fEftBZCMaA4rxxib/AL82Vatvwyi9sdJ7qrRoSRBQgM6qz5xd/KuV4IjV2D?=
+ =?us-ascii?Q?pBskUFuD2/VIQNuYSD9zikAiuEUAt/yhYxbiYQ0ys/rgPD/MJt7oLXaBXR7D?=
+ =?us-ascii?Q?jl1a3doEIWC5L9L1Euv/90GiV9i7tYYvDdbE0Pcq9XWiObgnsENlfRA9r8Cw?=
+ =?us-ascii?Q?KMQeALdYyDXP4lsPMCZX+mDIObaF+WzfS7yUbVEvc4Zb8kDU4BTmtMSknZna?=
+ =?us-ascii?Q?Dg6NayRpJldVqS9rxdLxeQhAwZhGn+oXuegsaGQT6XJtmqQKxh+2lgfWME9a?=
+ =?us-ascii?Q?v+WwTbjI2ksGl2RnS3Z+Wge0XmOjojd1jM4xW9Ryqn+L+GaJb7CQm7gMpf+a?=
+ =?us-ascii?Q?LX1wh+W3NR3wiy5MZWT3e+As9jtJAWJXLyqWEMoVgRfoD2hSxlvSUXcAxUUZ?=
+ =?us-ascii?Q?w98LPfbzctK7e87crli5yUff33EI4cBewQVqECs1TQONJi9ffEMjklW3VjuU?=
+ =?us-ascii?Q?w5x9OAzkixLw2xDk/Qey37KlumDmKRw=3D?=
+X-Exchange-RoutingPolicyChecked:
+	pItxjjrffO5Y1sH0iTBhghQtd/4u6Vg6iR3A4LNWNxwXjVJwjwUQARQRY854vdhrUNDk0HfA+uX93ciaJeF4ZmNqq4Do66Ea1BXD0xwswFa3cpAp/s2yKnkO07CGviX0695WWZnyViOXtKt0saUVm7+bvhw745J6x+9NtUuql74zioV6cNwWAAqs3jORjluTilObS10oUbEY+CT2nbeA/3gVAp2MZ/4mjmw0XqoMD1rdMQTODksrlBcBY2LJ7L+9qtqtw5ehO6d6V4wYkdnib+VYkQYzLnhmy4JKdRuKhBJsjLd90VSekcRt9RUn4ca4PEe0jwv4YSupjmHIWOKONA==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	L4X/ID0TwnhqJXFCLpksNf7eopfbbCjeCVq4VKNFjyrPZaQ5dmO+Ano9hR4pxxKM8IguETHQMHew5q1Y+HL0pnYhfQ8pnthmdk1+fX+IPE9fI/E8ZyKDPLJnIgQPzjsrejvgNpu/p9lZs+8D8tEuU5ezgGwxinODZyPy2k+ZabV3oxWrGQBGbQLtWH+lzt/xp9nGihaoZcOZBQkcE8TTql0dVfqfRIIsQJQ1Ts7Q0jRLLIhN64GkJU0E1gDm8fyIRk8Ffqdk9ny/QqNcvv6j8Ox8ICULFGPWNRo6F3IPd9v++xW9F3jDuGVdGNoDHi3IgXfTVzPWleYmlMywYXNfgz9BYpORQDW1eD0lBOuSdC8Ze1Eql9IUPcnzBjZYwCPDwASKT0ljGPFOxBFr7zK+6FQAR007KMShh2j+LVtFMqNeqejYjyRP/viZVex6vhUnK3dnYmUIMNrMleH5Y6jx3C7qv5dyiT3OItXf+gYKlykZrQUEiFCIHBYDSH3zwJ26UCR1w7C1xIm6yQc4k7HUNubT6br8fCRz4RJWFr8nJLjkZgL8ICTYbaoxTRQBenow+CqDVUcbTfglrAHCBr6jGrWekMMBdKqy/KY81JrrJYU=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7d820e9a-974e-4f50-5f62-08df56e819b2
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR10MB2557.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 18:04:57.6397
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: p/gSQJUn1mgDNQc0wc3My0AsqevYWB4PONPIpQNqteDRx6aPLNSDBpYRLY8jCS04UHV7m9Pllli13c2j+K4zoa1sLDzF/Jl6fhDUPfELl8g=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR10MB861881
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 malwarescore=0
+ lowpriorityscore=0 adultscore=0 mlxlogscore=999 classifier=spam adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfXyvdZo/rYt9QW
+ dwU9UcodhkSP+hs8O51avDuzliqupZhG27xGEYny8E9PmQsGROSJZiDQroC5GsdQ4VzJ37Hb6za
+ RDkGhX2v514TdXX688/1uYgResk/8d4nkaIzpoRYzhQGyptQL3kt
+X-Proofpoint-GUID: duHdCS_DZ7nUvBiDciWZhiJJrCBzuANp
+X-Authority-Analysis: v=2.4 cv=P/uvFSAu c=1 sm=1 tr=0 ts=6b1ae9cd b=1 cx=c_pps
+ a=WeWmnZmh0fydH62SvGsd2A==:117 a=WeWmnZmh0fydH62SvGsd2A==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=BqU2WV_vvsyTyxaotp0D:22 a=pGLkceISAAAA:8 a=Kh3OcYgYYpIVWZo9FwgA:9
+ a=WmVTiCyuxqgg3mnwYu6p:22
+X-Proofpoint-ORIG-GUID: duHdCS_DZ7nUvBiDciWZhiJJrCBzuANp
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MiBTYWx0ZWRfX9rdwFmDGFrdM
+ RC6Vgsy7hJ3wQF6LgchJO00goXn6so3UYRYhFhaFmUPrmXbj+0hwQJWEOVzXIc2yo6IwFUF0wa1
+ 16vrGpG8fhuwKO94zkNAmBjyjNQEXNvLsrRcyZrWh4vjAy9UvOlFz9iSpHgdug921w3QlyylKI6
+ ZJ8+SqrQnHbRfxx4Y556Y0x6SB4FK0lRmI62KHcceJg2jVk/7fF7amZMpGZp9rC9FRsx9tcR8T6
+ IEfW7J7rYheuW1F+V/PoI0tsksHDkTtCXyvku5Rgq1MbKODoKqparM+qoMB6eqg6wVsY86Ql78x
+ +jjrYzxRTwP9PGs8jIOplpzu7n2FXB5yQgkGHSbiRFlLKz4XARtYvccSbps1wKF5EfI8FBIDCzb
+ 8KDgrhmNnWDBN76X+NLFQXvbieR1XocC+diEa13MO6HcBGfcWzyvf79IjrRujZFX5zyE14XrgdP
+ mpDknyuoQQObFvJO32A==
 
-Commit 083a4f3f3cc7 ("HID: Kconfig: Fix build error from
-CONFIG_HID_HAPTIC") built hid-haptic into vmlinux or hid.ko. This is not
-optimal for generic kernel images, as a platform with no multitouch
-device doesn't need it anyway. It's also a bit harsh for enabling it in
-distribution kernels.
+"Alexei Starovoitov" <alexei.starovoitov@gmail.com> writes:
+> This Message Is From an External Sender 
+> This message came from outside your organization. 
+> Report Suspicious 
+>  
+> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+>>> Let's put the VARs into .BTF.inline instead.
+>>
+>> two different data sets for two different use cases, is it really a
+>> good idea to lump them together? I'm trying to understand what's the
+>> really disadvantage to separate vmlinux.global set of BTFs, and I
+>> don't see much. why not?
+>
+> In my mind BTF for inline and for globals is for user space debuggers
+> or in case of inline for libbpf re: Jiri's series.
+>
+> The kernel doesn't use them.
+> So I don't buy size concern of combining two together.
+> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
 
-With the new hid-plugin framework, convert hid-haptic into a loadable
-plugin module, which is only requested on demand.
+This doesn't account for vmcore/core dump debugging.
 
-The plugin provides complicated methods as callbacks, which can be
-called by using the associated static inline wrappers. Simple methods
-are moved to the header file as static inline ones, too.
+If you handed me a vmcore from a kernel with this patch series, I would
+be able to use drgn to debug it using just the vmcore file, without any
+external resource like debuginfo. Nearly all of drgn's built-in helpers
+and scripts would work unmodified. But they key requirement is that BTF
+global variables MUST be in the crashed kernel's memory (and thus
+included in the vmcore). This is where the size matters.
 
-The plugin now connects to hid-input instead of hid-multitouch, only
-leaving several hooks in the latter.
+If you're a distro who wants to have automatic kernel crash
+reporting, you want BTF global variables in-memory at runtime. That
+simplifies everything: you run a drgn script on reboot after a crash,
+collect what you need (without requiring debuginfo!), and send off a
+crash report if the user is okay with it.
 
-If the HID driver provides EV_FF itself (including the case in which the
-driver manages haptic) or ask the HID core not to register FF devices,
-no haptic/PIDFF device is registered during hid-input connection. Haptic
-registration is also skipped when the device supports PIDFF or when the
-input device is unpopulated.
+If you want to skip vmcore generation and just generate a small crash
+report in the kexec kernel, this is important too. If global variable
+BTF is already in the crashed kernel's memory, then you can run drgn
+directly from a crash initrd. No need to mount filesystems to search for
+vmlinux_btf_extra.ko.
 
-In the current shape, hid-haptic is still managed by hid-multitouch, so
-hid-input's haptic registration is gated for the time being. The
-limitation will be lifted in the future.
+The inline BTF, and the other extensions you describe, can be useful
+additions to the debugging, but not truly required for the basic
+functionality of a debugger.
 
-When hid-haptic is disabled, the hid-plugin framework's helper functions
-will ensure that all calls to its methods are subject to dead code
-elimination during compilation.
+So the 2 MiB is much more attractive for these distros, and it's the
+minimum necessary to unlock such a feature. The 11 MiB is still useful
+but could be left up to the user (e.g. GLOBAL=y, INLINE=m).
 
-The redaundent `default n' statement in Kconfig is also removed for
-tidiness since we are anyway touching its context.
+Thanks,
+Stephen
 
-Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
-Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
-Signed-off-by: Rong Zhang <i@rong.moe>
----
-Changes in v8:
-- Check hid_has_ff_input() on every hidinput until an FF device is found,
-  instead of only on the first one, so a driver registering EV_FF on a
-  later input device is not overwritten (thanks Sashiko)
-- Test hid_usage_map in hid_haptic_plugin_bound() since it is cleared
-  last (ditto)
-- Simplify some condition checks (ditto)
-
-Changes in v7:
-- Skip haptic/PIDFF registration in hidinput_connect() if the driver
-  (e.g., hid-multitouch) manages haptic (thanks Sashiko)
-  - Note that haptic registration in hidinput_connect() is gated by the
-    change, as hid-haptic hasn't been generalized, which will be done in
-    future changes (at which point we don't need to modify hid-input,
-    and that's why the haptic code paths are added to hidinput_connect()
-    this early)
-
-Changes in v6:
-- Do not attach haptic FF to unpopulated input (thanks Sashiko)
-- Prefer PIDFF over hid-haptic
-- Drop hid_haptic_disconnect() from hidinput_connect() in favor of
-  hid_plugin_prune()
-  - hid_haptic_input_configured() still calls it to disconnect the
-    plugin on error
-
-Changes in v5:
-- Adopt the new hid-plugin design
-- Connect to hid-input
-- Alloc hid_haptic_device in hid_haptic_feature_mapping()
-- Don't move complicated methods to the header file
----
- MAINTAINERS                  |   1 +
- drivers/hid/Kconfig          |   8 +-
- drivers/hid/Makefile         |   2 +-
- drivers/hid/hid-haptic.c     | 100 +++++++++++++++----------
- drivers/hid/hid-haptic.h     | 175 ++++++++++++++++++++++++++-----------------
- drivers/hid/hid-input.c      |  46 +++++++++++-
- drivers/hid/hid-multitouch.c |  36 +++------
- drivers/hid/hid-plugin.c     |   3 +
- include/linux/hid.h          |   6 ++
- 9 files changed, 238 insertions(+), 139 deletions(-)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index cf24f0499ee2..a405151c7a12 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11912,6 +11912,7 @@ HID PLUGINS
- M:	Rong Zhang <i@rong.moe>
- L:	linux-input@vger.kernel.org
- S:	Maintained
-+F:	drivers/hid/hid-haptic.*
- F:	drivers/hid/hid-plugin.*
- 
- HID PULSAR DRIVER
-diff --git a/drivers/hid/Kconfig b/drivers/hid/Kconfig
-index b500b1e392c8..04ab152b3d54 100644
---- a/drivers/hid/Kconfig
-+++ b/drivers/hid/Kconfig
-@@ -106,12 +106,14 @@ menuconfig HID_PLUGIN
- 
- 	If unsure, say Y.
- 
-+if HID_PLUGIN
-+
- config HID_PLUGIN_CORE
- 	bool
- 
- config HID_HAPTIC
--	bool "Haptic touchpad support"
--	default n
-+	tristate "Haptic touchpad support"
-+	select HID_PLUGIN_CORE
- 	help
- 	Support for touchpads with force sensors and haptic actuators instead of a
- 	traditional button.
-@@ -120,6 +122,8 @@ config HID_HAPTIC
- 
- 	If unsure, say N.
- 
-+endif # HID_PLUGIN
-+
- menu "Special HID drivers"
- 
- config HID_A4TECH
-diff --git a/drivers/hid/Makefile b/drivers/hid/Makefile
-index 315e337b9ec7..0c7e2fb9fe8f 100644
---- a/drivers/hid/Makefile
-+++ b/drivers/hid/Makefile
-@@ -6,7 +6,7 @@ hid-y			:= hid-core.o hid-input.o hid-quirks.o
- hid-$(CONFIG_DEBUG_FS)		+= hid-debug.o
- hid-$(CONFIG_HID_PLUGIN_CORE)	+= hid-plugin.o
- 
--hid-$(CONFIG_HID_HAPTIC)	+= hid-haptic.o
-+obj-$(CONFIG_HID_HAPTIC)	+= hid-haptic.o
- 
- obj-$(CONFIG_HID_BPF)		+= bpf/
- 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index 3e97af314279..9f8bc8078c6b 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -12,9 +12,8 @@
- 
- #include "hid-haptic.h"
- 
--void hid_haptic_feature_mapping(struct hid_device *hdev,
--				struct hid_haptic_device *haptic,
--				struct hid_field *field, struct hid_usage *usage)
-+static void __hid_haptic_feature_mapping(struct hid_device *hdev, struct hid_haptic_device *haptic,
-+					 struct hid_field *field, struct hid_usage *usage)
- {
- 	u16 usage_hid;
- 
-@@ -48,10 +47,9 @@ void hid_haptic_feature_mapping(struct hid_device *hdev,
- 		}
- 	}
- }
--EXPORT_SYMBOL_GPL(hid_haptic_feature_mapping);
- 
--bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
--				    struct hid_input *hi, struct hid_field *field)
-+static bool __hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
-+					     struct hid_input *hi, struct hid_field *field)
- {
- 	if (IS_ERR(haptic->input_dev))
- 		return false;
-@@ -87,23 +85,6 @@ bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
- 	haptic->input_dev = ERR_PTR(-EPROTO);
- 	return false;
- }
--EXPORT_SYMBOL_GPL(hid_haptic_check_pressure_unit);
--
--int hid_haptic_input_mapping(struct hid_device *hdev,
--			     struct hid_haptic_device *haptic,
--			     struct hid_input *hi,
--			     struct hid_field *field, struct hid_usage *usage,
--			     unsigned long **bit, int *max)
--{
--	if (usage->hid == HID_HP_MANUALTRIGGER) {
--		haptic->manual_trigger_report = field->report;
--		/* we don't really want to map these fields */
--		return -1;
--	}
--
--	return 0;
--}
--EXPORT_SYMBOL_GPL(hid_haptic_input_mapping);
- 
- static void parse_auto_trigger_field(struct hid_haptic_device *haptic,
- 				     struct hid_field *field)
-@@ -402,11 +383,13 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 
- 	kfree(haptic->hid_usage_map);
- 	haptic->hid_usage_map = NULL;
-+
-+	/* Our private data is managed by hid-plugin. */
-+	ff->private = NULL;
- }
- 
--int hid_haptic_init(struct hid_device *hdev,
--		    struct hid_haptic_device *haptic,
--		    struct input_dev *dev)
-+static int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *haptic,
-+			   struct input_dev *dev)
- {
- 	struct ff_device *ff;
- 	int ret = 0, r;
-@@ -524,7 +507,6 @@ int hid_haptic_init(struct hid_device *hdev,
- 	hid_warn(hdev, "Cannot allocate haptic for %s: %d\n", hdev->name, ret);
- 	return ret;
- }
--EXPORT_SYMBOL_GPL(hid_haptic_init);
- 
- static int hid_haptic_check_prerequisites(struct hid_device *hdev,
- 					  struct hid_haptic_device *haptic, struct hid_input *hi)
-@@ -535,14 +517,18 @@ static int hid_haptic_check_prerequisites(struct hid_device *hdev,
- 	if (IS_ERR_OR_NULL(haptic->input_dev))
- 		return PTR_ERR(haptic->input_dev) ?: -EXDEV;
- 
-+	/* Check the prerequisites only. */
-+	if (!hi)
-+		return 1;
-+
- 	if (haptic->input_dev == hi->input)
- 		return 0;
- 
- 	return 1; /* Waiting for the relevant input device. */
- }
- 
--int hid_haptic_input_configured(struct hid_device *hdev,
--				struct hid_haptic_device *haptic, struct hid_input *hi)
-+static int __hid_haptic_input_configured(struct hid_device *hdev,
-+					 struct hid_haptic_device *haptic, struct hid_input *hi)
- {
- 	int ret;
- 
-@@ -559,17 +545,53 @@ int hid_haptic_input_configured(struct hid_device *hdev,
- 
- 	return 0;
- }
--EXPORT_SYMBOL_GPL(hid_haptic_input_configured);
- 
--void hid_haptic_pressure_reset(struct hid_haptic_device *haptic)
--{
--	haptic->pressure_sum = 0;
--}
--EXPORT_SYMBOL_GPL(hid_haptic_pressure_reset);
-+static const struct hid_plugin_haptic hid_plugin_haptic;
- 
--void hid_haptic_pressure_increase(struct hid_haptic_device *haptic,
--				 __s32 pressure)
-+static void *hid_haptic_plugin_connect(struct hid_device *hdev)
- {
--	haptic->pressure_sum += pressure;
-+	struct hid_haptic_device *haptic = kzalloc_obj(*haptic);
-+
-+	if (!haptic)
-+		return ERR_PTR(-ENOMEM);
-+
-+	haptic->hdev = hdev;
-+	haptic->plugin = &hid_plugin_haptic;
-+	return haptic;
- }
--EXPORT_SYMBOL_GPL(hid_haptic_pressure_increase);
-+
-+static bool hid_haptic_plugin_bound(struct hid_device *hdev, void *data)
-+{
-+	struct hid_haptic_device *haptic = data;
-+
-+	return !!haptic->hid_usage_map;
-+}
-+
-+static void hid_haptic_plugin_disconnect(struct hid_device *hdev, void *data)
-+{
-+	/*
-+	 * The FF device must have been destroyed when we reach here, but if
-+	 * something goes wrong, leak our private data and pray...
-+	 */
-+	if (!WARN_ON(hid_haptic_plugin_bound(hdev, data)))
-+		kfree(data);
-+}
-+
-+static const struct hid_plugin_haptic hid_plugin_haptic = {
-+	.hp = {
-+		.owner = THIS_MODULE,
-+		.connect = hid_haptic_plugin_connect,
-+		.disconnect = hid_haptic_plugin_disconnect,
-+		.bound = hid_haptic_plugin_bound,
-+	},
-+	.feature_mapping = __hid_haptic_feature_mapping,
-+	.check_pressure_unit = __hid_haptic_check_pressure_unit,
-+	.input_configured = __hid_haptic_input_configured,
-+};
-+module_hid_plugin(haptic, HID_PLUGIN_HAPTIC, &hid_plugin_haptic.hp);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Angela Czubak <aczubak@google.com>");
-+MODULE_AUTHOR("Jonathan Denose <jdenose@google.com>");
-+MODULE_AUTHOR("Rong Zhang <i@rong.moe>");
-+MODULE_DESCRIPTION("HID helpers for Haptics Page");
-diff --git a/drivers/hid/hid-haptic.h b/drivers/hid/hid-haptic.h
-index e39104f75229..0bdb2b1ffc81 100644
---- a/drivers/hid/hid-haptic.h
-+++ b/drivers/hid/hid-haptic.h
-@@ -5,8 +5,13 @@
-  *  Copyright (c) 2021 Angela Czubak <acz@semihalf.com>
-  */
- 
-+#include <linux/compiler.h>
-+#include <linux/container_of.h>
-+#include <linux/err.h>
- #include <linux/hid.h>
- 
-+#include "hid-plugin.h"
-+
- #define HID_HAPTIC_ORDINAL_WAVEFORMNONE 1
- #define HID_HAPTIC_ORDINAL_WAVEFORMSTOP 2
- 
-@@ -51,90 +56,126 @@ struct hid_haptic_device {
- 	u16 release_ordinal;
- 	struct hid_haptic_effect *effect;
- 	struct hid_haptic_effect stop_effect;
-+
-+	const struct hid_plugin_haptic *plugin;
- };
- 
--#if IS_ENABLED(CONFIG_HID_HAPTIC)
--static inline bool hid_haptic_connected_to_input(struct hid_haptic_device *haptic,
--						 struct input_dev *input)
-+struct hid_plugin_haptic {
-+	struct hid_plugin hp;
-+	void (*feature_mapping)(struct hid_device *hdev, struct hid_haptic_device *haptic,
-+				struct hid_field *field, struct hid_usage *usage);
-+	bool (*check_pressure_unit)(struct hid_haptic_device *haptic,
-+				    struct hid_input *hi, struct hid_field *field);
-+	int (*input_configured)(struct hid_device *hdev, struct hid_haptic_device *haptic,
-+				struct hid_input *hi);
-+};
-+
-+static inline struct hid_haptic_device *hid_plugin_to_haptic(struct hid_device *hdev)
- {
-+	return hid_plugin_to_priv(hdev, HID_PLUGIN_HAPTIC);
-+}
-+
-+static inline bool hid_haptic_connected_to_input(struct hid_device *hdev, struct input_dev *input)
-+{
-+	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
-+
-+	if (IS_ERR_OR_NULL(haptic))
-+		return false;
-+
-+	if (!input)
-+		return !IS_ERR_OR_NULL(haptic->input_dev);
-+
- 	return haptic->input_dev == input;
- }
- 
--void hid_haptic_feature_mapping(struct hid_device *hdev,
--				struct hid_haptic_device *haptic,
--				struct hid_field *field, struct hid_usage
--				*usage);
--bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
--				    struct hid_input *hi, struct hid_field *field);
--int hid_haptic_input_mapping(struct hid_device *hdev,
--			     struct hid_haptic_device *haptic,
--			     struct hid_input *hi,
--			     struct hid_field *field, struct hid_usage *usage,
--			     unsigned long **bit, int *max);
--int hid_haptic_input_configured(struct hid_device *hdev,
--				struct hid_haptic_device *haptic,
--				struct hid_input *hi);
--int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *haptic,
--		    struct input_dev *dev);
--void hid_haptic_handle_press_release(struct hid_haptic_device *haptic);
--void hid_haptic_pressure_reset(struct hid_haptic_device *haptic);
--void hid_haptic_pressure_increase(struct hid_haptic_device *haptic,
--				  __s32 pressure);
--#else
--static inline bool hid_haptic_connected_to_input(struct hid_haptic_device *haptic,
--						 struct input_dev *input)
-+static inline struct hid_haptic_device *hid_haptic_connect(struct hid_device *hdev)
- {
--	return false;
-+	return hid_plugin_connect(hdev, HID_PLUGIN_HAPTIC);
- }
- 
--static inline
--void hid_haptic_feature_mapping(struct hid_device *hdev,
--				struct hid_haptic_device *haptic,
--				struct hid_field *field, struct hid_usage
--				*usage)
--{}
--static inline
--bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
--				    struct hid_input *hi, struct hid_field *field)
-+static inline void hid_haptic_disconnect(struct hid_device *hdev)
- {
--	return false;
-+	hid_plugin_disconnect(hdev, HID_PLUGIN_HAPTIC);
- }
--static inline
--int hid_haptic_input_mapping(struct hid_device *hdev,
--			     struct hid_haptic_device *haptic,
--			     struct hid_input *hi,
--			     struct hid_field *field, struct hid_usage *usage,
--			     unsigned long **bit, int *max)
-+
-+static inline void hid_haptic_feature_mapping(struct hid_device *hdev, struct hid_field *field,
-+					      struct hid_usage *usage)
- {
-+	struct hid_haptic_device *haptic;
-+
-+	if ((field->logical & HID_USAGE_PAGE) != HID_UP_HAPTIC &&
-+	    (usage->hid & HID_USAGE_PAGE) != HID_UP_HAPTIC)
-+		return;
-+
-+	haptic = hid_plugin_to_haptic(hdev);
-+	if (unlikely(!haptic))
-+		haptic = hid_haptic_connect(hdev);
-+	if (IS_ERR(haptic))
-+		return;
-+
-+	haptic->plugin->feature_mapping(hdev, haptic, field, usage);
-+}
-+
-+static inline bool hid_haptic_check_pressure_unit(struct hid_device *hdev, struct hid_input *hi,
-+						  struct hid_field *field)
-+{
-+	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
-+
-+	if (IS_ERR_OR_NULL(haptic))
-+		return false;
-+
-+	return haptic->plugin->check_pressure_unit(haptic, hi, field);
-+}
-+
-+static inline int hid_haptic_input_mapping(struct hid_device *hdev, struct hid_input *hi,
-+					   struct hid_field *field, struct hid_usage *usage,
-+					   unsigned long **bit, int *max)
-+{
-+	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
-+
-+	if (IS_ERR_OR_NULL(haptic))
-+		return 0;
-+
-+	if (usage->hid == HID_HP_MANUALTRIGGER) {
-+		haptic->manual_trigger_report = field->report;
-+		/* we don't really want to map these fields */
-+		return -1;
-+	}
-+
- 	return 0;
- }
--static inline
--int hid_haptic_input_configured(struct hid_device *hdev,
--				struct hid_haptic_device *haptic,
--				struct hid_input *hi)
-+
-+static inline int hid_haptic_input_configured(struct hid_device *hdev, struct hid_input *hi)
- {
--	return -EOPNOTSUPP;
-+	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
-+	int ret;
-+
-+	if (IS_ERR_OR_NULL(haptic))
-+		return -EOPNOTSUPP;
-+
-+	ret = haptic->plugin->input_configured(hdev, haptic, hi);
-+	if (ret < 0)
-+		hid_haptic_disconnect(hdev);
-+
-+	return ret;
- }
--static inline
--void hid_haptic_reset(struct hid_device *hdev, struct hid_haptic_device *haptic)
--{}
--static inline
--int hid_haptic_init(struct hid_device *hdev, struct hid_haptic_device *haptic,
--		    struct input_dev *dev)
-+
-+static inline void hid_haptic_pressure_reset(struct hid_device *hdev)
- {
--	return 0;
-+	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
-+
-+	if (IS_ERR_OR_NULL(haptic))
-+		return;
-+
-+	haptic->pressure_sum = 0;
- }
--static inline
--void hid_haptic_handle_press_release(struct hid_haptic_device *haptic) {}
--static inline
--bool hid_haptic_handle_input(struct hid_haptic_device *haptic)
-+
-+static inline void hid_haptic_pressure_increase(struct hid_device *hdev, __s32 pressure)
- {
--	return false;
-+	struct hid_haptic_device *haptic = hid_plugin_to_haptic(hdev);
-+
-+	if (IS_ERR_OR_NULL(haptic))
-+		return;
-+
-+	haptic->pressure_sum += pressure;
- }
--static inline
--void hid_haptic_pressure_reset(struct hid_haptic_device *haptic) {}
--static inline
--void hid_haptic_pressure_increase(struct hid_haptic_device *haptic,
--				  __s32 pressure)
--{}
--#endif
-diff --git a/drivers/hid/hid-input.c b/drivers/hid/hid-input.c
-index 80cdd2f2beff..5c7a69b7f2fa 100644
---- a/drivers/hid/hid-input.c
-+++ b/drivers/hid/hid-input.c
-@@ -21,6 +21,7 @@
- #include <linux/hid-debug.h>
- 
- #include "hid-core.h"
-+#include "hid-haptic.h"
- #include "hid-ids.h"
- 
- #define unk	KEY_UNKNOWN
-@@ -1354,6 +1355,17 @@ static void hidinput_configure_usage(struct hid_input *hidinput, struct hid_fiel
- 		}
- 		break;
- 
-+	case HID_UP_HAPTIC: {
-+		int ret = hid_haptic_input_mapping(device, hidinput, field, usage, &bit, &max);
-+
-+		if (ret > 0)
-+			goto mapped;
-+		if (ret < 0)
-+			goto ignore;
-+
-+		break;
-+	}
-+
- 	case HID_UP_HPVENDOR:	/* Reported on a Dutch layout HP5308 */
- 		set_bit(EV_REP, input->evbit);
- 		switch (usage->hid & HID_USAGE) {
-@@ -2054,6 +2066,8 @@ static void report_features(struct hid_device *hid)
- 					hidinput_setup_battery(hid, HID_FEATURE_REPORT,
- 							       rep->field[i], false);
- 
-+				hid_haptic_feature_mapping(hid, rep->field[i], usage);
-+
- 				if (drv->feature_mapping)
- 					drv->feature_mapping(hid, rep->field[i], usage);
- 			}
-@@ -2346,6 +2360,7 @@ int hidinput_connect(struct hid_device *hid, unsigned int connect_mask)
- 	struct hid_driver *drv = hid->driver;
- 	struct hid_report *report;
- 	struct hid_input *next, *hidinput = NULL;
-+	bool driver_ff, haptic_ff;
- 	unsigned int application;
- 	int i, k;
- 
-@@ -2409,21 +2424,44 @@ int hidinput_connect(struct hid_device *hid, unsigned int connect_mask)
- 
- 	hidinput_change_resolution_multipliers(hid);
- 
-+	/*
-+	 * If the driver manages haptic, honor its choice and do not register
-+	 * any FF device ourselves.
-+	 */
-+	driver_ff = hid_haptic_connected_to_input(hid, NULL) ||
-+		    !(connect_mask & HID_CONNECT_FF);
-+	haptic_ff = !driver_ff && hid_haptic_input_configured(hid, NULL) > 0;
-+
- 	list_for_each_entry_safe(hidinput, next, &hid->inputs, list) {
-+		bool first = list_is_first(&hidinput->list, &hid->inputs);
-+
- 		if (drv->input_configured &&
- 		    drv->input_configured(hid, hidinput))
- 			goto out_unwind;
- 
-+		if (!driver_ff) {
-+			driver_ff = hid_has_ff_input(hid);
-+			if (driver_ff && haptic_ff) {
-+				hid_info(hid, "prefer driver's FF over haptic\n");
-+				haptic_ff = false;
-+			}
-+		}
-+
- 		if (!hidinput_has_been_populated(hidinput)) {
- 			/* no need to register an input device not populated */
- 			hidinput_cleanup_hidinput(hid, hidinput);
- 			continue;
- 		}
- 
--		if (list_is_first(&hidinput->list, &hid->inputs) &&
--		    (connect_mask & HID_CONNECT_FF) && hid->ff_init &&
--		    !hid_has_ff_input(hid))
--			hid->ff_init(hid);
-+		if (first && !driver_ff && hid->ff_init)
-+			driver_ff = !hid->ff_init(hid);
-+
-+		if (haptic_ff && driver_ff) {
-+			hid_info(hid, "prefer PIDFF over haptic\n");
-+			haptic_ff = false;
-+		} else if (haptic_ff) {
-+			haptic_ff = hid_haptic_input_configured(hid, hidinput) > 0;
-+		}
- 
- 		if (input_register_device(hidinput->input))
- 			goto out_unwind;
-diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
-index eaa0b36a9dce..df70b6972052 100644
---- a/drivers/hid/hid-multitouch.c
-+++ b/drivers/hid/hid-multitouch.c
-@@ -173,7 +173,6 @@ struct mt_report_data {
- struct mt_device {
- 	struct mt_class mtclass;	/* our mt device class */
- 	struct timer_list release_timer;	/* to release sticky fingers */
--	struct hid_haptic_device *haptic;	/* haptic related configuration */
- 	struct hid_device *hdev;	/* hid_device we're attached to */
- 	unsigned long mt_io_flags;	/* mt flags (MT_IO_FLAGS_RUNNING) */
- 	unsigned long *active_slots;	/* bitmap of slots with an active
-@@ -604,8 +603,6 @@ static void mt_feature_mapping(struct hid_device *hdev,
- 			mt_get_feature(hdev, field->report);
- 		break;
- 	}
--
--	hid_haptic_feature_mapping(hdev, td->haptic, field, usage);
- }
- 
- static void set_abs(struct input_dev *input, unsigned int code,
-@@ -961,9 +958,7 @@ static int mt_touch_input_mapping(struct hid_device *hdev, struct hid_input *hi,
- 		case HID_DG_TIPPRESSURE:
- 			set_abs(hi->input, ABS_MT_PRESSURE, field,
- 				cls->sn_pressure);
--			td->is_haptic_touchpad =
--				hid_haptic_check_pressure_unit(td->haptic,
--							       hi, field);
-+			td->is_haptic_touchpad = hid_haptic_check_pressure_unit(hdev, hi, field);
- 			MT_STORE_FIELD(p);
- 			return 1;
- 		case HID_DG_SCANTIME:
-@@ -1074,6 +1069,8 @@ static void mt_release_pending_palms(struct mt_device *td,
- static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
- 			  struct input_dev *input)
- {
-+	struct hid_device *hdev = td->hdev;
-+
- 	if (app->quirks & MT_QUIRK_WIN8_PTP_BUTTONS)
- 		input_event(input, EV_KEY, BTN_LEFT, app->left_button_state);
- 
-@@ -1085,8 +1082,8 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
- 
- 	app->num_received = 0;
- 	app->left_button_state = 0;
--	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
--		hid_haptic_pressure_reset(td->haptic);
-+	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, input))
-+		hid_haptic_pressure_reset(hdev);
- }
- 
- static int mt_compute_timestamp(struct mt_application *app, __s32 value)
-@@ -1238,8 +1235,8 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
- 			minor = minor >> 1;
- 		}
- 
--		if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
--			hid_haptic_pressure_increase(td->haptic, *slot->p);
-+		if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, input))
-+			hid_haptic_pressure_increase(hdev, *slot->p);
- 
- 		x = hdev->quirks & HID_QUIRK_X_INVERT ?
- 			input_abs_get_max(input, ABS_MT_POSITION_X) - *slot->x :
-@@ -1441,7 +1438,7 @@ static int mt_touch_input_configured(struct hid_device *hdev,
- 	if (cls->is_indirect)
- 		app->mt_flags |= INPUT_MT_POINTER;
- 
--	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
-+	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, input))
- 		app->mt_flags |= INPUT_MT_TOTAL_FORCE;
- 
- 	if (app->quirks & MT_QUIRK_NOT_SEEN_MEANS_UP)
-@@ -1490,7 +1487,6 @@ static int mt_input_mapping(struct hid_device *hdev, struct hid_input *hi,
- 	struct mt_device *td = hid_get_drvdata(hdev);
- 	struct mt_application *application;
- 	struct mt_report_data *rdata;
--	int ret;
- 
- 	rdata = mt_find_report_data(td, field->report);
- 	if (!rdata) {
-@@ -1553,11 +1549,6 @@ static int mt_input_mapping(struct hid_device *hdev, struct hid_input *hi,
- 	if (field->physical == HID_DG_STYLUS)
- 		hi->application = HID_DG_STYLUS;
- 
--	ret = hid_haptic_input_mapping(hdev, td->haptic, hi, field, usage, bit,
--				       max);
--	if (ret != 0)
--		return ret;
--
- 	/* let hid-core decide for the others */
- 	return 0;
- }
-@@ -1954,8 +1945,8 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
- 	struct hid_report *report;
- 	int ret;
- 
--	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, hi->input))
--		td->is_haptic_touchpad = !hid_haptic_input_configured(hdev, td->haptic, hi);
-+	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(hdev, hi->input))
-+		td->is_haptic_touchpad = !hid_haptic_input_configured(hdev, hi);
- 
- 	list_for_each_entry(report, &hi->reports, hidinput_list) {
- 		rdata = mt_find_report_data(td, report);
-@@ -2125,11 +2116,7 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 		dev_err(&hdev->dev, "cannot allocate multitouch data\n");
- 		return -ENOMEM;
- 	}
--	td->haptic = devm_kzalloc_obj(&hdev->dev, *(td->haptic));
--	if (!td->haptic)
--		return -ENOMEM;
- 
--	td->haptic->hdev = hdev;
- 	td->hdev = hdev;
- 	td->mtclass = *mtclass;
- 	td->inputmode_value = MT_INPUTMODE_TOUCHSCREEN;
-@@ -2198,9 +2185,6 @@ static int mt_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 
- 	mt_set_modes(hdev, HID_LATENCY_NORMAL, TOUCHPAD_REPORT_ALL);
- 
--	if (!td->is_haptic_touchpad)
--		devm_kfree(&hdev->dev, td->haptic);
--
- 	return 0;
- }
- 
-diff --git a/drivers/hid/hid-plugin.c b/drivers/hid/hid-plugin.c
-index 33f34f1e35fd..84d1b991632f 100644
---- a/drivers/hid/hid-plugin.c
-+++ b/drivers/hid/hid-plugin.c
-@@ -26,6 +26,9 @@
- #include "hid-plugin.h"
- 
- static const char * const hid_plugin_mod_names[NR_HID_PLUGINS] = {
-+#if IS_MODULE(CONFIG_HID_HAPTIC)
-+	[HID_PLUGIN_HAPTIC] = "hid-haptic",
-+#endif
- };
- 
- static const struct hid_plugin __rcu *hid_plugins[NR_HID_PLUGINS];
-diff --git a/include/linux/hid.h b/include/linux/hid.h
-index df5143c23364..4ea9cb4b49f9 100644
---- a/include/linux/hid.h
-+++ b/include/linux/hid.h
-@@ -676,6 +676,12 @@ struct hid_ll_driver;
- enum hid_plugin_id {
- 	HID_PLUGIN_DISABLED	= -1,
- 
-+#if IS_ENABLED(CONFIG_HID_HAPTIC)
-+	HID_PLUGIN_HAPTIC,
-+#else
-+#define HID_PLUGIN_HAPTIC	HID_PLUGIN_DISABLED
-+#endif
-+
- 	NR_HID_PLUGINS,
- };
- 
-
--- 
-2.55.0
-
+> Also if we start forking such inline vs global now it won't scale.
+> resolve_btfid, sysfs, build system even packaing would need
+> to be aware of such things.
+> Then CI test matrix and kconfig multipliers
+> I'd rather rename vmlinux.inline to .extra of whatever name
+> and keep adding all future things to it.
+>
+>
+>>> Also drop DATASECs. kallsyms has the addresses.
+>>> Without the offsets there is nothing to dedup, nothing overlaps, and
+>>> kallsyms can stay where it is.
+>>
+>> for static globals name is not unique, so having offset/address would
+>> allow to disambiguate them, no?
+>
+> idead of encoding file/CU in BTF makes sense to me.
+>
+> I mainly didn't like datasec because of dedup special cases.
+> If you feel dedup concerns are overblown, then sure.
+>
+> but vmlinux.global, vmlinux.macros (I'd love if we could store
+> #defines into BTF somehow), and all other future BTF extensions
+> for debugging and for userspace should go into one.
