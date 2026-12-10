@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796910688;
-	b=Ndnw4Qm8OE0xOY1HQGUoZssihz7wp9s3XZX1/HW52HTdk8uMlFkCUxPXWqmsMDN6JiBH
-	 0R8NR8ScKcZdbBmX+5JRj7qhTBgjDjEqFoloeY+bdvOaJuOmjxg8eSOgt4X/ZWpe3Qbti
-	 gbNAmIXaqjjGpVWcfUC/1GKyw/1I8HSLc+YFiocvXWw7TsvSiTM4zE/2XVLpF3Hw3s+4n
-	 /GZUDB8JyXhCK5gBN+SF4ATHOZZmkbFtndZTeTTXluQuyoYhk597bSOIzESLi7mFRLD2K
-	 TK3ZRbASWsS4USQovSqrdwXnJ8b5WbfPe8K0Lj+mdasCgp3CgkDpPNtR441XldqjeXg==
+	b=3P/agk2iFK1sSjQ2Et8ixgy4n1gbywmaJr6MflY19b+fQ07YsGip3g8jS/P+1WwGlQ1t
+	 0ezJQRHId7I9RMSctMiO4xTNTVaLAvYRhbEaWlOu0FD15GKUZxhK2Xafd+FgVOYavqJfw
+	 9ofeu3IZgaNMfRb1nk1JeBgO0riHquI5IVwQMsBckeT0dWm1APb4LJNmYVLIX809tRIeT
+	 99k5qMyfhuPlnSYMbSUwtpzHjOd+ZVFhfxx3B5QYDvQIK494+r9+p6Axb9HfIgbKBxRcT
+	 jm+0535fcG2n1Q+CrgKTA6gnzGMJLENZ0l+sWQB8mTHceKcUA1Tu+U/z6kkRHn/VOmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796910688;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ygBOy/v2KUIlh9h0P/JvuIgktIviEIVMrxkD0JPIWww=;
-	b=JS6zJ2QAuVl7HbrU/WPfq5IJ/8Twk+cS+mpfTVIowf0a/nHbquWh16fCAR4PQ1didz2E
-	 paw3BozPuypN9zn7rnN9n/2cfUfgWRmKXsOd/22eiBW3pOWRw2+qoeGZ5fpF2IzU45M0r
-	 l2hRAagDBB6OEKXkREHcMTUJzjkV/xm2IRvQdWGBkdw2nKiw7Mut6SOF0egKgSn3YjFdb
-	 27RP4PQa+ooXTrXrC7usKTQiWgt3sK/PzpVylJVHWqkezObBSCPUZEOY+qTcEBG5zEkdK
-	 wvQFyKJXdL6bFI1kFTzm+uCqw8zAWCOkxXoYVOe/AOAX0Y2kIPU25BpBg3kYbS5FBww==
+	bh=bVESzYr/XN9s/smVcf/djtRZTrMiJ/R4xQC+5D0VG24=;
+	b=40PjKvqCAI3dE04QKWkoiHxNJtbvt3KgzmK8iZUJ4PEDKCD6BRyhfwOLn4T8G5Kmj6NU
+	 CnPJ0gN0BbG7xbff/NQm2UMiWPeCh+BAN7JS7xvR/NATzZqgwBc8f1zT2hSeskRv8ccn1
+	 tgLtG7hRzBl9ZvKckRiujY55ssPlwim6dvLfMIbllSCMNJW9rDheg9g16F/KY8zRClRyC
+	 rAH60HjKNNDRZMN5+jU7CIiRlEJOvVUeqyx8aZ1Z5e/1Cvj2K2FL6m7GqwhY7ZtF7W7Oc
+	 0ytnY8lnS5RRxz6carC705oFq7Nae+z2rZQb5X1DjU3uKFz9UejI/GXo8Ao+p66Pfig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="rJbwZq/L";
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vccEAvq2;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88970606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88970606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32AF4606A69F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32AF4606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=rJbwZq/L
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=vccEAvq2
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796910682; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=ygBOy/v2KUIlh9h0P/JvuIgktIviEIVMrxkD0JPIWww=;
-	b=rJbwZq/L2UgrDjtKnxhXaXIMZDVrrZ1s+4B8smCgTQG2a/FudevZXRCTORpOGwwcRXOPgTIYWkpM7lDbk7c8aDHcVZUWRrHghFm6DSixD+SCnotM5Bi2DEWuGG4g7nos8sz3FBIj9apzYaiTnHnsbzpNohXGxX0Opf5g2ytvxtg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=28;SR=0;TI=SMTPD_---0XGwpMq2_1796910678;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMq2_1796910678 cluster:ay36)
+	t=1796910685; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=bVESzYr/XN9s/smVcf/djtRZTrMiJ/R4xQC+5D0VG24=;
+	b=vccEAvq2d6lDrCmVa+/8cc9GGOGgNfMtBd6JYFn8bCAmBJMfGPjmkaszQZeEku1PoBH5J+Z6++baq+PAdiRwgM8L79CZKAsEYdXYsq/8oiqSjQF2SEEKNgWdgki66BV5A2MqidHJWslNnb61XaJpcEWQHg970jgA8GpKYug5fME=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=29;SR=0;TI=SMTPD_---0XGwpMqp_1796910681;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XGwpMqp_1796910681 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 10 Dec 2026 21:51:19 +0800
+          Thu, 10 Dec 2026 21:51:22 +0800
 From: fangyu.yu@linux.alibaba.com
 To: tomasz.jeznach@linux.dev,
 	joro@8bytes.org,
@@ -70,10 +70,11 @@ Cc: fangyu.yu@linux.alibaba.com,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
-	kvm-riscv@lists.infradead.org
-Subject: [PATCH v8 07/10] iommu/riscv: Add domain_alloc_paging_flags for second-stage domain
-Date: Thu, 10 Dec 2026 21:50:56 +0800
-Message-Id: <20261210135059.47699-8-fangyu.yu@linux.alibaba.com>
+	kvm-riscv@lists.infradead.org,
+	Nutty Liu <nutty.liu@hotmail.com>
+Subject: [PATCH v8 09/10] iommu/riscv: Add dirty tracking support for second-stage domains
+Date: Thu, 10 Dec 2026 21:50:58 +0800
+Message-Id: <20261210135059.47699-10-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
 References: <20261210135059.47699-1-fangyu.yu@linux.alibaba.com>
@@ -90,176 +91,127 @@ Content-Transfer-Encoding: 8bit
 
 From: Fangyu Yu <fangyu.yu@linux.alibaba.com>
 
-Replace .domain_alloc_paging with .domain_alloc_paging_flags so callers
-can pass allocation flags to select the appropriate page-table type.
+Add hardware dirty tracking support for second-stage (iohgatp) domains
+used in KVM VFIO device pass-through.
 
-When IOMMU_HWPT_ALLOC_NEST_PARENT or IOMMU_HWPT_ALLOC_DIRTY_TRACKING is
-set in @flags, allocate a second-stage (iohgatp) domain.
+The RISC-V IOMMU can automatically set the dirty bit in PTEs on write
+access when DC.tc.GADE is set and the hardware has AMO_HWAD capability.
+Wire this up to the iommufd dirty tracking interface:
 
-When @flags is 0 the behaviour is identical to the previous
-domain_alloc_paging: first-stage (iosatp) domain.
+  - riscv_iommu_set_dirty_tracking(): Return success without toggling GADE.
+
+  - riscv_iommu_dirty_ops: Exposes set_dirty_tracking and the generic
+    page-table read_and_clear_dirty via IOMMU_PT_DIRTY_OPS(riscv_64).
+
+  - domain_alloc_paging_flags: Assigns dirty_ops to second-stage domains
+    when IOMMU_HWPT_ALLOC_DIRTY_TRACKING is requested.
+
+  - riscv_iommu_capable: Reports IOMMU_CAP_DIRTY_TRACKING when
+    AMO_HWAD is present.
+
+Select IOMMUFD_DRIVER when IOMMUFD is enabled so the generic page-table
+code can return the dirty bitmap to userspace.
 
 Signed-off-by: Fangyu Yu <fangyu.yu@linux.alibaba.com>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
 ---
- drivers/iommu/riscv/iommu.c | 107 ++++++++++++++++++++++++++++--------
- 1 file changed, 84 insertions(+), 23 deletions(-)
+ drivers/iommu/riscv/Kconfig |  1 +
+ drivers/iommu/riscv/iommu.c | 32 ++++++++++++++++++++++++++++++--
+ 2 files changed, 31 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/iommu/riscv/Kconfig b/drivers/iommu/riscv/Kconfig
+index b86e5ab94183..71f7168d3f16 100644
+--- a/drivers/iommu/riscv/Kconfig
++++ b/drivers/iommu/riscv/Kconfig
+@@ -10,6 +10,7 @@ config RISCV_IOMMU
+ 	select GENERIC_PT
+ 	select IOMMU_PT
+ 	select IOMMU_PT_RISCV64
++	select IOMMUFD_DRIVER if IOMMUFD
+ 	help
+ 	  Support for implementations of the RISC-V IOMMU architecture that
+ 	  complements the RISC-V MMU capabilities, providing similar address
 diff --git a/drivers/iommu/riscv/iommu.c b/drivers/iommu/riscv/iommu.c
-index 5546dfcd976c..61dfde11ba13 100644
+index b3f05dfdf278..ff1043afe973 100644
 --- a/drivers/iommu/riscv/iommu.c
 +++ b/drivers/iommu/riscv/iommu.c
-@@ -1381,25 +1381,74 @@ static const struct iommu_domain_ops riscv_iommu_paging_domain_ops = {
- 	.flush_iotlb_all = riscv_iommu_iotlb_flush_all,
- };
+@@ -1350,6 +1350,10 @@ static int riscv_iommu_attach_paging_domain(struct iommu_domain *iommu_domain,
+ 	if (domain->gscid) {
+ 		if (!riscv_iommu_iohgatp_supported(iommu, pt_info.iohgatp_mode))
+ 			return -EINVAL;
++		/* Dirty tracking requires AMO_HWAD on every attached IOMMU */
++		if (iommu_domain->dirty_ops &&
++		    !(iommu->caps & RISCV_IOMMU_CAPABILITIES_AMO_HWAD))
++			return -EINVAL;
  
--static struct iommu_domain *riscv_iommu_alloc_paging_domain(struct device *dev)
-+static int riscv_iommu_init_domain_s1(struct device *dev,
-+				      struct riscv_iommu_domain *domain,
-+				      struct pt_iommu_riscv_64_cfg *cfg)
- {
--	struct pt_iommu_riscv_64_cfg cfg = {};
--	struct riscv_iommu_domain *domain;
--	struct riscv_iommu_device *iommu;
--	int ret;
-+	struct riscv_iommu_device *iommu = dev_to_iommu(dev);
- 
--	iommu = dev_to_iommu(dev);
-+	cfg->common.features |= BIT(PT_FEAT_SIGN_EXTEND);
- 	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV57) {
--		cfg.common.hw_max_vasz_lg2 = 57;
-+		cfg->common.hw_max_vasz_lg2 = 57;
- 	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV48) {
--		cfg.common.hw_max_vasz_lg2 = 48;
-+		cfg->common.hw_max_vasz_lg2 = 48;
- 	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV39) {
--		cfg.common.hw_max_vasz_lg2 = 39;
-+		cfg->common.hw_max_vasz_lg2 = 39;
- 	} else {
- 		dev_err(dev, "cannot find supported page table mode\n");
--		return ERR_PTR(-ENODEV);
-+		return -ENODEV;
- 	}
--	cfg.common.hw_max_oasz_lg2 = 56;
-+
-+	domain->pscid = ida_alloc_range(&riscv_iommu_pscids, 1,
-+					RISCV_IOMMU_MAX_PSCID, GFP_KERNEL);
-+	if (domain->pscid < 0)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Second-stage (iohgatp) page table for KVM VFIO device pass-through and dirty
-+ * tracking. The GPA space is 2 bits wider than the corresponding first-stage VA
-+ * space (x4 root page table), so hw_max_vasz_lg2 values are 41/50/59.
-+ */
-+static int riscv_iommu_init_domain_s2(struct device *dev,
-+				      struct riscv_iommu_domain *domain,
-+				      struct pt_iommu_riscv_64_cfg *cfg)
-+{
-+	struct riscv_iommu_device *iommu = dev_to_iommu(dev);
-+
-+	cfg->common.features |= BIT(PT_FEAT_RISCV_S2);
-+	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV57X4) {
-+		cfg->common.hw_max_vasz_lg2 = 59;
-+	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV48X4) {
-+		cfg->common.hw_max_vasz_lg2 = 50;
-+	} else if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SV39X4) {
-+		cfg->common.hw_max_vasz_lg2 = 41;
-+	} else {
-+		dev_err(dev, "cannot find supported page table mode\n");
-+		return -ENODEV;
-+	}
-+
-+	domain->gscid = ida_alloc_range(&riscv_iommu_gscids, 1,
-+					RISCV_IOMMU_MAX_GSCID, GFP_KERNEL);
-+	if (domain->gscid < 0)
-+		return -ENOMEM;
-+
-+	return 0;
-+}
-+
-+static struct iommu_domain *
-+riscv_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
-+				      const struct iommu_user_data *user_data)
-+{
-+	struct pt_iommu_riscv_64_cfg cfg = {};
-+	struct riscv_iommu_domain *domain;
-+	struct riscv_iommu_device *iommu;
-+	int ret;
-+
-+	if (user_data)
-+		return ERR_PTR(-EOPNOTSUPP);
- 
- 	domain = kzalloc_obj(*domain);
- 	if (!domain)
-@@ -1407,12 +1456,13 @@ static struct iommu_domain *riscv_iommu_alloc_paging_domain(struct device *dev)
- 
- 	INIT_LIST_HEAD_RCU(&domain->bonds);
- 	spin_lock_init(&domain->lock);
-+	iommu = dev_to_iommu(dev);
-+	cfg.common.hw_max_oasz_lg2 = 56;
- 	/*
- 	 * 6.4 IOMMU capabilities [..] IOMMU implementations must support the
- 	 * Svnapot standard extension for NAPOT Translation Contiguity.
- 	 */
--	cfg.common.features = BIT(PT_FEAT_SIGN_EXTEND) |
--			      BIT(PT_FEAT_FLUSH_RANGE) |
-+	cfg.common.features = BIT(PT_FEAT_FLUSH_RANGE) |
- 			      BIT(PT_FEAT_RISCV_SVNAPOT_64K) |
- 			      BIT(PT_FEAT_DETAILED_GATHER);
- 	if (iommu->caps & RISCV_IOMMU_CAPABILITIES_SVPBMT)
-@@ -1420,19 +1470,30 @@ static struct iommu_domain *riscv_iommu_alloc_paging_domain(struct device *dev)
- 	domain->riscvpt.iommu.nid = dev_to_node(iommu->dev);
- 	domain->domain.ops = &riscv_iommu_paging_domain_ops;
- 
--	domain->pscid = ida_alloc_range(&riscv_iommu_pscids, 1,
--					RISCV_IOMMU_MAX_PSCID, GFP_KERNEL);
--	if (domain->pscid < 0) {
--		riscv_iommu_free_paging_domain(&domain->domain);
--		return ERR_PTR(-ENOMEM);
-+	switch (flags) {
-+	case 0:
-+		ret = riscv_iommu_init_domain_s1(dev, domain, &cfg);
-+		break;
-+	case IOMMU_HWPT_ALLOC_NEST_PARENT:
-+	case IOMMU_HWPT_ALLOC_DIRTY_TRACKING:
-+	case IOMMU_HWPT_ALLOC_DIRTY_TRACKING | IOMMU_HWPT_ALLOC_NEST_PARENT:
-+		ret = riscv_iommu_init_domain_s2(dev, domain, &cfg);
-+		break;
-+	default:
-+		ret = -EOPNOTSUPP;
-+		break;
- 	}
-+	if (ret)
-+		goto err_free;
- 
- 	ret = pt_iommu_riscv_64_init(&domain->riscvpt, &cfg, GFP_KERNEL);
--	if (ret) {
--		riscv_iommu_free_paging_domain(&domain->domain);
--		return ERR_PTR(ret);
--	}
-+	if (ret)
-+		goto err_free;
- 	return &domain->domain;
-+
-+err_free:
-+	riscv_iommu_free_paging_domain(&domain->domain);
-+	return ERR_PTR(ret);
+ 		dc.iohgatp =
+ 			FIELD_PREP(RISCV_IOMMU_DC_IOHGATP_MODE, pt_info.iohgatp_mode) |
+@@ -1377,6 +1381,21 @@ static int riscv_iommu_attach_paging_domain(struct iommu_domain *iommu_domain,
+ 	return 0;
  }
  
- static int riscv_iommu_attach_blocking_domain(struct iommu_domain *iommu_domain,
-@@ -1567,7 +1628,7 @@ static const struct iommu_ops riscv_iommu_ops = {
- 	.identity_domain = &riscv_iommu_identity_domain,
- 	.blocked_domain = &riscv_iommu_blocking_domain,
- 	.release_domain = &riscv_iommu_blocking_domain,
--	.domain_alloc_paging = riscv_iommu_alloc_paging_domain,
-+	.domain_alloc_paging_flags = riscv_iommu_domain_alloc_paging_flags,
- 	.device_group = riscv_iommu_device_group,
- 	.probe_device = riscv_iommu_probe_device,
- 	.release_device	= riscv_iommu_release_device,
++static int riscv_iommu_set_dirty_tracking(struct iommu_domain *iommu_domain,
++					  bool enable)
++{
++	/*
++	 * Always enabled and the dirty bitmap is cleared prior to
++	 * set_dirty_tracking().
++	 */
++	return 0;
++}
++
++static const struct iommu_dirty_ops riscv_iommu_dirty_ops = {
++	IOMMU_PT_DIRTY_OPS(riscv_64),
++	.set_dirty_tracking = riscv_iommu_set_dirty_tracking,
++};
++
+ static const struct iommu_domain_ops riscv_iommu_paging_domain_ops = {
+ 	IOMMU_PT_DOMAIN_OPS(riscv_64),
+ 	.attach_dev = riscv_iommu_attach_paging_domain,
+@@ -1418,7 +1437,8 @@ static int riscv_iommu_init_domain_s1(struct device *dev,
+  */
+ static int riscv_iommu_init_domain_s2(struct device *dev,
+ 				      struct riscv_iommu_domain *domain,
+-				      struct pt_iommu_riscv_64_cfg *cfg)
++				      struct pt_iommu_riscv_64_cfg *cfg,
++				      u32 flags)
+ {
+ 	struct riscv_iommu_device *iommu = dev_to_iommu(dev);
+ 
+@@ -1439,6 +1459,10 @@ static int riscv_iommu_init_domain_s2(struct device *dev,
+ 	if (domain->gscid < 0)
+ 		return -ENOMEM;
+ 
++	/* AMO_HWAD is checked by iommufd via IOMMU_CAP_DIRTY_TRACKING */
++	if (flags & IOMMU_HWPT_ALLOC_DIRTY_TRACKING)
++		domain->domain.dirty_ops = &riscv_iommu_dirty_ops;
++
+ 	return 0;
+ }
+ 
+@@ -1481,7 +1505,7 @@ riscv_iommu_domain_alloc_paging_flags(struct device *dev, u32 flags,
+ 	case IOMMU_HWPT_ALLOC_NEST_PARENT:
+ 	case IOMMU_HWPT_ALLOC_DIRTY_TRACKING:
+ 	case IOMMU_HWPT_ALLOC_DIRTY_TRACKING | IOMMU_HWPT_ALLOC_NEST_PARENT:
+-		ret = riscv_iommu_init_domain_s2(dev, domain, &cfg);
++		ret = riscv_iommu_init_domain_s2(dev, domain, &cfg, flags);
+ 		break;
+ 	default:
+ 		ret = -EOPNOTSUPP;
+@@ -1559,9 +1583,13 @@ static struct iommu_group *riscv_iommu_device_group(struct device *dev)
+ 
+ static bool riscv_iommu_capable(struct device *dev, enum iommu_cap cap)
+ {
++	struct riscv_iommu_device *iommu = dev_to_iommu(dev);
++
+ 	switch (cap) {
+ 	case IOMMU_CAP_CACHE_COHERENCY:
+ 		return dev_is_dma_coherent(dev);
++	case IOMMU_CAP_DIRTY_TRACKING:
++		return !!(iommu->caps & RISCV_IOMMU_CAPABILITIES_AMO_HWAD);
+ 	default:
+ 		return false;
+ 	}
 -- 
 2.50.1
 
