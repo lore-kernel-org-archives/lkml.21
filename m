@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892857;
-	b=2GvGDherMIk8XiS8RhQVhB8DBxJrTXJ3EyPERdjnrUpak+PppgMmnLUI0TwkWfyPYUGL
-	 evDoQWXb5fhhbdnI/Vlxnf4Vrdbt7MGAPrmreId5Y2JEtnXRWWs0lesM3Xwq763ZMXf29
-	 scZQqcZf9EoQVPrwbRfu0zb5AvLeT1R2dbTAe8yXzDNRrBdxV5eyfuOlETUnfae1nfAHF
-	 qwj2Y4JPyLKtlSO+PAzItuLFIj772NpGmAbhPRKjZfpBX/NEaWmj4z9CUwFO3d5nOiSLT
-	 6b6LMxYNLOM3yNamkEtt9ytoxGOznamFF23igIwL1bdxENWmFtDVqinjI5ELZq7IcIA==
+	t=1796892860;
+	b=nsNrZ/vaf155Y2GR7C18xHkzZyiJfA3btrrHm1XPAjcYslBvJnuk6WZ+K1TQcIO7Earp
+	 xfk5JVBoXVsPknwEp4hkH3XRney0EYZ+TUsJ1Xmsdpwld8+uATNDhJ3h3azzE2GP0gJPs
+	 DL6Gl2rNaR/EuFbbdofU9VozLcpWeQC4wDCLI6IWIpiekkcx9yPh3YgeoZbVyiB4kGv5K
+	 +OS9IFi1HxnqFK35TZt3Xlte882zjbN7JN+lG68l0pMD7aalghqzj1OkRHO3PcHlkhIZE
+	 tGACopy7eTjcbI+9MileshD7tI3b4C24dzD9uU5VAPAU27wkOxwsMqMyNXcl4NL8KmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892860;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=U7Zvx0CE8svkPC0VgcD4QvZF5Trlaf87m3YT8XeKWtA=;
-	b=b0Fy2Q+XyiIJbH7H450rf9DVeRVuJxb/lDeN+QgFSmR3W8QIuSxEVzfe7HY0RlTrUoqi
-	 puNx7RmGIMwySVyQvjk8JsKkVXJJJf73Wj5rkV1bQRVN9pXjzXtq2l02DVRjqHfTIwp/f
-	 KsI/VRTO/o27yWCZgkVO6z1J9UGLNj+fg8b8mWGb6Nh21h/VAgCWwsh3sX9vsSwupQNXQ
-	 +0zxuU8iNOMdHbzeDfLMVAhIsFon2O8MQ5lA4PAEbOF9oG85CikQm4Dy4V/3tNxXUfG0K
-	 ekxadCA+T70QVwT8y8keR4d31LArci8iyey7Mh9qWeRpZidaSaZ1xqcHWMwoGqW0Y4w==
+	bh=CM4hXRxvMpRkUbP7zk5p+HPO6dOH/UPwPtfvfApsLxg=;
+	b=F7OaEv8dJhO9sOUYA5llEkusAx8pEYTuF3XsCxC4jAENQSQAiKF/ffxTvxVDmN0Qbz9L
+	 3oocN5DTWottyS+7iBxHnhDLUV1JKmPJLsLaVES41KcwrMQo+YaO/hNNaPpSMucpPnWYQ
+	 H2+rNjq6EvWlXxCljbn6IDBetAGFmKF9Gy40FuXFlYULiIHITxgornRXTMGbx/Bo/euUt
+	 YMoop+c3OUEE9aOB9lbSnczWXBoMkpcbSscA7YYeM6K0KH8jQ0M9rLipIv6spuEvoVbni
+	 3241BdzJOBtaI7WWWxDQ30wz2oX1kvJSBSb0JWQ2mxJRuV1CPl8rcms31s8s7evmE3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egm1X3GE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCyuSvM4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79B1606A31A;
-	Thu, 10 Dec 2026 08:54:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B4B606A6AE;
+	Thu, 10 Dec 2026 08:54:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egm1X3GE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8CA11F0092B;
-	Thu, 10 Dec 2026 08:54:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oCyuSvM4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1204B1F00A06;
+	Thu, 10 Dec 2026 08:54:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892857;
-	bh=U7Zvx0CE8svkPC0VgcD4QvZF5Trlaf87m3YT8XeKWtA=;
+	s=k20260515; t=1796892860;
+	bh=CM4hXRxvMpRkUbP7zk5p+HPO6dOH/UPwPtfvfApsLxg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=egm1X3GEzROHbX6h1k5jcLk4iIKXEjED7+I2xr6vobesMwcUmxFnXU9kBxGhI5oIH
-	 jZBzUy2qk6PeDLcOkNU+Yve6xGhk0DBnJ1XhDiCSZXM4tXzmqOQaIMLS9NyW2oiNta
-	 w8jpzdKYsB+CTqLXr1La9X2x79fEB/15Mk6ZxxAWow5oEiFPpu7qqtfMlPqCBhZCL+
-	 zyfDsvkIRAvuYlMSoAMPJmH7bbJRry8X0A/b7e3AXHLV4Up1VJhlOSX+sQfDrjEgMH
-	 BBpJlfD0/yrCb5/ZoG77K/vf1sKeWbKWlLu/RwGoah+3Zy5ElzZwVtqGfUFXLHGF4c
-	 dBjp3i7QxKMAw==
+	b=oCyuSvM49Bl6En9CR1PIXEQb2G3Zyw94wNyxJAyEPxQ6OmOyfThErPvLS/IiNYeg6
+	 dRY+kv3bTJukRg8ajLijl4mvuII20aW6O5+BtDW854hCBbthWOkY+IMeCyOfBXdPiu
+	 3WUvaZaOrixbXbIWZsuW+ZcFPk8jkyT7+a1JYnRqNZfIMwbsB3YjcIiXmLjQsh/uVy
+	 scu0VUiHALeNnb46sjpyW8R5X3huHpqRXigtkIeWYlEF0S05An5wG9iUXSHbwu64PP
+	 R8DjBR/VwuwLTtBeTCdsH7rXmUIqScIta8mZCDaMThmD0/cO5t6fKCBX7Os4+jl1wX
+	 S8xhYmGAV8etQ==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/md-llbitmap: allow larger bitmap chunks on resize
-Date: Thu, 10 Dec 2026 16:53:39 +0800
-Message-ID: <20261210085356.413116-9-yukuai@kernel.org>
+Subject: [PATCH] md/raid5: skip llbitmap unwritten reshape ranges
+Date: Thu, 10 Dec 2026 16:53:40 +0800
+Message-ID: <20261210085356.413116-10-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,122 +65,182 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-Growing a RAID1 from 4 GiB to the maximum size of its 10 GiB members can
-require increasing the llbitmap chunk size from 64 KiB to 128 KiB. The
-chunk calculation already finds this geometry, but llbitmap_resize()
-rejects any chunk-size change outside a reshape with -EOPNOTSUPP.
+llbitmap can identify regions that have never contained user data. Normal
+resync and recovery can skip those regions, but reshape cannot use the
+generic bitmap skip hook because the personality must still advance its
+own reshape cursor and checkpoint the bitmap using the old and new
+geometries.
 
-Allow a size-only resize to increase the chunk size by merging the old
-entries into their new positions before committing the new geometry.
-Larger chunks make a forward, in-place merge safe because no destination
-overwrites an unread source. Initialize entries beyond the old coverage
-as unwritten, and update both the chunk size and the shift used by I/O.
+Teach llbitmap to report whether a reshape range is BitUnwritten in both
+the previous and target geometries. RAID5 can then skip submitting expand
+stripes for those ranges while advancing conf->reshape_progress itself.
 
-Preserve pending synchronization when merging entries. For RAID456,
-conservatively require synchronization when source states differ or a
-written entry also covers newly exposed space, since a size-only resize
-does not generate parity for unwritten regions as a reshape does.
-
-Keep rejecting smaller bitmap chunks, which would require expanding the
-old entries rather than merging them.
+Keep the fast path conservative: only forward, non-degraded reshape is
+skipped, and the range must be unwritten in both mappings. Report the
+range as skipped so md_do_sync() advances past it without charging the
+speed limiter for data that was not moved.
 
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/md-llbitmap.c | 51 ++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 49 insertions(+), 2 deletions(-)
+ drivers/md/md-bitmap.h   |  2 ++
+ drivers/md/md-llbitmap.c | 57 ++++++++++++++++++++++++++++++++++++++++
+ drivers/md/raid5.c       | 18 +++++++++++++
+ 3 files changed, 77 insertions(+)
 
+diff --git a/drivers/md/md-bitmap.h b/drivers/md/md-bitmap.h
+index b69c78174f02..dc96d3f37c85 100644
+--- a/drivers/md/md-bitmap.h
++++ b/drivers/md/md-bitmap.h
+@@ -101,10 +101,12 @@ struct bitmap_operations {
+ 			      bool discard);
+ 	void (*reshape_finish)(struct mddev *mddev);
+ 	int (*reshape_can_start)(struct mddev *mddev);
+ 	void (*reshape_mark)(struct mddev *mddev, sector_t old_pos,
+ 			     sector_t new_pos);
++	bool (*reshape_can_skip)(struct mddev *mddev, sector_t old_pos,
++				 sector_t new_pos);
+ 	void (*unplug)(struct mddev *mddev, bool sync);
+ 	void (*daemon_work)(struct mddev *mddev);
+ 
+ 	void (*start_behind_write)(struct mddev *mddev);
+ 	void (*end_behind_write)(struct mddev *mddev);
 diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
-index ff9cec0dd09f..3abf7d467bce 100644
+index 3abf7d467bce..9ad3119621e5 100644
 --- a/drivers/md/md-llbitmap.c
 +++ b/drivers/md/md-llbitmap.c
-@@ -1439,10 +1439,52 @@ static int llbitmap_create(struct mddev *mddev)
+@@ -1012,10 +1012,45 @@ static bool llbitmap_has_sync_work(struct llbitmap *llbitmap)
  	}
  
- 	return ret;
+ 	return false;
  }
  
-+static void llbitmap_resize_merge(struct llbitmap *llbitmap,
-+				  unsigned long chunksize, unsigned long chunks)
++static bool llbitmap_range_unwritten(struct llbitmap *llbitmap,
++				     sector_t start, sector_t end,
++				     bool previous)
 +{
-+	unsigned long ratio = chunksize / llbitmap->chunksize;
++	unsigned long chunksize = previous ? llbitmap->chunksize :
++					      llbitmap->reshape_chunksize;
++	sector_t offset = start;
++	unsigned long sectors;
 +	unsigned long chunk;
-+	bool level_456 = raid_is_456(llbitmap->mddev);
++	unsigned long last;
 +
-+	/*
-+	 * Larger chunks allow forward compaction without overwriting unread
-+	 * source entries. Destinations beyond the old coverage stay unwritten.
-+	 */
-+	for (chunk = 0; chunk < chunks; chunk++) {
-+		unsigned long first = chunk * ratio;
-+		unsigned long end = min(first + ratio, llbitmap->chunks);
-+		unsigned long source;
-+		enum llbitmap_state state = BitUnwritten;
++	if (start >= end)
++		return true;
++	if (end - start > ULONG_MAX)
++		return false;
 +
-+		for (source = first; source < end; source++) {
-+			enum llbitmap_state next = llbitmap_read(llbitmap, source);
++	sectors = end - start;
++	llbitmap_map_layout(llbitmap, &offset, &sectors, previous);
++	if (!sectors)
++		return true;
 +
-+			/* Preserve pending resync across the geometry change. */
-+			if (next == BitSyncing || next == BitNeedSyncUnwritten ||
-+			    next == BitSyncingUnwritten)
-+				next = BitNeedSync;
-+			/*
-+			 * Unlike a reshape, resizing does not initialize unwritten
-+			 * parity, so mixed parity states need resynchronization.
-+			 */
-+			if (source == first)
-+				state = next;
-+			else if (state != next)
-+				state = level_456 ? BitNeedSync :
-+					llbitmap_rmerge_state(llbitmap, state, next);
-+		}
-+		/* A merged written chunk may cover new, uninitialized parity. */
-+		if (level_456 && state != BitUnwritten &&
-+		    (sector_t)(chunk + 1) * chunksize > llbitmap->sync_size)
-+			state = BitNeedSync;
-+		llbitmap_write(llbitmap, state, chunk);
++	chunk = div64_u64(offset, chunksize);
++	last = div64_u64(offset + sectors - 1, chunksize);
++	if (last >= llbitmap->chunks)
++		return false;
++
++	while (chunk <= last) {
++		if (llbitmap_read(llbitmap, chunk) != BitUnwritten)
++			return false;
++		chunk++;
 +	}
++
++	return true;
 +}
 +
- static int llbitmap_resize(struct mddev *mddev, sector_t blocks, int chunksize)
+ /* The return value is only used from resync, where @start == @end. */
+ static enum llbitmap_state llbitmap_state_machine(struct llbitmap *llbitmap,
+ 						  unsigned long start,
+ 						  unsigned long end,
+ 						  enum llbitmap_action action)
+@@ -2180,10 +2215,31 @@ static void llbitmap_reshape_mark(struct mddev *mddev, sector_t old_pos,
+ 	write_lock(&llbitmap->reshape_lock);
+ 	llbitmap_reshape_merge(llbitmap, &old, &new);
+ 	write_unlock(&llbitmap->reshape_lock);
+ }
+ 
++static bool llbitmap_reshape_can_skip(struct mddev *mddev, sector_t old_pos,
++				      sector_t new_pos)
++{
++	struct llbitmap *llbitmap = mddev->bitmap;
++	sector_t lo = min(old_pos, new_pos);
++	sector_t hi = max(old_pos, new_pos);
++
++	if (!llbitmap || old_pos == new_pos)
++		return false;
++	if (test_bit(BITMAP_WRITE_ERROR, &llbitmap->flags))
++		return false;
++	if (READ_ONCE(mddev->reshape_position) == MaxSector ||
++	    mddev->reshape_backwards)
++		return false;
++	if (mddev->degraded)
++		return false;
++
++	return llbitmap_range_unwritten(llbitmap, lo, hi, true) &&
++	       llbitmap_range_unwritten(llbitmap, lo, hi, false);
++}
++
+ static void llbitmap_write_sb(struct llbitmap *llbitmap)
  {
- 	struct llbitmap *llbitmap = mddev->bitmap;
- 	sector_t old_blocks = llbitmap->sync_size;
- 	unsigned long old_chunks = llbitmap->chunks;
-@@ -1460,13 +1502,14 @@ static int llbitmap_resize(struct mddev *mddev, sector_t blocks, int chunksize)
- 	llbitmap_calculate_chunks(mddev, blocks, &bitmap_chunksize, &chunks);
+ 	int nr_blocks = DIV_ROUND_UP(BITMAP_DATA_OFFSET, llbitmap->io_size);
  
- 	reshape = mddev->delta_disks || mddev->new_level != mddev->level ||
- 		mddev->new_layout != mddev->layout ||
- 		mddev->new_chunk_sectors != mddev->chunk_sectors;
--	if (!reshape && bitmap_chunksize != llbitmap->chunksize)
-+	if (!reshape && bitmap_chunksize < llbitmap->chunksize)
- 		return -EOPNOTSUPP;
--	if (blocks == old_blocks && chunks == llbitmap->chunks)
-+	if (blocks == old_blocks && chunks == llbitmap->chunks &&
-+	    bitmap_chunksize == llbitmap->chunksize)
- 		return 0;
+ 	bitmap_fill(llbitmap->pctl[0]->dirty, nr_blocks);
+@@ -2474,10 +2530,11 @@ static struct bitmap_operations llbitmap_ops = {
+ 	.dirty_bits		= llbitmap_dirty_bits,
+ 	.prepare_range		= llbitmap_prepare_range,
+ 	.reshape_finish		= llbitmap_reshape_finish,
+ 	.reshape_can_start	= llbitmap_reshape_can_start,
+ 	.reshape_mark		= llbitmap_reshape_mark,
++	.reshape_can_skip	= llbitmap_reshape_can_skip,
+ 	.write_all		= llbitmap_write_all,
  
- 	if (mddev->pers->quiesce) {
- 		mddev->pers->quiesce(mddev, 1);
- 		quiesced = true;
-@@ -1482,14 +1525,18 @@ static int llbitmap_resize(struct mddev *mddev, sector_t blocks, int chunksize)
- 		llbitmap->reshape_sync_size = blocks;
- 		llbitmap->reshape_chunksize = bitmap_chunksize;
- 		llbitmap->reshape_chunks = chunks;
- 		llbitmap->chunks = max(old_chunks, chunks);
- 	} else {
-+		if (bitmap_chunksize > llbitmap->chunksize)
-+			llbitmap_resize_merge(llbitmap, bitmap_chunksize, chunks);
- 		if (blocks < old_blocks && chunks < old_chunks)
- 			llbitmap_mark_range(llbitmap, chunks, old_chunks - 1,
- 					    BitUnwritten);
- 		mddev->bitmap_info.chunksize = bitmap_chunksize;
-+		llbitmap->chunksize = bitmap_chunksize;
-+		llbitmap->chunkshift = ffz(~bitmap_chunksize);
- 		llbitmap->chunks = chunks;
- 		llbitmap->sync_size = blocks;
- 		llbitmap_refresh_reshape(llbitmap);
- 		llbitmap_update_sb(llbitmap);
+ 	.groups			= md_llbitmap_groups,
+ };
+ 
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 964b749bf9a9..eae66deaf9db 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -6464,10 +6464,11 @@ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr, int *sk
+ 	int new_data_disks = conf->raid_disks - conf->max_degraded;
+ 	int i;
+ 	int dd_idx;
+ 	sector_t writepos, readpos, safepos;
+ 	sector_t stripe_addr;
++	sector_t reshape_next;
+ 	int reshape_sectors;
+ 	struct list_head stripes;
+ 	sector_t retn;
+ 
+ 	if (sector_nr == 0) {
+@@ -6614,10 +6615,27 @@ static sector_t reshape_request(struct mddev *mddev, sector_t sector_nr, int *sk
+ 		spin_unlock_irq(&conf->device_lock);
+ 		wake_up(&conf->wait_for_reshape);
+ 		sysfs_notify_dirent_safe(mddev->sysfs_completed);
  	}
+ 
++	reshape_next = conf->reshape_progress +
++		(sector_t)reshape_sectors * new_data_disks;
++	if (!mddev->reshape_backwards &&
++	    md_bitmap_enabled(mddev, false) &&
++	    mddev->bitmap_ops->reshape_can_skip &&
++	    mddev->bitmap_ops->reshape_can_skip(mddev, conf->reshape_progress,
++						reshape_next)) {
++		spin_lock_irq(&conf->device_lock);
++		conf->reshape_progress = reshape_next;
++		spin_unlock_irq(&conf->device_lock);
++		wake_up(&conf->wait_for_reshape);
++		sector_nr += reshape_sectors;
++		retn = reshape_sectors;
++		*skipped = 1;
++		goto finish;
++	}
++
+ 	INIT_LIST_HEAD(&stripes);
+ 	for (i = 0; i < reshape_sectors; i += RAID5_STRIPE_SECTORS(conf)) {
+ 		int j;
+ 		int skipped_disk = 0;
+ 		sh = raid5_get_active_stripe(conf, NULL, stripe_addr+i,
 -- 
 2.51.0
