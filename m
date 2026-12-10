@@ -1,103 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901850;
-	b=vSWeeq5X7NQqKN1lJ/wJ/b74MGQT1fPpey8Z5N1avGSMhNyETo1mz0dbOyFlyOyMqPUC
-	 ULqHsxWp2a43IPr8nTVYfpdthmZ6wTYFCcqr8SpiEcVtnoaJoVOmLPVAttrouBLOmEN+l
-	 4065w6ujj/T8h4tk/LNX56HmnaJawH08k6Pcr9tszUBacp6KAUmC+aoryOH6GKtLP9UM+
-	 BEqhpmiXMkmuUankb9kMxix7PZhaIZ8m6/kEVzxVCnUWiBxRKU0J8yu4CfIQ9HM8KZjrY
-	 AogZgrITm68j8rCq2JwF8rsbsheP34+e+a4WtK7jghqAoGhqjBUNHeTORCzXogXA5Ug==
+	t=1796901868;
+	b=Uzr3KvKOdOMJkvvgF59Lb2LgVx/x7VUdMjc7FiiD9BayuHu/Yun1GDKlQRh5QrNMTiT/
+	 vT/32rnMhnLhpu+ycD4grukU29rslIOg6ueLKfdj/XwOmsdNXYME/prC8gfiWdJ86cTrD
+	 tKq+TQ4AJyFI56jxTNj8XBQUvLGQy2Sn02DqhavcqYAY/JsvMmkgG5BXReXNQwh+qU3J1
+	 kk099Evdck06cxOrqLKu6j7Wx8jGkQgzKStj+6mj3fgUOm7t32qFL5P1CHpE5uQP3RQI+
+	 HC3HgaNIW8NMC9qAP/W1ORS+CWCy8j0oCoVhLnfHYArZWPU5JLM6J3OKUHCOEW+9GiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901850;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=PvVjRwQAfS+fF4Gxh4N1rHnWdnHNcKp9kYbsP2FTxyg=;
-	b=rs0u6kiBt6iib5McgvpJkc7aRdspCS+8hmSdAgj5a4DrnNbq068g0gtamSTSqa9JH9lA
-	 U+2ljBaa6Iq/yOjvJHeesNBscTaHIjckMBAfpBdH2lux4v1fc3l/eQxCn4RRDjY6tzr3k
-	 C4VQ4uuQkC++OacqR8/yB53CCWE9PAZfOIq4HxXqI4QfDGNGjG/C0fOuvizA8eAnwAEHh
-	 7qE/PEQ9g2XAhdXVJPVYX16UOdoATn7ygrqhCxLtOVLfMH0MWCwllp8J27xH/ke9MBvuw
-	 CBpbujBmNwhfM2lfrxA8njzbngs2G2fMpdQEPrLmoU3tjsAlJ/87r2naty1BxOJKKag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901868;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=zzwlalMWUNlMg3S6+UDIZvJtSnu5kPPwy2ljEiV324o=;
+	b=MJ2y1XuN0Hr1XEiOOOFgUUERVRG80nBnSrjWoWlUL56Jw093ZnwrpWhBozenTrzNlUSr
+	 rT4leudKHyzRkf8g02a7elnU295oVUZnoh8fXbNNbWpjswW4+tXIRXDQHL5z/w3nJ3iPg
+	 uyfIX0izsybuURH2wCrNEq59+gpTvcgRhdWGgeVVhArKP0Hdc9k6uRrCBXvt9rVG8KKEi
+	 lqrk46z+8hqiSTvAo7EnJVvuK+jACwYLCo07sYXActHCk2xTnNKdT1jo+dyHjtllrBMVL
+	 4n4zWSlxuncDctNVQK5zBBPDNP6j/hBsb5bJ0dRN+XGCWCotILJ0IvUsqfPS/z6SHiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gxK+NyXB;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=X8ujQ4Bp;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FEDA606A325;
-	Thu, 10 Dec 2026 11:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FEDA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140B1606A325;
+	Thu, 10 Dec 2026 11:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140B1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gxK+NyXB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796901849; x=1828437849;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=PvVjRwQAfS+fF4Gxh4N1rHnWdnHNcKp9kYbsP2FTxyg=;
-  b=gxK+NyXBLJhsB8Yu8oKmEKixOqy0Sn8zJ3H2nrNvibTsWc+Vmd6d6a77
-   qbIkKF2BrYyT5wa6Ehp7ST9peDU69aegT73lvIjfwyiDT4Z4CMutfl7XB
-   VvlQJIU92CDhZHEK6QqCwwpx55YiQnhiam2hUy4oLZ852zrveXkW1sd0O
-   65OjRfRUusIySdiuDNg+flW4tl6rFSTCkQxJ/LnHU1IeRYBx0rpraX/9N
-   3R/wHGfRqHz+7uz1G06gSfBc8xHy0jH0+HWElS3jxGLEmjEVt1arpzcEM
-   R/9ouEKDygrVSxfxvblKiCG8OudY2vkuf5a54By00N1Iq6g4v9BU/bsM5
-   Q==;
-X-CSE-ConnectionGUID: HvmyTee4QkCMjvQQXjAVeQ==
-X-CSE-MsgGUID: 3drnVDkETuuUjDVLJgjSLw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5839428"
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5839428"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:24:09 -0800
-X-CSE-ConnectionGUID: VclnmB1nR5O8Ddbqheea6w==
-X-CSE-MsgGUID: dog7buFDSc2gdLdHZKuDCg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="17292928"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 10 Dec 2026 03:24:03 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbcFi-000000005r5-2qQP;
-	Thu, 10 Dec 2026 11:23:58 +0000
-Date: Thu, 10 Dec 2026 19:23:20 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v5 2/7] sched: Move DL's admission control to sysfs
-Message-ID: <20261210190818.PfCDaIOc-lkp@intel.com>
-References: <20261209-sched_dl-v5-2-2a3fa8558f35@linutronix.de>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=X8ujQ4Bp
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 855D91A1A1A;
+	Thu, 10 Dec 2026 11:24:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 50AF0604ED;
+	Thu, 10 Dec 2026 11:24:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9E53411ED09B9;
+	Thu, 10 Dec 2026 12:24:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796901864; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=zzwlalMWUNlMg3S6+UDIZvJtSnu5kPPwy2ljEiV324o=;
+	b=X8ujQ4BpidWWF0KnUSgBUTZMGUeijBxmYnP1ip5z/GUUE6V/sB4EUDNcXQyLDvL4qpcLmp
+	ce6RabWExj76bpR50Vp7Y8ULgRzkYw//G67bnYvfjSQoiJ7BcscqjlfTh5gx7xVarKgKVv
+	X2zev6lI/3joMPwnPsq/YsgrI1CH9ga/4sAKMP0iUMPsrhQZZmgHFEDHorcG65KI8UkS23
+	laUNMaOI1gQwf2pyHiL6E6Zq43e8ICkn3t0ReWgsNMsR29u2ttlzTIA9mXLr7JdRHTKaPU
+	0VNgFfbQjmhVAuWApLm8XocKecW7nQf0jCivLSX6Ztcm0MWHaPZI9mLWGmenAg==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Sunil Kovvuri Goutham <sgoutham@marvell.com>,
+	gregory.clement@bootlin.com,
+	maxime.chevallier@bootlin.com,
+	thomas.richard@bootlin.com,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	George Cherian <gcherian@marvell.com>,
+	Sujeet Baranwal <sbaranwal@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v7 1/2] dt-bindings: mailbox: add Marvell MHU
+Date: Thu, 10 Dec 2026 12:24:11 +0100
+Message-ID: <20261210112412.65012-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,69 +77,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-sched_dl-v5-2-2a3fa8558f35@linutronix.de>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Sebastian,
+From: George Cherian <gcherian@marvell.com>
 
-kernel test robot noticed the following build errors:
+Marvell Message Handling Unit is a mailbox controller present in
+Marvell OcteonTx and OcteonTX2 SoC family.
 
-[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
+Signed-off-by: George Cherian <gcherian@marvell.com>
+Co-developed-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Sujeet Baranwal <sbaranwal@marvell.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+---
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261209-125932
-base:   af472be82873f9e0f184a44ec22aabb3a88c9577
-patch link:    https://lore.kernel.org/r/20261209-sched_dl-v5-2-2a3fa8558f35%40linutronix.de
-patch subject: [PATCH v5 2/7] sched: Move DL's admission control to sysfs
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261210/20261210190818.PfCDaIOc-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210190818.PfCDaIOc-lkp@intel.com/reproduce)
+v7:
+- Drop part of the description which was too implementation-specific
+- Reference /schemas/pci/pci-device.yaml and set unevaluatedProperties: false
+- Rename top-level node in example to pcie@0 and add device_type = "pci"
+- Use "pci177d,a067" as the base compatible string
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210190818.PfCDaIOc-lkp@intel.com/
+v6: Make OcteonTX2/CN10K fall back to OcteonTX
 
-All errors (new ones prefixed by >>):
+v5: Add a marvell,mhu base string, since the MHU units in the
+    OcteonTX/TX2/CN10K are basically the same thing, or maybe even the
+    exact same thing.
 
-   In file included from include/linux/bug.h:5,
-                    from include/linux/instrumented.h:10,
-                    from include/linux/atomic/atomic-instrumented.h:17,
-                    from include/linux/atomic.h:82,
-                    from include/linux/cpumask.h:10,
-                    from include/linux/smp.h:13,
-                    from include/linux/sched/clock.h:5,
-                    from kernel/sched/build_policy.c:16:
-   kernel/sched/deadline.c: In function 'sched_dl_try_boundary':
->> include/linux/lockdep.h:252:61: error: invalid type argument of '->' (have 'struct mutex')
-     252 | #define lockdep_is_held(lock)           lock_is_held(&(lock)->dep_map)
-         |                                                             ^~
-   arch/sh/include/asm/bug.h:69:32: note: in definition of macro 'WARN_ON'
-      69 |         int __ret_warn_on = !!(x);                              \
-         |                                ^
-   include/linux/lockdep.h:288:14: note: in expansion of macro 'lockdep_assert'
-     288 |         do { lockdep_assert(lockdep_is_held(l) != LOCK_STATE_NOT_HELD); __assume_ctx_lock(l); } while (0)
-         |              ^~~~~~~~~~~~~~
-   include/linux/lockdep.h:288:29: note: in expansion of macro 'lockdep_is_held'
-     288 |         do { lockdep_assert(lockdep_is_held(l) != LOCK_STATE_NOT_HELD); __assume_ctx_lock(l); } while (0)
-         |                             ^~~~~~~~~~~~~~~
-   kernel/sched/deadline.c:4282:9: note: in expansion of macro 'lockdep_assert_held'
-    4282 |         lockdep_assert_held(sched_dl_update_lock);
-         |         ^~~~~~~~~~~~~~~~~~~
-   In file included from kernel/sched/build_policy.c:52:
-   kernel/sched/rt.c: At top level:
-   kernel/sched/rt.c:12:18: warning: 'max_rt_runtime' defined but not used [-Wunused-const-variable=]
-      12 | static const u64 max_rt_runtime = MAX_BW;
-         |                  ^~~~~~~~~~~~~~
+v3-v4: No change
 
+v2:
+ - Fix binding path in MAINTAINERS file
+ - Move MAINTAINERS entry so that it's in alphabetical order
+ - Fix formatting of DT example
+---
+ .../bindings/mailbox/marvell,mhu.yaml         | 67 +++++++++++++++++++
+ MAINTAINERS                                   |  6 ++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
 
-vim +252 include/linux/lockdep.h
-
-f607c6685774811 Peter Zijlstra 2009-07-20  251  
-f8319483f57f1ca Peter Zijlstra 2016-11-30 @252  #define lockdep_is_held(lock)		lock_is_held(&(lock)->dep_map)
-f8319483f57f1ca Peter Zijlstra 2016-11-30  253  #define lockdep_is_held_type(lock, r)	lock_is_held_type(&(lock)->dep_map, (r))
-f607c6685774811 Peter Zijlstra 2009-07-20  254  
-
+diff --git a/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+new file mode 100644
+index 000000000000..fdd1ca18f95b
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+@@ -0,0 +1,67 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/marvell,mhu.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Marvell Message Handling Unit
++
++maintainers:
++  - Sujeet Baranwal <sbaranwal@marvell.com>
++  - George Cherian <gcherian@marvell.com>
++
++description:
++  The Control-Processors Cluster (CPC) provides Arm-platform specification
++  entities for managing the system. One of the CPC processors is the System
++  Control Processor (SCP). The SCP is responsible, among others, for booting
++  the chip, clock and power initialization, controlling power consumption
++  through DVFS, monitoring temperature sensors and controlling AVS. The SCP,
++  as each XCP, contains mailboxes for software-to-software communications.
++  Mailbox writes cause an interrupt to the local XCP core or to the AP.
++  This driver exposes AP-SCP Message Handling Unit to the system, providing
++  the mailbox communication mechanism to the system, with the intention
++  of plugging into the SCMI framework. It is designed to work with Marvell
++  OcteonTX and OcteonTX2-based platforms.
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - marvell,octeontx-mhu
++          - marvell,octeontx2-mhu
++          - marvell,cn10-mhu
++      - const: pci177d,a067
++
++  reg:
++    maxItems: 1
++
++  "#mbox-cells":
++    description: Index of the channel
++    const: 1
++
++required:
++  - compatible
++  - reg
++  - "#mbox-cells"
++
++allOf:
++  - $ref: /schemas/pci/pci-device.yaml
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    pcie@0 {
++        device_type = "pci";
++        #address-cells = <3>;
++        #size-cells = <2>;
++        reg = <0x0 0x0>;
++        ranges = <0x03000000 0x0 0x0 0x0 0x0 0x100000>;
++
++        mailbox@1c,0 {
++            compatible = "marvell,cn10-mhu", "pci177d,a067";
++            reg = <0xe000 0x0 0x0 0 0>;
++            #mbox-cells = <1>;
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 65e8a4b5c90b..8f6f98acc8fc 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -15825,6 +15825,12 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ S:	Maintained
+ F:	arch/arm64/boot/dts/marvell/armada-8040-mcbin.dts
+ 
++MARVELL MHU MAILBOX DRIVER
++M:	Sujeet Baranwal <sbaranwal@marvell.com>
++M:	George Cherian <gcherian@marvell.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
++
+ MARVELL MV643XX ETHERNET DRIVER
+ M:	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+ L:	netdev@vger.kernel.org
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.47.3
+
