@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796888979;
-	b=BYk0id4rOwQT4Jeyi5HKHdbLdVvRI9ICl6ZPtadlycRDvCpBS6exg8/32Kptt6+HTS+u
-	 In1qZ7mLntUnccZJA0lYG0g3L3QYWTtaOwHu01yoNThb7OP0URI/E+uE2s5BQJfdDUjsi
-	 SKxd/GaJgA0b2U1+yleq9Sjw7jgasmbV2OY7hCz+SebJORM2TJbLdZgp4sASbKPq5PEoE
-	 pmLpmXiYKoby6mS1NPsjhZJSTR0pofJmlYvrLXoIbva8YgZG8BpRUoLWw82ghK7dZBCRg
-	 C/Jdys1Gg2fF3oJ+XJhkjQ6+DGwvwJZdu6xEY7JOlAeoK3EUYThZ9JgwnKViKF/eKfw==
+	t=1796889059;
+	b=WWizftijl/8xq6BGK0UikKGQv4JXKjDPGPtB41WI+EffEksWRcL9hIio1JfIWNvwtouu
+	 ILcQbCl/hBiFVZKRSh3EE3o/lWEvMgWGwUzs3rwCo9V7WDVzTsqiAWL7K3qX9QizjmKvA
+	 wjVHrqsr3ozgm0Jjk/pomWRgw8NvbKZUPD9HPAYByTbcyEYNgdXC/chhU8LJIt1IOR0u5
+	 OljIxhDI5FfqMXmqAHkFRu34HfW8XEE7ChxQHz0pUHZh3MEoDtLNgWL0pp0R55GXtJZkI
+	 M8G11w6/ZLehzMRqTDTvhyvvR5xrc4NVXqHYwqZVC+Vmcl0DjaGwVNJTFeKXbJXRERw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888979;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rIa+IUbnGTMd1a29MuuedDE4CyxoqFfunzIzAu3Ax1M=;
-	b=y/YgoiPbSUqz9EAbKIX72tSsNnLvgAl+r75wW8GKzsF7LZkpftQHU3SymVNp5sMtdxNW
-	 q7xCyYcrZSOI+FQ7vvilGQSFW4ONNsum4W1HSiE/EApfIETkzaMONxfz9roJfo2BwLrS+
-	 G7HXfAWtaWT4kmZSEcFp+u565jgMJfUNh2/ZIncjzQ+ZyO4r+Opv00+P7CnRHP4NAPc0l
-	 Bi6Q1kt112sx6HCZqaFDuo4dKNk2ToXb1vWNEYLRdwqJbrLnwyRMi+h90bXIU9/5xpHCP
-	 KHDv3ATbRKIiVs2ldsngDdeaBebKV6thKxg1bNXrbAq/ZPIGfmHm2RPbrjr6me+ZZHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796889059;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hK3UEDVC+qmLpd5RgWucQ9+MKufHJhZT4+kuCvyXaRs=;
+	b=3yo/2jqrqXlLkx3or0Pmz3u25phlLajH+nmaXJoXgWYTVUsDqx3Jh1ZNCG0ZQqcFnzEm
+	 6B2PSlZEzOvcmYzfDcjF0lwQCGpjnVGqvqvKnQroYbNg0LhE1zAB1C2hs1iTIZUBaCoGQ
+	 iy02XX/Ofbv/9KqTFeAY8NYpWZix6xI5Yzu0VqarLCwcBPptSYmBzOXwOWzX63p4qcgFL
+	 TGU5vS0pByuB5OTS0cLEjKDOe68UEA51ER5CQupeeQX4IXnwVQl5+cnQ7xsZUZHALupWr
+	 PCXVvNNOUXgXPxKue7/rGhTz8PKy4j3CiicTDpwl234PjWNp1sict84SOCJxpqzowOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQFmfnsA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aaV8eT+H;
+	arc=none smtp.remote-ip=91.218.175.102
+Received: from mta0.migadu.com (out-102.mta0.migadu.com [91.218.175.102])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD9C606A6BE;
-	Thu, 10 Dec 2026 07:49:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDDA606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDDA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQFmfnsA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A84701F00A22;
-	Thu, 10 Dec 2026 07:49:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888979;
-	bh=rIa+IUbnGTMd1a29MuuedDE4CyxoqFfunzIzAu3Ax1M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VQFmfnsA0Y/4oUD/tzzQlY//Q+S9fVVGZn0fwJ8PQFLpw4YvK9KCnmZWfTSH7Bvff
-	 WGbuJ5jZRfSPfKIZWFkLI9YOqWxEgPwTPfdFq1Lj6wTzhFpWnNyA+YvhamF/PfZePW
-	 T6wzkeujMvW6hGaQHcWdvGhwtW/kWC5dJYsI05MYdzmP2cSZ/sH64jrH4D7dwOqWr/
-	 npeuKRQLJTQtUBGet5SQuTeCMtZ9sF5A6houUTrktJZWmivPF6/pHbx4Zh4O67q1gi
-	 RF8weTMbMBJiR/LGkrsJ5WrYLjjDsjSmt6XGdvwa9iDovyEAdv1lytX1Bw799CW91g
-	 32jvN2SNMg6Hg==
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	LKML <linux-kernel@vger.kernel.org>,
-	linux-perf-users@vger.kernel.org,
-	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v2 19/26] perf dso: Allow standalone DSOs in dso__list_add()
-Date: Wed,  9 Dec 2026 23:49:19 -0800
-Message-ID: <20261210074926.84472-20-namhyung@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210074926.84472-1-namhyung@kernel.org>
-References: <20261210074926.84472-1-namhyung@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aaV8eT+H
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=yBkq24ScVplpLG5YV9M5vsNnydg6wdDYiD6lG6r0zFM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796889056; v=1; x=1797493856;
+ b=aaV8eT+HiEclTMKB63q5Mgy1q66+OLBTT+XaiEtApr/dcAwNakIJ7PJT1PR7N90gIPYsk53J
+ NiziPSNyqVQINaUQKj8UlZKTW3NWJ8rpWPOnlXjZj592YTwJ75ABrvEvPYjuduCQ9uWtFqSfXIF
+ ekh34+R4s2EQZLjasRRZBYfA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4f5dd82a3945d9e5;
+	Thu, 10 Dec 2026 07:50:49 +0000
+X-Mizu-Trace-ID: 4f5dd82a3945d9e5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <4563b957-0c3e-4594-b7ef-25d1ae516710@linux.dev>
+Date: Thu, 10 Dec 2026 15:50:44 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,46 +58,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] mm/show_mem: avoid unsafe locking when reporting
+ allocation profiling
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, liam@infradead.org,
+ vbabka@kernel.org, hannes@cmpxchg.org, brendan.jackman@linux.dev,
+ ziy@nvidia.com, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, pasha.tatashin@soleen.com, pyyjason@gmail.com,
+ usamaarif642@gmail.com, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev,
+ linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+References: <20261209020219.509452-1-surenb@google.com>
+ <20261209020219.509452-4-surenb@google.com>
+ <sashiko-outbox-257902@kernel.org>
+ <CAJuCfpH2ngdjc_sLtdYzSyb9c8DbkDXcCOD0b=tCfJJnL9VB2w@mail.gmail.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <CAJuCfpH2ngdjc_sLtdYzSyb9c8DbkDXcCOD0b=tCfJJnL9VB2w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dso__delete() calls dso__data_close() before freeing the struct dso,
-ensuring dso_data is removed from dso__data_open before release even
-when the DSO is not part of a struct dsos list (such as dso__new_map()
-or unit tests).
+Hi Suren 
 
-Drop the assert(dso__dsos(dso)) in dso__list_add() so lazy symbol
-loading and other callers can use the DSO data cache on standalone DSOs.
+On 2026/12/9 11:05, Suren Baghdasaryan wrote:
+> On Tue, Dec 8, 2026 at 6:43 PM <sashiko-bot@kernel.org> wrote:
+>>
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue to consider:
+>> - [Medium] mm/show_mem: atomic_cmpxchg() drops RCU guard protecting
+>>   module strings
+>> --
+>>
+>> commit 9f7a82c5b0cf4ca92c1acd3974b75c755f0e60e3
+>> Author: Suren Baghdasaryan <surenb@google.com>
+>>
+>> mm/show_mem: avoid unsafe locking when reporting allocation profiling
+>>
+>> This commit replaces mem_alloc_profiling_spinlock in __show_mem() with an
+>> atomic flag and skips trylocking alloc_tag_cttype->mod_lock in contexts
+>> where unlocking the rwsem is unsafe.
+>>
+>>> diff --git a/mm/show_mem.c b/mm/show_mem.c
+>>> index b938cbcd774a1..503c94faa0c00 100644
+>>> --- a/mm/show_mem.c
+>>> +++ b/mm/show_mem.c
+>>> @@ -433,9 +433,14 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
+>>>       printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
+>>>  #endif
+>>>  #ifdef CONFIG_MEM_ALLOC_PROFILING
+>>> -     static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
+>>> +     /*
+>>> +      * Prevents concurrent reports from interleaving. Use an atomic instead
+>>> +      * of a lock to keep it valid in any context, including hardirq, NMI,
+>>> +      * and on PREEMPT_RT.
+>>> +      */
+>>> +     static atomic_t mem_alloc_profiling_busy;
+>>>
+>>> -     if (spin_trylock(&mem_alloc_profiling_spinlock)) {
+>>> +     if (!atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1)) {
+>>>               struct codetag_bytes tags[10];
+>>>               size_t i, nr;
+>>>
+>>> @@ -462,7 +467,7 @@ void __show_mem(unsigned int filter, const nodemask_t *nodemask,
+>>>                                                 ct->lineno, ct->function);
+>>>                       }
+>>>               }
+>>> -             spin_unlock(&mem_alloc_profiling_spinlock);
+>>> +             atomic_set_release(&mem_alloc_profiling_busy, 0);
+>>>       }
+>>>  #endif
+>>>  }
+>>
+>> [Severity: Medium]
+>> Can replacing spin_trylock() with atomic_cmpxchg() here cause a
+>> use-after-free of module codetag strings (ct->modname, ct->filename,
+>> ct->function)?
+>>
+>> Previously, spin_trylock() held an RCU read-side critical section across
+>> alloc_tag_top_users() and the pr_notice() loop (disabling preemption on
+>> non-RT and calling rcu_read_lock() on PREEMPT_RT), blocking free_module()'s
+>> synchronize_rcu() until printing finished.
+>>
+>> With atomic_cmpxchg(), a preemptible __show_mem() caller such as OOM
+>> dump_header() has no RCU read-side protection once alloc_tag_top_users()
+>> drops alloc_tag_cttype->mod_lock:
+>>
+>> CPU0 (OOM dump_header)            CPU1 (delete_module)
+>> __show_mem()
+>>   atomic_cmpxchg(..., 0, 1)
+>>   alloc_tag_top_users()
+>>     codetag_trylock_module_list()
+>>     ... collect module ct ...
+>>     codetag_unlock_module_list()
+>>                                   free_module(mod)
+>>                                     codetag_unload_module(mod)
+>>                                     synchronize_rcu()
+>>                                     free_mod_mem(mod)
+>>   pr_notice(..., ct->filename,
+>>             ct->modname,
+>>             ct->function)         <-- use-after-free
+>>
+>> Because those pointers reference string literals in the module's
+>> MOD_RODATA section, free_mod_mem() unmaps them even if the module had
+>> leaked allocations, causing a kernel paging fault when pr_notice() reads
+>> them.
+> 
+> Huh, looks like the mem_alloc_profiling_spinlock was playing a hidden
+> synchronization role here... Let me think how to fix this in a better
+> way, so that synchronization is obvious and not hidden.
 
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
----
- tools/perf/util/dso.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Yes, I actually have a similar case here as well. Maybe we can combine them
+and find an elegant solution?
+https://sashiko.dev/#/bug/linux-69756363-bd2b-478b-b5b3-fd6eef91a578
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index 5e25eb8f06ad06f4..4e52452eee5dc90f 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -542,13 +542,14 @@ static void dso__list_add(struct dso *dso) __must_hold(&dso__data_open_lock)
- {
- 	struct dso_data *dso_data = dso__data(dso);
- 
--	if (list_empty(&dso_data->open_entry)) {
--		/* Assume the dso is part of dsos, holding it live while on dso__data_open. */
--		assert(dso__dsos(dso));
-+	/*
-+	 * dso__delete() calls dso__data_close() before freeing dso, so
-+	 * dso_data stays valid while on dso__data_open.
-+	 */
-+	if (list_empty(&dso_data->open_entry))
- 		list_add_tail(&dso_data->open_entry, &dso__data_open);
--	} else {
-+	else
- 		list_move_tail(&dso_data->open_entry, &dso__data_open);
--	}
- 	dso__data_open_cnt++;
- }
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
+Thanks
+Best Regards
+Hao
 
+> 
+>>
+>> --
+>> Sashiko AI review · https://sashiko.dev/#/patchset/20261209020219.509452-1-surenb@google.com?part=3
