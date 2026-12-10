@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916165;
-	b=zeEgVaKcENCYWbUmpnfepvCLVH22Wu5olJS6wMg+BCnDXSn8OLEdDxqXPK/+3GOH/7lZ
-	 CwGRmb1AJLVZzz0l76LqEI+x4AcavV6sMp3pA698CfkYwqQSLzy8C7J6y1dG0HNY1ktOi
-	 A7AFEdazf8lFDlUTcP4aeTx+03ofR7VoSulULa+03/gcoKZiVYlPonap42DDOmip5Z6zG
-	 X7ntogzSiTb/Tb71oOktczDCcGKsdTbn+1Bg01hiLkGyejIVNSTV66tq8Zfp283Ko/O1u
-	 dTshMyAitBo1nGi3FP0ofyfXdMK8/zo/Wf2n6wQ3Zh+XTBFRKvtKQbqSk/b6On+Xyng==
+	t=1796916204;
+	b=sGkXr+YNz8zsR7rHc04U51KDkc8YCd5d5VPl+/ZIv7/VC/23bzBzvF9F+i0eqgcisihp
+	 XG2MH0rBjwBoo38CJAMp6zZ5uciCj5HwCa2dDeEe0jmjUQfSi7DTgwPMpbGp1/hJwqhGH
+	 DI9uhX+K7dgJL61PSkCu2LJMEsZ5wrTZDZScDB7918yhepUpQmiJbUrXbgXX+xMTVkhU7
+	 vRG2qwo3bthAE/pfKb32DBsFIiQ6pEqZpt0zo6/YCrRm4waQ5R/nUq4cCvdgtuXIfmCXW
+	 HjWgS4WYEy/HLxFOe+afT2kVbE8bcGj3+LLRTP92l0fylaYFubLWFx62cWaVBF3L0Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916165;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=wMbjlRQUYy5p4wOByF03jEZvKrefFF7XnWNRW7spWPo=;
-	b=bhURNH9wELTrppiQBBTRnQWZF+6NhcLbvPIFr32XytEUSRVB/wpH6Zw6oDMLirD/rUnz
-	 74INwqCPqvzoSDyDdhxKD7uAmMek1NGzIF/C4HnUt3Fs/DVWT974UdUiosFMQIBTn6AYL
-	 E9epYlbTeE0bRteD9PW7xoVK7tUJCc7SH8NGetgzErl6A0lJOBpdAQfk2a7pYchUpmZi0
-	 3vYUaCsYS1koaa0SNeu6CQH5Ksi4gk5BAdcIpN9tGMehejFiicHXwX36Ksh2dHqKU/oQe
-	 L5y4YfLsSic6UpwYZrVGVWaRfXDG1wv7wCDj3L4S8hrW2U1il0MDzf+VllM8/InhYhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916204;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	b=aO0Fb5yUeqkNo1ZKbXA3wQCT0ugXD+Nb6ZHONFV+s9YZ/JeIJsQNVRrxChCeh1YNRCmv
+	 5F/HXN1/HNlegfYvuZfVc0271xgxZM7DMWpAFqLWJp5BJ8VirRxWspimwcJsaugucbc6S
+	 3wLZ9dTKvybuqoBfh141fEEEU57N2fQhkxyo8W51ZctsW5UH2XVmBqGQBFRudhN6hQ1wC
+	 gjy4Xya+TVXUMQR6GepOK3YrQ4sYUP7HaP6Rjp4A8PzMasxWjrzUBJinemzX7W/IUw1U0
+	 3DOrbtzxo6YB5z7S/yjHL3S+XhMTpXrj357SwyE3H56XUlvuoHDHyKKjl+4QmGmvGMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=V9ddvS5+;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgxZNNg3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BAA606A335;
-	Thu, 10 Dec 2026 15:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1BAA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF48606A31D;
+	Thu, 10 Dec 2026 15:23:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=V9ddvS5+
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7079c3355;
-	Thu, 10 Dec 2026 23:22:40 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: laurent.pinchart@ideasonboard.com
-Cc: kieran.bingham+renesas@ideasonboard.com,
-	mchehab@kernel.org,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] media: vsp1: Fix potential CLU entity leak on pool failure
-Date: Thu, 10 Dec 2026 23:22:35 +0800
-Message-ID: <20261210152236.445219-3-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261210152236.445219-1-202300460064@mail.sdu.edu.cn>
-References: <20261210152236.445219-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgxZNNg3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E9A61F0092B;
+	Thu, 10 Dec 2026 15:23:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916204;
+	bh=Uwqp7Bz8a5D3/B2xkBHbhP2Bh4hQYQFs0RxyAqY1Gn8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hgxZNNg3kdhL0loWMBStdAyLOqspUEo2oegXL+FxxuVf/oD2FvsE2bhu/ArMwJw2W
+	 DeNV0tKA/fKz81lqNBGwRieeE9kwMVX+HFvm9mchM1aT2WoTpIND0n2bKRUsRPv+17
+	 tUHPw7a216tBZ4nbHNvkJ8dDKWflTTaOihy2S/B7PHuu8sgiX85lVb+KHGdqRw6NLN
+	 uWwTNTJTHp9TaSRYlh0AIBjaC88KTDkY4VxeKONOWsot7iVIoArImJ1qBkc4RDnCU2
+	 hfhE2AjdzDAL3RPXFjhCFI/FYeh6R+oVy15vqRUpM7nDXx6LmW7kxNCONBNzHze0el
+	 TMT0UPJo9Q7ng==
+From: netdev-bot+sinfo@kernel.org
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, alice.michael@intel.com,
+ piotr.marczak@intel.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [PATCH net] i40e: Fix potential VSI array leak during recovery setup
+Date: Thu, 10 Dec 2026 15:23:23 +0000
+Message-ID: <179691620306.3307.8227071228187050775@kernel.org>
+In-Reply-To: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210151730.429354-1-liguangshuo@mail.sdu.edu.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,48 +65,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2608ca82e03a2kunmc188013588fd8
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQ09NVh0eTRkdGBlMHUweQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=V9ddvS5+ky+BZx/yWPEzfNijAA/jo2Sz+lZYVtE4V+Pw5sRXtQ4aIVLLkpSdKGnuKS+NrXwLH6618xrEQkGD4ZRXv6pKip4qq79GAFNlmef4ZZMunENt3Y0et2iPji3JrvQOIziyREOLDN0OA5T14TVvVSlsgMzjsCJSHym4idU=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=wMbjlRQUYy5p4wOByF03jEZvKrefFF7XnWNRW7spWPo=;
-	h=date:mime-version:subject:message-id:from;
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Hi!
 
-The entity is initialized before its display-list body pool is allocated.
-On pool allocation failure the constructor returns before the entity is
-added to the device list, so the outer unwind cannot destroy it.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Destroy the initialized entity before returning the error.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
 
-This issue was found by our static analysis tool under development.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Fixes: 5d7936b8e27d ("media: vsp1: Convert display lists to use new body pool")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/media/platform/renesas/vsp1/vsp1_clu.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/media/platform/renesas/vsp1/vsp1_clu.c b/drivers/media/platform/renesas/vsp1/vsp1_clu.c
-index 4b7d07d730da..4c21b0a5e616 100644
---- a/drivers/media/platform/renesas/vsp1/vsp1_clu.c
-+++ b/drivers/media/platform/renesas/vsp1/vsp1_clu.c
-@@ -234,8 +234,10 @@ struct vsp1_clu *vsp1_clu_create(struct vsp1_device *vsp1)
- 	 */
- 	clu->pool = vsp1_dl_body_pool_create(clu->entity.vsp1, 3, CLU_SIZE + 1,
- 					     0);
--	if (!clu->pool)
-+	if (!clu->pool) {
-+		vsp1_entity_destroy(&clu->entity);
- 		return ERR_PTR(-ENOMEM);
-+	}
- 
- 	/* Initialize the control handler. */
- 	v4l2_ctrl_handler_init(&clu->ctrls, 2);
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
