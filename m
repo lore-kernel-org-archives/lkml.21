@@ -1,75 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914490;
-	b=cyk3+bgtO26jfr+irNAYUJJB9vRJ1dq+OyvUpNNdTzgyQVTlB5g3m28Q/yH9Zt4JyrUr
-	 VJpdse4FvpvVurBwumJTDJ1WZfOrzUaMUK6Ld79nn5XsZ/lbrHQG9ZyNS4AifZoQwAfjl
-	 htQAyHAX8uv45p7QT+YmSfJ7NGu3kxRJWiUKjmYI2JJKpxZQe7aym7nBT5o+omv8o3mfb
-	 hpHMdW9LbuNJMzE3MOyYmjgDzWsY7BzKtRIhnEBNapOPpdgCeFrFLaSqguXn7FuFo4lEP
-	 NITCNUCVHYl+izp/ELIJuk1mIq4uNm4lvEUzCWecw8dZRlbS99IU4mtQYKeqwYQonSw==
+	t=1796914498;
+	b=QVlvMw8SMPV+HhWfWQJRNRaNNC3xeAmD0ld6GyEXHTryMmSz9IedgabgccMkPEPafJch
+	 rFQbVUmCRboax83gWu2IsFwpdOa5MaYlYlbr5QodUZ/2j1Ve55jU2bMdqLzA6JAD71Egb
+	 acwur6Cgd4/Cosoc83es5z8ApHJE/FYFECPik/2dVdDmuYYpFKwDBDJEmDVwfds2n4hX2
+	 fPh5G9Lk/vWLLXZny1exPJYO829ee5YMpPlZ1+OwvIl422Ijjp6kTf6fk6144HfmuCxJb
+	 u9USznYrwW1NcoHc3dW/VNZARO+tAS+D2IBOwRIL/LlBTD0r3oOo15owd9XPC58HFrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914490;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vbfgov/S9/wCpyCWrw+ssPNoFWCGGbmbiWreTiYcmkk=;
-	b=TfYEbHJIs3MUHf+R6bYjgrZVHRtAOvelJDYqdcLVClj1NN3Wh/L3pQgrt33EdySXQPtO
-	 fJJZPOoKnI2cNB5uAoKHI2CchdoUUM2QEfPJP2J9rsLBnlmrbUXGVP0I5BqIIdtmgugWh
-	 Dvs2DTMHr8NRrTg3eSwViZkCfqqeSRmZyBwn9UpBgGpY/9wWzFmz1wdFyo95ez9kWjIeB
-	 NWW5HOd37z602k2+LQaKg+oP2yxXqZUWY0Ec8LJi3CdaXbS5icBQiDqqi/NZiAcE/CwtE
-	 T7b5+JX19FZ3xGDATOpCmZH7+ijrll3ROtvhpkWWCoFsyJDO+AQWDMvZ3ml6W2qu1dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914498;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
+	b=Rl8RKY+5YH0mc+Pm8Ms+oyXToyrCAhFAKItJu+q6AtgLT1fBLqPogVp2Zx4LLYIxNeHz
+	 5WUbPgV78IjFFpJDlfoCr55Lhu/ImDt14ZlvFi7MJ4j42l4WwKunAoJK0dNANZHFhAQLT
+	 GL3c2+KMjGJdwEV1gnt+vfPFqOq5z4gQlYIZfvGpuFRZj1thbpVkJ1tZmpaAp9+hTRIwP
+	 yMmeOqQ75YDPt8Y01TKXAFiMvZqssrwa47nqWCMk+Xax/G2RZIsMs3htpApDAEvSDylkU
+	 7Sgi08AGNVl0KwN/HMYekn88ugeN7AehRk/NJpgH058i3hXKgz90+QEXOk+tYfsXygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhhTOuBP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VEJhs6CN;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1F1606A335;
-	Thu, 10 Dec 2026 14:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA532606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:54:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA532606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhhTOuBP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C49F1F00A06;
-	Thu, 10 Dec 2026 14:54:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796914489;
-	bh=vbfgov/S9/wCpyCWrw+ssPNoFWCGGbmbiWreTiYcmkk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AhhTOuBPB+UA99xvd3HDaQIIzwgM87pdIGVXYPqgQFbmurVPwi5O/86+2wCVlOt0N
-	 9XXffN6Y1fCz2VKU06pu5+nWSXx9Ov2VkByAb17yhqj2GWhU3EWDFUCm4drj6jrcW0
-	 Jl+QdNddrNcuBrUz8USn0oMZ3Ky+HLW5NkUnmLdeJbEZ0ASZRkHL/A+Nl2cc24+jTP
-	 yoFs6YvATQ+rT+05zforZ0YGUhZ6Xcfa73Lm3e2UTxwIVXAiVahvus+c2TKItidI0d
-	 LJLrI6ncdYZYEdL7ND2TC6dwEC22eeF9j3P7cm84F3OMbO6ssRtJCuHby5L53QW+3E
-	 W5w5NyJe964Vw==
-From: Arnd Bergmann <arnd@kernel.org>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Will Deacon <will@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-	apais@microsoft.com,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	hargar@linux.microsoft.com,
-	Joey Gouly <joey.gouly@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Navneet Singh <navneetsingh@microsoft.com>,
-	Oliver Upton <oupton@kernel.org>,
-	rlmenge@gmail.com,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Zhou Wang <wangzhou1@hisilicon.com>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/4] kselftest/arm64: Add HWCAP test for FEAT_LS64_ACCDATA
-Date: Thu, 10 Dec 2026 15:54:06 +0100
-Message-ID: <20261210145406.2786343-5-arnd@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210145406.2786343-1-arnd@kernel.org>
-References: <20261210145406.2786343-1-arnd@kernel.org>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=VEJhs6CN
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so15442945e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:54:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796914496; x=1797519296; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
+        b=VEJhs6CN0RsMgrNs5gAPjxilFp71r8Lu3sXqF8jrqR7u8A8ZhNl3zYaXCjNYtLHmyA
+         ad/0Woy6MxQBgxUi6Vsjx2/ocfQS6BcQHIRMkZDff63tqZ6QubN0FJd3otOpFE7pR7vk
+         g02kYSmmUYdi0wSTgTG9WxbuaBpU8TpjXj56VK72YPqpb21DbBVKIfLqe+//3gxVH3KL
+         Vc8EpykbFa5qNYa22qcBhFtvmoMDmTNsO0fDfRledTgXWx/ya5oTePZW4Ljr8hMH3fCn
+         VserEDjtXTLp1yVo3Nz7Wq6Kqm0q1CELf/PnYj2yaPZ1Oh9J956wUZxuB1+bvmd4j4Q3
+         nl1w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796914496; x=1797519296;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Cr0a3FE1KqUbflXv624wlO19MqPgNUsF/+zkZUP9z78=;
+        b=YHbZRAfgBtIz5H/O22nUshUQSd/5kI62B6N1UcsZx19KXXRPRANqyPejMckBc37jBa
+         nyQdxhF3eswPE1t2Fz333hyI/7bBB5vV2Xz61hQCfziPHNur8Uedm5HxjvEVSD3arOCz
+         YQBGlsW/70OScXQTdAUxOYho3G5No4TzcDkZVQpsD54olO/RDT2iwIdjBxlkDXtfCE7s
+         WPeMeuEhiDh6s6lUSx7yak9p3TT5Q1c3ZYwaOelkusnZEmr1QjtiB9+94fwjpWqBQVTD
+         0JhpLXBCVMT0HXLrTH1SK9bpYb8dai6Wr8OWO3qfq1XO0Jfn40qMYhn9YcQaXjCfpEMC
+         xiFQ==
+X-Forwarded-Encrypted: i=1; AL+hErHDyaWKoh9tDJHc0dKkuF9xF/VNTM2apMGjBuP6BcPPC+le+z2fxU964IJFOsai82xuBe1ATk7o8iuuM8U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kDlYbHDsIFYFnRJF3LlqovwrxQJx50j8dx/YdD/hQ/Ge1RK/k
+	wohJ1fb58hmMGrUAwvEVfAtwEZg2vsmp+HPGCOFau7iF7g5PHZJ0wiJEPwBgDsgR2qw=
+X-Gm-Gg: AZFdTZdg9bQ701ePWbex8bZtKAdJC9py44lbFLguR2USDP3T18VRW8dYAXrn8q9V/A1
+	lwAaz/YjIx6/TxmitGVpCum1NWgGPUaEX3wHtSPJHd3ipy/2kioMVtry5x1xWHDcMqhDSRbAS59
+	+OLZzjDQxxcpylSxokOm26/pNctPBwj1DMdVdE01rg1tyxUJjKC4cENFX9XKZW+T48qIXvdz9g2
+	pBf4GabVP8JC/KJ5MuGRKcJSTEKn9tEhEHML/SqXIZblJcFTyMJiU4uk0GT0Ez97ePOE50Z9yK9
+	rhbhKOodHEeFtzixDzGPtCsPd+z1yEgcEyCplBmemyduxZ1j4e9jh4xnhWEOLxHK1nLze+PNx6y
+	2r3MUpVMoMaOp2JWr9ib4KITjHA9kn3bHMo0Y3EVf1C84FmpKfnXrMhSul+PMstcE2l1ewVRMC3
+	igLnNzv4XNjhE3Q4K5jRRuJcoAad9OmtTA+gotjyLWvPANXamCnv76StN7CNmGLbt3LrbDvYZXY
+	ocAAJc09mdy+xKZ5pnB9E/TG2ZHn3yx2Qx4izywPnply4BZftLmK2x3vXk3l2Q4ZPJ0GPKGZ1SA
+	6fz3WV5jqyYBOyPRTWoOid4PjDDe8VDHY7QPxAWweSc=
+X-Received: by 2002:a05:600c:3b89:b0:4bb:e287:f4ca with SMTP id 5b1f17b1804b1-4bc19d9d88cmr50312775e9.19.1796914495791;
+        Thu, 10 Dec 2026 06:54:55 -0800 (PST)
+Received: from localhost (109-81-27-207.rct.o2.cz. [109.81.27.207])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e023ca6bedsm14568174f8f.1.2026.12.10.06.54.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:54:55 -0800 (PST)
+Date: Thu, 10 Dec 2026 15:54:54 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: tarunsahu@google.com
+Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com,
+	Chris Down <chris@chrisdown.name>, linux-kernel@vger.kernel.org,
+	Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	David Rientjes <rientjes@google.com>,
+	Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+	Kairui Song <kasong@tencent.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Wei Xu <weixugc@google.com>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Baoquan He <baoquan.he@linux.dev>,
+	kexec@lists.infradead.org
+Subject: Re: [RFC] OOM on unmovable kernel allocations with large free CMA
+ (no non-CMA -> CMA migration)
+Message-ID: <axq9PthA3hlN6G3V@tiehlicka>
+References: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+ <axG0Aq0mUmK82OuC@tiehlicka>
+ <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,97 +117,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <9huz1p7uatzr.fsf@tarunix.c.googlers.com>
 
-From: Arnd Bergmann <arnd@arndb.de>
+On Sun 06-12-26 23:07:20, tarunsahu@google.com wrote:
+> Michal Hocko <mhocko@suse.com> writes:
+> 
+> Hi Michal,
+> 
+> I have tried responding to your both comments in one big comment below.
+> Please take a look.
+> 
+> > Sorry for cutting your message somehow aggressively but I suspect that
+> > with the current CMA semantics there is not really much you can do about
+> > your problem. You have reservations and expect you size them to your
+> > known users. From that POV you are effectively creating a restricted
+> > resource (similar to 32b low/high mem situation). You can (ab)use CMA
+> > ranges for movable allocations as an optimization but at the end of the
+> > day those need to be migrateable away to preserve the original intention
+> > for the CMA.
+> >
+> > On Thu 03-12-26 17:58:37, tarunsahu@google.com wrote:
+> >> 3. Reclaim (shrink_folio_list() / kswapd / direct reclaim) has no path
+> >>    to migrate ordinary movable pages from non-CMA ZONE_NORMAL into free
+> >>    CMA pageblocks when non-CMA is exhausted. Without swap (or before
+> >>    swap-out makes progress), the zone is declared all_unreclaimable and
+> >>    the OOM killer fires despite large free_cma.
+> >
+> > So what happens when you have your real CMA user to request the reserved
+> > CMA and it is occupied by movable allocation that simply cannot be moved
+> > because there is no target to move it.
+> >
+> > In other words isn't this just moving the problem around?
+> 
+> Not necessarily.
+> 
+> Ther is a CMA user that does not need CMA till the end of kernel
+> life. They use it only just before kernel performs kexec. This is KHO.
+> and KHO reserve CMA at the beginning of the boot and this CMA memory
+> remains till the end of the kernel life.
 
-Add tests for FEAT_LS64_ACCDATA, similar to FEAT_LS64 test added in
-57a96356bb69 ("kselftest/arm64: Add HWCAP test for FEAT_LS64").
+OK, this is similar to crashdump kernel cma reservation.
 
-st64bv0 only works on very specific devices and returns a bus error on
-anything else, but an illegal instruction on machines without the feature.
+> CMA area currently anyway are used for movable pages. It is just
+> allocated based on some conditional rules. What I am proposing is to
+> conditionally enable (which will also be configurable) [0] the migration of
+> movable pages to CMA area. This will utilize the memory properly and
+> avoid unnecessary OOM caused by non-movable pages when certain CMA area
+> never going to be used till the end of the kernel lifetime.
 
-Based on an earlier patch by Yicong Yang.
+So essentially you would like to consider (some) CMAs as a memory tier
+and allow demotion to them, right?
 
-Cc: Yicong Yang <yangyicong@hisilicon.com>
-Link: https://lore.kernel.org/all/20241202135504.14252-4-yangyicong@huawei.com/
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
----
- tools/testing/selftests/arm64/abi/hwcap.c | 54 +++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
-
-diff --git a/tools/testing/selftests/arm64/abi/hwcap.c b/tools/testing/selftests/arm64/abi/hwcap.c
-index 19fca95f7c22..22fcb68d514a 100644
---- a/tools/testing/selftests/arm64/abi/hwcap.c
-+++ b/tools/testing/selftests/arm64/abi/hwcap.c
-@@ -693,6 +693,52 @@ static void ls64_sigill(void)
- 	/* ST64B x0, [x8] */
- 	asm volatile(".inst 0xf83f9100" : : "r" (xt_1), "r" (xn)
- 		     : "x1", "x2", "x3", "x4", "x5", "x6", "x7");
-+	sigaction(SIGBUS, &old, NULL);
-+}
-+
-+static void ls64_accdata_sigill(void)
-+{
-+	struct sigaction ign, old;
-+	char dst[64] __aligned(64);
-+
-+	/*
-+	 * Like LS64, LS64_ACCDATA requires both the feature to be
-+	 * available in hardware, and the address to be on a device
-+	 * capable of the transaction.
-+	 * In addition, the device driver that has mapped the device
-+	 * must have created a PASID that can be used as ACCDATA
-+	 * for shared virtual addressing.
-+	 *
-+	 * For testing the ABI, check only that st64bv0 on a user
-+	 * gives SIGILL without the hwcap, but ignore the expected
-+	 * SIGBUS that happens when the HWCAP is enabled but PASID
-+	 * is not.
-+	 *
-+	 * With PASID enabled, the error status would be reported in
-+	 * 'st' instead of SIGBUS, but that can only be tested if a
-+	 * PASID is set for this thread.
-+	 */
-+	ign.sa_sigaction = ignore_signal;
-+	ign.sa_flags = SA_SIGINFO | SA_RESTART;
-+	sigemptyset(&ign.sa_mask);
-+	sigaction(SIGBUS, &ign, &old);
-+
-+	register void *xn asm ("x8") = dst;
-+	register u64 xt_1 asm ("x0") = 1;
-+	register u64 xt_2 asm ("x1") = 2;
-+	register u64 xt_3 asm ("x2") = 3;
-+	register u64 xt_4 asm ("x3") = 4;
-+	register u64 xt_5 asm ("x4") = 5;
-+	register u64 xt_6 asm ("x5") = 6;
-+	register u64 xt_7 asm ("x6") = 7;
-+	register u64 xt_8 asm ("x7") = 8;
-+	register u64 st asm ("x9");
-+
-+	/* ST64BV0 x9, x0, [x8] */
-+	asm volatile(".inst 0xf829a100" : "=r" (st) :
-+			"r" (xt_1), "r" (xt_2), "r" (xt_3), "r" (xt_4),
-+			"r" (xt_5), "r" (xt_6), "r" (xt_7), "r" (xt_8),
-+			"r" (xn));
- 
- 	sigaction(SIGBUS, &old, NULL);
- }
-@@ -1300,6 +1346,14 @@ static const struct hwcap_data {
- 		.sigill_fn = ls64_sigill,
- 		.sigill_reliable = true,
- 	},
-+	{
-+		.name = "LS64_ACCDATA",
-+		.at_hwcap = AT_HWCAP3,
-+		.hwcap_bit = HWCAP3_LS64_ACCDATA,
-+		.cpuinfo = "ls64accdata",
-+		.sigill_fn = ls64_accdata_sigill,
-+		.sigill_reliable = true,
-+	},
- };
- 
- typedef void (*sighandler_fn)(int, siginfo_t *, void *);
+Whether that is a viable plan I cannot tell. It seems that kho and kdump
+are mostly piggy backing on CMA just because it is an existing mechanims
+to have a reusable memory with some constrains. Anyway I would look into
+how/whether memory tiering approach could be leveraged for this purpose
+first rather than inventing a copletely new approach.
 -- 
-2.53.0
-
+Michal Hocko
+SUSE Labs
