@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796927220;
-	b=eUfCh3SlTwYafK8l+n3nkWy25vNyb/2waidk5OsjBpfEIg/Y9IhI5F1yggoIcteXIwqK
-	 1O8vHmhY4hZD+xa9sYNE+U6/Tyf9L7aUc7GtqHzs29BY0bbTpL7y2GPYefS8AqHmAyqze
-	 5N2XcRIF0XsaFRtd64uKmy8vy36UOz16EbNYjchS3ttaLYLNp2pMCAkUfVcr1ugJOyLA1
-	 IrtGQERcsfLaxHnMhJXfMk3og/J/ZqEM9qeUsnvurfHqk+EOLBvMnKvOnLYoWQvHetx41
-	 1oatkz6kTsTkxY3zvxA1sEHROBXxnYm+Bmc0orUSnsDTGQtWlcbcuAyVeP4QnK4djrg==
+	t=1796927250;
+	b=a77Xc7TM3nK71X9zwqacd7/iqWROZ9allFekIcx/JEpGVgY4VaeepLhL88MRpBv5DQn0
+	 ToHKGnEIsjuMiDji44ybzcR5mrIvGlrk8K87nyqCqugPvv4Tat5J1KuIX1nKFZl9UUqfN
+	 42785c7rbTqbh81bt001wccjUxnhtmGxezao5avmT20Zfvw2ovQv7RVc6MZdXuIHCJTHy
+	 LHxiSx1tTygxsyDLLaMxso+2j5izOffvrmVYgrO1GJS4eqnfbfxvxV0oZJ0HtQ2nIEB2X
+	 OdosP1TTeRTT40PlDe+vdLCer+tkKHb6HVbRPUcZsRQ8eHmLq7dybnIJFa6/5qwS+6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796927220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AQezZ1vBLAGuZtwXMrp3th7VH1W4syJsi5F0WkoXayU=;
-	b=lxCWLkpplKAWZbzCMebzbi9QQ7OLL+92CNxwq0SOntypz+NMCmx/kmFu74bjYzsTAQRj
-	 T9/acLsMWzA3zWLcbjYqBcCMiNYuD4kGIQ6aCXR+IJOl8Dx8d2KQ5Dx6LN6CDGWIiJw//
-	 uU3Eu68CNITdpPZm/O9G9UNNxeJjUSvrXYAqDjcPsHr+yiRGC3KU6cdEy8ADpXhNeSaGe
-	 D+vzRw5Q7QW61R1CUMZ9+mCffsJtdc/TO8SG5fMHmvzUr19hTCF25E+qYHT5pNRFEJ1q2
-	 cwI2WbwcmCV3/ApBZgOrrDMvPRnTW+THHhq4vbxmgvhb41nX6UC2XfSPqDF7xqZRliw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927250;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YcqKKJuW7NlDqbNhvkZu4PGhfBRJtui5Mpyta7ZWNN8=;
+	b=O4G21EPl8Pxzm0nHvcRfkh15BRKVfpZSw0k7/Zgl1WSWQr5wabWbNGb2pv+KaqXxE+CA
+	 wL1mRMjYUwx4KvtZAUx+k3sL9e9KbizPC0ZI4IW5x4EWW+aCicwjXunluD3binCwIqDXO
+	 3xmIgESKO992jVpUY9qwGVcjJegsVbtJ2yfvvNkst/sDcXLVzjDwoyl+6NboobeW5LR4i
+	 Xw8GyVUYtBG/s5TWrq6CHZkJPnNCR5udhewz0fkQ1n7vFk5k3ltvGLYMB5C9XpFmPEJFy
+	 15CB5bGiczOZaoywq/1zuYiD6vgRwSWTHP/LY+CtGELsu4SAjVkIlAM2CHn1z/0p8gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SiHhtEAV;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl2h1gT+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E07606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47E07606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C1F7606A31D;
+	Thu, 10 Dec 2026 18:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SiHhtEAV
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-492f0a1b685so66461f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:26:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796927217; x=1797532017; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AQezZ1vBLAGuZtwXMrp3th7VH1W4syJsi5F0WkoXayU=;
-        b=SiHhtEAVqBQnV9ab6xo2x8jb0ZDTGKETEYwU76e7GU9VpzYhmJs1SRIR5N11peoRAx
-         hlei2kheSWpEFF3tGirFi3k3hUqn9aa06fxfTRsbx5QRitm5/nulR3tpZdMQCtFYZZc1
-         sOjdTJTLT7Kyqbiam7aESk4+IwJi3+e6HrK8aIXXrRQZiT40OHe+IvXGhGyMUCIcDI9s
-         ZlANvQ8e87NJ80dkdNzfpFMuo1tXWR6ahpEMvJ+WwQ9xtGT7fhu/m1Q0Buju7dfjWIGv
-         FrkTvBHOQFixbo4LNMJHFXKNFrtsJDJpyC+izVLiWEZjHG3G7/BQ/lHafIUHVMz1heyP
-         ydNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796927217; x=1797532017;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AQezZ1vBLAGuZtwXMrp3th7VH1W4syJsi5F0WkoXayU=;
-        b=oRnk6II6101EKmCgM+KCvoD183uDddu3Mz6WjVYeKSW7uUMsUKV+jRKe90CZjsa0j/
-         LzoNfHNkdG3gMMrQT91OZ/m8xITHOydtwIFMjKbYPlGPkIcitWadaYAErOCtk9HJVhqV
-         KkrCXf7OLnsYB/HudAmQ0WHHpsFK1D+oM4o4zr1w6CSym81KZiULuVMzFNbEOEg6zLmu
-         7J3/SvB0EbwNQ8a8tw1pUT+33sAkO89DBpuqE06Um5h/pErX0XiANiVEKYBoJtRrtYve
-         /4cAW9XwYFCBWhwij1PVgwbEc0dECzRFLGqGWML3krlWttPGrmZxb2XL4nIl8kr+OCvG
-         A76w==
-X-Forwarded-Encrypted: i=1; AL+hErGgS4v7K9MWRdPpMk4pHpkA10GyRLt7lR1o79ok0TEVb+JTIYOOG/hc35Mkb3Ai+HQNPrGGfg5q03wfuzY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPdAvuzlS9XnS3MdibaHmdANHpjP4kaNcDSaoFHJVALJHlRjuY
-	0Ylsrqlp1q6jxhJ89PXak8wASE0gWxn6OZdrsa7UVJihBaITV3CqVc0e
-X-Gm-Gg: AZFdTZelyzg6gS17jOSVa+gJ2ovx7Jdq6YjMVbirPUbIfL0DPqYZz+wWa+IKFIgi35U
-	GoyGp9ME5ECvtin8FJZd1BwKhBHOa7AJnGAL3CTCBAh9YP1Q8X5IFX+bIe/gAzpvwomlXY55A2q
-	gQ2eDRxaPtohiB3CND/8Kh3TUuqUfyCu0cZU478Xxgt3lYpCkq0c+wNUL/ETapzRDssoge8Zo/D
-	YNza14eAorIELjzO0Xm4pP40xQ6wbUTYaGWuOHS0HuTqrWonN7bJbY3rYuzA6PZa+YBff2Yk8aA
-	3mf1AVvpUU5HntXRrWrQbmySejuSGYTiXSH5GnI//Hbg0UsspfKl1eS6j14p9ILqtgKepU1PXDs
-	QAvMCGQ9yhUrflxwxpWLUl/tE+NXwp4BnflYUkHiC97U5ioSYFgI9Q7jLj1maWmEBJ8v+jhfCH/
-	PVkCstU6/mvYvu93VbJ+1eU0eVFjM2RGDGpsCNDqPgQ+szT1ovQUrDWVxjtvlHNmvFcd5pFSv1C
-	NqqhzHD4uAEPWyteWTpIQWyB7kAo2LzUUQ3L+ddDk51KRQAand9Rj+YVDAfWjscjnarShKAci41
-	bTCljSy02/msxjSMPXdpUIMaOrkHOY6LH7ZNlFbY+duvwPzOyeUx+2mR6/2txSsVWz5IEOrUvmv
-	/
-X-Received: by 2002:a5d:5d0d:0:b0:4a9:df02:6040 with SMTP id ffacd0b85a97d-4e33a14c8aemr209001f8f.3.1796927217379;
-        Thu, 10 Dec 2026 10:26:57 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b7315sm29692f8f.52.2026.12.10.10.26.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 10:26:56 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl2h1gT+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846C01F0092B;
+	Thu, 10 Dec 2026 18:27:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796927250;
+	bh=YcqKKJuW7NlDqbNhvkZu4PGhfBRJtui5Mpyta7ZWNN8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nl2h1gT+uVkjXYurCnAiU/QdCyb/RnPJAxlcnbvnuXlkChkf//TZfqGcd7kEps7kr
+	 nALGpfakIWgmXLzLKxM+6UWrRzfRWkB3DOFpr+d2xvSEKXuCZH1SzvikJ4C1rd0AMd
+	 d8x/nr2InwhfBLI2q+XoU/C4D7phA0lundzF9HrKDsq0Ck0wrL3wUui47Zp4ZS7p1U
+	 xRduoOMiFAFFFRECNCBOEav28PkAV6C2FtEhLvinbR8zEyCtT128c2s7sxqHTqh94o
+	 gdi8yVCwKAkB6pFLogLmQXeBCUDS8Og03ZiXtg1OMwg6APwosdG/zkFiORjVDrt4eZ
+	 iM5TewzO+IqPw==
+Date: Thu, 10 Dec 2026 18:27:26 +0000
+From: Conor Dooley <conor@kernel.org>
+To: =?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Norman Herms <dockseed@proton.me>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH RESEND v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
-Date: Thu, 10 Dec 2026 18:26:19 +0000
-Message-ID: <20261210182619.377618-4-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210182619.377618-1-pmazzini@gmail.com>
-References: <20261210182619.377618-1-pmazzini@gmail.com>
+	Jun Chang <jun.chang@metanoia-comm.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Randolph Sheng-Kai =?utf-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: reset: add Metanoia MT2824
+Message-ID: <20261210-broadside-payee-79b049055a91@spud>
+References: <20261209-mt2824-reset-v1-0-7cf101ce9e1b@bootlin.com>
+ <20261209-uncut-elevator-f482e135e013@spud>
+ <20261209-hamstring-manlike-053fd78f18ec@spud>
+ <NBwKo2cxRFWWqWk2jeqYhA@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,36 +64,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="1dtOGGUAtESni84c"
+Content-Disposition: inline
+In-Reply-To: <NBwKo2cxRFWWqWk2jeqYhA@bootlin.com>
 
-The binding now lists one interrupt per implemented IRQ bank, and the
-A523 has no PA IRQ bank. Drop its interrupt.
+--1dtOGGUAtESni84c
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interrupt")
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-Acked-by: Chen-Yu Tsai <wens@kernel.org>
----
-Chen-Yu asked for this to go through the pinctrl tree with 1/3 and 2/3.
+On Thu, Dec 10, 2026 at 09:38:12AM +0100, Beno=EEt Monin wrote:
+> On Wednesday, 9 December 2026 at 19:02:45 CET, Conor Dooley wrote:
+> > On Wed, Dec 09, 2026 at 06:00:12PM +0000, Conor Dooley wrote:
+> > > On Wed, Dec 09, 2026 at 04:28:50PM +0100, Beno=EEt Monin wrote:
+> > > > Document the reset block found in the Metanoia MT2824 SoC.
+> > > >=20
+> > > > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > > > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > > > Signed-off-by: Beno=EEt Monin <benoit.monin@bootlin.com>
+> > > > ---
+> > > >  .../bindings/reset/metanoia,mt2824-reset.yaml      | 40 ++++++++++=
+++++++++++++
+> > > >  1 file changed, 40 insertions(+)
+> > > >=20
+> > > > diff --git a/Documentation/devicetree/bindings/reset/metanoia,mt282=
+4-reset.yaml b/Documentation/devicetree/bindings/reset/metanoia,mt2824-rese=
+t.yaml
+> > > > new file mode 100644
+> > > > index 000000000000..a1cbc0829927
+> > > > --- /dev/null
+> > > > +++ b/Documentation/devicetree/bindings/reset/metanoia,mt2824-reset=
+=2Eyaml
+> > > > @@ -0,0 +1,40 @@
+> > > > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > > > +%YAML 1.2
+> > > > +---
+> > > > +$id: http://devicetree.org/schemas/reset/metanoia,mt2824-reset.yam=
+l#
+> > > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > > +
+> > > > +title: Metanoia Reset Controller
+> > > > +
+> > > > +maintainers:
+> > > > +  - Jun Chang <jun.chang@metanoia-comm.com>
+> > > > +
+> > > > +description: |
+> > > > +  The Metanoia MT2824 reset controller provides two reset function=
+s:
+> > > > +  a system reset request, used to reboot the SoC, and the individu=
+al
+> > > > +  reset lines of the on-chip controllers.
+> > > > +
+> > > > +properties:
+> > > > +  compatible:
+> > > > +    const: metanoia,mt2824-reset
+> > > > +
+> > > > +  reg:
+> > > > +    maxItems: 1
+> > > > +
+> > > > +  "#reset-cells":
+> > > > +    const: 1
+> > > > +
+> > > > +required:
+> > > > +  - compatible
+> > > > +  - reg
+> > > > +  - "#reset-cells"
+> > > > +
+> > > > +additionalProperties: false
+> > > > +
+> > > > +examples:
+> > > > +  - |
+> > > > +    reset-controller@10000000 {
+> > > > +        compatible =3D "metanoia,mt2824-reset";
+> > > > +        reg =3D <0x10000000 0x20>;
+> > >=20
+> > > Suspect region size. Please provide a relatively clean soc dts where I
+> > > can see this in use, that demonstrates that this should not actual be=
+ a
+> > > syscon.
+> >=20
+> > I found one myself, but it's not exactly conclusive.. I assume that
+> > there isn't going to be $something-else at 0x1...24?
+> >=20
+> Yes, there is nothing at 0x10000024. The range of the RST block is only 0=
+x20
+> bytes. The next block in the memory map starts at 0x10010000.
 
- arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-index 85ef492ffeae..fc4d714a96ea 100644
---- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-@@ -129,8 +129,7 @@ gpu: gpu@1800000 {
- 		pio: pinctrl@2000000 {
- 			compatible = "allwinner,sun55i-a523-pinctrl";
- 			reg = <0x2000000 0x800>;
--			interrupts = <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
--				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
-+			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
--- 
-2.53.1
+>=20
+> > >=20
+> > > Thanks,
+> > > Conor.
+> > >=20
+> > > > +        #reset-cells =3D <1>;
+> > > > +    };
+> > > >=20
+> >=20
+> >=20
+> >=20
+>=20
+>=20
+> Best regards,
+> --=20
+> Beno=EEt Monin, Bootlin
+> Embedded Linux and Kernel engineering
+> https://bootlin.com
+>=20
+>=20
+>=20
 
+--1dtOGGUAtESni84c
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxrvDgAKCRB4tDGHoIJi
+0kExAP9OdkINQQhI2oCEI5bs1cDN9yXMXMlSkEWxQkXJy5kXuQEAkqyXqWrZlxZM
+kQDwY9WFC2jAIPCQkzgXsFfOk1fZAgI=
+=tgF8
+-----END PGP SIGNATURE-----
+
+--1dtOGGUAtESni84c--
