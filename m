@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.249
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891796;
-	b=EN0YpHfI1nVE6CNstQyMCFtlld4Aqob+ZH9hoylkjhSc5OfKotu9Jo/nHZWMIAI2liqM
-	 /dPHd6pAJ1RSdc9A9hHgSBtL8p54SJioeD7XfI1I1cJulUVK3VkLbNGMkxT93OVCKvfcm
-	 68gAIfOp5cT/vKTOvCdieBzq77nCY7OV8HXmWllR2lk2UoBrQGnxpPumkCw/Eyy3cMw1Z
-	 /vfeapV38XIQzSJ+YIpMzWL4DbT6+2sAbqfn174uqhwwA2HBXGH/m5ybiT1z01iEtA6gh
-	 xwCL0kBqQbBM5mQ5BbOPSov3ehEYCQ5rluQAHyMxRRtGhnGpT4KFnFMBLROHkZdtoDA==
+	t=1796891820;
+	b=PV/nq5JR2SyYJKPZIYEqYi7GvH/M89vAtnNFMo8mwudekXnSjkaVDY2BYjNniPg57Jbl
+	 Y7Ii2Ph4dTbv1QEkVf18uSJOBWs16J65j7axj85azIzjp1VYmSWJeZG9JN7uQuGiJhpRM
+	 ETqqNH0F3q7s95XGkw1kJrIybcVIgkphSdQK9oWEVI4mA1sjJf1/dvcHZliQxPb4G7CER
+	 askiObNlp7CFizrJV12v9R6mceeMJoyObYVCn2ADEEkc18gleSrlvuVTO/UnamVKYDhr5
+	 sr+XJR0KLGAMdYCysvMOckhPEx+I6wE3OprQMtt3Nk+v89SdWj7Jp10GaHtk4pdgqsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891820;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=8II7aPtnGJz5mmtIdeBUkBZesKohK6F+h9ODTxoE7AI=;
-	b=M58OyhNIAzDvL8973lCASFu6Is8CqSEwUCGTT/lIHbx5PKxqIAR/FRMBPzauRcFwGKjx
-	 BC2sqtHY1V+wG3Aq4wDOlqK4YRK5qYxNZib5Y7dHTalpcOOvjJG+lY/eCFK5gFFa6RXDr
-	 9R4jc9bRhNZU4/ZAxw80Oz0to6AjvVTGXJ+fDaWnwLhgGq40C9vzVNUjy/+MeezfVNx51
-	 NBiTqKOnNdaH38XcGIrVmmfo1ksiEPmIH3w1s4qopQNVhTUkwfWz49Y77by6yChPvJi8D
-	 Ngaa5mWEfqkYBCVcgbz/SeartIX80kbEm4URwKAJW81Yude2WsIy/Ny12fbFU2hKGkg==
+	bh=0+Nvc22j3GOlveFPBBKrnoFgqzAqRDrSuy4ZtRL2vJ8=;
+	b=d0deX1gQTSJjYH0SuXVjBdQVkSWFaKK8wJRAavbLQfP3Q/t1MYxdnXLY7Fr3yi9R5HP9
+	 6m1WHkCstUmfcgXK7ElaQNzg85WDsWgy5oLxqtulqfR5x1rOiGjWNb9P5V1tqEPCspNR/
+	 sfxZwPC/qzPZNCrkHRj7Ui06alemvIwgvFRGn53+OX64qN3wnnEzAlw/hrB0G7VQxP5A9
+	 1IQvUzWAaWe0PTVBXPL5i18cWIyhrXnyDPe9PCbs1zv8Z5/eB9345aghu+EUIPHXpBlon
+	 VMs/iYa0kt7QUHGhYqsx1YAnyTkRCTcDDFzBx8xn7wdUSHioWqayVJDPap5erXtQ5Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="FD4q/4/K";
-	arc=none smtp.remote-ip=95.215.58.209
-Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=drCvXdVL;
+	arc=none smtp.remote-ip=95.215.58.249
+Received: from mta1.migadu.com (out-249.mta1.migadu.com [95.215.58.249])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DF2606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0DF2606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DFF606A69E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:36:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DFF606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FD4q/4/K
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=drCvXdVL
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=i8bNak3VfKL8+uR4RLlWShwvGAYgahqi+luVopjVCrI=;
+DKIM-Signature: a=rsa-sha256; bh=w0DLnvPNXVXaWQl/eHOLflOzkkh4aNiGVspTWrdRQO4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796891793; v=1; x=1797496593;
- b=FD4q/4/KFqIX98gtzyXThUAHM0V1lwmGHSL06JkMR1oC3tYosoKq4HDYcv5u2KQbwQKOIrn+
- jq/ppBJK8bC11LSl+3zacjMcXPCEjs84iT56ODhhD8JDwfLe1XTFl+Jihmr2JavinZDjhc60TUb
- OM7Dy8IrLevaJ4gdZthhPaLw=
+ t=1796891817; v=1; x=1797496617;
+ b=drCvXdVLZ7wZ+OnBGSV0KzkGR1SeNpfUNHAaMqi2z3sN/1i6nmWL32KiET/wJTqC+Gyw8QH9
+ yIk1RotD3ywbKo6zb6LA1wjCS61ceuDa+Q5ISPi8OwKJCR0zXUbJyrq39CbZfzbtfzmVGZ9ZW/O
+ ks029R0BQRv+L7Ul6/M1PWMI=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ab30c9bc533c785d;
-	Thu, 10 Dec 2026 08:36:33 +0000
-X-Mizu-Trace-ID: ab30c9bc533c785d
+Received: by smtp.migadu.com with ESMTPS id f8c997dcbcf20c64;
+	Thu, 10 Dec 2026 08:36:57 +0000
+X-Mizu-Trace-ID: f8c997dcbcf20c64
 X-Migadu-Flow: FLOW_OUT
 From: Fuad Tabba <fuad.tabba@linux.dev>
 To: Marc Zyngier <maz@kernel.org>,
@@ -68,9 +68,9 @@ Cc: Will Deacon <will@kernel.org>,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 10/18] KVM: arm64: selftests: Add pkvm_smccc hypercall test
-Date: Thu, 10 Dec 2026 08:35:05 +0000
-Message-ID: <20261210083513.2257593-11-fuad.tabba@linux.dev>
+Subject: [PATCH v3 15/18] KVM: arm64: selftests: Add pkvm_lifecycle teardown test
+Date: Thu, 10 Dec 2026 08:35:10 +0000
+Message-ID: <20261210083513.2257593-16-fuad.tabba@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261210083513.2257593-1-fuad.tabba@linux.dev>
 References: <20261210083513.2257593-1-fuad.tabba@linux.dev>
@@ -86,155 +86,147 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-EL2 handles a protected guest's SMCCC calls other than PSCI rather than
-forward them to the host. The vendor-hyp feature bitmap advertises only
-FEATURES and the three memory calls.
+A protected VM holds one of the KVM_MAX_PVMS entries of EL2's VM table
+until teardown has reclaimed its pages. If teardown leaks entries,
+KVM_CREATE_VM eventually fails.
 
-Check SMCCC_VERSION, the vendor-hyp UID and feature bitmap, that the
-calls EL2 doesn't implement (FF-A, TRNG, an unknown function) return
-NOT_SUPPORTED, and that an SMC makes the guest take an UNDEF.
+Create, run and free twice that many VMs, four alive at once, freed in
+random order. Check that a VM's memory survives the others' teardown,
+and that freeing a VM drops the process's locked memory by what its
+runs added.
 
 Tested-by: Ștefania Ion <stefion@google.com>
 Tested-by: Mihai Moldovanu <mmol@google.com>
 Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 ---
  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../testing/selftests/kvm/arm64/pkvm_smccc.c  | 116 ++++++++++++++++++
- 2 files changed, 117 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ .../selftests/kvm/arm64/pkvm_lifecycle.c      | 107 ++++++++++++++++++
+ 2 files changed, 108 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
 
 diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index b70bb4a8740df..c41be01a2f27d 100644
+index e607e7c5f22c3..5e827a29a4437 100644
 --- a/tools/testing/selftests/kvm/Makefile.kvm
 +++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -193,6 +193,7 @@ TEST_GEN_PROGS_arm64 += arm64/page_fault_test
- TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
+@@ -194,6 +194,7 @@ TEST_GEN_PROGS_arm64 += arm64/pkvm_host_abi
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_id_regs
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_irq
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_isolation
++TEST_GEN_PROGS_arm64 += arm64/pkvm_lifecycle
  TEST_GEN_PROGS_arm64 += arm64/pkvm_mem_share
  TEST_GEN_PROGS_arm64 += arm64/pkvm_psci
-+TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
- TEST_GEN_PROGS_arm64 += arm64/psci_test
- TEST_GEN_PROGS_arm64 += arm64/sea_to_user
- TEST_GEN_PROGS_arm64 += arm64/set_id_regs
-diff --git a/tools/testing/selftests/kvm/arm64/pkvm_smccc.c b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
+ TEST_GEN_PROGS_arm64 += arm64/pkvm_smccc
+diff --git a/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c b/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
 new file mode 100644
-index 0000000000000..a07e8db56b6f2
+index 0000000000000..87b7e69ce8885
 --- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/pkvm_smccc.c
-@@ -0,0 +1,116 @@
++++ b/tools/testing/selftests/kvm/arm64/pkvm_lifecycle.c
+@@ -0,0 +1,107 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * pkvm_smccc - the SMCCC calls EL2 handles for a protected VM, and an SMC from the guest.
++ * pkvm_lifecycle - more protected VMs than EL2's VM table holds, freed out of order.
 + *
-+ * Copyright (C) 2025 Google LLC
++ * Copyright (C) 2026 Google LLC
 + * Author: Fuad Tabba <fuad.tabba@linux.dev>
 + */
-+
-+#include <linux/arm-smccc.h>
-+#include <linux/bits.h>
 +
 +#include "kvm_util.h"
 +#include "pkvm.h"
 +#include "processor.h"
 +#include "test_util.h"
 +
-+/* The vendor-hyp feature bitmap EL2 advertises to protected guests. */
-+#define KVM_FEATURES (					\
-+	BIT(ARM_SMCCC_KVM_FUNC_FEATURES) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_HYP_MEMINFO) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_MEM_SHARE) |		\
-+	BIT(ARM_SMCCC_KVM_FUNC_MEM_UNSHARE))
++/* EL2's VM table has KVM_MAX_PVMS entries, and a VM holds one until it's freed. */
++#define VM_TABLE_SIZE	255
++/* Enough that leaking every second VM's entry fills the table. */
++#define NR_VMS		(2 * VM_TABLE_SIZE)
++#define NR_ALIVE	4
 +
-+#define FFA_VERSION_FUNC_ID						\
-+	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_32,	\
-+			   ARM_SMCCC_OWNER_STANDARD, 0x63)
-+#define FFA_VERSION_1_0		BIT(16)
++struct pvm {
++	struct kvm_vm *vm;
++	struct kvm_vcpu *vcpu;
++	u64 tag;
++	size_t locked;
++};
 +
-+/* An unallocated vendor-hyp function id. */
-+#define UNKNOWN_FUNC_ID							\
-+	ARM_SMCCC_CALL_VAL(ARM_SMCCC_FAST_CALL, ARM_SMCCC_SMC_64,	\
-+			   ARM_SMCCC_OWNER_VENDOR_HYP, 30)
-+
-+extern unsigned char smc_insn;
-+
-+static volatile u64 undef_pc;
++static u64 tag;
 +
 +static void guest_code(void)
 +{
-+	struct arm_smccc_res res;
-+	unsigned long ret;
-+
 +	pkvm_guest_init();
-+
-+	/* The vendor-hyp calls require SMCCC 1.1. */
-+	ret = pkvm_hvc(ARM_SMCCC_VERSION_FUNC_ID, 0, 0, 0);
-+	__GUEST_ASSERT((s32)ret >= ARM_SMCCC_VERSION_1_1, "SMCCC_VERSION 0x%lx", ret);
-+
-+	smccc_hvc(ARM_SMCCC_VENDOR_HYP_CALL_UID_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
-+	GUEST_ASSERT_EQ(res.a0, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_0);
-+	GUEST_ASSERT_EQ(res.a1, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_1);
-+	GUEST_ASSERT_EQ(res.a2, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_2);
-+	GUEST_ASSERT_EQ(res.a3, ARM_SMCCC_VENDOR_HYP_UID_KVM_REG_3);
-+
-+	smccc_hvc(ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID, 0, 0, 0, 0, 0, 0, 0, &res);
-+	GUEST_ASSERT_EQ(res.a0, KVM_FEATURES);
-+	GUEST_ASSERT_EQ(res.a1, 0);
-+	GUEST_ASSERT_EQ(res.a2, 0);
-+	GUEST_ASSERT_EQ(res.a3, 0);
-+
-+	/* EL2 returns NOT_SUPPORTED for a call it doesn't implement, rather than forward it. */
-+	ret = pkvm_hvc(FFA_VERSION_FUNC_ID, FFA_VERSION_1_0, 0, 0);
-+	GUEST_ASSERT_EQ(ret, SMCCC_RET_NOT_SUPPORTED);
-+	GUEST_ASSERT_EQ(pkvm_hvc(ARM_SMCCC_TRNG_VERSION, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
-+	GUEST_ASSERT_EQ(pkvm_hvc(UNKNOWN_FUNC_ID, 0, 0, 0), SMCCC_RET_NOT_SUPPORTED);
-+
-+	GUEST_DONE();
++	for (;;)
++		GUEST_SYNC(READ_ONCE(tag));
 +}
 +
-+static void undef_handler(struct ex_regs *regs)
++/* The tag comes from the guest's own memory, so it shows the VM survived the others' teardown. */
++static void run_vm(struct pvm *p)
 +{
-+	undef_pc = regs->pc;
-+	regs->pc += 4;
-+}
++	size_t locked = pkvm_host_locked_vm();
++	struct ucall uc;
++	u64 cmd;
 +
-+/* EL2 injects an UNDEF for a protected guest's SMC. */
-+static void guest_smc(void)
-+{
-+	pkvm_guest_init();
++	vcpu_run(p->vcpu);
 +
-+	{
-+		register u64 x0 asm("x0") = ARM_SMCCC_VENDOR_HYP_KVM_FEATURES_FUNC_ID;
-+
-+		asm volatile("smc_insn: smc #0" : "+r"(x0) : : "memory");
++	switch (cmd = get_ucall(p->vcpu, &uc)) {
++	case UCALL_SYNC:
++		break;
++	case UCALL_ABORT:
++		REPORT_GUEST_ASSERT(uc);
++		break;
++	default:
++		TEST_FAIL("Unexpected guest exit: ucall %lu", cmd);
 +	}
-+	GUEST_ASSERT_EQ(undef_pc, (u64)&smc_insn);
-+	GUEST_DONE();
++	TEST_ASSERT_EQ(uc.args[1], p->tag);
++
++	p->locked += pkvm_host_locked_vm() - locked;
 +}
 +
-+static void run_guest(void *guest_code, bool smc)
++static void create_vm(struct pvm *p, u64 tag_val)
 +{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
++	p->vm = pkvm_vm_create_with_one_vcpu(&p->vcpu, guest_code);
++	p->tag = tag_val;
++	p->locked = 0;
++	write_guest_global(p->vm, tag, tag_val);
 +
-+	vm = pkvm_vm_create_with_one_vcpu(&vcpu, guest_code);
-+	if (smc)
-+		vm_install_sync_handler(vm, VECTOR_SYNC_CURRENT, ESR_ELx_EC_UNKNOWN, undef_handler);
-+	pkvm_run_loop(vcpu, NULL);
-+	kvm_vm_free(vm);
++	run_vm(p);
++	TEST_ASSERT(p->locked, "VM %lu pinned no memory", tag_val);
++}
++
++static void free_vm(struct pvm *p)
++{
++	size_t locked = pkvm_host_locked_vm();
++
++	kvm_vm_free(p->vm);
++	TEST_ASSERT_EQ(locked - pkvm_host_locked_vm(), p->locked);
 +}
 +
 +int main(void)
 +{
++	struct pvm vms[NR_ALIVE];
++	int i, j;
++
 +	TEST_REQUIRE(pkvm_supported());
 +
 +	ksft_print_header();
-+	ksft_set_plan(2);
++	ksft_set_plan(1);
 +
-+	run_guest(guest_code, false);
-+	ksft_test_result_pass("SMCCC surface\n");
++	for (i = 0; i < NR_ALIVE; i++)
++		create_vm(&vms[i], i + 1);
 +
-+	run_guest(guest_smc, true);
-+	ksft_test_result_pass("SMC takes an UNDEF\n");
++	for (; i < NR_VMS; i++) {
++		struct pvm *victim = &vms[kvm_random_u32(&kvm_rng) % NR_ALIVE];
 +
++		for (j = 0; j < NR_ALIVE; j++)
++			run_vm(&vms[j]);
++
++		free_vm(victim);
++		create_vm(victim, i + 1);
++	}
++
++	for (j = 0; j < NR_ALIVE; j++)
++		free_vm(&vms[j]);
++
++	ksft_test_result_pass("%d VMs, %d alive at once, freed in random order\n",
++			      NR_VMS, NR_ALIVE);
 +	ksft_finished();
 +}
 -- 
