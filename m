@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796925122;
-	b=kJ/X8BG4tlzB4R144WHSJOQ78J8Jy/KgjsbY2ujHuxqPRBp3ZG+9vBkuSq6FrmZrdio5
-	 GILBTKgDOhxFw11dA9gg/9NnY/j5qJvsohs5DHuzGaCaOESDhqfX8Dhy9drr3pTUlpgMv
-	 0sfgB+SunRmc3Et9a7Z8ntIZeRLcftmpRCaOR+WjifS6ImNpdnlfdHGZtfBQ8twyhPwdJ
-	 Q9b/np7mqYiQ6sgZp3XIwoOyZLoX7ZDNGenPK3iaKgV8U6Kw8Sq7BPkseE43ERYl8dFwI
-	 BHrwInLBOZbXCb0CfMKp7xUZ9mzAwaJd4JW+sJhLppmXExjP8wB8TsrPz5znWGe18Zw==
+	t=1796925131;
+	b=oLz63kN/aM5357RFiQ8e3Qnvr7Z/2zjG/1WPQj4rgenNLx8bmntfeX5v4yB15XQQrXNn
+	 oD2gdnbMSwqVVVXRgBViUYy4S+nWPfxBzzR48yqcDjzwdlUoBoVxooN444IE+p0JuuczZ
+	 eDB4fIb3QknG4024nJh4G1j6mR1H4L/O8zff0/otAcB3H7qOonF+ndWkzWI4hZVn69r6R
+	 aYV8jGQheIBh/DyGNtW3Pclj52DhyTsop4g50PJZSUMpivCxOddAt6eldac79JkGYEYe6
+	 yS6lQVw6j4Rxa+46+NXz3ysSEUWTSU1FH1ldgdEMzAmGCEN2vSZtXsMxv3Ft+vlWwPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925131;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c2vmSnLGVn/DMuNk9HNU+Q8BBHW5g305Mq2PtRFJav8=;
-	b=gB4OJaJGTel1PsvOa1XslpkjdUXlwIGoyFiwZHXF2UIwlvTPlr5I6y5ZJv1gTr+8QZoC
-	 iPXyzdkD/OVRmxZ0BK/y8vBxLGYvN3EhOusFa/f0jZtAr1sIdpC2bH1MjQn8lF69QkGGY
-	 EyLnJjJyiaogsUJ6Oa5NPos5gwgICsfHS31hcUVJVGbPpcEe05M98HDJhzqlwjABgVjKl
-	 aBYXx4jxrv3iZgZ1jiNujzUmY1/3J3ooiPnus2oOuvAl+yrSbIAcfyPq8ptk3bnPxUDTs
-	 yYCyHOHNyQ8ZLIIpiGKraj3liWtY8vAB8ip308CtQN1wL/WNdZkByS5LHQX89t0xMjQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2CpmESDt/PMghQJSoYQot9fa7pzMiUZZ6LaMh/BySxw=;
+	b=12KpFaXuBA96RlcTn2t9hYdyOMlbYvWfBULdDaJpcDP8xD2GhY6bfXQU1XY8KJJxpJdi
+	 MGYIVWJE0nZYtOriPHQ9gSWzFR0sahytTGbXKT9XWCZ/O2NkT3auJZT7j7LY6L3Z064MW
+	 9WCQdyRHXLjPFBDl4Pg4nUXmnkisz/eb4CSsIf/gslVwdSZN5Xhz1yHGe1NDQpJRMEdGm
+	 Ik9G06d0iCoIhNVDDN+LsR2M/8IEQhXJ/jL2CxX+tEK0BE3mKdW66RQ1GbDAL2ZCRr59A
+	 lSVwueH3Il14tSD35jH1PR+jeN1n+h8bae+VetNm87MkB/EZ3pLRQGSafmXPrYbK2yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMGqkl8p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyJR7iSD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B79606A31A;
-	Thu, 10 Dec 2026 17:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3038D606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:52:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMGqkl8p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B009E1F0092B;
-	Thu, 10 Dec 2026 17:52:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyJR7iSD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DA381F00A04;
+	Thu, 10 Dec 2026 17:52:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925121;
-	bh=c2vmSnLGVn/DMuNk9HNU+Q8BBHW5g305Mq2PtRFJav8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=mMGqkl8ps4ap4LSnaa+dv80IWLvGluqbgoRr3+xgtttIjNnouSLXwzlIukxnH23el
-	 XR6LLRDPYlvGRWWg62i3yYJrz3FdzBbtbWbHKdGqIqfGL0hlruloVM+HJdjHISCRDZ
-	 sfuVeJGuTBI+SLIe59SIJTGK/9Axr8jRO4KC5fv20KrUATYN8XQ77cLEoArO1a7VxW
-	 fD5W6bF9Fo15/OZiV6pfoqvuyasE9C6vNhGbnlrYhhg7GMiLdmAidNmRaS4ouPFxrA
-	 Nn2zDaIm37slMl1lqT98MKg4BTPj7/DTL1l885nxDxs+Hzm4OoRRhVZtGBfOzkxhvu
-	 GWrBgpdpRj+wQ==
-Date: Thu, 10 Dec 2026 11:52:00 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Prarit Bhargava <prarit@redhat.com>,
-	Huang Ying <ying.huang@linux.alibaba.com>,
-	Terry Bowman <terry.bowman@amd.com>,
-	Jonathan Corbet <corbet@lwn.net>, linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Daniel Pereira <danielmaraboo@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>
-Subject: Re: [PATCH v2 0/2] PCI/AER: Fix and document aer_inject's
- aer_mask_override
-Message-ID: <20261210175200.GA1748121@bhelgaas>
+	s=k20260515; t=1796925130;
+	bh=2CpmESDt/PMghQJSoYQot9fa7pzMiUZZ6LaMh/BySxw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gyJR7iSDXIP0PqHfx4CD+aJg1qahtf+CwZasU9lt1Oi+1Zc69PO43ycZaoDtkW2b2
+	 hZE3DEVIRp0ZRdZkXE/z+Up6QZHegSJbAU00SamTy+vLxsZ/I1mDyHX43LdCu84hai
+	 BWj0TNTAxktEkZAIrEEjEZGrFJNhoAmkysMXrC+sRZ3l02NYctwxdQeD/AGwawU3XE
+	 tCGtyKIqI4uKE8lqSOsBx6CQ3fM0Szk6FLg+RGYSTx1upVMjkRUGyxOxgiYIlMAh66
+	 G0T4DV/dzFf3erH5qc9wmPOW60i9EcE44M3qOWytBB63OOmG1QOXRJtcVIP5g4HaPr
+	 ygM1jrqQtUZgQ==
+Date: Thu, 10 Dec 2026 17:52:08 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Hao Li <hao.li@linux.dev>
+Cc: vbabka@kernel.org, Andrew Morton <akpm@linux-foundation.org>, 
+	cl@gentwo.org, rientjes@google.com, roman.gushchin@linux.dev, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH slab/for-next 1/2] mm/slab: don't set SLAB_MAY_ACCOUNT
+ for kmalloc cache copies
+Message-ID: <axrmaVXka3x2zKDO@minisforum>
+References: <20261210124722.154275-1-hao.li@linux.dev>
+ <20261210124722.154275-2-hao.li@linux.dev>
+ <axrfGQTyFVpxAcvB@minisforum>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,34 +62,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-fix-aer-mask-override-v2-0-fb5931dc9462@google.com>
+In-Reply-To: <axrfGQTyFVpxAcvB@minisforum>
 
-On Wed, Nov 25, 2026 at 05:50:18AM +0000, Priyank Rathod wrote:
-> aer_inject's aer_mask_override=1 module parameter is supposed to allow
-> injecting errors that the device masks in PCI_ERR_COR_MASK or
-> PCI_ERR_UNCOR_MASK, but the hardware masks are corrupted with "&= !"
-> and restored before the AER interrupt handler reads them.  Fix
-> aer_mask_override by emulating it in config space accesses instead of
-> writing the hardware Mask registers, and document it in the AER HOWTO.
+On Thu, Dec 10, 2026 at 05:23:10PM +0000, Harry Yoo wrote:
+> On Thu, Dec 10, 2026 at 12:47:05PM +0000, Hao Li wrote:
+> > When slab_tiny is enabled, KMALLOC_RECLAIM is an alias of
+> > KMALLOC_NORMAL, so SLAB_MAY_ACCOUNT needs to be set.
+> > 
+> > However, the current code also sets SLAB_MAY_ACCOUNT for
+> > KMALLOC_PARTITION_START+1..15. This is unnecessary because no
+> > __GFP_ACCOUNT allocations can reach them, so we should exclude this
+> > case.
+> > 
+> > Signed-off-by: Hao Li <hao.li@linux.dev>
+> > ---
+> > The Fixes: tag is omitted because, although the initial logic came
+> > from commit 7def2e8549e5, the recent commits ec81fa8f7dbc and
+> > 08c78a6d33af have changed the code structure, and these two commits
+> > are not in mainline yet. Mainline is not affected either, since
+> > slab_tiny can't be enabled together with partition caches there.
+> > Therefore, a Fixes: tag does not seem necessary here.
+> > ---
+> >  mm/slab_common.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > 
+> > diff --git a/mm/slab_common.c b/mm/slab_common.c
+> > index 464695504248..2c36aa74787f 100644
+> > --- a/mm/slab_common.c
+> > +++ b/mm/slab_common.c
+> > @@ -1017,7 +1017,7 @@ new_kmalloc_cache(int idx, enum kmalloc_cache_type type)
+> >  	if (!mem_cgroup_kmem_disabled()) {
+> >  		if (type >= KMALLOC_PARTITION_START &&
+> >  		    type <= KMALLOC_PARTITION_END &&
+> > -		    !slab_tiny_enabled)
+> > +		    (!slab_tiny_enabled || type != KMALLOC_NORMAL))
 > 
-> Changes in v2:
-> - Shorten Patch 1/2 commit description and add a blank line after
->   aer_inj_read() in aer_inj_read_config() (Bjorn Helgaas)
-> - Use Internal Errors instead of Poisoned TLP Egress Blocked in the
->   Patch 2/2 documentation example (Daniel Pereira)
-> - Link to v1: https://lore.kernel.org/r/20261012-fix-aer-mask-override-v1-0-49a0d7aeaea0@google.com
+> my brain paused for a while reading it :)
+> I'll change it to !(slab_tiny_enabled && type == KMALLOC_NORMAL)
 > 
-> Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
-> ---
-> Priyank Rathod (2):
->       PCI/AER: Make aer_mask_override effective for injected errors
->       Documentation: PCI: Document aer_inject's aer_mask_override parameter
-> 
->  Documentation/PCI/pcieaer-howto.rst | 23 ++++++++++++
->  drivers/pci/pcie/aer_inject.c       | 74 +++++++++++++++++++++++++------------
->  2 files changed, 74 insertions(+), 23 deletions(-)
-> ---
-> base-commit: cee9395acd8043be0644b25c34bfa86623f2b935
-> change-id: 20261012-fix-aer-mask-override-6b7d416c3d7c
+> and squash it into
+> "mm, slab: rework KMALLOC_RECLAIM handling of SLUB_TINY".
 
-Applied to pci/aer for v7.5, thanks!
+Oh wait, no.
+
+This should be fixed in the merge commit as slab/for-7.5/slab_tiny
+doesn't have the type >= KMALLOC_PARTITION_START && type <=
+KMALLOC_PARTITION_END part.
+
+-- 
+Cheers,
+Harry / Hyeonggon
