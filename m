@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869710;
-	b=ivzhxsB82OfT58z4Mh407k80+KngToDA9201tSTo/S3+FCY2kwS1OCjsTE3biVC0JIle
-	 Bq4XSWyqzzvBOO/TCZ92yI2d4GVe5vDBEV/bc1dGNDYxa0AiyvFtCOKBnX28jhfxEWoi0
-	 b5cmvX5wvVd9TrUKiYkrcI0V9bZoPJj0R3q3ibuX/EzmMdORPFO0zZbHl2hEGBMgJNV7G
-	 8yFq6i+V+8JpCBR+dRz44zJm7fAzbZA/CD0lYYSISw7UZR7RbID2Ea6Q3rSAsJ75Ua0q2
-	 elhZOQDJ/gVKBM2SCHN1F6W2hTDanQauY4wrnrLgQreS6acEAC1qfIXdLNB2kpWPVHw==
+	t=1796869713;
+	b=u5iol6h6UH2Cxj63uqHOcYLUYmtjpLjqCkO23kh0i9G1UlVfnngwG8hH55DjNl9nUrGD
+	 wTt59oz3jHhvPNlpUk/tgrqVvW6GgA0NguB+A7uDmUWVwAVHcBkqrGKBnLpa7UdkrHt1+
+	 g3ntXq1bLHV0D6ort3+VFTQJkCHVngDJnwFnJmIXkY10P4SyUmeLbTnFErWEL2cKuTe2n
+	 iYeF69sxDakscp6Mhrn3DF6LcnPEDwC8BLOqNIyKY2JGDtlmqnmhlix7X+Oupikhi+REr
+	 nbiVOdVurx9RF+bfRSrpX9pViqK0KgO9JKzDCE8AOeyz+QZi9cXL8PnYDLPwBe+K1Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869713;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BwUkJRvLIV6KhXNwslzE1CtGxWMTxcnGaNHUGv8tmDE=;
-	b=gg0e9dtBl6BvHbUjlZm69OFNprw4q/QkdNrNXVRzoiwspnkiksFUKmodWXQ5vRJCfznZ
-	 qCR0/h+zxwo3OdhryIFiAwPrZ6zhms0/yhcdhyzJ3kll7fCOkM5NxAuW3RRL7r66KvnqN
-	 NCSnro8xcBBVyVgAKJ8Vb8eDqhYB5e7c4QL7/sXZAoWF47UhPJFukXf18kIE4B/Ec9tEE
-	 TNiN557wCr7fEjRRCuY9MTXRTa+apjkk9lVe9tHKaI5uQhnTw4NtSF3O9hr6HFSr0ZMdr
-	 amQkLjXv+AnrHMbmSMbCKVM1gwQI6+kGwluXp5ox1A/v4Le1R30OtpuZP9XUYZCi7fQ==
+	bh=JSfKs1uTJ+JEBv0xNo7FveVph/qd/qYxTTVHV7b8lBo=;
+	b=Ef6xxmZIUJ0Sl1T07ydQhXcmJJZ4AXoY8nEHN5Pich3yLNOISl/Jlm0qHnYApLJ4PYoL
+	 L2pUcVurDXmlMwurahdXN5MszyyB5eeiQ22gI11fKkdTEHyiL8200AnwsmUzSOenyWp0M
+	 0832vxvNbIRVlHB8uob5uSTddMS2xRcABe37n/euEViNXOeRy4NVqMZzKdwVOSzKvACC7
+	 pBq7RWn7vfKFkFp1uw8AyCLClCeKxRg9EjJ8530jECsH4yfi6qEyhuVPgUANKeOuJvMl2
+	 DBF9bgcX4Z581mtEQo49xGVVI65m9A85ahc6H0Nz/Iv8KDPlDhXQnREylQ4RR86uGVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=jk6f6hM5;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QBG7xyRU;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28989606A68A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28989606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C3C606A6A8
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:28:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96C3C606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=jk6f6hM5
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-91c847584b8so5397326d6.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:28:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=QBG7xyRU
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-91e7fc8265aso18428786d6.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:28:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796869709; x=1797474509; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796869711; x=1797474511; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BwUkJRvLIV6KhXNwslzE1CtGxWMTxcnGaNHUGv8tmDE=;
-        b=jk6f6hM5O5md4+zXTYCe4fL6xTzHw5uvX551QNiHs9vzBBWxaMc3jSNXfaY90ty2IT
-         BSZ23pNYHD1z65+8BocV/tkDQFPbMjWOM6R6EjQdOeRzghBI+kivlkNBt0LfIDYDOu3u
-         3d6i3JV//qZXDuTEDobnjTdJxClfobxKEODCK1htePlWv0N4FfBYldKUVcgMlIm15ANB
-         MfjWwZLAYg2Y4LnWgP5OuZnv9Vkizrz72HO2EOIX2t9LPFjh488Km4dp40XsVyHdMojY
-         37HjyrBdoOHf2hchnFAt3HLnZs2dhNh20GqS6e+abbzlUatMkKM5C3XUo7QA6sqOMwDa
-         s6tg==
+        bh=JSfKs1uTJ+JEBv0xNo7FveVph/qd/qYxTTVHV7b8lBo=;
+        b=QBG7xyRU/gxs5m4xNZUZ6ozItSHDFKKXAd5qUkgcYcBmXUB1vqN0wmoruhLPCwb/oP
+         Afq1F7N+HvDSQnsBzhY1uZU0a/azKYqvbQqZUxNQxET4mpXVmyHK2Yliftefk9QZzPhe
+         LkyhdFggvVqFpFRZb/PWEDlDwwlLknknfR3/QTbU6moBVuJpF4hT3zRHMqdeNZh6BYca
+         Gfz+7DrkhKkmocKMySNKLYjjS9nPtPXhJixLQuC3eHwSm7FBK96zLkq6JCJ+Pl6+3+IV
+         CI+oy2tx7E5aDoR8M8xppm/aa50Snm2IR5UdfaNxWAQHstT3euO1e29F6A81u1JX9/1M
+         9+kw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869709; x=1797474509;
+        d=1e100.net; s=20260707; t=1796869711; x=1797474511;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BwUkJRvLIV6KhXNwslzE1CtGxWMTxcnGaNHUGv8tmDE=;
-        b=RulebvNMOtEHQmAfY+x8axgNIV5pRHj6IQ/nI4+bCHckmulhWHzgGtqUBGP61yWir7
-         YZcXjCWlrNQYSo2Oe8uhlHrGX+MUOaA+nhV0qAHo+Bal1aBF98sjVHYf/WPD/5FSTyLz
-         mXaBNbplwKf8yfgEuLWpRHshsoft6DrPalp+L1B2OprOhrz6guNzZ+im79W+W2ZPDnSQ
-         9NT5iSABqY6Pb43RudciqUWnbA2chEUXwS3UM7I1o+c+5VfnSAeKuft9IiOla2Lfx/cR
-         c56Q6KEncvy55SDCQPRfaGvRgOfZuKIzl7lEdjE5VcyVSN022Ba+08UqbMSEueK4USNl
-         DmcA==
-X-Gm-Message-State: AB4q+uGEnqy8D8yAqqnBsKywZxVaR1cEOFX+AtZfTA/oHECMLzmxHA6h
-	yoqbruX9uc0D8UMhr0sZhL6rfnQyuygV1wYVQS6eXU2Ik1pyXlgfhtL201kCSHAw2gM=
-X-Gm-Gg: AZFdTZf7EDLbVJC91RuH02Uumtpb9gQkczgdYy7O4UCySZ7wV30ijYKs4E6LjeVGJlk
-	1To/yfuigeuGWaLx8ANKrDyRrkOn3dvfOSe6L2ohrxnOKQ7CMf7BwH2ojm5fdVQNmLkkyzCJrCI
-	NMQ59TQnnfMSXP6ot8QT1ZESumFjZuUmuzbQHeIX/oQb11aZ/ldOPmcIJKOJ5GK1xIhmIJbrIki
-	Xu+5uCAQHAY69iumZ3q4BIUnm2IgLmdntsB/XCeaD+Y5ofyP8+NDqJV1nNjvdkTRgouYml0eZtM
-	l89y2F6I8UWUI9GVex2Ba0UJGNuYVePV7pvE/xevEqgXcL7kh3pyuhugPAE9RaVLhytcsbzruGn
-	nlo4DkltUwFDeq7Ot0EvFCgWsGVpZKyV2CjrxCFPLpqZcwnb/tHb9jWqTeE3Gc1SIeEsVEVYOeF
-	3pm+KDo/6WP4B/exX6dEhOpEPkano0OvrdhKWGDW5C1zk8K7rAYjqy9zxLzZY8fmfWCrJ7WHxGK
-	HHKdWc8nVHkCY1hFucrX2W6uGrdohTs3JmAUHH7JAx8xGoQpd84mT0ut/u4Qh2/yVFeZPXgB0Cl
-	NJniK+1sCmuNpV3PsdsY8BfaB9YhHyGxfeWMuFLPq/ZG+VTMBmo7D76gO3qAqkL9SPJZmVS6F2b
-	tLrv8abf81+Sh561ubr35IwUDc7cw
-X-Received: by 2002:a05:6214:5d0c:b0:920:f523:a79d with SMTP id 6a1803df08f44-923d267183dmr26407306d6.12.1796869709080;
-        Wed, 09 Dec 2026 18:28:29 -0800 (PST)
+        bh=JSfKs1uTJ+JEBv0xNo7FveVph/qd/qYxTTVHV7b8lBo=;
+        b=nnQnRFYKLTdTBMrlfIB+DybUp1Ihgm5nHmFzy1mf7x6yfHCmJNxT/5lgGfk4O8XT5m
+         CtasiDgioyf+FiRSAJrbl+nmR3XR3uHcWMop1gsZ6pJqXtxGiEiyx07XgqZUAB3cStr1
+         zFfG6aD9H8dj44AQHlNT7k0uiPYl6CNJO/XGHfspE0DL3L9X/y6APgl84DwZLZ32/f2K
+         ZAMImDk+oyzG0SaoyAXifTtL9750MG4E3VqqsRHJSSpC6/mJg7Y4YF15MxcMA78PvSMd
+         RBl9Ln4XTaU49lIJNmj1f6YRADo3WzIT+Taz3nKgG4rGc1VoS0f659NBGxLaHz4u2Sv1
+         HhEQ==
+X-Gm-Message-State: AB4q+uHKzWioIZxKFnf8ty6kRRocMCr1uu0l6KmbJ2qWHH1Am7T19GeG
+	YcaVBZQK1vYhrz1rDKkWqw19e3UcYzikts8DNQylzgjfzeXyrbM74aUXhk9ZhkB1Dmg=
+X-Gm-Gg: AZFdTZcKLtcBkfzENWtNDsHyvCA0rwZ7z+6RqH+SuBtIcPJoK5LwUX8sPF+Kl7FTNPl
+	T2qM5OwwFcrM4GulfOfq2YWzJGjviguQZ1s/TnAtLKjnmZZ2NqfjtoMD3ETrS+20sOfg11Ma/ow
+	k7c2to8jlkzJis214K7tFg8pFmI2FHyTOvupxFmecQsfiwRG0bDWaIwMQQUbKZT1fTcsWkxW/Q9
+	A7oLhIgW9F9ndH+QchHD1DrHXC1/MKc51kFhjOZsIBTqS+1GD5YyVvpvtrPFqrYSDageFy/5KF/
+	FE6T3tS2mcKZiSipLxgjNtH0Ege/J4s2h8v2MUqqABXxORxLZ2TlDlbz7Jb/7x9vBEsmLxhqgcb
+	If1QlLF/JKoLY0kzlLgOWsUFkBAyBXT0FjYgLd9l/LMDmEp+gvm6YNxga0kT+9TdGk5EEQkb1+1
+	vjZ74hysQOwVQH6YmIR3ygj7W8+kItivJTtWae92aEEUoI7Wx2UVcpekgJkOKwNtv4uJjwJrEV8
+	iPDZyRF/dBxns5JeNaB0QqjwpdrJofa0xQ8d4KI2TrI7nekG6GnO9oFYHtxBDBnoBrDub3CUORi
+	sssIva5GeD0UN33JLV0ELG4zEszMR8igkabK4prufV6W6mP567oLFpEKLYnHddZSJ6Xuzfo8Xg2
+	+lxA79zA0XrXNLvfj2hPzFavN9S0YFe9aWfxn2lJysH3E/RG55g==
+X-Received: by 2002:a05:6214:f25:b0:920:fb64:e76b with SMTP id 6a1803df08f44-923c36aa758mr77574406d6.28.1796869711485;
+        Wed, 09 Dec 2026 18:28:31 -0800 (PST)
 Received: from gourry-fedora-PF4VCD3F.home.arpa (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3126023sm31384066d6.12.2026.12.09.18.28.27
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3126023sm31384066d6.12.2026.12.09.18.28.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:28:28 -0800 (PST)
+        Wed, 09 Dec 2026 18:28:31 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: linux-mm@kvack.org
 Cc: linux-kernel@vger.kernel.org,
@@ -124,9 +124,9 @@ Cc: linux-kernel@vger.kernel.org,
 	yu.c.chen@intel.com,
 	yujie.liu@intel.com,
 	raghavendra.kt@amd.com
-Subject: [PATCH v6 7/8] mm: use BIT() for change_protection() flags
-Date: Wed,  9 Dec 2026 21:28:04 -0500
-Message-ID: <20261210022805.3519876-8-gourry@gourry.net>
+Subject: [PATCH v6 8/8] mm: use VMA flag helpers in NUMA balancing
+Date: Wed,  9 Dec 2026 21:28:05 -0500
+Message-ID: <20261210022805.3519876-9-gourry@gourry.net>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210022805.3519876-1-gourry@gourry.net>
 References: <20261210022805.3519876-1-gourry@gourry.net>
@@ -141,53 +141,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MM_CP_* flags are individual bits expressed as open-coded shifts.
-Use BIT() consistently for the complete block.
+Use vma_test() instead of accessing vm_flags directly in the NUMA
+balancing code touched by the preceding fixes. Keep the existing flag
+predicates unchanged.
 
 No functional change intended.
 
-Suggested-by: David Hildenbrand <david@kernel.org>
-Link: https://lore.kernel.org/r/9b5e1573-6fd8-48a5-a274-a6e7ff83d2fe@kernel.org
+Suggested-by: Lorenzo Stoakes <ljs@kernel.org>
+Link: https://lore.kernel.org/r/aq1FDhy00epXXtgd@gremlin
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/mm.h | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ kernel/sched/fair.c | 2 +-
+ mm/migrate.c        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 69375ccb7b40..558dd55329a8 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -3673,21 +3673,21 @@ int get_cmdline(struct task_struct *task, char *buffer, int buflen);
-  * because something (e.g., COW, uffd-wp) blocks that from happening for all
-  * PTEs automatically in a writable mapping.
-  */
--#define  MM_CP_TRY_CHANGE_WRITABLE	   (1UL << 0)
-+#define  MM_CP_TRY_CHANGE_WRITABLE	   BIT(0)
- /* Whether this protection change is for NUMA hints */
--#define  MM_CP_PROT_NUMA                   (1UL << 1)
-+#define  MM_CP_PROT_NUMA                   BIT(1)
- /* Whether this change is for write protecting */
--#define  MM_CP_UFFD_WP                     (1UL << 2) /* do wp */
--#define  MM_CP_UFFD_WP_RESOLVE             (1UL << 3) /* Resolve wp */
-+#define  MM_CP_UFFD_WP                     BIT(2) /* do wp */
-+#define  MM_CP_UFFD_WP_RESOLVE             BIT(3) /* Resolve wp */
- #define  MM_CP_UFFD_WP_ALL                 (MM_CP_UFFD_WP | \
- 					    MM_CP_UFFD_WP_RESOLVE)
- /* Whether this change is for uffd RWP */
--#define  MM_CP_UFFD_RWP                    (1UL << 4) /* do rwp */
--#define  MM_CP_UFFD_RWP_RESOLVE            (1UL << 5) /* resolve rwp */
-+#define  MM_CP_UFFD_RWP                    BIT(4) /* do rwp */
-+#define  MM_CP_UFFD_RWP_RESOLVE            BIT(5) /* resolve rwp */
- #define  MM_CP_UFFD_RWP_ALL                (MM_CP_UFFD_RWP | \
- 					    MM_CP_UFFD_RWP_RESOLVE)
- /* Whether a MM_CP_PROT_NUMA change is for promotion only */
--#define  MM_CP_PROT_NUMA_PROMO_ONLY        (1UL << 6)
-+#define  MM_CP_PROT_NUMA_PROMO_ONLY        BIT(6)
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 3e1faacca6c8..22ea7f0c6636 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -4386,7 +4386,7 @@ static void task_numa_work(struct callback_head *work)
+ 		 */
+ 		placement_scan = balancing;
+ 		if (placement_scan && vma->vm_file) {
+-			if ((vma->vm_flags & (VM_READ | VM_WRITE)) == VM_READ)
++			if (vma_test(vma, VMA_READ_BIT) && !vma_test(vma, VMA_WRITE_BIT))
+ 				placement_scan = false;
+ 		}
  
- bool can_change_pte_writable(struct vm_area_struct *vma, unsigned long addr,
- 			     pte_t pte);
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 1b54bfccb584..0996ab4c5e96 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2792,7 +2792,7 @@ int migrate_misplaced_folio_prepare(struct folio *folio,
+ 		 * See folio_maybe_mapped_shared() on possible imprecision
+ 		 * when we cannot easily detect if a folio is shared.
+ 		 */
+-		if ((vma->vm_flags & VM_EXEC) && folio_maybe_mapped_shared(folio) &&
++		if (vma_test(vma, VMA_EXEC_BIT) && folio_maybe_mapped_shared(folio) &&
+ 		    (!folio_numab_promotable(folio) || !node_is_toptier(node)))
+ 			return -EACCES;
+ 
 -- 
 2.56.1
 
