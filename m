@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.253
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911243;
-	b=HiOF6saIDXW9122HBu0DmyYr//qrcl9J7ESq5wRI2MTiavRSMOJYlg8qKitHfB4ezBRV
-	 Ms+E83ITrocI3OH1QheiwErKvFEfxzjFbtvoXiA0UNrfN0AqVR90zwSW/+w5S/XtXP4ks
-	 dLPaW49XLjlUG72KiuosHUNaRjUBCMM4z8qETQ0KYfk6NWnTvKezu47DY143TZHdv58p6
-	 Qi/SDMN2LGBDCKV6u0BHyot62bZSKeIexGZKI+Ri7GAEZT+Yeop6SOMhshpM/JL3MNMKH
-	 axWSW/snl+ZBNG5nb42Vt5AvWnUA5FkAsLSHVSgiwy2zbHWbX7njrkBKkIeTSxUCDFg==
+	t=1796911263;
+	b=YbEwphYCpmKWl1vQTkj/r8UHnm6GUZArCXOT4xJVigWsZsfg1Hcf8lnItwm1UAiOMImh
+	 vXJzusOUne4Dobg/GszKWO3qgP6lWFtze7oUkk8R2L8UCw9Th0TTV2uC365zIYKzrO1GE
+	 +Ptjb+UPBfkuyI3e/nwwdFLzVDBl1pTMteaa+T+PC2NRHXTEDx4rQerx/TKcUePYviaa5
+	 /xp0fvebZxihIhNJ6W22YFKz9U1C5nntqkWvsTyxWzRQurEyqXhMi4ocZ8q5CpSInb96M
+	 ZafAsN70e1xFF23hL9v3umHGGoK8VGtWFHLiaKjcmbh4908fxhUSGIp1ZBwDq6ogkrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911243;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2zU3CewdbO475t829acyseJWtcVafI3DX2BAYcrEf+I=;
-	b=EhbwdzghMhRAAr0saPq8zwSEB9EK2f3ha+muB/U6oaN7coa0B6lHo4wEQPJXamYMSTrr
-	 2Le5mrcFTdHZBnYD+nWhEkN4uJ7kPM1gErU3N8zhIYbHYfZiO55DvIGzdN6yfmT0ol6gb
-	 0Q469MGWCnIN7fxbouK+fMSXLbW67gAVeruuD4HejFfhXnYWk7qRR/jY3BGdYQHDf2hAS
-	 2lx5I+VkxYDFBthfdBpDj0VxzUSTqDGfz6GidPPgLXVWGvraLBfDd7h58/EZckvuxhEsn
-	 5AjNfhNGMyZO5E5bL9OEtRoCrASN1slo4l0AwgAbHtFy4ou7BMyNnRh8c0UQjol9mUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911263;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lOzyvmlKLv7LTYskEqOyY7oxWXd4Z71iZefIJajJVNs=;
+	b=cHm4QKRiDjTYgPs3/k4oi79riMcQkNENOBI84EIPq6OEGyfKwvxqikxcuPROd6JaVNZE
+	 fkggJSJtzXrkYg8rqeBRmey/HIhqkeyf5PpSpwcGxbjl5brESXE+L3Eeu/scDAC2Z2k06
+	 YeGNNbUd8KEOvpYbUuyyfNMi7WCPlsvEz1LB0jbUR8mlinOl06Fkfdc8IN/WPog4tbphT
+	 JEL9dszjOgLVF/NjJYaxlMWWVF8KEZfxhYzLGUPQ9/peIfQTRt0v98D/7LZi7IaON/1WW
+	 Rk/7ffUrqjdfkixbxV0VQmpVfqsY8Xgs2Ceie0snjL2jQ+jqmf2tN1N2VILOLBJz0wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8KcjXKJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=cOd+OUEi;
+	arc=none smtp.remote-ip=139.138.61.253
+Received: from esa8.hc1455-7.c3s2.iphmx.com (esa8.hc1455-7.c3s2.iphmx.com [139.138.61.253])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37038606A329;
-	Thu, 10 Dec 2026 14:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689E7606A31D;
+	Thu, 10 Dec 2026 14:01:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 689E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8KcjXKJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90AE1F00A04;
-	Thu, 10 Dec 2026 14:00:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911243;
-	bh=2zU3CewdbO475t829acyseJWtcVafI3DX2BAYcrEf+I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=j8KcjXKJy7DPZ6lnVA0jRyW/3e0srGzsYqZSebmPEXjyA2qLpPKv/EyhgZ5arKADy
-	 6xQrkVeHEcmjoBPihoeKL6zfp5oP6ak/zc7JWHOAlrEGGA4+0TeSYvFETCW+vmWOwY
-	 uPnfuA9qSymvFYxk1DjI3/CGGLDJzR4hekMgBCDJd4xVteAD0j4zn0Th9yGRqTib5u
-	 teEVc/nUbF7xPBYox7JrfjsUtl8cRJZcW1oRZ45jwRMlVYIcPbeyB4YqWFE6I/W3j/
-	 xo20Njy42UuZUl6cOBss7o7cie3XCZfMJOgJInBImcsXH1tmZcSHLzAQf4pQvAZhms
-	 F5FhiiPQujuuQ==
-Message-ID: <7c53269d-c576-45d6-a43e-2ce489bf9c30@kernel.org>
-Date: Thu, 10 Dec 2026 15:00:35 +0100
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=cOd+OUEi
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1796911262; x=1828447262;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Yhp9gcKChAN6sv9iEIbBxkIP10gDXHwSjQcZoadfmuI=;
+  b=cOd+OUEiwV8tQdQTQgUmAtWGjm5FSF6MrE0uzEVD3R6f/TwqG+du7AI/
+   /oZJJKsxTN3Vsmi/7G+4jV15b/jLLIqSman+Gs12f6vvzgK3Mgvl7N/zk
+   KXS0PRjuY/4nfAg4jaonAo6o/LLg+e2npJegFYATOAYAth/0UdpzQYM5d
+   DIbykJlENpq7eMwIslHgwRRcHj25bDs86MbWuQegs4KWOu2uOhrnSvh/i
+   C74L/RHe5/kgCn18UNwqJpxeXg1jcsW5Zm4Tdd2offcdpzFeju4tW2dj8
+   r3I2CaPUfde1ESwoHiQ8lWvN1rVUjkpV3EUQoTy8/rnXmUe1iiKLVkwfw
+   Q==;
+X-CSE-ConnectionGUID: NVA/t6c4S9e6wJSPHqhFVA==
+X-CSE-MsgGUID: QBXrz/ITS8Sb4EJd33/xcw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="252927622"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794841200"; 
+   d="scan'208";a="252927622"
+Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
+  by esa8.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 23:00:55 +0900
+Received: from az2uksmgm4.o.css.fujitsu.com (unknown [10.151.22.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id 717111C1C737;
+	Thu, 10 Dec 2026 14:00:55 +0000 (UTC)
+Received: from az2nlsmom4.fujitsu.com (unknown [10.150.26.201])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2uksmgm4.o.css.fujitsu.com (Postfix) with ESMTPS id 2EC291400606;
+	Thu, 10 Dec 2026 14:00:55 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.8.223.187])
+	by az2nlsmom4.fujitsu.com (Postfix) with SMTP id D7D7D2005D13;
+	Thu, 10 Dec 2026 14:00:46 +0000 (UTC)
+Date: Thu, 10 Dec 2026 23:00:45 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Steven Price <steven.price@arm.com>
+Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v7 07/11] KVM: arm64: CCA: Restrict Realm memslots to the
+ lower IPA half
+Message-ID: <axqwRv-Ahg7d5Xmo@FCCLS0092175.localdomain>
+References: <20261210110722.31693-1-steven.price@arm.com>
+ <20261210110722.31693-8-steven.price@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,118 +97,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v1 1/4] bpf: Add call for selecting kmalloc or
- kmalloc_nolock at call time
-Content-Language: en-US
-To: Emil Tsalapatis <emil@etsalapatis.com>,
- Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
- Peter Zijlstra <peterz@infradead.org>, Harry Yoo <harry@kernel.org>,
- bpf@vger.kernel.org, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- daniel@iogearbox.net, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- linux-rt-devel@lists.linux.dev, Hao Li <hao.li@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>,
- Johannes Weiner <hannes@cmpxchg.org>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org, Ingo Molnar <mingo@redhat.com>,
- Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>,
- Waiman Long <longman@redhat.com>, linux-kernel@vger.kernel.org
-References: <20261124060357.11700-1-emil@etsalapatis.com>
- <20261124060357.11700-2-emil@etsalapatis.com>
- <DN38HGVL8JHQ.2ZVZQCKFXVA9T@gmail.com> <awWRZ9xCzWLnj_R6@thinkstation>
- <20261125140902.GE2668804@noisy.programming.kicks-ass.net>
- <DN4QLI2XAGO1.2DDIFJ49PNRPS@gmail.com>
- <20261126094403.GA49833@noisy.programming.kicks-ass.net>
- <aecebb39-47c9-4b0f-a076-ac0ddc7724d9@kernel.org>
- <DN5FM9P3X2P0.2IFD5DFBRELP1@gmail.com>
- <3a44dbfb-265f-4749-b411-9491a0bcf8c0@kernel.org>
- <DN5G409Y1VV6.FWWRMP1I8IB1@gmail.com>
- <CABFh=a5qr40EZaUrkdAVohffRebTEJfzTX-1PB=OBSv9csJDUg@mail.gmail.com>
-From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Autocrypt: addr=vbabka@kernel.org; keydata=
- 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
-In-Reply-To: <CABFh=a5qr40EZaUrkdAVohffRebTEJfzTX-1PB=OBSv9csJDUg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210110722.31693-8-steven.price@arm.com>
 
-On 12/9/26 21:30, Emil Tsalapatis wrote:
-> On Thu, Nov 26, 2026 at 9:04 PM Alexei Starovoitov
-> <alexei.starovoitov@gmail.com> wrote:
->>
->> On Thu, Nov 26, 2026 at 12:45 PM David Hildenbrand (Arm) <david@kernel.org> wrote:
->> >> Which part?
->> >
->> > kmalloc_nolock :)
->>
->> lol. Agree. I guess it is in some ways :)
->>
->> >> I don't see any new concepts of failure modes vs existing code.
->> >
->> > I hope we can sort out the rough edges.
->>
->> 100%
->> That's the goal of this diff. It removes one of this rough edges
->> for user's of kmalloc_nolock().
->> Today it can return NULL when another CPU holds zone->lock
->> or n->list_lock. It took long time to debug in production,
->> since it didn't look like lock contention at all.
->> With this short diff that rouge edge/corner case goes away
->> and spurious NULL returns disappear.
+On 12/10 11:07, Steven Price wrote:
+> From: Suzuki K Poulose <suzuki.poulose@arm.com>
 > 
-> Following up on this, should we take in the initial BPF-side
-> adjustments and look into modifying
-> kmalloc_nolock later? Avoiding kmalloc_nolock calls whenever possible
+> The upper half of a Realm's IPA space aliases its lower, protected half.
+> Restrict memslots to the lower half so a memslot cannot be created in
+> the shared alias.
+> 
+> Keep the existing post-creation move/delete restriction scoped to pKVM.
+> Protected VMs, including Realms, continue to reject dirty logging and
+> read-only memslots.
+> 
+> Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-Are these BPF-side adjustments as in the original patch here, or different?
-
-While tracking the context (including being under raw_spin_lock or pi->lock)
-would be expensive by the kernel code, could bpf figure that out depending
-on where the given hook is attached, and provide that information from
-there? Or would that still require annotating all kinds of stuff in the code
-and risk missing something?
-
-> and making kmalloc_nolock
-> more robust are orthogonal. It makes sense to use the least demanding
-> alloc call possible for a
-> given BPF call site imo.
-
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
