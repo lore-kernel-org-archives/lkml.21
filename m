@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895021;
-	b=GGFWFz82+qnUhhM+H2/tNYORhGVE5oizkewBGNtFvZ4v/SaaScIlOQiq9puf/ak6v59m
-	 OLmhHjNP8BsrhRFsghtrCYPnHDhyZ0C/Z6tO7bmb8o/7ebStQJAtM5ZCxnCVd7L/O7sKe
-	 a8JIH0unc4bsvu/5IlQd66PDMpUL/Zw987cXOBH4FvMykSFHNuw2ncIrMG6kZca/UBeci
-	 cXOZgeHXVjVg9PqiQWP/dOTMkrMa3NCF/i9yxzHoKSEr00d5RyQ3B2LcNPg82N7QySkap
-	 Uh+IzWata0KPN4ul0954927pq/tZCO0Mtobo4Vh2kicQwsi+Bp7osf6B06Em1Aoqz0Q==
+	t=1796895044;
+	b=iJQqFJfTZ8TdWpkCDhuv+ugbRtRTTrEaN4DUKEqR2tKxN7z7vtCdH6pTFHoyDR6WpUPj
+	 nfGPfLXqY+s7gioy2Du/8vK9Be5K5gJwIiIsVToJ0+Bcsxwb58+fSZdvR0CXNAqw/WbOj
+	 kR5cgA/qFI7vc3n/gHtpXCyRLROzBxSovou2u0k0vU97JCM62n8vQJ6rdRjCJf4oatysa
+	 RsKY+SHnAZ8ewnJces+JenqdU4FaWRwDQ2EL7UZrMUge8/3X7CwRf13EnysuSgEMde2P0
+	 cOMndN/Zd/BK8xmVjiHjh5tyEgJWPqbXAwpE3DAjuJQePwhKjWcax9CcqREfhLAmFKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895021;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0EDLqsAf0f9DcLhnkCFR0hevHEt92If3IOg2++ZdCVo=;
-	b=mDAnu5yfczFWWYHyNujMmmq8JtIHQCv+k8Fg4+zYq1CZwTQ822YFv9LJUGi8ndJBb7yT
-	 GSu7rIHmy3ygz4VaeFPSKN1uHeS/bKzYnLJ68ViOk/8/1CJS/xhvfypXCcNBMj0NFJEdM
-	 DlzsdXuRZaB9O0ZW/6yLc/uzfRi9eVGOzyEE4ok8Snb5GXy0TpPpT5giKF4cgzRodLW2z
-	 hsVJBfVa6hsgqR7fGTy1paFBcnqMA4zD39Cy5jBbfxv/ZmNqbrpM4WQd/9AeSrpXuSnZQ
-	 kM1u8QqbSc6yw2DqN/T/8RL7q3FCoZqEVzF5eGQDjdxFU+XP4G46YuA7VfZXqVq1IXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895044;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9iBdQCBZtH1oJ8q3M1qjsHm1L1faF8Q/68qU3qCmTcs=;
+	b=3syM8e9VBsQcZ0vzlv0ItNtz04zLxW2akgVKDm0wBAL/tviJtBNrLEIT7se0lubc1uax
+	 NJb5oB5ukB9eAgWRt8qJiuw1cUfMbWi2+CbxugPLNRM4hmjK0d3JQl521fHQ2WUCAARAc
+	 kkkt7OOo1wkDrm1E2KoJ6KOb9JQvF7ytdih/a6TP0suK7YVJSlIWUxO4nFDWxLz4mYiKa
+	 wbRjpToY/9swhb5v2krBodve4rCj4T00Axyyrm3vdtqyow7znbuvK+5ljZeEhjN9ZZiPP
+	 9kjVoVU8zSpF/rxvsiSRMjF2BJl99Af1IXPDVWnTorbWpCTBgnHwzYD1UCHiWE6ku2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh;
-	arc=none smtp.remote-ip=91.218.175.46
-Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKSGSsYz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCF6606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CCF6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EBF2606A331;
+	Thu, 10 Dec 2026 09:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GQMQagUqwP3laZuw5/UgwKPrAguKjCUSj2cll6Ch+1Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796895018; v=1; x=1797499818;
- b=vDZF0hYhUuYgNWDqwCoFdNdjHNqtHQ+zRsNR3ZKuQVhNrUq+ERrsoON3/6eq7pDOpw1oQkZv
- zMKjTrRQ4TDYsIWLvueNSRtoMtDYiW5E+2ttJ01ie0an5crUV2Pq91X9jVzrdBqpuk4Burk8TFC
- Am6YpShTDOGTl5+7qRxrhlks=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3c701d27d8796d15;
-	Thu, 10 Dec 2026 09:30:15 +0000
-X-Mizu-Trace-ID: 3c701d27d8796d15
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <7e287e7a-2aac-4afe-8259-cd124c1e316a@linux.dev>
-Date: Thu, 10 Dec 2026 01:30:08 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CKSGSsYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19A6D1F00A04;
+	Thu, 10 Dec 2026 09:30:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796895044;
+	bh=9iBdQCBZtH1oJ8q3M1qjsHm1L1faF8Q/68qU3qCmTcs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CKSGSsYzxKFQ0homThouNzO1MD5+ZWLPCJJqu6tuTHb03nOripkWdZ7OqFInV3XdJ
+	 /yIebIbaMU+OGQ/32mbspBxHqzZhwbln+HXoKE+tFKP6DRD1vQWTslkd6SfElD49Qz
+	 iUVPtEdrMz4oC4s+OnWc5SZrUDWCuH+7epZYINi/9xLGjF7AD9j7iayz/mDQFbsb1l
+	 5I1AquhlOFB0K+Gu8mDsNXUr7D63FQszAi8VpfswqXb7nolssFNbet0BSs/J9SFsCO
+	 veQncaIrH8Bg6cfHjew18ZrYaJa8GqFNIKIZSOLXet9hBnY2LmcjBQiPHElvEswf1m
+	 BezYt16Gj037g==
+Subject: Re: [PATCH net-next V3 2/7] net: enetc: netc-blk-ctrl: factor out
+ common link MII protocol helpers
+From: netdev-bot+sashiko@kernel.org
+To: xiaoning.wang@oss.nxp.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, daniel.baluta@oss.nxp.com,
+ frieder.schrempf@kontron.de, wei.fang@nxp.com, robh@kernel.org,
+ claudiu.manoil@nxp.com, vladimir.oltean@nxp.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, krzk+dt@kernel.org,
+ conor+dt@kernel.org, richardcochran@gmail.com, imx@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ xiaoning.wang@nxp.com
+Date: Thu, 10 Dec 2026 09:30:42 +0000
+Message-ID: <179689504260.3148.565272593504392367@kernel.org>
+In-Reply-To: <20261207092735.3028324-3-xiaoning.wang@oss.nxp.com>
+References: <20261207092735.3028324-3-xiaoning.wang@oss.nxp.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,125 +67,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
- extension support
-To: yunhui cui <cuiyunhui@bytedance.com>, patchwork-bot+linux-riscv@kernel.org
-Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
- anup@brainfault.org, irogers@google.com, robh@kernel.org, pjw@kernel.org,
- mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
- james.clark@linaro.org, namhyung@kernel.org,
- linux-arm-kernel@lists.infradead.org, conor@kernel.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
- <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On 12/9/26 4:20 AM, yunhui cui wrote:
-> Hi Paul,
->
-> On Wed, Dec 9, 2026 at 4:30 PM <patchwork-bot+linux-riscv@kernel.org> wrote:
->> Hello:
->>
->> This series was applied to riscv/linux.git (for-next)
->> by Paul Walmsley <pjw@kernel.org>:
->>
->> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
->>> This series adds the counter delegation extension support. It is based on
->>> very early PoC work done by Kevin Xue and mostly rewritten after that.
->>> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
->>> on multiple ISA extensions.
->>>
->>> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
->>>     5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
->>>     RISC-V CSR address space.
->>> 2. Smstateen: The stateen bit[60] controls the access to the registers
->>>     indirectly via the above indirect registers.
->>> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
->>>
->>> [...]
->> Here is the summary with links:
->>    - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
->>      (no matching commit)
->>    - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
->>      (no matching commit)
->>    - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
->>      (no matching commit)
->>    - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
->>      (no matching commit)
->>    - [v9,05/20] RISC-V: Define indirect CSR access helpers
->>      (no matching commit)
->>    - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
->>      (no matching commit)
->>    - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
->>      (no matching commit)
->>    - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
->>      (no matching commit)
->>    - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
->>      (no matching commit)
->>    - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
->>      (no matching commit)
->>    - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
->>      https://git.kernel.org/riscv/c/2d54bac9e935
->>    - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
->>      https://git.kernel.org/riscv/c/d03059d2681d
->>    - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
->>      https://git.kernel.org/riscv/c/e0cbd78868fe
->>    - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
->>      https://git.kernel.org/riscv/c/14e7a76e9638
->>    - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
->>      https://git.kernel.org/riscv/c/0a44572cfe1f
->>    - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
->>      https://git.kernel.org/riscv/c/9ef0496c5dfe
->>    - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
->>      https://git.kernel.org/riscv/c/b2fb86c9da47
->>    - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
->>      https://git.kernel.org/riscv/c/8aed2e9fc76e
->>    - [v9,19/20] tools/perf: Support event code for arch standard events
->>      https://git.kernel.org/riscv/c/13c07cf38645
->>    - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
->>      https://git.kernel.org/riscv/c/b06114f8e746
->>
->> You are awesome, thank you!
->> --
->> Deet-doot-dot, I am a bot.
->> https://korg.docs.kernel.org/patchwork/pwbot.html
-> One issue in the applied 14/20 (14e7a76e9638): the firmware-counter
-> branch from the v9 patch is missing.
->
->      } else if (pmu_sbi_is_fw_event(event)) {
->              ctr_mask = firmware_cmask;
->      }
->
-> Without it, rvpmu_sbi_ctr_get_idx() only searches *rvpmu->cmask, so a
-> firmware event can never match a counter. Together with the
-> uninitialized cinfo in 12/20 (d03059d268), firmware perf events are
-> unusable.
+Low priority / nit picks for your consideration:
 
-I think there are couple of minor ones missed based on my glance on next 
-branch.
-Let me send a v10 based on next branch for easier merging.
+- [Low] The commit is presented as a pure refactor, but it changes error
+  behaviour in the i.MX95 NETCMIX MII-protocol loop without saying so.
 
-> Since the applied patches differ from the v9 posting, Sashiko only saw
-> the v9 code. If the applied versions were posted, Sashiko could review
-> what actually goes into v7.5.
->
-> Sashiko still lists a number of findings on the v9 posting:
-> https://sashiko.dev/#/patchset/20260807-counter_delegation-v9-0-58658104e487%40meta.com
->
-Most of them are repetition of sashiko report on v8 which I replied. Let 
-me check again if
-I missed some.
+--
 
-> Thanks,
-> Yunhui
->
->>
->>
+net: enetc: netc-blk-ctrl: factor out common link MII protocol helpers
+
+This commit refactors the NETCMIX link MII protocol configuration so the
+logic can be shared with i.MX952. It adds a per-platform table that maps
+bus/devfn to link ID, and a netc_of_get_link_id() helper that replaces the
+per-platform switches. It also adds netc_of_get_link_mii_protocol() for
+parsing phy-mode and splits out imx95_netcmix_get_mii_prot().
+
+> diff --git a/drivers/net/ethernet/freescale/enetc/netc_blk_ctrl.c b/drivers/net/ethernet/freescale/enetc/netc_blk_ctrl.c
+> index 658fab31e9ed7..4020bd0f6eddf 100644
+> --- a/drivers/net/ethernet/freescale/enetc/netc_blk_ctrl.c
+> +++ b/drivers/net/ethernet/freescale/enetc/netc_blk_ctrl.c
+
+[ ... ]
+
+> +static int netc_of_get_link_id(struct netc_blk_ctrl *priv,
+> +			       struct device_node *np)
+> +{
+> +	const struct netc_devinfo *devinfo = priv->devinfo;
+> +	unsigned int i;
+> +	int bus_devfn;
+> +
+> +	bus_devfn = netc_of_pci_get_bus_devfn(np);
+> +	if (bus_devfn < 0)
+> +		return bus_devfn;
+> +
+> +	for (i = 0; i < devinfo->num_links; i++) {
+> +		if (devinfo->links[i].bus_devfn == bus_devfn)
+> +			return devinfo->links[i].link_id;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
+
+[ ... ]
+
+> @@ -175,36 +208,43 @@ static int imx95_netcmix_init(struct platform_device *pdev)
+>  			if (!of_device_is_compatible(gchild, "pci1131,e101"))
+>  				continue;
+>  
+> -			bus_devfn = netc_of_pci_get_bus_devfn(gchild);
+> -			if (bus_devfn < 0)
+> -				return -EINVAL;
+> +			link_id = netc_of_get_link_id(priv, gchild);
+> +			if (link_id < 0)
+> +				return link_id;
+>  
+> -			if (bus_devfn == IMX95_ENETC2_BUS_DEVFN)
+> +			if (fixed_links_mask & BIT(link_id))
+>  				continue;
+>  
+> -			err = of_get_phy_mode(gchild, &interface);
+> -			if (err)
+> +			mii_proto = netc_of_get_link_mii_protocol(gchild);
+> +			if (mii_proto == -ENODEV)
+>  				continue;
+
+[Severity: Low]
+The commit message describes this as a refactor. Does it also change when
+probe fails on i.MX95?
+
+Before this patch, imx95_netcmix_init() called of_get_phy_mode() before it
+matched bus/devfn against the known ENETCs. So an available
+"pci1131,e101" grandchild with an unknown bus/devfn and no phy-mode was
+skipped by the continue. Only nodes with a valid phy-mode could reach the
+old switch default:
+
+	default:
+		return -EINVAL;
+
+In imx95_netcmix_get_mii_prot(), netc_of_get_link_id() now runs first. It
+returns -EINVAL for any bus/devfn missing from imx95_links[], whether or
+not the node has a phy-mode. That makes this path fail:
+
+netc_blk_ctrl probe
+  imx95_netcmix_init()
+    imx95_netcmix_get_mii_prot()
+      netc_of_get_link_id() -> -EINVAL
+
+Before this patch, the i.MX95 IERB path ignored an unknown bus/devfn
+(default: break in imx95_enetc_mdio_phyaddr_config()). That leaves the
+NETCMIX loop as the only place where such a DT would now fail probe.
+
+The errno values also change. The old i.MX95 loop turned a failure to
+parse the reg property into -EINVAL. The old i.MX94
+imx94_enetc_get_link_id() did the same through its switch default.
+netc_of_get_link_id() now passes the raw of_property_read_u32_array()
+error up to both imx95_netcmix_get_mii_prot() and
+imx94_enetc_link_config(). That error could be -EINVAL, -ENODATA or
+-EOVERFLOW.
+
+The in-tree imx95.dtsi only defines ENETC nodes whose bus/devfn values are
+in imx95_links[], so existing DTs shouldn't be affected. Should the commit
+message mention the stricter check and the errno changes? Alternatively,
+would it be better to check phy-mode before the link ID lookup to keep
+the old behaviour?
+
+>  			if (mii_proto < 0)
+> -				return -EINVAL;
+> +				return mii_proto;
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207092735.3028324-1-xiaoning.wang%40oss.nxp.com
