@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910508;
-	b=nCxbFcogSZAfDyNsLh/nW8U5SDAv3G1VWdZF97v7P8IJbwNSq/CnLLBdn7nAlfeD1pUL
-	 bjoWrh6A3ym1Mt7Q3kmeZZwZlVy4eKGRcCFZUZp6eCJMElRgJpKRwAGG7n3j5wVzp3+QV
-	 77XywNbOKZ57cioJBcBaKHUB14hmfXvasFBGJmbs3ttsUuaQ8JptXOX2mpQy347ihdUpe
-	 8S9KmkBl12xc17sV2+61qQGeBeKicIe9ymRBsa5CoJ0mrS0eG8iN65HcGCH7wg+DxYGxO
-	 9/yrblR4qlRAUzCi6x2oVPV24yZrWdI32iIXmG2eZ3aQRSxkMTE4PuKiXWCdrwqQJBw==
+	t=1796910518;
+	b=UUDRgyEiZvrf7neZYL0B7z1vflXeiFaaFhjktKLA0AS2sw4KUjoxslllDQ3FvY5QE3tD
+	 OrBaw1Zvb/PI/w1Ig87dQWh7vL0UgsEJzhYvhXLcZHpei5ARwhv8VDqc/jXX9C8VtzUHG
+	 AhgoEt+swyOVIPbxE6SXGpq45ro8FrGIOzXX5huC30H613o2pqQ6BXnwW6qC3481MvSSz
+	 mwsN7b54ijrq7NWJ2B2XAXjVcKwHP+X49zGCcfJSXbCHmQuVw2fNF7fBWFIxwG76udeh1
+	 Bi0FozlGc+pbRLApkxR/sPPczoGn0zB1FE9QCr3VvUbJM3JLRm+LrSXTL6T7L0KcHyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910508;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ig383HMVOJXHR87fP4QY3NOOL+EHXY9KYVEt+zuvnQo=;
-	b=geGDF3U2DVEO2FM9Pfxs+P2Ev582PZzlrNHWcCJ3ZulxPSO9EQYxvU2X+T5Yj6Lnh/Df
-	 rjCk6HXkPvmeeTRnToo7phsjnVQxD5MO9EznRUV+r+VgE2J/ZHWPqxJ08cWf7t+3AYiQi
-	 JQlSEhdSO8Mu8/ybF0U1Dgvnz7Za9bh/BPweM3JkN600TNqU31V3aD0ELbz/TJdbF6yIc
-	 hDetv0Z8qHx0PjWZVOPwhfjw1RUlHfg+zvf+II5o+g4YwhcU3gBWW0FB2ngbbPn1kZXZ5
-	 5KLVa8O6uGseAFKiHqXsQE+LGkfM4m1sh7IC5G++ZJcreM+pF2TQPNLBKa05EM8w/bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910518;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
+	b=KMSVL0CJL+l5dUnOg2ZNoEo5SSRLw1rLTlcWBWO/HMZHRASCW0Afori/n37GmmucXuT6
+	 ZxYspb8V3sT+w2iiicjuIaAIxRUUtZwzP8zKyvylLW4MamI4zEKEgzR/gHlUZDrf4ob0e
+	 AUFxY4UspOShpHjVyQCmIuLA2febapzwS2fl/wGSSyysXp5u+QgdfJ3OL0DmEMjhKAHpX
+	 tUKK7oHh9QvyT921hu55AkMDm2do/N+hTh5GfDe2aVNOH3eN1XDQZfT8ODwz9A5hzB4nt
+	 bvG6Vp5YaOcKTIR9XOQCLLodaYEUihOZMfbzQALSVMpsQ1uWF6+dgJ5lFTdXPG6wOCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7B25yAw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8750606A31A;
-	Thu, 10 Dec 2026 13:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DAF4606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7B25yAw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B87551F00A04;
-	Thu, 10 Dec 2026 13:48:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D6NZ4ye6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E0051F00A12
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910508;
-	bh=ig383HMVOJXHR87fP4QY3NOOL+EHXY9KYVEt+zuvnQo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H7B25yAwYaDye8vVDCJ3yko7mtD+HD//H/Xcc0g4zWRYdIClPTMB/aJ0EHUVkWKy4
-	 Op1MWRChaZ5vp3qnElrKnLR33Dn8M+8Fjhz0YXMHOFC6X+SHRhk6cOJvLn7JkrtfEj
-	 4kEDXBU3pEVnvDYQAYX/NdTfve1nwuP2WzvJ7KTiO8hnpvJ4DpSf2r25sNZtSsXCDx
-	 GUrimFNvIWimwpHCDQqo2O8zK64UydnyTiGbVE0SwVzQ+fpFu19NyW+B1Z4AyV+603
-	 7e54YEmV7+Vgvw901e0Sclp/JRvBEAqNfiPPu03l1B864S7oHgoSe5eMxHE8Qbp+ma
-	 tu3kb/ejkzxNA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 9/9] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
-Date: Thu, 10 Dec 2026 13:46:29 +0000
-Message-ID: <20261210134717.2443039-10-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
-References: <20261210134717.2443039-1-lee@kernel.org>
+	s=k20260515; t=1796910518;
+	bh=8AyYUb4yqX/I6w76+pTeKhBB7wSSDUadbEEL1eIQqtk=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=D6NZ4ye6k9Sy/VlvjVsq6P0uXVs1b/P5OT8TSYBU+QrtLRGfUQWc1WeaPqaELyr3j
+	 tC+8H+s/YTw4nTcsniH5eyQ/CnWInZC9sCqIGPPBIlakBFCkMsQ4x6bz/H6sBzpyni
+	 brJn5lLCzIQa6+eJPI3XBaEnlWaZz3KeXnILl4ivXzAS0A5K6a9PL2fattmbmyimaP
+	 BvL1/jJ9LOtgaCuGqfaGbCd7tklndYlxnH32///7pzOwGM1GWtbXH6l0+cxn4oKpV3
+	 ABayR8szSctj53XoZnUdeY7zW+Ir66DVDgiGhnovpDWHGNqQVJum0rNmnSRFAayoCg
+	 saUI5ckfN2/8w==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso425581e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:48:38 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEQLTpKPL814Adzj9CMxGCKzXTKDZGHbv7pK9Nvvog5C8zzB3+kEm8m5CE0g8a9LIZpEBmoJ0K5B/x3sKc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHA7YBVRch4L59hoo1yOs6uLaeeBw+/hYHbIxeefZeR3GiUH4H4
+	M9sWXMWUWAnqFhXorNLuBT1IZvE2v9ppmXhREIoIuQyZzlfNOsr0mq8Omi5XhPjYAcd0ZOku5q+
+	hz+Z0FFBIPOlwYhE2MYZawSGd1mt/jkg=
+X-Received: by 2002:a05:6512:3054:b0:5c1:488e:a069 with SMTP id
+ 2adb3069b0e04-5c3b4b31822mr1803274e87.13.1796910517148; Thu, 10 Dec 2026
+ 05:48:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,51 +59,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1796203691.git.lee@kernel.org> <f9d705abea198f76ecff99e40577e7de5a984f1f.1796203691.git.lee@kernel.org>
+ <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
+In-Reply-To: <c2218c6b4470ef6933bf674f66d72eaa370f7cf3.camel@foss.st.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 14:48:24 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rZyGSGOnddimarLUkv481mtT67jtAsTc2_WBRXqXWXcR6ZyJqrDF-EjlE
+Message-ID: <CAD++jL=X-CoY8YRSTFios76mA6uWq6CjKT6ngptgoCGhzhpfMQ@mail.gmail.com>
+Subject: Re: [PATCH 01/12] pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+To: Antonio Borneo <antonio.borneo@foss.st.com>
+Cc: Lee Jones <lee@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Ju Nan <junan76@163.com>, 
+	Fabien Dessenne <fabien.dessenne@foss.st.com>, linux-gpio@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-stm32_bsec_optee_ta_write() opens a TEE session via
-stm32_bsec_ta_open_session() before validating that offset and bytes
-are 4-byte aligned.  Because the parent NVMEM device registers with
-word_size and stride set to 1, an unaligned write reaches this function
-and returns -EINVAL directly without closing the opened TEE session.
+On Wed, Dec 2, 2026 at 5:14=E2=80=AFPM Antonio Borneo
+<antonio.borneo@foss.st.com> wrote:
 
-Validate offset and bytes alignment before opening the OP-TEE session.
+> I agree, this change fixes the case of incorrect values for the DT proper=
+ty
+> "gpio-ranges", values not checked by 'make dtbs_check'.
+>
+> I thought we should trust the DT as correct, avoiding too many checks in =
+the drivers.
+> Is there any news I have missed?
+> Or is this a special case, as it involves a potential out-of-bounds array=
+ access?
 
-Fixes: 6a0bc3522e74 ("nvmem: stm32: add OP-TEE support for STM32MP13x")
-Closes: https://sashiko.dev/#/bug/linux-b95e4408-6d2d-4b55-a422-f96cba011647
-Cc: stable@vger.kernel.org
-Reviewed-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Exactly, we mostly trust the schema checks, but we check
+out-of-bounds in code as well because otherwise malformed
+device trees can be used as an attack vector.
 
-v1 => v2:
- - Collect Reviewed-by tag from Patrick Delaunay
- drivers/nvmem/stm32-bsec-optee-ta.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/nvmem/stm32-bsec-optee-ta.c b/drivers/nvmem/stm32-bsec-optee-ta.c
-index f89ce791dd12..7ffeaa4258a1 100644
---- a/drivers/nvmem/stm32-bsec-optee-ta.c
-+++ b/drivers/nvmem/stm32-bsec-optee-ta.c
-@@ -211,14 +211,14 @@ int stm32_bsec_optee_ta_write(struct tee_context *ctx, unsigned int lower,
- 	int ret;
- 	u32 session_id;
- 
--	ret = stm32_bsec_ta_open_session(ctx, &session_id);
--	if (ret)
--		return ret;
--
- 	/* Allow only writing complete 32-bits aligned words */
- 	if ((bytes % 4) || (offset % 4))
- 		return -EINVAL;
- 
-+	ret = stm32_bsec_ta_open_session(ctx, &session_id);
-+	if (ret)
-+		return ret;
-+
- 	memset(&arg, 0, sizeof(arg));
- 	memset(&param, 0, sizeof(param));
- 
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Yours,
+Linus Walleij
