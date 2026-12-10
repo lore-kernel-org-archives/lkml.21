@@ -1,82 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912608;
-	b=dYkSwmDxfZWYNuUw2uyz0ozn5OjQPGtxO6eqH2UyFxQ4OBSSITYUTy10+OmQXylkpgK1
-	 6RZGeNhITGCsTs18EJpHHFua4Xm657ezhoPYLOUUTD0+n8QgnxomLZPPXmaWUN9EDJayi
-	 sd+5PQ1W+LhSv45Z04iLFuZ1vFY2slBGhHgYuxd30phVaizcv3OVBb6G8JVRDDwdrvT8/
-	 2PocFtrxd/er8+bKu1XoBt33+aCEsTx3hUJmotO5Ny/+Mxgg7pBngtTcwQhuSGfz5yvg7
-	 fjzdFqUhm8Vari0lls8nowCcBmDrAd1yb86R5zyzdwBrKgEFN9hmE+3daMYjlALitxA==
+	t=1796912620;
+	b=mKoZsGj5Bd4RUoVi2r0sudjK6KiIsOML38MUbP7ZIer7R11R/nh/UvbPIIqsxB+ZGm0G
+	 NBgLJdCwmRQQuq38Hynl4Ja3utJPewwLgCUKKNHDB+ZOuWu18K1zoGhZtUWZEk/Uhw9+T
+	 Od/9HQicA8ibNMNb2bw1p3anOJoNQhmwMdNEXKnOc6F8nwXQSUOLG9PUaI1Q1udPdPcP+
+	 LKwfPFvbM0PYGYFdECCo3RRyB7/2kmEcr/Yhd8Z9rCnM7lSHFcANJlA06R+JYNZMWlwkh
+	 nvCbTj1aM7JdG+GbCyMkpDJTYHdYKmrK7BojXf3UYaHJ0O+E2wUWmLTTtp7K9Y2XfSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912608;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=purPgv+pE9HIju2M1VS1gRkF6tmew0G9eBo9dvGwTdM=;
-	b=eJZL8PEM5JbW4sOQfru3+3TS29HoZ7RpiZpDqxfHXN2SdqN3RmXsHSeg8J6+zbfDauXo
-	 mIrZxY4IG5Xn0Y/GNc7h9hbw8H3iJLlTjp69o7Z0x/zP2qnnxLAZWAHMiKYPhepeFaOOo
-	 IhXKf6fg8J7ul4giVPZyLfZyat0uvcgxK9VzIo3MjzEm6Bq/GE3L3IFU3CmeyHnh3w1Yw
-	 tTe98kLdy8u0h+hmKSjzlXcvtwlyTf9g46aXsbY8bI1OuOHp9JfqbxuGanJwGT4HFdzWM
-	 L0mIUh4IYsTdvmwLj+pHFukOU855JEGNClWSfRlQ8hmGQ05KOOxlRMkrw3+2Rd0EDGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912620;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=0a7lAfU/fWkN7zROIuFt8qiDUAC0tHehB2sOD7sZrLI=;
+	b=T/GrxojcUZtPij03uuXal5JvNPKTm04VjL4CTaN5DcK60s/6+x/SC86F2n0gEefh2Wtl
+	 KQlBnzFvz18GQHKSBaGwJjfEObfRr78K7iiwh5d101JbFrTgWiXQl0fv9I7xoHUuJAYsJ
+	 UD/MPuurLukyRO+DgVLqSPYaXMDASUK3dCXJ4kFZhqOIZd0KAQEz66vfeE+kr/PKK/+hf
+	 n68HmZa+rc7ENdSuHlTQenIf2SG9meMFeZdheSxh+GwYUhf1dmx65tdT4TdBUf3TH6BjK
+	 rxoA9L3oyXuyMyC4RslyuY9qGQTL14ISMO0v6+qbvqItnLaKe8czUL/jynAGOMYydJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPIRYRh+;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJj264zV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A70B606A31A;
-	Thu, 10 Dec 2026 14:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A70B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86BC606A325;
+	Thu, 10 Dec 2026 14:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jPIRYRh+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796912609; x=1828448609;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=purPgv+pE9HIju2M1VS1gRkF6tmew0G9eBo9dvGwTdM=;
-  b=jPIRYRh+F189Q+v5JXAHlj3MqPSOSSmYBh56hrJluNSRLOkaWFvEdlYr
-   wuXeGZi7a7SVz/aSNGqlORsp93knfugGxq8bEn5e44+b2hO0Jbk48Zzez
-   Ff3D5IqzV3wf1Da00Xwjf9VEksrGMZr70pDNfwq8QN42JoWjXC/FY8cZt
-   hdrSY3inX4kpkuptuQMI2gyfH2FF2fTXK4LxoxewOuCUOlYmpuWVFLYT4
-   HFzPBtNORw0XMaqZM3SSKKt2hfF83cuebJZokWSS9HoxTo+cLVoUHt9+t
-   Ltd5sDtmOq5mu0xes3OpB3FExiv7/F7XCuMM8iprEX8JXeW/q4eGT1AE8
-   w==;
-X-CSE-ConnectionGUID: h/nPN+8KTlGqCJ0Wh3FTNw==
-X-CSE-MsgGUID: PEkmjhEUS0qIEgnHCPczgQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5786131"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5786131"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:23:25 -0800
-X-CSE-ConnectionGUID: HcfGVAlsSZisQwnCNME4Zg==
-X-CSE-MsgGUID: OAMPCeOjQJ23yfzE35tGNA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15751882"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 06:23:19 -0800
-Date: Thu, 10 Dec 2026 16:23:17 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: robertijtsma@gmail.com, Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 2/2] iio: light: add ams OSRAM TCS3430 XYZ and ambient
- light sensor driver
-Message-ID: <axq11SOqqREUsyc0@ashevche-desk.local>
-References: <20261209-iio-tcs3430-v7-0-f38e5faac109@gmail.com>
- <20261209-iio-tcs3430-v7-2-f38e5faac109@gmail.com>
- <328308de-a7f8-41db-8d02-ecaf137c5633@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJj264zV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD821F00A1B;
+	Thu, 10 Dec 2026 14:23:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796912620;
+	bh=0a7lAfU/fWkN7zROIuFt8qiDUAC0tHehB2sOD7sZrLI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CJj264zV+hsRivmShK/M4qGzLl72TOUWSIsCOPco7TrwiGxwzuOPUvmCR8u83d0uz
+	 cLUNcErAAyvqd5f2Aj4W+WKf/4BlXTMie0F2MlkZobjP/pQC9m/psj5MCIMcXgag97
+	 i1Wj56p2Gl2EWHAKUFUan/8Nk44GNQLgY/n83DE0YNEHA0EgFB152i0QFzCnbu9LYv
+	 VhFPdPK7sE0nU5EqZEhMZBU0M2jTe984bIZClfWCkaotMyzUaTnIS9xHS6kqlBOk7j
+	 LtIskyQReIYLFFebR4dFJ0LIiJ9sM1BA4wr25qug+npLK6OrgTByF3VCGp945UEUxc
+	 aYa0PNTi2T1AA==
+Date: Thu, 10 Dec 2026 16:23:34 +0200
+From: Mika Westerberg <westeri@kernel.org>
+To: Chunfeng Yun =?utf-8?B?KOS6keaYpeWzsCk=?= <Chunfeng.Yun@mediatek.com>
+Cc: "mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
+	"konrad.dybcio@oss.qualcomm.com" <konrad.dybcio@oss.qualcomm.com>,
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+	"gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"YehezkelShB@gmail.com" <YehezkelShB@gmail.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"sven@kernel.org" <sven@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"andreas.noever@gmail.com" <andreas.noever@gmail.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>
+Subject: Re: [PATCH v4 00/14] thunderbolt: Add platform NHI driver and
+ modularize PCIe NHI
+Message-ID: <20261210142334.GC14338@thinkpad>
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261209062545.GF210128@black.igk.intel.com>
+ <84e49d1e00fd7cf5e8e24e2a6d289e3048c6a59d.camel@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,31 +70,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <328308de-a7f8-41db-8d02-ecaf137c5633@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <84e49d1e00fd7cf5e8e24e2a6d289e3048c6a59d.camel@mediatek.com>
 
-On Thu, Dec 10, 2026 at 08:40:30AM +0200, Matti Vaittinen wrote:
-> On 09/12/2026 20:52, Robert Ijtsma via B4 Relay wrote:
+Hi,
 
-...
-
-> > +
-> > +#define TCS3430_REG_ENABLE		0x80
-> > +#define   TCS3430_ENABLE_PON		BIT(0)
-> > +#define   TCS3430_ENABLE_AEN		BIT(1)
+On Thu, Dec 10, 2026 at 08:13:03AM +0000, Chunfeng Yun (云春峰) wrote:
+> Hi,
+> On 三, 2026-12-09 at 07:25 +0100, Mika Westerberg wrote:
+> > Hi,
+> > 
+> > On Sat, Dec 05, 2026 at 04:33:25PM +0800, Chunfeng Yun wrote:
+> > > 
+> > > Chunfeng Yun (13):
+> > >   thunderbolt: Fix error handling and unwind paths in nhi_probe()
+> > >   thunderbolt: Prefix NHI core symbols with tb_ and tb_ring_
+> > >   thunderbolt: Internalize non-MSI-X interrupt request and work in
+> > > NHI
+> > >     core
+> > >   thunderbolt: Encapsulate router device type checks in switch.c
+> > >   thunderbolt: Move rpm_complete bus walk to domain.c
+> > >   thunderbolt: Consolidate domain and NHI teardown into
+> > > tb_nhi_remove()
+> > >   thunderbolt: Move ICM mailbox functions to icm.c
+> > >   thunderbolt: Decouple ICM probe from NHI core via .select_cm hook
+> > >   thunderbolt: Make nhi->ops optional
+> > >   thunderbolt: Add platform NHI driver
+> > >   thunderbolt: Increase the lane adapter link-up timeout value
+> > >   thunderbolt: Decouple the waiting time of TB_PORT_UNPLUGGED and
+> > >     TB_PORT_UP
+> > >   thunderbolt: Drop WARN_ON() in tb_disconnect_pci()
+> > > 
+> > > Konrad Dybcio (1):
+> > >   thunderbolt: Make PCIe NHI support opt-in
+> > 
+> > This is great material in general. There were points, I sent reply
+> > for them
+> > separately.
+> > 
+> > I think the patch 1 and then the last 3 can be taken already through
+> > my
+> > next tree as they should be independent on the rest of the series and
+> > should be useful for others. Let me know what you think.
 > 
-> By the way, I forgot to say that I don't think I have seen this kind of
-> indenting the masks related to a register before. I've often thought what
-> would be a good way to denote which defines are related to a given register.
-> Nice! I like this!
+> That sounds great to me! Please go ahead and take patch 1 and the last
+> 3 patches through your next tree.
 
-Some driver do this. And note, I even do *not* complain!
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+I now applied patches 1, 12, 13 and 14 to my thunderbolt.git/next. I
+dropped both Fixes tags. The first one is on probe error path that is
+not something regular user is expected to experience, and to the
+WARN_ON() I don't think it deserves it at all.
