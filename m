@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796946501;
-	b=FGDTY1x5r4lVGw8ejOhFllR2Viysl/5gvdm+gI7D7kp6cfHE0k/XcTjjW+RJpel73vRL
-	 Z5QctQ6FYduA7dQHk1nnQ4XAAW9jI7Kz8XTcewGhSUX1EkmTZ6v2/ODRzqU6AH8qfCgv0
-	 CLYJy8HnVbXhna/egsoJwgZbN6YwjiEwSZ5kA2NtcvqTLlL5s8JjASamHVd9S/9DF2h4a
-	 nmTjk/aSyot8zrxTCxPB22Cnc+naeAz9sTiggAsx28MRIp00AP2bnvrNCf0+7e8d1t0q2
-	 MRc1rdYUK4vPi92rjr3Qmw9OyJXSWd1P7hnLKxCGPUGw0ud2C4U3bdOA0IBbiROLfdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946501;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
-	b=Koy0dGvsda6eWkPEocYHEdsBaVdgkx76fOZbM5R7zdcsyyz9PQtEtYFHyDuiJiJgzL3i
-	 8f4Q6dDibOEZZRxofhXl7zpm1r9O0reJwhcg0RF5uBkVXR4+gjBMzAX7iXnmtFEix7r2I
-	 pYmcfEpr6XoMsSd05NnU3DDDQTzc/QJCgov2jq9EOT1IIYviiHPsmHnI3Crz6DjexBmfg
-	 Ui9ED5wTVPCrkB3Ju19so7gtEbwveMt+SaofYHvZ868alXezvOxAewHNv2VdV1WwULpl/
-	 um6KIM/dcluQOiJCnLrQSUq/lWi1/ZeB1M6o27QgZxrRPimks/hHhmw0lSuhaPyUtrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796946524;
+	b=lBQvH7zuTWyu1+CYA8Xm/9tEkb6sSUU4R9AsC/6tdnTk4TXmujCArGmn27hXV+J/tEbZ
+	 Rqysd2tiq0PzfOZryo/84LQFB//NQSXBZ/2RlQKI9o5HQJhb69AD2m2gKjNGGiZK+ywGi
+	 KowmNJbiWoDASaoD9QTFmsN414nhCpdb6+CRH8aRgjgImXl0vuiiilpu1zdEobMAJV5FL
+	 qkHK/8jD4/PaTuknyka47P+lc+By/8pVY1/Kve9HGEzlTx2aprpgNmvjV77lQmJdfo8qs
+	 IGHJYSwZkAUixoHMz0OD0VeAv5W14jGVMp6rGtkNPkScYIlQNtcCKDq7dwVCA5E3g1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946524;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TmKSEYfdYsU8UB1N77LyVxhIGbUD1lQeKTrMa+ESL9c=;
+	b=EV5slb0lrjv8EwmOKtKpIFZzkJfpYVhSAqkW6YiC++wLUy6fnKDP+H9wIiCTi+HeT6qe
+	 j1hcUJkr9hI5kVBakv475HuhoodVb0v+ddbyeTud+lIYN6zLqW0932oaVllq5DGo7RI7V
+	 mMg9P42rmjZfEBVCzTgFzDtlczKc+V3I7jI2dV30mJzaOUP7PcnNyOx8Xt9AlKxTldOUw
+	 nTvpgRGOqGU8n1hLHav57SntXo/UVVG5A8GQSFbujbnUoSDTM+uu9n5MKzhQlJFMVnePo
+	 iVYVe2rVQ7+smVhGUV4EVp0gGCDmEWAmG7g+6WgMGzJ45jSFGUh18tC/eNQqz+UkovQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaqMNYGL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02822606A325;
-	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF320606A32D;
+	Thu, 10 Dec 2026 23:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l72D+Twt
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0970A1F00936;
-	Thu, 10 Dec 2026 23:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaqMNYGL
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796946523;
+	b=gQNkrW0xSGmLi8/QU6+B3albVWTF5Sv6W+pXMy2XTLOmnX9ET+3t8uqfDdL4p8oh9r9Q
+	 xFnNDXT2nBWYlbAsASgVaxM2rTi4+XQM27N+ER9zWvpKFWsLSS9Q8/5b50gWoINg5XD6K
+	 Tm0emtbzZgY9HGjDIFnH4S6C1/c01Ou6OAWA7HnEAYjSuP7cxZvGQEk9yzGYiLYW+sZ3o
+	 yqf3IEmU+LXSl8eRev5BxI7SxwodVL2pN+bg7sXs4/brL4NlHjcLH/xlTF4SPU1XEtn5y
+	 vq9EqocEIOlLaQQ51JEwYQk1Gtg79e4+kOQroNxFBiRFRkzi2RbQzAWm9Txq4B3Fi3w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796946523;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TmKSEYfdYsU8UB1N77LyVxhIGbUD1lQeKTrMa+ESL9c=;
+	b=OBZaHrYDFIJbkG/jlpJD7yYA19+dYGNls7B4wWfdVLDbOrtLLlNp8WP26n1pUqbQlxki
+	 m8X0Z3J+/G1e+nsHkG5runU4ZXqum/qey10//mk+NMV1MTz5d11Z6/MrrkuRUj3wx9ITS
+	 i9hagltHVU1ha3fKtmByIrEPx57SJRgDDhBwf+HQHIjHLcUu+26KStI6tm4pYU1LB9Bxx
+	 /HYUHOeJ7a+GU73G7ymWf4kpEY1N9KLUlOTDsu6x7s0ZMFy0N9Ojv5lDpteE2wYH3Oq1W
+	 9Y1STjr5Th3e6x/x8IyIVCKrR4jMbbqjiljADU4JnrOERgR4Fk4unvI4VoL7Xh1uyRQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D8F7E1F00A04;
+	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946500;
-	bh=6L/+DBAa/13L5qnfPZmec6ku/xcrW3yTQYdZ3+quVTI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=l72D+TwtPcBKlWU4kpQy6OnMJzKjFvMBCL7x4X/sNUUZZdtwftHKr5LR+ullyYIIh
-	 iL/YLBCuq2pqaGRecFcCYGk6qqsK0yquMcmpuJZR8NkAk33QW5yV/r7zqFUxqP55LU
-	 ELV8thK6i0V9eyt+d6mgnDTZDEiGHZhCfJB+JD1BiYT4SqgnXkh5hNnQEjsWSoDaD7
-	 kRzL8G7sgACge8Y35DEvRANNkdltEQl/XLZum6WGESENLBb4/1sv0MfRZVwjj4OZJO
-	 XDleJfK4tYpr2ijrxcanztcQa0fRiQDnqADUewMV/tMGf7EuqO8KaMTkHadte31uqN
-	 N7VnnNlOz8Q6w==
-Date: Fri, 11 Dec 2026 01:48:17 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: dm-devel@lists.linux.dev, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org,
-	Ahmad Fatoum <a.fatoum@pengutronix.de>,
-	Alasdair Kergon <agk@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	David Gstir <david@sigma-star.at>,
-	David Howells <dhowells@redhat.com>,
-	David Laight <david.laight.linux@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Ignat Korchagin <ignat@linux.win>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	James Prestwood <prestwoj@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
-	Jonathan McDowell <noodles@meta.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Marek =?iso-8859-1?Q?Beh=FAn?= <kabel@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: Re: [PATCH v5 00/17] KEYS: trusted: asymmetric keys
-Message-ID: <axs6QXVIPI0ufxoC@kernel.org>
-References: <20261127055602.2357884-1-jarkko@kernel.org>
+	s=k20260515; t=1796946523;
+	bh=TmKSEYfdYsU8UB1N77LyVxhIGbUD1lQeKTrMa+ESL9c=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iaqMNYGLiaYPJ3LiLfeBunVo0MWwaha4wfk4AkYlc6CGcqDGywDkEH2/eUWqBIXiy
+	 dIqkxRNrPGeMLDGAByMTmwy+Fiufn3cu5V+tDYIOMqCTyakvlwtN0/yKfNa2wEVM7g
+	 /FhzonYJLnbPgTs3pt2V2B5sfg9IAxpb+5/1Yak30eDCHofC3QmxxRc1zdPfmnigB0
+	 ukRt9NmhMdYhAPYPSmCki3c1K4w1V8LQO2G/YesXWfmTQJjiD03U2SyVfW3ni2cpe3
+	 d07jdm33eHuCHn6zv7Ad83zx8W4S0otrNZmo7lmEn27CUkkriwO6yS9yyHNCvkPATk
+	 y/RPUoqN+Hf1w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 67C1F52399;
+	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
+From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
+Date: Fri, 11 Dec 2026 00:48:37 +0100
+Subject: [PATCH v9 2/2] arm64: dts: lx2160a: note that i2c6 and i2c7 share
+ their pad mux
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,67 +83,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127055602.2357884-1-jarkko@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-2-9a25ae5b2aa0@free.fr>
+References: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
+In-Reply-To: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
+To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+ Vladimir Oltean <vladimir.oltean@nxp.com>, 
+ Ioana Ciornei <ioana.ciornei@nxp.com>, Linus Walleij <linusw@kernel.org>, 
+ Vincent Jardin <vjardin@free.fr>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796946520; l=1880;
+ i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
+ bh=TVYdq7mpFFcDbhrUlByJNGOIwq8gKyLYOxXJie+uUuk=;
+ b=l1L8p32wC8s60Wu0Odo/6eCqXrBB3JO25FJ+lTuueLH6oRO9ugIm6aI6EYWppaB+zu12l/s7M
+ waEqCFLQpDrAv3fM6GYKTZ3Mok8OpNYTPP0/+XSkJKYTJcw64cPMXCg
+X-Developer-Key: i=vjardin@free.fr; a=ed25519;
+ pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
+X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
+ auth_id=871
+X-Original-From: Vincent Jardin <vjardin@free.fr>
+Reply-To: vjardin@free.fr
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 07:55:45AM +0200, Jarkko Sakkinen wrote:
-> OVERVIEW
-> ========
-> 
-> Extend TPM 2.0 trusted keys to load ASN.1 TPMKey [1] asymmetric keys
-> (OID_TPMLoadableKey, 2.23.133.10.1.3) and expose keyctl pkey-operations
-> directly on key_type_trusted. In addition there are some TPMKey
-> interoperability fixes.
-> 
-> I.e. this my old series with a twist: instead of introducing a separate
-> subtype for asymmetric keys, factor out pkey-operations into a separate
-> CONFIG_KEYCTL_PKEY-feature, and wire asymmetric operations to
-> key_type_trusted.
-> 
-> This work was originally derived from [3], is direct offspring of [2],
-> and folds in the prerequisite tpm2-sessions and tpm-buf cleanups from
-> [4].
-> 
-> [1] https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html
-> [2] https://lore.kernel.org/linux-integrity/20240520184727.22038-1-jarkko@kernel.org/
-> [3] https://lore.kernel.org/all/20200518172704.29608-1-prestwoj@gmail.com/
-> [4] https://lore.kernel.org/linux-integrity/20261116005105.1573016-1-jarkko@kernel.org/
+From: Vincent Jardin <vjardin@free.fr>
 
-This is on halt for the time being, unless there is rationale to pivot
-it somewhere because:
+IIC7 and IIC8, the i2c6 and i2c7 nodes, exist only on the SDHC2_DAT[7:4]
+pads, and one RCW field, SDHC2_DAT74_PMUX, muxes all four of them:
+ - 0b010 gives both buses
+ - 0b001 gives GPIO2[18:15]
 
-1. I agree with Eric that there is not enough evidence of momentum.
-   E.g., iwd alone is a bit too limited scope evidence.
-2. It is more fruitful to refine TPMKey policies as it extends
-   coverage of an already existing features, and there's a
-   patch set exploring this area available.
-3. James' spec will benefit the most from anchoring any possible
-   disperancies, and resolving policies has the biggest impact
-   on that.
-4. TPM2 asymmetric operations are slow and thus it makes sense
-   to limit their use only to the critical use case. I.e, to
-   the use cases where we are enforced to the use them, given
-   the conditions.
-5. Also, trusted keys should have very selective scope in use cases,
-   which are platform anchoring, block device encryption. In these use
-   cases, symmetric keys are across the board better, and are
-   not as quantum-exposed. And through policies they can be
-   also platform-unlocked. Optimizing this area progressively
-   further is to add more to their momentum.
+Both nodes point at the same two pin states of that field. A board that
+enables one of the two buses gets a working bus recovery from them, so
+they stay in the SoC dtsi.
 
-Just wanted to write these down so that I remember them after the
-holidays.
+A board that enables both cannot use them: the pinctrl core gives the
+field to the first controller and the second one fails to probe, and
+the bus recovery of one would switch the pads of the other one to GPIO
+too. Say so above each node.
 
-The code is still re-usable, and well tested, at least these are
-worthwhile mentions:
+Suggested-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Link: https://lore.kernel.org/all/avzGrorxOg2GmYOl@lxl00025.wbi.nxp.com/
+Reviewed-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
+---
+ arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-1. ECDSA related boilerplate.
-2. The whole shebang of signers for the RSA and ECDSA range of keys.
+diff --git a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi b/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
+index b0bb7bf94405..7bb593c01bd1 100644
+--- a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
++++ b/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
+@@ -1029,6 +1029,11 @@ i2c5: i2c@2050000 {
+ 			status = "disabled";
+ 		};
+ 
++		/*
++		 * i2c6 and i2c7 share the SDHC2_DAT74 pad mux: these pin
++		 * states, and so the bus recovery, work only while i2c7 is
++		 * disabled.
++		 */
+ 		i2c6: i2c@2060000 {
+ 			compatible = "fsl,vf610-i2c";
+ 			#address-cells = <1>;
+@@ -1046,6 +1051,11 @@ i2c6: i2c@2060000 {
+ 			status = "disabled";
+ 		};
+ 
++		/*
++		 * i2c7 and i2c6 share the SDHC2_DAT74 pad mux: these pin
++		 * states, and so the bus recovery, work only while i2c6 is
++		 * disabled.
++		 */
+ 		i2c7: i2c@2070000 {
+ 			compatible = "fsl,vf610-i2c";
+ 			#address-cells = <1>;
 
-I think this was good round for asymmetric keys because it pivoted
-trusted keys, and maybe even the spec, to a better direction.
+-- 
+2.43.0
 
-Eric, I can send the PKEY patch separately, if you want.
 
-Br, Jarkko
