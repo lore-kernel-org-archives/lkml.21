@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796909003;
-	b=zxzGHk60z4CotCbG2R3gi2kUyfQvShQ28fWCNAc3qwsP0i35zVdVqVSF9l7zKkWMynMt
-	 o4g4XXADK6A8tyTABImtcdJRBEkaYjopLPVUYgefRATE0PNqh7jNMEFZpA/N6XFJjjvpB
-	 picCpyVpd7ULzrAK2hlImoIc3HDXO0ns1oKz/f+aoI+Tk0HDQvfOlPFlmDJ7TsT6L3u/Q
-	 idyAnoiLLlURg62J4/j7FEP2M1OW217k0bnD3b26XWaHbqiK2AD13SrySh5i5glvL664z
-	 ERg4+Xh4I3jeNK6wtCJB6KvBIawMEqad5KzCM6MhIxO+qDHqdTunyYK8SWJAJDxg99A==
+	t=1796909050;
+	b=SetnrQt+S205UMcSNkQrvK0M4fFrmtsGUMTI3j+FSIx4c/jeYrcCGLB0MxCV8F013cip
+	 WlNhiWgNotD98rWNrUx8FqQHyaSF5WyHzgJeeRFcCJIsDvD9otUPj2WrpNFeaxZVfCzUk
+	 HOXjFk4rJngUDvCEXq6CJ/FSLn4ysl2vYII1KBOCxdQeDiJda+yEVqz3U5pvAa3sSp4Wm
+	 YcX/oyNzPGODAb9iIFLmzEXNZTEwWJHMBsJ475Q7t+mEH+OFe1m6lPojlC6kDO5Rb/Nsa
+	 vXnEV3FiHYdwLhv6MQ2TcoW7l9BGAlqblSGX6lOtwnoV5jwv7Q/OmKKdCENZ29I/iFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796909003;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ioy9XAGBfsmUHk/Zq52ngdOJhPlsOTnSGtAIIzTQsK4=;
-	b=4oQLXR59QOJReh/BJ54sxolyhUAbltwbu7VxTsUNcgq+tGzqOaNwX6KY5HrZrJvJcPHK
-	 EAASqz8jOVQNiOFEYCX7DoIQwlwIyhYwsMxRNHe4w6O9sYxlECfxNEd+OqvPqEHywCn5p
-	 cNQJPqlUEdsllcXwcHNhpKZl5tMnFMJdOWYc4/63eqDmafGVqYKJoqVxtRxcYYjZaLY1J
-	 0HDE9vE6Sx82TlUHml78FwB8POhvvshrbjoWRRu6AIRFKzShqJc4cokUy/0nFlXzelnVf
-	 tpYprMWmd28x3JLsE8gWyu4RYLDEvTyJoqPpXT6hFYmgsCVPmiFM4QejiyDDTiqtgng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909050;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=2XiawxssXXv44CNWTaqQT2qKQdjrgp5aUYtmWBVrWtk=;
+	b=PSZWOiltaYjLstVlSdmugW347Lxk15KPPmjtHix16K9CtDaQylK5LWOHv0lxru/SKRoB
+	 uBseC4hMvR8FhQ1XpUeZkdW+X10pY+0QOIj2pd2Ou5BLDfXCsof497xpR08RPjHr+0exQ
+	 zYavs8Du4tmiAmWHhDgTGIybKNe9D5Y43jSab7Zojs/DfvLiDMTq49S8Ln/TWVqVtiqxP
+	 g0Ur8HDOOIpkO77Rrc0tbtZcGRpMA5xHGbt3Kw5EQ3eHaDmh6+D8T04eorWSah6Gq5rB6
+	 /0D6s4yT1YtNNjoDP0Ep7NvEIGjnYdaN5EnpfdOGs/xnAeNNPFuI5dEbjmLxBfMq9Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iufOQQZw;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kkHNQtp5;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 661D5606A338
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:23:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 661D5606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B3D606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 13:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B3D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iufOQQZw
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso16024645e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:23:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796909002; x=1797513802; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ioy9XAGBfsmUHk/Zq52ngdOJhPlsOTnSGtAIIzTQsK4=;
-        b=iufOQQZwXBeGEJxoFRJidW7QYdZJcBybUBp4BCtMMd+W4L0OBm1yzVFd2I9wI3rHTl
-         T4h/7xODMulJ6mYbZAZkMDcGVOjixXiRXpwEO55sCNuPu9LVZBFbDchUXauazUXwsJEH
-         Leq30LF8gs8P1m6SJloyugO6OqXG3PTgc2vl1AKEHabNL7IGMlQUGS7lydyNDKdOoZFg
-         gaV00k08P6H9p+RMrqriIhsk/lYeVicevqPh3th/3WQct92rcCLQCPyD31X+iQqVpDd6
-         sbCiPqdHLwRV1n6rffTnFvOCUN/8NE4KCmu4m5l168EBNe+NE/Agkcy7GSO+d/WXZuRN
-         3FGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796909002; x=1797513802;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ioy9XAGBfsmUHk/Zq52ngdOJhPlsOTnSGtAIIzTQsK4=;
-        b=OPaEf2i47L9XFcHGdcolSBW8B8tVAc5mObxsN7P7dBKFvbf+xvky0lUaMPrrmFGXlt
-         h99sixKKoP8H6qQM6jSbFKERyaCa2oATLlfAode7xMwfeKqkzYKnsEdx/K/sWQD4wd/p
-         SbofebmYFc5cnhiSJ1EnBZ/C/T+jXrGPCAH5OWF63EQeGzZKeHRb6ZPviCk1tqU48HD+
-         mNOV3yW1XzdRbfDitUZhVrClOBbXgHs5FHKVwR0Xo0HU3GTa92maV33CkZVw6fMXobdo
-         zDZLdSWzhVpF3OdHBgHIgbGtYa0/RHz4DMGKkZkEsYzeC1GTznaPkJ+HcP96G5+2PDkF
-         Wjdg==
-X-Forwarded-Encrypted: i=1; AL+hErFPEqyCb6GXQ5E2326lNZXcwYKYiPyxPG2jBgON3ZPAWVpcyi9D9T/WJrvgwK1lq1Tfej2/99iojBgR2Ns=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+X8drf2qeP0aJg0Tns8qbiUQ6dr+JEd8O5p+MTUifHgFBLNoB2
-	shathhGT8cC6iZlCJQdMqJ18285Dk5ZD74eEwTUx0tyDRqSri1/XoGGl
-X-Gm-Gg: AZFdTZdTLC6K+JmHEME1fhY40LZzwub3Tgkc2qIctTq/z8mWyOAL5fv+VtgECIS1+Gn
-	lQCwtRWxEJvs1W3DZnemLrFXuaZEbU51vskzgn4ZoF2/MHwcMnCxQnzYRrsQm7qk3d+JuiDuAjj
-	2ppRvH2XPup4ItFgActmhGlAZVVMQHgZKPqFtkYI8chFmAETkB/5JFbTJ4h9gaRbVFjiqr+rZl8
-	MvCBapJKIgnBGQEldqG3znhP8oBXyy/PYNt/dhTLdIwUVjMYEBYqMS7GNdg0ylIMHjjcwlbofSz
-	sKeyTV0o7WinKgG81CAILklNFMy6Edoinwp+UebFMGQ0rlAHPduDfNJ0ao/XIEnP5/61h6ShdNd
-	wewk3zPxCTAST6ujrD5mIX2Q0WKPVi8232p0s7B0MxTl7W0W7LLhnSAtg97aVTd32mhoTCLczAt
-	JkFmyY7bgHuJB7WyCbnoHbcWnY7wp6qWq2Xc2Ba1BAKsyUiG7eNf6wpfT8Yzfi1mS9UGbeGMqrV
-	R8Ys1BZyqq3wnAnNSOOgoLij39ejBzKtjb3Xnj0mzdOUMb+p2MoauI1NNvmt+XpZ9bQmXT0y4aV
-	gAVyEftNnQzs5AdatNVp3t08sO7xwoNvj/8=
-X-Received: by 2002:a05:600c:83c3:b0:4bc:22df:90b4 with SMTP id 5b1f17b1804b1-4bc22df928bmr22069605e9.20.1796909001760;
-        Thu, 10 Dec 2026 05:23:21 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4551bbsm58157695e9.2.2026.12.10.05.23.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 05:23:21 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH 3/3] ASoC: dt-bindings: nau8810: List compatible and reg first in the example
-Date: Thu, 10 Dec 2026 14:23:17 +0100
-Message-ID: <20261210132317.3605139-4-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261210132317.3605139-1-mehmet.fide@gmail.com>
-References: <20261210132317.3605139-1-mehmet.fide@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kkHNQtp5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2X
+	iawxssXXv44CNWTaqQT2qKQdjrgp5aUYtmWBVrWtk=; b=kkHNQtp5aE/QSLVKrl
+	qSbAjKNrgYPeqvD1tdXwX4eI69fGE88j1YIoEQ6ZUD8iQn3w0//pZtoQ3Zp1dpGw
+	4JNmP8wGLAFhL404PJwCFgFHvVgEi5+u4yLH6qkucSCh8v+ty3SNYS6Utl8AhOY/
+	aAATOke+O3I0+u8x8CCuUvaWs=
+Received: from SYPC (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3X7SwpxprKiQALA--.6948S4;
+	Thu, 10 Dec 2026 21:22:58 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	Samuel Holland <samuel@sholland.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RESEND v2 2/2] drm/sun4i: backend: report coverage blending for alpha-capable planes
+Date: Thu, 10 Dec 2026 21:22:16 +0800
+Message-ID: <20261210132216.1032735-3-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210132216.1032735-1-hsyysy@163.com>
+References: <20261210132216.1032735-1-hsyysy@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,31 +71,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgD3X7SwpxprKiQALA--.6948S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4DWFyrGF1xuFWrKr1Utrb_yoW8GrykpF
+	4kGayUK3W8Crs0qayxAa4UZr13Wa1rGFyIgF9xX3s3Xwn0qFnxC3s8G3Wa9FyUJrs7Cr4U
+	tw15WFZF9FnrC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j4_M3UUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hJ3q2sap7JszQAA3l
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+The DE1 backend planes expose ARGB8888, ARGB4444 and ARGB1555, but the
+driver does not create a blend mode property for them, so the new
+validate_blend_mode_for_alpha_formats() also warns on A10, A20, A31 and
+A33:
 
-Use the usual property order in the example, as Sashiko pointed out.
+  sun4i-drm display-engine: [drm] [PLANE:31:plane-0] pixel format with
+  alpha exposed but blend mode not setup. Please fix.
 
-Fixes: 39fc148050c7 ("ASoC: dt-bindings: nau8810: Add MCLK clock")
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+The backend blends a layer onto the pipe below with the layer's own alpha
+channel and has no premultiply control, which is the DRM "coverage"
+equation.  Advertise DRM_MODE_BLEND_COVERAGE for these planes as well.
+
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
 ---
- Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/sun4i/sun4i_layer.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-index 285dc08ab289..570fb4f496cf 100644
---- a/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-+++ b/Documentation/devicetree/bindings/sound/nuvoton,nau8810.yaml
-@@ -44,8 +44,8 @@ examples:
-         #size-cells = <0>;
+diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/sun4i_layer.c
+index d65587d..0e6e0d1 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_layer.c
++++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
+@@ -228,6 +228,13 @@ static struct sun4i_layer *sun4i_layer_init_one(struct drm_device *drm,
+ 	drm_plane_create_zpos_property(&layer->plane, layer->id,
+ 				       0, SUN4I_BACKEND_NUM_LAYERS - 1);
  
-         codec@1a {
--            #sound-dai-cells = <0>;
-             compatible = "nuvoton,nau8810";
-             reg = <0x1a>;
-+            #sound-dai-cells = <0>;
-         };
-     };
++	ret = drm_plane_create_blend_mode_property(&layer->plane,
++						   BIT(DRM_MODE_BLEND_COVERAGE));
++	if (ret) {
++		dev_err(drm->dev, "Couldn't add blend mode property\n");
++		return ERR_PTR(ret);
++	}
++
+ 	return layer;
+ }
+ 
 -- 
-2.56.0
+2.56.1
 
