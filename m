@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796921676;
-	b=tgCXIhwvWF8Tc6lx7SuRbSzsVH6vNAQv0wtbQ2DQJpN9RPwSCSAoidS3H1/fGqrsela/
-	 U35JleQfoMEaWFdtjBkZXTYpMLc/bjNzCrMAmkzpXqEyWe/X5Hhd88ecfpr1KQa3QZAvp
-	 xOefYP7nwY0rM1+RzoqtUkI9Wj4hgbbavif4wrnpWEhZYmn6vGyknyx3JGTgRqv+aBQKD
-	 vkLNuxV+biYkHyjOUNs7VusENMLirq6wEsAVCm1gLgxY5giU567Sqt3m5jOLc9PxSMvrn
-	 YQGdj7x5UPv2zmbc7JFfxd5UX3rpQTppb8Btnry76ab50cz6IkENIwbLOUQn/kFNPJA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796921676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-	b=D8XK78oKo6nuF635qfi6Nru0b5tmwVL2J6SxNKHyxBXBuCqmzEMPFGEmAniCN7Vu7YxA
-	 wGQ/y5Tf0v7t77N1TT8jwpKn3qwIBRAHoG55cJl3nCW8PZW4Oz6SiS7GI32iDom6p7h54
-	 bshEC7nXrCjf2scjOwIzEZIcgYfIVQqzmcZa/utYTBBrF5D43gjY/ezZAvxBMkYokz/yG
-	 s3MNwMx0OEL5ebmJHQzyb0jnmvzq8nMkemDZX06FFwWHtYw+/3DSlGQ88yEHXcLNxjRxV
-	 skjlcUH0MqZGjpM0c9emyKRbtinC6GbctbumcjvZI9KjpDUqwVkikGHl7sSPNibbmIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amacapital.net;
-	spf=pass smtp.mailfrom=amacapital.net;
-	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796921687;
+	b=FFJMqHWS/Hd9GMpaQWyjUwaLdYQzdjumCuELa0GPku4he6qdgo/gSAAK8x1P8ETrZ0q9
+	 Pw+UVGjFsCtONWhM+GNbdPvjEHyGxjrUK1S0FO9UpSf54AfXmVo/9aGKe7d+GG07pJNHf
+	 byGhB9j6WVmDtL/WfdaYPxC/0SK013PTyz6ontuhzdAIkEueWa3OWyc0vWsq/X0ONyMBk
+	 BwuzmZOAt72zOO393XqGVDAPf7HJH5zf3Iy6ZzewuEf3G8T0wG/iq7jCgucZan8wvhj/X
+	 nMOCtVnRvvY3kPTQz8BwFMRlpQ+RJ7OLt9dQA8sC4k1BjvFWxLp+frFmRkGQO7THrpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796921687;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=msOmyV8+wnVhMcbrzMShs3zRJSqcO/fcgNm9J2nMsJk=;
+	b=jzOGvPhzix7vWB1YYhNd3QG9Notm3/nYEtq8AIpEd31Knf3Na6GSKmoXq6Yym4mvQb7d
+	 0YvsAF5HKhqA8eJFeh+oAQL1jdlJ+rVLYdR7Ae3tzMPVEJudwqccpinIBZQSvJXoAucnm
+	 l7ADhNlAsT2XlccsGcFIe2V1B9PIJnCPj6vcz9Hddfzbqq9BLL0QSfd4fw1XykvG7wU0M
+	 3zEUGfr2GtALAjRz4CnkCWqW8xQ3nElTvAJhAn96KZn2U4ehr23RzUAI7Dt94iyI8V7wU
+	 htEhg3hsYpXgjsxGqNHXF03Dc+olFums68hJ1Kmkq4+E/G+cPrtBt+KnR/jEK/y5u9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A3F606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:54:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A3F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E106606A31D;
+	Thu, 10 Dec 2026 16:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E106606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FmFRJt3s
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3a3e8548fso1839349e87.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:54:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796921674; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VvYSY8PedkPgVFmAARIsFFRODoeLhPaVuNrLsvylOrE9exjDT+raA2uwfH8S6/bdT2
-         QQLhyZNr/CC1M4wdeDeQq+9Bbi9dR5spMEATa8RIrfD6yG1TYOIr55jLAM3t2N2PwzUL
-         e0zs5zqOjD5YonWa2MLiLbT8I11CFKSuBeo0Njx3hH6DTxmBWlWT1vQ4/t6B1tjqhxdZ
-         XSa4btKZpg7ezovWOvzoRKj1mzNJroMraKSomSrXYD+c7T9kJ0ZwTDxstNem4QWanXji
-         Ky9JbFATjSJBa75T5InAp9uw/b05OKsFHH7EiVMv3ovu762Gw1HPCjjK3ro4Hi6sIPAX
-         9CYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        fh=7ev4aKLziKQEdF6ord88qM3Z0bB0SaPLJchM1yHi5C8=;
-        b=MJJYLUqDpuCErSwGviiySuhyclaGeQtN+dm6STMEflQIwBak581UAUQMReXlbd1LF2
-         xN8cH2Ws6iwgaXKGKo7E+HzNCdQubT+ZMgP6FlNhQNaK8NSi0kFDbL/ja0glqNTz61HE
-         BR/RgZyxBS2swsYgzLsm5IS+G4yQsJoyAWnAdhqw1/sqhKSSBGHpTpfy+aq9ZP1aeRIr
-         ri4TlfT95Rh1ByXGHZM3Qvw+1gM4Xex1wOuePhpGJCWNUpzchv7O+1R3ZsvfNHLsvq8B
-         9npq9hy3tFmAVDfm6mLAF+09Yrtb7qV1roPoVJ7UwWPGJicUG1EsgaWFMbZdQZgiLHvs
-         qheg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1796921674; x=1797526474; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        b=FmFRJt3sySgtozFs0Xke2BDo9f4VXv8R6B+eAbvbCqazxkX3h8Ss9rVntYizB3J0zt
-         AF7iHzeQwegvMgv3juCDTxL/uzyyn2WybwigDzk8BojgfAwIsqPPuetA1INioE0xuILZ
-         sieYojQ970QuMZd0kgvl7N8lVI2PErUbCLZBZQ3Wu1P3b3wzK7d48oTlAdmPE9noJyL7
-         eWa1ldXvZp4GwkdtO7Jp61O33bM+BI7pvVIn1X/uC8f59WMCaab1im/nPIHhDRzxo6P9
-         6qr3nQJOgwtMtq5MSi/eDoRZx9A5dCCvGMcolcW9rY1nicigTUj82A1Zpa5wLropCO0f
-         5Oyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796921674; x=1797526474;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cBkWpQBp0hGNzwlxtf7AmfJfSU53dA9ObrUQLAc831w=;
-        b=afWxmpnAxoxnwqh4BCIAIFqeyC+y76FlKiCQB/WbOp0GbUlePPQdDa0lkV8EIY+Nua
-         PSpDdYf+NhyXozCOSacm6XKxdUxSZMtnc/Z/eknLf3p3kEW0GaGH9GC8fQX++9fAY93E
-         Pxip2a9wLkfwfJLYGNPlRakY5LFltNKuBEsZxRU9hvfoUaeh6RR/TdRaUTuQoak5Hkgp
-         fdlXW0LWPb3+TEzFNZb+JV5UAUIwpkokJ3QqG/kd+eiHmeSWU2PpFoGalN4EeuglQlWA
-         yzzmfmExre+mt+lCPmjHHGaT7fI06nBcO4v+UnHAV6NU55YXnYouB05ZRGStlXOgouZp
-         QRVw==
-X-Forwarded-Encrypted: i=1; AL+hErH+w5B2PGX5w7ELZiLRR7HanEuYeeMrzvp+eMzZhQoAICcIKw0wGgF5viaGqY+8uYEc7gK9gITvPJkFcr0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUQt5CpLbe4StExxfla1F4UkBFZPgB3codirrD5P9mtSRkG4Ls
-	g6g7cq3JTvFQW2cUnDoiwOvxKq3FGicv+nUMJYRWO2i9RQfWGrUTmRiGdyJv6fNXmz2lFZqETkf
-	dqwtqlR/IspuQ1JDZ84lvaWXYoVT2k5ebSA6KIUWFYh7HR/CMZogRjg==
-X-Gm-Gg: AZFdTZcv2wcAvi/C8yj3GrWgj6ZJLWtn0CymvBKuuu4Eci2SQvPFHSu/a2jKF+5fyUT
-	ojo3XX0mPk5on52wnUYlmlx+2RWe6OgCmd4mluf22r1NpHm7PxKttEjX7XV+q4ONrgWTIJ1+Ncy
-	QndGlEyBZM28FdSRJGBD2NQ05HufqJ9ux2OuGjhDmBnUppgboszzTtsA5rFWzN8MHDpcImZ9vYO
-	yRfTyvfl4LPXyGVMAlm/OhEpZj55rLsLdYGe2XD3D50Xqfzwg9Q7tjW+QRn6Q1JvHRHeEqhBtr3
-	eY3PGkIK5zZSN6gnpVW9S80NyVWthsO16eNnBUTDrLmYZuYVffZmM24aV5J2u/s+L14RX/fS8vX
-	FO5fQ9ZEpeTaiwH0xNDBVLnXMd7NU9MlP4kcyq+dOySr4cYcFpbbzSAo=
-X-Received: by 2002:a05:6512:39c1:b0:5c3:5382:e57d with SMTP id
- 2adb3069b0e04-5c3b4baba56mr1861780e87.60.1796921674191; Thu, 10 Dec 2026
- 08:54:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=VHawKHQx
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAE309k3495474;
+	Thu, 10 Dec 2026 16:54:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=msOmyV8+wnVhMcbrz
+	MShs3zRJSqcO/fcgNm9J2nMsJk=; b=VHawKHQxMb84s6EgXMdZLMwDbXlYf5iVg
+	o1mn6xIef3UutT2SggByJCu+0nHFLinjElaqaDGxEYhdnk2ph7XJRLS/c2sVxU47
+	84+sTHWBul4ZBJrsmkKY0rhtmeeGX9fQjHm7vJ6BHoMD8PzQWkWD3IG73ekGx2RR
+	bpsg4k9OMcUvir3OJfhrBz0WTf+8udtOJuModBvHY028dQwhlA3PVK8lpJ6JfQvN
+	Hdkz4r9ou8t/LTpJELdBDdpnllUCLxU6FVLUQ2p6MQdSKxGOJ03OF8SBAQhFzhwS
+	xvAk5bbLu6EtYdKJ7qNxsbGRB11ocAhYBwoyFxi2VduNz6tlKarig==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je78upbkd-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:54:32 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGTT9u1052802;
+	Thu, 10 Dec 2026 16:54:32 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jf0j6epfs-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 16:54:31 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BAGsTOE47645070
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 16:54:30 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D78F758056;
+	Thu, 10 Dec 2026 16:54:29 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C76B258052;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 16:54:26 +0000 (GMT)
+From: Jens Remus <jremus@linux.ibm.com>
+To: Ian Rogers <irogers@google.com>, Josh Poimboeuf <jpoimboe@kernel.org>,
+        Steven Rostedt <rostedt@goodmis.org>
+Cc: Jens Remus <jremus@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linux-s390@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+        linux-perf-users@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Ilya Leoshkevich <iii@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Dylan Hatch <dylanbhatch@google.com>,
+        Arnaldo Carvalho de Melo <acme@kernel.org>,
+        Namhyung Kim <namhyung@kernel.org>, Weinan Liu <wnliu@google.com>,
+        Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+        Arnd Bergmann <arnd@arndb.de>, Indu Bhagat <ibhagatgnu@gmail.com>
+Subject: [RFC PATCH v1 01/10] unwind_user: Drop old_sp and rename new_sp to sp
+Date: Thu, 10 Dec 2026 17:54:22 +0100
+Message-ID: <20261210165420.4052566-13-jremus@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210165420.4052566-12-jremus@linux.ibm.com>
+References: <20261210165420.4052566-12-jremus@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,103 +104,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALCETrV=zSxb6sgA08DLiK2bQovdMEj9ycG=Cc71mLn2C5Pgeg@mail.gmail.com>
- <20261130-panisch-betreffen-gehasst-54fc826abec6@brauner> <CALCETrVWx-AmSSSqe8CBRHKaRXYSyiquboRgP_d+7KwNcNFRAA@mail.gmail.com>
- <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-In-Reply-To: <20261210-badezimmer-wegbleiben-skaten-999eab1fea1c@brauner>
-From: Andy Lutomirski <luto@amacapital.net>
-Date: Thu, 10 Dec 2026 08:54:22 -0800
-X-Gm-Features: Aa3M54qtDjlj5hSih-09BfoYjzGEPlAsx74bAoIYhEFO6y9h8U-5arXBrcNEZUQ
-Message-ID: <CALCETrV1q7_3cWhjcCVxXQYYn72NPytHrkxeL9-AnB92Ap=ayA@mail.gmail.com>
-Subject: Re: [PATCH v2 1/4] userns: introduce capability bounding set for user namespaces
-To: Christian Brauner <brauner@kernel.org>
-Cc: Andy Lutomirski <luto@kernel.org>, "Hallgrimur H. Gunnarsson" <halg@google.com>, Serge Hallyn <sergeh@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Jonathan Calmels <jcalmels@3xx0.net>, Jann Horn <jannh@google.com>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Singh KP <kpsingh@kernel.org>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Linux FS Devel <linux-fsdevel@vger.kernel.org>, 
-	LSM List <linux-security-module@vger.kernel.org>, 
-	Linux API <linux-api@vger.kernel.org>, containers@lists.linux.dev, 
-	keyrings@vger.kernel.org, 
-	"open list:DOCUMENTATION" <linux-doc@vger.kernel.org>, linux-kselftest@vger.kernel.org, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX6BVbYiCr6/rx
+ EOWCPsJxCoJr7fRjjumzaogaHKyppvx857Lj88BEKBjwdUUs4fkWyN2wWv0HTv5FS/Wd2KAzNYe
+ 8iKhGLaiAxEFTFsKR8Hw17GorjcRVND6cPjZOVbiwSlsYf0yMF1OchXcy86IafQABSk7YysNS9p
+ gQE/ueEUrO1+KOfrQBhj8pAbG/EIlfsUPOiH2qBJXDWfDrAhr9kHPAzIF1XzFVb5r//m2sWWAjt
+ w8ehCLTCphF1YEycOB7Qo272blC0jZLH+tvUZYTzF6OKsWkn5xlarpvWuyFv5nIG0gyWn3v0dHq
+ 7avs/XCBGQVeJBv1iczRLqhAXT+8JuS9U3MEumFXUt5jzd4r/ueqn1ZdaOYBYF8PsUFjfWakuVN
+ Z3ytoLXiPyq1rEmMWQVM20z0h5j5aO8Y202j4WExvTnKiBDyPR+7PR7IkQPMrzGYq62D39k9Z9L
+ qci9F4Y98ayPPgAZtKg==
+X-Authority-Analysis: v=2.4 cv=Wv2+otfv c=1 sm=1 tr=0 ts=6b1ad948 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8 a=mLNrsNOBbRrHRWsDM90A:9
+X-Proofpoint-GUID: 5rdFRqFZ_uGK6AuWr5DDO9vPzd5RWG21
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA2NSBTYWx0ZWRfX9ORQVVjXm4eN
+ AchFsPZ2YT+BSFYbvGBkqh/qpCJsVSQQVWPnWXHZcukgMDsyji07MRNDvFg3nUv+LYlRUSW7LPJ
+ qgfIfvuI4SuZwfCPOjiK9V/TgBmDf4w=
+X-Proofpoint-ORIG-GUID: zbVhaEt57iasrZLJxVmLCek7ALcIMmfd
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 clxscore=1011
+ phishscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100065
 
-> On Dec 10, 2026, at 6:19=E2=80=AFAM, Christian Brauner <brauner@kernel.or=
-g> wrote:
->
-> =EF=BB=BFOn Mon, Nov 30, 2026 at 10:59:47AM -0800, Andy Lutomirski wrote:
->> I don't think that, say, splitting CAP_MOUNT_PROC_NOTPIDONLY into a
->> new bit using the existing capability system is straightforward.  I
->> suppose we could say that CAP_SYS_ADMIN also grants it, but then we
->> have sort of the same issue as with NNP: there is lots of existing
->> code, including things that will live in containers, that wants
->> CAP_SYS_ADMIN and won't know how to handle having only a subset of
->> that subset does not involve having the literal CAP_SYS_ADMIN bit set.
->
-> Hm, it is what we did for CAP_BPF, CAP_PERFMON and CAP_CHECKPOINT_RESTORE
-> though. CAP_SYS_ADMIN keeps granting everything it grants today and the n=
-ew
-> capability grants only the subset.
->
-> This means nothing that runs with CAP_SYS_ADMIN now changes. And code tha=
-t
-> insists the CAP_SYS_ADMIN bit only breaks if someone hands it the new
-> capability instead of CAP_SYS_ADMIN. That's an opt-in by whoever sets up =
-the
-> container and it's on them to make sure their workload copes?
+unwind_user_next_common() keeps a copy of the SP of the current frame
+in old_sp, while the CFA computation and the stack direction check
+use state->sp directly.  state->sp is only updated at the end of the
+function, so both always hold the same value.  The recovered SP of the
+caller is named new_sp, whereas the recovered RA and FP are named ra
+and fp.
 
-One issue is that some items in the list are things that currently
-work without capabilities.  Very notably on my list is unshare itself.
-But also ptrace and maybe clone_tree some day.  There is a whole lot
-of software that assumes that all capabilities cleared is an
-appropriate state for unprivileged software that should nonetheless be
-able to access most of the subset of hopefully-harmless things that
-Linux can do.
+Use state->sp consistently for the SP of the current frame, drop old_sp,
+and name the recovered SP of the caller sp, like ra and fp.
 
->
-> And don't eprivs have the same problem, just worse? With eprivs a task
-> has CAP_SYS_ADMIN and the operation still fails because some EPRIV_* bit
-> is off. And since nothing looks at the capability sets yet can tell why.
-> So with a split capability the task at least sees that it doesn't have
-> CAP_SYS_ADMIN.
->
->> (Even people's fingers typing --cap-add=3DCAP_SYS_ADMIN will get
->> confused.  I even have a script that does that for reasons that I
->> consider to be utterly ludicrous.)
->
-> --cap-add=3DCAP_SYS_ADMIN keeps doing exactly what it does today though?
+No functional change.
 
-I see it as a recursion issue. Today, I can do --cap-add=3DCAP_SYS_ADMIN
-to do my one absurd Dockerfile line that needs it for nonsense
-reasons.  But if the caller is running in a container whose host has
-given it the split-off capabilities instead of full
---cap-add=3DCAP_SYS_ADMIN in whatever new bounding set we add, then the
-code in that container can't use --cap-add=3DCAP_SYS_ADMIN, even if what
-it's trying to do with it is something that would be allowed.
+Signed-off-by: Jens Remus <jremus@linux.ibm.com>
+---
+ kernel/unwind/user.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-This is a little bit analogous to no_new_privs.  Right now a host can
-run itself with no_new_privs if all its software knows how to work
-correctly in that environment, but then no_new_privs leaks into all
-containers, which is a problem and is what my other patchset is trying
-to solve.  If we split CAP_SYS_ADMIN and fully disallow CAP_SYS_ADMIN
-itself in containers, then those containers are forcibly operated in
-an environment without the it they're familiar with set.
+diff --git a/kernel/unwind/user.c b/kernel/unwind/user.c
+index fe4c1726e23a..fd45773002df 100644
+--- a/kernel/unwind/user.c
++++ b/kernel/unwind/user.c
+@@ -55,8 +55,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 				   const struct unwind_user_frame *frame,
+ 				   bool signal)
+ {
+-	unsigned long old_sp = state->sp;
+-	unsigned long cfa, new_sp, fp, ra;
++	unsigned long cfa, sp, fp, ra;
+ 
+ 	if (signal && state->nr_signals >= UNWIND_USER_MAX_SIGNALS)
+ 		return -EINVAL;
+@@ -94,22 +93,22 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	/* Get the caller Stack Pointer (SP) */
+ 	switch (frame->sp_rule) {
+ 	case UNWIND_USER_REG_SAME:
+-		new_sp = cfa;
++		sp = cfa;
+ 		break;
+ 	case UNWIND_USER_REG_VAL_OFFSET:
+-		new_sp = cfa + frame->sp_off;
++		sp = cfa + frame->sp_off;
+ 		break;
+ 	case UNWIND_USER_REG_OFFSET:
+-		if (get_user_word(&new_sp, cfa, frame->sp_off, state->ws))
++		if (get_user_word(&sp, cfa, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&new_sp, old_sp, frame->sp_off, state->ws))
++		    get_user_word(&sp, state->sp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+-		if (get_user_word(&new_sp, state->fp, frame->sp_off, state->ws))
++		if (get_user_word(&sp, state->fp, frame->sp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	default:
+@@ -118,13 +117,13 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 
+ 	/* Make sure that stack is not going in wrong direction */
+ 	if (frame->ra_rule == UNWIND_USER_REG_SAME) {
+-		if (!state->ra_valid || (!signal && new_sp < state->sp))
++		if (!state->ra_valid || (!signal && sp < state->sp))
+ 			return -EINVAL;
+-	} else if (!signal && new_sp <= state->sp) {
++	} else if (!signal && sp <= state->sp) {
+ 		return -EINVAL;
+ 	}
+ 
+-	if (!signal && (new_sp & (state->ws - 1)))
++	if (!signal && (sp & (state->ws - 1)))
+ 		return -EINVAL;
+ 
+ 	/* Get the Return Address (RA) */
+@@ -138,7 +137,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&ra, old_sp, frame->ra_off, state->ws))
++		    get_user_word(&ra, state->sp, frame->ra_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_FP_OFFSET:
+@@ -173,7 +172,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 		break;
+ 	case UNWIND_USER_REG_SP_OFFSET:
+ 		if (!state->sp_valid ||
+-		    get_user_word(&fp, old_sp, frame->fp_off, state->ws))
++		    get_user_word(&fp, state->sp, frame->fp_off, state->ws))
+ 			return -EINVAL;
+ 		break;
+ 	case UNWIND_USER_REG_UNDEFINED:
+@@ -184,7 +183,7 @@ static int unwind_user_next_common(struct unwind_user_state *state,
+ 	}
+ 
+ 	state->ip = ra;
+-	state->sp = new_sp;
++	state->sp = sp;
+ 	state->fp = fp;
+ 	if (signal)
+ 		state->nr_signals++;
+-- 
+2.53.0
 
-This isn't a fully fair analogy -- the host isn't trying to constrain
-the container by using no_new_privs on itself, whereas the host really
-is trying to constrain the container by removing, say, permission to
-mount proc non-pidonly.  But with eprov the restriction only affects
-container code that actually tries to do a non-pidonly mount but with
-a capability split the restriction also affects container code that
-uses pidonly but is unaware of the capability split.
-
---Andy
-
->
-> --
