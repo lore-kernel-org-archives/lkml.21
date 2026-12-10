@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866493;
-	b=pSF/rWz3RxStG4PdSxpBNOoB3Xe4lwJRivKU5DH26xE4uI6l/pNxQIoWJAiqVHRCFCnu
-	 YjuCyQTOia/sVkM4aFTOHO3ZOt/zJCkJQEg9Bc450U72FsGspfl58vHZIZIAOvjMWlVa5
-	 7N1Sbl4hbCEmPOEjfo9FyRaS8hkUntcClf8j7s/1nR+4lvM7N4F/ji6zh12/qox7QcYCU
-	 wtUfShfu5nI7cpitF98owuNA3JHBzEp5F47r2u3yHXlygXJxOS9qMrr159ajJ4MTK1425
-	 2yNWy/Z3CSkkKWEEoNVilB6wRy6J4/0RDT7ngEywUEcpYuXE4QXzSNNJ3PT4Kfya/LA==
+	t=1796866614;
+	b=eYbw+xDCkjBKFBxFsWF1OjFjIRBetPrEaYsgKbqLZhzIrcKaKPY8D3EeMouR9Yk5NnZ5
+	 rTVizxHypO/pAKTHs0s5yFADtW0wqcyKnkcjnr06gEhl1cj2UnprNx3Q/P5JMZMzqfe8B
+	 jNQqKzIakSuQNLlXV5eMZq82n0eEvodPiVvDXTEs4Ghtvzw82kBgXlJ6663NoDt3Go1hr
+	 P0lqa1PGY122RFSPLZHAmb2yEsDPkLP+0SaGmfjZaqM3ekXpoyrtNT2SnVw5nMk6qbjiz
+	 x1s2+gdjUVjSbL11Uu3WhWeVEe9A46Wss5N3QlaBCZDQBAxmh3z3M5s5P7bgVyKPeWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866493;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=Q2dkwC2frVrn/vseJLgkdHb1vBGqMeUIaLfJ5IVhbdA=;
-	b=m5In7A2RVUNqnvZSToAn+W7St0tDMzuLvqK80vLvBaiZm9yqIzHdxWTL68Jj8yM6xAPY
-	 rsVHs9+1byGAe0m7TXxXIV6rX86Fp/fuDiRzg9yC2DkZYOyVL0dFHQW+e+nCEbBhx7qkz
-	 +Kawu5mOJjzwOPQ2AUHXK9B2IYVhQHyMKnuA+LhH56sdwIx5XsjhahAnf5ID2L4SDo7fX
-	 mNUbbygTF4W+ORSLmu00JcAcGgBDSXtRNk+FQJ4zwtLmMi88Bxas/BoghaudPmXREe5L3
-	 JBVz5XK0kh0JIa04taU3vfGrRlEzwlKP3gSWRM3OlQ506WodyjFHMQTH04R5kY14AKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866614;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xDZP9jSweaoSzG/v0/TJaegKwa5PqIykF9rUuYJTruM=;
+	b=q8q9UklHGLU8A6d47ejiWy0KvS6RIySZOeKu+FYwLJ5vY0Tg4bMU++DYzI0fT+ya3NdU
+	 GTVxs76CJpLSEeAe8Vi8MWEQkLcf7MnHWMtj+rEDQVYpabBdeeqROz4eTI7yqbDW07P8w
+	 eSahp5UX4drxHVm1ptF5Y6g5NiJqA+yXV2xdPbTvBQgiU55ag5P4C5krlfuY48KEDHAxb
+	 qFJbMuOQS9t4zEQVdlvL494Ea5Q+2FswxPk/qn6SKxxO5kFl/PkxpZ3I+gszOM+cqZMg1
+	 fPsqhy1up0DY6y5DO1DBKZxyCZRp3iBHq8VO7oDYQHya6YKISwqWTK//QoEg8HtksDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0Lfz7YkT;
-	arc=none smtp.remote-ip=113.46.200.226
-Received: from canpmsgout11.his.huawei.com (canpmsgout11.his.huawei.com [113.46.200.226])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Cze7tkQO;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B203A606A31A;
-	Thu, 10 Dec 2026 01:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B203A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E6EB606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:36:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E6EB606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0Lfz7YkT
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=Q2dkwC2frVrn/vseJLgkdHb1vBGqMeUIaLfJ5IVhbdA=;
-	b=0Lfz7YkTCUjGDNfsxMCIvz9tOJPw4CPHLp2cZ0bHIru4ix0xHRfykFFiN89Dwu2EbBG5WVPkb
-	FTegUAsHFKCuETtYNzJvymc6aFtixcO7FmXEgpBWP6RHXO5Xn3/1c6jXec6bvNO7oK4zxofvRTt
-	Y+hSg8bzzfFMp1vLzJ8Iucc=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jlFZv42txzKm8p;
-	Thu, 10 Dec 2026 09:33:11 +0800 (CST)
-Received: from whupemk100010.china.huawei.com (unknown [7.152.184.41])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5DCF440563;
-	Thu, 10 Dec 2026 09:34:41 +0800 (CST)
-Received: from [10.67.110.140] (10.67.110.140) by
- whupemk100010.china.huawei.com (7.152.184.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 10 Dec 2026 09:34:39 +0800
-Message-ID: <e00e996a-1372-44ec-849f-990f24a71727@huawei.com>
-Date: Thu, 10 Dec 2026 09:34:38 +0800
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Cze7tkQO
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796866611; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=xDZP9jSweaoSzG/v0/TJaegKwa5PqIykF9rUuYJTruM=;
+	b=Cze7tkQO5R7KeaErVBg/KJQucgIPfikKM14SbUIBKHhrqZ4kbwT9LCh/2gIdZ/T3hBoPKuz24kOAIRTEwf2COjtk4fZe6oVrTUIeDWqYfXMSqQOrrDNGys7VyzIGUReseHuvhcRsq9q4HtmYxjyrqIOW7FknO29NvHNDVIhYxz4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R481e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XGuxuoQ_1796866609;
+Received: from localhost.localdomain(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XGuxuoQ_1796866609 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 10 Dec 2026 09:36:51 +0800
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+To: akpm@linux-foundation.org,
+	david@kernel.org,
+	hughd@google.com
+Cc: chrisl@kernel.org,
+	kasong@tencent.com,
+	nphamcs@gmail.com,
+	baoquan.he@linux.dev,
+	baohua@kernel.org,
+	youngjun.park@lge.com,
+	azpijr@gmail.com,
+	baolin.wang@linux.alibaba.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 1/4] mm: shmem: exclude swapin-error markers from swap usage
+Date: Thu, 10 Dec 2026 09:36:34 +0800
+Message-ID: <9ea54b1c2a78ce837f6f48f0f21667216e913a81.1796866196.git.baolin.wang@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
+References: <cover.1796866196.git.baolin.wang@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,45 +71,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/8] lsm: remove unused lockdown audit data
-To: Paul Moore <paul@paul-moore.com>
-CC: <nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
-	<jmorris@namei.org>, <serge@hallyn.com>, <shuah@kernel.org>,
-	<kalevi@kolttonen.fi>, <maguicai@kylinos.cn>,
-	<linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-5-caixinchen1@huawei.com>
- <CAHC9VhQR3gkf5H7hc2uG+nGHCvJVoDg1vQyv6G2SDx1_usAVdg@mail.gmail.com>
-Content-Language: en-US
-From: Cai Xinchen <caixinchen1@huawei.com>
-In-Reply-To: <CAHC9VhQR3gkf5H7hc2uG+nGHCvJVoDg1vQyv6G2SDx1_usAVdg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemk100010.china.huawei.com (7.152.184.41)
 
-Take this via the LSM tree, thanks you.
+shmem_partial_swap_usage() counts all XArray value entries as swapped
+pages. This includes swapin-error markers, whose swap slots have already
+been freed, inflating the swap usage reported by smaps and smaps_rollup.
 
-On 12/10/2026 4:19 AM, Paul Moore wrote:
-> On Mon, Dec 7, 2026 at 6:13 AM Cai Xinchen <caixinchen1@huawei.com> wrote:
->> Commit f5d0e5e9d72d ("selinux: remove the SELinux lockdown
->> implementation") removed the only producer of LSM_AUDIT_DATA_LOCKDOWN.
->> The type, the u.reason union member and the audit formatting case are now
->> dead, so drop them.
->>
->> Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
->> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
->> ---
->>   include/linux/lsm_audit.h | 2 --
->>   security/lsm_audit.c      | 4 ----
->>   2 files changed, 6 deletions(-)
-> This looks fine to me, and we can probably merge this regardless of
-> the other patches in the patchset, would you like me to take this via
-> the LSM tree now, or would you prefer to take it via the Lockdown
-> tree?
->
-> Acked-by: Paul Moore <paul@paul-moore.com>
->
+Count only values representing real swap entries with softleaf_is_swap().
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-4cc5f131-bf0e-4e62-ba50-77624c312f3b
+Fixes: 6cec2b95dadf ("mm/shmem: fix infinite loop when swap in shmem error at swapoff time")
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+---
+ mm/shmem.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 3fa0e7c3f21a..40fa7e3e507f 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -1286,7 +1286,8 @@ unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+ 			continue;
+ 
+ 		/* Account only clamped range as swapped. */
+-		if (xa_is_value(folio))
++		if (xa_is_value(folio) &&
++		    softleaf_is_swap(radix_to_swp_entry(folio)))
+ 			swapped += last - first + 1;
+ 		if (last == max)
+ 			break;
+-- 
+2.47.3
+
