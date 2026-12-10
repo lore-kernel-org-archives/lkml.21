@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939159;
-	b=uXQEDulE3SHMhmgDRoSDXQlMQ0m5m6wFLhXVfIuQeBjlvTW8VnGmEUXA0z2dpusavU8g
-	 NF2MzPMl9LxcgGBuiyJo4PDqEpi8agRgSmbtxE/XE7/MWwwnh3abbFFH7mHrLbeGI2f8Z
-	 VUelUKVqp7lo6oSMUOMTeYkPbtBxIdUqcAvaCB8Q0BXGAUBXCF23Dm5tuSZBmKRfqdsta
-	 rjE+xv0tjry/lLfxKP9RXn160ZHopIbItsRZOHg12bnaZlt5JNSAmUcdjv8bxYHl8dVaW
-	 QN0elwvkbKqIxhPeCDZ3jq8G9x5lwmEO8SslwzChjYwNtTKSQjNEEgnGpJUSQQfpRdA==
+	t=1796939197;
+	b=B7c7c8bYADCOIEb142BMPiC/7vPI8lUZB/vnPoJMtr3qlGKim9eBaelIAvRoVi1lQ5zz
+	 a5E8QOtPM+Xoj2LifR3wkThb9lL5mQeg0dFHUC8DBgoAIebNRtiLcAWd5BAgw8vqoYVuk
+	 SE2dmiqo68/SWDEtZLr1thxUa3wUaB2ku2hHb8D38LyrG5hYmq6TdL6NDdEIfDK6erT8A
+	 wA//yUo48Eid9AjFsjnXYF++JAsasMiy41z8jhqmXxZllFeow19/qxby6E9Uq4I1exOaK
+	 oVHtCLwudrBioyMoerlEMrbFduO/QCDU7159bXfY1IU9yqvMNm2B5w53BwrrE5od+jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939159;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=8BSurJzMVuxqRuk2hm05w8tLnGnn+MMMEPW7QPe9n9Y=;
-	b=V34qCbocCjVbtASvuXA8IOnfF6z8KL8ahE3pSDXhPluxhE3LtikySZKDHRr7xOoEZOso
-	 X8ieVQC6bErxnQKycfEl0mZbwuF9GLVC4g99OI0Ty1vsNjeqLC5tGd2syz3dbP8E2LMQL
-	 GgKWrX6Yq7XT5wyFV0lSd43Dp/Gu7jDTzzxjswtDZDOVoqf9BpTOfuDkhEc1ujGi2df4/
-	 7new0DG6FmhCwJ9Q0QyaYGLJsBw7AnK/86vb+ywBNRrgb+hU9Fhep6JNRu/c+UwvCaGVN
-	 TMLDwH4kx++Rh+IaQLqQghwTqCZghVbDDWMMFALcuaSue2y/yInc6r+NnaGkhazJPZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796939197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l9vBFE4m2y4tu7r91W4tvQyXUgTFgBAQcus/tLeEwQo=;
+	b=xvhhNWkBAKRzZYZ6Yd/F5dVc20emDXiBFz1v7iq2/Hnq+glUq7jxMzFs+rhTkAfME7SU
+	 igFmxlow70ZNdtiZBGdyZm/JHOB5bKwR4RzBYYaD+PYJyeanJuWX7/h1lp27oUOVwDhDZ
+	 J4vST5Ym49hdZ5vnEp1x2zYq7z67PbkFAGHwa3NLof8blubx/9oEryfdS+CndYzEGzu2S
+	 TOQyoEGzRMBO9tNO4Djj2g3zkd1IDkoTPHEcI+rMaKJayyZWLbWac8YwIOGkcJSponMFx
+	 UEOFMF1DySEkdGi7EFxw46lrB0RnjNDBY6/u6g6kwvJEKPKSpO+KEtX39UyBuh0Gmqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=rGadl+KE;
-	arc=none smtp.remote-ip=216.40.44.11
-Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzhM5gmD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C08A606A32F;
-	Thu, 10 Dec 2026 21:45:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C08A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19FE606A31D;
+	Thu, 10 Dec 2026 21:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=rGadl+KE
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id CA3471201C3;
-	Thu, 10 Dec 2026 21:45:56 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id D9A492F;
-	Thu, 10 Dec 2026 21:45:54 +0000 (UTC)
-Date: Thu, 10 Dec 2026 16:45:53 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
- Shuah Khan <skhan@linuxfoundation.org>, linux-trace-kernel@vger.kernel.org,
- oliver.sang@intel.com
-Subject: Re: [PATCH] selftests/tracing: Fix flakiness in
- trigger-hist-poll.tc by waiting for task exit
-Message-ID: <20261210164553.2eae82dd@gandalf.local.home>
-In-Reply-To: <undine-1793321554749991836-eb67f28b1c374d03@undined.local>
-References: <178459323652.354837.10711230683477156733.stgit@devnote2>
-	<20261029163452.00d0980c@gandalf.local.home>
-	<undine-1793321554749991836-eb67f28b1c374d03@undined.local>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kzhM5gmD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11BD31F0092B;
+	Thu, 10 Dec 2026 21:46:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796939197;
+	bh=l9vBFE4m2y4tu7r91W4tvQyXUgTFgBAQcus/tLeEwQo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kzhM5gmDKW8NKeyBDJ6iJidnVZ8Gu3Fu2P2rC+Rcp4Kid/pTnV2PmqboPqfpiwjNO
+	 qgtxKrYB9cPS+dnzBZWTOtgTyPGQw1fmLWvMbGk20MPfDnzQSdolhyTJmgKZEgbTkS
+	 rd4ncUYxIkvvgL2Ny0vPL0atrWEv4Z8aItZwUjjme3CfZiPZQzoEcSD/wtL3i5j5pS
+	 EUZMCALpxWjDXKx3//1R4rDGeCEiu6C6jqZt7J5AUp6vnF+/A9EGlDC3Z4YZ4QIDTs
+	 1LyXxZQ9xwnBFgDz8DMS1dMjHMCIqVLZALxS4/3JbQq0eNjEFvmJy07SS/AqcwgHYt
+	 BBnAOFxgVkiew==
+Date: Thu, 10 Dec 2026 22:46:34 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Kennedy Cheskaki <kkituyi@hotmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/6] i2c: cht-wc: Add Athesi RT80 charger support
+Message-ID: <axsdWBTF57fA8VTU@zenone.zhora.eu>
+References: <PA1P192MB32603328C956769A3F243DB8B74E2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,33 +56,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout07
-X-Rspamd-Queue-Id: D9A492F
-X-Stat-Signature: spif149uftmqmzmf984tqjom7e4hbpww
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+HLBqv1tnS6DEpNJgf3Lciy8L1F6xVBbA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8BSurJzMVuxqRuk2hm05w8tLnGnn+MMMEPW7QPe9n9Y=; b=rGadl+KEgeqOxKErtkWRdR46p1ataTJ7qKOIInJYvubqmHjNvOAC8LEVeOIjSRLpZBB/ZnGcI8AgRZhzsMdI6Ry7+opeIbkxTYEkAlnkGXIL7ueg5JFTaAVECQoZ0ihZedbDsDaHUmLJxtF/9ZjyhKNvxZoNvTzzaJwwoGM+BL0=
-X-HE-Tag: 1796939154-746836
-X-HE-Meta: U2FsdGVkX193KEL0gaLfAzwKNXRpUNYcMLR8NKZnbh3oHvu7Nsv/E50iCWpQbMtTqkkq6TpbrUQIQnVNDbUhi4snCeG0Mozwg6u8HO4MwS4Ldf1xb2WuGSj6FD8qtbZf+wZX9JJGE0+InvXqJFgKNAH7RQiUiJ6eMIIsdODsYASN1rdVhtS5/TQVxFWAkrtW+DY8LBswCDXrh2ixgjLhJqB1+SJSqaNSCWQiurQgkbSsnxKs7Pod7Cuh6/M7nH5VGdQfoEozKIzgeZ3thIV1dgSAk3bfmr8AnzgbP/IxIR13R2pZfd3AEtTL7E7k88cFyKtog0InncSQttdclgm0t26zG3K6Wif+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <PA1P192MB32603328C956769A3F243DB8B74E2@PA1P192MB3260.EURP192.PROD.OUTLOOK.COM>
 
-On Fri, 30 Oct 2026 09:52:34 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+Hi Kennedy,
 
-> > > @@ -72,3 +64,5 @@ if ! grep -qw "sleep" trace; then
-> > >  fi
-> > >  
-> > >  exit_pass
-> > > +
-> > > +  
-> > 
-> > Hmm, any reason for the two added newlines here?  
+Can you please resend this series so that all the patches are
+properly arranged in a single thread under 0/6? Something went
+wrong and I don't see the rest of the patches.
+
+On Mon, Nov 30, 2026 at 01:08:22PM +0300, Kennedy Cheskaki wrote:
+> Instantiate the TI bq24192i charger IC at 0x6b on the Cherry Trail
+> Whiskey Cove PMIC I2C adapter for the Athesi RT80 tablet.
+
+Please leave a blank line here.
+
+> Signed-off-by: Kennedy Cheskaki <kkituyi@hotmail.com>
+> ---
+>  drivers/i2c/busses/i2c-cht-wc.c | 28 +++++++++++++++++++++++++++-
+>  1 file changed, 27 insertions(+), 1 deletion(-)
 > 
-> Oops, no reason. Maybe typo on the editor...
+> diff --git a/drivers/i2c/busses/i2c-cht-wc.c b/drivers/i2c/busses/i2c-cht-wc.c
+> index 0f1701b..22bf83a 100644
+> --- a/drivers/i2c/busses/i2c-cht-wc.c
+> +++ b/drivers/i2c/busses/i2c-cht-wc.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/acpi.h>
+>  #include <linux/completion.h>
+>  #include <linux/delay.h>
+> +#include <linux/dmi.h>
+>  #include <linux/i2c.h>
+>  #include <linux/interrupt.h>
+>  #include <linux/irq.h>
+> @@ -423,6 +424,27 @@ static struct i2c_board_info lenovo_yoga_tab3_board_info = {
+>  	.platform_data = &bq2589x_pdata,
+>  };
+>  
+> +/********** Athesi RT80 charger IC settings **********/
 
-Hi Masami,
+Please use read the coding style documentation and use the proper
+commenting format.
 
-Were you planning on sending a v2?
-
--- Steve
+Thanks,
+Andi
