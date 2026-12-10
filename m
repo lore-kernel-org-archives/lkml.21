@@ -1,89 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796881686;
-	b=FhTmpJpyjRP1IVqF97T7EInSfG4WjeQJl0J/M1vxIZu2r7pjvUXOGLUaYIO7q8GAd75y
-	 NnC63pIUxlhn/G2XZHdY9CAnu/0HJfDkJg3ZkQ48u2B5HJLOt8nhwGuJGC4h84zYAuw85
-	 4LSiR6OtDOsSTVTNVtWUPLpW9PiqeqI7uPaNlbUC/BPhM2Xnd8oQ9TM5RD7yQRs73KoO4
-	 aMHQQhSO9/bfNS948GIwzgSxKMM8UM22U8U2uh+w0GHdzxz4F9QA2j5tiB1xUG2aXeMfE
-	 fnBfnxC53P9rmht/4Vayyz+HssNawaSMPOlV1Y8Mr3LBZVEtjLI02D0vpB0Y3HKAo7A==
+	t=1796881732;
+	b=vzAlUpYR3Wc7r3EIbetgRGkc7QAra1s7SmYcDZGrFfg4ZMEo8bOpn9OGSIP91jrpzVTj
+	 /gWhWCkdTqus/03eXldfq1Llw0CLPpQxYZTDAeo3fl34MZu76UOS3S67gBx8mQeibUvah
+	 yJqVob/yXCBcs0jmKA7/XAmbkeYHkactgXjdw1gQKph7/sCagFWeb4lidDC3EdrKNAVIf
+	 9EkM3ZyjehdP/kBGmKgGtTPV/VEKxAQ0EllgAEJRbInqDnpwFEbCjTze3NNCb8VOZGuQF
+	 KF7/ZQdHe5gj/ZvAoCVDvHFqtmJRuCgD9YDTHaKC4rf3RJrF2RfO98m8rKpIjLL4ycA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796881686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796881732;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hzZad+YlPeTs59q0+5aRtHF4vRur3R6l1mNv7ulx5Wc=;
-	b=5nFMeCKIgtinJMZri7ajYLCUq7inc35pqKN+yswInSWcVwgI1HjZIF7O6GPiXW/rFOi6
-	 rmJZWOZASXWdM3jw2/xb1vv16LZbUlGL1/eerNCyfs+DLefgX9SRgx1ESlAmEWHx0Mxlt
-	 KYWa75fKLcD6NooAKSvUBYd99ppnXrTtCd6Xn4e87fk3Fj2vvmtbNbE+Mjyox8w3BoIBn
-	 GVmt6m9FhLVIEPAYokcTNKSg6dMlYBvQEF5KImWLog0AMNwniaZ5x7a8ANZEANfdJCcfT
-	 XDS0Vch1Yil7rysVtw9mK7Hq6IqkEk7kBm4q2VLvuNCPgAtRWni+oVwufV3gK3PvO2Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=;
+	b=mlCQgatx3scYTYWDY1JBkHbYaQvMsQmfwfqjP40++jI0R4UxEE98ODxppB4o4NC4xdrE
+	 fLvUBcJ69cY7nxHzWC9lBxEdD4l4UaO5bYBJI8aYlH1uqP00LByGqAr+eejNqI9k11BsQ
+	 P3uijTdSHL/MRM6gh+Nbml/GVcX5cjiQPik9R+wd4GsJrfRCcxZI7ymgqfiMJfpeA/3j7
+	 HdYWfRMevq7NnrIIlAlgc6/FRov3gqbVsJyjfN++sSS3US+Pza8OAbJXUloNBDZ5Sm4B5
+	 wfL+pSp6faNYRUNyhDJrK7xHrzgUgUDMv2R3FgHj06kQBNi5eE82bKIjTroel/u6Wjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSB8Z6gY;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--yidilin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HDI9ZyjD;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63DDE606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63DDE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEF6606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CEF6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--yidilin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dSB8Z6gY
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f02ee04378so2259835ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:48:05 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HDI9ZyjD
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-4ab90cdf747so622401fac.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:48:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796881685; x=1797486485; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796881731; x=1797486531; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=hzZad+YlPeTs59q0+5aRtHF4vRur3R6l1mNv7ulx5Wc=;
-        b=dSB8Z6gYLEfOJvQtuTUDBNvkkQibIrtsjSbuSjfRK8D+1MHQpSdxlCzxcyO2j77KLK
-         /NeLVGj//kJgxDV40NRe+YUlHNU7CGdieNVE+ZdzZ0qa/A8IuXuzmalAsO44wKnzd7Xl
-         byzEBZTtlhmj6cy1jDQmErJm/UquCdlbb7xXmN2svORgyU+z4Y6TiZLYMyL2u4XnyLcB
-         d0bFuIIpEFS5oeEPTtx0vXZ+bQP3v4B8X/+Eb7rJioFcv/LpD5UWqnSkKwV+6tRORAKp
-         zAueoC54q/mx6zQm5ZimFVmxhkBPsxs5G+/EUMKp9qlzc+cAwtsUYGoYkjeO0Nu9PMBe
-         Bmvw==
+        bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=;
+        b=HDI9ZyjD0rVo0EdAvb1mK8uFZ8J+s+9eAltmEmA94VbHr1v0cODCWa7GfMJWUQk0Mz
+         JXTV6imM5vdyBZLDy5S9BqaGQ+I+d/pKEu3qsJw0fkNn9No4yeGeR1XNpMDZ0s6XsBBK
+         KEGLXLN2NN+dQge63GURMIfZId/X3sojJsU5bWG/4xu6tqruobq4sQEck3/KH09HlaDl
+         2KdeYEmDLsIWbnC1hAI4WjGjnTvYJZKb2UditylXCylokTVF1CTqvdGYnIgKQcLSYpJo
+         jkPkIa3O95USt1zoQHg/uY713VoBlayafHCAnDK2xnTMOYnCAr30dMLWMsDSAgzX4Xjq
+         vhJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796881685; x=1797486485;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796881731; x=1797486531;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hzZad+YlPeTs59q0+5aRtHF4vRur3R6l1mNv7ulx5Wc=;
-        b=tnKu4/6ofv+iQ1S4frL8CwLE4/7Ml5Mw+lSSzeyFkXRVUISCe8pxTuo+uW3Ez+X7ac
-         fq8O4Tv08alOVN4SsC5S5wHUYKKOE0qP3usstDP29qjEm8xlLkBKYad7uEVOrea+iCvY
-         WdMpR3EPa3B1np7KYO8ZkZIx+XPe7T8qYbm9K4T5laLrtR18Hr2K64hIu5jNW4XEF3Vd
-         RzkIpIVt1Zj2j/ZD8+Rb9Ane3sxlXBJmZYhfNRbMlyMYti5Esh4wBk8rZd/KiSwSs4zy
-         cO6OReHMospKiDDKPrykEr6LMwC7YzaUpYZ2VsZ4sn3suKq41it/RAbfFWnOdV9nLanB
-         9tgA==
-X-Forwarded-Encrypted: i=1; AL+hErEkY4RurazvhqSkL+y0S9luiqHDhXhprTgwxF4JivVoL95ksRACxpd1zAD0tOBs9tD1jDu8pouncca8Bk8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuFvDfCZZam/V5pvEnkomuVWSrRIz0M0bei0eGrKNY8cmzkLDw
-	LCAZ+yhNUrhT1se0gzjvq9JVS9ApfLLI3rlASSKN8CC8qy1HMLdc1zn5
-X-Gm-Gg: AZFdTZd7al+4CaVcKgFpwWZynphtd3EdAdqbdiUKOQzzyt81Z51RnFmJ9As5bJS8y9h
-	mFfRIJ5OaXsgE16DHKvMFBTvnYokzgx2zp5xegP27izsQYZJKytNcGZiwjVouMlxE+Et1UFVnEE
-	ZY1dMuwlLzO7af8rDBWxkQjpoQCbqL/T1a/5wSzYyQRHP2NuV7VnOPKzzzcjXyo/O+aOJoD8Yk0
-	T9qeVHwNYHbRxJICUer2cneXHTjib60w49rmv/85VfSZ3xtckwEv3Xqws2HwdpUds6ycC0ku3CF
-	FJuU2zUYq/ZFOlyucaud1WbldlQbJJEB0x3DRSD5EJi1RfVuGnmAkJk14Se7Jq6Mm7SXT4727CG
-	4oEjULcoDCW36TeH3fGbT1YPu66Z9BW8eJCBeRfqUT0f1X+RK5dcRGKaCrMllWXEJRUAR5swkwg
-	84in1DBvYpIh00d+lI4FR39rfRSqBYM/Do7K+0UWxyKuIz8V9AA2Gsq/wFvfddCUayytjofRwFa
-	8cihw/i664+1wt9xLaGpBI3457nILxRccMK0wQ09Sm5dubWS/DGPFwTyE/o+uiSGf1dvnPwlhui
-	XXAv6PbuY47GoR5BwoW5PYxeQitnuk4eAtScbp3cBUvkDP5gtPanDP459sl8NRMsuO9fIuCy0g1
-	Sx4NYoe5zkhc=
-X-Received: by 2002:a17:903:468d:b0:2ed:130f:869d with SMTP id d9443c01a7336-2f42c438bffmr52645095ad.43.1796881684734;
-        Wed, 09 Dec 2026 21:48:04 -0800 (PST)
-Received: from [172.19.1.47] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c412495sm31014625ad.74.2026.12.09.21.47.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 21:48:03 -0800 (PST)
-Message-ID: <ae2ac3ff-d009-4855-bfad-182d279f3cb6@gmail.com>
-Date: Thu, 10 Dec 2026 13:47:56 +0800
+        bh=6QhHzLS/HrYYQsmrOBtlk2x5MY9VElIImgCc7HSRywg=;
+        b=zU75iVVcNU26wk8TXjJorWeoeYFI2nYcgmIasybRX53wstmlDAGkBP5N3IoQgFmzqN
+         +m9m2MgTnIfutd18Q1RMhEAjp7ajjH1S1gCVDORAz83ZKA8GDFlS9Biutrhejmu5BLHb
+         3cSdAUmB8nb2IIL3noO3lFpuITGP+M2vAhrG8Z562rNp9T/W4yjwlbzGizJePaVeQ3JX
+         t4c0UFLorGnFfgqc/K2QP87TTHISN7XjaVcBDXxlHZPwxiyR8YaMOpO392xmWnbTvzx7
+         kPH9W//GBGTF5Os0isDoF2yN89+UE8C4L4lD4LBbLl/WubQJqcfbHagz7XkSAoc4Z06D
+         BVLg==
+X-Forwarded-Encrypted: i=1; AL+hErFqEX8XgPXu0Y7U6V0B9FDc0e6kKtp8PVzaYUH/Yjnpaa4kAycNj6reT+EzbWR8I7xlzjHu/8Wk4JL+37k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zxidEZXEq1DS/X4yjPJJB3GuUpnoVvz7NU6jx8KYvb2SKJrof
+	ZQf9StZ7V5NKU4V7vifY5721aLwuBKCwC8hHHXpXfX7U6QDseSbzh4WiHbZt8smNF/P2PYd4+4g
+	LGnHoprPbXA==
+X-Received: from jabko1.prod.google.com ([2002:a05:6638:8f01:b0:622:9529:ee52])
+ (user=yidilin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:2387:b0:4d6:9133:cfed
+ with SMTP id 5614622812f47-57fab15b082mr1315532b6e.50.1796881730918; Wed, 09
+ Dec 2026 21:48:50 -0800 (PST)
+Date: Thu, 10 Dec 2026 13:48:43 +0800
+In-Reply-To: <20261112061736.4014993-1-yidilin@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,110 +78,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/5] arm64: dts: nuvoton: Improve MA35D1 support
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
- Miquel Raynal <miquel.raynal@bootlin.com>, Jacky Huang
- <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org,
- openbmc@lists.ozlabs.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
- Conor Dooley <conor.dooley@microchip.com>, stable@vger.kernel.org
-References: <20261209-perso-ma35d1-upstream-dts-v3-0-ea3af72cf809@bootlin.com>
- <8a7594228415300dae98b6cbedd7f748a5c10d8c.camel@codeconstruct.com.au>
-Content-Language: en-US
-From: Jacky Huang <ychuang570808@gmail.com>
-In-Reply-To: <8a7594228415300dae98b6cbedd7f748a5c10d8c.camel@codeconstruct.com.au>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261112061736.4014993-1-yidilin@google.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261210054845.1646409-1-yidilin@google.com>
+Subject: [PATCH v2 0/2] drm/mediatek: dp: Fix AUX reply handling
+From: Yidi Lin <yidilin@google.com>
+To: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>
+Cc: CK Hu <ck.hu@mediatek.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Fei Shao <fshao@chromium.org>, 
+	dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Yidi Lin <yidilin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+This series fixes how mtk_dp waits for AUX replies.
 
+Patch 1 fixes I2C-over-AUX NACK (and I2C_DEFER) replies being reported
+as timeouts. The controller raises a different receive-complete status
+depending on the reply code, and the driver only waited for one of
+them.
 
-Andrew Jeffery 於 2026/12/10 上午 07:02 寫道:
-> CAUTION - External Email: Do not click links or open attachments unless you acknowledge the sender and content.
->
->
-> On Wed, 2026-12-09 at 14:55 +0100, Miquel Raynal wrote:
->> I am in possession of an MA35D1 NuMaker board. The SPI controller has
->> been contributed, but:
->> 1- it lacks a DT description
->> 2- it does not work with current clock driver
->>     [fixed]
->> 3- it can be improved
->>     [done]
->>
->> This series is addressing #1.
->>
->> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
->> ---
->> Changes in v3:
->> - No change, just resending the DT bits alone since the clock bits have
->>    been applied.
->> - Link to v2: https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fr%2F20260904-perso-ma35d1-upstream-dts-v2-0-30ce255a401f%40bootlin.com&data=05%7C02%7Cychuang3%40nuvoton.com%7Cb2077904b8e24e0efb5c08df564890ef%7Ca3f24931d4034b4a94f17d83ac638e07%7C0%7C0%7C639324541835527288%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=1fGPcjQdIdzUiFA8aY%2BFLuwjAW6MLpyVrw6SQ%2BsS%2B8I%3D&reserved=0
->>
->> Changes in v2:
->> - Edit the binding file to mention the new compatible.
->> - Add a model and a compatible for that board.
->> - Link to v1: https://apc01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fr%2F20260813-perso-ma35d1-upstream-dts-v1-0-bb237fd7c3c2%40bootlin.com&data=05%7C02%7Cychuang3%40nuvoton.com%7Cb2077904b8e24e0efb5c08df564890ef%7Ca3f24931d4034b4a94f17d83ac638e07%7C0%7C0%7C639324541835542979%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=%2FIhVZ7TNgfLUueLPN3mBU93g2SC3FyXatmiBLnepG90%3D&reserved=0
->>
->> ---
->> Miquel Raynal (5):
->>        dt-bindings: nuvoton: Add NuMaker compatible
->>        arm64: dts: nuvoton: Add QSPI0 node
->>        arm64: dts: nuvoton: Add NuMaker board
->>        arm64: dts: nuvoton: ma35d1: Drop HXT clock output name
->>        arm64: dts: nuvoton: ma35d1: Add LXT crystal and clock-names
-> I've applied patches 1-3 to bmc/linux nuvoton/arm64/dt as Jacky had
-> already provided tags for them. I've conservatively not applied 4 and 5
-> for the moment, pending Jacky's review, though I have no concern with
-> them myself.
->
-> Thanks,
->
-> Andrew
+Patch 2 is v2 of "drm/mediatek: dp: Wait for the complete AUX reply
+before reading it" [1]. v1 waited for receive-complete or the 400 us
+timeout status, and treated the timeout as a failure. That broke AUX
+reads with a CSOT MNB601LS1-6 eDP panel on MT8189. The panel starts its
+reply ~275 us after the request, within the 300 us the DP spec allows,
+but a 16-byte reply ends ~440 us after the request. The controller's
+timeout counter runs from the end of the request to the end of the
+reply (confirmed by MediaTek), so with the default threshold (~425 us)
+it expired while the reply was still being received. v2 only treats the
+timeout as a failure if no reply has started.
 
-Hi Andrew and Miquel,
+Tested on ChromeOS kernels (v6.6; v6.1 for MT8188) with the series
+applied:
+- MT8189 eDP: CSOT MNB601LS1-6, CMN 0x1162, BOE 0x0e08, BOE 0x0b34
+- MT8196 eDP: AUO 0xfeb9 (defers 16-byte EDID reads)
+- MT8188 external DP: 4K monitor with DDC/CI, displayed at 3840x2160@60
+- MT8195 eDP and external DP: AUX transfers only (EDID, DPCD, I2C,
+  DDC/CI); the display was not enabled in that setup
 
-Andrew, thanks for picking up patches 1–3. Miquel, thanks for adding 
-NuMaker support
-and for working through the MA35D1 clock fixes.I appreciate the work 
-you've put into
-improving the platform.
+EDID and DPCD reads returned the same data as before on all of them, and
+there were no AUX errors. Before -> after:
 
-I agree there's no need to respin just for the Fixes tag in patch 5.
+| | EDID via the DDC adapter | I2C NACK |
+| --- | --- | --- |
+| MT8189, BOE 0x0b34 | 256 B: 266 -> 6.5 ms | -ETIMEDOUT (10-20 ms) -> -EREMOTEIO (~0.5 ms) |
+| MT8189, CSOT MNB601LS1-6 | 256 B: 275 -> 12 ms | -ETIMEDOUT -> -EREMOTEIO (~0.9 ms) |
+| MT8196, AUO 0xfeb9 | 256 B: 547 -> 23 ms | -ETIMEDOUT -> -EREMOTEIO (~0.5 ms) |
+| MT8188, external | 256 B: 268 -> 10.8 ms | -ETIMEDOUT (19 ms) -> -EREMOTEIO (0.8 ms) |
+| MT8195, eDP | 128 B: 148 -> 3.1 ms | - |
+| MT8195, external | 256 B: 276-547 -> 10.5 ms | -EIO -> -EREMOTEIO (0.8 ms) |
 
-I noticed one issue with the ordering of patches 4 and 5. With the 
-updated clock driver
-in clk-nuvoton (4154c8b3d3bc), hxt_gate falls back to the registered 
-clock name
-"clk_hxt" when the DT has no named "hxt" input. Patch 4 removes that 
-output name
-before patch 5 adds clock-names, so hxt_gate can be left without a 
-parent at the
-intermediate commit.
+[1] https://lore.kernel.org/r/20261112061736.4014993-1-yidilin@google.com
 
-I'd suggest dropping patch 4 and applying patch 5 while keeping 
-clock-output-names = "clk_hxt".
-The controller can still find the crystal through its named "hxt" input; 
-the output name doesn't
-need to change.
+An AI coding assistant helped with the analysis, the test tools and drafting
+the commit messages. I reviewed and tested all of it and take
+responsibility for the series.
 
-Miquel, if you're fine with that, and Andrew, if you're happy to make 
-the small adjustment
-when applying patch 5, I'm happy for it to go in that way without a respin.
+Yidi Lin (2):
+  drm/mediatek: dp: Handle I2C-over-AUX NACK replies
+  drm/mediatek: dp: Wait for the complete AUX reply before reading it
 
-Thanks again,
+ drivers/gpu/drm/mediatek/mtk_dp.c | 91 +++++++++++++++++++------------
+ 1 file changed, 56 insertions(+), 35 deletions(-)
 
-Best regards,
-Jacky Huang
-
-
-
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
