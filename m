@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862555;
-	b=O7sixhxPVSg6mzJhFYXhM/GhhHv6kE9MXh3GB/v4LmDbYunotgiKHEkC32xfRg0nH527
-	 t2jrxbdreXXAWCiHnk+MVm/q2NFNWAM6iC4T3QObsgkeIf5hF6kstae1L+WiUxQbnxl8x
-	 il8m+psmEYwBM8SUv4m4wPfHwblQhlHVLgKxIbfLlIJSwkMN03qRN4lh41+IEs5qvn4IP
-	 l6syv/7umiLn3qpuybdCUaqMSj3h2Wm3QG2QeWX/31JsdTDjVmzJ9/qq0I20mxId/bXoz
-	 /1mK79t0+gJUsTf0sXGaF2JE38K7DmHeV8CmbOYyJnFqYqH+PY7m3eFOe+5Fcx62Ysw==
+	t=1796862661;
+	b=yXjut3OZhQl9dP6udbWBPjXzcnfePaYWgimiD7XohrPEk/i7jV5yKNkR4fToXLUJScoQ
+	 XACp4gcvkqpsZpgJ3OtByTm5Iubvlx6YTsTQSK6svK0kiQhux7U70GLjQYX4dASUMxvp+
+	 E1/pFmuDbcr1mkRZ8tWnKifnBNQt9z2+DXKzKAYG0REI2kymryfGpBUvj+4KrYAgkPcLw
+	 21zSC0bpvGeNyO9/uDXcIJOZ+OD8R7HYaZlLCxep0+rBGC3BV4O2ovfg09jIYscEzHXKs
+	 wXpHkFgchpWv9PQqBI+20rDOy2m3fO327KFE8ofzqCQNP16lN21Jx8iBHPcfUQwzQFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=dHaQBVWuMc6F+7mKE3Wp8sTaGeO1WcNCd8NrECvD5u0=;
-	b=ojGQRPv6ZN3MHPLeobG4ddlLPzC6wrSLuVu3qYiH5S69uuWeP90MhTopvPll5aBNAXxp
-	 qMcbI/0RdtpZugVLY7LAO0jct+SiJT52RdL1fprl0lOdylP+XV+7lRzUNsAMLuarStIbu
-	 FsUT0c0ZuDjocilDcqNu6eVj7+x1s1nNqWQgMmOAcashvQh+BJWXvcrcAOTonOiHo3hUw
-	 EMbz3NiH2yHhbQeGl5EKdV6tFcRLeeat9Y4SqRK5OSJ94WZJ1sV25B/8bmpyk8YsRF8QX
-	 E59wowc+JI3+sFLXF1kElxwQMcv+y4VOX72lG1WHu93B2mW6Jx9CGZOQ+r4LvOH8PtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862661;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BjgUWAQR9tvsphgjcYDeWR9bQvrBUErKYS0jL+OBbac=;
+	b=yI5apO4GcvtIiHWuA30hWWNRjiTH3N6kYEgpftQATlTM0P0RgPQzaZnz7EkGha1sEOFk
+	 Joy0OwOknCNvIYKNutRDLm9bxsbBhz45u9+JG2WymoYzueRTrw5IdjBG8EfA9TSdpkrFq
+	 Btl3cxvv/spDVvvu29V6NqBu3XGAaaSty17SOxZGzq2eJVnr+V+DKbPpLyKJF0YDJEke7
+	 RxRTbGLkYFwbdL1fL5dhr8emMWYdn8Bhb5S29TnFPepm+h1jIIOPhrw8dkul9czLbyMzM
+	 TZ5eR45VMePwjOEQRkXuIVI7LzhQPubty1iOQHXabu6GYS9mhsgYSj52OtyCjlYmSlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDGqGORo;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP65mHfB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE82E606A680
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE82E606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73CB606A31A;
+	Thu, 10 Dec 2026 00:31:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDGqGORo
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-843cf077f10so1476784a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:29:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796862553; x=1797467353; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dHaQBVWuMc6F+7mKE3Wp8sTaGeO1WcNCd8NrECvD5u0=;
-        b=fDGqGORoDMCedUw+F7hfhOzyTvdMkyTmXI2//OAN2wGDK/61cGT/mpNLgkQWpgP4t3
-         /nPchSULyGyszBjvL5E4wSCF0Gr1UvgqoDq8w+bWgNmwHQ7fILlOF09BnaHbM6O3AnUp
-         zC3ZmFxcZTxRpHsS1q2fWlCChdd0nZLBIR3ZCoYxL/U679AHVjCREZQjBWUSgXnBcQht
-         kNhHDr5NJb/hJgdZEF66XA27Ob28gn2lAVAnrC/3+PodHT/Beg2KFb/WUx02HYZachOg
-         pQNKopMA2lEwP+r9HQDRuKRdPsAtTpfKGlez5g5iUk+uWaVim7eV9q0IP2PRcg4fWGrD
-         rM1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862553; x=1797467353;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dHaQBVWuMc6F+7mKE3Wp8sTaGeO1WcNCd8NrECvD5u0=;
-        b=tnFG9iOZ2RbjbsYduOB0dBeJIo9/RvoQXvB/ers1OFL6lEFvZdAtJOIMK9tOsVpdXk
-         CqH+Qk/16s72tk3CSutlHW6/SduZVegIuziI46StOaxI2RJXsMYntn+YSAtOqzeBVkXG
-         401dReCRoKm/tOA7/hVWWQC85Z9oow/Q52QP2ANdW6qNfopllwNPrxbk+NONj9hZCALm
-         oij9PdVPvLMmhCNs7KeE66yi/kvlEglcxnav5J/Pv0VJUmZ1Ve4xNB7JYjXHFimqdk2W
-         SX3C3Ln4BwhtRigmkYpsBqmf5I2Lbzxpf0eZdnpqRfTK3kf+i2ebBab4RR7YkJO4KChi
-         hgaA==
-X-Forwarded-Encrypted: i=1; AL+hErEbhs3V4DflqeEe0g4EURFB9vtIqPXTQo9FYtf5d6Y2jphRAYNr8sXZHQ14mLMhHMVVs312XlJtGE0Mg+k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mY+QX7gtjMOdFrQbAxLQdPBEVzSmyPh+kFiZFGKWPLBTnZQaE
-	kkkJ24y1XMaapgBhpUrj0xZl/FQ7OXnPMN2RX8J1JmFLU0eElr/sA/Dm
-X-Gm-Gg: AZFdTZeeTPjphekW/OGIMqVDxmbbqMn8UusoLyVAqZxeflCK2yIgw6KrrhkS+eUg2cb
-	Kqqra0RIq8ozu+Yzfxfj3QnH38kNc3MS4+7rpb3hWxv5VsqAlz5cqbY6qZCcm2ZDtryEibc7QBj
-	YCnGW1//59R0sa5WUW4KmYD1+iDt5c177EHMv8aM0NUH6Bt/dHGDnrvUP125U/hIHbO7Bqk9a2p
-	AJ9GoJPizNmTtNDoh7Qzu0Pv/eB4Wjs5MlV5WJRoUoINB5mXySEXKS5RzVLzYPLbPdqiFqzB1kE
-	+4oAXW3Or2a4D+b4wo9PLrmDGkfZf2tYzB+bYHv6GT/gOMI4L3C9Ie/IWrD5YiFahjlWHKpV7w2
-	NfupmHASdfRPsSluqR9y8UHZgMV5Nq1rkBM1krLM1pWls+tBBxlM24gbDkXiY5KLdITO9aGK5qz
-	oKSj+QTa8p7t3PN8RPpOV83mk15R0YiUQ9H+19UGvUgLcZUV27Chcc+lfgiMjuM1Ui2rlOVqeLn
-	gUD5fNTi8i98YYZHTUoqpWeYJYsJNHju8rFFFpmuoEGbTLuSjdhg6SPzageQOejNfYGaJX4D4KC
-	Rm2oaroM+nKtTf8yjOizRQeLIRGtJmctix1nm2HmL8DGACx9H0OIL+eRnQhYLKTKArkxXgDapif
-	ozMXIvGRTBo9ou98hM73ChdElXTVO71Dp0TS7XLBni76yDaOEMHU4jnb56EXmhrH/fm79phK6vY
-	PTKbEbiX0O9epqdtYhKCttPTML3G4GtMR6xsyhXvqM9pPVTkkRNR5wVpk=
-X-Received: by 2002:a05:6808:199f:b0:571:846e:6f09 with SMTP id 5614622812f47-57f93e6bab5mr3877790b6e.10.1796862553604;
-        Wed, 09 Dec 2026 16:29:13 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f7fb6959a5sm572096fac.1.2026.12.09.16.29.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:29:13 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 09 Dec 2026 17:29:05 -0700
-Subject: [PATCH v7 2/5] mtd: concat: keep the ECC statistics of every
- member read
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DP65mHfB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 819891F0092B;
+	Thu, 10 Dec 2026 00:31:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796862661;
+	bh=BjgUWAQR9tvsphgjcYDeWR9bQvrBUErKYS0jL+OBbac=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DP65mHfBzNkm/H04SfjjZIsIPilJmes0heyc+0UnQcLnB0uxhvF8DrBxnIl0EFwbG
+	 HoeR9P1n3sxcoBy3Uz+xD7QTzS6dxsRKdlubMkymobmiwO79LC8zuRILzH1LsnfejA
+	 smBX5yZcpClaP6lffGNfWvMKwvZBIOEdOKPBfbdWqeIO2JJ7WOz2m5jXTofPy3Dvne
+	 NEC10Vy4zmQsWBphBvwfruY5Z/JDtPZAwzw87mwWKg6nwQL2WZodDi+m3EnOw6qpuy
+	 /HKhuAP+hAu8iS4UYk8+aMBUpx24dBlfymKbu7IToopCoqaVUbtvgSVlynockn8UAL
+	 WP76KYCwZ7onA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <steven@rostedt.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers with tracepoint_srcu
+Date: Thu, 10 Dec 2026 09:30:58 +0900
+Message-ID: <undine-1796862658715462113-d5ba0c2ab76b1139@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261209143108.6bb9688c@gandalf.local.home>
+References: <20261204161150.21170-1-mhiramat@kernel.org> <undine-1796462574527977604-0da2a90da49a73cd@undined.local> <20261209143108.6bb9688c@gandalf.local.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,73 +58,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-submit-mtdchar-page-chunking-v1-v7-2-8ea7696705cc@gmail.com>
-References: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
-In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
- David Woodhouse <dwmw2@infradead.org>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-A MEMREAD on a concatenated NAND device can return success after an
-uncorrectable ECC error, and can under-report corrected bitflips.
-concat_read_oob() passes the caller's statistics to every member it
-reads, and each member's mtd_read_oob() clears them first. When one
-mtd_read_oob() call on the concatenated device spans two members, only
-the last member's counts survive. MEMREAD derives its final status from
-those counts, so an uncorrectable error in the first member is lost
-once a later chunk of the request reads cleanly.
+On Wed, 9 Dec 2026 14:31:08 -0500, Steven Rostedt <steven@rostedt.org> wrote:
+> On Sat, 05 Dec 2026 18:22:54 +0900
+> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> 
+> > Hi Steve,
+> > 
+> > Since this patch depends on the fixes in tracing/fixes branch: 
+> > 
+> > >    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
+> > >    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
+> > 
+> > I think this should also be picked with those in the same branch.
+> 
+> Hmm, this patch doesn't apply cleanly to the fixes branch (which has also
+> been pulled into Linus's tree). Can you rebase off of v7.4-rc6?
 
-Give each member call its own statistics and add them to the caller's.
+Hi Steve,
 
-Fixes: 65394169bdae ("mtd: track maximum number of bitflips for each read request")
-Fixes: 7bea60569277 ("mtd: add ECC error accounting for each read request")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/mtd/mtdconcat.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Let me confirm, did you apply Antoine's patch at first?
 
-diff --git a/drivers/mtd/mtdconcat.c b/drivers/mtd/mtdconcat.c
-index d409b3580a48..ee3e266498a5 100644
---- a/drivers/mtd/mtdconcat.c
-+++ b/drivers/mtd/mtdconcat.c
-@@ -280,6 +280,7 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
- 
- 	for (i = 0; i < concat->num_subdev; i++) {
- 		struct mtd_info *subdev = concat->subdev[i];
-+		struct mtd_req_stats stats = {};
- 
- 		if (from >= subdev->size) {
- 			from -= subdev->size;
-@@ -288,10 +289,21 @@ concat_read_oob(struct mtd_info *mtd, loff_t from, struct mtd_oob_ops *ops)
- 
- 		concat_limit_ops(subdev, from, &devops);
- 
-+		/* Each member's mtd_read_oob() clears the statistics it is given */
-+		if (ops->stats)
-+			devops.stats = &stats;
-+
- 		err = mtd_read_oob(subdev, from, &devops);
- 		ops->retlen += devops.retlen;
- 		ops->oobretlen += devops.oobretlen;
- 
-+		if (ops->stats) {
-+			ops->stats->uncorrectable_errors += stats.uncorrectable_errors;
-+			ops->stats->corrected_bitflips += stats.corrected_bitflips;
-+			ops->stats->max_bitflips = max(ops->stats->max_bitflips,
-+						       stats.max_bitflips);
-+		}
-+
- 		/* Save information about bitflips! */
- 		if (unlikely(err)) {
- 			if (mtd_is_eccerr(err)) {
+https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
+
+This patch depends on it.
+
+Thanks,
+
+> 
+> -- Steve
+>
 
 -- 
-2.53.0
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
