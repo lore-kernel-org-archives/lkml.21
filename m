@@ -1,64 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891984;
-	b=ZuWU3Ca/fnXkPTVjRUcAYjT2rUq4vgyhHUzgnPAjyxQAEwj4w/sgL+lGLLC2fK5veUfz
-	 px4W9ien9rvXKokgUTFD29a4UTPvv+KJ2p6NJpzDCXhHwypDQ8cP4PO53H4wvBpcmSpUv
-	 GFYgzOUbPq+YPt8NIEXmS0MoMDILgL5G7ZAtYTEqfU1Y79RIkajsgT/8eYSUXdJEaIBBO
-	 2/W1BGHyWXH/j/wKmnb2JexTKBLEmctBrPBYL0lx1RXp9mwr0sGmwvJKupjyqSzJX+4Wq
-	 7Gx6Y+br+eeUnfQvUQbceSZ/57myEFLNnvvl/mIWR5VnH5YW5IVUX3luNieJmAmnXXg==
+	t=1796892058;
+	b=yMMAOmA8vICNhNQfs1PQ7qr46v8cYMEaFGQlT7XP6/FKq0nzTP1LF7tOI7ryTVoMuwP6
+	 e2gTCBvgw8ftFaDEUX1bmDBEUOaFlbMEvAfwB2kCoY6INoM8cw5Zw0PhwKPiziio5emd5
+	 jJCTcfPMpogbqLHJSFs7VER5cXHUp2C+sb/XvsDjc+ZHZA5eOuRuAtfiq6WBT39LkWelh
+	 IcxwkA1u2uKyquGKTYBYkALKj1k9k+5+i1dcq51SR2GYsXP+YnMBy2plW62dFFrShi0di
+	 3CHoq1xobX0OfndXLJOPNTBogJEWKJtRJp6Wi3BBmiAr2FtmW/JpDrvLHIBjZ30hVWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891984;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=sxlypVZjHnDAwyQoUZdDJn1NTK9mcYdVroP8HBHie3w=;
-	b=2+8jVVs0FS6rKt4MpVyxop7f0R+2CNBobww5A6ttTougQ7JblXPYqxP1kaJaS37EF20j
-	 Lx9UMrPNVAAOR6ufv/vs4ZRxPhnrrA1c4kmbDlRwC/zup2BYoEynVCKJ/40G1ufv+bbOY
-	 IhIimz5h3CgkIpSCa95DUk0piE/mBgyzyXYUYe9KiEMHoy8GX8Um/YmYPdrY9GW68VrRa
-	 ViYZgGss/eIWLDwEscAkHPJUBxpb0b7QkiuvuPhvetFbo7Ae42C3N7HfrmsSQUo03qC3s
-	 c3vfnmXdVKfqBEwtD8fxkOtmZxCboxtTGCXv3HxPOeaE4oDu7uwjOVjSc5WdgXHiEyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892058;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WA562HXqtL7fYeunk9y+TYTY0E0COmyVyFmEp0NFKOk=;
+	b=1LnT3HiFw4dI3GzvBavdz6OHiqBxnadsIJT0L42eD2xiNNDuDvS6hl28lwP4HuGOfSct
+	 wt+mXZltvHdf1BNY2ufDpzJwIaSLcX3xoqyBAkspBEy59HlsV4180qMUJELK8u/pA4t5a
+	 3FT1dUiH+YzyaKx8hYPg1J9dcx0W/oTUiWGWxTMFxE4Vvp0kuM8ayXVr0rIB3TJX8CmFg
+	 VcPxF21/m6wRQFeI8/mHovGoc68rM4Cw4UzahJNjdhyojPvBY6kVY1AN/aoW9xLSPt48e
+	 ZP5Ys01uiD5qUPZEQoKSUUjJOmoSNejukgOoT5ZD1CjSs9ejTY7ZyNuwOwB2zw0McJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DQ3qrU+N;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kji4hVgt;
+	arc=none smtp.remote-ip=91.218.175.98
+Received: from mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4BD606A31D;
-	Thu, 10 Dec 2026 08:39:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B4BD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C86606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:40:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C86606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DQ3qrU+N
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=sxlypVZjHnDAwyQoUZdDJn1NTK9mcYdVroP8HBHie3w=; b=DQ3qrU+NywgQ0VqqZ89u1pJMlb
-	lt1W41smrEAANzB7qibyDdBOnWyZsSpMeNFmIw6hIbWQFUuaM8tsNQHFdK/l1ymKRasWXUG5sSLqH
-	zKqDEc2rFyGxUlKxv1si1IhfdalB77w2/Ga/brdVOyMsKKFru07DYqIj6uWCZxMnbSNGnPJKy6A9k
-	L9/Q26PPkuWg/jkye1ylQnVRO/qlPtm/joT6y7SI+7vLeKNPgrjbuJfxXPPsD3zksLHd+CqxaiC08
-	1yu3dsT7b8DSvriQGnFXBCr9WVrEc4I+JL+TgsiltoVVkkrHYX7Mb4iqG4hx0mdq5OkvhmReW5XhT
-	nNvg1kmg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbZgk-00000001RJp-2MMD;
-	Thu, 10 Dec 2026 08:39:42 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id A33163003F4; Thu, 10 Dec 2026 09:39:41 +0100 (CET)
-Date: Thu, 10 Dec 2026 09:39:41 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Emil Tsalapatis <emil@etsalapatis.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
-	eddyz87@gmail.com, memxor@gmail.com, daniel@iogearbox.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next 1/2] rbtree_latch: Add lower-bound lookup
-Message-ID: <20261210083941.GG2668564@noisy.programming.kicks-ass.net>
-References: <20261209210653.7460-1-emil@etsalapatis.com>
- <20261209210653.7460-2-emil@etsalapatis.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Kji4hVgt
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=AeLPRw0hrsxWkK9ZI43udLCcaQyBxyWeoVkBNTSjFZ4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796892055; v=1; x=1797496855;
+ b=Kji4hVgtlNdE0FvcP0P92bmEyYqnLqic1IiCBXuPsMJYBxEjySwcQqlv7JEf6lwwBIAr6urS
+ 5/2OQAkcxT4Vh++HYBGaW4zjDlIncd2Itbvo5Ccigbnglp7kcKaqREaHio54cIefPGW4AUR0asj
+ zrp5J18g6fyXdPRQe67bgM0c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9f778e30476a7733;
+	Thu, 10 Dec 2026 08:40:55 +0000
+X-Mizu-Trace-ID: 9f778e30476a7733
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a0f387ca-60a6-4c96-bdb3-7ce8fe368565@linux.dev>
+Date: Thu, 10 Dec 2026 00:40:46 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,17 +58,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209210653.7460-2-emil@etsalapatis.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drivers/perf: riscv: Fix crash after PMU driver
+ unbind/rebind
+To: Yunhui Cui <cuiyunhui@bytedance.com>, anup@brainfault.org,
+ will@kernel.org, mark.rutland@arm.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, thecharlesjenkins@gmail.com,
+ linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261210055041.60488-1-cuiyunhui@bytedance.com>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <20261210055041.60488-1-cuiyunhui@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 09:06:52PM +0000, Emil Tsalapatis wrote:
-> Key-ordered enumeration needs to find the next node even when the
-> search key falls in a gap.
-> 
-> Add latch_tree_find_ge() to find the smallest key at or above the
-> requested key using the existing latch retry protocol.
-> 
-> Signed-off-by: Emil Tsalapatis <emil@etsalapatis.com>
 
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+On 12/9/26 9:50 PM, Yunhui Cui wrote:
+> After unbinding the riscv-pmu-sbi driver and attempting to bind it again
+> through sysfs, a subsequent perf_event_open() dereferences NULL in
+> pmu_sbi_ctr_get_width().
+>
+> The built-in driver initializes a single PMU at boot and has no remove
+> callback. Unbinding therefore leaves the original PMU registered.
+> Rebinding fails with -EEXIST, and the probe failure path frees and clears
+> the global pmu_ctr_list still used by the original PMU.
+>
+> CPU PMU drivers generally do not need manual binding or unbinding. Set
+> suppress_bind_attrs to disable these sysfs interfaces.
+>
+> Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+> ---
+>   drivers/perf/riscv_pmu_sbi.c | 1 +
+>   1 file changed, 1 insertion(+)
+>
+> --- a/drivers/perf/riscv_pmu_sbi.c
+> +++ b/drivers/perf/riscv_pmu_sbi.c
+> @@ -1587,6 +1587,7 @@
+>   	.probe		= pmu_sbi_device_probe,
+>   	.driver		= {
+>   		.name	= RISCV_PMU_SBI_PDEV_NAME,
+> +		.suppress_bind_attrs = true,
+>   	},
+>   };
+>   
+
+Reviewed-by: Atish Patra <atish.patra@linux.dev>
