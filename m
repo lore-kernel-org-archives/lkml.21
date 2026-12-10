@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.110
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796870250;
-	b=zCrtRyw1v9hQ5sP48GiBbQx4zdzYm/I4wTGg3G7XWkW72IQ5jJ5If42d1ftJNhWvsmyr
-	 K14EqAV58pSAMIro8ba44ekWnNTPiyfaQvv5IP2LFz92RJu2OWSLocNkYQKjdDYz4umoW
-	 Wznoin5AeRJH7EixMUosuJDsyFiUYcf/iIIFbv+N5iIP056rPdY7cjwe5E/6dfsFTshQ/
-	 zmbq6DWaMckD1WEJ07rlQT6usb0nAr/6VmfMedM3Ey0Z4nqfL/tERgOiMlDfBLPpuWiG2
-	 804ULzQULkOsJcD4WID3rTGkwt82pZSooPLnWEi+RhEwlAMFjBYI5SWxk17tYDub7/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870250;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ykri7yQ25qO73uS7j1m8iVjXexcIRtSVjCRGsw619EM=;
-	b=wBueBvCfaCNJ2Fu8wnA48/cj1i7NKhOj/EpavGp+RciboOSJcgtOKvpzZmui4aZlSuhk
-	 ciNWXBleo1KDuGza/oEf2w5Wdz4zlTx7YMd65G3HXT5ELneKd/O3ec3yB7VNL7Uhxh4dr
-	 /i61vJl69RjTOEf+FueoHMvNZQJSR67F0WOv/iN+t28x556pAcrE2kFrMfCh4+pUcevak
-	 AZ35D3wiVCvR84PXMxpdW4OhUemPsMnb3nHB7N8Uf7xLusOcyf4+uhnlc2uxhkqmoZXf8
-	 wWwsPv+0xKuB1HdT5TvMhLiWRI27XJzJB1duDhQNwVhWl+dzX4pViJktV+U/kVzNzXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=dttYpPyX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.110
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023110.outbound.protection.outlook.com [52.101.127.110])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.75.33.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796870299;
+	b=nfQDUoJ0525us9BsIBKkiwC4y4I0ewURPJxg3R2t9mhKMEcyUjoC/dYcze+0LOWuyQ3G
+	 wrDlYHxtK+LW1FZWQ6Xerv0/FGzQQT8j5q17LB0gffrxpxdogTzvieElbo0boS1XZ79fX
+	 12kGH5YVKMBjGvvECL/EXPUnmxkon5tJ7ZCmmNCdh2DC3kspFFWkW75tjz2bckPE2caU4
+	 L8PT0xqIZkqRfShtALnDh2+CLKYrC6vaA+v2k2acaFR3pefdnQFrwIGRnBEtFvbZDXhNv
+	 iQrPh1xbEyDO8VpvGxCj8ygIgXq9FsHN/Ez4ciXyy3knutgRhA4CwIwLZ5OqdmJ7r3Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870299;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Content-Language:Content-Type:
+	 Content-Transfer-Encoding:X-Spam-Level;
+	bh=cQp1Mm5brsAbTXmkU5Rs3Df0jQ+tAitm3D3X9h6IAAY=;
+	b=IRXFYNaeyYe5RCMgjLOkU60HNDxL4NCQfy3jnkWKAfF8Ce2kjGRpH9nIaVPH7oJtgU3t
+	 DkDK7LNRd2P6GfDh2CIVFGrWg7B2vsc3CpKl2BRH2LJbUCN5FjiMYjf37PPdHEIFKp8ln
+	 iO7Ct5aJoQY1GXlU5f9bDeL0xR4lbA6pxWxH8ZiEyVIKE6pJoEneCdMnEqro5F9PitgI5
+	 r+6fc4TomSP/Urs6+F8WjjBHPYfuX7RkVS4g70nRYeHWR8n4TS+C2BAFSMuDicE9mJcDu
+	 dWzfQ34yAORzYWBcEFTspikRejH+pRUgXHYiXB9gPN9JsZInOXnFrnG0aY7263h4hjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=a1.net;
+	spf=pass smtp.mailfrom=a1.net;
+	dkim=pass header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=lia1bloC;
+	arc=none smtp.remote-ip=80.75.33.6
+Received: from smtpout06.a1.net (smtpout06.a1.net [80.75.33.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F887606A687
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F887606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19FB606A31A;
+	Thu, 10 Dec 2026 02:38:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A19FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=a1.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a1.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=dttYpPyX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tTzStUuSoQLJ9vZvOHiLqtEF0T4b96wUJaZn1oMBi016LJ/k8jAAFgQ+Ec8cnuAq7gWqeo8A9lUh3MvMDoKhcr1ZroIbMFlYfEfSEUh8/FtBW4wfMt84UBJeNYd6S/dSQgljRdpwlmJiTEmfUG8MQvhB5x1IFgLcqFwGW+RUwZacXn3VlkLgcKeu77p5yNGN2mIK49CT+XcSuCqesCJoleQFuqlSoFFtOlLTpHZ0PpQW7ghQ1ej5apIxSu9EEFXhqv7O61ZvSm/FCZaIoH5cHHH3ls+PxBGgEMsTU4m9vh/0yoGdYRXVhsU9n6n+xiick36IZgN7e30rCQWrggOsuQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ykri7yQ25qO73uS7j1m8iVjXexcIRtSVjCRGsw619EM=;
- b=HxAQrMZeIM4sr5BU7OoMa6cis6CzAdYYgPqYoCCm9IO/I9lTOJnvVaAEDEuf8RvgQo1AMBtuK1b4RNec1H430Ldu5EwpHXHORwAvlf2B7vHM/TuLfttTnzQGcHzq7VmvsQLvR4CowJpqUR+/swYfBTsbUO8mzpJ4gZkpgyr9725p6E3vBeA4waJNbcCxAl3vLUVONhPrwnq3m7TH/mFaSL8Mk99uneqRWMY4GkhZB67cguVTF1rOvNkTBjgiFVU0lNuvMP2qdShuQeL1UPqzqqv3EU+gbuKp8FLX2MTcCak+dpeH9teNV7GlbnezN+J27w3ogvnJ+ESAOEppmRnTyw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ykri7yQ25qO73uS7j1m8iVjXexcIRtSVjCRGsw619EM=;
- b=dttYpPyX95zSYuy3GSfrZtxd6FIV9TQ5sr7kXKN+2X7xBV4SRbwS1Yel1dKPpBdEQ/1oEhS77Y3z0QbnepfoXGw2GtP95oqfnIybSYLBTXyqNaLq8OsKHl88IdwQ2cIxIXSwY3t6GO9jWLsp9Oy02gbGcR6Lbe5jMT47SoW2p0VqBb4FV4yDrjJApykflU+OC89S0xkEJsLXkiHukOJClEflpW6BQPkfuK7fSldDxreA4xIvf49CC/Yf4EGUj1dERVa71cwj38OmWycg3FT7kNZYJzkQJQv8hGqXgLdBJ/F9P55wPOgNvGEbPSwyMNP8K5QjAReFmAHvdQkpQWHmkA==
-Received: from TYZPR03MB5743.apcprd03.prod.outlook.com (2603:1096:400:74::7)
- by KL1PR03MB7456.apcprd03.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 02:37:24 +0000
-Received: from TYZPR03MB5743.apcprd03.prod.outlook.com
- ([fe80::7f51:5771:90c4:8c40]) by TYZPR03MB5743.apcprd03.prod.outlook.com
- ([fe80::7f51:5771:90c4:8c40%5]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 02:37:24 +0000
-Message-ID: <6d6bdca5-a9bb-48a5-8283-30ebc3af881f@amlogic.com>
-Date: Thu, 10 Dec 2026 10:37:21 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] i3c: master: svc: fix clock balance when runtime PM is
- enabled
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>, Frank Li <Frank.Li@nxp.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Clark Wang <xiaoning.wang@nxp.com>, Jun Li <jun.li@nxp.com>,
- linux-i3c@lists.infradead.org, imx@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261207-i3c-bug-fix-v1-1-01a303d92417@amlogic.com>
- <axmO4HPrw0578Pkh@lizhi-Precision-Tower-5810>
-Content-Language: en-GB
-From: Junyi Zhao <junyi.zhao@amlogic.com>
-In-Reply-To: <axmO4HPrw0578Pkh@lizhi-Precision-Tower-5810>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SEYPR04CA0029.apcprd04.prod.outlook.com
- (2603:1096:101:2ae::12) To TYZPR03MB5743.apcprd03.prod.outlook.com
- (2603:1096:400:74::7)
+	dkim=pass (4096-bit key, unprotected) header.d=a1.net header.i=@a1.net header.a=rsa-sha256 header.s=resmail1 header.b=lia1bloC
+Received: from [192.168.0.2] (unknown [100.72.70.23])
+	by smtpout06.a1.net (Postfix) with ESMTPA id 4jlH1y3cYWzGrqnn;
+	Thu, 10 Dec 2026 03:38:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a1.net; s=resmail1;
+	t=1796870294;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=cQp1Mm5brsAbTXmkU5Rs3Df0jQ+tAitm3D3X9h6IAAY=;
+	b=lia1bloC5w6BV60mTKltoVAy7dkIAmhmbxfcoiel+ovIeJJZAzp/e0YQBt4Zj7cIVy8FOj
+	eFjywNLM6jskYv6ithzirgW/0fDSKbVLhtmShGrqBwO1dbNbzx1fFNd0IUFoE7ugldlSD5
+	oKBQDRAF7aFHhY8wb3pcVWc/4XTkLhU+6AqtE+sPdm0iNhg0yjDsCi21cD0SMbhe6Hamdu
+	DQ3Hy3Rbm1fAZzCCw25CYOzybS0LEbNckcPY0IcP8kFZLtF0144f3Dj4lMdaRxQYnHm05C
+	WkKEZGhTYnMXbRwiai3PI6QK3VNvYyLn+nJ8zDKKkdqGt1I+zvhvUk5Excs674LBkLSZLs
+	eojgAU1Z6oflFCtHyhPOMv0KYcbMUASXb0ndfN1SRpp+vLF8PO5lUHnqMq5C6HPhsPqGLW
+	IDBEFvihHdXQQxL3VTfrWlQ1XikpCOTHllkQ3gMth0iFkB2h8lV5YHj/xbS4KdYbkVNMRt
+	ihjEBBLBonqaVa5QLc01YlaXoltVeUd5OK8KonoxEF6sTNQrBnYdgk3R/NkzxLHOXkRSTa
+	91/ZP1hgR+ZaCxr0VW8cW9MsCcuB0KksxmvJmML8IfQRMCRpnxKtF2oblaT7Bd29ETMebP
+	MUhuvze2YbNp2xJnKrusCkPerPYXwyGRORv4TeVfCXtlBMkUyy7j0=
+Message-ID: <e6b0b36e-1f44-4f08-a2ae-1bda23f4b5d1@a1.net>
+Date: Thu, 10 Dec 2026 03:37:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,125 +63,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB5743:EE_|KL1PR03MB7456:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f235bad2-5291-4876-8a59-d3b100e90ab8
-request-id: 38e90555-9b24-4ce3-ce5b-08df56668596
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|22082099003|10067099003|261102123227099003|261009223027099003|261021121427099003|261009221227099003|261026140227099003|261028144727099003|261022105027099003|18002099003|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	HPAT6QX6Z9XB7qha4ZCciq00D3CcxGV28T06UVpTWNHPIicAw5CyeQ6wj6y/8r0nl/QiwpGBX2UQ4grgA2w3+kLIARM0agWSzGDuD0EQqi/GWXVCO7sJLdfJdD+4h2zDQwMzJVV/i4NmV3R+3qf0/nMBkItREYey1+Z3AP+QPXjU25sZz5hW2z9eP5B6LD0SM2Brso9eEYYfLkskkK+ZgatksJPhvn0YSwn1ZZxs9iojZFyRzYxk+Gl/TsSl4erxOma/WZgHEL9XgJmvkgNsZO/OBzg3ikDsn8k0hz2iLmQQf7DO87vuZoz7TsidmxIcEHjzTxBZCtDv9az+q8fYePRAiGvvcpVFKMMwKNM4URxgapve6uX5qDi8h0p3maH2/Rc1ZFOqhiUYNQHgr3fJ9BQw5ZdMbdYp8PL5j5/YO54/5c313CzAHTSdvXHLoH2Z1z5GMmlu6sBwt97s7d7bfH9o+5geqm1j75z9Z5L0OSe2YmHQm1ysRyRrroiq2M68BvUsWXHHNAX8TbiEy9p9AgVNHyPO7dSaa3EKJK6Y/+iOSwBXkSeVePKa1ZFfTDJtLoNuh3VopBHGUmwNnfI/H9tOyexmUtas6sR/bMqIa6yqrVE0CVSWdVyctMvjLahxiBeSqkFV7L4HXzKrJntkzOLNbsjzE3bpYQsetijckek=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(22082099003)(10067099003)(261102123227099003)(261009223027099003)(261021121427099003)(261009221227099003)(261026140227099003)(261028144727099003)(261022105027099003)(18002099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dlIxbWk4QVVpMjR1a0RzR3Jmb0lBREVlaG5IZWlCdDA2TlpMTzVkd0FIeW5K?=
- =?utf-8?B?OCs3cW1tMFdJdkRrdlcxejRYWTAvajlDcmtsdnM4MEhqcmorM1NBcHhDcXR6?=
- =?utf-8?B?c2QwME44UURmZEd1VU9YMUtlSFcyNmdlMjNVUlV0VDF1a25wNDdrOTVoZXM3?=
- =?utf-8?B?VHlOTmF5ZHVFOVB6NE1rQ3pwOWlTNit6SUdVNWRYOWJyV1NNaHJTUHBPck9C?=
- =?utf-8?B?MVR5eFBuUHdPdEx3MzlJNHk0L1poTDBzZVVhTFlKOWdPOFlLRnV2dm0xaFVq?=
- =?utf-8?B?Z3dMb28rWVAwUmFteldlaUoxK2kyeXZxeGF3Vm44ZXFpWWNFMmVSYVVZV1Bp?=
- =?utf-8?B?SFhXWVhxTlZxazB3dm9lNW5MM2lFQXIyTm5nanNtSEwwUlU4cG8rM2xNdEl0?=
- =?utf-8?B?aHQ3ZDZBelR6ZU1qL2VhVGtqd2hCZ3RKTFRiczA4SEdjWTdhYnhjd2s0Nkxx?=
- =?utf-8?B?eWtuMlMwTnJ3bHFCbG5paWtXQkVSVEFmWU0zNzF4SG0rNnhnRlBzYWRCNzFQ?=
- =?utf-8?B?R29Jb0lCVFY4YXNBTUdUTUVwK1BGRFpiajlGbkg5MFlFNXAvMXZTVVM2alZQ?=
- =?utf-8?B?SEVsMXUvVE95cWZuUTU1eWtydlJLdlM1REtIMWFkK2RaUlEwN3JvT2EyS2FY?=
- =?utf-8?B?MWk1aXp2UFVsMFlCZFdNTHY4ckMvS2Q1cDRreG5WeEZ2RVE4VDBMdjg1TjNH?=
- =?utf-8?B?V0hsVDJLcFAvYnFRb3hNVUNJQ2wvc3haZGhQVWlLdFFLQ0ttdGJreDAwV3hF?=
- =?utf-8?B?L2FpMDhuZ2xNRnltYUFTQlRMV29XSHJvT2lobG9pSWx0aUVweUQ1bmZ2elhG?=
- =?utf-8?B?UzBrcUFZVTN0NUZ0SjRkdXZ1L2UySW5zT1R2b2gwT2RhZ25FYnhEdkZkNTB5?=
- =?utf-8?B?SnJ6VUVSRnlyRlAwN0x4TWVtODJxTkJuMWw2ZFJkYk5GTEg3QkYvM1diZFNi?=
- =?utf-8?B?aXo1WFhTSnZMb2p4eEt3MDdSZXFrbUxmS0ZYMVJFbS84KzA1eDlJTjFNVDMv?=
- =?utf-8?B?aTk2YU1SZDBRNXRQM1ZsaDR1RzRuVzNlRmZYZUpoQ1hUazAwUzNLdGhEbXFt?=
- =?utf-8?B?RmZoZC9HV2xvRnErTm9xc243TXV5YjhsYm9mNVJtMnl6bDFuZjNZcWFONVBt?=
- =?utf-8?B?MldOTUxjR0lWTTMvVXNDTzBNWlN3bWhkdkhLbUI0VHo1b3BHY3RUQ3RuWFRq?=
- =?utf-8?B?SStMZ0JRMTVoZGxHTlJHSXhOdGFUSlBqengvZnNrN3o0TVlUYk5NWFQ1NjRW?=
- =?utf-8?B?d3J3SDcvN0xnUjlzc1daY2VNMndFb3FFTjNId0p6Ym5teU55d1Qwd3NzSkI5?=
- =?utf-8?B?d0FmQS8zOVBBTFFUK3psVWcvRENYcGlLc2p3VzBpaXFlaGtiMldJRXNYdWtU?=
- =?utf-8?B?dmhRWE5OZkxFN2tXeElhVHRrMjREQllhV0NIMGprVk1IRFdHTXFITXZyVFBl?=
- =?utf-8?B?VWlSdmlyb2dsR2UvQmlsV0VTcFBuTWU1TW5CRVhaOElQelJHcnFxeGIxakRr?=
- =?utf-8?B?d1ZYdHBrMG1EbVAxNER5NkxucTY2cnZDeEVkbWhuRzJ1VzN0ODBlWCt2RnFF?=
- =?utf-8?B?ajJlUXFrYThGMUFHb2pLVTgrbUtselplRWFYY2pFMUlpaVFoT01sLzZPeEJp?=
- =?utf-8?B?L3dSSTFHMGt3c2I5dVEvZVVoQVBiejNUYmU5UDdPWnlzKy9IbmVNdDN2RzlP?=
- =?utf-8?B?Z3M2VmxCNnJRejdCTDFTQ1FmWmRkZS9ROFRiWVBQQW1MYTRvUEhKZ1hKMEk3?=
- =?utf-8?B?UG01dFFhNldqNHZlaHpFNU5EbS83QzRHQXhvN2ZXYmlDd2dJaTJNNGRFNGtx?=
- =?utf-8?B?bGh6bTZlTW5MdndTUmtXNk1OckszdzhraFpvWkhoTy9hWW1PRWVtT0o3dnJu?=
- =?utf-8?B?QlZOU2VhU3lQK041T0llUEVZZkswRWNTY0tyY0owakpHRFZsOWJ6aFZVQnBy?=
- =?utf-8?B?ZDJJYnd5K2pWUHhNa1lMUHcybU9YZUtHeDBWekFNa21pVTFYU2F0Mk10aEhU?=
- =?utf-8?B?TExqM3ZjTmlENERtclZydFgzazZWUnhGNGFxVlZFd3JVRzF3U0NZVWwvUnlo?=
- =?utf-8?B?NFowV2hMek4wdXR1WEh0endhSGhwTjJFYVBIcEgrQis1eCsvZlFhbmttRmVS?=
- =?utf-8?B?eVovY1NrYU92cEV2WWdNNTZNRHhQQWcwWThtaFJ1VnBDUXlMOGhKUDZHUTZE?=
- =?utf-8?B?M3pycXFLNzB6bXRybGowVCtnRWZmSXE2R0JhTUVISWdRNG5vNTNSNjZUMDFW?=
- =?utf-8?B?ZVl2Zno0OXNiRFhSV3ZkWlRrN1NqYitpMHhmR0RCdHlvOVZ6RlRjZFhMODhH?=
- =?utf-8?B?eldrN1JOYTR1ek5zL29NSEtFeDJhQlZpTEp2NFhhQWw4UW4yQTNRUT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 38e90555-9b24-4ce3-ce5b-08df56668596
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB5743.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 02:37:24.0665
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qZOOC9p95NC0BT/dd6voFK+yWZvImeOUrhmxcD5AojkeXnL2C0qR6dEOglAvaJzxtqkQPfyGpHXIATJ7fiAwIw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR03MB7456
+User-Agent: Mozilla Thunderbird
+From: Johann Klammer <klammerj@a1.net>
+Subject: [PATCH RESEND 01/08] viafb: add doublescan support
+To: FlorianSchandinat@gmx.de, linux-kernel@vger.kernel.org,
+ linux-fbdev@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Spam-Level: **
 
-Hi frank,
-   OK， drop this patch. thanks for the review.
+Get those low-res modes working.
+IGA1 has a working doublescan bit. use it.
 
-On 10/12/2026 01:24, Frank Li wrote:
-> [ EXTERNAL EMAIL ]
-> 
-> On Mon, Dec 07, 2026 at 05:23:44PM +0800, Junyi Zhao wrote:
->> The clocks are enabled by clk_bulk_prepare_enable() in probe() and are
->> only released by the runtime PM suspend callback. However, the runtime
->> PM callbacks may never have run before the driver is removed, e.g. when
->> CONFIG_PM is disabled or runtime PM is forbidden via sysfs, leaving the
->> clocks prepared and enabled after the driver is gone.
->>
->> Check the runtime PM status in the remove path: if the device is still
->> active, disable and unprepare the clocks.
->>
->> Fixes: 05be23ef78f7 ("i3c: master: svc: add runtime pm support")
->> Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
->> ---
-> 
-> svc's runtime pm need rework, and sashkio report other problems also.
-> rm i3c bus is less possible at actual system. It is not worth to fix it
-> now.
-> 
-> Frank
-> 
->>   drivers/i3c/master/svc-i3c-master.c | 7 +++++++
->>   1 file changed, 7 insertions(+)
->>
->> diff --git a/drivers/i3c/master/svc-i3c-master.c b/drivers/i3c/master/svc-i3c-master.c
->> index 365969fbbd92..5994e5a43015 100644
->> --- a/drivers/i3c/master/svc-i3c-master.c
->> +++ b/drivers/i3c/master/svc-i3c-master.c
->> @@ -2167,6 +2167,13 @@ static void svc_i3c_master_remove(struct platform_device *pdev)
->>        i3c_master_unregister(&master->base);
->>
->>        pm_runtime_disable(&pdev->dev);
->> +     /*
->> +      * Runtime suspend may never have run before remove (e.g. CONFIG_PM
->> +      * disabled or runtime PM forbidden via sysfs), so balance the
->> +      * clk_bulk_prepare_enable() from probe here.
->> +      */
->> +     if (!pm_runtime_status_suspended(&pdev->dev))
->> +             clk_bulk_disable_unprepare(master->num_clks, master->clks);
->>   }
->>
->>   static void svc_i3c_save_regs(struct svc_i3c_master *master)
->>
->> ---
->> base-commit: 7e0cef0dcbe0c561f09e8bbb950617ac36fb7dcb
->> change-id: 20261207-i3c-bug-fix-9c4c2d4baf8c
->>
->> Best regards,
->> --
->> Junyi Zhao <junyi.zhao@amlogic.com>
->>
-
+From: Johann Klammer <klammerj@a1.net>
+Assisted-by: Gemini 4 Hydrogen
+Signed-off-by: Johann Klammer <klammerj@a1.net>
+---
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/hw.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/hw.c	2026-12-05 20:52:22.244316095 +0100
+@@ -1458,6 +1458,7 @@ struct via_display_timing var_to_timing(
+ 	struct via_display_timing timing;
+ 	u16 dx = (var->xres - cxres) / 2, dy = (var->yres - cyres) / 2;
+ 
++	timing.doublescan = !!(var->vmode & FB_VMODE_DOUBLE);
+ 	timing.hor_addr = cxres;
+ 	timing.hor_sync_start = timing.hor_addr + var->right_margin + dx;
+ 	timing.hor_sync_end = timing.hor_sync_start + var->hsync_len;
+@@ -1470,6 +1471,14 @@ struct via_display_timing var_to_timing(
+ 	timing.ver_total = timing.ver_sync_end + var->upper_margin + dy;
+ 	timing.ver_blank_start = timing.ver_addr + dy;
+ 	timing.ver_blank_end = timing.ver_total - dy;
++	if (timing.doublescan) {
++		timing.ver_addr *= 2;
++		timing.ver_sync_start *= 2;
++		timing.ver_sync_end *= 2;
++		timing.ver_total = timing.ver_total * 2 + 1;
++		timing.ver_blank_start *= 2;
++		timing.ver_blank_end = timing.ver_blank_end * 2 + 1;
++	}
+ 	return timing;
+ }
+ 
+@@ -2116,4 +2125,5 @@ void viafb_fill_var_timing_info(struct f
+ 	var->lower_margin = mode->lower_margin;
+ 	var->vsync_len = mode->vsync_len;
+ 	var->sync = mode->sync;
++	var->vmode = mode->vmode;
+ }
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.c	2026-12-05 20:54:48.400320076 +0100
+@@ -50,8 +50,9 @@ void via_set_primary_timing(const struct
+ 		| (raw.ver_total >> (9 - 5) & 0x20)
+ 		| (raw.ver_addr >> (9 - 6) & 0x40)
+ 		| (raw.ver_sync_start >> (9 - 7) & 0x80), 0xEF);
+-	via_write_reg_mask(VIACR, 0x09, raw.ver_blank_start >> (9 - 5) & 0x20,
+-		0x20);
++	via_write_reg_mask(VIACR, 0x09, (timing->doublescan << 7 & 0x80)
++		| (raw.ver_blank_start >> (9 - 5) & 0x20),
++		0xA0);
+ 	via_write_reg(VIACR, 0x10, raw.ver_sync_start & 0xFF);
+ 	via_write_reg_mask(VIACR, 0x11, raw.ver_sync_end & 0x0F, 0x0F);
+ 	via_write_reg(VIACR, 0x12, raw.ver_addr & 0xFF);
+@@ -77,6 +78,10 @@ void via_set_secondary_timing(const stru
+ {
+ 	struct via_display_timing raw;
+ 
++	if (timing->doublescan)
++		pr_warn("%s: IGA2 does not support doublescan\n",
++			__func__);
++
+ 	raw.hor_total = timing->hor_total - 1;
+ 	raw.hor_addr = timing->hor_addr - 1;
+ 	raw.hor_blank_start = timing->hor_blank_start - 1;
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/via_modesetting.h	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/via_modesetting.h	2026-12-05 20:55:06.748320576 +0100
+@@ -31,6 +31,7 @@ struct via_display_timing {
+ 	u16 ver_blank_end;
+ 	u16 ver_sync_start;
+ 	u16 ver_sync_end;
++	bool doublescan;
+ };
+ 
+ 
+--- linux-7.3.0-gentoo.orig/drivers/video/fbdev/via/viafbdev.c	2026-11-04 08:38:55.000000000 +0100
++++ linux-7.3.0-gentoo.work/drivers/video/fbdev/via/viafbdev.c	2026-12-05 20:59:32.472327813 +0100
+@@ -178,6 +178,8 @@ static inline int get_var_refresh(struct
+ 		+ var->hsync_len;
+ 	vtotal = var->upper_margin + var->yres + var->lower_margin
+ 		+ var->vsync_len;
++	if (var->vmode & FB_VMODE_DOUBLE)
++		vtotal *= 2;
+ 	return PICOS2KHZ(var->pixclock) * 1000 / (htotal * vtotal);
+ }
+ 
+@@ -190,8 +192,8 @@ static int viafb_check_var(struct fb_var
+ 
+ 	DEBUG_MSG(KERN_INFO "viafb_check_var!\n");
+ 	/* Sanity check */
+-	/* HW neither support interlacte nor double-scaned mode */
+-	if (var->vmode & FB_VMODE_INTERLACED || var->vmode & FB_VMODE_DOUBLE)
++	/* HW does not support interlace */
++	if (var->vmode & FB_VMODE_INTERLACED)
+ 		return -EINVAL;
+ 
+ 	/* the refresh rate is not important here, as we only want to know
