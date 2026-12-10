@@ -1,92 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.65
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914057;
-	b=hdV4UVjskoAfkJTM2Nk9SqmFrCX4mcDOcs0kAhy089FI9YsAEl/p9YogklsBf5zA4kyf
-	 PCm8/JS9fY/OoI7Ka+oV12/hk2/RKfZTHE6ZkJGBBzz+jnaqHEGaMlMA0F0id/QwoDgRT
-	 E6jCXPpXvhPc/FTc+WSn7VjlKtZsiSXoFUR90OSWMAKauLVBCKbr1I0/uPJ/zqlBOPhkj
-	 M3MHCG4jKV1sVCD+XMl8xy3HHFMQtjJUIe2fp/WPlx0hW47el9akzNXZ49bdEtGW/Ph37
-	 g3cD1kVQGbm0nivlwxZnEXVIHhSblRAVETFK8tR6ZwGdcRcAxBWS4QTKY6Pzd8IamKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914057;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nJChafmnsT+Uhes8RWicesFFjXS8HuqEG9ZU8n3ikDE=;
-	b=wDGHP40aEFqJfyel0dpkivsQ7K1rkiP1el3jUeUboxsEfasTPohtP304tiHAXnUF8HqD
-	 QDkFDiwEQxmrOAzq0Rq6GWKzS4vWgBn5fVNamGSzpUWa9yW+FKY6L5ccLqlQnlUkX4b0l
-	 x0ue4n0jjjFxT1yDkFlgslx41ZlkMIdtN3FRR+YuxfkzoCXDNL69Pq3jKGZ/DxhHGmp8h
-	 1516bDLKDjFwRWSx7dHIAsGUD/0X8ZO4IBJc+o+aS2p+Ta3kTv8yagkhaxPDWU1+B3YIx
-	 GpypAdiHUMQq/0XsDINWrenRMCiDG9eAokk2j63YDB6vNTCDpi8Z2W/xbX3Pj/zamYw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSqOPjvb;
-	arc=none smtp.remote-ip=74.125.82.65
-Received: from mail-dl1-f65.google.com (mail-dl1-f65.google.com [74.125.82.65])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796914066;
+	b=f61QhKBON/uuDFy1jh/Vhekhm7uhZuSJHplVjsVitGUNBSOVANyk1Fjaw23vgRf/EnSO
+	 TZhRkhS/Cx6FazuuEYFxagw7zeknWVkwLnOqsfYZIr93Aglop1WYQMW050FSv4D/CzA1n
+	 ZK5fyQhg41YeSUQiDOU8J/9l5W2usYFt1rlv2Q8YSpj53zHCZ/uRd93V0u/1x8lQfCr49
+	 BA06EEnDWlah680Gb2Gz6XiPKpbELY0a5d846q0m4BYK91U9Y64JFc5Wkw2DfuTAX5a37
+	 R7FguFrvy9agCtxcnShRc8cVM6S99SujNtrhFhwdbz2ToALRvYM9s7A19iRD21OLq5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914066;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cHQXhC4PaUTYYtUGenBhnydScYULqTH1WHQBaAnvd2o=;
+	b=GV4skAI2FvhIdlzc2wEHvGhXjasC4jezQjMwLB/SJZoHqpYpQR01fgznIp0q2DK27PHu
+	 kJNlgSl+AheLvei5NFg4HCRonrmEFE2+mSi/q+pr8KwGfAFj3WKWUrgbbT7IdGmiD0aL3
+	 TgamPlJ41m7G3iGZGXyDvyPNK8vSQde51z71K/ROiCfxii1UF5tCaoPbejPJPlGdC7P9f
+	 ttyHGTcS8KfTGFDGzxvf378ChPAreM7XBv1kaFEC0N/r28nc/O7wnEBDReQK+MzSXi0XK
+	 qsmn+f80LyfZB5oJEQnBI+R/3GCb7PVBGd83R52qmQTmYY849pIoWg/B4Q+5/9RtsmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P1uC6ewJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.68
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010068.outbound.protection.outlook.com [52.101.201.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A91606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:47:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A91606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3572606A32E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:47:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3572606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CSqOPjvb
-Received: by mail-dl1-f65.google.com with SMTP id a92af1059eb24-1b5cd9b3131so297425c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:47:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796914056; x=1797518856; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nJChafmnsT+Uhes8RWicesFFjXS8HuqEG9ZU8n3ikDE=;
-        b=CSqOPjvb+atMjAtbSBjAB3T0I08R54EPddutZViHYDoURyc6g870Dg7AZb9ECaGMNK
-         X1jRhgAhqoODOr7HHufgChm1n0BpnGEpYzVYjnOAZCSntHzpw2ncLVzpmCwLKN1Pqzht
-         LYOPf22hSSQMo1mjZ4E08Vp8XNv6dX/SB6vi7FvMqhW1oFvdd6RcMY+1Ngpk1rBDh+w+
-         vPOGlSOo+GIa2IrDDXCUpm3W47dDPJRsSFZpX8fcJxU0aOcMxfxCsHR89GJnsi7jdG7X
-         /A7qIKZZawF5p2DlvC6V4Qvp1ShPDXmaf1PXT322b79TjNg01z5RiDJSY82DO9/Dpayl
-         ThBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914056; x=1797518856;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nJChafmnsT+Uhes8RWicesFFjXS8HuqEG9ZU8n3ikDE=;
-        b=2OOFhZq3GtMuO+9LHmzQctDNre6p+sIhmXqguaMtx+Gwoi13Cq3p8PIjGpEnUcVS37
-         4uNVJgBfWzS7ZVOkh4syDWHy+cfKZM2INTgiFq1JMXG3FPiiACR0cvNgnuLWrUhdv85b
-         20ltNwdMzISWkz8EO4ZgF0KFSscTzXpUorLom4sBcNIdyOjxgE7aECy1bLZevhl2fb+7
-         VSIP72kZGyR81kpBGzc/xIKPiJSo009/G2gxvOy4LfnzzqQ9RAqm/NUaxD8Kr0mXGj/x
-         sVssKzjiYJ5YPMEUFI1/nM76c7zRf/BCLnmATk4zTWPnTx6eIbQdJhscbSwKPYuS2/mo
-         ussg==
-X-Forwarded-Encrypted: i=1; AL+hErEL7EU71mCdL2/Y+g2DLQm+673UBqof6AeraEdA3fszWOcYl+gvp1qVSP3AkDnZkhIDLuOhqbYSAhE9yyg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//pJ5W4Gc1HoOg17exVCc01x5IrERQ7KjgdubEmzr5GxL5WjYX
-	L2wQHqLnw2NkpfWoFDapkrXrfi5qVchR1ZH9Dr7Vf863ZVENQp/P4piE
-X-Gm-Gg: AZFdTZe9o6DvWKV9KUD5tLLApa+HiZ55FDY5PedakVvnak3dqS9XJ0WBNT5nGzV1Bxn
-	sLYXbGtwRhhCUEsa7fNfvBq/9zZyM9YjepH47gqitcqsTyq6sK7moXKzQUD83RoPmaUYj9XL6T2
-	vEipaKLpTEY/oBEPTItJAKO7bNna6diEDlahugGgdylU8qBmNW8KuLCXZ8KwvjoZ57EvRIn0J22
-	hbajxMhuCnyA8XQITVTmatrdX6035K2fihbf1KEfiPXcoilmqoCY0wbFhJwGeFbWMJWwd3MjxiP
-	RfJ/xSKcsHDcXUvF6gvYrpOyVEtQr828kLyHIs2FRHEoVfEkA08+8HI6/tSnLvaYph0rFI3NL0t
-	1eeNjeKuZXDXOzX60C+fQtJJ3hbuZYCLDci/jdLhuordVsdHTzopvzZ8yAgyFn6TyKM68/sXdRi
-	757/cBqcbo4G9sXAHcNwdLZ/0y/niKBWvijCZsgM59NBuON8cKp4mm70lAKa0Vvo7mLOSd+MBeJ
-	qbAVpteIhYAYwBXlGTzV4/GG+AOdTHoo4RYlWdzs+cNq+OUFUlL5dB/7qq+6j4q6hYLG59/5Ix+
-	rTc/xQp3k6c/tupFLbq3Rn9XFw==
-X-Received: by 2002:a05:7022:b14a:20b0:1b2:6d4d:9d8a with SMTP id a92af1059eb24-1b606df1d9dmr2397616c88.2.1796914056030;
-        Thu, 10 Dec 2026 06:47:36 -0800 (PST)
-Received: from MS-A2.. ([38.103.200.64])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6ad149sm17863612c88.14.2026.12.10.06.47.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 06:47:35 -0800 (PST)
-From: liruijian <li.richking@gmail.com>
-To: akpm@linux-foundation.org
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] fixp-arith: Keep the 16-bit negative peak in range
-Date: Thu, 10 Dec 2026 22:47:27 +0800
-Message-ID: <20261210144727.1265192-1-li.richking@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=P1uC6ewJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=a1QeFNjzN3JxIKWOoJT1lDGb8rUzAjyQ5iE/GNugP5w+pz0mKPXDg8+arO4ynLLKtAXN4QzR8td/glzBr6LIsjv0BD9yQP3KPGH1f/u6N7pKbNl7XgYK1R7tjn4JS94hHkeTMVwcq+quUhs4uQBMidBieDoQ3VXdAEmplQMHb5Ylnr+5JksDYUxavwiWqeFAjASdg97gqVaVmkEVeSnYj9GS2m2q3m7GWGz+MK/BzwSnJ0TYg47vM32Fc4MRb0xMswAd+1OAuF25KXPlGbhTcg9OwhfC2T4wCI0KGiLmcNXa0L2Eq6dt85yDLFVUsY8LEBYI+iyvZoQ9+zMFsNDAmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cHQXhC4PaUTYYtUGenBhnydScYULqTH1WHQBaAnvd2o=;
+ b=S28EMnESDzKBWUu+e71lGQ61sHg3iCk0L/aLNTIwQcfDTr30wrzn7Bt/Chv8QniDDWn603Bx50t+2l2wMUUxKcYNBpuG+qR7AlMV9WQlVoYTU60yiq9WZ3A07DGpIA+xDkS8ILBUwRGh/2pg5EHHxMlQH5A+E+ILOi2vJR6k2/OiqGHgnE+XLRJf87SDioCu0lexfZ0/mCkEIZcsfHEwCmLXOTlS6L3mDzZgcD6t+vIxcgd2af37PVCUoVv4gtlrNVaO0cXi312hNKQChGJRDLH04PyWYM58JIfesAivrnlZEsdJboXk8QTexDYPE8F+Wo97OYlizN21aGF+GmLrAg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cHQXhC4PaUTYYtUGenBhnydScYULqTH1WHQBaAnvd2o=;
+ b=P1uC6ewJBzvindczuaur+Hcgl2IFFcunjtIivLt0dCLmVlxogTERTd+VJmxhomrEFJwJLtXqmFQrFfeEydWfN7w8O5vUQRam7LrlpshrOY0/kZrJyEFFCzuKiy1n+1lhoNwts2maPFsrAS3IqoHpS4H1Cep/5CqOtmaYfQCVmfY=
+Received: from CH2PR17CA0023.namprd17.prod.outlook.com (2603:10b6:610:53::33)
+ by BY5PR12MB4209.namprd12.prod.outlook.com (2603:10b6:a03:20d::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 14:47:40 +0000
+Received: from BL6PEPF0006C3DB.namprd02.prod.outlook.com
+ (2603:10b6:610:53:cafe::94) by CH2PR17CA0023.outlook.office365.com
+ (2603:10b6:610:53::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Thu, 10
+ Dec 2026 14:47:40 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BL6PEPF0006C3DB.mail.protection.outlook.com (10.167.249.229) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 14:47:40 +0000
+Received: from alysaliu-dev.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 08:47:39 -0600
+From: William Palacek <William.Palacek@amd.com>
+To: <dri-devel@lists.freedesktop.org>
+CC: <intel-xe@lists.freedesktop.org>, Matthew Auld <matthew.auld@intel.com>,
+	Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>, Sanjay Yadav
+	<sanjay.kumar.yadav@intel.com>, Joel Fernandes <joelagnelf@nvidia.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	<linux-kernel@vger.kernel.org>, William Palacek <William.Palacek@amd.com>
+Subject: [PATCH v6 0/2] gpu/buddy: find range-biased blocks in the free trees
+Date: Thu, 10 Dec 2026 09:47:30 -0500
+Message-ID: <cover.1796913888.git.William.Palacek@amd.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,156 +108,85 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DB:EE_|BY5PR12MB4209:EE_
+X-MS-Office365-Filtering-Correlation-Id: 21a563b4-fe8a-406c-e9a4-08df56cc8a35
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|376014|82310400026|23010399003|18002099003|261028144727099003|10067099003|56012099006|261022105027099003|261026121527099003|261021121427099003|261026140227099003|261021123027099003|261102123227099003|261009223027099003|11063799006|5023799004|13003099007;
+X-Microsoft-Antispam-Message-Info:
+	xf17PlB3NR6/ca+9lqCuSjJfJ7nDLK07ZWBrmr3xfXS911byUi6DtiMJtLySp8ApCQMNR4as3YLkvdIs2uR6hZ7dijIXqBOT/dcGWB3WpLqe1y0+r+NIe8hxZJ6YkdC+2YzI6KDJrhr/Tx6HLH7ee+/xJLgPLywRyOrRsERjOxUIceLEjxcrNE532NNV2UNHetVncUzeDif6Ccp5Vl0C9o25xFenNFgtYLgszv8tgJrXCuenCJFieVe1nJ6mgKzuHXn3Q4IpDJKOtV7tqtMnLSM2V8kXicoRkr6Ac+SHQuwzz40yqF56lDMw52U8102TGzsA5oE6iuZ3SICR9JwLH4XLj4j39vwy9EdP4Osves9Rg6nVKIn+QJ84BTwZmanLwIU8mTdbfTBeXfEtUDy5MyfatxuxSWDpbDo7UKXDHSuqy1DdCJUyC6QsXWKJF6Ao/OrKTxqbT75xR8Xima7GQsI/2gr2SC2O+O/Yyx1Ny9TH6+gsrDoSb6ClvUSIzt9ykSS4QSDSb5O43QPGZhIF21nsKsigYg1SCMpVRQ+fw5GO+KTKufiHCCD951oZsteSg2jZuw0cBuyJU8NnhFFi8EPKPf4SatGVo9Q8sSpGpolHcLVvN90+gtNcJit2YAypjbZuXzvlwC7r63EZ/AWYmA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(82310400026)(23010399003)(18002099003)(261028144727099003)(10067099003)(56012099006)(261022105027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261021123027099003)(261102123227099003)(261009223027099003)(11063799006)(5023799004)(13003099007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	wJC6Nc5qPY9O/q7I9OSAPTMyuPHKV3RijbYO1xOS0ccioSSvGBQWfWk5G+p0I6LP2TLQq+ilLU3DvaqPlqTd/7AE8IkXMJ6xFO3swieaYqpYhPRAYlmDklnOk3DTnT3AZ8uuIlDLYFF4kb+QWLAsCQhfyStL2oubA2CS1GFodxYyz+cfZfKNuzmkI9vzIfd7dOQ7ZQdEB23bReH/4uwOD+dU2dhRpFOvxakp8zMkfrhTggPzcsd1HZmbHBppaHWtg+6oLv7/JbehIDnV6+FqblEeSBJLkgBc/mbfl/H0i3BJT7F9dPwbI/DsZ1eaE9L9uPmoh8AccAgQ6IwCe8j/7HLucJJFxFB6BYO+ylA2KOgqGxY+AX+UND5Ad5KsSOdqEQJktJU5mXNh0wn/t0v0NTsE3Gkjck83bXnF+5phBVNqHltPHcLnPwr0Vminwkgg
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:47:40.1574
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 21a563b4-fe8a-406c-e9a4-08df56cc8a35
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL6PEPF0006C3DB.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4209
 
-At -90 degrees fixp_sin32() returns -0x7fffffff. Shifting this
-right by 16 gives -32768, one below the documented lower bound for
-fixp_sin16(). The cosine has the same problem at 180 degrees.
+In a range-restricted allocation, the strict pass of
+__alloc_range_bias() still visits every free block of the other class in
+the range: a dirty request among many free cleared blocks steps through
+each of them. Under NPS2/NPS4 amdgpu restricts every KFD VRAM buffer,
+and every buffer allocated through a partition's render node, to its
+memory partition, so these take this path.
 
-Ian Rogers reported that negating this cosine in ff-memless and
-passing it to an s16 parameter reverses the force direction. His
-patch widens the driver's multiply helper. Even with that change,
-fixp_sin16() and fixp_cos16() still return -32768 at their negative
-peaks, outside the range specified in <linux/fixp-arith.h>.
+Patch 1 replaces the walk with a lookup in the offset-sorted free trees,
+on top of Arun's range guard code, and drops subtree_max_free_order,
+which nothing reads afterwards. Patch 2 adds tests for an inverted
+range, for a free block of mixed class and for the NPS4 fill pattern.
 
-Limit the shifted sine to -32767 and use the same conversion for
-cosine. This preserves the existing rounding at all other integer
-angles. Cover both negative peaks, positive peaks, zeros and angles
-beside the negative sine peak with KUnit.
+v6, after Arun's review of v5, with his rework of the guard:
 
-OpenAI Codex helped develop the patch and tests, run the QEMU checks
-and prepare this message. Claude assisted with code review.
+- before splitting a free block of mixed class, the first pass halves it
+  down to the request size with the dirty tracker
 
-Fixes: 559addc25b00 ("[media] fixp-arith: replace sin/cos table by a better precision one")
-Link: https://lore.kernel.org/all/20261119170443.1513294-1-irogers@google.com/
-Signed-off-by: liruijian <li.richking@gmail.com>
----
-Tested on next-20261208 with GCC 13.3.0 and QEMU 8.2.2, x86_64 TCG.
-The test-only kernel passed three cases and failed the negative-peak
-case on both assertions. All four cases passed with the fix.
+- top-down requests, and any request while only one class is free, go
+  straight to the pass that takes either class
 
-To run the suite from the patched tree with QEMU installed:
+- the clear-first search runs only while cleared memory is free
 
-  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
-    --kconfig_add CONFIG_RUNTIME_TESTING_MENU=y \
-    --kconfig_add CONFIG_FIXP_ARITH_KUNIT_TEST=y 'fixp-arith'
+- requests that are not top-down take the lowest order with a fit
 
- include/linux/fixp-arith.h        |  9 ++++--
- lib/Kconfig.debug                 | 12 ++++++++
- lib/math/tests/Makefile           |  1 +
- lib/math/tests/fixp_arith_kunit.c | 46 +++++++++++++++++++++++++++++++
- 4 files changed, 66 insertions(+), 2 deletions(-)
- create mode 100644 lib/math/tests/fixp_arith_kunit.c
+- renames
 
-diff --git a/include/linux/fixp-arith.h b/include/linux/fixp-arith.h
-index 4d4f4a7d4749..c42087698192 100644
---- a/include/linux/fixp-arith.h
-+++ b/include/linux/fixp-arith.h
-@@ -4,6 +4,7 @@
- 
- #include <linux/bug.h>
- #include <linux/math64.h>
-+#include <linux/minmax.h>
- 
- /*
-  * Simplistic fixed-point arithmetics.
-@@ -86,8 +87,12 @@ static inline s32 fixp_sin32(int degrees)
-  * The returned value ranges from -0x7fff to 0x7fff
-  */
- 
--#define fixp_sin16(v) (fixp_sin32(v) >> 16)
--#define fixp_cos16(v) (fixp_cos32(v) >> 16)
-+static inline s32 fixp_sin16(int degrees)
-+{
-+	return max(fixp_sin32(degrees) >> 16, -0x7fff);
-+}
-+
-+#define fixp_cos16(v) fixp_sin16((v) + 90)
- 
- /**
-  * fixp_sin32_rad() - calculates the sin of an angle in radians
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 5db38ce48e83..da1f18cbe9d4 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -3616,6 +3616,18 @@ config INT_LOG_KUNIT_TEST
- 
-           If unsure, say N
- 
-+config FIXP_ARITH_KUNIT_TEST
-+	tristate "Fixed-point trigonometry test" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Build the KUnit tests for the 16-bit fixed-point sine and
-+	  cosine helpers in <linux/fixp-arith.h>. The tests check the
-+	  zero crossings and the documented limits at the positive and
-+	  negative peaks. They can run without any input device.
-+
-+	  If unsure, say N.
-+
- config GCD_KUNIT_TEST
- 	tristate "Greatest common divisor test" if !KUNIT_ALL_TESTS
- 	depends on KUNIT
-diff --git a/lib/math/tests/Makefile b/lib/math/tests/Makefile
-index 85e1ad59f29d..7c6bcd7c0ec0 100644
---- a/lib/math/tests/Makefile
-+++ b/lib/math/tests/Makefile
-@@ -1,5 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0-only
- 
-+obj-$(CONFIG_FIXP_ARITH_KUNIT_TEST)	+= fixp_arith_kunit.o
- obj-$(CONFIG_GCD_KUNIT_TEST)		+= gcd_kunit.o
- obj-$(CONFIG_INT_LOG_KUNIT_TEST)	+= int_log_kunit.o
- obj-$(CONFIG_INT_POW_KUNIT_TEST)	+= int_pow_kunit.o
-diff --git a/lib/math/tests/fixp_arith_kunit.c b/lib/math/tests/fixp_arith_kunit.c
-new file mode 100644
-index 000000000000..1e5f13e08763
---- /dev/null
-+++ b/lib/math/tests/fixp_arith_kunit.c
-@@ -0,0 +1,46 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <kunit/test.h>
-+#include <linux/fixp-arith.h>
-+
-+static void fixp_negative_peak_test(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test, fixp_sin16(-90), -32767);
-+	KUNIT_EXPECT_EQ(test, fixp_cos16(180), -32767);
-+}
-+
-+static void fixp_positive_peak_test(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test, fixp_sin16(90), 32767);
-+	KUNIT_EXPECT_EQ(test, fixp_cos16(0), 32767);
-+}
-+
-+static void fixp_zero_test(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test, fixp_sin16(180), 0);
-+	KUNIT_EXPECT_EQ(test, fixp_cos16(90), 0);
-+}
-+
-+static void fixp_near_peak_test(struct kunit *test)
-+{
-+	KUNIT_EXPECT_GT(test, fixp_sin16(-91), -32767);
-+	KUNIT_EXPECT_GT(test, fixp_sin16(-89), -32767);
-+}
-+
-+static struct kunit_case fixp_arith_cases[] = {
-+	KUNIT_CASE(fixp_negative_peak_test),
-+	KUNIT_CASE(fixp_positive_peak_test),
-+	KUNIT_CASE(fixp_zero_test),
-+	KUNIT_CASE(fixp_near_peak_test),
-+	{}
-+};
-+
-+static struct kunit_suite fixp_arith_suite = {
-+	.name = "fixp-arith",
-+	.test_cases = fixp_arith_cases,
-+};
-+
-+kunit_test_suite(fixp_arith_suite);
-+
-+MODULE_DESCRIPTION("Tests for fixed-point trigonometry");
-+MODULE_LICENSE("GPL");
+- before/after numbers in patch 1
+
+- rebased onto drm-misc-next
+
+v5: https://patchwork.freedesktop.org/series/179088/
+
+v4: https://patchwork.freedesktop.org/series/178969/
+
+v3: https://patchwork.freedesktop.org/series/178108/#rev2
+
+v2: https://patchwork.freedesktop.org/series/178108/#rev1
+
+v1: https://patchwork.freedesktop.org/series/176957/
+
+William Palacek (2):
+  gpu/buddy: find range-biased blocks in the free trees
+  gpu/tests/buddy: add range-biased allocation tests
+
+ drivers/gpu/buddy.c                | 364 ++++++++++++++++++++---------
+ drivers/gpu/tests/gpu_buddy_test.c | 122 ++++++++++
+ include/linux/gpu_buddy.h          |   7 -
+ 3 files changed, 377 insertions(+), 116 deletions(-)
+
+-- 
+2.43.0
+
