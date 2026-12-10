@@ -1,112 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914271;
-	b=LqKBauaIS/Ar9wzApOqKJU5O8bu9iGMkBaUI6TMHYJOGfZIbx+cMdf53dc0iXKU4JiaO
-	 7VkOqLsEJbD5n3a2yh3ESwl500rjSBZX7AYbhYKw9C975MICRdNnwqo9ThvnxRNmxFPMj
-	 PRFjHrsK7ncAcZbLwcRhcd+TR+RpsgurbinlXm6/0iJ7jkUcQaPxbxWgvYC8btkmRD2pw
-	 a9jJcpCpDN6hOxSL94JTU06DfFwwZMi5hERPCcxVuSq4Xug6m3Y+GmVuQtc7jctZotAIA
-	 56NyIELLN9wvJH9aLnb52ERZVsIwOwCN2o+tz9eA8eruXyLC5zed5woMdTMEbrS9xjw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914271;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KY2aZBd5kQy7UjiSj9bX1L6vWNhAn6kAYNAL8QZcqpI=;
-	b=3dJqHYtOqhYIAuizD4yswY0unIqTtwLe3pTdh5YDYL3OWZ5BQe+Vp+pQ7Xr2+aZZe2NV
-	 HD+O6nuOYf6NYKGfu3D7fCp+NdY4PjtV4Sf03ffQh2SnFXTan6TdsRHo5SaCEK7Iowiwa
-	 n1oGt9ohOeILi6hlZdBj4QYBAm+jWsnSOlRBd+8mmZ3XTTL61GJI2LzCF6FVYFfodtV/z
-	 fpTLJLa9vrNH1IWoVUgH1b9n5IpG2LfGcz+JRLaWKqwbXWu6R/nx6Vtn481v/Xs8bdg3L
-	 C5It50YTdNTbtfba74JEZFkau5Xfu22Ox4eZXOyR/K0jj3QzLBGt/ECp75bO003WVnw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="RwDc/9pr";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Rn8JTtxY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.19
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796914285;
+	b=g+5OafZvkLcfFuabk8jN1B8KEbso54FT7P9J6ggSFxAUAcU7KTNncO1WrdOsgRyIUouT
+	 yJe9P1cs8lPUXREf1o9/PPuoaFGP1SBtl7YWmQzFEOPbsNg4D500Aj4s4nIVL5gFRRyjY
+	 bywRB3V9MLNgHbOBG5yIxsUR9i1JImK6WXiYh59EzZjr4qneGmvY/pTwnISQ1yOmR7H7E
+	 vFPKXSLQAg+QQ7HWkUVBwGV1LaQrw2MEQBnl8ZepwHgAYOHIcsL15EobUk6ks79CMUfuq
+	 dAOZgh+ge5EKF6DJ/EAd2E/2qG7cAOJqjJ6TsdqfEE7Wh3txuM4HDoThF3AA4XVnTKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914285;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ONe4e0RBtmtDyzyYKfdpaYBB8MHXTzS8lo/uZ/wsMO0=;
+	b=mQYOleq4JOvkomQPAHXjDXNWGtH3alhK5WIXPTdBLNi3ws4JK092uXFG19flZR1fnYbA
+	 U8Vlz14u7HdJbTFcmmihYhTj0uwmdRdgfJ/VSATjvHVAAtNaQsVjYcKmSzHoIlrvs4Uz+
+	 GndQCh6kAEQVfGkTw2BUomDgR/creu92rLLtz8NDoPwVWQhnBgA+pUE2jgz5bwIDa5k8W
+	 x4liTZXa5DMrTqnkaomcTjfzE44ow7YyYv21WbNY7mQXWq6CZCURIvv+ZS8TZMEr0xHBb
+	 acXeufK1k2VJoL4lIOVsUQefIbBNoNL2NFGoOsYCW7q14VLW5Ic4Bk94/TASeIn9fhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=SIVgDYPs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.19
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011019.outbound.protection.outlook.com [52.101.65.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F490606A32F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F490606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADE0606A32D;
+	Thu, 10 Dec 2026 14:51:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CADE0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RwDc/9pr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Rn8JTtxY
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAJIkd2667656
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:51:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KY2aZBd5kQy7UjiSj9bX1L6vWNhAn6kAYNAL8QZcqpI=; b=RwDc/9pr13daLhUX
-	ORy8qvAXVCv4zFGJqer0dBX7yxKTumle31osr64W+40ufCUHDlHd62v5NEf6rWsk
-	Wlv00U8AULFVVWraceGfCM6HeXrs/RUEiSfWnqjLMUze84kGqWBbfMgcRcOg3s39
-	4HT6yaAFkBQ61uflIkQvtI2sEGgvYr/ZYO6j0TGG8zcxopt1WoAchjYusDI0mHRD
-	9SyhphlVeboZRU9A3dapsr2iJu8HSwXr04Vca8Q1DbZTnUQE2xoBezbQqXxxDRTq
-	z0FWGHbQp1XIiUrJE9Sod1huPilIfYxieGItrLNUf2G6AhYgv3AMtYsTxWU0YZbH
-	mZSIQA==
-Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jft7s0yuq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:51:10 +0000 (GMT)
-Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99edaa71f8fso45059241.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:51:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796914270; x=1797519070; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KY2aZBd5kQy7UjiSj9bX1L6vWNhAn6kAYNAL8QZcqpI=;
-        b=Rn8JTtxYNcrmP4inyPhPSa/Xtd4nQCHujnG9RHkNhG7q7fucUz47lCJsUWFIfTs5lO
-         Q0ZqPUXjxB2hkyV8ZQ4QdSXqUXY2jDt6/f2oTgjRL8abaDwcBFd83DKh6wsFFEQV+Mh8
-         mXuiYCblFjk74dUDZ+/oTA4BhVHwQbtUf+dpx5+9VdrWc6DHevc3gshQDoiaMeijZrLY
-         w5UTs5eYaDqy746Bls2cKWVFkJnVhfHMc/Zw1d8W7Z8hk8YlEVM9Rz7Nj2vRb1fbWZ+f
-         tq/DxoKfmf6De4H9Oo5V57Mr6dmcxZynS70Pj2p8z9lzrZcTyxIrQCSSXwdwJOylgkVC
-         CISA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796914270; x=1797519070;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KY2aZBd5kQy7UjiSj9bX1L6vWNhAn6kAYNAL8QZcqpI=;
-        b=F8cV8pnvE1n3gXwKOcP2FlDHRL0qXZmpnjrjfriosD1V8hWltclZIaMc03sI1M3MMZ
-         1Rj7baWnFnoZCVnSGVpQN5sjCc/u87KQT1FlH/3BteVyvs6gj1U6wpxasj2FSa5g1OSz
-         AFU4uTf4sIluOC5SwM0ceJZYSB/EiuJQ9fo/aH6Yu4yyn82WSutvQPI5PBgje491cIgt
-         /bD4dOVCRQvM5yZc7dGpaOtnTJOvyNIWTtUCv7wvBgf2I2b9AunFNtpEQ5g3jEfbFjHa
-         hlsZVv7jN+ffWAikcy2LGc8TOj59PsSA8Xh3eInK3jma23mRLw1VGWFXXAyUtmas7x6w
-         vrHg==
-X-Forwarded-Encrypted: i=1; AL+hErFLfDmqSA7I3nmrS0yyDHoPsM+pARMOgkzhQEWzyLbmafE0oavVvaxxQM5P58pwA+QM6B4MEXk3nTyyc7o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGp9zPZdjzSt3MRkRXfIEQ9c5mJx+IGz4XsIZNm0PRw/dS7s2HP
-	JXRWa8oUDdAXCqR86wL8PIlcNRijHHbXI/AC/fqSrUly2s9U4AglJ+EQBlusKhYKEkurr4sjOTk
-	AxYlsOVu/loKu0X0aM3F6x826TQv6rsauceFoixOi3RanHcIOYGSpW9cuBRizbPxuL+yd9bfweo
-	0=
-X-Gm-Gg: AZFdTZe+2yYgPrX1GHt7EkZbnbtwRBTHzXncDnA85+we4B08rsjJ3ZBO6AS3n6DF3Bf
-	1mSwGJbL5vKs5lx2B4ift1QwmfV8g9DreaVi1SBD9EPeCeW6/EVlK4XwACtFT4gCkHoUfYbhX0+
-	9LttUfelQUIlmDspidsJnIMbGglp/2Aemf3Y6StwKZUfQ69kTejI7dsOWwC1kl70tY94gDIh//P
-	n5/vwEdzAu8/Pl9Tec2spOXec9wnHByvKJGKqAbqY4P9arUPyevqJJe2CD8ZyIK17LCj8Iii3yk
-	e+pJc+bwGdwLV3tYZ1zgjm5Hr6HHIOcWhWN9wZwFpWo5M3lpkIJ5iwYmD2JTDtJjBOYfVhA9bhX
-	ec+TH9UeXfb+tZt/rfeqzEbdNfOqSFzYTbSFrVhciHzsFcTst7kCydxboCT2fTlmVw6jo56o=
-X-Received: by 2002:a05:6102:6818:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7db4fd0d665mr3378812137.0.1796914269517;
-        Thu, 10 Dec 2026 06:51:09 -0800 (PST)
-X-Received: by 2002:a05:6102:6818:b0:7db:1a6d:5b2a with SMTP id ada2fe7eead31-7db4fd0d665mr3378793137.0.1796914269098;
-        Thu, 10 Dec 2026 06:51:09 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be6662ee13sm1726829a12.10.2026.12.10.06.51.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 06:51:07 -0800 (PST)
-Message-ID: <0b6625c4-87dc-4311-9b6a-cd8579e3d740@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 15:51:05 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=SIVgDYPs
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pg8+Tb5h8tScB6Bb6531OdWM+JPjoEPxDtDhsQ7qwcZRoJK+aVfGM5Mf7C1Q4zM1niju3LTI/TV7c+DPNeWu0xDMjGh4+BR0WN+/ZoQhw0bSdPUUZmdCFdPWP3DgoM4Q9kWd6Jpe4AL4UOOE0PWtE24Lx5H8p4TokIhpopY6zOLMOHbl46AdG0BQ7NxoTSmrbSX3tZFUWBe2PhLKYhow+zZzjnWYrTIeWwtdWR7OeQUlqrj4IGxNGhOCUrzhAswxJSHC4voweRv/2fsWimWcYSPssJ6xFPUn0YXaWlfuZlDC7Nh8j4KDNE8rjy+Hosm71KDJt0YV0V34jQUy/KTmlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ONe4e0RBtmtDyzyYKfdpaYBB8MHXTzS8lo/uZ/wsMO0=;
+ b=hebQf6oCuopWN3JfI4rHZRZq3Bcobqhc+blnINGhx3bO/Xar+amSGcBQspliNL/0pXnU8Q2CvBGsWtmzaHY3ir7PexN4fs4Xc2/GJ3NZvXobtIKQSmRu/iKAoisHcV0DOycM8ApDNTHlZsGQHJj/HX84xwplmYK1cjOW+40+UUp9rfCCHFvm0rdMngeTkqnLI6yWMWa+mw+L6RtXJxUppXxiwhdaGE4R9tFWCBgTR8iiTs14mYsWMWF9MZxpEPzkEGZteMnKwucsDBAC2MVhOJw37fmEAol7mdYoLGTzPYbVN73IIM5aCY7HAv+qlboriy/8AtNsTKMqVYmWu88zZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ONe4e0RBtmtDyzyYKfdpaYBB8MHXTzS8lo/uZ/wsMO0=;
+ b=SIVgDYPshP8tnBO/xCvdzwPDRiSQbhuBm2RSLs48Cjvs7CbTvqs5aeXGAdGP38pjUwUpB65IgTIdIB5TuP8TS/mVfjLysdSSzyXN/M13g4Q8+aDAx0ASUG2Pa+GOUv3iDK+J6k86yKB66SUy0eXueyr6ytNyC7G4giJlKSB7k/usJfu7k0KTpPcLmNthqfl02iBehB6onI1R/mNGwthThlAL/+1SLhOMN9u6ElMFrdJYB05+/4rWDlp/mGMbJvlVKxLj6G4Fg3NogtoN3HGmRcjb2Z9HxJtQiysCUZilheB9ENgfbdroZsHosNwLAR4z7qydmfRKw0VdghPBR9/IWw==
+Received: from AS4P190CA0050.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:656::12)
+ by GVXPR10MB8800.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:1e8::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.2; Thu, 10 Dec
+ 2026 14:51:20 +0000
+Received: from CPH1EPF00000523.eurprd05.prod.outlook.com
+ (2603:10a6:20b:656:cafe::37) by AS4P190CA0050.outlook.office365.com
+ (2603:10a6:20b:656::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 10 Dec 2026 14:51:19 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ CPH1EPF00000523.mail.protection.outlook.com (10.167.241.134) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 14:51:19 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 15:52:30 +0100
+Received: from [10.252.31.43] (10.252.31.43) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
+ 2026 15:51:18 +0100
+Message-ID: <781e98e3-6e0f-4d2d-b454-cc8f30eb4095@foss.st.com>
+Date: Thu, 10 Dec 2026 15:51:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,61 +105,218 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm64: dts: qcom: mahua-lenovo-thinkpad-t14s-gen7: Add
- touchscreen support
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261210-mahua-t14s-gen7-touchscreen-v2-1-74714a7813af@oss.qualcomm.com>
+Subject: Re: linux-next: manual merge of the drm-tip tree with the drm tree
+To: Mark Brown <broonie@kernel.org>, Danilo Krummrich <dakr@kernel.org>, "Dave
+ Airlie" <airlied@redhat.com>, DRI <dri-devel@lists.freedesktop.org>
+CC: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, "Linux Next
+ Mailing List" <linux-next@vger.kernel.org>, Pengpeng Hou <hppiscas@163.com>
+References: <axq3MliwtNjjHPNt@sirena.org.uk>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261210-mahua-t14s-gen7-touchscreen-v2-1-74714a7813af@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfXwvrHLdu+UBXu
- ldvTeqVsG4WjoClrsF/ZOLhUUSddlBPTzPT+7mxz7So/dRNG9BhfHt2AQIkHhTr16nXadWILuMF
- G+egoxGIwNp/ixAncnk2mXTruqO3gQxLJvO/eX8zq4ob63cicNbouumi0EMr/AiIQDF8B5d5gfO
- WfxPNsUjEbVwcOKKIfNBM+5IbZokDAe+9rYfuQbZAH59c2N96/z1c7k8bY/2rM0oEL1WOKW1cQ3
- Fbbfa4fuwZ33Z16EWacXcOzwaRDOFU1+IYRncGkLHBRtoHZdwVsSrh05R5yD9GgfZpM69v//qAf
- nrPF7iAOhzpUB2jGitZxN2xznE/jMmuZEWiOVbD+jP34D+B0LzMkExqP83/Zunc04o/f3s8tNN6
- bCYjAgLSK+TxU8yFzmmtMsU4whJdB4Peau9Z2E5+sIjMohqUl8i7jRXr9Elue4d40dJqa4r2ykh
- B4DBAaDKTBKYa1gKxMw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA1OSBTYWx0ZWRfXyMvItwN9Pkc2
- LWjCcHtD+ndlwyqb8OPS1reajY8Tbw3EcwJiNeVV0XRCou+sgE2YaQLB31a9p5FVCHUpaTkNXPj
- 3IV89Wx+F89DGlBBLd+wa/i1cjt0lWw=
-X-Proofpoint-ORIG-GUID: ik5zNt4E7dRc3qngQFzH1PpyCreyWwz7
-X-Authority-Analysis: v=2.4 cv=FuaQbGrq c=1 sm=1 tr=0 ts=6b1abc5e cx=c_pps
- a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=EUspDBNiAAAA:8 a=Wk1CQfNGwlM1LFcHN2kA:9 a=QEXdDO2ut3YA:10
- a=1WsBpfsz9X-RYQiigVTh:22
-X-Proofpoint-GUID: ik5zNt4E7dRc3qngQFzH1PpyCreyWwz7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0
- priorityscore=1501 malwarescore=0 clxscore=1015 phishscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100059
+From: Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>
+In-Reply-To: <axq3MliwtNjjHPNt@sirena.org.uk>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CPH1EPF00000523:EE_|GVXPR10MB8800:EE_
+X-MS-Office365-Filtering-Correlation-Id: c486b63a-8a19-4366-5790-08df56cd0d11
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|56012099006|261009223027099003|13003099007|22082099003|18002099003|261022075727099003|10067099003|261102123227099003|261102130727099003|261026121527099003|261022105027099003|261021121427099003|261028144727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	PLsUYdQmHxDRlLXSPzVuSBFd+mhw3R7gVlR9wy44Y4K04AUQ7ic1eCtzY0BxM+m9kTe0cF68KCBfRnwscbnXEPO5j+YKzxkHZeeNV43MLfTArYAMVxlgfs9mBqC45ik03ikR4Sk2GSmRHl/8g03qj0JAsTk/TRiN725zCzKublRv5G4CFSui+nqXrxeh65w06Eo9gIv4eq8W2fd6NjYZ2u81pUp5pl4dg4U4A8Li6O1lbF7xEUEHX3zMab4PtMGAt0G2pwp76Yr7LyPi8/5kxw+1QTP4Kgg9x7rBXZRIgpmDFOfA/TK5yCh/uxyjW/1qZ/fuIGoC9kOw5D6OiCTwHUmm+7UuccEQB/JPLxQ2nEIM8tn4eFolJ5K8axW6SOYbTcYJTmzW4BvPhaTYnFifX+G7GVoz3lmD+DCZcM2+Um4XuS2TWUoUvEsB6ywqd7VWfds2KrKwYz4y9NK8mZWS3wOJXknJmXHhDxoSWKhyL2Ynh16bPgVT6J6y2Ex4jR1CfXont3df7kb8LY72zQzITpB2Ig+qiD9Lb8j+xUdHaXiCuw1/1kLVJuKFpmvtYXYptt69HG0HN4Se09fWqfJKrKqlDT9mgWAA2b6GCievu6HXQCqLmfeA9MGX9UcmpIUA0ealyy9UWuOfDX1hsVqGPQ==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(56012099006)(261009223027099003)(13003099007)(22082099003)(18002099003)(261022075727099003)(10067099003)(261102123227099003)(261102130727099003)(261026121527099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	mOIUt7LaykcwopNNgFJIwEq0TPhjCFoOM9W7X0DSXjEIT2nbC/1Q97yNmzHU8yilUyW1F4drzVbl0b3pjF93739tPCfMneu0GKiVlznlLmTk87fKxB7Z3VOnKXRreqTq3KVRT1BlWgOZW40wXA2dyRzC9q6sdg4tj4ms7fxV10GbOYFDqz0iqIbIhAaMrK870R442QKNBo/rLuFEWIdK62NMFSyojk88E8PZGwcupZcMevt1txYC2f5D22pDgXbXsTSlr3cEd7imvv5lmMw8xONke37aRAmkoxvpv79AFydFKProw41kzffXIqsW0GJYBGjrKU92Ylikg7OORAx1O1BB5bbE5mdIQz39hFDFsymMg1lePElxI2IWidMtZc59t4Z4drJQ6QSdjjA/yOFnrS7pOyKcPsQvdNH3cDY1kS9yjw4cd/aN86QIEH25AqKk
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:51:19.6416
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c486b63a-8a19-4366-5790-08df56cd0d11
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CPH1EPF00000523.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB8800
 
-On 12/10/26 3:29 PM, Abel Vesa wrote:
-> The touch SKU of the ThinkPad T14s Gen 7 has a Parade TC3408 I2C-HID
-> touchscreen at address 0x24 on QUP i2c8. Its interrupt is GPIO 51
-> (level, active low) and GPIO 48 is the active-low reset line. It is
-> supplied by the misc 3.3V rail and by the 1.8V L15B rail.
-> 
-> Describe it so the touchscreen works.
-> 
-> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> ---
+Hi Mark, 
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On 12/10/26 15:29, Mark Brown wrote:
+> Hi all,
+>
+> Today's linux-next merge of the drm-tip tree got conflicts in:
+>
+>   drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+>   drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+>
+> between commit:
+>
+>   500905638f35e ("Merge tag 'drm-rust-next-2026-12-08' of https://gitlab.freedesktop.org/drm/rust/kernel into drm-next")
+>
+> from the drm tree and commit:
+>
+>   35501a67cc239 ("drm/stm: select REGMAP_MMIO")
+>
+> from the drm-tip tree.  This went wose than I'd hoped, I think I might
+> merge drm-tip before drm tomorrow, that seems more likely to DTRT.
 
-Konrad
+I'm truly sorry for this trouble.
+I don't recall having merge conflict when I push onto drm-misc-fixes earlier
+this week, which is odd considering your conflict.
+
+If there anything that I can do to help ?
+
+>
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
+
+I absolutely agree with this, if there was the smallest conflict I would have
+notified the corresponding maintainer.
+
+Sorry again, 
+Best regards, 
+Raphaël
+>
+> diff --combined drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+> index bce1ff1d00a47,1410476da4b77..0000000000000
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
+> @@@ -119,20 -119,79 +119,20 @@@ int get_brightness_range(const struct a
+>   }
+>   EXPORT_IF_KUNIT(get_brightness_range);
+>   
+>  -/* Rescale userspace [0..max] to the firmware curve's [0..255]. */
+>  -static inline u32 scale_input_to_fw(int max, u64 input)
+>  -{
+>  -	return DIV_ROUND_CLOSEST_ULL(input * AMDGPU_MAX_BL_LEVEL, max);
+>  -}
+>  -
+>  -/* Rescale from [0..AMDGPU_MAX_BL_LEVEL] to [0..max] */
+>  -static inline u32 scale_fw_to_input(int max, u64 input)
+>  -{
+>  -	return DIV_ROUND_CLOSEST_ULL(input * max, AMDGPU_MAX_BL_LEVEL);
+>  -}
+>  -
+>  -static u32 backlight_signal_to_luminance(const struct amdgpu_dm_backlight_caps *caps,
+>  -					 u32 signal)
+>  -{
+>  -	u32 lower_signal, upper_signal;
+>  -	u32 lower_lum, upper_lum;
+>  -	int i;
+>  -
+>  -	if (!caps->data_points)
+>  -		return DIV_ROUND_CLOSEST(signal * 100, AMDGPU_MAX_BL_LEVEL);
+>  -
+>  -	if (signal < caps->luminance_data[0].input_signal) {
+>  -		lower_signal = 0;
+>  -		lower_lum = 0;
+>  -		upper_signal = caps->luminance_data[0].input_signal;
+>  -		upper_lum = caps->luminance_data[0].luminance;
+>  -	} else if (signal >=
+>  -		   caps->luminance_data[caps->data_points - 1].input_signal) {
+>  -		lower_signal = caps->luminance_data[caps->data_points - 1].input_signal;
+>  -		lower_lum = caps->luminance_data[caps->data_points - 1].luminance;
+>  -		upper_signal = caps->max_input_signal;
+>  -		upper_lum = 100;
+>  -	} else {
+>  -		for (i = 1;
+>  -		     i < caps->data_points &&
+>  -		     signal > caps->luminance_data[i].input_signal;
+>  -		     i++)
+>  -			;
+>  -
+>  -		lower_signal = caps->luminance_data[i - 1].input_signal;
+>  -		upper_signal = caps->luminance_data[i].input_signal;
+>  -		lower_lum = caps->luminance_data[i - 1].luminance;
+>  -		upper_lum = caps->luminance_data[i].luminance;
+>  -	}
+>  -
+>  -	if (upper_signal == lower_signal)
+>  -		return upper_lum;
+>  -
+>  -	return lower_lum + DIV_ROUND_CLOSEST((upper_lum - lower_lum) *
+>  -					     (signal - lower_signal),
+>  -					     upper_signal - lower_signal);
+>  -}
+>  -
+>  +/*
+>  + * The power module maps the percentage to nits or, through its LUT built from
+>  + * the ATIF curve, to PWM, so pass userspace's [0..max] through linearly.
+>  + */
+>   STATIC_IFN_KUNIT
+>   u32 convert_brightness_to_millipercent(const struct amdgpu_dm_backlight_caps *caps,
+>   				       u32 user_brightness)
+>   {
+>   	unsigned int min, max;
+>  -	u32 signal, luminance;
+>   
+>   	if (!get_brightness_range(caps, &min, &max))
+>  -		return DIV_ROUND_CLOSEST_ULL((u64)user_brightness * 100000,
+>  -					     MAX_BACKLIGHT_LEVEL);
+>  +		max = MAX_BACKLIGHT_LEVEL;
+>   
+>  -	user_brightness = clamp(user_brightness, min, max);
+>  -	if (amdgpu_dc_debug_mask & DC_DISABLE_CUSTOM_BRIGHTNESS_CURVE)
+>  -		return DIV_ROUND_CLOSEST_ULL((u64)user_brightness * 100000, max);
+>  -
+>  -	signal = scale_input_to_fw(max, user_brightness);
+>  -	luminance = backlight_signal_to_luminance(caps, signal);
+>  -
+>  -	return min_t(u32, luminance * 1000, 100000);
+>  +	return DIV_ROUND_CLOSEST_ULL((u64)min(user_brightness, max) * 100000, max);
+>   }
+>   EXPORT_IF_KUNIT(convert_brightness_to_millipercent);
+>   
+> diff --combined drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+> index dcbfbca607f1f,1feb82d85722c..0000000000000
+> --- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+> +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
+> @@@ -1335,29 -1335,6 +1335,29 @@@ static void dm_test_brightness_to_milli
+>   	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(NULL, 32768), 50001U);
+>   }
+>   
+>  +/**
+>  + * dm_test_brightness_to_millipercent_aux - Test AUX brightness to millipercent
+>  + * @test: The KUnit test context
+>  + *
+>  + * Over AUX the user level runs over 0..1000 * aux_max_input_signal and maps
+>  + * linearly to 0..100%, with no curve even when ATIF gives one
+>  + */
+>  +static void dm_test_brightness_to_millipercent_aux(struct kunit *test)
+>  +{
+>  +	struct amdgpu_dm_backlight_caps caps = {};
+>  +
+>  +	caps.aux_support = true;
+>  +	caps.aux_min_input_signal = 1;
+>  +	caps.aux_max_input_signal = 512;
+>  +	caps.data_points = 1;
+>  +	caps.luminance_data[0].input_signal = 128;
+>  +	caps.luminance_data[0].luminance = 10;
+>  +
+>  +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 0), 0U);
+>  +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 256000), 50000U);
+>  +	KUNIT_EXPECT_EQ(test, convert_brightness_to_millipercent(&caps, 512000), 100000U);
+>  +}
+>  +
+>   /**
+>    * dm_test_millipercent_to_user_pwm - Test PWM millipercent back to brightness
+>    * @test: The KUnit test context
+> @@@ -1962,7 -1939,6 +1962,7 @@@ static struct kunit_case dm_backlight_t
+>   	KUNIT_CASE(dm_test_brightness_to_user_midpoint_pwm),
+>   	/* convert_brightness_to_millipercent / convert_millipercent_to_user */
+>   	KUNIT_CASE(dm_test_brightness_to_millipercent_pwm),
+>  +	KUNIT_CASE(dm_test_brightness_to_millipercent_aux),
+>   	KUNIT_CASE(dm_test_millipercent_to_user_pwm),
+>   	KUNIT_CASE(dm_test_brightness_to_user_above_max),
+>   	KUNIT_CASE(dm_test_brightness_range_zero_signals),
+
