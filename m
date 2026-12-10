@@ -1,87 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933500;
-	b=vbhi5XEWo5fsmN3U2gaG2kgTyufRY4w4D8Sgo5Oea0eWx7/A3POwWiIYKgBvjsJ3Pp//
-	 VPegb2QNkIdZHZplAc3K6oU8jvGrhRGu+n5zG/VTt4nYhZxcZ4Wh77IGZ3MgzOaw4or1u
-	 Uf80UuHNO3vvbYIU95zvJBNOKNWvwNMYb5bBt/mkvSu1vkHg/KGv5e36xiF9SQHIiAlQt
-	 7Lq1Kht4ThHJK+VjpihTU0ZgdyPp/9TvLz9hqtjmlkGZc+7Km795fS1BXX7Vz6j5xQ0AV
-	 JfycIGi7+NFDvGEVGqO+5KR9OInEQKY4ynrPc2qTdiuseBIYm4Hoy9BqxkBdLf7OAJQ==
+	t=1796933503;
+	b=2rTO4P9qq92GWr7WsDzYW4g+vyb2pOx2O0x4fPR/O5qQbhYexwMD3e3IKPOmukYCjddu
+	 n9heRbPXrQeEVabvts41iytVa8w+y87Qq1AXDfGidJnI+NjFywFLVT+FqniKuqSZm9yQU
+	 KfU0wpbxoBJ0rz2BLcD0N+keTzaLkdnfLpgs2U8bQFzw9lbDZzK28gDW8uny0dljzrQ5f
+	 HF2w8kAdiwkgw5V9XOAwusl2XImM6N6TdLhNQet742vpsRHa3hhVTwydn7YyFH02/Ei0Y
+	 b8zNZCrioZm7NlUIHPHXmSvjQs0aXLnGdbeYs4Z+5LHtZ5ZCsQCrrgBuo5ARrvRdexw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933500;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ea65z24LWt3kqtAwzS+Pqr4ZcavST771R/TaDqr9bBI=;
-	b=Ca8BD01MgmeEpH7cGVH4PjUwEiv1dh/GpLZnbOAzXCKJeijQWKKPEDjpFkwrPdgTd+SK
-	 zA5w0l5TiBI6G009jujqxTMwvvfHaZv3rFIonDzUz9wyhPYRvCNyInRY02NKaTUDkmBpp
-	 BOm7q/W+OGxX9Wv2SEEFY/CiVQ6TDrbB0RlS5N2nJnX8FiavMOoatJvhy49nOIhqFNDLY
-	 uAq9kwUgFdznGlzRn8tzQBJiXrcmb6JhilFnzVKQQC51az8Un8li1DmzfuwQFi+YiDJ5B
-	 0diSWO6yIKHl/gfYqHGdvAYtZBixOcU2mjMxgJ7jS9BtSvwXLmPCF2AYHLUbAX0XZWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933503;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=YNBwFvchNG7eWAq4FkieEr31OdGNid9vUfY/el7Ldtw=;
+	b=e6gw5hDxwbVdOg4IjfwmM/Ulid63BsO+cxdGZm0LMOefS/C92fEWDS65SKp5GTEzG0f+
+	 yZido4gmYNZGtZ5RE5n2oczUcjOnfyFod52zIYnsssncbQ1hkOvDrAZGvJLaHdN2IpTHL
+	 02QYH1/nRVlT/XlVj4Z+8nb/rpPDVhICkUI/DbvJ1puAKXx8tRkHJr86WuPu26Hy4osye
+	 3JwII1lIdUw3kMeMMfmUbwWx/StnT9LheyzTZbARuETn4gqUZuISNANTQkurFArkbMyNM
+	 8Z5Di9oNFlkA1R8Zubr+13fbHygBhA86MbLTiuY5eSuVWHqOY3ZlakgFpArcJhCYnjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WZxzkA2N;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7NZPxbi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69489606A6A9
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69489606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6298460A2614;
+	Thu, 10 Dec 2026 20:11:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WZxzkA2N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796933500; x=1828469500;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=ea65z24LWt3kqtAwzS+Pqr4ZcavST771R/TaDqr9bBI=;
-  b=WZxzkA2NNr5fcEaIeRELOjYcZbKU+/j/bv8nttgWtLcpkHVAhQkIHb58
-   ppXwIbHkBSR+JBPU98mwggkXXiUIOeevODIKPM2jH1qh+7AbhE2I2ls3i
-   ff5XYcPKzLUgKLi4yU30lLOcSC0iY+1XNE/wLcKZZ4H1JRyu1v8ri5P18
-   2g8c/MKi50dh9mFor/6iaz4CDLrpa3moEqIn2S7yEuBjgnO8/LLk8Ie+4
-   2nshN66x1tt+QTMTEg9qcmxpOq+mcIS1m4hfHj1K2jzTX4ZAb0Ql/TyG4
-   /v1ItU0N7mMorQO2KjutBqh2dClXaZfZm0lp78LAJQHRr6Zvwf48A3HNB
-   Q==;
-X-CSE-ConnectionGUID: AJ43DQ8NTZ+AuHE43SVqUQ==
-X-CSE-MsgGUID: Xv5ibkRLRTmGRhIXcXPZhA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5929166"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5929166"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:39 -0800
-X-CSE-ConnectionGUID: DeQkYV4xRuWZP8W6cUGSDA==
-X-CSE-MsgGUID: niteihmTTbyelumT2QOG/Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17638114"
-Received: from rchatre-desk1.jf.intel.com ([10.165.154.99])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 12:11:39 -0800
-From: Reinette Chatre <reinette.chatre@intel.com>
-To: ben.horgan@arm.com,
-	james.morse@arm.com,
-	Dave.Martin@arm.com,
-	fenghuay@nvidia.com
-Cc: ruanjinjie@huawei.com,
-	tony.luck@intel.com,
-	yu.c.chen@intel.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tan.shaopeng@jp.fujitsu.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	patches@lists.linux.dev,
-	reinette.chatre@intel.com
-Subject: [PATCH v4 8/8] arm_mpam: resctrl: Rename struct mpam_resctrl_dom to mpam_resctrl_ctrl_dom
-Date: Thu, 10 Dec 2026 12:11:31 -0800
-Message-ID: <c1d4b4edc07af3714ad36f00fcded6daeb46e5a5.1796932700.git.reinette.chatre@intel.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1796932700.git.reinette.chatre@intel.com>
-References: <cover.1796932700.git.reinette.chatre@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7NZPxbi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69E151F00936;
+	Thu, 10 Dec 2026 20:11:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796933503;
+	bh=YNBwFvchNG7eWAq4FkieEr31OdGNid9vUfY/el7Ldtw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=k7NZPxbiRFBJ8YPCZnAHv0ykbD1tuCRRJTVam5F6M4aydbgZFIB/8B7hqRzSQWAUF
+	 mQ/VLFV3Zh9wcAjFiFV3Tl0cxp8LGJdvzktn/BMyB9Jier+jz/vT2CNJ9eD827q+HT
+	 CF9aoE+aOMOYbwc0rlq8c+7fxpKtMZ/N6nyfp1JtWicqj5g+HKj+hESe3+X6KQzUZV
+	 3ak3iPVOc8PvSg2EJj3mLeIGyiFki2/D55IHU1DmLNx/0vIFjUjJVlD4n75ubaI2Sc
+	 T4h4AfBkDYOSH0ijOUV9pzNdqPf28ilpZjWEmRASA8xk30wdaEXtj/+oBjRLoYewNM
+	 ic/iZt4XMAb1A==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Joachim Eastwood <manabian@gmail.com>,
+	NeilBrown <neil@brown.name>,
+	Grant Erickson <marathon96@gmail.com>,
+	Thierry Reding <thierry.reding@gmail.com>,
+	Lokesh Vutla <lokeshvutla@ti.com>,
+	linux-pwm@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [RESEND v2 3/5] pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
+Date: Thu, 10 Dec 2026 20:10:45 +0000
+Message-ID: <20261210201114.3564859-4-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
+References: <20261210201114.3564859-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,126 +68,143 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-struct mpam_resctrl_dom holds the control domain of a resource, while
-its monitoring domain is held by struct mpam_resctrl_mon_dom. Unlike the
-name of the monitoring structure, the name struct mpam_resctrl_dom does
-not say which kind of domain the structure holds.
+omap->pdata->get_pwm_status() returns a signed int that can be a
+negative error code on runtime PM failure or invalid timer cookie.
+pwm_omap_dmtimer_is_enabled() and pwm_omap_dmtimer_polarity() store the
+return value in an unsigned u32 and test OMAP_TIMER_CTRL_ST (BIT(0)) and
+OMAP_TIMER_CTRL_SCPWM (BIT(7)), misinterpreting negative error codes
+(such as -EINVAL or -EACCES) as an enabled or inverted timer.
 
-Rename it to struct mpam_resctrl_ctrl_dom to match its monitoring
-counterpart.
+Store the return value in a signed int and propagate negative error
+codes through to pwm_omap_dmtimer_apply().
 
-No functional change.
-
-Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
-Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Tested-by: Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>
+Fixes: 6b28fb6f3ca3 ("pwm: omap-dmtimer: Implement .apply callback")
+Closes: https://sashiko.dev/#/bug/linux-f4782faa-466d-43a8-85d8-6d6181ee2243
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
-Changes since v3:
-- Add Shaopeng's Reviewed-by and Tested-by tags.
+ drivers/pwm/pwm-omap-dmtimer.c | 54 +++++++++++++++++++++++++---------
+ 1 file changed, 40 insertions(+), 14 deletions(-)
 
-Changes since RFC v2:
-- Add Jinjie's Reviewed-by tag.
-- Add Jinjie's Tested-by tag.
----
- drivers/resctrl/mpam_internal.h |  2 +-
- drivers/resctrl/mpam_resctrl.c  | 18 +++++++++---------
- 2 files changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 1df439ecb055..dc304e4e0dc0 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -432,7 +432,7 @@ struct mpam_msc_ris {
- 	struct mpam_garbage	garbage;
- };
- 
--struct mpam_resctrl_dom {
-+struct mpam_resctrl_ctrl_dom {
- 	struct mpam_component		*ctrl_comp;
- 	struct rdt_ctrl_domain		resctrl_ctrl_dom;
- };
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index 3738a83c12da..82db1118c2d7 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1384,7 +1384,7 @@ u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 	struct mpam_config *cfg;
- 	struct mpam_props *cprops;
- 	struct mpam_resctrl_res *res;
--	struct mpam_resctrl_dom *dom;
-+	struct mpam_resctrl_ctrl_dom *dom;
- 	enum mpam_device_features configured_by;
- 
- 	lockdep_assert_cpus_held();
-@@ -1393,7 +1393,7 @@ u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 		return resctrl_get_default_ctrl(r);
- 
- 	res = container_of(r, struct mpam_resctrl_res, resctrl_res);
--	dom = container_of(d, struct mpam_resctrl_dom, resctrl_ctrl_dom);
-+	dom = container_of(d, struct mpam_resctrl_ctrl_dom, resctrl_ctrl_dom);
- 	cprops = &res->class->props;
- 
- 	/*
-@@ -1444,7 +1444,7 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 	struct mpam_config cfg;
- 	struct mpam_props *cprops;
- 	struct mpam_resctrl_res *res;
--	struct mpam_resctrl_dom *dom;
-+	struct mpam_resctrl_ctrl_dom *dom;
- 
- 	lockdep_assert_cpus_held();
- 	lockdep_assert_irqs_enabled();
-@@ -1457,7 +1457,7 @@ int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 	 * resctrl_arch_update_domains() relies on this.
- 	 */
- 	res = container_of(r, struct mpam_resctrl_res, resctrl_res);
--	dom = container_of(d, struct mpam_resctrl_dom, resctrl_ctrl_dom);
-+	dom = container_of(d, struct mpam_resctrl_ctrl_dom, resctrl_ctrl_dom);
- 	cprops = &res->class->props;
- 
- 	if (mpam_resctrl_hide_cdp(r->rid))
-@@ -1627,7 +1627,7 @@ static struct mpam_component *find_component(struct mpam_class *class, int cpu)
- static int mpam_resctrl_setup_ctrl_domain(unsigned int cpu,
- 					  struct rdt_resource *r,
- 					  struct mpam_component *comp,
--					  struct mpam_resctrl_dom *dom)
-+					  struct mpam_resctrl_ctrl_dom *dom)
+diff --git a/drivers/pwm/pwm-omap-dmtimer.c b/drivers/pwm/pwm-omap-dmtimer.c
+index 51830a87275c..08d444b3928e 100644
+--- a/drivers/pwm/pwm-omap-dmtimer.c
++++ b/drivers/pwm/pwm-omap-dmtimer.c
+@@ -107,13 +107,15 @@ static void pwm_omap_dmtimer_start(struct pwm_omap_dmtimer_chip *omap)
+  * pwm_omap_dmtimer_is_enabled() -  Detect if the pwm is enabled.
+  * @omap:	Pointer to pwm omap dm timer chip
+  *
+- * Return true if pwm is enabled else false.
++ * Return: 1 if pwm is enabled, 0 if disabled, or negative error code.
+  */
+-static bool pwm_omap_dmtimer_is_enabled(struct pwm_omap_dmtimer_chip *omap)
++static int pwm_omap_dmtimer_is_enabled(struct pwm_omap_dmtimer_chip *omap)
  {
- 	struct rdt_ctrl_domain *ctrl_d = &dom->resctrl_ctrl_dom;
- 	int err;
-@@ -1725,10 +1725,10 @@ static struct mpam_resctrl_mon_dom *mpam_resctrl_get_mon_domain_from_cpu(int cpu
- 	return NULL;
+-	u32 status;
++	int status;
+ 
+ 	status = omap->pdata->get_pwm_status(omap->dm_timer);
++	if (status < 0)
++		return status;
+ 
+ 	return !!(status & OMAP_TIMER_CTRL_ST);
+ }
+@@ -122,13 +124,15 @@ static bool pwm_omap_dmtimer_is_enabled(struct pwm_omap_dmtimer_chip *omap)
+  * pwm_omap_dmtimer_polarity() -  Detect the polarity of pwm.
+  * @omap:	Pointer to pwm omap dm timer chip
+  *
+- * Return the polarity of pwm.
++ * Return: Polarity of pwm, or negative error code.
+  */
+ static int pwm_omap_dmtimer_polarity(struct pwm_omap_dmtimer_chip *omap)
+ {
+-	u32 status;
++	int status;
+ 
+ 	status = omap->pdata->get_pwm_status(omap->dm_timer);
++	if (status < 0)
++		return status;
+ 
+ 	return !!(status & OMAP_TIMER_CTRL_SCPWM);
+ }
+@@ -237,16 +241,21 @@ static int pwm_omap_dmtimer_config(struct pwm_chip *chip,
+  * @chip:	Pointer to PWM controller
+  * @pwm:	Pointer to PWM channel
+  * @polarity:	New pwm polarity to be set
++ *
++ * Return: 0 if successfully changed the polarity else appropriate error.
+  */
+-static void pwm_omap_dmtimer_set_polarity(struct pwm_chip *chip,
+-					  struct pwm_device *pwm,
+-					  enum pwm_polarity polarity)
++static int pwm_omap_dmtimer_set_polarity(struct pwm_chip *chip,
++					 struct pwm_device *pwm,
++					 enum pwm_polarity polarity)
+ {
+ 	struct pwm_omap_dmtimer_chip *omap = to_pwm_omap_dmtimer_chip(chip);
+-	bool enabled;
++	int enabled;
+ 
+ 	/* Disable the PWM before changing the polarity. */
+ 	enabled = pwm_omap_dmtimer_is_enabled(omap);
++	if (enabled < 0)
++		return enabled;
++
+ 	if (enabled)
+ 		omap->pdata->stop(omap->dm_timer);
+ 
+@@ -257,6 +266,8 @@ static void pwm_omap_dmtimer_set_polarity(struct pwm_chip *chip,
+ 
+ 	if (enabled)
+ 		pwm_omap_dmtimer_start(omap);
++
++	return 0;
  }
  
--static struct mpam_resctrl_dom *
-+static struct mpam_resctrl_ctrl_dom *
- mpam_resctrl_get_ctrl_domain_from_cpu(int cpu, struct mpam_resctrl_res *res)
+ /**
+@@ -272,22 +283,37 @@ static int pwm_omap_dmtimer_apply(struct pwm_chip *chip,
+ 				  const struct pwm_state *state)
  {
--	struct mpam_resctrl_dom *dom;
-+	struct mpam_resctrl_ctrl_dom *dom;
- 	struct rdt_resource *r = &res->resctrl_res;
+ 	struct pwm_omap_dmtimer_chip *omap = to_pwm_omap_dmtimer_chip(chip);
+-	int ret;
++	int enabled, polarity, ret;
  
- 	lockdep_assert_cpus_held();
-@@ -1745,7 +1745,7 @@ static void mpam_resctrl_add_cpu_ctrl_domain(unsigned int cpu,
- 					     struct mpam_resctrl_res *res)
- {
- 	struct rdt_resource *r = &res->resctrl_res;
--	struct mpam_resctrl_dom *dom;
-+	struct mpam_resctrl_ctrl_dom *dom;
- 	struct mpam_component *comp;
+-	if (pwm_omap_dmtimer_is_enabled(omap) && !state->enabled) {
++	enabled = pwm_omap_dmtimer_is_enabled(omap);
++	if (enabled < 0)
++		return enabled;
++
++	if (enabled && !state->enabled) {
+ 		omap->pdata->stop(omap->dm_timer);
+ 		return 0;
+ 	}
  
- 	lockdep_assert_held(&domain_list_lock);
-@@ -1795,7 +1795,7 @@ static void mpam_resctrl_remove_cpu_ctrl_domain(unsigned int cpu,
- 						struct mpam_resctrl_res *res)
- {
- 	struct rdt_resource *r = &res->resctrl_res;
--	struct mpam_resctrl_dom *dom;
-+	struct mpam_resctrl_ctrl_dom *dom;
+-	if (pwm_omap_dmtimer_polarity(omap) != state->polarity)
+-		pwm_omap_dmtimer_set_polarity(chip, pwm, state->polarity);
++	polarity = pwm_omap_dmtimer_polarity(omap);
++	if (polarity < 0)
++		return polarity;
++
++	if (polarity != state->polarity) {
++		ret = pwm_omap_dmtimer_set_polarity(chip, pwm, state->polarity);
++		if (ret)
++			return ret;
++	}
  
- 	lockdep_assert_held(&domain_list_lock);
+ 	ret = pwm_omap_dmtimer_config(chip, pwm, state->duty_cycle,
+ 				      state->period);
+ 	if (ret)
+ 		return ret;
  
+-	if (!pwm_omap_dmtimer_is_enabled(omap) && state->enabled) {
++	enabled = pwm_omap_dmtimer_is_enabled(omap);
++	if (enabled < 0)
++		return enabled;
++
++	if (!enabled && state->enabled) {
+ 		omap->pdata->set_pwm(omap->dm_timer,
+ 				     state->polarity == PWM_POLARITY_INVERSED,
+ 				     true,
 -- 
-2.56.0
+2.56.1.987.g2ec0ab4260-goog
 
