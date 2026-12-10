@@ -1,86 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796866319;
-	b=5RFvj+pehj1eqVqIUnFi+eCcRnAlN7QNKrW9OTtQyBF+jdI2uQFrwZRT1jvhSp+ONkLC
-	 gnsRYN5BwVRSUkH8t/APdPEJS2TA4y8K7W5NrIBjP+by1llp3D+Z4izF9+LnEIAm7OW91
-	 f8gJhG9+eCdxs/OYT8+CXFRjWRrMpo/31HpgZO4hnLli6nipdrK/a8Mhls26SLbW8J8y3
-	 TxfbqBWQXdPY1PukDOx9EYcJMT5HUNYTgynMynCcx/ihJ+Hn+nVmo0Mwj5aELwgx609TJ
-	 W2CaSXTbL2DI4v7Ltt/+ZFHfjMBg4nK9HKwUILh108I9wa3NqxaeaNo0nTOaKhs8Wog==
+	t=1796866415;
+	b=OIaoUfOhVthMnuZqcVB+sHgQIQ97Wj2NhQ7C6l+H+rZJOMBvF5Xm1Uy25OOUyz6HyvMO
+	 WKJtOpD9E4CLa26p8bUQMABCjsBiX1FL1UbUxYhKSZLDn+BfsjuJXGRzqXS9IQh6JHBKd
+	 G1r6q6vZFV7zEutsgp1HfmsVXFhSrOFHqmi4alFWqfdwJPA1GbY+RRb7NrVznPzGg3X0U
+	 g5dV/ta2w1TVNETSJb3yNucDAdrfy3pA7XoVpuJm8j4KsYWIIPERrhBkqo29X4XHMPSdi
+	 TxaZD4diLnt4Eznh7ndltpFFxtvUCMkuQXoFyh5ZKU2/H736YpW2du+YNXAFLDxxYKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796866319;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=Nb5P6mnFiSlOoXAgthtyAWfmnIbtG5ZRxMWcqQdV+24=;
-	b=aHW/rTxq9v7260eArD82BLKEnfcaVpmJF8iyNGyas39xMpR4empuY5yhxd4XHYs5AoiC
-	 2JEnBSbnZ3kBFzcgFQVJrU5Zu2MDqYt6CFW9VXGU8amnjBtJw2RTxKPLih72YRSWKyoOc
-	 zeTrXp+fpDsyoLqH8kWxkudjNG61GovkcrBbeOYFXyv+XFUEsJcpuS3wzgyLeUrtLWpvd
-	 uhE9jBZsq1ejrrfXQYVdWxpzozzkTjAMx1udjekzvZgHCcGMWCZu6qYDpI1iuHrEEnEyD
-	 4prX4Sxg26BOIbLrgtBUsSHxhCMvUijEz0H9nXMS7Ljse+whJ8xuIaVuqbJUj/Wqphw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796866415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=tWGJ2nVdD5isjAht4uCJtuD5KK0bj04PUiZ9mPMF/rw=;
+	b=R8sxtekbM6N1CSFG347qHapXCFoTczKNYI9U0ewu3ilYDcyWKo4klVNG7z6UNVLCIV0G
+	 S2agSu20Oj1nDj2wYOs2L8B3TI5GKrHfjrjzT8RnXc7S66oxQwcllGO3DnmH5uukx1Can
+	 3GedDEVdmPEyz1AbQpSsRlv9czRQ8i4v7DmclTGrNjnLB3GyS+89THwg1D1liwSGb32NM
+	 xyMn8LOl28Do4eKq2EQcQVYC/B4JcybmcoLwb4jtpAt7EEN7mYxLp+F6RqHNqQ2Bo8U20
+	 cnpKYUkustZVbO3bsvMZ/3rnhsaIHIzotxEpAKYM7cUfSUMHoyuCGV25h9hGVbwNi6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Bgulh838;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IiCV3PH4;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15F9606A31D;
-	Thu, 10 Dec 2026 01:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A49606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:33:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A49606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Bgulh838
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id EB634405E4;
-	Thu, 10 Dec 2026 01:31:56 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id 81AB72000E;
-	Thu, 10 Dec 2026 01:31:35 +0000 (UTC)
-Date: Wed, 9 Dec 2026 20:31:33 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: Chris Down <chris@chrisdown.name>, Andrew Morton
- <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>, David
- Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann
- Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
- <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
- <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
- <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
- Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
- <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
- <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
- Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
- <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
- <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
- <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
- <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
- Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
- <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
- <rdunlap@infradead.org>, linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, x86@kernel.org,
- linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
- linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
- Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261209203133.6942f991@robin>
-In-Reply-To: <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
-	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IiCV3PH4
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce174c97d2cso49395a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:33:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796866414; x=1797471214; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tWGJ2nVdD5isjAht4uCJtuD5KK0bj04PUiZ9mPMF/rw=;
+        b=IiCV3PH4OluQ73w1ktUofB1sieSnqm0NA+3YL9y3VE7/gJxFxi+fIYl1ZqrL0VIHhl
+         onxyg3CiA6UJMH1/RtD3WnLQSTNXhaKwEJ1KFLa1t9GTpuSDtH3IphZIvSfXtm/ERTvx
+         aU80cdaYPL6hcaD21QZVaPFGYheaUneEN6nJI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796866414; x=1797471214;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tWGJ2nVdD5isjAht4uCJtuD5KK0bj04PUiZ9mPMF/rw=;
+        b=YjrAL4UAwbmw/R8tQBW09ZexZL391YCT/ejLCGgqbW+BuxKiXpTCuqFbCt/D3AP+TC
+         I/bUSOlntZ5WyXczzoFDDz1Kw9fUHT0fFuMTBbSj3m4JP5gxxJb2XK5dVCylCIJ01Q2M
+         +Vi0D1VZlHg7mockp9cANcscUvMoNBBmCRzxodLO1jDiFpsKVPBVD2bPuxs8RgeFm2wk
+         0fRrUAnk2caAZCbBg4LFQKgJODWUcRTYeB8a3GNyNk+nzp7elVhbHLhoPTSVbM14Z4nh
+         GxVpJPso5e6AGscvDCm5Xgnb6bDmnSrzkz8LeK323PL37FidNf2GlWlzcokBwRPCAyLQ
+         3UQA==
+X-Forwarded-Encrypted: i=1; AL+hErH3qTvkempB00Vg0PlWea+2F2RX7wiSqedFhHKXxkTztKu2P1ECoGqfwwzl1SENgYRKhex8n2G0Bx+Vyus=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zMfu8h0IzXZnkHpgymjTFizhKAgf5sjJUrQa+yRMeKrI27eww
+	c6lexp9gb6IkRkUXTr+wxbxyVsBQy2UbVxs9XCdryQfiuSpu891BHfdwWFec3++Z0A==
+X-Gm-Gg: AZFdTZfwpMqRc4jCNyHqz5GUh5Ov+WnDLQfERCOw4racTKQ5VDC78P/iuSbAzC2LTKQ
+	KdX2LEDeM0zNhJOyQYKXwjfPs0YyAyeBmgOLbl3ZRy06EbXdFzGJpVh7NEIZGW9/iT5ZMWSqyM4
+	3tinx/IHdTIdZla8hm//Zw6PgKaXhLDAO6a6mUAn1ren1nxQpLeMT0/8TSOme4uu9yszCFsMHOU
+	h4y9B8LKrbFN45/E/TfALEj0gFyBBRSP0ZZQViGINP9KPyjmAn/sZxD+iqReJiPMGiYqd6wyAU6
+	p2OzCUelAMbR1oR048T+yBinvNpnSEZxHCbVZ+r0BtTwVkDRmG9Ypq00urPGEe/paK0rEEuSWof
+	ZHfDr5JXBWWckTkdfkw/rwbkbXI5YCY+t6K209BR5KKP9ueKG76DigUaD67wf9nEa+o61FsVMgQ
+	nomQSu+gx8dzDkGxtM1Pi1UAdVmglBWsvan6iq95TA/jz0N7QAG1daG5APWbyFAEBnWFUI/tn7r
+	Oh+iTho/VzGpkT00DPxHN0S6aEprFzE7VslZ0HQm9mkPLdaMPqIROh91Lhcf1Iqm9YIRWJAzm7E
+	2FaUJ+1BsDKm4bfMmvPV9VsMKVJVlCRsPNScPG4xA82M6qs2O6klPoY8dH00YPOcvEwamg==
+X-Received: by 2002:a05:6a20:b72f:b0:41d:5428:4e45 with SMTP id adf61e73a8af0-41d54285f45mr1928814637.28.1796866413947;
+        Wed, 09 Dec 2026 17:33:33 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:663e:40c4:ebf5:bc47])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1746ed31fsm2280957a12.10.2026.12.09.17.33.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 17:33:33 -0800 (PST)
+Date: Thu, 10 Dec 2026 10:33:28 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, Barry Song <baohua@kernel.org>, 
+	Brian Geffon <bgeffon@google.com>, Minchan Kim <minchan@kernel.org>, 
+	Richard Chang <richardycc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Nanzhe Zhao <nzzhao@126.com>, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-mm@kvack.org
+Subject: Re: [RFC PATCH v3 0/5] zsmalloc: replace shrinker with deferred
+ compaction
+Message-ID: <axoA8280qlc5-gcN@google.com>
+References: <20261207115852.49249-1-senozhatsky@chromium.org>
+ <axiIkDkzZaxRyK8-@google.com>
+ <axi2jKUf0NQkPjeR@google.com>
+ <CAO9r8zMfEDMMN+20KYOnP+bMq4=W0pQn_BPGMg_Kh6O=3ffgvw@mail.gmail.com>
+ <axjegZk9ga61L2n3@google.com>
+ <CAO9r8zPWa6_V54YwrpkJpz8KbO5h8FnNPRfj8QuqLQANc+cC-g@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,43 +104,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: 5aipm8fuga4nxc6hdhfrxayddbmqye8c
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: 81AB72000E
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX184IY4GhLUSDPM5QHMm48l4OhiLZwQCN5I=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Nb5P6mnFiSlOoXAgthtyAWfmnIbtG5ZRxMWcqQdV+24=; b=Bgulh838hqou/DsUL5cl+j/cuYhTMvRSmD40Ncak+AxO6UmKPjTRfvberURUmbfuOAMYJw09lPyGBvVqC1kN3KNokh4w84l4mX6AEOVN9NwUDzYciThH6B5ieF5aS7HAHFXuIKhHiJmNBH/MHdmcJkC+pgWcpp+ScYzvPO3kbJk=
-X-HE-Tag: 1796866295-462864
-X-HE-Meta: U2FsdGVkX19Z9Hdot4MHCz+MYJc7Eq1WpN5zXuL5J4UyFxR8MDFnjw+JB+5Dgz6C9AlizPKQck1Z2B6o0zSZFExgLtz0pivS1KOhgbCMkFWEQE4XZexJGa28aPNBg/LTYkiYihOOi1p7z/H9T+JXJg5U++98zv4D+pSHGqL3IHLxscGWNRI9fchEehrgvXH+OsAl1FmvX2+oNIXq/Xm4g82uF9OhizaPqPc3uBY1TxA/VEqy+rfvcF1QuNdLpUuS8CEgwD6CQxPiuXGVMPzWIJDMuCbQxzNp5T2W7hmC1udrHvdXdjIw7nZiSdGSyYxA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAO9r8zPWa6_V54YwrpkJpz8KbO5h8FnNPRfj8QuqLQANc+cC-g@mail.gmail.com>
 
-On Wed, 9 Dec 2026 16:46:20 -0800
-Borislav Petkov <bp@alien8.de> wrote:
-
-> Once upon a time, patches used to disappear into the void without comment,
-> but the development process works more smoothly than that now.  You should
-> receive comments within a week or so; if that does not happen, make sure
-> that you have sent your patches to the right place.  Wait for a minimum of
-> 						     ^^^^^^^^^^^^^^^^^^^^^
+On (26/12/09 10:19), Yosry Ahmed wrote:
+[..]
+> > Sure, I understood what you meant.  I need to think about it.
+> > Primarily the concern is that maybe a completely different
+> > sysfs path will require some SElinux, etc. policies changes,
+> > but I know nothing about that.
+> >
+> > I am not opposed to the idea.  We traditionally had everything as
+> > zram knobs, but maybe we can fork out zsmalloc-specific ones.
 > 
-> one week before resubmitting or pinging reviewers - possibly longer during
-> ^^^^^^^^
-> 
-> busy times like merge windows.
+> My main concerns are duplicating the knobs between zswap and zram, and
+> if we somehow allow another backend in zswap again (very unlikely), a
+> zsmalloc-specific knob could be problematic.
 
-I swear with the age of AI and Sashiko reviews, the new policy is wait
-for a minimum of one hour before resubmitting. But there's no more
-"pinging reviewers" as you just need to wait a few minutes for the next
-Sashiko review! After it comes in, you just submit the next series to
-get the next update from Sashiko. :-p
+Sure, there are some benefits.  It's not off the table yet.
 
-When I was training for nationals in karate competition for doing kata,
-my Sensei would make it a point to only correct 3 things in my
-performance. After I fixed them, he would give me another 3 things to
-fix. I feel like Sashiko is doing exactly that. It gives you 3 things
-to correct and after you fixed them, it will give you another 3 things
-to correct, even though they could have been corrected from the first
-version!
+> What if we start off putting it under zsmalloc's debugfs directory?
+> Then we can promote it to sysfs once we hash this out. WDYT?
 
--- Steve
+I think many embedded setups don't enable debugfs as such, so it
+likely is worse than new sysfs path.
