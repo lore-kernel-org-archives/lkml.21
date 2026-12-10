@@ -1,85 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796888954;
-	b=cQ5+bWy73HTZjajRxUzfHfLqW3A+5hBW/bYsHJtf3NZaIMwocXp4wj0pesdU7UdvuGyc
-	 YZ5N2LGUVoR7tSKy6j09VooDe9STGpno+ggUqKxNv562uosZO/eKpDGYTTVCdtx5bigJU
-	 SzNX89QURI7E1Vh2e6PUdx35UnEbPP3Z+Xg7Ty5fMM60UutuTglunmJvX9h48lmaXNlwb
-	 0YarG46NQQ6b6Ieb9p0JlHqZqy2DK8lPWo4u5YkXv352gD7RSWs/WsdeJJr0agvl5qCYa
-	 UmyaTGoqpvuUEtEzYhST9pOhY99lkz0vz264/zBEYoyH95Zs7EXPNduDcf6MeZcNoTA==
+	t=1796888959;
+	b=0BuUulOBuIgnLdHoFoj5vd2ukWY0gyNPMHvXU7FNQWZnKoTmuJF26Lv5Dv+NVf5Pp1sC
+	 7wQKNJy+hTI8uJIBu7WyHEWvVAHc6Q9TQXglKEBwRbSaV8uYeOI1Cq41AOG5C1/Ck9S+g
+	 SL88nINY2VFvoZsR9l/LjcNrCz0rvRwrKIZ6kBrnt3ZhQi7X+uJ0uFhyV1FwkI3TpzhEw
+	 WeiYWR2EYPZ7NeOflupq9CEU/nxQzH8h+GHUB8FjB9qvXBWy0BEyGze/PrDj9ZyOTB4gG
+	 QsyyjA99NUmwpGATU/RfhynpNiDLYKvEoskiaVqWerG05j6Zl3XMoTx5wO4NkIa/r1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796888954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796888959;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
-	b=XudHiGwbyh+hjY1etPAONUKRu3fIM4HzY73g3V8fPPNuPBfASphnoLOEFjbsYWKHFybc
-	 aqf8LQUXNWhOxo03Wit7iz9zCeXW70HQiFV9ToX3brX+NWDo7DUhD9OxHJV84Z+J9R6sl
-	 YXC3cX5f7z82Fq74KAXwz6RF8xepgOkMWcKftDN7eE4hEfZ0DpevFDHdncHCLabZnChMr
-	 KWmG/8hcywE5EZmOtGa/GLIFfUE106xW0PTwEDLNkJpvU0ZhyyDgv1wjTnRBIOD7hWL+C
-	 SzwVRky93TilSZhwdyoEICtVyaAC0HJFCI69X2IiuZI4FnUhzs642t/bgIKr/grmPLw==
+	bh=0+CLR93XCJmM/Y1effeLEhjQnTvp9ChzLqaRM2H8rco=;
+	b=gWcsjDKWcKyysEfnsfjD5nZjwTo3O2l99XgCncuYq95sJDFfMAeGLT/7SVIlzWSvQJTy
+	 krlixQaq+lrbd166oWnqZPY3oITf3rgzJGRps8WQNKBCJVbAvF5nn5cJCkMsKQ0YCd4EU
+	 GITmsnqFpMPDS4nBf8nW076gN8g3bababxcItBQtDAtAEkTYYC66xs7A9tFE4YbbcuXbV
+	 r1gXBgHsc2TDVAJMpDGZhpqVnjkA+afDz4/sAQvSLr5/GIi3njWZV5r14x6Qes9oLhhdy
+	 S9TVV9MQwY1DZEzPsYDWEPsLCsAA1UkfL/ATOi9XwPoXyDMtcSzRRnaRvAFC8z550sA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9OjlJHN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+QH2su6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DC2606A31A;
-	Thu, 10 Dec 2026 07:49:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F97D606A323;
+	Thu, 10 Dec 2026 07:49:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9OjlJHN
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I+QH2su6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796888954;
-	b=pjMDsx/KNAs0UhluF7kPB9USM87DjMu6/bRXbJt2sRYkf/tHe9f9VhDORimLaRED4GRX
-	 VbK4WOg//t1NKcAEc2vbqdW0HHTmJ23T4yH/iGmzsc/xsuGpvvcTUECJW4NesMrzTXh0/
-	 atyPtP2uYrQMrwsUAmME8AhEmpj8TQStjsRUo3Yu6ZEGR86/3MZAJDFdCVQdmJSwv1cze
-	 J7UFbJNEWLtC23it3nwgBiYBd+hOjrn63nP2zCxtq134umDOeH7CmUFLt6yPRDX3woyjK
-	 +5AC1NKeEA0S/fI2ieToStRnQH+vvSPRFk09X2Ziaf578q9xNQB1c1J00is5di17hhg==
+	t=1796888959;
+	b=jGpx7QxffuEJDDBOTGMP6uDEtMXdEJ91m3YlWxsfSnufBvlYd7V9EWyxAaLglHduzagK
+	 zYvIrDOvPDZ+IPS/wctbNMYeIjn9NSkoYIRy6HFwq+5d5YJ1GtHkwPUapY1tMcozKmMZ5
+	 FkQvuWElHUyeXKsEgduDOAdMEXueJHb2iwCei8MXmHfC/ezeGiuIrZoUNaRQ5dckkIFZ7
+	 OKtitCtTtWt/9Fvu9kNRoOGnS/kQ2N8/liDsoW62XscdxeGsOdmQPQItaJnbBratdrqkX
+	 1VpP7IJvlDI3hrVHteaSBE9T+iGLX8tJjAoJ8IgyWTfec68B34EkRMv+j2gx/XCJdjA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796888954;
+	c=relaxed/relaxed; t=1796888959;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
-	b=gGkgOTHgusVQdG4NsgaNuaf9Z2fjTQVj3ERLbbzA6ZG4sP78d+GQdvXo1gv9MqpNSMPj
-	 kt+fdeGU/si1elulgHA6CeOpIDkNwKGEXU8XW/dsEMY3fgLJPdDFwLGBLq6rWmS9Lvafc
-	 FctzYrpcWk7FayPraM2iBry9Vu5nUv68TyOXhw1YwahnV/1UGGYR2VD2z6COnmsP8LGTj
-	 7yzZJJiRbRDpsziK8Pp2DmuiNCx9euOnKwtVgXkkBcMEgyyMOcmH/PRp65QXQtiF3ALJT
-	 5Wc9ofvv+SlRvdGOn7QBzXkCHE9eH9DQBV1SA/qR9xkbjyOF92dICkJehbAeH4nan5g==
+	bh=0+CLR93XCJmM/Y1effeLEhjQnTvp9ChzLqaRM2H8rco=;
+	b=bWJscJQ/RirtMPFVbgxkf4mjl6SPolbm9DdjmOTzkKa49smNfDJFxpFpP5/OxA0Z7ySc
+	 +OJtH6r3LNmC08Bc+bOYxUFwIade3pv1gPuayixuhDEqpICgZibVy+anakGgG7DYw5hqr
+	 Ms+hvWODuQcGjhb1MooQgGGQ6puFVtFvVY2adp4P90S4Njjs03PrM3GvL4TwhTqqCY1WK
+	 q+X7ECa3XK5LZO7xMZrdLvksZPCyoR8ZPl8izE3Hhj4YMzJL1GC1xO9mh1zhsWdyTQw2K
+	 BFdUV8ZGTt7n4cfX0KobbgsX1BPO7JqYCSULochLmVIOoAkFf1MWrbiZtmi7cVvNX5A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8663C1F00A07;
-	Thu, 10 Dec 2026 07:49:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8216A1F0092B;
+	Thu, 10 Dec 2026 07:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888954;
-	bh=pHpMYN4warXjdLnn3PNboyxiFR1S++o04sV8q9kTJeE=;
+	s=k20260515; t=1796888959;
+	bh=0+CLR93XCJmM/Y1effeLEhjQnTvp9ChzLqaRM2H8rco=;
 	h=From:To:Cc:Subject:Date:Reply-To;
-	b=l9OjlJHNMK81vAGW8j1LodzXs/Unx13+nmzhi6TOkzJmAMPsb64nRU5FJxFYVBoDQ
-	 V/T5/d0xy1Z+3i3141kBpCQq/XEU410IysX0mmpBpYVGhrucB+MkZmGx8uVhKwixjI
-	 KYQ91cTyKkeKaf7fFossjGHcVq+2T0E7FfKpAPyEaYcwsPXaaNcWnwfeOTO7NDFkAQ
-	 Hpl9/qWa/Zp1h3ohYnxKD3W+mHeRNj6WtJcwdIefnyBOjUNLpNxA/oE8AuscungyQS
-	 3dGjuEemV/2U2YvFCbPnVJl7sosRwo6N2sc0DCieNeMi3f7jXXyWRFGmkOLWC2pBHc
-	 HQvataHAUoXlQ==
+	b=I+QH2su6Q5rmAkp+izxThkQp61v+ZAQAcUzo7MPY5UKZQkS+2JMB6vHcnKDSxd+Vj
+	 gO763tSe97FbvOyoOxtOcK87CfQpVIwjkXyiCZ7ZLBumm/CcjuXihr3YIHXFdXLDwb
+	 V424uwClURQKT7eiwE++lJLKmgMsZYYRN7EqQdl2G8TIiEHAZWtJliCB79NBpeqSOg
+	 RXeWB4YQytXH1XuRwlVHveBokBzs97RojcRNxULiLM+lm9+icXJIyuvhbxdvVML+OD
+	 5axAu51YAP2Tk0EnHX86qFIQ3J7eUBlKBNlyoUaKlveDPVSsPqA9fdKyXr0Y/CRfhj
+	 9562KLjsjgJsw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0DD6D51E80;
-	Thu, 10 Dec 2026 07:49:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0D6D851E73;
+	Thu, 10 Dec 2026 07:49:18 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: James Chapman <jchapman@katalix.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-Subject: [PATCH net] l2tp: hold module reference for session and netlink
- ops
-Date: Thu, 10 Dec 2026 15:49:11 +0800
-Message-ID: <20261210074911.501-1-luob87709@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] Bluetooth: ISO: set BT_LISTEN under lock in
+ iso_listen_{bis,cis}
+Date: Thu, 10 Dec 2026 15:49:16 +0800
+Message-ID: <20261210074916.512-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -92,11 +90,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796888951; l=10124;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796888956; l=5879;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=JIiqNyAjkCLb+Dw+vCaG7ihd5b0vHov7N8W8x00+HgA=;
- b=+k+ezDgE6MJkw2ytkR1vPrKufZNwI8yFC+yopeDpcWfvFRD9r/WkgiaJXE+k/TzblDxkt5RGK
- oESKBvU/YIABJD24WmSMYnjNU8fTVZ0KmshGxUV+yvoYPhoEJnzXhkj
+ bh=ut45CXb0uUTVbgGcRvttMhY0AVD0DwWGwda7iI1qv3A=;
+ b=m3+fyJKOGYFmVpY/2bvYFQOeim5eFdjNyEcC5FWG11+AjuiuudwH8pHMTGU4VrE+Uy1r/0SoI
+ zhFI6lcHrBCCqufDIsj4HeaAhusa9YzkVDoKAMKMcVjmTKfHu1FSpzM
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -106,273 +104,196 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-Pseudowire modules (l2tp_ppp, l2tp_eth) register callbacks in struct
-l2tp_session (recv_skb, session_close, show) and in l2tp_nl_cmd_ops, but
-their module lifetime is not properly pinned:
+iso_sock_listen() drops sk_lock before calling iso_listen_bis() and only
+sets sk->sk_state = BT_LISTEN after iso_listen_bis() has already
+released both sk_lock and hdev->lock. This leaves three races:
 
-1. l2tp_ppp takes no module reference at all for sessions created via
-   netlink (pppol2tp_session_create()) or during asynchronous
-   l2tp_session_del_work() after a PPPoL2TP socket closes. Unloading
-   l2tp_ppp while an L2TPv3 PPP session exists succeeds immediately; the
-   next tunnel teardown, debugfs read, or received packet then jumps into
-   unloaded module code and panics the kernel:
+1. Duplicate BIS listen bypasses -EADDRINUSE: iso_listen_bis() checks
+   __iso_get_sock_listen_by_sid() before either socket enters BT_LISTEN.
+   Two concurrent listen() calls on separate sockets bound to the same
+   (src, dst, bc_sid) both pass the check and create duplicate PA_LINK
+   connections and duplicate BT_LISTEN sockets. The same check-then-set
+   gap exists in iso_listen_cis(), which drops iso_sk_list.lock before
+   setting BT_LISTEN.
 
-     Workqueue: l2tp l2tp_session_del_work [l2tp_core]
-     RIP: 0010:0xffffffffc002b611
-     Code: cc cc cc ... <cc> cc cc ...
-     Modules linked in: l2tp_netlink l2tp_core [last unloaded: l2tp_ppp]
+2. State resurrection after shutdown() or iso_conn_del(): while sk_lock
+   is dropped before/after iso_listen_bis(), a concurrent
+   shutdown(SHUT_RDWR) sets SOCK_ZAPPED without disconnecting hcon
+   because sk_state is still BT_BOUND, or iso_conn_del() transitions
+   sk_state to BT_CLOSED and sets SOCK_ZAPPED. iso_sock_listen() then
+   blindly overwrites sk_state = BT_LISTEN, leaving a shut-down or
+   closed socket registered as a listener and causing subsequent
+   listen() calls for the same address/SID to fail with -EADDRINUSE.
 
-2. l2tp_eth_create() calls __module_get(THIS_MODULE) after rtnl_unlock()
-   and after l2tp_session_register(), while l2tp_eth_delete() calls
-   module_put(THIS_MODULE) from inside l2tp_eth itself. A concurrent
-   tunnel close can run l2tp_eth_delete() and module_put() before
-   __module_get() executes, underflowing the module refcount. Furthermore,
-   l2tp_netlink invokes ops->session_create() without holding a module
-   reference on the pseudowire module, so a concurrent rmmod l2tp_eth can
-   transition the module to MODULE_STATE_GOING, block in l2tp_eth_exit()
-   on genl_lock(), and unload l2tp_eth after l2tp_eth_create() calls
-   __module_get() on the dying module, leaving a live session and
-   net_device pointing into freed module text.
+3. Missing hci_conn_drop(hcon) in iso_listen_bis() if iso_chan_add()
+   fails after hci_pa_create_sync() took a reference on hcon.
 
-Fix both issues by tracking the owning pseudowire module directly:
+Fix these by checking SOCK_ZAPPED and sk_shutdown, performing the
+duplicate listener lookup and BT_LISTEN transition atomically under
+iso_sk_list.lock while still holding hdev->lock and sk_lock in
+iso_listen_bis() (and under iso_sk_list.lock in iso_listen_cis()), and
+dropping hcon if iso_chan_add() fails or a concurrent listener raced.
 
-- Add struct module *owner to struct l2tp_session, acquired via
-  try_module_get(owner) in l2tp_session_create() and released via
-  module_put(owner) in l2tp_session_free() (in l2tp_core) after
-  session_close() and all session references have completed. Remove the
-  racy __module_get()/module_put() calls from l2tp_eth.
-- Add struct module *owner to struct l2tp_nl_cmd_ops and guard
-  ops->session_create() and ops->session_delete() in l2tp_netlink with
-  try_module_get()/module_put().
-
-Fixes: fd558d186df2 ("l2tp: Split pppol2tp patch into separate l2tp and ppp parts")
-Fixes: d9e31d17ceba ("l2tp: Add L2TP ethernet pseudowire support")
-Fixes: 309795f4bec2 ("l2tp: Add netlink control API for L2TP")
+Fixes: 168e28305b87 ("Bluetooth: iso: Fix circular lock in iso_listen_bis")
+Fixes: 555ff78fa719 ("Bluetooth: ISO: Reject concurrent BIS listener setup")
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- net/l2tp/l2tp_core.c    | 15 +++++++++++++--
- net/l2tp/l2tp_core.h    |  6 +++++-
- net/l2tp/l2tp_eth.c     | 13 ++++---------
- net/l2tp/l2tp_netlink.c | 22 ++++++++++++++--------
- net/l2tp/l2tp_ppp.c     |  6 ++++--
- 5 files changed, 40 insertions(+), 22 deletions(-)
+ net/bluetooth/iso.c | 79 +++++++++++++++++++++++++++++----------------
+ 1 file changed, 51 insertions(+), 28 deletions(-)
 
-diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-index 0cd3e38bf662..6202d9abb29c 100644
---- a/net/l2tp/l2tp_core.c
-+++ b/net/l2tp/l2tp_core.c
-@@ -168,10 +168,13 @@ static void l2tp_tunnel_free(struct l2tp_tunnel *tunnel)
+diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
+index e945bd2b33e5..1f2c6b2df49a 100644
+--- a/net/bluetooth/iso.c
++++ b/net/bluetooth/iso.c
+@@ -1484,7 +1484,7 @@ done:
+ 	return err;
+ }
  
- static void l2tp_session_free(struct l2tp_session *session)
+-static int iso_listen_bis(struct sock *sk)
++static int iso_listen_bis(struct sock *sk, int backlog)
  {
-+	struct module *owner = session->owner;
-+
- 	trace_free_session(session);
- 	if (session->tunnel)
- 		l2tp_tunnel_put(session->tunnel);
- 	kfree_rcu(session, rcu);
-+	module_put(owner);
- }
+ 	struct iso_conn *conn;
+ 	struct hci_conn *hcon;
+@@ -1502,16 +1502,6 @@ static int iso_listen_bis(struct sock *sk)
  
- struct l2tp_tunnel *l2tp_sk_to_tunnel(const struct sock *sk)
-@@ -1784,14 +1787,21 @@ static void l2tp_session_set_header_len(struct l2tp_session *session, int versio
- 	}
- }
+ 	BT_DBG("%pMR -> %pMR (SID 0x%2.2x)", &src, &dst, bc_sid);
  
--struct l2tp_session *l2tp_session_create(int priv_size, struct l2tp_tunnel *tunnel, u32 session_id,
--					 u32 peer_session_id, struct l2tp_session_cfg *cfg)
-+struct l2tp_session *l2tp_session_create(int priv_size,
-+					 struct l2tp_tunnel *tunnel,
-+					 u32 session_id, u32 peer_session_id,
-+					 struct l2tp_session_cfg *cfg,
-+					 struct module *owner)
- {
- 	struct l2tp_session *session;
- 
-+	if (!try_module_get(owner))
-+		return ERR_PTR(-ENODEV);
-+
- 	session = kzalloc(sizeof(*session) + priv_size, GFP_KERNEL);
- 	if (session) {
- 		session->magic = L2TP_SESSION_MAGIC;
-+		session->owner = owner;
- 
- 		session->session_id = session_id;
- 		session->peer_session_id = peer_session_id;
-@@ -1837,6 +1847,7 @@ struct l2tp_session *l2tp_session_create(int priv_size, struct l2tp_tunnel *tunn
- 		return session;
- 	}
- 
-+	module_put(owner);
- 	return ERR_PTR(-ENOMEM);
- }
- EXPORT_SYMBOL_GPL(l2tp_session_create);
-diff --git a/net/l2tp/l2tp_core.h b/net/l2tp/l2tp_core.h
-index 25ae4c25d3ef..3e6fccb27be9 100644
---- a/net/l2tp/l2tp_core.h
-+++ b/net/l2tp/l2tp_core.h
-@@ -18,6 +18,7 @@
- /* Random numbers used for internal consistency checks of tunnel and session structures */
- #define L2TP_SESSION_MAGIC	0x0C04EB7D
- 
-+struct module;
- struct sk_buff;
- 
- struct l2tp_stats {
-@@ -104,6 +105,7 @@ struct l2tp_session {
- 	enum l2tp_pwtype	pwtype;
- 	struct l2tp_stats	stats;
- 	struct work_struct	del_work;
-+	struct module		*owner;		/* pseudowire module owner */
- 
- 	/* Session receive handler for data packets.
- 	 * Each pseudowire implementation should implement this callback in order to
-@@ -185,6 +187,7 @@ struct l2tp_tunnel {
- 
- /* Pseudowire ops callbacks for use with the l2tp genetlink interface */
- struct l2tp_nl_cmd_ops {
-+	struct module *owner;
- 	/* The pseudowire session create callback is responsible for creating a session
- 	 * instance for a specific pseudowire type.
- 	 * It must call l2tp_session_create and l2tp_session_register to register the
-@@ -242,7 +245,8 @@ void l2tp_tunnel_delete(struct l2tp_tunnel *tunnel);
- struct l2tp_session *l2tp_session_create(int priv_size,
- 					 struct l2tp_tunnel *tunnel,
- 					 u32 session_id, u32 peer_session_id,
--					 struct l2tp_session_cfg *cfg);
-+					 struct l2tp_session_cfg *cfg,
-+					 struct module *owner);
- int l2tp_session_register(struct l2tp_session *session,
- 			  struct l2tp_tunnel *tunnel);
- void l2tp_session_delete(struct l2tp_session *session);
-diff --git a/net/l2tp/l2tp_eth.c b/net/l2tp/l2tp_eth.c
-index a4956ef9574c..406031d8925d 100644
---- a/net/l2tp/l2tp_eth.c
-+++ b/net/l2tp/l2tp_eth.c
-@@ -153,13 +153,9 @@ static void l2tp_eth_delete(struct l2tp_session *session)
- 
- 		rtnl_lock();
- 		dev = rtnl_dereference(spriv->dev);
--		if (dev) {
-+		if (dev)
- 			unregister_netdevice(dev);
--			rtnl_unlock();
--			module_put(THIS_MODULE);
--		} else {
--			rtnl_unlock();
--		}
-+		rtnl_unlock();
- 	}
- }
- 
-@@ -244,7 +240,7 @@ static int l2tp_eth_create(struct net *net, struct l2tp_tunnel *tunnel,
- 	}
- 
- 	session = l2tp_session_create(sizeof(*spriv), tunnel, session_id,
--				      peer_session_id, cfg);
-+				      peer_session_id, cfg, THIS_MODULE);
- 	if (IS_ERR(session)) {
- 		rc = PTR_ERR(session);
- 		goto err;
-@@ -303,8 +299,6 @@ static int l2tp_eth_create(struct net *net, struct l2tp_tunnel *tunnel,
- 
- 	l2tp_session_put(session);
- 
--	__module_get(THIS_MODULE);
+-	write_lock(&iso_sk_list.lock);
 -
- 	return 0;
+-	if (__iso_get_sock_listen_by_sid(&src, &dst, bc_sid))
+-		err = -EADDRINUSE;
+-
+-	write_unlock(&iso_sk_list.lock);
+-
+-	if (err)
+-		return err;
+-
+ 	hdev = hci_get_route(&dst, &src, src_type);
+ 	if (!hdev)
+ 		return -EHOSTUNREACH;
+@@ -1519,11 +1509,20 @@ static int iso_listen_bis(struct sock *sk)
+ 	hci_dev_lock(hdev);
+ 	lock_sock(sk);
  
- err_sess_dev:
-@@ -317,6 +311,7 @@ err:
+-	if (sk->sk_state != BT_BOUND || iso_pi(sk)->conn) {
++	if (sk->sk_state != BT_BOUND || iso_pi(sk)->conn ||
++	    sock_flag(sk, SOCK_ZAPPED) || sk->sk_shutdown) {
+ 		err = -EBADFD;
+ 		goto unlock;
+ 	}
+ 
++	read_lock(&iso_sk_list.lock);
++	if (__iso_get_sock_listen_by_sid(&iso_pi(sk)->src, &iso_pi(sk)->dst,
++					 iso_pi(sk)->bc_sid))
++		err = -EADDRINUSE;
++	read_unlock(&iso_sk_list.lock);
++	if (err)
++		goto unlock;
++
+ 	/* Fail if the QoS was set for the other type */
+ 	if (!iso_qos_check_type(&iso_pi(sk)->qos, BT_ISO_QOS_BCAST)) {
+ 		err = -EINVAL;
+@@ -1555,9 +1554,32 @@ static int iso_listen_bis(struct sock *sk)
+ 	}
+ 
+ 	err = iso_chan_add(conn, sk, NULL);
+-	iso_conn_put(conn);
+-	if (err)
++	if (err) {
++		iso_conn_put(conn);
++		hci_conn_drop(hcon);
+ 		goto unlock;
++	}
++
++	write_lock(&iso_sk_list.lock);
++	if (__iso_get_sock_listen_by_sid(&iso_pi(sk)->src, &iso_pi(sk)->dst,
++					 iso_pi(sk)->bc_sid)) {
++		write_unlock(&iso_sk_list.lock);
++		iso_conn_lock(conn);
++		conn->sk = NULL;
++		iso_conn_unlock(conn);
++		iso_pi(sk)->conn = NULL;
++		iso_conn_put(conn);
++		iso_conn_put(conn);
++		hci_conn_drop(hcon);
++		err = -EADDRINUSE;
++		goto unlock;
++	}
++	sk->sk_max_ack_backlog = backlog;
++	sk->sk_ack_backlog = 0;
++	sk->sk_state = BT_LISTEN;
++	write_unlock(&iso_sk_list.lock);
++
++	iso_conn_put(conn);
+ 
+ unlock:
+ 	release_sock(sk);
+@@ -1566,7 +1588,7 @@ unlock:
+ 	return err;
  }
  
- static const struct l2tp_nl_cmd_ops l2tp_eth_nl_cmd_ops = {
-+	.owner		= THIS_MODULE,
- 	.session_create	= l2tp_eth_create,
- 	.session_delete	= l2tp_session_delete,
- };
-diff --git a/net/l2tp/l2tp_netlink.c b/net/l2tp/l2tp_netlink.c
-index a07009d4cb00..3ac777015ad7 100644
---- a/net/l2tp/l2tp_netlink.c
-+++ b/net/l2tp/l2tp_netlink.c
-@@ -536,6 +536,7 @@ static int l2tp_nl_cmd_session_create(struct sk_buff *skb, struct genl_info *inf
- 	int ret = 0;
- 	struct l2tp_tunnel *tunnel;
- 	struct l2tp_session *session;
-+	const struct l2tp_nl_cmd_ops *ops;
- 	struct l2tp_session_cfg cfg = { 0, };
- 	struct net *net = genl_info_net(info);
+-static int iso_listen_cis(struct sock *sk)
++static int iso_listen_cis(struct sock *sk, int backlog)
+ {
+ 	int err = 0;
  
-@@ -634,15 +635,15 @@ static int l2tp_nl_cmd_session_create(struct sk_buff *skb, struct genl_info *inf
- 		genl_lock();
- 	}
- #endif
--	if (!l2tp_nl_cmd_ops[cfg.pw_type] || !l2tp_nl_cmd_ops[cfg.pw_type]->session_create) {
-+	ops = l2tp_nl_cmd_ops[cfg.pw_type];
-+	if (!ops || !ops->session_create || !try_module_get(ops->owner)) {
- 		ret = -EPROTONOSUPPORT;
- 		goto out_tunnel;
- 	}
+@@ -1578,9 +1600,16 @@ static int iso_listen_cis(struct sock *sk)
  
--	ret = l2tp_nl_cmd_ops[cfg.pw_type]->session_create(net, tunnel,
--							   session_id,
--							   peer_session_id,
--							   &cfg);
-+	ret = ops->session_create(net, tunnel, session_id, peer_session_id,
-+				  &cfg);
-+	module_put(ops->owner);
+ 	write_lock(&iso_sk_list.lock);
  
- 	if (ret >= 0) {
- 		session = l2tp_session_get(net, tunnel->sock, tunnel->version,
-@@ -676,9 +677,14 @@ static int l2tp_nl_cmd_session_delete(struct sk_buff *skb, struct genl_info *inf
- 			    session, L2TP_CMD_SESSION_DELETE);
- 
- 	pw_type = session->pwtype;
--	if (pw_type < __L2TP_PWTYPE_MAX)
--		if (l2tp_nl_cmd_ops[pw_type] && l2tp_nl_cmd_ops[pw_type]->session_delete)
--			l2tp_nl_cmd_ops[pw_type]->session_delete(session);
-+	if (pw_type < __L2TP_PWTYPE_MAX) {
-+		const struct l2tp_nl_cmd_ops *ops = l2tp_nl_cmd_ops[pw_type];
-+
-+		if (ops && ops->session_delete && try_module_get(ops->owner)) {
-+			ops->session_delete(session);
-+			module_put(ops->owner);
-+		}
+-	if (__iso_get_sock_listen_by_addr(&iso_pi(sk)->src, &iso_pi(sk)->dst))
++	if (__iso_get_sock_listen_by_addr(&iso_pi(sk)->src, &iso_pi(sk)->dst)) {
+ 		err = -EADDRINUSE;
++		goto unlock;
 +	}
  
- 	l2tp_session_put(session);
++	sk->sk_max_ack_backlog = backlog;
++	sk->sk_ack_backlog = 0;
++	sk->sk_state = BT_LISTEN;
++
++unlock:
+ 	write_unlock(&iso_sk_list.lock);
  
-diff --git a/net/l2tp/l2tp_ppp.c b/net/l2tp/l2tp_ppp.c
-index 4f311d473a64..27cea17cf223 100644
---- a/net/l2tp/l2tp_ppp.c
-+++ b/net/l2tp/l2tp_ppp.c
-@@ -755,7 +755,8 @@ static int pppol2tp_connect(struct socket *sock, struct sockaddr_unsized *userva
+ 	return err;
+@@ -1596,7 +1625,8 @@ static int iso_sock_listen(struct socket *sock, int backlog)
+ 	sock_hold(sk);
+ 	lock_sock(sk);
  
- 		session = l2tp_session_create(sizeof(struct pppol2tp_session),
- 					      tunnel, info.session_id,
--					      info.peer_session_id, &cfg);
-+					      info.peer_session_id, &cfg,
-+					      THIS_MODULE);
- 		if (IS_ERR(session)) {
- 			error = PTR_ERR(session);
- 			goto end;
-@@ -855,7 +856,7 @@ static int pppol2tp_session_create(struct net *net, struct l2tp_tunnel *tunnel,
- 	/* Allocate and initialize a new session context. */
- 	session = l2tp_session_create(sizeof(struct pppol2tp_session),
- 				      tunnel, session_id,
--				      peer_session_id, cfg);
-+				      peer_session_id, cfg, THIS_MODULE);
- 	if (IS_ERR(session)) {
- 		error = PTR_ERR(session);
- 		goto err;
-@@ -1713,6 +1714,7 @@ static const struct pppox_proto pppol2tp_proto = {
- #ifdef CONFIG_L2TP_V3
+-	if (sk->sk_state != BT_BOUND) {
++	if (sk->sk_state != BT_BOUND || sock_flag(sk, SOCK_ZAPPED) ||
++	    sk->sk_shutdown) {
+ 		err = -EBADFD;
+ 		goto done;
+ 	}
+@@ -1607,24 +1637,17 @@ static int iso_sock_listen(struct socket *sock, int backlog)
+ 	}
  
- static const struct l2tp_nl_cmd_ops pppol2tp_nl_cmd_ops = {
-+	.owner		= THIS_MODULE,
- 	.session_create	= pppol2tp_session_create,
- 	.session_delete	= l2tp_session_delete,
- };
+ 	if (!bacmp(&iso_pi(sk)->dst, BDADDR_ANY)) {
+-		err = iso_listen_cis(sk);
++		err = iso_listen_cis(sk, backlog);
+ 	} else {
+ 		/* Drop sock lock to avoid potential
+ 		 * deadlock with the hdev lock.
+ 		 */
+ 		release_sock(sk);
+-		err = iso_listen_bis(sk);
+-		lock_sock(sk);
++		err = iso_listen_bis(sk, backlog);
++		sock_put(sk);
++		return err;
+ 	}
+ 
+-	if (err)
+-		goto done;
+-
+-	sk->sk_max_ack_backlog = backlog;
+-	sk->sk_ack_backlog = 0;
+-
+-	sk->sk_state = BT_LISTEN;
+-
+ done:
+ 	release_sock(sk);
+ 	sock_put(sk);
 -- 
 2.43.0
 
