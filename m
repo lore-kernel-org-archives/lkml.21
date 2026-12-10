@@ -1,96 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796913277;
-	b=VIc7PY1IIO3iiEd5tj9gUZ6zQ/TPxqZ7S+PFX+56QW77KFXrBEH/oicAV2ffjEQmLZF8
-	 YAu3eUSepXhJPQYFqiVDiG9S1UKymFDbpmW7rAZagvMIRit9UtlTsEL8A5Xn3bfQOI4kh
-	 djm8ZdGorVn4B/iSYv/zub6EMc8e3nbq8YRB/iTwfmuGcpU2uU92wV+MggLYDwWbfF+Jp
-	 24largvnBy7pFiM11P0i0OiPaYjq++a7Dyw6wyk9lyOOZ5vmCC7eCa+thZgGgrBHHhagE
-	 0iXl+27zCqWdjAWbMWzrbYjSOdcz8kZMIxDDPrCbdLdIvD3J6PptIRON/qVxqKmhH3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913277;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vkX6Fqj6RReGDyQLjamN9A/XKWs3qywP3X5Hl4CQkO8=;
-	b=rk78iHjBFCoC0k4DNxeOstkDcmvdG+VKCo2UlqbuEBx/sguTW1eNWsAZVCyD3yEXNq3C
-	 9apduNzA1y00bEl1OUP74QPUp0F2pvyfU03JVG/srl9lKUHrv3ZFZ4GFkiBLaWJIr9NlQ
-	 eDlvdAK5xdz7nx0sHFcYsNiFk0848wIA3AJIdMN2VZ+pBQGKaTXP+bxI07QY1lT2uJ015
-	 ua6dgLM0b63jgInigMbtdLD72eCdJ4XTvGGmTslWtezT5UmbpSjOddREOTA82jyM8feY5
-	 YeCfFHH7vz7+o2qZuUqWFkFXSeDVUCq2HL2CqbpHa6/3sLKYaEWS/GUH0nwmJyh4E5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pwcIW5QZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.4
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010004.outbound.protection.outlook.com [52.101.56.4])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796913283;
+	b=GfRQZDCtE7imBf6aOtVBshnh1caNAr5LhVSgxfeC1MXQT6sBfSthEMZ3WUnZ1aHbZm/B
+	 Vla04s4eOS+tx3kZIBKjPdd2aVj8FYMXkkyfQWy88t1/VevrSe2OxtZFCEjR9dV13/nOy
+	 36UTx+kwFSCzLtRyxVxUV56XBtFNL2dQJTnW9kTMg3Y3NhuE8WHXDu5tbpISdh4M28HT6
+	 biaTBstvz0gx+kil92iYT3IQdqerx9iwjIXDvEd79gWJ3KQDcFy9UOTLxl5WdQGeYvewI
+	 h6EEGQQGNC7IyBxlvt5EOhkIDJnvzKzZRGCRqizew8X7CgQz02tmVCHFqIGvrGUxDiQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913283;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=ivTvvDxMdyF8KKVaZSLOc88jOSVhbDNMNFS6nm3Oquw=;
+	b=Svhq2xU8tGD/U8rsBNz21YYbzq7q3av+sVf+rx26BZKYRVH/TRLSyxUNp2ZyMgdanfVo
+	 7PZy0xlXkMAfINMJwYyvECuvTMdJTdH19lq2y8EuKy7xHzBTJt3b1+oPvdVXERsyz6tSF
+	 kfwU7b8wQgEAPMYFg3P6F4NzWwbT3eDfjoW+C5uEt41fmGIwOOqDC6ShE30STMdigtb5n
+	 QU7Oc9xjRpt5LJ8x/XzGEFkp99ir5LZNAGT/OXpgJUDyKTyG6uofasUoWoWCJQFnd2CKw
+	 5GCD5mjL4WUuFm6S2p5hnW0X5Uk3GyZefHQtMpYG9aCI2w+lEtvf40LP5K4BO+G74vg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b="YaL/3RE8";
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F8C606A327;
-	Thu, 10 Dec 2026 14:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F8C606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D979F606A31D;
+	Thu, 10 Dec 2026 14:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D979F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pwcIW5QZ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=E+9kQsHNT6qyDY81XIJcovRt6onFdcqyT6LWr8wzG3F9uujbh0EufwNJQu0eoM7hpxxjYVDxpDsdWa6nvlR9gO3NwTDuZylA7GBFbGyoo2TcT5TcjEU0qEp9uz/rOV+eYkSmR/teoTv80iSKYryRvAC0FxuTB7DJZwoUc178U+SwU48ikHNxsmjWbxKZTnnCPi8J0pznyYW8+x0yN9c79eo3EV7Afh0CXHTYAxIb0PTrCcpvEzbB3gEg83lGpo0pooGT93eNpxcTTLpFIsOLRHtvhdiqDJ54jcWoc81D4oSKCFfsDRd3ZPsJs3fz/GiiS4eXpiNWO7Jk4a51kBY1ug==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vkX6Fqj6RReGDyQLjamN9A/XKWs3qywP3X5Hl4CQkO8=;
- b=Zx19I9uaQEJZrEvHF/et4l75zOUAs3ynA/md8kEyPTjPQCEzlimHOGytaSBPk84mdb5Arpdi3CIMshyF1yuAsltGOua/gNtpQaljXW5mjAEUP1fl2aj/Iha0uIm2WH0tAR8s0Y8Ph6bLQzfUPgJ6GVvuFbjMGntwaY/yBoeiuGFrls1/AlGkGuK/bBBrUjDRF+fi7roi0koZIFy4553N6Lro7O3rF+q9tPErWf1B/pDNmMTv4p5UGpBOh1gCxwVAB8AbnJjZ+ZGjNl+w00j/88vfdvgKejm8pmDCFNhDx9Nrnb5Tk6n3/SUSgNiZ/KsACGkw4PWNTPG8oqmVwsY35Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vkX6Fqj6RReGDyQLjamN9A/XKWs3qywP3X5Hl4CQkO8=;
- b=pwcIW5QZ6d5eph8wsWvX2fyf6STkuXQgUJ6QndWI0pEhtwIWJS/F2ppAijMM9/MjFKa/KRP+3PiWByd0Tkww+GRytlyWHC6lRc3Xu/aR4EN89c/q3yU2XHkz7gyvHxG8J1OYIa4GB/Yo3UVvN0uclloqe7nPy8OkybibRMdQeTSoLzDQfbCnie0m7GXqdCa5ZfSnYD4H3RWzRtGTtK0Nq6PwFdLhfAfQ6SBkZeFqSL10d7iNvFu2F21b0Fiocs1fYCK66PaW3x3o2jSOIft+8AwWpgYZlFugO0qJis89Zz8khnEb1diRaBMjFXVHxbUAILesiKGfx96+Iq4OwZnnSw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by IA1PR12MB8077.namprd12.prod.outlook.com (2603:10b6:208:3f4::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Thu, 10 Dec
- 2026 14:34:30 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
- 14:34:29 +0000
-Date: Thu, 10 Dec 2026 16:34:20 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: james@jamessawyer.co.uk
-Cc: David Ahern <dsahern@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Willem de Bruijn <willemb@google.com>
-Subject: Re: [PATCH net-next v3] ip_tunnel: handle a tunnel MTU below
- IPV6_MIN_MTU like sit
-Message-ID: <20261210143420.GA2213542@shredder>
-References: <20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00@jamessawyer.co.uk>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-ip-tunnel-ipv6-min-mtu-df-v3-1-86f86eed3a00@jamessawyer.co.uk>
-X-ClientProxiedBy: TL2P290CA0028.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::10) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=YaL/3RE8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796913281; x=1828449281;
+  h=from:date:subject:mime-version:content-transfer-encoding:
+   message-id:references:in-reply-to:to:cc;
+  bh=gRfYhiPl9T9QyaUx1w2Jw2LdCGG/PKlkzSdCkUjfzyM=;
+  b=YaL/3RE89BFT/zAmpyMHcm9fB9TYtwCv3LI6DPQKxTTTI1EHXF5PF/dg
+   /daTHKAS1m6kD26/+ATre7HRhxexboTGqkxgZDlNHkfJcBS9cbpAPO9SN
+   +8uXjZTVZZ5faoAGytvmGe1juZg8x9hii44mhNjSpby76LiVKwn3xBazj
+   ZoIyV1lzdzufpcnwVNOtbC5J7yAqODkwHqvhkIgD2FF1VCzXwMyB4O117
+   VxU20gsJN69nuvm0MSp1O2EjUz38EYKp4Cyz3nDr4yhAbqBuhQX7J9sDD
+   ImtTyXFvtEKiuSd4DoQ0+Qv1JsdvRC+K/KBN96sf2dlj7Begnwy2yZAI6
+   g==;
+X-CSE-ConnectionGUID: fw6N5MMVSDqxyLp39ssJUw==
+X-CSE-MsgGUID: EatcGg+xS7W67nD3RU5hEA==
+X-IronPort-AV: E=Sophos;i="6.29,90,1794898800"; 
+   d="scan'208";a="234749625"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:34:40 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
+ chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 10 Dec 2026 07:34:40 -0700
+Received: from [127.0.1.1] (10.10.85.11) by chn-vm-ex04.mchp-main.com
+ (10.10.85.152) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Thu, 10 Dec 2026 07:34:36 -0700
+From: Ariana Lazar <ariana.lazar@microchip.com>
+Date: Thu, 10 Dec 2026 16:34:08 +0200
+Subject: [PATCH v6 4/4] iio: adc: add support for PAC1711
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,133 +74,1361 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|IA1PR12MB8077:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5d7be55b-2a60-4224-9921-08df56cab2ec
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|7416014|376014|22082099003|18002099003|10067099003|261026140227099003|261009223027099003|261102123227099003|261021121427099003|261026121527099003|261028144727099003|261022105027099003|56012099006|11063799006|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	T+zm+ofYAFuaYPtJJJQiVprePNhs8XfuFaY+ceG2BY76r1iPkcXPOuPJDJhY9IadI6RbbAlK/l+q0OmYnTz/uAfrA4sAHgsykelRWeBGa6ywfk/elsZ4UoJRc0dwHdY5CGOcQoq/lL04SuEkFk6W6PB3rSkiQLJ2eAWYhFHPEWQuwUaaMSeWGdGSEPtwnBvBfgAJgaGvyXbbqg5iUmhLapSxec/Fe/do2l9giQYwhhlgug6OsVl/T9iV4x0p9yl7Gsg0rciXZldS/wjfcTczpVOev1GrN3hss0Ymgl3HRxDNF9urLoPuuADg/BIzdrv3hwG04I81N8do4nsg7r2z7T+gfcy94CoXzBjPxOHgsrPcNfaf0i9drEeI9WJkGOAhw7VYnQC86hPaOCb6RNLOxJP4jZhHQC4qFEe/Ijw6cgspHgBJJ2d24/XNG2xrp17M5k4jfr42PTAHMFoA0lKzXhdv3Ho2KRNNn60bOU7eY7ja5Z1Stavb4jHobTTpq3he3XNIdRy68IXtQ8w/AKuU0veActf5TAF1P/vLX0vRIPvQLsmE2wlDQFx85GAuw5sO2J8xlnaFWECCmcZjO6u3FWgsI+vD9AWTWCG41sIUimZexQEfwJV0puzHWmAs8ZxK8Ut0mVHuqpE0WEqqDDsbIKmkvfg92fS2RvOr+f6/ijo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(7416014)(376014)(22082099003)(18002099003)(10067099003)(261026140227099003)(261009223027099003)(261102123227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261022105027099003)(56012099006)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?0dSIowzL7/x4W3PK5Esl7R6KtSow3udD8DpcOU4uqsiwDY5DG1R+PLR7UXU1?=
- =?us-ascii?Q?BoqA4zQZLbD8Ux0rUEF9ZM1edX4e3cl+xPfeH6yEQb2Z0rSvaoZzIaWJK3W2?=
- =?us-ascii?Q?HGJJz7Jbzp0oozzprUhxaHJCiwtGJUec+wYigD1hSHlI9golhCcClCSXpcsn?=
- =?us-ascii?Q?0hnTGnVubGDGJAG0ILP/yydSbGFVj80LK5dvprGl2XKFLqg0r2fwfaQyplHg?=
- =?us-ascii?Q?ArcFhch1fW2XuAkz+DJTKegk+VXGmASPD2V+gC2cs5ZAptd3YJhfCC5L1cop?=
- =?us-ascii?Q?WE4Qpx97FpnrVoE0ZOQU5rr60MCGXJRew8egiEpuXycfzjl8fGZ7DsG9zQyd?=
- =?us-ascii?Q?E7RiI6XhYO+mu3pCK2GyYNlBeHCkXhSJezjQqHC7X1NfKOWErk8TFp9B0vBs?=
- =?us-ascii?Q?JcgpCekzVcjUNBGR+dauS3lPq7QUnTtFc02qwinzbVsEXdw4y3qoXu+X+R1J?=
- =?us-ascii?Q?uNibnpuu6CTXFuJn82Ek473jb+jHBcRu291Nr9Ba0Wzrz/8VHP2IXELizxfn?=
- =?us-ascii?Q?MZihh/4SR5bOAeABL6S+boVrpDiRP7Edrl/1qULi5KWM7GCeb8oH/s05C7QG?=
- =?us-ascii?Q?o2bLSThlI3Nb0s55M+thllWEccdcdhE2+SNH+CbJ/YiYNrM7wrnOZxRDp/ci?=
- =?us-ascii?Q?+AE3x9BnHDPB5ur47BaGL9yRIM2vLIPPjikianCfveUiQMqcX4qFV8laNy1E?=
- =?us-ascii?Q?ccwDHuAL5QoeXf+Q/LVnG10reJf07BDvkvi2XecXElU8G++BzkmZYX/jMoLK?=
- =?us-ascii?Q?SRRFzBsEDoS23v7bBPc+vYljgDS3Qd0ubfnA3t0Gt9t89Lv4jDjMtTHjSSgw?=
- =?us-ascii?Q?LOFcQPrQfndNnZdddWcujb/vTxM2JNXaMUqUJ/+4Bsd/YabXSTz25AZmg3uy?=
- =?us-ascii?Q?Gf+UVYgvwoBW2/JDZXkK8o8dKy/yMPzEzL4QuYsTRkMtbmZYmlJNznKNGwu4?=
- =?us-ascii?Q?TLiiqPUamRXI35e3tn5FjjSY4TvcmHaI4+tGB7c0wR9azQ3n1JUhNwmLYhhF?=
- =?us-ascii?Q?WWCOjZ4CrQBO5MI+Sx6XZai5cLvLSBdr0e250FCjeWhtl9gMU2uVVwOfpDYl?=
- =?us-ascii?Q?3vcH8DR5D1jJdpuK80ybBFFkefhv8fxI6c2TzCwOgv1nP68Av96bKB2Mrllz?=
- =?us-ascii?Q?3ZeOmcBovZgcMAsSyeglhWdGHt/RR9vzA2gzWjoggVcr9Nv5rxbjMujksPs6?=
- =?us-ascii?Q?Bxo9haSTaEDw47Ctq2+i03rlzwzzmn8m9y3FZkm1xeIqXDrC//cREyBTEOBr?=
- =?us-ascii?Q?6r85SyLzp5Ql0sMrizILrinhuSPj7FsvJusCXb56Ry3ef80ClwNW8uaiGzLV?=
- =?us-ascii?Q?ftLyNyQy+lGmak/r4n6N+T/j4kUkB6QyMW4gMu3dKyT0n9xNL5ir8exdPs/r?=
- =?us-ascii?Q?kwv07IvojRN9vqRMHrpeM3gVo09PleHAnXWP74TM6SIUqaDlrBxlNoWfR0vJ?=
- =?us-ascii?Q?C2B1prk2yD3MV0kZai3GaQgRMAjNvSzcni9mVlX6huLJEWVhiZ0rQ+A+BgZH?=
- =?us-ascii?Q?0MTRnYJmzU6r4BgGHyZOP+zS3TtG7wEOqsUIHgxF6JQHtt0AD8UXf8/bbMa9?=
- =?us-ascii?Q?dmbAEL5e/02A3RjtFkF7QtkD5dTfUC39TXEnoUNhfuathY3LWraAIPI2e0tH?=
- =?us-ascii?Q?sSuaAOIhfAfJpOknVdijHygiLfE9YBI3phon7lrCdJuvxD02DsOmmexxvIdS?=
- =?us-ascii?Q?R4LSd2ul2WHA8J0OaH6k+pzAGnqHnFa3TP2c8AZY04AvvQRe?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5d7be55b-2a60-4224-9921-08df56cab2ec
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:34:29.6222
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CCONN0j5huI7+HmnOfHfhkh2nLhCvEakP+kJ0nplt7lbxvk9OigSlnhuOAU+cf21XtpPnIUg1yYWIZmUUEMo7w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8077
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261210-pac1711-v6-4-2be708c1376d@microchip.com>
+References: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+In-Reply-To: <20261210-pac1711-v6-0-2be708c1376d@microchip.com>
+To: Jonathan Cameron <jic23@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
+	David Lechner <dlechner@baylibre.com>, =?utf-8?q?Nuno_S=C3=A1?=
+	<nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+	<conor+dt@kernel.org>
+CC: <linux-iio@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-hwmon@vger.kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Marius Cristea <marius.cristea@microchip.com>,
+	Ariana Lazar <ariana.lazar@microchip.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796913258; l=41342;
+ i=ariana.lazar@microchip.com; s=20250825; h=from:subject:message-id;
+ bh=gRfYhiPl9T9QyaUx1w2Jw2LdCGG/PKlkzSdCkUjfzyM=;
+ b=5yQFM+nrs6vdJEAt+4j9A2bic9JdiwLJq1BFD9usXgpuyMuYZ62cPoVs+Jtj3yFZUr/IOjvji
+ i1PEcvhwmnmCfP4WWJhvGFWPNibfR9t2Z7FueeyZwwDV77WekaaN/e8
+X-Developer-Key: i=ariana.lazar@microchip.com; a=ed25519;
+ pk=jmvf1fSxcnzZmXfITM3L94IwutM+wqA1POQHiYyD6Dk=
 
-On Thu, Dec 10, 2026 at 12:02:31PM +0000, James Sawyer via B4 Relay wrote:
-> From: James Sawyer <james@jamessawyer.co.uk>
-> 
-> When the path MTU to the tunnel peer leaves less than IPV6_MIN_MTU for
-> an IPv6 payload, tnl_update_pmtu() computes an MTU that IPv6 cannot use.
-> __ip6_rt_update_pmtu() ignores it, the rt6 metric update and the Packet
-> Too Big are both skipped because they require mtu >= IPV6_MIN_MTU, and
-> the outer DF stays set, so ip_fragment() drops the encapsulated packet.
-> IPv6 over GRE then silently blackholes every packet larger than the
-> remaining MTU and the sender gets no signal at all.
-> 
-> The underlay path MTU can be lowered to such a value by an ICMP
-> fragmentation-needed message for the tunnel's outer packet. With plain
-> GRE (24 bytes of overhead) any value from 552 to 1303 triggers it; values
-> below 552 are stored locked and iptunnel_xmit() already clears DF then.
-> 
-> sit handles this case in ipip6_tunnel_xmit() by raising the MTU to
-> IPV6_MIN_MTU and clearing DF. Do the same in tnl_update_pmtu() for IPv6
-> payloads, before the MTU is used, so the existing paths behave as in
-> sit: the inner route PMTU becomes 1280, a packet larger than that gets
-> a Packet Too Big (1280), and a packet of 1280 bytes or less is sent with
-> the outer packet fragmented. tnl_update_pmtu() now takes df by
-> reference.
-> 
-> Collect-md tunnels are left unchanged: there df is set only when the
-> tunnel key carries IP_TUNNEL_DONT_FRAGMENT_BIT, which is an explicit
-> request for DF that geneve also honours, so it is not overridden.
-> 
-> This issue was found and the fix written with AI assistance.
-> 
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+This is the iio driver for Microchip PAC1711, PAC1721, PAC1811 and
+PAC1821 single-channel power monitors with accumulator. The PAC1711 and
+PAC1721 devices use 12-bit resolution for voltage and current measurements
+and 24 bits for power calculations, while PAC1811 and PAC1821 have 16-bit
+resolution and use 32 bits for power calculations. The 56-bit accumulator
+register accumulates power (energy) or current (Coulomb counter).
 
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+PAC1711 and PAC1811 measure up to 42V Full-Scale Range, respectively 9V for
+PAC1721 and PAC1821.
 
-[...]
+Signed-off-by: Ariana Lazar <ariana.lazar@microchip.com>
+---
+ MAINTAINERS               |    1 +
+ drivers/iio/adc/Kconfig   |   11 +
+ drivers/iio/adc/Makefile  |    1 +
+ drivers/iio/adc/pac1711.c | 1261 +++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 1274 insertions(+)
 
-> @@ -537,9 +537,14 @@ static int tnl_update_pmtu(struct net_device *dev, struct sk_buff *skb,
->  	pkt_size = skb->len - tunnel_hlen;
->  	pkt_size -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
->  
-> -	if (df) {
-> +	if (*df) {
->  		mtu = dst_mtu(&rt->dst) - (sizeof(struct iphdr) + tunnel_hlen);
->  		mtu -= dev->type == ARPHRD_ETHER ? dev->hard_header_len : 0;
-> +		if (!md && skb->protocol == htons(ETH_P_IPV6) &&
-> +		    mtu < IPV6_MIN_MTU) {
-> +			mtu = IPV6_MIN_MTU;
-> +			*df = 0;
-> +		}
->  	} else {
->  		mtu = skb_valid_dst(skb) ? dst_mtu(skb_dst(skb)) : dev->mtu;
->  	}
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ebba9b0b3f834576b422b96283f9a3cc79405c3a..1b2c69a4456a3e155277b1e8593e618e2862d714 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -17894,6 +17894,7 @@ M:	Ariana Lazar <ariana.lazar@microchip.com>
+ L:	linux-iio@vger.kernel.org
+ S:	Supported
+ F:	Documentation/devicetree/bindings/iio/adc/microchip,pac1711.yaml
++F:	drivers/iio/adc/pac1711.c
+ 
+ MICROCHIP PAC1921 POWER/CURRENT MONITOR DRIVER
+ M:	Matteo Martelli <matteomartelli3@gmail.com>
+diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
+index 415e519ad4eb48c136174e7faf35a1fe6d46d80a..7bc8c7bd5ff52d41f44b87167ae511828692db1f 100644
+--- a/drivers/iio/adc/Kconfig
++++ b/drivers/iio/adc/Kconfig
+@@ -1320,6 +1320,17 @@ config NXP_SAR_ADC
+ 	  This driver can also be built as a module. If so, the module will be
+ 	  called nxp_sar_adc.
+ 
++config PAC1711
++	tristate "Microchip PAC1711 DC current/power monitor with accumulator driver"
++	depends on I2C
++	help
++	  Say yes here to build support for Microchip Technology's PAC1711,
++	  PAC1721, PAC1811 and PAC1821 Single-Channel Power Monitors with
++	  Accumulator.
++
++	  This driver can also be built as a module. If so, the module
++	  will be called pac1711.
++
+ config PAC1921
+ 	tristate "Microchip Technology PAC1921 driver"
+ 	depends on I2C
+diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
+index dcec0abb03b73b994382d7de335670f4cf2d14b3..33487568f0c138033a482ac9b01b274790d1e469 100644
+--- a/drivers/iio/adc/Makefile
++++ b/drivers/iio/adc/Makefile
+@@ -114,6 +114,7 @@ obj-$(CONFIG_NAU7802) += nau7802.o
+ obj-$(CONFIG_NCT7201) += nct7201.o
+ obj-$(CONFIG_NPCM_ADC) += npcm_adc.o
+ obj-$(CONFIG_NXP_SAR_ADC) += nxp-sar-adc.o
++obj-$(CONFIG_PAC1711) += pac1711.o
+ obj-$(CONFIG_PAC1921) += pac1921.o
+ obj-$(CONFIG_PAC1934) += pac1934.o
+ obj-$(CONFIG_PALMAS_GPADC) += palmas_gpadc.o
+diff --git a/drivers/iio/adc/pac1711.c b/drivers/iio/adc/pac1711.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..162432724ff4af5c5e421dcee777f8005286281c
+--- /dev/null
++++ b/drivers/iio/adc/pac1711.c
+@@ -0,0 +1,1261 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * IIO driver for PAC1711 DC current/power monitor with accumulator
++ *
++ * Copyright (C) 2026 Microchip Technology Inc. and its subsidiaries
++ *
++ * Author: Ariana Lazar <ariana.lazar@microchip.com>
++ *
++ * Datasheet links:
++ * [PAC1711]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/PAC1711-Data-Sheet-DS20007058.pdf
++ * [PAC1721]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/PAC1721-Single-Channel-Power-Monitor-with-Accumulator-DS20007088.pdf
++ * [PAC1811]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/PAC1811-Data-Sheet-DS20007066.pdf
++ * [PAC1821]: https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/PAC1821-Data-Sheet-DS20007097.pdf
++ */
++#include <linux/array_size.h>
++#include <linux/bitops.h>
++#include <linux/bits.h>
++#include <linux/bitfield.h>
++#include <linux/cleanup.h>
++#include <linux/delay.h>
++#include <linux/dev_printk.h>
++#include <linux/i2c.h>
++#include <linux/jiffies.h>
++#include <linux/limits.h>
++#include <linux/module.h>
++#include <linux/math64.h>
++#include <linux/minmax.h>
++#include <linux/mutex.h>
++#include <linux/overflow.h>
++#include <linux/property.h>
++#include <linux/regulator/consumer.h>
++#include <linux/time.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
++#include <linux/units.h>
++#include <linux/workqueue.h>
++
++#include <linux/iio/iio.h>
++
++/*
++ * Maximum accumulation time should be 1,165 hours at 1,024 sps
++ * till PAC1711 accumulation registers starts to saturate
++ */
++#define PAC1711_MAX_RFSH_LIMIT_MS	(60 * MSEC_PER_SEC)
++
++/* 50msec is the timeout for validity of the cached registers */
++#define PAC1711_MIN_POLLING_TIME_MS	50
++
++/* Maximum time needed at initialization after VDD is applied. */
++#define PAC1711_POWERUP_TIME_MS	20
++
++/* VBUS full-scale ranges, expressed in millivolts. */
++#define PAC1711_VBUS_FSR_mV		(42 * MILLI)
++#define PAC1721_VBUS_FSR_mV		(9 * MILLI)
++
++/* VSENSE FSR: 100mV and 50mV */
++#define PAC1711_VSENSE_FSR_uV		(100 * MILLI)
++#define PAC1711_VSENSE_FSR_HALF_uV	(50 * MILLI)
++
++/* Convert the full-scale ranges to microvolts for firmware range matching. */
++#define PAC1711_VBUS_FSR_uV		(PAC1711_VBUS_FSR_mV * MILLI)
++#define PAC1711_VBUS_FSR_HALF_uV	((PAC1711_VBUS_FSR_mV / 2) * MILLI)
++#define PAC1721_VBUS_FSR_uV		(PAC1721_VBUS_FSR_mV * MILLI)
++#define PAC1721_VBUS_FSR_HALF_uV	((PAC1721_VBUS_FSR_mV / 2) * MILLI)
++
++/*
++ * Dividing this by shunt resistor defined as device tree property in micro ohms
++ * gives full-scale power in mW.
++ */
++#define PAC1711_PWR_FSR_mW		((u64)PAC1711_VBUS_FSR_mV * PAC1711_VSENSE_FSR_uV)
++#define PAC1721_PWR_FSR_mW		((u64)PAC1721_VBUS_FSR_mV * PAC1711_VSENSE_FSR_uV)
++
++/* I2C address map */
++#define PAC1711_REFRESH_REG_ADDR	0x00
++
++/* Writable register, but needs refresh */
++#define PAC1711_CTRL_REG_ADDR		0x01
++#define PAC1711_CTRL_SAMPLE_MODE_MASK		GENMASK(15, 12)
++#define PAC1711_CTRL_ACC_MODE_MASK		GENMASK(3, 2)
++#define PAC1711_ACC_COUNT_REG_ADDR	0x02
++#define PAC1711_VACC_REG_ADDR		0x03
++#define PAC1711_VBUS_REG_ADDR		0x04
++#define PAC1711_VSENSE_REG_ADDR		0x05
++#define PAC1711_VPOWER_REG_ADDR		0x08
++
++/* Saves the settings that were active prior to the most recent refresh (any) command */
++#define PAC1711_CTRL_LAT_REG_ADDR	0x0F
++#define PAC1711_NEG_PWR_FSR_REG_ADDR	0x13
++#define PAC1711_NEG_PWR_FSR_VS_MASK		GENMASK(3, 2)
++#define PAC1711_NEG_PWR_FSR_VB_MASK		GENMASK(1, 0)
++#define PAC1711_SLOW_REG_ADDR		0x16
++
++/* Read-only register which stores currently active settings. */
++#define PAC1711_CTRL_ACT_REG_ADDR	0x17
++
++#define PAC1711_PID_REG_ADDR		0xFD
++
++/* Dimension of each register in bytes */
++#define PAC1711_ACC_REG_LEN		4
++#define PAC1711_VACC_REG_LEN		7
++#define PAC1711_VBUS_SENSE_REG_LEN	2
++
++/*
++ * The sum of the measurement registers' dimensions in bytes - from ACC_COUNT to
++ * VPOWER in datasheet register description.
++ */
++#define PAC1711_MEAS_REG_SNAPSHOT_LEN	23
++
++#define PAC1711_PRODUCT_ID_1711		0x80
++#define PAC1711_PRODUCT_ID_1721		0x81
++#define PAC1711_PRODUCT_ID_1811		0x84
++#define PAC1711_PRODUCT_ID_1821		0x85
++
++enum {
++	PAC1711_ACCMODE_VPOWER = 0,
++	PAC1711_ACCMODE_VSENSE = 1,
++};
++
++enum {
++	PAC1711_FULL_RANGE_UNIPOLAR = 0,
++	PAC1711_FULL_RANGE_BIPOLAR = 1,
++	PAC1711_HALF_RANGE_BIPOLAR = 2,
++};
++
++enum {
++	PAC1711_VOLTAGE_RANGE_IDX = 0,
++	PAC1721_VOLTAGE_RANGE_IDX = 1,
++};
++
++static const char * const pac1711_acc_sources[] = {
++	[PAC1711_ACCMODE_VPOWER] = "energy",
++	[PAC1711_ACCMODE_VSENSE] = "charge",
++};
++
++static const int pac1711_vbus_range_tbl[2][3][2] = {
++	[PAC1711_VOLTAGE_RANGE_IDX] = {
++		[PAC1711_FULL_RANGE_UNIPOLAR] = {
++			0,
++			PAC1711_VBUS_FSR_uV,
++		},
++		[PAC1711_FULL_RANGE_BIPOLAR] = {
++			-(int)PAC1711_VBUS_FSR_uV,
++			PAC1711_VBUS_FSR_uV,
++		},
++		[PAC1711_HALF_RANGE_BIPOLAR] = {
++			-(int)PAC1711_VBUS_FSR_HALF_uV,
++			PAC1711_VBUS_FSR_HALF_uV,
++		},
++	},
++	[PAC1721_VOLTAGE_RANGE_IDX] = {
++		[PAC1711_FULL_RANGE_UNIPOLAR] = {
++			0,
++			PAC1721_VBUS_FSR_uV,
++		},
++		[PAC1711_FULL_RANGE_BIPOLAR] = {
++			-(int)PAC1721_VBUS_FSR_uV,
++			PAC1721_VBUS_FSR_uV,
++		},
++		[PAC1711_HALF_RANGE_BIPOLAR] = {
++			-(int)PAC1721_VBUS_FSR_HALF_uV,
++			PAC1721_VBUS_FSR_HALF_uV,
++		},
++	},
++};
++
++static const int pac1711_vsense_range_tbl[3][2] = {
++	[PAC1711_FULL_RANGE_UNIPOLAR] = {
++		0,
++		PAC1711_VSENSE_FSR_uV,
++	},
++	[PAC1711_FULL_RANGE_BIPOLAR] = {
++		-(int)PAC1711_VSENSE_FSR_uV,
++		PAC1711_VSENSE_FSR_uV,
++	},
++	[PAC1711_HALF_RANGE_BIPOLAR] = {
++		-(int)PAC1711_VSENSE_FSR_HALF_uV,
++		PAC1711_VSENSE_FSR_HALF_uV,
++	},
++};
++
++/* Sampling mode encodings from the CONTROL register. */
++enum {
++	PAC1711_SAMP_8192SPS = 0,
++	PAC1711_SAMP_4096SPS = 1,
++	PAC1711_SAMP_1024SPS = 2,
++	PAC1711_SAMP_256SPS = 3,
++	PAC1711_SAMP_64SPS = 4,
++	PAC1711_SAMP_8SPS = 5,
++};
++
++static const int pac1711_samp_rate_map_tbl[] = {
++	[PAC1711_SAMP_8192SPS] = 8192,
++	[PAC1711_SAMP_4096SPS] = 4096,
++	[PAC1711_SAMP_1024SPS] = 1024, /* Default */
++	[PAC1711_SAMP_256SPS] = 256,
++	[PAC1711_SAMP_64SPS] = 64,
++	[PAC1711_SAMP_8SPS] = 8,
++};
++
++/* Number of right shifts that divide VACC by the sample rate. */
++static const unsigned int pac1711_shift_map_tbl[] = {
++	[PAC1711_SAMP_8192SPS] = 13,
++	[PAC1711_SAMP_4096SPS] = 12,
++	[PAC1711_SAMP_1024SPS] = 10,
++	[PAC1711_SAMP_256SPS] = 8,
++	[PAC1711_SAMP_64SPS] = 6,
++	[PAC1711_SAMP_8SPS] = 3,
++};
++
++/**
++ * struct pac1711_features - features of a pac1711 instance
++ * @power_fsr_mW_uOhm: Scale formula for displaying power measurements in mW
++ * @name: chip's name
++ * @voltage_millivolts_max: Scale maximum for millivolts
++ * @voltage_range_idx: Voltage range based on part number
++ * @has_16bit_resolution: true if device is part of the PAC18x1 family
++ */
++struct pac1711_features {
++	u64 power_fsr_mW_uOhm;
++	const char *name;
++	int voltage_millivolts_max;
++	u8 voltage_range_idx;
++	bool has_16bit_resolution;
++};
++
++static const struct pac1711_features pac1711_chip_features = {
++	.name = "pac1711",
++	.has_16bit_resolution = false,
++	.voltage_range_idx = PAC1711_VOLTAGE_RANGE_IDX,
++	.power_fsr_mW_uOhm = PAC1711_PWR_FSR_mW,
++	.voltage_millivolts_max = PAC1711_VBUS_FSR_mV,
++};
++
++static const struct pac1711_features pac1721_chip_features = {
++	.name = "pac1721",
++	.has_16bit_resolution = false,
++	.voltage_range_idx = PAC1721_VOLTAGE_RANGE_IDX,
++	.power_fsr_mW_uOhm = PAC1721_PWR_FSR_mW,
++	.voltage_millivolts_max = PAC1721_VBUS_FSR_mV,
++};
++
++static const struct pac1711_features pac1811_chip_features = {
++	.name = "pac1811",
++	.has_16bit_resolution = true,
++	.voltage_range_idx = PAC1711_VOLTAGE_RANGE_IDX,
++	.power_fsr_mW_uOhm = PAC1711_PWR_FSR_mW,
++	.voltage_millivolts_max = PAC1711_VBUS_FSR_mV,
++};
++
++static const struct pac1711_features pac1821_chip_features = {
++	.name = "pac1821",
++	.has_16bit_resolution = true,
++	.voltage_range_idx = PAC1721_VOLTAGE_RANGE_IDX,
++	.power_fsr_mW_uOhm = PAC1721_PWR_FSR_mW,
++	.voltage_millivolts_max = PAC1721_VBUS_FSR_mV,
++};
++
++/**
++ * struct pac1711_reg_data - data from the registers
++ * @acc_val:		integrated energy or charge, accumulated across snapshots
++ * @vpower:		vpower registers
++ * @jiffies_tstamp:	timestamp
++ * @vsense:		vsense registers
++ * @vbus:		vbus registers
++ * @ctrl_lat_reg:	the ctrl_lat register
++ * @meas_regs:		snapshot of raw measurements registers
++ */
++struct pac1711_reg_data {
++	s64		acc_val;
++	s64		vpower;
++	unsigned long	jiffies_tstamp;
++	s32		vsense;
++	s32		vbus;
++	u16		ctrl_lat_reg;
++	u8		meas_regs[PAC1711_MEAS_REG_SNAPSHOT_LEN];
++};
++
++/**
++ * struct pac1711_chip_info - information about the chip
++ * @chip_reg_data:		measurement/control/accumulator output device registers
++ * @features:			device features pointer
++ * @client:			the I2C client attached to the device
++ * @work_chip_refresh:		work queue used for refresh commands
++ * @lock:			synchronize access to driver's state members
++ * @shunt:			shunt resistor value
++ * @vbus_mode:			Full Scale Range (FSR) mode for VBus
++ * @vsense_mode:		Full Scale Range (FSR) mode for VSense
++ * @accumulation_mode:		accumulation mode for hardware accumulator
++ * @sample_rate_idx:		sampling frequency index
++ * @enable_acc:			true means that accumulation channel is enabled
++ * @snapshot_is_read:		false while the registers latched by the last refresh were not read
++ */
++struct pac1711_chip_info {
++	struct pac1711_reg_data		chip_reg_data;
++	const struct pac1711_features	*features;
++	struct i2c_client		*client;
++	struct delayed_work		work_chip_refresh;
++	/* Prevents concurrent writes into control, voltage measurement or accumulator registers. */
++	struct mutex			lock;
++	u32				shunt;
++	u8				vbus_mode;
++	u8				vsense_mode;
++	u8				accumulation_mode;
++	u8				sample_rate_idx;
++	bool				enable_acc;
++	bool				snapshot_is_read;
++};
++
++static u32 pac1711_compute_wait_time_us(unsigned int sample_rate)
++{
++	/* Return the post-refresh wait in microseconds. */
++	return 1024 * USEC_PER_MSEC / sample_rate;
++}
++
++static void pac1711_update_tstamp(struct pac1711_chip_info *info)
++{
++	/* The next read will refresh the registers. */
++	info->chip_reg_data.jiffies_tstamp =
++		jiffies - msecs_to_jiffies(PAC1711_MIN_POLLING_TIME_MS) - 1;
++}
++
++static bool pac1711_is_bipolar(const struct pac1711_chip_info *info)
++{
++	if (info->accumulation_mode == PAC1711_ACCMODE_VPOWER)
++		return info->vbus_mode != PAC1711_FULL_RANGE_UNIPOLAR ||
++		       info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR;
++
++	return info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR;
++}
++
++static int pac1711_update_acc(struct pac1711_chip_info *info, const u8 *p)
++{
++	struct device *dev = &info->client->dev;
++	u16 sample_mode;
++	s64 vacc, inc;
++
++	if (!info->enable_acc)
++		return 0;
++
++	vacc = get_unaligned_be56(p);
++	if (pac1711_is_bipolar(info))
++		vacc = sign_extend64(vacc, 55);
++
++	sample_mode = FIELD_GET(PAC1711_CTRL_SAMPLE_MODE_MASK, info->chip_reg_data.ctrl_lat_reg);
++	if (sample_mode > PAC1711_SAMP_8SPS) {
++		dev_err(dev, "invalid sample mode %u in latched control register\n", sample_mode);
++		return -EINVAL;
++	}
++
++	inc = vacc >> pac1711_shift_map_tbl[sample_mode];
++
++	/* Handle 64-bit overflow by saturating at limits. */
++	if (!check_add_overflow(info->chip_reg_data.acc_val, inc,
++				&info->chip_reg_data.acc_val))
++		return 0;
++
++	if (inc < 0)
++		info->chip_reg_data.acc_val = S64_MIN;
++	else
++		info->chip_reg_data.acc_val = S64_MAX;
++
++	dev_err(dev, "accumulator overflow, value saturated\n");
++
++	return 0;
++}
++
++static int pac1711_read_regs(struct pac1711_chip_info *info)
++{
++	struct i2c_client *client = info->client;
++	struct device *dev = &client->dev;
++	u8 *offset_reg_data_p;
++	int ret;
++
++	ret = i2c_smbus_read_word_swapped(client, PAC1711_CTRL_LAT_REG_ADDR);
++	if (ret < 0) {
++		dev_err(dev, "cannot read latched control register\n");
++		return ret;
++	}
++
++	info->chip_reg_data.ctrl_lat_reg = ret;
++
++	ret = i2c_smbus_read_i2c_block_data(client, PAC1711_ACC_COUNT_REG_ADDR,
++					    PAC1711_MEAS_REG_SNAPSHOT_LEN,
++					    info->chip_reg_data.meas_regs);
++	if (ret < 0)
++		return ret;
++
++	if (ret != PAC1711_MEAS_REG_SNAPSHOT_LEN) {
++		dev_err(dev, "cannot read measurement registers\n");
++		return -EIO;
++	}
++
++	offset_reg_data_p = &info->chip_reg_data.meas_regs[PAC1711_ACC_REG_LEN];
++
++	ret = pac1711_update_acc(info, offset_reg_data_p);
++	if (ret < 0)
++		return ret;
++
++	offset_reg_data_p += PAC1711_VACC_REG_LEN;
++
++	/* VBUS */
++	info->chip_reg_data.vbus = get_unaligned_be16(offset_reg_data_p);
++
++	if (info->vbus_mode != PAC1711_FULL_RANGE_UNIPOLAR)
++		info->chip_reg_data.vbus = sign_extend32(info->chip_reg_data.vbus, 15);
++
++	offset_reg_data_p += PAC1711_VBUS_SENSE_REG_LEN;
++
++	/* VSENSE */
++	info->chip_reg_data.vsense = get_unaligned_be16(offset_reg_data_p);
++
++	if (info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR)
++		info->chip_reg_data.vsense = sign_extend32(info->chip_reg_data.vsense, 15);
++
++	/* Skip VBUS_AVG and VSENSE_AVG registers */
++	offset_reg_data_p += PAC1711_VBUS_SENSE_REG_LEN * 3;
++
++	/* VPOWER */
++	info->chip_reg_data.vpower = get_unaligned_be32(offset_reg_data_p);
++
++	if (info->vbus_mode != PAC1711_FULL_RANGE_UNIPOLAR ||
++	    info->vsense_mode != PAC1711_FULL_RANGE_UNIPOLAR)
++		info->chip_reg_data.vpower = sign_extend64(info->chip_reg_data.vpower, 31);
++
++	/* Register data retrieval timestamp */
++	info->chip_reg_data.jiffies_tstamp = jiffies;
++	info->snapshot_is_read = true;
++
++	return 0;
++}
++
++/*
++ * The refresh overwrites the latched registers. If a previous snapshot was not read
++ * (I2C error), read it first so that its accumulated value is not lost.
++ */
++static int pac1711_send_refresh(struct pac1711_chip_info *info, u32 wait_time_us)
++{
++	struct i2c_client *client = info->client;
++	int ret;
++
++	if (!info->snapshot_is_read) {
++		ret = pac1711_read_regs(info);
++		if (ret < 0)
++			return ret;
++	}
++
++	ret = i2c_smbus_write_byte(client, PAC1711_REFRESH_REG_ADDR);
++	if (ret < 0) {
++		dev_err(&client->dev, "cannot send refresh command (0x%02X)\n",
++			PAC1711_REFRESH_REG_ADDR);
++		return ret;
++	}
++
++	info->snapshot_is_read = false;
++	fsleep(wait_time_us);
++
++	return 0;
++}
++
++static int pac1711_reg_snapshot(struct pac1711_chip_info *info, bool *refreshed)
++{
++	u32 sample_rate;
++	int ret;
++
++	if (refreshed)
++		*refreshed = false;
++
++	if (!time_after(jiffies, info->chip_reg_data.jiffies_tstamp +
++					msecs_to_jiffies(PAC1711_MIN_POLLING_TIME_MS)))
++		return 0;
++
++	sample_rate = pac1711_samp_rate_map_tbl[info->sample_rate_idx];
++	ret = pac1711_send_refresh(info, pac1711_compute_wait_time_us(sample_rate));
++	if (ret < 0)
++		return ret;
++
++	ret = pac1711_read_regs(info);
++	if (ret < 0)
++		return ret;
++
++	if (refreshed)
++		*refreshed = true;
++
++	return 0;
++}
++
++static int pac1711_retrieve_data(struct pac1711_chip_info *info)
++{
++	bool refreshed = false;
++	int ret;
++
++	/* Restart the periodic refresh timer after a hardware refresh. */
++	ret = pac1711_reg_snapshot(info, &refreshed);
++	if (ret < 0)
++		return ret;
++
++	if (refreshed)
++		mod_delayed_work(system_percpu_wq, &info->work_chip_refresh,
++				 msecs_to_jiffies(PAC1711_MAX_RFSH_LIMIT_MS));
++
++	return 0;
++}
++
++static int pac1711_get_samp_rate_idx(u32 new_samp_rate)
++{
++	for (unsigned int cnt = 0; cnt < ARRAY_SIZE(pac1711_samp_rate_map_tbl); cnt++)
++		if (new_samp_rate == pac1711_samp_rate_map_tbl[cnt])
++			return cnt;
++
++	return -EINVAL;
++}
++
++static int pac1711_reset_accumulator(struct pac1711_chip_info *info)
++{
++	u32 sample_rate = pac1711_samp_rate_map_tbl[info->sample_rate_idx];
++	int ret;
++
++	ret = pac1711_send_refresh(info, pac1711_compute_wait_time_us(sample_rate));
++	if (ret < 0)
++		return ret;
++
++	info->snapshot_is_read = true;
++	info->chip_reg_data.acc_val = 0;
++	pac1711_update_tstamp(info);
++
++	return 0;
++}
++
++static int pac1711_set_acc_enable(struct pac1711_chip_info *info, int val)
++{
++	struct device *dev = &info->client->dev;
++	int ret;
++
++	if (val != 0 && val != 1)
++		return -EINVAL;
++
++	guard(mutex)(&info->lock);
++
++	if (val == info->enable_acc)
++		return 0;
++
++	/*
++	 * Force a hardware refresh to zero out the internal accumulators
++	 * and start a new measurement window, as the chip accumulates
++	 * continuously in the background.
++	 */
++	if (val) {
++		ret = pac1711_reset_accumulator(info);
++		if (ret < 0) {
++			dev_err(dev, "failed to reset accumulator: %d\n", ret);
++			return ret;
++		}
++	} else {
++		info->chip_reg_data.acc_val = 0;
++	}
++
++	info->enable_acc = val;
++
++	return 0;
++}
++
++static ssize_t pac1711_read_shunt_resistor(struct iio_dev *indio_dev, uintptr_t private,
++					   const struct iio_chan_spec *ch, char *buf)
++{
++	struct pac1711_chip_info *info = iio_priv(indio_dev);
++	int vals[2];
++
++	guard(mutex)(&info->lock);
++
++	vals[0] = info->shunt;
++	vals[1] = MICRO;
++
++	return iio_format_value(buf, IIO_VAL_FRACTIONAL, ARRAY_SIZE(vals), vals);
++}
++
++static ssize_t pac1711_write_shunt_resistor(struct iio_dev *indio_dev, uintptr_t private,
++					    const struct iio_chan_spec *ch, const char *buf,
++					    size_t len)
++{
++	struct pac1711_chip_info *info = iio_priv(indio_dev);
++	int ret, val, val_fract;
++	u64 sh_val_uohm;
++
++	ret = iio_str_to_fixpoint(buf, MICRO / 10, &val, &val_fract);
++	if (ret < 0)
++		return ret;
++
++	if (val < 0 || val_fract < 0)
++		return -EINVAL;
++
++	sh_val_uohm = (u64)val * MICRO + val_fract;
++	if (!sh_val_uohm || sh_val_uohm > INT_MAX)
++		return -EINVAL;
++
++	guard(mutex)(&info->lock);
++
++	if (info->shunt == sh_val_uohm)
++		return len;
++
++	info->shunt = sh_val_uohm;
++
++	return len;
++}
++
++static const struct iio_chan_spec_ext_info pac1711_ext_info[] = {
++	{
++		.name = "in_shunt_resistor",
++		.read = pac1711_read_shunt_resistor,
++		.write = pac1711_write_shunt_resistor,
++		.shared = IIO_SHARED_BY_ALL,
++	},
++	{ }
++};
++
++#define PAC1711_VBUS_CHANNEL(_index, _address) {				\
++	.type = IIO_VOLTAGE,							\
++	.address = (_address),							\
++	.indexed = 1,								\
++	.channel = (_index),							\
++	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |				\
++			      BIT(IIO_CHAN_INFO_SCALE),				\
++	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),		\
++	.info_mask_shared_by_all_available = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
++	.ext_info = pac1711_ext_info,						\
++}
++
++#define PAC1711_VSENSE_CHANNEL(_index, _address) {				\
++	.type = IIO_CURRENT,							\
++	.address = (_address),							\
++	.indexed = 1,								\
++	.channel = (_index),							\
++	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |				\
++			      BIT(IIO_CHAN_INFO_SCALE),				\
++	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),		\
++	.info_mask_shared_by_all_available = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
++	.ext_info = pac1711_ext_info,						\
++}
++
++#define PAC1711_VPOWER_CHANNEL(_index, _address) {				\
++	.type = IIO_POWER,							\
++	.address = (_address),							\
++	.indexed = 1,								\
++	.channel = (_index),							\
++	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |				\
++			      BIT(IIO_CHAN_INFO_SCALE),				\
++	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),		\
++	.info_mask_shared_by_all_available = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
++	.ext_info = pac1711_ext_info,						\
++}
++
++#define PAC1711_ACC_CHANNEL(_index, _address, _type) {				\
++	.type = (_type),							\
++	.address = (_address),							\
++	.indexed = 1,								\
++	.channel = (_index),							\
++	.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |				\
++			      BIT(IIO_CHAN_INFO_SCALE) |			\
++			      BIT(IIO_CHAN_INFO_ENABLE),			\
++	.info_mask_shared_by_all = BIT(IIO_CHAN_INFO_SAMP_FREQ),		\
++	.info_mask_shared_by_all_available = BIT(IIO_CHAN_INFO_SAMP_FREQ),	\
++	.ext_info = pac1711_ext_info,						\
++}
++
++/*
++ * Nominal scale: fsr / (divisor * 2^resolution), in mW, J or mC.
++ * The resolution is 12/16 bits for charge, 24/32 for energy and 32 for
++ * the left-aligned power register. Subtract sign bit for each bipolar input.
++ *
++ * Sysfs prints scale with nine decimals. To retain precision:
++ *   scale_nano = (fsr * NANO / divisor) >> shift
++ *   reported_raw = raw >> (resolution - shift)
++ *
++ * Shifting both values compensates: reported_raw * scale is approximately
++ * raw * nominal_scale. The raw value loses its least significant bits.
++ */
++static int pac1711_get_nano_shift(struct pac1711_chip_info *info,
++				  const struct iio_chan_spec *chan, u64 *scale,
++				  unsigned int *raw_shift)
++{
++	u64 fsr, divisor, nano;
++	int bits, shift;
++
++	divisor = info->shunt;
++	switch (chan->type) {
++	case IIO_POWER:
++		fsr = info->features->power_fsr_mW_uOhm;
++		bits = 32;
++		break;
++	case IIO_ENERGY:
++		fsr = info->features->power_fsr_mW_uOhm;
++		divisor *= MILLI;
++		bits = info->features->has_16bit_resolution ? 32 : 24;
++		break;
++	case IIO_CHARGE:
++		fsr = PAC1711_VSENSE_FSR_uV * MILLI;
++		bits = info->features->has_16bit_resolution ? 16 : 12;
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	if (info->vsense_mode == PAC1711_FULL_RANGE_BIPOLAR)
++		bits--;
++
++	if (chan->type != IIO_CHARGE && info->vbus_mode == PAC1711_FULL_RANGE_BIPOLAR)
++		bits--;
++
++	/* Retain scale precision. Split the resolution shift between the scale and raw value. */
++	nano = div64_u64(fsr * NANO, divisor);
++	shift = clamp(fls64(nano) - fls64(100000), 0, bits);
++
++	*scale = nano >> shift;
++	*raw_shift = bits - shift;
++
++	return 0;
++}
++
++static int pac1711_read_value(struct pac1711_chip_info *info, const struct iio_chan_spec *chan,
++			      int *val, int *val2)
++{
++	unsigned int raw_shift;
++	u64 scale;
++	s64 raw;
++	int ret;
++
++	guard(mutex)(&info->lock);
++
++	ret = pac1711_retrieve_data(info);
++	if (ret < 0)
++		return ret;
++
++	switch (chan->type) {
++	case IIO_VOLTAGE:
++		*val = info->chip_reg_data.vbus;
++		return IIO_VAL_INT;
++	case IIO_CURRENT:
++		*val = info->chip_reg_data.vsense;
++		return IIO_VAL_INT;
++	case IIO_POWER:
++	case IIO_ENERGY:
++	case IIO_CHARGE:
++		ret = pac1711_get_nano_shift(info, chan, &scale, &raw_shift);
++		if (ret < 0)
++			return ret;
++
++		if (chan->type == IIO_POWER)
++			raw = info->chip_reg_data.vpower;
++		else
++			raw = info->chip_reg_data.acc_val;
++
++		iio_val_s64_decompose(raw >> raw_shift, val, val2);
++		return IIO_VAL_INT_64;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int pac1711_read_scale(struct pac1711_chip_info *info, const struct iio_chan_spec *chan,
++			      int *val, int *val2)
++{
++	unsigned int raw_shift;
++	unsigned int bits;
++	u64 nano;
++	u32 rem;
++	int ret;
++
++	guard(mutex)(&info->lock);
++
++	switch (chan->address) {
++	case PAC1711_VBUS_REG_ADDR:
++		*val = info->features->voltage_millivolts_max;
++		*val2 = (info->vbus_mode == PAC1711_FULL_RANGE_BIPOLAR) ? 15 : 16;
++		return IIO_VAL_FRACTIONAL_LOG2;
++	case PAC1711_VSENSE_REG_ADDR:
++		bits = 16;
++		if (info->vsense_mode == PAC1711_FULL_RANGE_BIPOLAR)
++			bits--;
++
++		/* Scale in mA: FSR(uV) * MILLI / (shunt(uOhm) * 2^bits). */
++		nano = div64_u64((u64)PAC1711_VSENSE_FSR_uV * MILLI * NANO,
++				 (u64)info->shunt << bits);
++
++		*val = div_u64_rem(nano, NANO, &rem);
++		*val2 = rem;
++		return IIO_VAL_INT_PLUS_NANO;
++	case PAC1711_VPOWER_REG_ADDR:
++	case PAC1711_VACC_REG_ADDR:
++		ret = pac1711_get_nano_shift(info, chan, &nano, &raw_shift);
++		if (ret < 0)
++			return ret;
++
++		*val = div_u64_rem(nano, NANO, &rem);
++		*val2 = rem;
++		return IIO_VAL_INT_PLUS_NANO;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int pac1711_read_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
++			    int *val, int *val2, long mask)
++{
++	struct pac1711_chip_info *info = iio_priv(indio_dev);
++
++	switch (mask) {
++	case IIO_CHAN_INFO_RAW:
++		return pac1711_read_value(info, chan, val, val2);
++	case IIO_CHAN_INFO_SCALE:
++		return pac1711_read_scale(info, chan, val, val2);
++	case IIO_CHAN_INFO_SAMP_FREQ: {
++		guard(mutex)(&info->lock);
++
++		*val = pac1711_samp_rate_map_tbl[info->sample_rate_idx];
++		return IIO_VAL_INT;
++	}
++	case IIO_CHAN_INFO_ENABLE: {
++		guard(mutex)(&info->lock);
++
++		*val = info->enable_acc;
++		return IIO_VAL_INT;
++	}
++	default:
++		return -EINVAL;
++	}
++}
++
++static int pac1711_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
++			     int val, int val2, long mask)
++{
++	struct pac1711_chip_info *info = iio_priv(indio_dev);
++	struct i2c_client *client = info->client;
++	struct device *dev = &client->dev;
++
++	switch (mask) {
++	case IIO_CHAN_INFO_SAMP_FREQ: {
++		int new_idx, ret, restore_ret;
++		u16 old_ctrl, val_u16;
++		u32 sample_rate;
++
++		if (val2)
++			return -EINVAL;
++
++		new_idx = pac1711_get_samp_rate_idx(val);
++		if (new_idx < 0)
++			return new_idx;
++
++		guard(mutex)(&info->lock);
++
++		ret = i2c_smbus_read_word_swapped(client, PAC1711_CTRL_ACT_REG_ADDR);
++		if (ret < 0) {
++			dev_err(dev, "cannot read active CONTROL\n");
++			return ret;
++		}
++
++		old_ctrl = ret;
++		val_u16 = ret;
++		FIELD_MODIFY(PAC1711_CTRL_SAMPLE_MODE_MASK, &val_u16, new_idx);
++		ret = i2c_smbus_write_word_swapped(client, PAC1711_CTRL_REG_ADDR, val_u16);
++		if (ret < 0) {
++			dev_err(dev, "cannot write CONTROL for sample rate\n");
++			return ret;
++		}
++
++		/* Wait for the conversion in progress, which still uses the old rate. */
++		pac1711_update_tstamp(info);
++		sample_rate = pac1711_samp_rate_map_tbl[info->sample_rate_idx];
++		ret = pac1711_send_refresh(info, pac1711_compute_wait_time_us(sample_rate));
++		if (ret < 0) {
++			restore_ret = i2c_smbus_write_word_swapped(client, PAC1711_CTRL_REG_ADDR,
++								   old_ctrl);
++			if (restore_ret < 0)
++				dev_err(dev, "cannot restore CONTROL after failed refresh: %d\n",
++					restore_ret);
++
++			return ret;
++		}
++
++		info->sample_rate_idx = new_idx;
++
++		return pac1711_read_regs(info);
++	}
++	case IIO_CHAN_INFO_ENABLE:
++		return pac1711_set_acc_enable(info, val);
++	default:
++		return -EINVAL;
++	}
++}
++
++static void pac1711_work_periodic_refresh(struct work_struct *work)
++{
++	struct delayed_work *dwork = to_delayed_work(work);
++	struct pac1711_chip_info *info = container_of(dwork, struct pac1711_chip_info,
++						      work_chip_refresh);
++	struct device *dev = &info->client->dev;
++	int ret;
++
++	dev_dbg(dev, "periodic refresh\n");
++	scoped_guard(mutex, &info->lock)
++		ret = pac1711_reg_snapshot(info, NULL);
++
++	if (ret < 0)
++		dev_err(dev, "refresh failed: %d\n", ret);
++
++	schedule_delayed_work(&info->work_chip_refresh,
++			      msecs_to_jiffies(PAC1711_MAX_RFSH_LIMIT_MS));
++}
++
++static const struct pac1711_features *pac1711_get_features_from_id(u8 id)
++{
++	switch (id) {
++	case PAC1711_PRODUCT_ID_1711:
++		return &pac1711_chip_features;
++	case PAC1711_PRODUCT_ID_1721:
++		return &pac1721_chip_features;
++	case PAC1711_PRODUCT_ID_1811:
++		return &pac1811_chip_features;
++	case PAC1711_PRODUCT_ID_1821:
++		return &pac1821_chip_features;
++	default:
++		return NULL;
++	}
++}
++
++static int pac1711_chip_identify(struct pac1711_chip_info *info)
++{
++	struct i2c_client *client = info->client;
++	struct device *dev = &client->dev;
++	int ret;
++
++	ret = i2c_smbus_read_byte_data(client, PAC1711_PID_REG_ADDR);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot read product ID register\n");
++
++	info->features = pac1711_get_features_from_id(ret);
++	if (!info->features)
++		return -ENODEV;
++
++	return 0;
++}
++
++static int pac1711_check_range(s32 *vals, bool is_vbus, unsigned int voltage_range_idx)
++{
++	int num_ranges = ARRAY_SIZE(pac1711_vbus_range_tbl[PAC1711_VOLTAGE_RANGE_IDX]);
++	const int (*ranges)[3][2];
++
++	if (!is_vbus)
++		ranges = &pac1711_vsense_range_tbl;
++	else if (voltage_range_idx <= PAC1721_VOLTAGE_RANGE_IDX)
++		ranges = &pac1711_vbus_range_tbl[voltage_range_idx];
++	else
++		return -EINVAL;
++
++	for (unsigned int i = 0; i < num_ranges; i++) {
++		if (vals[0] == (*ranges)[i][0] && vals[1] == (*ranges)[i][1])
++			return i;
++	}
++
++	return -EINVAL;
++}
++
++static int pac1711_get_fsr_mode(struct pac1711_chip_info *info, const char *prop_name,
++				bool is_vbus)
++{
++	struct device *dev = &info->client->dev;
++	u32 raw_vals[2];
++	s32 vals[2];
++	int ret;
++
++	if (!device_property_present(dev, prop_name))
++		return PAC1711_FULL_RANGE_UNIPOLAR;
++
++	ret = device_property_read_u32_array(dev, prop_name, raw_vals, ARRAY_SIZE(raw_vals));
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot read %s\n", prop_name);
++
++	/*
++	 * For bipolar FSR the lower limit is a negative number. Since firmware
++	 * properties are read as u32 arrays, casting them to s32 is required to
++	 * correctly handle these signed values.
++	 */
++	vals[0] = (s32)raw_vals[0];
++	vals[1] = (s32)raw_vals[1];
++	ret = pac1711_check_range(vals, is_vbus, info->features->voltage_range_idx);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "invalid range %d, %d for %s\n",
++				     vals[0], vals[1], prop_name);
++
++	return ret;
++}
++
++static int pac1711_init_vbus_vsense_ranges(struct pac1711_chip_info *info, bool is_vbus)
++{
++	const char *prop_name;
++	int ret;
++
++	if (is_vbus)
++		prop_name = "microchip,vbus-input-range-microvolt";
++	else
++		prop_name = "microchip,vsense-input-range-microvolt";
++
++	ret = pac1711_get_fsr_mode(info, prop_name, is_vbus);
++	if (ret < 0)
++		return ret;
++
++	if (is_vbus)
++		info->vbus_mode = ret;
++	else
++		info->vsense_mode = ret;
++
++	return 0;
++}
++
++static int pac1711_parse_fw(struct i2c_client *client, struct pac1711_chip_info *info)
++{
++	struct device *dev = &client->dev;
++	int ret;
++
++	ret = device_property_read_u32(dev, "shunt-resistor-micro-ohms", &info->shunt);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot read shunt-resistor-micro-ohms\n");
++
++	if (!info->shunt || info->shunt > INT_MAX)
++		return dev_err_probe(dev, -EINVAL, "invalid shunt resistor value\n");
++
++	ret = pac1711_init_vbus_vsense_ranges(info, true);
++	if (ret < 0)
++		return ret;
++
++	ret = pac1711_init_vbus_vsense_ranges(info, false);
++	if (ret < 0)
++		return ret;
++
++	ret = PAC1711_ACCMODE_VPOWER;
++	if (device_property_present(dev, "microchip,accumulation-source"))
++		ret = device_property_match_property_string(dev, "microchip,accumulation-source",
++							    pac1711_acc_sources,
++							    ARRAY_SIZE(pac1711_acc_sources));
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "invalid accumulation-source value\n");
++
++	info->accumulation_mode = ret;
++
++	dev_dbg(dev, "accumulation source: %s\n",
++		pac1711_acc_sources[info->accumulation_mode]);
++
++	return 0;
++}
++
++static void pac1711_cancel_delayed_work(void *dwork)
++{
++	cancel_delayed_work_sync(dwork);
++}
++
++static int pac1711_chip_configure(struct pac1711_chip_info *info)
++{
++	struct i2c_client *client = info->client;
++	struct device *dev = &client->dev;
++	unsigned int active_idx;
++	u16 val_u16;
++	u8 val_u8;
++	int ret;
++
++	/* The current/voltage can be measured unidirectional, bidirectional or half FSR. */
++	val_u8 = FIELD_PREP(PAC1711_NEG_PWR_FSR_VS_MASK, info->vsense_mode) |
++		 FIELD_PREP(PAC1711_NEG_PWR_FSR_VB_MASK, info->vbus_mode);
++	ret = i2c_smbus_write_byte_data(client, PAC1711_NEG_PWR_FSR_REG_ADDR, val_u8);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot write NEG_PWR_FSR\n");
++
++	ret = i2c_smbus_write_byte_data(client, PAC1711_SLOW_REG_ADDR, 0);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot write SLOW\n");
++
++	ret = i2c_smbus_read_word_swapped(client, PAC1711_CTRL_REG_ADDR);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot read CONTROL\n");
++
++	val_u16 = ret;
++	info->sample_rate_idx = FIELD_GET(PAC1711_CTRL_SAMPLE_MODE_MASK, val_u16);
++	if (info->sample_rate_idx >= ARRAY_SIZE(pac1711_samp_rate_map_tbl)) {
++		/*
++		 * Use default sample rate in case the chip is configured with a sample
++		 * rate unsupported by the driver.
++		 */
++		info->sample_rate_idx = PAC1711_SAMP_1024SPS;
++		FIELD_MODIFY(PAC1711_CTRL_SAMPLE_MODE_MASK, &val_u16, info->sample_rate_idx);
++	}
++
++	FIELD_MODIFY(PAC1711_CTRL_ACC_MODE_MASK, &val_u16, info->accumulation_mode);
++	ret = i2c_smbus_write_word_swapped(client, PAC1711_CTRL_REG_ADDR, val_u16);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot write CONTROL\n");
++
++	/* The conversion in progress still uses the active sample mode. */
++	ret = i2c_smbus_read_word_swapped(client, PAC1711_CTRL_ACT_REG_ADDR);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot read active CONTROL\n");
++
++	active_idx = FIELD_GET(PAC1711_CTRL_SAMPLE_MODE_MASK, ret);
++	if (active_idx >= ARRAY_SIZE(pac1711_samp_rate_map_tbl))
++		active_idx = PAC1711_SAMP_8SPS;
++
++	ret = i2c_smbus_write_byte(client, PAC1711_REFRESH_REG_ADDR);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot send refresh\n");
++
++	fsleep(pac1711_compute_wait_time_us(pac1711_samp_rate_map_tbl[active_idx]));
++	info->snapshot_is_read = true;
++	pac1711_update_tstamp(info);
++
++	/*
++	 * VACC and ACC_COUNT saturate instead of rolling over, so refresh
++	 * periodically to avoid losing data.
++	 */
++	INIT_DELAYED_WORK(&info->work_chip_refresh, pac1711_work_periodic_refresh);
++	schedule_delayed_work(&info->work_chip_refresh,
++			      msecs_to_jiffies(PAC1711_MAX_RFSH_LIMIT_MS));
++
++	return devm_add_action_or_reset(dev, pac1711_cancel_delayed_work,
++					&info->work_chip_refresh);
++}
++
++static const struct iio_chan_spec pac1711_energy_chan_spec[] = {
++	PAC1711_VBUS_CHANNEL(0, PAC1711_VBUS_REG_ADDR),
++	PAC1711_VSENSE_CHANNEL(0, PAC1711_VSENSE_REG_ADDR),
++	PAC1711_VPOWER_CHANNEL(0, PAC1711_VPOWER_REG_ADDR),
++	PAC1711_ACC_CHANNEL(0, PAC1711_VACC_REG_ADDR, IIO_ENERGY),
++};
++
++static const struct iio_chan_spec pac1711_charge_chan_spec[] = {
++	PAC1711_VBUS_CHANNEL(0, PAC1711_VBUS_REG_ADDR),
++	PAC1711_VSENSE_CHANNEL(0, PAC1711_VSENSE_REG_ADDR),
++	PAC1711_VPOWER_CHANNEL(0, PAC1711_VPOWER_REG_ADDR),
++	PAC1711_ACC_CHANNEL(0, PAC1711_VACC_REG_ADDR, IIO_CHARGE),
++};
++
++static int pac1711_setup_channels(struct iio_dev *indio_dev, struct pac1711_chip_info *info)
++{
++	switch (info->accumulation_mode) {
++	case PAC1711_ACCMODE_VPOWER:
++		indio_dev->channels = pac1711_energy_chan_spec;
++		indio_dev->num_channels = ARRAY_SIZE(pac1711_energy_chan_spec);
++		return 0;
++	case PAC1711_ACCMODE_VSENSE:
++		indio_dev->channels = pac1711_charge_chan_spec;
++		indio_dev->num_channels = ARRAY_SIZE(pac1711_charge_chan_spec);
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int pac1711_read_avail(struct iio_dev *indio_dev, struct iio_chan_spec const *channel,
++			      const int **vals, int *type, int *length, long mask)
++{
++	switch (mask) {
++	case IIO_CHAN_INFO_SAMP_FREQ:
++		*type = IIO_VAL_INT;
++		*vals = pac1711_samp_rate_map_tbl;
++		*length = ARRAY_SIZE(pac1711_samp_rate_map_tbl);
++		return IIO_AVAIL_LIST;
++	}
++
++	return -EINVAL;
++}
++
++static const struct iio_info pac1711_info = {
++	.read_raw = pac1711_read_raw,
++	.write_raw = pac1711_write_raw,
++	.read_avail = pac1711_read_avail,
++};
++
++static int pac1711_probe(struct i2c_client *client)
++{
++	struct device *dev = &client->dev;
++	struct pac1711_chip_info *info;
++	struct iio_dev *indio_dev;
++	int ret;
++
++	indio_dev = devm_iio_device_alloc(dev, sizeof(*info));
++	if (!indio_dev)
++		return -ENOMEM;
++
++	info = iio_priv(indio_dev);
++	info->client = client;
++
++	ret = devm_regulator_get_enable(dev, "vdd");
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to enable vdd supply\n");
++
++	msleep(PAC1711_POWERUP_TIME_MS);
++
++	ret = pac1711_chip_identify(info);
++	if (ret == -ENODEV)
++		info->features = i2c_get_match_data(client);
++	else if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to identify chip\n");
++
++	if (!info->features)
++		return dev_err_probe(dev, -EINVAL, "no device data for this chip\n");
++
++	indio_dev->name = info->features->name;
++	info->enable_acc = true;
++
++	ret = pac1711_parse_fw(client, info);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to parse devicetree\n");
++
++	ret = devm_mutex_init(dev, &info->lock);
++	if (ret < 0)
++		return ret;
++
++	ret = pac1711_chip_configure(info);
++	if (ret < 0)
++		return ret;
++
++	indio_dev->info = &pac1711_info;
++	indio_dev->modes = INDIO_DIRECT_MODE;
++
++	ret = pac1711_setup_channels(indio_dev, info);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "invalid channel configuration\n");
++
++	ret = devm_iio_device_register(dev, indio_dev);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "cannot register IIO device\n");
++
++	return 0;
++}
++
++static const struct i2c_device_id pac1711_id[] = {
++	{ .name = "pac1711", .driver_data = (kernel_ulong_t)&pac1711_chip_features },
++	{ .name = "pac1721", .driver_data = (kernel_ulong_t)&pac1721_chip_features },
++	{ .name = "pac1811", .driver_data = (kernel_ulong_t)&pac1811_chip_features },
++	{ .name = "pac1821", .driver_data = (kernel_ulong_t)&pac1821_chip_features },
++	{ }
++};
++MODULE_DEVICE_TABLE(i2c, pac1711_id);
++
++static const struct of_device_id pac1711_of_match[] = {
++	{ .compatible = "microchip,pac1711", .data = &pac1711_chip_features },
++	{ .compatible = "microchip,pac1721", .data = &pac1721_chip_features },
++	{ .compatible = "microchip,pac1811", .data = &pac1811_chip_features },
++	{ .compatible = "microchip,pac1821", .data = &pac1821_chip_features },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, pac1711_of_match);
++
++static struct i2c_driver pac1711_driver = {
++	.driver	 = {
++		.name = "pac1711",
++		.of_match_table = pac1711_of_match,
++	},
++	.probe = pac1711_probe,
++	.id_table = pac1711_id,
++};
++module_i2c_driver(pac1711_driver);
++
++MODULE_AUTHOR("Ariana Lazar <ariana.lazar@microchip.com>");
++MODULE_DESCRIPTION("IIO driver for PAC1711 DC current/power monitor with accumulator");
++MODULE_LICENSE("GPL");
 
-There's a low severity comment from Sashiko (Gemini):
+-- 
+2.43.0
 
-"
-Should this IPv6 check be guarded with IS_ENABLED(CONFIG_IPV6)?
-The matching mtu < pkt_size rejection later in tnl_update_pmtu() is
-compiled out when CONFIG_IPV6=n, while bridged IPv6 frames over gretap
-still reach ip_tunnel_xmit() with skb->protocol == htons(ETH_P_IPV6)
-via gre_tap_xmit() -> __gre_xmit() -> ip_tunnel_xmit().
-
-When the underlay PMTU drops below IPV6_MIN_MTU plus tunnel overhead on a
-CONFIG_IPV6=n kernel, clearing *df without that size check causes
-iptunnel_xmit() and ip_fragment() to silently fragment IPv6 packets larger
-than 1280 bytes instead of rejecting them or honoring DF.
-"
-
-With the suggested guard, the DF bit will not be cleared, ip_fragment()
-will drop the encapsulated packet, no ICMPv6 PTB will be sent (given
-CONFIG_IPV6=n) and the node will act as a blackhole.
-
-Without the guard (v3 as-is), the node will at least fragment the
-oversized encapsulated packet.
-
-https://sashiko.dev/#/patchset/20261209-ip-tunnel-ipv6-min-mtu-df-v2-1-520d2322a487%40jamessawyer.co.uk
