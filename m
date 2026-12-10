@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896513;
-	b=cBJUAcUd11ppRUtBWzUsAWobrT6pwWy98HsV+plG8R5tp/xFZiByhEr0n+MQl8DUZ57l
-	 3cSn6PIsWBGa6lem+k9+c6Hl5TMydh2GUU3pXK49EOnStR0tC+hkzlirND//q79Y/DfXF
-	 szsM4zOSFq4JFJNvQV8hlCmgLyTkHgXbZwfUlWcfeXlMrHjDaOSTAG3ZWNgsz6F/EWMVK
-	 6cJp48Rk5KNyB8P+qiXDIApH10MOU1GbjHCQGz6eXmD2zdqS9NKvWioWfK4Be+Y3ws9+d
-	 inkGw4hm6Slpw8J6SSm6Ch9Q22wuAtyYTKP9LFO4iDz0cKiVgH5fbn5V/17Bfyh0uRg==
+	t=1796896544;
+	b=E2MtLjM++A37OrCxU+S3+jQHNC6ZF6O4e4ErwjtPO43LAQGqq4Xc/uuzNuaXAVB+H9N/
+	 bKmTG4dCiu9OC+yo3etTR46LK6F/YCNS5MEuUvyBtpZQRqIh7RjRbUmZincfCLorhTxuI
+	 jgq97SAS+q8GJqNvrVIwfeLiLTU97ta9laxWsTiMkuChLczTUV4X2wNEfuNydHnawaN/4
+	 D/H8ih34W/PIEqczCwk1DSZodD5sZT0uJhOe7mzlNSKNo7YPkAlRV7ky7mNKFThWSJVvc
+	 EL7WNnT0WPSI2tER1IilH0uHk9a6sp6HjANbepscU/dplw+z/0MCcYdFQrYuJuGfhww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896513;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=if2g4SSwyMh/d/l2aSD2YONMDcB5yrhcd4710lS23zM=;
-	b=5MT2El8xKyEjVlXiMFOD31uCphoC9o7ypmlqSUbu5RYEn5rXMj5vA8Ca6kQBO9c9e6BR
-	 ylHpyBcpXkCHCoAE0K06ucpPnk4/77G8HCgySoL1LIy4ly6ibZ2pS4+YyLjXDG9wjYert
-	 9qH2sKKdRA0Ck3MSX2sghNLmer8tDFEpfHYPgA3EgtW4dFbUFcxZKT0A4RwRoqgjSzxoG
-	 AvQucYAUpIJLVX/32sPYu+FJGEhTLrrFXzJBi5IU3EEFnwSDNvofh4xrR0ICyYJTqi6Bk
-	 pJ02643vxvDfcTHli5CPqWIZe4bgyVCJLCzCAlUugiWGhfN9n34ZrfNTEYJdQCgryZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896544;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=bt8bxz8O2Zkoi6G5HKHz8wNGG8RJIfvQYCqlrChm+zA=;
+	b=MvTg4b+iFq+UY5XFfpUeJbuzdyuKJRLlAdhzxyXwmyfJagqjvwQZzRsPKt9VGYPwLl2k
+	 hzln7TZ5QvlCJ7fSyk+vCShav1TQzCvZ4CLJQaafJlppjgll69EkNx6Mtd6zUIQGer5MR
+	 7rGOeAVICbK+Y8HwnA5slE/KW2u/w5CGVbqlWSthvKm/VGWILDQuWfDoC+0ouPJNk1EX3
+	 QJRhf5CYfu/Yulgsg9pRGZi/+H1zKxvzlCq7GdKLaR0Dzfjo5SHBiHOfJX822KWQKUflo
+	 9LWCCxkIHT7aWRcLBMWUPUvwIPwoKoBg8uEq3EjnIfe/daczTHMcxa9H9zgUt1DYHuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQtCHH4d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iyTCzunb;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3F5606A31A;
-	Thu, 10 Dec 2026 09:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD826606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:55:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD826606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BQtCHH4d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D5D01F0092B;
-	Thu, 10 Dec 2026 09:55:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896513;
-	bh=if2g4SSwyMh/d/l2aSD2YONMDcB5yrhcd4710lS23zM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BQtCHH4dA6sjZBXgoU5yX1SUQO5OZ+hRgDYk/tEEMFcbUeZ0lFeWwFkNvKkpEZ+h9
-	 yVZsXYf5OI3CrsHUfpy4L5ZbcrjTDR/M1+CvInYUu0hYRSYz9TY0mWEmGBus2XVXxh
-	 PnIsNycNS51k4nmT0hMlj5x16SvTmYJV9p+Y1IaDsq3t5cjtA7FtJd1HETCulK4mvm
-	 qOFnqDFDV/GHZC7sFKWTJDovXoEOchcnMf09FR0dUeNMluq58+KI9b3DIiyPsvoD3M
-	 zfElFGhHwoj14Iex4KO5F+2lY/vGwxVJ8STobmwYbhFTjhNfFYj5vEE5sYJJbOS2/2
-	 XG/cgIp2z4IMw==
-Date: Thu, 10 Dec 2026 09:55:09 +0000
-From: Lee Jones <lee@kernel.org>
-To: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	mfd@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] mfd: stmpe: Disable regulators on probe failure
-Message-ID: <20261210095509.GA12361@kernel.org>
-References: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=iyTCzunb
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=bt8bxz8O2Zkoi6G5HKHz8wNGG8RJIfvQYCqlrChm+zA=; b=iyTCzunbH6uXlsiaFO2/Q4M60J
+	Seegw5j3LFaN66ZESIsjRLNSeitXumpEKq0UOZNnIF9AQGrhb6jQLRJH95S3YhLk13kcqc2Wg8vjI
+	wk53ZrKmWxlfPWXOr8NBt0D6xzc5K13pc8S+tP9MczTMYhtMb7rFtt2DA/JaIi/VCpgkr6ph+lxbz
+	eND6aip1vcWEtOG6pe1wKijhua5qpHMu0DvTPL1/7fMtycMmxSWaVYtvbNfmr3pnvczVAyOUqc1Em
+	03gNLxSxCzcELCKqeHUmLCo0dvpqn9xoWQoLSwBDs0IeEj6M6J96NgFEUBq0QRu3/BGR74MaaVKZ7
+	4pvzbD9Q==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbas5-00000001VC3-2ZsD;
+	Thu, 10 Dec 2026 09:55:29 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 26A23300385; Thu, 10 Dec 2026 10:55:28 +0100 (CET)
+Date: Thu, 10 Dec 2026 10:55:28 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: John Stultz <jstultz@google.com>
+Cc: LKML <linux-kernel@vger.kernel.org>,
+	Yu-Ting Tseng <yutingtseng@google.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Valentin Schneider <vschneid@redhat.com>,
+	Suleiman Souhlal <suleiman@google.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Metin Kaya <Metin.Kaya@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Zimuzo Ezeozue <zezeozue@google.com>,
+	Waiman Long <longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	Xuewen Yan <xuewen.yan94@gmail.com>,
+	kuyo chang <kuyo.chang@mediatek.com>, hupu <hupu.gm@gmail.com>,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	"zhidao su (Xiaomi)" <soolaugust@gmail.com>,
+	Hui Su <sh_def@163.com>,
+	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>,
+	kernel-team@android.com
+Subject: Re: [PATCH v34 08/14] sched/proxy: Invoke migrate_task_rq() on
+ proxy-migration
+Message-ID: <20261210095528.GD2668804@noisy.programming.kicks-ass.net>
+References: <20261202035248.1210026-1-jstultz@google.com>
+ <20261202035248.1210026-9-jstultz@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,36 +94,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <179619572843.13140.11186460469603468044@mail.zgclab.edu.cn>
+In-Reply-To: <20261202035248.1210026-9-jstultz@google.com>
 
-On Wed, 02 Dec 2026, Haoran Wang wrote:
+On Wed, Dec 02, 2026 at 03:52:36AM +0000, John Stultz wrote:
+> From: Yu-Ting Tseng <yutingtseng@google.com>
+> 
+> Currently, proxy_set_task_cpu() calls __set_task_cpu(p, cpu)
+> directly without calling p->sched_class->migrate_task_rq(p, cpu).
+> 
+> But when proxy_migrate_task() or do_activate_blocked_waiter()
+> moves a blocked fair donor from src_rq to target_rq,
+> p->se.avg.last_update_time remains non-zero, so
+> activate_task(target_rq, p) skips attach_entity_load_avg().
+> 
+> When p subsequently wakes and return-migrates via
+> set_task_cpu(), remove_entity_load_avg() subtracts p's
+> never-attached load_avg/util_avg from target_rq, driving
+> target_rq's root cfs_rq util toward zero and distorting
+> cpufreq/EAS CPU selection.
+> 
+> So split out a __do_migrate_task_rq() helper from
+> set_task_cpu(), and then re-use it in proxy_set_task_cpu().
 
-> The VCC and VIO supplies are enabled in stmpe_probe() but were never
-> disabled if probing failed later, leaking the enabled regulators.
-> 
-> Register a devm action to disable each supply as soon as it has been
-> successfully enabled, and drop the manual regulator_disable() calls
-> from stmpe_remove() so the supplies are disabled exactly once via
-> devres.
-> 
-> Fixes: 9c9e321455fb ("mfd: stmpe: add optional regulators")
-> Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-> ---
-> Changes in v3:
-> - Register a devm action per regulator as soon as it is enabled, using a
->   stmpe_disable_regulator() callback, instead of tracking the enabled
->   state in vcc_enabled/vio_enabled flags (suggested by Lee Jones).
-> 
-> Changes in v2:
-> - Track whether each supply was enabled in dedicated flags rather than
->   consulting regulator_is_enabled(), which reports hardware state.
-> - Drop the manual regulator_disable() calls from stmpe_remove() so the
->   supplies are disabled exactly once.
-> 
->  drivers/mfd/stmpe.c | 28 +++++++++++++++++++++-------
->  1 file changed, 21 insertions(+), 7 deletions(-)
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 6a9fec7a26f67..863f4e3a2051f 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -3444,6 +3444,16 @@ void relax_compatible_cpus_allowed_ptr(struct task_struct *p)
+>  
+>  #ifdef CONFIG_SMP
+>  
+> +static void __do_migrate_task_rq(struct task_struct *p, unsigned int new_cpu)
+> +{
+> +	if (task_cpu(p) != new_cpu) {
+> +		if (p->sched_class->migrate_task_rq)
+> +			p->sched_class->migrate_task_rq(p, new_cpu);
+> +		p->se.nr_migrations++;
+> +		perf_event_task_migrate(p);
+> +	}
+> +}
 
-Doesn't apply.  Please rebase onto -next.
+Yeah, I'm not sure we want to record these proxy moves as migrations.
+They really are not; the task isn't actually running there, just
+donating some of its time.
 
--- 
-Lee Jones
+Lets simply do it like so:
+
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6938,6 +6938,8 @@ static inline void proxy_set_task_cpu(st
+ 	 * was previously runnable.
+ 	 */
+ 	wake_cpu = p->wake_cpu;
++	if (p->sched_class->migrate_task_rq)
++		p->sched_class->migrate_task_rq(p, new_cpu);
+ 	__set_task_cpu(p, cpu);
+ 	p->wake_cpu = wake_cpu;
+ }
