@@ -1,101 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796870855;
-	b=lh5lTHrtwVoU0q4wlvNeG93S21zhYHdOFBkqz8L+a+fF2R+F31goEuMqQ3W1Kq9hwkO9
-	 Z/4G2i3EvDlrQ5AQZy+HAEjdt6mk66w3qRNqvOpJ2A6tveBB2MBt1FyRQKFtQ7tNjA2Bi
-	 RQlq9KKbMvzUKCtlaOa6YAMZ9aBM88W/2ATDaQ0HXO0v39THIgSYNlTNw/CKPgVvVh8nn
-	 EXL/Yer1n+j/o5Ublb/lHENpzudkxbO52UNoGA4kj17bG/xzESTdEfsLVrAAq3TIzfGn+
-	 Rb2c7fQHsroIXJANUWMVGCvYYQ7wIxbxxqOuN+fimvNktfP6T6SvC1hmM+fdqqQFdwg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870855;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ChZtJDbqbyWyt65RwdK2a3gjqiwbz9NdFSC+wtTxDMQ=;
-	b=4jeCBddaSl0zVj83Yj5q4WEb23mck4oFuxCybxj3IXz6IKhAt/0fS0j2oviUvjK51Rsp
-	 VvAROYd3RTb1ZVPg9Ilu3oDqX2KDoB8nLCWSR9s9GFwz5beO6tp7Hgfv3gXGEyXLbBeTV
-	 +G4hGJhG7LD6XJ86a01WVmyyz6p4zeFc9aWsBDgpxu3hOLuK4wAbgn45sJDxZrgRS4+2l
-	 Hp2YpUUuHJNwbWZ1d4oQX8Zjrud8dOCcXlgB8sI1vnjKSE/dm54bYFWZYZiq53pLqYQKh
-	 Z3FMCM1mLHbP1P4ifA040yZuj540DmDvlZmDNLm3vMZxUtFARJPm8Nvcf82VA7WfWmw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SckyuMuR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.4
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013004.outbound.protection.outlook.com [40.107.159.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796870947;
+	b=zIn+5cyJhQPW9a+upN/vxZS0KKl2fgRGLU9ql3JjzRIE0ZTNSlTTaAX0A1XC0rQWHJvs
+	 jZztJXao45BPfBlrnHjIwVSAW7bw5Opz9p/Zke7PC8aZpSX9707aW8zdnZd6W4bfqmawK
+	 N1r3jAI96tAj3uO85aLsFNj5HNaFgMreqj4hNaJmdXTOyyuds1FuBf+cm7xMdNn2x7+Q5
+	 32msWZywry3V0wlq3dHLvS6igK35KXW/glDKyoO2op095IgRMu2UZ7yDLs1Ae/OMcSz2M
+	 Nzixy92IG/dumY7Xz8qUmRdEdPqNS/JchzBd8EQetmSaFg/wWs8E3KPx8kMT61ZOINw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796870947;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8w47RptYb8e9KAtDlsHw9TLxZNh117X+FifR3jY2BYc=;
+	b=flemNXBJAtHJIF1fDoe9nn1cr7DDgurF4YXBHWWQNy4zTM0YxSevVC8Ay13gi8RfzMas
+	 U5cgsvVtUGS/m0fq/nihd/u1C8sbeuZyt/ZDgki5tmxDdp/lxj5X8F0d2nXEmoRJs4RY/
+	 DcMi/XRMlEUUk3NUDRIaEEjPc/XO50+h6b0wwXRZGPd1d7Bp+bqyneCIOK+jDCSk17U/+
+	 FVWG37V/JUFoqvtVKdtQiGPhXSl3VbF8Xuoi3sfQ5Y+hg/mGVG60IAPxLGpVfqkU92EDT
+	 U0YtA862fe5pNEiS6hOf1e5p2gxq5/fehfOGAevHblqmyA5RLyA5T5/4vBxY3+gRLuA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YxkXEc0j;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544F9606A325;
-	Thu, 10 Dec 2026 02:47:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 544F9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF69606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:49:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF69606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SckyuMuR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JOxPSgWzy9Js3biCoJ41cJsHZcq4vuLYdWQ4JW+DnB6iCDzIVpO8LpZpW0dB0WTGn/gKfsXmLHVkXluXSLp8qhhDqEqG9h3moclPJrrPE+qxXhIFkVhzhba+Px6wOCP490xOp5OyJcPIXMvOtf7Dyx2lDnPqr3MDMUXs7H2vqZYB6JiS0NoWQ3f6FhxN9MzhPoBAv+kCVNJzpZS/DSd4IazA1+IQsVpMr8mW7kuxo8alAueAIG/cOY6vt1QwplWbZegr/Uu0UCs7kOTsUtgP2otlslchh7qsFht8g/qSEVivrXHDai31chNaysMFryec2uFHmS5VNHwU8EGnTZGoyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ChZtJDbqbyWyt65RwdK2a3gjqiwbz9NdFSC+wtTxDMQ=;
- b=hYgBMeevAnOsJ899SGH7v7qNlByuj2HLH0aNxDmN471pJMzlXsnX/OwUa2BNKNnPNlKYwk+ttfArDrITDLW7Wx6/SsQ1n6ojb9gI0Y5kVxPfLWjhxM/8KIMfQwrKJpvocx0YWcQyTdk9KZUdnbmBtC0HBFQqwJh6pIe4st7jHqoaPZsjBjYqU1xZv2BK6wB7KR3LoegBMhVxhOEJfh89f8J0ScN4HFJ0Xv1hKADLWSAUR48BG5qIF6HIFvXJWP6AQY2745dl2QfXMzhlTCf0cl7VKUjpzhiwh61ipK8F0+JOLBudQ4s1LT7/VPgoDbF9vwTrp0hXok6j74/RRaZKjQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ChZtJDbqbyWyt65RwdK2a3gjqiwbz9NdFSC+wtTxDMQ=;
- b=SckyuMuR4Z82WnHQhQMPlCd18w24FVBxUYlPtLUpdfl4rEf383xytVApOw9NtWsX4GVHCgOiDWnfnayHMvcvqYRIoySprAAXqRBmgFayz3wTWih0CDG+hxu8vTrZrZQLOPEKo++wimuYGtUB/2PbI7AMoBbTE3hswSNu8Srz3+ASqt2VM1DZej+mINkz62mWaCRoePwfRPLWnO9xm4yV6tca6Z4KYIOm7AA8VTdkX1UpUnc3VrgI+imUwbGEkiQ0DBXyPDdNpkkq8sr0F9RVIbGoAWC5nlI0z6GBkL6pNyP0Q/CtxCdTrWIQACVRxpU3dMO4m+UNLTLxxps830P5fA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PAXPR04MB8605.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 10 Dec
- 2026 02:47:31 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Thu, 10 Dec 2026
- 02:47:31 +0000
-Date: Wed, 9 Dec 2026 20:47:22 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux@yoavmoshe.com
-Subject: Re: [PATCH v3 3/5] dt-bindings: timer: fsl,imxgpt: allow to use 32K
- clock input
-Message-ID: <axoSumYRKTgkXxss@SMW015318>
-References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
- <20261209-imx6-idlestop-v3-3-802ae284208c@kemnade.info>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-imx6-idlestop-v3-3-802ae284208c@kemnade.info>
-X-ClientProxiedBy: CPAP307CA0005.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:3::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=YxkXEc0j
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386ab9ab619so2812416eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:49:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796870945; x=1797475745; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8w47RptYb8e9KAtDlsHw9TLxZNh117X+FifR3jY2BYc=;
+        b=YxkXEc0j0y+sTAy/GEihMPZDajOWHA5SPBzwBHL7+dryoGbc3YUpeOyjsSpZGGN67b
+         8RmGYS3uYETnTcWHcnk8YndsRShFApXZ/YMBXpRQjtApalMHqvEJF3BKzng3OkHpWXSv
+         c6jBfks5k0ONIWDX6GEk+1Lrk+3HjYBh5tWAQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796870945; x=1797475745;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8w47RptYb8e9KAtDlsHw9TLxZNh117X+FifR3jY2BYc=;
+        b=pk4yVUOdZbTej043IDdASPia/BT2UFLzLdLjDEtYON/c/QWfBijbnVK2hzToSMwnie
+         SqVAfMCUx/MD1SZYV22nDDJ53Bb/3Ur/1ySkfgo7x/8bMQoy/Dm8JShoiMX2uM06Gjgi
+         UsjDmQ6IhPnlxFrcnm4QQn6oCYjGIbMAr3k9kV/AsGL2KZNO6CfWUNQqfuFS049AtA2G
+         feAJQi1JC0vDLZ69tRVYi/iVYMVpOd0jHVgvXUXp//9Kumctb8C/VkC/CEa7Ex2lJaCC
+         04t83gHPEkJS4bQrxeyztk+IDJqZe+y4VvdH+PGRTmU2iTMLqYb8uNFnuJLVtQ71zDYx
+         OcWw==
+X-Gm-Message-State: AB4q+uH1A1E+8Vbd5tjRABDcYgsjWj9YLhYYqz5h8JP12dbIfn2aCz7X
+	d7mwkSlroZ7GQnr813qi0HLMAEp4h/HYw+5Sbcdu6H93SldBLR1cNv9zggk/S48bGG/hLHhcfK9
+	EgD2WuqQ=
+X-Gm-Gg: AZFdTZf33ibp7FWQi6WwJ1WVowSSPWSn+ygsRU+3UaIw30cWtKMF9qscG9WqAuBHajF
+	K0MF+t12BKfW6vgMYtVLPCJqyG079MBeszjIe2N4qGCwV3w8xCjxjqT0HNGzpKqWVw4SCjT6EtB
+	HhJzynv28cfDwXHcTTu+qaJqM/xfv1kP9wYInE7qhxL+yNf5hA4ZfPDef9j22wl9QVT/ACJSdZ6
+	XsWC6TPlHuolAJijL28+lpYJ/7JpZAOkgvpVECwi+4g3gpns8OeiNPneRUo1yPp7ssjjOQTXxbw
+	/wYS0xqTw4JSgM1vMBOFt//y4hm0PlaJGmHVDRA6leV0sEZ+ur76qR4J9jIQ3zKud0pb8wXkkQc
+	E7VDaPPqyoP8PgRim9w8KoQhU4CY/yMSUzhHRfLKRV33AHsGno4cNaCIjfZRAnIKojw/0ucuQiu
+	wcZUvNMqXeMnSXk3CRiN4+TDikx6PdfMLlx9Jh0r48v6tiKBGh3pztVx56oy/QtBiMXb+B9PQXd
+	q6bGx20pgKghfS8+Br5nEOCxV3myfXL7rIDMgq3KLsX+T98Kp0tE5NbiZ1PhZ/6IZb34GyVA8oh
+	8KO55nVel9nkeEfbebNLhG6rY4EFkJIoiXmcr9HNj2Utmalo3QvkOrom9+22+9KahMe8uiWTYZQ
+	GAYTPJZwr8+Dk8wskIAv2jJ6X+0X3f14OorJV3Qjhda9qPihkoH48blwFq7IpUmGq
+X-Received: by 2002:a05:7300:e58b:b0:387:43ad:1d4c with SMTP id 5a478bee46e88-389bc32fbaamr6792157eec.7.1796870945173;
+        Wed, 09 Dec 2026 18:49:05 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24cbcsm14590632eec.5.2026.12.09.18.49.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 18:49:04 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>
+Subject: [PATCH] usb: gadget: u_os_desc: fix heap overflow in usb_ext_prop_put_name()
+Date: Thu, 10 Dec 2026 08:19:00 +0530
+Message-Id: <20261210024900.1945799-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,101 +94,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8605:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 8193a27e-a7dd-4e45-b065-ab2f3136fdf4
-request-id: e272d8f0-0ca2-4216-cda8-08df5667efbe
-X-MS-Office365-Filtering-Correlation-Id: e272d8f0-0ca2-4216-cda8-08df5667efbe
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|366016|1800799024|376014|7416014|56012099006|11063799006|4143699003|261009223027099003|18002099003|22082099003|10067099003|261102123227099003|261026121527099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	/r3LysWB0SQvYz360MfipdgOnyP5h+rO9M71VymnUix2XjKLzKk+UUdgp+mL5LgztI9nCf62M+0kTs8W43XQhM95k0nnmrFvHFxKBILamxhsboROUhhyRnbGyxKem+eGoE3kH7qPdhsGFq53JoN5cuA984a04FMLP0biJZ/W4Rc65F9ry5wmEEInEEXpfeMDP2vh0OehTbTv3E/nlnms8O0bxuAMRLOwZjqPHgbQZhcBOhGHIH+oUvv+1qbLrANXdU/897YbxWgpLx+KYTter20d3PO704Pvj3Z9NCoQSLhGPKoWlFA8ePWGa9jpaHvAzVq7Dz8DwApM+8oho1JMrEYr3WUUsGGbH4MJ7QhkEkI6K0Gv/x8wXJde+q0oqLG81JZGbt29+wbGqGbKWBXFQeo7ewQJby3+3CTusidOXyld6XoL7Ps4uFpRpSng7WGovwQsffy4BR4i0bPAaBlvT45GPl+fYKR6szL8P0uuKF8dKdHUmlj5913FvlEVAwIjJVU+o8qSyX3YK9ifyNFtK1k1XXluc6yxBtpi4rjVJAGDsFEqINHlFy0FXCm6/ucpzxqogxfvtqmtD+QPgHTHB3cNczPJYeClWhQHNvZNelOiF/CnnxasoBMMCESRXezw+oRGIypYTXo4Wpupx/gGIUDib4DoBLNbyBaGeR9FDfE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?A42n6C1TA9Ls6Iji101zYMFOZHTPlYkaBvKIJwTtaRBxc7r20LcGKOl/x+c5?=
- =?us-ascii?Q?nrUxP6sFy9T4m3FSOSonuOl2FXQ0e5KdWJ6dtcWjL/50X42UNom3PU6+hpDR?=
- =?us-ascii?Q?ZiYVc+kML5lNTdCxKLVbVX2aOhQYvHnmjMZqypPyukpfWE++Nu2TonxsMcqy?=
- =?us-ascii?Q?RJDi1psy9/n9yBFijOlBxWmSLka+fDNhAoya/60VMlt1ScCD6YlbKsGfc0Ez?=
- =?us-ascii?Q?ci9mSb3FiM9bYulmfK0oD+iERC9Uncnh8Ytzr7PibXweGwiDs7Jlxt42jl5u?=
- =?us-ascii?Q?vB4bEiiuqDkZJn8OAOD/jkmng56G4eTXzgxq0klPMzLiWus2srD2FVGePwyk?=
- =?us-ascii?Q?3CVmy9bI4uFdSiZWdEsDoaGRWFHtx8kmZA2OLIn3bj9i9u1p/RTXRCqvpIFc?=
- =?us-ascii?Q?ZIG0kM8S8Cq28tGu4tDOkqxShxPusBBilWl9Op+Ust6zRzLouk8szroYmqUe?=
- =?us-ascii?Q?gEXxokti1fMOlp6iYUw6Zt5K0bWj+RlY6uAkrZslHRiQpPnRDeXuDb1udXKV?=
- =?us-ascii?Q?8XrSY2Hxox/mtOr8Mm26UekfkQXL+BwDiZTib8Mx4HLBofpvR3tz9KSZ4aO+?=
- =?us-ascii?Q?srRspcHojMd2cqg2A+Q9o/+JVi074dDG4cn9Fb+0oGJGZWJuu5EhvvCSA+dn?=
- =?us-ascii?Q?pS6LzDpjGBPKy9pDXLHu3R/y2SuPUnjGGBuI+1sYZftzek57IUsuO7HEMNr1?=
- =?us-ascii?Q?GGW6wqEXbwqm9Uf+TlMVGPF+61PVAKAkvbBtQT6+z3QU2bjncEj4xTPepOFJ?=
- =?us-ascii?Q?9ysiDnqs/qRw5GX+HVpkH9mKU+4lmPRRi9vMj9KLxnyxws/xcgO5JDL0r7qE?=
- =?us-ascii?Q?rhFerO0D+A0GiOxlknMa6z6ObEi7e8jzdTDMgKK5WfONlmgP04ks9mU7Ysx2?=
- =?us-ascii?Q?LQAa/S1vZj9u/UL0+CeRyj50k8+PTof0LA+SbiRRaN7mPgqGkols7+iRwUJe?=
- =?us-ascii?Q?7i29UitQmudYm7UYexk1zjKl11D9wBlWLlHqAdvjD/8pfkkTMKVvo3YClSlr?=
- =?us-ascii?Q?oKXBOsRdGz4I5FDdQTJhdgH5Ffvs3Xkxa2oGiwAhN3J/f4XjJ7bfgeWyyRV8?=
- =?us-ascii?Q?Sh+dF2oEv8Cro76n2ZYslgCEnA/bJf6Fj1bhvIrDfNNBBCyyb2pjNM0co/4H?=
- =?us-ascii?Q?asUYByOaMQw1dTxqbaHZmsmehHvGnp8ify0RbKWi4JG+xUB2VRQoEdz1uGQo?=
- =?us-ascii?Q?Z+0SjqwX+LVV69rsUzjGqMUNYoGCna8lJRuRpW/DlX9rElnVGTmZpIC2MThL?=
- =?us-ascii?Q?0dSXl7RhQDvswVBormfXpzX/DuWE/P1KO9sN+9JU/JDyoaYq7JAvPvq2HPIr?=
- =?us-ascii?Q?M7KKw+0ovg23B3xu/KPOaP/xTfeFOtClfxfJvJRr3xlcqykLNIc8USesW8tL?=
- =?us-ascii?Q?VBqRsqECX5l3UoVyMMI0EdGmFDX9N6NnlIBFgGdoKII6cUraviEPw7RxOhka?=
- =?us-ascii?Q?IQSyaM8r5HqwNOY9Q/nh2/iD6HKzmvk2WfNh2LlYujpvLhsukNRt0Q6+uyj3?=
- =?us-ascii?Q?X3fQRQx8/oi60Y/YRnjySZ4oKeztFMN31izECFgGHFH4kXs4rieN8sAiuovP?=
- =?us-ascii?Q?XR6b5gy6488uBPBS0oPhDlnZuoe6m+QuA7ulC2Prq+THzdJwHuhqtlQAPN/D?=
- =?us-ascii?Q?fjKfX0Xzwm4CRftd+FZRul5DM+4FI1QHF8eFP+Q3EyKWlThdyeknKyqvdFRe?=
- =?us-ascii?Q?dmfS+JuSOLyEQgBLm38ZN1hJVaNLKVcET3fMi9pNyVEwdEnIVNfOFCzNjYNj?=
- =?us-ascii?Q?66rNRCVtciAeSWoUjlZwUvoA+ByodZ2L3DvWfnLG7YHoq5okGTZk?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e272d8f0-0ca2-4216-cda8-08df5667efbe
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 02:47:31.6189
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pjX170IsSwoIFpu4T9gjg1JASOTjSBZiE9tmVH052TjwaDXblJfD7OpvhMLPuuS0x3XE0L7WdGCY2dNN0lV54qNq2VIsmG9XPgYs8Wn9KP7CKUd6W+eOI+smEJxhKYhs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8605
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 09:53:49PM +0100, Andreas Kemnade wrote:
-> The clock of the timer can be selected, to allow that to happen, add
-> a clock with the name "32k" to give the possibility to alternatively
-> wire up a 32K clock.
->
-> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
-> ---
+When the USB host asks a gadget for the MS OS extended properties of an
+interface, fill_ext_prop() writes them into a 4096-byte buffer.  For
+each property it calls usb_ext_prop_put_name().  That function converts
+the name to UTF-16 into a slot of pnl bytes, NUL included.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+The conversion is not limited to the slot.  utf8s_to_utf16s() gets
+strlen(name) as the input length and pnl - 2 as the output limit.  That
+limit counts 16-bit characters, not bytes, so it allows about twice the
+slot.  Names made in configfs end in a NUL and always fit.  FunctionFS
+copies the names from its descriptors back to back and does not require
+a NUL, so strlen() can run on into the following names.  fill_ext_prop()
+only checks the declared sizes.  With long names, the last property
+then writes its name past the end of the buffer:
 
->  Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml | 6 ++++--
->  1 file changed, 4 insertions(+), 2 deletions(-)
->
-> diff --git a/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml b/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> index 6d41fb1203793..df4e28c27f531 100644
-> --- a/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> +++ b/Documentation/devicetree/bindings/timer/fsl,imxgpt.yaml
-> @@ -53,14 +53,16 @@ properties:
->      minItems: 2
->      items:
->        - description: SoC GPT ipg clock
-> -      - description: SoC GPT per clock
-> +      - description: SoC GPT per or 32k clock
->        - description: SoC GPT osc per clock
->
->    clock-names:
->      minItems: 2
->      items:
->        - const: ipg
-> -      - const: per
-> +      - enum:
-> +          - per
-> +          - 32k
->        - const: osc_per
->
->  required:
->
-> --
-> 2.47.3
->
->
+  BUG: KASAN: slab-out-of-bounds in utf8s_to_utf16s+0xd0/0x350
+  Write of size 2 at addr ffff88804a7c7000 by task swapper/1/0
+   put_utf16 (fs/nls/nls_base.c:124)
+   utf8s_to_utf16s (fs/nls/nls_base.c:168)
+   usb_ext_prop_put_name (drivers/usb/gadget/u_os_desc.h:86)
+   fill_ext_prop (drivers/usb/gadget/composite.c:1714)
+   composite_setup (drivers/usb/gadget/composite.c:2134)
+
+The names come from whoever writes the FunctionFS descriptors: root, or
+a user that root mounted the instance for with uid= and gid=.  By the
+code, each time the host asks for the properties, the kernel then writes
+up to 473 bytes past the buffer, with contents taken from those names.
+
+Limit the input to pnl / 2 bytes and the output to pnl / 2 - 1
+characters, so the name and its NUL stay in the slot.  configfs names
+come out as before.
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: f0175ab51993 ("usb: gadget: f_fs: OS descriptors support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+---
+Tested on d70570cf8003 with KASAN and dummy_hcd.  The test gives a
+FunctionFS gadget ten properties with 241-byte names and no NUL, then
+reads them through usbfs.  KASAN reported in 3 of 3 boots before the
+fix and in none of 3 after; the request returns 255 bytes both times.
+The same with uid 65534 writing the descriptors on an instance mounted
+for it: a report before, none after.  For configfs properties and short
+FunctionFS names, with and without a NUL, the host reads the same bytes
+before and after.  Reproducer available on request.
+
+ drivers/usb/gadget/u_os_desc.h | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/gadget/u_os_desc.h b/drivers/usb/gadget/u_os_desc.h
+index f8b9f0faa9b1..b3d2aee9ea01 100644
+--- a/drivers/usb/gadget/u_os_desc.h
++++ b/drivers/usb/gadget/u_os_desc.h
+@@ -83,8 +83,11 @@ static inline int usb_ext_prop_put_name(u8 *buf, const char *name, int pnl)
+ 	int result;
+ 
+ 	put_unaligned_le16(pnl, usb_ext_prop_name_len_ptr(buf));
+-	result = utf8s_to_utf16s(name, strlen(name), UTF16_LITTLE_ENDIAN,
+-		(wchar_t *) usb_ext_prop_name_ptr(buf), pnl - 2);
++	/* pnl is the size of the UTF-16 name in bytes, NUL included */
++	result = utf8s_to_utf16s(name, strnlen(name, pnl / 2),
++				 UTF16_LITTLE_ENDIAN,
++				 (wchar_t *)usb_ext_prop_name_ptr(buf),
++				 pnl / 2 - 1);
+ 	if (result < 0)
+ 		return result;
+ 
+-- 
+2.34.1
+
