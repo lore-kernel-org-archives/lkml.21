@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934683;
-	b=jSCysaYzEtdxWus/BKnVEJtKcs/wVYKLeSY9QiF5CAzl7vtJrA1RxXUem9AM1Ryqf4RS
-	 /pA25OYV0/9IsYwx6Gm5PXyldC9jrvTjubb9pbre3neWMNMeKKz2LCxLT2vpqZKlYh0I6
-	 i9LbZ3iVTgX6aWd1E3YqLO4Sp0dF4zSPCJdM+EjMvLybgDEItSRy324/vwOg5XMD55YZO
-	 E1KV1mTEu26PFgSWA+JKLHRQt/iLNr/wyj2hOpStYK0bKz9TppiJ2udGVQV3qxjh2Tpum
-	 /OtRyEmBlaYtcjPMywedPhCprbGvt1h3fT6UnSAAh/W2g3Q6ozSuSO6wwMDyGrkgEmw==
+	t=1796934695;
+	b=KNamN0iVG5im6cf1jFgu1WBOwDpRyMlddydEns769lfgP2WB+5L83ztDSpwwAE5PJ1Mr
+	 tIBEUUzeWw2xy6moAB4sFwdyDb1fMXPR2mLCS4hWBthYPpEffp89CbwtPB1H2uOnDj/FW
+	 DYcWkzTnqF49CY7/yxaoUfjbj5ov6SBYJn5ZWfnPese7V+luE43lQAtwt2wgSPPzOuIkX
+	 B9KxEZEEkF2g34vwkIq+shKqbNHIwfzDfWHUOD1zfo+Vx2tau7ILAm3adBVljCc4/m7hp
+	 lk5Vet4CWK3i8LmSihUN5FLovvAZEiGw7+YoBtmJOc8fnRHR44T8/XrA7WVAkwGgRYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934683;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VB4DHoPyBPSaMcwFeMTzlie+MapsIJ9DxN2w3dwlYpM=;
-	b=q/NscJnJCxEiX33s0Bw6j69+Fb/QQBzl58moEWyW9n7quynmYttgE7wLOQc9GcOCbvIP
-	 zFZJrR4pos9JZ0U96HuKp6i8tAOExX32Xy5/i8qpyKHIJ2ObcYzTFu3z3WsWwCT/2531h
-	 zuULO3LfsnQzo5sdpO6Bb3hyphLzKFxY2dY8Iw21PUpt+volsyfR8oARipWA5kc5Dtbsn
-	 /MxxMTL8cBW7CShZHaaZoq0+7WIMtJ0L4mImjFTWpPZcmY/PsNNfO/Kw4SvoDJLlyxiaV
-	 nHLWoQ2Av+IdSCLejPXhdigzCWf/fBVhrSU7HkcoKrjhmQMGTPiCUyh2Y1SiQpHnzrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934695;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=qncbdwkwL2ubrkng/fidcnKpCIdJhgrqj7Gd58WSPDw=;
+	b=Y6w/AXUmeqsf09YjANIBXTJ6LUw5kJV+uXJzk74NqH3ARBunN97Vr1Pefkrbyw8RaCnm
+	 gx/xDpp8e/enToVJ2bfoalttSaockLXHWjjicjynORnbvhkB8ZVgFisKpO5Bn1K/K55VP
+	 XjXMLO1Bgea6Qi1eepE3Ly+1pTD5wNyvaoiMtx1uDm2DDlY6MKzH8gADJGaea4OKPOW+q
+	 6HM14zH3RShEOJ7C1gYFyUYMQ4khdWJ1NPPipwl7HHmd1NpekNHNMiB47Y3rY7M5su09b
+	 +HRDUMIeS6Ulgx23z8Kj/l1BcfhBfG+Kv/e634ITaNmmWQxXm+9/RHy9IOlpT8S4d8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxdLS8f4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ea/ShOz3";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194F4606A31A;
-	Thu, 10 Dec 2026 20:31:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EBA606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:31:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EBA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxdLS8f4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6493E1F0092B;
-	Thu, 10 Dec 2026 20:31:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934682;
-	bh=VB4DHoPyBPSaMcwFeMTzlie+MapsIJ9DxN2w3dwlYpM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JxdLS8f4kHSrJbrUqccmrV3UIIi5nQLkQW2IcgM8G52WaZpCtmLe0nrQtwp1vETWC
-	 PfawSIJoKzRR0yXQ59SuIo+kzHjMo6MGCm+JMqEaf3SlUWSuf1kAWFWPPRSysI6IET
-	 wVAKdLNAobfR8UN6RfJt8w18A7Y1EVU82mwvTSDmHKqTm9OsDH+beJ5CKllH3lNuR1
-	 2Xl7iTa+s05Zgnw/j09L6mybEzgIUIJ2iearXTvbpM3jJBdx6wDI7//ZWiX2QprLzJ
-	 nCuEAeSgiXMcjwyvfM082Pm8ahjwybzWtihRYNh//c2t1ZuA9z3JnBmvvmvpX3PaN1
-	 uxMYuLAcCVTOw==
-Date: Thu, 10 Dec 2026 14:31:20 -0600
-From: Rob Herring <robh@kernel.org>
-To: Fil Dunsky <filipp.dunsky@gmail.com>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-mtd@lists.infradead.org,
-	Markus Elfring <Markus.Elfring@web.de>, devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ea/ShOz3
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2920eca2so158805e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:31:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796934692; x=1797539492; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=qncbdwkwL2ubrkng/fidcnKpCIdJhgrqj7Gd58WSPDw=;
+        b=Ea/ShOz3WlCHrArgIvcRIfERm4xSf/lfxQI2y4ks2cDglcIEtKyBdZ7clPqTTKUu9V
+         6FFLyc1j/ukFRs5elP1A7ifbkye6COshbigfosJcgYSenP5W7BhTh2lEughOGAqJHN3B
+         nHoM8Z0akGt5eUGkJtY1+6JF8TEVqApO9RuUo26ioCB9yLnG+7mrrJaZ7g8sGfAH0XKu
+         OPhFLwZJk8Ecj0FZMJyKflv7rgZ1AEXuSUh8TfJw6qjBEvm4bFJk5ECpvKrIRxHfhHep
+         avD939PBi3Vlw4dbvvSjXndrS3vOkJm53uDPOBY57zI4pM6wexVfk9A9B+Iau8s2H8nO
+         YDwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796934692; x=1797539492;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qncbdwkwL2ubrkng/fidcnKpCIdJhgrqj7Gd58WSPDw=;
+        b=nuVIsGmYVPrmBTWcBG9jDPdpiq24SfDF3HB6piF8ArNYV2BgK6k+xTJkjEDseQRcv7
+         7wYkfsd958fBeSLdxEvs2fJhIYeo5dbjyhJpoVXfkHJX1GzOh5xQTBl+nMCQEY50CWPv
+         NOW8tjpd+C0dSHcP/t4IfN88/mNnFdnWDHeF8byPzTrjlUjOpQn0kTlNlcCJz1A7UQ6P
+         dMUR/2pNyidiQlvU85lVKO8tJDSw8nxdHA7QVePhMzTZt8tMyVNSett5HzXM0h1gNXo4
+         +NtNBGaskynlhj2XLcaaw9pMbHK4z7Xicz0cBZLBLeb3cvIHj5OLfrLEjqRemrBUOTkF
+         uQrw==
+X-Forwarded-Encrypted: i=1; AL+hErHgReveu9dmSPApa1dw2Y5c82eC/Q3yjSGf+mLrLpjUw8gsacg/blaTucYnIiMmgjOY2SJp8Z0T0rtezW0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KfQuDiHGoIdc1sx+W+UCdlA41JyaVA8cqeHUC/uAjhJmOyj3b
+	3gbwsgV7JA4kIBJoFd6sBq8ZU1ns8iZzftvM4q81JBED13XXEZXeWjO1
+X-Gm-Gg: AZFdTZdupFerV7EKqUPosOlBpz0URbcv6GxAbmJMm9pVU35oK+lKX+t1F2NJBnPqHVf
+	2GCXVZo0/pt5tmnN8h/Xu+rGBHXTz/THtEB20GTt/T0v+A7W2vJafweod/nI1fAeB4Q9q4eQikX
+	ygNOVa0m5ko2A8M87XRUxHlNr/Qw+Z/Sboe8a3y5lsorN0vfmizBcDax1tGMuoAgntkZHPQXQhi
+	ffliI0RRN2mHvKtw/AOgwzv9+H1/YfqPik6StVCVNYqoJT4Yokz12W+YMfRE9x1xep2LazKvq6p
+	kc0iqo7TnhzqD5CHQIw5crnaKThgRUMG8cpGCh2xlUMu3a/Xt9Wf/q5tiqpO8kkI64IANO5rrtx
+	SkATTZ9IiId539hrE3XyHuZSI/6kbCLVrFhGBY04wrbxpZFDbeadQdTxWX/grQxBGtuJZbz6vwl
+	6TIZ+8229zwkfMRUPSI93KBuE+6IQxBq7xZbKQbpWETknKlb6O77IpIgivzAD8eqnX1rLMfIQwS
+	e7DczkTp1pXr/8TinBY2Z8BNZ8ZbA1T2GDNiXhOU3n/Wm54q10XMuCW/g+n9NSBot1Nt/fZftNx
+	yP5mrU+LoC/Cw12NOQ+fiq6pPlp//L2jXmBsvFYmKzWdsLU3W9xAy7D1fjj3/aihTcgD3w568WV
+	mNICyLkKoR+eUCzEyjJ4654k=
+X-Received: by 2002:a05:600c:8693:b0:4bb:c9f8:aeb with SMTP id 5b1f17b1804b1-4bc279abd18mr7486075e9.1.1796934691954;
+        Thu, 10 Dec 2026 12:31:31 -0800 (PST)
+Received: from ?IPv6:2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab? ([2a07:7e87:399d:0:3f95:6cc9:d6ee:70ab])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28897d95sm4737745e9.9.2026.12.10.12.31.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 12:31:31 -0800 (PST)
+Message-ID: <82b4b3d1a0654f0443d416ca61d479408db8af98.camel@gmail.com>
+Subject: Re: [PATCH RFC v2] Bluetooth: Add a default CE length for LE
+ connection parameters
+From: Andrea Mastellone <artu72@gmail.com>
+To: cochcoder <cochcoder@proton.me>
+Cc: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
+	 <luiz.dentz@gmail.com>, linux-bluetooth@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v14 2/4] dt-bindings: mtd: Describe the Cortina CS7542
- flash controller
-Message-ID: <20261210203120.GA1170147-robh@kernel.org>
-References: <20261209-b4-cs7542-nand-v14-0-4f422ea36109@gmail.com>
- <20261209-b4-cs7542-nand-v14-2-4f422ea36109@gmail.com>
+Date: Thu, 10 Dec 2026 21:31:29 +0100
+In-Reply-To: <I48gB0l0f3C0sd860r6CG0Siis5V0ZszVOUg4q0znwtbR7Pk-Buz9jPBGdQOhmwd4mZIQYupHO1CaQ-bhusVilz14kLx449Q7gbIQSwVMAA=@proton.me>
+References: <20261210-le-conn-ce-len-v2-1-a15b9d02a44d@gmail.com>
+	 <I48gB0l0f3C0sd860r6CG0Siis5V0ZszVOUg4q0znwtbR7Pk-Buz9jPBGdQOhmwd4mZIQYupHO1CaQ-bhusVilz14kLx449Q7gbIQSwVMAA=@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,301 +104,405 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-b4-cs7542-nand-v14-2-4f422ea36109@gmail.com>
 
-On Wed, Dec 09, 2026 at 01:31:18PM +0300, Fil Dunsky wrote:
-> Describe the register bank, banked data aperture, clock, interrupt and
-> reset under a single flash controller node. Its NAND interface has two
-> chip selects and can use the receive and transmit sides of SSP DMA
-> queue 5.
-> 
-> Use the generic memory-controller node name, as the node represents
-> resources shared by multiple flash interfaces.
-> 
-> Describe parallel NOR chip selects and the serial command interface
-> under the same controller. The banked aperture and the mode selector
-> are owned by the shared controller.
-> 
-> Use the common NAND chip properties. The example uses the 256-byte
-> Hamming layout used on Almond+.
-> 
-> Codex assisted with drafting this binding and its validation cases.
-> 
-> Explicitly reject unavailable NAND chip selects so that the common
-> controller schema cannot admit them through its generic child pattern.
-> 
-> The child reg selects a native CE line. GPIO chip selection has no
-> defined role on this interface.
-> 
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
-> ---
->  .../bindings/mtd/cortina,cs7542-flash.yaml         | 221 +++++++++++++++++++++
->  1 file changed, 221 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
-> new file mode 100644
-> index 000000000..b0824d687
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-flash.yaml
-> @@ -0,0 +1,221 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/mtd/cortina,cs7542-flash.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Cortina Systems CS7542 flash controller
-> +
-> +maintainers:
-> +  - Fil Dunsky <filipp.dunsky@gmail.com>
-> +
-> +description:
-> +  The CS7542 flash controller on the AXI peripheral bus has register space,
-> +  a banked data aperture, an interrupt and a reset shared by the NAND,
-> +  parallel NOR and serial flash interfaces. The controller registers select
-> +  the bank exposed in the aperture. The NAND interface has two chip selects
-> +  and supports 8-bit and 16-bit devices, programmed I/O, hardware Hamming
-> +  ECC with 256-byte or 512-byte steps, and hardware BCH ECC. The parallel
-> +  NOR interface selects one of two chip enables and extends the address
-> +  through a register. The serial flash interface uses its own opcode,
-> +  address and chip-enable fields. The interfaces share the flash type
-> +  selector and must serialize operations that use the shared resources.
-> +
-> +properties:
-> +  $nodename:
-> +    pattern: "^memory-controller@[0-9a-f]+$"
-> +
-> +  compatible:
-> +    const: cortina,cs7542-flash
-> +
-> +  reg:
-> +    items:
-> +      - description: Flash controller registers
-> +      - description: Banked flash data aperture
-> +
-> +  reg-names:
-> +    items:
-> +      - const: regs
-> +      - const: data
-> +
-> +  clocks:
-> +    maxItems: 1
-> +    description: AXI bus clock
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +    description: Flash controller interrupt
-> +
-> +  resets:
-> +    maxItems: 1
-> +    description: Reset shared by the NAND, parallel NOR and serial flash
-> +      interfaces in the flash controller
-> +
-> +  nand-controller:
-> +    type: object
-> +    $ref: /schemas/mtd/nand-controller.yaml#
-> +
-> +    properties:
-> +      cs-gpios: false
-> +
-> +      dmas:
-> +        items:
-> +          - description: Receive channel of SSP DMA queue 5
-> +          - description: Transmit channel of SSP DMA queue 5
-> +
-> +      dma-names:
-> +        items:
-> +          - const: rx
-> +          - const: tx
-> +
-> +    dependencies:
-> +      dmas: [dma-names]
-> +      dma-names: [dmas]
-> +
-> +    patternProperties:
-> +      "^nand@[2-9a-f]$": false
-> +      "^nand@[01]$":
-> +        type: object
-> +        $ref: /schemas/mtd/raw-nand-chip.yaml#
+Hi Kyle,
 
-blank line
+Thanks, and sorry: I missed your series because of the different title.
+Since Luiz suggested a per-peer MGMT setting and your series covers
+connection creation as well, please consider my RFC (v1 and v2)
+withdrawn in favour of yours. One proposal is better than two.
 
-> +        properties:
-> +          reg:
-> +            minimum: 0
-> +            maximum: 1
+A few data points that may help your series:
 
-blank line
+- Android's hearing aid profile sets a CE length when it connects to an
+  ASHA device: min =3D max =3D 0x000c (7.5 ms) for a 20 ms interval, and
+  min 0x0006 for 10 ms (MIN_CE_LEN_20MS_CI / MAX_CE_LEN_20MS_CI in
+  system/bta/hearing_aid/hearing_aid.cc).
 
-> +        unevaluatedProperties: false
+- What I measured on an Intel AX210 with a Nucleus 7 + Nucleus 8 pair,
+  both links at 20 ms: with CE length 0 one side often ran at about 25
+  packets/s instead of 50. Re-sending the same update with a CE length
+  of 3.75 ms placed the two links apart, and both ran at 50/s. When the
+  CE length only came with a second update after BlueZ's, the gap
+  between the two cost 10-30 packets at every stream start; with the CE
+  length already in the first update, that transient went away.
 
-Move this up after the $ref
+- A case your series might want to consider: today the right processor
+  reconnected while a stream was running. Its new link got CE 3.75 ms,
+  but the controller placed it on top of the left link, which had been
+  running at 20 ms with the same CE length. The left side dropped to
+  about 27 packets/s until its parameters were sent again, which moved
+  it (a userspace watchdog did that after 3 s). So hints on the joining
+  link alone may not be enough. Re-issuing the update for the existing
+  link of the set may also be needed, unless that should stay in
+  userspace.
 
-> +
-> +    unevaluatedProperties: false
+I'd be glad to test v5 with the N7 + N8 pair on the AX210 (Fedora,
+7.3.8): per-side packet rate with and without hints, the stream-start
+transient, and a link rejoining a running stream. Is there a btmgmt
+command or another tool to set the hints with v5? If not, I'll write a
+small MGMT client for the test.
 
-Move this up after the $ref
+Thanks,
 
-> +
-> +  nor-controller:
-> +    type: object
-> +    description: Parallel NOR interface on the banked flash aperture.
+Andrea
 
-blank line
-
-> +    properties:
-> +      '#address-cells':
-> +        const: 2
-> +        description: Chip select followed by byte offset within that chip.
-
-blank line
-
-> +      '#size-cells':
-> +        const: 1
-
-blank line
-
-> +    patternProperties:
-> +      '^flash@[01],0$':
-> +        type: object
-> +        $ref: /schemas/mtd/mtd-physmap.yaml#
-
-blank line
-
-> +        properties:
-> +          compatible:
-> +            contains:
-> +              enum: [cfi-flash, jedec-flash]
-
-blank line. And so on...
-
-> +          reg:
-> +            items:
-> +              - items:
-> +                  - enum: [0, 1]
-> +                  - const: 0
-> +                  - minimum: 1
-> +          bank-width:
-> +            enum: [1, 2]
-> +        required:
-> +          - bank-width
-> +    required:
-> +      - '#address-cells'
-> +      - '#size-cells'
-> +    additionalProperties: false
-
-Move this up before 'properties'.
-
-I assume these devices are MMIO? If so, the 'reg' entry should be 
-translatable and you are missing 'ranges' in both memory-controller and 
-nor-controller nodes. 
-
-> +
-> +  spi:
-> +    type: object
-> +    description: Dedicated serial flash command and data interface.
-> +    $ref: /schemas/spi/spi-controller.yaml#
-> +    properties:
-> +      '#address-cells':
-> +        const: 1
-> +      '#size-cells':
-> +        const: 0
-> +    patternProperties:
-> +      '^flash@[01]$':
-> +        type: object
-> +        $ref: /schemas/mtd/jedec,spi-nor.yaml#
-> +        properties:
-> +          reg:
-> +            maximum: 1
-> +    required:
-> +      - '#address-cells'
-> +      - '#size-cells'
-> +    additionalProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - clocks
-> +  - interrupts
-> +
-> +anyOf:
-> +  - required: [nand-controller]
-> +  - required: [nor-controller]
-> +  - required: [spi]
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    memory-controller@f0050000 {
-> +        compatible = "cortina,cs7542-flash";
-> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-> +        reg-names = "regs", "data";
-> +        clocks = <&axi_clk>;
-> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        nand-controller {
-> +            #address-cells = <1>;
-> +            #size-cells = <0>;
-> +
-> +            nand@0 {
-> +                reg = <0>;
-> +                nand-ecc-algo = "hamming";
-> +                nand-ecc-step-size = <256>;
-> +                nand-ecc-strength = <1>;
-> +            };
-> +        };
-> +    };
-> +
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    memory-controller@f0050000 {
-> +        compatible = "cortina,cs7542-flash";
-> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-> +        reg-names = "regs", "data";
-> +        clocks = <&axi_clk>;
-> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        nor-controller {
-> +            #address-cells = <2>;
-> +            #size-cells = <1>;
-> +
-> +            flash@0,0 {
-> +                compatible = "cfi-flash";
-> +                reg = <0 0 0x01000000>;
-> +                bank-width = <2>;
-> +            };
-> +        };
-> +    };
-> +
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    memory-controller@f0050000 {
-> +        compatible = "cortina,cs7542-flash";
-> +        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-> +        reg-names = "regs", "data";
-> +        clocks = <&axi_clk>;
-> +        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-> +
-> +        spi {
-> +            #address-cells = <1>;
-> +            #size-cells = <0>;
-> +
-> +            flash@0 {
-> +                compatible = "jedec,spi-nor";
-> +                reg = <0>;
-> +                spi-max-frequency = <10000000>;
-> +            };
-> +        };
-> +    };
-
-Why 3 examples? Are they mutually exclusive?
-
-Rob
+On Thu, 2026-12-10 at 19:28 +0000, cochcoder wrote:
+> Hi Andrea,
+>=20
+> I'm already working on the same CE-length issue and have a related
+> kernel series:
+> https://lore.kernel.org/linux-bluetooth/20261210190935.259218-1-cochcoder=
+@proton.me/
+> I've CC'd you on v5.
+>=20
+> On my earlier version, Luiz suggested treating CE length as a
+> connection
+> parameter configured through MGMT rather than an L2CAP socket option.
+> So=20
+> I've implemented a per-peer MGMT command, keeping the existing Load
+> Connection Parameters wire format unchanged. Although I'm not sure=20
+> whether adapter-wide defaults should also exist.
+> https://lore.kernel.org/linux-bluetooth/CABBYNZKVKddYsJMgwE6sXXjFw3fwT1FA=
+0Z0wZLBTwiEgk_QL5g@mail.gmail.com/
+>=20
+> For your second question, my current series supplies the hints during
+> both
+> legacy and extended connection creation, as well as the three
+> existing-link
+> update paths you cover. v5 of the patch also waits for the matching
+> update
+> completion and preserves the hints across connection parameter
+> cleanup.
+>=20
+> For the BlueZ side, the new MGMT command still needs userspace
+> integration.=20
+> I made a earlier BlueZ patch that uses the old socket interface and
+> needs=20
+> adapting to this new method.=20
+> https://github.com/bluez/bluez/pull/2964
+>=20
+> I'd be more than happy if you'd be willing to review/test my patches
+> or=20
+> even combining the two together.=20
+>=20
+> Thanks,=20
+> Kyle
+>=20
+>=20
+>=20
+> On Thursday, December 10th, 2026 at 6:11 AM, Andrea Mastellone via B4
+> Relay <devnull+artu72.gmail.com@kernel.org> wrote:
+>=20
+> > From: Andrea Mastellone <artu72@gmail.com>
+> >=20
+> > The host always sends Minimum_CE_Length and Maximum_CE_Length 0
+> > when it
+> > sets LE connection parameters on an existing connection: in
+> > hci_le_conn_update_sync() (parameters set through mgmt, e.g. by
+> > bluetoothd), in le_conn_update_sync() (L2CAP Connection Parameter
+> > Update
+> > Requests from the peripheral) and in the reply to an LE Remote
+> > Connection
+> > Parameter Request (the Link Layer procedure).
+> >=20
+> > With several connections at the same interval, a CE length of 0 can
+> > let
+> > the controller place their connection events on top of each other,
+> > and
+> > then it serves each link only every other event. This happens with
+> > an
+> > Intel AX210 streaming ASHA to the two devices of a binaural hearing
+> > aid
+> > set (Cochlear Nucleus 7 and Nucleus 8): both links run at 20 ms
+> > with one
+> > audio packet per event, and after the update with CE length 0 one
+> > side
+> > gets about 25 packets per second instead of 50, so its audio breaks
+> > up.
+> > Sending the same update with a CE length of 3.75 ms (0x0006),
+> > enough for
+> > one packet exchange, makes the controller keep the events apart,
+> > and
+> > both sides run at 50 packets per second. Android's hearing aid
+> > profile
+> > sets a CE length too: 7.5 ms (0x000c) as both minimum and maximum
+> > for a
+> > 20 ms interval.
+> >=20
+> > Doing this from user space means sending a second update over a raw
+> > HCI
+> > socket after the one from bluetoothd. Between the two, at every
+> > stream
+> > start, one side ran at half rate with about 200 ms of TX latency
+> > and
+> > lost 10 to 30 packets.
+> >=20
+> > Add le_conn_min_ce_len and le_conn_max_ce_len to the default system
+> > configuration (types 0x0025 and 0x0026, in units of 0.625 ms,
+> > default 0,
+> > which keeps the current behaviour) and use them in these three
+> > places.
+> > The two values are set separately, so read each once and never send
+> > a
+> > maximum below the minimum.
+> >=20
+> > Signed-off-by: Andrea Mastellone <artu72@gmail.com>
+> > ---
+> > This is an RFC because I am not sure about the interface. The
+> > problem
+> > and the measurements are in the commit message; the btmon captures
+> > and
+> > the user space workaround are at
+> > https://github.com/artu72/asha-binaural-linux
+> >=20
+> > Questions:
+> >=20
+> > 1. Is the default system configuration the right place? It applies
+> > to
+> > =C2=A0=C2=A0 every LE connection of the adapter, while only some links =
+need
+> > it
+> > =C2=A0=C2=A0 (here the two links of an ASHA set). A per-device value wo=
+uld
+> > need
+> > =C2=A0=C2=A0 new fields in Load Connection Parameters. The CE length is=
+ only
+> > a
+> > =C2=A0=C2=A0 hint for the controller, so a global default looked accept=
+able,
+> > and
+> > =C2=A0=C2=A0 the default of 0 keeps the current behaviour.
+> >=20
+> > 2. Should the same values also be used when the connection is
+> > created
+> > =C2=A0=C2=A0 (hci_le_create_conn_sync(), set_ext_conn_params())? This v=
+ersion
+> > =C2=A0=C2=A0 covers the three places where the host sets parameters on =
+an
+> > =C2=A0=C2=A0 existing connection.
+> >=20
+> > 3. The new types also need to be documented in doc/mgmt-api.txt,
+> > and
+> > =C2=A0=C2=A0 bluetoothd needs main.conf options to set them. I can send=
+ the
+> > BlueZ
+> > =C2=A0=C2=A0 side if the kernel side is acceptable.
+> >=20
+> > Testing: the same change as a module parameter (one value used as
+> > minimum and maximum, in hci_le_conn_update_sync() and
+> > le_conn_update_sync()) has been running on 7.3.7 and 7.3.8 with an
+> > AX210 and a Nucleus 7 + Nucleus 8 pair since 6 December. After each
+> > stream start there is a single update that already has CE length
+> > 3.75 ms, and both links run at 50 packets per second. This version
+> > is
+> > compile-tested (W=3D1) on bluetooth-next. The Link Layer reply path
+> > is
+> > not exercised by these devices: they use L2CAP Connection Parameter
+> > Update Requests.
+> > ---
+> > Changes in v2:
+> > - Split the value into a minimum (0x0025) and a maximum (0x0026),
+> > like
+> > =C2=A0 the other min/max pairs in the default system configuration.
+> > - Read each value once (READ_ONCE/WRITE_ONCE) and never send a
+> > maximum
+> > =C2=A0 below the minimum.
+> > - Also use the values in the reply to LE Remote Connection
+> > Parameter
+> > =C2=A0 Request, and fix the commit message, which attributed peripheral
+> > =C2=A0 requests in general to le_conn_update_sync().
+> > - Mention Android's CE length for hearing aids (7.5 ms at 20 ms).
+> > - Link to v1:
+> > https://lore.kernel.org/r/20261208-le-conn-ce-len-v1-1-33e3cf037ced@gma=
+il.com
+> > ---
+> > =C2=A0include/net/bluetooth/hci_core.h |=C2=A0 4 ++++
+> > =C2=A0net/bluetooth/hci_conn.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 | 17 +++++++++++++++--
+> > =C2=A0net/bluetooth/hci_core.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0 2 ++
+> > =C2=A0net/bluetooth/hci_event.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0 |=C2=A0 3 +--
+> > =C2=A0net/bluetooth/hci_sync.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0 3 +--
+> > =C2=A0net/bluetooth/mgmt_config.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 14 ++=
+++++++++++++
+> > =C2=A06 files changed, 37 insertions(+), 6 deletions(-)
+> >=20
+> > diff --git a/include/net/bluetooth/hci_core.h
+> > b/include/net/bluetooth/hci_core.h
+> > index a5a759e8f257..e1e4309d5e64 100644
+> > --- a/include/net/bluetooth/hci_core.h
+> > +++ b/include/net/bluetooth/hci_core.h
+> > @@ -417,6 +417,8 @@ struct hci_dev {
+> > =C2=A0=09__u16=09=09le_conn_max_interval;
+> > =C2=A0=09__u16=09=09le_conn_latency;
+> > =C2=A0=09__u16=09=09le_supv_timeout;
+> > +=09__u16=09=09le_conn_min_ce_len;
+> > +=09__u16=09=09le_conn_max_ce_len;
+> > =C2=A0=09__u16=09=09le_min_rate_interval;
+> > =C2=A0=09__u16=09=09le_def_tx_len;
+> > =C2=A0=09__u16=09=09le_def_tx_time;
+> > @@ -2682,6 +2684,8 @@ void mgmt_conn_subrate_notify(struct hci_dev
+> > *hdev, struct hci_conn *conn,
+> > =C2=A0=09=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 u8 status);
+> >=20
+> > =C2=A0int hci_abort_conn(struct hci_conn *conn, u8 reason);
+> > +void hci_le_conn_ce_len(struct hci_dev *hdev, __le16 *min_ce_len,
+> > +=09=09=09__le16 *max_ce_len);
+> > =C2=A0void hci_le_conn_update(struct hci_conn *conn, u16 min, u16 max,
+> > u16 latency,
+> > =C2=A0=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 u16 to_multiplier);
+> >=20
+> > diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+> > index efeeb78585c4..6cfeec532f4c 100644
+> > --- a/net/bluetooth/hci_conn.c
+> > +++ b/net/bluetooth/hci_conn.c
+> > @@ -501,6 +501,20 @@ bool hci_setup_sync(struct hci_conn *conn,
+> > __u16 handle)
+> > =C2=A0=09return hci_setup_sync_conn(conn, handle);
+> > =C2=A0}
+> >=20
+> > +/* Minimum and maximum CE length for the LE connection parameters
+> > sent by the
+> > + * host. The two values are set separately through mgmt, so read
+> > each once
+> > + * and never return a maximum below the minimum.
+> > + */
+> > +void hci_le_conn_ce_len(struct hci_dev *hdev, __le16 *min_ce_len,
+> > +=09=09=09__le16 *max_ce_len)
+> > +{
+> > +=09u16 min_ce =3D READ_ONCE(hdev->le_conn_min_ce_len);
+> > +=09u16 max_ce =3D READ_ONCE(hdev->le_conn_max_ce_len);
+> > +
+> > +=09*min_ce_len =3D cpu_to_le16(min_ce);
+> > +=09*max_ce_len =3D cpu_to_le16(max(min_ce, max_ce));
+> > +}
+> > +
+> > =C2=A0struct le_conn_update_data {
+> > =C2=A0=09struct hci_conn *conn;
+> > =C2=A0=09u16=09min;
+> > @@ -536,8 +550,7 @@ static int le_conn_update_sync(struct hci_dev
+> > *hdev, void *data)
+> > =C2=A0=09cp.conn_interval_max=09=3D cpu_to_le16(d->max);
+> > =C2=A0=09cp.conn_latency=09=09=3D cpu_to_le16(d->latency);
+> > =C2=A0=09cp.supervision_timeout=09=3D cpu_to_le16(d->to_multiplier);
+> > -=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
+> > -=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
+> > +=09hci_le_conn_ce_len(hdev, &cp.min_ce_len, &cp.max_ce_len);
+> > =C2=A0=09timeout=09=09=09=3D conn->conn_timeout;
+> >=20
+> > =C2=A0=09hci_dev_unlock(hdev);
+> > diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+> > index 024960e9af66..be0caf570849 100644
+> > --- a/net/bluetooth/hci_core.c
+> > +++ b/net/bluetooth/hci_core.c
+> > @@ -2639,6 +2639,8 @@ struct hci_dev *hci_alloc_dev_priv(int
+> > sizeof_priv)
+> > =C2=A0=09hdev->le_conn_max_interval =3D 0x0028;
+> > =C2=A0=09hdev->le_conn_latency =3D 0x0000;
+> > =C2=A0=09hdev->le_supv_timeout =3D 0x002a;
+> > +=09hdev->le_conn_min_ce_len =3D 0x0000;
+> > +=09hdev->le_conn_max_ce_len =3D 0x0000;
+> > =C2=A0=09hdev->le_def_tx_len =3D 0x001b;
+> > =C2=A0=09hdev->le_def_tx_time =3D 0x0148;
+> > =C2=A0=09hdev->le_max_tx_len =3D 0x001b;
+> > diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+> > index 98070f5e8285..9060334f3c31 100644
+> > --- a/net/bluetooth/hci_event.c
+> > +++ b/net/bluetooth/hci_event.c
+> > @@ -7671,8 +7671,7 @@ static void
+> > hci_le_remote_conn_param_req_evt(struct hci_dev *hdev, void *data,
+> > =C2=A0=09cp.interval_max =3D ev->interval_max;
+> > =C2=A0=09cp.latency =3D ev->latency;
+> > =C2=A0=09cp.timeout =3D ev->timeout;
+> > -=09cp.min_ce_len =3D 0;
+> > -=09cp.max_ce_len =3D 0;
+> > +=09hci_le_conn_ce_len(hdev, &cp.min_ce_len, &cp.max_ce_len);
+> >=20
+> > =C2=A0=09hci_send_cmd(hdev, HCI_OP_LE_CONN_PARAM_REQ_REPLY,
+> > sizeof(cp), &cp);
+> >=20
+> > diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+> > index ece4d8e44713..8e0e07e86c72 100644
+> > --- a/net/bluetooth/hci_sync.c
+> > +++ b/net/bluetooth/hci_sync.c
+> > @@ -8205,8 +8205,7 @@ int hci_le_conn_update_sync(struct hci_dev
+> > *hdev, struct hci_conn *conn,
+> > =C2=A0=09cp.conn_interval_max=09=3D cpu_to_le16(params-
+> > >conn_max_interval);
+> > =C2=A0=09cp.conn_latency=09=09=3D cpu_to_le16(params-
+> > >conn_latency);
+> > =C2=A0=09cp.supervision_timeout=09=3D cpu_to_le16(params-
+> > >supervision_timeout);
+> > -=09cp.min_ce_len=09=09=3D cpu_to_le16(0x0000);
+> > -=09cp.max_ce_len=09=09=3D cpu_to_le16(0x0000);
+> > +=09hci_le_conn_ce_len(hdev, &cp.min_ce_len, &cp.max_ce_len);
+> >=20
+> > =C2=A0=09return __hci_cmd_sync_status(hdev, HCI_OP_LE_CONN_UPDATE,
+> > =C2=A0=09=09=09=09=C2=A0=C2=A0=C2=A0=C2=A0 sizeof(cp), &cp,
+> > HCI_CMD_TIMEOUT);
+> > diff --git a/net/bluetooth/mgmt_config.c
+> > b/net/bluetooth/mgmt_config.c
+> > index ccba61f94977..fae9df18b577 100644
+> > --- a/net/bluetooth/mgmt_config.c
+> > +++ b/net/bluetooth/mgmt_config.c
+> > @@ -95,6 +95,8 @@ int read_def_system_config(struct sock *sk,
+> > struct hci_dev *hdev, void *data,
+> > =C2=A0=09=09HDEV_PARAM_U8(hdt_def_format);
+> > =C2=A0=09=09HDEV_PARAM_U16(hdt_def_rates);
+> > =C2=A0=09=09HDEV_PARAM_U8(eks_oppt);
+> > +=09=09HDEV_PARAM_U16(le_conn_min_ce_len);
+> > +=09=09HDEV_PARAM_U16(le_conn_max_ce_len);
+> > =C2=A0=09} __packed rp =3D {
+> > =C2=A0=09=09TLV_SET_U16(0x0000, def_page_scan_type),
+> > =C2=A0=09=09TLV_SET_U16(0x0001, def_page_scan_int),
+> > @@ -133,6 +135,8 @@ int read_def_system_config(struct sock *sk,
+> > struct hci_dev *hdev, void *data,
+> > =C2=A0=09=09TLV_SET_U8(0x0022, hdt_def_format),
+> > =C2=A0=09=09TLV_SET_U16(0x0023, hdt_def_rates),
+> > =C2=A0=09=09TLV_SET_U8(0x0024, eks_oppt),
+> > +=09=09TLV_SET_U16(0x0025, le_conn_min_ce_len),
+> > +=09=09TLV_SET_U16(0x0026, le_conn_max_ce_len),
+> > =C2=A0=09};
+> >=20
+> > =C2=A0=09bt_dev_dbg(hdev, "sock %p", sk);
+> > @@ -241,6 +245,8 @@ int set_def_system_config(struct sock *sk,
+> > struct hci_dev *hdev, void *data,
+> > =C2=A0=09=09case 0x001d:
+> > =C2=A0=09=09case 0x001e:
+> > =C2=A0=09=09case 0x0023:
+> > +=09=09case 0x0025:
+> > +=09=09case 0x0026:
+> > =C2=A0=09=09=09exp_type_len =3D sizeof(u16);
+> > =C2=A0=09=09=09break;
+> > =C2=A0=09=09case 0x001f:
+> > @@ -444,6 +450,14 @@ int set_def_system_config(struct sock *sk,
+> > struct hci_dev *hdev, void *data,
+> > =C2=A0=09=09case 0x0024:
+> > =C2=A0=09=09=09hdev->eks_oppt =3D !!TLV_GET_U8(buffer);
+> > =C2=A0=09=09=09break;
+> > +=09=09case 0x0025:
+> > +=09=09=09WRITE_ONCE(hdev->le_conn_min_ce_len,
+> > +=09=09=09=09=C2=A0=C2=A0 TLV_GET_LE16(buffer));
+> > +=09=09=09break;
+> > +=09=09case 0x0026:
+> > +=09=09=09WRITE_ONCE(hdev->le_conn_max_ce_len,
+> > +=09=09=09=09=C2=A0=C2=A0 TLV_GET_LE16(buffer));
+> > +=09=09=09break;
+> > =C2=A0=09=09default:
+> > =C2=A0=09=09=09bt_dev_warn(hdev, "unsupported parameter
+> > %u", type);
+> > =C2=A0=09=09=09break;
+> >=20
+> > ---
+> > base-commit: 37d36a7c7d904fe7f4151c575ddebe2111a7cad1
+> > change-id: 20261208-le-conn-ce-len-958daa49ed99
+> >=20
+> > Best regards,
+> > --
+> > Andrea Mastellone <artu72@gmail.com>
+> >=20
+> >=20
+> >=20
