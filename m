@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890626;
-	b=qq+rAS+9kccQR+vF/guB5FwIoBZqYNHBlcpXnnyj+pwI6VPb/ZsNIcsBPrMahQ9t5KvF
-	 tGOxAM7SIgYcLqrjuRlL5QY5SMlaY3/8z3as5VjqzHfDIxv1Cfs8my6ZXuxyiApFBS22Q
-	 amcmnPqhSsHaz7V1bYMjzVd6y6ZOiQ0PQ/4eFoTZl2MEaT+vXyodGaBP8t8qQ3PECHv0Q
-	 u7+rPiR1jA697uSmDUoFCN9Exz/ZIkQvdlUnc8s3ZRlwk0nDg9SoMGCxwkROA/xYpm2dn
-	 QvV1X9Gt6Drow4jC3qsPDTVxWruCoIhyTqYR/akwwmu7kIYTnw3fBySfj6xG+SwAhew==
+	t=1796890675;
+	b=1Ate7BcST6qm+hueSSDIMrVenTX54Zl81gSua9yJPloCRBSXLWTH0PC2w2FgHMaxbqbG
+	 DV7kZlFQSpzCs8Q2OavUKNay8HCjWffnjfQBGLmD1sWQ/6+2xUgUDo1DTqH+lF+4c4vZu
+	 q84qJkRk0uXqNKSsg2aLMSDH/a60XK598cwyXX9Axd2ImtShREnPG+wMighwn5YATNur2
+	 0v95qQKHtunnqf/1+jFeIObLJ5TxClZ7L35aplIIOOCT3NI3Pag+zwLNS1QP4HGUHLFgB
+	 IAu3pxJpCysPXuxcTSOvgAsu5fLT5y8Q740LMfhgD38pxXkN9YSQlSoRD9zv6KPABig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890626;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/n8C/ebra5jPo9H/bCj2gMVyM2OeQ+Xi7LPSrXe68VA=;
-	b=3kqqFihBqpe3JbK3zW/JNjm78nMhzEwbKgvyNOmlNVuZyt1J2Mm/gCpQvEOF31uem2nQ
-	 GO3Cs3IipPNgAr1KDdPYUXCN6Ryuyahazism+jSb8Nv5ezCtC4EZfZ06F8+68oTRXOxN0
-	 dVZjmx5mAc8Ly56DVu+7a4A0qlFo7DBp/89ROUBm8KexkKgBqkArF5vwhHWfidTxzZMoQ
-	 2R2DwTyls6FbQfWdtcxH7iB2751bpGUrnJK0vvEqKNwGvOMNgiPEhYnA6x7S2gi3Xfu7R
-	 YMjTNU9gDUFE4bQOwiP0JP8K1t3bbeS2AqtbAUHAVakmaAd077OrOEzBD9sUEsC4gsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890675;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8eJgp2IDYtDirxNxAUEfy0pAGHYxReZH7yRIn8/hFEY=;
+	b=HEUy3qL5dEDVd4y3QuSZhso3+ECrHq/1B9evK/xdpcgqp/Ze07FjiLdx5jUtq3vrxJHo
+	 xkY+BFMyBDnlghrhsubCLVMexkggjs3NMjLYAjMqxUQutXCF0hXM/GlJByQhhZeMNJpnL
+	 2SmCceAynXY+oc2hiIJ76VjtIpdvWrCpt7iqVVx9aZyNHURUDy6Nz1GcJNecPu00qTgNP
+	 izpi8ZxGaLAWQbk3/YFxRIofh1zlAG0l6IaIL4n5ZofhoqBDFPhi+TnteojOQ9WwItLMZ
+	 g/vqkoCOLhxEpo7F/Mc48Tq145N2CUvx0oqIwS2BCELHF1x+MmEtVq7NeA+WRDePIbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJDpf7Nv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMlyI7Kg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FD1606A31D;
-	Thu, 10 Dec 2026 08:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F416A606A31A;
+	Thu, 10 Dec 2026 08:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJDpf7Nv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184551F00A07;
-	Thu, 10 Dec 2026 08:17:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMlyI7Kg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 062B91F0092B;
+	Thu, 10 Dec 2026 08:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890626;
-	bh=/n8C/ebra5jPo9H/bCj2gMVyM2OeQ+Xi7LPSrXe68VA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lJDpf7Nvi0rneXndmhlsvIB8fPdIuqL/gblTbobffnZ+tRp3W9gFfqTxFdDDJN3PT
-	 qgjKmR1NqFAtKudsROenvpaxytg7Ezsck69wlFebIFYXD5S2Fba8HIyDr9bJ2q9oa7
-	 ldkCeAxf4qQwh0wEY8o4iT2eTROPoJhmD3Hu3YOtVR9ZpF/AXPmE35vTeB2rHUOVRG
-	 HrOxqX8AJHwzLIYXgclWuGNsOvaCYOXWEvMBajU5EZOzQfHGssVo4E6gFo7tYsXUgU
-	 G1KgtbI+YgLm3jv62kpStm/8wcFNMy//wAEAtUrMyfcs/R+A3dsY+sLCSgYMfVoOBE
-	 rNoS+SfZ59m+Q==
-Date: Thu, 10 Dec 2026 09:17:04 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Stanislaw Gruszka <sgruszka@redhat.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-fixes v1 7/9] wifi: mt76: mt76x2u: don't calibrate
- the channel being scanned
-Message-ID: <axpgAHlSpA9yld2O@lore-desk>
-References: <20261210001619.110708-1-rosenp@gmail.com>
- <20261210001619.110708-8-rosenp@gmail.com>
+	s=k20260515; t=1796890674;
+	bh=8eJgp2IDYtDirxNxAUEfy0pAGHYxReZH7yRIn8/hFEY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NMlyI7KgqXSkkpRZ8fBG0sjZrOUFbXz3kew4bqg7csCyMNZNag73Bpr2Z0+x0l4hn
+	 r2nWP3MzAHQP+H0evkVDgv8hAWGpsaw2DZJ8HTfcOeRA/rn1J1cGEM3NIRj/MO9tSA
+	 9l2WhK4CF+rlplTcqy35hcJGB4b30R90DJyC7OKZP6FsWivDx/ueEmdnYYKgYtQD8m
+	 TG0VwO4/rWp509SjZtnp07ki8BYm1LZFz75HgKHggHug3RD08/V/MSjKeqph2othyR
+	 wxYu0jSjJ7w09FYF8Mja2ey5thPHr8YnqDyUgtFfIMHVHJVULSgBQGGiToeGx1x/t7
+	 i20hisvfOeLSA==
+Subject:
+ Re: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big checks
+From: netdev-bot+sashiko@kernel.org
+To: rmustafin@cloudlinux.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 10 Dec 2026 08:17:53 +0000
+Message-ID: <179689067351.3148.33244166449591959@kernel.org>
+In-Reply-To: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+References: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,73 +64,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="naTSiO8xlwabGJ7t"
-Content-Disposition: inline
-In-Reply-To: <20261210001619.110708-8-rosenp@gmail.com>
 
---naTSiO8xlwabGJ7t
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> mt76x2u_phy_set_channel() clears channel_cal_done and skips the channel
-> calibration while scanning. The calibration work runs every second
-> regardless, finds channel_cal_done clear and calibrates the scan
-> channel: it stops the MAC with mt76x2u_mac_stop() and runs the MCU
-> calibrations, about 1.15 s on an MT7612U, on a channel that the scan
-> leaves again shortly after. A single-channel off-channel scan took 2.8 s
-> instead of 1.5 s because of it.
->=20
-> Skip the calibration work while scanning. mt76x02_sw_scan_complete()
-> queues it again once the scan is done.
->=20
-> Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> ---
->  drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c | 12 +++++++++---
->  1 file changed, 9 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c b/driver=
-s/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
-> index b63dd7f3ee80..b11a11f817d1 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_phy.c
-> @@ -47,9 +47,15 @@ void mt76x2u_phy_calibrate(struct work_struct *work)
-> =20
->  	mutex_lock(&dev->mt76.mutex);
-> =20
-> -	mt76x2u_phy_channel_calibrate(dev, false);
-> -	mt76x2_phy_tssi_compensate(dev);
-> -	mt76x2_phy_update_channel_gain(dev);
-> +	/* Don't calibrate the channel being scanned: it is left again
-> +	 * shortly, and the calibration stops the MAC for over a second.
-> +	 * mt76x02_sw_scan_complete() queues this work again.
-> +	 */
-> +	if (!test_bit(MT76_SCANNING, &dev->mphy.state)) {
-> +		mt76x2u_phy_channel_calibrate(dev, false);
-> +		mt76x2_phy_tssi_compensate(dev);
-> +		mt76x2_phy_update_channel_gain(dev);
-> +	}
-> =20
->  	mutex_unlock(&dev->mt76.mutex);
-> =20
-> --=20
-> 2.56.1
->=20
+- [High] The fix is incomplete: the same NULL dereference this patch
+  fixes in __xfrm6_output() can still be reached through the IP-TFS…
+- [Medium] The patch changes the IPV6_DONTFRAG test in __xfrm6_output()
+  from the caller's sk to skb_to_full_sk(skb) (xfrm6_output.c:91).
 
---naTSiO8xlwabGJ7t
-Content-Type: application/pgp-signature; name=signature.asc
+--
 
------BEGIN PGP SIGNATURE-----
+xfrm: use the frame's own socket in the too big checks
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxpgAAAKCRA6cBh0uS2t
-rB8rAQCiRPDPtXIf9vS9n/ukczbGCeEGiyxCmL04tUKp441p3QD+IhsJkciTYKPy
-aj22xnpGVr8PjnAChFbNmH+Go34OtgY=
-=evKv
------END PGP SIGNATURE-----
+This patch changes the IPV6_DONTFRAG test and the local error test in
+__xfrm6_output() so they use skb_to_full_sk(skb) instead of the sk
+argument. This avoids a NULL dereference in xfrm_local_error() when a
+vxlan or geneve tunnel passes its own socket as sk for a forwarded frame
+that has no skb->sk.
 
---naTSiO8xlwabGJ7t--
+> diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
+> index 44b221a09a0c8..d383116459089 100644
+> --- a/net/ipv6/xfrm6_output.c
+> +++ b/net/ipv6/xfrm6_output.c
+> @@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  
+>  	toobig = skb->len > mtu && !skb_is_gso(skb);
+>  
+> -	if (toobig && xfrm6_local_dontfrag(sk)) {
+> +	if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
+>  		xfrm6_local_rxpmtu(skb, mtu);
+
+[Severity: Medium]
+Can this hand the outer tunnel endpoint address to the socket that sent
+the inner frame?
+
+Before this change, tunnelled frames could not take this branch. vxlan
+and geneve pass their kernel tunnel socket as sk, and that socket never
+sets DONTFRAG. ip6_tunnel passes NULL. Now the DONTFRAG decision comes
+from skb->sk, which is the inner sender's socket.
+
+xfrm6_local_rxpmtu() always takes the destination from the current
+network header:
+
+net/ipv6/xfrm6_output.c:xfrm6_local_rxpmtu() {
+    ...
+	fl6.oif = sk->sk_bound_dev_if;
+	fl6.daddr = ipv6_hdr(skb)->daddr;
+
+	ipv6_local_rxpmtu(sk, &fl6, mtu);
+}
+
+For a tunnelled frame, that header is the outer one that
+udp_tunnel6_xmit_skb() or ip6_tnl_xmit() pushed. Unlike
+xfrm6_local_error(), this code does not check skb->encapsulation.
+
+skb->sk also survives the trip into a host tunnel. Neither
+____dev_forward_skb() (veth) nor skb_scrub_packet() orphans the skb,
+even when it crosses netns. On the bridge path, the only orphan is in
+br_netfilter.
+
+So a UDPv6 socket in a container with IPV6_DONTFRAG and
+IPV6_RECVPATHMTU set, neither of which needs privilege, could receive
+an IPV6_PATHMTU cmsg through this path:
+
+ipv6_local_rxpmtu() -> np->rxpmtu -> udpv6_recvmsg() -> ipv6_recv_rxpmtu()
+
+That cmsg would carry the host netns underlay VTEP or tunnel endpoint
+address and the host xfrm MTU.
+
+For a non-GSO frame to arrive here too big, one of these has to hold:
+
+- vxlan or geneve is not a bridge port (tc/bpf redirect, collect_md),
+  so skb_tunnel_check_pmtu() with reply=false returns 0 and transmit
+  continues.
+- The xfrm aware MTU is below IPV6_MIN_MTU.
+- ip6_tunnel/ip6gre is in the IPV6_MIN_MTU clamp window of
+  ip6_tnl_xmit().
+
+Sockets in the same netns that use IPV6_RECVPATHMTU over such tunnels
+would also see the tunnel endpoint and outer MTU instead of their real
+destination.
+
+Would it make sense to use the inner header when skb->encapsulation is
+set, as xfrm6_local_error() does? Another option is to take the
+DONTFRAG/rxpmtu path only when sk == skb_to_full_sk(skb), or at least
+only when both are in the same netns.
+
+>  		kfree_skb(skb);
+>  		return -EMSGSIZE;
+>  	} else if (toobig && xfrm6_noneed_fragment(skb)) {
+>  		skb->ignore_df = 1;
+>  		goto skip_frag;
+> -	} else if (!skb->ignore_df && toobig && sk) {
+> +	} else if (!skb->ignore_df && toobig && skb_to_full_sk(skb)) {
+>  		xfrm_local_error(skb, mtu);
+
+[Severity: High]
+Is the fix complete? The IP-TFS too big check seems to have the same
+mismatch between the sk argument and skb->sk.
+
+For an IP-TFS SA, xfrm_bundle_create() installs the mode output
+callback:
+
+	dst1->output = xfrm[i]->mode_cbs->output;
+
+So IP-TFS frames go to iptfs_output_collect() and never reach
+__xfrm6_output(). For a frame that vxlan or geneve forwards, the sk
+argument is still the tunnel socket from udp_tunnel6_xmit_skb() ->
+ip6tunnel_xmit() -> ip6_local_out(), and skb->sk is NULL.
+
+With xtfs->cfg.dont_frag set, iptfs_output_collect() does:
+
+	if (xtfs->cfg.dont_frag && iptfs_is_too_big(sk, skb, pmtu)) {
+
+and iptfs_is_too_big() checks only the sk argument:
+
+net/xfrm/xfrm_iptfs.c:iptfs_is_too_big() {
+    ...
+	if (sk)
+		xfrm_local_error(skb, pmtu);
+	else if (ip_hdr(skb)->version == 4)
+		icmp_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED, htonl(pmtu));
+	else
+		icmpv6_send(skb, ICMPV6_PKT_TOOBIG, 0, pmtu);
+    ...
+}
+
+__ip6_local_out() has already set skb->protocol to ETH_P_IPV6. So
+xfrm_local_error() reaches the unchecked dereference:
+
+net/xfrm/xfrm_output.c:xfrm_local_error() {
+    ...
+	else if (skb->protocol == htons(ETH_P_IPV6) &&
+		 skb->sk->sk_family == AF_INET6)
+    ...
+}
+
+That looks like the same null-ptr-deref as the one in the commit
+message. On IPv4, xfrm4_local_error() returns early when
+skb_to_full_sk() is NULL, so the frame is dropped silently and never
+reaches the icmp_send() fallback.
+
+The subject reads as covering the xfrm too big checks in general, but
+only __xfrm6_output() changes. The IP-TFS site is mentioned only below
+the "---" line, so it won't be in git history or visible to stable
+backporters. The notes there say two earlier reviews also pointed it
+out:
+
+https://lore.kernel.org/all/20260908224856.1591189-1-kuba@kernel.org/
+https://lore.kernel.org/all/179369310739.488856.16665150928122536725@kernel.org/
+
+Could iptfs_is_too_big() be gated on skb_to_full_sk(skb) in the same
+way? Alternatively, xfrm_local_error() could use skb_to_full_sk(skb)
+and return on NULL, which would stop the oops at both sites.
+
+>  		kfree_skb(skb);
+>  		return -EMSGSIZE;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207141707.927138-1-rmustafin%40cloudlinux.com
