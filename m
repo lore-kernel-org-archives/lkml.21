@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903894;
-	b=UmxQxkiAAO+4fpTn8QKStecZDVMo/0YxcB02wQarsy/UFPCstit/0WuCTv8vTjn4aXsk
-	 eIySJhhlYSD4Cdn0zg3oNXNIbcW5EgucqUvPGoOSQzlXsqoW9+LMF7CpXwo1BZoCFgCWr
-	 HtqeLQLZFIoj0b0PFUJAiYYjS9KI7tGtq84dG0AEGg/id+r3RxYNudD3jFPBB0imIV/Mt
-	 q+mUUX6fHl2NwJnGXT5rxTxrk9TVsEbd/B83JLE6V1HaJtHWyqRM/ETo88qLcA5oNultW
-	 79QSKorVE8opteeywUQXAKY/8IQdvbOiLNBKN3vbK3dGnisfIpAm2m751lHKXvUDyGQ==
+	t=1796903900;
+	b=fpEjAQ9YpFWxaLcZWXHZpVZgejvUyK7PmyTBer8lCazQ0OocPbU0jGLPes21WmNzQwNQ
+	 +3ZuuimbSvDJcn2ZGF66bPQPMgyEHLVqq9GWYvRPfvBj3g3UunLXz8I9udOwJBuzR+mif
+	 dXlubuUeuIMzhf1DiZTrLAlh/zLHAKtyeboNftOy3vrLwyfC3Yjl+V24a0WOZWh/C1OaV
+	 hEnfd0UBIo4+zZM//3kSEXebGd5W9fb6QPrBsfSYNGPCnq3ZWbNLlwdFZUtgSkgnwdvSd
+	 2v9c2GV+GcIFzj+lqW9sHpboB060ItznU/qHQYeNSTSTOUAircL3iT0VpYZWIgKnIRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903894;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KzxllkxEP8M8dJhV7IHvafxVB+49hj8qBpYNjC3DPuk=;
-	b=0R2lW7vvQny8E+G0XZFmOwwgPLlcrSWPK+bkPiJ6y0GNfu36fR+MWVtWD0iUV3bRZlKF
-	 k/Ojh3KWkpxFqQ9fJ8O5nYBicuc6lpY2HNIzs2e7RMKX+6Hq4cfgwbf4H5aeUFqTf4EWB
-	 KjYbKjYxPjqQZiJBZ7gK7798g/PWhtMs1G+isPIuchICsuAovBUKY3rUE5hDOp11jgBgW
-	 AoUnmP4sgTdfiNdG5oBknGz40ctMYKGdsotWrYXKqI1WP4+X+gzOn1HSVwct3NiN8YPbz
-	 D+A6euIjSL8EJOniQlBLpKPyVkx277f9LTGig0B7PuH5V2Wou6e9ry8kWVKPnAus0qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903900;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e5dMWSs1qs3Vry0J63XjSdNQU7L13qiWShIOS7CL5MA=;
+	b=xn9E92HFMss4QdtkruGJjNOAppilIM8KvBxieefK6pPilua9UGk22vNBjh3fINfPZ/nk
+	 SvpXSpgHMcDb5oKwlIk5s6CUH+1gTlF3Czt1RecvVR7fmscSAh7D48E6dRTXF3Jzcp3Z6
+	 zIAZiPo8P2NjsaOxgvDKwS5kOk+mcR82IMj8AKeMKfKYsSbkgUD+Fg0E4vXCMiZwqbvWp
+	 ofqeuJqbkRZarCbCSqREHqJJqVBY66bJt8NhIuedN55E4G4SrUXDZJ0Gr/RNzp8BYDJtU
+	 WQefc27A8eihfmJJM1yrFAFKMfTkmWgv9oVt2rEFSTLEG5nK5kximKwUk/B6y2wmdDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFkYsJIh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kMvlXzfZ;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEFB606A327;
-	Thu, 10 Dec 2026 11:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D4B9606A685;
+	Thu, 10 Dec 2026 11:58:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D4B9606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFkYsJIh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7DE1F00A06;
-	Thu, 10 Dec 2026 11:58:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903893;
-	bh=KzxllkxEP8M8dJhV7IHvafxVB+49hj8qBpYNjC3DPuk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AFkYsJIhrAamjzJK8V51XumsA3hlukVDLCMRtITMVAJPMCg6WKo9FIKsBBmstEikm
-	 xyWN93Py+vE4/WHLg2FaX/wSOOZ+ShSW0Lg1TqaDdiawqaeH2GMI4TrlWP3Ro0KwYt
-	 0OdESkoEM/Mq38E4Nh1SPmwhtDpqWcV3b6Xx9xuvau2CXb1iGSsDfajF+KY9y2BHXQ
-	 dWgnNGZDkClS3CFZ/FOrrrTWyKJhqmkQJteST8yWLnT2Fl8TDGmxFohl+zFAXkDI9Y
-	 ddU5pAoFOheVFh3N0b02k3QUsI5DsG9gd+N8rZvoGhftyKdpQ4K90R7Ww9s6QmWZNI
-	 keIdrJuqnYGoQ==
-Date: Thu, 10 Dec 2026 12:58:09 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: Robert Richter <rric@kernel.org>, linux-i2c@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	Sunil Kovvuri Goutham <sgoutham@marvell.com>, Umesh Kumar <ukumar@marvell.com>, 
-	Shashank Gupta <shashankg@marvell.com>, Tanmay Jagdale <tanmay@marvell.com>
-Subject: Re: [PATCH v2 2/4] i2c: octeon: Add error state recovery
-Message-ID: <axqQJvu9flEf_hyS@zenone.zhora.eu>
-References: <20261113134128.58826-1-paul.cercueil@bootlin.com>
- <20261113134128.58826-3-paul.cercueil@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kMvlXzfZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796903898;
+	bh=OJX5Irfzp2/Flu4adPy1JK97TDSocdEyaYGAN6Jm6wg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=kMvlXzfZa5/hPuOJwIqOaZYj6sOI+Tc40193WzcgvdN0dRiXFrNsVFOGg3Xl9EnTu
+	 YT/CZsBphprNum74/LglJ7hOezVQqogeOvf5853MEGbAoEskJ42Z2KFo1KHFBQn/LM
+	 j7m1X4waG2sXGNiGrkCY0A436xlux3Dq4R8LZJOhklpR2HMWp18ZE4cUCoVYCWffj1
+	 glbAZznFCmf/edqNR5LydVEk2IxRx41or6TmdndUj9sit4+EHHvWFwp2/xaKIUXvvP
+	 iWQXWXWu8Hku5S3HAZsq1KcAQvNW+bKK/qhRgKWXBZO0vzRYhyWeJDPS1rbcTe0rPG
+	 Al/AsHfejpN4w==
+Received: from IcarusMOD.eternityproject.eu (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A005E17E02F2;
+	Thu, 10 Dec 2026 12:58:17 +0100 (CET)
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+To: tglx@kernel.org
+Cc: radu@rendec.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	matthias.bgg@gmail.com,
+	angelogioacchino.delregno@collabora.com,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
+	kernel@collabora.com
+Subject: [PATCH 0/2] Introduce MediaTek VDisp Interrupt Crossbar driver
+Date: Thu, 10 Dec 2026 12:57:48 +0100
+Message-ID: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,43 +78,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261113134128.58826-3-paul.cercueil@bootlin.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Paul,
+This adds support for the Interrupt Crossbar IP found in the multimedia
+portion of newer MediaTek SoCs, like the MT8196 Kompanio Ultra 910,
+MT6991 Dimensity 9400, MT8894 Genio Pro 5100 (as having exactly the
+same crossbar IP), and MT6993 Dimensity 9500 (which should have the
+same IP, but can't verify as I don't have this hardware, so this is
+effectively left out of the advertised support, but still saying it
+here for anyone potentially interested in that).
 
-...
+This crossbar is mainly used for routing interrupts from the Display
+Controller, but also supports some IRQs for the Media Data Path 3 IP
+and potentially others (especially on future SoCs).
 
-> +static int octeon_i2c_recovery(struct octeon_i2c *i2c)
-> +{
-> +	int ret;
-> +
-> +	ret = i2c_recover_bus(&i2c->adap);
-> +	if (ret)
-> +		/* recover failed, try hardware re-init */
-> +		ret = octeon_i2c_init_lowlevel(i2c);
-> +	return ret;
-> +}
-> +
->  static int octeon_i2c_check_status(struct octeon_i2c *i2c, int final_read)
->  {
->  	u8 stat;
-> @@ -265,8 +276,9 @@ static int octeon_i2c_check_status(struct octeon_i2c *i2c, int final_read)
->  		return -EOPNOTSUPP;
->  
->  	case STAT_TXDATA_NAK:
-> -	case STAT_BUS_ERROR:
->  		return -EIO;
-> +	case STAT_BUS_ERROR:
-> +		return octeon_i2c_recovery(i2c) ? -EIO : -EAGAIN;
+The vdisp interrupt crossbar driver (and binding, as in, was used in
+a real and practically final devicetree) was tested on the MT8196/8894
+SoC, on an Acer Chromebook Plus Spin 514, and also on a MediaTek Genio
+Pro 5100 board.
 
-The issue I see here when sending a write followed by a read,
-where the write can be a command, is that returning -EAGAIN on a
-bus error during the read makes the i2c core retry the whole
-transfer. The target could then execute the command twice.
+AngeloGioacchino Del Regno (2):
+  dt-bindings: interrupt-controller: Add MediaTek VDisp IRQ Crossbar
+  irqchip: Add support for the MediaTek VDisp Interrupt Crossbar
 
-I would recover the bus and just return -EIO for the failed
-transfer.
+ .../mediatek,mt8196-vdisp-irq.yaml            |  55 +++
+ drivers/irqchip/Kconfig                       |  15 +
+ drivers/irqchip/Makefile                      |   1 +
+ drivers/irqchip/irq-mtk-vdisp.c               | 402 ++++++++++++++++++
+ 4 files changed, 473 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/interrupt-controller/mediatek,mt8196-vdisp-irq.yaml
+ create mode 100644 drivers/irqchip/irq-mtk-vdisp.c
 
-Andi
+-- 
+2.56.1
+
