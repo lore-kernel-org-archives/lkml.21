@@ -1,88 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898853;
-	b=s/ihPfa9JtAcgh6F7cjBAXFEX4RgAFV3ogdTa4t0LvL59fxD0FmHtzXrBZyNUYj5rYa+
-	 DXmU1R7FNVEl08eW5FVU1QnPMIINCCzkKPSTY0jPhFJjEjTl16J5Xw/UKCvnqDfwwYZLC
-	 JIhNhidgc5IwMLxPXXMcZT6t1U6bpRRI0ygP8kft2ILdgGlPWDL9OicTxC2E63EhBiiAL
-	 tDkU+r3VvCU6eNlxTTi7B7CUjU3X4lVuzedpSLUAeTLEtZkurhK+GJUl4+BWNQ7GCKBSM
-	 8apmxQBCxAKoxxyB03ySHDXtooIY6PeFMUt5dVIrghJCI7dUkrVKIgOzdS3TW8Lj7uA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898853;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=E/YifLyUam82MbLLXbuHkDPFeSKLCfQxR+gE07lJqkk=;
-	b=qgr7HErBE0b4Ead8fx+LVgvi7GKzlFW4MsVqrNdKqCxofiXDwse/KX5mUlLdtkNnhZwH
-	 jj+wDeh5Hv40GQKDdfQIb67Yx8EOERdlMiTj3BWd0AYndWDcGf+jwzrGZ+RBhcDZcRxU+
-	 5eGdSb2kTIIixJlsnuXSPgsVNo1wUUoZtNBvBLR7ZXJL7sYzxyH1HKN6M3Axwh4PlnKL+
-	 IYLm7K4GPdCtoFMx4uu0Z+98APTTAiztY8RS3LBDamGLZvIdVX8eOOHhuJcWsFf1YBCCN
-	 x1V1HJuvtqP7ynaN8lFnAu+XZCtTTOo/8RmPo14tKdsrwmwj5BdjkjxSdfg68fd48cQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lists.scylladb.com;
-	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=RqpqklUc;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796898861;
+	b=jkWd977X7D1zxHPQsdE3epAuYiT31R56I9i8ZAm8upWZDMmV6ZsIaSnwIU1HKflQ+aLP
+	 KSnI2D0i/qAXjAoXwV2rNU68DFSCsdsFM3UbYM+5cFL2DqTFlqljeL9a/M49HkGjUnsZ+
+	 cTel30rUotL4BmS1xv7A5+f8OJGxXVSZzSMbLMtAeWAm57BlaypUpV9Hp5ijcSfmeJBbH
+	 zaRzmhRFdL9mug0Z/qk3Zoe36PHUz/dFS7qGrvffYzx5v1LcnhbpYwdmIAAEyARpFYodc
+	 pihW9tgR8xMNAPo3OAO/THlixB5gYwthKSHNKTpRnmkq6s6XGLWhqOocZJzN54qo4gg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898861;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WOiroQ2MS8fNk9rSvWA8bSTOMpt2w7k7lKyf3vd4RP0=;
+	b=IZ9+r+MPWxAUaYiV+a1gR/w5ykS2YFIY+dgWHvm2IQ8BXAfmB2NkS4+xGU4tyGVXQxfG
+	 4klZM4Eq9FGyaYD3/miVcHyy/ddwdHFKv3d7ByCIgpzqIfqgh3Jlpj2ryIABp31J/jOue
+	 Xbhu1Vn85thlXG/lUz+g2yFDnPbmmGdF/Ufjp/upYbIanJL9c0TVMvC3Gyhz86alr+Yzj
+	 QPgbDVkimFLdbNx3IlLW4KKWHpWjIov8AKfTRii4+kIKQDWdZqxBMyxl4IDq373Qtctdx
+	 ZcxrRKU1lwo3hK7zDMsPhH9c50Pvml/pLV+0ido2uxAhrTCr8znf4XNTeNWIWFTitOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=H7z4iBQW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.58
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013058.outbound.protection.outlook.com [40.93.201.58])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C877606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C877606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB148606A31A;
+	Thu, 10 Dec 2026 10:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB148606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=RqpqklUc
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so14698845e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:34:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796898851; x=1797503651; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E/YifLyUam82MbLLXbuHkDPFeSKLCfQxR+gE07lJqkk=;
-        b=RqpqklUckWGEtV3uSuna8U8UFdqf6DgpHirquAoEQ18GIzmTpGIfO8Ga3nyUq5nXLf
-         hIk5m00BjrGwpuAa6sCsfg49A7v0dUDo/AFRUDHrAhkuGnTA7SMe/LlmkP514ElI95NY
-         EVC/yRjSgFgYoXpvkNHFECLuDk3zooT1feAPy1IaV53hiwwQQdDSoQrWspZx3fC2nPnm
-         4bFwmjhHszcylFwV0oOpB0gXHy6k+EaorJOtvy7kk/oXtM/5S/r789m4PWQvC3rmluou
-         Nedb/mHvTZcKSCDqQoUoZvYrHhdMN0HnR18qqfeU407sZZji53+xO7v2CNz7WNyubuke
-         mrKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898851; x=1797503651;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E/YifLyUam82MbLLXbuHkDPFeSKLCfQxR+gE07lJqkk=;
-        b=2ip/7BkfohK2NJL6Ee8ZZ6dY5P3VOfmlctWrah+QGUK9kGS+2BxPoJs8n4E47Zv0iV
-         r1KAU/PAvx5NLREuCrI2CKJA/N/5I+tthQ1CGVr16crQRUvenpBAf0mkPChryohaPSkj
-         426bx63sgOiZCHHtZRY0NnT8cAmw5G35wpL0ZpbsX3UR9pbuo4lbEjzQjYLqllU/ZNci
-         ot3wd0TJ0HJEEzz8eOLTLG79p+woYlrtq2kzoFMn9b4QQSJI9Vyfcxsse2B8JvozVRJg
-         x9Qpe9metqeqg2CNNZCD+Rspemsf1XX5jIe7jsK844vS2FIMXhQb7AcpxhxF0bwrenkm
-         79Hg==
-X-Forwarded-Encrypted: i=1; AL+hErEjzJRECJjQdHrSmYLMokO8rCe0ZSJEdt6qMOQrwvsd8o9Q/xyjcZnm2YvlAoBsyUSNVSWi1EaQRqsKKLw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BnkYnkE4Wab2AJh9/IL8dc4oX3Z62BXGjaYzxT9Jh/0iHZPRc
-	vlhv21UXc1P5CavqrOtyuNBnp0tM5w1aVGbEKyqzAkJyY5uFh41EsTFeC/fBgCKHkbw=
-X-Gm-Gg: AZFdTZeWfCt0VdRTTVbbqCU9Ho5JMmmWVlsByGyZrsWu2aLA+W+SxWiqJey9b54oApm
-	2EHM0laR9Br7TG10yPaE9BckzJZtiSeA20grfuqW3IGHy5f6G1ECcpu4ttvuwohBxrqFrYOOutW
-	aism949WxqXHS6zYCGegeuE/815jTCXsyRdONcOoc7BHvq+f9SM8EuxkzlCPpPzqQfS3EV0Mp4z
-	+NKMRgaV3+etg0EUlPTTkeHeth4oYuJZf8WxJSTxiYb8VsV65BxKa1192YveZl65O4pAT1nwTWB
-	LBGMfHfdZa2neXOpyleYE2voh1LrY5AK5V2soM9GMsMwTZEsIuIyWbiJalwtY1iFzqp+vtUt6zh
-	ctmkp9Mm1Vx9M/EvXSizflE2wwC3mNlwYMCvT2hieTY5cO0K55YqL2VoqxRrFLqC3tAWcCPQFVq
-	OSfsgurypCAKnvHCLQPvgz6lL4j0fT2dyhBCPbl59BqjA1PvJeDXWARa1cReGEtdRbY/G0tkTqC
-	gcFqqvR37Z/nSOTt3WS6EDJDrF5FX56HjSL7GmNk0FMLJgkgoSQIJQqiCvC+HCWUKrxRG9VKn9Y
-	y1c44Y1OJPaIhSI2IjEA8y+Xd9HTm7UeCPyMrxj6ZM/AIDJDHYxGHf6NZPRqbRY=
-X-Received: by 2002:a05:600c:1f91:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bc0ed3e643mr104647805e9.34.1796898850615;
-        Thu, 10 Dec 2026 02:34:10 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac6:3a92:194b::285:9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm12300281f8f.44.2026.12.10.02.34.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:34:10 -0800 (PST)
-From: Avi Kivity <avi@lists.scylladb.com>
-Date: Thu, 10 Dec 2026 12:33:58 +0200
-Subject: [PATCH v3 2/2] kho: allow disabling KHO at runtime
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=H7z4iBQW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mB7xhrscEugry6DpkNxC3gy96ksUwXIcwFQgxOpGSKwj8/OwrB8Y27l4eCH4ifO+hhYTkzEydYV2tA2JQxLC7W4DTvOTOpRZeVl9SAitoP7XcMlEeZDS4mcX0j5ucB7QQi6Wad/quQ1yh1zU6gUH2aAatv9ZDRV8BhRHELbp4+cNO0OVraerI7Cdz2UFtHNOrnG3k10W78DKl3T8mHvYF+PIFdRR4DrOl5IaUvPXuPei90p7vDfpyQlV2hD5MCQjdMRRyUQMk+pp/TSPARc1+m469zoz+tqZ55QTK6NoUW32awpqL19mq1/PDkqxrW0jdEed0n6vUXAxAePD05ccMQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WOiroQ2MS8fNk9rSvWA8bSTOMpt2w7k7lKyf3vd4RP0=;
+ b=CVKxhzyQcHl9H2Kx0N1kMt98EyaQOjAxx/JnUlepYCpIBLl6gJbFG/r9I53eS23WARryvWs+vRyS6H2cdBPYnItxLoMHLgc+ZYWF6gK5F+x4mf24y3UEfCWBbOPDoDX8cauuGvyiXPbgeWFWzpnOQYrTh5V6zhPb+9rJgRZli039O/Ys9NWOH/HC+CI9vOj2Zz2CYSMNXbPet06bmDD8QfVocYd4h6gX3vTmffojYnHgg80ExVI7HSPLjw635ccU0rgNzjTCjJb53wjlEgTA8ShP9EYsbYqGn3Oj0jv8wg/XSiaUiioHup89W1VhqXHAvMLHunauGJXe1AT1E0m0Ng==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WOiroQ2MS8fNk9rSvWA8bSTOMpt2w7k7lKyf3vd4RP0=;
+ b=H7z4iBQWa3TpcaIiq2diEOFkkXadmtlaxrqU8+LzzS79IlnYR//Ieocbo+FZZdVU2wKsoS/AV/lYxH2ezMt2rlHoVIpeGCy0WJTNcamQ/uDQIK+DvHJGKomak1lIQB/l1VuazZmuohH2w6Qgx/pbjillBHub5nWjY2geJBUB7k5XBfJ3JEIZZTkGOx3183rou7mWAQF+5Y4od+h5kTaxRUm8FpV6CJ9bLyb5jVIDL6Oe3F0qLpv3l1hYGsQgnUqXoNuTneP/0nCQtRiM7TREasCvhwHaZ7PAJSl7XFv6AXoc7XkDBWZlsZ86sphnUWqTVQ4eNBhEnrS/ieMyvgut1g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by CH4PR12MB164784.namprd12.prod.outlook.com (2603:10b6:610:522::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 10:34:15 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%3]) with mapi id 15.21.0688.011; Thu, 10 Dec 2026
+ 10:34:14 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>
+Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Corentin Chary <corentin.chary@gmail.com>,
+	"Luke D. Jones" <luke@ljones.dev>,
+	Denis Benato <denis.benato@linux.dev>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	David Lee <david.lee@trailofbits.com>,
+	Rong Zhang <i@rong.moe>,
+	James Ye <jye836@gmail.com>,
+	Armin Wolf <W_Armin@gmx.de>,
+	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
+	linux-input@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/6] leds: Refuse sysfs writes and trigger attach during LED unregistration
+Date: Thu, 10 Dec 2026 11:34:05 +0100
+Message-ID: <20261210-leds-unregister-v2-0-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL0P290CA0011.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:5::13) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,434 +112,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-kho-runtime-disable-v3-2-8ea70b1b94a6@scylladb.com>
-References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
-In-Reply-To: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
-To: linux-mm@kvack.org, kexec@lists.infradead.org, 
- Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Pasha Tatashin <tatashin@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Oscar Salvador <osalvador@suse.de>, linux-cxl@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Avi Kivity <avi@scylladb.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796898843; l=13286;
- i=avi@scylladb.com; s=20261207; h=from:subject:message-id;
- bh=SjNlvV28nksHasIiT/bi9gb/X4WDBPU6+pfwRA9zuCw=;
- b=GiIOjER1MRVguK3oryJvxqATd7GVtd+XkemiNwwdw9c9hSh94uuYBJDaeWeiAB+lVgHuaJ0k+
- bf3c4fKnsjiBdMj5qS5yRn84Xs3rwFdox886xSlD0U/P/Lc2yrZl+XJ
-X-Developer-Key: i=avi@scylladb.com; a=ed25519;
- pk=2K+yhJKeAwIimoqtYsyAFF0oL6AXRvX+aWeqM6IjA8g=
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CH4PR12MB164784:EE_
+X-MS-Office365-Filtering-Correlation-Id: cefe3357-d429-43b0-3b50-08df56a922ff
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|23010399003|376014|1800799024|366016|261022105027099003|261026140227099003|10067099003|56012099006|261021123027099003|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261026121527099003|261022075727099003|18002099003|11063799006|5023799004|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	QH9BqMO7gDzbhVKNo+cv9SJSrAQweMmvVIE6gboLRzqvUvyTXVHwemOE+BHd+qVw+Xr9vp9YWF6m0Mlf19jVCun3ehCP6reBqOU7orXHGs+t8Pa1gMVrE6Ur8T2cHq62UAY6wwzCRjqnKfyUXbXy2NPWZKEMJf/mTenzZ4/SsRjdNDUQZRLx00P+OjzWP+r7BnBMDgGA3gLos9Ntfxw/XRv7ToCKrsoxxgVw0Ay1yiSDbriI7chanK5HJ2AzjxkWFvMBSbNjV4U2WtHAhGKHDNhoDRVES2iFVLwKwbALAP2+gNxTMRYL9Vg28hCMV2Vtl0rQFng2t6wnDLWDyxau4U5djncMRvBljNAkEVrPRoi3GfpqOg+U07agbAWEw3dVlYQQLJX5J1or9bK9qSCYycq73/v7ExJlMhXJMpJbU+pHT+TDm6qDR8eC7ebEpR4yw5SKESrVPFb/uPDDt+6BDNhMUW/8DhFEm85f7IfThkMgd4jsMuXIrnK/Y9iYeOcJtPsjnQLtQ1JGOYsuwhFVnY9dA3yxI4ZMhah7oDHt5ZAjq3ULQvkG/ZLGWE6c/jw05ql8gTwColOjoVJUTJ4djtcFSBDt+yvGViXjaOs+mXRgnwCI5aBvkbGjM56/S66VHsE1dX2VRY78Nwvmcjleyhyf8vCim+B0ZRPtoMF++Xk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(376014)(1800799024)(366016)(261022105027099003)(261026140227099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026121527099003)(261022075727099003)(18002099003)(11063799006)(5023799004)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?wbWvvctHx7VWDwcVvJ7I1NItC+FUK/9tZRJ9qCsSZoRTqjBqwv6uhREEDVdp?=
+ =?us-ascii?Q?Lvzv+XKLtdLPoC9lp965MBH8Vj/RpBVewDOj80mJImbpNFcaCAp4BXb4aHvt?=
+ =?us-ascii?Q?FLmf81cs0wt3XDahUITqMf4782sG+OU/bhUK5vgwXJ3BCFQQT2xsMwFVyl/p?=
+ =?us-ascii?Q?5ducv6HJY9Tc8oZBoYsxZ+1aAxxKwjJbrtVtXYjnsB7yYnueV2JmeHP0LRbU?=
+ =?us-ascii?Q?h1hZO0E2MmCnMEMNUgDhSvkBDdnb4zrC5Q2xnTXouJXHS6xRMtpv/ibha7ru?=
+ =?us-ascii?Q?Gd9hx7nknJB64d5ANxXxVTyQPf5cvtUB3Xp/ssDjlzGwO9/ovbQoJmBcAGzQ?=
+ =?us-ascii?Q?R/aWOCMHprmlME3aYdl4jk3J6BtSD7gAWSmg9aWB660wh8jcH6q1t9xda8Zu?=
+ =?us-ascii?Q?BWiyA8pgRZBB7bd7Ul8bwmELrsLV5FoZXwJX+Gf3p2onY6vUd5rnyYN1yea2?=
+ =?us-ascii?Q?nlzGeDrW25BIHnFu2TD6mVvcu66cPqrgiexmw5p8mKV2HwNjpadTy9sTMPCU?=
+ =?us-ascii?Q?ch2O1RWCubDXpmveko8XUPoPiqUAh3qaW/pq2p7gtWa3Yn89iCdVjyGcVgEC?=
+ =?us-ascii?Q?o/cIMp6gIwp4Uh3zMD9npJsInmmf2m+A+dUfgtofLOH5NzeXEiScN8dsEYQ4?=
+ =?us-ascii?Q?Um+XhTDlk89SZkKRKaX0SLFqCQFHqSVo3v8VikAo4Bo8PF2pcQ9vRSuWwAYH?=
+ =?us-ascii?Q?5U+jUsRM8XSXzjOn42ehq2UO4HywJ2iZxiKOCXl+QjdzPYTMKThb7xwOW7pa?=
+ =?us-ascii?Q?M2WW7y03PjKxXvUEQSqmk2se2VCBZv3VBYEsdwnPCgt2V4/ZIeHyhnyjm7Es?=
+ =?us-ascii?Q?Fcf9pUnIJbyNmhQTewmxd8AGQi7IK9XvmT3wi8VhpupkKks8yIJUSJ/UFKkW?=
+ =?us-ascii?Q?Zj8TQVTC8dz+huHi4o06YJE1e6CvX7Ab7iQrabpg1a1L1Rbsr8Lots2MXiON?=
+ =?us-ascii?Q?yb6d38REg1X/QQIOD7UM2+Hz4s1LmGJush4bjaBSqtlG/iKzC92NAkqs9khx?=
+ =?us-ascii?Q?w9Z5ovmH37YfLyIaMFZIPFSBPTWCMz0xy8yqKbmzFalIwlVQP0XWBBUHajjr?=
+ =?us-ascii?Q?GtkNCg5Vch3ql3ieyFvnpWfakZ889/ZeKD3jnAuAl6iUwoeE94URCoW3PLf5?=
+ =?us-ascii?Q?uFo35qaiSKJlUbxSFRMZSBUlDhnwIcf5QP7Dinu6C1RunAHGbtKI0PHxjXZr?=
+ =?us-ascii?Q?YVuxrlfNy27cEddKcf8tzmvv90BZLH5YiSnsrsCP8LDa7VmGppIy6iLmLST9?=
+ =?us-ascii?Q?TMRzUzsLgY4VZ0yBCRN8MV+MaUUBlmxvUW/rQqRlk3qZZWXfVUqIl3BteRK7?=
+ =?us-ascii?Q?TxQwVC8EFqSmWrTNUnkl6G/K8H23awhCrPe2Bi4XF5cW3SWOUjBJ6nMVlr++?=
+ =?us-ascii?Q?jYHrbCozHdvfMvKNLY9lW6+W6QsQxye/NjoVVgoDQ2yUYTTOtWS04ZmQvpkb?=
+ =?us-ascii?Q?KMSLqbXPK3PfZwjvJDjBg+F4ylsI4zeEdl/D2A8rh5fNvsY6sTxLo9jIG8Wf?=
+ =?us-ascii?Q?rTYNN6bmjsyFBpzFxAU7IaY6qF9xnSuDHUW0oCJ1q5ZUizfCsVzvSWSXZaqv?=
+ =?us-ascii?Q?wzHhhOKTUBEE8NsajkXvgCM6dzVmzNyELHBnyl4bEe57pePPrCAaW0uIMErU?=
+ =?us-ascii?Q?L69u0CAsltqkkbVXcqc9O1B3pm7jmD1Y5jePkRO6Ay1Olw4kr3JQU0D9+7J+?=
+ =?us-ascii?Q?FZzdRNCe0i7Hn+uo9lRW0C1miszpKY9gYh1V/lNA/yhGp/+2ePJg5ZRGEyXR?=
+ =?us-ascii?Q?VM9HA/JVeQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cefe3357-d429-43b0-3b50-08df56a922ff
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:34:14.7873
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: G04M4NQXTcI655Qr8zg9q/s+/GWo/ij1pa+fkj78nxLF5DcNeREh+I8LKDeJDx6V6ayIniNmUhgucSAZBq/2Tg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH4PR12MB164784
 
-From: Avi Kivity <avi@scylladb.com>
+A driver whose LEDs use brightness_set_blocking() can be unbound while
+user space writes the LED's brightness or trigger.
+led_classdev_unregister() flushes set_brightness_work, but sysfs files
+stay writable until device_unregister(). A brightness write in between
+leaves the work queued against the freed LED (a KASAN use-after-free since
+v6.13); a trigger write attaches a trigger that nothing detaches.
 
-When KHO is enabled, its bootmem areas are released to the page allocator
-as MIGRATE_CMA, so only movable allocations can use them. This shrinks the
-memory available to unmovable kernel allocations, which hurts workloads
-that mlock() most of memory, even when kexec handover is never used.
+This follows up on David Lee's patch [1] and its Sashiko review.
+Patch 1 sets LED_UNREGISTERING first thing in led_classdev_unregister()
+and makes led_sysfs_is_disabled() report it, so the existing store checks
+refuse such writes. It does not use LED_SYSFS_DISABLE, which
+v4l2_flash_close() clears. Patch 2 refuses to attach a trigger to an LED
+being unregistered and skips it when matching default triggers; Rong
+Zhang's hardware control series had the refusal [2]. Patch 4 adds the
+missing check to multi_intensity_store().
 
-Add /sys/kernel/kho/enabled. Reading it reports whether KHO is enabled;
-writing 0 disables KHO and converts the bootmem areas to MIGRATE_MOVABLE
-with release_cma_pageblocks(). KHO cannot be enabled again afterwards,
-since unmovable allocations may now land in the former bootmem areas.
+Patches 3, 5 and 6 are Rong Zhang's multicolor series [5], in the order
+he proposed [6]: patch 4 goes on top of his guard() conversion (patch
+3), so it is written once.
 
-Disabling is refused with -EBUSY while a kexec image is loaded, since its
-segments may live in bootmem with checksum verification skipped, and when
-live update is enabled, since it relies on KHO to carry its state. The
-kexec lock is held while switching KHO off to serialize against
-kexec_file_load(), which consults kho_is_enabled() when placing segments
-and deciding whether to verify checksums. It is dropped before releasing
-the bootmem areas, so crash kexec and crash hotplug updates are not
-blocked by the scan.
+James Ye's patch [3] moves LED_UNREGISTERING before the trigger removal,
+so the LED_OFF written there does not log "Setting an LED's brightness
+failed" for a device already gone; patch 1 has that effect too. hid-lg-g15
+and asus-wmi, which ignore writes once the flag is set, now also skip that
+LED_OFF.
 
-The released pages are subtracted from totalcma_pages. After a KHO boot,
-CMA areas managed by mm/cma.c may have been placed inside bootmem; the
-MAX_PAGE_ORDER chunks intersecting them are skipped, since free buddies
-may span both.
+Left as they are, both older: led_classdev_suspend() and
+led_classdev_resume() change the flags without a lock (patch 1 takes
+led_access and trigger_lock) and can lose LED_UNREGISTERING if they
+overlap teardown; led_classdev_unregister() takes the LED off leds_list
+after device_unregister().
 
-Disabling is serialized with a mutex that is held until the bootmem areas
-are released, and reading the attribute takes it as well, so that neither
-a concurrent write of 0 nor a read reports KHO disabled before the release
-has finished.
+Patch 1 conflicts in one line with Armin Wolf's v4 series [4]: on top of
+it, the flag clear belongs next to work_flags = 0 in led_classdev_init().
+I can rebase if that goes first.
 
-After disabling, kho_bootmem_cnt is cleared so the former bootmem areas
-are no longer special-cased by kho_bootmem_overlap(), e.g. for hotplugged
-memory or new preservations. Readers of kho_bootmem_cnt snapshot it with
-READ_ONCE(). kho_enable is no longer __ro_after_init and is accessed with
-READ_ONCE()/WRITE_ONCE().
+Tested in QEMU (x86_64, 4 CPUs, KASAN, lockdep) on for-leds-next: no
+kernel report in 300 iterations of a bind/unbind loop on test drivers
+under brightness, trigger or multi_intensity writers, or while a default
+trigger's module was loaded and unloaded. Without the series, the same
+tree logged 966 KASAN reports in 300 iterations under brightness
+writers, at least 2752 in the module case (log cut), at least 1598 under
+trigger writers (test stalled) and at least 3127 under multi_intensity
+writers (log cut).
+With v1 and GPIO LEDs on a sleeping GPIO chip, 2725 brightness and 2837
+trigger writes failed with -EBUSY during unregistration.
 
-Signed-off-by: Avi Kivity <avi@scylladb.com>
+For stable: patch 1 fixes the trigger write in every tree and the
+brightness write from v6.13, patch 2 in every tree and patch 4 from v5.9;
+patch 2 needs patch 1, patch 4 needs patch 3, and patch 1 for its
+unregistration case. Before v7.4, patch 1 needs its context adjusted,
+and patch 2 must wait for that backport; patches 3 and 4 apply, and
+patch 2 applies from 6.12 with its refusal in led_trigger_set(). Patches
+5 and 6 are not for stable.
+
+Prepared with Claude, which helped find the bugs, write the reproducer
+and draft patches 1, 2 and 4; I reviewed every change and ran the tests
+above.
+
+[1] https://lore.kernel.org/linux-leds/20260709101210.104975-1-david.lee@trailofbits.com/
+[2] https://lore.kernel.org/linux-leds/20260821-leds-trigger-hw-changed-v5-8-3e00d6c4a936@rong.moe/
+[3] https://lore.kernel.org/linux-leds/20260503072643.2774762-7-jye836@gmail.com/
+[4] https://lore.kernel.org/linux-leds/20261128135954.186682-1-W_Armin@gmx.de/
+[5] https://lore.kernel.org/r/20261208-mcled-brightness-get-v1-0-d21cdff48269@rong.moe
+[6] https://lore.kernel.org/r/875145c3aafc573cffe893080fca59de7b65e804.camel@rong.moe
+
 ---
- Documentation/ABI/testing/sysfs-kernel-kho      |  12 ++
- Documentation/admin-guide/kernel-parameters.txt |   2 +
- MAINTAINERS                                     |   1 +
- kernel/liveupdate/kho_core.c                    | 187 ++++++++++++++++++++++--
- kernel/liveupdate/kho_debugfs.c                 |   8 +-
- 5 files changed, 198 insertions(+), 12 deletions(-)
+Changes in v2:
+- Rebased on for-leds-next 6881bcee6db3; test counts from a rerun there.
+- Patch 1: Fixes: 14b5d6dd40b3, not c3bc9956ec52, for the trigger write
+  (Sashiko).
+- Patch 1: scoped_guard() and guard() for the flag (Rong Zhang).
+- Patch 2 (was 3/3): skip an LED being unregistered in
+  led_match_default_trigger() and drop the LED_INIT_DEFAULT_TRIGGER
+  clear (Sashiko, Rong Zhang).
+- Patch 2: stable note for trees before 6.9.
+- Patch 4 (was 2/3): a plain return under patch 3's guard() (Rong Zhang).
+- Patches 3, 5 and 6: Rong Zhang's series [5] added in his order [6];
+  patch 6 reduced to led_update_brightness() under led_access, without
+  Fixes: (Rong Zhang).
+- Patches 1, 2 and 4: say which tool found each bug.
+- Patches 1 and 4: Rong Zhang's Reviewed-by.
+- Link to v1: https://lore.kernel.org/r/20261207-leds-unregister-v1-0-aambrozewicz@nvidia.com
 
-diff --git a/Documentation/ABI/testing/sysfs-kernel-kho b/Documentation/ABI/testing/sysfs-kernel-kho
-new file mode 100644
-index 0000000000000..3342b6e2ee126
---- /dev/null
-+++ b/Documentation/ABI/testing/sysfs-kernel-kho
-@@ -0,0 +1,12 @@
-+What:		/sys/kernel/kho/enabled
-+Date:		November 2026
-+KernelVersion:	7.5
-+Contact:	linux-mm@kvack.org
-+Description:
-+		Reads 1 if Kexec HandOver (KHO) is enabled, 0 otherwise.
-+
-+		Writing 0 disables KHO and returns its bootmem areas, which
-+		are otherwise restricted to movable allocations, to general
-+		use. This fails with -EBUSY while a kexec image is loaded or
-+		live update is enabled. Once disabled, KHO cannot be enabled
-+		again until the next boot; writing 1 then fails with -EINVAL.
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index a2098fdc83bed..37d7ad3aea773 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -3018,10 +3018,12 @@ Kernel parameters
- 	kho=		[KEXEC,EARLY]
- 			Format: { "0" | "1" | "off" | "on" | "y" | "n" }
- 			Enables or disables Kexec HandOver.
- 			"0" | "off" | "n" - kexec handover is disabled
- 			"1" | "on" | "y" - kexec handover is enabled
-+			KHO can later be disabled at runtime, releasing its
-+			bootmem reservation, via /sys/kernel/kho/enabled.
- 
- 	kho_bootmem=	[KEXEC,EARLY]
- 			Format: ll[KMG],mm[KMG],nn[KMG] | nn%
- 
- 			Defines the size of the KHO boot memory region. The
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 34e5276802c75..3f82b0fa15734 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14794,10 +14794,11 @@ R:	Alexander Graf <graf@amazon.com>
- L:	kexec@lists.infradead.org
- L:	linux-mm@kvack.org
- S:	Maintained
- C:	irc://irc.oftc.net/liveupdate
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
-+F:	Documentation/ABI/testing/sysfs-kernel-kho
- F:	Documentation/admin-guide/mm/kho.rst
- F:	Documentation/core-api/kho/*
- F:	drivers/of/kexec.c
- F:	include/asm-generic/kexec_handover.h
- F:	include/linux/kexec_handover.h
-diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-index 15fb892a4412d..6845db223391f 100644
---- a/kernel/liveupdate/kho_core.c
-+++ b/kernel/liveupdate/kho_core.c
-@@ -17,16 +17,20 @@
- #include <linux/count_zeros.h>
- #include <linux/kasan.h>
- #include <linux/kexec.h>
- #include <linux/kexec_handover.h>
- #include <linux/kho/radix_tree.h>
-+#include <linux/kobject.h>
-+#include <linux/liveupdate.h>
-+#include <linux/sysfs.h>
- #include <linux/utsname.h>
- #include <linux/kho/abi/kexec_handover.h>
- #include <linux/kho/abi/kexec_metadata.h>
- #include <linux/libfdt.h>
- #include <linux/list.h>
- #include <linux/memblock.h>
-+#include <linux/mutex.h>
- #include <linux/page-isolation.h>
- #include <linux/sort.h>
- #include <linux/unaligned.h>
- #include <linux/vmalloc.h>
- 
-@@ -66,15 +70,15 @@ union kho_page_info {
- 	};
- };
- 
- static_assert(sizeof(union kho_page_info) == sizeof(((struct page *)0)->private));
- 
--static bool kho_enable __ro_after_init = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
-+static bool kho_enable __read_mostly = IS_ENABLED(CONFIG_KEXEC_HANDOVER_ENABLE_DEFAULT);
- 
- bool kho_is_enabled(void)
- {
--	return kho_enable;
-+	return READ_ONCE(kho_enable);
- }
- EXPORT_SYMBOL_GPL(kho_is_enabled);
- 
- static int __init kho_parse_enable(char *p)
- {
-@@ -831,14 +835,14 @@ static void __init bootmem_size_update(void)
- 	}
- }
- 
- bool kho_bootmem_overlap(phys_addr_t phys, size_t size)
- {
-+	unsigned int i, cnt = READ_ONCE(kho_bootmem_cnt);
- 	phys_addr_t bootmem_start, bootmem_end;
--	unsigned int i;
- 
--	for (i = 0; i < kho_bootmem_cnt; i++) {
-+	for (i = 0; i < cnt; i++) {
- 		bootmem_start = kho_bootmem[i].addr;
- 		bootmem_end = kho_bootmem[i].addr + kho_bootmem[i].size;
- 
- 		if (phys < bootmem_end && (phys + size) > bootmem_start)
- 			return true;
-@@ -1858,16 +1862,28 @@ static int __init kho_kexec_metadata_init(const void *fdt)
- 			err);
- 
- 	return err;
- }
- 
--static int __init kho_cma_area_intersects(struct cma *cma, void *data)
-+struct kho_phys_range {
-+	phys_addr_t start;
-+	phys_addr_t size;
-+};
-+
-+static int kho_cma_area_intersects(struct cma *cma, void *data)
-+{
-+	struct kho_phys_range *range = data;
-+
-+	return cma_intersects(cma, range->start,
-+			      range->start + range->size - 1);
-+}
-+
-+static bool kho_intersects_cma_area(phys_addr_t start, phys_addr_t size)
- {
--	phys_addr_t start = *(phys_addr_t *)data;
-+	struct kho_phys_range range = { .start = start, .size = size };
- 
--	return cma_intersects(cma, start,
--			      start + pageblock_nr_pages * PAGE_SIZE - 1);
-+	return cma_for_each_area(kho_cma_area_intersects, &range);
- }
- 
- static void __init kho_account_incoming_bootmem(void)
- {
- 	for (int i = 0; i < kho_bootmem_cnt; i++) {
-@@ -1876,19 +1892,19 @@ static void __init kho_account_incoming_bootmem(void)
- 		unsigned long pfn;
- 
- 		for (pfn = base_pfn; pfn < base_pfn + count;
- 		     pfn += pageblock_nr_pages) {
- 			struct page *page = pfn_to_page(pfn);
--			phys_addr_t start = PFN_PHYS(pfn);
- 
- 			if (!is_migrate_cma_page(page))
- 				continue;
- 			/*
- 			 * A KHO boot can reserve CMA areas inside bootmem, and
- 			 * those are already counted as part of their CMA area.
- 			 */
--			if (cma_for_each_area(kho_cma_area_intersects, &start))
-+			if (kho_intersects_cma_area(PFN_PHYS(pfn),
-+						    pageblock_nr_pages << PAGE_SHIFT))
- 				continue;
- 
- 			page_zone(page)->cma_pages += pageblock_nr_pages;
- 			totalcma_pages += pageblock_nr_pages;
- 		}
-@@ -2203,5 +2219,156 @@ int kho_locate_mem_hole(struct kexec_buf *kbuf,
- 	else
- 		ret = kho_bootmem_walk_bottom_up(kbuf, func);
- 
- 	return ret == 1 ? 0 : -EADDRNOTAVAIL;
- }
-+
-+static DEFINE_MUTEX(kho_disable_lock);
-+
-+/**
-+ * kho_disable - Disable KHO at runtime and release the bootmem areas
-+ *
-+ * The bootmem areas are kept as MIGRATE_CMA so that they can only hold
-+ * movable allocations, which leaves less memory for unmovable kernel
-+ * allocations. This hurts workloads that mlock() most of memory. Users that
-+ * do not need kexec handover can give that memory back to general use here.
-+ *
-+ * KHO cannot be re-enabled afterwards, since unmovable allocations may land
-+ * in the former bootmem areas.
-+ *
-+ * Return: 0 on success, -EBUSY if a kexec image is loaded or live update is
-+ * enabled.
-+ */
-+static int kho_disable(void)
-+{
-+	unsigned long released = 0;
-+	unsigned int i, cnt;
-+	int err = 0;
-+
-+	/*
-+	 * Held across the release of the bootmem areas, so that a concurrent
-+	 * disable or a read of the enabled attribute only completes once the
-+	 * bootmem areas are fully released.
-+	 */
-+	guard(mutex)(&kho_disable_lock);
-+
-+	if (!kho_enable)
-+		return 0;
-+
-+	/*
-+	 * Holding the kexec lock serializes against kexec_file_load(), which
-+	 * places segments into bootmem and skips checksum verification based
-+	 * on kho_is_enabled().
-+	 */
-+	if (!kexec_trylock())
-+		return -EBUSY;
-+
-+	/*
-+	 * A loaded image may have segments in bootmem and no checksums, and
-+	 * live update relies on KHO to carry its state over.
-+	 */
-+	if (kexec_image || liveupdate_enabled()) {
-+		err = -EBUSY;
-+		goto out_unlock;
-+	}
-+
-+	WRITE_ONCE(kho_enable, false);
-+
-+	/*
-+	 * Stop treating the former bootmem areas specially: preservations
-+	 * there are now allowed and hotplugged memory is not made CMA.
-+	 */
-+	cnt = kho_bootmem_cnt;
-+	WRITE_ONCE(kho_bootmem_cnt, 0);
-+
-+	/*
-+	 * kexec_file_load() now sees KHO disabled, so drop the kexec lock
-+	 * rather than hold it across memory hotplug locking and the long
-+	 * bootmem scan below, where it would make crash kexec and crash
-+	 * hotplug updates fail their trylock.
-+	 */
-+	kexec_unlock();
-+
-+	for (i = 0; i < cnt; i++) {
-+		unsigned long start = PHYS_PFN(kho_bootmem[i].addr);
-+		unsigned long end = start + PHYS_PFN(kho_bootmem[i].size);
-+		unsigned long pfn, run = start;
-+
-+		/*
-+		 * After a KHO boot, CMA areas managed by mm/cma.c may have
-+		 * been placed inside bootmem. Leave alone the MAX_PAGE_ORDER
-+		 * chunks they intersect, as free buddies may span both.
-+		 */
-+		for (pfn = start; pfn < end; pfn += MAX_ORDER_NR_PAGES) {
-+			if (!kho_intersects_cma_area(PFN_PHYS(pfn),
-+						     PFN_PHYS(MAX_ORDER_NR_PAGES)))
-+				continue;
-+			released += release_cma_pageblocks(run, pfn);
-+			run = pfn + MAX_ORDER_NR_PAGES;
-+		}
-+		released += release_cma_pageblocks(run, end);
-+	}
-+	WRITE_ONCE(totalcma_pages, totalcma_pages - released);
-+
-+	pr_info("disabled, released %lu pages from %u bootmem areas\n",
-+		released, cnt);
-+	return 0;
-+
-+out_unlock:
-+	kexec_unlock();
-+	return err;
-+}
-+
-+static ssize_t enabled_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			    char *buf)
-+{
-+	/* Do not report KHO as disabled while bootmem is being released. */
-+	guard(mutex)(&kho_disable_lock);
-+
-+	return sysfs_emit(buf, "%d\n", kho_is_enabled());
-+}
-+
-+static ssize_t enabled_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			     const char *buf, size_t count)
-+{
-+	bool enable;
-+	int err;
-+
-+	err = kstrtobool(buf, &enable);
-+	if (err)
-+		return err;
-+
-+	if (enable)
-+		return kho_is_enabled() ? count : -EINVAL;
-+
-+	err = kho_disable();
-+
-+	return err ? err : count;
-+}
-+
-+static struct kobj_attribute kho_enabled_attr = __ATTR_RW_MODE(enabled, 0600);
-+
-+static struct attribute *kho_attrs[] = {
-+	&kho_enabled_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group kho_attr_group = {
-+	.attrs = kho_attrs,
-+};
-+
-+static int __init kho_sysfs_init(void)
-+{
-+	struct kobject *kobj;
-+	int err;
-+
-+	kobj = kobject_create_and_add("kho", kernel_kobj);
-+	if (!kobj)
-+		return -ENOMEM;
-+
-+	err = sysfs_create_group(kobj, &kho_attr_group);
-+	if (err)
-+		kobject_put(kobj);
-+
-+	return err;
-+}
-+late_initcall(kho_sysfs_init);
-diff --git a/kernel/liveupdate/kho_debugfs.c b/kernel/liveupdate/kho_debugfs.c
-index 7bc5ccf325da8..08234ca0042ed 100644
---- a/kernel/liveupdate/kho_debugfs.c
-+++ b/kernel/liveupdate/kho_debugfs.c
-@@ -81,20 +81,24 @@ void kho_debugfs_blob_remove(struct kho_debugfs *dbg, void *blob)
- 	}
- }
- 
- static int bootmem_phys_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].addr);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_phys);
- 
- static int bootmem_len_show(struct seq_file *m, void *v)
- {
--	for (int i = 0; i < kho_bootmem_cnt; i++)
-+	unsigned int cnt = READ_ONCE(kho_bootmem_cnt);
-+
-+	for (int i = 0; i < cnt; i++)
- 		seq_printf(m, "0x%llx\n", kho_bootmem[i].size);
- 
- 	return 0;
- }
- DEFINE_SHOW_ATTRIBUTE(bootmem_len);
+---
+Adrian Ambrozewicz (3):
+  leds: class: Refuse sysfs writes once unregistration has started
+  leds: trigger: Do not attach a trigger to an LED being unregistered
+  leds: multicolor: Refuse multi_intensity writes while sysfs is
+    disabled
 
--- 
-2.56.1
+Rong Zhang (3):
+  leds: multicolor: Adopt guard() for mutex
+  leds: multicolor: Adopt sysfs_emit_at() everywhere
+  leds: multicolor: Update brightness when reading multi_intensity
 
+ drivers/leds/led-class-multicolor.c | 51 +++++++++++++----------------
+ drivers/leds/led-class.c            | 14 ++++++--
+ drivers/leds/led-triggers.c         |  8 +++++
+ include/linux/leds.h                |  5 +--
+ 4 files changed, 46 insertions(+), 32 deletions(-)
+
+
+base-commit: 6881bcee6db3a7a3f9ff2b5ff01a1b43ee97bc83
+--
+2.43.0
