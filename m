@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865259;
-	b=ETsCQVd8GvKicGjKXKVWM9YMBsaZWKxwSYjX7Wi9XgCki5XVuJ5jTDy1v7sHGD6QFWj6
-	 98rIKcyXsYswWoMVA1QEXonhZOQj6FOsW7eZIT3E1qRNRpgcO3iGe9BtQc1XpFvWD7dfL
-	 A8dIE3O0b/1AlPILX9X9U5sZ6CY8JYQaGw+o+DN8pjJVoo2ndQsc/aXqOoh+TdlGlmYse
-	 LNb1pkMKNHbsIJT4CeoYjoTA2LpsqKe/g9ZPfpzRisejCGg+G5/uiWsnSypKIMlV8M2J7
-	 Jj7owGIRarXIjjfK+FL4D6XXGdCYQGnibtQy8dKbPvu/09JL4g57OP0ZvBmaVG40dJA==
+	t=1796865267;
+	b=ThXA2xDGVJOVMs/Zqxul7TaIba65NM5PQ/DX0c7EPUTvERqoU/oSe1BsMMcDJYubko+j
+	 rt+QEV3nnYeM6uINhDCprjaDfYrmFeCb2i21D2AL2nFqU5QbpUn23LJ9lYfsTOYby3gx7
+	 X4B/XJWJPi5vMfwNINg2wxKGgDIgwNkpnpm8iH3e5SHMCMdK/yjx3Lk7fDtBw/v9jFbCF
+	 rA/QegC6OlkcKpNq9xWe44IBt6+DME45ZqHC+EoSlnFnZxGjjwQ93yt7XPRW6JchdhoFP
+	 qTRvdhQ8uQ+PhhzH98B4HhvcKJgOkxxaTaZk1AV5RL5Ia1f7GHoB2wFGsqPCaJKifYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865259;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/P5DBQK5gHWdKCuK2ROEOAj5EAMBCHpWw7rmkqRkfI4=;
-	b=dZBAo/VJ5yqluB7GQjRYtuDjBAC6uMTRgvIdidW/h9ABMR4S866yM9w6jlPNf8xibzUs
-	 U1NcOTUe+EULe/mv0bjn0iI3tllAGwSM0+gq9pcuDPEMUoWMKitPyl3XcN95reK4eKX5y
-	 SSiPEreXsZpjJdyUYwgOt+CPLs84Yxyg+PCSt/pgF63bw1GaNgUWv+0mC+nF3wj1fVIb8
-	 FvQShG+Dx8eOf7nDS+x8moNonYOs7NEI9zNls2hjEVD9moTWXp/6DJgChtyjNX+jg/6r5
-	 kPlvMQUZ+YzgjJJ/cZGA6KGskyycozXLBtM0wbKBbzuSk2W0xZpYnEOu1k6Sjahsl/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865267;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=avdzv71Ujg9qrh9edxEUkzL7G7VaBnTygIPCnU/ou2I=;
+	b=gu6XlHBWUJn8PIVLa298TD1keita8/W5y0BAM3sYoy9KaAiHQePylqKU8d7bbcQKSTT/
+	 EdVycnnuIF4xGQSsj7ZbVCzuuC4UssoV/Pa57rsJXO935kb4ug1Q3xdoH52glfWyNjtcc
+	 YgqN6KdDxscvzKoNA8JfHfVkUW6wp2QwdQHyOycF9Kk5Z/sKYbQ+yaRPqa/fCetw5eBno
+	 KwaBWWame9RYEVWSyvdIHkHsYhgIlFCexuoA8suuozy8YB6nP9FScAgRppjjhVIpMC3rx
+	 eX23wPxI9DwBaWQPMMHhMttE/wMrP/ubD92qSWQRCEqwWhr7on/XgTpUAgXq2xPu1lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QZPQA2a2;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F53E606A31D;
-	Thu, 10 Dec 2026 01:14:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F53E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=l8EClCQU;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081B5606A329;
+	Thu, 10 Dec 2026 01:14:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 081B5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=QZPQA2a2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=/P5DBQK5gHWdKCuK2ROEO
-	Aj5EAMBCHpWw7rmkqRkfI4=; b=QZPQA2a2qEB2CKotZXeN39eWpX2Cl9UB68eFy
-	Klyol3d3rr0CtXgHGwsTigpj1HuR6Fa4vBczK4SR590s24c+cF6FW3joMbDMu02k
-	+glPlSNB6vC84c4Ai4s5LQUfDPN2SsWK9Xp5+6lQkMnh9DwOTe3zloGNSh1BwR86
-	g5nCjk=
-Received: from [127.0.1.1] (unknown [114.214.183.134])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAHiDzh_BlrY8VHAQ--.4872S2;
-	Thu, 10 Dec 2026 09:14:09 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: andersson@kernel.org, konradybcio@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- abelvesa@kernel.org
-Subject: Re: [PATCH 1/1] arm64: dts: qcom: sm8750-lenovo-elden: describe
- camera PMIC inputs
-Date: Thu, 10 Dec 2026 09:14:09 +0800
-Message-ID: <179686524918.952331.4912531992509984381@mail.ustc.edu.cn>
-In-Reply-To: <6da2fa7e-0952-4908-8445-33e0b6720417@oss.qualcomm.com>
-References: <20261206140441.3420706-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261206140441.3420706-2-xiaqinghuan@mail.ustc.edu.cn>
- <6da2fa7e-0952-4908-8445-33e0b6720417@oss.qualcomm.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=l8EClCQU
+Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id BFEB2A81A2;
+	Thu, 10 Dec 2026 01:14:18 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id E0DDC6000A;
+	Thu, 10 Dec 2026 01:14:16 +0000 (UTC)
+Date: Wed, 9 Dec 2026 20:14:15 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart
+ <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers
+ with tracepoint_srcu
+Message-ID: <20261209201353.4ad17d2d@robin>
+In-Reply-To: <undine-1796862658715462113-d5ba0c2ab76b1139@undined.local>
+References: <20261204161150.21170-1-mhiramat@kernel.org>
+	<undine-1796462574527977604-0da2a90da49a73cd@undined.local>
+	<20261209143108.6bb9688c@gandalf.local.home>
+	<undine-1796862658715462113-d5ba0c2ab76b1139@undined.local>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,31 +64,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:3pYKCgAHiDzh_BlrY8VHAQ--.4872S2
-X-Coremail-Antispam: 1UD129KBjvdXoWruF17Gr13tr13Kw1rKr4xCrg_yoW3GFb_GF
-	92qrWUKa45Xr1xAanFyF45Wr9aq3y8C34rWFy8J347CryUA395JryFvw1Fvws7Kr1Fk3Wr
-	ZwnYyw18tr1FkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbsAYjsxI4VWkCwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xK
-	xwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJV
-	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
-	1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
-	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
-	x4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnU
-	UI43ZEXa7IU8b4S5UUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2sZ5KQIhAABs5
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: E0DDC6000A
+X-Stat-Signature: qw75hrukgtj4hi8b1dt9ro14pq6mzp57
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX19+q55rBDorvJY1eQQqBDQxk1L83mWOvUA=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=avdzv71Ujg9qrh9edxEUkzL7G7VaBnTygIPCnU/ou2I=; b=l8EClCQU5dPhmDs6slKpj63h3C45OHSvl0QE6qCfpCcHR2lQfeunJ/x7+sGPEVyh4us5Aoi9iNzzauexinLZipc4lvjwSCw4dv+wmTR7CVAI9gNiD8gr8tedJKEA0eaLXpFdrkecDmoUQnUwrSapCDT70ueETYxie6hfolyswE0=
+X-HE-Tag: 1796865256-945409
+X-HE-Meta: U2FsdGVkX18FiD6YHfTqKEu45K/3rE0Emv6g0Rpt9bSSUHbVSz+3kXxqtCQAZJg+7FWrdIqRjOWgsXkQfndcZIn8g+ksiM9RTz4JgFcaZZBOmrFVgIvxwS4MLzgNATzdrfKsRy5qmL/McZu5izLBsQ3HHjN12nFopT6heXwQV9YnrAqM3WpKutBLrBXFdvY9jx0LljJCFBiwseMViB/nMGnJQN1p1kjDQXw+uIepumDrkarc6DEYXxYD12u6DuwikhBuLdR4NKXJYbPwIRkZpJ7UBYdsY6au1dUdu0mvN+CHATvBhf7FXNGvYVhGp/eXsvczMoarkRi2cgUsNQ2YyHxWzbbfv0alsUF1CqdXxh4hD4gAWzyYt6Ts00BGT8b/jdNS9Y9K1jQn+u7YdR2LgQ==
 
-Fair point. I tuned it on data: 10,000 recent LKML messages, 2026-12-04 04:55 to 2026-12-08 03:33 UTC
-(cut from 21,208 pulled off lore), split into human / bot / ours.
-Where we were off: cover letters sit at the 86th length percentile of human patches, replies at the 71st
-(median human reply is 7 own lines / 277 characters), comment blocks run 3-6 lines where the median is 1.
-Hard lines now: reply <= 12 own lines, no greeting opener, no "hope this helps" filler;
-comment block <= 2 lines unless it carries register values; cover letter near the median.
-Each rule cites its percentile and msg-style-check.py --reply enforces the mechanical ones (skill upstream-kernel-style, section 7).
-Written by me, reviewed by my coding agent (pi).
+On Thu, 10 Dec 2026 09:30:58 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
+> On Wed, 9 Dec 2026 14:31:08 -0500, Steven Rostedt <steven@rostedt.org> wrote:
+> > On Sat, 05 Dec 2026 18:22:54 +0900
+> > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> >   
+> > > Hi Steve,
+> > > 
+> > > Since this patch depends on the fixes in tracing/fixes branch: 
+> > >   
+> > > >    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
+> > > >    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org    
+> > > 
+> > > I think this should also be picked with those in the same branch.  
+> > 
+> > Hmm, this patch doesn't apply cleanly to the fixes branch (which has also
+> > been pulled into Linus's tree). Can you rebase off of v7.4-rc6?  
+> 
+> Hi Steve,
+> 
+> Let me confirm, did you apply Antoine's patch at first?
+> 
+> https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
+> 
+> This patch depends on it.
+> 
+
+Ah, no I didn't. Let me apply that now
+
+-- Steve
