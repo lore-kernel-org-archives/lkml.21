@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898847;
-	b=dPQucSK/xtjw3clBANEgEpsAO1XDHBCnJhw+5w+DCPxnwAGieaCEjOvYCIBC0wBILkFn
-	 LELqrT5GVmA3whq1C4oB0FrjsQz1rGyAyry9nm5I1+CZRM2ocfFcXCkuerrAqcBuTu2hw
-	 cN/4nbosAGlD8ilAtYF45iVfF6t9zvURiUlo2Jh3nxnYTaFq7pFAE/LIWGQG4lGAKnGyj
-	 szRHZhxU1yI+IhC1pSZVXbn0aH/hz5Olpf4RAs0zCf7YymawD6vMNTJtlusdEbHxe3rkB
-	 tRcs9sI+fM5oyuIDR10WQERdgvRdmyrVTPgSLfvoHistbN1ZyHDKORaFtyLx8DfJASg==
+	t=1796898850;
+	b=quknt6OKKrUh3dUL7wjH1wcTVKVLe8ZUTufVhnTC+PBOL2ggCkoHWsYmv/VUfCWt3+xJ
+	 118Cvd0PNt04snKVfWbmtOpVYqe5ZJdtoqhAiD2+HaSZd5NexPW12ZDvimv4o6xWLfTQo
+	 5k8HgQ+Vdc0kILkc83LuUg99hzWyIhq3Dn7T+j9rj9ulC0fVrAgb6LZnXWoJhyN7dqgjP
+	 rA6BaTSfMXJ1wdEmaokBkTESTvNsfPhAcIgdY4EvJfZgiHlHw8rn//A7Zis+6RXXIQMlM
+	 3HhxK3cl73dfE5gUpa8PQWlYloOn3Bkbsy099vQLDxXmF7hWJQLqi9TvEkb7OkRb3BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898850;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=zG1cwWvgaVLIqypTfOlnc/t4sARfZZI6giaIscYVLOQ=;
-	b=cG4TbSJnUCoXFFUiJXWKYo6tkdhj1jnbQWXDpmh9Oc8DJZqK/4fariRQyVwtTXQGUYRH
-	 ycnwJv6ApL0ajVghWlebWdzfkZNWs2YRm49fHfv0hJgAw0aI1aLo/IKxrankGH7XkB28k
-	 mtwxPUZIydPGC4ChyznBBgz83N7wKQaUh6KJkOdlXwGKMsR+XoioZbG60CMu3+2/G6D7d
-	 IDzQyT4I9BgmyKwGkrEyf/cZUtZ4bRFc/VCeFZ/AwQUb99GDtfLhpbdpRzy/YbsWJkDu3
-	 cUePy0IVT6zGO3RkNDHRY49nQyjnXivzhTredi9trO5gBnxR1+U6PQhivVrfRuH+ROA==
+	bh=+8+0fso1oIG2XiHmPdTXTVwyhqpe8AcsUcad2z5QSrY=;
+	b=VQwoYcUDOKWpRiBFAgwg5rCDig8E9ASgeZdWXYz3G90YmoHUsQPODPlnPZoHF2SpwA6C
+	 ZYsnkpQBYLKuVVQyXUaxSZJ0u3L5EqEFvvWei8s/pXJSHdfZnYNZy7tI5AxaBLa/3p8X0
+	 InE4RLJa7Z1Aa1v3E7w0N+O7EfgLf3NeKoksBMOS8bRoNlV8kI5ioYLffkIfB8zu7TxqK
+	 ymRGAOrr594qcAT0oxK8nXUofaBhTFRjOBmNNYwOImt90VtxTXfY7GPHRJLrZM2U22mB1
+	 p+m4BzgAGx7yM9lgFGXBQ3rlTCwwhDHrKxjAxtLdcLiYGuzww85Dl/IGoqm8f1tOe3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lists.scylladb.com;
 	spf=pass smtp.mailfrom=scylladb.com;
-	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=XjSvW5Q0;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=SAxIaqac;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F53606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48F53606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB6ED606A32F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:34:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB6ED606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lists.scylladb.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=scylladb.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=XjSvW5Q0
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48e09aa5264so251428f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:34:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=lists.scylladb.com header.i=@lists.scylladb.com header.a=rsa-sha256 header.s=google header.b=SAxIaqac
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so1367877f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:34:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=lists.scylladb.com; s=google; t=1796898846; x=1797503646; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=zG1cwWvgaVLIqypTfOlnc/t4sARfZZI6giaIscYVLOQ=;
-        b=XjSvW5Q07IXLnZRd/gFI2O0zNx2q9h4sTy39YcYMhVkME8Fq+OKafhSM3F5P8DWAdH
-         /cRFVVcFZhBmRxDhvZapmgr9Q3FcdrUboKhlr4ZiFj+BqwZ0s1gFcva/Y1jz6bc51Hoc
-         wbyGSs5Azcmbv+fXwYLXtv8fAnbBPmJLoxWOvrP4VzgvE1Y2cAtHff/6T/lv1wHYi1iW
-         ueamF6OUx7N6FU+Y9hXweMRy/nKZsGFdC3g+VMFQXh18cEvvY3tgMYOkxyDNT1Di87D9
-         rAM/4Ar3W5z4aKt2ymGm48RuHpGScaX18UhAJ0XALeCin4cyazM/umDBs6QzWvnOXSHB
-         8vdA==
+        d=lists.scylladb.com; s=google; t=1796898848; x=1797503648; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+8+0fso1oIG2XiHmPdTXTVwyhqpe8AcsUcad2z5QSrY=;
+        b=SAxIaqac15KC8yI79Hzi38LLwfeLmNxASRC3ixmSC1rZ5rmi2OBc2hdanzIjoaSPkc
+         dj67+wB6uYqITz9itH81hMdrlW1sb9egbEEB+l6ilzovuDnpssft8yE53WJ8xN0EAso7
+         0HMXRVsQJPALu2mPmwv+DqVMOgPMecva3T2g03o2vizVfvQq6bgsPBM7FNvtckhPUc4g
+         MYewFF+FiqgH4ou9nc2e+DqKKP6Y8HF0PmHsSNkGoDlr2GMlcWAjM/qgsjmfGZdVWaIk
+         nBRz3Snf3J4R2dFcvxtZMmDiDqVNtGbwRxIBn6VTouSlyMvUIbPw82DURg2Ij1xE1qJA
+         5gog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898846; x=1797503646;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zG1cwWvgaVLIqypTfOlnc/t4sARfZZI6giaIscYVLOQ=;
-        b=utj0y4uphBB6bazjjUI8TNaB+NAwnpZiyva95n8XbtMKwK7KP49fMn9/nvVv2mas5r
-         o6jpHFZkOw1lTH+UKZ77nE8/QLXULG9VL/ijP0YfqUeNHcsmjlLnM3W49PKE//bimNRD
-         4hwXzMVt4S+RYHzSpdIzoDzi7N6TYvrhEJG60h3EF9zcCX+o3+PgvY57IDjqCXCAc5kB
-         +c3clhzCX8XFNeCabQT/VilEuzuwEomUoaz+hSMQf+KYUeTNQB5p6A0niLbJCf1Imza1
-         JK0f0sm+dBPb3P56tzw7081HTWvlc1SpitDVTlUmKsHTWNAXkxzHGyxLD1Oce545lvJ6
-         fCig==
-X-Forwarded-Encrypted: i=1; AL+hErH1Mj3xF82GpeBTt2ab3GnR+e0mVOIV87WTFGwkX5OhD2Zh+uoMzsovlzsNLEpkuKhuA+FA+dqhOmrwQNg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG03C+HckBcNs1Qw6ICjK1tSQj4DMATAI6odopPQ02dAEr5v0jP
-	JrpOTihm9Bd26s7B0FaW6lTgguzTDefKtdGmS+zNICoxLH3C9m7fCQ4TD1pq7RRpl/o=
-X-Gm-Gg: AZFdTZevz4+fTSN+GH520y8ebEdNpmoVfA0KbHAsyuYPgF5PsDkEQwjTFCYNPlYwfTU
-	cWq//7tglUpDsEE5XLRxtRkJewgTWjRmpyNvZEI/00IT5p5jnQpg0377IfUlI9EpMHPTGMlAmJk
-	0ZYX5cU+iEeEXhT0LTSCYvhffRyUrPjbveXbcSGn0AyGz/dPt69xL1g7sUZvCwguZfS6j63W+66
-	suhEAaGcgKY2EsIVEBV3O22koSqFnrhrQ0khyA5V0QOuAYJOzgooATXW1ESwqWDJdRvV6KudRYu
-	4DJY9Jf8QnkI5WWEj3VUeUSPwHrKIkwrYpRy6yZbNbQYCzy7vlC7qotHgBtdCHrK9EyfPees4kV
-	nkpIR7b0L2gRZnkKv2jmD2vKQ4wZfgtxp3r+HN/OdSwC+5ka8E+dTgWmn2AhNAu5J9kY4zP2oZQ
-	E2tKzYeZG8vOJ7xW4X5dHMYoEL5H0/b8fIHRid+p8moDR5cPyXHb22sP5r9R1m101b/ohaDmnkJ
-	3ddvOnUnVOA+EJFQTzQCmeJy5eYHoy++Hh7bMYHT5aDxHg72SXi9EM8l+VbbM1enb2fD0aE1s8W
-	1COJMWh767pYU91hlaLg00Jim7uxkqYH33R/EnVNxKLhZhy+v8tg+4sghf/2ZEMn
-X-Received: by 2002:a5d:5888:0:b0:4ac:a772:6485 with SMTP id ffacd0b85a97d-4e047286791mr10278918f8f.31.1796898845503;
-        Thu, 10 Dec 2026 02:34:05 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796898848; x=1797503648;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+8+0fso1oIG2XiHmPdTXTVwyhqpe8AcsUcad2z5QSrY=;
+        b=M6AA0TfhwBtHPXZmjLPeZTqkl4Rc7B94Bu0H9EGFYeRP0bQvoFsEPUNivBA/u3J1Xr
+         tY6eXIM/446IxdArcEIBKOSPS7oKl69c/tZlvgvTalBG+fPTppSBtp6O/GDEDruw19w1
+         53tN2w7kMjoFNy6XqHON53zBm2BjNZwBtqti2cgnRc0pPl3aqzEGyz8KoPl1m9Lp+dxX
+         HWN3jV6SELiTmV9JxaqnG1m4BV6xs7uCeIH1QqxCtjfWp8ou4sHBXyynrx/MGtYNLzm2
+         QWU6kHZTHlTKkDWns7s5C7J+uWC0+obO+xlUbs2TJ2qqh12hjgh5ONCH3dUIPtn5OjMi
+         wWAQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXFt+GnIf4ZHsabot4obldFceAEH6lAPLU6YT+BeB2/AFVICmGZ0btpi96p2G314VaWUV0yQhKtPPXrME=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+p8TchSKZ71+/3S17D76Q6uSm3oBlyetD6HW6khMX2HE1HMa6
+	M49QQInZ1PsFEQfQJ/5cGf8z7yuX/hKdI3o/qUXq8Ei/o8sqbME+weQ/dBbwHMKe478=
+X-Gm-Gg: AZFdTZdDvAljdgofkvyREZy3GJCMl6SriltXxJCVOlVWhrs/dPgL64N1YwdRHZ+cDHc
+	B0DEsAyPhil8ajnPjOODOIi5z6lzfmvkXa16MIvO2RbNqrI+AqwgJb5vqec3f0mOEJ/sq5oNgJX
+	c3VcNCpoMI+qecComolKq8L8Pzaj0V16uFj51Ezf3P1uuVEmh9AiPPQukT19Jclb+blUUSWPOrr
+	L3dMcKLgXeGW5sUFkbvilyDWWpxmyVWRmjt86V0sb3rR2dVCDwa1JFxGMKz5UK6EF/kulJIuKXB
+	zaBJRSvo7wFkOgMvyyy0LDFRkxpV9Df4mbnLH2t1dielqI8TH0pgpRsPEFukymlWYCruYsOyyDD
+	M1a9+RE5zZYi+pGWKRvVf2ZnSZXuCHplqp7hCwbgZSKQP7NsxJ6JV5uKVNwAx3aci36nMMPpCm5
+	HysX+YGfEtqfVkzFKp20Toiu9euucRbhArFqLdPOcZtnpXSzAZwFKosg5CJPL4Yg0LGNBn4IU+F
+	jWUy99fD0iWcPzfm/i16PJhjwqQgi+IFElD2MGktdNJk9w84RZe/8CNfX//rxEJhdlxImjIgh1s
+	vBWeCamsWmnfAnLNvH3khMsM0YUrlC6nTVLv/bNDzDN1zg1FD3nia0874YVRju0=
+X-Received: by 2002:a05:6000:4310:b0:4a6:bc53:2466 with SMTP id ffacd0b85a97d-4e0487985demr9167340f8f.16.1796898848085;
+        Thu, 10 Dec 2026 02:34:08 -0800 (PST)
 Received: from localhost.localdomain ([2a09:bac6:3a92:194b::285:9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm12300281f8f.44.2026.12.10.02.34.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm12300281f8f.44.2026.12.10.02.34.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:34:04 -0800 (PST)
+        Thu, 10 Dec 2026 02:34:07 -0800 (PST)
 From: Avi Kivity <avi@lists.scylladb.com>
-Subject: [PATCH v3 0/2] kho: allow disabling at runtime
-Date: Thu, 10 Dec 2026 12:33:56 +0200
-Message-Id: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
+Date: Thu, 10 Dec 2026 12:33:57 +0200
+Subject: [PATCH v3 1/2] mm/page_alloc: add release_cma_pageblocks()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,11 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NQQ6DIBBA0auQWTsNgoHGVe/RuECY1klVDFhTY
- 7h7Uw/Q7V+8f0CmxJShFQck2jhznKEVuhLgBzc/CTlAK0BJZWolLb6GiOk9rzwRBs6uHwlr1Tj
- S2gUjLVQClkQP/pzqvasEDJzXmPZzsqlf/e9tCiUaH6619Lqxxt6y38fRhf7i4wRdKeULoD/i+
- 7kAAAA=
-X-Change-ID: 20261207-kho-runtime-disable-124ae33ad607
+Message-Id: <20261210-kho-runtime-disable-v3-1-8ea70b1b94a6@scylladb.com>
+References: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
+In-Reply-To: <20261210-kho-runtime-disable-v3-0-8ea70b1b94a6@scylladb.com>
 To: linux-mm@kvack.org, kexec@lists.infradead.org, 
  Alexander Graf <graf@amazon.com>, Pratyush Yadav <pratyush@kernel.org>, 
  Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
@@ -113,73 +111,199 @@ Cc: David Hildenbrand <david@kernel.org>,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Avi Kivity <avi@scylladb.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796898843; l=3046;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796898843; l=6730;
  i=avi@scylladb.com; s=20261207; h=from:subject:message-id;
- bh=U66GKINqm3MWomX2U6srA7nQgWnJtFJ+fDSP183JqJw=;
- b=9gf4aRP1pWMzvJJ2G5EATxXXhD59g8k40SPwX8kZfWJ3QZowX/I0zm1JqAHvNlvlbY3aeltWX
- eyD4Ey9yQX9AeW9B6rYjDdQqqARXxrgBJR+WDx1PuUzJwEb/u56lyfO
+ bh=XdweJgXpBJBd+i/cZ6oQOx3L1Wvm+ekJ5sYXFhjTBiw=;
+ b=UyqHp9oX7m5tpCtcOCTAclIyJ4h3prA8Hxne9dyycPfmF2Joun2UwW+0pptsicUQwttK7/VVE
+ SkDsBSqh8a5DOVNPo2gQ7VmL0sZMkTa0DrGCcWxy3AVpfrIh9WpwPqz
 X-Developer-Key: i=avi@scylladb.com; a=ed25519;
  pk=2K+yhJKeAwIimoqtYsyAFF0oL6AXRvX+aWeqM6IjA8g=
 
-KHO requires a bunch of memory to be migrateable. This conflicts with
-applications that preallocate and mlock the majority of system memory;
-they may start, but any reserve they leave for the kernel will be
-shared with this reserved movable memory, and OOM will not be far away.
+From: Avi Kivity <avi@scylladb.com>
 
-Since distributions are moving to default KHO to enabled, add a way
-to back off without resorting to a lengthy system restart.
+Pageblocks handed to the page allocator with init_cma_reserved_pageblock()
+stay MIGRATE_CMA forever. KHO uses this for its bootmem areas, so that they
+only ever hold movable allocations, but it has no way to give that memory
+back for general use when kexec handover is not needed.
 
-This series was developed with the help of an LLM coding assistant
-(Claude Opus 5.5), which drafted code and changelogs, addressed the v2
-review comments, and ran the VM tests described below.
+Add release_cma_pageblocks() to convert a MAX_ORDER_NR_PAGES aligned range
+of MIGRATE_CMA pageblocks back to MIGRATE_MOVABLE. Free pages are moved to
+the movable free lists and zone->cma_pages is adjusted; allocated pages
+stay in place and are freed as movable later.
 
-Changes in v3:
-- rebase on the liveupdate tree (Chris Down)
-- release_cma_pageblocks(): return the number of pages converted
-- kho_disable(): subtract the released pages from totalcma_pages (Chris Down)
-- kho_disable(): allow disabling after a KHO boot; skip the MAX_PAGE_ORDER
-  chunks of bootmem that intersect a CMA area (Chris Down)
-- kho_disable(): serialize with a mutex held until the bootmem areas are
-  released, and take it when reading the enabled attribute, so neither
-  reports KHO disabled early; check kho_enable before taking the kexec
-  lock (Sashiko)
-- retested in a VM (2 NUMA nodes, DEBUG_VM, lockdep, DEBUG_PAGEALLOC):
-  disabling on a regular boot and after a KHO kexec with a cma= area
-  inside bootmem, concurrent writers and readers, -EBUSY with a loaded
-  kexec image and with liveupdate=on; CmaTotal, zone cma and the CMA free
-  counts stay consistent
-- Link to v2: https://lore.kernel.org/r/20261207-kho-runtime-disable-v2-0-6cd810c34767@scylladb.com
+Since free buddies can span several pageblocks, all pageblocks of a
+MAX_PAGE_ORDER chunk that belong to a zone are converted under a single
+hold of its zone->lock; buddies never straddle zones, so the lock is
+switched when the zone changes. Isolated pageblocks only get their
+migratetype updated: their free pages sit on the isolate free list and are
+moved to the new migratetype on unisolation. Offline pageblocks and
+pageblocks that straddle a zone boundary are skipped, and memory hotplug
+is held off while converting.
 
-Changes in v2:
-- release_cma_pageblocks(): check each pageblock with pfn_to_online_page(),
-  switch zone->lock when the zone changes, skip pageblocks that straddle
-  zones, read page_group_by_mobility_disabled under mem_hotplug_lock,
-  cond_resched() per chunk, WRITE_ONCE()/READ_ONCE() zone->cma_pages
-- kho_disable(): refuse with -EOPNOTSUPP after a KHO boot; drop the kexec
-  lock before releasing the bootmem areas
-- debugfs: read kho_bootmem_cnt once
-- add the missing Signed-off-by
-- Link to v1: https://lore.kernel.org/linux-mm/20261206140340.169986-1-avi@lists.scylladb.com/
+zone->cma_pages could only change during boot so far. Update it with
+WRITE_ONCE() and have auto_movable_stats_account_zone() read it once.
 
+The range must not belong to a CMA area managed by mm/cma.c. The number
+of pages converted is returned, so that the caller can adjust
+totalcma_pages, which it accounted the range in.
+
+Signed-off-by: Avi Kivity <avi@scylladb.com>
 ---
-Avi Kivity (2):
-      mm/page_alloc: add release_cma_pageblocks()
-      kho: allow disabling KHO at runtime
+ mm/memory_hotplug.c |  9 ++++--
+ mm/mm_init.h        |  2 ++
+ mm/page_alloc.c     | 92 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 100 insertions(+), 3 deletions(-)
 
- Documentation/ABI/testing/sysfs-kernel-kho      |  12 ++
- Documentation/admin-guide/kernel-parameters.txt |   2 +
- MAINTAINERS                                     |   1 +
- kernel/liveupdate/kho_core.c                    | 187 ++++++++++++++++++++++--
- kernel/liveupdate/kho_debugfs.c                 |   8 +-
- mm/memory_hotplug.c                             |   9 +-
- mm/mm_init.h                                    |   2 +
- mm/page_alloc.c                                 |  92 ++++++++++++
- 8 files changed, 298 insertions(+), 15 deletions(-)
----
-base-commit: f527cc23a314f16773b2d1f75cd57ef08d1f2f24
-change-id: 20261207-kho-runtime-disable-124ae33ad607
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index b9f02bc6ed0d2..83266da20bd77 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -788,14 +788,17 @@ static void auto_movable_stats_account_zone(struct auto_movable_stats *stats,
+ 	} else {
+ 		stats->kernel_early_pages += zone->present_early_pages;
+ #ifdef CONFIG_CMA
+ 		/*
+ 		 * CMA pages (never on hotplugged memory) behave like
+-		 * ZONE_MOVABLE.
++		 * ZONE_MOVABLE. They can be released concurrently by
++		 * release_cma_pageblocks(), so read them only once.
+ 		 */
+-		stats->movable_pages += zone->cma_pages;
+-		stats->kernel_early_pages -= zone->cma_pages;
++		unsigned long cma_pages = READ_ONCE(zone->cma_pages);
++
++		stats->movable_pages += cma_pages;
++		stats->kernel_early_pages -= cma_pages;
+ #endif /* CONFIG_CMA */
+ 	}
+ }
+ struct auto_movable_group_stats {
+ 	unsigned long movable_pages;
+diff --git a/mm/mm_init.h b/mm/mm_init.h
+index 0034e37dbabd6..0be00150d261b 100644
+--- a/mm/mm_init.h
++++ b/mm/mm_init.h
+@@ -40,10 +40,12 @@ struct zone *pfn_to_zone(unsigned long pfn, int nid);
+ void init_cma_reserved_pageblock(struct page *page);
+ #endif
+ 
+ #ifdef CONFIG_CMA
+ void init_cma_pageblock(struct page *page);
++unsigned long release_cma_pageblocks(unsigned long start_pfn,
++				     unsigned long end_pfn);
+ #else
+ static inline void init_cma_pageblock(struct page *page)
+ {
+ }
+ #endif
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c913c..c6a500a2dc198 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -2050,10 +2050,102 @@ static int move_freepages_block(struct zone *zone, struct page *page,
+ 
+ 	return res;
+ 
+ }
+ 
++#ifdef CONFIG_CMA
++/**
++ * release_cma_pageblocks - convert MIGRATE_CMA pageblocks to MIGRATE_MOVABLE
++ * @start_pfn: first pfn of the range, aligned to MAX_ORDER_NR_PAGES
++ * @end_pfn: end of the range (exclusive), aligned to MAX_ORDER_NR_PAGES
++ *
++ * Hand pageblocks set up with init_cma_reserved_pageblock() back to the
++ * page allocator for general use. Free pages are moved to the movable free
++ * lists; allocated pages stay where they are and will be freed as movable.
++ * Pageblocks that are not MIGRATE_CMA, not online, or that straddle a zone
++ * boundary are skipped.
++ *
++ * The range must not belong to a CMA area managed by mm/cma.c. Adjusting
++ * totalcma_pages is left to the caller.
++ *
++ * Return: the number of pages whose pageblocks were converted.
++ */
++unsigned long release_cma_pageblocks(unsigned long start_pfn,
++				     unsigned long end_pfn)
++{
++	unsigned long chunk, pfn, flags, released = 0;
++	struct zone *zone = NULL;
++	int new_mt;
++
++	if (WARN_ON_ONCE(!IS_ALIGNED(start_pfn | end_pfn, MAX_ORDER_NR_PAGES)))
++		return 0;
++
++	get_online_mems();
++	/* Read under mem_hotplug_lock, which build_all_zonelists() runs under. */
++	new_mt = page_group_by_mobility_disabled ? MIGRATE_UNMOVABLE :
++						   MIGRATE_MOVABLE;
++	/*
++	 * Free buddies can span several pageblocks up to MAX_PAGE_ORDER, so
++	 * convert all pageblocks of a MAX_PAGE_ORDER chunk that belong to a
++	 * zone under a single hold of its zone->lock, to never expose a buddy
++	 * that straddles pageblocks of different migratetypes. Buddies never
++	 * straddle zones, so the lock can be switched when the zone changes.
++	 */
++	for (chunk = start_pfn; chunk < end_pfn; chunk += MAX_ORDER_NR_PAGES) {
++		for (pfn = chunk; pfn < chunk + MAX_ORDER_NR_PAGES;
++		     pfn += pageblock_nr_pages) {
++			struct page *page = pfn_to_online_page(pfn);
++
++			if (!page)
++				continue;
++
++			if (page_zone(page) != zone) {
++				if (zone)
++					spin_unlock_irqrestore(&zone->lock, flags);
++				zone = page_zone(page);
++				spin_lock_irqsave(&zone->lock, flags);
++			}
++
++			if (__get_pfnblock_flags_mask(page, pfn,
++					PAGEBLOCK_MIGRATETYPE_MASK) != MIGRATE_CMA)
++				continue;
++			/*
++			 * Only zone->lock of the pageblock's first page is held;
++			 * leave a pageblock that straddles into another zone as
++			 * it is, like move_freepages_block() would.
++			 */
++			if (!zone_spans_pfn(zone, pageblock_end_pfn(pfn) - 1))
++				continue;
++
++			if (get_pageblock_isolate(page)) {
++				/*
++				 * Free pages sit on the isolate free list and
++				 * will be moved to the pageblock's (new)
++				 * migratetype on unisolation.
++				 */
++				__set_pfnblock_flags_mask(page, pfn, new_mt,
++						PAGEBLOCK_MIGRATETYPE_MASK);
++			} else if (WARN_ON_ONCE(move_freepages_block(zone, page,
++						MIGRATE_CMA, new_mt) < 0)) {
++				continue;
++			}
++			WRITE_ONCE(zone->cma_pages,
++				   zone->cma_pages - pageblock_nr_pages);
++			released += pageblock_nr_pages;
++		}
++		if (zone) {
++			spin_unlock_irqrestore(&zone->lock, flags);
++			zone = NULL;
++		}
++		cond_resched();
++	}
++	put_online_mems();
++
++	return released;
++}
++#endif /* CONFIG_CMA */
++
+ #ifdef CONFIG_MEMORY_ISOLATION
+ /* Look for a buddy that straddles start_pfn */
+ static unsigned long find_large_buddy(unsigned long start_pfn)
+ {
+ 	/*
 
-Best regards,
 -- 
-Avi Kivity <avi@scylladb.com>
+2.56.1
 
