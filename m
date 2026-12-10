@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916470;
-	b=Icg5A2WZxOmi7G06baoEGGvmOr955Ubb26TvWRiKaGFdzKIdNuFBGL0pyi/MnKXEnEwS
-	 13xNLucIT7djXSFeSZl2m+ffndz2cglRKcCNr6M7625Ff5Ra1T8Zg+197Mu0z3TMylkcK
-	 UhQyLSNqd+aYGEDAMC80JYBj9tLW/EnCZM3aMOF+S7jMg4X5EGJuQg9PUM97dgVVRmGqr
-	 ikUBV4EDbcK8EtfwxiJGV35EKVb8O96UUAr7h7mltdkasULOgcxo34DUbyqtmGetdx9et
-	 XLSRCzdynC1VXTyepYUrk8xTlUgR/ivhdT7eU3MmDryJPDGRplkr+E+jO3I/ZIvZQ1g==
+	t=1796916475;
+	b=LIxmLKZNsLs+0ga7roi0lRLxn+6vUzYxiVBbepj9pxVT7m5Ia8ay1aBh/W4AW+CUClmo
+	 U3fTqgQujwRFeNIe/p10ZOckb1bARHosd+c7sWC5hdSw+kCp1MpH46lhMSnvEhIDrQbfC
+	 xGhtk5m5SNqY3drZ+pnfM+zL3mjx/maOpdcN0gKXpT/kr4SmOvhR/OlC8eVXfiqPw9bCX
+	 oTopb4TkX6KqooQexpszpNb1y8MPyqpaweXnR18qcyXv/TupFRKySnZ3OKbkTgrQpCy7p
+	 Y3FhixJ7ey9F9FLFxwdnuM2ZIpkSkcNPDMRl6pb7G4EePzL85/gB0Hy0YprU2Z1IRYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916470;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=grhyQHkbYWWbMX3q24oa6sbb4QNvrSCartwxeCZGBy8=;
-	b=STNJ6FlEmnfKMREUMG0aL564aN5OOYXYaLSUPaABL2zAcKT3Da9U+8LYMQwIdbOSlZTj
-	 sZIrWETyyLQEz2/KGZaI3eCTcmi4oZUneoNjnAvKoPe127NFtDSDPgI1JKUfKBlrD+Lh5
-	 e+IxpIskfYSUXx/0cjVwFizkMTEN39VENb9pr8JnUSvbTeqmNhI1DEy5nPFkZ+zvJpHZF
-	 srOrvOaYdZaJqZQhi+6qTKohuL7KEV6MTgR/LeQv69tDEQxN/RXZP1Zxx34Zkph+PdDm0
-	 cHUgFknUFLCDEQOVw/MbMiAdmb9atFU5Hgw6LbZVHIRy+sJX1zt8oSO++jfDRDkO0Kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916475;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5+rCgxjQw6YlH3pLNI39n1+nl1WSxSeOMNTYzf+J/po=;
+	b=tqgvWABDmX/8eggovZIWx8q27VoQ57SFoQdmtJR9UwJRraE1pYna0WoWWjVZ1D60nAwP
+	 NrZXmXvfE9SiZsci1nVUBqVdnqvrCJ32jvJFYYx1CvsJhS7EyE89AMv+UQ1RduayPrZ0e
+	 U8KhZU64sZyYjvLAAuP6G3JfGzxTU+MomjHYVKRiAvQn8CWUHEwHHjcvFBpgy8gKJNnSh
+	 uInvHx96vS1hZwHgOfkp5SQ8TypE/Jd3r+S3ZaG4voUxuP3iGAr06gFMgBWacdPWgtBos
+	 l2ODg//jWXXO01d4oEHG00mjerApcgPKDssIhyW0h5WArPjdMuTSSynVC8mehORaMIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PG8C3uXS;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLevIRQS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D457D606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:27:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D457D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B35606A31A;
+	Thu, 10 Dec 2026 15:27:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PG8C3uXS
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04ad2c46dso15518935ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:27:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916469; x=1797521269; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=grhyQHkbYWWbMX3q24oa6sbb4QNvrSCartwxeCZGBy8=;
-        b=PG8C3uXSdSxQXbLd8rDzY9Ju+d5I4aoxiBuOoxBDhOwTHuUSub7ktmnWPH9MzncpRL
-         RaQ1iTG1/SUy+XS9lhaPORF1GqPKISWZW1SfsCkVbbWbRAP1s3t+8h795U7ZDDKCfSNj
-         7UbLKwocETOWMATLvy8dzKKSfZ6c820dk+YeKejjX2Iz23tII8jP/qXl46ragtXEb59f
-         eKHEKCOOJcsenv176sI43QIdhbGOkhRXIzSfDy1jy9vpvtg6Iky7PTFeTq8Ib/9mxgKN
-         pI2OvdsOlkctA6spLt+kOwRRnyKVdFYqMlsH5MhIvUw7L2ewMN4FEp6e5+4rCIihQ7h6
-         uqpw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916469; x=1797521269;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=grhyQHkbYWWbMX3q24oa6sbb4QNvrSCartwxeCZGBy8=;
-        b=UzNRVFYE6AonyJkj9g927yd/wyRdjwhkDdXQPRJxqwfN/QIueyR1AYxszxbNHXhnrh
-         CrmNxBx+5GKtiKgL/Cprz6xIYXPgm/Pa3Xe1598wM1b0aBTFdkECZkA04pjuY175mAwy
-         oGTZ89Yqj1bWkDyhSxaB/FdPRPxLv5ojh2OxcFVc86CWdxVrb8yf3Nxg5duA6eaIF+/N
-         ZXcf4KXNWt8mLOj9XEK4YNyimpzMRzSpo+v+aSYbwfJGltI6iungN7pUZjQhyOFvq3kS
-         faIYrsffNUzRdGktqVCwq3m7mhf5a484qJnmAftgAdh/Wtq0F74gB5N/ekuENmFeEqVy
-         KmwQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUZZe0g5Z9KPBnsupBkrVZ9HWj6NLKOj5MUN+41lRHdiUDL6V6LY1aPksYu7IFtBq5nULnqcciX7mkRdo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcGWhVc2xJk5iZYVlrJJ2QACtwrrd/PWsFQZgkH/mPVTXnoDK0
-	ScG3P3XtMYz5WFleWIjqwwzY7Htx8q9O318L2lhYk8ouH5LSprVU93cC
-X-Gm-Gg: AZFdTZcHfYSG2neTXaCLdi6kZIm/uDtP1JcATrSD//zcCLUD4y/pO38Bh7bhqG3UK71
-	TFtLeAwhnnjhZ8GR2s+7f7Dwk83lm23n+iDfTjOxTfrrgaEQ9rAPqnmcOQgGjMZ4yoFaEQLG3hw
-	qnqqHXWHIirnal94gPUkdj0OIIpn9BNRF3jVcPlhMxdY351TN6/0vl2YDWw3WFgjdDz/sB+SDye
-	9oPkPawqZuChUJgr8ACOEr7TJsKqLWcCeso/34IOk1UKzDvX3DRYBUfa11RTt3j6i4rgAHzJMdP
-	EF66m0etDgMnnOJJzNZobPOKJNLZYau676QFDV53un31xAnUZWBTKJfGRuE29FVTqE7iwBZMtRp
-	1s9eTFOKpikI3ibUAMH9KH4+XOl07YxhPav1yjmwK2l1uyXheJ9REQSDEaajMOkP5Nso/5pj4CT
-	4mqCR+W2xbPAOsOpzYsBsb1H0InHjc/sEJlAzxZj7clwjvNz6ueeSvLMsVPQxc7roIXGtjzVSci
-	/0N1bTiwfw5vBiFVqbMEjHbKr6bSx7vtF5zMx51IrDYVS8TkDg7DkSfIj6eRFT+fNQzGs8qu1vD
-	N/fmpOUjwucWIQrrDaN7NpE=
-X-Received: by 2002:a17:902:c403:b0:2f0:2e6d:f301 with SMTP id d9443c01a7336-2f42c421e79mr72409245ad.12.1796916469066;
-        Thu, 10 Dec 2026 07:27:49 -0800 (PST)
-Received: from m3pro ([192.227.246.212])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm42142135ad.26.2026.12.10.07.27.41
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 10 Dec 2026 07:27:48 -0800 (PST)
-From: Harry Bit <idleassetsd@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Drew Fustini <fustini@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	soc@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Harry Bit <idleassetsd@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 1/9] dt-bindings: vendor-prefixes: add phytium
-Date: Thu, 10 Dec 2026 23:27:23 +0800
-Message-ID: <20261210152731.95070-2-idleassetsd@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210152731.95070-1-idleassetsd@gmail.com>
-References: <20261210152731.95070-1-idleassetsd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLevIRQS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DC721F00936;
+	Thu, 10 Dec 2026 15:27:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916475;
+	bh=5+rCgxjQw6YlH3pLNI39n1+nl1WSxSeOMNTYzf+J/po=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QLevIRQSPy3QO99paswJ3gC6tbQdU5zxh6LrKClyxCE8uSerlu4zFZAVnSwjN+kKK
+	 eAFYXgG532RDz2lzHNJcjy/xrN0EHNb1Qlq+72VaRKI95uhmHWUlEbT1wzbJZSdIgX
+	 ZQ9O6HVnQxAY/8sd8cABaPAVceoe3B/gRkICUd9xjF8gwA/YMAImV8VryC/NZELR0Z
+	 iMqFRuRd8Xf00JEeQfxTeYg+gahD2kmJ0jirEjtUhdNA6XOzGpKxkWfB++E16PBM38
+	 3cAVMHyTv+34iIsK6NsvTqbcx5bn4x+slvaSKHs6do6QjkLrLAA6+JFwY2bSPw6OB5
+	 obMMFzFdTjhTA==
+Date: Thu, 10 Dec 2026 16:27:50 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Jori Koolstra <jkoolstra@xs4all.nl>
+Cc: viro@zeniv.linux.org.uk, jack@suse.cz, neil@brown.name, 
+	cyphar@cyphar.com, jlayton@kernel.org, amir73il@gmail.com, shakeel.butt@linux.dev, 
+	gregkh@linuxfoundation.org, tj@kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 00/12] vfs: add O_CREAT|O_DIRECTORY to open*(2)
+Message-ID: <20261210-unerheblich-parken-explizit-491e96e8730d@brauner>
+References: <1061093790.3487073.1796219829053@kpc.webmail.kpnmail.nl>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,31 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <1061093790.3487073.1796219829053@kpc.webmail.kpnmail.nl>
 
-Add the vendor prefix for Phytium Technology Co., Ltd.
+On Wed, Dec 02, 2026 at 02:57:09PM +0100, Jori Koolstra wrote:
+> Hmm, yes, the draining may drop the kernfs_rwsem, but at that point all the kn
+> descendants will have been deactivated under kernfs_rwsem and a racing mkdir
+> will result in -ESTALE. Or mkdir reaches the lookup first and grabs the rwsem,
+> and then the rmdir is as if it never raced but just happened after the mkdir,
+> and you end up with an fd pointing to a removed dir. This is fine because it
+> is still the dir the process created (although not much can be done with it,
+> I think?)
 
-Based on original work by Chen Baozi <chenbaozi@phytium.com.cn>.
+Yes, that's fine.
 
-Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
----
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+> So if I am correct then, none of this is protected by the mutexes of cgroup and
+> resctrl, and also not by the inode rwsem. The guarantees run of the kernfs
+> locking itself. If that is true, I think the comment:
+> 
+> 	/*
+> 	 * Find the node that ->mkdir() created.  The parent's i_rwsem is
+> 	 * held, so only a removal from inside the kernel can make it go
+> 	 * away again, and then the open fails like one of a removed
+> 	 * directory.
+> 	 */
+> 
+> may be a bit misleading then. Userspace can trigger removal and race protection
+> does not come from the i_rwsem at all.
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f10..374568acb2c74 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1331,6 +1331,8 @@ patternProperties:
-     description: Phontech
-   "^phytec,.*":
-     description: PHYTEC Messtechnik GmbH
-+  "^phytium,.*":
-+    description: Phytium Technology Co., Ltd.
-   "^picochip,.*":
-     description: Picochip Ltd
-   "^pine64,.*":
+Not quite. i_rwsem keeps rmdir() of the new directory and another mkdir() of
+the same name out while its looked up. Without it we could hand out a different
+directory with the same name.
+
+What it doesn't cover is kernfs_remove() of an ancestor, e.g., rmdir() of a
+resctrl control group. That's where the kernfs locking makes the lookup fail.
+I'll replace with:
+
+	/*
+	 * Find the node that ->mkdir() created. Holding the parent's
+	 * i_rwsem keeps rmdir() and the creation of another node
+         * with the same name from interfering. It doesn't keep out
+         * kernfs_remove() of an ancestor, e.g., rmdir() of a resctrl
+         * control group. Then the lookup finds nothing or a deactivated
+         * node that kernfs_get_inode_locked() refuses and the open fails
+         * like one of a removed directory.
+	 */
+
+> OK, the point I wanted to make is stupid because this also happens when any part of
+> the mkdir path does not exist. But, now that I reread all the code, I guess that
+> removing a grandfather in resctrl might end you up with -ENODEV. I think we should
+> get this in line with the -ESTALE return you've added. But this is another patch.
+> Agree?
+
+Sure. As a separate patch, I think. But then maybe to the same for
+kernfs_iop_rmdir() and kernfs_iop_rename() since they return -ENODEV for an
+inactive node the same way?
+
 -- 
-2.47.3
-
