@@ -1,112 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796880047;
-	b=qC5etMd88exv/MbL6yJxbp9B3cqF0cYXxp7IWKZMXGXf5zoS0lOo9wmg4DnprdCPPw0p
-	 TxqonRxj6xeEduGyMkLnx4Ak7cmx7Yrl3my7oz+KiyaljarJIEI9RydbGkaLvDgEZFK+s
-	 wZ44GwiFw9XcqzYRYc77t9g8WS6mGh2v3YnJ0K0WfsLeH/ZdSPQyMuhfzgwrYghymC/a8
-	 hB84/jo7GKBXrLJ6LITtCbydplzfhUY0wpKPsJbfss+ZXveB5SOfIRcAJW4M9Dvi5CfAX
-	 ++R2LiPnop1jppheCLmf/wScAGX2a68kIjrUfN56qXM3O4dolM87h68JLfZatjJuBsA==
+	t=1796880049;
+	b=jdE+gLupNZXOCZN5+QNpxs9AchBiMruVMXEhXwlc3cEHtDLD3kde8cTIplYh/84mrMO9
+	 /GD/0dJZBZaCJK1N/8RB9zYZWeq/3PoAEvk2Pczkxv/wm8WBtKtklilHjFCD5Eh1LFqUE
+	 mNmfsJPlp/r6mGTfb8ODAiyEZ1c6cr8Gt0Fay2B1yuT5n/6pJR3+TjKnv8w5bLbiRo4Lj
+	 pQBtRpHFyNz+T6sH+7wwb+vI9gmVb8cwXSpJUf2Zh5NvJu/3QVaq44EBvBIKB3KuXAwEh
+	 /Qne6fz6KeTzyxtE+LfHtmsBMvb0HiTB7U9e5KnEwozXGAgkjcosWEy+bqqK629SBzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796880047;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=hizANwpRzvvbVPYOXTZDrRslxjvr0GLhbIcAdc+SJTA=;
-	b=qQ51j+9HNUN6kp2qW2n0j5UEFRnh6OBqoe4nUyQe10jLkUkMtGapkWjJ7Nm9cZq1xIjo
-	 XywG0+KDU1wyP4xS1f8Gj1BvkngsvJiRmlLHKkBfZp3jtfp3p7LX2RNES+Tflu7NvDo3E
-	 Dve81z36pOqD0Xy+JM/3e+hhgNV+sE49k5g0xO7JKHkPiMZu838X9hIWy3oydYwCNamEd
-	 GDmIisgZTbn+YN5bD4I3CqLgEll5rE6zG42fJ+ehXrpGzOfGm0g/RaKdeBBLVidQA+aNL
-	 f8YCGEvgp3t1na4Fz2z0sYbA/57c5FEb4jUo/qvGid/rbA2qB5qc4MwzGkVNnqZgP8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796880049;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c03N57bQbzs052dhehpJE6jG/gtiRqJ0qyAjFBmf+aY=;
+	b=a/+EzYuo5yuzK62RoL1a4bHaMXQKkXln6sw2JLzghE6bjMghvvmsZ6NAZgSODdZou3A2
+	 wyC+SQAjOMhZ6lom7EbQup1BZticjn+sRYfYy4gLMIx0P0wZrVndbd6AciWjcsK6nDMF5
+	 yVndwRgAkvJIxiaoP2w4d155qQYXRIKQoOdo4I4jY141w43RTZ6nYDwh8pxQi85twGsl/
+	 24V/fxLmZDqhN4g3bptM1xpWVhO4nEWpxZucOdQo60kXM3VpZMtKzlXLm8ADMddA9AfjI
+	 c78CN9ILFSC+PYx0lwBeV1AjYHaOsaqVg/69g9sbDIHJYV4mamDjamEBa4I/9UnUBTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AHHZBCau;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ppf94LAi;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="qUx/Y5mp";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE38B606A336
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE38B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0173A606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:20:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0173A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AHHZBCau;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ppf94LAi
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA2i5QX2019511
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:20:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	hizANwpRzvvbVPYOXTZDrRslxjvr0GLhbIcAdc+SJTA=; b=AHHZBCauWEEtYAMM
-	OJhHls+WTKzTsFzvQZvsKrM/mJ6W8LE274q7vu6vS8crNjt6NVJgVOKzkp2mVq1h
-	ARVQwJLvNzpZVKrNBY7wFJzth6OJZE1qOVSY9qXN4NuNh1GtCzzwr8EsOR1kECPx
-	6lHdlXs08CkQwlp+DEXRydoDTa0zV5R5kBCwTT0jCOyf4DixVOI3o3IKhTWi2FeP
-	Y3IoQmAcoMexZLsxeUKVuZRT1hWvjn3gLP2Gfb84To6xCH4uEkrj9GNuDajYgLxA
-	gzPGFZqDfx9Cc9r7ZmH95RA1pm6ZwiydnPU5szA80g1co0jgSpYs51Y7A/I+p/ml
-	bFylIQ==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf8pnbdnu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:20:45 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f074b87307so2964975ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:20:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qUx/Y5mp
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386ab9ab619so2965042eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:20:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796880044; x=1797484844; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hizANwpRzvvbVPYOXTZDrRslxjvr0GLhbIcAdc+SJTA=;
-        b=Ppf94LAilOPlNM4j2zeeTKj7B4N2W1OI822RKP+QRVa2IzSBktjyNY8/fv2qXwCTE2
-         h7y4IOBeCeKRMPlQmC9aQMjocRf9y3fDXOjji6GM+yt8ZgnHVTQ0hqwkKbpEJokZ0D+K
-         GrgbYXufIXQOZijJuv14X+jaMsbDM8NhKKlexHkSiKgn+nfZ6ZQ0Y5b+9mv3+xyd50ub
-         SoKLJT/NI/MBhPRihUSA2UvJxQ6VTGjZOJ0ymqZWmnqI9Mf9VjtSRSgXWy1qXvb3AmsB
-         nP9N7V4lT6N6AA8/8m7ShaEjA+sySdTY6BOa7KjjEnvugZO1wFFd9T3XSmTujyprF0hO
-         +BfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796880044; x=1797484844;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796880048; x=1797484848; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hizANwpRzvvbVPYOXTZDrRslxjvr0GLhbIcAdc+SJTA=;
-        b=ISxqhmuFUV5oK6Lwl6mdxpjrcZ4bDOjX519oJXd/HA9PnyVPAH316o19rDVHJjXz3F
-         LOOiifqcKy3MEV0xX9J13+PZNKQGh4G2YstsxuVmh38i3UiJyM0Nc4TRBIaRdcwqVjKm
-         ZyLwSouCgl0Ftm1bo9+p28bUjeImACMQzuKBKErvneKZyjToXm59b0PlVm2/noDJVRAG
-         L3m91ujd0iyS/y/hEebqH49hRBPTdAZabe2io4uVe8meocycnHg0gG6sO6iB4Ud7jStv
-         g+/+DgTf3VEpLAOlPbVgWMcTWIHXDks2mK81i0kRiJn0VVc/3dIIGwY4NqhPpIfEzstt
-         Nouw==
-X-Forwarded-Encrypted: i=1; AL+hErEfkP3uZIoYxNQ5nRU1b6C7iDgu7UAcTBkM0G3sMvrY467uutn68htMzioG/FTShA8mSQMxeZNDFma55zw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgKisNVprkrlTdV3KxnkzfK2nRrwcwsXq7dYpyFnE+x1354B49
-	Y3p/FE/2WHZZGUeLx4H4gMJyK9Qg8E4BSi3qy8T+fWgJcMrfSMd6+Fwo1fHIh+Fj/mUP59P6aoW
-	tmAwvW1tp1gYGkxZrxdp8HrfQRZz+ofJ+VgDH9O6WvrCPL/jzyy14eYBSXRM8GOGLrzk=
-X-Gm-Gg: AZFdTZeuDzjkknAukaL7ArKPO4HpX3/747V09ZbmMaLryQNIyG8/03BJ/7O3+7BfjQ6
-	UeAHTiPOrSpb/GTImlvqrcb2FylGwA1nMY38VaTV33smtz/Zdd/CYK9AYv6bowaGQEhYoWBgK81
-	g9MhQfqFKLj4JjH2UwWPSM6/Z02753eeA7eWWN8GO1TGZOMJ2MGBfV5kFTvUdOg6p4dn1tyenvs
-	/4+a+tVnxF4j3GcjFLdeGpvMMVKzL+SAKpTEGyIid+Nwl3GoxhOj4Yez8E/TcO6K7G39M99yzlh
-	N6W/EEOLSQgP5/D40frCHmpj4YMSQJpoY3LHdM46xypbHu1qJkig5m57Ol9YmCd2Lecl2lAhipM
-	GzqT9qeondKnpUNAM+k6tm7Jha87faLkzpek22ij53A1Gh2nKbN44SAvo/2mL9ivJZTsa/wjNau
-	kjuZyfhUmMckXd1ZVSUg8=
-X-Received: by 2002:a17:903:3201:b0:2f3:f013:628f with SMTP id d9443c01a7336-2f42c3413bdmr52256055ad.6.1796880044463;
-        Wed, 09 Dec 2026 21:20:44 -0800 (PST)
-X-Received: by 2002:a17:903:3201:b0:2f3:f013:628f with SMTP id d9443c01a7336-2f42c3413bdmr52255685ad.6.1796880043919;
-        Wed, 09 Dec 2026 21:20:43 -0800 (PST)
-Received: from [10.152.195.205] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b5872sm30478945ad.25.2026.12.09.21.20.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 09 Dec 2026 21:20:43 -0800 (PST)
-Message-ID: <41947093-5fd4-434d-9e4c-6b0d2f77fe23@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 10:50:38 +0530
+        bh=c03N57bQbzs052dhehpJE6jG/gtiRqJ0qyAjFBmf+aY=;
+        b=qUx/Y5mpggkuvE8oozr5MDrzPSKOtFRggL2kc6e6N2FhIxsLOzBHaNUGHWGJTmjEv/
+         LbxJuFAFpFXXxv3BXPtQaUCet1O0Lj1GIUymb8PhQ7xcIYnfCWBYXHgtmsSytaKArKnE
+         8J+5JBHcBBFzpqt42cSJeVhwn3APUABTThx4Bru7REC2lwGFEbatZ/NGBs0RcewLoFk3
+         tql5HXrJobMLja+Ze+OjQZ1vtM1YgAkBkhwsPJqruuRowSw0tPIPVX1oH0BqowCkeXss
+         kLu9hjTM7USW5bV3BUgwSnZt5L0wEH9WOwZ4K0agZMl16kC7L7Rp6Y0i6NA41Tez/0Zr
+         AQhw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796880048; x=1797484848;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c03N57bQbzs052dhehpJE6jG/gtiRqJ0qyAjFBmf+aY=;
+        b=iq08Ua03xVV9b/YOhjZGvXdjKxZtY7POdKcAWOASZWRkWmDIOqEUqBHo/fwVbwtdz+
+         ao429FTlIzlAon/vSgwDT8lWTq9qM1QQ3ZB2sZqzXP4p1AueBDpNmjQX5NCUhdXIf5K3
+         f5YAaRAAgRbYsxkE2/wJ5MQ8/t9LY7y8FmxvDUV8NH6LYjah20QuIET5/jM94v3ceoKa
+         J7j8JAFrDvSwSAC4ZyUwHohTOyE/XJA5zfeMDlKnAUJvnzPTTHOyQ3kcO2OKYVpFMRFG
+         iU/tvhUecKSLDII7NaCg4lDqgWLtjpmP5ZHc1tW93NZ/frSfNSqWyKD7br+lZqZGsXX6
+         V5xQ==
+X-Forwarded-Encrypted: i=1; AL+hErHhmpgXPCwT3z/rqaqplZ0w73csal07XERUfy0X4dS1B03RqdmxAC+Zaq9uc0GYh4Q0WsYIK665EC4/KpQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKg5BCFAy5h8frByEbmCVDn4pq/7Mdgal5kE4l7g2J4EpQC19u
+	OyzjFsGd7TEujVgFKgv+EotxQlVB0N0sL8DrX36qshWxq0MT8S5KXgPq
+X-Gm-Gg: AZFdTZf4exPYoBzj7uxaxLZkfeqlWs0X+rV5pz29tJhG4wwUX16FLZTJcJBZiodSVHS
+	5geos83eZjIX0KUmxmNPgrjkUzRptlQnNInni260jTLsCq+vMGSvxgyYgn1efhiavg1Ozk6UN9f
+	XUjocseoOuY+aTsDs+Ywn2U+qpiNkEcEFqeNKLcW+2V5BAkVI22StI8cl1C9ux8WAkgTr8Mv7ql
+	zx9wHNgIe5VcTcs760gwBo/5QJalKEM+0Z+7DeBgKWpA01jvD8Fn3X/4rw4fNiQ+iaysqsgDJEh
+	qNyXEIR89p4UI4UyM2Oy3RcVE9ioRD4dPZ6m/YzhjtnZPnCqRRZdOeBdiWf7rLHQjzPbYwZ9Hdq
+	ZQsjhzDfaQJHJymyJP+1DkLV+qRvIC4BUccUdO2SBzsqrXgXmAbzJqkTSkJvd3ua5opSQexTcQl
+	Olqm9Gtfdn9RlVNjtqzCFkcBDNwg+UQEle90qUAHvm4Op+kUytEi+82OqY5lMUadIHpOkF1l5rr
+	N3vb+B/OYtkoGgM0WSlNh+nKKP2N1GlpdSqUVdNNe4z/vGuOQsvi1XbiqlSz0N9vSPdSvaowWcd
+	pldxSy2gZNvM8VKGC1RW+JLD1EHEgHd402x3c46V8e3p3+9qgzGUekob5tpQdfeQ1Z9a65lOYqg
+	HlQ==
+X-Received: by 2002:a05:7300:8cac:b0:383:600a:4577 with SMTP id 5a478bee46e88-389bc3749b3mr6396902eec.23.1796880048031;
+        Wed, 09 Dec 2026 21:20:48 -0800 (PST)
+Received: from omen ([2402:a00:152:504f:2f3b:f6ca:4963:58d6])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef98d97sm15735279eec.18.2026.12.09.21.20.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 21:20:47 -0800 (PST)
+From: Megh Rana <meghrana2007@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Krishna Chomal <krishna.chomal108@gmail.com>,
+	David William Richmond Davies-Jones <david@exultantmonkey.co.uk>,
+	Megh Rana <meghrana2007@gmail.com>
+Subject: [PATCH 3/4] platform/x86: hp-wmi: Add periodic thermal profile keepalive
+Date: Thu, 10 Dec 2026 10:49:42 +0530
+Message-ID: <20261210051943.20472-4-meghrana2007@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210051943.20472-1-meghrana2007@gmail.com>
+References: <20261210051943.20472-1-meghrana2007@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,100 +102,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] arm64: dts: qcom: ipq9650: add and enable various
- devices
-To: Bjorn Andersson <andersson@kernel.org>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org,
-        Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-References: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
- <axM8i9ZuPp2m0Bef@zenbook>
-Content-Language: en-US
-From: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
-In-Reply-To: <axM8i9ZuPp2m0Bef@zenbook>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 9G_iX6XT161FFFqUWUlSEk6nP1Ja1cwV
-X-Proofpoint-ORIG-GUID: 9G_iX6XT161FFFqUWUlSEk6nP1Ja1cwV
-X-Authority-Analysis: v=2.4 cv=W+etxhWk c=1 sm=1 tr=0 ts=6b1a36ad cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=pquNMGYyqBtphdk21qYA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX7h56Qo5VqQUg
- 3iEES+72F5uwqUoOUkX87M3AsMp2KV2+kuEv7ot4UZK0qZ2DCdS5em73QarqDRST7VkitCPB6wG
- ABeBHWjqlSl6EuhvBIhXqjieidsc97g=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAyMSBTYWx0ZWRfX+vB31k4BMI5O
- dLam7bzY5vIzDsk8EKw0c3G67deEhNt9fXfi1fqW+6hY8toAGPHfrN87cG0A3rHOKX8uI8e39Eg
- /a0LbpxKAQFX0WU4jX2AKABho0gnz6SskWnIFvtFYfge6k4YEUQQjqWvTg688jp1Xb/NLn/uct+
- 4CyFV3dIQlPO50XzFtEhm8JmOp3/UUVKS3+kBK7a2qZv7jBg20YNxCQ2NeQtwDEHzsBQK3Fv3sY
- /SwvAZnugE4lQ3Ye609OyRh7DySTr/g6yCuUEp2iOQcRcIO+2choeOlk39lzGpS3IwAqXjAXEgF
- 7iC8NjYlwqDwYZrBQSt9DztRdMYa6DIhdPRBqEYfNuxefrLYonW4gAIBZeB7HpYtuecQZhlauQS
- zSl6/ipMcz7ACS3NtaD2JCzGMjgmEaLLJJVXmj/wX7n4mA23n0YYUIYWcHR9/E1m9vKSNs4A7/5
- SyMV0EMcmDgR6PJl0bg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 adultscore=0 malwarescore=0 lowpriorityscore=0
- phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100021
+Content-Transfer-Encoding: 8bit
 
+Some HP Victus S / OMEN v1 boards, such as board 8D2F (BIOS F.13, EC
+75.54), arm a 120-second EC countdown timer (EC 0x63) whenever
+HPWMI_FAN_COUNT_GET_QUERY (0x10) is invoked by
+platform_profile_victus_s_set_ec(). Once the timer expires, the EC
+silently resets EC0.HPCM (0x95) from 0x31 to 0x00 and clears EC 0x62
+to 0x00 while sysfs still reports performance, causing subsequent
+platform_profile_victus_s_get_ec() calls on power-source events or
+driver reload to fail with -EINVAL because GPU thermal flags remain in
+performance state.
 
+Add a generic profile_keepalive flag to struct hp_wmi_board_params and
+schedule a 90-second delayed work item using KEEP_ALIVE_DELAY_SECS to
+re-apply non-balanced profiles via platform_profile_victus_s_set_ec()
+and on resume.
 
-On 12/5/2026 3:50 AM, Bjorn Andersson wrote:
-> On Fri, Nov 20, 2026 at 02:29:05PM +0530, Kathiravan Thirumoorthy wrote:
->> This series adds device tree support for various IPQ9650 peripherals
->> and extends the RDP488 board support.
->>
->> It adds QUPv3, download mode, QSPI NAND, BAM, CPU idle states, USB,
->> DSU PMU, LLCC, SMMU, and eMMC ICE support. It also introduces a common
->> RDP488 DT file shared by the eMMC and NAND variants and adds the RDP488
->> NAND variant.
->>
->> Additionally, fix the incorrect TCSR mutex address range.
->>
->> Signed-off-by: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
-> 
-> This would add a bunch of dt-validation warnings, please check.
+The firmware analysis and this change were prepared with assistance from
+an AI coding assistant, and tested on affected hardware by the author.
 
-Thanks Bjorn. dt-validation warning is due to the prerequisite patch is 
-not merged. But it is available in linux-next now and no more 
-dt-validation warnings in this series. However, Sashiko has some review 
-comments. Let me go through that and post the V2.
+Signed-off-by: Megh Rana <meghrana2007@gmail.com>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 53 ++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
 
-> 
-> Thanks,
-> Bjorn
-> 
->> ---
->> Kathiravan Thirumoorthy (4):
->>        arm64: dts: qcom: ipq9650: fix the TCSR mutex address range
->>        arm64: dts: qcom: ipq9650: add RDP488 common DT file
->>        arm64: dts: qcom: ipq9650: add and enable various device nodes
->>        arm64: dts: qcom: ipq9650: Add RDP488 NAND variant
->>
->>   arch/arm64/boot/dts/qcom/Makefile                  |   2 +-
->>   .../arm64/boot/dts/qcom/ipq9650-rdp488-common.dtsi | 376 +++++++++++++++++++
->>   arch/arm64/boot/dts/qcom/ipq9650-rdp488-nand.dts   |  17 +
->>   arch/arm64/boot/dts/qcom/ipq9650-rdp488.dts        | 183 +--------
->>   arch/arm64/boot/dts/qcom/ipq9650.dtsi              | 411 ++++++++++++++++++++-
->>   5 files changed, 806 insertions(+), 183 deletions(-)
->> ---
->> base-commit: adcad7f4e6332cff3d6d7165f41584899f598534
->> change-id: 20261012-ipq9650_various_devices-fcd1e358cd1e
->> prerequisite-change-id: 20260820-ctrl-6015e1503b24:v2
->> prerequisite-patch-id: 648145477ef49e49ea4eac0423acb592882281ce
->>
->> Best regards,
->> --
->> Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
->>
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index be5d13169..ad972556d 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -165,6 +165,11 @@ struct hp_wmi_board_params {
+ 	 * limits must not be refreshed on AC/battery transitions.
+ 	 */
+ 	bool no_power_limit_reset;
++	/*
++	 * Set when EC firmware reverts non-balanced thermal profiles after its
++	 * countdown expires, requiring periodic profile re-application.
++	 */
++	bool profile_keepalive;
+ };
+ 
+ static int hp_wmi_get_fan_speed_victus_s(int fan);
+@@ -2517,6 +2522,39 @@ static int platform_profile_victus_s_set_ec(enum platform_profile_option profile
+ 	return 0;
+ }
+ 
++static struct delayed_work profile_keep_alive_dwork;
++
++static void hp_wmi_profile_keep_alive_handler(struct work_struct *work)
++{
++	int err;
++
++	guard(mutex)(&active_platform_profile_lock);
++
++	if (!active_board_params || !active_board_params->profile_keepalive ||
++	    active_platform_profile == PLATFORM_PROFILE_BALANCED)
++		return;
++
++	err = platform_profile_victus_s_set_ec(active_platform_profile);
++	if (err < 0)
++		pr_warn_ratelimited("Failed to refresh platform profile: %d\n",
++				    err);
++
++	mod_delayed_work(system_dfl_wq, &profile_keep_alive_dwork,
++			 secs_to_jiffies(KEEP_ALIVE_DELAY_SECS));
++}
++
++static void hp_wmi_update_profile_keep_alive(enum platform_profile_option profile)
++{
++	if (!active_board_params || !active_board_params->profile_keepalive)
++		return;
++
++	if (profile != PLATFORM_PROFILE_BALANCED)
++		mod_delayed_work(system_dfl_wq, &profile_keep_alive_dwork,
++				 secs_to_jiffies(KEEP_ALIVE_DELAY_SECS));
++	else
++		cancel_delayed_work(&profile_keep_alive_dwork);
++}
++
+ static int platform_profile_victus_s_set(struct device *dev,
+ 					 enum platform_profile_option profile)
+ {
+@@ -2529,6 +2567,7 @@ static int platform_profile_victus_s_set(struct device *dev,
+ 		return err;
+ 
+ 	active_platform_profile = profile;
++	hp_wmi_update_profile_keep_alive(profile);
+ 
+ 	return 0;
+ }
+@@ -2796,6 +2835,14 @@ static int thermal_profile_setup(struct platform_device *device)
+ 		if (err < 0)
+ 			return err;
+ 
++		if (active_board_params && active_board_params->profile_keepalive) {
++			err = devm_delayed_work_autocancel(&device->dev,
++							   &profile_keep_alive_dwork,
++							   hp_wmi_profile_keep_alive_handler);
++			if (err)
++				return err;
++		}
++
+ 		ops = &platform_profile_victus_s_ops;
+ 	} else {
+ 		tp = thermal_profile_get();
+@@ -2819,6 +2866,8 @@ static int thermal_profile_setup(struct platform_device *device)
+ 	if (IS_ERR(platform_profile_device))
+ 		return PTR_ERR(platform_profile_device);
+ 
++	hp_wmi_update_profile_keep_alive(active_platform_profile);
++
+ 	pr_info("Registered as platform profile handler\n");
+ 
+ 	return 0;
+@@ -2917,6 +2966,10 @@ static int hp_wmi_resume_handler(struct device *device)
+ 				  hp_wmi_get_sw_state(HPWMI_WWAN),
+ 				  hp_wmi_get_hw_state(HPWMI_WWAN));
+ 
++	if (!IS_ERR_OR_NULL(platform_profile_device) && active_board_params &&
++	    active_board_params->profile_keepalive)
++		mod_delayed_work(system_dfl_wq, &profile_keep_alive_dwork, 0);
++
+ 	return 0;
+ }
+ 
+-- 
+2.56.1
 
