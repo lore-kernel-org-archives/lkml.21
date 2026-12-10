@@ -1,88 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917168;
-	b=wYN1kiGPvttr//FUVUfL3khHT0TLVq8frWeCzx5ngMdQuI9vQhj0XVhcqAYgkhibvO1l
-	 mvLntLrU9cyRjZa9vxaN/+xsX5RJvZed5JJQM9jAVGKIffY6jCLZr1xkeqRji27BYXdG/
-	 il3ngziOgk0044KpCoaif0LGnXxJU9VGxUbAbPKZDTZ/bZ9Dij1fneVJp+w2xw6M1pWSN
-	 0dzPpcKAl+pi5pHhvMWxNWz6gedNWXxsbp86OtleA+jjhr9zeAS8iSfR7Pxb4htjdWhqW
-	 1Iy6g9h8g0nng8NALFF7UeGoqzCYbSnapdo8ign//wTbN0/G5xxr0uOgS/3HiN8FhLQ==
+	t=1796917178;
+	b=e76IpAWAhL1rKOtQHZ6couPE76ucLUPcSh6av6mEB/PL66CdJGiIENcwkoFR06tdgExl
+	 dRXnXRXHc3kKCDk1en8nUtyBz1Gvhi9Y0WHpRf2VmJkhXATcsrcvwdp7pxE/SN7MgTUYB
+	 OhaKDFdMlZJsmKg6o80sUIGCNibSzHn0Iqka0P5gxjrqPOw0KnTUx22Bj3Z4VIpr/vQIF
+	 6Mq55MVzpicY6xw1YCfEv/bZbIcfFKiUNOcLu/yUVDdnk918yxdfqgn+ud9n8b/6dpJES
+	 thKyvzYWiOao/BSDfdKgY3jEjPBIRbXBUNEb2JNfZoHUa+J0/nhLJzSgLW5rpgimPXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917178;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
-	b=vNKIaHX7nWpGRFcrg7YuOk0tBIExcPk458vbsB+GIBnurdROIT5uq65VXZ9tSW2MxRyo
-	 x1ODZ1omRq4CQ5Jg6fb812062OkChMEn1Vx3ww3O5St5EAxa+qz3T9xp6MEvJ5hkfSyns
-	 A8gwrkIUcdsvxGPaWofMmfa6Y7Xc9qNpg+Wlu/iazlGFpS7KynBr+l6v+WrYUYKyEsVJm
-	 /mXXEpGinuDrorP2IH4xtYiwgxfZAtoNNXjDRNTu7oZJcs8bE33KAul0qh9jr+gqynDN9
-	 Gr2gO3YDsxtG23iVGcMQkchQ++/B+BmBV/93hGoRXnI+/Rwhp/ZBksByabocLyuvYUQ==
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
+	b=FSeAAR0I9skjZIF32HsgE6XYjOhWYcR5T4xVZ+QYSllV/97aafXvsoPxtAn6ViRFSzx3
+	 WPbpfznqbtXFkhg8q5NrLFY1lwGcSgad9BbdYIkmfKBhp62nEM9x9PLVtYim4dk9pZOrz
+	 sefwdegccTw65TumyhgYzn7MeW7noDPk9wPJBGHvUaUEhVYjdKINZR1MOkWLfSi9hRBZM
+	 z4c6RaQwvAuRtbgodzN2BIXpMnjt1d8tdr2P8yc/jexzSxX9cs9xFOFyomhpINOvXzBJq
+	 FLbpm6kykyW7b/c8s94T2fGdZppfvjy0AgwdhP9Jnq7SDbhNLBHNTRUIo9XawzkQSKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9gu+42i;
-	arc=none smtp.remote-ip=74.125.224.139
-Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DC260A2603
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02DC260A2603
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47C4606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:39:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47C4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o9gu+42i
-Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-67da3aca3b8so1034553d50.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:39:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=WLQalt2g
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1545670f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:39:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796917167; x=1797521967; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
-        b=o9gu+42i5jey9CKSCjggoaTjtdM2k0Oux9NoiAwzTqeOkwV+JREPumjWDa5O+TZ2wI
-         a+d+2xCQuWPXVXNhHlWYVcq0AA5Dd5LIL3VZCaMb9bbQhe72W6r0NXt/vu/SotGLpsjV
-         FTvvB/uZtr9zakzs7PwI1tMXwiWPk5q99jSSWeAJgGtMD4hTb607NqN+3rVwz+e9prrs
-         PzWhwIELS45NMZ2nfmB2OQDGgxZkmA/cimBXIylTt/TglEsyJnfuD6JmIFfen+N/QDcN
-         Mo5b5HT6TU1/PA6yZL32RYOgGIMy1z4Z7BG207OYtEntj+7P6ni+fpQJETCFY31FLQbq
-         RZ7Q==
+        d=linbit.com; s=google; t=1796917176; x=1797521976; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
+        b=WLQalt2gfDPbyKxhW2AMs+eZ/Z0zP1TuIhlIxSflBemFnEoCkMi2yaSQiN93buH4L5
+         TNbNYy+BRwz7Ok92L0mn+IrzpacSnKH6hHAaiCvjTOKLneqsqk1HQfJE/Zy0YPmOY4Xu
+         PCnM+7aWl7JCcSCsoNpWsTwhJtfZYKV2QRePaTZzAFhyNGhu8ecNpY0kp7djHC9oQIyr
+         MfXw4Zr4fZukHlWNe8cOcUQb7fBEXoPy8iPEGdeZP0yoqrux01RYjQ9kU9OgxsqVzkVd
+         +LvHBMxPRjVF+GxyNZg0viB2dSjszPpeINUXQTUIsd9qa97k0YRpNyEOzewxI7T+tBaf
+         ldQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796917167; x=1797521967;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+73vJ2yyzin645axQpzs5vlhrOO11XTj3ISOFVNLB/Y=;
-        b=OhCVdLlfYoQ/TVh5P547FtFSan2+/msBcTCyeY4KyoNunv5R3Ac/xWifx8qh/+If7+
-         qOkv+Qw9rne/wExKwxWNev5ElJCTcpoyx14jvjO5pSECRt2qy3B4GM+Py/Gb+Ps10+7+
-         6/8LAEezTXYij/QxCQGKXc3LzHk5F5Ux09NdVqi4hkFcrZ/rYzkksanWANn7Gpq3v5UT
-         l33ZayZrvUOxxs2XbD6pZX9oFhWfGzUojHUya73dgGKlMpJNgLMAoybG0qEzfxs0rLHr
-         UxY9Nidaz8dNTIIcmZUZ1FQe8eZd3L94iq0X3CgnZDGoEOO+oxP8/ZHMgQ55w/6+S2YP
-         7wdw==
-X-Forwarded-Encrypted: i=1; AL+hErFGf+sTKmqiZ3NbgPmRVoA21vT6avYEhN0fjxwmXJ6Dgyk5S8r793B8LleZ3BZ8aPA7CIiVu61IO0tL1/U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9b18EFP32gk7zLVFIoahFOWBhAyyukdaDwkv6An2kJIMjKPSmh
-	qA2Nwcy4Hu1XpQYghcQM0QcTIdlnP1T/ugV77WDheyiqJXGxw31fGg/B
-X-Gm-Gg: AZFdTZd62u4NQbTyk1HgtM2/dgQYtekjsmiZyYxsLnjUo+nfys/bHDEPjRxOBpf5gMZ
-	4ck4bHFt6IKwaauJKirY+gkLDz9/dFpl9WrKkUXDqF1cHeG9+btxQASqos9a7rfItsxUa5WFW8z
-	rWQzTf93fEvVOb8ju4JIpsDVFUy1l+sX+5wawFcDKXTTViSIA8YjcucqOk9ZkRv+SLCTs/+uWA1
-	chj317S9vZSBf14dogKti0Ocm6Kq4g9AIbPH6x2YO6L+nx3bBaZizm2M29K5XV8BhcI3T42XH00
-	JbsjCDBmVy/y5bSIFq5O2xalwP2QGmRR7bXZOnaIXXk6ooEWXrpYcQ+Dr0+hNAGUuKGDPAoqQMl
-	LQwYi1mHXx1npcOFl+VpG7VrAgTLx9iYAFvtoM1wuujIzn1UlTTU8bjQCU9tH1yXrWk8dh9ixkG
-	taO5e+Y/jJ8o3HEvmQ3LWHQIrRp/5xMOIT8uUA6DOiIqYSQ4LckX6lMB5fuA+51ecLle5ZZnKl1
-	jM/Z0K9Gx8MvZOA41b2X7Yv9ZbiLIw9eFyKPcqSg70aZR38f9xbw++cJUMGVvftmPtPIj9pUN8H
-	ToSbCaU+JF4PaRRqR/EQbY1l3lWucSP0x2U=
-X-Received: by 2002:a05:690e:1286:b0:67e:8104:676c with SMTP id 956f58d0204a3-6802db11579mr3509599d50.85.1796917166693;
-        Thu, 10 Dec 2026 07:39:26 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb12cebsm3011696d50.19.2026.12.10.07.39.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 07:39:26 -0800 (PST)
-Message-ID: <49dfb23a-4f22-464b-84e3-849755d4171d@gmail.com>
-Date: Thu, 10 Dec 2026 10:39:25 -0500
+        d=1e100.net; s=20260707; t=1796917176; x=1797521976;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G25si8qPGwQjEWNo2OQdhtVyAPBcY3QC/doM7ngFgzc=;
+        b=1CJAiLYMsFOwidPNgk1q+DBNdc3BxKpYEI3fcAjLPWlA6JCBJJj0y8Gz91/+aKX9q4
+         o/yXzOD7Kg8XQ6LFF5qTwdEo7fgDfgp2EPG4GGbGwEwVK54rTd3SRFB4z3SudbVOiSYp
+         yLxII8RAQpWoPX+zeRYauww2GQ66SfCuYIPM4dVIDetv8dpNfYfTg+rpcWHBqBbpwFEF
+         em9fAQGKlmLo3MG5agYkNoYrG5BHVMVZUQ4oemEgWsR3H+oyZugaVAocfrMJg6tI084A
+         YVub4zXOefXfqqViVoQQtHWbUFo1lakvtQWGXUHjJHil6k5X5dqxL8xji4ZcB3071qgv
+         KSGA==
+X-Forwarded-Encrypted: i=1; AL+hErGAlhhzingHz9p61YAWL+bao9Idu9WS+y8/Y77MuogTG9KbHuSubnXFFeBOCZzW62SSmmlbWnSLJpNy9f8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNOmMzHSO07M6tdmMgu2XnuMsQeVDLuTEqzaf2rNrQC0ILWCXp
+	cNBePI0mhrs9jHj8X3GDFWrkIcVWGiYV4kBg3EXS80cvBOJ4A0yj1eruaKISWEnLI0U=
+X-Gm-Gg: AZFdTZeYIcah0RkN+f69XyrSxbdE9bELk6M2xaTIUSFbJ5eRb7464BW0DHAyrTdesw0
+	NA+1i7Pc60doMgYogUbeHTiZDILag7O5h4LvS0U1SstELe6tHwY2WA5rKaRJHZAofdKqEdv/kS3
+	fRPi9Jt9IBSJVL+y9svArJFx3O+HKcKM1ia8OxRhUYpY8ct3N1blBUwBd0taUYVsdKIB5qYcTUU
+	ooIVY2vKwROy7JnF+3ds+oF/PQAGeq90iFvsSCAcYs5xo+XA5kiHBI0xQzT/IMa242qBpglGw3e
+	lRFlAPt4asUQCu9Mo02a6arqf30ix0arTwjkXK4AVc3aw4QB8DLGAFurSCealotB8UNc9VtWnEZ
+	4PHeTkRmNvPPOTuMmcUXoHY97c9wrfPQcQW45FjyF+DQf4nvE6XcwOIh2xBHrzL+hBQctkI9NfM
+	mAQG1YVsEiYpyhtitEp7AxTPFbOpdWGSoL7FMl7gHQHzqCPRZko7w9Qmy3CacXp+EY/8ILww8ZU
+	UUjUiJtlpxxI6pi/pzQrh51afvJTiZV6P12eFBudh5AVqUieY8ATRuT7wOJauOgnmwqTtrX96wA
+	F8iHQOHHQqHKna03CIFb5O60050drZsmtZ73l3bh6hBlS0SRbMESPZdbCA==
+X-Received: by 2002:a05:6000:4556:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4e04d62501amr7466804f8f.49.1796917175769;
+        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
+Received: from localhost (h082218129081.host.wavenet.at. [82.218.129.81])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298adfc2sm13449665f8f.48.2026.12.10.07.39.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:39:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,66 +87,81 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 08/15] nvme: parse dhchap keys during option parsing
-To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261208-dhchap-keyring-v4-v8-8-78b559207d47@kernel.org>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261208-dhchap-keyring-v4-v8-8-78b559207d47@kernel.org>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Date: Thu, 10 Dec 2026 16:39:34 +0100
+Message-Id: <DNH5Z5YAAJI4.1N1SI4K0NKDHR@linbit.com>
+Cc: <drbd-dev@lists.linbit.com>, <linux-block@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <co+4618907cccdeffa@bugs.sh>, "Xiang Mei"
+ <xmei5@asu.edu>, <stable@vger.kernel.org>
+Subject: Re: [PATCH] drbd: keep discarded packet size unsigned
+From: =?utf-8?q?Christoph_B=C3=B6hmwalder?=
+ <christoph.boehmwalder@linbit.com>
+To: "Jens Axboe" <axboe@kernel.dk>, =?utf-8?q?Christoph_B=C3=B6hmwalder?=
+ <christoph.boehmwalder@linbit.com>, "Weiming Shi" <bestswngs@gmail.com>,
+ "Philipp Reisner" <philipp.reisner@linbit.com>, "Lars Ellenberg"
+ <lars.ellenberg@linbit.com>
+X-Mailer: aerc 0.22.0
+References: <20260927142033.297349-2-bestswngs@gmail.com>
+ <DNH56771HJG4.YXR5FS827LTF@linbit.com>
+ <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
+In-Reply-To: <a662917a-e566-46b8-bb5b-33a6ceab3d43@kernel.dk>
 
+On Thu Dec 10, 2026 at 4:36 PM CET, Jens Axboe wrote:
+> On 12/10/26 8:01 AM, Christoph B=C3=B6hmwalder wrote:
+>> On Sun Sep 27, 2026 at 4:20 PM CEST, Weiming Shi wrote:
+>>> Packet lengths are decoded into an unsigned int, but
+>>> ignore_remaining_packet() stores pi->size in an int.  Values above
+>>> INT_MAX therefore become negative; min_t(int, ...) preserves the negati=
+ve
+>>> value and drbd_recv() converts it to size_t, allowing the receive to
+>>> overrun the 4 KiB rbuf.
+>>>
+>>> Keep the remaining size unsigned and clamp it as an unsigned value so t=
+hat
+>>> each receive is bounded by DRBD_SOCKET_BUFFER_SIZE.
+>>>
+>>> A KASAN reproducer reported:
+>>>
+>>>   BUG: KASAN: slab-out-of-bounds in _copy_to_iter
+>>>   Write of size 32672 at addr ffff888027129000 by task drbd_r_r0/5002
+>>>   Call Trace:
+>>>    _copy_to_iter lib/iov_iter.c:197
+>>>    simple_copy_to_iter net/core/datagram.c:521
+>>>    __skb_datagram_iter net/core/datagram.c:435
+>>>    skb_copy_datagram_iter net/core/datagram.c:537
+>>>    tcp_recvmsg_locked net/ipv4/tcp.c:2846
+>>>    tcp_recvmsg net/ipv4/tcp.c:2949
+>>>    inet_recvmsg net/ipv4/af_inet.c:896
+>>>    sock_recvmsg net/socket.c:1159
+>>>    drbd_recv_short drivers/block/drbd/drbd_receiver.c:322
+>>>    drbd_recv drivers/block/drbd/drbd_receiver.c:331
+>>>    config_unknown_volume drivers/block/drbd/drbd_receiver.c:3624
+>>>    receive_SyncParam drivers/block/drbd/drbd_receiver.c:3671
+>>>    drbd_receiver drivers/block/drbd/drbd_receiver.c:5366
+>>>
+>>> Fixes: 4a76b1612f35 ("drbd: Map from (connection, volume number) to dev=
+ice in the receive handlers")
+>>> Cc: stable@vger.kernel.org
+>>> Reported-by: <co+4618907cccdeffa@bugs.sh>
+>>> Assisted-by: LLM
+>>> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+>>> ---
+>>=20
+>> Looks correct, thanks.
+>>=20
+>> Reviewed-by: Christoph B=C3=B6hmwalder <christoph.boehmwalder@linbit.com=
+>
+>
+> For this and others, I suggest you just pick them up and send them
+> to me. As it stands, we're throwing conflicts with changes headed
+> to 7.5 and the for-7.5/drbd branch.
 
+Sure, we can also do that. Just following up on some old patches that
+slipped through the cracks here, so some conflicts are expected.
 
-On 12/8/26 07:21, Hannes Reinecke wrote:
-> --- a/Documentation/ABI/stable/sysfs-nvme
-> +++ b/Documentation/ABI/stable/sysfs-nvme
-> @@ -166,7 +166,9 @@ Description:
->  What:                /sys/class/nvme/nvmeX/dhchap_secret
-> +What:                /sys/class/nvme/nvmeX/dhchap_key
->  What:                /sys/class/nvme/nvmeX/dhchap_ctrl_secret
-> +What:                /sys/class/nvme/nvmeX/dhchap_ctrl_key
->  Date:                June 2022
->  KernelVersion:       6.0
+I'll send them all to you in a single batch.
 
-Hannes,
-
-I would like to come back to the names of dhchap_key and
-dhchap_ctrl_key.
-
-They are new ABI, and the file is Documentation/ABI/stable. After the
-merge, the names cannot change any more. Before the merge, a rename
-costs nothing.
-
-I see two reasons to use kxchap_key and kxchap_ctrl_key:
-
-- Base 2.4 renamed DH-HMAC-CHAP to KX-HMAC-CHAP. New attributes should
-  use the current name.
-- nvmet configfs already has dhchap_key and dhchap_ctrl_key, and there
-  they hold the secret itself. In host sysfs, the same names would
-  hold the key serial. The same name with two meanings will confuse
-  users.
-
-The existing dhchap_secret and dhchap_ctrl_secret attributes keep
-their names, of course.
-
-Also, the new attributes are added to the existing dhchap_secret
-entry. That entry has "Date: June 2022" and "KernelVersion: 6.0", so
-the documentation says that the new attributes exist since 6.0. A
-separate entry for the new attributes would give them the correct
-date and kernel version.
-
-Martin
+Thanks,
+Christoph
