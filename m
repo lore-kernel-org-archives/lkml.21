@@ -1,55 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796921565;
-	b=aseO+5cLXZieCWWJ1Rd+A6irjmpcUUVSmkv95/+TY/79zwadBWAXHVv5wKitluu/5Nk1
-	 0KZ3Y/SuYAY/c/IdKoz6K/kJj/MDJwgRAhzT5exTV53ngrrZlDsePPAbGwp1WybIVLg8D
-	 2COaz9fW4Is23aP4IEZ6k5+KkxKcRIb+KeY60oe8zCGqoEkRu3dX+XOPjgCh+UDgx5+Uh
-	 LxckFk4FWhdABzdBuMWImBwjPuYUJz1wt6avwWlIUCLb4Yo3OWju5dKE8K+6/xcht3HSQ
-	 B0MhjbyMRMTtmNGYPSAStOixPxVRf/vHS1N3o+t8KqOpOAeSGIi5+1ACKvR76ph828w==
+	b=JrDFPUXvX2uWB+sNAQzAfjghJkzz00TGj3mC+oomncieXGGWSAGnlPyJgwgn0CRo947j
+	 3ZO71vgapMT/1RTE4FuZ0iMi7vE78a5ds6Eug2umUCiXQIKri/rl8C8c+AOmca3+SP0q/
+	 XUfEBRvRU+RMTqEjnqtz8wfit5AhTQMndT1Qtt8ngXRwBWL6bcsgnAOUIw1pCXG0xCjF2
+	 MAaIptxCp87ddb3qICgqTbcRtx5TKI3Ep1BSt8lYjaP962o4zOfsU9tf6gDL/RR5xkigx
+	 xjZuceg/zlanwMnHsmjUsX4KW3HynKRAojQ0gInBMkq4xruTtJBRAwu76s3sEfyEy6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796921565;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ej5yoTko6lTxrfL83rX/iOV5fMPb0hR4VbwAtgBvlek=;
-	b=3arN2YGAyPdX2NDYJS4a9rUGzv7JYBWQPmWRFyiH5JX9CsOHyQzEYuxDBdL9gx9fmqqE
-	 SMSCT/BNy5fG7DrbioPgQhtOeLpmLkLB2jJtqabbyVBpu5J5aEFWDs2oRJmB+kUONBblN
-	 SZa+5cJBohoaGyfbwbP0wZUVVCntuwaZ5Hnm8Dk9kfB+YoIpdKoBr1LsP9MeJXuBsM0Hr
-	 iBEwqkttV5pY2wiDClt6ahErJGO1tT7rjcWQW0W1WR3JCa0KOan5iU/QngYn2SeHnQw7P
-	 pxile4FMdIACqDyDVk3/LUsIJECgy/ZErB6VnxQ1UREtgwfxytYZLppg0rgabU01wGg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c2yfz1/pasB3TahsoY8+TOqfUft7RrUQXuoNY/kJiSM=;
+	b=yWeXL0PHGJkwURjL9lqG+/j1qSKaoievfrsVCUBHJU8f50kKGHxP8ROkPfjpltjDDFbV
+	 BlKU5pxJpbd2wIQRtQTF6jt6xJ//JNbHuVCcKrIzqth2z0RJ1tKCDFczE1jhbFYjABhA0
+	 uSaNjt5Zz9rbEdJkyvXXzjSBpWMlF6rX4/1s/BfkLjzlLw61dyjGK91xZFWHb8lOBdmpH
+	 BgQskHTAK9a8ValxyrGdx7rssFUuROawBKV9m7QlH2bT1T/MCpzagnVNk5+qO10NOO934
+	 QSoCIbhhZuODJjk7tB+YBnEoCv3/fbxKp9NJHJ5az8e5zGg6ifrgp90g+uqeBRtopdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5AfCQk6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d0AvgXUp;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2060E606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49297606A680
 	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:52:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49297606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5AfCQk6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877A01F00A04;
-	Thu, 10 Dec 2026 16:52:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796921565;
-	bh=Ej5yoTko6lTxrfL83rX/iOV5fMPb0hR4VbwAtgBvlek=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E5AfCQk6LZB0F1+pZkDcjGp+TSk9R7XspdbesUMFDwjNkYnopTCetsgy+VzZgLvRD
-	 eveFdHUp9S/zkryYXG6UEL9ybidxZShN1UmPO05fNmPlw6oN9z4ctCs9VWuHpFXovV
-	 Z1SYAZp83I6xNZnm1/hbKrJCAK1G86Gd1t7eWfwthUPlp3pD8reWqWE76LfQGtcy4q
-	 5ZI4o8wptoNj7jpkVM4ox2/wwt//nHLU/V8v+km7i4w6vYOmCakCHQId1wGY1C73cb
-	 AV/nJeRDMNUVi7Y4lsPENdaJG4X4qeMV7CXZAOaI/ZslgN7urXG3dUOTv82vGTH/ih
-	 pw/sngSeqcP2w==
-Date: Thu, 10 Dec 2026 16:52:42 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, hao.li@linux.dev, cl@gentwo.org, 
-	rientjes@google.com, roman.gushchin@linux.dev, david@kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for
- __GFP_NOFAIL
-Message-ID: <axrYqZkF05HrOKM0@minisforum>
-References: <20261209050705.18210-1-mason@kernel.org>
- <axrS0AMVFvnqse3B@minisforum>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d0AvgXUp
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ffcf1681so91060c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:52:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796921564; x=1797526364; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c2yfz1/pasB3TahsoY8+TOqfUft7RrUQXuoNY/kJiSM=;
+        b=d0AvgXUphrVjeemkCgjOSOWfmdJATFrB4DQwqRBJzODOBovovGQoKH8rExdn8Y8ZQc
+         JvE9hUMBiP04eXPvRB8lc5YdKBA1fDXcHvsRPcr4H6KxrnRRzGIUODxHPxnDvgl9gcYh
+         tnl6L9CyEaO+aTuKbs30g8Rc8DV3pd/E6ci1U3VHt7zXNiW6oO9zpz+DcZ9O/tCgWifH
+         cmH5f7LGXJWD7Nvk4OAL37A0oPA5Hci7/GqK4tlP8WmOD/1bFjRz9wLtO3mRDmhqe+R8
+         Vle4RqA8c8JQUTN/lHOl/VLO1I2qMor0t5dpYmZInm9s7j01JV7my89n35wzfu5D566K
+         P1fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796921564; x=1797526364;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c2yfz1/pasB3TahsoY8+TOqfUft7RrUQXuoNY/kJiSM=;
+        b=cB4zYF48p35koY47Mt40sn7rewXkL4QSHdvQVBSzv9z9dLxCG3e6yc96et9uEsz1yz
+         3NLiR95gm3GjhMYT8azs/6C9IcBDNN/VQ6EZtA00PxePwBSgD7c81s/c8DeAZRwDCLnO
+         G9uKVGEUYMsTuG75aSBQE69NoAVAkTqS/pyQ2deXpYFvd1xZIdt6tdxmPY5U/GwLdDcT
+         Z4ouZGYSIy3qPvL3o20rR8JUFb1Hncx5Ua+MnPgcI9mGT9rKcpwSss7yDm1otyElHq5E
+         Y65OriQo6jhlfeUs+sf3AyF/tvwG02tpKx6otfa9X57IZHIUehQar0d6pBPiwWaDUOZL
+         GHDQ==
+X-Forwarded-Encrypted: i=1; AL+hErGfu2b8KURo/EmyBMeWZdS1Aee4diOPrQYK+2n/5wmPBme5COnQDV47/9nBIqCWxvL5Y7odm6A5n2IUqPw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CUFB9+H54jxIqgsTnFQwM1QnCm4Xp71k7RvKaclIBe7sgjGMC
+	QSuUpNeyMGCe3hzH/UWa5xx3jDTxd+PUn9eSQSidyC/TfA6sxzvx+U9kCBONyK/TDhE=
+X-Gm-Gg: AZFdTZcnghrDbXOThBkTObZAyXxTuBPy/saRRPI6AsDqRH0dHH9RAV7cRzVQVr+kb38
+	9s0GFAw/K4pFuEJoPanhuVQbLDQL5X1rAYZhyLdXx5oAWyiS6lflrRbkHK+Vk4rvTZQ8CyT7Ugy
+	R4qtLdyENlHyzqevI3jf1dxI1TR1TCQFz+vFTQhOXJtmEITsN6FDrWyVUR0zFx0rN/KzOJHOd9z
+	Hf/gGuLTO9Zle6zY6DIFJWqSDyCUeIR2vsQr2AT9nvO2v7LRyuRDZ9CvbRFrwgiTEUPAeDI4DsA
+	1m/si79ClrifYTMOvRSAiSCIVqISa7RiMtXZlsurwkrCVybi/jDt9uOItkqP7aCIzjBAmqXXwTu
+	Z/WR80tji35H2fj4Vxig0JDj1nHWl55lWjTdADTEH4gRwI7E18p/SNXND03cQVkA4kqJoXldLCW
+	b/hZ2XN/HSowep2EZzTZWlmm9rXobGHjDoVGftfpidGljvh1iq5atfvG/Ce21mKEiWKBl4mXEoP
+	vIEB+JyAUgyR+G9ZLIg16IY/As1gJFS0lD/7iVjPm7Scgzvp5mAq2esuckMdwckCA+D3QnHn/+c
+	+H6kKCy8O82vpQpgeoMGCdcBeYnz9vxwgMkYCD6DbMnqFuNKNlVO
+X-Received: by 2002:a05:7022:29c:20b0:184:992:c9ec with SMTP id a92af1059eb24-1b614dfad84mr139032c88.38.1796921564083;
+        Thu, 10 Dec 2026 08:52:44 -0800 (PST)
+Received: from nagraj.tail8a2ac.ts.net ([2401:4900:894c:e10f:3b44:3f7a:4fad:eddf])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b614b11af1sm627888c88.1.2026.12.10.08.52.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:52:43 -0800 (PST)
+From: Sumit Semwal <sumit.semwal@linaro.org>
+To: christian.koenig@amd.com
+Cc: phasta@kernel.org,
+	akpm@linux-foundation.org,
+	kuba@kernel.org,
+	sumits@kernel.org,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Sumit Semwal <sumit.semwal@linaro.org>
+Subject: [PATCH 1/2] mailmap: Update Sumit Semwal's email address
+Date: Thu, 10 Dec 2026 22:22:26 +0530
+Message-ID: <20261210165228.111290-2-sumit.semwal@linaro.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210165228.111290-1-sumit.semwal@linaro.org>
+References: <20261210165228.111290-1-sumit.semwal@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,106 +103,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axrS0AMVFvnqse3B@minisforum>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 04:49:10PM +0000, Harry Yoo wrote:
-> On Wed, Dec 09, 2026 at 02:44:52PM -0500, Chris Mason wrote:
-> > If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
-> > another task frees memory, instead of using the reserves.
-> > 
-> > A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
-> > short. Then the fallback can use the reserves. But the page allocator
-> > keeps retrying small allocations even without __GFP_NOFAIL. So the
-> > refill doesn't fail, and the fallback isn't reached.
-> > 
-> > alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
-> > For an OOM victim, it can even fail, because the page allocator stops
-> > retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
-> > NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
-> > that, and frees VMAs that are still in the maple tree.
-> > 
-> > The fix used here is to let the refill fail early with __GFP_NORETRY,
-> > and to keep __GFP_NOFAIL where there is no fallback.
-> > 
-> > Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
-> > Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
-> > Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
-> > Signed-off-by: Chris Mason <mason@kernel.org>
-> > ---
-> > This is an AI generated fix, on top of slab/for-next.
-> > 
-> >  mm/slub.c | 10 ++++++++--
-> >  1 file changed, 8 insertions(+), 2 deletions(-)
-> > 
-> > diff --git a/mm/slub.c b/mm/slub.c
-> > index c0068a7e47398..e68057b6a9d8a 100644
-> > --- a/mm/slub.c
-> > +++ b/mm/slub.c
-> > @@ -2911,7 +2911,8 @@ static inline struct slab_sheaf *alloc_empty_sheaf(struct kmem_cache *s,
-> >  	if (alloc_flags & SLAB_ALLOC_NO_RECURSE)
-> >  		return NULL;
-> >  
-> > -	gfp &= ~OBJCGS_CLEAR_MASK;
-> > +	/* Keep __GFP_NOFAIL: kmem_cache_prefill_sheaf() has no fallback */
-> > +	gfp &= ~OBJCGS_CLEAR_MASK | __GFP_NOFAIL;
-> >  
-> >  	return __alloc_empty_sheaf(s, gfp, alloc_flags, s->sheaf_capacity);
-> >  }
-> 
-> I split this part into a standalone patch as it fixes a bug in 6.19.
-> I'll queue it to slab/for-7.5/misc and include it in the pull request
-> for the next merge window.
+Updated to point to sumits@kernel.org ID instead
 
-Ouch I pasted the old revision (not that diffrent though)
-
-From 4eee01b1742414277e0b4ff1049f2402bdddfd54 Mon Sep 17 00:00:00 2001
-From: Chris Mason <mason@kernel.org>
-Date: Wed, 9 Dec 2026 14:44:52 -0500
-Subject: [PATCH] mm/slab: keep __GFP_NOFAIL in alloc_empty_sheaf()
-
-Since commit 4c0a17e28340 ("slab: prevent recursive kmalloc() in
-alloc_empty_sheaf()"), alloc_empty_sheaf() drops __GFP_NOFAIL along with
-the other OBJCGS_CLEAR_MASK flags.
-
-For an OOM victim, the page allocator stops retrying, so the sheaf
-allocation can fail. But kmem_cache_prefill_sheaf() has no fallback, and
-returns NULL despite __GFP_NOFAIL. The error path of mmap() doesn't
-expect that, and frees VMAs that are still in the maple tree.
-
-Keep __GFP_NOFAIL in alloc_empty_sheaf().
-
-Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Link: https://patch.msgid.link/20261209050705.18210-1-mason@kernel.org
-[ harry: split out of the original patch and adjust changelog ]
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+Signed-off-by: Sumit Semwal <sumit.semwal@linaro.org>
 ---
- mm/slub.c | 3 ++-
+ .mailmap | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/mm/slub.c b/mm/slub.c
-index 52b24a15f051..d4a5985e8356 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -2883,7 +2883,8 @@ static inline struct slab_sheaf *alloc_empty_sheaf(struct kmem_cache *s,
- 	if (alloc_flags & SLAB_ALLOC_NO_RECURSE)
- 		return NULL;
- 
--	gfp &= ~OBJCGS_CLEAR_MASK;
-+	/* Keep __GFP_NOFAIL: kmem_cache_prefill_sheaf() has no fallback */
-+	gfp &= ~OBJCGS_CLEAR_MASK | __GFP_NOFAIL;
- 
- 	return __alloc_empty_sheaf(s, gfp, alloc_flags, s->sheaf_capacity);
- }
+diff --git a/.mailmap b/.mailmap
+index eea09e36f852..e4250c2fae9b 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -945,7 +945,8 @@ Sudarshan Rajagopalan <quic_sudaraja@quicinc.com> <sudaraja@codeaurora.org>
+ Sudeep Holla <sudeep.holla@kernel.org> Sudeep KarkadaNagesha <sudeep.karkadanagesha@arm.com>
+ Sudeep Holla <sudeep.holla@kernel.org> <sudeep.holla@arm.com>
+ Sumit Garg <sumit.garg@kernel.org> <sumit.garg@linaro.org>
+-Sumit Semwal <sumit.semwal@ti.com>
++Sumit Semwal <sumits@kernel.org> <sumit.semwal@linaro.org>
++Sumit Semwal <sumits@kernel.org> <sumit.semwal@ti.com>
+ Surabhi Vishnoi <quic_svishnoi@quicinc.com> <svishnoi@codeaurora.org>
+ Sven Eckelmann <sven@narfation.org> <seckelmann@datto.com>
+ Sven Eckelmann <sven@narfation.org> <sven.eckelmann@gmx.de>
 -- 
-2.54.0
+2.53.0
 
--- 
-Cheers,
-Harry / Hyeonggon
