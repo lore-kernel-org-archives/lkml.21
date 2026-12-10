@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796924266;
-	b=depZTRshOXBLirPOm8FKuysaGYBM9o9SUlx3Rxbwgv24mOWq+DrcmXAFH+fE86yiXqdO
-	 EWm52srXZj+KRx9IwV09FwYGiEv/54nx28ujTlI80B6ir6KNUYYaehnos2A/z2vmyNnGg
-	 Mi7fxjtfnYbjiF6Wv2enTcPEUrCO5+xFf1g5dwYfXK0rp82eXETNe5wSDWRIyJpkqjVhq
-	 p8cRvJzG2E5WXjlOjSHdC08UEDCEqHMPMaxGAQIL2TLq+WMVzqqAsIYVmZXcaI+QHMXvv
-	 JGxrj8gl7yp6idRmOwZfw1qBxWlrMP/LiwI6BE9KhN64wTtVzzbKCjIXjC7XRD+5pSw==
+	t=1796924267;
+	b=we0BhPfennvzobQgW3X8DTwMrUyu/Q4/EVsKJBKWjnEYay0ngfdCpMwA/uaZn+juEdoq
+	 rrxqqOv3oQm8CTFsUa/xSqYyD+vmziStu3zl+SnV5xtBJCvmMrohX/J7iFtGV7paGikhA
+	 Nwayz721x0yDFBAcvHAhsJzYNyFctbYfQ103EidsDhFFBfzeVTteCXTyqLtM5a8k72/u+
+	 qE1q8hPNsWYSq0pCdbyhXqxXmsnfXYo4RcWZy1KHJvgQ/F+FvbH7vcJUnDQLqWK0erf9Q
+	 p4r0+9+RaubKKah7HT3Xh4LgrWIqRqJeeHYaWmxLzW2T9OpofRLhGFia38gC1SsvOLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796924266;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+JQOYBxdSDHBd9qbuhiP5Eej4DBJ8hVf0dRxRlEwSJ8=;
-	b=3w4yFbD4ACaA8twDTjm1789XsmGyzy6Yn+hu2nGtRYXr31y8fNFgddRrar1uBdaC5Buz
-	 65F0bNpqEe9DcQNNB5HZIjJ+G9dbZoyV6nYNyjOlYbApy8T8NCgflxMUsg+6HFSq4LfU1
-	 IMXF71u00wyZ0bhupUgoTwf6fS/5EmNzyEo5w2VOjb4lB7gmFFKssupIDkctcLk1SUsJ4
-	 ovsdgT9lZ5C1PTu78P58lOQxEPbq4cWrFtmUyRY3vPQf6npZD40KXX463w25Jb05JNawq
-	 9gRfN3Eftr9PDG2yg1nfH9CyR+iDKq8pez+rJmNRoFij+6T4IMR4XBS6AQSKwpWLxxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924267;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=;
+	b=3tujpWwjz//ODBVJkrK0Gq0c5Vya5WHITrRrPx14K4uhMyPWe5TV3YCMnFl8NfsRaMzc
+	 LY6RlQQVA+m8tk1UhPgwuyC6ba2KsR04rVEJPMy0aBexiq1gQIm6QCLCCvDQ4Et2+HV+E
+	 3SBZHvkFn2Gr8UUriPDExpwBjg4EfSnO4VCDDX9cl3REPpcQvJEEBGzpA8RxjRMxWsQyw
+	 cI+/jDVTA7XHzBzkpi7vkmkau1INHJnv014SfvsA1YAKPtw0AxG/wAEdtP820LOITmMcY
+	 1XGn7trjOsNAIrywG0iY3ef2UH4tKODGDzOWfzN4YEbDP8nOyJheTE6exdivgnPHirQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aktPnIio;
-	arc=none smtp.remote-ip=91.218.175.2
-Received: from mta0.migadu.com (out-2.mta0.migadu.com [91.218.175.2])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC4X8zuw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAAA1606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:37:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAAA1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5180D606A33C
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:37:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aktPnIio
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zYQKAEWArvZlE1Un88ZzPYF8XwKX1qn2TsbXAXpBMms=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796924262; v=1; x=1797529062;
- b=aktPnIio87yJbBQ64tRhTVROELeHKp9HTUpPVqmeDLUln88AVqLPCIhwlTVMBEXic2jvWTix
- L95stiA/B6RUsqUOUc2rQGKqZvhBTyVoFhXReXSt1M7bEWtIpv/EWgoL47sBxHlr5p/ejDrgiIe
- p0OP0J6OW9qe126B5i1nKtUE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 19b5d703af50108b;
-	Thu, 10 Dec 2026 17:37:42 +0000
-X-Mizu-Trace-ID: 19b5d703af50108b
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 09:37:40 -0800
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com
-Subject: Re: [PATCH v3] mm/vmscan: don't demote in memcg limit reclaim while
- the node has room
-Message-ID: <axrhndQ0Jy7qB0qj@linux.dev>
-References: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC4X8zuw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D205C1F00A1D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796924266;
+	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=VC4X8zuwUGtsUtGTLyV6BnvngU9u1ioIdIA3Yizx1J+mGpQQb9abiHsJPn8JTHfvT
+	 +HitjdC3nDbESeaF2iodYGEV8BxQr6T1H2xPtCFiKgtbW2chBfnEfvQ62BzLbjIZHs
+	 fp/Yshw1HctUudqlmvAbzhhSWKOh/DqEgQ+WSz3IdZIk6gWTZAxtRi+d1atlKF+OXp
+	 7DHQq4DaDLT/YvVfz45+P3Em5xFOo3F2ueoeiWUD9VSayJbgp/Az8C5acEbFzDUWBl
+	 yAnoGd6wGi3vWnGDhneiBYPZTrEPESO+t2AV4QsMSIAatvXhIoYSU/cOqY9uLRKWdb
+	 TrGZKa8D4jayw==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae854fd0f5so693781fa.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:37:46 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEZVWHvmDTbgxUmc2zqcy8+nlxc6SG2/YoXTp277fwa6tc8nClT9Fz0/bjYmXmsXvLsfTAcJRpH8Zx+DSI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHSRyYIsbeY2Zu86X12rXi3Kij/gyjH8VCYEOgjNKXUsny1D02E
+	qXJh7ZYhAeYbi4aBn+98oH04HH2GLM9R0vYhtQ7n7w6c5slLbi9UYad3jOsvO79j1mapuFWyJ9N
+	GN+h3/a4dlXnZi57EboiC244JHY7MsGY=
+X-Received: by 2002:a2e:a99b:0:b0:3b0:2810:8c63 with SMTP id
+ 38308e7fff4ca-3b0447fd125mr15219921fa.13.1796924265138; Thu, 10 Dec 2026
+ 09:37:45 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,81 +59,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208121446.2571154-1-joshua.hahnjy@gmail.com>
+References: <20261210152926.355111-1-pmazzini@gmail.com> <20261210152926.355111-4-pmazzini@gmail.com>
+In-Reply-To: <20261210152926.355111-4-pmazzini@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 11 Dec 2026 01:37:30 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
+X-Gm-Features: Aa3M54qePlwOLV0hn080-CwwQ7yzzANRWqwwEDfrnHiW9jEfRpCfGByDq7ZaE3c
+Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
+Subject: Re: [PATCH v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+To: SoC Team <soc@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, Pablo Mazzini <pmazzini@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 04:14:45AM -0800, Joshua Hahn wrote:
-> When a memcg hits a memory limit, reclaim demotes folios from toptier
-> nodes and only swaps out the ones it fails to demote. This is so that
-> limit reclaim participates in the cross-node LRU aging process.
-> 
-> But demoted folios still stay charged, so it does not bring the memcg
-> closer to the limit. It still counts towards reclaim progress though:
-> - try_to_free_mem_cgroup_pages(): if demotion can satisfy nr_pages,
->   the pages are not swapped out.
-> - try_charge_memcg(): Demoted pages count towards progress, so retries
->   are not used up.
-> 
-> When toptier nodes have room, this is the undercommit case that commit
-> 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
-> describes at the end. A memcg at its limit keeps demoting its own memory
-> to the lower tier with no bound, as long as demotion target nodes have
-> capacity to take the demotions. This leads to memcg-limit bound
-> workloads on otherwise empty machines to run mostly out of the lower
-> tier. If NUMA balancing tiering mode is on, the demotions constantly
-> churn against promotion that then brings those pages back to DRAM.
-> 
-> This has been observed in Meta production workloads, where we see
-> pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
-> continuously being hammered while DRAM still has 60% of its memory free.
-> 
-> In can_demote(), for non-proactive cgroup reclaim, don't demote from a
-> node whose free pages are above WMARK_PROMO plus a watermark step, as
-> long as memcg can swap. WMARK_PROMO is where kswapd stops reclaiming in
-> tiering mode. The extra step keeps a node that kswapd has just balanced
-> from immediately counting as having room.
-> 
-> The tradeoff is that while the toptier node has room, cold pages that
-> the memcg already has on the lower tier (e.g. from proactive reclaim
-> or earlier pressure on the node) can stay resident while warmer toptier
-> pages get swapped out first.
-> 
-> This still leaves 3 participants in the cross-node aging process:
-> proactive reclaim, kswapd / global direct reclaim, and memcgs that
-> cannot swap out.
-> 
-> Signed-off-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Dear soc maintainers,
 
-Hi Joshua,
+On Thu, Dec 10, 2026 at 11:29=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com>=
+ wrote:
+>
+> The binding now lists one interrupt per implemented IRQ bank, and the
+> A523 has no PA IRQ bank. Drop its interrupt.
+>
+> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO inter=
+rupt")
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 
-I think this patch is just papering over the corner cases of the
-existing reclaim code, which is itself very confused about aging now
-that we have tiering and demotion.
+Could this patch go through the pinctrl tree together with the two other
+patches?
 
-Before tiering, each NUMA node aged its memory independently (whether
-that makes sense or not is a separate discussion). Once we define NUMA
-nodes as tiers, aging spans nodes/tiers, and demotion is part of the
-aging process, similar to deactivation from the active to the inactive
-list. Johannes made the same point in 3f1509c57b1b. In that world,
-avoiding demotion messes up the aging, and the tradeoff paragraph above
-is exactly that. That said, activation and deactivation within a node
-are much cheaper than promotion and demotion across nodes.
+This series is a DT ABI breaking change, so the three patches need to land
+in the same release. As we're close to the release, having this one go in
+through a different tree adds coordination delays, raising the risk that
+we actually release a broken DT.
 
-However the reclaim code is still structured around aging within a
-node, and demotion is patched on top of it as a hack. For example,
-get_scan_count() computes the scan targets of a node only from that
-node's LRUs, and shrink_folio_list() treats demotion as one more way
-to evict a folio and counts it as reclaimed. That is why demotion
-counts as progress for a memcg at its limit even though nothing gets
-uncharged. This patch adds one more hack on top, which decides who
-takes part in the cross-node aging and who does not.
+I have no other fixes for the current cycle.
 
-We need to take a step back and restructure the reclaim code so that
-demotion is part of the aging process from the start, for example in
-how we compute the scan count. I think aging needs to be done across
-tiers/nodes, not within each node. I don't know yet what that will
-look like concretely, but I think we should invest in that instead of
-adding more hacks to reclaim.
 
-Shakeel
+Acked-by: Chen-Yu Tsai <wens@kernel.org>
+
+> ---
+>  arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun55i-a523.dtsi
+> index 85ef492ffeae..fc4d714a96ea 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
+>                 pio: pinctrl@2000000 {
+>                         compatible =3D "allwinner,sun55i-a523-pinctrl";
+>                         reg =3D <0x2000000 0x800>;
+> -                       interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
+> -                                    <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+> +                       interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
+> --
+> 2.53.1
+>
