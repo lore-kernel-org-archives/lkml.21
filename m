@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903236;
-	b=zBJpTntW0ZLCKSGq1oNGxxKuyQHfBv9v72u5tmO1MfJ3XKRxiOHtuyXRXtrVKhWke/4q
-	 Y/kDPSC8EpUr/FqaF4ECZHmdOe7YxG93LHsF13DRBUojPwu0f91zZ+589f11u7txmi/sL
-	 kEXpwrjTO0ntmwX0D58sE5R536nyBoKvj9Lh2f3Au8uA30Y5pMbBl5gI///Fn2h41c3w9
-	 msGPKN9Fhs6cHoMn18+PWhE5pmPvT00l1BE1d/9+huk5RaKlvYarWvWKkJYd5NFaZaN0P
-	 GzsX7ZCImzJxIjEwVMTlye2H4yyEK0PCvCK72VJXSxlkVdOlHhT3MPGbH2zlTcJZp/g==
+	t=1796903249;
+	b=WepuIHuFuBlrFwAk0TLyFcf4LbLjfjicWJUbJGCOgXCQoVlyxlQFAna6xJGE0O72evYO
+	 FVbCP4xZ3UNIIr+LvRzGFb1H6QhgumNrr8CFKjkrOLYZfepVdQkiJMKZgqDVHecr+Hao6
+	 4/kroA9zdiEOJbSSC7Qh5rY7/E4KzVPNlrtuwmNVXp3RtTYyVh9HdHWrCollUrw1+blVr
+	 juAHAZ1ejcQf0VyTgeAxNbMF/FqsUfVjpJbEFHJs+5sPa0s4PWq4MAOtdynU4QF8zlr3w
+	 6jeoQWaggGSSGXy9EvWXpx0+ZQRmjgOOFY8pWmgeR9zjDVP1BUvn5R93/mUhgCYWp3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903236;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=yUzWkP3wNI0ZkleR8Bzjw6f4eUB1bS+tXmexJuwjl7Y=;
-	b=hipOYWtT2NjDTuk+B22aZCODKMGXoZjr0mEvB8irm0o6W87ZGqAAgWAUpJDG8BwtWId6
-	 5TXLeb1++CAryNxz4ASJ9r/111EQtC4E0hkX16EEm1ZoCJv5iB9b9rIetPXR2/bJ9Lven
-	 qPhPFC9MNtwczv6y3eccJKrwSjFsdS8Qb4mNp9xnMPVtZUO2hl1ghNkgUMNZcW0bSWdmq
-	 Sn/Rik4Om+nvfEFKKRhP6AWt4yvjFQGrRM9tO+WskWCCux8lUIZ7P6UzDbUF83MRMO58h
-	 p8r9LzschsIZg/gpkpgYzTbvyKzaE+UcJzya0VPxqQHZf+MQMDuCGhMtQC8ZDgiOwiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903249;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oQzpS5PqxAllnQg5wGAUt6vUfPoPf546xi2rBX+D0Kk=;
+	b=2CmaNp1u6+U6OzddqRTRMEB4SpvI0UkBHEwVJ7gQtJ/KtgfFuY461BOsBWF++PZfsF+Z
+	 pjImFYEa7rl3495p/IyZH4MwLY3hnZREll7WRbwlD1yT0+srCnGWolfTSkvs3lWryP4sE
+	 A7yalcleuV4aZJYsoM+f9Nk9eAjK+guktBI8ROzQ5uoQKEoZuX4K+gdcKXjvagP6EQYeG
+	 06GC6mqSl6ZdaS+EHutWSe4D794L0CrVZ/v83m/ytHHWH/lnyn6rUBW1xoXW+sqg1CQqz
+	 r1tuz/yvQZ8ASqgMyjkM+IIpE0i7I65KKiguWL+PdMksLw7D/r6E0IPk8YGqzBLtfHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Ca9KO4rc;
-	arc=none smtp.remote-ip=212.227.15.3
-Received: from mout.web.de (mout.web.de [212.227.15.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4EYQyJj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35357606A323
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:47:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35357606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A2F606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:47:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=Ca9KO4rc
-DKIM2-Signature:  i=1; m=1; t=1796903233;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:O7v8T9tdl7tWiIpKwuTEWyv7ZDXM
-   hzU3HjL14XDO05OUJcDZU5sbPp4KYzumYB6aFmA46DpwOxbxMxLjg555PB4/JIvSo/CcbV9Jr/X
-   esh/0ntwWpk+AaOq6WIBOYJIDtvtZ1DrIoepFyIsp+weS7xFs/J0/j0rJU5fz80+lgSDHPfSkn6
-   dbiCYgy0Ze3M3rasmxnjwrVMdv0+9ZJdsRogrrqvf6Y7zjHpgx43OZsyUOlQLHDWoRUo5mM4ZYl
-   iQ9O84bZr3UPnY/RCbzse3KNjhyACYg4eC1L4R/F8xcodA3PMxL7aOJfHREusQ55lLullsSS90a
-   gOmrwD72lMIGiw==;
-Message-Instance:  m=1;
- h=sha256:
-   B/GIaXgtHneeUdrCEhRIRfH1rwYYLu5iOgqjisEZtgY=:
-   d/XwjprJrarfU+l/zUaqBZI+Wc7sN5hmM9viy2r3+Ug=,
-  sha512:
-   7XTa/8sNBTL81PU/M1DMxeCetnPdmalbx9+Dj6IKvqlrnJwaN9VqnXA1qNE2VNkhPB+cITO8HWwnoL4Sy4z9lg==:
-   LT0kVpEM7N9QS1Erxs3NwMhwL5JJSffQk+jA0uj+6juEe1SlS2yXR/cm90Lp1B/wBwr4PBfhqWQc9udnVnxVgg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1796903206; x=1797508006; i=markus.elfring@web.de;
-	bh=yUzWkP3wNI0ZkleR8Bzjw6f4eUB1bS+tXmexJuwjl7Y=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=Ca9KO4rcN0dZF+jf5gFvLmdiKTLaeoCsCZFLSCXui664+AC9eeLrvGOj4edc5POo
-	 xon/3/5tA+065xp9dWG3TYZN4dSBfj9T5HbwwopqW9/deVN9TanFQGHPl83t2lmIm
-	 DSvrC5v2Udys+qnHxhiIo/ztHKUWWbYqK6Qo6zyWWAVFKFht/kcoqsKsq9V0VIkUU
-	 eTg0Gwfw5XmqvYciKiUAIRATFBtvng5/+pY8TIKIA9OVQp8sBR4EId21789737qK5
-	 QG2df5NYOqu+4lrL1CqjlOVrc+gooMRb6XsLsPME6ISmlD75Wae4s1ub87XAx1ISv
-	 llD/eO9vqwxUZh8lbg==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb006
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mq1CA-1yEYFw022k-00cQ63; Thu, 10
- Dec 2026 12:46:46 +0100
-Message-ID: <b331668c-c9da-4c41-8c60-1e43e7a42a6a@web.de>
-Date: Thu, 10 Dec 2026 12:46:36 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j4EYQyJj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 702F91F0092B;
+	Thu, 10 Dec 2026 11:47:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796903248;
+	bh=oQzpS5PqxAllnQg5wGAUt6vUfPoPf546xi2rBX+D0Kk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j4EYQyJjQxm8R10H1qjv5XgCoyeHqrN8WkTsFtsl5gbt78EgIBxeusXlRNg014bRm
+	 TVrl1oGafv2HWRLGkHSuPq8rO7Dkxy17zYEX2KslFAW29Kq22DXFFvpVJggAKB5LaJ
+	 P8NFM+bMkYb5k8kZtRS6cSrkiYwswYTu3Qa7EdfLJiV2u89k7BRWPac3J+C/EfeuDy
+	 bkOmWR3nomV59P2WiZPOldBwzJsRBHNxuT24M5eDoIntj4HoUQHW9W6Rwod7Ps/ibb
+	 LXRWEOcg8jRCLb/L7TbGWb+eWk2xgoQn0QGzsX1XLgU9oOo01yO8nIE6lxs5Vqs4le
+	 ah7asYgvRjjJQ==
+Date: Thu, 10 Dec 2026 11:47:23 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Qi Wu <shijing.wuqi@linux.alibaba.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] mm/secretmem: avoid spurious SIGBUS on concurrent
+ faults
+Message-ID: <axqQ9-DcA_ycS87h@gremlin>
+References: <20261210032522.27628-1-shijing.wuqi@linux.alibaba.com>
+ <b9af2969-574a-4a8a-a6cf-ac3b5bfe07f5@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,161 +59,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Fabio Estevam <festevam@gmail.com>, mfd@lists.linux.dev,
- imx@lists.linux.dev, Lee Jones <lee@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Andy Shevchenko <andy@kernel.org>,
- Christophe Jaillet <christophe.jaillet@wanadoo.fr>,
- Frank Li <Frank.Li@nxp.com>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
- Julia Lawall <julia.lawall@inria.fr>
-References: <20261209172634.330445-2-festevam@gmail.com>
-Subject: Re: [PATCH v7 2/2] mfd: mxs-lradc: Convert to devm_clk_get_enabled()
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261209172634.330445-2-festevam@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:GKP8EKJlEgMiGySZ8Tg0TtozYYF88lEkOq+0gTIyg6nqYs+BQW4
- nXWtS+ReEq04qtzCDuTX0ZRBKLxkpMuvPsJNcH3rJt73CCZoOhUpbA58lzssZeIFBH1fu1s
- BU1ipuMtJz3KIs1OxSlKmscsJkIj19F9Y2K3wFHrU47KutU4RAVQsgzvRcixwb8subXxVka
- NY7NT95sfyDRZoF6K7mGQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:I7WKp0hStlo=;17+M44CmufRNGFv0ATK2+/juESZ
- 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
- gJ0=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b9af2969-574a-4a8a-a6cf-ac3b5bfe07f5@kernel.org>
 
-=E2=80=A6
-> This conversion makes the code simpler.
-=E2=80=A6
-> +++ b/drivers/mfd/mxs-lradc.c
-> @@ -160,17 +160,10 @@ static int mxs_lradc_probe(struct platform_device =
-*pdev)
->  	if (IS_ERR(lradc->base))
->  		return PTR_ERR(lradc->base);
-> =20
-> -	lradc->clk =3D devm_clk_get(&pdev->dev, NULL);
-> -	if (IS_ERR(lradc->clk)) {
-> -		dev_err(dev, "Failed to get the delay unit clock\n");
-> -		return PTR_ERR(lradc->clk);
-> -	}
-> -
-> -	ret =3D clk_prepare_enable(lradc->clk);
-> -	if (ret) {
-> -		dev_err(dev, "Failed to enable the delay unit clock\n");
-> -		return ret;
-> -	}
-> +	lradc->clk =3D devm_clk_get_enabled(dev, NULL);
-=E2=80=A6
+On Thu, Dec 10, 2026 at 09:52:41AM +0100, David Hildenbrand (Arm) wrote:
+> On 12/10/26 04:25, Qi Wu wrote:
+> > secretmem_fault() charges a folio against the user's RLIMIT_MEMLOCK
+> > allowance before adding it to the page cache.  The page cache only
+> > serialises the insertion itself, and filemap_invalidate_lock_shared() is
+> > a shared lock, so two faults on the same pgoff of the same inode can
+> > both find the offset empty and both try to charge.
+> >
+> > When the remaining allowance covers one page but not two, the second
+> > fault fails at secretmem_account_folio() and returns VM_FAULT_SIGBUS
+> > while the first fault goes on to insert its folio.  Both faults only
+> > ever need a single page, so the second one is rejected spuriously; a
+> > retry afterwards succeeds, because the folio is in the cache by then
+> > and needs no further allowance.
+> >
+> > Add a per-inode mutex covering allocation, charging and insertion, and
+> > re-check the page cache under it.  A fault that waited for the lock
+> > then finds the winner's folio and reuses it instead of charging again.
+> > Faults that find a folio already cached never take the lock, so
+> > re-faulting an existing offset stays parallel.
+> >
+> > Accounting is unchanged: the allowance is still charged once per folio
+> > inserted and every error path still refunds.
+> >
+> > A reproducer maps one memfd_secret fd MAP_SHARED into several
+> > processes, leaves room for a single page of RLIMIT_MEMLOCK allowance
+> > and faults on the same offset simultaneously.  A control run faults
+> > distinct offsets, where no folio can be shared and a SIGBUS is a
+> > genuine over-limit failure.  64 children over 50 rounds for the shared
+> > case, 8 children over 5 rounds for the control:
+> >
+> >                               faults   SIGBUS  retry_ok  retry_fail
+> >   before, shared pgoff          3200      939       939           0
+> >   before, distinct pgoff          40       35         0          35
+> >   after,  shared pgoff          3200        0         0           0
+> >   after,  distinct pgoff          40       35         0          35
+> >
+> > All 939 SIGBUS in the "before, shared pgoff" row succeeded on retry,
+> > which shows the folio was available and no extra allowance was needed.
+> > All 35 in the control rows failed on retry, which is what an over-limit
+> > fault looks like.
+> >
+> > Disclosure: an AI coding assistant helped analyse the race, write the
+> > reproducer and draft this changelog.  The fix and all measurements were
+> > reviewed and run by the author.
 
-Under which circumstances would you care more to use the local variable =
-=E2=80=9Cdev=E2=80=9D
-in the implementation of the function =E2=80=9Cmxs_lradc_probe=E2=80=9D in=
- consistent ways?
-Can development interests grow for adjusting further source code places?
-https://elixir.bootlin.com/linux/v7.4-rc2/source/drivers/mfd/mxs-lradc.c#L=
-126-L231
+Firstly, thanks for disclosing that, it's always appreciated.
 
-Regards,
-Markus
+>
+> Who cares about this races?
+
+Agreed, this is just silly. If you're faulting stuff in right next to the limit
+in parallel then you're just using secretmem wrong and tough luck.
+
+Adding more complexity to this is unwarranted unless there is a GENUINE
+use-case.
+
+--
+Cheers, Lorenzo
