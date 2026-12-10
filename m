@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796867222;
-	b=cgyD4x4b3DTvGDO7L0jTDlW6c902ocdSGHsagebp43K+V3RWJSjvVRQspCEKd31zYTdY
-	 Zf5ePY4igg2WqRwiAM33AiipaVCVDHwKzce15bz4g17DqpmLCzPoNO5kw6Nuyseaw3tFk
-	 uykRdcCsJnMLGNzk4VurAjB9jNQRI/xdDejgKa5FDQu4tNPNhmuKObYogpaROZDb8MXIR
-	 b9JbMOPj/vvealwvlYDEDGm7IXyxjl22bbWAn9ziAr0Ui51Zdf3nMTfQKw1LZItEGo7DW
-	 QsePlFK83SXyZwMV1uBDCk0wYHpPewXt5mCeZV77TbKP3mH6U/6DQIBCYDTFZbZQfpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867222;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796867368;
+	b=HKpZYXqkd9l34Qoes7Up3ty1DCB2QYqrDGFyL6l9VlQW5lREjYCYsp4Y0xuOP3GLoC6L
+	 rwUM9IT9kp7SGYKZI60ElnSL4A/CVc6+EAWwYytZb+tB7V2AP1yEf3YewCqm8c0sgzKE9
+	 rAYpqLd1k7kswpLXdo3aGCrK5MlkOB7shjrteYcKHZnJkUg1dJhPa4Hh7FDyzRA6WohAb
+	 sxzbi8QhMFtnoouUdnSddeJw1QJi7xkFkFZ3/g5/MesLGpsClmuNKJLx0ONwIMiHatZVR
+	 IwtbL0GuKu1P7r18yHAFhk/VLlM0AlQLycEqz57DQ+t+Gc3LhIuTfrjBF/Dtmeu5SQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867368;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
-	b=Y+ACY35K9y17Xq3DkPTA5Ps6Fx7vzvfgcNAf3rOr34biwPV/hDm8l4FD+qWrkBKO/hZO
-	 PIbDIgMw5h4ajMGFpJoQBufiX7JZSJJ1/jsSpWII/XcQ/BJzxinZgKyRjFCE3jx+QLb9y
-	 bqcDMTUmRjYU2NSkK6dqBpDvX+0I3zGRZP/ANY2pkOMNsnDl4uewOly7j7p4uKJJyig5P
-	 PQfCJaaNNBr8R0P+kak0UwJLaKC7Nrn60Uw8wQj8e+NANGkmFxta8KVx4UZFNAqwxPmwv
-	 TKPtsMqOZteUQYnCqAtkXMcVIwGRiyxsRrgwyIY8XNyNABfhATHTto/N6ayEcW3Q8FQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="Av9/q82K";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Y3EiOybXrPjJiND1QNwJiCtKEQgw0xnOz9isJ5HKc5M=;
+	b=xvOB/Oe5eAIO2tRtpkn+lQJcZbvuyLccQgfS0nXYeaLjCW9Q/C8Rt0T/bfOHv/rkE/RW
+	 LwFkCN0WKha0mQ0uqscnlceBsXM3Nv7EN2L5nckSmxDWDwgZ2SuSwr96zZVGmZCJ1DUVn
+	 wO4MN0oyPkBHPZa+R/XEfxNqr5Y3PnAtD7RaiWIEUnnAl4s029+69BUVXrU9s+bd7R73o
+	 UoyMyjppBnSpYH6CFS3L5AYyLB7oeX8pj07O+V4E79SmWeTKXUF9MQiFVqG14RcNyTLnH
+	 3ZRvDSX3rLbiB58X8h/H1xq4Ev5wWgMvFXaLLXSx+6ETDP3n/iofhHNSabuFiSdjRew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U2RM9bjn;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0EA606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:47:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE0EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E5F9606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E5F9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=Av9/q82K
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce14f644f55so57922a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:47:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796867221; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eM8N9Xt8X8OOGIBFhbQz1MB8L6c0LhZuQY6ZdH/2Cwszu8hAkK46BANFnO6K1QvAv/
-         MBxVq46OOWAjYALaI4jXjtC6npA0sCgWcNxHymCiCqNVKk/6yC3M//U6F7Mybuq1VlJh
-         g+zFdfCZBPELG3o0EmZLRiBTn2Kw3UokToE03uR50Awzh8vk28aXpWGouJkrUzKbMzuN
-         nhOaIgXFKGkN0cJLr5oV1fdafjuh2gqk9/T+oxFk7aROhtX8F5u+ooWzQYryrdWwGtvG
-         /vLXZGXgUaQlgL6+wGKUdUYnMRnS04Up17zPDcDod7c+2+8y8SHm5O8orpeXTnuh4nP4
-         0nMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
-        fh=2+kSfevvqMj+dBClUmppqd+bINUT7Xxobn6fBA8A5IA=;
-        b=nWa9R0O9ILgR6cok+s5MTCBHk0c7TUz6ek6lbp9IdDo/oar2ypb2hozRKyrXiKv4Ui
-         pfv3YHgF0/HAUpCds2gGVeWUpNWFSgflzGj1Elb4C3voNxMVJ4oH914F4wuu33T7OBj8
-         kjPPEGMsy/vxRYud3neyaHSWwiQQyre//NYu62LKgk4AcmcYXN+MvE+PuSOpPEovgh0l
-         zPQl8U+5yu9WSzAA2Wzj9/L2t40D4b6YMovbobQrgtrXMTHy60L9Ly4+BqIZvfBZorJ2
-         ArtlVQQ7gF001oNvtbyyzPEdDi+vJVWpP27EwT7SNb9b0z8tFdYuTFeMOIIDc8jiASjq
-         /3pg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U2RM9bjn
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9210ad74fdeso27401496d6.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:49:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796867221; x=1797472021; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
-        b=Av9/q82KaSpOiVMfR9CBKl9dWBSMyDxbco5irQ40VflrmAdsRI+CwWFe8pktp5vhoe
-         odVn3bLPde03RIzOgVNW5zmMMECAN7bZXM5XWH97lfaZ1exkKi0n6/gCNbfkAnWuvLMc
-         0+1sdntxPycBV5YW9T5iizV/0yNqBiJR1lN0guI8Q/Y7Muas2vUGQQBius7c2YUfhqoI
-         L6CVrq1AQu6dr7BFrEawK1uCHpm95KPKAu5Uf1dXkEOBjZwzbZLmQPyr41bM2PDx/2fM
-         JFTc+bQ6BYv4OwKIERdNrF2awhfC5Y/FjQsHp9if4tXxSxF4brPGhyfPzILVeLSWJ2XP
-         huoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796867221; x=1797472021;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796867367; x=1797472167; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=l/75kLI1jHSMXZBbHp+Wb2+8MrD6Hu+hopj+n7dxBrI=;
-        b=d1os4iNmssDgEI7xathveUe3+TGh8W6kRY65SFTS3SuRtIFOfVZO3a4hNjAw517Vca
-         /Bn2UUiObgJbfyiJDdEfSnhs5J42gkS/NlFIy+Nw3n+M2NJB4gJH408Fz6FDMM+vn4nv
-         x240R5LumPQjXfzq8aBotAc/8x+YopvQdn1OpWdNHvWwC9UEPaScfCLhaps/5iS7FN6U
-         VmX4k9mDgEtZqMA5IaMgAX3T2AkGV8gkyfx+6RCyL33T+NChaG6GUiDgO4nO3XsnQEVx
-         NX7AcRo9WvXnlhTxfwlA2y1JeAf9VtH31BaE7psVoEYSvPlNCOl7YdwRg7ndG+XrPjoA
-         TiCQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3wMf4ZNygQhGPLDn9Q7aDoWB4nI3e/6NVVeXxy+GzILCfl0GO1kKfclJpGJVn4widCl51w4qNi1rr84w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9NPDwrtlPuj9bYSVkpOP0zBCm+EjaGdJ7bbgdf57fhJF/t8n7B
-	wbYGaBuQuMU2uZ4TWpw8cMmUSbWNo5llLsKuvhwbdJ2ILtoQm5PF9Wym7iS33gjxh0PY2mBh6DQ
-	mbtw/hd0YIJdD/NgCXWlydnY7WdxvkqOxQwxFYQbi
-X-Gm-Gg: AZFdTZdiZlXHMswQnNNUxIPagU4gPgCkE8uK/LHqTJRprlwD80Bv+Jend0yh5hBly/Q
-	pHxOqLSF9T2mfEzLJZX84XOfAyfp6vfPrmvarWVJTMb5+TG5XK3MjuudPMupn3JsgFAP9vVwu2F
-	v4BoVN169reYChpj6Vd5yIFgAY32MmNt0XBr/FXaL/PWAfi4sV0Xac3qAGRN3xNDhKjsKb3Fppj
-	L6XZHZZFMloztnEFy5CeiNLSUUXWu5F3H90ntl5NHKSD5V6nUMIYDnLJTVgcFpkbYjXeE5b0i3O
-	fpdRYHA4y58A9Z7lNHuhpbeCsuHoysyKT3eFpQsJPZo7IGJbUm+MX6gzgAg5GrDmAiEpdOg2k2/
-	5jqvC9DtiwRucpM1KKd8k/CoQO1a3+VT+amcUSlcuhm1GXQZgeINruo267VNpfyHjy8+m
-X-Received: by 2002:a05:6a21:468a:b0:3eb:3b69:77b1 with SMTP id
- adf61e73a8af0-41c5bdd1f68mr4760777637.46.1796867221338; Wed, 09 Dec 2026
- 17:47:01 -0800 (PST)
+        bh=Y3EiOybXrPjJiND1QNwJiCtKEQgw0xnOz9isJ5HKc5M=;
+        b=U2RM9bjnZLI2Zi7IM9ot+o4nq/y5R94VOIfF8LQEM/scXUoiHn55EL1woKiB74wQE/
+         l97lo9KbuuUhe7v9rBn18b7P+VNFYQ1Xwr7pojSZRWOu1F6ecZPxd6ZYlEludtxzBI/b
+         rGyLZf7Eur9/jGukktdEdJ6j5ibHerUndHsSMq0H6pZSrcuz4wNJ8hFWc/ZcQ8hP2ov2
+         EsAUwJB4ksn3HVYaI1LU5NOhwBVaiTwUNfRO5YxOtRDaR+g+4EYgMiylQq+WzdiPA1L8
+         XgGtfEcJk/km+TO1LwJcW/tt/rxbkha+0f/LXquI/YcQX+B6KKq3pqORd8hogy+BjGoz
+         8+jg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796867367; x=1797472167;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y3EiOybXrPjJiND1QNwJiCtKEQgw0xnOz9isJ5HKc5M=;
+        b=OBxlZy/lfL8pbsMEG/g1hE+sEx6h/VP+AWqskQ+yXiiflhEDPedqVjrfte6aFbQ82r
+         2ozy+7HdRJ5yBqKOS8Aast2QX/uRV2aN8wBV2xEv3PKUUf/LlMl8hqhfNmXfB0YaG8iw
+         9orU/8I2ZUvwb6N1LFBb0nXycTGCJLs16JU7tB0M3IHB6hcJk60Bm/NhMeMPvYBo0Ntt
+         XHOMQFQWCrHDIDU10ZDdKNQ0cKy/MnIZ335N6CxiYVkZ28RmeXRgaxcMhYel+fB0rq0w
+         2UGK2FKkzzT42rfXpz5oWitu8XgtPesS/3ilqTIYpXKHQcrZ/vYyMB08VKiP3dyZCNVu
+         2oHw==
+X-Forwarded-Encrypted: i=1; AL+hErHf5RmguafuPtQXUzp/DNc0XkTEHCKYL0Ahsn8H7izik6dygYOi9pqBlbbs7O2eeD/uPXYoioZEucVkUgM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvBzk/VXPyUFqDO/9ifHD7qmdgJQq5Ef3Q6P/7VU5L1ayF6HDQ
+	FjO1P9QK7QHjMeHXvlaLTj3Fr5RQge4Y10J3gv4ZlzwuDYmHwTFJKuVuRmFTQJD3PUfQr6lxu1P
+	8V35xfp/evg==
+X-Received: from qvob17.prod.google.com ([2002:a0c:e891:0:b0:921:d7e9:de10])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5295:b0:921:332b:a4e9
+ with SMTP id 6a1803df08f44-923c3707d68mr76511366d6.37.1796867366943; Wed, 09
+ Dec 2026 17:49:26 -0800 (PST)
+Date: Wed, 09 Dec 2026 20:49:26 -0500
+In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,53 +77,131 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-5-caixinchen1@huawei.com> <CAHC9VhQR3gkf5H7hc2uG+nGHCvJVoDg1vQyv6G2SDx1_usAVdg@mail.gmail.com>
- <e00e996a-1372-44ec-849f-990f24a71727@huawei.com>
-In-Reply-To: <e00e996a-1372-44ec-849f-990f24a71727@huawei.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 9 Dec 2026 20:46:49 -0500
-X-Gm-Features: Aa3M54pimV-qnuzWW_jEPxJstX60aF5SK3PDvs2mpid57rKZCgYGvgicGfp1-BY
-Message-ID: <CAHC9VhSa+eK1GVRsm=AdJd_UbJyWgmakSo-wOONyGJJ8BEgHXQ@mail.gmail.com>
-Subject: Re: [PATCH v5 4/8] lsm: remove unused lockdown audit data
-To: Cai Xinchen <caixinchen1@huawei.com>
-Cc: nicolas.bouchinet@oss.cyber.gouv.fr, xiujianfeng@huawei.com, 
-	jmorris@namei.org, serge@hallyn.com, shuah@kernel.org, kalevi@kolttonen.fi, 
-	maguicai@kylinos.cn, linux-security-module@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, lujialin4@huawei.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261202002317.3140591-1-antonio@mandelbit.com>
+Message-ID: <willemb.1696b1dceaabe@google.com>
+Subject: Re: [PATCH net v7 0/7] igb: fix runtime PM resume issues
+From: Willem de Bruijn <willemb@google.com>
+To: Antonio Quartulli <antonio@mandelbit.com>, intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>, Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Janis Edvarts Lacis <janislacis06@gmail.com>, Alexei Starovoitov <ast@kernel.org>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, Kurt Kanzenbach <kurt@linutronix.de>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, Heiner Kallweit <hkallweit1@gmail.com>, 
+	Joe Damato <joe@dama.to>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Sven Auhagen <sven.auhagen@voleatech.de>, netdev@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 9, 2026 at 8:34=E2=80=AFPM Cai Xinchen <caixinchen1@huawei.com>=
- wrote:
->
-> Take this via the LSM tree, thanks you.
+Antonio Quartulli wrote:
+> igb can be runtime suspended when the link goes down (with
+> power/control set to auto). The suspend can deadlock with an RTNL holder
+> resuming the device, e.g. ethtool (patch 1). Resuming calls functions
+> that need RTNL without holding it (patches 3 and 5), XDP and XSK changes
+> race with a resume or follow a failed one (patch 6), and devices that
+> can't signal a wake-up are suspended anyway, so their port stays down
+> when the link comes back (patch 7).
+> 
+> Patch 2 fixes the XSK pool disable path when the device has fewer rings
+> than the stack has queues (a single Tx queue with VFs on 82576, or none
+> while runtime suspended); patch 4 keeps such queues while they still
+> have a zero-copy pool, so that it can still be disabled.
+> 
+> Tested with the 82576 emulated by QEMU, with test-only hooks to delay a
+> runtime suspend, to make the open fail on resume, and to force MSI with
+> a single queue on resume. Before/after this version: ethtool during a
+> runtime suspend hangs with RTNL held / completes, and the suspend is
+> retried; closing a zero-copy AF_XDP socket after a failed resume hangs
+> in napi_disable() with RTNL held / completes, then removing the XDP
+> program works. The runtime suspend tests ran without patch 7, as QEMU's
+> 82576 can't signal PME. Not tested: real hardware and PME wake-up, a
+> real system sleep, PCI error recovery. Not run under KASAN.
+> 
+> Pre-existing issues left for a follow-up: in the XSK queue disable and
+> enable paths the Tx NAPI isn't stopped when Rx and Tx don't share a
+> vector, a failed buffer reallocation leaves the queue half torn down, Rx
+> wakeups fail on a queue without a Tx ring, and the XSK state isn't
+> handled during PCI error recovery; a failed igb_open() at the end of
+> igb_xdp_setup() leaves the NAPIs disabled; system resume rebuilds the
+> rings without RTNL; and an XDP program is checked against the buffer
+> size of rings that haven't been configured yet. igc has the same resume
+> issues (see the notes) and also takes RTNL when runtime suspending; its
+> fixes will be sent separately.
+> 
+> Changes in v7:
+> - patch 6: only update the software state on a detached device, and only
+>   check the Rx buffer size when adding or replacing an XDP program, as
+>   removing one failed after a resume with the interface down (Sashiko)
+> - patch 7: comments (Sashiko)
+> 
+> Changes in v6:
+> - new patch 1: don't wait for RTNL when runtime suspending (Sashiko)
+> - patch 2: the message and comment name the runtime suspended case
+>   (Sashiko)
+> - patch 3: the work item resumes the device first (Sashiko)
+> - patch 4: only zero-copy pools keep a queue (Sashiko)
+> - patch 5: don't cancel the work item in __igb_shutdown() anymore
+> - patch 6: handle a failed resume (Sashiko)
+> - added Janis's Reviewed-by to the unchanged patches 2 and 7
+> 
+> Changes in v5:
+> - new patch 3: keep the stack's Rx queues that still have an XSK pool
+>   (Janis)
+> - patch 4: cancel the work item before a suspend (Sashiko)
+> - new patch 5: resume the device before changing XDP or XSK settings
+>   (Sashiko)
+> - patch 6: check pci_dev_run_wake() when scheduling the suspend
+>   (Sashiko)
+> 
+> Changes in v4:
+> - patch 1: also handle queues with an Rx but no Tx ring, as with VFs:
+>   tear down the Rx ring and skip only the Tx part (Sashiko); subject
+>   changed from "don't disable rings ..." to "don't touch rings ..."
+> 
+> Changes in v3:
+> - new patch 1
+> - patch 2: set the real queue counts on system sleep resume and from a
+>   work item on runtime resume, and drop packets for queues the device
+>   doesn't have until then (Janis, Sashiko)
+> - patch 3 (now 4): link the NAPIs from the same work item
+> 
+> Changes in v2:
+> - patch 2 (v2 patch 1): keep setting the queue counts in __igb_open(),
+>   only skipping them on resume (Sashiko)
+> - mention the tested hardware in the commit messages
+> 
+> v6: https://lore.kernel.org/netdev/20261130213740.3323814-1-antonio@mandelbit.com/
+> v5: https://lore.kernel.org/netdev/20261124235723.1135808-1-antonio@mandelbit.com/
+> v4: https://lore.kernel.org/netdev/20261120210134.133238-1-antonio@mandelbit.com/
+> v3: https://lore.kernel.org/netdev/20261119140412.163202-1-antonio@mandelbit.com/
+> v2: https://lore.kernel.org/netdev/20261116153041.3002666-1-antonio@mandelbit.com/
+> v1: https://lore.kernel.org/netdev/20261113105835.3821433-1-antonio@mandelbit.com/
+> 
+> Antonio Quartulli (7):
+>   igb: don't wait for RTNL when runtime suspending
+>   igb: don't touch rings that don't exist when disabling an XSK pool
+>   igb: fix RTNL assertion when resuming from runtime suspend
+>   igb: keep the stack's Rx queues that still have an XSK pool
+>   igb: link queues to NAPIs under RTNL after runtime resume
+>   igb: resume the device before changing XDP or XSK settings
+>   igb: only allow runtime PM if the device can wake up
+> 
+>  drivers/net/ethernet/intel/igb/igb.h      |   2 +
+>  drivers/net/ethernet/intel/igb/igb_main.c | 185 ++++++++++++++++++----
+>  drivers/net/ethernet/intel/igb/igb_xsk.c  |  42 +++--
+>  3 files changed, 187 insertions(+), 42 deletions(-)
+> 
+> -- 
+> 2.56.1
+> 
 
-Merged into lsm/dev, thanks!
+Please review the sashiko findings.
 
-> On 12/10/2026 4:19 AM, Paul Moore wrote:
-> > On Mon, Dec 7, 2026 at 6:13=E2=80=AFAM Cai Xinchen <caixinchen1@huawei.=
-com> wrote:
-> >> Commit f5d0e5e9d72d ("selinux: remove the SELinux lockdown
-> >> implementation") removed the only producer of LSM_AUDIT_DATA_LOCKDOWN.
-> >> The type, the u.reason union member and the audit formatting case are =
-now
-> >> dead, so drop them.
-> >>
-> >> Reviewed-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
-> >> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
-> >> ---
-> >>   include/linux/lsm_audit.h | 2 --
-> >>   security/lsm_audit.c      | 4 ----
-> >>   2 files changed, 6 deletions(-)
-> > This looks fine to me, and we can probably merge this regardless of
-> > the other patches in the patchset, would you like me to take this via
-> > the LSM tree now, or would you prefer to take it via the Lockdown
-> > tree?
-> >
-> > Acked-by: Paul Moore <paul@paul-moore.com>
+Also conflicts, so needs to be respun anyway.
 
---=20
-paul-moore.com
+pw-bot: cr
+
