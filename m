@@ -1,102 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.30.0.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886880;
-	b=28Y/1ZOCkpNXP8xLmqnBdtVdTHlJxD+Ym51RYt7Nc6eNc88oAbZk0jp2tpUycZv9L3Xw
-	 0Fe2/rXOoKNbrSB8yzaSZfBWp4emsKUg8Ky/O4+ZK4+vkhQJwDCuyXSevdppW63tS3sbI
-	 Ny7B+yu6k/1xaLyWo3/5XSJpvuEVT3IyBy05E2bxsguzZIf9LCYSca8+l+cxrft/bwb42
-	 TSklh7ZEsHOoNqb21qI5FvQia7GbzGqc2FPzb8Nl5qZnbBxHj5HfwrTx1cFVyvOMwnPPw
-	 oLcnhcJohRr/piMsoVdT3IpdrJOrsDQyoQbn03t53N+FhV9ByiimPjCi18sxVVyE7sg==
+	t=1796886919;
+	b=3ScqcTHAtMjEF08MwhdstlFJ+UFsGyMklUgatSnoM4HlE+NAngJktfCqv3zHmd7mtUSy
+	 7ltEAyzhM4OmMVPnWAaqvr7XCQjxik1pyNKkaRtlyFEJjT4r1llyq6f1uKML8OEO1Lmku
+	 lduxToLHW9GJQ5GfTRdzH4kR5MgxmzvZYxRtScbB/XP+BSoVKmj4HbI1HaUmXB3fW7Uf9
+	 INcSrbGHQZXZapWrfgU9tbUxLAD9TwT8QcOlBblXsnrHs+c8teI+fb/TAg0KWbXobyUYd
+	 IZl//4Abz+pLVy2C0ao2btNC3kBTDHAzCK5Zgo00s2OUjtS5FNBF0A4ev+4ko+TRG7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886880;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tDuOD0ZpyDAzYbj0aTV/+a/bNzPsZlxzWCmjqUqCGfY=;
-	b=Piv7Kcem8zX2yJtOBNPc6qUYG/7t0pbcnBkcce7EtrbLjTPk18rs5gSqDzqtIHHyeAnW
-	 eYLIdidfD1pE0TPajMYd4Bx7JGcEk21Lf+KjwpNJkGk80/qwX1LDU55HARavig+5+Hm+8
-	 FpVeda1Q2Y/vSzX/Nycg8pVdpe3IAmFt0Roaj9hmsUW2qoalNPqFL/pL5x2hX8uMaD67M
-	 ptvXPBqaRPtLz9Ukjb2dHoLdcTHTKMvXsjSPr7WOyJiNz5lizB7+u6DGKZM/EUPreMe9u
-	 HjZuFFNfFHQRXE9g4n0VrLLQMBgmYorcC8cWRlKS9h1Zj5J8vPh/U4J43PTACOZiR3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796886919;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 DKIM-Signature:Feedback-ID:From:Message-ID:Date:Subject:To:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QEPlCVIFD5VLFHLKu8l9h2F8/psOT8XgN/VT2bA0Vi8=;
+	b=C7QROi0OsSPoLe6Iynm9EIV+W09zmV3vvIn29hD7iFQVCKt/qq8xdbNF5B2BgnTsLTIi
+	 AuL4ttSbMjmFknyWkGqLkirTT5nnjOeMAHdm7/pucStk6eRwgSFpI3o3lkOeFovlgHM2t
+	 N0J49HFWLKnoDTvum5KyiB4RYIeXPkBXCp9+VaEb+zMuFCB21noolm/eFdI5U6OUofdMR
+	 Ymu7THjBoVWj4X8mT/rUD7Tj1QAHZ/h2CrbLvnkG+PCbY/kNKJczejOyK4lwgGXQyJKDg
+	 XiBVg+zGwNoC7vA8IIIKcpfgEQyX85NruSlfd9Ostv/3ZfMoVqIwTBlgaGsuMOC50yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvPj8aHZ;
-	arc=none smtp.remote-ip=74.125.227.138
-Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
+	dmarc=pass header.from=talkjune.com;
+	spf=pass smtp.mailfrom=cf-bounce.talkjune.com;
+	dkim=pass header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=Jl7a94e0;
+	dkim=pass header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hZdxSvTx;
+	arc=none smtp.remote-ip=104.30.0.203
+Received: from a-cad.cloudflare-email.net (a-cad.cloudflare-email.net [104.30.0.203])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665E2606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:14:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31807606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:15:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31807606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=talkjune.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cf-bounce.talkjune.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LvPj8aHZ
-Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b14c80b210so478516a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 23:14:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796886880; x=1797491680; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tDuOD0ZpyDAzYbj0aTV/+a/bNzPsZlxzWCmjqUqCGfY=;
-        b=LvPj8aHZJ30MaCp0y4CjBpirBpYfdTCeLDNfX3oRIsXaIBdDiIzoyfSY8/A6aChPay
-         bEy3wQ2dCo0sfVhA33+QoIhYf5UCLdxWGdXhMEQWJuugM8fS2FOV/B1+5VqsDTIzvrDv
-         rzFDdFeK43grYP+Tg8THSyMtgtb9GuevoLbGsqT26KN+ITbQbUjB+l3A0m3k30AAcn9F
-         Glb8XrF95BscRadLAm5gMll9WU4PYNjXs6eLya60C/At/LUWRP2s+qWI5JS11b2X+ZFa
-         vZ5MtiYh8YdKm9rouD++3/pF6YHMAZohch3UzfocNhQpnwBhoOd+ZgWrZYoErI8uLPk9
-         k+Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796886880; x=1797491680;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tDuOD0ZpyDAzYbj0aTV/+a/bNzPsZlxzWCmjqUqCGfY=;
-        b=1C4K4JDQXdJUEZkIiFCXgKqmSyZJJnFonxCJn3YO3T6AwCEwy9xf/LEoolKyAGV5ae
-         00wCO5Ypj7HB4GzSlk9zpMDXiereErDBb8OcyyeqDqL1su+mDL6BNIsP/gGJOLK6NcBP
-         hKoF3RNntDEpfootloOU/7sIjHWIGRI7uivR025EFi11NV21+Iq4T/wH7cGZr2xVln+8
-         DqYDSywPbpDK/PZt/kTU3YXu4mACM1lVeayuXKL8e8C4ry+5syQCn3rccAqEZ5n9Tt2p
-         2xfJ5737xgY8z4VuAlq7V80ZFZXZLqiP+QT1pZgB0OUC2totLfRg3rfNFHN1hkowU+DJ
-         uGlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmDa5gIN0jLPh0wR/pdEqrlQ50k40S6z0VlhW2B4VR7FeO//pmriCGU8q0qUjGc5EnJ39Ioz9HWncf1VY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3I3EepyBhfcjr08FGWUktURsIEpTbxbKbrmpVtKcvPuCS0yG/
-	hY+UicO2LusYgbCh+cxN0scPnMmTZiip9SDX9TdQagy1XjMxV7A/gV9L
-X-Gm-Gg: AZFdTZfpxXKR8SN5coT46ejz2mMQIympVwFuLkHkzfndnDXPheKfGIejSQDco6t6/f2
-	rvjYhqmooWJSETt6uXHekwPNIA9wu7V0oib9XVyIdiiTqt9Vm5Py3pyOP6DGT04jS7wjEaWadT8
-	ZDrDRGzkwcXPhBsEuNyi5DhjqfVgT7lqyhZwqtd0mwy0JCaIfG86fGHSsgwI0llJrB1dBXB/0LU
-	5jWqXaMpprDIAJKFdW5RxSwuGWy1s0DI3ySOHPXG1gIk6iD8VhiSUXY5WAMT3D1gRMjCLztiCcE
-	tpsH3AkO8fl6r6e02zn+tQI40F+TU4l7dKDE56/X4c+jFS2wN9SHk9TC3ivv1wczPZZfmRSlIhF
-	XXI4yWn6cO/Tc8EHaeKEBKzJUUeFKTOf8CEOKognpb1nSuFVaLaOnAnC6As68TJ3QGaICscAhqX
-	5p0OnEyiI/+ak6h50VT3ttHZeBQn9nZDkNJU/9kycrB8o7sbq5ihWh4+skUMZqclCJWS/JHHd9j
-	zevSQtV3lbpN2ssT9c7bHMjKYWX9mioyzhKVPR8XSMQfQRbBxb8hzG3axSbqg0B7b33VtHVUPNj
-	8YpXrLQFB4rvWUDwU7bDrT5uYN6f6pX33YF/37K9Y4FeXdzvbx7Mn9vsFOY8Ddz3K1Jf5wsbDjk
-	bGTlz/DCKzyVdiWoVsb8=
-X-Received: by 2002:a17:90b:1d04:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b86f59700emr4868833a91.12.1796886879574;
-        Wed, 09 Dec 2026 23:14:39 -0800 (PST)
-Received: from shan-YTG-XXX.. (ec2-18-166-118-38.ap-east-1.compute.amazonaws.com. [18.166.118.38])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8a05433c3sm1986369a91.7.2026.12.09.23.14.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 23:14:39 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: Thomas Gleixner <tglx@kernel.org>,
-	linux-kernel@vger.kernel.org
-Cc: Radu Rendec <radu@rendec.net>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Paul Burton <paulburton@kernel.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Paul Cercueil <paul@crapouillou.net>,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: [PATCH v3] irqchip/ingenic-tcu: Use direct MMIO access in IRQ path
-Date: Thu, 10 Dec 2026 15:14:17 +0800
-Message-ID: <20261210071417.370348-1-shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <87ecbqi0cl.ffs@fw13>
-References: <87ecbqi0cl.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=talkjune.com header.i=@talkjune.com header.a=rsa-sha256 header.s=cf-bounce header.b=Jl7a94e0;
+	dkim=pass (2048-bit key) header.d=cloudflare-email.net header.i=@cloudflare-email.net header.a=rsa-sha256 header.s=cf2024-1 header.b=hZdxSvTx
+DKIM2-Signature: i=1; m=1; t=1796886919; d=talkjune.com; mf=PGIxYXVqNTd0
+	b2pxcTZuenF0Y3V2ZWN5aXBicWRhM3JpeGh2cXdiZ2hqcHBsdDU2c2Nma2FAY2YtYm91bmNl
+	LnRhbGtqdW5lLmNvbT4=; rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
+	cf-bounce:rsa-sha256:dYmowwhuL6mN0TKhq0KxigjuKAP30AvDbqmNo2UZJE51MnaO5iHw
+	930uYICTn8R3eLM3sO/3XKlS6QjD6c3vNOCS0WLTpFfeLWLpXLk6f58eZ2z5CRLUBWYTcaaz
+	fTZ3Dq1ZWhibpweadxzofsvLRC3ddS07B7N5Qv0c8Yd39+viOPjToDtTguRBN9UYtLJPjkqP
+	xgT0WxFRXCq2iMy/88khPoJ2LegA6RdCIJOoHGcnCg8U5XglZ3K8LqfmknWL02pmY6jubMtk
+	Z7Nx15QNdJOMEvPqjvXTtSu+r0ZWKt1ezVsi6Y7pz2mRxkIIQS1QFjZTHrpsHZOMAzHlPwar
+	6Q==;
+Message-Instance: m=1; h=sha256:D/ml0T2bSQs4gqNgemk7xE7YlZ40exWvvlxlWfZJ
+	XQ0=:1cueyQCvvU4taKiK9Eslc46yGEQxEXFxlOoPgdes99c=;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf-bounce; d=talkjune.com; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796886919; x=1797491719; bh=
+	QEPlCVIFD5VLFHLKu8l9h2F8/psOT8XgN/VT2bA0Vi8=; b=Jl7a94e0rHz7s35scA5fcFGT6C3
+	88hWzzaszCAuUkLf3h74qiK7zreDPXQ8xfDya3mlf3CrSkPFFks8qPLehG8mBkrq7rF0J+4+T18
+	lyPYSXBoqYAyF6lJqdGJAfQb4SXKKt0uUBQ1tEI3MHMK0PtTC7I+mS4dvjdrvm9aLF6UNiGWD9h
+	VX2p4T5lQNhad2/Re7eLeoO7SQ6r1dsaGm5avx5Ze+UO9qUf1/vEWajzXJn9vBs2eISSj0uYHW8
+	83m0fwuy/CzO+0SxlQI9+eXcR1nLz8N9b4MBmtUlw5ocrsHvHyyvglJvPeP03yGH8/2w++8DLe2
+	TohuFUmOff+J/OQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=cf2024-1; d=cloudflare-email.net; c=relaxed/relaxed;
+	h=To:Subject:Date:From:Feedback-ID:from:reply-to:cc:resent-date
+	:resent-from:resent-to:resent-cc:in-reply-to:references:list-id:list-help
+	:list-unsubscribe:list-unsubscribe-post:list-subscribe:list-post
+	:list-owner:list-archive:otp-token:otp-token; t=1796886919; x=1797491719; bh=
+	QEPlCVIFD5VLFHLKu8l9h2F8/psOT8XgN/VT2bA0Vi8=; b=hZdxSvTxAKiMObuTRFnvm6YmKYg
+	kAFsj0ONPoSs2I1T/jL+Oa65bf27kUSeJHFRaEBy4MY29WzPfqNch0XRbXU/SPvA3Z/ncR3wxil
+	L/sEF8qtMH8UxnNUYG7Uy0Oewb++QVfPgxHVnUGjIbJeydV/wF/3iycrVnIqzsF6XVxe11N0BCN
+	yKMHSUtx4Xvym0gYMG5iSVhZ3bz4PRZjp4uAIkUM7yT7kNRKKiN2NzJJBZA5NCWKS9cHP2gpVG8
+	wNC5/VLM4SOLfqSDcmcs4qRkwUE/VlfNgjzYCN9HVS2IanWcycdz4A7wz9LtGC7fgD3D/LrfVrm
+	AKfMHbWBlW3UpDA==;
+Feedback-ID: talkjune.com:5:3:Cloudflare
+From: "Mar Dominguez" <mar@talkjune.com>
+Message-ID: <ADQwIcKbGOIdusHYunhWcRwvX5hHsbq2Nj8H@talkjune.com>
+Date: Thu, 10 Dec 2026 07:15:10 +0000
+Subject: [PATCH 0/3] RDMA/rtrs-srv: bound what a client can make the server
+ read and send
+To: "Md. Haris Iqbal" <haris.iqbal@ionos.com>, "Jack Wang" <jinpu.wang@ionos.com>, "Jason
+ Gunthorpe" <jgg@ziepe.ca>, "Leon Romanovsky" <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,171 +85,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The TCU IRQ cascade handler runs under the parent IRQ descriptor lock,
-and the generic irq_chip callbacks run under the generic chip raw
-spinlock. They currently access the TCU registers through a regmap
-returned by device_node_to_regmap().
+rtrs_srv_rdma_done() accepts any header offset inside a chunk, a READ
+may ask for a reply of any length up to the chunk size, and the chunks
+are allocated without zeroing. A client can therefore make the server
+read up to 16 bytes behind a chunk, and send back the part of a chunk
+that its request did not write, which with init_on_alloc=3D0 holds data
+the pages had before.
 
-The TCU device node is shared with other drivers, so this regmap may
-already have been created as a generic syscon regmap backed by
-spinlock_t, which sleeps under PREEMPT_RT. Map the TCU registers
-directly and use the generic chip MMIO accessors instead. This avoids
-the sleeping lock access and does not create or register a second
-regmap for the shared node.
+Patch 1 checks that the request header fits in the chunk. Patch 2
+allocates the chunks zeroed. Patch 3 rejects a READ whose descriptor is
+longer than the data read. With init_on_alloc=3D1 patch 2 changes
+nothing; patch 3 still stops replies longer than the data read.
 
-Fixes: 9536eba03ec7 ("irqchip: Add irq-ingenic-tcu driver")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
----
-Changes in v3:
-- Use the proper irqchip/ingenic-tcu subject prefix.
-- Capitalize the subject description per tip-tree rules.
+Sashiko's AI reviews of other people's June patches already described
+both defects, and I found no fix posted since. The unzeroed chunks and
+the long descriptor are in its review of Zhenhao Wan's "RDMA/rtrs-srv:
+Bound RDMA-Write length to chunk size in rdma_write_sg"
+(https://sashiko.dev/#/patchset/20260612-master-v1-1-70cde5c6fdc9@gmail.com=
+),
+the header past the end of the chunk in its reviews of Aurelien
+Desbrieres' "RDMA/rtrs-srv: Fix integer underflow in process_read and
+process_write"
+(https://sashiko.dev/#/patchset/20260608134802.5019-1-aurelien@hackers.camp)
+and of Zhenhao Wan's usr_len patch
+(https://sashiko.dev/#/patchset/20260617-rtrs-srv-usr-len-underflow-v1-1-94=
+2e6414150a@gmail.com).
 
-Changes in v2:
-- Do not create or publish a second regmap for the shared TCU node.
-- Use direct generic-chip MMIO accessors in the IRQ path.
+Tested with KUnit tests that include the unmodified rtrs-srv.c and use a
+stand-in ib_device (x86_64, KASAN, init_on_alloc=3D0), on rdma for-next
+(6e7e8305f4d2); rtrs-srv.c is the same in mainline (007722b8211f). Before
+the series the tests fail with KASAN reports for the header reads, an
+RDMA write built from the next page, a 131072-byte reply to a 512-byte
+READ and chunks full of old data; with it they pass, and valid requests
+at the end of a chunk still work. I have not tested on RDMA hardware or
+with rxe, or on other architectures. The tests are not part of the
+series; I can send them.
 
-Link: https://lore.kernel.org/all/20261209120316.301331-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/20261209125743.328465-1-shanshanzhang711@gmail.com/
-Link: https://lore.kernel.org/all/20261209161729.t3R-ysvn@linutronix.de/
-Link: https://lore.kernel.org/all/87ecbqi0cl.ffs@fw13/
----
- drivers/irqchip/irq-ingenic-tcu.c | 43 ++++++++++++++-----------------
- 1 file changed, 19 insertions(+), 24 deletions(-)
+Haris Iqbal's "Misc patches for RTRS" series (Patchwork 1219713) also
+changes process_read() and rdma_write_sg(). Patches 1 and 2 still apply
+on top of its 4/9 and 8/9; patch 3 needs a small rebase there, which I
+can send if that series goes in first.
 
-diff --git a/drivers/irqchip/irq-ingenic-tcu.c b/drivers/irqchip/irq-ingenic-tcu.c
-index eebfdf107bd9..e9ab234486de 100644
---- a/drivers/irqchip/irq-ingenic-tcu.c
-+++ b/drivers/irqchip/irq-ingenic-tcu.c
-@@ -9,12 +9,10 @@
- #include <linux/irqchip.h>
- #include <linux/irqchip/chained_irq.h>
- #include <linux/mfd/ingenic-tcu.h>
--#include <linux/mfd/syscon.h>
-+#include <linux/of_address.h>
- #include <linux/of_irq.h>
--#include <linux/regmap.h>
- 
- struct ingenic_tcu {
--	struct regmap *map;
- 	struct clk *clk;
- 	struct irq_domain *domain;
- 	unsigned int nb_parent_irqs;
-@@ -26,13 +24,12 @@ static void ingenic_tcu_intc_cascade(struct irq_desc *desc)
- 	struct irq_chip *irq_chip = irq_data_get_irq_chip(&desc->irq_data);
- 	struct irq_domain *domain = irq_desc_get_handler_data(desc);
- 	struct irq_chip_generic *gc = irq_get_domain_generic_chip(domain, 0);
--	struct regmap *map = gc->private;
--	uint32_t irq_reg, irq_mask;
-+	u32 irq_reg, irq_mask;
- 	unsigned long bits;
- 	unsigned int i;
- 
--	regmap_read(map, TCU_REG_TFR, &irq_reg);
--	regmap_read(map, TCU_REG_TMR, &irq_mask);
-+	irq_reg = irq_reg_readl(gc, TCU_REG_TFR);
-+	irq_mask = irq_reg_readl(gc, TCU_REG_TMR);
- 
- 	chained_irq_enter(irq_chip, desc);
- 
-@@ -49,12 +46,11 @@ static void ingenic_tcu_gc_unmask_enable_reg(struct irq_data *d)
- {
- 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
- 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
- 	u32 mask = d->mask;
- 
- 	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.ack, mask);
--	regmap_write(map, ct->regs.enable, mask);
-+	irq_reg_writel(gc, mask, ct->regs.ack);
-+	irq_reg_writel(gc, mask, ct->regs.enable);
- 	*ct->mask_cache |= mask;
- }
- 
-@@ -62,11 +58,10 @@ static void ingenic_tcu_gc_mask_disable_reg(struct irq_data *d)
- {
- 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
- 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
- 	u32 mask = d->mask;
- 
- 	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.disable, mask);
-+	irq_reg_writel(gc, mask, ct->regs.disable);
- 	*ct->mask_cache &= ~mask;
- }
- 
-@@ -74,12 +69,11 @@ static void ingenic_tcu_gc_mask_disable_reg_and_ack(struct irq_data *d)
- {
- 	struct irq_chip_generic *gc = irq_data_get_irq_chip_data(d);
- 	struct irq_chip_type *ct = irq_data_get_chip_type(d);
--	struct regmap *map = gc->private;
- 	u32 mask = d->mask;
- 
- 	guard(raw_spinlock)(&gc->lock);
--	regmap_write(map, ct->regs.ack, mask);
--	regmap_write(map, ct->regs.disable, mask);
-+	irq_reg_writel(gc, mask, ct->regs.ack);
-+	irq_reg_writel(gc, mask, ct->regs.disable);
- }
- 
- static int __init ingenic_tcu_irq_init(struct device_node *np,
-@@ -88,19 +82,19 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	struct irq_chip_generic *gc;
- 	struct irq_chip_type *ct;
- 	struct ingenic_tcu *tcu;
--	struct regmap *map;
-+	void __iomem *base;
- 	unsigned int i;
- 	int ret, irqs;
- 
--	map = device_node_to_regmap(np);
--	if (IS_ERR(map))
--		return PTR_ERR(map);
-+	base = of_iomap(np, 0);
-+	if (!base)
-+		return -ENOMEM;
- 
- 	tcu = kzalloc_obj(*tcu);
--	if (!tcu)
-+	if (!tcu) {
-+		iounmap(base);
- 		return -ENOMEM;
--
--	tcu->map = map;
-+	}
- 
- 	irqs = of_property_count_elems_of_size(np, "interrupts", sizeof(u32));
- 	if (irqs < 0 || irqs > ARRAY_SIZE(tcu->parent_irqs)) {
-@@ -129,8 +123,8 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	gc = irq_get_domain_generic_chip(tcu->domain, 0);
- 	ct = gc->chip_types;
- 
-+	gc->reg_base = base;
- 	gc->wake_enabled = IRQ_MSK(32);
--	gc->private = tcu->map;
- 
- 	ct->regs.disable = TCU_REG_TMSR;
- 	ct->regs.enable = TCU_REG_TMCR;
-@@ -141,7 +135,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	ct->chip.flags = IRQCHIP_MASK_ON_SUSPEND | IRQCHIP_SKIP_SET_WAKE;
- 
- 	/* Mask all IRQs by default */
--	regmap_write(tcu->map, TCU_REG_TMSR, IRQ_MSK(32));
-+	irq_reg_writel(gc, IRQ_MSK(32), TCU_REG_TMSR);
- 
- 	/*
- 	 * On JZ4740, timer 0 and timer 1 have their own interrupt line;
-@@ -174,6 +168,7 @@ static int __init ingenic_tcu_irq_init(struct device_node *np,
- 	irq_domain_remove(tcu->domain);
- err_free_tcu:
- 	kfree(tcu);
-+	iounmap(base);
- 	return ret;
- }
- IRQCHIP_DECLARE(jz4740_tcu_irq, "ingenic,jz4740-tcu", ingenic_tcu_irq_init);
--- 
-2.43.0
+Found and written with an LLM coding assistant.
+
+Mar Dominguez (3):
+  RDMA/rtrs-srv: check that an I/O request header fits in its chunk
+  RDMA/rtrs-srv: zero the chunks when allocating them
+  RDMA/rtrs-srv: do not send more than the read data to the client
+
+ drivers/infiniband/ulp/rtrs/rtrs-srv.c | 28 +++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
+
+
+base-commit: 6e7e8305f4d2abbb7e6207d1590645c0b0d915f4
+--=20
+2.53.0
+
 
