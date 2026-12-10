@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903827;
-	b=mjaW3mBqo2hiXaJR8/LW0rOg3y+kpWfdh9ManY8WSskob9y7xDZM5ygxeGIX88C18FB7
-	 wSXIBGEYZsGrtLUVLoVXGuknV1nOWutuOhY9WAKJzzYHeqOhRLzfxDr1SOFAtdcPBFKab
-	 gQgqGA1xgUfA3S4fMpDwKIV6qNXBl0QEA94diPSHJHjQSKccxP5Cv6mzx5O7Qg9c2iBTS
-	 L0MndW+4eAUN6abqThILiAa8ZewuMgMWKI2OVgAUt24Jm+AAv3kjmq25/6nL/lSbu/iWL
-	 HYSO9U6Mfu/zJO3gmA/HE2roKBtL8sYuqyU0LlIRnX3l7v0kxgA0W8tMqqo4IP2ZssA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903827;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+yjpAQdSpk1JwsbXs8UPJUjvns+dbDijvwmR5x0YvHM=;
-	b=vhpUScvFCiIa4nA3HZ3L33SuHeD6BgDJQ3FhwUOte2JzqJqKqyKugKEQHx7TtRtFil62
-	 k00NTGnR+RreohH//nC/uJvG1TCMp8BGj1TW69AGAFbKNmiwPqug5E2P9VMcxOHo7EKHn
-	 hRv+eDR+1Nald4jONG9iYpwEWk8sKUsZ0M20MR14wdDorJTOD4AlsDn/5cfOuF0GBXmGA
-	 4TwsROEmwbxjrbv9F9EOSmHmB02p1Gx64p+3IDAu1FtKPpV8U6OyUSxzucVVAbxC3iSWT
-	 rEKOymL0n9Fr8qvuP+aZ72V92p2F42ch/hlbhkMNrVhOjlBP8vwa1VoGyF6SumpgSYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRlN5zqX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FE460A3821;
-	Thu, 10 Dec 2026 11:57:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRlN5zqX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796903827;
-	b=dP1aF1TAz0l7YTdsOtYUGwpXhO7D+jlkhVaKz1hLynYouA0rqzwuD+6VF4/vzCifGBr7
-	 iz1G+bMBr5vJVeo+V5Zlz6ZeLjdKyzFJmtOxQxvpdlTDqkvWvw85+HBh6Wvi+scdq3/oG
-	 ieBIUApfc/Q5j2UMkUnm6DBjTOqwUwvrquoRwuGdY+VwcWlKUzK5grfzBOg6++TrGW8XR
-	 BDfuv5vKIha5hlSp4a7LtevC9twkR71sIhZlnSqU2chNiW8xvscd5H65aUFx1ECIb12U6
-	 IRHnMo9/ss9Xanzqh8xuv45AqHCs2lxX5LG+derSfFxhUN0l7HqvQoiswQ22uxsEqjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796903827;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+yjpAQdSpk1JwsbXs8UPJUjvns+dbDijvwmR5x0YvHM=;
-	b=hL33c4HXE8OBX48Bhp9Lv6vwUjfDB4TuNo+nP0MKY+unNuR7iaMttFMkLIFwNYRECZqB
-	 9+LokpddK6nCUb9mYVZDE39UG6r2+Yf9f7gsNTbm4YPEtHaCioZM1LyWfbHqlsL1v9j+y
-	 y7DQ3eSeKbon/Q4zlus7Ct2FJ7eb4tnO+5XJIKds/tapEJSqr0KEgOJqHIq1K7mc1pgCi
-	 FpVqYtK9lAtP5X+s82sDBjld0+0EtfUjE529203ehFs9tTeXUsY8uIt8VqIDliuLpmAU4
-	 /K8njU1/g8TChm0w8Cezr4PfYjN5SH4hsQX/YEVapbcv+0vlXlaAd8qGCxeowaGbm0A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796903825;
+	b=D0qYBNv68ovNC+gRlEGB2ewaXb+rJhbguT7oxGOws9YoPkoex8JBh45OFebBMmCKLVdW
+	 5Jl2T8PmL/1soYQtv59XLpd5tHWOyW6WxIlRM1hO1b6ezOCRrjYzDbrEIcNJiy5by1fwa
+	 CvL/kgX29eji4ZCYtj3P43HfDig2w6t2cRXkB5gxHnS8bwlNTz3CTahPTkrmFAs3D1LY7
+	 erz9nF+RaXDRKVm26TkjMXzNFEuQvHy+yj3aZ6CIVDYAmLmU6w1b35PvMMqizT+dE4PHT
+	 c8WtAeu+aq6wlA4Dsc6/myA8f55BujDuo8+PDyfi+coUx6iG5vswmd1E1tnQkuuWRGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903825;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=e4Ku0M7E12YQWNwcwmCYNqhzbGfpSgGkHAt2Yllqv90=;
+	b=dxVshW656agEB5NlxB0aY19T8whmomRjwW+7h6akTVtrD66ww64UmSGup0zFk2XNsrd8
+	 AuuV8YQq7PJXLZk4ArApc7hJqIhoV3CuGwT1ReR61kEjRjHHpO8O7q+KYdF4uY9lFxahH
+	 8g7rYm4yw77BUCWww/+XDXFT5zuIezGM5HU7nqnDWiRRuOTBbSXfoMs22CkuFdTOZn9f7
+	 sF4Ivm4tP+i3KfdWOrJbwo3mXA4iBmet/KapDkBiAuFZqaCbw4Jrs9tpvH8j3ciQtdNlp
+	 LBrcRaxF0zR6drMpqmpC0KofkygFhszKIiQbhgOvI7ZVGBfQ3wFVInpvQmIbhNgtm9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jnNzs1Ad;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 53FE11F00A21;
-	Thu, 10 Dec 2026 11:57:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903827;
-	bh=+yjpAQdSpk1JwsbXs8UPJUjvns+dbDijvwmR5x0YvHM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lRlN5zqXxx96Cwiw1FxTWeJSGAijdwdMcYp3q8yxgvDXNDmfffWut1Kc92K7hCUGu
-	 66B0/9CElsKNaBIt8uhvncyhVNSyud8iLWuTbqx1l9PR7oUzdcWaQ5dyVUuKRG5K5w
-	 QTk3YTKIblcOkzlJSV4iP+bwJ1hZ+isMvHqWwHV6ePW1pn0Ea+MzJhbjINqjDbiI/f
-	 t1rd7pHEVpdmYd+2w60khXEy4ugCdpHA1hcyk2F7fRUGtiEzh303vnnAvX6yxP7JUF
-	 ymRKOPim60I4IRi0l6FKQryigLLKbcOYBTvpCUGh9i+zcUtMS7fCcdDmC2Z+bUq8ib
-	 r5mqz0mZK636w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D2F3B51FD9;
-	Thu, 10 Dec 2026 11:56:59 +0000 (UTC)
-From: Ghennadi Procopciuc via B4 Relay <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>
-Date: Thu, 10 Dec 2026 13:56:47 +0200
-Subject: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D962E60A2635;
+	Thu, 10 Dec 2026 11:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D962E60A2635
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jnNzs1Ad
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9NN98E1844562;
+	Thu, 10 Dec 2026 11:56:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=e4Ku0M7E12YQWNwcw
+	mCYNqhzbGfpSgGkHAt2Yllqv90=; b=jnNzs1AdiAIgPZxvmNoeyPy/Da9+hK+Aq
+	9THSf/sjrniIRJfeaGrKmmtRZtOm0/Che9IYoE1gmampAO4b5XmSMXsKoWFY0KAC
+	1HY9mdmD7kXnluak8GSF7lh3LhcCQOvqTZArxWXcPGXbImes8xIs8skR7QAkgAJR
+	kfixgyhY1YBNeY62ZhExuAntjHApr6CfOv+gkN5Ie+oX1ULxWb/h9HlTwrxwRbwh
+	PDmcM7Vm0j43SOBjudpBS8FSSLfNnmha0xelsG712ju16xfa0096ITAPpWm1iqm+
+	yHa/NoXQk2KZ3VX2UuA/OLgkI/v+i6Ao2TXJyKUhgUW0HCEGXfTKw==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jca9r104n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:56:32 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7A2Xh3523598;
+	Thu, 10 Dec 2026 11:56:31 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jfjxuspjg-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:56:31 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABuTep30474814
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 11:56:30 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id C3C8758066;
+	Thu, 10 Dec 2026 11:56:29 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F0A6D5805F;
+	Thu, 10 Dec 2026 11:56:26 +0000 (GMT)
+Received: from tuxmaker.lnxne.boe (unknown [9.87.85.9])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 11:56:26 +0000 (GMT)
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+        Muchun Song <muchun.song@linux.dev>,
+        Oscar Salvador <osalvador@suse.de>,
+        David Hildenbrand <david@kernel.org>,
+        Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+Cc: Luiz Capitulino <luizcap@redhat.com>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        Michal Hocko <mhocko@suse.com>, Arnd Bergmann <arnd@arndb.de>,
+        kasan-dev@googlegroups.com, linux-mm@kvack.org,
+        linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2 4/7] s390/vmemmap: Use the generic vmemmap population
+Date: Thu, 10 Dec 2026 12:56:10 +0100
+Message-ID: <20261210115613.2684136-5-hca@linux.ibm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,593 +104,371 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
-To: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
- Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>
-Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>, 
- ghennadi.procopciuc@oss.nxp.com, clizzi@redhat.com, 
- NXP S32 Linux Team <s32@nxp.com>, linux-kernel@vger.kernel.org, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
- eballetb@redhat.com, devicetree@vger.kernel.org, imx@lists.linux.dev
-X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903817; l=17308;
- i=ghennadi.procopciuc@oss.nxp.com; s=20261113; h=from:subject:message-id;
- bh=01NCzqXVROUwdVgc3o3e+kGTmjkEI1RcJ7lPpf2s1gA=;
- b=MBiqJpgwWOn49wGWcNZZBwf/WhBj421TGQPrTYvR53F08gPmo1cgKVJdq4N7NETWoq5h+9fyh
- 7dlIbd97c/LD40gPX1wfYAZP7GpuqUsXMbK/Co/vzXpvGqjfNSquzc1
-X-Developer-Key: i=ghennadi.procopciuc@oss.nxp.com; a=ed25519;
- pk=hNLk4ZpONFOVJg3NdDWRU2LtaL+HBg4W2I1KU0+XBmo=
-X-Endpoint-Received: by B4 Relay for
- ghennadi.procopciuc@oss.nxp.com/20261113 with auth_id=1509
-X-Original-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Reply-To: ghennadi.procopciuc@oss.nxp.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-GUID: OzFUdoB5Bm8Eem4zpkmui01DlXsyhojG
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfXzsU24tPUtgXm
+ I96N56/tTdOrExMZkhGkz3B9wnXpBbvTCtYRUf3t00XFEEeGgg/GZ9+sPSx5KrhghAeP/fE+SeV
+ 4zSLJse7mqPCqek+D9jvgERQWu+oRBmrwMxw01V/OmeysPYsCQQofhZw8o78K2xZ6gzzDdCUcgO
+ hD9BJmGhKoI2NswTneCSxCAb25f4g+LQtxnt5DK5BX5qE5CVyLDwpKNAhNBN1mXVb1BBZYh6r8f
+ Bfa/dkB2cIJTFkxQaZZKcPv5HdGd4oKQRy9MCossAEXAFYBTyANlWojif8LU27o+X1W5mFDT7kj
+ JG44ubYFITRV5POzNbM+y/0t63hmUPwOga6xkIjyP0zaa4YisPTp/xPjTV9qNzv8SQfSfFbWcEd
+ T5+Gbz3aJAt9MR227ccVQKiCYQ8sHAaZhVoRMhcH1c5izTbW19htdEpgG8RcO1F1vjbAjr8rzr+
+ qfZf0s8AvQIJJ61h54Q==
+X-Proofpoint-ORIG-GUID: OzFUdoB5Bm8Eem4zpkmui01DlXsyhojG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX6g1WV/YOTJx+
+ PuxowVzJII35C71KEW2NrqNH4OylVyPkLn/uQV+HWQvqrJrcU6p85sOGW5RusxwvnirOcW13BvD
+ 18a/KmBO3IpsWzJ2Qsi4BCupjXzrJtY=
+X-Authority-Analysis: v=2.4 cv=a5elZkSF c=1 sm=1 tr=0 ts=6b1a9370 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=968KyxNXAAAA:8 a=VnNF1IyMAAAA:8
+ a=qrmLvETITM6H8_FDgFkA:9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ clxscore=1015 impostorscore=0 priorityscore=1501 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100045
 
-From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+From: Muchun Song <songmuchun@bytedance.com>
 
-On S32N79, a hardware erratum prevents the MSI writes of the integrated
-NETC endpoints from being translated by the GIC ITS. Add a driver that
-uses the Message Receive Unit (MRU) blocks as the MSI controller for
-these endpoints instead.
+The s390 vmemmap population has a private implementation because its
+region and segment tables are 16K and their empty entries are not zero.
+The generic early path can now honor architecture page-table orders and
+initialization hooks.
 
-The MRU instances are the child nodes of the controller node and form
-one MSI parent domain. Each vector is the first mailbox of a channel of
-its own, because the channels sit in separate 64 KiB pages and the IOMMU
-can then keep PCI functions from writing to each other's mailboxes. The
-channels are handed out channel index first, so consecutive vectors land
-on different MRUs and do not share an SPI.
+Define the s390 orders and initialization hooks, then use the generic
+hugepage or base-page population path. The PMD callbacks preserve the
+tracking of partially used 1M frames, and the private non-direct
+population branches are no longer needed.
 
-The channel interrupts of an MRU are ORed into one SPI, which a chained
-handler demultiplexes. Per-vector affinity uses the interrupt
-redirection for demultiplexed interrupts.
+Runtime vmemmap tables allocated after slab is available now carry
+page-table constructors. Release those tables through pagetable_free(),
+while retaining the existing raw-page path for early and direct-map
+CRST tables.
 
-iommu_dma_prepare_msi() is not exported, so the driver can only be built
-in.
-
-Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Tested-by: Heiko Carstens <hca@linux.ibm.com>
+Acked-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
 ---
- drivers/irqchip/Kconfig       |  21 ++
- drivers/irqchip/Makefile      |   1 +
- drivers/irqchip/irq-mru-msi.c | 484 ++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 506 insertions(+)
+ arch/s390/include/asm/pgalloc.h |   7 --
+ arch/s390/include/asm/pgtable.h |  40 +++++++++++
+ arch/s390/mm/vmem.c             | 113 ++++++++++++++------------------
+ 3 files changed, 90 insertions(+), 70 deletions(-)
 
-diff --git a/drivers/irqchip/Kconfig b/drivers/irqchip/Kconfig
-index 136bab41f801..b80243d09791 100644
---- a/drivers/irqchip/Kconfig
-+++ b/drivers/irqchip/Kconfig
-@@ -852,4 +852,25 @@ config IRQCHIP_XILINX_SMMU_CSR
- 	  ZynqMP-class platforms where a vendor CSR block mediates SMMU
- 	  interrupts.
+diff --git a/arch/s390/include/asm/pgalloc.h b/arch/s390/include/asm/pgalloc.h
+index d554c475c61f..a6436c0bc5db 100644
+--- a/arch/s390/include/asm/pgalloc.h
++++ b/arch/s390/include/asm/pgalloc.h
+@@ -17,8 +17,6 @@
+ #include <linux/gfp.h>
+ #include <linux/mm.h>
  
-+config NXP_MRU_MSI
-+	bool "NXP S32N79 MRU MSI controller"
-+	depends on ARCH_S32 || COMPILE_TEST
-+	depends on OF && PCI_MSI
-+	default ARCH_S32
-+	select GENERIC_IRQ_EFFECTIVE_AFF_MASK if SMP
-+	select IRQ_DOMAIN_HIERARCHY
-+	select IRQ_MSI_IOMMU
-+	select IRQ_MSI_LIB
-+	help
-+	  Support for the Message Receive Unit (MRU) block of the NXP S32N79
-+	  used as an MSI and MSI-X controller. The mailboxes of the MRU
-+	  instances are the targets of the MSI writes of PCI devices, and
-+	  the channel interrupts are forwarded to the GIC as SPIs.
+-#define CRST_ALLOC_ORDER 2
+-
+ unsigned long *crst_table_alloc_noprof(struct mm_struct *);
+ #define crst_table_alloc(...)	alloc_hooks(crst_table_alloc_noprof(__VA_ARGS__))
+ void crst_table_free(struct mm_struct *, unsigned long *);
+@@ -27,11 +25,6 @@ unsigned long *page_table_alloc_noprof(struct mm_struct *);
+ #define page_table_alloc(...)	alloc_hooks(page_table_alloc_noprof(__VA_ARGS__))
+ void page_table_free(struct mm_struct *, unsigned long *);
+ 
+-static inline void crst_table_init(unsigned long *crst, unsigned long entry)
+-{
+-	memset64((u64 *)crst, entry, _CRST_ENTRIES);
+-}
+-
+ int crst_table_upgrade(struct mm_struct *mm, unsigned long limit);
+ 
+ static inline unsigned long check_asce_limit(struct mm_struct *mm, unsigned long addr,
+diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
+index 2d5c2ab06de9..7b309c21f946 100644
+--- a/arch/s390/include/asm/pgtable.h
++++ b/arch/s390/include/asm/pgtable.h
+@@ -20,9 +20,11 @@
+ #include <linux/radix-tree.h>
+ #include <linux/atomic.h>
+ #include <linux/mmap_lock.h>
++#include <linux/string.h>
+ #include <asm/ctlreg.h>
+ #include <asm/bug.h>
+ #include <asm/page.h>
++#include <asm/page-states.h>
+ #include <asm/uv.h>
+ 
+ extern pgd_t swapper_pg_dir[];
+@@ -340,6 +342,11 @@ void setup_protection_map(void);
+ #define _CRST_TABLE_SIZE (_CRST_ENTRIES * 8)
+ #define _PAGE_TABLE_SIZE (_PAGE_ENTRIES * 8)
+ 
++#define CRST_ALLOC_ORDER 2
++#define PMD_TABLE_ORDER	CRST_ALLOC_ORDER
++#define PUD_TABLE_ORDER	CRST_ALLOC_ORDER
++#define P4D_TABLE_ORDER	CRST_ALLOC_ORDER
 +
-+	  The integrated NETC endpoints of the S32N79 need it, because
-+	  their MSI writes do not reach the GIC ITS.
-+
-+	  This driver cannot be built as a module because the IOMMU MSI
-+	  mapping helper it calls is not exported.
-+
- endmenu
-diff --git a/drivers/irqchip/Makefile b/drivers/irqchip/Makefile
-index 16a5fd126c9a..379781d3e2b3 100644
---- a/drivers/irqchip/Makefile
-+++ b/drivers/irqchip/Makefile
-@@ -136,3 +136,4 @@ obj-$(CONFIG_MCHP_EIC)			+= irq-mchp-eic.o
- obj-$(CONFIG_SOPHGO_SG2042_MSI)		+= irq-sg2042-msi.o
- obj-$(CONFIG_SUNPLUS_SP7021_INTC)	+= irq-sp7021-intc.o
- obj-$(CONFIG_IRQCHIP_XILINX_SMMU_CSR)	+= irq-xilinx-smmu-csr.o
-+obj-$(CONFIG_NXP_MRU_MSI)		+= irq-mru-msi.o
-diff --git a/drivers/irqchip/irq-mru-msi.c b/drivers/irqchip/irq-mru-msi.c
-new file mode 100644
-index 000000000000..94498caabdb9
---- /dev/null
-+++ b/drivers/irqchip/irq-mru-msi.c
-@@ -0,0 +1,484 @@
-+// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
-+/*
-+ * Copyright 2025-2026 NXP
-+ *
-+ * A set of Message Receive Units (MRUs) used as one MSI controller. Each MRU
-+ * has three channels, and the first mailbox of every channel is an MSI vector.
-+ * A write to that mailbox sets its status bit and raises the channel
-+ * interrupt. The channel interrupts of an MRU are ORed into a single SPI,
-+ * which a chained handler demultiplexes.
-+ *
-+ * The mailboxes of a channel sit in one 64 KiB page, so the IOMMU cannot keep
-+ * a device from writing to the other mailboxes of a channel it may write to.
-+ * Every vector therefore gets a channel of its own.
-+ *
-+ * The channels of all the MRUs are numbered channel index first. With four
-+ * MRUs:
-+ *
-+ *                ----------------||---------------||-----------------
-+ * hwirq          | 0 | 1 | 2 | 3 || 4 | 5 | 6 | 7 || 8 | 9 | 10 | 11 |
-+ *                ----------------||---------------||-----------------
-+ * MRU index        0   1   2   3 || 0   1   2   3 || 0   1    2    3
-+ * Channel index    0   0   0   0 || 1   1   1   1 || 2   2    2    2
-+ *
-+ * The vectors are handed out lowest free hwirq first, so consecutive vectors
-+ * land on different MRUs and therefore on different SPIs. The redirection
-+ * only moves the vector handler to a CPU in its affinity mask: the SPI is
-+ * still taken and demultiplexed on the CPU it is routed to. Spreading the
-+ * vectors over the SPIs keeps that work from piling up on a single CPU.
-+ */
-+
-+#include <linux/bitmap.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/cpumask.h>
-+#include <linux/device.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/iommu.h>
-+#include <linux/irq.h>
-+#include <linux/irqchip/chained_irq.h>
-+#include <linux/irqchip/irq-msi-lib.h>
-+#include <linux/irqdesc.h>
-+#include <linux/irqdomain.h>
-+#include <linux/lockdep.h>
-+#include <linux/msi.h>
-+#include <linux/numa.h>
-+#include <linux/of.h>
-+#include <linux/of_address.h>
-+#include <linux/of_irq.h>
-+#include <linux/platform_device.h>
-+#include <linux/sizes.h>
-+#include <linux/spinlock.h>
-+
-+#define MRU_NUM_CHANS		3
-+
-+/* Each channel has a 16 byte block of control registers in the first page. */
-+#define MRU_CH_CFG0(ch)		((ch) * 0x10)
-+#define MRU_CH_MBSTAT(ch)	((ch) * 0x10 + 0x8)
-+
-+#define MRU_CFG0_CHE		BIT(0)
-+#define MRU_CFG0_CHR		BIT(1)
-+#define MRU_CFG0_IE		BIT(2)
-+#define MRU_CFG0_MBE0		BIT(16)
-+
-+#define MRU_MBSTAT_MBS0		BIT(16)
-+
-+/* The mailboxes of channel n start at the page n + 1. */
-+#define MRU_PAGE_SIZE		SZ_64K
-+#define MRU_CH_MB(ch)		(((ch) + 1) * MRU_PAGE_SIZE)
-+
-+/* The region ends after the mailbox page of the last channel. */
-+#define MRU_REGION_SIZE		MRU_CH_MB(MRU_NUM_CHANS)
-+
-+struct mru_msi;
-+
-+struct mru_frame {
-+	struct mru_msi		*msi;
-+	void __iomem		*base;
-+	phys_addr_t		phys;
-+	unsigned int		index;
-+	int			irq;
-+	/* Protects @cfg0 and the CFG0 registers */
-+	raw_spinlock_t		lock;
-+	u32			cfg0[MRU_NUM_CHANS];
-+};
-+
-+struct mru_msi {
-+	struct irq_domain	*domain;
-+	struct device		*dev;
-+	unsigned long		*used;
-+	unsigned int		nvectors;
-+	unsigned int		nframes;
-+	struct mru_frame	frames[] __counted_by(nframes);
-+};
-+
-+/* The hwirq numbering shown at the top of the file. */
-+static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
-+					 irq_hw_number_t hwirq)
+ #define _REGION1_SHIFT	53
+ #define _REGION2_SHIFT	42
+ #define _REGION3_SHIFT	31
+@@ -382,6 +389,39 @@ void setup_protection_map(void);
+ #define PTRS_PER_P4D	_CRST_ENTRIES
+ #define PTRS_PER_PGD	_CRST_ENTRIES
+ 
++static inline void crst_table_init(unsigned long *crst, unsigned long entry)
 +{
-+	return &msi->frames[hwirq % msi->nframes];
++	memset64((u64 *)crst, entry, _CRST_ENTRIES);
 +}
 +
-+static unsigned int mru_hwirq_chan(const struct mru_msi *msi,
-+				   irq_hw_number_t hwirq)
++#define kernel_pte_init kernel_pte_init
++static inline void kernel_pte_init(void *addr)
 +{
-+	return hwirq / msi->nframes;
++	memset64((u64 *)addr, _PAGE_INVALID, PTRS_PER_PTE);
++	__arch_set_page_dat(addr, 1);
 +}
 +
-+static irq_hw_number_t mru_hwirq(const struct mru_frame *frame,
-+				 unsigned int chan)
++#define pmd_init pmd_init
++static inline void pmd_init(void *addr)
 +{
-+	return chan * frame->msi->nframes + frame->index;
++	crst_table_init(addr, _SEGMENT_ENTRY_EMPTY);
++	__arch_set_page_dat(addr, 1UL << PMD_TABLE_ORDER);
 +}
 +
-+static phys_addr_t mru_mailbox_phys(struct mru_msi *msi,
-+				    irq_hw_number_t hwirq)
++#define pud_init pud_init
++static inline void pud_init(void *addr)
 +{
-+	struct mru_frame *frame = mru_hwirq_frame(msi, hwirq);
-+
-+	return frame->phys + MRU_CH_MB(mru_hwirq_chan(msi, hwirq));
++	crst_table_init(addr, _REGION3_ENTRY_EMPTY);
++	__arch_set_page_dat(addr, 1UL << PUD_TABLE_ORDER);
 +}
 +
-+static void mru_msi_clear(struct mru_frame *frame, unsigned int chan)
++#define p4d_init p4d_init
++static inline void p4d_init(void *addr)
 +{
-+	writel(MRU_MBSTAT_MBS0, frame->base + MRU_CH_MBSTAT(chan));
++	crst_table_init(addr, _REGION2_ENTRY_EMPTY);
++	__arch_set_page_dat(addr, 1UL << P4D_TABLE_ORDER);
 +}
 +
-+static void mru_msi_update_cfg0(struct mru_msi *msi, irq_hw_number_t hwirq,
-+				u32 clear, u32 set)
+ /*
+  * Segment table and region3 table entry encoding
+  * (R = read-only, I = invalid, y = young bit):
+diff --git a/arch/s390/mm/vmem.c b/arch/s390/mm/vmem.c
+index d2879ce860a1..c53bbc3409e7 100644
+--- a/arch/s390/mm/vmem.c
++++ b/arch/s390/mm/vmem.c
+@@ -54,6 +54,20 @@ static void vmem_free_pages(unsigned long addr, int order, struct vmem_altmap *a
+ 	}
+ }
+ 
++static void vmem_free_pgtable(struct page *page, unsigned int order)
 +{
-+	struct mru_frame *frame = mru_hwirq_frame(msi, hwirq);
-+	unsigned int chan = mru_hwirq_chan(msi, hwirq);
-+	u32 cfg0;
-+
-+	guard(raw_spinlock_irqsave)(&frame->lock);
-+
-+	cfg0 = (frame->cfg0[chan] & ~clear) | set;
-+	WRITE_ONCE(frame->cfg0[chan], cfg0);
-+	writel(cfg0, frame->base + MRU_CH_CFG0(chan));
++	/*
++	 * Tables allocated by the page table allocators carry a constructor
++	 * and must be released through the matching destructor.
++	 */
++	if (PageTable(page))
++		pagetable_free(page_ptdesc(page));
++	else if (PageReserved(page))
++		free_reserved_pages(page, order);
++	else
++		__free_pages(page, order);
 +}
 +
-+/*
-+ * Every vector has a channel of its own, so the interrupt enable of the
-+ * channel masks the vector. Unlike the mailbox enable, it does not stop the
-+ * status update: a message that comes in while the vector is masked stays
-+ * pending and raises the interrupt when the vector is unmasked.
-+ */
-+static void mru_msi_mask(struct irq_data *d)
-+{
-+	mru_msi_update_cfg0(irq_data_get_irq_chip_data(d), d->hwirq,
-+			    MRU_CFG0_IE, 0);
-+}
-+
-+static void mru_msi_unmask(struct irq_data *d)
-+{
-+	mru_msi_update_cfg0(irq_data_get_irq_chip_data(d), d->hwirq,
-+			    0, MRU_CFG0_IE);
-+}
-+
-+static void mru_msi_ack(struct irq_data *d)
-+{
-+	struct mru_msi *msi = irq_data_get_irq_chip_data(d);
-+
-+	mru_msi_clear(mru_hwirq_frame(msi, d->hwirq),
-+		      mru_hwirq_chan(msi, d->hwirq));
-+}
-+
-+#ifdef CONFIG_SMP
-+/*
-+ * The ack is done by irq_pre_redirect(), before the handler can move to
-+ * another CPU.
-+ */
-+static void mru_msi_noop(struct irq_data *d) { }
-+#endif
-+
-+static void mru_msi_compose_msg(struct irq_data *d, struct msi_msg *msg)
-+{
-+	struct mru_msi *msi = irq_data_get_irq_chip_data(d);
-+
-+	msi_msg_set_addr(irq_data_get_msi_desc(d), msg,
-+			 mru_mailbox_phys(msi, d->hwirq));
-+	msg->data = 0;
-+}
-+
-+static const struct irq_chip mru_msi_parent_chip = {
-+	.name			= "MRU",
-+	.irq_mask		= mru_msi_mask,
-+	.irq_unmask		= mru_msi_unmask,
-+	.irq_compose_msi_msg	= mru_msi_compose_msg,
-+#ifdef CONFIG_SMP
-+	.irq_pre_redirect	= mru_msi_ack,
-+	.irq_set_affinity	= irq_chip_redirect_set_affinity,
-+#else
-+	.irq_ack		= mru_msi_ack,
-+#endif
-+};
-+
-+static int mru_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
-+				unsigned int nr_irqs, void *args)
-+{
-+	struct mru_msi *msi = domain->host_data;
-+	msi_alloc_info_t *info = args;
-+	unsigned int hwirq;
-+	int ret;
-+
-+	lockdep_assert_held(&domain->root->mutex);
-+
-+	if (WARN_ON_ONCE(nr_irqs != 1))
-+		return -EINVAL;
-+
-+	hwirq = find_first_zero_bit(msi->used, msi->nvectors);
-+	if (hwirq >= msi->nvectors)
-+		return -ENOSPC;
-+
-+	ret = iommu_dma_prepare_msi(info->desc, mru_mailbox_phys(msi, hwirq));
-+	if (ret)
-+		return ret;
-+
-+	__set_bit(hwirq, msi->used);
-+
-+	/* The mailbox stores messages from now on, the vector stays masked. */
-+	mru_msi_update_cfg0(msi, hwirq, 0, MRU_CFG0_MBE0);
-+
-+	irq_domain_set_info(domain, virq, hwirq, &mru_msi_parent_chip, msi,
-+			    handle_edge_irq, NULL, NULL);
+ void *vmem_crst_alloc(unsigned long val)
+ {
+ 	unsigned long *table;
+@@ -81,11 +95,6 @@ pte_t __ref *vmem_pte_alloc(void)
+ 	return pte;
+ }
+ 
+-static void vmem_pte_free(unsigned long *table)
+-{
+-	page_table_free(&init_mm, table);
+-}
+-
+ #define PAGE_UNUSED 0xFD
+ 
+ /*
+@@ -161,13 +170,11 @@ static bool vmemmap_unuse_sub_pmd(unsigned long start, unsigned long end)
+ 	return !memchr_inv((void *)page, PAGE_UNUSED, PMD_SIZE);
+ }
+ 
+-/* __ref: we'll only call vmemmap_alloc_block() via vmemmap_populate() */
+-static int __ref modify_pte_table(pmd_t *pmd, unsigned long addr,
+-				  unsigned long end, bool add, bool direct,
+-				  struct vmem_altmap *altmap)
++static int modify_pte_table(pmd_t *pmd, unsigned long addr,
++			    unsigned long end, bool add, bool direct,
++			    struct vmem_altmap *altmap)
+ {
+ 	unsigned long prot, pages = 0;
+-	int ret = -ENOMEM;
+ 	pte_t *pte, entry;
+ 
+ 	prot = pgprot_val(PAGE_KERNEL);
+@@ -181,25 +188,16 @@ static int __ref modify_pte_table(pmd_t *pmd, unsigned long addr,
+ 				vmem_free_pages((unsigned long)pfn_to_virt(pte_pfn(entry)), get_order(PAGE_SIZE), altmap);
+ 			pte_clear(&init_mm, addr, pte);
+ 		} else if (pte_none(entry)) {
+-			if (!direct) {
+-				void *new_page = vmemmap_alloc_block_buf(PAGE_SIZE, NUMA_NO_NODE, altmap);
+-
+-				if (!new_page)
+-					goto out;
+-				set_pte(pte, __pte(__pa(new_page) | prot));
+-			} else {
+-				set_pte(pte, __pte(__pa(addr) | prot));
+-			}
++			set_pte(pte, __pte(__pa(addr) | prot));
+ 		} else {
+ 			continue;
+ 		}
+ 		pages++;
+ 	}
+-	ret = 0;
+-out:
+ 	if (direct)
+ 		update_page_count(PG_DIRECT_MAP_4K, add ? pages : -pages);
+-	return ret;
 +
 +	return 0;
+ }
+ 
+ static void try_free_pte_table(pmd_t *pmd, unsigned long start)
+@@ -213,14 +211,13 @@ static void try_free_pte_table(pmd_t *pmd, unsigned long start)
+ 		if (!pte_none(ptep_get(pte)))
+ 			return;
+ 	}
+-	vmem_pte_free((unsigned long *)pmd_deref(pmdp_get(pmd)));
++	vmem_free_pgtable(pmd_page(pmdp_get(pmd)), 0);
+ 	pmd_clear(pmd);
+ }
+ 
+-/* __ref: we'll only call vmemmap_alloc_block() via vmemmap_populate() */
+-static int __ref modify_pmd_table(pud_t *pud, unsigned long addr,
+-				  unsigned long end, bool add, bool direct,
+-				  struct vmem_altmap *altmap)
++static int modify_pmd_table(pud_t *pud, unsigned long addr,
++			    unsigned long end, bool add, bool direct,
++			    struct vmem_altmap *altmap)
+ {
+ 	unsigned long next, prot, pages = 0;
+ 	int ret = -ENOMEM;
+@@ -252,38 +249,16 @@ static int __ref modify_pmd_table(pud_t *pud, unsigned long addr,
+ 		} else if (pmd_none(entry)) {
+ 			if (IS_ALIGNED(addr, PMD_SIZE) &&
+ 			    IS_ALIGNED(next, PMD_SIZE) &&
+-			    cpu_has_edat1() && direct &&
+-			    !debug_pagealloc_enabled()) {
++			    cpu_has_edat1() && !debug_pagealloc_enabled()) {
+ 				set_pmd(pmd, __pmd(__pa(addr) | prot));
+ 				pages++;
+ 				continue;
+-			} else if (!direct && cpu_has_edat1()) {
+-				void *new_page;
+-
+-				/*
+-				 * Use 1MB frames for vmemmap if available. We
+-				 * always use large frames even if they are only
+-				 * partially used. Otherwise we would have also
+-				 * page tables since vmemmap_populate gets
+-				 * called for each section separately.
+-				 */
+-				new_page = vmemmap_alloc_block_buf(PMD_SIZE, NUMA_NO_NODE, altmap);
+-				if (new_page) {
+-					set_pmd(pmd, __pmd(__pa(new_page) | prot));
+-					if (!IS_ALIGNED(addr, PMD_SIZE) ||
+-					    !IS_ALIGNED(next, PMD_SIZE)) {
+-						vmemmap_use_new_sub_pmd(addr, next);
+-					}
+-					continue;
+-				}
+ 			}
+ 			pte = vmem_pte_alloc();
+ 			if (!pte)
+ 				goto out;
+ 			pmd_populate(&init_mm, pmd, pte);
+ 		} else if (pmd_leaf(entry)) {
+-			if (!direct)
+-				vmemmap_use_sub_pmd(addr, next);
+ 			continue;
+ 		}
+ 		ret = modify_pte_table(pmd, addr, next, add, direct, altmap);
+@@ -308,7 +283,7 @@ static void try_free_pmd_table(pud_t *pud, unsigned long start)
+ 	for (i = 0; i < PTRS_PER_PMD; i++, pmd++)
+ 		if (!pmd_none(pmdp_get(pmd)))
+ 			return;
+-	vmem_free_pages(pud_deref(pudp_get(pud)), CRST_ALLOC_ORDER, NULL);
++	vmem_free_pgtable(pud_page(pudp_get(pud)), CRST_ALLOC_ORDER);
+ 	pud_clear(pud);
+ }
+ 
+@@ -343,8 +318,7 @@ static int modify_pud_table(p4d_t *p4d, unsigned long addr, unsigned long end,
+ 		} else if (pud_none(entry)) {
+ 			if (IS_ALIGNED(addr, PUD_SIZE) &&
+ 			    IS_ALIGNED(next, PUD_SIZE) &&
+-			    cpu_has_edat2() && direct &&
+-			    !debug_pagealloc_enabled()) {
++			    cpu_has_edat2() && !debug_pagealloc_enabled()) {
+ 				set_pud(pud, __pud(__pa(addr) | prot));
+ 				pages++;
+ 				continue;
+@@ -379,7 +353,7 @@ static void try_free_pud_table(p4d_t *p4d, unsigned long start)
+ 		if (!pud_none(pudp_get(pud)))
+ 			return;
+ 	}
+-	vmem_free_pages(p4d_deref(p4dp_get(p4d)), CRST_ALLOC_ORDER, NULL);
++	vmem_free_pgtable(p4d_page(p4dp_get(p4d)), CRST_ALLOC_ORDER);
+ 	p4d_clear(p4d);
+ }
+ 
+@@ -425,7 +399,7 @@ static void try_free_p4d_table(pgd_t *pgd, unsigned long start)
+ 		if (!p4d_none(p4dp_get(p4d)))
+ 			return;
+ 	}
+-	vmem_free_pages(pgd_deref(pgdp_get(pgd)), CRST_ALLOC_ORDER, NULL);
++	vmem_free_pgtable(pgd_page(pgdp_get(pgd)), CRST_ALLOC_ORDER);
+ 	pgd_clear(pgd);
+ }
+ 
+@@ -511,15 +485,28 @@ static void vmem_remove_range(unsigned long start, unsigned long size)
+ int __meminit vmemmap_populate(unsigned long start, unsigned long end, int node,
+ 			       struct vmem_altmap *altmap)
+ {
+-	int ret;
++	if (cpu_has_edat1())
++		return vmemmap_populate_hugepages(start, end, node, altmap);
+ 
+-	mutex_lock(&vmem_mutex);
+-	/* We don't care about the node, just use NUMA_NO_NODE on allocations */
+-	ret = add_pagetable(start, end, false, altmap);
+-	if (ret)
+-		remove_pagetable(start, end, false, altmap);
+-	mutex_unlock(&vmem_mutex);
+-	return ret;
++	return vmemmap_populate_basepages(start, end, node, altmap);
 +}
 +
-+static void mru_msi_domain_free(struct irq_domain *domain, unsigned int virq,
-+				unsigned int nr_irqs)
++void __meminit vmemmap_set_pmd(pmd_t *pmd, void *p, int node,
++			       unsigned long addr, unsigned long next)
 +{
-+	struct irq_data *d = irq_domain_get_irq_data(domain, virq);
-+	struct mru_msi *msi = domain->host_data;
-+
-+	lockdep_assert_held(&domain->root->mutex);
-+
-+	/*
-+	 * Stop storing messages, and drop one that came in before the
-+	 * shutdown, so that the next user of the channel does not see it.
-+	 */
-+	mru_msi_update_cfg0(msi, d->hwirq, MRU_CFG0_MBE0 | MRU_CFG0_IE, 0);
-+	mru_msi_clear(mru_hwirq_frame(msi, d->hwirq),
-+		      mru_hwirq_chan(msi, d->hwirq));
-+	__clear_bit(d->hwirq, msi->used);
++	set_pmd(pmd, __pmd(__pa(p) | pgprot_val(SEGMENT_KERNEL)));
++	if (!IS_ALIGNED(addr, PMD_SIZE) || !IS_ALIGNED(next, PMD_SIZE))
++		vmemmap_use_new_sub_pmd(addr, next);
 +}
 +
-+static const struct irq_domain_ops mru_msi_domain_ops = {
-+	.select	= msi_lib_irq_domain_select,
-+	.alloc	= mru_msi_domain_alloc,
-+	.free	= mru_msi_domain_free,
-+};
-+
-+static bool mru_msi_init_dev_msi_info(struct device *dev,
-+				      struct irq_domain *domain,
-+				      struct irq_domain *real_parent,
-+				      struct msi_domain_info *info)
++int __meminit vmemmap_check_pmd(pmd_t *pmd, int node,
++				unsigned long addr, unsigned long next)
 +{
-+	if (!msi_lib_init_dev_msi_info(dev, domain, real_parent, info))
-+		return false;
++	if (!pmd_leaf(pmdp_get(pmd)))
++		return 0;
++	vmemmap_use_sub_pmd(addr, next);
 +
-+	/*
-+	 * A message is redirected to the target CPU, which must be set before
-+	 * the unmask.
-+	 */
-+	info->chip->flags |= IRQCHIP_AFFINITY_PRE_STARTUP;
-+
-+#ifdef CONFIG_SMP
-+	info->chip->irq_ack = mru_msi_noop;
-+	info->chip->irq_pre_redirect = irq_chip_pre_redirect_parent;
-+#else
-+	info->chip->irq_ack = irq_chip_ack_parent;
-+#endif
-+
-+	return true;
-+}
-+
-+#define MRU_MSI_FLAGS_REQUIRED	(MSI_FLAG_USE_DEF_DOM_OPS |	\
-+				 MSI_FLAG_USE_DEF_CHIP_OPS |	\
-+				 MSI_FLAG_PCI_MSI_MASK_PARENT)
-+
-+#define MRU_MSI_FLAGS_SUPPORTED	(MSI_GENERIC_FLAGS_MASK |	\
-+				 MSI_FLAG_PCI_MSIX)
-+
-+static const struct msi_parent_ops mru_msi_parent_ops = {
-+	.required_flags		= MRU_MSI_FLAGS_REQUIRED,
-+	.supported_flags	= MRU_MSI_FLAGS_SUPPORTED,
-+	.bus_select_token	= DOMAIN_BUS_NEXUS,
-+	.bus_select_mask	= MATCH_PCI_MSI,
-+	.prefix			= "MRU-",
-+	.init_dev_msi_info	= mru_msi_init_dev_msi_info,
-+};
-+
-+static void mru_msi_handler(struct irq_desc *desc)
-+{
-+	struct mru_frame *frame = irq_desc_get_handler_data(desc);
-+	struct irq_chip *chip = irq_desc_get_chip(desc);
-+	struct mru_msi *msi = frame->msi;
-+	bool pending = false;
-+	unsigned int chan;
-+
-+	chained_irq_enter(chip, desc);
-+
-+	for (chan = 0; chan < MRU_NUM_CHANS; chan++) {
-+		u32 stat = readl(frame->base + MRU_CH_MBSTAT(chan));
-+
-+		/*
-+		 * IE is set only while a vector is unmasked. A masked vector
-+		 * keeps its message until it is unmasked, and a channel
-+		 * without a vector has IE and MBE0 clear.
-+		 */
-+		if (!(stat & MRU_MBSTAT_MBS0) ||
-+		    !(READ_ONCE(frame->cfg0[chan]) & MRU_CFG0_IE))
-+			continue;
-+
-+		pending = true;
-+		generic_handle_demux_domain_irq(msi->domain,
-+						mru_hwirq(frame, chan));
-+	}
-+
-+	/*
-+	 * The status clears are posted writes. Read back so that they reach
-+	 * the MRU before the SPI is deactivated, otherwise the SPI is taken
-+	 * again.
-+	 */
-+	if (pending)
-+		readl(frame->base + MRU_CH_MBSTAT(0));
-+
-+	chained_irq_exit(chip, desc);
-+}
-+
-+static void mru_msi_clk_disable(void *clk)
-+{
-+	clk_disable_unprepare(clk);
-+}
-+
-+static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
-+			      struct device_node *np)
-+{
-+	struct device *dev = msi->dev;
-+	void __iomem *base;
-+	struct resource res;
-+	unsigned int chan;
-+	struct clk *clk;
-+	int ret;
-+
-+	frame->irq = of_irq_get(np, 0);
-+	if (frame->irq <= 0)
-+		return dev_err_probe(dev, frame->irq ?: -ENXIO,
-+				     "%pOF: cannot get the interrupt\n", np);
-+
-+	ret = of_address_to_resource(np, 0, &res);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "%pOF: no register space\n", np);
-+
-+	if (resource_size(&res) < MRU_REGION_SIZE)
-+		return dev_err_probe(dev, -EINVAL, "%pOF: register space too small\n", np);
-+
-+	base = devm_ioremap_resource(dev, &res);
-+	if (IS_ERR(base))
-+		return PTR_ERR(base);
-+
-+	clk = devm_get_clk_from_child(dev, np, "ipg");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "%pOF: cannot get the clock\n", np);
-+
-+	ret = clk_prepare_enable(clk);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "%pOF: cannot enable the clock\n", np);
-+
-+	ret = devm_add_action_or_reset(dev, mru_msi_clk_disable, clk);
-+	if (ret)
-+		return ret;
-+
-+	frame->msi = msi;
-+	frame->base = base;
-+	frame->phys = res.start;
-+	raw_spin_lock_init(&frame->lock);
-+
-+	/*
-+	 * Reset the channels, in case they were left enabled.
-+	 *
-+	 * CHE has to be set by a write of its own, and has to stay set, because
-+	 * the other channel registers, the status included, are locked while it
-+	 * is clear. The mailboxes stay disabled and the interrupts masked until
-+	 * the channels get a vector.
-+	 */
-+	for (chan = 0; chan < MRU_NUM_CHANS; chan++) {
-+		writel(MRU_CFG0_CHR, base + MRU_CH_CFG0(chan));
-+		frame->cfg0[chan] = MRU_CFG0_CHE;
-+		writel(frame->cfg0[chan], base + MRU_CH_CFG0(chan));
-+	}
-+
-+	return 0;
-+}
-+
-+static int mru_msi_create_domain(struct mru_msi *msi)
-+{
-+	struct irq_domain_info info = {
-+		.fwnode		= dev_fwnode(msi->dev),
-+		.size		= msi->nvectors,
-+		.ops		= &mru_msi_domain_ops,
-+		.host_data	= msi,
-+	};
-+
-+	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
-+	if (!msi->domain)
-+		return dev_err_probe(msi->dev, -ENOMEM,
-+				     "failed to create the MSI parent domain\n");
-+
-+	return 0;
-+}
-+
-+static int mru_msi_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	unsigned int nframes, i = 0;
-+	struct mru_msi *msi;
-+	int ret;
-+
-+	nframes = of_get_available_child_count(dev->of_node);
-+	if (!nframes)
-+		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
-+
-+	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
-+	if (!msi)
-+		return -ENOMEM;
-+
-+	msi->dev = dev;
-+	msi->nframes = nframes;
-+	msi->nvectors = nframes * MRU_NUM_CHANS;
-+
-+	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
-+	if (!msi->used)
-+		return -ENOMEM;
-+
-+	for_each_available_child_of_node_scoped(dev->of_node, child) {
-+		msi->frames[i].index = i;
-+		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
-+		if (ret)
-+			return ret;
-+
-+		i++;
-+	}
-+
-+	ret = mru_msi_create_domain(msi);
-+	if (ret)
-+		return ret;
-+
-+	/* The handlers use the domain, so they are installed last. */
-+	for (i = 0; i < nframes; i++) {
-+		struct mru_frame *frame = &msi->frames[i];
-+		unsigned int cpu;
-+
-+		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
-+						 frame);
-+
-+		if (IS_ENABLED(CONFIG_SMP)) {
-+			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
-+			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
-+			if (ret)
-+				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
-+					 i, ret);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id mru_msi_of_match[] = {
-+	{ .compatible = "nxp,s32n79-mru-msi" },
-+	{ }
-+};
-+
-+static struct platform_driver mru_msi_driver = {
-+	.probe	= mru_msi_probe,
-+	.driver	= {
-+		.name			= "nxp-mru-msi",
-+		.of_match_table		= mru_msi_of_match,
-+		/* The MSI parent domain cannot be removed once it is in use. */
-+		.suppress_bind_attrs	= true,
-+	},
-+};
-+builtin_platform_driver(mru_msi_driver);
-
++	return 1;
+ }
+ 
+ #ifdef CONFIG_MEMORY_HOTPLUG
 -- 
-2.43.0
-
+2.53.0
 
