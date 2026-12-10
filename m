@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796865267;
-	b=ThXA2xDGVJOVMs/Zqxul7TaIba65NM5PQ/DX0c7EPUTvERqoU/oSe1BsMMcDJYubko+j
-	 rt+QEV3nnYeM6uINhDCprjaDfYrmFeCb2i21D2AL2nFqU5QbpUn23LJ9lYfsTOYby3gx7
-	 X4B/XJWJPi5vMfwNINg2wxKGgDIgwNkpnpm8iH3e5SHMCMdK/yjx3Lk7fDtBw/v9jFbCF
-	 rA/QegC6OlkcKpNq9xWe44IBt6+DME45ZqHC+EoSlnFnZxGjjwQ93yt7XPRW6JchdhoFP
-	 qTRvdhQ8uQ+PhhzH98B4HhvcKJgOkxxaTaZk1AV5RL5Ia1f7GHoB2wFGsqPCaJKifYA==
+	t=1796865273;
+	b=Y6P6QEsTv5F4/EAGuJ3uJ4qsG2uWC8bWWHQ47s236uI4mg9dQC3Xu1LsVop2F5fUGzXm
+	 lFQ6YdQ9naPog121PfNzdLpaRubj5FPz5E+PEggTjO7TTklHn1u6uBd4B9CJp0VyTplPg
+	 9YHp6VHGE1hvzhOL4kY4AqtibJLpzeP0iHnMqNFZQv+nln37HIT8G4PJGZf8CPUJvrpQp
+	 vcTUrNRVzuMmgBc0apLockqJyuCngJZUIyCHnAZIMq7ipV/guZw4YswuK4WqTudiucnlF
+	 5Crkf5hep+gs0YE/0+MFw/GPUCHwdThmut/TlQifd0j8XgtUk3t+HGxuI6ncylOpsOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796865267;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=avdzv71Ujg9qrh9edxEUkzL7G7VaBnTygIPCnU/ou2I=;
-	b=gu6XlHBWUJn8PIVLa298TD1keita8/W5y0BAM3sYoy9KaAiHQePylqKU8d7bbcQKSTT/
-	 EdVycnnuIF4xGQSsj7ZbVCzuuC4UssoV/Pa57rsJXO935kb4ug1Q3xdoH52glfWyNjtcc
-	 YgqN6KdDxscvzKoNA8JfHfVkUW6wp2QwdQHyOycF9Kk5Z/sKYbQ+yaRPqa/fCetw5eBno
-	 KwaBWWame9RYEVWSyvdIHkHsYhgIlFCexuoA8suuozy8YB6nP9FScAgRppjjhVIpMC3rx
-	 eX23wPxI9DwBaWQPMMHhMttE/wMrP/ubD92qSWQRCEqwWhr7on/XgTpUAgXq2xPu1lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796865273;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=siAY2J+lpMWuW7UVIsAWZzWauwItuOEbsqwLB8k21sw=;
+	b=CYVS8VszXGThekQJMFmHEVdmDq/mAEvVYV6CEUpU2M6vLeQyAM6Qydc9PlwGsL9SewBP
+	 qhIRzR6bySWpy9M7AMBV7OcatodZOMNllu7aMOhcTjpgGT60f/FqsNu69BqCOCylDAYrH
+	 nFfzsAP3/nK8CZ0pG+L5aWHW2OsqjZqir50BzP+7tbmTm495Ymu7aEtIQq/oRcVR5ino+
+	 onydJ8E9/3hP5tRRVCcPjNmnmOqNTOjED3f1RrI+J/6IHY+dEw12CUjQTQOtTqBbiUKNf
+	 9DXaFm+jHd8vOo5FME5552WlZvyURxQvOj1+m2d1e9ryDYCc1mNixXiNsmYfqgbTtvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=l8EClCQU;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzMn4VUm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 081B5606A329;
-	Thu, 10 Dec 2026 01:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 081B5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D02606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=l8EClCQU
-Received: from omf03.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id BFEB2A81A2;
-	Thu, 10 Dec 2026 01:14:18 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf03.hostedemail.com (Postfix) with ESMTPA id E0DDC6000A;
-	Thu, 10 Dec 2026 01:14:16 +0000 (UTC)
-Date: Wed, 9 Dec 2026 20:14:15 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Antoine Tenart
- <atenart@kernel.org>, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/probes: Guard kprobe and fprobe dispatchers
- with tracepoint_srcu
-Message-ID: <20261209201353.4ad17d2d@robin>
-In-Reply-To: <undine-1796862658715462113-d5ba0c2ab76b1139@undined.local>
-References: <20261204161150.21170-1-mhiramat@kernel.org>
-	<undine-1796462574527977604-0da2a90da49a73cd@undined.local>
-	<20261209143108.6bb9688c@gandalf.local.home>
-	<undine-1796862658715462113-d5ba0c2ab76b1139@undined.local>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzMn4VUm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C648F1F00A13
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:14:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796865272;
+	bh=siAY2J+lpMWuW7UVIsAWZzWauwItuOEbsqwLB8k21sw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=TzMn4VUmARU/YF5vc9ViMv3PH5PAdmxGK/kkbr4BXGH2b+PhNq7s8LUf/t/U/3/sL
+	 rEYTxPNI5Glxciaajgj6fMQyjNmVbHLvA990IKUD6KnjPZYwOQAm0MxbLQfipUCjlN
+	 l7OR3XzSAnFV79qcUhEjSg8Dt60dcouloOezcPj74v6Jg52M/+78xhYK1Ewm431z8O
+	 GRDF8MPlHho4PWoRNuu+IS2C6XcqYnTgcs7/NojsyJmjNzhiz/CUH24aa9I7Tao4M2
+	 mdKaXxzHhzS/65s0hnzXRMWUjo4OdJVjniCxiN3r5nnll8mhgDovn8ZTqTOGcZqYiu
+	 KwBJICUu9HWeQ==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55410acdb0so211885366b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 17:14:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHxlaBu8P/cL+VNfMhvyn0R/Ii1EbSs16U3EBWyj8lyJUc/hRIS5M0Zb13rUMfuR7aumfq3VE23EoGmllA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBsNL5Re3wUzzlEdtNfeWpjc9WMp/5iMe0FAReOVo65LVB0htm
+	8fYd9w+th0PGlE8PyoVOEat6KB+SwT2Mn+1fH0uQHVcfBkGJdLBqy7YOWxeuZvEihj8PIyNV2uS
+	GYylmRNMkGFdZZjF8QeXmbgKVJn254jk=
+X-Received: by 2002:a17:907:809:b0:c55:678c:5cf0 with SMTP id
+ a640c23a62f3a-c5595f7ab13mr353687766b.13.1796865271724; Wed, 09 Dec 2026
+ 17:14:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,45 +59,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: E0DDC6000A
-X-Stat-Signature: qw75hrukgtj4hi8b1dt9ro14pq6mzp57
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19+q55rBDorvJY1eQQqBDQxk1L83mWOvUA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=avdzv71Ujg9qrh9edxEUkzL7G7VaBnTygIPCnU/ou2I=; b=l8EClCQU5dPhmDs6slKpj63h3C45OHSvl0QE6qCfpCcHR2lQfeunJ/x7+sGPEVyh4us5Aoi9iNzzauexinLZipc4lvjwSCw4dv+wmTR7CVAI9gNiD8gr8tedJKEA0eaLXpFdrkecDmoUQnUwrSapCDT70ueETYxie6hfolyswE0=
-X-HE-Tag: 1796865256-945409
-X-HE-Meta: U2FsdGVkX18FiD6YHfTqKEu45K/3rE0Emv6g0Rpt9bSSUHbVSz+3kXxqtCQAZJg+7FWrdIqRjOWgsXkQfndcZIn8g+ksiM9RTz4JgFcaZZBOmrFVgIvxwS4MLzgNATzdrfKsRy5qmL/McZu5izLBsQ3HHjN12nFopT6heXwQV9YnrAqM3WpKutBLrBXFdvY9jx0LljJCFBiwseMViB/nMGnJQN1p1kjDQXw+uIepumDrkarc6DEYXxYD12u6DuwikhBuLdR4NKXJYbPwIRkZpJ7UBYdsY6au1dUdu0mvN+CHATvBhf7FXNGvYVhGp/eXsvczMoarkRi2cgUsNQ2YyHxWzbbfv0alsUF1CqdXxh4hD4gAWzyYt6Ts00BGT8b/jdNS9Y9K1jQn+u7YdR2LgQ==
+References: <20261209194716.661271-1-yosry@kernel.org> <CAKEwX=PTbwv=FKpK9PtWvez+YVnyeMN+xKyL9dxse4dQUx-ohA@mail.gmail.com>
+ <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
+In-Reply-To: <CAO9r8zNU4MUPqzn4nGMmFaTTR=DuX01_yQwQX2q=-5SAf3L2pg@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 9 Dec 2026 17:14:19 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNAbRFTsjX1gtBmD6CAnM1a1i2V8jSSF=E-unbhOt3=MQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pNm-fN9VQbIa7TMb-JPujRcIlygrFapww-KD0EsbsChY3-E3TPDsXVGN4
+Message-ID: <CAO9r8zNAbRFTsjX1gtBmD6CAnM1a1i2V8jSSF=E-unbhOt3=MQ@mail.gmail.com>
+Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Chris Mason <mason@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 10 Dec 2026 09:30:58 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrote=
+:
+>
+> On Wed, Dec 9, 2026 at 4:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrot=
+e:
+> >
+> > On Thu, Dec 10, 2026 at 2:47=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> =
+wrote:
+> >
+> > (+Alex, who did a lot of solid work on zswap shrinker these days).
+> >
+> > >
+> > > Zswap writeback allocates a folio in the swap cache, decompresses the
+> > > previously stored page into it, and then writes it out to the backing
+> > > swap device. The allocated folio is charged to the memory cgroup that
+> > > the page was originally swapped out from.
+> > >
+> > > As the folio allocation uses GFP_KERNEL, the allocation can trigger t=
+he
+> > > OOM killer if reclaim fails. This could lead to an idle cgroup gettin=
+g
+> > > an OOM kill somewhat randomly due to a task in a different cgroup
+> > > invoking zswap writeback. This is possible in the limit-based writeba=
+ck
+> > > worker as well as non-reclaim shrinker paths like drop_caches, which
+> > > unlike normal reclaim do not run with PF_MEMALLOC and therefore do no=
+t
+> > > force the cgroup charge.
+> > >
+> > > Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
+> > > writeback path, similar to readahead_gfp_mask(), to avoid invoking th=
+e
+> > > OOM killer. To avoid the LRU walk hammering on memory cgroups that hi=
+t
+> > > their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk=
+ on
+> > > -ENOMEM.
+> > >
+> > > zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zsw=
+ap
+> > > entry was already invalidated, which would unnecessarily halt the LRU
+> > > walk. Return -ENOENT instead.
+> > >
+> > > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instanti=
+ation")
+> > > Cc: stable@vger.kernel.org
+> > > Reported-by: Chris Mason <mason@kernel.org>
+> > > Suggested-by: Nhat Pham <nphamcs@gmail.com>
+> > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> >
+> > Mostly LGTM. I wonder though, if we should only change this kernel
+> > flag for the background shrinker. The other zswap writeback mechanisms
+> > already happen in PF_MEMALLOC context and would not get OOMs here?
+>
+> I don't think it matters much. For memcg charging, PF_MEMALLOC is
+> checked before __GFP_NORETRY anyway.
+>
+> In the page allocator, the only difference I can spot is this:
+>
+>           /* Caller is not willing to reclaim, we can't balance anything =
+*/
+>           if (!can_direct_reclaim) {
+>                   /*
+>                    * Reclaim/compaction cannot run, so defrag_mode's stra=
+tegy
+>                    * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. A=
+llow
+>                    * fallbacks rather than failing the allocation outrigh=
+t.
+>                    * Not for __GFP_NORETRY: those have a cheap lower orde=
+r
+>                    * fallback, so failing beats fragmenting.
+>                    */
+>                   if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+>                       !(gfp_mask & __GFP_NORETRY) &&
+>                       (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+>                           alloc_flags &=3D ~ALLOC_NOFRAGMENT;
+>                           goto retry;
+>                   }
+>                   goto nopage;
+>           }
+>
+> Here, the difference would be that writeback allocations will no
+> longer clear ALLOC_NOFRAGMENT in some cases and won't allow fallbacks.
+> So if the memory is fragmented we'll prefer failing the zswap shrinker
+> than fragmenting memory further (e.g. by falling back to a movable
+> block). Practically, since the allocation has access to reserves, I
+> don't think a fallback would actually be needed.
 
-> On Wed, 9 Dec 2026 14:31:08 -0500, Steven Rostedt <steven@rostedt.org> wrote:
-> > On Sat, 05 Dec 2026 18:22:54 +0900
-> > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-> >   
-> > > Hi Steve,
-> > > 
-> > > Since this patch depends on the fixes in tracing/fixes branch: 
-> > >   
-> > > >    https://lore.kernel.org/all/20261201155010.3f9d268d@gandalf.local.home/
-> > > >    https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org    
-> > > 
-> > > I think this should also be picked with those in the same branch.  
-> > 
-> > Hmm, this patch doesn't apply cleanly to the fixes branch (which has also
-> > been pulled into Linus's tree). Can you rebase off of v7.4-rc6?  
-> 
-> Hi Steve,
-> 
-> Let me confirm, did you apply Antoine's patch at first?
-> 
-> https://lore.kernel.org/r/20261202162333.168965-1-atenart@kernel.org  
-> 
-> This patch depends on it.
-> 
+Actually, can_direct_reclaim should be true here, so even that won't happen=
+.
 
-Ah, no I didn't. Let me apply that now
-
--- Steve
+On Wed, Dec 9, 2026 at 4:24=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wrote=
+:
+>
+> On Wed, Dec 9, 2026 at 4:06=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrot=
+e:
+> >
+> > On Thu, Dec 10, 2026 at 2:47=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> =
+wrote:
+> >
+> > (+Alex, who did a lot of solid work on zswap shrinker these days).
+> >
+> > >
+> > > Zswap writeback allocates a folio in the swap cache, decompresses the
+> > > previously stored page into it, and then writes it out to the backing
+> > > swap device. The allocated folio is charged to the memory cgroup that
+> > > the page was originally swapped out from.
+> > >
+> > > As the folio allocation uses GFP_KERNEL, the allocation can trigger t=
+he
+> > > OOM killer if reclaim fails. This could lead to an idle cgroup gettin=
+g
+> > > an OOM kill somewhat randomly due to a task in a different cgroup
+> > > invoking zswap writeback. This is possible in the limit-based writeba=
+ck
+> > > worker as well as non-reclaim shrinker paths like drop_caches, which
+> > > unlike normal reclaim do not run with PF_MEMALLOC and therefore do no=
+t
+> > > force the cgroup charge.
+> > >
+> > > Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the
+> > > writeback path, similar to readahead_gfp_mask(), to avoid invoking th=
+e
+> > > OOM killer. To avoid the LRU walk hammering on memory cgroups that hi=
+t
+> > > their limits, return LRU_STOP from shrink_memcg_cb() to stop the walk=
+ on
+> > > -ENOMEM.
+> > >
+> > > zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zsw=
+ap
+> > > entry was already invalidated, which would unnecessarily halt the LRU
+> > > walk. Return -ENOENT instead.
+> > >
+> > > Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instanti=
+ation")
+> > > Cc: stable@vger.kernel.org
+> > > Reported-by: Chris Mason <mason@kernel.org>
+> > > Suggested-by: Nhat Pham <nphamcs@gmail.com>
+> > > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> >
+> > Mostly LGTM. I wonder though, if we should only change this kernel
+> > flag for the background shrinker. The other zswap writeback mechanisms
+> > already happen in PF_MEMALLOC context and would not get OOMs here?
+>
+> I don't think it matters much. For memcg charging, PF_MEMALLOC is
+> checked before __GFP_NORETRY anyway.
+>
+> In the page allocator, the only difference I can spot is this:
+>
+>           /* Caller is not willing to reclaim, we can't balance anything =
+*/
+>           if (!can_direct_reclaim) {
+>                   /*
+>                    * Reclaim/compaction cannot run, so defrag_mode's stra=
+tegy
+>                    * of enforcing ALLOC_NOFRAGMENT cannot be fulfilled. A=
+llow
+>                    * fallbacks rather than failing the allocation outrigh=
+t.
+>                    * Not for __GFP_NORETRY: those have a cheap lower orde=
+r
+>                    * fallback, so failing beats fragmenting.
+>                    */
+>                   if (defrag_mode && (alloc_flags & ALLOC_NOFRAGMENT) &&
+>                       !(gfp_mask & __GFP_NORETRY) &&
+>                       (gfp_mask & __GFP_KSWAPD_RECLAIM)) {
+>                           alloc_flags &=3D ~ALLOC_NOFRAGMENT;
+>                           goto retry;
+>                   }
+>                   goto nopage;
+>           }
+>
+> Here, the difference would be that writeback allocations will no
+> longer clear ALLOC_NOFRAGMENT in some cases and won't allow fallbacks.
+> So if the memory is fragmented we'll prefer failing the zswap shrinker
+> than fragmenting memory further (e.g. by falling back to a movable
+> block). Practically, since the allocation has access to reserves, I
+> don't think a fallback would actually be needed.
+>
+> >
+> > (Might actually ended up being positive for performance, who knows -
+> > just trying to reduce blast radius for safety's sake).
