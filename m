@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796879243;
-	b=YuFpK+evg3mqQiK1lx6webhyiQhgT0Fw57B/4ixjbgJTEb19u+GXnXvi0bIhnJ7TRep7
-	 PKZFojZGwfF+w0Kx8mco0TY11eCYWfapgkog9A3wldGNXJxu00jptsCZ7A15hKCD3F1Op
-	 +nebsudyhr64WSYqMf6HiZp0Sp24BOSZHP32zDL/sX9OJt7x9Aw9fCp5+6KraqBskTfYq
-	 vfHEqbReFGfKulLh8I7gvR0bmnQRYwdn3l5DOTxp1Qb6CsqErmNFcdqPK8NdxsAchplqM
-	 a0CKpHBU4hSQ03uWnjrltTiCUGlShD/dGeaTNxBxc27wNRmEs7ITDL1XyCMJarr7pUw==
+	t=1796879376;
+	b=cHA7VbOrz5PM8CpyDd6XjVXhGIGJvcPCc2OqxDGLbYuz9ZiRNs/nqlA692+9vm3xCeNB
+	 sj1bP+7XvB6AcblkrifxxVDljVd87c0p9WY8z4cWndvH1g63qvUI0gzfn4setPR0W5cpy
+	 od3h87VhE0UsqbL3sJQYBsAAn9rPGgx/mokHxxNAiW/G3or5izquPsh0Znc55qd4f9Haw
+	 XZHVJ1jgnZxK+frw/3amPvj5dm5yLrQc+WhXBty1osTh+vj8IkrCUAC8jFY30vXL+HxLl
+	 cpatY11td45wo///fP81C+ra2Ax0vJACWNk91K74ElWEcizOrZywhOtn91d8NhffbqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796879243;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TjPuPfJxcUuwwPPAuRFVKCHBiZUhVrxYn0M3Y3NQm5I=;
-	b=kjSKVlyK0AnnMvXOqz28aNNuXSI9KsTVftr083TnnegEBQqPddKaspHcT8oHEG8wEd/5
-	 zKDVt7BASVV/TynxlFMvltohYLO+ulf0Xr1wsEsXV9106273L4Za+rWFqTiCvx9QL3R4c
-	 UWLeIQJ6LdaX+XOcBZdBEXLEw32OzAvG1PqkJ8vp2memP7uxs8raG0hudCth0owPqHU5c
-	 ayXE+JDNigOLjbPrsL/wDxF7ZZGSVZIZcX5za3s27cUxLImCAJaP84XWSTUUV5hG43LhU
-	 I0nehaV0a8fULh3yMzcRq23zXNqiGLP8MKPMa2vKpvS0bL4yd9+Qu9BmTd3LjNSrqng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796879376;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=8b/RFqwgTjYXz+u2HO9qNfIKDDFZT8cmf4R2Vt23hTU=;
+	b=nHea7XzpJb33DA61fLpCiPZISzzWyNYQrJV6CZQ7eRoIU7UzNZhysaPQBWtoeorcrJgR
+	 8OTMGojL9SobCIZ/4WD4B1ys+lgd+k7ixx4mOW1xsZ9wvno+Yfp0u7XmvAwYXbjIMiOob
+	 K6wvJNqSucSDqPXW9fKlyEKNTkwlmC66v+oWqcucQ1kj6qrFYoDwQdKJLHqIuqwQx5j76
+	 Jb2Wf5eM8nBzaUOLTUUcDNrdmwgQMuxkfb/a2Lf5LJQ+BPTnyqOHrlutqK9ULW+Vk3YSU
+	 ajWPl9BUi7wfpNv8iaNwkrkx5BngCh6gll/Mn63cPw6wkaGI593lxlWYGeJqG6t304Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyEytLfl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fv8VHFAd;
+	arc=none smtp.remote-ip=95.215.58.180
+Received: from mta1.migadu.com (out-180.mta1.migadu.com [95.215.58.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5144D606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:07:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B865606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B865606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyEytLfl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0E21F00A06
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:07:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796879243;
-	bh=TjPuPfJxcUuwwPPAuRFVKCHBiZUhVrxYn0M3Y3NQm5I=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PyEytLflUNle3WeEgjG1rO6q3GYWH/xLwZ//lnzLX2+t4jQYk1q8KcvqukXMqnL6y
-	 8fW9PvygSozrfeUsDzSXZkm9RwIUIMWqLaDW53VEN9zRqBwtsyTJfnd+N0sMK8zkHO
-	 yXAxqtPNaYs6gHxjRMSaoL/bzfc+jQxj2XdEf469wcYxDr0oIKFGi4frRSlSKWCphm
-	 ZUSHio8/3rO7OW+jNMtKryVZQzyTrB7uiGRi5PNVoByby39GXMCIjPG4q0mskC2G15
-	 tuQocuu2BOFND5qrWjDLlIhsGfJ686SDlcvASB0LMqing9npwXWfzj1lrzw47bAC8+
-	 OO851WUGFQVpQ==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c52640e8b95so52046966b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:07:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGH07HSYV+ylFCFPjQZr3RsSJ3n24DfqDE19dcrc2NfhOarDpSZdDSYCtbChlbuNcWbs4Y1m6XLpkG5U6o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIuSK0urv08EtHqlxdtfIO1K6ILliaz5aPJnaoQLZtzbnyhMn+
-	ay72LnhcERVr5aF4coCrsylSVQt0Dt5oJDn7nuXwRXbJhBrlspiyByUIiCdw8+V1EAZIIB/gymJ
-	ETKI08kGTnMKV8Opb1FSbuWrisS+GgZI=
-X-Received: by 2002:a17:906:1710:b0:c55:4ffb:cd9c with SMTP id
- a640c23a62f3a-c55961e4f52mr327922866b.29.1796879241846; Wed, 09 Dec 2026
- 21:07:21 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fv8VHFAd
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fWX6sz+QJWk/pcFDpCGKiwY1dOHHvZ10g8wsIl5PXto=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796879372; v=1; x=1797484172;
+ b=fv8VHFAdoFKeMcuUOlXuL2HBzESGhQsK/r9ZLIQ439JzxlkOVNSxJSVrcZQrzbEZT6O01XH0
+ H+WfGHCslN7iLBwQ6AnnHkE8seeazB6K3vxsTIcz/KUUDujYQM0ANpeWkWuTdV9xLNfVOOPPKHI
+ /dqwi2c8Y4NWfXXrKNVlQRns=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dc439e731878b074;
+	Thu, 10 Dec 2026 05:09:32 +0000
+X-Mizu-Trace-ID: dc439e731878b074
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,99 +57,169 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261207102129.29681-1-yangtiezhu@loongson.cn>
-In-Reply-To: <20261207102129.29681-1-yangtiezhu@loongson.cn>
-From: Huacai Chen <chenhuacai@kernel.org>
-Date: Thu, 10 Dec 2026 13:07:13 +0800
-X-Gmail-Original-Message-ID: <CAAhV-H7NA=-bdQUjRwqpX+H0J1qi2yOcbrzqiWBh98-1crt3iw@mail.gmail.com>
-X-Gm-Features: Aa3M54rIgSm-rr5MK6SiIwerhEzRcfTCckNX9s4dh2eksBkbOVwdyUXoTvlTffo
-Message-ID: <CAAhV-H7NA=-bdQUjRwqpX+H0J1qi2yOcbrzqiWBh98-1crt3iw@mail.gmail.com>
-Subject: Re: [PATCH v1] LoongArch: Make ARCH_STRICT_ALIGN configurable without EXPERT
-To: Tiezhu Yang <yangtiezhu@loongson.cn>
-Cc: Xi Ruoyao <xry111@xry111.site>, loongarch@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
+ re-enable HVO on s390
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
+Date: Thu, 10 Dec 2026 13:09:15 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Heiko Carstens <hca@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ "Liam R . Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org,
+ linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 Content-Transfer-Encoding: quoted-printable
-
-Hi, all,
-
-First of all, as I said again and again, don't mix kernel default
-config and distribution configs. Distributions are free to remove
-strict align if it is supposed to run on UAL-capable platforms only,
-but kernel default config should keep single kernel image rules. As a
-kernel developer, you may meet any kinds of machines, a bootable
-kernel is very important.
+Message-Id: <2BF29C19-1EA1-4C90-90AD-7861494F29CA@linux.dev>
+References: <20261208133219.1559914-1-hca@linux.ibm.com>
+ <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
+ <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
+ <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
+To: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
 
-On Mon, Dec 7, 2026 at 6:21=E2=80=AFPM Tiezhu Yang <yangtiezhu@loongson.cn>=
- wrote:
->
-> Currently, the prompt of CONFIG_ARCH_STRICT_ALIGN depends on
-> CONFIG_EXPERT, which implies that ARCH_STRICT_ALIGN is only
-> for expert users.
->
-> However, most modern mainstream Loongson processors natively
-> support unaligned memory accesses in hardware, making this
-> strict alignment requirement unnecessary on these platforms.
 
-Even if 99.99% processors are UAL-capable, a single bootable kernel
-binary is still the most important thing.
+> On Dec 10, 2026, at 12:00, Luiz Capitulino (Red Hat) =
+<luiz.capitulino@linux.dev> wrote:
+>=20
+>=20
+>=20
+> On 12/9/26 9:27 PM, Muchun Song wrote:
+>>> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) =
+<luiz.capitulino@linux.dev> wrote:
+>>>=20
+>>>=20
+>>>=20
+>>> On 12/8/26 8:32 AM, Heiko Carstens wrote:
+>>>> Commit 64e2f60f355e ("s390: Disable =
+ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
+>>>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the =
+generic
+>>>> HVO code performs live valid-to-valid kernel page table entry =
+replacements
+>>>> using plain stores via pmd_populate_kernel() and set_pte_at().
+>>>> On s390, modifying a live valid translation entry directly into =
+another
+>>>> valid entry via plain stores violates architecture rules and leads =
+to
+>>>> stale TLB entries, translation errors, and crashes.
+>>>> This series introduces overridable architecture hooks for live page =
+table
+>>>> replacements in the generic HVO code, reuses the existing =
+set_memory()
+>>>> primitives for s390 kernel page table updates, and re-enables HVO.
+>>>> Side note: the second patch is identical (except for context diff) =
+to
+>>>> [1], since it is also required for other page table updates in =
+kernel
+>>>> address space.
+>>>=20
+>>> It seems you might need to do changes according to Muchun's review, =
+but
+>>> I went ahead and did some testing given the work we did for
+>>> 64e2f60f355e.
+>>>=20
+>>> I tested the following on a small s390 KVM guest:
+>>>=20
+>>> - MM selftests with HVO disabled
+>>> - MM selftests with HVO enabled
+>>> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
+>>>=20
+>>> The original reproducer for 64e2f60f355e was running the hugetlb
+>>> selftests with HVO enabled in a similar guest so that's covered.
+>>>=20
+>>> All tests passed. I'm getting the WARNINGs below while running =
+selftests but
+>>> this is also reproducible without your patches so:
+>>>=20
+>>> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
+>> I guess you only test HVO at runtime, right?
+>=20
+> You're right.
+>=20
+>> What if you configure
+>> hugetlb_free_vmemmap=3Don hugepagesz=3D2G hugepages=3D1
+>> in the cmdline? Did you test this scenario?
+>=20
+> I hadn't test it. I see the Sashiko review now. So, I tried this now =
+and
+> voila:
 
->
-> Removing the CONFIG_EXPERT condition makes ARCH_STRICT_ALIGN
-> a regular configurable option, which will always be visible
-> when running "make menuconfig" even if CONFIG_EXPERT is not
-> set, allowing normal users to disable it for smaller kernel
-> size and better performance.
-As Arnd said before, CONFIG_EXPERT means "you should really know what
-you are doing", which implies that if a user build a unbootable
-kernel, that is his/her own responsibility. But if you remove the
-EXPERT dependency, then an unbootable kernel is the kernel
-developer/maintainer's responsibility.
+I have a few local commits to convert S390 to use the generic vmemmap =
+population
+path. This might solve the problem. Would you be willing to help test =
+it?
 
-Performance is a goal of distribution configs, but not a goal of
-kernel default config.
+Thanks.
+
+>=20
+> [    0.272986] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted =
+7.4.0-rc6.hvo+ #4 PREEMPT(full)
+> [    0.272989] Hardware name: IBM 3931 LA1 400 (KVM/Linux)
+> [    0.272991] Krnl PSW : 0704c00180000000 00000308a2fad132 =
+(__hugetlb_vmemmap_optimize_folios+0xd2/0x200)
+> [    0.272997]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 =
+CC:0 PM:0 RI:0 EA:3
+> [    0.273000] Krnl GPRS: 0000000000000001 0000000000000000 =
+0000000000000000 00000308a3f4e920
+> [    0.273002]            c010fff03e9be350 ffffffffffffff00 =
+0000030800000040 0000000000000001
+> [    0.273004]            0000027e00000002 00000288a2a03c20 =
+00000308a42f4b08 c010fff03e9be348
+> [    0.273005]            00000000802a9600 00000308a4022270 =
+00000308a2fad114 00000288a2a03a78
+> [    0.273010] Krnl Code:
+> [    0.273014]            00000308a2fad120: e3b04ff8ff71 lay =
+%r11,-8(%r4)
+> [    0.273016]            00000308a2fad126: ec9400298064 cgrj =
+%r9,%r4,8,00000308a2fad178
+> [    0.273018]            00000308a2fad12c: ec78ffd2007c cgij =
+%r7,0,8,00000308a2fad0d0
+> [    0.273020]   PGM+PSW >00000308a2fad132: 9110b02f     tm =
+47(%r11),16
+> [    0.273022]            00000308a2fad136: a7e4ffcd     brc =
+14,00000308a2fad0d0
+> [    0.273024]            00000308a2fad13a: 5810a020     l =
+%r1,32(%r10)
+> [    0.273026]            00000308a2fad13e: e300b0000004 lg =
+%r0,0(%r11)
+> [    0.273028]            00000308a2fad144: eb56100000df sllk =
+%r5,%r6,0(%r1)
+> [    0.273029] Call Trace:
+> [    0.273030]  [<00000308a2fad132>] =
+__hugetlb_vmemmap_optimize_folios+0xd2/0x200
+> [    0.273033] ([<00000308a2fad114>] =
+__hugetlb_vmemmap_optimize_folios+0xb4/0x200)
+> [    0.273036]  [<00000308a404ceea>] =
+prep_and_add_bootmem_folios+0x2a/0x190
+> [    0.273041]  [<00000308a404dc90>] =
+gather_bootmem_prealloc_node+0x2a0/0x2c8
+> [    0.273044]  [<00000308a404dcea>] =
+gather_bootmem_prealloc_parallel+0x32/0x50
+> [    0.273047]  [<00000308a4043da4>] =
+padata_do_multithreaded+0xac/0x490
+> [    0.273050]  [<00000308a404e904>] =
+hugetlb_bootmem_struct_page_init+0xa4/0xc8
+> [    0.273053]  [<00000308a40472ca>] page_alloc_init_late+0x22/0x328
+> [    0.273055]  [<00000308a4024cbc>] kernel_init_freeable+0x194/0x228
+> [    0.273059]  [<00000308a38208b4>] kernel_init+0x34/0x180
+> [    0.273063]  [<00000308a2b784f8>] __ret_from_fork+0x48/0x1c0
+> [    0.273068]  [<00000308a382dad2>] ret_from_fork+0xa/0x30
+> [    0.273070] Last Breaking-Event-Address:
+> [    0.273071]  [<00000308a2facc26>] vmemmap_remap_range+0x96/0x110
+> [    0.273075] Kernel panic - not syncing: Fatal exception: =
+panic_on_oops
 
 
-Huacai
-
->
-> For example, disabling CONFIG_ARCH_STRICT_ALIGN with 64-bit
-> defconfig reduces the vmlinux text size by ~583 KB (-2.35%)
-> and total size by ~602 KB (-1.17%):
->
->   $ size -G vmlinux.before vmlinux.after
->         text       data        bss      total filename
->     25396168   25552384    1788916   52737468 vmlinux.before
->     24799352   25542121    1779700   52121173 vmlinux.after
->
-> Suggested-by: Xi Ruoyao <xry111@xry111.site>
-> Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
-> ---
-> Previous RFC discussion:
-> https://lore.kernel.org/loongarch/20261205100121.3605-1-yangtiezhu@loongs=
-on.cn/
->
->  arch/loongarch/Kconfig | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-> index b5ed4881d3c0..0ef660594022 100644
-> --- a/arch/loongarch/Kconfig
-> +++ b/arch/loongarch/Kconfig
-> @@ -603,7 +603,7 @@ config ARCH_WRITECOMBINE
->           You can override this setting via writecombine=3Don/off boot pa=
-rameter.
->
->  config ARCH_STRICT_ALIGN
-> -       bool "Enable -mstrict-align to prevent unaligned accesses" if EXP=
-ERT
-> +       bool "Enable -mstrict-align to prevent unaligned accesses"
->         default y
->         help
->           Not all LoongArch cores support h/w unaligned access, we can us=
-e
-> --
-> 2.42.0
->
