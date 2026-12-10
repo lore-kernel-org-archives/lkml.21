@@ -1,120 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925906;
-	b=C/859BoasRP8ZcxANACYAxtls7VV7oSC+jlJO/cuk4AKEwbJNxhZ4gOgr/I4TkwTyYCy
-	 jfXYO1jgrQ47c6Z4NGxH5nmihPnI+yWRDyBh2yCih28sT0Mj9C+NJgh72jc946bVZkdNM
-	 NS0bLDpsXzn4LPlTDoeIyhiyO2B6RnGyR0aLRoyDB7Y6bgLa9TrdhAMwWg2zgV74NUNsB
-	 tKiEtqCJq0Cit25TtUm+gZDK0LIiFM6j8Bid664+vz+CzJjBqYMHuqUKp0cSEx9u/5YOU
-	 /3o150AbxnsHTmfDz/k19vWuxf/j9VIWOyPl2vJA5C1n6P7BgUWmPRNSVbjqSSlUnhw==
+	t=1796925907;
+	b=GaHBTRoRjVqkVdOgw7DWr6xtDqz3ufafAmByJ7WMTVqE4oKCQ/oplmKdFTKlHWI9dvGP
+	 8/rMSKyIKAKdqBVK1h8HiGYv0937DoNNp38LT3kvi2gTUqK5KfsTNvcVNPzI3bh0dvm1/
+	 kd60gQB2gY81v/98YWHn8cK1WLFVBr0elWxE3OuiywhO5iEMA4ywPNpfJP/p0Wh0dHh1x
+	 C7vdCFTWNn9bTA1kcVanjvU8H+ZSIGFhNBagq7EKpRz+lMLe1uXqBgXvaeOviMIVcTxtc
+	 IjSQu8UqbMNcuXAw4R/+lolLH6Hl8UcVdJCS++gqPEWZQKpEPjAuXpdRnlIrDy90/aw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925906;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-	b=zO+fYNGJX8boKYmITsyg11hHZKFLLEBT87eb22RgqIEWAUuzg0Yx8coLN4RtRsLreuld
-	 h/djuRpOm8pzqCUH+G0ZngjcSDWsUBxmQr4RyYyTi8U5ShQ79vMfdkkkLQadbk90vcYCH
-	 YUVyDJA/XhW6dVrtVn5FJIs/7kTQRcbHX+rnqKxqqkj/cm7IUP42EekmqCKygRUD61ySw
-	 cVFXBcm/BsTair5Uxo7hIhy/MSsj/aTMigpDyH1/8mblxXVJTh2d4b0gs9vLl+gxlr3/1
-	 EcTzB2u3OWIPAsmnPdsaobRdjXkjbGixNRkJAWt+XlfRzgZIsK9OPQDWJSOG+M3g5Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925907;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=n6LhNkCIyZtep9ozHbkLvrHi7YyXHMVwcAktUqtBAzY=;
+	b=C9E5z848RJHK3zJoCr6Xegnwr8rsbYMoXDiZM7pwilcfCEuncbb7lnd++Oo/VJZ98Tmm
+	 H6h6m5kg49Kr34GCOAjoFlzCP3RB0gMSIjUcI5Bz23FIvhCz0r2FMxJfucU4Kv68Ej4ye
+	 9oo/PKtL4TcKOGsSfZw37hmLmzdgjYQElDU/n8H9tYHZBpOAtfc9oSfhlNOnUIva6XtrB
+	 TM5G6joTmpDwbxSRJQRJF4WpEvrLxQ9RQm6gnIxLwxrtMhilOHAFeooZE2/Cy9iW6GkFA
+	 sMI4onxCjhFlzhMh/ZVLvxAcGYBB45CzyS47jdvFtzTet7qLTURQtya4ui1D1SdkItQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G+XRkmNN;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=p6uPlpAH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7B9606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E7B9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F861606A339;
+	Thu, 10 Dec 2026 18:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F861606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G+XRkmNN;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796925904;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-	b=G+XRkmNNZgkKW25NaYKlXQ7aI+j8arAwbKk4IPXV1kuCqMb0H7yRRvcsdPYAlco8rXPVsu
-	2T3CINBmvC9zbtvpI61NZ9VCGNdR1GTR3cHLusx8xC7jLkLnaUG89l6tu9gYRHEEQJ2XgN
-	11Olv/QioQ2BvFbnurWDThxAzRJ2Siw=
-Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
- [209.85.167.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-650-RXFN3Q4SPXq2afdvsFSHHw-1; Thu, 10 Dec 2026 18:05:02 +0000
-X-MC-Unique: RXFN3Q4SPXq2afdvsFSHHw-1
-X-Mimecast-MFC-AGG-ID: RXFN3Q4SPXq2afdvsFSHHw_1796925901
-Received: by mail-lf1-f69.google.com with SMTP id 2adb3069b0e04-5c3a357bbc8so102715e87.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:05:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796925901; cv=none;
-        d=google.com; s=arc-20260327;
-        b=h5h/lkpr2X0vX2nkehB4bC55fxtdkjrYnkiqnRMjY0qM4C34b127Vu1LWaIjEsyA2k
-         Ad7uZqH8PnyRWHIoc4rZrDdFQKYmNtjKZgHShCqeFaykwWgWyHO16RXXIyDEl2wS4A2f
-         6kRR32LvQA6y08X0rnG/d8+A2P3Om/wKpf/Q7Ie0QBlDmB6cQqCz5vrZLO9RrSZwuWlQ
-         4Qbwh4bAn3vacmZqA7pnXWrtpOb+8QRDbYDwbMv+E8g6yUGgLB1DAh2JsEEiiowmvf39
-         v9yR7ZtbZ+1GhzkMVDkXyL/TtyF1NrZf7MpSHaTtyDTFJ4qfIp5SCVOt6t3az9TkjywE
-         gIfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-        fh=uhd+7M+hSALi4ro6HWDmGFMq446uZo9LRW8l7KNDhEY=;
-        b=ItwEym4J5YIOFZVr9KGlX+QQKutat0pf+5zXtFTRzEIZbWkuOqzH+DA6m2EPmq3p+z
-         m1Fkujocj1ftldczAl10DJidK5EQHWp+ez0WyhWUN3LpGXdJibcPskiCG3BmVrJviPT+
-         LEz7yhzP1QJw6FiOzmDfbIsk1SdRrV1QJHO8ZrdA95NK7OH1VcFu5VzygaS/UONU5hgq
-         s0+c9Rv2EUKkJNijggBUp5nrt8xytGABYAVj+3Na9D+8zTTVTY+Y/YNrmj74bxNoez09
-         ihNB7XY5IBnDwTJWbqaxr/5GIkg1A6Oc5kAdBU1FbjCxo6cb5YNIbeGv8QFB9Jweh+xJ
-         2gIw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796925901; x=1797530701; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-        b=sZMW611ybcQGV74mjBsMKPm1XscPtuJxw6l0tPjPG/KxBNZPXbkydYSNsq/rF+SWun
-         V266ktExUcJyyag0aSGPmTa8Vpe5xjHltuNFOjHveOaQa+D2yV6jdwN31JLrTlaL/xZl
-         xpoMltygpaAOnyYhHBiZOjaZo8MYLqdLF1GGi111vpNebeQ+U65WJtjSj3wQ4XBACOVi
-         hBQNwx4Wn3XCHjnMvACBzwZWCk7nvBQDMwcE58UX6+8UkQAftRr2wKdxNcgPmy3tu1/i
-         NLIyYiE1bw/3SKCaJ1b+agh2uG2W46V60pQD3x3lP8yxnFPhLLb/mvCTq8cR5Z8RUfXE
-         P00A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925901; x=1797530701;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
-        b=Van+6e/E55EMi/owKXssKXnimK0Sqbfqds2DVwLsrcF1lMEY5URDRQdPCgRb0e4hjN
-         iculTMv2bh3LEs9l1Fl2RjGAWgHjWg2VepP0Vy9S5c5wZcVqQ+ufZG9uyfgvcpkmEU9z
-         6Bv7mbllxj5mQJAxljvnDFpETWSaHEP2EmnoEWaUryNyTY3FX2IGzF1mLuLvsbeQ8l+K
-         tTyrvLu0U0J9ol6uYlwyDvL3Fy2U1llaV10QZCp6k/pB4zOmk76f2+nO6175PEXFP6Q0
-         P9UGyNL0M9kioOyHuhXMO+ltzX8aBwRGGvG6+VZCmYd5eZ5Fjt+gY1og+iBO/kCFzRc5
-         nf2w==
-X-Forwarded-Encrypted: i=1; AL+hErGCAVP+44D6iIgRpY+zdrzDY3wv6F3Q5yghfXWeAavKWTiUDJ0yw4Nf2Bmh6kgD6xcjqn0MCr1ebaLsL/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAG5vzMKoI91RDddNa1fXMCBydQQWKsSJQrUQ1QBLh+SptbXTW
-	PIX7G50q5A900Rf30XA7po6m/0NQVWrCpv3PmTRUUdUAn9ZZluaydH769CcwN2pUPnXzCYrAZGx
-	lA/OeVItiTVVaizsTgWyg9Kpld7snhjVeu9iQOSIXzdxiclQ+Zl/nuTm5vdNCyiuhtNni/Oxvlv
-	5i6Bw5yseSoRZas8fUWwKq0pg8wYOup7BQnLbi+jdA
-X-Gm-Gg: AZFdTZda3hnp24U6PEIu4nt8nWQse/ggBgckNsnvSnrRf5xa6/NG/dEonAQcTJIN/iv
-	UQLBAhxfEkPydemfcpjxt+eIwDEseyDbg6drPDvITkVEtB0dZu6KMe5SytZFDIII7NR8Zhhz2sm
-	0qL3bUwkvbKAcvEvCEN54wNLmkfmcps5AbXRBJEumUvSgYxEAFLohVKqll
-X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id 2adb3069b0e04-5c5054afc50mr19318e87.2.1796925901179;
-        Thu, 10 Dec 2026 10:05:01 -0800 (PST)
-X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id
- 2adb3069b0e04-5c5054afc50mr19294e87.2.1796925900699; Thu, 10 Dec 2026
- 10:05:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=p6uPlpAH
+ARC-Seal: i=1; a=rsa-sha256; t=1796925847; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=AQoKrp0TTiEKoGTiExvkFiMP3Svhcx8BZjBq9zoNkdWWTH8CAkL5EbxWaREWfm8A/Zi7CE+CJxC2lSf6JD5F9y9bhiC9fRlN+EGZxK4AzdBM5l/stnItaq2FePs2HwWINvXf5iOLHRdnvPqUEPrry1Kj3E+3B2JHg9yp3sS8u/A=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796925847; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=n6LhNkCIyZtep9ozHbkLvrHi7YyXHMVwcAktUqtBAzY=; 
+	b=JtRzcJ7b7XHWeKm2FPtYF5gVMRIXAx1huuWR0nU8kPscoNpH6Kl/annAI1oytjijG5uHAErgzF7B4dar+jZIpEHaodBEGZuuZ63I1GBC4xJNcvRTMXh0igxjbb5swjHKON81C8vqvcxczCpm7hTr7Jq8K8ldhS9neBrLPjgPQBo=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=p6uPlpAHobAmV86SzMS6/7kmXxOPyS78VWFyVxVETiT8hKBr9rnjtl5hKBeGU/xyko+/GcBBWMefWyFcIcbceWCUeRW69WXqfoAQUJ+jaf7tmmeThV7c+30nLTO7AmeJZYbMAaqpUQXH25THNHywRJUKO28uGODh8Qzx8giAHnH8obpeqoXSjbrV5fsMbuwopaHwh9Gp+LS7FRJ2B21Rar4AIDnik8HMXlA76XwDx33vqOK9JEnaUhNGCf6ncvNkxeyWZB3UImxO8NJDD6m/siWrjTxM08GGL55wUo+DXanIUNGCq9JIwzmXPF1Wk/fpBgd11xf+uBg2/a5ih1Q1hg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=n6LhNkCIyZtep9ozHbkLvrHi7YyXHMVwcAktUqtBAzY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796925835434674.3581115815861;
+	Thu, 10 Dec 2026 10:03:55 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Date: Fri, 11 Dec 2026 02:01:15 +0800
+Subject: [PATCH v8 05/15] HID: haptic, multitouch: Check haptic
+ prerequisite properly
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,101 +60,320 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com> <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
-In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
-From: Enric Balletbo i Serra <eballetb@redhat.com>
-Date: Thu, 10 Dec 2026 19:04:48 +0100
-X-Gm-Features: Aa3M54onM4J-Ch9XfvE2RH88sQZuXI_iQE2ss_qn6Icj38s--vjUGfimGYMzl9w
-Message-ID: <CALE0LRsPj=NBapLaDqcX=Uwv8f8zYgGSz+XZy14WFczz9PtHpw@mail.gmail.com>
-Subject: Re: [PATCH v2 6/7] arm64: dts: s32n79-rdb: enable the MRU MSI controller
-To: ghennadi.procopciuc@oss.nxp.com
-Cc: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, echanude@redhat.com, aruizrui@redhat.com, 
-	Radu Rendec <radu@rendec.net>, clizzi@redhat.com, NXP S32 Linux Team <s32@nxp.com>, 
-	linux-kernel@vger.kernel.org, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, imx@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-hid-haptic-kmod-v8-5-5cdd4ade6c42@rong.moe>
+References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
+In-Reply-To: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-Hi Ghennadi,
+The td->is_haptic_touchpad boolean is multiplexed through during the
+probe- and run-time procedures of hid-multitouch. However, the way it
+flips is fragile on faulty devices.
 
-Thank you for your patches.
+MT touchpads have multiple HID_DG_TIPPRESSURE usages, but the value of
+td->is_haptic_touchpad only depends on the last usage, and doesn't check
+if all usages have the same critical annotations. Moreover, if the HID
+device happens to have multiple HID_DG_TOUCHPAD applications, the haptic
+device may be initialized more than once.
 
-On Thu, Dec 10, 2026 at 12:57=E2=80=AFPM Ghennadi Procopciuc via B4 Relay
-<devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org> wrote:
->
-> From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
->
-> Enable the MRU MSI controller and its eight MRU instances on the
-> S32N79-RDB. The board uses them for the MSIs of its NETC endpoints.
->
-> Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Reject annotation mismatches and duplicated HID_DG_TOUCHPAD input
+devices to address the first issue. The annotation mismatch check
+compares unit, logical_minimum, and physical_minimum, as well as the
+force resolution against input_abs_get_res(ABS_MT_PRESSURE), to adhere
+to the previous intent as much as possible.
 
-Tested on S32N79-RDB. I locally enabled the NETC IEP18 node
-(status =3D "okay") to exercise the MRU MSI path end-to-end =E2=80=94 ENETC
-interfaces come up and network traffic flows with interrupts delivered
-through the MRU MSI domain.
+The relevant HID_DG_TOUCHPAD input device are cached when the check is
+passed for the first time. Any check failures override it and gate
+further checks, so the last call to hid_haptic_check_pressure_unit() can
+precisely return the final result.
 
-Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
+Later, hid_haptic_input_configured() continues the initialization only
+if the input device matches the previously chosen one.
 
-> ---
->  arch/arm64/boot/dts/freescale/s32n79-rdb.dts | 36 ++++++++++++++++++++++=
-++++++
->  1 file changed, 36 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts b/arch/arm64/bo=
-ot/dts/freescale/s32n79-rdb.dts
-> index 897ba24ac03a..1a679079c0ed 100644
-> --- a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
-> +++ b/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
-> @@ -47,6 +47,42 @@ &irqsteer_coss {
->         status =3D "okay";
->  };
->
-> +&mru_msi {
-> +       status =3D "okay";
-> +
-> +       mailbox@0 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@40000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@80000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@c0000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@1000000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@1040000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@1080000 {
-> +               status =3D "okay";
-> +       };
-> +
-> +       mailbox@10c0000 {
-> +               status =3D "okay";
-> +       };
-> +};
-> +
->  &uart0 {
->         status =3D "okay";
->  };
->
-> --
-> 2.43.0
->
->
+With these, the td->is_haptic_touchpad flips are no longer fragile: it
+turns true when a HID_DG_TIPPRESSURE usage passes the pressure unit
+check, and flips back to false when a later usage is rejected in
+hid_haptic_check_pressure_unit() or when hid_haptic_input_configured()
+returns non-zero in mt_input_configured(). The MT_CLS check is also
+removed in favor of the prerequisite checks.
+
+At runtime, relevant haptic methods are called only if the event source
+is the same input device as the chosen one.
+
+Fixes: 7939f787f450 ("HID: haptic: move FF initialization into .input_configured()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+Changes in v8:
+- Synchronize the commit message with the v5 changes (thanks Sashiko)
+
+Changes in v6:
+- Fix inverted td->is_haptic_touchpad check (thanks Sashiko)
+
+Changes in v5:
+- Remove the MT_CLS check
+- Prepare for following changes
+  - Return error code in hid_haptic_input_configured()
+  - Return bool in hid_haptic_check_pressure_unit()
+  - Move hid_haptic_input_configured() under hid_haptic_init()
+  - Factor out hid_haptic_check_prerequisites()
+  - Set INPUT_PROP_PRESSUREPAD only for the HID_DG_TOUCHPAD application
+
+Changes in v2:
+- Reject touchpad applications with non-force units (thanks Sashiko)
+- Only call runtime methods if the event source is the same input device
+  as the stored one (ditto)
+---
+ drivers/hid/hid-haptic.c     | 97 ++++++++++++++++++++++++++++++--------------
+ drivers/hid/hid-haptic.h     | 17 ++++++--
+ drivers/hid/hid-multitouch.c | 16 +++-----
+ 3 files changed, 86 insertions(+), 44 deletions(-)
+
+diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
+index 175859e13bf9..3e97af314279 100644
+--- a/drivers/hid/hid-haptic.c
++++ b/drivers/hid/hid-haptic.c
+@@ -6,6 +6,7 @@
+  */
+ 
+ #include <linux/device.h>
++#include <linux/err.h>
+ #include <linux/input/mt.h>
+ #include <linux/module.h>
+ 
+@@ -52,13 +53,38 @@ EXPORT_SYMBOL_GPL(hid_haptic_feature_mapping);
+ bool hid_haptic_check_pressure_unit(struct hid_haptic_device *haptic,
+ 				    struct hid_input *hi, struct hid_field *field)
+ {
+-	if (field->unit == HID_UNIT_GRAM || field->unit == HID_UNIT_NEWTON) {
+-		haptic->force_logical_minimum = field->logical_minimum;
+-		haptic->force_physical_minimum = field->physical_minimum;
+-		haptic->force_resolution = input_abs_get_res(hi->input,
+-							     ABS_MT_PRESSURE);
++	if (IS_ERR(haptic->input_dev))
++		return false;
++
++	/* Don't care, return the cache result. */
++	if (hi->application != HID_DG_TOUCHPAD)
++		return !!haptic->input_dev;
++
++	if (field->unit != HID_UNIT_GRAM && field->unit != HID_UNIT_NEWTON)
++		goto reject;
++
++	if (!haptic->input_dev) {
++		haptic->input_dev = hi->input;
++		haptic->pressure_field = field;
++		haptic->force_resolution = input_abs_get_res(hi->input, ABS_MT_PRESSURE);
+ 		return true;
+ 	}
++
++	if (haptic->input_dev == hi->input &&
++	    haptic->pressure_field->unit == field->unit &&
++	    haptic->pressure_field->logical_minimum == field->logical_minimum &&
++	    haptic->pressure_field->physical_minimum == field->physical_minimum &&
++	    haptic->force_resolution == input_abs_get_res(hi->input, ABS_MT_PRESSURE))
++		return true;
++
++reject:
++	/*
++	 * Reject if:
++	 * - there are multiple input devices with pressure sensors
++	 * - there is any touchpad application with a non-force unit
++	 * - pressure annotations mismatch among HID_DG_TIPPRESSURE usages
++	 */
++	haptic->input_dev = ERR_PTR(-EPROTO);
+ 	return false;
+ }
+ EXPORT_SYMBOL_GPL(hid_haptic_check_pressure_unit);
+@@ -79,31 +105,6 @@ int hid_haptic_input_mapping(struct hid_device *hdev,
+ }
+ EXPORT_SYMBOL_GPL(hid_haptic_input_mapping);
+ 
+-int hid_haptic_input_configured(struct hid_device *hdev,
+-				struct hid_haptic_device *haptic,
+-				struct hid_input *hi)
+-{
+-	int error;
+-
+-	if (hi->application != HID_DG_TOUCHPAD)
+-		return -1;
+-
+-	if (!haptic->auto_trigger_report || !haptic->manual_trigger_report)
+-		return 0;
+-
+-	__set_bit(INPUT_PROP_PRESSUREPAD, hi->input->propbit);
+-
+-	error = hid_haptic_init(hdev, haptic, hi->input);
+-	if (error) {
+-		dev_warn(&hdev->dev, "Cannot allocate haptic for %s\n",
+-			 hdev->name);
+-		return 0;
+-	}
+-
+-	return 1;
+-}
+-EXPORT_SYMBOL_GPL(hid_haptic_input_configured);
+-
+ static void parse_auto_trigger_field(struct hid_haptic_device *haptic,
+ 				     struct hid_field *field)
+ {
+@@ -520,10 +521,46 @@ int hid_haptic_init(struct hid_device *hdev,
+ 	kfree(haptic->hid_usage_map);
+ 	haptic->hid_usage_map = NULL;
+ exit:
++	hid_warn(hdev, "Cannot allocate haptic for %s: %d\n", hdev->name, ret);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(hid_haptic_init);
+ 
++static int hid_haptic_check_prerequisites(struct hid_device *hdev,
++					  struct hid_haptic_device *haptic, struct hid_input *hi)
++{
++	if (!haptic->auto_trigger_report || !haptic->manual_trigger_report)
++		return -ENOENT;
++
++	if (IS_ERR_OR_NULL(haptic->input_dev))
++		return PTR_ERR(haptic->input_dev) ?: -EXDEV;
++
++	if (haptic->input_dev == hi->input)
++		return 0;
++
++	return 1; /* Waiting for the relevant input device. */
++}
++
++int hid_haptic_input_configured(struct hid_device *hdev,
++				struct hid_haptic_device *haptic, struct hid_input *hi)
++{
++	int ret;
++
++	ret = hid_haptic_check_prerequisites(hdev, haptic, hi);
++	if (ret)
++		return ret;
++
++	ret = hid_haptic_init(hdev, haptic, hi->input);
++	if (ret)
++		return ret;
++
++	if (hi->application == HID_DG_TOUCHPAD)
++		__set_bit(INPUT_PROP_PRESSUREPAD, hi->input->propbit);
++
++	return 0;
++}
++EXPORT_SYMBOL_GPL(hid_haptic_input_configured);
++
+ void hid_haptic_pressure_reset(struct hid_haptic_device *haptic)
+ {
+ 	haptic->pressure_sum = 0;
+diff --git a/drivers/hid/hid-haptic.h b/drivers/hid/hid-haptic.h
+index 6332991a7844..e39104f75229 100644
+--- a/drivers/hid/hid-haptic.h
++++ b/drivers/hid/hid-haptic.h
+@@ -33,12 +33,11 @@ struct hid_haptic_device {
+ 	struct mutex auto_trigger_mutex;
+ 	struct workqueue_struct *wq;
+ 	struct hid_report *manual_trigger_report;
++	struct hid_field *pressure_field;
+ 	struct mutex manual_trigger_mutex;
+ 	size_t manual_trigger_report_len;
+ 	int pressed_state;
+ 	s32 pressure_sum;
+-	s32 force_logical_minimum;
+-	s32 force_physical_minimum;
+ 	s32 force_resolution;
+ 	u32 mode;
+ 	u32 default_auto_trigger;
+@@ -55,6 +54,12 @@ struct hid_haptic_device {
+ };
+ 
+ #if IS_ENABLED(CONFIG_HID_HAPTIC)
++static inline bool hid_haptic_connected_to_input(struct hid_haptic_device *haptic,
++						 struct input_dev *input)
++{
++	return haptic->input_dev == input;
++}
++
+ void hid_haptic_feature_mapping(struct hid_device *hdev,
+ 				struct hid_haptic_device *haptic,
+ 				struct hid_field *field, struct hid_usage
+@@ -76,6 +81,12 @@ void hid_haptic_pressure_reset(struct hid_haptic_device *haptic);
+ void hid_haptic_pressure_increase(struct hid_haptic_device *haptic,
+ 				  __s32 pressure);
+ #else
++static inline bool hid_haptic_connected_to_input(struct hid_haptic_device *haptic,
++						 struct input_dev *input)
++{
++	return false;
++}
++
+ static inline
+ void hid_haptic_feature_mapping(struct hid_device *hdev,
+ 				struct hid_haptic_device *haptic,
+@@ -102,7 +113,7 @@ int hid_haptic_input_configured(struct hid_device *hdev,
+ 				struct hid_haptic_device *haptic,
+ 				struct hid_input *hi)
+ {
+-	return 0;
++	return -EOPNOTSUPP;
+ }
+ static inline
+ void hid_haptic_reset(struct hid_device *hdev, struct hid_haptic_device *haptic)
+diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
+index f63d6f6550bd..eaa0b36a9dce 100644
+--- a/drivers/hid/hid-multitouch.c
++++ b/drivers/hid/hid-multitouch.c
+@@ -1085,7 +1085,7 @@ static void mt_sync_frame(struct mt_device *td, struct mt_application *app,
+ 
+ 	app->num_received = 0;
+ 	app->left_button_state = 0;
+-	if (td->is_haptic_touchpad)
++	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
+ 		hid_haptic_pressure_reset(td->haptic);
+ }
+ 
+@@ -1238,7 +1238,7 @@ static int mt_process_slot(struct mt_device *td, struct input_dev *input,
+ 			minor = minor >> 1;
+ 		}
+ 
+-		if (td->is_haptic_touchpad)
++		if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
+ 			hid_haptic_pressure_increase(td->haptic, *slot->p);
+ 
+ 		x = hdev->quirks & HID_QUIRK_X_INVERT ?
+@@ -1441,7 +1441,7 @@ static int mt_touch_input_configured(struct hid_device *hdev,
+ 	if (cls->is_indirect)
+ 		app->mt_flags |= INPUT_MT_POINTER;
+ 
+-	if (td->is_haptic_touchpad)
++	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, input))
+ 		app->mt_flags |= INPUT_MT_TOTAL_FORCE;
+ 
+ 	if (app->quirks & MT_QUIRK_NOT_SEEN_MEANS_UP)
+@@ -1954,14 +1954,8 @@ static int mt_input_configured(struct hid_device *hdev, struct hid_input *hi)
+ 	struct hid_report *report;
+ 	int ret;
+ 
+-	if (td->is_haptic_touchpad && (td->mtclass.name == MT_CLS_WIN_8 ||
+-	    td->mtclass.name == MT_CLS_WIN_8_FORCE_MULTI_INPUT ||
+-	    td->mtclass.name == MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE)) {
+-		if (hid_haptic_input_configured(hdev, td->haptic, hi) == 0)
+-			td->is_haptic_touchpad = false;
+-	} else {
+-		td->is_haptic_touchpad = false;
+-	}
++	if (td->is_haptic_touchpad && hid_haptic_connected_to_input(td->haptic, hi->input))
++		td->is_haptic_touchpad = !hid_haptic_input_configured(hdev, td->haptic, hi);
+ 
+ 	list_for_each_entry(report, &hi->reports, hidinput_list) {
+ 		rdata = mt_find_report_data(td, report);
+
+-- 
+2.55.0
+
