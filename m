@@ -1,54 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.25
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913317;
-	b=JiJj6lY/r5kgxFb/anXMPiSoKSFZOEpdYQsYBEIPDsZObdkiyWHnhSM7EnXCkubR1jMu
-	 cECQuln7mWkItwJkuZVszErnIyThRjiZo4Mu+sDeLDZWU2PwqCN6Y6r7LnhLVGeDbvC0/
-	 O1g6enDI/Pd77oYnnw06lmjWNgPZv6pk9Lqe+Va5ndK79nE6MXyvNzgORXtOh55cbaPnA
-	 UKzEhabxEO/bqZXCxHhtdujSaOJpksRlLWMDl82zVvqcx2yHY2T6jrHm0QVr757c/i9X6
-	 vimorN9AYbnNY/XSXx3zQ4zNL2P8G3YaacGWixNJqRCIT9jN51LH6GJv83Ci/3WDy3Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913317;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tmPV0+pGy0s2Nb/H9rtV3Pqov1b3b9Q3ZGah2XbXnl0=;
-	b=I5+QyhBDRw+w3YEY0xyDCcoI3P8zF4HNxeuyNVb9RyzUCySbMErUJLprhv9fGxaSrao9
-	 bLA2Iy6sP+Hg1dAVw2bciZukx6BLczFt8ay8k3MojOrsO8fuT9237YGDT7YBsr/fEJqYb
-	 hNEAFXzC+mHdzGSwYKmagKZ/UwvNVk+EpyUCzyPLckHiwgM0BInLHzo2B1J549LUH0SQ3
-	 0mk4q/mvG7BmzA4qh62OFUY2Psd3/X+tCMyOs6M5tTzXs5nZUMX5RJUtfKeD8qaTED68X
-	 7QxBE2BRaj6lnNfBMjrOd8+8e04qO21t/84s8EdJFlZgOYLstk4lw5ixaX6iWyOV2Ww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K7nEd8XN;
-	arc=none smtp.remote-ip=95.215.58.25
-Received: from mta1.migadu.com (out-25.mta1.migadu.com [95.215.58.25])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796913354;
+	b=hDi3KTpo3l2aZS4lPhXkaJeL5zi3xUYV/z9s6rmwa7GMVGC97WhoLn2UR5b12eLJO+Nc
+	 Dv2kS+quoTKn0iIHPq6fJag01FrJEd8i3UOkMzlpFcMcHG4XUS95sAbhP2535pKtXulVc
+	 VUsRbjlVkyhV1q8yWyipB8n2DHbUwqw4vPe0KGspIhA6/wQWl67Uw1Ai37wHLEyaPMtEn
+	 cHr2B7cWxN+XsfPoZGKMp4QU+hvmtR3SPsM1/bxTGDrbLNxH15I/Bs8zMiNImbstqyLBq
+	 bs0S40fSaqvcvG1A6+ctYkBAGVuuLxlPkqJBXugKqrSajbqTLvtKKIqmGgNMvL2NzPA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913354;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:X-Developer-Signature:X-Developer-Key:
+	 Content-Transfer-Encoding:Content-Type:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=V+5SphfRrrkB3bqHdX8M6Y40Flz0zVoAqGA3gKRGSEY=;
+	b=WMt47GxQVfBqeQwIDCQZ2VZJUCBZXm+CX5DiDs7WWNykdd2ZmC2QEgqmEc+5P9WwJXYE
+	 eockX8/Ra6UJ4b+rao7K+DMIPHVLngolONz/IWcAvO/0C69MX9ZZMElOoHalkmZ2vPPhz
+	 yr4/S7oHhIA3q1zklRIHwawiWuVvkt1BK+BBakybgZgz0Qm1wjU4khU42CYWlh0iXlX/Y
+	 15Nj6RQdDrUAqucgPUnkMQ9kJAnD4rHbi1ZIrvU5trOUYVzQOgoZIY4Pd0pocIbKaIT4v
+	 FB2wy/vdiNQB/bnpiet/GyoTRXyH95I+C7LJJ7nojf1XES/LE8pm7zSDItaqz2NKhoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e0+5x5Ct;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.6
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012006.outbound.protection.outlook.com [40.107.209.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F90D606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:35:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F90D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E050D606A327;
+	Thu, 10 Dec 2026 14:35:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E050D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=K7nEd8XN
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=+SQ36XyPm9oKIpCvIryq7HZ0+8kjsCSuHmx6IdFVfDQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796913314; v=1; x=1797518114;
- b=K7nEd8XNgAwNB8JQOETJ273BsQuhR9BkAHqtP5cydR9P/4xuUrXpzDRQbCyY0tw7LpSOX0Xl
- dVpClGPBrm/xG/X/f4CrHvZfcEOEn/fA3RQi0TdOt88BAEj2vYXLvCGFee2fGZ0AB9ROTB0Zyty
- WTNKIqF3r2d1yuEInIUWtrcE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7c4bf05960516d10;
-	Thu, 10 Dec 2026 14:35:12 +0000
-X-Mizu-Trace-ID: 7c4bf05960516d10
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <5498601d-f443-47c3-83fa-76fd54e6c362@linux.dev>
-Date: Thu, 10 Dec 2026 09:35:05 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=e0+5x5Ct
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Q0oRNtl+YKnhi1F6avYSRUFQq2j6Cyu3zM9+IuAtlVe4rmYPq1JME95CZUAPOzJwhthpfe3KxrS9yX4uBkmwRocWR4I4Vq1uiHJiRzdXvxZNVUPNLGunw62ilbe7nrTKPBqFUumKPfb30kg9/xVNSOVaPH5gMRygGNffKHJ+QU5ujo9FyjFkkwnMxK0Gr0P7FTaegThhhVAldCjvnyn5/10KxUQThTPDHV/Q+3kHNA1En39z1UsSFb0rBpbg4jYNF9Ao9DPnc+kR6Ot2VYttZWUl2lkG2AmKCLw80hdwKQvUxl5+kmlCdYqJYJBAVv7rb3BO9nD2h14xiz7btBC3hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=V+5SphfRrrkB3bqHdX8M6Y40Flz0zVoAqGA3gKRGSEY=;
+ b=BHUfIBxmLzXcdzRVnwYe9REeY1AQswOqzppxE79sqPSpojx7iLlolDxZeAICjw9xbWtVjGC3HCg8uh6K+cKZ3e4XavfFfS6rK0T0E/Q5lE8LJTQnh0C/R9D/s8Oe7NHy8ltzwdJMM3geO/rg15iSHUoQSpkI8SYUfZEwsgDbz4JNkDyIJ56WvWo2m+fLepsOZJmcKbpNGya1KeqIjmcuGoIGePWSlBBP9DGZPZI07os1iCeinEPFsAfRdPjaKPjRBAX3x5FYxltdvHB81ViB077rMpVVxbTApXpbtebAmORJJ8InnV5jRdhZgDiLozLpbQioR60RPLfeUoeqRJO2qw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=V+5SphfRrrkB3bqHdX8M6Y40Flz0zVoAqGA3gKRGSEY=;
+ b=e0+5x5CtRP4nYyo3PXC/RFUrp+t9sQskyZFxhhuThdGRygIZyuq+PUEEkF7qIh/DiK9RluSSGMazBLMd3dvZyFmX1FOI5IWdLFC4rXalCAYpPNJZH3XvziS2W8MQbeFWZXSf40aFYWqFVkrK/kxSGgLwHWe8PRiS8bE8pI041uQ=
+Received: from MW4PR04CA0301.namprd04.prod.outlook.com (2603:10b6:303:82::6)
+ by IA0PR12MB8301.namprd12.prod.outlook.com (2603:10b6:208:40b::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 14:35:48 +0000
+Received: from BY1PEPF0002695A.namprd05.prod.outlook.com
+ (2603:10b6:303:82:cafe::81) by MW4PR04CA0301.outlook.office365.com
+ (2603:10b6:303:82::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 10 Dec 2026 14:35:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ BY1PEPF0002695A.mail.protection.outlook.com (10.167.244.171) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 14:35:45 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 08:35:36 -0600
+Received: from localhost (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Thu, 10 Dec 2026 08:35:36 -0600
+From: Michal Simek <michal.simek@amd.com>
+To: <linux-kernel@vger.kernel.org>, <monstr@monstr.eu>,
+	<michal.simek@amd.com>, <git@amd.com>
+CC: Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, "Rob
+ Herring" <robh@kernel.org>, Shyam Pandey <radhey.shyam.pandey@amd.com>, "open
+ list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS"
+	<devicetree@vger.kernel.org>, "open list:USB SUBSYSTEM"
+	<linux-usb@vger.kernel.org>
+Subject: [PATCH v2 1/3] dt-bindings: usb: microchip,usb5744: Allow post-init-providers
+Date: Thu, 10 Dec 2026 15:35:03 +0100
+Message-ID: <b109ae63f0213842b299cf29bbbb56757c6a5aa4.1796913299.git.michal.simek@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796913299.git.michal.simek@amd.com>
+References: <cover.1796913299.git.michal.simek@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,131 +115,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] mm/hugetlb_vmemmap: page table replacement hooks /
- re-enable HVO on s390
-To: Muchun Song <muchun.song@linux.dev>
-Cc: Heiko Carstens <hca@linux.ibm.com>,
- Andrew Morton <akpm@linux-foundation.org>, Oscar Salvador
- <osalvador@suse.de>, David Hildenbrand <david@kernel.org>,
- Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
- <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka
- <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261208133219.1559914-1-hca@linux.ibm.com>
- <0dcbc890-80d7-4bc0-9755-97edb0b5d0f4@linux.dev>
- <0A19EE45-36B9-49B4-9040-70049C7286C5@linux.dev>
- <deef034e-c3d7-4e61-8c06-61f1d0dae6a4@linux.dev>
- <2BF29C19-1EA1-4C90-90AD-7861494F29CA@linux.dev>
-Content-Language: en-US
-From: "Luiz Capitulino (Red Hat)" <luiz.capitulino@linux.dev>
-In-Reply-To: <2BF29C19-1EA1-4C90-90AD-7861494F29CA@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=michal.simek@amd.com; h=from:subject:message-id; bh=EDlNzogVoTB0jX3McjEiv1l/Gfwl3dEu1Foge7m0Zn4=; b=owGbwMvMwCG2mv3fB7+vgl8ZT6slMWRL7Vjuz7Bx1+f9+szlt6s+JEgsF1GdalbEenenrWDC/ 99PH21m6ShlYRDjYJAVU2SZzqTjsObbtaViyyPzYeawMoEMYeDiFICJrL7AyHCt3TPPbnX2n73s 3sUZftO/zpWMfM7GL6vvZzFFeWsqMx8jw+xPHr7CfoLTI6L/JZZ9ZA3U1MzJ1n64/FKs8inNorV GjAA=
+X-Developer-Key: i=michal.simek@amd.com; a=openpgp; fpr=67350C9BF5CCEE9B5364356A377C7F21FE3D1F91
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0002695A:EE_|IA0PR12MB8301:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1b7ab466-23dd-4556-622e-08df56cae030
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|1800799024|23010399003|376014|36860700016|11063799006|6133799003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261009223027099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	Itkhc8qn/fDUUV5CF6wavZybQX4FgQg0KsxDSxUQ4kMEHro+xQkpbzG+H+F1rVeVveoI0yRkqNPvxcnIqfAJbg96goV5DtXfu69fhWo0YbDMGpKNxkxkjcIyETzwyxzONqyn4nhBGn5jW3gMfbPiEuOMv/UcU55N5+ObGqnoG20TVaU2OWZRx4W6EgfUn9RbzUAyP1zBTvIm0NXwf9155M8y9NiM86ifUDpoh0J8a3vGvEdTCQ1/7fpfgMdcfr4CECj1hzx9nSioLQvxS1RA6ZEjDhZHtW0xgwF2rUkyDx4XqC9oNDp9XRz5NKW62/oGlN3rFXHmlNVXjxMZ5NuPC82K9GCNWUKUMUQOKnMAucrLC2fuaLM2d4LZhwa5qp4Idni9MNL/4zS8G5TVwYhpr9TRNi/dhnJfwETgxDnsuc4u25Axwr2yZR1U7WralhJgndP4JXtBhKpJTb0egvkCDfJwhJgpZv/eRTv+XJxeHt9RdyqpxbVjKiekZPcuwZ9Ga8ahZMQWFowvcLl8OqI0freEa8v4oBzRNuvQqUoaoB/ApLM1mDrtxgyM7RrLroUzjGEVuGo0jymH8lBj1R6ocd/827SXmld6UAfRT02sufOtwxVcJmhkEIRrD0I58cdGIldEnWP5ZHPtBN/tnHZfVIAi2eGbbh53vdonoOeAmWiIaOTZ0pz2oHPVXizXPXleLaxcUqdVXuqPER8RUW2ruQ==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb08.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(23010399003)(376014)(36860700016)(11063799006)(6133799003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261009223027099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	aTyh6fq972YaIPEBNDjytxBFrH5R9lyt2oLVgrDU0mxGvr44X/2vcTc4E1LxiIF7xj8MLFDnUrGQaO1tnMFaeLkkf0QzkLLxPMspemote/521ajyiODvDdWIxDuG1WTSntkfGgWTpLJLuw65Yj4uL1Mo+i1GpxwqURBPj8aysRwHygV70npGmj0PHZ53IVq1IAUdhdI+kolcBUpYM0iF0hSahYESMxxUBl1IzE0vbmhAruVX6fE74pjmYZdRa4ZeLwvK+KtV4mJY4qPR/aoBe72QgQFiH68Be5Wc893kBUZbvL3Gz3FcNyq9TxdGp7dtlhW33rwOqwaCtH7wTSEnNErFGkEa0o9OBPkze5at+7fSLwq8ImKn8xvYOQCgN84sVZ7dhiYwKvI6f2gSLDMenB3I9ebwwksN/3i00qLLgYxn6WEAvhValfk9fvf6SDUQ
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 14:35:45.3234
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1b7ab466-23dd-4556-622e-08df56cae030
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF0002695A.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8301
 
+The two peer hub nodes share one reset provider. Either peer can
+mark that provider as not required for its own initialization.
 
+Signed-off-by: Michal Simek <michal.simek@amd.com>
+---
 
-On 12/10/26 12:09 AM, Muchun Song wrote:
-> 
-> 
->> On Dec 10, 2026, at 12:00, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
->>
->>
->>
->> On 12/9/26 9:27 PM, Muchun Song wrote:
->>>> On Dec 10, 2026, at 09:54, Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev> wrote:
->>>>
->>>>
->>>>
->>>> On 12/8/26 8:32 AM, Heiko Carstens wrote:
->>>>> Commit 64e2f60f355e ("s390: Disable ARCH_WANT_OPTIMIZE_HUGETLB_VMEMMAP")
->>>>> disabled HugeTLB Vmemmap Optimization (HVO) on s390 because the generic
->>>>> HVO code performs live valid-to-valid kernel page table entry replacements
->>>>> using plain stores via pmd_populate_kernel() and set_pte_at().
->>>>> On s390, modifying a live valid translation entry directly into another
->>>>> valid entry via plain stores violates architecture rules and leads to
->>>>> stale TLB entries, translation errors, and crashes.
->>>>> This series introduces overridable architecture hooks for live page table
->>>>> replacements in the generic HVO code, reuses the existing set_memory()
->>>>> primitives for s390 kernel page table updates, and re-enables HVO.
->>>>> Side note: the second patch is identical (except for context diff) to
->>>>> [1], since it is also required for other page table updates in kernel
->>>>> address space.
->>>>
->>>> It seems you might need to do changes according to Muchun's review, but
->>>> I went ahead and did some testing given the work we did for
->>>> 64e2f60f355e.
->>>>
->>>> I tested the following on a small s390 KVM guest:
->>>>
->>>> - MM selftests with HVO disabled
->>>> - MM selftests with HVO enabled
->>>> - Ran hugetlb-mmap against a single 2 GiB and HVO enabled
->>>>
->>>> The original reproducer for 64e2f60f355e was running the hugetlb
->>>> selftests with HVO enabled in a similar guest so that's covered.
->>>>
->>>> All tests passed. I'm getting the WARNINGs below while running selftests but
->>>> this is also reproducible without your patches so:
->>>>
->>>> Tested-by: Luiz Capitulino (Red Hat) <luiz.capitulino@linux.dev>
->>> I guess you only test HVO at runtime, right?
->>
->> You're right.
->>
->>> What if you configure
->>> hugetlb_free_vmemmap=on hugepagesz=2G hugepages=1
->>> in the cmdline? Did you test this scenario?
->>
->> I hadn't test it. I see the Sashiko review now. So, I tried this now and
->> voila:
-> 
-> I have a few local commits to convert S390 to use the generic vmemmap population
-> path. This might solve the problem. Would you be willing to help test it?
+Changes in v2:
+- Just define post-init-providers without post-init-providers.yaml
+  reference
 
-Always :)
+ Documentation/devicetree/bindings/usb/microchip,usb5744.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
 
-But due to other priorities this may take some days.
+diff --git a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+index c68c04da3399..f35aee2264dc 100644
+--- a/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
++++ b/Documentation/devicetree/bindings/usb/microchip,usb5744.yaml
+@@ -52,6 +52,8 @@ properties:
+     description:
+       phandle of an usb hub connected via i2c bus.
+ 
++  post-init-providers: true
++
+ required:
+   - compatible
+   - reg
+@@ -106,5 +108,6 @@ examples:
+             peer-hub = <&hub_2_0>;
+             i2c-bus = <&hub>;
+             reset-gpios = <&gpio 3 GPIO_ACTIVE_LOW>;
++            post-init-providers = <&gpio>;
+         };
+     };
+-- 
+2.43.0
 
-> 
-> Thanks.
-> 
->>
->> [    0.272986] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted 7.4.0-rc6.hvo+ #4 PREEMPT(full)
->> [    0.272989] Hardware name: IBM 3931 LA1 400 (KVM/Linux)
->> [    0.272991] Krnl PSW : 0704c00180000000 00000308a2fad132 (__hugetlb_vmemmap_optimize_folios+0xd2/0x200)
->> [    0.272997]            R:0 T:1 IO:1 EX:1 Key:0 M:1 W:0 P:0 AS:3 CC:0 PM:0 RI:0 EA:3
->> [    0.273000] Krnl GPRS: 0000000000000001 0000000000000000 0000000000000000 00000308a3f4e920
->> [    0.273002]            c010fff03e9be350 ffffffffffffff00 0000030800000040 0000000000000001
->> [    0.273004]            0000027e00000002 00000288a2a03c20 00000308a42f4b08 c010fff03e9be348
->> [    0.273005]            00000000802a9600 00000308a4022270 00000308a2fad114 00000288a2a03a78
->> [    0.273010] Krnl Code:
->> [    0.273014]            00000308a2fad120: e3b04ff8ff71 lay %r11,-8(%r4)
->> [    0.273016]            00000308a2fad126: ec9400298064 cgrj %r9,%r4,8,00000308a2fad178
->> [    0.273018]            00000308a2fad12c: ec78ffd2007c cgij %r7,0,8,00000308a2fad0d0
->> [    0.273020]   PGM+PSW >00000308a2fad132: 9110b02f     tm 47(%r11),16
->> [    0.273022]            00000308a2fad136: a7e4ffcd     brc 14,00000308a2fad0d0
->> [    0.273024]            00000308a2fad13a: 5810a020     l %r1,32(%r10)
->> [    0.273026]            00000308a2fad13e: e300b0000004 lg %r0,0(%r11)
->> [    0.273028]            00000308a2fad144: eb56100000df sllk %r5,%r6,0(%r1)
->> [    0.273029] Call Trace:
->> [    0.273030]  [<00000308a2fad132>] __hugetlb_vmemmap_optimize_folios+0xd2/0x200
->> [    0.273033] ([<00000308a2fad114>] __hugetlb_vmemmap_optimize_folios+0xb4/0x200)
->> [    0.273036]  [<00000308a404ceea>] prep_and_add_bootmem_folios+0x2a/0x190
->> [    0.273041]  [<00000308a404dc90>] gather_bootmem_prealloc_node+0x2a0/0x2c8
->> [    0.273044]  [<00000308a404dcea>] gather_bootmem_prealloc_parallel+0x32/0x50
->> [    0.273047]  [<00000308a4043da4>] padata_do_multithreaded+0xac/0x490
->> [    0.273050]  [<00000308a404e904>] hugetlb_bootmem_struct_page_init+0xa4/0xc8
->> [    0.273053]  [<00000308a40472ca>] page_alloc_init_late+0x22/0x328
->> [    0.273055]  [<00000308a4024cbc>] kernel_init_freeable+0x194/0x228
->> [    0.273059]  [<00000308a38208b4>] kernel_init+0x34/0x180
->> [    0.273063]  [<00000308a2b784f8>] __ret_from_fork+0x48/0x1c0
->> [    0.273068]  [<00000308a382dad2>] ret_from_fork+0xa/0x30
->> [    0.273070] Last Breaking-Event-Address:
->> [    0.273071]  [<00000308a2facc26>] vmemmap_remap_range+0x96/0x110
->> [    0.273075] Kernel panic - not syncing: Fatal exception: panic_on_oops
-> 
