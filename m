@@ -1,71 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.31.196.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796940337;
-	b=h9NxX25O5ypNYLDqyCuVUpEO8vlTf3BuhVDNPts5D0zfHDuYT0HLU3jmkWt9o/cabdhv
-	 f5rer7hgxq8Xp/PzgYHolxzmhGtVkrBvNl6/kbmyGPEbubQJR1qvPkEbmxxmdgkK7qmev
-	 UxncUwTskD8scd97GbVMKnTlu66LamnXpUR+P13t/gdj7W58fNiD1VtOLCVtg22jPVtH4
-	 zgy/WlJKQ6pDQ/HsLEyMq4GZjTpBED9q4Q3wXhU7WZ+iLxOnSkqKqXbSbN51AcpmGDFyB
-	 +L4ArvsuFV0iUiwzwiI/0TNn3ikkxrmItWmPizKiwfHsTO6qLhnIXKNqPtJ3UFUqoNQ==
+	t=1796940414;
+	b=c1y9S04cslZDu8Afa7R9t2gUylNAgpM+QBFC82jJVOhCfUBJFkMSfYzqCJ3wcNbcFXbv
+	 VMWbsMre2+ZJqGZlXbB8e/65zeUYO67QXc6xpNqa5xaLw+EsBgEOWVwTFl+GN2KBkEuoi
+	 yG4ZbV6QwKIExkxL0gl81EgdSnc9Fpr94UoPdJedywu0C+VGvXAZ3OHb797b2tplsNrXy
+	 vaCp7cK5rp2gQqCrD4AgwpcHRGzAnXo24Smg2/7Wn1fEGtHpW6a5/c6/MMQZKZq7FknqT
+	 8C8LcSAxniGsVsnnAW0y/UEYyc+RwMXuQjitp9A2U7ebVIhe2DwvYKf8ZxAzw9fF4ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796940337;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=o0OzPDvtYOdfAs4p0pqOyGpSf8ZJioItfg7ioAnt0Jw=;
-	b=jMVBzQCHH6x7q/MKs2yUUkvADlIqDAt872xHNdV1as8sbj20OE/LLxO+JoqhX3P0VCZ8
-	 o6BL4HkREINrA01vJLbFtudkwzfJ5dyl8GRuNlzODicmMRsRbIsOmoF073pLW1873Lal5
-	 9dmDkaZo/Im6M/DIazaq5ae9pYK0tbFu3AW7SQSSpEm1L6eHPmcUh7P2D6nJurQjfl2Ba
-	 lhXPYwr7dIdFBZYWv5ocrKNBd8UEUl3D94HVJpOdpjVtsvCm4eWFZLAFAnsV/3JrHzgpF
-	 kPh+Wzr/hSee+4j93PcAmnRD5wW0fKojDymj6Km0axV8dNnvXO0aMiVFnVRLV6cF/cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796940414;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=;
+	b=utGGBo3W+8ATYDa8kNKr5ay6ZsGR6VsXHMub57S6qAe/w4y5vDlNs+51XVgvptSQ9C/b
+	 YbevXsiZiA/XRWJMmtSrNB+TBqBzK0QZU4ZEutN1NWd002AMYx71u+E0vCUuGPKvY+V/7
+	 rU6/k/CvWt67z2Oo+VQL4/pU51t5G4mKgOSNxVbcTChUqLY+Lcz+gMYuLvVrNIB0F1VMX
+	 w48V43QQlRk+/+6HI0DaACqYjukzlxCpBi39VlXRE9y0ti5Gt9MQqygr7UfY2t7r9SpRo
+	 /IKjvzKvpebaZ/iz3jwfRiPPONKF/wNqB2B561kiYmOr17WtBuQ+hqf+hTa+Bi8cquQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corebit.ru;
-	spf=pass smtp.mailfrom=corebit.ru;
-	dkim=pass header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=T9YkbQ7y;
-	arc=none smtp.remote-ip=31.31.196.101
-Received: from server138.hosting.reg.ru (server138.hosting.reg.ru [31.31.196.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdPyjhr0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FD6606A31A;
-	Thu, 10 Dec 2026 22:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FD6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corebit.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corebit.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA853606A31A;
+	Thu, 10 Dec 2026 22:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=corebit.ru header.i=@corebit.ru header.a=rsa-sha256 header.s=dkim header.b=T9YkbQ7y
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=corebit.ru;
-	s=dkim; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:Cc:
-	To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=o0OzPDvtYOdfAs4p0pqOyGpSf8ZJioItfg7ioAnt0Jw=; b=T9YkbQ7yw5EyCpwdgcMnD55rqj
-	9927uB2JvGGsfCsp+gv7A5rOpywayjB8xdVI5aCu6hXEXZaQrH6pEUEBb6z0WMxbonSQ7ibioVnOu
-	/to2eKfgNH6vZKoWgyhtEXUoeApHtvWoi6K5nMoKJW+Z4fWXdtC/X026RjKKejf5QHvU=;
-Received: from mail4.hosting.reg.ru ([31.31.194.19] helo=mail.hosting.reg.ru)
-	by server138.hosting.reg.ru with esmtp  
-	(envelope-from <aivanov@corebit.ru>)
-	id 1xbmGN-000000072wA-23xM;
-	Fri, 11 Dec 2026 01:05:20 +0300
-From: Anton Ivanov <aivanov@corebit.ru>
-To: stable@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: lvc-project@linuxtesting.ru,
-	Ratnaker Gautam <ratnaker.gautam@kuleuven.be>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Steve French <sfrench@samba.org>,
-	Paulo Alcantara <pc@manguebit.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.1/6.6/6.12] smb: client: validate NT transaction response layout and offsets
-Date: Fri, 11 Dec 2026 01:04:38 +0300
-Message-ID: <20261210220440.102109-1-aivanov@corebit.ru>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdPyjhr0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A541F0092B;
+	Thu, 10 Dec 2026 22:06:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796940414;
+	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WdPyjhr0C8agDdyX9Kpswb9JyEpSK1oPGJMVRGEwNgLmsr7lBrhheByMlsR2e0CvO
+	 +VJEwObVVMbTQoTqRg3nZA05lVeGHEJJLW0tUrTBPZHy/4NzIligsgzUjaJfiOkBgg
+	 2BXxZ8UZ96oagBDKjfFf91ZfdXde+ZuDE13SfUJFkQTbBuVi3lqhU9uU0CNIcXuolb
+	 Rl3CCx+0k/HM5z5aSuItgLzWU1Jxv64jrEVg/FTSF6MUiTixo6GiXjhi1jgG8Drjxl
+	 urH7R2SZN6mHkoOLZ8XDuMtROKTF+TnTVxyYi5YII/joPuialR7XT1c1ltn/uee0vE
+	 f2ALrgJKn21rw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, kees@kernel.org,
+ gustavoars@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
+ kernel@collabora.com
+Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp
+ Interrupt Crossbar
+In-Reply-To: <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
+References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
+ <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
+Date: Thu, 10 Dec 2026 23:06:51 +0100
+Message-ID: <87bj6shjt0.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,111 +64,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Ratnaker Gautam <ratnaker.gautam@kuleuven.be>
+On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
+> +/**
+> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
+> + * @hw_src_id: Identifier of the routed Hardware Interrupt
+> + * @in_use:    Tracks whether this slot is used
+> + */
+> +struct irq_mtk_vdisp_slot {
+> +	u8 hw_src_id;
+> +	bool in_use;
+> +};
 
-commit 83d0d5e0ca22233c75daf139ec0063b9d2ff1ac7 upstream.
+Please read and follow:
 
-validate_ntransact() assumes that the response uses the fixed 18-word NT
-transaction layout. A different WordCount makes get_bcc() locate the byte
-count at a different offset from pSMBr->ByteCount, allowing the subsequent
-bounds checks to use inconsistent response boundaries.
+       https://docs.kernel.org/process/maintainer-tip.html
 
-The function also turns the 32-bit ParameterOffset and DataOffset fields
-into pointers before checking their bounds. On a 32-bit client, a large
-offset can wrap the pointer below end_of_smb and pass the one-sided pointer
-comparison. The caller then dereferences the parameter pointer or copies
-from the data pointer.
+> +/**
+> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
+> + * @vdisp: Main driver structure
+> + *
+> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
+> + */
+> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
+> +{
+> +	int i;
+> +
+> +	for (i = 0; i < vdisp->num_slots; i++) {
 
-Require the expected WordCount before reading the byte count. Check each
-offset and count against the received SMB length as integers before forming
-either pointer. Use subtraction after validating the offset so that the
-range checks cannot overflow.
+        for (int i = 0; ....
 
-Reported-by: Ratnaker Gautam <ratnaker.gautam@kuleuven.be>
-Fixes: 0a4b92c05ed0 ("[CIFS] Add worker function for Get ACL cifs style")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ratnaker Gautam <ratnaker.gautam@kuleuven.be>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Anton Ivanov <aivanov@corebit.ru>
----
-Backport fix for CVE-2026-99380
- fs/smb/client/cifssmb.c | 32 +++++++++++++++++++-------------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+> +		if (!vdisp->slots[i].in_use)
+> +			return i;
+> +	}
 
-diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index 3ab798341f0f0..4a06923b2efa4 100644
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -3313,9 +3313,10 @@ static int
- validate_ntransact(char *buf, char **ppparm, char **ppdata,
- 		   __u32 *pparmlen, __u32 *pdatalen)
- {
--	char *end_of_smb;
- 	__u32 data_count, data_offset, parm_count, parm_offset;
- 	struct smb_com_ntransact_rsp *pSMBr;
-+	size_t buflen;
-+	char *end_buf;
- 	u16 bcc;
- 
- 	*pdatalen = 0;
-@@ -3326,37 +3327,42 @@ validate_ntransact(char *buf, char **ppparm, char **ppdata,
- 
- 	pSMBr = (struct smb_com_ntransact_rsp *)buf;
- 
-+	if (pSMBr->hdr.WordCount != 18) {
-+		cifs_dbg(FYI, "invalid NT transaction WordCount %u\n",
-+			 pSMBr->hdr.WordCount);
-+		return -EINVAL;
-+	}
-+
- 	bcc = get_bcc(&pSMBr->hdr);
--	end_of_smb = 2 /* sizeof byte count */ + bcc +
--			(char *)&pSMBr->ByteCount;
-+	end_buf = 2 /* sizeof byte count */ + bcc + (char *)&pSMBr->ByteCount;
-+	buflen = end_buf - buf;
- 
- 	data_offset = le32_to_cpu(pSMBr->DataOffset);
- 	data_count = le32_to_cpu(pSMBr->DataCount);
- 	parm_offset = le32_to_cpu(pSMBr->ParameterOffset);
- 	parm_count = le32_to_cpu(pSMBr->ParameterCount);
- 
--	*ppparm = (char *)&pSMBr->hdr.Protocol + parm_offset;
--	*ppdata = (char *)&pSMBr->hdr.Protocol + data_offset;
--
- 	/* should we also check that parm and data areas do not overlap? */
--	if (*ppparm > end_of_smb) {
-+	if (parm_offset > buflen) {
- 		cifs_dbg(FYI, "parms start after end of smb\n");
- 		return -EINVAL;
--	} else if (parm_count + *ppparm > end_of_smb) {
-+	} else if (parm_count > buflen - parm_offset) {
- 		cifs_dbg(FYI, "parm end after end of smb\n");
- 		return -EINVAL;
--	} else if (*ppdata > end_of_smb) {
-+	} else if (data_offset > buflen) {
- 		cifs_dbg(FYI, "data starts after end of smb\n");
- 		return -EINVAL;
--	} else if (data_count + *ppdata > end_of_smb) {
--		cifs_dbg(FYI, "data %p + count %d (%p) past smb end %p start %p\n",
--			 *ppdata, data_count, (data_count + *ppdata),
--			 end_of_smb, pSMBr);
-+	} else if (data_count > buflen - data_offset) {
-+		cifs_dbg(FYI, "data offset %u + count %u past smb length %zu\n",
-+			 data_offset, data_count, buflen);
- 		return -EINVAL;
- 	} else if (parm_count + data_count > bcc) {
- 		cifs_dbg(FYI, "parm count and data count larger than SMB\n");
- 		return -EINVAL;
- 	}
-+
-+	*ppparm = buf + parm_offset;
-+	*ppdata = buf + data_offset;
- 	*pdatalen = data_count;
- 	*pparmlen = parm_count;
- 	return 0;
--- 
-2.47.3
+> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
+> +				      unsigned int nr_irqs, void *arg)
+> +{
+> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+> +	struct device *dev = vdisp->dev;
+> +	struct irq_fwspec *fwspec = arg;
+> +	struct irq_fwspec parent_fwspec;
+> +	unsigned long hw_src_id;
+> +	unsigned int gic_irq;
+> +	unsigned int type;
+> +	int slot_idx, ret;
+> +
+> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
+> +	if (ret) {
+> +		dev_err(dev, "IRQ Translate failed\n");
+> +		return ret;
+> +	}
+> +
+> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
+> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
+> +		return -EINVAL;
+> +	}
+> +
+> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+> +		/* Find a free slot in the crossbar... */
+> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
+> +		if (slot_idx < 0) {
+> +			dev_err(dev, "All IRQ slots are full!\n");
+> +			return slot_idx;
+> +		}
 
+That slot search does not require locking. The core code serializes all
+allocations through domain->root->mutex.
+
+> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
+> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
+> +
+> +		/* ...and finally keep track of what gets allocated. */
+> +		vdisp->slots[slot_idx].in_use = true;
+> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
+> +	}
+> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
+> +
+> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
+> +
+> +	/* Crossbar successfully set to route the interrupt, wire it up! */
+> +	parent_fwspec.fwnode = domain->parent->fwnode;
+> +	parent_fwspec.param_count = 3;
+> +	parent_fwspec.param[0] = GIC_SPI;
+> +	parent_fwspec.param[1] = gic_irq;
+> +	parent_fwspec.param[2] = type;
+> +
+> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
+> +					    &mtk_vdisp_irqchip, vdisp);
+
+Setting hw_src_id as the hw_irq number at this domain level is
+wrong. The source ID is provided by the caller, but the "hw_irq" at this
+domain level is the slot index which is used to set up the routing
+entry. That's what this domain is about, no?
+
+> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
+> +				      unsigned int virq, unsigned int nr_irqs)
+> +{
+> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
+> +	unsigned long hw_src_id = data->hwirq;
+> +	int i;
+> +
+> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+> +		for (i = 0; i < vdisp->num_slots; i++) {
+> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
+> +				continue;
+
+If you use the slot ID above then you can spare this walk because you
+have the index ready.
+
+> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
+> +		bool anything_in_use = false;
+> +		u32 val = 0;
+> +		int j;
+> +
+> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
+> +		     j++, slot_idx++) {
+
+So this happily keeps going through num_regs even when the second
+condition is false. 
+
+> +			u8 src_id = 0;
+> +
+> +			if (mtk_vdisp->slots[slot_idx].in_use) {
+> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
+> +				anything_in_use = true;
+> +			}
+> +
+> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
+> +		}
+> +
+> +		if (anything_in_use)
+> +			writel(val, mtk_vdisp->base +
+> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
+
+That code makes my eyes bleed.
+
+> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
+> +				      const struct irq_mtk_vdisp_pdata *hwdata)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct irq_mtk_vdisp *vdisp;
+> +	struct irq_domain *domain;
+> +	unsigned int slot_num = 0;
+> +	int i, ret;
+> +
+> +	/*
+> +	 * Find the parent domain for creating the hierarchy later: this is
+> +	 * done before allocating the vdisp structure to avoid continuously
+> +	 * allocating and freeing, as that's practically the only thing that
+> +	 * is more likely to fail in here.
+> +	 */
+> +	domain = irq_find_host(parent);
+> +	if (!domain)
+> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
+
+Above you have a very elaborate 'anything_in_use' and here you use the
+most neutral name 'domain', which made me blink when looking at this:
+
+> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
+> +						    &irq_mtk_vdisp_domain_ops, vdisp);
+
+It's correct code, but intuitive is something different.
+
+> +	if (!vdisp->domain)
+> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
+> +
+> +	register_syscore(&irq_mtk_vdisp_syscore);
+> +
+> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
+> +	if (ret)
+> +		return ret;
+
+That ordering of register_syscore is clearly not intuitive either.
+
+Use devm_irq_domain_instantiate() and you can provide init()/exit()
+callbacks for the domain in irq_domain_info() and stick the syscore
+handling into them.
+
+Thanks,
+
+        tglx
