@@ -1,57 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912479;
-	b=BA5kSyhslfjChVYOlruI8cs64oQU/ysYxGEAiNhWZfu19lnnkhOM6isCFrJSBZvU0ZfZ
-	 uZ3bWgJMcxpAlbgKg0RovZbN3qwH03uw/Al/xRvt8bezUizV7loz9nO/L1SaE2/ilZPTA
-	 5DSQSaDCP2c7LqSv41APN37hFTe2eyI2uSZ9rmQWH0Gi4HAS4aMBqMncg1XZIyssoZWT2
-	 4pgVF82Zk621E0/5CSCDgZicNOfc4QxnkobXsp+UVktcqRdVzaTJMxa7l42qoTBLusDt+
-	 ipsm+asulj/rLQSAu4PAPFc0AJGhiYRCYsFP5HzUmwusHc/wbGy3NkNhXOru9CkHBwQ==
+	t=1796912480;
+	b=ZLCsKBo2X1TmgadqwXUsa9i/INjYh4mHW9AJ5fer7sW25+kr9FWkJemH/Iv8TVBOQZVR
+	 fNzuj9U1ch6D6INB887w8zQag8TWMyJBUisRTyqoivkrqCdXxo9mcNl+eMhhGqbjH7HZJ
+	 aYCONzsNhV+bx0nfWbRcu1lCtXT/hj1lTNSVMpubXUlC2119MqKmTZEyD/0PyWnejyhS3
+	 dy+oBGexuEzEAPPLtzPwfHn5yUjWeKhs/YRlC3IVELZAR5cb8yh7SJNNWrcBVqyJmnLs+
+	 05VomuOFk9RYxfv2HWB2KFMxR5k5LSi4Op97WYa9df6vD+gqxI8mXo+e28mFCpzTeQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912479;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8/PY2PtkNn+7s6CTtaO8Xse86qZxsgl0XP3kNxN3ixI=;
-	b=WLZSWFipnu+7nu/g9l28uiDcKIo6TbG8rlSTwzRR/jK/iR1Q/BemAEt9v3WIE25jEASw
-	 iO4yI2tgL+VMu4Lt3M2tPj9k0TFEM9EvdFra0N50bfPL6K65mM/Lj5KJ3oO6KLQe5zpcl
-	 L4RXxnOe+9gxoYRP3r5LUFhqrF3pmw/CNnNQeONuhxILwGuHfFcEZOPIJ3Qs2P0023Rbm
-	 7lRSLDE0Tei5fE7iKrli4a2SE7BAwITqeqSvxuamHWFRH2TBkdg3wvrz97tF3rKdIXpzw
-	 oF3A0kfg5NI/f4JBV/NsSfeDl81vUHt/MIcV0Syzoi2YGbtGCvgTs3kOdQKVTDWX5GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912480;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=NICokERb9gzSMGVq7k8tAJ1/zfPc/1eYAgiUPKei98A=;
+	b=R18jD/WjZ/hRTrlunk8lEZ/ArifsXkDEl163I7NZr92X1xdcEPnwt66SqZbJ9HMZQ3Hw
+	 LUNYy0OkQHjmpQS9dX8L0Twfmd9JwzDJGrfTf5m4Sy2VBrq27qsEpktcOndg2ME5RKLXs
+	 37OJOWJMJIq50mzxpB/oKR4qz6i74US7exqBwjFZtD/cJJa5MiO+Tsh+2uF5YKjKL1U0T
+	 Gnr32sxnk2DZq9JGO5fs4jlL5uJlE5Kwcj0jdPkoBiVTE1QERogArgezN68ZdjUR6IagX
+	 f2UPe1V1suZqaHVWhTZy8m1ojEf4VeKlT3DQFV+lJtOS9juM1NHw2BS0Ptdr2ZnNPjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrqXUiq2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hEeiUApE;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EBF7606A327;
-	Thu, 10 Dec 2026 14:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B17606A68E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6B17606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XrqXUiq2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8E351F00A15;
-	Thu, 10 Dec 2026 14:21:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912478;
-	bh=8/PY2PtkNn+7s6CTtaO8Xse86qZxsgl0XP3kNxN3ixI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XrqXUiq2p6xnnqIRCkf0oimpiCMUpK+q7IkuaKVhl/1/vfFt/71r8aWha8V0FP6DY
-	 S+ntWmg27WDft/jW9A7kicfQ5gO911/o3VHVC0/QZGYopDvQCPbqlpaw4Q81ZgJY/W
-	 YAaia8rdZ17UbSrT7Jo7cEKoCstmb/hGUAuU73LFRe4Gug83GKhDMhfmLdMcVDq7b/
-	 nhRB/ORzRepS+Q6WHig84U0sQXBL1IH+ogWHrazDbtCFXdx5/xUkGpVYUbSIWUl5kN
-	 JvycCOzvwZpMy2K/ES+CU1hgsN0bIngFhsQbj+E82mMaQgE5mkoLoJcBawFXtgfKLF
-	 xAq3x/Qq+M10g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Beleswar Padhi <b-padhi@ti.com>,
-	Nishanth Menon <nm@ti.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 2/9] mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
-Date: Thu, 10 Dec 2026 14:20:24 +0000
-Message-ID: <20261210142101.2525555-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
-References: <20261210142101.2525555-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hEeiUApE
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so6827835e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:21:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796912478; x=1797517278; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NICokERb9gzSMGVq7k8tAJ1/zfPc/1eYAgiUPKei98A=;
+        b=hEeiUApEoUafHMPDVbz6nwsq4lXVKy4tMuoQ7tDW/oenuIQWETqWeTmWoau/LjTt0b
+         wd/wq+MEWvViEAgFl4K80mHyKM7fdOLYJO9gWdm05UR7ILePSeA1zh8KpxSHNYymb1Zt
+         MoCT+uBCl0lSKXtWpyWhpOyo5HjX1JB4vH3h+AufsGReO9dRIETyU70nb8Vq819s/lcw
+         ECTAahFAQjUfKjolsZGLsZDeAohHGkFbESJ9y+/V2uqqo3zjIm4FCKcV0ng6hKISVyS3
+         YtvnWHQALtiIftwkuKUnMwVAXolyUp4WaH1Rv8EKoUYGH5tMhCQLR8xuRzlKjjI4WiBh
+         Oenw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912478; x=1797517278;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NICokERb9gzSMGVq7k8tAJ1/zfPc/1eYAgiUPKei98A=;
+        b=tW/jdWroUjnswP7kltquS7ZF7eqUwL0mJlRXt6u9IdBScM3qCxnbP163PXM4QOFleG
+         28hLsX/+a2qVukxqrVZIwB1jQtTBGRyNG4EYXoibFv6WL2W4gpa4HnatAUSUMXhUeyYl
+         AKRI0wldRxL3y/OX6jekQj7DNhJRxBO+LzsqJL5s1Xwam6ZU4dvsvxVsVKH+LGuaWiCJ
+         /DRwcfnMF5vsaUdrSazLzbsqTsPharDYC3vRi7D2NJHr4ei6l3d/KZu24Q+1jbp1mc2n
+         Va4xoV7iYRblajFeguDgs5f7mJlaLqsPnRW/bh1eNlfqbK4qnnaIvou4q20T1QrsRe2y
+         +DtA==
+X-Forwarded-Encrypted: i=1; AL+hErGZRngo9eg9hNsaGWdx7RTprT/94H4tLuWeTrpDahrJXC02IkYy0GFpzQtjTmV8nFg4u+g7fDv9nSH5PBo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82jaNIdCTI9y0eEye25sTPbifxUNgKABMjpuYqst/QStEvvfp7
+	UtLef9S7LhJi5OkUfMgHMG9im2ih7TGkK6Y3/i9W7ZvFXpOm5yV/anim
+X-Gm-Gg: AZFdTZfF556acyDsoLotGT9Krtb+kgfGEzu3qjJozSsuq17TF3JpDLvXJ0TMxmZL9FK
+	WwZoAxA2qU4v6Z/+Hsv9ENut8nYeKNXeqoj3p6zynmIY5RU/EKlRYCxkwkY93GCexKd3q40isqS
+	+NtpilrR5XVwUCSRFfCPxCzfvypfVaR2h5NLx0/GMzUPxiWFuZa/DCVqRfq2NPo3bCOGhNZrgL/
+	JYLQzw65Zz/8XgOqDI16WD6vPYSu//55C2p2f4VpaapTHjEe0qb9C50D2KtU7qYugqf8e7SY2IU
+	wD6si4BpAtI3QSEzA5RklyLJFXFz/XjZ0LrQWYVV7zxm546OVbRIGYG13gGhFb4Imk12GsZSssU
+	xlZ1IGkjBbzkwdCE5fjbHRsHdG5sgsBHfRxc56v/d5tWbrywHMOnnCmp1oLPi6WdNf/DTG98bnI
+	NzDqgTpsDMXrfYCc6dg29C53f/daQ84Yd34HKDKQcpHWZVwYyEU6QVSsjFU0DJnmWADBdAI2701
+	nY5ktG5sumOapIvogJfpJmtXbHShlUjA++rSegvQVKq5QIaF2hp+gBbFx3PJEMQqkpwI2tYRV86
+	4nhIZUgYAEjtVcOtNdIOZQZb/6zgvDHXTEMWD6AXdSr84D1Jb0UxSmxr+aSwnxfZarIqIa6nROw
+	xBRJmkSRWB9Uf4yM56gxJpg==
+X-Received: by 2002:a05:600c:470a:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bc19d60ae7mr52442275e9.8.1796912478068;
+        Thu, 10 Dec 2026 06:21:18 -0800 (PST)
+Received: from [192.168.10.105] ([212.58.121.92])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4a9c31sm59389535e9.5.2026.12.10.06.21.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 06:21:17 -0800 (PST)
+From: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+Date: Thu, 10 Dec 2026 14:20:41 +0000
+Subject: [PATCH v5 01/10] dt-bindings: interrupt-controller: qcom,pdc:
+ Document Halliday PDC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,56 +94,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-halliday-dts-v5-1-43cdd5b695dd@gmail.com>
+References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
+In-Reply-To: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>, 
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Wesley Cheng <wesley.cheng@oss.qualcomm.com>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-usb@vger.kernel.org, 
+ linux-phy@lists.infradead.org, linux-crypto@vger.kernel.org, 
+ Stanislav Aleksandrov <lightofmysoul@gmail.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912470; l=910;
+ i=lightofmysoul@gmail.com; s=20261108; h=from:subject:message-id;
+ bh=Kip4egCvC2ShmIl9JGdEFwxfnwreF5bGvxZlW1rZN2w=;
+ b=4Tfk9/RSFflOoqE8RTVKApbIG8ClOnFJW+ojwBmm+AQazZn/WVUEeTNDIxtifGTFn+DD2UqNr
+ QAVT9hioRWRC7VlC0IzbOCnh3LJkVJfn6TZX33oYsJ7QLortWMBlcs/
+X-Developer-Key: i=lightofmysoul@gmail.com; a=ed25519;
+ pk=jeRUlfmkhE53CJPoeIIXgu7rTE0ybDRH0HQrEwbydzg=
 
-ti_msgmgr_of_xlate() stores u32 Device Tree phandle arguments in signed
-int variables req_qid and req_pid.  On Secure Proxy instances, a
-malformed DT argument greater than INT_MAX becomes negative, bypasses
-the upper-bound check, and indexes inst->qinsts[req_pid] out of bounds
-before the start of the array.
+Document the Power Domain Controller on the Qualcomm Halliday SoC.
 
-Use u32 for req_qid and req_pid, validate req_pid against
-inst->num_valid_queues, and update the error format specifiers to %u.
-
-Fixes: a2b79838b891 ("mailbox: ti-msgmgr: Add support for Secure Proxy")
-Closes: https://sashiko.dev/#/bug/linux-bc6deda6-efad-4f90-b213-85bb3fd21eca
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
 ---
- drivers/mailbox/ti-msgmgr.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/mailbox/ti-msgmgr.c b/drivers/mailbox/ti-msgmgr.c
-index 2079996092f5..d2d917b53c94 100644
---- a/drivers/mailbox/ti-msgmgr.c
-+++ b/drivers/mailbox/ti-msgmgr.c
-@@ -596,7 +596,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 					    const struct of_phandle_args *p)
- {
- 	struct ti_msgmgr_inst *inst;
--	int req_qid, req_pid;
-+	u32 req_qid, req_pid;
- 	struct ti_queue_inst *qinst;
- 	const struct ti_msgmgr_desc *d;
- 	int i, ncells;
-@@ -625,7 +625,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 	}
- 
- 	if (d->is_sproxy) {
--		if (req_pid >= d->num_valid_queues)
-+		if (req_pid >= inst->num_valid_queues)
- 			goto err;
- 		qinst = &inst->qinsts[req_pid];
- 		return qinst->chan;
-@@ -638,7 +638,7 @@ static struct mbox_chan *ti_msgmgr_of_xlate(struct mbox_controller *mbox,
- 	}
- 
- err:
--	dev_err(inst->dev, "Queue ID %d, Proxy ID %d is wrong on %pOFn\n",
-+	dev_err(inst->dev, "Queue ID %u, Proxy ID %u is wrong on %pOFn\n",
- 		req_qid, req_pid, p->np);
- 	return ERR_PTR(-ENOENT);
- }
+diff --git a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
+index 8401d3b48e0f..cf20041e86c8 100644
+--- a/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
++++ b/Documentation/devicetree/bindings/interrupt-controller/qcom,pdc.yaml
+@@ -28,6 +28,7 @@ properties:
+       - enum:
+           - qcom,eliza-pdc
+           - qcom,glymur-pdc
++          - qcom,halliday-pdc
+           - qcom,hawi-pdc
+           - qcom,kaanapali-pdc
+           - qcom,kuno-pdc
+
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.56.1
 
