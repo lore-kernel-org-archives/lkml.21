@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892849;
-	b=LuZ0af767LeINl9/pvrHk13BhzUe6dBUed6tAFDtA6xOAzm6A2WMYTJ77c6DXQxvzdXT
-	 /aY6E935JdKJnsAANJS16HuI16c03sENuWx6lX7Xcwp6uaeDOkiIbvllsakgZu0VZSv1N
-	 gEexpv4oYCuUTel+Bu6ku7O9LPwhLvByTduMf1pJpqH3F6DSUEhbXA5wdLVw41rF4oVNh
-	 TH6tipQ1ZDqx4FHny8IPZ+QrYRbGpF7ppgGDdm7Ytzm38ska+izQZBDoZppe4Kqbs5FPx
-	 mxLEkM6p3wJmhdFWN7yl/ed4lUtNEhfP6B2xkCNmJWBtcYVG+tNIJ7eyQrYRJPB8RtQ==
+	t=1796892851;
+	b=hLq9USAobI+TUySAxx715aUChJKEzlMhJQTybMjU27LZCBzJ6KtJybD2zSKgyIjaDJuc
+	 vYRkXaXXSO9sfFXMH5O5znPbTuBIKkH3v9jzJ54ApqxZ/moLYeLFY1FdCXPpaMF9YxADH
+	 7OqhapHqwcNxDYHRFTcwWXYtm3qGrG5SxRzRzmxFC/cWolC91Pj18iDeYQ+VS6QCjp5Vt
+	 z+ZTECh7cKSad1/dafMwhYRoQ3aL/nTnmybkFZ53MgmgGGGtPgC7DgyKrVWjXOPXucIxU
+	 vr1B/ZJZB1t92YCrY3G+EAeU1RPJ5YHHhqic4FlKi/X2P3ZIswKL6rt8bAwDOffp3nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tsjuTpZpeZI8p+le4Y2dmpUyki3biRoX7qQxTfiJLNk=;
-	b=tfuWfzz6ap25SteHaoWDboTFXysI6yQIZ7V/qk/wuPBoB2/O2tELixhdyJP5NJZc8fiJ
-	 yBJ2NcvIm2rieZhqizbWvnLjlA5aZr8Jzl2KgwiqgAJvvml3anGuetW1RqZ4nwE/QfsWn
-	 Pvvo2z43QNiFtj3muPYmQ1NfDcb6Tvo8tijtoF3Dx94aZK119O0HDVm+Vgz/7LG9Jbn0u
-	 S7bs2xs33Py0ukrGxBi5uHbislZ8bU2I0ATgS4Ra4UlT7w6ff1mla/uYTFPIwIF1SWG9G
-	 Kh8hBHNl6P07fpAW+NSyfoRbDHfxLpF4gzugawoSh2P5Wk2C6bJFyey0fMb38YPVOUA==
+	bh=PFrDt1ciOuBq0/02emz1PqMgAkGtT6O8i9SwzadJH+c=;
+	b=YKm6R6e69tK/m8LsYj6ypHkX2rBXNkH2DFu9J7zLPquSsskJ8RhblkTnb2u6VYxQmXba
+	 uVghrQ9IQgCqhlc9tgEWtM/5nahUKODnrUOAYFbJiVF8anLCecsNIT2IBX8I3pfOz98p4
+	 sbu9eAhK5w1EHcjgzsHFKz8e5EKjKXDpzALgWXYLH/pt8HKbHSvW2otsyOu6pUrHJwyBW
+	 pyObFIPSKwzfwVCwoTlPZPlGXO79YIjF4dQT74lW7L4fIUVw1hasKRhAqopTGFvyZI3Qe
+	 I3SsmfgynpiTbtXhNdcZqdZ8RX9BdVO3L7CvjjPzA/gCcenYVHhWmlO6CjglPHr7MkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgsKNQkb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCNTl3WP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F124E606A323;
-	Thu, 10 Dec 2026 08:54:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0471606A68F;
+	Thu, 10 Dec 2026 08:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgsKNQkb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 091A11F00A04;
-	Thu, 10 Dec 2026 08:54:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCNTl3WP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 280831F00A13;
+	Thu, 10 Dec 2026 08:54:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796892848;
-	bh=tsjuTpZpeZI8p+le4Y2dmpUyki3biRoX7qQxTfiJLNk=;
+	s=k20260515; t=1796892850;
+	bh=PFrDt1ciOuBq0/02emz1PqMgAkGtT6O8i9SwzadJH+c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hgsKNQkb+9ZdsqWrioomt3aeuH5CoNgAeXa+e3ttQCbOrvMQiRy1A4jOdXH3LhNeh
-	 XAo0QHQRNWBfq4r0FWU+WdnC/2nK6QLwjPfo4ZWLb8m7/JleV8bYk0ooEvmZomF30m
-	 ntbigYbyf5SxTIpCFlVSZNQjuyOO+9gkTEJVA9Rr1zIf6j7EBM3k2lo9fhs8MVySdp
-	 tHsocZvNGLYk1icADOCnywL3m/CYW9GY4dx5kZ1hfIYjInZfG8od06k80FtiaJKVQp
-	 Ac+KV/H/dWhJjKXvLOatH4Fo5heQB7uJAk+B1+zhfJVg0Bw+cDiqWbMDUYpimQw5R7
-	 KbXZ+aq1VatwQ==
+	b=gCNTl3WP7c+g3YuxpaabJI1lHgELIv0yGEcIbnDC8gu24lSn8esdVuwUjBkpRXr/I
+	 P3mQ7PsqWG9g9RfI0SpsYuFn7LgqkkYnSLFy4JsYlWWpV9FtbwH/C0ywn1SMsXbFSz
+	 m6fX74OdwPvdGtyAGZKJLETqmOAFCoLhMUJeBXexKNj1J4d2zaBFsuorg0+KHxhh50
+	 62hAP8rIUwWezjfGPiiJf5ZxPLMMM0vjD7CUKDuobNmLY9wTf07x/1mqwLnQzYYWWu
+	 r2Ff8/FSGpkiGoM8G1u1S49NBTz9x05RTfUR2PAMEK1IKLiVRFDqF9/G9+MscSIlxE
+	 AVzudvT6w6pGQ==
 From: Yu Kuai <yukuai@kernel.org>
 To: Song Liu <song@kernel.org>,
 	Yu Kuai <yukuai@fygo.io>,
@@ -46,9 +46,9 @@ To: Song Liu <song@kernel.org>,
 	Ni Xiao <nixiao@fygo.io>
 Cc: linux-raid@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] md/raid1: limit no-write-target skips to one llbitmap range
-Date: Thu, 10 Dec 2026 16:53:35 +0800
-Message-ID: <20261210085356.413116-5-yukuai@kernel.org>
+Subject: [PATCH] md/md-llbitmap: skip load state walk for single-disk RAID1
+Date: Thu, 10 Dec 2026 16:53:36 +0800
+Message-ID: <20261210085356.413116-6-yukuai@kernel.org>
 X-Mailer: git-send-email 2.51.0
 In-Reply-To: <20261210085356.413116-1-yukuai@kernel.org>
 References: <20261210085356.413116-1-yukuai@kernel.org>
@@ -65,85 +65,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Yu Kuai <yukuai@fygo.io>
 
-A RAID1 array can have an in-sync read target without a write target,
-for example when it is configured with one device. raid1_sync_request()
-probes the bitmap at sector_nr, but the no-write-target path then returns
-every sector up to max_sector. This advances md_do_sync() past bitmap
-ranges that were never started.
+llbitmap_load() walks all chunks with BitmapActionReload, or with
+BitmapActionStale when the bitmap was marked stale. For a RAID1 array
+configured with one disk, there is no redundant member to recover from,
+so changing chunk states to schedule recovery during load is unnecessary.
 
-With llbitmap, the probe starts one NeedSync chunk. Returning the full
-remaining range jumps md_do_sync() to the end, where close_sync finds
-more NeedSync chunks and schedules another resync. A one-device array
-with 16,352 dirty chunks consequently starts and completes resync 16,352
-times after crash recovery.
-
-For llbitmap, use the sync_blocks extent established by the existing
-bitmap probe as the no-I/O skip length instead of deriving it from
-max_sector. Shorten the range only for an earlier bad-block boundary.
-Keep the existing full remaining-range skip for legacy or disabled
-bitmaps and arrays without a bitmap. This lets one md_do_sync()
-invocation process every llbitmap chunk in a single pass.
+Skip the load-time state-machine walk for single-disk RAID1. Keep
+bitmap initialization and the existing load behavior for multi-disk RAID1
+and all other levels unchanged.
 
 Signed-off-by: Yu Kuai <yukuai@fygo.io>
 ---
- drivers/md/raid1.c | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+ drivers/md/md-llbitmap.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/md/raid1.c b/drivers/md/raid1.c
-index 25b80ad52f00..7f3449238e18 100644
---- a/drivers/md/raid1.c
-+++ b/drivers/md/raid1.c
-@@ -2762,12 +2762,13 @@ static sector_t raid1_sync_request(struct mddev *mddev, sector_t sector_nr,
- 	    !test_bit(MD_RECOVERY_REQUESTED, &mddev->recovery) &&
- 	    conf->fullsync == 0) {
- 		*skipped = 1;
- 		return max_sector - sector_nr;
+diff --git a/drivers/md/md-llbitmap.c b/drivers/md/md-llbitmap.c
+index 81e05ab92fd2..210db965af33 100644
+--- a/drivers/md/md-llbitmap.c
++++ b/drivers/md/md-llbitmap.c
+@@ -1498,11 +1498,12 @@ static int llbitmap_load(struct mddev *mddev)
+ 	ret = llbitmap_expand_pages(llbitmap, llbitmap->chunks);
+ 	if (ret) {
+ 		mutex_unlock(&mddev->bitmap_info.mutex);
+ 		return ret;
  	}
--	/* before building a request, check if we can skip these blocks..
--	 * This call the bitmap_start_sync doesn't actually record anything
-+	/*
-+	 * Before building a request, check whether this bitmap range needs
-+	 * synchronization. The bitmap implementation may update its state here.
- 	 */
- 	if (!md_bitmap_start_sync(mddev, sector_nr, &sync_blocks, true) &&
- 	    !conf->fullsync && !test_bit(MD_RECOVERY_REQUESTED, &mddev->recovery)) {
- 		/* We can skip this block, and probably several more */
- 		*skipped = 1;
-@@ -2911,20 +2912,28 @@ static sector_t raid1_sync_request(struct mddev *mddev, sector_t sector_nr,
- 	if (test_bit(MD_RECOVERY_SYNC, &mddev->recovery) && read_targets > 0)
- 		/* extra read targets are also write targets */
- 		write_targets += read_targets-1;
+-	llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1, action);
++	if (mddev->level != ID_RAID1 || mddev->raid_disks != 1)
++		llbitmap_state_machine(llbitmap, 0, llbitmap->chunks - 1, action);
+ 	mutex_unlock(&mddev->bitmap_info.mutex);
+ 	return 0;
+ }
  
- 	if (write_targets == 0 || read_targets == 0) {
--		/* There is nowhere to write, so all non-sync
--		 * drives must be failed - so we are finished
-+		sector_t blocks = max_sector - sector_nr;
-+
-+		/*
-+		 * There is no valid read/write target pair, either because
-+		 * non-sync drives failed or the array has only one data disk.
-+		 * No I/O is needed.
- 		 */
--		sector_t rv;
--		if (min_bad > 0)
--			max_sector = sector_nr + min_bad;
--		rv = max_sector - sector_nr;
-+		if (md_bitmap_enabled(mddev, false) &&
-+		    mddev->bitmap_id == ID_LLBITMAP) {
-+			blocks = sync_blocks;
-+			if (min_bad > 0 && min_bad < blocks)
-+				blocks = min_bad;
-+		} else if (min_bad > 0) {
-+			blocks = min_bad;
-+		}
- 		*skipped = 1;
- 		put_buf(r1_bio);
--		return rv;
-+		return blocks;
- 	}
- 
- 	if (max_sector > mddev->resync_max)
- 		max_sector = mddev->resync_max; /* Don't do IO beyond here */
- 	if (max_sector > sector_nr + good_sectors)
+ static void llbitmap_destroy(struct mddev *mddev)
 -- 
 2.51.0
