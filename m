@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796882062;
-	b=SsRZdNeUTI2D/+xNFnLlCwRAxQfmJoB/uX1MIFdBOMSpw1GWJLULcGnzOqMBSl5zHZU3
-	 COgyE10+cF0IU220c1rGNCoygK/JbeNNYjTIbYDDpM9y/fPIE0W2atLs1X7qlMXq65xRX
-	 4SQVixQDRBkFt+VU5XqTtPNw8AXJeFu/tZo1xGDDp/We6edQc9c/ZpBcMpp1jQ+GANaC2
-	 z1NvfwF0g4KCTDOBsnBc0DQBSKcAAw56TjXuJZYFpsc2fRUo8knvCeUfV0drOtx3/dkY0
-	 qXzhJX/Srq1SFkVWfWAtw3yZ9en/AvQZ/PHYDTPJv+/l/wyGIDiE7df0xl6/yIb2ZvA==
+	t=1796882066;
+	b=dAEIiS5lxe4YG7a9oLgnmzW6m1HwMby/lDgS+G/YSQJtQ/fyuwO7+c8EqwqsRd+RxnvF
+	 Cv5fu/5nJFBF68o1+XvOrsVJ7iiAR6DIsef+afW9G/A/a+3uQ0z26dxsQQLQ5xuJhAVg7
+	 a/hvbchq1V/zwC+/lS3lMz1RbHAzuAFQ1W4FPSYRBkurSQtKWh6wpVQftLqyoxCs7ROFg
+	 7JMThOML8h7BhJ0SwfV5PdlsS7Auud0r0FW/FpKLZTfgzH9qxFgVpl+kHdw3eiEW8sbm5
+	 3f5vRK+fyiPor7VFEXzbHIYVxS7W7yRwEyb/ONk6W6usUFCdnNHMIhoEud+ph/Vthrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796882062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796882066;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k7YgV4Fd3Jw1uh4B2uBBTQulVryupWXIEkfnLkVbyVQ=;
-	b=xBwHVT86dL2wBSBDj154e5KzLAiChw8FXMBASK6MBa+6+kp/nOkam/QdQrVDjj/LjCUY
-	 L+SSxt7cZpyy8Z+9iwCM449IqVE1jg71rZS7+1v9aDcUUIKAfj2CpkIiFpsXgauTN0g/D
-	 ubSqTu93j4zU34AWQ1sgSSVgw8+B8Is/+l4phuGxMlX0cgKsZQFCjP4s9bAhVUWpvSD0D
-	 LKs4qpn30YwvbH1omgUuWe0lcRDH0wSFdIWymK8x+lgEFVv6OR+SOjNKnDTuX5Mx6CwFU
-	 2eGgKhPD677EQitptse+icbbx5p6Qcxgeb4dzZBRM+J29BroLB6Jznf0tCLjyE881yQ==
+	bh=PTpWEkcF68c+x/kZjGTgsBU4Ye2sEXOog/EzT0r5WP8=;
+	b=lo6/JcvQ3CMwsWOhjjYWFUOgYMMZa5zYSlaesXN+YAk9rndAH2TohtmZ80uCsxeWyayp
+	 hje0y4RGgdfOEITWsVOuzik988jxPxlEZ5JqAltRTZoRtMS6hxLXV0uWXlVOMNyURlGMh
+	 dDuzpmB0wbmP0NyEkFvOuRoOfQBIqgMzWC6oP1gS1tXzrEPrU5Dx4eQ7m+uTF/Ua6DMQO
+	 4dVwd1CASwTAZc01JsPMX7w7Msm2bFwWX9kz8yJ3Kx28Dy8GCmmQyc7cs8SA+tvKaNJ16
+	 H8jNaOOCd6ToDxjdkpM9yW8Wfxg0cIQPI+DmJ4EeJa6ljVmsciCqNv1QWFNpCuqZgyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bl01S08D;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PAwdp3zB;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B11E606A31A
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:54:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B11E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1A2606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 05:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE1A2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bl01S08D
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3282db206d3so681280eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:54:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PAwdp3zB
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1496231c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 21:54:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796882061; x=1797486861; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1796882065; x=1797486865; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=k7YgV4Fd3Jw1uh4B2uBBTQulVryupWXIEkfnLkVbyVQ=;
-        b=bl01S08DCUV3Wb4k637+b9ihE6NmqKU1cG30K6Tk0OBSji9AvI3Ol3oW7TFeXI8OFg
-         2BTeYzw2TATRRRwXkzBd+eehjVJQyIXAEfqkriIEL1p+XaXiXEC7SecnFUBiyFGLG062
-         fzAHoQdhrakIuVJ/N4jSF4Hv1qmllNRz2Q+sQnq9wLFZ76Hx2QIh6eCOGRKB6PJVeHTG
-         NgrjFaHgZUk/Qwcv0Ys6Rrcm8nQrOya8ilT8ALkdwEuDx+yzT4PUzTl0lc3U2/uAdPdm
-         NQQEUm0xkBj4sEAu2CPBBqsSB1DaHS2t+U2MUSrTj6NQSwU8mLwcL3cKZYnbzKNaGtct
-         XZ4A==
+        bh=PTpWEkcF68c+x/kZjGTgsBU4Ye2sEXOog/EzT0r5WP8=;
+        b=PAwdp3zBIlfPHMYicP98xsLLzrjxs4ozxujrQO5VRZGqFtcrVQ/auQEnyDBsuEw667
+         v12R5u4Rd1kiVJOWhx/Niq1KOCG1cCY543CrH9YHvKTXhLhJsNgg1Ls+DZR6pBz8eGyr
+         i0jzU+WN+xRTnTsbLFdSQLdT3m1a5WDKNugINi/WHNXoh4DPu19157+JmZN08AuLZaFq
+         uzjK6fm3v3lHNBfeZNDQUktyekQeA/TsXP7BSRei7mihwXz7NDQoT0ON/h6sT61RXu/k
+         dbKZhP1jKWVztI05PTpWCV7F67Z82PgOPDQ94nXU/HIwh+F0oErzSoT7IR0u5NS2PvOM
+         n/6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796882061; x=1797486861;
+        d=1e100.net; s=20260707; t=1796882065; x=1797486865;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k7YgV4Fd3Jw1uh4B2uBBTQulVryupWXIEkfnLkVbyVQ=;
-        b=rI+CliHQkP7zKk3rwBxGxG0gHokOakPr8B0bX9yUqZgEz9fgtzs87GO/rm10U2Mi8m
-         kPFElIpXNtOAcmb3TLO8tCsGIWYGlx2/1bhCmz0YwFD8P6RUIFJWMjIvaxL0NvPwcr4G
-         IZxL9tsWLCQH3rCxb77is8r6cL33rSeS6MQfqZU29Zq9s4AgA9JGFJtIrhn9LgQ21nFF
-         UEuACUF36KCuZdEjtaISpisGp+DfjZmKgXtA74gM/r4hxGoTL/aYkRk1pSst0Nvja2cY
-         Pw5es5UBuT3Ph7tOPvVQ0IrEYyyC84R+XV83yR4/8FWqXEf/MiFw/Ezp49SOcPxARho6
-         5RLw==
-X-Forwarded-Encrypted: i=1; AL+hErG2evZFIu9Ur0QUnnJy174mbiAOL+XWckmDb3NewWmkfZp0U+Ppb0DE7xb5ui9eQqDcXOgXe+uijV79vC8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUsrPF9PxOkBRUgbIONY+q5SPozpN4vNTSkTXg4LZXG+kJWfc8
-	SI0NTV6bJnwKHxBeMQuksUrskcbi3RUpypFMy1xa2pyOd7b+6SJXHmSGziqKw3bdP7M=
-X-Gm-Gg: AZFdTZcb5yyLC1HBMwv61WM5yQ7iYZPcPHyNzXoEt73WGDugOGAdOhGpS94EPdRY094
-	0qQYSm8/UN4my/74WtY4m6dAb/wgpuFxT9SvFuDaXRCYUDmhI24L4MlQO9AaC9ydNx/WnnJ5gM/
-	39mIRMfQQ5tiDxhDGB7eD4X+9pmfRJ1MynaSFsh3Bb0DGMuDItnzdnPnj8sMRrLPWsOUYlIjak3
-	OW7NeX0bjd18LW3SNyQk97F+Ka0jpWcPqxbHPqGwyXjzshiuii9NDi4xCJM1VvNNprNAzfhNwYL
-	SnNEWlRUwmwMmhEEZeCOTzkGa5EE18y2UkaQmZhDIvuPhhu9uvYmIEOgJdjm3mgS3EjCGa7A0AA
-	o/Y5lh3FK/AvXYpkk3QiXcDJb4GlZsgXsUFvQVAjJ2vEsSw5waVYGW5+Jwckc98MDDS4BWOdm4r
-	/Y/4xV9BdA7rz51fHgDo7eyH2kcQCfU9s+9/e+4whO0lsf4ay7Tm6XM+3jQ/gYSdv7H8eAF5Mn+
-	ZbgMaKfCF7C4zplJWFrOmHMNtP8O2rCHQuHNx8a56OwgWY4l9jb8HzjOuDc9eE0Yi6h/gL+gLxa
-	Uc7pm9lRKhNzV1DLCMqmx4G9ZHyiIybUUlDeln63wMJzgsUE5DM+CXLKsT7mkgCm+68=
-X-Received: by 2002:a05:693c:42c1:b0:387:2030:3894 with SMTP id 5a478bee46e88-389bc3aaba2mr5296220eec.35.1796882060695;
-        Wed, 09 Dec 2026 21:54:20 -0800 (PST)
+        bh=PTpWEkcF68c+x/kZjGTgsBU4Ye2sEXOog/EzT0r5WP8=;
+        b=cn+3zwE0z8dwsmqM6XVTc+3Au/9oSVHeGjH29qzGvdYMtgs2+R4g3Rc5MPQU2HbM61
+         50pHyocQhAF9bdjIWZM5gxSKw2pjH5uGBbN8bSq4GAeDRmPhbzAc9l8hQz48ZnERGNUU
+         g8KUQb68iR/9eruQwU0ynbS6RQCgdk8eIKnckWCA15QyXjaIDiEqGsuR07VwvhtR8aOr
+         yJZrmUeoHqhGg2g1YxYHj1pirOGmafSzlcv9+joJ58iFi2pEwnKrYY1I+lvgOISVuZZT
+         l8f06QUkCut9hOrvuHblqmeIQjyw65RO896yAVRuDjlNeUbtl8fwcAQ2d2tNnTpUwd8/
+         BA3Q==
+X-Forwarded-Encrypted: i=1; AL+hErFNuiJ0Duzg4yiagV5V03/pFW2Qxsb6rcRXQ6S8mqERQ0I/vlq0j58ft1if+6MNfYRtnDwfO4N5RjHqrcg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXsS2pebu+q80SBnd111LaWYThCOycbHIvE219nV1SFC5WcSrO
+	tZp4CsefbQM9kFMJybDIEKUGKh6l1ckShnl186d1Bn/m+SYCk9YB3CViCh9D/jOs2qQ=
+X-Gm-Gg: AZFdTZdxu6rXK6V2NnqE05GJCGrJuElq425v93mATwsqmx9RQpuhHhth1pWJDyjfqmz
+	kYz73OsVo5wEy6KWk1ODlR8fJBfjW2hYBWrzY/Vy4+O7SouAE9zWUFY/O8aKEJ4GHFNfs3D7oFX
+	ycjciylbqECxhaFDzxDiEatwimX5McF2V3tl/o5VPCOEqdvCuJbGOgVeJnquZSyqNLeJYtMYWwD
+	KUeQ2HNKovI40e7xeFNVWkm9lpHEfUjrqR3oj6eXgHRYY47HBPX1K7v14qSQoDPTXYF3krF8rUG
+	rsVuKSjVPioD4DC3PQULbCY429z1ndbcUMh3i3tKcfsE5OUXGJ5DKKCaPLZ5oixEG6xU+58+DHp
+	LGPFStdKPepcho4fURnRNEWgyjtw1v30ZJcLV+gF1vRWaRfnnV+J0o5ZvAdfe9ZKYjnRU/NxTVD
+	WYimGynJB0QXIiMIByMlIEfx6j/emmPBg866Ql4iMx+VCsjEnjF8I1jNabxEqqf3vq2frigEr0u
+	b6FyqKJCyW83xj5QDlz8MxVFYH2Gt41VlQQWlbLaViFsF5djvnGid2EankfszerP0IYSLxT1z2/
+	X+cxNG7EIbdHGLAL5cz4XdjDm8D1HL3/qE+8wqEYbYlvLOsmMqxYxAYFrNt2n68N2enc2eLpHp0
+	sKF4MK93ghsYofQ==
+X-Received: by 2002:a05:7300:2a9a:b0:382:f0d4:1e77 with SMTP id 5a478bee46e88-389bc3a3717mr4421957eec.36.1796882064883;
+        Wed, 09 Dec 2026 21:54:24 -0800 (PST)
 Received: from G6L4RL2QG9.bytedance.net ([61.213.176.6])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm13965136eec.23.2026.12.09.21.54.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc33a0sm13965136eec.23.2026.12.09.21.54.20
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 21:54:20 -0800 (PST)
+        Wed, 09 Dec 2026 21:54:24 -0800 (PST)
 From: Muchun Song <songmuchun@bytedance.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Muchun Song <muchun.song@linux.dev>,
@@ -96,9 +97,9 @@ Cc: Luiz Capitulino <luizcap@redhat.com>,
 	linux-mm@kvack.org,
 	linux-s390@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] mm: make page-table allocation orders generally available
-Date: Thu, 10 Dec 2026 13:54:06 +0800
-Message-ID: <20261210055409.21985-2-songmuchun@bytedance.com>
+Subject: [PATCH 2/4] mm/sparse-vmemmap: honor page-table allocation orders
+Date: Thu, 10 Dec 2026 13:54:07 +0800
+Message-ID: <20261210055409.21985-3-songmuchun@bytedance.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261210055409.21985-1-songmuchun@bytedance.com>
 References: <20261208133219.1559914-1-hca@linux.ibm.com>
@@ -114,105 +115,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PMD_TABLE_ORDER and PUD_TABLE_ORDER describe the allocation that
-backs a page-table level, but their defaults live in
-asm-generic/pgalloc.h. Generic page-table users outside that header
-therefore cannot rely on them.
+The early sparse-vmemmap page-table path allocates one base page at
+every level. Architectures whose intermediate tables occupy a
+higher-order allocation cannot use this path even when they provide
+initialization hooks.
 
-Move the defaults to linux/pgtable.h, add the corresponding P4D order
-and initialization hook, and make the generic P4D allocator honor both.
-Architectures that need multi-page tables can now override the orders
-and initialize the complete allocation, while the default remains
-order zero.
+Pass the required order to vmemmap_pgtable_alloc(), use it for the
+allocation size and alignment, and initialize P4D tables like the lower
+levels. Runtime allocation continues to use the standard page-table
+allocators once slab is available.
 
 Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 ---
- include/asm-generic/pgalloc.h | 11 ++---------
- include/linux/pgtable.h       | 24 ++++++++++++++++++++++++
- 2 files changed, 26 insertions(+), 9 deletions(-)
+ mm/sparse-vmemmap.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/include/asm-generic/pgalloc.h b/include/asm-generic/pgalloc.h
-index 58847ebcb9dc..69d34f26dbb5 100644
---- a/include/asm-generic/pgalloc.h
-+++ b/include/asm-generic/pgalloc.h
-@@ -125,10 +125,6 @@ static inline void pte_free(struct mm_struct *mm, struct page *pte_page)
+diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+index 7c41b751cc03..310951f4ff3e 100644
+--- a/mm/sparse-vmemmap.c
++++ b/mm/sparse-vmemmap.c
+@@ -317,12 +317,11 @@ static __meminit int vmemmap_pte_populate(pte_t *pte, unsigned long addr,
+ 	return 0;
+ }
  
- #if CONFIG_PGTABLE_LEVELS > 2
- 
--#ifndef PMD_TABLE_ORDER
--#define PMD_TABLE_ORDER	0
--#endif
--
- #ifndef __HAVE_ARCH_PMD_ALLOC_ONE
- /**
-  * pmd_alloc_one - allocate memory for a PMD-level page table
-@@ -182,10 +178,6 @@ static inline void pmd_free(struct mm_struct *mm, pmd_t *pmd)
- 
- #if CONFIG_PGTABLE_LEVELS > 3
- 
--#ifndef PUD_TABLE_ORDER
--#define PUD_TABLE_ORDER	0
--#endif
--
- static inline pud_t *__pud_alloc_one_noprof(struct mm_struct *mm, unsigned long addr)
+-static __ref void *vmemmap_pgtable_alloc(int node)
++static __ref void *vmemmap_pgtable_alloc(unsigned int order, int node)
  {
- 	gfp_t gfp = GFP_PGTABLE_USER;
-@@ -254,11 +246,12 @@ static inline p4d_t *__p4d_alloc_one_noprof(struct mm_struct *mm, unsigned long
- 	if (mm == &init_mm)
- 		gfp = GFP_PGTABLE_KERNEL;
+-	void *pgtable = memblock_alloc_try_nid(PAGE_SIZE, PAGE_SIZE,
+-					       __pa(MAX_DMA_ADDRESS),
+-					       MEMBLOCK_ALLOC_NOLEAKTRACE,
+-					       node);
++	phys_addr_t size = PAGE_SIZE << order;
++	void *pgtable = memblock_alloc_try_nid(size, size, __pa(MAX_DMA_ADDRESS),
++					       MEMBLOCK_ALLOC_NOLEAKTRACE, node);
+ 	if (!pgtable)
+ 		panic("Failed to allocate page table for vmemmap\n");
  
--	ptdesc = pagetable_alloc_noprof(gfp, 0);
-+	ptdesc = pagetable_alloc_noprof(gfp, P4D_TABLE_ORDER);
- 	if (!ptdesc)
- 		return NULL;
+@@ -335,7 +334,7 @@ static __meminit pte_t *vmemmap_pmd_populate(pmd_t *pmd, unsigned long addr, int
+ 		return pte_alloc_kernel(pmd, addr);
  
- 	pagetable_p4d_ctor(ptdesc);
-+	p4d_init(ptdesc_address(ptdesc));
+ 	if (pmd_none(*pmd)) {
+-		pte_t *pte = vmemmap_pgtable_alloc(node);
++		pte_t *pte = vmemmap_pgtable_alloc(0, node);
  
- 	if (mm == &init_mm)
- 		ptdesc_set_kernel(ptdesc);
-diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-index bc1353f03b08..c3d17046c51f 100644
---- a/include/linux/pgtable.h
-+++ b/include/linux/pgtable.h
-@@ -72,6 +72,23 @@ static inline unsigned long pud_index(unsigned long address)
- #define pgd_index(a)  (((a) >> PGDIR_SHIFT) & (PTRS_PER_PGD - 1))
- #endif
+ 		kernel_pte_init(pte);
+ 		pmd_populate_kernel(&init_mm, pmd, pte);
+@@ -354,7 +353,7 @@ static __meminit pmd_t *vmemmap_pud_populate(pud_t *pud, unsigned long addr, int
+ 			if (!pmd)
+ 				return NULL;
+ 		} else {
+-			pmd = vmemmap_pgtable_alloc(node);
++			pmd = vmemmap_pgtable_alloc(PMD_TABLE_ORDER, node);
+ 			pmd_init(pmd);
+ 		}
  
-+/*
-+ * Order of the allocation that holds a page table of the given level.
-+ * Architectures whose page tables need more than one page must override
-+ * these and fill the whole allocation in their pXd_init().
-+ */
-+#ifndef PMD_TABLE_ORDER
-+#define PMD_TABLE_ORDER	0
-+#endif
-+
-+#ifndef PUD_TABLE_ORDER
-+#define PUD_TABLE_ORDER	0
-+#endif
-+
-+#ifndef P4D_TABLE_ORDER
-+#define P4D_TABLE_ORDER	0
-+#endif
-+
- #ifndef kernel_pte_init
- static inline void kernel_pte_init(void *addr)
- {
-@@ -93,6 +110,13 @@ static inline void pud_init(void *addr)
- #define pud_init pud_init
- #endif
+@@ -375,7 +374,7 @@ static __meminit pud_t *vmemmap_p4d_populate(p4d_t *p4d, unsigned long addr, int
+ 			if (!pud)
+ 				return NULL;
+ 		} else {
+-			pud = vmemmap_pgtable_alloc(node);
++			pud = vmemmap_pgtable_alloc(PUD_TABLE_ORDER, node);
+ 			pud_init(pud);
+ 		}
  
-+#ifndef p4d_init
-+static inline void p4d_init(void *addr)
-+{
-+}
-+#define p4d_init p4d_init
-+#endif
-+
- #ifndef pte_offset_kernel
- static inline pte_t *pte_offset_kernel(pmd_t *pmd, unsigned long address)
- {
+@@ -396,7 +395,8 @@ static __meminit p4d_t *vmemmap_pgd_populate(pgd_t *pgd, unsigned long addr, int
+ 			if (!p4d)
+ 				return NULL;
+ 		} else {
+-			p4d = vmemmap_pgtable_alloc(node);
++			p4d = vmemmap_pgtable_alloc(P4D_TABLE_ORDER, node);
++			p4d_init(p4d);
+ 		}
+ 
+ 		smp_wmb(); /* See comment in pmd_install(). */
 -- 
 2.54.0
 
