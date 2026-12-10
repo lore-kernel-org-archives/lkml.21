@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.172.75.126
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926582;
-	b=z9CY+pUaLwmZKzsseNFP8jfoCCRbwLvATu6MUrhlldGaZPGA7OVXhV/C7lQT7MVhVnOb
-	 uBrZPmLi/peS1uVSPK9JVsvmIOPJthYUBwmWMmBZbwxpFYU3WLV3SQ9P43UVcOExdze9A
-	 Xm4KWJ4W5Yluwro3ThQbTIF60wurIGeDsxV/HiJwYbQAM/mo7e7PPkUf0zlNT/4Y3sDgd
-	 qWx8oZz5sFKypxmwVu3brRcyf2OZvrifaIDAT4yA84mUxkTS/MIIIide3YVyeTCdQxzTv
-	 KE2oeO2WkKHr4oaUweKa2nICxlelfuN4gPzXzVkYXFY2Zvj/AGkQd/IsHbZTxgLsyBw==
+	t=1796926589;
+	b=xHD8mpCjcVBvEcEYIFzOkSwt+re6LxXIHNEd+seMQEFD+NljhcATi/8h1jL1DbtVjjSN
+	 wlDVu6Dsi424+/gkrbwlWMa/ftb8i8h6+JU5irM3QC1Dx34VAccC4Vsu4ehWAEYs8VVgJ
+	 zwBpeiyQLUEdB5U0nHkbVKRtcFBBDtkTWQc76KHRQY610lD5IfVr6nhK1qcFAP8bLL3FL
+	 c4Pfsm4sx6MPPHC47aAbVP3b3HVnMQD5aQhGHkmOHcCydl9/DxufV4BKPa/zGiSU3pTHf
+	 PtvMHJg442SkuuBHS3jIsm2ei7mCNP/0uSTh1eNG3r9dMSEwkn3+CO3O2wL+NJTpsDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926582;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GKkiLyj3gbtL3j8vCX0AkILTyVsV0+TecQ867UZplAI=;
-	b=HShNKUAEvkEIFBTA4u/uc8IN1laIYyns8h9CwFaEtAdUy4AFyljGT8sjTJNUpvpzMIxl
-	 5V93Afm6T0WDdOGE7DDszINFiJh2DV9IIzIGukwP77NZXItB0P/7Akf057zCyEw3tTh+2
-	 4HnYR/YJwkb+6mo3xTpBhZldGRo8ga/QoTK+xaIOsNvl+5FfFZGJwJSXmfMUOoZzdeqbe
-	 UnMWJ/IRObdyn3cny7km5M7FUyYkEJwCkbALCdYqtJ4C1k1NYdHGn/iFJ51ehxJHYMV0f
-	 BbxhfZ7Ykr8A+IeSqLfiXydjAuR+hJNULfUBVE3JC6SYB3zbrP93MwGQbnyklovAXkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926589;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=at5ZTCPTo6Sbm6oKJLZYGXdYSCPwhdTp9yRkDn1vUBM=;
+	b=3AUvd9WJwTuNzt1uS4CfVX5m/7hhBvH1Ww/ynuy55Lc3GN+3GnaZ1zfI63Au6Cyq6hV6
+	 CI5SrKp75DleshVG/hcHV55crXebWbveJjKg1n/WbGPcOn0VNKVrs8O3gBTfMeppktLKJ
+	 lUOB0DAjo5xxQjtwV6YbaClQDhTHDsfF3tKJ7CL5cq1uHJSLA+s/yIpmVfIHLIHf2LeZv
+	 CznjZeobWzCdoktBknUkXHkkZmttnBj4Onb0LBi9/fFlVen1xv9mRGClYfuoO5CvX1PrW
+	 eabsQd/n+Z4AE07bgHtCYmrAH8jY2zkX59ZGeJApQob3GaSJE3dBiiHs+KCj/PC1bGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B9A2D606A68B;
-	Thu, 10 Dec 2026 18:16:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9A2D606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=mantly.vip;
+	spf=pass smtp.mailfrom=mantly.vip;
+	dkim=pass header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=SK85nncq;
+	arc=none smtp.remote-ip=144.172.75.126
+Received: from mail.wgnode.com (mail.wgnode.com [144.172.75.126])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6077606A33E
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:16:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6077606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mantly.vip
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mantly.vip
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=U9Mf4O6q
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 31F801476;
-	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
-Received: from [10.57.54.4] (unknown [10.57.54.4])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 45CD33F632;
-	Thu, 10 Dec 2026 10:16:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796926580; bh=pRcBWqfBNVU1xJ1gL0u3P3rWcNLWi7iUYEF6BUX9wHg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=U9Mf4O6qWae2U64CEpd8hOF74mvp/tNJF8wMxkErAm6Qkto934RZNgrQclT7CVonY
-	 wEWZTN6GIRqDoljO1kevL9BYenKUe1leZpBgQpPT0z/0r1Crtm5drGeKZbt24Ffrxq
-	 lrZejJ4vUmr9h0tCEI/9fwCsqAaUW4Kkl6nZ+t1A=
-Message-ID: <160e7ab9-7139-47f0-b9df-fe231e3f93e9@arm.com>
-Date: Thu, 10 Dec 2026 18:16:15 +0000
+	dkim=pass (2048-bit key) header.d=mantly.vip header.i=@mantly.vip header.a=rsa-sha256 header.s=dkim header.b=SK85nncq
+Received: from mx.wgnode.com (mx.wgnode.com [127.0.0.1])
+	by mail.wgnode.com (Postfix) with ESMTP id 4jlgrP0dTHz3NtF
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:16:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mantly.vip; h=
+	content-transfer-encoding:content-type:mime-version:references
+	:in-reply-to:x-mailer:message-id:date:subject:to:from; s=dkim;
+	 t=1796926580; x=1799518581; bh=at5ZTCPTo6Sbm6oKJLZYGXdYSCPwhdTp
+	9yRkDn1vUBM=; b=SK85nncqnrDKoqMYQnNgQ1wxrzkIo50RTEZAMVG35cl7g2/E
+	KQ31360hEhOJcf1f4z6yQx/yJHBDLz2Utk0u8H1aMl6xauP9WeMVWgT4ADekjO1n
+	+QdxMwVZ+g0aBmTVXQbXwdKiTjm2+RgV6HifLd3wjQAgfW7zajZnyZiDQH7TN3De
+	F6Ppy4spOoyyHiwbGTmFfiLht6Ys+lX2SaNNqTqRB/CG46LflOUmc87mEWI+8Za1
+	JKZbbYv39tYDWRwr7NaeRoDP9+jygXq+bobJlJrHvai6tRcPPG74S6crlWG04jlD
+	e/5Q2j41sam+uebuyM38JEVafAkpDqBkfIZr7Q==
+X-Virus-Scanned: Debian amavis at mail.wgnode.com
+Received: from mail.wgnode.com ([127.0.0.1])
+ by mx.wgnode.com (mx.wgnode.com [127.0.0.1]) (amavis, port 10026) with ESMTP
+ id j95x-yZWsdxW for <linux-kernel@vger.kernel.org>;
+ Thu, 10 Dec 2026 18:16:20 +0000 (UTC)
+Received: from william-x2-elite.localdomain (pool-151-202-48-158.nycmny.fios.verizon.net [151.202.48.158])
+	by mail.wgnode.com (Postfix) with ESMTPSA id 4jlgrL4Lvvz2JqV;
+	Thu, 10 Dec 2026 18:16:18 +0000 (UTC)
+From: William Mantly <william@mantly.vip>
+To: srinivas.kandagatla@oss.qualcomm.com
+Cc: abelvesa@kernel.org,
+	alsa-devel@alsa-project.org,
+	andersson@kernel.org,
+	broonie@kernel.org,
+	conor+dt@kernel.org,
+	corbet@lwn.net,
+	devicetree@vger.kernel.org,
+	konradybcio@kernel.org,
+	krzk+dt@kernel.org,
+	kuninori.morimoto.gx@renesas.com,
+	lgirdwood@gmail.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	perex@perex.cz,
+	pierre-louis.bossart@linux.dev,
+	rdunlap@infradead.org,
+	robh@kernel.org,
+	skhan@linuxfoundation.org,
+	tiwai@suse.com
+Subject: Re: [PATCH v5 00/24] ASoC: qcom: AudioReach Active speaker protection for WSA88xx
+Date: Thu, 10 Dec 2026 13:16:18 -0500
+Message-ID: <20261210181618.29458-1-william@mantly.vip>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261204113101.1141644-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,67 +92,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drivers: firmware: add ARM on s390 accelerator
- driver
-To: Arnd Bergmann <arnd@arndb.de>, Sven Schnelle <svens@linux.ibm.com>,
- Marc Zyngier <maz@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Sudeep Holla <sudeep.holla@kernel.org>, Ard Biesheuvel <ardb@kernel.org>,
- linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Hendrik Brueckner <brueckner@linux.ibm.com>,
- Ulrich Weigand <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
-References: <20261210144240.351272-1-svens@linux.ibm.com>
- <20261210144240.351272-4-svens@linux.ibm.com>
- <15fbf9a0-b6ca-46f8-aabb-49bd06494244@arm.com>
- <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <53949b15-1a97-4612-8d6a-c2084c736733@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-10 5:40 pm, Arnd Bergmann wrote:
-> On Thu, Dec 10, 2026, at 17:12, Robin Murphy wrote:
->> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
->>
->> As far as the rest of the driver goes, the lack of any kind of
->> synchronisation is rather disconcerting. What prevents TTBR0_EL1 going
->> out-of-context while the accelerator is... accelerating? Certainly not
->> SVA, that's for sure.
-> 
-> The st64bv0 instruction in this case is safe because it is executed
-> synchronously and there are no background memory accesses once the
-> instruction is completed.
+Hi Srinivas,
 
-OK, then it would be nice if the patch made that clear. For all I know 
-the payload of the ST64 might just be some source and destination buffer 
-addresses and the return value signifies "you are number 37 in the 
-queue, I'll have your result in 5 minutes."
+A data point from a retail Glymur machine: ASUS Zenbook A16 (UX3607OA),
+4x WSA8845 (woofer + tweeter per side), x1e80100 machine driver.
 
-It would not have been my first guess that you can offload enough useful 
-work behind a single atomic memory operation without blocking 
-asynchronous exceptions for an uncomfortably long time, but oh well, 
-interesting!
+Without SP, the speaker digital volume limit of 81 (-3 dB) in the machine
+driver is the loudness ceiling. Even with a host-side port of the Windows
+Dolby tuning, the output stays well short of Windows. Raising
+platform_max to 87 gets roughly to Windows level, but needs a software
+bass limiter to avoid low-frequency over-excursion. That's exactly what
+SP should handle properly.
 
-> It is SVA in the sense that there is actual hardware using the
-> process page table to access its memory transparently, but it is
-> different from PCI SVA in the way it gets there, in particular
-> not using ATS or SMMU.
+I'm happy to test the series on this machine, including calibration. Is
+the glymur branch of your linux / audioreach-topology / alsa-ucm-conf
+trees the right base, and does a 4-speaker Glymur retail board need
+anything beyond the CRD DT changes?
 
-I meant that if there _were_ anything asynchronous, the SVA framework 
-would not help with managing it, since it is rather than point that the 
-PASID context exists independently of CPU thread scheduling.
-
-But now that you've said it, yes, I do firmly think that this is not 
-"SVA", just like SPE and TRBE are not SVA either. There is no IOMMU, 
-it's a CPU component using the CPU MMU to do CPU things; in this case 
-apparently a clever trick to effectively implement custom data 
-processing instructions without impinging on the ISA or system register 
-space ;)
+Notes and configs: https://github.com/wmantly/asus-zenbook-a16
 
 Thanks,
-Robin.
+William
