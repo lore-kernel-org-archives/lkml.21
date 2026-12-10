@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891869;
-	b=dy/vwMMY7QqLC86KXkXgzxmOkg/7feoPFSKhsQ4aitdE1JfleWaGBCUeEIQAa5lw21/8
-	 bqnEp68MHTRcvWg9EO66+Hn+mJtIt6prqtwmv4qqaQf90OjeTbO8p2VF6ACjT9v8so7i1
-	 TAFhBVaWRkAdgb1nKDLiW5rzG6YKu4Sf3Zq/oS83bYzbe5/hlV4fuGcmyod8EpfhPmoy0
-	 EdmysOM4wCOr9Wn7fXJY27/Rt5JVuMId2RsymhBD0XMB23evnTZUb0tlctdolJpVMHndk
-	 jpH28a45t+YgRyNR6sfWJ/ftMgitbsFNWRp4SaRaD8q0vktF0f27T4zw3iqlKpdA37w==
+	t=1796891893;
+	b=mk6k8OZLxSW7xM2UT0kAEDpehGo+f4F0cBpyyHHhdmHJ6gDo3iE2q1PUGMaHvwABxyZa
+	 GX9qhCNjLJg/GUEeHbmDik91M1McVYZ6hPXGAK+nK10M/UolmPUnlP2xA0Fa0Mh7M5qmJ
+	 RFSs5Fb16j2tl0n0dggOaFYcabglC1YxaeBQApM6OM8rTigNmW29nkaShpkpcNRNvjjx6
+	 d6KZFER4+1HKfyJL9LumKtQ94Umaa/OnLsPYf2YZ4oqubSCDCqNVoShTjnm/Moy+TndG4
+	 HzFUk/+Whf2i12aMDoYgshNUiCpxAeMSopd/eq2ln89eXE/quQC/7vpKxNhYRtmybYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891893;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Y3NbN033EKSXMB79c3rfklUTgvU1BuVIbWNpTa5uuco=;
-	b=jgnsB4Skw9Yyht7c1Av55wuck/iPV6+JcaJLGYn1OxIbHhUKibTJ2e+/VnyMcsgoWlBW
-	 9o1qnA5u5pfH7ukF1Q6jX94EUMsMz3OZzYe8w+pccDr4eb3OG5c7plTZkKzsvhY760Oxp
-	 k/jkLuKZkyr08Ob4bQ70FY3L7Xl3Cd0dxyM1+/+bVyoknF1G6HBKw0Xv3i/gshQ3FmJ+4
-	 n6J/cP3EJ9v760bUVRK59OkgXU/tHyTnvuhA1Mj7wwBV9fRJ1mBUJMbLPOkOOiI2kEZVc
-	 uzZ667Yiqs4E3oUhh/KG++bEr385tN4TXd8TMdo8UqdeUrcfY5oRRB2Wpfq092/ejAg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=qCeV4RDRgfazysks6R9iOS+I67+++XZHwUV6dDHXezc=;
+	b=UibVkPj2N840ZDYAyHu3S2FZa9MQgTvFPsZUxfl7XIWRU4R6PjVoRE3809KJr47xSzd9
+	 GKbgszALR3+duTK0NckHWSOqLkNFEXKm8kFaThgw0DsUCZljieMoM/4N/xT8JiNjVBI9c
+	 9PYo+01a/FEkUa2CqvjwZndHHE0G8TENHq6wdKeYQvUb3iBI8p7JCvu4Znk7ZPRWWZ4tG
+	 rJEvA8Eh3wcurimZ7qw0uPB+iUl5pYhdbJNYOdGkuUIbYJqb/T6TeMU2T54ZVg6RuZNUR
+	 6OlUJaj079mtqdcuI7028/ODBsMLGw1tuXRBEs1sxszZ2EPwJ1QOTms+33sPq7g4z/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jEGa5HOy;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=PkMwqcMb;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D85606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:37:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24D85606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B298606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B298606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jEGa5HOy
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so14998655e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:37:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=PkMwqcMb
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ace304021eso18456561fa.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:38:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796891867; x=1797496667; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=resnulli.us; s=google; t=1796891890; x=1797496690; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Y3NbN033EKSXMB79c3rfklUTgvU1BuVIbWNpTa5uuco=;
-        b=jEGa5HOyVjHkrSXJC4l/oUQgw6HWdVqZcoJcwyrhYB3f4K/FQX0VeFQyeb9v9E0D02
-         bBxRCLIhmU94zySm8oEWce9uRPXqKGfU6jYupD484r27X/KeFTRoO7y7MlSPMWV3PxWy
-         lP1/F+9USvz0fgvbnTeAs+8GjXybaMGWKkcCha3kN0PsZumlNOjh4ExWBG+C8GNxS8g+
-         ba1m8u2wySOXJk6eUEAEckSbkSAqJh3WsOUMDLZRVX8nb+oOMZcRByHmOUChlwlUhkMw
-         wpphXl2d7kfnXzeRVciqWFwNGWMb8kvJNxuF3Lrw51d5J6iMDhT25v5abhwIFyJDstpZ
-         o0nA==
+        bh=qCeV4RDRgfazysks6R9iOS+I67+++XZHwUV6dDHXezc=;
+        b=PkMwqcMbKntgVbFrxPxT+eFRyZKrfWsDChUZReaXWVVqAbTM4wOaQoK3Fe7GXjYwRZ
+         ghlXCmP+PxoOrgtTl0YbsQWsaXrW6Rih0NemOU0E0VXWGJ9JdXJj/mawAKZPujP6Y70M
+         QP6TYwas5TTxAhfkUgqgOVzaouqQBL1uN6XMNYaamTLtnrIT4zU4cOqqaVvEpRfluNtK
+         Vk/paPKiFHDckDFHuNflhiNlqVfR6NevXBc4YAHKUBnTQ5BsVR5Zxktg2aQb4RLBqZiB
+         UW0s5gSFpVfXTTj0CF45R/DL37WfTE7D41nsIgjHb0rWRqEj+osUZMOa8b2+CagyF8I6
+         ERjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796891867; x=1797496667;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796891890; x=1797496690;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Y3NbN033EKSXMB79c3rfklUTgvU1BuVIbWNpTa5uuco=;
-        b=k28/mVHgV2BawiVfvKJiKu21R6lAnWw3rBZ+BuQbMRUfuTAh73oXrRQzxZyFZ6koMl
-         9EIRMz7Pa0pfZ5xiq82KMkfFz3EpVIrE85H9tydp2/Pqr8lh/fHWWM/qAy2lpVtMCKvE
-         1ZXF3wlGAYAUyafcDXCqkB/aVyT/wZAygQuiSXxddyo03dkIWp/Jweugei5BS83QbhPs
-         cgd6VDQMkt19T2wllw9/yUcQ9FlPpAXRoLpye5nYrsAIYo12BkqJKoUk8iNmDMZa43kc
-         IZALCIEYMF0K1esuw7LnPZVFOO/ub171yHQRDUVsFTTr1ZLu+21jOrpmGkURNEVLir98
-         iIDg==
-X-Forwarded-Encrypted: i=1; AL+hErFGDaT0xzqTaL1wjTzsyzJu07AKDIUQBfKdsJV4RN8kt8rPJxac9hjr7qncuObecdHX03J0gI2x1tuXBR0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+C3zhik1rdaTHisdBREAnvctOqseVgAVN/OKOAqM4+YV/5Wuy
-	t3G2otwCUhoWu7k52NCMjQJ1bJ0GzD/nD/uJ6BePmDLgUekkHA8XNXXh
-X-Gm-Gg: AZFdTZd5ZvqUTIgsFahHJjpkpyO/dHgzKhVWTU/hqlWSjLujqViTi/S1t4eE697Y9U/
-	P9m1cJRb1SmlBjz7mC5KE5Zy+pHYZNjUsExTYCbWnkygZHGTBxiHIDsDW4p5TwBqTguwbjMCNVf
-	rHN+EVdsJQ/DQXuIcKUN0cIjC1tKqQed37nYP5ZcW5aOnMH3GDP6RjTDbi7TLxkV5OOwIJbVOZl
-	E29GH8X2vyr/o7dUywo6KQl85c9IXEWRbzAps9BUjHLuXtGAP2jZkQBoEIYefcrgGNsIX4/D3pL
-	T6WQ9aWL2UFhwx6K3bXYsGnllln32K4rq0N77k+esJ464V59brz9a2Bm90T8jkYfeXAiBpl7axi
-	1/+81tAfbdAfDkmt2nAolQetNzEUz34yhjxGBlRia8MVZayN8apLv+5Lre+0uIFearoj31zI4Lz
-	yvTP2EOAOAPJpRuZ33pYD1AURY8PALGgqIjaFByflZMrrbHLwnEGiaoIBJpx+YnAKPBcYJ4K2qQ
-	H1KMyP592BN5le+Y4ckSivMR6JGVriwAiKUHtrL3eNuMVheIm+Xiqsut4UKir8y8ruKN2ca5eoF
-	RghX7O7o0+MIXEp2Q/rodA4BtTx5gHLVQy174JtBQsnu7MCsh7OVZQLrk8jhVRReFQ==
-X-Received: by 2002:a05:600c:4f45:b0:4bc:21d1:6aed with SMTP id 5b1f17b1804b1-4bc21d16c25mr9157485e9.24.1796891867152;
-        Thu, 10 Dec 2026 00:37:47 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0f803sm18226795e9.3.2026.12.10.00.37.46
+        bh=qCeV4RDRgfazysks6R9iOS+I67+++XZHwUV6dDHXezc=;
+        b=F7ijVQWYrHjt3wBskJKpoSdSk32NYX/L2dlFuBMo+u5L4J9Bx4/j49ZAxj0J+DvqBt
+         Y5FWSqpGA7GxIk2lTD27tqhD/R7Vm9lrYrTkR4bZN5a9kvhYGilGAbYLysLiAnbBmMCh
+         SMbbxMckuxNUrnodSM+vZk4mCEKtBc7dpSGQ8vStUguD92KtVFTy+uVcJuX+rezWZxjf
+         rNdgskit/BS4ZBv3WRKJ0Hf+cYGW0cv0ztT/M9nBIsf55o0XL5OOEel7dnFVVUXXUSkw
+         jUWERGI7uXy1C2K+2ggtJQP/9RECGbLrzqol1IrNSx8xu0XoUDGB/c93pTByyJpKmwJ8
+         9QJA==
+X-Forwarded-Encrypted: i=1; AL+hErFJBnFQEYpWOuXpq/8dLSYEpoxUyU9kl7L2AVH6B7/GlXNdPl/RDNoAtc4YU7o0m0HOT9s2YjcN4Auyw04=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyaFsc2w4KQnt+Ui3Sd7qPxPQVW8p/mRoHnpPw3aQ91Qs+jxTg
+	QVT2qdI+MFriGkpM5xi5QbC3H8O+mI9Xvhuzhm/invkBUDe65zTQQwoaSe0MMn/8m1E=
+X-Gm-Gg: AZFdTZeL7L/1tAW/vwLMd6opJUt98SthfZ2tHUU52HkR7OuUSs0VO2zhJZ+vaujN3HT
+	UkuoFt1MXoPkbe6Cges0GTQbeV4dOaQFclNqlOuH4x/aEOVymtFiQXeqxzqIVmT9KGeJmT/X7w+
+	DoaZONe245pdChLJoPrw4uRVy24T+av7lkCz1LxBg1Mu1NncZeYpaYCmNmFnVhJW6itUQaFq3P3
+	Y+YqGd/MD/A4uC4uL7Q7c4KQxpR7UwfBybxhGGPBnbewiXxTeiQ69FWWJ5fIa75wsIJ+cRQ2zm/
+	jPm7Jid00nskRXZvIwoXeT9H9F0j6iH8mgQq3sErb9Wmlt/mlAmI8HvTLo/6hwNeDBCJIFqV02N
+	6opwfFkOuUj5G/CnP/7sRtXp7rvkthdhMAah84x2l6XV0vf/aSTszY0aMWHHGAXiiQb2EO+1ShN
+	hXbhoG9hkQCEnmstwuYtsBZ0r+fl7MPdoCvZvv0Ogn6neJfRhmVpmhoOcZhCICBWoCF5sF1nLW2
+	SSAyy9Wd1zxLVjNQNQ1IMHbhhYx6m7U8/1dcSlsZduehpWYBsmha1lReBOwY9zWsXGZs5GbEPeu
+	Neg7dQuTRHDIj4m73w5r13xpsqFLTs78DDvOOVM=
+X-Received: by 2002:a05:6512:3b92:b0:5c3:b41c:dbdc with SMTP id 2adb3069b0e04-5c3b4c322aamr1426685e87.17.1796891890290;
+        Thu, 10 Dec 2026 00:38:10 -0800 (PST)
+Received: from localhost ([208.127.45.21])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b4596317sm1053320e87.28.2026.12.10.00.38.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:37:46 -0800 (PST)
-Date: Thu, 10 Dec 2026 08:37:41 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H . Peter Anvin"
- <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas
- <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/tracing: Flush persistent ring buffer cache on
- panic
-Message-ID: <20261210083741.2005add9@pumpkin>
-In-Reply-To: <20261202053440.2609843-1-mhiramat@kernel.org>
-References: <20261202053440.2609843-1-mhiramat@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Thu, 10 Dec 2026 00:38:09 -0800 (PST)
+Date: Thu, 10 Dec 2026 09:38:05 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jason Gunthorpe <jgg@nvidia.com>, peter.fang@intel.com
+Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
+	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axpjlc3AUmhgc-Ld@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261208201716.GA1125654@nvidia.com>
+ <axkkAlhECrhp6HBX@FV6GYCPJ69>
+ <20261209133339.GL139675@nvidia.com>
+ <axlq9OdfXKPDN9LI@FV6GYCPJ69>
+ <20261209151122.GS139675@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,107 +112,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209151122.GS139675@nvidia.com>
 
-On Wed,  2 Dec 2026 14:34:40 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+Wed, Dec 09, 2026 at 04:11:22PM +0100, jgg@nvidia.com wrote:
+>On Wed, Dec 09, 2026 at 03:54:54PM +0100, Jiri Pirko wrote:
+>> Wed, Dec 09, 2026 at 02:33:39PM +0100, jgg@nvidia.com wrote:
+>> >On Wed, Dec 09, 2026 at 10:50:34AM +0100, Jiri Pirko wrote:
+>> >> >In all three cases the values are reported in the signed evidence, not
+>> >> >sure the use case of exposing them separately to userspace..
+>> >> 
+>> >> Exactly. What's the reason for exposing them in parallel? If userspace
+>> >> is interestested in them, it can collect the evidence and parse it out,
+>> >> no? Why kernel does need to do this job?
+>> >> 
+>> >> I'm inclining into just don't expose this "personalization" evidence
+>> >> part.
+>> >
+>> >Well, AFAICT the use case of the personalization is to allow the VMM
+>> >to inject configuration into the boot process of the VM.
+>> >
+>> >So, logically we'd want things along the systemd path to inspect the
+>> >value and take different actions. Parsing 3 different incompatible
+>> >token types to extract it is not reasonable. It is why all three
+>> >arches gave a way to retrieve with a direct call.
+>> >
+>> >It should be made easy and uniform so personalization can be useful.
+>> >
+>> >I just don't know if we need a sysfs file or if a ctlv is good enough
+>> >because I can't guess how people even intend to use this in Linux...
+>> >
+>> >But at a minimum there should be a uniform ctlv, I think.
+>> 
+>> Fair. I looked researched who reads these values today::
+>> 
+>> - Confidential Containers and Kata put the digest of their "initdata"
+>>   (agent policy and config) into MRCONFIGID, HOST_DATA or the RPV, and
+>>   the agent in the guest compares what it was handed against it.
+>> - Azure does the same with the container policy hash in HOST_DATA.
+>> 
+>> So on every platform it is one opaque value, 48, 32 or 64 bytes, in
+>> practice a digest of a document the host passes in.
+>> 
+>> The other two TDX values are different. All three are set by the VMM
+>> at launch, 48 bytes each, but I found no reader in the guest for
+>> MROWNER and MROWNERCONFIG. MROWNER is checked by verifiers from the
+>> quote, MROWNERCONFIG by nobody I could find. The same goes for SNP's
+>> ID block fields.
+>
+>Yeah, not sure about SNPs other stuff myself..
+>
+>> So I would do this:
+>> 
+>> - device-get of the base family gets
+>> 
+>>     # What the host set at launch, immutable since.
+>>     personalization?: binary(1..64)
+>> 
+>>   filled from MRCONFIGID here, HOST_DATA and the RPV in the other
+>>   providers.
+>
+>That seems a reasonable place to start.
+>> - ignore mrowner and mrownerconfig in TDX provider. A verifier has
+>>   them in the quote.
+>
+>It looks to me like the two owner IDs are also intended as
+>personalization information as well (and nobody used them). Why they
+>split them formally is mysterious.
+>
+>I think Intel should decide here if we concatinate all their values
+>into a giant field or we expose owner as say personalization_owner
+>with the two concatenated?
+>
+>Though given there doesn't seem to be use of it already maybe it was
+>just an idea that didn't work out and we can ignore it.
+>
+>We need to document the mappings for some of this stuff so admins can
+>figure out how to use it..
 
-> Persistent ring buffers (configured via reserve_mem= and
-> trace_instance=...@...) are mapped as write-back (WB) cached memory.
-> While x86-TSO keeps caches coherent across CPUs during normal
-> operation, it does not guarantee that dirty cache lines are written back
-> to DRAM before a hard reset triggered on panic (for example,
-> emergency_restart() via acpi_reboot() writing to port 0xcf9, where
-> neither stop_this_cpu() on normal WB memory nor acpi_reboot() flushes
-> CPU caches).
-> 
-> Currently arch/x86/include/asm/Kbuild falls back to
-> asm-generic/ring_buffer.h, leaving arch_ring_buffer_flush_range() as a
-> no-op on x86. On real x86 hardware, a panic-triggered reboot therefore
-> loses dirty cache lines in L1/L2/LLC for the persistent ring buffer: on
-> the next boot, rb_validate_buffer() either detects inconsistent pages
-> ("Ring buffer meta [N] invalid buffer page") and discards the affected
-> CPU buffer, or validates up to a stale commit pointer in DRAM and
-> silently drops the last several milliseconds of trace events immediately
-> preceding the panic.
-> 
-> Implement arch_ring_buffer_flush_range() for x86 using
-> clflush_cache_range() (chunked by SZ_2G to accommodate unsigned long
-> ranges against clflush_cache_range()'s unsigned int size parameter),
-> falling back to wbinvd() if X86_FEATURE_CLFLUSH is not available.
-> Because CLFLUSH/CLFLUSHOPT broadcast across the cache coherence domain
-> and require no IPIs, locks, or sleeping, the panicking CPU can safely
-> write back dirty lines from all halted CPUs in panic/NMI context.
-> 
-> Tested on an x86_64 Intel system with repeated sysrq-c panic reboots:
-> without this change, 0/5 runs preserved a trace_marker written
-> immediately before panic and 1-4 CPUs per reboot reported invalid buffer
-> pages; with this change, 5/5 runs preserved the final pre-panic
-> trace_marker with 0 invalid buffer pages across all 8 CPUs.
-> 
-> Fixes: a494d3c8d539 ("ring-buffer: Flush and stop persistent ring buffer on panic")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> ---
->  arch/x86/include/asm/Kbuild        |  1 -
->  arch/x86/include/asm/ring_buffer.h | 31 ++++++++++++++++++++++++++++++
->  2 files changed, 31 insertions(+), 1 deletion(-)
->  create mode 100644 arch/x86/include/asm/ring_buffer.h
-> 
-> diff --git a/arch/x86/include/asm/Kbuild b/arch/x86/include/asm/Kbuild
-> index 47ef8cb482e3..b26bdb0f3699 100644
-> --- a/arch/x86/include/asm/Kbuild
-> +++ b/arch/x86/include/asm/Kbuild
-> @@ -14,5 +14,4 @@ generic-y += early_ioremap.h
->  generic-y += fprobe.h
->  generic-y += mcs_spinlock.h
->  generic-y += mmzone.h
-> -generic-y += ring_buffer.h
->  generic-y += kexec_handover.h
-> diff --git a/arch/x86/include/asm/ring_buffer.h b/arch/x86/include/asm/ring_buffer.h
-> new file mode 100644
-> index 000000000000..2f0c03b009d0
-> --- /dev/null
-> +++ b/arch/x86/include/asm/ring_buffer.h
-> @@ -0,0 +1,31 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +#ifndef _ASM_X86_RING_BUFFER_H
-> +#define _ASM_X86_RING_BUFFER_H
-> +
-> +#include <linux/cacheflush.h>
-> +#include <linux/minmax.h>
-> +#include <linux/sizes.h>
-> +#include <asm/cpufeature.h>
-> +#include <asm/special_insns.h>
-> +
-> +/* Flush cache on persistent ring buffer */
-> +static inline void arch_ring_buffer_flush_range(unsigned long start,
-> +						unsigned long end)
-> +{
-> +	if (start >= end)
-> +		return;
-> +
-> +	if (!cpu_feature_enabled(X86_FEATURE_CLFLUSH)) {
-> +		wbinvd();
-> +		return;
-> +	}
-> +
-> +	while (start < end) {
-> +		unsigned int size = min_t(unsigned long, end - start, SZ_2G);
-
-min() not min_t().
-
-I'd use 'unsigned long size' as well.
-Or just change clflush_cache_range() to take an 'unsigned long' size.
-
-David
-
-> +
-> +		clflush_cache_range((void *)start, size);
-> +		start += size;
-> +	}
-> +}
-> +
-> +#endif /* _ASM_X86_RING_BUFFER_H */
-
+Peter, could you please provide feedback?
