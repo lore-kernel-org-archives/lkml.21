@@ -1,49 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796900823;
-	b=AkZDXdEs4ceJjIMiHA9HFaLVzFwOedxxF2VGX0rNquvpXdvvBQIaioIVtmaHRwlp8ca2
-	 EQKqz4YD3r3XcmSn0w64q8Gj3MS95TbJbp9ahCY3O3OAtGLV5McCinEeWNmT7lQot/gSK
-	 jjjroFMl/T40yezaxEysHSzIIUxGuBB6RCoacF44Sm4Pl1oVgMFCKj0mXXJHftV/e3cOJ
-	 3T2gMMx/1hsyTnaQH8tSl9YHwAotbbsVePSUc+3I1rI4eZ/2PMy6IuIP2454a2J9BAYny
-	 q/i/qTrT7uLCLREP3uwGqQlWn7h5BP/myXFPznUFge/MMx0mTVvJ/WmHiXxgN/rZa1Q==
+	t=1796900863;
+	b=F0wf92pnUxTa0ywQS2+v8Yas9wycAqQWjXw25QWupNKXT4JSuUnNmyqkVi4vEf+TTZwH
+	 nuIw9EfG2JWzfsbuPMCr4CAVFBDdsRWPrNXm6rKmNGMh0T3Un16nKYP5IIYqs2YeNWogH
+	 ZAFjzK11fkXSeuFxayvLYtbbqlyPZfr2LOI7yYQfNc30vjghnLuZpciRg5jHlPNq0GA/R
+	 2OEl1AhT8TpIMYcwmnyYZxMFsPrJnFTueUJeLnRapqxDha8lf+E+bb9MgvKGLqLM3MZsc
+	 Gz/Z4GBHHj4FbD6pmhYcxBW8d8wC7Q2AegDP5DHaRAo9sb6Rna5WdDQpdcrGZXdWYXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796900823;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=SqQjJ9P+bGhF3ZXH5Uie084Ew4VL5hwCh7qValbjH4c=;
-	b=pYZpJfmmHL+dopEuBZqiJKxb4/rvzU9UI6GChh7EHgKmjwpwtseqP6bshtExODd7XPfv
-	 EucQ/dFYhXYcNije6uqTLJ/i1BhUn0hHG24avaEqbCbL/fX1+OQBwAgHqvTOAOqWEhrNm
-	 0PEir4k9poRtwkmCAMcwmg4jPP0rUudV0uMtY/ZGXWyknMu3jarrkWQvhWmJUHubpZUB1
-	 52u7YA5riJSPCU9v3AygvmKnOkGzZYtvznqWBfXL01pSu+20Ua5JL6F/pue17qbO1gUC2
-	 B04GqQ6rScG2/7xLFCZdpjj/2O/fjyuiw/z/ZTAXZh6c3G5GSWhIcdcKOJC5QwGkRNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796900863;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fMq69UJGPdyD7lQa19sXdXtUenMjvXrrtjXzT8Eb7PE=;
+	b=hyxA2WoJabDmxKpBjnhf+9Kvji7xBQLuAQ780yNliPFUc6SNZavzWFVDrn3FGk68QblP
+	 tH932gGECB2GVyxNP+g+vnpmzGXX70dkQ2Xmj6oNm9wcvKDjiOMCxMKK0LPSXzKwSdzBn
+	 uTZ1CIkWF4iJ9uqW0sEbFHLokQyhA0DnfVm7+tLrvpw7RnxnDVoQP1q0uqX/cvQP6C7MD
+	 K5cVHvrOivzaK79rOFe7gdElVX55tpRsZbpseOjkHIvNblsukH+k1KqGJvkRZ09h7tHIy
+	 ku7LRlhAGXmT/Gk1XE2Efb65fGdnovwbsR2Gpluc40dr0RiS1PeyZT7aslkBErPLVpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Y0hxnj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1D9606A31A;
-	Thu, 10 Dec 2026 11:07:03 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SnynKYvl;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E914A606A31D;
+	Thu, 10 Dec 2026 11:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E914A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i2Y0hxnj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD4A1F0092B;
-	Thu, 10 Dec 2026 11:06:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796900823;
-	bh=SqQjJ9P+bGhF3ZXH5Uie084Ew4VL5hwCh7qValbjH4c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=i2Y0hxnjbG5vjJ5qN4SBKeQQZSTR/IeO6paPA895zjamrHjbFN7oR7MET63g5I+38
-	 aNP629xHWnc9Faq6X90MDT2drtc/WKXL4kTJAj0vwockfh8Uf9pfYCil5OXYOKSfzx
-	 gHssm+HD9QC08RvUJTD9HVHYv740L19GbYKlSnNWIx0280JPg7vKyBJZPHv0Tod5GH
-	 q1MIP9T90kVgLRW08TvrRIgFdWoroTqx9NpPuunk9CyDnqpfwNUDln4HErdpgnckcS
-	 4cwH66WAAxpSSFxQTqHnLjdZIY0hFNxY7+69mFDIpIWZl259MbNABr/iIbnvUoyJdV
-	 GRZvvLoVqHJng==
-From: Yixun Lan <dlan@kernel.org>
-Date: Thu, 10 Dec 2026 11:06:32 +0000
-Subject: [PATCH v11 2/2] scsi: ufs: spacemit: k3: Add UFS Host Controller
- driver
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SnynKYvl
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 97AE016F8;
+	Thu, 10 Dec 2026 03:07:38 -0800 (PST)
+Received: from e122027.cambridge.arm.com (e122027.cambridge.arm.com [10.0.129.60])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 04B3B3F7B4;
+	Thu, 10 Dec 2026 03:07:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796900861; bh=RV4fB7q2kMoQ3UqeIz18RQQ+tCiyFHoTiVpLCC+oWiE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=SnynKYvlyKf0wc+81ZgPxZz9A8lEuRSST1da4AdRy40FrK1O8/C4OVQL99YqI9+IV
+	 UdG161YAjEsZ3lNzjQveWG/daSfBqxJWb2jBpA7PWJSzV7akLaC+Y3QipPoRskvPGE
+	 2ql+3kglHXmnGS9Y/iLubrVb+cH1mZBBdRi9eqDk=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	Steven Price <steven.price@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH v7 01/11] KVM: arm64: CCA: Introduce Realms
+Date: Thu, 10 Dec 2026 11:07:11 +0000
+Message-ID: <20261210110722.31693-2-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261210110722.31693-1-steven.price@arm.com>
+References: <20261210110722.31693-1-steven.price@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,773 +87,249 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
-References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
-In-Reply-To: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Avri Altman <avri.altman@sandisk.com>, Bart Van Assche <bvanassche@acm.org>, 
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
- Aurelien Jarno <aurelien@aurel32.net>, 
- Jennifer Berringer <jberring@redhat.com>, 
- Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Yixun Lan <dlan@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=22788; i=dlan@kernel.org;
- h=from:subject:message-id; bh=7gyZrpYsxJIECX75uix9WiLbigYt60ygtYak97BWAK8=;
- b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrGofBXqdCGW/3EP5+2Z1jWafntIqCkXSDHzb7O
- 0E+AAjQKVyJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaxqHwRsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
- maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
- QACgkQMarqR1lNu+1DGg//c1YMvnfJfc1kk9NAqIetMVrTuVlR7kIUMyM6x16d8Ef5VqQzKyUa+
- dw5F+mHG6zZgbdqGCoUUWhDM/M4dg6e1OEelEDoUuLLJ7+JtKH3JsA4LXCX6pAznSZ+8CVTtgnp
- OxFe27r2rp13ZIG5OzlP33oV8ESozmAeV7NGUTqUpjQoAOD99rCWsLQ76pHvsss5jS2YvhoTrLL
- 3jei0LiL+uuCUbFLBJmes65/xkwl8a391y3k+OsOfb5JEZHfe+jxP+29fSRCkKpiT5tiSf1PkMO
- d5MSi2hYx/LTvoO/TPG3rmOF3sKBost1LXMQ+tUFeiydJ8BCcz4PcCR/NorJIl9XlqIavYcxQ2y
- 1kWiVFqescTxQNqkEFX1ENkKs7L14BQPysj8hiPYFho/TpqQlbfvWVrOTkBDFFtGDC1Wde97A/Z
- xpTLPn2hmYhPkqtJsjiChNr108PwXKQrQQey55xjP6WOC/cVawvo9abWFfoP/AhWmcS4AF08PPu
- 6nqLsUHWYzVPDal5i7NScPZJyBDSdRqnY5/YN0+ysds/cPiJri2Mm/zVpplVjqYl1021ZQk8MBI
- jl8Mjw2bd3NVj0Ch/d8hCeXFpdndeC+DfiiDi2qm4xqnj9GNzBZ5F3s/cmkfLkpCHU1DAMUMlLR
- Lnj2zn38Gqmuo6nF3qaTJCk3ZIGTHA=
-X-Developer-Key: i=dlan@kernel.org; a=openpgp;
- fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
+Content-Transfer-Encoding: 8bit
 
-SpacemiT K3 SoC consist of UFS (Universal Flash Storage) Host Controller
-which has features compatible with JEDEC UFS 2.2, MIPI UniPro v1.61 and
-M-PHY v3.0 standard.
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
 
-Tested-by: Aurelien Jarno <aurelien@aurel32.net>
-Tested-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
-Signed-off-by: Yixun Lan <dlan@kernel.org>
+Introduce the Realm VM flavor and per-VM state tracking. Realm and
+protected pKVM states are mutually exclusive, so share their storage
+in kvm_arch. Update pKVM callers of the protected VM helpers to
+check the VM flavor.
+
+Realm VMs cannot be created yet; RMI initialization and the creation
+UABI follow in later patches.
+
+Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Steven Price <steven.price@arm.com>
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+
 ---
- drivers/ufs/host/Kconfig        |  13 +
- drivers/ufs/host/Makefile       |   1 +
- drivers/ufs/host/ufs-spacemit.c | 610 ++++++++++++++++++++++++++++++++++++++++
- drivers/ufs/host/ufs-spacemit.h |  52 ++++
- 4 files changed, 676 insertions(+)
+Changes since v6:
+- Clarify which Realm states are internal to KVM.
 
-diff --git a/drivers/ufs/host/Kconfig b/drivers/ufs/host/Kconfig
-index ff170c0b6da0..fbc0ecaa3bb4 100644
---- a/drivers/ufs/host/Kconfig
-+++ b/drivers/ufs/host/Kconfig
-@@ -132,6 +132,19 @@ config SCSI_UFS_VARIABLE_SG_ENTRY_SIZE
- 	bool
- 	default y if SCSI_UFS_EXYNOS && SCSI_UFS_CRYPTO
+Changes since v3:
+- Keep protected-VM helper semantics specific to pKVM in nVHE,
+  and use VM flavor checks for pKVM power-state handling.
+
+Changes since v1:
+- Move RMI initialization to the RMI checks patch and Realm vCPU
+  feature restrictions to the follow-on integration series. Keep
+  this patch focused on the Realm VM flavor and per-VM state.
+- Limit pKVM power state handling to pKVM vCPUs.
+---
+ arch/arm64/include/asm/kvm_emulate.h | 16 ++++++++
+ arch/arm64/include/asm/kvm_host.h    | 17 +++++---
+ arch/arm64/include/asm/kvm_rmi.h     | 60 ++++++++++++++++++++++++++++
+ arch/arm64/kvm/arm.c                 |  4 +-
+ arch/arm64/kvm/mmu.c                 |  1 +
+ arch/arm64/kvm/pkvm.c                |  2 +-
+ arch/arm64/kvm/psci.c                |  3 +-
+ 7 files changed, 95 insertions(+), 8 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_rmi.h
+
+diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+index 334211b8b2ee..32021bdf2610 100644
+--- a/arch/arm64/include/asm/kvm_emulate.h
++++ b/arch/arm64/include/asm/kvm_emulate.h
+@@ -831,4 +831,20 @@ static inline void kvm_reset_vcpu_psci(struct kvm_vcpu *vcpu,
+ 	vcpu_set_reg(vcpu, 0, reset_state->r0);
+ }
  
-+config SCSI_UFS_SPACEMIT
-+	tristate "SpacemiT UFS controller driver"
-+	depends on SCSI_UFSHCD_PLATFORM && (ARCH_SPACEMIT || COMPILE_TEST)
-+	depends on RESET_CONTROLLER
-+	help
-+	  This selects the SpacemiT specific additions to UFSHCD platform driver.
-+	  UFS host on SpacemiT needs some vendor specific configuration before
-+	  accessing the hardware which includes PHY configuration and vendor
-+	  specific registers.
++static inline enum realm_state kvm_realm_state(struct kvm *kvm)
++{
++	return READ_ONCE(kvm->arch.realm.state);
++}
 +
-+	  Select this if you have UFS controller on SpacemiT chipset.
-+	  If unsure, say N.
++static inline void kvm_set_realm_state(struct kvm *kvm,
++				       enum realm_state new_state)
++{
++	WRITE_ONCE(kvm->arch.realm.state, new_state);
++}
 +
- config SCSI_UFS_SPRD
- 	tristate "Unisoc specific hooks to UFS controller platform driver"
- 	depends on SCSI_UFSHCD_PLATFORM && (ARCH_SPRD || COMPILE_TEST)
-diff --git a/drivers/ufs/host/Makefile b/drivers/ufs/host/Makefile
-index 7d8db67eb23c..a3c447b8fc21 100644
---- a/drivers/ufs/host/Makefile
-+++ b/drivers/ufs/host/Makefile
-@@ -13,6 +13,7 @@ obj-$(CONFIG_SCSI_UFS_HISI) += ufs-hisi.o
- obj-$(CONFIG_SCSI_UFS_MEDIATEK) += ufs-mediatek.o
- obj-$(CONFIG_SCSI_UFS_RENESAS) += ufs-renesas.o
- obj-$(CONFIG_SCSI_UFS_ROCKCHIP) += ufs-rockchip.o
-+obj-$(CONFIG_SCSI_UFS_SPACEMIT) += ufs-spacemit.o
- obj-$(CONFIG_SCSI_UFS_SPRD) += ufs-sprd.o
- obj-$(CONFIG_SCSI_UFS_TI_J721E) += ti-j721e-ufs.o
- obj-$(CONFIG_SCSI_UFS_AMD_VERSAL2) += ufs-amd-versal2.o ufshcd-dwc.o
-diff --git a/drivers/ufs/host/ufs-spacemit.c b/drivers/ufs/host/ufs-spacemit.c
++static inline bool kvm_realm_is_created(struct kvm *kvm)
++{
++	return kvm_vm_is_realm(kvm) && kvm_realm_state(kvm) != REALM_STATE_NONE;
++}
++
+ #endif /* __ARM64_KVM_EMULATE_H__ */
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 97332ffcb130..8438251e1d1b 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -29,6 +29,7 @@
+ #include <asm/kvm.h>
+ #include <asm/kvm_asm.h>
+ #include <asm/kvm_hcall.h>
++#include <asm/kvm_rmi.h>
+ #include <asm/vncr_mapping.h>
+ 
+ #define __KVM_HAVE_ARCH_INTC_INITIALIZED
+@@ -408,6 +409,7 @@ enum kvm_arm_vm_flavor {
+ 	VM_PKVM,		/* Normal guests on pKVM */
+ 	MARKER(__VM_PROTECTED),
+ 	VM_PROTECTED_PKVM,	/* Protected VM */
++	VM_REALM,		/* CCA */
+ 	VM_FLAVOR_MAX
+ };
+ 
+@@ -501,11 +503,14 @@ struct kvm_arch {
+ 	/* Count the number of VNCR_EL2 TLBs */
+ 	atomic_t vncr_tlb_count;
+ 
+-	/*
+-	 * For an untrusted host VM, 'pkvm.handle' is used to lookup
+-	 * the associated pKVM instance in the hypervisor.
+-	 */
+-	struct kvm_protected_vm pkvm;
++	union {
++		/*
++		 * For an untrusted host VM, 'pkvm.handle' is used to lookup
++		 * the associated pKVM instance in the hypervisor.
++		 */
++		struct kvm_protected_vm pkvm;
++		struct realm realm;
++	};
+ 
+ #ifdef CONFIG_PTDUMP_STAGE2_DEBUGFS
+ 	/* Nested virtualization info */
+@@ -1596,6 +1601,8 @@ struct kvm *kvm_arch_alloc_vm(void);
+ 
+ #endif	/* __KVM_NVHE_HYPERVISOR__ */
+ 
++#define kvm_vm_is_realm(kvm)		((kvm)->arch.vm_flavor == VM_REALM)
++
+ #define kvm_has_mte(kvm)					\
+ 	(system_supports_mte() &&				\
+ 	 test_bit(KVM_ARCH_FLAG_MTE_ENABLED, &(kvm)->arch.flags))
+diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
 new file mode 100644
-index 000000000000..3f1dd14388cd
+index 000000000000..0913d9b9f6bb
 --- /dev/null
-+++ b/drivers/ufs/host/ufs-spacemit.c
-@@ -0,0 +1,610 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/arch/arm64/include/asm/kvm_rmi.h
+@@ -0,0 +1,60 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * Copyright (c) 2026 SpacemiT (Hangzhou) Technology Co. Ltd
++ * Copyright (C) 2023-2026 ARM Ltd.
 + */
 +
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/platform_device.h>
-+#include <linux/reset.h>
++#ifndef __ASM_KVM_RMI_H
++#define __ASM_KVM_RMI_H
 +
-+#include <ufs/ufshcd.h>
-+#include <ufs/ufshci.h>
-+#include <ufs/ufs_quirks.h>
-+#include <ufs/unipro.h>
-+
-+#include "ufshcd-pltfrm.h"
-+#include "ufs-spacemit.h"
-+
-+struct ufs_spacemit_dme_attr_val {
-+	u32 attr_sel;
-+	u32 mib_val;
-+};
-+
-+static int ufs_spacemit_dme_set(struct ufs_hba *hba,
-+				const struct ufs_spacemit_dme_attr_val *v,
-+				int n)
-+{
-+	int ret = 0;
-+	int attr_node = 0;
-+
-+	for (attr_node = 0; attr_node < n; attr_node++) {
-+		ret = ufshcd_dme_set(hba, v[attr_node].attr_sel,
-+				     v[attr_node].mib_val);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int ufs_spacemit_get_tx_fsm(struct ufs_hba *hba,
-+				   u32 *tx_fsm_stat0,
-+				   u32 *tx_fsm_stat1)
-+{
-+	u32 attr_sel;
-+	int err;
-+
-+	attr_sel = UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
-+				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0));
-+
-+	err = ufshcd_dme_get(hba, attr_sel, tx_fsm_stat0);
-+	if (err)
-+		return err;
-+
-+	attr_sel = UIC_ARG_MIB_SEL(MPHY_TX_FSM_STATE,
-+				   UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1));
-+
-+	return ufshcd_dme_get(hba, attr_sel, tx_fsm_stat1);
-+}
-+
-+static int ufs_spacemit_check_hibern8(struct ufs_hba *hba)
-+{
-+	unsigned long timeout = jiffies + msecs_to_jiffies(HBRN8_POLL_TOUT_MS);
-+	u32 stat0 = 0, stat1 = 0;
-+	int err = 0;
-+
-+	do {
-+		err = ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
-+		if (err || (stat0 == TX_FSM_HIBERN8 &&
-+			    stat1 == TX_FSM_HIBERN8))
-+			break;
-+
-+		usleep_range(100, 200);
-+	} while (time_before(jiffies, timeout));
-+
-+	/*
-+	 * we might have scheduled out for long during polling so
-+	 * check the state again.
++/**
++ * enum realm_state - State of a Realm
++ *
++ * REALM_STATE_NEW and REALM_STATE_ACTIVE mirror the RMM's Realm lifecycle
++ * states. REALM_STATE_NONE, REALM_STATE_DYING and REALM_STATE_DEAD are
++ * KVM-internal states. KVM does not track REALM_SYSTEM_OFF or REALM_ZOMBIE
++ * separately as they naturally lead to teardown.
++ */
++enum realm_state {
++	/**
++	 * @REALM_STATE_NONE:
++	 *      Realm has not yet been created. rmi_realm_create() has not
++	 *      yet been called.
 +	 */
-+	if (time_after(jiffies, timeout))
-+		err = ufs_spacemit_get_tx_fsm(hba, &stat0, &stat1);
-+
-+	if (err) {
-+		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
-+			__func__, err);
-+	} else if (stat0 != TX_FSM_HIBERN8 ||
-+		   stat1 != TX_FSM_HIBERN8) {
-+		err = -ETIMEDOUT;
-+		dev_err(hba->dev,
-+			"%s: invalid TX_FSM_STATE, lane0 = %u, lane1 = %u\n",
-+			__func__, stat0, stat1);
-+	}
-+
-+	return err;
-+}
-+
-+static u32 ufs_spacemit_get_sys1clk_1us(struct ufs_hba *hba)
-+{
-+	struct ufs_clk_info *clki, *clka = NULL;
-+	struct list_head *head = &hba->clk_list_head;
-+	unsigned long rate_hz = 0;
-+
-+	if (list_empty(head))
-+		return 0;
-+
-+	list_for_each_entry(clki, head, list) {
-+		if (clki->name && !strcmp(clki->name, "axi") && clki->clk) {
-+			clka = clki;
-+			break;
-+		}
-+	}
-+
-+	if (clka && clka->clk)
-+		rate_hz = clk_get_rate(clka->clk);
-+
-+	if (!rate_hz)
-+		return 0;
-+
-+	return DIV_ROUND_CLOSEST(rate_hz, 1000000);
-+}
-+
-+static int ufs_spacemit_wait_mphy_pll_lock(struct ufs_hba *hba)
-+{
-+	u32 val;
-+	int err;
-+
-+	err = read_poll_timeout(ufshcd_readl, val, val & MPHY_PLL_LOCK_BIT,
-+				10, MPHY_PLL_LOCK_TIMEOUT_US, false, hba,
-+				UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+	if (err)
-+		dev_err(hba->dev, "M-PHY PLL lock timeout\n");
-+
-+	return err;
-+}
-+
-+static int ufs_spacemit_mphy_init(struct ufs_hba *hba)
-+{
-+	int ret;
-+
-+	/* reset all mphy logical */
-+	ufshcd_writel(hba, 0x003, UFS_PHY_MNG_BASE + UFS_MPHY_RST_CTRL);
-+
-+	/* power up all */
-+	ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+	/* asserted ana_rx_hb8_reset */
-+	ufshcd_writel(hba, MPHY_PU_WITH_HB8_RESET,
-+		      UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+	fsleep(500);
-+
-+	/* deasserted ana_rx_hb8_reset */
-+	ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+	/* Enable reference clock & deassert ufs device reset */
-+	ufshcd_writel(hba, MPHY_DEVICE_REFCLK_OE | MPHY_DEVICE_HW_RESET,
-+		      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+
-+	fsleep(1000);
-+
-+	ret = ufs_spacemit_wait_mphy_pll_lock(hba);
-+	if (ret < 0)
-+		return ret;
-+
-+	dev_dbg(hba->dev, "M-PHY PLL locked successfully\n");
-+
-+	ufshcd_writel(hba, 0x1, UFS_PHY_MNG_BASE + UFS_MPHY_BKDR_CTRL);
-+
-+	ufshcd_writel(hba, 0x40, UFS_ATOP_BASE + (0xC2 << 2));
-+
-+	ufshcd_writel(hba, 0x0, UFS_PHY_MNG_BASE + UFS_MPHY_BKDR_CTRL);
-+
-+	fsleep(2000);
-+
-+	dev_dbg(hba->dev, "M-PHY init completed\n");
-+
-+	return 0;
-+}
-+
-+static int ufs_spacemit_uniprov1p6_init(struct ufs_hba *hba)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB(PA_TXHSG1SYNCLENGTH), 0x4f },
-+		{ UIC_ARG_MIB(0x1553), 0xf }, /* PA_TXHSG1PREPARELENGTH */
-+		{ UIC_ARG_MIB(PA_TXHSG2SYNCLENGTH), 0x4f },
-+		{ UIC_ARG_MIB(0x1555), 0xf }, /* PA_TXHSG2PREPARELENGTH */
-+		{ UIC_ARG_MIB(PA_TXHSG3SYNCLENGTH), 0x4f },
-+		{ UIC_ARG_MIB(0x1557), 0xf }, /* PA_TXHSG3PREPARELENGTH */
-+		{ UIC_ARG_MIB(0x155A), 0x0 }, /* PA_TXMK2EXTENSION */
-+		{ UIC_ARG_MIB(0x155B), 0x1}, /* PA_PEERSCRAMBLING */
-+		{ UIC_ARG_MIB(0x155C), 0x1 }, /* PA_TXSKIP */
-+		{ UIC_ARG_MIB(0x155D), 250 }, /* PA_TXSKIPPERIOD */
-+		{ UIC_ARG_MIB(PA_LOCAL_TX_LCC_ENABLE), 0x0 },
-+		{ UIC_ARG_MIB(0x155F), 0x0 }, /* PA_PEER_TX_LCC_ENABLE */
-+		{ UIC_ARG_MIB(0x1585), 0x1 }, /* PA_SCRAMBLING */
-+		{ UIC_ARG_MIB(PA_GRANULARITY), 0x1 },
-+		{ UIC_ARG_MIB(0x15AB), 0x0 }, /* PA_MK2EXTENSIONGUARDBAND */
-+		{ UIC_ARG_MIB(PA_STALLNOCONFIGTIME), 15 },
-+		{ UIC_ARG_MIB(PA_TACTIVATE), 0x64 },
-+		{ UIC_ARG_MIB(PA_TXTRAILINGCLOCKS), 0x64 },
-+		/* RX_LS_PREPARELEN_TIME RX0 */
-+		{ UIC_ARG_MIB_SEL(0x008D, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x0B },
-+		/* RX_LS_PREPARELEN_TIME RX1 */
-+		{ UIC_ARG_MIB_SEL(0x008D, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x0B },
-+		/* RX_HIBERNATE_BKEN RX0 */
-+		{ UIC_ARG_MIB_SEL(0x00F4, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x9F },
-+		/* RX_HIBERNATE_BKEN RX1 */
-+		{ UIC_ARG_MIB_SEL(0x00F4, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x9F },
-+		/* PWM_BURST_closure_length */
-+		{ UIC_ARG_MIB_SEL(0x008E, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)),   15 },
-+		{ UIC_ARG_MIB_SEL(0x008E, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)),   15 },
-+		/* min_stall_not_config_time */
-+		{ UIC_ARG_MIB_SEL(0x0088, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0xFF },
-+		{ UIC_ARG_MIB_SEL(0x0088, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0xFF },
-+		{ UIC_ARG_MIB_SEL(TX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x64 },
-+		{ UIC_ARG_MIB_SEL(TX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1)), 0x64 },
-+		{ UIC_ARG_MIB_SEL(RX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x64 },
-+		{ UIC_ARG_MIB_SEL(RX_HIBERN8TIME_CAPABILITY,
-+				  UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x64 },
-+		/* TX EQ 3DB */
-+		{ UIC_ARG_MIB_SEL(0x00CD, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)),  0x5 },
-+		/* RX garbage cnt = 32 SI */
-+		{ UIC_ARG_MIB_SEL(0x00F2, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x9F },
-+		{ UIC_ARG_MIB_SEL(0x00F2, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x9F },
-+	};
-+
-+	return ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static int ufs_spacemit_link_startup_pre_change(struct ufs_hba *hba)
-+{
-+	u32 value, sys1clk_1us;
-+	int err;
-+
-+	err = ufs_spacemit_mphy_init(hba);
-+	if (err < 0)
-+		return err;
-+
-+	err = ufs_spacemit_uniprov1p6_init(hba);
-+	if (err)
-+		return err;
-+
-+	/* config sysclk and tx symbol clk before link startup */
-+	value = UFS_MAX_LINKSTARTUP_TIMER;
-+
-+	/* clear bit0~bit3, select b0 design */
-+	value &= ~0xf;
-+
-+	ufshcd_writel(hba, value, UFS_PA_LINK_STARTUP_TIMER);
-+
-+	sys1clk_1us = ufs_spacemit_get_sys1clk_1us(hba);
-+	if (!sys1clk_1us)
-+		sys1clk_1us = DIV_ROUND_CLOSEST(UFS_AXI_CLK_LOW_FREQ_HZ, 1000000);
-+	ufshcd_writel(hba, sys1clk_1us, UFS_SYS1CLK_1US);
-+	ufshcd_writel(hba, UFS_TX_SYMBO_CLK, UFS_TX_SYMBOL_CLK_NS_US);
-+
-+	dev_dbg(hba->dev, "REG_UFS_SYS1CLK_1US: 0x%x\n",
-+		ufshcd_readl(hba, UFS_SYS1CLK_1US));
-+	dev_dbg(hba->dev, "REG_UFS_TX_SYMBOL_CLK_NS_US: 0x%x\n",
-+		ufshcd_readl(hba, UFS_TX_SYMBOL_CLK_NS_US));
-+
-+	return 0;
-+}
-+
-+static int ufs_spacemit_link_startup_post_change(struct ufs_hba *hba)
-+{
-+	/* Add 0xe8 make UFS2.1 run GEAR3 + 2Lane@409M */
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB_SEL(0xe8, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x97 },
-+		{ UIC_ARG_MIB_SEL(0xe8, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0xd7 },
-+		{ UIC_ARG_MIB_SEL(0xe8, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x17 },
-+		{ UIC_ARG_MIB(DL_AFC0REQTIMEOUTVAL), UFS_DL_AFC0REQTIMEOUTVAL_MAX },
-+	};
-+
-+	return ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static int ufs_spacemit_link_startup_notify(struct ufs_hba *hba,
-+					    enum ufs_notify_change_status status)
-+{
-+	int err = 0;
-+
-+	switch (status) {
-+	case PRE_CHANGE:
-+		err = ufs_spacemit_link_startup_pre_change(hba);
-+		break;
-+	case POST_CHANGE:
-+		err = ufs_spacemit_link_startup_post_change(hba);
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return err;
-+}
-+
-+static int ufs_spacemit_negotiate_pwr_mode(struct ufs_hba *hba,
-+					   const struct ufs_pa_layer_attr *dev_max_params,
-+					   struct ufs_pa_layer_attr *dev_req_params)
-+{
-+	struct ufs_host_params host_params;
-+	int ret;
-+
-+	ufshcd_init_host_params(&host_params);
-+	ret = ufshcd_negotiate_pwr_params(&host_params, dev_max_params,
-+					  dev_req_params);
-+	if (ret) {
-+		dev_err(hba->dev, "Failed to negotiate power params: %d\n", ret);
-+		return ret;
-+	}
-+
-+	dev_dbg(hba->dev,
-+		"Power mode config - gear_rx:%d, gear_tx:%d, lane_rx:%d, lane_tx:%d, pwr_rx:%d, pwr_tx:%d, hs_rate:%d\n",
-+		dev_req_params->gear_rx, dev_req_params->gear_tx, dev_req_params->lane_rx,
-+		dev_req_params->lane_tx, dev_req_params->pwr_rx, dev_req_params->pwr_tx,
-+		dev_req_params->hs_rate);
-+
-+	return ret;
-+}
-+
-+static int ufs_spacemit_pwr_change_notify(struct ufs_hba *hba,
-+					  enum ufs_notify_change_status status,
-+					  struct ufs_pa_layer_attr *dev_req_params)
-+{
-+	int ret = 0;
-+
-+	switch (status) {
-+	case PRE_CHANGE:
-+		/* Pre-Configure M-PHY HS rate/gear to lock PLL */
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB(ANA_HSGEAR_CTRL_ATTR), 0x25);
-+		if (ret)
-+			return ret;
-+
-+		ret = ufs_spacemit_wait_mphy_pll_lock(hba);
-+		break;
-+	case POST_CHANGE:
-+		/* Reset register, hand control back to M-PHY */
-+		ret = ufshcd_dme_set(hba, UIC_ARG_MIB(ANA_HSGEAR_CTRL_ATTR), 0x00);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return ret;
-+}
-+
-+static int ufs_spacemit_quirk_host_pa_saveconfigtime(struct ufs_hba *hba)
-+{
-+	int err;
-+	u32 pa_vs_config_reg1;
-+
-+	err = ufshcd_dme_get(hba, UIC_ARG_MIB(UFS_PA_VS_CONFIG_REG1), &pa_vs_config_reg1);
-+	if (err)
-+		return err;
-+
-+	/* Allow extension of MSB bits of PA_SaveConfigTime attribute */
-+	return ufshcd_dme_set(hba, UIC_ARG_MIB(UFS_PA_VS_CONFIG_REG1),
-+			      (pa_vs_config_reg1 | (1 << 12)));
-+}
-+
-+static int ufs_spacemit_apply_dev_quirks(struct ufs_hba *hba)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		/* LCC_DISABLE */
-+		{ UIC_ARG_MIB_SEL(TX_LCC_ENABLE, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0 },
-+		{ UIC_ARG_MIB_SEL(TX_LCC_ENABLE, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1)), 0 },
-+		/* TX_Min_ActivateTime */
-+		{ UIC_ARG_MIB_SEL(TX_MIN_ACTIVATETIME, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(0)), 0x0 },
-+		{ UIC_ARG_MIB_SEL(TX_MIN_ACTIVATETIME, UIC_ARG_MPHY_TX_GEN_SEL_INDEX(1)), 0x0 },
-+	};
-+	int err;
-+
-+	if (hba->dev_quirks & UFS_DEVICE_QUIRK_HOST_PA_SAVECONFIGTIME) {
-+		err = ufs_spacemit_quirk_host_pa_saveconfigtime(hba);
-+		if (err)
-+			return err;
-+	}
-+
-+	if (hba->dev_info.wmanufacturerid == UFS_VENDOR_WDC)
-+		hba->dev_quirks |= UFS_DEVICE_QUIRK_HOST_PA_TACTIVATE;
-+
-+	return ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static void ufs_spacemit_advertise_quirks(struct ufs_hba *hba)
-+{
-+	hba->quirks |= UFSHCD_QUIRK_BROKEN_AUTO_HIBERN8;
-+}
-+
-+static int ufs_spacemit_init(struct ufs_hba *hba)
-+{
-+	struct device *dev = hba->dev;
-+	struct reset_control *rst;
-+
-+	rst = devm_reset_control_get_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(dev, PTR_ERR(rst), "Failed to get reset control\n");
-+
-+	ufs_spacemit_advertise_quirks(hba);
-+
-+	hba->caps |= UFSHCD_CAP_RPM_AUTOSUSPEND;
-+	hba->caps |= UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND;
-+
-+	return 0;
-+}
++	REALM_STATE_NONE,
++	/**
++	 * @REALM_STATE_NEW:
++	 *      Realm is under construction, Realm Descriptor has been created,
++	 *      but it is not yet activated. Memory may be populated.
++	 */
++	REALM_STATE_NEW,
++	/**
++	 * @REALM_STATE_ACTIVE:
++	 *      Realm has been created and is eligible for execution with
++	 *      rmi_rec_enter(). Memory may no longer be populated with known
++	 *	contents.
++	 */
++	REALM_STATE_ACTIVE,
++	/**
++	 * @REALM_STATE_DYING:
++	 *      Realm teardown is in progress or stopped after an RMI error.
++	 */
++	REALM_STATE_DYING,
++	/**
++	 * @REALM_STATE_DEAD:
++	 *      Realm is unavailable for use. Set during activation so a failure
++	 *      cannot be retried, and after root RTT undelegation during teardown.
++	 *      It does not guarantee that all delegated pages were reclaimed.
++	 */
++	REALM_STATE_DEAD,
++};
 +
 +/**
-+ * ufs_spacemit_device_reset - Toggle device reset line
-+ * @hba: per-adapter instance
++ * struct realm - Additional per VM data for a Realm
 + *
-+ * Toggles the reset line to reset the attached UFS device.
-+ *
-+ * Returns: 0 on success
++ * @state: The lifetime state machine for the realm
 + */
-+static int ufs_spacemit_device_reset(struct ufs_hba *hba)
-+{
-+	u32 val;
-+	/* Disable reference clock & asserted ufs device reset */
-+	ufshcd_writel(hba, 0x000, UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	fsleep(10);
-+
-+	/* Enable reference clock */
-+	val = MPHY_DEVICE_REFCLK_OE;
-+	ufshcd_writel(hba, val, UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	fsleep(10);
-+
-+	/* Deassert ufs device reset */
-+	val |= MPHY_DEVICE_HW_RESET;
-+	ufshcd_writel(hba, val, UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	fsleep(10);
-+
-+	return 0;
-+}
-+
-+/**
-+ * ufs_spacemit_event_notify - Handle UFS error events
-+ * @hba: host controller instance
-+ * @evt: event type
-+ * @data: event-specific data
-+ *
-+ * Handles error events from UFS core, print warning messages
-+ */
-+static void ufs_spacemit_event_notify(struct ufs_hba *hba, enum ufs_event_type evt, void *data)
-+{
-+	switch (evt) {
-+	case UFS_EVT_PA_ERR:
-+		if (data)
-+			dev_warn_ratelimited(hba->dev, "PA error event, INT errors:0x%x, PA_ERR_CODE:0x%x\n",
-+					     hba->errors, *(u32 *)data);
-+
-+		break;
-+	case UFS_EVT_DL_ERR:
-+		if (data)
-+			dev_warn_ratelimited(hba->dev, "DL error event, INT errors:0x%x, DL_ERR:0x%x\n",
-+					     hba->errors, *(u32 *)data);
-+
-+		break;
-+	case UFS_EVT_ABORT:
-+		dev_warn_ratelimited(hba->dev, "Abort event, INT errors:0x%x\n",
-+				     hba->saved_err);
-+		break;
-+	default:
-+		break;
-+	}
-+}
-+
-+static void ufs_spacemit_pre_hibern8(struct ufs_hba *hba, enum uic_cmd_dme cmd)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x85 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x85 },
-+	};
-+	int ret;
-+
-+	if (cmd == UIC_CMD_DME_HIBER_EXIT) {
-+		/* Enable reference clock & deassert ufs device reset */
-+		ufshcd_writel(hba, MPHY_DEVICE_REFCLK_OE | MPHY_DEVICE_HW_RESET,
-+			      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+
-+		/* Power up all */
-+		ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+		/* Assert ana_rx_hb8_reset */
-+		ufshcd_writel(hba, MPHY_PU_WITH_HB8_RESET,
-+			      UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+		fsleep(500);
-+
-+		/* Deassert ana_rx_hb8_reset */
-+		ufshcd_writel(hba, MPHY_PU_ALL, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+		ret = ufs_spacemit_wait_mphy_pll_lock(hba);
-+		if (ret < 0)
-+			return;
-+
-+		ufshcd_dme_set(hba, UIC_ARG_MIB(0xdd), 0x57);
-+		ufshcd_dme_set(hba, UIC_ARG_MIB(0xe8), 0x57);
-+	}
-+
-+	if (cmd == UIC_CMD_DME_HIBER_ENTER)
-+		ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+}
-+
-+static void ufs_spacemit_post_hibern8(struct ufs_hba *hba, enum uic_cmd_dme cmd)
-+{
-+	static const struct ufs_spacemit_dme_attr_val setup_attrs[] = {
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x84 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(0)), 0x80 },
-+		{ UIC_ARG_MIB_SEL(0xf1, UIC_ARG_MPHY_RX_GEN_SEL_INDEX(1)), 0x80 },
-+		{ UIC_ARG_MIB(0xdd), 0x57 },
-+		{ UIC_ARG_MIB(0xdd), 0xd7 },
-+		{ UIC_ARG_MIB(0xe8), 0x57 },
-+		{ UIC_ARG_MIB(0xe8), 0xd7 },
-+	};
-+	int err;
-+
-+	if (cmd == UIC_CMD_DME_HIBER_ENTER) {
-+		err = ufs_spacemit_check_hibern8(hba);
-+		if (err)
-+			dev_err(hba->dev, "ufs_spacemit_check_hibern8 error\n");
-+
-+		ufs_spacemit_dme_set(hba, setup_attrs, ARRAY_SIZE(setup_attrs));
-+
-+		/* Power down M-PHY */
-+		ufshcd_writel(hba, 0x0, UFS_PHY_MNG_BASE + UFS_MPHY_PU_CTRL);
-+
-+		fsleep(hba->dev_info.clk_gating_wait_us);
-+
-+		/* Disable reference clock, keep device reset deasserted */
-+		ufshcd_writel(hba, MPHY_DEVICE_HW_RESET,
-+			      UFS_PHY_MNG_BASE + UFS_DEVICE_IO_CTRL);
-+	}
-+}
-+
-+/**
-+ * ufs_spacemit_hibern8_notify - Handle hibernate enter/exit
-+ * @hba: host controller instance
-+ * @cmd: UIC command (HIBER_ENTER or HIBER_EXIT)
-+ * @status: notification status
-+ *
-+ * Manages M-PHY power state during hibernate transitions.
-+ */
-+static void ufs_spacemit_hibern8_notify(struct ufs_hba *hba, enum uic_cmd_dme cmd,
-+					enum ufs_notify_change_status status)
-+{
-+	if (status == PRE_CHANGE)
-+		ufs_spacemit_pre_hibern8(hba, cmd);
-+
-+	if (status == POST_CHANGE)
-+		ufs_spacemit_post_hibern8(hba, cmd);
-+}
-+
-+static const struct ufs_hba_variant_ops ufs_hba_spacemit_vops = {
-+	.name = "ufshcd-spacemit",
-+	.init = ufs_spacemit_init,
-+	.link_startup_notify = ufs_spacemit_link_startup_notify,
-+	.negotiate_pwr_mode = ufs_spacemit_negotiate_pwr_mode,
-+	.pwr_change_notify = ufs_spacemit_pwr_change_notify,
-+	.device_reset = ufs_spacemit_device_reset,
-+	.event_notify = ufs_spacemit_event_notify,
-+	.apply_dev_quirks = ufs_spacemit_apply_dev_quirks,
-+	.hibern8_notify = ufs_spacemit_hibern8_notify,
++struct realm {
++	enum realm_state state;
 +};
 +
-+static const struct of_device_id __maybe_unused ufs_spacemit_of_match[] = {
-+	{ .compatible = "spacemit,k3-ufshc" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, ufs_spacemit_of_match);
-+
-+static int ufs_spacemit_probe(struct platform_device *pdev)
-+{
-+	return ufshcd_pltfrm_init(pdev, &ufs_hba_spacemit_vops);
-+}
-+
-+static void ufs_spacemit_remove(struct platform_device *pdev)
-+{
-+	ufshcd_pltfrm_remove(pdev);
-+}
-+
-+static const struct dev_pm_ops ufs_spacemit_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(ufshcd_system_suspend, ufshcd_system_resume)
-+	SET_RUNTIME_PM_OPS(ufshcd_runtime_suspend, ufshcd_runtime_resume, NULL)
-+	.prepare	 = ufshcd_suspend_prepare,
-+	.complete	 = ufshcd_resume_complete,
-+};
-+
-+static struct platform_driver ufs_spacemit_pltform = {
-+	.probe	= ufs_spacemit_probe,
-+	.remove	= ufs_spacemit_remove,
-+	.driver	= {
-+		.name	= "ufshcd-spacemit",
-+		.of_match_table = of_match_ptr(ufs_spacemit_of_match),
-+		.pm	= &ufs_spacemit_pm_ops,
-+	},
-+};
-+module_platform_driver(ufs_spacemit_pltform);
-+
-+MODULE_DESCRIPTION("SpacemiT UFS Host Driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/ufs/host/ufs-spacemit.h b/drivers/ufs/host/ufs-spacemit.h
-new file mode 100644
-index 000000000000..36e5a5fccee6
---- /dev/null
-+++ b/drivers/ufs/host/ufs-spacemit.h
-@@ -0,0 +1,52 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * SpacemiT UFS Host Controller driver
-+ *
-+ * Copyright (c) 2026 SpacemiT (Hangzhou) Technology Co. Ltd
-+ */
-+
-+#ifndef _UFS_SPACEMIT_H_
-+#define _UFS_SPACEMIT_H_
-+
-+/* Spacemit K3 UFS host controller vendor specific registers */
-+#define UFS_SYS1CLK_1US			0xC0
-+#define UFS_TX_SYMBOL_CLK_NS_US		0xC4
-+#define UFS_PA_LINK_STARTUP_TIMER	0xD8
-+
-+/* MPHY control registers */
-+#define UFS_PHY_MNG_BASE		0x1B00
-+#define UFS_MPHY_RST_CTRL		0x0
-+#define UFS_MPHY_PU_CTRL		0x4
-+#define UFS_MPHY_BKDR_CTRL		0x8
-+#define UFS_DEVICE_IO_CTRL		0xC
-+
-+/* ATOP base*/
-+#define UFS_ATOP_BASE			0x1C00
-+
-+#define UFS_TX_SYMBO_CLK		0x800
-+#define UFS_MAX_LINKSTARTUP_TIMER	0xFFFFFFFF
-+#define UFS_DL_AFC0REQTIMEOUTVAL_MAX	0xFFFF
-+
-+#define TX_FSM_HIBERN8			0x1
-+#define HBRN8_POLL_TOUT_MS		100
-+
-+#define UFS_PA_VS_CONFIG_REG1			0x9000
-+
-+/* Special analog register */
-+#define ANA_HSGEAR_CTRL_ATTR		0x00C1
-+
-+#define UFS_AXI_CLK_LOW_FREQ_HZ		409600000UL
-+
-+/* PHY register magic values */
-+#define MPHY_PU_ALL			0x87f
-+#define MPHY_PU_WITH_HB8_RESET		0xb7f
-+#define MPHY_DEVICE_REFCLK_OE		BIT(8)
-+#define MPHY_DEVICE_HW_RESET		BIT(0)
-+
-+#define MPHY_PLL_LOCK_BIT		BIT(31)
-+#define MPHY_PLL_LOCK_TIMEOUT_US	10000
-+
-+/* M-PHY FSM states */
-+#define MPHY_TX_FSM_STATE	0x41
-+
-+#endif /* _UFS_SPACEMIT_H_ */
-
++#endif /* __ASM_KVM_RMI_H */
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 157bf4b81202..d79e5451923d 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -877,7 +877,8 @@ static void __kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu, u32 mp_state)
+ /* The guest's own CPU_OFF: EL2 has already powered the vCPU off. */
+ void kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu)
+ {
+-	u32 mp_state = vcpu_is_protected(vcpu) ? KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
++	u32 mp_state = vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM ?
++		       KVM_MP_STATE_UNINITIALIZED : KVM_MP_STATE_STOPPED;
+ 
+ 	spin_lock(&vcpu->arch.mp_state_lock);
+ 	__kvm_arm_vcpu_power_off(vcpu, mp_state);
+@@ -2312,6 +2313,7 @@ static const struct kvm_vcpu_ops *arm64_vcpu_ops[] = {
+ 	KVM_VCPU_OPS(VM_VHE, vhe_vcpu_ops),
+ 	KVM_VCPU_OPS(VM_PKVM, pkvm_vcpu_ops),
+ 	KVM_VCPU_OPS(VM_PROTECTED_PKVM, pkvm_vcpu_ops),
++	[VM_REALM] = NULL,
+ };
+ 
+ static void kvm_init_vcpu_ops(struct kvm_vcpu *vcpu)
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 1db10d8d6db7..7ebc8959d6fd 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -3165,6 +3165,7 @@ static const struct kvm_vm_s2_ops *arm64_vm_s2_ops[] = {
+ 	KVM_VM_S2_OPS(VM_NVHE, kvm_default_vm_s2_ops),
+ 	KVM_VM_S2_OPS(VM_PKVM, pkvm_vm_s2_ops),
+ 	KVM_VM_S2_OPS(VM_PROTECTED_PKVM, protected_pkvm_vm_s2_ops),
++	[VM_REALM] = NULL,
+ };
+ 
+ static int kvm_vm_init_vm_s2_ops(struct kvm *kvm)
+diff --git a/arch/arm64/kvm/pkvm.c b/arch/arm64/kvm/pkvm.c
+index 016997288fd2..8241a05e25d1 100644
+--- a/arch/arm64/kvm/pkvm.c
++++ b/arch/arm64/kvm/pkvm.c
+@@ -192,7 +192,7 @@ static int __pkvm_create_hyp_vcpu(struct kvm_vcpu *vcpu)
+ 	 * Mirror EL2's seeding of power_state from mp_state. The hyp vCPU is
+ 	 * published, so take mp_state_lock against kvm_psci_vcpu_on().
+ 	 */
+-	if (vcpu_is_protected(vcpu)) {
++	if (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM) {
+ 		spin_lock(&vcpu->arch.mp_state_lock);
+ 		if (kvm_arm_vcpu_stopped(vcpu))
+ 			WRITE_ONCE(vcpu->arch.mp_state.mp_state, KVM_MP_STATE_UNINITIALIZED);
+diff --git a/arch/arm64/kvm/psci.c b/arch/arm64/kvm/psci.c
+index b01f8d44033f..d14414d66dd5 100644
+--- a/arch/arm64/kvm/psci.c
++++ b/arch/arm64/kvm/psci.c
+@@ -68,7 +68,8 @@ static unsigned long kvm_psci_vcpu_on(struct kvm_vcpu *source_vcpu)
+ 	 * STOPPED before that is the VMM's pause.
+ 	 */
+ 	if (!kvm_arm_vcpu_stopped(vcpu) ||
+-	    (vcpu_is_protected(vcpu) && !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
++	    (vcpu->kvm->arch.vm_flavor == VM_PROTECTED_PKVM &&
++	     !kvm_pkvm_vcpu_is_powered_off(vcpu))) {
+ 		if (kvm_psci_version(source_vcpu) != KVM_ARM_PSCI_0_1)
+ 			ret = PSCI_RET_ALREADY_ON;
+ 		else
 -- 
-2.56.0
+2.43.0
 
