@@ -1,102 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901309;
-	b=eOAo9GPPsT+mef5enJm81X0D7qTTM8hOR5X5BSsgkLNBXvpntsmDGY4dS/P0Ryxz/soq
-	 7Y4Vyt/TSpDCIbRgDZKveyBjjhL0AdGS2TUSdiR0/nJwbj+QC5W7y4IONy4mmELuViilY
-	 yqAigxgNiYZ6xj53pNpc6VXmuHJDqDVZvwv8GUFshPt5SfWQiaPiaw2MCMDpZ3v0/+fx0
-	 28cbT1ZNQX2EoOigbVYXP4ooMCTUos7y7IaSpXZ4S5tcr56RTru1oMxQVXWh4+3cGMaW5
-	 M8v1HQ6JJm5F5J9pHHtP9ZrU5FYanJUQS7RFsTWdnYhQiBmx50b6QYec+oQOAOxMMJQ==
+	t=1796901361;
+	b=P966e/yaRE9mCPtxImbd48mJSsrNJmcmixIhGMPa69txdazJmeYUHXf862TOfyEEGwfl
+	 FWpPSW6S2jAs/ZxIK+wbtVKOY++Q/XqTQDdB1AnjtGTnLCFnIEQ6y2CxeTG8uDJX+RwHM
+	 xRlyWQ3zOW7Mp7hy8Y/aqh6p5Bv097EEbeYYo4dOJg7SGnhI0+82xMR2IgvqVKh4KWD0N
+	 +FD1scJSyQwYHyWP3HRKOXkO7OQa5VZZx9ZkYIKLXa/mtq3WeSYtDp3J4aMw/mnJjxpln
+	 XFIIkGxdhSMvrRfRB7Y6zERXJcWkdVzGicGexM72tNb/R0tYUxLV483hxLKAH5MDC6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901309;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Flag:X-Spam-Level;
-	bh=GbgLnp0bxVOFzc+ktKAi2qX2JrMvEEVMdaFOyIwhVrk=;
-	b=4uC9VbPfMNe8GwYHMsmCr6OY+z9hsSCxYv53UX8BB/6+juCGJJR726sN3ybc4DIXihx1
-	 v4vPqwEC5325zvF9ejGSZvMZ1wGK6ZHxDyHV6txlwRp97KyoTVh94jXLDLM8e1Hj2dyFd
-	 9DpaDfYzoW98zeeBM7Q+QxPuN5LaKxozuo7GVg+sxub//4Ox1dT5vrXFBjlax7syBQ7KA
-	 uSUS8OjLoYY0UmIN0lbz7yB9VaOffFUt7auxxiHCnEgjS+4vfJd1vLnrgdR7Y0UobKNNp
-	 wzqg3RmTYsurUNfqFfb+67d7EY6KIcRPImSHSMhvKDxCOoPGsQ3qsBXi+dwgg290jJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901361;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
+	b=T4pBnIfH+r3iN+7DzROWHR6B60O1XFh5Kt7Eno4Wb69Ac6YLVAWpQPPu/DzEUegilt5F
+	 4TW24KZ8l4g/1CSjrj/4PkeFM3CyEc0hPOxkTfMey2GM1RUwjrEm78DZrOSRRBduRKLNv
+	 XwJmAkwtN2GHBYb2Bd0t8l91Qx4J7VsQCADpOzZKgfLFjRk98wiYyTRNKjSzsAMp3UGTR
+	 Yn6PYrU832yyunefEDWlU96DFND9LZd7xQrAYCJOh0AWlSdeC2bxviw33v/s69yXcj6vu
+	 N+D9KvAbck2SvqDe5L7zEJI0rjlBk7jmWp53g/MlpYizm05TXM7ZFkD3sFOVs3WLOgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LYFMKpB2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACz4QmFM;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vtfobSmV;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="lnd8/E4R";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9pgafwk;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22148606A325;
-	Thu, 10 Dec 2026 11:15:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22148606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40B64606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:16:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40B64606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=LYFMKpB2;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ACz4QmFM;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vtfobSmV;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=lnd8/E4R
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 621CC1F7B1;
-	Thu, 10 Dec 2026 11:15:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796901307; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GbgLnp0bxVOFzc+ktKAi2qX2JrMvEEVMdaFOyIwhVrk=;
-	b=LYFMKpB2/WkbeGsl4IeKqb+V5RGOgAeyXWRrgrtdTWfN1Yd0EYck13FNzVkrQmUp/BJlTY
-	quW1mdkYfwqONGnTUOw6FMfFh6boEIgfsPrpGlABiULGcgwXra5yx+RFzWCNvgT8XYwnh2
-	FGcbhOAKVDyAQnoAOprVkmr6PD+6/Wc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796901307;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GbgLnp0bxVOFzc+ktKAi2qX2JrMvEEVMdaFOyIwhVrk=;
-	b=ACz4QmFM1ncD422O2amupRETHAbk5PTBHoOkkJLTIfcPadeRy96nSX4nlZSPGrfGPshEBh
-	MLIb7nRy1XHBG6Bw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796901306; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GbgLnp0bxVOFzc+ktKAi2qX2JrMvEEVMdaFOyIwhVrk=;
-	b=vtfobSmV/cJQ/pqlrBHyzBPNuYSXGq+pHm2iXXkegp5SEvR7Bimam8yZsQm7y1uo90yACQ
-	L88Gi0zsCbFpQiGoeQw/Fdyhp/T/Q0YRHKecnXVkzjZ1X0mSS1PH/mMF6nWCRF68eTIU5m
-	x5wa/m3mDyzgpGV97vYsN+msSl95SjA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796901306;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GbgLnp0bxVOFzc+ktKAi2qX2JrMvEEVMdaFOyIwhVrk=;
-	b=lnd8/E4RcuZdGwRVh/sgA3OQotXtkHDz5sHedR/ukzzDb/I0AzjdSzlDrKolatQSaezjNE
-	gKwtzNCfF8Iy0fBQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DB46A13A56;
-	Thu, 10 Dec 2026 11:15:05 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id jcTLLLmJGmvjLQAAD6G6ig
-	(envelope-from <hare@suse.de>); Thu, 10 Dec 2026 11:15:05 +0000
-Message-ID: <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
-Date: Thu, 10 Dec 2026 12:15:05 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9pgafwk
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3869f03af6aso947782eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:16:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796901360; x=1797506160; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
+        b=W9pgafwkH2znThGyegGEqa1MV0X9OZEl4o+wAIKMjEJbHfv4Iew8/PYqlZVl2vWsQ+
+         S8jQ2htsLMQA0wJECimV/T6t6WdFMHPRRS6Xf7PcwBj9+OruzNE6s6brYdmfAHSqVQRM
+         5MP5war7CVFbpED8nJSLiEkiH1seGmCaNKfwvqLh3cHTV6DKqV3P6nNM5kcW3yxQDBX/
+         V4hk9ax4cdRTYuzfPWMkhBVDlFRi1/t4QG4qPeVlddrSSa9HCyH5wZ/g5JsZdyOGX+QW
+         2n3Fpl5U1nGmx4LKDXKXSCyYUiAttKjkFbxICm+f927zq6vmGchkxDvdv9m9ljm0t0qC
+         qinA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796901360; x=1797506160;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OvUcwbAuScXrxzhoLr1uPODNTXTkPAopGFY5jt84cNo=;
+        b=k2uj//qfnmWTx1iFlekhOprkrN0bWiGcXONJ/q1pGy42sPR5Avl1OkT5KmFZM3aV8k
+         hLyi42+tQyNthBuUtYmu0/YjwW4Fzrj0cvP2rxPfpDiWJlGszA2I78F+4gjxuOg1IUbI
+         bVCQ5f/K3muLMKzqBDbna5SrE8UezM/9Ou9MOhjh2t3e/ir1fjxfI8ox/78F3WYed0/E
+         wQXM1XYASE9zK0O8Hlke21OLAwEvNAvn4qZC9owjslWs8hIhHqZHLkeWlGfrDHPv4sNi
+         gfa+UpYlBmVaik73VFyaO4+fEluA5QoVXkQ/LCq21QyKwiLCxc0kwai8wgl2T/FqJ6UZ
+         VkrA==
+X-Forwarded-Encrypted: i=1; AL+hErH17OyUsOPU3H0sxwEhw+AK2oV0QfgmLdGbJXKtoGqRFc1/Wv9DBlYBzE9VwySlO5LV7RnemvuI66iJjOA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFa1xClrLtt3St0KG26FjZQWel/eMj2ISK287sYJ5kDNG+CjNXl
+	rvGo1Ug4+Pdb6J9SL7YBXUHjnfX8Z8vEIyZIHJ1O+DD3j1Ju8GWVVoMO
+X-Gm-Gg: AZFdTZdVPgG/FepcOrNU4G8xYPSbRzs0bJgYlDN/+2A0OFHKEofyAjNkgvcKQ89tjv4
+	m3G8IIaWv3+tltYwM6lJLi+VvWo8GaT+k40bo2XIYVfOyS+UAoyWXARnLkuACEXfOPnIu1xPPS+
+	cUWv+p52+rAKnEHmMBJZ82cK/7fiErmRusrjGi49OfgtI3JlMpAFUmtV/FMXwJYmqQwcXm7DYVV
+	vBgnx0YlsL2+boA7EvL140o9OiO6YMcuWAKaA5060arbJhDOC92RUCDfGXBxu1ZVAkCro/z6KV1
+	H6wtTqZlE6yJiRMlKDSq34FGmtU3DLCMOLjQmgENEg+NoT8W+L/jqHkalDOFlHt66PjcJgxVSw9
+	eUOwLsi9x5JjkHII2cGX4C9mUO85JO6yH2Kg2AQedI6etMuSHX0VzlNmFMQueINt8U3cXTOGB7V
+	UirarAw1ihgsvyul8EOCfoL4fpZ6r5g9Ls87wQiplqMFtdAEdFK/pirCtZgDFPVhBn7cvqjr51L
+	9rkVHoMq1DrHzyH1znBh9UvQbDSMr6rpP9hNb3Ea2/zF87eDh0esZbNodTtK7L5caVjDdL4SQ/r
+	lRLRlwlcFaBbPv2Yb5FG+GMX+NSG8f6tFmO4iK8V3q72924PzX4BuZnrzYsZabV6mN5rOSFYjb2
+	GVIBDgk4BQJCwqWXxlMhnjoosiTTz0LLTjk21F6C9Y+oQTnf+
+X-Received: by 2002:a05:7301:2a0d:b0:36d:be15:2dd6 with SMTP id 5a478bee46e88-389ccb165b0mr3500748eec.11.1796901360005;
+        Thu, 10 Dec 2026 03:16:00 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:61d0:b481:740e:d1ea])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc5d03sm17449177eec.25.2026.12.10.03.15.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 03:15:59 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Thu, 10 Dec 2026 08:15:41 -0300
+Message-ID: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,133 +117,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Eric Biggers <ebiggers@kernel.org>, Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org, Martin Belanger <martin.nvme.dev@gmail.com>
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <20261209034938.GE2380@sol>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TAGGED_RCPT(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[20];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[kernel.org,kernel.dk,lst.de,grimberg.me,nvidia.com,redhat.com,lwn.net,linuxfoundation.org,infradead.org,lists.infradead.org,vger.kernel.org,gmail.com];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -11.79
-X-Spam-Flag: NO
-X-Spam-Level: 
 
-On 12/9/26 4:49 AM, Eric Biggers wrote:
-> On Tue, Dec 08, 2026 at 01:21:02PM +0100, Hannes Reinecke wrote:
->> Hey all,
->>
->> the current NVMe authentication code is using a hand-crafted key
->> structure; idea was to have the initial implementation with a minimal
->> set of dependencies.
->> (And me not having a good grasp on how to use the kernel keyring :-)
->> That had the drawback that keys always had to be specified on the
->> nvme-cli commandline, which is far from ideal from a security standpoint.
->>
->> So this patchset switches the authentication code over to use
->> 'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
->> (namely argument to 'nvme connect') remain the same, but the key data
->> is converted into keys which are stored as a new key type 'dhchap' with
->> a random UUID as description in the .nvme keyring.
->>
->> With this I have updated the dhchap arguments to 'nvme connect' and
->> the configfs interface to either be the keydata (ie the original
->> interface), a key description, _or_ a key serial referring to a
->> pre-populated dhchap key in the kernel keyring. This allows for external
->> provisioning of keys and avoids the security risk from having to specify
->> the key data on the kernel commandline.
->>
->> The entire patchset can be found at
->> git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
->> branch dhchap-keyring.v8
->>
->> As usual, comments and reviews are welcome.
->>
->> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> 
-> This seems to have left most of the things we discussed on v6
-> unaddressed.  The cover letter also omits the real motivation(s).
-> 
-Ah, right, yeah, forgot to update the description. Will be doing that.
+Hi Alastair,
 
-But coming back to the design:
-I am trying to address two things here:
-1) Avoiding having to specify the keys on the nvme-cli commandline
-and/or sysfs representation.
-2) Allow for external provisioning of the keys.
+On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> +		usbphy: phy@4100400 {
+> +			compatible = "allwinner,sun60i-a733-usb-phy";
 
-DH-HMAC-CHAP keys do not have a nice 'identity', so there really
-is no 'name' which would reference to the matching key details.
-So without the keystore the only alternative is to read it either
-from a file (which just moves the problem), or from stdin (which
-won't work for sysfs).
-But using the keystore gives us exactly this: an abstract identifier
-(by virtue of the key serial) allowing us to reference the correct key.
+As I said in my reply to Krzysztof, I've prepared a v4 of the
+binding without the D1 fallback. This compatible is already what it
+needs, so please don't add the fallback I asked for earlier. The
+three clocks are fine as they are.
 
-And for external provisioning the problem is that DH-HMAC-CHAP keys are 
-tied to a host/subsystem combination. But the host userspace/sysfs 
-representation is actually the nvme controller, which is referenced by
-the host, the subsystem _and_ the port used for the connection.
-So if we were delegating it to nvme-discd we would need to iterate all 
-controllers, exchange the authentication on all controller, and hope 
-that everything goes well here as _undoing_ that operation will be hell.
-So using the keystore is _way_ easier.
+I checked the A7Z and A7S DTBs against the revised USB PHY binding,
+on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
+This was a host check only.
 
-And having phrased it like that, I _do_ need to update the description.
+The bus clock part of the binding follows your 1/9 and is
+unchanged, so I've kept your Co-developed-by and Signed-off-by.
 
-I don't think that your argument about mismatching semantics
-between the key subsystem and the storage holds here; for DH-HMAC-CHAP
-authentication we only require the key to be present during the actual
-authentication protocol. Once that is done the key itself is no longer
-used, and in particular a removed or changed key does _not_ affect the
-running connection. So lifetime issues are not really a concern.
+Separately, dtc warns about the four EHCI/OHCI nodes when building
+the DTBs:
 
-Your argument about 'request_key()' is true, though; I will drop the
-respective patch.
+> +			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
 
-And, of course, I'd be happy to address any other issues you might have.
+    Warning (interrupts_property): size is (16), expected multiple of 12
 
-Cheers,
+They have four interrupt cells, while the GIC has
+#interrupt-cells = <3>. Could you check them?
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Thanks,
+Vinicius
