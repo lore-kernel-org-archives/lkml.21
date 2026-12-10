@@ -1,119 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796930922;
-	b=vO+vB+pHw9Jz7e8AcGeLkV2D32dvzEb2cEnnvr2av6jb+HmPeT4fNLT3fC+MKcRqjPeH
-	 sK8yc4Cp7QMIlborkZvpemEEi8xG+WlS4rMbv4vbeiOs+qVeUsuDHeagwJqqVEQJnnuKy
-	 ltQt2C1yWEpGNhIMUS5bm/aMc2bC+RieYhD4Vvxe3HOLu61SGWQTtNWDMN4olCOgMsz4I
-	 5mq5uhxo8okiERLX+6WrKHNAgk34JtQQ34hfTq1V4Ll7xTMV1wAvSm6Upjd9P8jg83wn7
-	 PbJVyVRq7p71M5C1xA1w0zA8zhjoaRhgjypYGLQicR0ewqi0Mabvh02kIcX8SjjBW6Q==
+	b=ATN35fddcbifFEAm5yVVyFpU7LEb7P4ObcLCqydDLUL6Qk3tU0rNauwS4ywHsTPuHCay
+	 zzZBYZie0mAmUjm7RsNay51DDbz2b2RxQpRdJdmZkinjFK0GdFBhMYLdOmEvkAlsyCWAh
+	 ircH48HccIzEtxkmNMl4Hp8md9hp/0obNy0DUEffFzzhxUDTxEYjcOH4M2PW1N1Ism3hn
+	 IJyUPJ1NTq4TLX/CUaPwjjBToOiOknW3PmDcTj2PL0+wbLGyV5GoqEXIM+iaXCBziYHjh
+	 E85IkDmUjtnbGj6mr2J+ohyi/pA/TTJblWvK0LXWU7CFGRF3/Sf2cgvjRF4/g0HeqNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796930922;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-	b=qLMtiZTI+lu5PW4gI3stWjstpfCoLclsVxgk8lzwbHXMnVyAUZLj7gcoh9MAU5HNynT8
-	 2/mMZtGHCfXWeVNSmTOESrHqnqrshfL6ba1XJ2MTsC/ZA+Fcv0ofUly+ISI/95Aa5D20X
-	 Rvy3STeSIMfZd8aTVQB3UI8PHew/6uf1w7NZ1kJX7mlvpia+a0YbSXOGwfaH9CtTbuYVf
-	 E/lOrjBWHBh6wsojNGTAkSUtneRRA0CgbHG6odKt2BgL5THzvaAvQJzYRyY4xpyu2WkrR
-	 wq4s0nxb1XwiJSfw5cygCxsVqMpZZByGhEtGqRM8vrSUQqvlepZWmbiYzsi8RhWsTIg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
+	b=q608I0Mx3Dl4eIN7xJrs5MQScKxUX4GMBofRB7kVn3044iuXKwXf2gNXs4RfZf6cCQKM
+	 AdllBx+bHTXJ5K8UK3HW9VM/5y376mbH1zn3cDkzozZDKNp6z/fkRuCN/la4aSOvmmKRy
+	 P1UMPVhw8XKdev8UOvwbP9lWTPYJhZcBE3WsDm1c/zzWXI8YBBCDhrJjAA6H8PfKhFemU
+	 toOH4SIzqlJB8Jj1thssm3O7Z0YmcDLWnJ/47MTLQPt/c2BGjy4nfG5oEhcTxsJTYFS5N
+	 DVCT8B5t+VJj1YGG5FZ0eyZJbrl4wAcA8apRoJPiIN0Sta9mPZjK4DRMOWHEDsNV95w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZcNbYHJc;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gWSU4V5S;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtZmAFdG;
+	arc=none smtp.remote-ip=209.85.161.41
+Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788B0606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E089B606A68B
 	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 788B0606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E089B606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ZcNbYHJc;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=gWSU4V5S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796930921;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-	b=ZcNbYHJcAdw7ycXfqEDDZAbsfW4rTVESP6yOory7t2UQBoExWbP3L6Qw9pgvVoaBoaIf6u
-	Faqy1cRn7vxAHD9Sh5msVX3ALlZ6qYK7jvzq3OUx5BGRY2Y6vC9O9ntFOYtJ2AjzYmmwA8
-	CYn2IplYvx3Nfn1KHY6a6FQvUenTxvQ=
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com
- [209.85.222.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-596-kbwXSMB9MVqoldjcfx5LLg-1; Thu, 10 Dec 2026 19:28:38 +0000
-X-MC-Unique: kbwXSMB9MVqoldjcfx5LLg-1
-X-Mimecast-MFC-AGG-ID: kbwXSMB9MVqoldjcfx5LLg_1796930918
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f26dd2165so29088185a.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:28:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VtZmAFdG
+Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-6d68de53053so145795eaf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:28:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796930918; x=1797535718; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-        b=gWSU4V5S77OFgqGBgAUytue7IT+eZ0MA91tU/+4s/DKST7MwyHx669U2CJOYY/6WU9
-         qac/P+RPML1dnCiscvKzE+3dgNx+REOI2Rg93VgK1mofpvIULtqGai8zHn25wnbjSDmm
-         8wFXtYsbujyhD3pTUMVgxBkVWjw+3LIq+k7/K9afqX6+oDnEXRQ/bzQboNJX6v37tWnG
-         dQTVyuM/6CIu1l2HFWR9TDS6mPMDk9A8DawnxF4eYhIQdjA10Z5SEQjEkbOJaQFdU5S7
-         +QGVPbggxwHRt5nfG7nrYbeHAfralFDWP+LqlxoyGDYlvhf4/qZv2MULDwiabhYp2YLN
-         tk7w==
+        d=gmail.com; s=20260707; t=1796930921; x=1797535721; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
+        b=VtZmAFdGSSmZSa9zU0Wb5O37hUO4zNNt1SkDDZeRPEn32hZnYLWVtzJ+UJGrlg7im+
+         LtpyxFVZi+QLeQyPG+2XAPQZUxLALGaIdqHrMV/wL2+Iq14awib25ixoT1nYFSlN0DKK
+         w+auv1jen7aHN6WUFAeltqLGOteWoWZnywmKW83MuQ3cwrhMy/9RhUAYLqvZ5qkrvAgM
+         daQOn5uNnypqYBd7imuN4td8Jx7vEAUQngNrBs4nt9q0zUd2huMXFvfhabBhCrSGEghv
+         jzujv/AtbTvkOFrstpZvNy/dsmbxK9w/5aoHc4dD0IHxwjtN4Rq1CGqflCK/eV+3OS4Q
+         k99A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796930918; x=1797535718;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5ZkcJRD505onyG0jxYA5lPyFYIQgNC/Uh8KEZzx92nU=;
-        b=ZiTliHhEf72iEvx28UWnyVVp10V0zrFFdD5+yLs2Ra7lQPcnTbcadB/xVBl7HN0vNF
-         3kJGFBLYuWSuIIXU9SfeUT56WOCe/7DsAzkAniJsTMaCTdCNdLSAJ7QxUgYXCbP94hOG
-         ePKZBtR14qbTf8Xp8ISVi/zakxQZ43mEVaqJUEucHJFFzxxl5omzeGaAPUkBX7g1ytKA
-         ekGYeTmMAL1P54kb+BzUf6tGV2CofEl9uNJUzgDP+oLtPicskvUim5VQn1ej5RayRleU
-         Vg7sY4GjRDXBCTvundnwPErNzMsYa8ytpZ7EXpnzhAzzfqvkbqtslf8bUC71Q7jDKGY2
-         NU8g==
-X-Forwarded-Encrypted: i=1; AL+hErHOc2v43+GaD3bdw8YQBPbbDluWSiD/Ji/Wu9Ot/n2vzwYqqGt+1uLGDpXSdsBoKSF8U5saQ4UBDI38x68=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+W9V1X9bTNEeFzT03QlPtpIuwHH6KNkWQMJhddQn0moCAS5Cb
-	Cn5AqTMtOvytALugmqeDJut7qrEy6xSOqpf2BUbBW2itLFa0pKXTRNw7HC4zVbXNKszuoXyfHIj
-	xF2tVSeIo/A8mA2BvTKgttL5I6V8ONt9kAHSMCnCNnZXX+om8f2V8nxPXl3CK30zwKg==
-X-Gm-Gg: AZFdTZesITTg2xrxxoNY9Qnctnw0IKjsL7EDAoyic/iRMg6uZdQu0T14G+262tyEMJp
-	luR0VOcyYvfAyMSuzG3gkUqRwFGgdxshUVxQM1phL0Qr2bMkelHiKTHmKA6hqIbat28x6wiERAA
-	JdyE8+vbzqw8YX17H6UwEio63Af0tyEkda+4fV7hWHd+AKme34pA1qBgHvfn9hLu0HnDXkLgakM
-	E0cP9VjdI+d93Gq0HL8SxHTYBkjuDMnfCU5c80dRhVYra3uS6u2BMTPLtIWD0m6dkKURtObqFC0
-	fW75mDbdkth9rdrxoCEOmRG7GYbUydNySUbBgjp95we+i/P0Mm1UNnRoR/wipozntY2RKWDK194
-	CemUtLlt45eisMFBdEcHUHruouKo8xH8NW4Y/Dl/b6BM4IyGRw+o/DoURKwOdefeZNtlDtNtMOo
-	fE0sRiBvcMXkSv79QfURCJ3k82soCnf+mHv3thIt3VBsYHp7myJFvA+Wo541/4278w69DRTZYF3
-	x6iD22kLwmAYPlHK+07jNRajVDFTy+uomB7nEluJnsV6cSiVxSD
-X-Received: by 2002:a05:620a:4116:b0:947:8018:978e with SMTP id af79cd13be357-94ae6b39159mr2868285a.6.1796930918021;
-        Thu, 10 Dec 2026 11:28:38 -0800 (PST)
-X-Received: by 2002:a05:620a:4116:b0:947:8018:978e with SMTP id af79cd13be357-94ae6b39159mr2864185a.6.1796930917582;
-        Thu, 10 Dec 2026 11:28:37 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4be2555sm37235985a.12.2026.12.10.11.28.36
+        d=1e100.net; s=20260707; t=1796930921; x=1797535721;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=20MiRYg6iRCuTkiNHncQJ38RD1e3P9Wi4jaddTOXre0=;
+        b=y3VuG2kCMQ3UrgQ3XCeHAsKRR3UqbzXjI6sWHMtfvYsoQAFGmfkVfoeykdeQbmLxXB
+         lZzlq5Cnd2xqIRBkpzAm/q/E2C50Wbe0qOByCPQT5awwsH5aFTc2yvH1ZaJreANL9oDq
+         hgFmmx0pnhXH2m6epm97w9UFgxYduQdZeuhTdfUyqSnDoNxnTtUO3ULNOenAVSlSmRas
+         qsWS02E8FR2eb18iID5stRYvUHEsphSRWOWp4lDnIO4bmhNjvBAeksLtowKB8W7FhNxq
+         fakr1Wk1Gyd9Hg66+ePA7J9Co5cvbDqcbWMBrbCobO1f+SQuRr3FyI0spu3ylUJadNZH
+         0Jgg==
+X-Forwarded-Encrypted: i=1; AL+hErFN8HyNdgCo8aTlW1y1V4ro4jZOW1B2TXsBlhlIPK92C0X8wwhb7+NRHRBGqwzxZk7bGwUla78oThQBZcI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kqOFW1uGCB1RTq+CYUHWS1N/YWOoLrptB/cMms77Ei2yTI03h
+	UBxnaBkyDauaoF/0c89qXe3RYHRNxntp1K2BFXqO6y3E2pvngUtA7zLg
+X-Gm-Gg: AZFdTZdbgT+HrzMZBaoLUAJ1mJXmasrXlhhutmHYLZI0ATRmd9Pbf9oSTUXgH/ZdyLr
+	/4Ow5uAh0J5gfpcW2xL0JLUkSlqfBMGlMnOaDwCgCtUFLG1TqIdZC/HhY6Aazp0JJzwjqr17N2Q
+	yvG/4ijMS2g4352MvD6ntHd10/s8+Nr6cYtlp/bYY5WAluPboDlvGTnUdZu++vjI7E0ZJRwPqJv
+	DzdUsH7oOpD0fvASPfXSv9wyHmRHWlMh1nsBBFCHy/0ycoY0cmMBG2/jHsQqUspdB/FTlrjCZoO
+	dduc2ioSYFrTPIiPb0m9l7fGZs9Ie+3fQmPA0BBiNJXXYVdm4MxE91ogM5W39w+6d4JLo2ruESY
+	7WiqasYpJls7Dd5zhpipvzprBdJ82y8RVfla+A9Aukd/SFqbLylrvLoc+iRDIPb3jKWdqyQMPxw
+	jERod/IpbmGAr/C8Eg3T6+brUA08VOgjOdimDzEhUoO88NXq2uqJT8ngbeKjmbdb7Qv7wuqx9+4
+	fkr94LI45IFOe7IVCBpkCgxrcod1u3iU9iueZCe7+/uTs1ahKFdbIlLT/k+UbiCwdp7j3WVbwuK
+	YagKT3XFEbot4adOrddsbsG4+ISiBjH6bO8xgs9QkQ26IZTeatGVGenJp25qIYEl45D4uly/aK8
+	21TGbs1xz2KCGuEWDZT4FLhWU/mZQUdMraN76ODJS1xDmV5aUFZv5RvlcRrhWGlqRe38EE/VIND
+	LGREKmLFHLhe1qk84n/xjUWtTbrupLy2G3+tuKeDkF8jzE78u2oD/BuwCtpeHcBYo4TBMmd8dVs
+	14V
+X-Received: by 2002:a05:6820:c2ca:20b0:716:cf77:fa7d with SMTP id 006d021491bc7-71c29bf76ebmr3886325eaf.43.1796930920661;
+        Thu, 10 Dec 2026 11:28:40 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4fad331c452sm845fac.0.2026.12.10.11.28.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:28:37 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ceph: remove a closed session's caps before unregistering it
-Date: Thu, 10 Dec 2026 19:28:34 +0000
-Message-Id: <20261210192834.3124437-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com>
-References: <20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com>
+        Thu, 10 Dec 2026 11:28:40 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v2 0/8] serial: add atomic framed transmit with 8250 DMA
+ and io_uring
+Date: Thu, 10 Dec 2026 12:28:30 -0700
+Message-Id: <20261210-submit-serial-framed-tx-v1-v2-0-60c1edb6974d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,23 +95,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ7CIBREr9Kw9htALcSV9zBdUPi235TWADY1T
+ e8u1L3JbF4y82ZlEQNhZNdqZQFnijSNGeShYrY3Y4dALjOTXNZcSwHx3XpKUGZmgEcwHh2kBWY
+ BGvWplVJJYWuWBa+AD1p2+b35cV4/0aZiLI2eYprCZ3+fRentR0Jy/e8ohwNXVqnL2bUO8dZ5Q
+ 8PRTp4127Z9AWc8eyrWAAAA
+X-Change-ID: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
+To: Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Richard Henderson <richard.henderson@linaro.org>, 
+ Matt Turner <mattst88@gmail.com>, Magnus Lindholm <linmag7@gmail.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ Helge Deller <deller@gmx.de>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>, 
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ Andreas Larsson <andreas@gaisler.com>, Chris Zankel <chris@zankel.net>, 
+ Max Filippov <jcmvbkbc@gmail.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>
+Cc: Jens Axboe <axboe@kernel.dk>, linux-kernel@vger.kernel.org, 
+ linux-arch@vger.kernel.org, linux-serial@vger.kernel.org, 
+ linux-api@vger.kernel.org, io-uring@vger.kernel.org, 
+ linux-alpha@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linux-parisc@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ linux-sh@vger.kernel.org, sparclinux@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-Hi Xiubo,
+Some UART protocols use idle time on the wire to delimit frames. They
+need each frame to be contiguous, and the idle interval must start only
+after the last stop bit has left the transmitter. Ordinary TTY writes
+can be split across driver refills; tcdrain() does not reserve the port
+through the following delay.
 
-The new CLOSED fallback in handle_cap_export() drops the source cap as
-if the export had no peer. If that's the auth cap, the inode can
-still have dirty metadata but no cap to flush it. fsync() can then
-return success without flushing those changes. Please preserve dirty
-and flushing metadata across the handoff, or report a writeback error
-if any of it must be discarded.
+TIOCGSERMSGCAPS reports the port's limits. TIOCSERWRITEMSG submits an
+ordered array of opaque frames, either as an ioctl or as the cmd_op of
+IORING_OP_URING_CMD. Each frame requests a guard after physical TX empty
+and can also specify a minimum interval from its start to its boundary.
+Serial core copies all input before acquiring the writer lock, drains
+older output, and holds the port through the final boundary. Progress
+counts complete frames and their payload bytes.
 
-Closing the connection doesn't drain an import already in progress.
-Please prevent it from attaching a cap after the final removal pass.
-The map handler also needs to hold its session reference through its
-last use and recheck that the session is still registered and not
-CLOSED before moving it to RESTARTING.
+Standard DesignWare ports opt in. The 8250 implementation can prefill a
+FIFO or submit a whole frame in one DMA descriptor. Frame data sits
+after the TTY FIFO in the same TX allocation, so echo can queue without
+changing a frame in flight. Software RS-485 direction changes bracket
+each frame when supported. The io_uring path uses unbound workers for
+blocking TTY commands. Applications using TOSTOP must use the
+synchronous ioctl so job control runs in the calling process.
 
-Thanks,
-Alex
+For Modbus RTU, for example, userspace supplies the ADU including its
+CRC as one frame and requests t3.5 as its guard. A related earlier
+discussion considered a global inter-character delay [0].
+
+[0] https://lore.kernel.org/linux-serial/200802181336.26328.rgetz@blackfin.uclinux.org/
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes in v2:
+- Drop the explicit UAPI version fields. Use reserved fields and flags
+  for compatible extensions. Limit a message to 64 transfers and 4 KiB
+  of payload, and cap its execution deadline at two seconds.
+- Require write access on both submission paths, copy input before
+  locking, and validate the active hardware limit before taking ownership.
+- Reserve time for each frame using its FIFO or DMA timing reference
+  and the RS-485 direction delays. Count only complete boundaries.
+- Synchronize flushed ordinary DMA before releasing RS-485 direction
+  and timing the first guard. Restore ordinary TX service if the handoff
+  is interrupted. Keep ordinary and framed DMA states separate.
+- Allow unbound workers for device commands, preserve the worker class
+  across links, and restrict async serial writes to TOSTOP-clear TTYs.
+- Link to v1: https://patch.msgid.link/20261208-submit-serial-framed-tx-v1-v1-0-07c7754dbdee@gmail.com
+
+---
+James Hilliard (8):
+      uapi: serial: define framed transmit message ioctls
+      serial: core: add atomic framed transmit execution
+      serial: 8250: implement contiguous framed transmit
+      serial: 8250_dw: enable framed transmit on standard ports
+      serial: 8250: transmit complete frames with DMA
+      tty: forward io_uring commands to drivers
+      io_uring: allow device commands to use unbound workers
+      serial: core: submit framed messages with io_uring
+
+ arch/alpha/include/uapi/asm/ioctls.h   |   2 +
+ arch/mips/include/uapi/asm/ioctls.h    |   2 +
+ arch/parisc/include/uapi/asm/ioctls.h  |   2 +
+ arch/powerpc/include/uapi/asm/ioctls.h |   2 +
+ arch/sh/include/uapi/asm/ioctls.h      |   2 +
+ arch/sparc/include/uapi/asm/ioctls.h   |   2 +
+ arch/xtensa/include/uapi/asm/ioctls.h  |   2 +
+ drivers/tty/serial/8250/8250.h         |  20 +-
+ drivers/tty/serial/8250/8250_core.c    |  29 +-
+ drivers/tty/serial/8250/8250_dma.c     | 126 +++++-
+ drivers/tty/serial/8250/8250_dw.c      |   7 +-
+ drivers/tty/serial/8250/8250_port.c    | 178 ++++++++-
+ drivers/tty/serial/serial_core.c       | 708 +++++++++++++++++++++++++++++++--
+ drivers/tty/tty.h                      |   3 -
+ drivers/tty/tty_io.c                   |  45 +++
+ include/linux/fs.h                     |   2 +
+ include/linux/serial_core.h            |  75 ++++
+ include/linux/tty.h                    |   3 +
+ include/linux/tty_driver.h             |  15 +
+ include/uapi/asm-generic/ioctls.h      |   2 +
+ include/uapi/linux/serial.h            |  49 +++
+ io_uring/io-wq.c                       |  15 +-
+ io_uring/io_uring.c                    |  58 ++-
+ io_uring/io_uring.h                    |   3 +-
+ 24 files changed, 1287 insertions(+), 65 deletions(-)
+---
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20260821-submit-serial-framed-tx-v1-8e83b22721c6
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
