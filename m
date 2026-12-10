@@ -1,109 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922826;
-	b=NNVWYunh7uaFx0fPpnnhR/nk8cPmOSFrIfZx+jFDpP3KZiLIZT0wutSVOXYQcbxsO5dw
-	 cfWrP2jGaetkT+qQ0OL5nHfs8BXkRKimGorV3S6pjtCjz0aWdxElNLPLDs3hsy7Nb4Hrh
-	 Sz7raFNhsbeudbr0DQ6OoeL+Y7V/1pY9uv0VeDHUp3BE0avPB/3f2dK+jzJ/SA9VoERz4
-	 bHRRV69dp3EmTka3PPqIPuJlpNSpP3gs9TBJjjRFGRWHL+mafHplk76EntTvk7ud/b9kb
-	 rWnr6lfYMu30dkOlT9dhw2zY9gPl/7SP/HBCtvUoJHiqVmOkQU8fHXnYrsIFMqm9zeA==
+	t=1796922864;
+	b=Y6h/MVdw/LyEOfKoGmZVNuABTMkPXyS/MID42NaKB+ADVnjlfhubCUynKZl+4l1K/duK
+	 EEmpKXbZF9u3x9Wfs39sVWFWH0vg4F3/xCxCcu4PdmccXHZrJcRv3ViYP2Ejsbe8WDZIk
+	 /yO1Itk5k/iyK+DGh/Zi+HBJ+aus+fQoqop0W7vg/Y2m92SKGUG+F08gkH1k/mVdSc6+e
+	 HNPyP9crNo/CDC6HlomwKQi/5FOKTsb34X26CNna+7ChmP7jMV/xtBhJzgeesv8KqXvql
+	 0xVsg6VZUQU41tej60DE2VT3zWKOZnfPc6zyo6FXujiZGbXWBrj//nA6374IlyyJY6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
-	b=kkC0ZWjW/F8PTTlQTK3PpKmL9/wV5rzmR4U9vdlg221lLeQSwR8Lo5Upnztib5XKZGET
-	 0eE3mv81pcJV4HbswpCVkX95dDk3lK+itovCh5k/G6W++tH0Rqg5mmGxGIgUyJtATRWGp
-	 9YrviNdcJhYfMGw0pdXSbi06bEeZWgJaraLWmQHoX6MGCNVGyXrYL3ucFH9kihvXeNRll
-	 J7+z1fUg7TO3L6Rkg1S4Ls18AWNanHVBnpRZ8PrCMrzHvNAN0HHSTH93xKS7TCfYdl8Hz
-	 L0XOBT1LowAFzPmGDlpcLqwRTjaXyiot8W85ZcpO/5nak2hFTEgdHiKHnGKEXOTwzrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922864;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=dhMyS4ucGHTCKMND/G7MdRes9FOHpJxldCI23Kjo8WQ=;
+	b=GsvH1J6nMQ5C8EkUYr2Yi/nL0h0kUUkYj8H06N4ImWhTSTGFBWU48RrUwQBZ/rqyWqt5
+	 vPAXLDNJi+4S6sIhue19QEPcoSkMHKwY/53PMBaDsczOIND6IkmwsM29CcMAsg52PL2IP
+	 fyYbIyjcQJeTZXbkP1fguW1Q4KXGQsB1KWUOY/PAPJAnKF60Cs8bDIrYnykg0ITN/WiJU
+	 QMbFNCLdAgGSZuqebab1RuIaIbZKbxUUlUBmo2567/ip3mMAiwaetdxh+ngpwFMaMUb0X
+	 R7FLNoAlCKahVmj7Cs3+P6jxq5uzn2Nl6abBMlMQ8KstaIa8WWWO3LpjU+HnCuIjcDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HFyFehjD;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IkVIVxJS;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3191606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 17:13:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3191606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B82606A31A;
+	Thu, 10 Dec 2026 17:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B82606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HFyFehjD
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so270005e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:13:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796922824; x=1797527624; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
-        b=HFyFehjDT0nfUCxUOBkzTkmWkkpUqgAS1+FheY5yUwdlH58olLfTQ7dsQOWeOsmKSW
-         z2Uoi57YFE7Sup0FvS1/UUcFz/GQNdFL2b/4yJXNF15lDp2Qp5uTn95JGNJeTK+LRXfq
-         mybB9TY3GHCpwvd64vS4cIub3gGqG48aIzDfeMCepc3aA6phvObJgi4fQzTu0JhwW0Em
-         hiAqYdpwHi0B3mguZXZTvQLUtMxEeWp55ymYKATHvTQbe44EaEQ+jvtcdHMZzEGtxURX
-         2ptpguo3ucQaPcZJPemt3lX+kEpBcxG1mk2KebVKYBgPu3cPwWWV4X918xeC/Z5OMc5+
-         hLjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922824; x=1797527624;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
-        b=cwsybREs9DImBSmUAOP0C7FkXl8UvfLqHkeued+GV5bx29GMTJ9XjJsFQ4j18MNeF7
-         lTJxfnFMvDEDYopjRHGSHzyG6WmekWAKoVEWIdb5+270C4jFXvzeh9uMR+jObSQIdnmW
-         wrTRK4Yz6cWEiTbOQajrf5D9F9SARqxBnkWE7Fb+g6dLRnh7epGXOtaaGIedffoq8xfn
-         bVkrJAbpMJyTFhD9ua/zh1nAOlPchXZxlPB6B4gBIelrJUvEE2TH28YSzJanfITwyFSx
-         w9YVg3wmhKadeV38GCPnFRQZyyBYqxkFJLBoUDLzl1AScYEe0CmUPU2WN6zCcJ2ybqTb
-         RQSg==
-X-Forwarded-Encrypted: i=1; AL+hErHqnNB3f0Wfs5To9Pfznt63xRoevBblq55WsCy+BuGnT1/W6dfvhE7FYQkG0DJi+nw+yGTAnLKBeA+R+Tg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jNdJhKPz0XIi4kKbXKOOK8gq9BvsTDVv9oYXHr8SXv27zwuw9
-	bIkE7W562gQQOo7UITMCMaDfCBVn0UhmvVo8n1mghLsKvBIxIwz92np3rtP9JZ9O1sk=
-X-Gm-Gg: AZFdTZeBOg8ytEqGFgLa3dz1MMpfJ7ZkAdAUvwmcHjHh3nb+H/k7KZ7Y/vnIn0Mb/J2
-	fKtJrP6VPIkFOjUrCvjqRHCRdkCvn+1D+Who4rW3fFHqytNTYK3g5tcPeMFaZZQeSuT3OPkEinv
-	eG5P3t87/SoUI0FuukqSNb0f7AqDr3BVw3X2Erqft9LDkW8GcywIk0QQaqw3Aiq9llk/kWGIhHW
-	q7mMQGmf8kGw+nJKQb2w1BmnyAWdZqb+OCFTc+b629US/OOQSMQ5whqRiIpWFTroWcSroF6Y4DP
-	uRkAPDElrwck4LEB4ePjJOQbWQGiDV0t+MTWWuM65/msQgsXX8jiLOeYpidhXmRp4rsUO+IZd7/
-	Yv/5cjF+8LnOdETh5+hjcaC2JclrfrYHlHOFm7MHztfITmdSiVNN9njeATNSxdUz5w5XhNIsegL
-	K5ckI5X9tgwVTslgbbf9oeICce64PiyTjDLNP8XOtLlpO88q5ikL25AbZls4mks6txrpFLg81Fx
-	CJOt3xqBIgX5Y+j0tuqvn4p1K4y+62ZypT27HkYekAYLqUe31VGU+K3vJSZn5Iia8Q1vdmpFhO4
-	fGaSyZznabGMgJ/Lyat6U0tMRrEv
-X-Received: by 2002:a05:600c:8901:b0:4bc:25bd:de36 with SMTP id 5b1f17b1804b1-4bc25bddff7mr8802565e9.23.1796922824007;
-        Thu, 10 Dec 2026 09:13:44 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e28834fda2sm3345728f8f.38.2026.12.10.09.13.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:13:43 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Thu, 10 Dec 2026 18:17:47 +0100
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 27/28] ARM: dts: broadcom: Set the DMA flags of the
- HDMI audio channel on BCM283x
-Message-ID: <axreuxCV17YU4GcL@apocalypse>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-28-andrea.porta@suse.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IkVIVxJS
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=dhMyS4ucGHTCKMND/G7MdRes9FOHpJxldCI23Kjo8WQ=; b=IkVIVxJSNjW9cR3wbS2DXAAYuw
+	5v86t8f7UOF0CByRDWAom92u02AMMkPjwq1eCjgHK6Aj6JHvr5wpbvmeRWa69csr1pkmtiedLSW0C
+	3gfgmmEmL5S04bQ34kLiLl90QjvGmdqsMhY1qE2XURdKbzF4Dasrcl3xMRS9fOgSrDDn236RmPhHM
+	Vzi0kM1OpkOIdv+sbkBmJN6I7723Mg53sZc6PYbi3UOhsQh8K9tW/241le1VEm5UF0GkjBdN3F9l3
+	hGkRXqpwLKQ4vyNzQ4ouvZ+Zmkw5Tyu1bpGhH8jqfyRpRxWBX23JZYyvk6BMCDkiSWvTKXVpyPIVy
+	c1eWLjgw==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbhip-0000000G6pG-05x2;
+	Thu, 10 Dec 2026 17:14:23 +0000
+Message-ID: <6acc98a8-c73e-4a76-923f-8f6dc4a7bbe9@infradead.org>
+Date: Thu, 10 Dec 2026 09:14:22 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,61 +58,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-28-andrea.porta@suse.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
+ /proc/consoles
+To: John Ogness <john.ogness@linutronix.de>, Chris Down
+ <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ Petr Mladek <pmladek@suse.com>, printk@lists.linux.dev, kernel-team@meta.com
+References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
+ <871p7pzbn8.fsf@jogness.linutronix.de>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <871p7pzbn8.fsf@jogness.linutronix.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
 
-On 13:22 Fri 27 Nov     , Andrea della Porta wrote:
-> The upper bits of the DMA specifier of the BCM2835 DMA controller carry
-> per-channel flags, which nothing uses in the upstream device trees so
-> far.
-> 
-> Request wide (128-bit) source reads and skip waiting for the AXI write
-> responses on the HDMI audio channel of BCM283x, as done for years by the
-> downstream Raspberry Pi device trees. This reduces the bus traffic
-> needed to feed the MAI FIFO.
-> 
-> BCM2711 is left alone: the downstream device trees route its HDMI audio
-> through the 40-bit channels, so there is no established set of flags for
-> its legacy channels.
-> 
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> ---
->  arch/arm/boot/dts/broadcom/bcm2835-common.dtsi | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-> index 39eea8ce1058..77c7c13014d2 100644
-> --- a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-> +++ b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
-> @@ -4,6 +4,8 @@
->   * bcm2835, bcm2836 and bcm2837 implementations.
->   */
->  
-> +#include <dt-bindings/dma/brcm,bcm2835-dma.h>
-> +
->  / {
->  	interrupt-parent = <&intc>;
->  
-> @@ -130,7 +132,8 @@ hdmi: hdmi@7e902000 {
->  			clocks = <&clocks BCM2835_PLLH_PIX>,
->  				 <&clocks BCM2835_CLOCK_HSM>;
->  			clock-names = "pixel", "hdmi";
-> -			dmas = <&dma 17>;
-> +			dmas = <&dma (17 | BCM2835_DMA_FLAG_NO_WAIT_RESP |
-> +				      BCM2835_DMA_FLAG_WIDE_SOURCE)>;
 
-Please wait to accept this patch, ongoing discussion here:
-https://lore.kernel.org/linux-arm-kernel/axqVdCya06yQCp6s@apocalypse/
-
-Thanks,
-Andrea
-
->  			dma-names = "audio-rx";
->  			status = "disabled";
->  		};
-> -- 
-> 2.51.0
+On 12/10/26 2:13 AM, John Ogness wrote:
+> On 2026-12-09, Chris Down <chris@chrisdown.name> wrote:
+>> Since commit c83a20662dd0 ("proc: Add nbcon support for
+>> /proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
+>> console, but the table in proc.rst was never updated. Let's do so.
+>>
+>> Signed-off-by: Chris Down <chris@chrisdown.name>
+>> ---
+>>  Documentation/filesystems/proc.rst | 5 +++--
+>>  1 file changed, 3 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+>> index fa7a468e8edf..7286f02369e4 100644
+>> --- a/Documentation/filesystems/proc.rst
+>> +++ b/Documentation/filesystems/proc.rst
+>> @@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
+>>  /dev/console, you may simply look into the file /proc/consoles::
+>>  
+>>    > cat /proc/consoles
+>> -  tty0                 -WU (ECp)       4:7
+>> -  ttyS0                -W- (Ep)        4:64
+>> +  ttyS0                -W- (EC N  a)    4:64
 > 
+> What example are you using where CON_PRINTBUFFER (p) is no longer set?
+> 
+>> +  tty0                 -WU (E   p  )    4:1
+>>  
+>>  The columns are:
+>>  
+>> @@ -1685,6 +1685,7 @@ The columns are:
+>>  | flags              | * E = it is enabled                                   |
+>>  |                    | * C = it is preferred console                         |
+>>  |                    | * B = it is primary boot console                      |
+>> +|                    | * N = it is an nbcon console                          |
+>>  |                    | * p = it is used for printk buffer                    |
+> 
+> And this description of p is pretty bad. It should be something like:
+> 
+>    |                    | * p = it is replays printk backlog on registration
+
+                                  it is used to replay ...
+or
+                                  it replays ...
+
+> 
+> But I suppose that should be in another patch?
+
+
+
+-- 
+~Randy
+
