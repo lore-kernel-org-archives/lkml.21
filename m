@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796903190;
-	b=XREVC+1b8YcCI47bmuAHWWlY8Z1WH+3RgG9dGrxfBirlYBlu6ZmHoV2o7ChOo4/5+Djc
-	 rXE1oWrMHuMDTe5Dwe28jdFqMNDZlY6LJCynm63FBIyNJUhOnuJOJyMz8k3Bs+P22vg/m
-	 yjmY9O1jN5b0Z/mWrYIuaCn3zC4QJkzNMwidqjfLpJdyH0iJ96PDDxOX53tJC5enRVb/9
-	 bEJ3OSeGHd0qxmujcqlRZ6i0vs/qm7/ugBJfJbthaYunnWrbdzFI62aNDjWXaJThLnsHf
-	 BLJVcYb7yW5NorNfdTvUO8JcfFAO92MlvCdFT6ajjpfrvtzNMrfox6xp7pOkziLKBLQ==
+	t=1796903191;
+	b=rQy4bxkXq8Be1H0Qno5rkjL1wXeMsVAeDfTQty7u0xUjYa/P0Pa3jsgNTIRb5tlSRCDL
+	 m9V3OBth76c0fRFKXVx5Yz0XlLWRV6EgcqsIvi7sKOuDUgZFVh/0Bu+iPEs8K+8cQYyGU
+	 J6Iqj2cf2NaQBUOrPEPq67GYlsCOs420QnsamJ6yf8ZnLDHzt+oWG5a3kCH/Ny0iWMcqo
+	 wT57gkacPBVZKiK/mKaaitIwiTfNMzTpw2jFPUSSVuWneiynLzvYVbs9mn+V0Jog1IErO
+	 I4eD2z911Sq0CS9R3PtZVrToJT2tQAsi069cs+dMUSHLBulyXTu2o0D3krT+suZzM+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903191;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=utceXF0V3EkkZyuy1ZWnIKxYb+Pk6zaCu9C+dISL6Bo=;
-	b=qxbOumfGDcs/6Sww/Qlg9urkcs0uoP6rtgxDQMrp8WFAA4paUYQLakkAHCd2KGMdnD4R
-	 tMoTi3c38uZnnCommo9PY7RdOpJdDAPcibyf0A3R9wAhmR0vPjnxErEZh6PxD5JhX24Tg
-	 i2YtQivemMozpv31lfnejt1HnLMoLBnqWwSmCvXVbxXLVmUS8jrl9Iu14dIIf9HCZ7n7I
-	 sdrXVCePZKEh3AU3X4nEssoQ5bkAxktxdjc/H1LgYwuXdf8dJ2klzyBD6XJmLA6RxpSqU
-	 e4W3BhHqPoM2APkwjVWPeGZt6hHVtRFytCtNd1LNSgF4zd2RaO4RqWquTgKzsleO6fw==
+	bh=SyzehL0Cw3qrXxgd8W5QuAK4F1QTuySpAx6x6j/KMdw=;
+	b=AKw9XfRogaDrTT7Ex130MGzeKO36MZfSlEa7+GTitX7ShRtN17yw1v4kCB0BoLnNjXK4
+	 dpKIVVkv7OFLRjgxGeQOAGkiTTtKy26EtfyQGUBaeYiqxvHQPOBG6X0Tskfr+wvwgzXyQ
+	 EempLrEx1Qt75bKNYdNG80ToLROvptpGC/HSb9FOKfmg0mBqmhSP3kiA93yLroKsomXB/
+	 W3GALXaSsoM/9tbY/IngNofIZIpGZBZnA2g7gzROlPNvNwofFEsCTWg/Wd9BTXahq/U6M
+	 U6hewPecXYVp14USinlc4Z9avrgmVwPymSa0zdKLRZN5nXBQAPgBlDOOqn6hUYvCEYQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXw5rYgS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jncq7cQS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCFF606A32D;
-	Thu, 10 Dec 2026 11:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E08606A338;
+	Thu, 10 Dec 2026 11:46:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BXw5rYgS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jncq7cQS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796903190;
-	b=uD6XWr0kRujd/9N8Ypx/9ImXbM+3x/tAhD3T1gHzrM6yR8uoPx7RZBrBaRGu3dei9Rx8
-	 xqng1PIR7CDVRVvAo+Xg6ZKjt9saCFeh1O4dihooPz/w7BAxugYOdI8E9Y07xeU/CGoau
-	 KIHZ/pb4Ai3ok0SrBz1LapmRIPkVf0wWld/S3dOBDEisO3Qmj4dNX3LIog08Zq5Gh8wck
-	 lTa/cEyI3WRWq++zPg48MoEKdMlCORwiVF1Q+4d8DeK+QUr4XCDJ8myBSWFTSk2LqQ9Wr
-	 tQyd/Il9vGB9GGSraSgTQcb4RLw7wKsgkQUAZ4jruKXuuEdyhsQSoia0sRvD8h/kHNA==
+	t=1796903191;
+	b=fFgfoX9eYS40bIiOb4hqMbZ4648QiVMUBO79KDYHCPHSk2xHHwimt1T8QPVNQDH2LwC6
+	 B2KU3bbdKO3WvWNX3VSGSY+FbWHQGJcKGPVE1P+lPatI/NeNny8NBlbqzxvysFItGLq+9
+	 kZcz4X0jWMD7Zn7ZFd9Q0LLRWELbKcBb60wgQZLluNihOdjfIKuVeBQwid51jnZrsoR+q
+	 Lk3filoc/EZiBhcPKNjxKILAVONYPZ21iRuERq9ufDg421s9kColQncf0z9ASbyVTjJ48
+	 oYGWItmNSOVLZL4hnaAMr73fgB0sNJGlXYJ97wz8Vuvvbsk9mIj88GjD5tdUmmErnNA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796903190;
+	c=relaxed/relaxed; t=1796903191;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=utceXF0V3EkkZyuy1ZWnIKxYb+Pk6zaCu9C+dISL6Bo=;
-	b=QZiX1EWpE8e0rq/sOA2M8RZqRjV7KVuMITwuXVoCg6ZfSpX+4SBRptC11WLAjw3VmJLE
-	 kKEFM0RqKoaTB3EzrHU2yY9DmcVLEEbPamVBb253gz7x7VL5yJb8ej+AOD+XzZ4UoN3U8
-	 qChrX7P50TDwNjxHMk7QwqwkGgJMHRns1jZ6z7bSgIRletk3zw/F3lurM1qc0u6YXZbdS
-	 5zjgtGUBvbrKJToaTt6jo/bFtEEXsy31JI++rdq4UCW+rXQpcc8NtiLpnZqz8kUyCsfRy
-	 NaiOy53Cr/0/7Jm/+5VgwJLY9tLSKO3T/A+d0bKL4pGC10Rm5OSa9GK8decbwkP3Hwg==
+	bh=SyzehL0Cw3qrXxgd8W5QuAK4F1QTuySpAx6x6j/KMdw=;
+	b=pd4L8YCLvQq5AsyKqkrjx+Dn/t2U9qzZ2b+Ie7SpIaXMuWjFUnWgiSsADzNM7yv/B7Hv
+	 9idYE0HSykSDp3SEI8iEI+I6uCEIkGnFQj1IFk+6KCEZa6MPr+W0AF6AYDgpbzGI+6051
+	 5CnR8jh74uvcElH2fEf/QDLTbddm6ZqAwGteYFpnAWEos4VDpdQTbITMhFVU3PMKk8OKY
+	 89uQZTnoZKiT0HRRBODJYgKklVMUeuu/OgSh76E1O15E/2W4hrPmh0fSrOMIjphNbJn5j
+	 HrgMJY7Qk0NKGLsYY6M6jebBq1sAIiYeS2e9eDqoTjs+OQpF614iwykTlCgqPepsclg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 20C001F00A04;
+	by smtp.kernel.org (Postfix) with ESMTPS id 54CC31F00A07;
 	Thu, 10 Dec 2026 11:46:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796903190;
-	bh=utceXF0V3EkkZyuy1ZWnIKxYb+Pk6zaCu9C+dISL6Bo=;
+	bh=SyzehL0Cw3qrXxgd8W5QuAK4F1QTuySpAx6x6j/KMdw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=BXw5rYgSzuqzpZPeeEAxUzmgCM1xHeKGR57KZvX6EfcFIkttIR6tGT5fyYQirobU4
-	 q4qdXsvIYVcl33A3f2phjWE99jP1o5z+P4BFUs7qnUQI13dIat6zWzA1yYcm7jqLM+
-	 dSqU0bA3c8ZEPdxD+8ps5OqMaoG9TCj9sFGbp6CpCnzIiUIWCbk9p/jz4mhuaeZtsS
-	 crZ4CIdG6F7NAdqmlj5NkfCcD4Lk24uKAUJQMZK9ZryfbBScLzxIWKjDFUnjEBl1dJ
-	 E5TC3WgvTFcSVrf+CfTbkZ2/ZH6h0kErO8CGyxJ1MEn15dv+LRv0PGvfzztQ9ZleRu
-	 dFBzplOq3RyyA==
+	b=jncq7cQS0bLlxIGXm72co88aGXYYY/RwbODUslmce4JA0x2TS1Zphwl6wkGEhL2mR
+	 V/FMCDqXuCpCo11zCidJ1UU261D0A5ETltqJK2YsoSWbTaLusN7w5S3gaanavlAyoM
+	 cAl02O924onjAVeVFVNcRCKJSh1xOjwH0XNIJ1Itu+pgHufbjGyVq7tq9HJophOBfA
+	 qRTRz2dDbizKXzdSDRv6S4gB3oe0JtQ5QIe2eMkZVu5P3SsnkbD/+36bp/gCjkGsU3
+	 MKCQ3Wn7S64h9Q7H+f84CMycuqRP232RVKiQRqczg2mesiznj1uR/Zq0BWcsnXICFH
+	 LwL4gelqU09yQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B2DB51FB9;
+	by lkml.kernel.org (Postfix) with ESMTP id CCEBA51FBD;
 	Thu, 10 Dec 2026 11:46:29 +0000 (UTC)
 From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
-Date: Thu, 10 Dec 2026 14:46:20 +0300
-Subject: [PATCH 2/3] ASoC: tlv320aic32x4: Fix PLL P=8 readout and optimize
- P divider selection
+Date: Thu, 10 Dec 2026 14:46:21 +0300
+Subject: [PATCH 3/3] ASoC: tlv320aic32x4: Add MAL/MAR analog bypass mixer
+ controls and DAPM routes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-tlv320aic32x4-fixes-v1-2-243ae2f62b1a@rambler.ru>
+Message-Id: <20261210-tlv320aic32x4-fixes-v1-3-243ae2f62b1a@rambler.ru>
 References: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
 In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
 To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
@@ -94,11 +94,11 @@ To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>,
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
  "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903186; l=3459;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903186; l=6090;
  i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
- bh=5VLsDgGzQQX4JhXAUOENU/X3zJu3DhxuJbl5UMgxP6M=;
- b=dcpJi9OscvdiMQLCfnOKI1aLPDWyWMCTMAoLnX8fuceclq8QwwhELLjrDVLCJL5h12+ZYw/PL
- 8i5o2Lc45r1DzO92mqFByBmPNbndkckWSKKdcFkmQgfem6mf7Yeuld8
+ bh=+zJOhsUm+0HHVZXjZyAw0O8Hm/D82wHqejNW/iphgn8=;
+ b=MbfHDNaVusEgYwJCU0etpvWuicU4JrvC8SAc3DQ4bfCSwKqqBwozUWG988gYTxMsfY8Kh45oj
+ TucodTBf4D4BGK3cLdIGC4wk5xP1qWI1lC2Fv1FniCz+VoZsOS1JLV4
 X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
  pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
 X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
@@ -109,117 +109,143 @@ Content-Transfer-Encoding: 7bit
 
 From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 
-In Page 0 Register 5 (PLL P/R), a bitfield value of 0 encodes a divider
-of P=8 per TI SLAA463B section 2.6.2. Handle settings->p == 0 properly
-when reading back PLL parameters.
-
-Additionally, instead of always picking the smallest P, search valid P
-values in [1..8] respecting datasheet PLL_CLKIN limits (512 kHz..20 MHz
-in integer mode, 10..20 MHz in fractional mode) to find an exact integer
-solution (D=0) or the smallest fractional remainder.
+Add register definitions, volume controls, and DAPM power/routing paths
+for the analog bypass mixer amplifiers (MAL/MAR) and IN1-to-HP
+attenuation controls.
 
 Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
 ---
- sound/soc/codecs/tlv320aic32x4-clk.c | 65 +++++++++++++++++++++++++++---------
- 1 file changed, 50 insertions(+), 15 deletions(-)
+ sound/soc/codecs/tlv320aic32x4.c | 33 +++++++++++++++++++++++++++++----
+ sound/soc/codecs/tlv320aic32x4.h |  4 ++++
+ 2 files changed, 33 insertions(+), 4 deletions(-)
 
-diff --git a/sound/soc/codecs/tlv320aic32x4-clk.c b/sound/soc/codecs/tlv320aic32x4-clk.c
-index 8fa8e69f1f72..60860255ed5b 100644
---- a/sound/soc/codecs/tlv320aic32x4-clk.c
-+++ b/sound/soc/codecs/tlv320aic32x4-clk.c
-@@ -87,6 +87,8 @@ static int clk_aic32x4_pll_get_muldiv(struct clk_aic32x4 *pll,
- 		return ret;
- 	settings->r = val & AIC32X4_PLL_R_MASK;
- 	settings->p = (val & AIC32X4_PLL_P_MASK) >> AIC32X4_PLL_P_SHIFT;
-+	if (settings->p == 0)
-+		settings->p = 8;
+diff --git a/sound/soc/codecs/tlv320aic32x4.c b/sound/soc/codecs/tlv320aic32x4.c
+index 098a6ef63e5e..2e942a74c020 100644
+--- a/sound/soc/codecs/tlv320aic32x4.c
++++ b/sound/soc/codecs/tlv320aic32x4.c
+@@ -292,6 +292,11 @@ static const struct snd_kcontrol_new aic32x4_snd_controls[] = {
+ 	SOC_DOUBLE_R_TLV("PGA Level Volume", AIC32X4_LMICPGAVOL,
+ 			 AIC32X4_RMICPGAVOL, 0, 0x5f, 0, tlv_step_0_5),
  
- 	ret = regmap_read(pll->regmap, AIC32X4_PLLJ, &val);
- 	if (ret < 0)
-@@ -154,35 +156,68 @@ static int clk_aic32x4_pll_calc_muldiv(struct clk_aic32x4_pll_muldiv *settings,
- 				       unsigned long rate, unsigned long parent_rate)
- {
- 	u64 multiplier;
--
--	settings->p = parent_rate / AIC32X4_MAX_PLL_CLKIN + 1;
--	if (settings->p > 8)
--		return -1;
-+	u32 best_rem = U32_MAX;
-+	u8 best_p = 0, p;
++	SOC_DOUBLE_R("IN1 to HP volume", AIC32X4_IN1HPVOLL,
++		     AIC32X4_IN1HPVOLR, 0, 0x72, 1),
++	SOC_DOUBLE_R("MIXAMP volume", AIC32X4_MIXAMPVOLL,
++		     AIC32X4_MIXAMPVOLR, 0, 0x28, 1),
++
+ 	SOC_SINGLE("Auto-mute Switch", AIC32X4_DACMUTE, 4, 7, 0),
  
- 	/*
--	 * We scale this figure by 10000 so that we can get the decimal part
--	 * of the multiplier.	This is because we can't do floating point
--	 * math in the kernel.
-+	 *        Fin * R * J.D
-+	 * Fpll = ------------- ; J up to 63 (55 if D != 0), D up to 9999, R up to 4
-+	 *              P
-+	 *
-+	 * Per TI SLAA463B Section 2.6.2 (Table 2-36):
-+	 * - 512 kHz <= Fin / P <= 20 MHz when D == 0 (integer mode)
-+	 * - 10 MHz  <= Fin / P <= 20 MHz when D != 0 (fractional mode)
-+	 * Search P in [1..8] to find an exact integer solution (D == 0) or
-+	 * the lowest fractional remainder within datasheet limits.
- 	 */
-+	for (p = 1; p <= 8; p++) {
-+		unsigned long pll_in = parent_rate / p;
-+		u64 mult;
-+		u32 rem, r;
-+
-+		if (pll_in > AIC32X4_MAX_PLL_CLKIN || pll_in < 512000)
-+			continue;
-+
-+		mult = (u64)rate * p * 10000;
-+		rem = do_div(mult, parent_rate);
-+
-+		/* Fractional mode requires Fin / P >= 10 MHz */
-+		if (rem != 0 && pll_in < 10000000)
-+			continue;
-+
-+		r = ((u32)mult / 640000) + 1;
-+		if (r > 4)
-+			continue;
-+		do_div(mult, r);
-+
-+		if (mult < 10000)
-+			continue;
-+		if (rem != 0 && (mult < 40000 || mult > 559999))
-+			continue;
-+
-+		if (rem < best_rem) {
-+			best_rem = rem;
-+			best_p = p;
-+			if (rem == 0)
-+				break;
-+		}
-+	}
-+
-+	if (!best_p)
-+		return -1;
-+
-+	settings->p = best_p;
- 	multiplier = (u64)rate * settings->p * 10000;
- 	do_div(multiplier, parent_rate);
+ 	SOC_SINGLE("AGC Left Switch", AIC32X4_LAGC1, 7, 1, 0),
+@@ -310,19 +315,26 @@ static const struct snd_kcontrol_new aic32x4_snd_controls[] = {
+ static const struct snd_kcontrol_new hpl_output_mixer_controls[] = {
+ 	SOC_DAPM_SINGLE("L_DAC Switch", AIC32X4_HPLROUTE, 3, 1, 0),
+ 	SOC_DAPM_SINGLE("IN1_L Switch", AIC32X4_HPLROUTE, 2, 1, 0),
++	SOC_DAPM_SINGLE("MAL Switch",   AIC32X4_HPLROUTE, 1, 1, 0),
++	SOC_DAPM_SINGLE("MAR Switch",   AIC32X4_HPLROUTE, 0, 1, 0),
+ };
  
--	/*
--	 * J can't be over 64, so R can scale this.
--	 * R can't be greater than 4.
--	 */
- 	settings->r = ((u32)multiplier / 640000) + 1;
- 	if (settings->r > 4)
- 		return -1;
- 	do_div(multiplier, settings->r);
+ static const struct snd_kcontrol_new hpr_output_mixer_controls[] = {
++	SOC_DAPM_SINGLE("L_DAC Switch", AIC32X4_HPRROUTE, 4, 1, 0),
+ 	SOC_DAPM_SINGLE("R_DAC Switch", AIC32X4_HPRROUTE, 3, 1, 0),
+ 	SOC_DAPM_SINGLE("IN1_R Switch", AIC32X4_HPRROUTE, 2, 1, 0),
++	SOC_DAPM_SINGLE("MAR Switch",   AIC32X4_HPRROUTE, 1, 1, 0),
+ };
  
--	/*
--	 * J can't be < 1.
--	 */
- 	if (multiplier < 10000)
- 		return -1;
+ static const struct snd_kcontrol_new lol_output_mixer_controls[] = {
++	SOC_DAPM_SINGLE("R_DAC Switch", AIC32X4_LOLROUTE, 4, 1, 0),
+ 	SOC_DAPM_SINGLE("L_DAC Switch", AIC32X4_LOLROUTE, 3, 1, 0),
++	SOC_DAPM_SINGLE("MAL Switch",   AIC32X4_LOLROUTE, 1, 1, 0),
+ };
  
--	/* Figure out the integer part, J, and the fractional part, D. */
- 	settings->j = (u32)multiplier / 10000;
- 	settings->d = (u32)multiplier % 10000;
+ static const struct snd_kcontrol_new lor_output_mixer_controls[] = {
+ 	SOC_DAPM_SINGLE("R_DAC Switch", AIC32X4_LORROUTE, 3, 1, 0),
++	SOC_DAPM_SINGLE("MAR Switch",   AIC32X4_LORROUTE, 1, 1, 0),
+ };
  
+ static const char * const resistor_text[] = {
+@@ -407,24 +419,26 @@ static const struct snd_kcontrol_new in3l_to_rmixer_controls[] = {
+ static const struct snd_soc_dapm_widget aic32x4_dapm_widgets[] = {
+ 	SND_SOC_DAPM_DAC("Left DAC", "Left Playback", AIC32X4_DACSETUP, 7, 0),
+ 	SND_SOC_DAPM_MIXER("HPL Output Mixer", SND_SOC_NOPM, 0, 0,
+-			   &hpl_output_mixer_controls[0],
++			   hpl_output_mixer_controls,
+ 			   ARRAY_SIZE(hpl_output_mixer_controls)),
+ 	SND_SOC_DAPM_PGA("HPL Power", AIC32X4_OUTPWRCTL, 5, 0, NULL, 0),
+ 
+ 	SND_SOC_DAPM_MIXER("LOL Output Mixer", SND_SOC_NOPM, 0, 0,
+-			   &lol_output_mixer_controls[0],
++			   lol_output_mixer_controls,
+ 			   ARRAY_SIZE(lol_output_mixer_controls)),
+ 	SND_SOC_DAPM_PGA("LOL Power", AIC32X4_OUTPWRCTL, 3, 0, NULL, 0),
++	SND_SOC_DAPM_PGA("MAL Power", AIC32X4_OUTPWRCTL, 1, 0, NULL, 0),
+ 
+ 	SND_SOC_DAPM_DAC("Right DAC", "Right Playback", AIC32X4_DACSETUP, 6, 0),
+ 	SND_SOC_DAPM_MIXER("HPR Output Mixer", SND_SOC_NOPM, 0, 0,
+-			   &hpr_output_mixer_controls[0],
++			   hpr_output_mixer_controls,
+ 			   ARRAY_SIZE(hpr_output_mixer_controls)),
+ 	SND_SOC_DAPM_PGA("HPR Power", AIC32X4_OUTPWRCTL, 4, 0, NULL, 0),
+ 	SND_SOC_DAPM_MIXER("LOR Output Mixer", SND_SOC_NOPM, 0, 0,
+-			   &lor_output_mixer_controls[0],
++			   lor_output_mixer_controls,
+ 			   ARRAY_SIZE(lor_output_mixer_controls)),
+ 	SND_SOC_DAPM_PGA("LOR Power", AIC32X4_OUTPWRCTL, 2, 0, NULL, 0),
++	SND_SOC_DAPM_PGA("MAR Power", AIC32X4_OUTPWRCTL, 0, 0, NULL, 0),
+ 
+ 	SND_SOC_DAPM_ADC("Right ADC", "Right Capture", AIC32X4_ADCSETUP, 6, 0),
+ 	SND_SOC_DAPM_MUX("IN1_R to Right Mixer Positive Resistor", SND_SOC_NOPM, 0, 0,
+@@ -478,26 +492,37 @@ static const struct snd_soc_dapm_widget aic32x4_dapm_widgets[] = {
+ };
+ 
+ static const struct snd_soc_dapm_route aic32x4_dapm_routes[] = {
++	/* Analog Bypass (MAL/MAR) */
++	{"MAL Power", NULL, "IN1_L"},
++	{"MAR Power", NULL, "IN1_R"},
++
+ 	/* Left Output */
+ 	{"HPL Output Mixer", "L_DAC Switch", "Left DAC"},
+ 	{"HPL Output Mixer", "IN1_L Switch", "IN1_L"},
++	{"HPL Output Mixer", "MAL Switch", "MAL Power"},
++	{"HPL Output Mixer", "MAR Switch", "MAR Power"},
+ 
+ 	{"HPL Power", NULL, "HPL Output Mixer"},
+ 	{"HPL", NULL, "HPL Power"},
+ 
++	{"LOL Output Mixer", "R_DAC Switch", "Right DAC"},
+ 	{"LOL Output Mixer", "L_DAC Switch", "Left DAC"},
++	{"LOL Output Mixer", "MAL Switch", "MAL Power"},
+ 
+ 	{"LOL Power", NULL, "LOL Output Mixer"},
+ 	{"LOL", NULL, "LOL Power"},
+ 
+ 	/* Right Output */
++	{"HPR Output Mixer", "L_DAC Switch", "Left DAC"},
+ 	{"HPR Output Mixer", "R_DAC Switch", "Right DAC"},
+ 	{"HPR Output Mixer", "IN1_R Switch", "IN1_R"},
++	{"HPR Output Mixer", "MAR Switch", "MAR Power"},
+ 
+ 	{"HPR Power", NULL, "HPR Output Mixer"},
+ 	{"HPR", NULL, "HPR Power"},
+ 
+ 	{"LOR Output Mixer", "R_DAC Switch", "Right DAC"},
++	{"LOR Output Mixer", "MAR Switch", "MAR Power"},
+ 
+ 	{"LOR Power", NULL, "LOR Output Mixer"},
+ 	{"LOR", NULL, "LOR Power"},
+diff --git a/sound/soc/codecs/tlv320aic32x4.h b/sound/soc/codecs/tlv320aic32x4.h
+index d0c2e1002e99..4cff80c43ab6 100644
+--- a/sound/soc/codecs/tlv320aic32x4.h
++++ b/sound/soc/codecs/tlv320aic32x4.h
+@@ -94,6 +94,10 @@ int aic32x4_register_clocks(struct device *dev, const char *mclk_name);
+ #define	AIC32X4_LOLGAIN		AIC32X4_REG(1, 18)
+ #define	AIC32X4_LORGAIN		AIC32X4_REG(1, 19)
+ #define AIC32X4_HEADSTART	AIC32X4_REG(1, 20)
++#define AIC32X4_IN1HPVOLL	AIC32X4_REG(1, 22)
++#define AIC32X4_IN1HPVOLR	AIC32X4_REG(1, 23)
++#define AIC32X4_MIXAMPVOLL	AIC32X4_REG(1, 24)
++#define AIC32X4_MIXAMPVOLR	AIC32X4_REG(1, 25)
+ #define TAS2505_HPVOL		AIC32X4_REG(1, 22)
+ #define TAS2505_SPK		AIC32X4_REG(1, 45)
+ #define TAS2505_SPKVOL1		AIC32X4_REG(1, 46)
 
 -- 
 2.53.0
