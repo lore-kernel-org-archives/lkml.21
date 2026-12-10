@@ -1,93 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796907736;
-	b=sSx4lnbG9JJiR8gcAoPba3BI5WTT3A7IauvbU9RIlipFfT+uK7bBoXsU39U0MCHQURN/
-	 Wga8/V2iJlcs/zOev3x4qNDXGP2tOKGJBYFrxJgwjSswjfmSIWHtW1Wr5KPykxCIw6a9k
-	 kNDtPwjGyzYYYpICfS9ekHTQ7V5kQKi9lQwpLiGlNbIQ0humF49N9L8yzlUEHWpPv/IR3
-	 GB5ZC4mcmNrJDxdJB0Esce/zmQ1IeokE8eF4BWVskbRHK30s6y+4WbwRu7f6TJSBN7hBB
-	 vMf1VER5FRxYBMw+IeqOol5iOWTe7SL8+u7/McoGgSzvU9q6wYb2fxE0D5KBrg4ywIA==
+	t=1796907735;
+	b=HRYq96TqNHAF6Hcg5w+Ah4J8aawTdGUtCJnB8D+7I1Gaz6/ZuAFxDrRn7W6xPtiAATWQ
+	 mGNYGYbwqoxT0uzGD4BPwyQHkHQ0sPkegqsfGx3g91EpQx2aUDmXgk9KUbsXSMqrV/r6L
+	 9JTbNMytgsUDslg22MT/uR6u8T8kz0Cb0QohXR2lG85cCd5LIxx0Iw4zOF6faO+TbQiao
+	 8I2MMa4B84ecY9Jaw0OKNeex8ccx/umjxYJcRrIfGv+sE10RmTAm475S7OAG8AvDqIEIf
+	 UnmssjGIrUD5iHUb+tiAQP/l8eOr4p84d4nifvbCJZKkgLvcMgaOuI7yuB53EoQst0Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796907736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796907735;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version;
-	bh=HP+HsrgDAtRxSipq6COyAroEEsu8PLnYLHcmRVALQQg=;
-	b=Z09Ywp4u/EG8Rh268b9wo5LFuObZ+7++Xou5Frv2a2fukm7NGiUb03V+uEyZAzQUZgEz
-	 aWgvheoG87AZi8krqH3aTPNrQwaEGUos1xol8hYcTMJadVM9WzGALuJPycSS1eykJblJo
-	 joLTQr06Yxqq8YI3kr9VxGAgGilqo/ATYWAh+iJoIg//W7P8qa0tNLJyQ2Rc9ZSX7/4fA
-	 DJ9SPZSX2dHElbNo9fvs9f5IJdxOJ1Nf4ZOURzgZBIaGwH5lhCgRydawVPaYeznSlPLqv
-	 AE6Kl0ciJLKp1PzBcWfXwzr0kx4ccGelGgb1AKJ4Nfmk83mzphd/6uFW1d/Td86sj1A==
+	bh=x+yxI3Ka7/kD3nN4XjWAABxQ/DVoXZElY/oKlJusDoM=;
+	b=AUOiIvDDr75LUqy3cXNHqz65fUgYdoyqR7kdy/TPdeRVU7ZEnwXRa4rFTzqxKWh6fWMw
+	 QPGlL6UsrsfvgWHYsAM58T3gkaxMwuJvNwhTMOCt7ozMjh0faGaBoQ/tLNh0aBGOhal14
+	 5zZmZhsq6jog3sCpvazYc0vJ3FlkU++agbcHzOC0qqXp1Od7mlYGfuUQ2GdJjO739Tyx9
+	 4wPxDGWmb39IVmTT8ABS01xKLoli+ivsVzau7o47a1cYI9av/lo2c3VWkkd5N5YgibBVw
+	 rbVMuVOELbBICSVVm8yYU8aNVQrBo1olS+zTYPXyadzBMxLwdmho9G6e29y0gdbZi+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FEHjvnHs;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OsfovoaF;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7983E606A31D;
-	Thu, 10 Dec 2026 13:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7983E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D5C606A329;
+	Thu, 10 Dec 2026 13:02:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D5C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FEHjvnHs
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OsfovoaF
 Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
 	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 726F4205C5D;
-	Thu, 10 Dec 2026 14:02:12 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 55971205C59;
+	Thu, 10 Dec 2026 14:02:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796907732;
+	s=20260414; t=1796907733;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HP+HsrgDAtRxSipq6COyAroEEsu8PLnYLHcmRVALQQg=;
-	b=FEHjvnHsF5klOplp4abg3cMrK+K3QcUAmxjlZSHZvp1ZFH0xTPWidEDjlyGL8+pyDPxet5
-	5NfDdTRN7oImEG47lSkMB+fDE0+R8VuLNDEbGKSYoq1XEyC0/SDJuP8fpLVCeeoVyXg2Qy
-	JVuMB5mdGv6qRuolgriv0UipesCbRnh2cG3VIN6BQ+tPnS+ivVhC7e970cozGMtJkdDIsy
-	igaoMQnpJEC6Imr5DcMDZZaKlakbd9FatOq5M8BwFjo4Y6RA6h9kyfDfWzpSErh5CIshnX
-	e2oanNG12fa99MXtUOFQvNFDOCztbDcH2silgk1RQR99sFAWvx72XTa9o5+isg==
+	bh=x+yxI3Ka7/kD3nN4XjWAABxQ/DVoXZElY/oKlJusDoM=;
+	b=OsfovoaFA0HegIEOJD0RC4w4aNehyhfHgQ50nLeQ8oihkdPS+bmH3iWI0KNsuf7OW9jI0F
+	p1w2+GMV8lAkcHQ5txTdMO53/O0qk076qqZrN239jHlTuQgnHfAle+1shcJ7wYxUutms7m
+	CDDn0E3WrnUkR82+xfMjLeMcgCrGNm6Mghwke9nxSkWkCqkyvI8JdqzXUbMikyKfOinuax
+	2qT8vZk+wxVCUCPfaANkapbAWmvVspEiJciYOpMr657ravy3ZJ1hpS8p92t4cYeLnIrThK
+	o+Y1lhrqUI01TgPepJXYG4byPOmbMmTsfdjqqFmXmuuY4fzm4i3KpQm/kKx7Iw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796907732;
+	s=20260414; t=1796907733;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=HP+HsrgDAtRxSipq6COyAroEEsu8PLnYLHcmRVALQQg=;
-	b=CIKHYArIhN8uWjFNR5VGHZ89dJctg2nGpzWZt1Czo/gYUNv3S5ZMDIyUfXqQWwIe/PZHFD
-	3x9ancAdH3ZaUsLqSnHoYTmheF3QKcJ2c0plkZ4UnGoILpsvTe9ay9svsyi04ZP5BEo8Ht
-	vyQqAUBgZkKEy/EqcLpaXF91y299MSdo3aDiptAwXjArZ897gWMSW/3t5uTYB/D2bGUI+W
-	NgtY3QDYF7rZHSM2WiaVcKCkg4TGQvEqpwxjxtfBB/6IW01RJ/5GNtr42RagnDWsMTjNdD
-	fOdPUF+TCblOsZuWtJhH6ZNd/kIgqlB35reg1LPxzf0jJcVXof6zQCJ4AT3Hrg==
+	bh=x+yxI3Ka7/kD3nN4XjWAABxQ/DVoXZElY/oKlJusDoM=;
+	b=MA/GXK+EbcKZQIAwhc3GCu5Ql+7viylTKuNMs22s4s0cSESDu9atk+uN0yOtz3hJKjvBfl
+	prMcnT5mtJCkT6eg1VBNgFuyPAiQ9jLYbFFORZPLe01kYo6YPG8MyObxNiS8lyA48bjjYb
+	yCEMgOxyN3c20sBLIEMbURVyLoT8s1m2fe/9jB/N4kGRNbqbF3EITs8/tf/zrfy1QLPCAM
+	Bf+ohPgoFyk7mIoDmRqIEr9I+R24znmfbmZWB/9hhOjVEEvsh11Ab9pJmPwTdVETbhlb9T
+	Tkj/R1j2tR8AdEVA7KbH+W+HnaYRowcmg3ezdbugrpEbKLlxkaAQRpXBAEGmYQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796907732; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796907733; a=rsa-sha256;
 	cv=none;
-	b=MDKOEt+mSCL3lunVA8Dr1DiluStcJlS56UQqKsOoKB+vGUCPypEau4G46CRdi+VDewt+x0
-	AzslPtjXErl/uUnUHGNUa48d31kkZfzf85CvjcaUJnqG1aEnQqJRI0BtcfRS+7IllzHyiA
-	hw0FJeiZDeTgspM1Iv3vCqOMOBOsRgiHXVwTHVy5q48Z2OcUbN/0qbwMW0sksl7f6Jd3n6
-	GDKkCK2PyrsHQtfqvTTSBivYm3RQQAGF6xAgDgxoo6ZyVfYwLQvvuPeve88gLXKQ7TNruw
-	nK2OaBkRV5k1JbENm8/ixEkSSt9LRQNrF3Jvqf7/U6GtAwaFR6h2Cj/LP+DTPg==
-Message-ID: <c6ff9d655a384d2d8d0a1932fbf45306656f4f8f.camel@pengutronix.de>
-Subject: Re: [PATCH net-next v13 2/3] net: cortina: Add CS7542 CPU network
- datapath
+	b=S8e+cTKhlIPlnwIn9NOUlERpy6cS8uS7HzeMhf5uLAaS9nLdkbaJZ3Oc/byEKPRjpHgwyt
+	n9GRujRdnINwEOnH8KWZiVzt3Mr799A7HP4ams9J25yfPZOUk4XRw98tys9aKT9VzDl47N
+	2lTtcv3prxcYmdw24syrgr/yx2GwB4Rm01Cr65UWe+C3YGFrq7xVqiDK5ItiBWHH3220Ta
+	MV428U2fGzO0qK37ZXI7alTQPKKiP1OPm+egdRNdhle7yN+twKdU+xYfIiO1udO4hmPZ4l
+	TRIPgr1isj9AT4QVHWS70mx355oU0MZ7oxtNWweaCLDXKdXE+DPBMf8axwyBzA==
+Message-ID: <03f99ae1992a421386576c364b339a27ac5fe443.camel@pengutronix.de>
+Subject: Re: [PATCH v11 2/2] scsi: ufs: spacemit: k3: Add UFS Host
+ Controller driver
 From: Philipp Zabel <p.zabel@pengutronix.de>
-To: filipp.dunsky@gmail.com, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>,  Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Conor Dooley
- <conor+dt@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: Hans Ulli Kroll <ulli.kroll@googlemail.com>, Russell King	
- <linux@armlinux.org.uk>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Willem de Bruijn
- <willemb@google.com>, 	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 14:02:12 +0100
-In-Reply-To: <20261210-b4-cs7542-ethernet-v13-2-025bff965171@gmail.com>
-References: <20261210-b4-cs7542-ethernet-v13-0-025bff965171@gmail.com>
-	 <20261210-b4-cs7542-ethernet-v13-2-025bff965171@gmail.com>
+To: Yixun Lan <dlan@kernel.org>, "James E.J. Bottomley"	
+ <James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
+ <mkp@kernel.org>,  Alim Akhtar <alim.akhtar@samsung.com>, Avri Altman
+ <avri.altman@sandisk.com>, Bart Van Assche	 <bvanassche@acm.org>, Bean Huo
+ <beanhuo@micron.com>, Stanley Jhu	 <stanleyjhu@google.com>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Paul Walmsley	 <pjw@kernel.org>, Palmer Dabbelt
+ <palmer@dabbelt.com>, Albert Ou	 <aou@eecs.berkeley.edu>, Alexandre Ghiti
+ <alex@ghiti.fr>
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, Aurelien Jarno	
+ <aurelien@aurel32.net>, Jennifer Berringer <jberring@redhat.com>, Trevor
+ Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org,
+ devicetree@vger.kernel.org, 	linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, 	linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 14:02:13 +0100
+In-Reply-To: <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
+References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+	 <20261210-08-k3-ufs-support-v11-2-de2596340591@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -101,61 +106,34 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Do, 2026-12-10 at 14:05 +0300, Fil Dunsky via B4 Relay wrote:
-> From: Fil Dunsky <filipp.dunsky@gmail.com>
+On Do, 2026-12-10 at 11:06 +0000, Yixun Lan wrote:
+> SpacemiT K3 SoC consist of UFS (Universal Flash Storage) Host Controller
+> which has features compatible with JEDEC UFS 2.2, MIPI UniPro v1.61 and
+> M-PHY v3.0 standard.
 >=20
-> Add the Cortina CS7542 three-GMAC engine with phylink, per-port RX NAPI
-> and a shared coherent TX ring. The forwarding engine directs traffic to
-> the CPU by ingress port. The queue manager requires a no-map 64 MiB DDR
-> reservation at 0x1c000000 for the supported memory layout.
->=20
-> Copy RX data from DMA buffers belonging to each port's queue-manager
-> pool. Validate the complete buffer list before changing ownership. An
-> invalid descriptor stops that RX ring until rebind resets the engine.
-> TX supports scatter-gather and reaps completions from NAPI and a timer.
->=20
-> Accept RX PAUSE for full-duplex fixed links with an asymmetric partner.
-> Let phylink handle carrier, including fixed links with a link GPIO.
-> Leave generated TX PAUSE disabled because the MACs share the five-byte
-> source prefix. The FE's CPU route permits independent netdev addresses.
->=20
-> The driver needs the CS7542 global reset provider from global-controls
-> v7 and exclusive control of the engine resets, including the DMA reset
-> shared by LSO and SSP. Depend on the reset framework and allow compiler
-> coverage on other architectures via COMPILE_TEST.
->=20
-> Recheck the XRAM write pointer before completing NAPI at the old tail.
-> Refill the QM address FIFO in bounded batches under one lock acquisition,
-> with an immediate retry on budget exhaustion and a delayed retry only
-> for FIFO backpressure. Keep hardware interrupt coalescing disabled.
->=20
-> Link: https://patch.msgid.link/179689732872.3148.17122942525698617707@ker=
-nel.org
-> Link: https://patch.msgid.link/sashiko-outbox-260827@kernel.org
-> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+> Tested-by: Aurelien Jarno <aurelien@aurel32.net>
+> Tested-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
+> Signed-off-by: Yixun Lan <dlan@kernel.org>
 > ---
->  drivers/net/ethernet/cortina/Kconfig         |   15 +
->  drivers/net/ethernet/cortina/Makefile        |    3 +
->  drivers/net/ethernet/cortina/cs752x_fe.c     |  475 ++++++
->  drivers/net/ethernet/cortina/cs752x_ne.c     | 2097 ++++++++++++++++++++=
+>  drivers/ufs/host/Kconfig        |  13 +
+>  drivers/ufs/host/Makefile       |   1 +
+>  drivers/ufs/host/ufs-spacemit.c | 610 ++++++++++++++++++++++++++++++++++=
 ++++++
->  drivers/net/ethernet/cortina/cs752x_ne.h     |   13 +
->  drivers/net/ethernet/cortina/cs752x_sch_tm.c |  690 +++++++++
->  6 files changed, 3293 insertions(+)
+>  drivers/ufs/host/ufs-spacemit.h |  52 ++++
+>  4 files changed, 676 insertions(+)
 >=20
-> diff --git a/drivers/net/ethernet/cortina/Kconfig b/drivers/net/ethernet/=
-cortina/Kconfig
-> index aaf9e294b70b..3b7e9f636be9 100644
-> --- a/drivers/net/ethernet/cortina/Kconfig
-> +++ b/drivers/net/ethernet/cortina/Kconfig
-> @@ -20,4 +20,19 @@ config GEMINI_ETHERNET
->  	help
->  	  This driver supports StorLink SL351x (Gemini) dual Gigabit Ethernet.
+> diff --git a/drivers/ufs/host/Kconfig b/drivers/ufs/host/Kconfig
+> index ff170c0b6da0..fbc0ecaa3bb4 100644
+> --- a/drivers/ufs/host/Kconfig
+> +++ b/drivers/ufs/host/Kconfig
+> @@ -132,6 +132,19 @@ config SCSI_UFS_VARIABLE_SG_ENTRY_SIZE
+>  	bool
+>  	default y if SCSI_UFS_EXYNOS && SCSI_UFS_CRYPTO
 > =20
-> +config CS7542_ETHERNET
-> +	tristate "Cortina CS7542 network engine"
-> +	depends on ARCH_CORTINA_ACCESS || COMPILE_TEST
-> +	depends on OF && OF_RESERVED_MEM && HAS_IOMEM && HAS_DMA
+> +config SCSI_UFS_SPACEMIT
+> +	tristate "SpacemiT UFS controller driver"
+> +	depends on SCSI_UFSHCD_PLATFORM && (ARCH_SPACEMIT || COMPILE_TEST)
 > +	depends on RESET_CONTROLLER
 
 This is not a reset controller driver, please drop the dependency.
