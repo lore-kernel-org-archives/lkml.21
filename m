@@ -1,71 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918617;
-	b=y4fneNU+0QRhpKcud79vS4k2ky9nLVyI9AaUa0wAHhQG/SMlzMcia4wQezsDaoklmOWT
-	 1fKoZyi4tlRZxsCzMZcr9ZNVKFOPZzYUe8FHsrG74+IFU8Um+Pzy+wLh9rkh9u08sqauj
-	 K6Qy3ArD+pJoQsyJmlRY0X8igco9RdPdyfQfMAaFHP1O4O0rLWsTMBYIn1FeQ/jS6f45I
-	 ZuADwozZvsfT8OyG0FzDmCc5wp2mb/BEJNwhHV+AzDNKJ8S2J/+rUCstm7gPGDAeEm+Xx
-	 hidbwa57LdkcVjaJpJ2llaghgon8Z+OUL57ozMHcy2PNcWMni0azsdcesa/Cd/JdFbg==
+	t=1796918654;
+	b=ieIpmi/b5WyT6PYMIwDnS/W9QSBlqNlNUowfxQWK6iqwYFlnYYLpyejkst4HZTip6gev
+	 wc8JR+hGjooN52WMGa59mgJLUxh4vjRQbICK7f1K/omqCDDK+IlA6pWOEapmnU0MPRqbs
+	 Du8+4D8PQXELeHbjm63U5x6q7SJvOHf5goIMD0dYx2dwDPlzlXlzlRlAMANfWMUGPnZER
+	 Y5qgSs/NI77xUrittYKSdS4QWWWvtCXe862Tyu0wWC+NSNGLeLFQXUVmi6l99VVAUg3w/
+	 UAfgbGpdx9ed7No3FfniwNZwXBqtYbG2eDCeSnF96hJlGU6GcTDpNYgO2eAcie3KjSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918617;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=vAREJEbXbIDf0tA63noZOZEJLbDC+ujvOgvipjXayd5upgvm83uquMpKSNU+8MkEBs2w
-	 Wuyd15zTZW4atVTEdkTbdgTtlib9YZ9cVOdmJW575mL4yQKp08/80Hab0unTK+SDip9bP
-	 EXQNsBCeDPp521Uk5T8joQGHYVmGnUrVoaz+QofF7nRKb1KvqhD3UoeJ3A40eUz1/dQdA
-	 +SYLVzuq+poNnOQBqQS11Ox1d9Yozj4yFxGR6nr/sIIBRCeKyheyDdj6xGBtvonxgGT5H
-	 8qrawEGmfa4MC0RD4SpuCjm++56WX4yMONkfU0WMYdw9wfcx98pSgQJWaMP9Tr6z6vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918654;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=alO518Ko7+xyk9pXUNisLBBqoBgpUlwestkIiaLRyyI=;
+	b=xhk7qBqNKqCwp8TGyJaL9GFMpzuCdZeswbUBfdC4um6xvN1NcQ46IWRmCW7mTP430Jru
+	 XHR9x2Wi/S5rRdH8wXU34gQXU4CMjvsnxsnGXeyLud0zoYMhP1emrafzaYgGexTUp1Ugh
+	 xWrzFPQqlzN9L1EptphReHZEQ+fi2vLMw493I4Zf/T515IQ858FgmdmBTmrSFpjvMg/7c
+	 rR+mSaRm+U8E2TvuIDRtRN4a0BYT3s4/bRSU0kkVrnZkVaxEv/8VYkmbmNqHfJ5mCgitG
+	 S0pvJVmwsX2zsCEu42PYEvpzd/XrtKWO6RP09lXJTMB2gTPXR9lYI1GVIdFCDIxU/VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFkUZavI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="afvi/vvA";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC733606A31D;
-	Thu, 10 Dec 2026 16:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF59F606A31A;
+	Thu, 10 Dec 2026 16:04:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFkUZavI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13EF91F0092B;
-	Thu, 10 Dec 2026 16:03:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=afvi/vvA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5711F0092B;
+	Thu, 10 Dec 2026 16:04:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796918617;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mFkUZavI8FW8sSvlO5EPrDY7e2QQ7PAiaHydUmcwx/vgd22RntiVv36hVFfMVPvqk
-	 0YFdJaMw+Lhq4BLHc9Mev6tL9eAGh1q8C0g9PfjUF2LuNxtZAhDgLiyDxca/qpPfxe
-	 Ha3zOKi6LdY2Pkmhi468Y0Lt7y2Rr3Uq5VeZyYOhXxlGD/39RCFBpNvWAq8vNCeStQ
-	 T3JpXiRB4tF9X4ioqp5CxZINEqh8LH3zpzchl5GhAVIqGa1JwrtHgG26YjiLFNIqwp
-	 wJArvUO4CQXVHUsXiE6R8z8qck+5ESdLP/TeA2u9U1yu4MqI1A2KPxIj+8FA8myM2B
-	 U/NWZMYVcX0cw==
-From: netdev-bot+sinfo@kernel.org
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Stephan Gerhold <stephan@gerhold.net>,
- Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
- Liu Haijun <haijun.liu@mediatek.com>,
- Ricardo Martinez <ricardo.martinez@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, netdev@vger.kernel.org,
- linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, Sashiko AI <sashiko-bot@kernel.org>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH v3] net: wwan: core: don't expose ports before their
- driver is ready
-Date: Thu, 10 Dec 2026 16:03:35 +0000
-Message-ID: <179691861560.3307.4375938458931876462@kernel.org>
-In-Reply-To: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-References: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1796918654;
+	bh=alO518Ko7+xyk9pXUNisLBBqoBgpUlwestkIiaLRyyI=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=afvi/vvAgCUhnzZ6sYZkg2HWplSa8l1TllFdNE0q+SZytB7iAF1khICBxOZW0lpaH
+	 V3tEoGaOefd7XOG+zX5eewyA8sc+5QEammPmP6CbRcI9H8Z6VIKZVge5Jf694AqQqx
+	 8rBLXLBoIB7aObIz5hVpfAM9rsc340ozRhv13GEUE4E01CZ06554lpessplqpzJhj9
+	 +aat+fO7wIZpF/C+e9q6IHHchSs87ROVSDvTwNNKGDFkFipmgWAJjCOXZjOcjvD/WR
+	 3P6K4lghAm31o4bms6BuF/mCsQpaGIeO9OMrFT3kXY01N+fiel+eme7e9Qonq9Osg/
+	 7DMeY13JfHJ1w==
+Message-ID: <sashiko-outbox-261532@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v2] ipv6: bound VRF-local routing header recursion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dickson Wu" <dickson.wu@certik.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com>
+References: <20261209-ipv6-srh-vrf-v2b-v2-1-c3d7de0a71a5@certik.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,22 +59,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Thu, 10 Dec 2026 16:04:13 +0000
 
-Hi!
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Critical] ipv6: overly narrow guard in ipv6_rthdr_dst_input() allows
+  stack overflow
+- [High] ipv6: separate ipv6_rthdr_recursion allows lwtunnel_input()
+  stack stacking
+- [Low] ipv6: unannotated skb_dst(skb)->input read in
+  ipv6_rthdr_dst_input()
+--
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+commit d913750a98b265eaa58b45af8ecb22e3c6bdd14d
+Author: Dickson Wu <dickson.wu@certik.com>
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+ipv6: bound VRF-local routing header recursion
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+This commit adds a per-task ipv6_rthdr_recursion counter and a helper
+ipv6_rthdr_dst_input() to bound nested dst_input() re-entry during
+VRF-local IPv6 SRH and RPL routing header processing.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+> diff --git a/include/linux/sched.h b/include/linux/sched.h
+> index e4f6323d78555..f59649ef54e55 100644
+> --- a/include/linux/sched.h
+> +++ b/include/linux/sched.h
+> @@ -1073,6 +1073,7 @@ struct task_struct {
+>  	unsigned                        in_thrashing:1;
+>  #endif
+>  	unsigned			in_nf_duplicate:1;
+> +	unsigned			ipv6_rthdr_recursion:4;
+>  #ifdef CONFIG_PREEMPT_RT
+>  	struct netdev_xmit		net_xmit;
+>  #endif
+
+[Severity: High]
+Can this separate ipv6_rthdr_recursion counter allow lwtunnel_input() and
+ipv6_rthdr_dst_input() to stack beyond the intended 4- or 8-level budget?
+
+lwtunnel_input() already bounds seg6local recursion with
+dev_xmit_recursion(), which uses the same 4/8 KASAN limit and per-task
+net_xmit on CONFIG_PREEMPT_RT.
+
+Because ipv6_rthdr_dst_input() tracks a separate counter and skips it for
+lwtunnel_input(), an SRH packet alternating seg6local End SIDs with
+VRF-local segments pushes two dst_input() frames per bounce while charging
+only dev_xmit_recursion().
+
+Once that limit is reached, ipv6_rthdr_recursion is still 0, allowing up to
+14 nested dst_input() frames under KASAN (26 without KASAN).  Reusing
+dev_xmit_recursion() would avoid a new task_struct field and enforce a
+single recursion budget across lwtunnel_input() and routing header re-entry.
+
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index ccc549de3c8a0..9c3d313122c83 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+
+[ ... ]
+
+> @@ -368,6 +369,34 @@ static void seg6_update_csum(struct sk_buff *skb)
+>  			   (__be32 *)addr);
+>  }
+> =20
+> +#ifdef CONFIG_KASAN
+> +#define IPV6_RTHDR_RECURSION_LIMIT 4
+> +#else
+> +#define IPV6_RTHDR_RECURSION_LIMIT 8
+> +#endif
+> +
+> +static int ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
+> +				struct inet6_dev *idev)
+> +{
+> +	int err;
+> +
+> +	if (skb_dst(skb)->input !=3D ip6_input ||
+> +	    !netif_is_l3_master(skb_dst_dev(skb)))
+> +		return dst_input(skb);
+
+[Severity: Critical]
+Does this filter leave non-VRF paths able to recurse synchronously up to
+127 times and overflow the kernel stack?
+
+An RTM_NEWROUTE RTN_ANYCAST route leaves RTF_ANYCAST unset in
+rtm_to_fib6_config(), so ip6_rt_get_dev_rcu() keeps a non-loopback,
+non-L3-master dst->dev while ip6_rt_init_dst() still sets dst.input to
+ip6_input().
+
+SIOCADDRT can similarly add RTN_LOCAL or RTN_ANYCAST routes without those
+flags, and CONFIG_NET_VRF=3Dn makes netif_is_l3_master() always false.
+
+The input !=3D ip6_input check is also bypassed with proxy_ndp enabled and a
+matching proxy neighbor entry: dst_input() enters ip6_forward(), where
+ip6_forward_proxy_check() skips the routing header and synchronously calls
+ip6_input(skb) without decrementing hop_limit.
+
+A 127-segment SRH or RPL packet hitting either path can overflow the kernel
+stack and panic the host, even from an unprivileged user namespace.
+Bounding the non-loopback dst_input(skb) call unconditionally in
+ipv6_rthdr_dst_input() would close these bypasses.
+
+[Severity: Low]
+Should skb_dst(skb)->input be read with READ_ONCE() here if this check is
+kept?  fib6_nh_release_dsts() -> dst_dev_put() updates dst->input via
+WRITE_ONCE(dst->input, dst_discard) without an RCU grace period, so this
+plain read is a KCSAN data race (unlike dst_input(), which uses READ_ONCE()=
+).
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-ipv6-srh-v=
+rf-v2b-v2-1-c3d7de0a71a5@certik.com?part=3D1
