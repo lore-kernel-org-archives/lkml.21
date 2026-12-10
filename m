@@ -1,67 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905201;
-	b=aMFJC9dpiz0RClDvdV7sMwoYd+qaL0hbZclwmlAVPaevBh84MCVvCXTRnwtpPyg/Tmjw
-	 /S0So2VmMj137gdbmyx2/x3MnBIxqxBc+F0RaIXf1rdhhxXJ53SZEiipkBHKUXWX+8fHO
-	 UNHoRslQv10y8kEBIHA33P6Xm6TKF81LlpCGgtcN+RLm/sBW9iGcCi6bSH84KDxdJL0Am
-	 6mB0paXP2SjZZ201noE4YhA1TjBQ2G8TyIul6lrKgG97kRLKe8+fayrEStoDHyqJjPw64
-	 uPBvijJ1O9eftPUq64Gi6ngEEnqh/MDxcOia8UHCcFiAxC8GnAdYaOWi8XEopqLJaRg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905201;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CPURk8S0iYcjI8C+3xw0R5iFwmZuPpSCgy0WdQKhyVM=;
-	b=IEHO4AnNgDg6yh4bUdbROdieDjBiLPoO9hCrOrU6BCGtdsEfixedKqesGq7ZfiUVz3do
-	 74s8O5+uQcZLnY/Td0dBsWieKCB5ii+QvveluX9q5aDheRTQCZ+1pu+gdvyu7I7koNPa4
-	 hp4iOAaJc7xoYBbPaNttqU9yWHPPPHn9AaLGT5uBJ5ay1OQJWFoqGBVwqvKmBadKQP8Nv
-	 aWTyi6AkjH8evU80kCyGhu/2Avs76suwK6EQO0pr188j4CAYMn4MDd74g1LZEtiHo17KI
-	 SZqMIKjksGdV47IMzKjpximjh4yMd/htZsyVP611g1kctlnDqm4oCV6HZMco+sJhZBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAKkZAB1;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796905221;
+	b=xj7ufRUyPhX3JOCi6lQ48sDzMGVijSYa1bGFrdEvqRLdx8bSOgGN2le/fUPvSI90Brob
+	 VQQK/miENHVK0WzMKBFJ/ohJ01zgMcI9qF/BkFbfY2T80djWyETj3cH8SpKRAB3vTegTT
+	 glA7SlR/xMR/kHSTSmzD3+QzEcktU5zaXcczA9m6FdB3nN58oz5bgwzEOToAIAEOtKflA
+	 V2ce9ukkpudldRELS1pG2aQ1MjQgu81zltds+nT8qYyQD8x+41YMYlVobG4sf2JXjjEcb
+	 unTK0UJUg4pZiE+w2hU+1uH7GXctFRPUMDNcdKuT+tqZYj0AyhxJ68/fQDjWAJnDtHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905221;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=kw0kdm9UZNnkF8bJliVdNeDUCZHwcjdHdMgp75Tp0kw=;
+	b=28KXgZScHQW1+oN3YhGgMTDFh4sTgVDIuE7M6f3hW+/PyK+KbO8sQBo0GqadHrdE4nNS
+	 6DNhoSCBUuwkaLFEMZ3YYKr1D43BUDXwYZBbgwd+ueZN9M6EgQZeH3IelEMAYO/W70m7p
+	 A3ab4Lemctmh6PV3Om9EH5JdjODw8l2zETHxbo+5SuPHS9VIyH8qFv94A/xEReZ8FP06n
+	 J74kBzHW9M8BhlNdbGyXCmkomHdVXsdmcC4Pr5QuExYQlIr6+Bei/yWTF3HxnvceVh4HT
+	 7bE90+IxaThL/r+cd8rYPCgqMJN4h7N6aLHXqmsTxB1v8uqjcKT8EB+YPU81S4+9ptA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdGPvV1U;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D243606A325;
-	Thu, 10 Dec 2026 12:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2AE606A330;
+	Thu, 10 Dec 2026 12:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAKkZAB1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97791F0092B;
-	Thu, 10 Dec 2026 12:20:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdGPvV1U
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796905221;
+	b=fY/RQMaP66sDCnkE3cFjTiSy7iyaUN7Tk2moaE0PniSU2VAWtQT3ppO+th+b/hac2N9F
+	 7/pDBBESR5UYETZua02JMtFWUWM2EtN6IA9WP8DliiX2gwEgU5a4ZrJ2AIOoQK0UlYBDk
+	 GpaVBk11BZvxGjTtBWhZ2cKFu78qZYUl6C5dR6onNiHHkOgbxEU1pINroLhR4qwZhdZ/j
+	 lIfB3gQgYXioiveP4s5N7L0GBgUcsETrcYuUfrdFnveOVolqNLGfZgmfJNYG8CUIagn9i
+	 yWQbAA0LATIo15gsZRIcOWVPpVqdF0hJcSo0T9FisYqMPYsp8hTjjsJJoCtMxt+2xpg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796905221;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=kw0kdm9UZNnkF8bJliVdNeDUCZHwcjdHdMgp75Tp0kw=;
+	b=T1oLU/JUBe85XNfNgq1vrg1CTDULWThPQecbJkdwaic9Tj7Y0bJT9JIID/NsmCyI9XxB
+	 O165cICnxXE/ZTJppZu392ZHMmC+Y563DHHtoMZ4C78mKAqC+kKw3qNrmbZFeo6B+8XUx
+	 Ir+CAUqQQ0xmUxnMEH2I4CQ3mPk6wCAG3jkUsMb8bCjrzPmwQBp6dMOEIvnV1Cp4KlHvG
+	 MyW2B4zMnMGdnewRCJys9aajXZlmJ9i6ZtuikZd2Nl2uUQvtregIqnrXAAXZXufpc2LQx
+	 7CeKIVg71o+ZuXxdJFeDkfXZK0MIrqRwFsfGPYCXmNSulh12+HSTDPhymfiWYXDQdyQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A2FAC1F00A10;
+	Thu, 10 Dec 2026 12:20:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905201;
-	bh=CPURk8S0iYcjI8C+3xw0R5iFwmZuPpSCgy0WdQKhyVM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QAKkZAB1m7/PKDq3YHgw16tt+LkC9NP34E0aS4X1tKOC3UebVcNByQ0e0mvqcgua9
-	 PjXu+HzpY8HhGBYJJpaKUwrsQyZF3UNfpfuEvgpqp0Qx2wCiXm8199rJVR2xFN6GPL
-	 D7J1f8ipQvU3igv8BwNAsRlaJ+VIHTYaGCtFgeUM20mVipY1F1LPeWZyiUcCFKGozt
-	 jdDCTi5lmBLiiOaybr9jDhvnX8G//Vpsocc4PU/wYmveqaC0/60z3w/umw6UdxWIHp
-	 nPZHqDKmdxtKhTOotJ4ll8iDBdZox36lKJClABxbovpL7QNb+8FrP48qsYkAAkBO3G
-	 fv8GnxFBrYtJg==
-Date: Thu, 10 Dec 2026 12:19:58 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Avri Altman <avri.altman@sandisk.com>,
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>,
-	Stanley Jhu <stanleyjhu@google.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Jennifer Berringer <jberring@redhat.com>,
-	Trevor Gamblin <tgamblin@baylibre.com>, linux-scsi@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v11 0/2] Add UFS Host driver support for SpacemiT K3 SoC
-Message-ID: <20261210121958-GKE94693@kernel.org>
-References: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+	s=k20260515; t=1796905221;
+	bh=kw0kdm9UZNnkF8bJliVdNeDUCZHwcjdHdMgp75Tp0kw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=MdGPvV1UqgoG7aX8/8CIFtiAoGE5FUL3YCsQXbDBnkODZ4EuIdKTDbaRmfqDW9ySI
+	 wGcrTyb2W8nrNzfRAA+EA/AgRQGQaMV782mDkZLTv1WLhpAQtCnFRFykSoLpVtAyeI
+	 CqZ2JI+ASmehD6yTSzcvjHSxZbYt1Gr9UOuYNmFTX0lY2wUUmjV7QlIBA3KhOUbUsg
+	 QqUqgcMVehMwneQBZRspbJZ9HcpmdKLU8m0CvVMV5NZBDdKWiDCeX9ySX4m9ojAyZY
+	 jL03hoPTJ+6yYgJR7R5OA7DeqWsV/35q4Tnb3X9CX1ijMNCxRtxHSuHikx4hgxtjLe
+	 k0M6CQQX+KSOg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F348E52010;
+	Thu, 10 Dec 2026 12:20:19 +0000 (UTC)
+From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
+Subject: [PATCH 0/3] ASoC: tlv320aic32x4: Fix HP gain limit, PLL P
+ selection, and add MAL/MAR bypass
+Date: Thu, 10 Dec 2026 15:19:59 +0300
+Message-Id: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,156 +84,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-08-k3-ufs-support-v11-0-de2596340591@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3L0QpAMBSH8VfRubbaziTzKnIx/HFKaJPU8u6Wy
+ 19fX6KIIIjUFokCboly7BmmLGhc/b5AyZRNrLk2bLS6ttuy9jJafio1y4OoHJxHg1ljsJTPM+A
+ Peez69/0A6aeRx2UAAAA=
+X-Change-ID: 20261210-tlv320aic32x4-fixes-9e9ae8ef0eb3
+To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
+ Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796905217; l=742;
+ i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
+ bh=OwKea7Vwk9+K3SAtxp2z2/2JpELMGy2PCr8jPA0fkoo=;
+ b=dN0lo/68caMSOsIQvKE7rWbk4A/4m9BM19l+VaYv05n1aTftp6thnZXq4Rn9WhWlUj/Iq05+E
+ k6mS9ChKjUlDXx0Fmfk+4MP5m2TQ2ZzVfKDOTzwXuoqWhz+GSXuo4ke
+X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
+ pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
+X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
+ auth_id=1824
+X-Original-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+Reply-To: minimumlaw@rambler.ru
 
-Hi James E.J. Bottomley, Martin K. Petersen
+Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
+---
+Alex A. Mihaylov (3):
+      ASoC: tlv320aic32x4: Fix maximum HP driver gain limit to +14dB
+      ASoC: tlv320aic32x4: Fix PLL P=8 readout and optimize P divider selection
+      ASoC: tlv320aic32x4: Add MAL/MAR analog bypass mixer controls and DAPM routes
 
-On 11:06 Thu 10 Dec     , Yixun Lan wrote:
-> This series try to add UFS support for SpacemiT K3 SoC, the controller
-> components consists of System Bus Interface Unit, UFS Host Controller
-> Interface, UFS Transport Protocol Layer, UFS Host Registers, Device
-> Management Entity (DME), Transport Layer, Network Layer, Data Link
-> Layer, PHY Adapter Layer, and M-PHY Interface. A more detail functional
-> block diagram can be found in SpacemiT website, chapter 9.7.3 [1]
-> 
+ sound/soc/codecs/tlv320aic32x4-clk.c | 83 ++++++++++++++++++++++++------------
+ sound/soc/codecs/tlv320aic32x4.c     | 35 ++++++++++++---
+ sound/soc/codecs/tlv320aic32x4.h     |  4 ++
+ 3 files changed, 90 insertions(+), 32 deletions(-)
+---
+base-commit: fefeac395b70f9c44f5cc60a85378825d43d9287
+change-id: 20261210-tlv320aic32x4-fixes-9e9ae8ef0eb3
 
-Just want to ping this patch and wonder if there is any chance to
-queue it for v7.5 merge window, or already too late?
-
-There still are three reports from sashiko [3] which I don't consider
-as real problem, but rather than nitpick.. 
-
-The only problem I've seen for now, is boards using YMTC UFS storage,
-which need to do specific step - "change to FASTAUTO, then FAST", 
-see patch [4], this patch probably needs more development time,
-confirm and clarify with SoC vendor side and do experiment to verify,
-I'd expect it to be iterated separately, base on top of this one.
-
-What do you think? Please let me know, thank you!
-
-Link: https://lore.kernel.org/all/sashiko-outbox-260905@kernel.org/ [3]
-Link: https://lore.kernel.org/all/20261124-fastauto-v1-1-32ec8da5af04@exein.io/ [4]
+Best regards,
+-- 
+Alex A. Mihaylov <minimumlaw@rambler.ru>
 
 
-Yixun Lan
-
-> The DTS patch has been set in this series [2], Please grab and apply
-> if want to test.
-> 
-> Enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND,
-> This allows the device auto-bkops to be always enabled except
-> during suspend (both runtime and suspend), with this feature,
-> the BKOPS interrupt (log below) isn't reported anymore.
-> 
-> [  806.710763] ufshcd-spacemit c0e00000.ufshc: ufshcd_bkops_exception_event_handler: device raised urgent BKOPS exception for bkops status 1
-> 
-> Link: https://spacemit.com/community/document/info?nodepath=hardware/key_stone/k3/k3_docs/k3_usermanual/09_memory_storage.md&lang=en [1]
-> Link: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org [2]
-> Signed-off-by: Yixun Lan <dlan@kernel.org>
-> ---
-> Changes in v11:
-> - depend RESET_CONTROLLER
-> - use warn limited print
-> - handle return value of ufshcd_dme_set()
-> - drop ufs_spacemit_host which not used
-> - make ufs_spacemit_dme_attr_val as vendor specific
-> - rework ufs_spacemit_pwr_change_notify() for configuring M-PHY
-> - rework ufs_spacemit_check_hibern8(), use jiffies time delay
-> - Link to v10: https://patch.msgid.link/20261203-08-k3-ufs-support-v10-0-d7120b1be330@kernel.org
-> 
-> Changes in v10:
-> - clean up some unncessary documentation comments
-> - fix check of ufs_spacemit_uniprov1p6_init()
-> - drop header files and macros
-> - drop a duplicate tag
-> - Link to v9: https://patch.msgid.link/20261128-08-k3-ufs-support-v9-0-d27deb096d1e@kernel.org
-> 
-> Changes in v9:
-> - return check of ufs_spacemit_dme_set()
-> - drop spacemit_ufs_set_dev_cap()
-> - log ->saved_err 
-> - sort macro definition
-> - Link to v8: https://patch.msgid.link/20261116-08-k3-ufs-support-v8-0-e3b256972dd4@kernel.org
-> 
-> Changes in v8:
-> - enable UFSHCD_CAP_KEEP_AUTO_BKOPS_ENABLED_EXCEPT_SUSPEND
-> - rename to "ref_clk", see explanation in patch
-> - add delay between enable clk & deassert reset
-> - respect bRefClkGatingWaitTime, add wait delay
-> - drop comment of ufs_hba_spacemit_vops, which got CI complaint
-> - rebase to v7.4-rc1
-> - Link to v7: https://patch.msgid.link/20261002-08-k3-ufs-support-v7-0-bb39007ff9ae@kernel.org
-> 
-> Changes in v7:
-> - check err return value of ufs_spacemit_quirk_host_pa_saveconfigtime()
-> - Link to v6: https://patch.msgid.link/20260921-08-k3-ufs-support-v6-0-3479768a2299@kernel.org
-> 
-> Changes in v6:
-> - drop unused macro and dev_req_params
-> - use global PX_xx macros
-> - fix axi clock name
-> - drop dts patch
-> - collect tags
-> - Link to v5: https://patch.msgid.link/20260916-08-k3-ufs-support-v5-0-1f5d71f1027d@kernel.org
-> 
-> Changes in v5:
-> - adjust clock names
-> - add runtime power support
-> - collect tags
-> - Link to v4: https://patch.msgid.link/20260908-08-k3-ufs-support-v4-0-22aa2bd97d3b@kernel.org
-> 
-> Changes in v4:
-> - fix clock and reset settings
-> - drop function which retrieve value of tx_lanes
-> - propagate return error of ufs_spacemit_dme_set()
-> - check return value ufs_spacemit_check_hibern8()
-> - drop call to ufshcd_vops_phy_initialization()
-> - handle compiling warning if CONFIG_OF not enabled
->  add __maybe_unused to ufs_spacemit_of_match
-> - Link to v3: https://patch.msgid.link/20260806-08-k3-ufs-support-v3-0-037fb322acdb@kernel.org
-> 
-> Changes in v3:
-> - collect tags
-> - fix dt-binding warning reported-by sashiko
-> - fix low freq in opp-2 table
-> - fix err checking in check_hibern8()
-> - propagate err code in link_startup_notify()
-> - update documents for event_notify()
-> - ufs clock driver is merged into v7.3-rc1, update cover letter
-> - Link to v2: https://patch.msgid.link/20260725-08-k3-ufs-support-v2-0-45036a2a2418@kernel.org
-> 
-> Changes in v2:
-> - fix missing interrupts property
-> - move ufs node to k3-com260.dtsi
-> - convert freq-table-hz to operating-points-v2
-> - rework reset_control, fix header and drop global variable
-> - drop dump_host_regs() debug interface
-> - converge and refactor dme_set() operations
-> - massive reduce of busy delay() loops
-> - drop vendor specific hce_enable_notify(), fallback to default
-> - drop unused member from struct ufs_spacemit_host
-> - add COMPILE_TEST support to Kconfig
-> - comment style fix
-> - Link to v1: https://patch.msgid.link/20260702-08-k3-ufs-support-v1-0-1a64a3ab128f@kernel.org
-> 
-> ---
-> Yixun Lan (2):
->       scsi: ufs: spacemit: dt-bindings: Add UFS controller for K3 SoC
->       scsi: ufs: spacemit: k3: Add UFS Host Controller driver
-> 
->  .../devicetree/bindings/ufs/spacemit,k3-ufshc.yaml |  56 ++
->  drivers/ufs/host/Kconfig                           |  13 +
->  drivers/ufs/host/Makefile                          |   1 +
->  drivers/ufs/host/ufs-spacemit.c                    | 610 +++++++++++++++++++++
->  drivers/ufs/host/ufs-spacemit.h                    |  52 ++
->  5 files changed, 732 insertions(+)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20260605-08-k3-ufs-support-c8b308e415e2
-> 
-> Best regards,
-> --  
-> Yixun Lan <dlan@kernel.org>
-> 
