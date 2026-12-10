@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796929742;
-	b=UgHgINHx3pqOqb055FYdxn8MUlha89GXjrMz6e8SHjG13kIb5KY65zO4lKeFkTDN8CQt
-	 RPoKxyw5D8zj+4wa/FaixVdidFuLovorz3FLxSGipjLDpjWJw+gjYb7dWzBGAKPMzZE+4
-	 TgqsKVzSKLhsQ6S1md9oxdAbNq7Pds4gwxP9cDwg8WaNXZ428INUqGusmEtlUL1GJdTKx
-	 aWzLzXVPBe24NQI0wlTmKR2mYUERTP1Y2XyWjc46C1vwD6GxaX3kHaUfCR3CwOsVx8Oz8
-	 9dLRwiZVeY49uFuPYy84bVd9QvXOT9lmf9a1ze6ny3oeGUwriB1vvJorYmgMNWlpI+A==
+	b=f/wYAWVI1VWggnsPxoVvUZuMeMqhQ95W3SvR9CjkR+Qm7MxNKBr+XSdwyY7aGubfxx2M
+	 e73S/fcdovxcrzhw8MTTGwDFx/puKgxIjtA3dx6Io7MOBJS+IR2/PMu6fFcz/ThS+tckx
+	 VANo4OkuG8G2YbdOizsqbVCOnuoo/2l3i1YZf0ZoNJI0A5DHzxVTGhjkQoYSlSV0216Ig
+	 ebAd05Ycy6RDGZaSatC/57X0nOBkQ8Qfzadbi9WsrNzxlJd9DoOr/CDM/RaIKoB7VCzQl
+	 sKaWBUL8d5g+VcoNJZJQjZXZsoG0O4dEf6kneXi/CAUeyztdVL4dl+vTOZIeejhMOcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796929742;
 	h=Received:DKIM-Signature:Received:Message-ID:User-Agent:Date:From:To:
 	 Cc:Subject:References:MIME-Version:Content-Type;
-	bh=mKDbLQhS+h7/Nl9wBKt92DC+Q4hd5cIMxLRLXCKTtsI=;
-	b=H4weu+GL29PwFFQZnU5NkjTWBPBZSHs22lN/Fx+aK6qt2iM3zlDP4mdZQQtFPpjfiqPk
-	 AOxig4o4tpVXiciPjVh8JBB2w3ebZrD+2q8kPEMs4jqZU3A3irLn3muA6C6D7W8qal6Xq
-	 I9ujnRRj8C+CDDtE+lsKnHnZNH1LrvhaJ96IyfvEDX5tXCWO8AFRKe++z9pDJumu5ydb3
-	 z8fi5YSob09bWqMOUQynTKsw9qT/cUoQbQMlChPpNvi/vxMniFbhNVF49KMLExAB7jwRT
-	 iemC8XxnRnSqRd/N3kpp2E+O30RliYU7MqUFCOPq1CmH/3ofDf45+Tf1oXcpwfT2nsw==
+	bh=FuY8Xy6uQOqAW1UCeF34HiHcuVJOcyfhaCAG3XPlc3E=;
+	b=aaPv4iXk507Q5j/hGZKPy4fEzJbFJF8MILaKfmBIiEb6TBxIVJKqv1ebHu6unoKeA6Fq
+	 OfnPqHyIlKirk+zxTK5mc/kQgOcJn/Z/9RWfAsE7jDkfP4xsPtcih6WIt1pucKN3Y6bcl
+	 boyZvJ8UnwNrU0hOimy7fRBLLYXbwTs3riLcox4wqZWcecJyOV1OsIE9xQNSBGhxitw/D
+	 wizyE7dPs5ysiPidQuONb8TJS0g1v5d8AA57fmrVkUvvqcg7u2+GBupqk4Z2L7VTmemiv
+	 lsnphZ5QXzVk4txZT46z9TAm/635qRBsGQk6P2D79WBUYI0FiPsAr5j/H3guBkhUxaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky0RICVc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhxjvHdZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844C4606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB26D606A687
 	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:09:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ky0RICVc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B1841F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZhxjvHdZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0E31F00A14;
 	Thu, 10 Dec 2026 19:09:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796929742;
-	bh=mKDbLQhS+h7/Nl9wBKt92DC+Q4hd5cIMxLRLXCKTtsI=;
+	bh=FuY8Xy6uQOqAW1UCeF34HiHcuVJOcyfhaCAG3XPlc3E=;
 	h=Date:From:To:Cc:Subject:References;
-	b=ky0RICVcnohf+Jc6Q3tQa205JyCEwjHVJP3FXMDaHa3eqKen7jV3iZlZNsFDdiQx0
-	 GUw0t47w5IvkZTbnuPJB22gpqCCBp1a5Rf/v5TEo3uPtFZ70vPvXQbixSsMbkeCrFG
-	 u7g2xVb7cbzSWjzr5n6capx3kWFok7pb2Jz87pPm+9eXVL/2RVtgAE+oQoCmgdvZ8Y
-	 uLaPdNlSohpkTqDs9KlmF4nouSSFGUfknsDoZF1Rv6FE7rSlwoyAWrdm/wXbXvn/D1
-	 aO/lJuR9AZFJfZbcQ0d4GJF32LJjupEikJQ7XRBx6T3HK0yobfKKaqlmGukeKkDIjT
-	 AGOmzoRC1OqCw==
+	b=ZhxjvHdZrz2XIVYTGLiHlEe4rkOaOVnQjYMC3a+030MVk+MI76VJ4gPMDcUR+TVA1
+	 JckriNIr+cJl8iORkVFJk5JvWoHRdJldZ3fqSEvItvQ0nW0Rcc6QB3zYdEIWX3ClP4
+	 +oOwuTivP08tkjQXsseuyyBmcOjbdsvja5cJ4pHF6zDG6hnbP+R4opM/Azf8SQvMJT
+	 zgYi7E8u/jgQ8Is3usr44zASwaszsoPsasz2+PUKEu7GUnWb090VO655s9sRK6kzWN
+	 0cWDOR+uCiGo2PeO9HJDInuzJFnOW8SwC3ztU/iCfI6s5PKxBpLxegl8Dp5M+7S7X5
+	 OGDhjwzjinxSA==
 Received: from rostedt by gandalf with local (Exim 4.100.3)
 	(envelope-from <rostedt@kernel.org>)
-	id 1xbjVl-00000004BEs-2qP0;
+	id 1xbjVl-00000004BFY-3eFr;
 	Thu, 10 Dec 2026 14:09:01 -0500
-Message-ID: <20261210190901.496970063@kernel.org>
+Message-ID: <20261210190901.695704904@kernel.org>
 User-Agent: quilt/0.69
-Date: Thu, 10 Dec 2026 14:08:16 -0500
+Date: Thu, 10 Dec 2026 14:08:17 -0500
 From: Steven Rostedt <rostedt@kernel.org>
 To: linux-kernel@vger.kernel.org
 Cc: Masami Hiramatsu <mhiramat@kernel.org>,
  Mark Rutland <mark.rutland@arm.com>,
  Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- "Uladzislau Rezki (Sony)" <urezki@gmail.com>,
- Antoine Tenart <atenart@kernel.org>
-Subject: [for-linus][PATCH 5/6] tracing/probes: Fix race between probe execution and event file
- removal
+ Andrew Morton <akpm@linux-foundation.org>
+Subject: [for-linus][PATCH 6/6] tracing/probes: Guard kprobe and fprobe dispatchers with
+ tracepoint_srcu
 References: <20261210190811.689824017@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -68,134 +66,196 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 
-From: Antoine Tenart <atenart@kernel.org>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-A probe being executed can race with its unregistration happening on a
-different CPU and lead to a UaF, which can trigger KASAN or crash the
-kernel.
+Since commit a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of
+__DO_TRACE_CALL() with SRCU-fast"), tracepoint_synchronize_unregister()
+waits only on rcu_tasks_trace and tracepoint_srcu, and no longer waits
+for a standard RCU grace period.
 
-  BUG: KASAN: slab-use-after-free in kretprobe_trace_func+0x68d/0x7e0
-  Read of size 8 at addr ffff888173328390 by task hammer/1619
-  CPU: 32 UID: 0 PID: 1619 Comm: hammer Tainted: G S   7.4.0-rc1+ #1 PREEMPT(lazy)
-  Call Trace:
-   kretprobe_trace_func+0x68d/0x7e0
-   kretprobe_dispatcher+0x128/0x220
-   kretprobe_rethook_handler+0x10f/0x1d0
-   rethook_trampoline_handler+0x181/0x510
-   arch_rethook_trampoline_callback+0xcd/0x160
-   arch_rethook_trampoline+0x2c/0x60
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+However, kprobe, kretprobe, fentry, and fexit event dispatchers still
+execute only under standard RCU protection. Because
+trace_probe_remove_file() only unlinks and defers freeing the link
+without an inline synchronize_rcu() since commit a6ed2aee5464
+("tracing: Switch to kvfree_rcu() API"), teardown paths that
+synchronize via tracepoint_synchronize_unregister() -- such as
+event_trace_del_tracer(), __ftrace_clear_event_pids(),
+trigger_data_free(), and perf_trace_event_unreg() -- can free
+trace_array (file->tr), ring buffers, PID filter lists, trigger data,
+or perf state while a kprobe or fprobe handler is running.
 
-The race is the following:
+Guard the kprobe, kretprobe, fentry, and fexit dispatchers with
+guard(srcu_fast_notrace)(&tracepoint_srcu) so that probe execution is
+synchronized with tracepoint_synchronize_unregister() while keeping
+standard RCU protection for RCU-freed objects and avoiding an inline
+synchronize_rcu() in trace_probe_remove_file().
 
-          CPU 0                             CPU 1
+Before entering tracepoint_srcu (which uses SRCU-fast and relies on
+synchronize_rcu() instead of a read-side smp_mb()), verify that
+rcu_is_watching() and cpu_online(raw_smp_processor_id()) are true so
+probes hitting functions in RCU-idle regions or after
+rcutree_report_cpu_dead() do not race with synchronize_srcu().
 
-  kretprobe_dispatcher
-    kretprobe_trace_func
-      file = link->file
-                              disable_trace_kprobe
-                               trace_probe_remove_file
-                                 // Frees link after an RCU grace period.
-                                 kvfree_rcu_mightsleep(link)
-                              unregister_trace_kprobe
-                                unregister_kprobe_event
-                                  probe_remove_event_call
-                                    event_remove
-                                      remove_event_from_tracers
-                                        // Frees link->file.
-                                        event_file_put
-      // UaF.
-      file->...
+NOTE: Uprobe and uretprobe dispatchers are intentionally not guarded
+with tracepoint_srcu: all callers in kernel/events/uprobes.c already
+hold rcu_read_lock_trace(), which tracepoint_synchronize_unregister()
+waits on via synchronize_rcu_tasks_trace(), and uprobe handlers perform
+faultable user-memory accesses and sleepable BPF execution that must
+not stall non-faultable tracepoint_srcu grace periods.
 
-Looking back at history, disable_trace_kprobe used to have the following
-snippet:
+Also update the stale synchronization comments in disable_trace_kprobe(),
+disable_trace_fprobe(), and disable_trace_eprobe().
 
-  /* Synchronize with kprobe_trace_func/kretprobe_trace_func
-   * to ensure disabled (all running handlers are finished).
-   * This is not only for kfree(), but also the caller,
-   * trace_remove_event_call() supposes it for releasing
-   * event_call related objects, which will be accessed in
-   * the kprobe_trace_func/kretprobe_trace_func.
-   */
-   synchronize_rcu();
-   kfree(link);
-
-It made clear synchronize_rcu was not only there for link users, but
-also related objects. The comment was lost during refactoring in
-b5f935ee1339 ("tracing/probe: Add trace_event_file access APIs for
-trace_probe") but synchronize_rcu stayed, in trace_probe_remove_file.
-
-Later, a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API") removed the
-synchronize_rcu/kfree pair into a single kvfree_rcu call. This works for
-freeing the link but the side effect of protecting related objects was
-lost, leading to the UaF described here.
-
-We do not want to put back the synchronize_rcu call as it has a
-noticeable impact when removing probes. Instead, defer the freeing of
-the link after an RCU grace period.
-
-The other snippet of the commit mentioned in the Fixes tag was fixed in commit
-fe58f457ad8d ("tracing/osnoise: Call synchronize_rcu() when unregistering").
-
-Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Fixes: a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API")
-Link: https://patch.msgid.link/20261202162333.168965-1-atenart@kernel.org
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Antoine Tenart <atenart@kernel.org>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Link: https://patch.msgid.link/20261210003246.83683-1-mhiramat@kernel.org
+Fixes: a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of __DO_TRACE_CALL() with SRCU-fast")
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 ---
- kernel/trace/trace_probe.c | 11 ++++++++++-
- kernel/trace/trace_probe.h |  1 +
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ kernel/trace/trace_eprobe.c |  5 ++++-
+ kernel/trace/trace_fprobe.c | 24 ++++++++++++++++++------
+ kernel/trace/trace_kprobe.c | 21 ++++++++++++++++-----
+ kernel/trace/trace_probe.h  | 11 +++++++++++
+ 4 files changed, 49 insertions(+), 12 deletions(-)
 
-diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-index cff55dcae36f..c249256dea80 100644
---- a/kernel/trace/trace_probe.c
-+++ b/kernel/trace/trace_probe.c
-@@ -2812,6 +2812,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
- 		return -ENOMEM;
+diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
+index f65393fb1c10..7ea0d0189a83 100644
+--- a/kernel/trace/trace_eprobe.c
++++ b/kernel/trace/trace_eprobe.c
+@@ -711,7 +711,10 @@ static int disable_trace_eprobe(struct trace_event_call *call,
+ 	for_each_trace_eprobe_tp(ep, tp)
+ 		disable_eprobe(ep, file->tr);
  
- 	link->file = file;
-+	event_file_get(file);
- 	INIT_LIST_HEAD(&link->list);
- 	list_add_tail_rcu(&link->list, &tp->event->files);
- 	trace_probe_set_flag(tp, TP_FLAG_TRACE);
-@@ -2831,6 +2832,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
- 	return NULL;
- }
+-	/* Synchronization is done in below function. */
++	/*
++	 * disable_eprobe() synchronizes via tracepoint_synchronize_unregister(),
++	 * and trace_probe_remove_file() only unlinks and defers freeing link.
++	 */
+ 	trace_probe_remove_file(tp, file);
  
-+static void free_link_rcu(struct rcu_head *rcu)
-+{
-+	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
-+
-+	event_file_put(link->file);
-+	kvfree(link);
-+}
-+
- int trace_probe_remove_file(struct trace_probe *tp,
- 			    struct trace_event_file *file)
+ 	return 0;
+diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
+index 9ab0871a6461..0b8af2c22363 100644
+--- a/kernel/trace/trace_fprobe.c
++++ b/kernel/trace/trace_fprobe.c
+@@ -519,9 +519,14 @@ static int fentry_dispatcher(struct fprobe *fp, unsigned long entry_ip,
+ 			     void *entry_data)
  {
-@@ -2841,7 +2850,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
- 		return -ENOENT;
+ 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
+-	unsigned int flags = trace_probe_load_flag(&tf->tp);
++	unsigned int flags;
+ 	int ret = 0;
  
- 	list_del_rcu(&link->list);
--	kvfree_rcu_mightsleep(link);
-+	call_rcu(&link->rcu, free_link_rcu);
++	if (!trace_probe_can_trace())
++		return 0;
++
++	guard(srcu_fast_notrace)(&tracepoint_srcu);
++	flags = trace_probe_load_flag(&tf->tp);
+ 	if (flags & TP_FLAG_TRACE)
+ 		fentry_trace_func(tf, entry_ip, fregs);
  
- 	if (list_empty(&tp->event->files))
- 		trace_probe_clear_flag(tp, TP_FLAG_TRACE);
+@@ -538,8 +543,13 @@ static void fexit_dispatcher(struct fprobe *fp, unsigned long entry_ip,
+ 			     void *entry_data)
+ {
+ 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
+-	unsigned int flags = trace_probe_load_flag(&tf->tp);
++	unsigned int flags;
++
++	if (!trace_probe_can_trace())
++		return;
+ 
++	guard(srcu_fast_notrace)(&tracepoint_srcu);
++	flags = trace_probe_load_flag(&tf->tp);
+ 	if (flags & TP_FLAG_TRACE)
+ 		fexit_trace_func(tf, entry_ip, ret_ip, fregs, entry_data);
+ #ifdef CONFIG_PERF_EVENTS
+@@ -1530,10 +1540,12 @@ static int disable_trace_fprobe(struct trace_event_call *call,
+  out:
+ 	if (file)
+ 		/*
+-		 * Synchronization is done in below function. For perf event,
+-		 * file == NULL and perf_trace_event_unreg() calls
+-		 * tracepoint_synchronize_unregister() to ensure synchronize
+-		 * event. We don't need to care about it.
++		 * trace_probe_remove_file() only unlinks and defers freeing
++		 * link without waiting for an RCU grace period. Teardown of
++		 * trace_array, triggers, PID filters, and perf events
++		 * (e.g. event_trace_del_tracer(), perf_trace_event_unreg())
++		 * synchronizes with in-flight dispatchers via
++		 * tracepoint_synchronize_unregister().
+ 		 */
+ 		trace_probe_remove_file(tp, file);
+ 
+diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
+index 1dd6a6942eb7..50c94e7d7358 100644
+--- a/kernel/trace/trace_kprobe.c
++++ b/kernel/trace/trace_kprobe.c
+@@ -437,10 +437,12 @@ static int disable_trace_kprobe(struct trace_event_call *call,
+  out:
+ 	if (file)
+ 		/*
+-		 * Synchronization is done in below function. For perf event,
+-		 * file == NULL and perf_trace_event_unreg() calls
+-		 * tracepoint_synchronize_unregister() to ensure synchronize
+-		 * event. We don't need to care about it.
++		 * trace_probe_remove_file() only unlinks and defers freeing
++		 * link without waiting for an RCU grace period. Teardown of
++		 * trace_array, triggers, PID filters, and perf events
++		 * (e.g. event_trace_del_tracer(), perf_trace_event_unreg())
++		 * synchronizes with in-flight dispatchers via
++		 * tracepoint_synchronize_unregister().
+ 		 */
+ 		trace_probe_remove_file(tp, file);
+ 
+@@ -1834,11 +1836,16 @@ static int kprobe_register(struct trace_event_call *event,
+ static int kprobe_dispatcher(struct kprobe *kp, struct pt_regs *regs)
+ {
+ 	struct trace_kprobe *tk = container_of(kp, struct trace_kprobe, rp.kp);
+-	unsigned int flags = trace_probe_load_flag(&tk->tp);
++	unsigned int flags;
+ 	int ret = 0;
+ 
+ 	raw_cpu_inc(*tk->nhit);
+ 
++	if (!trace_probe_can_trace())
++		return 0;
++
++	guard(srcu_fast_notrace)(&tracepoint_srcu);
++	flags = trace_probe_load_flag(&tk->tp);
+ 	if (flags & TP_FLAG_TRACE)
+ 		kprobe_trace_func(tk, regs);
+ #ifdef CONFIG_PERF_EVENTS
+@@ -1867,6 +1874,10 @@ kretprobe_dispatcher(struct kretprobe_instance *ri, struct pt_regs *regs)
+ 	tk = container_of(rp, struct trace_kprobe, rp);
+ 	raw_cpu_inc(*tk->nhit);
+ 
++	if (!trace_probe_can_trace())
++		return 0;
++
++	guard(srcu_fast_notrace)(&tracepoint_srcu);
+ 	flags = trace_probe_load_flag(&tk->tp);
+ 	if (flags & TP_FLAG_TRACE)
+ 		kretprobe_trace_func(tk, ri, regs);
 diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
-index d1fb3520700f..aecc9f24951d 100644
+index aecc9f24951d..942429427a7e 100644
 --- a/kernel/trace/trace_probe.h
 +++ b/kernel/trace/trace_probe.h
-@@ -281,6 +281,7 @@ struct trace_probe {
- struct event_file_link {
- 	struct trace_event_file		*file;
- 	struct list_head		list;
-+	struct rcu_head			rcu;
- };
+@@ -312,6 +312,17 @@ static inline bool trace_probe_is_enabled(struct trace_probe *tp)
+ 	return trace_probe_test_flag(tp, TP_FLAG_TRACE | TP_FLAG_PROFILE);
+ }
  
- static inline unsigned int trace_probe_load_flag(struct trace_probe *tp)
++/*
++ * Check that this CPU is tracked by RCU before entering SRCU-fast
++ * (tracepoint_srcu) or RCU read-side critical sections. Checking
++ * cpu_online() is also required because rcutree_report_cpu_dead()
++ * leaves CT_RCU_WATCHING set after removing the CPU from RCU masks.
++ */
++static nokprobe_inline bool trace_probe_can_trace(void)
++{
++	return likely(rcu_is_watching() && cpu_online(raw_smp_processor_id()));
++}
++
+ static inline const char *trace_probe_name(struct trace_probe *tp)
+ {
+ 	return trace_event_name(&tp->event->call);
 -- 
 2.53.0
