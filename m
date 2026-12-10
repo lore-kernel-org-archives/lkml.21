@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893512;
-	b=UYIdGrA1uiPu6nK/rNFqLxHjIk2E40r5+dDj1aX8qh9VFlHVSCUvnIYm6CCqyv1bKUXh
-	 kbMovZ6Z8+MZwlx3YNPMZmprVH2pZUy30wRsLYP1DSpbuS8SBPQ5s9h0ROFjsMSojaj8p
-	 OxgOt3aE1lQQc41KWsGUiyNjebTeE8AfsV5srlf38A/46abM/Ur3fdlF0LTIMrH0zgyK9
-	 sERBE9+V8C4L3sZXC5BzwcLnTj95LNYCHbdW+FKO0TROjZaIbQDa4L3d+7rUE0OxHB4rW
-	 WET1vp4mRTng7buPG/KnX11JYquJ+QzXdkiybs5TPSKxqSZfVwo5G2elxAtepa1XZ9A==
+	t=1796893538;
+	b=x36B/RWXb7PFMHqS0J/N+isRd8P75wfTanEMpegSl4qK9tvtyJ7bl2hM6QEkLU34IjP0
+	 1KGNSGQa0/K9WJmt5HRxj5ks4yQUjJoAHnUWLfDhWa8LiroK59INOvEbjNtK8uVT16mTJ
+	 HM2H0Ngjkjer6E0FCBLlK7bFwhdlfbnJ57eN/OpEnrS3O3PVfNfywRn3yBhulwDj+/jsR
+	 8HhKn+8cIjT9ixYAyEgri+2S5UCltE1OYqXaXQMhTxRAsDcNDUYYucAfmhn4zurcO+oVz
+	 cWsOxXWcc8EyvEt/XvMzsCguJ6tYmRMsArr8cMt8uYykj0z5uNN1wTjny5ArNmpc7jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893512;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yzrYeNPhZOnk9tq3bmdUq7WTB62pnuWAaWQCkr8bPrc=;
-	b=foAnnFD/+TCtKzf96zdR2T1lw7MH8CNYgK1GYBFGEwnzJ814Lm90weMS4HcqvoHwB3u0
-	 LwWXHe/E88q8PNu2vS4gvaJQofl/vmcFpKHwI7Na1lfL2G1HcZfxAf0Dos7XLbzde37bY
-	 8xcrUo59KqbL+12/9QrwbBhHH2Zat300sdPP/LGkTtoFsuqU8OdU36bPL5tyB1zh8Znlx
-	 +fnLzzOcXXrCNNzl7XRZJslVmkmtGHz28AI40/STICfs9+K2vj26dsyKpu5/s/sTE9juV
-	 ZBpgZL4QdacZ+oe4TgEKJama71EZA//cK1qZ5mQkcGiJKhcn7tz8cZylaPlxcZ+vKbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796893538;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iAvGInh8FhMPmauz7EDrt6MH0MKJ+nyJW3b5KuBn2GQ=;
+	b=AptFEMfPJMVpzQtBGjxtMj/VRg7Hvrs6peuxeWylvv0tt8Y6JcAe5xVBZvYf2733O50j
+	 TycaIpO0QGhPcU9FpnsfosLWNZcFpFapXqJSotIVy8Y3kfXDJJrCf3+NcnEwfeRzubX3U
+	 YKV9yArnwK7Mrafthqmx7mjRu9z/FYZ+G3jsY6w5G18jSNQBgD6T/3A1M2gBBkgXsyBDn
+	 8vlHiI6PpOUHu5Qr865pDYR3IQRGLfcf3bw/viirEFCaoHQAl5pkwWokZMTkT1jGNHjtx
+	 2M3VqfXWh39tsLL2fbSmwurLAugpLdIdpUiRdjtfqHGv3lFgXxYqvEXD8ovf0Ghjd4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7PRRBJa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dT74I04U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9AE606A33C;
-	Thu, 10 Dec 2026 09:05:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6541A606A33F
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7PRRBJa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A91F1F00A06;
-	Thu, 10 Dec 2026 09:05:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dT74I04U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639E41F00936;
+	Thu, 10 Dec 2026 09:05:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796893512;
-	bh=yzrYeNPhZOnk9tq3bmdUq7WTB62pnuWAaWQCkr8bPrc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y7PRRBJaWZ+EXc8xjFclf8KKXrL6LkL7h/b4n07vzVcaosR9qdEMrD+ofMNTLdJ/y
-	 Sqwo7eE4rFIqLtxMBAxUrogUElx/DijTFNMxdD8JaYaqPvH9JxPoyPPclI+qS3f10v
-	 rwop+zmJW6P01t6S9BcEy2qW3t8zIcyKrwcU3A3N+XeIITMpYDIeCHyaOzAZJdO1Q8
-	 3lSyz3S+YlISWBo0wo2q80p5vaK4bPyP+k2sXIyS6qSt8ov/81IvQqLvaV3dvO/SMl
-	 yPQHuF9qH9GrXOjB4p158RJ0vYqaaa5lJczqCGIcOioKzxyZGVLe5V5uW2Sh2piyZ7
-	 bJsDzy1P4TZmQ==
-Date: Thu, 10 Dec 2026 10:05:08 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bhargav Joshi <j.bhargav.u@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Andreas Kemnade <andreas@kemnade.info>, 
-	Kevin Hilman <khilman@baylibre.com>, Roger Quadros <rogerq@kernel.org>, 
-	Tony Lindgren <tony@atomide.com>, Mark Jackson <mpfj@newflow.co.uk>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org
-Subject: Re: [PATCH v2 3/8] dt-bindings: arm: omap: document missing AM33xx
- boards and SoMs
-Message-ID: <20261210-positive-cyan-macaque-ae9f0e@quoll>
-References: <20261210-ti-omap-dts-fix-v2-0-4b0904c4688b@gmail.com>
- <20261210-ti-omap-dts-fix-v2-3-4b0904c4688b@gmail.com>
+	s=k20260515; t=1796893538;
+	bh=iAvGInh8FhMPmauz7EDrt6MH0MKJ+nyJW3b5KuBn2GQ=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=dT74I04Ua0YnXm2R/+yLffPAodXJ4pP7U2uQLKgAiPtGggo4VvAGPFDFe+DkHb9JU
+	 lfe/cs5dhlN/nsY0vc/dhm372+mqLfmyLrNdhAGr8LeyPssT1ykOqofpM6jJj+hLL5
+	 zL5o+Es7B/fIdZCCFVVAyiiWV08oN8i734/k8FcSXmr/h2z7uLjLn3CcVIo3evQ3bs
+	 +CNFcWtro/RufVqnszColQWB35++0oSfdixjy5/t8h+qhYY93mhuV2QdlDD4X70GDc
+	 fAryAYnIxFFuL+kIyxro2JcUcwdB+bnS/zTA66P7hfVFazXFYHR/V2WC2MqYi8I+yO
+	 YaxhLn4MbKR8A==
+Message-ID: <75dbdf08-3e62-45e0-9905-ea0e1cd030a9@kernel.org>
+Date: Thu, 10 Dec 2026 17:05:34 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,26 +51,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210-ti-omap-dts-fix-v2-3-4b0904c4688b@gmail.com>
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Yohan Joung <jyh429@gmail.com>,
+ linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
+ j-young.choi@samsung.com, yunjae00.jo@samsung.com, keosung.park@samsung.com,
+ Jeuk Kim <jeuk20.kim@samsung.com>
+Subject: Re: [PATCH 1/3] f2fs: set FI_UPDATE_WRITE for in-place direct writes
+ to pinned files
+To: Jeuk Kim <jeuk20.kim@gmail.com>, Jaegeuk Kim <jaegeuk@kernel.org>
+References: <20260828072017.44569-1-jeuk20.kim@samsung.com>
+ <20260828072017.44569-2-jeuk20.kim@samsung.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20260828072017.44569-2-jeuk20.kim@samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 02:45:10AM +0530, Bhargav Joshi wrote:
-> Several AM33xx devicetrees trigger dtbs_check warnings because their
-> compatibles are missing from omap.yaml.
+On 8/28/26 15:20, Jeuk Kim wrote:
+> f2fs_dio_write_iter() does not set FI_UPDATE_WRITE when do_opu is true,
+> assuming that the write landed on a newly allocated block. That assumption
+> does not hold for pinned files. They are updated in place even in LFS mode.
 > 
-> Document the missing AM33xx compatibles (Bosch Guardian, Gumstix Pepper,
-> Moxa UC-2101, TCL SL50, BeagleBone Blue, AM335x EVM-SK, and VScom
-> OnRISC), and for boards based on the MYiR MYC-AM335X and Grinn ChiliSOM
-> modules.
+> Without FI_UPDATE_WRITE and with no appended data, fdatasync() can return
+> without issuing a device cache flush, leaving an in-place direct overwrite
+> in a volatile write cache.
 > 
-> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
-> ---
->  Documentation/devicetree/bindings/arm/ti/omap.yaml | 21 +++++++++++++++++++++
->  1 file changed, 21 insertions(+)
+> Make do_opu false for pinned files so that FI_UPDATE_WRITE is set and the
+> flush takes place.
+> 
+> This can occur on zoned devices, which force LFS mode but allow direct I/O
+> to pinned files, and on conventional devices when a file is pinned before
+> the filesystem is remounted with mode=lfs.
+> 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Fixes: 48d180e2bf5a ("f2fs: zone: fix to don't trigger OPU on pinfile for direct IO")
+Cc: stable@vger.kernel.org
 
-Best regards,
-Krzysztof
+> Signed-off-by: Jeuk Kim <jeuk20.kim@samsung.com>
 
+
+Reviewed-by: Chao Yu <chao@kernel.org>
+
+Thanks,
