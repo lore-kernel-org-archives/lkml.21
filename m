@@ -1,55 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926475;
-	b=4xSU3BoUwwYs7df8FZP+zzdJsvqTkLmzaEGgqeKccjLlxSLs4hljzlBkxDW0KAZB/EXW
-	 IKAj1NP4b0WcuffmdS1tuoXuzeMX0ERCSrGRJKXLVBk3nOpgF/lVwxjCtxmAWu209onll
-	 3s2woCSyCICq3cnRLWXXd4HPbmmAZj+kdIKSqugOeAHLTnALxrl+Djl/s1HP5rTbtZYw3
-	 zLWDvXnHZ+Zx6kqBA3FrxTFNHS92CNRbOGv2weq3x6AtTdveWpquYKqlc6CUqa9Oo6g5B
-	 8OjrvDhicBZKYth9LlGnhqin4DRu/uOuZ6YeKTIGtMDGM7KA5gfX2H2kZZV/UtFCwHQ==
+	t=1796926577;
+	b=p7WysfP5tHFl9p/SxUgZouA5scLwBXuEI6N/1LflYxpvWI7xn+DCFZ3rzHxd9U6/WwEf
+	 7pUKulMNEQ9tjLypqS6QFM8rmWhnBVZJ4PbqP2UmbEA5P9iPj3EJzpjTlnii3E1+HvOgA
+	 7XPxHi7Jop/34VC5JiJTaTp9cUVDKYTQ6+mcOxz1jSzcXQjdI2YiYk0RqIq+TQ4lT9Hwb
+	 CVMzxw1c3Gx0w2BGyeK5HPcI/fV9CQedEyo61S7dceO8UeSRv5ek8WTscapkCenAl9s8m
+	 U9rJtAa/gsntL2jp8tioHfh48wh7Cvd/UcccDn+/TXZPvgUYu3X03I/Wev1sUwaWKEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926475;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
-	b=gxIYffJC7D8PV21064p1Su8gpUvWE2slPITGKKRpH1eB8n9Ts1rqq3QMy/EuIlP1iqn0
-	 v7quo3PzMQf2bPYReRLPWtasb/4Xshch8peWM++0VuRuXWueMN0Xv70lsFUXdaMX0qYLN
-	 Ls7j7JiptZ2n13LNa/AVL772oWNR3JPQv9dpJdSEZmb8lxP9M8vl5GEEALrjL7vQkZ8G3
-	 HgB2OVh0V9ChrI5FCAaDpTQjDghsRuMzPo8qm7c7tkTxiFP9yK26emE8VxKHgy6Bd3pnG
-	 ihbTcgutr643Q5QNSGtJLpcXzjGuxficfwiIrqlfmv3eKFQB+mYFGyPrCGrTJjZZ0vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926577;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
+	b=F0yaI/rj9aSSzgnYXTh9nxGlR6tY3JdLFy0NTgjG+Z2oUq8tg+xuNiGWWxAcbyNzt8BX
+	 NBMdSAXQ00vK0e6maJFYxIsSz0WKco3pqsSwceGlLkoYg8dKguhAkPaPhMKjbNxyoodrw
+	 YHheOba5FAkjwDTP2d9mKeomgrOlJnHGr2dEteC6eW2EvmMFySeWKFwRys0iN3k4oC762
+	 QNH57M6hiZPINPDWw1oPIYtPJjDYsJiyz1OqF/Jian6tieGQjBvmO3bvr/QVz36xbktSy
+	 QG1vKSpNXloXmWPI4QKj76FXlfZA/Q6v6jxMp+91yykn7v04JAw1fmnvwYpEbvb+W2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVZ2jmPo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byRKf3vM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 580D3606A33E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA30F606A331;
+	Thu, 10 Dec 2026 18:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVZ2jmPo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E37411F00A10
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:14:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byRKf3vM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5591F0092B;
+	Thu, 10 Dec 2026 18:15:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926474;
-	bh=N3qHbbe34cxlObSOO+XMYu4g39gh4yxr2czXMYb19f4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=VVZ2jmPoilw+Ul0DlcG4mMqSvGNaB8mxRMKK3+3xShwa/OvGI+l4Hj1XPJ8PY9juv
-	 OmquwRtg5sxtzcqzoVKedmLQXtvPGDAXFlZ0ALR0a79RTgMHBSf+7r3T89Bwmr+ARi
-	 Jih4LEH94vLBgnsKXMZmOwPnratLx/feUAUVh0tn8rF5jUE4tmqkQZC4O+L4mTFCOX
-	 a1CAlMy0avedh8snykaNhJ+sdbomWX2Zcl8PxT9KDetu2y3++JpDxHG9MlKAf33Nw7
-	 YNPuJ8aSS9NORaAgKkswnN0A7PvgVFEuotTITTdiZrGt9LvIx1lbJ12p0PyfckwTn8
-	 7izfrIItqWV1A==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c526cd606f0so16807566b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:14:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEzyjSvsp7JedTYPjmev3KXpkAilQqrIsek6B1IexMClMpMnbxjTZAE2+tkCj1Mm71LJaKUNM2d7FSoAug=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfT840o1d1nq54FY4Yzoz2hcH8FJkym66QVudH08TVuTlMxlaB
-	s1Ix5ywA2t0hiwFvoG7/DggEjh+4R73PBrtt4H2JJ3HaVUMzfY73k+s6vZL3xk06VlO5dImbcAA
-	GMnlDu+Vih4ugStR2Eg98yRqjm5toa+s=
-X-Received: by 2002:a17:906:7314:b0:c55:4874:e8ea with SMTP id
- a640c23a62f3a-c55d119ba2cmr2058966b.46.1796926473856; Thu, 10 Dec 2026
- 10:14:33 -0800 (PST)
+	s=k20260515; t=1796926577;
+	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=byRKf3vMSqbmhPUdfqCNIhehBTE59vSfbHkD94HgyQ+9KvXKkvV/IDdAr1q+RefEq
+	 5fWfZsPOpK/3wxPTjyfSiR0qrMHFhFVij+E8FEg3Y8s3QGWCg1PffH2pKWs5B3Y7+u
+	 Jn4mKkkT0ckalESGzf7T+6t9RQ4g20YA9sx7qfSf9etPZ4Mql5urTOcguJ93LGeYYF
+	 30Q+pBvWHwqZh4/+LlCirdvk6KqcxYiItLU7jfv2qPJGUu1d8t9SRFHMp/r2lsCU3/
+	 CLvXp5534LB1/f7P42kdT/awA2pUZOTC1j8a87NoSHb7CNt1KnF94RBvXwvxA2FUxc
+	 vRWjoFnaqvctg==
+Date: Thu, 10 Dec 2026 18:15:55 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axrr8RUUPC7VEBL6@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <axoVBuk0ugHqkcgv@chrisdown.name>
+ <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
+ <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
+ <axqUSAgGO8BFUKu3@gremlin>
+ <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,51 +89,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209194716.661271-1-yosry@kernel.org> <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
-In-Reply-To: <CAEmasaULEpetxxiWCPJuvMHsRQ+4tvCaNLPRC-PKjF4NWMFz7w@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 10 Dec 2026 10:14:20 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
-X-Gm-Features: Aa3M54r2DuGtZQrOW6qCnBSsNMmo4IQ68oG86gtfwOut0rRygsixshsGZFOCK0w
-Message-ID: <CAO9r8zPq9fzQba_BOd7Pb0LFaoJPNaOzu5swkXC+phpU0SgEBg@mail.gmail.com>
-Subject: Re: [PATCH] mm: zswap: avoid OOM kills during zswap writeback
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Nhat Pham <nphamcs@gmail.com>, David Hildenbrand <david@kernel.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
 
-> > diff --git a/mm/zswap.c b/mm/zswap.c
-> > index 811e240d71c8e..75635319314a9 100644
-> > --- a/mm/zswap.c
-> > +++ b/mm/zswap.c
-> > @@ -1094,8 +1094,14 @@ static int zswap_writeback_entry(struct swap_io_ctx *ctx,
-> >                 return -ENOENT;
-> >
-> >         mpol = get_task_policy(current);
-> > -       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
-> > -                                        NO_INTERLEAVE_INDEX);
-> > +
-> > +       /*
-> > +        * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
-> > +        * swap if possible. Otherwise, an idle cgroup at its limit can be
-> > +        * randomly OOM killed from writeback.
-> > +        */
+On Thu, Dec 10, 2026 at 10:01:05AM -0800, Borislav Petkov wrote:
+> On Thu, Dec 10, 2026 at 12:01:59PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > But to be fair, Chris has been doing review :)
 >
-> This comment could be a bit clearer by explicitly stating that only
-> non-reclaim paths can cause an OOM, but since that's already in the
-> changelog, it's fine.
+> I don't mean Chris only - I'm hoping others will read it too and realize that
+> the current situation is simply impossible to keep long-term.
 
-Hmm I think the key point here is to avoid "remote" OOM kills. Reclaim
-paths happen to avoid OOMs because of PF_MEMALLOC, but if they didn't,
-I think we'd still want to use __GFP_NORETRY to avoid them here.
-Otherwise, global reclaim can cause the same problem and cause an
-unexpected OOM kill in an idle cgroup. Right?
+I agree with you wholeheartedly, as somebody who does
+disproportionately-more-review-than-most in mm, and who has been burned badly by
+the AI slop wave, I'd like to see more of a balance.
 
->
-> > +       folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
-> > +                                        BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
-> >         put_swap_device(si);
-> >
-> >         /*
+But sloppers in general are not going to do that. They're not going to do
+anything you want. They just need to be ignored, long-term, it's the only
+solution.
+
+'Write-only' developers need to step up though, especially now.
+
+I already dropped my reviewerships because I simply don't have the bandwidth for
+this any more, I know many people who've stepped back from review who used to it
+more, it's really a time that people need to step up.
+
+The silently relying on the 'usual suspects' to do the work thanklessly is just
+not working any more.
+
+--
+Cheers, Lorenzo
