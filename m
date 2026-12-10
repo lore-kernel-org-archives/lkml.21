@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796901801;
-	b=kXkbzEFI+LS+39UIelJyihbuBuCEtTuc9pNcL124Cg/bCsz/W/m7z7y2IrPdcbBSwPmr
-	 pDLtuMaL44UvyBQjNQ5Ng33wkR/Po3ChRUKq30EztpEFb6XxzLNYahDfl8MZOILOo0FOI
-	 XiCDZ1k6h31Fnb+Ol3dPgxvkLZSHXZavexowrp/cBqtbzwQ0BAL0+YvQaurciIj1uVnA/
-	 k8DNPdwpsUueQh3EKqvEVWCNMoV7Hid0pI9j0Tvl2/TmKs89OkV9asPUnLoi7P0LJ8ETN
-	 eJRNl476t5vd6c8ibJYQXur8k7Ln+i+Q9wQlIeeSeN80F34CSex5S9hOD6MPv5x/P+w==
+	t=1796901802;
+	b=vB2krezD5Ife4qvrGxsil3A0YgaxkWB1hB7eFXRYCB8O7XkFFp4s1+0rZ01vFgedxcGT
+	 vkXkN4A91nRcfi6n5Hio6VoReAfk8TJ9yYSo5RO7tQQgqqap4zAZVPLFOvtkwDOerTojh
+	 eimGJH004TwTKLePGD5JQuRlJ2PQ6hxmpNu7Pl8KwDG7kLT8Qq9GYKOaRFBsu9lqeRNXO
+	 ocxrbceb7VQ48/k/pAqXi9GXS2YhCfCmVt846G24I0D1krgcrrREAErStr3zL5n+PZmZ3
+	 8yFOVIXldgkh+Rxfm/lFqrZ1h8qWe4iw/C1o9urASKkTcP/oZs43DwspEedru+nyCGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796901801;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=;
-	b=fat+Zc/B5CvJpv4Xc67kMg9V1xHFGRIIqqKcjwXqEinLHZ2mldUf1DoQI7fgrYow7TlZ
-	 VM7tfV7l8lrpuOt+k39OtItzSJqJTXTFfGPVC188Z9qZ9bOOgzuVKdrn88+9lVbwhHFCZ
-	 gUSNxURKcSJTLtRpIsLXU7rWh7gsMqFdJZAYHsMyZEaLdZDBJ08lag+ClXW4dWNuVEGpb
-	 rgDfWw35E2mo9cyOYyIkR4rFl6NE4WrwcoKwNEK0a6tS8e/nvHPKPl3E4mmFHZ/iMKVSL
-	 fj4I0HZhBfUxiSpaP7HI8iCnDb/Z2q0sowC8lnZA/VdO6bUmvcJxnTzPjBRacKsn6jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796901802;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Gz08ScuVjRvIEVooMmQqpIm1hKTLBu3XtGu4bDmMDkk=;
+	b=UH/+5lnVMVOlfP0jwF+mTI2OL7kKL4URrNpUOOBGd/LxHIh3JcGkp+tXeLDCI58wLgoQ
+	 hvp+OItQugbJzG7ega8n3Bc/MfsVuxhO3glwHZ7HrzvzVTpKQNuJyIloblHB24voGGAon
+	 yhxbFKqXkNy2FTnen/+tCqpd399RHM/8HH9WplI9bIZEzLdR3f2TcayUGvWXOoO1f09J6
+	 8hBE4VhbguqDG9/U665xr0LHaQyASHNL0DAzJzARCKekzfFSecPEQIa81aHVi5hx2W6qY
+	 Ljq7xpTJoz5lqA+NCAqwOaO/yvEpVv49IryhujibsXWoT07mNO0JOVIvez3SwJfSVGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k711260g;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AQTtB75R;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CMthpUDW;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A373606A32E
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A373606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 964AE606A336;
+	Thu, 10 Dec 2026 11:23:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 964AE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k711260g;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AQTtB75R
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA8iSTa008384
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:23:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=; b=k711260gmdh5GXZB
-	WnTTLxexvuTznf+KlHN2f+KPUBclU0eI8kSDoDu7HEFGn3Xdu9egcU3tDULRz4oS
-	zsEI8sRgSY73VJDiN8nQxqaZ/RD9JoVk4bfD99qYUzAM8mhMZpYLHwz0tcxr2QZQ
-	NWll1k1FYAhQMfGtbYOFA9U1nLJW2D0Gi29689k2bGIIRG9D4YQuNY8qmJRy/B0h
-	O4VDNP0VQQCYT+BeJYmkruMIZ0WdvX3vjY4iQP0503Ar5O8jkTLIqe8J8K8ZPXkL
-	ecsSsEuRBtUIhDIL2CQAPHeXvH4AMPGWBz8g3thkT20MqC7undelkGEUgtpZQhBm
-	ADXIkQ==
-Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com [209.85.160.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfcg03ae3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:23:19 +0000 (GMT)
-Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-55d2d54356fso5062721cf.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 03:23:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CMthpUDW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796901799; x=1797506599; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=;
-        b=AQTtB75RHbyQeW5pmotRDHd8hg6gASXdfA94jU3ANGvsb7TBhr5Yu8nSfP16bkwmwr
-         fGoroJGzxglxhOm6E3+XuakeOHu1z1ermRPzEbdOiQLXiGVa3fdRfxWVct02Xy4b8Bzo
-         gbxdaCfEi+LCggCe+wwbDkRMSckobBU2XfMtb48cM8ydb82cFdJ4IROQuTwsdX0nZuUG
-         K8Ec9hrqJxc7x0r0TLJzI7vVGV6UWqlh9D/iqOgtxd5S9xP12PXehGBD1G0g9dFzxi2t
-         TtX56Tl+socRzGwoMrhxb4afuYZg1DXMzRUtt8DqRevefPEh6620YWgY2PnqEkkpVZwq
-         a7yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796901799; x=1797506599;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CNTpaLX6qN2P6Uen0HJQ9NGfJPkcszTcye2OpBpxDw0=;
-        b=h79VhCDdm16DiwFGj+sWOwkRdmXx30LqlpGGgB4bNrdd9r8GjQIsFivKnKgf3paKZS
-         efcii0Td+AuSKXiiy3xcuc+qZyP4G5WY6mvAa5TISPmEqveJX146PLfjyatVU+2vWLff
-         uO4ZhDSmoDxe5cdhRC0Rg2MhLupyKIfG1P6zM0iyHdWHopqvZ0mvO0yKdHlsLXq0fdJX
-         ICiBPFWBBNqELG1s4OjbatPTdlF6nyZCgpNsDxzdj8NEDMiZylYQUwLSkMVMkUfmrLwL
-         VJ3+26U51EgWkV0o1jbkGzThpdWw8On65bGQbbNgsFpFTB77qiUnjw3chQwWeHxogFoS
-         AUzg==
-X-Forwarded-Encrypted: i=1; AL+hErHz8EwgmXa7CvYXGICB+IrniR63luNWLWRejZjCqqdCjZGBWzuBrLj3gOc10P9bNo/oVgebMZTfgguajV4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OJEKJe4CQICdMPP1z7CYfCmiTXUolmIZixkcY0xOPK0OntRjl
-	XkC7tz/4dkcWEL7eOfkvMnvXCKBax1Da6q4Q8OALSpROCxRZLEXrpFnx8stb/JVc7dMuo2M0Jw4
-	4k6VO0g0FKpvtkt70Mz2+6EJDzkxNvuqvhA5Sh3D8JVpkAjZslZOSdI8qWpqV1dpeYdQ=
-X-Gm-Gg: AZFdTZe/oa9V7fXQYNOo5i9oyx0zGTDH8ND+hRqUGa0H0xdBNYgZumdPmYn2zQAI1y8
-	IA1/BKX9m8jHcn814Zj3y59gBjXh6wzLLrJjIooROB1VFs+IXTh8mhD2vhP/tpMpDoXJa3xYhaC
-	pEO4nWlqWhXxEdOHdNaLTX8zfQUVKdWXPk6GmSwWOCEFo1l5+d50fYHQjOcN/7IJwxZdZOdRrOO
-	3XCv5jev+NshN7y5a3Ytq64gh9op1+nxYLA5M5yTYUYprEsZbneYH0qt5yQxuc2cZxxkN2gpZYU
-	YiVS38TwMK2XU9sSgOue0O2vn0DebyxfLU9NdKkCoLXmjeEdQ++4cXUjrx6sckBX4oLpzyFpMdz
-	JL6XkTL5cPFaXERTULDcALupn/D3RMu9l/RQoPmeC90uxtlsLykcEzCXA2IQrabvNUCQ6lO0=
-X-Received: by 2002:a05:622a:8445:10b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e7da7f031mr77062621cf.5.1796901798616;
-        Thu, 10 Dec 2026 03:23:18 -0800 (PST)
-X-Received: by 2002:a05:622a:8445:10b0:55c:2657:9cb8 with SMTP id d75a77b69052e-55e7da7f031mr77062301cf.5.1796901798005;
-        Thu, 10 Dec 2026 03:23:18 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9984fsm172416366b.83.2026.12.10.03.23.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 03:23:17 -0800 (PST)
-Message-ID: <37e2a58b-5504-4fe9-ab69-e1844a1ef6bf@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 12:23:15 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796901802; x=1828437802;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Gz08ScuVjRvIEVooMmQqpIm1hKTLBu3XtGu4bDmMDkk=;
+  b=CMthpUDW/C93a8oOmP1bnhU9Bp9LLIcG6vSFurlVi1OkrP+xsq0g8mBy
+   93LKNzu7VXVT0T49AXVcDSHdd3QF1UgOX4ydiG1T46Qiz53ZJzsKxtr95
+   pwTSEH/FbpWpVIhRcLlq7lEgVgwU6XF+CrZ/QOLqgXUZ7Ywx6QHbhWlbf
+   1HCMEyWBJ8axJic5JP/jCLBzfxEo+uszWDWqARYzyXoSP6QYX4EXzNCLC
+   OI4UNs5fj+ljJXljS0HlAIJSHl77kz158IdS5ZIzOmT8HMkcpQxF4Ddmx
+   HofnShJqlWz95UZ1CCvtSuX+X/MRdcq9IqSIsgfdvPIksxr0e7EU01MGf
+   Q==;
+X-CSE-ConnectionGUID: FUizXOd3RqiLKOYkbjuUkw==
+X-CSE-MsgGUID: xch7UD3iTm6jmomGnwORqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5814720"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5814720"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:23:20 -0800
+X-CSE-ConnectionGUID: bPt43ZplTSWdDF2XOv8sgw==
+X-CSE-MsgGUID: HftpkjX2R1GiLKUMqmkUhA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="15455294"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:18:59 -0800
+Message-ID: <8829ed85-a6d5-431a-9fc0-724a40b5cff4@intel.com>
+Date: Thu, 10 Dec 2026 19:18:56 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,64 +73,135 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] arm64: dts: qcom: Split HP EliteBook X G2q into a
- common dtsi
-To: Tobias Heider <tobias.heider@canonical.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261130-hp-elitebook-split-v1-0-6b44d2dde1a8@canonical.com>
- <20261130-hp-elitebook-split-v1-1-6b44d2dde1a8@canonical.com>
+Subject: Re: [PATCH v6 6/6] x86/virt/tdx: Re-initialize the extensions on
+ runtime TDX module update
+To: Xu Yilun <yilun.xu@linux.intel.com>, x86@kernel.org,
+ linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org
+Cc: Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+ kvm@vger.kernel.org, yilun.xu@intel.com, sohil.mehta@intel.com,
+ adrian.hunter@intel.com, kishen.maloor@intel.com,
+ tony.lindgren@linux.intel.com, peter.fang@intel.com,
+ baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
+ artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-6-f6d8510fe498@linux.intel.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261130-hp-elitebook-split-v1-1-6b44d2dde1a8@canonical.com>
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <20261202-tdx-module-ext-v6-6-f6d8510fe498@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: JdpIDn5FFyxCjz00vwID0T_PHSFcUgF6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX6iuvyTM1Foi6
- +GvuyOX8QmZGUQBuIrRllOUXWZKT5uqDfk9guAdm/jFNbGxi/feAKlISxDBd3t0b9xjyTmzM8ku
- /qj48J2R/kJO/CoeQaIN9A63kzjBBcVIQso3cqgSRnyeMSDFS8N+USquMo7fJp5POt0bHBQGL2U
- Ya1tdt/wdmlgB3Sm6BE7+curOJQf/Wf3tDFeee038CoE+rVQ2Kolido2vIEKxbZRfy08elkMnj5
- l0xqUg+unIJOd3Siy5BxCw1impmmYek+nxiz69BPSQ/pbb370AviU5XGQ3VrVXhuTqzSYRMjV/n
- j3D0kXeBjQjhmpBMkDyeJfGlVuKIqbeHG/yKTP/B3MmBURKlnbZ+nfQwsDaCAf1TuvbqSJ/0vAP
- fbDlIR17PKRuU8ghMFvcJ3t4yBZF9bMSNYu9UK5SIoCoNEoO5vscK9N8OPBxTfi1ycKSzWNZDaP
- Nui89zMnLmOWrWJUDwA==
-X-Proofpoint-ORIG-GUID: JdpIDn5FFyxCjz00vwID0T_PHSFcUgF6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX0wHNOkgEm6dq
- +saLCsUk305kvOM9++pbgeBwImflA6RJ6RdwUS2hLtslSNc0H8LF4pBqh5z4huyE+DLvQTG1gEZ
- uwtMQ3TLrVwbahA0tKl2pNeNKxqsOUc=
-X-Authority-Analysis: v=2.4 cv=FoiQbGrq c=1 sm=1 tr=0 ts=6b1a8ba7 cx=c_pps
- a=WeENfcodrlLV9YRTxbY/uA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=DfNHnWVPAAAA:8 a=EUspDBNiAAAA:8 a=UZVSjtFwbi6gqcbjNN8A:9 a=QEXdDO2ut3YA:10
- a=kacYvNCVWA4VmyqE58fU:22 a=rjTVMONInIDnV1a_A2c_:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1015 impostorscore=0 adultscore=0
- malwarescore=0 bulkscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100045
 
-On 11/30/26 7:19 PM, Tobias Heider wrote:
-> The HP EliteBook X G2q 14 AI will also be available with the Kalambo
-> (X2P42100) SoC, which shares the same board design.  Move all
-> SoC-independent description into a new x2-hp-elitebook-x-g2q.dtsi,
-> leaving only the SoC include, model and compatible string in the board
-> file.  Label the panel node so the per-variant files can override it.
+On 12/2/2026 12:43 PM, Xu Yilun wrote:
+> Runtime TDX module update introduces a mechanism to update the module
+> firmware while preserving and restoring TDX operations. The extensions
+> functionalities should also be re-initialized as part of the restoration
+> process.
 > 
-> No functional change.
+> The TDX architecture supports an update flow which allows updated
+> extensions to consume more memory than their original boot-time
+> requirement. So the arch defines the extensions re-initialization flow
+> the same as boot-up initialization: the host queries TDX module how much
+> additional memory needed, allocates it, adds it to the module via
+> TDH.EXT.MEM.ADD, then re-initializes the extensions via TDH.EXT.INIT.
 > 
-> Signed-off-by: Tobias Heider <tobias.heider@canonical.com>
+> Linux runs the updates in stop_machine() context, which prevents memory
+> allocation. So for Linux, a compatible update must not install updated
+> extensions that require additional memory.
+> 
+> Given that the memory for the extensions must not increase, the
+> re-initialization skips the memory adding steps. It is simplified as:
+> 
+>   - Check if the extensions are supported via TDX_FEATURES0_EXT. If not,
+>     skip the extensions re-initialization.
+> 
+>   - Re-initialize the extensions via TDH.EXT.INIT. The SEAMCALL leaf
+>     will fail if the updated extensions require more memory, which
+>     indicates the update image is not compatible.
+> 
+> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+> Reviewed-by: Tony Lindgren <tony.lindgren@linux.intel.com>
+> Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+> Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
+
+Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+
 > ---
+> v6:
+>  - Remove the AI usage in the log (Rick)
+> 
+> v5:
+>  - Better clarify the AI usage
+> 
+> v4:
+>  - Collect Reviewed-by tags
+> 
+> v3:
+>  - Add this patch back because the latest discussion decides the
+>    re-initialization won't be integrated in TDH.SYS.UPDATE, a dedicated
+>    TDH.EXT.INIT call is still needed (Dave & Rick)
+>  - Drop the ext_required check (Rick)
+>  - Rename the reinit function as reinit_tdx_module_extensions() (Tony)
+>  - Move the reinit function right under tdh_sys_update() (Rick)
+> 
+> v2:
+>  - Removed this patch because the TDX module is expected to
+>    re-initialize the extensions on TDH.SYS.UPDATE
+> 
+> v1:
+>  - Don't update the extensions metadata any more, only check the
+>    metadata originated at boot time.
+>  - Remove memory_pool_required_pages check, let TDH.EXT.INIT fail if
+>    more memory required.
+>  - Changelog & code comments
+> ---
+>  arch/x86/virt/vmx/tdx/tdx.c | 19 ++++++++++++++++++-
+>  1 file changed, 18 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/x86/virt/vmx/tdx/tdx.c b/arch/x86/virt/vmx/tdx/tdx.c
+> index 85387c3f606f..dbe17a136dce 100644
+> --- a/arch/x86/virt/vmx/tdx/tdx.c
+> +++ b/arch/x86/virt/vmx/tdx/tdx.c
+> @@ -1344,7 +1344,7 @@ static __init int tdx_ext_mem_setup(void)
+>  	return ret;
+>  }
+>  
+> -static __init int tdx_ext_init(void)
+> +static int tdx_ext_init(void)
+>  {
+>  	struct tdx_module_args args = {};
+>  	u64 ret;
+> @@ -1375,6 +1375,19 @@ static __init int init_tdx_module_extensions(void)
+>  	return tdx_ext_init();
+>  }
+>  
+> +/*
+> + * Don't update the memory requirement metadata or try memory allocation in
+> + * stop_machine(). If an incompatible update requires more memory, let the
+> + * extensions re-initialization fail.
+> + */
+> +static int reinit_tdx_module_extensions(void)
+> +{
+> +	if (!(tdx_sysinfo.features.tdx_features0 & TDX_FEATURES0_EXT))
+> +		return 0;
+> +
+> +	return tdx_ext_init();
+> +}
+> +
+>  static __init int init_tdx_module(void)
+>  {
+>  	int ret;
+> @@ -1558,6 +1571,10 @@ int tdx_module_run_update(void)
+>  	if (ret)
+>  		return ret;
+>  
+> +	ret = reinit_tdx_module_extensions();
+> +	if (ret)
+> +		return ret;
+> +
+>  	ret = get_tdx_sys_info_version(&tdx_sysinfo.version);
+>  	/*
+>  	 * Only fails if there is something unexpected
+> 
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-
-Konrad
