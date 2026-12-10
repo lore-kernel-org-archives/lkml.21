@@ -1,80 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796884458;
-	b=Pcpwkdw2TbjXjtrqrArNOMOuFZoq4wr6Mq++VoHvvN6AXB2JhoWLBKQEvOEZ5TQ2IrGY
-	 UdsEtrW8f9J1Sd5/uNsoA803Yf3AcTLDCW8+2LKw5mBiZlcweot9/0YMgskvcsUcxY1J4
-	 FdFg1UmEK6PfOcEnn7tvamQWPVnPNIfDekaPjXKqUqQkGloY6l1w43xGcCMlo3PrnqIlc
-	 lan2yJhWmSsUkZZ5/++D7BAMHGLW3byWEsJzd2IXdp8PdfS+qGAW1WjdFPljPLjitvMYb
-	 wkfUxGf7sveHA55KpM3wxSanCi/KVix2J2DLMSDy4aE87JeJR4+dgyA/paXWkQfKoCw==
+	t=1796884461;
+	b=NNWF4xFksBomoC/1Nl+6POGP1LnSDn+ubZ5kl8nx0qg9DjKPCpRtQKVbx32AD3GA7My9
+	 Lhgkn+HIgcdtRIs9DcZWVZiib9UzkNip8dnET/mE8XONBE55YKkfcSCf2mH6cWnWzq13D
+	 d0hkabKKG6JjwAmxbbfvevdLJNShhxcgxfg+ZOz9RmD0rNPzyIt+q6KGPQb/pBvctQqkw
+	 N3PTtqteHwiVPpzwO3MEJz35LJZ+c+ynSFcxajSBvYj6vdMm1CF4TthyRsU+lzk3mg4g4
+	 f1OOWWq6UevmufmFHj3+C9zNorDZqfoPXZwLtsy3+JYZjjhpgz7Klu/6xb1b93Jhr9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796884458;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
-	 cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:References;
-	bh=GNQ6XtPsO6SVO9d/VcjyZsvHIIz7cbcsCjx6KEpx87c=;
-	b=KfijoF/HUUMu3pnSgbKX8b3kV7Qszil9l0Qs5/S5YSJVMX9O2XraAAkJAlDtRK2O5t6l
-	 Tv9JR7cUQh2wWmKpRYGFAliq8YtV7mefojmni0TmJKU8TibtAOgb20DK0MQqEX9eYqEF8
-	 0CJuY7s7RJKCnBF99w5ocZESGwuc5+jluiewdN/CAyynPWtowFYzpihGDEkYpbdfVCdga
-	 6J/0Ftt66o6BNSm4uxaiAuVZHNzA8ZDeZdbEHRZU37G1DBKAHREv6BzSRu7lLmP+LPvvp
-	 A4nUgGLguup4ZuCZjp62rMDL0kz/uqJogWHnP8/YPw/ThE962QwgwzVIspEviji6B0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796884461;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=08bUtpjWuBtB+rBCo5UaL+4453tRxbhTYVAvsRkq3uw=;
+	b=T3ElemStRLJrNf+OrmtuS3/3+z5jRmsaCbKIl/KKG3NU/UomghZ/kNCMRh2wzel887wR
+	 TDLCo7CCRSPSshJQS9tT6smsdOuTtvYm7X39zLoqh8pn0EU8nvGWfnIjOHoY5uD28rNQb
+	 BsmXJf76ICn0FyjxK4wB/+wedm4mvW8s7EfoKi5gOGsy0T1efE2owQ5ryQ1RRRh1KUR6B
+	 GspbKLXMi2ABZigqGN+Vd5BKvaINiiEFO1seHJ7eHVImdy5XTOSDNHiz7ZZZTHuIpq48/
+	 7jNTy0YYWHdGi0zAkVLwWn9n5x8P1c1uTyWOhUeBYT9o/bqFMnBXP2lbHQtmjpMePdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uZSmyLzZ;
-	arc=none smtp.remote-ip=203.254.224.24
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzeDfanf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AF3606A682
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:34:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04AF3606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1801F606A33E;
+	Thu, 10 Dec 2026 06:34:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uZSmyLzZ
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261210063415epoutp01a9097585ab3b5b56388c517038251ddd~v0ORR1sc80130201302epoutp01d
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:34:15 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261210063415epoutp01a9097585ab3b5b56388c517038251ddd~v0ORR1sc80130201302epoutp01d
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796884455;
-	bh=GNQ6XtPsO6SVO9d/VcjyZsvHIIz7cbcsCjx6KEpx87c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=uZSmyLzZ4iO6fgwtFl8SDYmRlp7V6AB9S/rdOsq6aFkmWWn6BtqldtCea+Bw4Lzrd
-	 nyhTy3uYYHgiVnDAvCui4cgHdDUlK0vuKk5Kw6wvgjHSWmnKUT8xA8vilqNN02zhhi
-	 no4O+SlfFV1y6Y0LTFIO1Y3ad1+9DQ6C0LatPd9Q=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261210063414epcas5p1a971b8b0137bf4c3252795e7e48624ea~v0OQreqj12357123571epcas5p1C;
-	Thu, 10 Dec 2026 06:34:14 +0000 (GMT)
-Received: from epcas5p3.samsung.com (unknown [182.195.38.86]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jlNGF4tfKz3hhTJ; Thu, 10 Dec
-	2026 06:34:13 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261210063312epcas5p42c38489349d8732cbcb1c2058a6decf3~v0NXAvjOk0367903679epcas5p4d;
-	Thu, 10 Dec 2026 06:33:12 +0000 (GMT)
-Received: from bose.samsungds.net (unknown [107.108.83.9]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261210063310epsmtip1bc042f00da53625c67bedcabfe663add~v0NUfQTDs2267822678epsmtip1s;
-	Thu, 10 Dec 2026 06:33:09 +0000 (GMT)
-From: Raghav Sharma <raghav.s@samsung.com>
-To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	conor+dt@kernel.org, raghav.s@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
-	pokala.reddy@samsung.com
-Subject: [PATCH v5 09/14] clk: samsung: exynos8855: add block hsi clock
- support
-Date: Thu, 10 Dec 2026 12:20:18 +0530
-Message-Id: <20261210065023.3056582-10-raghav.s@samsung.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210065023.3056582-1-raghav.s@samsung.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzeDfanf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1767E1F00A10;
+	Thu, 10 Dec 2026 06:34:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796884460;
+	bh=08bUtpjWuBtB+rBCo5UaL+4453tRxbhTYVAvsRkq3uw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FzeDfanfylD+1mY8np0DRodhHv+G5LuyjA/REGKDFUnn1kWBo0iyPRAMLDztDFBS0
+	 wyjsuniyWGDQGQ5XpdcjdzaWBQvVK1aJEDkfJRkQXdQKullhBTBFkEw/SoGe6+b4Z6
+	 6DvikR6rrhd0N9DSgpJEHVFzkkVeZ/t1+TdKPFONXUIsYF7BFDpTMvwiPQ9B6HH/mE
+	 ppAAq+5iA/XbcrvtOlxOh4Y7Y55z7YvaWQRzEwX0G+8y2/bqmHS7Bc6S7VnRjN6zDT
+	 RR3F3XMIpdKG4I1Z5Aj00n+hV6IFAAYRcO63P4yWrTl5RedrQCSFbYMYqDR/x3Fto5
+	 lPhXBpnjRKLJA==
+Message-ID: <13bd803a-2462-433f-a656-192405c15c97@kernel.org>
+Date: Thu, 10 Dec 2026 07:34:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,233 +51,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261210063312epcas5p42c38489349d8732cbcb1c2058a6decf3
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-cpgsPolicy: CPGSC10-543,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261210063312epcas5p42c38489349d8732cbcb1c2058a6decf3
-References: <20261210065023.3056582-1-raghav.s@samsung.com>
-	<CGME20261210063312epcas5p42c38489349d8732cbcb1c2058a6decf3@epcas5p4.samsung.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] dt-bindings: usb: starfive,jhb100-dwc3: Add
+ adapter register region
+To: Minda Chen <minda.chen@starfivetech.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Rob Herring <robh+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor@kernel.org>,
+ "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>
+References: <20261208060048.53286-1-minda.chen@starfivetech.com>
+ <20261208060048.53286-2-minda.chen@starfivetech.com>
+ <20261209-sceptical-nano-mink-25ade0@quoll>
+ <ZQ0PR01MB111159BDEF2BFB3A563A8A27E6552@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+ <a82e322f-9bdf-416d-ae33-c3a3f770b499@kernel.org>
+ <ZQ0PR01MB11118CBC3610AE34D016A61BE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+ <ZQ0PR01MB1111A55145931094B4E7E0BDE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <ZQ0PR01MB1111A55145931094B4E7E0BDE6542@ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Register compatible and cmu_info data to support clocks.
-CMU_HSI, this provides clocks for HSI
+On 10/12/2026 03:45, Minda Chen wrote:
+>>>>>>  allOf:
+>>>>>>    - $ref: snps,dwc3-common.yaml#
+>>>>>> +  - if:
+>>>>>> +      required:
+>>>>>> +        - reg-names
+>>>>>> +      properties:
+>>>>>> +        reg-names:
+>>>>>> +          contains:
+>>>>>> +            const: adapter
+>>>>>> +    then:
+>>>>>> +      properties:
+>>>>>> +        dr_mode:
+>>>>>> +          const: peripheral
+>>>>>
+>>>>> Entire allOf should be placed at the bottom, before
+>>> unevaluated/additionalProps.
+>>>>>
+>>>>> OTOH, why does this device have different IO space depending what
+>>>>> is plugged on the board?
+>>>>>
+>>>>> Best regards,
+>>>>> Krzysztof
+>>>>>
+>>>> This device treated as and virtual USB device and plugged to
+>>>> server(x86 chip) over with PCIe interface,
+>>>
+>>> No I am confused. This means you described x86 DT.
+>>>
+>>>
+>> No. The simple graph is like this.
+>>
+>> |-------------------- |       |------------------------------------------|
+>> | x86 server    |       | Riscv jhb100 soc(StarFive)    |
+>> | chip (usb host) |<=====>|(usb device)    (USB drd port) | <==> (usb device)
+>> |----------------------|
+>> |----------------------| |-------------------------------------------|
+>>
+> Sorry
+> 
+> | x86 server    |       | Riscv jhb100 soc (StarFive)    |
+> | chip (usb host) |<=====>|(usb device)    (USB drd port) | <==> (usb device)
 
-Co-developed-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
----
- drivers/clk/samsung/clk-exynos8855.c | 175 +++++++++++++++++++++++++++
- 1 file changed, 175 insertions(+)
+Then what is has anything to do with my question?
 
-diff --git a/drivers/clk/samsung/clk-exynos8855.c b/drivers/clk/samsung/clk-exynos8855.c
-index a264cd6ddaa8..1524969b27ba 100644
---- a/drivers/clk/samsung/clk-exynos8855.c
-+++ b/drivers/clk/samsung/clk-exynos8855.c
-@@ -16,10 +16,12 @@
- #include "clk-exynos-arm64.h"
- 
- /* NOTE: Must be equal to the last clock ID increased by one */
-+#define CLKS_NR_HSI	(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI + 1)
- #define CLKS_NR_PERIC	(CLK_GOUT_PERIC_USI05_I2C_IPCLK + 1)
- #define CLKS_NR_PERIS	(CLK_GOUT_PERIS_TMU_PCLK + 1)
- #define CLKS_NR_TOP	(CLK_GOUT_CLKCMU_G3D_HTU + 1)
- 
-+#define EXYNOS8855_HSI_GATE_DBG_OFFSET		0x2000
- #define EXYNOS8855_PERIS_GATE_DBG_OFFSET	0x2004
- #define EXYNOS8855_PERIC_GATE_DBG_OFFSET	0x2024
- #define EXYNOS8855_TOP_GATE_DBG_OFFSET		0x20A0
-@@ -2194,6 +2196,176 @@ static const struct samsung_cmu_info peris_cmu_info __initconst = {
- 	.drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
- };
- 
-+/* ---- CMU_HSI --------------------------------------------------------- */
-+
-+/* Register Offset definitions for CMU_HSI (0x17000000) */
-+#define PLL_CON0_MUX_CLKCMU_HSI_NOC_USER	0x0600
-+#define PLL_CON1_MUX_CLKCMU_HSI_NOC_USER	0x0604
-+#define PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER	0x0610
-+#define PLL_CON1_MUX_CLKCMU_HSI_UFS_EMBD_USER	0x0614
-+#define CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL	0x0800
-+#define CLKOUT_CON_CMU_HSI_CLKOUT0		0x0810
-+#define CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK		0x2000
-+#define CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK	0x2004
-+#define CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK		0x2008
-+#define CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK	0x200c
-+#define CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK	0x2014
-+#define CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK	0x2018
-+#define CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK	0x2024
-+#define CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK	0x2028
-+#define CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK		0x202c
-+#define CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK		0x2034
-+#define CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK	0x2038
-+#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK	0x203c
-+#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK	0x2040
-+#define CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO	0x2058
-+#define QCH_CON_CMU_HSI_QCH		0x3000
-+#define QCH_CON_D_TZPC_HSI_QCH		0x3004
-+#define QCH_CON_ECU_HSI_QCH		0x3008
-+#define QCH_CON_GPIO_HSI_UFS_QCH	0x300c
-+#define QCH_CON_PPMU_D_HSI_QCH		0x3018
-+#define QCH_CON_S2MPU_S0_HSI_QCH_S0	0x3020
-+#define QCH_CON_S2MPU_S0_PMMU0_HSI_QCH_S0	0x3024
-+#define QCH_CON_S2PC_HSI_QCH		0x3028
-+#define QCH_CON_SPC_HSI_QCH		0x3034
-+#define QCH_CON_SYSREG_HSI_QCH		0x3038
-+#define QCH_CON_UFS_EMBD_QCH		0x3040
-+#define QCH_CON_UFS_EMBD_QCH_FMP	0x3044
-+#define QCH_CON_UFS_EMBD_QCH_FPC	0x3050
-+#define QCH_CON_UFS_EMBD_QCH_PCS	0x3054
-+
-+static const unsigned long hsi_clk_regs[] __initconst = {
-+	PLL_CON0_MUX_CLKCMU_HSI_NOC_USER,
-+	PLL_CON1_MUX_CLKCMU_HSI_NOC_USER,
-+	PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER,
-+	PLL_CON1_MUX_CLKCMU_HSI_UFS_EMBD_USER,
-+	CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
-+	CLKOUT_CON_CMU_HSI_CLKOUT0,
-+	CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
-+	CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
-+	CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
-+	CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
-+	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
-+	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
-+	CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
-+	QCH_CON_CMU_HSI_QCH,
-+	QCH_CON_D_TZPC_HSI_QCH,
-+	QCH_CON_ECU_HSI_QCH,
-+	QCH_CON_GPIO_HSI_UFS_QCH,
-+	QCH_CON_PPMU_D_HSI_QCH,
-+	QCH_CON_S2MPU_S0_HSI_QCH_S0,
-+	QCH_CON_S2MPU_S0_PMMU0_HSI_QCH_S0,
-+	QCH_CON_S2PC_HSI_QCH,
-+	QCH_CON_SPC_HSI_QCH,
-+	QCH_CON_SYSREG_HSI_QCH,
-+	QCH_CON_UFS_EMBD_QCH,
-+	QCH_CON_UFS_EMBD_QCH_FMP,
-+	QCH_CON_UFS_EMBD_QCH_FPC,
-+	QCH_CON_UFS_EMBD_QCH_PCS,
-+};
-+
-+/* List of parent clocks for Muxes in CMU_HSI */
-+PNAME(mout_clkcmu_hsi_noc_user_p) = { "oscclk", "dout_clkcmu_hsi_noc" };
-+PNAME(mout_clkcmu_hsi_ufs_embd_user_p) = { "oscclk", "dout_clkcmu_hsi_ufs_embd" };
-+
-+static const struct samsung_mux_clock hsi_mux_clks[] __initconst = {
-+	MUX(CLK_MOUT_HSI_NOC_USER, "mout_clkcmu_hsi_noc_user",
-+	    mout_clkcmu_hsi_noc_user_p, PLL_CON0_MUX_CLKCMU_HSI_NOC_USER, 4, 1),
-+	MUX(CLK_MOUT_HSI_UFS_EMBD_USER, "mout_clkcmu_hsi_ufs_embd_user",
-+	    mout_clkcmu_hsi_ufs_embd_user_p, PLL_CON0_MUX_CLKCMU_HSI_UFS_EMBD_USER, 4, 1),
-+};
-+
-+static const struct samsung_gate_clock hsi_gate_clks[] __initconst = {
-+	GATE(CLK_GOUT_HSI_CMU_HSI_PCLK, "gout_hsi_cmu_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_CMU_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_SYSREG_HSI_PCLK, "gout_hsi_sysreg_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_SYSREG_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_UFS_EMBD_ACLK_HSI, "gout_hsi_ufs_embd_aclk_hsi",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_ACLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_D_TZPC_HSI_PCLK,
-+	     "gout_hsi_d_tzpc_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_D_TZPC_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_ECU_HSI_PCLK, "gout_hsi_ecu_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_ECU_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_GPIO_HSI_UFS_PCLK,
-+	     "gout_hsi_gpio_hsi_ufs_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_GPIO_HSI_UFS_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_PPMU_D_HSI_ACLK,
-+	     "gout_hsi_ppmu_d_hsi_aclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_ACLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_PPMU_D_HSI_PCLK,
-+	     "gout_hsi_ppmu_d_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_PPMU_D_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_S2MPU_S0_HSI_CLK,
-+	     "gout_hsi_s2mpu_s0_hsi_clk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_HSI_IPCLKPORT_CLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_S2MPU_S0_PMMU0_HSI_CLK,
-+	     "gout_hsi_s2mpu_s0_pmmu0_hsi_clk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_S2MPU_S0_PMMU0_HSI_IPCLKPORT_CLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_S2PC_HSI_PCLK, "gout_hsi_s2pc_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_S2PC_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_SPC_HSI_PCLK, "gout_hsi_spc_hsi_pclk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_SPC_HSI_IPCLKPORT_PCLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_UFS_EMBD_I_FMP_CLK,
-+	     "gout_hsi_ufs_embd_i_fmp_clk",
-+	     "mout_clkcmu_hsi_noc_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_FMP_CLK,
-+	     21, 0, 0),
-+	GATE(CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI, "gout_hsi_ufs_embd_unipro_hsi",
-+	     "mout_clkcmu_hsi_ufs_embd_user",
-+	     CLK_CON_GAT_BLK_HSI_UID_UFS_EMBD_IPCLKPORT_I_CLK_UNIPRO,
-+	     21, 0, 0),
-+};
-+
-+static const struct samsung_cmu_info hsi_cmu_info __initconst = {
-+	.mux_clks               = hsi_mux_clks,
-+	.nr_mux_clks            = ARRAY_SIZE(hsi_mux_clks),
-+	.gate_clks              = hsi_gate_clks,
-+	.nr_gate_clks           = ARRAY_SIZE(hsi_gate_clks),
-+	.nr_clk_ids             = CLKS_NR_HSI,
-+	.clk_regs               = hsi_clk_regs,
-+	.nr_clk_regs            = ARRAY_SIZE(hsi_clk_regs),
-+	.sysreg_clk_regs	= dcrg_memclk_sysreg,
-+	.nr_sysreg_clk_regs	= ARRAY_SIZE(dcrg_memclk_sysreg),
-+	.clk_name               = "bus",
-+	.auto_clock_gate        = true,
-+	.gate_dbg_offset        = EXYNOS8855_HSI_GATE_DBG_OFFSET,
-+	.option_offset          = CMU_HSI_CONTROLLER_OPTION0_CMU_CTRL,
-+	.drcg_offset            = EXYNOS8855_DRCG_EN_OFFSET,
-+	.memclk_offset          = EXYNOS8855_MEMCLK_OFFSET,
-+};
-+
- static int __init exynos8855_cmu_probe(struct platform_device *pdev)
- {
- 	const struct samsung_cmu_info *info;
-@@ -2207,6 +2379,9 @@ static int __init exynos8855_cmu_probe(struct platform_device *pdev)
- 
- static const struct of_device_id exynos8855_cmu_of_match[] = {
- 	{
-+		.compatible = "samsung,exynos8855-cmu-hsi",
-+		.data = &hsi_cmu_info,
-+	}, {
- 		.compatible = "samsung,exynos8855-cmu-peric",
- 		.data = &peric_cmu_info
- 	}, {
--- 
-2.34.1
-
+Best regards,
+Krzysztof
