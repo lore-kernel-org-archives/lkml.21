@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796898638;
-	b=AfVSUipUOJvNHugyYXo739YHV+wu6COkKNbDjJxFXndh7UaegoV9/a9Fx8aKkBQmBFOz
-	 EhTtsNZ5opwyhgZVxkOKLozZ/6DFKkv4Km6MNbxq8Dzit2pgRp5GNlrnN8REiOPjR06As
-	 9ndJ8HTfvWSpXN+UPVfbfm0cbG5qh9qJascX7r2vMF0RSOCd9GWyXukca3rRyjU7ZV044
-	 eFiBqOSzUD2HCnHbSNMduPmSXnlld8cYCY0iKwjjPYQnZdZfaDAEZDcf/uZxnGO2IF53Q
-	 JHbQ/RxMCpB8D52YQRrSRebR4pgwv8IaRv2UUK5NK4VbXSwQGF3O7Ur9y00E9UNxysA==
+	t=1796898688;
+	b=Pv7P3hsYSfhemPMgbIwFRkCf0yqH3tuFzaRnFHHGPEJSYue6pGBmB4iCVN5/kQ5X6aPA
+	 u573CBKi4Lu2c41ZIK2OdT0cpl0qLInSZna+N2iZKFbhKjKs9nCN5R0E35BACpAB2Utvl
+	 zuJFXXl+3vygCiQars+uQutBMBxafmvcAh/rFAbTpgz1qKIxMQvYY7p9qiE3i0HnIp7KP
+	 FjYoa4Qu+0Zv/mzfwogUrSizI7d4izT3UCKykp4wTGH9i9KkCdGkOxxEgq9hpbK3juRUr
+	 FGo29boX+PHybQcBYwqFR9SI11EWJzxEQ3F2yBAizVcCtdogjjdf0fgi66rAQvFvUmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796898638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796898688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hL4agXKVNvcXFiE5KsHVPoqoFcqQXFAIA6Jr4g4PHnA=;
-	b=vlEY067cPDTGKk3dqBYr6rRt+CE2uOQUooKfVS5O5CEL2rwSasECPF6sjt0ze1ZRhzGV
-	 NEJXaYxPJ1e58eRuOcyqIFas8oZLP3HaUQrvPVc/7FfMIZ57b/k9DZLNn5HBEcpyxvl+X
-	 xDDobtL+EalIPgt57hNLSFnInp3bp2hHuD4NddL2RSQzpl2L1fa6bOGrYCCUEPXsE/l3V
-	 vPVqHdE3ywoo5nfiaTEVw5C1vqygQtPlqKtOrcARfDHw2p0uDkMRRCG5EFQAVgwUw6kFH
-	 G0PDr5UN/wqNCed1Q585z32LM9RYrsTdrgGdfCPgp+K+PSnu2vjxZiphaFoIqFPg9CA==
+	bh=oF5fPyP907yYOR3mSbLI8fs240bF05ypIkDnZnVwbnw=;
+	b=fRiHwOMRtKMm9l18CvJU4vIMn9hH3LKm3XioZz2n0QW9c7FSe51urERA0LqsH8R5GNH3
+	 Gp9bUWT6FMhxDM8YP7Yz17PCRnhfRAh0OhQm193qAzdUL5HD0KZGwF20kbgb4STK3reu6
+	 W0GRTERzXnJ/5hvmxbh1ZmIYNqM4t07sipmbbuZDnRlZODt7siYA6qaiKq+fQsHDqlraf
+	 tc8BRJdALl0zQGK86CPIV1piwbfLZwYcwKL+rX3a/Gt/Xtudmkhy3jbjkxtVzh4Z0FX3H
+	 6k/P9JjD+RtpaeRtnN4Vf9zGO9gU8Omj8ZhIwmkVKvErZ03lFB0j2wh8efvbHRIZDYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8JtYeUs;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIlsQ5g1;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD76606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:30:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD76606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C43606A323
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:31:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C43606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M8JtYeUs
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-35adc681e1aso636596eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:30:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rIlsQ5g1
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1095383f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:31:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796898636; x=1797503436; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hL4agXKVNvcXFiE5KsHVPoqoFcqQXFAIA6Jr4g4PHnA=;
-        b=M8JtYeUsf1aAN9kHLShjWb4HCNHzFx26+jzjdE5BkXM/tQgQN+u+VBxok0WA/wYYmJ
-         03BA0iWDcDV8reevwY4rKxRsOR0rJG3WucIWBQjtlsPPGvyA1S4Q7ihyinbB6obH660p
-         YfA/YwA0vukOKnBkg1Gzb6/+kpqx6vmwfF34kaS1vlq2tCLGZd7ruaqeRnrPZtrakG2Y
-         uuphcdJLRFxNpyJ2TYxYS8IqG0Gixbvy6y/GAD/dcsqTFlT92NTnanHA+N/KVvLxrp67
-         dV1MB/fIH5IuMe1hxDT+AEqu7XlQc2TF0YeKofzvFYOWN556Yz0HY9/v1oVoxAJuLeuX
-         gGkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796898636; x=1797503436;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796898686; x=1797503486; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hL4agXKVNvcXFiE5KsHVPoqoFcqQXFAIA6Jr4g4PHnA=;
-        b=hhR+ox4GYu7gjk0uqnPjskq/dBO19QqKIXoZO975NQrIucLL7WEM4272rWhGRTejIT
-         z4WRbyRw0FRgHGPoPX+Ctmk23Sp5SlvbxwHtGSUXDIrj6REjeaIxQcR6pOEwxFEdnNaQ
-         ST6usTiunQnzOxNDuZBkuS/M0JHZG9fr5x+vg+DS/RqtqY/5E4/76Sf0AHreTBfQHFHQ
-         InvBS6DuCbX19Av2Xbc6oEBgFdyMyTlqea5+ySRl9JSnU/38mlnDajgTEyNaycoQk9Bc
-         edahZeYX1+Pna7aPcqFY9YJA1J8wtYwqLse1Qzm1JgzCA9F3qVsQ1cWm4TuwW75xw0Eo
-         s3zQ==
-X-Forwarded-Encrypted: i=1; AL+hErEFB+TUVy0Z8qXJGX6wYzZgcoaRrVkiyh6Lj0jvXa+tNhgDQyFd3NJyoUKzZEgRHzsxLR76iBW6htpp6YA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/w8Ai6NvAPCYhlw/oaKGkozXO8og9yF1/pZIYFQqFz93hwKekh
-	Xw0VgMMEizTja6MO/gaVb6y5wTZv3TGZ+BLc346LEHSicKmjhfbCYT5b
-X-Gm-Gg: AZFdTZdUVfUbVWzxuuy0l5DQcHDyy1izyOrKhXRK8QlHqtr6UbvAAPED+HFitB5Nv9X
-	aLLCM7Y8cZR1lch8eY/6p8UDHuoLcRGihJLzbQUpa4SLqzIFBFUTfKZNLDcbEN3MlyJn8sO3i6S
-	LVRl8Vtw03bVVcd0MmOD8rjnI3tkv1MKSei64gjENDp8Hldu06pILj+dTpcSeunvrioooWeAkO0
-	neDbgep5H8nrJg92EN+1CCcoE0JDcPgssN/haszNjQDD+iOS9P720WuAZPAM+xkHRRc1yU3GzTN
-	enzfCE03gqjBhFxj/J+hPISIi0oPSrqUcDinCGWc4rQZLzK8WHvAOsHdpGgblg/0adpYSoyBCLp
-	ujfEUQCUHSIEtOFH/xLUg+mWH8RQoA8i7JdqXSxh5nFnzXp7kTTFwm1vtidUvrjW2O2+a65b/S4
-	ZL2LOxdqaC54Y5P+lFos1XaawbJu4Hj3QmFPXeRZ3WzGjFFkNbIv8/J5+miyc8Zlk2GP/MSixoP
-	B95XPeUnvAUux9aVnHL/iROZYWixturZ2eBWgmk/VKUuu3WhZ/LUvI/T4lQoXR0ghACwvoSgc9J
-	0BABlX1IvXeBAHs5LVKAG+QtQ4TA8xgMYjPo
-X-Received: by 2002:a05:7301:1885:b0:386:e9bb:d9d3 with SMTP id 5a478bee46e88-389bc393320mr5478802eec.28.1796898636265;
-        Thu, 10 Dec 2026 02:30:36 -0800 (PST)
-Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm17997021eec.1.2026.12.10.02.30.31
+        bh=oF5fPyP907yYOR3mSbLI8fs240bF05ypIkDnZnVwbnw=;
+        b=rIlsQ5g1t9b6szXYF3Be4FdJWl58gXj3WNI2SDXAEkZWOBP1X/2gtC7MGK6M8HoW2G
+         sF6i5yjifGGVUfZu7KHT/GuCHcjnQrYvIyWc2NT24ve0wqJth9CHcCxuFFaiPAOWzgl/
+         QDCsD1XWCRjWq2GInwS6HIcD40fOSBCP/tEUpdMptJ+ZRCnN0XaeDT6mvT8Vzv3OmNbq
+         HAqN59ot1zn+YWWEDLDzr1a5NKusc5SOz1bAjHdxGb9vi3N/hoUa5KJ76mQc5HIEMRLq
+         8kQm5HXzI3xW7b2I3Cgul9ypJEdkZCDovGDQE2xXo9BQNcslRY95W5CHYSlkhNFZtRKu
+         QeyA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796898686; x=1797503486;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oF5fPyP907yYOR3mSbLI8fs240bF05ypIkDnZnVwbnw=;
+        b=uNhFqAYBf1vXYuJRX3X8DX/EVt9/D+0vDx8cGOgIr5HFNwdnse4cPeeSApQr4kFThJ
+         nPnArUcpqehvDqMeiCXmlCH0qDLtve3t4WdDM60lB1aImqfZFZZt7jcb8jBgg/uL7L2u
+         vcI9WHq0zSJCsYJ1EO3oPR+PTzRkDmgsJgy584DxDO5TaqRrRg3Itfc/zZvAsnA6NKiF
+         YnkgFXi2hO0KbT5py14ct3u5fjggdIfDPXvTiECl3qVRUIIUrmLhmZ22BTAe0M+mFvqF
+         G8ikSoe4QQNSo82ZRarqGBaskerAYWBBmlH/9RuX94chAceyqN/OEk4L4wBZfd1dZTsW
+         i/nw==
+X-Gm-Message-State: AB4q+uEU2SKdafzQFKKRUyMeYN0mIBWjJwr4PnWK4uEuUYddAs8VCDwr
+	SKbNUdXBLB+5n+u4fhgdSfzp4z0mPg3n2o9E7bTrEz1LaxyXg35+/dHZMkFD6re4
+X-Gm-Gg: AZFdTZfNibEREifxcNZ0FN78QJ/E8Ju9qAFwnxzSj0bGN3w34t5CBnE9chGlQpCoNDd
+	hhLKTNdFLwam7geJ+SLeohmc/B5c2bqUjDDRf61kXTalEcS76YIWJiwkjUMaT9H4b0yx4rT0Zyq
+	reXmUde5iB1KiqEG5zehra7BI8rCpcdxH8f+fyujT1oWHqjkPlXt8ARaM15CoEwdNrTghLfGLRk
+	dYhzPWOOjfRcqbuR+CGV4iZZs1l/WyLbbI+h6/zjeqWa2AoFMCTYnrbydQhH9hjdWUnOvH21XjP
+	OsyvvG3svluKOM/25ehFOhwhvZ7MVfSC0cFjGFyd/qIBKqf3lvjaJAZ7Tu6atSHMeve6jhAoDe/
+	LKfA9zdJEpmutg8zhpNbmc+FDJCF929btFF4Dv/60ET2TbsmZ+6S44z8CDu2B/kQoekjsLCJMTp
+	yGqKKjGBOebfZF4LsFvT5iv/GnecyvSjLdGmeaxdZOlWPPkOSr6R32aq2K3mMeYJzO2AywOGVkE
+	XFzcX+T7n/aX0NX6iBpIIHn0CbX/YrOh486a7WQ/Uvyf0Pbtf++gjwh78SsLLwhY0ztMbjOUm4f
+	7HyRiJLFxaoFKZtnooRLcoY1MPbh8fgrgKwZwuzpjjlv3jh7OwsDD6BxrdEQKUYcLaORXEUWNDx
+	4kuXTUPLpMjVYwXfMJsDCXC2EWYmtTwgsjoeBrnh9Nb1JZE45zdbEyVwYHgJRQ7jcVMnencQApo
+	vLm3uWvUnexgtiv1HlX/dRGbPF4YWwDvfwb1Q7xg==
+X-Received: by 2002:a05:6000:460b:b0:4a4:ee9f:a3d9 with SMTP id ffacd0b85a97d-4e04b4a36a7mr9124210f8f.16.1796898685867;
+        Thu, 10 Dec 2026 02:31:25 -0800 (PST)
+Received: from Ziliani-arch.liftingitalia.local (mail.liftingitalia.com. [151.10.27.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e028a4800csm13392401f8f.31.2026.12.10.02.31.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 02:30:35 -0800 (PST)
-From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>
-Cc: linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Subject: [PATCH v2] dt-bindings: i2c: i2c-cbus-gpio: Convert to DT schema
-Date: Thu, 10 Dec 2026 16:00:20 +0530
-Message-ID: <20261210103020.539494-1-ankitkhushwaha.linux@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        Thu, 10 Dec 2026 02:31:25 -0800 (PST)
+From: Marco Ziliani <rylos78@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/4] media: i2c: ov5693: Write format and crop changes to a powered sensor
+Date: Thu, 10 Dec 2026 11:31:24 +0100
+Message-ID: <20261210103124.807450-1-rylos78@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <add89721-bbbb-4967-9bf9-4e8e999bfaeb@oss.qualcomm.com>
+References: <add89721-bbbb-4967-9bf9-4e8e999bfaeb@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,113 +99,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Convert the Nokia CBUS GPIO controller bindings from legacy text
-format to modern dt-schema (YAML).
+Hi Hans,
 
-Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
----
-Changes in v2:
-- Fix GPIO specifier descriptions.
-- Correct DTS example formatting.
-- Link to v1: https://lore.kernel.org/linux-devicetree/20261210080256.479846-1-ankitkhushwaha.linux@gmail.com/
----
- .../devicetree/bindings/i2c/i2c-cbus-gpio.txt | 27 ----------
- .../bindings/i2c/i2c-cbus-gpio.yaml           | 52 +++++++++++++++++++
- 2 files changed, 52 insertions(+), 27 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
- create mode 100644 Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
+On Mon, 7 Dec 2026 at 20:47, Hans de Goede wrote:
+> Instead IMHO the following should be done to make this driver
+> match what other drivers do:
+>
+> 1. Remove ov5693_sensor_init() from ov5693_sensor_resume()
+>
+> 2. Instead copy the contents of ov5693_sensor_init()
+>    into ov5693_s_stream() into the if (enable) {} branch
+>    inside the mutex_lock(&ov5693->lock); block
+>    (above the __v4l2_ctrl_handler_setup() call).
+[...]
+> 3. ov5693_sensor_init() can now be fully dropped
 
-diff --git a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
-deleted file mode 100644
-index c143948b2a37..000000000000
---- a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.txt
-+++ /dev/null
-@@ -1,27 +0,0 @@
--Device tree bindings for i2c-cbus-gpio driver
--
--Required properties:
--	- compatible = "i2c-cbus-gpio";
--	- gpios: clk, dat, sel
--	- #address-cells = <1>;
--	- #size-cells = <0>;
--
--Optional properties:
--	- child nodes conforming to i2c bus binding
--
--Example:
--
--i2c@0 {
--	compatible = "i2c-cbus-gpio";
--	gpios = <&gpio 66 0 /* clk */
--		 &gpio 65 0 /* dat */
--		 &gpio 64 0 /* sel */
--		>;
--	#address-cells = <1>;
--	#size-cells = <0>;
--
--	retu: retu@1 {
--		compatible = "nokia,retu";
--		reg = <0x1>;
--	};
--};
-diff --git a/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
-new file mode 100644
-index 000000000000..47fd2f872419
---- /dev/null
-+++ b/Documentation/devicetree/bindings/i2c/i2c-cbus-gpio.yaml
-@@ -0,0 +1,52 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/i2c/i2c-cbus-gpio.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Nokia CBUS GPIO controller
-+
-+maintainers:
-+  - Aaro Koskinen <aaro.koskinen@iki.fi>
-+  - Andi Shyti <andi.shyti@kernel.org>
-+
-+description:
-+  Nokia CBUS is a serial bus used in Nokia Internet Tablets to communicate
-+  with peripheral devices such as the Retu and Tahvo ASICs.
-+
-+  This binding describes the GPIO-based CBUS controller, which uses
-+  three GPIO lines for clock (CLK), data (DAT), and select (SEL) signals.
-+  The controller is exposed through the Linux I2C subsystem.
-+
-+allOf:
-+  - $ref: /schemas/i2c/i2c-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: i2c-cbus-gpio
-+
-+  gpios:
-+    items:
-+      - description: Clock (CLK) GPIO
-+      - description: Data (DAT) GPIO
-+      - description: Select (SEL) GPIO
-+
-+required:
-+  - compatible
-+  - gpios
-+  - '#address-cells'
-+  - '#size-cells'
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        compatible = "i2c-cbus-gpio";
-+        gpios = <&gpio 66 0>, /* clk */
-+                <&gpio 65 0>, /* dat */
-+                <&gpio 64 0>; /* sel */
-+
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+    };
---
-2.56.0
+Agreed, that is simpler and leaves no window where the registers can go
+stale. I'll do it that way in v4: ov5693_sensor_resume() only powers the
+sensor up, and s_stream(1) does the software reset and writes the global
+registers and the mode under the lock, before __v4l2_ctrl_handler_setup().
+ov5693_sensor_init() and the extra ov5693_enable_streaming(false) go
+away, and so do the streaming flag and the -EBUSY checks of this version.
 
+The s_ctrl path already skips the register writes unless the sensor is
+in use, and the control handler setup at stream start writes all the
+controls again after the reset, so nothing set while the sensor is
+powered but idle is lost.
+
+Regards,
+Marco
