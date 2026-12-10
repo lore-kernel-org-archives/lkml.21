@@ -1,76 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917429;
-	b=JoxRzzit+6CfXw7h/0HKF8LvdM+rnAHNKNTDcPNvHy4+oSh0u8NwvziqfthltGFVshnq
-	 VoZF6KDke0+LYQtNefY9NjXIX+4yijcGF9TrorTNDiwIPa9TdK0iYOGmitSqOglKhV9yY
-	 6fIZu+4OR7sP+ZxG3J+o6skbFs9BOqnjPojy7MQjOlVdt5f4sMMLCYmsVxmzSLvb+vbex
-	 +hltKRlZndivpDgCcHgebZ1l8Q+AtDqbkrxpn1gOUmi+cs4rbccaGW/O5yhFJvQW4lm2j
-	 BzRWzHtL+cqM2swYhR+mK6KqV0rqJhYcNWBzB6BqLntx/IGruGj0vWbM60HScovGVVw==
+	t=1796917458;
+	b=eNdMEXejuy4168UYHTaCcNVIG5GKpM5fnHfoXsyVs9h+34sriGji5Ntb9mRl4jzDXBwx
+	 Ta4mHLBQOsALi999B/PSICVYxRhHgzuFaIwjr3z2Z9SGRhhPG1Ghw4ZLJDhzgQsMiNyKj
+	 D7vwmdtpMU4GLeNXzjQUx0GYfzZ35nX31LYqk5/IoxMDYdvf0+0JgWvyB0TMp1Cmc77RB
+	 X9t8wMkMbBTOrfCssYDJc/pZH+DIV7vqccDm5yDCvDXvMCBPPkpg8rZpXEztlFjVNubYm
+	 6BTTkVSci/lRLh/JmtWsOFzp5S/ksHR7+G0TzEcwofVZP7CBS8fU36sz6+Bgn7nHUcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917429;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=d6Pi9LLj3tJQdD/mqVZXiVKQ6l8Wa0dXDI0DLWuyAZg=;
-	b=pA2MnRVjlIEjk5Qwxb/DdjJIOfBQ3IHLN9RjNxmP/Ys1QAfg8ue5kcSVJoAcGCaSIN/k
-	 I6MrTozML5rpIycBKQbm/qKyABrothPkVm9g9EPZOk5xaYJUTjEjvZcR9g+hmt4bCzU7x
-	 4UZ+X1Fujn2duL4mOtERWyXLqiC4oz4WaucZy3fN2vKbJTs0XqDzs9EQ2Z7lMaC8XjveR
-	 R6NwYJFouYapJJl6nI8PXwFlMoAS+o08lQNnsfFLA9pOk93O+g6HQ4HJWMrVZAKVgDCU1
-	 qQRrPmF1BI5qvbmN1/gy9Cut7WFos0Ei2AttOV7C98J/TUljuLqncnIztQUKc5JRt9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917458;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
+	b=AF7M39rPDmPOa5NI6D6LQoHR/iWwiXOaDIaPnSeswDBlQs63FWnO3n9yUjouenVTPK9S
+	 VQkDLAjajI4eUWTV+YNiPrEml+zVzKyY3hgyQL+hpliOCxEAJNAdyEykB676n4OvgAybE
+	 ko+OOo3DczKqy1OGnLgYv2codxWFjaYxaSKn/Vp/F23BVL9IJIFrIURgTGNEZaHZSxssS
+	 qlGgB9nSoRgKM5u8CH5R055WMXKPRFGKSG8ctPDvat6zT2jmOAr8BVq8AWyWLBYqHPhhc
+	 SrHqVBkWJhBL2c+IdVzyiu2J1Oj7y0dAQF9CtnH8cjeWs0ZC8XA94zt9TZWBWw0cxQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MqNAZN3M;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O24EQcMs;
+	arc=none smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B77606A33A;
-	Thu, 10 Dec 2026 15:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B77606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91F1606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91F1606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MqNAZN3M
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=O24EQcMs
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-9497a167a6aso122424785a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:44:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796917429; x=1828453429;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=d6Pi9LLj3tJQdD/mqVZXiVKQ6l8Wa0dXDI0DLWuyAZg=;
-  b=MqNAZN3MiWF18cPrpTP01LVzOohfVwR1uQuZDnfyG1jg4sDC+X2ZSTRk
-   o0dY8PDHK07Peu0Y+l/G3UOkpKsXg0YbzHKvmZqH3OH4kZXhO71euzE4i
-   DEIVxD5sojfCQwNb/bMLkt/EMCvxOkpWjN9qAD4RQhG2MmH8uc0hhH7GP
-   riVgPmfRlJ8K+8HjRtt7TNkoFEfVk/crbmE4CoMb0aWmWtTbOJmywqaUO
-   821TDYGSHUrMJQeBvMlWwl+es84EtgaaGmgMQT23wuF5UKFupEINSjO5I
-   U368ungxS77lZwpl8+OVHjnzbgDdw1+3GtzHJULJmcLnS5DO0Gq8V+sks
-   A==;
-X-CSE-ConnectionGUID: 03IESo3xTvyYMf0Ht52Ofg==
-X-CSE-MsgGUID: e3vUK3gTQJSjoQEXQmpJfw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5813147"
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5813147"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:43:48 -0800
-X-CSE-ConnectionGUID: D6CBfRBlRvO2ikkGVBQeNg==
-X-CSE-MsgGUID: VFUVfY3zSmS2blv5VuGF+w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="15643264"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:43:46 -0800
-Date: Thu, 10 Dec 2026 17:43:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Rui Wang <wr574332525@163.com>
-Cc: ilpo.jarvinen@linux.intel.com, gregkh@linuxfoundation.org,
-	jirislaby@kernel.org, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] serial: 8250_dw: Handle fractional divisor rounding
- carry
-Message-ID: <axrIr1ESIQmVjWMW@ashevche-desk.local>
-References: <20261210113646.418-1-wr574332525@163.com>
+        d=ziepe.ca; s=google; t=1796917457; x=1797522257; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
+        b=O24EQcMs9PZlY77kyFJa0ejtJibTdW0gIYII9ewiHEy5ZX1omjn73ZheNSrcq4x3Zl
+         khTzzbWJOOLeMN4M/JapLILWjLJCrVLuRouJZ83oEOuWHfh25jx1WyL8fKr4Ef6et+RZ
+         L8Tk4KV6e2cSxfKXemg5wZtFAH1cVWm/a0UTLUOYGPbCJqiZEuX9NUSWKB+GvqO2oR/l
+         LHkJrEA6wR7uFQiluhF/4iPSxusqvpEbqmV6a9Y84cDK+RletWYFcgApHcc3FS8HJqrb
+         Y1N4dYxfsfRgaA6P85bd1lXLLsny+oOHBNqbhAWPNPUoBhrXUqM5Y693HR0AhLuRHxNS
+         3k+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796917457; x=1797522257;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fs8EY3+yLEY6gGzEpd4xpgxKlgcfYSkffWBZmccRW8M=;
+        b=k/6Evt6jtPbqmC4VRDRcPhEziCLr2SDfv2cZiJItQs5wP0z1emuaUT04s9xX59nudM
+         qc1S0+BgntlD1vNZm8aqqxdiLGU7AV2wNbr1+7h3qKRsydtOsvj9JWbGDbCgca+sYmfw
+         LjUqdscyjLOFK9IURhDlmnhsmAXGmd6zj0RLKC6uvh+DOuBNUYNMIqvc7IDUCEFR6pg2
+         6UdreQfZaBCL4IlnZ0AyLCTAa2TKy3OKigqis8LkTqIPj5LvvOukKoPMMzAsFRILvZct
+         wbZv/MQjHamfMucqZf1L8FvVPISLgH1s7Ukl8T08ARrmW3VURZsl6hK54kOk93GUpLie
+         uCZg==
+X-Forwarded-Encrypted: i=1; AL+hErFXssZVS535P+woCf53dOAQ2JCLEMujZAsXJeKJFpWD4zR8XaJlzNooBhGj8odCOW0uNUz+37bu62+t+ag=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HMvRsWxDXKt0pxldaGYd8vHpvc12tr/ZE+sWw0LqMdbrssiWt
+	VOEciSsIYjsOU2TgO7XoVP/udU9fI9ekh2dMRx3H1kfz1J2ppqqKKCPnUclx48vQj4s=
+X-Gm-Gg: AZFdTZe+d5LScXbFHUaUpu2AsQ1VOWUmRlVLyk0uLALmGA2gYdK4AGZ9vwQZgQKJ2h4
+	osdnEzb5nBNDDB4XadhalaObyCswnWFLIYAZLcUu0PC81686+8lGgh91Tpm7pkyDrj3PRddWgqU
+	L4SIn48uz/UWXF3uCt9KtemHgRnbcYLmDx8YUVS40O8HDd5pdVRAi4aWPzSUEYq8KgYPM3kEg/u
+	MQYl7A6lJ+GMXqWPOAV1B3l4jB+yARGVBYAWu5dCPv8FFmwqIMOgmshEC4iLA4eeFaBjs4tf8E5
+	bNct3QeLfo7X3Flc7Cqvz1EM7urBcXPdcGGXQSPYGAigdRK7TCBrI98SmatFd+PvUYT2jK+7rd9
+	fF3BFy74eciSqQYAgTx/HnNSC03BknjXfHgqXbRc3kDACyVRTvlXJxFHjKC4DHYwRJb61vKP3aS
+	WgxUsraERCbuNeX9oepN6ONsBvoe461hSrglD4O2vRcL7iCjk8jRqVi4kbTzhPNwVzVfKQmmUnG
+	u2Rd+cTZWUXd7wXrBm6Z1rql2cm2RDcJG0gb13UUWPzv4F7VyUk0Da9nEU1PdX14S6O5JRqxVYm
+	GELNUxHCGSOTstThufzyEw1YmrpC0XyMGMIHa8MeDhr3+pq2M4ovUXsHGCFeeVQQ8JtDj2amjNK
+	J+IH/HFVTTQ==
+X-Received: by 2002:a05:620a:1b9b:b0:949:70c5:c0ce with SMTP id af79cd13be357-94ad2dfe83emr500251085a.19.1796917456830;
+        Thu, 10 Dec 2026 07:44:16 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43fb515sm463667485a.14.2026.12.10.07.44.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:44:16 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xbgJb-0000000AF5A-2GVK;
+	Thu, 10 Dec 2026 11:44:15 -0400
+Date: Thu, 10 Dec 2026 11:44:15 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: mkalderon@marvell.com, leon@kernel.org, ariel.elior@marvell.com,
+	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+	ram.amrani@cavium.com, rajesh.borundia@cavium.com,
+	dledford@redhat.com
+Subject: Re: [PATCH] RDMA/qedr: Fix potential double free during PBL
+ allocation
+Message-ID: <20261210154415.GC1855835@ziepe.ca>
+References: <20261210151728.429266-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,61 +106,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210113646.418-1-wr574332525@163.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261210151728.429266-1-liguangshuo@mail.sdu.edu.cn>
 
-On Thu, Dec 10, 2026 at 07:36:46PM +0800, Rui Wang wrote:
-> Rounding can produce a fractional divisor of 2^dlf_size, which does not
-> fit DLF. For example, a 14740000 Hz clock at 921600 baud with a 6-bit
-> DLF produces quot = 0 and frac = 64. Only the low six bits of 64 are
-> stored, so DLF becomes zero. With DLL/DLH also zero, the baud generator
-> is disabled and serial communication stops.
+On Thu, Dec 10, 2026 at 11:17:28PM +0800, Guangshuo Li wrote:
+> A failed PBL page allocation frees earlier pages explicitly and then
+> calls qedr_free_pbl(), which frees those same non-NULL entries again.
+> 
+> Use only the common cleanup, which already skips unallocated entries.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: a7efd7773e31 ("qedr: Add support for PD,PKEY and CQ verbs")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/infiniband/hw/qedr/verbs.c | 4 ----
+>  1 file changed, 4 deletions(-)
 
-No, just explain the condition what will lead to this, id est the reminder
-of the division by base_baud can be bigger than half of the denominator
-and hence the close rounding saturates the result up to the 1, which is
-outside of the limits for fractional piece of the respective HW register.
+Lee beat you too it:
 
-(Something like that using more or less plain English.)
+commit 4b3d0b1d36e7a56e6fe2275b3f282e9462cad0d2
+Author: Lee Jones <lee@kernel.org>
+Date:   Mon Dec 7 11:51:05 2026 +0000
 
-> Carry into the integer part and saturate at the largest representable
-> divisor to avoid overflowing the 16-bit DLL/DLH latch.
-
-...
-
->  	quot = p->uartclk / base_baud;
->  	rem = p->uartclk % base_baud;
-> +
-> +	/*
-> +	 * Rounding can produce 2^dlf_size, e.g. 64 for a 6-bit DLF.
-> +	 * Only the low dlf_size bits are stored, so this would become zero.
-> +	 * Carry the extra bit into the integer divisor instead.
-> +	 */
->  	*frac = DIV_ROUND_CLOSEST(rem << d->dlf_size, base_baud);
-> +	if (*frac == BIT(d->dlf_size)) {
-> +		*frac = 0;
-> +		quot++;
-
-This should embed the below check, no? Or do you expect that quot
-can overflow even before this increment?
-
-> +	}
-> +
-> +	/*
-> +	 * DLL/DLH hold 16 bits, so a divisor of 0x10000 would become zero.
-
-Does it stand for all variants of DW 8250 IP?
-
-> +	 * Clamp both parts to the largest supported divisor.
-> +	 */
-> +	if (quot > UART_DIV_MAX) {
-> +		quot = UART_DIV_MAX;
-> +		*frac = BIT(d->dlf_size) - 1;
-> +	}
-
--- 
-With Best Regards,
-Andy Shevchenko
+    RDMA/qedr: Fix double dma_free_coherent() in qedr_alloc_pbl_tbl()
+    
+    On DMA allocation failure in qedr_alloc_pbl_tbl(), the error path frees
+    each already-allocated PBL page without clearing pbl_table[i].va and
+    then calls qedr_free_pbl(), which frees every non-NULL pbl_table[i].va
+    entry a second time.
 
 
+Jason
