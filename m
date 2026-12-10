@@ -1,126 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931319;
-	b=1C2BKE3oJEOEJqzynADIgnHQt8l/U2meLqxyjTColtFqgUWoLfM5hrs08/fj8XDPXXls
-	 GWEfRMF5D0RxGGW9ctwFnLZaJNKhLLlg/WhOnctnHZYxGI+1rDpX2yQbSd+g+zIgR/rWP
-	 iB+0qRP0O9Qn+VqcKTHZ/egPgkGSGylXTDPuUIvPTuzNa6UHy9OxlhjTU1mDr/LZzaDzh
-	 DN/w7FN1xObzv0NZEaWiK8z8yRRZzDeEI6z+836EGj1qd9XOp1fORIpSsQEgG7J1uCTRy
-	 L1Hj0V/q/ahch3Z4Mfy49dcAOCbMAMXOGdDrLuhW8IComjAL5o4mAcDUx8HatASurfg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931319;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=;
-	b=FEc0YWJ2XfJWnFPVrrUCiLB+Y/NpqP7Evq0mvlUZ4uVvIhkDl1Y5vRjQbmWilypDlSWS
-	 uYNJHYqIk90LXhSj4N0Dhg0QNNRAYYdLY8bBCFUI2laUyTNqdSJnGbHNyNOIYSZCPiFzt
-	 j7nkq08jpQNNKYbdBf2zKc3uGk5JKREUZVzBpUQZOPcUlMaxQxGqrIV6UJu0BH6a5uF+Z
-	 VDhL1QVUfm/RDGOJ47pu4tXFVrw7deqnlga6z44mFzbqnmehnyPuUEGZyvlD8V3+PdjRc
-	 hqmgMmUwc+J1foN7ACXql7NwIKB7KXpfyVXjFTZLFSfBLTCh55tQXMahrQaTn/CmaOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UsIZ0SbV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="TY/hlepZ";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796931359;
+	b=kWS7xFxZQvJfogKvNiaztVhGIw6VyuOZTwYJMOYXRcjOtD5XDiJOZ2Tzu0zTBn+ky8A9
+	 cH4TpJKU64FdwTS+mzlZ5k7Pchm69JHmXXopsLgz8cqYC6alHNrOx0e/cAs6dkx6VPiJh
+	 dDVuN5PgRBJId8QPwi2o4ul3S1+1AhHsvZB+p1PecezdAgsf8fvEtgXGM50NdhBza3ySq
+	 vAq9OVGK7Qs8JbgpCp5DHu42kRg3gi4Zo5ZZ1sc3zjcpNNfoX2aNVqkUnPpmCmXmRShCh
+	 nitkAlR4KoamyE7TIPLfhPGxnM2PGVNR1ngDkgkj3bXihHX2R/4fSCsduVDaiEdKJHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796931359;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=EMN3VKKAh822wXGlZWfDLeYf3469kOCPnuThtXIpVHg=;
+	b=XWg3kVPIgXbqEC6UjXjUCr4k2ckp8LUiKdynnBBF//IeKRQ8mImOkVHp3OSUOCF8KBiq
+	 iJbXzRGZhm0scLgXmIKjUvfo0cwqqaK5wSZX8SNvUpOXP+0knepIa0Atgv1PGn/NS9/Ua
+	 OY25+MOVTsFCD35u+0tM0keby5SpcryQtUxAo+cPMEv9n2nAP7fknxE1Q6CXO4OEQN2VZ
+	 LxBqReGbpvhgemqIIUWHjDaUSWNGoScMid6XS/zUs6msEFtX76F7QFHrmv8KDSNwM9aIn
+	 wgC/r+keITWSraefwmAMlf7zBWDQv4y8RRef7+uu1yELhzxpX077k47kHU3hhMyCFUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="J2Q0YH/5";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.68
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012068.outbound.protection.outlook.com [52.101.43.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82730606A31D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:35:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82730606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097CF606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 097CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UsIZ0SbV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TY/hlepZ
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAH0KAX4012926
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:35:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=; b=UsIZ0SbVGGobSHEW
-	xfuSdGDBqcWGwxHnt7dqKymkUNvLRa7UdgF/Llid1z6BPIEIkhJvPgCo3fZfXV+l
-	Vo/yTt6yUSb4g5mPO/W1bJQcBe67nS4L3NLvRxT37z0c8OM7d/CB51KeKu6+2Zud
-	pJl1BvGoNUDLjaJ8BLLMuoA8JKKhxtj2U+YCcpof5yXTgpTTnVABcEuWMwcP7Q+S
-	7NyFPJfnuNJQ4QW0vMTwhDn8BOyAQNcbXXS4jl1w3u4K9hzeUBq5vFrTPK0jHQpb
-	QJIGwdAATEPzocoeYoaKmEFhhmNrbdGziWrJkJTX6uvGu++V4sIoyv2+dcis9YjF
-	lr3qcg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfpjebfeg-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 19:35:17 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b45655b428so157736a91.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:35:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796931317; x=1797536117; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=;
-        b=TY/hlepZo0aK8EEMmDGrIY2GCxL4Bpow2qWnPQwgc8l5DPX+bu+a8vw7XA+slqOetf
-         HsizxRlOaDsYn7EfqeDvzoJ0aoUhG9rhjaCXzO+Yx7sbj0jdH7WrOvSiwumAk+7FFFZd
-         yllsTXegD4kCqo3UvIVT2Al2VEsAlN1cayk5mm4sO++bfEZXom3yDolBbzAiKmKhqb+y
-         I0W5ByTq/FTXe1QimKezDcqWQTJF5w7gozbNDz8dKtAWYCZTenlsz9ix1Yn6uhWmTfbd
-         n5rF/gHuaiCHHRTE4N/CIwgjitMrYE4t5F78fvffSOO9zoeapLjbEnDRM7I7Qdke4OF0
-         gsVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931317; x=1797536117;
-        h=content-transfer-encoding:content-type:mime-version:organization
-         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cXgg3rf9HxNaD6dniZQ8V21gXJGh4CUAUi9ECTIM0Mo=;
-        b=peb1rbx801TwjLb8u9FiemUnGuua2dcf9BUipVlW7+MYuDdG6aHsoZZtiJYCzwfgxx
-         N1AFVOx0EZ6e3I1/b2Yv50Ofz6uglH0Vt6Rc/uxnt6cS2wH03JYkKLzOq4fWpVIR7L0x
-         V8cIhFuxfpESAYlptFNyx26HGtCF/pZE8t3wy9aGORwm99pfJGSsbkjR6Zw2fITx16DF
-         b6EOdYBAsvwgtfswUNUDEgj3A0MxXsxpLlI+7rffFvI8nR8VkPtvLkAZW7Og+JcHCuOv
-         XeHxm19eLMFDhQkqAaed9G0/txmqBmt5JpgnuLv3ANsWfMFErWiXKT2760e+8JgQ3rjm
-         u57w==
-X-Forwarded-Encrypted: i=1; AL+hErFRefJiRb2U3VAToC+y4p+uEWFRnOCmatN0vuNREt3VvYbI2WxhAdtn3RzpNNKzFxhaBhZXPrOpKmOXg4I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1HqrhcG+WysDKeqTh7Oe4Vg/Bbbe0Su0Ojg7tGqTyFyd7DhG/
-	F/Bn09EsgOGDK2920X8HkvWsQPoZqxUjJaX2dSX/X+PSU7Gw1+CWODhi5io1njNHLmdDEH2BvQp
-	bDa94SQ04mvGlCzf8d0BnejA9GfkrADEspgJkUzxLxkQV1dzMwG+maggJreB4Aq0WJ2E=
-X-Gm-Gg: AZFdTZc2qRZxCsKRvepVGENFL5Jf293E1MM4YZnVAhq62kqu8hGjxK1b3poQzW/o/RC
-	eEd8wCMgMRMGRW2MMZdoOJB+PpuoeBxUVjS79O8nt1sE8OBsZ1UNps0pghMvloDSom55o5MZrxM
-	B0pbU0IVs6vcQa3EtxuEje/iR27LNmFgZtVvECCis7O7EWHx52wuqme63FJ/l2OksB232fkOZGM
-	GVuBFhGcC1zjqQpRDfPa5t9QIc3LHKHZJROb5B8BGmsKn0CGDzXLP0tLtkbFaiUfx4dLpfHpp/h
-	Dw6mIda0s670VjXmiGOd2KkP5YFpKJ5gV1o+AD2my0xtRp8Oad3CVXh1N0P31XGZsMbsGAaMqyp
-	gH7rh5mQwWJQ6VDzih65xjgp8634kru1lQMAHpXmtkycvGOivSf4K/cZK1PDLpFK1Vg7IomnDcg
-	==
-X-Received: by 2002:a17:90b:2f8c:b0:3b8:a704:782d with SMTP id 98e67ed59e1d1-3b8ba801ca2mr74587a91.34.1796931316970;
-        Thu, 10 Dec 2026 11:35:16 -0800 (PST)
-X-Received: by 2002:a17:90b:2f8c:b0:3b8:a704:782d with SMTP id 98e67ed59e1d1-3b8ba801ca2mr74562a91.34.1796931316463;
-        Thu, 10 Dec 2026 11:35:16 -0800 (PST)
-Received: from localhost ([50.35.35.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bbf3ad9dsm51785a91.1.2026.12.10.11.35.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:35:16 -0800 (PST)
-Date: Thu, 10 Dec 2026 11:35:12 -0800
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-To: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Cc: sudeep.holla@kernel.org, cristian.marussi@arm.com, james.morse@arm.com,
-        ben.horgan@arm.com, andre.przywara@arm.com, robh@kernel.org,
-        krzk+dt@kernel.org, conor+dt@kernel.org, reinette.chatre@intel.com,
-        fenghuay@nvidia.com, arm-scmi@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org, trilok.soni@oss.qualcomm.com,
-        aiqun.yu@oss.qualcomm.com, yin.li@oss.qualcomm.com
-Subject: Re: [RFC PATCH 4/4] arm_mpam: Add MPAM-Fb over SCMI transport
-Message-ID: <20261210113512.000038bd@oss.qualcomm.com>
-In-Reply-To: <20261210113420.128-5-huang.yiwei@oss.qualcomm.com>
-References: <20261210113420.128-1-huang.yiwei@oss.qualcomm.com>
-	<20261210113420.128-5-huang.yiwei@oss.qualcomm.com>
-Organization: Qualcomm
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=J2Q0YH/5
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VkSq+dNQOHUql15RjRUAwPQHL9CNtXU5uTBMC9Y/pyb/wVl6uULcLc2RVAPNpQ1nNf+hdr89m+0nrHF36PbH5e2vVaYSdAozLIAjYetBWS5f7cawq+Qx2P4752wdRPhPmt5o46dCGP40a8d0dtICaLjMTW1GXt05YQfw3vqyUbdt4mUD64T9HPrUqV0R5w+/4kvC99rwxAkDU4OF019+y40Ur4kHAxWy4EZhX98XBpPm6b4il/vqMM/htddltmpPHFG81B2fd0oW99kZbVCMrlLZeoZOKT/8EkVdXjnpzQYcyw9+rXe6o6zrJrvfexat98QUmqK8YgS3e/Vjp6LLpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EMN3VKKAh822wXGlZWfDLeYf3469kOCPnuThtXIpVHg=;
+ b=xxEfwebqQdK18jEzyWsJs++hNC1iAUeayFnIr9/uVCdlcodK8PKbYh2Ht/5e/wTTymzNiqr+71SUqn+vz6WS/2JRp9m+n+Iu5zZ86w/330cptn3o6Q9FFnCSVrskeW+tmMoxUIQ0nkRW5MENSOxKC92ZVrogy1B9YmIUKBykse6e9Aj/hCPSDxnGFJg41KcmZ1jiP+7+YaSW0no8m+KUvisXO85rcHWP90zRrAJrHQEVFDo6lRpxaT1R2E4LL5bfgjPFOca3Ra0zvs3sY/MznUZenaJaKgzC8LZIbvbrkcl+W69kM5TTMMZmcVRr1JDPl6PZRCZYOWnDWY9qfCWIVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EMN3VKKAh822wXGlZWfDLeYf3469kOCPnuThtXIpVHg=;
+ b=J2Q0YH/5CaJWgdX0vsZfl3xeNL5PInlDyoePsnUPNKgECsr8wQRBC0hBW6HCfYwviNI2PTLkKsS19VNrSLGgT9n/FO5OVOJNxwrNnhr+nGI8w/uGitbPxa6JbgQxiV6qucAAdOXpsKTUe+8Ic57dp8KtxxBXhfHaYQhFeO1/r8k=
+Received: from BN0PR02CA0032.namprd02.prod.outlook.com (2603:10b6:408:e5::7)
+ by DS0PR12MB7745.namprd12.prod.outlook.com (2603:10b6:8:13c::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Thu, 10 Dec
+ 2026 19:35:55 +0000
+Received: from IA0PEPF00000040.namprd04.prod.outlook.com
+ (2603:10b6:408:e5:cafe::a7) by BN0PR02CA0032.outlook.office365.com
+ (2603:10b6:408:e5::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
+ 10 Dec 2026 19:35:55 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ IA0PEPF00000040.mail.protection.outlook.com (10.167.249.168) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 19:35:55 +0000
+Received: from [127.0.1.1] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
+ 2026 13:35:53 -0600
+From: Mario Limonciello <mario.limonciello@amd.com>
+Date: Thu, 10 Dec 2026 13:35:42 -0600
+Subject: [PATCH v3 1/7] drm/sysfs: add a dev_type attribute
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,108 +99,227 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=EdJd0/mC c=1 sm=1 tr=0 ts=6b1afef5 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=70Y_GNq2Di-EjvuNyF0A:9 a=CjuIK1q_8ugA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: wLY_YBPe1ErmF1-G7O4S2vpqifjwDrCJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfXwdZw1g5R3OwT
- GJ5syWB422pFvyhbsJlA114iAgcZjRLgGWLxfYndKZ+W1osR98VFdkY7H0g1nQ5drUpoc6uu1Jc
- xUL+NpwunHXFfhD39yUr9s/OeFV6lVLMfG3gEUZk5xZy1AY+JMFErol/A76x7Wwlhpvg3QRIm76
- im8o8rVGfLXdxJihC1LFmhcehxirXFCsKpwENXJLR7URpfbhYJaOraEeQ9cAg3Egf7vsjJ0BKZz
- WU0/7Sxp+8fFH2z6vB2yCVEHM+t7yrd+E10Mzx3P0oLspPixy6LhLp0pA+IEZqYMoxMauOvVO1i
- MH423Kc2UiFdfF0dwyZcTWQnIpejmRpgVeBPtnuWxjbCKzrbinL9avZFoTjncl4URCCZ6NIqnZ2
- guT2XDzuagAHeenSzJtA0JoAm09E1w0KLqR413VBIyiFkge3qSu2xI6YQ6yFq/wPJbwhknBLSdU
- 6XBR0WTsx3/2F4VxgLA==
-X-Proofpoint-GUID: wLY_YBPe1ErmF1-G7O4S2vpqifjwDrCJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3NyBTYWx0ZWRfXzOMB7oxNpmzn
- p+7Rj/sm2TTJwgQiwyK3KAU/S5YE7PxGvuuTT3jFwkEVZORHGEeVueXBNrpIl5zXT4t5zuuWSB5
- ANW68+riPCwa28gmwoLFm/Mo+aXSuN8=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 bulkscore=0 malwarescore=0 adultscore=0
- priorityscore=1501 suspectscore=0 phishscore=0 impostorscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100077
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-ID: <20261210-amd-staging-drm-next-v3-1-455f9141ea0b@amd.com>
+References: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
+In-Reply-To: <20261210-amd-staging-drm-next-v3-0-455f9141ea0b@amd.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Alex Deucher
+	<alexander.deucher@amd.com>, =?utf-8?q?Christian_K=C3=B6nig?=
+	<christian.koenig@amd.com>, Jani Nikula <jani.nikula@linux.intel.com>,
+	"Joonas Lahtinen" <joonas.lahtinen@linux.intel.com>, Rodrigo Vivi
+	<rodrigo.vivi@intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, "Matthew
+ Brost" <matthew.brost@intel.com>, =?utf-8?q?Thomas_Hellstr=C3=B6m?=
+	<thomas.hellstrom@linux.intel.com>, Lyude Paul <lyude@redhat.com>, "Danilo
+ Krummrich" <dakr@kernel.org>, Min Ma <mamin506@gmail.com>, Lizhi Hou
+	<lizhi.hou@amd.com>, Oded Gabbay <ogabbay@kernel.org>
+CC: <amd-gfx@lists.freedesktop.org>, Mario Limonciello
+	<mario.limonciello@amd.com>, <linux-kernel@vger.kernel.org>,
+	<dri-devel@lists.freedesktop.org>, <intel-gfx@lists.freedesktop.org>,
+	<intel-xe@lists.freedesktop.org>, <nouveau@lists.freedesktop.org>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000040:EE_|DS0PR12MB7745:EE_
+X-MS-Office365-Filtering-Correlation-Id: af91f168-718e-4def-30e1-08df56f4cec3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|82310400026|376014|7416014|36860700016|261021121427099003|261102123227099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261028144727099003|10067099003|56012099006|5023799004|11063799006|6133799003|18002099003|22082099003|921020;
+X-Microsoft-Antispam-Message-Info:
+	21AFMU5D7CnnLVJwkeQBucTDU786gy8AmqHaqi+Y4BBv/wYjV+lzSXnXM+PaIrjLSCf5lggNqY7lXN/ZR/22748YgXUPWGM5xzxeUcDr7pxyg0u/hswpfV/nTkNdziSWQlaCKpsS4cipkXlnS2U79lp0p0W0GmNd8fkcNH+Dsr1DzwNMBnyEKcTrgWTI56IxJTjk8PaXcz/fj2+ad/VAal9jNLYI0HoSype9waOc1K4zqc9YW5eaCf5sAfgU+YZGuBB/xoMA0xhUVsVCFEsEYhd9fWfheuJzyWk6VCAOccuBo4rMYtTRarqYEJ1MblZAnIt/Et7i9bCXrIlA2ZDeIJ9UPP6GnoNavczk6btNzmZHaHzkE/biw4d5j7J7sf5aBQ+DquD/6SyoQP6JiWkW0jlX6luo0626CnrdgRLfHSQ+W+T6nExvKmyQiaplu3fOKQZPKrK52REjBIg6F7XVOWeXPXq5R6BxDgeGoMxxV9ojTkLVxEeaWYYKREFry1BrQR7PM3YDL4tTQdSPHRL8o9NaSE256bDupdAB9dpFvyaSrm0HTb6m9msQvduRnWxjxMD1kgrXRLraebna5hEw8rmo3bMf0zVqHYxCpp816gRYINowwOY0gHBkIaJ3CvdIQoVvqUwXjbclA7EXSrLD3KIsRkhdsGGLvyzHxeCfI3oVuNM2z5PV3lpNfR1aq7lNKMvT5p4ZajOxmzmsDqwWAsajuH9xrN5Q6MmgouRD5QklHW5KKWUzukMUtKwjLORy
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(82310400026)(376014)(7416014)(36860700016)(261021121427099003)(261102123227099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261028144727099003)(10067099003)(56012099006)(5023799004)(11063799006)(6133799003)(18002099003)(22082099003)(921020);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	AtPPc98w0ZC1S85qLywvikYb4S93lnBkf7TV3jXhhza0tv+aIFPtBgRYNB8bhcDkU/xDsZC9j1+2RWXsqoNet6s7UTp/qVlLN/UtZxt2ozX0euub1ng7STjruotKbSEy0gfhK56qzv+ZduDNvKzj4gtvk/Hb9532q3GihjbbGkeWH51PiwVBNdJTH6Xnu0lip79yO41CORqFIG2NtbRqkLammPeOMPU/qhV1c3uSvPFeYk8FfmGW6ploAEFcDisCuLK/vePqROBA5FEPzC+fvz9aDTu3My3X4xRnWwIMhgnMrnZRWKNk78gQLManNkom6uEClRLnHl2AljmCAXrvW6y2u98//V+MWcQj6/FKWZrKWIP+5cYitRM50UeWel9gBh4P91dAFEHaV16RXJO6Beer9+UDHgUIgAdHhktBc2/ZdaD2oj9VAZN4OQ2qrOMM
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 19:35:55.0347
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: af91f168-718e-4def-30e1-08df56f4cec3
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	IA0PEPF00000040.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7745
 
-On Thu, 10 Dec 2026 19:34:19 +0800
-Huang Yiwei <huang.yiwei@oss.qualcomm.com> wrote:
+Userspace has no generic way to tell whether a DRM device is a
+discrete or an integrated one.  A sysfs file can be read directly by
+scripts and udev rules, while an IOCTL needs a program to open the
+device and issue it.
 
-> Add support for MPAM-Fb MSCs whose registers are accessed through an
-> SCMI MPAM protocol instance.
-> 
-> Register an SCMI driver for the MPAM protocol and associate an MSC's
-> 'arm,mpam-fb' property with the matching SCMI instance. Defer MSC probing
-> until that instance is available, and create a device link to order MSC
-> removal before the SCMI device is removed.
-> 
-> Route register accesses for SCMI-backed MSCs through the SCMI protocol,
-> while retaining the existing PCC path for ACPI-described MSCs. Errors
-> are handled the same way as for PCC, by disabling MPAM.
-> 
-> As the MPAM driver is always built-in, MPAM-Fb over SCMI is only
-> available when the SCMI core is built-in too.
-> 
-> Signed-off-by: Huang Yiwei <huang.yiwei@oss.qualcomm.com>
-Just a few trivial things inline.
+Add a dev_type enum to struct drm_device that drivers set with
+drm_dev_set_dev_type() before registering the device.  Expose it as a
+read-only dev_type file on the card, render and accel nodes.  It reads
+"integrated" or "discrete".
 
-> diff --git a/drivers/resctrl/mpam_fb.c b/drivers/resctrl/mpam_fb.c
-> index 54834052cbde..b7aa64826077 100644
-> --- a/drivers/resctrl/mpam_fb.c
-> +++ b/drivers/resctrl/mpam_fb.c
+The file is only present when a driver sets the type, so a driver that
+has not been converted does not report a wrong answer.
 
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Acked-by: Christian König <christian.koenig@amd.com>
 
-> +
-> +static int mpam_fb_send_request(struct mpam_msc *msc, u16 reg, u32 *result,
-> +				int mpam_fb_command)
-> +{
-> +	if (msc->iface == MPAM_IFACE_SCMI)
+---
+v3: renamed gpu_type to dev_type, added drm_dev_set_dev_type(), and
+exposed the file on accel nodes.
+---
+ Documentation/ABI/testing/sysfs-class-drm | 10 +++++++
+ drivers/gpu/drm/drm_sysfs.c               | 44 +++++++++++++++++++++++++++++++
+ include/drm/drm_device.h                  | 40 ++++++++++++++++++++++++++++
+ 3 files changed, 94 insertions(+)
 
-I'd do this as a switch. Maybe we will get more transports in future
-and in general there is nothing special about SCMI vs PCC to have
-one out of line and one inline.
+diff --git a/Documentation/ABI/testing/sysfs-class-drm b/Documentation/ABI/testing/sysfs-class-drm
+index d23fed5e29a74..bea111a059c87 100644
+--- a/Documentation/ABI/testing/sysfs-class-drm
++++ b/Documentation/ABI/testing/sysfs-class-drm
+@@ -6,3 +6,13 @@ Description:
+ 		used to display the boot sequence.  If a display connected to
+ 		the device was used to display the boot sequence the file will
+ 		be present and contain "1".
++
++What:		/sys/class/drm/.../dev_type
++What:		/sys/class/accel/.../dev_type
++Date:		December 2026
++Contact:	Linux DRI developers <dri-devel@vger.kernel.org>
++Description:
++		This file indicates whether the device is an integrated or a
++		discrete device.  It contains "integrated" or "discrete".  The
++		file is not present if the driver does not report the device
++		type.
+diff --git a/drivers/gpu/drm/drm_sysfs.c b/drivers/gpu/drm/drm_sysfs.c
+index 7b16d32b6ff65..d2004997bbcb0 100644
+--- a/drivers/gpu/drm/drm_sysfs.c
++++ b/drivers/gpu/drm/drm_sysfs.c
+@@ -543,8 +543,51 @@ static const struct attribute_group display_attr_group = {
+ 	.is_visible = boot_display_visible,
+ };
+ 
++static ssize_t dev_type_show(struct device *dev, struct device_attribute *attr,
++			     char *buf)
++{
++	struct drm_minor *minor = dev_get_drvdata(dev);
++
++	switch (minor->dev->dev_type) {
++	case DRM_DEV_TYPE_INTEGRATED:
++		return sysfs_emit(buf, "integrated\n");
++	case DRM_DEV_TYPE_DISCRETE:
++		return sysfs_emit(buf, "discrete\n");
++	default:
++		return -ENODEV;
++	}
++}
++static DEVICE_ATTR_RO(dev_type);
++
++static struct attribute *dev_type_attrs[] = {
++	&dev_attr_dev_type.attr,
++	NULL
++};
++
++static umode_t dev_type_visible(struct kobject *kobj, struct attribute *a,
++				int n)
++{
++	struct drm_minor *minor = dev_get_drvdata(kobj_to_dev(kobj));
++
++	if (minor->dev->dev_type == DRM_DEV_TYPE_UNKNOWN)
++		return 0;
++
++	return a->mode;
++}
++
++static const struct attribute_group dev_type_attr_group = {
++	.attrs = dev_type_attrs,
++	.is_visible = dev_type_visible,
++};
++
++static const struct attribute_group *accel_dev_groups[] = {
++	&dev_type_attr_group,
++	NULL
++};
++
+ static const struct attribute_group *card_dev_groups[] = {
+ 	&display_attr_group,
++	&dev_type_attr_group,
+ 	NULL
+ };
+ 
+@@ -563,6 +606,7 @@ struct device *drm_sysfs_minor_alloc(struct drm_minor *minor)
+ 	if (minor->type == DRM_MINOR_ACCEL) {
+ 		minor_str = "accel%d";
+ 		accel_set_device_instance_params(kdev, minor->index);
++		kdev->groups = accel_dev_groups;
+ 	} else {
+ 		if (minor->type == DRM_MINOR_RENDER)
+ 			minor_str = "renderD%d";
+diff --git a/include/drm/drm_device.h b/include/drm/drm_device.h
+index 75f030d027ee4..c7976cb76e3c6 100644
+--- a/include/drm/drm_device.h
++++ b/include/drm/drm_device.h
+@@ -67,6 +67,21 @@ enum switch_power_state {
+ 	DRM_SWITCH_POWER_DYNAMIC_OFF = 3,
+ };
+ 
++/**
++ * enum drm_dev_type - how the device is integrated into the system
++ */
++enum drm_dev_type {
++	/** @DRM_DEV_TYPE_UNKNOWN: The driver does not report the type. */
++	DRM_DEV_TYPE_UNKNOWN = 0,
++	/**
++	 * @DRM_DEV_TYPE_INTEGRATED: An integrated device, for example a GPU
++	 * or accelerator inside an APU or SoC that shares system memory.
++	 */
++	DRM_DEV_TYPE_INTEGRATED,
++	/** @DRM_DEV_TYPE_DISCRETE: A discrete device. */
++	DRM_DEV_TYPE_DISCRETE,
++};
++
+ /**
+  * struct drm_device - DRM device structure
+  *
+@@ -105,6 +120,17 @@ struct drm_device {
+ 	 */
+ 	struct device *dma_dev;
+ 
++	/**
++	 * @dev_type:
++	 *
++	 * Whether the device is discrete or integrated. Drivers that know
++	 * should set this with drm_dev_set_dev_type() before calling
++	 * drm_dev_register(). It is exposed to userspace through the
++	 * "dev_type" sysfs attribute, which is hidden while this is
++	 * %DRM_DEV_TYPE_UNKNOWN.
++	 */
++	enum drm_dev_type dev_type;
++
+ 	/**
+ 	 * @managed:
+ 	 *
+@@ -404,4 +430,18 @@ static inline struct device *drm_dev_dma_dev(struct drm_device *dev)
+ 	return dev->dev;
+ }
+ 
++/**
++ * drm_dev_set_dev_type - set whether the device is discrete or integrated
++ * @dev: DRM device
++ * @type: the device type
++ *
++ * Reports @type to userspace in the "dev_type" sysfs attribute. Call this
++ * before drm_dev_register().
++ */
++static inline void drm_dev_set_dev_type(struct drm_device *dev,
++					enum drm_dev_type type)
++{
++	dev->dev_type = type;
++}
++
+ #endif
 
-> +		return mpam_fb_scmi_send_request(msc, reg, result,
-> +						 mpam_fb_command);
-> +
-> +	return mpam_fb_pcc_send_request(msc, msc->fb_id, reg, result,
-> +					mpam_fb_command);
-> +}
-> +
->  int mpam_fb_send_read_request(struct mpam_msc *msc, u16 reg, u32 *result)
->  {
-> -	return mpam_fb_send_request(msc, msc->fb_id, reg, result,
-> -				    MPAM_MSC_READ_CMD);
-> +	return mpam_fb_send_request(msc, reg, result, MPAM_MSC_READ_CMD);
->  }
->  
->  int mpam_fb_send_write_request(struct mpam_msc *msc, u16 reg, u32 value)
->  {
-> -	return mpam_fb_send_request(msc, msc->fb_id, reg, &value,
-> -				    MPAM_MSC_WRITE_CMD);
-> +	return mpam_fb_send_request(msc, reg, &value, MPAM_MSC_WRITE_CMD);
->  }
->  
->  /* We only support MPAM-Fb protocol version 1.x */
-> @@ -227,8 +356,8 @@ int mpam_fb_check_protocol_version(struct mpam_msc *msc)
->  	u32 version;
->  	int ret;
->  
-> -	ret = mpam_fb_send_request(msc, 0, 0, &version,
-> -				   MPAM_PROTOCOL_VERSION_CMD);
-> +	ret = mpam_fb_pcc_send_request(msc, 0, 0, &version,
-> +				       MPAM_PROTOCOL_VERSION_CMD);
-
-Please break out renames and potentially intrdocution of wrappers as
-a precursor patch so we have less noise in here.
-
->  	if (ret)
->  		return ret;
->  
+-- 
+2.43.0
 
