@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796946523;
-	b=Jic00B9bhfVZGoyMEvZNx8+wT4WI9tB5EES7k8kG9fKxBxLfpEB5yRqAmPC+d5C95T5o
-	 qzFYzH2ad9COGKKYxTmD8mnYTQ0G91dC0YhmKZJLUsdZ9LxKlvG/HRudBem1SdgqYXm2q
-	 nU0z57O1783fWMUPOMBRbKTugv8xjt0Ral6etH/x6m0DpWMEw8ITlhwMZXAPjVBBmdPix
-	 z8KVHTD9bfA5WCUDK9H/nBtL9Xg8XhTmiMcczwnTr9HCzKTVfSGfxjqRXEv+Bc/epbe6M
-	 DVhyuIG8T8Msh1qvVbR6R8ljQ0D7wxfImSpjr7T77juBApKfNpx/yuLJEU3T9Dv36ew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796946523;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=do+odixVxoDFn6jDg1Rp10ZaBLAln1wUQZFjB+D/Ge0=;
-	b=DQR+LbpXGs9C8SBRmCRxsM6pW4198qIdTZTk+Dnho0G0VSt29XQ9m836sA5A86NReg8h
-	 uNB/MJLbl0zBqeRDRq+MYUGCyp2i7nwO12YVzk/xJSfAnBn99//2m5wpj98BT6PGrDAJ1
-	 suaximgF9kf1qN3wqZmXv3IDICbzcHOXVHe/zg2uuByX5bGmwinEDs2/3Apsg7dWUh9B3
-	 ++xAZl4EMmWvG4C06jU12sbb2f71Q0jsQYQ4jx6vJF+I5NGJkmFrnKIwnagBmfKQLpx5r
-	 SC9PAAiUlFUUI2p39nJFBzOMrFl2aE/jEQg8TC4DMnlceVYsFrpck4ldEwzTxsulPzw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAHUc32F;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCCB606A325;
-	Thu, 10 Dec 2026 23:48:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QAHUc32F
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796946523;
-	b=UMIjfSvy34g6x5GfqFpARBEt5ClRt3La9bbUB7pStoYEYbj8Iqj3HLlPt8V1+VG7SLH9
-	 eNFp+lPvHLHo4KPWrkUr/U5Jycz8ntGSAieq8bQMnvj4xlT/UmIOctsqg3tdZ+Gd4+Dy6
-	 W9IUKsya4Jg9XN9mEUKsZZPDTxqBMfD71lshFLD5XmAGhW28bwWSeT5AXdA/zLHQlxFc0
-	 btyu0a38p1uEnDV44NWYtfNDuEiMnHhdA5BLpugmW6AiaGkDbJx3HocYUZC4VKLXBsTce
-	 QZrA3keMRxY6r6h17hkTr+5KeCaaFmmgXHo9sqiFfElZMx8KpPRcTuXvjRZKQnkNUhg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796946523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=do+odixVxoDFn6jDg1Rp10ZaBLAln1wUQZFjB+D/Ge0=;
-	b=AimQQK29UTye7WZuYILiohW7tirmznj4hMd30qTxTpfHwXxEter1ZQmzCkJFPQYN/pxy
-	 5HOx+FV9uDuAC5S/fJin7EMeRVCA9hk38xsTk0pmM2MauaGa6Xgfalcac2L4D5XurzjWm
-	 2//jsw2dHzbHCLAXNtvKYquBPtSFgzuK58XtZeuHTYmvLLGgpsSQDGPelXLDgnn86Sr09
-	 JAL2oW6ejJfn9gxWvDxugbDaxRIpnwM/y8bZ7rg0wpccUy8s+aPFqktWvgOvEefSS3ldw
-	 /Que5bGMcafvuRGTsv8BUGy02VSOzmUYm2CRloxZtiLvZcHRXIB1bs5AoDdFSSKT+Ew==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796946575;
+	b=oPtQgaygaP/WmBt5oJJfTRCfTHUmI4kgIAb/VtRhhgaVY+sVGKV2zC4LBbuOu2QkhVXA
+	 5LEH5njOZHSogkxxOwT+XB1/ByFCINV08wfDZCL1QxqIk/e63u0htBduCvbGa+D42yFRY
+	 Tj4xAYYCPm+TvWNewfVQdenknM6yEdIGIzlIuAoFBk0/ujoafzzhngyKXzq3l24kGz0Kt
+	 k8AvQJnV/lWCN+LlsQ2X2ps78kfJKzFKggJpkPmmr6I4976nMPXleAI1qVKc0617JOtQH
+	 e+BPYCPhP9Q27wo8RgqgkQArYVM0x7P75MxcCtURkCQQ4Pd3th0T+a6MKB+Kb8LVpCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796946575;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=hXLnXbRfPrYTxM0XjCUrrUdEHTbzuFKbEO3foxOvOeY=;
+	b=PrQfLuu2/AkqGW5Dtbx5XDxTXu6g7rc0o/hUgZ9aKBDuLb/o1yrd3Gp1zOaVp5nC+v8s
+	 VhYfZNksWa1kFi+EuzkOn/zM2Q/TMyxs0xfI1mp/YjmlVIf/vncgYCbZUxnWGjZtaHsZe
+	 lJSkb9sGXV9upy0eh36bV/nYe9odDobrEdWsrjLGbfM12V37tdet8W0gk/rF74wJYptNi
+	 Cg9/eSdn6NQm4D/Qqj0wySx51F6ctkmVMBtcz5ulIYkD9oFwNwYuQCxcEUIm/BAdr492j
+	 /PbjzY4Tgge5v63AZbsI2HOp+BEMeKCngqthfv8CqQPk4UP1B/9DfaF9cI3zLzqHixg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFWkB9kf;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD3CA1F00936;
-	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796946523;
-	bh=do+odixVxoDFn6jDg1Rp10ZaBLAln1wUQZFjB+D/Ge0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QAHUc32FSzUB6xxeFAJphB9sabwjYlFYph+KgYPaGTCLJjNJiFAuAMWFAT1D2mFW3
-	 eRISTmeW4+EFWYDsq0w/cNmZhgtO2FKTidsY0YWb8QqANPFxYtDPq6uBlCNbq9ljai
-	 hed2m+ZsMtyZQQHTJgVbvS8Pnos0EVcPhecbuMX0TotJoddzWx6f5BvkfEQLToywu+
-	 2Nl9gPJh0FrlDqIJSF74WPBcpHTtkolQGETH5rrEYbeVWA5LBxa+xwiVD5RrMdKTmE
-	 oyIFemfKKrMCTVzbrGASzhMkJzMx/Z7b0J+gJ9IcOFb9cewSIHEVjL9S46mCHymFRm
-	 Ipg864zLIPcSQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3C30352395;
-	Thu, 10 Dec 2026 23:48:41 +0000 (UTC)
-From: Vincent Jardin via B4 Relay <devnull+vjardin.free.fr@kernel.org>
-Date: Fri, 11 Dec 2026 00:48:36 +0100
-Subject: [PATCH v9 1/2] arm64: dts: lx2160a: describe the pad muxes as the
- DCFG RCW override
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E05B606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 23:49:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E05B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFWkB9kf
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-862bb0a189aso184190a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:49:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796946574; x=1797551374; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hXLnXbRfPrYTxM0XjCUrrUdEHTbzuFKbEO3foxOvOeY=;
+        b=MFWkB9kfj7dB9QydTUXVeH2G3rD3Ge2JX85Mu1XEdDLwOkYPjQVOi2yPBcetWj3TOT
+         DIHXq8d/zoqDLh0u4kmDZ0dlrjEoeDqAIoMJnFtY3quWbHTILza1diJxA7Xb2Nf0apYh
+         NfqmXMXdPfJ75SuM3jZcpdmBlNyIR+AGRVSyTcSlUOuxtugT3l5k3tTGWnK9uKZ9Z+F7
+         OGHdxZcc8pHw5I+DZaiCN6WJftwN2npOU8jvxGcTHFMM3F6ZoXBKZFnxgKOpwjncYLz3
+         yITDyOnyGTl+1B244AbHI5lj8czHe02QR/iB3O7FO6P4Dvs2XrrWCbERhH/n3J1APaYN
+         EzFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796946574; x=1797551374;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hXLnXbRfPrYTxM0XjCUrrUdEHTbzuFKbEO3foxOvOeY=;
+        b=W1wELRLQU+NcrSsA/REk/pBD09olNDpidpIiXXDAcHK998GP3p3mL7MsqmFFe44oGR
+         bkDI7VkIB4LMrJPU4IAJFFlv5nkiszwnl5iO9rv56m/8Q5MJ9Z5WLtoZYiYVxTuD++5A
+         NiV2ccCHxKfunkrxwW3p/1tNjcrCOSCIb1jkN/lEpRYMroYNGo2JwGyLrF219Uhwf/MI
+         0W/447Mf6atdHYwVuzcD/QUEsfrn8LbPDzeIQNR0zgZau1lFkWSf2bWjgpKBdeYlMGGZ
+         tBC0mkASMuv0Ge3vjcw7uZ2SGqSerTGeIt/JsoJoU0QDnXLjCJSEdoTTkHKuzpx+mwmu
+         1cKw==
+X-Gm-Message-State: APuU4Z+kEE6bb12LKeoMrRQ0NKuNbiAcfBPfnhyjjA1zUsrQF0J7WS3t
+	iC8Qh8GJwQ4+JiX4UOjjDM1KEd0fx9K6VT7TPOU3EdUu5Tgb9MGa3tBr
+X-Gm-Gg: AZFdTZc8UuNQaIjCjYwSdmuXmJY1OGgJY1+5b4XpaSxMzDmZgMH9MD/XUfOVIEwQeFG
+	YqnbOvSWRORspZOQTk2YEX+RiaHpkjOGYPvW5jn84Cx2/x1sokvm2SbxceCcnC9bCwyYsOuPHaL
+	Y5GySGvM/jGxUKDE/qDWW2yZVSBhjh3PlA0itLfglVfwhjnUrVpVhnGYIRiZBDP7XxwzklGqUSR
+	tfjEXKVw3vWqqxugnvRgbIASKxmP88gSGi1NXnBCwPzOnUoPicvZBYX3eFJjIBCm8uxf8RjHUfJ
+	+O6LUUwAUu0udvYPL+IHEaJzy2RH5hx7TzR+hTv1SLGIFRT2AMLUddI0qmALe6HAqoqtgQ7JmBS
+	C9tgMr4sfu+F2IHHrHX4EMNMdHQC5FLBXhyv9gpq1vBu8lpkFuREzjmeE8zs2cv6h/vcLE9xxI4
+	kT/2EQfV+lY3DnJXLKe25A1U/MVHou3/hMGiTl8IZJMruI93VQJVsqnz3Aj8u8sdLO1wiKTzDdb
+	gFBe3oxb9MnXaNmOic7iuMCTTb7PfS7oCXRC/L47GKimYMVm4fitV0EJ6OQ53yAMya40zXSBqfo
+	JrnqnSC7aWKqzUr4HING61Kaccj6w4NN2sfLDLJIfLflC5ZNTdIJm8ZAeodjREgdARFnUGmW/PO
+	x7YhDAUzBd2yaVLqCYtbPAdzROPCo9u8l2GNeJAe1hndMIDD/m87UsfNeznUKY3d1dUVZGk4XCx
+	m/CXu0xVMhQgFRxvJICBr4C7pD1pj03Sf/xz0HrmV4gWfrYJuwnssreVz/3K8B1TYjLV0FRdiRb
+	SU=
+X-Received: by 2002:a05:6830:3e03:b0:85e:f43c:48ac with SMTP id 46e09a7af769-8645bf51cf7mr1350707a34.17.1796946574141;
+        Thu, 10 Dec 2026 15:49:34 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8645db2932dsm356619a34.12.2026.12.10.15.49.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 15:49:33 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v4 0/2] serial: 8250: match peripheral-controlled TX DMA to
+ the UART block
+Date: Thu, 10 Dec 2026 16:49:04 -0700
+Message-Id: <20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,455 +95,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-1-9a25ae5b2aa0@free.fr>
-References: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
-In-Reply-To: <20261211-for-upstream-lx2160a-rcw-pinmux-v1-v9-0-9a25ae5b2aa0@free.fr>
-To: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- Vladimir Oltean <vladimir.oltean@nxp.com>, 
- Ioana Ciornei <ioana.ciornei@nxp.com>, Linus Walleij <linusw@kernel.org>, 
- Vincent Jardin <vjardin@free.fr>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796946520; l=11007;
- i=vjardin@free.fr; s=20260525; h=from:subject:message-id;
- bh=ot6u5Pu/fY23HdtF4dEI9/Nd0l5YjhSn8GAM8/uUOvg=;
- b=mbLg3VUqhPs52X43N3sejmzUKyHgqmPdqcXJXX4Xo1HFTIpRMiAAl5MuwkGuXYp5xuuoQuW8F
- ydregRrtLR9CcPG8vKbNCFyWzgMUtMJ7WmwramHeQDWfkb6Ll26i8A3
-X-Developer-Key: i=vjardin@free.fr; a=ed25519;
- pk=hppgLeFpGpKOi7LNwGEZ4jOYofJCoGd4Jf1ltAabiLw=
-X-Endpoint-Received: by B4 Relay for vjardin@free.fr/20260525 with
- auth_id=871
-X-Original-From: Vincent Jardin <vjardin@free.fr>
-Reply-To: vjardin@free.fr
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WRwXKDIBCGX8XhXETX1GhOfY9ODogr0igmsDpmM
+ nn3QpxpMz2lAxx+dvfjn58b8+gMenZIbszhYryZbBC7t4SpXlqN3LRBM8igzDMA7udmNMTjmBx
+ 4Be8Zb0fJaeUDWk09X3LedCXsYV/lUEsWSGeHnVkfr3weNx0wX6goomNHIz3yxkmr+nhFdBXhc
+ IsrxXJvPE3u+nC55BHzP0Nhh1UpVKqqZVbXH3qUZkjVNLJoaIFnZvEaEwJTFXlWYrdroe3+Mot
+ fJmS715hFYO5lGYp1DU1bPjPvW3IOL3P4Jtri3JIjh3hIeqKzPwihDaUndBaHdHJanOdGeDWKw
+ dh5FVsh9gjtUJ/6GHQaZPIT+PF+/wbUortSGAIAAA==
+X-Change-ID: 20261022-submit-serial-8250-dma-tx-length-v1-bf627278129a
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-From: Vincent Jardin <vjardin@free.fr>
+The Renesas RZ/N1 UART supplies the end-of-block handshake for TX DMA.
+Program it with the length of the transfer about to start, and split a
+wrapped FIFO into transfers that each fit a single DMA block.
 
-The pad muxes are fields of the RCW: read-only in RCWSR12..14, changed
-at runtime through the override registers in the DCSR view of DCFG,
-which read 0 until written.
-
-pinctrl-single on those registers, since commit 8a1365c7bbc1
-("arm64: dts: lx2160a: add pinmux and i2c gpio to support bus recovery"),
-clears every other field of the word with its first pin state:
-a board whose RCW programs a non-zero pad mux loses those pads at the
-first I2C probe.
-
-Describe the pad mux as a child of the dcfg node, which gains its DCSR
-view and, as on the LS1028A, the addressing of its children:
-the child is at its RCWSR12 to RCWSR14 and RCWSR27 windows, one group
-per RCW field, one function per encoding, driven by
-fsl,lx2160a-rcw-pinmux using fsl-guts. Labels and pin node names stay,
-so no consumer changes.
-The pinctrl-single node goes.
-
-Reviewed-by: Vladimir Oltean <vladimir.oltean@nxp.com>
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi | 375 ++++++++++++++------------
- 1 file changed, 202 insertions(+), 173 deletions(-)
+Changes in v4:
+- Keep the reviewed length-ordering fix as patch 1.
+- Limit peripheral-controlled TX to one contiguous block per handshake.
+- Link to v3: https://patch.msgid.link/20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com
 
-diff --git a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi b/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-index 66c738fec3a2..b0bb7bf94405 100644
---- a/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-+++ b/arch/arm64/boot/dts/freescale/fsl-lx216x.dtsi
-@@ -669,9 +669,209 @@ clockgen: clock-controller@1300000 {
- 		};
- 
- 		dcfg: syscon@1e00000 {
--			compatible = "fsl,lx2160a-dcfg", "syscon";
--			reg = <0x0 0x1e00000 0x0 0x10000>;
-+			compatible = "fsl,lx2160a-dcfg", "syscon", "simple-mfd";
-+			reg = <0x0 0x1e00000 0x0 0x10000>,
-+			      <0x7 0x00100000 0x0 0x10000>;
-+			reg-names = "dcfg_ccsr", "dcfg_dcsr";
-+			ranges = <0x0 0x0 0x1e00000 0x10000>;
-+			#address-cells = <1>;
-+			#size-cells = <1>;
- 			little-endian;
-+
-+			pinmux_i2crv: pinctrl@12c {
-+				compatible = "fsl,lx2160a-rcw-pinmux";
-+				reg = <0x12c 0xc>, <0x168 0x4>;
-+
-+				i2c1_pins: iic2-i2c-pins {
-+					function = "i2c";
-+					groups = "iic2";
-+				};
-+
-+				gpio0_31_30_pins: iic2-gpio-pins {
-+					function = "gpio";
-+					groups = "iic2";
-+				};
-+
-+				ftm0_ch10_pins: iic2-ftm-pins {
-+					function = "flextimer";
-+					groups = "iic2";
-+				};
-+
-+				esdhc0_cd_wp_pins: iic2-sdhc-pins {
-+					function = "sdhc";
-+					groups = "iic2";
-+				};
-+
-+				i2c2_pins: iic3-i2c-pins {
-+					function = "i2c";
-+					groups = "iic3";
-+				};
-+
-+				gpio0_29_28_pins: iic3-gpio-pins {
-+					function = "gpio";
-+					groups = "iic3";
-+				};
-+
-+				can0_pins: iic3-can-pins {
-+					function = "can";
-+					groups = "iic3";
-+				};
-+
-+				event65_pins: iic3-event-pins {
-+					function = "evt";
-+					groups = "iic3";
-+				};
-+
-+				i2c3_pins: iic4-i2c-pins {
-+					function = "i2c";
-+					groups = "iic4";
-+				};
-+
-+				gpio0_27_26_pins: iic4-gpio-pins {
-+					function = "gpio";
-+					groups = "iic4";
-+				};
-+
-+				can1_pins: iic4-can-pins {
-+					function = "can";
-+					groups = "iic4";
-+				};
-+
-+				event87_pins: iic4-event-pins {
-+					function = "evt";
-+					groups = "iic4";
-+				};
-+
-+				i2c4_pins: iic5-i2c-pins {
-+					function = "i2c";
-+					groups = "iic5";
-+				};
-+
-+				gpio0_25_24_pins: iic5-gpio-pins {
-+					function = "gpio";
-+					groups = "iic5";
-+				};
-+
-+				esdhc0_clksync_pins: iic5-sdhc-clk-pins {
-+					function = "sdhc-clk";
-+					groups = "iic5";
-+				};
-+
-+				dspi2_miso_mosi_pins: iic5-spi3-pins {
-+					function = "spi";
-+					groups = "iic5";
-+				};
-+
-+				i2c5_pins: iic6-i2c-pins {
-+					function = "i2c";
-+					groups = "iic6";
-+				};
-+
-+				gpio0_23_22_pins: iic6-gpio-pins {
-+					function = "gpio";
-+					groups = "iic6";
-+				};
-+
-+				esdhc1_clksync_pins: iic6-sdhc-clk-pins {
-+					function = "sdhc-clk";
-+					groups = "iic6";
-+				};
-+
-+				fspi_data74_pins: xspi1-data74-pins {
-+					function = "flexspi";
-+					groups = "xspi1-data74";
-+				};
-+
-+				gpio1_31_28_pins: xspi1-data74-gpio-pins {
-+					function = "gpio";
-+					groups = "xspi1-data74";
-+				};
-+
-+				fspi_data30_pins: xspi1-data30-pins {
-+					function = "flexspi";
-+					groups = "xspi1-data30";
-+				};
-+
-+				gpio1_27_24_pins: xspi1-data30-gpio-pins {
-+					function = "gpio";
-+					groups = "xspi1-data30";
-+				};
-+
-+				fspi_dqs_sck_cs10_pins: xspi1-base-pins {
-+					function = "flexspi";
-+					groups = "xspi1-base";
-+				};
-+
-+				gpio1_23_20_pins: xspi1-base-gpio-pins {
-+					function = "gpio";
-+					groups = "xspi1-base";
-+				};
-+
-+				esdhc0_cmd_data30_clk_vsel_pins: sdhc1-base-sdhc-vsel-pins {
-+					function = "sdhc";
-+					groups = "sdhc1-base";
-+				};
-+
-+				gpio0_21_15_pins: sdhc1-base-gpio-pins {
-+					function = "gpio";
-+					groups = "sdhc1-base";
-+				};
-+
-+				dspi0_pins: sdhc1-base-spi1-pins {
-+					function = "spi";
-+					groups = "sdhc1-base";
-+				};
-+
-+				esdhc0_cmd_data30_clk_dspi2_cs0_pins: sdhc1-base-sdhc-spi3-pins {
-+					function = "sdhc-spi";
-+					groups = "sdhc1-base";
-+				};
-+
-+				esdhc0_cmd_data30_clk_data4_pins: sdhc1-base-sdhc-data4-pins {
-+					function = "sdhc-data4";
-+					groups = "sdhc1-base";
-+				};
-+
-+				esdhc0_dir_pins: sdhc1-dir-pins {
-+					function = "sdhc";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				gpio0_14_12_pins: sdhc1-dir-gpio-pins {
-+					function = "gpio";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				dspi2_cs31_pins: sdhc1-dir-spi3-pins {
-+					function = "spi";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				esdhc0_data75_pins: sdhc1-dir-sdhc-pins {
-+					function = "sdhc-data";
-+					groups = "sdhc1-dir";
-+				};
-+
-+				gpio1_18_15_pins: iic8-iic7-gpio-pins {
-+					function = "gpio";
-+					groups = "sdhc2-data74";
-+				};
-+
-+				i2c6_i2c7_pins: iic8-iic7-i2c-pins {
-+					function = "i2c";
-+					groups = "sdhc2-data74";
-+				};
-+
-+				i2c0_pins: iic1-i2c-pins {
-+					function = "i2c";
-+					groups = "iic1";
-+				};
-+
-+				gpio0_3_2_pins: iic1-gpio-pins {
-+					function = "gpio";
-+					groups = "iic1";
-+				};
-+			};
- 		};
- 
- 		sfp: efuse@1e80000 {
-@@ -1531,177 +1731,6 @@ pcs18: ethernet-phy@0 {
- 			};
- 		};
- 
--		pinmux_i2crv: pinmux@70010012c {
--			compatible = "pinctrl-single";
--			reg = <0x00000007 0x0010012c 0x0 0xc>;
--			#pinctrl-cells = <2>;
--			pinctrl-single,bit-per-mux;
--			pinctrl-single,register-width = <32>;
--			pinctrl-single,function-mask = <0x7>;
--
--			/* RCWSR12 */
--			i2c1_pins: iic2-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 0x7>;
--			};
--
--			gpio0_31_30_pins: iic2-gpio-pins {
--				pinctrl-single,bits = <0x0 0x1 0x7>;
--			};
--
--			ftm0_ch10_pins: iic2-ftm-pins {
--				pinctrl-single,bits = <0x0 0x2 0x7>;
--			};
--
--			esdhc0_cd_wp_pins: iic2-sdhc-pins {
--				pinctrl-single,bits = <0x0 0x6 0x7>;
--			};
--
--			i2c2_pins: iic3-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 3)>;
--			};
--
--			gpio0_29_28_pins: iic3-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 3) (0x7 << 3)>;
--			};
--
--			can0_pins: iic3-can-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 3) (0x7 << 3)>;
--			};
--
--			event65_pins: iic3-event-pins {
--				pinctrl-single,bits = <0x0 (0x6 << 3) (0x7 << 3)>;
--			};
--
--			i2c3_pins: iic4-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 6)>;
--			};
--
--			gpio0_27_26_pins: iic4-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 6) (0x7 << 6)>;
--			};
--
--			can1_pins: iic4-can-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 6) (0x7 << 6)>;
--			};
--
--			event87_pins: iic4-event-pins {
--				pinctrl-single,bits = <0x0 (0x6 << 6) (0x7 << 6)>;
--			};
--
--			i2c4_pins: iic5-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 9)>;
--			};
--
--			gpio0_25_24_pins: iic5-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 9) (0x7 << 9)>;
--			};
--
--			esdhc0_clksync_pins: iic5-sdhc-clk-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 9) (0x7 << 9)>;
--			};
--
--			dspi2_miso_mosi_pins: iic5-spi3-pins {
--				pinctrl-single,bits = <0x0 (0x3 << 9) (0x7 << 9)>;
--			};
--
--			i2c5_pins: iic6-i2c-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 12)>;
--			};
--
--			gpio0_23_22_pins: iic6-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 12) (0x7 << 12)>;
--			};
--
--			esdhc1_clksync_pins: iic6-sdhc-clk-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 12) (0x7 << 12)>;
--			};
--
--			fspi_data74_pins: xspi1-data74-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 15)>;
--			};
--
--			gpio1_31_28_pins: xspi1-data74-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 15) (0x7 << 15)>;
--			};
--
--			fspi_data30_pins: xspi1-data30-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 18)>;
--			};
--
--			gpio1_27_24_pins: xspi1-data30-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 18) (0x7 << 18)>;
--			};
--
--			fspi_dqs_sck_cs10_pins: xspi1-base-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 21)>;
--			};
--
--			gpio1_23_20_pins: xspi1-base-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 21) (0x7 << 21)>;
--			};
--
--			esdhc0_cmd_data30_clk_vsel_pins: sdhc1-base-sdhc-vsel-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 24)>;
--			};
--
--			gpio0_21_15_pins: sdhc1-base-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 24) (0x7 << 24)>;
--			};
--
--			dspi0_pins: sdhc1-base-spi1-pins {
--				pinctrl-single,bits = <0x0 (0x2 << 24) (0x7 << 24)>;
--			};
--
--			esdhc0_cmd_data30_clk_dspi2_cs0_pins: sdhc1-base-sdhc-spi3-pins {
--				pinctrl-single,bits = <0x0 (0x3 << 24) (0x7 << 24)>;
--			};
--
--			esdhc0_cmd_data30_clk_data4_pins: sdhc1-base-sdhc-data4-pins {
--				pinctrl-single,bits = <0x0 (0x4 << 24) (0x7 << 24)>;
--			};
--
--			esdhc0_dir_pins: sdhc1-dir-pins {
--				pinctrl-single,bits = <0x0 0x0 (0x7 << 27)>;
--			};
--
--			gpio0_14_12_pins: sdhc1-dir-gpio-pins {
--				pinctrl-single,bits = <0x0 (0x1 << 27) (0x7 << 27)>;
--			};
--
--			dspi2_cs31_pins: sdhc1-dir-spi3-pins {
--				pinctrl-single,bits = <0x0 (0x3 << 27) (0x7 << 27)>;
--			};
--
--			esdhc0_data75_pins: sdhc1-dir-sdhc-pins {
--				pinctrl-single,bits = <0x0 (0x4 << 27) (0x7 << 27)>;
--			};
--
--			/* RCWSR13 */
--			gpio1_18_15_pins: iic8-iic7-gpio-pins {
--				pinctrl-single,bits = <0x4 0x1 0x7>;
--			};
--
--			i2c6_i2c7_pins: iic8-iic7-i2c-pins {
--				pinctrl-single,bits = <0x4 0x2 0x7>;
--			};
--
--			/* RCWSR14 */
--			/*
--			 * IIC1_PMUX is a single bit at RCWSR14[10], but bit-per-mux
--			 * uses the mask for the field to clear before applying the
--			 * value.
--			 * So bits 11 and 12, which are reserved, are written as 0
--			 * on every mux switch, it is harmless.
--			 */
--			i2c0_pins: iic1-i2c-pins {
--				pinctrl-single,bits = <0x8 0x0 (0x7 << 10)>;
--			};
--
--			gpio0_3_2_pins: iic1-gpio-pins {
--				pinctrl-single,bits = <0x8 (0x1 << 10) (0x7 << 10)>;
--			};
--		};
--
- 		fsl_mc: fsl-mc@80c000000 {
- 			compatible = "fsl,qoriq-mc";
- 			reg = <0x00000008 0x0c000000 0 0x40>,
+Changes in v3:
+- Rebase on current tty-next for resubmission.
+- Add Miquel's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261023-submit-serial-8250-dma-tx-length-v1-v2-1-c3106ef4d2df@gmail.com
 
--- 
-2.43.0
+Changes in v2:
+- Correct the Fixes tag to the kfifo conversion, as pointed out by
+  Miquel Raynal.
+- Add Cc: stable@vger.kernel.org.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-dma-tx-length-v1-v1-1-18cecc89a099@gmail.com
 
+---
+James Hilliard (2):
+      serial: 8250: calculate TX length before preparing DMA flow control
+      serial: 8250: limit peripheral-controlled TX DMA to one block
+
+ drivers/tty/serial/8250/8250_dma.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+---
+base-commit: 0fc23d8d9db8e31249755a7954546703ae22b870
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261022-submit-serial-8250-dma-tx-length-v1-bf627278129a
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
