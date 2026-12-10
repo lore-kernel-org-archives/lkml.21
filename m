@@ -1,47 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937617;
-	b=q05jwUM/arISHXIez29gRV52CNOHXNgG27huP1cCZyvhaBOWj4j+J6Nd0PtlWkSDoMzi
-	 DnqvH5U5gLBes8FcepNtYweyUwq0a1+MO9R8HKUINiFHtg964Rhl6o7iUuV/ISnY3O6py
-	 Xpps1s5t42iyzyjg42MJMzgJDmTnTZaaIrbBTlNz+r5p+F0xqQsrAWiy5XsoPiz9/6Tk+
-	 P3OwqBbrT1iNwF7uILVNL2cxRnE6zoCwe1lVjPNVByiLwFOf21mtpJQ7OQG0oay87SJya
-	 OLs9dIP0Yk4v9lTgvRSgSzW0xUwk04Ihpv4J5KhUdlAKJvIiRjm2rtHlOJwZRX5udVw==
+	t=1796937620;
+	b=k+dgn9h0Qa/84xXPopPV4BlrQs8LC8YWa/0chYYJ0boQfmf5gHQLk+b3VyHzPmMIStyr
+	 ab1n1Eq/TLmW9fdBgZ8+6mTcwjSqJO2WwgUF1fdwQayeVSrtxR++zk1Snzzk+SQZwNu92
+	 8m/V52lAWuydupKsYTxjHqqxQouJTn+w7GpPx9tCY5e1Wj/wqEJ88yrh1S9RZTHWsHs6C
+	 cdc4KYln3dqog7rs+SdU7DrdCIVLPA91UHuGEd/L63Iwb34Vq0OmB3jBPoxcpbRyQGCIH
+	 FL/OpimFVHnIJo1Mea/edKXnINdhyIqrWd2zfQDG30jeP0+wQ2cG4SKppRKqcSSHkmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937617;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qDD7vw0/qwVdlvuUk6I94m5cPmVW9SOU51CPV6n7YXk=;
-	b=2w2ZSaFDn1zJhopylgjh7qNXHgFtNBsVzcPwkSOjBaO41CZ6rh2uTmSKuKmXXzAtIuAa
-	 pwompxJGF11U+PMfNXhkEWBxLWsYQDpd2Oa/9nBLOmZ03riwPrv8JZvGWy/fBRGoaTlN6
-	 JkmxwW86feFobLU0IDHhjMe90aHVW50d+4R/n+mMKXJ+Q25FGjrej9MNCXWaymyDO2Fv2
-	 54AyjzSrhE7rluZTKQOxN7gIR3rV0LFvDEdcvw2DlGYlrn0pL8lpVLpLkISfe58Q6bpr7
-	 rpM5o1pWJKWc+KMwf/e3f7OMjypvJshP73RAUvyYoNgEH7mAEcgJnBY1tanjrZJAkRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937620;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=c9VDW5cirQqhDFKS7tiY5UnVA3U2WP7Qg/buigfczWE=;
+	b=g2LnVTLNN2mtyY3TY9KpQIq2fuJ9F03lhVxvUob8ua9g/a9I1tu8xOEBnxc0oUjrzrIH
+	 N3q7J7M55EZGj7klpP3DfAIwv/u6gbd3b9yZaqe32XZ94FX90K+ElCx36b0+BUFRaC/ia
+	 i+Tlf9mXiqoFYanROJguE+aEw9H5OPMo0Lg6em9WHGD/TwcOOxrYPpaJH1j4cpexn3fv2
+	 VmjF8Yd3IKURvKStTYuY568NQeTowNFEtibtw9acJPWhTbFwrqrSezzL8FcM+6r8oduru
+	 7dS6s/1c5PPf47E9NTpGGBFTIqPoa3PxIy7g0+zZX5nLqgqsTb9ddPguB+Huf4vyssg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+lISNtv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2oFxHoC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B41D8606A336;
-	Thu, 10 Dec 2026 21:20:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8E4606A687;
+	Thu, 10 Dec 2026 21:20:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A+lISNtv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBEB1F00A04;
-	Thu, 10 Dec 2026 21:20:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2oFxHoC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEFF51F00A13;
+	Thu, 10 Dec 2026 21:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796937617;
-	bh=qDD7vw0/qwVdlvuUk6I94m5cPmVW9SOU51CPV6n7YXk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=A+lISNtv9DAhnJvDTusv2TIV2wWs1y+m63qGk49/9y+XpOcJ1Z5Rc5bIqjLVhaapI
-	 oYS0DZnlisAFQBmBfWuJBYf70rfvRoA3SNgZRUmaNtqrAsDoZnrzV7yAKP5KzVFAYv
-	 rD3dsV65dNBc943vdpp8kkvClkp/G8dvX09zNJ4HIusyd8dPCGeI87b32FtfvhkUfI
-	 1pe7f1qWx4Xk6+m7j/ob/gaCbgMDizpJXN9z5C6A3w5Pi0NB3DfFCA4Uc2yDBT4Sc/
-	 J/ShulcjdEc1c8/n+e9Dbi7disR+X8GDoXpcMAnHRjPlGnPYA0hkjp17CjUiXkWeyQ
-	 0yczBQ1JmOhNA==
-Message-ID: <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
-Date: Thu, 10 Dec 2026 22:20:04 +0100
+	s=k20260515; t=1796937620;
+	bh=c9VDW5cirQqhDFKS7tiY5UnVA3U2WP7Qg/buigfczWE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=k2oFxHoCFzuPGY5IjwNH9ron5RehaOEwTg6u9CKIadSZggn8KBTN74fylMVMLcsUV
+	 DUYF4RTdP8+K3qC7dXnIHtqr1PE5wueuzDX3ZJAtHKNMRIQHqcfg6uZKQIrme1BokT
+	 1UTHtCgtCyUqaP5ObmShgDrDssdC8X27pjerbh2xCmDO9LLpT0WSyPxDyrHg1z/Wsj
+	 VLP4/NlYNSrR43TpYT8N7DzGo9GJ/4ug4hIj2f83uxvFedQSq8jV8BAqxiw1oY3ruB
+	 nfsXPAbXg0El36Jj3gjHtpPUrw3L54yik4jRQsZbwon4Bjob74oT8Cdq3E1QSgqhAT
+	 k6PXucoLDq8Pw==
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Namhyung Kim <namhyung@kernel.org>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Clark Williams <williams@redhat.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Athira Rajeev <atrajeev@linux.ibm.com>
+Subject: [PATCH v5 9/9] perf tests: Check perf list options
+Date: Thu, 10 Dec 2026 18:19:48 -0300
+Message-ID: <20261210211948.40826-10-acme@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210211948.40826-1-acme@kernel.org>
+References: <20261210211948.40826-1-acme@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,127 +67,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Chris Mason <mason@kernel.org>, ljs@kernel.org, linux-mm@kvack.org,
- liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
- mhocko@suse.com, jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
- oleg@redhat.com, kees@kernel.org, peterz@infradead.org, mingo@redhat.com,
- juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de,
- dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
- ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org,
- tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
- Christian Brauner <brauner@kernel.org>
-References: <20261209214808.21440-1-mason@kernel.org>
- <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
- <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/10/26 19:45, Andrew Morton wrote:
-> On Thu, 10 Dec 2026 12:54:13 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-> 
->> On 12/9/26 23:00, Chris Mason wrote:
->>> Once an mm_struct has more than 2^32 references, mmdrop() frees it
->>> while it's still in use.
->>>
->>> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
->>> Files like /proc/<pid>/mem hold a reference to the mm while open:
->>>
->>>     open 2^32 such files
->>>       proc_mem_open()
->>>         mmgrab()               /* mm_count wraps back to 1 */
->>>     close one of them
->>>       mem_release()
->>>         mmdrop()               /* mm_count drops to 0 */
->>>           __mmdrop()           /* frees the mm while it's in use */
->>>
->>> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
->>
->> Yeah, requires a bit of work and quite some memory but this should be possible.
-> 
-> mm_count is ____cacheline_aligned_in_smp so this won't grow mm_struct.
+From: Arnaldo Carvalho de Melo <acme@redhat.com>
 
-Ack.
+Verify that --unit restricts the listing to the events of one PMU, that
+--details prints event encodings the default listing omits, and that
+--deprecated is a superset of the default listing.
 
-> 
->> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
->>
->> We should definitely CC stable.
-> 
-> How come?
-> 
-> It seems pretty theoretical 
+Capture the plain listing, the deprecated listing and the plain
+listing again back to back, and require only the lines present in
+both plain captures to appear in the deprecated listing, so a
+tracepoint or DRM client that appears or disappears between the
+captures is not reported as lost by --deprecated.  The python setup
+for the JSON subtest now runs in a subshell, so only that subtest is
+skipped when python is missing.  A failed capture fails the options
+subtest instead of skipping it, and the script exits 2 when every
+subtest skips, so the harness reports TEST_SKIP rather than a pass.
 
-Apparently with sufficient kernel memory (< 1 TiB) it's perfectly doable.
+Reviewed-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Tested-by: Athira Rajeev <atrajeev@linux.ibm.com>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+---
+ tools/perf/tests/shell/list.sh | 120 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 117 insertions(+), 3 deletions(-)
 
-> and if someone is permitted to open that
-> many files then they can blow up 32-bit counters in vfs (dget(),
-> mnt_get()).
-
-The dentry's are per file and multiple ones can target the same MM. But yeah,
-maybe they need similar care? @Christian?
-
-> 
-> Unfortunately systemd went and set /proc/sys/fs/file-max to LLONG_MAX
-> so there's no protection there.
-> 
-
-Yes. I think this one should go to stable. It's trivial and the other 32-bit
-counters should be handled separately.
-
+diff --git a/tools/perf/tests/shell/list.sh b/tools/perf/tests/shell/list.sh
+index d4a0b04154d636f0..04952a6dbb43592e 100755
+--- a/tools/perf/tests/shell/list.sh
++++ b/tools/perf/tests/shell/list.sh
+@@ -5,12 +5,17 @@
+ set -e
+ 
+ shelldir=$(dirname "$0")
+-. "${shelldir}"/lib/setup_python.sh
+ 
+ list_output=$(mktemp /tmp/__perf_test.list_output.json.XXXXX)
++list_options_dir=""
++nr_passed=0
++nr_skipped=0
+ 
+ cleanup() {
+   rm -f "${list_output}"
++  if [ -n "${list_options_dir}" ]; then
++    rm -rf "${list_options_dir}"
++  fi
+ 
+   trap - EXIT TERM INT
+ }
+@@ -26,11 +31,120 @@ test_list_json() {
+   # Generate perf list json output into list_output file.
+   perf list -j -o "${list_output}"
+   # Validate the json using python, redirect the json copy to /dev/null as
+-  # otherwise the test may block writing to stdout.
+-  $PYTHON -m json.tool "${list_output}" /dev/null
++  # otherwise the test may block writing to stdout.  The python setup
++  # exits with 2 when python is missing, so run it in a subshell: only
++  # this subtest needs python.
++  local rc=0
++  ( . "${shelldir}"/lib/setup_python.sh; $PYTHON -m json.tool "${list_output}" /dev/null ) || rc=$?
++  if [ "${rc}" -eq 2 ]; then
++    echo "[Skip] json: python not available"
++    nr_skipped=$((nr_skipped + 1))
++    return 0
++  fi
++  if [ "${rc}" -ne 0 ]; then
++    return "${rc}"
++  fi
++  nr_passed=$((nr_passed + 1))
+   echo "Json output test [Success]"
+ }
+ 
++test_list_options() {
++  echo "Check perf list options"
++  local dir="${list_options_dir}"
++  local plain unit details deprecated
++
++  if [ -z "${dir}" ]; then
++    dir=$(mktemp -d /tmp/__perf_test.list_options.XXXXXX)
++    list_options_dir="${dir}"
++  fi
++  plain="${dir}/plain.txt"
++  unit="${dir}/unit.txt"
++  details="${dir}/details.txt"
++  deprecated="${dir}/deprecated.txt"
++
++  # Capture the plain listing, the deprecated listing and the plain
++  # listing again, back to back and before the other checks: dynamic
++  # events (probe tracepoints, DRM clients) can appear or disappear
++  # while other tests run in parallel, and a plain-only line would
++  # then look like --deprecated lost events.  Only lines present in
++  # both plain captures are required in the deprecated listing, so
++  # an event that appears or disappears between the captures is not
++  # reported as lost by --deprecated.
++  if ! perf list --no-desc > "${plain}" 2>/dev/null; then
++    echo "[Fail] list: perf list failed"
++    return 1
++  fi
++  if [ ! -s "${plain}" ]; then
++    echo "[Skip] list: perf list produced no events"
++    nr_skipped=$((nr_skipped + 1))
++    return 0
++  fi
++  perf list --no-desc --deprecated > "${deprecated}" 2>/dev/null ||
++    { echo "[Fail] list: perf list --deprecated failed"; return 1; }
++  if ! perf list --no-desc > "${dir}/plain2.txt" 2>/dev/null ||
++     [ ! -s "${dir}/plain2.txt" ]; then
++    echo "[Fail] list: perf list failed"
++    return 1
++  fi
++
++  sed '/^$/d' "${plain}" | sort > "${dir}/plain.sorted"
++  sed '/^$/d' "${dir}/plain2.txt" | sort > "${dir}/plain2.sorted"
++  sed '/^$/d' "${deprecated}" | sort > "${dir}/deprecated.sorted"
++
++  comm -12 "${dir}/plain.sorted" "${dir}/plain2.sorted" > "${dir}/plain_both.sorted"
++
++  if comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
++    echo "[Fail] list: --deprecated lost events from the default listing"
++    comm -23 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | head -5
++    return 1
++  fi
++
++  # --unit lists a single PMU.  The software PMU is part of perf, so
++  # it is available on every architecture.
++  if ! perf list --unit software > "${unit}" 2>/dev/null; then
++    echo "[Fail] list: perf list --unit software failed"
++    return 1
++  fi
++  if ! grep -qx '  task-clock' "${unit}"; then
++    echo "[Fail] list: task-clock is not listed for the software PMU"
++    return 1
++  fi
++  if grep 'Unit: ' "${unit}" | grep -qv 'Unit: software'; then
++    echo "[Fail] list: --unit software printed an event from another unit"
++    return 1
++  fi
++
++  # --details prints the encoding used internally by each event, which
++  # the default listing does not show.  task-clock is a software event
++  # built into perf, so its encoding is seen on every architecture.
++  perf list --details > "${details}" 2>/dev/null ||
++    { echo "[Fail] list: perf list --details failed"; return 1; }
++
++  if ! grep -qx '        software/config=1/' "${details}"; then
++    echo "[Fail] list: --details did not print the task-clock encoding"
++    return 1
++  fi
++  if grep -qF '        software/config=1/' "${plain}"; then
++    echo "[Fail] list: the default listing printed event details"
++    return 1
++  fi
++  if ! grep -qx '  task-clock' "${plain}"; then
++    echo "[Fail] list: task-clock is missing from the default listing"
++    return 1
++  fi
++
++  if ! comm -13 "${dir}/plain_both.sorted" "${dir}/deprecated.sorted" | grep -q .; then
++    echo "list: note: no deprecated events on this system"
++  fi
++
++  nr_passed=$((nr_passed + 1))
++  echo "Check perf list options [Success]"
++}
++
++test_list_options
+ test_list_json
+ cleanup
++if [ "${nr_passed}" -eq 0 ] && [ "${nr_skipped}" -gt 0 ]; then
++  exit 2
++fi
+ exit 0
 -- 
-Cheers,
+2.56.0
 
-David
