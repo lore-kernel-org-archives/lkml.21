@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913427;
-	b=tzDFGnqNQ3dG9C0rOk863p16pu/093PmUkjayN/lYj6Z318oa79Jefjn7YhDk/sRLz1a
-	 9hy/JTGPhk5Yc80fTKyuS9WIAtmIuSGW+xyLREGAC4tOWXNwNUqpZndII4WHqAKX6C1qa
-	 Md0MtevKmRZn0uXPvGelTO2wbj7trUzVYAkCiGB2/jG37bjBKLsoOu6olEq5B2waPf6Zh
-	 GxfZjLLab+WHnNbH+FrDre2FlTCtMcqjitPnymeQuMtspUXPMxf/KBpaN2mJqknkk1jmx
-	 8k2Vzq6gZyGJj/3i+0cewKkTW0D0RSNBB+Dddvpz3tF8r5778ClK+AK5Gzn62L6CK6Q==
+	t=1796913494;
+	b=bSpRsHvGigGA6GnHs4KAhDPfLKtUSmKYZT92jlAsDCVaOzOut8OJInigGEITBatBBoG+
+	 leUF12dA7k+r7KXxUtyEgGVRAWuuN9VkgPofXxnUhO17ATarsSJhSGB20wwShrYLivoo+
+	 CwT0UAovFtPI2MCbiTbyF+qboioNxbtGIcBuoz41KtmGVqGUgl8vX7spDqHQqIOn8Cddw
+	 9ve+XyATyEK5fxw9CMIHwC2WpQftllTVSm0ZMvKIj6NL2YeEWA5hYaboGBSgAtFBBJcj9
+	 ye1THMIpnlJXiyG2tJdXeHYx15ydS6Ug1rSaapgUBCrVI6Xxu4ecfd+sAu9ldHAdTRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913427;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WLLdChBjFfybs/Bi7dj4NIBifyQ+zOfN65NQH17btns=;
-	b=3x8AX+aWtyKKCVOTaHKdwe7WdyhGDn8vpUItQp2DX1oMHljf0KvP68oh4zGnUJYil6NC
-	 lgK6WXAtfjgP4CgWB2DMfIUDWZhrIIwdkgWKQiYnvVUYovNAUX3QXGd7uslTKDVGCVwfR
-	 Ov8b60b107VeWBqZqa94fuQnhDTdSbnUV6n1mLI1+SWofbIHBO8aX6YeCz1kPlT+2NL1x
-	 mOCMOn12bY5/U4yq/KDZTP71UcuBpZUUheH45fYUtdP8Rqj5TrTJqrgoFgFCzmq+MzZ0/
-	 7GB8pG5TeQjR6DFMdTnOwQ70fHCRAZrqTuJfRgn+vqf/JQwrkbW6kzPAJlGG2h4bVEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913494;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Omeie0LD0aaImzRsRd6EAw20aUN8KycsdomsCqQa+88=;
+	b=Hnt5mD6J8ckfjFWpGW/3ghSovKGB+4Ar+6NP4K74WGtBUQnQXFN7zKf9neHWz33Ae8Dl
+	 IOViQ5TzRKCi+1VLssZq77VxuLDJGIIKKk6igLTosI+UQRbQGYLw8ur48hAQt0fPqwpeR
+	 i4b7/zXJnKnAtHr+om1UBJgxz8+gbIONVB9u6pKjXSqEqO+N9vxxNYMcsRYtd1mxjnnU7
+	 nBRvbj7y68o3F179ZITcLo60voABQATuXRioysebruM4il8XAMtsbSznfEzIzgt3bAbno
+	 R6oNR37W7/C6sLtWsdqRcrenL+E46orzawtF8d9lMwF5ueCh7H8sGviK1wdYNsyypag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SK7a6Nev;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46AED606A329;
-	Thu, 10 Dec 2026 14:37:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46AED606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1w4IRLg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D503D606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SK7a6Nev
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A6C271476;
-	Thu, 10 Dec 2026 06:37:01 -0800 (PST)
-Received: from [10.2.200.62] (e119884-lin.cambridge.arm.com [10.2.200.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B267C3F632;
-	Thu, 10 Dec 2026 06:37:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796913424; bh=Fp2wbXLh9D+j5va0NaXfEfXBJRQTBef+JUXRN3eY36E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=SK7a6NevvvwFmxA3rN4c7nQIKRkOJCWJACsOu+YRzkWjorUTp5du86QHel2s6Vwfn
-	 I7r6W3gnM8a6MhPrA3DWa9tCujEEOlCKcC78279SE8oUBbo0YxO9rZIrf80T4Dy5xR
-	 aiVbjMhR+ceR6cg/t52B5eiTMxChttfjgBoTtykg=
-Message-ID: <885cc411-3e0a-4b93-8ae7-4964b75d1359@arm.com>
-Date: Thu, 10 Dec 2026 14:37:01 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1w4IRLg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 551061F0092B;
+	Thu, 10 Dec 2026 14:38:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796913494;
+	bh=Omeie0LD0aaImzRsRd6EAw20aUN8KycsdomsCqQa+88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R1w4IRLgcMLVAu8drr+ZVzwbcgwtu4+N5fk8Yrbiyvemn/OZH5pBRJRkBEOXo2Hhp
+	 4a4A2Sib7pbZMIlZDeIAS017AzTYHJaql0dLDTt2uDTjZAbVw/weH9IkAhQOWPcv9F
+	 xB5tejKn8QTp65xsbWUF5xqM3k3D2gK0t95sZ+gDOlF8Dde7rCdZW8AX0DV2Bk7Cp+
+	 fbgliSDHSYplAYCSIHaJNvplFwUZA4dHDmuOaTSz/0nrsGhCBDUcGz9ywgfkKWqXtC
+	 1RsbTZHjv79v1mA6I9DWjBMrgyFDbNPihsHxoQvaWfOB9eYXhAo0OOoa3ufqzxVZkP
+	 ouTFC5civIM1g==
+Date: Thu, 10 Dec 2026 14:38:12 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Chris Mason <mason@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, hao.li@linux.dev, cl@gentwo.org, 
+	rientjes@google.com, roman.gushchin@linux.dev, david@kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH slab/for-next] mm/slab: fix a hang in sheaf refills for
+ __GFP_NOFAIL
+Message-ID: <axq4QHNOsF2dkE36@minisforum>
+References: <20261209050705.18210-1-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,73 +58,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 27/27] media: MAINTAINERS: add Arm Mali-V76 VPU driver
-To: Krzysztof Kozlowski <krzk@kernel.org>, Charvi Mehta <charvi.mehta@arm.com>
-Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Rathinavel Sankaralingam <rath.sankaralingam@arm.com>,
- Shobhit Pandey <shobhit.pandey@arm.com>
-References: <20261208175752.2626037-1-charvi.mehta@arm.com>
- <20261208175752.2626037-28-charvi.mehta@arm.com>
- <20261210-sweet-remarkable-stingray-bcce54@quoll>
-Content-Language: en-US
-From: Vincenzo Frascino <vincenzo.frascino@arm.com>
-In-Reply-To: <20261210-sweet-remarkable-stingray-bcce54@quoll>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209050705.18210-1-mason@kernel.org>
 
-
-
-On 10/12/2026 08:48, Krzysztof Kozlowski wrote:
-> On Tue, Dec 08, 2026 at 05:57:40PM +0000, Charvi Mehta wrote:
->> Add maintenance contacts and file patterns for Arm Mali-V76 VPU driver.
->>
->> Signed-off-by: Charvi Mehta <charvi.mehta@arm.com>
->> ---
->>  MAINTAINERS | 10 ++++++++++
->>  1 file changed, 10 insertions(+)
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index ba4249428e522..194ecf797d568 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -2409,6 +2409,16 @@ F:	Documentation/userspace-api/media/v4l/metafmt-arm-mali-c55.rst
->>  F:	drivers/media/platform/arm/mali-c55/
->>  F:	include/uapi/linux/media/arm/mali-c55-config.h
->>  
->> +ARM MALI-V76 VPU DRIVER
->> +M:	Charvi Mehta <charvi.mehta@arm.com>
->> +M:	Vincenzo Frascino <vincenzo.frascino@arm.com>
+On Wed, Dec 09, 2026 at 02:44:52PM -0500, Chris Mason wrote:
+> If memory runs out, a slab allocation with __GFP_NOFAIL hangs until
+> another task frees memory, instead of using the reserves.
 > 
-> At least maintainer should ack the nomination, although reviewers co-uld
-> as well as this will be obligation on them to keep reviewing this driver
-> code.
+> A sheaf refill drops __GFP_NOFAIL, so that it can fail if memory is
+> short. Then the fallback can use the reserves. But the page allocator
+> keeps retrying small allocations even without __GFP_NOFAIL. So the
+> refill doesn't fail, and the fallback isn't reached.
 > 
-
-My bad, I got distracted:
-
-Acked-by: Vincenzo Frascino <vincenzo.frascino@arm.com>
-
->> +R:	Rathinavel Sankaralingam <rath.sankaralingam@arm.com>
->> +R:	Shobhit Pandey <shobhit.pandey@arm.com>
+> alloc_empty_sheaf() also drops __GFP_NOFAIL, so it can hang as well.
+> For an OOM victim, it can even fail, because the page allocator stops
+> retrying. But kmem_cache_prefill_sheaf() has no fallback, and returns
+> NULL despite __GFP_NOFAIL. The error path of mmap() doesn't expect
+> that, and frees VMAs that are still in the maple tree.
 > 
-> None of these two addresses ever sent any messages to mailing list, so
-> please confirm you understand obligations coming from reviewer status
-> and the statement of oversight.
+> The fix used here is to let the refill fail early with __GFP_NORETRY,
+> and to keep __GFP_NOFAIL where there is no fallback.
 > 
-
-We fully understand the obligations, thank you for pointing that out.
-
-> Best regards,
-> Krzysztof
+> Fixes: 7226265425e7 ("mm/slab: drop __GFP_NOFAIL when refilling sheaves")
+> Fixes: 73eccf8075ca ("mm/slab: handle __GFP_NOFAIL better with prefilled sheaves")
+> Fixes: 4c0a17e28340 ("slab: prevent recursive kmalloc() in alloc_empty_sheaf()")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+> This is an AI generated fix, on top of slab/for-next.
 > 
+>  mm/slub.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index c0068a7e47398..e68057b6a9d8a 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -4849,7 +4850,12 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+>  	/*
+>  	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
+>  	 * succeed, nor to warn on failure. Leave that to the fallback.
+> +	 *
+> +	 * Dropping __GFP_NOFAIL isn't enough to get there: without
+> +	 * __GFP_NORETRY, the page allocator keeps retrying small allocations.
+>  	 */
+> +	if (gfp & __GFP_NOFAIL)
+> +		gfp |= __GFP_NORETRY;
+
+Why not set __GFP_NORETRY always if the page allocator keeps retrying
+small allocations?
+
+Whether @gfp has __GFP_NOFAIL or not doesn't matter here?
 
 -- 
-Regards,
-Vincenzo
-
+Cheers,
+Harry / Hyeonggon
