@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796862390;
-	b=0lu+cX0dE48hCsaGM1e7MIxO/djhJjbbhBiHVgSLSO/ODndCRwvTW6Iokl3i4/a1b7Cu
-	 o5IcAkQrh1OJWMbiQDhfbIj3x9MOQ5rxrLVAWaRefDEqAcq7nNPng0D4XmpIUt6fH5fM7
-	 vKnfHKh/3Nd018F41r5nRskTQCujVXDEW+6cda9Aw+GEyJ1B+UVWEjbymq5UxC6AtHs0c
-	 EsrkmZVVVKtIB3lPvaOfg4JMlDBp2ajIIDC33hPBAHHq53zqIKHc0s73/sI7Gm2DhKxMz
-	 H7w9DHGI9EV4Vwzm0eLeMBdtlm03+RH+4hoTU/URSrfEv0BydgmT5r/JSmErAoPpCew==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862390;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796862453;
+	b=hRD3XFsOzORpL6/JVLYH/0V02ku41I9qKaB6oNFmGdEtjeqCf3oO3YtUqDeCIup2nTmd
+	 uamYUN4Vk/uCEjqRt730DWCFoxwfdav3AUwYUeHdPQAq27+4fGqt4C10kBOAtp38OXMOA
+	 0NrDnx2tU3feRsaLu/ajw/na8LA1O0fsY9pvi1Yhnmh42xiyIhfgmiqobPCI6mx34hjkl
+	 P4aR/Y1EoQmzuG95GF0Y3S2mYuFRjZystHfYfSmiVIVLl7SKYIiEuNGJSMEzodmp6+awa
+	 nnvpdF7rctWTC7IaNOaZkFkFxFV0GOhq8r+AU/5Ow3PaAz6ZGr/bIFRl5izyIOcMT5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
-	b=RKi4q3u3zTl7zBzOMMolXa+noe5ZXHpihH2zIm0rajdWJUaHf3AwSZ88Q81X+OlnGfUE
-	 aXDKQSdRntUyu/lU1PGFyl9vh84Rui8PmOTAspkwuLsJXt+OIDCzFQtgjA71FW17exNYP
-	 gFDD+4hq8aZVt76FkUWTlnyIluQu6f+zCpo02pS5OwvwcZMy5ftRMXhgPpvSagw/+LiW1
-	 IQnO0qdWyDS/8yZcJ6vsXpDDmpqDx7En696OmgMqShnldNpqMo8dbrYRtl0gfSRjpge4r
-	 ocveAa0p1S+ydX948YPOjpqRsSeHI59nz70dpSizm4GZmeZBpu0IIYqIlEVz/3icwkg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RnLjTwB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=0bwekbWNRnKGBTxoIm3Av8Wl8NsBXhXf8ZQo2Lp/hF8=;
+	b=JcPQjwRm7HKx9rbgP8rp7s5j8dj60qJoqH4pW8lVGQxC6m4sMNQ8tdT3Dx2a1aW7gvq6
+	 h2ytDBsZMaWmH1BsUimAI/Pe0wRygbVGpSFQB3rJG+MbPDsAN5cZ6vUnQ4y3cW645Gog/
+	 ec9LScZXbAfZ2TF1iEjGXBbMycalIOFv1fk9fvhZl4aM1WFAUYS4zSmgjtQHs7i6JqFZb
+	 9WWKPJ5ATm159icNV8n2FNtBxT579PALuZ84UD4kUVmwNgS6uvp3MqEaPi4C42kGpGYex
+	 fmMZJHVOW7MHv66S2MMrAWKauxYMWko/jdopoDWTKQNRfLTdUOkdTd4qqf5szQ6Pxtg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tlAxJGqA;
+	arc=none smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1E0606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:26:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD1E0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8A1606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD8A1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RnLjTwB
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso11412775e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:26:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796862388; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YqWGGVUxrrN05FdjAEMwnPVr1IH1OqcOaRb9P/R4c1srsqyVEIDjQfLQ5SffWuiRkH
-         m4EYzNM6ruQcfJi4DiapSPmouckwZA3hzSxKXTIJbbPJieBOa6yVXyJdSHCUVXMJRcuT
-         FPSICFcNly2rot3o84SLkRxf/jvT+E90/kPIiTdukk0IjXKYy3InyUESihJSpgFvpe+t
-         StoRZScWFUFsuhIl2x9KM/5J/4XSnJhNkH2b+0oBtMCcR1xy3d781ryAWLl1x4gM9YRD
-         0WZu4Xj7ssHs4E8Ps9oH44d7artGdj4fv5ZcrY1Sc6iAEcsNatB+qR7qZ4+qaXFz5Q1g
-         a2bA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
-        fh=A2I1v0r/2fkKB0nNRCWIV5U9O/AxHMJG+tnHUSdILR4=;
-        b=JOPlG04e2Va68WGoSI9sJhLpz5W/BA5H0qDe+6KAMzxMMZRRBj1YDcgsf4xBhAgJGr
-         ifG8GzYT3AxwT/jlSGPuirLnkm1BHceNmmA830Dm/QKFiNEPF97dpr2M6XEMwu/kaGWX
-         bNH94dmBThqgySB1ghnu7b0grenDY518tPj2fC88lJulq2SdxBe3G4bD6QwdXTMAk4w7
-         /hC9e4oP4TQgTR0Zuhhw/qZIXrc/e1k6lLXYlEr+JQoqN68T2ANJTwXBSKHF580f0Brb
-         BMOhqpgOQ9xpAbkPIivRV+IYOouHqvlRMAzdCNzDGS31GF7uwBUARDbSW4Yw5sa7re36
-         YmFg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tlAxJGqA
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4c2da74c0so9917857b3.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 16:27:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796862388; x=1797467188; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=chrisdown.name; s=google; t=1796862452; x=1797467252; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
-        b=0RnLjTwB7hK3NGOFJk8q+9ilF+q+vnssICTlTUWp5UPvBPhDlwW6y90mZWjMLux/qb
-         TepGpKrkHTNae02PxeXncsl/sI/As7/DYaK3BTYetJUfm0gn8w8rkN4NtEZvDu8VqSBY
-         w3NGrw2ZtiWn3s95ON4rOpAme3YxA3iMREJ5yWUJ52wwjFIoH0Zvpc33biqFc1oeCmIc
-         kBIQUJZPqMFedIAAQknBZG4DaT6ehdgSVNFuPMjiI+UOUK8OWAB02aVHDu23gz931kI0
-         pDWE1SSCsw+aULBUYVTUF9ynBs7yXpoCj3ow+8yPNTZ7tJ0mRxXxDrCYLwfa+1AZpIfe
-         nyWw==
+        bh=0bwekbWNRnKGBTxoIm3Av8Wl8NsBXhXf8ZQo2Lp/hF8=;
+        b=tlAxJGqAjlPKqN9dAvCiANFiqjXWDAf5Vw1meqaJZz2kcsD7YaphQdUkzwrs7Dahir
+         dxAI/1KNiWE5y6o4R2kUeo4Kwan5cDv+vozcfuybPdmmlUkT+S5RsXn5QfATSdNwR7DX
+         TRPmB91DTmsrcNPNVJ2oY2KzpyNvxlRqghP4c=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796862388; x=1797467188;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796862452; x=1797467252;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UQcWXgUblH31v/GCI2mbghLs2OKnaMmiSnDvg8Vy9XA=;
-        b=etkDYrOEcp9TmXCMx4fKizo1kmo8boMBJ2CAThK9MBQUztca+/bDaAndwsW4PgHEyK
-         JXaA0oLHlR2VP8F8RpP+Tkh7FL5XSMEHvlt7cQLiHSJXBD+eSnWbcmX8reAXxOEjAeUU
-         /cS9l/hHLJTAoqiNQCEWH5mLBQYnmvLJjmzOKeIMCLsbvbJyKfsurYN0SLHGn/wHTmfU
-         QMj7MjfZyy4iaXCQDZqlHSNZ3iUI+G0wCSGvpDnaJgPQaW8vXnEgcjkQgWEXDwcN1hAU
-         cf36Ocni8ROuG+rZiLBeumFQVqn6lzdsCofz10nNkNjNxOyEZbsQhHm3sw5IoBQo5Sh1
-         z8Sg==
-X-Forwarded-Encrypted: i=1; AL+hErESugSDA0ti4UwaXBXc+2p780vSK932TmhpYpuKQ+CBxy6Vw+feqzAIoFpebDm2hyleOeZ2fJbA/fYa78o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pJn/hu9d+U+7fUez9mNkwpRi3HGEDyoip3QBF6rHqd4yJhQt+
-	I8mf85wkYqjkuKVqBfjpTAv33J9CIBYw2YldDuqKTIFLZgSHkVxYv3Mjdas55HzGEbdGly1dq0V
-	yE4+3S8cxUAOJ/WpZfHvEyS7HrC/EyYU=
-X-Gm-Gg: AZFdTZf5Do75+vVSPV0cXzUnWW3F1DGAugoLyd3UoF0dSDh0yK9G4J/2ceGhdcReKvK
-	xICWV+7bGRk1BWMI0+cijMti0fWhi+O9+2IljsfXRu82S3sZ0jrlb2Y2N7IvCANf9u8tRO/8FyE
-	t2T5xpjD6pu7sQqSP/iuWU9wKcwvEGuUbieGXeODRriayH9iLnIXTVjivBNs/t8XYTW22Gplj+C
-	ybeGTjZjyssr/Ms/g0ZeIL0W6RBxq7sNbD0nMNCed0geDwotfMxpadg46xQc8SkIGSEU754DEiR
-	21RnnUFAaufFpFJS2VXIYHOHrgfE39+OxzQfRhcVNCQnr0tNp6ZNK7eGWvop+NGTJcBjkElBssb
-	vi4OW9CpnSGwbRQVJDcZej7hhd1E1IQ0cv7gyI3EykwUsL9CLAnBzvBiHT6bwUqXpGMAHH/7b2z
-	LkXQ6bp9raWvVLbQY0/44nT9OF+Y8fH7yy7TYPHf8=
-X-Received: by 2002:a05:600d:8:b0:4b0:a307:46f8 with SMTP id
- 5b1f17b1804b1-4bc0ed408dfmr60160455e9.10.1796862387971; Wed, 09 Dec 2026
- 16:26:27 -0800 (PST)
+        bh=0bwekbWNRnKGBTxoIm3Av8Wl8NsBXhXf8ZQo2Lp/hF8=;
+        b=lMIPY96/jPNtMUdPQf1nuigtltX9xYZuv2zMORV+8+AM9rimN7anbRs+TrqZevx/LA
+         zs0PVnqp7TrTi3nTuExU8j6rgpWKq+DJoVWof5KrzEpG3PHw1GPfUcB4gJmrpUGn5CoI
+         pJDybmOCSUqpwi1cBu3ggKOkqxvSjkVbijx2esoqhpi1iyqTtqt+kOjGfumEvltIZqki
+         O460QMXJlrMpZUI7q5+qiXk/pDZIVRiUXUFHhXGUulQWzIyqjOxEjbvCoJhvhSqCwAgm
+         vpZtfjTGJrrpE7zSCn6TdO30zdAgfI3CKtL4z8ZmnXgX7o7UVe3Xsnldjm9KKqwq3uVo
+         pfCw==
+X-Forwarded-Encrypted: i=1; AL+hErF+4DCb7zKBG8RI9FbbO1uximPjJ00R1kmHCOuqHIlnMvG1BIq/su9CJr0K6Ay4hAC/vzJjRDgbchXcZMM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ss/e6qfW2LXflIJGynNyo24fNxn8CXwKsDnR+PUyGJoFAGaa1
+	NPXiXDusQ+VUWQULNDGtmINSOGIH0fslm6lFq34K6YLvsyBQ1STWFToCQE6WHiZc6qw=
+X-Gm-Gg: AZFdTZcEMNEwuw7l96AzEzSlSLrwALxLTY6cw4DupMl+5SA8Kv2m8qTjQ6o2ggkbwRH
+	Rxw32RldwFSrq5mKgZ8oEoreo+XwERSpIxXbnRr6RpGe/5oHgfgbXYfTUeMfC5J8GZ/DLGPkWky
+	NjV79YvAQpVp1RpOCZACPxQzPkB75V4rlGh4/pKG9QbrsOqsNMZCg2VlEdPfR1cGZL7JxyHfdVW
+	g6dDNESalZLlQce7D8D5kx+9ZIbB73FIVUHiAvCXbMwYeCSgtb9yS7aJG2LzK1B4TCJ+HJXhBWL
+	mGSZRfcMWkCnWnYfLpWwN5e1BncH7kZlMYjhqXPETWNE4mLwpu3t0rteP0jqrcBY3DvbCz8MLab
+	YF7Mhi1jPmoxk6fUCbxJD0Q/fEz4HnYCN9B1IVpN8JTk3Dvvip6gg5shxHaXIOB4T4b7RR3rFT6
+	r7XRajjbyBE/x/e0sO0xo8i4kMhNqVMV9zrpWLmmuWsOdYSdpDWarwrsft2SobbqYzQfugOX71P
+	jCBxcjr9ZTylUJekDhQzYbzqD+MFrc9btilw5aGW4aV7/hUlXM93FwkU60BoCGOWle/C5ZuKlVu
+	UqJtURjPgBGvzlY19yxH3amthHdNpk0SsdbSP4BL7AghyXd1Oyle05WF6AbmC2cxqdt81nhNztf
+	P7eL2P5v3wD4xMDP238gbLJ5cDTKyEi+tsOmAnwhfGWOqVPv/Wub++pC4nJ38Whq0iBPgCDGEup
+	K16JH2nQfC0t6pIt7WCfoAknNZiQ0vBtRpWAODuLC9LK2UDgeb/Ydo54BRNr5EHhlb8dpOsQTCT
+	aMDR/cmgpHtsEq/BJA=
+X-Received: by 2002:a05:690c:a6d3:20b0:8b3:5f18:7f81 with SMTP id 00721157ae682-8b735b473f4mr9534577b3.65.1796862451763;
+        Wed, 09 Dec 2026 16:27:31 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366ced56sm17134197b3.34.2026.12.09.16.27.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 16:27:31 -0800 (PST)
+Date: Wed, 09 Dec 2026 19:27:29 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Filipe Manana <fdmanana@kernel.org>
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Filipe Manana <fdmanana@suse.com>, kernel-team@meta.com
+Subject: Re: [PATCH 0/2] btrfs: Fix a couple of fsync bugs in directory
+ logging
+In-Reply-To: <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
+References: <cover.1796839761.git.chris@chrisdown.name>
+ <CAL3q7H7Umb69NKMVKqSENDjVb2SSD1O1-Tc2PKp_b8vOoaV32A@mail.gmail.com>
+Message-ID: <axnx8QjPqlsRsUT0@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,114 +100,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
- <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
- <87jyli3tda.fsf@oracle.com>
-In-Reply-To: <87jyli3tda.fsf@oracle.com>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Wed, 9 Dec 2026 16:26:16 -0800
-X-Gm-Features: Aa3M54rAI8W6lsM1EYjBApgjRD6LHXAZ_t_hChrDmLj25oc9EDM1chcosSu6ZoQ
-Message-ID: <CAEf4BzbLi_0g=xPp9BkpzUkCxKiv4uFnz+T=YdV3K8R_v=ZQBQ@mail.gmail.com>
-Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module BTF
-To: Stephen Brennan <stephen.s.brennan@oracle.com>
-Cc: Alexei Starovoitov <alexei.starovoitov@gmail.com>, bpf@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Andrii Nakryiko <andrii@kernel.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Luis Chamberlain <mcgrof@kernel.org>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>, 
-	Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
-	Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Wed, Dec 9, 2026 at 3:51=E2=80=AFPM Stephen Brennan
-<stephen.s.brennan@oracle.com> wrote:
->
-> Andrii Nakryiko <andrii.nakryiko@gmail.com> writes:
-> > On Mon, Dec 7, 2026 at 8:17=E2=80=AFPM Alexei Starovoitov
-> > <alexei.starovoitov@gmail.com> wrote:
-> >>
-> >> On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@or=
-acle.com> wrote:
-> >> > Since this extra BTF data is not expected to be frequently used, we =
-need
-> >> > a way to have it enabled without costing much system memory. We use =
-the
-> >> > same tristate approach as was introduced for BTF inline call site in=
-fo:
-> >> > a new "vmlinux.global" sysfs file is created. The data itself can be
-> >> > built-in, or built as a module which is loaded on demand.
-> >>
-> >> Let's put the VARs into .BTF.inline instead.
-> >
-> > two different data sets for two different use cases, is it really a
-> > good idea to lump them together? I'm trying to understand what's the
-> > really disadvantage to separate vmlinux.global set of BTFs, and I
-> > don't see much. why not?
->
-> I can't really speak to this. I'll let Alexei explain his reasoning.
-> I'm willing to go either way maintainers prefer. At this point I have
-> both approaches implemented and ready to share :)
->
-> >> vmlinux.inline is loaded on demand already.
-> >> Then no need for the 2nd tristate, ko, ELF section and sysfs file.
-> >> The kernel code doesn't change, and the next kind of debug info can go
-> >> there too.
-> >>
-> >> Also drop DATASECs. kallsyms has the addresses.
-> >> Without the offsets there is nothing to dedup, nothing overlaps, and
-> >> kallsyms can stay where it is.
-> >>
-> >
-> > for static globals name is not unique, so having offset/address would
-> > allow to disambiguate them, no?
->
-> Yes, though this isn't as helpful as you'd think. It does avoid type
-> mismatches. However, unless there is a way for a user to specify *which*
-> static global by that name they want, the user can't reliably look up
-> that variable anyway. Most of the time we lookup variables by name, not
-> memory address.
+Hi Filipe,
 
-user can at least enumerate all of them and have their type and
-address. you can imagine situations where what you got is address and
-you'd like to figure out which global variable it overlaps with (if
-any).
+Filipe Manana writes:
+>I haven't looked at this yet, but Sashiko found some (potential) issues:
+>
+>https://sashiko.dev/#/patchset/cover.1796839761.git.chris%40chrisdown.name
 
-also, why can't we encode CU path in DATASEC name or something along
-those lines? or, you can have decl_tag attached to each VAR with
-file:line info, or something.
+Oh thank you! I kind of forgot Sashiko doesn't post directly on some lists.
 
-all this is super custom convention, which is why having it in
-separate vmlinux.globals would make it a bit more palatable, IMO
+I am a rank beginner in the btrfs code, so please read the below as my not
+very educated thoughts on how things look to me right now, and please tell
+me if you find that I've got it quite backwards :-)
 
->
-> Drgn can disambiguate variables using the filename of the CU that
-> defines them[1]. This works for DWARF, but BTF doesn't have the
-> necessary info.  It would be interesting to add such information to the
-> BTF, if feasible. But I don't think it's necessary for this to be very
-> useful as-is. Oracle currently uses drgn with CTF, which doesn't have
-> the capability to disambiguate duplicate static globals either. It
-> hasn't posed a problem to us.
->
-> [1]: https://drgn.readthedocs.io/en/latest/api_reference.html#drgn.Progra=
-m.variable
->
-> Thanks,
-> Stephen
->
-> >> The cost: a debugger that needs only the VARs loads 11.6 MiB more.
-> >> The name .inline doesn't fit then. It's new in 7.4, so it can still be
-> >> renamed. The diff doesn't do that.
-> >>
-> >> It replaces the whole series:
-> >>
-> >
-> > [...]
+1. btrfs_del_items() failing in btrfs_batch_delete_items()
+
+Hmm, this looks like Sashiko is correct. As far as I can see
+btrfs_del_items() takes the items out of the leaf before anything in it can
+fail, thus the async flush ignores the error and the hole is never
+recorded. Recording the hole before looking at the return value should fix
+that and I can do that for v2.
+
+2. The trailing gap in log_dir_index_holes()
+
+Ah, this is my bad. I had thought the last range log_dir_items() logs
+always covers the tail, but it actually starts after the last key that
+existed at that point...
+
+Logging [prev + 1, last] when the walk runs out of index keys should work I
+think? I think that range can't cover a live entry, because indexes are not
+reused and insertions are flushed lowest index first, but I'd be grateful
+for some extra eyeballs on that.
+
+3. Distant holes in btrfs_batch_delete_items()
+
+This also looks valid. I wonder if it would be better not to record
+anything. For example, I wonder if we could COW the leaf with the
+directory's next index key, so that log_dir_items() finds a changed leaf
+next to the hole and logs the range by itself instead. A quick hack of that
+passes all my tests, including the two cases above, but I don't know
+whether dirtying another leaf from the delayed item flush is acceptable,
+eg. for the metadata reservation. What do you think?
+
+4. The overlap check in log_delayed_deletions_full()
+
+Also looks valid, I'll check against the first and last index it copies
+instead.
+
+>Also, do you have test cases for fstests? That would speedup my review
+>(probably tomorrow).
+
+Not yet, sorry, only some hacks and scripts using dm-flakey. I'll send
+fstests cases along with v2 which hopefully I should have up either tonight
+or tomorrow, so there's no need to go through this version in too much
+detail.
+
+Thanks for taking a look!
+
+Chris
