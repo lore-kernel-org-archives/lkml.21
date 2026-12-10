@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892895;
-	b=MXEFHx82P5VwuAH1WaTqzefsa0Vjg0UYHrOlJ4kxBKelBCx3F6ycb+HgEBaWb3/9ugAk
-	 NWByO0BQVUkLxqf/BUchse3ZYPm6nFNYBDIm0M+KdLsT0jsP/uA2hlBwLj3+vjj9ST//e
-	 hSVuF2H4CyxnKoQ5P1grH4e91M+Kl3NJMOYcaEGDwklhDRUDrUfWY1sjGXGi+3vv87tMM
-	 jGqudfG34RrVFOKnUrikuLVwYPun7pextQUoTmqPRMj7XglG0P+Hp4XsXrCwduDgDCK8M
-	 yWOqEiQVgiQRYQO+WwBtDSFnBGaMyauDbQriMvptX6oY6Pnuh8+sZb8Bfyy3wUOF+oA==
+	t=1796892894;
+	b=u57cWkv4EdkJKDRGXYBY5DJ+5bBy5x8rZ3IrsFLFUpfFXrDGw4u+ktyQwweCBK+2OFTH
+	 /e1n7434R8m7/AuMRhswDJQbs4Pn5kPRpuFhngZCT1++MP5GqrRmUfLU7TUQePSEFhE0e
+	 KDd4A1RdZga1+D/7M3CMXJnBbfmKVqyU8W7m4B3pbeG17ufsH3UuexLETBTTh2VN4EY6g
+	 HXayw4ED/D2NngUKI9WgZlpzYtb05Xc3iYrJjtuv9GZp15bGKrKF37pHxlopKhDJwuKql
+	 7mDu62XMYSRP6cmkE7h6MMT0oG0eTQn2OFwOp48i1qPCYWI69wwZnbIYxym/GdKKvXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796892894;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=FdKn0P+hfGzWH9DKmQNIKpZP74Fz/Wu1KKpG8kGQ4m8=;
-	b=RlYTRYoT/uNBRtri2wnP1N7iBU/dMwdLasoIcCrH8dDNW0RKUeqUiL3UsEMYsyIWoVDD
-	 loLwl/19QzmQXrtcgX9cWH7REy7cT+oGgGLkUNJmZE7vYPOzz7YL4JTi240D+IQl0SLv5
-	 YMhFmYyOpVWJbGZAYJGPLY7Lz7plh7jjfdRKVtsxzRGAXecP8ZEyEL/IvwOSWFYUUiZ4w
-	 OKfYKRYC1NC0jQYaGe76ndnB6lrqpx19pk3GvXeFWNnkSKHtrKanihrtNBVOFu6TMh+Y7
-	 wCXn8T+eKuxb7+WJIO9eYBO/gB2/AKZTmDE8GQViHRGtabFGmXF2LvIOLOFbxumQ9eA==
+	bh=pt+UXOnPZs5tatIJsAXopx7eYD+9T89/MR08sCVKYC8=;
+	b=yi024ZmoQoUrTFIqKZsqYqkH4unTRnzoX343ObcOkMpVciw+3J49q+CGRHszdilzkBwY
+	 NxMS4m4xjFGh6G9kIrIohJ/Srp8I4dTfO4V7ympfBreE9FbcrGZNm5JsqfpM20+/qMBCG
+	 8+2ImjKLgoyH6bZbMGJlwDpXcIfQAQnR2K8n3tT/JWUnuKEUl/yzeQx4QsZT/g3v7Ux/8
+	 D7KGyS2fbNv/AYu6lOTOXVgori7MNpj5WTrdVlE3y7vuQWd0D2swMEaw1UY56ZYSRuPLx
+	 R7HA2IU9/eREyIBFNihXiG6Dj4wNrSOZRt00vBAw3HGdA6xk4E5MYoxqaHi3AMnm0vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PQnQft7C;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=2omDBYaB;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wzuZsCrc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qbGUT05s;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B108C60A2634;
-	Thu, 10 Dec 2026 08:54:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B108C60A2634
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B07C60A6F44;
+	Thu, 10 Dec 2026 08:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B07C60A6F44
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=PQnQft7C;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=2omDBYaB
-Date: Thu, 10 Dec 2026 08:54:51 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=wzuZsCrc;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qbGUT05s
+Date: Thu, 10 Dec 2026 08:54:48 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796892893;
+	s=2020; t=1796892891;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=FdKn0P+hfGzWH9DKmQNIKpZP74Fz/Wu1KKpG8kGQ4m8=;
-	b=PQnQft7CgnOjE7jo/dXjxZ/Fmmf/nOX8c/335o0cY3Gi1p3U8uyMskgEeeuQ13jhLTUK/d
-	NzvmRjB4kTVI2QroOd6eGvE43rVqlIMF3+GXlbpHByzAylOq7zSIk10w0V7VrC2E5eBmew
-	dy0NR36y2y1ITOZZhRoh2gaIopCx9311Q0rrCUDl0CrgkUrMzEqL4dG2x6lwQe3V6j6e0j
-	QETbXla1rdtdt/ojvJvxKi+g5oZFzysCTUP/Q0iX0mFrfpveHIbzVBUboSw6FvNDhTS+AI
-	uX1mmCHd8aES/kEqLw9VXSgP7lqmpmD+/wa0EAQF/G8m5L7kOZ1/f+/Q46YXsw==
+	bh=pt+UXOnPZs5tatIJsAXopx7eYD+9T89/MR08sCVKYC8=;
+	b=wzuZsCrcYoW6b5QY7MVydWeLHZ4r2ZH7gEzr9sBwQh3K3C8XyYvbURk5/5ssBgBMO4z77Q
+	CS/uL6MY3nIU/FtICX0aYYhkCaqiNKaXfMj97jYdZ0qDYEgCgPdKdshHMWbP+TeaMVcnCR
+	aJ38OKE6MkD3/PhWKgmrv9oT0/NbjtLX/L3i2tZ9d3WIy1Ige9YVz5WM8ryBQGzw4VI+UU
+	ajPc7m+RZ2efaFg8Q0JbMIPCOWtvxsqdbMPimmISLy43UdYnu697WfDlBRUOkWLk9U4AtE
+	gx49DfRjRSa/mHF9gwHi2TnT9X0I7AQ+8d79eZPrCZphS5CczHqgr5S8+15nNQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796892893;
+	s=2020e; t=1796892891;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=FdKn0P+hfGzWH9DKmQNIKpZP74Fz/Wu1KKpG8kGQ4m8=;
-	b=2omDBYaB5arQf+UaxFhLeWPhZlyTHDXmeK3pStsNhD1oHHa+LVBRY6hfmYfNrbK5uchTwm
-	WXsH0XiTF/kfGbBQ==
-From: "tip-bot2 for Weiming Shi" <tip-bot2@linutronix.de>
+	bh=pt+UXOnPZs5tatIJsAXopx7eYD+9T89/MR08sCVKYC8=;
+	b=qbGUT05sU88xysl3T3EPB0Rc/5ND1A50KQRMdgR8G+TaauD7RUXgAHGFg7QK+9Vqi8jJCf
+	zINHDtfi8TkiDbBg==
+From: "tip-bot2 for Peter Zijlstra" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: perf/urgent] perf: Robustify perf_ctx_{dis,en}able() vs EVENT_FLAGS
-Cc:  <co+6bf73c6ff8ad908c@bugs.sh>, Weiming Shi <bestswngs@gmail.com>,
+Subject: [tip: perf/urgent] perf: Fix refcount_t underflow / UAF in
+ detach_task_ctx_data()
+Cc: dangyuyan0427@gmail.com, vineash <vineash30640@gmail.com>,
  "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261208112650.GU2668564@noisy.programming.kicks-ass.net>
-References: <20261208112650.GU2668564@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261208093645.GT2668564@noisy.programming.kicks-ass.net>
+References: <20261208093645.GT2668564@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,7 +79,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179689289150.2286038.12824466012082408610.tip-bot2@tip-bot2>
+Message-ID: <179689288833.2286038.13150092123454177085.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,124 +89,67 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the perf/urgent branch of tip:
 
-Commit-ID:     d4cfe088dab780abde3a00e0ae9c34a143aedfda
-Gitweb:        https://git.kernel.org/tip/d4cfe088dab780abde3a00e0ae9c34a143a=
-edfda
-Author:        Weiming Shi <bestswngs@gmail.com>
-AuthorDate:    Tue, 08 Dec 2026 12:26:50 +01:00
+Commit-ID:     4ce5a917c2c09bdf0891365634514a9461629045
+Gitweb:        https://git.kernel.org/tip/4ce5a917c2c09bdf0891365634514a94616=
+29045
+Author:        Peter Zijlstra <peterz@infradead.org>
+AuthorDate:    Tue, 08 Dec 2026 10:36:45 +01:00
 Committer:     Peter Zijlstra <peterz@infradead.org>
-CommitterDate: Thu, 10 Dec 2026 09:30:02 +01:00
+CommitterDate: Thu, 10 Dec 2026 09:30:03 +01:00
 
-perf: Robustify perf_ctx_{dis,en}able() vs EVENT_FLAGS
+perf: Fix refcount_t underflow / UAF in detach_task_ctx_data()
 
-It is possible for the perf_skip_pmu_ctx() filter conditions to change between
-perf_ctx_{dis,en}able()), causing an imbalance in perf_pmu_{dis,en}able()
-calls.
+Both Yuyan and Vineash found a refcount underflow race between
+__detach_global_ctx_data() and perf_event_exit_task(); both can observe
+cd->global and cause a double decrement.
 
-Therefore mark the state on disable and keep iterating the same set until ena=
-ble.
+  CPU0                               CPU1 (task T exiting)
+  __detach_global_ctx_data()
+    cd->global =3D 0;
+    detach_task_ctx_data(T)
+      refcount_dec_and_test() =3D=3D true
+                                     perf_event_exit_task(T)
+                                       detach_task_ctx_data(T)
+                                         cd =3D T->perf_ctx_data;
+                                         // still set: underflow
+                                         refcount_dec_and_test()
+      try_cmpxchg(&T->perf_ctx_data,
+                  &cd, NULL)
 
-[peterz: rewrote everything]
-Fixes: f06cc667f799 ("perf: Optimize perf_cgroup_switch()")
-Reported-by: <co+6bf73c6ff8ad908c@bugs.sh>
-Tested-by: Weiming Shi <bestswngs@gmail.com>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+The observation is that since the task is exiting the refcount is immaterial,
+the ctx data needs to get freed unconditionally. So ignore the refcount and
+simply free the data on the exit path.
+
+Reported-by: dangyuyan0427@gmail.com
+Reported-by: vineash <vineash30640@gmail.com>
+Tested-by: vineash <vineash30640@gmail.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261208112650.GU2668564@noisy.programming.kic=
+Link: https://patch.msgid.link/20261208093645.GT2668564@noisy.programming.kic=
 ks-ass.net
 ---
- include/linux/perf_event.h |  2 ++
- kernel/events/core.c       | 29 ++++++++++++++++++++++++-----
- 2 files changed, 26 insertions(+), 5 deletions(-)
+ kernel/events/core.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348e..aa8ce4f 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -972,6 +972,7 @@ struct perf_event_pmu_context {
-=20
- 	/* Used to identify the per-cpu perf_event_pmu_context */
- 	unsigned int			embedded : 1;
-+	unsigned int			disabled : 1;
-=20
- 	unsigned int			nr_events;
- 	unsigned int			nr_cgroups;
-@@ -1016,6 +1017,7 @@ struct perf_event_context {
- 	 * nr_active, and the list:
- 	 */
- 	raw_spinlock_t			lock;
-+	int				disabled;
- 	/*
- 	 * Protect the list of events.  Locking either mutex or lock
- 	 * is sufficient to ensure the list doesn't change; to change
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 629ecee..ef2a0e3 100644
+index aa60e71..0b015a8 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -807,20 +807,28 @@ do {									\
- 	___p;								\
- })
+@@ -5610,7 +5610,17 @@ detach_task_ctx_data(struct task_struct *p)
 =20
--static bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
--			      enum event_type_t event_type)
-+static inline bool perf_skip_pmu_ctx(struct perf_event_context *ctx,
-+				     struct perf_event_pmu_context *pmu_ctx,
-+				     enum event_type_t event_type)
- {
-+	if (ctx->disabled) {
-+		WARN_ON_ONCE((ctx->disabled & EVENT_FLAGS) !=3D (event_type & EVENT_FLAGS)=
-);
-+		return !pmu_ctx->disabled;
-+	}
+ 	scoped_guard (rcu) {
+ 		cd =3D rcu_dereference(p->perf_ctx_data);
+-		if (!cd || !refcount_dec_and_test(&cd->refcount))
++		if (!cd)
++			return;
 +
- 	if ((event_type & EVENT_CGROUP) && !pmu_ctx->nr_cgroups)
- 		return true;
++		/*
++		 * When called from perf_event_exit_task(); the refcount is
++		 * immaterial; simply free the cd.
++		 */
++		if (p =3D=3D current && p->flags & PF_EXITING)
++			break;
 +
- 	if ((event_type & EVENT_GUEST) &&
- 	    !(pmu_ctx->pmu->capabilities & PERF_PMU_CAP_MEDIATED_VPMU))
- 		return true;
-+
- 	return false;
- }
++		if (!refcount_dec_and_test(&cd->refcount))
+ 			return;
+ 	}
 =20
- #define for_each_epc(_epc, _ctx, _pmu, _event_type)			\
- 	list_for_each_entry(_epc, &((_ctx)->pmu_ctx_list), pmu_ctx_entry) \
--		if (perf_skip_pmu_ctx(_epc, _event_type))		\
-+		if (perf_skip_pmu_ctx(_ctx, _epc, _event_type))		\
- 			continue;					\
- 		else if (_pmu && _epc->pmu !=3D _pmu)			\
- 			continue;					\
-@@ -831,8 +839,15 @@ static void perf_ctx_disable(struct perf_event_context *=
-ctx,
- {
- 	struct perf_event_pmu_context *pmu_ctx;
-=20
--	for_each_epc(pmu_ctx, ctx, NULL, event_type)
-+	WARN_ON_ONCE(ctx->disabled);
-+
-+	for_each_epc(pmu_ctx, ctx, NULL, event_type) {
-+		WARN_ON_ONCE(pmu_ctx->disabled);
-+		pmu_ctx->disabled =3D 1;
- 		perf_pmu_disable(pmu_ctx->pmu);
-+	}
-+
-+	ctx->disabled =3D EVENT_ALL | (event_type & EVENT_FLAGS);
- }
-=20
- static void perf_ctx_enable(struct perf_event_context *ctx,
-@@ -840,8 +855,12 @@ static void perf_ctx_enable(struct perf_event_context *c=
-tx,
- {
- 	struct perf_event_pmu_context *pmu_ctx;
-=20
--	for_each_epc(pmu_ctx, ctx, NULL, event_type)
-+	for_each_epc(pmu_ctx, ctx, NULL, event_type) {
-+		pmu_ctx->disabled =3D 0;
- 		perf_pmu_enable(pmu_ctx->pmu);
-+	}
-+
-+	ctx->disabled =3D 0;
- }
-=20
- static void ctx_sched_out(struct perf_event_context *ctx, struct pmu *pmu, e=
-num event_type_t event_type);
