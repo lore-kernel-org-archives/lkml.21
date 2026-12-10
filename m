@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912413;
-	b=ogt5eqTFMG9lKLFuMU7sMZkCQKgD7LPLvpzkTT1lT3RLNpAkL6coU87ogeejjWZy4ngq
-	 zCK68xsMmYuukBoQRtR8hXh08LIQR89yJL6ij0kBKOiq031tFiKQUi4B/JMYHuaPf0sFO
-	 AWaZWEBO5Hs7gXLwR12uDEx6C4IKKnYe0sGp4E2EShKM0p+ij8MNErvO6EwHarWvRLNMH
-	 LM850qFQAbRcxgfBe7dkGn8/nttjNuxmsJmxhP6dGJmYj3CbnoCGtybR4cF+FT8F5jcH3
-	 ccoPuc5mxcRGDzwobLZ6t+vKMcZ8O2kbHWbPqcoquvXCoJbA1njq5S6dPrGxTdIen0g==
+	t=1796912418;
+	b=2ed0ltUHlsGHTQrCAGnE7oEkF452SwIhzl0wlEfDfeT6zWuKFGvDoAn2dZdrrOkZrELr
+	 A7fEpQDuqydFSJYMANkbW7+q4Dmbxz6Ys1dYnWmWmx3P7v/YT3olpLt6DqHQQm2qEodjZ
+	 NDDslshkAfjK5i2NKiyTcBziUVKHn8HlUiAosXJnxSXGA7e7soPGPCvkehTa5dRzt6i7P
+	 iDxorlsvsmyyzQDC2hE77eimSwXmV4GInsydVFTCVox5StjRm/o4YrXVHQEiab8xuZvYM
+	 VAKsdyaq/b8KMAbRDkdL0/PU1woFpF4BACPPb9zsJDXkVPqFl06bq5LjbNvi/U4X8Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912413;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jpLlHvbh/VepAOY4/+EOgTkoJnfaZAFw39HWS1+EI+I=;
-	b=lDOXZ43hf5vYKLY7bL2i9ojV8te5sHguSS6PKusAsel+QtvvheNdZErD/aMiRsmGXPs8
-	 jDOgwGIz+XteGeH+Sp3PsWTh3+TeYFIE7LRgbpgnngA5pUrZa0UY1A9pxGbPaxA/Yf1Vk
-	 4Iuc9uNJUyEmR30lF+9dJcLnaIVM4AOzuRSoZsCiWLDQEIcNrT4zTzSZ7k1yMUn2Iked1
-	 CXNgLg7AXnO5k5SGHZq2vGx6vyEqaMbQoFgSGvNpEgQfjBkFDyZhp+yb1MgaVjtfeft6k
-	 OMsKpj6qfTTspVlGOdDgd3ZjLTzAF3/R6LaMl/rJtyrrFWImJZmT2Q7YHqypRc5t8Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912418;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Sr6Jay/dHF8KYlp//WDGleK/5WXX1LbDOTaOBzNBAYw=;
+	b=z0XsQnjO0Sg7ooNedf13hXP4hr5wQpPZEv/GdQgSE/mAppBQ14EOYdLipLL+Cyq03fA1
+	 EajPLs2eTmTJjZWg/0Ih+Eaz39GrhTmKfmS38m+lX5b41liHQ9DjOH6gq3p+cTaJjqmmf
+	 S+imItTWw2vJNsK0xRZXOVVBR7goDaOqxKLw9B6xb71cAl7jPXU2Fx68Ghq3yveHOoeSV
+	 vWybpH7YB0Fjpg5rYsxx4TKHfWWd8eGGIBJWFZvYJWT9AKYKRfthcLgHM2WgzKiC2vlVw
+	 uFKRGp7vIa/gTVYWGrNeCCHyPX6FJh4x7vfNJZhTKl4bRJt3biM+/WzRmSf1j6OHqvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GBhlVqk5;
-	arc=none smtp.remote-ip=185.128.211.58
-Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7723606A31A;
-	Thu, 10 Dec 2026 14:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7723606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GBhlVqk5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=jpLlHvbh/VepAOY4/+EOgTkoJnfaZAFw39HWS1+EI+I=; t=1796912411; x=1797776411; 
-	b=GBhlVqk5JGoee6QAUhPXjE5GzlNUERKo8bwJew7BOss+wyfdGkOX66GwjdUyZ08L/n8OsCFwwf/
-	f5o1HTqM2PZAQ/0tPfaDdJ185cYZ3U8biwIyQi6e8uF9b5V2lwrX92xeNsm1Y98FiOVm003AGYgWx
-	4ZzzlWpYx28+3NrtCHbMW//+oMCucgb7VONNWK7JDtnpvzrUzb0n4bg/d6EMYZ1v7HzAH48kQdvdg
-	7TNGoV1qujoKBgJ1zeSg2e3bsYq0O2+xN8DonJreNekOuuwXTvQBBsXNGhVFrdVjIeDOgOc3cr/qc
-	P5jh2kYcGZAV48t8ZZ0JKAE2EVQeJJM0/pAw==;
-Date: Thu, 10 Dec 2026 15:11:16 +0100
-From: Brett A C Sheffield <bacs@librecast.net>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
-Message-ID: <axqzBHb25p6Tev8v@karahi.librecast.net>
-References: <20261210134019.829754986@linuxfoundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175E4606A330
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175E4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-862b3a39d0dso1190154a34.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:20:17 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796912417; x=1797517217;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sr6Jay/dHF8KYlp//WDGleK/5WXX1LbDOTaOBzNBAYw=;
+        b=UG3vgRAqVZgooHGifU7Il1hctFG8GGGRCcyclk7Eprg7qDONULuFGE0iFlCrfBuKHI
+         mfCSF5kBLLrDEfH2HY6KGgBg/HvfjaU8mpGOJ5BF3h9p/QHVeIQECVegGSREcl8ZcLXW
+         8dD3QXc0okZkGxT72g5K2gvzdFvpLSK7NZWy4RFoMuKS7P3vwf9+RvkXi5/tUeYaTjjB
+         UJDyQkZCaFYeZ4TBpmZ292c2XJAF//2cOgX6xajKieCbGCOzumEh+Y7IvX98lIsJ+wl0
+         eOt3YcyvRtgTyEBLLyjUOXKCIDDJtshLzbZQJTtewQUv4Lxnb3ijVWtTKd9hVrP9OCx8
+         INzw==
+X-Forwarded-Encrypted: i=1; AL+hErEHy7HlLZuRzgovUZa2IQ3BE67WnsDNIqfBRvL6M8+gVZWZWOlGq4LeXvTB5dwPJnwv3bOcIvgyPIW3MlE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+68/avZasXKaZgO1vgobBk/jDimL6ABx49mXBSJhgbzy45MyUO
+	HqpQI89qfESBFaxLXIsfSSK3rvpleUJR1pQaNXIKaAT394yVTSEj4JmcVNSE
+X-Gm-Gg: AZFdTZf4wvOmZ0SUHwHX8O/Njky4tWpigIjR/in5Ud2iGCO4+BmKM+qwoc6B+oVgq0R
+	39U1xCksbNvYFF44p0NSVGcSX5bscq4gCgqKUBx/VJBrGaPzfki7rAS5sPhTnbSgDuQ0je+8mNu
+	HeKESXyHSDI6Cv6IpPzsWZ/kl+5xJXSphcxawsaxurFcPmdzanqt3Ess4UxwDinFsy6wsUOncjS
+	zvPMZd+Ij3Urujbyk54uw/z3VGdYebDPv2zKFOVv/GKZf2JI6CWpUWQFFdhpZMN4oPqY2DYmDI2
+	Lw8bS8d19SB7u6mfE9YUsqz7VEZvT4MVdmRJamR0Bj0ttQlQePqfPx2fyTDQVrNj4f67kAXS36z
+	PjIOB/MqOmeJ1j0gDLg7d51ibsNQbTUuyM6QXg1yEMXyyVxe1ROMjNMDI6VMrhvVq8YxdIYqPWd
+	rTZO4w6saaDLMNPhCdOz/GZR1OsEuZV7mgoJygCJBPGsKHpWkUL1GXo8Yji49uzg4Yc0AYIM8Jg
+	uPyCbC4NbdBIcbrMNBNnWr9vsF0xm8nPEStQ5hMS4te6bd/hmr3HAbIT/+LqbgWUN4r/SD1hDa9
+	JNOk3RikfBxKrRVpI3dKIXGocCIXLcjs+zHyTjUo5BnU5jzgUlOxdsvwcCT6D2gdqoJstMPjkTc
+	PjPK2L7Ifyefm588T/sNcCBlhELuLs8kPbC71HORZCUJeXQ==
+X-Received: by 2002:a05:6808:6807:b0:4fb:6996:aac9 with SMTP id 5614622812f47-57f93de9ea4mr5749341b6e.35.1796912416879;
+        Thu, 10 Dec 2026 06:20:16 -0800 (PST)
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com. [209.85.160.53])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f960d276csm3904801b6e.17.2026.12.10.06.20.15
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 06:20:16 -0800 (PST)
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-48eee44b908so1231344fac.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:20:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGhxN35i5woJtH0+npvtbaYyss0ZG9fV3bogjAcm6zFhUs+bZhN8XPto4HiBguYXrOxyLD7dgf9i7Ybgy4=@vger.kernel.org
+X-Received: by 2002:a05:6870:f614:b0:4a7:4cd1:6f37 with SMTP id
+ 586e51a60fabf-4f510c6d034mr4820580fac.19.1796912415708; Thu, 10 Dec 2026
+ 06:20:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,66 +82,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261209143431.19529-1-fourdollars@debian.org>
+ <20261209143431.19529-2-fourdollars@debian.org> <87se058qa7.wl-tiwai@suse.de>
+In-Reply-To: <87se058qa7.wl-tiwai@suse.de>
+From: "Shih-Yuan Lee (FourDollars)" <fourdollars@debian.org>
+Date: Thu, 10 Dec 2026 22:20:03 +0800
+X-Gmail-Original-Message-ID: <CAAT15mMz_DQ0UJ7a8fAmFKV5viDrRXoHV2_JPgzrGaMh+8+rjw@mail.gmail.com>
+X-Gm-Features: Aa3M54q_hLCpmVq6WTFTGOgmFU-RyrS6f0O7yZAMwNc5ukw5YuhLawGxoTRW89Y
+Message-ID: <CAAT15mMz_DQ0UJ7a8fAmFKV5viDrRXoHV2_JPgzrGaMh+8+rjw@mail.gmail.com>
+Subject: Re: [PATCH v3 1/3] ALSA: hda: Fix unbind PM/jack teardown ordering
+ and skip blocked jacks on poll
+To: Takashi Iwai <tiwai@suse.de>
+Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, Andrea Righi <arighi@nvidia.com>, 
+	linux-sound@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-10 14:33, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 443 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> and the diffstat can be found below.
+On Thu, Dec 10, 2026 at 4:59=E2=80=AFPM Takashi Iwai <tiwai@suse.de> wrote:
+>
+> On Wed, 09 Dec 2026 15:34:29 +0100,
+> Shih-Yuan Lee wrote:
+> >
+> > Fix three core HD-audio codec teardown and jack-polling races:
+> >
+> > 1. In hda_codec_driver_remove(), driver->ops->remove() currently runs
+> >    before snd_hda_codec_cleanup_for_unbind() calls pm_runtime_disable()=
+.
+> >    Because __device_release_driver() drops its runtime PM reference bef=
+ore
+> >    invoking device_remove(), pm_wq can run hda_codec_runtime_suspend() =
+->
+> >    driver->ops->suspend() concurrently with or after ->remove() frees
+> >    codec->spec, causing a use-after-free.  Pin runtime PM active with
+> >    pm_runtime_get_sync() across ->remove() and
+> >    snd_hda_codec_cleanup_for_unbind() (canceling jackpoll_work again in
+> >    case resuming re-armed it), then drop the reference with
+> >    pm_runtime_put_noidle() once runtime PM is disabled.
+>
+> This is OK, but if we do, the coverage of the runtime PM could be
+> widen.
 
-  CALL    scripts/checksyscalls.sh
-  DESCEND objtool
-  CC      init/version.o
-  CC      init/do_mounts_rd.o
-init/do_mounts_rd.c: In function ‘rd_load_image’:
-init/do_mounts_rd.c:277:9: error: implicit declaration of function ‘init_flush_fput’ [-Wimplicit-function-declaration]
-  277 |         init_flush_fput();
-      |         ^~~~~~~~~~~~~~~
-make[2]: *** [scripts/Makefile.build:250: init/do_mounts_rd.o] Error 1
-make[1]: *** [scripts/Makefile.build:503: init] Error 2
-make: *** [Makefile:2040: .] Error 2
+Makes sense.  I'll split this into its own patch and widen the
+pm_runtime_get_sync() / pm_runtime_put_noidle() coverage to start right
+after the ext_ops check (around codec_bind_lock and the rest of the
+teardown up to snd_hda_codec_cleanup_for_unbind()).
 
-git bisect start
-# status: waiting for both 'good' and 'bad' commits
-# bad: [d4daf846945b7d1ca7ed85939d5a0ecc163723f7] Linux 6.1.195-rc1
-git bisect bad d4daf846945b7d1ca7ed85939d5a0ecc163723f7
-# status: waiting for 'good' commit(s), 'bad' commit known
-# good: [4560fa720c48d7341a248bbd0d722db71ba6b421] Linux 6.1.194
-git bisect good 4560fa720c48d7341a248bbd0d722db71ba6b421
-# good: [c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9] Bluetooth: validate retained LE Create CIS command length
-git bisect good c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9
-# bad: [08fa167bb8f642524f384895c5d03add4cf677eb] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
-git bisect bad 08fa167bb8f642524f384895c5d03add4cf677eb
-# bad: [36dd0276b06501c56a36a18cdadd62c9955ac8a3] wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
-git bisect bad 36dd0276b06501c56a36a18cdadd62c9955ac8a3
-# bad: [50410f46dc28f298e56799824431a3e17bdde867] gpiolib: fix fast-path cancellation in gpiod_get_array()
-git bisect bad 50410f46dc28f298e56799824431a3e17bdde867
-# good: [cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d] ASoC: rockchip_spdif: select REGMAP_MMIO
-git bisect good cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d
-# bad: [beddc986431fec8af0e9e5f12f06e6e563c4e5a4] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
-git bisect bad beddc986431fec8af0e9e5f12f06e6e563c4e5a4
-# good: [be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d] bonding: fix missing down path on speed/duplex failure after FAIL->UP
-git bisect good be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d
-# bad: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
-git bisect bad 467159a5151455b82ad7deeb2cafdb33a405fc8f
-# good: [71fbf1484bf0addc066bc58478099deeaf7628c2] tcp: initialize send sequence numbers before deferring TFO
-git bisect good 71fbf1484bf0addc066bc58478099deeaf7628c2
-# first 'bad' commit: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
+>
+> > 2. In hda_codec_driver_remove(), snd_hda_jack_tbl_disconnect() runs bef=
+ore
+> >    driver->ops->remove(), unregistering jack->input_dev while codec-pri=
+vate
+> >    delayed jack detection work (canceled in ->remove()) may still call
+> >    snd_jack_report().  Move snd_hda_jack_tbl_disconnect() after
+> >    driver->ops->remove().
+>
+> This looks like a wrong fix.  Conceptually, disconnecting before the
+> remove is the right procedure.  The problem is rather the core jack
+> layer calls input_unregister_device() that also releases the
+> resources.
+>
+> I guess this should be changed in the core side.  e.g. take the
+> refcount before calling input_unregister_device(), then
+> input_put_device() at the device free callback for the jack.
 
+Got it, I'll drop the bind.c reorder and fix this in sound/core/jack.c
+instead (taking input_get_device() before input_unregister_device() in
+snd_jack_dev_disconnect() and calling input_put_device() in
+snd_jack_dev_free()).
 
+>
+> > 3. In snd_hda_jack_set_dirty_all() and snd_hda_jack_poll_all(), skip ja=
+ck
+> >    entries with block_report set so software-managed or transitional ja=
+cks
+> >    are not overwritten with hardware pin sense during jackpoll_ms ticks=
+ or
+> >    resume.
+>
+> This has nothing to do with the above two?  Better split.
+> Overall, there is no reason to mix all those in a single patch at all.
 
--- 
-Brett Sheffield (he/him)
+Right, I shouldn't have bundled them together.  Also, as the bot
+pointed out, overloading block_report would break ca0132 and cm9825.
+Would a separate flag in struct hda_jack_tbl (e.g. sw_managed) in its
+own patch be acceptable for pins without mechanical jack sense?
+
+Also, would you prefer the two core fixes (sound/core/jack.c and
+bind.c) sent separately first, or kept at the front of v4?
+
+Regards,
+Shih-Yuan Lee
