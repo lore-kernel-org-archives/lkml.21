@@ -1,83 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796905616;
-	b=32lld7cowYFweR469UFlErpwPiLzdfex8/hR5wcwC9qdCaLgqRg6YmIEHXzSb7w6Hk7y
-	 QbFVo8Rn0ST7upBDO+0uY/hKxmm3C/kJVVIJGCEfQg9GF/OvN8SRh7OHihNmDPtBy/HHM
-	 L78WjZ5TuVM/pX+3ROPdIgJvqiS8PnbrPQ29em7G7tLy1sSWM2+kSgGzq0vto5fGPzLal
-	 +1kx/bczuvNWRLACJkfhu9UAYZh5OZ7lDcUm3VUKWIptW3+qrZvuVB7gFH+EBqucaKrZP
-	 GNqx5rZQHspZ6zcPEFAiMPtzPKvoZaeOcLN2r3IvMSdnayS5LNSbDXNGC6VM++Z7kOg==
+	t=1796905619;
+	b=apnlBzLF+p9oqoxFOzfvOpb6tKP4Tk71/SmrlXOtLhtfNH4st9kAXxhlNDhqrT+mbQ9L
+	 WothmDrDnZuSzLYGTEqElg218DGuJ4Kxs7DyYjZSRmHBBqN/qx0C1O1hqyE8k3Egve1ZY
+	 3JVD3IqbPNIJfLIUnL6XV+/GTkVKY/3Q6STGKypjWIT+Lpd7+YY4zmTRad1nI9j1F71d9
+	 mxW5ZMQ0zQuDoyVQ/L8Nwm1HtWorSWdR/0mzpKc1Y5bxTuMRKue/6uxGq8j+He5n/v5bT
+	 /hW0umLycQJjQBUiQhaKUnEe4LK5UgGxF7FyzEHODGRxF2pdHSnHB+oEDCvvOq+Y7pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905619;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ksYPqMiZVlEwSh1sDNWAk2HMsBV1SpkGVkLBbKzpnCw=;
-	b=P73uJ6PUaxyBGRuSXEk8T9h67KdyEk7YqtPw7nsin8uhRjI5HGT07HSMqirDuqQ4mKWi
-	 3FixC8i4i+v2sFqfAYZHuZHmTrz8M+dqu5u+RCe4QJ8OmTKRjn9iwIchpN5aQWDB2qHNI
-	 CWjbVp+/IQb/x/HLaPMJD7utc4iNCTIDkfrLEj7NvW4ARuhFPb1z+B4Z15Lmf8aA63kNx
-	 ooZIyZjClusqDEAHgpYhB/7zHSdzVyNpQtKK92/C8iIeBQNU9xW0sgy+UJ0KSf23B7bk+
-	 UyaNd+DIUpLpZvr41HvIx5iOZrWQ+IynwsvBI52pMRe10rXOVHMSE4wp9fiW0KuAgbw==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=LHY6tPUqsShWZhcRxUcNI7cUFMyzMaGHW02CyKi+Z0o=;
+	b=vwbx88qnQb1+jHLk13QRBHBxxeU/5Q5yJS3nscr+Z4l9YKe6f3xPUvOEYyvVT1SyQ0X+
+	 +z+JzmiS1h13Ksi8O4vPt4u0yh3oHsDIIdYimTqUU3JnfxJoV4nUPTRl1sw8zqV62m/Br
+	 0XYhmgKq/oGt3bZAKbs6h9g0neQZKL7eHa13YgBTPOrUF9Mg+8EcMNHbLawrDU1RGFJqx
+	 mHgPlffkJO/Fdaix52wqhpd4zag14ICsZlQl0gHcpdSzAqeo7ghcvDzZXqcgNNrsZvpXq
+	 0TUGAQenMSltkQaj74hdBkCplNrJuGORWRLJzrQQK/8Szc3tRPD8pZ6b8MUw5tXmHYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VzTlbUbj;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzdaBk5C;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B01606A31A;
-	Thu, 10 Dec 2026 12:26:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B01606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC814606A32D;
+	Thu, 10 Dec 2026 12:26:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC814606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VzTlbUbj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gzdaBk5C
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796905615; x=1828441615;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ksYPqMiZVlEwSh1sDNWAk2HMsBV1SpkGVkLBbKzpnCw=;
-  b=VzTlbUbjLqMpbW/zuyc6sV1O1JxYiMj+FQFECSzo7WlLBxNnhcdm/yPT
-   rtw5pabaxJ34aTP3wVf3uyFQz6CWEhMkAvX3Ps6GxN6L+ruwXkHgiiJGy
-   oYUOhC0ktyVOzz4fmZBefFwsjwhH+j/I+0YLdfZEY1TIeC72v80WM8nJy
-   81GfxP9gW2gprSAjZxGvyVaKAokN7bfDWC9eYe0X6B59YwUHMIPwkgDRj
-   /JPGlFmesYBpnyXoxZNHaYdShsbYa32JQhTO7ci+HTb7RaxfmpWGXz8KB
-   hy6BGn5OT2NY8h+bh/3oUf1NPQCE2va5cuhG+NkM0ovSMPqEomRWH81Va
-   Q==;
-X-CSE-ConnectionGUID: AjfMuraDQv2L+84mCWeVNg==
-X-CSE-MsgGUID: iIAjqrzZQO+x1WKI4zNsMQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5805198"
+  t=1796905619; x=1828441619;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=LHY6tPUqsShWZhcRxUcNI7cUFMyzMaGHW02CyKi+Z0o=;
+  b=gzdaBk5CHcqbFhbWRVbSHOhhZsJ//+ZyzI5tc/RROKYlD9AJn29w4Ge+
+   /QVAB7XCvC8QQMKCiZCs13397pq7ZT76hP6/yTKAs4rwxsdnfNcxEzsJr
+   oLl0gaEhqgizzDrweX1TvdkorIV2t4taGk09LLVymPRcT06Vv0ATnv/8W
+   /B3Kctr+I3tA2QkYRafd1K+at0XPx8lzzt3mh2LjjqupqxECNls2+AKRo
+   akltdAnFOCRMbBm0F2wFG3OhX7y1rl3pfq0xRKQzjDkxiTdbsPYzTYKtG
+   k/LchsALtanx/cgjlHH4Ntf9ELY/EySjuRqLZHuQ196p0Qt+4wR8Ql80t
+   A==;
+X-CSE-ConnectionGUID: SHFSAkULT0aMVFdRABCxvg==
+X-CSE-MsgGUID: H/oUnmZCSIWUSHPsNuJWGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5943801"
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="5805198"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:26:55 -0800
-X-CSE-ConnectionGUID: gRUkG3WWR02pnAls2qG5EA==
-X-CSE-MsgGUID: S2/PBOsVQY2uGLBD5F2xEg==
+   d="scan'208";a="5943801"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:26:59 -0800
+X-CSE-ConnectionGUID: Mhagly6ATSOiTU8zg4Z4Ww==
+X-CSE-MsgGUID: 7usk8ge6SL2NJjIoq0eViQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
-   d="scan'208";a="15592810"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 10 Dec 2026 04:26:53 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xbdEY-0000000061X-3SkV;
-	Thu, 10 Dec 2026 12:26:50 +0000
-Date: Thu, 10 Dec 2026 20:26:43 +0800
-From: kernel test robot <lkp@intel.com>
-To: Dmitry Baryshkov <lumag@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] regulator: qcom-rpmh: don't read back XOB resources
-Message-ID: <20261210201619.1tlW7XZ5-lkp@intel.com>
-References: <20261209-fix-sm8150-rpmh-v1-1-181f292c1ce4@oss.qualcomm.com>
+   d="scan'208";a="15447109"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.17])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 04:23:52 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>, 
+ Xi Pardee <xi.pardee@linux.intel.com>, Daniel Betz <dnlbtz@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Angel Lindo <angellindo@gmail.com>
+In-Reply-To: <20261208213810.562280-1-dnlbtz@gmail.com>
+References: <20261208213810.562280-1-dnlbtz@gmail.com>
+Subject: Re: [PATCH v2] platform/x86/intel/pmc: Add Sunrise Point-H support
+Message-Id: <179690542650.7055.14485848981627314756.b4-ty@b4>
+Date: Thu, 10 Dec 2026 14:23:46 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,34 +80,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209-fix-sm8150-rpmh-v1-1-181f292c1ce4@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-Hi Dmitry,
+On Tue, 08 Dec 2026 22:38:10 +0100, Daniel Betz wrote:
 
-kernel test robot noticed the following build warnings:
+> spt_core_init() decides between the Sunrise Point and Cannon Point
+> register maps by looking for the Sunrise Point PMC PCI device, but only
+> the SPT-LP ID (0x9d21) is listed. On Skylake-H/Kaby Lake-H systems with
+> a Sunrise Point-H PCH (PMC 8086:a121), pci_dev_present() fails and the
+> driver takes the Coffee Lake path, using cnp_pmc_dev. That map does not
+> describe this PCH, so the debugfs output is wrong.
+> 
+> [...]
 
-[auto build test WARNING on d14d00a5fea1ee2540be6a2238314b7ba1e41f86]
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Dmitry-Baryshkov/regulator-qcom-rpmh-don-t-read-back-XOB-resources/20261209-153923
-base:   d14d00a5fea1ee2540be6a2238314b7ba1e41f86
-patch link:    https://lore.kernel.org/r/20261209-fix-sm8150-rpmh-v1-1-181f292c1ce4%40oss.qualcomm.com
-patch subject: [PATCH] regulator: qcom-rpmh: don't read back XOB resources
-config: nios2-allmodconfig (https://download.01.org/0day-ci/archive/20261210/20261210201619.1tlW7XZ5-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210201619.1tlW7XZ5-lkp@intel.com/reproduce)
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261210201619.1tlW7XZ5-lkp@intel.com/
+The list of commits applied:
+[1/1] platform/x86/intel/pmc: Add Sunrise Point-H support
+      commit: e1468e753a785f93c72f2e87715e22c651dc76a7
 
-All warnings (new ones prefixed by >>):
+--
+ i.
 
->> Warning: drivers/regulator/qcom-rpmh-regulator.c:508 function parameter 'rsc_name' not described in 'rpmh_regulator_is_xob_resource'
->> Warning: drivers/regulator/qcom-rpmh-regulator.c:508 expecting prototype for rpmh_regulator_init_vreg(). Prototype was for rpmh_regulator_is_xob_resource() instead
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
