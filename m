@@ -1,78 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796902780;
-	b=VXSICm+MWc7KQmOdP7nQT+csNAZjeizoO6Ui8NtsrkHFxdJu+ZWYa/0F/l+peGVyJ8Wt
-	 Phh02ct+yfizU+knjMTrrbPi4xphJlnOSaYRnBttJWAfxSMR1bI5IUVRxQ86e8qnsjVf/
-	 GuC6SuAZ5mSTbrh7vVRctmnpHNw5Lleu5uN2IqJxBkV1aumgVzgmWP5bjCyWiNZXYaMeF
-	 8DWdSISKPnpZbOB+MHM8yTzhplsZkN44kWNzvdoJVgFEKBJ4P+QCINdlTIBx/Swy324W4
-	 fqgu5rh+pI9LttVkjWpYDOix5uYm0Go4PAcew7e7/pByoxKsoUEw8ScPk54hXXG5waA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902780;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jdanvLdjs822XsFKXbMBqqhdGTbjhW5LY/PvyQm2aeE=;
-	b=LtK8RlkLol2NhOgNrJn/WywOz+x6F5mvW/XAG+sm3y5gASDflFbyZHjCl9qWyeQM1JF8
-	 05m9BQMwtdwD5bhSNdvrh+aPCZFGqM+F9MGX0SsA2h1RX5Wx1jdH75/VfY0znTsNJvnKy
-	 8+TQ6ncv6JxwQzaBJ4UZkQ5DGnq+MHWgEaJHbUzQ+Yx1NUeR86kYFBt20e5/hUWWaLK4T
-	 +dIVXl+Lly1dWp6FXp9xilkmIhrCyUmFdfcHiX+zI5k49pqmiWuyrt8PXNBhUaQcS3+Eg
-	 qeaburp3ANbedejaAnH6YEL3XktHJ4sIpMaCC+zet2IkG0kPpMISnC/M8XepyFn4w5A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGrby3wK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A608E606A31A;
-	Thu, 10 Dec 2026 11:39:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GGrby3wK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796902780;
-	b=IsNbd3DyS2uQgCfCzxsUYV6fia5AJsgSC3LXOFmSBcV8rZC24wmKlbFOZN9OTSCjQ+Ur
-	 PwTFELW0OonPh9xRL/dKd4N1EwcDNvD1NBpuDkGigzfCSj6/geU/WaWV9DUUK+/O9AmkS
-	 VC4InCjYoN5Twgdi2l6Y1V3WiWfn/gj3XSqlt+aWiie2tiEuxnJsYKpXVs7+5/Rr3ZBQR
-	 mZ/gWcmlKm12X6u9RgD+Rsk+Vti0L6BtgReW0Ly/rVB7Zbd9e8H5eQJPjujkwBp5zXz10
-	 GwNHcYiM+eFSk022gexJOnu5rKSixnfJ0iqwuMLLLzM+s3dikixo0MYbfF80MvAe2uQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796902780;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jdanvLdjs822XsFKXbMBqqhdGTbjhW5LY/PvyQm2aeE=;
-	b=cV/wmEbBziWohQA0vdsRsPvsRrO6K9hOohE4LhTdsTBIiaIW11R6qeoJp3PW7JbUQTyJ
-	 KfFL9cF/t5jpUAa4DzmRDjdn6c9IUp9D4z8JRlqhAdQYy86s5ww+nc+V8Vqs9e1fGXCQq
-	 OzSe0Dn67nQKIMczLpniJzFGr/mIiUBSm1ph0DaTZSrZ0A2TT224bXhA2J40Gk/Rv3qa9
-	 O0ARn/Ew6lt5EKU9WorGEGtOMUGae4aSM7tCj8D6x8H8JIyfXjW2wG5R62ehfiBX+i/hy
-	 DqRsNp807FPnRdxtamUEMzlEvqxMckjxF7eGWF/phPOlRLJhSuscLXaUUs2KywF393g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796902851;
+	b=yxNkwnKGcYHD7d3Boz5R2Xq1oyqtH/c7AGciLSkmWlgGitAe4uYyrmhyOcZVnCtGqnmb
+	 1El34yzwmtxfTEKgTzSIs2y+6zF84UR8jYs7+FXPHQC2eGhYzcNFH1oa5JZEqwqkpWExz
+	 l9nVsfB25hVrxyxQEnUFpIHOZHD5vPSmSxrlcZGG9fZbccdATwfgH8oLQSCllauNcYAIR
+	 0U8zT+ecC6RM5fF479YlFBjcMdHcqfYZlwqiIE4Gkc7Sp7SqO8sp9zPncZO00ZCFe3p7b
+	 khXP+FWgF3d0rmJMbBKymV6nAMaPq/HVq/3/fWkeME5+5aKykBvtVXWQAt6AK7+l/sA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796902851;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=uULphhcBVNedBSMbBNb93fctNZY6l9s3xrYMLnre9do=;
+	b=vZZMGZZSmqwqrgwVhIXc9sFYhzu24Xb6xEBgm2PHDK0mJ7sgpa84wLbYEu0GqaIdQ0Rl
+	 KeHMGSd/vwDGqFuOP1U1qnD54zxkivrtv1owm7WuQcP9dyy59OedzsdIPUiMVSG5GCaL0
+	 9LQEMSEjJXXmn3+OrRjMxFwh2yRl5vViDsreTVHQAZCcMQ1gHBk4GHCizehjsH5zcjNDO
+	 paJDgMG4PtwhhYKypsOvI/TLxmRDJLYV+dOeBZWzfKt1uWWfmOQ3q0ySKb5H5w0vUgZIX
+	 r4CBPp6xIrv3CD2C/ykQ6X+iTt+fOgOi3+5aK28p0CM9LJM6nXym16JOuI4/8gOFhkg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=G1SeZpea;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D06A21F0092B;
-	Thu, 10 Dec 2026 11:39:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796902780;
-	bh=jdanvLdjs822XsFKXbMBqqhdGTbjhW5LY/PvyQm2aeE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GGrby3wKb2Nbp4cMBGDs8Tvrk/+bF2mVb6T4mc+xl+uk59VtRnqFYnHd+5UOBBZWk
-	 zaySMSauArFfNNcAKwAw0jfYtSqpakIwshV3oQGByOgyD21GrQiNJT5JPrbFMItN7O
-	 v23hb/piVhZ6cCERp0MVPfpphwUWZ1jc+HajfrkfRCS36LLCGzQjw3BQp51LLvyCZA
-	 IkKT8doZTEN5159XN0t4bgfQFcAJECfiqX+MjIMD9fZenxtily7bF9jAPApzwpuB5G
-	 NH/nJwOyllfdES5HvALLirUe1J0N/WSVZKlxQgiPnFtEQxUxhDDp4B8oOeSbFGdHJL
-	 PtwXRHesy8O9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2FA8D51F5D;
-	Thu, 10 Dec 2026 11:39:39 +0000 (UTC)
-From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
-Date: Thu, 10 Dec 2026 14:39:35 +0300
-Subject: [PATCH] ASoC: sgtl5000: Retry reading CHIP_ID after enabling MCLK
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7E8606A330
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:40:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A7E8606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=G1SeZpea
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LcrND3494931;
+	Thu, 10 Dec 2026 11:40:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=uULphh
+	cBVNedBSMbBNb93fctNZY6l9s3xrYMLnre9do=; b=G1SeZpeaO/46iWi9YI2osW
+	S53+5xEvz+T+lBqRQ1WRCkJB/FGG7XPVy8QE5L3s9NwgtZy8Uzv1QUrp/xSK9dPF
+	La/xMB0PelVh6dCabj/Gg0tAbHeDxAe6uuzRfB56662zqZKiLV1JjncOYtHzYReu
+	RnrQ92pgxVPXYuRycFLXXcZ2p4pTt8srkEQ5FpD1gwcbe12TXNylOAOn/hqwGmvs
+	3Ae3jYrIKGyTW5MEo4bf+2g5MeMh/DLLyFPRHY0+f7B7vjZbDChw1d84ZYW6KY0X
+	LAAECOxWr8RkOStFOzPGtNNFVZjb3T+g9W6IrnnctYFdcx3MAYe6NslVSqQItehw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4je71qnd23-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:40:40 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAAnYp42876903;
+	Thu, 10 Dec 2026 11:40:39 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jftnxg4h6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 10 Dec 2026 11:40:39 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BABec7F11207214
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 10 Dec 2026 11:40:38 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9414D5804E;
+	Thu, 10 Dec 2026 11:40:38 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A9EC35803F;
+	Thu, 10 Dec 2026 11:40:34 +0000 (GMT)
+Received: from [9.123.7.57] (unknown [9.123.7.57])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 10 Dec 2026 11:40:34 +0000 (GMT)
+Message-ID: <771a9a6f-6404-4f7c-bec5-84a711009247@linux.ibm.com>
+Date: Thu, 10 Dec 2026 17:10:32 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,72 +86,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-sgtl5000-mclk-v1-1-05b8c90822b5@rambler.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MD3eL0khxTAwMD3dzknGzdFNPUZANTAwujJMMkJaCegqLUtMwKsHn
- RsbW1AMnGUq5fAAAA
-X-Change-ID: 20261210-sgtl5000-mclk-d5ec05082b1b
-To: Fabio Estevam <festevam@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796902776; l=1333;
- i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
- bh=ugcEtaKouG9EYbBNaVBJ61v13ADJJLH5ctd4gEV7eEY=;
- b=ig9T7Or8/1yCa3OguzF49Nj9RWoeW0MpRq/HAFR2fkGycZjDeYZe/4E/1aVs+kbwi/qPGrqkb
- PdAbeqqUWpkDbgwiR6yj6CVXU8Np+8bvyg+j2Ifg+DiT7bg2Av45cM1
-X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
- pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
-X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
- auth_id=1824
-X-Original-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Reply-To: minimumlaw@rambler.ru
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] list: make list_count_nodes() take a const head
+To: Ziran Zhang <zhangcoder@yeah.net>,
+        Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+        "Paul E . McKenney" <paulmck@kernel.org>,
+        David Howells
+ <dhowells@redhat.com>, Jonathan Corbet <corbet@lwn.net>,
+        Jordan R Abrahams-Whitehead <ajordanr@google.com>,
+        Marco Elver <elver@google.com>, Edward Cree <ecree.xilinx@gmail.com>,
+        Simona Vetter <simona.vetter@ffwll.ch>
+Cc: linux-kernel@vger.kernel.org
+References: <20261210035253.15653-1-zhangcoder@yeah.net>
+Content-Language: en-US
+From: Nilay Shroff <nilay@linux.ibm.com>
+In-Reply-To: <20261210035253.15653-1-zhangcoder@yeah.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: gU6OFny0Sf7FgIy1FV2oIFB2xxJxJjP_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfX/pHa8fGNLpv7
+ AzYhyc+lQIdE56VQAqgxHRbUwA7o8N+WeOx2fxe36LJrSS6oVQRey68LpyEBNm6lpPHuR6oWgum
+ /Twai3V8L/l41HIPQ6DDn4cJL4mTzZg5WRf7o8F67bpG5jjdRh2/Fk8G5GBYqo32z4jtyLELeaS
+ u5lpGJ2uXpvnXun7k97VjtyQy6NAmGRMqlC79D1ehiUf70F1kY4EbJ13ykrn7mmVKB8s/tZFa6d
+ mozi3tjV6hsYaEoSh+0sjBz5N54C/hAuxQvGzF+jPNrBL97lyp1lZNluf3hUSi6yDeZCie4D0vx
+ xO2Gw05H5vbglKpQf3cBD2fKld2DlbumQzQ6vHHw5cWzhokrP1JANE7bCDYgzXqZ4//Qf4seoyE
+ IKRMFJbG7A4KEF2BDE7GfFbT51v8a83iZ71Kid/EyIg4U7FgjQquR+6jyw9O3QT9tGAFfGdYHOt
+ XYgSEIhmeP33P93LcjA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0NSBTYWx0ZWRfXy5nvfvT50YgG
+ vkwoeROF87Gw3gifJ8sNJ4Ss5gxGOzHtRNAb8tI6PJUB7MoVGrMBXKSYiwrlGyaRBkWa6IVA94P
+ Zl8sblrmQp7AHEfx+JC71nAWtQvOcwA=
+X-Proofpoint-GUID: dmZr6a4WFvyoJzHK6S21oiusH00UJXM9
+X-Authority-Analysis: v=2.4 cv=EotHPicA c=1 sm=1 tr=0 ts=6b1a8fb8 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=KtC3Zy30AAAA:8
+ a=VnNF1IyMAAAA:8 a=3s2ID2w5TZy87_3HzhgA:9 a=QEXdDO2ut3YA:10 a=ABYqG1KasHQA:10
+ a=ZiCp3jveahJobFVY1DVN:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 clxscore=1011 suspectscore=0 spamscore=0
+ impostorscore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612100045
 
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+On 12/10/26 9:22 AM, Ziran Zhang wrote:
+> list_count_nodes() never modifies the head it traverses,
+> so make the head argument const.
+> 
+> No functional change.
+> 
+> Signed-off-by: Ziran Zhang<zhangcoder@yeah.net>
 
-Some clock generators and buffered MCLK lines require slightly more than
-1 us after clk_prepare_enable() to deliver the 8 MCLK cycles needed
-before I2C access. Retry reading SGTL5000_CHIP_ID with short delays
-before failing probe.
+Looks good to me:
 
-Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
----
- sound/soc/codecs/sgtl5000.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/sound/soc/codecs/sgtl5000.c b/sound/soc/codecs/sgtl5000.c
-index 35df1a8c4c8c..957d77bea616 100644
---- a/sound/soc/codecs/sgtl5000.c
-+++ b/sound/soc/codecs/sgtl5000.c
-@@ -1621,11 +1621,12 @@ static int sgtl5000_i2c_probe(struct i2c_client *client)
- 		goto disable_regs;
- 	}
- 
--	/* Need 8 clocks before I2C accesses */
--	udelay(1);
--
--	/* read chip information */
--	ret = regmap_read(sgtl5000->regmap, SGTL5000_CHIP_ID, &reg);
-+	/* Read chip information; allow extra MCLK cycles to stabilize */
-+	value = 10;
-+	do {
-+		usleep_range(10, 20);
-+		ret = regmap_read(sgtl5000->regmap, SGTL5000_CHIP_ID, &reg);
-+	} while (ret && --value);
- 	if (ret) {
- 		dev_err(&client->dev, "Error reading chip id %d\n", ret);
- 		goto disable_clk;
-
----
-base-commit: ae2da5a6aa126316260cef770508cd74b287c0c3
-change-id: 20261210-sgtl5000-mclk-d5ec05082b1b
-
-Best regards,
--- 
-Alex A. Mihaylov <minimumlaw@rambler.ru>
-
-
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
