@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796903190;
-	b=LOf4Be192VWngUBsyCWxs4RIetv9iJbngaz8/zTA7LTde9yoSciWfOKCdttiFU+/jVzf
-	 /TVIGAP4wBmAO3I6NM+lwUexEWsY9QydHg8lQkhiPgwoNYeLie1d1Rk1QOwUcwewppXut
-	 JIoiV4ot3fMTTpiH+dsYwHCwvQBmxR3lHPNIbkq6b7khAhW9VWczjUfeMo5MkcNdHmuWI
-	 8NFiZnvVSE48aUccA+eWSKMHyoC/ZmWtX2p9tPBoA/pTKowXe0AZ7uBpMfPVjA+szER/e
-	 Ypar+tXhXiF/GOAqUd8pME3JlrbtItPhH5NWHIrzkF6UD1kmHBFJY1xygHRM3BR3Gww==
+	b=rRxbFY85cPdglSAQJcs69L1JCOJ/kxJLpxBIok5tc+uBp9VWpghasXnl/cph5VJEPku0
+	 EyHHjAp9e8LEfX8S726/pUBEMeBchhLMKLEfD75YOdORutb/upBZSORqtbJllfRTLJYyK
+	 lcahe3Miiyq7Q6293tSbBbtoGvI00Q97hIb7v3WXd6HklwvGaEaVG6vjYub8TIEpdnOFR
+	 +QJIRaCKREuT5AcmuoMsjvRfth2n+0K2opTDPtPCN5tB3eDe59VYFn3o6hu2t1R2OpTb2
+	 zlbHfqwBqUj9pSQrF9+RiPbiMNYXqDbrFSSEVIzfUZDitIk5R2Ktv75M5p5e9FqDgvg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796903190;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lcne4wnVtiDBHp3IjX7YDBRbNeNLN+CiN75o9fQI+EA=;
-	b=boGcgsnwAHlcwpgDysaeRZdk1r2MrXsYa9YXOg1jUFMh6/DM8pt7drODEycErKzDWReo
-	 6G3fUJQx3XHn6g6CJ1nFaB5Mvkbu4GuTNFj1xbX9L9neyOUavWIXQV2Z4uofPcuHBGCph
-	 yyWAzyHnmoudGkfXgIqpizTh7FdTkbEAptcvb7c1zlezEQiPsehBU1MSpsRccL+kYrVUT
-	 PZfs4+/pvjm1Kd3GcP6IvS97ajZcH65kH1l96VFBqLCtLOgz6w/OkTEktjw/JJ2s0bCG/
-	 dpDANkdfJGXwAUye/IOlX6IlEbN7exZEbuEl0y21ckU+ntEp4iqo2Emn7o+SNyaXbFg==
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=vFItueR+f8zrSyo3xN4I0k4N4jgL+eIsSI3MPC9pJzg=;
+	b=jleOdsYojwHc2IIIIIY8+ZrTACoOLTgSiPYnENBeCnTVYHPoGiVFM697+7kGVKtbwCta
+	 FKlC/ktWHAHlthDXQ/aSbZdWnLvpd95bCY8bqFC+ylRL7Mb7M/H1TOxD6vEbgub1e2rt6
+	 YQjOLgBu21P0Vfoxm6ij9roQt6PqY3E6SM8FUpbm/Mg4vKRKRpsCcKKhbRHfNLe6yyAlx
+	 MxSwgWbANIyHiv5cEzJkicq9jmGMuOIEtGAKrfjwU7rrb2OSDiGkAmId7BcmOVEep0XCC
+	 HKTLsfEUnEySj+EJiWGwAVLz0NgoOyjFGRc5bEJvXNrV1VmEPceWGOyFjbXbdYzBoHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVxigq2f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da4aWu9m;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C9A606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95D1F606A31D;
 	Thu, 10 Dec 2026 11:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HVxigq2f
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=da4aWu9m
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796903190;
-	b=YM5F43JT06zEeGS8a8SMY6ZCs0lxNtjZD4I8X/xH1+EcSgN77CGssuNXO7tbtaYahjZH
-	 giPNCyi9vHBL0a/3iao/AcR9eIdEoSi2opnOB0DLdHgY32PHbEfQFmXsT6K3Y1AAA5w69
-	 LhfI9pAHsPCRot3FvT7vPWRaQardnAnNZI9j2+sA46FyMOqYL4+C2gAqyqLlUct8GFem2
-	 aV2Xd3Tf10+agO0hy412HuF+5mzMynlAlWrIPrbRauXtEb+v+OzXFcafA43KKU3+IuaPi
-	 LKq133oxU7A22cK8wJIlhMd7miVGjA/QHnXDK9w1fxtowtf+IFcuwlfjA7KekVYeBsA==
+	b=hQXqM4JD5e956dmSf4it20xatuccFBdMAeW4ZWxlqS8LPFZurp00Gws6SqjqYtELoDnP
+	 TetaYFLCn3pEXm075QPRcFkdsEDF+va6XiFzUlEDWvn4zDEWNuUXZe4u0l3Z69/ssgvXT
+	 Y5tjG8mGiOBHb52UL2WxQAfqDv2J96K5/3GIWvm8Z/y1jvEf1ZD3gODCNTVi377vcK74r
+	 sExOvGJY+Qligcb+GQMWr3Opv4kj17EqQe32TfMmJAmgcSINUWvzUMmoaCYSL0FSxlXdC
+	 2mB2vbzysR8KiLUvqowinzbAvRCBiPj4o9ANUxSualYe4V6qlZ1oojW2fC2COi6ioRA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796903190;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lcne4wnVtiDBHp3IjX7YDBRbNeNLN+CiN75o9fQI+EA=;
-	b=qfAmcHAv7HLdy6yjQmnlzdQ6GotokcriNq6MAXFB2Pw9QDco5JUHPbVedpmpQiIKEt/N
-	 ZxGWYFOcbX+bHWac+BokHBguiKDGMLFzgrWAybVEvHxt2pe5b+jacnXc9Qj7QjtDkF+6b
-	 u3AaG+zqlFwg48Qmr9mtWyH8bcB5mU/qN12yFu2Hp717sr9Z81UQq6bWAi07wE8dAi8UY
-	 DjuJNGyPGBOXGUXRpqIzm6z9hH+SmQWcRH1fbbDIOnwr027r92DiojsBWNc8sf13MvcI8
-	 l1Ic73AstrMc8QD00GoZcwXIM4YXTpkUbtsFEulnfWVNEJe8IUdxdKrQDyngcvkiiPA==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vFItueR+f8zrSyo3xN4I0k4N4jgL+eIsSI3MPC9pJzg=;
+	b=qQCi/C6hQ7pf+7pIkh6rJJjb4BGTdJm8E3gvvhWeYTsmXU02/G4nqo5zyrO0zvud1zzh
+	 UK89MKauA4/sELZlbdrsi4LPnjey+Beagfvr6x7stYqZwaiCHp41dDYy7B942q9PToAVT
+	 nxcgC7gHE3lBEwmLMo9y24uUQYPdNvEY/+ApA1p7oVG6PW2dfSJwzHK7q34d6WZrP9O4U
+	 JvXkze9mAaURp6SmBSbeO+se3DQqpZVm5qJcpTDDpuGWWBK26n8U2cpbVgVthqmN3rlVc
+	 RJDC/869AD1QATqXMqzKzMa8KvBH/4i947l3/zjIKrkIndWcLTD9eZBu2sJ2tMnK+PQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DFA651F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id A581B1F0092B;
 	Thu, 10 Dec 2026 11:46:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796903190;
-	bh=lcne4wnVtiDBHp3IjX7YDBRbNeNLN+CiN75o9fQI+EA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HVxigq2fXKyvUCZ1UHSJiNmanL39s+Uo1NGzUPUfDqUDtlnW8+m3iE0LlemV29rmI
-	 Xnj4atta7eeAZWZTV7NohZ+PeD6Yy+Ckbug/9Ium9gPcPSJKq6PsTnF+8Eun7fPxrx
-	 JlAfe4n4egUPHlNggccykoSrSe/Ut44XuGoEbEvE1PLM4jmc/hm8j1AYLduPzgOxE9
-	 +SsKEabCgtAlO+/OjRWZWEbj+nJ7InIlWmE3NzCjT0BZdCAcBz7wmVwi/OQNAICnX3
-	 Zr42BZqqZrMZ/DpFsz+HAQDBfv0Vea+sejyGyzPSAle4nWDZNm2nhUStUxymRQ8Eo4
-	 mXZYJAWI60vhw==
+	bh=vFItueR+f8zrSyo3xN4I0k4N4jgL+eIsSI3MPC9pJzg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=da4aWu9mmIF4fF9yf3Fl3rRB5bpqKHfGx41Gz+EEnRSGSGtI8WkxSHVzGtE/NIkHa
+	 ifRFwnl/OTeSCvsgrP5S8Vr/+Lajjw1ujW+N+JQU4dF96xSWV84Jb7eNPcwyLaLI25
+	 mfEyi1JAxBJg2gqZeoTG/Av0+fVk+Is1Zltif68kB8Oh6dOTL/Wcwj6CfLBODZNlG3
+	 IWT2b46zjZjDuR6oJuW9AXMR//C9I+7ehHyzMMu87qwjLCaOGXpYaehA6CdDhwwbH+
+	 vUPjJGwlaGKNVHWxv9+36jcRuRzpLJ+qZFMS+6S3xFNrKYS6o49SpoMfZoKVtiIDJi
+	 dioHhQ+FpmtVA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6D14D51FB3;
+	by lkml.kernel.org (Postfix) with ESMTP id 04EEA51FB5;
 	Thu, 10 Dec 2026 11:46:29 +0000 (UTC)
 From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
-Date: Thu, 10 Dec 2026 14:46:19 +0300
-Subject: [PATCH 1/3] ASoC: tlv320aic32x4: Fix maximum HP driver gain limit
- to +14dB
+Subject: [PATCH 0/3] ASoC: tlv320aic32x4: Fix HP gain limit, PLL P
+ selection, and add MAL/MAR bypass
+Date: Thu, 10 Dec 2026 14:46:18 +0300
+Message-Id: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-tlv320aic32x4-fixes-v1-1-243ae2f62b1a@rambler.ru>
-References: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
-In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-0-243ae2f62b1a@rambler.ru>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3LTQqAIBBA4avErBN0FPu5SrQoG2sgLDRCiO6et
+ Px4vAcSRaYEffVApJsTH6FA1RW4bQorCV6KASVahUqKa781yomdxmyE50xJoPTaNHOHtm2hnGe
+ kP5RxGN/3AyWKlU9lAAAA
+X-Change-ID: 20261210-tlv320aic32x4-fixes-20f347b92688
 To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
  Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
  Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -94,49 +97,35 @@ To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>,
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
  "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903186; l=1346;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796903186; l=747;
  i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
- bh=sZRNPI5MH4Tmw9mVv2UOfQWhpAXF0Fu1WUtG+NC6WkU=;
- b=Uyhzqcc1WmDlR9lKbMRD2TxFyW1u4PHVvmrsr8dpTnvWyMfH7tYDJRGcyenSUxgeKI37Q5lqD
- XQPwP25qOYIDVdY9+DorKDk+Rn+JeLdiGMTt981lnzHGIOJeQyGMD98
+ bh=y4kxBPGuErUBVwcFFvVuhaWUfCR5YGeKD4ukFUPMZQw=;
+ b=gPAEjoVoVdtW64I5xLGXZfxGHwdbViUx+gyfX2jqpyOO8MM4bFe6rngkhhfB2OU9pyS6wE5Z1
+ Vq+K9UIuKxWDg4ka1LeHd5BO45qaFoo2mkGzWKLUr+6MzOMg6PnW+Ss
 X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
  pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
 X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
  auth_id=1824
 X-Original-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
 Reply-To: minimumlaw@rambler.ru
-Content-Transfer-Encoding: 7bit
-
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-
-Per TI TLV320AIC3204 Application Reference Guide (SLAA463B, sections
-5.3.14 and 5.3.15, Page 1 Registers 16 and 17), valid HPL/HPR driver
-gain settings span from -6dB (0x3a) to +14dB (0x0e), while values
-0x0f..0x1f are reserved and cause severe output distortion.
-
-Fix the maximum control value from 0x1d (+29dB, which applies only to
-LOL/LOR line outputs) to 0x0e (+14dB).
 
 Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
 ---
- sound/soc/codecs/tlv320aic32x4.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Alex A. Mihaylov (3):
+      ASoC: tlv320aic32x4: Fix maximum HP driver gain limit to +14dB
+      ASoC: tlv320aic32x4: Fix PLL P=8 readout and optimize P divider selection
+      ASoC: tlv320aic32x4: Add MAL/MAR analog bypass mixer controls and DAPM routes
 
-diff --git a/sound/soc/codecs/tlv320aic32x4.c b/sound/soc/codecs/tlv320aic32x4.c
-index 1695441a1f20..098a6ef63e5e 100644
---- a/sound/soc/codecs/tlv320aic32x4.c
-+++ b/sound/soc/codecs/tlv320aic32x4.c
-@@ -273,7 +273,7 @@ static const struct snd_kcontrol_new aic32x4_snd_controls[] = {
- 	SOC_ENUM("DAC Left Playback PowerTune Switch", l_ptm_enum),
- 	SOC_ENUM("DAC Right Playback PowerTune Switch", r_ptm_enum),
- 	SOC_DOUBLE_R_S_TLV("HP Driver Gain Volume", AIC32X4_HPLGAIN,
--			   AIC32X4_HPRGAIN, 0, -0x6, 0x1d, 5, 0, tlv_driver_gain),
-+			   AIC32X4_HPRGAIN, 0, -0x6, 0x0e, 5, 0, tlv_driver_gain),
- 	SOC_DOUBLE_R_S_TLV("LO Driver Gain Volume", AIC32X4_LOLGAIN,
- 			   AIC32X4_LORGAIN, 0, -0x6, 0x1d, 5, 0, tlv_driver_gain),
- 	SOC_DOUBLE_R("HP DAC Playback Switch", AIC32X4_HPLGAIN,
+ sound/soc/codecs/tlv320aic32x4-clk.c | 65 +++++++++++++++++++++++++++---------
+ sound/soc/codecs/tlv320aic32x4.c     | 35 ++++++++++++++++---
+ sound/soc/codecs/tlv320aic32x4.h     |  4 +++
+ 3 files changed, 84 insertions(+), 20 deletions(-)
+---
+base-commit: fefeac395b70f9c44f5cc60a85378825d43d9287
+change-id: 20261210-tlv320aic32x4-fixes-20f347b92688
 
+Best regards,
 -- 
-2.53.0
+Alex A. Mihaylov <minimumlaw@rambler.ru>
 
 
