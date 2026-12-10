@@ -1,49 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.116.240.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915200;
-	b=hksry0tJjM57kGWDS2/bNsTrVxPCSvmjI8mDTXlT0eg5qTQzWiWsheNomtIXkDcZ5602
-	 X16HbhPTH5iSuXVkZItmZ1vi8c5NQQSvi6hwVTIdsfd0+fXBBXmqLlFHQS4rY37SQVi5t
-	 RWRgqb3b4Zv9wyQZoPp5GC6kuJo5+pByhRqYM9dX9WV3O6KASdhVwHdjQXjA4gIiEFgIB
-	 ummaCNlJTV2EJvGH5BT7S3sjzMiW3a0yv8+5wh3mn80Azlwx7BN9+ieGzeWVK8OR0l7oB
-	 DHz1zxMAhHAr3Q7/d2KNHycEHQ45Og0G46JKi3e4odjZwL/3hhrRUycHs9hbqFB1OAg==
+	t=1796915210;
+	b=n8uS6QDrgHJs5EG9oLXK+i8WPjNrKTAJ4UA15xe1ZL0SIxgSl81RnP6YNQeHTuDxysi1
+	 1W8WBsE+rNbCwrkPh/l3SOnhtiruQT/1NZC+r8HAdxHjFx1eNyUHCzhdO2p4WjDucz5LO
+	 ofLXvWXS3pvZJrCpoR1mgVRTIP7Y6DFn1dq6f4Eo6YKybSFn4mTpET8rRI6+rYRAko1GT
+	 cMSZwD4IWQ7BXsr61HtrkeiT7gKzI5VSbyg8uvZTsXu4N7mFpIXkiFkm+mKwn6hxOzWMV
+	 ot/4O0ZsnGSXkhLsQ6wzHQ6mhpuvTICUKAGCZFmRClJt9uxqjGErqNFYS3Mm/CDU4ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915200;
-	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:X-Mailer:References:In-Reply-To;
-	bh=SFNHMfKmQRh9FEZc2wEHW0q+s1GoyXxqf+BwKAUlFdE=;
-	b=GgqPLLgXMj7wVFr6nnL/HCWzIFPCaTvzn2xkQ1zwfeoaNZZiVZwKbtBth7HUaTWJN376
-	 Ik65nTCUw6P/28T03xfw81eVJeaa/7pfGnquOOaeF6HcUygBeq25m52tekOPiULT+/8xc
-	 4IGTLd+hJE33SXRBN0as9/ERADnwUHryq3JzXLn5bCufYSQV9M8n2eBqUEipSbbQo+czU
-	 w6Tn5xFEA1qz3HuBbXd9XBUJpLd5GpSLsjm6+8X0eaYzz0AToXFroJyJ/ezYnI8JligjI
-	 wo+FdrMDMWABAwYNvHY2rJzC3s+7f2hD0UEkcZOSFyUHg38lyNZvohxeqrctWNOsZmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915210;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=olZUcWmHZtbEwkPiD7EFLM3ooJpxA7HFH/Ozn31l6Vo=;
+	b=VB6JvCNSUmjtP0t9gq/5PQLEsQ8rkLTEIxHRagmZuzJj+8EgHLTwEYZJAUT2q0YFEbEp
+	 7ObGQzoGfK2nwqXdVmKZrZY1K4sXTtFTs979X+lNNwgksq7EHlvkh76bh/RWtQU2muM8O
+	 U6hBRU2dcmsrbw/06dHlGvUSFqRHFU4KDRIe+BwPk3st16u5ni+O0R8Ww69S0SLCxnyVw
+	 UbWrdi0Eux1qlV6eYDy44DNLRq8xt/quV3dNFno6yW9HFyGGFRxjgIV3bguF78auPqDTF
+	 szil4SluAe8dfsGSvLx16GXRfbg7boVIjIlxGXxY0lTQkBjRfeD+XAidWee0225P1Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arkamax.eu;
-	spf=pass smtp.mailfrom=arkamax.eu;
-	dkim=pass header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=Numng0pf;
-	arc=none smtp.remote-ip=128.116.240.228
-Received: from arkamax.eu (128-116-240-228.dyn.eolo.it [128.116.240.228])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBTCg6Zx;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84516606A31A;
-	Thu, 10 Dec 2026 15:06:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84516606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=arkamax.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arkamax.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 708AA606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 15:06:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 708AA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arkamax.eu header.i=@arkamax.eu header.a=rsa-sha256 header.s=mail1 header.b=Numng0pf
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; s=mail1; bh=/lCtYVD3hejYfR
-	/SYUXn+CUx6VWAY20Ho+GjerDowxo=; h=in-reply-to:references:cc:to:from:
-	subject:date; d=arkamax.eu; b=Numng0pf4LGFgRF3XiI38kST90MYQl2I2npUjr/s
-	UjLCjqLH5rq90LKF4HhFwhVJyQQrnnfinbvIrXSV/vbvwX5pj9BptSYn1ETl/9rmQQM2oa
-	NMANEH04qyZ2YB9rAkz1gTY8Rd+OetU3PPDXBzTxZA67Ijid+FitqoZZFqLEMVUbihMS+J
-	y7o60HcnbEeAS39ehONjZwc4er3gjUFwT5DGTkd1c+io55uesgfbAcWeUeT0EpYyQN6taN
-	nnPEjVZlJj8Xvvqpj5Q4deiNMALS7P+I12aM+aslLXdRgB9KZDdnUIaOkNXfz8VdcPY3KY
-	hbZPmf+S1sEWqNS4iRqphA==
-Received: from localhost (128-116-240-228.dyn.eolo.it [128.116.240.228])
-	by arkamax.eu (OpenSMTPD) with ESMTPSA id 0d9b2165 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Thu, 10 Dec 2026 16:06:30 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nBTCg6Zx
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so1465885e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 07:06:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796915209; x=1797520009; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=olZUcWmHZtbEwkPiD7EFLM3ooJpxA7HFH/Ozn31l6Vo=;
+        b=nBTCg6ZxVJKijBN+z8bty8hQSlbTpseaxdRQDEC89EPNRY2VmD6Nf9G5/djedQbEKR
+         SnzaWhwzaMJ3GdZHg/Q7eNv0aTN6K5uSPJm9E7lFD7cDVqIvhQer5yzRdW2EnlwfyBCB
+         Tchm9QD3fJUUC86TeorJzAqk76vqN0GlL/k4O9BA5PjBXn9sQHv12CFiFeTzyClT+Xti
+         sX6yQ4brzQbzF4jtSE4FTiOBV89fUF3jMuwJrAH4M1J8nNF+yRbylzvCQNcyo6Bv39Rl
+         JnQuHB8H2i8mfDiwx5BLJt8+4BDT6R7qveeIUeaEL6lrMtfeZFsYb/Y0aIXwoLuVW9sr
+         VSPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796915209; x=1797520009;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=olZUcWmHZtbEwkPiD7EFLM3ooJpxA7HFH/Ozn31l6Vo=;
+        b=XmuDdQKX2sFnTT3YARlL1Eugn+Uqw3HZuWqaFeK9Fbe9WtetbFLchLpsImnKjW3qth
+         VGanHfEDHytqCBTlIZRTYUDpyY5kKLwfa/aFdn729uK01Y0qAaVZrgRX3iPVA4CbHviO
+         FgInx78dUw+XnUkqeqIwZQItYu0rtexuSxgN0K1ewfmY4D/8qoEnEoDaqrZdJ7i9eV8S
+         pbV6sbwD7exY1MeC+be77/kk9c1vDUN/awGJzEVvx0NBgnsMEQhYRQ+zZ8vuwrpOG1gQ
+         7KMqyggHVrwx3N83VmJJqQzJXkLbtMeS5PkMGAHGcV3SdO7lhyj0ART+VLz0R4474W4t
+         fgKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFspXxay51fQnMXRvzTCfHrEco9VIEgzoXK4OuWUvFtq/p1yrsn+X1aZwjkNpIEklqDiMHpdqaKa343iY0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Af+aqnpKDsTN30/mGZPtQQQGZoT1tKE8/W+cE4TWQLL7a+EAp
+	k6NR1ruJjEpQtrjdhMAXgoO/XlqIYWsj/6SRkLDGr2+wuGByYXk/5Jd7
+X-Gm-Gg: AZFdTZeZXNMAw2qPuFYHWW6eQPYCXCad7RbKDJURsa7eMwVsBoNE7Cm5YzLclc7MZ5/
+	xkoa+IkMZdF7p8Uuh3CGMT0C+xXHFPNEMaH+U+ubvbMDSlFyXfJ4WHjIfk8KOxCUmq0OmprpFvj
+	8/nrATQNgUSRaSdRtdS02RFyOuwNWBnImwOnUScEZx4BDVvylSeB+TE5dG8EdrjO6Q1AKYuIMm3
+	0lYOGjgsR0g7XEgJmBYnZU8d+CnVvNwewjeDmNELUCvg4RTtVwv70D9MM4iG7t5QIQQwAiRhaxE
+	y+hSeOgRq+ByLWgjzWk24Gc1CP8mb5hSzR4HDclfbMlUN2mKFMq+PtE2roVCTCzDT63d+s23FGZ
+	X//6+6STw9v4rUZHtk6FvqdUIsqSmbMPvvEihdbnQHF/LTaqtO3X1m5F1HrSFg/d0eiLzRToNzf
+	e6Ic1ebGAHU7nU0GpvD1YmPBWVGAP1fLpihdRDZEa9OPDk07FTi4nZQlHR4BJIlv4VaASwUYVZ8
+	NTcgSA2+ITOXxaMlPeme5f/2DIGpU2MLlhHKjZRinhU0Wzu8sIIFy0U7Xde/goZiDXdTax+zJx5
+	swHOa9YsOLjKGOMrxhS+B0lEL7eGyQ43CV4zwd0c3rnqnZScLIMOMz1t
+X-Received: by 2002:a05:600c:6a9a:b0:4bb:7ad9:301f with SMTP id 5b1f17b1804b1-4bc0ef1e240mr80936475e9.2.1796915208624;
+        Thu, 10 Dec 2026 07:06:48 -0800 (PST)
+Received: from scheduler.schedules ([85.100.68.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e02a0584cfsm14609146f8f.54.2026.12.10.07.06.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 07:06:48 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:06:45 +0300
+From: Kayra Cizmeci <kayracizmeci@gmail.com>
+To: Christian Loehle <christian.loehle@arm.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, mehmet.fide@gmail.com, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] sched/fair: Update blocked PELT on CPUs without
+ balance domains
+Message-ID: <axqddIjTGs99yfIw@scheduler.schedules>
+References: <20261210112251.143643-1-christian.loehle@arm.com>
+ <20261210112251.143643-2-christian.loehle@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,121 +101,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 10 Dec 2026 16:06:29 +0100
-Message-Id: <DNH59U3QT8G0.30ZN5ED8XLME8@arkamax.eu>
-Subject: Re: [PATCH v3 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
-From: "Maurizio Lombardi" <mlombard@arkamax.eu>
-To: "Kenta Akagi" <kenta.akagi@linecorp.com>, "Christoph Hellwig"
- <hch@lst.de>, "Sagi Grimberg" <sagi@grimberg.me>, "Chaitanya Kulkarni"
- <kch@nvidia.com>, "Ibrahim Hashimov" <security@auditcode.ai>, "Keith Busch"
- <kbusch@kernel.org>
-Cc: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
- <gerencia@idkmanager.com>, <mlombard@arkamax.eu>, <stable@vger.kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261208164713.9536-1-kenta.akagi@linecorp.com>
- <20261208164713.9536-2-kenta.akagi@linecorp.com>
-In-Reply-To: <20261208164713.9536-2-kenta.akagi@linecorp.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261210112251.143643-2-christian.loehle@arm.com>
 
-On Tue Dec 8, 2026 at 5:47 PM CET, Kenta Akagi wrote:
-> Commit 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating
-> command buffers") added a command-wide SGL length check before buffer
-> allocation. The check rejects lengths above NVMET_TCP_MAXH2CDATA,
-> currently 4 MiB. ICResp MAXH2CDATA only limits the data in each H2CData
-> PDU; it does not advertise a maximum command transfer size.
->
-> However, nvmet-tcp does not provide get_mdts, so Identify Controller
-> reports MDTS=3D0 (no maximum transfer size) by default. An initiator can
-> therefore submit commands transferring more than 4 MiB, which the target
-> rejects with NVME_SC_SGL_INVALID_DATA | NVME_STATUS_DNR.
->
-> Provide an nvmet-tcp get_mdts callback returning NVMET_TCP_MAX_MDTS,
-> set to 10. With the current CAP.MPSMIN of zero, this advertises 4 MiB.
-> The existing allocation protection and per-PDU limits are unchanged.
->
-> MDTS and MAXH2CDATA describe different limits, but nvmet_tcp_map_data()
-> also uses NVMET_TCP_MAXH2CDATA as a command-wide allocation limit.
-> Match the advertised MDTS to this existing limit so initiators avoid
-> submitting commands that the target rejects.
->
-> MDTS enforcement remains a follow-up. Passthrough is unchanged:
-> nvmet_passthru_override_id_ctrl() may report MDTS > 10, but no failure
-> has been reproduced.
->
-> Fixes: 4a3f00262a04 ("nvmet-tcp: bound SGL data length before allocating =
-command buffers")
-> Reported-by: Alfonso Kuen <gerencia@idkmanager.com>
-> Link: https://patch.msgid.link/20260829013900.10392-1-gerencia@idkmanager=
-.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kenta Akagi <kenta.akagi@linecorp.com>
-> Reviewed-by: Alfonso Kuen <gerencia@idkmanager.com>
+Hi Christian!
+
+Yesterday, my head split open while I was playing chess.
+Anyways, now I have 2 metal staples in my head.
+
+The reason that I'm telling this to you is that there may be
+brain-damage that my doctor missed. But I'm still doing reviews, so I
+should be okay :-).
+
+On Thu, Dec 10, 2026 at 11:22:50AM +0000, Christian Loehle wrote:
+> When a runqueue has no sched_domain, sched_balance_trigger() returns
+> before raising SCHED_SOFTIRQ. On UP this prevents periodic decay of
+> blocked PELT averages, so schedutil can retain stale utilization after
+> a task stops running. The same problem affects CPUs without a domain
+> on SMP.
+> 
+> Raise SCHED_SOFTIRQ on active CPUs with a NULL domain so its handler
+> updates blocked averages with the usual runqueue locking. Since
+> sched_balance_domains() cannot advance rq->next_balance without a
+> domain, set the next deadline to one PELT period in the trigger. This
+> avoids raising the softirq on every tick and also covers HZ_PERIODIC
+> kernels, where rq->has_blocked_load is not maintained.
+> 
+> Fixes: cac5cefbade9 ("sched/smp: Make SMP unconditional")
+
+This tag covers the UP part of the fix. But on SMP
+it was wrong even before this, no?
+
+Just saying so you know.
+
+> Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+> Signed-off-by: Christian Loehle <christian.loehle@arm.com>
 > ---
-> Changes from v2: https://lore.kernel.org/linux-nvme/20261207102116.70518-=
-2-kenta.akagi@linecorp.com/
-> - Calculate NVMET_TCP_MAX_MDTS based on NVMET_TCP_MAXH2CDATA instead of h=
-ardcoding it.
-> - Add a comment explaining why MDTS is derived from NVMET_TCP_MAXH2CDATA.
->
-> v1: https://lore.kernel.org/linux-nvme/CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1L=
-N=3D6fijovzT6E0H55w@mail.gmail.com/
-> No changes from v1, except for the trailers.
-> ---
->  drivers/nvme/target/tcp.c | 16 ++++++++++++++++
->  1 file changed, 16 insertions(+)
->
-> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-> index 3a6ac459c583..07e514180248 100644
-> --- a/drivers/nvme/target/tcp.c
-> +++ b/drivers/nvme/target/tcp.c
-> @@ -5,6 +5,7 @@
->   */
->  #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->  #include <linux/module.h>
-> +#include <linux/log2.h>
->  #include <linux/sizes.h>
->  #include <linux/init.h>
->  #include <linux/jiffies.h>
-> @@ -28,6 +29,15 @@
->  #define NVMET_TCP_MAXH2CDATA		SZ_4M /* arbitrary limit */
->  #define NVMET_TCP_BACKLOG 128
-> =20
-> +/*
-> + * NVMe/TCP defines MAXH2CDATA as the maximum data length of an H2CData =
-PDU.
-> + * nvmet_tcp_map_data() also uses it to cap the whole command.
-> + * For now, advertise this per-command limit in MDTS.
-> + * This formula works as long as NVMET_TCP_MAXH2CDATA is a power of two
-> + * above 4 KiB and CAP.MPSMIN stays 0.
-> + */
-> +#define NVMET_TCP_MAX_MDTS		(const_ilog2(NVMET_TCP_MAXH2CDATA) - 12)
-> +
->  static int param_store_val(const char *str, int *val, int min, int max)
->  {
->  	int ret, new_val;
-> @@ -2302,6 +2312,11 @@ static ssize_t nvmet_tcp_host_port_addr(struct nvm=
-et_ctrl *ctrl,
->  			(struct sockaddr *)&queue->sockaddr_peer);
+>  kernel/sched/fair.c | 16 ++++++++++------
+>  1 file changed, 10 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index 8a55571b9719..1cafcdd8abe6 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -15037,17 +15037,21 @@ static __latent_entropy void sched_balance_softirq(void)
 >  }
-> =20
-> +static u8 nvmet_tcp_get_mdts(const struct nvmet_ctrl *ctrl)
-> +{
-> +	return NVMET_TCP_MAX_MDTS;
-> +}
+>  
+>  /*
+> - * Trigger the SCHED_SOFTIRQ if it is time to do periodic load balancing.
+> + * Trigger the SCHED_SOFTIRQ for periodic balancing or blocked load updates.
+>   */
+>  void sched_balance_trigger(struct rq *rq)
+>  {
+> -	/*
+> -	 * Don't need to rebalance while attached to NULL domain or
+> -	 * runqueue CPU is not active
+> -	 */
+> -	if (unlikely(on_null_domain(rq) || !cpu_active(cpu_of(rq))))
+> +	if (unlikely(!cpu_active(cpu_of(rq))))
+>  		return;
+>  
+> +	if (unlikely(on_null_domain(rq))) {
+> +		if (time_after_eq(jiffies, rq->next_balance)) {
+> +			rq->next_balance = jiffies + msecs_to_jiffies(LOAD_AVG_PERIOD);
+> +			raise_softirq(SCHED_SOFTIRQ);
+> +		}
+> +		return;
+> +	}
 > +
->  static const struct nvmet_fabrics_ops nvmet_tcp_ops =3D {
->  	.owner			=3D THIS_MODULE,
->  	.type			=3D NVMF_TRTYPE_TCP,
-> @@ -2313,6 +2328,7 @@ static const struct nvmet_fabrics_ops nvmet_tcp_ops=
- =3D {
->  	.install_queue		=3D nvmet_tcp_install_queue,
->  	.disc_traddr		=3D nvmet_tcp_disc_port_addr,
->  	.host_traddr		=3D nvmet_tcp_host_port_addr,
-> +	.get_mdts		=3D nvmet_tcp_get_mdts,
->  };
-> =20
->  static int __init nvmet_tcp_init(void)
+>  	if (time_after_eq(jiffies, rq->next_balance))
+>  		raise_softirq(SCHED_SOFTIRQ);
+>  
+> -- 
+> 2.34.1
+> 
 
-Reviewed-by: Maurizio Lombardi <mlombard@redhat.com>
+
+Yeah, AFAICT next_balance doesn't get updated normally when we are on a
+NULL domain. Most of the updates do not run. The ones that do only
+make it earlier.
+
+So ya know, makes sense to me.
+
+Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
+
+
+Cheers,
+
+Kayra
