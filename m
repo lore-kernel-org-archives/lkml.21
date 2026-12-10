@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796895013;
-	b=lYdYEDvLcexS9dxV1E67sL3noCMYoGhYIgJxPD8cD0kQ2628pMKhzEBr0HaX1nrPQOp4
-	 ww0NgHhqqu/FyRwb0teU2+l74sa3oDPApYEVIx+eR5FB6lP2w6QvlvEdhwN+sfjQBoLFm
-	 adem+oHwHhfN2UkSsZznZB4gmPF3A6hCFiuxoszlmQjJgIOksIpAsz/YNegO/zhPR8jtu
-	 iry7muekXie6aW9vC4WUJsIs9zB8Zm5mvA0WLomJtFcqveqfOPAFWtTkRT/mlcAt22jlW
-	 mONfYk85O9WrPPsFQ6YowzQPBgJ78crsYxMCe9RO2QM0YRz547JNfeawAnZ1ZrSqFJw==
+	t=1796895021;
+	b=GGFWFz82+qnUhhM+H2/tNYORhGVE5oizkewBGNtFvZ4v/SaaScIlOQiq9puf/ak6v59m
+	 OLmhHjNP8BsrhRFsghtrCYPnHDhyZ0C/Z6tO7bmb8o/7ebStQJAtM5ZCxnCVd7L/O7sKe
+	 a8JIH0unc4bsvu/5IlQd66PDMpUL/Zw987cXOBH4FvMykSFHNuw2ncIrMG6kZca/UBeci
+	 cXOZgeHXVjVg9PqiQWP/dOTMkrMa3NCF/i9yxzHoKSEr00d5RyQ3B2LcNPg82N7QySkap
+	 Uh+IzWata0KPN4ul0954927pq/tZCO0Mtobo4Vh2kicQwsi+Bp7osf6B06Em1Aoqz0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895013;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
-	b=0phLer0942jTMV3qM20voPTG5Lvg0Y1GLnt32sLSBpRSiGKwR9HnAUFvVrvrY3m0Erwz
-	 +xlNeQMXdc4rSxKVTX1h6u1zGT65lubOHEzgCR6fjPsdTl2vFfDhvTtAL/Kez73h0nNwr
-	 THo94WE5QqCMQXOMeohsWVoO4CNz84PBxcTSzo5HgshjXUC7UVMP4gO8wtTpqPBXmlMtQ
-	 wwwFrjhfFnzzMBkqHWD7/LUqCuvZW6Sq80+fbsIah7Jie2JB7uHbfNQwDNS2LLNY4sYy4
-	 vpCianvDZt7fH8Fcqls7cfUiTDC96VK7M3nOekCeE3VVmdCL9PODa1s2exHC8XWpEEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895021;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0EDLqsAf0f9DcLhnkCFR0hevHEt92If3IOg2++ZdCVo=;
+	b=mDAnu5yfczFWWYHyNujMmmq8JtIHQCv+k8Fg4+zYq1CZwTQ822YFv9LJUGi8ndJBb7yT
+	 GSu7rIHmy3ygz4VaeFPSKN1uHeS/bKzYnLJ68ViOk/8/1CJS/xhvfypXCcNBMj0NFJEdM
+	 DlzsdXuRZaB9O0ZW/6yLc/uzfRi9eVGOzyEE4ok8Snb5GXy0TpPpT5giKF4cgzRodLW2z
+	 hsVJBfVa6hsgqR7fGTy1paFBcnqMA4zD39Cy5jBbfxv/ZmNqbrpM4WQd/9AeSrpXuSnZQ
+	 kM1u8QqbSc6yw2DqN/T/8RL7q3FCoZqEVzF5eGQDjdxFU+XP4G46YuA7VfZXqVq1IXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAd3LDP9;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh;
+	arc=none smtp.remote-ip=91.218.175.46
+Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85943606A334
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85943606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCF6606A329
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 09:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CCF6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAd3LDP9
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a32576da88so1126478f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 01:30:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796895011; x=1797499811; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
-        b=qAd3LDP9QQ1O2t7355H8eC5Y5egY5qKcgQ4eAo+qL57ljQYvq7aXBTpcwKefa/LPTD
-         KTlioP5LjUphNftZsw2EkYcAA2FZfoic2/BXs598qBh9V51Ew/TutNtp0abSOpZcC1Qf
-         iwMfWPppeq4N3z+x42df8ERzaDx0c8j5+GpOiqtf2s91p0q4D4klGbw1ECBBMqw6ja5l
-         /IkyWJ8ZZ8Zi46PIPo+0eWZa99yW5kQ2sujOSs/1hdLlxnRTXUE731yGyApBJzWXwU5x
-         aNcRgXjf0ov42dyy+bI+uJtb6PEZcflff1wxEBn7wMnel38goZ+Y8V6QCuNruXP1R7/A
-         Yqrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796895011; x=1797499811;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CU1DQxJZjNOZ36D/vlytvU/fmydwegewlHvV++ilOmY=;
-        b=ADEryTSxi4R3jhYIMNp5VfkZDmLSIOjfrcd52lOukAzPViDf0GsdZdrs5EMsocp4gy
-         ebPudpSiMm0Yow76NwFuJnnTaI7JoZhCqoy3NzGQoHxEm4Ydgr4Ez3i/hncy9E75jIfS
-         DIijItxOcBOfClYvQcOax0ok16+VCeAIsOdckyBCgmt3W7RMtUQpz0xiIYwk8Ksu+i1L
-         wo5+osJnJg3nT+B7ruZl7rdVyKpRBahqkok6sE2yVDAZgNhbLG7iczOUJVHtc7/rs2V2
-         PKOoWLtVX+HcDx+saaGwy5g3JwyQS+j9FsqmeWEiRVGxUHhMNbRCT3OJK5EygwFy5pPF
-         ITjA==
-X-Forwarded-Encrypted: i=1; AL+hErEiXczsY+iQCA9yOQWAlW6lxePiq3vJZ/yN4Ks552JY/jNfnSvCsmlVjnzkqJ+ZN8oNllNYtxmvR+uNc8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF82kUnLblFJQIsL/BwppmUDSeDeYm7AfDPYKtaGozIhy7dKJEI
-	2NZ7PhqZhZSNydc12XUkCXbE5yfIjeltJaizoYT5NVBhp9u6cCXfYeFX
-X-Gm-Gg: AZFdTZcf7sL5LUtd7OQsw5YS/QEtSC/LeqyV79hFYm6sn3LTZ7jcQy9ghxOBLXWYdYS
-	AbBxxZJNuPgdiqom1ps0woWAKp/tV8wpKPz6ys++T6DvdqGGXd8pZl3EIpjEdaKW5lkrvWQEw6e
-	OmWKcGjdY5zBFLyIDioQsokgMx0zVnWJVz9MniCREE5PC6A1csLqbtsuvV+bNmBEWcI8m2hqzEW
-	M3Lv0gsD/kATpTZ6Zm5CDZWr/uzoKjICn54yBVxCHuvWQwg+/ikwgAU0nSBdfOTjsGLuU0qK520
-	1cceIKTAbpSzFM4u1RT7XxUk9l/WDygc5Gs4evRIOLtcNBEI5WdPT+jmCqJVIqxB6MYFVhh6mrb
-	6U605eoB7yJSosq2eprU9KBmFXUsDRwFlyrdwxvnyqLwUzO6daopWJI7PbxiSzF9fz/K+0etiCZ
-	mTZWKqrlXkEaKVhZxViNhsUUOuRCj0L/SEBWQReK2jvnj7HNmdnjjUYFZDpxW+pFeQKUnZfOnKT
-	127iHsWbPWzZFC4H6Ei9Dx24JLoDNHiDxHK+9DoIfo2qbzLYu7qjdrhMComWPV6SXCGyAsLr8NP
-	3lAKmRnhMenjFY8dMw1AYJ4gwyfgjL3Hq3cqqfwjz17Med5KBC9j/bKfyi8dAJvubw==
-X-Received: by 2002:a05:6000:4509:b0:4dd:f692:abfa with SMTP id ffacd0b85a97d-4e03fc98d1dmr6506491f8f.7.1796895010732;
-        Thu, 10 Dec 2026 01:30:10 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e167dce64dsm6626168f8f.15.2026.12.10.01.30.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 01:30:10 -0800 (PST)
-Date: Thu, 10 Dec 2026 09:30:08 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Usama Arif <usama.arif@linux.dev>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
- linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
- shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
- harry@kernel.org
-Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
- size
-Message-ID: <20261210093008.759315d3@pumpkin>
-In-Reply-To: <20261208222408.67218-3-usama.arif@linux.dev>
-References: <20261208222408.67218-1-usama.arif@linux.dev>
-	<20261208222408.67218-3-usama.arif@linux.dev>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vDZF0hYh
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=GQMQagUqwP3laZuw5/UgwKPrAguKjCUSj2cll6Ch+1Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796895018; v=1; x=1797499818;
+ b=vDZF0hYhUuYgNWDqwCoFdNdjHNqtHQ+zRsNR3ZKuQVhNrUq+ERrsoON3/6eq7pDOpw1oQkZv
+ zMKjTrRQ4TDYsIWLvueNSRtoMtDYiW5E+2ttJ01ie0an5crUV2Pq91X9jVzrdBqpuk4Burk8TFC
+ Am6YpShTDOGTl5+7qRxrhlks=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3c701d27d8796d15;
+	Thu, 10 Dec 2026 09:30:15 +0000
+X-Mizu-Trace-ID: 3c701d27d8796d15
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <7e287e7a-2aac-4afe-8259-cd124c1e316a@linux.dev>
+Date: Thu, 10 Dec 2026 01:30:08 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,201 +58,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
+ extension support
+To: yunhui cui <cuiyunhui@bytedance.com>, patchwork-bot+linux-riscv@kernel.org
+Cc: linux-riscv@lists.infradead.org, will@kernel.org, acme@kernel.org,
+ anup@brainfault.org, irogers@google.com, robh@kernel.org, pjw@kernel.org,
+ mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
+ james.clark@linaro.org, namhyung@kernel.org,
+ linux-arm-kernel@lists.infradead.org, conor@kernel.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ devicetree@vger.kernel.org
+References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
+ <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
+ <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <CAEEQ3wmS6Lg5HiEcPMYBpRigS5dMTUiAhDWBa72eV2XHSjkhYg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue,  8 Dec 2026 14:23:33 -0800
-Usama Arif <usama.arif@linux.dev> wrote:
 
-> The first read of a seq_file allocates a PAGE_SIZE buffer, and a record
-> that doesn't fit makes seq_read_iter() free it and try again with twice
-> the size.  sysfs_kf_seq_show() needs PAGE_SIZE for ->show(), and with a
-> smaller buffer it forces that overflow until the buffer has grown to
-> PAGE_SIZE.
+On 12/9/26 4:20 AM, yunhui cui wrote:
+> Hi Paul,
+>
+> On Wed, Dec 9, 2026 at 4:30 PM <patchwork-bot+linux-riscv@kernel.org> wrote:
+>> Hello:
+>>
+>> This series was applied to riscv/linux.git (for-next)
+>> by Paul Walmsley <pjw@kernel.org>:
+>>
+>> On Fri, 07 Aug 2026 01:08:55 -0700 you wrote:
+>>> This series adds the counter delegation extension support. It is based on
+>>> very early PoC work done by Kevin Xue and mostly rewritten after that.
+>>> The counter delegation ISA extension(Smcdeleg/Ssccfg) actually depends
+>>> on multiple ISA extensions.
+>>>
+>>> 1. S[m|s]csrind : The indirect CSR extension[1] which defines additional
+>>>     5 ([M|S|VS]IREG2-[M|S|VS]IREG6) register to address size limitation of
+>>>     RISC-V CSR address space.
+>>> 2. Smstateen: The stateen bit[60] controls the access to the registers
+>>>     indirectly via the above indirect registers.
+>>> 3. Smcdeleg/Ssccfg: The counter delegation extensions[2]
+>>>
+>>> [...]
+>> Here is the summary with links:
+>>    - [v9,01/20] RISC-V: perf: fix resource cleanup on driver probe failure
+>>      (no matching commit)
+>>    - [v9,02/20] RISC-V: Add Smcsrind and Sscsrind ISA extension CSR definitions
+>>      (no matching commit)
+>>    - [v9,03/20] RISC-V: Add Smcsrind and Sscsrind ISA extension definition and parsing
+>>      (no matching commit)
+>>    - [v9,04/20] dt-bindings: riscv: add Smcsrind and Sscsrind ISA extension descriptions
+>>      (no matching commit)
+>>    - [v9,05/20] RISC-V: Define indirect CSR access helpers
+>>      (no matching commit)
+>>    - [v9,06/20] RISC-V: Add Smcntrpmf extension parsing
+>>      (no matching commit)
+>>    - [v9,07/20] dt-bindings: riscv: add Smcntrpmf ISA extension description
+>>      (no matching commit)
+>>    - [v9,08/20] RISC-V: Add Ssccfg extension CSR definition
+>>      (no matching commit)
+>>    - [v9,09/20] RISC-V: Add Ssccfg/Smcdeleg ISA extension definition and parsing
+>>      (no matching commit)
+>>    - [v9,10/20] dt-bindings: riscv: add Counter delegation ISA extensions description
+>>      (no matching commit)
+>>    - [v9,11/20] RISC-V: perf: Restructure the SBI PMU code
+>>      https://git.kernel.org/riscv/c/2d54bac9e935
+>>    - [v9,12/20] RISC-V: perf: Modify the counter discovery mechanism
+>>      https://git.kernel.org/riscv/c/d03059d2681d
+>>    - [v9,13/20] RISC-V: perf: Add a mechanism to defined legacy event encoding
+>>      https://git.kernel.org/riscv/c/e0cbd78868fe
+>>    - [v9,14/20] RISC-V: perf: Implement supervisor counter delegation support
+>>      https://git.kernel.org/riscv/c/14e7a76e9638
+>>    - [v9,15/20] RISC-V: perf: Skip PMU SBI extension when not implemented
+>>      https://git.kernel.org/riscv/c/0a44572cfe1f
+>>    - [v9,16/20] RISC-V: perf: Use config2/vendor table for event to counter mapping
+>>      https://git.kernel.org/riscv/c/9ef0496c5dfe
+>>    - [v9,17/20] RISC-V: perf: Add legacy event encodings via sysfs
+>>      https://git.kernel.org/riscv/c/b2fb86c9da47
+>>    - [v9,18/20] RISC-V: perf: Add Qemu virt machine events
+>>      https://git.kernel.org/riscv/c/8aed2e9fc76e
+>>    - [v9,19/20] tools/perf: Support event code for arch standard events
+>>      https://git.kernel.org/riscv/c/13c07cf38645
+>>    - [v9,20/20] tools/perf: Add RISC-V CounterIDMask event field
+>>      https://git.kernel.org/riscv/c/b06114f8e746
+>>
+>> You are awesome, thank you!
+>> --
+>> Deet-doot-dot, I am a bot.
+>> https://korg.docs.kernel.org/patchwork/pwbot.html
+> One issue in the applied 14/20 (14e7a76e9638): the firmware-counter
+> branch from the v9 patch is missing.
+>
+>      } else if (pmu_sbi_is_fw_event(event)) {
+>              ctr_mask = firmware_cmask;
+>      }
+>
+> Without it, rvpmu_sbi_ctr_get_idx() only searches *rvpmu->cmask, so a
+> firmware event can never match a counter. Together with the
+> uninitialized cinfo in 12/20 (d03059d268), firmware perf events are
+> unusable.
 
-seq_printf() could try to allocate a larger buffer before calling
-vsnprintf() if there is unlikely to be enough space for the output.
-I'd guess that most seq_printf() output less than 80 chars, so maybe 100?
-Or make seq_printf() be a #define with a loop so that the real function
-can return -EAGAIN to request a retry of the write having allocated
-a larger buffer.
-Clearly the allocate can't sleep so you still need the outer retry as
-a fallback, but it will work most of the time.
-You might need a list of buffers - yes I know the code is complicated
-already.
+I think there are couple of minor ones missed based on my glance on next 
+branch.
+Let me send a v10 based on next branch for easier merging.
 
-> 
-> Let the opener set the size of the first buffer and have sysfs ask for
-> PAGE_SIZE, so that the default can shrink without every sysfs read on
-> 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
-> seq_preallocate(), the buffer is still allocated by the first read or
-> seek, so sysfs files that are opened only for writing, or never read,
-> don't pay for it.
-> 
-> Since the first allocation now uses m->size when it is set, clear it when
-> growing the buffer fails.  Otherwise the next read would retry the size
-> that just failed, even for a record that fits the default buffer, and
-> fail again where it used to start over at PAGE_SIZE.
+> Since the applied patches differ from the v9 posting, Sashiko only saw
+> the v9 code. If the applied versions were posted, Sashiko could review
+> what actually goes into v7.5.
+>
+> Sashiko still lists a number of findings on the v9 posting:
+> https://sashiko.dev/#/patchset/20260807-counter_delegation-v9-0-58658104e487%40meta.com
+>
+Most of them are repetition of sashiko report on v8 which I replied. Let 
+me check again if
+I missed some.
 
-Aren't all reads of the same device likely to be the same length?
-
-David
-
-> 
-> No functional change intended.
-> 
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> ---
->  fs/seq_file.c            | 32 ++++++++++++++++++++------------
->  fs/sysfs/file.c          | 10 ++++++++++
->  include/linux/seq_file.h | 15 +++++++++++++++
->  3 files changed, 45 insertions(+), 12 deletions(-)
-> 
-> diff --git a/fs/seq_file.c b/fs/seq_file.c
-> index a4644cdda7e646..f4acbb8f9f2d35 100644
-> --- a/fs/seq_file.c
-> +++ b/fs/seq_file.c
-> @@ -39,6 +39,14 @@ static void *seq_buf_alloc(unsigned long size)
->  	return kvmalloc(size, GFP_KERNEL_ACCOUNT);
->  }
->  
-> +static char *seq_alloc_first_buf(struct seq_file *m)
-> +{
-> +	if (!m->size)
-> +		m->size = PAGE_SIZE;
-> +	m->buf = seq_buf_alloc(m->size);
-> +	return m->buf;
-> +}
-> +
->  /**
->   *	seq_open -	initialize sequential file
->   *	@file: file we initialize
-> @@ -99,11 +107,8 @@ static int traverse(struct seq_file *m, loff_t offset)
->  	if (!offset)
->  		return 0;
->  
-> -	if (!m->buf) {
-> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
-> -		if (!m->buf)
-> -			return -ENOMEM;
-> -	}
-> +	if (!m->buf && !seq_alloc_first_buf(m))
-> +		return -ENOMEM;
->  	p = m->op->start(m, &m->index);
->  	while (p) {
->  		error = PTR_ERR(p);
-> @@ -137,7 +142,11 @@ static int traverse(struct seq_file *m, loff_t offset)
->  	kvfree(m->buf);
->  	m->count = 0;
->  	m->buf = seq_buf_alloc(m->size <<= 1);
-> -	return !m->buf ? -ENOMEM : -EAGAIN;
-> +	if (!m->buf) {
-> +		m->size = 0;
-> +		return -ENOMEM;
-> +	}
-> +	return -EAGAIN;
->  }
->  
->  /**
-> @@ -207,11 +216,8 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
->  	}
->  
->  	/* grab buffer if we didn't have one */
-> -	if (!m->buf) {
-> -		m->buf = seq_buf_alloc(m->size = PAGE_SIZE);
-> -		if (!m->buf)
-> -			goto Enomem;
-> -	}
-> +	if (!m->buf && !seq_alloc_first_buf(m))
-> +		goto Enomem;
->  	// something left in the buffer - copy it out first
->  	if (m->count) {
->  		n = copy_to_iter(m->buf + m->from, m->count, iter);
-> @@ -244,8 +250,10 @@ ssize_t seq_read_iter(struct kiocb *iocb, struct iov_iter *iter)
->  		kvfree(m->buf);
->  		m->count = 0;
->  		m->buf = seq_buf_alloc(m->size <<= 1);
-> -		if (!m->buf)
-> +		if (!m->buf) {
-> +			m->size = 0;
->  			goto Enomem;
-> +		}
->  		p = m->op->start(m, &m->index);
->  	}
->  	// EOF or an error
-> diff --git a/fs/sysfs/file.c b/fs/sysfs/file.c
-> index 02b98c109bbd1b..52be3f93e02b40 100644
-> --- a/fs/sysfs/file.c
-> +++ b/fs/sysfs/file.c
-> @@ -79,6 +79,12 @@ static int sysfs_kf_seq_show(struct seq_file *sf, void *v)
->  	return 0;
->  }
->  
-> +static int sysfs_kf_seq_open(struct kernfs_open_file *of)
-> +{
-> +	seq_set_initial_size(of->seq_file, PAGE_SIZE);
-> +	return 0;
-> +}
-> +
->  static ssize_t sysfs_kf_bin_read(struct kernfs_open_file *of, char *buf,
->  				 size_t count, loff_t pos)
->  {
-> @@ -224,6 +230,7 @@ static const struct kernfs_ops sysfs_file_kfops_empty = {
->  };
->  
->  static const struct kernfs_ops sysfs_file_kfops_ro = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  };
->  
-> @@ -232,6 +239,7 @@ static const struct kernfs_ops sysfs_file_kfops_wo = {
->  };
->  
->  static const struct kernfs_ops sysfs_file_kfops_rw = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.write		= sysfs_kf_write,
->  };
-> @@ -253,6 +261,7 @@ static const struct kernfs_ops sysfs_prealloc_kfops_rw = {
->  };
->  
->  static const struct kernfs_ops sysfs_no_splice_kfops_ro = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.no_splice	= true,
->  };
-> @@ -263,6 +272,7 @@ static const struct kernfs_ops sysfs_no_splice_kfops_wo = {
->  };
->  
->  static const struct kernfs_ops sysfs_no_splice_kfops_rw = {
-> +	.open		= sysfs_kf_seq_open,
->  	.seq_show	= sysfs_kf_seq_show,
->  	.write		= sysfs_kf_write,
->  	.no_splice	= true,
-> diff --git a/include/linux/seq_file.h b/include/linux/seq_file.h
-> index 834daff48b7da9..a74415e75214af 100644
-> --- a/include/linux/seq_file.h
-> +++ b/include/linux/seq_file.h
-> @@ -90,6 +90,21 @@ static inline void seq_commit(struct seq_file *m, int num)
->  	}
->  }
->  
-> +/**
-> + * seq_set_initial_size - set the size of the first buffer
-> + * @m: the seq_file handle
-> + * @size: buffer size in bytes
-> + *
-> + * For ->show() methods that want at least @size bytes of buffer from the
-> + * start.  Call it from ->open().  The buffer is still allocated by the
-> + * first read or seek.  No effect once the buffer has been allocated.
-> + */
-> +static inline void seq_set_initial_size(struct seq_file *m, size_t size)
-> +{
-> +	if (!m->buf)
-> +		m->size = size;
-> +}
-> +
->  /**
->   * seq_setwidth - set padding width
->   * @m: the seq_file handle
-
+> Thanks,
+> Yunhui
+>
+>>
+>>
