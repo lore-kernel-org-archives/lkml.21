@@ -1,55 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911359;
-	b=g6WyPwyyEQS32h69In0f8Pp0bDvvlxq1IE/Yh0hlpJCg0Q3UcP7OxMEvE7Vw/DWpoUZH
-	 JEJCidcP4EmN1olZwHxyXQPV8ds6g1P77jSmOWZzjFTGuB7KodBIv/eaZGa0yHaexwx9y
-	 pG1xzI8D2E8/WlJzkTj2cwoj9YDO3EtDgproRKXMweRfI1IAM2RgKZUKxvERtMx8xWPYi
-	 U4lhQBj/y0uCW6z7IhQ77KZnn9vGMl8cjC/ivtqWpbqNsp9fEWt7Jj+PmZPXCxziRlKAZ
-	 7F4HR59ZxYCwSMYTAZapt0Pu3q5yETKeEL0brUHyTkP13/E73H65/LDgFqvYl/1WvIw==
+	t=1796911389;
+	b=h3Hhc9rCnPCh0BqyGK//hZ3VIF1G4SbGR9FQAg+W0tN77OoBL04SlnLg+8ex8fhyvnrI
+	 A1Aqntzn8jt4fOP01jJcDbrikcy0j6WF/KRXpio/je6gVTQhsqNp14jldsQCH25xMb/I8
+	 dJN04NeAtArMcJ0RzAuP5/AhiUEF10crBa6IQZDasYpF2tLTkkLd3hUzCwkgn8/M+R86C
+	 m9n6jJ0XRtkavvCmv0/cntqmGWIG1lduC7OK7HvSZXYx+OwnwrQlXRixWC1e1eJzyQgaF
+	 WSx02ZwdNpUu4bgpTBPnRgpkb59tNnRfI375YWO4WyklnN22VwhMozwT/AvO3pa4v6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911359;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	b=ha+sk7I4jnzdt+YZm789IXBBDgouKguyT67r5WAZDZyH4UR8GYY90KiUDsMWLOHYa+3/
-	 +mlJDxRXMmLWJYQdfzbSpcHA87ta48Tp845jKmIkorPzBAxpvsTQubXRsTGnfLGeEdlgf
-	 Sk7PXSRArmCPvEF0qM5TJMbnSHsf4jhAIDM6B2pdyJgvuE8Jl1s8KaZYFHk65/vL+CKzn
-	 CzgI8NwI+i5LDR7BFmqmT2kuyJzLerzz6uy5cxgDAcPP4R5N/+U+B5UOcQ0ke18irj3Ru
-	 g6cl8PFwp2OYpaYc6tSyInuoul5NXxXrDM0DpsFBiDjqEuLMobimQEBhN5xGehfQeYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/T6L6PAmrdOKv4MHr/01qs2pasSCw0raU+CVQp8K5XA=;
+	b=VnG9u4imgx2SPzA0gETZBvvFcq7bX+ubjSS7HW6ywgDw47OXImOfLSOArzFq56+yXKR6
+	 Bezd+j6dEgVYh6ympIhvokaQjte8m0YeCLBQ1brRc9EFbS1aM//xoV+5WnNR4Fb9fJqyR
+	 tTzoMBn9C/BRvqlQpcTT+vLiboE8z3GXwoeiryY1ysl64p/0ZGsOkB8taYWtLnehPdntO
+	 7AgYoy5U6WkM2OvyKmBDVTeM/lx13vRpIzTsS4btufYH0TGvvVn92YHdumPo+rRtiAX5e
+	 WUNqYun7oyNL1OvrKk+HqyP5fU88ZRWozRLYj1p86CgDKpWWn3d0XNBgphG/qgSkhKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=JvK4k1kl;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216CA606A32D
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:02:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD04606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:03:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD04606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CStF3OYD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E12121F00A1C
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:02:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796911358;
-	bh=cn2AKSHNIb2VECaTDnxfWp+KVoM4XmokVvQ56GeIbj8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CStF3OYDAitKqoE9TsspWLsFkFCNcGnXWyZyRgCgPB5Mblo3+lc8E9bdF21XST2Xo
-	 +HCzDJuL+fuWGlbm1XXCoCiAUpgrkSu5g6BA4a8ojd/YzjK6vfSLrc2BydWM8a6UD9
-	 D4nCWFV9SUTD/xG/6P2p8zFcJTcDTH8Uf16Ca+4gt9BaZ2N0RRCcKn1tGbEYw5uEQG
-	 ouMA83seG8FbvyNWMaGgyjg1vgyA2xzWzibvIgh++1J8g6zYEKdSdZbBrWIltiGgtc
-	 MDLFfOYdRM02B0bHzMlWoHZCeytWXk6J7Y7HOKDc5VOTdSnytVOwKDwn8LnVFGQx/k
-	 EcAUZDmg6tmrA==
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c39bb7c053so1739930e87.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:02:38 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFEqSfQ6CxAqcmZ7psg4Qd6nqeGHJsQb3DWNMvID2K/FbGzfHKWUOr6UW36mTI+8/K/oQlYpjsewUBXwL0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6JQXZN8AVYMKkJPtu3OG3vwcJn161LtfxnxYCR7zRsJmGu8b1
-	5w3WGgsznNkPA0O48i+CL17jPs52h400ubI+rDmOdIZQP0ydWqbnbxKQcHR03+1cPJEENtiHTEh
-	4tdHE92IgBNt3Sh/QTkXyiA8rxMW9Py8=
-X-Received: by 2002:a05:6512:3a8b:b0:5c3:a2dc:172f with SMTP id
- 2adb3069b0e04-5c3b4b2c94bmr1521458e87.14.1796911357681; Thu, 10 Dec 2026
- 06:02:37 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=JvK4k1kl
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1e2f1123so7682585e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 06:03:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudflare.com; s=google09082023; t=1796911387; x=1797516187; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/T6L6PAmrdOKv4MHr/01qs2pasSCw0raU+CVQp8K5XA=;
+        b=JvK4k1klqPGZJurxjsuIr1X4DVYXfx/gKqdpyydTnkK0Uv26KhjYc/DpCbmxzktJ3y
+         FIKUMq6TGzY0L9NbYSDkxvOj1YMozlnZ+Ul8xnbIt1U9GJim9vg8plyBRkr0KSYmiMLs
+         8eaw4kTWqWm55dgJBIP1wymS+894ZGiNbeMSdpBWDZHLlJMjn/NifU9Vqbc3zJbIxWRm
+         Ri2EqJGp9QyTYERd0Sn+He0irsK2On0ZkRmTkQdKHquBpI7dh+SkEySeUKeHJSUjLC4R
+         3otNON6asbfz3Vd5dtUXdGTf/9+2R02m7brDVDnT5yCJH1fO51zmZ32aYm+Z0eLy0aWR
+         zb9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796911387; x=1797516187;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/T6L6PAmrdOKv4MHr/01qs2pasSCw0raU+CVQp8K5XA=;
+        b=wB2j9LB6TFP9no7uJJYJiQp+xCtZePijIzxs7IKo0tFLM6Rf5Q2keknebxApu9bE9Q
+         3YxpRk3THlVCKvmE1FtSb51lmEWzHZODAkOeR5/MsGaSdB0JCcTnRT4he3KdWhYzCa5h
+         q/1aV7r2sSUHiugZWXe3bNzNKbtzV0KVTqpGY3dNetc9W7QZ0JP3IqSaWE4UEyuWCzk6
+         UgLMFT3aygqKywV0+J9OfuYSpM+wUyXlj9VY8l4VjPc7v90LwlDzJ4tV4rDNMpPse6us
+         O606GN7OLqQX2u0v2M1CRCghWBXuhCF856p3uK/u+Dpb7Wvr608Huk78VqgcqwNaUrCV
+         L2GQ==
+X-Forwarded-Encrypted: i=1; AL+hErGPS+6OqaJzfxXbc7G5jLbuUTLEYLfAfKdNHjhX/QT63Hxw2V7vxO7w9Ed8g3/NhZ5c6CtSWlPs2Q/PRkI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+PXQG8NcULdn7yXLMhR5P02swopqFg7A6SXKiQ2sh16v4fDJRw
+	oLMWaaaxTgY1SPKBOmBZuF7lMiskuH6f9OF2QcAiPB10grSiv8RRfAOeeTq/wf+3JSc=
+X-Gm-Gg: AZFdTZeeukPSitqgJ7rTqYiM/6uS8ynnKANHBVDCAgkKrmuhtZnpgISJqkjw/JSaoai
+	M42hxJVU5tl3NEEj/5Tr9nHL8KHQuih0gnsO5oOQAbdBZdS/95N1GkkfAfzdgvDCqyE7McTPC8a
+	4oVoW32TZh8gsRQoRVWHihCICXCt+HDcc+3tfugZ8kAivanyyb9TTZ3fYqwmIDRehAxnhvrqMhT
+	tnlTlh5lB6EhTABlgpQlNSOYhiFRpve/7UKsLKXevZtKwdMDfeqW76H/6E7LZSFGdgCEl99EZEs
+	zNigNJYAi9C4XWkKuZAWD6OsmLoZZZQWJQgkAGmOpmg+DmLEJuY5b74sGPygx0F2WR3R5UEXvvF
+	TjReQwNWo5GvoxtCPRjtH1MSzGzvvqXu5ak4ichoq/SdqqdvX6UrkvKGP9ovQwz8cKw/4CrCbbb
+	46S+JlyOS9FtJuYCsyuPJpPuenPZYFun4yKakcQa2yxV/8KgclR2oUNGVay8rWpe6E7Ipp/fRkT
+	zAEccaNzDpZ64bwul6rrxEnoeU3PyRxOmza1v+78JgmmHK1BMyjqC+iyArIx/tEs7zheAVLnAgs
+	pJYcsHm1Hv3YJKjx2V6kOg9040wCI9lrzMEfcHppybwC76Jc
+X-Received: by 2002:a05:600c:5486:b0:4a2:1050:aff with SMTP id 5b1f17b1804b1-4bc0ed0cd3amr109561295e9.6.1796911387015;
+        Thu, 10 Dec 2026 06:03:07 -0800 (PST)
+Received: from L9JK9NPFH9 ([2a09:bac6:37ad:ebe::178:127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5af2sm10730402f8f.18.2026.12.10.06.03.05
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 10 Dec 2026 06:03:06 -0800 (PST)
+From: Tianyi Gao <tianyi@cloudflare.com>
+To: syzbot <syzbot+7e247f00fa813c05826b@syzkaller.appspotmail.com>
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	syzkaller-bugs@googlegroups.com,
+	Naman Gulati <namangulati@google.com>,
+	kernel-team@cloudflare.com,
+	tianyi.gao@linux.dev
+Subject: Re: [syzbot] [net?] general protection fault in napi_disable
+Date: Thu, 10 Dec 2026 14:03:03 +0000
+Message-ID: <20261210140303.90833-1-tianyi@cloudflare.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <6b19f674.032c4f57.1554a0.0007.GAE@google.com>
+References: <6b19f674.032c4f57.1554a0.0007.GAE@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,43 +107,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 15:02:24 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-X-Gm-Features: Aa3M54rd61j3slgSDC6dTSS9j9rlG3x1ZREnrrt0YlR02dYGz9Az0XaepC6fni0
-Message-ID: <CAD++jLkKUitToh5x2aiWL=JHZVfdHDJ10XzDDw0bVKd=acER+w@mail.gmail.com>
-Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
- selecting I3C power source
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-i3c@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-On Mon, Oct 26, 2026 at 12:36=E2=80=AFPM Diogo Ivo <diogo.ivo.sx@renesas.co=
-m> wrote:
+Hi,
 
-> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
-> pin controller provides a register to select between these two options.
-> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
-> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
-> power source on RZ/G3L SoC.
+On Wed, Dec 09, 2026 at 04:46:44PM -0800, syzbot wrote:
+> The issue was bisected by AI to candidate commits (most relevant first):
 >
-> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+> commit 774a5a756d204000fb574f6b3c6064cad8ad787c
+> Author: Tianyi Gao <tianyi@cloudflare.com>
+> Date:   Sun Nov 15 19:35:27 2026 +0000
+>
+>     veth: refactor NAPI enable paths
 
-I suppose Geert will merge this?
+774a5a756d20 turned a hang in napi_disable() into this oops. I will
+review Naman Gulati's fix [1] now. With GRO on, veth_disable_xdp() has
+another problem: an XDP program that is still running can see a NULL
+rxq->dev. I will post a fix for that too [2][3].
 
-Or does it need to absolutely go in with the rest of the series?
-
-Yours,
-Linus Walleij
+[1] https://lore.kernel.org/all/20261210010619.2951903-1-namangulati@google.com/
+[2] https://lore.kernel.org/all/sashiko-outbox-206173@kernel.org/
+[3] https://lore.kernel.org/all/20260917185814.0f944e78@kernel.org/
