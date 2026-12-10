@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796869697;
-	b=mMGaqqjCjyPwYb6CWkersopNNJGMqJPZwudcbGvhKmcZqVQ3J1W/9dYp38CecPP0zLgj
-	 jvhmvFUjaP7GTNzYe3heBvo+MmKvaepjLq5WBrASVRuwMv5V7QOxFCBd3Hkm4gTFQh/Ok
-	 PFlzDcs8IFakIYoJ9qxk0jSBzNSFO/XSWuLsWKJQ2Kzg+A09MVUR0xOkO/n9nlXftHN/8
-	 1gQ2Fjjqdxu6Xrg13z6y1jdI2X+mmb1FjZ9d9bA8gE/PM+7cZBBCgrCBwGx0rImn8HQtk
-	 cuzYs9BchnmaNPoUjgEKJ+UBlhYXw4XgXwDwaARXRJSECL7A8K4qbsuD3nJFTq1yh9g==
+	t=1796869700;
+	b=ZtWls0M2VhqB7LPLgjBJXAOcDwJwA1oRoAyz4LPF5ZZfu+R8EdLcarOYlaXP3DL7/3yd
+	 mwOsCls7xvWmMfe8laIP5Ehe6AVUootk3kRZdOkJ5yueROsOxdXDG5ctEpas9k933eQbH
+	 U/sFS4ROFSbXz1hAXrEeawp8RP0ZwySLiGrX7m8asX4sDMAkdpFtIRf6+rFS7EUADNtSp
+	 FhSTMF7YGdqDMgkubWt0VT5kf2p26Bqgfn/kiwbbXxRQUak9xicUAWBE1yMprxeV0netN
+	 X3IBSt25IW7VIY1Su/4+WAGBHbq3tEoHnC6rtfMHDgIqk2JlV3UQg4zNCnck58RpX3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796869697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869700;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hh22DKvQ8lJpqg6YYBejhsApUK51MDGZRTwNaF6OJF4=;
-	b=wrcDIihlbmRGWN88Ips6vct8ngOGVKojbttjEs/KUiOPR7To8v8AWOlyIxpy2Zo3Pn3X
-	 afVYJ6g/39njB6TDzFx79e2bgavb0ajtwzyJSMr6N8cnG7zpCfICqh6JBPadOCpI91/6h
-	 7DNpk4kGWFHB/6IgpCy8KkWYkl4FDZvkyX9sjfTY4kV7bXAwY4bjzB8Pu8eau4f8j9mGX
-	 XDPTgU2bn5tK1r7Z9bsdMATi6kJCDcGvYVj3aN3JiBKU1DQR4HaH0vAG3MQu043/CH1jg
-	 MLrnA52loUKGdiKvKJl7XrZWiyU7Xr2cPXX8PoTmwSUgmq5Y5RpRxsotXl3f1O0rpyA==
+	bh=N++3u5O6MneBFBlRBpDZPp4WqsKPeqamGm0u4MnIdYU=;
+	b=t3Izx/vqZLmyhbOMIsfBFzGUa4yrVvLK3TugGzQN0XwVX53+oKiRG+UvL2OBpTQHuWyJ
+	 AX3gZGp6y8CJzUZBLxfoVS5e5ahfOnfGiFc4/42f4LK8q8gtpIxo81NAmb8sU1ZqXOs+X
+	 sLrr3+aRfJo9ThID5RdW/24u6OyhZBJUtxNVdaRRT+hLyj91qqAGDE0LGyohXoPYoJdWY
+	 FdAsQI/Ar0NfGgO9Wi48fX6Cwj4fneL4K8CiFN3Aivo8Qzj1z6259TkQw9D5UuBuWEsRV
+	 P9etRWpZ3xqwA2vt6picaLMpJwDYiGIpXi4UbL1fq70d/ywIMewk/KBoqPhbgvq/6YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=KHAfVPYc;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ZxCqI4Np;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C86A9606A68C
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C86A9606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 655C0606A33A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 02:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 655C0606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=KHAfVPYc
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55ade1de0b4so15567551cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:28:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=ZxCqI4Np
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921d1820958so5499066d6.1
+        for <linux-kernel@vger.kernel.org>; Wed, 09 Dec 2026 18:28:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796869696; x=1797474496; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796869699; x=1797474499; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hh22DKvQ8lJpqg6YYBejhsApUK51MDGZRTwNaF6OJF4=;
-        b=KHAfVPYcOmm89kVUeoCtYhaDbAqlurfk7ba9d8Wj6pugOjWpeKYugq0TPFR1gGUqlC
-         fMFxJRHYeLQuhr0915ZqRVcvLmCU6cYras6/+2kMRrSlWTxISTzcCoBhUT+ja6LxZmvj
-         pllUcmhF5BHOUh/4Ex4xF/Zepfsa+Utod5vy6y0t3+NETNP3oWnSJfgGLguWBQeEuQ3g
-         YFvkp3KEOm1B1ybc5KUGdgAONOXFJrAkeS0bjk8/sPAFsUlPLPL8VZZvBSokt1EuXkC4
-         iLyUqNXNXgluZGe/E/sFhO3m6/hdB/LMFVZkVaq0vy2lNSTWBkmHP3yqgxLjAfuIYwOI
-         lw0g==
+        bh=N++3u5O6MneBFBlRBpDZPp4WqsKPeqamGm0u4MnIdYU=;
+        b=ZxCqI4NpeWkNBYqkpfN/eX9ITa4W1DgZFkQGHYtpcTe1/pDPi/g3eu87vgZ5EwbFru
+         SFL8M57uS4gATcU6k6tIe1vSts4v73Oy0YWvhsd9weLQsQx+ahHaBW9As9lIrJcoW4wb
+         L6QtZuem0NyF0Qv2Ijq5SNvef7krbxxiA64zLkZ5/ciT6i2HFnOUC+ZH6z28RKsLB5GF
+         0bVFSycezGiwxoc82RogIRUUDb92HEJALTbsizVxwmNldXRtMF6hadPvLFAkLIaFgoG6
+         DXJpC5lwNkgcWSp6U2GtVJL0F0fHfyAYc5VT6uisqKwUfwZDzCBcZrfmByiHM2vIKxN9
+         vUqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796869696; x=1797474496;
+        d=1e100.net; s=20260707; t=1796869699; x=1797474499;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hh22DKvQ8lJpqg6YYBejhsApUK51MDGZRTwNaF6OJF4=;
-        b=1bx0RppiL0HuTx7TT4aEzNLWrHh78FH1dZauGQnFr7pfMZIF5wSmbrXX3IWmdG1Die
-         KFJ4LoncTtd7SXw96fiTxBb9JLBXr+dMd4ng/EbB9A5ARTA/CBXXkbSBGNMD21zTdhOo
-         8oTk4dPGL+4Kcs//RgXfIT6BnDp5DKVhMrLvLk57cNlbcaqV6yNt8gkwLUYmR4mosdQl
-         mAyh+0nH7Gl5Lh9GrAxUqUeS+dMI2rIcZCKnINJzY/SIYeHxHX52qpNDFVWMXVzgTIgy
-         fiFudJtGnzRWObvEKY+fI7FdnVFFEEOHvGapOn56t2sWN2pPv7mixTboSmd6m+NCp3Jo
-         +Pqg==
-X-Gm-Message-State: APuU4Z95l9nvXH4oFF7UKFZnJ28vdq1wIeELwY7mMJXgZ41bm3yK7rYM
-	Zqa3gbNmRlPQZIfFvhxjQiDUOrvgYOAd98fo7UxzqiYRPK2rLP5tb9/6aw429eOo8R8=
-X-Gm-Gg: AZFdTZcfl0uKOcCZD1TDHiMNc/2HBU7Ax5o2iLoUSi8Cq5iYsM8JJPrp2ozolvZezkI
-	3j6oHfeXwcFLk/Zj3qTpAeHJdoE5dknvzJ2cxReOYQYnd5AoQAp2g8YqeilgC9TDC6ngKenVw8c
-	L3MfQTi+xsZQL8667oRUk8iZgTAmsh0VKPOnRRleIOhFtZOKWLzfFFA2J1zQbPGCVjObZSx8wpC
-	gdmcYUCdkTm25m4XiyltJX0ON5UjKlPkGa9aL8w7LaF1b4NUgIRcYmzNTfuiUD5CPRR/F+E2qJb
-	vTwWRcrTnxhImzvs98bLafqpf3qnqUQ+fzhJXSEmuQo70qdDV0d8/AeHJkC7CRCdDBxJcL+ylGN
-	mW3rJlq0aHr5zc8+IARyMQJ5xGTuEPKJmuGcyrqfcVN2xbD1QnwjvSILrJOo8SDuS5OjyDNND4w
-	6R7Ix/ruiGrQfnorRwG3sFgd3bjekURbqP51cHPtMb0LHU0MXdvQzGdiJC5XP7ANiAFuxTyIpKt
-	l7H/fAw3xvZejO37R2KfL7o+fwlcSa1rbL0AhIdnc5xg+SGnmG18UZYdjkQwhqkZfQP+i4JXXxZ
-	Z48+TJKR69q8flRnVJzA4Qbgmb1/nLwIzsc7DNQC26DJK9hYScPKIiLBUbW8M+1w/rE3NRnbwPE
-	AbgOk5b5W8i4zv/KXYdXKbERDNSI8
-X-Received: by 2002:a05:622a:420c:b0:536:780e:8f42 with SMTP id d75a77b69052e-55e7da314aamr62573731cf.33.1796869695573;
-        Wed, 09 Dec 2026 18:28:15 -0800 (PST)
+        bh=N++3u5O6MneBFBlRBpDZPp4WqsKPeqamGm0u4MnIdYU=;
+        b=2Jfe6zcwFd/PkLI0oGkRU9QwgXvorFid2i1S8CuliEJu/WORUZ7f1C5tKxpLzlaRdB
+         5WAoi8C2TOf5d27zvHzw+nIIDsdNJxm95ow47ZTCw9HI920rmIguCrIvCS1zzz+v676Y
+         dP8LKtbGjG2c+Zm3To4a400egTTqDsGkzHSlM1p7S0YamPawBiMNT5AeGrOIua3WSJj5
+         huNeIlDHIfoVXZQaQvbFIXXnbbQ8uXuvy+lCOSVrW7onlcaV2TRFC5POMvvcxmfA3cZx
+         XEQg3Ky5AQtqJIAb2R7hkkQ9wrgg1hIgXM+KHD3c6hm6Yh5TDDQUk8Go3YdGVPynHXsz
+         Q91A==
+X-Gm-Message-State: APuU4Z/wj4YOZ2YjYCYz63ghyIjzEU44LRT1+goA/IoT5SShSdAiExh1
+	v8wP29YoOUEN++E9077P5O3OzKoiOtDtmKkWXouiNgo4zznWKT2sbR5/g+sOYJJJJsc=
+X-Gm-Gg: AZFdTZdH/YBGDBi5ErpKzzfUJpJXnY5f54zYeCTZSF92YRJ1UuiZ49EriGZQQGr9VrJ
+	A84ojejr7Zyc/tM4pUe/mAe95lvrKUHO4FzJLXp3TMdMt0VmeZILnzK9ncsPkjjVCp0jT+21se3
+	aC17RL6RVMQACK61kKUXyjj5FhpZs+dHY/5RL1sOWiTD7DQvRk+M2a+mi0pGYg3lPP8ylI1k7LB
+	UjcTJWrSc9rOSM3QJUBIzoIjgJRDio5j0RZLifWXRq/kuhSg2y+M29TCOomQYsTNaucazsEDsYj
+	+Yf6rYx74GPj4kQNruCGejZL5RJR1TfZiFm0KPhrSTs+kOmLxLJbqSYJ/7viEKSCcDY7UYILHm5
+	jXNJ8wdgFeQuvImTFw4PwXYD2YjkkEFzsehAjme5bUnLvKP/BoPNmwH0bh3LwtWMQmE0lbCpuuK
+	/kCF0JUjchncs7BlZ9aKEjOM69DlJhyzW6xOKHNozrwXaz8azn7K6e9ucnX2jIOzfYq+eJ89xxw
+	o9VgqArevJiAi9Pu9O1MGeBq6tsM7fAGBYrwdiFonDJy9bTcLVokeOYDCsVw0yGng42sRpCoV5p
+	Pok4/LHy+VMGlus+GrF6vdv9q/+gkiPGr5lBxcjyGcGL6BQFI8l9lkZD/PHBwstX+6KR11T/ZDy
+	Vv/eStm+SP7hVEr/RdMc0fdcWHlKL
+X-Received: by 2002:a05:620a:1a12:b0:946:1dc:a276 with SMTP id af79cd13be357-94ad2dffaa9mr247424485a.18.1796869699318;
+        Wed, 09 Dec 2026 18:28:19 -0800 (PST)
 Received: from gourry-fedora-PF4VCD3F.home.arpa (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3126023sm31384066d6.12.2026.12.09.18.28.14
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-923c3126023sm31384066d6.12.2026.12.09.18.28.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:28:15 -0800 (PST)
+        Wed, 09 Dec 2026 18:28:18 -0800 (PST)
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: linux-mm@kvack.org
 Cc: linux-kernel@vger.kernel.org,
@@ -124,11 +124,10 @@ Cc: linux-kernel@vger.kernel.org,
 	yu.c.chen@intel.com,
 	yujie.liu@intel.com,
 	raghavendra.kt@amd.com,
-	stable@vger.kernel.org,
-	Bharata B Rao <bharata@amd.com>
-Subject: [PATCH v6 2/8] mm: allow shared folios to be promoted to a fast tier
-Date: Wed,  9 Dec 2026 21:27:59 -0500
-Message-ID: <20261210022805.3519876-3-gourry@gourry.net>
+	stable@vger.kernel.org
+Subject: [PATCH v6 4/8] sched/numa: record VMA scan completion when the budget ends with the VMA
+Date: Wed,  9 Dec 2026 21:28:01 -0500
+Message-ID: <20261210022805.3519876-5-gourry@gourry.net>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210022805.3519876-1-gourry@gourry.net>
 References: <20261210022805.3519876-1-gourry@gourry.net>
@@ -143,171 +142,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-NUMA balancing rejects shared copy-on-write folios and executable
-file folios mapped by multiple processes to avoid east-west
-migration bouncing. These checks break promotion from slow memory.
+task_numa_work() skips updating `prev_scan_seq` when the scan budget
+is used up - but if that chunk of work was the last chunk of the VMA
+then this skip is incorrect (we completed the scan of the VMA).
 
-Allow such folios to participate when the folio being migrated is
-a low-tier folio and the destination is top-tier (south->north).
-This allows promotion, but prevents east-west or north->south
-migrations (north->south is handled by reclaim demotion).
+vma_is_accessed() forces a scan of a VMA without recent PID activity
+once mm->numa_scan_seq exceeds prev_scan_seq + get_nr_threads().
 
-Keep the existing restrictions for ordinary placement and for
-migrations that are not slow-to-top-tier promotions.
+With a stale prev_scan_seq that check keeps passing, so the PID filter
+stops skipping the VMA.  This is a bunch of wasted work.
 
-Rename folio_use_access_time() to folio_numab_promotable() so the name
-captures the combined memory-tiering and source-tier test. The helper
-retains its existing behavior.
+Leave the chunk loop with break, jump to out only when the budget ran
+out before vm_end, and check the budget again after the completion
+update. The next pass still resumes at vma->vm_end.
 
-Fixes: c574bbe91703 ("NUMA balancing: optimize page placement for memory tiering system")
+Tested a 64MB VMA w/ 64mb scan size that no task hint faults on.
+We would expect this VMA to be skipped aggressively because no one
+ever faults on it.
+
+Before: scanned 66 times and only skipped as pid_inactive 4 times.
+After: scanned 98 times and skipped 96 times.
+
+Fixes: f22cde4371f3 ("sched/numa: Fix the vma scan starving issue")
 Cc: stable@vger.kernel.org
-Suggested-by: Zi Yan <ziy@nvidia.com>
-Link: https://lore.kernel.org/r/DLHS4KFPQ86I.1J4LN3352RI71@nvidia.com
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Bharata B Rao <bharata@amd.com>
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/mm.h  |  5 +++--
- kernel/sched/fair.c |  2 +-
- mm/memory-tiers.c   |  9 ++++++---
- mm/memory.c         |  2 +-
- mm/mempolicy.c      | 11 ++++++++---
- mm/migrate.c        | 13 +++++++++----
- 6 files changed, 28 insertions(+), 14 deletions(-)
+ kernel/sched/fair.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index c0cc78a24a13..69375ccb7b40 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -2758,7 +2758,7 @@ static inline void vma_set_access_pid_bit(struct vm_area_struct *vma)
- 	}
- }
- 
--bool folio_use_access_time(struct folio *folio);
-+bool folio_numab_promotable(struct folio *folio);
- #else /* !CONFIG_NUMA_BALANCING */
- static inline int folio_xchg_last_cpupid(struct folio *folio, int cpupid)
- {
-@@ -2812,7 +2812,8 @@ static inline bool cpupid_match_pid(struct task_struct *task, int cpupid)
- static inline void vma_set_access_pid_bit(struct vm_area_struct *vma)
- {
- }
--static inline bool folio_use_access_time(struct folio *folio)
-+
-+static inline bool folio_numab_promotable(struct folio *folio)
- {
- 	return false;
- }
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index a980bf796481..e859b4e5a78b 100644
+index 18b77a31c1be..45c1e5990420 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -2885,7 +2885,7 @@ bool should_numa_migrate_memory(struct task_struct *p, struct folio *folio,
- 	 * The pages in slow memory node should be migrated according
- 	 * to hot/cold instead of private/shared.
- 	 */
--	if (folio_use_access_time(folio)) {
-+	if (folio_numab_promotable(folio)) {
- 		struct pglist_data *pgdat;
- 		unsigned long rate_limit;
- 		unsigned int latency, th, def_th;
-diff --git a/mm/memory-tiers.c b/mm/memory-tiers.c
-index 8eda313cf619..3adf6fb2ede3 100644
---- a/mm/memory-tiers.c
-+++ b/mm/memory-tiers.c
-@@ -53,16 +53,19 @@ static const struct bus_type memory_tier_subsys = {
+@@ -4502,11 +4502,15 @@ static void task_numa_work(struct callback_head *work)
  
- #ifdef CONFIG_NUMA_BALANCING
- /**
-- * folio_use_access_time - check if a folio reuses cpupid for page access time
-+ * folio_numab_promotable - check if NUMA balancing can promote a folio
-  * @folio: folio to check
-  *
-  * folio's _last_cpupid field is repurposed by memory tiering. In memory
-  * tiering mode, cpupid of slow memory folio (not toptier memory) is used to
-  * record page access time.
-  *
-- * Return: the folio _last_cpupid is used to record page access time
-+ * If memory tiering is disabled, then lowtier has no appreciable meaning,
-+ * so we return false (the folio should not be migrated on this distinction).
-+ *
-+ * Return: true if memory tiering can promote the folio.
-  */
--bool folio_use_access_time(struct folio *folio)
-+bool folio_numab_promotable(struct folio *folio)
- {
- 	return (sysctl_numa_balancing_mode & NUMA_BALANCING_MEMORY_TIERING) &&
- 	       !node_is_toptier(folio_nid(folio));
-diff --git a/mm/memory.c b/mm/memory.c
-index 124b816b066c..921b0f5916cf 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -6321,7 +6321,7 @@ int numa_migrate_check(struct folio *folio, struct vm_fault *vmf,
- 	 * For memory tiering mode, cpupid of slow memory page is used
- 	 * to record page access time.  So use default value.
- 	 */
--	if (folio_use_access_time(folio))
-+	if (folio_numab_promotable(folio))
- 		*last_cpupid = (-1 & LAST_CPUPID_MASK);
- 	else
- 		*last_cpupid = folio_last_cpupid(folio);
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 0f1e49c6c1cd..83b92f9ce7dd 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -866,8 +866,13 @@ bool folio_can_map_prot_numa(struct folio *folio, struct vm_area_struct *vma,
- 	if (!folio || folio_is_zone_device(folio) || folio_test_ksm(folio))
- 		return false;
+ 			start = end;
+ 			if (pages <= 0 || virtpages <= 0)
+-				goto out;
++				break;
  
--	/* Also skip shared copy-on-write folios */
--	if (vma_is_cow_mapping(vma) && folio_maybe_mapped_shared(folio))
-+	/*
-+	 * Shared copy-on-write folios are poor east-west placement candidates.
-+	 * When tiering is enabled, folio_numab_promotable() identifies a
-+	 * low-tier folio that needs a hint fault for promotion.
-+	 */
-+	if (vma_is_cow_mapping(vma) && folio_maybe_mapped_shared(folio) &&
-+	    !folio_numab_promotable(folio))
- 		return false;
+ 			cond_resched();
+ 		} while (end != vma->vm_end);
  
- 	/* Folios are pinned and can't be migrated */
-@@ -894,7 +899,7 @@ bool folio_can_map_prot_numa(struct folio *folio, struct vm_area_struct *vma,
- 	if (vma_is_single_threaded_private(vma) && nid == numa_node_id())
- 		return false;
++		/* The scan budget ran out part way through the VMA. */
++		if (end != vma->vm_end)
++			goto out;
++
+ 		/* VMA scan is complete, do not scan until next sequence. */
+ 		vma->numab_state->prev_scan_seq = mm->numa_scan_seq;
  
--	if (folio_use_access_time(folio))
-+	if (folio_numab_promotable(folio))
- 		folio_xchg_access_time(folio, jiffies_to_msecs(jiffies));
- 
- 	return true;
-diff --git a/mm/migrate.c b/mm/migrate.c
-index d033f149d696..1b54bfccb584 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -2781,14 +2781,19 @@ int migrate_misplaced_folio_prepare(struct folio *folio,
- 
- 	if (folio_is_file_lru(folio)) {
- 		/*
--		 * Do not migrate file folios that are mapped in multiple
--		 * processes with execute permissions as they are probably
--		 * shared libraries.
-+		 * Limit east-west migration of file folios mapped in
-+		 * multiple processes with execute permissions as they
-+		 * are probably shared libraries (limits bouncing).
-+		 *
-+		 * If this is a low-tier folio, only migrate if the target
-+		 * node is toptier (this allows south->north migration while
-+		 * disallowing east-west migration between slow tiers).
- 		 *
- 		 * See folio_maybe_mapped_shared() on possible imprecision
- 		 * when we cannot easily detect if a folio is shared.
+@@ -4516,6 +4520,10 @@ static void task_numa_work(struct callback_head *work)
  		 */
--		if ((vma->vm_flags & VM_EXEC) && folio_maybe_mapped_shared(folio))
-+		if ((vma->vm_flags & VM_EXEC) && folio_maybe_mapped_shared(folio) &&
-+		    (!folio_numab_promotable(folio) || !node_is_toptier(node)))
- 			return -EACCES;
+ 		if (vma_pids_forced)
+ 			break;
++
++		/* The scan budget ran out on the last chunk of the VMA. */
++		if (pages <= 0 || virtpages <= 0)
++			goto out;
+ 	}
  
- 		/*
+ 	/*
 -- 
 2.56.1
 
