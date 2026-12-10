@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926282;
-	b=wjI/N27T0xN3wuDzAS3GTK0EGS+sdBJFbRE1NfI/0W5aqLLTKyqd8hLzcCjYxEcoIYua
-	 +Dhy7O3czPy9t/NDl0YX4pWz7ymLm3iaCxKoP/yIzdKKFS2cE+H4MVRaO+3op9vsVa8Xm
-	 fV2sAsUg7rII4onP2M+yDnssf+QHO8IhRjd+KF5xP4Iacb/kPH1vlwdZ/Uz6LGHRNOdUT
-	 64al71y9MPbwy1e/hy5S59lRwaEO6Rl5n+XPfUKLDNWMd+HOhKhnUS135R1ZHgMQa5FkF
-	 ysaEWK9igT87gEfK93SzqBWE4+g93bg78ch7L02PA1CrJGJphZJ/rXoqbra3Eo3BkQw==
+	t=1796926284;
+	b=uuqKl0b/a++HVV5lUsiRpJXCJIcktC+eFkpl2TeF/3DGPOZZOowIsmFTT8Uk+2jFsB7Z
+	 N5+455LCvadGPY6SaTxK0D7Vc1mCu9jLzEtZCy0GvVkLyauVzl5Hgsb9nwsJTKVeyMJ38
+	 UFsBqmPQ8cXQBtwPFZISWVeBTstazQ6hKIB5dY+WDFFvfb8m7g63oSuMY3vV46kFNdB9m
+	 X7cjLXuMJop7eVsXArCfeZ2VOqkQPzWQAWyG6b2Oi+24TEtsU0hSqWYvggjbKgkL//V/a
+	 EgXvWrcyvajG/+ll4f9liySYLsDFKuuEotOS2WOEMNB8Tzkt0L+57GRaGVJj0zQ4HrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926284;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
-	b=vG/ink/elHli+2K/+WUDc5ZPlMZf5ywnAPOvmgYdMuovvnJovfWcKq1rkc4ZRY/RkDUo
-	 cVKKrgHE7ifx5sSqgnMM2gvHHQQAXrekyaUx1usH/WMuLqHTayqFH7Fp19cyCCl6/geWd
-	 7hieDn+d9bngGqCPeLWby2YXJUSkgFRrirElwQIzDtNBAayc8nmJ67FxmLNd4HYsnCG6b
-	 XethiJmDy9AWb9IB03uRnj9vLsxRiswI6YSaaB243OKCX7JP6kAs+DAk8nZO1HiWW2JVw
-	 WGJ3SfBkaO5hGWPIToCzJEE6s5FoFgvdx0YdOus7qyr1fel243Dx8aeA02X6XcPhEaw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=xJKCBGXoX96YiGCBhSonrtYdQxKUfMu52k2KZr6lZ/k=;
+	b=hs8yPQNIe6D46r7I4/X0yCFVp4vqwt37EG3z4qONu6Lp+eq6uNZXGaHp7noY9mjIe7sE
+	 lWTa6Rta/pVYNPvDToWXNZbQoS6aEqbGW37Ab36afUzaxKEZT/ZGUTr/1S8bk+Aqx7wiR
+	 53A4Lon36N1UmAUwrkoJe+VWZcpYV6QiSfhxBPZ2KmG5u4Dd9bOFwFuRXDr5jXOVKge9h
+	 I0Quy0v7mr6eMgOWa7naebOep7SKEMOWOq8el11x5i8kpUbwjUz3sg+VyIrQ/d98mQ/kp
+	 0eUXFVFIIQN4LmK3CCtudKF2J9ZPLUwBiV2sd8aTwbzmOyi9lg/XbUgvBkeZ9ZwbUwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V4K0PfJI;
-	arc=none smtp.remote-ip=209.85.221.71
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com [209.85.221.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZLbLWc78;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD22E606A68F
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD22E606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C531B606A6A4
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C531B606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--vdonnefort.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=V4K0PfJI
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4ddb61414d9so13292f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:11:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZLbLWc78
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bb66fc3aa6so886905e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:11:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796926276; x=1797531076; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
-        b=V4K0PfJIKi0iCThmTHMQSUQCAu8oXiA3rYPL4lZGX0UVG01JatF8nyXt2BO1DG27mI
-         G3UhCl2PS/d56SC6Ji/PAdtEJMZnLT5Bj+rcbgs1qM/bMWanMDuBpwzs7sooVz4Syc8v
-         K1F062LbhC/UEJGE/Frzl58SVRB5jgMcoPyK6+cVDiaHEFjmYir9xwBFpQqBmCjebDlB
-         KiaHzg+jfu87Kd62xEPcgF+FIOBaF3P8FNpMPrTPuYu+z2UTAUvTL2LUcl0uVkWlZTLr
-         JvydmWj2PacOORXD0ZVnEylOiGZGFlkidvl3WF2IKYy5rVSeyJZISd6Unh/R8XVk7eV4
-         aeew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796926276; x=1797531076;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796926280; x=1797531080; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GtHSPls0iNwwPYfgyCvNJcqrGDrP53FDma29IkBfUaw=;
-        b=O7ByI2r/XsEXCRqxXSON9j4kBj3o9MyEAH4For0FXQQPvUplUp+3KoXS5pBAjFTiOA
-         7bfZp4xntqoaBlO5ZkgWzO9iVyq4H5GnuGVFAnUgjyxhhuRZvYKpimoI/EACprc4fYxb
-         V228lo/CKxS+t1BDa48YX67pRbB/j7zFbKAU6jo3E5kf05GRtXEeTbchXqQqn2TzZFsg
-         lB0abSR+LAuCS1GlVeUQx8ZubWT7LKJi1lz0A3+meIERw4uakowWb4D7OAZGI3HvFMB4
-         Y6e1lrlnF65n7n4y28yeJ1ju8NBUk5PeAqTeX6AF9/D1gzOnpRsuM6iiBM9KDNYMVr/A
-         +8/A==
-X-Forwarded-Encrypted: i=1; AL+hErGCUgFcm10BlN8Cv3ONb4EznNOl1ofPiIDKzGcGHhbXTOgZfG1trArmtSxcQf+kfE4K1VYT1I5mosehgRI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEWp6AXG12NMVEb7NvPkIh4dW6RZMn/FsbbXbg0hV91hfjnRiYk
-	7xAKX1nQjylJ5gOg6jI3ca8+aroXg1e3Kib1rIGG38Npa2S6oIw4MPb6+BcyjqeRytXrhz4Uc9U
-	JYAktJmqSNaPADM8AT70lug==
-X-Received: from wror2.prod.google.com ([2002:adf:f102:0:b0:49d:572:f312])
+        bh=xJKCBGXoX96YiGCBhSonrtYdQxKUfMu52k2KZr6lZ/k=;
+        b=ZLbLWc786RT8PuYHqU7IA0eQd0aK/0bH2L2iT5lm1LCEwMj38TdsxfJBpLxBBVdFL+
+         Kl+Xa0IJkv0KiEM2iJQduWplp9U8y+30tgAeyP6vzHOCpWWaqBRUZg8XzuptQ54PFYic
+         ygIV6T3mnnwATXaG+vQzAcH2cBgohAv/3QMLWITfan0t5KW19yHayA0/CFRwWGFMi/jd
+         K/ZuzBpKt/BKB1NEl6lyGUnXVrH9NFw2omaOLSEJ1b+a0ICd0/+yujLZc0ivYEDHUarj
+         Y8fT1vllBEczB0SBadaUtIdjX10IJXQ5aE6ZfnKtvdEmUUIIb0XCZLwlR6fxhojYcCVE
+         kSAg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796926280; x=1797531080;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xJKCBGXoX96YiGCBhSonrtYdQxKUfMu52k2KZr6lZ/k=;
+        b=CCLWOPmz1rhokmEC1cgVeUo9fjFjHdpvWL+RyxLXN3N72FVNp2wLmhRTw7MjPkyIFx
+         Zqr83qwYYv7baMA5IS4DwxX+W1oiAS+Haj3SYDSNOIKlGeKb17EOToEXt0/7uIbKWsEW
+         g3xT5Wr0ueykkgFHo1PqT1xq6EyPeyFGSeLUiVejkLPTuyaIP6kuJOyz2PWRBHdwhI+0
+         UZnl/YJed8ZHieUwCqoey5CZLyAqqYbjePoYhOWv9hoUOit5J0OfqqgeNrAfXxBmVA+v
+         rR9c9/vjTDBefmNjTe3PXVzUrZMQKYnGFc03JdQgTV3fMdMvX4rXiqQ3b2C9r+oVbJC3
+         X7wA==
+X-Forwarded-Encrypted: i=1; AL+hErFzJwPlZYPm9AP4SbK3Jv8oxlt07trxuiU5CNdibwBSoWIMuCdLylrkPb+4I8NyA7XRC17zTv6sil/IOhA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+b4yKTVwBN5HAEVv+c7dbTW+1qLgqwEnSAi3CIN/BxXnSQsDFV
+	U0N9DRSTnJnolgzMeLIlbPiZoc9WuytROaD4v0uhZIq3iK2Foqi4K77iU6+Cs+ZpIWHAC9b0VzT
+	uVvnH9l9pBjSD1HvIPy+27g==
+X-Received: from wmbil48.prod.google.com ([2002:a05:600c:a5b0:b0:4bc:22d4:4c97])
  (user=vdonnefort job=prod-delivery.src-stubby-dispatcher) by
- 2002:a5d:5885:0:b0:49f:800e:aefc with SMTP id ffacd0b85a97d-4e33cba825dmr85335f8f.14.1796926275950;
- Thu, 10 Dec 2026 10:11:15 -0800 (PST)
-Date: Thu, 10 Dec 2026 18:05:38 +0000
+ 2002:a05:600d:106:b0:4bb:e1df:7a8c with SMTP id 5b1f17b1804b1-4bc27a0d9e6mr1934075e9.8.1796926280029;
+ Thu, 10 Dec 2026 10:11:20 -0800 (PST)
+Date: Thu, 10 Dec 2026 18:05:42 +0000
+In-Reply-To: <20261210180542.276431-1-vdonnefort@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261210180542.276431-1-vdonnefort@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261210180542.276431-1-vdonnefort@google.com>
-Subject: [PATCH v3 0/4] ring-buffer: Fix reader swap race on head page update
+Message-ID: <20261210180542.276431-5-vdonnefort@google.com>
+Subject: [PATCH v3 4/4] Documentation/rv: Add tracing:rb_head monitor documentation
 From: Vincent Donnefort <vdonnefort@google.com>
 To: rostedt@goodmis.org, mhiramat@kernel.org, 
 	linux-trace-kernel@vger.kernel.org
@@ -86,130 +90,150 @@ Cc: mathieu.desnoyers@efficios.com, kernel-team@android.com,
 	linux-kernel@vger.kernel.org, Vincent Donnefort <vdonnefort@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Here's my take on the race reported by Breno [1]. It introduces a new
-HEAD_UPDATE link which will let the reader spin until the outer writer
-switches it back to HEAD.
+Document the tracing RV monitor container and the rb_head automaton for
+the tracing ring buffer.
 
-As suggested by Steven, the third patch adds a runtime verification
-(RV) automaton (tracing:rb_head) to verify the head-page flag
-transitions, link counts, and nesting.
-
-In this model, each state transition corresponds to modifying a single
-link in the ring buffer. The update_head_update state represents the
-intermediate phase where the ring buffer contains at least one
-RB_PAGE_UPDATE link and at least one RB_PAGE_HEAD_UPDATE link. Only the
-outer writer can reset the state back to "head".
-
-                                            |
-                                            v
-                                 #======================#
- +------------------------------>H         head         H
- |                               #======================#
- |                                          | set_update
- |                                          | (base=c; u=1, h=0)
- |                                          v
- |                               +----------------------+
- |            +----------------->|        update        |
- |            |                  +----------------------+
- |            ^                             | set_head_update
- |            | set_update_nested           | (c >= base; h++)
- |            | (c > base && h >= 1;        v
- |            |  u++, h--)       +----------------------+
- |            +------------------|  update_head_update  |---+
- |            |                  +----------------------+   |
- |            |                             |     ^         | *
- |            |                             |     +---------+
- | set_head   |                             |
- | (c == base,|                             | clear_last_update
- |  u == 0,   |                             | (c >= base, u == 1,
- |  h == 1;   ^                             |  h == 1; u--)
- |  h--)      |                             v
- |            |                  +----------------------+
- |            +------------------|     head_update      |
- |                               +----------------------+
- |                                          |
- +------------------------------------------+
-
-* update_head_update self-loop (all require c >= base):
-  - set_head_update   (h++)
-  - clear_head_update (h > 1; h--)
-  - clear_update      (u > 0; u--)
-
-  c    = current cpu_buffer->committing depth
-  base = outer writer's committing depth (latched on head -> update)
-  u    = live RB_PAGE_UPDATE links (nr_update)
-  h    = live RB_PAGE_HEAD_UPDATE links (nr_head_update)
-
-For testing, I used a small buffer to maximize the number of times the
-head page wraps and traced irq to nest as much as possible.
-
-  $ echo printk > /sys/kernel/tracing/rv/monitors/tracing/rb_head/reactors
-  $ echo tracing:rb_head > /sys/kernel/tracing/rv/enabled_monitors
-  $ trace-cmd record -b 8 -e sched -e irq -e timer -e kmem \
-      -- hackbench -l 2000
-
-[1] https://lore.kernel.org/all/20261105-ring-buffer-head-moved-v2-1-05da40cebccc@debian.org
-
-Changelog:
-
-v3:
-  * Guard the head-release loop in rb_handle_head_page() with RB_WARN_ON()
-    checks (Steven).
-  * Mark TRACE_SYSTEM_STRING[] __maybe_unused in <trace/stages/init.h> to
-    fix GCC W=1 builds on DECLARE_TRACE()-only headers (lkp).
-  * Gate rb_head_page_set_tp on CONFIG_RV_MON_RB_HEAD, drop redundant
-    unlikely(), and use trace_call__rb_head_page_set_tp() (Steven).
-  * Use raw_local_irq_save()/raw_local_irq_restore() with
-    lockdep_off()/lockdep_on() in rb_head_page_set() (Sashiko).
-  * Skip tracepoint when !rcu_is_watching() and defer monitor reset
-    (Sashiko).
-  * Strip $(CC_FLAGS_FTRACE) and set KCSAN_SANITIZE := n in
-    kernel/trace/rv/Makefile to avoid recursive tracing and KCSAN NMI
-    deadlocks (Sashiko).
-  * Add comments in handle_rb_head_page_set() for RB_PAGE_NORMAL
-    transitions (Steven).
-  * Add Documentation/trace/rv/monitor_tracing.rst (Steven).
-
-v2 (https://lore.kernel.org/all/20261208154602.828769-1-vdonnefort@google.com/):
-  * Avoid using ->list.prev in rb_handle_head_page() (Sashiko).
-  * Add the tracing:rb_head RV monitor (Steven).
-
-Vincent Donnefort (4):
-  ring-buffer: Let the reader spin on head page update
-  tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
-  rv: Add rb_head tracing monitor
-  Documentation/rv: Add tracing:rb_head monitor documentation
-
- Documentation/trace/rv/index.rst              |   1 +
- Documentation/trace/rv/monitor_tracing.rst    | 108 +++++++++
- include/trace/events/ring_buffer.h            |  21 ++
- include/trace/stages/init.h                   |   4 +-
- kernel/trace/ring_buffer.c                    | 133 +++++++++--
- kernel/trace/rv/Kconfig                       |   4 +
- kernel/trace/rv/Makefile                      |   4 +
- kernel/trace/rv/monitors/rb_head/Kconfig      |  16 ++
- kernel/trace/rv/monitors/rb_head/rb_head.c    | 226 ++++++++++++++++++
- kernel/trace/rv/monitors/rb_head/rb_head.h    | 111 +++++++++
- .../trace/rv/monitors/rb_head/rb_head_trace.h |  19 ++
- kernel/trace/rv/monitors/tracing/Kconfig      |  10 +
- kernel/trace/rv/monitors/tracing/tracing.c    |  34 +++
- kernel/trace/rv/monitors/tracing/tracing.h    |   3 +
- kernel/trace/rv/rv_trace.h                    |   1 +
- tools/verification/models/tracing/rb_head.dot |  15 ++
- 16 files changed, 688 insertions(+), 22 deletions(-)
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+---
+ Documentation/trace/rv/index.rst           |   1 +
+ Documentation/trace/rv/monitor_tracing.rst | 108 +++++++++++++++++++++
+ kernel/trace/rv/monitors/rb_head/Kconfig   |   2 +-
+ 3 files changed, 110 insertions(+), 1 deletion(-)
  create mode 100644 Documentation/trace/rv/monitor_tracing.rst
- create mode 100644 include/trace/events/ring_buffer.h
- create mode 100644 kernel/trace/rv/monitors/rb_head/Kconfig
- create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head.c
- create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head.h
- create mode 100644 kernel/trace/rv/monitors/rb_head/rb_head_trace.h
- create mode 100644 kernel/trace/rv/monitors/tracing/Kconfig
- create mode 100644 kernel/trace/rv/monitors/tracing/tracing.c
- create mode 100644 kernel/trace/rv/monitors/tracing/tracing.h
- create mode 100644 tools/verification/models/tracing/rb_head.dot
 
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/Documentation/trace/rv/index.rst b/Documentation/trace/rv/index.rst
+index 29769f06bb0f..6b334a06d6cc 100644
+--- a/Documentation/trace/rv/index.rst
++++ b/Documentation/trace/rv/index.rst
+@@ -18,3 +18,4 @@ Runtime Verification
+    monitor_rtapp.rst
+    monitor_stall.rst
+    monitor_deadline.rst
++   monitor_tracing.rst
+diff --git a/Documentation/trace/rv/monitor_tracing.rst b/Documentation/trace/rv/monitor_tracing.rst
+new file mode 100644
+index 000000000000..88f8bdc49c06
+--- /dev/null
++++ b/Documentation/trace/rv/monitor_tracing.rst
+@@ -0,0 +1,108 @@
++.. SPDX-License-Identifier: GPL-2.0
++
++Tracing monitors
++================
++
++- Name: tracing
++- Type: container for multiple monitors
++- Author: Vincent Donnefort <vdonnefort@google.com>
++
++Description
++-----------
++
++The tracing monitor is a set of specifications to verify internal invariants
++of the tracing subsystem.
++
++Specifications
++--------------
++
++Monitor rb_head
++~~~~~~~~~~~~~~~
++
++The ``rb_head`` per-CPU hybrid automaton verifies ring-buffer head page flag
++transitions in ``rb_handle_head_page()``.
++
++When a writer moves the head page in overwrite mode, it transitions the head
++link from ``RB_PAGE_HEAD`` to ``RB_PAGE_UPDATE``, marks the new head link with
++``RB_PAGE_HEAD_UPDATE`` (keeping concurrent readers spinning), clears the old
++``RB_PAGE_UPDATE`` link to ``RB_PAGE_NORMAL``, and finally converts the
++remaining ``RB_PAGE_HEAD_UPDATE`` link back to ``RB_PAGE_HEAD`` once the outer
++writer exits ``rb_handle_head_page()``.
++
++Each state transition corresponds to a single link modification in
++``rb_head_page_set()``. The ``update_head_update`` state represents the
++intermediate phase where the ring buffer contains at least one
++``RB_PAGE_UPDATE`` link and at least one ``RB_PAGE_HEAD_UPDATE`` link. Only
++the outer writer can transition the monitor back to the stable ``head``
++state::
++
++                                              |
++                                              v
++                                   #======================#
++   +------------------------------>H         head         H
++   |                               #======================#
++   |                                          | set_update
++   |                                          | (base=c; u=1, h=0)
++   |                                          v
++   |                               +----------------------+
++   |            +----------------->|        update        |
++   |            |                  +----------------------+
++   |            ^                             | set_head_update
++   |            | set_update_nested           | (c >= base; h++)
++   |            | (c > base && h >= 1;        v
++   |            |  u++, h--)       +----------------------+
++   |            +------------------|  update_head_update  |---+
++   |            |                  +----------------------+   |
++   |            |                             |     ^         | *
++   |            |                             |     +---------+
++   | set_head   |                             |
++   | (c == base,|                             | clear_last_update
++   |  u == 0,   |                             | (c >= base, u == 1,
++   |  h == 1;   ^                             |  h == 1; u--)
++   |  h--)      |                             v
++   |            |                  +----------------------+
++   |            +------------------|     head_update      |
++   |                               +----------------------+
++   |                                          |
++   +------------------------------------------+
++
++  * update_head_update self-loop (all require c >= base):
++    - set_head_update   (h++)
++    - clear_head_update (h > 1; h--)
++    - clear_update      (u > 0; u--)
++
++Environment variables tracked per CPU:
++
++- ``committing`` (``c``): current ``cpu_buffer->committing`` nesting depth.
++- ``base_committing`` (``base``): outer writer's ``committing`` depth, latched
++  on ``head`` -> ``update``.
++- ``nr_update`` (``u``): number of live ``RB_PAGE_UPDATE`` links.
++- ``nr_head_update`` (``h``): number of live ``RB_PAGE_HEAD_UPDATE`` links.
++
++Events and corresponding flag transitions:
++
++- ``set_update``: ``RB_PAGE_HEAD`` -> ``RB_PAGE_UPDATE`` (outer writer starts
++  moving the head).
++- ``set_update_nested``: ``RB_PAGE_HEAD_UPDATE`` -> ``RB_PAGE_UPDATE`` (nested
++  writer interrupts an in-progress update and moves the head further).
++- ``set_head_update``: ``RB_PAGE_NORMAL`` -> ``RB_PAGE_HEAD_UPDATE`` (install
++  a new head link while keeping readers spinning).
++- ``clear_head_update``: ``RB_PAGE_HEAD_UPDATE`` -> ``RB_PAGE_NORMAL`` (revert
++  a stale ``RB_PAGE_HEAD_UPDATE`` link after interrupts moved ``tail_page``
++  past ``next_page``).
++- ``clear_update``: ``RB_PAGE_UPDATE`` -> ``RB_PAGE_NORMAL`` (clear an
++  ``RB_PAGE_UPDATE`` link while other ``RB_PAGE_UPDATE`` or extra
++  ``RB_PAGE_HEAD_UPDATE`` links remain).
++- ``clear_last_update``: ``RB_PAGE_UPDATE`` -> ``RB_PAGE_NORMAL`` when
++  ``nr_update == 1`` and ``nr_head_update == 1`` (all ``RB_PAGE_UPDATE`` links
++  are now cleared, leaving a single ``RB_PAGE_HEAD_UPDATE`` link).
++- ``set_head``: ``RB_PAGE_HEAD_UPDATE`` -> ``RB_PAGE_HEAD`` (outer writer
++  releases readers and returns the monitor to ``head``).
++
++Because the monitor state is per-CPU, switching between different ring-buffer
++instances on the same CPU resets the monitor to re-sync at the next
++``RB_PAGE_HEAD``. Likewise, if a transition cannot be paired with the
++tracepoint (due to an NMI, recursive tracing, or an RCU extended quiescent
++state), the reset is deferred to the next observed update.
++
++Graphviz Dot file in ``tools/verification/models/tracing/rb_head.dot``.
+diff --git a/kernel/trace/rv/monitors/rb_head/Kconfig b/kernel/trace/rv/monitors/rb_head/Kconfig
+index 0b11dde9df2f..7a8c1b802831 100644
+--- a/kernel/trace/rv/monitors/rb_head/Kconfig
++++ b/kernel/trace/rv/monitors/rb_head/Kconfig
+@@ -13,4 +13,4 @@ config RV_MON_RB_HEAD
+ 	  This monitor is part of the tracing monitors collection.
+ 
+ 	  For further information, see:
+-	    Documentation/trace/rv/runtime-verification.rst
++	    Documentation/trace/rv/monitor_tracing.rst
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
