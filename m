@@ -1,79 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796905222;
-	b=oXtgmBLWcipmtXfZN6nYk0x/hc4G9InBiIHLkY/FjdZzQi/rvD08KiFai1Dujq0bLyMc
-	 2KW2Vc9QxEMkAZtDVRp0Gcnd1VYWt4PazRCvAupKFSma3OI0DIzGNaPzNvOEcApqvNFWJ
-	 jNGGdG645Fm/46CYHYRuXXfCPXL0foqQ8EmhPvksM4a2UgF7BLGgXp1bWw6AuFo3ANUAu
-	 IEtcvQV0wh1AUh5vHipbPNsM40Z8bB0VFvmFCVSL26CwoXOfszJpyvZNMMI4S7QglLdgw
-	 t+oEVJ4btAWFpzNI7kdZ6LKuUTAuYNSvaCbTSt/h0H7axXmCmEwo7SWDFWRznmPtgRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796905222;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/FB+mWBvSMNU+iYTpHg5DI53oTHV5AOHVRPeWx70g4=;
-	b=RylyCRmfRa8XpOf5srxZGqsMW7j+lJ/x2LZ2YY+XYYVAc4YQm2Qo09psMIXbsGehJb16
-	 +OCcfYV16uGc3zvY2Rn4Rt3yBkiNXdGXh8RHXOH4dMTwPAaR31Q64Slp6KmRVXGREQCex
-	 TzjBr1E13VKCJD2OTy3zR4pDzALvpVGhFzsBs+P0OXIDspmKgkxNxlSvA39CCg8NZju0V
-	 ZeEGOQ3u1B3SZEM5W8qTnRnAFaIAKgR99rVW3kTh9TdWrTuuRJlIu09VHTF6xopwxb7F+
-	 c3DwfWuqENOI38Gee1dX5lJwm3X1h8TTSUwpnrlidC1RRmcNKKXNRWctQMCWx4BR3Qw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9Y+3eD5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E92B606A331;
-	Thu, 10 Dec 2026 12:20:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K9Y+3eD5
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796905222;
-	b=uYbzIxpXb4BadM8NCn6/lM8JSpf2PecmvB+aT7zkNvj3+zaRTHsj9DD3MlQ5g0e1Ic2b
-	 kv0kMigTresq6CcsoEHgGl79qQjZve9bRFpxjGErY8vCSPoG9Gd2H3VzHS3POhVmrV/ZI
-	 jq1GZhKQriOtqklW1zdQgpGFV5G2bMFX+LUUuShsnS2l1/RvTKdwPMeZj/j0FmwRG+9wz
-	 wcrEQa09sxUCNSwQiBP6UlIh/XcNqg1QrDyctVemLBLbkn0JiZhRv+bV/vEXWUYZ4a5B5
-	 0WngUvVVjoZt79witCrdXKyIfahTvVPBk0nepTAWbJjzt8q4FSvKF+g+cK85zp8/OGQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796905222;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Q/FB+mWBvSMNU+iYTpHg5DI53oTHV5AOHVRPeWx70g4=;
-	b=cnfsa2ORm3VWzxChF8VTXnmzTtJXuMhYZ6tchj5fTaEOdgE80AqNieOE2jJCw/L41axq
-	 RjFzKaLeVQgwcqGNWIzLiXZJTkhhIWbGoBM5QmZJkwSWc2wnicupipL4exhrkIss/ZQe8
-	 S34a51B1ufWlDwTaU2E05PivzUbFothwZP3PVC+w8Tjl4IRKM/ddBpta+qMTdIXLxAuLS
-	 14Ua9TJMMPQFkzGbvbNxQd1mJ+ae9tAaFaq19A5z18oYMD4m/X8p+imc7KgQBypCZ581q
-	 QBfIEuDubjSmOec5hG68UOOceVj4rnmMxqnHMzPAcPiPaBE4T0RqIEqTf2YGJxXaDgg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796905259;
+	b=TGAeWAphlEVFZs8n2+KtUVnWUd2pS7xxAiAE6QtKt74erjJcJ80b3OLzvkbB1DtlOosG
+	 mBpkmBZ+w9LreMZ4XrAR6cCL1NcFN3+6cbOd1o7pPQWMsa9HTHXKo68x2eJyljKO3gBg6
+	 s9sO7onXf0OVVz70S3zTfArc0bH+6WqzLRYkz5KOZc7FVxGJ3NuakvXGhGKGC6BQTOHl1
+	 dGa90wFiuE7E5o8rWRJxxdusolt8fYE683BbAD64RPISAMtXTCsZDMKBGvhNK7IbvWtsV
+	 y9AeZQ9SRr/KqH+LB0ZLbjh9fkwJq63SBYdcpcNG6s8ReP7rF+87vdRyrxQml5nKS5g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905259;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=;
+	b=d6a29CUE1NobDoTHV6OrpkNQIZDlvEh62695h0yZX77OSpoF7R5rMZuKqBfVLOrmbAXl
+	 H3ujNd5Ms2oL3OPW2dozDtBJw7oZezPLKHHCpwzTeE48cx7yBQBdh+XMCtmrUU0QcywtK
+	 JIr0uGABmDS+cG8Z13KKKqbsTaD5c2MMmc2/6scoLTnqZGcqgvfvYgiAqPQYNabw5GDZb
+	 LBkmdLmJ6n/0y/bf2psfK0zt0B50KAXGptVuTVfzFI36DHCfA1kq6rJ+Zu2m1152DqimP
+	 JLKD5Z47ZuMCtycnVXiVoBDsgXt8hasLrJyl8ANiDQSTv2YJPR/qBi8JVcGLGrTC2Yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CcH8s6je;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="N/a/gSK5";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DBDAD1F00A12;
-	Thu, 10 Dec 2026 12:20:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796905222;
-	bh=Q/FB+mWBvSMNU+iYTpHg5DI53oTHV5AOHVRPeWx70g4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K9Y+3eD5IHw3mAG0V7rN9ua06oXwXVh00rB+w6Pc6vcPiVJc3qufEoJtGXBn7ljGH
-	 r4520UNtNcl1zQ1+NXXCKyMC6GeMjcmeGZU0s1dzoGi1Bl5DmopHVY2DZvY7BGZx18
-	 3TbFhv4+ikkg3SpPQfoZyr1T6w70nAz+V67S1fucb2UkTMJLn5EF5/vhIsSYGk2EjB
-	 xqeLzst6+MloGWbHkI/6YpcaNerV+5H7VyfLaI4SS8i/pIwaXNORumu7TcLXyY3EXr
-	 oiUU+nkobmgx7ItPXcJlifS+3q5eKHRhECXTkUiabQAnH/BtTluKFYsD/I0ri8YGBA
-	 cpkyYEayv5OtQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 64CD452014;
-	Thu, 10 Dec 2026 12:20:20 +0000 (UTC)
-From: "Alex A. Mihaylov via B4 Relay" <devnull+minimumlaw.rambler.ru@kernel.org>
-Date: Thu, 10 Dec 2026 15:20:01 +0300
-Subject: [PATCH 2/3] ASoC: tlv320aic32x4: Fix PLL P=8 readout and optimize
- P divider selection
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBEA606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:20:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BBEA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CcH8s6je;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N/a/gSK5
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BA7OC4W3749396
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:20:58 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=; b=CcH8s6jeBw9I42Nq
+	5tkXSpyJZf4rYizGczuvHVyxeg91kvLE4TOf4z9STrfgdMqloq1NM79ByOI4qU3r
+	8JetVkxjqcEOoLmr/P2PJ5ZezdEWOwNHaKPjFtVolVwrTZU7TLnPcZYy0XbHPBnS
+	QMG8iSp/H2IXGlmVJc451l8HsJCRjsfOoeGe63m609kxjRTB+QuVQhNG3ztcvzU7
+	xiEyZqlhsK4OVprPebSpERVJe5HXAQaAFYdjEW/4Jz+BoJrg95GAW6LI0w0pEBEO
+	0v3kqA7zRupCqWWsc2TPKOXyXcSZnezcXMTacETXZIV8t7j6l2UDyMZcklbbkRT2
+	ZUtoVQ==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfqnph32k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:20:57 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94a39a014daso25615485a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 04:20:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796905257; x=1797510057; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=;
+        b=N/a/gSK5uJ5hCWuK69MJBVM1jXPbNJLr0dTVoQdHVKlpkNowrYJAw7qFtfL1+3wSyP
+         gejA24DoxwSH+83eTzvp7huJEMLdXB7EMuwmd23PC5eJWCM9hVBp2NCnZuhGJrySuYsG
+         Lf0kzSwxXfLZ4UHMsTViIXu1y0OxX+nSBWo40UYcvs6NY8XWT8lyiRnwIgZpmX29QZCT
+         Miyn3OLFVcSwkyJomr2YemDsUNSjgiSgsnqrDk86yLpD4iiL6Lam5DAKpX1SDiR5rYX4
+         V4y3drA8GAca6Cv/qI/Gd04/uKIe4EZRZEh6+XU75J3ZgjI6rVMjj5/UyHKZyTH4B8pv
+         V33g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905257; x=1797510057;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VzRwi+dFP169DB/fi7uhm1rlbbXR4WGNkHPaxTV7Kks=;
+        b=aD8NdKz6FG+WgDjFE428SpMzZPQlkoQYTI1HXrAiKsiponIYJH8nfTBSZ4Id9qVnGa
+         SIfBDdJYR2t30rSP6cfvSBOEkqD0I9Y/d9oj9MaF0zCWskGn9xIExZft/aTHy0Nb0E70
+         nZGHMm+gbWnUFXz9keKm/w8l3mxk7CHHy+ruLeUSjTUHoVNj5OdYPSzyxGgAPdbDcVjQ
+         T2dXw9CWa4irMMUsn21mshgQ/G9XinAnvH42S+CDBqEfyEQdKQ/S3s5jO+caq+dN5zQO
+         W46qJI2hQ0WvgCl99Lh/5NARNzYrKiR91Sewfw02xajLungizi+WaQrPSzi89e+eN6ff
+         1hfQ==
+X-Forwarded-Encrypted: i=1; AL+hErE/PJlwzWEYFgN2bBHOpQBpLoCaiv2C5RsKawBNZ9KakBMFI4yoQYMcF0TTqgE9dYzkJ+Os64QfxS2rH6w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vNWfsbz4wUZUMGR++Gizvz5SLZ7bCf/JGq6NfHxbpGJMEtJfO
+	aosdcEbUUUVbL5g93/W3++OUhyGjAy597nzzHBWQ1m7fB/sTSy99APwvh6HkIR0lSXO4MCeSBJn
+	RGlH816fBNGzF7hdw6Etx9uhYDzRO1gvuwMejmBf8uyjbL+sDRHrehJ7gPloifyNE0Ps0Blr0I+
+	k=
+X-Gm-Gg: AZFdTZd3lY6jPGFRJxelGrcwbQHBz7PrCGki7wZ/ZFsVLAxmzlj0dJHkesTGOGV9rXD
+	yqJf74x12HWzxCqNAzlydl+eHufriPqOplO8n5rSWAmRjdMaiLfnwJRa2Dc+4sgT1A1UUGi1tPB
+	JnVFitu07z/zpvgSmpetMFhRofIHmIBKNAPpZcJoTqU03uokAQ2j7Yvff3A7W+3JiXlLwHm3OGw
+	lLErMuakedu2bW7Cua1ijghxcJ9s1Ep2UHdAKBtvrZTljVB+g/l8KNrOtdG7fqW3VX+e5uOsnU3
+	rOkjlEPm1HJV69Fu1ghB8Rz8yAQ8mIB3uELrQlbS4ayQKhWCs2NptxGoCB+k5aMbd7YkohPnOCt
+	Ckz7WDoVhqrAjSAD5g/SG7d/noYBd/ctdWvMulhhKbNQ405HrWoBKY1SMTqW8R3KVLsGtuMI=
+X-Received: by 2002:a05:620a:4623:b0:949:7a4f:1604 with SMTP id af79cd13be357-94ac943f9f6mr950706585a.5.1796905257254;
+        Thu, 10 Dec 2026 04:20:57 -0800 (PST)
+X-Received: by 2002:a05:620a:4623:b0:949:7a4f:1604 with SMTP id af79cd13be357-94ac943f9f6mr950701285a.5.1796905256681;
+        Thu, 10 Dec 2026 04:20:56 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be66676123sm1695640a12.35.2026.12.10.04.20.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 04:20:55 -0800 (PST)
+Message-ID: <411644b6-e085-4daa-8b2b-e8c8bf40bcaf@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 13:20:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,156 +116,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-tlv320aic32x4-fixes-v1-2-da719255f913@rambler.ru>
-References: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
-In-Reply-To: <20261210-tlv320aic32x4-fixes-v1-0-da719255f913@rambler.ru>
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796905217; l=3790;
- i=minimumlaw@rambler.ru; s=20261210; h=from:subject:message-id;
- bh=U7P8q0bLtg9jiBWW84KwW0n0RDpVKAqoKozH4aDITn8=;
- b=SaJZmRMTqAB/9rL5mG55lZbxSAzMNshcSKBLbaZ+1O07mQc0EzWAeTwEiOjzLekpO++hStbT6
- N6aI6clWn4PBgI6GWZPiqvQMu6DLJSqrOJIMsTF06i7MSN0yCVJP3Vo
-X-Developer-Key: i=minimumlaw@rambler.ru; a=ed25519;
- pk=i0ApWt9Y9H+PQlEAgMFGcUuO62sOAccYMwNok0JTlhg=
-X-Endpoint-Received: by B4 Relay for minimumlaw@rambler.ru/20261210 with
- auth_id=1824
-X-Original-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Reply-To: minimumlaw@rambler.ru
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 10/14] thunderbolt: Make nhi->ops optional
+To: Chunfeng Yun <chunfeng.yun@mediatek.com>,
+        Mika Westerberg <westeri@kernel.org>
+Cc: Andreas Noever <andreas.noever@gmail.com>, Sven Peter <sven@kernel.org>,
+        Yehezkel Bernat <YehezkelShB@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org
+References: <20261205083342.4009278-1-chunfeng.yun@mediatek.com>
+ <20261205083342.4009278-11-chunfeng.yun@mediatek.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261205083342.4009278-11-chunfeng.yun@mediatek.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfXyEliYy9huI5T
+ XDKQuRfXJTGjZz8Kb6gdptRmfLwL8Kf1Zt9mwo4JkdL1133aSNzJ9/A8GKRosoeTfDj8ALySY59
+ /q+73Q2H4t2UxeNmWvr3s5p0kvUixnkDV7TwDNXRt2arf2WqkZoh7RFb+/MZGLHIfakspExt+DY
+ N6VEQRIevVmsqOMZGO3zi0Q5NBpmdWzxqzWCopHy9D/7oSI6TgmRjV90khf+rhQQ5XOeqIWAF/H
+ RYy856Z7Lk+FEZfKnhZ5s0odjUBvEQjCQVch8z6AD1JUOrdi9E6nBN2jLfTTPjvQ9jMBLg2tbht
+ lXDIFbOzus4yHhlaj3pjGarqfJ+W/IBBLnrSTzbw+oIvxF+nnYZvGJDl7iguuwkp+LWCokDbDSI
+ vLb2C/9pd7fAcqHNb6hssSiQTkFytxxOp9KSk8fzpyeinJc3DT+nfntPt6KqAZokVJg5t6flEQD
+ kFaqTytl2Q24aftc4nA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA0OSBTYWx0ZWRfX85AGiml0vPOu
+ wT7A1AmsBQo3OO64dvpqir+gFZNVvvUrtSViH3Nl147g+f1n0BCRZbnktjMKJcQ8a4z+WpKmPOP
+ mpqpfthK6mkkOlUA5iQ/6/MHt3xlCfg=
+X-Proofpoint-ORIG-GUID: b76xroVSkHUoAdZpa5BdzBrQdn7WBiud
+X-Authority-Analysis: v=2.4 cv=QtbLTlyd c=1 sm=1 tr=0 ts=6b1a9929 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=mpaa-ttXAAAA:8 a=EUspDBNiAAAA:8 a=I__mV1GmW9er5O8e6C8A:9 a=QEXdDO2ut3YA:10
+ a=NFOGd7dJGGMPyQGDc5-O:22
+X-Proofpoint-GUID: b76xroVSkHUoAdZpa5BdzBrQdn7WBiud
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 clxscore=1015 impostorscore=0 bulkscore=0 adultscore=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 suspectscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100049
 
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
+On 12/5/26 9:33 AM, Chunfeng Yun wrote:
+> Commit dd60fb487e55 ("thunderbolt: Require nhi->ops be valid")
+> previously added a mandatory sanity-check in tb_nhi_probe() because
+> ops->init_interrupts() was required for all drivers.
+> 
+> Now that non-MSI-X interrupt handling has been internalized into
+> the NHI core, simple platform NHI drivers that use native software
+> Connection Manager may not need to supply any custom callbacks,
+> leaving nhi->ops as NULL. So make struct tb_nhi_ops optional again.
+> 
+> Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
+> ---
 
-In Page 0 Register 5 (PLL P/R), a bitfield value of 0 encodes a divider
-of P=8 per TI SLAA463B section 2.6.2. Handle settings->p == 0 properly
-when reading back PLL parameters.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Additionally, instead of always picking the smallest P, search valid P
-values in [1..8] and evaluate candidate (P, R, J, D) tuples directly
-against datasheet limits (512 kHz..20 MHz and J in 1..63 for integer
-mode D == 0; 10..20 MHz and J in 4..55 for fractional mode D != 0),
-selecting the tuple with minimum frequency error via
-clk_aic32x4_pll_calc_rate().
-
-Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
----
- sound/soc/codecs/tlv320aic32x4-clk.c | 83 ++++++++++++++++++++++++------------
- 1 file changed, 56 insertions(+), 27 deletions(-)
-
-diff --git a/sound/soc/codecs/tlv320aic32x4-clk.c b/sound/soc/codecs/tlv320aic32x4-clk.c
-index 8fa8e69f1f72..390d7c24835c 100644
---- a/sound/soc/codecs/tlv320aic32x4-clk.c
-+++ b/sound/soc/codecs/tlv320aic32x4-clk.c
-@@ -87,6 +87,8 @@ static int clk_aic32x4_pll_get_muldiv(struct clk_aic32x4 *pll,
- 		return ret;
- 	settings->r = val & AIC32X4_PLL_R_MASK;
- 	settings->p = (val & AIC32X4_PLL_P_MASK) >> AIC32X4_PLL_P_SHIFT;
-+	if (settings->p == 0)
-+		settings->p = 8;
- 
- 	ret = regmap_read(pll->regmap, AIC32X4_PLLJ, &val);
- 	if (ret < 0)
-@@ -153,38 +155,65 @@ static unsigned long clk_aic32x4_pll_calc_rate(struct clk_aic32x4_pll_muldiv *se
- static int clk_aic32x4_pll_calc_muldiv(struct clk_aic32x4_pll_muldiv *settings,
- 				       unsigned long rate, unsigned long parent_rate)
- {
--	u64 multiplier;
--
--	settings->p = parent_rate / AIC32X4_MAX_PLL_CLKIN + 1;
--	if (settings->p > 8)
--		return -1;
--
--	/*
--	 * We scale this figure by 10000 so that we can get the decimal part
--	 * of the multiplier.	This is because we can't do floating point
--	 * math in the kernel.
--	 */
--	multiplier = (u64)rate * settings->p * 10000;
--	do_div(multiplier, parent_rate);
--
--	/*
--	 * J can't be over 64, so R can scale this.
--	 * R can't be greater than 4.
--	 */
--	settings->r = ((u32)multiplier / 640000) + 1;
--	if (settings->r > 4)
--		return -1;
--	do_div(multiplier, settings->r);
-+	struct clk_aic32x4_pll_muldiv best = { };
-+	unsigned long best_err = ULONG_MAX;
-+	u8 p;
- 
- 	/*
--	 * J can't be < 1.
-+	 *        Fin * R * J.D
-+	 * Fpll = ------------- ; J up to 63 (4..55 if D != 0), D up to 9999, R up to 4
-+	 *              P
-+	 *
-+	 * Per TI SLAA463B Section 2.6.2 (Table 2-36):
-+	 * - 512 kHz <= Fin / P <= 20 MHz when D == 0 (integer mode)
-+	 * - 10 MHz  <= Fin / P <= 20 MHz when D != 0 (fractional mode)
- 	 */
--	if (multiplier < 10000)
-+	for (p = 1; p <= 8; p++) {
-+		unsigned long pll_in = parent_rate / p;
-+		struct clk_aic32x4_pll_muldiv cand;
-+		unsigned long actual, err;
-+		u64 mult;
-+		u32 r;
-+
-+		if (pll_in > AIC32X4_MAX_PLL_CLKIN || pll_in < 512000)
-+			continue;
-+
-+		mult = (u64)rate * p * 10000;
-+		do_div(mult, parent_rate);
-+
-+		r = ((u32)mult / 640000) + 1;
-+		if (r > 4)
-+			continue;
-+		do_div(mult, r);
-+
-+		cand.p = p;
-+		cand.r = r;
-+		cand.j = (u32)mult / 10000;
-+		cand.d = (u32)mult % 10000;
-+
-+		if (cand.d == 0) {
-+			if (cand.j < 1 || cand.j > 63)
-+				continue;
-+		} else {
-+			if (pll_in < 10000000 || cand.j < 4 || cand.j > 55)
-+				continue;
-+		}
-+
-+		actual = clk_aic32x4_pll_calc_rate(&cand, parent_rate);
-+		err = actual > rate ? actual - rate : rate - actual;
-+
-+		if (err < best_err) {
-+			best_err = err;
-+			best = cand;
-+			if (err == 0 && cand.d == 0)
-+				break;
-+		}
-+	}
-+
-+	if (!best.p)
- 		return -1;
- 
--	/* Figure out the integer part, J, and the fractional part, D. */
--	settings->j = (u32)multiplier / 10000;
--	settings->d = (u32)multiplier % 10000;
-+	*settings = best;
- 
- 	return 0;
- }
-
--- 
-2.53.0
-
-
+Konrad
