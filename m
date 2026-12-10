@@ -1,58 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861269;
-	b=OT0QQfE18NuiAnFVaxnZbQOHFVZZCkZNY1A4PhaVgKwtdjN3nPRI2S2KjlaHd6JvFdIj
-	 f/UicTnEfAFFUZgQEEYAYEAtF8YnFsh8lZzcHOM4sjDOs7sMyVcjnarxbp2mMpNoLOQSs
-	 DBFLgUxMSSGbj8m8mwEKPs0ggBXxUxi2FCD6q6afmBOR2CV3wicF9rjejl++tfRZ2BHKj
-	 /Lnned2iW5kgoQ06/pN2ytWN0nuMXjfNGLB0w7rSyxnTAt0pLGgp+Do7tR+FM43lmWY5O
-	 qUlQyH0EK5HOfHJJZsCayxituYKK/eoxVwehOOPXIPp3okbU2O2dyjhO8pVQe+bTfdw==
+	t=1796861287;
+	b=NHuTNsGx17m1Uszp5YO5fqE1ogSW3NzZqZfLd7SA696aQqDlgxkBPsr1CZDHqNBmIn3R
+	 cRCYwzxK5M/jAzmWkWtSeHrqI1uATPP3WzwJUU8y3bEzFaJoa5TjeThoE2qVpxFmHKHJu
+	 bPmZe0AqJndGdfuGi3ypeRym6RcBMCiXX5AbQHDlEZcL4J3SBzhs2tQDau3LbSYaHzRSe
+	 8/0Si+g23EnvmWWoFjmFBlhS8Z7xojRmYv3b4PDGVj85ajxVLLDAR1F4bH0seS1M+rNgC
+	 /MBuwTayNtDhNCsO6l+H7OQ5m48Yigxye7ENOtjBTGkc4GpIjhK9++TISEBK+MDR0SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861269;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=C8I1gF38RMFTY8EiV2KDYjHTmSR8miKi4vxjVYSL/gA=;
-	b=zosQMK8aFhwHyj4Xu7p3j0+oPdcdSIIydXzuE1LrSIzLFc0lp7Q8i60/kbClyQyDRCGH
-	 hHs/o+nFxGrzTTbkABEVReuffEonFMCSevcwzNMbh9VWIH3/DER+dMjnJafiD8uwkXSSh
-	 ClhFf/TwL1EGfjHcKGp3Z7LggrDWS5o1R/a8wSnj5yuQL4Rlvr5CYDkuCY1CY/17M7dhb
-	 nZx0MF3rZudCx0zv2BM8T0FgstrOyOT9kAfVzRFJhHdG4PrQs315QjI5NpEjSFt8L1915
-	 wS+etD0j2kzeTinzkVUxLngSeVIVEFJfesNr689aGmSejnq4AE9Rbi6sJUwpI9fBdLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861287;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8IrmIpZ5kQg+sZdFzH+H752ztNOXG6y/mBS+vt1vu0w=;
+	b=XAqe/rjZsl5DJgR2wM9QlPnWJf98EDty1eR+Fxo11k623taXfbj6q1mspxMBQGMCXN+e
+	 3sdByhcAk+kXa6V7GI94TVdY9ZDg3SVpv0aEzVwPXBMrtLlLT4tS0TcBSM0Jjyp6DydO9
+	 oAcgEvoWR2mlBSMPB0sA+5aW4d8f7a/js/ufL11plu5CouXwHpAHojhHtc7Igkob67Y8g
+	 phr6v1Ct5+DPH+c8X2ByBB7CX1rERNr74rKpO24jjgmIP+5TGJjeKmDM4b72Ybw3vogyq
+	 snBj/OTiVaj3xpiPnM8GYTdsxnPnPiPDXaZY1bhJ91AIOrJ/8x9uN6jk4IkRK2aiUZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXjFxBtU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BQjMQfv+;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56090606A31A;
-	Thu, 10 Dec 2026 00:07:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B866606A31A;
+	Thu, 10 Dec 2026 00:08:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B866606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXjFxBtU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06C1A1F0092B;
-	Thu, 10 Dec 2026 00:07:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861269;
-	bh=C8I1gF38RMFTY8EiV2KDYjHTmSR8miKi4vxjVYSL/gA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OXjFxBtUvaRX3i9iMOAavZgYAslD1xORkPCeiF5xqC8UIKMqcCv2vcgcYyLNLTVxX
-	 vi2LFro7DExIWPaOoEluY65T/ILPrIRXd7NGnrTV67gfUtAaWI1vmL0Q/CTuMfSMT5
-	 rBEIbE51FwnxdldmSLecN6K6CG2eS5yWyMBqiO4QskM7wQf0hmzIrL90ppbQgw9k89
-	 96olxBVSCU9SinWtY4sGJJdh04hk9C9TmWTb1DRT2zWOvdzMkKoZjUiYq7uMURhXZ5
-	 oAhW70xwA4JnbZQ3cpgSjj/dEbyF3ZPfTIq5iTtzB5Q7LqZJyTG+3LIlutVm5bEpgI
-	 UZmDSr7w4eIrQ==
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Leilk Liu <leilk.liu@mediatek.com>, linux-spi@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261128151643.16934-1-sinha.aryan03@gmail.com>
-References: <20261128151643.16934-1-sinha.aryan03@gmail.com>
-Subject: Re: [PATCH v2] spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
-Message-Id: <179685756049.65207.12777824727867572737.b4-ty@b4>
-Date: Wed, 09 Dec 2026 23:06:00 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BQjMQfv+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796861287; x=1828397287;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=8IrmIpZ5kQg+sZdFzH+H752ztNOXG6y/mBS+vt1vu0w=;
+  b=BQjMQfv+C7QY+GpHW09QSVYwKqV23lPNdzfZvpj9fVSLClOnWgwdk5ky
+   nkZdDCRI3zM66+hPAeIrCMpBawto6NLYqatahYBDR4PhDNfruZP8Oymj8
+   lURv+GhnT1TwznyMDUz7oYYc/DXSKyYAB4Cfsv+go3Z7OaBCvM+hbotgz
+   XXXtTnUCrVQAowYuRoTlFRhGwgaiV5VTVj0acCZWghk6lDo50UeEBf8rh
+   qRn8Ut2UTv3gokzxmxnZGyI51zEW6NIBgxQmQB72jKbLPYMPKAjwfmiFR
+   3tWuf5F4cyref1Sxx/ZOU8zdlrMASCYOwuVRVwCJbP0M2tWHDkK2t+hVJ
+   Q==;
+X-CSE-ConnectionGUID: ZpgqUr1YTlSUeKhRXjXlyw==
+X-CSE-MsgGUID: mARyhE+uR/Sho/ODGcKAIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5770742"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5770742"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 16:08:06 -0800
+X-CSE-ConnectionGUID: Ea1HjMK+SJqyL8ba6DhgPg==
+X-CSE-MsgGUID: OEhF5dwCRiO1+VGnxcJllw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15441068"
+Received: from xpardee-mobl.amr.corp.intel.com (HELO [10.246.169.130]) ([10.246.169.130])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 16:08:06 -0800
+Message-ID: <879eed47-e96f-4423-b6c8-5ec0ed3415fa@linux.intel.com>
+Date: Wed, 9 Dec 2026 16:08:04 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,46 +72,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] platform/x86/intel/pmc: Do not decode the summary
+ rows in ltr_show
+To: Paul Menzel <pmenzel@molgen.mpg.de>,
+ Rajneesh Bhardwaj <irenic.rajneesh@gmail.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Rajneesh Bhardwaj <rajneesh.bhardwaj@linux.intel.com>,
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261121090614.677144-1-pmenzel@molgen.mpg.de>
+Content-Language: en-US
+From: Xi Pardee <xi.pardee@linux.intel.com>
+In-Reply-To: <20261121090614.677144-1-pmenzel@molgen.mpg.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1111; i=broonie@kernel.org;
- h=from:subject:message-id; bh=pYKcpYEae4H1UVJJHC3B/2UhNg/OnNweBykmiQVjPWY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl3wY+VRQwelNcHjJxtszOTr5tHKbsj65Os/RnvOZ8P
- oTn4qzVHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIOm5Ghv+SC7nmLz1+Lm1n
- 8ZeaudNtVDY8XX1+C99vpgnHWf/8/ljI8D/Va+qKyPtHLYzlvZ4ph7H7V4j8V33iI/7t3487mYF
- 7J/EAAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Sat, 28 Nov 2026 20:46:41 +0530, Aryan Sinha wrote:
-> spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
+Hi Paul,
 
-Applied to
-
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+Thanks for the patch.
+I confirmed in the TGL and MTL specs that CUR_PLT/CUR_ASLT 
+(0x1B50/0x1B54) use the PM_* DMI message format (three 9-bit fields), 
+not the LTR format, so decoding them as LTR is wrong.
+ADL, and ARL (same PMC as MTL), have the same issue.
+Please skip those rows by offset (CNP_PMC_LTR_CUR_PLT / 
+CNP_PMC_LTR_CUR_ASLT) instead of counting rows, which also avoids the 
+index + 2 lookup Andy flagged.
+PTL/NVL/WCL use separate offsets and the LTR format, so they are 
+unaffected.
+LNL is a separate problem: those registers aren't defined at 
+0x1B50/0x1B54, and the IOSF-SB ones are at 0x1C2C/0x1C28, so the LNL map 
+needs its own fix (I can look at that).
 
 Thanks!
 
-[1/1] spi: dt-bindings: mediatek,spi-mt65xx: Add MT8189
-      https://git.kernel.org/broonie/spi/c/ba3188296138
+Xi
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+On 11/21/2026 1:06 AM, Paul Menzel wrote:
+> On an Intel Tiger Lake laptop Dell XPS 13 9310, the first read of
+> `/sys/kernel/debug/pmc_core/ltr_show` after loading the driver logs:
+>
+>      intel_pmc_core: Invalid LTR scale factor 7 (only 0-5 are valid per PCIe spec)
+>
+> The value comes from the last row, AGGREGATED_SYSTEM (CNP_PMC_LTR_CUR_ASLT,
+> 0x1b54). In 120 reads over 30 seconds, it read 0x7fffdff, 0x7fffc1f or
+> 0x7fffc23 (117 times), and 0x40201ff or 0x402001f (3 times); another read
+> gave 0x7ffffff. Decoded as an LTR message, the snoop half of the first
+> group has the reserved bits 14:13 set and scale 7, and the second group is
+> CURRENT_PLATFORM (0x40201) shifted left by eight with the low byte filled.
+> So these two PMC registers do not seem to hold the PCIe LTR payload the
+> per-IP rows carry, and decoding them only produces the warning (the decoded
+> value is 0 anyway).
+>
+> All ltr_show maps end with CURRENT_PLATFORM and AGGREGATED_SYSTEM, which
+> pmc_core_send_ltr_ignore() already relies on. Print only the raw value of
+> these two rows, as for rows without a requirement bit set, and keep the
+> warning for the per-IP rows.
+>
+> With the change, 200 reads with AGGREGATED_SYSTEM bit 15 set in 199 of them
+> log nothing, and the CNV row is still decoded (0x89fe89fe, 522240 ns).
+>
+> Fixes: 8122e7cd806d ("platform/x86: intel_pmc_core: Decode Snoop / Non Snoop LTR")
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> ---
+>
+> Notes:
+>      Claude Code (claude-opus-5-5) helped analyse the register values, write
+>      the patch, and test it on the Dell XPS 13 9310.
+>
+>   drivers/platform/x86/intel/pmc/core.c | 17 +++++++++++++++--
+>   1 file changed, 15 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/platform/x86/intel/pmc/core.c b/drivers/platform/x86/intel/pmc/core.c
+> index 71be313bdf0e1..e3f7d6bc8ce47 100644
+> --- a/drivers/platform/x86/intel/pmc/core.c
+> +++ b/drivers/platform/x86/intel/pmc/core.c
+> @@ -631,6 +631,18 @@ static u32 convert_ltr_scale(u32 val)
+>   	return 1U << (5 * val);
+>   }
+>   
+> +/*
+> + * Every ltr_show map ends with CURRENT_PLATFORM and AGGREGATED_SYSTEM. Unlike
+> + * the per-IP rows, these PMC registers do not hold an LTR message payload as
+> + * defined by PCIe; on Tiger Lake, for example, AGGREGATED_SYSTEM has the
+> + * reserved bits 14:13 set and reads 0x7fffdff. Do not decode them.
+> + */
+> +static bool pmc_core_ltr_is_summary(const struct pmc_bit_map *map,
+> +				    unsigned int index)
+> +{
+> +	return !map[index + 1].name || !map[index + 2].name;
+> +}
+> +
+>   static int pmc_core_ltr_show(struct seq_file *s, void *unused)
+>   {
+>   	struct pmc_dev *pmcdev = s->private;
+> @@ -654,6 +666,7 @@ static int pmc_core_ltr_show(struct seq_file *s, void *unused)
+>   		map = pmc->map->ltr_show_sts;
+>   		for (index = 0; map[index].name; index++) {
+>   			bool ltr_ign_data;
+> +			bool summary = pmc_core_ltr_is_summary(map, index);
+>   
+>   			if (index > pmc->map->ltr_ignore_max)
+>   				ltr_ign_data = false;
+> @@ -666,12 +679,12 @@ static int pmc_core_ltr_show(struct seq_file *s, void *unused)
+>   			snoop_ltr = ltr_raw_data & ~MTPMC_MASK;
+>   			nonsnoop_ltr = (ltr_raw_data >> 0x10) & ~MTPMC_MASK;
+>   
+> -			if (FIELD_GET(LTR_REQ_NONSNOOP, ltr_raw_data)) {
+> +			if (!summary && FIELD_GET(LTR_REQ_NONSNOOP, ltr_raw_data)) {
+>   				scale = FIELD_GET(LTR_DECODED_SCALE, nonsnoop_ltr);
+>   				val = FIELD_GET(LTR_DECODED_VAL, nonsnoop_ltr);
+>   				decoded_non_snoop_ltr = val * convert_ltr_scale(scale);
+>   			}
+> -			if (FIELD_GET(LTR_REQ_SNOOP, ltr_raw_data)) {
+> +			if (!summary && FIELD_GET(LTR_REQ_SNOOP, ltr_raw_data)) {
+>   				scale = FIELD_GET(LTR_DECODED_SCALE, snoop_ltr);
+>   				val = FIELD_GET(LTR_DECODED_VAL, snoop_ltr);
+>   				decoded_snoop_ltr = val * convert_ltr_scale(scale);
