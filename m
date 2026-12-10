@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933837;
-	b=eXJG9Zb5joh+szP9Q2W3Zf6pMQZfdYWCy1OE/kTYAorZBMQszbhQvgUSDf+cs8qL8kuy
-	 0Qb12RaWtAWA4LiDHM/G402zdBiND+VJuIVtwioyIOXhItTaP+Z+hB41Gpp/HrrGhbHsf
-	 hUFiWcnxgmkzAL+jJrunwc6BeNy5431xzRubhrzTJbQiuq0f7yRR0EV71Sxv772Z5zXuW
-	 ezs4gp0ReCFdjoAZ6+7VkH/Cjs8LgF7WexlN6UFCGuQb2A4rDVjFl/LYU7Rd80mlJzB3z
-	 fbI6u++pWVKOp1WX2vZkaugBEsGtIqi4UrqZEIec5zURcnTJ7ISU52ErciObDkbXBqA==
+	t=1796933844;
+	b=auxK/3KruoR19zsGBt/SWwhs++bUjSjfXM0oJAFycaYxhJ9t7FIMuKEk3gCbOR4cj2Wy
+	 qxVEfx4kRHiFBRyxN34Gm9OxPPbzXmt5KxGTNlj1DyedU+pYKQlCaE1nGcc/t+I/Cwej4
+	 FNyq2L7xDBko3i0AJH+A3SNMVCx5oJv3IXHT0jsru9k5hVe4xp/CWHM5amJB+Kv9q19jj
+	 NTHatL36WTtBiq6IK5MpTSq0Vms2gZcDF4LdU3WWjmykqaAOcMg1Tz6kGhif4tqLAJdGH
+	 E4+qG9LczBZKnjq/a10pEBtX6Za9OQ/BBnXWrt/URiBeYrHLkf30x4irXE+rrZo6FQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WxZXEPGyN82nC1GlVuhu6rkiD1livLx84LRW96yFXXI=;
-	b=EDEorSMuJsIbEue9LJj/c0Prs1bp+lER7hhdXQDQmwUBzayq5HVSGMK7bzs+EgxCNVOP
-	 KmMQdHt33tnsGlEsx1cYDUeXtVdWb2MjtbVP9wsAdOi7gBFVm88Qi0gSKHFybM5T9DPaH
-	 zZHh4e2xjnVs0m10CILMDx12ntF4+OcYEYYQFiuYMvuVH7lb5HiCFflPJF7X8ku06pU7t
-	 DorALSoKZpFdxTZ3MFEercQHKy6Z9yV59/soQgUQ+jFEhY4/hKmSg3+ybeULIk6etlfoY
-	 m6dk5sZfJSsfxXJERRd16jl0sLe/H9mYMO7falF4zyEFMLlCxQCwV5KHORTU44CwHMQ==
+	bh=y1NjN5uJURYRwz3OhnKNVT7kzw4dgGXDsga4UXQH4Ac=;
+	b=FBecExq0tGEKtMZYTSx9v4Q4lLqFUUgtVQnFRyQESCKgtJeGkHL/DKZmSbObp3e2SKk1
+	 7XDYwfU0doSrsWZ66otqyWpALAIouG6zMPHcnFrTtw36PuiDGP6Y2Tb6yp4i/A0RqlU5H
+	 3eGGjWl65TUf7zYYyqudmampnRxGX7/+TIgRXckychQOOZ14jNx9r7qf+SPIB4EpToP09
+	 IfFk7TPQUbeP6X4cZsq3IkeEGey3wO+P4J9nZY8ypiB+Vyn9Tc6D/AEhxf0QegfJN4TUV
+	 iy5csQ5HtzJLZam0vd51BwLF/1q3QnutoOgLR3f0n9cAcKEVvyXcWJGAqystIC70nwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsyCtNLI;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zc9j4FAG;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83AF5606A329
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83AF5606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA55606A334
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 20:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EA55606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsyCtNLI
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso512039c88.1
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:17:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zc9j4FAG
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5df1f13so291981c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:17:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796933837; x=1797538637; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796933842; x=1797538642; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WxZXEPGyN82nC1GlVuhu6rkiD1livLx84LRW96yFXXI=;
-        b=GsyCtNLInKVEvvhJ3HmzP563tEnKHzOt34RJrwMXtp/YJggoRqfp+GhzmrnfH2k/hi
-         2EnzyI6lKyOB8S0G5bNzyTwXZy++r5ysH3ZW9muDBxwni1BszOygrKZOQePUgrmnSpXB
-         VUquUGdXGWDC4cu+HbihuBrUiwW112vkSR+eNsJ4ebJylxWjhvrqCr6DbDJNFExGVzDU
-         8LKoWM7ZI1L79Vx1ejCWdDFETDkLTXxSXk5kr6Khz4K6cZqk8ErM3STOjnQUmy2i16Hr
-         j0PDPugCdJaYSdSIjySmFTSJl86oqKq3McO0Fz8/+Eu5+Bn5HFdsB6+r1ZW8mK0XXNCk
-         lqrw==
+        bh=y1NjN5uJURYRwz3OhnKNVT7kzw4dgGXDsga4UXQH4Ac=;
+        b=Zc9j4FAGJaEgT7XrdC1+rfnAkGAbqMoBGerThgpQP6cxXiaulZpnm4XZSti0gfEE4c
+         YroYABTQ51B5mHVlTJdxID87/bfqdWm8zZMKT27+V8C8seZHgnK0rh7IgAWAZu6Pw7en
+         P/2xznGSaBLhHSOTksYT8llcgRWfsY/6L6ZoonpKleUgqVKge9rvUfZA0So6xXCMsE3y
+         gocns6+gO0hj2UMSfK2ZVJVuXyrJvovvd2WBV3Uy1MCxSImCBWuXmSKC+XF330wuY90y
+         dWhReujAFg+ISYf0WR4j4R/gSG438HsPBrMJMkoLJV7cz2rnAaYP4fzX+ajy5bANXyTt
+         qgng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796933837; x=1797538637;
+        d=1e100.net; s=20260707; t=1796933842; x=1797538642;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WxZXEPGyN82nC1GlVuhu6rkiD1livLx84LRW96yFXXI=;
-        b=epA0PaHN1os0TzYLYZ9BmFTAl5h8j5PwMR6vUOm4z/pZzvDLCNz49hT7Aa5sen6zNx
-         6Vhwlaxq9fk64+IpDvxhzO7R+dSjtiZg8gEdgEVowWOrE9KV8nwbySW+EAN7Zxj15801
-         dqKn+koTF9gjf884xSl0EnZFRtFUuHb0C6BsQadJ9sRCK2/JEF/YqYHu4qusVE9s2qWX
-         qorVN0iF+SajWMcJ/Lei4wv+sPE+/dxxOtzH8haN7/S6QHb2uDn7/pZqxbk7tqQ3nFf6
-         NL86a/RnXa6/o+YstNjgMH/b2g82DwbC2WqOldtvCYKuVul5d3VEcbo0u3K9Vr73VR4z
-         NNwg==
-X-Gm-Message-State: APuU4Z90LagIvAaUAKH/K/AEnMoM8rzKq4/yCYxUnD7SaeLhPjfWLPfT
-	wnN7c4XGh624OhED347yimLNzW71bc2h48uwQSbl3Na2C9X6XweBVnzh
-X-Gm-Gg: AZFdTZfJTyOoO5sgxGKtGhv4LRN2y2rXQsGXWdlZXGcFWVdy6ZPt9OBvOM51y0UVuIv
-	k+XoGwHfdqV3SikUB41rMixImsQqk/yJoMEwWXc54oF3fhAhNEpYO2Swxf0WaXo6dvbTo0yoOvL
-	rs2M8Oy1Iazb31gjQAkjPQkrXNwWtlT4UmWJKywSAD4/wie2SrvZEdxMfE7Fn8Qu2kn+7js1r84
-	1UE75LQlcIAdJQJGg937gmbW7lwj78uNAJNxCR7mLIOQV67dF0jemxlrsa55DeAtsbkcqOk8lYM
-	9fHqsGQat51Svo4B3ZF0JJbmlSJnE0VPLibhLVKONqq6L95t8NZylP+e/W6QFrSy8JEUPnLhuw2
-	h3zRntcOysYVTcIE6q/rit5b1H9rOlwI3yRu6CViECgHD4lfQTLXV9MK/9Gl3DsmAN2YqF9z0tu
-	o7wefDNAoWWrr4+LZbjiWg/b8RMMKUPZdnXu+MYf+kfUsddZG84PWrpnzOH9XvqK+R3qta0YG1T
-	l21dk4t3i8fTBCrCzbn4aiimEhos0TozHtEM8q8McfSOm2nShnfo1HnvXQM5fIF2W5GASr2UKTf
-	1wiVmnbCYSITCRDkEj9JWgS4kqJR7niR3/q0TMKPnBghONprieiNkB95yEIiZr3F9bDI9vqH22f
-	AquOEaTcw4ZiqMkZiVXql9jXw8FB2uSF4w2Zhtk9IbhniFDlWHWLf85e+KTceeg/HpcBlcPDC30
-	mzuQ==
-X-Received: by 2002:a05:701a:cc8b:20b0:15a:2b63:a0cb with SMTP id a92af1059eb24-1b614d7c928mr629980c88.13.1796933836530;
-        Thu, 10 Dec 2026 12:17:16 -0800 (PST)
+        bh=y1NjN5uJURYRwz3OhnKNVT7kzw4dgGXDsga4UXQH4Ac=;
+        b=dJm0bismVWHxWOajvdX3rKzrSzdasW6QmkY4bIJAs1/ANnN5TKPI/4yplIODfZ61oH
+         LFO+c6NwZmsojMOTxIuznoB5eXuNyBK0YxnTszwGkWxgM42/+24ufATrjI4dF8sxtT/K
+         PJ7X/QlGxI2Ek467RBr8cAsokDa0YQWC51rdBdIsHx6l5kVF5rM9qkw4ddMGqhxgSALv
+         mHt/vNSNuI6fMhmllruTv8D9axUntFNJtpQ/zoqRSQfOU8qlHNLVixdtE43jQVVqbT5n
+         y1BEKFgqlOc0DA0GmpudOmbqwBJKdQ88E6NeZXNEB25/9p5iiRBmw3tm6ftxtF/Danjr
+         yDsA==
+X-Gm-Message-State: APuU4Z8PMZYvZEnOaI4rs3q+yaq6wHr8js8VzXWpjhU5GKZzjj2N3KFK
+	EkfHfAPqLT1lci9SxmAdlglZLzcDT4RAwM4ERquGTufeqbahuyFqRUaD
+X-Gm-Gg: AZFdTZecyPOXy9/Erouigesv5x112AZJ7G72HO/kpd/lbiJFhuizz5HiqzwfVKufRnR
+	gi+tz9cJWXeq50EHpY/dCf6hAd9CGXVPuyMSadLQMxSES+zs/3tOPl7IJvvDM2JGHuXkAeL8leW
+	gB26QyA2QqJafZaUZ1gnvXUeftGg2XwBAZgaJOuOoW7eiZi1696luMv/XwhK36ZC17BH3fDw0hp
+	W1WHsEscaD2fKoVMVmlXO3HfYpTjGcU4x/AcmeR3hxej8jooQ5Tui4AWeHo2ooybi3XeZoUo8Pb
+	BmFLNKBWdp7cH6Zcef6ZaEOCM+WDUNLcURs1DBSXnUIzG3og7A49v5pjMUo810M70k8THLwp0JD
+	zwAdFX/5roWfGm4+wobQBQehPqirHKHcE3wtJWaC5IvuOXLZ82CjV/uL6Tv0r13nkhdvEIln5W7
+	sb1uqbgKwj+Stsvu9xxV99cXF2+nNVgEvnM+z0mA913ji7BfZRwVR3TIxm13Mry+QOgvtUX5jlw
+	2LOHdniGpW2iag8QBO6wygd5XHU/igjBYk6I03LvwNry1QQ9ZiKojIwgoebsF9tjuAAbtymSr9+
+	trta3gHuQEnCApx6oxTxOfByOqsXL4YcxStRQfYOW2yToRa00ZL5OUEYySAlhCBFTKqw2DuEKMo
+	1wByNuZLasMSiZYIi5sCnsaZ2XB2fnL4fgpYgFUmJ/MZYhAQ+OhPqeDO5XfGl7qNEb0wDJC6mNp
+	rwQw==
+X-Received: by 2002:a05:701b:4308:b0:1b5:3819:f8f with SMTP id a92af1059eb24-1b614df49dfmr568057c88.36.1796933841992;
+        Thu, 10 Dec 2026 12:17:21 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b61570253csm786758c88.7.2026.12.10.12.17.13
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b61570253csm786758c88.7.2026.12.10.12.17.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 12:17:13 -0800 (PST)
+        Thu, 10 Dec 2026 12:17:21 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -92,10 +92,11 @@ To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 Cc: linux-kernel@vger.kernel.org,
 	linux-mips@vger.kernel.org,
 	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v7 2/7] MIPS: ath79: move the bootstrap reference clock to setup
-Date: Thu, 10 Dec 2026 12:16:43 -0800
-Message-ID: <20261210201648.76083-3-rosenp@gmail.com>
+	devicetree@vger.kernel.org,
+	Nicolas Thibert <nithibert@gmail.com>
+Subject: [PATCH v7 6/7] clk: add a driver for the Atheros/Qualcomm ath79 PLL controller
+Date: Thu, 10 Dec 2026 12:16:47 -0800
+Message-ID: <20261210201648.76083-7-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210201648.76083-1-rosenp@gmail.com>
 References: <20261210201648.76083-1-rosenp@gmail.com>
@@ -110,312 +111,1039 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The qca,ath79-pll binding requires the reference clock as an input, and a
-rate in the device tree already took precedence over the 25/40 MHz that
-the clock code read from the bootstrap pins. Many AR933x boards leave the
-rate out, though, and rely on the pins.
+The ath79 clocks are set up by arch/mips/ath79/clock.c, a CLK_OF_DECLARE
+driver that registers every clock before the driver core is up. Add a
+replacement in drivers/clk.
 
-Read the pins in plat_time_init() instead. When the device tree gives
-no rate, so that the fixed-clock driver can't register the clock, register
-it from the pins as the provider of the reference clock node. The clock
-code then takes it from the device tree, like every other consumer of the
-node, such as the AR933x UART, and no longer needs ath79_reset_base.
+Only the reference and CPU clocks are registered early, with
+CLK_OF_DECLARE_DRIVER(), as the MIPS timer needs the CPU rate from
+plat_time_init(). The other clocks come from a platform driver for the
+same node, like the MT7621 clocks do. The early provider returns
+-EPROBE_DEFER for them until the platform driver fills them in. The
+platform driver takes the provider down while it does, and registers it
+again, so that no lookup sees a half-filled array and any orphan of the
+new clocks is reparented. The platform driver is registered at
+arch_initcall, so that the DDR and AHB clocks are there before the
+drivers that use them probe.
 
-When the device tree does give a rate, warn if it disagrees with the
-pins: a wrong rate leaves the CPU, DDR and AHB rates off, the UART baud
-rate included.
+The bootloader sets up the PLLs, and Linux doesn't change them. The CPU,
+DDR and AHB clocks have only a recalc_rate op, which reads the PLL
+registers with the reference clock rate as the parent rate. Compared to
+the arch code:
 
-A PLL node without a clocks property is no longer handled, and the
-error is reported. The binding has required the property since it was
-added in 2015, and every in-tree and OpenWrt device tree has it.
+- Each SoC is described by match data: a function that reads the rates,
+  and for AR934x and later the bits of CPU_DDR_CLOCK_CONTROL that select
+  a PLL for each clock. The bypass bits and post dividers of that
+  register are the same on every SoC, so one function handles them.
+  AR934x, QCA953x and QCA955x share the fractional PLL calculation, done
+  with 64-bit intermediates.
+- On QCA953x the hardware can dither the CPU PLL fraction between the
+  MIN and MAX fields of CPU_DIT_FRAC. When it does, the mean of the two
+  is used, as commit ee9a78f4e103 ("MIPS: ath79: qca953x: use the mean
+  CPU PLL fraction when dithering") in the MIPS tree does in the arch
+  code.
+- The AR724x and AR933x clocks were fixed factors of a parent named
+  "ref", and the other SoCs registered fixed rates with no parent. Now
+  every clock has the reference clock as its parent, through "pll_ref":
+  a 1:1 clock that takes the "ref" input of the node and is also
+  ATH79_CLK_REF, and the MDIO and UART1 clocks where those run from the
+  reference clock.
+- A zero divider in the registers gives a rate of 0 instead of a
+  division by zero, and registration failures are reported instead of
+  causing a panic.
+- The AR934x SRIF block, which holds the CPU and DDR DPLLs, is still
+  mapped from its fixed address. It lies inside the register space of
+  the wireless MAC, which ath9k claims, so it can't be a reg entry of
+  the PLL node. The driver only reads it and doesn't claim it.
+- The clocks are no longer registered with clkdev. No driver looks them
+  up by name.
+- AR934x gets its UART1 clock: 100 MHz when UART1_CLK_SEL is set in
+  SWITCH_CLOCK_CONTROL, the reference clock otherwise and on the other
+  SoCs. This is based on an OpenWrt patch by Daniel Golle.
+- The PCIe PLL is a clock, so that a PCIe host driver can use the clk
+  API instead of poking the PLL block through the arch code. Prepare
+  powers the PLL up and takes it out of bypass, and unprepare does the
+  reverse, waiting for UPDATING to clear after each step. A prepare that
+  times out restores the register, and an update in progress counts as
+  not prepared. Every write to the register freezes the high speed
+  clocks for about 60 us (AR7242 datasheet, 4.4.4), so a PLL the
+  bootloader already started is left alone. AR724x holds the PLL in
+  reset instead of powering it down, and the register is at 0x10 on
+  AR724x, AR934x and QCA953x, 0x0c on QCA955x and 0x14 on QCA956x. The
+  clock reports 100 MHz, the PCIe reference clock rate. It is
+  CLK_IGNORE_UNUSED, as pci-ar71xx and pci-ar724x don't take it and the
+  PLL must stay as the bootloader left it.
 
+The rates match the arch code for every SoC, checked in userspace
+against it with random register values. They differ only where the
+arch code overflowed 32 bits with register values that no real
+setup uses, and on QCA956x, where the arch code computed the upper
+fractional part of the PLLs as (hfrac >> 13), which is always 0 for the
+13-bit NFRAC[17:5]. The driver follows the QCA9563 datasheet (8.6.1):
+
+  Fvco = fREF / REFDIV * (NINT + NFRAC[17:5] / 2^13
+                              + NFRAC[4:0] / (25 * 2^13))
+
+NFRAC resets to 0x10000 for the CPU PLL and 0x20000 for the DDR PLL, so
+NFRAC[17:5] is not zero unless the bootloader changes it, and the arch
+code then reported the CPU, DDR and AHB rates too low.
+
+COMMON_CLK_ATH79 is always enabled with ATH79, and can be chosen only
+for COMPILE_TEST builds for other platforms. arch/mips/ath79/clock.c is
+no longer built when it is enabled.
+
+Cc: Nicolas Thibert <nithibert@gmail.com>
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- arch/mips/ath79/clock.c |  66 +++++--------------------
- arch/mips/ath79/setup.c | 106 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 118 insertions(+), 54 deletions(-)
+ MAINTAINERS              |   8 +
+ arch/mips/ath79/Makefile |   5 +-
+ drivers/clk/Kconfig      |  12 +
+ drivers/clk/Makefile     |   1 +
+ drivers/clk/clk-ath79.c  | 866 +++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 891 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/clk/clk-ath79.c
 
-diff --git a/arch/mips/ath79/clock.c b/arch/mips/ath79/clock.c
-index dfea050bfa6a..d72e4e4dff97 100644
---- a/arch/mips/ath79/clock.c
-+++ b/arch/mips/ath79/clock.c
-@@ -25,9 +25,6 @@
- #include <asm/mach-ath79/ar71xx_regs.h>
- #include "common.h"
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3984c3aeece6..63f0101c3e25 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4334,6 +4334,14 @@ S:	Supported
+ F:	Documentation/devicetree/bindings/rtc/andestech,atcrtc100.yaml
+ F:	drivers/rtc/rtc-atcrtc100.c
  
--#define AR71XX_BASE_FREQ	40000000
--#define AR724X_BASE_FREQ	40000000
--
- static struct clk *clks[ATH79_CLK_END];
- static struct clk_onecell_data clk_data = {
- 	.clks = clks,
-@@ -78,16 +75,12 @@ static struct clk * __init ath79_set_ff_clk(int type, const char *parent,
- 	return clk;
- }
++ATHEROS 71XX/9XXX CLOCK DRIVER
++M:	Alban Bedel <albeu@free.fr>
++M:	Antony Pavlov <antonynpavlov@gmail.com>
++S:	Maintained
++F:	Documentation/devicetree/bindings/clock/qca,ath79-pll.yaml
++F:	drivers/clk/clk-ath79.c
++F:	include/dt-bindings/clock/ath79-clk.h
++
+ ATHEROS 71XX/9XXX GPIO DRIVER
+ M:	Alban Bedel <albeu@free.fr>
+ S:	Maintained
+diff --git a/arch/mips/ath79/Makefile b/arch/mips/ath79/Makefile
+index 0fb3aaf42149..b78ffdc9b389 100644
+--- a/arch/mips/ath79/Makefile
++++ b/arch/mips/ath79/Makefile
+@@ -6,6 +6,9 @@
+ # Copyright (C) 2008 Imre Kaloz <kaloz@openwrt.org>
+ #
  
--static unsigned long __init ath79_setup_ref_clk(unsigned long rate)
-+static unsigned long __init ath79_get_ref_rate(void)
- {
--	struct clk *clk = clks[ATH79_CLK_REF];
--
--	if (clk)
--		rate = clk_get_rate(clk);
--	else
--		clk = ath79_set_clk(ATH79_CLK_REF, rate);
-+	if (!clks[ATH79_CLK_REF])
-+		panic("ath79: no reference clock");
+-obj-y	:= prom.o setup.o common.o clock.o
++obj-y	:= prom.o setup.o common.o
++
++# replaced by the clk-ath79 driver
++obj-$(if $(CONFIG_COMMON_CLK_ATH79),,y) += clock.o
  
--	return rate;
-+	return clk_get_rate(clks[ATH79_CLK_REF]);
- }
+ obj-$(CONFIG_EARLY_PRINTK)		+= early_printk.o
+diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+index 37a8e35d4178..b97d9512e77b 100644
+--- a/drivers/clk/Kconfig
++++ b/drivers/clk/Kconfig
+@@ -66,6 +66,18 @@ config COMMON_CLK_APPLE_NCO
+ 	  found on Apple SoCs such as t8103 (M1). The blocks are typically
+ 	  generators of audio clocks.
  
- static void __init ar71xx_clocks_init(void __iomem *pll_base)
-@@ -100,7 +93,7 @@ static void __init ar71xx_clocks_init(void __iomem *pll_base)
- 	u32 freq;
- 	u32 div;
- 
--	ref_rate = ath79_setup_ref_clk(AR71XX_BASE_FREQ);
-+	ref_rate = ath79_get_ref_rate();
- 
- 	pll = __raw_readl(pll_base + AR71XX_PLL_REG_CPU_CONFIG);
- 
-@@ -126,7 +119,7 @@ static void __init ar724x_clocks_init(void __iomem *pll_base)
- 	u32 mult, div, ddr_div, ahb_div;
- 	u32 pll;
- 
--	ath79_setup_ref_clk(AR71XX_BASE_FREQ);
-+	ath79_get_ref_rate();
- 
- 	pll = __raw_readl(pll_base + AR724X_PLL_REG_CPU_CONFIG);
- 
-@@ -143,7 +136,6 @@ static void __init ar724x_clocks_init(void __iomem *pll_base)
- 
- static void __init ar933x_clocks_init(void __iomem *pll_base)
- {
--	unsigned long ref_rate;
- 	u32 clock_ctrl;
- 	u32 ref_div;
- 	u32 ninit_mul;
-@@ -152,15 +144,8 @@ static void __init ar933x_clocks_init(void __iomem *pll_base)
- 	u32 cpu_div;
- 	u32 ddr_div;
- 	u32 ahb_div;
--	u32 t;
- 
--	t = ath79_reset_rr(AR933X_RESET_REG_BOOTSTRAP);
--	if (t & AR933X_BOOTSTRAP_REF_CLK_40)
--		ref_rate = (40 * 1000 * 1000);
--	else
--		ref_rate = (25 * 1000 * 1000);
--
--	ath79_setup_ref_clk(ref_rate);
-+	ath79_get_ref_rate();
- 
- 	clock_ctrl = __raw_readl(pll_base + AR933X_PLL_CLOCK_CTRL_REG);
- 	if (clock_ctrl & AR933X_PLL_CLOCK_CTRL_BYPASS) {
-@@ -237,18 +222,11 @@ static void __init ar934x_clocks_init(void __iomem *pll_base)
- 	unsigned long ahb_rate;
- 	u32 pll, out_div, ref_div, nint, nfrac, frac, clk_ctrl, postdiv;
- 	u32 cpu_pll, ddr_pll;
--	u32 bootstrap;
- 	void __iomem *dpll_base;
- 
- 	dpll_base = ioremap(AR934X_SRIF_BASE, AR934X_SRIF_SIZE);
- 
--	bootstrap = ath79_reset_rr(AR934X_RESET_REG_BOOTSTRAP);
--	if (bootstrap & AR934X_BOOTSTRAP_REF_CLK_40)
--		ref_rate = 40 * 1000 * 1000;
--	else
--		ref_rate = 25 * 1000 * 1000;
--
--	ref_rate = ath79_setup_ref_clk(ref_rate);
-+	ref_rate = ath79_get_ref_rate();
- 
- 	pll = __raw_readl(dpll_base + AR934X_SRIF_CPU_DPLL2_REG);
- 	if (pll & AR934X_SRIF_DPLL2_LOCAL_PLL) {
-@@ -355,15 +333,9 @@ static void __init qca953x_clocks_init(void __iomem *pll_base)
- 	unsigned long ahb_rate;
- 	u32 pll, out_div, ref_div, nint, frac, clk_ctrl, postdiv;
- 	u32 cpu_pll, ddr_pll;
--	u32 bootstrap, dith;
--
--	bootstrap = ath79_reset_rr(QCA953X_RESET_REG_BOOTSTRAP);
--	if (bootstrap &	QCA953X_BOOTSTRAP_REF_CLK_40)
--		ref_rate = 40 * 1000 * 1000;
--	else
--		ref_rate = 25 * 1000 * 1000;
-+	u32 dith;
- 
--	ref_rate = ath79_setup_ref_clk(ref_rate);
-+	ref_rate = ath79_get_ref_rate();
- 
- 	pll = __raw_readl(pll_base + QCA953X_PLL_CPU_CONFIG_REG);
- 	out_div = (pll >> QCA953X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
-@@ -453,15 +425,8 @@ static void __init qca955x_clocks_init(void __iomem *pll_base)
- 	unsigned long ahb_rate;
- 	u32 pll, out_div, ref_div, nint, frac, clk_ctrl, postdiv;
- 	u32 cpu_pll, ddr_pll;
--	u32 bootstrap;
- 
--	bootstrap = ath79_reset_rr(QCA955X_RESET_REG_BOOTSTRAP);
--	if (bootstrap &	QCA955X_BOOTSTRAP_REF_CLK_40)
--		ref_rate = 40 * 1000 * 1000;
--	else
--		ref_rate = 25 * 1000 * 1000;
--
--	ref_rate = ath79_setup_ref_clk(ref_rate);
-+	ref_rate = ath79_get_ref_rate();
- 
- 	pll = __raw_readl(pll_base + QCA955X_PLL_CPU_CONFIG_REG);
- 	out_div = (pll >> QCA955X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
-@@ -536,15 +501,8 @@ static void __init qca956x_clocks_init(void __iomem *pll_base)
- 	unsigned long ahb_rate;
- 	u32 pll, out_div, ref_div, nint, hfrac, lfrac, clk_ctrl, postdiv;
- 	u32 cpu_pll, ddr_pll;
--	u32 bootstrap;
--
--	bootstrap = ath79_reset_rr(QCA956X_RESET_REG_BOOTSTRAP);
--	if (bootstrap &	QCA956X_BOOTSTRAP_REF_CLK_40)
--		ref_rate = 40 * 1000 * 1000;
--	else
--		ref_rate = 25 * 1000 * 1000;
- 
--	ref_rate = ath79_setup_ref_clk(ref_rate);
-+	ref_rate = ath79_get_ref_rate();
- 
- 	pll = __raw_readl(pll_base + QCA956X_PLL_CPU_CONFIG_REG);
- 	out_div = (pll >> QCA956X_PLL_CPU_CONFIG_OUTDIV_SHIFT) &
-diff --git a/arch/mips/ath79/setup.c b/arch/mips/ath79/setup.c
-index d9e1cc77ad04..9db8e5e284af 100644
---- a/arch/mips/ath79/setup.c
-+++ b/arch/mips/ath79/setup.c
-@@ -15,6 +15,8 @@
- #include <linux/memblock.h>
- #include <linux/err.h>
- #include <linux/clk.h>
++config COMMON_CLK_ATH79
++	bool "Clock driver for Atheros/Qualcomm ath79 SoCs" if COMPILE_TEST && !ATH79
++	depends on ATH79 || COMPILE_TEST
++	depends on HAS_IOMEM && OF
++	default ATH79
++	help
++	  Support for the PLL controller of the Atheros/Qualcomm ath79
++	  family of MIPS SoCs: AR71xx, AR724x, AR913x, AR933x, AR934x,
++	  QCA953x, QCA955x and QCA956x. It provides the CPU, DDR, AHB,
++	  MDIO, UART1 and PCIe clocks, derived from the board's reference
++	  clock.
++
+ config COMMON_CLK_MAX77686
+ 	tristate "Clock driver for Maxim 77620/77686/77802 MFD"
+ 	depends on MFD_MAX77686 || MFD_MAX77620 || COMPILE_TEST
+diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
+index 52d138d4ffc8..589d2ef9dc89 100644
+--- a/drivers/clk/Makefile
++++ b/drivers/clk/Makefile
+@@ -58,6 +58,7 @@ endif
+ # please keep this section sorted lexicographically by file path name
+ obj-$(CONFIG_COMMON_CLK_APPLE_NCO)  	+= clk-apple-nco.o
+ obj-$(CONFIG_MACH_ASM9260)		+= clk-asm9260.o
++obj-$(CONFIG_COMMON_CLK_ATH79)		+= clk-ath79.o
+ obj-$(CONFIG_COMMON_CLK_AXI_CLKGEN)	+= clk-axi-clkgen.o
+ obj-$(CONFIG_ARCH_AXXIA)		+= clk-axm5516.o
+ obj-$(CONFIG_COMMON_CLK_BD718XX)	+= clk-bd718x7.o
+diff --git a/drivers/clk/clk-ath79.c b/drivers/clk/clk-ath79.c
+new file mode 100644
+index 000000000000..95a2c4302832
+--- /dev/null
++++ b/drivers/clk/clk-ath79.c
+@@ -0,0 +1,866 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Atheros/Qualcomm ath79 PLL controller
++ *
++ * Copyright (C) 2010-2011 Jaiganesh Narayanan <jnarayanan@atheros.com>
++ * Copyright (C) 2011 Gabor Juhos <juhosg@openwrt.org>
++ *
++ * Parts of this file are based on Atheros' 2.6.15/2.6.31 BSP
++ *
++ * The bootloader sets up the CPU, DDR and AHB clocks, and their rates are
++ * read back from the PLL registers. The CPU clock is registered early, as
++ * the MIPS timer needs it from plat_time_init(). The other clocks are
++ * registered by the platform driver.
++ */
++
++#include <linux/bitfield.h>
++#include <linux/bits.h>
 +#include <linux/clk-provider.h>
++#include <linux/err.h>
++#include <linux/init.h>
++#include <linux/io.h>
++#include <linux/iopoll.h>
++#include <linux/math64.h>
 +#include <linux/of.h>
- #include <linux/of_clk.h>
- #include <linux/of_fdt.h>
- #include <linux/irqchip.h>
-@@ -235,6 +237,109 @@ void __init plat_mem_setup(void)
- 	pm_power_off = ath79_halt;
- }
- 
-+static const struct of_device_id ath79_pll_ids[] __initconst = {
-+	{ .compatible = "qca,ar7100-pll" },
-+	{ .compatible = "qca,ar7240-pll" },
-+	{ .compatible = "qca,ar9130-pll" },
-+	{ .compatible = "qca,ar9330-pll" },
-+	{ .compatible = "qca,ar9340-pll" },
-+	{ .compatible = "qca,qca9530-pll" },
-+	{ .compatible = "qca,qca9550-pll" },
-+	{ .compatible = "qca,qca9560-pll" },
-+	{ /* sentinel */ }
++#include <linux/of_address.h>
++#include <linux/platform_device.h>
++#include <linux/property.h>
++#include <linux/slab.h>
++
++#include <dt-bindings/clock/ath79-clk.h>
++
++#define ATH79_CLK_NUM					(ATH79_CLK_PCIE + 1)
++
++#define AR71XX_PLL_CPU_CONFIG_REG			0x00
++#define AR71XX_PLL_FB					GENMASK(7, 3)
++#define AR71XX_CPU_DIV					GENMASK(17, 16)
++#define AR71XX_DDR_DIV					GENMASK(19, 18)
++#define AR71XX_AHB_DIV					GENMASK(22, 20)
++
++#define AR724X_PLL_CPU_CONFIG_REG			0x00
++#define AR724X_PLL_FB					GENMASK(9, 0)
++#define AR724X_PLL_REF_DIV				GENMASK(13, 10)
++#define AR724X_AHB_DIV					GENMASK(19, 19)
++#define AR724X_DDR_DIV					GENMASK(23, 22)
++#define AR724X_PLL_PCIE_CONFIG_REG			0x10
++#define AR724X_PLL_PCIE_CONFIG_PLL_BYPASS		BIT(16)
++#define AR724X_PLL_PCIE_CONFIG_UPDATING			BIT(17)
++#define AR724X_PLL_PCIE_CONFIG_PLL_RESET		BIT(25)
++
++#define AR933X_PLL_CPU_CONFIG_REG			0x00
++#define AR933X_PLL_CLOCK_CTRL_REG			0x08
++#define AR933X_PLL_CPU_CONFIG_NINT			GENMASK(15, 10)
++#define AR933X_PLL_CPU_CONFIG_REFDIV			GENMASK(20, 16)
++#define AR933X_PLL_CPU_CONFIG_OUTDIV			GENMASK(25, 23)
++#define AR933X_PLL_CLOCK_CTRL_BYPASS			BIT(2)
++#define AR933X_PLL_CLOCK_CTRL_CPU_DIV			GENMASK(6, 5)
++#define AR933X_PLL_CLOCK_CTRL_DDR_DIV			GENMASK(11, 10)
++#define AR933X_PLL_CLOCK_CTRL_AHB_DIV			GENMASK(17, 15)
++
++/* AR934x, QCA953x and QCA955x */
++#define AR934X_PLL_CPU_CONFIG_REG			0x00
++#define AR934X_PLL_DDR_CONFIG_REG			0x04
++#define AR934X_PLL_CLK_CTRL_REG				0x08
++#define AR934X_PLL_PCIE_CONFIG_REG			0x10
++#define AR934X_PLL_SWITCH_CLOCK_CONTROL_REG		0x24
++#define AR934X_PLL_CPU_CONFIG_NFRAC			GENMASK(5, 0)
++#define AR934X_PLL_CPU_CONFIG_NINT			GENMASK(11, 6)
++#define AR934X_PLL_CPU_CONFIG_REFDIV			GENMASK(16, 12)
++#define AR934X_PLL_CPU_CONFIG_OUTDIV			GENMASK(20, 19)
++#define QCA953X_PLL_CPU_CONFIG_OUTDIV			GENMASK(21, 19)
++#define QCA953X_PLL_CPU_DIT_FRAC_REG			0x48
++#define QCA953X_PLL_CPU_DIT_FRAC_MAX			GENMASK(5, 0)
++#define QCA953X_PLL_CPU_DIT_FRAC_MIN			GENMASK(11, 6)
++#define QCA953X_PLL_CPU_DIT_FRAC_EN			BIT(31)
++#define AR934X_PLL_DDR_CONFIG_NFRAC			GENMASK(9, 0)
++#define AR934X_PLL_DDR_CONFIG_NINT			GENMASK(15, 10)
++#define AR934X_PLL_DDR_CONFIG_REFDIV			GENMASK(20, 16)
++#define AR934X_PLL_DDR_CONFIG_OUTDIV			GENMASK(25, 23)
++#define AR934X_PLL_SWITCH_CLOCK_CONTROL_MDIO_CLK_SEL	BIT(6)
++#define AR934X_PLL_SWITCH_CLOCK_CONTROL_UART1_CLK_SEL	BIT(7)
++#define AR934X_PLL_PCIE_CONFIG_PLL_BYPASS		BIT(16)
++#define AR934X_PLL_PCIE_CONFIG_PLL_PWD			BIT(30)
++#define AR934X_PLL_PCIE_CONFIG_UPDATING			BIT(31)
++
++#define QCA955X_PLL_PCIE_CONFIG_REG			0x0c
++
++#define QCA956X_PLL_CPU_CONFIG_REG			0x00
++#define QCA956X_PLL_CPU_CONFIG1_REG			0x04
++#define QCA956X_PLL_DDR_CONFIG_REG			0x08
++#define QCA956X_PLL_DDR_CONFIG1_REG			0x0c
++#define QCA956X_PLL_CLK_CTRL_REG			0x10
++#define QCA956X_PLL_PCIE_CONFIG_REG			0x14
++#define QCA956X_PLL_CPU_CONFIG_REFDIV			GENMASK(16, 12)
++#define QCA956X_PLL_CPU_CONFIG_OUTDIV			GENMASK(21, 19)
++#define QCA956X_PLL_DDR_CONFIG_REFDIV			GENMASK(20, 16)
++#define QCA956X_PLL_DDR_CONFIG_OUTDIV			GENMASK(25, 23)
++#define QCA956X_PLL_CONFIG1_NFRAC_L			GENMASK(4, 0)
++#define QCA956X_PLL_CONFIG1_NFRAC_H			GENMASK(17, 5)
++#define QCA956X_PLL_CONFIG1_NINT			GENMASK(26, 18)
++
++/*
++ * CPU_DDR_CLOCK_CONTROL on AR934x and later: a bypass bit and a post
++ * divider for each of the CPU, DDR and AHB clocks, at the same place on
++ * every SoC. Which PLL a clock takes and the bit selecting it differ.
++ */
++#define ATH79_CLK_CTRL_BYPASS(i)			BIT(2 + (i))
++#define ATH79_CLK_CTRL_POST_DIV_SHIFT(i)		(5 + 5 * (i))
++#define ATH79_CLK_CTRL_POST_DIV_MASK			0x1f
++
++/*
++ * The SRIF block holds the AR934x DPLLs. It sits inside the register
++ * space of the wireless MAC, which claims it, so it is mapped from its
++ * fixed address and only read.
++ */
++#define AR934X_SRIF_BASE				0x18116000
++#define AR934X_SRIF_SIZE				0x1000
++#define AR934X_SRIF_CPU_DPLL1_REG			0x1c0
++#define AR934X_SRIF_CPU_DPLL2_REG			0x1c4
++#define AR934X_SRIF_DDR_DPLL1_REG			0x240
++#define AR934X_SRIF_DDR_DPLL2_REG			0x244
++#define AR934X_SRIF_DPLL1_REFDIV			GENMASK(31, 27)
++#define AR934X_SRIF_DPLL1_NINT				GENMASK(26, 18)
++#define AR934X_SRIF_DPLL1_NFRAC				GENMASK(17, 0)
++#define AR934X_SRIF_DPLL2_LOCAL_PLL			BIT(30)
++#define AR934X_SRIF_DPLL2_OUTDIV			GENMASK(15, 13)
++
++#define ATH79_SWITCH_CLK_RATE				100000000
++#define ATH79_PCIE_CLK_RATE				100000000
++
++enum { ATH79_OUT_CPU, ATH79_OUT_DDR, ATH79_OUT_AHB, ATH79_OUT_NUM };
++
++struct ath79_clk_regs {
++	void __iomem *pll;
++	void __iomem *srif;	/* AR934x only */
 +};
 +
-+/* the crystal that the bootstrap pins select */
-+static unsigned long __init ath79_bootstrap_ref_rate(bool *strapped)
-+{
-+	unsigned int reg;
++struct ath79_clk_ctrl_sel {
 +	u32 bit;
++	bool set_is_cpu_pll;	/* the bit selects the CPU PLL, not the DDR PLL */
++};
 +
-+	*strapped = true;
-+	if (soc_is_ar933x()) {
-+		reg = AR933X_RESET_REG_BOOTSTRAP;
-+		bit = AR933X_BOOTSTRAP_REF_CLK_40;
-+	} else if (soc_is_ar934x()) {
-+		reg = AR934X_RESET_REG_BOOTSTRAP;
-+		bit = AR934X_BOOTSTRAP_REF_CLK_40;
-+	} else if (soc_is_qca953x()) {
-+		reg = QCA953X_RESET_REG_BOOTSTRAP;
-+		bit = QCA953X_BOOTSTRAP_REF_CLK_40;
-+	} else if (soc_is_qca955x()) {
-+		reg = QCA955X_RESET_REG_BOOTSTRAP;
-+		bit = QCA955X_BOOTSTRAP_REF_CLK_40;
-+	} else if (soc_is_qca956x() || soc_is_tp9343()) {
-+		reg = QCA956X_RESET_REG_BOOTSTRAP;
-+		bit = QCA956X_BOOTSTRAP_REF_CLK_40;
-+	} else {
-+		/* no bootstrap pin for the crystal on AR71xx, AR724x, AR913x */
-+		*strapped = false;
-+		return 40000000;
++struct ath79_pcie_pll_desc {
++	unsigned int reg;
++	u32 pwd;	/* powers the PLL down or holds it in reset */
++	u32 bypass;
++	u32 updating;	/* set while a new setting is being applied */
++};
++
++struct ath79_clk_soc_data {
++	void (*get_rates)(const struct ath79_clk_soc_data *soc,
++			  const struct ath79_clk_regs *regs, unsigned long ref,
++			  unsigned long *rates);
++	/* AR934x, QCA953x and QCA955x */
++	u32 cpu_outdiv;
++	bool has_cpu_dit_frac;	/* QCA953x */
++	/* AR934x and later */
++	struct ath79_clk_ctrl_sel sel[ATH79_OUT_NUM];
++	const struct ath79_pcie_pll_desc *pcie;
++	bool has_srif;
++	bool has_switch_clk;	/* AR934x MDIO and UART1 clock selection */
++};
++
++struct ath79_pcie_pll {
++	struct clk_hw hw;
++	void __iomem *reg;
++	u32 pwd;
++	u32 bypass;
++	u32 updating;
++};
++
++#define to_ath79_pcie_pll(_hw) container_of(_hw, struct ath79_pcie_pll, hw)
++
++/* the CPU, DDR or AHB clock, as the bootloader set it up */
++struct ath79_clk {
++	struct clk_hw hw;
++	const struct ath79_clk_soc_data *soc;
++	unsigned int out;	/* ATH79_OUT_* */
++};
++
++#define to_ath79_clk(_hw) container_of(_hw, struct ath79_clk, hw)
++
++/*
++ * The provider registered early. It holds the reference and CPU clocks,
++ * and the platform driver fills in the others.
++ */
++static struct clk_hw_onecell_data *ath79_clk_data;
++
++/* mapped early, and used by both the early and the platform driver clocks */
++static struct ath79_clk_regs ath79_clk_regs;
++
++/* ref * mult / div, or 0 for an unset divider */
++static unsigned long ath79_ref_mul_div(unsigned long ref, u32 mult, u32 div)
++{
++	return div ? div_u64((u64)ref * mult, div) : 0;
++}
++
++/* a fractional PLL: ref / ref_div * (nint + nfrac / frac) / 2^out_div */
++static unsigned long ath79_pll_rate(unsigned long ref, u32 ref_div, u32 nint,
++				    u32 nfrac, u32 frac, u32 out_div)
++{
++	u64 rate;
++
++	if (!ref_div)
++		return 0;
++
++	rate = div_u64((u64)ref * nint, ref_div);
++	rate += div_u64((u64)ref * nfrac, ref_div * frac);
++
++	return rate >> out_div;
++}
++
++static void ar71xx_get_rates(const struct ath79_clk_soc_data *soc,
++			     const struct ath79_clk_regs *regs,
++			     unsigned long ref, unsigned long *rates)
++{
++	unsigned long freq;
++	u32 pll;
++
++	pll = readl(regs->pll + AR71XX_PLL_CPU_CONFIG_REG);
++
++	freq = ref * (FIELD_GET(AR71XX_PLL_FB, pll) + 1);
++	rates[ATH79_OUT_CPU] = freq / (FIELD_GET(AR71XX_CPU_DIV, pll) + 1);
++	rates[ATH79_OUT_DDR] = freq / (FIELD_GET(AR71XX_DDR_DIV, pll) + 1);
++	rates[ATH79_OUT_AHB] = rates[ATH79_OUT_CPU] /
++			       ((FIELD_GET(AR71XX_AHB_DIV, pll) + 1) * 2);
++}
++
++static void ar724x_get_rates(const struct ath79_clk_soc_data *soc,
++			     const struct ath79_clk_regs *regs,
++			     unsigned long ref, unsigned long *rates)
++{
++	u32 pll, mult, div, ddr_div, ahb_div;
++
++	pll = readl(regs->pll + AR724X_PLL_CPU_CONFIG_REG);
++
++	mult = FIELD_GET(AR724X_PLL_FB, pll);
++	div = FIELD_GET(AR724X_PLL_REF_DIV, pll) * 2;
++	ddr_div = FIELD_GET(AR724X_DDR_DIV, pll) + 1;
++	ahb_div = (FIELD_GET(AR724X_AHB_DIV, pll) + 1) * 2;
++
++	rates[ATH79_OUT_CPU] = ath79_ref_mul_div(ref, mult, div);
++	rates[ATH79_OUT_DDR] = ath79_ref_mul_div(ref, mult, div * ddr_div);
++	rates[ATH79_OUT_AHB] = ath79_ref_mul_div(ref, mult, div * ahb_div);
++}
++
++static void ar933x_get_rates(const struct ath79_clk_soc_data *soc,
++			     const struct ath79_clk_regs *regs,
++			     unsigned long ref, unsigned long *rates)
++{
++	u32 ctrl, pll, nint, div, out_div, cpu_div, ddr_div, ahb_div;
++
++	ctrl = readl(regs->pll + AR933X_PLL_CLOCK_CTRL_REG);
++	if (ctrl & AR933X_PLL_CLOCK_CTRL_BYPASS) {
++		rates[ATH79_OUT_CPU] = ref;
++		rates[ATH79_OUT_DDR] = ref;
++		rates[ATH79_OUT_AHB] = ref;
++		return;
 +	}
 +
-+	return (ath79_reset_rr(reg) & bit) ? 40000000 : 25000000;
++	pll = readl(regs->pll + AR933X_PLL_CPU_CONFIG_REG);
++
++	nint = FIELD_GET(AR933X_PLL_CPU_CONFIG_NINT, pll);
++	out_div = FIELD_GET(AR933X_PLL_CPU_CONFIG_OUTDIV, pll);
++	div = FIELD_GET(AR933X_PLL_CPU_CONFIG_REFDIV, pll) << max(out_div, 1U);
++	cpu_div = FIELD_GET(AR933X_PLL_CLOCK_CTRL_CPU_DIV, ctrl) + 1;
++	ddr_div = FIELD_GET(AR933X_PLL_CLOCK_CTRL_DDR_DIV, ctrl) + 1;
++	ahb_div = FIELD_GET(AR933X_PLL_CLOCK_CTRL_AHB_DIV, ctrl) + 1;
++
++	rates[ATH79_OUT_CPU] = ath79_ref_mul_div(ref, nint, div * cpu_div);
++	rates[ATH79_OUT_DDR] = ath79_ref_mul_div(ref, nint, div * ddr_div);
++	rates[ATH79_OUT_AHB] = ath79_ref_mul_div(ref, nint, div * ahb_div);
++}
++
++/* the CPU, DDR and AHB clocks from CPU_DDR_CLOCK_CONTROL */
++static void ath79_clk_ctrl_rates(const struct ath79_clk_soc_data *soc,
++				 u32 ctrl, unsigned long ref,
++				 unsigned long cpu_pll, unsigned long ddr_pll,
++				 unsigned long *rates)
++{
++	const struct ath79_clk_ctrl_sel *sel;
++	unsigned long pll;
++	u32 post_div;
++	int i;
++
++	for (i = 0; i < ATH79_OUT_NUM; i++) {
++		if (ctrl & ATH79_CLK_CTRL_BYPASS(i)) {
++			rates[i] = ref;
++			continue;
++		}
++
++		sel = &soc->sel[i];
++		pll = !!(ctrl & sel->bit) == sel->set_is_cpu_pll ? cpu_pll
++								 : ddr_pll;
++		post_div = (ctrl >> ATH79_CLK_CTRL_POST_DIV_SHIFT(i)) &
++			   ATH79_CLK_CTRL_POST_DIV_MASK;
++		rates[i] = pll / (post_div + 1);
++	}
++}
++
++/* the AR934x DPLLs in the SRIF block, when they drive the CPU or DDR clock */
++static bool ar934x_srif_pll_rate(const struct ath79_clk_regs *regs,
++				 unsigned int dpll1, unsigned int dpll2,
++				 unsigned long ref, unsigned long *rate)
++{
++	u32 pll, out_div;
++
++	if (!regs->srif)
++		return false;
++
++	pll = readl(regs->srif + dpll2);
++	if (!(pll & AR934X_SRIF_DPLL2_LOCAL_PLL))
++		return false;
++
++	out_div = FIELD_GET(AR934X_SRIF_DPLL2_OUTDIV, pll);
++	pll = readl(regs->srif + dpll1);
++	*rate = ath79_pll_rate(ref, FIELD_GET(AR934X_SRIF_DPLL1_REFDIV, pll),
++			       FIELD_GET(AR934X_SRIF_DPLL1_NINT, pll),
++			       FIELD_GET(AR934X_SRIF_DPLL1_NFRAC, pll),
++			       1 << 18, out_div);
++	return true;
++}
++
++/* AR934x, QCA953x and QCA955x */
++static void ar934x_get_rates(const struct ath79_clk_soc_data *soc,
++			     const struct ath79_clk_regs *regs,
++			     unsigned long ref, unsigned long *rates)
++{
++	unsigned long cpu_pll, ddr_pll;
++	u32 pll, ref_div, nint, nfrac, frac, out_div;
++
++	if (!ar934x_srif_pll_rate(regs, AR934X_SRIF_CPU_DPLL1_REG,
++				  AR934X_SRIF_CPU_DPLL2_REG, ref, &cpu_pll)) {
++		pll = readl(regs->pll + AR934X_PLL_CPU_CONFIG_REG);
++		ref_div = FIELD_GET(AR934X_PLL_CPU_CONFIG_REFDIV, pll);
++		nint = FIELD_GET(AR934X_PLL_CPU_CONFIG_NINT, pll);
++		nfrac = FIELD_GET(AR934X_PLL_CPU_CONFIG_NFRAC, pll);
++		frac = 1 << 6;
++		out_div = (pll & soc->cpu_outdiv) >> __ffs(soc->cpu_outdiv);
++
++		/*
++		 * With dithering enabled, the hardware sweeps the fraction
++		 * between MIN and MAX: the one read above is just a sample.
++		 * Use the mean.
++		 */
++		if (soc->has_cpu_dit_frac) {
++			u32 dit = readl(regs->pll + QCA953X_PLL_CPU_DIT_FRAC_REG);
++
++			if (dit & QCA953X_PLL_CPU_DIT_FRAC_EN) {
++				nfrac = FIELD_GET(QCA953X_PLL_CPU_DIT_FRAC_MIN, dit) +
++					FIELD_GET(QCA953X_PLL_CPU_DIT_FRAC_MAX, dit);
++				frac = 2 << 6;
++			}
++		}
++
++		cpu_pll = ath79_pll_rate(ref, ref_div, nint, nfrac, frac,
++					 out_div);
++	}
++
++	if (!ar934x_srif_pll_rate(regs, AR934X_SRIF_DDR_DPLL1_REG,
++				  AR934X_SRIF_DDR_DPLL2_REG, ref, &ddr_pll)) {
++		pll = readl(regs->pll + AR934X_PLL_DDR_CONFIG_REG);
++		ref_div = FIELD_GET(AR934X_PLL_DDR_CONFIG_REFDIV, pll);
++		nint = FIELD_GET(AR934X_PLL_DDR_CONFIG_NINT, pll);
++		nfrac = FIELD_GET(AR934X_PLL_DDR_CONFIG_NFRAC, pll);
++		out_div = FIELD_GET(AR934X_PLL_DDR_CONFIG_OUTDIV, pll);
++		ddr_pll = ath79_pll_rate(ref, ref_div, nint, nfrac, 1 << 10,
++					 out_div);
++	}
++
++	ath79_clk_ctrl_rates(soc, readl(regs->pll + AR934X_PLL_CLK_CTRL_REG),
++			     ref, cpu_pll, ddr_pll, rates);
++}
++
++static unsigned long qca956x_pll_rate(unsigned long ref, u32 config,
++				      u32 config1, u32 refdiv_mask,
++				      u32 outdiv_mask)
++{
++	u32 ref_div, out_div, nint, hfrac, lfrac;
++	u64 rate;
++
++	ref_div = (config & refdiv_mask) >> __ffs(refdiv_mask);
++	out_div = (config & outdiv_mask) >> __ffs(outdiv_mask);
++	nint = FIELD_GET(QCA956X_PLL_CONFIG1_NINT, config1);
++	hfrac = FIELD_GET(QCA956X_PLL_CONFIG1_NFRAC_H, config1);
++	lfrac = FIELD_GET(QCA956X_PLL_CONFIG1_NFRAC_L, config1);
++
++	if (!ref_div)
++		return 0;
++
++	rate = div_u64((u64)ref * nint, ref_div);
++	rate += div_u64((u64)ref * lfrac, (ref_div * 25) << 13);
++	rate += div_u64((u64)ref * hfrac, ref_div << 13);
++
++	return rate >> out_div;
++}
++
++static void qca956x_get_rates(const struct ath79_clk_soc_data *soc,
++			      const struct ath79_clk_regs *regs,
++			      unsigned long ref, unsigned long *rates)
++{
++	unsigned long cpu_pll, ddr_pll;
++
++	cpu_pll = qca956x_pll_rate(ref,
++				   readl(regs->pll + QCA956X_PLL_CPU_CONFIG_REG),
++				   readl(regs->pll + QCA956X_PLL_CPU_CONFIG1_REG),
++				   QCA956X_PLL_CPU_CONFIG_REFDIV,
++				   QCA956X_PLL_CPU_CONFIG_OUTDIV);
++	ddr_pll = qca956x_pll_rate(ref,
++				   readl(regs->pll + QCA956X_PLL_DDR_CONFIG_REG),
++				   readl(regs->pll + QCA956X_PLL_DDR_CONFIG1_REG),
++				   QCA956X_PLL_DDR_CONFIG_REFDIV,
++				   QCA956X_PLL_DDR_CONFIG_OUTDIV);
++
++	ath79_clk_ctrl_rates(soc, readl(regs->pll + QCA956X_PLL_CLK_CTRL_REG),
++			     ref, cpu_pll, ddr_pll, rates);
 +}
 +
 +/*
-+ * The clock code takes the reference clock from the device tree. Many
-+ * AR933x boards leave its rate out and rely on the bootstrap pins, so
-+ * register it from those for them, as the provider of the DT node so that
-+ * its other consumers find it too. Otherwise warn if the device tree
-+ * disagrees with the pins, as a wrong rate leaves every derived clock off,
-+ * the UART baud rate included.
++ * Read back from the registers each time: the bootloader sets the PLLs
++ * up and Linux doesn't change them. A zero divider gives a rate of 0.
 + */
-+static void __init ath79_setup_ref_clk(void)
++static unsigned long ath79_clk_recalc_rate(struct clk_hw *hw,
++					   unsigned long parent_rate)
 +{
-+	struct device_node *np, *ref_np;
-+	unsigned long strap_rate;
-+	struct clk_hw *hw;
-+	bool strapped;
-+	u32 dt_rate;
-+	int ret;
++	struct ath79_clk *clk = to_ath79_clk(hw);
++	unsigned long rates[ATH79_OUT_NUM];
 +
-+	strap_rate = ath79_bootstrap_ref_rate(&strapped);
++	clk->soc->get_rates(clk->soc, &ath79_clk_regs, parent_rate, rates);
 +
-+	for_each_matching_node(np, ath79_pll_ids)
-+		if (of_device_is_available(np))
-+			break;
-+	if (!np)
-+		return;
-+
-+	ref_np = of_parse_phandle(np, "clocks", 0);
-+	of_node_put(np);
-+	if (!ref_np) {
-+		pr_err("ath79: the PLL node has no reference clock\n");
-+		return;
-+	}
-+
-+	if (!of_property_read_u32(ref_np, "clock-frequency", &dt_rate)) {
-+		if (strapped && dt_rate != strap_rate)
-+			pr_warn("ath79: reference clock is %u Hz in the device tree, but the bootstrap pins select %lu Hz\n",
-+				dt_rate, strap_rate);
-+		goto out_put;
-+	}
-+
-+	/* stand in only for a fixed-clock that has no rate */
-+	if (!of_device_is_compatible(ref_np, "fixed-clock") ||
-+	    !of_device_is_available(ref_np))
-+		goto out_put;
-+
-+	hw = clk_hw_register_fixed_rate(NULL, "ref", NULL, 0, strap_rate);
-+	if (IS_ERR(hw)) {
-+		pr_err("ath79: failed to register the reference clock\n");
-+		goto out_put;
-+	}
-+
-+	ret = of_clk_add_hw_provider(ref_np, of_clk_hw_simple_get, hw);
-+	if (ret) {
-+		pr_err("ath79: failed to add the reference clock provider\n");
-+		clk_hw_unregister_fixed_rate(hw);
-+	}
-+
-+out_put:
-+	of_node_put(ref_np);
++	return rates[clk->out];
 +}
 +
- void __init plat_time_init(void)
- {
- 	struct device_node *np;
-@@ -254,6 +359,7 @@ void __init plat_time_init(void)
- 		ath79_reset_wr(AR71XX_RESET_REG_MISC_INT_ENABLE, misc);
- 	}
- 
-+	ath79_setup_ref_clk();
- 	of_clk_init(NULL);
- 
- 	np = of_get_cpu_node(0, NULL);
++static const struct clk_ops ath79_clk_ops = {
++	.recalc_rate = ath79_clk_recalc_rate,
++};
++
++static struct clk_hw *ath79_clk_register(struct device *dev,
++					 const struct ath79_clk_soc_data *soc,
++					 const char *name, unsigned int out,
++					 const struct clk_hw *parent)
++{
++	struct clk_init_data init = {
++		.name = name,
++		.ops = &ath79_clk_ops,
++		.parent_hws = &parent,
++		.num_parents = 1,
++	};
++	struct ath79_clk *clk;
++	int ret;
++
++	clk = devm_kzalloc_obj(dev, *clk);
++	if (!clk)
++		return ERR_PTR(-ENOMEM);
++
++	clk->soc = soc;
++	clk->out = out;
++	clk->hw.init = &init;
++
++	ret = devm_clk_hw_register(dev, &clk->hw);
++	if (ret)
++		return ERR_PTR(ret);
++
++	return &clk->hw;
++}
++
++static int ath79_pcie_pll_wait(struct ath79_pcie_pll *pll)
++{
++	u32 t;
++
++	return readl_poll_timeout(pll->reg, t, !(t & pll->updating), 10, 1000);
++}
++
++static int ath79_pcie_pll_is_prepared(struct clk_hw *hw)
++{
++	struct ath79_pcie_pll *pll = to_ath79_pcie_pll(hw);
++
++	return !(readl(pll->reg) & (pll->pwd | pll->bypass | pll->updating));
++}
++
++static int ath79_pcie_pll_prepare(struct clk_hw *hw)
++{
++	struct ath79_pcie_pll *pll = to_ath79_pcie_pll(hw);
++	u32 orig, t;
++	int ret;
++
++	/*
++	 * Every write freezes the high speed clocks for about 60 us, so
++	 * leave a PLL that the bootloader already started alone.
++	 */
++	if (ath79_pcie_pll_is_prepared(hw))
++		return 0;
++
++	orig = readl(pll->reg);
++	t = orig & ~pll->pwd;
++	writel(t, pll->reg);
++	ret = ath79_pcie_pll_wait(pll);
++	if (ret)
++		goto err_restore;
++
++	writel(t & ~pll->bypass, pll->reg);
++	ret = ath79_pcie_pll_wait(pll);
++	if (ret)
++		goto err_restore;
++
++	return 0;
++
++err_restore:
++	/* the core doesn't unprepare after a failed prepare */
++	writel(orig, pll->reg);
++	ath79_pcie_pll_wait(pll);
++	return ret;
++}
++
++static void ath79_pcie_pll_unprepare(struct clk_hw *hw)
++{
++	struct ath79_pcie_pll *pll = to_ath79_pcie_pll(hw);
++	u32 t;
++
++	t = readl(pll->reg) | pll->bypass;
++	writel(t, pll->reg);
++	if (ath79_pcie_pll_wait(pll))
++		return;
++
++	writel(t | pll->pwd, pll->reg);
++	ath79_pcie_pll_wait(pll);
++}
++
++/*
++ * The PCIe reference clock is 100 MHz by the PCIe specification, and the
++ * PLL dividers are fixed for each SoC.
++ */
++static unsigned long ath79_pcie_pll_recalc_rate(struct clk_hw *hw,
++						unsigned long parent_rate)
++{
++	return ATH79_PCIE_CLK_RATE;
++}
++
++static const struct clk_ops ath79_pcie_pll_ops = {
++	.recalc_rate = ath79_pcie_pll_recalc_rate,
++	.prepare = ath79_pcie_pll_prepare,
++	.unprepare = ath79_pcie_pll_unprepare,
++	.is_prepared = ath79_pcie_pll_is_prepared,
++};
++
++static struct clk_hw *ath79_pcie_pll_register(struct device *dev,
++					      void __iomem *base,
++					      const struct ath79_pcie_pll_desc *desc,
++					      const struct clk_hw *parent)
++{
++	struct clk_init_data init = {
++		.name = "pcie",
++		.ops = &ath79_pcie_pll_ops,
++		.parent_hws = &parent,
++		.num_parents = 1,
++		/*
++		 * The PCI host drivers (pci-ar71xx, pci-ar724x) don't take
++		 * this clock. Unpreparing it as unused would power the PLL
++		 * down under them.
++		 */
++		.flags = CLK_IGNORE_UNUSED,
++	};
++	struct ath79_pcie_pll *pll;
++	int ret;
++
++	pll = devm_kzalloc_obj(dev, *pll);
++	if (!pll)
++		return ERR_PTR(-ENOMEM);
++
++	pll->reg = base + desc->reg;
++	pll->pwd = desc->pwd;
++	pll->bypass = desc->bypass;
++	pll->updating = desc->updating;
++	pll->hw.init = &init;
++
++	ret = devm_clk_hw_register(dev, &pll->hw);
++	if (ret)
++		return ERR_PTR(ret);
++
++	return &pll->hw;
++}
++
++/* AR724x holds the PLL in reset instead of powering it down */
++static const struct ath79_pcie_pll_desc ar724x_pcie_pll = {
++	.reg = AR724X_PLL_PCIE_CONFIG_REG,
++	.pwd = AR724X_PLL_PCIE_CONFIG_PLL_RESET,
++	.bypass = AR724X_PLL_PCIE_CONFIG_PLL_BYPASS,
++	.updating = AR724X_PLL_PCIE_CONFIG_UPDATING,
++};
++
++#define AR934X_PCIE_PLL(_reg)					\
++	{							\
++		.reg = (_reg),					\
++		.pwd = AR934X_PLL_PCIE_CONFIG_PLL_PWD,		\
++		.bypass = AR934X_PLL_PCIE_CONFIG_PLL_BYPASS,	\
++		.updating = AR934X_PLL_PCIE_CONFIG_UPDATING,	\
++	}
++
++static const struct ath79_pcie_pll_desc ar934x_pcie_pll =
++	AR934X_PCIE_PLL(AR934X_PLL_PCIE_CONFIG_REG);
++static const struct ath79_pcie_pll_desc qca955x_pcie_pll =
++	AR934X_PCIE_PLL(QCA955X_PLL_PCIE_CONFIG_REG);
++static const struct ath79_pcie_pll_desc qca956x_pcie_pll =
++	AR934X_PCIE_PLL(QCA956X_PLL_PCIE_CONFIG_REG);
++
++static const struct ath79_clk_soc_data ar7100_clk_data = {
++	.get_rates = ar71xx_get_rates,
++};
++
++static const struct ath79_clk_soc_data ar7240_clk_data = {
++	.get_rates = ar724x_get_rates,
++	.pcie = &ar724x_pcie_pll,
++};
++
++/* AR913x is an AR724x without PCIe */
++static const struct ath79_clk_soc_data ar9130_clk_data = {
++	.get_rates = ar724x_get_rates,
++};
++
++static const struct ath79_clk_soc_data ar9330_clk_data = {
++	.get_rates = ar933x_get_rates,
++};
++
++static const struct ath79_clk_soc_data ar9340_clk_data = {
++	.get_rates = ar934x_get_rates,
++	.cpu_outdiv = AR934X_PLL_CPU_CONFIG_OUTDIV,
++	.sel = {
++		[ATH79_OUT_CPU] = { BIT(20), true },
++		[ATH79_OUT_DDR] = { BIT(21), false },
++		[ATH79_OUT_AHB] = { BIT(24), false },
++	},
++	.pcie = &ar934x_pcie_pll,
++	.has_srif = true,
++	.has_switch_clk = true,
++};
++
++static const struct ath79_clk_soc_data qca9530_clk_data = {
++	.get_rates = ar934x_get_rates,
++	.cpu_outdiv = QCA953X_PLL_CPU_CONFIG_OUTDIV,
++	.has_cpu_dit_frac = true,
++	.sel = {
++		[ATH79_OUT_CPU] = { BIT(20), true },
++		[ATH79_OUT_DDR] = { BIT(21), false },
++		[ATH79_OUT_AHB] = { BIT(24), false },
++	},
++	.pcie = &ar934x_pcie_pll,
++};
++
++static const struct ath79_clk_soc_data qca9550_clk_data = {
++	.get_rates = ar934x_get_rates,
++	.cpu_outdiv = AR934X_PLL_CPU_CONFIG_OUTDIV,
++	.sel = {
++		[ATH79_OUT_CPU] = { BIT(20), false },
++		[ATH79_OUT_DDR] = { BIT(21), true },
++		[ATH79_OUT_AHB] = { BIT(24), false },
++	},
++	.pcie = &qca955x_pcie_pll,
++};
++
++static const struct ath79_clk_soc_data qca9560_clk_data = {
++	.get_rates = qca956x_get_rates,
++	.sel = {
++		[ATH79_OUT_CPU] = { BIT(21), false },
++		[ATH79_OUT_DDR] = { BIT(20), true },
++		[ATH79_OUT_AHB] = { BIT(24), false },
++	},
++	.pcie = &qca956x_pcie_pll,
++};
++
++static const struct of_device_id ath79_clk_of_match[] = {
++	{ .compatible = "qca,ar7100-pll", .data = &ar7100_clk_data },
++	{ .compatible = "qca,ar7240-pll", .data = &ar7240_clk_data },
++	{ .compatible = "qca,ar9130-pll", .data = &ar9130_clk_data },
++	{ .compatible = "qca,ar9330-pll", .data = &ar9330_clk_data },
++	{ .compatible = "qca,ar9340-pll", .data = &ar9340_clk_data },
++	{ .compatible = "qca,qca9530-pll", .data = &qca9530_clk_data },
++	{ .compatible = "qca,qca9550-pll", .data = &qca9550_clk_data },
++	{ .compatible = "qca,qca9560-pll", .data = &qca9560_clk_data },
++	{ /* sentinel */ }
++};
++
++static struct ath79_clk ath79_cpu_clk = { .out = ATH79_OUT_CPU };
++
++static void __init ath79_clk_early_init(struct device_node *np)
++{
++	const struct ath79_clk_soc_data *soc;
++	struct clk_init_data init = {
++		.name = "cpu",
++		.ops = &ath79_clk_ops,
++		.num_parents = 1,
++	};
++	struct clk_hw *ref;
++	int ret, i;
++
++	soc = of_match_node(ath79_clk_of_match, np)->data;
++
++	ath79_clk_regs.pll = of_iomap(np, 0);
++	if (!ath79_clk_regs.pll) {
++		pr_err("%pOF: can't map the PLL registers\n", np);
++		return;
++	}
++
++	if (soc->has_srif) {
++		ath79_clk_regs.srif = ioremap(AR934X_SRIF_BASE,
++					      AR934X_SRIF_SIZE);
++		if (!ath79_clk_regs.srif) {
++			pr_err("%pOF: can't map the SRIF registers\n", np);
++			goto err_unmap;
++		}
++	}
++
++	ath79_clk_data = kzalloc_flex(*ath79_clk_data, hws, ATH79_CLK_NUM);
++	if (!ath79_clk_data)
++		goto err_unmap;
++
++	ath79_clk_data->num = ATH79_CLK_NUM;
++	for (i = 0; i < ATH79_CLK_NUM; i++)
++		ath79_clk_data->hws[i] = ERR_PTR(-EPROBE_DEFER);
++
++	/*
++	 * The board's crystal, passed through for the users of
++	 * ATH79_CLK_REF. When the device tree leaves its rate out, the arch
++	 * code registers it from the bootstrap pins.
++	 */
++	ref = clk_hw_register_fixed_factor_fwname(NULL, np, "pll_ref", "ref",
++						  0, 1, 1);
++	if (IS_ERR(ref)) {
++		pr_err("%pOF: failed to register the reference clock: %pe\n",
++		       np, ref);
++		goto err_free_data;
++	}
++
++	ath79_cpu_clk.soc = soc;
++	ath79_cpu_clk.hw.init = &init;
++	init.parent_hws = (const struct clk_hw *[]){ ref };
++	ret = of_clk_hw_register(np, &ath79_cpu_clk.hw);
++	if (ret) {
++		pr_err("%pOF: failed to register the CPU clock: %pe\n", np,
++		       ERR_PTR(ret));
++		goto err_unregister_ref;
++	}
++
++	ath79_clk_data->hws[ATH79_CLK_REF] = ref;
++	ath79_clk_data->hws[ATH79_CLK_CPU] = &ath79_cpu_clk.hw;
++
++	ret = of_clk_add_hw_provider(np, of_clk_hw_onecell_get, ath79_clk_data);
++	if (ret) {
++		pr_err("%pOF: failed to add the clock provider: %pe\n", np,
++		       ERR_PTR(ret));
++		clk_hw_unregister(&ath79_cpu_clk.hw);
++		goto err_unregister_ref;
++	}
++
++	return;
++
++err_unregister_ref:
++	clk_hw_unregister_fixed_factor(ref);
++err_free_data:
++	kfree(ath79_clk_data);
++	ath79_clk_data = NULL;
++err_unmap:
++	if (ath79_clk_regs.srif)
++		iounmap(ath79_clk_regs.srif);
++	iounmap(ath79_clk_regs.pll);
++	ath79_clk_regs.srif = NULL;
++	ath79_clk_regs.pll = NULL;
++}
++
++CLK_OF_DECLARE_DRIVER(ar7100_clk, "qca,ar7100-pll", ath79_clk_early_init);
++CLK_OF_DECLARE_DRIVER(ar7240_clk, "qca,ar7240-pll", ath79_clk_early_init);
++CLK_OF_DECLARE_DRIVER(ar9130_clk, "qca,ar9130-pll", ath79_clk_early_init);
++CLK_OF_DECLARE_DRIVER(ar9330_clk, "qca,ar9330-pll", ath79_clk_early_init);
++CLK_OF_DECLARE_DRIVER(ar9340_clk, "qca,ar9340-pll", ath79_clk_early_init);
++CLK_OF_DECLARE_DRIVER(qca9530_clk, "qca,qca9530-pll", ath79_clk_early_init);
++CLK_OF_DECLARE_DRIVER(qca9550_clk, "qca,qca9550-pll", ath79_clk_early_init);
++CLK_OF_DECLARE_DRIVER(qca9560_clk, "qca,qca9560-pll", ath79_clk_early_init);
++
++static int ath79_clk_probe(struct platform_device *pdev)
++{
++	struct clk_hw *hws[ATH79_CLK_NUM];
++	const struct ath79_clk_soc_data *soc;
++	struct device *dev = &pdev->dev;
++	struct clk_hw *ref;
++	int ret, i;
++
++	if (!ath79_clk_data)
++		return dev_err_probe(dev, -ENODEV,
++				     "the early clock setup failed\n");
++
++	soc = device_get_match_data(dev);
++	ref = ath79_clk_data->hws[ATH79_CLK_REF];
++
++	hws[ATH79_CLK_REF] = ref;
++	hws[ATH79_CLK_CPU] = ath79_clk_data->hws[ATH79_CLK_CPU];
++	hws[ATH79_CLK_DDR] = ath79_clk_register(dev, soc, "ddr",
++						ATH79_OUT_DDR, ref);
++	hws[ATH79_CLK_AHB] = ath79_clk_register(dev, soc, "ahb",
++						ATH79_OUT_AHB, ref);
++	hws[ATH79_CLK_MDIO] = ref;
++	hws[ATH79_CLK_UART1] = ref;
++	hws[ATH79_CLK_PCIE] = ERR_PTR(-ENOENT);
++
++	if (soc->has_switch_clk) {
++		u32 ctrl = readl(ath79_clk_regs.pll +
++				 AR934X_PLL_SWITCH_CLOCK_CONTROL_REG);
++
++		if (ctrl & AR934X_PLL_SWITCH_CLOCK_CONTROL_MDIO_CLK_SEL)
++			hws[ATH79_CLK_MDIO] =
++				devm_clk_hw_register_fixed_rate(dev, "mdio",
++								NULL, 0,
++								ATH79_SWITCH_CLK_RATE);
++
++		if (ctrl & AR934X_PLL_SWITCH_CLOCK_CONTROL_UART1_CLK_SEL)
++			hws[ATH79_CLK_UART1] =
++				devm_clk_hw_register_fixed_rate(dev, "uart1",
++								NULL, 0,
++								ATH79_SWITCH_CLK_RATE);
++	}
++
++	if (soc->pcie)
++		hws[ATH79_CLK_PCIE] = ath79_pcie_pll_register(dev,
++							      ath79_clk_regs.pll,
++							      soc->pcie, ref);
++
++	for (i = 0; i < ATH79_CLK_NUM; i++) {
++		if (IS_ERR(hws[i]) && PTR_ERR(hws[i]) != -ENOENT)
++			return dev_err_probe(dev, PTR_ERR(hws[i]),
++					     "failed to register clock %d\n", i);
++	}
++
++	/*
++	 * Hand the clocks to the provider registered early. Take it down
++	 * while filling it in, so that no lookup sees the array half done,
++	 * and registering it again reparents any orphan of the new clocks.
++	 * The driver can't be unbound.
++	 */
++	of_clk_del_provider(dev->of_node);
++	for (i = 0; i < ATH79_CLK_NUM; i++)
++		ath79_clk_data->hws[i] = hws[i];
++
++	ret = of_clk_add_hw_provider(dev->of_node, of_clk_hw_onecell_get,
++				     ath79_clk_data);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to add the clock provider\n");
++
++	return 0;
++}
++
++static struct platform_driver ath79_clk_driver = {
++	.probe = ath79_clk_probe,
++	.driver = {
++		.name = "ath79-clk",
++		.of_match_table = ath79_clk_of_match,
++		.suppress_bind_attrs = true,
++	},
++};
++
++/*
++ * Register early, so that the DDR and AHB clocks are there before the
++ * device_initcall drivers that use them probe.
++ */
++static int __init ath79_clk_driver_init(void)
++{
++	return platform_driver_register(&ath79_clk_driver);
++}
++arch_initcall(ath79_clk_driver_init);
 -- 
 2.56.1
 
