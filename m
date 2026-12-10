@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796903562;
-	b=kSNMKGJuJ+9FEqIK4zs+YQdF/sZ962zmnqfr8lYFMMpYCxGblMQaJLlnO+Ul3aNLiMml
-	 k2JDigGZhWzoLky8f1i2Pn53IWYRF5TRB5AS+T7CKuPim+lDrQcrQiLInRev901Hlsr4c
-	 OcDUyZHog/AylUBDgit0nB+AMVfZgIpe7dh5GG1D0fExvN2EECJ5o9v/ivY4ojlNfiKyi
-	 cTDfSxU/ekCSMBYbIHmipnRTaESQGYZrp+7BtjWMcmOqC+clDbN4mmAW0CfnvwEG4OfTp
-	 3JsbPkr79oNg6nTkDy0F4c6ndZDXVx86TyGGemrcN+Wko/5EXgrWfOgxxkH96FfLQPg==
+	t=1796903580;
+	b=KNdSfaPuOgTKDvnxs+XtHi54PzvzT5uJJ9m4E1naRl2zEfbXiyxlKhJmh35orlwmODce
+	 pKFHce9XwOnC7Eerlyls7A/QyaPOIKJINKf83zkjC+6oUTnaFWsDIdNL9/ZtWl5S/uULJ
+	 xeBXDcfI0f5oooRXcqPKVOeVAiU1hdwgCkYdG6y8zJshCDCfFla1zrF/23aIsausRETQq
+	 sHzPOeyK2qfnYEdCoE3fB363xCucXtnL2lpbCol9q+j46hMKzvmMJ+rlTLSu3HNk7O757
+	 v6iwWnw5k7b3jdAh/hs23AzNEQ86X4H6ygQuoBDdmIVOKqkoVDSLHoS4CkMBeEZKOOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796903562;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ndXtJ4Cz0xg43D51pK95KRjr24tHrcpOeZgwKhsclqA=;
-	b=jZiwmAwwueR6syZuaBwGcU59pDsTQgwDYhr+ZypW+nBeqmLCSoMFhzXPN9TA/LGCI8mB
-	 P8RsE/8ZhzOefPlftYRHRNcQ6APiVk+6zj4tq47JQtGy/5W2V3sDGCuWneBhVStG+T6mI
-	 BNXXls2JGB4TuCVqTHR8xaJH9Kx2hrvLHWEeIImyTxPJTtXm8yLZj52x8EKAXjmR+lj1+
-	 oA2N9YfnQ8N9eXfRyKBEEvDdQhoVNS1xXXgc4fCGFX543MizcmLqWEqydr851lWG8A6Yv
-	 aXLCfHRsWO+pgCu9crnm5xMtLA5sLoGrZJbKW1NU23FzWdZALS5fV354IEAGi8tnX5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903580;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Debian-User;
+	bh=qu5HYP9e2neEOoMW3Qgc1Scv+NW3y8dXnW37medkZBw=;
+	b=0lcaUjMapjFaf1NggXnm2gea3WpqJLL5sk679BTvVVw4OjhGuXDzrpy7nOID9uAi0M8/
+	 J1Y9VqNZsKBiO32gabS3gVtsdKUzhtABYUyBO8RBteMIzcE685ouRWs6dyEp1WleSdiOB
+	 ctspJ9bgWzi46hsT+n9VjiYVNP7SeHGZtlA8UmKZ5JJY1mdFwXPnrmgVYkckSpIV+1MNi
+	 g1zQGlQcgo4UOMIPqSr8z7GgifakMYaoViTz34yTypyFc2gyn3IRwAFe52SPI5HYAu5/R
+	 3VVDP+t4RBayWPFYHwOhixmF38aWaFxguvlE1xm1kFFGewj20yoKQoxM5TN5Iu27uwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmfo05XR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=debian.org;
+	spf=pass smtp.mailfrom=debian.org;
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=G20md3MR;
+	arc=none smtp.remote-ip=82.195.75.108
+Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14B9606A31D;
-	Thu, 10 Dec 2026 11:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B790606A31A;
+	Thu, 10 Dec 2026 11:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B790606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qmfo05XR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21271F0092B;
-	Thu, 10 Dec 2026 11:52:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796903561;
-	bh=ndXtJ4Cz0xg43D51pK95KRjr24tHrcpOeZgwKhsclqA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Qmfo05XRQ6AxJ9M2KA6PnMzBM4XcsnneU9SGqFqdWI/Psey3cxkgpvkKGFkaW/oN7
-	 xMdYwzLwCR5mmKm6j8JhLxkDUqpyEvQEUza8GaaYv+J5e0MotIUq9VnsacmmJ0K6rV
-	 I/jC3ArAEOmN/YYnUXYjmScFw6Gi34JaQsfYNjthrmjR/bAaSHUOEoOk4RG27fzqNa
-	 IhSjjdGq5p8N6Z5+pG2UId+llhkL7tq31+6svM0aP4Lzatwc+CYZBqyGKkpWTMwkmZ
-	 e8VnjFyTstCus00HKQ4PptBWdZhDvakYsQN0eFf0HY3MDarPefzurE4Geh8jw2N1ra
-	 kD7Pltfv4ilBQ==
-Subject: Re: [PATCH net v2 2/3] net: fec: ptp: guard PTP register accesses
- when PTP clock is disabled
-From: netdev-bot+sashiko@kernel.org
-To: shunsheng1218@gmail.com
-Cc: wei.fang@nxp.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, frank.li@nxp.com,
- shenwei.wang@nxp.com, richardcochran@gmail.com, imx@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 11:52:40 +0000
-Message-ID: <179690356036.3148.13891591782729937713@kernel.org>
-In-Reply-To: <20261207114906.2893788-3-shunsheng1218@gmail.com>
-References: <20261207114906.2893788-3-shunsheng1218@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=G20md3MR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
+	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
+	:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=qu5HYP9e2neEOoMW3Qgc1Scv+NW3y8dXnW37medkZBw=; b=G20md3MRayGQawaZjsejYfMRH3
+	f9qaPB8TlS9T7rdFOkg776f48cDWr4FWOVGHRJQYCogv2QBy4kNbvAmYyMkGFPxddsvruKzy/cvAf
+	yeW1G9+7hi4Koq3g7PMK+0LNDvSB7a+z32eApintFIOW4F/7ykn44gxYcKWNNvZi0a3Mz3h3P3F0s
+	L8IL5FUz+KG37dgPBaHYj99QFMWzGebMM+OKMlMxIldNaRzTJS/04xd4TyE6KUOiprCX4ZKVWTFWU
+	D/qx4SZKDD6wfz/XDY9cKVtPfU34483CjC2zKi6q7NSXOP9+/veb4Li4blFoSlvJMbclKteZAcHe5
+	8+bAwvyQ==;
+Received: from authenticated-user
+	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.96)
+	(envelope-from <emfox@debian.org>)
+	id 1xbchf-000Vkc-0m;
+	Thu, 10 Dec 2026 11:52:52 +0000
+From: Emfox Zhou <emfox@debian.org>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>
+Cc: Daniel Palmer <daniel@thingy.jp>,
+	Romain Perier <romain.perier@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-watchdog@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] watchdog: mstar: msc313e: add the M7642
+Date: Thu, 10 Dec 2026 19:52:34 +0800
+Message-ID: <20261210115236.7-1-emfox@debian.org>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,290 +74,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Debian-User: emfox
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+v1 added a second driver for the M7642 watchdog.  Daniel pointed out that
+it is the same block the MSC313e already uses, so v2 adds a compatible to
+that driver instead.  The second patch has the register comparison and the
+three things the M7642 needs on top of the existing driver.
 
-Critical: 0 · High: 0 · Medium: 3 (2) · Low: 1
+Tested on the FFALCON 65S535D Pro (M7642, arm64) with 7.4-rc6: the driver
+probes, wdctl reports a 30 second timeout, and opening /dev/watchdog
+without feeding it reset the board about 30 seconds later.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Signed-off-by: Emfox Zhou <emfox@debian.org>
 
-- [Medium] This patch has Cc: stable@vger.kernel.org and five Fixes:
-  tags.
-- [Medium] fec_ptp_pps_disable() now returns before
-  hrtimer_cancel(&fep->perout_timer): it returns -EOPNOTSUPP when…
-- [Medium] When !fep->ptp_clk_on, fec_pps_interrupt() now returns
-  IRQ_NONE immediately (lines 730-734) and never acknowledges…
-- [Low] Besides the clock-gating guards named in the subject, the patch
-  makes an unrelated functional change: fec_ptp_pps_disable() now…
+---
+ .../bindings/watchdog/mstar,msc313e-wdt.yaml | 1 +
+ drivers/watchdog/Kconfig                     | 1 +
+ drivers/watchdog/msc313e_wdt.c               | 9 +++++++++
+ 3 files changed, 11 insertions(+)
 
-Pre-existing issues:
-- [Medium] At this commit, fec_ptp_enable() sets fep->reload_period =
-  PPS_OUPUT_RELOAD_PERIOD (line 565) for every PTP_CLK_REQ_PPS request,…
-- [Medium] This problem wasn't introduced by this patch, but: PEROUT
-  programming in fec_ptp_pps_perout() only re-checks ptp_clk_on under…
+Emfox Zhou (2):
+  dt-bindings: watchdog: mstar,msc313e-wdt: add the M7642
+  watchdog: msc313e: add support for the M7642
 
---
+Changes in v2:
+ - rewritten as M7642 support in msc313e_wdt.c instead of a second driver
+ - the Kconfig dependency, nowayout and the identity strings as in the patch
 
-net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+Link: https://lore.kernel.org/all/20261210085155.7-1-emfox@debian.org/
 
-This patch adds checks of fep->ptp_clk_on, taken under fep->tmreg_lock, to
-fec_ptp_adjfine(), fec_ptp_enable_pps(), fec_ptp_pps_perout(),
-fec_ptp_pps_disable() and fec_pps_interrupt(). The goal is to avoid PTP
-register access while the PTP clock is gated. It also makes
-fec_ptp_pps_disable() return -EBUSY while PPS is running, and
-fec_ptp_enable() now propagates that return value.
-
-Link: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com/
-
-> Cc: stable@vger.kernel.org
-
-[Severity: Medium]
-Will stable trees pick up the prerequisite patch "net: fec: ptp: replace
-ptp_clk_mutex with tmreg_lock" along with this one?
-
-The prerequisite has neither Cc: stable nor a Fixes: tag. The dependency is
-only recorded in the note below the --- line, and git drops that note.
-
-None of the hunks here touch code that the prerequisite changes. So this
-patch applies and builds cleanly on a stable tree without it.
-
-In such a tree, fec_enet_clk_enable() still gates clk_ptp under
-ptp_clk_mutex, and only clears ptp_clk_on after that. The new checks in
-fec_pps_interrupt() and in the hrtimer path of fec_ptp_pps_perout() are
-taken under tmreg_lock, so they don't serialize with that writer. They can
-still see ptp_clk_on == true after the PTP clock has been gated.
-
-Could the prerequisite get Cc: stable as well, or could this patch's
-Cc: stable line carry a "# depends on" annotation?
-
-> diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-> index 860f4b6955229..5b5a22804b2e2 100644
-> --- a/drivers/net/ethernet/freescale/fec_ptp.c
-> +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-> @@ -128,6 +128,11 @@ static int fec_ptp_enable_pps(struct fec_enet_private *fep, uint enable)
->  
->  	spin_lock_irqsave(&fep->tmreg_lock, flags);
->  
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +
->  	if (fep->perout_enable) {
->  		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
->  		dev_err(&fep->pdev->dev, "PEROUT is running");
-
-[Severity: Medium]
-This is a pre-existing issue, and this patch adds another way for a PPS
-request to be rejected. fec_ptp_enable() overwrites reload_period before it
-calls this function, without holding tmreg_lock and before any of the
-checks:
-
-drivers/net/ethernet/freescale/fec_ptp.c:fec_ptp_enable() {
-	if (rq->type == PTP_CLK_REQ_PPS) {
-		fep->reload_period = PPS_OUPUT_RELOAD_PERIOD;
-
-		ret = fec_ptp_enable_pps(fep, on);
-    ...
-}
-
-Can a rejected PPS request still change the half-period of a running
-PEROUT to 1s? That covers the perout_enable case and, now, the
-!ptp_clk_on case. fec_pps_interrupt() uses fep->reload_period to compute
-next_counter.
-
-This looks like it is fixed later in the same series by "net: fec: ptp: do
-not overwrite reload_period when PEROUT is active". That patch moves the
-assignment into the enable branch of fec_ptp_enable_pps(), under tmreg_lock
-and after the checks.
-
-[ ... ]
-
-> @@ -499,9 +514,28 @@ static int fec_ptp_pps_disable(struct fec_enet_private *fep, uint channel)
->  {
->  	unsigned long flags;
->  
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EOPNOTSUPP;
-> +	}
-> +	if (fep->pps_enable) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return -EBUSY;
-> +	}
-> +	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +
->  	hrtimer_cancel(&fep->perout_timer);
-
-[Severity: Medium]
-With these early returns, a PEROUT disable no longer cancels a pending
-perout_timer. Could a PEROUT that the user disabled still start later?
-
-fec_ptp_enable() (PEROUT on, start more than FEC_PTP_MAX_NSEC_COUNTER away)
-    fep->perout_enable = true;
-    hrtimer_start(&fep->perout_timer, timeout, HRTIMER_MODE_REL);
-
-ifdown
-fec_enet_close()->fec_enet_clk_enable(ndev, false)
-    fep->ptp_clk_on = false;     /* perout_timer is left pending */
-
-PEROUT disable request
-fec_ptp_enable()->fec_ptp_pps_disable()
-    !fep->ptp_clk_on -> return -EOPNOTSUPP, timer not cancelled
-
-ifup
-    fep->ptp_clk_on = true;
-
-timer fires
-fec_ptp_pps_perout_handler()->fec_ptp_pps_perout()
-    passes the ptp_clk_on check, writes FEC_TCCR, FEC_ATIME_CTRL, FEC_TCSR
-
-While the timer is still pending, the compare channel has not been armed
-yet. The disable could therefore be completed in software with no MMIO.
-
-Would it work to always call hrtimer_cancel(), and skip only the FEC_TCSR
-write when the clock is off?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the -EBUSY return placed
-before hrtimer_cancel() interacts with an existing race on the shared
-channel.
-
-fec_ptp_enable() sets perout_enable and then drops tmreg_lock before it
-calls hrtimer_start() or fec_ptp_pps_perout(). The sysfs period_store() and
-pps_enable_store() handlers call ops->enable() without ptp->pincfg_mux. They
-can run concurrently with each other and with the ioctl path.
-
-One possible interleaving:
-
-thread A (sysfs PEROUT enable)
-fec_ptp_enable()
-    fep->perout_enable = true;
-    spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-
-thread B (ioctl PEROUT disable)
-fec_ptp_pps_disable()
-    hrtimer_cancel() finds nothing pending
-    fep->perout_enable = false;
-    writel(0, fep->hwp + FEC_TCSR(channel));
-
-thread C (PPS enable)
-fec_ptp_enable_pps(fep, 1) succeeds
-
-thread A
-    hrtimer_start(&fep->perout_timer, timeout, HRTIMER_MODE_REL);
-
->From then on, every PEROUT disable returns -EBUSY before it reaches
-hrtimer_cancel(). fec_ptp_pps_perout() only re-checks ptp_clk_on, not
-perout_enable or pps_enable.
-
-When the stray timer fires, can it switch the running PPS channel into
-toggle mode?
-
-The notes below the --- line already list pre-existing PEROUT enable/disable
-races as out of scope. It's mentioned here because the new -EBUSY placement
-removes the only way to cancel the stray timer while PPS is running.
-
-[ ... ]
-
-> @@ -615,7 +649,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
->  				return fec_ptp_pps_perout(fep);
->  			}
->  		} else {
-> -			fec_ptp_pps_disable(fep, fep->pps_channel);
-> +			return fec_ptp_pps_disable(fep, fep->pps_channel);
->  		}
-
-[Severity: Low]
-This isn't a bug, but two things are a separate fix for the shared-channel
-issue from c0a1f3d7e128, and the subject line doesn't mention them:
-
-  - fec_ptp_pps_disable() now returns -EBUSY while PPS is running.
-  - fec_ptp_enable() now passes that error back to userspace.
-
-A PEROUT disable request (ioctl with a zero period, or the sysfs period
-file) that used to return 0 now returns -EBUSY whenever PPS is on.
-
-Could this go in its own patch, so it can be picked for stable or reverted
-separately from the clock-gating guards?
-
-> @@ -687,9 +721,17 @@ static irqreturn_t fec_pps_interrupt(int irq, void *dev_id)
->  {
->  	struct net_device *ndev = dev_id;
->  	struct fec_enet_private *fep = netdev_priv(ndev);
-> -	u32 val;
->  	u8 channel = fep->pps_channel;
->  	struct ptp_clock_event event;
-> +	unsigned long flags;
-> +	bool pps_enable;
-> +	u32 val;
-> +
-> +	spin_lock_irqsave(&fep->tmreg_lock, flags);
-> +	if (!fep->ptp_clk_on) {
-> +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-> +		return IRQ_NONE;
-> +	}
-
-[Severity: Medium]
-If FEC_TCSR[TF] is latched while ptp_clk_on is false, nothing acknowledges
-it. Can this become an interrupt storm on a level-triggered line?
-
-On close and suspend, fec_stop() calls fec_ptp_restore_state(). That
-re-arms PPS with TIE set just before the clocks are gated:
-
-drivers/net/ethernet/freescale/fec_ptp.c:fec_ptp_restore_state() {
-    ...
-	if (fep->ptp_saved_state.pps_enable) {
-		/* Re-enable PPS */
-		fec_ptp_enable_pps(fep, 1);
-	}
-}
-
-On multi-queue parts, an armed PEROUT channel also survives
-fec_ctrl_reset().
-
-fec_enet_clk_enable(ndev, false) then clears the flag before it stops the
-clock. It doesn't mask TIE or call disable_irq()/synchronize_irq():
-
-drivers/net/ethernet/freescale/fec_main.c:fec_enet_clk_enable() {
-    ...
-		if (fep->clk_ptp) {
-			spin_lock_irqsave(&fep->tmreg_lock, flags);
-			fep->ptp_clk_on = false;
-			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-
-			clk_disable_unprepare(fep->clk_ptp);
-		}
-    ...
-}
-
-Two cases leave TF set with no way for this handler to clear it:
-
-  - a compare event fires in that window;
-  - the handler runs late, after the flag is cleared. One example is a
-    forced-threaded handler on PREEMPT_RT that blocks on tmreg_lock.
-
-On i.MX8MQ the PPS interrupt is IRQ_TYPE_LEVEL_HIGH. fec_ptp_init()
-requests it non-shared, with flags 0.
-
-Would the spurious IRQ detector then report "nobody cared" and disable the
-line? PPS and PEROUT would stay dead after the next ifup.
-
-Before this patch, a handler running in that window would still have acked
-TF. Would masking the channel interrupt, or disabling the IRQ, before
-gating the clock avoid this?
-
->  
->  	val = readl(fep->hwp + FEC_TCSR(channel));
->  	if (val & FEC_T_TF_MASK) {
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207114906.2893788-1-shunsheng1218%40gmail.com
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
