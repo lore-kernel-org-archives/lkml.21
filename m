@@ -1,74 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918575;
-	b=SHtDGOQ4UP5TiTtRP4m6vDm3Wh+B37sUqsl5qfgLXK4UkdooBVPco8SwWlvLbKGwu0hw
-	 jEkuQ1G85VT+2FCA1qFaWMyixG1RjLUMZmBqCuTyOG+QHyi31N7vEc5vhw6/iCXcybIqK
-	 oT0ph0+KqI1cGxCubx5gNia9ELsM/tqozv/v7p6WpkdAODRLBl0zjQoD7hd8sXxFM591W
-	 W1zoEV7zvzrtBqyQMN+h4VbJs3f6PnkiykDfQ5tZKzURZ1jy97eT/ELNow7BZsTeW5mCc
-	 355bVjHUdPfNCrVFrvqBEIoaPUswPFMfQxgpCqcLqVouVF6QukHdfyRi5oH88HmNIcA==
+	t=1796918595;
+	b=a15z0Uj7Ly3vm/YO18U12Jux7gncBJCS/iE2ftljFft5kBNvuYTT/sUoqyTy4obn6YgX
+	 QpXLt6XslSl15a/SB09t17Alnk4UrSwiQzkYrhV5H+TgZawpsnhaMntLruekHJCJfUXS3
+	 yniKzRyuG7JYkr2ei6PVzU/U5xLOvyijG1xfTPZD655ogVzaSww28zZXZfX1Pp5Wq1AwQ
+	 cNj2pTO+4n/gCWu42qA+V+C4uYKr2oE5mxQJCQJe6RsnD22r+kSRtHMDf++QfBMN9wMi+
+	 41qbLS0ByYUCUxHbtE3ksiVfSMu30eMImUXiMjZLTXOODgcjHjQ2kviFgP7u7vbZ6Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918575;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
-	b=CyxBefJB27xHxfVkcfOXo9XOe4le5uhUs1iJTTTQXRjOHnTKQ7oPtQhDCgw6jU9c8Sne
-	 WpXKYuTBgSHTdZ7JgP45ca8BnOgup7w627jlfTokIQxZ9AjF6JxhGV0qQjwY2gAygz+d1
-	 0IUjI0bIfSOCpsMKHMakRSEJ74+QHoPxZFVsNOrJ69yH+jErk3LbsX9hmA1Q1ag/k6M1q
-	 xdWbw7XqMvlQbSkV/aXRK1SkPlcfQdfFECaOHxk1GbyWkucKFJSfEKgvOGZA/1HaOKLUe
-	 /MfqslqjAeOCnSp2dL5ZQ8dI6S1aDQHb0qg3KCeLYShnwXjStzIcq4VHKo8/Sg4rXFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918595;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=;
+	b=4N4xdwfD8ZU2RPHmx/ug4F00six7F5xR+2mOC+pgOLPKOnu5bnThSTEWe6ExtZTsZBiF
+	 IPRl1KgFox8kOZGW9v5Rc6rbLfg+HfOAM623PqmZ9kUJsmtTHWuD5YcRzDyYvvLRS/qHi
+	 ZCU2xMGSHUPBRVfuO7e92BoHef5G3ztMmAVfP+MhJxb6w/p6FSV0PnT9mvuohX+JYHJOH
+	 cWtypffXjYBqF1M4jt7AXaM0MS2v4EaUm/P0vhcC4BvnZ6Xc4Oi1cAxNGjw0iQm6afAP9
+	 6PDBJXyckq+1iPoFoBDC+z4viecFz5q0gOGSunBugjb4pZkYBbK20IBhu2Ia2B2R1pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Sgb4Q8/V";
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MsQTf0P7;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HX1kWcwa;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 252BC606A325
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:02:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 252BC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E89606A31D
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 16:03:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E89606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sgb4Q8/V
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b4092b645aso1944669a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 08:02:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796918573; x=1797523373; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
-        b=Sgb4Q8/VVXfgtqWktYA3iTKgbh/qM8JYeJVr3X70fCXe/0tWuYahinX9r9krX4K3XA
-         /A+f8+C/C08LnNWEVhyZlz8Mdiwo/GhinwkAI4X1/wpICQCD1Luv6ixsPr3OWPsxtRmk
-         3h7R2vIU0knPv+Um1uf96UCBHZrFK3kEdMN2TKVJUadmyRYP5PmxnnWp/f1e/YmEHHqU
-         qhOipruI7JkFNH84gpUr7lCu+Za4j9Syd2AzGRSUYvmIN/yqWV7RAl+fv21udBvuv5Uk
-         VdE1qwbbXHixN1MPf1i02yov2bsYPAWICceaTLBzL9+NlDBe1gVv3YSGxLA83no/OUtR
-         ZMTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796918573; x=1797523373;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CrNxTPAz+sV/9X9+cbDgcPyawHcIbzUe1KVpfVKL+Hg=;
-        b=nZ44uS8+svHfBePcT48hHUXyMS0+0Vbp2osgyT61pr78/hI9lcUBWPrsy9bny1PGil
-         5gfG5h+FOmU4X7mVdGzg8To6uKwlY/qDQzn2RSaUGYYZkHi0fguCSayXEZU3Ica9RZ13
-         UYfGNLiQ/CtIZMneH9MLRhhBAPlmVEyVB/BptjFNRcZpLIKC8n4b5DDBi2vgS2l6Bbvf
-         Oii3/1iFOR7ZOmBfDPFKpa8M1KqcQmmL+erixYmPk6YRt3c1ATtVskORP/2gekNN9GLw
-         zHThfLZPFYhLmjXHYHou335Xd2gduychGNVGNaGsRWAZfC3QfgKRLkoyG2U627JfIU4K
-         2yNg==
-X-Forwarded-Encrypted: i=1; AL+hErEiJ3sMBn+MO8Jon6ZhP8Bi/IzN4VXDDDN23phOxh3zy0Z43ZDehxYH8+1mQdpGRq3GvE57D8g8vOcW4c8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEinZPyawOuXoXcGAP3HKYY5uzj0hFpVtl/IEdl9G/13HBTb1WL
-	gJxw4HD/TGL5h7DyuAo3OnsLLzMtM7gW80tiAXt1PhMS2xYV3wNTeoe5MaVgMtUcBjg9ETmRlRF
-	GojHA/Q==
-X-Received: from pjua7.prod.google.com ([2002:a17:90a:cb87:b0:3b4:51c7:396f])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4fd0:b0:3b0:9a1b:b708
- with SMTP id 98e67ed59e1d1-3b86f39393dmr6317613a91.62.1796918573330; Thu, 10
- Dec 2026 08:02:53 -0800 (PST)
-Date: Thu, 10 Dec 2026 08:02:52 -0800
-In-Reply-To: <20261207180843.920630-1-yosry@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=MsQTf0P7;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HX1kWcwa
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id C08E21D002EF
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 11:03:14 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 10 Dec 2026 11:03:14 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796918585;
+	 x=1797004985; bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=; b=
+	MsQTf0P7+JLeOf7iOV1ysIDTGCwxNVUSXibIHX0tjR5ag9IxUCZtn2fZ0/NBhLjj
+	l6Uik3OJiVvQ2/TCPMO582AwxSK0mm93gvDlx4PYGiZX/Fa2Ra/v7wIWYMAllRzo
+	/hd6EYPMG5SRd/bUsTcgSSlxfGDgFN2eMHLrZwhJdHcFQXn4KZZ3xPyXXD8TnZVR
+	ZsIJsyEKayozICqY2dsOiEPzYgiMQJGOyDbOTPTHJx+jJUIAFJmyPmTGl09L09mW
+	gZH0wEid4ZQeczJ68NrneZoYvRkwPqGhmU9eksYDRDqlPycVgcJztImniaFiUX92
+	h3KgGZ25+UW7Ol23kpFitg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796918585; x=
+	1797004985; bh=w86F2CmC3UUQntodNOGve9X5jtmb8DGB7epnAgC9EYs=; b=H
+	X1kWcwa46OaqIk6xU/93eSoUMzSCF++EZ4nUjaZa/WvPLz9AFsHxFd30cgqOKFdD
+	qui34faW8COYLzzfS6C52L6fetDPc1Q8ZDb4Gn269oH91/ZRxSzQGZyJmpEmEWdc
+	JyRay9e9IZkDFOKgc2Idc2rjiI7GSm20hPfn/Wes8OcfPcmJzliyW3VodHM7pkpL
+	Pu+ycjkrE+G47OKLMYdpe0ndmEzw55nn19y+P+dkfKYazFqAohlmbgD0CJyoTo+e
+	Z0tyTKySskSzm9sJkbmrJSTaBmUEynBvSig9yVTJLRdLo2VIjZISUoS6Zfu7hyId
+	R0ZzoDXpydnQfYtkxQWtw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796918585; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Tdm7M0ImWa2GaIBbF6l+m8bL90ep0Pwn8F1mHR11VNeW/FL
+	HfPVZQW0jsPzvuZc2zTiCfmvqy3hbxKCx6gnjGRgn+8BtqYeVvH6XF1PsoUcyE5/
+	cCVnGmVQU3dzOu6UKGxBjsJg1ronhUZ04nC5zEruEG/8R0LUfLgANAByTeCVked0
+	IEbe9nOkJqFaWjfc8pc8AcPGOrlofhhcOPjXjhyRs/nubKKXZ2QLVrmrGw2JNpvC
+	5E3CEqO7g1JnfZw0cpMiFksZAHFYl7Hg1/jzDI3XE+DvQIdyN900Z4xyfjAw3pQG
+	4pPAHpv4+1Oor1gU7ffur4akzBMxO1eWgwwj8WA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ENhhyPQDl5qb7/LclfVMQRFewWTi2RjbHqZ7yRF+Xus=:rNGdR6muScnAvdR24YqZ1lzTwjzCFSjWnU9YrZx/ymw=;
+X-ME-Sender: <xms:M80aazxy8Dbfckr13HTu2rCGWRsdBcOLZf211E5KDsmNmdonqRGIGw>
+    <xme:M80aa2Ff4Z05mU-vrPXrcZ1t7Rgox7qm5taeDRFhNlkHZk72AgTx1Za1RDlJ4PX7B
+    8B43VeMRPvhytMXtVMhLxuelMnkuDne-ZzGaAdMYKzUnvEriAkahHsDFw>
+X-ME-Proxy-Cause: dmFkZTG0LAWwF08YB/T8rIij62TSFx5xE2AVErOf6+7eWOI93EhdCLSJpsz9VPISSeNuWz
+    idtXmDOa03OdPoxb+cpaI4eink0KQ83COoZp2/6gMFAd0CBm2Kq/TREL0tyRPzjaZ5eJdL
+    NmLkGX9ONYZWgB9bLL0X7gjeHOTpVZcg33Va8q3zNRyCZEyROTMGweR5c7XJwGdnEVIOEy
+    sCKNSVBr7mvBHUeWmuqEcAbb8pqmj6PPyb4HhnkqPle9UEuSB2whEI7PoF78jORIt+D6mU
+    pDC44l1SO0aLRT0RzaqXBKgq9D8FJUxYQiPD3KWb8yLYnJ4W3p6PIKOCDh0D6RSGw4nkEO
+    S1cGcMAz3dZWHB1h/2EjzSICmqHlXA/zma8QNyjOwPeGq2C5y72nFHuBgk38yuvF9oZ1ki
+    JLPrfxR+7/CK3QWx794xU9mh8Ar/bOaSSvJ3SYo+2C2/Z9MQZeFYicy4fQg5JPYTBDIAg2
+    sqSk/TPp88LHiFp8xtl00I7v4/CgqU2Tcn2sadZluwcztNFkx+3UpuW/Jt1M1aKpF6+9OF
+    CWTzjp5Q0Nr6nziO9D23zXkWSFLc1rN0jwlEQrQmkrE6s0zouxc4r2Eb2zroQXp3gz3AdO
+    zLxoSBLktXO11fhK5kPYbRMWS5wp1i200yvanpY+PFbt9Ca9pyGMizTpkQrg
+X-ME-Proxy: <xmx:Ns0aa7IYJcHIybC-fIyxtw3nwAGJXIH_gg-Kfo5i2rtDwLDtlPW4Lw>
+    <xmx:Ns0aa51IudOaFN2tCJR4ZkfwzqbkiF4beqrGDQu5oYNHW61jOhjPRw>
+    <xmx:Ns0aa6WrnMA0lMBsKtPsSiyEU6kkUUzRnL__flTa--Eo7vX4TyrqDA>
+    <xmx:Ns0aa_XuL7SkS2BDg6G46L8CJFNu-TKccjhAa2sMEON9GmrOAx5bCA>
+    <xmx:Oc0aa6Mm4dPoGCtEV198VLSE6DxLFbyjXOwH9RGWpb1dtVl1XFMbPH_K>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id AE81832A00A0; Thu, 10 Dec 2026 11:02:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,88 +114,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207180843.920630-1-yosry@kernel.org>
-Message-ID: <axrNLG6x8tLxjYdB@seanjc-mac.roam.internal>
-Subject: Re: [PATCH] KVM: SEV: Clear per-CPU ASID->VMCB tracking on vCPU free
- and VM migration
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Nathan Tempelman <natet@google.com>, 
-	Peter Gonda <pgonda@google.com>, Marc Orr <marcorr@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+X-ThreadId: ALRtkti0wgqB
+Date: Thu, 10 Dec 2026 17:02:39 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Robin Murphy" <robin.murphy@arm.com>,
+ "Sven Schnelle" <svens@linux.ibm.com>, "Marc Zyngier" <maz@kernel.org>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Joerg Roedel" <joro@8bytes.org>,
+ "Will Deacon" <will@kernel.org>
+Cc: "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Sudeep Holla" <sudeep.holla@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>,
+ linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org,
+ "Christian Borntraeger" <borntraeger@linux.ibm.com>,
+ "Hendrik Brueckner" <brueckner@linux.ibm.com>,
+ "Ulrich Weigand" <Ulrich.Weigand@de.ibm.com>, linux-s390@vger.kernel.org
+Message-Id: <b4bbf75a-15d4-461f-a1f5-e78717d85b29@app.fastmail.com>
+In-Reply-To: <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+References: <20261210144240.351272-1-svens@linux.ibm.com>
+ <20261210144240.351272-2-svens@linux.ibm.com>
+ <ee186ca5-4523-40cd-ae9c-a3e414e7562e@arm.com>
+Subject: Re: [PATCH v2 1/3] iommu: sva: allow SVA without PASID
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 07, 2026, Yosry Ahmed wrote:
-> Clear per-CPU VMCB pointers for an ASID in sev_vmcbs[] when a vCPU is
-> freed or when an SEV VM is migrated, not just when freeing an ASID.
-> 
-> SEV tracks last used VMCB per ASID per pCPU in sev_vmcbs[], to flush the
-> ASID when switching vCPUs from the same VM on the same pCPU (as they all
-> use the same ASID).  When an SEV VM is destroyed, sev_asid_free() frees
-> the ASID and clears all the VMCB pointers in sev_vmcbs[] on all pCPUs.
-> 
-> However, when an SEV VM is mirrored (via
-> KVM_CAP_VM_COPY_ENC_CONTEXT_FROM) or migrated (via
-> KVM_CAP_VM_MOVE_ENC_CONTEXT_FROM), the VMCBs can be freed but not the
-> ASID. This leaves dangling pointers to freed VMCBs in sev_vmcbs[]. If
-> the same freed page is re-allocated as a VMCB, the tracking could miss
-> that the ASID is now used for a new vCPU, leading to a new VM using
-> stale TLB entries of an old one.
-> 
-> Refactor clearing sev_vmcbs[] for a specific ASID out of
-> sev_asid_free(), and call it in the vCPU teardown path. This covers the
-> mirroring case, since the source VM remains alive and attached to the
-> ASID after mirroring, so cleaning up the VMCB pointers can only be done
-> when the mirror VM is destroyed. Note that clearing has to be done for
-> each vCPU destruction, not on VM destruction, as that would leave a
-> window between the VMCB being freed and the dangling pointers being
-> cleared.
-> 
-> For the migration case, clear all VMCB pointers for the ASID right away
-> as the ASID is detached from the source VM during migration, so it
-> cannot wait until vCPU destruction.
+On Thu, Dec 10, 2026, at 16:21, Robin Murphy wrote:
+> On 2026-12-10 2:42 pm, Sven Schnelle wrote:
+>> From: Arnd Bergmann <arnd@arndb.de>
+>> 
+>> On devices that are tightly integrated with the CPU and use the regular
+>> page tables for synchronous commands, the PASID is ignored and the
+>> actual ASID is used in its place, on Arm CPUs this is in TTBR0_EL1.
+>
+> This is unhelpfully vague - how does a device "use" pagetables for 
+> "commands"? What is "the PASID"? From an Arm perspective, "devices that 
+> are tightly integrated with the CPU and use the regular page tables..." 
+> immediately brings to mind features like SPE, TRBE or especially the new 
+> CLA thing[1] - which it sounds like this kind of is but not - that don't 
+> have any obvious association with SVA or PASIDs at all.
 
-This description and the two separate Fixes strongly suggest this should be two
-patches, not one.
+The driver in patch 3 exposes an MMIO area that is accessed using
+st64bv0 to pass command descriptors into a device. The device itself
+is not connected to an SMMU and only accesses memory synchronously
+while the CPU is executing the st64bv0 instruction, so it is able to
+use the ttbr0 page tables and not need a PASID.
 
-> Since sev_vmcbs[] can now be written/read concurrently from remote CPUs,
-> use READ_ONCE()/WRITE_ONCE() for accesses.
-> 
-> Note that resetting the tracked VMCB pointers is always safe. It can
-> cause extra TLB flushes, but never missing a flush.
-> 
-> Fixes: 54526d1fd593 ("KVM: x86: Support KVM VMs sharing SEV context")
-> Fixes: b56639318bb2 ("KVM: SEV: Add support for SEV intra host migration")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> ---
->  arch/x86/kvm/svm/sev.c | 36 ++++++++++++++++++++++++++----------
->  1 file changed, 26 insertions(+), 10 deletions(-)
-> 
-> diff --git a/arch/x86/kvm/svm/sev.c b/arch/x86/kvm/svm/sev.c
-> index f91a477fbbbbb..d71856b8d3235 100644
-> --- a/arch/x86/kvm/svm/sev.c
-> +++ b/arch/x86/kvm/svm/sev.c
-> @@ -320,19 +320,30 @@ static unsigned int sev_get_asid(struct kvm *kvm)
->  	return to_kvm_sev_info(kvm)->asid;
->  }
->  
-> -static void sev_asid_free(struct kvm_sev_info *sev)
-> +static void __sev_clear_asid_vmcb_tracking(unsigned int asid, struct vmcb *vmcb)
->  {
->  	struct svm_cpu_data *sd;
->  	int cpu;
->  
-> +	for_each_possible_cpu(cpu) {
-> +		sd = per_cpu_ptr(&svm_data, cpu);
-> +		if (!vmcb || READ_ONCE(sd->sev_vmcbs[asid]) == vmcb)
-> +			WRITE_ONCE(sd->sev_vmcbs[asid], NULL);
+>> Create a new iommu_sva_bind_device_no_iommu() interface that lets device
+>> drivers install an iommu_mm object in an mm for such devices.
+>
+> Why? The first paragraph has just gone to pains to explain that whatever 
+> this is neither needs nor can even use a PASID, so why on Earth do we 
+> now need to do all this hackery to set up fake SVA just to allocate a 
+> fake PASID to then not use?
 
-Doesn't this need to be an atomic RMW?  If the assertion it that there can be
-concurrent writes, then the READ_ONCE() can effectively get a false positive.
-If the "resetting the tracked VMCB pointers is always safe" is asserting that
-clobbering the cache is functionally ok, then plumbing in the @vmcb is a
-performance optimization that can and should go on top, especially since it
-sounds like that code is buggy.  Or we can just drop the optimization entirely,
-which honestly probably has my vote.
+The idea is that st64bv0 can only safely be enabled in a process that
+has a valid PASID, because the same process can in theory use another
+device over PCIe that does use the SMMU PASID feature. iommu_sva_bind_device()
+ensures that all devices that successfully call it are able to share the
+same PASID.
+
+I'll update the patch description to clarify this.
+
+My original version (not posted in public) did this differently
+and would set "iommu_mm.pasid = IOMMU_NO_PASID" for devices without
+an IOMMU. This would be fine for the IBM accelerator case, but ended
+up being more complex to implement and artificially limits
+processes to access either PASID-based devices or this device.
+
+>> As before, multiple SVA devices can be used by the same process as long
+>> as all of them are able to use the same PASID. When a device without
+>> an IOMMU enables SVA, the process will still allocate a PASID that can
+>> be used for any other devices accessed by the same process after a
+>> successful call to iommu_sva_bind_device().
+>
+> The code appears to imply quite the opposite of that, since it 
+> apparently allocates the fake PASID from a range many orders of 
+> magnitude larger than the largest real PASID could be (in PCIe at 
+> least), and that's before we even consider that devices may not even 
+> support that much. Thus if anything it appears to have the maximum 
+> possible likelihood of _not_ being usable by "any other device".
+>
+> Yes I'm being pedantic, but things this non-obvious really warrant being 
+> explained properly.
+
+The allocation should normally get a small number that would work
+for any type of IOMMU (or none). Unless I intentionally pick
+the IOMMU_NO_PASID case, any limit would be artificial, though
+maybe limiting it to a 20 bit number would make sense since that
+is the largest that any PCI device can do.
+
+      Arnd
