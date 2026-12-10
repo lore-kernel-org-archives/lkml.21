@@ -1,56 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925894;
-	b=ihYvHefV6y/Fu0spwZa+bvDBppsOzITDT77NGcaeNgdlgxwv7VqmrMEyY4EJ372XdV5u
-	 9X/QK5fdVyQw6JrqeBfp5oEPtWrm/IRSCfUeh2+S9m36tj0F899H1iW0yPuYQBP/1llha
-	 s7/RkOwhu6+6/QQ/08XbVgb7ESuxjpilEryTus7wDPbtl67vXwRz+8w6Z6Fxd2/9gK382
-	 wpEjgbH88QHiqXlYs/smOoCzsSKFm5/KJFSp2FpzFfCTLyv6zoFqpqSltUl7DPL6Qctwb
-	 CqC6ldY3oBcYJZ36CD1HTugwuYSdZzIx+1UKgr+/mGMFhQWpaT5LcDC3CHDdi1MHYKQ==
+	t=1796925906;
+	b=C/859BoasRP8ZcxANACYAxtls7VV7oSC+jlJO/cuk4AKEwbJNxhZ4gOgr/I4TkwTyYCy
+	 jfXYO1jgrQ47c6Z4NGxH5nmihPnI+yWRDyBh2yCih28sT0Mj9C+NJgh72jc946bVZkdNM
+	 NS0bLDpsXzn4LPlTDoeIyhiyO2B6RnGyR0aLRoyDB7Y6bgLa9TrdhAMwWg2zgV74NUNsB
+	 tKiEtqCJq0Cit25TtUm+gZDK0LIiFM6j8Bid664+vz+CzJjBqYMHuqUKp0cSEx9u/5YOU
+	 /3o150AbxnsHTmfDz/k19vWuxf/j9VIWOyPl2vJA5C1n6P7BgUWmPRNSVbjqSSlUnhw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925894;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=clSssGk4O/MZ7QQTzzmYaLpI01BKrtiMz7jnxfeoMsU=;
-	b=B3Mtp49pLfQzMQg2p4AbVXv0LNBpNrwAfs06h5BAO2+rujk/T3l1uSUPj2K8wMyHd7en
-	 QJDVKu3jgXJ1m7+V48bglPK+smlVJ0WQfE3JJ2N1dk1A8vEXYLjxm9Fr43AsgJT25OUet
-	 shCzGMUSa5ZACh4YIBADbkXQW6ckgbuOYzIExAc5IRH+XarjRvojR257sASwZO9aEIQrg
-	 CPcRWpKJnhZpaNHgn4danIAoErKDIiAbt/LsacQLMGQNVnCkVSA+NIpU7tQm4tF9/XWbN
-	 +kYUEXqREDqrEXmExQaclIe6rznN2H4yLR8OACNeYxi2z7urCN9xi2sr+bsyvzSHN4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925906;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+	b=zO+fYNGJX8boKYmITsyg11hHZKFLLEBT87eb22RgqIEWAUuzg0Yx8coLN4RtRsLreuld
+	 h/djuRpOm8pzqCUH+G0ZngjcSDWsUBxmQr4RyYyTi8U5ShQ79vMfdkkkLQadbk90vcYCH
+	 YUVyDJA/XhW6dVrtVn5FJIs/7kTQRcbHX+rnqKxqqkj/cm7IUP42EekmqCKygRUD61ySw
+	 cVFXBcm/BsTair5Uxo7hIhy/MSsj/aTMigpDyH1/8mblxXVJTh2d4b0gs9vLl+gxlr3/1
+	 EcTzB2u3OWIPAsmnPdsaobRdjXkjbGixNRkJAWt+XlfRzgZIsK9OPQDWJSOG+M3g5Cg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oJPVVXWp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G+XRkmNN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BA1606A31A;
-	Thu, 10 Dec 2026 18:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69BA1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E7B9606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 18:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E7B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=oJPVVXWp
-ARC-Seal: i=1; a=rsa-sha256; t=1796925841; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=PzZVOI/O1gnr/zXATyCEuyw9hfnZMoWqpoHt2Dv/+47Tr2j06ldcqNPzD1GnYV0eU2FTCXAyX2FGKYAgiyUFcR9ohGwiA90QUjA5ogUUuiHcBeXe+Pbd40MUHjoArBn68sQqicUk6ZwLmVypAlAsXtHTUbTePVVcYwA6ruDv094=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796925841; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=clSssGk4O/MZ7QQTzzmYaLpI01BKrtiMz7jnxfeoMsU=; 
-	b=a6GAyzIjjHho3Ssvdjw4qEVDTjt7mrN3h41y40pvrmpLbeFjzemGSsDAAT3gxbxYdpZuMk98q/FIa+ISihbneH/9KzugiigkfnGswN8JA7NzY+4DVGCGKOi57e97kIkHsi3d6zdykKIQbsS3gIN5n6CWhgxUztKCX7Mked3Sm8Y=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=oJPVVXWp9x4HkRy/4/7JHA04/Pa9O0YxhgAZWQzZboUsnt6+hXPxKWUQBzfL7OPUGHy2i0irhacWtJsRfN+bV3cN06nyumBBQSaP1pVg0BaWXRr8m209gCuz5RHOkawUks+DGVUB4qH/5UtiOSmmFzNVizAtXlKr4KfF8mMwNfDhkmlzDQge35dZobMC0lG7DGwm9mG/BWwuApcJ9EOrFG8Of9Paojd6PAZNZkQo9IAQYczjvJXpZdoTPPUI/hz59M1cEmu/48IdfjTW+RM1OWae7kLxxGqUNlSG7krO5/Mh/F8tTesp6UDRjg3lz2NvO7jGUdCUMNORU2/UETmh3A==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=clSssGk4O/MZ7QQTzzmYaLpI01BKrtiMz7jnxfeoMsU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796925832180465.58215706438875;
-	Thu, 10 Dec 2026 10:03:52 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Fri, 11 Dec 2026 02:01:14 +0800
-Subject: [PATCH v8 04/15] HID: haptic: Fix use-after-free when draining
- workqueue
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=G+XRkmNN;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=sZMW611y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796925904;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+	b=G+XRkmNNZgkKW25NaYKlXQ7aI+j8arAwbKk4IPXV1kuCqMb0H7yRRvcsdPYAlco8rXPVsu
+	2T3CINBmvC9zbtvpI61NZ9VCGNdR1GTR3cHLusx8xC7jLkLnaUG89l6tu9gYRHEEQJ2XgN
+	11Olv/QioQ2BvFbnurWDThxAzRJ2Siw=
+Received: from mail-lf1-f69.google.com (mail-lf1-f69.google.com
+ [209.85.167.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-650-RXFN3Q4SPXq2afdvsFSHHw-1; Thu, 10 Dec 2026 18:05:02 +0000
+X-MC-Unique: RXFN3Q4SPXq2afdvsFSHHw-1
+X-Mimecast-MFC-AGG-ID: RXFN3Q4SPXq2afdvsFSHHw_1796925901
+Received: by mail-lf1-f69.google.com with SMTP id 2adb3069b0e04-5c3a357bbc8so102715e87.3
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 10:05:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796925901; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h5h/lkpr2X0vX2nkehB4bC55fxtdkjrYnkiqnRMjY0qM4C34b127Vu1LWaIjEsyA2k
+         Ad7uZqH8PnyRWHIoc4rZrDdFQKYmNtjKZgHShCqeFaykwWgWyHO16RXXIyDEl2wS4A2f
+         6kRR32LvQA6y08X0rnG/d8+A2P3Om/wKpf/Q7Ie0QBlDmB6cQqCz5vrZLO9RrSZwuWlQ
+         4Qbwh4bAn3vacmZqA7pnXWrtpOb+8QRDbYDwbMv+E8g6yUGgLB1DAh2JsEEiiowmvf39
+         v9yR7ZtbZ+1GhzkMVDkXyL/TtyF1NrZf7MpSHaTtyDTFJ4qfIp5SCVOt6t3az9TkjywE
+         gIfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+        fh=uhd+7M+hSALi4ro6HWDmGFMq446uZo9LRW8l7KNDhEY=;
+        b=ItwEym4J5YIOFZVr9KGlX+QQKutat0pf+5zXtFTRzEIZbWkuOqzH+DA6m2EPmq3p+z
+         m1Fkujocj1ftldczAl10DJidK5EQHWp+ez0WyhWUN3LpGXdJibcPskiCG3BmVrJviPT+
+         LEz7yhzP1QJw6FiOzmDfbIsk1SdRrV1QJHO8ZrdA95NK7OH1VcFu5VzygaS/UONU5hgq
+         s0+c9Rv2EUKkJNijggBUp5nrt8xytGABYAVj+3Na9D+8zTTVTY+Y/YNrmj74bxNoez09
+         ihNB7XY5IBnDwTJWbqaxr/5GIkg1A6Oc5kAdBU1FbjCxo6cb5YNIbeGv8QFB9Jweh+xJ
+         2gIw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796925901; x=1797530701; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+        b=sZMW611ybcQGV74mjBsMKPm1XscPtuJxw6l0tPjPG/KxBNZPXbkydYSNsq/rF+SWun
+         V266ktExUcJyyag0aSGPmTa8Vpe5xjHltuNFOjHveOaQa+D2yV6jdwN31JLrTlaL/xZl
+         xpoMltygpaAOnyYhHBiZOjaZo8MYLqdLF1GGi111vpNebeQ+U65WJtjSj3wQ4XBACOVi
+         hBQNwx4Wn3XCHjnMvACBzwZWCk7nvBQDMwcE58UX6+8UkQAftRr2wKdxNcgPmy3tu1/i
+         NLIyYiE1bw/3SKCaJ1b+agh2uG2W46V60pQD3x3lP8yxnFPhLLb/mvCTq8cR5Z8RUfXE
+         P00A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796925901; x=1797530701;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VKSiv6ROoG6Heh/cA4tPsdkUKsMQDm4ahgGqIft5tCM=;
+        b=Van+6e/E55EMi/owKXssKXnimK0Sqbfqds2DVwLsrcF1lMEY5URDRQdPCgRb0e4hjN
+         iculTMv2bh3LEs9l1Fl2RjGAWgHjWg2VepP0Vy9S5c5wZcVqQ+ufZG9uyfgvcpkmEU9z
+         6Bv7mbllxj5mQJAxljvnDFpETWSaHEP2EmnoEWaUryNyTY3FX2IGzF1mLuLvsbeQ8l+K
+         tTyrvLu0U0J9ol6uYlwyDvL3Fy2U1llaV10QZCp6k/pB4zOmk76f2+nO6175PEXFP6Q0
+         P9UGyNL0M9kioOyHuhXMO+ltzX8aBwRGGvG6+VZCmYd5eZ5Fjt+gY1og+iBO/kCFzRc5
+         nf2w==
+X-Forwarded-Encrypted: i=1; AL+hErGCAVP+44D6iIgRpY+zdrzDY3wv6F3Q5yghfXWeAavKWTiUDJ0yw4Nf2Bmh6kgD6xcjqn0MCr1ebaLsL/w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAG5vzMKoI91RDddNa1fXMCBydQQWKsSJQrUQ1QBLh+SptbXTW
+	PIX7G50q5A900Rf30XA7po6m/0NQVWrCpv3PmTRUUdUAn9ZZluaydH769CcwN2pUPnXzCYrAZGx
+	lA/OeVItiTVVaizsTgWyg9Kpld7snhjVeu9iQOSIXzdxiclQ+Zl/nuTm5vdNCyiuhtNni/Oxvlv
+	5i6Bw5yseSoRZas8fUWwKq0pg8wYOup7BQnLbi+jdA
+X-Gm-Gg: AZFdTZda3hnp24U6PEIu4nt8nWQse/ggBgckNsnvSnrRf5xa6/NG/dEonAQcTJIN/iv
+	UQLBAhxfEkPydemfcpjxt+eIwDEseyDbg6drPDvITkVEtB0dZu6KMe5SytZFDIII7NR8Zhhz2sm
+	0qL3bUwkvbKAcvEvCEN54wNLmkfmcps5AbXRBJEumUvSgYxEAFLohVKqll
+X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id 2adb3069b0e04-5c5054afc50mr19318e87.2.1796925901179;
+        Thu, 10 Dec 2026 10:05:01 -0800 (PST)
+X-Received: by 2002:a05:6512:3d0c:b0:5c1:57ce:d4b4 with SMTP id
+ 2adb3069b0e04-5c5054afc50mr19294e87.2.1796925900699; Thu, 10 Dec 2026
+ 10:05:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,150 +124,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-hid-haptic-kmod-v8-4-5cdd4ade6c42@rong.moe>
-References: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
-In-Reply-To: <20261211-hid-haptic-kmod-v8-0-5cdd4ade6c42@rong.moe>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com> <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
+In-Reply-To: <20261210-b4-s32n79-mru-msi-v2-6-1a6a67d990c8@oss.nxp.com>
+From: Enric Balletbo i Serra <eballetb@redhat.com>
+Date: Thu, 10 Dec 2026 19:04:48 +0100
+X-Gm-Features: Aa3M54onM4J-Ch9XfvE2RH88sQZuXI_iQE2ss_qn6Icj38s--vjUGfimGYMzl9w
+Message-ID: <CALE0LRsPj=NBapLaDqcX=Uwv8f8zYgGSz+XZy14WFczz9PtHpw@mail.gmail.com>
+Subject: Re: [PATCH v2 6/7] arm64: dts: s32n79-rdb: enable the MRU MSI controller
+To: ghennadi.procopciuc@oss.nxp.com
+Cc: Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, echanude@redhat.com, aruizrui@redhat.com, 
+	Radu Rendec <radu@rendec.net>, clizzi@redhat.com, NXP S32 Linux Team <s32@nxp.com>, 
+	linux-kernel@vger.kernel.org, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The haptic->wq is destroyed after freeing effects and their report
-buffers, which is too late. If any work is still pending or running
-before the workqueue destruction, haptic_work_handler() will access the
-just-freed contents, causing a use-after-free.
+Hi Ghennadi,
 
-Fix it by destroying the workqueue before freeing haptic resources. The
-allocation sequence is also adjusted to the reverse.
+Thank you for your patches.
 
-Since the workqueue allocation is anyway touched, also drop the prefix
-constant by integrating it into the fmt string. The workqueue's name now
-also uses the input device's kobject name instead of the HID devices's
-descriptor name, as the former is unique and much shorter while the
-latter is prone to name collision and WQ_NAME_LEN warning.
+On Thu, Dec 10, 2026 at 12:57=E2=80=AFPM Ghennadi Procopciuc via B4 Relay
+<devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org> wrote:
+>
+> From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+>
+> Enable the MRU MSI controller and its eight MRU instances on the
+> S32N79-RDB. The board uses them for the MSIs of its NETC endpoints.
+>
+> Signed-off-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
 
-Also call __clear_bit(EV_FF, dev->evbit) in the bail-out path to match
-the behavior of input_ff_destroy().
+Tested on S32N79-RDB. I locally enabled the NETC IEP18 node
+(status =3D "okay") to exercise the MRU MSI path end-to-end =E2=80=94 ENETC
+interfaces come up and network traffic flows with interrupts delivered
+through the MRU MSI domain.
 
-Fixes: 344ff3584957 ("HID: haptic: initialize haptic device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rong Zhang <i@rong.moe>
----
-Changes in v6:
-- Name the workqueue with the input device's kobject name to fix name
-  collision and WQ_NAME_LEN warning
-  - This can be triggered by the Logitech Bolt Receiver once the
-    following changes are applied
----
- drivers/hid/hid-haptic.c | 31 +++++++++++++++++--------------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+Tested-by: Enric Balletbo i Serra <eballetb@redhat.com>
 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index c20c14bdb3e8..175859e13bf9 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -5,6 +5,7 @@
-  *  Copyright (c) 2021 Angela Czubak <acz@semihalf.com>
-  */
- 
-+#include <linux/device.h>
- #include <linux/input/mt.h>
- #include <linux/module.h>
- 
-@@ -382,6 +383,9 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 	struct hid_haptic_device *haptic = ff->private;
- 	int r;
- 
-+	destroy_workqueue(haptic->wq);
-+	haptic->wq = NULL;
-+
- 	kfree(haptic->stop_effect.report_buf);
- 	haptic->stop_effect.report_buf = NULL;
- 
-@@ -392,9 +396,6 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 	}
- 	haptic->effect = NULL;
- 
--	destroy_workqueue(haptic->wq);
--	haptic->wq = NULL;
--
- 	kfree(haptic->duration_map);
- 	haptic->duration_map = NULL;
- 
-@@ -411,7 +412,6 @@ int hid_haptic_init(struct hid_device *hdev,
- 	struct ff_haptic_effect stop_effect = {
- 		.hid_usage = HID_HP_WAVEFORMSTOP & HID_USAGE,
- 	};
--	const char *prefix = "hid-haptic";
- 
- 	haptic->hdev = hdev;
- 	haptic->max_waveform_id = max(2u, haptic->max_waveform_id);
-@@ -446,15 +446,11 @@ int hid_haptic_init(struct hid_device *hdev,
- 	haptic->manual_trigger_report_len =
- 		hid_report_len(haptic->manual_trigger_report);
- 	mutex_init(&haptic->manual_trigger_mutex);
--	haptic->wq = alloc_ordered_workqueue("%s %s", 0, prefix, hdev->name);
--	if (!haptic->wq) {
--		ret = -ENOMEM;
--		goto duration_map;
--	}
-+
- 	haptic->effect = kzalloc_objs(struct hid_haptic_effect, FF_MAX_EFFECTS);
- 	if (!haptic->effect) {
- 		ret = -ENOMEM;
--		goto output_queue;
-+		goto duration_map;
- 	}
- 	for (r = 0; r < FF_MAX_EFFECTS; r++) {
- 		haptic->effect[r].report_buf =
-@@ -483,12 +479,18 @@ int hid_haptic_init(struct hid_device *hdev,
- 	fill_effect_buf(haptic, &stop_effect, &haptic->stop_effect,
- 			HID_HAPTIC_ORDINAL_WAVEFORMSTOP);
- 
-+	haptic->wq = alloc_ordered_workqueue("hid-haptic %s", 0, dev_name(&dev->dev));
-+	if (!haptic->wq) {
-+		ret = -ENOMEM;
-+		goto stop_buffer_free;
-+	}
-+
- 	input_set_capability(dev, EV_FF, FF_HAPTIC);
- 
- 	ret = input_ff_create(dev, FF_MAX_EFFECTS);
- 	if (ret) {
- 		dev_err(&hdev->dev, "Failed to create ff device.\n");
--		goto stop_buffer_free;
-+		goto reset_evbit;
- 	}
- 
- 	ff = dev->ff;
-@@ -499,6 +501,10 @@ int hid_haptic_init(struct hid_device *hdev,
- 	ff->destroy = hid_haptic_destroy;
- 	return 0;
- 
-+reset_evbit:
-+	__clear_bit(EV_FF, dev->evbit);
-+	destroy_workqueue(haptic->wq);
-+	haptic->wq = NULL;
- stop_buffer_free:
- 	kfree(haptic->stop_effect.report_buf);
- 	haptic->stop_effect.report_buf = NULL;
-@@ -507,9 +513,6 @@ int hid_haptic_init(struct hid_device *hdev,
- 		kfree(haptic->effect[r].report_buf);
- 	kfree(haptic->effect);
- 	haptic->effect = NULL;
--output_queue:
--	destroy_workqueue(haptic->wq);
--	haptic->wq = NULL;
- duration_map:
- 	kfree(haptic->duration_map);
- 	haptic->duration_map = NULL;
-
--- 
-2.55.0
-
+> ---
+>  arch/arm64/boot/dts/freescale/s32n79-rdb.dts | 36 ++++++++++++++++++++++=
+++++++
+>  1 file changed, 36 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts b/arch/arm64/bo=
+ot/dts/freescale/s32n79-rdb.dts
+> index 897ba24ac03a..1a679079c0ed 100644
+> --- a/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
+> +++ b/arch/arm64/boot/dts/freescale/s32n79-rdb.dts
+> @@ -47,6 +47,42 @@ &irqsteer_coss {
+>         status =3D "okay";
+>  };
+>
+> +&mru_msi {
+> +       status =3D "okay";
+> +
+> +       mailbox@0 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@40000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@80000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@c0000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@1000000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@1040000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@1080000 {
+> +               status =3D "okay";
+> +       };
+> +
+> +       mailbox@10c0000 {
+> +               status =3D "okay";
+> +       };
+> +};
+> +
+>  &uart0 {
+>         status =3D "okay";
+>  };
+>
+> --
+> 2.43.0
+>
+>
