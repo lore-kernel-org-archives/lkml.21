@@ -1,64 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796862726;
-	b=d91cM5Snzf7VEriUDal1q08LVL48yuT+NTUdc3GCi1uj4uKGFtIPNCfh3oY1DA2umNc2
-	 l3sQFca3lt4QDYh/vPxD98ryRjFfiD0Q0XuL65wn9F+/7IXcW97Mc3Q4AWSobXs9jPEL+
-	 VGVYprIq4yXuSfRZBH6O4EtQL4yx0gT/wYag/2tr2If7yTp5SNY8SBz4RD2OCBdSQm8CK
-	 ZbaUQcDdzO3P/a2E2l+3J/L2da4qFZ5PAAF3bxLsT2t47g2Xr6dRyEjpAQqza5Yn/ddp8
-	 /UWvgnApDQXOo6WnvjWv3xl1OqVsco/kFRjJnCvW6piHf6pnQa49opQKq17alLb/z5A==
+	t=1796862767;
+	b=p0jXw5pkosHDfi4pEiSVnMfz9i3elbK2zVu+jk21TBsguAjJSLhI4eDPz7c2ZY3Wy238
+	 HVWl6xmNQFV7KBcYTFnYMVEQ7U3D2BAHuwKWy/BIOcFTFE9YLZWrNp0Bl26J173pSuViO
+	 qrESNR11wD/s0uHRVyDxv1JnpOLU/KPAMMxaAI0lWqMvQlY4lboYqQxFQy6gJjPdRVEu2
+	 Jn/vAt6gMctKoOLykWGYuHiocTjup53pRDkwkOVjc+QwOYAFJphXupGhlEbBa9znQN4M9
+	 9kM7e+s+Es2jDf2ZkWEtJajnVMz3JS2Es/3bpTSM16O1GqZ88q416ywIlMla7vlJNUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796862726;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=e27JC8Ii+3MezVS+1ZKIWEu77rggqoTZD0IKtgH64I8=;
-	b=xyEaa8xyWnlwAak8SKTazZcZ7e7O7jjEhyplW08H535T0/KBeq0e5CnvIT/WK81StLR3
-	 QIa3Z4ar1zXggT3M7X1y+eTkCrCZdR+G2X+NZpFoRGF8roZ9KheKvnEZrabjso3a9b7dG
-	 sLoo4XMj36miYUyHanRaoPNSfZtmg1NtD/XBAzmF0FUtLga4/51kzxh3Q+3S1iHAUM/5V
-	 C3FY634zDi1JmbF7djyReqnLafQqayW6tK5FA1I0gCmls4lD9Ydgp/7luGvdp6ugQi3ou
-	 HYkT8+JHukOpWwSXTX9ou7mysX45ChKMRAcoQtpL1R3Q/y0dAvwLLr5wnrJPB+ZyyAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796862767;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Content-Type:Content-Transfer-Encoding:MIME-Version:From:To:
+	 Cc:Subject:In-reply-to:References:Date:Message-id:Reply-To;
+	bh=N2n4p383X+PNeS+gmGI8h8p2n93lHSCIVvR6z2oJ8ZU=;
+	b=lnTn8R+IgC4ATPTU2KiAV6FSj4iGOSzYEfOGUYINCK2bmKrS86LcseZtn1oG3JcAyhwm
+	 cm2n26L4qoHWrF2dQhYpUCEaX2Tg3G0t+b503jDtFi8fbfcZ2UBwJi2T+ysMPUqH11cDF
+	 khyN1ab9X2JlV2LpurKspORcXSdQDQOHzMZsiYwnAw5VdDhVkdWKWYGRXh4wf7EcHfjnd
+	 RZb/DtYvnJFuWTRb3kJ2oVQFiMlr72Ze6th9WWTM8e0fYxpx4sUyXtNSwxtOplxbyN15e
+	 SCGzHxvGjbmsPPke8pDAgzNBsFWO/GjKLhxgvhdhy6kwYn/SIUW2PIcWJKJqXAMDjjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zirp6arc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ownmail.net;
+	spf=pass smtp.mailfrom=ownmail.net;
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=L+3U5Htw;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AaVgIao1;
+	arc=none smtp.remote-ip=202.12.124.137
+Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD4E606A31A;
-	Thu, 10 Dec 2026 00:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648A6606A31A
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 00:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648A6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zirp6arc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC711F0092B;
-	Thu, 10 Dec 2026 00:32:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796862725;
-	bh=e27JC8Ii+3MezVS+1ZKIWEu77rggqoTZD0IKtgH64I8=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=Zirp6arcgb/nWjjWPtBrvR5+HChiWEZhDTBofevEojsYF5IE7VvvD4lVE+16wj0VS
-	 8fmbh/oeBZ7AKjWk6D9fTIUnAWGaCertDrkdmLfseqiFtA4/8C3CICyVDIBMZRBnfH
-	 Oe/ZxxZ2CcfrfLLPj20KoB+iTaNzYU7owBbS9D/niktuiNJTnrVBrD+aXIjqRMyzxs
-	 bwry4YFCEqp+wXge0l9vB03qq3K3NXWg14jHwmf74gtOafJU45sVu7IlV+ifhgyFnl
-	 D/c/es2hVkE4d4jkftZ9eutrjNd+845sWDrtG0FRzh1/TjjU9IU4erswshtCuz6IqZ
-	 FUgXRcjvARdWA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B68380AA52;
-	Thu, 10 Dec 2026 00:32:05 +0000 (UTC)
-Subject: Re: [GIT PULL] cgroup: Fixes for v7.4-rc6
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <f409217393b82b92cb64ae46ea10a36c@kernel.org>
-References: <f409217393b82b92cb64ae46ea10a36c@kernel.org>
-X-PR-Tracked-List-Id: <cgroups.vger.kernel.org>
-X-PR-Tracked-Message-Id: <f409217393b82b92cb64ae46ea10a36c@kernel.org>
-X-PR-Tracked-Remote: https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.4-rc6-fixes
-X-PR-Tracked-Commit-Id: 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: 469d8be630a2ade5da000b06bd1e12412400af36
-Message-Id: <179686272444.2720135.1354334342536246020.pr-tracker-bot@kernel.org>
-Date: Thu, 10 Dec 2026 00:32:04 +0000
-To: Tejun Heo <tj@kernel.org>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, Waiman Long <longman@redhat.com>, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm1 header.b=L+3U5Htw;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AaVgIao1
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailflow.stl.internal (Postfix) with ESMTP id CB54213008C4
+	for <linux-kernel@vger.kernel.org>; Wed,  9 Dec 2026 19:32:40 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Wed, 09 Dec 2026 19:32:40 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to; s=fm1; t=
+	1796862760; x=1796869960; bh=N2n4p383X+PNeS+gmGI8h8p2n93lHSCIVvR
+	6z2oJ8ZU=; b=L+3U5Htwn9TtHKhBztKWuh9JA6i30RhkTveGObr2D62Y6LFXVtk
+	56EcAIPUkPxf3TecQf2ruaw0BOzwz3wFDLAhIVvyvjwN063kBMfDqkNdd4f9QWOT
+	TdiMpzM6tOScoG+JdGSkaw/yzgwkH/1WXHpuT52Auzbt3TV6cmjPuCaUt6KP9Eyy
+	QVYBlN/0ysEFTaBSC1RR7+glGUrZWRcpcT2arQ/F82vEfzH+JrRERycko7c+JzkU
+	U957KtsvWERaX8TSl7BI9F0rpXwQvDwDxKwcjiheb1GdgJC7yb4a9ssnjsUOH8TH
+	/p4AMee+pBCfXXgP9kvGgFrDu7nRKrVEVHQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796862760; x=
+	1796869960; bh=N2n4p383X+PNeS+gmGI8h8p2n93lHSCIVvR6z2oJ8ZU=; b=A
+	aVgIao1kJFlVg5BSN+bgw6KY6acAxiq0yaNqpzgPvUc5C0u2CNUtUTYLAoIlY8fC
+	kre4rH56PPrEWWFrFr13PLQQoyZzPXBnlOIxjfEv0nu0IYESYZVGOZ1QSxJhqo1h
+	a9bruOJi5fsmKEepxkAcqFzHZU+J2GwLimkWXZFlTCZrIBA6YBo9g2dBvg12Ly/M
+	IPlUt1K5GStSCqS/ZzzJPAWJ8qdf/DYVhybJiO9eXeD91APFKufI8lhelyiJjJM8
+	BHBXbvT3QZ3DZmQtPzoCGledtIupBDy64U5qfRYqwim/OsEf5DsDEPuFKWC1urVU
+	86b4JcH6ZRD18oD0+3XIQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ownmail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796862760; d=ownmail.net;
+	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:iSsvxdGSGcdqBg9f+qDFH8E8BKJbZreHVqTyhuijYOBmjiy
+	OMczGF2kFep50IMH11Cr8dhCd5Y+3pAAgEE3b+uQWs4rCAeHWnB+rL/SENZYrKt/
+	H/6PGwgCuvzqOsNRVInjxkmHK/dB/PI6Sf/VJrdTTzo1OM+8DUBBAt6E7YkTLVIh
+	f+tBFldwi+U85UBXhm5AzJrksRc1ZwTYy/1qXYWjwdBUK7yMuX00672tZUQFqJ9S
+	EupHxjtHSATmchZ9xggpDyr4cIIjtvfQ/QVweeYeiFV7UBzVd7rrUWcCk8U4B5zt
+	7onZ4Z1NfdkZ6u8g1ZkGErBcuv/hp0fET2MB1DA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,reply-to,
+	subject,to;
+Message-Instance: m=1; h=sha256:3PGsvmqxFKUiWu1uCvD7N8Cm8zQ8MMm/tVP9U5kn1M0=:Tf5nvhpuiVmt/OB3kQpwuXsWiF6CJEqvSPfkwPqR6Ls=;
+X-ME-Sender: <xms:JvMZa1NocvkdQhFziaLYkbfdq0un1ohtp4l9AeU5hRSGLorLJw_q1g>
+    <xme:JvMZa7fitoy9WNR8MQFt75dl6cQlPI6QjtXNnC15BI7UGMVCkSFyppWsX0WHOjzGU
+    wGB0Wtisav-tsce4ntqjyLgDuQ41IAm6QKfg8BP1aXkJqfNBEc>
+X-ME-Received: <xmr:JvMZa8yYVLI_CC7HQqLX2Z8A0kDbyuRucqz8nVNTWtH_PAyxwChLsVji5iTNsiwCkul_rrlLMAWFMoN8fbBSKVlZzJmR9gw>
+X-ME-Proxy-Cause: dmFkZTErBZpaxJq3uSeYeXz0ZhFJK3u+IZUlUyQeRLBEP74FKA8RDC5JVg6aj5JQ1obS5E
+    XXU58HAPlmROTjrIll87L8e6nponqyJiJ9SY0A53QIHxa6fdKN82EMiKSxMI5MeOVnFEfM
+    hm8b/S4DVd2G/asngadDiLZzDhKN5NurWoL9mcHsSLlZ4/sd6UPEz+Ip2jdcjv9lDbxGVn
+    zEny3Zr1xpXEpLjKlKv4t03yaBHiEAF2tpnb/NSyt11112RAU+1wKUsB6BIusAMOvdcZZY
+    ENdxLKnZNXcywwJ7QyuqALfrSGeSoQftbqOLbU78klRJitGxaiF42MNf+t6Olhsc1ZjNKX
+    S8aRyaHkxPLy5SDovsrvY0Hw5mlOh1S62rlvuQ6kfRIXcMM6kQWw5uvyRjeCZqTIKSmgKL
+    NugrKXXktC/KVhwsUtCxcyKL3vpQ1FRAM7yHBR9yPYLUB+AggefEFI5Mees1rrnEIxcx1L
+    DhnBjK7mW/cEUl7Lb6f7sda5QUDAUqELXIr5zPfrg5i3q/gU5+qu8rqwDImXp5K3WN7w9x
+    h6dcbgAcA6mLqqQEuWJ1TnSxZMFrCJOkD8zA4z/GKa0jK96BoRvC8TlcfEJ+mTRvF1QI19
+    sZFp+zYOKH0/TPhbtqFpK8dcLTcWunu8z6TkXvObmFkbF2jS3QK916pIAnBg
+X-ME-Proxy: <xmx:JvMZa0jzVoFZb6N-dFKyoEeQm0KWRkudMesIxiHIzPzalxk9HRxbEg>
+    <xmx:JvMZax45Sek5RWVVoPuzdElwHmaLebmPZAos93LwRlmC7iEel3mh7w>
+    <xmx:JvMZa5pWUiFf9VpLYCnmH7JmP157aojGCF4Ha1dQcNz421wSaOjWMw>
+    <xmx:JvMZa3ULeJgrmM3GrJnkn5ky9eEQK_pMp85Ib_mxizdAq-qvKUBWGA>
+    <xmx:KPMZayM39tVsbye8VmMBm4S7cMXjY5V2WeWUUULhqg_qxcdEItdIgrmc>
+Feedback-ID: i9d664b8f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 9 Dec 2026 19:32:32 -0500 (EST)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,16 +117,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+From: NeilBrown <neilb@ownmail.net>
+To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+Cc: "Herbert Xu" <herbert@gondor.apana.org.au>, mt4022@columbia.edu,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Mykyta Yatsenko" <yatsenko@meta.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>, "Shuah Khan" <shuah@kernel.org>,
+ "Thomas Graf" <tgraf@suug.ch>, "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>,
+ "Ihor Solodrai" <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+ linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, tz2294@columbia.edu
+Subject: Re: [PATCH bpf v2 1/4] rhashtable: Add trylock_irqsoff for callers
+ that can't spin
+In-reply-to: <DNCIGK1J9845.2FRTH78ZTZY8P@gmail.com>
+References: <20261122-bpf-rhtab-irqs-disabled-v2-0-207aedcc2215@columbia.edu>
+  <20261122-bpf-rhtab-irqs-disabled-v2-1-207aedcc2215@columbia.edu>
+  <axJF-QDb1VlRdOLl@gondor.apana.org.au>
+  <DNCIGK1J9845.2FRTH78ZTZY8P@gmail.com>
+Date: Thu, 10 Dec 2026 11:32:28 +1100
+Message-id: <179686274847.34864.3178311935959957492@noble.neil.brown.name>
+Reply-To: NeilBrown <neil@brown.name>
 
-The pull request you sent on Wed, 09 Dec 2026 13:46:22 -1000:
+On Sat, 05 Dec 2026, Alexei Starovoitov wrote:
+> On Thu, Dec 03, 2026 at 08:47 PM Herbert Xu <herbert@gondor.apana.org.au> w=
+rote:
+> > Please call it something more obvious like used_in_nmi.
+>=20
+> It's not only NMI. rht_lock_nested() calls lock_acquire_exclusive()
+> with the bit set. With lockdep a prog on the lock_acquire tracepoint
+> runs there and in_nmi() is false.
+> How about "reentrant" ?
+>=20
+> > But I have to say that I'd rather draw a line and say that rhashtable
+> > should not be used in NMI handlers and if you guys need that please
+> > design your own data structure.
+>=20
+> BPF_MAP_TYPE_RHASH is uapi since 7.2.
+> Are you suggesting to copy paste the whole rhashtable logic
+> into kernel/bpf/ ?
+> We can, but that's silly. no?
 
-> https://git.kernel.org/pub/scm/linux/kernel/git/tj/cgroup.git tags/cgroup-for-7.4-rc6-fixes
+That would be silly, but that isn't what was suggested. "please design
+your own data structure" was the suggestion.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/469d8be630a2ade5da000b06bd1e12412400af36
+You seem to have need quite different from the various use cases for
+which rhashtables was designed.  Maybe you don't need everything
+rhashtables provides, and clearly you do need things that it doesn't
+provide.
 
-Thank you!
+What are your actual requirements?  How important is raw performance?
+How important is handling very large numbers of elements?  How important
+is protection against deliberate hash collisions?  How important is
+re-entrance?  etc etc.
 
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Maybe an rbtree would suit?  Maybe a simple llist beside the rbtree so
+you can always atomically insert in the llist, then if you successfully
+try-lock some lock, you can move everything from the llist to the
+rbtree.
+
+Or maybe that is a terrible idea.  But give the number of requirements
+that you have the rhashtables doesn't easily support, it seems
+reasonable to ask: is this really the best data structure to meet your
+needs?
+
+Thanks,
+NeilBrown
