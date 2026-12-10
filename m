@@ -1,72 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796906386;
-	b=gg9O0psklHhjGcwNCsIyO+rz22ZJcqoN9dz1uwTBi5Ho2Wf5eKwL2wnqS24QeaX7XQ58
-	 TdmT1cXuQJm6yiTDYSs3xBBVIgbXroeva82GPuK4DGC9ypFLJ283LuFNlu6J5Dcvpe1a1
-	 48BDN0pOrIcSPeyGh8lnsEMLPcZEHyGNAMHz5Oh/tI8MMxsQdgoqDriqFpOTXvmyjB/GQ
-	 Im7T4dVu/kNxwwbYhuT+FN7nn3q8yFl7qr/JCm4rdzWou3OSHWoTsv91Qmnbs3PxRiXMk
-	 NdBSGTZlubjD9ldXlWV1So3olgcGtvkbcl5b4M/HMA3FErXUBhMST95YUk5bZvs+9CA==
+	t=1796906428;
+	b=EpCQV2DRDJyTUIAu6Cw411R3ZrVL5TjKySOFmeAh1j+52Q0q0ot3lNkAcQYjj85sj0kJ
+	 u4sQoMDHw0Tc0OXsqPpbxan+0nuRUd1BF9oiRX1FpXjJ+XToStG9CsvPNLA3h0I4jJ1JO
+	 SrIrrS5dmLvYuU3IyTHIXMNmgAjJSGqmLipkqyJ8PrbqaFs1f+Odg8laCwEywVfINbTts
+	 i7i9phZgX5Q4coeDwhzt9Hh+/z8ZoVkNh3cqkMCXxd3hyKBuyZwf5dP+tziaVLWUF6PiH
+	 hhTBAEIW5IF73qRmg+TQ9VI7m2vU7pUgGuy0utDh9HTibkIyXmgkHrocvYwy/72Wvdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796906386;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=XO4C6Y+l1H4f2HDY1jMXU4ar+9Bd/M4KKk3JspGuhJo=;
-	b=iK93FVNComchlDlu0Zl0s2Qef+7oYmazhWH9yz6MfsDakOaW8q+Gutza58S0MqHojpyy
-	 U9RAfHIs7mCEMZ9zfu98B3xdKLchqD9VtEC9Lj2FvNVPEhC4BX5hgZqxrsWPBHDGXVuLr
-	 rt5CypVkB2mmUoPbGf5EcM2a28Kv9Exc3LsUfiLp0ZZ/GUaGoD4tZf07TUUZCw9T6zI4G
-	 ZhMymD+FeriQTOsHiL5zt1J6M4CRxz4mS6/ISb2ijO7IF4WR4B1dIdfhHxq2l/x0J6X1m
-	 hYd6m4LUAhs09HhD2dWs/eEe2Py8e+RlAd2y4hQJJj8RznHq4lYJy/GU70NfWJHinoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796906428;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Mime-Version:From:
+	 X-Lms-Return-Path:X-Mailer:Date:Content-Transfer-Encoding:
+	 Content-Type:Subject:Message-Id:X-Original-From;
+	bh=ni8iXe6lFpMu2QsGKmIOQPz5V/H8kDna0U+JEpCdhqo=;
+	b=vTIfdAp2x14bEOuJeWRwe2rARQRvdfz2qdkEBSR6xIRnRjYHdW4GVs2wtnpdpboqlDQc
+	 GNAe8YZ3jo57ovxM55JqCkouQd1qEfK4dIhPRrxHTw3Twww/Mm6f9ocHoeBGlIBz1/sh9
+	 xnXZYjrjwWPpCPVmLNGjqSEONr0eFNjNTXh6UIOPCO9UxcdtBjD8+yx3H/NZ+4jvMnsna
+	 PSJuo+sljMeBmZFmmCHttVcakCKRdgmgrPqxgJb10kwefQSrQSzlHt0WB7CGbqY9XTY7q
+	 i5L7JXu3V6SPIi/ExsNNCRADOgpDmAKeCE2OxNYXjnkzPNt2rlTD2AouusIr2WxzKwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFfJzufe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="NGJ/E8Q3";
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF16C606A68D;
-	Thu, 10 Dec 2026 12:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E52606A325
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 12:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E52606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nFfJzufe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B22F21F00A04;
-	Thu, 10 Dec 2026 12:39:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796906386;
-	bh=XO4C6Y+l1H4f2HDY1jMXU4ar+9Bd/M4KKk3JspGuhJo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nFfJzufeDP/se5GD3BJezDeAikDDumpdIbXASPrM2rRFEfmEOzkYILA733LE06I5Y
-	 ELmLQ23qC/h0OYbKLpkmh80+Ln0riKlocaIM3oC09EzYrQAMzwS8lXG/VckiOHPb3H
-	 r3Dy5qK3gI+j7U15L/rE7p5kQMAcNY0RpS58DxuV4qxzUMyM2VBDgHZrke0jVTP64E
-	 pIwVN2ZH/UJ4+OwM6/Yv4OzkLxZvnBxlX3g0wbliQdklWxXWTxPccjjvRrRhtVnNMn
-	 i+p3DfO2Wn6p0Vqub710vgzxncrvKTpz6u+WcwTH4gKtayhAxCR/IYKr879LsIkt/m
-	 JwhezHKKeFfWw==
-Date: Thu, 10 Dec 2026 13:39:36 +0100
-From: Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, 
-	Marek =?utf-8?B?QmVow7pu?= <kabel@kernel.org>, davem@davemloft.net, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Russell King <linux@armlinux.org.uk>, Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
-	Gregory Clement <gregory.clement@bootlin.com>, Heiner Kallweit <hkallweit1@gmail.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	thomas.petazzoni@bootlin.com, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Christophe Leroy <christophe.leroy@csgroup.eu>, Herve Codina <herve.codina@bootlin.com>, 
-	Florian Fainelli <f.fainelli@gmail.com>, Vladimir Oltean <vladimir.oltean@nxp.com>, 
-	=?utf-8?B?S8O2cnk=?= Maincent <kory.maincent@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	=?utf-8?Q?Nicol=C3=B2?= Veronese <nicveronese@gmail.com>, Simon Horman <horms@kernel.org>, marcin.s.wojtas@gmail.com, 
-	Daniel Golle <daniel@makrotopia.org>, Dimitri Fedrau <dimitri.fedrau@liebherr.com>, 
-	Frank Wunderlich <frank.wunderlich@linux.dev>, Pietro Ameruoso <p.ameruoso@live.it>, 
-	Aleksei Sviridkin <f@lex.la>
-Subject: Re: [PATCH net-next 12/12] ARM: dts: turris-omnia: Describe the WAN
- port multiplexer
-Message-ID: <axqVb6gEUMpzE13C@solitude>
-References: <20261204110622.1106492-1-maxime.chevallier@bootlin.com>
- <20261204110622.1106492-13-maxime.chevallier@bootlin.com>
- <axk2gdWw1w_WudUN@solitude>
- <699e75e2-447c-4b5c-9922-5a2632b9ff04@lunn.ch>
- <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=NGJ/E8Q3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796906422; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=ni8iXe6lFpMu2QsGKmIOQPz5V/H8kDna0U+JEpCdhqo=;
+ b=NGJ/E8Q358M8OMhm3/NAFURSohwsEwDI5IPh5uvFgADXlroc93F080eI1qFu250DG1Kqot
+ a8xjD/dAva1obUK5V06szQ2cZpI2W0BMe4/SLGTbrDovdcj6cfqePvsIt21WIuvyVpa/dd
+ F53DEcCq5vT4a9VeEmLFoOYSH6ZIt+osn0cxwg7P0Tx4uXzzXrFcnaxroRn+pjeBSRGHgl
+ wLOis9/vXWWYQB5Y1jxZJtQ1pZTaAjDWMh1Wncf0w5Kt1Yue0PPGpFRK7yJF0QdlREb79+
+ W/Clgn3YyOGPFlrxlXWdAfimtv6l42u4PF8aBIjcRwR1YfmbjRNWVPOt/9/DvA==
+To: <longman@redhat.com>, <tj@kernel.org>, <hannes@cmpxchg.org>, 
+	<mkoutny@suse.com>, <ridong.chen@linux.dev>
+Cc: <linux-kernel@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,126 +54,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <cf1da36c-832b-4c9c-82d9-213e7d939e89@bootlin.com>
+Mime-Version: 1.0
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b1a9db4+e2bdbb+vger.kernel.org+zhouchuyi@bytedance.com>
+X-Mailer: git-send-email 2.20.1
+Date: Thu, 10 Dec 2026 20:39:39 +0800
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH v2 0/2] cgroup/cpuset: Limit v2 sibling checks to nonempty exclusive masks
+Message-Id: <cover.1796886868.git.zhouchuyi@bytedance.com>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
 
-On Thu, Dec 10, 2026 at 09:02:37AM +0100, Maxime Chevallier wrote:
-> Hi folks,
-> 
-> On 12/10/26 00:06, Andrew Lunn wrote:
-> > On Wed, Dec 09, 2026 at 12:14:14PM +0100, Marek Behún wrote:
-> >> Hi Maxime, thank you! This looks very good. One question below.
-> >>
-> >> On Fri, Dec 04, 2026 at 12:06:21PM +0100, Maxime Chevallier wrote:
-> >>
-> >> ...
-> >>
-> >>> +	wan_mux: mii-mux {
-> >>> +		compatible = "mii-mux-auto";
-> >>> +		#address-cells = <1>;
-> >>> +		#size-cells = <0>;
-> >>> +
-> >>> +		port@0 {
-> >>> +			reg = <0>;
-> >>> +			sfp = <&sfp>;
-> >>> +			takes-precedence;
-> >>> +		};
-> >>
-> >> SFP port takes precedence unconditionally on Omnia revisions < 32.
-> >> On 32+, it takes precedence by default, but this behavior can be
-> >> changed. I am thinking what would be the most practical solution here
-> >> after PHY mux supports changing the port from userspace:
-> >>
-> >> - keep the `takes-precedence` property in the device-tree, and on boards
-> >>   revision 32+:
-> >>   - remove the property
-> >>   - add descriptions to the GPIO pins that configure the precedence
-> >>
-> >> - add custom `mii-mux-turris-omnia` driver that takes care of the
-> >>   revision on Turris Omnia
-> 
-> What's the GPIO behaviour on newer revisions ? Do you directly select
-> the mux output ?
-> 
-> If so, there's a GPIO mux coming up in the next series.
+Changes in v2:
+  - Rebase onto cgroup/for-7.5.
+  - Split the v1 and v2 checks in patch 1, then extend the v2 fast path
+    to any empty exclusive CPU mask in patch 2 (Ridong).
 
-...
+v1: https://lore.kernel.org/lkml/cover.1796202058.git.zhouchuyi@bytedance.com/
 
-> Turris Omnia (old one):
-> -----------------------
-> 
->       +-------
->       |      |
->       v /---SFP
-> MAC - MUX
->         \--- PHY - RJ45
+This series follows up on "cgroup/cpuset: Skip sibling checks for v2
+members without exclusive CPUs" [1]. On cgroup v2, validate_change()
+skips the sibling walk only for members whose cpuset.cpus.exclusive
+stays empty.
 
-Maxime, I am confident that your board is revision 32+,
-I remember I specifically sent you such board in order for
-you to be able to play with this.
+Ridong pointed out that the walk can be skipped whenever the proposed
+exclusive CPU mask is empty [2]. An empty mask cannot overlap a
+sibling's exclusive CPUs or contain a sibling's nonempty allowed CPU
+mask. Only the top cpuset is memory-exclusive on v2, and it has no
+siblings.
 
-Turris Omnia (rev 32+):
+Patch 1 separates the v1 CPU and memory checks from the v2 CPU checks
+so the hierarchy is selected once before the sibling walk.
 
-    +----------+
-    |          |
-    v          |
-   MCU--+      |
-        |      |
-	v /---SFP
-  MAC - MUX
-          \---PHY - RJ45
+Patch 2 skips the sibling walk for partition roots with an empty
+explicit exclusive CPU mask and for cpusets that clear their mask.
+
+[1] https://lore.kernel.org/lkml/7b9ec8acd1d5fbc2e977ac08450aaf5de5952ce0.1796039668.git.zhouchuyi@bytedance.com/
+[2] https://lore.kernel.org/r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
+
+Thanks,
+Chuyi
+
+Chuyi Zhou (2):
+  cgroup/cpuset: Separate v1 and v2 sibling exclusivity checks
+  cgroup/cpuset: Skip v2 sibling checks with an empty exclusive CPU mask
+
+ kernel/cgroup/cpuset-internal.h |  6 +--
+ kernel/cgroup/cpuset-v1.c       | 36 +++++++++----
+ kernel/cgroup/cpuset.c          | 90 +++++++++++++--------------------
+ 3 files changed, 62 insertions(+), 70 deletions(-)
 
 
-So MUX is not controlled directly by MOD_DEF0 pin from SFP cage,
-rather the MOD_DEF0 signal goes to MCU and MUX is controlled
-by another signal from MCU.
-
-By default, the MCU just forwards the MOD_DEF0 signal to MUX,
-for backwards compatibility, but this behavior can be changed.
-
-If you have the turris-omnia-mcu module loaded, and the gpiochip
-registered by that module starts GPIOs at index 512
-(you can check this with
-  cat /sys/class/gpio/gpiochip512/label
- it should say
-  Turris Omnia MCU GPIOs
-)
-then you can use GPIO 54 of this gpiochip (gpio 566 system-wide)
-to control the MUX:
-- GPIO 54 in input mode: default behavior (SFP cage takes precedenc)
-- GPIO 54 in output high mode: MUX muxes to PHY
-- GPIO 54 in output low mode: MUX muxes to SFP cage
-  
-You can also use the `omnia-mcutool` utility to control this.
-First check the revision of the board:
-  omnia-mcutool -v
-If it says `PERIPH_MCU` under `Features`,
-or `*-rev32` under `Board firmware type`, you have such a board.
-
-Use
-  omnia-mcutool -h
-and look for section
-  `WAN port / SFP cage control options (use may interfere with kernel driver):`
-
-Examples:
-
-  $ omnia-mcutool --wan-status
-  WAN SerDes mux endpoint:          SFP cage (automatically follows SFP module presence)
-  SFP cage module detected:         yes
-
-  $ omnia-mcutool --get-wan-mode
-  auto
-
-  $ omnia-mcutool --wan-mode=phy
-  WAN SerDes mux switched to WAN ethernet port
-
-  $ omnia-mcutool --wan-mode=sfp
-  WAN SerDes mux switched to SFP cage
-
-  $ omnia-mcutool --wan-mode=auto
-  WAN SerDes mux configured to follow SFP module presence
-
-Marek
+base-commit: 13fbbf5706029fbf10c00ca9b85774e88ba8e22c
+-- 
+2.20.1
