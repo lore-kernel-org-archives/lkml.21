@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916305;
-	b=nASSsiUyv/gi+1TibBaQ6AJSxd2OJhDbiBno9B4AuzFFxHsftp/Lofq81JKHsxsR0zAG
-	 fExJolAq/g1OI78sypJHJcvULHU6WngPHDuJ96NX6hevHkAjNjnN+/zgbO6DHWUzcBW7z
-	 pqeqEqjoBrYx4Ju+EfvdJ7sMFsX9Dvd7JMDL2uHTuImOIegnKqup+RBncHFGI7TvYTTrA
-	 KUTqNaZOoOPj5nRM3A+g7xgBZyJvoIbhKm+bgxvXAfwy5zJqssAQoHac1PNgAa9+zTNXQ
-	 GISXZowTVRFZ4dMERFni4Hr/ak4hi0YT3mnw2BtUHfIaC1f4ZKNlgIrPzHUcCXQYpzw==
+	t=1796916308;
+	b=HeqhbDG37x2wY8UEJv3o6o7Qt1gRQ8aX5gVLiaBXIWtqNKnFXJEKuJbylDye5j+bhFVw
+	 gISHIMTdCQxedHfbOJlN4F+KvQbwYlusHDb6BtzUQ44NLyeQFf5190tbp/PpX7+JkJxGc
+	 pzu7dXB7DHBf8KAEmGqJDiaY06ewG5ujxyacStB8SCh5h7xRYou6nYZciCMjd2qkvFTJg
+	 F45otK2b/kiO7vXdEfWgEGI+vyZa0LGWsbxn4AlbmHHoZEzfN0DKAACWfWuvVjzVaDEbe
+	 sAhPZVIgtg+FZ6Oxu4fvqbrShwtp3kxUKl8ycn9GWknXoUJjPSbneAu6DB2v3pHlJYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916305;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=TCwgARPRHrTfsD/YzQyKTmUksZ1FqXFWbBvL0DK5RAQ=;
-	b=TBYDa//zAoM/8tvxfimAYuCgMugvLsj8iYmsDH8hK043xHhGce/ZtResQy/sTKeK3ny1
-	 Q92QedJ1dYqR7BNCR3G6uABcVdNp5UfXcNdA4Tc65ooPxSqyMGi7+2JWUqWSAhp4LyfPY
-	 nzECr9fiAl+NIar3D8i8s8Pj+LapK6hneApLMcZRS93mYL7IR36GGSy0e5n0gjwpwGM0B
-	 rpVHWRzqpj+qej0n/Q9fmXCKO3F5HZgmM3+uTamCUtkIBRAI1eyg3Et380ey8tgT0mT6Z
-	 Kwdcfn9NgdawcUnGlGEzfTU7NPbjqSDHletku/KFYjL9dPNEHLA8yrDjznAoVD3mB4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916308;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dIsEgJb1O99DSeHwlPh3DKt6/q7xfnTT3ZP5mrW6yk0=;
+	b=LFYwQ85WtW29GbG+53iWGUMlQ+krn/JLmHt7YuktHUpgsE1d8dDgE6MRLA9DA7eWGFLl
+	 yeYUbTvJqcIdyTNnp2CBroeFJcC9M5/0CZQvinrjzra5hADnoh4xKXPNpl6FtmOvZ1/eh
+	 LSc2pcwt5KOVeohtgkaiOmeDDwvlJlKp9o5WYuqR4ByNYbYkDtu1Ry046ZbN1dYp5MEyv
+	 sSXRLaqFbpruhb1l6V3O5A3HGB3wYzGJF0tlZ2tgWo6304m9gf1wIr6Nb7LMc5m4v8o1A
+	 UslXqj2Isrkj64UAvYc1DHNbo/4IIBhtGCjGSSfPLpqK06QOZvtAKwiJmCC8aqZqJWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F3zoIToq;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=pass header.from=librecast.net;
+	spf=pass smtp.mailfrom=librecast.net;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GEILOrZ9;
+	arc=none smtp.remote-ip=185.128.211.58
+Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7F3606A334;
-	Thu, 10 Dec 2026 15:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C7F3606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EFE606A325;
+	Thu, 10 Dec 2026 15:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89EFE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=F3zoIToq
-Received: from killaraus.ideasonboard.com (p7838222-ipoefx.ipoe.ocn.ne.jp [123.225.39.221])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 94A70289;
-	Thu, 10 Dec 2026 16:22:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796916138;
-	bh=LueLdRJjwBci/51n40XAUhpeZH7/lJ/PhdU3b5B7fyU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=F3zoIToqijHR1/ZdEa/YcRKRvL8DyXT96zewhPtsAaAGL2vHMaTmuHCLkibX40ELS
-	 lj3XnBgMpcamaMYqqU2HLvdfKEjEddz0Ik+EpoabAiqm12COArAzmJbkrKMVilHIBq
-	 K6hBNCg8VRHmjZ3/Y28vXRq3kIAHdCI9z/EbCN9M=
-Date: Fri, 11 Dec 2026 00:24:58 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: kieran.bingham+renesas@ideasonboard.com, mchehab@kernel.org,
-	linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] media-vsp1: Fix resource lifetime and error-unwind
- issues
-Message-ID: <20261210152458.GA2111496@killaraus.ideasonboard.com>
-References: <20261210152236.445219-1-202300460064@mail.sdu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GEILOrZ9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=dIsEgJb1O99DSeHwlPh3DKt6/q7xfnTT3ZP5mrW6yk0=; t=1796916308; x=1797780308; 
+	b=GEILOrZ9APEZ1kGiV9vjps6Fyj/ZldFuqd5Z12mB1fwXpu/cExKHoT8KhgIdn09gBYrN+LHClhE
+	KD/rK1HxCiuKLAucefALcuEWdakGUNfcuaqH3FYoVR2kmpb6EI6NgByEGI4RNriHUKjdlB3uyMVi+
+	G7eQoTPekSFmorAwHfY2Zq056sn406Oiu8dRUUQ2QQJ/YNC+YuFAAXICCT8YxfwYK6t8X5Oe85slU
+	y3xknURz8Pzn22qtmDME3BvHZTILLyNzzfjLnnioTqwaLDTI31J99rqCp3Hgwvm0aI3g3ckUrP2z7
+	KCDQfLrekCDiYnBtlsIjZ85QAl79sJwCzG3Q==;
+From: Brett A C Sheffield <bacs@librecast.net>
+To: gregkh@linuxfoundation.org
+Cc: stable@vger.kernel.org,
+	patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com,
+	Brett A C Sheffield <bacs@librecast.net>
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+Date: Thu, 10 Dec 2026 15:25:00 +0000
+Message-ID: <20261210152502.50094-1-bacs@librecast.net>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,32 +82,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210152236.445219-1-202300460064@mail.sdu.edu.cn>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:22:33PM +0800, Tian Xuechen wrote:
-> Fix the resource lifetime and error-unwind issues described in the
-> individual patches.
-> 
-> The changes were statically audited against Linux 7.3-rc7 (24a19b953e2a).
-> Target object build results and limitations are recorded in the accompanying
-> review manifest; no runtime or hardware test is claimed.
+# Librecast Test Results
 
-Stop wasting maintainers' time with untested patches.
+044/044 [ OK ] liblcrq
+010/010 [ OK ] libmld
+120/120 [ OK ] liblibrecast
 
-> Guangshuo Li (2):
->   media: vsp1: Fix potential LUT entity leak on pool failure
->   media: vsp1: Fix potential CLU entity leak on pool failure
-> 
->  drivers/media/platform/renesas/vsp1/vsp1_clu.c | 4 +++-
->  drivers/media/platform/renesas/vsp1/vsp1_lut.c | 4 +++-
->  2 files changed, 6 insertions(+), 2 deletions(-)
-> 
-> 
-> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+CPU/kernel: Linux auntie 7.3.9-rc1-g3bb2a594139b #1 SMP PREEMPT_DYNAMIC Thu Dec 10 15:20:59 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
 
--- 
-Regards,
-
-Laurent Pinchart
+Tested-by: Brett A C Sheffield <bacs@librecast.net>
