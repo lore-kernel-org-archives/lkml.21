@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796941376;
-	b=U48PGkLabu8d+tFfxVo2p77feFZ0lj5K/jibqROB8XT2zc8VAoh6J7TW5ZKF5yJtcsDu
-	 RQl66xfQsWcyBEK3Fb8rpZlyenYIuD/G50TstHEuzQ7cwsjAhXdhTF8gM0Hrc/A1ljt2P
-	 ncYpZT+6WHNphhCY93Jfygb3hJVN95KmkilxotEJ99lNKhI3wkCNEMpwd+xv1IYFAMZ+x
-	 sHxfwtB+s0khxdN6t35vH5hTIkzdpZKcpoQdAmuaazqcKJy0sfG5RCtL2KWkgfYsd1xaB
-	 mUL6QkamUrzZMCzbD/Vwcg611h4bPMXU34ItN2PrsSrO4VL4RqCoVN3Kq8BXhRZxl1w==
+	t=1796941400;
+	b=2siwDHQa55/bc6NvqW2B6mKb0St+vQhVL4/zOETyjYnPiUaAM7T3C6sBb7kJi0xcW8sR
+	 I1PRN8PLsOIdcRIdsuoa3AB64OvIHlDYBylqlYlQhdnFZ5b32riF4UXVAgr2Cvf+VbABe
+	 953icRhmOFU0EtpyO8Pn2vgR9yQuUmQTn9OGI48FcTyQM7Bx7sh/ODdfqSkjLuWpVI+Qe
+	 K4H5m2L4x1Gxnd56hqsAh+3phiT58IQrIUQmCGAZPOvUROWx5ir8ld/4O/V25QzJ0XdgR
+	 RhEfQ31aLpcT6PhhwhTFV4oucHZgcoxq820Vvlu1w7utQbdJ1MXIaU8o69BqQWOaeUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796941376;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4kYvqkwTOGjurm1WgAIZOzJ/AVHvNzSTwS/kt5S7TG0=;
-	b=D0swiKOLbo6PHEp1f04h7I2oW9l59D5SetvHoYhwGJ2PinQ/MEOQp/EPnnJ/WxWr/tnk
-	 b4lb7oyLbb7jFgu0eEwwUnKxmOunA6ZP7YpLUwwYSezvUJ0FyJQiOzr2du1cskq84FJwu
-	 argD0xEairol3hyF6rjVe2Ks35QzgN898ZgrgK6PUyxAFn35Y48M3MTm21tM70u4ceLTh
-	 uN2b4IwBTgC2vk49MPYjJUvQ/qFyH5iyDseSMTNafmIVi0T9FCYNcxq/kMeivi4VV9r8e
-	 dDVYSFNYdayqpZ9HhBz07W3rD7mEQm12PNlP8xIhs8evRj2DlWbKD4fw00oPVyl+Ltg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796941400;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=l1qAoauHQQiB1Wk0GPVbKyi8w0Fk4bcnBqB+XJzpUkw=;
+	b=g5RkYynHolX8CeSBOdKWydblk+J50ACt4/S11nJ/I7Nu8TuAr+M5EztHmAg1KzagzHOL
+	 iUYO7qDLX8T9TnM9yTigG379hWxSms5H67ajh5hmNHUr+at+pwWC7bAMbpIzhJwtqolrc
+	 j6NRP0XWLyBUF/ZjAhzlV3nqMM4sxDBWavDXV4/KByUf89zPDRQXfxvlsnjPu8T/nbkXg
+	 IYi+njPKFu8pChmCg6rQfpDTDaCzoN58jSmILN4MI7pIW/k5Uh6dYYQ3KUP+FmVba+GwJ
+	 z82ajR1miDpK6MJhK9B9IQBIFe3jF68OBFsMPXH0bEnuYKWyAZHYx8+XA7nXaWZKsjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ8jfFvi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vSJiJhUl;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C77D606A327
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EA5606A327
+	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45EA5606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZ8jfFvi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D898F1F00A21
-	for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 22:22:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796941375;
-	bh=4kYvqkwTOGjurm1WgAIZOzJ/AVHvNzSTwS/kt5S7TG0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gZ8jfFviejJkC0kWnjZbVBd55DseC9oj/VKJV9Saia9qImH+SUpfP2j+lqfX9oY3K
-	 FSKIwTLxb1DPjnBxTniBRESPxrIuljoI4V3/zu1iKVwNkrV92Hfnslj5o0ogLeDZv4
-	 1CpEsqpTXQ6t8uN1aG6x7a2iMemzNVAUW0Snhou3bNE4zU/8ZBmXd1ht5DkDKZz5+6
-	 jOGDo+rB8wulM19+YY/6Uxeajcgc5NwIspFR3UV3QScjHWJU+nkbvmTLzWSjYCJpjs
-	 9RAX3FvspH4lvJpqhkDtuWtj62EUPS4BOBoA9OMiY+2suC/DTkOgNzWYpuPKI7hNhq
-	 VnN42sb9/xdKg==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so3438691fa.0
-        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:22:55 -0800 (PST)
-X-Gm-Message-State: AB4q+uHimAXoGqN0Ng39Qk0pYy/jSdaLaZLKhSiCoW8P4yWKQN/rZCYL
-	+Tc5fx7FurNkwnzkd4H3ZQbDtArjfZ3y8gg9o0HQ0sy+zCYCgAGaPNkgGF+lQzeBkvHQc3hxSmF
-	IecqjjPvuchfG/T86btjjkkeTEwOsdwk=
-X-Received: by 2002:a05:6512:2512:b0:5c3:35f6:bc44 with SMTP id
- 2adb3069b0e04-5c50553647amr151123e87.42.1796941374618; Thu, 10 Dec 2026
- 14:22:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vSJiJhUl
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so599445e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 10 Dec 2026 14:23:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796941397; x=1797546197; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l1qAoauHQQiB1Wk0GPVbKyi8w0Fk4bcnBqB+XJzpUkw=;
+        b=vSJiJhUlODeOGCQFPAO/xeHRj+nbOjdIc3GwptlfcG9gfB5b/+thSRF6G8mOPS0CcP
+         zE/cc0oVgFIcC3kiukXBPu/8x/vP2cca/kPuMtSpCQ/10c8XMPVMU8GWywCPbLphBad2
+         HWb+z6Bn7tXKBm/e3h/yVqg8Zyk4crn0VTRmaPeljdzvPFyT5yDnlJQf3kWl6AZ5OB3W
+         L8V/2Z+jH4aa3f9ZcwlW68lySGgmX6dID/c3SLUYUEXkz8F67ihRyaO7L88QMAWXwT3k
+         WXjXKylEtwvVedvn6gYX/wWLS2n/FYuCfRGHKeIWUIji2uVu3trXS1LYmagiTo45o5Bh
+         cg5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796941397; x=1797546197;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l1qAoauHQQiB1Wk0GPVbKyi8w0Fk4bcnBqB+XJzpUkw=;
+        b=xYEfuaUmBAoUN2Z1r3A8XqNf7UXfRvd+DqkeZHiiDC2tA+qCDpXnWSqq6iflqM0xUV
+         /+lWoqyLxyWKu6XAmrVdBXisLj1USBd8NbTIU+/wEMD31DUx3qNK6glO/DPzm8EC+y1e
+         Q0nZfxIGyTV5vphLkao+lwMFwFyJfOC2E1hkBml7qlC3tHy2ApEg9+y1Tbk0qevhhKCU
+         gMqJUOKK3HrATyc9gzQ0w/a9v3z61tczwmBkUjIjgbTyWZHFQrogIzip0VGpybyWDK/W
+         OxPyDCyvoWW826VuJ+V67lkb3NT8zu0pjoYAebnsaqLAUZ8/8x5RVaWyQR9EfbWU01hz
+         zKww==
+X-Forwarded-Encrypted: i=1; AL+hErHDhDS4KaQ0bMOpa3wlz/p3M4d942xB9a+2nsUtURnhHvDjtoIf1wF8snODcKK9XXQGCRcUrvZWKe/N70I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9HmBSV+/WBBLud6L3m0xkv4zIb6cbKnQaFxH15VtOCSToentbb
+	qEksOw+uEdPW4PEA7xV2DRBiq1e9xEWZHg2C79++VAlXrYzANJpSWgGjToIqUK3S2is=
+X-Gm-Gg: AZFdTZdQIfPK0kjSNawfiUhvoUFXtRT/f4XdCPY9AdydI6nY2l8Lgm/f32lFVll4Mql
+	BBV5zMKUsaPTb+ZfzawpoUZ4vLvfMVjRqJBH2y1chxx7+jfb5Hq3tELifTOJELIb6b/D60k/J1l
+	jVnajgUSxSWZquhicBf4zKWT3r3O1x1W0IMH4NpSkX0dtQCMplk7C8SfO7a47z9SBGeF/v73Tu8
+	KRuiSQrjYdXkOhK8u1FHZoO9QjSKnuGn0IOMbu/KNp1E0EWLCFdd+Rr5E6FCZ9JP891FT3S4gov
+	/xomoEbwSWbWhMkMGfYcpHqDuxghoai06dnhvwoDUKjrw139gmiKnwNnZ0+wHoJENTuP2XPDRav
+	H1IWSHYdSbwcewtwdRk0X34iQiK67qt9sIbzVWnvtWSYABhCqkRlhVpwD5vfWbFcOfhPhDg+ML/
+	jOM8fKbEaR8fAPW/bdA8f2Ca9EiCnnP/zQnfu7S1+rjIiDMJHhCvVxFrBLCSYFx78YDT+ZKwTs/
+	p3ReBuRO8odbGcy29s+jmLzl0yGD8Mdtx0aPD3eFxLQ+a+b0j3u03+xhLb+o+a/73sXMXSdo5fc
+	nps9h9LYZVLdL/mL8PDSILO0VnBrPSMMejC4k4bJ
+X-Received: by 2002:a05:600c:3e0d:b0:4bc:2616:6f91 with SMTP id 5b1f17b1804b1-4bc27a34038mr14088455e9.25.1796941397594;
+        Thu, 10 Dec 2026 14:23:17 -0800 (PST)
+Received: from [192.168.0.167] ([51.37.173.20])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm588515e9.6.2026.12.10.14.23.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 14:23:15 -0800 (PST)
+Message-ID: <0a838c76-80e4-4f90-a9a1-9b4eff5f5bd1@linaro.org>
+Date: Thu, 10 Dec 2026 22:23:13 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,59 +90,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208153145.1241156-1-lee@kernel.org>
-In-Reply-To: <20261208153145.1241156-1-lee@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 23:22:42 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm0_aNdu=V8o+zaTAb2MBP4ZgDb-Qbgs7Sza=bieG_xPw@mail.gmail.com>
-X-Gm-Features: Aa3M54pSxIRLL3uMlwKsH9Yz1A-D6k867RPBJ4lZnpHRTPxIn3vEzXFPHjMF6A4
-Message-ID: <CAD++jLm0_aNdu=V8o+zaTAb2MBP4ZgDb-Qbgs7Sza=bieG_xPw@mail.gmail.com>
-Subject: Re: [PATCH v2 00/11] pinctrl: Fix 11 critical and high bugs across
- pinctrl drivers (batch 3)
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
-	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
-	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Antonio Borneo <antonio.borneo@foss.st.com>, Dmitry Osipenko <digetx@gmail.com>, 
-	Dong Aisheng <aisheng.dong@nxp.com>, Fabien Dessenne <fabien.dessenne@foss.st.com>, 
-	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	Gary Bisson <gary.bisson@boundarydevices.com>, Gregory Bean <gbean@codeaurora.org>, 
-	Haojian Zhuang <haojian.zhuang@linaro.org>, 
-	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>, imx@lists.linux.dev, 
-	Jacky Bai <ping.bai@nxp.com>, Jacky Huang <ychuang3@nuvoton.com>, 
-	Jonathan Hunter <jonathanh@nvidia.com>, Kees Cook <kees+treewide@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-tegra@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
-	Mark Gross <mgross@linux.intel.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Nishanth Menon <nm@ti.com>, NXP S32 Linux Team <s32@nxp.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shan-Chun Hung <schung@nuvoton.com>, 
-	Shawn Guo <shawn.guo@linaro.org>, Sowjanya D <lakshmi.sowjanya.d@intel.com>, 
-	Sowjanya Komatineni <skomatineni@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
-	Tony Lindgren <tony@atomide.com>, 
-	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 03/14] media: qcom: camss: csid-340: Report the
+ hardware SOF timestamp
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org,
+ Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+References: <20261203-camss-hw-ts-v4-0-c271022b4b0d@oss.qualcomm.com>
+ <20261203-camss-hw-ts-v4-3-c271022b4b0d@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261203-camss-hw-ts-v4-3-c271022b4b0d@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 4:31=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
-
-> v1 =3D> v2:
->  - Rebase onto next-20261207
->  - Drop pinctrl: sunxi patch to avoid conflicting with Yang Siyuan's earl=
-ier in-flight submission
->  - Rework pinctrl: imx group parse error handling to preserve non-fatal m=
-alformed DT behaviour while preventing uninitialised group_desc insertion
->  - Clarify why pinctrl: stm32 must retain pctl->irqmux_lock with hwspin_l=
-ock_timeout_in_atomic()
->  - Collect Reviewed-by tags from Antonio Borneo, Bartosz Golaszewski, Fra=
-nk Li, Ju Nan, and Neil Armstrong
-
-Ripped out v1 and applied this v2 instead.
-Much more successful!
-
-Only two patches needed a bit of fuzzing now.
-
-Yours,
-Linus Walleij
+On 03/12/2026 16:53, Loic Poulain wrote:
+> The CSID latches the global timestamp counter at start-of-frame into a
+> per-interface register pair. Implement the sof_ts operation to
+> read it, so that the frame sync event carries the time the frame
+> actually started rather than the time the interrupt handler ran.
+> 
+> Measured on QCM2290 that removes around 36 us of delay, with ~8 us of
+> jitter, from the timestamp userspace sees on a 60 fps stream.
+> 
+> TIMESTAMP_EN is not at the same bit in the PIX and the RDI layouts of
+> CSID_CFG0, so replace the single define with one for each.
+> 
+> Reviewed-by: Gjorgji Rosikopulos <gjorgji.rosikopulos@oss.qualcomm.com>
+> Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> ---
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
